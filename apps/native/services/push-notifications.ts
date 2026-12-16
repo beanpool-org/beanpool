@@ -7,16 +7,17 @@ import Constants, { ExecutionEnvironment } from 'expo-constants';
 import type { Notification, NotificationResponse } from 'expo-notifications';
 import { loadIdentity, KEY_ITEM_OPTIONS } from '../utils/identity';
 import { markAlertsOn } from '../utils/push-alerts-off';
-import { communityAddress, registerAccountForPush, registerWhereMissing, retryDueRegistrations } from '../utils/push-registrations';
+import { communityAddress, registerAccountForPush, registerAfterKnock as registerAfterKnockAt, registerWhereMissing, retryDueRegistrations } from '../utils/push-registrations';
 import { checkWhileOpen, followTap, verifiedNotice, type IncomingNotice } from '../utils/push-notice-check';
 import { openNoticeIn } from '../utils/push-notice-switch';
 import { countNotice, watchNoticeCounts } from '../utils/notice-counts';
 import { keepsOtherCommunities, noticesAfterSync, roundWhileOpen, showUnreadSum, type PhoneNotices } from '../utils/other-communities-unread';
 import type { LocalNotice } from '../utils/sync-notices';
-import { notificationChannels } from '../utils/notification-channels';
+import { setNotificationChannels, type ChannelMaker } from '../utils/notification-channels';
 import { onCommunitySwitched } from '../utils/community-switch';
 import { PUSH_TOKEN_STORE_KEY } from '../utils/storage-keys';
 import { toolReminderRoute } from '../tools/reminders';
+import { emitAppEvent, PUSH_RECEIVED_EVENT } from '../utils/app-events';
 
 const isExpoGo = Constants.executionEnvironment === ExecutionEnvironment.StoreClient;
 let Notifications: typeof import('expo-notifications') | null = null;
@@ -35,12 +36,13 @@ function incoming(notification: Notification): IncomingNotice {
 
 /**
  * A notice its own community signed for this account, counted for that community unless it is the one in use (the
- * numbers on the BeanPool sheet's rows: utils/notice-counts.ts). Checked on the phone; nothing is asked of any community.
- * Never throws.
+ * numbers on the BeanPool sheet's rows: utils/notice-counts.ts), and returned, checked; null for any other. Checked on the
+ * phone; nothing is asked of any community. Never throws.
  */
-async function countForItsCommunity(n: IncomingNotice, recipient: string | null): Promise<void> {
+async function countForItsCommunity(n: IncomingNotice, recipient: string | null): Promise<Awaited<ReturnType<typeof verifiedNotice>>> {
     const notice = await verifiedNotice(n, { storage: AsyncStorage, recipient });
     if (notice) await countNotice(AsyncStorage, notice.community, notice.id);
+    return notice;
 }
 
 /**
@@ -91,7 +93,15 @@ export async function showBadgeSum(): Promise<void> {
 export async function askOtherCommunitiesNow(): Promise<void> {
     if (AppState.currentState !== 'active') return;
     try {
-        await roundWhileOpen(AsyncStorage, await loadIdentity(), phoneNotices);
+        const me = await loadIdentity();
+        // Each answer's number of the member's locked contacts copy there (utils/contacts-sync.ts): no request of its own.
+        const heard = (community: string, body: unknown) => {
+            void import('../utils/contacts-sync').then(({ contactsHeard }) => contactsHeard(me, community, body, true)).catch(() => {});
+            // Across mail waiting there (slice S4, `mail`): that community's mailbox is fetched now, into its own file. None
+            // waiting: nothing is kept of it (utils/outside-chat-live.ts roundWhereMailWaits).
+            void import('../utils/outside-chat-live').then(({ roundWhereMailWaits }) => roundWhereMailWaits(community, body)).catch(() => {});
+        };
+        await roundWhileOpen(AsyncStorage, me, phoneNotices, heard);
     } catch (e) {
         console.warn('[Notices] The other communities were not asked', e);
     }
@@ -110,13 +120,20 @@ if (!isExpoGo) {
             handleNotification: async (notification) => {
                 const recipient = (await loadIdentity().catch(() => null))?.publicKey ?? null;
                 const decision = await checkWhileOpen(incoming(notification), { storage: AsyncStorage, recipient });
-                void countForItsCommunity(incoming(notification), recipient).then(showBadgeSum);
+                void countForItsCommunity(incoming(notification), recipient).then((notice) => {
+                    void showBadgeSum();
+                    // A ring from another community this phone holds (slice S4): its across mail fetched now, into its own
+                    // file, so Chat shows the line (utils/outside-chat-live.ts roundOnRing; #3310 review F1).
+                    if (notice) void import('../utils/outside-chat-live').then(({ roundOnRing }) => roundOnRing(notice)).catch(() => {});
+                });
+                // A chat open in place reads its community again (slice S2): it has no socket of its own.
+                emitAppEvent(PUSH_RECEIVED_EVENT);
                 if (decision.kind === 'replace') {
                     postLocalNotice(decision).catch((e) => console.warn('[Push] Could not show a notification in its own words', e));
                 }
                 const show = decision.kind === 'show';
                 const pushBadge = show && !await keepsOtherCommunities(AsyncStorage);
-                return { shouldShowAlert: show, shouldPlaySound: show, shouldSetBadge: pushBadge, shouldShowBanner: show, shouldShowList: show };
+                return { shouldPlaySound: show, shouldSetBadge: pushBadge, shouldShowBanner: show, shouldShowList: show };
             },
         });
     } catch (e) {
@@ -157,6 +174,16 @@ export function registerPushInPickedLanguage(): void {
  */
 export function retryPushRegistrations(): Promise<void> {
     return registerWhereMissing(() => phonePushToken(false), Platform.OS);
+}
+
+/**
+ * The account on the phone just asked `community` to join (app/find-community.tsx, app/community-card.tsx, after Send):
+ * a phone waiting to be let in sends its token there again, even where it went for an earlier request that ended, so the
+ * yes buzzes it (web push W4; utils/push-registrations.ts `registerAfterKnock`), then the rest of
+ * {@link retryPushRegistrations}. Never asks for permission. Never throws.
+ */
+export function registerAfterKnock(community: string): Promise<void> {
+    return registerAfterKnockAt(community, () => phonePushToken(false), Platform.OS);
 }
 
 /**
@@ -213,14 +240,10 @@ async function phonePushToken(ask: boolean): Promise<string | null> {
     await SecureStore.setItemAsync(PUSH_TOKEN_STORE_KEY, token, KEY_ITEM_OPTIONS);
 
     try {
-        // Set up Android notification channel
-        if (Platform.OS === 'android') {
-            // Named in the member's language (utils/notification-channels.ts): set again with each token, so a language
-            // change renames them in the phone's settings too.
-            for (const { id, importance, ...channel } of notificationChannels()) {
-                await Notifications.setNotificationChannelAsync(id, { ...channel, importance: Notifications.AndroidImportance[importance] });
-            }
-        }
+        // Android's notification channels, named in the member's language (utils/notification-channels.ts): set again with
+        // each token, so a language change renames them in the phone's settings too. Also made before the phone's pop-up
+        // (utils/notification-permission.ts `turnOnNotifications`), which Android 13 shows only once a channel exists.
+        await setNotificationChannels(Notifications as unknown as ChannelMaker, Platform.OS === 'android');
     } catch (e) {
         // The token is had: the registration goes all the same.
         console.warn('[Push] Could not set up the notification channels', e);

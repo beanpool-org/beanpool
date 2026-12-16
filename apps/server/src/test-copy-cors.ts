@@ -24,7 +24,7 @@ import crypto from 'node:crypto';
 import { spawnSync } from 'node:child_process';
 import { readFileSync, readdirSync, statSync } from 'node:fs';
 import { join } from 'node:path';
-import { buildBoundRequestHeaders } from '@beanpool/core';
+import { audienceOf, buildBoundRequestHeaders } from '@beanpool/core';
 import { localFetch } from './keepalive-test-fetch.js';
 import { TEST_PHOTOS } from './post-test-helper.js';
 
@@ -89,13 +89,13 @@ function everyTextFileHolds(dir: string, needle: string): string[] {
 
 const copyBody = (id: string, me: Id, extra: Record<string, unknown> = {}) => ({
     id, type: 'offer', category: 'food', title: 'Tomatoes', description: 'From the garden', authorPublicKey: me.pk,
-    lat: -28.7, lng: 153.5, photos: TEST_PHOTOS, shownPrice: { beans: 20, per: 'fixed' },
+    lat: -28.7, lng: 153.5, photos: TEST_PHOTOS, shownPrice: { price_c: 2000, per: 'fixed' },
     shownFrom: { host: 'secret-valley.example', postId: 'home-1' }, ...extra,
 });
 
 async function onGlobal(member: Id, db: any): Promise<void> {
     console.log('── the preflights ──');
-    for (const [path, method] of [[POSTS, 'POST'], [`${POSTS}/update`, 'POST'], [`${POSTS}/remove`, 'POST'], [`${POSTS}/takes-questions`, 'POST'], [`${POSTS}?id=x`, 'GET'], ['/api/events/x/skip', 'POST'], ['/api/events/x/skip?date=2030-01-01', 'DELETE'], [`/api/community/membership/${member.pk}`, 'GET'], ['/api/me/unread', 'GET']] as const) {
+    for (const [path, method] of [[POSTS, 'POST'], [`${POSTS}/update`, 'POST'], [`${POSTS}/remove`, 'POST'], [`${POSTS}/takes-questions`, 'POST'], [`${POSTS}/copies/confirm`, 'POST'], [`${POSTS}?id=x`, 'GET'], ['/api/events/x/skip', 'POST'], ['/api/events/x/skip?date=2030-01-01', 'DELETE'], [`/api/community/membership/${member.pk}`, 'GET'], ['/api/me/unread', 'GET']] as const) {
         const pre = await preflight(path, method);
         assert(pre.status === 204 && acao(pre) === '*', `${method} ${path}: allowed from another origin (${pre.status}, ${acao(pre)})`);
         assert(lower(pre.headers.get('access-control-allow-methods')).includes(method.toLowerCase()), `${method} ${path}: its method is named`);
@@ -113,16 +113,16 @@ async function onGlobal(member: Id, db: any): Promise<void> {
     assert(lower(made.res.headers.get('access-control-expose-headers')).join() === 'retry-after', 'and so is the wait a 429 asks for, and no other header');
     assert(made.res.headers.get('access-control-allow-credentials') === null, 'with no credentials');
     assert(!made.body?.post?.shownFrom, 'a community the directory does not show has no line');
-    const stored = db.prepare('SELECT shown_from_host, shown_from_post_id, credits, lat, lng FROM posts WHERE id = ?').get(id) as any;
+    const stored = db.prepare('SELECT shown_from_host, shown_from_post_id, price_c, lat, lng FROM posts WHERE id = ?').get(id) as any;
     assert(stored?.shown_from_host === '' && stored?.shown_from_post_id === null, `nothing of where it came from is kept (${JSON.stringify(stored)})`);
-    assert(stored?.credits === 0, 'money stays refused: it holds 0 Beans');
+    assert(stored?.price_c === 0, 'money stays refused: it holds 0 Beans');
     const seen = await signed(member, 'GET', `${POSTS}?id=${id}`);
     assert(seen.res.status === 200 && acao(seen.res) === '*' && seen.body?.[0]?.shownCopy === true, `the read by id (${seen.res.status}, ${acao(seen.res)})`);
     const some = await signed(member, 'GET', `${POSTS}?ids=${id},${crypto.randomUUID()}`);
     assert(some.res.status === 200 && acao(some.res) === '*' && some.body?.length === 1, `the read by ids (${some.res.status}, ${acao(some.res)})`);
-    const edited = await signed(member, 'POST', `${POSTS}/update`, { id, title: 'Ripe tomatoes', credits: 500, authorPublicKey: member.pk });
+    const edited = await signed(member, 'POST', `${POSTS}/update`, { id, title: 'Ripe tomatoes', price_c: 50000, authorPublicKey: member.pk });
     assert(edited.res.status === 200 && acao(edited.res) === '*' && edited.body?.post?.title === 'Ripe tomatoes', `the edit (${edited.res.status} ${JSON.stringify(edited.body?.error ?? '')})`);
-    assert((db.prepare('SELECT credits FROM posts WHERE id = ?').get(id) as any)?.credits === 0, 'an edit from another origin moves no money');
+    assert((db.prepare('SELECT price_c FROM posts WHERE id = ?').get(id) as any)?.price_c === 0, 'an edit from another origin moves no money');
     const again = await signed(member, 'POST', POSTS, copyBody(id, member));
     assert(again.res.status === 400 && again.body?.code === 'post_id_taken' && acao(again.res) === '*', `a create on an id global holds says so in a code a browser can read (${again.res.status} ${again.body?.code}, ${acao(again.res)})`);
     const standing = await signed(member, 'GET', `/api/community/membership/${member.pk}`);
@@ -132,12 +132,12 @@ async function onGlobal(member: Id, db: any): Promise<void> {
 
     console.log('── from another site, only a copy ──');
     const plainId = crypto.randomUUID();
-    const plain = await signed(member, 'POST', POSTS, { ...copyBody(plainId, member), shownFrom: undefined, shownPrice: undefined, credits: 5 });
+    const plain = await signed(member, 'POST', POSTS, { ...copyBody(plainId, member), shownFrom: undefined, shownPrice: undefined, price_c: 500 });
     assert(plain.res.status === 403 && plain.body?.code === 'copy_only', `an ordinary post from another site is refused (${plain.res.status} ${plain.body?.code})`);
     assert(!db.prepare('SELECT 1 FROM posts WHERE id = ?').get(plainId), 'and nothing was stored');
-    const fromNext = await signed(member, 'POST', POSTS, { ...copyBody(plainId, member), shownFrom: undefined, shownPrice: undefined, credits: 5 }, 'https://next.example', 'same-site');
+    const fromNext = await signed(member, 'POST', POSTS, { ...copyBody(plainId, member), shownFrom: undefined, shownPrice: undefined, price_c: 500 }, 'https://next.example', 'same-site');
     assert(fromNext.res.status === 403, `a neighbour under one domain is another origin all the same (${fromNext.res.status})`);
-    const own = await signed(member, 'POST', POSTS, { ...copyBody(plainId, member), shownFrom: undefined, shownPrice: undefined, credits: 0 }, BASE, 'same-origin');
+    const own = await signed(member, 'POST', POSTS, { ...copyBody(plainId, member), shownFrom: undefined, shownPrice: undefined, price_c: 0 }, BASE, 'same-origin');
     assert(own.res.status === 200 && !own.body?.post?.shownCopy, `global's own web app posts as it always has (${own.res.status} ${JSON.stringify(own.body?.error ?? '')})`);
     const noSite = await signed(member, 'POST', `${POSTS}/update`, { id: plainId, title: 'From a script', authorPublicKey: member.pk }, null);
     assert(noSite.res.status === 200, `a phone sends no Origin, and is as it was (${noSite.res.status})`);
@@ -155,6 +155,11 @@ async function onGlobal(member: Id, db: any): Promise<void> {
     assert(readBoth.res.status === 403, `and a read that takes one along (${readBoth.res.status})`);
     const skipOther = await signed(member, 'POST', `/api/events/${plainId}/skip`, { date: '2030-01-04' });
     assert(skipOther.res.status === 403, `and a date of it (${skipOther.res.status})`);
+    // The daily word that the copies are still in step (engine/copy-lease.ts): a browser at the member's community sends it too.
+    const confirmCopy = await signed(member, 'POST', `${POSTS}/copies/confirm`, { ids: [id] });
+    assert(confirmCopy.res.status === 200 && confirmCopy.body?.confirmed === 1 && acao(confirmCopy.res) === '*', `a confirm of the copy opens from another site (${confirmCopy.res.status}, ${acao(confirmCopy.res)})`);
+    const confirmOther = await signed(member, 'POST', `${POSTS}/copies/confirm`, { ids: [id, plainId] });
+    assert(confirmOther.res.status === 403, `and one that takes an ordinary post along is refused (${confirmOther.res.status})`);
     // The driver binds a list as its items, so `[x]` reaches post x as `x` does. The guard can't read that as "names no post".
     const rowOf = () => db.prepare('SELECT title, status FROM posts WHERE id = ?').get(plainId) as { title: string; status: string };
     const asFound = rowOf();
@@ -200,7 +205,9 @@ async function onGlobal(member: Id, db: any): Promise<void> {
     assert(stranger.res.status >= 400 && stranger.res.status < 500, `a key that is not the body's author is refused (${stranger.res.status})`);
     const forged = await localFetch(`${BASE}${POSTS}`, {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json', Origin: ORIGIN, 'Sec-Fetch-Site': 'cross-site', 'x-public-key': member.pk, 'x-signature': 'AAAA', 'x-timestamp': String(Date.now()), 'x-nonce': 'n'.repeat(32) },
+        headers: { 'Content-Type': 'application/json', Origin: ORIGIN, 'Sec-Fetch-Site': 'cross-site', 'x-public-key': member.pk, 'x-signature': 'AAAA', 'x-timestamp': String(Date.now()), 'x-nonce': 'n'.repeat(32),
+            // Signed for this node (format 2), so what is refused is the signature: with no host it is the old shape, 426 (CUT4).
+            'x-signed-for': audienceOf(BASE) ?? 'localhost' },
         body: JSON.stringify(copyBody(crypto.randomUUID(), member)),
     });
     await forged.text();
@@ -229,13 +236,13 @@ async function onGlobal(member: Id, db: any): Promise<void> {
 }
 
 async function onLocal(member: Id): Promise<void> {
-    for (const [path, method] of [[POSTS, 'POST'], [`${POSTS}/update`, 'POST'], [`${POSTS}/remove`, 'POST'], [`${POSTS}/takes-questions`, 'POST'], [`${POSTS}?id=x`, 'GET'], ['/api/events/x/skip', 'POST'], [`/api/community/membership/${member.pk}`, 'GET'], ['/api/me/unread', 'GET']] as const) {
+    for (const [path, method] of [[POSTS, 'POST'], [`${POSTS}/update`, 'POST'], [`${POSTS}/remove`, 'POST'], [`${POSTS}/takes-questions`, 'POST'], [`${POSTS}/copies/confirm`, 'POST'], [`${POSTS}?id=x`, 'GET'], ['/api/events/x/skip', 'POST'], [`/api/community/membership/${member.pk}`, 'GET'], ['/api/me/unread', 'GET']] as const) {
         const pre = await preflight(path, method);
         assert(acao(pre) === null && pre.headers.get('access-control-allow-headers') === null, `${method} ${path}: a local community allows no other origin (${acao(pre)})`);
     }
     const made = await signed(member, 'POST', POSTS, copyBody(crypto.randomUUID(), member));
     assert(acao(made.res) === null, `a signed create from another origin is not readable there: the browser refuses it (${made.res.status}, ${acao(made.res)})`);
-    const own = await signed(member, 'POST', POSTS, { ...copyBody(crypto.randomUUID(), member), shownFrom: undefined, shownPrice: undefined, credits: 0 }, BASE, 'same-origin');
+    const own = await signed(member, 'POST', POSTS, { ...copyBody(crypto.randomUUID(), member), shownFrom: undefined, shownPrice: undefined, price_c: 0 }, BASE, 'same-origin');
     assert(own.body?.code !== 'copy_only', `its own web app is as it was (${own.res.status})`);
     const unrefused = await signed(member, 'POST', `${POSTS}/update`, { id: 'x', title: 'y', authorPublicKey: member.pk });
     assert(unrefused.body?.code !== 'copy_only', 'the guard never runs here: nothing was opened for it to hold');

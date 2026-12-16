@@ -8,10 +8,12 @@ import { BringBackMemberWizard } from './BringBackMemberWizard';
 import { OffboardMemberWizard } from './OffboardMemberWizard';
 import { ModalBackdrop } from '../common/ModalBackdrop';
 import { useTimeout } from '../../lib/use-timeout';
-import { emergencySuspendMember, liftMemberSuspension, fetchNodeDecisionsOn, fetchAdminDecisions, fetchRekeyStatusApi } from '../../lib/node-client';
+import { emergencySuspendMember, liftMemberSuspension, fetchNodeDecisionsOn, fetchAdminDecisions, fetchRekeyStatusApi, fetchBranchPruneFigures, fetchRetireCheck, retireEmptyDuplicate, bringBackRetiredMember, fetchMemberStanding } from '../../lib/node-client';
 import { MemberKnownFloorPanel, type KnownFloorException } from './MemberKnownFloorPanel';
+import { MemberVoucherPanel } from './MemberVoucherPanel';
 import { FreshProofBox, useFreshProof } from '../common/FreshProofBox';
 import { t } from '../../lib/fresh-proof';
+import { flagHeading } from '../../lib/flag-words';
 
 /** The node demands a reason of at least this many characters; members see it on the vote. */
 export const MIN_SUSPEND_REASON = 10;
@@ -22,10 +24,8 @@ export interface MemberModalItem {
     publicKey?: string;
     pubkey?: string;
     platform?: string;
-    canVouch?: boolean;
     standing?: string;
     nodeRole?: MemberNodeRole | null;
-    vouched_by_pubkey?: string;
     joinedAt?: string;
     joined_at?: string;
     lastActiveAt?: string;
@@ -46,9 +46,7 @@ interface MemberDetailModalProps {
     profiles?: Record<string, unknown>[];
     flags?: MemberFlag[];
     members?: any[];
-    accounts?: Array<{ publicKey?: string; pubkey?: string; balance?: number | string }> | Record<string, { balance?: number | string }> | null;
     isFrozen: boolean;
-    isVoucher?: boolean;
     isOperator?: boolean;
     nodeRole?: MemberNodeRole | null;
     /** The role of whoever is viewing this member's profile ('owner' | 'admin' | 'moderator' | null). */
@@ -57,8 +55,11 @@ interface MemberDetailModalProps {
     ownerCount?: number;
     /** True if this member is the community's only owner. */
     isSoleOwner?: boolean;
-    onToggleFreeze: (pubkey: string) => void;
-    onToggleVouch?: (pubkey: string, isCurrentlyVoucher: boolean) => void;
+    /**
+     * Freeze (`freeze` true) or unfreeze the member's credit. Answers the freeze the node holds once it is done, read back
+     * from the node (null when it could not be read); rejects with the node's words when it refuses.
+     */
+    onToggleFreeze: (pubkey: string, freeze: boolean) => Promise<boolean | null> | void;
     onToggleOperator?: (pubkey: string, isCurrentlyOperator: boolean) => void;
     /** `code`: an owner's fresh proof, when the node asked it for an owner's or admin's role (FreshProofRequiredError). */
     onGrantNodeRole?: (pubkey: string, role: MemberNodeRole, code?: string) => Promise<void>;
@@ -67,8 +68,7 @@ interface MemberDetailModalProps {
     onPrune?: (pubkey: string, code?: string) => void | Promise<void>;
     onPruneBranch?: (pubkey: string, code?: string) => Promise<void>;
     nodeUrl?: string;
-    adminPassword?: string;
-    tfaToken?: string;
+    credential?: string;
     currentAdminPubkey?: string;
     hasKeyAuth?: boolean;
     onRekeySuccess?: (newPubkey: string) => void;
@@ -85,24 +85,20 @@ export function MemberDetailModal({
     profiles = [],
     flags = [],
     members = [],
-    accounts,
-    isFrozen,
-    isVoucher,
+    isFrozen: isFrozenProp,
     isOperator,
     nodeRole,
     viewerRole,
     ownerCount,
     isSoleOwner,
     onToggleFreeze,
-    onToggleVouch,
     onToggleOperator,
     onGrantNodeRole,
     onRevokeNodeRole,
     onPrune,
     onPruneBranch,
     nodeUrl,
-    adminPassword,
-    tfaToken,
+    credential,
     currentAdminPubkey,
     hasKeyAuth,
     onRekeySuccess,
@@ -113,7 +109,6 @@ export function MemberDetailModal({
 }: MemberDetailModalProps) {
     const [copiedPubkey, setCopiedPubkey] = useState(false);
     const copiedPubkeyTimer = useTimeout();
-    const [revokedVouch, setRevokedVouch] = useState(false);
     const [showPruneConfirm, setShowPruneConfirm] = useState(false);
     const [showPruneBranch, setShowPruneBranch] = useState(false);
     const [showRekeyWizard, setShowRekeyWizard] = useState(false);
@@ -131,10 +126,28 @@ export function MemberDetailModal({
     const [suspendError, setSuspendError] = useState<string | null>(null);
     const [suspendDone, setSuspendDone] = useState<string | null>(null);
     const [localStatus, setLocalStatus] = useState<string | undefined>(undefined);
+    // The credit freeze as the node last said (the roster's, then each change's read-back), never flipped on a press.
+    const [isFrozen, setIsFrozen] = useState(isFrozenProp);
+    useEffect(() => setIsFrozen(isFrozenProp), [isFrozenProp]);
+    const [freezeBusy, setFreezeBusy] = useState(false);
+    const [freezeNote, setFreezeNote] = useState<string | null>(null);
+    const [freezeError, setFreezeError] = useState<string | null>(null);
+    // Retire an empty duplicate (an owner, by their own key; no vote): whether the node allows it for this member now,
+    // and the member's retired mark as the node holds it.
+    const [retireAllowed, setRetireAllowed] = useState(false);
+    const [showRetire, setShowRetire] = useState(false);
+    const [retireBusy, setRetireBusy] = useState(false);
+    const [retireNote, setRetireNote] = useState<string | null>(null);
+    const [retireError, setRetireError] = useState<string | null>(null);
+    const [localRetiredAt, setLocalRetiredAt] = useState<string | null | undefined>(undefined);
+    // Freezing an owner from a stale phone hand-off asks the phone's unlock again (server stepUpIfOwnerOnly 'freeze').
+    const freezeProof = useFreshProof();
 
     const pubkey = member?.publicKey || member?.pubkey || '';
     const memberStatus = localStatus ?? (member?.status ? String(member.status) : 'active');
     const isSuspended = memberStatus === 'disabled' || memberStatus === 'suspended';
+    const retiredAt = localRetiredAt !== undefined ? localRetiredAt : (typeof member?.retiredAt === 'string' ? member.retiredAt : null);
+    const isRetired = memberStatus === 'disabled' && !!retiredAt;
     const canSuspendHere = Boolean(nodeUrl) && (memberStatus === 'active' || isSuspended);
     const suspendReasonTrimmed = suspendReason.trim();
 
@@ -158,7 +171,7 @@ export function MemberDetailModal({
         let live = true;
         Promise.all([
             fetchNodeDecisionsOn(nodeUrl),
-            fetchAdminDecisions(nodeUrl, adminPassword, tfaToken).catch(() => []),
+            fetchAdminDecisions(nodeUrl, credential).catch(() => []),
         ]).then(([votesOn, decisions]) => {
             if (!live) return;
             const inGrace = decisions.find((d) => d.effect === 'remove_member' && d.status === 'execution_pending_grace' && d.subject === pubkey);
@@ -167,16 +180,16 @@ export function MemberDetailModal({
             setDoors({ votesOn, settlesRemoval: !!inGrace, decidedByOwner: !!inGrace?.ownerDecisionCarriedAt, pausedRole });
         });
         return () => { live = false; };
-    }, [nodeUrl, pubkey, adminPassword, tfaToken]);
+    }, [nodeUrl, pubkey, credential]);
     useEffect(() => {
         setBroughtBackHere(null);
         if (!nodeUrl || !pubkey) return;
         let live = true;
-        fetchRekeyStatusApi(nodeUrl, pubkey, adminPassword, tfaToken)
+        fetchRekeyStatusApi(nodeUrl, pubkey, credential)
             .then((s) => { if (live) setBroughtBackHere(typeof s?.communityCopy?.kept === 'boolean' ? s.communityCopy.kept : null); })
             .catch(() => { /* the line stays away; the wizard reads it again */ });
         return () => { live = false; };
-    }, [nodeUrl, pubkey, adminPassword, tfaToken, showBringBack]);
+    }, [nodeUrl, pubkey, credential, showBringBack]);
     // A row stored under another spelling of a key is no member's account (the server's isMemberKeySpelling): Prune tidies it
     // away wherever the community votes, as the node itself tells an operator to.
     const strayRow = !!pubkey && !/^[0-9a-f]{64}$/.test(pubkey);
@@ -186,7 +199,7 @@ export function MemberDetailModal({
 
     const handlePrune = async (code?: string) => {
         try {
-            await onPrune?.(pubkey, ...(code ? [code] : []));
+            await onPrune?.(pubkey, code);
             pruneProof.close();
         } catch (e) {
             pruneProof.checkError(e, (c) => handlePrune(c), code);
@@ -198,7 +211,7 @@ export function MemberDetailModal({
         setSuspendBusy(true);
         setSuspendError(null);
         try {
-            const res = await emergencySuspendMember(nodeUrl, pubkey, suspendReasonTrimmed, adminPassword, tfaToken, ...(code ? [code] : []));
+            const res = await emergencySuspendMember(nodeUrl, pubkey, suspendReasonTrimmed, credential, code);
             suspendProof.close();
             const closes = res.decision?.closesAt ? new Date(res.decision.closesAt).toLocaleDateString() : 'in 7 days';
             setLocalStatus('disabled');
@@ -228,7 +241,7 @@ export function MemberDetailModal({
         setSuspendBusy(true);
         setSuspendError(null);
         try {
-            await liftMemberSuspension(nodeUrl, pubkey, adminPassword, tfaToken);
+            await liftMemberSuspension(nodeUrl, pubkey, credential);
             setLocalStatus('active');
             setSuspendDone('Suspension lifted. Any open vote about it has closed.');
             onSuspensionChanged?.();
@@ -236,6 +249,93 @@ export function MemberDetailModal({
             setSuspendError(e instanceof Error ? e.message : 'Failed to lift the suspension');
         } finally {
             setSuspendBusy(false);
+        }
+    };
+
+    // Whether the node lets this viewer retire this member as an empty duplicate now: asked only of an owner and an active
+    // person's account (never the node's own SYSTEM row, "System Node Operator", nor any row under another key spelling,
+    // which the node refuses as no person's); the node answers no for anyone else and for an account that holds or did anything.
+    useEffect(() => {
+        setRetireAllowed(false);
+        if (!nodeUrl || !pubkey || strayRow || memberStatus !== 'active' || viewerRole !== 'owner') return;
+        let live = true;
+        fetchRetireCheck(nodeUrl, pubkey, credential).then((r) => { if (live) setRetireAllowed(r.allowed); }).catch(() => { });
+        return () => { live = false; };
+    }, [nodeUrl, pubkey, strayRow, credential, memberStatus, viewerRole]);
+
+    // After Retire or Bring back: the member's status and mark as the node now holds them.
+    const readBackStanding = async () => {
+        const standing = nodeUrl ? await fetchMemberStanding(nodeUrl, pubkey, credential).catch(() => null) : null;
+        if (standing) {
+            setLocalStatus(standing.status);
+            setLocalRetiredAt(standing.retiredAt);
+        }
+        return standing;
+    };
+
+    const handleRetire = async () => {
+        if (!nodeUrl) return;
+        setRetireBusy(true);
+        setRetireError(null);
+        setRetireNote(null);
+        try {
+            await retireEmptyDuplicate(nodeUrl, pubkey, credential);
+            const standing = await readBackStanding();
+            setShowRetire(false);
+            setRetireNote(standing?.retiredAt
+                ? `Retired ${displayName} as an empty duplicate. No vote opened and nothing was deleted; Bring back undoes it.`
+                : 'Sent. The node’s answer could not be read back; refresh to see it.');
+            onSuspensionChanged?.();
+        } catch (e: unknown) {
+            setRetireError(e instanceof Error ? e.message : 'The account was not retired.');
+        } finally {
+            setRetireBusy(false);
+        }
+    };
+
+    const handleBringBackRetired = async () => {
+        if (!nodeUrl) return;
+        setRetireBusy(true);
+        setRetireError(null);
+        setRetireNote(null);
+        try {
+            await bringBackRetiredMember(nodeUrl, pubkey, credential);
+            const standing = await readBackStanding();
+            setRetireNote(standing && !standing.retiredAt
+                ? `Brought back: ${displayName} is active again.`
+                : 'Sent. The node’s answer could not be read back; refresh to see it.');
+            onSuspensionChanged?.();
+        } catch (e: unknown) {
+            setRetireError(e instanceof Error ? e.message : 'The account was not brought back.');
+        } finally {
+            setRetireBusy(false);
+        }
+    };
+
+    // Freeze / Unfreeze: disabled while the node answers, then the freeze the node holds and one line saying so; a refusal
+    // in the node's words (your own account, an owner), and the phone's unlock again in the fresh-proof box. A refusal
+    // changes nothing on the page (the deciding review of #3121: a refused freeze showed as "Frozen").
+    const handleFreeze = async () => {
+        const want = !isFrozen;
+        setFreezeBusy(true);
+        setFreezeError(null);
+        setFreezeNote(null);
+        freezeProof.close();
+        try {
+            const now = await onToggleFreeze(pubkey, want);
+            if (now === true || now === false) {
+                setIsFrozen(now);
+                setFreezeNote(now
+                    ? `Frozen: ${displayName} can't use credit until someone unfreezes it.`
+                    : `Unfrozen: ${displayName} can use their credit again.`);
+            } else if (now === null) {
+                setFreezeNote('Sent. The node’s answer could not be read back; refresh to see it.');
+            }
+        } catch (e: unknown) {
+            if (freezeProof.checkError(e, () => handleFreeze())) return;
+            setFreezeError(e instanceof Error && e.message ? e.message : 'The freeze was not changed.');
+        } finally {
+            setFreezeBusy(false);
         }
     };
     const [localRole, setLocalRole] = useState<MemberNodeRole | null>(
@@ -258,17 +358,19 @@ export function MemberDetailModal({
     const effectiveViewerRole: MemberNodeRole | null = viewerRole !== undefined ? viewerRole : 'owner';
 
     // Counts the OTHER owners, and lets this member's live role stand for them: the members list and ownerCount were
-    // loaded before any grant made in this panel, so this member's own row in them can be stale.
+    // loaded before any grant made in this panel, so this member's own row in them can be stale. The node's count
+    // (ownerCount: MembersModule reads it from the node's counts) before the list, which holds only the pages read so
+    // far (capacity fix 3): another owner off page 1 is still another owner.
     const effectiveIsSoleOwner = useMemo(() => {
         if (currentRole !== 'owner') return false;
         if (typeof isSoleOwner === 'boolean') return isSoleOwner;
-        if (Array.isArray(members) && members.length > 0) {
-            const others = members.filter((m) => m && (m.publicKey || m.pubkey) !== pubkey && (m.nodeRole || m.role) === 'owner').length;
-            return others === 0;
-        }
         if (typeof ownerCount === 'number') {
             const listedRole = (nodeRole ?? (member?.nodeRole as MemberNodeRole | null | undefined)) || null;
             return ownerCount - (listedRole === 'owner' ? 1 : 0) <= 0;
+        }
+        if (Array.isArray(members) && members.length > 0) {
+            const others = members.filter((m) => m && (m.publicKey || m.pubkey) !== pubkey && (m.nodeRole || m.role) === 'owner').length;
+            return others === 0;
         }
         return true;
     }, [currentRole, isSoleOwner, ownerCount, members, pubkey, nodeRole, member?.nodeRole]);
@@ -345,7 +447,7 @@ export function MemberDetailModal({
         setRoleError(null);
         setRoleSuccess(null);
         try {
-            await onGrantNodeRole(pubkey, targetRole, ...(code ? [code] : []));
+            await onGrantNodeRole(pubkey, targetRole, code);
             roleProof.close();
             setLocalRole(targetRole);
             setRoleSuccess(`Granted ${targetRole} role successfully`);
@@ -368,7 +470,7 @@ export function MemberDetailModal({
         setRoleError(null);
         setRoleSuccess(null);
         try {
-            await onRevokeNodeRole(pubkey, role, ...(code ? [code] : []));
+            await onRevokeNodeRole(pubkey, role, code);
             roleProof.close();
             setLocalRole(null);
             setRoleSuccess(`Revoked ${role} role successfully`);
@@ -386,7 +488,7 @@ export function MemberDetailModal({
     };
 
     // Calculate synthetic or real trust metrics
-    const trustScore = isFrozen ? 12 : activeMemberFlags.length > 0 ? 38 : member?.canVouch ? 96 : 78;
+    const trustScore = isFrozen ? 12 : activeMemberFlags.length > 0 ? 38 : 78;
 
     return (
         <ModalBackdrop onClose={onClose} className="fixed inset-0 overflow-y-auto bg-black/80 backdrop-blur-md flex items-center justify-center p-4 z-50 animate-fade-in font-sans">
@@ -464,7 +566,7 @@ export function MemberDetailModal({
                 </div>
 
                 {/* Standing & Trust Score Grid */}
-                <div className="grid grid-cols-3 gap-3 text-xs">
+                <div className="grid grid-cols-2 gap-3 text-xs">
                     <div className="bg-nature-900/60 border border-nature-800/80 p-3 rounded-xl space-y-1">
                         <span className="text-[10px] text-nature-400 block font-semibold uppercase">Account Standing</span>
                         <span className={`font-mono font-bold text-xs uppercase ${
@@ -485,36 +587,14 @@ export function MemberDetailModal({
                         </div>
                     </div>
 
-                    <div className="bg-nature-900/60 border border-nature-800/80 p-3 rounded-xl space-y-1">
-                        <span className="text-[10px] text-nature-400 block font-semibold uppercase">Vouch Right</span>
-                        <span className={`font-mono font-bold text-xs ${
-                            isFrozen ? 'text-red-400' : isVoucher ? 'text-emerald-400 font-extrabold' : 'text-nature-300'
-                        }`}>
-                            {isFrozen ? 'REVOKED' : isVoucher ? 'VOUCHER' : 'STANDARD'}
-                        </span>
-                    </div>
                 </div>
 
-                {/* Vouch Lineage & Network Position */}
+                {/* Joined and last active */}
                 <div className="bg-nature-900/80 border border-nature-800 p-4 rounded-2xl space-y-3 text-xs">
                     <span className="text-[10px] font-extrabold uppercase font-mono tracking-wider text-nature-400 block">
-                        Network Vouch Lineage
+                        Activity
                     </span>
                     <div className="space-y-2">
-                        <div className="flex flex-wrap items-center justify-between gap-x-2 text-nature-300">
-                            <span className="text-nature-400">Vouched By:</span>
-                            <span className="font-mono font-semibold text-white">
-                                {member?.vouched_by_pubkey
-                                    ? getMemberDisplayName({ pubkey: member.vouched_by_pubkey }, profiles)
-                                    : 'System Genesis (Root Node)'}
-                            </span>
-                        </div>
-                        <div className="flex flex-wrap items-center justify-between gap-x-2 text-nature-300">
-                            <span className="text-nature-400">Direct Vouched Downstream:</span>
-                            <span className="font-mono font-bold text-emerald-400">
-                                {isVoucher ? '3 Members' : '0 Members'}
-                            </span>
-                        </div>
                         <div className="flex flex-wrap items-center justify-between gap-x-2 text-nature-300">
                             <span className="text-nature-400">Joined Date:</span>
                             <span className="font-mono text-nature-200">
@@ -656,7 +736,7 @@ export function MemberDetailModal({
                             {activeMemberFlags.map((flag: MemberFlag, idx: number) => (
                                 <div key={idx} className="p-2.5 bg-red-950/60 border border-red-900/60 rounded-xl text-xs space-y-1">
                                     <div className="flex items-center justify-between">
-                                        <span className="font-mono font-bold text-red-300 uppercase text-[10px]">{flag.type}</span>
+                                        <span className="font-bold text-red-300 text-[11px] break-words min-w-0">{flagHeading(flag)}</span>
                                         <span className="px-1.5 py-0.5 rounded bg-bp-danger-fill text-bp-danger-on font-mono text-[9px] uppercase font-bold">
                                             {flag.severity || 'ALERT'}
                                         </span>
@@ -676,21 +756,67 @@ export function MemberDetailModal({
                 {/* Action Controls */}
                 <div className="space-y-3 border-t border-nature-800 pt-4">
                     {nodeUrl && pubkey && memberStatus === 'active' && (
-                        <MemberKnownFloorPanel
-                            nodeUrl={nodeUrl}
-                            pubkey={pubkey}
-                            displayName={displayName}
-                            adminPassword={adminPassword}
-                            tfaToken={tfaToken}
-                            onChanged={onKnownFloorChanged}
-                        />
+                        <>
+                            <MemberKnownFloorPanel
+                                nodeUrl={nodeUrl}
+                                pubkey={pubkey}
+                                displayName={displayName}
+                                credential={credential}
+                                onChanged={onKnownFloorChanged}
+                            />
+                            <MemberVoucherPanel
+                                nodeUrl={nodeUrl}
+                                pubkey={pubkey}
+                                displayName={displayName}
+                                credential={credential}
+                            />
+                        </>
                     )}
                     {canSuspendHere && (
                         <div className="p-3 rounded-2xl bg-nature-900/60 border border-nature-800 space-y-2 text-xs" data-testid="suspend-panel">
                             {suspendDone && <p className="m-0 text-emerald-300 font-semibold">{suspendDone}</p>}
                             {suspendError && <p className="m-0 text-red-300 font-semibold">{suspendError}</p>}
                             <FreshProofBox proof={suspendProof} testId="suspend-proof" />
-                            {isSuspended ? (
+                            {retireNote && <p className="m-0 text-emerald-300 font-semibold" data-testid="retire-note">{retireNote}</p>}
+                            {retireError && <p className="m-0 text-red-300 font-semibold" data-testid="retire-error">{retireError}</p>}
+                            {isRetired ? (
+                                <div className="flex flex-wrap items-center justify-between gap-2">
+                                    <span className="text-nature-300 font-semibold" data-testid="retired-state">🗄️ Retired (empty duplicate)</span>
+                                    {viewerRole === 'owner' && (
+                                        <button
+                                            onClick={handleBringBackRetired}
+                                            disabled={retireBusy}
+                                            data-testid="bring-back-retired"
+                                            className="px-3 py-2 rounded-xl font-bold border bg-bp-chip-ok-tint text-bp-chip-ok-ink border-emerald-800 hover:opacity-90 text-[11px] disabled:opacity-50"
+                                        >
+                                            {retireBusy ? 'Bringing back…' : 'Bring back'}
+                                        </button>
+                                    )}
+                                </div>
+                            ) : showRetire ? (
+                                <div className="space-y-2" data-testid="retire-confirm">
+                                    <p className="m-0 text-nature-300">
+                                        Retires <strong>{displayName}</strong> now as an empty duplicate: no vote, nothing deleted. They can't sign
+                                        in or act, and leave the member list and counts. Bring back undoes it.
+                                    </p>
+                                    <div className="flex flex-wrap justify-end gap-2">
+                                        <button
+                                            onClick={() => { setShowRetire(false); setRetireError(null); }}
+                                            disabled={retireBusy}
+                                            className="px-3 py-1.5 rounded-lg bg-nature-800 hover:bg-nature-700 text-white font-semibold text-[11px]"
+                                        >
+                                            Cancel
+                                        </button>
+                                        <button
+                                            onClick={handleRetire}
+                                            disabled={retireBusy}
+                                            className="px-3 py-1.5 rounded-lg bg-bp-gold-fill hover:bg-bp-gold-hover text-bp-gold-on font-bold text-[11px] disabled:opacity-50"
+                                        >
+                                            {retireBusy ? 'Retiring…' : 'Retire now'}
+                                        </button>
+                                    </div>
+                                </div>
+                            ) : isSuspended ? (
                                 <div className="flex flex-wrap items-center justify-between gap-2">
                                     <span className="text-amber-300 font-semibold">⏸️ Suspended</span>
                                     <button
@@ -760,12 +886,24 @@ export function MemberDetailModal({
                                                 ? 'Suspend now: members then vote, but no vote removes an owner or admin, so it lifts when the vote closes.'
                                                 : 'Suspend now: the community then votes on removing them.'}
                                     </span>
-                                    <button
-                                        onClick={() => { setShowSuspend(true); setSuspendDone(null); }}
-                                        className="px-3 py-2 rounded-xl font-bold border bg-bp-chip-warn-tint hover:opacity-90 text-bp-chip-warn-ink border-amber-800/80 text-[11px] whitespace-nowrap"
-                                    >
-                                        ⏸️ Suspend
-                                    </button>
+                                    <div className="flex flex-wrap gap-2">
+                                        {retireAllowed && (
+                                            <button
+                                                onClick={() => { setShowRetire(true); setRetireNote(null); setRetireError(null); }}
+                                                data-testid="retire-button"
+                                                title="An account made in error that holds and did nothing: no vote, nothing deleted"
+                                                className="px-3 py-2 rounded-xl font-bold border bg-nature-900 hover:bg-nature-800 text-nature-200 border-nature-600 text-[11px] whitespace-nowrap"
+                                            >
+                                                🗄️ Retire empty duplicate
+                                            </button>
+                                        )}
+                                        <button
+                                            onClick={() => { setShowSuspend(true); setSuspendDone(null); }}
+                                            className="px-3 py-2 rounded-xl font-bold border bg-bp-chip-warn-tint hover:opacity-90 text-bp-chip-warn-ink border-amber-800/80 text-[11px] whitespace-nowrap"
+                                        >
+                                            ⏸️ Suspend
+                                        </button>
+                                    </div>
                                 </div>
                             )}
                         </div>
@@ -796,20 +934,6 @@ export function MemberDetailModal({
                         </div>
                     ) : (
                         <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
-                            <button
-                                disabled={isFrozen}
-                                onClick={() => onToggleVouch?.(pubkey, !!isVoucher)}
-                                className={`px-3 py-2 rounded-xl font-bold transition-all border text-[11px] ${
-                                    isFrozen
-                                        ? 'opacity-50 cursor-not-allowed bg-nature-900 text-nature-500 border-nature-800'
-                                        : isVoucher
-                                        ? 'bg-bp-chip-warn-tint text-bp-chip-warn-ink border-amber-800/80 hover:opacity-90'
-                                        : 'bg-bp-chip-ok-tint text-bp-chip-ok-ink border-emerald-800 hover:opacity-90'
-                                }`}
-                            >
-                                {isVoucher ? 'Demote' : '🛡️ Promote'}
-                            </button>
-
                             {onToggleOperator && (
                                 <button
                                     disabled={isFrozen}
@@ -827,16 +951,21 @@ export function MemberDetailModal({
                                 </button>
                             )}
 
-                            <button
-                                onClick={() => onToggleFreeze(pubkey)}
-                                className={`px-3 py-2 rounded-xl font-bold transition-all border text-[11px] ${
-                                    isFrozen
-                                        ? 'bg-bp-commit-fill hover:bg-bp-commit-hover text-bp-commit-on border-bp-commit-fill'
-                                        : 'bg-bp-gold-fill hover:bg-bp-gold-hover text-bp-gold-on border-bp-gold-fill'
-                                }`}
-                            >
-                                <span>{isFrozen ? '🟢 Unfreeze' : '🛑 Freeze'}</span>
-                            </button>
+                            <span className="flex items-center gap-2">
+                                {isFrozen && <span className="text-red-300 font-semibold text-[11px]" data-testid="frozen-state">🧊 Frozen</span>}
+                                <button
+                                    onClick={() => { void handleFreeze(); }}
+                                    disabled={freezeBusy || !pubkey}
+                                    data-testid="freeze-button"
+                                    className={`px-3 py-2 rounded-xl font-bold transition-all border text-[11px] disabled:opacity-50 disabled:cursor-wait ${
+                                        isFrozen
+                                            ? 'bg-bp-commit-fill hover:bg-bp-commit-hover text-bp-commit-on border-bp-commit-fill'
+                                            : 'bg-bp-gold-fill hover:bg-bp-gold-hover text-bp-gold-on border-bp-gold-fill'
+                                    }`}
+                                >
+                                    <span>{freezeBusy ? (isFrozen ? 'Unfreezing…' : 'Freezing…') : isFrozen ? '🟢 Unfreeze' : '🛑 Freeze'}</span>
+                                </button>
+                            </span>
 
                             <button
                                 disabled={isFrozen}
@@ -851,7 +980,7 @@ export function MemberDetailModal({
                                 <span>🔑 Re-Key</span>
                             </button>
 
-                            <button
+                            {!isRetired && <button
                                 disabled={isFrozen}
                                 onClick={() => setShowBringBack(true)}
                                 className={`px-3 py-2 rounded-xl font-bold transition-all border text-[11px] ${
@@ -863,7 +992,7 @@ export function MemberDetailModal({
                                 data-testid="bring-back-button"
                             >
                                 <span>↩️ Bring back</span>
-                            </button>
+                            </button>}
 
                             {mayOffboard && (
                                 <button
@@ -899,6 +1028,9 @@ export function MemberDetailModal({
                             )}
                         </div>
                     )}
+                    {freezeNote && <p className="m-0 text-[11px] text-emerald-300 font-semibold" data-testid="freeze-note">{freezeNote}</p>}
+                    {freezeError && <p className="m-0 text-[11px] text-red-300 font-semibold" role="alert" data-testid="freeze-error">{freezeError}</p>}
+                    <FreshProofBox proof={freezeProof} testId="freeze-proof" />
                     {broughtBackHere !== null && (
                         <p className="m-0 text-[11px] text-nature-400" data-testid="can-be-brought-back">
                             {broughtBackHere ? 'Can be brought back by this community: yes.' : 'Can be brought back by this community: no.'}
@@ -917,10 +1049,9 @@ export function MemberDetailModal({
             {showPruneBranch && (
                 <PruneBranchModal
                     rootMember={member as any}
-                    members={members}
-                    accounts={accounts}
+                    loadFigures={(pk) => fetchBranchPruneFigures(nodeUrl || (typeof window !== 'undefined' ? window.location.origin : ''), pk, credential)}
                     onConfirm={async (pk, code) => {
-                        await onPruneBranch?.(pk, ...(code ? [code] : []));
+                        await onPruneBranch?.(pk, code);
                         onClose();
                     }}
                     onClose={() => setShowPruneBranch(false)}
@@ -931,8 +1062,7 @@ export function MemberDetailModal({
                 <BringBackMemberWizard
                     member={{ publicKey: pubkey, callsign: member?.callsign ? String(member.callsign) : displayName }}
                     nodeUrl={nodeUrl || (typeof window !== 'undefined' ? window.location.origin : '')}
-                    adminPassword={adminPassword}
-                    tfaToken={tfaToken}
+                    credential={credential}
                     onRekeyInstead={() => { setShowBringBack(false); setShowRekeyWizard(true); }}
                     onClose={() => setShowBringBack(false)}
                 />
@@ -947,8 +1077,7 @@ export function MemberDetailModal({
                         avatarUrl: member?.avatarUrl ? String(member.avatarUrl) : undefined,
                     }}
                     nodeUrl={nodeUrl || (typeof window !== 'undefined' ? window.location.origin : '')}
-                    adminPassword={adminPassword}
-                    tfaToken={tfaToken}
+                    credential={credential}
                     onSuccess={(newPk) => {
                         onRekeySuccess?.(newPk);
                     }}
@@ -965,8 +1094,7 @@ export function MemberDetailModal({
                         avatarUrl: member?.avatarUrl ? String(member.avatarUrl) : undefined,
                     }}
                     nodeUrl={nodeUrl || (typeof window !== 'undefined' ? window.location.origin : '')}
-                    adminPassword={adminPassword}
-                    tfaToken={tfaToken}
+                    credential={credential}
                     hasKeyAuth={hasKeyAuth}
                     currentAdminPubkey={currentAdminPubkey}
                     onSuccess={() => {

@@ -150,3 +150,33 @@ export function isWebUrl(url: string | null | undefined): boolean {
     if (!trimmed) return false;
     return /^https?:\/\//i.test(trimmed);
 }
+
+// ── The Pulse page: its one add button and a quiet week (DESIGN-pulse-home-fable.md §3.2, §3.4, §3.8, P2/P3) ─────────
+
+/** The Pulse page's own words, the same on the phone and the web. Shown through t() where drawn. */
+export const PULSE_PAGE_WORDS = {
+    /** The one add button, bottom right (in the middle of the page on a quiet week, where it is still the only one). */
+    add: word('Add to Pulse'),
+    /** The title row's way to the member's own channels (was "+ Channels"). */
+    yourChannels: word('Your channels'),
+    quietTitle: word('Nothing new this week.'),
+    quietBody: word('Have a video, a song, a blog or photos of your own? Add a link and your neighbours see it here.'),
+    /**
+     * A quiet week's way to BeanPool's how-to videos, both apps ("Learn" is the Local knowledge place now). {chip} names
+     * where they are as it reads there: the web's **How it works** chip (pulse/learn.md), the phone's How it works lane
+     * (it was the Learn lane until slice KP; DESIGN-local-knowledge-amend-fable.md §2.1). `learnGlobalWeb`: on the
+     * worldwide community, where nothing is asked to be added yet, the videos lead.
+     */
+    learnLineWeb: word('Nothing to add? Tap {chip} for short videos about BeanPool.'),
+    learnGlobalWeb: word('Tap {chip} for short videos about BeanPool.'),
+} as const;
+
+/**
+ * Whether the Pulse page offers Add to Pulse on this community (Marty's pick 3 of 14 Nov 2026). On the worldwide community
+ * it waits until adding there has rules for new people (the design's P5: a first look, and reports that can hide an item);
+ * a local community adds at once. A profile not heard yet is no reason to take a local member's button away. The Settings
+ * path to Channels that exists today is neither widened nor narrowed.
+ */
+export function pulseAddsHere(profile: string | null | undefined): boolean {
+    return profile !== 'global';
+}

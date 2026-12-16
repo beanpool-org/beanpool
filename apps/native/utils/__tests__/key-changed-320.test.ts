@@ -94,9 +94,12 @@ describe('"(key changed)" at 320dp with 1.3× text', () => {
 
     it('the bubble: at its widest the mark fits on one line, and it could wrap word by word in any narrower one', () => {
         // Chat list padding, the row's maxWidth, the bubble's maxWidth and padding (styles.ts, ChatMessageRow.tsx).
+        // The row's style is styles.lineRow (it wraps the round buttons to a line of their own when they don't fit beside the
+        // bubble, emulator walk 147), and ChatMessageRow draws the bubble in it.
         const rowSource = fs.readFileSync(path.resolve(__dirname, '../../components/chat/ChatMessageRow.tsx'), 'utf-8');
-        expect(rowSource).toMatch(/flexDirection: 'row', alignItems: 'center', maxWidth: '85%'/);
-        const bubble = (SCREEN - 2 * styles.listContent.padding) * 0.85 * pct(styles.messageBubble.maxWidth) - 2 * styles.messageBubble.paddingHorizontal;
+        expect(rowSource).toMatch(/<View style=\{\[styles\.lineRow, isMe && styles\.lineRowMe\]\}>/);
+        expect(styles.lineRow).toMatchObject({ flexDirection: 'row', alignItems: 'center', maxWidth: '85%' });
+        const bubble = (SCREEN - 2 * styles.listContent.padding) * pct(styles.lineRow.maxWidth) * pct(styles.messageBubble.maxWidth) - 2 * styles.messageBubble.paddingHorizontal;
         expect(Math.round(bubble)).toBe(176); // the reviewer's replica measured 176px
         const font = styles.messageAuthorHint.fontSize;
         expect(widthOf(KEY_CHANGED_HINT, font)).toBeLessThanOrEqual(bubble);
@@ -167,7 +170,12 @@ describe('rule 5\'s line under the DM box at 320dp with 1.3× text, light and da
         expect(width).toBe(296);
         expect(widthOf(longestWord(DM_UNPLACED_LINE), font)).toBeLessThanOrEqual(width / 3);
         const src = fs.readFileSync(path.resolve(__dirname, '../../app/chat/[id].tsx'), 'utf-8');
-        expect(src).toMatch(/<View onLayout=\{measured\('composer'\)\}>\s*\{isPeerBlocked \? \(/);
+        // The View measured as the box has no style (it holds the About chip's page, the Editing or Replying to banner in its
+        // crop, then the composer).
+        expect(src).toMatch(/<View onLayout=\{measured\('composer'\)\}>\s*\{!editingMessage && \(\s*<ChatScrollPage testID="chat-about-page" maxHeight=\{fit\.about\}>[\s\S]*?<\/ChatScrollPage>\s*\)\}\s*<View testID="chat-box-banner" style=\{\{ maxHeight: fit\.banner, overflow: 'hidden', justifyContent: 'center' \}\}>\s*<View onLayout=\{\(e\) => setBannerHeight\(Math\.ceil\(e\.nativeEvent\.layout\.height\)\)\}>\s*\{editingMessage && \(/);
+        const box = src.indexOf("<View onLayout={measured('composer')}>");
+        expect(src.indexOf('{isPeerBlocked ? (', box)).toBeGreaterThan(box);
+        expect(src.indexOf('</KeyboardAvoidingView>', box)).toBeGreaterThan(src.indexOf('{isPeerBlocked ? (', box));
         // Word by word at the generous glyph width: every word on a line, no line wider than the screen gives it.
         const lines: string[] = [];
         for (const word of DM_UNPLACED_LINE.split(' ')) {

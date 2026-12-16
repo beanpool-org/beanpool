@@ -1,10 +1,11 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react';
 import type { NodeProfile } from '../../lib/profiles';
-import { resolveNodeApiUrl, buildAdminHeaders, getTfaSessionToken } from '../../lib/node-client';
+import { resolveNodeApiUrl, buildAdminHeaders } from '../../lib/node-client';
 import { ModalBackdrop } from '../common/ModalBackdrop';
 import { OwnerPhoneUnlock, type OwnerPhoneSession } from './OwnerPhoneUnlock';
 import { nodeCredential } from '../../lib/profiles';
-import { passwordField } from '../../lib/node-client';
+import { isHundredths } from '@beanpool/core';
+import { beansFigure, beansText } from '../../lib/beans';
 
 /**
  * "Take over as the main server" — on a standby, with the printed recovery code (sealed-keys.md §5.3–§5.5, slice 5)
@@ -14,7 +15,7 @@ import { passwordField } from '../../lib/node-client';
  * Two confirms: a plain explanation of what happens and what will be missing, then the code, then what the keys hold
  * (same PeerId, owners, links, web address, whether the main server still answers) and "Take over now". The server
  * then runs a journaled promotion and restarts. This screen follows it with the progress token the confirm returned
- * (the standby's own admin password stops working part-way), and says "restarting" while the server does not answer
+ * (the standby's own sign-ins end part-way, as the main server's owners are installed), and says "restarting" while the server does not answer
  * rather than claiming anything. On a server that has taken over, it shows the result and the used-code notice.
  */
 
@@ -117,7 +118,6 @@ const PROGRESS_KEY_PREFIX = 'bp-takeover-progress:';
 
 /** The server's list (services/takeover.ts WHAT_WILL_BE_MISSING), for when it has not answered yet. */
 const MISSING_FALLBACK = [
-    'photos sent in chats',
     'Commons project proposals still waiting for a decision',
     "price reports sent without signing in, or by someone who hadn't joined",
     "the admin IP allowlist, if the community had one: it names addresses on the old server's network, so this server keeps its own",
@@ -140,7 +140,7 @@ function when(iso: string | number | null | undefined): string {
     return Number.isNaN(d.getTime()) ? String(iso) : d.toLocaleString();
 }
 
-/** Accounts and the Beans they hold (the take-over audit's measure of a ledger). */
+/** Accounts and the Beans they hold (the take-over audit's measure of a ledger): `holdings` is whole hundredths of a Bean. */
 interface LedgerHeld { accounts: number; holdings: number }
 
 /**
@@ -150,12 +150,13 @@ interface LedgerHeld { accounts: number; holdings: number }
  */
 function auditMessage(audit: NonNullable<NonNullable<TakeoverProgressData['result']>['audit']>): string {
     if (audit.ok) return 'The ledger adds up.';
-    // Every figure as the server sent it, which may not be a number (JSON writes Infinity as null): never assumed one.
+    // Every figure as the server sent it, which may not be a number (JSON writes Infinity as null): never assumed one. The
+    // money figures (holdings, drift) are whole hundredths of a Bean (server engine/audit.ts), said in Beans.
     const finite = (v: unknown): v is number => typeof v === 'number' && Number.isFinite(v);
-    const held = (h: LedgerHeld) => (finite(h.holdings)
-        ? `${h.accounts} account(s) holding ${h.holdings.toFixed(2)} Beans`
+    const held = (h: LedgerHeld) => (isHundredths(h.holdings)
+        ? `${h.accounts} account(s) holding ${beansText(h.holdings)}`
         : `${h.accounts} account(s) holding an amount that is not a number`);
-    const difference = finite(audit.drift) ? `difference ${audit.drift}` : 'the difference is not a number';
+    const difference = isHundredths(audit.drift) ? `difference ${beansFigure(audit.drift)}` : 'the difference is not a number';
     const reasons: string[] = [];
     if (audit.error) reasons.push(`The ledger audit could not run (${audit.error}), so it can't say the ledger adds up.`);
     // Balances that are not a number leave the difference at 0 or make it not a number, so they are said as themselves,
@@ -163,7 +164,8 @@ function auditMessage(audit: NonNullable<NonNullable<TakeoverProgressData['resul
     const bad = audit.badBalances ?? 0;
     if (audit.addsUp !== true && bad > 0) reasons.push(`${bad} account balance(s) are not a number, so the ledger can't add up.`);
     const stranded = finite(audit.strandedEscrows) ? audit.strandedEscrows : 0;
-    if (!audit.error && audit.addsUp !== true && (bad === 0 || (finite(audit.drift) && Math.abs(audit.drift) >= 0.01) || stranded > 0)) {
+    // Whole hundredths: any drift but 0 is the ledger not adding up (no slack to round under).
+    if (!audit.error && audit.addsUp !== true && (bad === 0 || (finite(audit.drift) && audit.drift !== 0) || stranded > 0)) {
         reasons.push(`The ledger does NOT add up (${difference}).`);
     }
     if (audit.copy && !audit.copy.match) {
@@ -194,7 +196,7 @@ export function TakeoverPanel({ activeNode, isStandby, pollMs = 2000 }: Takeover
     const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
 
     const adminHeaders = useCallback(
-        () => buildAdminHeaders(nodeCredential(activeNode), getTfaSessionToken(activeNode.id)),
+        () => buildAdminHeaders(nodeCredential(activeNode)),
         [nodeCredential(activeNode), activeNode.id],
     );
 
@@ -204,7 +206,7 @@ export function TakeoverPanel({ activeNode, isStandby, pollMs = 2000 }: Takeover
             : adminHeaders();
         try {
             const res = await fetch(resolveNodeApiUrl(activeNode.url, '/api/local/admin/takeover/progress'), {
-                method: 'POST', headers, body: JSON.stringify({ ...(progressToken ? {} : passwordField(nodeCredential(activeNode))) }),
+                method: 'POST', headers, body: JSON.stringify({}),
             });
             if (!res.ok) {
                 // With a progress token, a refusal means the server that answers is not the one that started it.
@@ -241,12 +243,12 @@ export function TakeoverPanel({ activeNode, isStandby, pollMs = 2000 }: Takeover
         if (busy) return;
         if (stage === 'preview') {
             void fetch(resolveNodeApiUrl(activeNode.url, '/api/local/admin/takeover/cancel'), {
-                method: 'POST', headers: adminHeaders(), body: JSON.stringify({ ...passwordField(nodeCredential(activeNode)) }),
+                method: 'POST', headers: adminHeaders(), body: JSON.stringify({}),
             }).catch(() => {});
         }
         if (phone) {
             void fetch(resolveNodeApiUrl(activeNode.url, '/api/local/admin/unlock/cancel'), {
-                method: 'POST', headers: adminHeaders(), body: JSON.stringify({ ...passwordField(nodeCredential(activeNode)), sessionId: phone.sessionId }),
+                method: 'POST', headers: adminHeaders(), body: JSON.stringify({ sessionId: phone.sessionId }),
             }).catch(() => {});
         }
         setStage('closed');
@@ -263,7 +265,7 @@ export function TakeoverPanel({ activeNode, isStandby, pollMs = 2000 }: Takeover
         setError(null);
         try {
             const res = await fetch(resolveNodeApiUrl(activeNode.url, '/api/local/admin/takeover/phone/start'), {
-                method: 'POST', headers: adminHeaders(), body: JSON.stringify({ ...passwordField(nodeCredential(activeNode)), serverUrl: activeNode.url }),
+                method: 'POST', headers: adminHeaders(), body: JSON.stringify({ serverUrl: activeNode.url }),
             });
             const data = await res.json().catch(() => ({}));
             if (res.ok && typeof data.qr === 'string') {
@@ -287,7 +289,7 @@ export function TakeoverPanel({ activeNode, isStandby, pollMs = 2000 }: Takeover
         const tick = async () => {
             try {
                 const res = await fetch(resolveNodeApiUrl(activeNode.url, '/api/local/admin/takeover/phone/wait'), {
-                    method: 'POST', headers: adminHeaders(), body: JSON.stringify({ ...passwordField(nodeCredential(activeNode)), sessionId: phone.sessionId }),
+                    method: 'POST', headers: adminHeaders(), body: JSON.stringify({ sessionId: phone.sessionId }),
                 });
                 const data = await res.json().catch(() => ({}));
                 if (cancelled) return;
@@ -322,7 +324,7 @@ export function TakeoverPanel({ activeNode, isStandby, pollMs = 2000 }: Takeover
         setError(null);
         try {
             const res = await fetch(resolveNodeApiUrl(activeNode.url, '/api/local/admin/takeover/open'), {
-                method: 'POST', headers: adminHeaders(), body: JSON.stringify({ ...passwordField(nodeCredential(activeNode)), code }),
+                method: 'POST', headers: adminHeaders(), body: JSON.stringify({ code }),
             });
             const data = await res.json().catch(() => ({}));
             if (res.ok && data.preview) {
@@ -346,7 +348,7 @@ export function TakeoverPanel({ activeNode, isStandby, pollMs = 2000 }: Takeover
         try {
             const res = await fetch(resolveNodeApiUrl(activeNode.url, '/api/local/admin/takeover/confirm'), {
                 method: 'POST', headers: adminHeaders(),
-                body: JSON.stringify({ ...passwordField(nodeCredential(activeNode)), sessionId: preview.sessionId, confirm: true }),
+                body: JSON.stringify({ sessionId: preview.sessionId, confirm: true }),
             });
             const data = await res.json().catch(() => ({}));
             if (res.ok && typeof data.progressToken === 'string') {
@@ -534,9 +536,9 @@ export function TakeoverPanel({ activeNode, isStandby, pollMs = 2000 }: Takeover
                                 <p className="m-0">Do this only if the main server is really gone. This server then becomes the main server:</p>
                                 <ul className="m-0 pl-5 space-y-1">
                                     <li>it opens the main server&apos;s locked keys with your printed recovery code, or with any one owner&apos;s phone;</li>
-                                    <li>it takes the main server&apos;s identity, owners and admins, links with other communities, admin password and web address;</li>
+                                    <li>it takes the main server&apos;s identity, owners and admins, links with other communities and web address;</li>
                                     <li>it stops copying, restarts, checks the ledger adds up, and posts a notice for members;</li>
-                                    <li>after it, sign in with the community&apos;s admin password or an owner&apos;s key: this standby&apos;s own password stops working.</li>
+                                    <li>after it, sign in to Settings with an owner&apos;s phone.</li>
                                 </ul>
                                 <p className="m-0 font-bold text-white">What it will not have (a standby does not copy these):</p>
                                 <ul className="m-0 pl-5 space-y-1" id="takeover-missing">

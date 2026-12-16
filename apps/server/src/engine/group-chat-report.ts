@@ -10,13 +10,25 @@
 // photo reads "could not be verified", never as the author's words.
 //
 // Who may report a line: whoever may read it, by the chat's own bar (groupChatRole + groupLineForReader, as its words and
-// its photo are served). Anything else, and any line that is no sealed member's line, answers as an id nobody has.
+// its photo are served). Anything else, and any line that is no sealed member's or guest's line, answers as an id nobody has.
+//
+// A guest's line (a guest from another community, engine/group-guests.ts; joint design §2.4, cross-chat design §4.2
+// "Reports"): the report goes to THIS server's moderators, as any line's does (the group lives here; they can remove the line
+// or the guest), and it is filed with `target_home`, the guest's home, and `told`, so a complaint also goes to that home
+// (engine/relay-complaint.ts, as a report of an outside line's does). The complaint never names the reporter; it carries
+// the line's words as this server opens them with the key handed over, only when they verify as the guest's own
+// (guestLineComplaint), when it is told, never when the report is filed.
+//
+// A voice line (engine/voice-lines.ts) is reported as a photo line is: the same key opens its voice part, named `voice` in
+// its seal and signature, and the moderators hear it. Its part is kept past VOICE_SERVER_KEEP_DAYS while a report on it is
+// pending (expireVoiceOnce).
 
 import crypto from 'node:crypto';
 import { db } from '../db/db.js';
 import { isNodeMember } from '@beanpool/engine';
-import { isGroupEncryptedNonce, openGroupLineWithMessageKey, word, type GroupLineBinding, type GroupLinePart } from '@beanpool/core';
-import { GROUP_THREAD_TYPE, groupChatRole, groupLineForReader } from './group-thread.js';
+import { isGroupEncryptedNonce, openGroupLineWithMessageKey, openGroupVoiceWithMessageKey, word, VOICE_MIME, type GroupLineBinding, type GroupLinePart } from '@beanpool/core';
+import { VOICE_LINE_TYPE } from './voice-lines.js';
+import { GROUP_THREAD_TYPE, groupChatRole, groupLineAuthorName, groupLineForReader } from './group-thread.js';
 import { fromEpochOf } from './group-keys.js';
 import { attachmentDataOfAsync, type AttachmentRow } from '../storage/image-columns.js';
 import { getImageStore } from '../storage/image-store.js';
@@ -53,6 +65,8 @@ export interface GroupLineReport {
 export interface CheckedGroupLineReport {
     messageId: string;
     authorPubkey: string;
+    /** A guest author's home (group_guests), so the report is filed with a complaint to it; null for a member's line. */
+    authorHome: string | null;
     reason: string;
     disclosure: GroupLineDisclosure;
 }
@@ -103,13 +117,17 @@ export function checkGroupLineReport(groupId: string, reporter: string, body: { 
         JOIN conversations c ON c.id = m.conversation_id
         WHERE m.id = ? AND m.conversation_id = ? AND c.type = ?`).get(id, groupId, GROUP_THREAD_TYPE) as
         { id: string; author_pubkey: string | null; type: string; system_type: string | null; metadata: string | null; nonce: string | null } | undefined;
-    if (!line || line.system_type || (line.type !== 'text' && line.type !== 'image') || !isGroupEncryptedNonce(line.nonce)) throw notFound();
+    if (!line || line.system_type || (line.type !== 'text' && line.type !== 'image' && line.type !== VOICE_LINE_TYPE) || !isGroupEncryptedNonce(line.nonce)) throw notFound();
     const epoch = epochIn(metadataOf(line.metadata));
     if (epoch === null || !groupLineForReader(line.metadata, fromEpochOf(groupId, reporter))) throw notFound();
-    if (!line.author_pubkey || !db.prepare('SELECT 1 FROM members WHERE public_key = ?').get(line.author_pubkey)) throw notFound();
+    if (!line.author_pubkey) throw notFound();
+    // A member's line, or a line of this group's guest (whatever their state now: a removed guest's lines stay reportable).
+    const member = !!db.prepare('SELECT 1 FROM members WHERE public_key = ?').get(line.author_pubkey);
+    const guestHome = member ? null : (db.prepare('SELECT home FROM group_guests WHERE group_id = ? AND guest_key = ?').pluck().get(groupId, line.author_pubkey) as string | undefined) ?? null;
+    if (!member && !guestHome) throw notFound();
     if (line.author_pubkey === reporter) throw new GroupLineReportError(400, 'own_message', GROUP_LINE_REPORT_OWN);
     if (disclosure.epoch !== epoch) throw new GroupLineReportError(400, 'disclosure_epoch', GROUP_LINE_REPORT_EPOCH);
-    return { messageId: id, authorPubkey: line.author_pubkey, reason, disclosure };
+    return { messageId: id, authorPubkey: line.author_pubkey, authorHome: guestHome, reason, disclosure };
 }
 
 function reportOfRow(r: any): GroupLineReport {
@@ -139,16 +157,45 @@ export function changeGroupLineReportReason(reportId: string, reason: string): G
     return reportOfRow(db.prepare('SELECT id, reporter_pubkey, target_pubkey, target_message_id, reason, created_at, status FROM abuse_reports WHERE id = ?').get(reportId));
 }
 
-/** File a checked report: one row naming the line, its author and the key handed over. Null for a key that is no member's. */
-export function submitGroupLineReport(reporter: string, checked: CheckedGroupLineReport): GroupLineReport | null {
+/**
+ * File a checked report: one row naming the line, its author and the key handed over; a guest's line also its home
+ * (`target_home`) and the complaint's state (`told`, queued: engine/relay-complaint.ts tellHomeOf sends it). Null for a key
+ * that is no member's.
+ */
+export function submitGroupLineReport(reporter: string, checked: CheckedGroupLineReport, now = Date.now()): GroupLineReport | null {
     if (!isNodeMember(db, reporter)) return null;
     const id = crypto.randomUUID();
-    const createdAt = new Date().toISOString();
+    const createdAt = new Date(now).toISOString();
     const reason = checked.reason.slice(0, 500);
-    db.prepare(`INSERT INTO abuse_reports (id, reporter_pubkey, target_pubkey, target_message_id, disclosure, reason, created_at)
-        VALUES (?, ?, ?, ?, ?, ?, ?)`).run(id, reporter, checked.authorPubkey, checked.messageId,
-        JSON.stringify({ epoch: checked.disclosure.epoch, mk: checked.disclosure.mk }), reason, createdAt);
+    const told = checked.authorHome ? { told: { state: 'queued', tries: 0, next: now, id: crypto.randomUUID() } } : {};
+    db.prepare(`INSERT INTO abuse_reports (id, reporter_pubkey, target_pubkey, target_home, target_message_id, disclosure, reason, created_at)
+        VALUES (?, ?, ?, ?, ?, ?, ?, ?)`).run(id, reporter, checked.authorPubkey, checked.authorHome, checked.messageId,
+        JSON.stringify({ epoch: checked.disclosure.epoch, mk: checked.disclosure.mk, ...told }), reason, createdAt);
     return { id, reporterPubkey: reporter, targetPubkey: checked.authorPubkey, targetMessageId: checked.messageId, reason, createdAt, status: 'pending' };
+}
+
+/**
+ * What the complaint about a reported guest's line carries (engine/relay-complaint.ts): the line's id (its item's id at the
+ * guest's home, group-guests.ts takeGuestItem), when this server stored it, and its words as the key handed over opens
+ * them, signed by the guest it names. Null when they don't verify as that guest's (a wrong key, a line taken down since):
+ * nothing is told that this server's moderators couldn't read as theirs.
+ */
+export function guestLineComplaint(reportId: string): { itemId: string; at: number; words: string } | null {
+    const r = db.prepare(`SELECT ar.target_pubkey, ar.target_message_id, ar.disclosure, m.conversation_id, m.ciphertext, m.nonce, m.metadata, m.edited_at, m.timestamp, m.type
+        FROM abuse_reports ar JOIN messages m ON m.id = ar.target_message_id AND m.author_pubkey = ar.target_pubkey
+        WHERE ar.id = ? AND ar.target_home IS NOT NULL`).get(reportId) as any;
+    if (!r || r.type === 'removed' || !isGroupEncryptedNonce(r.nonce)) return null;
+    let disclosure: GroupLineDisclosure | null = null;
+    try { disclosure = disclosureOf(JSON.parse(r.disclosure ?? '')); } catch { disclosure = null; }
+    const meta = metadataOf(r.metadata);
+    const epoch = epochIn(meta);
+    if (!disclosure || epoch === null || disclosure.epoch !== epoch) return null;
+    const replyToId = typeof meta.replyToId === 'string' && meta.replyToId ? meta.replyToId : null;
+    const text = opened({ ciphertext: r.ciphertext, nonce: r.nonce }, {
+        groupId: r.conversation_id, epoch, senderPubHex: r.target_pubkey, messageId: r.target_message_id, part: r.edited_at ? 'edit' : 'body', replyToId,
+    }, new Uint8Array(Buffer.from(disclosure.mk, 'base64')));
+    const at = Date.parse(r.timestamp);
+    return text === null || !Number.isSafeInteger(at) ? null : { itemId: r.target_message_id, at, words: text };
 }
 
 /** A reported message as the moderators read it: only what its key opens, each part verified or not. */
@@ -169,10 +216,16 @@ export interface ReportedGroupLine {
      */
     words: { state: 'verified'; text: string } | { state: 'unverified' } | { state: 'gone'; by: 'author' | 'convenor' | null };
     /**
-     * A photo line's photo, null for a text line. 'unavailable': this server holds no photo for it, as after a standby took
-     * over (chat photos are not copied to a standby, gap G4).
+     * A photo line's photo, null for a text line. 'unavailable': this server holds no photo for it, as after a take-over by a
+     * standby that never had its object (one from before chat photos were copied, gap G4, or its main server's object lost).
      */
     photo: { state: 'verified'; dataUri: string } | { state: 'unverified' } | { state: 'unavailable' } | null;
+    /**
+     * A voice line's voice message (engine/voice-lines.ts), opened with the same key under the same signer, its length and
+     * its sound as an audio/mp4 data URI; null for any other line. 'unavailable': this server no longer holds it (past
+     * VOICE_SERVER_KEEP_DAYS before the report, or never copied here).
+     */
+    voice: { state: 'verified'; durationMs: number; dataUri: string } | { state: 'unverified' } | { state: 'unavailable' } | null;
 }
 
 /** Opened under this binding with the disclosed key, signed by `signer`: its text, or null. */
@@ -200,8 +253,9 @@ export async function openReportedGroupLine(reportId: string): Promise<ReportedG
     const view: ReportedGroupLine = {
         id: report.target_message_id, groupId: m?.conversation_id ?? null, groupName: m?.group_name ?? null,
         sentAt: m?.timestamp ?? null, editedAt: m?.edited_at ?? null,
-        authorPubkey: m?.author_pubkey ?? null, authorCallsign: m?.author_callsign ?? null,
-        signer: null, words: { state: 'gone', by: null }, photo: null,
+        // A guest of the group by core's guest line, as the chat serves their lines (group-thread.ts groupLineAuthorName).
+        authorPubkey: m?.author_pubkey ?? null, authorCallsign: m?.author_pubkey && m?.conversation_id ? groupLineAuthorName(m.conversation_id, m.author_pubkey, m.author_callsign) : m?.author_callsign ?? null,
+        signer: null, words: { state: 'gone', by: null }, photo: null, voice: null,
     };
     const meta = metadataOf(m?.metadata);
     if (m?.type === 'removed') {
@@ -211,8 +265,10 @@ export async function openReportedGroupLine(reportId: string): Promise<ReportedG
     }
     if (!m || !isGroupEncryptedNonce(m.nonce)) return view;
     const isPhoto = m.type === 'image';
+    const isVoice = m.type === VOICE_LINE_TYPE;
     view.words = { state: 'unverified' };
     if (isPhoto) view.photo = { state: 'unverified' };
+    if (isVoice) view.voice = { state: 'unverified' };
     let disclosure: GroupLineDisclosure | null = null;
     try { disclosure = disclosureOf(JSON.parse(report.disclosure ?? '')); } catch { disclosure = null; }
     const epoch = epochIn(meta);
@@ -228,12 +284,24 @@ export async function openReportedGroupLine(reportId: string): Promise<ReportedG
         view.words = { state: 'verified', text };
         break;
     }
-    if (!isPhoto || !view.signer) return view;
+    if ((!isPhoto && !isVoice) || !view.signer) return view;
     const att = db.prepare('SELECT data, nonce, mime, storage_key FROM message_attachments WHERE message_id = ?').get(m.id) as AttachmentRow | undefined;
     let data: string | null = null;
     try { data = att ? await attachmentDataOfAsync(att, getImageStore()) : null; } catch { data = null; }
     if (!att || !data) {
-        view.photo = { state: 'unavailable' };
+        if (isVoice) view.voice = { state: 'unavailable' };
+        else view.photo = { state: 'unavailable' };
+        return view;
+    }
+    if (isVoice) {
+        // Its part named `voice` in the seal and the signature (core group-crypto.ts), so a photo or words never open here.
+        try {
+            const v = openGroupVoiceWithMessageKey({ ciphertext: data, nonce: att.nonce ?? '' },
+                { groupId: m.conversation_id, epoch, senderPubHex: view.signer, messageId: m.id, replyToId }, mk);
+            view.voice = { state: 'verified', durationMs: v.durationMs, dataUri: `data:${VOICE_MIME};base64,${Buffer.from(v.sound).toString('base64')}` };
+        } catch {
+            view.voice = { state: 'unverified' };
+        }
         return view;
     }
     const photo = opened({ ciphertext: data, nonce: att.nonce ?? '' }, bound(view.signer, 'attachment'), mk);

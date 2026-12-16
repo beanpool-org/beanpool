@@ -6,37 +6,56 @@ import { encodeBase64, encodeUtf8, decodeBase64, decodeUtf8, buildSignedHeaders,
 import { eventCacheColumns, rsvpSignedMessage, isSignableRsvp, UNSIGNABLE_RSVP_MESSAGE, type EventEditPatch, type EventRsvpStatus, type EventZone } from './events';
 import { sortMyEvents, type MyEvent } from './event-extras';
 import {
-    sealDmLine, signDmLine, DM_LINE_SIG_KEY, dmLineDisclosureFor, openDmLine, checkDmThread, dmAfterReference, dmLineMarkText, dmLineShownText, dmLineIsUnattributed, dmReplyToOf,
+    sealDmLine, dmLineDisclosureFor, openDmLine, checkDmThread, dmAfterReference, dmLineMarkText, dmLineShownText, dmLineIsUnattributed, dmReplyToOf,
     dmLineKind, dmQuoteLabel, dmQuoteFrom, isEncryptedNonce, V2_NONCE_PREFIX, DM_LINE_NOT_ENCRYPTED_TEXT,
+    dmLineIsOld,
     type DMKeyContext, type DmPart,
 } from './e2e-crypto';
 import { DmNotLockedError, DmKeyChangedError, isNodeReadableChatType, isKeyStoreUnread } from './dm-lock';
 import {
     createDmPinBook, dmPinFor, dmSightFor, dmPinId, pinKeyOf, pinAtFirstSight, applyDmListings, applySightVerdict, applyResetVerdict, judgeFirstSight,
     settleFirstSight, isUnplacedSight, isHeldLostSight, markHeldLost, isDmPinStoreError, isDmPinsFullError, DmPinsFullError, isPinnableId,
-    noRoomForFirstSight, rekeyDateOf, DM_PINS_WORDS, acceptOffer, type DmPeerPins, type DmPinEntry, type DmHeard, type SightVerdict,
-    type DmPinsReset, type DmPeerOffer,
+    noRoomForFirstSight, rekeyDateOf, DM_PINS_WORDS, acceptOffer, restDmEntry, dmEntryRestless, dmEntryWaitsForMember, markableKey, settleMarkedPin, dmShownFormer,
+    type DmPeerPins, type DmPeerPin, type DmPinEntry, type DmHeard, type SightVerdict, type DmPinsReset, type DmPeerOffer,
 } from './dm-peer-pins';
+import { createDmVerifiedBook, isVerifiedPin, showsVerifiedMark, DmVerifiedStoreError, type DmVerifiedKeys } from './dm-verified-keys';
+import { dmPeerKeys, dmPeerName, isDmType } from './dm-blocked';
+import type { BlockLists } from './blocklist';
 import { dmLinesAtUpdateStoreKey, messageRequestsStoreKey } from './storage-keys';
-import { createDmSeenList, DmGuardUnreadError, isDmGuardUnreadError } from './dm-guard-list';
+import { LISTED_ADDRESS_FIELDS } from './listed-address-fields';
+import { createDmSeenList, DmGuardUnreadError, isDmGuardUnreadError, readDmSeen } from './dm-guard-list';
 import { REPORT_REASONS, CHILD_SAFETY_REASON, type ReportWordsLeftOut } from './reportReasons';
-import { getDatabaseFilenameForNode, addSavedNode, clearGuestNode } from './nodes';
+import { getDatabaseFilenameForNode, addSavedNode, clearGuestNode, getSavedNodes, isGuestCopy } from './nodes';
+import { isMuted } from './your-groups';
 import { getCachedNodeProfile, membersByKey, noteMembersOnDemand } from './node-profile';
 import { isMembersOnDemandRefusal } from './members-on-demand';
 import { communityCachesRenamed } from './cache-file-migration';
+import { createHeldCopies } from './held-copies';
 import { isPlainNodeAddress, plainOriginOf, shouldBlockCleartextNodeUrl } from './node-url';
+import { photoOnCommunity } from './photo-address';
 import { TOOL_DOCS_TABLE } from '../tools/schema';
 import { getCanonicalProfile, saveCanonicalProfile } from './canonical-profile';
 import { isPortableAvatarValue, resolveProfilePublishAvatar } from './avatar-value';
-import { clearPendingProfileChange, clearWaitingArchetype, nameRefusedForGood, pendingNameRefused, pendingProfileChange, waitingArchetype } from './pending-profile-sync';
-import { adoptNewerRowIntoDevice, archetypeToSend, carryRowToNode, healGuestMark } from './working-style';
+import { clearPendingProfileChange, clearWaitingArchetype, clearWaitingRemoval, nameRefusedForGood, pendingNameRefused, pendingProfileChange, waitingArchetype, waitingRemoval } from './pending-profile-sync';
+import { adoptNewerRowIntoDevice, archetypeToSend, carryRowToNode, finishRemoval, healGuestMark, removalToSend } from './working-style';
 import { emitAppEvent, CONVERSATION_READ_LOCALLY_EVENT } from './app-events';
 import { HIDDEN_AUTHOR, postsViewRefusal, viewOf } from './posts-view';
 import { postsTheNodeNoLongerHas, type HeldListing } from './posts-replace';
 import { nearbyPrune, nearbyReconcile, type NearbyHeld } from './posts-nearby';
-import { archetypeIsNewer, eventCopyColumn, POLL_BALLOT_SEALED, reportKind, t, requestAfterOwnLine, requestAfterRead, freeTagsOf, listingFreeTags, postTagsOf, storedFreeTags, COUNTS_AS_UNREAD_SQL, countsAsUnreadSql, type PinDays } from '@beanpool/core';
+import { readGroupInvitations, type BillView, type GroupInvitations } from '@beanpool/core';
+import { archetypeIsAfter, archetypeIsNewer, eventCopyColumn, mayChooseLongPolls, POLL_BALLOT_SEALED, POLL_NEXT_START_PATH, pollNextStartMs, reportKind, t, requestAfterOwnLine, requestAfterRead, freeTagsOf, listingFreeTags, postTagsOf, storedFreeTags, COUNTS_AS_UNREAD_SQL, countsAsUnreadSql, NOTIFY_WAITING_DAYS, type PinDays } from '@beanpool/core';
 import { dealAction } from './deal-rows';
-import { TIER_LEVELS, isServableAvatarValue, onboardingEventKey, oncePerPersonVariant, pushedPostIsStale, verifyKeySuccession, type FormerKey, type LivePostChange, type ScopedDecisionList, type ScopedEffect, type GroupEffect } from '@beanpool/core';
+import { busyError, isBusyAnswer, isBusyStatus, refusalTextOf, retryAfterMs, waitBeforeRetry } from '@beanpool/core';
+import { hundredthsAsDecimalText, isHundredths, perItemOf, type TakeUpBody, type TakeUpEnterprise } from '@beanpool/core';
+import { photoFocusList, storedPhotoFocus } from '@beanpool/core';
+import { DM_FROM_ADMINS_KEY, DM_NONCE_PREFIX } from '@beanpool/core';
+import { chatLetsInKey, letInByFacts, memberTookPart, type LetInChat, type LetInDeal, type LetInFacts } from '@beanpool/core';
+import type { StandingAsk, StandingAuthorisationFields, StandingPeriodUnit, StandingPhase, StandingStartBody } from '@beanpool/core';
+import { chatAboutOfLine, metadataWithAbout, sealChatAbout, type AboutPostLike, type ChatAboutChip } from '@beanpool/core';
+// Old chat's photos and cards: conversion code, log row OLDCHAT, remove after 12 Dec 2026 (core, as the web opens them).
+import { chatAboutOfOldLine, openDmOldLineWords, openDmOldPhoto } from '@beanpool/core';
+import { standingJsonOf, standingOfRow } from './standing-row';
+import { TIER_LEVELS, isServableAvatarValue, onboardingEventKey, oncePerPersonVariant, pushedPostIsStale, verifyKeySuccession, type FormerKey, type LivePostChange, type ScopedDecisionList, type ScopedEffect, type GroupEffect, type JuryTurnout, type ServedJury } from '@beanpool/core';
 // expo-file-system 55.x defaults to the new File/Paths API; the classic cacheDirectory +
 // writeAsStringAsync helpers we use live under the /legacy entrypoint.
 import * as FileSystem from 'expo-file-system/legacy';
@@ -45,18 +64,27 @@ import type { GroupSuccessionData } from './group-succession';
 import { mergeIncomingMessage, isRemovedPayload, accountDeletedAuthor, accountDeletedMetadata, stillHoldsWords, withoutSendState, type LocalMessageRow } from './chat-sync';
 import { DELETED_BY_AUTHOR_TEXT } from './chat-actions';
 import type { BeanPoolIdentity } from './identity';
-import { groupKeyring, joinGroupWithEpoch, approveWithEpoch, removeWithEpoch, forgetGroupKeys, GroupChatKeyError, GroupKeysRequestError, GROUP_KEY_STORE_UNREAD_TEXT, type GroupKeyring, type GroupKeyStore } from './group-chat-keys';
+import { groupKeyring, joinGroupWithEpoch, approveWithEpoch, removeWithEpoch, forgetGroupKeys, forgetLockedRings, followLockedRings, followedFrom, groupsLockedIn, noteAnsweredLocked, noteLockedInCopy, GroupChatKeyError, GroupKeysRequestError, GROUP_KEY_STORE_UNREAD_TEXT, type GroupKeyring, type GroupKeyStore, type NeverLocked } from './group-chat-keys';
 import {
     unlockWithOldWords, newPhoneQrPayload, checkNewPhone, confirmNewPhone, handOversHeld, noteConfirmations, confirmedNotes,
     lockedHistoryCounts, noteLockedHistoryCount, type ConfirmedNote, type HistoryGroup, type NewPhoneCheck, type OldWordsResult,
 } from './group-history-unlock';
+import { accountStays, whileAccountLeaves } from './account-leaving';
 import { oldKeySignedHere, rekeysToMe } from './key-succession';
 import { isKeyReplacedAnswer, noteKeyAnswered, noteKeyReplaced, watchForReplacedKey } from './key-replaced';
 import { sqliteGroupKeyStore, GROUP_KEY_TABLES_SQL } from './group-chat-store';
 import {
+    OUTSIDE_CHAT_DROP_SQL, OUTSIDE_CHAT_TABLES_SQL, OUTSIDE_CHATS_HELD_SQL, OUTSIDE_LAST_CHANGES_HELD_SQL, outsideChatStore, outsideChatsFromHeld,
+    type OutsideChat, type OutsideChatStore,
+} from './outside-chat-store';
+import { FORUM_KEPT_TABLE_SQL, forumKeptStore, type ForumKeptStore } from './forum-kept';
+import {
     sendSealedGroupLine, editSealedGroupLine, reportSealedGroupLine, chatIsLocked, getDecryptedGroupAttachment, GROUP_CHAT_LOCK_LOST_TEXT, GROUP_CHAT_NOT_MEMBER_TEXT,
-    GROUP_CHAT_OLD_NODE_NOTICE, GROUP_KEYS_FOR_DM_TEXT, GROUP_EDIT_LINE_GONE_TEXT,
+    GROUP_CHAT_OLD_NODE_NOTICE, GROUP_KEYS_FOR_DM_TEXT, GROUP_EDIT_LINE_GONE_TEXT, getDecryptedGroupVoiceLine,
 } from './group-chat-lines';
+import { sealDmVoice, VoiceRefusedError, VOICE_MIME, type VoiceInput } from '@beanpool/core';
+import { openDmVoiceWithFormer } from './dm-voice';
+import { forgetRemovedVoices, forgetVoice, keepVoice, keptVoice, type KeptVoice } from './voice-cache';
 import { groupPhotoCache, forgetGroupPhotos, forgetRemovedGroupPhotos } from './group-photo-cache';
 import type { GroupLineView, ServedGroupLine } from './group-line-display';
 import { sealLine, GROUP_NONCE_PREFIX } from './group-chat-crypto';
@@ -82,17 +110,17 @@ async function forgetCachedChatImage(messageId: string): Promise<void> {
     try {
         await FileSystem.deleteAsync(`${CHAT_IMAGE_CACHE_DIR}${messageId}.jpg`, { idempotent: true });
     } catch { /* nothing to do: the message is gone either way */ }
+    // A voice message's kept sound goes the same way (utils/voice-cache.ts; it never throws).
+    await forgetVoice(messageId);
 }
 
 /**
- * Singleton database instance.
- * Using the synchronous API available in expo-sqlite version 14.x+ 
+ * The community's copy open now: set only once its copy is made (openCopy, _doInitDB), so getDb never hands out a copy
+ * still being cleared or made. Every reader, writer, sync cycle and the socket reach the copy through getDb.
  */
 let db: SQLite.SQLiteDatabase | null = null;
 /** The community file each open handle is for: a group's key store reads only its own community's (groupKeyStore). */
 const dbFileOf = new WeakMap<object, string>();
-let dbInitialized = false;
-let dbInitPromise: Promise<void> | null = null;
 
 // Global JS mutex to prevent expo-sqlite "database is locked" crashes
 // arising from concurrent loops across background Pillar polls and foreground Inbox rendering.
@@ -135,6 +163,69 @@ let getDbPromise: Promise<SQLite.SQLiteDatabase> | null = null;
 let copyMoving: Promise<void> | null = null;
 
 /**
+ * The screens holding a chat in place now, by its community's file (slice S2): the chat while it is in view, its key code
+ * screen while it shows, and Contacts while it starts a chat there (enterChatInPlace ... leaveChatInPlace). The copy open
+ * in place closes as the last of them lets go.
+ */
+const chatsInPlaceHeld = new Map<string, number>();
+/**
+ * The files whose chat in place was left and not entered again (#3305 review): from leaveChatInPlace to the next
+ * enterChatInPlace no copy of them opens in place (copyInPlaceFor, and heldCopies' `placeRefused` after every await), so
+ * nothing still on its way as the chat was left (a poll's follow-up, a read, a late mark read, from the screen or outside
+ * it) opens that copy again or asks that community's server anything.
+ */
+const chatsInPlaceLeft = new Set<string>();
+
+/**
+ * Read-only handles on other communities' copies, beside the one in use (slice S1, utils/held-copies.ts): the one owner of
+ * them all. Opened only for a file that is on the phone, never the community in use, one being opened (currentDbName) or
+ * while a copy moves; closed wherever the copy in use is closed (closeOpenCopy), before the copy in use opens that file
+ * (openAndMakeCopy), and around every move or delete of a copy (whileCopyMoves, closeDB's `heldClosedUntil`).
+ */
+const heldCopies = createHeldCopies<SQLite.SQLiteDatabase, HeldStatement>({
+    renamed: () => communityCachesRenamed(),
+    exists: async (file) => {
+        const directory = typeof SQLite.defaultDatabaseDirectory === 'string'
+            ? SQLite.defaultDatabaseDirectory.replace(/^file:\/\//, '').replace(/\/+$/, '')
+            : '';
+        if (!directory) return false;
+        return (await FileSystem.getInfoAsync(encodeURI(`file://${directory}/${file}`))).exists;
+    },
+    inUse: async (file) => {
+        if (copyMoving || currentDbName === file || (db && dbFileOf.get(db) === file)) return true;
+        return getDatabaseFilenameForNode(await AsyncStorage.getItem('beanpool_anchor_url')) === file;
+    },
+    open: (file) => SQLite.openDatabaseAsync(file, { useNewConnection: true }),
+    register: (handle, file) => { dbFileOf.set(handle, file); },
+    get schema() { return COPY_SCHEMA; },
+    // A getter, as `schema`: the statements are constants declared further down this file.
+    get statements() { return HELD_STATEMENTS; },
+    // A statement on a copy open in place once its close began (slice S2): the chat's own sentence, translated where shown.
+    get closedText() { return SWITCHED_SINCE_CHAT_OPENED_TEXT; },
+    // A chat left (leaveChatInPlace): its copy opens in place again only once a screen holds it again (enterChatInPlace).
+    placeRefused: (file) => chatsInPlaceLeft.has(file),
+});
+
+/** The files a held handle is open, opening or closing on now: for tests. */
+export function heldCopyFiles(): string[] {
+    return heldCopies.openFiles();
+}
+
+/** For tests: the community file a handle is registered under (dbFileOf), as the DM pins and the DM guard read it. */
+export function _fileOfHandleForTests(handle: object): string | undefined {
+    return dbFileOf.get(handle);
+}
+
+/**
+ * Close every read-only held handle once its reads have settled: Chat closes them as it is left (about 1 MB and 2 files
+ * each). A copy open in place stays (slice S2): Chat is left for the very chat that reads it; it closes as that chat is left
+ * (leaveChatInPlace), and with everything else at every close, switch, move and delete.
+ */
+export function closeHeldCopies(): Promise<void> {
+    return heldCopies.closeReads();
+}
+
+/**
  * Resolves once this phone's community copies have the names that give every community its own file
  * (cache-file-migration.ts). Nothing opens a copy or reads its sync cursors before then.
  */
@@ -152,89 +243,171 @@ export async function getDb(): Promise<SQLite.SQLiteDatabase> {
     } while (copyMoving);
     const expectedDbName = getDatabaseFilenameForNode(url);
 
-    if (db && currentDbName === expectedDbName) {
+    // The copy open now, when it is this community's: made, since `db` is set only once it is. Matched by its own file,
+    // never by the name an open on its way is for (currentDbName): the community left is never handed out under the new name.
+    if (db && dbFileOf.get(db) === expectedDbName) {
         return db;
     }
 
+    // Its open on its way, which hands it out once its copy is made.
     if (getDbPromise && currentDbName === expectedDbName) {
         return getDbPromise;
     }
 
-    currentDbName = expectedDbName;
-
-    getDbPromise = (async () => {
-        try {
-            // Force strict database isolation and hot-swap reconnect if matrix url changes
-            if (db) {
-                await acquireSyncLock({ urgent: true });
-                try {
-                    if (db) {
-                        const oldDb = db;
-                        db = null;
-                        dbInitialized = false;
-                        dbInitPromise = null;
-                        try {
-                            await oldDb.closeAsync();
-                        } catch (e) {
-                            console.warn('[DB] Reconnect close warning:', e);
-                        }
-                    }
-                } finally {
-                    releaseSyncLock();
-                }
-            }
-
-            // Auto-track nodes we jump into correctly inside the UI Matrix. Never one that isn't plain host[:port]
-            // (node-url.ts): addSavedNode refuses it, and that must not stop the database opening.
-            if (url && isPlainNodeAddress(url)) await addSavedNode(url);
-            
-            db = await SQLite.openDatabaseAsync(expectedDbName, { useNewConnection: true });
-            dbFileOf.set(db, expectedDbName);
-            
-            // Hardcode native concurrent locking parameters per-connection
-            await db.execAsync(`
-                PRAGMA journal_mode = WAL;
-                PRAGMA busy_timeout = 30000;
-            `);
-            
-            // Safety Init: If we blindly swapped contexts, ensure this newly mounted database replicates the exact Schema
-            if (!dbInitialized && !dbInitPromise) {
-                dbInitPromise = _doInitDB();
-                await dbInitPromise;
-            }
-
-            return db;
-        } finally {
-            getDbPromise = null;
-        }
-    })();
-
-    return getDbPromise;
+    return openCopy(expectedDbName, url, null);
 }
 
-export async function closeDB() {
+/** A clear's open (clearDB): the cache tables go whatever the copy's number, and `alsoDrop` with them (the account's own, as it leaves). */
+interface CopyClear { alsoDrop: string }
+
+/**
+ * Open `file`'s copy and make it (_doInitDB) on a connection of its own, before anything else has it: published as the
+ * copy open (`db`) and handed to the asks waiting on it (getDbPromise) only once it is made. So no reader, writer, sync
+ * cycle or socket holds a statement on it while its tables are dropped: SQLite refuses a DROP TABLE while a statement of
+ * the same connection is still open ("database table is locked", SQLITE_LOCKED), which a reader that had the copy while
+ * a 1.3 copy was cleared hit on 1.4.0 (11 Nov). A copy not made is closed and not handed out: the next ask opens it again.
+ * `clear` (clearDB): the cache tables go whatever the copy's number.
+ *
+ * Another community's copy open now (getDb's own swap: an address written with no closeDB) is left at once: handed to no
+ * one from here, and closed under the sync lock on its own (leaveCopy), so a write in flight on it finishes first. The open
+ * takes no lock and waits for no close: a writer holding the lock as it asks (applyDelta, the deal and review writers, the
+ * ratings reads) waits on this open, and an open that waited for that lock would wait for good (review of #3053, db.ts:161).
+ */
+function openCopy(file: string, url: string | null, clear: CopyClear | null): Promise<SQLite.SQLiteDatabase> {
+    if (db) {
+        leaveCopy(db);
+        db = null;
+    }
+    currentDbName = file;
+    const seq = ++openSeq;
+    // Cleared once it settles, unless another open has taken its place since, and before the asks waiting on it go on.
+    const opening = openAndMakeCopy(file, url, clear, seq).finally(() => {
+        if (getDbPromise === opening) getDbPromise = null;
+    });
+    getDbPromise = opening;
+    return opening;
+}
+
+/** Each open's number (openCopy): only the latest is handed out. */
+let openSeq = 0;
+
+/** The copies a swap has left (openCopy) that are not closed yet: each waits for the sync lock (leaveCopy, closeOpenCopy). */
+const copiesLeft = new Set<SQLite.SQLiteDatabase>();
+
+/**
+ * Close `copy`, left by a swap, once the sync lock is free: a writer that had it as it took the lock finishes on it first.
+ * On its own: nothing waits for it, so no asker that holds the lock waits on its own lock. closeOpenCopy closes it sooner
+ * when a closeDB, a clear or a move has the lock first.
+ */
+function leaveCopy(copy: SQLite.SQLiteDatabase): void {
+    copiesLeft.add(copy);
+    void (async () => {
+        await acquireSyncLock({ urgent: true });
+        try {
+            await closeLeftCopy(copy);
+        } finally {
+            releaseSyncLock();
+        }
+    })();
+}
+
+/** Close `copy`, left by a swap, unless it is closed already. The caller holds the sync lock (leaveCopy, closeOpenCopy). */
+async function closeLeftCopy(copy: SQLite.SQLiteDatabase): Promise<void> {
+    if (!copiesLeft.delete(copy)) return;
+    try {
+        await copy.closeAsync();
+    } catch (e) {
+        console.warn('[DB] Reconnect close warning:', e);
+    }
+}
+
+async function openAndMakeCopy(file: string, url: string | null, clear: CopyClear | null, seq: number): Promise<SQLite.SQLiteDatabase> {
+    // Auto-track nodes we jump into correctly inside the UI Matrix. Never one that isn't plain host[:port]
+    // (node-url.ts): addSavedNode refuses it, and that must not stop the database opening.
+    if (url && isPlainNodeAddress(url)) await addSavedNode(url);
+
+    // A held handle on this file (another community's copy until now) closes first, once its reads have settled: the copy
+    // in use never shares its file with one, and none opens on it from here (heldCopies `inUse`: currentDbName). It takes
+    // no lock, so this open still waits for none.
+    await heldCopies.close(file);
+    const handle = await SQLite.openDatabaseAsync(file, { useNewConnection: true });
+    dbFileOf.set(handle, file);
+    try {
+        // Hardcode native concurrent locking parameters per-connection
+        await handle.execAsync(`
+            PRAGMA journal_mode = WAL;
+            PRAGMA busy_timeout = 30000;
+        `);
+        await _doInitDB(handle, clear);
+    } catch (e) {
+        await handle.closeAsync().catch(() => {});
+        throw e;
+    }
+    if (seq !== openSeq) {
+        // Another copy was asked for while this one was made (the address changed): never a second connection left open
+        // beside the one in use. Its asks get the copy asked for now.
+        await handle.closeAsync().catch(() => {});
+        return getDb();
+    }
+    db = handle;
+    return handle;
+}
+
+/**
+ * `heldClosedUntil`: the caller deletes copies once this returns (community-cache.ts removeCommunityCaches): no held handle
+ * (heldCopies) opens on any community's copy until it settles, so none reads a copy on its way off the phone.
+ */
+export async function closeDB(opts: { heldClosedUntil?: Promise<unknown> } = {}) {
     await acquireSyncLock({ urgent: true });
     try {
+        if (opts.heldClosedUntil) {
+            await heldCopies.pauseUntil(opts.heldClosedUntil);
+            // And what this run holds in memory of their groups' keys, or a community joined again would go by keys its new
+            // copy doesn't hold (review of #3358, F1).
+            forgetGroupKeys();
+        }
+        // An open on its way finishes first, and its copy is closed with the rest (the copies a swap left too): none is left
+        // open after this.
+        await untilNoOpenOnItsWay();
         await closeOpenCopy();
     } finally {
         releaseSyncLock();
     }
 }
 
-/** Close the copy open, if one is. The caller holds the sync lock (closeDB, whileCopyMoves). */
+/**
+ * Called holding the sync lock, and back holding it: an open on its way (getDbPromise) finishes first (closeDB,
+ * whileCopyMoves, clearDB). An open takes no lock; the lock is let go meanwhile all the same, so the writers queued for it
+ * are not held up while a copy is made.
+ */
+async function untilNoOpenOnItsWay(): Promise<void> {
+    while (getDbPromise) {
+        const opening = getDbPromise;
+        releaseSyncLock();
+        await opening.catch(() => {});
+        await acquireSyncLock({ urgent: true });
+    }
+}
+
+/**
+ * Close the copy open, if one is, and every copy a swap left that is still open (its own close waits for the lock this
+ * caller holds). The caller holds the sync lock (closeDB, whileCopyMoves, clearDB). Every held handle on another
+ * community's copy closes first, once its reads in flight have settled (utils/held-copies.ts): a close, a clear or a
+ * move never leaves one open on a file about to change.
+ */
 async function closeOpenCopy() {
+    await heldCopies.closeAll();
     if (db) {
         const oldDb = db;
         db = null;
         currentDbName = null;
-        dbInitialized = false;
-        dbInitPromise = null;
         try {
             await oldDb.closeAsync();
         } catch (e) {
             console.warn('[DB] closeDB warning:', e);
         }
     }
+    for (const copy of [...copiesLeft]) await closeLeftCopy(copy);
 }
 
 /**
@@ -250,27 +423,34 @@ async function closeOpenCopy() {
  * lock first and publishes copyMoving only while holding it, and clears it before letting go. A writer that took the lock
  * first finishes, its getDb with it, before the move starts; one waiting for the lock gets it after the move, with
  * copyMoving clear. (Published before the lock was taken, each waited for the other for good: confirmation 2 of #2138.)
- * Moves wait for each other on the lock. An open already on its way finishes first, outside the lock, since a hot swap
- * in getDb takes the lock itself.
+ * Moves wait for each other on the lock. An open already on its way finishes first (untilNoOpenOnItsWay), and a copy a
+ * swap left is closed with the copy open (closeOpenCopy).
+ *
+ * With `from`, the address followed: which of its groups' chats this run saw locked goes with its copy, still under the lock
+ * (max review of #3358, T3); then the marks its file had refused, or never got, are put in `to`'s, so a restart knows them too.
+ * One that won't go in is owed still: the next answer or send puts it.
  */
-export async function whileCopyMoves<T>(to: string, move: () => Promise<T>): Promise<T> {
+export async function whileCopyMoves<T>(where: string | { from: string; to: string }, move: () => Promise<T>): Promise<T> {
+    const { from, to } = typeof where === 'string' ? { from: null, to: where } : where;
     const toFile = getDatabaseFilenameForNode(to);
+    const fromFile = from ? getDatabaseFilenameForNode(from) : null;
+    let done: T;
     // Never while the copies still move to their own names (cache-file-migration.ts): that opens and renames them too.
     await communityCachesRenamed();
     await acquireSyncLock({ urgent: true });
-    while (getDbPromise) {
-        const opening = getDbPromise;
-        releaseSyncLock();
-        await opening.catch(() => {});
-        await acquireSyncLock({ urgent: true });
-    }
+    await untilNoOpenOnItsWay();
     let moved!: () => void;
     copyMoving = new Promise<void>((resolve) => { moved = resolve; });
     try {
-        await closeOpenCopy();
-        newCopyGeneration();
-        await Promise.all([dmPins.idle(), dmSeen.idle()]);
-        return await move();
+        // No held handle on any copy while it moves, and none opened until it has (utils/held-copies.ts).
+        done = await heldCopies.paused(async () => {
+            await closeOpenCopy();
+            newCopyGeneration();
+            await Promise.all([dmPins.idle(), dmSeen.idle()]);
+            const result = await move();
+            if (fromFile) followLockedRings(fromFile, toFile, { nodeUrl: to, store: groupKeyStore(to) });
+            return result;
+        });
     } finally {
         dmPins.forgetFile(toFile);
         for (const key of [...dmLinesHeldAtUpdate.keys()]) if (key.endsWith(`\n${toFile}`)) dmLinesHeldAtUpdate.delete(key);
@@ -279,30 +459,30 @@ export async function whileCopyMoves<T>(to: string, move: () => Promise<T>): Pro
         moved();
         releaseSyncLock();
     }
+    if (fromFile) await keepLockMarks(to);
+    return done;
 }
 
-/** Ensures initDB has completed before any query runs */
+/** Put in its file the mark of each group's chat this run knows locked in `nodeUrl`'s community (whileCopyMoves). */
+async function keepLockMarks(nodeUrl: string): Promise<void> {
+    const identity = await loadIdentity().catch(() => null);
+    if (!identity) return;
+    const store = groupKeyStore(nodeUrl);
+    await Promise.all(groupsLockedIn(getDatabaseFilenameForNode(nodeUrl), identity.publicKey)
+        .map((groupId) => groupKeyring(nodeUrl, identity, groupId, store).locksSends().catch(() => {})));
+}
+
+/** The copy, made: getDb hands out none before its copy is made (openCopy). */
 async function waitForInit(): Promise<SQLite.SQLiteDatabase> {
-    if (dbInitialized) return getDb();
-    if (dbInitPromise) {
-        await dbInitPromise;
-        return getDb();
-    }
-    // If neither, trigger initDB ourselves
-    dbInitPromise = initDB();
-    await dbInitPromise;
     return getDb();
 }
 
 /**
- * Physically translates the Node Server schema identical array into
- * the local Native device's memory for Background Libp2p gossiping.
+ * The community's copy open and made (getDb, openCopy): the schema below, and a copy below this build's number cleared
+ * first. Rejects when it couldn't be made; the next ask tries again.
  */
 export async function initDB() {
-    if (dbInitialized) return;
-    if (dbInitPromise) { await dbInitPromise; return; }
-    dbInitPromise = _doInitDB();
-    await dbInitPromise;
+    await getDb();
 }
 
 /**
@@ -317,20 +497,73 @@ const NEARBY_TAG_FORGOTTEN_ON_POSTS_WRITE = `
         CREATE TRIGGER IF NOT EXISTS posts_au_nearby_tag AFTER UPDATE ON posts BEGIN DELETE FROM nearby_held WHERE k = 'tag'; END;
         CREATE TRIGGER IF NOT EXISTS posts_ad_nearby_tag AFTER DELETE ON posts BEGIN DELETE FROM nearby_held WHERE k = 'tag'; END;`;
 
-async function _doInitDB() {
-    const database = await getDb();
-    
-    // Nuke & Pave Version 3: Typed System Messages
+/**
+ * THE COPY'S SCHEMA NUMBER (`PRAGMA user_version`). A community's copy below this build's number is a cache made for older
+ * columns: its cache tables go (CACHE_TABLES, the ones a Force Resync's clearDB drops) and the sync reads it whole again.
+ * Nothing in it is read or rewritten on the way: the node holds every row, and the phone reads them again. Identity, the
+ * group keys with their verdicts and signers, and the tools' documents are not a copy of the node's and stay.
+ *
+ * The standing rule (the clean-slate cutover, DESIGN-clean-slate-cutover-fable.md §2 C1-C8): the schema in _doInitDB is
+ * the whole shape of a copy at this number, and nothing adds to a copy on open. A change to a cache table's columns or
+ * indexes raises the number, and every older copy is cleared and read again; never an ALTER TABLE on open, never a
+ * one-off pass keyed on a flag. A change to one of the five tables that are not a copy (GROUP_KEY_TABLES_SQL, TOOL_DOCS_TABLE)
+ * cannot be read again from the node: it is its own step, kept one build (a conversion-code row in the log), never this one.
+ * 4 (1.4.0): money is whole hundredths of a Bean (DESIGN-atomic-beans-fable.md M2). Every money column is an INTEGER `*_c`,
+ * as the node's are, so a copy that held Beans as REAL (`posts.credits`, `accounts.balance`, ...) is dropped, never converted.
+ * 5 (Learn, slice K2): a new cache table, `knowledge_posts` (Local knowledge, DESIGN-local-knowledge-fable.md §4.3). A copy at 4
+ * was read without the pages, and its cursor is past any page written before this build, so only a read from the start
+ * brings them. It is cleared and read again, as the rule above says for a change to the cache's shape: nothing is rewritten.
+ * 6 (per-item prices, slice P2, DESIGN-per-item-price-fable.md §3): three columns on `posts`, `units_left`, `lot_price_c` and `lot_units`,
+ * NULL on every listing not priced for each one. A copy at 5 has none of them, so it is cleared and read again with them.
+ * 7 (per-item prices, slice P3): `marketplace_transactions.item_option` ('each' or 'lot', the node's), NULL on every other deal,
+ * so Your deals and the item page say "3 × Solar Panels". A copy at 6 has no such column: it is cleared and read again with it.
+ * 8 (the forum on the phone, slice F3, DESIGN-forums-fable.md §18, §20): a new cache table, `forum_kept` (utils/forum-kept.ts),
+ * the forum's front, lists and topics as the node answered them. A copy at 7 is cleared and read again with it, as the rule says.
+ * 9 (photo focus points, Marty 26 Nov 2026): `posts.photo_focus`, each photo's focus as the node holds it (@beanpool/core
+ * photo-focus.ts), NULL on every listing with none. A copy at 8 has no such column: it is cleared and read again with it.
+ */
+export const COPY_SCHEMA = 9;
+
+/** The tables that are a copy of the node's: clearDB drops them, and so does an open of a copy below COPY_SCHEMA. */
+const CACHE_TABLES = [
+    'messages', 'conversation_participants', 'conversations', 'posts', 'marketplace_transactions', 'transactions', 'accounts', 'members',
+    'projects', 'friends', 'ratings', 'member_reviews_read', 'poll_votes', 'event_rsvps', 'nearby_tied', 'nearby_held', 'knowledge_posts',
+    'forum_kept',
+] as const;
+const DROP_CACHE_TABLES_SQL = CACHE_TABLES.map((table) => `DROP TABLE IF EXISTS ${table};`).join(' ');
+
+/**
+ * Make the copy `database` opens: the schema below, a copy below this build's number cleared first, and `clear`'s tables
+ * dropped first (clearDB). Only ever on the connection openCopy has just opened, which nothing else has yet: a statement of
+ * another reader open on it would refuse the drops. Throws when the copy couldn't be made, and leaves it as it was.
+ */
+async function _doInitDB(database: SQLite.SQLiteDatabase, clear: CopyClear | null = null) {
+    // A copy below this build's schema number (COPY_SCHEMA): its cache tables go before the schema below makes them again
+    // with today's columns, and the copy is read whole (every cursor forgotten, as for a Force Resync). A fresh copy has
+    // nothing to drop and takes the number.
     const versionResult = await database.getFirstAsync<{ user_version: number }>('PRAGMA user_version');
-    if (!versionResult || versionResult.user_version < 3) {
-        console.log("🧨 Native DB Version < 3. Nuking messaging tables for Object Attribution Overhaul...");
-        await database.execAsync(`
-            DROP TABLE IF EXISTS messages;
-            DROP TABLE IF EXISTS conversation_participants;
-            DROP TABLE IF EXISTS conversations;
-        `);
-        await database.execAsync('PRAGMA user_version = 3');
+    const copyBelowSchema = !versionResult || versionResult.user_version < COPY_SCHEMA;
+    if (copyBelowSchema) {
+        console.log(`[SQLite] Copy schema ${versionResult?.user_version ?? 0} is below ${COPY_SCHEMA}: clearing the cached tables to read them again.`);
+        // A sync cycle already under way read its cursor before this open: a new copy generation makes it store nothing,
+        // so it cannot write rows of the old shape or put back a cursor forgotten here (resetSyncFingerprints, as clearDB).
+        try {
+            const { resetSyncFingerprints } = require('../services/pillar-sync');
+            resetSyncFingerprints();
+        } catch (e) {
+            newCopyGeneration();
+        }
+        // The cursors go before the tables: stopped between the two, the copy is still below the number and is cleared at
+        // the next open, never left cleared with the cursors of what it held (its next sync would read only what changed).
+        try {
+            const file = dbFileOf.get(database);
+            const { syncCursorKeysOf } = await import('../services/pillar-sync');
+            if (file) await AsyncStorage.multiRemove(syncCursorKeysOf(file));
+        } catch (e) {
+            console.warn('[SQLite] Could not forget the sync cursors of a copy below the schema number:', e);
+        }
     }
+    const drops = (copyBelowSchema || clear ? DROP_CACHE_TABLES_SQL : '') + (clear?.alsoDrop ?? '');
 
     // We execute the same exact schema.sql payload to guarantee 1:1 API compatibility locally
     const schema = `
@@ -350,15 +583,18 @@ async function _doInitDB() {
             status TEXT DEFAULT 'active',
             last_active_at DATETIME,
             profile_updated_at DATETIME,
-            earned_credit REAL DEFAULT 0,
-            elder_vouched_by TEXT,
-            archetype TEXT
+            -- Whole hundredths of a Bean, as every money column here (COPY_SCHEMA 4): the node's earnedCredit.
+            earned_credit_c INTEGER DEFAULT 0,
+            archetype TEXT,
+            -- When this phone last fetched the card by key (utils/members-on-demand.ts): the oldest are re-checked first, and
+            -- past 1,000 cards the oldest that nothing references are dropped. Null for a card from the whole directory.
+            card_fetched_at TEXT
         );
 
         -- 2. Ledger Accounts & Transactions
         CREATE TABLE IF NOT EXISTS accounts (
             public_key TEXT PRIMARY KEY,
-            balance REAL DEFAULT 0.0,
+            balance_c INTEGER DEFAULT 0,
             last_updated_at DATETIME DEFAULT (strftime('%Y-%m-%dT%H:%M:%fZ', 'now')),
             last_demurrage_epoch INTEGER DEFAULT 0
         );
@@ -367,8 +603,8 @@ async function _doInitDB() {
             id TEXT PRIMARY KEY,
             from_pubkey TEXT NOT NULL,
             to_pubkey TEXT NOT NULL,
-            amount REAL NOT NULL CHECK (amount > 0),
-            tax_fee REAL DEFAULT 0.0,
+            amount_c INTEGER NOT NULL CHECK (amount_c > 0),
+            fee_c INTEGER DEFAULT 0,
             memo TEXT,
             timestamp DATETIME DEFAULT (strftime('%Y-%m-%dT%H:%M:%fZ', 'now'))
         );
@@ -384,7 +620,8 @@ async function _doInitDB() {
             category TEXT NOT NULL,
             title TEXT NOT NULL,
             description TEXT NOT NULL,
-            credits REAL NOT NULL DEFAULT 0,
+            -- No figure (NULL) when the node's price isn't whole hundredths: shown "—", never as Free (0).
+            price_c INTEGER DEFAULT 0,
             author_pubkey TEXT NOT NULL,
             created_at DATETIME DEFAULT (strftime('%Y-%m-%dT%H:%M:%fZ', 'now')),
             updated_at DATETIME DEFAULT (strftime('%Y-%m-%dT%H:%M:%fZ', 'now')),
@@ -436,7 +673,13 @@ async function _doInitDB() {
             free_tags TEXT NOT NULL DEFAULT '',
             shown_from TEXT,
             pinned_until TEXT,
-            pinned_at TEXT
+            pinned_at TEXT,
+            -- A price for each one (core per-item.ts): how many can be taken now, and the price for all of them with the number it is for.
+            units_left INTEGER,
+            lot_price_c INTEGER,
+            lot_units INTEGER,
+            -- Each photo's focus, the part of it a card keeps (core photo-focus.ts storedPhotoFocus): JSON, or NULL for none.
+            photo_focus TEXT
         );
 
         -- Groups & Working Groups (docs/the-commons.md §9, Item 10)
@@ -501,20 +744,45 @@ ${NEARBY_TAG_FORGOTTEN_ON_POSTS_WRITE}
         CREATE INDEX IF NOT EXISTS idx_active_posts ON posts(created_at DESC) WHERE status = 'active';
         CREATE INDEX IF NOT EXISTS idx_posts_category ON posts(category);
 
+        -- 3b. Local knowledge, read in Learn (DESIGN-local-knowledge-fable.md section 4.3). Its own table, so no query over
+        -- posts (the Market, the map, the calendar) can ever meet a page: the sync's one writer puts a row whose type is
+        -- 'knowledge' here and never in posts. post is the page as the node sent it (JSON); the rest is what Learn lists by.
+        CREATE TABLE IF NOT EXISTS knowledge_posts (
+            id TEXT PRIMARY KEY,
+            topic TEXT NOT NULL,
+            post TEXT NOT NULL,
+            checked_at TEXT,
+            updated_at TEXT,
+            active INTEGER NOT NULL DEFAULT 1
+        );
+        CREATE INDEX IF NOT EXISTS idx_knowledge_posts_topic ON knowledge_posts(topic) WHERE active = 1;
+
         -- 4. Marketplace Transactions
         CREATE TABLE IF NOT EXISTS marketplace_transactions (
             id TEXT PRIMARY KEY,
             post_id TEXT NOT NULL,
             buyer_pubkey TEXT NOT NULL,
             seller_pubkey TEXT NOT NULL,
-            credits REAL NOT NULL,
+            amount_c INTEGER,
             hours REAL,
             status TEXT DEFAULT 'pending',
             created_at DATETIME DEFAULT (strftime('%Y-%m-%dT%H:%M:%fZ', 'now')),
             completed_at DATETIME,
             cover_image TEXT,
-            post_title TEXT
+            post_title TEXT,
+            rated_by_buyer INTEGER DEFAULT 0,
+            rated_by_seller INTEGER DEFAULT 0,
+            -- A period of a standing deal (DESIGN-standing-deals-fable §2.1): which one and its number, and on its current
+            -- period's row the standing deal as the node's transactions read says it (phase, Beans, unit, dates; standingOfRow).
+            standing_id TEXT,
+            period_no INTEGER,
+            standing TEXT,
+            -- A deal on an Offer priced for each one (DESIGN-per-item-price-fable.md §3): 'each' (hours holds how many) or 'lot'.
+            item_option TEXT
         );
+        -- The keep rule (keepPostsNearby) asks, for every held listing on every by-area write, whether a deal or a chat names
+        -- it: by index, not a scan of each table per listing (the review of #1778, finding 4: 79 ms at 3,000 deals).
+        CREATE INDEX IF NOT EXISTS idx_marketplace_transactions_post_id ON marketplace_transactions(post_id);
 
         -- 5. Messaging & Chat
         CREATE TABLE IF NOT EXISTS conversations (
@@ -527,9 +795,12 @@ ${NEARBY_TAG_FORGOTTEN_ON_POSTS_WRITE}
             post_title TEXT,
             post_status TEXT,
             post_photo TEXT,
-            post_credits REAL,
-            request TEXT
+            post_price_c INTEGER,
+            request TEXT,
+            -- 1 while the node's list names the chat among the member's conversations, which no request waiting for them is.
+            listed INTEGER
         );
+        CREATE INDEX IF NOT EXISTS idx_conversations_post_id ON conversations(post_id);
 
         CREATE TABLE IF NOT EXISTS conversation_participants (
             conversation_id TEXT,
@@ -547,7 +818,9 @@ ${NEARBY_TAG_FORGOTTEN_ON_POSTS_WRITE}
             type TEXT DEFAULT 'text',
             system_type TEXT,
             metadata TEXT,
-            timestamp DATETIME DEFAULT (strftime('%Y-%m-%dT%H:%M:%fZ', 'now'))
+            timestamp DATETIME DEFAULT (strftime('%Y-%m-%dT%H:%M:%fZ', 'now')),
+            -- Edit-message window: when the line was last edited (null = never edited).
+            edited_at DATETIME
         );
         CREATE INDEX IF NOT EXISTS idx_messages_conversation_time ON messages(conversation_id, timestamp ASC);
 
@@ -586,8 +859,8 @@ ${GROUP_KEY_TABLES_SQL}
             title TEXT NOT NULL,
             description TEXT,
             photos TEXT,
-            goal_amount INTEGER NOT NULL,
-            current_amount INTEGER DEFAULT 0,
+            goal_amount_c INTEGER NOT NULL,
+            current_amount_c INTEGER DEFAULT 0,
             deadline_at DATETIME,
             status TEXT DEFAULT 'ACTIVE',
             created_at DATETIME DEFAULT (strftime('%Y-%m-%dT%H:%M:%fZ', 'now'))
@@ -596,292 +869,39 @@ ${GROUP_KEY_TABLES_SQL}
         -- 8. Tools: each tool's one document per owner, kept on this phone (tools/schema.ts; not a cache, so a re-sync's
         -- clearDB keeps it and only an account leaving the phone drops it).
 ${TOOL_DOCS_TABLE}
+
+        -- 9. Chats with people in other communities, kept on this phone only (utils/outside-chat-store.ts; not a cache, so a
+        -- re-sync's clearDB keeps them and only an account leaving the phone drops them).
+${OUTSIDE_CHAT_TABLES_SQL}
+
+        -- 10. The forum's kept copies (utils/forum-kept.ts): a copy of the node's, so a cache table (CACHE_TABLES).
+${FORUM_KEPT_TABLE_SQL}
     `;
 
+    // One step: the drops, today's schema and the copy's number land together or not at all. A clear that stops part way
+    // (the app closed, a write refused) leaves the copy as it was, below the number with every table it had, and the next
+    // open clears it again: never a copy without its tables, nor one at the number that was never made.
+    await database.execAsync('BEGIN IMMEDIATE');
     try {
+        if (drops) await database.execAsync(drops);
         await database.execAsync(schema);
-        console.log('[SQLite] Local database initialized physically 1:1 with Server node.');
-        
-        // Add photos column if not exists (for existing simulators)
-        try {
-            await database.execAsync(`ALTER TABLE posts ADD COLUMN photos TEXT;`);
-        } catch (e) {
-            // Column likely already exists, ignore
-        }
-        
-        try {
-            await database.execAsync(`ALTER TABLE marketplace_transactions ADD COLUMN rated_by_buyer INTEGER DEFAULT 0;`);
-        } catch (e) {}
-        try {
-            await database.execAsync(`ALTER TABLE marketplace_transactions ADD COLUMN rated_by_seller INTEGER DEFAULT 0;`);
-        } catch (e) {}
-        try {
-            // Edit-message window: timestamp of the most recent edit (null = never edited)
-            await database.execAsync(`ALTER TABLE messages ADD COLUMN edited_at DATETIME;`);
-        } catch (e) {}
-        try {
-            await database.execAsync(`ALTER TABLE projects ADD COLUMN photos TEXT;`);
-        } catch (e) {
-            // Column likely already exists, ignore
-        }
-
-        // Add missing columns introduced in the State Engine patch
-        try {
-            await database.execAsync(`ALTER TABLE posts ADD COLUMN updated_at DATETIME;`);
-            console.log('[SQLite] Successfully added updated_at column');
-        } catch (e) {
-            // Column likely already exists, ignore
-        }
-        
-        try {
-            await database.execAsync(`ALTER TABLE posts ADD COLUMN origin_node TEXT;`);
-        } catch (e) {
-            // Column likely already exists, ignore
-        }
-
-        // Add cover_image to marketplace_transactions
-        try {
-            await database.execAsync(`ALTER TABLE marketplace_transactions ADD COLUMN cover_image TEXT;`);
-        } catch (e) {}
-
-        // Add post caching columns to conversations table
-        try { await database.execAsync(`ALTER TABLE conversations ADD COLUMN post_title TEXT;`); } catch (e) {}
-        try { await database.execAsync(`ALTER TABLE conversations ADD COLUMN post_status TEXT;`); } catch (e) {}
-        try { await database.execAsync(`ALTER TABLE conversations ADD COLUMN post_photo TEXT;`); } catch (e) {}
-        try { await database.execAsync(`ALTER TABLE conversations ADD COLUMN post_credits REAL;`); } catch (e) {}
-        try { await database.execAsync(`ALTER TABLE conversations ADD COLUMN request TEXT;`); } catch (e) {}
-        // 1 while the node's list names the chat among the member's conversations, which no request waiting for them is.
-        try { await database.execAsync(`ALTER TABLE conversations ADD COLUMN listed INTEGER;`); } catch (e) {}
-
-        // Add post caching column to marketplace_transactions table
-        try { await database.execAsync(`ALTER TABLE marketplace_transactions ADD COLUMN post_title TEXT;`); } catch (e) {}
-
-        // Add audience scoping columns to posts table
-        try { await database.execAsync(`ALTER TABLE posts ADD COLUMN audience_scope TEXT DEFAULT 'public';`); } catch (e) {}
-        try { await database.execAsync(`ALTER TABLE posts ADD COLUMN target_group_id TEXT;`); } catch (e) {}
-        try { await database.execAsync(`ALTER TABLE posts ADD COLUMN target_pubkey TEXT;`); } catch (e) {}
-        try { await database.execAsync(`ALTER TABLE posts ADD COLUMN assigned_to TEXT;`); } catch (e) {}
-        // Dormant: nothing reads or writes target_archetypes any more (archetypes gate nothing).
-        try { await database.execAsync(`ALTER TABLE posts ADD COLUMN target_archetypes TEXT;`); } catch (e) {}
-
-        // Add price_type column if not exists
-        try {
-            await database.execAsync(`ALTER TABLE posts ADD COLUMN price_type TEXT DEFAULT 'fixed';`);
-        } catch (e) {}
-        // Add repeatable column if not exists
-        try {
-            await database.execAsync(`ALTER TABLE posts ADD COLUMN repeatable INTEGER DEFAULT 0;`);
-        } catch (e) {}
-        // #108: a listing may also need cash for fuel/consumables. Flag only, no amount.
-        try {
-            await database.execAsync(`ALTER TABLE posts ADD COLUMN cash_also_needed INTEGER DEFAULT 0;`);
-        } catch (e) {}
-        // Transaction Tracking Migrations
-        try { await database.execAsync(`ALTER TABLE posts ADD COLUMN accepted_by TEXT;`); } catch (e) {}
-        try { await database.execAsync(`ALTER TABLE posts ADD COLUMN accepted_by_callsign TEXT;`); } catch (e) {}
-        try { await database.execAsync(`ALTER TABLE posts ADD COLUMN accepted_at DATETIME;`); } catch (e) {}
-        try { await database.execAsync(`ALTER TABLE posts ADD COLUMN pending_transaction_id TEXT;`); } catch (e) {}
-        try { await database.execAsync(`ALTER TABLE posts ADD COLUMN completed_at DATETIME;`); } catch (e) {}
-        // The author's name as the node carried it on the listing, for a listing whose author this phone's directory copy
-        // lacks (a community that syncs by area: utils/posts-nearby.ts). The directory's name wins where it has one; read
-        // as author_callsign, a name the column doesn't take, so `p.*` never repeats it (the review of #1778, finding 8).
-        try { await database.execAsync(`ALTER TABLE posts ADD COLUMN carried_callsign TEXT;`); } catch (e) {}
-        // Its face the same way (the node's `authorAvatarUrl`, DESIGN-global-members-by-area §2.2.6): a by-area listing
-        // shows its author's face with no card for them. The card's face wins where the phone holds one.
-        try { await database.execAsync(`ALTER TABLE posts ADD COLUMN carried_avatar TEXT;`); } catch (e) {}
-        // An enterprise's shop banner as its listing carried it (the node's `authorBannerUrl`, Pictures S6): the Market
-        // card's picture when the listing has none of its own (utils/market-card-picture.ts). A plain column, no default:
-        // a build from before it opens this table and writes past it.
-        // A copy from before the column holds its enterprises' listings without their banner, and the node sends a listing
-        // again only when it changes (since #2508 the photoless listings this serves are the older ones): such a copy is
-        // read whole once (review of #2565 at c05a9e37, blocking 2). Every cursor of the copy goes (syncCursorKeysOf), the
-        // held read and the checkpoint among them, so the read starts at its first page (#1719 B1), as a Force Resync's
-        // does, but nothing held is cleared. The cursors go before the column comes: an open cut off between the two finds
-        // the column still missing and forgets them again. A fresh copy has the column and no cursor to forget.
-        if (!(await database.getAllAsync<{ name: string }>('PRAGMA table_info(posts)')).some(c => c.name === 'carried_banner')) {
-            // A sync cycle already under way read its cursor before this open (Android's background sync after an app
-            // update): a new copy generation makes it store nothing, so it cannot put back the cursor forgotten below
-            // (review of #2565 at f72b4204, as clearDB does).
-            newCopyGeneration();
-            try {
-                const file = dbFileOf.get(database);
-                const { syncCursorKeysOf } = await import('../services/pillar-sync');
-                if (file) await AsyncStorage.multiRemove(syncCursorKeysOf(file));
-            } catch (e) {
-                console.warn('[SQLite] Could not forget the sync cursors of a copy from before carried_banner:', e);
-            }
-            try { await database.execAsync(`ALTER TABLE posts ADD COLUMN carried_banner TEXT;`); } catch (e) {}
-            // Read the copy whole now rather than at the next timer (as the bp_trust_sync_v3 read does).
-            try {
-                const { requestSync } = require('../services/pillar-sync');
-                requestSync().catch(() => {});
-            } catch (e) {}
-        }
-        // When this phone last fetched the card by key (utils/members-on-demand.ts): the oldest are re-checked first, and
-        // past 1,000 cards the oldest that nothing references are dropped. Null for a card from the whole directory.
-        try { await database.execAsync(`ALTER TABLE members ADD COLUMN card_fetched_at TEXT;`); } catch (e) {}
-        // The ids a by-area community's last set read named `tied` (keepPostsNearby), for a phone whose schema ran before it.
-        try { await database.execAsync(`CREATE TABLE IF NOT EXISTS nearby_tied (id TEXT PRIMARY KEY);`); } catch (e) {}
-        // The set a by-area community's last set read named, and its hash (keepPostsNearby, readNearbyHeld).
-        try { await database.execAsync(`CREATE TABLE IF NOT EXISTS nearby_held (k TEXT PRIMARY KEY, v TEXT NOT NULL);`); } catch (e) {}
-        try { await database.execAsync(NEARBY_TAG_FORGOTTEN_ON_POSTS_WRITE); } catch (e) {}
-        // The keep rule (keepPostsNearby) asks, for every held listing on every by-area write, whether a deal or a chat
-        // names it: by index, not a scan of each table per listing (the review of #1778, finding 4: 79 ms at 3,000 deals).
-        try { await database.execAsync(`CREATE INDEX IF NOT EXISTS idx_marketplace_transactions_post_id ON marketplace_transactions(post_id);`); } catch (e) {}
-        try { await database.execAsync(`CREATE INDEX IF NOT EXISTS idx_conversations_post_id ON conversations(post_id);`); } catch (e) {}
-        // Profile sync: track when a profile was last updated for cache-busting
-        try { await database.execAsync(`ALTER TABLE members ADD COLUMN profile_updated_at DATETIME;`); } catch (e) {}
-        try { await database.execAsync(`ALTER TABLE members ADD COLUMN earned_credit REAL DEFAULT 0;`); } catch (e) {}
-        // Elder vouch: who endorsed this member (lifts the floor-gate for founding members)
-        try { await database.execAsync(`ALTER TABLE members ADD COLUMN elder_vouched_by TEXT;`); } catch (e) {}
-        // Community Working Style / Archetype signature
-        try { await database.execAsync(`ALTER TABLE members ADD COLUMN archetype TEXT;`); } catch (e) {}
-        try { await database.execAsync(`ALTER TABLE posts ADD COLUMN author_energy_cycled INTEGER DEFAULT 0;`); } catch (e) {}
-        try { await database.execAsync(`ALTER TABLE posts ADD COLUMN author_founding_needed INTEGER DEFAULT 1;`); } catch (e) {}
-        try { await database.execAsync(`ALTER TABLE transactions ADD COLUMN tax_fee REAL DEFAULT 0.0;`); } catch (e) {}
-        // #143 step 4: per-listing reach control for federation
-        try { await database.execAsync(`ALTER TABLE posts ADD COLUMN reach TEXT DEFAULT 'local';`); } catch (e) {}
-        try { await database.execAsync(`ALTER TABLE posts ADD COLUMN reach_peers TEXT;`); } catch (e) {}
-        // Community Polls migrations
-        try { await database.execAsync(`ALTER TABLE posts ADD COLUMN poll_options TEXT;`); } catch (e) {}
-        try { await database.execAsync(`ALTER TABLE posts ADD COLUMN poll_closes_at DATETIME;`); } catch (e) {}
-        // A poll's ballot (2026-09-28): 1 an open vote (members see who chose what), 0 anonymous, the default.
-        try { await database.execAsync(`ALTER TABLE posts ADD COLUMN poll_open_vote INTEGER DEFAULT 0;`); } catch (e) {}
-        // How many of a poll's votes came from new or 12-word accounts, as the node last said (the global node's public
-        // polls; NULL where it says nothing). The split by answer travels inside poll_options.
-        try { await database.execAsync(`ALTER TABLE posts ADD COLUMN poll_new_or_words_votes INTEGER;`); } catch (e) {}
-        // A member's copy of an event on the global community: its from-line as the node last said (@beanpool/core eventCopyOf).
-        try { await database.execAsync(`ALTER TABLE posts ADD COLUMN shown_from TEXT;`); } catch (e) {}
-        // #2631/#2637 tag library: posts.tags space-separated tag ids (DESIGN-owner-seeding-tags-fable.md §4.5). F2: posts.free_tags,
-        // the member's own tags, the node's JSON list as it stores it (DESIGN-tags-free-entry-fable.md §2). Either one missing, the
-        // copy holds none of them for listings that have not changed since, so the whole copy is read again.
-        const postColumns = (await database.getAllAsync<{ name: string }>('PRAGMA table_info(posts)')).map(c => c.name);
-        const missingTagColumns = ['tags', 'free_tags'].filter(column => !postColumns.includes(column));
-        if (missingTagColumns.length > 0) {
-            newCopyGeneration();
-            try {
-                const file = dbFileOf.get(database);
-                const { syncCursorKeysOf } = await import('../services/pillar-sync');
-                if (file) await AsyncStorage.multiRemove(syncCursorKeysOf(file));
-            } catch (e) {
-                console.warn('[SQLite] Could not forget the sync cursors of a copy from before tags:', e);
-            }
-            for (const column of missingTagColumns) {
-                try { await database.execAsync(`ALTER TABLE posts ADD COLUMN ${column} TEXT NOT NULL DEFAULT '';`); } catch (e) {}
-            }
-            // Read the copy whole now rather than at the next timer (as the bp_trust_sync_v3 read does).
-            try {
-                const { requestSync } = require('../services/pillar-sync');
-                requestSync().catch(() => {});
-            } catch (e) {}
-        }
-        try {
-            await database.execAsync(`
-                CREATE TABLE IF NOT EXISTS poll_votes (
-                    post_id TEXT NOT NULL,
-                    voter_pubkey TEXT NOT NULL,
-                    option_id TEXT NOT NULL,
-                    signature TEXT,
-                    created_at DATETIME DEFAULT (strftime('%Y-%m-%dT%H:%M:%fZ', 'now')),
-                    PRIMARY KEY (post_id, voter_pubkey)
-                );
-                CREATE INDEX IF NOT EXISTS idx_poll_votes_voter_pubkey ON poll_votes(voter_pubkey);
-            `);
-        } catch (e) {}
-        // Events migrations (docs/events-on-the-map.md, slice 3)
-        try { await database.execAsync(`ALTER TABLE posts ADD COLUMN event_start_at DATETIME;`); } catch (e) {}
-        try { await database.execAsync(`ALTER TABLE posts ADD COLUMN event_end_at DATETIME;`); } catch (e) {}
-        try { await database.execAsync(`ALTER TABLE posts ADD COLUMN event_place_name TEXT;`); } catch (e) {}
-        try { await database.execAsync(`ALTER TABLE posts ADD COLUMN event_state TEXT;`); } catch (e) {}
-        try { await database.execAsync(`ALTER TABLE posts ADD COLUMN event_going_count INTEGER DEFAULT 0;`); } catch (e) {}
-        try { await database.execAsync(`ALTER TABLE posts ADD COLUMN event_interested_count INTEGER DEFAULT 0;`); } catch (e) {}
-        // Event times (DESIGN-event-times amendment 1, item 3): the host's clock, its zone, online. Never the join link.
-        try { await database.execAsync(`ALTER TABLE posts ADD COLUMN event_start_local TEXT;`); } catch (e) {}
-        try { await database.execAsync(`ALTER TABLE posts ADD COLUMN event_end_local TEXT;`); } catch (e) {}
-        try { await database.execAsync(`ALTER TABLE posts ADD COLUMN event_tz TEXT;`); } catch (e) {}
-        try { await database.execAsync(`ALTER TABLE posts ADD COLUMN event_online INTEGER;`); } catch (e) {}
-        // A repeating event's pattern and last date (DESIGN-event-times §8), for the cached card's ↻ caption.
-        try { await database.execAsync(`ALTER TABLE posts ADD COLUMN event_repeat TEXT;`); } catch (e) {}
-        try { await database.execAsync(`ALTER TABLE posts ADD COLUMN event_repeat_until TEXT;`); } catch (e) {}
-        try { await database.execAsync(`ALTER TABLE posts ADD COLUMN event_repeat_skips TEXT;`); } catch (e) {}
-        // Lendable offers (S3): whether an Offer is lendable (tool store / lending)
-        try { await database.execAsync(`ALTER TABLE posts ADD COLUMN lendable INTEGER DEFAULT 0;`); } catch (e) {}
-        // A pin (DESIGN-pinning-fable.md §2; apps/server engine/pins.ts): until when, and when made.
-        try { await database.execAsync(`ALTER TABLE posts ADD COLUMN pinned_until TEXT;`); } catch (e) {}
-        try { await database.execAsync(`ALTER TABLE posts ADD COLUMN pinned_at TEXT;`); } catch (e) {}
-        try {
-            await database.execAsync(`
-                CREATE TABLE IF NOT EXISTS event_rsvps (
-                    post_id TEXT NOT NULL,
-                    member_pubkey TEXT NOT NULL,
-                    status TEXT NOT NULL,
-                    updated_at DATETIME DEFAULT (strftime('%Y-%m-%dT%H:%M:%fZ', 'now')),
-                    PRIMARY KEY (post_id, member_pubkey)
-                );
-            `);
-        } catch (e) {}
-        // Ratings table migration for legacy setups where Schema wasn't ran
-        try { 
-            await database.execAsync(`
-                CREATE TABLE IF NOT EXISTS ratings (
-                    id TEXT PRIMARY KEY,
-                    target_pubkey TEXT NOT NULL,
-                    rater_pubkey TEXT NOT NULL,
-                    role TEXT NOT NULL,
-                    stars INTEGER NOT NULL CHECK(stars BETWEEN 1 AND 5),
-                    comment TEXT,
-                    transaction_id TEXT,
-                    created_at DATETIME DEFAULT (strftime('%Y-%m-%dT%H:%M:%fZ', 'now')),
-                    UNIQUE(rater_pubkey, transaction_id)
-                );
-            `);
-        } catch (e) {}
-        // Another member's reviews as the node last answered (getMemberRatings), for a phone whose schema ran before it.
-        try { await database.execAsync(`CREATE TABLE IF NOT EXISTS member_reviews_read (target_pubkey TEXT PRIMARY KEY, answer TEXT NOT NULL, read_at TEXT NOT NULL);`); } catch (e) {}
-        // The tools' documents (tools/schema.ts), for a phone whose schema ran before them.
-        try { await database.execAsync(TOOL_DOCS_TABLE); } catch (e) {}
-
-        // Force full synchronization once to populate new columns
-        AsyncStorage.getItem('bp_trust_sync_v3').then(async (val) => {
-            if (!val) {
-                console.log('[SQLite] Forcing full sync for unified trust system migration.');
-                await AsyncStorage.setItem('bp_trust_sync_v3', 'true');
-                await AsyncStorage.removeItem('pillar_sync_members_last_sync');
-                try {
-                    const keys = await AsyncStorage.getAllKeys();
-                    const syncKeys = keys.filter(k => k.startsWith('pillar_sync_') && (k.endsWith('_last-sync') || k.endsWith('_members_last_sync')));
-                    for (const k of syncKeys) {
-                        await AsyncStorage.removeItem(k);
-                    }
-                } catch (e) {}
-                // Trigger sync immediately in the background
-                try {
-                    const { requestSync } = require('../services/pillar-sync');
-                    requestSync().catch(() => {});
-                } catch (e) {}
-            }
-        });
-        // Client-side consolidation cleanup: one-time migration to remove legacy un-migrated post-keyed threads
-        try {
-            const postCleanupKey = 'bp_legacy_post_conv_cleaned_v1';
-            const alreadyCleaned = await AsyncStorage.getItem(postCleanupKey);
-            if (!alreadyCleaned) {
-                await database.execAsync(`
-                    DELETE FROM messages WHERE conversation_id IN (SELECT id FROM conversations WHERE post_id IS NOT NULL AND type != 'dm');
-                    DELETE FROM conversation_participants WHERE conversation_id IN (SELECT id FROM conversations WHERE post_id IS NOT NULL AND type != 'dm');
-                    DELETE FROM conversations WHERE post_id IS NOT NULL AND type != 'dm';
-                    UPDATE conversations SET post_id = NULL WHERE type = 'dm' AND post_id IS NOT NULL;
-                `);
-                await AsyncStorage.setItem(postCleanupKey, 'true');
-                console.log('[SQLite] Local legacy post-keyed conversations pruned successfully.');
-            }
-        } catch (cleanupErr) {
-            console.error('[SQLite] Failed to clean up legacy conversations locally:', cleanupErr);
-        }
-        
-        dbInitialized = true;
+        if (copyBelowSchema) await database.execAsync(`PRAGMA user_version = ${COPY_SCHEMA}`);
+        await database.execAsync('COMMIT');
     } catch (e) {
+        await database.execAsync('ROLLBACK').catch(() => {});
         console.error('[SQLite] Database init error:', e);
+        throw e;
+    }
+    console.log('[SQLite] Local database initialized physically 1:1 with Server node.');
+
+    // A copy cleared for being below the schema number (above): read it whole now rather than at the next timer. A cycle
+    // that began before it was handed out may have read the cursors forgotten above, so it stores nothing (a new generation).
+    if (copyBelowSchema) {
+        newCopyGeneration();
+        try {
+            const { requestSync } = require('../services/pillar-sync');
+            requestSync().catch(() => {});
+        } catch (e) {}
     }
 }
 
@@ -915,15 +935,487 @@ export function newCopyGeneration(): void {
 }
 
 /**
+ * A read of the member's own list (their chats and requests, the groups they are in), taken as it is asked: the account it
+ * is asked for (`asking`, its key; null with none) and the phone's copies as they are (copyGeneration) (#3309 review N2,
+ * P3, P5). Every such read whose answer is written, kept or handed back after its network await goes through this one guard
+ * (syncMessages, requestsInPlace, fetchGroups; utils/__tests__/requests-in-place-wrong-file.test.ts, its table of them):
+ * `still()`, after the answer and before anything of it is written, kept or handed back: the account, read again, while it
+ * is still the one that asked and no copy has been cleared or removed since (Sign Out, the next account, a wipe, a
+ * community taken off the phone and set to again). Else null, and the answer goes nowhere: written into no copy, kept
+ * under no key, shown on no card. Without it, an answer that landed after Sign Out was written into the file the next
+ * account then held, and kept under its key (the next account read the old account's message request as its own: P5).
+ * A write that follows still() goes through its copy's handle, which a clear or a switch closes, so nothing is written
+ * after it changes either. Taken with no await, so nothing comes between it and the ask; after the copy the read writes
+ * into is open, since opening a copy below this build's schema starts a generation of its own.
+ * And no account may have been on its way off the phone as it was asked, nor begun to leave since (account-leaving.ts;
+ * `stays()`, asked again with no await under the sync lock before a page of it is written): a read begun after Sign Out's
+ * clear, while the key was still here, wrote its chats' lock marks into the copy just cleared (max review of #3358, U1).
+ * Not in the class: refreshHeldDms (slice S2b) reads that list too, but writes, keeps and shows nothing of it; it only names
+ * the chats whose own polls then run, each after the account is read again (its loop), each poll its own read.
+ */
+export interface OwnListRead {
+    still(): Promise<{ identity: BeanPoolIdentity | null } | null>;
+    stays(): boolean;
+}
+export function ownListRead(asking: string | null | undefined): OwnListRead {
+    const generation = copyGeneration;
+    const stays = accountStays();
+    const copiesAsAsked = () => copyGeneration === generation && stays();
+    return {
+        still: async () => {
+            if (!copiesAsAsked()) return null;
+            const identity = await loadIdentity();
+            if ((identity?.publicKey || null) !== (asking || null) || !copiesAsAsked()) return null;
+            return { identity };
+        },
+        stays,
+    };
+}
+
+/** Said when a chat action started as the phone was switching community: nothing was sent (chat-line-words.ts translates it). */
+const SWITCHED_SINCE_CHAT_OPENED_TEXT = 'This phone has switched community since this chat was opened.';
+
+/** Said when a deal's step began for another account than the one on the phone now (chat-line-words.ts translates it). */
+const OTHER_ACCOUNT_SINCE_CHAT_OPENED_TEXT = 'The account on this phone has changed since this chat was opened. Nothing was sent.';
+
+/**
+ * The community a chat request is for (chatCopyForRequest): its address and its copy, taken at one moment.
+ * - `anchorUrl`: where the request goes, passed to signedGet / _signedRequest or built into the fetch's URL. Null with no
+ *   community set: the caller says it is off-grid, as it always did.
+ * - `file` and `database`: that community's copy, open as the request starts.
+ * - `handle()`: the only way a write that follows a network await reaches the copy. The copy open then when it is still
+ *   `file`'s; null once the phone is on another community's, its address included (written with nothing swapped yet),
+ *   and the answer is then dropped (nothing written, nothing thrown at the member: that community's next sync reads it
+ *   again).
+ * - `openNow()`: `database` while it is still the copy open (no switch, swap, move or close since), else null, read with
+ *   no await. Only for the send's delivery (_deliverPendingMessage): its row is already in this copy, written before the
+ *   POST, and the node's 200 only names its id and time; adopted in the tick the 200 arrives, as before the switch guard,
+ *   no read of the chat comes between them and finds the line still sending under this phone's clock. Never another
+ *   community's copy; while the address alone has moved, it is still the copy the line was written into.
+ */
+export interface ChatRequestCopy {
+    anchorUrl: string | null;
+    file: string;
+    database: SQLite.SQLiteDatabase;
+    openNow(): SQLite.SQLiteDatabase | null;
+    handle(): Promise<SQLite.SQLiteDatabase | null>;
+    /** Another community's copy, open in place (slice S2): `anchorUrl` is that community's, `file` its file. */
+    inPlace?: true;
+}
+
+/**
+ * The community a chat lives in when it is not the one in use (slice S2, scratch/fable-design/DESIGN-no-switch-messaging-fable.md
+ * §3, §6): its address as the phone saved it. Left out (or null): the community in use, as before. Every chat function
+ * that takes one reaches that community's copy and server only through chatCopyForRequest(community)
+ * (utils/__tests__/chat-in-place-source.test.ts).
+ */
+export type ChatCommunity = string | null | undefined;
+
+/**
+ * The file this request is for: the community's address and its copy, read together before a chat request goes out, so
+ * the answer is written only into the file it was asked for. Every chat write that follows a network await takes its handle
+ * from here (utils/__tests__/chat-write-after-await-source.test.ts). Before this, syncMessages took getDb() after the
+ * answer came back, and a switch while it was on its way wrote community A's conversation into B's file (the S1 probe,
+ * measured on the API 26 emulator: scratch/walks/RESULT-s1-second-handle-probe.md (4), run 6). Throws
+ * SWITCHED_SINCE_CHAT_OPENED_TEXT when the phone keeps switching while the copy opens (three tries).
+ */
+export async function chatCopyForRequest(community?: ChatCommunity): Promise<ChatRequestCopy> {
+    for (let tries = 0; tries < 3; tries++) {
+        // One read of the address decides both where the request goes and whose copy it takes (#3319 review F2): a switch
+        // landing between two reads sent a request for the community in use to the one switched to.
+        const anchorUrl = await AsyncStorage.getItem('beanpool_anchor_url');
+        const file = getDatabaseFilenameForNode(anchorUrl);
+        // A chat of another community this phone holds: read and written in its own copy, open in place, and sent to its own
+        // server (slice S2). The community in use, however spelled, goes on as before.
+        if (community && file !== getDatabaseFilenameForNode(community)) return copyInPlaceFor(community);
+        const database = await getDb();
+        if (dbFileOf.get(database) === file) {
+            // A copy keeps its file for its life (dbFileOf), and every switch, swap, move or close takes it out of `db`
+            // the moment it starts (openCopy, closeOpenCopy): while it is `db`, it is still `file`'s copy open.
+            return { anchorUrl, file, database, openNow: () => (db === database ? database : null), handle: () => copyStillFor(file) };
+        }
+    }
+    throw new Error(SWITCHED_SINCE_CHAT_OPENED_TEXT);
+}
+
+/**
+ * `community`'s copy open in place, as a chat request's copy (slice S2): the request goes to that community's own address
+ * (signed for its name, so one sent to the wrong place is refused there), and its answer is written into that community's
+ * file only. How a write reaches it, and why it can't reach another:
+ * - the copy is one writable connection on `community`'s file (utils/held-copies.ts inPlace), and a connection is one
+ *   file's for its life: nothing written through it can land in another file;
+ * - it is opened only for a community this phone saved and is not a guest of, whose copy is on the phone, at this build's
+ *   schema number, and that is not the community in use (nor one being opened, moved or cleared); a switch onto that very
+ *   community closes it first (openAndMakeCopy), as every close, clear, move and delete does (closeOpenCopy, heldCopies);
+ * - every statement on it is counted, so a close waits for the one under way and refuses every one after it
+ *   (SWITCHED_SINCE_CHAT_OPENED_TEXT): an action cut by a switch writes nothing more anywhere;
+ * - `handle()`, for a write after a network await: the copy open in place while it is still open; once it closed, the copy
+ *   in use only if the phone is now on that same file (copyStillFor), else null and the answer is dropped (that
+ *   community's next read brings it).
+ * - a chat left (leaveChatInPlace) and not entered again: refused, before anything is opened or asked (#3305 review),
+ *   here and again after every await on the way to the open (heldCopies' `placeRefused`).
+ * Throws SWITCHED_SINCE_CHAT_OPENED_TEXT when there is no such copy to open.
+ */
+async function copyInPlaceFor(community: string): Promise<ChatRequestCopy> {
+    const file = getDatabaseFilenameForNode(community);
+    if (chatsInPlaceLeft.has(file)) throw new NoCopyInPlaceError();
+    // The community as this phone saved it and every guest mark, each by its file (#3305 review F2): a link's own spelling
+    // (capitals, a trailing path) is never a way past either, and its requests go to the saved row's own address.
+    const saved = (await getSavedNodes().catch(() => [])).find((n) => getDatabaseFilenameForNode(n.url) === file);
+    if (!saved || await isGuestCopy(saved.url).catch(() => true)) throw new NoCopyInPlaceError();
+    const place = await heldCopies.inPlace(file);
+    if (!place) throw new NoCopyInPlaceError();
+    const database = place.handle;
+    return {
+        anchorUrl: saved.url, file, database, inPlace: true,
+        openNow: () => (place.open() ? database : null),
+        handle: async () => (place.open() ? database : await copyStillFor(file)),
+    };
+}
+
+/** True for the refusal of a chat in place whose community's copy can't be opened here (copyInPlaceFor): no request went. */
+export function isNoCopyInPlace(e: unknown): boolean {
+    return e instanceof NoCopyInPlaceError;
+}
+
+/** No copy of that community to open in place (copyInPlaceFor): nothing was asked or written. Its words: the switch sentence. */
+class NoCopyInPlaceError extends Error {
+    constructor() {
+        super(SWITCHED_SINCE_CHAT_OPENED_TEXT);
+        this.name = 'NoCopyInPlaceError';
+    }
+}
+
+/**
+ * The copy a chat read of `community` goes through (slice S2): its copy open in place for another community this phone
+ * holds, else the copy in use. Reads only: a write after a network await takes its copy from chatCopyForRequest.
+ */
+async function chatDbFor(community: ChatCommunity): Promise<SQLite.SQLiteDatabase> {
+    return (await chatReadFor(community)).database;
+}
+
+/**
+ * A chat read's copy and where its server is (slice S2): `community`'s copy open in place and its address, else the copy in
+ * use and no address of its own (its requests go to the community in use, as before).
+ */
+async function chatReadFor(community: ChatCommunity): Promise<{ database: SQLite.SQLiteDatabase; anchorUrl?: string; inPlace: boolean }> {
+    if (!community) return { database: await waitForInit(), inPlace: false };
+    const here = await chatCopyForRequest(community);
+    return { database: here.database, anchorUrl: here.anchorUrl ?? undefined, inPlace: !!here.inPlace };
+}
+
+/**
+ * A screen holds the chat of `community` in place (slice S2): the chat as its focus effect starts, its key code screen as
+ * it shows, Contacts as it starts a chat there. Ends a leave's refusal (#3305 review): from here that community's copy
+ * opens in place again, once a close of it still under way is done. One leaveChatInPlace for each, as that screen lets go.
+ * No await: held before the screen's first read is asked. No community (the one in use): nothing.
+ */
+export function enterChatInPlace(community: ChatCommunity): void {
+    if (!community) return;
+    const file = getDatabaseFilenameForNode(community);
+    chatsInPlaceHeld.set(file, (chatsInPlaceHeld.get(file) ?? 0) + 1);
+    chatsInPlaceLeft.delete(file);
+}
+
+/**
+ * A screen lets go of the chat of `community` in place (slice S2): the last to let go (the chat left, with no key code
+ * screen over it) closes its copy open in place once the statement under way has settled (and its read-only one with it,
+ * which Chat opens again), and from then no copy of it opens in place until a screen holds it again (enterChatInPlace):
+ * a poll, a read or a mark read still on its way as the chat was left is refused, nothing opened, nothing asked of that
+ * community's server (#3305 review). Marked and closing in the same turn as the call, with no await before. A send still
+ * on its way keeps its line in that copy as sending, which that community's next read settles. No community: nothing.
+ */
+export async function leaveChatInPlace(community: ChatCommunity): Promise<void> {
+    if (!community) return;
+    const file = getDatabaseFilenameForNode(community);
+    const holding = (chatsInPlaceHeld.get(file) ?? 0) - 1;
+    if (holding > 0) {
+        chatsInPlaceHeld.set(file, holding);
+        return;
+    }
+    chatsInPlaceHeld.delete(file);
+    chatsInPlaceLeft.add(file);
+    await heldCopies.close(file);
+}
+
+/**
+ * `fn` with the chat of `community` held in place until it settles (slice S6): a group's line, edit or report begun on screen
+ * seals and writes its keys through that copy on its way, so one begun as the chat is left still finishes in its own
+ * community, or says it didn't. Only for a member's own tap, never a poll. No community (the one in use): just `fn`.
+ */
+export async function whileChatInPlace<T>(community: ChatCommunity, fn: () => Promise<T>): Promise<T> {
+    enterChatInPlace(community);
+    try {
+        return await fn();
+    } finally {
+        await leaveChatInPlace(community);
+    }
+}
+
+/** For tests: a new phone (no chat held or left in place, no group or event listed by a community), as an app start has. */
+export function _resetChatsInPlaceForTests(): void {
+    chatsInPlaceHeld.clear();
+    chatsInPlaceLeft.clear();
+    groupsListedThere.clear();
+    eventsListedThere.clear();
+}
+
+/**
+ * What one community's own copy keeps about a conversation id that says whether it is a direct chat there (#3305 review
+ * F1): its row's type (an untyped row reads as a DM, as everywhere here), and whether that copy's group key memory holds
+ * keys of a group under the id (asked lower-cased, as groupKeyring keeps them). One plain SELECT (held-copies.ts
+ * isOneRead), so a held, read-only handle runs it as well as the copy open in place.
+ */
+const DM_FACTS_SQL = `SELECT (SELECT IFNULL(type, 'dm') FROM conversations WHERE id = ?) AS type,
+           (SELECT highest FROM group_chat_key_state WHERE group_id = ?) AS highest,
+           EXISTS(SELECT 1 FROM group_chat_epochs WHERE group_id = ? AND wrap IS NOT NULL) AS wrapped`;
+const dmFactsParams = (me: string, id: string): string[] => [id, `${me}/${id.toLowerCase()}`, `${me}/${id.toLowerCase()}`];
+
+/**
+ * Whether a community's copy holds `conversationId` as a direct chat, from what it keeps (#3305 review F1): never a group
+ * whose keys that copy holds; else its row is a DM's, or that file's DM pins or DM guard list, as stored, keep the id. The
+ * id's own spelling only. Nothing known, or nothing readable: not a DM, so nothing of it is read, written or asked there
+ * in place (a link can name any id: an enterprise's discussion, whose id is its public key, or a group's or an event's).
+ */
+async function holdsAsDm(conversationId: string, facts: any, memory: () => Promise<{ pins: DmPeerPins | null; seen: string[] | null }>): Promise<boolean> {
+    if (!facts || Number(facts.highest ?? 0) > 0 || Number(facts.wrapped ?? 0) > 0) return false;
+    if (facts.type === 'dm') return true;
+    // Read only when the row doesn't settle it (the poll asks every few seconds, and the list can be large).
+    const { pins, seen } = await memory();
+    // The pins keep an id folded (dmPinId): they vouch only for the id as they keep it, never for another spelling of it.
+    if (pins && dmPinId(conversationId) === conversationId && dmSightFor(pins, conversationId)) return true;
+    return !!seen?.includes(conversationId);
+}
+
+/** That file's DM pins and DM guard list as stored, read only (never seeded, never written): null for one not readable. */
+async function dmMemoryOf(me: string, file: string): Promise<{ pins: DmPeerPins | null; seen: string[] | null }> {
+    const [pins, seen] = await Promise.all([dmPins.peek(me, file), readDmSeen(AsyncStorage, me, file).catch(() => null)]);
+    return { pins, seen };
+}
+
+/**
+ * Whether the copy `database` reads (a copy open in place) holds `conversationId` as a direct chat ({@link holdsAsDm}):
+ * the poll in place asks it before anything is asked of that community's server or written anywhere.
+ */
+async function heldAsDmThrough(database: SQLite.SQLiteDatabase, conversationId: string): Promise<boolean> {
+    const me = (await loadIdentity())?.publicKey;
+    const file = dbFileOf.get(database);
+    if (!me || !file || !conversationId) return false;
+    try {
+        const facts = await database.getFirstAsync<any>(DM_FACTS_SQL, dmFactsParams(me, conversationId));
+        return await holdsAsDm(conversationId, facts, () => dmMemoryOf(me, file));
+    } catch {
+        return false;
+    }
+}
+
+/**
+ * A chat request's copy, for an in-place write about `conversationId` (#3305 review F1): only a direct chat that
+ * community's own copy already holds; anything else is refused (NoCopyInPlaceError) before anything is asked or written.
+ * The community in use: as before, untouched.
+ */
+async function onlyDmInPlace(here: ChatRequestCopy, conversationId: string): Promise<ChatRequestCopy> {
+    if (here.inPlace && !(await heldAsDmThrough(here.database, conversationId))) throw new NoCopyInPlaceError();
+    return here;
+}
+
+/**
+ * The copy whose pins a key-code tap in `community`'s chat reads or writes (the member's Mark as verified and Remove
+ * verification read the pin there, Continue with the new key moves it): in place, only for the id of a direct chat that copy holds as it holds it
+ * (#3305 review F1: the pins fold an id's case, and a link can carry any spelling), else null and nothing is written.
+ */
+async function pinsCopyFor(community: ChatCommunity, conversationId: string): Promise<SQLite.SQLiteDatabase | null> {
+    const copy = await chatReadFor(community);
+    if (copy.inPlace && !(await heldAsDmThrough(copy.database, conversationId))) return null;
+    return copy.database;
+}
+
+/** Whether the copy `database` reads holds the line `messageId`, in a direct chat it holds ({@link heldAsDmThrough}). */
+async function dmLineHeldThrough(database: SQLite.SQLiteDatabase, messageId: string): Promise<boolean> {
+    const row = await database.getFirstAsync<{ conversation_id: string }>('SELECT conversation_id FROM messages WHERE id = ?', [messageId]).catch(() => null);
+    return !!row?.conversation_id && await heldAsDmThrough(database, row.conversation_id);
+}
+
+/**
+ * As {@link onlyDmInPlace}, for a write that names a line: in place, a line of a direct chat that copy holds, else refused.
+ * `groupId` (slice S6): a line of that group's chat, which no copy keeps (the node serves it): the group must be one held
+ * there, and the line none of a direct chat that copy holds.
+ */
+async function onlyLineInPlace(here: ChatRequestCopy, messageId: string, groupId?: string): Promise<ChatRequestCopy> {
+    if (!here.inPlace) return here;
+    const aDmLine = await dmLineHeldThrough(here.database, messageId);
+    if (groupId ? aDmLine || !(await heldAsThreadThrough(here.database, groupId, ['group'])) : !aDmLine) throw new NoCopyInPlaceError();
+    return here;
+}
+
+/**
+ * A new DM that a community's server answered, started there in place: it fits that community's copy only when the copy
+ * holds no group's keys under its id and has no row for it but a DM's (#3305 review F1). Unreadable: it doesn't fit.
+ */
+async function newDmFitsIn(database: SQLite.SQLiteDatabase, conversationId: string): Promise<boolean> {
+    const me = (await loadIdentity())?.publicKey;
+    if (!me || !conversationId) return false;
+    const facts = await database.getFirstAsync<any>(DM_FACTS_SQL, dmFactsParams(me, conversationId)).catch(() => null);
+    return !!facts && !(Number(facts.highest ?? 0) > 0) && !(Number(facts.wrapped ?? 0) > 0) && (facts.type == null || facts.type === 'dm');
+}
+
+/**
+ * The groups each community's own list named for this account this run (GET /api/your-groups, {@link fetchHeldYourGroups}),
+ * by account and file: a group joined on another device opens in place before that community's copy has a row for it.
+ */
+const groupsListedThere = new Map<string, Set<string>>();
+/** The same for events: none its list also names as a group (an id of two kinds is neither's). */
+const eventsListedThere = new Map<string, Set<string>>();
+/** The chats of a community, direct ones aside, that open in place (slice S6): a group's, and an event's. */
+type ThreadKind = 'group' | 'event';
+
+/**
+ * Whether a community's copy holds `conversationId` as a group's chat (slice S6), from what it keeps and what its own list
+ * named for this account this run. The order is the route's own (chat-route.ts): a group whose keys that copy holds is its
+ * group whatever its row says; else its row must be a group's (or, with no row, its own server's list names it), and that
+ * file's DM pins and DM guard list, as stored, must not keep the id. The id as the node makes it (lower-case) only. Anything
+ * not known is not a group, so nothing of it is read, written or asked there in place. What may be sealed or sent under the
+ * id is asked again, strictly ({@link refuseGroupKeysForDm}).
+ */
+async function holdsAsGroup(conversationId: string, facts: any, listed: boolean, memory: () => Promise<{ pins: DmPeerPins | null; seen: string[] | null }>): Promise<boolean> {
+    if (!facts || !conversationId || conversationId !== conversationId.toLowerCase()) return false;
+    if (Number(facts.highest ?? 0) > 0 || Number(facts.wrapped ?? 0) > 0) return true;
+    if (facts.type == null ? !listed : facts.type !== 'group_thread') return false;
+    const { pins, seen } = await memory();
+    return !(pins && dmSightFor(pins, conversationId)) && !seen?.some((id) => id.toLowerCase() === conversationId);
+}
+
+const listedAsGroup = (me: string, file: string, id: string): boolean => !!groupsListedThere.get(`${me}\n${file}`)?.has(id);
+
+/**
+ * As {@link holdsAsGroup}, for an event's chat (slice S6): its row there is an event's (or, with no row, its own server's list
+ * names it as one), and neither that copy's group keys nor its DM memory knows the id. An event's chat is readable by its
+ * server, by design: what may be said in it is asked again as each line leaves ({@link readableLineTo}).
+ */
+async function holdsAsEvent(conversationId: string, facts: any, listed: boolean, memory: () => Promise<{ pins: DmPeerPins | null; seen: string[] | null }>): Promise<boolean> {
+    if (!facts || !conversationId || conversationId !== conversationId.toLowerCase()) return false;
+    if (Number(facts.highest ?? 0) > 0 || Number(facts.wrapped ?? 0) > 0) return false;
+    if (facts.type == null ? !listed : facts.type !== 'event_thread') return false;
+    const { pins, seen } = await memory();
+    return !(pins && dmSightFor(pins, conversationId)) && !seen?.some((id) => id.toLowerCase() === conversationId);
+}
+
+/** Whether a community's copy holds `conversationId` as a chat of one of `kinds`, from what it keeps and its list named. */
+async function holdsAsThread(kinds: readonly ThreadKind[], me: string, file: string, conversationId: string, facts: any): Promise<boolean> {
+    const memory = () => dmMemoryOf(me, file);
+    if (kinds.includes('group') && await holdsAsGroup(conversationId, facts, listedAsGroup(me, file, conversationId), memory)) return true;
+    return kinds.includes('event') && holdsAsEvent(conversationId, facts, !!eventsListedThere.get(`${me}\n${file}`)?.has(conversationId), memory);
+}
+
+/** Whether the copy `database` reads (a copy open in place) holds `conversationId` as a chat of one of `kinds` ({@link holdsAsThread}). */
+async function heldAsThreadThrough(database: SQLite.SQLiteDatabase, conversationId: string, kinds: readonly ThreadKind[]): Promise<boolean> {
+    const me = (await loadIdentity())?.publicKey;
+    const file = dbFileOf.get(database);
+    if (!me || !file || !conversationId) return false;
+    try {
+        return await holdsAsThread(kinds, me, file, conversationId, await database.getFirstAsync<any>(DM_FACTS_SQL, dmFactsParams(me, conversationId)));
+    } catch {
+        return false;
+    }
+}
+
+/**
+ * A chat request's copy, for an in-place read or write of a group's or an event's chat (slice S6): only one that community's
+ * own copy or list holds as one of `kinds` ({@link holdsAsThread}); anything else is refused (NoCopyInPlaceError) before
+ * anything is asked or written. The community in use: as before, untouched.
+ */
+async function onlyThreadInPlace(here: ChatRequestCopy, conversationId: string, kinds: readonly ThreadKind[]): Promise<ChatRequestCopy> {
+    if (here.inPlace && !(await heldAsThreadThrough(here.database, conversationId, kinds))) throw new NoCopyInPlaceError();
+    return here;
+}
+
+/** As {@link onlyDmInPlace} and {@link onlyThreadInPlace}, for what a direct chat, a group's and an event's take the same way (a mute). */
+async function onlyChatInPlace(here: ChatRequestCopy, conversationId: string): Promise<ChatRequestCopy> {
+    if (here.inPlace && !(await heldAsDmThrough(here.database, conversationId))) return onlyThreadInPlace(here, conversationId, ['group', 'event']);
+    return here;
+}
+
+/**
+ * Whether `community`'s copy or list holds `conversationId` as a group's chat ({@link holdsAsGroup}), asked by the chat's
+ * route before the chat opens there in place, through a held, read-only handle, as {@link heldChatIsDm} is asked.
+ */
+export function heldChatIsGroup(myPubkey: string, community: string, conversationId: string): Promise<boolean> {
+    return heldChatIsThread('group', myPubkey, community, conversationId);
+}
+
+/**
+ * The same for an event's chat ({@link holdsAsEvent}). One that copy has seen locked never opens in the event's screen,
+ * which posts readable words (chat-route.ts, rule 2b): the phone moves there, and the route there decides.
+ */
+export function heldChatIsEvent(myPubkey: string, community: string, conversationId: string): Promise<boolean> {
+    return heldChatIsThread('event', myPubkey, community, conversationId);
+}
+
+async function heldChatIsThread(kind: ThreadKind, myPubkey: string, community: string, conversationId: string): Promise<boolean> {
+    if (!myPubkey || !community || !conversationId) return false;
+    const file = getDatabaseFilenameForNode(community);
+    try {
+        let rows = await heldCopies.all<any>(file, 'dmFacts', dmFactsParams(myPubkey, conversationId));
+        if (!rows) {
+            await heldCopies.readsSettled(file);
+            rows = await heldCopies.all<any>(file, 'dmFacts', dmFactsParams(myPubkey, conversationId));
+        }
+        if (!rows?.length || (kind === 'event' && rows[0].highest != null)) return false;
+        return await holdsAsThread([kind], myPubkey, file, conversationId, rows[0]);
+    } catch {
+        return false;
+    }
+}
+
+/**
+ * Whether `community`'s copy, another community this phone holds, holds `conversationId` as a direct chat ({@link
+ * holdsAsDm}): asked by the chat's route before a chat opens there in place (#3305 review F1), through a held, read-only
+ * handle (slice S1), so nothing is opened writable, seeded, remembered or asked. False for anything not known as one, the
+ * community in use, a copy not on the phone, and anything that can't be read.
+ */
+export async function heldChatIsDm(myPubkey: string, community: string, conversationId: string): Promise<boolean> {
+    if (!myPubkey || !community || !conversationId) return false;
+    const file = getDatabaseFilenameForNode(community);
+    try {
+        let rows = await heldCopies.all<any>(file, 'dmFacts', dmFactsParams(myPubkey, conversationId));
+        // A tap on Chat's held row leaves Chat, whose read-only handles close (held-chats.ts): a read answered null by that
+        // close waits for it, then asks once more on a handle of its own.
+        if (!rows) {
+            await heldCopies.readsSettled(file);
+            rows = await heldCopies.all<any>(file, 'dmFacts', dmFactsParams(myPubkey, conversationId));
+        }
+        if (!rows?.length) return false;
+        return await holdsAsDm(conversationId, rows[0], () => dmMemoryOf(myPubkey, file));
+    } catch {
+        return false;
+    }
+}
+
+/**
+ * The copy open now when the phone is still on `file`'s community, else null: never another community's copy, and none is
+ * opened for a community the phone has left. A chat write after a network await asks this (ChatRequestCopy.handle).
+ */
+export async function copyStillFor(file: string): Promise<SQLite.SQLiteDatabase | null> {
+    if (getDatabaseFilenameForNode(await AsyncStorage.getItem('beanpool_anchor_url')) !== file) return null;
+    const database = await getDb();
+    return dbFileOf.get(database) === file ? database : null;
+}
+
+/**
  * Simple Drop util if the User needs to wipe memory.
  *
  * `identityLeaves`: the identity is going off this phone (Sign Out, the self-delete purge), so what this phone knows of
  * its groups' keys goes too (the four group key tables), as a new phone starts. Every other wipe (Force Resync, Wipe &
  * Join Fresh, Wipe & Restart) keeps the identity and keeps that memory, kept per identity: the sticky lock and the
  * highest verified epoch of each group, with the epochs and the cursor they go with. It is a security fact, not a copy
- * of the node's (director's decision on the confirmation of #1788, NB3).
+ * of the node's (director's decision on the confirmation of #1788, NB3). From this call nothing of them is written for the
+ * identity leaving (account-leaving.ts; max review of #3358, N1).
  */
 export async function clearDB(opts: { identityLeaves?: boolean } = {}) {
+    await (opts.identityLeaves ? whileAccountLeaves(() => clearCopyInUse(opts)) : clearCopyInUse(opts));
+}
+
+async function clearCopyInUse(opts: { identityLeaves?: boolean }) {
     // First, before anything awaits: from here no sync cycle that began before stores a cursor for this copy.
     newCopyGeneration();
     // Every group key opened this session leaves memory with the copy; a kept store opens them again from its wraps.
@@ -934,26 +1426,31 @@ export async function clearDB(opts: { identityLeaves?: boolean } = {}) {
     } catch (e) {
         console.warn('[DB] Failed to reset sync fingerprints during clearDB', e);
     }
-    const database = await getDb();
+    // Never while the copies still move to their own names (cache-file-migration.ts), as getDb.
+    await communityCachesRenamed();
+    let cleared: Promise<SQLite.SQLiteDatabase> | undefined;
     // Under the sync lock: a write in flight (a sync's page, a member's action) commits before the tables go, never into
     // the middle of the drop; one waiting for the lock after it finds the copy cleared (applyDelta `generation`).
     await acquireSyncLock({ urgent: true });
     try {
+        await untilNoOpenOnItsWay();
         // Again, under the lock: a sync that began while this waited took the generation above and read the old copy's
         // cursor and row count; it must store nothing either (#1719 confirmation 2, P1).
         newCopyGeneration();
-        await database.execAsync('DROP TABLE IF EXISTS messages; DROP TABLE IF EXISTS conversation_participants; DROP TABLE IF EXISTS conversations; DROP TABLE IF EXISTS posts; DROP TABLE IF EXISTS marketplace_transactions; DROP TABLE IF EXISTS transactions; DROP TABLE IF EXISTS accounts; DROP TABLE IF EXISTS members; DROP TABLE IF EXISTS projects; DROP TABLE IF EXISTS friends; DROP TABLE IF EXISTS ratings; DROP TABLE IF EXISTS member_reviews_read; DROP TABLE IF EXISTS poll_votes; DROP TABLE IF EXISTS event_rsvps; DROP TABLE IF EXISTS nearby_tied; DROP TABLE IF EXISTS nearby_held;'
+        // The community's copy by its address, never opened first: one that can't be made is what this clear mends. Read
+        // under the lock, so no copy moves to another name meanwhile (whileCopyMoves).
+        const file = getDatabaseFilenameForNode(await AsyncStorage.getItem('beanpool_anchor_url'));
+        // Closed, so no statement is open on it as its tables go ("database table is locked"); made again by openCopy.
+        await closeOpenCopy();
+        cleared = openCopy(file, null, {
             // The tools' documents are the account's own, not a copy of the node's: kept by a re-sync, gone as it leaves.
-            + (opts.identityLeaves ? ' DROP TABLE IF EXISTS group_chat_epochs; DROP TABLE IF EXISTS group_chat_key_state; DROP TABLE IF EXISTS group_line_verdicts; DROP TABLE IF EXISTS group_line_signers; DROP TABLE IF EXISTS tool_docs;' : ''));
+            alsoDrop: opts.identityLeaves ? ' DROP TABLE IF EXISTS group_chat_epochs; DROP TABLE IF EXISTS group_chat_key_state; DROP TABLE IF EXISTS group_line_verdicts; DROP TABLE IF EXISTS group_line_signers; DROP TABLE IF EXISTS tool_docs;' + OUTSIDE_CHAT_DROP_SQL : '',
+        });
     } finally {
         releaseSyncLock();
     }
-
-    // Reset flags to force schema recreation
-    dbInitialized = false;
-    dbInitPromise = null;
-    
-    await initDB();
+    await cleared;
+    if (opts.identityLeaves) forgetLockedRings();
 }
 
 /**
@@ -973,7 +1470,9 @@ export async function clearDB(opts: { identityLeaves?: boolean } = {}) {
  * is beyond this member: it holds only what the node sent.
  */
 export async function getPosts(filter?: { type?: string; category?: string; targetGroupId?: string; audienceScope?: string; includeEvents?: boolean; includeGroupsOf?: string; allScopes?: boolean }) {
-    let database = await waitForInit();
+    // The copy and its address taken together (chatCopyForRequest), in every listing read: a read cut across by a switch never puts
+    // one community's photo, and its key, on the other's address.
+    let { database, anchorUrl } = await chatCopyForRequest();
     // A held card is the author's face, even when it has none: a photo the author removed must not fall back to the
     // face the listing carried when the node last sent it (getMyPosts and getPost read it the same way).
     let query = `
@@ -1026,7 +1525,7 @@ export async function getPosts(filter?: { type?: string; category?: string; targ
     } catch (err: any) {
         if (err?.message?.includes('closed') || String(err).includes('closed')) {
             console.warn('[DB] getPosts caught closed database connection, retrying with fresh connection...');
-            database = await getDb();
+            ({ database, anchorUrl } = await chatCopyForRequest());
             if (params.length > 0) {
                 rows = await database.getAllAsync(query, params);
             } else {
@@ -1036,8 +1535,6 @@ export async function getPosts(filter?: { type?: string; category?: string; targ
             throw err;
         }
     }
-
-    const anchorUrl = await AsyncStorage.getItem('beanpool_anchor_url') || '';
 
     // Fetch local user votes for poll rows so userVotedOptionId is preserved across reloads
     const pollRows = rows.filter(r => r.type === 'poll');
@@ -1110,14 +1607,14 @@ export async function getPosts(filter?: { type?: string; category?: string; targ
             try {
                 r.photos = JSON.parse(r.photos);
                 if (Array.isArray(r.photos)) {
-                    r.photos = r.photos.map((p: string) => p && p.startsWith('/') ? `${anchorUrl}${p}` : p);
+                    r.photos = r.photos.map((p: string) => photoOnCommunity(anchorUrl, p));
                 }
             } catch (e) { r.photos = []; }
         }
         // Its enterprise's shop banner, on the node's address as its photos are: the card's picture when it has none of
         // its own (utils/market-card-picture.ts).
         const banner: string | null = r.carried_banner || null;
-        r.authorBannerUrl = banner && banner.startsWith('/') ? `${anchorUrl}${banner}` : banner;
+        r.authorBannerUrl = banner && photoOnCommunity(anchorUrl, banner);
         return r;
     });
 }
@@ -1125,7 +1622,7 @@ export async function getPosts(filter?: { type?: string; category?: string; targ
 /** The signed-in member's OWN posts, INCLUDING paused ones (which getPosts hides from the feed).
  *  Used by "My Posts" so a member can see and re-activate a paused Offer. */
 export async function getMyPosts(pubkey: string) {
-    const database = await waitForInit();
+    const { database, anchorUrl } = await chatCopyForRequest();
     const rows = await database.getAllAsync(`
         SELECT p.*, COALESCE(m.callsign, p.carried_callsign) as author_callsign, CASE WHEN m.public_key IS NOT NULL THEN m.avatar_url ELSE p.carried_avatar END as author_avatar, m.joined_at
         FROM posts p
@@ -1133,7 +1630,6 @@ export async function getMyPosts(pubkey: string) {
         WHERE p.author_pubkey = ? AND p.status IN ('active', 'pending', 'completed', 'paused') AND p.type != 'event'
         ORDER BY p.created_at DESC
     `, [pubkey]) as any[];
-    const anchorUrl = await AsyncStorage.getItem('beanpool_anchor_url') || '';
     return rows.map((r: any) => {
         r.authorFoundingNeeded = r.author_founding_needed === 1;
         r.author_energy_cycled = r.author_energy_cycled ?? 0;
@@ -1142,11 +1638,27 @@ export async function getMyPosts(pubkey: string) {
         if (typeof r.photos === 'string') {
             try {
                 r.photos = JSON.parse(r.photos);
-                if (Array.isArray(r.photos)) r.photos = r.photos.map((p: string) => p && p.startsWith('/') ? `${anchorUrl}${p}` : p);
+                if (Array.isArray(r.photos)) r.photos = r.photos.map((p: string) => photoOnCommunity(anchorUrl, p));
             } catch (e) { r.photos = []; }
         }
         return r;
     });
+}
+
+/**
+ * The events this member hosts, as this phone keeps them (their own posts are always kept: NEARBY_KEPT_SQL), still on: not
+ * cancelled or taken down, newest first, at most 50. The forum's Link picker lists them before the ones they RSVP'd to
+ * (components/forum/ForumLinks.tsx; a host has no RSVP row, so /api/events/mine alone leaves them out), as the web's
+ * linkablesOf reads its own posts of type event. getMyPosts above leaves events out.
+ */
+export async function getMyHostedEvents(pubkey: string): Promise<{ id: string; title: string }[]> {
+    const database = await waitForInit();
+    return await database.getAllAsync(`
+        SELECT id, title FROM posts
+        WHERE author_pubkey = ? AND type = 'event' AND status IN ('active', 'pending', 'paused') AND COALESCE(event_state, '') != 'cancelled'
+        ORDER BY created_at DESC
+        LIMIT 50
+    `, [pubkey]) as { id: string; title: string }[];
 }
 
 /**
@@ -1179,7 +1691,7 @@ async function refreshCachedPost(database: SQLite.SQLiteDatabase, anchorUrl: str
     }
     const p = posts[0];
     const before = await database.getFirstAsync<any>(
-        'SELECT status, active, accepted_by, pending_transaction_id, completed_at, updated_at, photos, lendable, tags, free_tags, pinned_until, pinned_at FROM posts WHERE id = ?', [id]
+        'SELECT status, active, accepted_by, pending_transaction_id, completed_at, updated_at, photos, photo_focus, lendable, tags, free_tags, pinned_until, pinned_at FROM posts WHERE id = ?', [id]
     );
     await acquireSyncLock();
     try {
@@ -1201,6 +1713,7 @@ async function refreshCachedPost(database: SQLite.SQLiteDatabase, anchorUrl: str
         (before.updated_at || null) !== (p.updated_at || p.updatedAt || null) ||
         (before.lendable ? 1 : 0) !== (p.lendable ? 1 : 0) ||
         (before.photos ?? null) !== syncedPhotosColumn(p) ||
+        (before.photo_focus ?? null) !== syncedPhotoFocusColumn(p) ||
         (before.tags ?? '') !== syncedTagsColumn(p) ||
         (before.free_tags ?? '') !== syncedFreeTagsColumn(p) ||
         (before.pinned_until || null) !== (p.pinned_until || p.pinnedUntil || null) ||
@@ -1218,15 +1731,41 @@ async function refreshCachedPost(database: SQLite.SQLiteDatabase, anchorUrl: str
  * photo's URL must be that node's. Resolves whether the screens were told to reload.
  */
 export async function refreshPostForPhoto(id: string, photoUrl: string): Promise<boolean> {
+    const { database, anchorUrl } = await chatCopyForRequest();
+    if (!anchorUrl || !photoUrl.startsWith(photoOnCommunity(anchorUrl, '/'))) return false;
+    return refreshCachedPost(database, anchorUrl, id);
+}
+
+/**
+ * Reads one listing from the node again, as opening it does (refreshCachedPost), and resolves once it is written: after a
+ * take-up the node refused because the listing moved on (a count, a price for all, a price changed: core itemTakeUpRefusalIn),
+ * so the page shows it as it is now before the member chooses again. Resolves whether the screens were told to reload.
+ */
+export async function refreshPost(id: string): Promise<boolean> {
     const anchorUrl = await AsyncStorage.getItem('beanpool_anchor_url') || '';
-    if (!anchorUrl || !photoUrl.startsWith(`${anchorUrl}/`)) return false;
+    if (!anchorUrl) return false;
     const database = await waitForInit();
     return refreshCachedPost(database, anchorUrl, id);
 }
 
+/**
+ * A listing's count and price for all of them as the node holds them now (DESIGN-per-item-price-fable.md §2.5): the edit form
+ * sends the count it read here back as `unitsLeftWas`, and the node writes a changed count only if the row still holds it.
+ * The phone's own copy of a post doesn't keep the two, and a copy would be as old as the last sync. Null when the node has
+ * no such listing; throws when it can't be read (the form then isn't opened on a count it never saw).
+ */
+export async function getListingItems(id: string): Promise<{ unitsLeft: number | null; lot: { units: number; price_c: number } | null } | null> {
+    const res = await signedGet(`/api/marketplace/posts?id=${encodeURIComponent(id)}&sync=true`);
+    if (!res.ok) throw new Error(`Server returned ${res.status}`);
+    const posts = await res.json();
+    const p = Array.isArray(posts) ? posts[0] : null;
+    if (!p) return null;
+    const lot = p.lot && Number.isInteger(p.lot.units) && Number.isInteger(p.lot.price_c) ? { units: p.lot.units as number, price_c: p.lot.price_c as number } : null;
+    return { unitsLeft: Number.isInteger(p.unitsLeft) ? (p.unitsLeft as number) : null, lot };
+}
+
 export async function getPost(id: string) {
-    const database = await waitForInit();
-    const anchorUrl = await AsyncStorage.getItem('beanpool_anchor_url') || '';
+    const { database, anchorUrl } = await chatCopyForRequest();
     
     // Background fetch to ensure the local DB has the latest post status.
     // Upserts so a post we've never synced (e.g. opened via a chat's "View Post"
@@ -1248,12 +1787,21 @@ export async function getPost(id: string) {
         row.author_energy_cycled = row.author_energy_cycled ?? 0;
         row.pinnedUntil = row.pinned_until || row.pinnedUntil || undefined;
         row.pinnedAt = row.pinned_at || row.pinnedAt || undefined;
+        if (row.type === 'poll') {
+            // This phone's own answer, as the Market's list reads it (getPosts), so the poll's page (app/post/[id].tsx, slice C1)
+            // ticks the answer the compact row's mark names.
+            try {
+                const me = (await loadIdentity())?.publicKey;
+                const vote = me ? await database.getFirstAsync<any>('SELECT option_id FROM poll_votes WHERE post_id = ? AND voter_pubkey = ?', [id, me]) : null;
+                if (vote?.option_id) row.userVotedOptionId = vote.option_id;
+            } catch { }
+        }
 
         if (typeof row.photos === 'string') {
-            try { 
-                row.photos = JSON.parse(row.photos); 
+            try {
+                row.photos = JSON.parse(row.photos);
                 if (Array.isArray(row.photos)) {
-                    row.photos = row.photos.map((p: string) => p && p.startsWith('/') ? `${anchorUrl}${p}` : p);
+                    row.photos = row.photos.map((p: string) => photoOnCommunity(anchorUrl, p));
                 }
             } catch (e) { row.photos = []; }
         }
@@ -1277,7 +1825,9 @@ function formatSystemMessage(
     if (metadataStr) {
         try { meta = JSON.parse(metadataStr); } catch {}
     }
-    const amount = meta?.amount ?? '';
+    // The node's escrow lines carry the figure as whole hundredths (TypedMessagePayload amount_c); anything else, no figure.
+    // Plain ASCII ("49.25"): this English is matched by utils/chat-line-words.ts, which writes the figure in the member's language.
+    const amount = isHundredths(meta?.amount_c) && meta.amount_c > 0 ? hundredthsAsDecimalText(meta.amount_c) : '';
     const beansStr = amount ? `${amount} Beans` : 'Beans';
 
     if (systemType === 'ESCROW_FUNDED') {
@@ -1328,10 +1878,32 @@ function isRequestFor(request: unknown, me: string): boolean {
 const NOT_A_REQUEST_FOR_ME = (column: string) => `(CASE WHEN json_valid(${column}) THEN (CASE WHEN json_type(${column}, '$.from') = 'text'
     AND json_extract(${column}, '$.from') != ? AND json_extract(${column}, '$.state') IS NOT 'accepted' THEN 0 ELSE 1 END) ELSE 1 END)`;
 
+/**
+ * One column of the other person in a conversation (`memb.<column>` from their card, or `cp.public_key`), for every
+ * reader that names a chat by the person in it, each the same person. After a re-key the phone keeps the old key's
+ * participant row beside the new one until a send (#1872 U7), and holds a card for either, both or neither until its
+ * members delta or whole read brings them. So the read takes a participant whose card the phone holds, the newest card
+ * first (the node stamps the card it moves on a re-key, member-wizards.ts completeRekey), then by key: never whichever
+ * row the index gives first, which named the person by the conversation's id (walk of #3263, 16 Nov 2026). Its one `?`
+ * is my key, as before.
+ */
+const otherParticipantSql = (column: 'callsign' | 'avatar_url' | 'profile_updated_at' | 'public_key', conversation = 'c.id') =>
+    `(SELECT ${column === 'public_key' ? 'cp.public_key' : `memb.${column}`} FROM conversation_participants cp
+         LEFT JOIN members memb ON memb.public_key = cp.public_key
+         WHERE cp.conversation_id = ${conversation} AND cp.public_key != ?
+         ORDER BY (memb.public_key IS NULL), memb.profile_updated_at DESC, cp.public_key LIMIT 1)`;
+
+/**
+ * Every other participant's key in a conversation, comma-joined (dm-blocked.ts dmPeerKeys reads it): a DM is blocked when
+ * any key its other person is known by is on the block list, not only the one the name order picks. Its one `?` is my key.
+ */
+const otherKeysSql = (conversation = 'c.id') =>
+    `(SELECT group_concat(cpk.public_key) FROM conversation_participants cpk WHERE cpk.conversation_id = ${conversation} AND cpk.public_key != ?)`;
+
 export async function getConversations(myPubkey: string) {
-    const database = await getDb();
+    const { database, anchorUrl } = await chatCopyForRequest();
     const rows = await database.getAllAsync<any>(`
-        SELECT c.id, c.name, c.post_id, c.type as convType, c.request as request,
+        SELECT c.id, c.name, c.post_id, c.type as convType, c.request as request, c.created_at as createdAt,
                COALESCE(p.title, c.post_title) as postTitle,
                COALESCE(
                    (SELECT mt2.status FROM marketplace_transactions mt2
@@ -1342,24 +1914,18 @@ export async function getConversations(myPubkey: string) {
                    p.status,
                    c.post_status
                ) as postStatus,
-               COALESCE(p.credits, c.post_credits) as postCredits,
+               COALESCE(p.price_c, c.post_price_c) as postPrice_c,
                COALESCE(p.photos, c.post_photo) as postPhotos,
                m.ciphertext as lastMessage, m.nonce as lastNonce, m.type as lastMsgType, m.system_type as lastSysType, m.metadata as lastMetadata,
                m.id as lastId, m.author_pubkey as lastAuthor, MAX(m.timestamp) as timestamp,
                p.author_pubkey as postAuthor, p.type as postType,
                (SELECT mt3.buyer_pubkey FROM marketplace_transactions mt3 WHERE mt3.post_id = c.post_id ORDER BY mt3.created_at DESC LIMIT 1) as latestTxBuyer,
                (SELECT mt3.seller_pubkey FROM marketplace_transactions mt3 WHERE mt3.post_id = c.post_id ORDER BY mt3.created_at DESC LIMIT 1) as latestTxSeller,
-        (SELECT memb.callsign FROM conversation_participants cp 
-         LEFT JOIN members memb ON memb.public_key = cp.public_key
-         WHERE cp.conversation_id = c.id AND cp.public_key != ? LIMIT 1) as otherCallsign,
-        (SELECT memb.avatar_url FROM conversation_participants cp 
-         LEFT JOIN members memb ON memb.public_key = cp.public_key
-         WHERE cp.conversation_id = c.id AND cp.public_key != ? LIMIT 1) as otherAvatar,
-        (SELECT memb.profile_updated_at FROM conversation_participants cp 
-         LEFT JOIN members memb ON memb.public_key = cp.public_key
-         WHERE cp.conversation_id = c.id AND cp.public_key != ? LIMIT 1) as otherProfileUpdatedAt,
-        (SELECT cp.public_key FROM conversation_participants cp 
-         WHERE cp.conversation_id = c.id AND cp.public_key != ? LIMIT 1) as otherPubkey,
+        ${otherParticipantSql('callsign')} as otherCallsign,
+        ${otherParticipantSql('avatar_url')} as otherAvatar,
+        ${otherParticipantSql('profile_updated_at')} as otherProfileUpdatedAt,
+        ${otherParticipantSql('public_key')} as otherPubkey,
+        ${otherKeysSql()} as otherKeys,
         (SELECT COUNT(msg.id) FROM messages msg 
          WHERE msg.conversation_id = c.id 
          AND msg.author_pubkey != ?
@@ -1367,7 +1933,7 @@ export async function getConversations(myPubkey: string) {
          AND ${countsAsUnreadSql('msg')}
         ) as unreadCount,
         mt.id as pendingTxId,
-        mt.credits as pendingAmount,
+        mt.amount_c as pendingAmount_c,
         mt.buyer_pubkey as txBuyerPubkey,
         mt.seller_pubkey as txSellerPubkey,
         -- Has the current user already left a review for this post's trade?
@@ -1401,15 +1967,19 @@ export async function getConversations(myPubkey: string) {
           AND (c.type IS NULL OR c.type != 'enterprise_thread')
         GROUP BY c.id
         ORDER BY timestamp DESC
-    `, [myPubkey, myPubkey, myPubkey, myPubkey, myPubkey, myPubkey, myPubkey, myPubkey, myPubkey]);
+    `, [myPubkey, myPubkey, myPubkey, myPubkey, myPubkey, myPubkey, myPubkey, myPubkey, myPubkey, myPubkey]);
     
-    const anchorUrl = await AsyncStorage.getItem('beanpool_anchor_url') || '';
     // Pre-load identity so encrypted DM previews can be decrypted below.
     const previewIdentity = await loadIdentity();
     // A DM's newest line opens under the key this phone pinned for it (utils/dm-peer-pins.ts), as its thread does: never
     // under a key the node listed in its place. Unreadable pins: nothing opens (fail closed).
     let previewPins: DmPeerPins | null = null;
     try { previewPins = previewIdentity?.publicKey ? await dmPins.read(previewIdentity.publicKey, database) : null; } catch { previewPins = null; }
+    // The keys each DM's other person is known by (peerKeys, below) come from this member's pins, read once.
+    let keyPins: DmPeerPins | null = previewPins;
+    if (!keyPins) { try { keyPins = await dmPins.read(myPubkey, database); } catch { keyPins = null; } }
+    // The member's verified keys, for the "key changed" tag (a verified person's change waits for them).
+    const verified = await dmVerified.read(previewIdentity?.publicKey ?? myPubkey);
 
     // A request for this member they haven't accepted is no chat of theirs: the node lists it under Requests, or nowhere
     // once ignored or lapsed (sortRequestsOut). Its row is here for its card's preview and its own screen only.
@@ -1422,11 +1992,15 @@ export async function getConversations(myPubkey: string) {
         let fromApp = true;
         // A DM's newest line, judged as the thread judges it (e2e-crypto checkDmThread): an encrypted line opened bound to
         // the author and id the node stores it under, under this conversation's id or one its metadata names (folded
-        // threads). Only words that open are shown as words; a row in a member's name that isn't an encrypted line, an
-        // old-format line and the admin page's message say what they are. The node's own notices are formatted below.
+        // threads), its sender's signature verified. Only words that open are shown as words; a line that doesn't, a row in
+        // a member's name that isn't an encrypted line and the admin page's message say what they are. The node's own
+        // notices are formatted below. Tried under the pin's former keys too, as the thread tries them (getDmKeyContext
+        // formerPeers): after a re-key, the member's own last line sealed to the key before reads here as it does there.
+        const previewPin = previewPins ? dmPinFor(previewPins, row.id) : null;
         const lastView = row.lastId && !isNodeReadableChatType(row.convType)
-            ? checkDmThread([{ id: row.lastId, authorPubkey: row.lastAuthor, ciphertext: row.lastMessage, nonce: row.lastNonce, type: row.lastMsgType, metadata: row.lastMetadata }],
-                previewIdentity?.privateKey && previewPins && (dmPinFor(previewPins, row.id)?.peer ?? row.otherPubkey) ? { myEdPrivHex: previewIdentity.privateKey, peerEdPubHex: dmPinFor(previewPins, row.id)?.peer ?? row.otherPubkey } : null, row.id).get(row.lastId)
+            ? checkDmThread([{ id: row.lastId, authorPubkey: row.lastAuthor, ciphertext: row.lastMessage, nonce: row.lastNonce, type: row.lastMsgType, metadata: row.lastMetadata, timestamp: row.timestamp }],
+                previewIdentity?.privateKey && previewPins && (previewPin?.peer ?? row.otherPubkey) ? { myEdPrivHex: previewIdentity.privateKey, peerEdPubHex: previewPin?.peer ?? row.otherPubkey } : null, row.id,
+                dmShownFormer(previewPin)).get(row.lastId)
             : undefined;
         // The node's own notice in a DM: said to be one, never shown as the other person's line (formatted below).
         const lastIsDmNotice = !!row.lastId && !isNodeReadableChatType(row.convType)
@@ -1434,14 +2008,19 @@ export async function getConversations(myPubkey: string) {
         if (lastView) {
             if (lastView.mark === 'not-verified') displayMsg = '🔒 Encrypted message';
             else if (lastView.mark === 'not-encrypted') displayMsg = DM_LINE_NOT_ENCRYPTED_TEXT;
-            else if (lastView.mark === 'old-app') displayMsg = dmLineMarkText('old-app') as string;
             else if (lastView.mark === 'from-admins') {
                 displayMsg = `From your community's admins: ${lastView.text}`;
                 fromApp = false;
             } else {
                 displayMsg = dmLineShownText(lastView);
-                // Only a line that opened (format 2 or 3) holds its author's words; a deleted line's text is fixed.
-                fromApp = lastView.format === null;
+                // Only a line that opened (format 4, signed by its author, or a line from before 1.4.0 opened as it was then)
+                // holds their words; a deleted line's text is fixed. (The old line: conversion code, log row OLDCHAT, remove after 12 Dec 2026.)
+                fromApp = lastView.format === null && !dmLineIsOld(lastView);
+                // A voice message's words are empty: the list says what it is (slice V3), in the member's language.
+                if (row.lastMsgType === 'voice' && lastView.format !== null) {
+                    displayMsg = '🎤 Voice message';
+                    fromApp = true;
+                }
             }
         } else if (row.lastNonce && row.lastNonce.startsWith('plaintext')) {
             try {
@@ -1478,7 +2057,7 @@ export async function getConversations(myPubkey: string) {
                 const arr = Array.isArray(row.postPhotos) ? row.postPhotos : JSON.parse(row.postPhotos);
                 if (arr.length > 0) {
                     const firstPhoto = arr[0];
-                    postPhoto = firstPhoto && firstPhoto.startsWith('/') ? `${anchorUrl}${firstPhoto}` : firstPhoto;
+                    postPhoto = firstPhoto && photoOnCommunity(anchorUrl, firstPhoto);
                 }
             } catch {}
         }
@@ -1488,36 +2067,608 @@ export async function getConversations(myPubkey: string) {
             postId: row.post_id,
             postTitle: row.postTitle,
             postStatus: row.postStatus,
-            postCredits: row.postCredits,
+            postPrice_c: isHundredths(row.postPrice_c) ? row.postPrice_c : null,
             postPhoto,
             type: row.convType || 'dm',
             // No card held for the other member (a community that says `membersOnDemand`, before the cycle that fetches
-            // it by key): the key's first 8 characters, never the conversation's (DESIGN-global-members-by-area §2.4).
-            peer: row.name || row.otherCallsign || (row.otherPubkey ? String(row.otherPubkey).slice(0, 8) : row.id.slice(0, 8)),
+            // it by key): the key's first 8 characters, never the conversation's (DESIGN-global-members-by-area §2.4), by the
+            // one rule the thread's header and Needs you name it by (dm-blocked.ts dmPeerName).
+            peer: dmPeerName(row),
             peerAvatar: row.otherAvatar || null,
             peerUpdatedAt: row.otherProfileUpdatedAt || null,
             peerPubkey: row.otherPubkey || null,
-            // The "key changed" tag: an offer waiting for the member, from a sync or a first-sight pause, or a rule-5 record
-            // whose banner asks for a check (15 Oct words design, D1) (from the same one read as the preview; unreadable
-            // pins, no tag: the chat itself says why it can't send).
-            keyChanged: (row.convType || 'dm') === 'dm' && !!previewPins && (!!dmPinFor(previewPins, row.id)?.offered || isUnplacedSight(dmSightFor(previewPins, row.id))),
+            // Every key a DM's other person is known by here (its participants, its pin's key and former keys): Talk hides
+            // the chat when any is blocked (dm-blocked.ts talkShowsChat), so a block holds across their re-key.
+            peerKeys: isDmType(row.convType)
+                ? dmPeerKeys(row.otherKeys, keyPins ? dmPinFor(keyPins, row.id) : null)
+                : (row.otherPubkey ? [String(row.otherPubkey)] : []),
+            // The "key changed" tag: only while the chat waits for the member (DESIGN-dm-key-signal-model §4): a verified
+            // person's change, or no single key listed. An ordinary change shows none: the chat carries on with a notice in
+            // the thread (from the same one read as the preview; unreadable pins, no tag: the chat itself says why).
+            keyChanged: (row.convType || 'dm') === 'dm' && !!previewPins && dmEntryWaitsForMember(dmSightFor(previewPins, row.id), verified),
             lastMessage: displayMsg,
             lastMessageFromApp: fromApp,
             lastMsgType: row.lastMsgType,
             lastSysType: row.lastSysType,
             timestamp: row.timestamp ? new Date(row.timestamp).toLocaleTimeString([], {hour: '2-digit', minute:'2-digit'}) : 'New',
             rawTimestamp: row.timestamp || null,
+            // When the chat was made: where it sits in Talk while it has no line (utils/talk-list-order.ts).
+            createdAt: row.createdAt || null,
             unread: row.unreadCount || 0,
             // Escrow role metadata for "Action Required" section
             isPayer,
             isPayee,
-            pendingAmount: row.pendingAmount || null,
+            pendingAmount_c: isHundredths(row.pendingAmount_c) && row.pendingAmount_c > 0 ? row.pendingAmount_c : null,
             pendingTxId: row.pendingTxId || null,
             hasRated: row.hasRated > 0,
             dealCount: row.dealCount || 0,
             request: parsedRequest,
         };
     });
+}
+
+/**
+ * A chat this member has in another community the phone holds (getHeldConversations), as its own copy last had it. No
+ * preview of its lines (slice S2 opens them, with that file's pins): S1 lists the chat, and a tap moves there.
+ */
+export interface HeldConversation {
+    id: string;
+    type: string;
+    postId: string | null;
+    postTitle: string | null;
+    /** The listing's first photo, on THAT community's server: never an address of the community in use. */
+    postPhoto: string | null;
+    peer: string;
+    /** The other person's photo, on that community's server. */
+    peerAvatar: string | null;
+    peerUpdatedAt: string | null;
+    peerPubkey: string | null;
+    /** Every other key in the chat (dm-blocked.ts talkShowsChat hides it when any is blocked). */
+    peerKeys: string[];
+    /**
+     * The "key changed" tag, as Chat's own rows have it (DESIGN-s7-blocks-verified-everywhere §3.3): the chat waits for the
+     * member there (a verified person's change, or no single key listed), read from that community's pins as stored and
+     * the member's one list of verified keys. False when its pins can't be read: the chat itself says why.
+     */
+    keyChanged: boolean;
+    rawTimestamp: string | null;
+    createdAt: string | null;
+}
+
+/**
+ * The held copy's chat rows, one statement (utils/held-copies.ts takes no more): its Talk chats (a group's, an event's and an
+ * enterprise's live under Groups), none that is a request for this member, each with its newest line's time and the other
+ * person as getConversations names them. Binds my key seven times: five for the other person's columns, then the
+ * participant row and the request.
+ */
+const HELD_CONVERSATIONS_SQL = `
+    SELECT c.id, c.name, c.post_id, c.type as convType, c.created_at as createdAt,
+           COALESCE(p.title, c.post_title) as postTitle, COALESCE(p.photos, c.post_photo) as postPhotos,
+           (SELECT MAX(msg.timestamp) FROM messages msg WHERE msg.conversation_id = c.id) as timestamp,
+           ${otherParticipantSql('callsign')} as otherCallsign,
+           ${otherParticipantSql('avatar_url')} as otherAvatar,
+           ${otherParticipantSql('profile_updated_at')} as otherProfileUpdatedAt,
+           ${otherParticipantSql('public_key')} as otherPubkey,
+           ${otherKeysSql()} as otherKeys
+    FROM conversations c
+    LEFT JOIN posts p ON c.post_id = p.id
+    WHERE c.id IN (SELECT conversation_id FROM conversation_participants WHERE public_key = ?)
+      AND (c.type IS NULL OR c.type NOT IN ('group_thread', 'event_thread', 'enterprise_thread'))
+      AND ${NOT_A_REQUEST_FOR_ME('c.request')} = 1
+    ORDER BY timestamp DESC
+`;
+
+/**
+ * Each held chat's own unread count and the time of its newest line (slice S2b), as the held copy's own lines and its read
+ * mark have them, counted as Talk's own list counts them (getConversations' unreadCount). The same chats as
+ * HELD_CONVERSATIONS_SQL. Binds my key five times: the author, my read mark, the quiet rule, the participant row, the request.
+ */
+const HELD_LATEST_SQL = `
+    SELECT c.id, c.type as convType,
+           (SELECT MAX(msg.timestamp) FROM messages msg WHERE msg.conversation_id = c.id) as newest,
+           (SELECT COUNT(msg.id) FROM messages msg
+             WHERE msg.conversation_id = c.id AND msg.author_pubkey != ?
+               AND msg.timestamp > IFNULL((SELECT last_read_at FROM conversation_participants WHERE conversation_id = c.id AND public_key = ?), '2000-01-01')
+               AND ${countsAsUnreadSql('msg')}) as unread
+    FROM conversations c
+    WHERE c.id IN (SELECT conversation_id FROM conversation_participants WHERE public_key = ?)
+      AND (c.type IS NULL OR c.type NOT IN ('group_thread', 'event_thread', 'enterprise_thread'))
+      AND ${NOT_A_REQUEST_FOR_ME('c.request')} = 1
+`;
+
+/**
+ * The newest line of each direct chat named (slice S2b): its one `?` is a JSON array of the ids, at most
+ * HELD_PREVIEWS_MAX of them (getHeldPreviews), so the cost is bounded whatever the copy holds.
+ */
+const HELD_PREVIEWS_SQL = `
+    SELECT c.id as conversationId, c.type as convType,
+           m.id as lastId, m.author_pubkey as lastAuthor, m.ciphertext as lastMessage, m.nonce as lastNonce,
+           m.type as lastMsgType, m.metadata as lastMetadata, m.timestamp as timestamp
+    FROM conversations c
+    JOIN messages m ON m.conversation_id = c.id AND m.id = (SELECT newest.id FROM messages newest WHERE newest.conversation_id = c.id
+                                                             ORDER BY newest.timestamp DESC, newest.rowid DESC LIMIT 1)
+    WHERE c.id IN (SELECT value FROM json_each(?))
+      AND (c.type IS NULL OR c.type = 'dm')
+`;
+
+/**
+ * A line in a direct chat that the member wrote themselves (#3319 review N1), as `m`, a messages row: its one `?` is my key.
+ * Every line a member writes in a direct chat is sealed (format 4: the node refuses any other, engine/messaging.ts
+ * refuseUnencryptedDm), from whichever of their devices; so a row in their name that isn't sealed is the node's, written
+ * on their behalf (core dm-crypto dmLineKind: "in a DM only an encrypted line is ever a member's words"). That is a notice
+ * from the node's inbox, which any admin or an owner's token sends under the first owner's key (state-engine.ts
+ * adminSendMessage: readable, marked DM_FROM_ADMINS_KEY), or a system line. A line marked as the community admins' is
+ * never the member's either, whatever its nonce: the mark says someone else wrote it.
+ */
+const MEMBERS_OWN_LINE_SQL = (m: string) => `${m}.author_pubkey = ? AND IFNULL(${m}.type, 'text') != 'system'
+      AND substr(${m}.nonce, 1, ${DM_NONCE_PREFIX.length}) = '${DM_NONCE_PREFIX}'
+      AND (CASE WHEN json_valid(${m}.metadata) THEN json_extract(${m}.metadata, '$.${DM_FROM_ADMINS_KEY}') IS NOT 1 ELSE 1 END)`;
+
+/**
+ * Whether the member wrote a line in chat `c` (a conversations row), as 1 or 0: a line of theirs by
+ * {@link MEMBERS_OWN_LINE_SQL}. Its one `?` is my key. With {@link MEMBER_ACCEPTED_SQL}, the two facts core's rule
+ * (@beanpool/core let-in.ts memberTookPart; #3319 review at 1697ff89, R2-F1; Marty 21 Nov 2026: "chatted with" counts only
+ * chats where the member wrote or accepted themselves) reads of a chat. Let in once ({@link LET_IN_SQL}) and "Add people I've
+ * chatted with and my friends" (getChattedWithMembers) both read these two facts and that one rule, so that button never
+ * links someone the let-in would not.
+ */
+const MEMBER_WROTE_SQL = (c: string) => `(CASE WHEN EXISTS (SELECT 1 FROM messages own_line WHERE own_line.conversation_id = ${c}.id AND ${MEMBERS_OWN_LINE_SQL('own_line')}) THEN 1 ELSE 0 END)`;
+
+/**
+ * Whether the member accepted chat `c`'s request by their own act, as 1 or 0: the node's `acceptedByYou`
+ * (engine/dm-requests.ts RequestView), which this phone's row keeps from the node's answer to their Accept
+ * (decideMessageRequest, requestDecided). Never a request that reads accepted by the other's act: one opened by someone taking
+ * up the member's Offer (the trade accepts it as nobody's act), nor a node from before the field.
+ */
+const MEMBER_ACCEPTED_SQL = (c: string) => `(CASE WHEN json_valid(${c}.request)
+                    AND json_extract(${c}.request, '$.state') = 'accepted' AND json_extract(${c}.request, '$.acceptedByYou') IS 1 THEN 1 ELSE 0 END)`;
+
+/**
+ * What one copy holds for let in once (slice S3b, DESIGN-no-switch-messaging-fable.md §3 "Let in once"), as plain facts:
+ * read at each read, never stored or sent. Whom they let in is core's rule (@beanpool/core let-in.ts letInByFacts, S5 part
+ * 3: the web reads the same rule over its own facts), never decided here. Each row is the member's own:
+ * - `dm`: each direct chat the member is in, its other people (`keys`), whether they wrote a line in it
+ *   ({@link MEMBER_WROTE_SQL}) and whether they accepted its request themselves ({@link MEMBER_ACCEPTED_SQL});
+ *   letInFactsOfRows adds the key its pin says it is sealed to.
+ * - `friend`: each friend row the member is in, either way round (`a` added `b`).
+ * - `deal`: each deal the member is a party to, whatever its state (`a` the buyer, `b` the seller), with the author of the
+ *   listing it is on as this copy holds it.
+ * - `pay`: each payment the member is a party to, either way (`a` paid `b`), once a pair.
+ * Binds my key nine times: the chat's other people, my line, the participant row, friends twice, deals twice, payments twice.
+ */
+const LET_IN_SQL = `
+    SELECT 'dm' AS kind, c.id AS id, ${otherKeysSql()} AS keys, ${MEMBER_WROTE_SQL('c')} AS wrote, ${MEMBER_ACCEPTED_SQL('c')} AS accepted,
+           NULL AS a, NULL AS b, NULL AS status, NULL AS listing_author
+    FROM conversations c
+    WHERE (c.type IS NULL OR c.type = 'dm')
+      AND c.id IN (SELECT conversation_id FROM conversation_participants WHERE public_key = ?)
+    UNION ALL SELECT DISTINCT 'friend', NULL, NULL, 0, 0, owner_pubkey, friend_pubkey, NULL, NULL FROM friends
+      WHERE owner_pubkey = ? OR friend_pubkey = ?
+    UNION ALL SELECT DISTINCT 'deal', NULL, NULL, 0, 0, t.buyer_pubkey, t.seller_pubkey, t.status,
+           (SELECT p.author_pubkey FROM posts p WHERE p.id = t.post_id)
+      FROM marketplace_transactions t WHERE t.buyer_pubkey = ? OR t.seller_pubkey = ?
+    UNION ALL SELECT DISTINCT 'pay', NULL, NULL, 0, 0, from_pubkey, to_pubkey, NULL, NULL FROM transactions
+      WHERE from_pubkey = ? OR to_pubkey = ?
+`;
+const letInParams = (me: string): string[] => [me, me, me, me, me, me, me, me, me];
+
+/**
+ * A `dm` row's chat, as core's rule reads one: its other people, the key its pin says it is sealed to (never a key pinned
+ * before it, nor one a listing offers), and the member's two steps in it.
+ */
+function dmChatOfRow(row: any, pins: DmPeerPins | null): LetInChat {
+    const pinned = pins ? dmPinFor(pins, String(row.id)) : null;
+    return {
+        others: typeof row.keys === 'string' && row.keys ? row.keys.split(',') : [],
+        sealedTo: pinned?.peer ?? null,
+        memberWrote: Number(row.wrote) === 1,
+        acceptedByMember: Number(row.accepted) === 1,
+    };
+}
+
+/** One copy's {@link LET_IN_SQL} rows as the facts core's rule reads. */
+function letInFactsOfRows(rows: readonly any[], pins: DmPeerPins | null): LetInFacts {
+    const chats: LetInChat[] = [];
+    const friends: { owner: string; friend: string }[] = [];
+    const deals: LetInDeal[] = [];
+    const payments: { from: string; to: string }[] = [];
+    for (const row of rows) {
+        if (row.kind === 'dm') chats.push(dmChatOfRow(row, pins));
+        else if (row.kind === 'friend') friends.push({ owner: String(row.a ?? ''), friend: String(row.b ?? '') });
+        else if (row.kind === 'deal') deals.push({ buyer: String(row.a ?? ''), seller: String(row.b ?? ''), status: String(row.status ?? ''), listingAuthor: typeof row.listing_author === 'string' ? row.listing_author : null });
+        else if (row.kind === 'pay') payments.push({ from: String(row.a ?? ''), to: String(row.b ?? '') });
+    }
+    return { chats, friends, deals, payments };
+}
+
+/** The keys one copy's {@link LET_IN_SQL} rows let in, by core's rule (@beanpool/core let-in.ts letInByFacts). */
+function letInOfRows(rows: readonly any[], pins: DmPeerPins | null, me: string): string[] {
+    return [...letInByFacts(me, letInFactsOfRows(rows, pins))];
+}
+
+/**
+ * The keys one copy's DM pins say are not a person's key now (#3319 review F1): each pin's former keys and the keys its
+ * listing names as the pinned key's former ones (a re-keyed person's old key may be a lost phone's), and, while a chat's
+ * community lists another key in place of its pinned one (an offer naming a key, which waits for the member), both that
+ * pinned key and the key on offer. Let in once lets none of these in, from any copy or source: a friend, deal, payment or
+ * contact row keeps whatever key it was made with.
+ */
+function notCurrentOfPins(pins: DmPeerPins | null): string[] {
+    const out = new Set<string>();
+    for (const entry of Object.values(pins ?? {})) {
+        for (const k of entry?.heard?.tryKeys ?? []) out.add(k);
+        if (!entry || isUnplacedSight(entry)) continue;
+        for (const k of entry.former ?? []) out.add(k);
+        const offered = entry.offered?.peer;
+        if (offered && offered !== entry.peer) out.add(entry.peer).add(offered);
+    }
+    return [...out];
+}
+
+/**
+ * What one copy says for let in once (slice S3b): whom its rows let in (`letIn`), and the keys its DM pins say are not a
+ * person's key now (`notCurrent`, {@link notCurrentOfPins}), which no copy's row lets in.
+ */
+export interface LetInRead {
+    letIn: string[];
+    notCurrent: string[];
+}
+
+/**
+ * What `community`'s copy says for let in once (slice S3b), another community this phone holds: its rows read through a
+ * held, read-only handle (never getDb() nor the address in use), its DM pins as stored for that file, never seeded. A copy
+ * whose rows can't be read lets nobody in, and its pins still count. Null when its pins can't be read: what they know was
+ * replaced is then unknown, so nobody is let in quietly (#3319 review F1).
+ */
+export async function getHeldLetIn(myPubkey: string, community: string): Promise<LetInRead | null> {
+    let pins: DmPeerPins | null;
+    try {
+        pins = await dmPins.peekReadable(myPubkey, getDatabaseFilenameForNode(community));
+    } catch (e) {
+        console.warn('[LetIn] A held copy\'s DM pins could not be read', e);
+        return null;
+    }
+    let rows: any[] | null = null;
+    try {
+        rows = await heldListRead<any>(community, 'letIn', letInParams(myPubkey));
+    } catch (e) {
+        console.warn('[LetIn] A held copy could not be read', e);
+    }
+    return { letIn: rows ? letInOfRows(rows, pins, myPubkey) : [], notCurrent: notCurrentOfPins(pins) };
+}
+
+/**
+ * What the copy in use says for let in once (slice S3b), with its DM pins as stored, never seeded. Its rows let nobody in for
+ * a guest's look (its copy holds no chat, friend or deal of the member's). Null when the copy or its pins can't be read:
+ * nobody is let in quietly then (#3319 review F1).
+ */
+export async function getLetInHere(myPubkey: string): Promise<LetInRead | null> {
+    try {
+        const here = await chatCopyForRequest();
+        const pins = await dmPins.peekReadable(myPubkey, here.file);
+        const notCurrent = notCurrentOfPins(pins);
+        if (!here.anchorUrl || await isGuestCopy(here.anchorUrl)) return { letIn: [], notCurrent };
+        const rows = await here.database.getAllAsync<any>(LET_IN_SQL, letInParams(myPubkey));
+        return { letIn: letInOfRows(rows, pins, myPubkey), notCurrent };
+    } catch (e) {
+        console.warn('[LetIn] The copy in use could not be read', e);
+        return null;
+    }
+}
+
+/**
+ * The people of a held copy whose name holds what was typed (slice S5 part 2: New message searches every community the
+ * phone holds), as New message reads the copy in use's: not me, not pruned, not a system key; 20 at most. Binds my key,
+ * then what was typed (matched with instr, so a % or _ in it is a letter like any other).
+ */
+const HELD_MEMBERS_SQL = `
+    SELECT public_key, callsign, avatar_url, joined_at FROM members
+    WHERE public_key != ? AND (status IS NULL OR status != 'pruned')
+      AND public_key NOT LIKE 'escrow_%' AND public_key NOT LIKE 'project_%' AND public_key != 'SYSTEM'
+      AND instr(lower(IFNULL(callsign, '')), lower(?)) > 0
+    ORDER BY callsign COLLATE NOCASE ASC LIMIT 20
+`;
+
+/** A person in a held community, as New message lists them: their photo on THAT community's server. */
+export interface HeldMember {
+    public_key: string;
+    callsign: string | null;
+    avatar_url: string | null;
+    joined_at: string | null;
+}
+
+/**
+ * The people of `community`, another community this phone holds, whose name holds `typed` (slice S5 part 2), read through a
+ * held, read-only handle, never getDb() nor the address in use. Null when there is nothing to read (as getHeldOutsideChats).
+ */
+export async function getHeldMembers(myPubkey: string, community: string, typed: string): Promise<HeldMember[] | null> {
+    try {
+        const rows = await heldListRead<any>(community, 'members', [myPubkey, typed]);
+        return rows ? rows.map((r) => ({ public_key: r.public_key, callsign: r.callsign ?? null, avatar_url: onCommunity(community, r.avatar_url), joined_at: r.joined_at ?? null })) : null;
+    } catch (e) {
+        console.warn(`[Held] Could not search the people held for ${getDatabaseFilenameForNode(community)}`, e);
+        return null;
+    }
+}
+
+/** A row of a held copy's directory by its key, a member's or a visitor's, not pruned (slice S5 part 2: community-homes.ts doubted). */
+const HELD_MEMBER_SQL = `SELECT 1 AS here FROM members WHERE public_key = ? AND (status IS NULL OR status != 'pruned') LIMIT 1`;
+
+/**
+ * Whether the copy of `community`, another community this phone holds, has a row for `key`, read through a held, read-only
+ * handle (as {@link getHeldMembers}). No when there is nothing to read; a read that fails throws.
+ */
+export async function isHeldMember(community: string, key: string): Promise<boolean> {
+    return !!(await heldListRead<any>(community, 'member', [key]))?.length;
+}
+
+/** The names of the statements a held copy runs (utils/held-copies.ts takes no SQL from a caller, only one of these). */
+type HeldStatement = 'conversations' | 'dmFacts' | 'latest' | 'previews' | 'outsideChats' | 'outsideLastChanges' | 'letIn' | 'members' | 'member';
+/** Every statement a held copy runs: one plain SELECT each (held-copies.ts isOneRead), refused at its use otherwise. */
+const HELD_STATEMENTS: Readonly<Record<HeldStatement, string>> = Object.freeze({
+    conversations: HELD_CONVERSATIONS_SQL, dmFacts: DM_FACTS_SQL, latest: HELD_LATEST_SQL, previews: HELD_PREVIEWS_SQL,
+    // Across chats (slice S4): utils/outside-chat-store.ts, read as its chats() reads them.
+    outsideChats: OUTSIDE_CHATS_HELD_SQL, outsideLastChanges: OUTSIDE_LAST_CHANGES_HELD_SQL,
+    // The people the member let in (slice S3b).
+    letIn: LET_IN_SQL,
+    // New message's search of every held community's people, and one of them by key (slice S5 part 2).
+    members: HELD_MEMBERS_SQL, member: HELD_MEMBER_SQL,
+});
+
+/**
+ * One of Chat's held list reads of `community`'s copy (slices S1 and S4): a read answered null by a close of its read-only
+ * handle under way (a round of that community, or a chat open there in place, letting go of the copy as Chat lists it:
+ * outside-chat-live.ts, leaveChatInPlace) waits for that close, then asks once more on a handle of its own, as heldChatIsDm
+ * does; so the list never drops that community's chats for the moment a close runs (#3310 review, measured:
+ * held-chats-close-paths.test.ts). A pause, a move, the copy in use: null still, as the second ask finds them. S2b's
+ * getHeldLatest and getHeldPreviews ask the same way, written out where they read.
+ */
+async function heldListRead<T>(community: string, statement: HeldStatement, params: readonly unknown[]): Promise<T[] | null> {
+    const file = getDatabaseFilenameForNode(community);
+    const rows = await heldCopies.all<T>(file, statement, params);
+    if (rows) return rows;
+    await heldCopies.readsSettled(file);
+    return heldCopies.all<T>(file, statement, params);
+}
+
+/**
+ * This account's across chats kept in `community`'s file, another community this phone holds (slice S4,
+ * scratch/fable-design/DESIGN-no-switch-messaging-fable.md §3 "Where an across chat lives": same file, same rule, visible
+ * always), read through a held, read-only handle, never through getDb() nor the address in use, each with its newest line
+ * as the chat shows it. No synced cursor is asked: these tables are the phone's own, never cleared by a Force Resync. Null
+ * when there is nothing to read (no such copy, the community in use, another schema number, a move or a delete under way).
+ */
+export async function getHeldOutsideChats(myPubkey: string, community: string): Promise<OutsideChat[] | null> {
+    const file = getDatabaseFilenameForNode(community);
+    try {
+        const rows = await heldListRead<any>(community, 'outsideChats', [myPubkey]);
+        if (!rows) return null;
+        if (!rows.length) return [];
+        const changes = (await heldListRead<any>(community, 'outsideLastChanges', [myPubkey])) ?? [];
+        return outsideChatsFromHeld(myPubkey, rows, changes);
+    } catch (e) {
+        console.warn(`[Held] Could not list the chats across held for ${file}`, e);
+        return null;
+    }
+}
+
+/** A photo's address on `community`'s server: a path its node stored ("/uploads/…") is that server's, never the one in use. */
+function onCommunity(community: string, value: unknown): string | null {
+    if (typeof value !== 'string' || !value.trim() || value === 'null' || value === 'undefined') return null;
+    return photoOnCommunity(community, value);
+}
+
+/**
+ * The chats this member has in `community`, another community this phone holds (slice S1,
+ * scratch/fable-design/DESIGN-no-switch-messaging-fable.md §6): read from that community's own copy through a held,
+ * read-only handle (utils/held-copies.ts), never through getDb() nor the address in use. Null when there is nothing to
+ * show: the copy isn't on the phone, it is the community in use, its copy hasn't synced since it was made or cleared
+ * (its cursor gone: an emptied copy reads as no chats), it is at another schema number, or a move or a delete is under way.
+ * Every photo is that community's (onCommunity). As fresh as the member's last visit there: nothing syncs a held copy.
+ */
+export async function getHeldConversations(myPubkey: string, community: string): Promise<HeldConversation[] | null> {
+    const file = getDatabaseFilenameForNode(community);
+    const { syncedCursorKeyOf } = await import('../services/pillar-sync');
+    if (!(await AsyncStorage.getItem(syncedCursorKeyOf(file)))) return null;
+    let rows: any[] | null;
+    try {
+        rows = await heldListRead<any>(community, 'conversations', [myPubkey, myPubkey, myPubkey, myPubkey, myPubkey, myPubkey, myPubkey]);
+    } catch (e) {
+        console.warn(`[Held] Could not list the chats held for ${file}`, e);
+        return null;
+    }
+    if (!rows) return null;
+    // The keys a DM's other person is known by in THAT file, as Talk's own list has them (getConversations): its rows' keys
+    // and its pin's key, former keys and offered key, so a block holds across their re-key (dm-blocked.ts dmPeerKeys).
+    // The pins as stored for that file, never seeded from here (no held handle reaches the pin book); none stored, or
+    // unreadable: the rows' keys, as getConversations has them when its pins can't be read.
+    const pins = await dmPins.peek(myPubkey, file);
+    const verified = await dmVerified.read(myPubkey);
+    return rows.map((row) => {
+        let postPhoto: string | null = null;
+        if (row.postPhotos) {
+            try {
+                const arr = Array.isArray(row.postPhotos) ? row.postPhotos : JSON.parse(row.postPhotos);
+                postPhoto = Array.isArray(arr) ? onCommunity(community, arr[0]) : null;
+            } catch { postPhoto = null; }
+        }
+        return {
+            id: String(row.id),
+            type: row.convType || 'dm',
+            postId: row.post_id ?? null,
+            postTitle: row.postTitle ?? null,
+            postPhoto,
+            peer: dmPeerName(row),
+            peerAvatar: onCommunity(community, row.otherAvatar),
+            peerUpdatedAt: row.otherProfileUpdatedAt || null,
+            peerPubkey: row.otherPubkey || null,
+            peerKeys: dmPeerKeys(typeof row.otherKeys === 'string' ? row.otherKeys : null, isDmType(row.convType) && pins ? dmPinFor(pins, String(row.id)) : null),
+            keyChanged: (row.convType || 'dm') === 'dm' && !!pins && dmEntryWaitsForMember(dmSightFor(pins, String(row.id)), verified),
+            rawTimestamp: row.timestamp || null,
+            createdAt: row.createdAt || null,
+        };
+    });
+}
+
+/** A held chat's own unread count and newest line's time, as its community's copy has them (getHeldLatest, slice S2b). */
+export interface HeldLatest {
+    id: string;
+    type: string;
+    newest: string | null;
+    unread: number;
+}
+
+/**
+ * Each of `community`'s held chats' own unread count and newest line's time (slice S2b): read from that community's own
+ * copy through a held, read-only handle, never through getDb() nor the address in use. Null when there is nothing to read
+ * (as getHeldConversations). The app icon's badge doesn't add these: it is already the sum of every kept community's own
+ * number (other-communities-unread.ts), a held one's included.
+ */
+export async function getHeldLatest(myPubkey: string, community: string): Promise<HeldLatest[] | null> {
+    const file = getDatabaseFilenameForNode(community);
+    let rows: any[] | null;
+    try {
+        const params = [myPubkey, myPubkey, myPubkey, myPubkey, myPubkey];
+        rows = await heldCopies.all<any>(file, 'latest', params);
+        // A close of this copy under way (a round, a chat in place letting go) waits, then asks once more, as heldListRead.
+        if (!rows) { await heldCopies.readsSettled(file); rows = await heldCopies.all<any>(file, 'latest', params); }
+    } catch (e) {
+        console.warn(`[Held] Could not count the chats held for ${file}`, e);
+        return null;
+    }
+    if (!rows) return null;
+    return rows.map((row) => ({ id: String(row.id), type: row.convType || 'dm', newest: row.newest || null, unread: Math.max(0, Number(row.unread) || 0) }));
+}
+
+/** The most held direct chats whose newest line Chat opens for a preview (slice S2b): the cost stays ~20 lines at 500 chats. */
+export const HELD_PREVIEWS_MAX = 20;
+
+/** A held chat's preview: its newest line's words, or BeanPool's own sentence for it (`fromApp`, translated where shown). */
+export interface HeldPreview {
+    lastMessage: string;
+    lastMessageFromApp: boolean;
+}
+
+/**
+ * The preview of the newest line of each of `ids` (at most {@link HELD_PREVIEWS_MAX}), direct chats in `community`, another
+ * community this phone holds (slice S2b): read through a held, read-only handle, and opened under that file's own pins
+ * as stored, read only (dmPins.peek: never seeded, never written, as getHeldConversations reads them). A line the pins
+ * can't place shows no preview (null): no pins stored or readable for that file, none for that chat, a line that doesn't
+ * open under its pinned key or a former one (never the key on offer: dmShownFormer, S7c's R10 rule), one that isn't
+ * encrypted, the admins' or the node's own. Never a wrong one.
+ * Null when nothing could be read.
+ */
+export async function getHeldPreviews(myPubkey: string, community: string, ids: readonly string[]): Promise<Record<string, HeldPreview | null> | null> {
+    const file = getDatabaseFilenameForNode(community);
+    const asked = [...new Set(ids)].slice(0, HELD_PREVIEWS_MAX);
+    if (asked.length === 0) return {};
+    let rows: any[] | null;
+    try {
+        rows = await heldCopies.all<any>(file, 'previews', [JSON.stringify(asked)]);
+        // As getHeldLatest: a close under way waits, then one more ask.
+        if (!rows) { await heldCopies.readsSettled(file); rows = await heldCopies.all<any>(file, 'previews', [JSON.stringify(asked)]); }
+    } catch (e) {
+        console.warn(`[Held] Could not read the newest lines held for ${file}`, e);
+        return null;
+    }
+    if (!rows) return null;
+    const [identity, pins] = await Promise.all([loadIdentity().catch(() => null), dmPins.peek(myPubkey, file)]);
+    // The account the list was read for, or nothing opens (it left the phone, or another signed in, meanwhile).
+    const myPriv = identity?.publicKey === myPubkey ? identity.privateKey : null;
+    const out: Record<string, HeldPreview | null> = {};
+    for (const row of rows) out[String(row.conversationId)] = heldPreviewOf(row, myPriv, pins);
+    return out;
+}
+
+/** One held DM's newest line as its preview (getHeldPreviews), or null when the pins can't place it. */
+function heldPreviewOf(row: any, myPriv: string | null | undefined, pins: DmPeerPins | null): HeldPreview | null {
+    const id = String(row.conversationId);
+    if (!myPriv || !pins || !row.lastId || isNodeReadableChatType(row.convType)) return null;
+    const pin = dmPinFor(pins, id);
+    if (!pin?.peer) return null;
+    const line = { id: String(row.lastId), authorPubkey: row.lastAuthor, ciphertext: row.lastMessage, nonce: row.lastNonce, type: row.lastMsgType, metadata: row.lastMetadata, timestamp: row.timestamp };
+    // A deleted line's fixed text: BeanPool's own words.
+    if (dmLineKind(line) === 'tombstone') return { lastMessage: dmLineShownText(checkDmThread([line], null, id).get(line.id)), lastMessageFromApp: true };
+    // The former keys a line may open under as words: never the key on offer (dmShownFormer, the R10 rule, as Chat's own
+    // list for the community in use: getConversations). A line under it shows no preview until the member continues there.
+    const view = checkDmThread([line], { myEdPrivHex: myPriv, peerEdPubHex: pin.peer }, id, dmShownFormer(pin)).get(line.id);
+    // Only a line that opened under the pinned key (or a former one) and was signed by its sender: format 4.
+    if (!view || view.format !== 4 || view.mark === 'not-verified') return null;
+    if (row.lastMsgType === 'voice') return { lastMessage: '🎤 Voice message', lastMessageFromApp: true };
+    return { lastMessage: dmLineShownText(view), lastMessageFromApp: false };
+}
+
+/** The most held direct chats one refresh brings from their community (slice S2b): one list read, then a page each. */
+export const HELD_REFRESH_MAX = 5;
+/** How long a refresh waits for that community's list (exported for the test that lets it run out). */
+export const HELD_REFRESH_LIST_MS = 10000;
+
+/**
+ * What one {@link refreshHeldDms} did: how many chats it brought, and whether it had its answer (`answered`): the
+ * community's list answered, or there was nothing there to ask about (not saved, a guest's look, the community in use, no
+ * direct chat held). False when Chat was left before the list read, or the list read failed, timed out or was refused:
+ * whatever the refresh was for is still to be asked (utils/held-chats.ts notes a number only once answered).
+ */
+export interface HeldRefresh {
+    brought: number;
+    answered: boolean;
+}
+
+/**
+ * Bring `community`'s newest lines into its own copy (slice S2b): the phone is set to another community, and something
+ * may wait in that one (Chat: utils/held-chats.ts refreshHeldWhereRose). One signed read of the member's chat list there, at the
+ * address the phone saved for it, then, for at most {@link HELD_REFRESH_MAX} direct chats its copy already holds whose
+ * newest line there is newer than the copy's, newest first, that chat's poll in place (syncSingleConversation, slice S2's
+ * one write path into another community's file, through its copy open in place, closed again here). One at a time, once:
+ * no loop, no socket. It stops before the next chat once `still()` is false (Chat left) or another account is on the
+ * phone. A switch, a removal or the account leaving mid-way: S2's path writes into that community's file or nowhere
+ * (#3300's rule). Nothing for the community in use, one not saved, a guest's look, or an address that isn't plain.
+ * The held, read-only handle it reads the copy's newest lines through is Chat's: Chat closes it as it is left, and the
+ * refresh's caller closes it again as it ends once Chat was left (held-chats.ts refreshOnce, #3312 review F2).
+ */
+export async function refreshHeldDms(myPubkey: string, community: string, still: () => boolean = () => true): Promise<HeldRefresh> {
+    const nothing = (answered: boolean): HeldRefresh => ({ brought: 0, answered });
+    const file = getDatabaseFilenameForNode(community);
+    const saved = (await getSavedNodes().catch(() => [])).find((n) => getDatabaseFilenameForNode(n.url) === file);
+    if (!saved || !isPlainNodeAddress(saved.url) || await isGuestCopy(saved.url).catch(() => true)) return nothing(true);
+    if (getDatabaseFilenameForNode(await AsyncStorage.getItem('beanpool_anchor_url')) === file) return nothing(true);
+    const held = await getHeldLatest(myPubkey, saved.url);
+    const newestHeld = new Map((held ?? []).filter((c) => c.type === 'dm').map((c) => [c.id, c.newest ?? ''] as const));
+    if (!still()) return nothing(false);
+    if (newestHeld.size === 0) return nothing(true);
+    let listed: unknown[] = [];
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), HELD_REFRESH_LIST_MS);
+    try {
+        const res = await signedGet(`/api/messages/conversations/${myPubkey}`, { signal: controller.signal, anchorUrl: saved.url });
+        if (!res.ok) return nothing(false);
+        const body = await res.json();
+        listed = Array.isArray(body?.conversations) ? body.conversations : [];
+    } catch (e: any) {
+        console.warn(`[Held] Could not read the chat list of ${file}: ${e?.message || e}`);
+        return nothing(false);
+    } finally {
+        clearTimeout(timer);
+    }
+    const due = listed
+        .filter((c: any): c is { id: string; lastMessageAt: string } => !!c && c.type === 'dm' && typeof c.id === 'string'
+            && newestHeld.has(c.id) && typeof c.lastMessageAt === 'string' && c.lastMessageAt > (newestHeld.get(c.id) ?? ''))
+        .sort((a, b) => (a.lastMessageAt < b.lastMessageAt ? 1 : a.lastMessageAt > b.lastMessageAt ? -1 : 0))
+        .slice(0, HELD_REFRESH_MAX)
+        .map((c) => c.id);
+    if (due.length === 0) return nothing(true);
+    let brought = 0;
+    // Held in place while it runs, as a chat on screen holds it: the copy open in place closes as the last holder lets go.
+    enterChatInPlace(saved.url);
+    try {
+        for (const id of due) {
+            if (!still() || (await loadIdentity().catch(() => null))?.publicKey !== myPubkey) break;
+            if (await syncSingleConversation(id, saved.url)) brought++;
+        }
+    } finally {
+        await leaveChatInPlace(saved.url);
+    }
+    return { brought, answered: true };
 }
 
 /**
@@ -1531,8 +2682,9 @@ export async function getActionableDeals(myPubkey: string): Promise<any[]> {
     // The listing joins in for who answers a request (its author) and what kind it is: core's dealStep needs both.
     const rows = await database.getAllAsync<any>(`
         SELECT mt.id as txId, mt.post_id as postId, mt.buyer_pubkey as buyerPubkey,
-               mt.seller_pubkey as sellerPubkey, mt.credits as credits, mt.status as status,
+               mt.seller_pubkey as sellerPubkey, mt.amount_c as amount_c, mt.status as status,
                mt.post_title as postTitle, mt.created_at as createdAt,
+               mt.standing_id as standing_id, mt.period_no as period_no, mt.standing as standing,
                p.author_pubkey as postAuthorPublicKey, p.type as postType, p.repeatable as postRepeatable, p.lendable as postLendable,
                (SELECT c.id FROM conversations c
                   WHERE c.type = 'dm' AND c.post_id IS NULL
@@ -1561,11 +2713,14 @@ export async function getActionableDeals(myPubkey: string): Promise<any[]> {
  * All trades (any status) between me and one peer — powers the consolidated thread's pinned
  * "active deals" strip and lets the timeline label each escrow event by item.
  */
-export async function getDealsBetween(myPubkey: string, peerPubkey: string): Promise<any[]> {
-    const database = await getDb();
+export async function getDealsBetween(myPubkey: string, peerPubkey: string, community?: ChatCommunity): Promise<any[]> {
+    // `community`: a chat in place, whose deals are its own community's, read from that community's copy (slice S6c).
+    const database = await chatDbFor(community);
     const rows = await database.getAllAsync<any>(`
-        SELECT mt.id as txId, mt.post_id as postId, mt.post_title as postTitle, mt.credits as credits,
+        SELECT mt.id as txId, mt.post_id as postId, mt.post_title as postTitle, mt.amount_c as amount_c, mt.hours as hours, mt.item_option as item_option,
                mt.status as status, mt.buyer_pubkey as buyerPubkey, mt.seller_pubkey as sellerPubkey, mt.created_at as createdAt,
+               mt.standing_id as standing_id, mt.period_no as period_no, mt.standing as standing,
+               mt.rated_by_buyer as ratedByBuyer, mt.rated_by_seller as ratedBySeller,
                p.author_pubkey as postAuthorPublicKey, p.type as postType, p.repeatable as postRepeatable, p.lendable as postLendable,
                EXISTS(SELECT 1 FROM ratings r WHERE r.transaction_id = mt.id AND r.rater_pubkey = ?) as iRated
         FROM marketplace_transactions mt
@@ -1574,16 +2729,65 @@ export async function getDealsBetween(myPubkey: string, peerPubkey: string): Pro
            OR (mt.buyer_pubkey = ? AND mt.seller_pubkey = ?)
         ORDER BY mt.created_at DESC
     `, [myPubkey, myPubkey, peerPubkey, peerPubkey, myPubkey]);
-    return rows.map(r => ({ ...r, iAmBuyer: r.buyerPubkey === myPubkey, iRated: !!r.iRated }));
+    return rows.map(({ ratedByBuyer, ratedBySeller, ...r }) => {
+        const iAmBuyer = r.buyerPubkey === myPubkey;
+        // In place the node's own flag counts too: that copy may not hold a rating made since the phone was last set there.
+        return { ...r, iAmBuyer, iRated: !!r.iRated || (!!community && !!(iAmBuyer ? ratedByBuyer : ratedBySeller)) };
+    });
 }
 
 // Throttle server-side read-cursor pushes: chat screens call markConversationRead on
 // every poll tick; one POST per conversation per 10s is plenty for read receipts.
 const _lastReadPushAt: Record<string, number> = {};
 
-/** The phone's own read marker (the Talk tab's badge counts from it); no request. */
-export async function markConversationReadLocally(conversationId: string, myPubkey: string) {
-    const database = await getDb();
+/**
+ * When the oldest line still unread here arrived (someone else's, counted as the badge counts: core countsAsUnreadSql), read
+ * before the chat marks itself read, for the fact line "This waited 2 days for you." (slice N3, core notifyWaitedDays). Null:
+ * nothing unread. The same copy the read marker uses (in place: that community's). Never throws.
+ */
+export async function oldestUnreadAt(conversationId: string, myPubkey: string, community?: ChatCommunity): Promise<string | null> {
+    try {
+        const copy = await chatReadFor(community);
+        if (copy.inPlace && !(await heldAsDmThrough(copy.database, conversationId))) return null;
+        const row = await copy.database.getFirstAsync<{ at: string | null }>(
+            `SELECT MIN(m.timestamp) AS at FROM messages m
+             JOIN conversation_participants cp ON cp.conversation_id = m.conversation_id AND cp.public_key = ?
+             WHERE m.conversation_id = ?
+               AND m.author_pubkey != ?
+               AND m.timestamp > IFNULL(cp.last_read_at, '2000-01-01')
+               AND ${countsAsUnreadSql('m')}`,
+            [myPubkey, conversationId, myPubkey, myPubkey],
+        );
+        return typeof row?.at === 'string' ? row.at : null;
+    } catch {
+        return null;
+    }
+}
+
+/** Each chat's mark read here still running (markConversationReadLocally), settled either way: the next waits for it. */
+const _markingReadLocally = new Map<string, Promise<void>>();
+
+/**
+ * The phone's own read marker (the Talk tab's badge counts from it); no request. Resolves, for a direct chat read in place
+ * (`community`), to how many of the lines it marked that community counts as unread (as its held row counts them: core
+ * countsAsUnreadSql); 0 otherwise.
+ */
+export function markConversationReadLocally(conversationId: string, myPubkey: string, community?: ChatCommunity): Promise<number> {
+    // One chat's marks one after another (#3370 decide): two at once each counted the same lines before either moved the
+    // marker, and a direct chat's lines then came off its community's number twice. The second, after the first, counts none.
+    const before = _markingReadLocally.get(conversationId);
+    const run = (before ? before.then(() => markReadLocallyOnce(conversationId, myPubkey, community)) : markReadLocallyOnce(conversationId, myPubkey, community));
+    const settled = run.then(() => {}, () => {});
+    _markingReadLocally.set(conversationId, settled);
+    void settled.then(() => { if (_markingReadLocally.get(conversationId) === settled) _markingReadLocally.delete(conversationId); });
+    return run;
+}
+
+async function markReadLocallyOnce(conversationId: string, myPubkey: string, community?: ChatCommunity): Promise<number> {
+    const copy = await chatReadFor(community);
+    // In place, only a direct chat that community's copy holds (#3305 review F1): nothing marked for any other id.
+    if (copy.inPlace && !(await heldAsDmThrough(copy.database, conversationId))) return 0;
+    const database = copy.database;
     const hasUnread = await database.getFirstAsync<{ id: string }>(
         `SELECT m.id FROM messages m
          JOIN conversation_participants cp ON cp.conversation_id = m.conversation_id AND cp.public_key = ?
@@ -1593,7 +2797,18 @@ export async function markConversationReadLocally(conversationId: string, myPubk
          LIMIT 1`,
         [myPubkey, conversationId, myPubkey]
     );
-    if (!hasUnread) return;
+    if (!hasUnread) return 0;
+    // A message request for me isn't in that community's number (its server lists it apart): none of its lines are counted.
+    const counted = copy.inPlace ? await database.getFirstAsync<{ n: number }>(
+        `SELECT COUNT(m.id) AS n FROM messages m
+         JOIN conversation_participants cp ON cp.conversation_id = m.conversation_id AND cp.public_key = ?
+         JOIN conversations c ON c.id = m.conversation_id AND ${NOT_A_REQUEST_FOR_ME('c.request')} = 1
+         WHERE m.conversation_id = ?
+           AND m.author_pubkey != ?
+           AND m.timestamp > IFNULL(cp.last_read_at, '2000-01-01')
+           AND ${countsAsUnreadSql('m')}`,
+        [myPubkey, myPubkey, conversationId, myPubkey, myPubkey],
+    ).catch(() => null) : null;
 
     const now = new Date().toISOString();
     await database.runAsync(
@@ -1601,17 +2816,36 @@ export async function markConversationReadLocally(conversationId: string, myPubk
         [now, conversationId, myPubkey]
     );
     emitAppEvent(CONVERSATION_READ_LOCALLY_EVENT, { conversationId, myPubkey });
+    return Math.max(0, Number(counted?.n) || 0);
 }
 
-export async function markConversationRead(conversationId: string, myPubkey: string) {
-    await markConversationReadLocally(conversationId, myPubkey);
+/**
+ * `file\nconversationId` → a direct chat's lines read here in place that its community's server hasn't taken the read of yet:
+ * they leave that community's number (the "· Switch" line's, notice-counts.ts noteReadInPlace) once its mark-read answers.
+ */
+const _readInPlaceOwed = new Map<string, number>();
+
+export async function markConversationRead(conversationId: string, myPubkey: string, community?: ChatCommunity) {
+    const lines = await markConversationReadLocally(conversationId, myPubkey, community);
+    const owedKey = community ? `${getDatabaseFilenameForNode(community)}\n${conversationId}` : null;
+    if (owedKey && lines > 0) _readInPlaceOwed.set(owedKey, (_readInPlaceOwed.get(owedKey) ?? 0) + lines);
 
     // Push the read cursor to the server so the PEER's device can render the
-    // double-tick. Without this the receipt loop never leaves this phone.
+    // double-tick. Without this the receipt loop never leaves this phone. A chat open in place: to its own community.
     const lastPush = _lastReadPushAt[conversationId] || 0;
     if (Date.now() - lastPush > 10_000) {
         _lastReadPushAt[conversationId] = Date.now();
-        _signedRequest('/api/messages/mark-read', { pubkey: myPubkey, conversationId })
+        chatCopyForRequest(community)
+            .then((here) => onlyDmInPlace(here, conversationId))
+            .then((here) => _signedRequest('/api/messages/mark-read', { pubkey: myPubkey, conversationId }, here.anchorUrl))
+            .then(() => {
+                const owed = owedKey ? _readInPlaceOwed.get(owedKey) ?? 0 : 0;
+                if (!owedKey || !community || owed <= 0) return;
+                _readInPlaceOwed.delete(owedKey);
+                // A push told of each of its lines, unless the chat is muted as this phone last heard it.
+                const pushed = isMuted(getKnownChatMute(conversationId)) ? 0 : owed;
+                void import('./notice-counts').then((m) => m.noteReadInPlace(AsyncStorage, community, owed, pushed)).catch(() => {});
+            })
             .catch(() => { _lastReadPushAt[conversationId] = 0; /* offline — retry on next call */ });
     }
 }
@@ -1634,6 +2868,57 @@ export async function getGlobalUnreadCount(myPubkey: string): Promise<number> {
 }
 
 /**
+ * Each of `peers`' read cursor in the one DM this phone holds with them, for a deal request that sits unseen (core
+ * notSeenOfDeal, slice N4): a peer with a DM here maps to their cursor (null: never read); one with no DM is left out, as
+ * there is no tick to go by. So is a chat that is still a message request, either way: the node withholds the other's
+ * cursor until it is accepted (engine/dm-requests.ts), so a cursor there says nothing. The node keeps one DM per pair, so
+ * the newest cursor is theirs. Only the cursor, the tick's own source: nothing else of theirs is read.
+ */
+export async function peerReadCursors(myPubkey: string, peers: readonly string[]): Promise<Map<string, string | null>> {
+    const out = new Map<string, string | null>();
+    const wanted = [...new Set(peers.filter((p) => !!p && p !== myPubkey))];
+    if (!myPubkey || wanted.length === 0) return out;
+    const database = await getDb();
+    const rows = await database.getAllAsync<{ public_key: string; read_at: string | null }>(`
+        SELECT cp.public_key AS public_key, MAX(cp.last_read_at) AS read_at
+        FROM conversation_participants cp
+        JOIN conversations c ON c.id = cp.conversation_id
+        WHERE (c.type IS NULL OR c.type = 'dm')
+        AND (CASE WHEN json_valid(c.request) THEN (CASE WHEN json_type(c.request, '$.state') = 'text'
+            AND json_extract(c.request, '$.state') != 'accepted' THEN 0 ELSE 1 END) ELSE 1 END) = 1
+        AND cp.public_key IN (${wanted.map(() => '?').join(', ')})
+        AND EXISTS (SELECT 1 FROM conversation_participants mine WHERE mine.conversation_id = c.id AND mine.public_key = ?)
+        GROUP BY cp.public_key
+    `, [...wanted, myPubkey]);
+    for (const r of rows) out.set(r.public_key, r.read_at ?? null);
+    return out;
+}
+
+/**
+ * When the member's own line was sent, in each of their chats where it is the newest line (a system line doesn't count),
+ * for Home's notifications card (slice N3, core `notifyLive` `waitingAt`: they wait on an answer). Only lines from the last
+ * `NOTIFY_WAITING_DAYS`; read from this phone alone, nothing decrypted. Never throws: an empty list.
+ */
+export async function getMyLinesWaiting(myPubkey: string, now: number = Date.now()): Promise<string[]> {
+    try {
+        const database = await getDb();
+        const since = new Date(now - NOTIFY_WAITING_DAYS * 86_400_000).toISOString();
+        const rows = await database.getAllAsync<{ at: string | null }>(`
+            SELECT m.timestamp AS at FROM messages m
+            WHERE m.author_pubkey = ? AND COALESCE(m.type, '') != 'system' AND m.timestamp > ?
+              AND m.conversation_id IN (SELECT conversation_id FROM conversation_participants WHERE public_key = ?)
+              AND NOT EXISTS (
+                  SELECT 1 FROM messages n
+                  WHERE n.conversation_id = m.conversation_id AND COALESCE(n.type, '') != 'system' AND n.timestamp > m.timestamp
+              )
+        `, [myPubkey, since, myPubkey]);
+        return rows.map(r => r.at).filter((at): at is string => typeof at === 'string');
+    } catch {
+        return [];
+    }
+}
+
+/**
  * Unread lines per conversation, for the header's "needs you" icons: only conversations with something
  * unread, counted the way getGlobalUnreadCount counts them. Nothing is decrypted and no preview is built;
  * `peer` is the stored conversation name or the other participant's callsign, as the inbox shows it.
@@ -1642,9 +2927,8 @@ export async function getUnreadByConversation(myPubkey: string): Promise<{ id: s
     const database = await getDb();
     const rows = await database.getAllAsync<any>(`
         SELECT c.id, c.type, c.name, COUNT(m.id) as unread,
-               (SELECT memb.callsign FROM conversation_participants other
-                LEFT JOIN members memb ON memb.public_key = other.public_key
-                WHERE other.conversation_id = c.id AND other.public_key != ? LIMIT 1) as otherCallsign
+               ${otherParticipantSql('callsign')} as otherCallsign,
+               ${otherParticipantSql('public_key')} as otherPubkey
         FROM conversation_participants cp
         JOIN conversations c ON c.id = cp.conversation_id
         JOIN messages m ON m.conversation_id = c.id
@@ -1655,74 +2939,168 @@ export async function getUnreadByConversation(myPubkey: string): Promise<{ id: s
         AND ${NOT_A_REQUEST_FOR_ME('c.request')}
         AND ${COUNTS_AS_UNREAD_SQL}
         GROUP BY c.id
-    `, [myPubkey, myPubkey, myPubkey, myPubkey, myPubkey]);
+    `, [myPubkey, myPubkey, myPubkey, myPubkey, myPubkey, myPubkey]);
     return rows.map(r => ({
         id: r.id,
         type: r.type || 'dm',
         unread: r.unread || 0,
-        peer: r.name || r.otherCallsign || String(r.id).slice(0, 8),
+        // As Talk's list and the thread's header name it (dm-blocked.ts dmPeerName): never the conversation's id.
+        peer: dmPeerName(r),
     }));
 }
 
-export async function refreshBalanceFromServer(pubkey: string) {
+/** The node's own balance read (GET /api/ledger/balance), as it answered: what a standing take-up's room is read from. */
+export type NodeBalanceRead = {
+    // Whole hundredths of a Bean (@beanpool/core hundredths.ts), as the node sends them.
+    balance_c?: number | null; floor_c?: number | null; usableFloor_c?: number | null;
+    [field: string]: unknown;
+};
+
+/** A money field of the node's answer as this phone keeps it: whole hundredths, or null (shown "—", never a number). */
+const hundredthsOrNull = (v: unknown): number | null => (isHundredths(v) ? v : null);
+
+/** What a deal holds as this phone keeps it (marketplace_transactions.amount_c): the node's whole hundredths, or null. */
+const dealAmountColumn = (tx: any): number | null => (isHundredths(tx?.amount_c) && tx.amount_c >= 0 ? tx.amount_c : null);
+
+/** A per-item deal's way as this phone keeps it (marketplace_transactions.item_option): the node's 'each' or 'lot', else null. */
+const itemOptionColumn = (tx: any): 'each' | 'lot' | null => {
+    const v = tx?.itemOption ?? tx?.item_option;
+    return v === 'each' || v === 'lot' ? v : null;
+};
+
+/**
+ * One of the node's own deal rows (GET /api/marketplace/transactions) written into a copy of that community's: the sync's
+ * (applyDelta) and a chat in place's read of its own community ({@link syncDealsBetween}) keep a deal by this one rule.
+ */
+async function writeNodeDeal(txn: SQLite.SQLiteDatabase, tx: any): Promise<void> {
+    const incomingStatus = tx.status ?? 'pending';
+    
+    // Guard: Never downgrade a terminal status (completed/cancelled) back to pending/requested.
+    // This prevents a stale sync payload from reverting a transaction the user just completed locally.
+    const localRow = await txn.getFirstAsync<{ status: string }>('SELECT status FROM marketplace_transactions WHERE id = ?', [tx.id]);
+    if (localRow) {
+        const terminalStates = ['completed', 'cancelled'];
+        const nonTerminalStates = ['pending', 'requested'];
+        if (terminalStates.includes(localRow.status) && nonTerminalStates.includes(incomingStatus)) {
+            console.log(`[DB] Skipping downgrade of tx ${tx.id}: local=${localRow.status}, incoming=${incomingStatus}`);
+            return;
+        }
+    }
+
+    await txn.runAsync(
+        'INSERT OR REPLACE INTO marketplace_transactions (id, post_id, buyer_pubkey, seller_pubkey, amount_c, hours, status, created_at, completed_at, cover_image, rated_by_buyer, rated_by_seller, post_title, standing_id, period_no, standing, item_option) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)',
+        [
+            tx.id ?? null,
+            tx.postId ?? tx.post_id ?? null,
+            tx.buyerPublicKey ?? tx.buyerPubkey ?? tx.buyer_pubkey ?? null,
+            tx.sellerPublicKey ?? tx.sellerPubkey ?? tx.seller_pubkey ?? null,
+            // What the deal holds, whole hundredths (the node's amount_c); anything else, no figure (shown "—").
+            dealAmountColumn(tx),
+            tx.hours ?? null,
+            incomingStatus,
+            tx.createdAt ?? tx.created_at ?? new Date().toISOString(),
+            tx.completedAt ?? tx.completed_at ?? null,
+            tx.coverImage ?? tx.cover_image ?? null,
+            tx.ratedByBuyer ? 1 : 0,
+            tx.ratedBySeller ? 1 : 0,
+            tx.postTitle ?? tx.post_title ?? null,
+            // The node's read carries the standing deal on its current period's row (S2): a short one's row is
+            // the period last settled, so its phase is kept on that row, not on a pending one.
+            tx.standingId ?? null,
+            tx.periodNo ?? null,
+            standingJsonOf(tx),
+            itemOptionColumn(tx),
+        ]
+    );
+
+    // Heal corresponding post status to match terminal transaction status
+    const associatedPostId = tx.postId ?? tx.post_id;
+    if (associatedPostId && (incomingStatus === 'completed' || incomingStatus === 'cancelled')) {
+        const postRow = await txn.getFirstAsync<{ repeatable: number; price_type: string | null }>('SELECT repeatable, price_type FROM posts WHERE id = ?', [associatedPostId]);
+        if (postRow && postRow.price_type === 'each') {
+            // A listing priced for each one is never a one-off, and its status is the node's alone: one deal taking some
+            // of the units leaves the rest on offer, and a deal that comes back (cancelled) changes nothing about it, so a
+            // paused listing stays paused and a sold-out one stays sold out (settleItemDeal). The node closes it itself when
+            // the count reaches 0 and moves updated_at whenever a count comes back, so the same delta brings the post with
+            // its true count and status; writing a status here, from a deal list that holds every deal on it, would put a
+            // sold-out or paused listing back on the Market, or close one with units left.
+        } else if (incomingStatus === 'completed') {
+            if (postRow && postRow.repeatable !== 1) {
+                await txn.runAsync("UPDATE posts SET status = 'completed', active = 0 WHERE id = ?", [associatedPostId]);
+            } else if (postRow && postRow.repeatable === 1) {
+                await txn.runAsync("UPDATE posts SET status = 'active', accepted_by = NULL, pending_transaction_id = NULL WHERE id = ?", [associatedPostId]);
+            }
+        } else {
+            await txn.runAsync("UPDATE posts SET status = 'active', accepted_by = NULL, pending_transaction_id = NULL WHERE id = ?", [associatedPostId]);
+        }
+    }
+}
+
+/**
+ * Reads the member's balance from the node, keeps it on the phone, and answers the node's figures; null when the node
+ * couldn't be read (no node, refused, offline), so a caller never takes the phone's cached copy for a fresh read. Every
+ * figure is whole hundredths of a Bean (`*_c`); one that isn't is not kept.
+ */
+export async function refreshBalanceFromServer(pubkey: string): Promise<NodeBalanceRead | null> {
     const anchorUrl = await AsyncStorage.getItem('beanpool_anchor_url');
-    if (!anchorUrl) return;
+    if (!anchorUrl) return null;
     try {
         const res = await fetch(`${anchorUrl}/api/ledger/balance/${pubkey}`);
-        if (!res.ok) return;
+        if (!res.ok) return null;
         const balData = await res.json();
         const database = await getDb();
-        const commons = await database.getFirstAsync<any>('SELECT balance FROM accounts WHERE public_key = "COMMONS" OR public_key = "commons"');
-        const row = await database.getFirstAsync<any>('SELECT balance, last_demurrage_epoch FROM accounts WHERE public_key = ?', [pubkey]);
-        
+        const commons = await database.getFirstAsync<any>("SELECT balance_c FROM accounts WHERE public_key = 'COMMONS' OR public_key = 'commons'");
+        const row = await database.getFirstAsync<any>('SELECT balance_c, last_demurrage_epoch FROM accounts WHERE public_key = ?', [pubkey]);
+
         let changed = false;
         await acquireSyncLock();
         try {
-            if (typeof balData.balance === 'number') {
-                if (balData.balance !== (row?.balance || 0)) changed = true;
+            if (isHundredths(balData.balance_c)) {
+                if (balData.balance_c !== (row?.balance_c ?? 0)) changed = true;
                 await database.runAsync(
-                    'INSERT OR REPLACE INTO accounts (public_key, balance, last_demurrage_epoch) VALUES (?, ?, ?)',
-                    [pubkey, balData.balance, balData.last_demurrage_epoch || 0]
+                    'INSERT OR REPLACE INTO accounts (public_key, balance_c, last_demurrage_epoch) VALUES (?, ?, ?)',
+                    [pubkey, balData.balance_c, balData.last_demurrage_epoch || 0]
                 );
             }
-            if (typeof balData.commonsBalance === 'number') {
-                if (balData.commonsBalance !== (commons?.balance || 0)) changed = true;
+            if (isHundredths(balData.commonsBalance_c)) {
+                if (balData.commonsBalance_c !== (commons?.balance_c ?? 0)) changed = true;
                 await database.runAsync(
-                    'INSERT OR REPLACE INTO accounts (public_key, balance, last_demurrage_epoch) VALUES (?, ?, ?)',
-                    ['COMMONS', balData.commonsBalance, 0]
+                    'INSERT OR REPLACE INTO accounts (public_key, balance_c, last_demurrage_epoch) VALUES (?, ?, ?)',
+                    ['COMMONS', balData.commonsBalance_c, 0]
                 );
             }
         } finally {
             releaseSyncLock();
         }
-        
-        if (balData.tier || balData.floor !== undefined) {
-            const floor = 0;   // no baked-in credit: a floor is only ever what the node reports
+
+        if (balData.tier || balData.floor_c !== undefined) {
             const tier = { name: TIER_LEVELS[0].name, emoji: TIER_LEVELS[0].emoji };
+            // No baked-in credit: a floor is only ever what the node reports (0 until it does). Every figure in hundredths;
+            // `grantedCredit` and `qualifiedValue` keep their names on the node and carry hundredths (M1).
+            const floor_c = isHundredths(balData.floor_c) ? balData.floor_c : 0;
             const newTierStr = JSON.stringify({
                 tier: balData.tier || tier,
-                floor: balData.floor ?? floor,
-                tierCredit: typeof balData.tierCredit === 'number' ? balData.tierCredit : null,
-                earnedCredit: balData.earnedCredit ?? 0,
-                grantedCredit: balData.grantedCredit ?? 0,
-                qualifiedValue: balData.qualifiedValue ?? 0,
+                floor_c,
+                tierCredit_c: hundredthsOrNull(balData.tierCredit_c),
+                earnedCredit_c: hundredthsOrNull(balData.earnedCredit_c) ?? 0,
+                grantedCredit_c: hundredthsOrNull(balData.grantedCredit) ?? 0,
+                qualifiedValue_c: hundredthsOrNull(balData.qualifiedValue) ?? 0,
                 avgRating: balData.avgRating ?? 0,
                 reviewCount: balData.reviewCount ?? 0,
                 trustStats: balData.trustStats ?? null,
-                isBlockedFromTrading: !!balData.isBlockedFromTrading,
-                elderVouchedBy: balData.elderVouchedBy ?? null,
-                canVouch: !!balData.canVouch,
                 canOperate: !!balData.canOperate,
                 keeperOf: Array.isArray(balData.keeperOf) ? balData.keeperOf : [],
                 isTreasury: !!balData.isTreasury,
                 activated: !!balData.activated,
                 hasLiveOffer: !!balData.hasLiveOffer,
-                usableFloor: balData.usableFloor ?? balData.floor ?? floor,
+                usableFloor_c: hundredthsOrNull(balData.usableFloor_c) ?? floor_c,
                 liveOffers: balData.liveOffers ?? 0,
-                knownGrant: typeof balData.knownGrant === 'number' ? balData.knownGrant : 0,
+                knownGrant_c: hundredthsOrNull(balData.knownGrant_c) ?? 0,
+                roomHeld_c: hundredthsOrNull(balData.roomHeld_c) ?? 0,
                 frozen: !!balData.frozen,
                 knownFrozen: balData.knownFrozen === true,
                 creditFrozen: balData.creditFrozen === true,
+                vouchedBy: Array.isArray(balData.vouchedBy) ? balData.vouchedBy : [],
             });
             const prevTierStr = await AsyncStorage.getItem(`bp_tier_${pubkey}`);
             if (prevTierStr !== newTierStr) {
@@ -1734,40 +3112,49 @@ export async function refreshBalanceFromServer(pubkey: string) {
             const { DeviceEventEmitter } = require('react-native');
             DeviceEventEmitter.emit('sync_data_updated');
         }
+        return balData && typeof balData === 'object' ? balData as NodeBalanceRead : null;
     } catch (e) {
         console.warn(`[refreshBalanceFromServer] Failed for ${pubkey}:`, e);
+        return null;
     }
 }
 
+/**
+ * The member's balance as this phone holds it, with what the node last said of their line (kept by
+ * refreshBalanceFromServer). Every money figure is whole hundredths of a Bean (`*_c`); a cache from before them (its fields
+ * named without `_c`) reads as nothing known, never as hundredths.
+ */
 export async function getBalance(pubkey: string) {
     const database = await getDb();
-    const row = await database.getFirstAsync<any>('SELECT balance, last_demurrage_epoch FROM accounts WHERE public_key = ?', [pubkey]);
-    const commons = await database.getFirstAsync<any>('SELECT balance FROM accounts WHERE public_key = "COMMONS" OR public_key = "commons"');
-    
+    const row = await database.getFirstAsync<any>('SELECT balance_c, last_demurrage_epoch FROM accounts WHERE public_key = ?', [pubkey]);
+    const commons = await database.getFirstAsync<any>("SELECT balance_c FROM accounts WHERE public_key = 'COMMONS' OR public_key = 'commons'");
+
     // Store enriched data from server response
     let tier: { name: string; emoji: string } = { name: TIER_LEVELS[0].name, emoji: TIER_LEVELS[0].emoji };
 
-    let floor = 0;     // no baked-in credit until the node reports one
-    let tierCredit: number | null = null; // the credit the node read `tier` from; null from an older node (memberLevel)
-    let earnedCredit = 0;
-    let grantedCredit = 0;
-    let qualifiedValue = 0;
+    let floor_c = 0;     // no baked-in credit until the node reports one
+    let tierCredit_c: number | null = null; // the credit the node read `tier` from; null from an older node (memberLevel)
+    let earnedCredit_c = 0;
+    let grantedCredit_c = 0;
+    let qualifiedValue_c = 0;
     let avgRating = 0;
     let reviewCount = 0;
-    let isBlockedFromTrading = false;
-    let elderVouchedBy: string | null = null;
-    let canVouch = false;      // this account may hand out the -20/-50/-100 vouch floor
     let canOperate = false;    // this member keeps SOMETHING — shows the keeper layer at all
     let keeperOf: string[] = []; // #106: the specific enterprises they may drive — gate per-card on this
     let isTreasury = false;    // this account IS a community treasury, not a person
-    let activated = false;     // has a credit line at all (earned/vouched/granted)
+    let activated = false;     // has a credit line at all (earned/granted/known)
     let hasLiveOffer = false;  // has ≥1 live Offer posted (offer covenant)
-    let usableFloor: number | undefined = undefined; // v3: offer-gated usable floor (≤ earned floor)
+    let usableFloor_c: number | undefined = undefined; // v3: offer-gated usable floor (≤ earned floor)
     let liveOffers = 0;        // v3: count of live Offers (drives the credit ladder)
-    let knownGrant = 0;        // the known floor's part of the limit (one live offer unlocks it); 0 from an older node
+    let knownGrant_c = 0;      // the known floor's part of the limit (one live offer unlocks it); 0 from an older node
+    let roomHeld_c = 0;        // the credit line a vouch or a member's gift gave (one live offer unlocks it)
     let frozen = false;        // v3: debt below usable floor → spending paused
     let knownFrozen = false;   // the community's admins froze this member's known floor (utils/credit-line-card.ts)
     let creditFrozen = false;  // … or their whole line (the manager's Freeze)
+    let vouchedBy: any[] = [];
+    // The node's figures for the line are on this phone (refreshBalanceFromServer kept them). False on a first open: the
+    // line is then not known yet, never "no credit line" (the Ledger's card waits for it, round 2 of #3134).
+    let lineKnown = false;
 
     // Background fetch to ensure parity
     refreshBalanceFromServer(pubkey).catch(() => null);
@@ -1779,69 +3166,59 @@ export async function getBalance(pubkey: string) {
         if (cached) {
             const parsed = JSON.parse(cached);
             tier = parsed.tier || tier;
-            floor = parsed.floor ?? floor;
-            tierCredit = typeof parsed.tierCredit === 'number' ? parsed.tierCredit : null;
-            earnedCredit = parsed.earnedCredit ?? 0;
-            grantedCredit = parsed.grantedCredit ?? 0;
-            qualifiedValue = parsed.qualifiedValue ?? 0;
+            floor_c = hundredthsOrNull(parsed.floor_c) ?? floor_c;
+            tierCredit_c = hundredthsOrNull(parsed.tierCredit_c);
+            earnedCredit_c = hundredthsOrNull(parsed.earnedCredit_c) ?? 0;
+            grantedCredit_c = hundredthsOrNull(parsed.grantedCredit_c) ?? 0;
+            qualifiedValue_c = hundredthsOrNull(parsed.qualifiedValue_c) ?? 0;
             avgRating = parsed.avgRating ?? 0;
             reviewCount = parsed.reviewCount ?? 0;
             trustStats = parsed.trustStats ?? null;
-            isBlockedFromTrading = !!parsed.isBlockedFromTrading;
-            elderVouchedBy = parsed.elderVouchedBy ?? null;
-            canVouch = !!parsed.canVouch;
             canOperate = !!parsed.canOperate;
             keeperOf = Array.isArray(parsed.keeperOf) ? parsed.keeperOf : [];
             isTreasury = !!parsed.isTreasury;
             activated = !!parsed.activated;
             hasLiveOffer = !!parsed.hasLiveOffer;
-            usableFloor = parsed.usableFloor ?? floor;
+            usableFloor_c = hundredthsOrNull(parsed.usableFloor_c) ?? floor_c;
             liveOffers = parsed.liveOffers ?? 0;
-            knownGrant = typeof parsed.knownGrant === 'number' ? parsed.knownGrant : 0;
+            knownGrant_c = hundredthsOrNull(parsed.knownGrant_c) ?? 0;
+            roomHeld_c = hundredthsOrNull(parsed.roomHeld_c) ?? 0;
             frozen = !!parsed.frozen;
             knownFrozen = parsed.knownFrozen === true;
             creditFrozen = parsed.creditFrozen === true;
+            vouchedBy = Array.isArray(parsed.vouchedBy) ? parsed.vouchedBy : [];
+            // A cache from before hundredths has no `floor_c`: the line is not known from it.
+            lineKnown = hundredthsOrNull(parsed.floor_c) !== null;
         }
     } catch { /* ignore */ }
 
     return {
-        balance: row?.balance || 0,
-        floor,
+        balance_c: hundredthsOrNull(row?.balance_c) ?? 0,
+        floor_c,
         tier,
-        tierCredit,
-        earnedCredit,
-        grantedCredit,
-        qualifiedValue,
+        tierCredit_c,
+        earnedCredit_c,
+        grantedCredit_c,
+        qualifiedValue_c,
         avgRating,
         reviewCount,
         trustStats,
-        commons: commons?.balance || 0,
-        isBlockedFromTrading,
-        elderVouchedBy,
-        canVouch,
+        commons_c: hundredthsOrNull(commons?.balance_c) ?? 0,
         canOperate,
         keeperOf,
         isTreasury,
         activated,
         hasLiveOffer,
-        usableFloor: usableFloor ?? floor,
+        usableFloor_c: usableFloor_c ?? floor_c,
         liveOffers,
-        knownGrant,
+        knownGrant_c,
+        roomHeld_c,
         frozen,
         knownFrozen,
         creditFrozen,
+        vouchedBy,
+        lineKnown,
     };
-}
-
-/**
- * Whether the node says this member can vouch now (the invite screen's control, people.tsx). getBalance answers from this
- * phone's copy and refreshes it behind that answer, so on its own it would show someone appointed since the last read
- * nothing, and someone stood down a choice the node then refuses. With no answer from the node the copy stands: that screen
- * offers no vouch offline, and the node decides again when the invite is made.
- */
-export async function askCanVouch(pubkey: string): Promise<boolean> {
-    await refreshBalanceFromServer(pubkey);
-    return (await getBalance(pubkey)).canVouch;
 }
 
 export async function getTransactions(pubkey: string) {
@@ -1852,7 +3229,7 @@ export async function getTransactions(pubkey: string) {
     AsyncStorage.getItem('beanpool_anchor_url').then(async (anchorUrl: string | null) => {
         if (!anchorUrl) return;
         try {
-            const res = await fetch(`${anchorUrl}/api/ledger/transactions?publicKey=${pubkey}&limit=20`);
+            const res = await readWithDeadline((signal) => fetch(`${anchorUrl}/api/ledger/transactions?publicKey=${pubkey}&limit=20`, { signal }));
             if (res.ok) {
                 const txns = await res.json();
                 if (Array.isArray(txns) && txns.length > 0) {
@@ -1861,10 +3238,12 @@ export async function getTransactions(pubkey: string) {
                     try {
                         await database.withTransactionAsync(async () => {
                             for (const t of txns) {
+                                // Whole hundredths above 0 (the node's amount_c), or the row isn't kept: never a guessed figure.
+                                if (!isHundredths(t.amount_c) || t.amount_c <= 0) continue;
                                 try {
                                     const result = await database.runAsync(
-                                        'INSERT OR IGNORE INTO transactions (id, from_pubkey, to_pubkey, amount, tax_fee, memo, timestamp) VALUES (?, ?, ?, ?, ?, ?, ?)',
-                                        [t.id, t.from_pubkey || t.from, t.to_pubkey || t.to, t.amount, t.taxFee || t.tax_fee || 0, t.memo, t.timestamp]
+                                        'INSERT OR IGNORE INTO transactions (id, from_pubkey, to_pubkey, amount_c, fee_c, memo, timestamp) VALUES (?, ?, ?, ?, ?, ?, ?)',
+                                        [t.id, t.from_pubkey || t.from, t.to_pubkey || t.to, t.amount_c, isHundredths(t.fee_c) ? t.fee_c : 0, t.memo, t.timestamp]
                                     );
                                     if (result.changes > 0) newInserted = true;
                                 } catch(e) {}
@@ -1943,8 +3322,9 @@ export async function getTransactions(pubkey: string) {
         return {
             id: row.id,
             type: row.type,
-            amount: row.amount,
-            taxFee: row.tax_fee || 0,
+            // Whole hundredths of a Bean, as the node keeps them (amount_c left the payer; fee_c went to the Commons).
+            amount_c: row.amount_c,
+            fee_c: row.fee_c || 0,
             peer: peerName,
             // The other account's key: the Ledger tab shows Beans from someone blocked on this phone without their note
             // (utils/ledger-note.ts).
@@ -2013,7 +3393,7 @@ export async function fetchNodeCallsign(anchorUrl: string, pubkey: string, priva
 
 /**
  * Viewer-aware Trust Profile for another member: tier, track record, completion
- * rate, mutual connections, "vouched in by", and a safety recommendation band.
+ * rate, mutual connections, "invited by", and a safety recommendation band.
  * Signed (the server uses the verified signer as the viewer for mutuals).
  * Returns null when off-grid or the member/endpoint is unavailable.
  */
@@ -2031,22 +3411,25 @@ export async function getAllCommunityMembers(): Promise<{ publicKey: string; cal
     return rows.map(r => ({ publicKey: r.public_key, callsign: r.callsign }));
 }
 
-export async function sendTransfer(from: string, to: string, amount: number, memo: string) {
-    const res = await _signedRequest('/api/ledger/transfer', { from, to, amount, memo });
-    
+/**
+ * A send of `amount_c` (whole hundredths of a Bean, above 0: the member's typed figure through core parseHundredths) to
+ * `to`. The signed body carries the integer exactly (`{ from, to, amount_c, memo }`), as the node takes it (money-body.ts).
+ */
+export async function sendTransfer(from: string, to: string, amount_c: number, memo: string) {
+    const res = await _signedRequest('/api/ledger/transfer', { from, to, amount_c, memo });
+
     // Write new transaction and refresh balances
     try {
         const database = await getDb();
-        
+
         // 1. Insert transaction into local DB so it shows up instantly
-        if (res?.transaction) {
-            const t = res.transaction;
+        const t = res?.transaction;
+        if (t && isHundredths(t.amount_c) && t.amount_c > 0) {
             const fromKey = t.from_pubkey || t.from || null;
             const toKey = t.to_pubkey || t.to || null;
-            const taxFee = t.taxFee ?? t.tax_fee ?? 0;
             await database.runAsync(
-                'INSERT OR REPLACE INTO transactions (id, from_pubkey, to_pubkey, amount, tax_fee, memo, timestamp) VALUES (?, ?, ?, ?, ?, ?, ?)',
-                [t.id || null, fromKey, toKey, t.amount || 0, taxFee, t.memo || null, t.timestamp || null]
+                'INSERT OR REPLACE INTO transactions (id, from_pubkey, to_pubkey, amount_c, fee_c, memo, timestamp) VALUES (?, ?, ?, ?, ?, ?, ?)',
+                [t.id || null, fromKey, toKey, t.amount_c, isHundredths(t.fee_c) ? t.fee_c : 0, t.memo || null, t.timestamp || null]
             );
         }
 
@@ -2099,8 +3482,17 @@ export async function updateMemberProfile(pubkey: string, data: { callsign: stri
             // sets one), and every null that reaches here today comes from a caller rebuilding
             // the row with `?? null` — which is how the quiz path wiped it. Refusing to destroy
             // the device's only portable copy is the safer reading of an ambiguous null.
+            const portablePhoto = isPortableAvatarValue(data.avatar_url);
+            // Where it was set, only to name that community when the photo is offered on joining another (Profile S3).
+            let photoSetIn: string | undefined;
+            if (portablePhoto) {
+                try { photoSetIn = (await AsyncStorage.getItem('beanpool_anchor_url')) ?? undefined; } catch { /* a name for the offer, never needed */ }
+            }
             await saveCanonicalProfile({
-                avatar: isPortableAvatarValue(data.avatar_url) ? data.avatar_url : undefined,
+                avatar: portablePhoto ? data.avatar_url : undefined,
+                // A new photo always writes its community, `null` when the phone has none: undefined would keep the OLD photo's
+                // community beside the new photo (the merge-save keeps any key left undefined).
+                avatarFrom: portablePhoto ? (photoSetIn ?? null) : undefined,
                 bio: data.bio,
                 contactValue: data.contact_value,
                 contactVisibility: data.contact_visibility,
@@ -2125,12 +3517,8 @@ export async function getReachablePeers(): Promise<{ peerId: string; callsign: s
         const anchorUrl = await AsyncStorage.getItem('beanpool_anchor_url');
         if (!anchorUrl) return [];
         const cleanUrl = anchorUrl.trim().replace(/\/+$/, '');
-        const controller = new AbortController();
-        const timeoutId = setTimeout(() => controller.abort(), 10000);
-        const res = await fetch(`${cleanUrl}/api/federation/reachable-peers`, {
-            signal: controller.signal,
-        });
-        clearTimeout(timeoutId);
+        // 10 s, its body included (readWithDeadline).
+        const res = await readWithDeadline((signal) => fetch(`${cleanUrl}/api/federation/reachable-peers`, { signal }), { deadlineMs: 10_000 });
         if (!res.ok) return [];
         const json = await res.json();
         return Array.isArray(json?.peers)
@@ -2196,12 +3584,17 @@ export async function createPost(post: any) {
         category: post.category,
         title: post.title,
         description: post.description,
-        credits: post.credits,
+        // Whole hundredths of a Bean (the composer's typed price through core parseHundredths), as the node takes it.
+        price_c: post.price_c,
         priceType: post.price_type || 'fixed',
+        // A listing priced for each one (DESIGN-per-item-price-fable.md §3): how many, and the price for all of them if set.
+        ...(post.price_type === 'each' && typeof post.unitsLeft === 'number' ? { unitsLeft: post.unitsLeft, ...(post.lot ? { lot: post.lot } : {}) } : {}),
         authorPublicKey: post.author_pubkey,
         lat: post.lat,
         lng: post.lng,
         photos: post.photos ? JSON.parse(post.photos) : undefined,
+        // Each photo's focus, beside them (core photo-focus.ts): sent only when the member set one.
+        ...(storedPhotoFocus(post.photoFocus) ? { photoFocus: post.photoFocus } : {}),
         repeatable: post.repeatable === 1,
         cashAlsoNeeded: post.cash_also_needed === 1,
         // #143 step 4 — per-listing reach. Omitted fields default to 'local' on the server.
@@ -2276,11 +3669,15 @@ export async function createPost(post: any) {
         if (!res.ok) {
             const txt = await res.text();
             let errMsg = 'Network request failed or server rejected the post.';
+            // The Need door's refusal carries its code and the member's own gift beside the sentence (GIFT_WAITING,
+            // OFFER_FIRST): kept on the error, so the form draws the spending sheet from the node's answer (core giftSpendSheet).
+            let refusal: { code?: string; gift?: unknown } = {};
             try {
                 const json = JSON.parse(txt);
                 if (json.error) errMsg = json.error;
+                refusal = { ...(typeof json.code === 'string' ? { code: json.code } : {}), ...(json.gift && typeof json.gift === 'object' ? { gift: json.gift } : {}) };
             } catch (e) {
-                if (txt) errMsg = txt;
+                if (txt) errMsg = refusalTextOf(res.status, txt, errMsg);
             }
             // Auto-heal: server may not yet know about the user's avatar if the
             // onboarding publish failed. Push the profile and retry once.
@@ -2304,12 +3701,15 @@ export async function createPost(post: any) {
                     throw new Error(errMsg);
                 }
             } else {
-                throw new Error(errMsg);
+                throw Object.assign(new Error(errMsg), refusal);
             }
         }
     } catch (e: any) {
         // If it fails (e.g., no internet or server error), bubble it up to the UI so we DON'T lose the drafted post!
-        throw new Error(e.message || 'Network request failed. You must be connected to a node to post.');
+        const err: any = new Error(e.message || 'Network request failed. You must be connected to a node to post.');
+        if (typeof e?.code === 'string') err.code = e.code;
+        if (e?.gift && typeof e.gift === 'object') err.gift = e.gift;
+        throw err;
     }
     // In the shop: the sheet's choice has had its Offer. Up outside it while the choice waited here: the member is told, now
     // that it is up, and the choice is forgotten (the composer's one draft has gone with this post).
@@ -2323,9 +3723,9 @@ export async function createPost(post: any) {
     // Only save to SQLite AFTER the server has safely accepted it, preventing the background sync from wiping our un-synced draft
     const tagsStr = post.tags ? (Array.isArray(post.tags) ? post.tags.join(' ') : String(post.tags)) : '';
     await database.runAsync(
-        `INSERT INTO posts (id, type, category, title, description, credits, author_pubkey, created_at, lat, lng, price_type, repeatable, cash_also_needed, lendable, photos, reach, reach_peers, poll_options, poll_closes_at, poll_open_vote, audience_scope, target_group_id, tags, free_tags, event_start_at, event_end_at, event_place_name, event_state, event_going_count, event_interested_count, event_start_local, event_end_local, event_tz, event_online, event_repeat, event_repeat_until, event_repeat_skips)
-         VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
-        [post.id, post.type, post.category, post.title, post.description, post.credits,
+        `INSERT INTO posts (id, type, category, title, description, price_c, author_pubkey, created_at, lat, lng, price_type, repeatable, cash_also_needed, lendable, photos, reach, reach_peers, poll_options, poll_closes_at, poll_open_vote, audience_scope, target_group_id, tags, free_tags, event_start_at, event_end_at, event_place_name, event_state, event_going_count, event_interested_count, event_start_local, event_end_local, event_tz, event_online, event_repeat, event_repeat_until, event_repeat_skips, photo_focus)
+         VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
+        [post.id, post.type, post.category, post.title, post.description, post.price_c,
          post.author_pubkey, post.created_at, post.lat || null, post.lng || null,
          post.price_type || 'fixed', post.repeatable || 0, post.cash_also_needed || 0,
          (post.lendable === true || post.lendable === 1) ? 1 : 0,
@@ -2338,10 +3738,14 @@ export async function createPost(post: any) {
          post.targetGroupId || post.target_group_id || null,
          tagsStr,
          storedFreeTags(listingFreeTags(post)),
-         ...eventCacheColumns(post)]
+         ...eventCacheColumns(post),
+         storedPhotoFocus(answer?.post?.photoFocus ?? post.photoFocus)]
     );
     refreshBalanceFromServer(post.author_pubkey).catch(() => null);
-    return { eventTimeAdjusted: answer?.eventTimeAdjusted ?? null, post: answer?.post ?? null };
+    // No notifications ask here (slice N2a): a first listing's named line is on Your deals, where the post lands
+    // (app/new-listing.tsx, components/NotifyLine.tsx).
+    // `giftOpened`: this Post opened credit someone gave them (DESIGN-credit-unlock-offer-fable.md §2.8): the thank-you.
+    return { eventTimeAdjusted: answer?.eventTimeAdjusted ?? null, post: answer?.post ?? null, giftOpened: answer?.giftOpened ?? null };
 }
 
 export async function votePoll(postId: string, optionId: string, otherWords?: string) {
@@ -2374,7 +3778,7 @@ export async function votePoll(postId: string, optionId: string, otherWords?: st
             const j = JSON.parse(txt);
             if (j.error) errMsg = j.error;
         } catch {
-            if (txt) errMsg = txt;
+            if (txt) errMsg = refusalTextOf(res.status, txt, errMsg);
         }
         throw new Error(errMsg);
     }
@@ -2459,7 +3863,7 @@ export async function rsvpEvent(postId: string, status: EventRsvpStatus | null) 
             const j = JSON.parse(txt);
             if (j.error) errMsg = j.error;
         } catch {
-            if (txt) errMsg = txt;
+            if (txt) errMsg = refusalTextOf(res.status, txt, errMsg);
         }
         throw new Error(errMsg);
     }
@@ -2491,6 +3895,26 @@ export async function fetchEventDetail(postId: string): Promise<any | null> {
     const identity = await loadIdentity();
     if (identity?.publicKey) await persistEventView(post, identity.publicKey);
     return post;
+}
+
+/**
+ * The listing a chat message is about, as THIS member may read it (core chat-about.ts): the post once found; null when the
+ * node holds none for them (gone, or hidden from them: the same answer, so a chat learns nothing about a listing it can't
+ * see); undefined when the node could not be asked, so the card keeps what the sender wrote rather than saying "gone".
+ * Signed, as the node decides what a member may see from who asks. Nothing is written to the local cache.
+ */
+export async function lookupAboutListing(postId: string): Promise<AboutPostLike | null | undefined> {
+    try {
+        const res = await signedGet(`/api/marketplace/posts?id=${encodeURIComponent(postId)}`);
+        if (!res.ok) return undefined;
+        const data = await res.json();
+        if (!Array.isArray(data)) return undefined;
+        const post = data.find((p: any) => p && p.id === postId);
+        if (!post) return null;
+        return { id: post.id, type: post.type, title: post.title, price_c: post.price_c, priceType: post.priceType ?? post.price_type, status: post.status };
+    } catch {
+        return undefined;
+    }
 }
 
 /** What a node older than a route answers. Carried on the error so a screen can hide a feature quietly. */
@@ -2552,7 +3976,7 @@ export async function fetchMyEvents(): Promise<MyEvent[]> {
     if (!res.ok) {
         const txt = await res.text().catch(() => '');
         let message = `Could not read your events (${res.status})`;
-        try { message = JSON.parse(txt)?.error || message; } catch { if (txt) message = txt; }
+        try { message = JSON.parse(txt)?.error || message; } catch { if (txt) message = refusalTextOf(res.status, txt, message); }
         throw new Error(message);
     }
     const data = await res.json();
@@ -2592,7 +4016,7 @@ export async function setEventReminder(postId: string, offsets: number[] | null)
     if (!res.ok) {
         const txt = await res.text().catch(() => '');
         let message = 'Could not save your reminder';
-        try { message = JSON.parse(txt)?.error || message; } catch { if (txt) message = txt; }
+        try { message = JSON.parse(txt)?.error || message; } catch { if (txt) message = refusalTextOf(res.status, txt, message); }
         throw new Error(message);
     }
     return await res.json();
@@ -2627,7 +4051,7 @@ export async function setEventDateCancelled(postId: string, date: string, cancel
     if (!res.ok) {
         const txt = await res.text().catch(() => '');
         let message = 'Could not change that date';
-        try { message = JSON.parse(txt)?.error || message; } catch { if (txt) message = txt; }
+        try { message = JSON.parse(txt)?.error || message; } catch { if (txt) message = refusalTextOf(res.status, txt, message); }
         throw new Error(message);
     }
     const out = await res.json();
@@ -2691,18 +4115,46 @@ export interface PollOtherRead {
     canRemove: boolean;
 }
 
-let ownerHereRead: { anchor: string | null; owner: Promise<boolean> } | null = null;
+let roleHereRead: { anchor: string | null; role: Promise<string | null> } | null = null;
 
-/** Whether the signer is an owner on this community (GET /api/node-admin/me), asked once per community a run, and only by a poll card with words to offer. It decides nothing: the node checks every read. */
-export async function isOwnerHere(): Promise<boolean> {
+/** The signer's role on this community (GET /api/node-admin/me: owner, admin, moderator or none), asked once per community a run. It decides nothing: the node checks every read. */
+async function roleHere(): Promise<string | null> {
     const anchor = await AsyncStorage.getItem('beanpool_anchor_url');
-    if (ownerHereRead?.anchor === anchor) return ownerHereRead.owner;
-    const owner = signedGet('/api/node-admin/me')
+    if (roleHereRead?.anchor === anchor) return roleHereRead.role;
+    const role = signedGet('/api/node-admin/me')
         .then(res => (res.ok ? res.json() : null))
-        .then((body: { role?: unknown } | null) => body?.role === 'owner')
-        .catch(() => { ownerHereRead = null; return false; });
-    ownerHereRead = { anchor, owner };
-    return owner;
+        .then((body: { role?: unknown } | null) => (typeof body?.role === 'string' ? body.role : null))
+        .catch(() => { roleHereRead = null; return null; });
+    roleHereRead = { anchor, role };
+    return role;
+}
+
+/** Whether the signer is an owner on this community, asked only by a poll card with words to offer. It decides nothing: the node checks every read. */
+export async function isOwnerHere(): Promise<boolean> {
+    return (await roleHere()) === 'owner';
+}
+
+/**
+ * Whether the signer is an owner or an admin on this community, asked when the poll form opens: they alone are offered a poll of 30 or
+ * 90 days (@beanpool/core poll-length). It decides nothing: the node checks at Create, and a role it could not read offers the short lengths.
+ */
+export async function isOwnerOrAdminHere(): Promise<boolean> {
+    return mayChooseLongPolls(await roleHere());
+}
+
+/**
+ * When the node says this member's next poll can start (a member starts one a week, engine/poll-week.ts), asked before the poll
+ * form opens: the time in ms, or null when they may start one now, when the node is one from before the rule, or when it cannot
+ * be asked (offline). It gates nothing: the node checks again at Create.
+ */
+export async function getPollNextStart(): Promise<number | null> {
+    try {
+        const res = await signedGet(POLL_NEXT_START_PATH);
+        if (!res.ok) return null;
+        return pollNextStartMs(await res.json().catch(() => null));
+    } catch {
+        return null;
+    }
 }
 
 export async function getPollOtherAnswers(postId: string): Promise<PollOtherRead> {
@@ -2748,7 +4200,7 @@ export async function closePoll(postId: string) {
             const j = JSON.parse(txt);
             if (j.error) errMsg = j.error;
         } catch {
-            if (txt) errMsg = txt;
+            if (txt) errMsg = refusalTextOf(res.status, txt, errMsg);
         }
         throw new Error(errMsg);
     }
@@ -2813,7 +4265,8 @@ export async function createEnterpriseApi(data: {
     purpose?: string;
     description?: string;
     lifecycle?: 'ongoing' | 'bounded';
-    goalAmount?: number | null;
+    /** A project's goal, whole hundredths of a Bean (the node refuses the old `goalAmount`). */
+    goalAmount_c?: number | null;
     deadlineAt?: string | null;
     avatar?: string;
     photos?: string[];
@@ -2824,7 +4277,8 @@ export async function createEnterpriseApi(data: {
 export async function createProject(project: {
     title: string;
     description: string;
-    goal_amount?: number;
+    /** Whole hundredths of a Bean. */
+    goal_amount_c?: number;
     photos?: string[];
     deadline_at?: string | null;
     lifecycle?: 'ongoing' | 'bounded';
@@ -2833,8 +4287,8 @@ export async function createProject(project: {
         name: project.title,
         purpose: project.description,
         description: project.description,
-        lifecycle: project.lifecycle || (project.goal_amount ? 'bounded' : 'ongoing'),
-        goalAmount: project.goal_amount,
+        lifecycle: project.lifecycle || (project.goal_amount_c ? 'bounded' : 'ongoing'),
+        goalAmount_c: project.goal_amount_c,
         deadlineAt: project.deadline_at,
         photos: project.photos,
         avatar: project.photos && project.photos.length > 0 ? project.photos[0] : undefined,
@@ -2893,14 +4347,15 @@ export interface TreasurySummary {
     callsign?: string;
     avatar?: string | null;
     avatarUrl?: string | null;
-    balance: number;
-    creditLine: number;
+    // Every figure whole hundredths of a Bean, as the node sends them (`*_c`).
+    balance_c: number;
+    creditLine_c: number;
     liveOffers: number;
-    earnedSurplus?: number;
-    workingCapitalCeiling?: number | null;
+    earnedSurplus_c?: number;
+    workingCapitalCeiling_c?: number | null;
     purpose?: string | null;
-    goalAmount?: number | null;
-    currentAmount?: number | null;
+    goalAmount_c?: number | null;
+    currentAmount_c?: number | null;
     deadlineAt?: string | null;
     lifecycle?: string;
     status?: string;
@@ -2909,9 +4364,10 @@ export interface TreasurySummary {
     link?: any;
 }
 
-export async function treasuryPledge(treasury: string, amount: number, memo?: string) {
+/** A pledge of `amount_c` (whole hundredths of a Bean, above 0) to an enterprise or project: signed over the integer. */
+export async function treasuryPledge(treasury: string, amount_c: number, memo?: string) {
     if (memo) await refuseReadableIntoDm(treasury);
-    return _signedRequest(`/api/treasury/${encodeURIComponent(treasury)}/pledge`, { amount, memo });
+    return _signedRequest(`/api/treasury/${encodeURIComponent(treasury)}/pledge`, { amount_c, memo });
 }
 
 export async function getTreasuries(): Promise<TreasurySummary[]> {
@@ -2919,7 +4375,7 @@ export async function getTreasuries(): Promise<TreasurySummary[]> {
     if (!rawUrl) return [];
     const anchorUrl = rawUrl.replace(/\/$/, '');
     try {
-        const res = await fetch(`${anchorUrl}/api/treasuries`);
+        const res = await readWithDeadline((signal) => fetch(`${anchorUrl}/api/treasuries`, { signal }));
         if (!res.ok) return [];
         const data = await res.json();
         return data.treasuries || [];
@@ -2937,11 +4393,12 @@ export async function getTreasuryDetail(publicKey: string): Promise<any | null> 
 // Operator actions — signed as the operator; the treasury id rides the URL path (dodges the
 // requireSignature spoof-guard, which pins body *pubkey fields to the signer).
 /** `photos`: JPEG data URLs, at most five (utils/post-photo.ts), checked by the node as a member's own listing's are. */
-export async function treasuryPostOffer(treasury: string, body: { category: string; title: string; description?: string; credits: number; priceType?: string; repeatable?: boolean; photos?: string[]; tags?: string[]; freeTags?: string[] }) {
+/** An enterprise's Offer, posted by a keeper. Priced `each`: `unitsLeft` is how many, `lot` an optional price for all of them (core per-item-form). */
+export async function treasuryPostOffer(treasury: string, body: { category: string; title: string; description?: string; price_c: number; priceType?: string; repeatable?: boolean; unitsLeft?: number; lot?: { price_c: number }; photos?: string[]; tags?: string[]; freeTags?: string[] }) {
     await refuseReadableIntoDm(treasury);
     return _signedRequest(`/api/treasury/${encodeURIComponent(treasury)}/offer`, body);
 }
-export async function treasuryPostNeed(treasury: string, body: { category: string; title: string; description?: string; credits: number; priceType?: string; repeatable?: boolean; photos?: string[]; tags?: string[]; freeTags?: string[] }) {
+export async function treasuryPostNeed(treasury: string, body: { category: string; title: string; description?: string; price_c: number; priceType?: string; repeatable?: boolean; photos?: string[]; tags?: string[]; freeTags?: string[] }) {
     await refuseReadableIntoDm(treasury);
     return _signedRequest(`/api/treasury/${encodeURIComponent(treasury)}/need`, body);
 }
@@ -2953,6 +4410,36 @@ export async function treasuryComplete(treasury: string, transactionId: string, 
 }
 export async function treasuryReject(treasury: string, transactionId: string) {
     return _signedRequest(`/api/treasury/${encodeURIComponent(treasury)}/reject`, { transactionId });
+}
+/**
+ * "Buy for {enterprise}" (stall slice 2): a keeper takes up a member's Offer priced for each one for the enterprise, which
+ * the node holds and releases at once (POST /api/treasury/:treasury/take-up, slice 1). The body is core takeUpBody: the
+ * member's own accept fields and a retry id, no key (the enterprise rides the path, the keeper is the signer). Always 200
+ * once Beans are held, `released` saying whether it was paid (core takeUpAnswerOf); a refusal throws with its code.
+ */
+export async function treasuryTakeUp(treasury: string, body: TakeUpBody) {
+    return _signedRequest(`/api/treasury/${encodeURIComponent(treasury)}/take-up`, body);
+}
+/**
+ * "Pay now" (stall slice 6): a member takes up an Offer priced for each one and pays its seller at once (POST
+ * /api/marketplace/posts/pay-now, #3420). The body is core takeUpBody: the accept route's own fields and a retry id, no key
+ * (the member is the signer). Always 200 once Beans are held, `released` saying whether it was paid (core payNowAnswerOf);
+ * a refusal throws with its code.
+ */
+export async function payNowMarketplacePost(body: TakeUpBody) {
+    return _signedRequest('/api/marketplace/posts/pay-now', body);
+}
+/**
+ * Every enterprise here by name and state (GET /api/enterprises/statuses: no balances, no keepers), for "Buy for
+ * {enterprise}" on a listing. Empty when it can't be read: then no such button, never one without its name.
+ */
+export async function getEnterpriseStatuses(): Promise<TakeUpEnterprise[]> {
+    try {
+        const res = await signedGet('/api/enterprises/statuses');
+        if (!res.ok) return [];
+        const data = await res.json();
+        return Array.isArray(data?.enterprises) ? data.enterprises : [];
+    } catch { return []; }
 }
 /**
  * An enterprise's open deals, held and asked, for its keeper reading one of its listings (deals S4): the node lets its
@@ -2973,16 +4460,18 @@ export async function getDealsFor(publicKey: string): Promise<MarketplaceTransac
     };
     return (await Promise.all([read('pending'), read('requested')])).flat();
 }
-export async function treasurySweep(treasury: string, amount: number) {
-    return _signedRequest(`/api/treasury/${encodeURIComponent(treasury)}/sweep`, { amount });
+// Every figure in these bodies and answers is whole hundredths of a Bean (`*_c`), as the node takes and answers them.
+export async function treasurySweep(treasury: string, amount_c: number): Promise<{ success: boolean; swept_c: number; balance_c: number } | null> {
+    return _signedRequest(`/api/treasury/${encodeURIComponent(treasury)}/sweep`, { amount_c });
 }
-export async function treasuryPledgeBacking(treasury: string, amount: number): Promise<{ success: boolean; pledge: any; floor: number; allowance: number; derivedAllowance: number; legacyFloor: number; availableToBack: number } | null> {
-    return _signedRequest(`/api/treasury/${encodeURIComponent(treasury)}/backing`, { amount });
+export async function treasuryPledgeBacking(treasury: string, amount_c: number): Promise<{ success: boolean; pledge: any; floor_c: number; allowance_c: number; derivedAllowance_c: number; availableToBack_c: number } | null> {
+    return _signedRequest(`/api/treasury/${encodeURIComponent(treasury)}/backing`, { amount_c });
 }
-export async function treasuryRelease(treasury: string, amount?: number): Promise<{ success: boolean; releasedAmount: number; remainingPledge: number; floor: number; allowance: number; derivedAllowance: number; legacyFloor: number; availableToBack: number } | null> {
-    return _signedRequest(`/api/treasury/${encodeURIComponent(treasury)}/release`, { amount });
+/** Release some of a backing (`amount_c`), or all of it (no amount: the body carries no money key). */
+export async function treasuryRelease(treasury: string, amount_c?: number): Promise<{ success: boolean; releasedAmount_c: number; remainingPledge_c: number; floor_c: number; allowance_c: number; derivedAllowance_c: number; availableToBack_c: number } | null> {
+    return _signedRequest(`/api/treasury/${encodeURIComponent(treasury)}/release`, amount_c === undefined ? {} : { amount_c });
 }
-export async function getTreasuryPledges(treasury: string): Promise<{ pledges: any[]; floor: number; allowance: number; derivedAllowance: number; legacyFloor: number; availableToBack: number | null } | null> {
+export async function getTreasuryPledges(treasury: string): Promise<{ pledges: any[]; floor_c: number; allowance_c: number; derivedAllowance_c: number; availableToBack_c: number | null } | null> {
     try {
         const res = await signedGet(`/api/treasury/${encodeURIComponent(treasury)}/pledges`);
         if (!res.ok) return null;
@@ -2993,8 +4482,9 @@ export async function getTreasuryPledges(treasury: string): Promise<{ pledges: a
 }
 
 // Enterprise Keepers & Succession API (docs/the-commons.md §2.3, §2.4 Rule 3, §2.6)
-export async function requestToJoinEnterprise(treasury: string, pledgedBacking: number) {
-    return _signedRequest(`/api/enterprise/${encodeURIComponent(treasury)}/keepers/request`, { pledgedBacking });
+/** Ask to keep an enterprise, pledging `pledgedBacking_c` (whole hundredths of a Bean, 0 for none) of backing. */
+export async function requestToJoinEnterprise(treasury: string, pledgedBacking_c: number) {
+    return _signedRequest(`/api/enterprise/${encodeURIComponent(treasury)}/keepers/request`, { pledgedBacking_c });
 }
 
 export async function getEnterpriseKeeperRequests(treasury: string, status = 'pending') {
@@ -3058,7 +4548,7 @@ export async function getEnterpriseDecisions(treasury: string): Promise<ScopedDe
  * and a pay-out's memo are words the node reads, so a known DM's id refuses first (#1938 confirmation 7, finding 2).
  */
 export async function proposeEnterpriseDecision(treasury: string, body: {
-    title: string; description: string; effect: ScopedEffect; subject?: string; params?: { to: string; amount: number; memo?: string };
+    title: string; description: string; effect: ScopedEffect; subject?: string; params?: { to: string; amount_c: number; memo?: string };
 }) {
     await refuseReadableIntoDm(treasury);
     return _signedRequest(`/api/enterprise/${encodeURIComponent(treasury)}/decisions`, body);
@@ -3109,15 +4599,17 @@ export async function getEnterpriseThread(treasury: string, limit = 50, offset =
     try {
         const res = await signedGet(`/api/treasury/${encodeURIComponent(treasury)}/thread?limit=${limit}&offset=${offset}`);
         if (!res.ok) return null;
-        return await res.json();
+        const body = await res.json();
+        if (chatIsLocked(body)) noteAnsweredLocked(treasury);
+        return body;
     } catch {
         return null;
     }
 }
 
 export async function postEnterpriseThreadMessage(treasury: string, text: string, clientId?: string): Promise<{ success: boolean; message: any } | null> {
-    await refuseReadableIntoDm(treasury);
-    return _signedRequest(`/api/treasury/${encodeURIComponent(treasury)}/thread/message`, { text, clientId });
+    const to = await readableChatAddress(treasury);
+    return _signedRequest(`/api/treasury/${encodeURIComponent(treasury)}/thread/message`, { text, clientId }, to);
 }
 
 export async function removeEnterpriseThreadMessage(treasury: string, messageId: string): Promise<{ success: boolean; message: any } | null> {
@@ -3128,12 +4620,22 @@ export async function removeEnterpriseThreadMessage(treasury: string, messageId:
 // node serves it to the host and everyone marked Going and to nobody else, so nothing here is cached —
 // the private note in particular never touches the phone's database.
 
-/** Throws the node's own message, which the screen shows, rather than a bare "failed". */
-export async function getEventChat(postId: string, limit = 50, offset = 0): Promise<any> {
-    const res = await signedGet(`/api/marketplace/posts/${encodeURIComponent(postId)}/chat?limit=${limit}&offset=${offset}`);
+/**
+ * Throws the node's own message, which the screen shows, rather than a bare "failed". `community`: an event of another
+ * community this phone holds as a member, read in place (slice S6): its own server decides who reads it (the host, and the
+ * people Going it lets in), asked under its name, at its saved address. A chat its node answers locked is marked in that
+ * community's own file before the answer is handed on, as a group's is ({@link noteGroupLocked}).
+ */
+export async function getEventChat(postId: string, limit = 50, offset = 0, community?: ChatCommunity): Promise<any> {
+    const asked = await groupContextFor(postId, community, ['event']).catch((e) => { if (community) throw e; return null; });
+    const res = await signedGet(`/api/marketplace/posts/${encodeURIComponent(postId)}/chat?limit=${limit}&offset=${offset}`, { anchorUrl: asked?.nodeUrl });
     const body = await res.json().catch(() => ({}));
     // The node's code rides on the error: `waiting_for_host` is someone Going whom the host hasn't let in (events.ts isWaitingForHost).
     if (!res.ok) throw Object.assign(new Error(body?.error || 'Could not open this event chat.'), { code: body?.code });
+    if (chatIsLocked(body)) {
+        if (asked) await noteGroupLocked(asked, postId, community);
+        else noteAnsweredLocked(postId);
+    }
     return body;
 }
 
@@ -3145,13 +4647,28 @@ export async function letInToEvent(postId: string, who: { memberPublicKey: strin
     return _signedRequest(`/api/marketplace/posts/${encodeURIComponent(postId)}/let-in`, { ...who, letIn });
 }
 
-export async function postEventChatMessage(postId: string, text: string, clientId?: string): Promise<any> {
-    await refuseReadableIntoDm(postId);
-    return _signedRequest(`/api/marketplace/posts/${encodeURIComponent(postId)}/chat/message`, { text, clientId });
+export async function postEventChatMessage(postId: string, text: string, clientId?: string, community?: ChatCommunity): Promise<any> {
+    const to = await readableChatAddress(postId, community);
+    return _signedRequest(`/api/marketplace/posts/${encodeURIComponent(postId)}/chat/message`, { text, clientId }, to);
 }
 
-export async function removeEventChatMessage(postId: string, messageId: string): Promise<any> {
-    return _signedRequest(`/api/marketplace/posts/${encodeURIComponent(postId)}/chat/remove`, { messageId });
+export async function removeEventChatMessage(postId: string, messageId: string, community?: ChatCommunity): Promise<any> {
+    return _signedRequest(`/api/marketplace/posts/${encodeURIComponent(postId)}/chat/remove`, { messageId }, await groupAddressOf(postId, community, ['event']));
+}
+
+/**
+ * Report an event from its chat, to its own community's moderators (slice S6: in place, that community's). About the event
+ * and its host, whom the node reads from it, as the event page's Report is ({@link reportAbuse}); the words as any report's.
+ */
+export async function reportEvent(postId: string, reason: string, community?: ChatCommunity): Promise<any> {
+    const { nodeUrl, identity, at } = await groupContextFor(postId, community, ['event']);
+    const sending = await reportReasonFor(postId, reason, at);
+    try {
+        const res = await _signedRequest('/api/reports', { reporterPubkey: identity.publicKey, reason: sending.reason, targetPostId: postId }, nodeUrl);
+        return sending.wordsLeftOut ? { ...res, wordsLeftOut: sending.wordsLeftOut } : res;
+    } catch (e: any) {
+        throw reportRefusal(e);
+    }
 }
 
 /** The local conversation's kind, so /chat/:id can hand an event chat to its own screen. */
@@ -3240,12 +4757,18 @@ async function keptInDmPins(conversationId: string, database: SQLite.SQLiteDatab
     if (!dmSightFor(pins, conversationId)) return false;
     let held: boolean;
     try {
-        held = await heldInKeyMemory(conversationId, me);
+        held = await heldInKeyMemory(conversationId, me, database);
     } catch {
         throw new GroupChatKeyError(GROUP_KEY_STORE_UNREAD_TEXT, 'store');
     }
     return !held;
 }
+
+/**
+ * What a DM guard ask may name: pins that must read (a send), this account's key, and (`at`, slice S6) the copy asked: its
+ * rows, its file's pins and its file's list. Left out: the copy in use.
+ */
+interface DmGuardAsk { pinsMustRead?: boolean; me?: string | null; at?: SQLite.SQLiteDatabase }
 
 /**
  * The spelling of the id this phone knows a DM by, or null when it knows no DM by any spelling of `conversationId`: the
@@ -3263,10 +4786,10 @@ async function keptInDmPins(conversationId: string, database: SQLite.SQLiteDatab
  * (a send): pins that can't be read throw DmPinStoreError rather than leave the answer to the list. `me`: this identity's
  * key, when the caller already has it (holdDmTypes asks every non-DM row of a pass).
  */
-export async function knownDmConversationId(conversationId: string, seenByFold?: Map<string, string[]> | null, opts: { pinsMustRead?: boolean; me?: string | null } = {}): Promise<string | null> {
+export async function knownDmConversationId(conversationId: string, seenByFold?: Map<string, string[]> | null, opts: DmGuardAsk = {}): Promise<string | null> {
     if (!conversationId) return null;
     const folded = conversationId.toLowerCase();
-    const db = await getDb().catch(() => null);
+    const db = opts.at ?? await getDb().catch(() => null);
     let pinned = false;
     let keyMemoryUnread: unknown = null;
     if (db) {
@@ -3274,7 +4797,7 @@ export async function knownDmConversationId(conversationId: string, seenByFold?:
     }
     let listed: string[] | null;
     if (seenByFold !== undefined) listed = seenByFold ? (seenByFold.get(folded) ?? []) : null;
-    else listed = await dmConversationsSeen().then((seen) => [...seen].filter((s) => s.toLowerCase() === folded), () => null);
+    else listed = await dmConversationsSeen(opts.at).then((seen) => [...seen].filter((s) => s.toLowerCase() === folded), () => null);
     // The spelling asked for wins wherever this phone knows a DM under it, so a link to a conversation the phone holds
     // opens that conversation, never a twin under another spelling: a node can list one first, and SQLite visits an IN
     // list in BINARY order, upper case first (#1863 review). Another spelling answers only when this one is known nowhere.
@@ -3282,7 +4805,7 @@ export async function knownDmConversationId(conversationId: string, seenByFold?:
     let row: string | null = null;
     let line: string | null = null;
     try {
-        const database = await getDb();
+        const database = opts.at ?? await getDb();
         const ids = [...new Set([conversationId, folded, conversationId.toUpperCase()])];
         const marks = ids.map(() => '?').join(', ');
         const conv = await database.getFirstAsync<any>(`SELECT id FROM conversations WHERE id IN (${marks}) AND type = 'dm' ORDER BY id = ? DESC LIMIT 1`, [...ids, conversationId]);
@@ -3316,7 +4839,7 @@ async function dmConversationsByFold(database?: SQLite.SQLiteDatabase): Promise<
  * list unreadable and no spelling known anywhere else, DmGuardUnreadError: no group key is asked on a list it couldn't read.
  * `pinsMustRead` asks the pins strictly: pins that can't be read throw DmPinStoreError.
  */
-async function isKnownDmInAnySpelling(conversationId: string, opts: { pinsMustRead?: boolean } = {}): Promise<boolean> {
+async function isKnownDmInAnySpelling(conversationId: string, opts: DmGuardAsk = {}): Promise<boolean> {
     let listUnread = false;
     try {
         if (await isKnownDmConversation(conversationId, opts)) return true;
@@ -3326,7 +4849,7 @@ async function isKnownDmInAnySpelling(conversationId: string, opts: { pinsMustRe
     }
     let found = false;
     try {
-        const database = await getDb();
+        const database = opts.at ?? await getDb();
         const dm = await database.getFirstAsync<any>("SELECT 1 AS y FROM conversations WHERE id = ? COLLATE NOCASE AND type = 'dm' LIMIT 1", [conversationId]);
         const spelt = dm ? [] : await database.getAllAsync<any>('SELECT id FROM conversations WHERE id = ? COLLATE NOCASE', [conversationId]);
         const ids = (spelt ?? []).map((r: any) => r?.id).filter((s: unknown): s is string => typeof s === 'string');
@@ -3341,7 +4864,7 @@ async function isKnownDmInAnySpelling(conversationId: string, opts: { pinsMustRe
 }
 
 /** True for a conversation this phone has seen as a DM, or that holds an encrypted line, in any spelling of its id. */
-export async function isKnownDmConversation(conversationId: string, opts: { pinsMustRead?: boolean; me?: string | null } = {}): Promise<boolean> {
+export async function isKnownDmConversation(conversationId: string, opts: DmGuardAsk = {}): Promise<boolean> {
     return (await knownDmConversationId(conversationId, undefined, opts)) !== null;
 }
 
@@ -3350,10 +4873,10 @@ export async function isKnownDmConversation(conversationId: string, opts: { pins
  * keeps, without opening one), so a sync can ask it of every conversation it writes. Throws when they can't be read.
  * Asked of the id lower-cased, as groupKeyring() keeps the rows: any spelling of a held group's id is held.
  */
-async function heldInKeyMemory(conversationId: string, myPub?: string | null): Promise<boolean> {
+async function heldInKeyMemory(conversationId: string, myPub?: string | null, at?: SQLite.SQLiteDatabase): Promise<boolean> {
     const pub = myPub ?? (await loadIdentity())?.publicKey;
     if (!pub || !conversationId) return false;
-    const database = await getDb();
+    const database = at ?? await getDb();
     const key = `${pub}/${conversationId.toLowerCase()}`;
     const st = await database.getFirstAsync<any>('SELECT highest FROM group_chat_key_state WHERE group_id = ?', [key]);
     if (Number(st?.highest ?? 0) > 0) return true;
@@ -3369,7 +4892,7 @@ async function heldInKeyMemory(conversationId: string, myPub?: string | null): P
  * knows it as a DM and the DM list can't be read: the caller writes no row from the node's type (§3.4 amendment 7 §3 iii).
  * `listedLater`: the caller remembers every conversation the node lists as a DM itself, in one write (a sync pass).
  */
-async function heldConversationType(conversationId: string, nodeType: string | null | undefined, myPub?: string | null, listedLater = false): Promise<string> {
+async function heldConversationType(conversationId: string, nodeType: string | null | undefined, myPub?: string | null, listedLater = false, database?: SQLite.SQLiteDatabase): Promise<string> {
     const t = nodeType || 'dm';
     let held: boolean | null;
     try { held = await heldInKeyMemory(conversationId, myPub); } catch { held = null; }
@@ -3378,12 +4901,12 @@ async function heldConversationType(conversationId: string, nodeType: string | n
         return 'group_thread';
     }
     if (t === 'dm') {
-        if (held !== null && !listedLater) await rememberDmConversations([conversationId]);
+        if (held !== null && !listedLater) await rememberDmConversations([conversationId], database);
         return 'dm';
     }
     if (await isKnownDmConversation(conversationId, { me: myPub })) {
         console.warn(`[DM guard] the node calls DM ${String(conversationId).slice(0, 8)} a ${t}: ignored, it stays a DM`);
-        await rememberDmConversations([conversationId]);
+        await rememberDmConversations([conversationId], database);
         return 'dm';
     }
     return t;
@@ -3445,7 +4968,7 @@ export async function getConversationKind(conversationId: string, opts: { askNod
 
 // Enterprise Season & Wind-up (docs/the-commons.md §2.2). Same routes the web app calls. The server takes the
 // actor from the signature only and decides who may act; these throw the server's own error message.
-export async function pauseEnterprise(treasury: string): Promise<{ success: boolean; paused: boolean; pausedAt: string; pausedFloorSnapshot?: number; alreadyPaused?: boolean }> {
+export async function pauseEnterprise(treasury: string): Promise<{ success: boolean; paused: boolean; pausedAt: string; pausedFloorSnapshot_c?: number; alreadyPaused?: boolean }> {
     return _signedRequest(`/api/enterprise/${encodeURIComponent(treasury)}/pause`, {});
 }
 
@@ -3461,16 +4984,21 @@ export async function cancelWindUp(treasury: string): Promise<{ success: boolean
     return _signedRequest(`/api/enterprise/${encodeURIComponent(treasury)}/wind-up/cancel`, {});
 }
 
+/** `sweptAmount`: what went to the Commons, whole hundredths of a Bean (the node keeps the name: a listed deviation of M1). */
 export async function finaliseWindUp(treasury: string): Promise<{ success: boolean; status: string; finalisedAt: string; sweptAmount: number; alreadyCompleted?: boolean }> {
     return _signedRequest(`/api/enterprise/${encodeURIComponent(treasury)}/wind-up/finalise`, {});
 }
 
+/**
+ * One line of an enterprise's income & spend. Every figure is whole hundredths of a Bean: `amount_c` and `fee_c` as the
+ * node names them, and `netAmount` and `runningBalance`, which keep their names on the node (M1's listed deviations).
+ */
 export interface EnterpriseLedgerEntry {
     id: string;
     timestamp: string;
     direction: 'income' | 'spend';
-    amount: number;
-    fee: number;
+    amount_c: number;
+    fee_c: number;
     netAmount: number;
     counterparty: string;
     counterpartyName: string;
@@ -3480,8 +5008,9 @@ export interface EnterpriseLedgerEntry {
 }
 
 export interface EnterpriseLedgerResponse {
-    enterprise: { publicKey: string; name: string; purpose: string | null; status: string; paused: boolean; balance: number };
+    enterprise: { publicKey: string; name: string; purpose: string | null; status: string; paused: boolean; balance_c: number };
     period: { since: string | null; until: string | null };
+    /** The totals and balances, whole hundredths of a Bean (their names kept on the node). */
     summary: {
         totalIncome: number;
         totalSpend: number;
@@ -3532,8 +5061,6 @@ export type DecisionEffect =
     | 'unsuspend_member'
     | 'freeze_credit'
     | 'unfreeze_credit'
-    | 'grant_voucher'
-    | 'revoke_voucher'
     | 'remove_lead_keeper'
     | 'reinstate_member'
     /**
@@ -3621,6 +5148,12 @@ export interface DecisionTally {
     minYes?: number;
     /** A pause's own vote fewer than 3 members could vote on, so its quorum can't be met: an owner may decide it. */
     tooFewToVote?: boolean;
+    /**
+     * A vote a drawn jury decides (removal jury J1): while it is open the node sends `turnout` and none of the split
+     * (yesWeight, noWeight, totalWeight, supportRatio, passed are absent then), so the card counts jurors (J2a, J3).
+     */
+    decider?: 'jury';
+    turnout?: JuryTurnout;
 }
 
 export interface DecisionWithTally extends Decision {
@@ -3652,7 +5185,7 @@ export async function getDecisions(status?: string): Promise<{ decisions: Decisi
         let res = await signedGet(path);
         // A phone whose clock is off gets 401 for the signature; the list still loads unsigned, just without "you voted".
         const signed = res.status !== 401;
-        if (!signed) res = await fetch(`${rawUrl}${path}`, { headers: { 'Accept': 'application/json' } });
+        if (!signed) res = await readWithDeadline((signal) => fetch(`${rawUrl}${path}`, { headers: { 'Accept': 'application/json' }, signal }));
         if (!res.ok) return { decisions: [], myPoolVoting: null, canPropose: null };
         const data = await res.json();
         return {
@@ -3718,6 +5251,24 @@ export async function reportRemovalCase(decisionId: string): Promise<{ success: 
     return _signedRequest(`/api/commons/decisions/${encodeURIComponent(decisionId)}/report`, {});
 }
 
+/**
+ * The jury of a vote a jury decides (removal jury, GET …/jury): its pool, the draw's facts and the signer's own seat, and
+ * after close who voted and who didn't serve. Signed: the node answers members only. Null for a vote no jury decides (and
+ * from a node older than the route); throws when the node can't be reached, so the card can offer to try again.
+ */
+export async function getDecisionJury(decisionId: string): Promise<ServedJury | null> {
+    const res = await signedGet(`/api/commons/decisions/${encodeURIComponent(decisionId)}/jury`);
+    if (res.status === 404) return null;
+    if (!res.ok) throw new Error(`Request failed: ${res.status}`);
+    const data = await res.json();
+    return data?.jury ?? null;
+}
+
+/** A seated juror's answer to their seat (J2b): Serve, or Step aside (no reason asked). The node answers with their jury read. */
+export async function answerJurySeat(decisionId: string, answer: 'serve' | 'step_aside'): Promise<{ success: boolean; jury: ServedJury | null }> {
+    return _signedRequest(`/api/commons/decisions/${encodeURIComponent(decisionId)}/jury/answer`, { answer });
+}
+
 export async function updatePost(id: string, updates: any) {
     const identity = await loadIdentity();
     if (!identity) throw new Error('Not logged in. Identity required.');
@@ -3734,19 +5285,53 @@ export async function updatePost(id: string, updates: any) {
 
     // Named only when the member changed them: absent leaves them on the node and in the copy, [] clears them.
     const freeTags: string[] | undefined = updates.freeTags !== undefined ? freeTagsOf(updates.freeTags) : undefined;
+    const parseBool = (v: unknown): boolean => v === true || v === 1 || v === 'true';
+    const cashAlsoNeeded: boolean | undefined = updates.cash_also_needed !== undefined
+        ? parseBool(updates.cash_also_needed)
+        : updates.cashAlsoNeeded !== undefined ? parseBool(updates.cashAlsoNeeded) : undefined;
+    const hasLat = updates.lat !== undefined;
+    const hasLng = updates.lng !== undefined;
+    const hasReach = updates.reach !== undefined;
+    const reachPeersRaw = updates.reachPeers !== undefined ? updates.reachPeers : updates.reach_peers;
+    const reachPeers: string[] | undefined = Array.isArray(reachPeersRaw)
+        ? reachPeersRaw.filter((p: unknown): p is string => typeof p === 'string')
+        : typeof reachPeersRaw === 'string' && reachPeersRaw.trim()
+            ? (() => {
+                try {
+                    const parsed = JSON.parse(reachPeersRaw);
+                    return Array.isArray(parsed) ? parsed.filter((p: unknown): p is string => typeof p === 'string') : undefined;
+                } catch {
+                    return undefined;
+                }
+            })()
+            : undefined;
 
     // 1. Broadcast UPDATE to remote network
-    await _signedRequest('/api/marketplace/posts/update', { 
+    const res = await _signedRequest('/api/marketplace/posts/update', { 
         id, 
         authorPublicKey: identity.publicKey, 
-        type: updates.type,
         category: updates.category,
         title: updates.title,
         description: updates.description,
-        credits: updates.credits,
+        // Whole hundredths of a Bean (the edit's typed price through core parseHundredths), as the node takes it.
+        price_c: updates.price_c,
         priceType: updates.price_type || 'fixed',
         repeatable: updates.repeatable,
+        ...(cashAlsoNeeded !== undefined ? { cashAlsoNeeded } : {}),
+        ...(hasLat ? { lat: updates.lat } : {}),
+        ...(hasLng ? { lng: updates.lng } : {}),
+        ...(hasReach ? { reach: updates.reach } : {}),
+        ...((!hasReach || updates.reach === 'peers') && reachPeers !== undefined ? { reachPeers } : {}),
         photos,
+        // Each photo's focus (core photo-focus.ts): named only when the edit screen sends it; null clears it.
+        ...(updates.photoFocus !== undefined ? { photoFocus: updates.photoFocus } : {}),
+        // A listing priced for each one (§4.6): the count, the count the screen read, and the price for all of them
+        // (`{ price_c }` sets it, null clears it, absent keeps it).
+        ...(updates.price_type === 'each' ? {
+            unitsLeft: updates.unitsLeft,
+            ...(updates.unitsLeftWas !== undefined ? { unitsLeftWas: updates.unitsLeftWas } : {}),
+            ...(updates.lot !== undefined ? { lot: updates.lot } : {}),
+        } : {}),
         ...(tags !== undefined ? { tags } : {}),
         ...(freeTags !== undefined ? { freeTags } : {}),
         // The edit's "Put this in your shop" (slice S4′): the shop's id puts it in, null takes it out; unnamed, it stays.
@@ -3754,22 +5339,73 @@ export async function updatePost(id: string, updates: any) {
     });
     repeatOnGlobalCopy((copy) => copy.tendCopies(identity));
 
-    // 2. Erase from local SQLite Cache (or gracefully update it)
+    // 2. Update local SQLite cache (type is immutable on the node, so never overwritten here).
     const database = await getDb();
-    const tagsSql = `${tags !== undefined ? ', tags = ?' : ''}${freeTags !== undefined ? ', free_tags = ?' : ''}`;
-    const tagsArg = [...(tags !== undefined ? [tags.join(' ')] : []), ...(freeTags !== undefined ? [storedFreeTags(freeTags)] : [])];
+    const serverPost = res?.post;
+    const extraCols: string[] = [];
+    const extraArgs: any[] = [];
     if (photos !== undefined) {
-        const photosJson = photos && photos.length > 0 ? JSON.stringify(photos) : null;
-        await database.runAsync(
-            `UPDATE posts SET type = ?, category = ?, title = ?, description = ?, credits = ?, price_type = ?, repeatable = ?, photos = ?${tagsSql} WHERE id = ?`,
-            [updates.type, updates.category, updates.title, updates.description, updates.credits, updates.price_type || 'fixed', updates.repeatable ? 1 : 0, photosJson, ...tagsArg, id]
-        );
-    } else {
-        await database.runAsync(
-            `UPDATE posts SET type = ?, category = ?, title = ?, description = ?, credits = ?, price_type = ?, repeatable = ?${tagsSql} WHERE id = ?`,
-            [updates.type, updates.category, updates.title, updates.description, updates.credits, updates.price_type || 'fixed', updates.repeatable ? 1 : 0, ...tagsArg, id]
-        );
+        extraCols.push('photos = ?');
+        extraArgs.push(photos && photos.length > 0 ? JSON.stringify(photos) : null);
     }
+    // As the node now holds it (its answer), or as sent when the answer has no post.
+    if (updates.photoFocus !== undefined || (photos !== undefined && serverPost)) {
+        extraCols.push('photo_focus = ?');
+        extraArgs.push(storedPhotoFocus(serverPost ? serverPost.photoFocus : updates.photoFocus));
+    }
+    if (cashAlsoNeeded !== undefined) {
+        extraCols.push('cash_also_needed = ?');
+        extraArgs.push(cashAlsoNeeded ? 1 : 0);
+    }
+    if (hasLat) {
+        extraCols.push('lat = ?');
+        extraArgs.push(updates.lat);
+    }
+    if (hasLng) {
+        extraCols.push('lng = ?');
+        extraArgs.push(updates.lng);
+    }
+    if (serverPost?.reach !== undefined) {
+        extraCols.push('reach = ?', 'reach_peers = ?');
+        extraArgs.push(
+            serverPost.reach,
+            serverPost.reach === 'peers' && Array.isArray(serverPost.reachPeers) ? JSON.stringify(serverPost.reachPeers) : null,
+        );
+    } else if (hasReach || reachPeers !== undefined) {
+        if (hasReach && updates.reach === 'peers' && reachPeers === undefined) {
+            extraCols.push('reach = ?');
+            extraArgs.push('peers');
+        } else if (hasReach) {
+            const cleanPeers = [...new Set((reachPeers ?? []).map((p) => p.trim()).filter(Boolean))];
+            const storedReach = updates.reach === 'everywhere'
+                ? 'everywhere'
+                : (updates.reach === 'peers' && cleanPeers.length > 0 ? 'peers' : 'local');
+            extraCols.push('reach = ?', 'reach_peers = ?');
+            extraArgs.push(storedReach, storedReach === 'peers' ? JSON.stringify(cleanPeers) : null);
+        } else if (reachPeers !== undefined) {
+            const cleanPeers = [...new Set(reachPeers.map((p) => p.trim()).filter(Boolean))];
+            if (cleanPeers.length === 0) {
+                extraCols.push('reach = ?', 'reach_peers = ?');
+                extraArgs.push('local', null);
+            } else {
+                extraCols.push('reach_peers = ?');
+                extraArgs.push(JSON.stringify(cleanPeers));
+            }
+        }
+    }
+    if (tags !== undefined) {
+        extraCols.push('tags = ?');
+        extraArgs.push(tags.join(' '));
+    }
+    if (freeTags !== undefined) {
+        extraCols.push('free_tags = ?');
+        extraArgs.push(storedFreeTags(freeTags));
+    }
+    const extraSql = extraCols.length > 0 ? `, ${extraCols.join(', ')}` : '';
+    await database.runAsync(
+        `UPDATE posts SET category = ?, title = ?, description = ?, price_c = ?, price_type = ?, repeatable = ?${extraSql} WHERE id = ?`,
+        [updates.category, updates.title, updates.description, updates.price_c, updates.price_type || 'fixed', updates.repeatable ? 1 : 0, ...extraArgs, id]
+    );
 }
 
 /** Pause an Offer (owner-only): drops it from the live feed and stops it counting toward the
@@ -3802,30 +5438,49 @@ export async function deletePost(id: string) {
 
     const identity = await loadIdentity();
     if (!identity) throw new Error('Not logged in. Identity required.');
+    // What the listing was, for its copy on global (utils/show-on-global.ts stopShowingGone): read before the row goes.
+    const gone = await goneListingOf(id);
 
     const payload = JSON.stringify({ id, authorPublicKey: identity.publicKey });
     const headers = await buildSignedHeaders('POST', `${anchorUrl}/api/marketplace/posts/remove`, payload, identity.privateKey, identity.publicKey);
 
+    // Only a send that never got an answer is "offline". The node's refusal is its own sentence, in the member's language (a listing
+    // priced for each one can be deleted by a phone seller while buyers hold some of it; the node refuses, and says why): not wrapped.
+    let res: Response;
     try {
-        const res = await fetch(`${anchorUrl}/api/marketplace/posts/remove`, {
+        res = await fetch(`${anchorUrl}/api/marketplace/posts/remove`, {
             method: 'POST',
             headers,
             body: payload
         });
-        if (!res.ok) {
-            const data = await res.json().catch(() => ({}));
-            throw new Error(data.error || 'Failed to remove post on Node');
-        }
     } catch (e: any) {
         throw new Error(`Offline or anchor node unreachable: ${e.message}`);
     }
+    if (!res.ok) {
+        const data = await res.json().catch(() => ({}));
+        throw new Error(data.error || 'Failed to remove post on Node');
+    }
 
-    repeatOnGlobalCopy((copy) => copy.stopShowing(id, identity));
+    repeatOnGlobalCopy((copy) => (gone ? copy.stopShowingGone(gone, identity) : copy.stopShowing(id, identity)));
 
     // 2. Erase from local SQLite Cache
     const database = await getDb();
     await database.runAsync('DELETE FROM posts WHERE id = ?', [id]);
     refreshBalanceFromServer(identity.publicKey).catch(() => null);
+}
+
+/** A cached post as core's copy keeper weighs whether it could have had a copy on global (mayShowOnGlobal). Null if not cached. */
+async function goneListingOf(id: string): Promise<import('@beanpool/core').ShowableListing & { id: string } | null> {
+    try {
+        const row: any = await (await getDb()).getFirstAsync('SELECT type, lat, lng, audience_scope, author_pubkey, origin_node, event_online FROM posts WHERE id = ?', [id]);
+        if (!row) return null;
+        return {
+            id, type: row.type, lat: row.lat, lng: row.lng, audienceScope: row.audience_scope ?? 'public', authorPublicKey: row.author_pubkey,
+            originNode: row.origin_node ?? null, eventOnline: row.event_online === 1,
+        };
+    } catch {
+        return null;
+    }
 }
 
 /**
@@ -3909,6 +5564,54 @@ async function noteSealedAnswer(txn: SQLite.SQLiteDatabase, p: any): Promise<voi
 }
 
 /**
+ * One page of Local knowledge as the node sends it (the sync reads pages only because the phone names the type: utils/events.ts
+ * SYNC_TYPES_QUERY). Kept whole as JSON in its own table, with what Learn lists by beside it. A page the node tombstones
+ * (`active: 0`, or a status that isn't 'active') stays as an inactive row, so a page taken down leaves Learn at the next sync;
+ * the Market reads `posts` alone and never meets one.
+ */
+async function writeKnowledgePost(txn: SQLite.SQLiteDatabase, p: any): Promise<void> {
+    if (typeof p?.id !== 'string' || !p.id) return;
+    const showing = p.active !== 0 && p.active !== false && (p.status === undefined || p.status === 'active');
+    const checkedAt = typeof p.knowledge?.checkedAt === 'string' ? p.knowledge.checkedAt : (p.createdAt ?? p.created_at ?? null);
+    await txn.runAsync(
+        'INSERT OR REPLACE INTO knowledge_posts (id, topic, post, checked_at, updated_at, active) VALUES (?, ?, ?, ?, ?, ?)',
+        [p.id, typeof p.category === 'string' ? p.category : '', JSON.stringify(p), checkedAt, p.updatedAt ?? p.updated_at ?? p.createdAt ?? null, showing ? 1 : 0]);
+}
+
+/**
+ * A page as the copy holds it, its pictures' paths put on `community`, the community whose copy it is, as a listing's are (getPost):
+ * the copy keeps a page as the node sent it, paths and all, so a page kept by an earlier build draws its pictures too (review of
+ * #3355). Null when the row doesn't read: it is no page, and the next sync writes it again.
+ */
+function knowledgePageOf(post: string, community: string | null): any | null {
+    try {
+        const page = JSON.parse(post);
+        if (!page || !Array.isArray(page.photos)) return page ?? null;
+        return { ...page, photos: page.photos.map((p: unknown) => (typeof p === 'string' ? photoOnCommunity(community, p) : p)) };
+    } catch {
+        return null;
+    }
+}
+
+/**
+ * Every page of Local knowledge this phone holds that is showing, as the node sent it, its pictures on the community's own address
+ * (knowledgePageOf). The copy and its address are taken together (chatCopyForRequest), so a page read as the phone switches community
+ * is never drawn from the other one's address. Learn groups and orders them (utils/learn-copy.ts).
+ */
+export async function getKnowledgePosts(): Promise<any[]> {
+    const { database, anchorUrl } = await chatCopyForRequest();
+    const rows = await database.getAllAsync<{ post: string }>('SELECT post FROM knowledge_posts WHERE active = 1');
+    return rows.map((r) => knowledgePageOf(r.post, anchorUrl)).filter((page) => page !== null);
+}
+
+/** One page this phone holds, showing, its pictures on its community's own address (as getKnowledgePosts), or null. */
+export async function getKnowledgePost(id: string): Promise<any | null> {
+    const { database, anchorUrl } = await chatCopyForRequest();
+    const row = await database.getFirstAsync<{ post: string }>('SELECT post FROM knowledge_posts WHERE id = ? AND active = 1', [id]);
+    return row ? knowledgePageOf(row.post, anchorUrl) : null;
+}
+
+/**
  * One listing as the node sends it, written to the cache. The only row writer the delta sync, a pushed change and
  * the by-id refresh in getPost use. It names every column the node sends: INSERT OR REPLACE does not keep a column
  * it leaves out, it puts it back to the table default, which is how every sync once cleared the 💸 marker and
@@ -3916,17 +5619,20 @@ async function noteSealedAnswer(txn: SQLite.SQLiteDatabase, p: any): Promise<voi
  * sends it and nothing reads it.
  */
 async function writeSyncedPost(txn: SQLite.SQLiteDatabase, p: any): Promise<void> {
+    // A page of Local knowledge goes to its own table and never into `posts` (writeKnowledgePost).
+    if (p?.type === 'knowledge') return writeKnowledgePost(txn, p);
     await noteSealedAnswer(txn, p);
     const reach = p.reach || 'local';
     await txn.runAsync(
-        'INSERT OR REPLACE INTO posts (id, type, category, title, description, credits, author_pubkey, lat, lng, photos, price_type, repeatable, cash_also_needed, lendable, status, active, accepted_by, accepted_by_callsign, accepted_at, completed_at, pending_transaction_id, created_at, updated_at, origin_node, author_energy_cycled, author_founding_needed, reach, reach_peers, poll_options, poll_closes_at, poll_open_vote, poll_new_or_words_votes, audience_scope, target_group_id, target_pubkey, assigned_to, tags, free_tags, event_start_at, event_end_at, event_place_name, event_state, event_going_count, event_interested_count, event_start_local, event_end_local, event_tz, event_online, event_repeat, event_repeat_until, event_repeat_skips, shown_from, carried_callsign, carried_avatar, carried_banner, pinned_until, pinned_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, COALESCE(?, (SELECT carried_callsign FROM posts WHERE id = ?)), CASE WHEN ? THEN ? ELSE (SELECT carried_avatar FROM posts WHERE id = ?) END, ?, ?, ?)',
+        'INSERT OR REPLACE INTO posts (id, type, category, title, description, price_c, author_pubkey, lat, lng, photos, price_type, repeatable, cash_also_needed, lendable, status, active, accepted_by, accepted_by_callsign, accepted_at, completed_at, pending_transaction_id, created_at, updated_at, origin_node, author_energy_cycled, author_founding_needed, reach, reach_peers, poll_options, poll_closes_at, poll_open_vote, poll_new_or_words_votes, audience_scope, target_group_id, target_pubkey, assigned_to, tags, free_tags, event_start_at, event_end_at, event_place_name, event_state, event_going_count, event_interested_count, event_start_local, event_end_local, event_tz, event_online, event_repeat, event_repeat_until, event_repeat_skips, shown_from, carried_callsign, carried_avatar, carried_banner, pinned_until, pinned_at, units_left, lot_price_c, lot_units, photo_focus) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, COALESCE(?, (SELECT carried_callsign FROM posts WHERE id = ?)), CASE WHEN ? THEN ? ELSE (SELECT carried_avatar FROM posts WHERE id = ?) END, ?, ?, ?, ?, ?, ?, ?)',
         [
             p.id ?? null,
             p.type ?? null,
             p.category ?? null,
             p.title ?? null,
             p.description ?? '',
-            p.credits ?? 0,
+            // Whole hundredths of a Bean (the node's price_c); anything else is no price (null, shown "—"), never Free.
+            isHundredths(p.price_c) && p.price_c >= 0 ? p.price_c : null,
             p.author_pubkey || p.authorPubkey || p.authorPublicKey || null,
             p.lat ?? null,
             p.lng ?? null,
@@ -3974,8 +5680,30 @@ async function writeSyncedPost(txn: SQLite.SQLiteDatabase, p: any): Promise<void
             syncedAuthorBanner(p),
             p.pinnedUntil || p.pinned_until || null,
             p.pinnedAt || p.pinned_at || null,
+            ...syncedItemColumns(p),
+            syncedPhotoFocusColumn(p),
         ]
     );
+}
+
+/**
+ * The `photo_focus` column for a listing from the node: each photo's focus as it holds it (core photo-focus.ts), held to the
+ * rule; NULL for one with none, or from a node older than focus points, which then reads as every card's own crop.
+ */
+function syncedPhotoFocusColumn(p: any): string | null {
+    const count = Array.isArray(p.photos) ? p.photos.length : 5;
+    return storedPhotoFocus(photoFocusList(p.photoFocus, count));
+}
+
+/**
+ * The three per-item columns of a listing from the node (core per-item.ts): its count and the price for all of them with the
+ * number it is for, written only for a listing priced for each one that carries a whole count; NULL on every other listing, and
+ * on one from an older node that sent none, which then reads as it always did.
+ */
+function syncedItemColumns(p: any): [number | null, number | null, number | null] {
+    const each = perItemOf(p);
+    if (!each) return [null, null, null];
+    return [each.unitsLeft ?? null, each.lot?.price_c ?? null, each.lot?.units ?? null];
 }
 
 function syncedTagsColumn(p: any): string {
@@ -4051,6 +5779,8 @@ async function dropListingsOfARefusedCommunity(txn: SQLite.SQLiteDatabase, selfP
     await txn.runAsync(`DELETE FROM event_rsvps WHERE post_id IN (${others})`, [own]);
     const gone = await txn.runAsync('DELETE FROM posts WHERE author_pubkey IS NOT ?', [own]);
     if (gone.changes > 0) console.log(`[DB] applyDelta: ${gone.changes} listing(s) of a community that keeps its listings for its members left this phone`);
+    // Its pages of Local knowledge are its members' too: a phone the community refused keeps none.
+    await txn.runAsync('DELETE FROM knowledge_posts');
 }
 
 /**
@@ -4065,6 +5795,34 @@ async function dropPostsTheNodeNoLongerHas(txn: SQLite.SQLiteDatabase, posts: an
         await txn.runAsync(`DELETE FROM posts WHERE id IN (${batch.map(() => '?').join(',')})`, batch);
     }
     if (gone.length > 0) console.log(`[DB] applyDelta: ${gone.length} listing(s) the node no longer has left this phone`);
+    // The same rule for the pages of Local knowledge, which the pull carries (utils/events.ts SYNC_TYPES_QUERY).
+    const heldPages = await txn.getAllAsync<HeldListing>("SELECT id, updated_at AS at, 'public' AS scope FROM knowledge_posts");
+    const gonePages = postsTheNodeNoLongerHas(posts, heldPages, new Set(Array.isArray(sentOnly) ? sentOnly.map(String) : []));
+    for (let i = 0; i < gonePages.length; i += 500) {
+        const batch = gonePages.slice(i, i + 500);
+        await txn.runAsync(`DELETE FROM knowledge_posts WHERE id IN (${batch.map(() => '?').join(',')})`, batch);
+    }
+}
+
+/**
+ * The member's own listings and the ones tied to them on this phone (posts-nearby.ts "kept"): one they took, any deal on it, a
+ * conversation about it, their own answer or vote, or an id the node named `tied`. Four `?` in order: the member's key, four times.
+ * One rule for the copy's pruning (keepPostsNearby) and for the Market's circle (getNearbyKeptPostIds), so they cannot drift.
+ */
+const NEARBY_KEPT_SQL = `(p.author_pubkey = ? OR p.accepted_by = ?
+                 OR EXISTS (SELECT 1 FROM marketplace_transactions t WHERE t.post_id = p.id)
+                 OR EXISTS (SELECT 1 FROM conversations c WHERE c.post_id = p.id)
+                 OR EXISTS (SELECT 1 FROM event_rsvps r WHERE r.post_id = p.id AND r.member_pubkey = ?)
+                 OR EXISTS (SELECT 1 FROM poll_votes v WHERE v.post_id = p.id AND v.voter_pubkey = ?)
+                 OR EXISTS (SELECT 1 FROM nearby_tied n WHERE n.id = p.id))`;
+
+/** The ids of the listings this phone keeps whatever their distance (NEARBY_KEPT_SQL): the Market's circle never cuts them. */
+export async function getNearbyKeptPostIds(selfPubkey: string | null | undefined): Promise<Set<string>> {
+    if (!selfPubkey) return new Set();
+    const database = await waitForInit();
+    const rows = await database.getAllAsync<{ id: string }>(
+        `SELECT p.id FROM posts p WHERE ${NEARBY_KEPT_SQL}`, [selfPubkey, selfPubkey, selfPubkey, selfPubkey]);
+    return new Set(rows.map(r => r.id));
 }
 
 /**
@@ -4119,12 +5877,7 @@ async function keepPostsNearby(
     const rows = await txn.getAllAsync<{ id: string; lat: number | null; lng: number | null; at: string | null; kept: number; off: number; online: number }>(
         `SELECT p.id, p.lat, p.lng, COALESCE(p.updated_at, p.created_at) AS at, (p.active = 0 OR p.status = 'cancelled') AS off,
                 (p.type = 'event' AND COALESCE(p.event_online, 0) = 1) AS online,
-                (p.author_pubkey = ? OR p.accepted_by = ?
-                 OR EXISTS (SELECT 1 FROM marketplace_transactions t WHERE t.post_id = p.id)
-                 OR EXISTS (SELECT 1 FROM conversations c WHERE c.post_id = p.id)
-                 OR EXISTS (SELECT 1 FROM event_rsvps r WHERE r.post_id = p.id AND r.member_pubkey = ?)
-                 OR EXISTS (SELECT 1 FROM poll_votes v WHERE v.post_id = p.id AND v.voter_pubkey = ?)
-                 OR EXISTS (SELECT 1 FROM nearby_tied n WHERE n.id = p.id)) AS kept
+                ${NEARBY_KEPT_SQL} AS kept
          FROM posts p`,
         [selfPubkey, selfPubkey, selfPubkey, selfPubkey]);
     const held: NearbyHeld[] = rows.map(r => ({ id: r.id, lat: r.lat, lng: r.lng, at: r.at, kept: !!r.kept, off: !!r.off, online: !!r.online }));
@@ -4163,7 +5916,7 @@ export async function readNearbyHeld(): Promise<{ set: string[]; tied: string[];
 /**
  * What a phone on a community that says `membersOnDemand` must hold, and what it holds (DESIGN-global-members-by-area
  * §2.2.1; the plan is utils/members-on-demand.ts): `referenced` = everyone in its conversations, both sides of its deals,
- * raters and rated, its friends and whoever vouched it in; `held` = every card with when it was last fetched by key.
+ * raters and rated, and its friends; `held` = every card with when it was last fetched by key.
  * Listing authors are not referenced: the by-area row carries their name and face. Null when the copy can't be read.
  */
 export async function readMembersOnDemandWorld(ownKey: string): Promise<{ referenced: string[]; held: { key: string; fetchedAt: string | null }[] } | null> {
@@ -4175,9 +5928,8 @@ export async function readMembersOnDemandWorld(ownKey: string): Promise<{ refere
              UNION SELECT seller_pubkey FROM marketplace_transactions
              UNION SELECT rater_pubkey FROM ratings WHERE target_pubkey = ?
              UNION SELECT target_pubkey FROM ratings WHERE rater_pubkey = ?
-             UNION SELECT friend_pubkey FROM friends WHERE owner_pubkey = ?
-             UNION SELECT elder_vouched_by FROM members WHERE public_key = ? AND elder_vouched_by IS NOT NULL`,
-            [ownKey, ownKey, ownKey, ownKey]
+             UNION SELECT friend_pubkey FROM friends WHERE owner_pubkey = ?`,
+            [ownKey, ownKey, ownKey]
         );
         const held = await database.getAllAsync<{ key: string; fetchedAt: string | null }>(
             'SELECT public_key AS key, card_fetched_at AS fetchedAt FROM members'
@@ -4203,6 +5955,9 @@ export async function readNearbyTag(): Promise<string | null> {
  * removal cancels the row exactly as the node's own removal does (status 'cancelled', active 0, and an event's
  * state 'cancelled'), and creates nothing when the phone never had the listing. `updated_at` is left alone: the
  * node's tombstone carries the real one, and the next catch-up sync writes it over this row as usual.
+ * A removal names an id, not a type, so it is also a page of Local knowledge's (a take-down, or Settings' removal): that page
+ * lives in `knowledge_posts` (writeKnowledgePost), and leaves Learn, the Market's 📖 line and an open page at once, as the
+ * node's tombstone does at the next sync (DESIGN-local-knowledge-fable.md §7, "takedown at once").
  */
 async function applyLivePostRow(txn: SQLite.SQLiteDatabase, change: LivePostChange): Promise<void> {
     if (change.kind === 'remove') {
@@ -4211,6 +5966,7 @@ async function applyLivePostRow(txn: SQLite.SQLiteDatabase, change: LivePostChan
                               event_state = CASE WHEN type = 'event' THEN 'cancelled' ELSE event_state END
              WHERE id = ?`,
             [change.id]);
+        await txn.runAsync('UPDATE knowledge_posts SET active = 0 WHERE id = ?', [change.id]);
         return;
     }
     const local = await txn.getFirstAsync<{ updated_at: string | null }>('SELECT updated_at FROM posts WHERE id = ?', [change.post.id]);
@@ -4283,10 +6039,11 @@ export async function applyDelta(delta: any, expectedDbName?: string, generation
             const placeholders = batch.map(() => '(?, ?, ?)').join(', ');
             const params: any[] = [];
             for (const acc of batch) {
-                params.push(acc.public_key ?? null, acc.balance ?? 0, acc.last_demurrage_epoch ?? 0);
+                // Whole hundredths of a Bean (the node's balance_c); anything else is held as 0, never a guessed figure.
+                params.push(acc.public_key ?? null, isHundredths(acc.balance_c) ? acc.balance_c : 0, acc.last_demurrage_epoch ?? 0);
             }
             await txn.runAsync(
-                `INSERT OR REPLACE INTO accounts (public_key, balance, last_demurrage_epoch) VALUES ${placeholders}`,
+                `INSERT OR REPLACE INTO accounts (public_key, balance_c, last_demurrage_epoch) VALUES ${placeholders}`,
                 params
             );
         }
@@ -4320,16 +6077,34 @@ export async function applyDelta(delta: any, expectedDbName?: string, generation
             const av = m.avatarUrl || m.avatar_url || null;
             const joinedAt = m.joinedAt || m.joined_at || null;
             const profileUpdatedAt = m.profileUpdatedAt || m.profile_updated_at || null;
-            const ec = m.earnedCredit || m.earned_credit || 0;
-            const evb = m.elderVouchedBy || m.elder_vouched_by || null;
-            const arch = m.archetype || null;
+            // The node's earnedCredit keeps its name and carries whole hundredths (M1). A card the phone already holds
+            // (asHeldRow, kept from a search result by keepCards) carries the copy's own earned_credit_c. Anything else is 0.
+            const ec = isHundredths(m.earnedCredit) ? m.earnedCredit : isHundredths(m.earned_credit_c) ? m.earned_credit_c : 0;
+            let arch = m.archetype || null;
             let finalArch = arch;
+            // The node SAYING a member has no working style: the field is there, and null. A removal reaches other members'
+            // phones this way (the node bumps profile_updated_at, so the next delta names the member with null), and the
+            // COALESCE below would keep the cached result and go on typing them (Chemistry tips) while the web shows none.
+            // A delta that leaves the field out (an older node, a trimmed row) says nothing, and keeps it, as a partial
+            // list keeps an avatar. Not this member's own row: that has its own rule (a retake not yet sent stands, below).
+            const archetypeNullClears = m.archetype === null && pk !== selfPubkey;
             if (pk === selfPubkey) {
                 selfMemberFound = true;
                 const localRow = await txn.getFirstAsync<{ archetype?: string | null }>(
                     'SELECT archetype FROM members WHERE public_key = ?',
                     [pk]
                 );
+                // Remove my working style: while this community is still to be told, the result it holds, and any the phone's
+                // row still holds, are ones the member took off. Neither comes back through this sync (not into the row, the
+                // device copy, the other communities, nor the node). One taken after the removal is a retake: it stands.
+                const removal = anchorUrl ? await waitingRemoval(anchorUrl, pk) : null;
+                if (removal) {
+                    if (arch && !archetypeIsAfter(arch, removal.removedOn)) { arch = null; finalArch = null; }
+                    if (localRow?.archetype && !archetypeIsAfter(localRow.archetype, removal.removedOn)) {
+                        localRow.archetype = null;
+                        await txn.runAsync('UPDATE members SET archetype = NULL WHERE public_key = ?', [pk]);
+                    }
+                }
                 if (localRow?.archetype && !archetypeIsNewer(arch, localRow.archetype)) {
                     finalArch = localRow.archetype;
                     // Null is a removal's to send (S3): only a row the node really holds older.
@@ -4343,19 +6118,19 @@ export async function applyDelta(delta: any, expectedDbName?: string, generation
             }
             if (await ownProfileRowWouldChange(txn, selfPubkey, pk, cs, av, avatarNullClears, profileUpdatedAt)) ownRowChanged = true;
             await txn.runAsync(
-                `INSERT INTO members (public_key, callsign, avatar_url, joined_at, profile_updated_at, earned_credit, elder_vouched_by, archetype) VALUES (?, ?, ?, ?, ?, ?, ?, ?)
+                `INSERT INTO members (public_key, callsign, avatar_url, joined_at, profile_updated_at, earned_credit_c, archetype) VALUES (?, ?, ?, ?, ?, ?, ?)
                  ON CONFLICT(public_key) DO UPDATE SET
                    callsign = excluded.callsign,
+                   archetype = CASE WHEN ? THEN excluded.archetype
+                                    ELSE COALESCE(excluded.archetype, members.archetype) END,
                    avatar_url = CASE WHEN ? THEN excluded.avatar_url
                                      ELSE COALESCE(excluded.avatar_url, members.avatar_url) END,
                    joined_at = COALESCE(excluded.joined_at, members.joined_at),
                    profile_updated_at = COALESCE(excluded.profile_updated_at, members.profile_updated_at),
-                   earned_credit = excluded.earned_credit,
-                   elder_vouched_by = COALESCE(members.elder_vouched_by, excluded.elder_vouched_by),
-                   archetype = COALESCE(excluded.archetype, members.archetype)`,
-                // The CASE placeholder is the 9th `?` in the statement text, so it binds AFTER
-                // the eight VALUES parameters.
-                [pk, cs, av, joinedAt, profileUpdatedAt, ec, evb, finalArch, avatarNullClears ? 1 : 0]
+                   earned_credit_c = excluded.earned_credit_c`,
+                // The CASE placeholders are the 8th (archetype) and 9th (avatar, last) `?` in the statement text, so
+                // they bind AFTER the seven VALUES parameters.
+                [pk, cs, av, joinedAt, profileUpdatedAt, ec, finalArch, archetypeNullClears ? 1 : 0, avatarNullClears ? 1 : 0]
             );
         }
 
@@ -4401,12 +6176,13 @@ export async function applyDelta(delta: any, expectedDbName?: string, generation
     
     if (delta.transactions) {
             for (const t of delta.transactions) {
+                // Whole hundredths above 0 (the node's amount_c and fee_c), or the row isn't kept: never a guessed figure.
+                if (!isHundredths(t.amount_c) || t.amount_c <= 0) continue;
                 const fromKey = t.from_pubkey || t.from || null;
                 const toKey = t.to_pubkey || t.to || null;
-                const taxFee = t.taxFee ?? t.tax_fee ?? 0;
                 await txn.runAsync(
-                    'INSERT OR REPLACE INTO transactions (id, from_pubkey, to_pubkey, amount, tax_fee, memo, timestamp) VALUES (?, ?, ?, ?, ?, ?, ?)',
-                    [t.id ?? null, fromKey, toKey, t.amount ?? 0, taxFee, t.memo ?? null, t.timestamp ?? null]
+                    'INSERT OR REPLACE INTO transactions (id, from_pubkey, to_pubkey, amount_c, fee_c, memo, timestamp) VALUES (?, ?, ?, ?, ?, ?, ?)',
+                    [t.id ?? null, fromKey, toKey, t.amount_c, isHundredths(t.fee_c) ? t.fee_c : 0, t.memo ?? null, t.timestamp ?? null]
                 );
             }
         }
@@ -4453,69 +6229,22 @@ export async function applyDelta(delta: any, expectedDbName?: string, generation
 
         if (delta.marketplaceTransactions !== undefined) {
             console.log(`[DB] applying ${delta.marketplaceTransactions.length} marketplace_transactions...`);
-            for (const tx of delta.marketplaceTransactions) {
-                const incomingStatus = tx.status ?? 'pending';
-                
-                // Guard: Never downgrade a terminal status (completed/cancelled) back to pending/requested.
-                // This prevents a stale sync payload from reverting a transaction the user just completed locally.
-                const localRow = await txn.getFirstAsync<{ status: string }>('SELECT status FROM marketplace_transactions WHERE id = ?', [tx.id]);
-                if (localRow) {
-                    const terminalStates = ['completed', 'cancelled'];
-                    const nonTerminalStates = ['pending', 'requested'];
-                    if (terminalStates.includes(localRow.status) && nonTerminalStates.includes(incomingStatus)) {
-                        console.log(`[DB] Skipping downgrade of tx ${tx.id}: local=${localRow.status}, incoming=${incomingStatus}`);
-                        continue;
-                    }
-                }
-
-                await txn.runAsync(
-                    'INSERT OR REPLACE INTO marketplace_transactions (id, post_id, buyer_pubkey, seller_pubkey, credits, hours, status, created_at, completed_at, cover_image, rated_by_buyer, rated_by_seller, post_title) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)',
-                    [
-                        tx.id ?? null,
-                        tx.postId ?? tx.post_id ?? null,
-                        tx.buyerPublicKey ?? tx.buyerPubkey ?? tx.buyer_pubkey ?? null,
-                        tx.sellerPublicKey ?? tx.sellerPubkey ?? tx.seller_pubkey ?? null,
-                        tx.credits ?? 0,
-                        tx.hours ?? null,
-                        incomingStatus,
-                        tx.createdAt ?? tx.created_at ?? new Date().toISOString(),
-                        tx.completedAt ?? tx.completed_at ?? null,
-                        tx.coverImage ?? tx.cover_image ?? null,
-                        tx.ratedByBuyer ? 1 : 0,
-                        tx.ratedBySeller ? 1 : 0,
-                        tx.postTitle ?? tx.post_title ?? null
-                    ]
-                );
-
-                // Heal corresponding post status to match terminal transaction status
-                const associatedPostId = tx.postId ?? tx.post_id;
-                if (associatedPostId) {
-                    if (incomingStatus === 'completed') {
-                        const postRow = await txn.getFirstAsync<{ repeatable: number }>('SELECT repeatable FROM posts WHERE id = ?', [associatedPostId]);
-                        if (postRow && postRow.repeatable !== 1) {
-                            await txn.runAsync("UPDATE posts SET status = 'completed', active = 0 WHERE id = ?", [associatedPostId]);
-                        } else if (postRow && postRow.repeatable === 1) {
-                            await txn.runAsync("UPDATE posts SET status = 'active', accepted_by = NULL, pending_transaction_id = NULL WHERE id = ?", [associatedPostId]);
-                        }
-                    } else if (incomingStatus === 'cancelled') {
-                        await txn.runAsync("UPDATE posts SET status = 'active', accepted_by = NULL, pending_transaction_id = NULL WHERE id = ?", [associatedPostId]);
-                    }
-                }
-            }
+            for (const tx of delta.marketplaceTransactions) await writeNodeDeal(txn, tx);
         }
 
         if (delta.projects !== undefined) {
             for (const proj of delta.projects) {
                 await txn.runAsync(
-                    'INSERT OR REPLACE INTO projects (id, creator_pubkey, title, description, photos, goal_amount, current_amount, deadline_at, status, created_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)',
+                    'INSERT OR REPLACE INTO projects (id, creator_pubkey, title, description, photos, goal_amount_c, current_amount_c, deadline_at, status, created_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)',
                     [
                         proj.id ?? null,
                         proj.creatorPubkey ?? proj.creator_pubkey ?? null,
                         proj.title ?? null,
                         proj.description ?? '',
                         proj.photos ? JSON.stringify((typeof proj.photos === 'string' ? JSON.parse(proj.photos) : proj.photos).filter((url: string) => !url.startsWith('file://'))) : null,
-                        proj.goalAmount ?? proj.goal_amount ?? 0,
-                        proj.currentAmount ?? proj.current_amount ?? 0,
+                        // Whole hundredths of a Bean (the node's project row: goal_amount_c, current_amount_c); anything else is 0.
+                        isHundredths(proj.goal_amount_c) ? proj.goal_amount_c : 0,
+                        isHundredths(proj.current_amount_c) ? proj.current_amount_c : 0,
                         proj.deadlineAt ?? proj.deadline_at ?? null,
                         proj.status ?? 'ACTIVE',
                         proj.createdAt ?? proj.created_at ?? new Date().toISOString()
@@ -4659,7 +6388,13 @@ async function ownLinesOnly(database: SQLite.SQLiteDatabase, conversationId: str
 // (the node replaces the ciphertext and sets type = 'removed', with no editedAt) landed as a metadata-only
 // update and the deleted words stayed on screen. The local row is read first — only CHANGED messages reach
 // here, so that is one small read per actually-changed message, not one per poll tick.
-async function upsertFetchedMessage(database: SQLite.SQLiteDatabase, conversationId: string, m: any) {
+//
+// A group's sealed line is stored only with its chat's lock mark (`me`'s, GroupKeyStore noteLocked) in the same file and
+// transaction: its node can take the line off again (a removal, its author's account deleted, a resync), never the mark (max
+// review of #3358, T1). Only for a chat this phone keeps as a group's, or with no row of it, the page's own word
+// (`pageType`). The mark lifts no DM guard. This run's key memory is told before the mark is written (noteLockedInCopy), so a
+// ring of the copy that read its file before says locked at once, a readable line on its way included (U2).
+async function upsertFetchedMessage(database: SQLite.SQLiteDatabase, conversationId: string, m: any, me?: string | null, pageType?: string | null) {
     const local = await database.getFirstAsync<LocalMessageRow>(
         'SELECT ciphertext, nonce, type, edited_at, metadata FROM messages WHERE id = ?',
         [m.id]
@@ -4672,6 +6407,17 @@ async function upsertFetchedMessage(database: SQLite.SQLiteDatabase, conversatio
         metadata: m.metadata || null,
         editedAt: m.editedAt || m.edited_at || null,
     });
+    if (me && (isGroupSealedNonce(merged.nonce) || isGroupSealedNonce(local?.nonce))) {
+        const kept = await database.getFirstAsync<{ kind: string | null }>(
+            `SELECT IFNULL((SELECT IFNULL(type, 'dm') FROM conversations WHERE id = ?), ?) AS kind`,
+            [conversationId, pageType ?? null]
+        );
+        if (kept?.kind === 'group_thread') {
+            const copy = dbFileOf.get(database);
+            if (copy) noteLockedInCopy(copy, me, conversationId);
+            await database.runAsync('INSERT OR IGNORE INTO group_chat_key_state (group_id) VALUES (?)', [`${me}/${conversationId.toLowerCase()}`]);
+        }
+    }
     await database.runAsync(
         `INSERT INTO messages (id, conversation_id, author_pubkey, ciphertext, nonce, type, system_type, metadata, timestamp, edited_at)
          VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
@@ -4689,7 +6435,7 @@ async function upsertFetchedMessage(database: SQLite.SQLiteDatabase, conversatio
     if (merged.contentReplaced && merged.type === 'removed') await forgetCachedChatImage(m.id);
 }
 
-// Deleted accounts already blanked on this phone, per community copy. The conversation list names them on every sync from
+// Deleted accounts already blanked on this phone, per community copy (its file). The conversation list names them on every sync from
 // then on, and an open chat's page can carry their tombstones on every poll: a pass already done is not run again.
 const deletedAccountsBlanked = new Set<string>();
 
@@ -4707,7 +6453,9 @@ const deletedAccountsBlanked = new Set<string>();
  * this one when a later sync carries it. Returns how many lines it blanked.
  */
 async function blankLinesOfDeletedAccounts(database: SQLite.SQLiteDatabase, keys: Iterable<string>, myPubkey: string | null | undefined): Promise<number> {
-    const copy = currentDbName ?? '';
+    // Kept by the file `database` reads, never by the community in use (#3305 review F1): a page polled in place blanks that
+    // community's copy, and the community in use still blanks its own.
+    const copy = dbFileOf.get(database) ?? currentDbName ?? '';
     const pending = [...new Set(keys)].filter(k => typeof k === 'string' && k !== '' && k !== myPubkey && !deletedAccountsBlanked.has(`${copy}\u0001${k}`));
     if (pending.length === 0) return 0;
     const rows = await database.getAllAsync<{ id: string; author_pubkey: string; type: string | null; nonce: string | null; metadata: string | null }>(
@@ -4751,18 +6499,23 @@ async function blankLinesOfDeletedAccounts(database: SQLite.SQLiteDatabase, keys
  */
 export async function syncMessages(publicKey: string): Promise<boolean> {
     try {
-        const anchorUrl = await AsyncStorage.getItem('beanpool_anchor_url');
+        // The community asked and its file, taken together: every answer below is written into that file only, and none
+        // once the phone has moved to another community while it was out (the pass then writes nothing more).
+        const here = await chatCopyForRequest();
+        const anchorUrl = here.anchorUrl;
         if (!anchorUrl) return false;
-        
-        await communityCachesRenamed();
-        const expectedDbName = getDatabaseFilenameForNode(anchorUrl);
+        // The account this list is asked for, and the copies as they are (ownListRead): the answer of an account that has
+        // left the phone is written and kept nowhere, never under the next account's key or in its file (#3309 review P5).
+        const asked = ownListRead(publicKey);
+        const onThisCopy = async (database: SQLite.SQLiteDatabase) => (await here.handle()) === database;
+
+        const expectedDbName = here.file;
         const kLastMembersSync = `pillar_sync_${expectedDbName}_members_last_sync`;
         const lastMembersSync = await AsyncStorage.getItem(kLastMembersSync);
         
         let localMembersCount = 0;
         try {
-            const database = await getDb();
-            const membersRow = await database.getFirstAsync<{ count: number }>('SELECT COUNT(*) as count FROM members');
+            const membersRow = await here.database.getFirstAsync<{ count: number }>('SELECT COUNT(*) as count FROM members');
             localMembersCount = membersRow?.count || 0;
         } catch (e) {}
 
@@ -4785,7 +6538,7 @@ export async function syncMessages(publicKey: string): Promise<boolean> {
         let convRes;
         const decidedBefore = _requestDecisions;
         try {
-            convRes = await signedGet(`/api/messages/conversations/${publicKey}`, { signal: controller1.signal });
+            convRes = await signedGet(`/api/messages/conversations/${publicKey}`, { signal: controller1.signal, anchorUrl });
         } catch (e) {
             console.warn('[DB] conversations fetch failed:', e);
             clearTimeout(timeout1);
@@ -4798,7 +6551,7 @@ export async function syncMessages(publicKey: string): Promise<boolean> {
         const dirTimeout = setTimeout(() => dirController.abort(), 10000);
         if (shouldFetchMembers) {
             try {
-                dirRes = await signedGet('/api/members', { signal: dirController.signal });
+                dirRes = await signedGet('/api/members', { signal: dirController.signal, anchorUrl });
             } catch (e) {
                 console.warn('[DB] members fetch failed:', e);
             }
@@ -4837,9 +6590,15 @@ export async function syncMessages(publicKey: string): Promise<boolean> {
         const convData = await convRes.json();
         if (!convData.conversations) return false;
 
-        // Identity, so we can attribute the peer's read cursor (read receipts).
-        const myIdentity = await loadIdentity();
-        const database = await getDb();
+        // Identity, so we can attribute the peer's read cursor (read receipts): the account that asked, still the phone's,
+        // with no copy cleared since, or nothing of this list is written or kept (ownListRead).
+        const now = await asked.still();
+        if (!now) return false;
+        const myIdentity = now.identity;
+        // The list's community's copy, or nothing at all: the member switched while it was on its way (dropped, never
+        // written into the community the phone is on now).
+        const database = await here.handle();
+        if (!database) return false;
 
         // The people in these chats who deleted their accounts: the older lines of theirs this phone holds are blanked here,
         // since no page below brings them again (blankLinesOfDeletedAccounts). A node from before this sends none.
@@ -4884,12 +6643,12 @@ export async function syncMessages(publicKey: string): Promise<boolean> {
                 const before = await dmPins.read(me, database);
                 const sights = myIdentity.privateKey ? await judgeHeldAtUpdate(me, database, myIdentity.privateKey, before, convData.conversations) : [];
                 const held = await dmPeersHeld(database);
-                await dmPins.update(me, database, (pins) => {
+                await updatePinsWithList(me, database, (pins, verified) => {
                     // The book seeded this file's rows, checked, before this run's first write here; any held beyond
                     // those were written since, from the node, and pin unchecked: the lines judge them first.
                     const seeded = seedPinsFromRows(pins, me, held, false);
-                    const judged = applyHeldSights(pins, sights);
-                    const listed = applyListingsToPins(pins, me, convData.conversations);
+                    const judged = applyHeldSights(pins, sights, verified);
+                    const listed = applyListingsToPins(pins, me, convData.conversations, verified);
                     return seeded || judged || listed;
                 });
             } catch (e) {
@@ -4902,13 +6661,15 @@ export async function syncMessages(publicKey: string): Promise<boolean> {
         // writing the offered key in and each read taking it out again: #1872 ultrareview, U7).
         const pinsNow = myIdentity?.publicKey && !pinsUnread ? await dmPins.read(myIdentity.publicKey, database).catch(() => null) : null;
         // Kept for the community the list came from, and not at all if the phone has moved to another while it was out.
-        if (myIdentity?.publicKey && await stillOnCommunity(anchorUrl)) {
-            await saveMessageRequests(myIdentity.publicKey, expectedDbName, convData.requests ?? null);
+        if (myIdentity?.publicKey && await onThisCopy(database)) {
+            await saveMessageRequests(publicKey, expectedDbName, convData.requests ?? null);
         }
         // Whether every chat's page this pass asked for came back: one that didn't may hold the line a doorbell rang for. A
         // chat left out of the pass to wait for the next one counts as not read too, so the next tick reads it.
         let everyPageRead = true;
         for (const conv of convData.conversations) {
+            // Each chat's page is a network await: once the phone has moved to another community, nothing more is written.
+            if (!(await onThisCopy(database))) return false;
             // Decide WITHOUT the lock whether this conversation row actually needs
             // writing. This loop runs on every full message-sync (badge backstop,
             // inbox focus, WS nudges); unconditionally rewriting every conv row was
@@ -4930,7 +6691,7 @@ export async function syncMessages(publicKey: string): Promise<boolean> {
             const requestAfterList = () => requestAfterReadHere(conv.id, heldRequest, conv.request, decidedBefore);
             try {
                 const localConv = await database.getFirstAsync<any>(
-                    'SELECT id, type, post_title, post_status, post_photo, post_credits, request, listed FROM conversations WHERE id = ?', [conv.id]);
+                    'SELECT id, type, post_title, post_status, post_photo, request, listed FROM conversations WHERE id = ?', [conv.id]);
                 heldRequest = localConv?.request;
                 const requestJson = requestAfterList();
                 // The DM guard: a row's type is never rewritten from the node, and a DM it now types otherwise is logged.
@@ -4943,7 +6704,6 @@ export async function syncMessages(publicKey: string): Promise<boolean> {
                     (localConv.post_title ?? null) !== (conv.postTitle ?? null) ||
                     (localConv.post_status ?? null) !== (conv.postStatus ?? null) ||
                     (localConv.post_photo ?? null) !== postPhotoString ||
-                    (localConv.post_credits ?? null) !== (conv.postCredits ?? null) ||
                     (requestJson !== undefined && (localConv.request ?? null) !== requestJson) ||
                     localConv.listed !== 1
                 ) {
@@ -4974,7 +6734,7 @@ export async function syncMessages(publicKey: string): Promise<boolean> {
             // the guard can't decide (its list unreadable: §3.4 amendment 7 §3 iii) writes nothing of this conversation's this pass.
             let heldType: string;
             try {
-                heldType = needsConvWrite ? await heldConversationType(conv.id, conv.type, myIdentity?.publicKey, true) : (conv.type || 'dm');
+                heldType = needsConvWrite ? await heldConversationType(conv.id, conv.type, myIdentity?.publicKey, true, database) : (conv.type || 'dm');
             } catch (e) {
                 console.warn(`[DM guard] Could not tell whether ${String(conv.id).slice(0, 8)} is a DM: it waits for the next pass`, e);
                 everyPageRead = false;
@@ -4988,7 +6748,7 @@ export async function syncMessages(publicKey: string): Promise<boolean> {
                     const localConv = await txn.getFirstAsync<any>('SELECT id FROM conversations WHERE id = ?', [conv.id]);
                     if (!localConv) {
                         await txn.runAsync(
-                            'INSERT INTO conversations (id, type, post_id, name, created_by, created_at, post_title, post_status, post_photo, post_credits, request, listed) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 1)',
+                            'INSERT INTO conversations (id, type, post_id, name, created_by, created_at, post_title, post_status, post_photo, request, listed) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 1)',
                             [
                                 conv.id,
                                 heldType,
@@ -4999,7 +6759,6 @@ export async function syncMessages(publicKey: string): Promise<boolean> {
                                 conv.postTitle || null,
                                 conv.postStatus || null,
                                 postPhotoString,
-                                conv.postCredits || null,
                                 requestAfterList() ?? null
                             ]
                         );
@@ -5007,12 +6766,11 @@ export async function syncMessages(publicKey: string): Promise<boolean> {
                         // Undefined: the row keeps the request it holds.
                         const requestJson = requestAfterList();
                         await txn.runAsync(
-                            `UPDATE conversations SET post_title = ?, post_status = ?, post_photo = ?, post_credits = ?, ${requestJson === undefined ? '' : 'request = ?, '}listed = 1 WHERE id = ?`,
+                            `UPDATE conversations SET post_title = ?, post_status = ?, post_photo = ?, ${requestJson === undefined ? '' : 'request = ?, '}listed = 1 WHERE id = ?`,
                             [
                                 conv.postTitle || null,
                                 conv.postStatus || null,
                                 postPhotoString,
-                                conv.postCredits || null,
                                 ...(requestJson === undefined ? [] : [requestJson]),
                                 conv.id
                             ]
@@ -5049,7 +6807,7 @@ export async function syncMessages(publicKey: string): Promise<boolean> {
             const timeout2 = setTimeout(() => controller2.abort(), 5000);
             let msgRes;
             try {
-                msgRes = await signedGet(`/api/messages/${conv.id}`, { signal: controller2.signal });
+                msgRes = await signedGet(`/api/messages/${conv.id}`, { signal: controller2.signal, anchorUrl });
             } catch (err) {
                 clearTimeout(timeout2);
                 everyPageRead = false;
@@ -5061,6 +6819,7 @@ export async function syncMessages(publicKey: string): Promise<boolean> {
             const msgData = await msgRes.json();
             const messages = msgData.messages;
             if (!Array.isArray(messages)) continue;
+            if (!(await onThisCopy(database))) return false;
             for (const m of messages) {
                 const gone = accountDeletedAuthor(m, conv.type);
                 if (gone && !deletedAccounts.has(gone)) seenDeleted.add(gone);
@@ -5074,9 +6833,12 @@ export async function syncMessages(publicKey: string): Promise<boolean> {
 
             await acquireSyncLock();
             try {
+                // Under the lock, with no await since: an account that began to leave meanwhile has its page written nowhere,
+                // its chats' lock marks with it (ownListRead; max review of #3358, U1).
+                if (!asked.stays()) return false;
                 await database.withTransactionAsync(async () => {
                     for (const m of changed) {
-                        await upsertFetchedMessage(database, conv.id, m);
+                        await upsertFetchedMessage(database, conv.id, m, myIdentity?.publicKey, conv.type);
                     }
                 });
             } finally {
@@ -5084,6 +6846,8 @@ export async function syncMessages(publicKey: string): Promise<boolean> {
             }
         }
 
+        // The last page was a network await too.
+        if (!(await onThisCopy(database))) return false;
         if (seenDeleted.size > 0 && !pinsUnread) {
             try {
                 await blankLinesOfDeletedAccounts(database, seenDeleted, myIdentity?.publicKey);
@@ -5132,6 +6896,24 @@ export async function syncMessages(publicKey: string): Promise<boolean> {
         await rememberDmConversations(convData.conversations.filter((c: any) => c?.id && (c.type || 'dm') === 'dm').map((c: any) => c.id), database);
         await holdDmTypes(database);
 
+        // Let in once (slice S3b): a request waiting here from someone the member let in is accepted now, as a tap on its card
+        // would (none with the pins unread: the block check needs every key the opener is known by here). The list kept loses
+        // it, and one more pass brings the chat, as after the card's Accept (app/(tabs)/chats.tsx onAccepted).
+        const listedRequests: any[] = Array.isArray(convData.requests?.conversations) ? convData.requests.conversations : [];
+        const direct = listedRequests.filter((c) => isDirectRequestFor(c, publicKey));
+        if (direct.length > 0 && pinsNow && !(await isGuestCopy(anchorUrl))) {
+            const people = await requestPeople(database, direct, publicKey, pinsNow);
+            // To this community only, the one the list was read from (#3319 review F3), and never over an answer of the
+            // member's since that read (F2).
+            const quiet = people ? await quietlyLetIn(publicKey, direct, people, anchorUrl, asked, decidedBefore) : new Set<string>();
+            if (quiet.size > 0 && await onThisCopy(database) && await asked.still()) {
+                const left = listedRequests.filter((c) => !quiet.has(String(c.id)));
+                const count = Number.isSafeInteger(convData.requests.count) ? convData.requests.count : listedRequests.length;
+                await saveMessageRequests(publicKey, expectedDbName, { ...convData.requests, count: Math.max(left.length, count - quiet.size), conversations: left });
+                setTimeout(() => { void syncMessages(publicKey); }, 0);
+            }
+        }
+
         const { DeviceEventEmitter } = require('react-native');
         DeviceEventEmitter.emit('sync_data_updated');
         return everyPageRead;
@@ -5163,6 +6945,45 @@ let _requestDecisions = 0;
 const _requestDecided = new Map<string, { n: number; request: string }>();
 
 /**
+ * The member's own answers to message requests on this phone that let in once's quiet accept never goes over (#3319 review
+ * F2): Accept, Ignore or Decline on one request on its way to the node (by conversation id; counted from the tap, before any
+ * await), Decline all on its way (any community), and Decline all as a community's node took it (by its file: the decision
+ * count then, as {@link _requestDecided} numbers each one).
+ */
+const _requestsAnswering = new Map<string, number>();
+let _allRequestsDeclining = 0;
+const _allRequestsDeclined = new Map<string, number>();
+
+/** One more (`by` 1) or one fewer (-1) of the member's answers on its way for this request. */
+function answeringRequest(conversationId: string, by: 1 | -1): void {
+    const left = (_requestsAnswering.get(conversationId) ?? 0) + by;
+    if (left > 0) _requestsAnswering.set(conversationId, left);
+    else _requestsAnswering.delete(conversationId);
+}
+
+/**
+ * Whether the member answered this request in `file`'s community on this phone since a list read when `asOf` decisions had
+ * been taken (its own answer, or Decline all there), or an answer of theirs is on its way now: let in once then leaves it.
+ */
+function memberAnsweredSince(conversationId: string, file: string, asOf: number): boolean {
+    return (_requestDecided.get(conversationId)?.n ?? 0) > asOf || (_allRequestsDeclined.get(file) ?? 0) > asOf
+        || _requestsAnswering.has(conversationId) || _allRequestsDeclining > 0;
+}
+
+/** Let in once's quiet accept was not sent: the member answered that request themselves (memberAnsweredSince). */
+class AnsweredByMemberError extends Error {
+    constructor() {
+        super('The member answered this message request themselves.');
+        this.name = 'AnsweredByMemberError';
+    }
+}
+
+/** True for a quiet accept left because the member answered the request themselves: never pressed again this run. */
+export function isAnsweredByMember(e: unknown): boolean {
+    return e instanceof AnsweredByMemberError;
+}
+
+/**
  * The request a read of the node's leaves on one conversation, the read asked for when `asOf` decisions had been taken
  * here, over the row's (`held`, its stored JSON; null or undefined for none): a decision taken since writes its own answer;
  * an acceptance held stays against a read of the same request still naming it waiting (core requestAfterRead), and
@@ -5184,18 +7005,30 @@ function requestAfterReadHere(conversationId: string, held: string | null | unde
  * been written here (its lines, and a request's people and withdrawn lines); false when there was no answer, or the pins'
  * gate kept it out, so the chat screen knows whether what it reads is the node's word yet.
  */
-export function syncSingleConversation(conversationId: string): Promise<boolean> {
-    const running = _conversationSyncsInFlight.get(conversationId);
+export function syncSingleConversation(conversationId: string, community?: ChatCommunity): Promise<boolean> {
+    // One poll per chat and community at a time: a chat open in place is another community's, never shares the one in use's.
+    const key = community ? `${getDatabaseFilenameForNode(community)}\n${conversationId}` : conversationId;
+    const running = _conversationSyncsInFlight.get(key);
     if (running) return running;
-    const run = syncSingleConversationOnce(conversationId).finally(() => _conversationSyncsInFlight.delete(conversationId));
-    _conversationSyncsInFlight.set(conversationId, run);
+    const run = syncSingleConversationOnce(conversationId, community).finally(() => _conversationSyncsInFlight.delete(key));
+    _conversationSyncsInFlight.set(key, run);
     return run;
 }
 
-async function syncSingleConversationOnce(conversationId: string): Promise<boolean> {
+async function syncSingleConversationOnce(conversationId: string, community?: ChatCommunity): Promise<boolean> {
+    // Before anything awaits: an account on its way off the phone as the poll begins, or that begins to leave before its page
+    // is written, has nothing of it written, a group's lock mark least of all (account-leaving.ts; max review of #3358, U1).
+    const stays = accountStays();
     try {
-        const anchorUrl = await AsyncStorage.getItem('beanpool_anchor_url');
+        // The community asked and its file, taken together (chatCopyForRequest): the page is written into that file only.
+        // `community`: a chat open in place (slice S2), read from its own server into its own copy.
+        const here = await chatCopyForRequest(community);
+        const anchorUrl = here.anchorUrl;
         if (!anchorUrl) return false;
+        // In place, only a chat that community's own copy already holds as a direct one (#3305 review F1): any other id (a
+        // link can name an enterprise's discussion, a group's or an event's chat) asks that server nothing and writes
+        // nothing, its lines, its pins, its DM guard list, its mute or its deleted accounts' memory, anywhere.
+        if (here.inPlace && !(await heldAsDmThrough(here.database, conversationId))) return false;
         const takenBefore = _ownLinesTaken.get(conversationId) ?? 0;
         const decidedBefore = _requestDecisions;
 
@@ -5206,7 +7039,7 @@ async function syncSingleConversationOnce(conversationId: string): Promise<boole
         const timeout = setTimeout(() => controller.abort(), 12000);
         let msgRes;
         try {
-            msgRes = await signedGet(`/api/messages/${conversationId}`, { signal: controller.signal });
+            msgRes = await signedGet(`/api/messages/${conversationId}`, { signal: controller.signal, anchorUrl });
         } catch (e: any) {
             console.warn(`[Sync] conversation ${String(conversationId).slice(0, 8)} fetch failed/timed out: ${e?.message || e}`);
             return false;
@@ -5226,7 +7059,11 @@ async function syncSingleConversationOnce(conversationId: string): Promise<boole
         const messages = msgData.messages;
         if (!Array.isArray(messages)) return false;
 
-        const database = await getDb();
+        // The page's community's copy, or nothing: the member switched while it was on its way (dropped, not an error). Nor
+        // once an account has begun to leave the phone: a clear makes the copy again under the same name, so its handle alone
+        // doesn't say so.
+        const database = await here.handle();
+        if (!database || !stays()) return false;
 
         // This runs every 3s while a chat is open (plus on every WS nudge), so the
         // no-change fast path matters: diff BEFORE taking the lock, and bail without
@@ -5247,9 +7084,18 @@ async function syncSingleConversationOnce(conversationId: string): Promise<boole
             try {
                 await dmPins.read(myIdentity.publicKey, database);
             } catch {
-                if (await isDmHere(database, conversationId, msgData.conversation?.type)) return false;
+                // A chat open in place is a DM (slice S2): with its pins unread, nothing of the node's is written.
+                if (here.inPlace || await isDmHere(database, conversationId, msgData.conversation?.type)) return false;
                 pollPinsUnread = true;
             }
+        }
+        // A chat open in place (slice S2) has no full sync of its community to hear the node's listing of it (syncMessages,
+        // when the phone is set there): its pin hears this page's listing instead, exactly as that pass and the refresh hear
+        // it (writeConversationFromNode): an offer, never a move. The check before the next send or read then applies the
+        // resting rule there (DESIGN-dm-key-signal-model: a notice and carry on, a verified person's change pauses).
+        if (here.inPlace && myIdentity?.publicKey && msgData.conversation && Array.isArray(msgData.conversation.participants)) {
+            const me = myIdentity.publicKey;
+            await updatePinsWithList(me, database, (pins, verified) => applyListingsToPins(pins, me, [{ ...msgData.conversation, id: conversationId }], verified)).catch(() => {});
         }
         // The node's word on the chat's request, after the gate and never while the pins are unread: it decides whether the
         // chat is in the list (isRequestFor) and whether it has a composer (requestModeOf), so a node answering a request on a
@@ -5284,6 +7130,9 @@ async function syncSingleConversationOnce(conversationId: string): Promise<boole
         // pins are unread: the gate above.
         let withdrawn = 0;
         const req = msgData.conversation?.request;
+        // In place too (slice S3): the gate above let only a chat that community's copy holds as a direct one through (a request
+        // listed for this member by that community's own server is written there as one: requestsInPlace), so its people and
+        // its withdrawn lines are written into that copy exactly as when the phone is set there.
         if (!pollPinsUnread && myIdentity?.publicKey && msgData.conversation?.type === 'dm' && typeof req?.from === 'string' && req.from !== myIdentity.publicKey) {
             try {
                 const mine = await database.getFirstAsync('SELECT 1 FROM conversation_participants WHERE conversation_id = ? AND public_key = ?', [conversationId, myIdentity.publicKey]);
@@ -5363,11 +7212,13 @@ async function syncSingleConversationOnce(conversationId: string): Promise<boole
         const own = pollPinsUnread ? await ownLinesOnly(database, conversationId, changed) : changed;
         await acquireSyncLock();
         try {
+            // Under the lock, with no await since: a leave's clear waits for it, so none is half done under this write.
+            if (!stays()) return false;
             // One transaction for the whole burst — a single commit instead of a
             // disk flush per message.
             await database.withTransactionAsync(async () => {
                 for (const m of own) {
-                    await upsertFetchedMessage(database, conversationId, m);
+                    await upsertFetchedMessage(database, conversationId, m, myIdentity?.publicKey, msgData.conversation?.type);
                 }
                 for (const cur of cursorAdvances) {
                     await database.runAsync(
@@ -5379,9 +7230,11 @@ async function syncSingleConversationOnce(conversationId: string): Promise<boole
         } finally {
             releaseSyncLock();
         }
-        // The DM guard: a chat whose lines are encrypted is a DM here, whatever type the node gives it.
+        // The DM guard: a chat whose lines are encrypted is a DM here, whatever type the node gives it. In place exactly as
+        // when the phone is set there: only what the node calls a DM is remembered, in the file the page was written to.
         if (msgData?.conversation?.type === 'dm') await rememberDmConversations([conversationId], database);
-        await holdDmTypes(database);
+        // The DM guard's sweep reads the copy in use's pins and key memory: never over a copy open in place.
+        if (!here.inPlace) await holdDmTypes(database);
 
         emitAppEvent('sync_data_updated');
         return true;
@@ -5445,8 +7298,10 @@ function linesNotOnPage(conversationId: string, author: string, messages: any[],
 }
 
 
-export async function getConversation(id: string, myPubkey?: string) {
-    const database = await getDb();
+export async function getConversation(id: string, myPubkey?: string, community?: ChatCommunity) {
+    // `community`: a chat open in place (slice S2), read from that community's own copy, its photos on its own server.
+    const copy = await chatReadFor(community);
+    const database = copy.database;
     let res: any;
     if (myPubkey) {
         res = await database.getFirstAsync<any>(`
@@ -5460,17 +7315,13 @@ export async function getConversation(id: string, myPubkey?: string) {
                 p.status,
                 c.post_status
             ) as postStatus,
-            p.price_type, p.credits,
-            (SELECT memb.callsign FROM conversation_participants cp 
-             LEFT JOIN members memb ON memb.public_key = cp.public_key
-             WHERE cp.conversation_id = c.id AND cp.public_key != ? LIMIT 1) as otherCallsign,
-            (SELECT cp.public_key FROM conversation_participants cp 
-             WHERE cp.conversation_id = c.id AND cp.public_key != ? LIMIT 1) as otherPubkey,
-            (SELECT memb.avatar_url FROM conversation_participants cp 
-             LEFT JOIN members memb ON memb.public_key = cp.public_key
-             WHERE cp.conversation_id = c.id AND cp.public_key != ? LIMIT 1) as otherAvatar,
+            p.price_type, p.price_c,
+            ${otherParticipantSql('callsign')} as otherCallsign,
+            ${otherParticipantSql('public_key')} as otherPubkey,
+            ${otherParticipantSql('avatar_url')} as otherAvatar,
+            ${otherKeysSql()} as otherKeys,
             mt.id as pendingTxId,
-            mt.credits as pendingAmount,
+            mt.amount_c as pendingAmount_c,
             mt.buyer_pubkey as txBuyerPubkey,
             mt.seller_pubkey as txSellerPubkey
             FROM conversations c 
@@ -5478,7 +7329,16 @@ export async function getConversation(id: string, myPubkey?: string) {
             LEFT JOIN marketplace_transactions mt ON mt.post_id = c.post_id AND mt.status = 'pending'
                 AND (mt.buyer_pubkey IN (SELECT public_key FROM conversation_participants WHERE conversation_id = c.id)
                      AND mt.seller_pubkey IN (SELECT public_key FROM conversation_participants WHERE conversation_id = c.id))
-            WHERE c.id = ?`, [myPubkey, myPubkey, myPubkey, id]);
+            WHERE c.id = ?`, [myPubkey, myPubkey, myPubkey, myPubkey, id]);
+        if (res) {
+            // Every key the DM's other person is known by here (dm-blocked.ts): the thread is blocked when any is, so a block
+            // holds across their re-key, after the pin has followed the listing to the new key too. Unreadable pins: the
+            // participants alone.
+            let pin: DmPeerPin | null = null;
+            try { pin = dmPinFor(await dmPins.read(myPubkey, database), id); } catch { pin = null; }
+            res.peerKeys = isDmType(res.type) ? dmPeerKeys(res.otherKeys, pin) : (res.otherPubkey ? [String(res.otherPubkey)] : []);
+            if (copy.inPlace && copy.anchorUrl) res.otherAvatar = onCommunity(copy.anchorUrl, res.otherAvatar);
+        }
     } else {
         res = await database.getFirstAsync<any>('SELECT name, post_id as postId, request FROM conversations WHERE id = ?', [id]);
     }
@@ -5672,12 +7532,32 @@ const dmPins = createDmPinBook<SQLite.SQLiteDatabase>(AsyncStorage, (database) =
     }
     const kept = await keepLinesHeldAtUpdate(me, file, lines);
     const sights = reset ? await judgeRowsAfterReset(me, file, database, held) : null;
+    // The reset no longer costs marks (DESIGN-s7-blocks-verified-everywhere §3.3): the re-seed judges with the member's list.
+    const verified = sights ? await dmVerified.read(me) : null;
     return (pins) => {
         const now = new Date().toISOString();
-        const seeded = sights ? applyResetSights(pins, sights, now) : seedPinsFromRows(pins, me, held, true);
+        const seeded = sights && verified ? applyResetSights(pins, sights, now, verified) : seedPinsFromRows(pins, me, held, true);
         return (!kept && markHeldLost(pins, lines.keys(), now)) || seeded;
     };
 }, dropHeldLinesOfPinned);
+
+/**
+ * The member's verified keys (utils/dm-verified-keys.ts, DESIGN-s7-blocks-verified-everywhere §3.2): one list per account
+ * for every community on the phone, read once per run. Written only by the member's Mark as verified, Continue on the
+ * verified card and Remove verification (below); every other path here only reads it, to hand it to the pins' rules.
+ */
+const dmVerified = createDmVerifiedBook(AsyncStorage);
+
+/**
+ * A pin rule run in the pins' turn with the member's list as it stands in that turn (#3316 N2). Mark and Continue add to
+ * the list inside the tapped chat's pins turn (markDmPeerVerified, acceptOfferedPeer), so a sync, a check or a refresh
+ * queued behind a tap reads what the tap wrote, and one queued before it acts first: a listing that lands mid-Mark waits
+ * and pauses, as when the mark lived on the pin. (Remove takes a key off first and rests the chat after, in its own turn:
+ * a listing heard in between pauses, and that rest then moves it, the same end as one heard after.)
+ */
+function updatePinsWithList(me: string, database: SQLite.SQLiteDatabase, change: (pins: DmPeerPins, verified: DmVerifiedKeys) => boolean): Promise<boolean> {
+    return dmPins.update(me, database, async (pins) => change(pins, await dmVerified.read(me)));
+}
 
 interface ResetSight { id: string; rowsKey: string; verdict: SightVerdict }
 
@@ -5713,9 +7593,9 @@ async function judgeRowsAfterReset(me: string, file: string, database: SQLite.SQ
 }
 
 /** {@link judgeRowsAfterReset}'s verdicts, each kept for a DM still keeping nothing. True when the pins changed. */
-function applyResetSights(pins: DmPeerPins, sights: ReadonlyArray<ResetSight>, now: string): boolean {
+function applyResetSights(pins: DmPeerPins, sights: ReadonlyArray<ResetSight>, now: string, verified: DmVerifiedKeys): boolean {
     let changed = false;
-    for (const s of sights) if (applyResetVerdict(pins, s.id, s.verdict, s.rowsKey, now)) changed = true;
+    for (const s of sights) if (applyResetVerdict(pins, s.id, s.verdict, s.rowsKey, now, verified)) changed = true;
     return changed;
 }
 
@@ -5835,12 +7715,13 @@ export async function seedDmPinsBeforeCarry(files: readonly string[]): Promise<v
 /** For tests: a fresh app session (an update, a restore): the DM pins are read from storage again. */
 export function _resetDmPeerPinsForTests(): void {
     dmPins.forget();
+    dmVerified.forget();
     dmLinesHeldAtUpdate.clear();
 }
 
 /** A DM's key context as its pin has it (utils/dm-peer-pins.ts). */
 interface PinnedDmKeyContext extends DMKeyContext {
-    /** Keys this phone sealed the DM to before the pinned one: its old lines open under them too. */
+    /** Keys this phone sealed the DM to before the pinned one: its old lines open under them too. Never the key on offer (dmShownFormer). */
     formerPeers: string[];
     /** The key offered in place of the pinned one, waiting for the member (the DM screen's banner). */
     offered?: DmPeerOffer;
@@ -5850,6 +7731,13 @@ interface PinnedDmKeyContext extends DMKeyContext {
     keyChanged: boolean;
     /** The key offered in the pinned one's place (null: none, or the node lists several): its lines are marked, never read. */
     offeredPeer: string | null;
+    /**
+     * The pinned key is on the member's list of verified keys, as read (dm-verified-keys.ts showsVerifiedMark): the card's
+     * "You marked … as verified" only. Never what decides a pause: the pins' rules do, with the list itself.
+     */
+    verified?: boolean;
+    /** When this phone saw the key change, newest first: one notice each in the thread (getMessages). */
+    changedAt?: string[];
 }
 
 /** How many encrypted lines first sight reads at each end of a thread (design §3.4 amendments 2 and 3). */
@@ -5959,14 +7847,19 @@ async function sightToJudgeNow(me: string, file: string, conversationId: string,
  * The caps (§3.4 amendment 6): a DM under an id over DM_PIN_ID_MAX has no entry and is sealed to nobody (null); one with
  * nothing kept in a file whose pins have no room for it throws DmPinsFullError for a send or a check.
  */
-async function getDmKeyContext(conversationId: string, use: 'seal' | 'check' | 'open' = 'seal'): Promise<PinnedDmKeyContext | null> {
+async function getDmKeyContext(conversationId: string, use: 'seal' | 'check' | 'open' = 'seal', community?: ChatCommunity): Promise<PinnedDmKeyContext | null> {
     const identity = await loadIdentity();
     if (!identity?.publicKey || !identity?.privateKey) return null;
-    const database = await getDb();
+    // That community's copy and pins (dbFileOf): a chat open in place is judged exactly as when the phone is set there.
+    const database = await chatDbFor(community);
     const conv = await database.getFirstAsync<any>('SELECT type, created_by FROM conversations WHERE id = ?', [conversationId]);
     if (!conv || conv.type !== 'dm') return null;
     const me = identity.publicKey;
     let entry = dmSightFor(await dmPins.read(me, database), conversationId);
+    // The member's one list (DESIGN-s7-blocks-verified-everywhere §3.2): the same in every community, the one in use or one
+    // open in place. Unreadable: every pin holds (no move by itself), and no ✓. Each pin rule below reads it again in its
+    // own turn (updatePinsWithList), so a Mark that lands in between is the list it acts on (#3316 N2).
+    let verified = await dmVerified.read(me);
     if (use !== 'open' && !isPinnableId(conversationId)) return null;
     const parts = await database.getAllAsync<any>('SELECT public_key FROM conversation_participants WHERE conversation_id = ?', [conversationId]);
     let peers = parts.map(p => p.public_key).filter((pk: string) => pk && pk !== identity.publicKey);
@@ -5986,17 +7879,38 @@ async function getDmKeyContext(conversationId: string, use: 'seal' | 'check' | '
             listed = entry.offered ? entry.offered.peer : entry.peer;
             heard = entry.heard;
         }
-        const verdict = await judgeThread(conversationId, identity.privateKey, me, listed, heard, judging.held, database);
+        let verdict = await judgeThread(conversationId, identity.privateKey, me, listed, heard, judging.held, database);
+        // Every listing of the chat this phone holds must name that one key (DESIGN-dm-key-signal-model §2.1): a twin the
+        // node listed in other capitals whose rows name another key is a listing that disagrees. Where the thread's lines
+        // already place the key this spelling lists (rules 1-2) it stands, as before; where first sight would take it
+        // against the lines (rules 3-5), there is no single key: a keyless pause on the key the lines placed (rules 3-4),
+        // or the rule-5 record. So no twin can carry the chat to its key by itself, and nothing is sent until one key is listed.
+        const twinSays = listed ? (await otherSpellingsHeld(database, conversationId)).some((o) => o.participants.some((pk) => {
+            const k = pinKeyOf(pk);
+            return !!k && k !== me.toLowerCase() && k !== listed;
+        })) : false;
+        if (twinSays && (verdict.rule === 3 || verdict.rule === 4)) verdict = { rule: 3, pin: verdict.pin, offer: true };
+        if (twinSays && verdict.rule !== 1 && verdict.rule !== 2) listed = null;
         const judged = entry;
         const now = new Date().toISOString();
         // Through the pins' queue, and only over what was kept when the lines were read: another writer's change stands,
         // but for the update's heldLost mark (the seed's, in this same write), which a verdict on its held lines replaces.
         const onHeld = judging.held.has(dmPinId(conversationId));
-        await dmPins.update(me, database, (pins) => {
+        await updatePinsWithList(me, database, (pins, inTurn) => {
             const kept = dmSightFor(pins, conversationId);
-            return (kept === judged || (onHeld && isHeldLostSight(kept))) && applySightVerdict(pins, conversationId, verdict, listed, heard, now);
+            return (kept === judged || (onHeld && isHeldLostSight(kept))) && applySightVerdict(pins, conversationId, verdict, listed, heard, now, inTurn);
         });
         entry = dmSightFor(await dmPins.read(me, database), conversationId);
+        verified = await dmVerified.read(me);
+    }
+    // The resting rule before a send or the check answers (DESIGN-dm-key-signal-model §2.5): a person not marked verified
+    // never rests on an offer naming one key, and a rule-5 record never on a listing naming one key, so a send never
+    // depends on which path ran last. Never on 'open', which writes nothing.
+    if (use !== 'open' && dmEntryRestless(entry, verified)) {
+        const now = new Date().toISOString();
+        await updatePinsWithList(me, database, (pins, inTurn) => restDmEntry(pins, conversationId, now, inTurn));
+        entry = dmSightFor(await dmPins.read(me, database), conversationId);
+        verified = await dmVerified.read(me);
     }
     if (!entry || isUnplacedSight(entry)) {
         if (use !== 'open') {
@@ -6017,7 +7931,30 @@ async function getDmKeyContext(conversationId: string, use: 'seal' | 'check' | '
         await database.runAsync('INSERT OR IGNORE INTO conversation_participants (conversation_id, public_key) VALUES (?, ?)', [conversationId, pin.peer]).catch(() => {});
         await database.runAsync('INSERT OR IGNORE INTO conversation_participants (conversation_id, public_key) VALUES (?, ?)', [conversationId, identity.publicKey]).catch(() => {});
     }
-    return { myEdPrivHex: identity.privateKey, peerEdPubHex: pin.peer, conversationId, formerPeers: pin.former ?? [], keyChanged: !!pin.offered, offered: pin.offered, offeredPeer: pin.offered?.peer ?? null, myPubHex: me };
+    return {
+        myEdPrivHex: identity.privateKey, peerEdPubHex: pin.peer, conversationId, formerPeers: dmShownFormer(pin), keyChanged: !!pin.offered, offered: pin.offered,
+        offeredPeer: pin.offered?.peer ?? null, myPubHex: me, verified: showsVerifiedMark(pin, verified), changedAt: pin.changedAt ?? [],
+    };
+}
+
+/**
+ * The participant rows this phone holds for every OTHER spelling of a conversation's id (a twin the node listed in other
+ * capitals), each as a listing: `{ id, type, participants }`. Under Signal's model a pin follows the one key every listing
+ * of the chat names (DESIGN-dm-key-signal-model §2.3), so a path that hears one spelling (the screen's check, a push's
+ * refresh) counts the others the phone already holds, as the sync pass that lists them together does. Unreadable: none.
+ */
+async function otherSpellingsHeld(database: SQLite.SQLiteDatabase, conversationId: string): Promise<Array<{ id: string; type: string; participants: string[] }>> {
+    const rows = await database.getAllAsync<any>(
+        'SELECT c.id AS id, c.type AS type, cp.public_key AS pk FROM conversations c JOIN conversation_participants cp ON cp.conversation_id = c.id WHERE lower(c.id) = lower(?) AND c.id != ?',
+        [conversationId, conversationId],
+    ).catch(() => [] as any[]);
+    const byId = new Map<string, { id: string; type: string; participants: string[] }>();
+    for (const r of rows) {
+        if (typeof r?.id !== 'string' || typeof r?.pk !== 'string' || !r.pk) continue;
+        if (!byId.has(r.id)) byId.set(r.id, { id: r.id, type: typeof r.type === 'string' ? r.type : 'dm', participants: [] });
+        byId.get(r.id)!.participants.push(r.pk);
+    }
+    return [...byId.values()];
 }
 
 /**
@@ -6122,12 +8059,12 @@ async function judgeHeldAtUpdate(me: string, database: SQLite.SQLiteDatabase, my
 interface HeldSight { id: string; listed: string; heard: DmHeard | undefined; verdict: SightVerdict }
 
 /** {@link judgeHeldAtUpdate}'s verdicts, each kept for a DM that still keeps nothing. True when the pins changed. */
-function applyHeldSights(pins: DmPeerPins, sights: ReadonlyArray<HeldSight>): boolean {
+function applyHeldSights(pins: DmPeerPins, sights: ReadonlyArray<HeldSight>, verified: DmVerifiedKeys): boolean {
     const now = new Date().toISOString();
     let changed = false;
     for (const s of sights) {
         const entry = dmSightFor(pins, s.id);
-        if ((!entry || isHeldLostSight(entry)) && applySightVerdict(pins, s.id, s.verdict, s.listed, s.heard, now)) changed = true;
+        if ((!entry || isHeldLostSight(entry)) && applySightVerdict(pins, s.id, s.verdict, s.listed, s.heard, now, verified)) changed = true;
     }
     return changed;
 }
@@ -6151,7 +8088,7 @@ async function dmPeersHeld(database: SQLite.SQLiteDatabase): Promise<any[]> {
  * moves here (utils/dm-peer-pins.ts applyDmListings). A listing of any type counts against a pin (a DM the node retypes
  * is still the DM this phone pinned); only a DM's listing pins at first sight.
  */
-function applyListingsToPins(pins: DmPeerPins, myPubkey: string, conversations: ReadonlyArray<any>): boolean {
+function applyListingsToPins(pins: DmPeerPins, myPubkey: string, conversations: ReadonlyArray<any>, verified: DmVerifiedKeys): boolean {
     const me = myPubkey.toLowerCase();
     const byId = new Map<string, { others: string[]; dm: boolean; heard?: DmHeard }[]>();
     for (const c of conversations) {
@@ -6165,7 +8102,7 @@ function applyListingsToPins(pins: DmPeerPins, myPubkey: string, conversations: 
     let changed = false;
     for (const [id, listings] of byId) {
         if (!dmSightFor(pins, id) && listings.some(l => !l.dm)) continue;
-        if (applyDmListings(pins, id, listings.map(l => l.others), now, listings.length === 1 ? listings[0].heard : undefined)) changed = true;
+        if (applyDmListings(pins, id, listings.map(l => l.others), now, verified, listings.length === 1 ? listings[0].heard : undefined)) changed = true;
     }
     return changed;
 }
@@ -6194,16 +8131,22 @@ function heardFromListing(c: any, others: string[]): DmHeard | undefined {
  * The conversation and its people as the node has them now, written to this phone: the other person may have arrived
  * since the chat was opened (a push, a link, a sync that hasn't run yet). Quiet on any failure; the caller decides.
  */
-async function refreshConversationFromNode(conversationId: string): Promise<void> {
+async function refreshConversationFromNode(conversationId: string, community?: ChatCommunity): Promise<void> {
     const controller = new AbortController();
     const timeoutId = setTimeout(() => controller.abort(), 8000);
     const decidedBefore = _requestDecisions;
     try {
-        const res = await signedGet(`/api/messages/${encodeURIComponent(conversationId)}?limit=1`, { signal: controller.signal });
+        // Written into the file of the community asked, and nowhere once the phone has switched (chatCopyForRequest).
+        const here = await chatCopyForRequest(community);
+        // A chat open in place is a DM (slice S2): its row is that community's own, never typed from here.
+        if (here.inPlace) return;
+        const res = await signedGet(`/api/messages/${encodeURIComponent(conversationId)}?limit=1`, { signal: controller.signal, anchorUrl: here.anchorUrl });
         if (!res.ok) return;
         const conv = (await res.json())?.conversation;
         if (!conv?.id || typeof conv.type !== 'string') return;
-        await writeConversationFromNode(await getDb(), conv, decidedBefore);
+        const database = await here.handle();
+        if (!database) return;
+        await writeConversationFromNode(database, conv, decidedBefore);
     } catch {
         // Offline or refused: the lock simply fails, and says so.
     } finally {
@@ -6226,11 +8169,14 @@ async function writeConversationFromNode(database: SQLite.SQLiteDatabase, conv: 
     // The gate (§3.4 amendment 5): with the pins unread, nothing of the node's is written into a DM here. Any other
     // chat's row is still written (#1872 ultrareview, U6): a group opened from a push routes as the group it is.
     if (me && !before && await isDmHere(database, conv.id, conv.type)) return;
-    const sights = me && before && identity?.privateKey ? await judgeHeldAtUpdate(me, database, identity.privateKey, before, [conv]).catch(() => []) : [];
+    // The node answers for this one spelling; the phone's rows for any other spelling of the id count as listings too, so a
+    // twin that disagrees leaves no single key (DESIGN-dm-key-signal-model §2.1), as in the sync pass that lists both.
+    const heardWith = me && before ? [conv, ...await otherSpellingsHeld(database, conv.id)] : [conv];
+    const sights = me && before && identity?.privateKey ? await judgeHeldAtUpdate(me, database, identity.privateKey, before, heardWith).catch(() => []) : [];
     // Its request as a read asked for when `asOf` decisions had been taken here leaves it (requestAfterReadHere), worked out
     // just before each write: a decision landing between them is never written over (PR #2540 review 4395706539).
     const read = 'request' in conv;
-    const type = await heldConversationType(conv.id, conv.type);
+    const type = await heldConversationType(conv.id, conv.type, undefined, false, database);
     await database.runAsync(
         'INSERT OR IGNORE INTO conversations (id, type, post_id, name, created_by, created_at, request) VALUES (?, ?, ?, ?, ?, ?, ?)',
         [conv.id, type, conv.postId ?? null, conv.name ?? null, conv.createdBy ?? null, conv.createdAt ?? new Date().toISOString(), read ? requestAfterReadHere(conv.id, null, conv.request, asOf) ?? null : null]
@@ -6248,7 +8194,9 @@ async function writeConversationFromNode(database: SQLite.SQLiteDatabase, conv: 
         }
     }
     // The DM's pin hears what the node says (an offer, never a move); an unreadable pin store refuses the send anyway.
-    if (me && before) await dmPins.update(me, database, (pins) => [applyHeldSights(pins, sights), applyListingsToPins(pins, me, [conv])].some(Boolean)).catch(() => {});
+    if (me && before) {
+        await updatePinsWithList(me, database, (pins, verified) => [applyHeldSights(pins, sights, verified), applyListingsToPins(pins, me, heardWith, verified)].some(Boolean)).catch(() => {});
+    }
 }
 
 /**
@@ -6266,11 +8214,11 @@ function keepPinStoreError(e: unknown): null {
  * hasn't accepted), DmPinStoreError when the pins can't be read, DmPinsFullError when the DM has nothing kept and its
  * community's pins have no room: all before anything is written or sent.
  */
-async function requireDmKeyContext(conversationId: string): Promise<DMKeyContext> {
-    let ctx = await getDmKeyContext(conversationId, 'seal').catch(keepPinStoreError);
+async function requireDmKeyContext(conversationId: string, community?: ChatCommunity): Promise<DMKeyContext> {
+    let ctx = await getDmKeyContext(conversationId, 'seal', community).catch(keepPinStoreError);
     if (!ctx) {
-        await refreshConversationFromNode(conversationId);
-        ctx = await getDmKeyContext(conversationId, 'seal').catch(keepPinStoreError);
+        await refreshConversationFromNode(conversationId, community);
+        ctx = await getDmKeyContext(conversationId, 'seal', community).catch(keepPinStoreError);
     }
     if (!ctx) throw new DmNotLockedError();
     if (ctx.keyChanged) throw new DmKeyChangedError();
@@ -6289,20 +8237,6 @@ export async function isDmKeyChangePending(conversationId: string): Promise<bool
     }
 }
 
-/**
- * True when first sight found lines in this DM it couldn't place (§3.4 amendment, rule 5): no key is pinned and every send
- * is refused as not locked, so the DM screen shows rule 5's line in the composer. Read after isDmKeyChangePending (whose
- * check judges first sight); false when the pins can't be read (a send then says that itself).
- */
-export async function isDmUnplaced(conversationId: string): Promise<boolean> {
-    try {
-        const me = (await loadIdentity())?.publicKey;
-        return !!me && isUnplacedSight(dmSightFor(await dmPins.read(me, await getDb()), conversationId));
-    } catch {
-        return false;
-    }
-}
-
 /** What the DM screen's banner says about a key change (DESIGN-dm-peer-key-pin §3.5). */
 export interface DmKeyChange {
     /**
@@ -6311,12 +8245,12 @@ export interface DmKeyChange {
      */
     offeredPeer: string | null;
     /**
-     * True when first sight on this thread's own lines made the pause (§3.4 amendment, rules 3-4: a restored phone, or
-     * a DM the update met with two keys in its rows), not a sync against a pin this phone already had.
+     * True when first sight on this thread's own lines made the pause, or for a rule-5 record: only ever with no single key
+     * listed (`offeredPeer` null), since first sight takes a single listed key itself (DESIGN-dm-key-signal-model §2.4).
      */
     firstSight: boolean;
-    /** True when that first-sight pause came from the re-seed after the member's reset (§3.4 amendment 7 §1): the banner says so. */
-    afterReset?: boolean;
+    /** The member marked this person verified (DESIGN-dm-key-signal-model §4): the card opens with "You marked … as verified". */
+    verified?: boolean;
     /** When the node says the account was re-keyed (slice 3). Only ever wording for the banner, never a reason to accept (pick 4). */
     rekeyedAt?: string;
     /**
@@ -6326,17 +8260,17 @@ export interface DmKeyChange {
      */
     name?: string | null;
     /**
-     * First sight found lines it couldn't place (rule 5 of the §3.4 amendment; heldLost too): no key is pinned, and
-     * `offeredPeer` is the one key the listing names, or null (15 Oct words design, D1). Continue pins it with no former
-     * key, so the lines that didn't open stay that way, and the banner says so.
+     * First sight found lines it couldn't place (rule 5 of the §3.4 amendment; heldLost too) and no single key is listed:
+     * no key is pinned, `offeredPeer` is null, and the box says so (DM_UNPLACED_LINE). A record whose listing names one key
+     * is never a change: it becomes a pin on that key (restDmEntry, §2.3 row 5).
      */
     unplaced?: true;
 }
 
 /** A member's callsign by key, as this phone holds the directory; null when it holds none. */
-async function callsignOfKey(pubkey: string | null | undefined): Promise<string | null> {
+async function callsignOfKey(pubkey: string | null | undefined, community?: ChatCommunity): Promise<string | null> {
     if (!pubkey) return null;
-    const database = await getDb();
+    const database = await chatDbFor(community);
     const row = await database.getFirstAsync<any>('SELECT callsign FROM members WHERE public_key IN (?, ?) LIMIT 1', [pubkey, pubkey.toLowerCase()]).catch(() => null);
     const name = typeof row?.callsign === 'string' ? row.callsign.trim() : '';
     return name || null;
@@ -6347,35 +8281,123 @@ async function callsignOfKey(pubkey: string | null | undefined): Promise<string 
  * first sight is judged on the thread's lines first). Throws DmPinStoreError when the pins can't be read (the screen
  * then keeps the box as it was, and a send says why).
  */
-export async function getDmKeyChange(conversationId: string): Promise<DmKeyChange | null> {
-    const ctx = await getDmKeyContext(conversationId, 'check');
-    if (!ctx) return unplacedKeyChange(conversationId);
+export async function getDmKeyChange(conversationId: string, community?: ChatCommunity): Promise<DmKeyChange | null> {
+    const ctx = await getDmKeyContext(conversationId, 'check', community);
+    if (!ctx) return unplacedKeyChange(conversationId, community);
     if (!ctx.keyChanged || !ctx.offered) return null;
-    const name = (await callsignOfKey(ctx.peerEdPubHex)) ?? (await callsignOfKey(ctx.offered.peer));
+    const name = (await callsignOfKey(ctx.peerEdPubHex, community)) ?? (await callsignOfKey(ctx.offered.peer, community));
     const change: DmKeyChange = { offeredPeer: ctx.offered.peer, firstSight: !!ctx.offered.firstSight, name };
-    if (ctx.offered.afterReset) change.afterReset = true;
+    if (ctx.verified) change.verified = true;
     if (ctx.offered.nodeSays?.rekeyedAt) change.rekeyedAt = ctx.offered.nodeSays.rekeyedAt;
     return change;
 }
 
+/** What the key code screen shows for a DM (DESIGN-dm-key-signal-model §3): read from the pins only, nothing judged or written. */
+export interface DmKeyCodeInfo {
+    /** The key this chat is sealed to (its pin), or null when there is none yet. */
+    peer: string | null;
+    /** The person's name as this phone holds the directory, or null (the screen's unknown-name sentences). */
+    name: string | null;
+    /** The key it is sealed to is on the member's list of verified keys, as read: never true while the list can't be read. */
+    verified: boolean;
+    /** Sends wait for the member: a verified person's key changed, or no single key is listed. */
+    paused: boolean;
+    /** While paused, one new key is on offer (a verified person's change): removing the mark carries on with it. */
+    offersKey: boolean;
+    /** The member's list of verified keys can't be read: the screen says so in place of Mark, Remove and ✓. */
+    listUnread?: true;
+}
+
 /**
- * A rule-5 record's banner (15 Oct words design, D1), read after the 'check' judgement left no key pinned: the key its
- * listing names (or null), named by that key's member row, else the rows' other key's. Reads only: nothing is written
- * from here. Null for anything that isn't a DM with a rule-5 record.
+ * The key code screen's read (§3): the pinned key's code, whether it is marked verified, and whether the chat waits.
+ * Reads only, through the pins' book and the member's list. Null for anything that isn't a DM; throws DmPinStoreError
+ * when the pins can't be read.
  */
-async function unplacedKeyChange(conversationId: string): Promise<DmKeyChange | null> {
+export async function getDmKeyCodeInfo(conversationId: string, community?: ChatCommunity): Promise<DmKeyCodeInfo | null> {
     const me = (await loadIdentity())?.publicKey;
     if (!me) return null;
-    const database = await getDb();
+    const database = await chatDbFor(community);
     const conv = await database.getFirstAsync<any>('SELECT type FROM conversations WHERE id = ?', [conversationId]);
     if (!conv || conv.type !== 'dm') return null;
     const entry = dmSightFor(await dmPins.read(me, database), conversationId);
-    if (!isUnplacedSight(entry)) return null;
-    const listed = pinKeyOf(entry.listed);
+    const verified = await dmVerified.read(me);
+    const pin = entry && !isUnplacedSight(entry) ? entry : null;
+    const paused = dmEntryWaitsForMember(entry, verified);
+    const info: DmKeyCodeInfo = { peer: pin?.peer ?? null, name: await callsignOfKey(pin?.peer, community), verified: showsVerifiedMark(pin, verified), paused, offersKey: paused && !!pin?.offered?.peer };
+    if (!verified.readable) info.listUnread = true;
+    return info;
+}
+
+/**
+ * The member's "Mark as verified" (DESIGN-s7-blocks-verified-everywhere §3.2): puts `expectedPeer`, the key whose code the
+ * screen showed, on the member's one list, so every chat sealed to it, in any community on the phone, is verified. Only
+ * while this chat's pin still holds that key with no other offered, read in the pins' turn through this call's own
+ * handle; false, nothing written, when it moved since the screen read it (the screen then shows the new code).
+ *
+ * All in that one turn (#3316 N2, as when the mark lived on the pin): the pin is checked, the key goes on the list, and
+ * the pin is settled (`checked`, as markVerified did: #3316 N1), so no line judged later puts another key into its
+ * `former` beside Verified ✓. A sync queued behind the tap reads the list it wrote (updatePinsWithList) and pauses on a
+ * new listing; one queued before it moves the pin first, and the Mark then says false. Throws DmPinStoreError when the
+ * pins can't be read or written, DmVerifiedStoreError when the list can't be read or written, DmVerifiedFullError at its cap.
+ */
+export async function markDmPeerVerified(conversationId: string, expectedPeer: string, community?: ChatCommunity): Promise<boolean> {
+    const me = (await loadIdentity())?.publicKey;
+    if (!me) return false;
+    const database = await pinsCopyFor(community, conversationId);
+    if (!database) return false;
+    if (!(await dmVerified.read(me)).readable) throw new DmVerifiedStoreError();
+    let marked = false;
+    await dmPins.update(me, database, async (pins) => {
+        const key = markableKey(pins, conversationId, expectedPeer);
+        if (!key) return false;
+        await dmVerified.add(me, key);
+        marked = true;
+        return settleMarkedPin(pins, conversationId, key);
+    });
+    return marked;
+}
+
+/**
+ * The member's "Remove verification" (§3.3 Unverify): the key this chat is sealed to comes off the member's list, so no
+ * chat sealed to it, in any community, is verified from now. In this chat a pause for one offered key then ends with the
+ * pin moved to it (the resting rule, with its notice); every other chat rests at its own next check. Throws
+ * DmPinStoreError when the pins can't be read or written, DmVerifiedStoreError when the list can't be read or written.
+ */
+export async function removeDmPeerVerification(conversationId: string, community?: ChatCommunity): Promise<boolean> {
+    const me = (await loadIdentity())?.publicKey;
+    if (!me) return false;
+    const database = await pinsCopyFor(community, conversationId);
+    if (!database) return false;
+    const before = await dmVerified.read(me);
+    if (!before.readable) throw new DmVerifiedStoreError();
+    const pin = dmPinFor(await dmPins.read(me, database), conversationId);
+    if (!pin || !isVerifiedPin(pin, before)) return false;
+    if ((await dmVerified.remove(me, pin.peer)) !== 'removed') return false;
+    const after = await dmVerified.read(me);
+    const now = new Date().toISOString();
+    await dmPins.update(me, database, (pins) => restDmEntry(pins, conversationId, now, after));
+    return true;
+}
+
+/**
+ * A rule-5 record's banner (15 Oct words design, D2), read after the 'check' judgement left no key pinned: no single key
+ * to continue with, named by the rows' other key's member row. Read as the resting rule would leave it, as the Inbox tag
+ * is (dmEntryWaitsForMember): a record whose listing names one key is no pause, since it becomes a pin on that key
+ * (DESIGN-dm-key-signal-model §2.3 row 5). Reads only: nothing is written from here. Null for anything that isn't a DM
+ * with a rule-5 record waiting for the member.
+ */
+async function unplacedKeyChange(conversationId: string, community?: ChatCommunity): Promise<DmKeyChange | null> {
+    const me = (await loadIdentity())?.publicKey;
+    if (!me) return null;
+    const database = await chatDbFor(community);
+    const conv = await database.getFirstAsync<any>('SELECT type FROM conversations WHERE id = ?', [conversationId]);
+    if (!conv || conv.type !== 'dm') return null;
+    const entry = dmSightFor(await dmPins.read(me, database), conversationId);
+    if (!isUnplacedSight(entry) || !dmEntryWaitsForMember(entry, await dmVerified.read(me))) return null;
     const parts = await database.getAllAsync<any>('SELECT public_key FROM conversation_participants WHERE conversation_id = ?', [conversationId]).catch(() => []);
     const others = parts.map((p: any) => p.public_key).filter((pk: string) => pk && pk !== me);
-    const name = (await callsignOfKey(listed)) ?? (others.length === 1 ? await callsignOfKey(others[0]) : null);
-    const change: DmKeyChange = { offeredPeer: listed, firstSight: true, unplaced: true, name };
+    const name = others.length === 1 ? await callsignOfKey(others[0], community) : null;
+    const change: DmKeyChange = { offeredPeer: null, firstSight: true, unplaced: true, name };
     if (entry.heard?.rekeyedAt) change.rekeyedAt = entry.heard.rekeyedAt;
     return change;
 }
@@ -6387,25 +8409,39 @@ async function unplacedKeyChange(conversationId: string): Promise<DmKeyChange | 
  *
  * Refuses (false, nothing written) unless `expectedPeer` is still the key on offer when the tap's turn comes in the pins'
  * queue: a sync that offers a third key, or clears the offer, between the banner and the tap moves nothing. A rule-5
- * record continues the same way to the one key its listing names (15 Oct words design, D1), with nothing kept as former,
- * and only while that key is still the one listed at the tap's turn. What the node says about a re-key never moves a pin
- * here (pick 4); only this call does. Throws DmPinStoreError when the pins can't be read or written.
+ * record offers no key, so nothing continues from one. What the node says about a re-key never moves a pin here (pick 4);
+ * only this call does. Throws DmPinStoreError when the pins can't be read or written.
+ *
+ * The card's tick says the new key's code matches, as Mark as verified does, so a verified person stays verified: the new
+ * key goes on the member's list beside the old one (other communities may still list that), before the pin moves
+ * (DESIGN-s7-blocks-verified-everywhere §3.2), in the same pins turn (#3316 N2). While the list can't be read nothing
+ * moves (DmVerifiedStoreError); at its cap neither (DmVerifiedFullError).
  *
  * Through the pins' one queue (#1873 review, finding 4): the sync, first sight and the refresh write there too, so no
  * writer's older copy can be written over the member's choice, and the in-memory copy every send reads is the one changed.
  */
-export async function acceptOfferedPeer(conversationId: string, expectedPeer: string): Promise<boolean> {
+export async function acceptOfferedPeer(conversationId: string, expectedPeer: string, community?: ChatCommunity): Promise<boolean> {
     const identity = await loadIdentity();
     const expected = pinKeyOf(expectedPeer);
     if (!identity?.publicKey || !expected) return false;
     const me = identity.publicKey;
     // One handle for the pin and the rows (§3.4 amendment 5): the community this tap is in, never the one open afterwards.
-    const database = await getDb();
-    const change = await getDmKeyChange(conversationId);
+    const database = await pinsCopyFor(community, conversationId);
+    if (!database) return false;
+    const verified = await dmVerified.read(me);
+    if (!verified.readable) throw new DmVerifiedStoreError();
+    const change = await getDmKeyChange(conversationId, community);
     if (!change || change.offeredPeer !== expected) return false;
     const now = new Date().toISOString();
     let moved = false;
-    await dmPins.update(me, database, (pins) => (moved = acceptOffer(pins, conversationId, expected, now)));
+    await dmPins.update(me, database, async (pins) => {
+        const pin = dmPinFor(pins, conversationId);
+        if (pin?.offered?.peer !== expected) return false;
+        const inTurn = await dmVerified.read(me);
+        if (!inTurn.readable) throw new DmVerifiedStoreError();
+        if (isVerifiedPin(pin, inTurn)) await dmVerified.add(me, expected);
+        return (moved = acceptOffer(pins, conversationId, expected, now));
+    });
     if (!moved) return false;
     // The rows follow the pin (the next resolve puts them right if this fails; the pin has moved either way).
     await database.runAsync('DELETE FROM conversation_participants WHERE conversation_id = ? AND public_key NOT IN (?, ?)', [conversationId, me, expected]).catch(() => {});
@@ -6424,11 +8460,10 @@ function openDmPartWithFormer(
     payload: { ciphertext: string; nonce: string },
     ctx: PinnedDmKeyContext,
     ref: { conversationId: string; senderPubHex: string; messageId: string; metadata: unknown; part: DmPart },
-    formats?: ReadonlyArray<2 | 3>,
 ): { opened: ReturnType<typeof openDmLine>; keys: DMKeyContext; senderPubHex: string } {
     let first: unknown;
     try {
-        return { opened: openDmLine(payload, ctx, ref as any, formats as any), keys: ctx, senderPubHex: ref.senderPubHex };
+        return { opened: openDmLine(payload, ctx, ref), keys: ctx, senderPubHex: ref.senderPubHex };
     } catch (e) { first = e; }
     const mine = ctx.myPubHex && ref.senderPubHex === ctx.myPubHex;
     for (const peer of ctx.formerPeers) {
@@ -6437,14 +8472,14 @@ function openDmPartWithFormer(
         const keys: DMKeyContext = { myEdPrivHex: ctx.myEdPrivHex, peerEdPubHex: peer, conversationId: ctx.conversationId };
         const senderPubHex = mine ? ref.senderPubHex : peer;
         try {
-            return { opened: openDmLine(payload, keys, { ...ref, senderPubHex } as any, formats as any), keys, senderPubHex };
+            return { opened: openDmLine(payload, keys, { ...ref, senderPubHex }), keys, senderPubHex };
         } catch { /* the next former key */ }
     }
     throw first;
 }
 
 /**
- * What a DM line is sealed to besides its conversation (e2e-crypto, format 3): who sends it, under which message id the
+ * What a DM line is sealed and signed to besides its conversation (e2e-crypto, format 4): who sends it, under which message id the
  * node will store it, which part of the message it is, and the line it is written after.
  */
 interface DmLineToSeal {
@@ -6456,15 +8491,14 @@ interface DmLineToSeal {
     replyToId?: string | null;
 }
 
-/** Seal a DM line, and its words (not its photo) with my signature over them (core dm-line-report.ts), for its metadata. */
-function lockWith(ctx: DMKeyContext, text: string, line: DmLineToSeal): { ciphertext: string; nonce: string; metadata?: Record<string, unknown> } {
+/**
+ * Seal a DM line and sign it as me, in one (core sealDmLine, format 4): every part, the photo too, so the other person can't
+ * put one in my name. The signature is in the line's own ciphertext, which both apps check when they open it and a report
+ * of it stands on (core dm-line-report.ts); nothing rides beside it.
+ */
+function lockWith(ctx: DMKeyContext, text: string, line: DmLineToSeal): { ciphertext: string; nonce: string } {
     try {
-        const sealed = sealDmLine(text, ctx, line);
-        if (line.part === 'attachment') return sealed;
-        const lineSig = signDmLine(sealed, ctx.myEdPrivHex, {
-            conversationId: ctx.conversationId, senderPubHex: line.senderPubHex, recipientPubHex: ctx.peerEdPubHex, messageId: line.messageId, at: new Date().toISOString(),
-        });
-        return { ...sealed, metadata: { [DM_LINE_SIG_KEY]: lineSig } };
+        return sealDmLine(text, ctx, line);
     } catch {
         throw new DmNotLockedError();
     }
@@ -6490,8 +8524,8 @@ function isUndeliveredRow(metadata: string | null | undefined, author: string | 
  * the newest encrypted line on this phone that the node has confirmed. Never one still sending or failed: a line resent
  * later lands after this one, and naming it would mark this one as reordered.
  */
-async function lineToWriteAfter(conversationId: string, exceptId?: string): Promise<string | null> {
-    const database = await getDb();
+async function lineToWriteAfter(conversationId: string, exceptId?: string, community?: ChatCommunity): Promise<string | null> {
+    const database = await chatDbFor(community);
     const rows = await database.getAllAsync<any>(
         'SELECT id, nonce, metadata, author_pubkey FROM messages WHERE conversation_id = ? AND nonce LIKE ? ORDER BY timestamp DESC LIMIT 20',
         [conversationId, `${V2_NONCE_PREFIX}%`]
@@ -6505,14 +8539,14 @@ async function lineToWriteAfter(conversationId: string, exceptId?: string): Prom
  * What one of my lines was sealed to besides its id, for its edit to keep: the line it was written after (an edit stays
  * where its line is) and the message it answers (its metadata's replyToId, which the line is bound to).
  */
-async function sealOfLine(conversationId: string, messageId: string): Promise<{ after: string | null; replyToId: string | null }> {
-    const database = await getDb();
+async function sealOfLine(conversationId: string, messageId: string, community?: ChatCommunity): Promise<{ after: string | null; replyToId: string | null }> {
+    const database = await chatDbFor(community);
     const row = await database.getFirstAsync<any>(
         'SELECT ciphertext, nonce, author_pubkey, metadata FROM messages WHERE id = ?', [messageId]
     ).catch(() => null);
     const replyToId = replyToIdOf(row?.metadata);
     if (!row || !isEncryptedNonce(row.nonce)) return { after: null, replyToId };
-    const ctx = await getDmKeyContext(conversationId, 'open').catch(() => null);
+    const ctx = await getDmKeyContext(conversationId, 'open', community).catch(() => null);
     if (!ctx) return { after: null, replyToId };
     try {
         const after = openDmLine({ ciphertext: row.ciphertext, nonce: row.nonce }, ctx,
@@ -6547,27 +8581,33 @@ async function isNodeReadableConversation(conversationId: string): Promise<boole
  * plaintext-v1, as designed. Every other conversation is a DM, locked or not sent: DmNotLockedError when the other
  * person's key can't be resolved even after asking the node, or the encryption throws. Never a readable fallback.
  */
-async function lockForConversation(conversationId: string, text: string, line: DmLineToSeal): Promise<{ ciphertext: string; nonce: string; metadata?: Record<string, unknown> }> {
+async function lockForConversation(conversationId: string, text: string, line: DmLineToSeal, here: ChatRequestCopy, community?: ChatCommunity): Promise<{ ciphertext: string; nonce: string; metadata?: Record<string, unknown>; last?: LastAsk }> {
+    // A chat open in place (slice S2) is a direct one: sealed to the pin kept in that community's own file, under the same
+    // key-pin gate (requireDmKeyContext: a key change pauses, unreadable pins refuse), or not sent. Never readable, never a
+    // group's: its group key memory and DM guard are that community's, not the copy in use's, so nothing here asks them.
+    if (here.inPlace) return lockWith(await requireDmKeyContext(conversationId, community), text, line);
     // A DM's key context decides before any group sealing (§3.4 amendment 7 §3 iv): a conversation whose group keys this
     // phone never held and that it knows as a DM (its pins first, which refuse when they can't be read) is sealed to its pin
     // or refused, whatever its row or the node now call it. With the group path asked first, a pinned DM the node relisted
-    // as an unlocked group went out readable.
-    if (!(await isHeldGroupChat(conversationId)) && await isKnownDmConversation(conversationId, { pinsMustRead: true })) {
-        return lockWith(await requireDmKeyContext(conversationId), text, line);
+    // as an unlocked group went out readable. Every guard here is asked of the community the line goes to (`here`: its file,
+    // its key memory, its server), never of one the phone was set to since (second review of #3358, R1).
+    const asked = await groupContextAt(here).catch(() => null);
+    if (!(asked && await ringOf(asked, conversationId).holdsKeys()) && await isKnownDmConversation(conversationId, { pinsMustRead: true, at: here.database })) {
+        return lockWith(await requireDmKeyContext(conversationId, community), text, line);
     }
     // A group's chat is locked since group chats step 2 (slice 3 here): sealed under the group's key, with its epoch in the
     // metadata the node checks. Only a node from before locked chats, which this phone never saw locked, still reads it.
-    const groupLine = await sealForGroupConversation(conversationId, text, line);
-    if (groupLine === 'readable') return { nonce: 'plaintext-v1', ciphertext: encodeBase64(encodeUtf8(text)) };
-    if (groupLine) return groupLine;
-    if (await isNodeReadableConversation(conversationId)) {
+    const groupLine = await sealForGroupConversation(conversationId, text, line, here);
+    if (groupLine && groupLine !== 'readable') return groupLine;
+    if (groupLine === 'readable' || await isNodeReadableConversation(conversationId)) {
         // An event's or an enterprise's thread by its type (their own screens post to their own routes; this is the DM
         // screen's path): readable only to a node whose own chat answer for this id says it isn't locked, never on a type
         // alone (confirmation 2 of #1788, finding 3).
-        if (await nodeChatIsUnlocked(conversationId)) return { nonce: 'plaintext-v1', ciphertext: encodeBase64(encodeUtf8(text)) };
-        throw new DmNotLockedError();
+        if (!asked || !(groupLine === 'readable' || await nodeChatIsUnlocked(asked, conversationId, community))) throw new DmNotLockedError();
+        const { leaving, lastLook } = await readableLineTo(asked, conversationId);
+        return { nonce: 'plaintext-v1', ciphertext: encodeBase64(encodeUtf8(text)), last: { leaving, lastLook } };
     }
-    return lockWith(await requireDmKeyContext(conversationId), text, line);
+    return lockWith(await requireDmKeyContext(conversationId, community), text, line);
 }
 
 /**
@@ -6579,37 +8619,187 @@ async function lockForConversation(conversationId: string, text: string, line: D
  * 2 of #1788, finding 1). A link or a push can carry a group's id in capitals (push routes match ids case-insensitively):
  * groupKeyring() lower-cases it, so every spelling asks the group's one keyring.
  */
-export async function isHeldGroupChat(conversationId: string): Promise<boolean> {
+export async function isHeldGroupChat(conversationId: string, community?: ChatCommunity): Promise<boolean> {
+    let ring: GroupKeyring;
+    // In place (slice S6): a copy that can't be opened, or that doesn't hold the group, refuses; never "not held".
+    try { ring = await groupKeyringFor(conversationId, community); } catch (e) { if (community) throw e; return false; }
+    return ring.holdsKeys();
+}
+
+/**
+ * True once this phone has held a key of the group with this id, or has seen its chat locked (GroupKeyring.seenLocked), in
+ * the community in use. The chat's route asks it of an id that is no known DM (chat-route.ts): such a chat opens only in the
+ * group's own screen, whatever its server now calls it (second review of #3358, R2). Throws as {@link isHeldGroupChat} does.
+ */
+export async function isLockedGroupChat(conversationId: string): Promise<boolean> {
     let ring: GroupKeyring;
     try { ring = await groupKeyringFor(conversationId); } catch { return false; }
     return ring.seenLocked();
 }
 
 /**
+ * Whether a line of the DM screen's goes as a group's (sealed, or refused) whatever its row is called: that community's file
+ * holds keys of it, or has seen it locked and no DM is known there by the id (the mark lifts no DM guard).
+ */
+async function goesAsGroup(conversationId: string, here: ChatRequestCopy): Promise<boolean> {
+    const asked = await groupContextAt(here).catch(() => null);
+    if (!asked) return false;
+    const ring = ringOf(asked, conversationId);
+    if (await ring.holdsKeys()) return true;
+    return (await ring.seenLocked()) && !(await isKnownDmConversation(conversationId, { pinsMustRead: true, at: here.database }));
+}
+
+/**
+ * A readable line's way out ({@link readableLineTo}), and a deal's step's ({@link dealStep}): its one address, and what is asked
+ * last of all, with no await, as its request leaves. `signer`: the one account it may be signed by. `lastLook`: a readable
+ * line's file asked once more, the last await before `leaving` (once the line is signed), so a lock that reached the file
+ * meanwhile stops it ({@link readableLineTo}).
+ */
+interface ReadableTo extends LastAsk { address: string; signer?: string }
+/** What is asked of a readable line as its request leaves: `lastLook` awaited, then `leaving`, then the request, with no await between those two. */
+interface LastAsk { leaving(): void; lastLook?(): Promise<void> }
+
+/**
+ * The last thing asked before a readable chat line goes, and the address it goes to. It fails closed (third review of #3358,
+ * S1): the line goes only to the community it was begun in, while the phone still has that community's file, and only on a
+ * positive "never locked" of this phone's own: no DM known there ({@link refuseReadableIntoDm}), nothing in that file against
+ * it ({@link refuseByItsFile}), and its key memory's own answer (GroupKeyring.neverLocked), which still holds as the request
+ * leaves (`leaving`). Whatever its server now calls the chat. Else it throws and nothing goes. Every readable line asks it: an
+ * old node's group post and edit, the DM screen's line and edit, an event's and an enterprise's chat (the table:
+ * utils/__tests__/group-in-place-table.test.ts; second review, R1 and R2). The file is asked again as the request leaves
+ * (`lastLook`, after the signing): a sync that stored the group's first sealed line meanwhile, its mark with it, stops the
+ * line, as this run's memory does once that sync has told it (max review of #3358, U2).
+ */
+async function readableLineTo(asked: GroupContext, conversationId: string): Promise<ReadableTo> {
+    const database = await asked.handle();
+    if (!database) throw new Error(SWITCHED_SINCE_CHAT_OPENED_TEXT);
+    await refuseReadableIntoDm(conversationId, database);
+    /** What the community's file says against the line now: thrown; else the key memory's "never locked". */
+    const fileSays = async (): Promise<NeverLocked | null> => {
+        const at = await asked.handle();
+        if (!at) throw new Error(SWITCHED_SINCE_CHAT_OPENED_TEXT);
+        await refuseByItsFile(conversationId, at);
+        return ringOf(asked, conversationId).neverLocked();
+    };
+    const never = await fileSays();
+    const leaving = () => {
+        const still = never?.still() ?? 'locked';
+        if (still === 'locked') throw new GroupChatKeyError(GROUP_CHAT_LOCK_LOST_TEXT, 'refused');
+        if (still !== 'never') throw new GroupChatKeyError(GROUP_KEY_STORE_UNREAD_TEXT, 'store');
+    };
+    leaving();
+    // What this run knows first (its words are the true ones); then the file, whose read that fails says so, never SQLite's words.
+    const lastLook = async () => {
+        leaving();
+        let again: NeverLocked | null;
+        try {
+            again = await fileSays();
+        } catch (e: any) {
+            if (e instanceof GroupChatKeyError || e instanceof DmNotLockedError || e?.message === SWITCHED_SINCE_CHAT_OPENED_TEXT) throw e;
+            throw Object.assign(new GroupChatKeyError(GROUP_KEY_STORE_UNREAD_TEXT, 'store'), { why: e });
+        }
+        if (!again) throw new GroupChatKeyError(GROUP_CHAT_LOCK_LOST_TEXT, 'refused');
+    };
+    return { address: asked.nodeUrl, leaving, lastLook };
+}
+
+/**
+ * What a community's file itself says against a readable line, in any spelling of the id the phone sends: a kind this build
+ * doesn't know (never taken for one the node reads), or a group's sealed line kept of it (it was locked). No row of the chat
+ * says nothing: an event's and an enterprise's are kept nowhere here. A read that fails throws, and nothing goes.
+ */
+async function refuseByItsFile(conversationId: string, database: SQLite.SQLiteDatabase): Promise<void> {
+    const ids = [...new Set([conversationId, conversationId.toLowerCase(), conversationId.toUpperCase()])];
+    const marks = ids.map(() => '?').join(', ');
+    const rows = await database.getAllAsync<any>(`SELECT type FROM conversations WHERE id IN (${marks})`, ids);
+    if (rows?.some((r) => !isNodeReadableChatType(r.type))) throw new DmNotLockedError();
+    // LIKE ignores an ASCII letter's case, and so does the check of what it found: any one line refuses, and a line its node
+    // wrote in other capitals never hides the rest (max review, T1).
+    const sealed = await database.getFirstAsync<any>(`SELECT nonce FROM messages WHERE conversation_id IN (${marks}) AND nonce LIKE ? LIMIT 1`, [...ids, `${GROUP_NONCE_PREFIX}%`]);
+    if (isGroupSealedNonce(sealed?.nonce)) throw new GroupChatKeyError(GROUP_CHAT_LOCK_LOST_TEXT, 'refused');
+}
+
+/** A nonce that reads as a group's sealed line's, in any capitals: evidence of a lock, for the line's chat (nothing opens by it). */
+function isGroupSealedNonce(nonce: unknown): boolean {
+    return typeof nonce === 'string' && nonce.slice(0, GROUP_NONCE_PREFIX.length).toLowerCase() === GROUP_NONCE_PREFIX;
+}
+
+/**
+ * Where a line of an event's or an enterprise's chat goes (readable by design): the community in use as it is begun, or
+ * (slice S6) the event's own, in place ({@link readableLineTo}).
+ */
+async function readableChatAddress(conversationId: string, community?: ChatCommunity): Promise<ReadableTo> {
+    return readableLineTo(await groupContextAt(await onlyThreadInPlace(await chatCopyForRequest(community), conversationId, ['event'])), conversationId);
+}
+
+/**
+ * A node answered this group's chat locked: kept in its own community's file before the answer is handed on, so nothing
+ * readable is sent to it from this phone again, after a restart too (GroupKeyring.noteLocked; review of #3358, F1). `asked`
+ * is the community the answer was asked of, taken before the ask: never the one in use as it lands (second review, R1). It
+ * opens nothing and lifts no DM guard (that asks for keys held). In place, a file that won't take it (the chat was left with
+ * the answer on its way) refuses the answer: never shown as locked on this run's memory alone. In use the screen keeps the
+ * answer and the lock holds in the session's memory, which no ring's end takes (a send puts it first, GroupKeyring.locksSends;
+ * the next answer puts it again); once the phone was set to another community meanwhile, its copy is opened in place for this
+ * one write, or the answer is refused. An account on its way off the phone (account-leaving.ts) is marked nowhere, and its
+ * answer is nobody's (max review, N1).
+ */
+async function noteGroupLocked(asked: GroupContext, groupId: string, community?: ChatCommunity): Promise<void> {
+    // Whoever it was for and whatever becomes of the mark: from here nothing readable goes to that id this session.
+    noteAnsweredLocked(groupId);
+    // Another account signed in since, or this one leaving: nothing of this one's is written here any more, and its answer is nobody's.
+    const nobodys = async () => (await loadIdentity())?.publicKey !== asked.identity.publicKey || !asked.stays();
+    const put = async () => {
+        if (await nobodys()) throw new Error(SWITCHED_SINCE_CHAT_OPENED_TEXT);
+        const ring = ringOf(asked, groupId);
+        try {
+            await ring.noteLocked();
+        } catch (e) {
+            // The rings were dropped as it was put (a Force Resync, a community taken off the phone): once more, on the one there is now (S1).
+            if (await nobodys() || ringOf(asked, groupId) === ring) throw e;
+            await ringOf(asked, groupId).noteLocked();
+        }
+    };
+    try {
+        await put();
+    } catch (e) {
+        if (community || await nobodys()) throw e;
+        // The store refused because the phone was elsewhere (it may be back by now), or SQLite did and the phone has not left.
+        const elsewhere = e instanceof GroupChatKeyError && (e.why as Error | undefined)?.message === SWITCHED_SINCE_CHAT_OPENED_TEXT;
+        if (!elsewhere && await asked.handle().catch(() => null)) return;
+        // Followed to a new address since: the mark is owed there (T3), wherever the phone is by now, and the old copy may be gone.
+        const now = followedFrom(asked.store.copy ?? '');
+        if (now) await whileChatInPlace(now.nodeUrl, () => ringOf({ ...asked, ...now }, groupId).noteLocked()).catch(() => {});
+        await whileChatInPlace(asked.nodeUrl, put);
+    }
+}
+
+/**
  * Why a phone that has held this group's keys sends nothing when the node refuses it the keys (404): the node now says
  * the chat isn't locked (the phone's own lock notice), or it refuses this phone the chat too (a removed member).
  */
-async function heldGroupRefusal(groupId: string): Promise<GroupChatKeyError> {
-    if (await nodeChatIsUnlocked(groupId)) return new GroupChatKeyError(GROUP_CHAT_LOCK_LOST_TEXT, 'refused');
+async function heldGroupRefusal(asked: GroupContext, groupId: string, community?: ChatCommunity): Promise<GroupChatKeyError> {
+    if (await nodeChatIsUnlocked(asked, groupId, community)) return new GroupChatKeyError(GROUP_CHAT_LOCK_LOST_TEXT, 'refused');
     return new GroupChatKeyError(GROUP_CHAT_NOT_MEMBER_TEXT, 'not_member');
 }
 
-/** How the node answers this group's chat: 'unlocked' (no `encryption`), 'locked', or null (refused, unreachable). */
-async function nodeChatAnswer(groupId: string): Promise<'unlocked' | 'locked' | null> {
+/** How `asked`'s node answers this group's chat: 'unlocked' (no `encryption`), 'locked', or null (refused, unreachable). */
+async function nodeChatAnswer(asked: GroupContext, groupId: string, community?: ChatCommunity): Promise<'unlocked' | 'locked' | null> {
     try {
-        const res = await signedGet(`/api/groups/${encodeURIComponent(groupId)}/chat?limit=1`);
+        const res = await signedGet(`/api/groups/${encodeURIComponent(groupId)}/chat?limit=1`, { anchorUrl: asked.nodeUrl });
         if (!res.ok) return null;
         const answer = await res.json().catch(() => null);
         if (!answer || typeof answer !== 'object') return null;
-        return chatIsLocked(answer) ? 'locked' : 'unlocked';
+        if (!chatIsLocked(answer)) return 'unlocked';
+        await noteGroupLocked(asked, groupId, community);
+        return 'locked';
     } catch {
         return null;
     }
 }
 
 /** True only when the node answers this group's chat with no `encryption`: a node from before locked chats (§14.3). */
-async function nodeChatIsUnlocked(groupId: string): Promise<boolean> {
-    return (await nodeChatAnswer(groupId)) === 'unlocked';
+async function nodeChatIsUnlocked(asked: GroupContext, groupId: string, community?: ChatCommunity): Promise<boolean> {
+    return (await nodeChatAnswer(asked, groupId, community)) === 'unlocked';
 }
 
 /**
@@ -6617,18 +8807,18 @@ async function nodeChatIsUnlocked(groupId: string): Promise<boolean> {
  * line; or it refuses this phone the chat too (a removed member). The phone's own words, never the node's (confirmation
  * 2 of #1788, J2).
  */
-async function editRefusal(groupId: string): Promise<GroupChatKeyError> {
-    if (await nodeChatAnswer(groupId)) return new GroupChatKeyError(GROUP_EDIT_LINE_GONE_TEXT, 'refused');
+async function editRefusal(asked: GroupContext, groupId: string, community?: ChatCommunity): Promise<GroupChatKeyError> {
+    if (await nodeChatAnswer(asked, groupId, community)) return new GroupChatKeyError(GROUP_EDIT_LINE_GONE_TEXT, 'refused');
     return new GroupChatKeyError(GROUP_CHAT_NOT_MEMBER_TEXT, 'not_member');
 }
 
 /**
- * A group chat line sealed by the keyring's pre-seal rules; 'readable' only when this phone never held the group's keys
+ * A group chat line sealed by the keyring's pre-seal rules; 'readable' only when this phone never held the group's keys, nor saw it locked,
  * and the node's own chat answer for it has no `encryption` (a node from before locked chats, §14.3); null when the
  * conversation isn't a group's (a DM, an event's or an enterprise's thread).
  */
-async function sealForGroupConversation(conversationId: string, text: string, line: DmLineToSeal): Promise<{ ciphertext: string; nonce: string; metadata: Record<string, unknown> } | 'readable' | null> {
-    const database = await getDb();
+async function sealForGroupConversation(conversationId: string, text: string, line: DmLineToSeal, here: ChatRequestCopy): Promise<{ ciphertext: string; nonce: string; metadata: Record<string, unknown> } | 'readable' | null> {
+    const database = here.database;
     let row = await database.getFirstAsync<any>('SELECT type FROM conversations WHERE id = ?', [conversationId]).catch(() => null);
     // A group this phone has held keys of is its group whatever the row says, with no row (a sync pruned it, a push landed
     // before it), or once something called it a DM: the phone's own key memory decides, never the node's or the row's
@@ -6636,7 +8826,11 @@ async function sealForGroupConversation(conversationId: string, text: string, li
     // a known DM, and lockForConversation, the one caller, hands that to its pin before this runs (§3.4 amendment 7 §3 iv):
     // no group key is ever synced for a known DM, so it never becomes held (the key-making paths below refuse it too,
     // refuseGroupKeysForDm).
-    const held = await isHeldGroupChat(conversationId);
+    // One this phone has seen locked, with no key of it yet, is its group as much: sealed or refused, never readable.
+    const mine = await groupContextAt(here).catch(() => null);
+    // By this community's own knowledge alone: another's locked answer for the id never sends a direct chat's line down a group's
+    // path here (max review, T2). It still refuses every readable line (readableLineTo).
+    const held = !!mine && await ringOf(mine, conversationId).locksSends(true);
     if (!held) {
         if (!row) {
             // Not on this phone yet (a push tap or a link before the sync wrote it): ask the node what it is first, so a
@@ -6647,32 +8841,60 @@ async function sealForGroupConversation(conversationId: string, text: string, li
         }
         if (row?.type !== 'group_thread') return null;
     }
-    const ring = await groupKeyringFor(conversationId);
+    const asked = mine ?? await groupContextAt(here);
+    const ring = ringOf(asked, conversationId);
     let sealedUnder: { epoch: number; key: Uint8Array };
     try {
         sealedUnder = await ring.prepareToSeal();
     } catch (e) {
         // A 404 is an old node (no keys route) or a new one refusing this phone its keys (not a member). Readable words go
-        // only to an old node, by its own chat answer (no `encryption`), and only while this phone never held a key of
+        // only to an old node, by its own chat answer (no `encryption`), and only while this phone never held a key of, nor saw locked,
         // this group (review of #1788, finding 4; director's decision b).
         if (e instanceof GroupKeysRequestError && e.status === 404) {
-            if (held || await ring.seenLocked()) throw await heldGroupRefusal(conversationId);
-            if (await nodeChatIsUnlocked(conversationId)) return 'readable';
+            if (held || await ring.seenLocked()) throw await heldGroupRefusal(asked, conversationId);
+            if (await nodeChatIsUnlocked(asked, conversationId)) return 'readable';
             throw new GroupChatKeyError(GROUP_CHAT_NOT_MEMBER_TEXT, 'not_member');
         }
         throw e;
     }
-    const identity = await loadIdentity();
-    if (!identity) throw new Error('No identity found.');
     const sealed = sealLine(text, {
-        myEdPrivHex: identity.privateKey, groupKey: sealedUnder.key, groupId: ring.groupId, epoch: sealedUnder.epoch,
+        myEdPrivHex: asked.identity.privateKey, groupKey: sealedUnder.key, groupId: ring.groupId, epoch: sealedUnder.epoch,
         messageId: line.messageId, after: line.after ?? null, replyToId: line.replyToId ?? null,
     });
     return { ...sealed, metadata: { epoch: sealedUnder.epoch } };
 }
 
-export async function getMessages(conversationId: string, opts?: { limit?: number }) {
-    const database = await getDb();
+/**
+ * Home's "A chat" card (scratch/fable-design/DESIGN-home-chosen-chat-fable.md §1, slice C2): a pinned DM's sealed lines as
+ * the node carried them (core HomeChatLine `sealed`), judged exactly as this chat's own screen judges its rows
+ * (getMessages): under the key context this phone holds for the conversation (getDmKeyContext 'open': its pin, or the
+ * rows' one other key; nothing is written from a read) by core's checkDmThread, the one opener. A line that doesn't open
+ * is nobody's. Null when this phone holds no context for it (no row for the chat yet, or its pins can't be read): then
+ * nothing opens and the card says the line is locked. The views go back to the caller's memory only: nothing here writes
+ * to SQLite, to a file or to any cache, and nothing is fetched.
+ */
+export async function judgeHomeChatDmLines(
+    conversationId: string,
+    lines: ReadonlyArray<{ id: string; author: string; type: string; at?: string | null; sealed: { ciphertext: string; nonce: string; metadata: string | null } }>,
+): Promise<Map<string, ReturnType<typeof checkDmThread> extends Map<string, infer V> ? V : never> | null> {
+    let ctx: PinnedDmKeyContext | null = null;
+    try { ctx = await getDmKeyContext(conversationId, 'open'); } catch { ctx = null; }
+    if (!ctx) return null;
+    return checkDmThread(
+        // The node's time for each line: a line from before 1.4.0 opens as old, as the web's card opens it (conversion code, log row OLDCHAT, remove after 12 Dec 2026).
+        lines.map(l => ({ id: l.id, authorPubkey: l.author, ciphertext: l.sealed.ciphertext, nonce: l.sealed.nonce, type: l.type, metadata: l.sealed.metadata, timestamp: l.at ?? null })),
+        ctx, conversationId, ctx.formerPeers,
+    );
+}
+
+/**
+ * A conversation's rows as the chat screen shows them, oldest first. `limit`: only the newest that many. `notices` (the DM
+ * screen): the thread notices that the key changed are merged in by time (withKeyChangedNotices), as items with
+ * `keyChangedNotice: true` and no words of anyone's.
+ */
+export async function getMessages(conversationId: string, opts?: { limit?: number; notices?: boolean; community?: ChatCommunity }) {
+    const community = opts?.community;
+    const database = await chatDbFor(community);
     // With a limit, return only the NEWEST `limit` messages (WhatsApp-style history
     // window — the chat screen grows the window as the user scrolls up). Selected
     // newest-first then flipped back to chronological so the mapping below and all
@@ -6694,7 +8916,7 @@ export async function getMessages(conversationId: string, opts?: { limit?: numbe
     let dmCtx: PinnedDmKeyContext | null = null;
     // The pins unreadable: no line can be shown as anyone's, and each says why (§3.4 amendment 6 §3), not "update your app".
     let pinsUnread = false;
-    try { dmCtx = await getDmKeyContext(conversationId, 'open'); } catch (e) { dmCtx = null; pinsUnread = isDmPinStoreError(e); }
+    try { dmCtx = await getDmKeyContext(conversationId, 'open', community); } catch (e) { dmCtx = null; pinsUnread = isDmPinStoreError(e); }
     const encryptedUnshown = pinsUnread ? t(DM_PINS_WORDS.unreadLine) : '[Encrypted — update your app to read]';
     // A direct message: every conversation the node doesn't read by design (utils/dm-lock.ts). Its rows are judged by
     // the thread check below, whether or not this phone has the other person's key yet. Fails closed: a conversation
@@ -6704,7 +8926,8 @@ export async function getMessages(conversationId: string, opts?: { limit?: numbe
     let isDm = true;
     try {
         const convRow = await database.getFirstAsync<any>('SELECT type FROM conversations WHERE id = ?', [conversationId]);
-        isDm = !!dmCtx || !convRow || !isNodeReadableChatType(convRow.type) || await isKnownDmConversation(conversationId);
+        // A chat open in place is a DM whatever its row says (slice S2): its lines are judged as one, and fail closed.
+        isDm = !!community || !!dmCtx || !convRow || !isNodeReadableChatType(convRow.type) || await isKnownDmConversation(conversationId);
     } catch {}
     // Read receipts: my pubkey (to flag outgoing) + the peer's read cursor.
     let myPubkey: string | null = null;
@@ -6746,10 +8969,11 @@ export async function getMessages(conversationId: string, opts?: { limit?: numbe
     // Every line of a DM judged at once, in the order it is shown (by the node's timestamps, as selected above), by
     // e2e-crypto checkDmThread: an encrypted line is opened bound to the author and id this phone holds it under, and one
     // that doesn't open is never shown as anyone's words; a row in a member's name that isn't an encrypted line never is
-    // either; one the node moved or reordered, and every old-format line, is marked; the admin page's message is shown
-    // as the community admins'. Only the node's own notices are left to the system formatting below.
+    // either, nor one its named sender didn't sign; one the node moved or reordered is marked; the admin page's message
+    // is shown as the community admins'. Only the node's own notices are left to the system formatting below.
+    // The node's time for each line goes in too: a line from before 1.4.0 opens as old, read-only (conversion code, log row OLDCHAT, remove after 12 Dec 2026).
     const lineViews = isDm
-        ? checkDmThread(rows.map(r => ({ id: r.id, authorPubkey: r.author_pubkey, ciphertext: r.ciphertext, nonce: r.nonce, type: r.type, metadata: r.metadata })), dmCtx, conversationId, dmCtx?.formerPeers)
+        ? checkDmThread(rows.map(r => ({ id: r.id, authorPubkey: r.author_pubkey, ciphertext: r.ciphertext, nonce: r.nonce, type: r.type, metadata: r.metadata, timestamp: r.timestamp })), dmCtx, conversationId, dmCtx?.formerPeers)
         : null;
     // The lines that open only under the key offered in the pinned one's place (design §3.4 amendment 2, item 3): marked
     // so the screen draws one fixed line in their slot (dm-lock dmLineSlotText), and never read out (no text from a key the
@@ -6764,7 +8988,7 @@ export async function getMessages(conversationId: string, opts?: { limit?: numbe
         }
     }
 
-    return rows.map(row => {
+    const shown = rows.map(row => {
         let displayTxt = row.ciphertext;
         let integrityNote: string | null = null;
         let unattributed = false;
@@ -6816,6 +9040,15 @@ export async function getMessages(conversationId: string, opts?: { limit?: numbe
             type: row.type || 'text',
             systemType: row.system_type,
             metadata: parsedMeta,
+            // The listing this line is about, opened from its own sealed part (core chat-about.ts); null for every other line.
+            about: view && view.format != null && dmCtx
+                ? chatAboutOfLine({ myEdPrivHex: dmCtx.myEdPrivHex, peerEdPubHex: dmCtx.peerEdPubHex }, { conversationId, senderPubHex: row.author_pubkey, messageId: row.id, metadata: row.metadata })
+                // An old line's card, opened as part of its words (core chatAboutOfOldLine; conversion code, log row OLDCHAT, remove after 12 Dec 2026).
+                : view && dmLineIsOld(view) && dmCtx && row.type !== 'removed'
+                    ? chatAboutOfOldLine({ myEdPrivHex: dmCtx.myEdPrivHex, peerEdPubHex: dmCtx.peerEdPubHex },
+                        { conversationId, senderPubHex: row.author_pubkey, messageId: row.id, metadata: row.metadata, timestamp: row.timestamp },
+                        { ciphertext: row.ciphertext, nonce: row.nonce }, dmCtx.formerPeers)
+                    : null,
             // 'sending' | 'failed' | undefined — optimistic-send delivery state
             sendState,
             outgoing,
@@ -6824,19 +9057,52 @@ export async function getMessages(conversationId: string, opts?: { limit?: numbe
             // Raw edit timestamp: pins the text content for cheap change detection
             // (chat screen compares (id, editedAt) instead of the decrypted text).
             editedAt: row.edited_at ?? null,
-            // One line under a DM message the node moved or reordered, an old-format line, or the admin page's message.
+            // One line under a DM message the node moved or reordered, or the admin page's message.
             integrityNote,
             // A DM row shown as nobody's: a line that didn't open, one that wasn't encrypted, or the admin page's message.
             unattributed,
+            // A DM line from before 1.4.0, opened as it was then: read-only, under the one label (conversion code, log row OLDCHAT, remove after 12 Dec 2026).
+            oldLine: dmLineIsOld(view),
             // A DM line that opens only under the key offered in the pinned one's place: its text is the not-verified line,
             // never its words; the screen draws "Sent from the new key. Shown after you continue." in its slot.
             fromOfferedKey: fromOfferedKey.has(row.id),
             // Who a reply quoting this line shows it as from (e2e-crypto dmQuoteFrom): its check, never its row's name.
             quoteFrom: lineViews ? dmQuoteFrom({ authorPubkey: row.author_pubkey, nonce: row.nonce, type: row.type, metadata: row.metadata }, view) : 'author',
             rawTimestamp: row.timestamp,
-            timestamp: new Date(row.timestamp).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
+            timestamp: new Date(row.timestamp).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
+            keyChangedNotice: false,
         };
     });
+    if (!opts?.notices) return shown;
+    // The notice in the same shape as a line, with nothing of anyone's in it: the screen draws DmKeyChangedNotice for it.
+    const notice = (d: string): (typeof shown)[number] => ({
+        id: `key-changed:${d}`, senderId: '', authorPubkey: '', text: '', type: 'key-changed', systemType: null, metadata: undefined, about: null,
+        sendState: undefined, outgoing: false, readByPeer: false, edited: false, editedAt: null, integrityNote: null, unattributed: false, oldLine: false,
+        fromOfferedKey: false, quoteFrom: 'author', rawTimestamp: d, timestamp: new Date(d).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
+        keyChangedNotice: true,
+    });
+    return withKeyChangedNotices(shown, dmCtx?.changedAt, !!opts.limit && rows.length >= opts.limit, notice);
+}
+
+/**
+ * One notice item per date this phone saw the DM's key change (DESIGN-dm-key-signal-model §2.2: the pin's `changedAt`, the
+ * phone's own clock), merged into the thread by time. `windowed`: the thread is a window of the newest lines, so a notice
+ * older than its oldest line waits until the window reaches back to it. The phone writes these from its own memory, so a
+ * node can't hide a key change from a phone that already had the chat.
+ */
+function withKeyChangedNotices<T extends { rawTimestamp?: string | null }>(shown: T[], changedAt: readonly string[] | undefined, windowed: boolean, notice: (date: string) => T): T[] {
+    if (!changedAt?.length) return shown;
+    const at = (iso: string | null | undefined) => { const ms = Date.parse(iso ?? ''); return Number.isFinite(ms) ? ms : 0; };
+    const oldest = shown.length ? at(shown[0].rawTimestamp) : 0;
+    const notices = changedAt.filter((d) => !windowed || at(d) >= oldest).map(notice).sort((a, b) => at(a.rawTimestamp) - at(b.rawTimestamp));
+    const out: T[] = [];
+    let n = 0;
+    for (const item of shown) {
+        while (n < notices.length && at(notices[n].rawTimestamp) < at(item.rawTimestamp)) out.push(notices[n++]);
+        out.push(item);
+    }
+    while (n < notices.length) out.push(notices[n++]);
+    return out;
 }
 
 // Resend path may pass the failed row's id so a retry of a send that actually
@@ -6845,10 +9111,13 @@ export async function getMessages(conversationId: string, opts?: { limit?: numbe
 // prefixed rows from before client-generated ids) fall back to a fresh id.
 const UUID_V4_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
 
-export async function insertMessage(conversationId: string, authorPubkey: string, text: string, metadata?: string, reuseId?: string) {
-    const database = await getDb();
+export async function insertMessage(conversationId: string, authorPubkey: string, text: string, metadata?: string, reuseId?: string, about?: ChatAboutChip | null, community?: ChatCommunity) {
+    // The community the line goes to and its file, taken together (chatCopyForRequest): the line is written there and sent
+    // there, never written into one community's file and sent to another's node. `community`: a chat open in place (S2),
+    // and only a direct one that community's copy holds (#3305 review F1).
+    const here = await onlyDmInPlace(await chatCopyForRequest(community), conversationId);
 
-    // The id is chosen first: a DM line is sealed to it (e2e-crypto, format 3), so the node must store the line under
+    // The id is chosen first: a DM line is sealed and signed to it (e2e-crypto, format 4), so the node must store the line under
     // exactly this id. Lower case, as the node keeps it. A resend keeps its failed row's id (see below).
     const tempId = (reuseId && UUID_V4_RE.test(reuseId) ? reuseId : Crypto.randomUUID()).toLowerCase();
 
@@ -6857,19 +9126,26 @@ export async function insertMessage(conversationId: string, authorPubkey: string
     const locked = await lockForConversation(conversationId, text, {
         senderPubHex: authorPubkey,
         messageId: tempId,
-        after: await lineToWriteAfter(conversationId, reuseId),
+        after: await lineToWriteAfter(conversationId, reuseId, community),
         replyToId: replyToIdOf(metadata),
-    });
+    }, here, community);
     const { ciphertext, nonce } = locked;
-    // A group line names the epoch it was sealed under, and a DM line carries its signature, beside whatever the caller's
-    // metadata says (a reply).
+    // A group line names the epoch it was sealed under, beside whatever the caller's metadata says (a reply). A DM line
+    // carries nothing beside it: its signature is in its own ciphertext (format 4).
     if (locked.metadata) {
         let m: any = {};
         try { m = metadata ? JSON.parse(metadata) || {} : {}; } catch { m = {}; }
         metadata = JSON.stringify({ ...m, ...locked.metadata });
     }
+    // The listing this line is about (Message on a listing; core chat-about.ts): its own sealed part of the line, to the same
+    // key and the same message id, carried in the metadata as sealed bytes. The node reads nothing new. A resend keeps the
+    // one its failed row already holds (same id, same sender, same conversation, so it still opens).
+    if (about) {
+        const ctx = await requireDmKeyContext(conversationId, community);
+        metadata = metadataWithAbout(metadata, sealChatAbout(about, ctx, { senderPubHex: authorPubkey, messageId: tempId, replyToId: replyToIdOf(metadata) }));
+    }
 
-    const anchorUrl = await AsyncStorage.getItem('beanpool_anchor_url');
+    const anchorUrl = here.anchorUrl;
     if (!anchorUrl) {
         throw new Error('You are off-grid. Please connect to a BeanPool Node to send messages.');
     }
@@ -6896,7 +9172,10 @@ export async function insertMessage(conversationId: string, authorPubkey: string
         try { baseMeta = JSON.parse(metadata) || {}; } catch {}
     }
     // A resend replaces its failed row only now, with the words locked: one that can't be locked (or finds no node)
-    // leaves the failed bubble where it was, to be tried again.
+    // leaves the failed bubble where it was, to be tried again. Nor once the phone has switched community while the words
+    // were locked: nothing is written or sent, and the chat says so.
+    const database = await here.handle();
+    if (!database) throw new Error(SWITCHED_SINCE_CHAT_OPENED_TEXT);
     if (reuseId) await database.runAsync('DELETE FROM messages WHERE id = ?', [reuseId]);
     await database.runAsync(
         'INSERT INTO messages (id, conversation_id, author_pubkey, ciphertext, nonce, metadata, timestamp) VALUES (?, ?, ?, ?, ?, ?, ?)',
@@ -6904,25 +9183,31 @@ export async function insertMessage(conversationId: string, authorPubkey: string
     );
 
     // Fire-and-forget: the returned promise is intentionally not awaited.
-    _deliverPendingMessage(anchorUrl, identity, tempId, { id: tempId, conversationId, authorPubkey, ciphertext, nonce, metadata });
+    _deliverPendingMessage(here, anchorUrl, identity, tempId, { id: tempId, conversationId, authorPubkey, ciphertext, nonce, metadata }, locked.last);
     // The line's id, which the node keeps: the chat follows it to the node's answer (a request's line waits for the 200).
     return tempId;
 }
 
 /** Background half of the optimistic send: POST to the node, then either adopt the
  *  server id/timestamp or mark the local row failed. Always emits sync_data_updated
- *  so any mounted thread re-renders the tick state. */
+ *  so any mounted thread re-renders the tick state. Sent to `here`'s community (`anchorUrl`, its address), and its
+ *  answer written into `here`'s file only: once the phone has switched community, nothing is written (that community's
+ *  next sync brings the node's row, which replaces the one still sending). */
 async function _deliverPendingMessage(
+    here: ChatRequestCopy,
     anchorUrl: string,
     identity: { privateKey: string; publicKey: string },
     tempId: string,
-    body: { id: string; conversationId: string; authorPubkey: string; ciphertext: string; nonce: string; metadata?: string }
+    body: { id: string; conversationId: string; authorPubkey: string; ciphertext: string; nonce: string; metadata?: string },
+    /** A readable line's last ask ({@link readableLineTo}): throws, and the line is kept as not sent. */
+    last?: LastAsk,
 ) {
-    const database = await getDb();
     const { DeviceEventEmitter } = require('react-native');
     try {
         const bodyString = JSON.stringify(body);
         const headers = await buildSignedHeaders('POST', `${anchorUrl}/api/messages/send`, bodyString, identity.privateKey, identity.publicKey);
+        await last?.lastLook?.();
+        last?.leaving();
         const controller = new AbortController();
         const timeoutId = setTimeout(() => controller.abort(), 10000);
         const res = await fetch(`${anchorUrl}/api/messages/send`, {
@@ -6940,7 +9225,7 @@ async function _deliverPendingMessage(
                 const json = JSON.parse(txt);
                 if (json.error) errMsg = json.error;
             } catch {
-                if (txt) errMsg = txt;
+                if (txt) errMsg = refusalTextOf(res.status, txt, errMsg);
             }
             throw new Error(errMsg);
         }
@@ -6949,6 +9234,10 @@ async function _deliverPendingMessage(
         const data = await res.json();
         const serverMsg = data.message;
 
+        // In the tick the 200 arrives while the copy the row was written into is still open (openNow): no read of the chat
+        // comes between the node taking the line and this row saying so. After a swap or a close, handle() decides.
+        const database = here.openNow() ?? await here.handle();
+        if (!database) return;
         // Adopt the server-vetted id + timestamp and drop the sending flag.
         // OR REPLACE: a 3s poll may have already synced the server's copy of this
         // message — in that case the confirmed local row simply replaces it.
@@ -6960,6 +9249,8 @@ async function _deliverPendingMessage(
     } catch (deliverErr: any) {
         console.warn(`[Messaging] Delivery failed for message ${tempId.slice(0, 8)}:`, deliverErr?.message || deliverErr);
         try {
+            const database = here.openNow() ?? await here.handle();
+            if (!database) return;
             const row = await database.getFirstAsync<any>('SELECT metadata FROM messages WHERE id=?', [tempId]);
             let meta: any = {};
             if (row?.metadata) {
@@ -6995,12 +9286,14 @@ async function requestLineTaken(database: SQLite.SQLiteDatabase, conversationId:
  * (requestAfterReadHere): an open chat's poll, or a card's preview, in flight when Accept was tapped answers the request
  * waiting, and a list from before Cancel request names its line waiting (PR #2540 review 4395706539). Never throws.
  */
-async function requestDecided(conversationId: string, request: unknown): Promise<void> {
+async function requestDecided(here: ChatRequestCopy, conversationId: string, request: unknown): Promise<void> {
     if (!request || typeof request !== 'object') return;
     try {
         const json = JSON.stringify(request);
         _requestDecided.set(conversationId, { n: ++_requestDecisions, request: json });
-        const database = await getDb();
+        // Into the file of the community that decided it only (chatCopyForRequest).
+        const database = await here.handle();
+        if (!database) return;
         await database.runAsync('UPDATE conversations SET request = ? WHERE id = ?', [json, conversationId]);
     } catch { /* the next poll brings the node's word */ }
 }
@@ -7009,8 +9302,11 @@ async function requestDecided(conversationId: string, request: unknown): Promise
  * Remove a message row from this phone, and its photo's decrypted copy with it (used to discard or resend a failed
  * optimistic send, and by Cancel request, which takes the opener's own lines off: PR #2540 review 4397153864).
  */
-export async function deleteLocalMessage(messageId: string) {
-    const database = await getDb();
+export async function deleteLocalMessage(messageId: string, community?: ChatCommunity) {
+    const copy = await chatReadFor(community);
+    // In place, only a line of a direct chat that community's copy holds (#3305 review F1): nothing taken off otherwise.
+    if (copy.inPlace && !(await dmLineHeldThrough(copy.database, messageId))) return;
+    const database = copy.database;
     await database.runAsync('DELETE FROM messages WHERE id = ?', [messageId]);
     await forgetCachedChatImage(messageId);
 }
@@ -7021,31 +9317,35 @@ export async function deleteLocalMessage(messageId: string) {
  * re-broadcasts to participants. The node-returned editedAt is mirrored locally so a sync that
  * was already in flight (with the pre-edit content) can't revert the change.
  */
-export async function editMessage(conversationId: string, messageId: string, newText: string) {
-    const database = await getDb();
+export async function editMessage(conversationId: string, messageId: string, newText: string, community?: ChatCommunity) {
+    // The community the edit goes to and its file, taken together (chatCopyForRequest). `community`: a chat open in place,
+    // and only a direct one that community's copy holds (#3305 review F1).
+    const here = await onlyDmInPlace(await chatCopyForRequest(community), conversationId);
+    const database = here.database;
     const identity = await loadIdentity();
 
-    // A locked group chat's line: re-sealed under its own epoch, never the current one (utils/group-chat-lines.ts).
+    // A locked group chat's line: re-sealed under its own epoch, never the current one (utils/group-chat-lines.ts). Never in
+    // place: a chat open in place is a DM (slice S2), its line sealed to that community's pin below.
     const convRow = await database.getFirstAsync<any>('SELECT type FROM conversations WHERE id = ?', [conversationId]).catch(() => null);
-    if (convRow?.type === 'group_thread' || await isHeldGroupChat(conversationId)) {
+    if (!here.inPlace && (convRow?.type === 'group_thread' || await goesAsGroup(conversationId, here))) {
         const row = await database.getFirstAsync<any>('SELECT nonce, metadata FROM messages WHERE id = ?', [messageId]).catch(() => null);
         if (row?.nonce && String(row.nonce).startsWith(GROUP_NONCE_PREFIX)) {
             let meta: any = {};
             try { meta = row.metadata ? JSON.parse(row.metadata) : {}; } catch { meta = {}; }
-            await editThreadMessage(messageId, newText, { groupId: conversationId, metadata: meta, locked: true });
+            await editThreadMessage(messageId, newText, { groupId: conversationId, metadata: meta, locked: true }, community);
             return;
         }
     }
 
     // New words: locked like a new message, or not sent (DmNotLockedError). Sealed to the line's own id, keeping the
     // line it was written after: an edit stays where its line is.
-    const { ciphertext, nonce, metadata } = await lockForConversation(conversationId, newText, {
+    const { ciphertext, nonce, metadata, last } = await lockForConversation(conversationId, newText, {
         senderPubHex: identity?.publicKey ?? '',
         messageId,
-        ...(await sealOfLine(conversationId, messageId)),
-    });
+        ...(await sealOfLine(conversationId, messageId, community)),
+    }, here, community);
 
-    const anchorUrl = await AsyncStorage.getItem('beanpool_anchor_url');
+    const anchorUrl = here.anchorUrl;
     if (!anchorUrl) throw new Error('You are off-grid. Please connect to a BeanPool Node to edit messages.');
     if (!identity) throw new Error('No identity found.');
 
@@ -7053,16 +9353,22 @@ export async function editMessage(conversationId: string, messageId: string, new
     const bodyString = JSON.stringify(body);
     const headers = await buildSignedHeaders('POST', `${anchorUrl}/api/messages/edit`, bodyString, identity.privateKey, identity.publicKey);
 
+    await last?.lastLook?.();
+    last?.leaving();
     const res = await fetch(`${anchorUrl}/api/messages/edit`, { method: 'POST', headers, body: bodyString });
     if (!res.ok) {
         const txt = await res.text();
         let errMsg = 'Failed to edit message.';
-        try { const j = JSON.parse(txt); if (j.error) errMsg = j.error; } catch { if (txt) errMsg = txt; }
+        try { const j = JSON.parse(txt); if (j.error) errMsg = j.error; } catch { if (txt) errMsg = refusalTextOf(res.status, txt, errMsg); }
         throw new Error(errMsg);
     }
     const data = await res.json();
     const editedAt = data?.message?.editedAt || new Date().toISOString();
-    await database.runAsync(
+    // The node took it: mirrored in its community's file only, and not at all once the phone has switched (its next
+    // sync there brings the edit).
+    const copy = await here.handle();
+    if (!copy) return;
+    await copy.runAsync(
         'UPDATE messages SET ciphertext = ?, nonce = ?, edited_at = ? WHERE id = ?',
         [ciphertext, nonce, editedAt, messageId]
     );
@@ -7084,10 +9390,12 @@ const PHOTOS_NOT_IN_THIS_CHAT_TEXT = "Photos can't be sent in this chat.";
  * (DESIGN-group-chat-photos-fable.md §5 S3). An event's or an enterprise's chat is refused, nothing sent.
  */
 export async function sendImageMessage(conversationId: string, dataUri: string, caption: string = '', metadata?: string) {
-    const database = await getDb();
+    // The community the photo goes to and its file, taken together (chatCopyForRequest).
+    const here = await chatCopyForRequest();
+    const database = here.database;
     // Asked first: a conversation not on this phone yet is asked of the node, and a held group's row is written group_thread.
     const nodeReadable = await isNodeReadableConversation(conversationId);
-    const groupChat = await isHeldGroupChat(conversationId)
+    const groupChat = await goesAsGroup(conversationId, here)
         || (nodeReadable && (await database.getFirstAsync<any>('SELECT type FROM conversations WHERE id = ?', [conversationId]))?.type === 'group_thread');
     if (groupChat) return postGroupChatPhoto(conversationId, { dataUri, caption, replyToId: replyToIdOf(metadata) });
     if (nodeReadable) throw new Error(PHOTOS_NOT_IN_THIS_CHAT_TEXT);
@@ -7100,14 +9408,8 @@ export async function sendImageMessage(conversationId: string, dataUri: string, 
 
     const encImg = lockWith(dmCtx, dataUri, { ...line, part: 'attachment' });   // big blob -> stored as attachment
     const encCap = lockWith(dmCtx, caption, { ...line, part: 'body', after: await lineToWriteAfter(conversationId) });   // (optional) caption -> message body
-    // The caption's signature goes in the line's metadata, beside whatever the caller's says (a reply).
-    if (encCap.metadata) {
-        let m: any = {};
-        try { m = metadata ? JSON.parse(metadata) || {} : {}; } catch { m = {}; }
-        metadata = JSON.stringify({ ...m, ...encCap.metadata });
-    }
 
-    const anchorUrl = await AsyncStorage.getItem('beanpool_anchor_url');
+    const anchorUrl = here.anchorUrl;
     if (!anchorUrl) throw new Error('You are off-grid. Please connect to a BeanPool Node to send messages.');
     if (!identity) throw new Error('No identity found.');
 
@@ -7131,35 +9433,47 @@ export async function sendImageMessage(conversationId: string, dataUri: string, 
     }
     ownLineTaken(conversationId);
     const serverMsg = (await res.json()).message;
-    await database.runAsync(
-        'INSERT INTO messages (id, conversation_id, author_pubkey, ciphertext, nonce, type, metadata, timestamp) VALUES (?, ?, ?, ?, ?, ?, ?, ?)',
+    // Written into the photo's community's file only: once the phone has switched, its next sync there brings the line.
+    // A poll may have written it already, between the node's answer and here (#3300 r2): that row is the node's own, by
+    // the same id, and stays; a plain INSERT failed on the id and said the sent photo hadn't gone.
+    const copy = await here.handle();
+    if (!copy) return;
+    await copy.runAsync(
+        'INSERT INTO messages (id, conversation_id, author_pubkey, ciphertext, nonce, type, metadata, timestamp) VALUES (?, ?, ?, ?, ?, ?, ?, ?) ON CONFLICT(id) DO NOTHING',
         [serverMsg.id, conversationId, identity.publicKey, encCap.ciphertext, encCap.nonce, 'image', metadata || null, serverMsg.timestamp]
     );
-    await requestLineTaken(database, conversationId, identity.publicKey);
+    await requestLineTaken(copy, conversationId, identity.publicKey);
 }
 
 /**
  * Fetch + decrypt an image attachment for a DM message. Returns a data URI ready
  * for <Image>, or null if it can't be loaded/decrypted. The blob is fetched lazily
  * (only when an image bubble is rendered).
+ *
+ * `oldLine` (conversion code, log row OLDCHAT, remove after 12 Dec 2026): the line is one getMessages showed old (from
+ * before 1.4.0, read-only): its photo opens as part of its words, as 1.2.36 opened it (oldLinePhoto below).
  */
-export async function getDecryptedAttachment(conversationId: string, messageId: string): Promise<string | null> {
+export async function getDecryptedAttachment(conversationId: string, messageId: string, oldLine = false, community?: ChatCommunity): Promise<string | null> {
     try {
+        // `community`: a chat open in place (slice S2): its copy, its pins and its server's copy of the photo.
+        const here = await chatReadFor(community);
         // 1. The words first, always: the photo is part of its message, never on its own. They are opened bound to the
         //    author and id this phone holds the message under, in the conversation it is shown in (a local row, cheap).
         //    Words that don't open leave the photo locked, the cached copy included: the cache is keyed by message id
         //    alone and survives a wipe-and-fetch, so a photo opened once would otherwise show again under a line the node
         //    has since re-attributed or moved.
-        const dmCtx = await getDmKeyContext(conversationId, 'open');
+        const dmCtx = await getDmKeyContext(conversationId, 'open', community);
         if (!dmCtx) return null;
-        const database = await getDb();
+        const database = here.database;
         const msgRow = await database.getFirstAsync<any>(
-            'SELECT ciphertext, nonce, author_pubkey, metadata FROM messages WHERE id = ?', [messageId]
+            'SELECT ciphertext, nonce, author_pubkey, metadata, timestamp FROM messages WHERE id = ?', [messageId]
         );
         if (!msgRow || !isEncryptedNonce(msgRow.nonce)) return null;
         // Under the pinned key, or a key pinned before it (pick 3): a photo from before "Continue with the new key" still
         // opens, under the same key and sender as its words.
         const ref = { conversationId, senderPubHex: msgRow.author_pubkey, messageId, metadata: msgRow.metadata };
+        // Old chat (conversion code, log row OLDCHAT, remove after 12 Dec 2026): a line from before 1.4.0 the thread showed old.
+        if (oldLine) return await oldLinePhoto(dmCtx, msgRow, ref, here.anchorUrl);
         const words = openDmPartWithFormer({ ciphertext: msgRow.ciphertext, nonce: msgRow.nonce }, dmCtx, { ...ref, part: 'body' });
 
         // 2. Local cache next. Lives in the filesystem (survives a DB wipe-and-fetch), so an
@@ -7169,11 +9483,12 @@ export async function getDecryptedAttachment(conversationId: string, messageId: 
         if (cached.exists) return cachePath;
 
         // 3. Cache miss → fetch the encrypted blob + decrypt (lazy, on demand — never in bulk), bound as its words are and
-        //    in the format they opened in, so neither a photo from another line nor an old-format picture can stand in.
-        const res = await signedGet(`/api/messages/${messageId}/attachment`);
+        //    and signed by that sender (format 4), so neither a photo from another line nor one the other person sealed in
+        //    the sender's name can stand in.
+        const res = await signedGet(`/api/messages/${messageId}/attachment`, { anchorUrl: here.anchorUrl, deadlineMs: ATTACHMENT_NO_DEADLINE });
         if (!res.ok) return null;
         const { data, nonce } = await res.json();
-        const decrypted = openDmLine({ ciphertext: data, nonce }, words.keys, { ...ref, senderPubHex: words.senderPubHex, part: 'attachment' }, [words.opened.format]).text;
+        const decrypted = openDmLine({ ciphertext: data, nonce }, words.keys, { ...ref, senderPubHex: words.senderPubHex, part: 'attachment' }).text;
 
         // 4. Persist to the filesystem cache. Decrypted-at-rest is acceptable: E2E protects the
         //    image from the NODE, and the device owner already views it. Falls back to the inline
@@ -7188,10 +9503,208 @@ export async function getDecryptedAttachment(conversationId: string, messageId: 
     }
 }
 
+/** A chat the node reads by design (an event's, an enterprise's) takes no voice message yet (§5.3: direct and group chats first). */
+const VOICE_NOT_IN_THIS_CHAT_TEXT = "Voice messages can't be sent in this chat.";
+/** The recording didn't pass core's checks (a file that isn't an .m4a, too long, too big): nothing was sent. */
+const VOICE_CANT_SEND_TEXT = "This voice message can't be sent. Record it again.";
+/**
+ * The caller gave up on a send (the screen's 60 s) before its answer came, and has already said so: the word for an answer
+ * that came too late.
+ */
+const VOICE_GIVEN_UP_TEXT = 'Sending the voice message is taking too long — please try again.';
+
+/**
+ * Send a voice message (DESIGN-cross-chat-voice-fable.md §5.4, slice V3): sealed on this phone as its message's own part
+ * `voice`, as bytes (core sealDmVoice), under the DM's key, beside its words (empty), sealed as part 'body' as a photo's
+ * caption is, so the thread check reads it like any line and the voice opens only once its words have. The node keeps the
+ * sealed part where it keeps photos and serves it at GET /api/messages/:id/attachment, as `type: 'voice'` with the mime
+ * VOICE_MIME (the node's side is slice V2). Then kept on this phone, so the sender plays it without fetching it.
+ *
+ * A group's chat goes as a group's voice line (postGroupChatVoice), decided as sendImageMessage decides; an event's or an
+ * enterprise's chat is refused, nothing sent.
+ *
+ * Idempotent on the line's id (PR #3112 review, round 2): `opts.messageId` is the recording's own, the same on every try, so
+ * a Send after a try that timed out but landed is the node's duplicate (engine/messaging.ts answers the line it stored), one
+ * line, never two. The local row is written only if it isn't there yet. `opts.signal` is the caller giving up (the screen's
+ * 60 s): it aborts the POST, and an answer that comes after it writes nothing here, so a late first try never shows its line
+ * while the recorder says it wasn't sent.
+ */
+export async function sendVoiceMessage(conversationId: string, voice: VoiceInput, metadata?: string, opts: { messageId?: string; signal?: AbortSignal } = {}): Promise<void> {
+    // The community the voice message goes to and its file, taken together (chatCopyForRequest).
+    const here = await chatCopyForRequest();
+    const database = here.database;
+    const nodeReadable = await isNodeReadableConversation(conversationId);
+    const groupChat = await goesAsGroup(conversationId, here)
+        || (nodeReadable && (await database.getFirstAsync<any>('SELECT type FROM conversations WHERE id = ?', [conversationId]))?.type === 'group_thread');
+    if (groupChat) {
+        await postGroupChatVoice(conversationId, { voice, replyToId: replyToIdOf(metadata), clientId: opts.messageId, signal: opts.signal });
+        return;
+    }
+    if (nodeReadable) throw new Error(VOICE_NOT_IN_THIS_CHAT_TEXT);
+    const dmCtx = await requireDmKeyContext(conversationId);
+    const identity = await loadIdentity();
+    if (!identity) throw new Error('No identity found.');
+    const messageId = (opts.messageId && UUID_V4_RE.test(opts.messageId) ? opts.messageId : Crypto.randomUUID()).toLowerCase();
+    const line = { senderPubHex: identity.publicKey, messageId, replyToId: replyToIdOf(metadata) };
+    let encVoice: { ciphertext: string; nonce: string };
+    try {
+        encVoice = sealDmVoice(voice, dmCtx, line);
+    } catch (e) {
+        if (e instanceof VoiceRefusedError) throw new Error(VOICE_CANT_SEND_TEXT);
+        throw new DmNotLockedError();
+    }
+    // Never after itself: a try that landed may already be on this phone.
+    const encBody = lockWith(dmCtx, '', { ...line, part: 'body', after: await lineToWriteAfter(conversationId, messageId) });
+
+    const anchorUrl = here.anchorUrl;
+    if (!anchorUrl) throw new Error('You are off-grid. Please connect to a BeanPool Node to send messages.');
+    const bodyString = JSON.stringify({
+        id: messageId, conversationId, authorPubkey: identity.publicKey, ciphertext: encBody.ciphertext, nonce: encBody.nonce,
+        type: 'voice', attachment: { data: encVoice.ciphertext, nonce: encVoice.nonce, mime: VOICE_MIME }, metadata,
+    });
+    const headers = await buildSignedHeaders('POST', `${anchorUrl}/api/messages/send`, bodyString, identity.privateKey, identity.publicKey);
+    const res = await fetch(`${anchorUrl}/api/messages/send`, { method: 'POST', headers, body: bodyString, ...(opts.signal ? { signal: opts.signal } : {}) });
+    if (!res.ok) {
+        let errMsg = 'Failed to send the voice message.';
+        try { const j = JSON.parse(await res.text()); if (j.error) errMsg = j.error; } catch {}
+        throw new Error(errMsg);
+    }
+    const serverMsg = (await res.json()).message;
+    // Given up while the answer came: nothing written here; the recorder holds the recording for Send, the same line again.
+    if (opts.signal?.aborted) throw new Error(VOICE_GIVEN_UP_TEXT);
+    ownLineTaken(conversationId);
+    // A retry the node answered with the line it stored: that line's own seal, and a row already here (the sync's) stays.
+    const stored = typeof serverMsg?.ciphertext === 'string' && typeof serverMsg?.nonce === 'string';
+    // Written into the voice message's community's file only: once the phone has switched, its next sync there brings it.
+    const copy = await here.handle();
+    if (copy) {
+        await copy.runAsync(
+            'INSERT OR IGNORE INTO messages (id, conversation_id, author_pubkey, ciphertext, nonce, type, metadata, timestamp) VALUES (?, ?, ?, ?, ?, ?, ?, ?)',
+            [serverMsg.id, conversationId, identity.publicKey, stored ? serverMsg.ciphertext : encBody.ciphertext, stored ? serverMsg.nonce : encBody.nonce,
+                'voice', (stored ? (typeof serverMsg.metadata === 'string' ? serverMsg.metadata : null) : metadata) || null, serverMsg.timestamp]
+        );
+        await requestLineTaken(copy, conversationId, identity.publicKey);
+    }
+    await keepVoice(serverMsg.id, voice);
+}
+
+/**
+ * Send a voice message in a group's chat: sealed under the group line's own message key as part `voice` (core
+ * sealGroupVoice), beside empty words, through the group's sealed-line path (utils/group-chat-lines.ts), then kept here.
+ *
+ * `clientId` is the recording's own line id, the same on every try, so a Send after a try that timed out but landed is the
+ * node's duplicate (engine/group-thread.ts answers the line it stored): one line. `signal` is the caller giving up: it aborts
+ * the POST, and an answer after it keeps nothing here (PR #3112 review, round 2).
+ */
+export async function postGroupChatVoice(groupId: string, input: { voice: VoiceInput; clientId?: string; replyToId?: string | null; after?: string | null; signal?: AbortSignal }): Promise<any> {
+    const asked = await groupContextFor(groupId, undefined);
+    const { nodeUrl, identity, store } = asked;
+    const ring = ringOf(asked, groupId);
+    await refuseGroupKeysForDm(ring);
+    const clientId = (input.clientId && UUID_V4_RE.test(input.clientId) ? input.clientId : Crypto.randomUUID()).toLowerCase();
+    let answer: any;
+    try {
+        answer = await sendSealedGroupLine(nodeUrl, identity, store, {
+            groupId, text: '', voice: input.voice, clientId, replyToId: input.replyToId, after: input.after, signal: input.signal,
+        });
+    } catch (e) {
+        if (e instanceof VoiceRefusedError) throw new Error(VOICE_CANT_SEND_TEXT);
+        if (e instanceof GroupKeysRequestError && e.status === 404 && await ring.seenLocked()) throw await heldGroupRefusal(asked, groupId);
+        throw e;
+    }
+    if (input.signal?.aborted) throw new Error(VOICE_GIVEN_UP_TEXT);
+    await keepVoice(clientId, input.voice);
+    return answer;
+}
+
+/**
+ * What a voice bubble plays: the phone's own copy, else the node's, opened and kept. 'gone': the node no longer has it
+ * (after 30 days, §5.4) and this phone never kept it. 'refused': it didn't open or pass core's checks ("can't be played").
+ * 'unavailable': the node couldn't be asked; try again later.
+ */
+export type VoiceOpenResult = { kind: 'ok'; voice: KeptVoice } | { kind: 'gone' } | { kind: 'refused' } | { kind: 'unavailable' };
+
+/** A node's answer for an attachment that no longer exists: the 30-day expiry (V2) answers 404 or 410. */
+const isGoneStatus = (status: number) => status === 404 || status === 410;
+
+/**
+ * A DM voice line's sound, in getDecryptedAttachment's order: its words first, opened under the pinned key or a former one
+ * (so a kept copy never plays under a line the node re-attributed or moved), then the phone's own copy, then the node's,
+ * opened as the part `voice` under the pinned key or a former one (utils/dm-voice.ts) and only under the key and sender its
+ * words opened under: both parts of one message, one key.
+ */
+export async function getDecryptedVoice(conversationId: string, messageId: string, community?: ChatCommunity): Promise<VoiceOpenResult> {
+    // `community`: a chat open in place (slice S2): its copy, its pins and its server's copy of the sound.
+    let here: Awaited<ReturnType<typeof chatReadFor>>;
+    try { here = await chatReadFor(community); } catch { return { kind: 'unavailable' }; }
+    let dmCtx: PinnedDmKeyContext | null;
+    try { dmCtx = await getDmKeyContext(conversationId, 'open', community); } catch { return { kind: 'unavailable' }; }
+    if (!dmCtx) return { kind: 'refused' };
+    const database = here.database;
+    const msgRow = await database.getFirstAsync<any>('SELECT ciphertext, nonce, author_pubkey, metadata FROM messages WHERE id = ?', [messageId]).catch(() => null);
+    if (!msgRow || !isEncryptedNonce(msgRow.nonce)) return { kind: 'refused' };
+    const ref = { conversationId, senderPubHex: msgRow.author_pubkey, messageId, metadata: msgRow.metadata };
+    let words: ReturnType<typeof openDmPartWithFormer>;
+    try { words = openDmPartWithFormer({ ciphertext: msgRow.ciphertext, nonce: msgRow.nonce }, dmCtx, { ...ref, part: 'body' }); } catch { return { kind: 'refused' }; }
+    const kept = await keptVoice(messageId);
+    if (kept) return { kind: 'ok', voice: kept };
+    let res: Response;
+    try { res = await signedGet(`/api/messages/${encodeURIComponent(messageId)}/attachment`, { anchorUrl: here.anchorUrl, deadlineMs: ATTACHMENT_NO_DEADLINE }); } catch { return { kind: 'unavailable' }; }
+    if (isGoneStatus(res.status)) return { kind: 'gone' };
+    if (!res.ok) return { kind: 'unavailable' };
+    try {
+        const { data, nonce } = await res.json();
+        const opened = openDmVoiceWithFormer({ ciphertext: data, nonce }, dmCtx, ref);
+        if (opened.peerEdPubHex !== words.keys.peerEdPubHex || opened.senderPubHex !== words.senderPubHex) return { kind: 'refused' };
+        const voice = await keepVoice(messageId, opened.voice);
+        // Not kept (a full disk): played from a file this once is not possible without one, so it says so.
+        return voice ? { kind: 'ok', voice } : { kind: 'unavailable' };
+    } catch {
+        return { kind: 'refused' };
+    }
+}
+
+/** A group voice line's sound for GroupChatView: the phone's own copy, else the node's, opened under the line's epoch key. */
+export async function getDecryptedGroupVoice(groupId: string, line: ServedGroupLine, view: GroupLineView, community?: ChatCommunity): Promise<VoiceOpenResult> {
+    const { nodeUrl, identity, store } = await groupContextFor(groupId, community);
+    return getDecryptedGroupVoiceLine(nodeUrl, identity, store, { groupId, line, view }, { kept: keptVoice, keep: keepVoice });
+}
+
+/**
+ * Old chat's photo (conversion code, log row OLDCHAT, remove after 12 Dec 2026; Marty, 13 Nov 2026: "if they are there why
+ * not view them?"): the photo of a line getMessages showed old, in getDecryptedAttachment's order. Its words first, opened as
+ * an old line under the pinned key or a former one (core openDmOldLineWords), so a cached copy never shows under words that
+ * don't; then the cache; then the node's copy, opened under the key, sender, conversation id and format its words opened in,
+ * and only a picture (core openDmOldPhoto). Anything else, or no file on the node, is null: the bubble stays locked.
+ */
+async function oldLinePhoto(
+    dmCtx: PinnedDmKeyContext,
+    msgRow: { ciphertext: string; nonce: string; timestamp: string | null },
+    ref: { conversationId: string; senderPubHex: string; messageId: string; metadata: unknown },
+    anchorUrl?: string,
+): Promise<string | null> {
+    const words = { ciphertext: msgRow.ciphertext, nonce: msgRow.nonce };
+    const keys = { myEdPrivHex: dmCtx.myEdPrivHex, peerEdPubHex: dmCtx.peerEdPubHex };
+    const line = { ...ref, timestamp: msgRow.timestamp };
+    openDmOldLineWords(words, keys, line, dmCtx.formerPeers);
+    const cachePath = `${CHAT_IMAGE_CACHE_DIR}${ref.messageId}.jpg`;
+    const cached = await FileSystem.getInfoAsync(cachePath);
+    if (cached.exists) return cachePath;
+    // `anchorUrl`: a chat open in place's own community (slice S2); left out, the community in use.
+    const res = await signedGet(`/api/messages/${ref.messageId}/attachment`, { anchorUrl, deadlineMs: ATTACHMENT_NO_DEADLINE });
+    if (!res.ok) return null;
+    const { data, nonce } = await res.json();
+    const m = openDmOldPhoto(words, { ciphertext: data, nonce }, keys, line, dmCtx.formerPeers).match(/^data:image\/\w+;base64,(.*)$/);
+    if (!m) return null;
+    try { await FileSystem.makeDirectoryAsync(CHAT_IMAGE_CACHE_DIR, { intermediates: true }); } catch {}
+    await FileSystem.writeAsStringAsync(cachePath, m[1], { encoding: FileSystem.EncodingType.Base64 });
+    return cachePath;
+}
+
 /** A group photo line's photo for GroupChatView: opened on this phone, kept in the group's folder (groupPhotoCache). */
-export async function getDecryptedGroupPhoto(groupId: string, line: ServedGroupLine, view: GroupLineView): Promise<string | null> {
-    const { nodeUrl, identity } = await groupKeyContext();
-    return getDecryptedGroupAttachment(nodeUrl, identity, groupKeyStore(nodeUrl), { groupId, line, view }, groupPhotoCache);
+export async function getDecryptedGroupPhoto(groupId: string, line: ServedGroupLine, view: GroupLineView, community?: ChatCommunity): Promise<string | null> {
+    const { nodeUrl, identity, store } = await groupContextFor(groupId, community);
+    return getDecryptedGroupAttachment(nodeUrl, identity, store, { groupId, line, view }, groupPhotoCache);
 }
 
 /** A list of keys as a set to compare: each lower-cased, once, sorted. */
@@ -7200,25 +9713,22 @@ function keySetOf(keys: unknown[]): string[] {
 }
 
 // Only DMs are created here: the old chat group was removed (2026-09-19); a group chat is a Commons group's.
-export async function createConversationApi(type: 'dm', participants: string[], createdBy: string, name?: string, postId?: string): Promise<any> {
-    const anchorUrl = await AsyncStorage.getItem('beanpool_anchor_url');
+export async function createConversationApi(type: 'dm', participants: string[], createdBy: string, name?: string, postId?: string, community?: ChatCommunity): Promise<any> {
+    // The community the chat is started in and its file, taken together (chatCopyForRequest). `community`: a contact's
+    // community this phone holds, started there in place (slice S2).
+    const here = await chatCopyForRequest(community);
+    const anchorUrl = here.anchorUrl;
     if (!anchorUrl) throw new Error('You are off-grid. Please connect to a node first.');
 
     const identity = await loadIdentity();
     if (!identity) throw new Error('No identity found.');
-    // Front doors S3 (#2524): every way a DM starts (New message, Message on a listing, a profile, People, a shop, a
-    // project's keeper, a deal's approve or decline) comes through here, so the first message's notification ask is made
-    // here once, not in each screen. It asks only while unanswered or declined, once, and never when the phone already
-    // allows notifications (utils/notification-permission.ts). Loaded lazily, and an ask that fails never stops the chat.
-    try {
-        const { askNotificationPermissionOnAction } = await import('./notification-permission');
-        await askNotificationPermissionOnAction('message', identity.publicKey);
-    } catch (e) {
-        console.warn('[Push] The first-message notification ask failed; the chat goes on:', e);
-    }
+    // Starting a DM asks nothing about notifications (slice N2a): the named line comes under the member's first message
+    // sent, in the chat (app/chat/[id].tsx, components/NotifyLine.tsx).
     // The pins before the node's answer is written, through the handle it is written with (see refreshConversationFromNode):
     // its rows are never the update's seed. With the pins unread, nothing is asked or written (§3.4 amendment 5's gate).
-    const database = await getDb();
+    // Never once the phone has switched meanwhile (the handle is then null).
+    const database = await here.handle();
+    if (!database) throw new Error(SWITCHED_SINCE_CHAT_OPENED_TEXT);
     await dmPins.read(identity.publicKey, database);
 
     const body: any = { type, participants, createdBy };
@@ -7243,7 +9753,7 @@ export async function createConversationApi(type: 'dm', participants: string[], 
         if (!res.ok) {
             const txt = await res.text();
             let errMsg = 'Failed to create conversation thread.';
-            try { const json = JSON.parse(txt); if (json.error) errMsg = json.error; } catch (e) { if (txt) errMsg = txt; }
+            try { const json = JSON.parse(txt); if (json.error) errMsg = json.error; } catch (e) { if (txt) errMsg = refusalTextOf(res.status, txt, errMsg); }
             throw new Error(errMsg);
         }
         const data = await res.json();
@@ -7263,21 +9773,31 @@ export async function createConversationApi(type: 'dm', participants: string[], 
         // Persist the conv + participants locally so the Inbox sees it
         // immediately, without waiting for the next syncMessages cycle.
         if (conv?.id) {
+            // The answer goes into the file of the community asked, never another's: switched meanwhile, nothing is written.
+            const copy = await here.handle();
+            if (!copy) throw new Error(SWITCHED_SINCE_CHAT_OPENED_TEXT);
             let postTitle: string | null = null;
             let postStatus: string | null = null;
             let postPhoto: string | null = null;
-            let postCredits: number | null = null;
-            // This phone asked for a DM: it is one, whatever type the answer names (the DM guard).
-            const convType = await heldConversationType(conv.id, type);
+            let postPrice_c: number | null = null;
+            // This phone asked for a DM: it is one, whatever type the answer names (the DM guard). In place (slice S2) it is
+            // remembered as one in that community's own list, and nothing of the copy in use is asked.
+            const convType = here.inPlace ? 'dm' : await heldConversationType(conv.id, type, undefined, false, copy);
+            if (here.inPlace) {
+                // Never over a group that community's copy holds keys of, or a row of another kind there (#3305 review F1):
+                // nothing is written or remembered, as the held guard keeps a group a group when the phone is set there.
+                if (!(await newDmFitsIn(copy, conv.id))) throw new Error(t("This community answered with someone else for this chat, so it wasn't started."));
+                await rememberDmConversations([conv.id], copy);
+            }
             if (conv.type && conv.type !== convType) console.warn(`[DM guard] the node answered a new DM as a ${conv.type}: ignored`);
             const pid = convType === 'dm' ? null : (conv.postId || conv.post_id || postId);
             const lookupPid = conv.postId || conv.post_id || postId;
             if (lookupPid) {
-                const post = await database.getFirstAsync<{ title: string, status: string, photos: string, credits: number }>('SELECT title, status, photos, credits FROM posts WHERE id = ?', [lookupPid]);
+                const post = await copy.getFirstAsync<{ title: string, status: string, photos: string, price_c: number | null }>('SELECT title, status, photos, price_c FROM posts WHERE id = ?', [lookupPid]);
                 if (post) {
                     postTitle = post.title;
                     postStatus = post.status;
-                    postCredits = post.credits;
+                    postPrice_c = isHundredths(post.price_c) ? post.price_c : null;
                     if (post.photos) {
                         try {
                             const arr = JSON.parse(post.photos);
@@ -7286,8 +9806,8 @@ export async function createConversationApi(type: 'dm', participants: string[], 
                     }
                 }
             }
-            await database.runAsync(
-                'INSERT OR IGNORE INTO conversations (id, type, post_id, name, created_by, created_at, post_title, post_status, post_photo, post_credits) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)',
+            await copy.runAsync(
+                'INSERT OR IGNORE INTO conversations (id, type, post_id, name, created_by, created_at, post_title, post_status, post_photo, post_price_c) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)',
                 [
                     conv.id,
                     convType,
@@ -7298,7 +9818,7 @@ export async function createConversationApi(type: 'dm', participants: string[], 
                     postTitle,
                     postStatus,
                     postPhoto,
-                    postCredits
+                    postPrice_c
                 ]
             );
             // The key asked for is pinned now: a listing that names another key before the first send only offers it, the
@@ -7311,12 +9831,12 @@ export async function createConversationApi(type: 'dm', participants: string[], 
             const others = participants.filter((k) => typeof k === 'string' && k.toLowerCase() !== identity.publicKey.toLowerCase());
             if (convType === 'dm' && others.length === 1) {
                 const now = new Date().toISOString();
-                const heldLine = await database.getFirstAsync<any>('SELECT 1 AS y FROM messages WHERE conversation_id = ? LIMIT 1', [conv.id]).catch(() => ({ y: 1 }));
-                await dmPins.update(identity.publicKey, database, (pins) => pinAtFirstSight(pins, conv.id, others[0], now, undefined, !heldLine));
+                const heldLine = await copy.getFirstAsync<any>('SELECT 1 AS y FROM messages WHERE conversation_id = ? LIMIT 1', [conv.id]).catch(() => ({ y: 1 }));
+                await dmPins.update(identity.publicKey, copy, (pins) => pinAtFirstSight(pins, conv.id, others[0], now, undefined, !heldLine));
             }
             const partList: string[] = participants;
             for (const pub of partList) {
-                await database.runAsync(
+                await copy.runAsync(
                     'INSERT OR IGNORE INTO conversation_participants (conversation_id, public_key) VALUES (?, ?)',
                     [conv.id, pub]
                 );
@@ -7332,8 +9852,12 @@ export async function createConversationApi(type: 'dm', participants: string[], 
 
 export interface InviteCheck {
     valid: boolean;
-    /** `admins_only`: a ticket a member made, where only the community's admins bring people in (the door). */
-    reason?: 'invalid' | 'used' | 'expired' | 'unknown_inviter' | 'malformed' | 'admins_only';
+    /**
+     * `admins_only`: a ticket a member made, where only the community's admins bring people in (the door). The phone's
+     * own two (inviteCheckMiss), never a node's: `invites_off`, the address takes no invites (the global community);
+     * `not_a_community`, nothing at the address answers as a BeanPool community (the website, a name nobody runs).
+     */
+    reason?: 'invalid' | 'used' | 'expired' | 'unknown_inviter' | 'malformed' | 'admins_only' | 'invites_off' | 'not_a_community';
     inviterCallsign?: string | null;
     communityName?: string | null;
 }
@@ -7344,6 +9868,27 @@ export interface InviteCheck {
 // callers must fail OPEN and let redeemInvite give the definitive answer later.
 // An offline ticket goes with its `BP-`: the node reads a code as a ticket only by
 // it (engine/members.ts checkInvite). The redeem is the one that sends it without.
+/**
+ * A check that found no invite step at the address, so nothing is made or sent there (9 Nov: a code typed with the
+ * address beanpool.org, which the invite message names as where to install from, or with the global community's, went on
+ * to a redeem that could only fail, in words about a node): the global community, whose invites are off (404
+ * `feature_off`), or an address where nothing answers as a BeanPool community does (a 404 or 405 that is a web page, not a
+ * node's JSON). Anything else (busy, down, no answer in time, a node's own JSON) is null, and the redeem decides, as before.
+ */
+export function inviteCheckMiss(status: number, body: string): InviteCheck | null {
+    if (status !== 404 && status !== 405) return null;
+    let answer: unknown = null;
+    try {
+        answer = JSON.parse(body);
+    } catch {
+        return { valid: false, reason: 'not_a_community' };
+    }
+    if (answer && typeof answer === 'object') {
+        return (answer as { code?: unknown }).code === 'feature_off' ? { valid: false, reason: 'invites_off' } : null;
+    }
+    return { valid: false, reason: 'not_a_community' };
+}
+
 export async function checkInvite(code: string, nodeUrl: string): Promise<InviteCheck | null> {
     try {
         const controller = new AbortController();
@@ -7354,7 +9899,7 @@ export async function checkInvite(code: string, nodeUrl: string): Promise<Invite
                 headers: { 'Accept': 'application/json' },
                 signal: controller.signal,
             });
-            if (!res.ok) return null;
+            if (!res.ok) return inviteCheckMiss(res.status, await res.text().catch(() => ''));
             const data = await res.json();
             if (typeof data?.valid !== 'boolean') return null;
             return data;
@@ -7428,19 +9973,27 @@ export async function redeemInvite(
 
         if (!res.ok) {
             let errorMsg = `Failed to redeem invite (HTTP ${res.status})`;
+            // A 429 first: the network in front of the node is busy (Cloudflare's page matches "cloudflare" and "<html" below
+            // and would read as "unreachable"). Say so in the one busy sentence. The node's own JSON 429 is not busy: its
+            // `error` is read below from the text already taken.
+            let textBody: string | null = null;
+            if (isBusyStatus(res.status)) {
+                textBody = await res.text().catch(() => '');
+                if (isBusyAnswer(res.status, textBody)) throw busyError(res.headers?.get?.('Retry-After'));
+            }
             if (res.status === 530 || res.status === 502 || res.status === 503 || res.status === 504) {
                 errorMsg = `Relay Node Offline: The selected community node is currently unreachable (HTTP ${res.status}).`;
             } else {
                 try {
-                    const textBody = await res.text();
+                    const bodyText: string = textBody !== null ? textBody : await res.text();
                     try {
-                        const errJson = JSON.parse(textBody);
+                        const errJson = JSON.parse(bodyText);
                         if (errJson.error) errorMsg = errJson.error;
                     } catch {
-                        if (textBody.toLowerCase().includes('cloudflare') || textBody.toLowerCase().includes('<html')) {
+                        if (bodyText.toLowerCase().includes('cloudflare') || bodyText.toLowerCase().includes('<html')) {
                             errorMsg = `Relay Node Offline: The selected community node is currently unreachable.`;
                         } else {
-                            errorMsg += `: [Text] ${textBody.substring(0, 100)}`;
+                            errorMsg += `: [Text] ${bodyText.substring(0, 100)}`;
                         }
                     }
                 } catch (e: any) {
@@ -7480,14 +10033,16 @@ export async function redeemInvite(
             console.log('[DB] ℹ️ User is already a registered member of this community.');
         } else {
             console.log('[DB] ✅ Invite redeemed successfully!');
-            // A new member here keeps no block list here yet, whatever the phone once sent to this address (a node set up
-            // again there): the next sync sends the phone's blocks (blocklist.ts). Not waited for; never fails the join.
-            try {
-                const { communityKeepsNoBlocks } = await import('./blocklist');
-                void communityKeepsNoBlocks(identity.publicKey, anchorUrl);
-            } catch (e) {
-                console.warn('[DB] Could not tell the block list this is a new member here', e);
-            }
+        }
+        // A member here now: the phone's blocks go here at the join (blocklist.ts blocksAtJoin; S7 design §2.2), not at the
+        // next round, nor an hour after this community last said the account was no member. A new member here keeps no block
+        // list here yet, whatever the phone once sent to this address (a node set up again there). Not waited for; never
+        // fails the join.
+        try {
+            const { blocksAtJoin } = await import('./blocklist');
+            void blocksAtJoin(identity.publicKey, anchorUrl, !alreadyMember);
+        } catch (e) {
+            console.warn('[DB] Could not send the block list to the community just joined', e);
         }
         return { success: true, alreadyMember, nodeHasPhoto };
     } catch (e: any) {
@@ -7550,23 +10105,29 @@ export async function pushProfileToServer(opts?: { community?: string }): Promis
     // a portable photo still sitting in this community's row (an offline pick). There is no session pick on this
     // path — it runs with no screen in front of it. The parked copy, and the change it waits in, retire only
     // after a verified 2xx: every `return false` below leaves them for the next retry.
+    // A copy the member asked for from another community (Profile S4) is all that waits here: it sends the name and the photo
+    // kept for it and nothing of this community's row, whose bio and contact may be older than the community's own.
+    const copyOnly = pending?.chosenOnly === true;
     const decision = await resolveProfilePublishAvatar({
         parked: pending?.avatar,
-        catchUp: { localRow: profile?.avatar_url },
+        ...(copyOnly ? {} : { catchUp: { localRow: profile?.avatar_url } }),
     });
     const avatar = decision.avatar;
 
     // A name changed here and not yet accepted wins over the row's: a members sync landing first writes the name the
     // node still holds over the row. Once the community has refused the waiting name for good, no name goes (the row
     // may still hold the refused one), and the community keeps the name it holds (#2461 review r4368601839).
-    const callsign = pending?.callsign || (pending?.refusedCallsign !== undefined ? undefined : profile?.callsign || identity.callsign);
+    // A copy that carries no name leaves the community's name as it is.
+    const callsign = copyOnly
+        ? pending?.callsign
+        : pending?.callsign || (pending?.refusedCallsign !== undefined ? undefined : profile?.callsign || identity.callsign);
     // Profile S2-W: bio and contact belong to this community alone; no fallback to phone-wide canonical across communities.
-    const bio = profile?.bio ?? '';
-    const contactValue = profile?.contact_value ?? null;
-    const contactVisibility = profile?.contact_visibility ?? undefined;
+    const bio = copyOnly ? '' : profile?.bio ?? '';
+    const contactValue = copyOnly ? null : profile?.contact_value ?? null;
+    const contactVisibility = copyOnly ? undefined : profile?.contact_visibility ?? undefined;
     // What waits for this community, or a device copy newer than its row: never its own row sent back, and never to a
-    // community that doesn't say this key is a member (utils/working-style.ts).
-    const publicArchetype = await archetypeToSend(anchorUrl, identity, profile?.archetype);
+    // community that doesn't say this key is a member (utils/working-style.ts). A copy sends none.
+    const publicArchetype = copyOnly ? null : await archetypeToSend(anchorUrl, identity, profile?.archetype);
 
     // The bail-out used to be `if (!avatar)`, from when a picture was the only thing this
     // published. It now carries bio, contact and archetype too, so keying it on the avatar
@@ -7644,8 +10205,9 @@ export async function pushProfileToServer(opts?: { community?: string }): Promis
         // community's, and this one's profile stays out of it. This community's next members sync brings it home.
         if (!(await stillOnCommunity(anchorUrl))) return true;
         // Mirror what was just published into THIS node's local DB when it was
-        // missing, so local reads and the marketplace pre-check see it at once.
-        if (!profile?.avatar_url || publicArchetype) {
+        // missing, so local reads and the marketplace pre-check see it at once. A copied photo goes in over the one the row
+        // holds (a node's own URL for the photo that was here): it is the member's new photo here.
+        if (!profile?.avatar_url || publicArchetype || (copyOnly && avatar)) {
             try {
                 await updateMemberProfile(identity.publicKey, {
                     callsign: rowCallsign ?? profile?.callsign ?? identity.callsign,
@@ -7679,9 +10241,27 @@ export async function pushWaitingArchetype(opts: { community: string }): Promise
     const anchorUrl = await AsyncStorage.getItem('beanpool_anchor_url');
     const identity = await loadIdentity();
     if (!anchorUrl || !identity || plainOriginOf(opts.community) !== plainOriginOf(anchorUrl)) return false;
-    if (!(await waitingArchetype(anchorUrl, identity.publicKey))) return false;
+    const removal = await waitingRemoval(anchorUrl, identity.publicKey);
+    if (!removal && !(await waitingArchetype(anchorUrl, identity.publicKey))) return false;
     const row = await getMemberProfile(identity.publicKey);
     if (!(await stillOnCommunity(anchorUrl))) return false;
+    if (removal) {
+        // Remove my working style: this community's turn to hear it, as a null, where it holds a result (working-style.ts).
+        if (!(await removalToSend(anchorUrl, identity)) || !(await stillOnCommunity(anchorUrl))) return false;
+        const removeBody = JSON.stringify({ publicKey: identity.publicKey, archetype: null });
+        const removeHeaders = await buildSignedHeaders('POST', `${anchorUrl}/api/profile/update`, removeBody, identity.privateKey, identity.publicKey);
+        try {
+            const res = await fetch(`${anchorUrl}/api/profile/update`, { method: 'POST', headers: removeHeaders, body: removeBody });
+            if (!res.ok) return false;
+        } catch {
+            return false;
+        }
+        // The null is in. The row here goes before the removal stops waiting: a row left holding the result, with no removal
+        // to judge it against, is what the next start adopts and carries to every other community. A copy that won't
+        // clear keeps the removal waiting (the next turn finds the node holding none and tries again).
+        await finishRemoval(anchorUrl, identity.publicKey, removal.removedOn);
+        return true;
+    }
     const archetype = await archetypeToSend(anchorUrl, identity, row?.archetype);
     if (!archetype) return false;
     const bodyString = JSON.stringify({ publicKey: identity.publicKey, archetype });
@@ -7709,17 +10289,27 @@ function _isProfilePhotoError(msg: string): boolean {
     return typeof msg === 'string' && /set a profile photo/i.test(msg);
 }
 
-async function _signedRequest(endpoint: string, payload: any) {
-    const anchorUrl = await AsyncStorage.getItem('beanpool_anchor_url');
+/**
+ * A signed POST to the community the phone is on, or to `to` (a chat request's own community, chatCopyForRequest), so the
+ * answer belongs to the file it is written into. Null `to`: no community, off-grid as before.
+ */
+async function _signedRequest(endpoint: string, payload: any, to?: string | null | ReadableTo) {
+    const readable = to !== null && typeof to === 'object' ? to : null;
+    const anchorUrl = to === undefined ? await AsyncStorage.getItem('beanpool_anchor_url') : readable ? readable.address : to as string | null;
     if (!anchorUrl) throw new Error('You are off-grid. Please connect to a BeanPool Node to perform this action.');
 
     const identity = await loadIdentity();
     if (!identity) throw new Error('No identity found. You must be logged in.');
+    // A deal's step is its own member's: never signed by another account that is on the phone by now.
+    if (readable?.signer && readable.signer !== identity.publicKey) throw new Error(OTHER_ACCOUNT_SINCE_CHAT_OPENED_TEXT);
 
     const bodyString = JSON.stringify(payload);
     // The language this phone writes in, so the node can answer in it (utils/language-choice.ts; not signed, not stored).
     const headers = { ...await buildSignedHeaders('POST', `${anchorUrl}${endpoint}`, bodyString, identity.privateKey, identity.publicKey), ...languageHeader() };
 
+    // A readable chat line's last ask, and a deal's step's: nothing is awaited between it and the request (its file first).
+    await readable?.lastLook?.();
+    readable?.leaving();
     const controller = new AbortController();
     const timeoutId = setTimeout(() => controller.abort(), 12000);
 
@@ -7749,29 +10339,48 @@ async function _signedRequest(endpoint: string, payload: any) {
         let nodeMessage: string | undefined;
         // The node's code beside its sentence (`shop_paused`: an Offer in a shop closed for now), so a screen can say why.
         let nodeCode: string | undefined;
+        // How many are left now, beside `units_changed` (a take-up landed while the seller edited, §2.5).
+        let nodeUnitsLeft: number | undefined;
+        // The member's own gift beside a credit refusal (GIFT_WAITING): the spending sheet is drawn from it (core giftSpendSheet).
+        let nodeGift: unknown;
+        // What the body was, for telling a busy network's answer from the node's own: the JSON when it parsed, else its text.
+        let errBody: unknown;
+        let errText = '';
         try {
             const errJson = await res.json();
+            errBody = errJson;
             // This key was replaced by a re-key: the old phone's offer of its old words (utils/key-replaced.ts).
             if (isKeyReplacedAnswer(res.status, errJson)) void noteKeyReplaced(anchorUrl, identity.publicKey);
             if (errJson.error) { errorMsg = errJson.error; nodeAnswered = true; }
             if (typeof errJson.message === 'string' && errJson.message.trim()) nodeMessage = errJson.message.trim();
             if (typeof errJson.code === 'string') nodeCode = errJson.code;
+            if (errJson.gift && typeof errJson.gift === 'object') nodeGift = errJson.gift;
+            if (typeof errJson.unitsLeft === 'number') nodeUnitsLeft = errJson.unitsLeft;
         } catch {
             try {
                 const txt = await res.text();
-                if (txt) errorMsg = txt;
+                if (txt) errText = txt;
             } catch {}
         }
+        // The network in front of the node is too busy (a 429 that is not the node's own JSON, such as Cloudflare's page):
+        // one sentence, never its page, never "offline", never a sign-out or a key note (core busy-answer.ts). A write is
+        // never sent again by itself: it may be the member's second tap that lands twice.
+        if (isBusyAnswer(res.status, errBody ?? errText)) throw busyError(res.headers?.get?.('Retry-After'));
+        // A proxy's page on any other status is not words: the generic `Server returned N` stands.
+        if (errText) errorMsg = refusalTextOf(res.status, errText, errorMsg);
         // Auto-heal stale server profile: if the user has a local avatar but the
         // server doesn't know about it (common for users whose initial onboarding
         // publish failed), push the profile and retry the request once.
-        if (_isProfilePhotoError(errorMsg)) {
+        // Only of the community in use: another community's refusal (a chat in place) asks the one in use nothing.
+        if ((to === undefined || await stillOnCommunity(anchorUrl)) && _isProfilePhotoError(errorMsg)) {
             // The node itself just said it holds no photo for us. Whatever this community holds that never reached
             // it (a pick made here while offline) goes now; a photo chosen in another community does not (Profile S2),
             // so a member with none here is asked for one, as the node's words say.
             const healed = await pushProfileToServer();
             if (healed) {
                 const retryHeaders = { ...await buildSignedHeaders('POST', `${anchorUrl}${endpoint}`, bodyString, identity.privateKey, identity.publicKey), ...languageHeader() };
+                await readable?.lastLook?.();
+                readable?.leaving();
                 const retryRes = await fetch(`${anchorUrl}${endpoint}`, {
                     method: 'POST',
                     headers: retryHeaders,
@@ -7788,6 +10397,8 @@ async function _signedRequest(endpoint: string, payload: any) {
         err.nodeAnswered = nodeAnswered;
         err.nodeMessage = nodeMessage;
         if (nodeCode) err.code = nodeCode;
+        if (nodeGift !== undefined) err.gift = nodeGift;
+        if (nodeUnitsLeft !== undefined) err.unitsLeft = nodeUnitsLeft;
         throw err;
     }
 
@@ -7809,11 +10420,47 @@ export async function getMessageRequests(myPubkey: string): Promise<{ count: num
     try {
         const anchorUrl = await AsyncStorage.getItem('beanpool_anchor_url');
         if (!anchorUrl) return null;
-        const raw = await AsyncStorage.getItem(messageRequestsStoreKey(myPubkey, getDatabaseFilenameForNode(anchorUrl)));
-        return raw ? JSON.parse(raw) : null;
+        const file = getDatabaseFilenameForNode(anchorUrl);
+        const raw = await AsyncStorage.getItem(messageRequestsStoreKey(myPubkey, file));
+        const kept = raw ? JSON.parse(raw) : null;
+        if (!kept || !Array.isArray(kept.conversations) || kept.conversations.length === 0) return kept;
+        // A filter that fails hides no card: the list stays as the node gave it, as before S7b.
+        return await withoutBlockedRequests(myPubkey, file, kept).catch((e) => {
+            console.warn('[Requests] The block lists could not be read; no request card is hidden', e);
+            return kept;
+        });
     } catch {
         return null;
     }
+}
+
+/** No blocks known: what lists that can't be read hide (no card), as before slice S7b. */
+const NO_BLOCK_LISTS: BlockLists = Object.freeze({ onPhone: new Set<string>(), once: new Set<string>(), seenThere: new Set<string>() });
+
+/**
+ * The requests kept for the community in use (`file`) less each whose opener is blocked anywhere (slice S7b, S7 design
+ * §2.4 rule 4: blocklist.ts blockedAnywhere, a block made in the web app or on another device included), by any key the
+ * person is known by in that copy: the listing's people and opener, the copy's own participant rows for the chat, and its
+ * pin (dm-blocked.ts dmPeerKeys, as requestsInPlace judges a card in place). The server stops listing them once it holds the
+ * block; this covers the minutes before. Their card and line preview never show, and `count` leaves them out. Nothing is
+ * read from the copy while nobody is blocked anywhere; lists that can't be read hide nothing.
+ */
+async function withoutBlockedRequests(me: string, file: string, kept: { count: number; conversations: any[] }): Promise<{ count: number; conversations: any[] }> {
+    const { blockedAnywhere, readBlockLists } = await import('./blocklist');
+    const lists = await readBlockLists(me);
+    if (!lists || (lists.onPhone.size === 0 && lists.seenThere.size === 0)) return kept;
+    const database = await getDb();
+    const pins = await dmPins.peek(me, file).catch(() => null);
+    const shown: any[] = [];
+    for (const c of kept.conversations) {
+        const held = await database.getFirstAsync<{ otherKeys: string | null }>(`SELECT ${otherKeysSql('?')} AS otherKeys`, [String(c?.id ?? ''), me]).catch(() => null);
+        const listed = [...(Array.isArray(c?.participants) ? c.participants : []), c?.request?.from].filter((k): k is string => typeof k === 'string' && k !== me);
+        const keys = dmPeerKeys([...listed, ...(held?.otherKeys ? held.otherKeys.split(',') : [])], pins ? dmPinFor(pins, String(c?.id ?? '')) : null);
+        if (!blockedAnywhere(lists, keys)) shown.push(c);
+    }
+    if (shown.length === kept.conversations.length) return kept;
+    const hidden = kept.conversations.length - shown.length;
+    return { ...kept, count: Math.max(shown.length, (Number.isSafeInteger(kept.count) ? kept.count : kept.conversations.length) - hidden), conversations: shown };
 }
 
 /** The message requests one community's node listed for the member, kept for that community (`file`) alone. */
@@ -7830,48 +10477,411 @@ export async function saveMessageRequests(myPubkey: string, file: string, reques
 /**
  * Accept, Ignore or Cancel request on the node. Its answer (200) is the request as the member now reads it, and it goes
  * into this phone's row before this returns (requestDecided): the chat opened next, as after Accept on a Requests card,
- * reads the decided request, and so does every reread of the row after it (PR #2540 review 4395706539).
+ * reads the decided request, and so does every reread of the row after it (PR #2540 review 4395706539). `quietSince`: let in
+ * once's quiet accept (slice S3b), from a list read when that many decisions had been taken here; refused
+ * (isAnsweredByMember) when the member answered the request since, or is answering it now.
  */
-export async function decideMessageRequest(conversationId: string, decision: 'accept' | 'ignore' | 'cancel'): Promise<{ success: boolean; request?: any }> {
-    const answer = await _signedRequest('/api/messages/request', { conversationId, decision });
-    await requestDecided(conversationId, answer?.request);
-    return answer;
+export async function decideMessageRequest(conversationId: string, decision: 'accept' | 'ignore' | 'cancel', community?: ChatCommunity, quietSince?: number): Promise<{ success: boolean; request?: any }> {
+    // A tap: the member's own answer is on its way from now, before any await (memberAnsweredSince). Let in once's quiet
+    // accept (`quietSince`) is not counted.
+    const tapped = quietSince === undefined;
+    if (tapped) answeringRequest(conversationId, 1);
+    try {
+        // In place, only a direct chat that community's copy holds (#3305 review F1).
+        const here = await onlyDmInPlace(await chatCopyForRequest(community), conversationId);
+        // Let in once (slice S3b): never over an answer of the member's taken since its list was read (`quietSince`
+        // decisions then), or on its way (#3319 review F2). Asked after every await on the way here, as the POST is made
+        // (only its signing comes between).
+        if (!tapped && memberAnsweredSince(conversationId, here.file, quietSince)) throw new AnsweredByMemberError();
+        const answer = await _signedRequest('/api/messages/request', { conversationId, decision }, here.anchorUrl);
+        await requestDecided(here, conversationId, answer?.request);
+        return answer;
+    } finally {
+        if (tapped) answeringRequest(conversationId, -1);
+    }
+}
+
+/**
+ * The message requests waiting for this member in `community`, another community this phone holds (slice S3,
+ * scratch/fable-design/DESIGN-no-switch-messaging-fable.md §3 "Message requests", §6 S3): its "In {community}" cards act
+ * there in place, with no switch.
+ * - Asked of that community's own server (its saved address, signed for its name) through the chat request copy in place
+ *   (chatCopyForRequest): the same list its own sync reads when the phone is set there, which only the member can read.
+ *   One read per open of the requests and per decision; at 500 chats there it is the one answer the phone's round asks
+ *   of the community in use every 120 s.
+ * - Each listed request for this member that is a direct chat (the node types it `dm`, two people, the member one of them,
+ *   the other its opener) is written into THAT community's copy as a DM row with its request and its people, as the poll
+ *   writes a request when the phone is set there (`conv.type || 'dm'`), and never over a group whose keys that copy holds
+ *   or a row of another kind (newDmFitsIn, #3305 review F1). A link can't reach this: only that server's list of the
+ *   member's own requests. From then on S2's path (the preview's poll, the chat in place, Accept, Decline, Report) holds it.
+ * - Never a request whose opener is blocked anywhere (blocklist.ts blockedAnywhere, slice S7b: on this phone's list, or on
+ *   any community's own list as the phone last read it, a block made in the web app or on another device included), by any
+ *   key the person is known by there (the listing's people, that copy's own participant rows for the chat and its pin, as
+ *   Chat's list, the held rows and the chat screen judge a DM: dm-blocked.ts talkShowsChat; the block list names every key
+ *   of a re-keyed person): no card, no line read, nothing written (#3309 review F1, N1). `count` leaves those out.
+ * - That copy's DM pins are read first, through the handle the rows are written with (§3.4 amendment 5: every writer reads
+ *   the pins first), and a pinned DM's people are [me, the pinned key], as writeConversationFromNode writes them. Pins
+ *   unread: nothing is written, and null.
+ * - The list is kept for that community's file alone (saveMessageRequests), where the phone set there reads it, as its
+ *   server listed it (its addresses are that server's own paths).
+ * - What comes back is for a card drawn while the phone is set elsewhere: each address a listing carries
+ *   (listed-address-fields.ts) is made whole on `community`, never left as a path the community in use would be
+ *   asked for (a member's photo carries their key and that community's face key: #3309 review F2).
+ * - Only what that copy now holds comes back, and is kept: a listed request it would not write (group keys under its id, a
+ *   row of another kind) is no card, and `count` leaves it out too (#3309 review N3): its Accept could only say the switch
+ *   sentence, and its group would hide the card that moves the phone there.
+ * - Written after the answer only through `here.handle()`: a switch, a removal, the account leaving or a close while the
+ *   list was on its way writes nothing anywhere (that copy's next read brings it).
+ * - The account that asked, still the phone's, with no copy cleared or removed since (ownListRead), before the first write
+ *   and again before the list is kept and handed back: else nothing is written, kept or shown (#3309 review N2, P3).
+ * - A deadline (REQUESTS_IN_PLACE_DEADLINE_MS, as the chat's poll), on the answer and its body: a community that never
+ *   answers is no answer, and holds back no other community's cards (#3309 review N2, P4).
+ * Null: no copy in place to read (the community in use, one not saved, a guest's look, a copy not on the phone), no
+ * answer in time, that copy's pins unread, or the account or the copies changed; the card then moves the phone there, as
+ * in S0.
+ */
+export async function requestsInPlace(myPubkey: string, community: ChatCommunity): Promise<{ count: number; conversations: any[] } | null> {
+    if (!myPubkey || !community) return null;
+    let here: ChatRequestCopy;
+    try {
+        here = await chatCopyForRequest(community);
+    } catch {
+        return null;
+    }
+    if (!here.inPlace || !here.anchorUrl) return null;
+    const asked = ownListRead(myPubkey);
+    // The member's answers taken here as the list is asked: let in once never goes over one taken since (#3319 review F2).
+    const decidedBefore = _requestDecisions;
+    let data: any;
+    const deadline = new AbortController();
+    const timer = setTimeout(() => deadline.abort(), requestsInPlaceDeadlineMs);
+    try {
+        // Ended by the deadline even where a fetch doesn't give up on its abort.
+        const res = await untilAborted(signedGet(`/api/messages/conversations/${myPubkey}`, { anchorUrl: here.anchorUrl, signal: deadline.signal }), deadline.signal);
+        if (!res.ok) return null;
+        data = await untilAborted(res.json(), deadline.signal);
+    } catch {
+        return null;
+    } finally {
+        clearTimeout(timer);
+    }
+    const listed = data?.requests;
+    const direct: any[] | null = listed && typeof listed === 'object' && Array.isArray(listed.conversations)
+        ? listed.conversations.filter((c: any) => isDirectRequestFor(c, myPubkey))
+        : null;
+    // The account's blocks, here and as each community's own list was last read (S7b), read before the copy is taken, with
+    // this community's own list read once in this run first when a request waits (S7 design §2.4: a block made there in the
+    // web app hides its card from the first read). A read that fails, or lists that can't be read, hide no card, as before:
+    // let in once reads them again, and lets nobody in on a guess.
+    const { blockedAnywhere, blockListReadThisRun, readBlockLists } = await import('./blocklist');
+    if (direct && direct.length > 0) await blockListReadThisRun(myPubkey, here.anchorUrl);
+    const lists = (await readBlockLists(myPubkey)) ?? NO_BLOCK_LISTS;
+    const database = await here.handle();
+    if (!database) return null;
+    // That copy's DM pins first, through this handle (§3.4 amendment 5): unread, nothing is written into a DM there.
+    let pins: DmPeerPins;
+    try {
+        pins = await dmPins.read(myPubkey, database);
+    } catch {
+        return null;
+    }
+    // Every key the person is known by in that copy: the listing's, the copy's own rows for the chat, its pin (N1).
+    const people = await requestPeople(database, direct ?? [], myPubkey, pins);
+    if (!people) return null;
+    const kept = (direct ?? []).filter((c) => !blockedAnywhere(lists, people.get(c.id) ?? []));
+    // Before the first write: the account that asked is still the phone's (N2).
+    if (!(await asked.still())) return null;
+    const admitted: any[] = [];
+    for (const conv of kept) {
+        try {
+            if (await admitRequestInto(database, conv, myPubkey, pins)) admitted.push(conv);
+        } catch (e: any) {
+            console.warn(`[Requests] Could not keep a request in place: ${e?.message || e}`);
+        }
+    }
+    // Let in once (slice S3b): one from someone the member let in is accepted there now, as a tap would, and shows no card.
+    const quiet = await quietlyLetIn(myPubkey, admitted, people, community, asked, decidedBefore);
+    const waiting = admitted.filter((c) => !quiet.has(c.id));
+    const requests = direct
+        ? {
+            // The node's count, less each listed one left out here (not a direct chat for the member, blocked, or not
+            // written into that copy) and each accepted quietly.
+            count: Math.max(waiting.length, (Number.isSafeInteger(listed.count) && listed.count >= 0 ? listed.count : listed.conversations.length) - (listed.conversations.length - admitted.length) - quiet.size),
+            conversations: waiting,
+        }
+        : null;
+    // Kept and handed back only for the account that asked (N2): never put back after it left the phone.
+    if (!(await asked.still())) return null;
+    await saveMessageRequests(myPubkey, here.file, requests);
+    return requests && { count: requests.count, conversations: waiting.map((c) => listedOnCommunity(here.anchorUrl!, c)) };
+}
+
+/**
+ * Every key the opener of each listed direct request is known by in `database`'s copy: the listing's people, that copy's own
+ * participant rows for the chat, and its pin (#3309 review N1). Null when the copy can't be read.
+ */
+async function requestPeople(database: SQLite.SQLiteDatabase, requests: readonly any[], me: string, pins: DmPeerPins): Promise<Map<string, string[]> | null> {
+    const out = new Map<string, string[]>();
+    for (const c of requests) {
+        const held = await database.getFirstAsync<{ otherKeys: string | null }>(`SELECT ${otherKeysSql('?')} AS otherKeys`, [c.id, me]).catch(() => null);
+        if (!held) return null;
+        const keys = [...c.participants.filter((p: string) => p !== me), ...(held.otherKeys ? held.otherKeys.split(',') : [])];
+        out.set(c.id, dmPeerKeys(keys, dmPinFor(pins, c.id)));
+    }
+    return out;
+}
+
+/**
+ * Let in once (slice S3b, utils/let-in.ts): each of `requests` (direct requests for `me`, listed by `community`'s own server)
+ * whose opener the member let in, and whom no key they are known by (`people`) was ever blocked on this phone, is accepted by
+ * exactly the signed POST /api/messages/request {accept} a tap on its card sends (decideMessageRequest), to `community` (the
+ * one the list was read from: #3319 review F3), while `asked` is still the account on the phone, and never over an answer the
+ * member gave it on this phone since the list was read, when `decidedBefore` decisions had been taken, or one on its way
+ * (F2). The ids accepted; none when anything on the way fails (each is then an ordinary card).
+ */
+async function quietlyLetIn(me: string, requests: readonly any[], people: ReadonlyMap<string, string[]>, community: ChatCommunity, asked: OwnListRead, decidedBefore: number): Promise<Set<string>> {
+    // Block first (slice S7b): `community`'s own block list is read in this run before any accept there.
+    if (requests.length === 0 || typeof community !== 'string' || !community) return new Set();
+    try {
+        const { acceptLetIn } = await import('./let-in');
+        return await acceptLetIn(me, community, requests.map((c) => ({ id: String(c.id), from: String(c.request?.from ?? ''), keys: people.get(c.id) ?? [] })),
+            (id) => decideMessageRequest(id, 'accept', community, decidedBefore), asked.still);
+    } catch (e) {
+        console.warn('[LetIn] No request was accepted quietly', e);
+        return new Set();
+    }
+}
+
+/** The list read in place's deadline, on its answer and the answer's body (requestsInPlace): as the chat's poll, 12 s. */
+const REQUESTS_IN_PLACE_DEADLINE_MS = 12_000;
+let requestsInPlaceDeadlineMs = REQUESTS_IN_PLACE_DEADLINE_MS;
+/** For tests: the deadline, shortened (null: back to 12 s). */
+export function _setRequestsInPlaceDeadlineForTests(ms: number | null): void {
+    requestsInPlaceDeadlineMs = ms ?? REQUESTS_IN_PLACE_DEADLINE_MS;
+}
+
+/** `work`, or a throw once `signal` aborts: a fetch or a body read that never ends is ended by the deadline it was asked under. */
+function untilAborted<T>(work: Promise<T>, signal: AbortSignal): Promise<T> {
+    if (signal.aborted) {
+        work.catch(() => {});
+        return Promise.reject(new Error('timed out'));
+    }
+    return new Promise<T>((resolve, reject) => {
+        const stop = () => reject(new Error('timed out'));
+        signal.addEventListener('abort', stop, { once: true });
+        work.then(
+            (v) => { signal.removeEventListener('abort', stop); resolve(v); },
+            (e) => { signal.removeEventListener('abort', stop); reject(e); },
+        );
+    });
+}
+
+/** `conv` as `community`'s server listed it, each of its addresses (listed-address-fields.ts) on that server ({@link onCommunity}). */
+function listedOnCommunity(community: string, conv: any): any {
+    const out = { ...conv };
+    for (const field of LISTED_ADDRESS_FIELDS) if (field in out) out[field] = onCommunity(community, out[field]);
+    return out;
+}
+
+/** A listed request that is a direct chat for `me`: the node types it `dm`, two people, `me` one, the other its opener. */
+function isDirectRequestFor(conv: any, me: string): boolean {
+    const people = Array.isArray(conv?.participants) ? conv.participants : [];
+    const from = conv?.request?.from;
+    return typeof conv?.id === 'string' && !!conv.id && conv.type === 'dm' && people.length === 2
+        && people.every((p: unknown) => typeof p === 'string' && !!p) && people.includes(me)
+        && typeof from === 'string' && from !== me && people.includes(from);
+}
+
+/**
+ * One listed request's row and people, into the copy `database` (requestsInPlace): nothing over a row it doesn't fit. `pins`:
+ * that copy's, read first through this handle; a pinned DM's people are [me, the pinned key], as the sync and
+ * writeConversationFromNode write them (the listing is heard by the pin at the chat's poll in place). True once that copy
+ * holds it as a DM (written now, or held already); false when it doesn't fit and nothing was written (#3309 review N3).
+ */
+async function admitRequestInto(database: SQLite.SQLiteDatabase, conv: any, me: string, pins: DmPeerPins): Promise<boolean> {
+    if (!(await newDmFitsIn(database, conv.id))) return false;
+    await database.runAsync(
+        `INSERT INTO conversations (id, type, post_id, name, created_by, created_at, request) VALUES (?, 'dm', NULL, ?, ?, ?, ?)
+         ON CONFLICT(id) DO NOTHING`,
+        [conv.id, conv.name ?? null, conv.createdBy ?? '', conv.createdAt ?? new Date().toISOString(), JSON.stringify(conv.request)]
+    );
+    const pinned = dmPinFor(pins, conv.id);
+    for (const p of pinned ? [me, pinned.peer] : conv.participants) {
+        await database.runAsync('INSERT OR IGNORE INTO conversation_participants (conversation_id, public_key) VALUES (?, ?)', [conv.id, p]);
+    }
+    return true;
 }
 
 export async function ignoreAllMessageRequests(): Promise<{ success: boolean; ignored: number }> {
-    return _signedRequest('/api/messages/request/ignore-all', {});
+    // On its way from the tap, and once the node took it, for the community it went to: let in once never accepts one of
+    // those requests over it (memberAnsweredSince, #3319 review F2).
+    _allRequestsDeclining++;
+    try {
+        const anchorUrl = await AsyncStorage.getItem('beanpool_anchor_url');
+        const answer = await _signedRequest('/api/messages/request/ignore-all', {}, anchorUrl);
+        _allRequestsDeclined.set(getDatabaseFilenameForNode(anchorUrl), ++_requestDecisions);
+        return answer;
+    } finally {
+        _allRequestsDeclining--;
+    }
 }
 
 /**
  * Replay-proof signed GET request helper.
  * Under ENFORCE_READ_AUTH=true, gated GET endpoints require signed headers with an empty body.
+ * `anchorUrl`: the community asked (a chat request's own, chatCopyForRequest); left out, the one the phone is on now.
  */
-export async function signedGet(path: string, options?: { signal?: AbortSignal; customHeaders?: Record<string, string> }): Promise<Response> {
-    const anchorUrl = await AsyncStorage.getItem('beanpool_anchor_url');
+export async function signedGet(path: string, options?: { signal?: AbortSignal; customHeaders?: Record<string, string>; anchorUrl?: string | null; deadlineMs?: number | null }): Promise<Response> {
+    const anchorUrl = options?.anchorUrl !== undefined ? options.anchorUrl : await AsyncStorage.getItem('beanpool_anchor_url');
     if (!anchorUrl) throw new Error('You are off-grid. Please connect to a BeanPool Node.');
 
-    // The language this phone writes in, as on a signed POST: a refused read comes back in it too (not signed, not stored).
-    let headers: Record<string, string> = { 'Accept': 'application/json', ...languageHeader(), ...(options?.customHeaders || {}) };
-    const identity = await loadIdentity();
-    let signed = false;
-    if (identity?.privateKey && identity?.publicKey) {
-        try {
-            // The URL fetched below: its host is what is signed for, its path (no query) what the node checks.
-            const signedHeaders = await buildSignedHeaders('GET', `${anchorUrl}${path}`, '', identity.privateKey, identity.publicKey);
-            headers = { ...headers, ...signedHeaders };
-            signed = true;
-        } catch (e) {
-            console.warn('[signedGet] Could not sign GET request:', e);
+    // One ask: signed afresh each time (a signature carries its own nonce, so an ask is never sent twice as it was).
+    const ask = async (signal: AbortSignal | undefined): Promise<Response> => {
+        // The language this phone writes in, as on a signed POST: a refused read comes back in it too (not signed, not stored).
+        let headers: Record<string, string> = { 'Accept': 'application/json', ...languageHeader(), ...(options?.customHeaders || {}) };
+        const identity = await loadIdentity();
+        let signed = false;
+        if (identity?.privateKey && identity?.publicKey) {
+            try {
+                // The URL fetched below: its host is what is signed for, its path (no query) what the node checks.
+                const signedHeaders = await buildSignedHeaders('GET', `${anchorUrl}${path}`, '', identity.privateKey, identity.publicKey);
+                headers = { ...headers, ...signedHeaders };
+                signed = true;
+            } catch (e) {
+                console.warn('[signedGet] Could not sign GET request:', e);
+            }
         }
-    }
 
-    const res = await fetch(`${anchorUrl}${path}`, {
-        method: 'GET',
-        headers,
-        signal: options?.signal,
+        const res = await fetch(`${anchorUrl}${path}`, {
+            method: 'GET',
+            headers,
+            signal,
+        });
+        if (identity?.publicKey) watchForReplacedKey(anchorUrl, identity.publicKey, res, signed);
+        return res;
+    };
+
+    // A read its caller bounds (its own signal, or its own `deadlineMs`) keeps that budget and no other, as before: core's
+    // 30 s for a tool's copy and its deals (TOOL_COPY_ANSWER_MS), syncMessages' 10 s and 5 s, a busy network's wait cut at
+    // them too (#3376 max review B1, N2). One with neither had no deadline at all: it gets the backstop
+    // (LIST_READ_BACKSTOP_MS), on its answer and its body. A photo's or a voice line's bytes (null) get none, as before.
+    // A busy network's wait sits between the two asks, under the caller's own abort alone.
+    const deadlineMs = options?.deadlineMs;
+    const once = (signal: AbortSignal | undefined): Promise<Response> =>
+        deadlineMs === null || (deadlineMs === undefined && signal) ? ask(signal) : readWithDeadline(ask, { signal, deadlineMs });
+    const first = await once(options?.signal);
+    // A busy network's 429 (not the node's own JSON one): a read is safe to ask again, ONCE, after the wait it named (core
+    // busy-answer.ts, at most 30 s). A second 429 is handed back as it is, for the caller's own not-ok path; never a loop.
+    if (first.ok || !isBusyStatus(first.status) || !(await answerIsBusy(first))) return first;
+    await waitBeforeRetry(retryAfterMs(first.headers?.get?.('Retry-After')), options?.signal);
+    return once(options?.signal);
+}
+
+/** A photo's or a voice line's bytes: no list, and a slow link may take longer than a list's deadline; none, as before. */
+const ATTACHMENT_NO_DEADLINE = null;
+
+/**
+ * The backstop on a read that names no budget of its own (signedGet, readWithDeadline), on its answer and its body: 60 s.
+ * Long enough that no real list misses it on a slow line (a treasury's whole ledger, a big roster the node may hold up to
+ * 6 s first); it is there only so that a read the network never answers lets its caller go (#3376 max review N1).
+ */
+export const LIST_READ_BACKSTOP_MS = 60_000;
+/** What a read that the backstop or its own deadline ended throws: the words both screens already show for no answer. */
+const READ_GAVE_UP_TEXT = 'Could not reach the node.';
+let readDeadlineForTests: number | null = null;
+/** For tests: every read's deadline, its own `deadlineMs` too, shortened to `ms` (null: each its own again). */
+export function _setReadDeadlineForTests(ms: number | null): void {
+    readDeadlineForTests = ms;
+}
+/** For tests: whether the sync lock is held now. */
+export function _syncLockHeldForTests(): boolean {
+    return syncLockHeld;
+}
+
+/** On a body read put under a deadline (readWithDeadline): the body's own read. */
+const BODY_READ = Symbol('body read');
+const BODY_READS = ['json', 'text', 'arrayBuffer', 'blob'] as const;
+
+/**
+ * `read` (a fetch, handed the signal it gives up on), ended `deadlineMs` after it was asked (LIST_READ_BACKSTOP_MS when
+ * none is named), or when the caller's own `signal` aborts, whichever comes first: on its answer AND on that answer's body
+ * (and a copy's, clone()), whose json(), text(), arrayBuffer() and blob() throw once it has passed. React Native's fetch
+ * never gives up by itself, so a read asked with no budget held its caller for as long as the network did (#3309
+ * re-check). (Its fetch resolves only once the whole body has arrived, so on the phone the answer's deadline is the
+ * body's; the body reads are bounded too for a fetch that streams.) The caller's abort throws an AbortError, as the
+ * fetch's own would; the deadline throws READ_GAVE_UP_TEXT, never a raw "timed out" (#3376 max review N4). Its timer is
+ * let go once the body is read, or at the deadline when nobody reads it.
+ */
+export async function readWithDeadline(read: (signal: AbortSignal) => Promise<Response>, opts?: { signal?: AbortSignal; deadlineMs?: number }): Promise<Response> {
+    const stop = new AbortController();
+    const outer = opts?.signal;
+    const onOuter = () => stop.abort();
+    let timer: ReturnType<typeof setTimeout> | null = null;
+    const letGo = () => {
+        if (timer !== null) clearTimeout(timer);
+        timer = null;
+        outer?.removeEventListener('abort', onOuter);
+    };
+    timer = setTimeout(() => { stop.abort(); letGo(); }, readDeadlineForTests ?? opts?.deadlineMs ?? LIST_READ_BACKSTOP_MS);
+    if (outer?.aborted) stop.abort();
+    else outer?.addEventListener('abort', onOuter, { once: true });
+    const gaveUp = (): Error => {
+        if (!outer?.aborted) return new Error(READ_GAVE_UP_TEXT);
+        const why: any = (outer as any).reason;
+        return why instanceof Error || why?.name === 'AbortError' ? why : Object.assign(new Error('Aborted'), { name: 'AbortError' });
+    };
+    // `work`, or a throw once the read stops: ended by the deadline even where a fetch doesn't give up on its abort.
+    const within = <T,>(work: Promise<T>): Promise<T> => new Promise<T>((resolve, reject) => {
+        const stopped = () => reject(gaveUp());
+        if (stop.signal.aborted) { work.catch(() => {}); stopped(); return; }
+        stop.signal.addEventListener('abort', stopped, { once: true });
+        work.then(
+            (v) => { stop.signal.removeEventListener('abort', stopped); resolve(v); },
+            (e) => { stop.signal.removeEventListener('abort', stopped); reject(e); },
+        );
     });
-    if (identity?.publicKey) watchForReplacedKey(anchorUrl, identity.publicKey, res, signed);
-    return res;
+    // Each body read of `answer` under this read's deadline: the answer's own lets the timer go once it is read.
+    const bounded = (answer: any, own: boolean): any => {
+        for (const name of BODY_READS) {
+            const held = answer[name];
+            if (typeof held !== 'function') continue;
+            // The body's own read, never another deadline's: an answer handed back twice is under this read's alone.
+            const body = held[BODY_READ] ?? held;
+            const reading = () => {
+                const r = within<any>(body.call(answer));
+                if (own) r.then(letGo, letGo);
+                return r;
+            };
+            (reading as any)[BODY_READ] = body;
+            answer[name] = reading;
+        }
+        const clone = answer.clone;
+        if (typeof clone === 'function') {
+            const original = clone[BODY_READ] ?? clone;
+            const copy = () => {
+                const made = original.call(answer);
+                return made === answer ? answer : bounded(made, false);
+            };
+            (copy as any)[BODY_READ] = original;
+            answer.clone = copy;
+        }
+        return answer;
+    };
+    let res: Response;
+    try {
+        res = await within(read(stop.signal));
+    } catch (e) {
+        letGo();
+        throw e;
+    }
+    return bounded(res, true);
+}
+
+/** Whether a 429 is the busy network's, not the node's own: read from a copy, so the caller's body is untouched. */
+async function answerIsBusy(res: Response): Promise<boolean> {
+    if (typeof res.clone !== 'function') return true;
+    const text = await res.clone().text().catch(() => '');
+    return isBusyAnswer(res.status, text);
 }
 
 /**
@@ -7917,30 +10927,15 @@ export async function recordOnboardingEvent(event: string, variant = ''): Promis
     }
 }
 
-// Vouch for a member at a level (1=-25, 2=-50, 3=-100). Signed POST — the server verifies the
-// actor holds the vouch capability and rejects self-vouch. Optimistically mirrors the vouch
-// locally so the badge/floor reflect immediately; applyDelta later reconciles from the server.
-export async function vouchMember(targetPubkey: string, level: 1 | 2 | 3 = 1): Promise<{ success: boolean }> {
-    const result = await _signedRequest('/api/profile/vouch', { targetPubkey, level });
-    try {
-        const identity = await loadIdentity();
-        if (identity) {
-            const database = await getDb();
-            await database.runAsync(
-                `UPDATE members SET elder_vouched_by = COALESCE(elder_vouched_by, ?) WHERE public_key = ?`,
-                [identity.publicKey, targetPubkey]
-            );
-        }
-    } catch {}
-    return result;
-}
-
-export async function toggleMessageReactionApi(messageId: string, authorPubkey: string, emoji: string) {
-    const anchorUrl = await AsyncStorage.getItem('beanpool_anchor_url');
+export async function toggleMessageReactionApi(messageId: string, authorPubkey: string, emoji: string, community?: ChatCommunity, groupId?: string) {
+    // The community the reaction goes to and its file, taken together (chatCopyForRequest): shown and sent in the same one.
+    // In place, only on a line of a direct chat that community's copy holds (#3305 review F1), or of the group `groupId` there (S6).
+    const here = await onlyLineInPlace(await chatCopyForRequest(community), messageId, groupId);
+    const anchorUrl = here.anchorUrl;
     if (!anchorUrl) throw new Error('Offline');
 
     // 1. Optimistic local update
-    const database = await getDb();
+    const database = here.database;
     const row = await database.getFirstAsync<any>('SELECT * FROM messages WHERE id=?', [messageId]);
     if (row) {
         let metadata: any = {};
@@ -7963,11 +10958,22 @@ export async function toggleMessageReactionApi(messageId: string, authorPubkey: 
     }
 
     // 2. Transmit to server via secure signed request
-    return _signedRequest('/api/messages/react', { messageId, authorPubkey, emoji });
+    return _signedRequest('/api/messages/react', { messageId, authorPubkey, emoji }, anchorUrl);
 }
 
-export async function acceptMarketplacePost(postId: string, buyerPublicKey: string, hours?: number) {
-    const res = await _signedRequest('/api/marketplace/posts/accept', { postId, buyerPublicKey, hours });
+/**
+ * Accept an Offer. A listing priced per week or per month is taken up as a standing deal (DESIGN-standing-deals-fable §2.2):
+ * `standing` is the payer's signed authorisation (utils/member-statements.ts signStandingStatement), and no hours go.
+ * A listing priced for each one (DESIGN-per-item-price-fable.md §3) is taken up for `hours` of them, or all of them, with the
+ * total the box showed (`item`: core itemTakeUpBox's send); the node refuses any other figure, and holds nothing then.
+ */
+export async function acceptMarketplacePost(
+    postId: string, buyerPublicKey: string, hours?: number, standing?: StandingStartBody,
+    item?: { itemOption: 'each' | 'lot'; expect_c: number },
+) {
+    const res = await _signedRequest('/api/marketplace/posts/accept', standing ? { postId, buyerPublicKey, standing }
+        : item ? { postId, buyerPublicKey, hours, itemOption: item.itemOption, expect_c: item.expect_c }
+        : { postId, buyerPublicKey, hours });
 
     // Await the local write: callers navigate into the chat as soon as this resolves,
     // and the chat screen reads the pending tx from local SQLite. The write itself is
@@ -7978,8 +10984,10 @@ export async function acceptMarketplacePost(postId: string, buyerPublicKey: stri
             const database = await getDb();
             const txId = res?.transaction?.id || null;
             console.log(`[Escrow] Offer accepted — txId=${txId}, postId=${postId}`);
-            const postParam = await database.getFirstAsync<{ repeatable: number }>('SELECT repeatable FROM posts WHERE id = ?', [postId]);
-            if (postParam?.repeatable !== 1) {
+            const postParam = await database.getFirstAsync<{ repeatable: number; price_type: string | null }>('SELECT repeatable, price_type FROM posts WHERE id = ?', [postId]);
+            // A listing priced for each one stays on the board under its deals, as the node keeps it: its count comes with the
+            // next read of it, never worked out here (a sync may have brought it already).
+            if (postParam?.repeatable !== 1 && postParam?.price_type !== 'each' && !item) {
                 await database.runAsync(
                     "UPDATE posts SET status = 'pending', accepted_by = ?, pending_transaction_id = ? WHERE id = ?",
                     [buyerPublicKey, txId, postId]
@@ -7992,8 +11000,8 @@ export async function acceptMarketplacePost(postId: string, buyerPublicKey: stri
                 const postRow = await database.getFirstAsync<{ title: string }>('SELECT title FROM posts WHERE id = ?', [postId]);
                 if (postRow) postTitle = postRow.title;
                 await database.runAsync(
-                    'INSERT OR REPLACE INTO marketplace_transactions (id, post_id, buyer_pubkey, seller_pubkey, credits, hours, status, created_at, cover_image, post_title) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)',
-                    [tx.id, tx.postId || postId, tx.buyerPublicKey || buyerPublicKey, tx.sellerPublicKey || null, tx.credits || 0, tx.hours || null, tx.status || 'pending', tx.createdAt || new Date().toISOString(), tx.coverImage || null, postTitle]
+                    'INSERT OR REPLACE INTO marketplace_transactions (id, post_id, buyer_pubkey, seller_pubkey, amount_c, hours, status, created_at, cover_image, post_title, standing_id, period_no, standing, item_option) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)',
+                    [tx.id, tx.postId || postId, tx.buyerPublicKey || buyerPublicKey, tx.sellerPublicKey || null, dealAmountColumn(tx), tx.hours || null, tx.status || 'pending', tx.createdAt || new Date().toISOString(), tx.coverImage || null, postTitle, tx.standingId ?? null, tx.periodNo ?? null, standingJsonOf(tx), itemOptionColumn(tx)]
                 );
             }
 
@@ -8012,37 +11020,103 @@ export async function acceptMarketplacePost(postId: string, buyerPublicKey: stri
     return res;
 }
 
-export async function completeMarketplaceTransaction(transactionId: string, confirmerPublicKey: string, finalHours?: number) {
-    const res = await _signedRequest('/api/marketplace/transactions/complete', { transactionId, confirmerPublicKey, finalHours });
-    console.log(`[Escrow] Server complete response: success=${res?.success}, txId=${res?.transaction?.id}`);
+/** A deal a money step is for (slice S6c): its own id, or a standing deal's. */
+type DealNamed = { tx: string } | { standing: string };
 
-    // Await the local write so callers (and any screen they navigate to) read a
-    // consistent status. The FIFO sync lock keeps this to milliseconds.
-    try {
-        await acquireSyncLock({ urgent: true }); // user just released credits — jump the sync queue
-        try {
-            const database = await getDb();
-            const postParam = await database.getFirstAsync<{ repeatable: number, id: string }>('SELECT id, repeatable FROM posts WHERE pending_transaction_id = ?', [transactionId]);
-            if (postParam && postParam.repeatable !== 1) {
-                await database.runAsync("UPDATE posts SET status = 'completed' WHERE pending_transaction_id = ?", [transactionId]);
+/** Whether the copy `database` reads holds that deal as `me`'s, one of its two sides. One that can't be read is not held. */
+async function holdsDealThrough(database: SQLite.SQLiteDatabase, me: string, deal: DealNamed): Promise<boolean> {
+    const [column, id] = 'tx' in deal ? ['id', deal.tx] : ['standing_id', deal.standing];
+    const row = await database.getFirstAsync(`SELECT id FROM marketplace_transactions WHERE ${column} = ? AND (buyer_pubkey = ? OR seller_pubkey = ?) LIMIT 1`, [id, me, me]).catch(() => null);
+    return !!row;
+}
+
+/** The deal steps on their way, by community, account, route and body: the same step asked again meanwhile is that one's answer. */
+const _dealStepsInFlight = new Map<string, Promise<{ res: any; here: ChatRequestCopy }>>();
+
+/**
+ * One step on a deal, asked of the deal's OWN community (slice S6c, scratch/fable-design/DESIGN-no-switch-messaging-fable.md §6):
+ * its address and its copy are taken together as the step begins (chatCopyForRequest), the request is signed for that address
+ * by `me`, the member it is for, and goes there or nowhere. Refused before anything is asked:
+ * - another account is on the phone than `me` (asked again by the signing, and `leaving` refuses an account on its way off);
+ * - `community` (a deal of a chat open in place) has no copy to open in place: a guest's look, a community taken off the phone,
+ *   a chat left (copyInPlaceFor), or its copy doesn't hold that deal as `me`'s; and, as the request leaves, its copy has closed.
+ * The same step asked twice at once (a double tap) is one request with one answer. A retry is a request for the same deal, which
+ * its server takes once: a release already made answers `alreadyCompleted` and pays nothing (engine/escrow.ts), a cancel moves a
+ * deal only from 'pending', a standing deal's stop and lowering only from what they name.
+ * `kept`: what it changes in that community's own file, once its server has said yes (`here.handle()`): never in another's, and
+ * nowhere once the phone has moved on (that community's next read brings it).
+ */
+async function dealStep(
+    community: ChatCommunity, me: string, deal: DealNamed, endpoint: string, payload: object,
+    kept?: (database: SQLite.SQLiteDatabase, here: ChatRequestCopy, res: any) => Promise<void>,
+): Promise<{ res: any; here: ChatRequestCopy }> {
+    const stays = accountStays();
+    const here = await chatCopyForRequest(community);
+    const identity = await loadIdentity();
+    if (!identity) throw new Error('No identity found. You must be logged in.');
+    if (identity.publicKey !== me) throw new Error(OTHER_ACCOUNT_SINCE_CHAT_OPENED_TEXT);
+    if (here.inPlace && !(await holdsDealThrough(here.database, me, deal))) throw new NoCopyInPlaceError();
+    const leaving = () => {
+        if (!stays()) throw new Error(OTHER_ACCOUNT_SINCE_CHAT_OPENED_TEXT);
+        if (here.inPlace && !here.openNow()) throw new NoCopyInPlaceError();
+    };
+    // No await from this look to the note below: of two taps at once, one asks. One that joins a step on its way gets that
+    // step's answer with its OWN copy: a tap in use beside one in place on the same file refreshes the balance and the
+    // screens in use as its own step would (#3363 N3).
+    const key = [here.file, me, endpoint, JSON.stringify(payload)].join('\n');
+    const running = _dealStepsInFlight.get(key);
+    if (running) return running.then(({ res }) => ({ res, here }));
+    const run = (async () => {
+        const res = await _signedRequest(endpoint, payload, { address: here.anchorUrl ?? '', leaving, signer: me });
+        if (kept) {
+            try {
+                await acquireSyncLock({ urgent: true }); // the member's own step: it jumps the sync queue
+                try {
+                    const database = stays() ? await here.handle() : null;
+                    if (database) await kept(database, here, res);
+                } finally {
+                    releaseSyncLock();
+                }
+            } catch (e) {
+                console.error(`[Escrow] ${endpoint}: this phone's copy was not updated:`, e);
             }
-            await database.runAsync("UPDATE marketplace_transactions SET status = 'completed', completed_at = ? WHERE id = ?", [new Date().toISOString(), transactionId]);
-
-            const buyerPubkey = res?.transaction?.buyerPublicKey || confirmerPublicKey;
-            const sellerPubkey = res?.transaction?.sellerPublicKey || null;
-            console.log(`[Escrow] Completing: buyer=${buyerPubkey?.slice(0,8)}, seller=${sellerPubkey?.slice(0,8)}, credits=${res?.transaction?.credits}`);
-
-            // Emit events so Ledger screen refreshes immediately
-            const { DeviceEventEmitter } = require('react-native');
-            DeviceEventEmitter.emit('transaction_completed');
-            DeviceEventEmitter.emit('sync_data_updated');
-        } finally {
-            releaseSyncLock();
         }
-    } catch(e) {
-        console.error('[Escrow] completeMarketplaceTransaction local update failed:', e);
-    }
+        return { res, here };
+    })().finally(() => _dealStepsInFlight.delete(key));
+    _dealStepsInFlight.set(key, run);
+    return run;
+}
 
+/**
+ * Tell the screens in use of a deal step the node has answered. It never throws: the step is done by then, and a refresh
+ * that fails must not report a release or a cancel the node took as refused (the member would tap again).
+ */
+function tellScreensOfDealStep(...events: string[]): void {
+    try {
+        const { DeviceEventEmitter } = require('react-native');
+        for (const e of events) DeviceEventEmitter.emit(e);
+    } catch (e: any) {
+        console.warn(`[Escrow] Could not tell the screens of a deal step: ${e?.message || e}`);
+    }
+}
+
+/** Release a deal's Beans (its payer). `community`: a deal of a chat open in place, asked of its own community ({@link dealStep}). */
+export async function completeMarketplaceTransaction(transactionId: string, confirmerPublicKey: string, finalHours?: number, community?: ChatCommunity) {
+    // Awaits the local write so callers (and any screen they navigate to) read a consistent status.
+    const { res, here } = await dealStep(community, confirmerPublicKey, { tx: transactionId }, '/api/marketplace/transactions/complete', { transactionId, confirmerPublicKey, finalHours }, async (database) => {
+        const postParam = await database.getFirstAsync<{ repeatable: number, id: string }>('SELECT id, repeatable FROM posts WHERE pending_transaction_id = ?', [transactionId]);
+        if (postParam && postParam.repeatable !== 1) {
+            await database.runAsync("UPDATE posts SET status = 'completed' WHERE pending_transaction_id = ?", [transactionId]);
+        }
+        await database.runAsync("UPDATE marketplace_transactions SET status = 'completed', completed_at = ? WHERE id = ?", [new Date().toISOString(), transactionId]);
+    });
+    console.log(`[Escrow] Server complete response: success=${res?.success}, txId=${res?.transaction?.id}`);
+    // The screens in use hear of a step in use (this caller's own copy, never a shared step's: #3363 N3), and so does the
+    // balance; a deal in place, or one the phone has moved on from, asks the community in use for none.
+    if (here.inPlace) return res;
+    // Emit events so Ledger screen refreshes immediately
+    tellScreensOfDealStep('transaction_completed', 'sync_data_updated');
+    if (!here.openNow()) return res;
     // Balance refreshes are network round-trips — keep them off the caller's critical path
     const buyerPubkey = res?.transaction?.buyerPublicKey || confirmerPublicKey;
     const sellerPubkey = res?.transaction?.sellerPublicKey || null;
@@ -8052,29 +11126,58 @@ export async function completeMarketplaceTransaction(transactionId: string, conf
     return res;
 }
 
-export async function cancelMarketplaceTransaction(transactionId: string, cancellerPublicKey: string) {
-    const res = await _signedRequest('/api/marketplace/transactions/cancel', { transactionId, cancellerPublicKey });
+/** Cancel a hold (either side): the Beans go back to the payer. `community`: as {@link completeMarketplaceTransaction}. */
+export async function cancelMarketplaceTransaction(transactionId: string, cancellerPublicKey: string, community?: ChatCommunity) {
+    const { res, here } = await dealStep(community, cancellerPublicKey, { tx: transactionId }, '/api/marketplace/transactions/cancel', { transactionId, cancellerPublicKey }, async (database) => {
+        const postParam = await database.getFirstAsync<{ repeatable: number }>('SELECT repeatable FROM posts WHERE pending_transaction_id = ?', [transactionId]);
+        if (postParam && postParam.repeatable !== 1) {
+            await database.runAsync("UPDATE posts SET status = 'active', accepted_by = NULL, pending_transaction_id = NULL WHERE pending_transaction_id = ?", [transactionId]);
+        }
+        await database.runAsync("UPDATE marketplace_transactions SET status = 'cancelled' WHERE id = ?", [transactionId]);
+    });
+    // As a release: the screens in use hear of this caller's own step in use.
+    if (!here.inPlace) tellScreensOfDealStep('sync_data_updated');
+    return res;
+}
 
+/**
+ * The deals between me and one person as a chat in place's own community answers them now (its GET /api/marketplace/transactions,
+ * the member's own list), written into that community's copy and nowhere else (slice S6c). Resolves to the deals it wrote, by
+ * id, each with what the node says of its listing (that copy may not hold the listing): the chat offers a money step only on
+ * one of those, read back from that copy ({@link getDealsBetween}). Null when there was no answer, or nowhere of that
+ * community's to keep it (the chat left, the phone switched, an account leaving): nothing then shows as that community's word.
+ * In use: nothing asked (the phone's own sync keeps those).
+ */
+export async function syncDealsBetween(myPubkey: string, peerPubkey: string, community: ChatCommunity): Promise<Map<string, { postAuthorPublicKey?: string | null; postType?: string | null; status?: string | null }> | null> {
+    if (!community) return null;
+    const stays = accountStays();
+    const controller = new AbortController();
+    const timeoutId = setTimeout(() => controller.abort(), 12000);
     try {
-        await acquireSyncLock({ urgent: true }); // user just cancelled the deal — jump the sync queue
+        const here = await chatCopyForRequest(community);
+        if (!here.inPlace || !here.anchorUrl || (await loadIdentity())?.publicKey !== myPubkey) return null;
+        const res = await signedGet(`/api/marketplace/transactions?publicKey=${encodeURIComponent(myPubkey)}&limit=200`, { signal: controller.signal, anchorUrl: here.anchorUrl });
+        const rows = res.ok ? await res.json() : null;
+        if (!Array.isArray(rows)) return null;
+        const pair = (a: unknown, b: unknown) => [String(a), String(b)].sort().join(' ');
+        const ours = rows.filter((r: any) => typeof r?.id === 'string' && r.id && typeof r.postId === 'string'
+            && pair(r.buyerPublicKey, r.sellerPublicKey) === pair(myPubkey, peerPubkey));
+        await acquireSyncLock({ urgent: true });
         try {
-            const database = await getDb();
-            const postParam = await database.getFirstAsync<{ repeatable: number }>('SELECT repeatable FROM posts WHERE pending_transaction_id = ?', [transactionId]);
-            if (postParam && postParam.repeatable !== 1) {
-                await database.runAsync("UPDATE posts SET status = 'active', accepted_by = NULL, pending_transaction_id = NULL WHERE pending_transaction_id = ?", [transactionId]);
-            }
-            await database.runAsync("UPDATE marketplace_transactions SET status = 'cancelled' WHERE id = ?", [transactionId]);
-
-            const { DeviceEventEmitter } = require('react-native');
-            DeviceEventEmitter.emit('sync_data_updated');
+            const database = stays() ? await here.handle() : null;
+            if (!database) return null;
+            for (const row of ours) await writeNodeDeal(database, row);
         } finally {
             releaseSyncLock();
         }
-    } catch(e) {
-        console.error('[Escrow] cancelMarketplaceTransaction local update failed:', e);
+        // Its status too: a step is offered only on a deal its copy holds as this answer says it is (#3363 N1).
+        return new Map(ours.map((r: any) => [r.id as string, { postAuthorPublicKey: r.postAuthorPublicKey ?? null, postType: r.postType ?? null, status: typeof r.status === 'string' ? r.status : null }]));
+    } catch (e: any) {
+        console.warn(`[Deals] Could not read the deals of a chat in place: ${e?.message || e}`);
+        return null;
+    } finally {
+        clearTimeout(timeoutId);
     }
-
-    return res;
 }
 
 export async function requestMarketplacePost(postId: string, buyerPublicKey: string, hours?: number) {
@@ -8091,8 +11194,8 @@ export async function requestMarketplacePost(postId: string, buyerPublicKey: str
                 const postRow = await database.getFirstAsync<{ title: string }>('SELECT title FROM posts WHERE id = ?', [postId]);
                 if (postRow) postTitle = postRow.title;
                 await database.runAsync(
-                    'INSERT OR REPLACE INTO marketplace_transactions (id, post_id, buyer_pubkey, seller_pubkey, credits, hours, status, created_at, cover_image, post_title) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)',
-                    [tx.id, tx.postId || postId, tx.buyerPublicKey || buyerPublicKey, tx.sellerPublicKey || null, tx.credits || 0, tx.hours || null, tx.status || 'requested', tx.createdAt || new Date().toISOString(), tx.coverImage || null, postTitle]
+                    'INSERT OR REPLACE INTO marketplace_transactions (id, post_id, buyer_pubkey, seller_pubkey, amount_c, hours, status, created_at, cover_image, post_title) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)',
+                    [tx.id, tx.postId || postId, tx.buyerPublicKey || buyerPublicKey, tx.sellerPublicKey || null, dealAmountColumn(tx), tx.hours || null, tx.status || 'requested', tx.createdAt || new Date().toISOString(), tx.coverImage || null, postTitle]
                 );
             }
         } finally {
@@ -8105,8 +11208,9 @@ export async function requestMarketplacePost(postId: string, buyerPublicKey: str
     return res;
 }
 
-export async function approveMarketplaceRequest(transactionId: string, authorPublicKey: string) {
-    const res = await _signedRequest('/api/marketplace/transactions/approve', { transactionId, authorPublicKey });
+/** Approve a request. On a Need priced per week or per month its author pays: `standing` is their signed authorisation (§4). */
+export async function approveMarketplaceRequest(transactionId: string, authorPublicKey: string, standing?: StandingStartBody) {
+    const res = await _signedRequest('/api/marketplace/transactions/approve', standing ? { transactionId, authorPublicKey, standing } : { transactionId, authorPublicKey });
     try {
         const database = await getDb();
         // The transaction becomes pending, and the post becomes pending unless repeatable.
@@ -8115,8 +11219,98 @@ export async function approveMarketplaceRequest(transactionId: string, authorPub
             await database.runAsync("UPDATE posts SET status = 'pending', pending_transaction_id = ? WHERE id = (SELECT post_id FROM marketplace_transactions WHERE id = ?)", [transactionId, transactionId]);
         }
         await database.runAsync("UPDATE marketplace_transactions SET status = 'pending' WHERE id = ?", [transactionId]);
+        const tx = res?.transaction;
+        if (tx?.standingId) {
+            await database.runAsync('UPDATE marketplace_transactions SET amount_c = ?, standing_id = ?, period_no = ?, standing = ? WHERE id = ?',
+                [dealAmountColumn(tx), tx.standingId, tx.periodNo ?? null, standingJsonOf(tx), transactionId]);
+        }
     } catch(e) {}
     return res;
+}
+
+/**
+ * The payer's standing authorisation for the community this phone is on (§6), as the web makes it: core's builder, through
+ * utils/member-statements.ts signStandingStatement, for the address every request here goes to.
+ */
+export async function signStandingStart(fields: StandingAuthorisationFields): Promise<StandingStartBody> {
+    const anchorUrl = await AsyncStorage.getItem('beanpool_anchor_url');
+    if (!anchorUrl) throw new Error('You are off-grid. Please connect to a BeanPool Node to perform this action.');
+    const identity = await loadIdentity();
+    if (!identity) throw new Error('No identity found. You must be logged in.');
+    const { signStandingStatement } = await import('./member-statements');
+    return signStandingStatement(anchorUrl, fields, identity.privateKey);
+}
+
+/**
+ * A step on a standing deal (the node reads the side from the signer). `me`: the member it is for; left out, the account on the
+ * phone. `community`: a standing deal of a chat open in place, asked of its own community (slice S6c, {@link dealStep}).
+ */
+async function standingDealStep(standingId: string, step: string, payload: object, me: string | undefined, community: ChatCommunity) {
+    const mine = me ?? (await loadIdentity())?.publicKey;
+    if (!mine) throw new Error('No identity found. You must be logged in.');
+    return (await dealStep(community, mine, { standing: standingId }, `/api/marketplace/standing/${encodeURIComponent(standingId)}/${step}`, payload)).res;
+}
+
+/** Stop a standing deal (either side): after the period already paid, or at once while it is short (in the grace). */
+export async function stopStandingDeal(standingId: string, me?: string, community?: ChatCommunity) {
+    return standingDealStep(standingId, 'stop', {}, me, community);
+}
+
+/**
+ * A short week (DESIGN-getting-paid-fable §3.1): the payee lowers one period alone, or the payer asks to pay less for it
+ * (the node reads the side from the signer). `changeId` is the app's UUID (core standingChangeId), the same on a retry.
+ */
+export async function lowerStandingPeriod(standingId: string, changeId: string, periodNo: number, beans_c: number, me?: string, community?: ChatCommunity) {
+    return standingDealStep(standingId, 'lower', { id: changeId, periodNo, beans_c }, me, community);
+}
+
+/** The payee answers the payer's open ask: yes, that period costs what was asked; no, it stays as it was. */
+export async function answerStandingAsk(standingId: string, changeId: string, yes: boolean, me?: string, community?: ChatCommunity) {
+    return standingDealStep(standingId, `lower/${encodeURIComponent(changeId)}/answer`, { yes }, me, community);
+}
+
+/** The payer takes their open ask back: nothing changes. */
+export async function withdrawStandingAsk(standingId: string, changeId: string, me?: string, community?: ChatCommunity) {
+    return standingDealStep(standingId, `lower/${encodeURIComponent(changeId)}/withdraw`, {}, me, community);
+}
+
+// ── Bills (DESIGN-getting-paid-fable §4; the node's routes/bills.ts), read and answered on the node, never kept here ──
+
+/** The signer's bills: those waiting on them (`toPay`) and those they sent (`sent`), newest first. Throws when unread. */
+export async function getBills(): Promise<{ toPay: BillView[]; sent: BillView[] }> {
+    const res = await signedGet('/api/bills');
+    if (!res.ok) throw Object.assign(new Error(`Server returned ${res.status}`), { status: res.status });
+    const body = await res.json();
+    return { toPay: Array.isArray(body?.toPay) ? body.toPay : [], sent: Array.isArray(body?.sent) ? body.sent : [] };
+}
+
+/** Pay one, at once and for good. `requestId` (core billPayRequestFor) is the same on a retry, so it is never paid twice. */
+export async function payBill(billId: string, requestId: string) {
+    return billRequest(`/api/bills/${encodeURIComponent(billId)}/pay`, { requestId });
+}
+
+/** Decline one, quietly: its sender is not told. */
+export async function declineBill(billId: string) {
+    return billRequest(`/api/bills/${encodeURIComponent(billId)}/decline`, {});
+}
+
+/** The sender takes back one not paid. */
+export async function withdrawBill(billId: string) {
+    return billRequest(`/api/bills/${encodeURIComponent(billId)}/withdraw`, {});
+}
+
+/** Report a bill to the community's owners, with the reason picked: the node declines it and names its sender. */
+export async function reportBill(billId: string, reason: string) {
+    return billRequest('/api/reports', { reason, targetBillId: billId });
+}
+
+/** A bill's write: the node's sentence when it refused in words (`message`), with its status kept, as the web's request(). */
+async function billRequest(endpoint: string, payload: object) {
+    try {
+        return await _signedRequest(endpoint, payload);
+    } catch (e: any) {
+        throw reportRefusal(e);
+    }
 }
 
 export async function rejectMarketplaceRequest(transactionId: string, authorPublicKey: string) {
@@ -8148,11 +11342,11 @@ export async function cancelMarketplaceRequest(transactionId: string, buyerPubli
  * child safety, "Child safety" goes as the reason, and the urgent alert fires as it would have with the words (#1938
  * confirmation 10, finding 1, the director's ruling (i)). The words still never leave.
  */
-async function reportReasonFor(id: string, reason: string): Promise<{ reason: string; wordsLeftOut?: ReportWordsLeftOut }> {
+async function reportReasonFor(id: string, reason: string, at?: SQLite.SQLiteDatabase): Promise<{ reason: string; wordsLeftOut?: ReportWordsLeftOut }> {
     const picked = REPORT_REASONS.find((r) => reason === r || reason.startsWith(`${r}: `));
     if (picked && !reason.slice(picked.length + 2).trim()) return { reason };
     try {
-        await refuseReadableIntoDm(id);
+        await refuseReadableIntoDm(id, at);
         return { reason };
     } catch (e) {
         const sendAs = reportKind(reason) === 'child safety' ? CHILD_SAFETY_REASON : picked ?? 'Other';
@@ -8188,48 +11382,39 @@ function reportRefusal(e: any): any {
 }
 
 
-export async function submitRating(raterPublicKey: string, targetPublicKey: string, rating: number, comment: string, transactionId?: string) {
-    const res = await _signedRequest('/api/ratings', { raterPubkey: raterPublicKey, targetPubkey: targetPublicKey, stars: rating, comment, transactionId });
-    if (res?.success && transactionId) {
-        await acquireSyncLock({ urgent: true }); // user just submitted a review — jump the sync queue
-        try {
-            const database = await getDb();
-            await database.withTransactionAsync(async () => {
-                await database.runAsync(`
-                    UPDATE marketplace_transactions 
-                    SET rated_by_buyer = CASE WHEN buyer_pubkey = ? THEN 1 ELSE rated_by_buyer END,
-                        rated_by_seller = CASE WHEN seller_pubkey = ? THEN 1 ELSE rated_by_seller END
-                    WHERE id = ?
-                `, [raterPublicKey, raterPublicKey, transactionId]);
-                console.log(`[Rating] Optimistically marked tx ${transactionId} as rated in local SQLite`);
+/** Rate the other side of a deal. `community`: a deal of a chat open in place, rated in its own community ({@link dealStep}). */
+export async function submitRating(raterPublicKey: string, targetPublicKey: string, rating: number, comment: string, transactionId?: string, community?: ChatCommunity) {
+    const { res } = await dealStep(community, raterPublicKey, { tx: transactionId ?? '' }, '/api/ratings', { raterPubkey: raterPublicKey, targetPubkey: targetPublicKey, stars: rating, comment, transactionId }, async (database, _here, answer) => {
+        if (!answer?.success || !transactionId) return;
+        await database.withTransactionAsync(async () => {
+            await database.runAsync(`
+                UPDATE marketplace_transactions
+                SET rated_by_buyer = CASE WHEN buyer_pubkey = ? THEN 1 ELSE rated_by_buyer END,
+                    rated_by_seller = CASE WHEN seller_pubkey = ? THEN 1 ELSE rated_by_seller END
+                WHERE id = ?
+            `, [raterPublicKey, raterPublicKey, transactionId]);
+            console.log(`[Rating] Optimistically marked tx ${transactionId} as rated in local SQLite`);
 
-                if (res.rating) {
-                    const r = res.rating;
-                    const stars = r.stars ?? r.rating;
-                    if (stars && stars >= 1 && stars <= 5 && r.id && r.targetPubkey && r.raterPubkey) {
-                        await database.runAsync(`
-                            INSERT OR REPLACE INTO ratings (id, target_pubkey, rater_pubkey, role, stars, comment, transaction_id, created_at)
-                            VALUES (?, ?, ?, ?, ?, ?, ?, ?)
-                        `, [
-                            r.id,
-                            r.targetPubkey,
-                            r.raterPubkey,
-                            r.role ?? 'provider',
-                            stars,
-                            r.comment ?? null,
-                            r.transactionId ?? r.transaction_id ?? null,
-                            r.createdAt ?? r.created_at ?? new Date().toISOString()
-                        ]);
-                        console.log(`[Rating] Inserted rating ${r.id} into local SQLite ratings table`);
-                    }
-                }
-            });
-        } catch (e) {
-            console.warn('[Rating] Local DB rating state update failed:', e);
-        } finally {
-            releaseSyncLock();
-        }
-    }
+            const r = answer.rating;
+            const stars = r?.stars ?? r?.rating;
+            if (r && stars && stars >= 1 && stars <= 5 && r.id && r.targetPubkey && r.raterPubkey) {
+                await database.runAsync(`
+                    INSERT OR REPLACE INTO ratings (id, target_pubkey, rater_pubkey, role, stars, comment, transaction_id, created_at)
+                    VALUES (?, ?, ?, ?, ?, ?, ?, ?)
+                `, [
+                    r.id,
+                    r.targetPubkey,
+                    r.raterPubkey,
+                    r.role ?? 'provider',
+                    stars,
+                    r.comment ?? null,
+                    r.transactionId ?? r.transaction_id ?? null,
+                    r.createdAt ?? r.created_at ?? new Date().toISOString()
+                ]);
+                console.log(`[Rating] Inserted rating ${r.id} into local SQLite ratings table`);
+            }
+        });
+    });
     return res;
 }
 
@@ -8485,7 +11670,8 @@ export interface MarketplaceTransaction {
     buyerCallsign?: string | null;
     sellerPublicKey: string;
     sellerCallsign?: string | null;
-    credits: number;
+    /** What the deal holds, whole hundredths of a Bean (the node's amount_c); null when the figure isn't one. */
+    amount_c: number | null;
     hours?: number | null;
     status: string;
     createdAt: string;
@@ -8499,11 +11685,32 @@ export interface MarketplaceTransaction {
     postAuthorPublicKey?: string;
     postRepeatable?: boolean;
     postLendable?: boolean;
+    /** A deal on an Offer priced for each one: 'each' (`hours` is how many) or 'lot' (all of them). Absent on every other deal. */
+    itemOption?: 'each' | 'lot';
+    /** A period of a standing deal, and on its current period's row the standing deal itself (standingOfRow; core StandingDealRow). */
+    standingId?: string | null;
+    periodNo?: number | null;
+    standingPhase?: StandingPhase | null;
+    /** Per period, whole hundredths of a Bean. */
+    standingBeans_c?: number | null;
+    standingUnit?: StandingPeriodUnit | null;
+    standingMaxPeriods?: number | null;
+    standingNextDueAt?: string | null;
+    standingStartsAt?: string | null;
+    standingShortSince?: string | null;
+    /** On an ended standing deal's current row: why it ended, who tapped Stop (if anyone) and when it ended (its History line). */
+    standingEndedReason?: string | null;
+    standingStoppedBy?: string | null;
+    standingEndedAt?: string | null;
+    standingStopped?: boolean;
+    /** A short week (core StandingDealRow): the period due's lowered amount, the payer's open ask, how many asks are left. */
+    standingDueBeans_c?: number | null;
+    standingAsk?: StandingAsk | null;
+    standingAsksLeft?: number | null;
 }
 
 export async function getMarketplaceTransactions(publicKey: string, filter?: { status?: string }, limit = 50, offset = 0): Promise<MarketplaceTransaction[]> {
-    const database = await getDb();
-    const anchorUrl = await AsyncStorage.getItem('beanpool_anchor_url') || '';
+    const { database, anchorUrl } = await chatCopyForRequest();
     let query = `
         SELECT mt.*, COALESCE(p.title, mt.post_title) as postTitle, p.photos as postPhotos, m1.callsign as buyerCallsign, m1.avatar_url as buyerAvatar, m2.callsign as sellerCallsign, m2.avatar_url as sellerAvatar,
                p.type as postType, p.author_pubkey as postAuthorPublicKey,
@@ -8534,9 +11741,7 @@ export async function getMarketplaceTransactions(publicKey: string, filter?: { s
                 if (arr.length > 0) coverImg = arr[0]; 
             } catch {}
         }
-        if (coverImg && coverImg.startsWith('/')) {
-            coverImg = `${anchorUrl}${coverImg}`;
-        }
+        if (coverImg) coverImg = photoOnCommunity(anchorUrl, coverImg);
         return {
             id: r.id, 
             postId: r.post_id, 
@@ -8545,7 +11750,7 @@ export async function getMarketplaceTransactions(publicKey: string, filter?: { s
             buyerCallsign: r.buyerCallsign, 
             sellerPublicKey: r.seller_pubkey, 
             sellerCallsign: r.sellerCallsign, 
-            credits: r.credits, 
+            amount_c: isHundredths(r.amount_c) ? r.amount_c : null,
             hours: typeof r.hours === 'number' ? r.hours : null,
             status: r.status, 
             createdAt: r.created_at, 
@@ -8559,6 +11764,8 @@ export async function getMarketplaceTransactions(publicKey: string, filter?: { s
             postAuthorPublicKey: r.postAuthorPublicKey || undefined,
             postRepeatable: r.postRepeatable != null ? Boolean(r.postRepeatable) : undefined,
             postLendable: r.postLendable != null ? Boolean(r.postLendable) : undefined,
+            ...(itemOptionColumn(r) ? { itemOption: itemOptionColumn(r)! } : {}),
+            ...standingOfRow(r),
         };
     });
 }
@@ -8573,7 +11780,7 @@ export async function getPledgeHistory(pubkey: string) {
     const database = await getDb();
     // Pledges are recorded as ledger transfers from the member to 'project_<id>'
     const rows = await database.getAllAsync<any>(
-        `SELECT t.id, t.amount, t.memo, t.timestamp,
+        `SELECT t.id, t.amount_c, t.memo, t.timestamp,
                 REPLACE(t.to_pubkey, 'project_', '') as project_id,
                 p.title as projectTitle
          FROM transactions t
@@ -8584,7 +11791,7 @@ export async function getPledgeHistory(pubkey: string) {
     );
     return rows.map(r => ({
         id: r.id,
-        amount: r.amount,
+        amount_c: r.amount_c,
         projectId: r.project_id,
         projectTitle: r.projectTitle || 'Community Project',
         timestamp: r.timestamp,
@@ -8599,10 +11806,11 @@ export async function getPledgeHistory(pubkey: string) {
  * out of 'pending' to 'completed' or 'cancelled', and a request turned down or left to expire never held any. The same
  * rule as the node's own ledger export (engine/audit.ts exportLedgerFor, its Pending_Trade rows).
  */
+/** In whole hundredths of a Bean: the deals' amount_c summed exactly (a deal with no figure counts nothing). */
 export async function getEscrowTotal(pubkey: string): Promise<number> {
     const database = await getDb();
     const rows = await database.getAllAsync<any>(
-        `SELECT COALESCE(SUM(credits), 0) as total
+        `SELECT COALESCE(SUM(amount_c), 0) as total
          FROM marketplace_transactions
          WHERE buyer_pubkey = ? AND status = 'pending'`,
         [pubkey]
@@ -8733,6 +11941,43 @@ export async function fetchFriendsFromServer(publicKey: string): Promise<any[]> 
     return [];
 }
 
+/**
+ * Everyone this member has chatted with in a chat of two on this phone, a Market chat too: "Add people I've chatted with and
+ * my friends" (private contacts C6, utils/contacts-former.ts), which links each of them by hand, and a linked contact is let
+ * in on every community this phone holds (let-in.ts). So only a chat the member took part in themselves counts, by the same
+ * rule let in once reads (core let-in.ts memberTookPart over {@link MEMBER_WROTE_SQL} and {@link MEMBER_ACCEPTED_SQL}: a line they wrote, or a request they accepted themselves; #3319
+ * review at 1697ff89, R2-F1, Marty 21 Nov 2026): never a chat only the other person wrote in, nor one opened by someone
+ * taking up the member's Offer, nor a request someone sent them that they haven't accepted. And only the key let in once
+ * takes from such a chat (core let-in.ts chatLetsInKey; #3319 final review, R3-F1): its pin's, else its one other person, nobody when
+ * its rows name several, never a key pinned before nor one on offer. Each with a card in this copy, and with `keys`, every
+ * key that chat knows them by (dm-blocked.ts dmPeerKeys), so a block under any of them holds (blocklist.ts
+ * withoutBlockedPeople, slice S7b). Throws when this copy or its DM pins can't be read: nobody is offered on a guess.
+ */
+export async function getChattedWithMembers(myPubkey: string): Promise<{ publicKey: string; callsign: string; keys: string[] }[]> {
+    const here = await chatCopyForRequest();
+    const pins = await dmPins.peekReadable(myPubkey, here.file);
+    const rows = await here.database.getAllAsync<{ id: string; keys: string | null; wrote: number; accepted: number }>(
+        `SELECT c.id AS id, ${otherKeysSql()} AS keys, ${MEMBER_WROTE_SQL('c')} AS wrote, ${MEMBER_ACCEPTED_SQL('c')} AS accepted FROM conversations c
+         WHERE c.type = 'dm' AND c.id IN (SELECT conversation_id FROM conversation_participants WHERE public_key = ?)
+           AND ${NOT_A_REQUEST_FOR_ME('c.request')}`,
+        [myPubkey, myPubkey, myPubkey, myPubkey]
+    );
+    const people = new Map<string, string[]>();
+    for (const row of rows) {
+        const chat = dmChatOfRow(row, pins);
+        const key = memberTookPart(chat) ? chatLetsInKey(chat, myPubkey) : null;
+        if (!key) continue;
+        const keys = dmPeerKeys(row.keys ?? '', pins ? dmPinFor(pins, String(row.id)) : null);
+        people.set(key, [...new Set([...(people.get(key) ?? []), ...keys])]);
+    }
+    if (people.size === 0) return [];
+    const cards = await here.database.getAllAsync<{ publicKey: string; callsign: string }>(
+        `SELECT public_key AS publicKey, callsign FROM members WHERE public_key IN (${[...people.keys()].map(() => '?').join(', ')})`,
+        [...people.keys()]
+    );
+    return cards.map((m) => ({ publicKey: m.publicKey, callsign: m.callsign, keys: people.get(m.publicKey) ?? [m.publicKey] }));
+}
+
 /** Get recent chat peers (for "Recents" section in contact picker) */
 export async function getRecentChatMembers(myPubkey: string, limit = 10): Promise<any[]> {
     const database = await getDb();
@@ -8765,8 +12010,7 @@ export async function getRecentChatMembers(myPubkey: string, limit = 10): Promis
  * explicitly not in v1 (§1, §5); when it arrives it gets an events section of its own, date first.
  */
 export async function getMemberPosts(pubkey: string) {
-    const database = await waitForInit();
-    const anchorUrl = await AsyncStorage.getItem('beanpool_anchor_url') || '';
+    const { database, anchorUrl } = await chatCopyForRequest();
     const rows = await database.getAllAsync<any>(`
         SELECT * FROM posts
         WHERE author_pubkey = ? AND status = 'active' AND COALESCE(type, '') != 'event'
@@ -8777,9 +12021,9 @@ export async function getMemberPosts(pubkey: string) {
         if (typeof r.photos === 'string') {
             try {
                 r.photos = JSON.parse(r.photos);
-                // Resolve relative photo paths against the active node (same as getPosts/getPost)
+                // Its photos' paths on this copy's own community (same as getPosts/getPost)
                 if (Array.isArray(r.photos)) {
-                    r.photos = r.photos.map((p: string) => p && p.startsWith('/') ? `${anchorUrl}${p}` : p);
+                    r.photos = r.photos.map((p: string) => photoOnCommunity(anchorUrl, p));
                 }
             } catch (e) { r.photos = []; }
         }
@@ -8921,10 +12165,11 @@ export interface GroupMemberItem {
  * Signed request helper supporting arbitrary HTTP methods (POST, PATCH, DELETE). `withStatus`: the thrown error also
  * carries the answer's `status`, and `unsaid` when the node gave no words of its own, so a screen can tell a refusal
  * (403, said in the node's words) from a blip. Opt-in: other callers' errors stay exactly as they were. `signal` lets the
- * caller give up on the request (the tool copy's, at its answer limit); without one, nothing changes.
+ * caller give up on the request (the tool copy's, at its answer limit); without one, nothing changes. `anchorUrl`: the
+ * community asked, when the caller needs to know which one answered (as signedGet's); left out, the one the phone is on now.
  */
-export async function signedRequestWithMethod(method: string, endpoint: string, payload?: any, opts?: { withStatus?: boolean; signal?: AbortSignal }) {
-    const anchorUrl = await AsyncStorage.getItem('beanpool_anchor_url');
+export async function signedRequestWithMethod(method: string, endpoint: string, payload?: any, opts?: { withStatus?: boolean; signal?: AbortSignal; anchorUrl?: string | null }) {
+    const anchorUrl = opts?.anchorUrl !== undefined ? opts.anchorUrl : await AsyncStorage.getItem('beanpool_anchor_url');
     if (!anchorUrl) throw new Error('You are off-grid. Please connect to a BeanPool Node.');
 
     const identity = await loadIdentity();
@@ -8933,7 +12178,7 @@ export async function signedRequestWithMethod(method: string, endpoint: string, 
     const bodyString = payload !== undefined ? JSON.stringify(payload) : '';
     const headers = await buildSignedHeaders(method, `${anchorUrl}${endpoint}`, bodyString, identity.privateKey, identity.publicKey);
 
-    const res = await fetch(`${anchorUrl}${endpoint}`, {
+    const ask = (signal: AbortSignal | undefined) => fetch(`${anchorUrl}${endpoint}`, {
         method,
         headers: {
             'Content-Type': 'application/json',
@@ -8942,8 +12187,11 @@ export async function signedRequestWithMethod(method: string, endpoint: string, 
             ...languageHeader(),
         },
         body: payload !== undefined ? bodyString : undefined,
-        ...(opts?.signal ? { signal: opts.signal } : {}),
+        ...(signal ? { signal } : {}),
     });
+    // A read with no budget of its own (every forum read, utils/forum.ts; its search; the label's) under the backstop, as
+    // signedGet's are; one its caller bounds with its own signal keeps that alone, as before.
+    const res = method === 'GET' && !opts?.signal ? await readWithDeadline(ask) : await ask(opts?.signal);
 
     if (!res.ok) {
         const errJson = await res.json().catch(() => ({}));
@@ -8951,6 +12199,9 @@ export async function signedRequestWithMethod(method: string, endpoint: string, 
         const error = new Error(words || `Request failed: ${res.status}`);
         // The node's code beside its sentence (a shop's `shop_deals_open`, say), so a screen can say what to do next.
         if (opts?.withStatus) Object.assign(error, { status: res.status }, words ? {} : { unsaid: true }, typeof errJson.code === 'string' ? { code: errJson.code } : {});
+        // The node's sentence when its body has one beside a code in `error` (`{ error: 'not_found', message: 'That forum post
+        // is not here any more.' }`), as _signedRequest carries it: a caller that says it reads it (utils/forum.ts forumRefusal).
+        if (opts?.withStatus && typeof errJson.message === 'string' && errJson.message.trim()) Object.assign(error, { nodeMessage: errJson.message.trim() });
         throw error;
     }
     return await res.json();
@@ -8963,13 +12214,21 @@ export async function fetchGroups(filter?: { category?: string; memberPubkey?: s
     if (filter?.search) params.set('q', filter.search);
 
     try {
-        const res = await signedGet(`/api/groups${params.toString() ? '?' + params.toString() : ''}`);
+        // The groups of the community asked, kept in its file only (chatCopyForRequest). Each names the asking account's
+        // role in it. An answer that lands after the phone switched community, or after that account left the phone, is
+        // neither kept (its role written as the next account's) nor shown: the copy in use's own groups are (ownListRead,
+        // #3309 review N2's class).
+        const here = await chatCopyForRequest();
+        const asked = ownListRead((await loadIdentity())?.publicKey);
+        const res = await signedGet(`/api/groups${params.toString() ? '?' + params.toString() : ''}`, { anchorUrl: here.anchorUrl });
         if (res.ok) {
             const data = await res.json();
-            if (Array.isArray(data)) {
+            const now = await asked.still();
+            if (Array.isArray(data) && now) {
                 // Update local cache
-                const database = await getDb();
-                const identity = await loadIdentity();
+                const database = await here.handle();
+                if (!database) return localGroups(filter);
+                const identity = now.identity;
                 for (const g of data) {
                     await database.runAsync(`
                         INSERT INTO groups (id, name, slug, description, avatar_url, category, created_by, join_policy, created_at, updated_at)
@@ -9015,7 +12274,11 @@ export async function fetchGroups(filter?: { category?: string; memberPubkey?: s
         console.warn('[Groups] Remote fetch failed, falling back to local DB:', e);
     }
 
-    // Local fallback
+    return localGroups(filter);
+}
+
+/** The groups this phone keeps for the community it is on now (fetchGroups' fallback when the node can't be asked). */
+async function localGroups(filter?: { category?: string; memberPubkey?: string; search?: string }): Promise<GroupItem[]> {
     const database = await getDb();
     let query = `
         SELECT g.*,
@@ -9061,23 +12324,65 @@ export async function fetchGroups(filter?: { category?: string; memberPubkey?: s
  * answers 503 with Retry-After, or the read failed): callers keep the roster they show and read it again next time,
  * never an empty one in its place.
  */
-export async function fetchGroupDetails(id: string): Promise<{ group: GroupItem; members: GroupMemberItem[] | null; rosterRefused?: boolean } | null> {
+export async function fetchGroupDetails(id: string, community?: ChatCommunity): Promise<{ group: GroupItem; members: GroupMemberItem[] | null; rosterRefused?: boolean } | null> {
     try {
-        const [groupRes, membersRes] = await Promise.all([
-            signedGet(`/api/groups/${encodeURIComponent(id)}`),
-            signedGet(`/api/groups/${encodeURIComponent(id)}/members`)
+        const anchorUrl = await groupAddressOf(id, community);
+        // Each body read straight after its own answer, never after the other read (#3376 decide): a busy network's wait on
+        // the group's read let the roster's deadline run out before its body was read, and the whole card went with it.
+        // A roster read that gives up (its deadline, no answer, a body that isn't the node's) is a roster not read: the card
+        // still shows without it (members null, which both group screens keep the roster they had for), never the whole
+        // card gone with it (#3376 max review N1).
+        const [groupRead, membersRead] = await Promise.all([
+            signedGet(`/api/groups/${encodeURIComponent(id)}`, { anchorUrl })
+                .then(async (res) => ({ ok: res.ok, body: res.ok ? await res.json() : null })),
+            signedGet(`/api/groups/${encodeURIComponent(id)}/members`, { anchorUrl })
+                .then(async (res) => ({
+                    ok: res.ok,
+                    body: res.ok ? await res.json() : null,
+                    // Where anyone can join in a minute, the roster is its members': anyone else is told to join (join_to_see).
+                    refusal: !res.ok && res.status === 403 ? await res.json().catch(() => null) : null,
+                }))
+                .catch((e: unknown) => {
+                    console.warn('[Groups] roster not read:', e);
+                    return { ok: false, body: null, refusal: null };
+                }),
         ]);
-        if (groupRes.ok) {
-            const group = await groupRes.json();
-            const members = membersRes.ok ? await membersRes.json() : null;
-            // Where anyone can join in a minute, the roster is its members': anyone else is told to join (join_to_see).
-            const refusal = !membersRes.ok && membersRes.status === 403 ? await membersRes.json().catch(() => null) : null;
-            return { group, members: Array.isArray(members) ? members : null, rosterRefused: refusal?.code === 'join_to_see' };
+        if (groupRead.ok) {
+            const members = membersRead.body;
+            return { group: groupRead.body, members: Array.isArray(members) ? members : null, rosterRefused: membersRead.refusal?.code === 'join_to_see' };
         }
     } catch (e) {
         console.warn('[Groups] Failed to fetch group detail:', e);
     }
     return null;
+}
+
+/**
+ * Who has been invited to a group and has not joined yet, and which of the viewer's own invitations were declined, as the
+ * node lets THIS member read them (a convenor every pending one, any other member the ones they made; the node decides,
+ * not this phone). Null when the node won't say (an older node, a refusal, no signal): the group's page then draws no list.
+ */
+export async function fetchGroupInvitations(groupId: string): Promise<GroupInvitations | null> {
+    try {
+        const res = await signedGet(`/api/groups/${encodeURIComponent(groupId)}/invitations`);
+        if (!res.ok) return null;
+        return readGroupInvitations(await res.json());
+    } catch (e) {
+        console.warn('[Groups] Failed to fetch the invitations:', e);
+        return null;
+    }
+}
+
+/**
+ * Takes back an invitation still open: a convenor's for anyone's, the sender's for their own (the node decides). Its own
+ * request, never the member removal (DELETE …/members/:pubkey): the list on screen may be minutes old, and if the person
+ * has accepted since, a removal would remove a member who just joined. The node withdraws only a row still invited and
+ * otherwise refuses, 409, saying they have joined (the thrown error carries those words). Nobody invited is in the chat,
+ * so no key changes and no epoch is made for it.
+ */
+export async function withdrawGroupInvitationApi(groupId: string, memberPubkey: string): Promise<boolean> {
+    const res = await signedRequestWithMethod('DELETE', `/api/groups/${encodeURIComponent(groupId)}/invitations/${encodeURIComponent(memberPubkey)}`);
+    return Boolean(res?.success);
 }
 
 export async function createGroupApi(groupData: {
@@ -9153,7 +12458,7 @@ export async function fetchGroupSuccession(groupId: string): Promise<GroupSucces
     if (!res.ok) {
         const txt = await res.text().catch(() => '');
         let message = `Could not read the lead vote (${res.status})`;
-        try { message = JSON.parse(txt)?.error || message; } catch { if (txt) message = txt; }
+        try { message = JSON.parse(txt)?.error || message; } catch { if (txt) message = refusalTextOf(res.status, txt, message); }
         throw new Error(message);
     }
     return await res.json();
@@ -9177,23 +12482,26 @@ export async function voteGroupSuccessionApi(groupId: string, proposalId: string
  * convenor's phone makes a key for everyone but the removed member, in the same request (§2.4). Leaving carries none:
  * the node marks the key stale and the next member to write makes a new one.
  */
-export async function leaveGroupApi(groupId: string, memberPubkey: string, onProgress?: (done: number, total: number) => void): Promise<boolean> {
-    const { nodeUrl, identity } = await groupKeyContext();
-    const ring = groupKeyring(nodeUrl, identity, groupId, groupKeyStore(nodeUrl));
+export async function leaveGroupApi(groupId: string, memberPubkey: string, onProgress?: (done: number, total: number) => void, community?: ChatCommunity): Promise<boolean> {
+    // `community`: the member's own leave of a group in place (slice S6). Anyone else's removal is that community's own page.
+    const { nodeUrl, identity, store, handle } = await groupContextFor(groupId, community);
+    if (community && memberPubkey !== identity.publicKey) throw new Error(SWITCHED_SINCE_CHAT_OPENED_TEXT);
+    const ring = groupKeyring(nodeUrl, identity, groupId, store);
     // Under the group's own id (lower-case), as its epochs are: a removal carries one (#1841 review, finding 3).
     const path = `/api/groups/${encodeURIComponent(ring.groupId)}/members/${encodeURIComponent(memberPubkey)}`;
     if (memberPubkey !== identity.publicKey) await refuseGroupKeysForDm(ring);
     const res = memberPubkey === identity.publicKey
-        ? await signedRequestWithMethod('DELETE', path)
-        : await removeWithEpoch(nodeUrl, identity, groupKeyStore(nodeUrl), groupId, memberPubkey, async (body) => {
+        ? await signedRequestWithMethod('DELETE', path, undefined, { anchorUrl: nodeUrl })
+        : await removeWithEpoch(nodeUrl, identity, store, groupId, memberPubkey, async (body) => {
             const bodyString = JSON.stringify(body);
             const headers = await buildSignedHeaders('DELETE', `${nodeUrl}${path}`, bodyString, identity.privateKey, identity.publicKey);
             return fetch(`${nodeUrl}${path}`, { method: 'DELETE', headers: { 'Content-Type': 'application/json', Accept: 'application/json', ...headers }, body: bodyString });
         }, onProgress ? { onProgress } : undefined);
     if (res?.success) {
         try {
-            const database = await getDb();
-            await database.runAsync('DELETE FROM group_members WHERE group_id = ? AND member_pubkey = ?', [groupId, memberPubkey]);
+            // In the file of the group's community only (nodeUrl, which the request went to): none once the phone switched.
+            const database = await handle();
+            if (database) await database.runAsync('DELETE FROM group_members WHERE group_id = ? AND member_pubkey = ?', [groupId, memberPubkey]);
         } catch (dbErr) {
             console.warn('[SQLite] Failed to remove group member locally:', dbErr);
         }
@@ -9243,17 +12551,56 @@ export async function fetchYourGroups(): Promise<import('./your-groups').YourCha
     return { items: Array.isArray(body?.items) ? body.items : [], totalUnread: Number(body?.totalUnread || 0) };
 }
 
+/**
+ * Another community's "Your groups" for its member (slice S6): one signed read of that community's own list, at the address
+ * the caller names (held-chats.ts: a community this phone holds as a member, never a guest's look), for Chat's rows there.
+ * Nothing is written to any copy; the groups and events it names are noted as that community's for this run ({@link holdsAsThread}). A
+ * picture its node stored is that community's, never the one in use's. Null: not asked, not answered, or the account left
+ * the phone meanwhile (ownListRead).
+ */
+export async function fetchHeldYourGroups(myPubkey: string, community: string, signal?: AbortSignal): Promise<import('./your-groups').YourChat[] | null> {
+    // Signed by the account on the phone: never by another that signed in since this one's list was wanted.
+    if ((await loadIdentity().catch(() => null))?.publicKey !== myPubkey) return null;
+    const asked = ownListRead(myPubkey);
+    try {
+        const res = await signedGet('/api/your-groups', { anchorUrl: community, signal });
+        if (!res.ok) return null;
+        const body = await res.json();
+        if (!(await asked.still()) || !Array.isArray(body?.items)) return null;
+        const items = (body.items as import('./your-groups').YourChat[]).filter((c) => c && typeof c.conversationId === 'string');
+        const there = `${myPubkey}\n${getDatabaseFilenameForNode(community)}`;
+        const groups = new Set(items.filter((c) => c.kind === 'group').map((c) => c.conversationId));
+        groupsListedThere.set(there, groups);
+        eventsListedThere.set(there, new Set(items.filter((c) => c.kind === 'event' && !groups.has(c.conversationId)).map((c) => c.conversationId)));
+        return items.map((c) => ({ ...c, avatarUrl: onCommunity(community, c.avatarUrl) }));
+    } catch (e: any) {
+        console.warn(`[Held] Could not read the groups of ${getDatabaseFilenameForNode(community)}: ${e?.message || e}`);
+        return null;
+    }
+}
+
 /** A group's chat as the member sees it. Throws the node's own message. */
-export async function getGroupChat(groupId: string, limit = 50, offset = 0): Promise<any> {
-    const res = await signedGet(`/api/groups/${encodeURIComponent(groupId)}/chat?limit=${limit}&offset=${offset}`);
+export async function getGroupChat(groupId: string, limit = 50, offset = 0, community?: ChatCommunity): Promise<any> {
+    // The community it is asked of, its address and its key memory, taken before the ask: what its answer says is kept there.
+    // None in use with no account or address on the phone: asked as any signed-out read is, and no locked answer is handed on.
+    const asked = await groupContextFor(groupId, community).catch((e) => { if (community) throw e; return null; });
+    const res = await signedGet(`/api/groups/${encodeURIComponent(groupId)}/chat?limit=${limit}&offset=${offset}`, { anchorUrl: asked?.nodeUrl });
     const body = await res.json().catch(() => ({}));
     // The status goes with it: 403 or 404 is the node refusing someone not in the group now, not a failed read. A phone that
     // held the group's keys then takes the group's opened photos off, as the words are no longer served to it (§2.4).
     if (!res.ok) {
-        if ((res.status === 403 || res.status === 404) && await isHeldGroupChat(groupId).catch(() => false)) await forgetGroupPhotos(groupId);
+        if ((res.status === 403 || res.status === 404) && asked && await ringOf(asked, groupId).holdsKeys().catch(() => false)) await forgetGroupPhotos(groupId);
         throw Object.assign(new Error(body?.error || 'Could not open this group chat.'), { status: res.status });
     }
+    if (chatIsLocked(body)) {
+        if (!asked) {
+            noteAnsweredLocked(groupId);
+            throw new Error('No identity found. You must be logged in.');
+        }
+        await noteGroupLocked(asked, groupId, community);
+    }
     forgetRemovedGroupPhotos(groupId, body?.messages);
+    forgetRemovedVoices(body?.messages);
     return body;
 }
 
@@ -9268,19 +12615,20 @@ export async function postGroupChatPhoto(
     groupId: string, photo: { dataUri: string; caption: string; clientId?: string; replyToId?: string | null },
     lock?: { after?: string | null; mentionCandidates?: { pubkey: string; callsign: string | null | undefined }[]; onProgress?: (done: number, total: number) => void },
 ): Promise<any> {
-    const { nodeUrl, identity } = await groupKeyContext();
-    const ring = groupKeyring(nodeUrl, identity, groupId, groupKeyStore(nodeUrl));
+    const asked = await groupContextFor(groupId, undefined);
+    const { nodeUrl, identity, store } = asked;
+    const ring = ringOf(asked, groupId);
     await refuseGroupKeysForDm(ring);
     try {
-        return await sendSealedGroupLine(nodeUrl, identity, groupKeyStore(nodeUrl), {
+        return await sendSealedGroupLine(nodeUrl, identity, store, {
             groupId, text: photo.caption, photo: photo.dataUri, clientId: photo.clientId || Crypto.randomUUID(), replyToId: photo.replyToId,
             after: lock?.after, mentionCandidates: lock?.mentionCandidates, progress: lock?.onProgress ? { onProgress: lock.onProgress } : undefined,
         });
     } catch (e) {
         // A 404 is an old node (no keys route) or a new one refusing this phone the group: never a reason to send it readable.
         if (e instanceof GroupKeysRequestError && e.status === 404) {
-            if (await ring.seenLocked()) throw await heldGroupRefusal(groupId);
-            if (await nodeChatIsUnlocked(groupId)) throw new GroupChatKeyError(GROUP_CHAT_OLD_NODE_NOTICE, 'refused');
+            if (await ring.seenLocked()) throw await heldGroupRefusal(asked, groupId);
+            if (await nodeChatIsUnlocked(asked, groupId)) throw new GroupChatKeyError(GROUP_CHAT_OLD_NODE_NOTICE, 'refused');
             throw new GroupChatKeyError(GROUP_CHAT_NOT_MEMBER_TEXT, 'not_member');
         }
         throw e;
@@ -9288,7 +12636,7 @@ export async function postGroupChatPhoto(
 }
 
 /**
- * Send a line in a group's chat. With `lock` (the chat is locked), or once this phone has held a key of this group
+ * Send a line in a group's chat. With `lock` (the chat is locked), or once this phone has held a key of this group or seen it locked
  * whatever the node's answer says (review of #1788, finding 4): sealed on this phone under the group's key
  * (utils/group-chat-lines.ts sendSealedGroupLine), or refused with a sentence. Otherwise a node from before locked chats,
  * which takes `{ text }` as it always did (§14.3).
@@ -9296,23 +12644,26 @@ export async function postGroupChatPhoto(
 export async function postGroupChatMessage(
     groupId: string, text: string, clientId?: string, replyToId?: string | null,
     lock?: { after?: string | null; mentionCandidates?: { pubkey: string; callsign: string | null | undefined }[]; onProgress?: (done: number, total: number) => void },
+    community?: ChatCommunity,
 ): Promise<any> {
-    const { nodeUrl, identity } = await groupKeyContext();
-    const ring = groupKeyring(nodeUrl, identity, groupId, groupKeyStore(nodeUrl));
-    await refuseGroupKeysForDm(ring);
-    if (lock || await isHeldGroupChat(groupId)) {
+    const asked = await groupContextFor(groupId, community);
+    const { nodeUrl, identity, store, at } = asked;
+    const ring = ringOf(asked, groupId);
+    await refuseGroupKeysForDm(ring, at);
+    const locks = await ring.locksSends();
+    if (locks || lock) {
         try {
-            return await sendSealedGroupLine(nodeUrl, identity, groupKeyStore(nodeUrl), {
+            return await sendSealedGroupLine(nodeUrl, identity, store, {
                 groupId, text, clientId: clientId || Crypto.randomUUID(), replyToId, after: lock?.after, mentionCandidates: lock?.mentionCandidates,
                 progress: lock?.onProgress ? { onProgress: lock.onProgress } : undefined,
             });
         } catch (e) {
-            if (e instanceof GroupKeysRequestError && e.status === 404 && await isHeldGroupChat(groupId)) throw await heldGroupRefusal(groupId);
+            if (e instanceof GroupKeysRequestError && e.status === 404 && (locks || await ring.seenLocked())) throw await heldGroupRefusal(asked, groupId, community);
             throw e;
         }
     }
-    await refuseReadableIntoDm(groupId);
-    return _signedRequest(`/api/groups/${encodeURIComponent(groupId)}/chat/message`, { text, clientId, replyToId: replyToId || undefined });
+    const to = await readableLineTo(asked, groupId);
+    return _signedRequest(`/api/groups/${encodeURIComponent(groupId)}/chat/message`, { text, clientId, replyToId: replyToId || undefined }, to);
 }
 
 /**
@@ -9393,22 +12744,71 @@ export async function newPhoneConfirmedNotes(before: Set<string> | null, groups:
     return noteConfirmations({ nodeUrl, identity, store: groupKeyStore(nodeUrl), groups: await historyGroups(nodeUrl, identity, groups), before });
 }
 
+/**
+ * This phone's chats with people in other communities, for one community (utils/outside-chat-store.ts): that community's own
+ * file only. Once the phone has switched to another community, every call throws rather than read the other file.
+ */
+export function outsideStore(nodeUrl: string): OutsideChatStore {
+    const file = getDatabaseFilenameForNode(nodeUrl);
+    return outsideChatStore(async () => {
+        const database = await getDb();
+        if (dbFileOf.get(database) !== file) throw new Error('This phone has switched community since this chat was opened.');
+        return database as any;
+    });
+}
+
+/**
+ * This phone's chats with people in other communities kept in `community`'s file, wherever the phone is set (slice S4,
+ * scratch/fable-design/DESIGN-no-switch-messaging-fable.md §3: "Same file, same rule, visible always"; no data moves). Each
+ * read and write goes through chatCopyForRequest(community), taken afresh for that statement: the copy in use while that
+ * community is the one in use, else its copy open in place (slice S2: a connection on that one file, only while a screen or a
+ * round holds it, enterChatInPlace ... leaveChatInPlace). So a write lands in that file only, a switch mid-way included (onto
+ * that community: the copy in use, the same file; away from it: its copy open in place, the same file), and when neither can
+ * be had (a chat left, a close under way, the copy gone) it throws and nothing is written anywhere.
+ */
+export function outsideStoreOf(community: string): OutsideChatStore {
+    const file = getDatabaseFilenameForNode(community);
+    return outsideChatStore(async () => {
+        const copy = await chatCopyForRequest(community);
+        if (copy.file !== file || dbFileOf.get(copy.database) !== file) throw new Error(SWITCHED_SINCE_CHAT_OPENED_TEXT);
+        return copy.database as any;
+    });
+}
+
+/**
+ * The forum's kept copies for one community (utils/forum-kept.ts): that community's own file only. Once the phone has switched
+ * to another community, every call throws rather than read or write the other file.
+ */
+export function forumKept(nodeUrl: string): ForumKeptStore {
+    const file = getDatabaseFilenameForNode(nodeUrl);
+    return forumKeptStore(async () => {
+        const database = await getDb();
+        if (dbFileOf.get(database) !== file) throw new Error('This phone has switched community since the forum was opened.');
+        return database as any;
+    });
+}
+
 const _groupKeyStores = new Map<string, GroupKeyStore>();
 /**
  * This phone's group key store for one community (SQLite, that community's own file: utils/group-chat-store.ts). It reads
  * and writes only that file: once the phone has switched to another community, every call throws (the keyring refuses,
  * GROUP_KEY_STORE_UNREAD_TEXT) rather than read the other file and take a held group for never held (confirmation 2 of
- * #1788, finding 1).
+ * #1788, finding 1). While a chat of that community is held in place (slice S6, chatsInPlaceHeld), it is that community's
+ * copy open in place, that same file; let go, it throws again. And it throws while an account is leaving the phone, or if one
+ * has begun to since the call (account-leaving.ts): nothing of the keys of an account that left is in a copy made since (N1).
  */
 export function groupKeyStore(nodeUrl: string): GroupKeyStore {
     const file = getDatabaseFilenameForNode(nodeUrl);
     let s = _groupKeyStores.get(file);
     if (!s) {
         s = sqliteGroupKeyStore(async () => {
-            const database = await getDb();
-            if (dbFileOf.get(database) !== file) throw new Error('This phone has switched community since this chat was opened.');
+            const stays = accountStays();
+            // A group's chat held in place (slice S6): its own community's copy, or the copy in use once the phone is there.
+            const database = chatsInPlaceHeld.has(file) ? (await chatCopyForRequest(nodeUrl)).database : await getDb();
+            if (dbFileOf.get(database) !== file) throw new Error(SWITCHED_SINCE_CHAT_OPENED_TEXT);
+            if (!stays()) throw new Error('an account is leaving this phone');
             return database as any;
-        });
+        }, file);
         _groupKeyStores.set(file, s);
     }
     return s;
@@ -9421,11 +12821,12 @@ export function groupKeyStore(nodeUrl: string): GroupKeyStore {
  * are asked strictly (§3.4 amendment 7 §3 iv, "refusing when unreadable"), as an unreadable list already refuses here:
  * pins that can't be read throw DmPinStoreError, so a pinned DM the node relists as a locked group while they can't be read
  * gets no keys, and so never becomes a held group that outranks its pin for good (#1938 confirmation 7, finding 1). A
- * group whose keys this phone holds never asks; a locked group it never held waits until the pins can be read.
+ * group whose keys this phone holds never asks; a locked group it never held waits until the pins can be read. `at` (slice
+ * S6): a group of a chat in place, whose own community's copy, pins and list are the ones asked.
  */
-async function refuseGroupKeysForDm(ring: GroupKeyring): Promise<void> {
-    if (await ring.seenLocked()) return;
-    if (await isKnownDmInAnySpelling(ring.groupId, { pinsMustRead: true })) throw new GroupChatKeyError(GROUP_KEYS_FOR_DM_TEXT, 'refused');
+async function refuseGroupKeysForDm(ring: GroupKeyring, at?: SQLite.SQLiteDatabase): Promise<void> {
+    if (await ring.holdsKeys()) return;
+    if (await isKnownDmInAnySpelling(ring.groupId, { pinsMustRead: true, at })) throw new GroupChatKeyError(GROUP_KEYS_FOR_DM_TEXT, 'refused');
 }
 
 /**
@@ -9435,8 +12836,8 @@ async function refuseGroupKeysForDm(ring: GroupKeyring): Promise<void> {
  * list's word alone: a DM the full list never took, relisted by the node as one of these chats while the pins couldn't be
  * read, opens in that chat's own screen, and its next line went out readable (#1938 confirmation 6, finding 1).
  */
-async function refuseReadableIntoDm(conversationId: string): Promise<void> {
-    if (await isKnownDmConversation(conversationId, { pinsMustRead: true })) throw new GroupChatKeyError(GROUP_KEYS_FOR_DM_TEXT, 'refused');
+async function refuseReadableIntoDm(conversationId: string, at?: SQLite.SQLiteDatabase): Promise<void> {
+    if (await isKnownDmConversation(conversationId, { pinsMustRead: true, at })) throw new GroupChatKeyError(GROUP_KEYS_FOR_DM_TEXT, 'refused');
 }
 
 async function groupKeyContext(): Promise<{ nodeUrl: string; identity: BeanPoolIdentity }> {
@@ -9447,10 +12848,55 @@ async function groupKeyContext(): Promise<{ nodeUrl: string; identity: BeanPoolI
     return { nodeUrl: anchorUrl.replace(/\/+$/, ''), identity };
 }
 
+/** Where a group's chat is read, sealed and sent ({@link groupContextFor}). */
+interface GroupContext {
+    nodeUrl: string;
+    identity: BeanPoolIdentity;
+    store: GroupKeyStore;
+    /** In place (slice S6): that community's copy, whose rows, pins and DM list guard the group's id. Undefined: the copy in use. */
+    at?: SQLite.SQLiteDatabase;
+    /** The copy a write after a network await reaches: that community's only, else null and nothing is written. */
+    handle(): Promise<SQLite.SQLiteDatabase | null>;
+    /** Whether no account has begun to leave the phone since it was asked (account-leaving.ts accountStays). */
+    stays(): boolean;
+}
+
+/**
+ * The community a group's chat lives in, for one call (slice S6): `community`'s own address, key store and copy, only for a
+ * group that community's copy or list holds ({@link onlyThreadInPlace}; refused before anything is asked otherwise); left
+ * out, the community in use, as before. `kinds`: an event's chat, or either, instead.
+ */
+async function groupContextFor(groupId: string, community: ChatCommunity, kinds: readonly ThreadKind[] = ['group']): Promise<GroupContext> {
+    if (!community) {
+        const stays = accountStays();
+        const { nodeUrl, identity } = await groupKeyContext();
+        return { nodeUrl, identity, store: groupKeyStore(nodeUrl), handle: () => copyStillFor(getDatabaseFilenameForNode(nodeUrl)), stays };
+    }
+    return groupContextAt(await onlyThreadInPlace(await chatCopyForRequest(community), groupId, kinds));
+}
+
+/** A chat request's copy as a group's context: the one community the request goes to, its key store and its copy. */
+async function groupContextAt(here: ChatRequestCopy): Promise<GroupContext> {
+    const stays = accountStays();
+    if (!here.anchorUrl) throw new Error('You are off-grid. Please connect to a BeanPool Node.');
+    const identity = await loadIdentity();
+    if (!identity) throw new Error('No identity found. You must be logged in.');
+    const nodeUrl = here.anchorUrl.replace(/\/+$/, '');
+    return { nodeUrl, identity, store: groupKeyStore(nodeUrl), at: here.inPlace ? here.database : undefined, handle: here.handle, stays };
+}
+
+/** A group's keyring in the community `asked` was taken for (shared for the session). */
+const ringOf = (asked: GroupContext, groupId: string): GroupKeyring => groupKeyring(asked.nodeUrl, asked.identity, groupId, asked.store);
+
+/** The address a group's read goes to (`kinds`: an event's): `community`'s own in place (only for a chat held there), else the one in use (undefined). */
+async function groupAddressOf(groupId: string, community: ChatCommunity, kinds?: readonly ThreadKind[]): Promise<string | undefined> {
+    return community ? (await groupContextFor(groupId, community, kinds)).nodeUrl : undefined;
+}
+
 /** One group's keyring on this node, for this identity (shared for the session: the opened keys with it). */
-export async function groupKeyringFor(groupId: string): Promise<GroupKeyring> {
-    const { nodeUrl, identity } = await groupKeyContext();
-    return groupKeyring(nodeUrl, identity, groupId, groupKeyStore(nodeUrl));
+export async function groupKeyringFor(groupId: string, community?: ChatCommunity): Promise<GroupKeyring> {
+    const { nodeUrl, identity, store } = await groupContextFor(groupId, community);
+    return groupKeyring(nodeUrl, identity, groupId, store);
 }
 
 /**
@@ -9458,9 +12904,10 @@ export async function groupKeyringFor(groupId: string): Promise<GroupKeyring> {
  * GROUP_KEYS_FOR_DM_TEXT for a conversation this phone knows as a DM and never held a group's keys for, so no key is
  * synced onto a known DM's id whichever route drew the screen (#1815 review E3b, made structural; #1841 review, finding 1).
  */
-export async function groupScreenKeyringFor(groupId: string): Promise<GroupKeyring> {
-    const ring = await groupKeyringFor(groupId);
-    await refuseGroupKeysForDm(ring);
+export async function groupScreenKeyringFor(groupId: string, community?: ChatCommunity): Promise<GroupKeyring> {
+    const { nodeUrl, identity, store, at } = await groupContextFor(groupId, community);
+    const ring = groupKeyring(nodeUrl, identity, groupId, store);
+    await refuseGroupKeysForDm(ring, at);
     return ring;
 }
 
@@ -9469,12 +12916,13 @@ export async function getEnterpriseChat(treasury: string, limit = 50): Promise<a
     const res = await signedGet(`/api/enterprise/${encodeURIComponent(treasury)}/thread?limit=${limit}`);
     const body = await res.json().catch(() => ({}));
     if (!res.ok) throw new Error(body?.error || 'Could not open this enterprise chat.');
+    if (chatIsLocked(body)) noteAnsweredLocked(treasury);
     return body;
 }
 
 export async function postEnterpriseChatMessage(treasury: string, text: string, clientId?: string): Promise<any> {
-    await refuseReadableIntoDm(treasury);
-    return _signedRequest(`/api/enterprise/${encodeURIComponent(treasury)}/thread/message`, { text, clientId });
+    const to = await readableChatAddress(treasury);
+    return _signedRequest(`/api/enterprise/${encodeURIComponent(treasury)}/thread/message`, { text, clientId }, to);
 }
 
 /**
@@ -9509,8 +12957,11 @@ export async function getInvitablePeople(options?: { membersOnDemand?: boolean }
  * Mute one chat for 8 hours, a week or always, or unmute it (groups decision 12). Works for a DM as well
  * as a group-like chat, so the ⋮ menu is the same menu in both.
  */
-export async function muteChatApi(conversationId: string, duration: '8h' | '1w' | 'always' | 'off'): Promise<any> {
-    const res = await _signedRequest('/api/messages/mute', { conversationId, duration });
+export async function muteChatApi(conversationId: string, duration: '8h' | '1w' | 'always' | 'off', community?: ChatCommunity): Promise<any> {
+    // Kept by the chat's own community (slice S2: a chat open in place is muted there, by its own server), and in place only
+    // a direct chat or (slice S6) a group's or an event's that community holds (#3305 review F1): nothing asked or remembered for any other id.
+    const here = await onlyChatInPlace(await chatCopyForRequest(community), conversationId);
+    const res = await _signedRequest('/api/messages/mute', { conversationId, duration }, here.anchorUrl);
     rememberChatMute(conversationId, duration === 'off' ? null : (res?.mute ?? { conversationId, mutedUntil: null, always: duration === 'always' }));
     return res;
 }
@@ -9541,14 +12992,18 @@ export function getKnownChatMute(conversationId: string): import('./your-groups'
  * A convenor removing SOMEBODY ELSE'S message is the separate call below; the two are told apart by
  * `metadata.removedBy`.
  */
-export async function deleteMessageApi(messageId: string): Promise<any> {
-    const res = await _signedRequest('/api/messages/delete', { messageId });
+export async function deleteMessageApi(messageId: string, community?: ChatCommunity, groupId?: string): Promise<any> {
+    // Asked of the community whose file holds the line, and mirrored there only (chatCopyForRequest). In place, only a line
+    // of a direct chat that community's copy holds (#3305 review F1), or of the group `groupId` there (slice S6).
+    const here = await onlyLineInPlace(await chatCopyForRequest(community), messageId, groupId);
+    const res = await _signedRequest('/api/messages/delete', { messageId }, here.anchorUrl);
     // Mirror the tombstone locally at once (a DM's row is on this phone) so the bubble changes under the
-    // finger rather than at the next 3s poll. A group chat has no local row and simply re-reads.
+    // finger rather than at the next 3s poll. A group chat has no local row and simply re-reads. Once the phone has
+    // switched community meanwhile, nothing is mirrored: that community's next sync brings the tombstone.
     try {
-        const database = await getDb();
-        const row = await database.getFirstAsync<any>('SELECT metadata, author_pubkey FROM messages WHERE id = ?', [messageId]);
-        if (row) {
+        const database = await here.handle();
+        const row = !database ? null : await database.getFirstAsync<any>('SELECT metadata, author_pubkey FROM messages WHERE id = ?', [messageId]);
+        if (row && database) {
             let meta: any = {};
             if (row.metadata) { try { meta = JSON.parse(row.metadata) || {}; } catch { meta = {}; } }
             delete meta.reactions; delete meta.mentions; delete meta.replyToId;
@@ -9568,23 +13023,26 @@ export async function deleteMessageApi(messageId: string): Promise<any> {
 }
 
 /** A convenor removes somebody else's message from a group chat. Unchanged endpoint, now reachable from the chat. */
-export async function removeGroupChatMessage(groupId: string, messageId: string): Promise<any> {
-    return _signedRequest(`/api/groups/${encodeURIComponent(groupId)}/chat/remove`, { messageId });
+export async function removeGroupChatMessage(groupId: string, messageId: string, community?: ChatCommunity): Promise<any> {
+    return _signedRequest(`/api/groups/${encodeURIComponent(groupId)}/chat/remove`, { messageId }, await groupAddressOf(groupId, community));
 }
 
 /**
  * Report one line of a direct message to the community's moderators (core dm-line-report.ts): the sealed line as this phone
  * holds it, its sender's signature, and `words`, what it reads as here. No key goes, and nothing else of the chat.
  */
-export async function reportDmLine(conversationId: string, messageId: string, words: string, reason: string): Promise<any> {
-    const database = await getDb();
-    const row = await database.getFirstAsync<any>('SELECT ciphertext, nonce, metadata FROM messages WHERE id = ?', [messageId]);
-    if (!row) throw new Error('Message not found');
+export async function reportDmLine(conversationId: string, messageId: string, words: string, reason: string, community?: ChatCommunity): Promise<any> {
+    // `community`: a request or chat of another community this phone holds (slice S3): the line is read from that
+    // community's copy, only a line of a direct chat it holds (#3305 review F1), and the report goes to its moderators.
+    // Left out: the community in use, its copy and address taken together (chatCopyForRequest).
+    const here = await onlyLineInPlace(await onlyDmInPlace(await chatCopyForRequest(community), conversationId), messageId);
+    const row = await here.database.getFirstAsync<any>('SELECT ciphertext, nonce, metadata, conversation_id FROM messages WHERE id = ?', [messageId]);
+    if (!row || (here.inPlace && row.conversation_id !== conversationId)) throw new Error('Message not found');
     try {
         return await _signedRequest('/api/messages/report', {
             messageId, reason,
-            disclosure: dmLineDisclosureFor({ ciphertext: row.ciphertext, nonce: row.nonce, conversationId, metadata: row.metadata }, words),
-        });
+            disclosure: dmLineDisclosureFor({ ciphertext: row.ciphertext, nonce: row.nonce, conversationId }, words),
+        }, here.anchorUrl);
     } catch (e: any) {
         throw reportRefusal(e);
     }
@@ -9597,11 +13055,11 @@ export async function reportDmLine(conversationId: string, messageId: string, wo
  * can't let them (reportReasonFor, case 14): then the picked reason goes alone, and `wordsLeftOut` says why for the
  * "Reported" dialog (reportedAlertBody).
  */
-export async function reportGroupChatLine(groupId: string, messageId: string, view: GroupLineView | null | undefined, reason: string): Promise<any> {
-    const { nodeUrl, identity } = await groupKeyContext();
-    await refuseGroupKeysForDm(groupKeyring(nodeUrl, identity, groupId, groupKeyStore(nodeUrl)));
-    const sending = await reportReasonFor(groupId, reason);
-    const res = await reportSealedGroupLine(nodeUrl, identity, groupKeyStore(nodeUrl), { groupId, messageId, view, reason: sending.reason });
+export async function reportGroupChatLine(groupId: string, messageId: string, view: GroupLineView | null | undefined, reason: string, community?: ChatCommunity): Promise<any> {
+    const { nodeUrl, identity, store, at } = await groupContextFor(groupId, community);
+    await refuseGroupKeysForDm(groupKeyring(nodeUrl, identity, groupId, store), at);
+    const sending = await reportReasonFor(groupId, reason, at);
+    const res = await reportSealedGroupLine(nodeUrl, identity, store, { groupId, messageId, view, reason: sending.reason });
     return sending.wordsLeftOut ? { ...res, wordsLeftOut: sending.wordsLeftOut } : res;
 }
 
@@ -9610,25 +13068,26 @@ export async function reportGroupChatLine(groupId: string, messageId: string, vi
  * whatever the node now says (director's decision b): sealed under the line's own epoch (utils/group-chat-lines.ts), or
  * refused. Only a node from before locked chats, which this phone never saw locked, takes base64 `plaintext-v1`.
  */
-export async function editThreadMessage(messageId: string, newText: string, line: { groupId: string; metadata: any; locked: boolean }): Promise<any> {
-    const { nodeUrl, identity } = await groupKeyContext();
-    const ring = groupKeyring(nodeUrl, identity, line.groupId, groupKeyStore(nodeUrl));
-    await refuseGroupKeysForDm(ring);
-    if (line.locked || await isHeldGroupChat(line.groupId)) {
+export async function editThreadMessage(messageId: string, newText: string, line: { groupId: string; metadata: any; locked: boolean }, community?: ChatCommunity): Promise<any> {
+    const asked = await groupContextFor(line.groupId, community);
+    const { nodeUrl, identity, store, at } = asked;
+    const ring = ringOf(asked, line.groupId);
+    await refuseGroupKeysForDm(ring, at);
+    if (await ring.locksSends() || line.locked) {
         try {
-            return await editSealedGroupLine(nodeUrl, identity, groupKeyStore(nodeUrl), { groupId: line.groupId, messageId, metadata: line.metadata, text: newText });
+            return await editSealedGroupLine(nodeUrl, identity, store, { groupId: line.groupId, messageId, metadata: line.metadata, text: newText });
         } catch (e) {
             // Only the edit route answers 404 here (a keys sync that fails is retried as "no key"): the line, not the keys.
-            if (e instanceof GroupKeysRequestError && e.status === 404) throw await editRefusal(line.groupId);
+            if (e instanceof GroupKeysRequestError && e.status === 404) throw await editRefusal(asked, line.groupId, community);
             throw e;
         }
     }
-    await refuseReadableIntoDm(line.groupId);
+    const to = await readableLineTo(asked, line.groupId);
     return _signedRequest('/api/messages/edit', {
         messageId,
         ciphertext: encodeBase64(encodeUtf8(newText)),
         nonce: 'plaintext-v1',
-    });
+    }, to);
 }
 
 /**
@@ -9656,8 +13115,10 @@ export async function getGroupActiveMembers(id: string): Promise<GroupMemberItem
  * it is not throttled — callers send it only when there is something new to read — and it resolves once the node
  * has it, so "Your groups" can drop the count knowing a later refresh agrees.
  */
-export async function markThreadReadOnNode(conversationId: string, myPubkey: string): Promise<void> {
-    markConversationReadLocally(conversationId, myPubkey).catch(() => { });
-    await _signedRequest('/api/messages/mark-read', { pubkey: myPubkey, conversationId });
+export async function markThreadReadOnNode(conversationId: string, myPubkey: string, community?: ChatCommunity): Promise<void> {
+    // In place (slice S6): only a group or an event held there, marked on its own server; its row's count is that server's own list's.
+    const anchorUrl = await groupAddressOf(conversationId, community, ['group', 'event']);
+    if (!community) markConversationReadLocally(conversationId, myPubkey, community).catch(() => { });
+    await _signedRequest('/api/messages/mark-read', { pubkey: myPubkey, conversationId }, anchorUrl);
 }
 

@@ -6,13 +6,25 @@ import type { BeanPoolIdentity } from '../lib/identity';
 import * as api from '../lib/api';
 import type { MarketplacePost } from '../lib/api';
 import L from 'leaflet';
-import { BRAND_COLOURS, MAP_TAP_CAP_ZOOM, STACK_LIST_SHARE, STACK_REST_MS, livePostChange, pseudoLocalise, setLanguage, zoneLabelFor } from '@beanpool/core';
+import { BRAND_COLOURS, MAP_TAP_CAP_ZOOM, STACK_LIST_SHARE, STACK_REST_MS, formatDate, formatHundredths, livePostChange, pseudoLocalise, setLanguage, zoneLabelFor } from '@beanpool/core';
+import fs from 'node:fs';
+import path from 'node:path';
 import { loadEnabledPeers } from '../lib/peer-prefs';
 import { routeLivePostChange, resetLivePostsForTest } from '../lib/live-posts';
 import { resetCommunityInfoOnce } from '../lib/visitor-lobby-gate';
 import { getProfileStatus } from '../lib/profile-status';
+import { peekGiftMoment, showGiftMoment } from '../lib/gift-moment';
+import { GiftMomentHost } from '../components/GiftCard';
+import type { ComposerDraft } from '../tools/builder';
+import { keepComposerPost, type KeptPost } from '../lib/composer-draft';
 
 vi.mock('leaflet.markercluster', () => ({}));
+// Make this a Need (forum slice F9): the Need the composer posts is linked to its topic through lib/forum.
+const forumLinks = vi.hoisted(() => ({ link: null as null | ((...a: unknown[]) => Promise<unknown>) }));
+vi.mock('../lib/forum', async (orig) => ({
+    ...(await orig<typeof import('../lib/forum')>()),
+    linkForumThing: vi.fn((...a: unknown[]) => (forumLinks.link ? forumLinks.link(...a) : Promise.resolve({}))),
+}));
 
 const mockCreatedMarkers: Array<{ coords: [number, number]; opts: any; listeners: Record<string, (...args: any[]) => any>; addTo?: any }> = [];
 
@@ -155,7 +167,7 @@ describe('MapPage Enterprise Location Pins (Slice 6, docs/the-commons.md §2.2)'
         vi.spyOn(api, 'getTreasuries').mockResolvedValue({ treasuries: [] });
         vi.spyOn(api, 'getGroups').mockResolvedValue([]);
         vi.spyOn(api, 'getNodeConfig').mockResolvedValue({} as any);
-        vi.spyOn(api, 'getBalance').mockResolvedValue({ balance: 0, isBlockedFromTrading: false } as any);
+        vi.spyOn(api, 'getBalance').mockResolvedValue({ balance_c: 0, isBlockedFromTrading: false } as any);
         vi.spyOn(api, 'getReachablePeers').mockResolvedValue({ peers: [] });
         vi.spyOn(api, 'getEnterpriseMapPins').mockResolvedValue({
             enterprises: [
@@ -342,7 +354,7 @@ describe('MapPage Enterprise Location Pins (Slice 6, docs/the-commons.md §2.2)'
 describe('MapPage: guest balance and the pages that open over the map', () => {
     const post = {
         id: 'post-eggs', type: 'offer', category: 'food', title: 'A dozen eggs', description: 'Fresh',
-        credits: 12, priceType: 'fixed', authorPublicKey: 'author-pk', authorCallsign: 'Bob',
+        price_c: 1200, priceType: 'fixed', authorPublicKey: 'author-pk', authorCallsign: 'Bob',
         createdAt: '2026-09-17T00:00:00.000Z', active: true, status: 'active', repeatable: true,
         lat: -28.5495, lng: 153.5005,
     };
@@ -355,7 +367,7 @@ describe('MapPage: guest balance and the pages that open over the map', () => {
         vi.spyOn(api, 'getTreasuries').mockResolvedValue({ treasuries: [] });
         vi.spyOn(api, 'getGroups').mockResolvedValue([]);
         vi.spyOn(api, 'getNodeConfig').mockResolvedValue({} as any);
-        vi.spyOn(api, 'getBalance').mockResolvedValue({ balance: 0, isBlockedFromTrading: false } as any);
+        vi.spyOn(api, 'getBalance').mockResolvedValue({ balance_c: 0, isBlockedFromTrading: false } as any);
         vi.spyOn(api, 'getReachablePeers').mockResolvedValue({ peers: [] });
         vi.spyOn(api, 'getEnterpriseMapPins').mockResolvedValue({ enterprises: [] });
     });
@@ -416,7 +428,7 @@ describe('MapPage: guest balance and the pages that open over the map', () => {
 
     it('a member\'s copy of a listing: its price at home in words, never "0B", and no author', async () => {
         vi.spyOn(api, 'getMarketplacePosts').mockResolvedValue([{
-            ...post, credits: 0, authorPublicKey: 'hidden', authorCallsign: '', shownCopy: true, shownPrice: '20 fixed',
+            ...post, price_c: 0, authorPublicKey: 'hidden', authorCallsign: '', shownCopy: true, shownPrice: '2000 fixed',
             shownFrom: { host: 'mullum.example.org', postId: 'h1', name: 'Mullumbimby', url: 'https://mullum.example.org', door: 'ask' },
         }] as any);
         let view: ReturnType<typeof render> | undefined;
@@ -426,7 +438,9 @@ describe('MapPage: guest balance and the pages that open over the map', () => {
         await waitFor(() => expect(mockCreatedMarkers.some(m => m.opts?.className?.includes('custom-map-pin'))).toBe(true));
         act(() => { mockCreatedMarkers.find(m => m.opts?.className?.includes('custom-map-pin'))!.listeners['click']?.(); });
         const preview = await view!.findByTestId('map-preview-card');
-        expect(view!.getByTestId('map-copy-line')).toHaveTextContent("20 Beans in Mullumbimby · You can't buy or take this until Mullumbimby welcomes you.");
+        // The pin card is the Market's list card (M1): the copy's line is the list card's, and there is no price.
+        expect(within(preview).getByTestId('listing-copy-line')).toHaveTextContent("20 Beans in Mullumbimby · You can't buy or take this until Mullumbimby welcomes you.");
+        expect(within(preview).queryByTestId('listing-list-price')).toBeNull();
         expect(preview.textContent).not.toMatch(/0B/);
     });
 
@@ -475,7 +489,9 @@ describe('MapPage: guest balance and the pages that open over the map', () => {
         expect(cardClasses).toContain('w-[calc(100%-2rem)]');
     });
 
-    it('the member map preview places the price beside the title and does not collide with the close button', async () => {
+    // The pin card is the Market's list card (M1, DESIGN-card-style-box-fable.md §1.2): the price is at the far end of the chip
+    // row above the title, as on the Market, and that row keeps room at its end for the ✕, which sits beside the card's tap target.
+    it('the member map preview places the price at the end of the chip row and keeps it clear of the close button', async () => {
         let view: ReturnType<typeof render> | undefined;
         await act(async () => {
             view = render(<MapPage identity={mockIdentity} />);
@@ -485,14 +501,18 @@ describe('MapPage: guest balance and the pages that open over the map', () => {
         act(() => { postMarker.listeners['click']?.(); });
 
         const previewWrapper = await view!.findByTestId('map-preview-card');
-        const titleEl = view!.getByTestId('map-preview-title');
-        // The price sits in the same row container beside the title
-        const row = titleEl.parentElement as HTMLElement;
-        expect(row).toHaveTextContent(post.title);
-        expect(row).toHaveTextContent(`${post.credits}B`);
-        // The close button is positioned separately and has an accessible label
+        expect(within(previewWrapper).getByTestId('listing-list-title')).toHaveTextContent(post.title);
+        // The price sits in the chip row (the card's first row), at its end, with the bean sign
+        const head = within(previewWrapper).getByTestId('listing-list-head');
+        // The figure as every figure is written (formatHundredths: 1200 hundredths read "12"), never the hundredths count.
+        expect(within(head).getByTestId('listing-list-price')).toHaveTextContent(new RegExp(`^${formatHundredths(post.price_c)}(?!\\d)`));
+        expect(within(head).getByRole('img', { name: 'B' })).toBeInTheDocument();
+        // That row stops short of the ✕ (the box's room, pe-8), and the ✕ is positioned separately, labelled, and outside the
+        // card's tap target
+        expect(head.className.split(/\s+/)).toContain('pe-8');
         const closeBtn = previewWrapper.querySelector('button[aria-label="Close preview"]');
         expect(closeBtn).toBeInTheDocument();
+        expect(within(previewWrapper).getByTestId('map-preview-tap').contains(closeBtn)).toBe(false);
     });
 
     it("the New Post panel in the member's language: its title, the reach chooser and the submit button for an Offer, an Event and a Poll", async () => {
@@ -530,14 +550,14 @@ describe('MapPage: events (docs/events-on-the-map.md §3, slice 2)', () => {
     const HOUR = 60 * 60 * 1000;
     const inHours = (h: number) => new Date(Date.now() + h * HOUR).toISOString();
     const ev = (id: string, title: string, startInHours: number, extra: Record<string, unknown> = {}) => ({
-        id, type: 'event', category: 'community', title, description: '', credits: 0, priceType: 'fixed',
+        id, type: 'event', category: 'community', title, description: '', price_c: 0, priceType: 'fixed',
         authorPublicKey: 'host-pk', authorCallsign: 'Hazel', createdAt: '2026-09-17T00:00:00.000Z', active: true,
         status: 'active', repeatable: false, lat: -28.55, lng: 153.5, eventStartAt: inHours(startInHours),
         eventState: 'scheduled', goingCount: 2, interestedCount: 1, myRsvp: null, ...extra,
     });
     const offer = {
         id: 'post-eggs', type: 'offer', category: 'food', title: 'A dozen eggs', description: 'Fresh',
-        credits: 12, priceType: 'fixed', authorPublicKey: 'author-pk', authorCallsign: 'Bob',
+        price_c: 1200, priceType: 'fixed', authorPublicKey: 'author-pk', authorCallsign: 'Bob',
         createdAt: '2026-09-17T00:00:00.000Z', active: true, status: 'active', repeatable: true,
         lat: -28.5495, lng: 153.5005,
     };
@@ -557,7 +577,7 @@ describe('MapPage: events (docs/events-on-the-map.md §3, slice 2)', () => {
         vi.spyOn(api, 'getTreasuries').mockResolvedValue({ treasuries: [] });
         vi.spyOn(api, 'getGroups').mockResolvedValue([]);
         vi.spyOn(api, 'getNodeConfig').mockResolvedValue({} as any);
-        vi.spyOn(api, 'getBalance').mockResolvedValue({ balance: 0, isBlockedFromTrading: false } as any);
+        vi.spyOn(api, 'getBalance').mockResolvedValue({ balance_c: 0, isBlockedFromTrading: false } as any);
         vi.spyOn(api, 'getReachablePeers').mockResolvedValue({ peers: [] });
         vi.spyOn(api, 'getEnterpriseMapPins').mockResolvedValue({ enterprises: [] });
     });
@@ -593,6 +613,12 @@ describe('MapPage: events (docs/events-on-the-map.md §3, slice 2)', () => {
             await act(async () => { on('moveend')(); await new Promise((r) => setTimeout(r, STACK_REST_MS + 30)); });
         };
         const listOpen = () => screen.queryByTestId('map-stack-list');
+        /** The Events pill: the date chips appear, and only event pins stay (the old markers are dropped, so a tap finds the new ones). */
+        const showEvents = async () => {
+            mockCreatedMarkers.length = 0;
+            await act(async () => { fireEvent.click(screen.getByTestId('map-type-events')); });
+            await waitFor(() => expect(eventPins().length).toBeGreaterThan(0));
+        };
 
         it('takes the tap from the library: no zoom of its own, no spiral', async () => {
             await drawMap();
@@ -694,6 +720,7 @@ describe('MapPage: events (docs/events-on-the-map.md §3, slice 2)', () => {
 
         it('drops a row the date chips hid', async () => {
             await drawMap();
+            await showEvents();
             await tap(bubble([pinOf('Repair café'), pinOf('Spring working bee')], 20));
             expect(rowTitles(screen.getByTestId('map-stack-list'))).toEqual(['Repair café', 'Spring working bee']);
             fireEvent.click(within(screen.getByTestId('event-window-chips')).getByRole('button', { name: 'Next 7 days' }));
@@ -704,6 +731,7 @@ describe('MapPage: events (docs/events-on-the-map.md §3, slice 2)', () => {
         it('closes when the chips hide every row, and does not come back with them', async () => {
             vi.spyOn(api, 'getMarketplacePosts').mockResolvedValue([offer, soon, later, ev('ev-later2', 'Harvest supper', 24 * 21)] as any);
             await drawMap();
+            await showEvents();
             await waitFor(() => expect(pinOf('Harvest supper')).toBeTruthy());
             await tap(bubble([pinOf('Spring working bee'), pinOf('Harvest supper')], 20));
             const chips = () => within(screen.getByTestId('event-window-chips'));
@@ -948,32 +976,39 @@ describe('MapPage: events (docs/events-on-the-map.md §3, slice 2)', () => {
     it('a date chip fits the map to its events, below the chip row (B2)', async () => {
         let view: ReturnType<typeof render> | undefined;
         await act(async () => { view = render(<MapPage identity={mockIdentity} />); });
+        await act(async () => { fireEvent.click(await view!.findByTestId('map-type-events')); });
         await waitFor(() => expect(view!.getByTestId('event-window-chips')).toBeTruthy());
         const map = (L as any).map.mock.results[0].value;
         map.fitBounds.mockClear();
         await act(async () => { fireEvent.click(view!.getByRole('button', { name: 'All events' })); });
         expect(map.fitBounds).toHaveBeenCalledTimes(1);
         const [points, opts] = map.fitBounds.mock.calls[0];
-        expect(points.length).toBe(eventPins().length);
+        expect(points.length).toBe(new Set(eventPins().map(m => m.opts.title)).size);
         // The chips' own bottom edge plus the 48px pin and a margin: the pin's head never sits under them.
         expect(opts.paddingTopLeft[1]).toBeGreaterThanOrEqual(48 + 16);
     });
 
-    it('filters event pins with Today / This weekend / Next 7 days / All, in one row', async () => {
+    it('Events keeps the date chips: All events / Today / This weekend / Next 7 days, in one row, and the calendar button', async () => {
         let view: ReturnType<typeof render> | undefined;
         await act(async () => { view = render(<MapPage identity={mockIdentity} />); });
+        // Under All there is no date row (the phone's rule): the category chip stands in its place.
+        await view!.findByTestId('map-category-chip');
+        expect(view!.queryByTestId('event-window-chips')).toBeNull();
+        await act(async () => { fireEvent.click(view!.getByTestId('map-type-events')); });
         const chips = await view!.findByTestId('event-window-chips');
+        expect(view!.queryByTestId('map-category-chip')).toBeNull();
         expect(chips.className).toContain('flex-nowrap');
         expect(chips.className).toContain('overflow-x-auto');
         const buttons = Array.from(chips.querySelectorAll('button'));
-        expect(buttons.map(b => b.textContent)).toEqual(['Today', 'This weekend', 'Next 7 days', 'All events']);
+        expect(buttons.map(b => b.textContent)).toEqual(['All events', 'Today', 'This weekend', 'Next 7 days']);
         for (const b of buttons) expect(b.className).toContain('whitespace-nowrap');
+        expect(view!.getByTestId('map-calendar-button')).toBeTruthy();
 
         mockCreatedMarkers.length = 0;
         await act(async () => { fireEvent.click(view!.getByRole('button', { name: 'Next 7 days' })); });
         expect(eventPins().map(m => m.opts.title)).toEqual(['Event: Repair café']);
-        // The chips never touch offers.
-        expect(mockCreatedMarkers.some(m => m.opts?.className?.includes('custom-map-pin'))).toBe(true);
+        // Under Events the date chips are the only filter: no offer pin is drawn.
+        expect(mockCreatedMarkers.some(m => m.opts?.className?.includes('custom-map-pin'))).toBe(false);
 
         mockCreatedMarkers.length = 0;
         await act(async () => { fireEvent.click(view!.getByRole('button', { name: 'All events' })); });
@@ -1019,7 +1054,7 @@ describe('MapPage: events (docs/events-on-the-map.md §3, slice 2)', () => {
         await waitFor(() => expect(create).toHaveBeenCalledTimes(1));
         const body = create.mock.calls[0][0];
         expect(body).toMatchObject({
-            type: 'event', category: 'community', credits: 0, title: 'Working bee', authorPublicKey: mockIdentity.publicKey,
+            type: 'event', category: 'community', price_c: 0, title: 'Working bee', authorPublicKey: mockIdentity.publicKey,
             lat: -28.554, lng: 153.503, eventPlaceName: 'Bindarrabi Hall', eventPrivateNote: 'Gate code 1234',
             // The clock as typed, for the node to resolve in the pin's zone (DESIGN-event-times §2), and this device's
             // instant beside it, which a node from before clocks reads (review of #1952, finding 4).
@@ -1039,7 +1074,7 @@ describe('MapPage: events (docs/events-on-the-map.md §3, slice 2)', () => {
     describe('Post as', () => {
         const ENT = 'ent-pubkey-aaaa';
         const openAsKeeper = async () => {
-            vi.spyOn(api, 'getBalance').mockResolvedValue({ balance: 0, isBlockedFromTrading: false, keeperOf: [ENT] } as any);
+            vi.spyOn(api, 'getBalance').mockResolvedValue({ balance_c: 0, isBlockedFromTrading: false, keeperOf: [ENT] } as any);
             vi.spyOn(api, 'getTreasuries').mockResolvedValue({ treasuries: [{ publicKey: ENT, name: 'Bindarrabi Hall' }] } as any);
             let view: ReturnType<typeof render> | undefined;
             await act(async () => { view = render(<MapPage identity={mockIdentity} openNewPost />); });
@@ -1217,10 +1252,226 @@ describe('MapPage: events (docs/events-on-the-map.md §3, slice 2)', () => {
     });
 });
 
+describe("MapPage: the type filter, the phone's All / Offers / Needs / Events (web-map-type-filter)", () => {
+    const HOUR = 60 * 60 * 1000;
+    const at = (n: number) => ({ lat: -28.5 - n / 100, lng: 153.5 + n / 100 });
+    const listing = (id: string, type: 'offer' | 'need', category: string, n: number) => ({
+        id, type, category, title: id, description: '', price_c: 500, priceType: 'fixed', authorPublicKey: 'author-pk', authorCallsign: 'Bob',
+        createdAt: '2026-09-17T00:00:00.000Z', active: true, status: 'active', repeatable: true, ...at(n),
+    });
+    const eggs = listing('eggs', 'offer', 'food', 1);
+    const ladder = listing('ladder', 'offer', 'tools', 2);
+    const lift = listing('lift', 'need', 'food', 3);
+    const supper = {
+        id: 'supper', type: 'event', category: 'community', title: 'Supper', description: '', price_c: 0, priceType: 'fixed',
+        authorPublicKey: 'host-pk', authorCallsign: 'Hazel', createdAt: '2026-09-17T00:00:00.000Z', active: true, status: 'active', repeatable: false,
+        eventStartAt: new Date(Date.now() + 2 * HOUR).toISOString(), eventState: 'scheduled', goingCount: 0, interestedCount: 0, myRsvp: null, ...at(4),
+    };
+    /** What is drawn now, by kind, as the position each marker was made at (n of `at`). */
+    const drawn = () => {
+        const kind = (cls: string) => mockCreatedMarkers.filter(m => m.opts?.className?.includes(cls)).map(m => Math.round((-28.5 - m.coords[0]) * 100)).sort();
+        return { offers: kind('custom-map-pin'), events: kind('custom-event-pin'), enterprises: kind('custom-enterprise-pin') };
+    };
+    /** Pins as they stand after the next click: the markers of the redraw only. */
+    const click = async (testId: string) => {
+        mockCreatedMarkers.length = 0;
+        await act(async () => { fireEvent.click(screen.getByTestId(testId)); });
+    };
+
+    beforeEach(() => {
+        vi.clearAllMocks();
+        mockCreatedMarkers.length = 0;
+        resetSavedMapView();
+        resetCommunityInfoOnce();
+        vi.spyOn(api, 'getMarketplacePosts').mockResolvedValue([eggs, ladder, lift, supper] as any);
+        vi.spyOn(api, 'getEnterpriseStatuses').mockResolvedValue({ enterprises: [] });
+        vi.spyOn(api, 'getTreasuries').mockResolvedValue({ treasuries: [] });
+        vi.spyOn(api, 'getGroups').mockResolvedValue([]);
+        vi.spyOn(api, 'getNodeConfig').mockResolvedValue({} as any);
+        vi.spyOn(api, 'getBalance').mockResolvedValue({ balance_c: 0, isBlockedFromTrading: false } as any);
+        vi.spyOn(api, 'getReachablePeers').mockResolvedValue({ peers: [] });
+        vi.spyOn(api, 'getEnterpriseMapPins').mockResolvedValue({
+            enterprises: [{ publicKey: 'ent-pk', name: 'Tool Shed', callsign: 'Shed', avatar: '🔧', ...at(5), paused: false, status: 'active' }],
+        } as any);
+    });
+
+    const draw = async () => {
+        await act(async () => { render(<MapPage identity={mockIdentity} />); });
+        await waitFor(() => expect(drawn().events.length).toBeGreaterThan(0));
+        await waitFor(() => expect(drawn().enterprises.length).toBeGreaterThan(0));
+    };
+
+    it("has the phone's first row, All · Offers · Needs · Events, with the category chip under it", async () => {
+        await draw();
+        const pills = screen.getByTestId('map-type-pills');
+        expect(within(pills).getAllByRole('button').map(b => b.textContent)).toEqual(['All', 'Offers', 'Needs', 'Events']);
+        expect(screen.getByTestId('map-type-all').getAttribute('aria-pressed')).toBe('true');
+        expect(screen.getByTestId('map-category-chip').textContent).toBe('🏷️ All Categories ▾');
+        expect(screen.queryByTestId('map-filter-clear')).toBeNull();
+        expect(screen.getByTestId('map-calendar-button')).toBeTruthy();
+        // All draws every kind of pin.
+        expect(drawn()).toEqual({ offers: [1, 2, 3], events: [4], enterprises: [5] });
+    });
+
+    it('Offers shows offers only: no need, no event, no enterprise', async () => {
+        await draw();
+        await click('map-type-offers');
+        expect(drawn()).toEqual({ offers: [1, 2], events: [], enterprises: [] });
+        expect(screen.getByTestId('map-type-offers').getAttribute('aria-pressed')).toBe('true');
+    });
+
+    it('Needs shows needs only', async () => {
+        await draw();
+        await click('map-type-needs');
+        expect(drawn()).toEqual({ offers: [3], events: [], enterprises: [] });
+    });
+
+    it('Show on map with a filter on turns every filter off, so the listing has its pin under its card', async () => {
+        let view!: ReturnType<typeof render>;
+        await act(async () => { view = render(<MapPage identity={mockIdentity} />); });
+        await waitFor(() => expect(drawn().events.length).toBeGreaterThan(0));
+        await click('map-type-offers');
+        expect(drawn().offers).toEqual([1, 2]);
+        mockCreatedMarkers.length = 0;
+        // The need 'lift' is not drawn under Offers; Show on map opens it.
+        await act(async () => { view.rerender(<MapPage identity={mockIdentity} focusPostId="lift" onFocusPostHandled={() => {}} />); });
+        await waitFor(() => expect(screen.getByTestId('map-type-all').getAttribute('aria-pressed')).toBe('true'));
+        await waitFor(() => expect(drawn().offers).toContain(3));
+    });
+
+    it('Events shows event pins only, with the date chips and the calendar button', async () => {
+        await draw();
+        await click('map-type-events');
+        expect(drawn()).toEqual({ offers: [], events: [4], enterprises: [] });
+        expect(screen.getByTestId('event-window-chips')).toBeTruthy();
+        expect(screen.queryByTestId('map-category-chip')).toBeNull();
+        expect(screen.getByTestId('map-calendar-button')).toBeTruthy();
+    });
+
+    // The Market's event card has no Going / Interested (cards open, pages act); the map's preview is one card, not a
+    // list, and the web's only way to answer from the map, so it asks for them (EventCard rsvpOnCard).
+    it('an event pin opens the preview with Going and Interested still on it', async () => {
+        await draw();
+        const pin = mockCreatedMarkers.find(m => m.opts?.className?.includes('custom-event-pin'))!;
+        act(() => { pin.listeners['click']?.(); });
+        const preview = await screen.findByTestId('map-preview-card');
+        const card = within(preview).getByTestId('event-card');
+        expect(within(card).getByTestId('event-rsvp-row')).toBeTruthy();
+        expect(within(card).getByRole('button', { name: 'Going' })).toBeTruthy();
+        expect(within(card).getByRole('button', { name: 'Interested' })).toBeTruthy();
+    });
+
+    it('a category under Offers narrows the offers, and the chip names it', async () => {
+        await draw();
+        await click('map-type-offers');
+        await act(async () => { fireEvent.click(screen.getByTestId('map-category-chip')); });
+        const panel = screen.getByTestId('map-category-panel');
+        // Every category as a tile, the phone's names: All Categories, then the 17.
+        expect(within(panel).getAllByRole('button')).toHaveLength(18);
+        expect(within(panel).getByRole('button', { name: /Food/ })).toBeTruthy();
+        mockCreatedMarkers.length = 0;
+        await act(async () => { fireEvent.click(within(panel).getByRole('button', { name: /Tools/ })); });
+        expect(drawn()).toEqual({ offers: [2], events: [], enterprises: [] });
+        expect(screen.queryByTestId('map-category-panel')).toBeNull();
+        expect(screen.getByTestId('map-category-chip').textContent).toBe('🛠️ Tools ▾');
+        // Under Needs the same category is a different set: the one need is food, so none is tools.
+        await click('map-type-needs');
+        expect(drawn().offers).toEqual([]);
+    });
+
+    it('a category under All also hides the events and enterprise pins, which have none (an event is filed "community")', async () => {
+        await draw();
+        await act(async () => { fireEvent.click(screen.getByTestId('map-category-chip')); });
+        mockCreatedMarkers.length = 0;
+        await act(async () => { fireEvent.click(within(screen.getByTestId('map-category-panel')).getByRole('button', { name: /Food/ })); });
+        expect(drawn()).toEqual({ offers: [1, 3], events: [], enterprises: [] });
+    });
+
+    it('the category is remembered across Events (which ignores it) and applies again on the way back', async () => {
+        await draw();
+        await click('map-type-offers');
+        await act(async () => { fireEvent.click(screen.getByTestId('map-category-chip')); });
+        await act(async () => { fireEvent.click(within(screen.getByTestId('map-category-panel')).getByRole('button', { name: /Tools/ })); });
+        await click('map-type-events');
+        expect(drawn().events).toEqual([4]);
+        await click('map-type-offers');
+        expect(drawn().offers).toEqual([2]);
+    });
+
+    it('the category panel folds away on Escape, on the chip again, and on a tap of the map', async () => {
+        await draw();
+        const chip = () => screen.getByTestId('map-category-chip');
+        await act(async () => { fireEvent.click(chip()); });
+        expect(chip().textContent).toBe('🏷️ All Categories ▴');
+        expect(chip().getAttribute('aria-expanded')).toBe('true');
+        await act(async () => { fireEvent.keyDown(window, { key: 'Escape' }); });
+        expect(screen.queryByTestId('map-category-panel')).toBeNull();
+        await act(async () => { fireEvent.click(chip()); });
+        await act(async () => { fireEvent.click(chip()); });
+        expect(screen.queryByTestId('map-category-panel')).toBeNull();
+        await act(async () => { fireEvent.click(chip()); });
+        const map = (L as any).map.mock.results[0].value;
+        const onMapClick = map.on.mock.calls.find((c: any[]) => c[0] === 'click')![1];
+        await act(async () => { onMapClick(); });
+        expect(screen.queryByTestId('map-category-panel')).toBeNull();
+        // Folding it away changed no filter.
+        expect(screen.getByTestId('map-category-chip').textContent).toBe('🏷️ All Categories ▾');
+    });
+
+    it("the category panel folds away when a pin's card opens, as the phone's does", async () => {
+        await draw();
+        await act(async () => { fireEvent.click(screen.getByTestId('map-category-chip')); });
+        expect(screen.getByTestId('map-category-panel')).toBeTruthy();
+        const pin = mockCreatedMarkers.find(m => m.opts?.className?.includes('custom-map-pin'))!;
+        await act(async () => { pin.listeners.click(); });
+        expect(screen.queryByTestId('map-category-panel')).toBeNull();
+        expect(screen.getByTestId('map-preview-card')).toBeTruthy();
+    });
+
+    it('Clear filters (the ✕) returns to All, the first category and the first date chip, and goes away', async () => {
+        await draw();
+        await click('map-type-offers');
+        await act(async () => { fireEvent.click(screen.getByTestId('map-category-chip')); });
+        await act(async () => { fireEvent.click(within(screen.getByTestId('map-category-panel')).getByRole('button', { name: /Tools/ })); });
+        expect(screen.getByTestId('map-filter-clear').getAttribute('aria-label')).toBe('Clear filters');
+        await click('map-type-events');
+        await act(async () => { fireEvent.click(screen.getByRole('button', { name: 'Today' })); });
+        mockCreatedMarkers.length = 0;
+        await act(async () => { fireEvent.click(screen.getByTestId('map-filter-clear')); });
+        expect(screen.queryByTestId('map-filter-clear')).toBeNull();
+        expect(screen.getByTestId('map-type-all').getAttribute('aria-pressed')).toBe('true');
+        expect(screen.getByTestId('map-category-chip').textContent).toBe('🏷️ All Categories ▾');
+        expect(drawn()).toEqual({ offers: [1, 2, 3], events: [4], enterprises: [5] });
+        // And the date window is back to All events, not still on Today.
+        await click('map-type-events');
+        expect(screen.getByRole('button', { name: 'All events' }).getAttribute('aria-pressed')).toBe('true');
+    });
+
+    it('the bar sits under the header at every width, so it never stands on the sync chip the header draws at md and up', async () => {
+        await draw();
+        const bar = screen.getByTestId('map-filter-bar');
+        expect(bar.className).toContain('top-[4.25rem]');
+        expect(bar.className).not.toMatch(/md:top-/);
+        // And its rows scroll sideways rather than wrap, so 320 px at 130% text keeps every chip whole.
+        expect(screen.getByTestId('map-filter-row').className).toContain('flex-nowrap');
+        expect(screen.getByTestId('map-filter-row').className).toContain('overflow-x-auto');
+    });
+
+    it('the pills use the central colour roles: offers the commit green, needs the action orange, events violet', async () => {
+        await draw();
+        await click('map-type-offers');
+        expect(screen.getByTestId('map-type-offers').className).toContain('bg-bp-commit-fill');
+        await click('map-type-needs');
+        expect(screen.getByTestId('map-type-needs').className).toContain('bg-bp-action-fill');
+        await click('map-type-events');
+        expect(screen.getByTestId('map-type-events').className).toContain('bg-violet-700');
+    });
+});
+
 describe('Copy to a new date (docs/events-on-the-map.md §3, slice 5)', () => {
     const pastEvent: any = {
         id: 'ev-past', type: 'event', category: 'community', title: 'Working bee at the hall',
-        description: 'Clearing the back garden', credits: 0, priceType: 'fixed',
+        description: 'Clearing the back garden', price_c: 0, priceType: 'fixed',
         authorPublicKey: 'user-alice-pubkey', authorCallsign: 'Alice', createdAt: '2026-09-01T00:00:00.000Z',
         active: true, status: 'active', repeatable: false, lat: -28.55, lng: 153.5,
         eventStartAt: '2026-09-05T23:00:00.000Z', eventEndAt: '2026-09-06T02:00:00.000Z',
@@ -1235,7 +1486,7 @@ describe('Copy to a new date (docs/events-on-the-map.md §3, slice 5)', () => {
         vi.spyOn(api, 'getTreasuries').mockResolvedValue({ treasuries: [] });
         vi.spyOn(api, 'getGroups').mockResolvedValue([]);
         vi.spyOn(api, 'getNodeConfig').mockResolvedValue({} as any);
-        vi.spyOn(api, 'getBalance').mockResolvedValue({ balance: 0, isBlockedFromTrading: false } as any);
+        vi.spyOn(api, 'getBalance').mockResolvedValue({ balance_c: 0, isBlockedFromTrading: false } as any);
         vi.spyOn(api, 'getReachablePeers').mockResolvedValue({ peers: [] });
         vi.spyOn(api, 'getEnterpriseMapPins').mockResolvedValue({ enterprises: [] });
         // The feed list has no ended event in it; the by-id read is what finds one (§2.2).
@@ -1292,7 +1543,7 @@ describe('Edit event (events round 2, A1–A3, decision 29)', () => {
     const start = new Date(2030, 8, 28, 9, 0);
     const hosted: any = {
         id: 'ev-open', type: 'event', category: 'community', title: 'Working bee at the hall',
-        description: 'Clearing the back garden', credits: 0, priceType: 'fixed',
+        description: 'Clearing the back garden', price_c: 0, priceType: 'fixed',
         authorPublicKey: 'user-alice-pubkey', authorCallsign: 'Alice', createdAt: '2026-09-01T00:00:00.000Z',
         active: true, status: 'active', repeatable: false, lat: -28.55, lng: 153.5,
         eventStartAt: start.toISOString(), eventEndAt: new Date(start.getTime() + 3 * 3600_000).toISOString(),
@@ -1308,7 +1559,7 @@ describe('Edit event (events round 2, A1–A3, decision 29)', () => {
         vi.spyOn(api, 'getTreasuries').mockResolvedValue({ treasuries: [] });
         vi.spyOn(api, 'getGroups').mockResolvedValue([]);
         vi.spyOn(api, 'getNodeConfig').mockResolvedValue({} as any);
-        vi.spyOn(api, 'getBalance').mockResolvedValue({ balance: 0, isBlockedFromTrading: false } as any);
+        vi.spyOn(api, 'getBalance').mockResolvedValue({ balance_c: 0, isBlockedFromTrading: false } as any);
         vi.spyOn(api, 'getReachablePeers').mockResolvedValue({ peers: [] });
         vi.spyOn(api, 'getEnterpriseMapPins').mockResolvedValue({ enterprises: [] });
         vi.spyOn(api, 'getMarketplacePosts').mockImplementation(async (filter?: any) => (filter?.id === byId.id ? [byId] : []) as any);
@@ -1493,7 +1744,7 @@ describe('MapPage: where the map opens (no hard-coded town)', () => {
         vi.spyOn(api, 'getEnterpriseStatuses').mockResolvedValue({ enterprises: [] });
         vi.spyOn(api, 'getTreasuries').mockResolvedValue({ treasuries: [] });
         vi.spyOn(api, 'getGroups').mockResolvedValue([]);
-        vi.spyOn(api, 'getBalance').mockResolvedValue({ balance: 0, isBlockedFromTrading: false } as any);
+        vi.spyOn(api, 'getBalance').mockResolvedValue({ balance_c: 0, isBlockedFromTrading: false } as any);
         vi.spyOn(api, 'getReachablePeers').mockResolvedValue({ peers: [] });
         vi.spyOn(api, 'getEnterpriseMapPins').mockResolvedValue({ enterprises: [] });
     });
@@ -1614,7 +1865,7 @@ describe('MapPage: where the map opens (no hard-coded town)', () => {
 // out in this file, so the change is routed exactly as lib/sync.ts routes it.
 describe('MapPage: a listing pushed over the live feed', () => {
     const pushed = {
-        id: 'post-lemons', type: 'offer', category: 'food', title: 'Spare lemons', description: 'A bag', credits: 5,
+        id: 'post-lemons', type: 'offer', category: 'food', title: 'Spare lemons', description: 'A bag', price_c: 500,
         priceType: 'fixed', authorPublicKey: 'author-erin', authorCallsign: 'Erin', createdAt: '2026-09-24T01:00:00.000Z',
         updatedAt: '2026-09-24T01:00:00.000Z', active: true, status: 'active', audienceScope: 'public', repeatable: false,
         lat: -28.5495, lng: 153.5005,
@@ -1630,7 +1881,7 @@ describe('MapPage: a listing pushed over the live feed', () => {
         vi.spyOn(api, 'getTreasuries').mockResolvedValue({ treasuries: [] });
         vi.spyOn(api, 'getGroups').mockResolvedValue([]);
         vi.spyOn(api, 'getNodeConfig').mockResolvedValue({} as any);
-        vi.spyOn(api, 'getBalance').mockResolvedValue({ balance: 0, isBlockedFromTrading: false } as any);
+        vi.spyOn(api, 'getBalance').mockResolvedValue({ balance_c: 0, isBlockedFromTrading: false } as any);
         vi.spyOn(api, 'getReachablePeers').mockResolvedValue({ peers: [] });
         vi.spyOn(api, 'getEnterpriseMapPins').mockResolvedValue({ enterprises: [] });
     });
@@ -1652,15 +1903,77 @@ describe('MapPage: a listing pushed over the live feed', () => {
 });
 
 /*
+ * Marty, 3 Nov: "some of the offers are green - some yellow?" The yellow was the Elder glow swapping the whole ring to gold,
+ * so an Elder's offer and need looked alike. He chose "Type colour + gold halo": the ring stays the type colour and the
+ * phone's gold halo sits outside it (lib/map-pin-style.ts). (Kept ahead of the describes that vi.restoreAllMocks(): after
+ * those the leaflet mock draws no pins.)
+ */
+describe("an Elder's pin keeps its type colour (web-map-pins)", () => {
+    const base = {
+        category: 'food', description: '', price_c: 0, priceType: 'fixed', authorCallsign: 'Erin', createdAt: '2026-09-24T01:00:00.000Z',
+        updatedAt: '2026-09-24T01:00:00.000Z', active: true, status: 'active', audienceScope: 'public', repeatable: false,
+        lat: -28.5495, lng: 153.5005,
+    };
+    const elderOffer = { ...base, id: 'elder-offer', type: 'offer', title: 'Elder eggs', authorPublicKey: 'elder-pk', authorEnergyCycled: 500000 };
+    const elderNeed = { ...base, id: 'elder-need', type: 'need', title: 'Elder ladder', authorPublicKey: 'elder-pk', authorEnergyCycled: 500000 };
+    const newOffer = { ...base, id: 'new-offer', type: 'offer', title: 'New eggs', authorPublicKey: 'new-pk', authorEnergyCycled: 1000 };
+    const offerPins = () => mockCreatedMarkers.filter(m => m.opts?.className?.includes('custom-map-pin'));
+
+    beforeEach(() => {
+        vi.clearAllMocks();
+        mockCreatedMarkers.length = 0;
+        vi.spyOn(api, 'getMarketplacePosts').mockResolvedValue([elderOffer, elderNeed, newOffer] as any);
+        vi.spyOn(api, 'getEnterpriseStatuses').mockResolvedValue({ enterprises: [] });
+        vi.spyOn(api, 'getTreasuries').mockResolvedValue({ treasuries: [] });
+        vi.spyOn(api, 'getGroups').mockResolvedValue([]);
+        vi.spyOn(api, 'getNodeConfig').mockResolvedValue({} as any);
+        vi.spyOn(api, 'getBalance').mockResolvedValue({ balance_c: 0, isBlockedFromTrading: false } as any);
+        vi.spyOn(api, 'getReachablePeers').mockResolvedValue({ peers: [] });
+        vi.spyOn(api, 'getEnterpriseMapPins').mockResolvedValue({ enterprises: [] });
+    });
+
+    it("an Elder's offer is green and an Elder's need terracotta, each with the gold halo outside; a newer member has none", async () => {
+        await act(async () => { render(<MapPage identity={mockIdentity} />); });
+        await waitFor(() => expect(offerPins()).toHaveLength(3));
+        const htmls = offerPins().map(m => m.opts.html as string);
+        const ringOf = (html: string) => /border: 2\.5px solid (#[0-9a-f]{6})/i.exec(html)![1];
+        const haloed = htmls.filter(h => h.includes('data-elder-halo'));
+        expect(haloed).toHaveLength(2);
+        expect(haloed.map(ringOf).sort()).toEqual(['#10b981', '#d97757']);
+        for (const h of htmls) {
+            // The ring is never gold: gold is only the halo's own border.
+            expect(ringOf(h)).not.toBe('#fbbf24');
+            expect(h).not.toContain('box-shadow: 0 0 6px rgba(251,191,36');
+        }
+        const plain = htmls.filter(h => !h.includes('data-elder-halo'));
+        expect(plain).toHaveLength(1);
+        expect(plain[0]).not.toContain('#fbbf24');
+    });
+
+    it("the bubble is the phone's: blue, sized by the pins inside, and its icon box is centred on the point", async () => {
+        await act(async () => { render(<MapPage identity={mockIdentity} />); });
+        await waitFor(() => expect((L as any).markerClusterGroup).toHaveBeenCalled());
+        const opts = (L as any).markerClusterGroup.mock.calls[0][0];
+        const icon = opts.iconCreateFunction({ getChildCount: () => 12 });
+        expect(icon.className).toBe('custom-cluster-icon');
+        expect(icon.html).toContain('#2563eb');
+        expect(icon.html).toContain('>12<');
+        expect(icon.iconSize).toEqual([60, 60]);
+        expect(icon.iconAnchor).toEqual([30, 30]);
+        expect(opts.iconCreateFunction({ getChildCount: () => 120 }).html).toContain('>99+<');
+    });
+});
+
+/*
  * G9b (design G9a §7): on a node that shows visitors its listings (the global one), a member's composer says, under
  * the photos, who else will see them; and a visitor to the lobby, with no key, gets the map with nothing to post and
  * a pin card of the listing alone.
  */
 describe('the global lobby on the map (G9b)', () => {
-    const GLOBAL_INFO = { memberCount: 3, postCount: 1, transactionCount: 0, commonsBalance: 0, profile: 'global', features: { openJoin: true, guestListingsOnly: true, beans: false } };
+    const GLOBAL_INFO = { memberCount: 3, postCount: 1, transactionCount: 0, commonsBalance_c: 0, profile: 'global', features: { openJoin: true, guestListingsOnly: true, beans: false } };
     const guestPost = {
         id: 'post-bread', type: 'offer', category: 'food', title: 'Sourdough loaves', description: 'Swap for eggs',
-        credits: 0, priceType: 'fixed', authorPublicKey: 'hidden', authorCallsign: '', authorEnergyCycled: 5000,
+        price_c: 0, priceType: 'fixed', authorPublicKey: 'hidden', authorCallsign: '', authorEnergyCycled: 500000,
         createdAt: '2026-09-17T00:00:00.000Z', active: true, status: 'active', repeatable: false,
         lat: -28.55, lng: 153.55,
     };
@@ -1675,7 +1988,7 @@ describe('the global lobby on the map (G9b)', () => {
         vi.spyOn(api, 'getTreasuries').mockResolvedValue({ treasuries: [] });
         vi.spyOn(api, 'getGroups').mockResolvedValue([]);
         vi.spyOn(api, 'getNodeConfig').mockResolvedValue({} as any);
-        vi.spyOn(api, 'getBalance').mockResolvedValue({ balance: 0, isBlockedFromTrading: false } as any);
+        vi.spyOn(api, 'getBalance').mockResolvedValue({ balance_c: 0, isBlockedFromTrading: false } as any);
         vi.spyOn(api, 'getReachablePeers').mockResolvedValue({ peers: [] });
         vi.spyOn(api, 'getEnterpriseMapPins').mockResolvedValue({ enterprises: [] });
     });
@@ -1721,7 +2034,9 @@ describe('the global lobby on the map (G9b)', () => {
         expect(within(card).getByTestId('map-preview-title')).toHaveTextContent('Sourdough loaves');
         expect(within(card).getByTestId('map-preview-near')).toHaveTextContent('near here');
         expect(card).not.toHaveTextContent(/0B|Elder|hidden/);
-        fireEvent.click(within(card).getByRole('button', { name: 'View Details' }));
+        // No View button (M1): the card is the one door, named by the listing.
+        expect(within(card).queryByRole('button', { name: /View/ })).toBeNull();
+        fireEvent.click(within(card).getByRole('button', { name: 'Open listing: Sourdough loaves' }));
         expect(onNavigate).toHaveBeenCalledWith('marketplace', 'post-bread');
     });
 
@@ -1760,7 +2075,7 @@ describe("MapPage: the node's refusal in the post form (G11-e, design G11 §6)",
         vi.spyOn(api, 'getTreasuries').mockResolvedValue({ treasuries: [] });
         vi.spyOn(api, 'getGroups').mockResolvedValue([]);
         vi.spyOn(api, 'getNodeConfig').mockResolvedValue({} as any);
-        vi.spyOn(api, 'getBalance').mockResolvedValue({ balance: 0, isBlockedFromTrading: false } as any);
+        vi.spyOn(api, 'getBalance').mockResolvedValue({ balance_c: 0, isBlockedFromTrading: false } as any);
         vi.spyOn(api, 'getReachablePeers').mockResolvedValue({ peers: [] });
         vi.spyOn(api, 'getEnterpriseMapPins').mockResolvedValue({ enterprises: [] });
         window.alert = vi.fn();
@@ -1833,7 +2148,7 @@ describe("MapPage: the node's refusal in the post form (G11-e, design G11 §6)",
 // A poll has no place: on a community that syncs by area it takes its author's area, and an author with none is told
 // members nearby won't see it in their list, only by searching (design DESIGN-global-sync-by-area §3.4, slice S4).
 describe("the poll form's note for a placeless listing (S4)", () => {
-    const BY_AREA = { memberCount: 3, postCount: 0, transactionCount: 0, commonsBalance: 0, profile: 'global', features: { openJoin: true, nearbyListings: { radiusKm: 250, max: 500 } } };
+    const BY_AREA = { memberCount: 3, postCount: 0, transactionCount: 0, commonsBalance_c: 0, profile: 'global', features: { openJoin: true, nearbyListings: { radiusKm: 250, max: 500 } } };
     beforeEach(() => {
         vi.restoreAllMocks();
         resetCommunityInfoOnce();
@@ -1843,7 +2158,7 @@ describe("the poll form's note for a placeless listing (S4)", () => {
         vi.spyOn(api, 'getTreasuries').mockResolvedValue({ treasuries: [] });
         vi.spyOn(api, 'getGroups').mockResolvedValue([]);
         vi.spyOn(api, 'getNodeConfig').mockResolvedValue({} as any);
-        vi.spyOn(api, 'getBalance').mockResolvedValue({ balance: 0, isBlockedFromTrading: false } as any);
+        vi.spyOn(api, 'getBalance').mockResolvedValue({ balance_c: 0, isBlockedFromTrading: false } as any);
         vi.spyOn(api, 'getReachablePeers').mockResolvedValue({ peers: [] });
         vi.spyOn(api, 'getEnterpriseMapPins').mockResolvedValue({ enterprises: [] });
     });
@@ -1918,12 +2233,240 @@ describe("the poll form's note for a placeless listing (S4)", () => {
     });
 });
 
+// A member starts one community poll a week (apps/server engine/poll-week.ts; @beanpool/core poll-week): the composer asks the node
+// when the Poll choice is open, and a member who can't start one yet reads the day in place of the fields and the Create button
+// while the audience is Everyone. A poll for one of their groups is not held to the week: the notice says so, and picking Group
+// gives the form back.
+describe("the poll form when the node says the next poll can't start yet", () => {
+    beforeEach(() => {
+        vi.restoreAllMocks();
+        resetCommunityInfoOnce();
+        mockCreatedMarkers.length = 0;
+        vi.spyOn(api, 'getMarketplacePosts').mockResolvedValue([]);
+        vi.spyOn(api, 'getEnterpriseStatuses').mockResolvedValue({ enterprises: [] });
+        vi.spyOn(api, 'getTreasuries').mockResolvedValue({ treasuries: [] });
+        vi.spyOn(api, 'getGroups').mockResolvedValue([]);
+        vi.spyOn(api, 'getNodeConfig').mockResolvedValue({} as any);
+        vi.spyOn(api, 'getBalance').mockResolvedValue({ balance_c: 0, isBlockedFromTrading: false } as any);
+        vi.spyOn(api, 'getReachablePeers').mockResolvedValue({ peers: [] });
+        vi.spyOn(api, 'getEnterpriseMapPins').mockResolvedValue({ enterprises: [] });
+        vi.spyOn(api, 'getCommunityInfo').mockResolvedValue({ memberCount: 3, postCount: 0, transactionCount: 0, commonsBalance_c: 0, profile: 'local', features: { openJoin: false } } as any);
+        vi.spyOn(api, 'request').mockImplementation((async () => ({})) as any);
+    });
+    afterEach(() => { resetCommunityInfoOnce(); setLanguage('en'); });
+
+    const DAY = 86_400_000;
+    const SENTENCE = 'You can start one community poll a week. Your next one can start on';
+    const GROUP_NOTE = 'You can still start a poll for one of your groups. Choose Group above.';
+    const withGroups = () => vi.spyOn(api, 'getGroups').mockResolvedValue([
+        { id: 'grp-1', name: 'Garden Crew', viewerRole: 'member', viewerStatus: 'active' },
+    ] as any);
+    async function openPoll(nextAt: number | null) {
+        const asked = vi.spyOn(api, 'getPollNextStart').mockResolvedValue(nextAt);
+        let view: ReturnType<typeof render> | undefined;
+        await act(async () => { view = render(<MapPage identity={mockIdentity} openNewPost />); });
+        const panel = await view!.findByTestId('map-new-post-panel');
+        await act(async () => { fireEvent.click(within(panel).getByRole('button', { name: '🗳️ Poll' })); });
+        await act(async () => { await new Promise((r) => setTimeout(r, 0)); });
+        return { panel, asked };
+    }
+
+    it('shows the day in place of the fields and the Create button', async () => {
+        const at = Date.now() + 5 * DAY;
+        const { panel } = await openPoll(at);
+        const notice = within(panel).getByTestId('poll-week-notice');
+        expect(notice.textContent).toContain(`${SENTENCE} ${formatDate(new Date(at), 'weekday-day-month')}.`);
+        expect(within(panel).queryByPlaceholderText('What should our community decide?')).toBeNull();
+        expect(within(panel).queryByPlaceholderText('Option 1')).toBeNull();
+        expect(within(panel).queryByRole('button', { name: '🗳️ Create Poll' })).toBeNull();
+        expect(notice.getAttribute('role')).toBe('status');
+    });
+
+    it('has the light and the dark theme in its classes, and wraps at 320 wide', async () => {
+        const { panel } = await openPoll(Date.now() + 2 * DAY);
+        const notice = within(panel).getByTestId('poll-week-notice');
+        expect(notice.className).toMatch(/text-purple-900/);
+        expect(notice.className).toMatch(/dark:text-purple-100/);
+        expect(notice.className).toMatch(/bg-purple-50/);
+        expect(notice.className).toMatch(/dark:bg-purple-950/);
+        expect(notice.style.overflowWrap).toBe('anywhere');
+    });
+
+    it("opens the form as it always did when the node has nothing to wait for, is an older one, or can't be asked", async () => {
+        const { panel } = await openPoll(null);
+        expect(within(panel).queryByTestId('poll-week-notice')).toBeNull();
+        expect(within(panel).getByPlaceholderText('What should our community decide?')).toBeTruthy();
+        expect(within(panel).getByRole('button', { name: '🗳️ Create Poll' })).toBeTruthy();
+    });
+
+    it('is asked each time the Poll choice opens, and not for an Offer', async () => {
+        const { panel, asked } = await openPoll(Date.now() + DAY);
+        expect(asked).toHaveBeenCalledTimes(1);
+        await act(async () => { fireEvent.click(within(panel).getByRole('button', { name: /Offer/ })); });
+        await act(async () => { await new Promise((r) => setTimeout(r, 0)); });
+        expect(within(panel).queryByTestId('poll-week-notice')).toBeNull();
+        expect(asked).toHaveBeenCalledTimes(1);
+        asked.mockResolvedValue(null);
+        await act(async () => { fireEvent.click(within(panel).getByRole('button', { name: '🗳️ Poll' })); });
+        await act(async () => { await new Promise((r) => setTimeout(r, 0)); });
+        expect(asked).toHaveBeenCalledTimes(2);
+        expect(within(panel).queryByTestId('poll-week-notice')).toBeNull();
+        expect(within(panel).getByPlaceholderText('What should our community decide?')).toBeTruthy();
+    });
+
+    it('in French, the sentence and the day are French', async () => {
+        const fr = JSON.parse(fs.readFileSync(path.resolve(__dirname, '../../../../packages/beanpool-core/words/fr.json'), 'utf8'));
+        setLanguage('fr', [fr]);
+        const at = Date.now() + 3 * DAY;
+        const { panel } = await openPoll(at);
+        const text = within(panel).getByTestId('poll-week-notice').textContent ?? '';
+        expect(text).toContain(formatDate(new Date(at), 'weekday-day-month'));
+        expect(text).not.toContain('You can start one community poll a week');
+    });
+
+    it('says a group poll is still open when the member has a group, and nothing about groups when they have none', async () => {
+        const none = await openPoll(Date.now() + 5 * DAY);
+        expect(within(none.panel).getByTestId('poll-week-notice').textContent).not.toContain(GROUP_NOTE);
+        expect(within(none.panel).queryByTestId('poll-week-group-note')).toBeNull();
+        cleanup();
+        withGroups();
+        const some = await openPoll(Date.now() + 5 * DAY);
+        await waitFor(() => expect(within(some.panel).getByTestId('poll-week-group-note').textContent).toBe(GROUP_NOTE));
+        expect(within(some.panel).getByTestId('poll-week-notice').textContent).toContain(SENTENCE);
+    });
+
+    it('gives the form back for a group, and takes it away again for Everyone: the week is for the whole community', async () => {
+        withGroups();
+        const at = Date.now() + 5 * DAY;
+        const { panel } = await openPoll(at);
+        await waitFor(() => expect(within(panel).getByRole('button', { name: /Group \(1\)/ })).toBeTruthy());
+        await act(async () => { fireEvent.click(within(panel).getByRole('button', { name: /Group \(1\)/ })); });
+        expect(within(panel).queryByTestId('poll-week-notice')).toBeNull();
+        expect(within(panel).getByPlaceholderText('What should our community decide?')).toBeTruthy();
+        expect(within(panel).getByRole('button', { name: '🗳️ Create Poll' })).toBeTruthy();
+        await act(async () => { fireEvent.click(within(panel).getByRole('button', { name: /Everyone/ })); });
+        expect(within(panel).getByTestId('poll-week-notice').textContent).toContain(`${SENTENCE} ${formatDate(new Date(at), 'weekday-day-month')}.`);
+        expect(within(panel).queryByRole('button', { name: '🗳️ Create Poll' })).toBeNull();
+    });
+});
+
+// How long a poll may run (Damo's ask, Marty's yes, 12 Nov 2026; @beanpool/core poll-length, the node's half is engine/posts.ts):
+// every member chooses 3, 7 or 14 days, and an owner or an admin also 30 or 90. The form reads the signer's role the way the other
+// owner controls do (myNodeRoleOnce) and offers only what the node would take; the node still checks at Create.
+describe("the poll form's lengths, by the signer's role", () => {
+    beforeEach(() => {
+        vi.restoreAllMocks();
+        resetCommunityInfoOnce();
+        mockCreatedMarkers.length = 0;
+        vi.spyOn(api, 'getMarketplacePosts').mockResolvedValue([]);
+        vi.spyOn(api, 'getEnterpriseStatuses').mockResolvedValue({ enterprises: [] });
+        vi.spyOn(api, 'getTreasuries').mockResolvedValue({ treasuries: [] });
+        vi.spyOn(api, 'getGroups').mockResolvedValue([]);
+        vi.spyOn(api, 'getNodeConfig').mockResolvedValue({} as any);
+        vi.spyOn(api, 'getBalance').mockResolvedValue({ balance_c: 0, isBlockedFromTrading: false } as any);
+        vi.spyOn(api, 'getReachablePeers').mockResolvedValue({ peers: [] });
+        vi.spyOn(api, 'getEnterpriseMapPins').mockResolvedValue({ enterprises: [] });
+        vi.spyOn(api, 'getCommunityInfo').mockResolvedValue({ memberCount: 3, postCount: 0, transactionCount: 0, commonsBalance_c: 0, profile: 'local', features: { openJoin: false } } as any);
+        vi.spyOn(api, 'request').mockImplementation((async () => ({})) as any);
+        vi.spyOn(api, 'getPollNextStart').mockResolvedValue(null);
+    });
+    afterEach(() => resetCommunityInfoOnce());
+
+    async function openPoll(role: string | null | undefined) {
+        const asked = vi.spyOn(api, 'myNodeRoleOnce').mockResolvedValue(role);
+        let view: ReturnType<typeof render> | undefined;
+        await act(async () => { view = render(<MapPage identity={mockIdentity} openNewPost />); });
+        const panel = await view!.findByTestId('map-new-post-panel');
+        await act(async () => { fireEvent.click(within(panel).getByRole('button', { name: '🗳️ Poll' })); });
+        await act(async () => { await new Promise((r) => setTimeout(r, 0)); });
+        return { panel, asked };
+    }
+    /** The lengths on the picker's buttons, in the order they are drawn. */
+    const lengths = (panel: HTMLElement) => within(panel).getAllByRole('button', { name: /^\d+ Days$/ }).map((b) => b.textContent);
+
+    it.each([['no role', null], ['a moderator', 'moderator'], ['a role the node has not said', undefined]] as const)('%s: 3, 7 and 14 days, and no 30 or 90', async (_who, role) => {
+        const { panel } = await openPoll(role);
+        expect(lengths(panel)).toEqual(['3 Days', '7 Days', '14 Days']);
+        expect(within(panel).queryByRole('button', { name: '30 Days' })).toBeNull();
+        expect(within(panel).queryByRole('button', { name: '90 Days' })).toBeNull();
+    });
+
+    it.each([['an admin', 'admin'], ['an owner', 'owner']] as const)('%s: 30 and 90 days after the short ones', async (_who, role) => {
+        const { panel } = await openPoll(role);
+        await waitFor(() => expect(lengths(panel)).toEqual(['3 Days', '7 Days', '14 Days', '30 Days', '90 Days']));
+    });
+
+    it('starts on 7 days for everyone, and an admin who picks 90 sends 90', async () => {
+        const create = vi.spyOn(api, 'createMarketplacePost').mockResolvedValue({ id: 'p' } as any);
+        const { panel } = await openPoll('admin');
+        await waitFor(() => expect(within(panel).getByRole('button', { name: '90 Days' })).toBeTruthy());
+        expect(within(panel).getByRole('button', { name: '7 Days' }).getAttribute('aria-pressed')).toBe('true');
+        expect(within(panel).getByRole('button', { name: '90 Days' }).getAttribute('aria-pressed')).toBe('false');
+        fireEvent.change(within(panel).getByPlaceholderText('What should our community decide?'), { target: { value: 'Which month?' } });
+        fireEvent.change(within(panel).getByPlaceholderText('Option 1'), { target: { value: 'March' } });
+        fireEvent.change(within(panel).getByPlaceholderText('Option 2'), { target: { value: 'June' } });
+        await act(async () => { fireEvent.click(within(panel).getByRole('button', { name: '90 Days' })); });
+        expect(within(panel).getByRole('button', { name: '90 Days' }).getAttribute('aria-pressed')).toBe('true');
+        await act(async () => { fireEvent.click(within(panel).getByRole('button', { name: '🗳️ Create Poll' })); });
+        await waitFor(() => expect(create).toHaveBeenCalled());
+        expect(create.mock.calls[0]![0]).toMatchObject({ type: 'poll', durationDays: 90 });
+    });
+
+    it('a member sends 7 days when they change nothing', async () => {
+        const create = vi.spyOn(api, 'createMarketplacePost').mockResolvedValue({ id: 'p' } as any);
+        const { panel } = await openPoll(null);
+        fireEvent.change(within(panel).getByPlaceholderText('What should our community decide?'), { target: { value: 'Which month?' } });
+        fireEvent.change(within(panel).getByPlaceholderText('Option 1'), { target: { value: 'March' } });
+        fireEvent.change(within(panel).getByPlaceholderText('Option 2'), { target: { value: 'June' } });
+        await act(async () => { fireEvent.click(within(panel).getByRole('button', { name: '🗳️ Create Poll' })); });
+        await waitFor(() => expect(create).toHaveBeenCalled());
+        expect(create.mock.calls[0]![0]).toMatchObject({ type: 'poll', durationDays: 7 });
+    });
+
+    it('the node refusing a long poll is shown to the member in the node\'s words', async () => {
+        const said = 'Polls that run 30 or 90 days are for owners and admins. Choose 3, 7, or 14 days';
+        const create = vi.spyOn(api, 'createMarketplacePost').mockRejectedValue(new Error(said));
+        const alerted = vi.spyOn(window, 'alert').mockImplementation(() => {});
+        const { panel } = await openPoll(null);
+        fireEvent.change(within(panel).getByPlaceholderText('What should our community decide?'), { target: { value: 'Which month?' } });
+        fireEvent.change(within(panel).getByPlaceholderText('Option 1'), { target: { value: 'March' } });
+        fireEvent.change(within(panel).getByPlaceholderText('Option 2'), { target: { value: 'June' } });
+        await act(async () => { fireEvent.click(within(panel).getByRole('button', { name: '🗳️ Create Poll' })); });
+        await waitFor(() => expect(create).toHaveBeenCalled());
+        await waitFor(() => expect(alerted).toHaveBeenCalledWith(said));
+    });
+
+    it('is asked when the Poll choice opens, and not for an Offer', async () => {
+        const { panel, asked } = await openPoll('owner');
+        expect(asked).toHaveBeenCalledTimes(1);
+        await act(async () => { fireEvent.click(within(panel).getByRole('button', { name: /Offer/ })); });
+        await act(async () => { await new Promise((r) => setTimeout(r, 0)); });
+        expect(within(panel).queryByRole('button', { name: '30 Days' })).toBeNull();
+    });
+
+    it('wraps, so five lengths hold at 320 wide and 130% text; the buttons keep a tap height and may shrink below their words', async () => {
+        const { panel } = await openPoll('owner');
+        await waitFor(() => expect(lengths(panel)).toHaveLength(5));
+        const row = within(panel).getByRole('button', { name: '30 Days' }).parentElement!;
+        expect(row.className).toMatch(/\bflex-wrap\b/);
+        for (const b of within(row).getAllByRole('button')) {
+            expect(b.className).toMatch(/min-h-\[44px\]/);
+            expect(b.className).toMatch(/\bmin-w-0\b/);
+            expect(b.className).toMatch(/basis-\[28%\]/);
+            // `flex-1` also sets a basis (0%); which of the two Tailwind writes last would win, so only `grow` is used beside 28%.
+            expect(b.className).toMatch(/\bgrow\b/);
+            expect(b.className).not.toMatch(/\bflex-1\b/);
+            expect(b.className).toMatch(/dark:bg-nature-800|bg-purple-600/);
+        }
+    });
+});
+
 // The web Map on a node that reads by area (DESIGN-global-sync-by-area §5, S5): the nearest 200 within the Market's
 // distance setting, else within the node's radius of the member's stored area; a local node reads as before.
 describe('MapPage: where the pins are read from (S5)', () => {
     const post = {
         id: 'post-eggs', type: 'offer', category: 'food', title: 'A dozen eggs', description: 'Fresh',
-        credits: 12, priceType: 'fixed', authorPublicKey: 'author-pk', authorCallsign: 'Bob',
+        price_c: 1200, priceType: 'fixed', authorPublicKey: 'author-pk', authorCallsign: 'Bob',
         createdAt: '2026-09-17T00:00:00.000Z', active: true, status: 'active', repeatable: true,
         lat: -28.5495, lng: 153.5005,
     };
@@ -1947,7 +2490,7 @@ describe('MapPage: where the pins are read from (S5)', () => {
         vi.spyOn(api, 'getTreasuries').mockResolvedValue({ treasuries: [] });
         vi.spyOn(api, 'getGroups').mockResolvedValue([]);
         vi.spyOn(api, 'getNodeConfig').mockResolvedValue({} as any);
-        vi.spyOn(api, 'getBalance').mockResolvedValue({ balance: 0, isBlockedFromTrading: false } as any);
+        vi.spyOn(api, 'getBalance').mockResolvedValue({ balance_c: 0, isBlockedFromTrading: false } as any);
         vi.spyOn(api, 'getReachablePeers').mockResolvedValue({ peers: [] });
         vi.spyOn(api, 'getEnterpriseMapPins').mockResolvedValue({ enterprises: [] });
     });
@@ -2036,7 +2579,7 @@ describe('MapPage: where the pins are read from (S5)', () => {
     // makes the real tap.
     it('online events never pin: with only those (the viewer\'s own) and nothing near, no event chips and the map says nothing is near', async () => {
         const online = {
-            ...post, id: 'ev-online', type: 'event', category: 'community', title: 'Vibe coding', credits: 0, repeatable: false, lat: undefined, lng: undefined,
+            ...post, id: 'ev-online', type: 'event', category: 'community', title: 'Vibe coding', price_c: 0, repeatable: false, lat: undefined, lng: undefined,
             eventStartAt: new Date(Date.now() + 48 * 3600_000).toISOString(), eventState: 'scheduled', eventOnline: true,
         };
         vi.mocked(api.getMarketplacePosts).mockImplementation(async (f) => (f?.author ? [online] : []) as any);
@@ -2044,8 +2587,10 @@ describe('MapPage: where the pins are read from (S5)', () => {
         await act(async () => { view = render(<MapPage identity={mockIdentity} />); });
         await waitFor(() => expect(ownReads().length).toBe(1));
         expect(await view!.findByTestId('map-near-empty')).toHaveTextContent('Nothing within 250 km of your area yet.');
-        // The chips filter pins; with no event to pin there are none to show (review of #1952, finding 8).
+        // Under All there is no date row; under Events it shows (the phone's rule) with no event to pin (review of #1952, finding 8).
         expect(view!.queryByTestId('event-window-chips')).toBeNull();
+        fireEvent.click(view!.getByTestId('map-type-events'));
+        expect(await view!.findByTestId('event-window-chips')).toBeTruthy();
         expect(mockCreatedMarkers.filter(m => m.opts?.className?.includes('custom-event-pin'))).toEqual([]);
         expect(onlineReads()).toEqual([]);
     });
@@ -2053,7 +2598,7 @@ describe('MapPage: where the pins are read from (S5)', () => {
     it('a local node: an online event in the plain read draws no pin and no event chips', async () => {
         vi.mocked(api.getCommunityInfo).mockResolvedValue({ profile: 'local', features: { beans: true } } as any);
         const online = {
-            ...post, id: 'ev-online', type: 'event', category: 'community', title: 'Vibe coding', credits: 0, repeatable: false, lat: undefined, lng: undefined,
+            ...post, id: 'ev-online', type: 'event', category: 'community', title: 'Vibe coding', price_c: 0, repeatable: false, lat: undefined, lng: undefined,
             eventStartAt: new Date(Date.now() + 48 * 3600_000).toISOString(), eventState: 'scheduled', eventOnline: true,
         };
         vi.mocked(api.getMarketplacePosts).mockImplementation(async (f) => (f?.author ? [] : [post, online]) as any);
@@ -2066,22 +2611,24 @@ describe('MapPage: where the pins are read from (S5)', () => {
         expect(mockCreatedMarkers.filter(m => m.opts?.className?.includes('custom-event-pin'))).toEqual([]);
     });
 
-    it('after Show everywhere with an upcoming event loaded, the note sits under the event chips', async () => {
+    it('after Show everywhere, the note sits under the filter bar, at every width', async () => {
         const event = {
-            ...post, id: 'ev-seed', type: 'event', category: 'community', title: 'Seed swap', credits: 0, repeatable: false,
+            ...post, id: 'ev-seed', type: 'event', category: 'community', title: 'Seed swap', price_c: 0, repeatable: false,
             eventStartAt: new Date(Date.now() + 48 * 3600_000).toISOString(), eventState: 'scheduled', goingCount: 0, interestedCount: 0, myRsvp: null,
         };
         vi.mocked(api.getMarketplacePosts).mockImplementation(async (f) => (f?.lat != null || f?.author || f?.online ? [] : [post, event]) as any);
         let view: ReturnType<typeof render> | undefined;
         await act(async () => { view = render(<MapPage identity={mockIdentity} />); });
         const note = await view!.findByTestId('map-near-empty');
-        expect(note.className).toContain('top-[4.25rem]');
+        // Under the filter bar, which sits under the header at every width: its measured height, then a gap (jsdom measures none).
+        expect(note.className).toContain('top-[calc(4.25rem+var(--map-filter-h,0px)+0.25rem)]');
+        expect(note.className).not.toContain('md:top-3');
+        expect(note.style.getPropertyValue('--map-filter-h')).toBe('0px');
         fireEvent.click(within(note).getByRole('button', { name: 'Show everywhere' }));
-        await view!.findByTestId('event-window-chips');
+        await view!.findByTestId('map-filter-bar');
         const back = await view!.findByTestId('map-near-again');
-        expect(back.className).toContain('top-[calc(5rem+48px)]');
-        expect(back.className).toContain('md:top-[calc(1.5rem+48px)]');
-        expect(back.className).not.toContain('top-[4.25rem]');
+        expect(back.className).toContain('top-[calc(4.25rem+var(--map-filter-h,0px)+0.25rem)]');
+        expect(back.className).not.toContain('md:top-');
     });
 
     it('a failed read of the member\'s area says so on the Map, with Try again, as the Market does', async () => {
@@ -2142,7 +2689,7 @@ describe('MapPage: where the pins are read from (S5)', () => {
         // at the drawn pins: the vi.restoreAllMocks of earlier describes leaves the leaflet mock with no cluster layer.)
         const ring = { ...post, id: 'post-ring', title: 'Ring', lat: -28.612345, lng: 153.652, distanceKm: 4.9 };
         const event = {
-            ...post, id: 'ev-near', type: 'event', category: 'community', title: 'Seed swap', credits: 0, repeatable: false,
+            ...post, id: 'ev-near', type: 'event', category: 'community', title: 'Seed swap', price_c: 0, repeatable: false,
             lat: -28.612345, lng: 153.62, distanceKm: 9.9, eventStartAt: new Date(Date.now() + 15 * 60_000).toISOString(),
             eventState: 'scheduled', goingCount: 0, interestedCount: 0, myRsvp: null,
         };
@@ -2273,11 +2820,12 @@ describe('MapPage: where the pins are read from (S5)', () => {
 
 /*
  * A newcomer's first post where Beans are off (rehearsal 2026-10-14 B4; global review M2): no "Contributions First"
- * notice, no "List an Offer first" button, and a Need's photo is optional. A local community keeps all three, even when
- * an older node still says the member is blocked.
+ * notice, no "List an Offer first" button. The old "Offer first" block went everywhere (D1, Marty 5 Dec 2026): a local
+ * community draws neither either, even when an older node still says the member is blocked; the node decides a Need, and
+ * its refusal opens the gift's sheet. The photo rule stays (D5).
  */
 describe('a Need where Beans are off (B4/M2)', () => {
-    const info = (beans: boolean) => ({ memberCount: 3, postCount: 0, transactionCount: 0, commonsBalance: 0, profile: beans ? 'local' : 'global', features: { openJoin: !beans, guestListingsOnly: !beans, beans } });
+    const info = (beans: boolean) => ({ memberCount: 3, postCount: 0, transactionCount: 0, commonsBalance_c: 0, profile: beans ? 'local' : 'global', features: { openJoin: !beans, guestListingsOnly: !beans, beans } });
 
     beforeEach(() => {
         vi.clearAllMocks();
@@ -2290,7 +2838,7 @@ describe('a Need where Beans are off (B4/M2)', () => {
         vi.spyOn(api, 'getGroups').mockResolvedValue([]);
         vi.spyOn(api, 'getNodeConfig').mockResolvedValue({} as any);
         // As a node from before this change answers: blocked until an Offer is listed.
-        vi.spyOn(api, 'getBalance').mockResolvedValue({ balance: 0, isBlockedFromTrading: true } as any);
+        vi.spyOn(api, 'getBalance').mockResolvedValue({ balance_c: 0, isBlockedFromTrading: true } as any);
         vi.spyOn(api, 'getReachablePeers').mockResolvedValue({ peers: [] });
         vi.spyOn(api, 'getEnterpriseMapPins').mockResolvedValue({ enterprises: [] });
     });
@@ -2313,10 +2861,10 @@ describe('a Need where Beans are off (B4/M2)', () => {
         expect(within(panel).getByText(/0\/5 photos/)).toHaveTextContent('(at least 1 required)');
     });
 
-    it('Beans on (a local community): the notice, the button and the photo rule stay', async () => {
+    it('Beans on (a local community): no notice and no "List an Offer first" (D1); the photo rule stays (D5)', async () => {
         const panel = await openNeed(true);
-        expect(within(panel).getByText(/Contributions First/)).toBeInTheDocument();
-        expect(within(panel).getByText(/List an Offer first to post Needs/)).toBeInTheDocument();
+        expect(within(panel).queryByText(/Contributions First/)).toBeNull();
+        expect(within(panel).queryByText(/List an Offer first/)).toBeNull();
         expect(within(panel).getByText(/0\/5 photos/)).toHaveTextContent('(at least 1 required)');
     });
 });
@@ -2348,7 +2896,7 @@ describe('Community Pricing Guide in the new-listing form', () => {
         vi.spyOn(api, 'getTreasuries').mockResolvedValue({ treasuries: [] });
         vi.spyOn(api, 'getGroups').mockResolvedValue([]);
         vi.spyOn(api, 'getNodeConfig').mockResolvedValue({} as any);
-        vi.spyOn(api, 'getBalance').mockResolvedValue({ balance: 100, isBlockedFromTrading: false } as any);
+        vi.spyOn(api, 'getBalance').mockResolvedValue({ balance_c: 10000, isBlockedFromTrading: false } as any);
         vi.spyOn(api, 'getReachablePeers').mockResolvedValue({ peers: [] });
         vi.spyOn(api, 'getEnterpriseMapPins').mockResolvedValue({ enterprises: [] });
         vi.spyOn(api, 'getPricingGuideApi').mockResolvedValue({ items: [], config: {} } as any);
@@ -2424,7 +2972,7 @@ describe('Community Pricing Guide in the new-listing form', () => {
  * would ask for the photo on global again.
  */
 describe('sending a Need where Beans are off (review #1936 N3)', () => {
-    const info = (beans: boolean) => ({ memberCount: 3, postCount: 0, transactionCount: 0, commonsBalance: 0, profile: beans ? 'local' : 'global', features: beans ? { beans } : { openJoin: true, guestListingsOnly: true, beans, showcase: true } });
+    const info = (beans: boolean) => ({ memberCount: 3, postCount: 0, transactionCount: 0, commonsBalance_c: 0, profile: beans ? 'local' : 'global', features: beans ? { beans } : { openJoin: true, guestListingsOnly: true, beans, showcase: true } });
 
     beforeEach(() => {
         vi.clearAllMocks();
@@ -2443,7 +2991,7 @@ describe('sending a Need where Beans are off (review #1936 N3)', () => {
     /** A Need with a title, a description and a pin, and no photo; the price too where there is a box. */
     async function fillNeed(beans: boolean, blocked: boolean) {
         vi.spyOn(api, 'getCommunityInfo').mockResolvedValue(info(beans) as any);
-        vi.spyOn(api, 'getBalance').mockResolvedValue({ balance: 0, isBlockedFromTrading: blocked } as any);
+        vi.spyOn(api, 'getBalance').mockResolvedValue({ balance_c: 0, isBlockedFromTrading: blocked } as any);
         const create = vi.spyOn(api, 'createMarketplacePost').mockResolvedValue({ success: true, post: { id: 'n1' } } as any);
         let view: ReturnType<typeof render> | undefined;
         await act(async () => { view = render(<MapPage identity={mockIdentity} openNewPost />); });
@@ -2477,16 +3025,1002 @@ describe('sending a Need where Beans are off (review #1936 N3)', () => {
         await waitFor(() => expect(create).toHaveBeenCalledTimes(1));
         const body = create.mock.calls[0][0] as any;
         expect(body.type).toBe('need');
-        expect(body.credits).toBe(0);
+        expect(body.price_c).toBe(0);
         expect(body.photos).toHaveLength(1);
     });
 
-    it('Beans on: a member the node calls blocked is asked for an Offer first, and nothing is sent', async () => {
+    // Forum slice F9, Make this a Need (DESIGN-forums-fable.md §10.2): the Need form opened from a topic, posted as any Need,
+    // then linked to the topic, and the member is back on it; a Need posted any other way links nothing.
+    it('Make this a Need: the Need posts as any Need, is linked to its topic, and the member lands back on the topic', async () => {
+        vi.spyOn(api, 'getCommunityInfo').mockResolvedValue(info(false) as any);
+        vi.spyOn(api, 'getBalance').mockResolvedValue({ balance_c: 0, isBlockedFromTrading: false } as any);
+        const create = vi.spyOn(api, 'createMarketplacePost').mockResolvedValue({ success: true, post: { id: 'n1' } } as any);
+        const calls: unknown[][] = [];
+        forumLinks.link = async (...a) => { calls.push(a); return {}; };
+        const navigate = vi.fn();
+        const draft = { type: 'need' as const, title: 'Seed swap ideas', description: 'Who has beans to swap?', category: null, credits: null, priceType: null, repeatable: false, cashAlsoNeeded: false, forumTopicId: 'ft-7' };
+        let view: ReturnType<typeof render> | undefined;
+        await act(async () => { view = render(<MapPage identity={mockIdentity} openDraft={draft} onNavigate={navigate} />); });
+        const panel = await view!.findByTestId('map-new-post-panel');
+        await act(async () => { await new Promise(r => setTimeout(r, 30)); });
+        expect(within(panel).getByPlaceholderText('What do you need/offer?')).toHaveValue('Seed swap ideas');
+        await act(async () => { fireEvent.click(within(panel).getByRole('button', { name: /Drop a pin/ })); });
+        const map = vi.mocked(L.map).mock.results.at(-1)!.value as any;
+        const clicks = map.on.mock.calls.filter((c: any[]) => c[0] === 'click').map((c: any[]) => c[1]);
+        await act(async () => { clicks.forEach((h: any) => h({ latlng: { lat: -28.55437, lng: 153.50261 } })); });
+        const approx = within(panel).queryByRole('button', { name: 'Approximate (~100m)' });
+        if (approx) await act(async () => { fireEvent.click(approx); });
+        await pickPhoto(panel);
+        await act(async () => { fireEvent.click(within(panel).getByRole('button', { name: 'Post Need' })); });
+        await waitFor(() => expect(create).toHaveBeenCalledTimes(1));
+        expect((create.mock.calls[0][0] as any).type).toBe('need');
+        await waitFor(() => expect(calls).toEqual([['ft-7', 'listing', 'n1']]));
+        await waitFor(() => expect(navigate).toHaveBeenCalledWith('forum-topic', 'ft-7'));
+        expect(navigate).not.toHaveBeenCalledWith('marketplace', 'deals_active');
+    });
+
+    // Self-check (F9 part 2): a refused link went to the composer's refusal row, which closes with the composer: said nowhere.
+    it('Make this a Need whose link the node refuses: the Need stays posted, the member is told so, and lands on the Market', async () => {
+        vi.spyOn(api, 'getCommunityInfo').mockResolvedValue(info(false) as any);
+        vi.spyOn(api, 'getBalance').mockResolvedValue({ balance_c: 0, isBlockedFromTrading: false } as any);
+        const create = vi.spyOn(api, 'createMarketplacePost').mockResolvedValue({ success: true, post: { id: 'n1' } } as any);
+        forumLinks.link = async () => { throw Object.assign(new Error('A topic can link at most 3 things. Take one off first.'), { status: 409, code: 'topic_links' }); };
+        const said = vi.fn();
+        window.alert = said;
+        const navigate = vi.fn();
+        const draft = { type: 'need' as const, title: 'Seed swap ideas', description: 'Who has beans to swap?', category: null, credits: null, priceType: null, repeatable: false, cashAlsoNeeded: false, forumTopicId: 'ft-7' };
+        let view: ReturnType<typeof render> | undefined;
+        await act(async () => { view = render(<MapPage identity={mockIdentity} openDraft={draft} onNavigate={navigate} />); });
+        const panel = await view!.findByTestId('map-new-post-panel');
+        await act(async () => { await new Promise(r => setTimeout(r, 30)); });
+        await act(async () => { fireEvent.click(within(panel).getByRole('button', { name: /Drop a pin/ })); });
+        const map = vi.mocked(L.map).mock.results.at(-1)!.value as any;
+        const clicks = map.on.mock.calls.filter((c: any[]) => c[0] === 'click').map((c: any[]) => c[1]);
+        await act(async () => { clicks.forEach((h: any) => h({ latlng: { lat: -28.55437, lng: 153.50261 } })); });
+        const approx = within(panel).queryByRole('button', { name: 'Approximate (~100m)' });
+        if (approx) await act(async () => { fireEvent.click(approx); });
+        await pickPhoto(panel);
+        await act(async () => { fireEvent.click(within(panel).getByRole('button', { name: 'Post Need' })); });
+        await waitFor(() => expect(create).toHaveBeenCalledTimes(1));
+        await waitFor(() => expect(said).toHaveBeenCalledWith('Your Need is posted, but it couldn’t be linked to the topic.'));
+        await waitFor(() => expect(navigate).toHaveBeenCalledWith('marketplace', 'deals_active'));
+        expect(navigate).not.toHaveBeenCalledWith('forum-topic', 'ft-7');
+        expect(view!.queryByTestId('map-new-post-panel')).toBeNull();
+    });
+
+    it('a Need posted the usual way after a topic\'s form was closed unposted links nothing', async () => {
+        vi.spyOn(api, 'getCommunityInfo').mockResolvedValue(info(false) as any);
+        vi.spyOn(api, 'getBalance').mockResolvedValue({ balance_c: 0, isBlockedFromTrading: false } as any);
+        vi.spyOn(api, 'createMarketplacePost').mockResolvedValue({ success: true, post: { id: 'n2' } } as any);
+        const calls: unknown[][] = [];
+        forumLinks.link = async (...a) => { calls.push(a); return {}; };
+        const navigate = vi.fn();
+        const draft = { type: 'need' as const, title: 'Seed swap ideas', description: 'Who has beans?', category: null, credits: null, priceType: null, repeatable: false, cashAlsoNeeded: false, forumTopicId: 'ft-7' };
+        let view: ReturnType<typeof render> | undefined;
+        await act(async () => { view = render(<MapPage identity={mockIdentity} openDraft={draft} onNavigate={navigate} />); });
+        let panel = await view!.findByTestId('map-new-post-panel');
+        // Closed without posting: the topic is let go of.
+        await act(async () => { fireEvent.click(within(panel).getByRole('button', { name: 'Close new post' })); });
+        await act(async () => { view!.rerender(<MapPage identity={mockIdentity} openNewPost onNavigate={navigate} />); });
+        panel = await view!.findByTestId('map-new-post-panel');
+        await act(async () => { await new Promise(r => setTimeout(r, 30)); });
+        await act(async () => { fireEvent.click(within(panel).getByRole('button', { name: '🟠 Need' })); });
+        fireEvent.change(within(panel).getByPlaceholderText('What do you need/offer?'), { target: { value: 'Help moving a couch' } });
+        fireEvent.change(within(panel).getByPlaceholderText('Describe what you need/offer...'), { target: { value: 'Saturday morning' } });
+        await act(async () => { fireEvent.click(within(panel).getByRole('button', { name: /Drop a pin/ })); });
+        const map = vi.mocked(L.map).mock.results.at(-1)!.value as any;
+        const clicks = map.on.mock.calls.filter((c: any[]) => c[0] === 'click').map((c: any[]) => c[1]);
+        await act(async () => { clicks.forEach((h: any) => h({ latlng: { lat: -28.55437, lng: 153.50261 } })); });
+        const approx = within(panel).queryByRole('button', { name: 'Approximate (~100m)' });
+        if (approx) await act(async () => { fireEvent.click(approx); });
+        await pickPhoto(panel);
+        await act(async () => { fireEvent.click(within(panel).getByRole('button', { name: 'Post Need' })); });
+        await waitFor(() => expect(navigate).toHaveBeenCalledWith('marketplace', 'deals_active'));
+        expect(calls).toEqual([]);
+    });
+
+    // Round 2 (#3252 finding 1): Make this a Need is a one-shot door. A table over the paths out of the topic's draft -> what
+    // the next listing posted from + is linked to. Every way the composer closes lets go of the topic; only the draft's own
+    // Need, posted from the composer that never closed, is linked.
+    describe('Make this a Need is one-shot: the paths out of the topic\'s draft x the next Offer from +', () => {
+        const draft = { type: 'need' as const, title: 'Seed swap ideas', description: 'Who has beans?', category: null, credits: null, priceType: null, repeatable: false, cashAlsoNeeded: false, forumTopicId: 'ft-7' };
+        async function pinAndPhoto(panel: HTMLElement) {
+            await act(async () => { fireEvent.click(within(panel).getByRole('button', { name: /Drop a pin/ })); });
+            const map = vi.mocked(L.map).mock.results.at(-1)!.value as any;
+            const clicks = map.on.mock.calls.filter((c: any[]) => c[0] === 'click').map((c: any[]) => c[1]);
+            await act(async () => { clicks.forEach((h: any) => h({ latlng: { lat: -28.55437, lng: 153.50261 } })); });
+            const approx = within(panel).queryByRole('button', { name: 'Approximate (~100m)' });
+            if (approx) await act(async () => { fireEvent.click(approx); });
+            await pickPhoto(panel);
+        }
+        type Path = { name: string; out: (panel: HTMLElement) => Promise<void>; linksDraft: boolean };
+        const PATHS: Path[] = [
+            { name: 'closed with ✕ (cancelled)', linksDraft: false, out: async (panel) => { await act(async () => { fireEvent.click(within(panel).getByRole('button', { name: 'Close new post' })); }); } },
+            {
+                name: 'posted as a Poll', linksDraft: false, out: async (panel) => {
+                    await act(async () => { fireEvent.click(within(panel).getByRole('button', { name: '🗳️ Poll' })); });
+                    fireEvent.change(within(panel).getByPlaceholderText('What should our community decide?'), { target: { value: 'Bigger compost bays?' } });
+                    fireEvent.change(within(panel).getByPlaceholderText('Option 1'), { target: { value: 'Yes' } });
+                    fireEvent.change(within(panel).getByPlaceholderText('Option 2'), { target: { value: 'No' } });
+                    await act(async () => { fireEvent.click(within(panel).getByRole('button', { name: '🗳️ Create Poll' })); });
+                },
+            },
+            {
+                name: 'posted as an Event', linksDraft: false, out: async (panel) => {
+                    await act(async () => { fireEvent.click(within(panel).getByRole('button', { name: 'Event' })); });
+                    fireEvent.change(within(panel).getByLabelText("What's happening"), { target: { value: 'Working bee' } });
+                    fireEvent.change(within(panel).getByLabelText('Starts'), { target: { value: '2030-09-28T09:00' } });
+                    fireEvent.change(within(panel).getByLabelText('Place name'), { target: { value: 'The hall' } });
+                    await pinAndPhoto(panel);
+                    await act(async () => { fireEvent.click(within(panel).getByRole('button', { name: 'Create Event' })); });
+                },
+            },
+            {
+                // Back and forth inside the open composer: still the topic's draft, so its Need is linked; the next one is not.
+                name: 'switched to Poll and back, then posted as the Need', linksDraft: true, out: async (panel) => {
+                    await act(async () => { fireEvent.click(within(panel).getByRole('button', { name: '🗳️ Poll' })); });
+                    await act(async () => { fireEvent.click(within(panel).getByRole('button', { name: '🟠 Need' })); });
+                    await pinAndPhoto(panel);
+                    await act(async () => { fireEvent.click(within(panel).getByRole('button', { name: 'Post Need' })); });
+                },
+            },
+        ];
+        it.each(PATHS.map((p) => [p.name, p] as const))('%s', async (_name, path) => {
+            vi.spyOn(api, 'getCommunityInfo').mockResolvedValue(info(false) as any);
+            vi.spyOn(api, 'getBalance').mockResolvedValue({ balance_c: 0, isBlockedFromTrading: false } as any);
+            let made = 0;
+            const create = vi.spyOn(api, 'createMarketplacePost').mockImplementation(async () => ({ success: true, post: { id: `p${++made}` } }) as any);
+            const calls: unknown[][] = [];
+            forumLinks.link = async (...a) => { calls.push(a); return {}; };
+            window.alert = vi.fn();
+            const navigate = vi.fn();
+            let view: ReturnType<typeof render> | undefined;
+            await act(async () => { view = render(<MapPage identity={mockIdentity} openDraft={draft} onNavigate={navigate} />); });
+            let panel = await view!.findByTestId('map-new-post-panel');
+            await act(async () => { await new Promise(r => setTimeout(r, 30)); });
+            await path.out(panel);
+            await waitFor(() => expect(view!.queryByTestId('map-new-post-panel')).toBeNull());
+            expect(calls).toEqual(path.linksDraft ? [['ft-7', 'listing', 'p1']] : []);
+            const before = create.mock.calls.length;
+            // Then the page's own + (tryOpenComposer; another tab's openNewPost lets go of the topic on its own): an Offer.
+            await act(async () => { fireEvent.click(view!.getByRole('button', { name: 'New Post' })); });
+            panel = await view!.findByTestId('map-new-post-panel');
+            await act(async () => { await new Promise(r => setTimeout(r, 30)); });
+            await act(async () => { fireEvent.click(within(panel).getByRole('button', { name: '🟢 Offer' })); });
+            fireEvent.change(within(panel).getByPlaceholderText('What do you need/offer?'), { target: { value: 'Spare jars' } });
+            fireEvent.change(within(panel).getByPlaceholderText('Describe what you need/offer...'), { target: { value: 'A box of them' } });
+            await pinAndPhoto(panel);
+            await act(async () => { fireEvent.click(within(panel).getByRole('button', { name: /^Post Offer/ })); });
+            await waitFor(() => expect(create.mock.calls.length).toBe(before + 1));
+            await waitFor(() => expect(view!.queryByTestId('map-new-post-panel')).toBeNull());
+            expect((create.mock.calls.at(-1)![0] as any).type).toBe('offer');
+            // The Offer is linked to nothing, and nobody is taken to the topic for it.
+            expect(calls).toEqual(path.linksDraft ? [['ft-7', 'listing', 'p1']] : []);
+            expect(navigate.mock.calls.filter((c) => c[0] === 'forum-topic')).toHaveLength(path.linksDraft ? 1 : 0);
+        });
+    });
+
+    it('Beans on: an older node\'s blocked flag holds nothing back (D1); the node decides, and its OFFER_FIRST opens the gift\'s sheet', async () => {
+        // The old "Offer first" block went everywhere (DESIGN-credit-unlock-offer-fable.md D1, Marty 5 Dec 2026): the screen
+        // no longer guesses from the balance answer. The photo rule still holds the button (D5); with the photo the Need goes
+        // to the node, and a refusal for the gift is the one sheet, never a browser alert. The composer stays open behind it.
+        showGiftMoment(null);
         const { panel, create } = await fillNeed(true, true);
-        const send = within(panel).getByRole('button', { name: '🟢 List an Offer first to post Needs' });
-        expect(send).toBeDisabled();
-        await act(async () => { fireEvent.click(send); });
-        expect(create).not.toHaveBeenCalled();
+        expect(within(panel).queryByText(/List an Offer first/)).toBeNull();
+        expect(within(panel).getByRole('button', { name: '📷 Add a photo' })).toBeDisabled();
+        create.mockRejectedValueOnce(Object.assign(new Error('Share one thing you could offer first. Then ask for anything.'), { code: 'OFFER_FIRST' }));
+        window.alert = vi.fn();
+        await pickPhoto(panel);
+        await act(async () => { fireEvent.click(within(panel).getByRole('button', { name: 'Post Need' })); });
+        await waitFor(() => expect(create).toHaveBeenCalledTimes(1));
+        await waitFor(() => expect(peekGiftMoment()).toEqual(expect.objectContaining({ kind: 'spend' })));
+        expect(window.alert).not.toHaveBeenCalled();
+        expect(screen.getByTestId('map-new-post-panel')).toBeInTheDocument();
+        showGiftMoment(null);
+    });
+
+    /*
+     * Round 2 of #3431, item 3 (§2.7, "What they typed is kept"; the phone's FO3 the same): at the Need door, "Post my Offer"
+     * and an idea (or "Something else") write the Offer in the same composer, on the member's pin, with the Need set aside;
+     * once the Offer posts the member is back on their Need with its words. App's part is the wrapper: the host's idea sets
+     * the composer's draft (openComposerFromTool), "Something else" opens it on an Offer (navigateToTab 'map-post-offer').
+     */
+    describe('the Need door keeps the Need while an Offer is written in its place', () => {
+        const COMMUNITY_GIFT = { held_c: 5000, open: false, from: [], people: 0, community: true };
+        afterEach(() => { showGiftMoment(null); vi.unstubAllGlobals(); });
+
+        async function needRefusedForTheGift() {
+            // Nothing here reaches a node: the host's own reads (the price guide) get a plain "not found".
+            vi.stubGlobal('fetch', vi.fn(async () => ({ ok: false, status: 404, json: async () => ({}), text: async () => '' })));
+            vi.spyOn(api, 'getCommunityInfo').mockResolvedValue(info(true) as any);
+            vi.spyOn(api, 'getBalance').mockResolvedValue({ balance_c: 0, isBlockedFromTrading: false } as any);
+            const create = vi.spyOn(api, 'createMarketplacePost');
+            const navigate = vi.fn();
+            function AppLike() {
+                const [draft, setDraft] = React.useState<ComposerDraft | null>(null);
+                const [open, setOpen] = React.useState<{ type?: 'offer' } | null>({});
+                const go = (tab: string, id?: string) => { navigate(tab, id); if (tab === 'map-post-offer') setOpen({ type: 'offer' }); };
+                return (
+                    <>
+                        <MapPage identity={mockIdentity} openNewPost={!!open} initialPostType={open?.type} onOpenNewPostHandled={() => setOpen(null)}
+                            openDraft={draft} onDraftOpened={() => setDraft(null)} onNavigate={go} />
+                        <GiftMomentHost community="Riverside" me="Alice" beans onComposer={setDraft} onNavigate={go} />
+                    </>
+                );
+            }
+            await act(async () => { render(<AppLike />); });
+            const panel = await screen.findByTestId('map-new-post-panel');
+            await act(async () => { await new Promise(r => setTimeout(r, 30)); });
+            await act(async () => { fireEvent.click(within(panel).getByRole('button', { name: '🟠 Need' })); });
+            fireEvent.change(within(panel).getByPlaceholderText('What do you need/offer?'), { target: { value: 'Help moving a couch' } });
+            fireEvent.change(within(panel).getByPlaceholderText('Describe what you need/offer...'), { target: { value: 'Saturday morning' } });
+            fireEvent.change(within(panel).getByPlaceholderText('B'), { target: { value: '5' } });
+            await act(async () => { fireEvent.click(within(panel).getByRole('button', { name: /Drop a pin/ })); });
+            const map = vi.mocked(L.map).mock.results.at(-1)!.value as any;
+            const clicks = map.on.mock.calls.filter((c: any[]) => c[0] === 'click').map((c: any[]) => c[1]);
+            await act(async () => { clicks.forEach((h: any) => h({ latlng: { lat: -28.55437, lng: 153.50261 } })); });
+            const approx = within(panel).queryByRole('button', { name: 'Approximate (~100m)' });
+            if (approx) await act(async () => { fireEvent.click(approx); });
+            await pickPhoto(panel);
+            create.mockRejectedValueOnce(Object.assign(new Error('GIFT_WAITING: Your 50 Beans from Riverside are waiting.'), { code: 'GIFT_WAITING', gift: COMMUNITY_GIFT }));
+            await act(async () => { fireEvent.click(within(panel).getByRole('button', { name: 'Post Need' })); });
+            const sheet = await screen.findByRole('dialog', { name: 'Your 50 Beans from Riverside are waiting' });
+            await act(async () => { fireEvent.click(within(sheet).getByText('Post my Offer')); });
+            return { panel, create, navigate, needAt: create.mock.calls[0][0] as any };
+        }
+
+        /** The Need is back in the open composer, as it was typed: its words, price, photo and pin. */
+        async function backOnTheNeed(panel: HTMLElement, create: { mock: { calls: any[][] }; mockResolvedValueOnce: (v: any) => unknown }, needAt: any) {
+            expect(within(panel).getByPlaceholderText('What do you need/offer?')).toHaveValue('Help moving a couch');
+            expect(within(panel).getByPlaceholderText('Describe what you need/offer...')).toHaveValue('Saturday morning');
+            expect(within(panel).getByPlaceholderText('B')).toHaveValue('5');
+            expect(within(panel).getByAltText(/photo 1/i)).toBeInTheDocument();
+            create.mockResolvedValueOnce({ success: true, post: { id: 'n1' } });
+            await act(async () => { fireEvent.click(within(panel).getByRole('button', { name: 'Post Need' })); });
+            await waitFor(() => expect(create.mock.calls).toHaveLength(3));
+            const again = create.mock.calls[2][0];
+            expect(again).toEqual(expect.objectContaining({ type: 'need', title: 'Help moving a couch', description: 'Saturday morning', price_c: 500, lat: needAt.lat, lng: needAt.lng }));
+            expect(again.photos).toHaveLength(1);
+        }
+
+        it('an idea: the Offer on the same pin, then back on the Need with its words; See my Offer opens that Offer, the Need kept', async () => {
+            const { panel, create, navigate, needAt } = await needRefusedForTheGift();
+            await act(async () => { fireEvent.click(within(screen.getByRole('dialog', { name: 'What could you offer?' })).getByText('An hour in the garden')); });
+            expect(within(panel).getByPlaceholderText('What do you need/offer?')).toHaveValue('An hour in the garden');
+            expect(within(panel).queryByDisplayValue('Help moving a couch')).toBeNull();
+            await pickPhoto(panel);
+            create.mockResolvedValueOnce({ success: true, post: { id: 'o1' }, giftOpened: { amount_c: 5000, from: [], community: true } } as any);
+            // No new pin asked for: the member's place stays.
+            await act(async () => { fireEvent.click(within(panel).getByRole('button', { name: 'Post Offer' })); });
+            await waitFor(() => expect(create).toHaveBeenCalledTimes(2));
+            expect(create.mock.calls[1][0]).toEqual(expect.objectContaining({ type: 'offer', title: 'An hour in the garden', lat: needAt.lat, lng: needAt.lng }));
+            // Not sent off to Your deals: the thank-you, over the Need.
+            expect(navigate).not.toHaveBeenCalledWith('marketplace', 'deals_active');
+            const thanks = await screen.findByRole('dialog', { name: 'Thank you, Alice' });
+            // The follow-up the FO3 and FO4 reviews named: "See my Offer" opens the Offer just posted, by the id the node gave it
+            // (it used to close onto the Need). The Need, back in the composer, is kept in this browser as it was put back
+            // (lib/composer-draft.ts), so leaving the Map for the Offer loses nothing: it is there to post on the way back.
+            await act(async () => { await new Promise(r => setTimeout(r, 350)); });
+            expect(JSON.parse(localStorage.getItem('beanpool_composer_draft')!).post).toEqual(expect.objectContaining({ type: 'need', title: 'Help moving a couch', description: 'Saturday morning', credits: '5' }));
+            await act(async () => { fireEvent.click(within(thanks).getByText('See my Offer')); });
+            expect(screen.queryByRole('dialog')).toBeNull();
+            expect(navigate).toHaveBeenCalledWith('marketplace', 'o1');
+            await backOnTheNeed(panel, create, needAt);
+            // The Need posted the usual way: on to Your deals.
+            await waitFor(() => expect(navigate).toHaveBeenCalledWith('marketplace', 'deals_active'));
+        });
+
+        // Review of #3435, item 2: "See my Offer" leaves the Map, and App draws the Map only while its tab is open (App.tsx), so
+        // the page goes. A Need made from a forum topic (Make this a Need) came back from the kept post without its topic, and
+        // posted unlinked. The topic is kept with the post now.
+        // Round 2 (the reviewer's measured variant): back on the Map by a door that opens the composer itself (openNewPost, as
+        // the Market's + ADD POST and Home's first post bring it, `map-post`; Home's first Need, `map-post-need`), the door's
+        // effect wiped the topic the kept post had just put back. Every way back keeps it now.
+        const WAYS_BACK: Array<[string, { kind?: 'need' } | null]> = [
+            ["the Map's own New Post (+)", null],
+            ["map-post: the Market's + ADD POST (MarketplacePage.tsx:5135, :5023), Home's first post", {}],
+            ["map-post-need: Home's first Need", { kind: 'need' }],
+        ];
+        it.each(WAYS_BACK)('a Need from a forum topic: See my Offer leaves the Map; back by %s, the kept Need is still linked to its topic once it posts', async (_way, door) => {
+            vi.stubGlobal('fetch', vi.fn(async () => ({ ok: false, status: 404, json: async () => ({}), text: async () => '' })));
+            vi.spyOn(api, 'getCommunityInfo').mockResolvedValue(info(true) as any);
+            vi.spyOn(api, 'getBalance').mockResolvedValue({ balance_c: 0, isBlockedFromTrading: false } as any);
+            const create = vi.spyOn(api, 'createMarketplacePost');
+            const links: unknown[][] = [];
+            forumLinks.link = async (...a) => { links.push(a); return {}; };
+            const navigate = vi.fn();
+            const fromTopic: ComposerDraft = { type: 'need', title: 'Help moving a couch', description: 'Saturday morning', category: null, credits: null, priceType: null, repeatable: false, cashAlsoNeeded: false, forumTopicId: 'ft-7' };
+            let backToMap = () => {};
+            function AppWithTabs() {
+                const [tab, setTab] = React.useState('map');
+                const [draft, setDraft] = React.useState<ComposerDraft | null>(fromTopic);
+                // As App.tsx navigateToTab does for `map-post` / `map-post-need`: the Map tab, with openNewPost and its kind.
+                const [open, setOpen] = React.useState<{ kind?: 'need' } | null>(null);
+                backToMap = () => { setOpen(door); setTab('map'); };
+                const go = (to: string, id?: string) => { navigate(to, id); if (to === 'marketplace') setTab('marketplace'); };
+                return (
+                    <>
+                        {tab === 'map' && <MapPage identity={mockIdentity} openDraft={draft} onDraftOpened={() => setDraft(null)} onNavigate={go}
+                            openNewPost={!!open} initialPostType={open?.kind} onOpenNewPostHandled={() => setOpen(null)} />}
+                        <GiftMomentHost community="Riverside" me="Alice" beans onComposer={setDraft} onNavigate={go} />
+                    </>
+                );
+            }
+            const dropAPin = async (panel: HTMLElement) => {
+                await act(async () => { fireEvent.click(within(panel).getByRole('button', { name: /Drop a pin/ })); });
+                const map = vi.mocked(L.map).mock.results.at(-1)!.value as any;
+                const clicks = map.on.mock.calls.filter((c: any[]) => c[0] === 'click').map((c: any[]) => c[1]);
+                await act(async () => { clicks.forEach((h: any) => h({ latlng: { lat: -28.55437, lng: 153.50261 } })); });
+                const approx = within(panel).queryByRole('button', { name: 'Approximate (~100m)' });
+                if (approx) await act(async () => { fireEvent.click(approx); });
+            };
+            await act(async () => { render(<AppWithTabs />); });
+            const panel = await screen.findByTestId('map-new-post-panel');
+            await act(async () => { await new Promise(r => setTimeout(r, 30)); });
+            expect(within(panel).getByPlaceholderText('What do you need/offer?')).toHaveValue('Help moving a couch');
+            fireEvent.change(within(panel).getByPlaceholderText('B'), { target: { value: '5' } });
+            await dropAPin(panel);
+            await pickPhoto(panel);
+            create.mockRejectedValueOnce(Object.assign(new Error('GIFT_WAITING: Your 50 Beans from Riverside are waiting.'), { code: 'GIFT_WAITING', gift: COMMUNITY_GIFT }));
+            await act(async () => { fireEvent.click(within(panel).getByRole('button', { name: 'Post Need' })); });
+            const sheet = await screen.findByRole('dialog', { name: 'Your 50 Beans from Riverside are waiting' });
+            await act(async () => { fireEvent.click(within(sheet).getByText('Post my Offer')); });
+            await act(async () => { fireEvent.click(within(screen.getByRole('dialog', { name: 'What could you offer?' })).getByText('An hour in the garden')); });
+            expect(within(panel).getByPlaceholderText('What do you need/offer?')).toHaveValue('An hour in the garden');
+            await pickPhoto(panel);
+            create.mockResolvedValueOnce({ success: true, post: { id: 'o1' }, giftOpened: { amount_c: 5000, from: [], community: true } } as any);
+            await act(async () => { fireEvent.click(within(panel).getByRole('button', { name: 'Post Offer' })); });
+            await waitFor(() => expect(create).toHaveBeenCalledTimes(2));
+            // The Offer is never linked to the topic; the Need is back in the composer, the thank-you over it.
+            expect(links).toEqual([]);
+            expect(within(panel).getByPlaceholderText('What do you need/offer?')).toHaveValue('Help moving a couch');
+            const thanks = await screen.findByRole('dialog', { name: 'Thank you, Alice' });
+            await act(async () => { fireEvent.click(within(thanks).getByText('See my Offer')); });
+            expect(navigate).toHaveBeenCalledWith('marketplace', 'o1');
+            expect(screen.queryByTestId('map-new-post-panel'), 'the Map is gone').toBeNull();
+            // Back on the Map (a new page), the composer opened by its + or by the door itself: the Need, under "Unfinished post".
+            const markersBefore = mockCreatedMarkers.length;
+            await act(async () => { backToMap(); });
+            await act(async () => { await new Promise(r => setTimeout(r, 30)); });
+            if (!door) await act(async () => { fireEvent.click(screen.getByRole('button', { name: 'New Post' })); });
+            const again = await screen.findByTestId('map-new-post-panel');
+            await act(async () => { await new Promise(r => setTimeout(r, 30)); });
+            expect(within(again).getByTestId('composer-resumed')).toHaveTextContent('Unfinished post');
+            expect(within(again).getByPlaceholderText('What do you need/offer?')).toHaveValue('Help moving a couch');
+            // Its pin came back with it (the walk of 6 Dec 2026: it used to ask for "My location" again): no pin dropped here,
+            // and the Need goes on the spot it was first sent with, drawn on the map again as the composer opened.
+            expect(within(again).getByText('✓ Location set')).toBeInTheDocument();
+            const needAt = create.mock.calls[0][0] as any;
+            expect(mockCreatedMarkers.slice(markersBefore).some(m => m.coords[0] === needAt.lat && m.coords[1] === needAt.lng && m.opts?.className === 'custom-preview-pin'),
+                'the kept pin is drawn on the map').toBe(true);
+            create.mockResolvedValueOnce({ success: true, post: { id: 'n1' } } as any);
+            await act(async () => { fireEvent.click(within(again).getByRole('button', { name: 'Post Need' })); });
+            await waitFor(() => expect(create).toHaveBeenCalledTimes(3));
+            expect(create.mock.calls[2][0]).toEqual(expect.objectContaining({ type: 'need', title: 'Help moving a couch', price_c: 500, lat: needAt.lat, lng: needAt.lng }));
+            await waitFor(() => expect(links).toEqual([['ft-7', 'listing', 'n1']]));
+            await waitFor(() => expect(navigate).toHaveBeenCalledWith('forum-topic', 'ft-7'));
+            expect(navigate).not.toHaveBeenCalledWith('marketplace', 'deals_active');
+            forumLinks.link = null;
+        });
+
+        it('Something else: a blank Offer on the same pin, then back on the Need', async () => {
+            const { panel, create, needAt } = await needRefusedForTheGift();
+            await act(async () => { fireEvent.click(within(screen.getByRole('dialog', { name: 'What could you offer?' })).getByText('Something else')); });
+            await act(async () => { await new Promise(r => setTimeout(r, 30)); });
+            // No "Unfinished post" question over the blank Offer: its Start fresh would throw the Need set aside away.
+            expect(within(panel).queryByTestId('composer-kind-ask')).toBeNull();
+            expect(within(panel).getByPlaceholderText('What do you need/offer?')).toHaveValue('');
+            expect(within(panel).getByPlaceholderText('Describe what you need/offer...')).toHaveValue('');
+            expect(within(panel).queryByAltText(/photo 1/i)).toBeNull();
+            fireEvent.change(within(panel).getByPlaceholderText('What do you need/offer?'), { target: { value: 'Mending' } });
+            fireEvent.change(within(panel).getByPlaceholderText('Describe what you need/offer...'), { target: { value: 'Hems and buttons' } });
+            fireEvent.change(within(panel).getByPlaceholderText('B'), { target: { value: '10' } });
+            await pickPhoto(panel);
+            create.mockResolvedValueOnce({ success: true, post: { id: 'o2' } } as any);
+            await act(async () => { fireEvent.click(within(panel).getByRole('button', { name: 'Post Offer' })); });
+            await waitFor(() => expect(create).toHaveBeenCalledTimes(2));
+            expect(create.mock.calls[1][0]).toEqual(expect.objectContaining({ type: 'offer', title: 'Mending', lat: needAt.lat, lng: needAt.lng }));
+            await backOnTheNeed(panel, create, needAt);
+        });
+
+        it('Cancel, then the composer closed: nothing is held, and a later Offer brings no Need back', async () => {
+            const { panel, create, navigate } = await needRefusedForTheGift();
+            await act(async () => { fireEvent.click(within(screen.getByRole('dialog', { name: 'What could you offer?' })).getByText('Cancel')); });
+            // The composer behind still holds the Need as typed.
+            expect(within(panel).getByPlaceholderText('What do you need/offer?')).toHaveValue('Help moving a couch');
+            await act(async () => { fireEvent.click(within(panel).getByRole('button', { name: 'Close new post' })); });
+            expect(screen.queryByTestId('map-new-post-panel')).toBeNull();
+            // An idea opened later, after the composer closed: an Offer like any other, and on to Your deals once posted.
+            await act(async () => { showGiftMoment({ kind: 'ideas', gift: COMMUNITY_GIFT }); });
+            await act(async () => { fireEvent.click(within(screen.getByRole('dialog', { name: 'What could you offer?' })).getByText('An hour in the garden')); });
+            const again = await screen.findByTestId('map-new-post-panel');
+            await act(async () => { await new Promise(r => setTimeout(r, 30)); });
+            // The Need typed and left is the member's unfinished post: the idea asks before it takes its place, as the phone's does.
+            expect(within(again).getByPlaceholderText('What do you need/offer?')).toHaveValue('Help moving a couch');
+            await act(async () => { fireEvent.click(within(again).getByRole('button', { name: 'Go on' })); });
+            expect(within(again).getByPlaceholderText('What do you need/offer?')).toHaveValue('An hour in the garden');
+            await act(async () => { fireEvent.click(within(again).getByRole('button', { name: /Drop a pin/ })); });
+            const map = vi.mocked(L.map).mock.results.at(-1)!.value as any;
+            const clicks = map.on.mock.calls.filter((c: any[]) => c[0] === 'click').map((c: any[]) => c[1]);
+            await act(async () => { clicks.forEach((h: any) => h({ latlng: { lat: -28.55437, lng: 153.50261 } })); });
+            await pickPhoto(again);
+            create.mockResolvedValueOnce({ success: true, post: { id: 'o3' } } as any);
+            await act(async () => { fireEvent.click(within(again).getByRole('button', { name: 'Post Offer' })); });
+            await waitFor(() => expect(navigate).toHaveBeenCalledWith('marketplace', 'deals_active'));
+            expect(screen.queryByTestId('map-new-post-panel')).toBeNull();
+        });
+    });
+
+    /*
+     * The wider kept draft (DESIGN-credit-unlock-offer-fable.md §2.6; FO4 left it out; the phone keeps one): leaving the Map
+     * tab unmounts this page, and what was typed in the composer used to go with it.
+     */
+    describe('an unfinished Offer or Need is kept when the member leaves the Map, and offered back', () => {
+        async function startAnOffer() {
+            vi.spyOn(api, 'getCommunityInfo').mockResolvedValue(info(true) as any);
+            vi.spyOn(api, 'getBalance').mockResolvedValue({ balance_c: 0 } as any);
+            const create = vi.spyOn(api, 'createMarketplacePost').mockResolvedValue({ success: true, post: { id: 'k1' } } as any);
+            const view = render(<MapPage identity={mockIdentity} openNewPost onNavigate={vi.fn()} />);
+            const panel = await view.findByTestId('map-new-post-panel');
+            await act(async () => { await new Promise(r => setTimeout(r, 30)); });
+            await act(async () => { fireEvent.click(within(panel).getByRole('button', { name: '🟢 Offer' })); });
+            fireEvent.change(within(panel).getByPlaceholderText('What do you need/offer?'), { target: { value: 'Spare jars' } });
+            fireEvent.change(within(panel).getByPlaceholderText('Describe what you need/offer...'), { target: { value: 'A box of them' } });
+            fireEvent.change(within(panel).getByPlaceholderText('B'), { target: { value: '3' } });
+            await pickPhoto(panel);
+            expect(within(panel).queryByTestId('composer-resumed'), 'a post begun now is not an unfinished one').toBeNull();
+            return { view, create };
+        }
+        /** Back on the Map (a new page), and the composer opened by its + . */
+        async function comeBack(identity = mockIdentity) {
+            const again = render(<MapPage identity={identity} onNavigate={vi.fn()} />);
+            await act(async () => { await new Promise(r => setTimeout(r, 30)); });
+            await act(async () => { fireEvent.click(again.getByRole('button', { name: 'New Post' })); });
+            const panel = await again.findByTestId('map-new-post-panel');
+            await act(async () => { await new Promise(r => setTimeout(r, 30)); });
+            return { again, panel };
+        }
+
+        it('left at once (the page unmounts mid-word): the words, price and photo are in the composer again, under "Unfinished post"', async () => {
+            const { view } = await startAnOffer();
+            view.unmount();
+            const { panel } = await comeBack();
+            expect(within(panel).getByTestId('composer-resumed')).toHaveTextContent('Unfinished post');
+            expect(within(panel).getByPlaceholderText('What do you need/offer?')).toHaveValue('Spare jars');
+            expect(within(panel).getByPlaceholderText('Describe what you need/offer...')).toHaveValue('A box of them');
+            expect(within(panel).getByPlaceholderText('B')).toHaveValue('3');
+            expect(within(panel).getByAltText(/photo 1/i)).toBeInTheDocument();
+            expect(within(panel).getByRole('button', { name: /Post Offer|Drop a pin/ })).toBeInTheDocument();
+        });
+
+        it('Start fresh empties the composer and lets the kept post go', async () => {
+            const { view } = await startAnOffer();
+            view.unmount();
+            const { again, panel } = await comeBack();
+            await act(async () => { fireEvent.click(within(panel).getByRole('button', { name: 'Start fresh' })); });
+            expect(within(panel).queryByTestId('composer-resumed')).toBeNull();
+            expect(within(panel).getByPlaceholderText('What do you need/offer?')).toHaveValue('');
+            expect(within(panel).queryByAltText(/photo 1/i)).toBeNull();
+            expect(localStorage.getItem('beanpool_composer_draft')).toBeNull();
+            again.unmount();
+            const { panel: third } = await comeBack();
+            expect(within(third).queryByTestId('composer-resumed')).toBeNull();
+            expect(within(third).getByPlaceholderText('What do you need/offer?')).toHaveValue('');
+        });
+
+        it('once it is posted nothing is kept; another account in this browser never sees it', async () => {
+            const { view, create } = await startAnOffer();
+            await act(async () => { await new Promise(r => setTimeout(r, 350)); });
+            expect(localStorage.getItem('beanpool_composer_draft')).not.toBeNull();
+            view.unmount();
+            const other = { ...mockIdentity, publicKey: 'f'.repeat(64) };
+            const { again: theirs, panel: theirPanel } = await comeBack(other as typeof mockIdentity);
+            expect(within(theirPanel).queryByTestId('composer-resumed')).toBeNull();
+            expect(within(theirPanel).getByPlaceholderText('What do you need/offer?')).toHaveValue('');
+            theirs.unmount();
+            const { panel } = await comeBack();
+            await act(async () => { fireEvent.click(within(panel).getByRole('button', { name: /Drop a pin/ })); });
+            const map = vi.mocked(L.map).mock.results.at(-1)!.value as any;
+            const clicks = map.on.mock.calls.filter((c: any[]) => c[0] === 'click').map((c: any[]) => c[1]);
+            await act(async () => { clicks.forEach((h: any) => h({ latlng: { lat: -28.55437, lng: 153.50261 } })); });
+            await act(async () => { fireEvent.click(within(panel).getByRole('button', { name: /^Post Offer/ })); });
+            await waitFor(() => expect(create).toHaveBeenCalledTimes(1));
+            expect(create.mock.calls[0][0]).toEqual(expect.objectContaining({ type: 'offer', title: 'Spare jars', description: 'A box of them', price_c: 300 }));
+            await act(async () => { await new Promise(r => setTimeout(r, 350)); });
+            expect(localStorage.getItem('beanpool_composer_draft')).toBeNull();
+        });
+
+        // Review of #3435, item 2: the topic a Need was made from (Make this a Need) is kept with it, held as the page holds it:
+        // from that draft to its post. Left with the composer open, it comes back with its topic; the composer closed (✕) or
+        // Start fresh lets the topic go, as on the same page (draftTopicRef is one-shot), and the post goes up unlinked.
+        it('a Need made from a forum topic keeps its topic while it waits: left open it is linked once it posts; closed or started fresh it is not', async () => {
+            vi.spyOn(api, 'getCommunityInfo').mockResolvedValue(info(false) as any);
+            vi.spyOn(api, 'getBalance').mockResolvedValue({ balance_c: 0, isBlockedFromTrading: false } as any);
+            const create = vi.spyOn(api, 'createMarketplacePost').mockResolvedValue({ success: true, post: { id: 'n1' } } as any);
+            const links: unknown[][] = [];
+            forumLinks.link = async (...a) => { links.push(a); return {}; };
+            const draft: ComposerDraft = { type: 'need', title: 'Seed swap ideas', description: 'Who has beans to swap?', category: null, credits: null, priceType: null, repeatable: false, cashAlsoNeeded: false, forumTopicId: 'ft-7' };
+            for (const way of ['left open', 'closed', 'start fresh'] as const) {
+                links.length = 0;
+                create.mockClear();
+                localStorage.removeItem('beanpool_composer_draft');
+                let view: ReturnType<typeof render> | undefined;
+                await act(async () => { view = render(<MapPage identity={mockIdentity} openDraft={draft} onNavigate={vi.fn()} />); });
+                const first = await view!.findByTestId('map-new-post-panel');
+                await act(async () => { await new Promise(r => setTimeout(r, 30)); });
+                expect(within(first).getByPlaceholderText('What do you need/offer?'), way).toHaveValue('Seed swap ideas');
+                if (way === 'closed') await act(async () => { fireEvent.click(within(first).getByRole('button', { name: 'Close new post' })); });
+                view!.unmount();
+                const navigate = vi.fn();
+                const again = render(<MapPage identity={mockIdentity} onNavigate={navigate} />);
+                await act(async () => { await new Promise(r => setTimeout(r, 30)); });
+                await act(async () => { fireEvent.click(again.getByRole('button', { name: 'New Post' })); });
+                const panel = await again.findByTestId('map-new-post-panel');
+                await act(async () => { await new Promise(r => setTimeout(r, 30)); });
+                expect(within(panel).getByTestId('composer-resumed'), way).toHaveTextContent('Unfinished post');
+                if (way === 'start fresh') {
+                    await act(async () => { fireEvent.click(within(panel).getByRole('button', { name: 'Start fresh' })); });
+                    fireEvent.change(within(panel).getByPlaceholderText('What do you need/offer?'), { target: { value: 'A ladder for Sunday' } });
+                    fireEvent.change(within(panel).getByPlaceholderText('Describe what you need/offer...'), { target: { value: 'Two metres is plenty' } });
+                }
+                await act(async () => { fireEvent.click(within(panel).getByRole('button', { name: /Drop a pin/ })); });
+                const map = vi.mocked(L.map).mock.results.at(-1)!.value as any;
+                const clicks = map.on.mock.calls.filter((c: any[]) => c[0] === 'click').map((c: any[]) => c[1]);
+                await act(async () => { clicks.forEach((h: any) => h({ latlng: { lat: -28.55437, lng: 153.50261 } })); });
+                const approx = within(panel).queryByRole('button', { name: 'Approximate (~100m)' });
+                if (approx) await act(async () => { fireEvent.click(approx); });
+                await pickPhoto(panel);
+                await act(async () => { fireEvent.click(within(panel).getByRole('button', { name: 'Post Need' })); });
+                await waitFor(() => expect(create, way).toHaveBeenCalledTimes(1));
+                if (way === 'left open') {
+                    await waitFor(() => expect(links, way).toEqual([['ft-7', 'listing', 'n1']]));
+                    await waitFor(() => expect(navigate, way).toHaveBeenCalledWith('forum-topic', 'ft-7'));
+                } else {
+                    await waitFor(() => expect(navigate, way).toHaveBeenCalledWith('marketplace', 'deals_active'));
+                    expect(links, way).toEqual([]);
+                }
+                again.unmount();
+            }
+            forumLinks.link = null;
+        });
+
+        it('every word and photo taken out: nothing is kept, and nothing comes back', async () => {
+            const { view } = await startAnOffer();
+            const panel = view.getByTestId('map-new-post-panel');
+            await act(async () => { await new Promise(r => setTimeout(r, 350)); });
+            expect(localStorage.getItem('beanpool_composer_draft')).not.toBeNull();
+            fireEvent.change(within(panel).getByPlaceholderText('What do you need/offer?'), { target: { value: '' } });
+            fireEvent.change(within(panel).getByPlaceholderText('Describe what you need/offer...'), { target: { value: '' } });
+            await act(async () => { fireEvent.click(within(panel).getByRole('button', { name: 'Remove photo' })); });
+            expect(localStorage.getItem('beanpool_composer_draft')).toBeNull();
+            view.unmount();
+            const { panel: back } = await comeBack();
+            expect(within(back).queryByTestId('composer-resumed')).toBeNull();
+            expect(within(back).getByPlaceholderText('What do you need/offer?')).toHaveValue('');
+        });
+
+        // The phone's doors ask before a tool's or an idea's draft takes the place of an unfinished post (apps/native/tools/
+        // doors.ts replaceUnfinishedPost), and an idea's draft the member has not changed gives way without asking.
+        it('a door\'s draft over the kept post asks first: Cancel keeps the post, Go on puts the draft in; a draft left as it came gives way to the next', async () => {
+            const { view } = await startAnOffer();
+            view.unmount();
+            const idea = (title: string) => ({ type: 'offer' as const, title, description: 'An idea', category: null, credits: null, priceType: null, repeatable: false, cashAlsoNeeded: false });
+            const open = async (title: string) => {
+                let v: ReturnType<typeof render> | undefined;
+                await act(async () => { v = render(<MapPage identity={mockIdentity} openDraft={idea(title)} onNavigate={vi.fn()} />); });
+                const panel = await v!.findByTestId('map-new-post-panel');
+                await act(async () => { await new Promise(r => setTimeout(r, 30)); });
+                return { v: v!, panel };
+            };
+            // Cancel: the member's own post stays, as it was, under "Unfinished post".
+            let { v, panel } = await open('A lift into town');
+            expect(within(panel).getByTestId('composer-replace-ask')).toHaveTextContent('Replace your unfinished post?');
+            expect(within(panel).getByTestId('composer-replace-ask')).toHaveTextContent('You have an unfinished post on the map. Going on replaces it.');
+            expect(within(panel).getByPlaceholderText('What do you need/offer?')).toHaveValue('Spare jars');
+            await act(async () => { fireEvent.click(within(panel).getByRole('button', { name: 'Cancel' })); });
+            expect(within(panel).queryByTestId('composer-replace-ask')).toBeNull();
+            expect(within(panel).getByPlaceholderText('What do you need/offer?')).toHaveValue('Spare jars');
+            expect(within(panel).getByTestId('composer-resumed')).toBeInTheDocument();
+            v.unmount();
+            // Go on: the idea's draft in its place, kept now as the door put it.
+            ({ v, panel } = await open('A lift into town'));
+            await act(async () => { fireEvent.click(within(panel).getByRole('button', { name: 'Go on' })); });
+            await act(async () => { await new Promise(r => setTimeout(r, 350)); });
+            expect(within(panel).queryByTestId('composer-replace-ask')).toBeNull();
+            expect(within(panel).queryByTestId('composer-resumed')).toBeNull();
+            expect(within(panel).getByPlaceholderText('What do you need/offer?')).toHaveValue('A lift into town');
+            expect(JSON.parse(localStorage.getItem('beanpool_composer_draft')!).post).toMatchObject({ title: 'A lift into town', door: true });
+            v.unmount();
+            // Untouched, it gives way to the next idea without asking.
+            ({ v, panel } = await open('Help with the garden'));
+            expect(within(panel).queryByTestId('composer-replace-ask')).toBeNull();
+            expect(within(panel).getByPlaceholderText('What do you need/offer?')).toHaveValue('Help with the garden');
+            // Once the member changes it, it is theirs: the next door asks again.
+            fireEvent.change(within(panel).getByPlaceholderText('Describe what you need/offer...'), { target: { value: 'Weeding, Saturdays' } });
+            await act(async () => { await new Promise(r => setTimeout(r, 350)); });
+            expect(JSON.parse(localStorage.getItem('beanpool_composer_draft')!).post).toMatchObject({ title: 'Help with the garden', door: false });
+            v.unmount();
+            ({ panel } = await open('A lift into town'));
+            expect(within(panel).getByTestId('composer-replace-ask')).toBeInTheDocument();
+            expect(within(panel).getByPlaceholderText('What do you need/offer?')).toHaveValue('Help with the garden');
+        });
+
+        /*
+         * Review of #3435, round 2 (both findings, one class): the kept post x every door that opens the composer (MapPage's
+         * "THE KEPT POST AND THE DOORS"). Each door as App.tsx navigateToTab hands it to the page (:531-543: openNewPost with
+         * its kind or group, cleared once handled), each kind of kept post.
+         *  A. A door that asks for no kind or the kept post's own kind, and no group, puts it in the form, under "Unfinished
+         *     post". Any other leaves it out of the form, kept as it was, and the next plain + brings it back. An event or a
+         *     poll never takes its words.
+         *  B. A Need from a forum topic is linked there once it posts, whichever door it came back by.
+         * (C, the Offer from the ideas never linked: the Need door's forum-topic test above.)
+         *  D (round 3, the director's call on phone-web parity): a door that asks for the other of Offer and Need asks as the
+         *     phone does ("Unfinished post"): the form holds the kept post under the question; Continue keeps it.
+         * Round 3's review: an event's Copy, its Edit and the calendar's Start an event are doors too. A Copy closed unused
+         * left the event's words in the form, so the next + kept the kept post out and a Need or an Offer wrote them over it.
+         */
+        describe('the kept post x every door that opens the composer', () => {
+            const KEY = 'beanpool_composer_draft';
+            const base = { category: 'general', tags: [] as string[], freeTags: [] as string[], priceType: 'fixed', repeatable: false, cashAlsoNeeded: false, photos: [] as string[], focus: null, door: false, pin: null };
+            const KEPT: Record<string, KeptPost | null> = {
+                'an Offer': { ...base, type: 'offer', title: 'Spare jars', description: 'A box of them', credits: '3', topic: null },
+                'a Need': { ...base, type: 'need', title: 'Help moving a couch', description: 'Saturday morning', credits: '5', topic: null },
+                'a Need from a forum topic': { ...base, type: 'need', title: 'Seed swap ideas', description: 'Who has beans to swap?', credits: '', topic: 'ft-7' },
+                'nothing': null,
+            };
+            type Door = { name: string; tab?: string; kind?: 'offer' | 'need' | 'event' | 'poll'; group?: string; copy?: true; edit?: true; calendar?: true };
+            // The event a Copy or an Edit opens: the host's view (its going list), ending in 2030, so it can still be edited.
+            const eventStart = new Date(2030, 8, 28, 9, 0);
+            const EVENT: any = {
+                id: 'ev-door', type: 'event', category: 'community', title: 'Working bee at the hall', description: 'Clearing the back garden',
+                price_c: 0, priceType: 'fixed', authorPublicKey: mockIdentity.publicKey, authorCallsign: 'Me', createdAt: '2026-09-01T00:00:00.000Z',
+                active: true, status: 'active', repeatable: false, lat: -28.55, lng: 153.5, eventStartAt: eventStart.toISOString(),
+                eventEndAt: new Date(eventStart.getTime() + 3 * 3600_000).toISOString(), eventPlaceName: 'The hall', eventPrivateNote: 'Side gate',
+                eventState: 'scheduled', audienceScope: 'public', eventRsvps: [],
+            };
+            const DOORS: Door[] = [
+                { name: "the Map's own New Post (+)" },
+                { name: "map-post (the Market's + ADD POST, Home's first post and first Offer)", tab: 'map-post' },
+                { name: "map-post-need (Home's first Need)", tab: 'map-post-need', kind: 'need' },
+                { name: "map-post-offer (the ideas' Something else)", tab: 'map-post-offer', kind: 'offer' },
+                { name: "map-post-event (the Market's New event)", tab: 'map-post-event', kind: 'event' },
+                { name: "map-post-poll (the Market's New poll)", tab: 'map-post-poll', kind: 'poll' },
+                // MarketplacePage's onPostOffer: closeDeals, then map-post-offer; the same props reach the page.
+                { name: "a bill's Post an Offer (map-post-offer)", tab: 'map-post-offer', kind: 'offer' },
+                { name: "a group's post here (map-post with the group)", tab: 'map-post', group: 'g1' },
+                { name: "an event's Copy to a new date", kind: 'event', copy: true },
+                { name: "an event's Edit", kind: 'event', edit: true },
+                { name: "the calendar's Start an event", kind: 'event', calendar: true },
+            ];
+            const TYPE_BUTTON = { offer: '🟢 Offer', need: '🟠 Need', poll: '🗳️ Poll', event: 'Event' } as const;
+            function AppDoor({ door, onNavigate }: { door: Door; onNavigate: (tab: string, id?: string) => void }) {
+                const [open, setOpen] = React.useState(!!door.tab);
+                return (
+                    <MapPage identity={mockIdentity} onNavigate={onNavigate} openNewPost={open} initialPostType={open ? door.kind : undefined}
+                        initialGroupId={open ? door.group : undefined} onOpenNewPostHandled={() => setOpen(false)}
+                        copyEventPostId={door.copy ? EVENT.id : undefined} onCopyEventHandled={() => {}}
+                        editEventPostId={door.edit ? EVENT.id : undefined} onEditEventHandled={() => {}} />
+                );
+            }
+            /** The door, as the member meets it: App's tab, a Copy or an Edit as the page mounts, the calendar's link, or the +. */
+            async function throughDoor(door: Door, navigate: (tab: string, id?: string) => void) {
+                vi.spyOn(api, 'getMarketplacePosts').mockImplementation(async (filter?: any) => (filter?.id === EVENT.id ? [EVENT] : []) as any);
+                let view: ReturnType<typeof render> | undefined;
+                await act(async () => { view = render(<AppDoor door={door} onNavigate={navigate} />); });
+                await act(async () => { await new Promise(r => setTimeout(r, 30)); });
+                if (door.calendar) {
+                    await act(async () => { fireEvent.click(view!.getByTestId('map-calendar-button')); });
+                    await act(async () => { fireEvent.click(view!.getByTestId('calendar-start-one-link')); });
+                } else if (!door.tab && !door.copy && !door.edit) {
+                    await act(async () => { fireEvent.click(view!.getByRole('button', { name: 'New Post' })); });
+                }
+                const panel = await view!.findByTestId('map-new-post-panel');
+                await act(async () => { await new Promise(r => setTimeout(r, 30)); });
+                if (door.copy || door.edit) expect(within(panel).getByLabelText(/What's happening/i), 'the event is in the form').toHaveValue(EVENT.title);
+                return { view: view!, panel };
+            }
+            const ASKS = (door: Door, kept: KeptPost | null): boolean =>
+                !!kept && !door.group && (door.kind === 'offer' || door.kind === 'need') && door.kind !== kept.type;
+            const keptNow = () => { const raw = localStorage.getItem(KEY); return raw ? JSON.parse(raw).post : null; };
+            const CASES = DOORS.flatMap((door) => Object.entries(KEPT).map(([keptName, kept]) => [door.name, keptName, door, kept] as const));
+            it.each(CASES)('%s x kept: %s', async (_door, _kept, door, kept) => {
+                vi.spyOn(api, 'getCommunityInfo').mockResolvedValue(info(false) as any);
+                vi.spyOn(api, 'getBalance').mockResolvedValue({ balance_c: 0, isBlockedFromTrading: false } as any);
+                const create = vi.spyOn(api, 'createMarketplacePost').mockResolvedValue({ success: true, post: { id: 'n1' } } as any);
+                const links: unknown[][] = [];
+                forumLinks.link = async (...a) => { links.push(a); return {}; };
+                if (kept) keepComposerPost(mockIdentity.publicKey, kept);
+                const before = keptNow();
+                const navigate = vi.fn();
+                const { view, panel } = await throughDoor(door, navigate);
+                const asks = ASKS(door, kept);
+                const takes = !!kept && !door.group && (!door.kind || door.kind === kept.type);
+                if (door.kind && !asks && !door.edit) expect(within(panel).getByRole('button', { name: TYPE_BUTTON[door.kind] }), "the door's own kind").toHaveAttribute('aria-pressed', 'true');
+                if (asks) {
+                    // D: the phone's question, over the kept post on its own kind; Continue keeps it as it is.
+                    const ask = within(panel).getByTestId('composer-kind-ask');
+                    expect(ask).toHaveTextContent('Unfinished post');
+                    expect(ask).toHaveTextContent('You started a post earlier. Continue it, or start fresh?');
+                    expect(within(panel).getByRole('button', { name: TYPE_BUTTON[kept!.type] })).toHaveAttribute('aria-pressed', 'true');
+                    expect(within(panel).getByRole('button', { name: TYPE_BUTTON[door.kind!] })).toHaveAttribute('aria-pressed', 'false');
+                    expect(within(panel).getByPlaceholderText('What do you need/offer?')).toHaveValue(kept!.title);
+                    expect(within(panel).queryByTestId('composer-resumed'), 'one question at a time').toBeNull();
+                    await act(async () => { fireEvent.click(within(ask).getByRole('button', { name: 'Continue' })); });
+                } else {
+                    expect(within(panel).queryByTestId('composer-kind-ask'), 'no question here').toBeNull();
+                }
+                if (takes || asks) {
+                    expect(within(panel).getByRole('button', { name: TYPE_BUTTON[kept!.type] })).toHaveAttribute('aria-pressed', 'true');
+                    expect(within(panel).getByPlaceholderText('What do you need/offer?')).toHaveValue(kept!.title);
+                    expect(within(panel).getByPlaceholderText('Describe what you need/offer...')).toHaveValue(kept!.description);
+                    expect(within(panel).getByTestId('composer-resumed')).toHaveTextContent('Unfinished post');
+                } else {
+                    expect(within(panel).queryByTestId('composer-resumed')).toBeNull();
+                    if (kept) {
+                        expect(within(panel).queryByDisplayValue(kept.title), 'its words stay out of the form').toBeNull();
+                        expect(within(panel).queryByDisplayValue(kept.description), 'its words stay out of the form').toBeNull();
+                    }
+                }
+                // The kept post afterwards: as it was where the door left it out; written again as it stands where it went in.
+                await act(async () => { await new Promise(r => setTimeout(r, 350)); });
+                if (!kept) expect(keptNow()).toBeNull();
+                else if (!takes && !asks) expect(keptNow(), 'left out: unchanged').toEqual(before);
+                else expect(keptNow()).toEqual(expect.objectContaining({ type: kept.type, title: kept.title, description: kept.description, credits: kept.credits, topic: kept.topic }));
+                let form = panel;
+                if (kept && !takes && !asks) {
+                    // Closed unused, it is still as it was (its topic too); the next plain + brings it back.
+                    await act(async () => { fireEvent.click(within(panel).getByRole('button', { name: 'Close new post' })); });
+                    expect(keptNow(), 'closed unused: unchanged').toEqual(before);
+                    await act(async () => { fireEvent.click(view!.getByRole('button', { name: 'New Post' })); });
+                    form = await view!.findByTestId('map-new-post-panel');
+                    await act(async () => { await new Promise(r => setTimeout(r, 30)); });
+                    expect(within(form).getByTestId('composer-resumed')).toHaveTextContent('Unfinished post');
+                    expect(within(form).getByRole('button', { name: TYPE_BUTTON[kept.type] })).toHaveAttribute('aria-pressed', 'true');
+                    expect(within(form).getByPlaceholderText('What do you need/offer?')).toHaveValue(kept.title);
+                    expect(within(form).getByPlaceholderText('Describe what you need/offer...')).toHaveValue(kept.description);
+                    // And nothing of the door's (a Copy's or an Edit's event) is written over it.
+                    await act(async () => { await new Promise(r => setTimeout(r, 350)); });
+                    expect(keptNow()).toEqual(expect.objectContaining({ type: kept.type, title: kept.title, description: kept.description, topic: kept.topic }));
+                }
+                if (kept?.topic) {
+                    // B: the Need from the topic, posted, is linked there and the member is back on the topic.
+                    await act(async () => { fireEvent.click(within(form).getByRole('button', { name: /Drop a pin/ })); });
+                    const map = vi.mocked(L.map).mock.results.at(-1)!.value as any;
+                    const clicks = map.on.mock.calls.filter((c: any[]) => c[0] === 'click').map((c: any[]) => c[1]);
+                    await act(async () => { clicks.forEach((h: any) => h({ latlng: { lat: -28.55437, lng: 153.50261 } })); });
+                    const approx = within(form).queryByRole('button', { name: 'Approximate (~100m)' });
+                    if (approx) await act(async () => { fireEvent.click(approx); });
+                    await pickPhoto(form);
+                    await act(async () => { fireEvent.click(within(form).getByRole('button', { name: 'Post Need' })); });
+                    await waitFor(() => expect(create).toHaveBeenCalledTimes(1));
+                    expect(create.mock.calls[0][0]).toEqual(expect.objectContaining({ type: 'need', title: kept.title }));
+                    await waitFor(() => expect(links).toEqual([['ft-7', 'listing', 'n1']]));
+                    await waitFor(() => expect(navigate).toHaveBeenCalledWith('forum-topic', 'ft-7'));
+                }
+                forumLinks.link = null;
+            });
+
+            // A group's post is never the kept post: typing (and posting) in a group's form leaves the kept Need as it was, as the
+            // phone's group posts (their own screen, app/group-post.tsx) never touch its draft.
+            it("a group's post typed over a kept Need leaves the Need kept", async () => {
+                vi.spyOn(api, 'getCommunityInfo').mockResolvedValue(info(false) as any);
+                vi.spyOn(api, 'getBalance').mockResolvedValue({ balance_c: 0, isBlockedFromTrading: false } as any);
+                keepComposerPost(mockIdentity.publicKey, KEPT['a Need']!);
+                const before = keptNow();
+                const group = DOORS.find(d => d.group)!;
+                const { panel } = await throughDoor(group, vi.fn());
+                fireEvent.change(within(panel).getByPlaceholderText('What do you need/offer?'), { target: { value: 'Jars for the group' } });
+                await act(async () => { await new Promise(r => setTimeout(r, 350)); });
+                expect(keptNow(), 'the group post is not kept over the Need').toEqual(before);
+                // Closed, the Need is still the kept post (the group's words were the member's own, for the group only).
+                await act(async () => { fireEvent.click(within(panel).getByRole('button', { name: 'Close new post' })); });
+                await act(async () => { await new Promise(r => setTimeout(r, 350)); });
+                expect(keptNow(), 'closed: the Need still kept').toEqual(before);
+            });
+
+            // The same rule on a page already open (a door can fire with the Map up: the ideas' Something else is map-post-offer).
+            it('on a page already open: left out by an event, a kept Offer is asked about at a Need door (closed unanswered, it waits as it was) and comes back for an Offer door', async () => {
+                vi.spyOn(api, 'getCommunityInfo').mockResolvedValue(info(false) as any);
+                vi.spyOn(api, 'getBalance').mockResolvedValue({ balance_c: 0, isBlockedFromTrading: false } as any);
+                keepComposerPost(mockIdentity.publicKey, KEPT['an Offer']!);
+                const before = keptNow();
+                let openDoor: (kind: 'offer' | 'need' | 'event') => void = () => {};
+                function OpenPage() {
+                    const [kind, setKind] = React.useState<'offer' | 'need' | 'event' | null>('event');
+                    openDoor = setKind;
+                    return <MapPage identity={mockIdentity} onNavigate={vi.fn()} openNewPost={!!kind} initialPostType={kind ?? undefined} onOpenNewPostHandled={() => setKind(null)} />;
+                }
+                let view: ReturnType<typeof render> | undefined;
+                await act(async () => { view = render(<OpenPage />); });
+                const through = async (kind: 'offer' | 'need' | null) => {
+                    if (kind) await act(async () => { openDoor(kind); });
+                    const panel = await view!.findByTestId('map-new-post-panel');
+                    await act(async () => { await new Promise(r => setTimeout(r, 30)); });
+                    return panel;
+                };
+                let panel = await through(null);
+                expect(within(panel).getByRole('button', { name: 'Event' })).toHaveAttribute('aria-pressed', 'true');
+                expect(within(panel).queryByDisplayValue('Spare jars')).toBeNull();
+                await act(async () => { fireEvent.click(within(panel).getByRole('button', { name: 'Close new post' })); });
+                expect(keptNow(), 'left out: unchanged').toEqual(before);
+                // D (round 3): the Need door asks, the Offer in the form under the question, as the phone's "Unfinished post".
+                panel = await through('need');
+                expect(within(panel).getByTestId('composer-kind-ask')).toHaveTextContent('You started a post earlier. Continue it, or start fresh?');
+                expect(within(panel).getByRole('button', { name: '🟢 Offer' })).toHaveAttribute('aria-pressed', 'true');
+                expect(within(panel).getByPlaceholderText('What do you need/offer?')).toHaveValue('Spare jars');
+                expect(within(panel).queryByTestId('composer-resumed')).toBeNull();
+                await act(async () => { fireEvent.click(within(panel).getByRole('button', { name: 'Close new post' })); });
+                await act(async () => { await new Promise(r => setTimeout(r, 350)); });
+                expect(keptNow(), 'asked and closed unanswered: still the Offer').toEqual(expect.objectContaining({ type: 'offer', title: 'Spare jars', description: 'A box of them', credits: '3', topic: null }));
+                panel = await through('offer');
+                expect(within(panel).getByRole('button', { name: '🟢 Offer' })).toHaveAttribute('aria-pressed', 'true');
+                expect(within(panel).getByPlaceholderText('What do you need/offer?')).toHaveValue('Spare jars');
+                expect(within(panel).getByTestId('composer-resumed')).toHaveTextContent('Unfinished post');
+            });
+
+            /*
+             * D, the other answers (round 3, the director's call): each door that asks for a kind x a kept post of the other
+             * kind (Continue is in the table above). Start fresh honours the door's kind, and only then does the kept post go.
+             * Typed into before a choice, it is still the kept post (its kind, its topic); closed with the question open, it
+             * waits as it was typed, and the next + brings it back. Nothing the member didn't choose drops it.
+             */
+            const ASK_CASES = DOORS.flatMap((door) => Object.entries(KEPT).flatMap(([keptName, kept]) => (ASKS(door, kept)
+                ? (['Start fresh', 'typed into first, then closed'] as const).map((answer) => [door.name, keptName, answer, door, kept as KeptPost] as const)
+                : [])));
+            it.each(ASK_CASES)('%s x kept: %s, %s', async (_door, _kept, answer, door, kept) => {
+                vi.spyOn(api, 'getCommunityInfo').mockResolvedValue(info(false) as any);
+                vi.spyOn(api, 'getBalance').mockResolvedValue({ balance_c: 0, isBlockedFromTrading: false } as any);
+                keepComposerPost(mockIdentity.publicKey, kept);
+                const { view, panel } = await throughDoor(door, vi.fn());
+                const ask = within(panel).getByTestId('composer-kind-ask');
+                const title = () => within(panel).getByPlaceholderText('What do you need/offer?');
+                const words = () => within(panel).getByPlaceholderText('Describe what you need/offer...');
+                await act(async () => { await new Promise(r => setTimeout(r, 350)); });
+                expect(keptNow(), 'asked: still kept').toEqual(expect.objectContaining({ type: kept.type, title: kept.title, description: kept.description, topic: kept.topic }));
+                if (answer === 'Start fresh') {
+                    await act(async () => { fireEvent.click(within(ask).getByRole('button', { name: 'Start fresh' })); });
+                    expect(within(panel).queryByTestId('composer-kind-ask')).toBeNull();
+                    expect(within(panel).queryByTestId('composer-resumed')).toBeNull();
+                    expect(within(panel).getByRole('button', { name: TYPE_BUTTON[door.kind!] }), "the door's kind").toHaveAttribute('aria-pressed', 'true');
+                    expect(title()).toHaveValue('');
+                    expect(words()).toHaveValue('');
+                    expect(keptNow(), 'only now does it go').toBeNull();
+                    // What they write now is the one kept post, of the door's kind, linked to no topic.
+                    fireEvent.change(title(), { target: { value: 'Fresh words' } });
+                    await act(async () => { await new Promise(r => setTimeout(r, 350)); });
+                    expect(keptNow()).toEqual(expect.objectContaining({ type: door.kind, title: 'Fresh words', topic: null }));
+                } else {
+                    const typed = `${kept.description}, and more`;
+                    fireEvent.change(words(), { target: { value: typed } });
+                    await act(async () => { await new Promise(r => setTimeout(r, 350)); });
+                    expect(keptNow(), 'typed into before a choice: still the kept post').toEqual(expect.objectContaining({ type: kept.type, title: kept.title, description: typed, topic: kept.topic }));
+                    expect(within(panel).getByTestId('composer-kind-ask'), 'the question waits for an answer').toBeInTheDocument();
+                    await act(async () => { fireEvent.click(within(panel).getByRole('button', { name: 'Close new post' })); });
+                    await act(async () => { await new Promise(r => setTimeout(r, 350)); });
+                    expect(keptNow(), 'closed unanswered: as it was typed').toEqual(expect.objectContaining({ type: kept.type, title: kept.title, description: typed, topic: kept.topic }));
+                    await act(async () => { fireEvent.click(view.getByRole('button', { name: 'New Post' })); });
+                    const form = await view.findByTestId('map-new-post-panel');
+                    await act(async () => { await new Promise(r => setTimeout(r, 30)); });
+                    expect(within(form).getByTestId('composer-resumed')).toHaveTextContent('Unfinished post');
+                    expect(within(form).queryByTestId('composer-kind-ask')).toBeNull();
+                    expect(within(form).getByRole('button', { name: TYPE_BUTTON[kept.type] })).toHaveAttribute('aria-pressed', 'true');
+                    expect(within(form).getByPlaceholderText('Describe what you need/offer...')).toHaveValue(typed);
+                    await act(async () => { await new Promise(r => setTimeout(r, 350)); });
+                    expect(keptNow()).toEqual(expect.objectContaining({ type: kept.type, description: typed, topic: kept.topic }));
+                }
+            });
+
+            // Review of #3438 (the deciding review, MapPage.tsx:555): Start fresh lets the kept post's pin go with its words, as the
+            // ✕ takes the pin off and the phone's Start fresh does (new-listing resetNewPost). Each Start fresh: the resumed banner's
+            // (the Map's own +, kept a Need) and the door question's (Home's first Need, kept an Offer). The Need door's blank Offer
+            // keeps the pin (the Need door test above): there it is the member's place.
+            const KEPT_PIN = { lat: -28.554, lng: 153.503, approximate: true };
+            const previewPins = () => mockCreatedMarkers.filter((m) => m.opts?.className === 'custom-preview-pin');
+            it.each([
+                ["the resumed banner's Start fresh", DOORS[0], 'a Need', 'composer-resumed'],
+                ["the door question's Start fresh", DOORS.find((d) => d.tab === 'map-post-need')!, 'an Offer', 'composer-kind-ask'],
+            ] as const)("%s takes the kept post's pin off with it", async (_name, door, keptName, where) => {
+                vi.spyOn(api, 'getCommunityInfo').mockResolvedValue(info(false) as any);
+                vi.spyOn(api, 'getBalance').mockResolvedValue({ balance_c: 0, isBlockedFromTrading: false } as any);
+                keepComposerPost(mockIdentity.publicKey, { ...KEPT[keptName]!, pin: KEPT_PIN });
+                const { panel } = await throughDoor(door, vi.fn());
+                // The kept post came back with its pin: in the form and drawn on the map.
+                expect(within(panel).getByText('✓ Location set')).toBeInTheDocument();
+                const drawn = previewPins().filter((m) => m.coords[0] === KEPT_PIN.lat && m.coords[1] === KEPT_PIN.lng);
+                expect(drawn.length, 'the kept pin is drawn on the map').toBeGreaterThan(0);
+                await act(async () => { fireEvent.click(within(within(panel).getByTestId(where)).getByRole('button', { name: 'Start fresh' })); });
+                expect(within(panel).queryByText('✓ Location set'), 'no pin in the form').toBeNull();
+                expect(within(panel).getAllByRole('button', { name: /Drop a pin/ }).length, 'it asks for a pin again').toBeGreaterThan(0);
+                expect(previewPins().filter((m) => !(m as any).remove.mock.calls.length), 'no preview pin left on the map').toEqual([]);
+                // What they write now is kept with no pin.
+                fireEvent.change(within(panel).getByPlaceholderText('What do you need/offer?'), { target: { value: 'Fresh words' } });
+                await act(async () => { await new Promise(r => setTimeout(r, 350)); });
+                expect(keptNow()).toEqual(expect.objectContaining({ title: 'Fresh words', pin: null }));
+                expect(within(panel).queryByText('✓ Location set')).toBeNull();
+                expect(previewPins().filter((m) => !(m as any).remove.mock.calls.length), 'none drawn again').toEqual([]);
+            });
+            // The same class: a door that leaves the kept post out of the form (A: an event, a poll, a group, the calendar) leaves
+            // its words out. A poll or a group's post leaves its pin out too (the phone's poll never inherits a pin, compose-options
+            // composeCarriesPin); an event door keeps the pin in the form and drawn, as the phone's event opens on the saved draft's
+            // pin (new-listing resolveDroppedPin) and the form's own Event tab does (review of #3438 round 2, MapPage.tsx:590).
+            // The kept post waits with its pin, and the next + brings both back. (A Copy or an Edit puts its event's own pin in.)
+            it.each(DOORS.filter((d) => (d.group || d.kind === 'event' || d.kind === 'poll') && !d.copy && !d.edit).map((d) => [d.name, d] as const))(
+                "%s x a pinned kept Offer: its words stay out; its pin goes with an event and stays out of a poll or group", async (_name, door) => {
+                    vi.spyOn(api, 'getCommunityInfo').mockResolvedValue(info(false) as any);
+                    vi.spyOn(api, 'getBalance').mockResolvedValue({ balance_c: 0, isBlockedFromTrading: false } as any);
+                    keepComposerPost(mockIdentity.publicKey, { ...KEPT['an Offer']!, pin: KEPT_PIN });
+                    const before = keptNow();
+                    const { view, panel } = await throughDoor(door, vi.fn());
+                    expect(within(panel).queryByDisplayValue('Spare jars'), 'its words stay out').toBeNull();
+                    if (door.kind === 'event' && !door.group) {
+                        expect(within(panel).getByText('✓ Location set'), 'an event keeps the kept pin').toBeInTheDocument();
+                        expect(previewPins().some((m) => m.coords[0] === KEPT_PIN.lat && m.coords[1] === KEPT_PIN.lng && !(m as any).remove.mock.calls.length),
+                            'drawn on the map').toBe(true);
+                    } else {
+                        expect(within(panel).queryByText('✓ Location set'), 'its pin stays out').toBeNull();
+                        expect(previewPins().filter((m) => !(m as any).remove.mock.calls.length), 'no pin on the map').toEqual([]);
+                    }
+                    await act(async () => { await new Promise(r => setTimeout(r, 350)); });
+                    expect(keptNow(), 'left out: unchanged, its pin too').toEqual(before);
+                    await act(async () => { fireEvent.click(within(panel).getByRole('button', { name: 'Close new post' })); });
+                    await act(async () => { fireEvent.click(view.getByRole('button', { name: 'New Post' })); });
+                    const form = await view.findByTestId('map-new-post-panel');
+                    await act(async () => { await new Promise(r => setTimeout(r, 30)); });
+                    expect(within(form).getByPlaceholderText('What do you need/offer?')).toHaveValue('Spare jars');
+                    expect(within(form).getByText('✓ Location set'), 'back with its pin').toBeInTheDocument();
+                    expect(previewPins().some((m) => m.coords[0] === KEPT_PIN.lat && m.coords[1] === KEPT_PIN.lng && !(m as any).remove.mock.calls.length),
+                        'drawn on the map again').toBe(true);
+                });
+
+            // A Copy or an Edit brings its event's own place, or none: an online event (no pin) never shows the kept post's pin.
+            it.each(DOORS.filter((d) => d.copy || d.edit).map((d) => [d.name, d] as const))(
+                '%s of an event with no place x a pinned kept Offer: no pin in the form or on the map', async (_name, door) => {
+                    vi.spyOn(api, 'getCommunityInfo').mockResolvedValue(info(false) as any);
+                    vi.spyOn(api, 'getBalance').mockResolvedValue({ balance_c: 0, isBlockedFromTrading: false } as any);
+                    keepComposerPost(mockIdentity.publicKey, { ...KEPT['an Offer']!, pin: KEPT_PIN });
+                    const before = keptNow();
+                    const { lat, lng } = EVENT; EVENT.lat = null; EVENT.lng = null;
+                    try {
+                        const { panel } = await throughDoor(door, vi.fn());
+                        expect(within(panel).queryByText('✓ Location set'), 'no place in the form').toBeNull();
+                        expect(previewPins().filter((m) => !(m as any).remove.mock.calls.length), 'no pin left on the map').toEqual([]);
+                        await act(async () => { await new Promise(r => setTimeout(r, 350)); });
+                        expect(keptNow(), 'the kept Offer waits with its pin').toEqual(before);
+                    } finally { EVENT.lat = lat; EVENT.lng = lng; }
+                });
+
+            // D for the form's own Offer and Need buttons, over a blank form a door left the kept post out of: they are doors
+            // that ask for a kind. A Copy's words are the event's, not the member's: they never keep the kept post out.
+            const eventDoor = DOORS.find((d) => d.tab === 'map-post-event')!;
+            const copyDoor = DOORS.find((d) => d.copy)!;
+            it.each([
+                ['an event door, kept an Offer, then Need: asks over the Offer', eventDoor, 'an Offer', 'need'],
+                ['an event door, kept a Need, then Need: the Need comes back', eventDoor, 'a Need', 'need'],
+                ["a Copy, kept a Need from a forum topic, then Need: the Need comes back, not the event's words", copyDoor, 'a Need from a forum topic', 'need'],
+                ['a Copy, kept a Need, then Offer: asks over the Need', copyDoor, 'a Need', 'offer'],
+            ] as const)('%s', async (_name, door, keptName, pick) => {
+                vi.spyOn(api, 'getCommunityInfo').mockResolvedValue(info(false) as any);
+                vi.spyOn(api, 'getBalance').mockResolvedValue({ balance_c: 0, isBlockedFromTrading: false } as any);
+                const kept = KEPT[keptName]!;
+                keepComposerPost(mockIdentity.publicKey, kept);
+                const { panel } = await throughDoor(door, vi.fn());
+                expect(within(panel).queryByDisplayValue(kept.title)).toBeNull();
+                await act(async () => { fireEvent.click(within(panel).getByRole('button', { name: TYPE_BUTTON[pick] })); });
+                await act(async () => { await new Promise(r => setTimeout(r, 30)); });
+                expect(within(panel).getByRole('button', { name: TYPE_BUTTON[kept.type] })).toHaveAttribute('aria-pressed', 'true');
+                expect(within(panel).getByPlaceholderText('What do you need/offer?')).toHaveValue(kept.title);
+                expect(within(panel).getByPlaceholderText('Describe what you need/offer...')).toHaveValue(kept.description);
+                if (pick !== kept.type) {
+                    expect(within(panel).getByTestId('composer-kind-ask')).toHaveTextContent('Unfinished post');
+                    expect(within(panel).queryByTestId('composer-resumed')).toBeNull();
+                } else {
+                    expect(within(panel).queryByTestId('composer-kind-ask')).toBeNull();
+                    expect(within(panel).getByTestId('composer-resumed')).toHaveTextContent('Unfinished post');
+                }
+                await act(async () => { await new Promise(r => setTimeout(r, 350)); });
+                expect(keptNow()).toEqual(expect.objectContaining({ type: kept.type, title: kept.title, description: kept.description, topic: kept.topic }));
+            });
+        });
     });
 
     it('Beans on: a Need with a price and no photo stays disabled until a photo is added', async () => {
@@ -2511,7 +4045,7 @@ describe('sending a Need where Beans are off (review #1936 N3)', () => {
  * has not reached this first render yet; a member with no photo on the global node gets the form, not the photo gate.
  */
 describe('the post form opened from another tab (review #1936 N1)', () => {
-    const info = (beans: boolean) => ({ memberCount: 3, postCount: 0, transactionCount: 0, commonsBalance: 0, profile: beans ? 'local' : 'global', features: beans ? { beans } : { openJoin: true, guestListingsOnly: true, beans, showcase: true } });
+    const info = (beans: boolean) => ({ memberCount: 3, postCount: 0, transactionCount: 0, commonsBalance_c: 0, profile: beans ? 'local' : 'global', features: beans ? { beans } : { openJoin: true, guestListingsOnly: true, beans, showcase: true } });
     const gate = /likes to know who they're dealing with/;
 
     beforeEach(() => {
@@ -2524,7 +4058,7 @@ describe('the post form opened from another tab (review #1936 N1)', () => {
         vi.spyOn(api, 'getTreasuries').mockResolvedValue({ treasuries: [] });
         vi.spyOn(api, 'getGroups').mockResolvedValue([]);
         vi.spyOn(api, 'getNodeConfig').mockResolvedValue({} as any);
-        vi.spyOn(api, 'getBalance').mockResolvedValue({ balance: 0, isBlockedFromTrading: false } as any);
+        vi.spyOn(api, 'getBalance').mockResolvedValue({ balance_c: 0, isBlockedFromTrading: false } as any);
         vi.spyOn(api, 'getReachablePeers').mockResolvedValue({ peers: [] });
         vi.spyOn(api, 'getEnterpriseMapPins').mockResolvedValue({ enterprises: [] });
     });
@@ -2559,8 +4093,8 @@ describe('the post form opened from another tab (review #1936 N1)', () => {
 // about 100 m, and the member can still choose the exact spot (DESIGN-global-member-privacy-fable.md, director amendment 1
 // item 3; #1965). A local node: as before, the spot itself.
 describe('MapPage: a new pin starts Approximate where anyone can join', () => {
-    const OPEN_INFO = { memberCount: 3, postCount: 0, transactionCount: 0, commonsBalance: 0, profile: 'global', features: { openJoin: true, guestListingsOnly: true, beans: false, openMembership: true } };
-    const LOCAL_INFO = { memberCount: 3, postCount: 0, transactionCount: 0, commonsBalance: 0, profile: 'local', features: { openJoin: false, guestListingsOnly: false, beans: true } };
+    const OPEN_INFO = { memberCount: 3, postCount: 0, transactionCount: 0, commonsBalance_c: 0, profile: 'global', features: { openJoin: true, guestListingsOnly: true, beans: false, openMembership: true } };
+    const LOCAL_INFO = { memberCount: 3, postCount: 0, transactionCount: 0, commonsBalance_c: 0, profile: 'local', features: { openJoin: false, guestListingsOnly: false, beans: true } };
     const TAP = { lat: -28.55437, lng: 153.50261 };
 
     beforeEach(() => {
@@ -2573,7 +4107,7 @@ describe('MapPage: a new pin starts Approximate where anyone can join', () => {
         vi.spyOn(api, 'getTreasuries').mockResolvedValue({ treasuries: [] });
         vi.spyOn(api, 'getGroups').mockResolvedValue([]);
         vi.spyOn(api, 'getNodeConfig').mockResolvedValue({} as any);
-        vi.spyOn(api, 'getBalance').mockResolvedValue({ balance: 0, isBlockedFromTrading: false } as any);
+        vi.spyOn(api, 'getBalance').mockResolvedValue({ balance_c: 0, isBlockedFromTrading: false } as any);
         vi.spyOn(api, 'getReachablePeers').mockResolvedValue({ peers: [] });
         vi.spyOn(api, 'getEnterpriseMapPins').mockResolvedValue({ enterprises: [] });
     });
@@ -2648,6 +4182,28 @@ describe('MapPage: a new pin starts Approximate where anyone can join', () => {
         expect(create.mock.calls[0][0]).toMatchObject({ type: 'event', lat: -28.554, lng: 153.503 });
     });
 
+    // The walk of 6 Dec 2026: a Need that came back from the kept post asked for "My location" again. The kept post keeps the
+    // pin now, as the phone's draft keeps postLat and postLng, at the precision the member chose: rounded where they left it
+    // Approximate, and never the exact spot behind it.
+    it('the post kept in this browser holds its pin at the precision the member chose, never the exact spot behind it', async () => {
+        const panel = await open(OPEN_INFO);
+        await fillNeed(panel);
+        await tapPin(panel);
+        const kept = async () => {
+            await act(async () => { await new Promise(r => setTimeout(r, 350)); });
+            return JSON.parse(localStorage.getItem('beanpool_composer_draft')!).post;
+        };
+        const rounded = await kept();
+        expect(rounded.pin).toEqual({ lat: -28.554, lng: 153.503, approximate: true });
+        expect(JSON.stringify(rounded), 'the exact spot is nowhere in the kept post').not.toMatch(/28\.5544|153\.5026/);
+        await act(async () => { fireEvent.click(within(panel).getByRole('button', { name: 'Use the exact spot' })); });
+        expect((await kept()).pin).toEqual({ lat: -28.5544, lng: 153.5026, approximate: false });
+        // Closed with its ✕, the pin goes from the form and from the kept post with it; the words stay kept.
+        await act(async () => { fireEvent.click(within(panel).getByRole('button', { name: 'Close new post' })); });
+        const closed = JSON.parse(localStorage.getItem('beanpool_composer_draft')!).post;
+        expect(closed).toMatchObject({ type: 'need', title: 'A ladder for a day', pin: null });
+    });
+
     it('a local node: the pin is the spot, with no new control, as before', async () => {
         const panel = await open(LOCAL_INFO);
         await act(async () => { fireEvent.click(within(panel).getByRole('button', { name: /Offer$/ })); });
@@ -2676,7 +4232,7 @@ describe('Event times in the form (DESIGN-event-times §3, slice 2)', () => {
         vi.spyOn(api, 'getTreasuries').mockResolvedValue({ treasuries: [] });
         vi.spyOn(api, 'getGroups').mockResolvedValue([]);
         vi.spyOn(api, 'getNodeConfig').mockResolvedValue({} as any);
-        vi.spyOn(api, 'getBalance').mockResolvedValue({ balance: 0, isBlockedFromTrading: false } as any);
+        vi.spyOn(api, 'getBalance').mockResolvedValue({ balance_c: 0, isBlockedFromTrading: false } as any);
         vi.spyOn(api, 'getReachablePeers').mockResolvedValue({ peers: [] });
         vi.spyOn(api, 'getEnterpriseMapPins').mockResolvedValue({ enterprises: [] });
         vi.spyOn(api, 'getEventZones').mockResolvedValue({ zones: [SYDNEY, LAGOS, ACCRA] });
@@ -2820,7 +4376,7 @@ describe('Event times in the form (DESIGN-event-times §3, slice 2)', () => {
         resetCommunityInfoOnce();
         vi.mocked(api.getCommunityInfo).mockResolvedValue({ profile: 'local', features: { beans: true } } as any);
         const hosted: any = {
-            id: 'ev-online', type: 'event', category: 'community', title: 'Vibe coding', description: '', credits: 0, priceType: 'fixed',
+            id: 'ev-online', type: 'event', category: 'community', title: 'Vibe coding', description: '', price_c: 0, priceType: 'fixed',
             authorPublicKey: mockIdentity.publicKey, authorCallsign: 'Alice', createdAt: '2026-09-01T00:00:00.000Z', active: true,
             status: 'active', repeatable: false, eventState: 'scheduled', eventOnline: true, eventLink: 'https://meet.example/a',
             eventStartAt: '2030-10-19T09:50:00.000Z', eventEndAt: '2030-10-19T11:50:00.000Z',
@@ -2839,7 +4395,7 @@ describe('Event times in the form (DESIGN-event-times §3, slice 2)', () => {
 
     it("editing an event with a stored clock shows the place's clock and sends the clock, not an instant", async () => {
         const hosted: any = {
-            id: 'ev-lagos', type: 'event', category: 'community', title: 'Working bee', description: '', credits: 0, priceType: 'fixed',
+            id: 'ev-lagos', type: 'event', category: 'community', title: 'Working bee', description: '', price_c: 0, priceType: 'fixed',
             authorPublicKey: mockIdentity.publicKey, authorCallsign: 'Alice', createdAt: '2026-09-01T00:00:00.000Z', active: true,
             status: 'active', repeatable: false, lat: 6.5244, lng: 3.3792, eventPlaceName: 'The hall', eventState: 'scheduled',
             eventStartAt: '2030-10-19T19:50:00.000Z', eventEndAt: '2030-10-19T21:50:00.000Z',
@@ -2868,7 +4424,7 @@ describe('Event times in the form (DESIGN-event-times §3, slice 2)', () => {
     it("in the member's language: the line names the zone in it, and the picker names each place with no word for time", async () => {
         // An event in Kolkata, a zone the node's list (Sydney, Lagos, Accra) leaves out: its entry is the one this form named.
         const hosted: any = {
-            id: 'ev-kolkata', type: 'event', category: 'community', title: 'Working bee', description: '', credits: 0, priceType: 'fixed',
+            id: 'ev-kolkata', type: 'event', category: 'community', title: 'Working bee', description: '', price_c: 0, priceType: 'fixed',
             authorPublicKey: mockIdentity.publicKey, authorCallsign: 'Alice', createdAt: '2026-09-01T00:00:00.000Z', active: true,
             status: 'active', repeatable: false, lat: 22.57, lng: 88.36, eventPlaceName: 'The hall', eventState: 'scheduled',
             eventStartAt: '2030-10-19T15:20:00.000Z', eventEndAt: '2030-10-19T17:20:00.000Z',
@@ -2896,53 +4452,6 @@ describe('Event times in the form (DESIGN-event-times §3, slice 2)', () => {
     });
 });
 
-/*
- * Review of #2035, N1: where the light statuses read fails, the Map read the whole enterprise list instead. On the global
- * node (enterprises a preview) that read is refused too, and there is no enterprise to hide: never asked. A local
- * community whose node is older (no statuses route): asked, as before.
- */
-describe("the Map's enterprise list where the statuses read fails (review of #2035, N1)", () => {
-    const WORLDWIDE = { beans: false, escrow: false, enterprises: false, decisions: false, invites: false, showcase: true };
-    const refusal = (code?: string) => Object.assign(new Error('Not found'), { status: 404, ...(code ? { code } : {}) });
-
-    beforeEach(() => {
-        vi.clearAllMocks();
-        mockCreatedMarkers.length = 0;
-        resetSavedMapView();
-        resetCommunityInfoOnce();
-        vi.spyOn(api, 'getMarketplacePosts').mockResolvedValue([] as any);
-        vi.spyOn(api, 'getTreasuries').mockResolvedValue({ treasuries: [] });
-        vi.spyOn(api, 'getGroups').mockResolvedValue([]);
-        vi.spyOn(api, 'getNodeConfig').mockResolvedValue({} as any);
-        vi.spyOn(api, 'getBalance').mockResolvedValue({ balance: 0 } as any);
-        vi.spyOn(api, 'getReachablePeers').mockResolvedValue({ peers: [] });
-        vi.spyOn(api, 'getEnterpriseMapPins').mockResolvedValue({ enterprises: [] });
-    });
-
-    async function openMap(features: Record<string, unknown>, statusesError: Error) {
-        vi.spyOn(api, 'getCommunityInfo').mockResolvedValue({ memberCount: 3, postCount: 0, transactionCount: 0, commonsBalance: 0, profile: features.showcase ? 'global' : 'local', features } as any);
-        vi.spyOn(api, 'getEnterpriseStatuses').mockRejectedValue(statusesError);
-        await act(async () => { render(<MapPage identity={mockIdentity} />); });
-        await waitFor(() => expect(api.getEnterpriseStatuses).toHaveBeenCalled());
-        await act(async () => { await new Promise(r => setTimeout(r, 30)); });
-    }
-
-    it('global, the statuses refused as feature_off: the list is not asked', async () => {
-        await openMap(WORLDWIDE, refusal('feature_off'));
-        expect(api.getTreasuries).not.toHaveBeenCalled();
-    });
-
-    it('global, the statuses read failing any other way: not asked either (enterprises are a preview)', async () => {
-        await openMap(WORLDWIDE, new TypeError('Failed to fetch'));
-        expect(api.getTreasuries).not.toHaveBeenCalled();
-    });
-
-    it('local, an older node with no statuses route: the list is asked, as before', async () => {
-        await openMap({}, refusal());
-        await waitFor(() => expect(api.getTreasuries).toHaveBeenCalledTimes(1));
-    });
-});
-
 describe("a tool's draft in the composer (openDraft, DESIGN-tool-template-fable.md §1.4, slice T0.3)", () => {
     beforeEach(() => {
         vi.restoreAllMocks();
@@ -2952,7 +4461,7 @@ describe("a tool's draft in the composer (openDraft, DESIGN-tool-template-fable.
         vi.spyOn(api, 'getTreasuries').mockResolvedValue({ treasuries: [] });
         vi.spyOn(api, 'getGroups').mockResolvedValue([]);
         vi.spyOn(api, 'getNodeConfig').mockResolvedValue({} as any);
-        vi.spyOn(api, 'getBalance').mockResolvedValue({ balance: 0, isBlockedFromTrading: false } as any);
+        vi.spyOn(api, 'getBalance').mockResolvedValue({ balance_c: 0, isBlockedFromTrading: false } as any);
         vi.spyOn(api, 'getReachablePeers').mockResolvedValue({ peers: [] });
         vi.spyOn(api, 'getEnterpriseMapPins').mockResolvedValue({ enterprises: [] });
         window.alert = vi.fn();
@@ -3054,13 +4563,15 @@ describe("a tool's draft in the composer (openDraft, DESIGN-tool-template-fable.
 
         await act(async () => { view!.rerender(<MapPage identity={mockIdentity} openNewPost openDraft={{ ...draft, title: 'Tomato seed' }} />); });
         const next = await view!.findByTestId('map-new-post-panel');
+        // The tag made the first draft the member's own: the next door asks before it takes its place, as the phone's does.
+        await act(async () => { fireEvent.click(within(next).getByRole('button', { name: 'Go on' })); });
         expect(within(next).getByPlaceholderText('What do you need/offer?')).toHaveValue('Tomato seed');
         expect(within(next).queryByRole('button', { name: 'Remove Lemon' })).toBeNull();
     });
 
     it("the profile check still holds: a member with no photo is asked for one, and the composer doesn't open", async () => {
         vi.mocked(getProfileStatus).mockResolvedValueOnce({ complete: false, missingName: false, missingAvatar: true } as any);
-        vi.spyOn(api, 'getCommunityInfo').mockResolvedValue({ memberCount: 3, postCount: 0, transactionCount: 0, commonsBalance: 0, profile: 'local', features: {} } as any);
+        vi.spyOn(api, 'getCommunityInfo').mockResolvedValue({ memberCount: 3, postCount: 0, transactionCount: 0, commonsBalance_c: 0, profile: 'local', features: {} } as any);
         resetCommunityInfoOnce();
         let view: ReturnType<typeof render> | undefined;
         await act(async () => { view = render(<MapPage identity={mockIdentity} openDraft={draft} />); });
@@ -3117,6 +4628,24 @@ describe("a tool's draft in the composer (openDraft, DESIGN-tool-template-fable.
         await act(async () => { await new Promise(r => setTimeout(r, 30)); });
         expect(calls.some(c => c.startsWith('PUT /api/shops/mine'))).toBe(true);
         expect(calls.filter(c => c.includes('/api/shops/mine/close'))).toEqual([]);
+    });
+
+    // Slice O2 (#2894 review): Home's starter Offer says shop: false. For a member with no shop, a draft that says nothing ticks
+    // "Put this in your shop" ("Your shop opens with it."), so a newcomer's first Offer would open a shop; this one never does.
+    it('a draft that says shop: false opens with "Put this in your shop" unticked for a member with no shop; one that says nothing is ticked', async () => {
+        vi.stubGlobal('fetch', async (url: string) => {
+            const path = url.replace(/^https?:\/\/[^/]+/, '');
+            if (path === '/api/shops/mine') return { ok: true, status: 200, json: async () => ({ shop: null }) };
+            return { ok: false, status: 404, json: async () => ({}) };
+        });
+        let view: ReturnType<typeof render> | undefined;
+        await act(async () => { view = render(<MapPage identity={mockIdentity} openDraft={{ ...draft, shop: false }} />); });
+        let panel = await view!.findByTestId('map-new-post-panel');
+        expect(await within(panel).findByTestId('composer-shop-toggle', {}, { timeout: 3000 })).toHaveAttribute('aria-checked', 'false');
+        view!.unmount();
+        await act(async () => { view = render(<MapPage identity={mockIdentity} openDraft={draft} />); });
+        panel = await view!.findByTestId('map-new-post-panel');
+        expect(await within(panel).findByTestId('composer-shop-toggle', {}, { timeout: 3000 })).toHaveAttribute('aria-checked', 'true');
     });
 
     it('the composer opened from a tool gets "Put this in your shop" tick, ticked by default when the member has a shop, and submits with shopId', async () => {
@@ -3380,7 +4909,7 @@ describe("a tool's draft in the composer (openDraft, DESIGN-tool-template-fable.
             status: 'active',
             active: true,
             repeatable: false,
-            credits: 0,
+            price_c: 0,
             priceType: 'fixed',
             lat: -28.5,
             lng: 153.5,
@@ -3401,7 +4930,7 @@ describe("a tool's draft in the composer (openDraft, DESIGN-tool-template-fable.
             status: 'active',
             active: true,
             repeatable: false,
-            credits: 0,
+            price_c: 0,
             priceType: 'fixed',
             lat: -28.5,
             lng: 153.5,
@@ -3503,5 +5032,300 @@ describe("a tool's draft in the composer (openDraft, DESIGN-tool-template-fable.
             expect(view!.queryByTestId('map-calendar')).toBeNull();
             expect(onCalendarClosedBack).toHaveBeenCalledTimes(2);
         });
+    });
+});
+
+describe("the New Post form's choices each say what they are (core post-type-lines.ts; Marty, 9 Nov: \"should it have been a need or an offer?\")", () => {
+    const draft = { type: 'need' as const, title: 'Harvest help', description: 'Pick with us.', category: 'food', credits: 0, priceType: 'fixed' as const, repeatable: false, cashAlsoNeeded: false };
+    beforeEach(() => {
+        vi.restoreAllMocks();
+        mockCreatedMarkers.length = 0;
+        vi.spyOn(api, 'getMarketplacePosts').mockResolvedValue([]);
+        vi.spyOn(api, 'getEnterpriseStatuses').mockResolvedValue({ enterprises: [] });
+        vi.spyOn(api, 'getTreasuries').mockResolvedValue({ treasuries: [] });
+        vi.spyOn(api, 'getGroups').mockResolvedValue([]);
+        vi.spyOn(api, 'getNodeConfig').mockResolvedValue({} as any);
+        vi.spyOn(api, 'getBalance').mockResolvedValue({ balance_c: 0, isBlockedFromTrading: false } as any);
+        vi.spyOn(api, 'getReachablePeers').mockResolvedValue({ peers: [] });
+        vi.spyOn(api, 'getEnterpriseMapPins').mockResolvedValue({ enterprises: [] });
+        window.alert = vi.fn();
+    });
+
+    it('one short line under each of Offer, Need, Poll and Event, the Offer and Need ones as the phone says them', async () => {
+        let view: ReturnType<typeof render> | undefined;
+        await act(async () => { view = render(<MapPage identity={mockIdentity} openDraft={draft} onDraftOpened={() => {}} />); });
+        const panel = await view!.findByTestId('map-new-post-panel');
+        const line = (kind: string) => within(panel).getByTestId(`new-post-type-line-${kind}`).textContent;
+        expect(line('offer')).toBe("Something you'll give or do for others");
+        expect(line('need')).toBe("Something you're looking for");
+        expect(line('poll')).toBe('Ask a question with 2–4 options in the feed');
+        expect(line('event')).toBe('A gathering with a time and a place');
+    });
+
+    it("where Learn is on, a fifth button, Local knowledge, with its line; it hands over to Learn's form and holds no form of its own (K4)", async () => {
+        resetCommunityInfoOnce();
+        vi.spyOn(api, 'getCommunityInfo').mockResolvedValue({ memberCount: 3, postCount: 0, transactionCount: 0, commonsBalance_c: 0, profile: 'local', features: { knowledge: true } } as any);
+        const onNavigate = vi.fn();
+        let view: ReturnType<typeof render> | undefined;
+        await act(async () => { view = render(<MapPage identity={mockIdentity} openDraft={draft} onDraftOpened={() => {}} onNavigate={onNavigate} />); });
+        const panel = await view!.findByTestId('map-new-post-panel');
+        const button = await within(panel).findByRole('button', { name: '📖 Local knowledge' });
+        expect(button).toHaveAccessibleDescription('Something worth knowing about this place');
+        fireEvent.click(button);
+        expect(onNavigate).toHaveBeenCalledWith('learn-suggest');
+        resetCommunityInfoOnce();
+    });
+
+    it('no fifth button where the node says nothing of Learn (off)', async () => {
+        resetCommunityInfoOnce();
+        vi.spyOn(api, 'getCommunityInfo').mockResolvedValue({ memberCount: 3, postCount: 0, transactionCount: 0, commonsBalance_c: 0, profile: 'local', features: { openJoin: false } } as any);
+        let view: ReturnType<typeof render> | undefined;
+        await act(async () => { view = render(<MapPage identity={mockIdentity} openDraft={draft} onDraftOpened={() => {}} onNavigate={vi.fn()} />); });
+        const panel = await view!.findByTestId('map-new-post-panel');
+        await act(async () => { await new Promise((r) => setTimeout(r, 20)); });
+        expect(within(panel).queryByTestId('new-post-type-knowledge')).toBeNull();
+        resetCommunityInfoOnce();
+    });
+
+    it("a button's name stays its title and its line is its description, so a screen reader says both", async () => {
+        let view: ReturnType<typeof render> | undefined;
+        await act(async () => { view = render(<MapPage identity={mockIdentity} openDraft={draft} onDraftOpened={() => {}} />); });
+        const panel = await view!.findByTestId('map-new-post-panel');
+        for (const [name, kind] of [['🟢 Offer', 'offer'], ['🟠 Need', 'need'], ['🗳️ Poll', 'poll'], ['Event', 'event']] as const) {
+            const button = within(panel).getByRole('button', { name });
+            expect(button).toHaveAccessibleDescription(within(panel).getByTestId(`new-post-type-line-${kind}`).textContent!);
+        }
+        expect(within(panel).getByRole('button', { name: '🟠 Need' })).toHaveAttribute('aria-pressed', 'true');
+    });
+
+    it('two columns, so each line has room at 320 px with 1.3x text; the line wraps whole and takes the central ink tokens in light and dark', async () => {
+        let view: ReturnType<typeof render> | undefined;
+        await act(async () => { view = render(<MapPage identity={mockIdentity} openDraft={draft} onDraftOpened={() => {}} />); });
+        const panel = await view!.findByTestId('map-new-post-panel');
+        const hint = within(panel).getByTestId('new-post-type-line-offer');
+        expect(hint.parentElement!.parentElement!.className).toContain('grid-cols-2');
+        expect(hint.parentElement!.parentElement!.className).not.toContain('grid-cols-4');
+        expect(hint.className).toEqual(expect.stringContaining('text-nature-600'));
+        expect(hint.className).toEqual(expect.stringContaining('dark:text-nature-300'));
+        expect(hint.className).toEqual(expect.stringContaining('break-words'));
+        expect(hint.className).not.toMatch(/truncate|line-clamp|whitespace-nowrap/);
+    });
+});
+
+// Marty, 14 Nov 2026: one flag (cash_also_needed) draws the cash box on Offers and Needs, and on a Need the poster is the one who
+// would PAY. So on a Need only, the box and its note read the other way round, in the phone's words; an Offer's are as they were.
+describe("the New Post form's cash box reads the post's type (Marty, 14 Nov: on a Need the poster pays)", () => {
+    const draft = { type: 'need' as const, title: 'Lift to Lismore', description: 'Tuesday morning.', category: 'transport', credits: 0, priceType: 'fixed' as const, repeatable: false, cashAlsoNeeded: true };
+    beforeEach(() => {
+        vi.restoreAllMocks();
+        mockCreatedMarkers.length = 0;
+        vi.spyOn(api, 'getMarketplacePosts').mockResolvedValue([]);
+        vi.spyOn(api, 'getEnterpriseStatuses').mockResolvedValue({ enterprises: [] });
+        vi.spyOn(api, 'getTreasuries').mockResolvedValue({ treasuries: [] });
+        vi.spyOn(api, 'getGroups').mockResolvedValue([]);
+        vi.spyOn(api, 'getNodeConfig').mockResolvedValue({} as any);
+        vi.spyOn(api, 'getBalance').mockResolvedValue({ balance_c: 0, isBlockedFromTrading: false } as any);
+        vi.spyOn(api, 'getReachablePeers').mockResolvedValue({ peers: [] });
+        vi.spyOn(api, 'getEnterpriseMapPins').mockResolvedValue({ enterprises: [] });
+        window.alert = vi.fn();
+    });
+
+    it("a Need: \"I'll pay cash too\" and the helper's note; switched to an Offer, the Offer's words as they were", async () => {
+        let view: ReturnType<typeof render> | undefined;
+        await act(async () => { view = render(<MapPage identity={mockIdentity} openDraft={draft} onDraftOpened={() => {}} />); });
+        const panel = await view!.findByTestId('map-new-post-panel');
+        const box = within(panel).getByRole('checkbox', { name: "💸 I'll pay cash too — for fuel or materials" });
+        expect(box).toBeChecked();
+        expect(panel.textContent).toContain('Cash covers fuel or materials the helper buys — at cost, not their time or tools.');
+        expect(panel.textContent).not.toContain('Cash also needed');
+        expect(panel.textContent).not.toContain('you paid for');
+
+        await act(async () => { fireEvent.click(within(panel).getByRole('button', { name: '🟢 Offer' })); });
+        expect(within(panel).getByRole('checkbox', { name: '💸 Cash also needed — for fuel or materials' })).toBeChecked();
+        expect(panel.textContent).toContain('Cash is for fuel and consumables you paid for — not your time, not your tools. At cost, no markup.');
+        expect(panel.textContent).not.toContain("I'll pay cash too");
+        expect(panel.textContent).not.toContain('the helper buys');
+    });
+});
+
+// A price for each one (DESIGN-per-item-price-fable.md §2.4, slice P4): the web's create form offers the unit Each on an Offer once
+// the node says it takes them up, with the count, the optional price for all of them and their live line, and sends the unit, the
+// count and { price_c } as the node takes them. Each names the change that turns it red.
+describe('MapPage: the seller\'s fields for a price for each one (P4)', () => {
+    const LOCAL = { memberCount: 3, postCount: 0, transactionCount: 0, commonsBalance_c: 0, profile: 'local', features: { openJoin: false, guestListingsOnly: false, beans: true } };
+    const WITH_EACH = { ...LOCAL, features: { ...LOCAL.features, perItem: true } };
+    const TAP = { lat: -28.55437, lng: 153.50261 };
+
+    beforeEach(() => {
+        vi.clearAllMocks();
+        mockCreatedMarkers.length = 0;
+        resetSavedMapView();
+        resetCommunityInfoOnce();
+        vi.spyOn(api, 'getMarketplacePosts').mockResolvedValue([] as any);
+        vi.spyOn(api, 'getEnterpriseStatuses').mockResolvedValue({ enterprises: [] });
+        vi.spyOn(api, 'getTreasuries').mockResolvedValue({ treasuries: [] });
+        vi.spyOn(api, 'getGroups').mockResolvedValue([]);
+        vi.spyOn(api, 'getNodeConfig').mockResolvedValue({} as any);
+        vi.spyOn(api, 'getBalance').mockResolvedValue({ balance_c: 0, isBlockedFromTrading: false } as any);
+        vi.spyOn(api, 'getReachablePeers').mockResolvedValue({ peers: [] });
+        vi.spyOn(api, 'getEnterpriseMapPins').mockResolvedValue({ enterprises: [] });
+    });
+    afterEach(() => resetCommunityInfoOnce());
+
+    const open = async (info: unknown) => {
+        vi.spyOn(api, 'getCommunityInfo').mockResolvedValue(info as any);
+        let view: ReturnType<typeof render> | undefined;
+        await act(async () => { view = render(<MapPage identity={mockIdentity} openNewPost onNavigate={vi.fn()} />); });
+        const panel = await view!.findByTestId('map-new-post-panel');
+        await act(async () => { await new Promise(r => setTimeout(r, 20)); });
+        await act(async () => { fireEvent.click(within(panel).getByRole('button', { name: /Offer$/ })); });
+        return panel;
+    };
+    const tapPin = async (panel: HTMLElement) => {
+        await act(async () => { fireEvent.click(within(panel).getByRole('button', { name: /Drop a pin/ })); });
+        const map = vi.mocked(L.map).mock.results.at(-1)!.value as any;
+        const clicks = map.on.mock.calls.filter((c: any[]) => c[0] === 'click').map((c: any[]) => c[1]);
+        await act(async () => { clicks.forEach((h: any) => h({ latlng: TAP })); });
+    };
+    const unit = (panel: HTMLElement) => within(panel).getByDisplayValue('Total') as HTMLSelectElement;
+    const typeInto = (el: HTMLElement, value: string) => fireEvent.change(el, { target: { value } });
+    const fillOffer = async (panel: HTMLElement) => {
+        typeInto(within(panel).getByPlaceholderText('What do you need/offer?'), 'Solar panels');
+        typeInto(within(panel).getByPlaceholderText('Describe what you need/offer...'), 'Second-hand, tested');
+        await pickPhoto(panel);
+        await tapPin(panel);
+    };
+    const post = async (panel: HTMLElement) => { await act(async () => { fireEvent.click(within(panel).getByRole('button', { name: 'Post Offer' })); }); };
+
+    it('the node does not say perItem: the five units it always had, no Each (red if Each shows early)', async () => {
+        const panel = await open(LOCAL);
+        expect(Array.from(unit(panel).options).map(o => o.value)).toEqual(['fixed', 'hourly', 'daily', 'weekly', 'monthly']);
+    });
+
+    it('the node says perItem: Each is right after Total, on an Offer only (red if a Need can pick it)', async () => {
+        const panel = await open(WITH_EACH);
+        expect(Array.from(unit(panel).options).map(o => o.value)).toEqual(['fixed', 'each', 'hourly', 'daily', 'weekly', 'monthly']);
+        await act(async () => { fireEvent.click(within(panel).getByRole('button', { name: /Need$/ })); });
+        expect(within(panel).queryByRole('option', { name: 'Each' })).toBeNull();
+    });
+
+    it('Each: PRICE FOR ONE, HOW MANY DO YOU HAVE?, OR ALL OF THEM FOR (OPTIONAL), and no Repeatable tick (red if the tick stays)', async () => {
+        const panel = await open(WITH_EACH);
+        expect(within(panel).getByText(/Repeatable/)).toBeInTheDocument();
+        await act(async () => { fireEvent.change(unit(panel), { target: { value: 'each' } }); });
+        expect(within(panel).getByText(/PRICE FOR ONE/)).toBeInTheDocument();
+        expect(within(panel).getByText(/HOW MANY DO YOU HAVE\?/)).toBeInTheDocument();
+        expect(within(panel).getByText('OR ALL OF THEM FOR (OPTIONAL)')).toBeInTheDocument();
+        expect(within(panel).queryByText(/Repeatable/)).toBeNull();
+        expect(within(panel).getByTestId('per-item-hint')).toHaveTextContent('Leave this empty to sell them one by one only.');
+    });
+
+    it("Damo's way in: 5500 typed as the Total moves to the price for all, the price for one is empty and focused (red if it stays in the price box)", async () => {
+        const panel = await open(WITH_EACH);
+        typeInto(within(panel).getByPlaceholderText('B'), '5500');
+        await act(async () => { fireEvent.change(unit(panel), { target: { value: 'each' } }); });
+        await act(async () => { await new Promise(r => setTimeout(r, 10)); });
+        const price = within(panel).getByPlaceholderText('B') as HTMLInputElement;
+        expect(price.value).toBe('');
+        expect(within(panel).getByTestId('per-item-lot')).toHaveValue('5500');
+        expect(document.activeElement).toBe(price);
+    });
+
+    it('the live line and the fee line follow the boxes: good, the same as one by one (good), then more (red if the compare or the sums drift)', async () => {
+        const panel = await open(WITH_EACH);
+        await act(async () => { fireEvent.change(unit(panel), { target: { value: 'each' } }); });
+        typeInto(within(panel).getByPlaceholderText('B'), '300');
+        typeInto(within(panel).getByTestId('per-item-count'), '20');
+        typeInto(within(panel).getByTestId('per-item-lot'), '5500');
+        expect(within(panel).getByTestId('per-item-hint')).toHaveTextContent('All 20 for 5,500 Beans. One by one they come to 6,000.');
+        expect(within(panel).getByText(/You receive 295\.50 Beans for each one, or 5,417\.50 Beans for all of them\./)).toBeInTheDocument();
+        // The same as one by one is allowed (Marty 16 Nov: "10 each or 10 for 100 should be okay").
+        typeInto(within(panel).getByTestId('per-item-lot'), '6000');
+        expect(within(panel).getByTestId('per-item-hint')).toHaveTextContent('All 20 for 6,000 Beans. One by one they come to 6,000.');
+        expect(within(panel).getByText(/You receive 295\.50 Beans for each one, or 5,910 Beans for all of them\./)).toBeInTheDocument();
+        typeInto(within(panel).getByTestId('per-item-lot'), '6001');
+        expect(within(panel).getByTestId('per-item-hint')).toHaveTextContent("One by one, 20 come to 6,000 Beans. A price for all of them can't be more than that.");
+    });
+
+    it('10 each, all 10 for 100 (the same as one by one) is posted (red if the form still refuses an equal price for all)', async () => {
+        const create = vi.spyOn(api, 'createMarketplacePost').mockResolvedValue({ success: true, post: { id: 'offer-new' } } as any);
+        const panel = await open(WITH_EACH);
+        await fillOffer(panel);
+        await act(async () => { fireEvent.change(unit(panel), { target: { value: 'each' } }); });
+        typeInto(within(panel).getByPlaceholderText('B'), '10');
+        typeInto(within(panel).getByTestId('per-item-count'), '10');
+        typeInto(within(panel).getByTestId('per-item-lot'), '100');
+        await post(panel);
+        await waitFor(() => expect(create).toHaveBeenCalledTimes(1));
+        expect(create.mock.calls[0][0]).toMatchObject({ priceType: 'each', price_c: 1000, unitsLeft: 10, lot: { price_c: 10000 } });
+        expect(within(panel).queryByTestId('per-item-refusal')).toBeNull();
+    });
+
+    it('Free: no price-for-all box at all (red if the box stays for a free listing)', async () => {
+        const panel = await open(WITH_EACH);
+        await act(async () => { fireEvent.change(unit(panel), { target: { value: 'each' } }); });
+        typeInto(within(panel).getByPlaceholderText('B'), '0');
+        expect(within(panel).queryByTestId('per-item-lot')).toBeNull();
+        expect(within(panel).getByTestId('per-item-count')).toBeInTheDocument();
+    });
+
+    it('posts the unit, the count and { price_c } for all, never Repeatable (red if the body loses a field or sends text for the count)', async () => {
+        const create = vi.spyOn(api, 'createMarketplacePost').mockResolvedValue({ success: true, post: { id: 'offer-new' } } as any);
+        const panel = await open(WITH_EACH);
+        await fillOffer(panel);
+        await act(async () => { fireEvent.click(within(panel).getByLabelText(/Repeatable/)); });
+        await act(async () => { fireEvent.change(unit(panel), { target: { value: 'each' } }); });
+        typeInto(within(panel).getByPlaceholderText('B'), '300');
+        typeInto(within(panel).getByTestId('per-item-count'), '20');
+        typeInto(within(panel).getByTestId('per-item-lot'), '5500');
+        await post(panel);
+        await waitFor(() => expect(create).toHaveBeenCalledTimes(1));
+        expect(create.mock.calls[0][0]).toMatchObject({ type: 'offer', priceType: 'each', price_c: 30000, unitsLeft: 20, lot: { price_c: 550000 }, repeatable: false });
+    });
+
+    it('no price for all: no lot key at all (red if null or 0 is sent)', async () => {
+        const create = vi.spyOn(api, 'createMarketplacePost').mockResolvedValue({ success: true, post: { id: 'offer-new' } } as any);
+        const panel = await open(WITH_EACH);
+        await fillOffer(panel);
+        await act(async () => { fireEvent.change(unit(panel), { target: { value: 'each' } }); });
+        typeInto(within(panel).getByPlaceholderText('B'), '300');
+        typeInto(within(panel).getByTestId('per-item-count'), '20');
+        await post(panel);
+        await waitFor(() => expect(create).toHaveBeenCalledTimes(1));
+        expect(create.mock.calls[0][0]).toMatchObject({ priceType: 'each', unitsLeft: 20 });
+        expect(create.mock.calls[0][0]).not.toHaveProperty('lot');
+    });
+
+    it('what the node would refuse is refused first, in its words, and nothing is sent (red if a bad count or lot is posted)', async () => {
+        const create = vi.spyOn(api, 'createMarketplacePost').mockResolvedValue({ success: true, post: { id: 'offer-new' } } as any);
+        const panel = await open(WITH_EACH);
+        await fillOffer(panel);
+        await act(async () => { fireEvent.change(unit(panel), { target: { value: 'each' } }); });
+        typeInto(within(panel).getByPlaceholderText('B'), '300');
+        await post(panel);
+        expect(await within(panel).findByTestId('per-item-refusal')).toHaveTextContent('Say how many you have: a whole number from 1 to 9,999.');
+        typeInto(within(panel).getByTestId('per-item-count'), '1');
+        typeInto(within(panel).getByTestId('per-item-lot'), '200');
+        await post(panel);
+        expect(await within(panel).findByTestId('per-item-refusal')).toHaveTextContent('A price for all of them needs 2 or more.');
+        typeInto(within(panel).getByTestId('per-item-count'), '20');
+        typeInto(within(panel).getByTestId('per-item-lot'), '6000.50');
+        await post(panel);
+        expect(await within(panel).findByTestId('per-item-refusal')).toHaveTextContent("One by one, 20 come to 6,000 Beans. A price for all of them can't be more than that.");
+        // Said once, in red, not again as the live line under it.
+        expect(within(panel).queryByTestId('per-item-hint')).toBeNull();
+        expect(create).not.toHaveBeenCalled();
+    });
+
+    it('a Total listing is posted as it always was: no unitsLeft, no lot (red if the new fields leak into other units)', async () => {
+        const create = vi.spyOn(api, 'createMarketplacePost').mockResolvedValue({ success: true, post: { id: 'offer-new' } } as any);
+        const panel = await open(WITH_EACH);
+        await fillOffer(panel);
+        typeInto(within(panel).getByPlaceholderText('B'), '300');
+        await post(panel);
+        await waitFor(() => expect(create).toHaveBeenCalledTimes(1));
+        expect(create.mock.calls[0][0]).toMatchObject({ priceType: 'fixed', price_c: 30000 });
+        expect(create.mock.calls[0][0]).not.toHaveProperty('unitsLeft');
+        expect(create.mock.calls[0][0]).not.toHaveProperty('lot');
     });
 });

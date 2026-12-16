@@ -4,7 +4,7 @@
  *
  * Boots the real server (read auth on, the fresh-download default) and reads through the real middleware:
  *   1. Every write to a field the directory answer carries moves the members version (the rule a snapshot depends on):
- *      a join, a rename, an archetype, a photo saved with its profile, a vouch and its removal, a tier set by an admin,
+ *      a join, a rename, an archetype, a photo saved with its profile, a tier set by an admin,
  *      a node role granted and revoked, a member pruned.
  *   2. The full directory is byte for byte an unshared build of the same rows, plain and gzipped (Accept-Encoding),
  *      and so are the delta (`updatedAfter`) and the nearest-first read (`lat`/`lng`), which never touch the snapshot.
@@ -28,6 +28,7 @@ delete process.env.ENFORCE_READ_AUTH;
 import crypto from 'node:crypto';
 import https from 'node:https';
 import zlib from 'node:zlib';
+import { signRequest, SIGNED_FOR_HEADER, signedForHost } from './signed-request-test-helper.js';
 
 let BASE = '';
 let PORT = 0;
@@ -46,10 +47,11 @@ function keypair(): Id {
 function signedHeaders(method: string, path: string, body: string, id: Id): Record<string, string> {
     const ts = Date.now();
     const nonce = crypto.randomBytes(16).toString('hex');
-    const canonical = `${method}\n${path.split('?')[0]}\n${ts}\n${nonce}\n${body}`;
+    const canonical = { method, path: path.split('?')[0], timestamp: ts, nonce, body };
     return {
         'X-Public-Key': id.pk,
-        'X-Signature': crypto.sign(null, Buffer.from(canonical), id.priv).toString('base64'),
+        'X-Signature': signRequest(id.priv, canonical),
+        [SIGNED_FOR_HEADER]: signedForHost(),
         'X-Timestamp': String(ts),
         'X-Nonce': nonce,
     };
@@ -79,7 +81,6 @@ async function main() {
     const { initTls } = await import('./services/tls.js');
     const se = await import('./state-engine.js');
     const { startHttpsServer } = await import('./https-server.js');
-    const { initAdminPassword } = await import('./config/local-config.js');
     const { db } = await import('./db/db.js');
     const { withAreaDistances } = await import('./engine/member-area.js');
     const { grantNodeRole, revokeNodeRole, listNodeRoles } = await import('./engine/node-roles.js');
@@ -88,7 +89,6 @@ async function main() {
     const snapshot = await import('./members-snapshot.js');
     const { bumpMembersVersion } = await import('./engine/versions.js');
 
-    initAdminPassword();
     await initTls();
     se.initStateEngine();
     PORT = await startHttpsServer(0);
@@ -123,8 +123,8 @@ async function main() {
             nodeRole: rolesByPubkey.get(r.public_key) ?? null,
             avatarUrl: avatarUrlOf(r.public_key, r.avatar_ref),
             profileUpdatedAt: r.profile_updated_at || null,
-            earnedCredit: r.earned_credit ?? 0,
-            elderVouchedBy: r.elder_vouched_by || null,
+            // The route's own key, its value whole hundredths (routes/community.ts directoryMembers reads earned_credit_c).
+            earnedCredit: r.earned_credit_c ?? 0,
             archetype: r.archetype || null,
         }));
         return JSON.stringify(point ? withAreaDistances(members, point.lat, point.lng) : members);
@@ -151,9 +151,14 @@ async function main() {
     moves('an archetype', () => se.updateProfile(people[6].pk, { archetype: 'gardener' }));
     moves('an archetype cleared', () => se.updateProfile(people[6].pk, { archetype: null }));
     moves('a photo saved with its profile', () => se.updateProfile(people[7].pk, { avatar: PNG_1PX }));
-    moves('a vouch', () => se.vouchMember(owner.pk, people[8].pk));
-    moves('a vouch removed', () => se.unvouchMember(owner.pk, people[8].pk));
-    moves('a tier set by an admin', () => se.adminSetTier(people[9].pk, 'trusted' as any));
+    {
+        // A badge is recognition only (engine/badges.ts): it writes nothing to the member's row, so the directory (which
+        // carries the granted lane, earnedCredit) stays as it was.
+        const { setMemberBadge } = await import('./engine/badges.js');
+        const rowsBefore = directoryNow();
+        setMemberBadge(owner.pk, people[9].pk, 'Resident');
+        assert(directoryNow() === rowsBefore, 'a badge set by an admin leaves the directory as it was: it gives no credit');
+    }
     moves('a node role granted', () => grantNodeRole(people[10].pk, 'admin', owner.pk));
     moves('a node role revoked', () => revokeNodeRole(people[10].pk, 'admin', owner.pk));
     moves('a member removed', () => se.adminPruneUser(people[11].pk, se.COMMUNITY_DECISION_ACTOR));
@@ -269,7 +274,7 @@ async function main() {
         const text = (await get('/api/members', id)).body.toString('utf8');
         assert(!text.includes('contact-secret-') && !/"contact/i.test(text), `${who}: no contact value or contact field`);
         const row = JSON.parse(text)[0];
-        assert(Object.keys(row).join(',') === 'publicKey,callsign,joinedAt,nodeRole,avatarUrl,profileUpdatedAt,earnedCredit,elderVouchedBy,archetype', `${who}: the row's fields are today's, no more`);
+        assert(Object.keys(row).join(',') === 'publicKey,callsign,joinedAt,nodeRole,avatarUrl,profileUpdatedAt,earnedCredit,archetype', `${who}: the row's fields are today's, no more`);
     }
 
     console.log(`\n${passed}/${run} passed`);

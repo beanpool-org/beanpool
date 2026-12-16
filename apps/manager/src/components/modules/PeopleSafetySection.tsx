@@ -1,25 +1,31 @@
 import React, { useState, useEffect } from 'react';
+import { KNOWLEDGE_TYPE } from '@beanpool/core';
 import { HelpLink } from '../manual/Manual';
 import { SubTabStrip } from '../layout/SubTabStrip';
 import { useSectionSubTab } from '../../lib/sections';
 import { MembersModule, type MemberItem, type NodeDataPayload } from './MembersModule';
 import { type MemberNodeRole } from './MemberDetailModal';
 import { InvitesModule } from './InvitesModule';
+import { EverydayRuleRows } from './EverydayRuleRows';
 import { CommunityHealthPanel } from './CommunityHealthPanel';
 import { OnboardingModule } from './OnboardingModule';
 import { ThreatReviewModal, type ThreatItem } from './ThreatReviewModal';
-import { PostModerationPanel } from './PostModerationPanel';
+import { PostModerationPanel, type PostModerationItem } from './PostModerationPanel';
 import { BurstDigestCard, BurstPanel } from './BurstCleanup';
+import { AssistantTakedownsPanel } from './AssistantTakedownsPanel';
+import { FreeTagsPanel } from './FreeTagsPanel';
 import { RequestLimitsCard } from './RequestLimitsCard';
 import { AncestryTreePanel } from './AncestryTreePanel';
 import { NodeRolesPanel, type RolesViewer } from './NodeRolesPanel';
 import { SectionErrorBoundary } from '../common/SectionErrorBoundary';
 import type { NodeProfile } from '../../lib/profiles';
-import { resolveNodeApiUrl, buildAdminHeaders, getTfaSessionToken, pruneInviteBranch, removeReportedPulseItem, dismissNodeReport, fetchReports, reportSubject, type NodeReport } from '../../lib/node-client';
+import { resolveNodeApiUrl, buildAdminHeaders, pruneInviteBranch, removeReportedPulseItem, actionNodeReport, restoreForumPost, dismissNodeReport, fetchReports, reportSubject, fetchAllPosts, type NodeReport } from '../../lib/node-client';
+import { LoadMoreRow } from '../../lib/node-data-pages';
 import { bulkDeleteInBatches, sendBulkDeleteBatch, describeBulkDeleteOutcome } from '../../lib/bulk-delete-posts';
 import { nodeCredential } from '../../lib/profiles';
 import { ReportedGroupMessage } from './ReportedGroupMessage';
 import { ReportedDirectMessage } from './ReportedDirectMessage';
+import { ReportedComplaint } from './ReportedComplaint';
 import { AgentSuggestionsPanel } from './AgentSuggestionsPanel';
 import { useInPageConfirm } from '../common/InPageConfirm';
 
@@ -32,7 +38,6 @@ interface PeopleSafetySectionProps {
     onPruneUser: (pubkey: string, code?: string) => Promise<void>;
     onPruneBranch?: (pubkey: string, code?: string) => Promise<void>;
     onUpdateTier: (pubkey: string, tier: 'Newcomer' | 'Resident' | 'Steward' | 'Elder') => Promise<void>;
-    onToggleVoucher: (pubkey: string, canVouch: boolean) => Promise<void>;
     onToggleOperator: (pubkey: string, canOperate: boolean) => Promise<void>;
     onGrantNodeRole?: (pubkey: string, role: MemberNodeRole, code?: string) => Promise<void>;
     onRevokeNodeRole?: (pubkey: string, role: MemberNodeRole, code?: string) => Promise<void>;
@@ -54,13 +59,12 @@ export function PeopleSafetySection({
     onPruneUser,
     onPruneBranch,
     onUpdateTier,
-    onToggleVoucher,
     onToggleOperator,
     onGrantNodeRole,
     onRevokeNodeRole,
     initialSubTab = 'directory',
     onSubTabChange,
-    rolesViewer = { kind: 'password' },
+    rolesViewer = { kind: 'token' },
     onSignedOutEverywhere,
 }: PeopleSafetySectionProps) {
     const [subTab, setSubTab] = useSectionSubTab<'directory' | 'invites' | 'funnel' | 'moderation' | 'roles'>(initialSubTab, onSubTabChange);
@@ -88,8 +92,7 @@ export function PeopleSafetySection({
                 reportFilter,
                 50,
                 0,
-                nodeCredential(activeNode),
-                getTfaSessionToken(activeNode.id)
+                nodeCredential(activeNode)
             );
             setFetchedReports(res.reports);
             setPendingReportsCount(res.pendingCount);
@@ -120,23 +123,48 @@ export function PeopleSafetySection({
     }, [subTab, reportFilter, activeNode?.url, activeNode?.id, nodeData?.reports]);
 
     const handlePruneBranch = onPruneBranch || (async (pubkey: string, code?: string) => {
-        await pruneInviteBranch(activeNode.url, pubkey, nodeCredential(activeNode), getTfaSessionToken(activeNode.id), ...(code ? [code] : []));
+        await pruneInviteBranch(activeNode.url, pubkey, nodeCredential(activeNode), code);
         onRefresh();
     });
     const [bulkDeleting, setBulkDeleting] = useState(false);
     // Bulk delete is an owner's (design case 18 D1; the server answers an admin 403): an admin sees no such card.
-    const isOwnerViewer = rolesViewer.kind === 'password' || rolesViewer.role === 'owner';
+    const isOwnerViewer = rolesViewer.kind === 'token' || rolesViewer.role === 'owner';
     const [ask, confirmation] = useInPageConfirm();
     const [bulkDeleteResult, setBulkDeleteResult] = useState<string | null>(null);
     const [removingReportId, setRemovingReportId] = useState<string | null>(null);
     const [pulseRemoveError, setPulseRemoveError] = useState<string | null>(null);
+
+    // A forum post's report (the forum's slice F2): removed through the report, as a listing is, or restored when hidden.
+    const handleForumPost = async (report: NodeReport, action: 'remove' | 'restore') => {
+        const forum = report.forumPost;
+        if (!forum || !report.id) return;
+        const confirmed = action === 'remove'
+            ? await ask({ title: 'Remove this forum post?', body: 'Its writer is told it was removed by the moderators. They are not suspended.', confirmLabel: 'Remove it' })
+            : await ask({ title: 'Restore this forum post?', body: 'Everyone reads it again, and every open report on it is dismissed.', confirmLabel: 'Restore it' });
+        if (!confirmed) return;
+        setRemovingReportId(String(report.id));
+        setPulseRemoveError(null);
+        try {
+            if (action === 'remove') {
+                await actionNodeReport(activeNode.url, String(report.id), { deletePost: true }, nodeCredential(activeNode));
+                setActionedReportIds((prev) => new Set(prev).add(String(report.id)));
+            } else {
+                await restoreForumPost(activeNode.url, forum.id, nodeCredential(activeNode));
+            }
+            refreshReports();
+        } catch (e: unknown) {
+            setPulseRemoveError(e instanceof Error ? e.message : 'That did not work');
+        } finally {
+            setRemovingReportId(null);
+        }
+    };
 
     const handleRemovePulseItem = async (reportId: string) => {
         if (!(await ask({ title: 'Remove this item from the Pulse?', body: 'The member is not suspended.', confirmLabel: 'Remove it' }))) return;
         setRemovingReportId(reportId);
         setPulseRemoveError(null);
         try {
-            await removeReportedPulseItem(activeNode.url, reportId, nodeCredential(activeNode), getTfaSessionToken(activeNode.id));
+            await removeReportedPulseItem(activeNode.url, reportId, nodeCredential(activeNode));
             setActionedReportIds((prev) => new Set(prev).add(String(reportId)));
             refreshReports();
         } catch (e: unknown) {
@@ -150,7 +178,9 @@ export function PeopleSafetySection({
     const members = Array.isArray(nodeData?.members) ? nodeData.members : [];
     // Bursts exist only where members join through the open door (`invited_by` 'open:<provider>', the global community):
     // anywhere else this screen asks the node nothing about them.
-    const hasDoorMembers = members.some(m => String((m as { invitedBy?: unknown }).invitedBy ?? '').startsWith('open:'));
+    const hasDoorMembers = typeof nodeData?.counts?.doorMembers === 'number'
+        ? nodeData.counts.doorMembers > 0
+        : members.some(m => String((m as { invitedBy?: unknown }).invitedBy ?? '').startsWith('open:'));
 
     const getOutcome = (r: NodeReport): 'open' | 'dismissed' | 'actioned' => {
         const id = String(r.id);
@@ -174,9 +204,23 @@ export function PeopleSafetySection({
         if (!isOwnerViewer) return;
         setBulkDeleteResult(null);
         const cutoffMs = Date.now() - bulkDeleteDays * 24 * 60 * 60 * 1000;
-        const posts = (nodeData?.posts || []) as Array<{ id: string; createdAt?: string | number }>;
+        // The posts held are the pages read so far: while the node holds more, every page is read first (capacity fix 3).
+        let posts = (nodeData?.posts || []) as Array<{ id: string; type?: string; createdAt?: string | number }>;
+        if (nodeData?.postsNext) {
+            setBulkDeleting(true);
+            try {
+                posts = await fetchAllPosts(activeNode.url, nodeCredential(activeNode)) as typeof posts;
+            } catch (e: unknown) {
+                setBulkDeleteResult(`Couldn't read every post to find the old ones: ${e instanceof Error ? e.message : String(e)}`);
+                return;
+            } finally {
+                setBulkDeleting(false);
+            }
+        }
+        // A page of Local knowledge is never stale: Learn sorts it by topic and keeps it until someone takes it down. The list
+        // holds the pages (routes/admin.ts reads it withKnowledge, Learn K9) only so one can be taken down by itself.
         const stalePostIds = posts
-            .filter((p) => p.createdAt && new Date(p.createdAt).getTime() < cutoffMs)
+            .filter((p) => p.type !== KNOWLEDGE_TYPE && p.createdAt && new Date(p.createdAt).getTime() < cutoffMs)
             .map((p) => p.id);
         if (stalePostIds.length === 0) {
             setBulkDeleteResult(`No posts older than ${bulkDeleteDays} days found.`);
@@ -193,7 +237,7 @@ export function PeopleSafetySection({
 
             // The node takes at most BULK_DELETE_BATCH_SIZE ids per request: send them in batches, one after another,
             // stopping at the first that fails (lib/bulk-delete-posts.ts).
-            const headers = buildAdminHeaders(nodeCredential(activeNode), getTfaSessionToken(activeNode.id));
+            const headers = buildAdminHeaders(nodeCredential(activeNode));
             const outcome = await bulkDeleteInBatches(stalePostIds, (batch) => sendBulkDeleteBatch(url, headers, batch));
             setBulkDeleteResult(describeBulkDeleteOutcome(outcome));
             // Once, at the end, whenever any batch went through: a partial run changed the list too.
@@ -231,7 +275,7 @@ export function PeopleSafetySection({
                                 : 'text-nature-400 hover:text-white border border-transparent'
                         }`}
                     >
-                        Members ({members.length})
+                        Members ({nodeData?.counts?.members ?? members.length})
                     </button>
                     <button
                         onClick={() => setSubTab('invites')}
@@ -328,15 +372,13 @@ export function PeopleSafetySection({
                             nodeData={nodeData}
                             nodeDataLoading={nodeDataLoading}
                             activeNodeUrl={activeNode.url}
-                            adminPassword={nodeCredential(activeNode)}
-                            tfaToken={activeNode ? getTfaSessionToken(activeNode.id) : undefined}
+                            credential={nodeCredential(activeNode)}
                             rolesViewer={rolesViewer}
                             onRefresh={onRefresh}
                             onFreezeUser={onFreezeUser}
                             onPruneUser={onPruneUser}
                             onPruneBranch={handlePruneBranch}
                             onUpdateTier={onUpdateTier}
-                            onToggleVoucher={onToggleVoucher}
                             onToggleOperator={onToggleOperator}
                             onGrantNodeRole={onGrantNodeRole}
                             onRevokeNodeRole={onRevokeNodeRole}
@@ -360,7 +402,16 @@ export function PeopleSafetySection({
                     <SectionErrorBoundary sectionName="Community health" resetKey={activeNode.id}>
                         <CommunityHealthPanel activeNode={activeNode} viewer={rolesViewer} />
                     </SectionErrorBoundary>
-                    <InvitesModule activeNode={activeNode} />
+                    <SectionErrorBoundary sectionName="Taking new members" resetKey={activeNode.id}>
+                        <EverydayRuleRows
+                            activeNode={activeNode}
+                            viewer={rolesViewer}
+                            group="taking"
+                            title="Taking new members"
+                            intro="Pause new members, and who can ask to join. The door itself (who can invite) is under Core settings."
+                        />
+                    </SectionErrorBoundary>
+                    <InvitesModule activeNode={activeNode} viewer={rolesViewer} />
                 </div>
             )}
 
@@ -385,15 +436,23 @@ export function PeopleSafetySection({
 
             {subTab === 'moderation' && (
                 <div className="space-y-6">
+                    <SectionErrorBoundary sectionName="Rules the server applies" resetKey={activeNode.id}>
+                        <EverydayRuleRows
+                            activeNode={activeNode}
+                            viewer={rolesViewer}
+                            group="rules"
+                            title="Rules the server applies"
+                            intro="What the server does by itself, before a moderator looks."
+                        />
+                    </SectionErrorBoundary>
                     <SectionErrorBoundary sectionName="Message requests cleared by reports" resetKey={activeNode.id}>
-                        <RequestLimitsCard nodeUrl={activeNode.url} reloadKey={limitsReload} adminPassword={nodeCredential(activeNode)} tfaToken={getTfaSessionToken(activeNode.id)} />
+                        <RequestLimitsCard nodeUrl={activeNode.url} reloadKey={limitsReload} credential={nodeCredential(activeNode)} />
                     </SectionErrorBoundary>
                     {hasDoorMembers && (
                         <SectionErrorBoundary sectionName="Accounts that joined together" resetKey={activeNode.id}>
                             <BurstDigestCard
                                 nodeUrl={activeNode.url}
-                                adminPassword={nodeCredential(activeNode)}
-                                tfaToken={getTfaSessionToken(activeNode.id)}
+                                credential={nodeCredential(activeNode)}
                                 onOpen={setBurstAnchor}
                                 reloadKey={burstReload}
                                 onAvailability={setBurstsHere}
@@ -404,8 +463,7 @@ export function PeopleSafetySection({
                                     nodeUrl={activeNode.url}
                                     anchor={burstAnchor}
                                     canRemove
-                                    adminPassword={nodeCredential(activeNode)}
-                                    tfaToken={getTfaSessionToken(activeNode.id)}
+                                    credential={nodeCredential(activeNode)}
                                     onClose={() => setBurstAnchor(null)}
                                     onChanged={() => { setBurstReload(n => n + 1); refreshReports(); }}
                                 />
@@ -416,6 +474,16 @@ export function PeopleSafetySection({
                     {/* An AI assistant's suggestions (admin MCP S4): approved by its member, the report beside each. */}
                     <SectionErrorBoundary sectionName="AI assistant suggestions" resetKey={activeNode.id}>
                         <AgentSuggestionsPanel activeNode={activeNode} viewer={rolesViewer} onChanged={refreshReports} />
+                    </SectionErrorBoundary>
+
+                    {/* What an owner's assistant took down (MCP-MODERATION S1): Put back and Remove now, a person's. */}
+                    <SectionErrorBoundary sectionName="Taken down by assistants" resetKey={activeNode.id}>
+                        <AssistantTakedownsPanel activeNode={activeNode} viewer={rolesViewer} onChanged={refreshReports} />
+                    </SectionErrorBoundary>
+
+                    {/* The tags members typed (tags F3): what members are offered as they type, hide and merge. */}
+                    <SectionErrorBoundary sectionName="Tags members typed" resetKey={activeNode.id}>
+                        <FreeTagsPanel activeNode={activeNode} viewer={rolesViewer} />
                     </SectionErrorBoundary>
 
                     {/* Pending Reports List */}
@@ -551,6 +619,25 @@ export function PeopleSafetySection({
                                                     </div>
                                                 )}
 
+                                                {report.forumPost && (
+                                                    <div className="text-xs space-y-1 text-nature-300 bg-nature-900/60 px-2.5 py-1 rounded-lg border border-nature-800/80" data-testid="reported-forum-post">
+                                                        <div className="flex items-center gap-2 flex-wrap">
+                                                            <span className="text-nature-400">{report.forumPost.number === 1 ? 'Forum topic:' : 'Forum reply in:'}</span>
+                                                            <span className="font-semibold text-white">{report.forumPost.topicTitle || 'A removed topic'}</span>
+                                                            {report.forumPost.writerName && (
+                                                                <span className="text-nature-400">by <span className="text-bp-ink-terra font-medium">@{report.forumPost.writerName.replace(/^@/, '')}</span></span>
+                                                            )}
+                                                            {report.forumPost.hidden && !report.forumPost.removed && (
+                                                                <span className="px-1.5 py-0.2 rounded text-[10px] font-bold bg-bp-chip-warn-tint text-bp-chip-warn-ink border border-amber-500/30">Hidden</span>
+                                                            )}
+                                                            {report.forumPost.removed && (
+                                                                <span className="px-1.5 py-0.2 rounded text-[10px] font-bold bg-zinc-800 text-zinc-400 border border-zinc-700">Removed</span>
+                                                            )}
+                                                        </div>
+                                                        {report.forumPost.words && <p className="m-0 text-nature-200 whitespace-pre-line">{report.forumPost.words}</p>}
+                                                    </div>
+                                                )}
+
                                                 {/* The node lists these first (getReports); the alert told the owners to look at them first. */}
                                                 {report.childSafety && (
                                                     <p className="m-0">
@@ -567,18 +654,20 @@ export function PeopleSafetySection({
                                                     <ReportedDirectMessage
                                                         nodeUrl={activeNode.url}
                                                         reportId={String(report.id)}
-                                                        adminPassword={nodeCredential(activeNode)}
-                                                        tfaToken={getTfaSessionToken(activeNode.id)}
+                                                        credential={nodeCredential(activeNode)}
                                                     />
                                                 )}
-                                                {report.targetMessageId && !report.directMessage && report.id && (
+                                                {report.fromAnotherCommunity && report.id && (
+                                                    // A complaint another community's server sent about a member here. It never names who reported.
+                                                    <ReportedComplaint nodeUrl={activeNode.url} reportId={String(report.id)} credential={nodeCredential(activeNode)} />
+                                                )}
+                                                {report.targetMessageId && !report.directMessage && !report.fromAnotherCommunity && report.id && (
                                                     // A locked group chat's message, reported with its key (server: engine/group-chat-report.ts).
                                                     <ReportedGroupMessage
                                                         nodeUrl={activeNode.url}
                                                         reportId={String(report.id)}
                                                         groupName={report.groupMessage?.groupName}
-                                                        adminPassword={nodeCredential(activeNode)}
-                                                        tfaToken={getTfaSessionToken(activeNode.id)}
+                                                        credential={nodeCredential(activeNode)}
                                                     />
                                                 )}
                                                 {Boolean(report.pulseItem) && report.pulseItem && (
@@ -604,6 +693,27 @@ export function PeopleSafetySection({
                                                 )}
                                             </div>
                                             <div className="flex flex-wrap items-center gap-2 self-end sm:self-auto">
+                                                {report.forumPost && !report.forumPost.removed && report.id && getOutcome(report) === 'open' && (
+                                                    <>
+                                                        {/* The node's answer for this person (`restorable`): a post on hold is an owner's or an admin's to put back. */}
+                                                        {report.restorable === true && (
+                                                            <button
+                                                                onClick={() => void handleForumPost(report, 'restore')}
+                                                                disabled={removingReportId === report.id}
+                                                                className="px-3 py-1.5 rounded-lg bg-nature-800 hover:bg-nature-700 text-xs font-bold text-white transition-all disabled:opacity-50 min-h-[48px] lg:min-h-0"
+                                                            >
+                                                                Restore
+                                                            </button>
+                                                        )}
+                                                        <button
+                                                            onClick={() => void handleForumPost(report, 'remove')}
+                                                            disabled={removingReportId === report.id}
+                                                            className="px-3 py-1.5 rounded-lg bg-bp-danger-fill hover:bg-bp-danger-hover border border-bp-danger-fill text-xs font-bold text-bp-danger-on transition-all disabled:opacity-50 min-h-[48px] lg:min-h-0"
+                                                        >
+                                                            {removingReportId === report.id ? 'Working...' : 'Remove forum post'}
+                                                        </button>
+                                                    </>
+                                                )}
                                                 {report.pulseItem && typeof report.pulseItem === 'object' && !report.pulseItem.removed && report.id && (
                                                     <button
                                                         onClick={() => handleRemovePulseItem(String(report.id))}
@@ -650,7 +760,7 @@ export function PeopleSafetySection({
                                 <span>Bulk Content Cleanup</span>
                             </h3>
                             <p className="text-xs text-nature-400 m-0 mt-0.5">
-                                Prune stale expired offers, needs, and marketplace posts from the local database
+                                Prune stale expired offers, needs, and marketplace posts from the local database. Pages of Local knowledge are kept.
                             </p>
                         </div>
 
@@ -688,10 +798,12 @@ export function PeopleSafetySection({
                     {/* Individual Post Search, Filtering & Deletion Panel */}
                     <SectionErrorBoundary sectionName="Post Moderation" resetKey={activeNode.id}>
                         <PostModerationPanel
-                            posts={nodeData?.posts as any}
+                            posts={Array.isArray(nodeData?.posts) ? (nodeData.posts as unknown as PostModerationItem[]) : null}
                             activeNode={activeNode}
                             onRefresh={onRefresh}
+                            viewer={rolesViewer}
                         />
+                        <LoadMoreRow kind="posts" searching />
                     </SectionErrorBoundary>
                 </div>
             )}
@@ -700,14 +812,15 @@ export function PeopleSafetySection({
             {selectedThreat && (
                 <ThreatReviewModal
                     threat={selectedThreat}
-                    members={nodeData?.members as any}
+                    viewer={rolesViewer}
+                    members={Array.isArray(nodeData?.members) ? (nodeData.members as MemberItem[]) : undefined}
                     onClose={() => setSelectedThreat(null)}
                     onDismiss={() => {
                         // Only reached after onDismissReport succeeded; the server call marks it handled.
                         setSelectedThreat(null);
                     }}
                     onDismissReport={async (threat) => {
-                        await dismissNodeReport(activeNode.url, String(threat.id), nodeCredential(activeNode), getTfaSessionToken(activeNode.id));
+                        await dismissNodeReport(activeNode.url, String(threat.id), nodeCredential(activeNode));
                         if (threat?.id) {
                             setDismissedReportIds((prev) => new Set(prev).add(String(threat.id)));
                         }

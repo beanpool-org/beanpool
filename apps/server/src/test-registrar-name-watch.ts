@@ -33,7 +33,8 @@
  * 10. back: this server's attestation answering at a lost name restores it on the next round; a refused request asks for
  *     a round at once, and at most once in the rate limit.
  * 11. own release (decision D-B): Take offline, then 29 days on → 200; 30 days on, the registrar saying free → 421 (main:
- *     200); claiming it again → 200. Taken back inside the hold → 200 at 31 days. An older registrar (404) → 200.
+ *     200); claiming it again → 200, and the registrar is asked again at once, so Settings no longer calls it free (main:
+ *     free, at risk, until the next round). Taken back inside the hold → 200 at 31 days. An older registrar (404) → 200.
  * Node U (its only name is its registrar name):
  * 12. before it has a name it asks the registrar nothing; its live name is asked about every 6 hours. After the drop: uname → 421 (main: 200); random.example → 421,
  *     never accepted as an unconfigured node's; Settings says it knows its names and offers nothing; uname is no longer
@@ -462,7 +463,7 @@ async function main(): Promise<void> {
         console.log('Proof drops a name, and its own key brings it back\n');
 
         // ── Node P ──
-        const P = await spawnNode(SCRIPT, dirs.p, { ...noAgent, ADMIN_PASSWORD: PW_P, NODE_ROLE: 'primary', BEANPOOL_ADDRESSES: 'p2.test,envname.beanpool.org' });
+        const P = await spawnNode(SCRIPT, dirs.p, { ...noAgent, NODE_ROLE: 'primary', BEANPOOL_ADDRESSES: 'p2.test,envname.beanpool.org' });
         nodes.push(P);
         const pSetup = await P.send('setup', { ownerSeedHex });
         const pBase: string = pSetup.https;
@@ -714,8 +715,25 @@ async function main(): Promise<void> {
             const d30 = await rounds(P, 'tname', [NOW + 30 * DAY + MIN]);
             assert(d30[0]?.lost?.why === 'released', `30 days on, the registrar says free: lost, released by this community (${JSON.stringify(d30[0])})`);
             assert((await statusOf(P, host('tname'))) === 421, 'a request signed for tname.beanpool.org → 421 (main: 200)');
+            // The claim succeeds, so the address service now gives tname to this key; the watch's last word on it is `free`.
+            holderSays('tname', { held: 'you', state: 'live' });
+            const askedBefore = reg.holderCalls.get('tname') ?? 0;
             assert((await claim(pBase, P, 'tname')).status === 200 && (await statusOf(P, host('tname'))) === 200,
                 'claiming it again brings it back: 200');
+            // Right after the claim, not at the next round (up to 6 hours on for a current live name): the address service is
+            // asked again, and Settings neither calls tname free nor refuses Make main on that word (#3240 round-2 review).
+            const tnameRow = async () => {
+                const report = await call(pBase, 'GET', '/api/local/admin/app-addresses', pAdmin);
+                return (report.body?.addresses ?? []).find((a: any) => a.address === host('tname')) ?? null;
+            };
+            let row: any = null;
+            for (let i = 0; i < 60; i++) {
+                row = await tnameRow();
+                if (row && !row.standing) break;
+                await sleep(100);
+            }
+            assert(row && !row.standing && !/no community holds/.test(row.mainRefusal ?? '') && (reg.holderCalls.get('tname') ?? 0) > askedBefore,
+                `claimed again: the address service is asked at once, and Settings says nothing of free (${JSON.stringify({ standing: row?.standing ?? null, mainRefusal: row?.mainRefusal ?? null, asks: (reg.holderCalls.get('tname') ?? 0) - askedBefore })}; main: at-risk, free, Make main refused until the next round)`);
 
             // Taken back inside the hold: no timer.
             await claim(pBase, P, 'tback');
@@ -738,7 +756,7 @@ async function main(): Promise<void> {
         // ── 12 ──
         console.log('\n— 12. a node whose only name is its registrar name —');
         await section('12', async () => {
-            const U = await spawnNode(SCRIPT, dirs.u, { ...noAgent, ADMIN_PASSWORD: PW_U, NODE_ROLE: 'primary', BEANPOOL_ADDRESSES: undefined });
+            const U = await spawnNode(SCRIPT, dirs.u, { ...noAgent, NODE_ROLE: 'primary', BEANPOOL_ADDRESSES: undefined });
             nodes.push(U);
             const uSetup = await U.send('setup', { ownerSeedHex });
             const uAdmin: Record<string, string> = await U.send('owner-session');
@@ -783,14 +801,14 @@ async function main(): Promise<void> {
         // ── 13 ──
         console.log('\n— 13. a promoted standby refuses a lost name at once, and restores it on its own key —');
         await section('13', async () => {
-            const N = await spawnNode(SCRIPT, dirs.n, { ...noAgent, ADMIN_PASSWORD: PW_N, NODE_ROLE: 'primary', BEANPOOL_ADDRESSES: undefined });
+            const N = await spawnNode(SCRIPT, dirs.n, { ...noAgent, NODE_ROLE: 'primary', BEANPOOL_ADDRESSES: undefined });
             nodes.push(N);
             const nSetup = await N.send('setup', { ownerSeedHex, replicationToken });
             assert((await claim(nSetup.https, N, 'sname')).status === 200, 'N claims sname');
 
             fs.mkdirSync(dirs.standby, { recursive: true });
             fs.copyFileSync(path.join(dirs.n, 'genesis.json'), path.join(dirs.standby, 'genesis.json'));
-            let standby = await spawnNode(SCRIPT, dirs.standby, { ...noAgent, ADMIN_PASSWORD: PW_STANDBY, NODE_ROLE: 'backup', BEANPOOL_ADDRESSES: undefined });
+            let standby = await spawnNode(SCRIPT, dirs.standby, { ...noAgent, NODE_ROLE: 'backup', BEANPOOL_ADDRESSES: undefined });
             nodes.push(standby);
             await standby.send('setup-standby', { primaryUrl: N.base, replicationToken, primaryPeerId: N.ready.peerId });
 
@@ -809,7 +827,7 @@ async function main(): Promise<void> {
             const confirmed = await post(standby.base, '/api/local/admin/takeover/confirm', { sessionId: opened.body?.preview?.sessionId, confirm: true }, standbyOwner);
             assert(confirmed.status === 200, `the take-over is confirmed (${confirmed.status} ${JSON.stringify(confirmed.body).slice(0, 160)})`);
             assert((await standby.exited) === 0, 'the standby restarts itself');
-            standby = await spawnNode(SCRIPT, dirs.standby, { ...noAgent, ADMIN_PASSWORD: PW_STANDBY, NODE_ROLE: 'backup', BEANPOOL_ADDRESSES: undefined });
+            standby = await spawnNode(SCRIPT, dirs.standby, { ...noAgent, NODE_ROLE: 'backup', BEANPOOL_ADDRESSES: undefined });
             nodes.push(standby);
             assert(standby.ready.role === 'primary', 'it is the main server now');
             const sStart = await standby.send('start');
@@ -915,7 +933,7 @@ async function main(): Promise<void> {
         // ── 15 ──
         console.log("\n— 15. a status newer than the registrar's last `you`: watched every 5 minutes again —");
         await section('15', async () => {
-            const Q = await spawnNode(SCRIPT, dirs.q, { ...noAgent, ADMIN_PASSWORD: PW_Q, NODE_ROLE: 'primary', BEANPOOL_ADDRESSES: undefined });
+            const Q = await spawnNode(SCRIPT, dirs.q, { ...noAgent, NODE_ROLE: 'primary', BEANPOOL_ADDRESSES: undefined });
             nodes.push(Q);
             const qSetup = await Q.send('setup', { ownerSeedHex });
             const qAdmin: Record<string, string> = await Q.send('owner-session');
@@ -984,7 +1002,7 @@ async function main(): Promise<void> {
                 `P has ${lostBefore.length} names lost, envname among them, and the owners' address alert is on (${JSON.stringify(before.active)})`);
 
             await P.kill('SIGKILL');
-            const P2 = await spawnNode(SCRIPT, dirs.p, { ...noAgent, ADMIN_PASSWORD: PW_P, NODE_ROLE: 'primary', BEANPOOL_ADDRESSES: 'p2.test,envname.beanpool.org' });
+            const P2 = await spawnNode(SCRIPT, dirs.p, { ...noAgent, NODE_ROLE: 'primary', BEANPOOL_ADDRESSES: 'p2.test,envname.beanpool.org' });
             nodes.push(P2);
             pNow = P2;
             const p2 = await P2.send('start');
@@ -1013,7 +1031,7 @@ async function main(): Promise<void> {
                 await pNow.kill('SIGKILL');
                 for (const ext of ['', '-wal', '-shm']) fs.rmSync(path.join(dirs.p, `state.db${ext}`), { force: true });
                 fs.copyFileSync(from, path.join(dirs.p, 'state.db'));
-                const next = await spawnNode(SCRIPT, dirs.p, { ...noAgent, ADMIN_PASSWORD: PW_P, NODE_ROLE: 'primary', BEANPOOL_ADDRESSES: 'p2.test,envname.beanpool.org' });
+                const next = await spawnNode(SCRIPT, dirs.p, { ...noAgent, NODE_ROLE: 'primary', BEANPOOL_ADDRESSES: 'p2.test,envname.beanpool.org' });
                 nodes.push(next);
                 pNow = next;
                 await next.send('start');

@@ -1,6 +1,6 @@
 import { render, screen, fireEvent } from '@testing-library/react';
 import { describe, it, expect, vi } from 'vitest';
-import { FleetSidebar, NodeHealthStatus, AlertCounts, TabId } from './FleetSidebar';
+import { FleetSidebar, NodeHealthStatus, AlertCounts, TabId, singleNodeNavItems } from './FleetSidebar';
 import type { NodeProfile } from '../../lib/profiles';
 
 describe('FleetSidebar Component', () => {
@@ -66,7 +66,7 @@ describe('FleetSidebar Component', () => {
         const onEditNode = vi.fn();
         render(<FleetSidebar {...defaultProps} onEditNode={onEditNode} />);
 
-        const editButtons = screen.getAllByTitle('Configure Node Credentials & Admin Password');
+        const editButtons = screen.getAllByTitle('Configure Node Credentials');
         fireEvent.click(editButtons[0]);
 
         expect(onEditNode).toHaveBeenCalledWith(mockProfiles[0]);
@@ -101,12 +101,13 @@ describe('FleetSidebar Component', () => {
 
         render(<FleetSidebar {...defaultProps} nodeHealthMap={nodeHealthMap} />);
 
-        expect(screen.getByTitle('Admin password needed')).toBeInTheDocument();
+        expect(screen.getByTitle('Token needed')).toBeInTheDocument();
     });
 
     it('a token profile the node refused says to make a new token, never that a password is needed', () => {
-        const profiles = defaultProps.profiles.map((p, i) => i === 1 ? { ...p, adminPassword: undefined, automationToken: `bp_${'d4'.repeat(6)}_${'0c'.repeat(32)}` } : p);
+        const profiles = defaultProps.profiles.map((p, i) => i === 1 ? { ...p, automationToken: `bp_${'d4'.repeat(6)}_${'0c'.repeat(32)}` } : p);
         render(<FleetSidebar {...defaultProps} profiles={profiles} nodeHealthMap={{ 'node-1': 'online', 'node-2': 'auth_required' }} />);
+        expect(screen.queryByTitle('Token needed')).not.toBeInTheDocument();
         expect(screen.queryByTitle('Admin password needed')).not.toBeInTheDocument();
         expect(screen.getByTitle('Token refused. Make a new token from your phone (Settings → Automation tokens)')).toBeInTheDocument();
     });
@@ -186,6 +187,25 @@ describe('FleetSidebar Component', () => {
             expect(screen.getByText('Sovereign Node')).toBeInTheDocument();
             expect(screen.queryByText(/v\d+\.\d+\.\d+/)).not.toBeInTheDocument();
             expect(screen.queryByText(/1\.4\.2/)).not.toBeInTheDocument();
+        });
+    });
+
+    describe('Core settings in the single-node menu', () => {
+        it('is last, named Core settings, and keeps the id every saved tab and help page keys on', () => {
+            const last = singleNodeNavItems[singleNodeNavItems.length - 1];
+            expect(last).toMatchObject({ id: 'shape', label: 'Core settings' });
+            expect(singleNodeNavItems.map((i) => i.id)).toEqual(['home', 'people', 'economy', 'bulletin', 'appliance', 'shape']);
+            expect(singleNodeNavItems.some((i) => i.label === 'How it works')).toBe(false);
+        });
+
+        it('shows a "!" badge on it only when told one', () => {
+            const props = { ...defaultProps, isFleetMode: false, activeTab: 'home' as TabId };
+            const { unmount } = render(<FleetSidebar {...props} />);
+            expect(screen.queryByTestId('nav-badge-shape')).toBeNull();
+            unmount();
+            render(<FleetSidebar {...props} badges={{ shape: '!' }} />);
+            expect(screen.getByTestId('nav-badge-shape')).toHaveTextContent('!');
+            expect(screen.queryByTestId('nav-badge-people')).toBeNull();
         });
     });
 });

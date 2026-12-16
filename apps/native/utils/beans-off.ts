@@ -10,7 +10,7 @@
  * brings the phone's storage with it; core's words layer is pure); the test holds the two to the same answer.
  */
 
-import { t, word } from '@beanpool/core';
+import { parseHundredths, t } from '@beanpool/core';
 import type { NodeFeatures } from './node-profile';
 import type { DecisionTouch, DecisionEffect } from './db';
 
@@ -21,17 +21,20 @@ function beansShown(features: NodeFeatures | null | undefined): boolean {
 /*
  * A group's post form (app/group-post.tsx). With Beans off it has no price field, and the price never holds a post
  * back: the post goes up at 0 Beans and a total price, which is all the server takes there. With Beans on, or on a
- * node that says nothing, each of these is exactly what the form did before.
+ * node that says nothing, the typed price is read as every typed amount is (core parseHundredths): whole hundredths of
+ * a Bean, the language's decimal mark, at most two decimals, never a float.
  */
 
-/** The Beans and the price unit the post goes up with. */
-export function groupPostPrice(field: string, priceType: string, features: NodeFeatures | null | undefined): { credits: number; price_type: string } {
-    return beansShown(features) ? { credits: Number(field) || 0, price_type: priceType } : { credits: 0, price_type: 'fixed' };
+/** The price (whole hundredths of a Bean, the node's `price_c`) and its unit the post goes up with. */
+export function groupPostPrice(field: string, priceType: string, features: NodeFeatures | null | undefined): { price_c: number; price_type: string } {
+    if (!beansShown(features)) return { price_c: 0, price_type: 'fixed' };
+    const read = parseHundredths(field);
+    return { price_c: read.ok ? read.value : 0, price_type: priceType };
 }
 
-/** Tapping Post marks the price field: empty, not a number, or below 0. */
+/** Tapping Post marks the price field: empty, or not an amount of Beans 0 or more with at most two decimals (parseHundredths). */
 export function groupPostPriceInvalid(field: string, features: NodeFeatures | null | undefined): boolean {
-    return beansShown(features) && (!field.trim() || isNaN(Number(field)) || Number(field) < 0);
+    return beansShown(features) && !parseHundredths(field).ok;
 }
 
 /** What the alert says when a required field is missing. */
@@ -40,7 +43,7 @@ export function groupPostMissingFields(features: NodeFeatures | null | undefined
 }
 
 /*
- * Talk's sort (app/(tabs)/chats.tsx). With Beans off there is no "Credits: High / Low" chip, so a Beans sort picked
+ * Talk's sort (app/(tabs)/chats.tsx). With Beans off there is no "Beans: High / Low" chip, so a Beans sort picked
  * earlier (before the node's profile arrived, or on another community) would sort by a chip nobody can see and light
  * the options badge with nothing selected to explain it. It goes back to Recent. With Beans on, the pick stands.
  */
@@ -48,23 +51,6 @@ export function groupPostMissingFields(features: NodeFeatures | null | undefined
 /** The sort Talk keeps. */
 export function talkSort<S extends string>(sortBy: S, features: NodeFeatures | null | undefined): S | 'recent' {
     return !beansShown(features) && (sortBy === 'credits_desc' || sortBy === 'credits_asc') ? 'recent' : sortBy;
-}
-
-/*
- * Profile setup's "How BeanPool works" step (components/OnboardingGuide.tsx). Its first three cards are about Beans:
- * zero is the place to be, a credit line to -2000, the Commons fee over 200, 40 Beans an hour, Beans held in trust.
- * With Beans off they are one card instead, the one the join wizard shows there (app/welcome.tsx).
- */
-
-/** The one card in place of the three about Beans: word() keys, shown through t() (the join wizard writes the same English). */
-export const NO_BEANS_GUIDE_CARD = {
-    title: word('🌍 A place to meet'),
-    text: word('The global community is for meeting people and finding a community near you. There are no Beans here: credit, the Commons and trading in Beans live in local communities, which you join with an invite from a member.'),
-} as const;
-
-/** The line under the step's title, in the member's language. */
-export function howItWorksSubtitle(features: NodeFeatures | null | undefined): string {
-    return beansShown(features) ? t('A quick look at this community economy.') : t('A quick look at this community.');
 }
 
 /*
@@ -92,8 +78,6 @@ export function decisionEffectsFor(touch: DecisionTouch, features: NodeFeatures 
             'reinstate_member',
             'freeze_credit',
             'unfreeze_credit',
-            'grant_voucher',
-            'revoke_voucher',
             'remove_lead_keeper',
         ];
     }
@@ -101,8 +85,6 @@ export function decisionEffectsFor(touch: DecisionTouch, features: NodeFeatures 
         'suspend_member',
         'unsuspend_member',
         'reinstate_member',
-        'grant_voucher',
-        'revoke_voucher',
     ];
 }
 

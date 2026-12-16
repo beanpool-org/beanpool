@@ -63,6 +63,7 @@ import { openShareRow } from './engine/recovery-shares.js';
 import { isNodeWrapped } from './services/recovery-seal-key.js';
 import { sealSeedToSso, sealShareToSso, openShareFromSso } from '@beanpool/core';
 import { localFetch } from './keepalive-test-fetch.js';
+import { signRequest, SIGNED_FOR_HEADER, signedForHost } from './signed-request-test-helper.js';
 
 let PORT = 0; // the port startHttpsServer(0) bound
 let BASE = '';
@@ -139,7 +140,8 @@ async function call(id: Id | null, path: string, body: unknown): Promise<{ statu
         const ts = Date.now();
         const nonce = crypto.randomBytes(16).toString('hex');
         headers['X-Public-Key'] = id.pk;
-        headers['X-Signature'] = crypto.sign(null, Buffer.from(`POST\n${path}\n${ts}\n${nonce}\n${raw}`), id.priv).toString('base64');
+        headers['X-Signature'] = signRequest(id.priv, { method: 'POST', path, timestamp: ts, nonce, body: raw });
+        headers[SIGNED_FOR_HEADER] = signedForHost();
         headers['X-Timestamp'] = String(ts);
         headers['X-Nonce'] = nonce;
     }
@@ -398,14 +400,11 @@ async function main(): Promise<void> {
         provider: 'apple', idToken: eveToken, nonce: eveNonce, shares: [{ holderType: 'sso', holderRef: 'apple', shareIndex: 1, ...sealedEve }],
     });
     assert(twice.status === 400, `the one nonce is spent: it cannot enrol again on the recovery route (got ${twice.status})`);
-    // A device collecting that keeper (a cleared browser, later) is told the same ids with its nonce.
+    // A device restoring that account (a cleared browser, later) is told the same ids with its find's nonce.
     const evesNewDevice = newId();
-    const collection = await call(evesNewDevice, '/api/recovery/collect', { callsign: 'Eve' });
-    assert(collection.status === 200 && typeof collection.body?.collectionId === 'string',
-        `setup: a new device opens a collection for Eve's keeper (got ${collection.status} ${JSON.stringify(collection.body)})`);
-    const collectNonce = await call(evesNewDevice, '/api/recovery/collect/sso-nonce', { collectionId: collection.body?.collectionId });
-    assert(collectNonce.status === 200 && sameIds(collectNonce.body?.clientIds, WEB_CLIENT_IDS),
-        `the collect nonce answers the same clientIds (got ${collectNonce.status} ${JSON.stringify(collectNonce.body?.clientIds)})`);
+    const findNonce = await call(evesNewDevice, '/api/recovery/find-nonce', {});
+    assert(findNonce.status === 200 && sameIds(findNonce.body?.clientIds, WEB_CLIENT_IDS),
+        `the find nonce answers the same clientIds (got ${findNonce.status} ${JSON.stringify(findNonce.body?.clientIds)})`);
 
     // ── 7. sign-ups per address ──────────────────────────────────────────────────────────────────
     console.log('\n── 7. sign-ups per address ──');

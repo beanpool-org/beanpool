@@ -44,17 +44,17 @@ const DEAL_OPEN_WORDS = 'You already have a deal under way on this. Finish or ca
 
 /** A recurring Offer: on the board while its deals run. */
 const course = {
-    id: 'offer-course', type: 'offer', category: 'education', title: 'Pottery course', description: 'Six weeks on the wheel', credits: 45,
+    id: 'offer-course', type: 'offer', category: 'education', title: 'Pottery course', description: 'Six weeks on the wheel', price_c: 4500,
     priceType: 'fixed', status: 'active', active: true, repeatable: true, authorPublicKey: 'damo-pk', authorCallsign: 'Damo', createdAt: TODAY,
 };
 /** A recurring Need of Ada's. */
 const stall = {
-    id: 'need-stall', type: 'need', category: 'labour', title: 'Help at the market stall', description: 'Saturday mornings', credits: 20,
+    id: 'need-stall', type: 'need', category: 'labour', title: 'Help at the market stall', description: 'Saturday mornings', price_c: 2000,
     priceType: 'fixed', status: 'active', active: true, repeatable: true, authorPublicKey: 'ada-pk', authorCallsign: 'Ada', createdAt: TODAY,
 };
 const deal = (extra: Record<string, unknown>) => ({
     id: 'tx-course', postId: 'offer-course', postTitle: 'Pottery course', buyerPublicKey: ME, buyerCallsign: 'Mia', sellerPublicKey: 'damo-pk',
-    sellerCallsign: 'Damo', credits: 45, status: 'pending', createdAt: TODAY, ...extra,
+    sellerCallsign: 'Damo', amount_c: 4500, status: 'pending', createdAt: TODAY, ...extra,
 }) as unknown as api.MarketplaceTransaction;
 /** What lib/api's request throws for the node's answer (its refusalError). */
 const refused = (body: Record<string, unknown>, status = 409) =>
@@ -71,7 +71,7 @@ function stubNode(posts: unknown[]) {
     vi.spyOn(api, 'getMembers').mockResolvedValue([]);
     vi.spyOn(api, 'getNodeInfo').mockResolvedValue({ peerNodes: [] } as any);
     vi.spyOn(api, 'getNodeConfig').mockResolvedValue({} as any);
-    vi.spyOn(api, 'getBalance').mockResolvedValue({ balance: 100, isBlockedFromTrading: false } as any);
+    vi.spyOn(api, 'getBalance').mockResolvedValue({ balance_c: 10000, isBlockedFromTrading: false } as any);
     vi.spyOn(api, 'getGroups').mockResolvedValue([]);
     vi.spyOn(api, 'getCommissionCapacity').mockResolvedValue({ links: [] });
     vi.spyOn(api, 'getCommunityMe').mockResolvedValue({ publicKey: ME } as any);
@@ -92,6 +92,23 @@ beforeEach(() => {
     vi.spyOn(window, 'alert').mockImplementation((m?: unknown) => { said.push(String(m)); });
 });
 afterEach(() => { cleanup(); backToEnglish(); });
+
+describe('a refusal from a control under the photo shows beside it (DW3 review, #2924)', () => {
+    it('a refused Message: its words under the Message button, not on the action line above the photo', async () => {
+        stubNode([course]);
+        vi.spyOn(api, 'createConversationApi').mockRejectedValue(new Error('The node said not now'));
+        render(<MarketplacePage identity={identity} isMember={true} openPostId="offer-course" onPostOpened={() => {}}
+            transactions={[]} onRefreshTransactions={vi.fn()} />);
+        await screen.findByRole('heading', { name: /Pottery course/ });
+        await settle();
+        const message = screen.getByTestId('listing-message');
+        fireEvent.click(message);
+        const shown = await screen.findByTestId('listing-message-error');
+        expect(shown).toHaveTextContent('The node said not now');
+        expect(message.compareDocumentPosition(shown) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+        expect(screen.getByTestId('listing-action')).not.toHaveTextContent('The node said not now');
+    });
+});
 
 describe('a deal already under way on the listing (deal_open)', () => {
     it('a recurring Offer taken up again: the words, the deals refreshed, and the listing at the deal in place of Accept', async () => {
@@ -146,13 +163,13 @@ describe('a deal already under way on the listing (deal_open)', () => {
         await screen.findByRole('heading', { name: /Glazed vase/ });
         await settle();
         expect(screen.getByText('🤝 Accept Offer')).toBeInTheDocument();
-        expect(screen.queryByText(/Release Credits/)).toBeNull();
+        expect(screen.queryByText(/Release Beans/)).toBeNull();
 
         // And a one-off held for someone else: never the member's Release.
         view.rerender(<MarketplacePage identity={identity} isMember={true} openPostId="offer-mower" onPostOpened={onPostOpened} transactions={[deal({})]} />);
         await screen.findByRole('heading', { name: /Old lawn mower/ });
         await settle();
-        expect(screen.queryByText(/Release Credits/)).toBeNull();
+        expect(screen.queryByText(/Release Beans/)).toBeNull();
     });
 
     it('the deal the node named is the one opened, by its id: a request still waiting (nothing held) as well', async () => {
@@ -182,19 +199,20 @@ describe('a deal already under way on the listing (deal_open)', () => {
             transactions={[]} onRefreshTransactions={onRefreshTransactions} />);
         await screen.findByRole('heading', { name: /Help at the market stall/ });
         await settle();
-        fireEvent.click(screen.getByText('✋ Offer to Fulfill'));
+        fireEvent.click(screen.getByText('✋ I can do this'));
         fireEvent.click(await screen.findByText('Confirm'));
 
         await waitFor(() => expect(said).toEqual([DEAL_OPEN_WORDS]));
         expect(ask).toHaveBeenCalledWith('need-stall', ME, undefined);
         expect(onRefreshTransactions).toHaveBeenCalled();
-        expect(screen.queryByText('Offer to Fulfill this Need?')).toBeNull();
+        // The confirmation is closed: its heading is gone (the button, "✋ I can do this", is another text).
+        expect(screen.queryByText('I can do this')).toBeNull();
 
         view.rerender(<MarketplacePage identity={identity} isMember={true} openPostId="need-stall" onPostOpened={onPostOpened}
-            transactions={[deal({ id: 'tx-stall', postId: 'need-stall', postTitle: 'Help at the market stall', buyerPublicKey: 'ada-pk', buyerCallsign: 'Ada', sellerPublicKey: ME, sellerCallsign: 'Mia', credits: 20 })]}
+            transactions={[deal({ id: 'tx-stall', postId: 'need-stall', postTitle: 'Help at the market stall', buyerPublicKey: 'ada-pk', buyerCallsign: 'Ada', sellerPublicKey: ME, sellerCallsign: 'Mia', amount_c: 2000 })]}
             onRefreshTransactions={onRefreshTransactions} />);
         await settle();
-        expect(screen.queryByText('✋ Offer to Fulfill')).toBeNull();
+        expect(screen.queryByText('✋ I can do this')).toBeNull();
     });
 
     it('in the member\'s language: the words are the page\'s own, through t()', async () => {
@@ -222,5 +240,35 @@ describe('a deal already under way on the listing (deal_open)', () => {
         await waitFor(() => expect(said).toEqual(['Insufficient balance to accept this offer']));
         expect(onRefreshTransactions).not.toHaveBeenCalled();
         expect(screen.getByText('Accept this Offer?')).toBeInTheDocument();
+    });
+});
+
+// The deciding review of #3033 (MarketplacePage.tsx): core's feeOf and dealAmountFor throw on a figure that isn't whole
+// hundredths, and the open listing computes both on every render. A listing without a price_c (a peer's from before them,
+// or its kept copy) or an absurd number of hours typed took the page to the error boundary; now it draws, with no figure.
+describe('an open listing never throws on a figure that is not whole hundredths', () => {
+    it("a listing with no price_c (a peer's from before whole hundredths) opens", async () => {
+        const old = { ...course, id: 'offer-old', title: 'Old peer jam', price_c: undefined, credits: 12 };
+        stubNode([old]);
+        render(<MarketplacePage identity={identity} isMember={true} openPostId="offer-old" onPostOpened={() => {}}
+            transactions={[]} onRefreshTransactions={vi.fn()} />);
+        expect(await screen.findByRole('heading', { name: /Old peer jam/ })).toBeInTheDocument();
+        await settle();
+        expect(screen.getByRole('heading', { name: /Old peer jam/ })).toBeInTheDocument();
+    });
+
+    it('an hourly Offer with 100,000,000,000 hours typed: no sentence for a total past what a deal holds, and no throw', async () => {
+        const lessons = { ...course, id: 'offer-lessons', title: 'Wheel lessons', priceType: 'hourly', price_c: 4000, repeatable: false };
+        stubNode([lessons]);
+        render(<MarketplacePage identity={identity} isMember={true} openPostId="offer-lessons" onPostOpened={() => {}}
+            transactions={[]} onRefreshTransactions={vi.fn()} />);
+        await screen.findByRole('heading', { name: /Wheel lessons/ });
+        await settle();
+        fireEvent.click(screen.getByText('🤝 Accept Offer'));
+        await screen.findByText('Accept this Offer?');
+        fireEvent.change(screen.getByDisplayValue('1'), { target: { value: '100000000000' } });
+        await settle();
+        expect(screen.getByText('Accept this Offer?')).toBeInTheDocument();
+        expect(screen.getByRole('heading', { name: /Wheel lessons/ })).toBeInTheDocument();
     });
 });

@@ -15,8 +15,9 @@ import type { RouteDeps } from '../routes/types.js';
 import { requireAdminRole } from '../admin-auth.js';
 import { getMember, getReports, type AbuseReport } from '../state-engine.js';
 import { logger } from '../logger.js';
+import { clipName, servedName, NAME_LINE_CHARS, NAME_LINE_MAX } from '@beanpool/core';
 import { cleanMemberText } from './fence.js';
-import { approveCall, declineSuggestion, openSuggestions, SUGGESTION_WORDS } from './suggestions.js';
+import { approveCall, declineSuggestion, openSuggestions, suggestionAsks } from './suggestions.js';
 
 export const AGENT_SUGGESTIONS_PATH = '/api/local/admin/agent/suggestions';
 
@@ -49,18 +50,23 @@ function findReport(id: string): AbuseReport | null {
 /** The report as the moderation list shows it: the member-written words as plain text, never the reporter. */
 function originalReport(r: AbuseReport | null) {
     if (!r) return null;
-    const kind = r.targetPulseItemId ? 'pulse_item' : (r.targetPostId || r.postId) ? 'post' : 'member';
+    // A forum post's report (slice F2b) is about the forum post: its topic's title, its words and its writer, as Settings' list shows it.
+    const forum = !r.targetPulseItemId && !(r.targetPostId || r.postId) && r.forumPost ? r.forumPost : null;
+    const kind = r.targetPulseItemId ? 'pulse_item' : (r.targetPostId || r.postId) ? 'post' : forum ? 'forum_post' : 'member';
     return {
         id: r.id,
         at: r.createdAt,
         status: r.status === 'actioned' ? 'actioned' : r.status === 'reviewed' ? 'dismissed' : 'open',
         targetKind: kind,
         reason: cleanMemberText(r.reason, 500) || null,
-        title: cleanMemberText(kind === 'pulse_item' ? r.pulseItem?.title : r.postTitle, 200) || null,
-        description: kind === 'post' ? cleanMemberText(r.postDescription, 500) || null : null,
-        author: cleanMemberText(kind === 'member' ? r.targetCallsign : r.postAuthorCallsign, 60) || null,
-        postRemoved: r.postRemoved === true || r.pulseItem?.removed === true,
-        hiddenByReports: r.postHiddenByReports === true,
+        title: cleanMemberText(kind === 'pulse_item' ? r.pulseItem?.title : forum ? forum.topicTitle : r.postTitle, 200) || null,
+        description: kind === 'post' ? cleanMemberText(r.postDescription, 500) || null : forum ? cleanMemberText(forum.words, 500) || null : null,
+        // A name the report queue already made (a group line's author by group-thread.ts groupLineAuthorName: a guest's whole line),
+        // capped by core's servedName, which never cuts " · <their community> · guest" (#3275 round 3).
+        author: cleanMemberText(servedName(kind === 'member' ? r.targetCallsign : forum ? forum.writerName : r.postAuthorCallsign), NAME_LINE_MAX) || null,
+        postRemoved: r.postRemoved === true || r.pulseItem?.removed === true || forum?.removed === true,
+        hiddenByReports: r.postHiddenByReports === true || forum?.hidden === true,
+        postOnHold: r.postOnHold === true,
     };
 }
 
@@ -77,16 +83,17 @@ export function createAgentSuggestionRoutes(deps: RouteDeps): Router {
         ctx.body = {
             suggestions: list.map((x) => {
                 const mine = same(me, x.grant.member);
+                const report = findReport(x.target);
                 return {
                     id: x.id,
                     kind: x.kind,
-                    asks: SUGGESTION_WORDS[x.kind],
+                    asks: suggestionAsks(x.kind, report),
                     at: x.at,
                     expiresAt: x.expiresAt,
-                    agent: { id: x.grant.id, name: x.grant.name, member: cleanMemberText(getMember(x.grant.member)?.callsign ?? '', 60) || null },
+                    agent: { id: x.grant.id, name: x.grant.name, member: cleanMemberText(clipName(getMember(x.grant.member)?.callsign), NAME_LINE_CHARS) || null },
                     /** The assistant's words: text from outside, shown as text beside the original, never as markup. */
                     reason: { untrusted: true, text: x.reason },
-                    report: originalReport(findReport(x.target)),
+                    report: originalReport(report),
                     mine,
                     approve: mine ? approveCall(x) : null,
                 };

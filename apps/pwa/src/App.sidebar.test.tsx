@@ -13,7 +13,7 @@
  * sidebar is in the document at any width: these tests drive it as a wide screen would.
  */
 import { render, screen, fireEvent, waitFor, act, within } from '@testing-library/react';
-import { describe, it, expect, vi, beforeEach } from 'vitest';
+import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
 import React from 'react';
 import { App } from './App';
 import { getMemberProfile } from './lib/api';
@@ -111,14 +111,16 @@ vi.mock('./pages/ProjectsPage', () => ({
     ),
 }));
 vi.mock('./pages/MarketplacePage', () => ({ MarketplacePage: () => <div data-testid="marketplace-page" /> }));
+vi.mock('./pages/PulsePage', () => ({ PulsePage: ({ profile }: { profile?: string | null }) => <div data-testid="pulse-page" data-profile={String(profile)} /> }));
 vi.mock('./pages/MessagesPage', () => ({ MessagesPage: () => <div data-testid="messages-page" /> }));
-vi.mock('./pages/PeoplePage', () => ({ PeoplePage: () => <div data-testid="people-page" /> }));
+vi.mock('./pages/PeoplePage', () => ({ PeoplePage: ({ initialView }: { initialView?: string }) => <div data-testid="people-page" data-initial-view={initialView} /> }));
 vi.mock('./pages/SettingsPage', () => ({
     SettingsPage: ({ onBack }: { onBack: () => void }) => <button onClick={onBack}>← Back</button>,
 }));
 
 const sidebar = () => document.querySelector('aside') as HTMLElement;
 const cog = () => within(sidebar()).getByTestId('sidebar-settings');
+const inviteButton = () => within(sidebar()).getByTestId('sidebar-invite');
 const profileButton = () => within(sidebar()).getByRole('button', { name: /View Profile/ });
 
 async function landed() {
@@ -240,6 +242,84 @@ describe('the sidebar\'s Settings cog opens Settings where the member sees it', 
         fireEvent.click(within(sidebar()).getByRole('button', { name: /Home/ }));
         await waitFor(() => expect(screen.queryByTestId('treasury-overlay')).toBeNull());
         expect(screen.getByTestId('home-page')).toBeInTheDocument();
+    });
+});
+
+// Marty's pick 2 of 14 Nov 2026, changed from DESIGN-pulse-home-fable.md question 2: the web's side menu gets its own
+// "Pulse" item (the phone has the Market's door and the Home card only). The bottom bar, which the same list fed, keeps
+// its seven, and lights the Market while the Pulse is open (§3.1: the Pulse's door is at the top of the Market).
+describe('the side menu has its own Pulse item', () => {
+    it('right after the Market; it opens the Pulse and is lit there; the bottom bar keeps seven and lights the Market', async () => {
+        await landed();
+        const items = Array.from(sidebar().querySelectorAll('nav button')).map(b => b.textContent ?? '');
+        const market = items.findIndex(x => x.includes('Market'));
+        expect(market).toBeGreaterThanOrEqual(0);
+        expect(items[market + 1]).toBe('📡Pulse');
+
+        const pulse = within(sidebar()).getByRole('button', { name: /Pulse/ });
+        fireEvent.click(pulse);
+        expect(await screen.findByTestId('pulse-page')).toBeInTheDocument();
+        expect(within(sidebar()).getByRole('button', { name: /Pulse/ })).toHaveAttribute('aria-current', 'page');
+        expect(within(sidebar()).getByRole('button', { name: /Market/ })).not.toHaveAttribute('aria-current');
+
+        const bottom = screen.getByTestId('mobile-bottom-nav');
+        expect(within(bottom).queryByText('Pulse')).toBeNull();
+        expect(bottom.querySelectorAll('[data-nav-label]')).toHaveLength(7);
+        const marketLabel = within(bottom).getByText('Market').closest('button')!.querySelector('[data-nav-label]')!;
+        expect(marketLabel.className).toMatch(/text-rainbow/);
+    });
+});
+
+describe('the Invite button opens People Invites where the member sees it', () => {
+    beforeEach(() => { vi.clearAllMocks(); localStorage.clear(); standing.isMember = true; });
+
+    it('from the member\'s own profile: the sidebar\'s Invite button opens People Invites and the profile closes', async () => {
+        await landed();
+        fireEvent.click(profileButton());
+        expect(await screen.findByTestId('profile-overlay')).toHaveAttribute('data-pubkey', 'my-user-pubkey');
+
+        fireEvent.click(inviteButton());
+        const people = await screen.findByTestId('people-page');
+        expect(people).toBeInTheDocument();
+        expect(people).toHaveAttribute('data-initial-view', 'invites');
+        expect(screen.queryByTestId('profile-overlay')).toBeNull();
+    });
+
+    it('from an enterprise\'s page: the sidebar\'s Invite button opens People Invites and that page closes', async () => {
+        await landed();
+        fireEvent.click(within(sidebar()).getByRole('button', { name: /Commons/ }));
+        fireEvent.click(await screen.findByText('Open Treasury'));
+        await screen.findByTestId('treasury-overlay');
+
+        fireEvent.click(inviteButton());
+        const people = await screen.findByTestId('people-page');
+        expect(people).toBeInTheDocument();
+        expect(people).toHaveAttribute('data-initial-view', 'invites');
+        expect(screen.queryByTestId('treasury-overlay')).toBeNull();
+    });
+
+    it('from a tool: the sidebar\'s Invite button opens People Invites and the tool closes', async () => {
+        await landed();
+        fireEvent.click(screen.getByText('Open Tools'));
+        await screen.findByTestId('tools-overlay');
+
+        fireEvent.click(inviteButton());
+        const people = await screen.findByTestId('people-page');
+        expect(people).toBeInTheDocument();
+        expect(people).toHaveAttribute('data-initial-view', 'invites');
+        expect(screen.queryByTestId('tools-overlay')).toBeNull();
+    });
+
+    it('the mobile header\'s Invite button opens People Invites and closes overlays the same way', async () => {
+        await landed();
+        fireEvent.click(profileButton());
+        await screen.findByTestId('profile-overlay');
+
+        fireEvent.click(screen.getByTestId('header-invite'));
+        const people = await screen.findByTestId('people-page');
+        expect(people).toBeInTheDocument();
+        expect(people).toHaveAttribute('data-initial-view', 'invites');
+        expect(screen.queryByTestId('profile-overlay')).toBeNull();
     });
 });
 
@@ -379,5 +459,67 @@ describe('the sidebar\'s profile button shows the member\'s own picture', () => 
         await act(async () => { await new Promise((r) => setTimeout(r, 20)); });
         expect(getMemberProfile).not.toHaveBeenCalled();
         showsPreset();
+    });
+});
+
+// Marty, 9 Nov 2026 (two screenshots of the web app on a computer): the side bar's bottom-left drew the "?", Invite and
+// Settings beside the profile pill, and a pill at the top right drew them again. The mobile header is `md:hidden`, but its
+// inline `display: flex` won, so it (and its pill) showed beside the side bar. From 768 px the side bar's controls and the
+// profile pill are the one set; below it the top-right pill is, as on the phone. jsdom applies no stylesheet: the pill
+// follows the same media query the side bar's `md:` does, and these tests answer it for a window of each width.
+describe('the whole app: one set of controls at every width', () => {
+    const realMatchMedia = window.matchMedia;
+    const windowOf = (px: number) => {
+        window.matchMedia = ((media: string) => {
+            const min = Number(/min-width:\s*(\d+)px/.exec(media)?.[1] ?? 0);
+            return {
+                matches: px >= min, media, onchange: null,
+                addEventListener() {}, removeEventListener() {}, addListener() {}, removeListener() {}, dispatchEvent: () => false,
+            } as unknown as MediaQueryList;
+        }) as typeof window.matchMedia;
+    };
+    beforeEach(() => { vi.clearAllMocks(); localStorage.clear(); standing.isMember = true; });
+    afterEach(() => { window.matchMedia = realMatchMedia; });
+
+    it('at 1280 px: no pill at the top right; the side bar has the "?", Invite, Settings and the profile pill', async () => {
+        windowOf(1280);
+        await landed();
+        expect(screen.queryByTestId('header-pill')).toBeNull();
+        expect(within(sidebar()).getByTestId('sidebar-help')).toBeInTheDocument();
+        expect(inviteButton()).toBeInTheDocument();
+        expect(cog()).toBeInTheDocument();
+        expect(profileButton()).toBeInTheDocument();
+    });
+
+    it('at 375 px: the top-right pill has profile, "?", Invite and Settings, as on the phone', async () => {
+        windowOf(375);
+        await landed();
+        const pill = within(screen.getByTestId('header-pill'));
+        expect(pill.getByTestId('header-profile')).toBeInTheDocument();
+        expect(pill.getByTestId('header-help')).toBeInTheDocument();
+        expect(pill.getByTestId('header-invite')).toBeInTheDocument();
+        expect(pill.getByTestId('header-settings')).toBeInTheDocument();
+    });
+
+    it('a guest of the community, at 1280 px: the side bar\'s "?" and Settings are the set, no Invite, no pill', async () => {
+        standing.isMember = false;
+        windowOf(1280);
+        await landed();
+        // Invite shows until the node says this key is no member (two membership reads and a register): wait for that.
+        await waitFor(() => expect(within(sidebar()).queryByTestId('sidebar-invite')).toBeNull());
+        expect(screen.queryByTestId('header-pill')).toBeNull();
+        expect(within(sidebar()).getByTestId('sidebar-help')).toBeInTheDocument();
+        expect(cog()).toBeInTheDocument();
+    });
+
+    it('a guest of the community, at 375 px: the pill has "?" and Settings, no Invite', async () => {
+        standing.isMember = false;
+        windowOf(375);
+        await landed();
+        // As at 1280 px: Invite goes once the node's "no member" answer lands.
+        await waitFor(() => expect(within(screen.getByTestId('header-pill')).queryByTestId('header-invite')).toBeNull());
+        const pill = within(screen.getByTestId('header-pill'));
+        expect(pill.getByTestId('header-help')).toBeInTheDocument();
+        expect(pill.getByTestId('header-settings')).toBeInTheDocument();
     });
 });

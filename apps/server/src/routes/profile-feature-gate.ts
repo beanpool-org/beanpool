@@ -23,11 +23,13 @@ import {
     type ProfileSwitch, type ProfileSwitches,
 } from '../config/node-profile.js';
 import { StandbyLedgerError } from '../config/node-role.js';
+import { READER_CACHE_CONTROL } from '../guest-cache.js';
 import { ProbationLimitError } from '../engine/probation.js';
 import { WriterLimitError } from '../engine/writer-bounds.js';
 import { MutedError, assertNotMuted } from '../engine/auto-moderation.js';
 import { DoorClosedError } from '../config/door.js';
 import { PhotoBudgetExceededError, StorageNearlyFullError } from '../engine/photo-upload-budget.js';
+import { CallsignNotANameError } from '../engine/members.js';
 import { BEANS_NOTE_LIMIT, fitsTextLimit, textTooLongMessage } from '@beanpool/core';
 
 interface GatedRoutes {
@@ -45,9 +47,13 @@ export const PROFILE_GATED_ROUTES: readonly GatedRoutes[] = [
     {
         needs: ['escrow'],
         paths: [
-            /^\/api\/marketplace\/posts\/(accept|request)\/?$/,
+            // Pay now holds Beans in trust as the accept does, and releases them in the same request (routes/marketplace.ts).
+            /^\/api\/marketplace\/posts\/(accept|request|pay-now)\/?$/,
             /^\/api\/marketplace\/transactions\/(approve|reject|cancel-request|complete|cancel)\/?$/,
             /^\/api\/local\/admin\/(disputes|stranded-escrows)(\/|$)/,
+            // An enterprise's take-up of a member's offer holds Beans in trust as the accept above does (routes/treasury.ts),
+            // so it is off with deals held in trust too, not only with enterprises.
+            /^\/api\/(treasury|enterprise)\/[^/]+\/take-up\/?$/,
         ],
     },
     // Treasuries and enterprises are one construct under two names in this build (routes/treasury.ts serves both
@@ -82,6 +88,24 @@ export const PROFILE_GATED_ROUTES: readonly GatedRoutes[] = [
         needs: ['directoryMirror'],
         paths: [/^\/api\/global(\/|$)/],
     },
+    // Local knowledge, read in Learn (routes/knowledge.ts): every route, reads included. Off on the global community, which
+    // previews Learn from the sample community instead. The posts read leaves it out there whatever is asked (marketplace.ts).
+    {
+        needs: ['knowledge'],
+        paths: [/^\/api\/knowledge(\/|$)/],
+    },
+    // The forum (routes/forum.ts): every route, reads included, while its owners have it switched off. Its topics are kept for
+    // when it is on again.
+    {
+        needs: ['forum'],
+        paths: [/^\/api\/forum(\/|$)/],
+    },
+    // The forum for anyone on the web (slice F7, routes/forum-public.ts): only where it is public too, the global community.
+    // A local community's forum is for its members.
+    {
+        needs: ['forum', 'forumPublic'],
+        paths: [/^\/api\/forum\/(public|photos)(\/|$)/],
+    },
     // "Ask to join" (G6, routes/knocks.ts): the applicant's knock and status, and the members' list and answers. Off on
     // the global node, and wherever the operator opted out. Not the operator's count (/api/local/admin/knocks), which
     // Settings shows beside the switch that turns them back on. A knock is answered with an invite, so where invites
@@ -90,6 +114,8 @@ export const PROFILE_GATED_ROUTES: readonly GatedRoutes[] = [
         needs: ['invites', 'knocks'],
         paths: [/^\/api\/join\/knocks?(\/|$)/],
     },
+    // Not /api/web-push (routes/web-push.ts): members' browsers are told whatever the switches (web push W2); an applicant's
+    // "Tell me when they answer" is refused there with the requests to join (`feature_off`, as this table would).
     // Invites (engine/invites.ts): making one (a member's code, an owner's or admin's seed invite) and joining with one
     // (a code, an offline ticket, and the pre-flight that checks either). Off on the global node, where the open door is
     // the only way in. The engine refuses underneath. A member's own invites and the invite tree still read: they make
@@ -98,6 +124,8 @@ export const PROFILE_GATED_ROUTES: readonly GatedRoutes[] = [
         needs: ['invites'],
         paths: [
             /^\/api\/invite\/(generate|redeem|redeem-offline|check)\/?$/,
+            // A member's ask that an admin invite someone (routes/invite-asks.ts): answered with an invite.
+            /^\/api\/invite\/asks(\/|$)/,
             /^\/api\/admin\/seed-invite\/?$/,
         ],
     },
@@ -137,6 +165,8 @@ export async function profileFeatureGate(ctx: Context, next: Next): Promise<void
     if (!ctx.path.startsWith('/api/')) return next();
     const off = featureOffFor(ctx.path, undefined, ctx.method.toUpperCase());
     if (!off) return next();
+    // Never kept by a shared cache: a switch turned back on answers at once.
+    ctx.set('Cache-Control', READER_CACHE_CONTROL);
     ctx.status = 404;
     ctx.body = { error: featureOffMessage(off), code: FEATURE_OFF, feature: off };
 }
@@ -189,6 +219,12 @@ export function respondProfileRefusal(ctx: { status: number; body: unknown; set?
         ctx.status = e.status;
         ctx.body = { error: e.message, message: e.message, code: e.code, resetsAt: e.resetsAt };
         if (e.retryAfterSeconds) ctx.set?.('Retry-After', String(e.retryAfterSeconds));
+        return true;
+    }
+    // A new name that is an invite or a web address (engine/members.ts): 400 `callsign_link`, its one line in both.
+    if (e instanceof CallsignNotANameError) {
+        ctx.status = e.status;
+        ctx.body = { error: e.message, message: e.message, code: e.code };
         return true;
     }
     // Free disk space floor (P7): 507 Insufficient Storage.

@@ -14,9 +14,9 @@
  *     become one. A name the community then lets go (Release, Take offline) is no longer published, and is accepted
  *     through its hold as a former name is.
  *  4. Fresh proof for a claim whenever the node already publishes an address (design §6): refused with nothing asked of
- *     the address service, on each way a node publishes one; a computer's session is sent to the phone, and the password
- *     is asked for a current code. A first claim on a node with no address, or the same name again, stays plain, and a
- *     name that is no address label is refused before any proof is spent.
+ *     the address service, on each way a node publishes one; a computer's session is sent to the phone. A first claim on
+ *     a node with no address, or the same name again, stays plain, and a name that is no address label is refused before
+ *     any proof is spent.
  *  5. The members' notice: the soft words once, when the new name is live and the old one really keeps working; never
  *     while it waits, and never twice; no address in what is pushed. A live tunnel name with no token saved has no tunnel to
  *     keep, so it keeps the critical words.
@@ -28,6 +28,26 @@
  *  8. The three ways a community moves, end to end (rename S2): (a) its own domain, then a beanpool.org name; (b) its own
  *     name, a gated name pending, then approved: nothing moves until it is, on any surface, and the old name keeps its
  *     tunnel; (c) a registrar name to a registrar name, both answering.
+ *  9. The owner picks the main address (several-addresses S1, design scratch/fable-design/DESIGN-several-addresses-fable.md
+ *     §2.1, §7): the owner adds an own domain beside a beanpool.org name and makes it main, then makes the name main again;
+ *     every surface follows each time, a signature for every listed address passes both ways (no 421), the members are
+ *     told once per real change. Then the table: owner (phone, and computer with no fresh proof), admin, member, visitor
+ *     and standby × add an address, Make main, remove → allowed, or refused in words with nothing changed. Make main
+ *     refuses what can't be main (not listed, a number beside a name, a home-network address beside an internet one), and
+ *     removing the main address clears the choice. Settings' report says of each row why Make main would be refused, in
+ *     /main's words (several-addresses S6), and carries the signed list's main and addresses. A beanpool.org name the
+ *     address service says another community holds, while the record still says live (nothing, another server or this one
+ *     answering there), can't be made main from the phone, the phone with a code or the computer: 409 in the report's
+ *     words, nothing moves; said to be this community's again, it can (S6 round 2, #3240's deciding review).
+ * 10. Changing the main changes WHICH address is named, never WHICH addresses work (round 2 of #3222): every reader of the
+ *     main (primaryAddress, invites through /api/community/info, the directory push, the search canonical, the card, the
+ *     assistant's welcome and origin, the home other servers know it by, the OAuth issuer and resource) × no main chosen,
+ *     an own domain, a beanpool.org name that is not the stored one, switched back, a rename claim with a chosen main, an
+ *     address removed (not the main, then the main) → names the main, and at every listed address: a signature passes,
+ *     the OAuth metadata there names that address, an assistant connected at the first main refreshes there and its pass
+ *     works through each one, the registrar is asked about the stored name only, and the members are told once per real
+ *     change. A host not on the list never names itself. The name a claim replaces stays listed; the chosen main can't be
+ *     released, and the words say to make another address main first.
  *
  * Run: SERVER_SUITES_ONLY=test-rename-main-name TEST_ALL_JOBS=2 node scripts/run-server-suites.mjs
  */
@@ -42,6 +62,7 @@ delete process.env.PUBLIC_IP;
 import crypto from 'node:crypto';
 import fs from 'node:fs';
 import http from 'node:http';
+import nodeHttps from 'node:https';
 import path from 'node:path';
 import { EventEmitter } from 'node:events';
 import { localFetch } from './keepalive-test-fetch.js';
@@ -84,7 +105,7 @@ const BYRON = 'byron.beanpool.org';
 const IP = '203.0.113.5';
 const DOMAIN = 'beans.example.org';
 const SOFT_TITLE = 'This community has a new address';
-const SOFT_BODY = 'This community is also at byron.beanpool.org. The old address keeps working.';
+const SOFT_BODY = "This community's main address is now byron.beanpool.org. Your app follows by itself. The old address keeps working.";
 const CRITICAL_BODY = "This community's address changed. Open the app to follow it.";
 
 async function main(): Promise<void> {
@@ -110,6 +131,9 @@ async function main(): Promise<void> {
     const held = new Map<string, any>();
     const gated = new Set<string>();
     let claimsAsked = 0;
+    /** The names the registrar was asked to claim, and asked about at /status (section 10: a call names its own name, never the main). */
+    const claimNames: string[] = [];
+    const statusAsked: string[] = [];
     /** Set: what /status answers whatever it is asked, as a registrar older than the one that reads `name` (the key's first name). */
     let statusAnswer: any = null;
     /** Set: the mode the service answers whatever is asked. A direct name is reachable once live, so its notice goes at once. */
@@ -126,6 +150,7 @@ async function main(): Promise<void> {
             res.setHeader('Content-Type', 'application/json');
             if (url.pathname === '/api/registrar/claim') {
                 claimsAsked++;
+                claimNames.push(String(body.name ?? ''));
                 const mode = answerMode ?? body.mode;
                 const answer = gated.has(body.name) && !held.has(body.name)
                     ? { status: 'pending', name: body.name, mode, reason: 'awaiting-approval' }
@@ -135,6 +160,7 @@ async function main(): Promise<void> {
             }
             if (url.pathname === '/api/registrar/status') {
                 const name = url.searchParams.get('name') ?? '';
+                statusAsked.push(name);
                 return res.end(JSON.stringify(statusAnswer ?? held.get(name) ?? { status: 'none' }));
             }
             if (url.pathname === '/api/registrar/holder') {
@@ -158,11 +184,10 @@ async function main(): Promise<void> {
     const { db } = await import('./db/db.js');
     const { ensureGenesis } = await import('./genesis.js');
     const { generateKeyPair, privateKeyToProtobuf } = await import('@libp2p/crypto/keys');
-    const { getLocalConfig, hashPassword, updateLocalConfig } = await import('./config/local-config.js');
+    const { getLocalConfig, updateLocalConfig } = await import('./config/local-config.js');
     const { resetAdminAuthTarpit } = await import('./admin-auth.js');
     const { mintHandshakeToken, consumeHandshakeToken, PHONE_HANDOFF_IDLE_TTL_MS } = await import('./admin-key-auth.js');
     const { putPushTokenRow } = await import('./services/push-token-seal.js');
-    const { turnOn2faForTests } = await import('./admin-auth-test-harness.js');
     const { setSecurityAlertHandler } = await import('./services/security-signal.js');
     const { audienceStanding, forgetOwnAddresses, primaryAddress, publishedAddresses, formerAddresses, ownerConfirmedAddresses } = await import('./engine/own-addresses.js');
     const { reconcile, tick } = await import('./services/public-address-agent.js');
@@ -176,9 +201,7 @@ async function main(): Promise<void> {
     initStateEngine();
     await ensureGenesis();
     fs.writeFileSync(path.join(dataDir, 'libp2p_key'), privateKeyToProtobuf(await generateKeyPair('Ed25519')));
-    const PW = 'Rename-Main-Name-Pw-7741!';
-    const { hash, salt } = hashPassword(PW);
-    updateLocalConfig({ adminHash: hash, salt, totpEnabled: false, totpSecret: null, communityName: 'Mullumbimby', callsign: 'MULLUM' } as any);
+    updateLocalConfig({ communityName: 'Mullumbimby', callsign: 'MULLUM' } as any);
 
     // The owner: a real key, so a request signed for a host goes through the real signature middleware.
     const seed = new Uint8Array(crypto.randomBytes(32));
@@ -189,7 +212,7 @@ async function main(): Promise<void> {
     const memberKey = crypto.randomBytes(32).toString('hex');
     db.prepare('INSERT INTO members (public_key, callsign, joined_at, invited_by, invite_code) VALUES (?, ?, ?, ?, ?)')
         .run(memberKey, 'Mia', new Date().toISOString(), owner, 'TEST');
-    db.prepare('INSERT INTO accounts (public_key, balance, last_demurrage_epoch) VALUES (?, 0, 0)').run(memberKey);
+    db.prepare('INSERT INTO accounts (public_key, balance_c, last_demurrage_epoch) VALUES (?, 0, 0)').run(memberKey);
     putPushTokenRow(memberKey, 'ExponentPushToken[rename-main-name]', 'android');
 
     const session = (phone = false) => {
@@ -247,14 +270,28 @@ async function main(): Promise<void> {
 
     const notes: any[] = [];
     setSecurityAlertHandler((n) => { notes.push(n); });
-    const notices = () => db.prepare("SELECT title, body FROM push_notices WHERE kind = 'community.notice' ORDER BY rowid").all() as Array<{ title: string; body: string }>;
+    /**
+     * What the members were told, one row per telling. Every member told keeps their own copy, a phone or not (the bell,
+     * web notifications W0), so the table holds one row per member per telling: the tellings are Mia's rows (her phone is
+     * the one buzzed, the only rows before the bell), and every other member told must hold exactly the same. One who
+     * doesn't (told twice, told what Mia wasn't, told alone) answers the whole table instead, which fails every count here.
+     */
+    const notices = () => {
+        const rowsOf = (pk: string) => db.prepare("SELECT title, body FROM push_notices WHERE kind = 'community.notice' AND recipient = ? ORDER BY rowid")
+            .all(pk) as Array<{ title: string; body: string }>;
+        const told = (db.prepare("SELECT DISTINCT recipient FROM push_notices WHERE kind = 'community.notice'").all() as Array<{ recipient: string }>)
+            .map((r) => r.recipient);
+        const mia = rowsOf(memberKey);
+        const alike = told.every((pk) => JSON.stringify(rowsOf(pk)) === JSON.stringify(mia));
+        return alike ? mia : db.prepare("SELECT title, body FROM push_notices WHERE kind = 'community.notice' ORDER BY rowid").all() as Array<{ title: string; body: string }>;
+    };
     /** Forget everything of the scene before: a node as `scene` says, with what it holds at the address service. */
     const scene = (s: { cf?: string; env?: string; config?: Record<string, unknown>; names?: string[] } = {}) => {
         delete process.env.CF_RECORD_NAME;
         delete process.env.BEANPOOL_ADDRESSES;
         if (s.cf) process.env.CF_RECORD_NAME = s.cf;
         if (s.env) process.env.BEANPOOL_ADDRESSES = s.env;
-        updateNodeConfig({ publicAddress: null, ownerAddresses: [], registrarNames: [], ...s.config } as any);
+        updateNodeConfig({ publicAddress: null, ownerAddresses: [], registrarNames: [], mainAddress: null, ...s.config } as any);
         updateLocalConfig({ turnedAwayNames: [], addressNoticeDue: null } as any);
         held.clear();
         gated.clear();
@@ -395,17 +432,6 @@ async function main(): Promise<void> {
     scene({ cf: MULLUM });
     const noLabel = await post(CLAIM, computer(), { name: 'no', mode: 'tunnel' });
     assert(noLabel.status === 400, `a name that is no address label: 400 before any proof is spent (${noLabel.status} ${show(noLabel.json)})`);
-    {
-        const totp = turnOn2faForTests(PW);
-        scene({ cf: MULLUM });
-        const was = claimsAsked;
-        const noCode = await post(CLAIM, { 'X-Admin-Password': PW, 'X-Admin-TOTP': totp.code() }, { name: 'byron', mode: 'tunnel' });
-        assert(noCode.status === 200 && claimsAsked === was + 1, `the password with a current code goes through (${noCode.status} ${show(noCode.json)})`);
-        updateLocalConfig({ totpEnabled: false, totpSecret: null } as any);
-        scene({ cf: MULLUM });
-        const noTwoFactor = await post(CLAIM, { 'X-Admin-Password': PW }, { name: 'byron', mode: 'tunnel' });
-        assert(noTwoFactor.status !== 200 && claimsAsked === was + 1, `the password alone with 2FA off fails closed: nothing asked of the address service (${noTwoFactor.status} ${show(noTwoFactor.json)})`);
-    }
 
     // ── 5 ──
     console.log('\n— 5. the members\' notice —');
@@ -949,6 +975,374 @@ async function main(): Promise<void> {
         assert(await until(() => notices().length > n0) && notices().length === n0 + 1 && notices()[n0].body === SOFT_BODY, `(c) the members hear the soft words, once (${show(notices().slice(n0))}; on main the critical ones)`);
         assert(onlyAt(BYRON) && (await info()).addresses?.includes(OLD), `(c) every surface says the new name, the old one still listed (${show(surfaces())})`);
         assert((await signedFor(OLD)).status === 200 && (await signedFor(BYRON)).status === 200, '(c) a signature for either passes');
+    }
+
+    // ── 9 ──
+    console.log('\n— 9. the owner picks the main address —');
+    const { setNodeRole } = await import('./config/node-role.js');
+    const ADD = '/api/local/admin/app-addresses/confirm', MAIN = '/api/local/admin/app-addresses/main', REMOVE = '/api/local/admin/app-addresses/remove';
+    {
+        // From (c): the new name is main, the old one listed beside it. The owner adds an own domain, from the phone.
+        const OLD = 'oldvale.beanpool.org';
+        const NAMED = primaryAddress()!;   // the name (c) claimed, read from the community itself
+        assert(/\.beanpool\.org$/.test(NAMED) && NAMED !== OLD, `(9) from (c), a beanpool.org name is main (${NAMED})`);
+        const n0 = notices().length;
+        const added = await post(ADD, phone(), { address: DOMAIN });
+        assert(added.status === 200 && added.json?.addresses?.some((a: any) => a.address === DOMAIN), `(9) the owner adds ${DOMAIN} (${added.status} ${show(added.json?.error)})`);
+        assert(onlyAt(NAMED), `(9) adding an address only adds: the main stays (${show(surfaces())})`);
+        const toDomain = await post(MAIN, phone(), { address: DOMAIN });
+        assert(toDomain.status === 200 && stored().mainAddress === DOMAIN, `(9) Make main on the own domain (${toDomain.status} ${show(toDomain.json?.error)})`);
+        assert(onlyAt(DOMAIN), `(9) every surface says the domain, over a live beanpool.org name (${show(surfaces())}; on main the name always won)`);
+        for (const h of [DOMAIN, NAMED, OLD]) assert((await signedFor(h)).status === 200, `(9) a signature for ${h} passes (no 421 at any listed address)`);
+        const i1 = await info();
+        assert(i1.primaryAddress === DOMAIN && [DOMAIN, NAMED, OLD].every((h) => i1.addresses?.includes(h)), `(9) info: the domain main, every address still listed (${show(i1)})`);
+        assert(notices().length === n0 + 1, `(9) the members are told once (${show(notices().slice(n0))})`);
+        const again = await post(MAIN, phone(), { address: DOMAIN });
+        assert(again.status === 200 && notices().length === n0 + 1, `(9) the same main again tells nobody twice (${again.status}, ${notices().length - n0})`);
+        const back = await post(MAIN, phone(), { address: NAMED });
+        assert(back.status === 200 && onlyAt(NAMED), `(9) and back: Make main on the name, every surface follows (${back.status}, ${show(surfaces())})`);
+        for (const h of [DOMAIN, NAMED, OLD]) assert((await signedFor(h)).status === 200, `(9) after the way back, a signature for ${h} still passes`);
+        assert(notices().length === n0 + 2, `(9) told once more, for the way back (${notices().length - n0})`);
+
+        // What can't be main is refused in words, and nothing moves.
+        const notListed = await post(MAIN, phone(), { address: 'elsewhere.example.org' });
+        assert(notListed.status === 409 && /not one of this community's addresses/.test(notListed.json?.error ?? '') && onlyAt(NAMED),
+            `(9) an address not on the list can't be main (${notListed.status} ${show(notListed.json)})`);
+        const withIp = await post(ADD, phone(), { address: IP });
+        // What Settings reads (several-addresses S6): each row but the main says why Make main would be refused, in /main's own
+        // words, so a press that can only be refused is never offered; an address that can be main says nothing. And the
+        // signed list's main and addresses, for the line saying what members' phones follow.
+        const rowOf = (h: string) => (withIp.json?.addresses ?? []).find((a: any) => a.address === h);
+        assert(withIp.status === 200 && /number/.test(rowOf(IP)?.mainRefusal ?? '') && rowOf(DOMAIN) && !('mainRefusal' in rowOf(DOMAIN))
+            && rowOf(NAMED) && !('mainRefusal' in rowOf(NAMED)),
+            `(9) the report says why a number beside a name can't be main, and nothing of the domain or the main (${show(withIp.json?.addresses)})`);
+        assert(withIp.json?.list?.main === NAMED && [NAMED, DOMAIN, IP].every((h) => withIp.json.list.addresses.includes(h)),
+            `(9) the report carries the signed list's main and addresses (${show(withIp.json?.list)})`);
+        const number = await post(MAIN, phone(), { address: IP });
+        assert(number.status === 409 && /number/.test(number.json?.error ?? '') && onlyAt(NAMED), `(9) a number beside a name can't be main (${number.status} ${show(number.json)})`);
+        assert(number.json?.error === rowOf(IP)?.mainRefusal, `(9) the report's reason is the one /main answers with (${show(rowOf(IP)?.mainRefusal)} vs ${show(number.json?.error)})`);
+        await post(REMOVE, phone(), { address: IP });
+        // The main answers from outside (design §2.1; review 4580901278): a home-network address, listed beside a live name,
+        // is refused in words, spends no code, and moves nothing.
+        for (const home of ['nas.local', 'beans.lan', '192.168.1.20']) {
+            await post(ADD, phone(), { address: home });
+            const mainBefore = stored().mainAddress ?? null;
+            const r = await post(MAIN, phone(), { address: home });
+            assert(r.status === 409 && /home network/.test(r.json?.error ?? '') && onlyAt(NAMED) && (stored().mainAddress ?? null) === mainBefore,
+                `(9) a home-network address (${home}) beside a live name can't be main (${r.status} ${show(r.json?.error)}; ${show(surfaces())})`);
+            await post(REMOVE, phone(), { address: home });
+        }
+
+        // Removing the main address clears the choice: added back later, it is not main without Make main.
+        await post(MAIN, phone(), { address: DOMAIN });
+        const gone = await post(REMOVE, phone(), { address: DOMAIN });
+        assert(gone.status === 200 && !stored().mainAddress && onlyAt(NAMED), `(9) removing the main address clears the choice; the name is main again (${gone.status}, ${show(surfaces())})`);
+        await post(ADD, phone(), { address: DOMAIN });
+        assert(onlyAt(NAMED), `(9) added again, the domain is not main without Make main (${show(surfaces())})`);
+
+        // The name the address service says another community holds, while the record still says live: the watch marks it
+        // lost only on its proof, 10 minutes to a day later, and until then the name may lead to that community's server.
+        // From the own domain as main, Make main back to the name is refused on every path (the phone, the phone again with
+        // a code, the computer), in the words Settings' report says of the row, and nothing moves (several-addresses S6
+        // round 2, #3240's deciding review). The address service saying it is this community's again lets it be main.
+        const { NAME_WATCH_KEY } = await import('./services/registrar-name-watch.js');
+        const { registrarNames } = await import('./engine/registrar-names.js');
+        const writeWatch = (w: Record<string, unknown>) => db.prepare('INSERT INTO node_config (key, value) VALUES (?, ?) ON CONFLICT(key) DO UPDATE SET value = excluded.value')
+            .run(NAME_WATCH_KEY, JSON.stringify(w));
+        const heard = Date.now() - 60_000;
+        const HELD_ELSEWHERE = `The address service says another community holds ${NAMED}, so it can't be the main address: new members and invites sent there could reach that community instead.`;
+        await post(MAIN, phone(), { address: DOMAIN });
+        const recordSays = () => registrarNames().find((e) => e.address === NAMED);
+        assert(onlyAt(DOMAIN) && recordSays()?.status === 'live' && recordSays()?.role === 'current' && !recordSays()?.lost,
+            `(9) the own domain is main, and the record says the name is live, current and not lost (${show(surfaces())}, ${show(recordSays())})`);
+        try {
+            for (const [what, edge] of [['nothing answers there', 'silence'], ['another server answers there', 'holder'], ['it still leads here', 'own']] as const) {
+                writeWatch({ [NAMED]: { checkedAt: heard, registrar: 'other', registrarAt: heard, holderKey: 'ab'.repeat(32), edge, edgeAt: heard, ...(edge === 'own' ? { ownAt: heard } : {}) } });
+                const report = await post(ADD, phone(), { address: DOMAIN });
+                const row = (report.json?.addresses ?? []).find((a: any) => a.address === NAMED);
+                assert(report.status === 200 && row?.standing?.registrarSays === 'other' && !row?.lost && row?.mainRefusal === HELD_ELSEWHERE,
+                    `(9) another community's, ${what}: the report says why Make main would be refused, in words, of a row that is not lost (${show(row)})`);
+                for (const [how, headers, body] of [
+                    ['the phone', phone(), { address: NAMED }],
+                    ['the phone again, with a code', phone(), { address: NAMED, code: '123456' }],
+                    ['the computer', computer(), { address: NAMED }],
+                ] as const) {
+                    const r = await post(MAIN, headers, body);
+                    assert(r.status === 409 && r.json?.code === 'not_main_able' && r.json?.error === row?.mainRefusal && stored().mainAddress === DOMAIN && onlyAt(DOMAIN),
+                        `(9) another community's, ${what}: Make main from ${how} is refused in the report's words, and the domain stays main (${r.status} ${show(r.json)}; ${show(surfaces())})`);
+                }
+            }
+            writeWatch({ [NAMED]: { checkedAt: heard, registrar: 'you', registrarAt: heard, state: 'live', entryAtYou: 'current/live', edge: 'own', edgeAt: heard, ownAt: heard } });
+            const ours = await post(ADD, phone(), { address: DOMAIN });
+            const oursRow = (ours.json?.addresses ?? []).find((a: any) => a.address === NAMED);
+            assert(ours.status === 200 && oursRow && !('mainRefusal' in oursRow), `(9) the address service says it is this community's again: no refusal on the row (${show(oursRow)})`);
+            const backAgain = await post(MAIN, phone(), { address: NAMED });
+            assert(backAgain.status === 200 && onlyAt(NAMED), `(9) and Make main on it works (${backAgain.status} ${show(backAgain.json?.error)}; ${show(surfaces())})`);
+        } finally {
+            writeWatch({});
+        }
+        // As the section left it: no choice made, the domain listed beside the name.
+        await post(MAIN, phone(), { address: DOMAIN });
+        await post(REMOVE, phone(), { address: DOMAIN });
+        await post(ADD, phone(), { address: DOMAIN });
+        assert(onlyAt(NAMED) && !stored().mainAddress, `(9) back as it was: the name main with no choice made, the domain listed (${show(surfaces())}, ${show(stored().mainAddress)})`);
+    }
+    {
+        // The table: who may add an address, change the main one, or remove one.
+        const NAMED = primaryAddress()!;
+        const adminSeed = new Uint8Array(crypto.randomBytes(32));
+        const adminKey = Buffer.from(ed25519.getPublicKey(adminSeed)).toString('hex');
+        seedGenesisMember(adminKey, 'Ada');
+        grantNodeRole(adminKey, 'admin', owner);
+        const adminPhone = () => {
+            const ex = consumeHandshakeToken(mintHandshakeToken(adminKey, 'admin').handshakeToken, Date.now(), { idleTtlMs: PHONE_HANDOFF_IDLE_TTL_MS });
+            if (!ex.ok) throw new Error(`setup: no admin session: ${ex.error}`);
+            return { 'x-admin-session': ex.sessionId! };
+        };
+        const memberSeed = new Uint8Array(crypto.randomBytes(32));
+        const memberPk = Buffer.from(ed25519.getPublicKey(memberSeed)).toString('hex');
+        seedGenesisMember(memberPk, 'Milo');
+        /** A member's own signed request, as their app would send it to this route. */
+        const memberSigned = async (route: string, body: unknown) => {
+            const url = `https://${DOMAIN}${route}`;
+            const text = JSON.stringify(body);
+            return core.buildBoundRequestHeaders({ method: 'POST', url, body: text, publicKeyHex: memberPk, sign: core.ed25519Signer(memberSeed) });
+        };
+        const SPARE = 'spare.example.org';
+        const state = () => show({ owned: stored().ownerAddresses ?? [], main: stored().mainAddress ?? null });
+        type Who = 'owner (phone)' | 'owner (computer)' | 'admin' | 'member' | 'visitor' | 'standby owner (phone)';
+        const WHO: Who[] = ['owner (phone)', 'owner (computer)', 'admin', 'member', 'visitor', 'standby owner (phone)'];
+        const ACTS = [
+            { act: 'add an address', route: ADD, body: { address: SPARE }, ready: async () => { await post(REMOVE, phone(), { address: SPARE }); } },
+            { act: 'Make main', route: MAIN, body: { address: DOMAIN }, ready: async () => { await post(MAIN, phone(), { address: NAMED }); } },
+            { act: 'remove an address', route: REMOVE, body: { address: SPARE }, ready: async () => { await post(ADD, phone(), { address: SPARE }); } },
+        ];
+        // allowed, or the words a refusal must hold.
+        const WANT: Record<Who, Record<string, RegExp | 'allowed'>> = {
+            'owner (phone)': { 'add an address': 'allowed', 'Make main': 'allowed', 'remove an address': 'allowed' },
+            'owner (computer)': { 'add an address': /from your phone/i, 'Make main': /from your phone/i, 'remove an address': /from your phone/i },
+            admin: { 'add an address': /only an owner/i, 'Make main': /only an owner/i, 'remove an address': /only an owner/i },
+            member: { 'add an address': /./, 'Make main': /./, 'remove an address': /./ },
+            visitor: { 'add an address': /./, 'Make main': /./, 'remove an address': /./ },
+            'standby owner (phone)': { 'add an address': 'allowed', 'Make main': /standby/i, 'remove an address': 'allowed' },
+        };
+        const rows: string[] = [];
+        for (const who of WHO) {
+            for (const a of ACTS) {
+                await a.ready();
+                const before = state();
+                if (who.startsWith('standby')) setNodeRole('backup');
+                let r: { status: number; json: any };
+                try {
+                    const headers = who === 'owner (phone)' || who === 'standby owner (phone)' ? phone()
+                        : who === 'owner (computer)' ? computer()
+                            : who === 'admin' ? adminPhone()
+                                : who === 'member' ? await memberSigned(a.route, a.body)
+                                    : {};
+                    r = await post(a.route, headers, a.body);
+                } finally {
+                    if (who.startsWith('standby')) setNodeRole('primary');
+                }
+                const want = WANT[who][a.act];
+                const ok = want === 'allowed'
+                    ? r.status === 200 && state() !== before
+                    : r.status >= 400 && r.status < 500 && typeof r.json?.error === 'string' && want.test(r.json.error) && state() === before;
+                rows.push(`| ${who} | ${a.act} | ${r.status} ${want === 'allowed' ? 'allowed' : show(r.json?.error)} |`);
+                assert(ok, `(9 table) ${who} × ${a.act} → ${want === 'allowed' ? 'allowed' : `refused in words ${want}`}, nothing else changed (${r.status} ${show(r.json?.error)}; ${before} → ${state()})`);
+            }
+        }
+        console.log(rows.join('\n'));
+
+        // On a standby every Make main is refused (409 standby), so Settings' report says so of every row but the main, and
+        // Settings offers none (several-addresses S6). An address already listed adds nothing and answers the report.
+        setNodeRole('backup');
+        try {
+            const r = await post(ADD, phone(), { address: DOMAIN });
+            const others = (r.json?.addresses ?? []).filter((a: any) => a.address !== r.json?.primaryAddress);
+            assert(r.status === 200 && others.length > 0 && others.every((a: any) => /standby/i.test(a.mainRefusal ?? '')),
+                `(9) on a standby the report says of every row that Make main is its main server's (${r.status} ${show(others.map((a: any) => [a.address, a.mainRefusal]))})`);
+        } finally {
+            setNodeRole('primary');
+        }
+    }
+
+    // ── 10 ──
+    console.log('\n— 10. changing the main changes which address is named, never which addresses work —');
+    {
+        const { webAppCanonicalUrl } = await import('./web-app-robots.js');
+        const { ownNodeHome } = await import('./engine/node-key.js');
+        const { registerClient, issueCode } = await import('./agent/oauth.js');
+        // AI assistants are OFF unless an owner turns them on (risk 3, 18 Nov): with the switch off the door answers 404 at
+        // every address. This section is about a node whose owners allowed them, so its assistant has a door to keep.
+        updateLocalConfig({ aiAssistantsAllowed: true });
+        const OLD = 'oldvale.beanpool.org';
+        // From 9: the name, the old name and the domain listed. Start with no choice made.
+        updateNodeConfig({ mainAddress: null } as any);
+        forgetOwnAddresses();
+        const NAMED = primaryAddress()!;
+        const listedNow = async () => ((await info()).addresses ?? []) as string[];
+        assert(show([...await listedNow()].sort()) === show([NAMED, OLD, DOMAIN].sort()), `(10) from 9: the name, the old name and the domain are listed (${show(await listedNow())})`);
+
+        /**
+         * A request as it reaches `host` through a tunnel or a proxy: the Host header it carries (cloudflared keeps the
+         * visitor's), never X-Forwarded-Host, which is believed from no one (forwarded-host.ts). fetch can't send a Host of
+         * our choosing, so this is https.request on a socket of its own.
+         */
+        const atHost = (host: string, route: string, init: { method?: string; headers?: Record<string, string>; body?: string } = {}) =>
+            new Promise<{ status: number; json: any }>((resolve, reject) => {
+                const req = nodeHttps.request(base + route, {
+                    method: init.method ?? 'GET', agent: false, rejectUnauthorized: false,
+                    headers: { ...init.headers, Host: host, ...(init.body !== undefined ? { 'Content-Length': String(Buffer.byteLength(init.body)) } : {}) },
+                }, (res) => {
+                    let text = '';
+                    res.setEncoding('utf8');
+                    res.on('data', (d) => { text += d; });
+                    res.on('end', () => {
+                        let json: any = null;
+                        try { json = JSON.parse(text); } catch { /* not JSON */ }
+                        resolve({ status: res.statusCode ?? 0, json });
+                    });
+                });
+                req.setTimeout(30_000, () => req.destroy(new Error('timed out')));
+                req.on('error', reject);
+                req.end(init.body);
+            });
+        const getAt = async (host: string, route: string) => {
+            resetGatewayRateLimit();
+            return atHost(host, route);
+        };
+        const formAt = async (host: string, route: string, fields: Record<string, string>) => {
+            resetGatewayRateLimit();
+            return atHost(host, route, { method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body: new URLSearchParams(fields).toString() });
+        };
+        const mcpAt = async (host: string, access: string) => {
+            resetGatewayRateLimit();
+            const res = await atHost(host, '/mcp', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json', Accept: 'application/json, text/event-stream', Authorization: `Bearer ${access}`, Origin: `https://${host}` },
+                body: JSON.stringify({ jsonrpc: '2.0', id: 1, method: 'tools/list', params: {} }),
+            });
+            return res.status;
+        };
+
+        // An assistant connected through OAuth while the name was main: registered, approved (the phone's part is
+        // test-admin-mcp-oauth's), its code exchanged at the name, for the name's /mcp.
+        const REDIRECT = 'https://assistant.example/oauth/callback';
+        const reg = registerClient({ client_name: 'Assistant from before', redirect_uris: [REDIRECT] }, 'section 10');
+        const clientId = reg.ok ? reg.client.clientId : '';
+        const verifier = crypto.randomBytes(32).toString('base64url');
+        const oldResource = `https://${NAMED}/mcp`;
+        const code = issueCode({
+            pairingId: crypto.randomBytes(32).toString('hex'), clientId, clientName: 'Assistant from before', redirectUri: REDIRECT, state: null,
+            codeChallenge: crypto.createHash('sha256').update(verifier).digest('base64url'), resource: oldResource, createdAt: Date.now(),
+        }, owner);
+        const connected = await formAt(NAMED, '/oauth/token', { grant_type: 'authorization_code', code, client_id: clientId, redirect_uri: REDIRECT, code_verifier: verifier, resource: oldResource });
+        let refreshToken = String(connected.json?.refresh_token ?? '');
+        assert(connected.status === 200 && !!refreshToken, `(10) an assistant connects at ${NAMED} (${connected.status} ${show(connected.json?.error)})`);
+
+        /**
+         * How many times the members were told: Mia's rows (every member told holds the same; 9 seeded members after the
+         * earlier tellings, so notices() answers every row from here on).
+         */
+        const toldCount = () => (db.prepare("SELECT COUNT(*) AS n FROM push_notices WHERE kind = 'community.notice' AND recipient = ?").get(memberKey) as { n: number }).n;
+        /** Every reader of the main, as each names it. */
+        const readers = async () => ({
+            primary: primaryAddress(), invites: (await info()).primaryAddress, directory: getDirectoryInfo().publicUrl, canonical: webAppCanonicalUrl(),
+            card: communityCard().host, welcome: nodeUrlFor({ req: {}, host: 'unused' }), origin: ownOrigin(), home: ownNodeHome(),
+            issuer: (await getAt(main(), '/.well-known/oauth-authorization-server')).json?.issuer ?? null,
+            resource: (await getAt(main(), '/.well-known/oauth-protected-resource/mcp')).json?.resource ?? null,
+        });
+        const naming = (h: string) => ({
+            primary: h, invites: h, directory: `https://${h}`, canonical: `https://${h}/app`, card: h, welcome: `https://${h}`, origin: `https://${h}`, home: h,
+            issuer: `https://${h}`, resource: `https://${h}/mcp`,
+        });
+        let want = NAMED;
+        const main = () => want;
+        const rows: string[] = [];
+        /** One row of the table: every reader names `wantMain`, and every address in `listed` keeps working. */
+        const row = async (scene10: string, wantMain: string, listed: string[], told: number | null, n0: number) => {
+            want = wantMain;
+            const named = await readers();
+            const namesIt = show(named) === show(naming(wantMain));
+            const nowListed = await listedNow();
+            const stillListed = listed.every((h) => nowListed.includes(h));
+            const broken: string[] = [];
+            for (const h of listed) {
+                if ((await signedFor(h)).status !== 200) broken.push(`${h}: a signature`);
+                const as = await getAt(h, '/.well-known/oauth-authorization-server');
+                const prm = await getAt(h, '/.well-known/oauth-protected-resource/mcp');
+                if (as.json?.issuer !== `https://${h}` || as.json?.token_endpoint !== `https://${h}/oauth/token`) broken.push(`${h}: issuer ${as.json?.issuer}`);
+                if (prm.json?.resource !== `https://${h}/mcp` || show(prm.json?.authorization_servers) !== show([`https://${h}`])) broken.push(`${h}: resource ${prm.json?.resource}`);
+            }
+            // A host that is not on the list never names itself: the Host header is checked against the list, never trusted alone.
+            const forged = (await getAt('elsewhere.example.org', '/.well-known/oauth-authorization-server')).json?.issuer;
+            if (forged !== `https://${wantMain}`) broken.push(`a host not listed named itself: ${forged}`);
+            // The assistant connected at the name refreshes there, for the name's /mcp, and its new pass works at every address.
+            const refreshed = await formAt(NAMED, '/oauth/token', { grant_type: 'refresh_token', refresh_token: refreshToken, client_id: clientId, resource: oldResource });
+            if (refreshed.status === 200) refreshToken = String(refreshed.json?.refresh_token ?? '');
+            else broken.push(`the refresh at ${NAMED}: ${refreshed.status} ${refreshed.json?.error}`);
+            for (const h of listed) {
+                const s = refreshed.status === 200 ? await mcpAt(h, String(refreshed.json?.access_token ?? '')) : 0;
+                if (s !== 200) broken.push(`${h}: the assistant ${s}`);
+            }
+            // The registrar is asked about the stored name only, whatever the main (design §5).
+            statusAsked.length = 0;
+            await statusRead();
+            const storedName = stored().publicAddress?.name;
+            if (!statusAsked.length || statusAsked.some((n) => n !== storedName)) broken.push(`the registrar asked about ${show(statusAsked)}, not ${storedName}`);
+            const toldNow = toldCount() - n0;
+            const toldOk = told === null || toldNow === told;
+            rows.push(`| ${scene10} | ${wantMain} | ${namesIt ? 'every reader' : show(named)} | ${listed.length} listed, ${broken.length ? broken.join('; ') : 'every one works'} | told ${toldNow} |`);
+            assert(namesIt && stillListed && !broken.length && toldOk,
+                `(10) ${scene10}: every reader names ${wantMain} and each of ${show(listed)} keeps working (${namesIt ? 'named' : show(named)}; `
+                + `${stillListed ? 'listed' : `listed now ${show(nowListed)}`}; ${broken.length ? show(broken) : 'all work'}; told ${toldNow}${told === null ? '' : `, want ${told}`})`);
+        };
+        const makeMain = async (h: string) => {
+            const r = await post(MAIN, phone(), { address: h });
+            if (r.status !== 200) console.error(`  Make main on ${h}: ${r.status} ${show(r.json?.error)}`);
+        };
+
+        let n0 = toldCount();
+        await row('no main chosen', NAMED, [NAMED, OLD, DOMAIN], 0, n0);
+        n0 = toldCount();
+        await makeMain(DOMAIN);
+        await row('main = own domain', DOMAIN, [NAMED, OLD, DOMAIN], 1, n0);
+        n0 = toldCount();
+        await makeMain(OLD);
+        await row('main = a beanpool.org name not the stored one', OLD, [NAMED, OLD, DOMAIN], 1, n0);
+        // Releasing the chosen main is refused, with the way out: make another address main first (review 4580901426, 2).
+        const release = await post(RELEASE, phone(), { name: OLD.split('.')[0] });
+        assert(release.status >= 400 && /Make another address main first/.test(release.json?.error ?? '') && primaryAddress() === OLD,
+            `(10) the chosen main can't be released, and the words say how: make another address main first (${release.status} ${show(release.json?.error)})`);
+        n0 = toldCount();
+        await makeMain(NAMED);
+        await row('main switched back', NAMED, [NAMED, OLD, DOMAIN], 1, n0);
+
+        // A rename claim with a chosen main: the claim only adds. The name it replaces stays listed (review 4580901426, 1).
+        await makeMain(DOMAIN);
+        n0 = toldCount();
+        const NEW = 'newvale.beanpool.org';
+        held.set('newvale', withToken('newvale'));
+        claimNames.length = 0;
+        const claimed = await claim('newvale');
+        assert(claimed.status === 200 && claimed.json?.status === 'live' && show(claimNames) === show(['newvale']),
+            `(10) the owner claims a new name while the domain is main; the registrar is asked for that name alone (${claimed.status} ${show(claimed.json?.error)}, ${show(claimNames)})`);
+        assert(await until(() => getTunnelStatus().state === 'connected'), `(10) the claimed name's tunnel connects (${getTunnelStatus().state})`);
+        await row('a rename claim with a chosen main', DOMAIN, [NAMED, OLD, DOMAIN, NEW], 0, n0);
+        assert(!formerAddresses().includes(NAMED), `(10) the name the claim replaced is listed, not former (${show(formerAddresses())})`);
+
+        // An address removed: the others keep working. Removing one that is not main moves nothing and tells nobody.
+        n0 = toldCount();
+        const goneOld = await post(REMOVE, phone(), { address: OLD });
+        assert(goneOld.status === 200, `(10) the owner removes ${OLD} (${goneOld.status} ${show(goneOld.json?.error)})`);
+        await row('an address removed (not the main)', DOMAIN, [NAMED, DOMAIN, NEW], 0, n0);
+        // Removing the main clears the choice: the main is worked out as before one (the live stored name).
+        n0 = toldCount();
+        const goneMain = await post(REMOVE, phone(), { address: DOMAIN });
+        assert(goneMain.status === 200 && !stored().mainAddress, `(10) the owner removes the main, ${DOMAIN}, and the choice goes with it (${goneMain.status}, ${show(stored().mainAddress)})`);
+        // Whether the members then hear of the claimed name is the claim's notice (address-notice.ts), not this table's.
+        await row('the main address removed', NEW, [NAMED, NEW], null, n0);
+        console.log(['| case | main | named by | listed addresses | members told |', '|---|---|---|---|---|', ...rows].join('\n'));
     }
     await resetTunnelConnectorForTests();
 

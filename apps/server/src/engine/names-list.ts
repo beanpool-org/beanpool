@@ -64,14 +64,16 @@ import crypto from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
 import { getMember, isVisitorKey, confirmationDialOn, knownFloor } from '@beanpool/engine';
-import {
+import { formatHundredths,
     isNamesEntryCiphertext, isNamesEntryId, NAMES_LIMITS, isNamesCommunityId, readNamesGeneration, readNamesShare, namesStatementId,
-    readNamesCopy, NAMES_COPY_MAX_BYTES, word, wordsFor,
+    readNamesCopy, NAMES_COPY_MAX_BYTES, word, wordsFor, INVITE_LIFE_MS,
 } from '@beanpool/core';
 import { db, deletePlainRows } from '../db/db.js';
 import { getNodeRole, assertPlainTablesWritable } from '../config/node-role.js';
 import { isNodeOwner, NODE_ROLE_ACTS, type MemberNodeRole } from './node-roles.js';
 import { recordDepartedDebt, openDebtOfEntry, debtRecord, startWorkOff, workOffGoesLive, endWorkOff } from './names-debts.js';
+import { vouchingAfterRevoke, landAwaitingInviteVoucher, endInviteVoucherPromise, type InviteVoucherOutcome, type TellVoucher, type VoucherNotice } from './vouchers.js';
+import { confirmationNotice, revocationNotice } from './credit-notices.js';
 // A refusal with values in it, in English as a template literal wrote it, its sentence marked for the way out to find
 // again in the member's language (member-words.ts).
 const { t: tr } = wordsFor('en');
@@ -124,6 +126,15 @@ export function namesAdmins(): NamesAdmin[] {
 
 function isNamesAdmin(pubkey: string): boolean {
     return namesAdmins().some((a) => a.pubkey === pubkey);
+}
+
+/**
+ * Whether `pubkey` may read the names list now: an owner or admin here whose role acts, the rule every /api/names read
+ * checks (assertNamesAdmin). Anything that says which entry something is for (an invite's `namesEntryId`) tells it only to
+ * them: with the entry's id, a phone that holds the list's key shows that person's name (core inviteWho).
+ */
+export function mayReadNamesList(pubkey: string): boolean {
+    return isNamesAdmin(pubkey);
 }
 
 /** Throws unless `actor` is an owner or admin here whose role acts. */
@@ -459,7 +470,12 @@ function assertConfirmable(pubkey: string): void {
     }
 }
 
-export function confirmMember(actor: string, body: { memberPubkey?: unknown; entryId?: unknown }, workOff?: { debtId: string }): { id: string; status: ConfirmationStatus } {
+/**
+ * An admin confirms a member against an entry. Where no second admin is needed it takes effect now, and the member is told
+ * (engine/credit-notices.ts: who confirmed them and the credit it gives, or the work-off) by `tell` once it has committed;
+ * the first half of a two-admin confirmation tells nobody (it gives nothing yet).
+ */
+export function confirmMember(actor: string, body: { memberPubkey?: unknown; entryId?: unknown }, workOff?: { debtId: string }, tell?: TellVoucher): { id: string; status: ConfirmationStatus } {
     assertPlainTablesWritable();
     const member = typeof body.memberPubkey === 'string' ? body.memberPubkey.toLowerCase() : '';
     if (!/^[0-9a-f]{64}$/.test(member)) throw new NamesListError(400, 'bad_member', "'memberPubkey' is a member's key, 64 hexadecimal characters.");
@@ -473,7 +489,7 @@ export function confirmMember(actor: string, body: { memberPubkey?: unknown; ent
     // A second chance is an admin's decision once the debt is addressed (design §4.2): paid back, worked off or forgiven.
     const debt = openDebtOfEntry(entry.id);
     if (debt && debt.id !== workOff?.debtId) {
-        throw new NamesListError(409, 'open_debt', tr('The person on this entry left owing the Commons {amount} Beans, and that debt is still open. Settle it first: they pay it back, work it off, or the community forgives it.', { amount: debt.amount }), { debtId: debt.id });
+        throw new NamesListError(409, 'open_debt', tr('The person on this entry left owing the Commons {amount} Beans, and that debt is still open. Settle it first: they pay it back, work it off, or the community forgives it.', { amount: formatHundredths(debt.amount_c, 'en') }), { debtId: debt.id });
     }
     if (liveConfirmationOfEntry(entry.id)) throw new NamesListError(409, 'entry_taken', word('A member is confirmed against this entry already. One person, one entry.'));
     if (db.prepare('SELECT 1 FROM confirmations WHERE member_pubkey = ? AND revoked_at IS NULL').get(member)) {
@@ -483,26 +499,28 @@ export function confirmMember(actor: string, body: { memberPubkey?: unknown; ent
     // can still confirm each of them (one confirms the other; nobody else could second it).
     const needsSecond = twoAdminsToConfirm() && admins.filter((a) => a.pubkey !== member).length >= 2 ? 1 : 0;
     const id = crypto.randomBytes(16).toString('hex');
-    db.transaction(() => {
+    const notice = db.transaction((): VoucherNotice | undefined => {
         db.prepare('INSERT INTO confirmations (id, member_pubkey, entry_id, confirmed_by, needs_second) VALUES (?, ?, ?, ?, ?)')
             .run(id, member, entry.id, actor, needsSecond);
         log(actor, 'confirm', entry.id, member);
         // Working the debt off (design §4.2 (b)): a known floor of 0, and every Bean above 0 they receive goes to the
         // Commons until the debt is cleared (state-engine.ts sweepRepayment).
         if (workOff) startWorkOff(actor, workOff.debtId, member, id, !needsSecond);
+        return needsSecond ? undefined : confirmationNotice(member, actor, !!workOff);
     })();
+    if (notice) tell?.(notice);
     return { id, status: needsSecond ? 'awaiting_second' : 'confirmed' };
 }
 
 /** Confirms a member against the entry of an open debt to work it off (POST /api/names/debts/:id/work-off). */
-export function confirmToWorkOff(actor: string, debtId: unknown, body: { memberPubkey?: unknown }): { id: string; status: ConfirmationStatus } {
+export function confirmToWorkOff(actor: string, debtId: unknown, body: { memberPubkey?: unknown }, tell?: TellVoucher): { id: string; status: ConfirmationStatus } {
     const debt = typeof debtId === 'string' ? debtRecord(debtId) : undefined;
     if (!debt) throw new NamesListError(404, 'no_debt', 'There is no such debt record.');
     if (debt.status !== 'open') throw new NamesListError(409, 'not_open', `That debt is ${debt.status} already.`);
     if (debt.repaying_pubkey) throw new NamesListError(409, 'repaying', word('Someone is working that debt off already.'));
     // Only while something is left: payments made for the debt count toward it as they are paid (engine/names-debts.ts).
-    if (!(Math.round((debt.amount - debt.repaid) * 100) > 0)) throw new NamesListError(409, 'nothing_left', word('Nothing is left to repay on that debt.'));
-    return confirmMember(actor, { memberPubkey: body.memberPubkey, entryId: debt.entry_id }, { debtId: debt.id });
+    if (!(debt.amount_c - debt.repaid_c > 0)) throw new NamesListError(409, 'nothing_left', word('Nothing is left to repay on that debt.'));
+    return confirmMember(actor, { memberPubkey: body.memberPubkey, entryId: debt.entry_id }, { debtId: debt.id }, tell);
 }
 
 // ── Invites bound to an entry (community modes slice 3, design §4.1 ways 1–3) ─────────────────────────────────────
@@ -512,15 +530,59 @@ export function confirmToWorkOff(actor: string, debtId: unknown, body: { memberP
  * owner or admin who can open the entry), and the entry has no live confirmation (one person, one entry). Returns the
  * entry's id. The server sees only the id; the name stays sealed on the admins' phones.
  */
-export function assertMayBindInvite(actor: string, entryId: unknown): string {
+export function assertMayBindInvite(actor: string, entryId: unknown, replace: unknown = false): string {
     assertNamesAdmin(actor);
     const entry = requireEntry(entryId);
     if (!holdersOf(entry.key_id).has(actor)) throw new NamesListError(403, 'no_key', word('You can’t open that entry, so you can’t invite anyone as that person.'));
     if (liveConfirmationOfEntry(entry.id)) throw new NamesListError(409, 'entry_taken', word('A member is confirmed against this entry already. One person, one entry.'));
     // The second-chance rule binds an invite too (design §4.2): no confirming against an entry whose debt is still open.
     const debt = openDebtOfEntry(entry.id);
-    if (debt) throw new NamesListError(409, 'open_debt', tr('The person on this entry left owing the Commons {amount} Beans, and that debt is still open. Settle it first: they pay it back, work it off, or the community forgives it.', { amount: debt.amount }), { debtId: debt.id });
+    if (debt) throw new NamesListError(409, 'open_debt', tr('The person on this entry left owing the Commons {amount} Beans, and that debt is still open. Settle it first: they pay it back, work it off, or the community forgives it.', { amount: formatHundredths(debt.amount_c, 'en') }), { debtId: debt.id });
+    assertNoInviteOut(actor, entry.id, replace === true);
     return entry.id;
+}
+
+/** An unused, in-date invite bound to an entry: its maker and when it was made. Its code stays on the server. */
+export interface LiveEntryInvite { code: string; createdBy: string; createdAt: string }
+
+/** The entry's live invites (unused and in their 30 days), newest first. One at most, made since I2; none once it lapses. */
+export function liveInvitesOnEntry(entryId: string, at = Date.now()): LiveEntryInvite[] {
+    return db.prepare(`SELECT code, created_by AS createdBy, created_at AS createdAt FROM invite_codes
+        WHERE names_entry_id = ? AND used_by IS NULL AND created_at > ? ORDER BY created_at DESC`)
+        .all(entryId, new Date(at - INVITE_LIFE_MS).toISOString()) as LiveEntryInvite[];
+}
+
+/** Whole days an invite made at `createdAt` has left, at least 1 while it lives (core inviteTimeLeft's count). */
+function daysLeftOf(createdAt: string, at = Date.now()): number {
+    return Math.max(1, Math.ceil((Date.parse(createdAt) + INVITE_LIFE_MS - at) / (24 * 60 * 60 * 1000)));
+}
+
+/**
+ * One live invite per entry (invites-vouching I2; Marty, 10 Nov: "this is needed or I might try and add her twice"). While
+ * one is out, a second is refused (409 `invite_out`, with its maker and the days it has left), unless the request says
+ * `replace: true`, which the old invite's maker or an owner may do: the old one is revoked in the new one's transaction
+ * (engine/invites.ts generateInvite). Anyone else replacing is refused (403 `not_yours`).
+ */
+function assertNoInviteOut(actor: string, entryId: string, replace: boolean): void {
+    const out = liveInvitesOnEntry(entryId);
+    if (out.length === 0) return;
+    if (!replace) {
+        const maker = out[0].createdBy;
+        const callsign = getMember(db, maker)?.callsign ?? '';
+        const daysLeft = daysLeftOf(out[0].createdAt);
+        // Said to the viewer: its maker and any owner can revoke it, so they are told to; anyone else is told whom to ask
+        // (invites-vouching I4: "Ask @maker or an owner to revoke it first"), never to revoke what they can't.
+        const mayRevoke = actor === maker || isNodeOwner(actor);
+        const words = mayRevoke
+            ? tr('An invite for this person is out already, made by @{callsign}, with {days} days left. Revoke it first to make a new one.', { callsign, days: daysLeft })
+            : callsign
+                ? tr('An invite for this person is out already, made by @{callsign}, with {days} days left. Ask @{callsign} or an owner to revoke it first.', { callsign, days: daysLeft })
+                : tr('An invite for this person is out already, with {days} days left. Ask an owner to revoke it first.', { days: daysLeft });
+        throw new NamesListError(409, 'invite_out', words, { madeBy: maker, madeByCallsign: callsign, daysLeft });
+    }
+    if (out.some((o) => o.createdBy !== actor) && !isNodeOwner(actor)) {
+        throw new NamesListError(403, 'not_yours', word('Only the admin who made that invite, or an owner, can replace it.'));
+    }
 }
 
 /** What a redeem did with an invite's binding: confirmed (or waiting for a second admin), or why it didn't confirm. */
@@ -551,6 +613,8 @@ export function confirmByInvite(maker: string, entryId: string, member: string):
 export interface BoundInvite {
     entryId: string; createdBy: string; createdAt: string; usedBy: string | null; usedAt: string | null;
     outcome: InviteBindOutcome | null;
+    /** The voucher budget the invite promises (amend3 §2), or null; and what became of it once used (engine/vouchers.ts). */
+    voucherLevel: number | null; voucherOutcome: InviteVoucherOutcome | null;
 }
 
 /**
@@ -560,14 +624,36 @@ export interface BoundInvite {
  * a key of her own (confirmed by the maker) and second that herself.
  */
 export function readBoundInvites(): BoundInvite[] {
-    return (db.prepare(
+    const rows = db.prepare(
         `SELECT names_entry_id AS entryId, created_by AS createdBy, created_at AS createdAt, used_by AS usedBy, used_at AS usedAt,
-                names_bind_outcome AS outcome
+                names_bind_outcome AS outcome, voucher_level_c AS voucherLevel, voucher_outcome AS voucherOutcome
          FROM invite_codes WHERE names_entry_id IS NOT NULL ORDER BY created_at DESC LIMIT 500`,
-    ).all() as BoundInvite[]);
+    ).all() as BoundInvite[];
+    // `names_bind_outcome` is what the redeem did, kept as written. A redeem that left the confirmation waiting for a second
+    // admin reads as the confirmation stands now (#2970's review, note 3): seconded since, it was confirmed; revoked before a
+    // second admin came (or the member left), it waits for nothing, so the line says only that they joined (null).
+    const latest = db.prepare(
+        'SELECT needs_second, seconded_at, revoked_at FROM confirmations WHERE member_pubkey = ? AND entry_id = ? ORDER BY confirmed_at DESC LIMIT 1',
+    );
+    return rows.map((r) => (r.outcome === 'awaiting_second' && r.usedBy
+        ? { ...r, outcome: waitingOutcomeNow(latest.get(r.usedBy, r.entryId) as Pick<ConfirmationRow, 'needs_second' | 'seconded_at' | 'revoked_at'> | undefined) }
+        : r));
 }
 
-export function secondConfirmation(actor: string, id: unknown): { id: string; status: ConfirmationStatus } {
+/** A redeem's `awaiting_second`, read against the latest confirmation of that member against that entry. */
+function waitingOutcomeNow(c: Pick<ConfirmationRow, 'needs_second' | 'seconded_at' | 'revoked_at'> | undefined): InviteBindOutcome | null {
+    if (!c) return null;
+    if (c.seconded_at || !c.needs_second) return 'confirmed';
+    return c.revoked_at ? null : 'awaiting_second';
+}
+
+/**
+ * A second admin confirms. A voucher budget the member's invite promised, waiting for this (amend3 §2), lands in the same
+ * transaction (engine/vouchers.ts landAwaitingInviteVoucher, the maker's committee standing read now; never a refusal), and
+ * its notice is told by `tell` once it has committed, with the member's own: the confirmation has taken effect
+ * (engine/credit-notices.ts, the work-off's words where it confirms them to work off a debt).
+ */
+export function secondConfirmation(actor: string, id: unknown, tell?: TellVoucher): { id: string; status: ConfirmationStatus } {
     assertPlainTablesWritable();
     const row = confirmationRow(id);
     if (row.revoked_at) throw new NamesListError(409, 'revoked', word('That confirmation was revoked.'));
@@ -576,25 +662,41 @@ export function secondConfirmation(actor: string, id: unknown): { id: string; st
     if (row.member_pubkey === actor) throw new NamesListError(403, 'self_confirm', word('Another admin confirms you.'));
     const entry = entryRow(row.entry_id);
     if (!entry || !holdersOf(entry.key_id).has(actor)) throw new NamesListError(403, 'no_key', word('You can’t open that entry, so you can’t confirm anyone against it.'));
-    db.transaction(() => {
+    const notices = db.transaction((): (VoucherNotice | undefined)[] => {
         db.prepare("UPDATE confirmations SET seconded_by = ?, seconded_at = strftime('%Y-%m-%dT%H:%M:%fZ', 'now') WHERE id = ?").run(actor, row.id);
         log(actor, 'second', row.entry_id, row.member_pubkey);
         workOffGoesLive(actor, row.member_pubkey, row.id);
+        const voucher = landAwaitingInviteVoucher(row.member_pubkey, row.entry_id);
+        const workingOff = !!db.prepare("SELECT 1 FROM names_debts WHERE work_off_confirmation_id = ? AND repaying_pubkey = ? AND status = 'open'").get(row.id, row.member_pubkey);
+        return [confirmationNotice(row.member_pubkey, row.confirmed_by, workingOff), voucher];
     })();
+    for (const n of notices) if (n) tell?.(n);
     return { id: row.id, status: 'confirmed' };
 }
 
-export function revokeConfirmation(actor: string, id: unknown): { id: string; status: ConfirmationStatus } {
+/**
+ * An admin revokes a confirmation. One that had taken effect tells the member (engine/credit-notices.ts: it gives them no
+ * credit now, and nothing spent is taken back) by `tell` once it has committed; one still waiting for a second admin gave
+ * them nothing, and tells nobody.
+ */
+export function revokeConfirmation(actor: string, id: unknown, tell?: TellVoucher): { id: string; status: ConfirmationStatus } {
     assertPlainTablesWritable();
     const row = confirmationRow(id);
     if (row.revoked_at) throw new NamesListError(409, 'revoked', word('That confirmation was revoked already.'));
-    db.transaction(() => {
+    const wasLive = confirmationStatus(row) === 'confirmed';
+    const notice = db.transaction((): VoucherNotice | undefined => {
         db.prepare("UPDATE confirmations SET revoked_by = ?, revoked_at = strftime('%Y-%m-%dT%H:%M:%fZ', 'now'), revoke_reason = 'admin' WHERE id = ?")
             .run(actor, row.id);
         log(actor, 'revoke', row.entry_id, row.member_pubkey);
         // A work-off confirmation revoked: the repayment flag and the 0 floor end with it (engine/names-debts.ts).
         endWorkOff(actor, row.member_pubkey, row.id);
+        // A budget made from the list ends with the confirmation; room already given stays (engine/vouchers.ts).
+        vouchingAfterRevoke(row.member_pubkey, actor);
+        // A voucher budget an invite promised them, still waiting for a second admin, is not made.
+        endInviteVoucherPromise(row.member_pubkey, actor);
+        return wasLive ? revocationNotice(row.member_pubkey, actor) : undefined;
     })();
+    if (notice) tell?.(notice);
     return { id: row.id, status: 'revoked' };
 }
 
@@ -615,6 +717,7 @@ export function stepBack(member: string, owesPastOrdinaryLine: () => boolean): {
             .run(member, row.id);
         log(member, 'revoke', row.entry_id, member);
         endWorkOff(member, member, row.id);
+        vouchingAfterRevoke(member, member);
         owing = owesPastOrdinaryLine();
         if (owing) db.prepare('UPDATE confirmations SET stepped_back_owing = 1 WHERE id = ?').run(row.id);
     })();
@@ -644,6 +747,8 @@ export function dropNamesListHoldOf(pubkey: string, reason: 'removed' | 'account
     recordDepartedDebt(pubkey, live?.entry_id ?? steppedBackEntryOf(pubkey) ?? null, balance, reason);
     db.prepare(`UPDATE confirmations SET revoked_at = strftime('%Y-%m-%dT%H:%M:%fZ', 'now'), revoke_reason = ?
                 WHERE member_pubkey = ? AND revoked_at IS NULL`).run(reason, pubkey);
+    // A voucher budget an invite promised them, still waiting for a second admin, is not made (plain rows, never a Bean).
+    endInviteVoucherPromise(pubkey, 'node');
     const current = currentGeneration();
     if (current && holdersOf(current.id).has(pubkey)) markDropped(pubkey, current.id);
     dropNamesCopyOf(pubkey);

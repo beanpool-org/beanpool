@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { t, word } from '@beanpool/core';
 import { getListedCommunityByHost } from '../lib/api';
-import { communityFacts, type HomeCommunity } from '../lib/home-cards';
+import { communityFacts, promiseLine, type HomeCommunity } from '../lib/home-cards';
 import type { BeanPoolIdentity } from '../lib/identity';
 import { AskToJoin } from './AskToJoin';
 
@@ -21,12 +21,14 @@ export const ASKED_COMMUNITY_WORDS = {
  * list of communities, and Ask to join it right here. Scrolled into view when it opens. `asked` says whether this browser
  * already holds an open request to an address (Home's remembered knocks), so a request is never sent twice from here.
  */
-export function AskedCommunity({ host, identity, asked, onAsked, onClose }: {
+export function AskedCommunity({ host, identity, asked, onAsked, onClose, forumPicker = false }: {
     host: string;
     identity: BeanPoolIdentity;
     asked: (url: string | null) => boolean;
     onAsked?: () => void;
     onClose: () => void;
+    /** This web app's server is the worldwide community with its forum open: the form offers the asker's posts (AskToJoin). */
+    forumPicker?: boolean;
 }) {
     const [row, setRow] = useState<HomeCommunity | null | 'loading'>('loading');
     const at = useRef<HTMLDivElement>(null);
@@ -43,16 +45,18 @@ export function AskedCommunity({ host, identity, asked, onAsked, onClose }: {
     const listed = row !== 'loading' && row !== null ? row : null;
     const name = listed?.name ?? host;
     const facts = listed ? communityFacts(listed) : '';
+    const promised = listed ? promiseLine(listed) : null;
     return (
         // The ✕'s room is kept beside the name and facts only, so Ask to join's form below has the box's whole width.
         <div ref={at} data-testid="home-find-asked" className="relative mb-2 rounded-xl border-2 border-bp-ink-info p-3">
             <p dir="auto" className="m-0 pr-10 text-base font-bold break-words text-text-primary">{name}</p>
             {facts && <p className="m-0 pr-10 text-sm break-words text-text-primary">{facts}</p>}
+            {promised && <p dir="auto" className="m-0 pr-10 text-sm break-words text-text-primary" data-testid="home-find-asked-promise">{promised}</p>}
             {row !== 'loading' && !listed && (
                 <p role="status" className="m-0 mt-1 pr-10 text-sm break-words text-text-primary">{t(ASKED_COMMUNITY_WORDS.notListed, { name })}</p>
             )}
             {listed && (
-                <AskToJoin community={listed} identity={identity} asked={asked(listed.url)} onAsked={onAsked} testId="home-find-asked-ask" />
+                <AskToJoin community={listed} identity={identity} asked={asked(listed.url)} onAsked={onAsked} forumPicker={forumPicker} testId="home-find-asked-ask" />
             )}
             <button type="button" onClick={onClose} aria-label={t(ASKED_COMMUNITY_WORDS.close)} data-testid="home-find-asked-close"
                 className="absolute top-1 right-1 w-11 h-11 rounded-full bg-transparent border-0 text-lg text-text-primary cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-bp-ink-info">

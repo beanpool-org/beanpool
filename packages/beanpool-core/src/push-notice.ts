@@ -62,6 +62,55 @@ export function knockSwitchShown(features: { door?: unknown; knocks?: unknown } 
     return features?.knocks !== false && features?.door !== 'admins';
 }
 
+/**
+ * Whether a community sends `market.asked` (DESIGN-cold-start-trades-fable.md §2.1, slice N3): a local community with
+ * Beans on, never the global one, which gets the Asked near you card and not the buzz. The server's own rule, which it
+ * says to the apps as `features.askedPush` ({@link askedPushOn}).
+ */
+export function askedPushSent(profile: unknown, beans: unknown): boolean {
+    return profile === 'local' && beans === true;
+}
+
+/**
+ * Whether the community a member is in tells them when a neighbour asks for something they starred: only where its
+ * features say `askedPush` (a server from before slice N3 says nothing, sends no such push and takes no `notify_asked`).
+ * Both apps read it: the What are you into? card says so only here ({@link ASKED_PUSH_WORDS}.interestsNote), and Settings →
+ * Notifications shows its switch only here.
+ */
+export function askedPushOn(features: object | null | undefined): boolean {
+    return (features as { askedPush?: unknown } | null | undefined)?.askedPush === true;
+}
+
+/** The words both apps show for the `market.asked` push (design §2.1): the card's sentence and the Settings switch. */
+export const ASKED_PUSH_WORDS = {
+    /**
+     * What are you into?'s note where the community sends the push, and only while the device allows notifications: off,
+     * the note drops its promise (notify-ask.ts notifyInterestsPromise, slice N2b's true line).
+     */
+    interestsNote: word("Tap a few. What you star comes first here and in the Market, and we'll tell you when a neighbour asks for it."),
+    /** Settings → Notifications: the switch's name (and its label for a screen reader). */
+    switchName: word("When a neighbour asks for something I'm into"),
+    /** …and its line. */
+    switchLine: word("At most once a day, and only for what you've starred"),
+} as const;
+
+/**
+ * Whether the community a member is in tells them when someone posts a new event (`event.new`, new-event-push.ts): only
+ * where its features say `newEventPush` (a server from before slice NEa says nothing, sends no such push and takes no
+ * `notify_new_events`). Settings → Notifications shows its switch only here (slice NEb).
+ */
+export function newEventPushOn(features: object | null | undefined): boolean {
+    return (features as { newEventPush?: unknown } | null | undefined)?.newEventPush === true;
+}
+
+/** The words both apps show for the `event.new` push's switch in Settings → Notifications (slice NEb). */
+export const NEW_EVENT_PUSH_WORDS = {
+    /** The switch's name (and its label for a screen reader). */
+    switchName: word('When someone posts a new event'),
+    /** …and its line. */
+    switchLine: word('At most once a day, and only for events open to everyone here'),
+} as const;
+
 /** Where the app goes for a notice whose details it can't fetch: the tab its kind belongs to. */
 export type PushNoticeTab = 'home' | 'market' | 'chats' | 'settings' | 'people';
 
@@ -88,13 +137,32 @@ export const PUSH_NOTICE_KINDS = {
     // To that member when an admin takes down their reply (server decisions-engine.ts adminHideReply): its details open the
     // vote, where the admin's reason stands in the reply's place.
     'account.reply-taken-down': { body: word('An admin took down your reply on a vote about your account. Open BeanPool to read why.'), tab: 'home' },
+    // A removal jury (server decisions-engine.ts, DESIGN-removal-jury-fable.md §4, §7; slice J2b). Each names nobody, not
+    // even the community, and its details open Commons, Decide. To each member seated on one, at the draw or in a seat
+    // that came free: they answer within three days (JURY_ANSWER_HOURS), Serve or Step aside, or the seat goes on.
+    'decision.jury': { body: word('You were drawn for a jury in your community. Open BeanPool within three days to serve or step aside.'), tab: 'home' },
+    // The same to one seated with less than two days of the vote left (JURY_LATE_SEAT_HOURS): told so.
+    'decision.jury-late': { body: word('You were drawn for a jury in your community, and its vote closes in less than two days. Open BeanPool to serve or step aside.'), tab: 'home' },
+    // To a seated juror with no answer two days after being seated (JURY_REMINDER_HOURS).
+    'decision.jury-reminder': { body: word('A jury you were drawn for is waiting for your answer. Answer within a day, or your seat goes to the next member drawn.'), tab: 'home' },
+    // To every seated juror who hasn't voted, on the vote's sixth day (JURY_LAST_DAY_AFTER_DAYS).
+    'decision.jury-last-day': { body: word("A jury you're on closes in about a day. Open BeanPool to vote."), tab: 'home' },
+    // To every seated juror when the member the jury is deciding about answers the case (design §7).
+    'decision.jury-reply': { body: word('The member your jury is deciding about has answered the case. Open BeanPool to read it.'), tab: 'home' },
     'market.request': { body: word('Someone answered one of your listings.'), tab: 'market' },
+    // To members who starred the category of a neighbour's new Need (server engine/asked-push.ts; cold start N3): at most
+    // one a day each, only where the community says `askedPush`. It names nobody and no listing; its details open the Need.
+    'market.asked': { body: word("Someone in your community asked for something you're into."), tab: 'market' },
     'market.answer': { body: word('There is news on one of your requests.'), tab: 'market' },
     'market.listing': { body: word('There is news on one of your listings.'), tab: 'market' },
     'trade.update': { body: word('There is news on one of your trades.'), tab: 'market' },
     'review.new': { body: word('You have a new review.'), tab: 'market' },
     'event.reminder': { body: word("An event you're going to starts soon."), tab: 'market' },
     'event.update': { body: word("There is news about an event you're going to."), tab: 'market' },
+    // To the members of a local community when someone posts an event for all of them (server engine/event-new-push.ts;
+    // notifications amend2 slice NEa): at most one a day each, under its own switch. It names nothing; its details open the
+    // event.
+    'event.new': { body: word('There is a new event in your community.'), tab: 'market' },
     'community.notice': { body: word('Your community has a notice for you.'), tab: 'home' },
     'community.near': { body: word('A community has started near you.'), tab: 'home' },
     // To the people a place circle holds, as it forms or takes them in, and when one of them says they're starting one
@@ -104,6 +172,21 @@ export const PUSH_NOTICE_KINDS = {
     // notifyKnockReceived). People, whose Invites list holds the request. The asker's "answered" notice is no push: their
     // phone posts it from its own background check (apps/native utils/sync-notices.ts), since no community has their token.
     'community.knock': { body: word('Someone asked to join your community.'), tab: 'people' },
+    // To the member whose link shared outside a request to join came with (server engine/knocks.ts notifyKnockReceived,
+    // shared-listing door A3), instead of the plain one: no name and no listing. Its details open their Shared outside,
+    // where that link's row counts who asked. The listing's author is told nothing.
+    'community.knock-shared': { body: word('Someone asked to join after a listing you shared.'), tab: 'settings' },
+    // To a member whose ask to invite someone was answered (server engine/invite-asks.ts). Never the code, the reason or a name.
+    'community.invite-ask': { body: word('An admin answered your ask to invite someone.'), tab: 'people' },
+    // Local knowledge's waiting list (server engine/knowledge-drafts.ts, slice K3). Home, where Learn opens: to a community's
+    // owners and admins when a member suggests a page (no name and no title here; its details name both), and to the
+    // member when one of them answers it (never the answer, the reason or who answered).
+    'community.knowledge': { body: word('A member suggested local knowledge for you to check.'), tab: 'home' },
+    'community.knowledge-answer': { body: word('Your local knowledge suggestion has an answer.'), tab: 'home' },
+    // To the browser that asked to join and tapped "Tell me when they answer" on the waiting page, when a member says yes (server
+    // engine/knocks.ts approveKnock; web push W1). A decline sends nothing: it reads as waiting, by design. Home: the waiting
+    // page, which reads the request's own status and offers Join.
+    'join.answered': { body: word('A community answered your request to join.'), tab: 'home' },
     'account.recovery-started': { body: word("Someone is trying to recover your account. If this isn't you, open BeanPool and stop it."), tab: 'settings' },
     'account.restored': { body: word("Your account was just restored on another device. If that wasn't you, open BeanPool now."), tab: 'settings' },
     // To the old phone when an admin makes a re-key code (server engine/member-wizards.ts issueRekeyCode): the one sign a
@@ -113,6 +196,19 @@ export const PUSH_NOTICE_KINDS = {
     // is getting the SAME key back on a new phone from the copy the member keeps with their community (vault rethink VR3).
     // Generic: no community, no admin, no code. Its release is told as `account.restored`.
     'account.bring-back-started': { body: word("An admin is bringing your account back on a new phone. If you still have this phone and didn't ask for this, tell an owner now."), tab: 'settings' },
+    // The forum (server engine/forum-notices.ts, slice F5; DESIGN-forums-fable.md §9), under the member's Forum switch
+    // (`notify_forum`). Chats: the Forum is a switch at the top of the Chat tab. No title, name, section or count here; the
+    // bell holds them. A reply in a topic they follow: one push for a topic until they open it, later replies fold into
+    // that one bell row. Mentioned or quoted: at most one push an hour from the same person.
+    'forum.reply': { body: word('There is a new reply in a topic you follow.'), tab: 'chats' },
+    'forum.mention': { body: word('You were mentioned in the forum.'), tab: 'chats' },
+    // To the community's moderators when a new member's first topic waits (engine/forum-first-look.ts), and to its writer
+    // when a moderator answers it or 30 days pass without a look. Never who answered or why: that is in the bell.
+    'forum.first-look': { body: word('A first topic is waiting for a look.'), tab: 'chats' },
+    'forum.first-look-answer': { body: word('Your first topic has an answer.'), tab: 'chats' },
+    // To an answer's writer when an owner or admin asks them to make it a Learn page (engine/forum-learn.ts, slice F9, §10.3): a
+    // bell row with the button, sent with no push. The row names who asked and the topic; never the answer's words.
+    'forum.learn-ask': { body: word('You were asked to make your answer a Learn page.'), tab: 'chats' },
     'owner.standby': { body: word("Your community's standby server needs you."), tab: 'settings' },
     'owner.alert': { body: word("Your community's server needs you."), tab: 'settings' },
 } as const satisfies Record<string, { body: string; tab: PushNoticeTab }>;

@@ -10,13 +10,14 @@
  */
 import React from 'react';
 import { StyleSheet, Text, View, Platform, TouchableOpacity } from 'react-native';
+// Static colours: the default of the `colors` prop. Settings passes its set; welcome.tsx (the backup step) passes none, so it draws light there in dark today. Passing welcome's colours changes Classic dark, which colour themes T2 does not do: left for a slice that looks at it in dark.
 import { colors as lightColors, type AppColors } from '../constants/colors';
 import type { Protection } from '../utils/protection-state';
 import { GoogleButton, AppleButton, FacebookButton } from './SsoButton';
 import { SSO_PROVIDER_NAMES as PROVIDER_NAMES, type SsoProvider } from '../utils/sso-providers';
 import { NO_WORDS_WAY_BACK, SSO_WORDS_NOTE } from '../utils/no-words-copy';
 import { hasVault, type SignInCopies } from '../utils/vault-config';
-import { t, tn, word } from '@beanpool/core';
+import { SIGN_IN_REFRESH_WORDS, t, tn, word } from '@beanpool/core';
 import { welcomeLineWords } from './welcome/welcome-lines';
 import { WhoCanOpen } from './WhoCanOpen';
 import { CopyCommunitiesTick } from './CopyCommunitiesTick';
@@ -42,7 +43,7 @@ export const SIGN_IN_COPY_WORDS_ONLY = word('If you would rather nobody but you 
  * Behind "Who can open it ›" under the sign-in row (SIGN_IN_ROW), before a sign-in is linked as well as after.
  */
 export const VAULT_COPY_OPENERS =
-    word("BeanPool's key vault, a small server in Iceland, keeps the copy of your account that your sign-in opens. BeanPool can open these copies: for now one person, BeanPool's founder, looks after the vault, and it is moving to three people in different countries, two of whom must act together. The company that hosts it can read its memory while it runs. A court could order a copy opened, and anyone who takes over your sign-in account could get in.");
+    word("BeanPool's key vault, a separate server outside any community, keeps the copy of your account that your sign-in opens. BeanPool can open these copies: for now one person, BeanPool's founder, looks after the vault, and it is moving to three people in different countries, two of whom must act together. The company that hosts it can read its memory while it runs. A court could order a copy opened, and anyone who takes over your sign-in account could get in.");
 
 /**
  * Above the sign-in buttons, in a build without a key vault: the community's server keeps the whole copy (single blob), so
@@ -68,8 +69,8 @@ export const SIGN_IN_ROW = {
     title: word('A sign-in you link'),
     bringsBack: word('Google or Facebook brings your account back on a new phone.'),
     bringsBackIos: word('Google, Apple or Facebook brings your account back on a new phone.'),
-    vaultKeeps: word("BeanPool's key vault, a small server in Iceland, keeps a locked copy of your key and 12 words for it."),
-    vaultKeepsKey: word("BeanPool's key vault, a small server in Iceland, keeps a locked copy of your key for it."),
+    vaultKeeps: word("BeanPool's key vault, a separate server outside any community, keeps a locked copy of your key and 12 words for it."),
+    vaultKeepsKey: word("BeanPool's key vault, a separate server outside any community, keeps a locked copy of your key for it."),
     whoCanOpen: word('The people who look after the vault can open that copy, and so can anyone who gets into your sign-in account.'),
     wait: word("It takes a day, or less if another phone of yours says it's you."),
     /** Was SSO_GROUP_NOTE's first sentence; its second ("brings your account back on a new phone") is the row's first. */
@@ -85,6 +86,8 @@ export const SIGN_IN_ROW = {
 export const NO_COPIES_ROW = {
     title: word('🔑 Your 12 words are your way back here'),
     keepsNone: word("This community keeps no copies of members' accounts and doesn't use BeanPool's key vault, so no sign-in can be linked here."),
+    /** keepsNone in a build without a key vault (every build until the vault is live): the vault isn't named where it isn't running (28 Nov 2026). */
+    keepsNoneNoVault: word("This community keeps no copies of members' accounts, so no sign-in can be linked here."),
     keepWords: word('Keep your 12 words written down: without them, an admin can only move your Beans and name to a new key.'),
     noWords: word('This phone has no 12 words: if you lose it, an admin can only move your Beans and name to a new key.'),
     yoursStay: word('A copy you made before, here or in another community, is still yours until you remove it.'),
@@ -125,10 +128,12 @@ export function KeeperProtectionPanel({
     onDisconnectSso,
     hasWords,
     waysBack = false,
+    rowAlone = false,
     colors = lightColors,
     listCommunitiesFor,
     listShown = false,
     onListShown,
+    refreshSso = [],
 }: {
     protection: Protection;
     /**
@@ -137,6 +142,13 @@ export function KeeperProtectionPanel({
      * second time; the panel is the sign-in row alone. Safety Backup leaves it off.
      */
     waysBack?: boolean;
+    /**
+     * The join's way back (welcome.tsx, onboarding slice S4): once "Link a sign-in" is tapped, the sign-in row alone, in any
+     * build, with or without a key vault. The step's own title and sentence already say what a way back is, so the panel does
+     * not open again with "your 12 words are your primary recovery". Only where no sign-in covers the account yet and the
+     * phone holds the words, as `waysBack`'s row alone; everything else draws as before.
+     */
+    rowAlone?: boolean;
     /** The drawn theme's colours. Settings passes them; welcome, which is light throughout, keeps the default. */
     colors?: AppColors;
     /**
@@ -178,6 +190,13 @@ export function KeeperProtectionPanel({
      */
     listShown?: boolean;
     onListShown?: (on: boolean) => void;
+    /**
+     * Account Protection only (recovery S4): the connected sign-ins whose copy at the community its server can't find from
+     * the sign-in alone yet (@beanpool/core signInsToRefresh of the community's own answer). Each gets one Refresh, in
+     * place of Connect again, on a phone with or without the 12 words: it is the same Connect (`onProtectSso`), which makes
+     * that sign-in's copy again with its find hash. Never at the vault, whose copies aren't the community's.
+     */
+    refreshSso?: readonly string[];
 }): React.JSX.Element {
     const styles = stylesFor(colors);
     const enrolledSso = protection.enrolledSso ?? [];
@@ -197,7 +216,7 @@ export function KeeperProtectionPanel({
     // Account Protection's sign-in row on its own: the words row above it already says what the words are. Only in a build
     // with a key vault, whose Account Protection puts the words first, at the vault or at a community that keeps copies
     // itself (its rule): a build without one draws the panel as it always did.
-    const rowOnly = waysBack && hasVault() && !covered && hasWords;
+    const rowOnly = ((waysBack && hasVault()) || rowAlone) && !covered && hasWords;
 
     // This community keeps no copies: the words are the way back here, and nothing is offered (NO_COPIES_ROW).
     if (mode === 'none') {
@@ -205,7 +224,7 @@ export function KeeperProtectionPanel({
             <View style={[styles.panel, styles.wordsOnly]} testID="no-copies-row">
                 <Text style={styles.heading} accessibilityRole="header">{t(NO_COPIES_ROW.title)}</Text>
                 <Text style={styles.body}>
-                    <Text>{t(NO_COPIES_ROW.keepsNone)}</Text>{' '}
+                    <Text>{hasVault() ? t(NO_COPIES_ROW.keepsNone) : t(NO_COPIES_ROW.keepsNoneNoVault)}</Text>{' '}
                     <Text>{hasWords ? t(NO_COPIES_ROW.keepWords) : t(NO_COPIES_ROW.noWords)}</Text>
                 </Text>
                 <Text style={styles.footnote}>{t(NO_COPIES_ROW.yoursStay)}</Text>
@@ -260,6 +279,7 @@ export function KeeperProtectionPanel({
 
                 {allProviders.map((prov) => {
                     const isConnected = enrolledSso.includes(prov);
+                    const toRefresh = isConnected && !atVault && refreshSso.includes(prov);
                     if (isConnected) {
                         return (
                             <View key={prov} style={styles.providerConnectedRow}>
@@ -286,7 +306,19 @@ export function KeeperProtectionPanel({
                                     community) with a fresh one, which carries the 12 words: the way to add them to a
                                     copy made without them. Pointless on a phone without words. */}
                                 <View style={styles.providerActions}>
-                                    {hasWords && (
+                                    {/* Refresh (recovery S4) is this same Connect, offered once, for a copy the server can't
+                                        find from the sign-in yet; with it, Connect again would be a second button doing the same. */}
+                                    {toRefresh ? (
+                                        <TouchableOpacity
+                                            testID={`refresh-${prov}`}
+                                            style={styles.reconnectBtn}
+                                            onPress={() => protect(prov)}
+                                            accessibilityRole="button"
+                                            accessibilityLabel={t(SIGN_IN_REFRESH_WORDS.label, { provider: PROVIDER_NAMES[prov] })}
+                                        >
+                                            <Text style={styles.reconnectText}>{t(SIGN_IN_REFRESH_WORDS.button)}</Text>
+                                        </TouchableOpacity>
+                                    ) : hasWords && (
                                         <TouchableOpacity
                                             style={styles.reconnectBtn}
                                             onPress={() => protect(prov)}
@@ -307,6 +339,7 @@ export function KeeperProtectionPanel({
                                         </TouchableOpacity>
                                     )}
                                 </View>
+                                {toRefresh && <Text style={styles.refreshLine}>{t(SIGN_IN_REFRESH_WORDS.line)}</Text>}
                             </View>
                         );
                     }
@@ -537,6 +570,13 @@ const make = (colors: AppColors) => StyleSheet.create({
         fontSize: 12,
         fontWeight: '600',
         color: colors.feedback.success.fg,
+    },
+    // Its own line under the sign-in's name and buttons (the row wraps), at any width and a 1.3x font.
+    refreshLine: {
+        flexBasis: '100%',
+        fontSize: 12,
+        lineHeight: 16,
+        color: colors.text.secondary,
     },
     // Wraps in the column at any width: no fixed height, no numberOfLines, so 320dp at a 1.3x font cuts nothing off.
     copyOpeners: {

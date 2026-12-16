@@ -1,16 +1,17 @@
 import React, { useState, useEffect, useCallback, useMemo, useRef } from 'react';
 import { MemberAvatar } from '../../components/MemberAvatar';
 import { AddedYouLines } from '../../components/AddedYouLines';
-import { View, Text, StyleSheet, FlatList, Pressable, Image, ActivityIndicator, Platform, DeviceEventEmitter } from 'react-native';
+import { View, Text, StyleSheet, FlatList, Pressable, Image, ActivityIndicator, Platform, DeviceEventEmitter, Modal, Switch } from 'react-native';
 import { MaterialCommunityIcons } from '@expo/vector-icons';
-import { askCanVouch, getDb, getFriendsLocal, addFriendLocal, removeFriendLocal, createConversationApi } from '../../utils/db';
+import { getDb, getFriendsLocal, addFriendLocal, removeFriendLocal, createConversationApi } from '../../utils/db';
 import { getBlockedUsers, BLOCKLIST_UPDATED_EVENT } from '../../utils/blocklist';
 import { useIdentity } from '../IdentityContext';
 import { buildSignedHeaders } from '../../utils/crypto';
 import { makeOfflineTicket } from '../../utils/member-statements';
 import { fetchMembership } from '../../utils/membership-probe';
 import QRCode from 'react-native-qrcode-svg';
-import { TextInput, Alert, ScrollView, Share, Keyboard } from 'react-native';
+import { TextInput, ScrollView, Share, Keyboard } from 'react-native';
+import { Alert } from '../../utils/keyboard-alert';
 import { KeyboardAvoidingView, KeyboardAwareScrollView } from 'react-native-keyboard-controller';
 import { useTabRetapScrollTop } from '../../components/PageTitle';
 import AsyncStorage from '@react-native-async-storage/async-storage';
@@ -21,14 +22,23 @@ import { normaliseInviteCode, redeemTargetUrl } from '../../utils/invite-parser'
 import { palette } from '../../constants/colors';
 import { useTheme, useStyles } from '../ThemeContext';
 import { initialPeopleView, isPeopleView, type PeopleView } from '../../utils/talk-views';
+import { unbreakable } from '../../utils/unbreakable';
 import { useNodeProfile } from '../../utils/use-node-profile';
 import { useShowcaseModeOnceKnown } from '../../utils/use-reader-features';
 import { LocalCommunityMark, ExampleHeader } from '../../components/showcase/LocalCommunityMark';
 import { sampleInvites, sampleInviteTree } from '../../components/showcase/sample-screens';
-import { INVITE_VOUCH_WORDS, LOCAL_COMMUNITY_LINES, formatDate, formatNumber, inviteVouchRefusalWords, offersInviteVouch, t, tn, word, type VouchLevel, type WordKey } from '@beanpool/core';
-import { InviteVouchChoice } from '../../components/InviteVouchChoice';
+import { LOCAL_COMMUNITY_LINES, MEMBER_SORT_WORDS, billsOn, formatDate, formatNumber, inviteBillAfter, inviteBillAnswerOf, inviteBillToSend, inviteRevokeWords, inviteShareText, isBusyAnswer, listWithInvite, BUSY_CODE, offersInviteAsk, shareAddress, t, tn, word, vouchPresets, type InviteBillAnswer, type InviteBillHeld, type InviteRowSource, type MemberSort, type WaitingVoucherRow, type WordKey } from '@beanpool/core';
+import { fetchPeekCommunityName } from '../../utils/peek';
+import { shareCommunityName } from '../../utils/invite-share-name';
 import { Sentence } from '../../components/Sentence';
-import { invitesOn, membersByKey } from '../../utils/node-profile';
+import { beansOn, invitesOn, membersByKey } from '../../utils/node-profile';
+import { askMyVouching, rereadMyVouching, type MyVouching } from '../../utils/vouchers';
+import { VouchPresetChoice } from '../../components/VouchPresetChoice';
+import { InviteBillFold } from '../../components/InviteBillFold';
+import { InviteNamesBoxes, useInviteNames, useRoleOnInvites } from '../../components/InviteNamesBoxes';
+import { InviteMadeCard, PendingInvites } from '../../components/InviteRows';
+import { useContactInviteNames } from '../../utils/use-contact-invite-names';
+import { offersNamesBoxes, inviteNotMadeWords } from '../../utils/invite-names';
 import {
     guestDoorButton, guestDoorText, guestDoorLabel, guestNoInvitesText, communityLinkMessage, invitesOffRefusal, bringSomeoneHereText, onlyAdminsInvite, mayInviteHere,
     mayMakeOfflineTicket, adminsOnlyText, adminsOnlyRefusal, pausedRefusal, offlineTicketRefusal, type InviteRole,
@@ -41,16 +51,30 @@ import { joinAnotherCommunity, joinedNudge, PROTECT_REDIRECT, HOME_REDIRECT } fr
 import { joinedNudgeWords } from '../../utils/joined-nudge-words';
 import { copiesAtFor } from '../../utils/copies-rule';
 import { WantsToJoin } from '../../components/WantsToJoin';
+import { AskAnAdmin, InviteAsksToAnswer } from '../../components/InviteAsks';
 import { MyJoinRequests } from '../../components/MyJoinRequests';
 import { communitySwitched } from '../../utils/community-switch';
+import { whileCommunityMoves, writeCommunityAddress } from '../../utils/community-move-lock';
 import { lookUpMembers, lookUpSpentKind, nearPath, searchPath } from '../../utils/members-lookup';
 import { readNearbyAreaCopy } from '../../utils/nearby-area';
 import { communityListEmpty, communityListNote, joinedWords, type CommunityListNote } from '../../utils/community-list-note';
 import { signedRequestWords } from '../../components/signed-request-lines';
 import { welcomeLineWords } from '../../components/welcome/welcome-lines';
+import { DoorRuleLine } from '../../components/DoorRuleLine';
+import { SafeAreaView } from 'react-native-safe-area-context';
+import { fetchVouchers, type VoucherSummaryRow, type VoucherSettings, type VoucherCandidates } from '../../utils/names-list';
+import { VoucherCard } from '../../components/VoucherCard';
+import { VouchersBlock } from '../../components/VouchersBlock';
+import { MakeVoucherSheet } from '../../components/MakeVoucherSheet';
+import { CreditList } from '../../components/CreditList';
+import { useCreditGiver } from '../../utils/use-credit-giver';
+import { CREDIT_FILTERS, type CreditFilter } from '../../utils/credit-view';
+import { usePeopleVisitEnds } from '../../utils/people-visit';
+import { useShowCredit } from '../../utils/use-show-credit';
+import { useCommunityOnline, ONLINE_RETRY_MS } from '../../utils/use-community-online';
 
 type SubView = PeopleView;
-type SortOption = 'newest' | 'name' | 'friends' | 'trusted' | 'active';
+type SortOption = MemberSort;
 
 const MEMBER_ROW_HEIGHT = 66;
 
@@ -60,19 +84,27 @@ const PANE_WORDS: Readonly<Record<'friends' | 'community', WordKey>> = {
     community: word('🏘️ Community'),
 };
 
-/** The community list's sorts: word() keys, shown through t(). */
+/** The community list's sorts: their words are core's (MEMBER_SORT_WORDS, shown through t()), one set with the web's. */
 const SORT_OPTIONS: ReadonlyArray<{ key: SortOption; icon: string; label: WordKey }> = [
-    { key: 'newest', icon: 'clock-outline', label: word('Newest', 'member sort') },
-    { key: 'name', icon: 'sort-alphabetical-ascending', label: word('Name', 'member sort') },
-    { key: 'friends', icon: 'account-heart-outline', label: word('Friends', 'member sort') },
-    { key: 'trusted', icon: 'shield-star-outline', label: word('Trusted', 'member sort') },
-    { key: 'active', icon: 'lightning-bolt', label: word('Active', 'member sort') },
+    { key: 'newest', icon: 'clock-outline', label: MEMBER_SORT_WORDS.newest },
+    { key: 'name', icon: 'sort-alphabetical-ascending', label: MEMBER_SORT_WORDS.name },
+    { key: 'friends', icon: 'account-heart-outline', label: MEMBER_SORT_WORDS.friends },
+    { key: 'trusted', icon: 'shield-star-outline', label: MEMBER_SORT_WORDS.trusted },
+    { key: 'active', icon: 'lightning-bolt', label: MEMBER_SORT_WORDS.active },
 ];
 
 /** A date in the member's language, as core writes dates ("3 Oct 2026"); nothing for one it can't read. */
 function dateWords(iso: string | null | undefined, pattern: 'day-month' | 'day-month-year'): string {
     const d = iso ? new Date(iso) : null;
     return d && Number.isFinite(d.getTime()) ? formatDate(d, pattern) : '';
+}
+
+/**
+ * A bill's own id (slice B3): 32 random hex digits, from the getRandomValues utils/crypto.ts makes sure this phone has. One per
+ * exact bill (core inviteBillToSend), so a second tap after a lost answer is the same bill on the node, and an edit a new one.
+ */
+function newBillId(): string {
+    return Array.from(globalThis.crypto.getRandomValues(new Uint8Array(16)), (b) => b.toString(16).padStart(2, '0')).join('');
 }
 
 export default function PeopleScreen() {
@@ -88,7 +120,9 @@ export default function PeopleScreen() {
         // "🏘️ Community" is ~96 dp at 11 sp × 1.3, more than the ~94 dp a third of 320 dp gives it.
         pill: { flexGrow: 1, flexShrink: 1, paddingVertical: 10, paddingHorizontal: 2, alignItems: 'center', borderRadius: 12, marginHorizontal: 2 },
         pillActive: { backgroundColor: colors.surface.subtle, shadowColor: '#000', shadowOffset: { width: 0, height: 1 }, shadowOpacity: 0.05, shadowRadius: 2, elevation: 1, borderWidth: 1, borderColor: colors.border.default },
-        pillText: { fontSize: 11, fontWeight: '600', color: colors.text.secondary },
+        // The name's box is the pill's whole width (stretch), not just its own words' measured width, so a fraction of a dp
+        // between how Android measures the words and how it draws them comes out of the pill's spare room, never the words.
+        pillText: { alignSelf: 'stretch', fontSize: 11, fontWeight: '600', color: colors.text.secondary },
         pillTextActive: { color: colors.text.body, fontWeight: '800' },
         
         emptyContainer: { flex: 1, alignItems: 'center', justifyContent: 'center', padding: 32 },
@@ -122,17 +156,15 @@ export default function PeopleScreen() {
         sortPillText: { fontSize: 11, fontWeight: '600', color: colors.text.secondary },
         sortPillTextActive: { color: colors.text.inverse },
 
+        creditSwitchRow: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: 12, minHeight: 48, paddingHorizontal: 16, paddingTop: 8, backgroundColor: colors.surface.app },
+        creditSwitchLabel: { flex: 1, fontSize: 15, fontWeight: '700', color: colors.text.heading },
+        creditDoor: { minHeight: 48, justifyContent: 'center', paddingVertical: 8, marginBottom: 12 },
+        creditDoorText: { fontSize: 14, fontWeight: '700', color: colors.brand.primary },
         sectionHeader: { fontSize: 20, fontWeight: '800', color: colors.text.heading, marginBottom: 6 },
         sectionDesc: { fontSize: 13, color: colors.text.secondary, marginBottom: 20, lineHeight: 18 },
         input: { backgroundColor: colors.surface.card, borderWidth: 1, borderColor: colors.border.strong, padding: 16, borderRadius: 12, fontSize: 15, fontWeight: '500', marginBottom: 16, color: colors.text.heading },
         btnGenerate: { backgroundColor: colors.brand.fill, padding: 16, borderRadius: 12, alignItems: 'center', marginBottom: 24, shadowColor: colors.brand.dark, shadowOffset: { width: 0, height: 4 }, shadowOpacity: 0.3, shadowRadius: 6, elevation: 4 },
         btnGenerateText: { color: colors.text.inverse, fontSize: 15, fontWeight: 'bold' },
-
-        qrCard: { backgroundColor: theme === 'dark' ? colors.surface.subtle : palette.green50, borderWidth: 2, borderColor: colors.brand.primary, borderRadius: 16, padding: 20, alignItems: 'center', marginBottom: 24 },
-        qrTitle: { color: theme === 'dark' ? colors.text.body : colors.brand.primary, fontSize: 14, fontWeight: '600', marginBottom: 16 },
-        qrBox: { backgroundColor: colors.surface.card, padding: 16, borderRadius: 12, shadowColor: '#000', shadowOffset: { width: 0, height: 2 }, shadowOpacity: 0.05, shadowRadius: 4, elevation: 2, marginBottom: 16 },
-        btnCopyQR: { backgroundColor: colors.surface.card, borderWidth: 1, borderColor: colors.border.strong, paddingVertical: 12, paddingHorizontal: 24, borderRadius: 10 },
-        btnCopyQRText: { color: colors.text.body, fontSize: 14, fontWeight: '700' },
 
         pendingHeader: { fontSize: 12, fontWeight: '800', color: colors.text.muted, marginBottom: 12, letterSpacing: 1 },
         pendingCard: { backgroundColor: colors.surface.card, borderWidth: 1, borderColor: colors.border.default, borderRadius: 14, padding: 14, marginBottom: 10, flexDirection: 'row', alignItems: 'center', shadowColor: '#000', shadowOffset: { width: 0, height: 1 }, shadowOpacity: 0.03, shadowRadius: 3, elevation: 1 },
@@ -140,6 +172,9 @@ export default function PeopleScreen() {
         pendingCode: { fontSize: 13, fontFamily: 'monospace', color: colors.text.heading, fontWeight: '600' },
         btnCopySmall: { backgroundColor: colors.surface.subtle, borderWidth: 1, borderColor: colors.border.default, paddingVertical: 6, paddingHorizontal: 12, borderRadius: 8, marginLeft: 12 },
         btnCopySmallText: { fontSize: 12, fontWeight: '600', color: colors.text.secondary },
+        btnCopyQR: { backgroundColor: colors.surface.card, borderWidth: 1, borderColor: colors.border.strong, paddingVertical: 12, paddingHorizontal: 24, borderRadius: 10 },
+        btnCopyQRText: { color: colors.text.body, fontSize: 14, fontWeight: '700' },
+
 
         // Friend-specific styles
         friendChip: { fontSize: 10, fontWeight: '800', color: colors.feedback.warning.fg, backgroundColor: theme === 'dark' ? colors.feedback.warning.bg : palette.amber50, paddingHorizontal: 6, paddingVertical: 2, borderRadius: 8, overflow: 'hidden', flexShrink: 0 },
@@ -173,19 +208,33 @@ export default function PeopleScreen() {
         },
     }));
 
-    const params = useLocalSearchParams<{ view?: string }>();
+    const params = useLocalSearchParams<{ view?: string; from?: string; credit?: string; voucher?: string }>();
     const [view, setView] = useState<SubView>(initialPeopleView(params.view));
     const [keyboardHeight, setKeyboardHeight] = useState(0);
+    // A notice ("someone asked to join": the push, or the app's own copy of it) opened this screen. Taken
+    // from the route once and cleared from it, so it doesn't outlive this visit: it ends when the member picks another pill
+    // or leaves the tab (WantsToJoin says "nobody is waiting" only for a visit a notice began).
+    const [fromNotice, setFromNotice] = useState(params.from === 'notice');
+    // Which notice tap this is. People is a tab and stays mounted, and so does Wants to join while Invites is the last view, so
+    // it would show the list it read last time: "nobody is waiting" over an old, empty list while someone is. Each tap starts
+    // Wants to join over (it is keyed on this), from a fresh read, with nothing kept from the visit before (an answer given there).
+    const [noticeVisit, setNoticeVisit] = useState(0);
 
     useEffect(() => {
         if (isPeopleView(params.view)) setView(params.view);
     }, [params.view]);
 
     useEffect(() => {
+        if (params.from !== 'notice') return;
+        setFromNotice(true);
+        setNoticeVisit(n => n + 1);
+        router.setParams({ from: undefined });
+    }, [params.from]);
+    useFocusEffect(useCallback(() => () => setFromNotice(false), []));
+
+    useEffect(() => {
         const sub = DeviceEventEmitter.addListener('set_people_view', (data) => {
             if (data && data.view && ['friends', 'community', 'invites'].includes(data.view)) {
-                // The +person button comes here: the screen opens on None, whatever was picked before.
-                if (data.view === 'invites') setVouchLevel(null);
                 setView(data.view as SubView);
                 router.setParams({ view: data.view });
             }
@@ -203,23 +252,51 @@ export default function PeopleScreen() {
     const [generating, setGenerating] = useState(false);
     const [intendedFor, setIntendedFor] = useState('');
     const [newCode, setNewCode] = useState('');
-    // A vouch on this invite (InviteVouchChoice): None each time the screen opens and after each invite.
-    const [vouchLevel, setVouchLevel] = useState<VouchLevel | null>(null);
-    const [canVouch, setCanVouch] = useState(false);
+    // What the invite just made is for and carries, for the card under Generate. The form folds behind "Make another invite" once
+    // an invite is made, so a second code is a deliberate tap (Marty, 10 Nov: a plain invite was made beside the bound one).
+    const [madeCard, setMadeCard] = useState<{ who: string | null; invite: InviteRowSource } | null>(null);
+    const [makeAnother, setMakeAnother] = useState(false);
+    // Pending is open with an invite bound to a names-list entry in it: the names list is opened to read that name.
+    // Pending is open with a bound invite in it, and the Vouchers block has a waiting row: either reads a name from the list.
+    const [pendingNeedsList, setNeedList] = useState(false);
+    const [waitingNeedsList, setWaitingNeedsList] = useState(false);
     
     const [redeemCode, setRedeemCode] = useState('');
     const [redeemNodeUrl, setRedeemNodeUrl] = useState('');
     const [redeeming, setRedeeming] = useState(false);
     const [anchorUrl, setAnchorUrl] = useState('');
+    // Show credit (slice C4): off at every visit. Whether to OFFER it is the node's fresh answer (useCreditGiver), never a
+    // role the phone kept; the pane lives in memory only. `creditStart` is where a door opened it (Invites' "Give credit to
+    // people already here", the bell's "A voucher asks for more"). This tab stays mounted, so a visit ends when the member
+    // leaves it for another tab or the app goes to the background (utils/people-visit.ts): the switch goes off and the list
+    // with the balances it held, and the start with them. A profile or the names list pushed on top is not a leave.
+    const visitEnds = usePeopleVisitEnds();
+    const credit = useShowCredit(view === 'community', visitEnds);
+    const { on: creditOn, start: creditStart, open: openCredit, close: closeCredit } = credit;
     const [tierName, setTierName] = useState('');
     const [isGuest, setIsGuest] = useState(false);
-    const [isOnline, setIsOnline] = useState(true);
+    // Whether the community answers, for Invites (utils/use-community-online.ts): asked each time Invites is shown and the app
+    // comes back to the front, a failed ask tried again before it says offline (Marty, 28 Nov: one slow answer greyed the
+    // voucher box for the whole visit while the bean menu said Connected).
+    const isOnline = useCommunityOnline(view === 'invites');
+    const [vouchersData, setVouchersData] = useState<{ vouchers: VoucherSummaryRow[]; waiting?: WaitingVoucherRow[]; candidates?: VoucherCandidates; settings: VoucherSettings } | null>(null);
+    // Whether the node said this member is on the credit committee (it answers GET /api/names/vouchers only for them; a 403 is
+    // its no). Undefined while not heard, or when the ask failed: never read as a no.
+    const [onCommittee, setOnCommittee] = useState<boolean | undefined>(undefined);
+    const [selectedVoucherPubkey, setSelectedVoucherPubkey] = useState<string | null>(null);
+    // "+ Make someone a voucher" (I5): the sheet of admins and confirmed names the node offers, over the block.
+    const [makingVoucher, setMakingVoucher] = useState(false);
+    // The sheet offers people confirmed on the names list: their names are read from the list too, as a waiting row's are.
+    const needList = pendingNeedsList || waitingNeedsList || (makingVoucher && (vouchersData?.candidates?.confirmed?.length ?? 0) > 0);
 
     const [members, setMembers] = useState<any[]>([]);
     // The search the list on screen was read for, set with it; null until the first read lands. Only a list read for no
     // search is the node's members to count (review of #1899, NB-A).
     const [listedFor, setListedFor] = useState<string | null>(null);
     const { identity } = useIdentity();
+    // Pending names an invite made from a contact by the name in the private contacts list on this phone (contacts C5).
+    const [pendingNeedsContacts, setNeedContacts] = useState(false);
+    const contactInviteNames = useContactInviteNames(identity, anchorUrl, pendingNeedsContacts);
 
     // Requests to join (design §3.3): members of a local community see "Wants to join (n)"; on the worldwide
     // community a member sees the communities they asked. The count also rides on the Invites pill.
@@ -276,21 +353,58 @@ export default function PeopleScreen() {
         return () => { alive = false; };
     }, [doorAdminsOnly, identity, anchorUrl, isGuest, view]);
     const mayInvite = mayInviteHere(nodeProfile?.features, inviteRole);
-    // The vouch control: the node says who can vouch (their own balance), asked each time the screen opens, and decides again
-    // when the invite is made. An offline ticket carries no vouch, so it isn't offered while this phone is offline; the
-    // button says Offline Ticket then.
-    const offersVouch = !isGuest && !invitesPreview && makesInvites && mayInvite && isOnline && offersInviteVouch(nodeProfile?.features, canVouch);
-    useFocusEffect(useCallback(() => {
-        setVouchLevel(null);
-        if (view !== 'invites') return;
-        const me = identity?.publicKey;
-        if (!me || nodeProfile?.features.inviteVouch !== true) { setCanVouch(false); return; }
+    // The bill fold (slice B3): only where this community takes bills, and never in the sample community.
+    const billsShown = !invitesPreview && billsOn(nodeProfile?.features);
+    const [myVouching, setMyVouching] = useState<MyVouching | null>(null);
+    const [vouchPreset, setVouchPreset] = useState<number | null>(null);
+    // A bill with the invite (DESIGN-getting-paid-fable.md §4.5, slice B3): the fold's two boxes, and the id of the bill last
+    // sent (core inviteBillToSend): the same bill again keeps it, so a second tap after a lost answer is the same bill on the
+    // node; an edit to either box makes a new one. Dropped once an invite is made, or when the node says it is spent.
+    const [billOpen, setBillOpen] = useState(false);
+    const [billWhatFor, setBillWhatFor] = useState('');
+    const [billBeans, setBillBeans] = useState('');
+    const billHeld = useRef<InviteBillHeld | null>(null);
+    const clearBill = () => { setBillOpen(false); setBillWhatFor(''); setBillBeans(''); billHeld.current = null; };
+    useEffect(() => {
+        if (!anchorUrl || !identity || isGuest) return;
         let alive = true;
-        askCanVouch(me).then(can => { if (alive) setCanVouch(can); }).catch(() => { if (alive) setCanVouch(false); });
+        askMyVouching(anchorUrl, identity).then(mv => {
+            if (alive) setMyVouching(mv);
+        }).catch(() => {});
         return () => { alive = false; };
-    }, [view, identity?.publicKey, nodeProfile?.features.inviteVouch]));
+    }, [anchorUrl, identity?.publicKey, isGuest, view]);
+    // Owners and admins of a local community: "Add them to the names list" and "Make them a voucher" under the presets
+    // (DESIGN-invites-and-names-list-amend3-fable.md §1, phone first). The committee is whoever the node answers
+    // GET /api/names/vouchers for (onCommittee, read on Invites); the stepper starts at the community's default budget.
+    // The role: the one above where only admins invite; elsewhere asked for this alone, on Invites only (useRoleOnInvites).
+    const openDoorRole = useRoleOnInvites({ anchorUrl, identity: identity ?? null, ask: !doorAdminsOnly && makesInvites && !invitesPreview && !isGuest && view === 'invites' });
+    const inviteNames = useInviteNames({
+        anchorUrl, identity: identity ?? null, online: isOnline,
+        offered: !invitesPreview && makesInvites && mayInvite && !isGuest && offersNamesBoxes(doorAdminsOnly ? inviteRole : openDoorRole, nodeProfile?.profile),
+        here: view === 'invites',
+        committee: onCommittee, voucherBudget: vouchersData?.settings?.voucherBudget, needList,
+    });
+    // The fold is drawn where bills are on and the names box isn't ticked; a bill goes only while it is drawn and open.
+    const billFoldShown = billsShown && !(inviteNames.offered && inviteNames.namesTicked);
     const [knockCount, setKnockCount] = useState(0);
     const profileKnown = nodeProfile !== null;
+    // Show credit (slice C4): offered only where Beans are on, to someone the NODE just said gives credit (owner or admin by
+    // its role answer, voucher by its budget answer; both asked again each time Community or Invites is shown). A moderator
+    // or a plain member gets 'no' and this phone never asks for a credit answer.
+    const creditPossible = !isGuest && !isGlobalNode && beansOn(nodeProfile?.features) && (view === 'community' || view === 'invites');
+    const giver = useCreditGiver(anchorUrl, identity, creditPossible, view);
+    const showsCredit = giver === 'giver' && creditPossible;
+    useEffect(() => {
+        // A bell row ("A voucher asks for more") lands here on the Vouchers chip, with Show credit on.
+        if (!params.credit) return;
+        const filter = (CREDIT_FILTERS as readonly string[]).includes(params.credit) ? (params.credit as CreditFilter) : 'all';
+        setView('community');
+        openCredit({ filter, voucher: typeof params.voucher === 'string' ? params.voucher : undefined });
+        router.setParams({ credit: undefined, voucher: undefined });
+    }, [params.credit, params.voucher]);
+    const openCreditProfile = useCallback((p: { memberPubkey: string; callsign: string }) => {
+        router.push({ pathname: '/public-profile', params: { publicKey: p.memberPubkey, callsign: p.callsign || t('Unknown') } });
+    }, []);
     useEffect(() => {
         // The tab stays mounted across a switch of community: a count read on the last one must not ride along.
         if (!identity || !anchorUrl || !profileKnown || !takesKnocks || isGuest) { setKnockCount(0); return; }
@@ -327,18 +441,58 @@ export default function PeopleScreen() {
         }
     }, [view]);
 
+    // The committee read gets the same tries as the online check (ONLINE_RETRY_MS): a phone just woken fails this read and the
+    // first health ask together, the health retry answers, and without these tries "Make them a voucher" stayed greyed for the
+    // visit (#3403 review). Only an unanswered read (status 0) or a server error is tried again, never a 403 (not on the
+    // committee). A newer read, or leaving Invites, ends the older one's tries (vouchersTurn).
+    const vouchersTurn = useRef(0);
+    const reloadVouchers = useCallback(async (url?: string) => {
+        const u = url || anchorUrl;
+        if (!u || !identity) return;
+        const turn = ++vouchersTurn.current;
+        for (let i = 0; ; i++) {
+            const res = await fetchVouchers(u, identity);
+            if (turn !== vouchersTurn.current) return;
+            const again = !res.ok && (res.status === 0 || res.status >= 500) && i < ONLINE_RETRY_MS.length;
+            if (!again) {
+                if (res.ok) setVouchersData(res.value);
+                else setVouchersData(null);
+                setOnCommittee(res.ok ? true : res.status === 403 ? false : undefined);
+                return;
+            }
+            await new Promise(resolve => setTimeout(resolve, ONLINE_RETRY_MS[i]));
+            if (turn !== vouchersTurn.current) return;
+        }
+    }, [anchorUrl, identity]);
+
+    useEffect(() => {
+        if (view !== 'invites') {
+            vouchersTurn.current++;
+            setVouchersData(null);
+            setOnCommittee(undefined);
+        }
+    }, [view]);
+    useEffect(() => () => { vouchersTurn.current++; }, []);
+
     useFocusEffect(
         useCallback(() => {
             if (view === 'community' && listNote === 'noArea') {
                 loadMembers('', sortOption);
+            } else if (view === 'invites') {
+                void reloadVouchers();
             }
-        }, [view, listNote, sortOption, membersOnDemand])
+        }, [view, listNote, sortOption, membersOnDemand, reloadVouchers])
     );
+    // The connection back on Invites (it said offline, then the community answered): the committee's answer, unheard while
+    // offline, is asked again, so "Make them a voucher" isn't left greyed for the rest of the visit.
+    const wasOnline = useRef(isOnline);
+    useEffect(() => {
+        const back = isOnline && !wasOnline.current;
+        wasOnline.current = isOnline;
+        if (back && view === 'invites') void reloadVouchers();
+    }, [isOnline, view, reloadVouchers]);
 
     useEffect(() => {
-        if (view === 'invites') {
-            checkOnlineStatus();
-        }
         AsyncStorage.getItem('beanpool_anchor_url').then(async val => {
             if (val) {
                 setAnchorUrl(val);
@@ -433,16 +587,13 @@ export default function PeopleScreen() {
                         const serverInvitesMap = new Map<string, any>(
                             serverInvites.map((si: any) => [si.code.toLowerCase(), si])
                         );
-                        const updatedInvites = localInvites.map((localInv: any) => {
+                        // The node's row is the truth for a code it knows: used or not, and what the code is for and carries. A code
+                        // the node made and no longer holds was revoked (by an owner, or on another device: I2) or pruned: it goes.
+                        // An offline ticket (BP-…) is this phone's until someone joins with it, so it stays.
+                        const updatedInvites = localInvites.flatMap((localInv: any) => {
                             const match = serverInvitesMap.get(localInv.code.toLowerCase());
-                            if (match) {
-                                return {
-                                    ...localInv,
-                                    usedBy: match.usedBy,
-                                    usedAt: match.usedAt
-                                };
-                            }
-                            return localInv;
+                            if (match) return [{ ...localInv, ...match }];
+                            return String(localInv.code).startsWith('BP-') ? [localInv] : [];
                         });
 
                         const updatedCodes = new Set<string>(
@@ -450,16 +601,7 @@ export default function PeopleScreen() {
                         );
 
                         serverInvites.forEach((si: any) => {
-                            if (!updatedCodes.has(si.code.toLowerCase())) {
-                                updatedInvites.push({
-                                    code: si.code,
-                                    createdBy: si.createdBy,
-                                    createdAt: si.createdAt,
-                                    intendedFor: si.intendedFor,
-                                    usedBy: si.usedBy,
-                                    usedAt: si.usedAt
-                                });
-                            }
+                            if (!updatedCodes.has(si.code.toLowerCase())) updatedInvites.push({ ...si });
                         });
 
                         setInvites(updatedInvites);
@@ -472,38 +614,98 @@ export default function PeopleScreen() {
         }
     };
 
-    const checkOnlineStatus = async () => {
+    /**
+     * Generate with "Add them to the names list" ticked (amend3 §2): the entry sealed here and added, then the invite bound to it
+     * (or to the entry already on the list, `existingEntryId`), carrying the vouch and the voucher budget chosen. The name never
+     * goes in the invite's "for" line, which the node keeps in plain text. Where the entry stands but the invite failed, that
+     * is said, and the list is the way on.
+     */
+    const makeNamesInvite = async (chosenVouch: number | null, existingEntryId?: string) => {
+        if (!identity) return;
+        // Read before the boxes start again: who it is for and the budget it promises, for the card.
+        const forName = existingEntryId ? inviteNames.entryNames.get(existingEntryId) ?? null : inviteNames.name.trim() || null;
+        const chosenLevel = inviteNames.voucherTicked && inviteNames.voucherWhy === null ? inviteNames.level : null;
+        const r = await inviteNames.make(chosenVouch, existingEntryId);
+        if (r.kind === 'entry_not_saved') {
+            Alert.alert(t('Not added to the names list'), r.message);
+            return;
+        }
+        if (r.kind === 'invite_not_made') {
+            Alert.alert(t('Invite not made'), inviteNotMadeWords(r), r.entryIsNew
+                ? [{ text: t('OK') }, { text: t('Open the names list'), onPress: () => router.push('/names-list') }]
+                : [{ text: t('OK') }]);
+            return;
+        }
+        if (r.offline) {
+            Alert.alert(t('Offline Mode'), t('You are currently offline. A temporary cryptographic offline invite ticket (valid for 30 days) will be generated instead.'), [{ text: t('OK') }]);
+        }
+        setNewCode(r.code);
+        setIntendedFor('');
+        setVouchPreset(null);
+        // An offline ticket never carries a vouch or a budget; it is bound to the entry, so it confirms them all the same.
+        const inviteObj: InviteRowSource & { createdBy: string } = {
+            code: r.code,
+            createdBy: identity.publicKey,
+            createdAt: new Date().toISOString(),
+            namesEntryId: r.entryId,
+            vouchAmount: chosenVouch !== null && !r.offline ? chosenVouch : null,
+            voucherLevel: chosenLevel !== null && !r.offline ? chosenLevel : null,
+        };
+        setMadeCard({ who: forName, invite: inviteObj });
+        setMakeAnother(false);
+        const updated = listWithInvite(invites, inviteObj);
+        setInvites(updated);
+        await AsyncStorage.setItem(`bp_offline_invites_${identity.publicKey}`, JSON.stringify(updated));
+        inviteNames.reset();
+        if (chosenVouch !== null && anchorUrl) void rereadMyVouching(anchorUrl, identity, setMyVouching);
+    };
+
+    /** The duplicate warning's "Invite that entry": the invite bound to the entry already on the list, nothing added. */
+    const inviteExistingEntry = async (entryId: string) => {
+        if (!identity || invitesPreview || generating) return;
+        setGenerating(true);
         try {
-            const url = await AsyncStorage.getItem('beanpool_anchor_url');
-            if (!url) {
-                setIsOnline(false);
-                return;
-            }
-            const controller = new AbortController();
-            const timeoutId = setTimeout(() => controller.abort(), 2000);
-            const res = await fetch(`${url}/api/community/health`, {
-                method: 'GET',
-                signal: controller.signal
-            });
-            clearTimeout(timeoutId);
-            setIsOnline(res.ok);
-        } catch {
-            setIsOnline(false);
+            await makeNamesInvite(myVouching?.voucher ? vouchPreset : null, entryId);
+        } catch (e: any) {
+            Alert.alert(t('Error'), e?.message || t('Failed to generate ticket'));
+        } finally {
+            setGenerating(false);
         }
     };
 
     const handleGenerate = async () => {
         if (!identity || invitesPreview) return;
+        // The fold read first, as the member sees it: closed or not drawn (the names box ticked), no bill goes and none is
+        // refused, whatever its boxes still hold. Open, a bill that can't be sent makes no invite; one that can goes with the id
+        // of that exact bill (a retry of it keeps the id; an edit makes a new one).
+        const billAsked = inviteBillToSend({ open: billFoldShown && billOpen, whatFor: billWhatFor, beans: billBeans }, billHeld.current, newBillId);
+        if (billAsked.error) {
+            Alert.alert(t('Could not add the bill'), billAsked.error);
+            return;
+        }
+        billHeld.current = billAsked.held;
+        const bill = billAsked.bill;
+        // With a bill, no invite back: the node's refusal in its words, or, when nobody knows whether it was made, never "not
+        // made" (core inviteBillAfter). The same bill again finds out. No offline ticket either way: it would carry no bill.
+        const billNotMade = (answer: InviteBillAnswer) => {
+            const after = inviteBillAfter(billHeld.current, answer);
+            billHeld.current = after.held;
+            Alert.alert(after.title, after.words);
+        };
         setGenerating(true);
-        // Only what the control on screen shows: a level never rides along once it has gone.
-        const vouch = offersVouch ? vouchLevel : null;
+        const chosenVouch = myVouching?.voucher ? vouchPreset : null;
         try {
+            if (inviteNames.offered && inviteNames.namesTicked) {
+                await makeNamesInvite(chosenVouch);
+                return;
+            }
             // First attempt Online generation via API
             try {
                 const apiPayload = {
                     publicKey: identity.publicKey,
                     intendedFor: intendedFor || undefined,
-                    vouchLevel: vouch ?? undefined
+                    ...(chosenVouch !== null ? { vouchAmount: chosenVouch } : {}),
+                    ...(bill ? { bill } : {}),
                 };
                 const apiPayloadStr = JSON.stringify(apiPayload);
                 const generateUrl = `${anchorUrl}/api/invite/generate`;
@@ -520,25 +722,41 @@ export default function PeopleScreen() {
                     if (data.success && data.invite) {
                         const code = data.invite.code;
                         setNewCode(code);
-                        setVouchLevel(null);
                         setIntendedFor('');
-                        
-                        const inviteObj = {
+                        setVouchPreset(null);
+                        // With a bill, the answer may be the invite an earlier try made (a retry of the same bill), so its
+                        // note and vouch are the node's, not what the panel holds now.
+                        const madeFor: string = bill ? (typeof data.invite.intendedFor === 'string' ? data.invite.intendedFor : '') : intendedFor;
+                        const madeVouch: number | null = bill ? (typeof data.invite.vouchAmount === 'number' ? data.invite.vouchAmount : null) : chosenVouch;
+
+                        const inviteObj: InviteRowSource & { createdBy: string } = {
                             code,
                             createdBy: identity.publicKey,
-                            createdAt: new Date().toISOString(),
-                            intendedFor: intendedFor || undefined
+                            // The node's: a retry's answer is the invite made the first time, and its days run from then.
+                            createdAt: typeof data.invite.createdAt === 'string' ? data.invite.createdAt : new Date().toISOString(),
+                            intendedFor: madeFor || undefined,
+                            ...(madeVouch !== null ? { vouchAmount: madeVouch } : {}),
+                            ...(data.invite.bill ? { bill: { whatFor: data.invite.bill.whatFor, amount_c: data.invite.bill.amount_c } } : {}),
                         };
-                        
-                        const updated = [inviteObj, ...invites];
+                        clearBill();
+                        setMadeCard({ who: madeFor.trim() || null, invite: inviteObj });
+                        setMakeAnother(false);
+
+                        // Once, by its code: a retry answered with an invite Pending already holds (re-read from the node
+                        // after a lost answer) replaces its row, never a second copy (core listWithInvite).
+                        const updated = listWithInvite(invites, inviteObj);
                         setInvites(updated);
                         await AsyncStorage.setItem(`bp_offline_invites_${identity.publicKey}`, JSON.stringify(updated));
                         setGenerating(false);
+                        if (anchorUrl && identity) {
+                            void rereadMyVouching(anchorUrl, identity, setMyVouching);
+                        }
                         return;
                     }
                 } else {
                     // The node takes no invites (this phone's copy of its profile was older than the switch): say so, and
-                    // make no offline ticket, which it would refuse just the same.
+                    // make no offline ticket, which it would refuse just the same. Only the invites' own `feature_off`: a
+                    // bill's (`bills`, switched off after this phone read the node) is the bill's refusal below.
                     const body = await res.json().catch(() => null);
                     const refusal = invitesOffRefusal(res.status, body, nodeProfile?.features);
                     if (refusal) {
@@ -561,20 +779,47 @@ export default function PeopleScreen() {
                         Alert.alert(t('No invites for now'), paused);
                         return;
                     }
-                    // The node refused the vouch: its words, and no ticket, which would quietly carry none.
-                    if (vouch !== null) {
-                        Alert.alert(t('Could not vouch'), typeof body?.error === 'string' ? inviteVouchRefusalWords(body.error) : t('Please try again.'));
+                    // A refused vouch shows the node's sentence and makes no ticket:
+                    const serverMsg = typeof body?.error === 'string' && body.error ? body.error : typeof body?.message === 'string' && body.message ? body.message : null;
+                    // A refusal the node words (or a busy network's 429, which never reached it) is shown as it said it; any
+                    // other answer (a 5xx, a page that isn't the node's) may have made it (core inviteBillAnswerOf).
+                    const answer = inviteBillAnswerOf(res.status, serverMsg, isBusyAnswer(res.status, body) ? BUSY_CODE : body?.code, body === null, body?.feature);
+                    // With a bill, no ticket either way.
+                    if (bill) {
+                        billNotMade(answer);
+                        return;
+                    }
+                    if (chosenVouch !== null && serverMsg) {
+                        Alert.alert(t('Could not vouch'), serverMsg);
+                        return;
+                    }
+                    if (chosenVouch !== null) {
+                        Alert.alert(t('Could not vouch'), t(vouchPresets.noOfflineVouch));
+                        return;
+                    }
+                    // Refused (a limit, a door, a switch): its own words, and no offline ticket, which the node would refuse
+                    // at the join or which would get round the limit it just named. The phone is online: never "offline".
+                    if (answer.kind === 'refused') {
+                        Alert.alert(t('Invite not made'), answer.words);
                         return;
                     }
                 }
             } catch (err) {
                 console.log('Online invite generation failed. Falling back to offline ticket...', err);
+                // The answer was lost: the node may have made it.
+                if (bill) {
+                    billNotMade({ kind: 'lost' });
+                    return;
+                }
+                if (chosenVouch !== null) {
+                    Alert.alert(t('Offline'), t(vouchPresets.noOfflineVouch));
+                    return;
+                }
             }
-
-            // A vouch needs the node, which can't be reached: no ticket, because it would carry none, and the member would
-            // think it did. They choose None for a ticket, or try again connected.
-            if (vouch !== null) {
-                Alert.alert(t('Could not vouch'), t(INVITE_VOUCH_WORDS.noOfflineVouch));
+            // An answer with no invite in it: nobody knows whether it was made. An offline ticket never carries a bill (§4.5),
+            // and the fold keeps what was typed.
+            if (bill) {
+                billNotMade({ kind: 'lost' });
                 return;
             }
 
@@ -599,14 +844,16 @@ export default function PeopleScreen() {
             setNewCode(code);
             setIntendedFor('');
 
-            const inviteObj = {
+            const inviteObj: InviteRowSource & { createdBy: string } = {
                 code,
                 createdBy: identity.publicKey,
                 createdAt: new Date().toISOString(),
                 intendedFor: ticketFor
             };
+            setMadeCard({ who: ticketFor?.trim() || null, invite: inviteObj });
+            setMakeAnother(false);
             
-            const updated = [inviteObj, ...invites];
+            const updated = listWithInvite(invites, inviteObj);
             setInvites(updated);
             await AsyncStorage.setItem(`bp_offline_invites_${identity.publicKey}`, JSON.stringify(updated));
         } catch (e: any) {
@@ -616,12 +863,57 @@ export default function PeopleScreen() {
         }
     };
 
+    /**
+     * Revoke one of this member's invites on the community (invites-vouching I2: DELETE /api/invite/:code, signed). Gone, it
+     * leaves Pending and the made card, and a vouch it held is back in the budget. A `no_invite` means the community holds no
+     * such unused code of theirs any more (lapsed and pruned): it goes from this phone too. Anything else says so and keeps it.
+     */
+    const revokeMyInvite = async (inv: InviteRowSource): Promise<boolean> => {
+        if (!identity || invitesPreview || !anchorUrl) return false;
+        try {
+            // Signed here: the phone's fetch signs only GETs on its own (utils/node-request-signing.ts), and the node refuses an
+            // unsigned revoke (401).
+            const url = `${anchorUrl}/api/invite/${encodeURIComponent(inv.code)}`;
+            const headers = await buildSignedHeaders('DELETE', url, '', identity.privateKey, identity.publicKey);
+            const res = await fetch(url, { method: 'DELETE', headers });
+            if (!res.ok) {
+                const body = await res.json().catch(() => null);
+                // Only the node's own `no_invite` means it is gone: a node older than Revoke answers 404 too, with no code.
+                if (body?.code !== 'no_invite') {
+                    Alert.alert(t('Not revoked'), typeof body?.error === 'string' && body.error ? body.error : inviteRevokeWords.failed());
+                    return false;
+                }
+            }
+        } catch {
+            Alert.alert(t('Not revoked'), inviteRevokeWords.failed());
+            return false;
+        }
+        const key = inv.code.toLowerCase();
+        const updated = invites.filter((i: any) => String(i.code).toLowerCase() !== key);
+        setInvites(updated);
+        if (newCode && newCode.toLowerCase() === key) {
+            setNewCode('');
+            setMadeCard(null);
+        }
+        await AsyncStorage.setItem(`bp_offline_invites_${identity.publicKey}`, JSON.stringify(updated)).catch(() => {});
+        if (inv.vouchAmount) void rereadMyVouching(anchorUrl, identity, setMyVouching);
+        return true;
+    };
+
     const shareInvite = async (codeToShare: string) => {
         if (invitesPreview) return;
         const magicLink = `${anchorUrl}/?invite=${codeToShare}`;
-        
-        // One message, whole, in the member's language: the person they invite most likely reads it too.
-        const message = t('Join my private BeanPool Node! ✨\n\nClick this secure link to join automatically:\n{link}\n\nOr if you prefer, you can download the BeanPool App at https://beanpool.org and enter this Invite Code manually:\n{code}\n\nNode URL: {url}', { link: magicLink, code: codeToShare, url: anchorUrl });
+
+        // One message, whole, in the member's language: the person they invite most likely reads it too. Plain words for a
+        // friend (no "node", no "URL"; front doors S10, core inviteShareText), naming the community as its card does.
+        // The card is waited for two seconds at most (utils/invite-share-name.ts): offline, the address names the community.
+        // Text only: a QR picture shared alone left the link, the code and the address behind (Marty, 10 Nov); the QR stays
+        // on the screen for someone standing next to you to scan.
+        const address = shareAddress(anchorUrl);
+        const name = await shareCommunityName(address, () => fetchPeekCommunityName(anchorUrl));
+        // An invite carrying a bill says so in one sentence, with no amount (slice B3).
+        const carriesBill = invites.some((i) => i.code.toLowerCase() === codeToShare.toLowerCase() && !!i.bill);
+        const message = inviteShareText({ name, link: magicLink, code: codeToShare, address, billFrom: carriesBill ? identity?.callsign : null });
 
         await Share.share({ message });
     };
@@ -630,6 +922,15 @@ export default function PeopleScreen() {
     const shareCommunityLink = () => {
         if (anchorUrl) Share.share({ message: communityLinkMessage(anchorUrl) }).catch(() => {});
     };
+
+    // The community the typed invite joins (handleRedeem's target): none before a code is typed, and not this community
+    // for a member, whose invite there only says "Already a Member". A guest here completes registration here. An invite
+    // naming an address that isn't plain throws, and handleRedeem refuses it: no sentence for it either.
+    const redeemTarget = (() => {
+        if (!redeemCode.trim()) return null;
+        try { return redeemTargetUrl(redeemCode.trim(), redeemNodeUrl, anchorUrl); } catch { return null; }
+    })();
+    const redeemRuleUrl = redeemTarget && (isGuest || redeemTarget !== anchorUrl) ? redeemTarget : null;
 
     const handleRedeem = async () => {
         const rawInvite = redeemCode.trim();
@@ -726,12 +1027,14 @@ export default function PeopleScreen() {
                             const { forgetCommunityPush } = await import('../../utils/account-leaves-phone');
                             await forgetCommunityPush(identity, activeUrl ?? '', async () => {
                                 const { clearDB } = await import('../../utils/db');
-                                await clearDB();
-                                // Its cursors go with the copy (a held posts read among them), so the rejoin reads it whole.
                                 const { forgetSyncCursors } = await import('../../services/pillar-sync');
-                                await forgetSyncCursors();
-
-                                await AsyncStorage.removeItem('beanpool_anchor_url');
+                                // A member move (utils/community-move-lock.ts): the copy cleared and the address taken off, in one move.
+                                await whileCommunityMoves(async (held) => {
+                                    await clearDB();
+                                    // Its cursors go with the copy (a held posts read among them), so the rejoin reads it whole.
+                                    await forgetSyncCursors();
+                                    await writeCommunityAddress(held, null);
+                                });
                                 // No community on the phone: the update screen's block comes down (utils/community-switch.ts).
                                 communitySwitched();
 
@@ -837,7 +1140,7 @@ export default function PeopleScreen() {
                     sql += ' ORDER BY callsign COLLATE NOCASE ASC';
                     break;
                 case 'trusted':
-                    sql += ' ORDER BY earned_credit DESC, joined_at DESC';
+                    sql += ' ORDER BY earned_credit_c DESC, joined_at DESC';
                     break;
                 case 'active':
                     sql += ' ORDER BY last_active_at DESC NULLS LAST, joined_at DESC';
@@ -868,8 +1171,9 @@ export default function PeopleScreen() {
         }
     };
 
-    const pendingInvites = invites.filter((i: any) => !i.usedBy);
-    const usedInvites = invites.filter((i: any) => i.usedBy);
+    // The form is folded away once an invite is made (a second code is a deliberate tap on "Make another invite"). Where invites are
+    // only previewed there is no form to fold.
+    const formOpen = invitesPreview || !newCode || makeAnother;
 
     return (
         <View style={styles.safeArea}>
@@ -883,14 +1187,15 @@ export default function PeopleScreen() {
                             accessibilityRole="button"
                             accessibilityState={{ selected: isActive }}
                             style={[styles.pill, isActive && styles.pillActive]}
-                            onPress={() => { setView(v); router.setParams({ view: v }); }}
+                            onPress={() => { setView(v); setFromNotice(false); router.setParams({ view: v }); }}
                         >
                             {/* One line each: a name too long for the row in another language shrinks, all three together. It never
-                                wraps (the emoji would sit alone on the first line) and never breaks a word. */}
+                                wraps and never breaks a word: its spaces are no-break spaces (utils/unbreakable.ts), so Android cannot
+                                put the emoji alone on a first line and cut the word below it (Marty, 28 Oct and 28 Nov 2026). */}
                             <Text numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.6} style={[styles.pillText, isActive && styles.pillTextActive, { textAlign: 'center' }]}>
-                                {v === 'invites'
+                                {unbreakable(v === 'invites'
                                     ? (isGuest ? t('🎟️ Register') : knockCount > 0 ? tn(knockCount, '🎟️ Invites ({n})', '🎟️ Invites ({n})') : t('🎟️ Invites'))
-                                    : t(PANE_WORDS[v])}
+                                    : t(PANE_WORDS[v]))}
                             </Text>
                         </Pressable>
                     );
@@ -994,6 +1299,19 @@ export default function PeopleScreen() {
 
             {view === 'community' && (
                 <>
+                    {/* Show credit (slice C4) sits ABOVE the search, as the design draws it (DESIGN-credit-list §3.1). */}
+                    {showsCredit && (
+                        <View style={styles.creditSwitchRow} testID="credit-switch-row">
+                            <Text style={styles.creditSwitchLabel} maxFontSizeMultiplier={1.3}>{t('Show credit')}</Text>
+                            <Switch
+                                value={creditOn}
+                                onValueChange={(v) => { if (v) openCredit(); else closeCredit(); }}
+                                accessibilityLabel={t('Show credit')}
+                                trackColor={{ false: colors.border.strong, true: colors.brand.fill }}
+                                testID="credit-switch"
+                            />
+                        </View>
+                    )}
                     <View style={styles.searchWrap}>
                         <TextInput
                             accessibilityLabel={t('Search callsign or public key')}
@@ -1006,7 +1324,7 @@ export default function PeopleScreen() {
                             autoCorrect={false}
                         />
                     </View>
-                    {!membersOnDemand && <View style={styles.sortRow}>
+                    {!membersOnDemand && !(showsCredit && creditOn) && <View style={styles.sortRow}>
                         {SORT_OPTIONS.map(opt => (
                             <Pressable
                                 key={opt.key}
@@ -1020,6 +1338,19 @@ export default function PeopleScreen() {
                             </Pressable>
                         ))}
                     </View>}
+                    {showsCredit && creditOn && identity && anchorUrl ? (
+                        <CreditList
+                            key={creditStart ? `${creditStart.filter}:${creditStart.voucher ?? ''}` : 'plain'}
+                            anchorUrl={anchorUrl}
+                            identity={identity}
+                            query={searchQuery}
+                            initialFilter={creditStart?.filter}
+                            focusVoucher={creditStart?.voucher}
+                            nodeProfile={nodeProfile?.profile as 'local' | 'global' | null | undefined}
+                            onOpenProfile={openCreditProfile}
+                            onRefused={closeCredit}
+                        />
+                    ) : (
                     <FlatList
                         ref={listRef}
                         data={members}
@@ -1181,6 +1512,7 @@ export default function PeopleScreen() {
                     );
                     }}
                 />
+                    )}
                 </>
             )}
 
@@ -1220,7 +1552,10 @@ export default function PeopleScreen() {
                                 </View>
                             )}
                             {identity && anchorUrl && takesKnocks && (
-                                <WantsToJoin anchorUrl={anchorUrl} identity={identity} onCount={setKnockCount} canSee={mayInvite} />
+                                <WantsToJoin key={noticeVisit} anchorUrl={anchorUrl} identity={identity} onCount={setKnockCount} canSee={mayInvite} fromNotice={fromNotice} />
+                            )}
+                            {identity && anchorUrl && nodeProfile?.features.inviteAsks === true && doorAdminsOnly && mayInvite && (
+                                <InviteAsksToAnswer anchorUrl={anchorUrl} identity={identity} />
                             )}
                             {identity && isGlobalNode && <MyJoinRequests identity={identity} />}
 
@@ -1257,24 +1592,75 @@ export default function PeopleScreen() {
                                             <Text style={styles.btnGenerateText}>{t('📤 Share the link')}</Text>
                                         </Pressable>
                                     )}
+                                    {identity && anchorUrl && offersInviteAsk(nodeProfile?.features, mayInvite) && (
+                                        <AskAnAdmin anchorUrl={anchorUrl} identity={identity} onShare={shareInvite} />
+                                    )}
                                 </>
                             ) : null}
 
                             {(invitesPreview || (makesInvites && mayInvite)) && (
                             <>
+                            {/* Vouchers block (§11): only with the node's answer to GET /api/names/vouchers (owners and committee admins) */}
+                            {vouchersData && (
+                                <VouchersBlock
+                                    vouchers={vouchersData.vouchers}
+                                    waiting={vouchersData.waiting}
+                                    names={inviteNames.entryNames}
+                                    onNeedNames={setWaitingNeedsList}
+                                    onOpen={setSelectedVoucherPubkey}
+                                    onMakeVoucher={() => setMakingVoucher(true)}
+                                    onOpenWaiting={() => router.push('/names-list')}
+                                />
+                            )}
+
+                            {/* The second door to Show credit (slice C4): people already here who have no credit yet. Only for someone the node just said gives credit. */}
+                            {showsCredit && (
+                                <Pressable
+                                    accessibilityRole="button"
+                                    style={styles.creditDoor}
+                                    testID="credit-door"
+                                    onPress={() => {
+                                        setView('community');
+                                        openCredit({ filter: 'no_credit' });
+                                        router.setParams({ view: 'community' });
+                                    }}
+                                >
+                                    <Text style={styles.creditDoorText} maxFontSizeMultiplier={1.3}>{t('Give credit to people already here ›')}</Text>
+                                </Pressable>
+                            )}
+
                             {/* GENERATE INVITE SECTION */}
                             <Text style={styles.sectionHeader}>{t('📤 Invite Someone')}</Text>
-                            <Text style={styles.sectionDesc}>{t('Invite links are single-use and valid for 30 days. If you are offline, a cryptographic voucher ticket will be generated instead.')}</Text>
+                            <Text style={styles.sectionDesc}>{t('Invite links are single-use and valid for 30 days. If you are offline, an offline ticket will be generated instead.')}</Text>
 
-                            <TextInput
-                                placeholder={t('Who is this invite for? (For your records)')}
-                                value={intendedFor}
-                                onChangeText={setIntendedFor}
-                                style={styles.input}
-                                placeholderTextColor={colors.text.muted}
-                            />
+                            {formOpen && (
+                            <>
+                            {/* With the names box ticked, their real name is sealed in the list instead: this line goes to the node as written. */}
+                            {!(inviteNames.offered && inviteNames.namesTicked) && (
+                                <TextInput
+                                    placeholder={t("A note for you, kept on your community's server")}
+                                    value={intendedFor}
+                                    onChangeText={setIntendedFor}
+                                    style={styles.input}
+                                    placeholderTextColor={colors.text.muted}
+                                />
+                            )}
 
-                            {offersVouch && <InviteVouchChoice value={vouchLevel} onChange={setVouchLevel} colors={colors} />}
+                            {myVouching?.voucher && (
+                                <VouchPresetChoice
+                                    value={vouchPreset}
+                                    onChange={setVouchPreset}
+                                    budgetLeft={myVouching.budget?.left ?? 0}
+                                    budgetTotal={myVouching.budget?.level ?? 0}
+                                    noLimit={myVouching.noLimit === true}
+                                />
+                            )}
+
+                            {billFoldShown && (
+                                <InviteBillFold open={billOpen} onOpen={setBillOpen} whatFor={billWhatFor} onWhatFor={setBillWhatFor} beans={billBeans} onBeans={setBillBeans} />
+                            )}
+
+                            <InviteNamesBoxes names={inviteNames} busy={generating} onInviteExisting={(id) => { void inviteExistingEntry(id); }} />
 
                             {invitesPreview ? (
                                 <LocalCommunityMark variant="action" feature="invites" label={isOnline ? t('✨ Generate Ticket') : t('✨ Generate Offline Ticket')} />
@@ -1288,97 +1674,117 @@ export default function PeopleScreen() {
                                     <Text style={styles.btnGenerateText}>{generating ? t('Generating...') : isOnline ? t('✨ Generate Ticket') : t('✨ Generate Offline Ticket')}</Text>
                                 </Pressable>
                             )}
+                            </>
+                            )}
 
                             {newCode ? (
-                                <View style={styles.qrCard}>
-                                    <Text style={styles.qrTitle}>{t('Share this cryptographic code')}</Text>
-                                    <View style={styles.qrBox}>
-                                        <QRCode
-                                            value={invitesPreview ? newCode : `${anchorUrl}/?invite=${newCode}`}
-                                            size={180}
-                                        />
-                                    </View>
-                                    {invitesPreview ? (
-                                        <LocalCommunityMark variant="action" feature="invites" label={t('📤 Share Invite')} />
-                                    ) : (
-                                        <Pressable
-                                            accessibilityRole="button"
-                                            style={styles.btnCopyQR}
-                                            onPress={() => shareInvite(newCode)}
-                                        >
+                                madeCard && madeCard.invite.code === newCode ? (
+                                    <InviteMadeCard
+                                        who={madeCard.who}
+                                        invite={madeCard.invite}
+                                        now={Date.now()}
+                                        qrValue={invitesPreview ? newCode : `${anchorUrl}/?invite=${newCode}`}
+                                        shareSlot={invitesPreview ? (
+                                            <LocalCommunityMark variant="action" feature="invites" label={t('📤 Share Invite')} />
+                                        ) : (
+                                            <Pressable accessibilityRole="button" style={styles.btnCopyQR} onPress={() => shareInvite(newCode)}>
+                                                <Text style={styles.btnCopyQRText}>{t('📤 Share Invite')}</Text>
+                                            </Pressable>
+                                        )}
+                                        onRevoke={invitesPreview ? undefined : revokeMyInvite}
+                                    />
+                                ) : null
+                            ) : null}
+
+                            {!formOpen && (
+                                <Pressable
+                                    accessibilityRole="button"
+                                    style={[styles.btnCopyQR, { alignItems: 'center', justifyContent: 'center', minHeight: 48, marginBottom: 24 }]}
+                                    onPress={() => setMakeAnother(true)}
+                                    testID="invite-make-another"
+                                >
+                                    <Text style={styles.btnCopyQRText}>{t('Make another invite')}</Text>
+                                </Pressable>
+                            )}
+
+                            {invitesPreview ? (
+                                // The showcase's sample list (Example Valley), flat as it always was: every sample row, with its marker.
+                                <>
+                                    {invites.some((i: any) => !i.usedBy) && (
+                                        <View style={{ marginTop: 24 }}>
+                                            <Text style={styles.pendingHeader}>{tn(invites.filter((i: any) => !i.usedBy).length, '⏳ PENDING ({n})', '⏳ PENDING ({n})')}</Text>
+                                            {invites.filter((i: any) => !i.usedBy).map((inv: any) => (
+                                                <View key={inv.code} style={[styles.pendingCard, { flexDirection: 'column', alignItems: 'stretch' }]}>
+                                                    <View style={{ flexGrow: 1, flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' }}>
+                                                        <View style={{ flex: 1 }}>
+                                                            {inv.intendedFor ? (
+                                                                <Text style={styles.pendingFor}>{t('For: {name}', { name: inv.intendedFor })}</Text>
+                                                            ) : null}
+                                                            <Text style={styles.pendingCode} numberOfLines={1} ellipsizeMode="middle">
+                                                                {inv.code}
+                                                            </Text>
+                                                        </View>
+                                                        <View style={{ flexDirection: 'row', alignItems: 'center', gap: 8, marginLeft: 12 }}>
+                                                            <Pressable
+                                                                accessibilityRole="button"
+                                                                accessibilityLabel={t('Show QR code')}
+                                                                style={[styles.btnCopySmall, { marginLeft: 0, paddingHorizontal: 8, minWidth: 48, minHeight: 48, alignItems: 'center', justifyContent: 'center' }]}
+                                                                onPress={() => {
+                                                                    const off = newCode === inv.code;
+                                                                    setNewCode(off ? '' : inv.code);
+                                                                    setMadeCard(off ? null : { who: inv.intendedFor ?? null, invite: inv });
+                                                                }}
+                                                            >
+                                                                <Text style={styles.btnCopySmallText}>📱</Text>
+                                                            </Pressable>
+                                                        </View>
+                                                    </View>
+                                                    <View style={{ marginTop: 10 }}>
+                                                        <LocalCommunityMark variant="action" feature="invites" label={t('Share')} />
+                                                    </View>
+                                                </View>
+                                            ))}
+                                        </View>
+                                    )}
+                                    {invites.some((i: any) => i.usedBy) && (
+                                        <View style={{ marginTop: 24 }}>
+                                            <Text style={styles.pendingHeader}>{t('✅ REDEEMED ({count})', { count: invites.filter((i: any) => i.usedBy).length })}</Text>
+                                            {invites.filter((i: any) => i.usedBy).map((inv: any) => (
+                                                <View key={inv.code} style={[styles.pendingCard, { opacity: 0.7 }]}>
+                                                    <View style={{ flex: 1 }}>
+                                                        {inv.intendedFor ? (
+                                                            <Text style={styles.pendingFor}>{t('For: {name}', { name: inv.intendedFor })}</Text>
+                                                        ) : null}
+                                                        <Text style={[styles.pendingCode, { textDecorationLine: 'line-through' }]} numberOfLines={1} ellipsizeMode="middle">
+                                                            {inv.code}
+                                                        </Text>
+                                                        {inv.usedAt ? (
+                                                            <Text style={{ fontSize: 11, color: colors.text.muted, marginTop: 4 }}>
+                                                                {t('Used {date}', { date: dateWords(inv.usedAt, 'day-month-year') })}
+                                                            </Text>
+                                                        ) : null}
+                                                    </View>
+                                                </View>
+                                            ))}
+                                        </View>
+                                    )}
+                                </>
+                            ) : (
+                                <PendingInvites
+                                    invites={invites}
+                                    now={Date.now()}
+                                    names={inviteNames.entryNames}
+                                    onNeedNames={setNeedList}
+                                    contactNames={contactInviteNames}
+                                    onNeedContacts={setNeedContacts}
+                                    qrValue={(code) => `${anchorUrl}/?invite=${code}`}
+                                    shareSlot={(code) => (
+                                        <Pressable accessibilityRole="button" style={[styles.btnCopyQR, { alignItems: 'center', minHeight: 48 }]} onPress={() => shareInvite(code)}>
                                             <Text style={styles.btnCopyQRText}>{t('📤 Share Invite')}</Text>
                                         </Pressable>
                                     )}
-                                </View>
-                            ) : null}
-
-                            {pendingInvites.length > 0 && (
-                                <View style={{ marginTop: 24 }}>
-                                    <Text style={styles.pendingHeader}>{tn(pendingInvites.length, '⏳ PENDING ({n})', '⏳ PENDING ({n})')}</Text>
-                                    {pendingInvites.map((inv) => (
-                                        <View key={inv.code} style={[styles.pendingCard, invitesPreview && { flexDirection: 'column', alignItems: 'stretch' }]}>
-                                            <View style={{ flexGrow: 1, flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' }}>
-                                                <View style={{ flex: 1 }}>
-                                                    {inv.intendedFor ? (
-                                                        <Text style={styles.pendingFor}>{t('For: {name}', { name: inv.intendedFor })}</Text>
-                                                    ) : null}
-                                                    <Text style={styles.pendingCode} numberOfLines={1} ellipsizeMode="middle">
-                                                        {inv.code}
-                                                    </Text>
-                                                </View>
-                                                <View style={{ flexDirection: 'row', alignItems: 'center', gap: 8, marginLeft: 12 }}>
-                                                    {invitesPreview && (
-                                                        <Pressable
-                                                            accessibilityRole="button"
-                                                            accessibilityLabel={t('Show QR code')}
-                                                            style={[styles.btnCopySmall, { marginLeft: 0, paddingHorizontal: 8, minWidth: 48, minHeight: 48, alignItems: 'center', justifyContent: 'center' }]}
-                                                            onPress={() => setNewCode(newCode === inv.code ? '' : inv.code)}
-                                                        >
-                                                            <Text style={styles.btnCopySmallText}>📱</Text>
-                                                        </Pressable>
-                                                    )}
-                                                    {!invitesPreview && (
-                                                        <Pressable
-                                                            accessibilityRole="button"
-                                                            style={[styles.btnCopySmall, { marginLeft: 0 }]}
-                                                            onPress={() => shareInvite(inv.code)}
-                                                        >
-                                                            <Text style={styles.btnCopySmallText}>{t('Share')}</Text>
-                                                        </Pressable>
-                                                    )}
-                                                </View>
-                                            </View>
-                                            {invitesPreview && (
-                                                <View style={{ marginTop: 10 }}>
-                                                    <LocalCommunityMark variant="action" feature="invites" label={t('Share')} />
-                                                </View>
-                                            )}
-                                        </View>
-                                    ))}
-                                </View>
-                            )}
-
-                            {invitesPreview && usedInvites.length > 0 && (
-                                <View style={{ marginTop: 24 }}>
-                                    <Text style={styles.pendingHeader}>{t('✅ REDEEMED ({count})', { count: usedInvites.length })}</Text>
-                                    {usedInvites.map((inv: any) => (
-                                        <View key={inv.code} style={[styles.pendingCard, { opacity: 0.7 }]}>
-                                            <View style={{ flex: 1 }}>
-                                                {inv.intendedFor ? (
-                                                    <Text style={styles.pendingFor}>{t('For: {name}', { name: inv.intendedFor })}</Text>
-                                                ) : null}
-                                                <Text style={[styles.pendingCode, { textDecorationLine: 'line-through' }]} numberOfLines={1} ellipsizeMode="middle">
-                                                    {inv.code}
-                                                </Text>
-                                                {inv.usedAt ? (
-                                                    <Text style={{ fontSize: 11, color: colors.text.muted, marginTop: 4 }}>
-                                                        {t('Used {date}', { date: dateWords(inv.usedAt, 'day-month-year') })}
-                                                    </Text>
-                                                ) : null}
-                                            </View>
-                                        </View>
-                                    ))}
-                                </View>
+                                    onRevoke={revokeMyInvite}
+                                />
                             )}
 
                             {invitesPreview && tree.length > 0 && (
@@ -1432,6 +1838,9 @@ export default function PeopleScreen() {
                                 keyboardType="url"
                             />
                         )}
+                        {/* The rule of the community this invite joins, where it confirms its members: the sentence its join
+                            screen says (Marty, 3 Nov). Read once the typing stops; never for this community, which a member is in. */}
+                        <DoorRuleLine url={redeemRuleUrl} delayMs={600} testID="people-join-rule" />
                         <Pressable
                             accessibilityRole="button"
                             style={{ backgroundColor: colors.brand.fill, paddingVertical: 14, borderRadius: 12, alignItems: 'center', marginTop: 8 }}
@@ -1474,6 +1883,37 @@ export default function PeopleScreen() {
 
 
             </KeyboardAvoidingView>
+
+            <Modal visible={makingVoucher && !!vouchersData} animationType="slide" onRequestClose={() => setMakingVoucher(false)}>
+                <SafeAreaView style={{ flex: 1, backgroundColor: colors.surface.app }} edges={['top', 'left', 'right', 'bottom']} testID="make-voucher-modal">
+                    {anchorUrl && identity && vouchersData && (
+                        <MakeVoucherSheet
+                            anchorUrl={anchorUrl}
+                            identity={identity}
+                            candidates={vouchersData.candidates}
+                            defaultBudget={vouchersData.settings?.voucherBudget}
+                            names={inviteNames.entryNames}
+                            onClose={() => setMakingVoucher(false)}
+                            onMade={() => { void reloadVouchers(); }}
+                        />
+                    )}
+                </SafeAreaView>
+            </Modal>
+
+            <Modal visible={!!selectedVoucherPubkey} animationType="slide" onRequestClose={() => setSelectedVoucherPubkey(null)}>
+                {/* A full-screen iOS Modal draws under the status bar: inside the safe area, as names-list.tsx's modals are. */}
+                <SafeAreaView style={{ flex: 1, backgroundColor: colors.surface.page }} edges={['top', 'left', 'right', 'bottom']} testID="voucher-card-modal">
+                    {anchorUrl && identity && selectedVoucherPubkey && (
+                        <VoucherCard
+                            anchorUrl={anchorUrl}
+                            identity={identity}
+                            memberPubkey={selectedVoucherPubkey}
+                            onClose={() => setSelectedVoucherPubkey(null)}
+                            onVoucherUpdated={() => { void reloadVouchers(); }}
+                        />
+                    )}
+                </SafeAreaView>
+            </Modal>
         </View>
     );
 }

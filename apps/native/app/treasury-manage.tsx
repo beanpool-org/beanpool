@@ -1,8 +1,11 @@
 import React, { useState, useCallback, useRef } from 'react';
-import { View, Text, StyleSheet, Pressable, ScrollView, Alert, ActivityIndicator, TextInput, Modal } from 'react-native';
+import { View, Text, StyleSheet, Pressable, ScrollView, ActivityIndicator, TextInput, Modal } from 'react-native';
+import { Alert } from '../utils/keyboard-alert';
 import { KeyboardAwareScrollView, KeyboardController } from 'react-native-keyboard-controller';
-import { SafeAreaView } from 'react-native-safe-area-context';
+import { SafeAreaView, useSafeAreaInsets } from 'react-native-safe-area-context';
+import { useModalKeyboardLift } from '../components/useModalKeyboardLift';
 import { router, useLocalSearchParams, useFocusEffect, ErrorBoundary } from 'expo-router';
+import { leaveScreen } from '../utils/leave-screen';
 
 export { ErrorBoundary };
 import { MaterialCommunityIcons } from '@expo/vector-icons';
@@ -23,12 +26,13 @@ import {
     stepDownConfirmText, removeKeeperConfirmText, applicantBackingText, successionTallyText,
     successionDeadlineText, myChoice, successionHeading, successionExplainer, type KeeperChangeLite,
 } from '../utils/keeper-governance';
-import { formatDate, formatNumber, inCapitalsOf, keeperWords, t, tn, isSampleId, parseAmount, amountRefusalWords, isAmbiguousAmount, ANY_DECIMALS } from '@beanpool/core';
+import { formatDate, formatHundredths, formatNumber, inCapitalsOf, isHundredths, keeperWords, t, tn, isSampleId, parseAmount, parseHundredths, amountRefusalWords, isAmbiguousAmount, ANY_DECIMALS, releaseAsksHours } from '@beanpool/core';
 import { loadIdentity } from '../utils/identity';
 import { MemberAvatar } from '../components/MemberAvatar';
 import { EnterpriseDecisions } from '../components/EnterpriseDecisions';
 import { Sentence } from '../components/Sentence';
 import { ManageFace, ManageFeatured } from '../components/shopfront/Manage';
+import { BeansSignButtons } from '../components/BeansSignButtons';
 import { LocalCommunityMark } from '../components/showcase/LocalCommunityMark';
 import { useTheme, useStyles } from './ThemeContext';
 import { signedRequestWords } from '../components/signed-request-lines';
@@ -38,6 +42,8 @@ import { readEnterpriseOffers, type ShopListing } from '../utils/shop';
 import { shopCategoryOf } from '../utils/shopfront';
 import { leadsIt, mayManage, notKeeperLine } from '../utils/enterprise-manage';
 import { decodeThreadMessage, removedLine } from '../utils/enterprise-thread';
+import { twoParagraphs } from '../utils/alert-words';
+import { enterpriseWorkedCopy } from '../utils/price-unit-words';
 
 type LifecycleAction = 'pause' | 'resume' | 'windUp' | 'cancelWindUp' | 'finaliseWindUp';
 
@@ -84,6 +90,10 @@ export default function TreasuryManageScreen() {
     const [sweeping, setSweeping] = useState(false);
     const [actionState, setActionState] = useState<{ id: string; type: 'approve' | 'reject' | 'complete' } | null>(null);
     const [hourlyDealPrompt, setHourlyDealPrompt] = useState<any | null>(null);
+    // The hours card is centred in a Modal and its box takes focus at once: the card is lifted by the keyboard's height
+    // (never a KeyboardAvoidingView or a nested KeyboardProvider in a Modal: see components/useModalKeyboardLift).
+    const hoursInsets = useSafeAreaInsets();
+    const hoursLift = useModalKeyboardLift(hoursInsets.top + 8);
     const [hourlyDealHours, setHourlyDealHours] = useState('');
     const [cancelling, setCancelling] = useState(false);
     const [processingRequestId, setProcessingRequestId] = useState<string | null>(null);
@@ -314,7 +324,8 @@ export default function TreasuryManageScreen() {
                 message = project ? t('Wind-up cancelled. Project restored to active status.') : t('Wind-up cancelled. Enterprise restored to active status.');
             } else {
                 const res = await finaliseWindUp(treasuryKey);
-                const amount = res?.sweptAmount ?? 0;
+                // What went to the Commons, whole hundredths (the node keeps the key sweptAmount: a listed deviation of M1).
+                const amount = formatHundredths(isHundredths(res?.sweptAmount) ? res.sweptAmount : 0);
                 title = t('Wind-up finalised 🏁');
                 message = project
                     ? t('Wind-up finalised. Swept {amount} 🫘 to Commons and released collaborators.', { amount })
@@ -340,9 +351,11 @@ export default function TreasuryManageScreen() {
         load();
     };
 
-    const balance = detail?.balance ?? 0;
-    // The name its members gave it, as written; the words only when there is none.
-    const name = detail?.name || nameParam || t('Community Enterprise');
+    // Whole hundredths of a Bean, as the node sends every figure of the detail (`*_c`); a balance that isn't one counts 0.
+    const balance = isHundredths(detail?.balance_c) ? detail.balance_c : 0;
+    // The name its members gave it, as written; the words only when there is none. The route's name stands in only until the
+    // node's read (review of #3243: no money screen names anyone from a route a link can fill).
+    const name = (detail ? detail.name : nameParam) || t('Community Enterprise');
 
     const controls = seasonControls(detail, identity?.publicKey);
     const postingBlocked = postingBlockedText(detail);
@@ -371,22 +384,22 @@ export default function TreasuryManageScreen() {
 
     const handleSweep = async () => {
         if (!treasuryKey || sweeping) return;
-        // The language's decimal mark (core parseAmount): fr "12,5" is 12.5, never refused as not a number; "1.000", which
-        // could be a thousand, is refused in words that say so. The node's cents rule decides the decimals, as before.
-        const read = parseAmount(sweepAmount, undefined, ANY_DECIMALS);
-        if (!read.ok && isAmbiguousAmount(read.refusal)) { Alert.alert(t('Enter an amount'), amountRefusalWords(read.refusal)); return; }
+        // The language's decimal mark, to whole hundredths (core parseHundredths): fr "12,5" is 1,250, never refused as not a
+        // number; "1.000", which could be a thousand, and a third decimal are refused in words that say so.
+        const read = parseHundredths(sweepAmount);
+        if (!read.ok && (isAmbiguousAmount(read.refusal) || read.refusal === 'too-many-decimals')) { Alert.alert(t('Enter an amount'), amountRefusalWords(read.refusal)); return; }
         const amt = read.ok ? read.value : NaN;
-        if (isNaN(amt) || amt <= 0) { Alert.alert(t('Enter an amount'), t('Type a positive number of Beans to sweep into the Commons.')); return; }
+        if (!isHundredths(amt) || amt <= 0) { Alert.alert(t('Enter an amount'), t('Type a positive number of Beans to sweep into the Commons.')); return; }
         if (amt > balance) {
             Alert.alert(t('Not enough surplus'), project
-                ? t('This project only holds {amount} 🫘.', { amount: balance })
-                : t('This enterprise only holds {amount} 🫘.', { amount: balance }));
+                ? t('This project only holds {amount} 🫘.', { amount: formatHundredths(balance) })
+                : t('This enterprise only holds {amount} 🫘.', { amount: formatHundredths(balance) }));
             return;
         }
         setSweeping(true);
         try {
             await treasurySweep(treasuryKey, amt);
-            Alert.alert(t('Swept to the Commons 🌱'), t('{amount} 🫘 moved from {name} into the shared Commons pool.', { amount: amt, name }));
+            Alert.alert(t('Swept to the Commons 🌱'), t('{amount} 🫘 moved from {name} into the shared Commons pool.', { amount: formatHundredths(amt), name }));
             setSweepAmount('');
             load();
         } catch (e: any) {
@@ -468,7 +481,7 @@ export default function TreasuryManageScreen() {
 
     const handleRemoveKeeper = (k: any) => {
         if (!treasuryKey || processingChangeId) return;
-        Alert.alert(t('Remove {name}?', { name: k.callsign }), removeKeeperConfirmText(k, kw), [
+        Alert.alert(t('Remove'), removeKeeperConfirmText(k, kw), [
             { text: t('Cancel'), style: 'cancel' },
             {
                 text: t('Remove'), style: 'destructive', onPress: async () => {
@@ -537,8 +550,8 @@ export default function TreasuryManageScreen() {
     const handleCancelInitiative = () => {
         if (!treasuryKey || cancelling) return;
         Alert.alert(
-            t('Cancel Initiative & Refund Backers?'),
-            t('This will close the initiative and immediately refund all pledges held in trust back to their backers. A pledge from an account that has since closed (deleted, or an enterprise that has wound up) goes to the Commons instead, as the rest of a closed account\'s beans did, and everyone else\'s still goes back to them.'),
+            t('Cancel & Refund'),
+            twoParagraphs(t('Cancel Initiative & Refund Backers?'), t('This will close the initiative and immediately refund all pledges held in trust back to their backers. A pledge from an account that has since closed (deleted, or an enterprise that has wound up) goes to the Commons instead, as the rest of a closed account\'s beans did, and everyone else\'s still goes back to them.')),
             [
                 { text: t('Keep Initiative'), style: 'cancel' },
                 {
@@ -550,8 +563,7 @@ export default function TreasuryManageScreen() {
                             await deleteCrowdfundProjectApi(treasuryKey);
                             Alert.alert(t('Initiative Cancelled 🌱'), t('Pledges have been refunded to backers.'));
                             // Its page and this console are both of what is gone: back past the page too.
-                            router.back();
-                            if (router.canGoBack()) router.back();
+                            leaveScreen(router, 'treasury-manage', { steps: 2 });
                         } catch (e: any) {
                             Alert.alert(t('Cancellation Failed'), e.message ? signedRequestWords(e.message) : t('Could not cancel initiative.'));
                         } finally {
@@ -606,7 +618,9 @@ export default function TreasuryManageScreen() {
 
     const handleCompleteDeal = (d: any) => {
         if (!treasuryKey) return;
-        if (d.price_type && d.price_type !== 'fixed') {
+        // Quantity prompt only for a deal whose unit takes a quantity (core releaseAsksHours -> priceUnitTakesQuantity): a deal on an Offer priced for
+        // each one (a take-up for the enterprise left held, stall slice 2) is for a number of items, and pays what is held.
+        if (releaseAsksHours(d.price_type)) {
             // In the language's way ("2,5"), so it reads back as the same hours.
             setHourlyDealHours(d.hours ? formatNumber(d.hours) : '1');
             setHourlyDealPrompt(d);
@@ -615,8 +629,9 @@ export default function TreasuryManageScreen() {
         Alert.alert(
             t('Release Payment?'),
             d.peer_callsign
-                ? t('Are you sure you want to release {amount} 🫘 to {name}? This cannot be undone.', { amount: d.credits, name: d.peer_callsign })
-                : t('Are you sure you want to release {amount} 🫘 to the member? This cannot be undone.', { amount: d.credits }),
+                // The deal's amount_c, whole hundredths (routes/treasury.ts activeDeals).
+                ? t('Are you sure you want to release {amount} 🫘 to {name}? This cannot be undone.', { amount: formatHundredths(d.amount_c), name: d.peer_callsign })
+                : t('Are you sure you want to release {amount} 🫘 to the member? This cannot be undone.', { amount: formatHundredths(d.amount_c) }),
             [
                 { text: t('Cancel'), style: 'cancel' },
                 {
@@ -709,7 +724,7 @@ export default function TreasuryManageScreen() {
                     {treasuryKey && (
                         <EnterpriseDecisions
                             treasuryKey={treasuryKey} myPubkey={myPubkey} keepers={keeperList} balance={balance}
-                            earnedSurplus={typeof detail?.earnedSurplus === 'number' ? detail.earnedSurplus : null}
+                            earnedSurplus={isHundredths(detail?.earnedSurplus_c) ? detail.earnedSurplus_c : null}
                             lifecycle={detail?.lifecycle} refreshKey={decisionsRefresh}
                         />
                     )}
@@ -732,7 +747,8 @@ export default function TreasuryManageScreen() {
                                     <View style={styles.requestInfo}>
                                         <Text style={styles.requestCallsign} numberOfLines={2}>{req.callsign || req.applicantCallsign || req.memberCallsign || t('Member')}</Text>
                                         <Text style={styles.requestBacking} numberOfLines={1}>
-                                            {t('Backing pledge: {amount} 🫘', { amount: req.pledgedBacking })}
+                                            {/* Whole hundredths (the node keeps the key pledgedBacking: a listed deviation of M1). */}
+                                            {t('Backing pledge: {amount} 🫘', { amount: formatHundredths(req.pledgedBacking) })}
                                         </Text>
                                         {applicantBackingText(req.canBackPledge) ? (
                                             <Text style={[styles.requestStanding, req.canBackPledge === false && styles.requestStandingShort]}>
@@ -893,6 +909,13 @@ export default function TreasuryManageScreen() {
                     </>
                 )}
 
+                {/* The "Beans accepted here" signs for its window or stall: its keepers' (components/BeansSignButtons.tsx). */}
+                {isKeeperOfThis && (
+                    <View style={styles.pad}>
+                        <BeansSignButtons colors={colors} />
+                    </View>
+                )}
+
                 <View style={[styles.pad, { marginTop: 6 }]}>
                     {/* Operator controls */}
                     {isKeeperOfThis && (
@@ -940,6 +963,7 @@ export default function TreasuryManageScreen() {
                                     onPress={handleSweep}
                                     accessibilityRole="button"
                                     accessibilityLabel={t('Sweep to the Commons')}
+                                    accessibilityState={{ disabled: sweeping || balance <= 0, busy: sweeping }}
                                 >
                                     {sweeping ? <ActivityIndicator color={colors.brand.primary} /> : (
                                         <>
@@ -958,7 +982,7 @@ export default function TreasuryManageScreen() {
                                             <Text style={{ fontSize: 14, fontWeight: '700', color: colors.text.heading }}>{b.post_title}</Text>
                                             <Text style={{ fontSize: 12, color: colors.text.secondary, marginTop: 2 }}>
                                                 <Sentence
-                                                    text={t('Bid by {name} · {amount} 🫘', { amount: b.credits })}
+                                                    text={t('Bid by {name} · {amount} 🫘', { amount: formatHundredths(b.amount_c) })}
                                                     parts={{ name: <Text style={{ fontWeight: '700', color: colors.text.body }}>{b.peer_callsign || t('Member')}</Text> }}
                                                 />
                                             </Text>
@@ -972,7 +996,7 @@ export default function TreasuryManageScreen() {
                                                     {actionState?.id === b.id && actionState?.type === 'approve' ? (
                                                         <ActivityIndicator size="small" color={colors.text.inverse} />
                                                     ) : (
-                                                        <Text style={[styles.opBtnText, { flexShrink: 1, textAlign: 'center' }]}>{t('Approve Bid ({amount} 🫘)', { amount: b.credits })}</Text>
+                                                        <Text style={[styles.opBtnText, { flexShrink: 1, textAlign: 'center' }]}>{t('Approve Bid ({amount} 🫘)', { amount: formatHundredths(b.amount_c) })}</Text>
                                                     )}
                                                 </Pressable>
                                                 <Pressable
@@ -1002,8 +1026,8 @@ export default function TreasuryManageScreen() {
                                             <Text style={{ fontSize: 12, color: colors.text.secondary, marginTop: 2 }}>
                                                 <Sentence
                                                     text={d.action_required === 'fulfill'
-                                                        ? t('Customer: {name} · {amount} 🫘 held in trust', { amount: d.credits })
-                                                        : t('Worker: {name} · {amount} 🫘 held in trust', { amount: d.credits })}
+                                                        ? t('Customer: {name} · {amount} 🫘 held in trust', { amount: formatHundredths(d.amount_c) })
+                                                        : t('Worker: {name} · {amount} 🫘 held in trust', { amount: formatHundredths(d.amount_c) })}
                                                     parts={{ name: <Text style={{ fontWeight: '700', color: colors.text.body }}>{d.peer_callsign || t('Member')}</Text> }}
                                                 />
                                             </Text>
@@ -1028,7 +1052,7 @@ export default function TreasuryManageScreen() {
                                                         {actionState?.id === d.id && actionState?.type === 'complete' ? (
                                                             <ActivityIndicator size="small" color={colors.text.inverse} />
                                                         ) : (
-                                                            <Text style={[styles.opBtnText, { flexShrink: 1, textAlign: 'center' }]}>{t('Release Payment ({amount} 🫘)', { amount: d.credits })}</Text>
+                                                            <Text style={[styles.opBtnText, { flexShrink: 1, textAlign: 'center' }]}>{t('Release Payment ({amount} 🫘)', { amount: formatHundredths(d.amount_c) })}</Text>
                                                         )}
                                                     </Pressable>
                                                 )}
@@ -1053,7 +1077,7 @@ export default function TreasuryManageScreen() {
                     {treasuryKey && (
                         <EnterpriseDecisions
                             treasuryKey={treasuryKey} myPubkey={myPubkey} keepers={keeperList} balance={balance}
-                            earnedSurplus={typeof detail?.earnedSurplus === 'number' ? detail.earnedSurplus : null}
+                            earnedSurplus={isHundredths(detail?.earnedSurplus_c) ? detail.earnedSurplus_c : null}
                             lifecycle={detail?.lifecycle} refreshKey={decisionsRefresh}
                         />
                     )}
@@ -1241,7 +1265,7 @@ export default function TreasuryManageScreen() {
             <View style={styles.fill} testID="manage-screen">
             <StatusBar style={theme === 'dark' ? 'light' : 'dark'} />
             <View style={styles.header}>
-                <Pressable onPress={() => router.back()} style={styles.backButton} accessibilityRole="button" accessibilityLabel={t('Go back')}>
+                <Pressable onPress={() => leaveScreen(router, 'treasury-manage')} style={styles.backButton} accessibilityRole="button" accessibilityLabel={t('Go back')}>
                     <MaterialCommunityIcons name="chevron-left" size={30} color={colors.text.heading} />
                 </Pressable>
                 <Text style={styles.headerTitle} numberOfLines={2} accessibilityRole="header">{t('Manage {name}', { name })}</Text>
@@ -1250,15 +1274,17 @@ export default function TreasuryManageScreen() {
             {body()}
             </View>
 
-            {hourlyDealPrompt && (
+            {hourlyDealPrompt && (() => {
+                const workedCopy = enterpriseWorkedCopy(hourlyDealPrompt.price_type, hourlyDealPrompt.post_title);
+                return (
                 <Modal visible transparent animationType="fade" onRequestClose={() => setHourlyDealPrompt(null)}>
-                    <View style={{ flex: 1, backgroundColor: 'rgba(0,0,0,0.6)', justifyContent: 'center', alignItems: 'center', padding: 20 }}>
-                        <View style={{ backgroundColor: colors.surface.card, borderRadius: 16, padding: 20, width: '100%', maxWidth: 400, borderWidth: 1, borderColor: colors.border.default }}>
+                    <View style={{ flex: 1, backgroundColor: 'rgba(0,0,0,0.6)', justifyContent: 'center', alignItems: 'center', padding: 20, paddingBottom: 20 + hoursLift.lift }}>
+                        <View style={{ backgroundColor: colors.surface.card, borderRadius: 16, padding: 20, width: '100%', maxWidth: 400, maxHeight: hoursLift.maxHeight, borderWidth: 1, borderColor: colors.border.default }}>
                             <Text style={{ fontSize: 16, fontWeight: '800', color: colors.text.heading, marginBottom: 6 }}>
-                                {t('Confirm Hours Worked')}
+                                {workedCopy.heading}
                             </Text>
                             <Text style={{ fontSize: 13, color: colors.text.secondary, marginBottom: 14 }}>
-                                {t('Enter actual hours worked for "{title}":', { title: hourlyDealPrompt.post_title })}
+                                {workedCopy.prompt}
                             </Text>
                             <TextInput
                                 style={{ height: 48, borderWidth: 1, borderColor: colors.border.strong, borderRadius: 10, paddingHorizontal: 12, fontSize: 15, color: colors.text.body, marginBottom: 16 }}
@@ -1267,7 +1293,7 @@ export default function TreasuryManageScreen() {
                                 keyboardType="numeric"
                                 placeholder={t('e.g. {amount}', { amount: 2.5 })}
                                 placeholderTextColor={colors.text.muted}
-                                accessibilityLabel={t('Confirm Hours Worked')}
+                                accessibilityLabel={workedCopy.heading}
                                 autoFocus
                             />
                             <View style={{ flexDirection: 'row', gap: 10 }}>
@@ -1287,12 +1313,12 @@ export default function TreasuryManageScreen() {
                                         // decimals, as before; "1.000" in a comma language could be a thousand, so it is refused.
                                         const read = parseAmount(hourlyDealHours, undefined, ANY_DECIMALS);
                                         if (!read.ok && isAmbiguousAmount(read.refusal)) {
-                                            Alert.alert(t('Invalid Hours'), amountRefusalWords(read.refusal));
+                                            Alert.alert(workedCopy.invalidTitle, amountRefusalWords(read.refusal));
                                             return;
                                         }
                                         const parsed = read.ok ? read.value : NaN;
                                         if (isNaN(parsed) || parsed <= 0) {
-                                            Alert.alert(t('Invalid Hours'), t('Please enter a valid positive number of hours.'));
+                                            Alert.alert(workedCopy.invalidTitle, workedCopy.invalidMessage);
                                             return;
                                         }
                                         const deal = hourlyDealPrompt;
@@ -1316,7 +1342,8 @@ export default function TreasuryManageScreen() {
                         </View>
                     </View>
                 </Modal>
-            )}
+                );
+            })()}
 
             {showCandidatePicker && (
                 <Modal visible transparent animationType="fade" onRequestClose={() => setShowCandidatePicker(false)}>

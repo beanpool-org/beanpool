@@ -19,7 +19,7 @@ export const isTabId = (v: unknown): v is TabId => typeof v === 'string' && (TAB
 /**
  * `auth_required` is kept apart from `offline` because the two need different actions from
  * the operator: one is "the node is down", the other is "this manager has the wrong
- * password for a node that is up and answering". Collapsing them sent someone looking for
+ * token for a node that is up and answering". Collapsing them sent someone looking for
  * a network fault when the node was healthy.
  */
 export type NodeHealthStatus = 'online' | 'warning' | 'critical' | 'alert' | 'offline' | 'auth_required' | 'loading';
@@ -27,11 +27,12 @@ export type NodeHealthStatus = 'online' | 'warning' | 'critical' | 'alert' | 'of
 /** The single-node Settings sections, in menu order. lib/manual.test.ts reads the ids from this list. */
 export const singleNodeNavItems: { id: TabId; label: string; icon: string; badge?: string }[] = [
     { id: 'home', label: 'Home', icon: '⚡' },
-    { id: 'shape', label: 'How it works', icon: '🧭' },
     { id: 'people', label: 'People & Safety', icon: '👥' },
     { id: 'economy', label: 'Shared Projects & Economy', icon: '🏛️' },
     { id: 'bulletin', label: 'Bulletin & News', icon: '📢' },
     { id: 'appliance', label: 'Appliance & Data', icon: '⚙️' },
+    // Last: set once, when the community starts (was "How it works", second). Same id: saved tabs and the manual key on it.
+    { id: 'shape', label: 'Core settings', icon: '🧭' },
 ];
 
 export interface AlertCounts {
@@ -51,6 +52,8 @@ interface FleetSidebarProps {
     onSelectTab: (tab: TabId) => void;
     nodeHealthMap?: Record<string, NodeHealthStatus>;
     tabAlertCounts?: Partial<Record<TabId, AlertCounts>>;
+    /** A badge on a menu item (Core settings: "!" while an owner has not confirmed and locked them). */
+    badges?: Partial<Record<TabId, string>>;
     isFleetMode?: boolean;
     communityName?: string;
     version?: string | null;
@@ -87,6 +90,7 @@ export function FleetSidebar({
     onSelectTab,
     nodeHealthMap = {},
     tabAlertCounts = {},
+    badges = {},
     isFleetMode = IS_FLEET_MODE,
     communityName,
     version,
@@ -176,9 +180,12 @@ export function FleetSidebar({
                             <span>{counts.warning}</span>
                         </span>
                     )}
-                    {item.badge && !hasCounts && (
-                        <span className="px-1.5 py-0.5 rounded text-[9px] font-mono font-bold bg-bp-chip-need-tint text-bp-chip-need-ink border border-terra-500/30">
-                            {item.badge}
+                    {(item.badge ?? badges[item.id]) && !hasCounts && (
+                        <span
+                            data-testid={`nav-badge-${item.id}`}
+                            className="px-1.5 py-0.5 rounded text-[9px] font-mono font-bold bg-bp-chip-need-tint text-bp-chip-need-ink border border-terra-500/30"
+                        >
+                            {item.badge ?? badges[item.id]}
                         </span>
                     )}
                     {accordion && (
@@ -430,9 +437,9 @@ export function FleetSidebar({
                                                 <span title="Unreachable" className="relative inline-flex rounded-full h-2.5 w-2.5 bg-red-500"></span>
                                             ) : health === 'auth_required' ? (
                                                 // Static amber: not red, because the node is up and answering — it is
-                                                // this manager that has the wrong password. Not the pulsing amber of
+                                                // this manager that has the wrong token. Not the pulsing amber of
                                                 // `warning` either, since nothing is in progress; it waits on a person.
-                                                <span title={isAutomationToken(p.automationToken) ? `Token refused. ${TOKEN_REPLACE_ADVICE}` : 'Admin password needed'} className="relative inline-flex rounded-full h-2.5 w-2.5 bg-amber-500"></span>
+                                                <span title={isAutomationToken(p.automationToken) ? `Token refused. ${TOKEN_REPLACE_ADVICE}` : 'Token needed'} className="relative inline-flex rounded-full h-2.5 w-2.5 bg-amber-500"></span>
                                             ) : (
                                                 <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-amber-500 animate-pulse"></span>
                                             )}
@@ -459,7 +466,7 @@ export function FleetSidebar({
                                                 onEditNode(p);
                                             }}
                                             className="text-nature-400 hover:text-white transition-all transform hover:rotate-45 text-base p-0 border-none bg-transparent focus:outline-none"
-                                            title="Configure Node Credentials & Admin Password"
+                                            title="Configure Node Credentials"
                                         >
                                             ⚙️
                                         </button>

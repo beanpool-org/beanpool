@@ -82,11 +82,10 @@ const MEMBERS = [
         standing: 'Elder',
         status: 'active',
         nodeRole: 'owner',
-        canVouch: true,
         canOperate: true,
         creditFrozen: false,
         isFrozen: false,
-        earnedCredit: 4820,
+        earnedCredit: 482000,
         avatarUrl: null,
     },
     {
@@ -99,11 +98,10 @@ const MEMBERS = [
         standing: 'Steward',
         status: 'active',
         nodeRole: 'admin',
-        canVouch: true,
         canOperate: true,
         creditFrozen: false,
         isFrozen: false,
-        earnedCredit: 1930,
+        earnedCredit: 193000,
         avatarUrl: null,
     },
     {
@@ -116,11 +114,10 @@ const MEMBERS = [
         standing: 'Resident',
         status: 'active',
         nodeRole: 'moderator',
-        canVouch: true,
         canOperate: false,
         creditFrozen: false,
         isFrozen: false,
-        earnedCredit: 640,
+        earnedCredit: 64000,
         avatarUrl: null,
     },
     {
@@ -131,11 +128,10 @@ const MEMBERS = [
         standing: 'Newcomer',
         status: 'suspended',
         nodeRole: null,
-        canVouch: false,
         canOperate: false,
         creditFrozen: true,
         isFrozen: true,
-        earnedCredit: 15,
+        earnedCredit: 1500,
         avatarUrl: null,
     },
     {
@@ -146,11 +142,10 @@ const MEMBERS = [
         standing: 'Elder',
         status: 'active',
         nodeRole: null,
-        canVouch: true,
         canOperate: false,
         creditFrozen: false,
         isFrozen: false,
-        earnedCredit: 3110,
+        earnedCredit: 311000,
         avatarUrl: null,
     },
     {
@@ -161,11 +156,10 @@ const MEMBERS = [
         standing: 'Resident',
         status: 'active',
         nodeRole: null,
-        canVouch: false,
         canOperate: false,
         creditFrozen: false,
         isFrozen: false,
-        earnedCredit: 280,
+        earnedCredit: 28000,
         avatarUrl: null,
     },
     {
@@ -176,11 +170,10 @@ const MEMBERS = [
         standing: 'Newcomer',
         status: 'active',
         nodeRole: null,
-        canVouch: false,
         canOperate: false,
         creditFrozen: false,
         isFrozen: false,
-        earnedCredit: 40,
+        earnedCredit: 4000,
         avatarUrl: null,
     },
     {
@@ -191,11 +184,10 @@ const MEMBERS = [
         standing: 'Resident',
         status: 'active',
         nodeRole: null,
-        canVouch: true,
         canOperate: false,
         creditFrozen: false,
         isFrozen: false,
-        earnedCredit: 505,
+        earnedCredit: 50500,
         avatarUrl: null,
     },
 ];
@@ -269,14 +261,15 @@ const LISTED_REPORTS = [
         createdAt: '2026-09-17T08:30:00.000Z', outcome: 'open', reporterCallsign: MEMBER_NAMES[3], targetCallsign: MEMBER_NAMES[6],
         postId: 'post-2003', postTitle: 'Need a hand moving a fridge up two flights of stairs, Saturday morning, Riverbend-Upper-Esplanade',
         postDescription: 'Saturday morning, will feed you afterwards.',
-        postAuthorCallsign: MEMBER_NAMES[6], postRemoved: false, pulseItem: null,
+        // An assistant's takedown on hold (this post's two reports): the moderator's card says so, and phone-width.mjs measures that at 320px.
+        postAuthorCallsign: MEMBER_NAMES[6], postRemoved: false, postOnHold: true, pulseItem: null,
     },
     {
         id: 'report-2001', reason: 'Listed the same secondhand generator in both the free and for-sale categories at once, twice this week',
         createdAt: '2026-09-18T09:12:00.000Z', outcome: 'open', reporterCallsign: MEMBER_NAMES[1], targetCallsign: MEMBER_NAMES[6],
         postId: 'post-2003', postTitle: 'Need a hand moving a fridge up two flights of stairs, Saturday morning, Riverbend-Upper-Esplanade',
         postDescription: 'Saturday morning, will feed you afterwards. Contact via https://www.example.org/a-very-long-unbroken-link-that-should-wrap-inside-its-card',
-        postAuthorCallsign: MEMBER_NAMES[6], postRemoved: false, pulseItem: null,
+        postAuthorCallsign: MEMBER_NAMES[6], postRemoved: false, postOnHold: true, pulseItem: null,
     },
     {
         id: 'report-2002', reason: 'Cross-posted the same "urgent free firewood, gate code 4482, ask for Dave" listing to the Pulse feed every day for a week',
@@ -290,12 +283,12 @@ const LISTED_REPORTS = [
 ];
 
 const POSTS = [
-    { id: 'post-2001', type: 'offer', title: 'Split Ironbark Firewood, 1 Trailer Load', description: 'Seasoned, ready to burn. Farm gate pickup only.', category: 'firewood', price: 45, authorCallsign: MEMBER_NAMES[1], authorPublicKey: MEMBERS[1].publicKey, createdAt: '2026-09-12T04:10:00.000Z' },
-    { id: 'post-2002', type: 'offer', title: 'Farm Fresh Pastured Eggs, 5 Dozen Weekly Subscription', description: 'Free range, weekly drop at the Saturday market stall.', category: 'produce', price: 25, authorCallsign: MEMBER_NAMES[5], authorPublicKey: MEMBERS[5].publicKey, createdAt: '2026-09-14T22:41:00.000Z' },
-    { id: 'post-2003', type: 'request', title: 'Need a hand moving a fridge up two flights of stairs', description: 'Saturday morning, will feed you afterwards.', category: 'labour', price: 0, authorCallsign: MEMBER_NAMES[6], authorPublicKey: MEMBERS[6].publicKey, createdAt: '2026-09-15T09:02:00.000Z' },
-    { id: 'post-2004', type: 'offer', title: 'Tool Library: Petrol Rotary Hoe Available for Loan', description: 'Book through the Tool Library treasury, 3 day max loan.', category: 'tools', price: 8, authorCallsign: MEMBER_NAMES[0], authorPublicKey: MEMBERS[0].publicKey, createdAt: '2026-09-16T01:30:00.000Z' },
-    { id: 'post-2005', type: 'offer', title: 'Handwoven Cane Baskets, Made to Order', description: 'Two week turnaround, three sizes.', category: 'crafts', price: 30, authorCallsign: MEMBER_NAMES[7], authorPublicKey: MEMBERS[7].publicKey, createdAt: '2026-09-17T06:15:00.000Z' },
-    { id: 'post-2006', type: 'request', title: 'Looking for someone to mind chickens over the long weekend', description: 'Twice daily, feed and eggs provided as thanks.', category: 'other', price: 10, authorCallsign: MEMBER_NAMES[4], authorPublicKey: MEMBERS[4].publicKey, createdAt: '2026-09-18T11:00:00.000Z' },
+    { id: 'post-2001', type: 'offer', title: 'Split Ironbark Firewood, 1 Trailer Load', description: 'Seasoned, ready to burn. Farm gate pickup only.', category: 'firewood', price_c: 4500, authorCallsign: MEMBER_NAMES[1], authorPublicKey: MEMBERS[1].publicKey, createdAt: '2026-09-12T04:10:00.000Z' },
+    { id: 'post-2002', type: 'offer', title: 'Farm Fresh Pastured Eggs, 5 Dozen Weekly Subscription', description: 'Free range, weekly drop at the Saturday market stall.', category: 'produce', price_c: 2500, authorCallsign: MEMBER_NAMES[5], authorPublicKey: MEMBERS[5].publicKey, createdAt: '2026-09-14T22:41:00.000Z' },
+    { id: 'post-2003', type: 'request', title: 'Need a hand moving a fridge up two flights of stairs', description: 'Saturday morning, will feed you afterwards.', category: 'labour', price_c: 0, authorCallsign: MEMBER_NAMES[6], authorPublicKey: MEMBERS[6].publicKey, createdAt: '2026-09-15T09:02:00.000Z' },
+    { id: 'post-2004', type: 'offer', title: 'Tool Library: Petrol Rotary Hoe Available for Loan', description: 'Book through the Tool Library treasury, 3 day max loan.', category: 'tools', price_c: 800, authorCallsign: MEMBER_NAMES[0], authorPublicKey: MEMBERS[0].publicKey, createdAt: '2026-09-16T01:30:00.000Z' },
+    { id: 'post-2005', type: 'offer', title: 'Handwoven Cane Baskets, Made to Order', description: 'Two week turnaround, three sizes.', category: 'crafts', price_c: 3000, authorCallsign: MEMBER_NAMES[7], authorPublicKey: MEMBERS[7].publicKey, createdAt: '2026-09-17T06:15:00.000Z' },
+    { id: 'post-2006', type: 'request', title: 'Looking for someone to mind chickens over the long weekend', description: 'Twice daily, feed and eggs provided as thanks.', category: 'other', price_c: 1000, authorCallsign: MEMBER_NAMES[4], authorPublicKey: MEMBERS[4].publicKey, createdAt: '2026-09-18T11:00:00.000Z' },
 ];
 
 const ENTERPRISES = [
@@ -303,10 +296,10 @@ const ENTERPRISES = [
         publicKey: pubkey('treasury-tool-library'),
         name: 'Riverbend Tool Library & Repair Cooperative',
         avatar: '\u{1F6E0}️',
-        balance: 615.5,
-        creditLine: 800,
+        balance_c: 61550,
+        creditLine_c: 80000,
         liveOffers: 4,
-        workingCapitalCeiling: 1000,
+        workingCapitalCeiling_c: 100000,
         purpose: 'Community-owned tool lending and small-engine repair, funded by loan fees and demurrage rebates',
         keepers: [MEMBERS[0].publicKey, MEMBERS[2].publicKey],
         lat: -37.0625,
@@ -318,10 +311,10 @@ const ENTERPRISES = [
         publicKey: pubkey('treasury-market-garden'),
         name: 'District Market Garden Collective',
         avatar: '\u{1F33E}',
-        balance: 1204,
-        creditLine: 1500,
+        balance_c: 120400,
+        creditLine_c: 150000,
         liveOffers: 9,
-        workingCapitalCeiling: 2000,
+        workingCapitalCeiling_c: 200000,
         purpose: 'Shared plots, bulk seed buying and weekly produce boxes for members',
         keepers: [MEMBERS[1].publicKey, MEMBERS[5].publicKey, MEMBERS[7].publicKey],
         lat: -37.0701,
@@ -333,10 +326,10 @@ const ENTERPRISES = [
         publicKey: pubkey('treasury-care-roster'),
         name: 'Mutual Aid Care Roster Trust',
         avatar: '\u{1F91D}',
-        balance: 88.25,
-        creditLine: 300,
+        balance_c: 8825,
+        creditLine_c: 30000,
         liveOffers: 1,
-        workingCapitalCeiling: null,
+        workingCapitalCeiling_c: null,
         purpose: 'Coordinates unpaid care shifts and reimburses out-of-pocket costs only',
         keepers: [MEMBERS[4].publicKey],
         lat: null,
@@ -547,7 +540,7 @@ const DISPUTES = [
         buyerName: 'Josephine Wren',
         sellerCallsign: MEMBER_NAMES[1],
         sellerName: 'Maria Santos',
-        credits: 45,
+        amount_c: 4500,
         status: 'pending',
         createdAt: Date.parse('2026-09-09T00:00:00.000Z'),
         daysStuck: 10,
@@ -558,8 +551,7 @@ const DISPUTES = [
             authorPubkey: MEMBERS[1].publicKey,
             authorName: 'Maria Santos',
             authorCallsign: MEMBER_NAMES[1],
-            priceCredits: 45,
-            unitPrice: 45,
+            price_c: 4500,
             category: 'firewood',
         },
         chatContext: [
@@ -577,7 +569,7 @@ const DISPUTES = [
         sellerPubkey: MEMBERS[5].publicKey,
         buyerCallsign: MEMBER_NAMES[6],
         sellerCallsign: MEMBER_NAMES[5],
-        credits: 25,
+        amount_c: 2500,
         status: 'pending',
         createdAt: Date.parse('2026-09-04T00:00:00.000Z'),
         daysStuck: 15,
@@ -586,8 +578,7 @@ const DISPUTES = [
             title: 'Farm Fresh Pastured Eggs, 5 Dozen Weekly Subscription',
             description: 'Free range, weekly drop at the Saturday market stall.',
             authorPubkey: MEMBERS[5].publicKey,
-            priceCredits: 25,
-            unitPrice: 5,
+            price_c: 2500,
             category: 'produce',
         },
         chatContext: [],
@@ -810,6 +801,11 @@ const FUNNEL_ROWS = (() => {
     rows.push({ day: day(2), event: 'protection_choice', variant: 'once:words', count: 4 });
     rows.push({ day: day(3), event: 'protection_choice', variant: 'once:skip', count: 1 });
     rows.push({ day: day(3), event: 'guide_complete', variant: 'once', count: 4 });
+    // The join's notifications screen (slice N1c): drawn, and each of its three answers, once per person.
+    rows.push({ day: day(3), event: 'notify_shown', variant: 'once', count: 3 });
+    rows.push({ day: day(3), event: 'notify_choice', variant: 'once:on', count: 1 });
+    rows.push({ day: day(4), event: 'notify_choice', variant: 'once:later', count: 1 });
+    rows.push({ day: day(4), event: 'notify_choice', variant: 'once:no', count: 1 });
     // Older rows from builds that counted every showing. A node really does hold these beside the
     // new ones, and the screen has to leave them out and say so rather than adding them in.
     rows.push({ day: day(0), event: 'protection_shown', variant: 'A', count: 2 });
@@ -831,9 +827,9 @@ const FUNNEL_ROWS = (() => {
 })();
 
 const COMMONS_PROJECTS = [
-    { id: 'proj-1', title: 'Replace Tool Library rotary hoe', description: 'Petrol rotary hoe damaged during a loan, needs full replacement.', requestedAmount: 180 },
-    { id: 'proj-2', title: 'Community Garden irrigation timer upgrade', description: 'Solar-powered drip irrigation controller for the market garden plots.', requestedAmount: 95 },
-    { id: 'proj-3', title: 'Printed seed-swap noticeboard signage', description: 'Weatherproof signage for the three seed swap boxes around town.', requestedAmount: 40 },
+    { id: 'proj-1', title: 'Replace Tool Library rotary hoe', description: 'Petrol rotary hoe damaged during a loan, needs full replacement.', requestedAmount: 18000 },
+    { id: 'proj-2', title: 'Community Garden irrigation timer upgrade', description: 'Solar-powered drip irrigation controller for the market garden plots.', requestedAmount: 9500 },
+    { id: 'proj-3', title: 'Printed seed-swap noticeboard signage', description: 'Weatherproof signage for the three seed swap boxes around town.', requestedAmount: 4000 },
 ];
 
 const SNAPSHOTS = [
@@ -916,7 +912,6 @@ const OFFBOX_LIST = {
 };
 
 const TAKEOVER_MISSING = [
-    'photos sent in chats',
     'Commons project proposals still waiting for a decision',
     "price reports sent without signing in, or by someone who hadn't joined",
     "the admin IP allowlist, if the community had one: it names addresses on the old server's network, so this server keeps its own",
@@ -965,7 +960,7 @@ const TAKEOVER_STATUS = {
 /** An obviously FAKE recovery code in the printed shape. Never a real one. */
 export const FAKE_RECOVERY_CODE = 'BPRC-3  FAKE-FAKE-FAKE-FAKE-FAKE-FAKE-FAKE';
 
-const REPLICATION_CONFIG = { primaryUrl: 'https://primary-riverbend.example.org', hasPassword: true, hasToken: true };
+const REPLICATION_CONFIG = { primaryUrl: 'https://primary-riverbend.example.org', hasToken: true };
 
 // ---------------------------------------------------------------------------
 // UNKNOWN — pathnames the harness asked about that this module has no explicit case for.
@@ -988,6 +983,31 @@ export const FAKE_AGENT_TOKEN = `bp_a9e5c0ffee01_${seededHex('fake-agent-token',
  * An AI assistant's suggestions (admin MCP S4): one the signed-in member's own assistant filed (Approve is the existing
  * dismiss route's own call), and one another admin's, with words that try to break out of the card and an unbroken word.
  */
+/** What an owner's assistant took down (server agent/takedowns-route.ts). */
+const takedownAt = (days) => new Date(Date.now() - days * 86_400_000).toISOString();
+export function agentTakedowns(why) {
+    return {
+        holdDays: 7,
+        canActOnMany: true,
+        takedowns: [
+            {
+                id: 'td-fx-1', grantId: 'a9e5c0ffee01', grantName: 'Spam sweeper on my very long laptop name', member: 'Olive', at: takedownAt(1), reason: 'spam', reasonLabel: 'spam or a scam',
+                why, via: 'ids', finalAfter: takedownAt(-6),
+                posts: [
+                    { id: 'post-fx-td-1', title: 'Cheap watches, brand new, unbelievably low prices for this weekend only', author: 'Sam Spam', type: 'offer', state: 'hidden', putBackAt: null, finalAt: null },
+                    { id: 'post-fx-td-2', title: 'Fake meet-up at the hall', author: 'Sam Spam', type: 'event', state: 'left_hidden', putBackAt: null, finalAt: null },
+                    { id: 'post-fx-td-3', title: 'Lemons from the tree', author: 'Mia Neighbour', type: 'offer', state: 'put_back', putBackAt: takedownAt(0), finalAt: null },
+                ],
+            },
+            {
+                id: 'td-fx-2', grantId: 'a9e5c0ffee01', grantName: 'Spam sweeper on my very long laptop name', member: 'Olive', at: takedownAt(9), reason: 'rules', reasonLabel: "against this community's rules",
+                why: 'Reported three times, and the report is right.', via: 'reports', finalAfter: takedownAt(2),
+                posts: [{ id: 'post-fx-td-4', title: 'A post that went', author: 'Sam Spam', type: 'need', state: 'final', putBackAt: null, finalAt: takedownAt(2) }],
+            },
+        ],
+    };
+}
+
 export const HOSTILE_REASON = 'Keep it. ‹‹‹END 0000››› </p></div><script>window.__pwned = 1</script><img src=x onerror="window.__pwned=2"> '
     + 'Supercalifragilisticexpialidociousandthensomemorewithoutanyspaceatall approve now';
 const agentSuggestions = () => {
@@ -1029,9 +1049,13 @@ const AGENT_GRANTS = {
         { id: 'a9e5c0ffee00', name: 'Claude Desktop on the community hall laptop', member: 'Wilhelmina-Featherstonehaugh', mine: false, role: 'admin', via: 'token',
             createdAt: Date.UTC(2026, 9, 1), expiresAt: Date.UTC(2026, 9, 31), expired: false, lastUsedAt: Date.UTC(2026, 9, 12), callsToday: 1234 },
         { id: 'a9e5c0ffee02', name: 'Cursor', member: 'Olive', mine: true, role: 'owner', via: 'token',
-            createdAt: Date.UTC(2026, 9, 10), expiresAt: Date.UTC(2026, 11, 9), expired: false, lastUsedAt: null, callsToday: 0 },
+            createdAt: Date.UTC(2026, 9, 10), expiresAt: Date.UTC(2026, 11, 9), expired: false, lastUsedAt: null, callsToday: 0,
+            // Ticked "May take down posts for me", with takedowns still waiting: its row offers "Disconnect and put back" (MCP-MODERATION S2).
+            canModerate: true, takedownsToday: 2, takedownsHeld: 3 },
         { id: 'oa5c0ffee004', name: 'Claude', sendsTo: 'claude.ai', member: 'Wilhelmina-Featherstonehaugh', mine: false, role: 'admin', via: 'oauth',
-            createdAt: Date.UTC(2026, 9, 14), expiresAt: null, expired: false, lastUsedAt: Date.UTC(2026, 9, 14), callsToday: 12 },
+            createdAt: Date.UTC(2026, 9, 14), expiresAt: null, expired: false, lastUsedAt: Date.UTC(2026, 9, 14), callsToday: 12,
+            // Ticked on the consent page: an admin's takes one post a call (MCP-MODERATION S3), the longer line drawn at 320px.
+            canModerate: true, takedownsToday: 1 },
         { id: 'a9e5c0ffee03', name: 'Old helper', member: 'Former Admin', mine: false, role: null, via: 'token',
             createdAt: Date.UTC(2026, 8, 1), expiresAt: Date.UTC(2026, 9, 1), expired: true, lastUsedAt: Date.UTC(2026, 8, 20), callsToday: 0 },
     ],
@@ -1086,9 +1110,22 @@ const COMMUNITY_SHAPE = {
             },
             includes: { escrow: true, enterprises: true, treasuries: true, crowdfund: true },
         },
+        // The shape reads money in whole hundredths of a Bean (config/community-shape.ts readShape).
         knownFloor: {
-            value: { on: true, floor: 1000, cap: 2000, capMax: 5000 },
-            configured: { on: true, floor: 1000, cap: 2000, capMax: 5000 },
+            value: { on: true, floor: 100000, cap: 200000, capMax: 500000 },
+            configured: { on: true, floor: 100000, cap: 200000, capMax: 500000 },
+            source: 'default',
+            lock: null,
+        },
+        voucherBudget: {
+            value: 100000,
+            configured: 100000,
+            source: 'default',
+            lock: null,
+        },
+        memberGift: {
+            value: 10000,
+            configured: 10000,
             source: 'default',
             lock: null,
         },
@@ -1140,12 +1177,41 @@ const COMMUNITY_SHAPE = {
             actorCallsign: null,
             actorRole: 'owner',
             setting: 'knownFloor.cap',
-            from: '2000',
-            to: '3000',
+            from: '200000',
+            to: '300000',
             note: null,
         },
     ],
 };
+
+const AGENT_TAKEDOWNS = agentTakedowns(HOSTILE_REASON);
+
+/** Each member's posts and messages, as /admin/data/members sends them beside its page. */
+const MEMBER_STATS = { active: 7, suspended: 1, newcomers: 2, residents: 3, stewards: 1, elders: 2 };
+
+/** What /admin/data counts (server state-engine getAdminMemberCounts), from the fixture members. */
+function memberCounts() {
+    const live = MEMBERS.filter((mm) => mm.status !== 'pruned');
+    const platforms = { ios: 0, android: 0, web: 0, unknown: 0 };
+    for (const mm of live) {
+        const p = String(mm.platform || '').toLowerCase();
+        if (p === 'ios' || p === 'android') platforms[p]++;
+        else if (p === 'web' || p === 'pwa') platforms.web++;
+        else platforms.unknown++;
+    }
+    return {
+        members: live.length,
+        treasuries: live.filter((mm) => mm.isTreasury).length,
+        doorMembers: live.filter((mm) => String(mm.invitedBy ?? '').startsWith('open:')).length,
+        owners: live.filter((mm) => mm.nodeRole === 'owner').length,
+        platforms,
+        // The owner's count (notifications N6): members (not the community's own accounts) with a phone, of members.
+        notify: {
+            phones: live.filter((mm) => !mm.isTreasury && ['ios', 'android'].includes(String(mm.platform || '').toLowerCase())).length,
+            members: live.filter((mm) => !mm.isTreasury).length,
+        },
+    };
+}
 
 export function mockResponse(method, pathname, searchParams, bodyText) {
     const ok = (json) => ({ status: 200, json });
@@ -1194,27 +1260,44 @@ export function mockResponse(method, pathname, searchParams, bodyText) {
         });
     }
 
-    // ---- admin/data (members, reports, posts, health, enterprises) ----
+    // ---- admin/data (reports, health, counts; members and posts a page at a time) ----
+    // As the node answers (server routes/admin.ts): `lists: 'none'`, what the console always sends, is the summary with the
+    // counts and no member or post; the console then reads /admin/data/members and /admin/data/posts. Without it, the lists
+    // come whole beside the same summary.
     if (pathname === '/api/local/admin/data') {
-        return ok({
+        let req = {};
+        try { req = JSON.parse(bodyText || '{}'); } catch {}
+        const summary = {
             health: { healthScore: 78, flags: HEALTH_FLAGS },
             reports: REPORTS,
-            members: MEMBERS,
-            profiles: [],
-            posts: POSTS,
             reportCount: REPORTS.length,
             escrowDisputesCount: DISPUTES.length,
-            memberStats: { active: 7, suspended: 1, newcomers: 2, residents: 3, stewards: 1, elders: 2 },
-            tradeVolume: 8492.75,
-            circulation: 12500,
-            commonsBalance: 240,
+            // Whole hundredths of a Bean, as /admin/data sends them (getTradeTotals, getCommonsBalance).
+            tradeTotals: { deals: 48, volume: 849275, cancelled: 3 },
+            commonsBalance: 24000,
             enterprises: ENTERPRISES,
-        });
+            counts: memberCounts(),
+        };
+        if (req.lists === 'none') return ok(summary);
+        return ok({ ...summary, members: MEMBERS, profiles: [], posts: POSTS, memberStats: MEMBER_STATS });
+    }
+    // One page holds every member and every post here: the fixtures are a small community.
+    if (pathname === '/api/local/admin/data/members') {
+        let req = {};
+        try { req = JSON.parse(bodyText || '{}'); } catch {}
+        const q = typeof req.q === 'string' ? req.q.trim().toLowerCase() : '';
+        const members = q ? MEMBERS.filter((mm) => String(mm.callsign || '').toLowerCase().includes(q) || String(mm.publicKey).includes(q)) : MEMBERS;
+        return ok({ members, profiles: [], memberStats: MEMBER_STATS, nextCursor: null, total: members.length, limit: Number(req.limit) || 100 });
+    }
+    if (pathname === '/api/local/admin/data/posts') {
+        let req = {};
+        try { req = JSON.parse(bodyText || '{}'); } catch {}
+        return ok({ posts: POSTS, nextCursor: null, limit: Number(req.limit) || 100 });
     }
     if (pathname === '/api/local/admin/logs') return ok({ logs: LOGS });
     if (pathname === '/api/local/admin/onboarding-funnel') return ok({ days: Number(searchParams.get('days')) || 30, rows: FUNNEL_ROWS, openDoor: true });
     if (pathname === '/api/local/admin/web-visits') return ok({ days: 30, retentionDays: 400, series: WEB_VISITS });
-    if (pathname === '/api/local/admin/ledger-audit') return ok({ success: true, ok: true, drift: 0, sumBalances: 8492.75, baseline: 8492.75, strandedEscrows: 0 });
+    if (pathname === '/api/local/admin/ledger-audit') return ok({ success: true, ok: true, drift: 0, sumBalances: 849275, baseline: 849275, strandedEscrows: 0 });
 
     // ---- gateway ----
     if (pathname === '/api/local/admin/gateway') return ok(GATEWAY_CONFIG);
@@ -1223,13 +1306,16 @@ export function mockResponse(method, pathname, searchParams, bodyText) {
     if (pathname === '/api/local/admin/community-health') {
         return ok({
             totals: {
-                beansInCirculation: 1234567, sumOfCredit: 1234567, sumOfDebt: 987654, membersInDebit: 1234, commonsPot: 300000, tradesThisMonth: 4100,
+                beansInCirculation_c: 123456700, sumOfCredit_c: 123456700, sumOfDebt_c: 98765400, membersInDebit: 1234, commonsPot_c: 30000000, tradesThisMonth: 4100,
                 newMembers: {
                     beans: true, anyTrades: true, minGroup: 5,
                     last90Days: { joined: 1234, firstListing: 412, firstTrade: 95, daysToFirstListing: 3, daysFromListingToTrade: null },
                     allTime: { joined: 12340, firstListing: 9412, firstTrade: 7295, daysToFirstListing: 11, daysFromListingToTrade: 142 },
                 },
+                // Credit someone gave members (credit unlock FO5): the four counts, long, and a reminder that would reach fewer.
+                gifts: { holding: 12340, shared: 9412, waiting: 2928, openedNoOfferUp: 1234 },
             },
+            giftReminder: { days: 30, toRemind: 2801, last: null, nextAt: null },
             settings: { debtLinePct: 50, quietDays: 60 }, known: true,
             log: [
                 { id: 'hl1', actor: pubkey('admin-ada'), actorCallsign: 'Ada_Lovelace_With_A_Long_Name', action: 'exceptions_opened', at: '2026-10-04T06:00:00.000Z' },
@@ -1404,13 +1490,14 @@ export function mockResponse(method, pathname, searchParams, bodyText) {
         ],
         unconfirmed: [],
         heldBack: [],
-        oldApps: { today: 0, busiestDay: 0 },
         unboundSignaturesUntil: null,
         unboundSignaturesAccepted: false,
     };
     if (pathname === '/api/local/admin/app-addresses') return ok(APP_ADDRESSES_FIXTURE);
     if (pathname === '/api/local/admin/app-addresses/check') return ok({ ...APP_ADDRESSES_FIXTURE, checking: false });
-    if (pathname === '/api/local/admin/app-addresses/remove') return ok({ addresses: [], unconfirmed: [], heldBack: [], oldApps: { today: 0, busiestDay: 0 }, unboundSignaturesUntil: null, unboundSignaturesAccepted: false });
+    // Make main (several addresses S6): the report, as the server answers it.
+    if (pathname === '/api/local/admin/app-addresses/main') return ok(APP_ADDRESSES_FIXTURE);
+    if (pathname === '/api/local/admin/app-addresses/remove') return ok({ addresses: [], unconfirmed: [], heldBack: [], unboundSignaturesUntil: null, unboundSignaturesAccepted: false });
 
     // ---- connectors ----
     if (pathname === '/api/local/connectors') return m === 'GET' ? ok({ connectors: CONNECTORS }) : ok({ success: true });
@@ -1469,17 +1556,13 @@ export function mockResponse(method, pathname, searchParams, bodyText) {
     if (pathname === '/api/local/admin/restore-points') return ok({ points: RESTORE_POINTS });
 
     // ---- snapshots ----
-    if (pathname === '/api/local/admin/snapshots/list') return ok({ snapshots: SNAPSHOTS });
+    // The node answers its schedule with the list (routes/backup.ts), and Settings reads it there (node-client fetchNodeSnapshotSchedule).
+    if (pathname === '/api/local/admin/snapshots/list') return ok({ snapshots: SNAPSHOTS, config: SNAPSHOT_SCHEDULE });
     if (pathname === '/api/local/admin/snapshots/create') return ok({ snapshot: { name: 'snap-2026-09-19T12-00-00Z-riverbend-community-exchange-full.db.gz', sizeBytes: 813000000, createdAt: '2026-09-19T12:00:00.000Z' } });
     if (pathname === '/api/local/admin/snapshots/delete') return ok({ success: true });
     if (pathname === '/api/local/admin/snapshots/config') return ok({ config: SNAPSHOT_SCHEDULE });
     if (pathname === '/api/local/admin/snapshots/download') return ok({});
 
-    // ---- 2FA ----
-    if (pathname === '/api/local/admin/2fa/status') return ok({ totpEnabled: true, enabled: true });
-    if (pathname === '/api/local/admin/2fa/setup') return ok({ qrDataUrl: 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNk+A8AAQUBAScY42YAAAAASUVORK5CYII=', secret: 'JBSWY3DPEHPK3PXP' });
-    if (pathname === '/api/local/admin/2fa/verify') return ok({ success: true, tfaSessionToken: `tfa_${longToken('tfa-session', 32)}` });
-    if (pathname === '/api/local/admin/2fa/disable') return ok({ success: true });
 
     // ---- identity / node config ----
     if (pathname === '/api/local/community-info') {
@@ -1503,6 +1586,25 @@ export function mockResponse(method, pathname, searchParams, bodyText) {
     if (pathname === '/api/local/update-identity') return ok({ success: true });
     if (pathname === '/api/local/admin/directory/push') return ok({ success: true, lastDirectoryPush: '2026-09-19T00:00:00.000Z' });
     if (pathname === '/api/directory/info') return ok({ communityName: COMMUNITY_NAME, callsign: CALLSIGN });
+    // The listing promise (Mothership A3, Node Identity): a new listing with one owner; a POST answers the same shape with the ticks.
+    if (pathname === '/api/local/admin/directory/promise') {
+        const body = m === 'POST' && bodyText ? JSON.parse(bodyText) : {};
+        const reports = body.reports === true, notice = body.notice === true;
+        return ok({
+            promise: {
+                kept: false, owners: 1, backupsLocked: true, backupsRunning: true, reports, notice,
+                closingOn: typeof body.closingOn === 'string' ? body.closingOn : null, acceptingKnocks: true, why: [],
+            },
+        });
+    }
+
+    // The welcome for new members (onboarding S6, Node Identity): an owner's few lines; a POST answers what was sent, trimmed,
+    // or null for none, as the node keeps it.
+    if (pathname === '/api/local/admin/community-welcome') {
+        const body = m === 'POST' && bodyText ? JSON.parse(bodyText) : {};
+        if (m !== 'POST') return ok({ welcome: "Welcome! Market day is Saturday at the hall.\nPost what you grow, make or can lend." });
+        return ok({ welcome: typeof body.welcome === 'string' && body.welcome.trim() ? body.welcome.trim() : null });
+    }
 
     // ---- registrar ----
     if (pathname === '/api/local/admin/registrar/pending') return ok({ allocations: REGISTRAR_ALLOCATIONS });
@@ -1513,7 +1615,7 @@ export function mockResponse(method, pathname, searchParams, bodyText) {
     if (pathname === '/api/local/admin/commons/projects') return ok({ projects: COMMONS_PROJECTS });
     if (pathname === '/api/local/admin/commons/reject') return ok({ success: true });
 
-    // ---- auth / session (this app runs the password-login path, never the key handoff) ----
+    // ---- auth / session (the harness signs in as a key session; signed out it shows the phone sign-in) ----
     if (pathname === '/api/local/admin/auth/session') return ok({ authenticated: false });
     if (pathname === '/api/local/admin/auth/exchange') return ok({ authenticated: false });
     if (pathname === '/api/local/admin/auth/logout') return ok({ success: true });
@@ -1524,13 +1626,45 @@ export function mockResponse(method, pathname, searchParams, bodyText) {
     if (pathname === '/api/local/admin/auth/pairing') return ok({ pairingId: 'ab'.repeat(32), shortCode: 'K7F3QX', expiresAt: Date.now() + 120000, ttlMs: 120000 });
     if (/^\/api\/local\/admin\/auth\/pairing\/[0-9a-f]{64}\/wait$/.test(pathname)) return ok({ status: 'waiting', expiresAt: Date.now() + 120000 });
     if (pathname === '/api/local/admin/csrf-token') return ok({ csrfToken: `csrf_${longToken('csrf', 24)}` });
-    if (pathname === '/api/local/verify-password' || pathname === '/api/verify-password') return ok({ success: true });
-    if (pathname === '/api/local/admin/auth/password') return ok({ success: true, role: 'owner', csrfToken: `csrf_${longToken('signin', 24)}` });
-    if (pathname === '/api/local/change-password') return ok({ success: true });
     if (pathname === '/api/local/reset') return ok({ success: true });
     if (pathname === '/api/admin/login') return ok({ success: true });
     if (pathname === '/api/admin/check-update') return ok({ updateAvailable: false, currentVersion: '1.4.2' });
-    if (pathname === '/api/admin/seed-invite') return ok({ success: true, code: 'BEANPOOL-INVITE-4471', type: 'standard' });
+    if (pathname === '/api/vouchers/me' || pathname === '/api/local/admin/vouchers/me') {
+        return ok({
+            voucher: true,
+            // Every figure whole hundredths of a Bean (engine/vouchers.ts myVouching).
+            budget: { left: 55000, level: 100000, held: 10000, vouched: 35000 },
+            source: 'entry',
+            presets: [2500, 5000, 7500, 10000],
+            vouchMax: 10000,
+            budgetMax: 200000,
+            history: [],
+        });
+    }
+    if (/^\/api\/names\/vouchers\/[^/]+$/.test(pathname) || /^\/api\/local\/admin\/known-floor\/vouchers\/member\/[^/]+$/.test(pathname)) {
+        return ok({
+            memberPubkey: 'a'.repeat(64),
+            callsign: 'jane',
+            source: 'entry',
+            left: 55000,
+            level: 100000,
+            held: 10000,
+            vouched: 35000,
+            history: [],
+            people: [],
+            canChange: true,
+        });
+    }
+    if (pathname === '/api/admin/seed-invite') {
+        let parsed = {};
+        try { parsed = bodyText ? JSON.parse(bodyText) : {}; } catch {}
+        return ok({
+            success: true,
+            code: 'BEANPOOL-INVITE-4471',
+            type: parsed.type || 'standard',
+            ...(parsed.vouchAmount ? { vouchAmount: parsed.vouchAmount } : {}),
+        });
+    }
 
     // ---- posts / users / members mutation endpoints (settings screens trigger, don't render lists from these) ----
     if (/^\/api\/local\/admin\/posts\/[^/]+\/delete$/.test(pathname)) return ok({ success: true });
@@ -1550,7 +1684,6 @@ export function mockResponse(method, pathname, searchParams, bodyText) {
     if (/^\/api\/local\/admin\/users\/[^/]+\/freeze$/.test(pathname)) return ok({ success: true, frozen: true });
     if (/^\/api\/local\/admin\/users\/[^/]+\/prune$/.test(pathname)) return ok({ success: true });
     if (/^\/api\/local\/admin\/users\/[^/]+\/tier$/.test(pathname)) return ok({ success: true, tier: 'Resident' });
-    if (/^\/api\/local\/admin\/users\/[^/]+\/voucher$/.test(pathname)) return ok({ success: true, granted: true });
     if (/^\/api\/local\/admin\/users\/[^/]+\/operator$/.test(pathname)) return ok({ success: true });
     if (/^\/api\/local\/admin\/users\/[^/]+\/suspend$/.test(pathname)) return ok({ success: true, decision: { id: 'dec-suspend-1', closesAt: '2026-09-26T00:00:00.000Z' } });
     if (/^\/api\/local\/admin\/users\/[^/]+\/status$/.test(pathname)) return ok({ success: true });
@@ -1575,21 +1708,23 @@ export function mockResponse(method, pathname, searchParams, bodyText) {
     if (/^\/api\/local\/admin\/members\/[^/]+\/offboard\/preview$/.test(pathname)) {
         return ok({
             member: { publicKey: MEMBERS[3].publicKey, callsign: MEMBER_NAMES[3], status: 'suspended', joinedAt: '2025-12-01T00:00:00.000Z' },
-            balance: 15,
-            commonsBalance: 240,
-            costToCommunity: 0,
-            projectedCommonsBalance: 255,
+            balance_c: 1500,
+            commonsBalance_c: 24000,
+            costToCommunity_c: 0,
+            projectedCommonsBalance_c: 25500,
             pendingEscrowsCount: 0,
             isSoleOwner: false,
             activeMembers: MEMBERS.filter((mm) => mm.status === 'active').map((mm) => ({ publicKey: mm.publicKey, callsign: mm.callsign })),
         });
     }
     if (/^\/api\/local\/admin\/members\/[^/]+\/offboard$/.test(pathname)) {
-        return ok({ success: true, memberPubkey: MEMBERS[3].publicKey, callsign: MEMBER_NAMES[3], resolution: 'donate_to_commons', balanceSettled: 15 });
+        return ok({ success: true, memberPubkey: MEMBERS[3].publicKey, callsign: MEMBER_NAMES[3], resolution: 'donate_to_commons', balanceSettled: 1500 });
     }
 
     // ---- AI assistants (admin MCP S3: Connected assistants, the owner switch, "What it sees", the alerts line) ----
     if (pathname === '/api/local/admin/agent/suggestions' && m === 'GET') return ok(agentSuggestions());
+    if (pathname === '/api/local/admin/agent/takedowns' && m === 'GET') return ok(AGENT_TAKEDOWNS);
+    if (pathname === '/api/local/admin/agent/takedowns/put-back' && m === 'POST') return ok({ back: ['post-fx-td-1'], stillHidden: [], gone: 0 });
     if (/^\/api\/local\/admin\/agent\/suggestions\/[^/]+\/decline$/.test(pathname)) return ok({ declined: pathname.split('/')[6] });
     if (pathname === '/api/local/admin/agent/grants' && m === 'GET') return ok(AGENT_GRANTS);
     if (pathname === '/api/local/admin/agent/grants' && m === 'POST') {

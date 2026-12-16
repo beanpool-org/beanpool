@@ -6,6 +6,33 @@
     "orientation": "default",
     "icon": "./assets/images/app-icon.png",
     "scheme": "beanpool",
+    "locales": {
+      "en": "./infoplist-words/en.json",
+      "es": "./infoplist-words/es.json",
+      "pt": "./infoplist-words/pt.json",
+      "hi": "./infoplist-words/hi.json",
+      "bn": "./infoplist-words/bn.json",
+      "fr": "./infoplist-words/fr.json",
+      "ar": "./infoplist-words/ar.json",
+      "id": "./infoplist-words/id.json",
+      "ru": "./infoplist-words/ru.json",
+      "zh-Hans": "./infoplist-words/zh-Hans.json",
+      "zh-Hant": "./infoplist-words/zh-Hant.json",
+      "it": "./infoplist-words/it.json",
+      "de": "./infoplist-words/de.json",
+      "tr": "./infoplist-words/tr.json",
+      "sw": "./infoplist-words/sw.json",
+      "ml": "./infoplist-words/ml.json",
+      "ta": "./infoplist-words/ta.json",
+      "uk": "./infoplist-words/uk.json",
+      "ur": "./infoplist-words/ur.json",
+      "fa": "./infoplist-words/fa.json",
+      "vi": "./infoplist-words/vi.json",
+      "el": "./infoplist-words/el.json",
+      "fil": "./infoplist-words/fil.json",
+      "ja": "./infoplist-words/ja.json",
+      "ko": "./infoplist-words/ko.json"
+    },
     "userInterfaceStyle": "automatic",
     "splash": {
       "backgroundColor": "#ffffff",
@@ -29,7 +56,10 @@
         ],
         "NSLocationWhenInUseUsageDescription": "BeanPool uses your location while you use the app, to centre the map and show communities, listings and events near you. You can type your town instead.",
         "NSCameraUsageDescription": "BeanPool uses your camera to scan device pairing QR codes and community invites.",
+        "NSContactsUsageDescription": "BeanPool reads your contacts only when you tap Import contacts, to show you a list to choose from. What you import is locked so only you can read it.",
         "NSFaceIDUsageDescription": "BeanPool asks for Face ID before sensitive steps, such as opening your community's admin settings or showing your recovery phrase.",
+        "NSLocalNetworkUsageDescription": "BeanPool uses this to reach your community's laptop on the hall Wi-Fi when the internet is down.",
+        "NSMicrophoneUsageDescription": "BeanPool uses the microphone while you record a voice message.",
         "NSAppTransportSecurity": {
           "NSAllowsArbitraryLoads": false,
           "NSAllowsLocalNetworking": true
@@ -55,11 +85,13 @@
       "permissions": [
         "android.permission.CAMERA",
         "android.permission.ACCESS_COARSE_LOCATION",
-        "android.permission.ACCESS_FINE_LOCATION"
+        "android.permission.ACCESS_FINE_LOCATION",
+        "android.permission.RECORD_AUDIO"
       ],
       "blockedPermissions": [
         "android.permission.READ_MEDIA_IMAGES",
-        "android.permission.DETECT_SCREEN_CAPTURE"
+        "android.permission.DETECT_SCREEN_CAPTURE",
+        "android.permission.WRITE_CONTACTS"
       ],
       "intentFilters": [
         {
@@ -111,6 +143,7 @@
     },
     "plugins": [
       "./plugins/withAndroidLargeHeap",
+      "./plugins/withPortraitNotRequired",
       "./plugins/withAppLanguages",
       "./plugins/withPodDeploymentTarget",
       "expo-router",
@@ -138,6 +171,14 @@
           }
         }
       ],
+      [
+        "expo-audio",
+        {
+          "microphonePermission": "BeanPool uses the microphone while you record a voice message.",
+          "enableBackgroundPlayback": false,
+          "enableBackgroundRecording": false
+        }
+      ],
       "expo-sqlite",
       "expo-system-ui",
       [
@@ -156,6 +197,12 @@
       "@react-native-community/datetimepicker",
       "expo-secure-store",
       "expo-sharing",
+      [
+        "expo-contacts",
+        {
+          "contactsPermission": "BeanPool reads your contacts only when you tap Import contacts, to show you a list to choose from. What you import is locked so only you can read it."
+        }
+      ],
       "expo-apple-authentication",
       "@react-native-google-signin/google-signin"
     ],

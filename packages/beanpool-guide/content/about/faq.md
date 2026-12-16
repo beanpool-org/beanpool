@@ -2,7 +2,7 @@
 slug: faq
 title: Questions
 summary: Short answers to the questions members ask most.
-related: your-12-words, recovery, communities, beans-and-the-global-community, holiday-mode, leaving-or-deleting, getting-help
+related: your-12-words, recovery, communities, beans-and-the-global-community, holiday-mode, leaving-or-deleting, getting-help, web-app
 ---
 
 ## Who runs my community?
@@ -19,11 +19,11 @@ The app has no way to buy or sell beans for money. Beans are earned by helping p
 
 ## Why can't I send a gift?
 
-A gift needs two things. You must have completed a trade in the market (1 or 2 beans is too small to count), and you can only give beans you have. A gift can never take you below zero.
+A gift needs two things. You must have completed a trade in the market, however small, and you can only give beans you have. A gift can never take you below zero.
 
 ## Why can't I spend below zero?
 
-Two things set how far below zero you can go. Your trust from trading sets the most you could ever go. Your live Offers set how much of that you may use right now. With no live Offers, you cannot go below zero at all. Most people start by selling: post an Offer, and when someone takes it up, you earn beans and your first trust.
+Two things set how far below zero you can go. Your credit line sets the most you could ever go: the trust you earned from trading, and any credit someone gave you. Your Offers set how much of that you may use right now: your first Offer opens credit someone gave you, for good, and your live Offers open what you earned. Until you share your first Offer, you cannot go below zero at all. Most people start by selling: post an Offer, and when someone takes it up, you earn beans and your first trust.
 
 ## My badge says Steward. Why can I spend so little?
 
@@ -37,9 +37,9 @@ On a Decision or a Poll, yes, until the vote closes. On a keepers' vote, a group
 
 On a Decision, the app shows only the totals, and your own vote to you. Your vote is stored on your community's server. The owners and admins who run the server can take a copy of its files, and could look it up there. A Poll is anonymous in the same way, unless the person who started it made it an **open vote**: then members can see who chose what. The poll says which it is before you vote.
 
-## Can other members see my balance?
+## Who can see my balance?
 
-No. Other members never see your balance. On the phone, in a community with Beans, they see your trust badge and how many trades you have done. A trade shows only its two people. If the community votes on removing you, the members who can vote in it see your balance and any debt, in that vote only. Admins can see more in some cases, and those looks are logged: see "What the admins can see".
+You, and the people who give credit in a community with Beans: its owners, admins and vouchers. They see your balance and your credit line so they can decide whether to give you more, and each look is recorded. Members who don't give credit don't see your balance. On the phone, in a community with Beans, they see your trust badge and how many trades you have done. A trade shows only its two people. If the community votes on removing you, the members who can vote in it see your balance and any debt, in that vote only. Admins can see more in some cases, and those looks are logged: see "What the admins can see".
 
 ## I lost my phone. Is my account gone?
 
@@ -62,6 +62,10 @@ Tap **Start a community** in the app. A community runs on its own small server: 
 ## Can I belong to more than one community?
 
 Yes. On the phone you can save several communities and switch between them, using the same identity in each. In the web app, each community opens at its own address. Each community has its own beans, rules and members.
+
+## Is there a desktop app? Can I use BeanPool on a computer?
+
+There is no desktop app. BeanPool on a computer: open your community's address in a browser; it's the same account. In the phone app, **Settings** shows the address under **Use BeanPool on a computer**, with **Copy** and **Share**. To bring your account across, tap **Link a device** in the phone's **Settings**. See "Using BeanPool in a web browser".
 
 ## Can I join another community that anyone can join?
 

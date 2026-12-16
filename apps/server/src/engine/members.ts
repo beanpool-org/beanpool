@@ -2,15 +2,16 @@
 //
 // Bridges the database storage layer with server singletons and broadcasts.
 
-import { db, seedNodeRolesFromGenesis, afterTransactionCommit } from '../db/db.js';
+import { db, afterTransactionCommit } from '../db/db.js';
 import { getNodeRole } from '../config/node-role.js';
 import { ledger } from './ledger.js';
 import { foldName, getMember, getProfile, isNodeMember, isVisitorKey, prepared, publicMemberCard, setMemberPhoto, type Member, type MemberProfile } from '@beanpool/engine';
 import { recordActivity as recordFeedActivity } from '../db/activity-feed-db.js';
 import { bumpMembersVersion } from './versions.js';
+import { vouchingAfterRoleChange } from './vouchers.js';
 import { PhotoTooBigError, photoValueRefusal } from './avatar.js';
 import { stripImageValue } from '../storage/image-metadata.js';
-import { isSelfAvatarUrl, isSyntheticAccount, CONTACT_VALUE_LIMIT, fitsTextLimit, replaceLoneSurrogates, word } from '@beanpool/core';
+import { isSelfAvatarUrl, isSyntheticAccount, CONTACT_VALUE_LIMIT, CALLSIGN_LINK_CODE, fitsTextLimit, notANameIn, notANameWords, replaceLoneSurrogates, word } from '@beanpool/core';
 import { isMemberKeySpelling, badKeyError } from './member-key.js';
 import { assertMayStorePhotoBytes, incomingPhotoBytes, recordStoredPhotoBytes } from './photo-upload-budget.js';
 
@@ -86,11 +87,14 @@ export function seedGenesisMember(adminPublicKey: string, callsign: string): Mem
     if (existing) {
         db.prepare("UPDATE members SET invited_by = 'genesis', invite_code = 'genesis' WHERE public_key = ?").run(adminPublicKey);
         if (adminPublicKey !== 'SYSTEM') {
-            seedNodeRolesFromGenesis();
-            db.prepare(
+            const made = db.prepare(
                 `INSERT OR IGNORE INTO node_roles (member_pubkey, role, granted_by)
                  VALUES (?, 'owner', 'genesis')`
-            ).run(adminPublicKey);
+            ).run(adminPublicKey).changes > 0;
+            // A role the directory names now: a phone's delta read carries the row, as a grant's does (node-roles.ts noteRoleChanged).
+            if (made) db.prepare('UPDATE members SET profile_updated_at = ? WHERE public_key = ?').run(new Date().toISOString(), adminPublicKey);
+            // The genesis owner vouches by the role from now, as one grantNodeRole made (engine/vouchers.ts; never throws).
+            vouchingAfterRoleChange(adminPublicKey, 'genesis');
         }
         // An owner role shows in the directory (members-snapshot.ts rebuilds on the version).
         bumpMembersVersion();
@@ -101,20 +105,41 @@ export function seedGenesisMember(adminPublicKey: string, callsign: string): Mem
     db.transaction(() => {
         db.prepare(`INSERT INTO members (public_key, callsign, joined_at, invited_by, invite_code) 
                     VALUES (?, ?, ?, ?, ?)`).run(adminPublicKey, callsign, new Date().toISOString(), 'genesis', 'genesis');
-        db.prepare(`INSERT INTO accounts (public_key, balance, last_demurrage_epoch) VALUES (?, 0, 0)`).run(adminPublicKey);
+        db.prepare(`INSERT INTO accounts (public_key, balance_c, last_demurrage_epoch) VALUES (?, 0, 0)`).run(adminPublicKey);
     })();
 
     ledger.initializeGenesisAccount(adminPublicKey);
     if (adminPublicKey !== 'SYSTEM') {
-        seedNodeRolesFromGenesis();
         db.prepare(
             `INSERT OR IGNORE INTO node_roles (member_pubkey, role, granted_by)
              VALUES (?, 'owner', 'genesis')`
         ).run(adminPublicKey);
+        vouchingAfterRoleChange(adminPublicKey, 'genesis');
     }
     console.log(`⛰️ Genesis member seeded: ${callsign}`);
     bumpMembersVersion();
     return getMember(db, adminPublicKey)!;
+}
+
+/**
+ * A new or changed name that is an invite or a web address (core name-box.ts; Marty, 14 Nov 2026, card
+ * callsign-link-guard: a member's invite link pasted into the name box became her name on her community). 400 `callsign_link`,
+ * with the one line both apps show (routes/profile-feature-gate.ts respondProfileRefusal, claim-code.ts claimNode), so
+ * an old app or a script can't store one either. A name already held is never refused for being one: only a new name,
+ * or a change of one, is read (no conversion code).
+ */
+export class CallsignNotANameError extends Error {
+    readonly status = 400;
+    readonly code = CALLSIGN_LINK_CODE;
+    constructor(callsign: string) {
+        super(notANameWords(notANameIn(callsign) ?? 'webLink'));
+        this.name = 'CallsignNotANameError';
+    }
+}
+
+/** Throws {@link CallsignNotANameError} when `callsign` is an invite or a web address rather than a name. */
+export function assertCallsignIsAName(callsign: string): void {
+    if (notANameIn(callsign)) throw new CallsignNotANameError(callsign);
 }
 
 /**
@@ -136,96 +161,6 @@ export function isCallsignAvailable(callsign: string, excludePublicKey?: string)
         `SELECT 1 FROM members WHERE callsign_fold = ? AND status NOT IN ('migrated', 'pruned') AND public_key != ? LIMIT 1`
     ).get(norm, excludePublicKey ?? '');
     return !row;
-}
-
-/** Bounded so a one-letter prefix cannot ask the node to serialise the whole member table. */
-const RECOVERY_CANDIDATE_LIMIT = 20;
-
-/** A member offered as a social-recovery target. Deliberately public-safe fields only. */
-export interface RecoveryCandidate {
-    publicKey: string;
-    callsign: string;
-    joinedAt: string | null;
-    avatarUrl: string | null;
-    /** Enough guardians to reach the threshold — i.e. guardian recovery can be started. */
-    canRecoverByGuardians: boolean;
-    /**
-     * Holds at least one sign-in fragment — i.e. SSO recovery can be started.
-     *
-     * A boolean, NOT the provider names. Which provider a member uses is not something a public,
-     * unauthenticated endpoint should hand out to anyone who can guess a callsign; that the account
-     * is recoverable at all is enough to build the picker with.
-     */
-    canRecoverBySso: boolean;
-}
-
-/**
- * Members on `callsign` who can actually be recovered: live, and holding enough guardians
- * to reach the threshold. Backs the public `/api/recovery/lookup/:callsign` endpoint.
- *
- * Lives here, next to isCallsignAvailable, because it shares that function's predicate and
- * the two must not drift — the endpoint is public and unauthenticated, so a mismatched
- * `status != 'migrated'` both leaks PRUNED members as recovery targets and loses the partial
- * index, turning a rate-limited lookup into a full table scan.
- *
- * The guardian count is pushed into SQL rather than calling getGuardiansOf() per matched
- * row, which was N+1 queries on that same public endpoint.
- */
-export function findRecoveryCandidates(callsign: string, options: { exact?: boolean } = {}): RecoveryCandidate[] {
-    const norm = foldName(callsign.trim());
-    if (!norm) return [];
-    // PREFIX by default. Callsigns are unique per node, so the member who wanted `paul` and was
-    // given `paul12` has no reason to remember the digits months later — and an exact match returns
-    // nothing, which reads as "your account is gone" rather than "try harder". That was the case for
-    // a prefix and avatars, while callsigns were public; they are members' now on every community
-    // (2026-10-01), and a prefix listed every member with a sign-in copy, face and join date to
-    // anyone in 26 requests, so the public lookup asks EXACT (below). LIKE 'x%' reads the whole index
-    // rather than a range of it (EXPLAIN: SCAN … USING INDEX; review of #1956, N5), which no route pays now; a leading
-    // wildcard is not offered.
-    //
-    // Never a visitor's row (a member of another community, or a key someone sent to): no restore here brings one back,
-    // and /api/recovery/collect's resolveCallsign leaves them out too, so the key the lookup lists is one it accepts.
-    //
-    // The guardian floor moved out of the WHERE clause: it decides which BUTTON to offer, not
-    // whether the account exists. Filtering on it hid every SSO-only member from a lookup they are
-    // perfectly able to recover through.
-    //
-    // EXACT (`options.exact`), which the public lookup asks on every node (the global node since
-    // G9a-2, a local community since 2026-10-01): a stranger must not list a community's members by
-    // typing a letter. Case is still forgiven; the same partial index answers it. The prefix is still
-    // this function's default (test-callsign-predicates pins its escaping), but no route asks it now.
-    // `%` and `_` are LIKE wildcards. Bound straight in, a caller could send `%` and enumerate the
-    // whole node from an unauthenticated endpoint — which is precisely what the rate limit on this
-    // route exists to bound, so leaving it would have undone that.
-    const escaped = norm.replace(/[\\%_]/g, c => '\\' + c);
-
-    // Eligibility is decided in SQL, not afterwards in JS. With the filter applied after LIMIT,
-    // twenty matching-but-unrecoverable accounts consumed the whole limit and the caller got an
-    // empty list — hiding a recoverable member behind namesakes who happen to sort earlier.
-    const rows = db.prepare(`
-        SELECT * FROM (
-            SELECT m.public_key, m.callsign, m.joined_at, (SELECT photo FROM member_photos mp WHERE mp.public_key = m.public_key) AS avatar_url,
-                   (SELECT COUNT(*) FROM recovery_shares s
-                     WHERE s.owner_pubkey = m.public_key AND s.holder_type = 'sso'
-                       AND s.generation = (SELECT MAX(generation) FROM recovery_shares
-                                            WHERE owner_pubkey = m.public_key)) AS sso_count
-            FROM members m
-            WHERE ${options.exact ? 'm.callsign_fold = ?' : "m.callsign_fold LIKE ? ESCAPE '\\'"}
-              AND m.status NOT IN ('migrated', 'pruned') AND m.is_visitor = 0
-        )
-        WHERE sso_count > 0
-        ORDER BY length(callsign), callsign
-        LIMIT ?
-    `).all(options.exact ? norm : escaped + '%', RECOVERY_CANDIDATE_LIMIT) as any[];
-
-    return rows.map(r => ({
-        publicKey: r.public_key,
-        callsign: r.callsign,
-        joinedAt: r.joined_at,
-        avatarUrl: r.avatar_url,
-        canRecoverByGuardians: false,
-        canRecoverBySso: Number(r.sso_count) > 0,
-    }));
 }
 
 /**
@@ -290,6 +225,7 @@ export function registerMemberInternal(
         // this one's (its DMs relayed there, a peer's relay "from" it taken as genuine, its spending refused as a
         // visitor's, and the join funnel leaving it out). A member of another community joining the global community
         // with the same key is that row, so the address goes, as a new member's row has none.
+        assertCallsignIsAName(callsign);
         callsign = uniquifyCallsign(callsign, publicKey);
         db.prepare("UPDATE members SET is_visitor = 0, home_node_url = NULL, invited_by = ?, invite_code = ?, callsign = ?, joined_at = ? WHERE public_key = ?")
             .run(invitedBy, inviteCode, callsign, new Date().toISOString(), publicKey);
@@ -300,6 +236,7 @@ export function registerMemberInternal(
         // Re-registration for a known key. Only touch the callsign if it actually
         // changed, and uniquify it (excluding self) so a re-register never collides.
         if (foldName(callsign) !== foldName(String(existing.callsign || ''))) {
+            assertCallsignIsAName(callsign);
             callsign = uniquifyCallsign(callsign, publicKey);
             db.prepare("UPDATE members SET callsign = ?, profile_updated_at = ? WHERE public_key = ?").run(callsign, new Date().toISOString(), publicKey);
             broadcast({ type: 'profile_updated', publicKey }, undefined, { ownCard: true });
@@ -313,13 +250,15 @@ export function registerMemberInternal(
     }
 
     // Never block a join on a name clash — land on a unique variant; the
-    // wizard-on-join lets the member pick a proper name straight after.
+    // wizard-on-join lets the member pick a proper name straight after. An invite or a link is no name: refused, thrown
+    // (CallsignNotANameError), so a caller's transaction writes nothing (a code's use, an open door's sign-in).
+    assertCallsignIsAName(callsign);
     callsign = uniquifyCallsign(callsign);
 
     db.transaction(() => {
         db.prepare(`INSERT INTO members (public_key, callsign, joined_at, invited_by, invite_code)
                     VALUES (?, ?, ?, ?, ?)`).run(publicKey, callsign, new Date().toISOString(), invitedBy, inviteCode);
-        db.prepare(`INSERT INTO accounts (public_key, balance, last_demurrage_epoch) VALUES (?, 0, 0)`).run(publicKey);
+        db.prepare(`INSERT INTO accounts (public_key, balance_c, last_demurrage_epoch) VALUES (?, 0, 0)`).run(publicKey);
     })();
 
     ledger.initializeGenesisAccount(publicKey);
@@ -406,7 +345,7 @@ export function writeVisitorRow(publicKey: string, callsign?: string, homeNodeUr
     db.transaction(() => {
         db.prepare(`INSERT INTO members (public_key, callsign, joined_at, invited_by, invite_code, home_node_url, is_visitor)
                     VALUES (?, ?, ?, ?, ?, ?, 1)`).run(publicKey, generatedCallsign, new Date().toISOString(), null, null, homeNodeUrl || null);
-        db.prepare(`INSERT INTO accounts (public_key, balance, last_demurrage_epoch) VALUES (?, 0, 0)`).run(publicKey);
+        db.prepare(`INSERT INTO accounts (public_key, balance_c, last_demurrage_epoch) VALUES (?, 0, 0)`).run(publicKey);
     })();
     bumpMembersVersion();
     console.log(`🌐 Visitor registered: ${generatedCallsign} (federation${homeNodeUrl ? ` from ${homeNodeUrl}` : ''})`);
@@ -511,8 +450,12 @@ export function updateProfile(
         const requested = update.callsign.trim().slice(0, 32);
         if (requested !== existing.callsign) {
             if (requested.length < 2) throw new Error('CALLSIGN_TOO_SHORT');
+            // Read whole, before the cut: a link cut at 32 may no longer say it was an invite. And as kept, as
+            // registerMemberInternal reads it: a name can be an address only once cut ("… x.comet" kept as "… x.com").
+            assertCallsignIsAName(update.callsign);
+            assertCallsignIsAName(requested);
             // Any change, a change of case included: the member's own row is left out of the check, so "marty" →
-            // "Marty" is free, but where a node already holds two names that fold the same (db.ts migrateCallsignFold),
+            // "Marty" is free, but where a node already holds two names that fold the same,
             // one of them may not take the other's spelling exactly (the unique index on lower(callsign) would refuse
             // it as a raw error) or any other case of it.
             if (!isCallsignAvailable(requested, publicKey)) throw new Error('CALLSIGN_TAKEN');

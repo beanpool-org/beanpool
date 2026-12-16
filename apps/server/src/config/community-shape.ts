@@ -42,6 +42,8 @@
  *   - `auth_hatch_open`: ENFORCE_READ_AUTH=false or ENFORCE_WS_AUTH=false open what only members should read.
  *   - `open_membership`: members on demand stays on while the whole directory is closed (lockOnDemandToOpenMembership).
  *   - `standby`: a standby never publishes to the directory.
+ *   - `pool_too_small`: Who decides a removal can't be set to a jury while fewer than JURY_MIN_POOL members could serve on
+ *     one today (config/removal-decider.ts); a pause made then is decided by everyone whatever is set.
  * Nothing else is locked for being set by the server's kind alone: an operator's override changes those, and which of
  * them an owner may change is the write path's (config/community-shape-write.ts: what it takes, and which locks refuse).
  *
@@ -70,6 +72,11 @@ import {
 import { isPrivatePreview, PRIVATE_PREVIEW_ENV } from './private-preview.js';
 import { DOOR_KEY, doorFor, doorFromRow, isCommunityDoor, type CommunityDoor } from './door.js';
 import { RECOVERY_COPIES_KEY, isRecoveryCopies, recoveryCopiesFromRow, type RecoveryCopies } from './recovery-copies.js';
+import { CONTACT_COPIES_KEY, contactCopiesKeptFromRow } from './contact-copies.js';
+import { REMOVAL_DECIDER_KEY, isRemovalDecider, removalDeciderFromRow, type RemovalDecider } from './removal-decider.js';
+import { MEMBER_GIFT_KEY, memberGiftFromRow, VOUCHER_BUDGET_KEY, voucherBudgetFromRow } from '../engine/vouchers.js';
+import { JURY_MIN_POOL, jurySnapshotDate } from '@beanpool/core';
+import { removalJuryPool } from '../decisions-engine.js';
 import { keptCommunitySettings, parseCommunitySettings } from './community-settings.js';
 import {
     directoryHeldBack, directoryUnlistedByEnv, HELD_BACK_NAME_MESSAGE, HELD_BACK_PROBATION_MESSAGE, HELD_BACK_UNLISTED_MESSAGE,
@@ -77,6 +84,9 @@ import {
 } from '../services/directory-publisher.js';
 import { ENABLE_PEER_CONNECTORS } from '../connector-manager.js';
 import { adminActorName, COMMUNITY_ADMIN } from '../engine/admin-actor-name.js';
+import {
+    CORE_SETTINGS, CORE_SETTINGS_LOCK_KEY, coreLockFromRow, placeNeededFor, placeIsSet, type CoreSettingName,
+} from './core-settings.js';
 
 // ── The shape ──────────────────────────────────────────────────────────────────────────────
 
@@ -84,7 +94,7 @@ export type ShapeSource = 'owner' | 'profile' | 'default' | 'server';
 
 export const SHAPE_LOCK_CODES = [
     'ledger_moved', 'private_preview', 'invites_off', 'beans_off', 'profile', 'server_env', 'held_back',
-    'auth_hatch_open', 'open_membership', 'standby',
+    'auth_hatch_open', 'open_membership', 'standby', 'pool_too_small',
 ] as const;
 export type ShapeLockCode = (typeof SHAPE_LOCK_CODES)[number];
 
@@ -117,7 +127,9 @@ export type VisitorsView = 'nothing' | 'listings' | 'open';
 export interface KnownFloorShape { on: boolean; floor: number; cap: number; capMax: number }
 
 export interface ShapeSettings {
-    join: ShapeSetting<JoinState>;
+    /** `door`: the door the community's row stores (or the default), paused or not: what un-pausing goes back to, and
+     *  what a Core change of who can join is measured against (config/core-settings.ts isCoreChange). */
+    join: ShapeSetting<JoinState> & { door: CommunityDoor };
     openDoor: ShapeSetting<boolean>;
     /** The 12-words door beside the sign-in one: only where the open door is set on (it means nothing elsewhere). */
     wordsDoor?: ShapeSetting<boolean>;
@@ -128,9 +140,30 @@ export interface ShapeSettings {
     /** `includes`: what holds Beans, each off with them (lockToLedger), never a switch of its own on the page (design Q9). */
     beans: ShapeSetting<boolean> & { includes: { escrow: boolean; enterprises: boolean; treasuries: boolean; crowdfund: boolean } };
     knownFloor: ShapeSetting<KnownFloorShape>;
+    /**
+     * The budget each voucher starts with, 100 to 2,000 in 100s, default 1,000 (slice V5; DESIGN amendment 2 §3, §4, §10).
+     */
+    voucherBudget: ShapeSetting<number>;
+    /**
+     * The most of their credit line a member may give another at once (slice G1, engine/credit-gift.ts): 0 (off) to 100,
+     * 100 out of the box. Runs 0 where Beans are off (`beans_off`), whatever is set.
+     */
+    memberGift: ShapeSetting<number>;
     /** Message requests (#2392): only on a build that has the switch. */
     dmRequests?: ShapeSetting<boolean>;
     decisions: ShapeSetting<boolean>;
+    /** The forum (engine/forum.ts; Marty Q3, 14 Nov 2026): on from the start, members only; an owner may switch it off. */
+    forum: ShapeSetting<boolean>;
+    /** Local knowledge, read in Learn (engine/knowledge.ts; DESIGN-local-knowledge-fable.md §2.9): on for a local community,
+     *  off for the global one; an owner may switch it either way. Off, Learn leaves both apps and its pages and waiting
+     *  suggestions are kept. No lock. */
+    knowledge: ShapeSetting<boolean>;
+    /** Messages from other communities (engine/relay-mail.ts, X2): on by default; off, nothing from outside is taken and no
+     *  member here sends out. No lock. */
+    outsideMessages: ShapeSetting<boolean>;
+    /** Groups may invite guests from other communities (engine/group-guests.ts, G1): on by default; off, no invitation goes
+     *  out or is taken and every guest is removed, their home told. No lock. */
+    groupGuests: ShapeSetting<boolean>;
     /** Members may share one post outside the community (front doors S6, engine/peek-tickets.ts): off while the private
      *  preview is on, which shows visitors nothing. */
     shareOutside: ShapeSetting<boolean>;
@@ -140,12 +173,23 @@ export interface ShapeSettings {
     shareEmail: ShapeSetting<boolean>;
     sharePhone: ShapeSetting<boolean>;
     shareHealth: ShapeSetting<boolean>;
+    /**
+     * Our name on members' listings on the global community (DESIGN-list-on-global-fable.md §2, slice G5): the directory push's
+     * `listingsFromHere`. On out of the box; off, a member's listing shown there carries no name and no Ask to join. A member
+     * can show one either way. No lock, and nobody is told: it is a directory switch, as the five above are.
+     */
+    shareListingsFromHere: ShapeSetting<boolean>;
     visitors: ShapeSetting<VisitorsView>;
     probation: ShapeSetting<boolean>;
     autoHide: ShapeSetting<boolean>;
     autoMute: ShapeSetting<boolean>;
     /** Where members' copies go (config/recovery-copies.ts, vault rethink VR2): the key vault, this server, or nowhere. */
     recoveryCopies: ShapeSetting<RecoveryCopies>;
+    /** Whether members' locked contact lists are kept here (config/contact-copies.ts, contacts design §4.3): on by default. */
+    contacts: ShapeSetting<boolean>;
+    /** Who decides a removal (config/removal-decider.ts, DESIGN-removal-jury-fable.md §6): a jury from 100, everyone, or a
+     *  jury. `lock` (pool_too_small) refuses a jury while the pool is under JURY_MIN_POOL; `poolSize` is today's pool. */
+    removalDecider: ShapeSetting<RemovalDecider> & { poolSize: number };
     connections: ShapeSetting<boolean>;
 }
 
@@ -168,6 +212,18 @@ export interface ShapeLogLine {
     note: string | null;
 }
 
+/**
+ * Core settings (config/core-settings.ts; DESIGN-core-settings-fable.md §8.2): which settings are Core, and whether an
+ * owner has confirmed and locked them. `lock.by` is the key behind the session or `owner:password`, `byCallsign` that
+ * key's callsign (null for the password, or a key with none); `at` and `by` are null for a row that doesn't read as a
+ * lock, which locks all the same. `place`: whether this kind of server confirms only with its place set, and whether it is.
+ */
+export interface CoreShape {
+    settings: readonly CoreSettingName[];
+    lock: { at: string | null; by: string | null; byCallsign: string | null } | null;
+    place: { needed: boolean; set: boolean };
+}
+
 export interface Shape {
     kind: NodeProfile;
     standby: boolean;
@@ -176,6 +232,7 @@ export interface Shape {
     /** The newest community_settings_log id (0 with none): what changed since a page last read it. */
     version: number;
     settings: ShapeSettings;
+    core: CoreShape;
     kindOnly: KindOnlySetting[];
     /** The newest LOG_LINES changes, newest first. */
     log: ShapeLogLine[];
@@ -187,6 +244,10 @@ export interface Shape {
 export const KIND_ONLY_SWITCHES = [
     'distanceSortDefault', 'directoryMirror', 'exampleListings', 'announceJoins', 'announceProfiles', 'nearbyListings',
     'membersOnDemand', 'showcase', 'openMembership', 'retention',
+    // Anyone on the web can read the forum (the global community): a local community's forum is for its members.
+    'forumPublic',
+    // A new member's first topic waits for a moderator's look (the global community); the owners' setting comes later.
+    'forumFirstLook',
 ] as const satisfies readonly ProfileSwitch[];
 
 /** Every profile switch, and the setting of the shape that reads it: a switch added later fails the suite until it has one. */
@@ -201,8 +262,14 @@ export const SHAPE_SWITCH_PLACES: Readonly<Record<ProfileSwitch | 'dmRequests', 
     enterprises: 'beans',
     treasuries: 'beans',
     crowdfund: 'beans',
+    // Bills follow Beans (engine/bills.ts): on where they are on, off where they are off, and no owner setting of their own.
+    bills: 'beans',
     dmRequests: 'dmRequests',
     decisions: 'decisions',
+    forum: 'forum',
+    knowledge: 'knowledge',
+    outsideMessages: 'outsideMessages',
+    groupGuests: 'groupGuests',
     shareOutside: 'shareOutside',
     publishToDirectory: 'listed',
     guestListingsOnly: 'visitors',
@@ -223,9 +290,13 @@ const LOCK_WORDS = {
     previewDoor: "While the private preview is on, the open door takes nobody: only an owner's or admin's invite gets in.",
     previewVisitors: 'While the private preview is on, a visitor sees nothing but its message.',
     previewShareOutside: 'While the private preview is on, no post is shared outside: a visitor sees nothing but its message.',
+    poolTooSmall: (pool: number) => `A jury needs at least ${JURY_MIN_POOL} members who could serve on it (members for 30 days, not paused or closed), `
+        + `three juries' worth; ${pool} could today. Until then everyone decides a removal here.`,
     invitesOff: 'Off while no new members are taken: a request to join is answered with an invite, and this community makes none.',
     unlockInvites: 'Take new members again, with any member or only admins inviting, and requests to join follow their own setting.',
     beansOffFloor: 'This community has no Beans, so it has no known floor.',
+    beansOffBudget: 'This community has no Beans, so members hold no voucher budget.',
+    beansOffGift: 'This community has no Beans, so members give no part of a credit line.',
     openByKind: (profile: NodeProfile, words: boolean, fromOverrides: boolean) =>
         `Anyone joins with ${words ? '12 secret words or a sign-in' : 'a sign-in'}, and nobody makes invites: `
         + (fromOverrides ? "this server's own rows set that (nodeProfile.openJoin, nodeProfile.invites)" : `this server's kind (${profile}) sets that`)
@@ -273,12 +344,14 @@ export const LOCKS_AFTER_A_CHANGE = {
             : lock('ledger_moved', LOCK_WORDS.pauseBehindShutDoor(setBy), LOCK_WORDS.unlockPause);
     },
     beansOff: (): ShapeLock => lock('beans_off', LOCK_WORDS.beansOffFloor),
+    beansOffBudget: (): ShapeLock => lock('beans_off', LOCK_WORDS.beansOffBudget),
+    beansOffGift: (): ShapeLock => lock('beans_off', LOCK_WORDS.beansOffGift),
     unlisted: (): ShapeLock => lock('server_env', HELD_BACK_UNLISTED_MESSAGE),
 };
 
 // ── The community's rows ───────────────────────────────────────────────────────────────────
 
-const DIRECTORY_FIELDS = ['publishLocation', 'publishMembers', 'publishContactEmail', 'publishContactPhone', 'publishHealth', 'directoryPushIntervalHours'] as const;
+const DIRECTORY_FIELDS = ['publishLocation', 'publishMembers', 'publishContactEmail', 'publishContactPhone', 'publishHealth', 'publishListingsFromHere', 'directoryPushIntervalHours'] as const;
 type DirectoryField = (typeof DIRECTORY_FIELDS)[number];
 type Directory = Required<Pick<NodeConfig, DirectoryField>>;
 
@@ -288,13 +361,19 @@ interface CommunityRows {
     confirmation: string | null;
     knownFloor: string | null;
     creditCap: string | null;
+    voucherBudget: string | null;
+    memberGift: string | null;
     recoveryCopies: string | null;
+    removalDecider: string | null;
+    coreLock: string | null;
+    contacts: string | null;
     directory: Directory;
 }
 
 /** What getNodeConfig reads each directory switch as when nothing is stored (state-engine.ts): the share switches' `default`. */
 export const DIRECTORY_SWITCH_DEFAULTS: Readonly<Record<Exclude<DirectoryField, 'directoryPushIntervalHours'>, boolean>> = {
     publishLocation: true, publishMembers: true, publishContactEmail: false, publishContactPhone: false, publishHealth: true,
+    publishListingsFromHere: true,
 };
 
 function row(key: string): string | null {
@@ -309,7 +388,12 @@ function ownRows(): CommunityRows {
         confirmation: row(CONFIRMATION_DIAL_KEY),
         knownFloor: row(KNOWN_FLOOR_KEY),
         creditCap: row(CREDIT_CAP_KEY),
+        voucherBudget: row(VOUCHER_BUDGET_KEY),
+        memberGift: row(MEMBER_GIFT_KEY),
         recoveryCopies: row(RECOVERY_COPIES_KEY),
+        removalDecider: row(REMOVAL_DECIDER_KEY),
+        coreLock: row(CORE_SETTINGS_LOCK_KEY),
+        contacts: row(CONTACT_COPIES_KEY),
         directory: Object.fromEntries(DIRECTORY_FIELDS.map((f) => [f, n[f]])) as Directory,
     };
 }
@@ -336,7 +420,12 @@ function standbyRows(): { rows: CommunityRows; copiedAt: string | null } {
             confirmation: copied(CONFIRMATION_DIAL_KEY, own.confirmation),
             knownFloor: copied(KNOWN_FLOOR_KEY, own.knownFloor),
             creditCap: copied(CREDIT_CAP_KEY, own.creditCap),
+            voucherBudget: copied(VOUCHER_BUDGET_KEY, own.voucherBudget),
+            memberGift: copied(MEMBER_GIFT_KEY, own.memberGift),
             recoveryCopies: copied(RECOVERY_COPIES_KEY, own.recoveryCopies),
+            removalDecider: copied(REMOVAL_DECIDER_KEY, own.removalDecider),
+            coreLock: copied(CORE_SETTINGS_LOCK_KEY, own.coreLock),
+            contacts: copied(CONTACT_COPIES_KEY, own.contacts),
             directory,
         },
         copiedAt: kept.copiedAt ?? null,
@@ -347,7 +436,13 @@ function standbyRows(): { rows: CommunityRows; copiedAt: string | null } {
 
 export const LOG_LINES = 50;
 /** The known floor's community-wide lines, as the shape's settings: a member's exception or the health lines are not. */
-export const KNOWN_FLOOR_ACTIONS: Readonly<Record<string, string>> = { confirmation: 'knownFloor.on', known_floor: 'knownFloor.floor', credit_cap: 'knownFloor.cap' };
+export const KNOWN_FLOOR_ACTIONS: Readonly<Record<string, string>> = {
+    confirmation: 'knownFloor.on', known_floor: 'knownFloor.floor', credit_cap: 'knownFloor.cap',
+    budget_setting: 'voucherBudget',
+    // The member's credit-line gift, set only here (engine/vouchers.ts writeMemberGiftSetting); a line the names list's
+    // settings route wrote alone before it refused the gift (V1, #2911) is read here too.
+    gift_setting: 'memberGift',
+};
 
 function callsignOf(actor: string): string | null {
     const name = adminActorName(actor);
@@ -396,7 +491,7 @@ export function readShape(): Shape {
     // Who can join: the door the gates use (doorFor reads the row only when the setting decides), and invites.
     const door = doorFor(() => doorFromRow(rows.door));
     const configuredJoin = configuredJoinOf(cfg, () => doorFromRow(rows.door));
-    const join: ShapeSetting<JoinState> = {
+    const join: ShapeSettings['join'] = {
         value: door === 'open' ? 'open' : !s.invites ? 'paused' : door,
         configured: configuredJoin,
         source: configuredJoin === 'open' ? (sourceOf('openJoin') === 'owner' || sourceOf('invites') === 'owner' ? 'owner' : 'profile')
@@ -406,6 +501,7 @@ export function readShape(): Shape {
             : door === 'open' ? lock('profile', LOCK_WORDS.openByKind(kind, features.wordsDoor, sourceOf('openJoin') === 'owner' || sourceOf('invites') === 'owner'))
             : configuredJoin === 'open' && !s.openJoin ? lock('ledger_moved', LOCK_WORDS.doorStaysShut(history ?? 'a trade, a balance or a pledge'))
             : null,
+        door: doorFromRow(rows.door),
     };
 
     // The open door, which a preview and a moved ledger keep shut, and the 12-words door beside it.
@@ -433,6 +529,20 @@ export function readShape(): Shape {
         configured: { on: confirmationDialSetFrom(rows.confirmation), floor, cap, capMax: CREDIT_CAP_MAX },
         source: rows.confirmation !== null || rows.knownFloor !== null || rows.creditCap !== null ? 'owner' : 'default',
         lock: s.beans ? null : lock('beans_off', LOCK_WORDS.beansOffFloor),
+    };
+    const budget = voucherBudgetFromRow(rows.voucherBudget);
+    const voucherBudget: ShapeSetting<number> = {
+        value: s.beans ? budget : 0,
+        configured: budget,
+        source: rows.voucherBudget !== null ? 'owner' : 'default',
+        lock: s.beans ? null : lock('beans_off', LOCK_WORDS.beansOffBudget),
+    };
+    const gift = memberGiftFromRow(rows.memberGift);
+    const memberGift: ShapeSetting<number> = {
+        value: s.beans ? gift : 0,
+        configured: gift,
+        source: rows.memberGift !== null ? 'owner' : 'default',
+        lock: s.beans ? null : lock('beans_off', LOCK_WORDS.beansOffGift),
     };
 
     const switches = cfg as unknown as Record<string, boolean>;
@@ -476,8 +586,14 @@ export function readShape(): Shape {
             includes: { escrow: s.escrow, enterprises: s.enterprises, treasuries: s.treasuries, crowdfund: s.crowdfund },
         },
         knownFloor,
+        voucherBudget,
+        memberGift,
         ...(dmRequests ? { dmRequests } : {}),
         decisions: plain('decisions'),
+        forum: plain('forum'),
+        knowledge: plain('knowledge'),
+        outsideMessages: plain('outsideMessages'),
+        groupGuests: plain('groupGuests'),
         shareOutside: {
             ...plain('shareOutside'),
             value: s.shareOutside && !preview,
@@ -489,6 +605,7 @@ export function readShape(): Shape {
         shareEmail: share('publishContactEmail'),
         sharePhone: share('publishContactPhone'),
         shareHealth: share('publishHealth'),
+        shareListingsFromHere: share('publishListingsFromHere'),
         visitors,
         probation: plain('probation'),
         autoHide: plain('autoHideReports'),
@@ -499,13 +616,56 @@ export function readShape(): Shape {
             source: isRecoveryCopies(rows.recoveryCopies) ? 'owner' : 'default',
             lock: null,
         },
+        contacts: {
+            value: contactCopiesKeptFromRow(rows.contacts),
+            configured: contactCopiesKeptFromRow(rows.contacts),
+            source: rows.contacts === 'off' ? 'owner' : 'default',
+            lock: null,
+        },
+        removalDecider: removalDeciderShape(rows.removalDecider),
         connections: {
             value: ENABLE_PEER_CONNECTORS, configured: ENABLE_PEER_CONNECTORS, source: 'server',
             lock: lock('server_env', LOCK_WORDS.onTheServer('ENABLE_PEER_CONNECTORS')),
         },
     };
     const version = (db.prepare('SELECT COALESCE(MAX(id), 0) AS v FROM community_settings_log').get() as { v: number }).v;
-    return { kind, standby, ...(standby ? { copiedAt } : {}), version, settings, kindOnly, log: readLog() };
+    return { kind, standby, ...(standby ? { copiedAt } : {}), version, settings, core: coreShape(kind, rows.coreLock), kindOnly, log: readLog() };
+}
+
+function coreShape(kind: NodeProfile, stored: string | null): CoreShape {
+    const l = coreLockFromRow(stored);
+    return {
+        settings: CORE_SETTINGS,
+        lock: l ? { at: l.at, by: l.by, byCallsign: l.by ? callsignOf(l.by) : null } : null,
+        place: { needed: placeNeededFor(kind), set: placeIsSet() },
+    };
+}
+
+/**
+ * Whether the core settings are confirmed and locked, and since when, as the shape reads it (a standby: its copy of the
+ * main server's row): a lighter read than readShape for the phone's GET /api/node-admin/me (routes/node-admin.ts).
+ */
+export function readCoreLock(): { locked: boolean; at: string | null } {
+    const stored = getNodeRole() === 'backup' ? standbyRows().rows.coreLock : row(CORE_SETTINGS_LOCK_KEY);
+    const l = coreLockFromRow(stored);
+    return { locked: l !== null, at: l?.at ?? null };
+}
+
+/**
+ * Who decides a removal (config/removal-decider.ts): as set, and as a pause made today would be decided. A jury chosen
+ * while fewer than JURY_MIN_POOL could serve today runs as everyone (decisions-engine.ts pauseMember), and the lock says so.
+ */
+function removalDeciderShape(stored: string | null): ShapeSetting<RemovalDecider> & { poolSize: number } {
+    const configured = removalDeciderFromRow(stored);
+    const poolSize = removalJuryPool(jurySnapshotDate(Date.now()), []).length;
+    const tooSmall = poolSize < JURY_MIN_POOL;
+    return {
+        value: configured === 'jury' && tooSmall ? 'everyone' : configured,
+        configured,
+        source: isRemovalDecider(stored) ? 'owner' : 'default',
+        lock: tooSmall ? lock('pool_too_small', LOCK_WORDS.poolTooSmall(poolSize)) : null,
+        poolSize,
+    };
 }
 
 /**

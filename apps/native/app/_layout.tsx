@@ -1,29 +1,33 @@
 import 'fast-text-encoding';
 import { useEffect, useState, useRef, type ReactElement, type ReactNode } from 'react';
+import { twoParagraphs } from '../utils/alert-words';
 import { Stack, useRouter, useSegments, useGlobalSearchParams, ErrorBoundary } from 'expo-router';
 
 export { ErrorBoundary };
 import * as Linking from 'expo-linking';
 import { StatusBar } from 'expo-status-bar';
-import { Alert, LogBox, AppState, AppStateStatus, View, TextInput, Platform, StyleSheet, DeviceEventEmitter, Keyboard, BackHandler, I18nManager } from 'react-native';
+import { LogBox, AppState, AppStateStatus, View, TextInput, Platform, StyleSheet, DeviceEventEmitter, Keyboard, BackHandler, I18nManager } from 'react-native';
+import { Alert } from '../utils/keyboard-alert';
 import { MAX_FONT_SCALE } from '../constants/responsive';
 import { registerPillarSync } from '../services/background-task';
 import { forgetSyncCursors, requestSync } from '../services/pillar-sync';
 import { startWebSocketSync, stopWebSocketSync } from '../services/ws-client';
 import { askOtherCommunitiesNow, registerPushInPickedLanguage, retryPushRegistrations, setupNotificationResponseHandler, showBadgeSum } from '../services/push-notifications';
 import { registerWhenNotificationsAllowed } from '../utils/notification-permission';
-import { initDB, clearDB, closeDB, redeemInvite, pushProfileToServer } from '../utils/db';
-import { normaliseInviteCode, extractInviteToken, deepLinkNodeOrigin } from '../utils/invite-parser';
+import { initDB, clearDB, redeemInvite, pushProfileToServer } from '../utils/db';
+import { normaliseInviteCode, extractInviteToken, deepLinkNodeOrigin, isLinkWithoutInvite } from '../utils/invite-parser';
 import { parseRekeyLink } from '../utils/rekey-redeem';
 import { shouldBlockCleartextNodeUrl, UnsafeNodeAddressError } from '../utils/node-url';
-import { retryPendingReports, syncBlocks } from '../utils/blocklist';
+import { followRekeyedBlocks, retryPendingReports, syncBlocks } from '../utils/blocklist';
 import { loadIdentity } from '../utils/identity';
 import { presentLeaveStatements } from '../utils/push-leave';
 import { markNoticeShown } from '../utils/sync-notices';
 import { PushNoticeWarning } from '../components/PushNoticeWarning';
 import { IdentityProvider, useIdentity } from './IdentityContext';
 import { NodeStatusProvider, useNodeStatus } from './NodeStatusContext';
-import { forgetOldPendingClaim, getPendingOnboarding, subscribePendingOnboarding, wizardHold } from '../utils/onboarding-state';
+import { getPendingOnboarding, subscribePendingOnboarding, wizardHold } from '../utils/onboarding-state';
+import { forgetRetiredKeys } from '../utils/retired-keys';
+import { holdInvite } from '../utils/held-invite';
 import { forgetKnockKey } from '../utils/knock-key';
 import { inviteLinkToWelcome } from '../utils/waiting-to-join';
 import { listenForScannedInvites } from '../utils/scanned-invite';
@@ -54,6 +58,10 @@ import { anchorUrl as getAnchorUrl } from '../utils/node-post';
 import { appVersionHeaderValue } from '../utils/force-update';
 import ForceUpdateBlock from '../components/ForceUpdateBlock';
 import { communitySwitched } from '../utils/community-switch';
+import { whileCommunityMoves, writeCommunityAddress } from '../utils/community-move-lock';
+import { linkLanding } from '../utils/community-index';
+import { communityRecordsReady } from '../utils/community-record';
+import { switchPhoneTo } from '../utils/reconnect';
 import { fetchMembership } from '../utils/membership-probe';
 import { takeHoldsToShow, vaultHoldsAtOpen } from '../utils/vault';
 import { loadPendingCommunityRestore } from '../utils/community-recovery';
@@ -61,12 +69,13 @@ import { retryCommunityRemovals } from '../utils/vault-move';
 import { attestOwnRekeys, declineRekey, operatorContact, rekeyToAsk } from '../utils/key-succession';
 import { isUnlockLink } from '../utils/takeover-unlock';
 import { isPairLink } from '../utils/pair-link';
+import { isPairInLink } from '../utils/pair-in';
 import { isGlobalLink } from '../utils/global-link';
 import { doorLinkFromSystemPath } from '../utils/open-door';
 import { isCommunityCardPath } from '../utils/community-card-link';
 import { isPeekPath } from '../utils/peek-link';
 import * as WebBrowser from 'expo-web-browser';
-import { postIdFromInviteLink, t } from '@beanpool/core';
+import { postIdFromInviteLink, requestsClearedNotice, t } from '@beanpool/core';
 import { settingsLineWords } from '../components/settings/settings-lines';
 import { welcomeLineWords } from '../components/welcome/welcome-lines';
 import { rekeyPromptWords } from '../components/shell-lines';
@@ -237,8 +246,8 @@ function RootLayoutNav() {
                 .catch(() => { if (mounted) setNoCommunity(false); });
         };
         refreshHold.current = refresh;
-        // A claim code an older build kept at rest for an account made elsewhere (#2412): that detour is gone.
-        void forgetOldPendingClaim();
+        // Keys older builds left that nothing reads (conversion code, log row CUT3: utils/retired-keys.ts).
+        void forgetRetiredKeys();
         refresh();
         const unsubscribe = subscribePendingOnboarding(refresh);
         return () => { mounted = false; unsubscribe(); };
@@ -288,11 +297,13 @@ function RootLayoutNav() {
         return () => sub.remove();
     }, [lockScreen]);
 
-    // Once at start: a recovery kit PDF left in expo-print's folder by an app killed mid-share (utils/recovery-kit.ts).
+    // Once at start: a recovery kit PDF left in expo-print's folder by an app killed mid-share (utils/recovery-kit.ts), and
+    // the unlocked contacts file a Save a copy left in the cache the same way (utils/use-contacts.ts; loaded when used).
     useEffect(() => { void sweepPrintedPdfs(); }, []);
+    useEffect(() => { void import('../utils/use-contacts').then((m) => m.sweepContactsFile()).catch(() => {}); }, []);
 
     // At start (and for a new identity): the copy of a break-glass code an older app offered to keep on this phone, which
-    // nothing reads back and this app no longer makes (utils/break-glass.ts, #1531).
+    // nothing reads back and this app no longer makes (utils/break-glass.ts, #1531). Conversion code, log row CUT3.
     useEffect(() => {
         const publicKey = identity?.publicKey;
         if (!publicKey) return;
@@ -376,6 +387,9 @@ function RootLayoutNav() {
         // The web app's pairing QR opened from the camera app: routed to app/pair-device.tsx by +native-intent.ts. Not an
         // invite: its `node=` host could otherwise be read as one (extractInviteToken looks for BP-xxxx-xxxx anywhere).
         if (isPairLink(currentUrl)) return;
+        // The other way's code (front doors S9, a browser bringing its account to this phone): routed to app/pair-in.tsx
+        // by +native-intent.ts. Not an invite, for the same reason.
+        if (isPairInLink(currentUrl)) return;
         // The global community's link (utils/global-link.ts): routed to a door by +native-intent.ts. Not an invite. One that
         // carries an invite is not this, and goes on below as an invite.
         if (isGlobalLink(currentUrl)) return;
@@ -398,6 +412,9 @@ function RootLayoutNav() {
             if (isComponentMounted.current) router.push({ pathname: '/rekey-code', params: { link: currentUrl } });
             return;
         }
+
+        // Any other link that carries no invite (a chat's `beanpool://chat/<id>?community=…`, walk 147): never an invite.
+        if (isLinkWithoutInvite(currentUrl)) return;
 
         const inviteToken = extractInviteToken(currentUrl);
         // Valid invite tokens must be present, and not be full HTTP URLs or paths
@@ -444,6 +461,9 @@ function RootLayoutNav() {
 
         const routeToWelcomeWithInvite = () => {
             if (!isComponentMounted.current) return;
+            // Kept on the phone until it is redeemed (utils/held-invite.ts): a warm start's link opens a NEW welcome with no
+            // params, after this has set them on the old one, and the code was lost (Damo, 9 Nov).
+            void holdInvite(AsyncStorage, { invite: parsedCode, server: extractedNodeOrigin, post: linkPostId });
             const rootSegment = (segments as string[])[0];
             if (rootSegment === 'welcome') {
                 router.setParams({
@@ -485,7 +505,11 @@ function RootLayoutNav() {
                 return;
             }
 
-            const targetOrigin = extractedNodeOrigin || current;
+            // Any address of a community the phone has opens that community, at the address the phone uses for it (addresses
+            // S5, §3.6): the community in front is no "switch", and another kept one gets no second row.
+            await communityRecordsReady();
+            const landing = extractedNodeOrigin ? linkLanding(extractedNodeOrigin, current) : null;
+            const targetOrigin = landing?.kind === 'in-use' ? current : landing?.kind === 'kept' ? landing.using : (extractedNodeOrigin || current);
             if (!targetOrigin) return;
 
             if (current !== targetOrigin) {
@@ -499,11 +523,9 @@ function RootLayoutNav() {
                             {
                                 text: t('Switch & Join'),
                                 onPress: () => {
-                                    closeDB()
-                                        .then(() => AsyncStorage.setItem('beanpool_anchor_url', targetOrigin))
-                                        .then(() => initDB())
-                                        // The update screen's block was the community left's (utils/community-switch.ts).
-                                        .then(() => { communitySwitched(); })
+                                    // The one switch (reconnect.ts switchPhoneTo: the move lock, the record, the copy, the
+                                    // address, and the update screen's block, which was the community left's).
+                                    switchPhoneTo(targetOrigin)
                                         .then(async () => {
                                             if (!isComponentMounted.current) return;
                                             
@@ -602,10 +624,13 @@ function RootLayoutNav() {
                                                         try {
                                                             const { forgetCommunityPush } = await import('../utils/account-leaves-phone');
                                                             await forgetCommunityPush(identity, targetOrigin, async () => {
-                                                                await clearDB();
-                                                                // Its cursors go with the copy (a held posts read among them), so the rejoin reads it whole.
-                                                                await forgetSyncCursors();
-                                                                await AsyncStorage.removeItem('beanpool_anchor_url');
+                                                                // A member move (utils/community-move-lock.ts): the copy cleared and the address taken off, in one move.
+                                                                await whileCommunityMoves(async (held) => {
+                                                                    await clearDB();
+                                                                    // Its cursors go with the copy (a held posts read among them), so the rejoin reads it whole.
+                                                                    await forgetSyncCursors();
+                                                                    await writeCommunityAddress(held, null);
+                                                                });
                                                                 // No community on the phone: the update screen's block comes down.
                                                                 communitySwitched();
                                                                 const { removeSavedNode } = await import('../utils/nodes');
@@ -1046,6 +1071,13 @@ function RootLayoutNav() {
                 <Stack.Screen name="suggest-change" options={sheetOptions} />
                 <Stack.Screen name="owner-words-check" options={{ animation: 'slide_from_right' }} />
                 <Stack.Screen name="calendar" options={{ animation: 'slide_from_right' }} />
+                {/* Learn, the reference shelf of Local knowledge: a stack screen with its own Back row, no tab (DESIGN-local-knowledge-fable.md amended §2.11). */}
+                <Stack.Screen name="learn" options={{ animation: 'slide_from_right' }} />
+                {/* Its form, My suggestions, and To check (slice K4), stack screens with their own Back row too. */}
+                <Stack.Screen name="learn/new" options={{ animation: 'slide_from_right' }} />
+                <Stack.Screen name="learn/mine" options={{ animation: 'slide_from_right' }} />
+                <Stack.Screen name="learn/check" options={{ animation: 'slide_from_right' }} />
+                <Stack.Screen name="learn/check/[id]" options={{ animation: 'slide_from_right' }} />
                 <Stack.Screen name="beanpool" options={{ animation: 'slide_from_right' }} />
                 <Stack.Screen name="find-community" options={{ animation: 'slide_from_right' }} />
                 <Stack.Screen name="community-card" options={{ animation: 'slide_from_right' }} />
@@ -1053,6 +1085,7 @@ function RootLayoutNav() {
                 <Stack.Screen name="shared-outside" options={{ animation: 'slide_from_right' }} />
                 <Stack.Screen name="claim-community" options={{ animation: 'slide_from_right' }} />
                 <Stack.Screen name="rekey-code" options={{ animation: 'slide_from_right' }} />
+                <Stack.Screen name="pair-in" options={{ animation: 'slide_from_right' }} />
                 <Stack.Screen name="join-global" options={{ animation: 'slide_from_right' }} />
                 <Stack.Screen name="join-open-door" options={{ animation: 'slide_from_right' }} />
                 <Stack.Screen name="start-community" options={{ animation: 'slide_from_right' }} />
@@ -1081,6 +1114,17 @@ function RootLayoutNav() {
 
 /** The member's copies on the global community come into step, at most hourly (utils/show-on-global.ts). Loaded when used. */
 const tendGlobalCopies = () => loadIdentity().then(async (me) => (await import('../utils/show-on-global')).tendCopiesSoon(me)).catch(() => {});
+
+/**
+ * The member's private contacts list (utils/contacts-sync.ts): a change still waiting to leave the phone is set to go when its
+ * wait is over, and, as the app starts (`ask`), the community in use is asked the number of the copy it keeps, so a list
+ * saved from another phone comes in. Nothing is asked of a member's communities on a return: the rounds hear the others.
+ */
+const tendContacts = (ask: boolean) => loadIdentity().then(async (me) => {
+    const sync = await import('../utils/contacts-sync');
+    await sync.savePassWhenDue(me);
+    if (ask) await sync.checkContactsHere(me);
+}).catch(() => {});
 
 export default function RootLayout() {
     const appState = useRef(AppState.currentState);
@@ -1118,9 +1162,13 @@ export default function RootLayout() {
         const wsSub = DeviceEventEmitter.addListener('ws_activity', (data) => {
             if (data?.type === 'system_announcement') {
                 // The node's own words, as it sent them (slice S4); the phone's stand-in title in the member's language.
-                const title = data.title || t('System Announcement');
-                const body = data.body || '';
-                Alert.alert(title, body, [{ text: t('Acknowledge'), style: 'cancel' }]);
+                // "Message requests cleared" is worded here in the member's language (core requests-cleared-words.ts).
+                const own = requestsClearedNotice(data);
+                const title = own?.title ?? (data.title || t('System Announcement'));
+                const body = own?.body ?? (data.body || '');
+                // The node's own title is any length (an owner's announcement takes 200 characters): it leads the message, under a
+                // short title, as Home's kept copy does (Android cuts a title at two lines: utils/__tests__/alert-words-in-message.test.ts).
+                Alert.alert(t('From your community'), body ? twoParagraphs(title, body) : title, [{ text: t('Acknowledge'), style: 'cancel' }]);
                 // A notice the node keeps names its id: shown now, so the background sync never posts it again
                 // (utils/sync-notices.ts).
                 void markNoticeShown(data.noticeId, AsyncStorage);
@@ -1144,9 +1192,13 @@ export default function RootLayout() {
         // An account that left this phone with no connection: its push alerts stop once each of its communities has
         // its leave statement (utils/push-leave.ts). Now, on each return, and with the 5-minute sync below.
         presentLeaveStatements();
-        // The member's blocks reach the community the phone is set to (utils/blocklist.ts syncBlocks): the first run of this
-        // build sends the blocks the phone held before it. Now, on each return, and with the 5-minute sync below; nothing is
-        // sent when nothing changed.
+        // The member's blocks reach every community this phone holds, the one in use first, side by side (utils/blocklist.ts
+        // syncBlocks; slice S7a): the first run of this build sends the blocks the phone held before it. Now, on each return,
+        // and with the 5-minute sync below; nothing is sent when nothing changed. Just before it, a block of someone since
+        // re-keyed at any of them follows them to their new key (followRekeyedBlocks: one read at each, which also finds a
+        // block made in the web app or on another device, slice S7b). The background sync sends what is still owed
+        // (services/background-task.ts).
+        void followRekeyedBlocks();
         void syncBlocks();
         // A push registration that didn't land (no connection, no answer, an error), and any community on the phone that
         // was never asked, is tried on each return and with the 5-minute sync, until it lands (utils/push-registrations.ts
@@ -1154,6 +1206,7 @@ export default function RootLayout() {
         // What waits at the phone's other communities: asked now, on each return and with the 5-minute sync, at most every
         // 5 minutes however often the member comes back (utils/other-communities-unread.ts).
         void askOtherCommunitiesNow();
+        void tendContacts(true);
 
         // Set up foreground polling fallback every 5 minutes (safety net)
         const intervalId = setInterval(() => {
@@ -1161,6 +1214,7 @@ export default function RootLayout() {
                 requestSync();
                 presentLeaveStatements();
                 retryPushRegistrations();
+                void followRekeyedBlocks();
                 void syncBlocks();
                 void tendGlobalCopies();
                 void askOtherCommunitiesNow();
@@ -1172,6 +1226,7 @@ export default function RootLayout() {
             if (appState.current.match(/inactive|background/) && nextAppState === 'active') {
                 requestSync();
                 retryPendingReports();
+                void followRekeyedBlocks();
                 void syncBlocks();
                 presentLeaveStatements();
                 retryPushRegistrations();
@@ -1186,6 +1241,7 @@ export default function RootLayout() {
                 // Then what waits at the other communities goes back on it, and the round brings that up to date.
                 void showBadgeSum();
                 void askOtherCommunitiesNow();
+                void tendContacts(false);
             }
             appState.current = nextAppState;
         });

@@ -12,14 +12,22 @@ import type { MarketplacePost } from './api';
 
 afterEach(() => setLanguage('en'));
 
-const post = (over: Partial<MarketplacePost>): MarketplacePost => ({ id: 'p', type: 'offer', title: 'Sourdough', category: 'food', credits: 5, priceType: 'fixed', ...over }) as MarketplacePost;
+const post = (over: Partial<MarketplacePost>): MarketplacePost => ({ id: 'p', type: 'offer', title: 'Sourdough', category: 'food', price_c: 500, priceType: 'fixed', ...over }) as MarketplacePost;
 
 describe('the lobby\'s terms, distance and notes', () => {
     it('in English as the lobby always wrote them', () => {
         expect(visitorPriceText(post({}), true)).toBe('5 Beans');
-        expect(visitorPriceText(post({ credits: 1, priceType: 'hourly' }), true)).toBe('1 Beans an hour');
-        expect(visitorPriceText(post({ credits: 0 }), true)).toBe('Free');
+        expect(visitorPriceText(post({ price_c: 100, priceType: 'hourly' }), true)).toBe('1 Beans an hour');
+        expect(visitorPriceText(post({ price_c: 0 }), true)).toBe('Free');
         expect(visitorPriceText(post({}), false)).toBe('Free, a swap, or ask');
+        // An Offer priced for each one says its price, how many are left and the price for all of them (core per-item.ts, slice P2).
+        const panels = { price_c: 30000, priceType: 'each', unitsLeft: 20, lot: { units: 20, price_c: 550000 } } as unknown as Partial<MarketplacePost>;
+        expect(visitorPriceText(post(panels), true)).toBe('300 Beans each · 20 left · or all for 5,500');
+        expect(visitorPriceText(post({ ...panels, unitsLeft: 19 }), true)).toBe('300 Beans each · 19 left');
+        expect(visitorPriceText(post({ ...panels, unitsLeft: 0 }), true)).toBe('300 Beans each · All taken for now');
+        expect(visitorPriceText(post({ ...panels, price_c: 0, lot: null }), true)).toBe('Free · 20 left');
+        // Where Beans are off there is no figure and no count.
+        expect(visitorPriceText(post(panels), false)).toBe('Free, a swap, or ask');
         expect(visitorDistanceText(10.6)).toBe('about 11 km');
         expect(visitorDistanceText(0.2)).toBe('about 1 km');
         expect(visitorKmText(10.6)).toBe('11 km');
@@ -36,7 +44,7 @@ describe('the lobby\'s terms, distance and notes', () => {
             "Join to see who's offering": 'Entre para ver quem oferece',
             [VISITOR_WORDS.placeAfterJoin]: 'O local aparece depois de entrar',
         }]);
-        expect(visitorPriceText(post({ credits: 3, priceType: 'weekly' }), true)).toBe('3 Beans por semana');
+        expect(visitorPriceText(post({ price_c: 300, priceType: 'weekly' }), true)).toBe('3 Beans por semana');
         expect(visitorPriceText(post({}), false)).toBe('Grátis, uma troca, ou pergunte');
         expect(visitorDistanceText(10.6)).toBe('a cerca de 11 km');
         expect(composerVisitorNote('local')).toBe('Quem visita esta comunidade vê as fotos deste anúncio e a zona aproximada antes de entrar.');

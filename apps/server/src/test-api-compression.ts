@@ -29,6 +29,7 @@ delete process.env.CF_RECORD_NAME;
 import crypto from 'node:crypto';
 import https from 'node:https';
 import { gunzipSync } from 'node:zlib';
+import { signRequest, SIGNED_FOR_HEADER, signedForHost } from './signed-request-test-helper.js';
 
 let PORT = 0;
 let run = 0, passed = 0;
@@ -51,9 +52,10 @@ function ask(path: string, id: Id | null, headers: Record<string, string> = {}, 
     if (id) {
         const ts = Date.now();
         const nonce = crypto.randomBytes(16).toString('hex');
-        const canonical = `${method}\n${path.split('?')[0]}\n${ts}\n${nonce}\n`;
+        const canonical = { method, path: path.split('?')[0], timestamp: ts, nonce };
         h['X-Public-Key'] = id.pubKeyHex;
-        h['X-Signature'] = crypto.sign(null, Buffer.from(canonical), id.privateKey).toString('base64');
+        h['X-Signature'] = signRequest(id.privateKey, canonical);
+        h[SIGNED_FOR_HEADER] = signedForHost();
         h['X-Timestamp'] = String(ts);
         h['X-Nonce'] = nonce;
     }
@@ -115,7 +117,7 @@ async function main() {
         const id = keypair();
         db.prepare(`INSERT INTO members (public_key, callsign, status, joined_at, invited_by, invite_code)
                     VALUES (?, ?, 'active', strftime('%Y-%m-%dT%H:%M:%fZ','now'), 'seed', ?)`).run(id.pubKeyHex, callsign, `INV-${callsign}`);
-        db.prepare(`INSERT OR IGNORE INTO accounts (public_key, balance, last_demurrage_epoch) VALUES (?, 0, 0)`).run(id.pubKeyHex);
+        db.prepare(`INSERT OR IGNORE INTO accounts (public_key, balance_c, last_demurrage_epoch) VALUES (?, 0, 0)`).run(id.pubKeyHex);
         setMemberPhoto(db as any, id.pubKeyHex, `data:image/png;base64,${PNG_PADDED.toString('base64')}`);
         return id;
     };
@@ -206,7 +208,7 @@ async function main() {
     assert(head.status === 200 && encoding(head) === undefined, `HEAD: ${head.status}, no encoding (${encoding(head)})`);
     const ranged = await ask(SYNC, alice, { 'Accept-Encoding': 'gzip', Range: 'bytes=0-99' });
     assert(encoding(ranged) === undefined, `a range request is not encoded (${ranged.status}, ${encoding(ranged)})`);
-    const small = await ask('/api/community/info', null, { 'Accept-Encoding': 'gzip' });
+    const small = await ask('/api/community/health', null, { 'Accept-Encoding': 'gzip' });
     assert(small.status === 200 && small.bytes.length < 1024 && encoding(small) === undefined,
         `a small answer stays plain (${small.status}, ${small.bytes.length} bytes, ${encoding(small)})`);
 
@@ -214,8 +216,8 @@ async function main() {
     for (const [what, path, id, enc] of [
         ['the activity feed, read with gzip', '/api/activity/feed', alice, { 'Accept-Encoding': 'gzip' }],
         ['the activity feed, read without', '/api/activity/feed', alice, {}],
-        ['a small answer, read with gzip', '/api/community/info', null, { 'Accept-Encoding': 'gzip' }],
-        ['a small answer, read without', '/api/community/info', null, {}],
+        ['a small answer, read with gzip', '/api/community/health', null, { 'Accept-Encoding': 'gzip' }],
+        ['a small answer, read without', '/api/community/health', null, {}],
         ['a member\'s conversation list, read with gzip', `/api/messages/conversations/${alice.pubKeyHex}`, alice, { 'Accept-Encoding': 'gzip' }],
         ['a member\'s conversation list, read without', `/api/messages/conversations/${alice.pubKeyHex}`, alice, {}],
         ['a heavy read (an object), read with gzip', '/api/groups?limit=100', alice, { 'Accept-Encoding': 'gzip' }],

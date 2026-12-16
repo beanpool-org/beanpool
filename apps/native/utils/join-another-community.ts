@@ -16,11 +16,11 @@
  * (utils/bring-listings.ts). The join only notes the offer, and never waits on it.
  */
 
-import AsyncStorage from '@react-native-async-storage/async-storage';
 import type { BeanPoolIdentity } from './identity';
 import { assertPlainNodeAddress, isPlainNodeAddress } from './node-url';
 import { signInCopiesAt, type SignInCopies } from './vault-config';
 import { communitySwitched } from './community-switch';
+import { whileCommunityMoves, writeCommunityAddress } from './community-move-lock';
 
 export interface JoinDeps {
     closeDB(): Promise<void>;
@@ -92,17 +92,21 @@ export async function joinAnotherCommunity(
     const targetUrl = opts.targetUrl.replace(/\/+$/, '');
     assertPlainNodeAddress(targetUrl);
     const deps = injected ?? await defaultDeps();
-    await deps.closeDB();
-    await AsyncStorage.setItem('beanpool_anchor_url', targetUrl);
-    await deps.initDB();
+    // A member move (community-move-lock.ts): the copy closed, the address written and the next copy open, in one move.
+    await whileCommunityMoves(async (held) => {
+        await deps.closeDB();
+        await writeCommunityAddress(held, targetUrl);
+        await deps.initDB();
+    });
     let alreadyMember: boolean;
     try {
         ({ alreadyMember } = await deps.redeemInvite(opts.code, opts.identity.callsign || 'Unknown', opts.identity));
     } catch (err) {
-        await deps.closeDB();
-        if (opts.returnUrl && isPlainNodeAddress(opts.returnUrl)) await AsyncStorage.setItem('beanpool_anchor_url', opts.returnUrl);
-        else await AsyncStorage.removeItem('beanpool_anchor_url');
-        await deps.initDB();
+        await whileCommunityMoves(async (held) => {
+            await deps.closeDB();
+            await writeCommunityAddress(held, opts.returnUrl && isPlainNodeAddress(opts.returnUrl) ? opts.returnUrl : null);
+            await deps.initDB();
+        });
         // Back where it was, or on no community: the update screen asks again (utils/community-switch.ts).
         communitySwitched();
         throw err;
@@ -155,10 +159,12 @@ export interface JoinedNudge {
  * nudge; `none` says it keeps none and the words are the way back there, with Next; absent, this build's place.
  */
 export function joinedNudge(name: string, copies: SignInCopies = signInCopiesAt()): JoinedNudge {
-    const came = 'Your key and your 12 words came with you, and so does your name. Your posts, chats and trades stay in each community.\n\n';
+    // The community's name leads the message, under a short title: a name can be 120 characters, and Android cuts an
+    // Alert's title at two lines (utils/__tests__/alert-words-in-message.test.ts).
+    const came = `You're in ${name}\n\nYour key and your 12 words came with you, and so does your name. Your posts, chats and trades stay in each community.\n\n`;
     if (copies === 'community') {
         return {
-            title: `You're in ${name}`,
+            title: 'Welcome',
             body: came + `A sign-in that protects your account is kept by each community, so protect your account in ${name} too.`,
             later: 'Later',
             protect: 'Protect it',
@@ -167,14 +173,14 @@ export function joinedNudge(name: string, copies: SignInCopies = signInCopiesAt(
     }
     if (copies === 'none') {
         return {
-            title: `You're in ${name}`,
+            title: 'Welcome',
             body: came + `${name} keeps no copies of members' accounts, so your 12 words are your way back there. A copy you made before, in another community, is still yours.`,
             later: 'Next',
             kind: 'none',
         };
     }
     return {
-        title: `You're in ${name}`,
+        title: 'Welcome',
         body: came + 'A sign-in you linked to get back into your account works here too: BeanPool keeps one copy for all your communities.',
         later: 'Next',
         kind: 'vault',

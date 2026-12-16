@@ -4,7 +4,7 @@ import { InfoModal, InfoModalTab } from '../InfoModal';
 import { MaterialCommunityIcons } from '@expo/vector-icons';
 import { palette } from '../../constants/colors';
 import { useStyles, useTheme } from '../../app/ThemeContext';
-import { TIER_LEVELS, formatNumber, t, tn } from '@beanpool/core';
+import { TIER_LEVELS, formatHundredths, formatNumber, t, tn } from '@beanpool/core';
 import { TIER_WORDS } from '../../utils/trust-tier';
 import { richWords } from './rich-words';
 
@@ -106,7 +106,8 @@ export function TrustInfoModal({ isOpen, onClose, initialTab }: Props) {
     /** A tier's heading: its emoji and its name in the member's language. */
     const tierHeading = (tier: typeof NEWCOMER) => t('{emoji} {label}', { emoji: tier.emoji, label: t(TIER_WORDS[tier.name]) });
     /** "Reached at 200 trust (up to 599)": where a tier starts, and where the next one does. */
-    const reachedUpTo = (tier: typeof NEWCOMER, next: typeof NEWCOMER) => richWords(t('Reached at **{trust}** trust (up to {upTo})', { trust: formatNumber(tier.minCredit), upTo: formatNumber(next.minCredit - 1) }), bold);
+    // Trust is credit in whole hundredths, as core's TIER_LEVELS hold it (atomic Beans): a tier runs up to one hundredth below the next.
+    const reachedUpTo = (tier: typeof NEWCOMER, next: typeof NEWCOMER) => richWords(t('Reached at **{trust}** trust (up to {upTo})', { trust: formatHundredths(tier.minCredit), upTo: formatHundredths(next.minCredit - 1) }), bold);
 
     const tabs: InfoModalTab[] = [
         {
@@ -142,7 +143,7 @@ export function TrustInfoModal({ isOpen, onClose, initialTab }: Props) {
                     <View style={styles.cardContainer}>
                         <Text style={styles.cardLabel}>{t('3. MILESTONES')}</Text>
                         <Text style={[styles.cardText, { marginBottom: 8 }]}>
-                            {t("As your trust grows you pass milestone badges — they mark your progress, they don't set your credit floor:")}
+                            {t("As your trust grows you pass milestone badges — they mark your progress, they don't set your credit line:")}
                         </Text>
                         <ListItem>{richWords(t('🌱 **{newcomer}** → 🏠 **{resident}** → 🏛️ **{steward}** → ⛰️ **{elder}**', {
                             newcomer: t(TIER_WORDS.Newcomer), resident: t(TIER_WORDS.Resident), steward: t(TIER_WORDS.Steward), elder: t(TIER_WORDS.Elder),
@@ -158,20 +159,20 @@ export function TrustInfoModal({ isOpen, onClose, initialTab }: Props) {
             content: (
                 <View style={styles.tabContent}>
                     <Text style={styles.descriptionText}>
-                        {richWords(t('Tiers are **recognition milestones** — they mark how far your trust has grown. The one reward that deepens with them is your **credit floor** (how far below zero you can spend). Your floor slides continuously with the value you trade; the tiers are just the signposts along the way.'), bold)}
+                        {richWords(t('Tiers are **recognition milestones** — they mark how far your trust has grown, or a badge your community gave you. A tier gives no credit: your **credit line** (how far below zero you can spend) grows with the value you trade and what your community gives you; the tiers are just the signposts along the way.'), bold)}
                     </Text>
 
                     <View style={[styles.tierContainer, { borderLeftColor: colors.brand.primary }]}>
                         <Text style={styles.tierTitle}>{t('🔑 Founding Status (before 1st trade)')}</Text>
                         <ListItem>{richWords(t('A starting state that lasts until you complete your **very first trade**'), bold)}</ListItem>
                         <ListItem>{richWords(t('Shows as **🔑 FOUNDING** so members know to help you get started'), bold)}</ListItem>
-                        <ListItem>{richWords(t('Your credit floor stays at **{floor}** until that first trade — no overdraft yet', { floor: 0 }), bold)}</ListItem>
+                        <ListItem>{richWords(t('Your credit line stays at **{line}** until that first trade, unless someone vouches for you, a member gives you part of the credit line someone gave them, or your community’s admins confirm you (the known floor)', { line: 0 }), bold)}</ListItem>
                         <ListItem>{richWords(t('Graduates to **{tier}** automatically once you trade', { tier: t(TIER_WORDS.Newcomer) }), bold)}</ListItem>
                     </View>
 
                     <View style={[styles.tierContainer, { borderLeftColor: colors.trust.newcomer.fg }]}>
                         <Text style={styles.tierTitle}>{tierHeading(NEWCOMER)}</Text>
-                        <ListItem>{t('Credit floor opens after your 1st completed trade (or via a starter vouch of 25, 50, or 100B)')}</ListItem>
+                        <ListItem>{t('Your credit line opens with your first completed trade, or sooner when someone vouches for you, a member gives you part of the credit line someone gave them, or your community’s admins confirm you (the known floor)')}</ListItem>
                         <ListItem>{t('Browse & trade the marketplace, receive credits')}</ListItem>
                         <ListItem>{richWords(t('**Sending credits** unlocks the moment you complete that first trade'), bold)}</ListItem>
                     </View>
@@ -189,7 +190,7 @@ export function TrustInfoModal({ isOpen, onClose, initialTab }: Props) {
 
                     <View style={[styles.tierContainer, { borderLeftColor: colors.trust.elder.fg }]}>
                         <Text style={styles.tierTitle}>{tierHeading(ELDER)}</Text>
-                        <ListItem>{richWords(t('Reached at **{trust}** trust', { trust: formatNumber(ELDER.minCredit) }), bold)}</ListItem>
+                        <ListItem>{richWords(t('Reached at **{trust}** trust', { trust: formatHundredths(ELDER.minCredit) }), bold)}</ListItem>
                         <ListItem>{t('Recognised as a long-standing, high-trust member')}</ListItem>
                     </View>
 
@@ -197,7 +198,7 @@ export function TrustInfoModal({ isOpen, onClose, initialTab }: Props) {
                         <Text style={styles.cardLabel}>{t('OPEN TO EVERYONE — NO TIER REQUIRED')}</Text>
                         <ListItem>{richWords(t('**Inviting new members** — share BeanPool freely from day one.'), bold)}</ListItem>
                         <ListItem>{richWords(t('**A governance voice** — 1 member 1 vote on community polls and roles, plus quadratic voting on pool spending based on earned trade standing.'), bold)}</ListItem>
-                        <ListItem>{richWords(t('**No daily spending limits** — your credit floor is the only guardrail.'), bold)}</ListItem>
+                        <ListItem>{richWords(t('**No daily spending limits** — your credit line is the only guardrail.'), bold)}</ListItem>
                     </View>
                 </View>
             )

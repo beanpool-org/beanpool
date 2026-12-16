@@ -22,7 +22,7 @@
  */
 import Router from '@koa/router';
 import type Koa from 'koa';
-import { COMMUNITY_CARD_WORDS, PEEK_WORDS, brandCssVariableMap, communityCardFacts, communityCardName, isPeekPostId, isPeekTicket, peekKindWord, WEB_INK_GROUNDS, type CommunityCard, type Lang } from '@beanpool/core';
+import { formatHundredths, isHundredths, COMMUNITY_CARD_WORDS, PEEK_WORDS, brandCssVariableMap, communityCardFacts, communityCardName, isPeekPostId, isPeekTicket, peekKindWord, WEB_INK_GROUNDS, type CommunityCard, type Lang } from '@beanpool/core';
 import type { MarketplacePost } from '@beanpool/engine';
 import { makePeekTicket, listPeekTickets, peekPost, stopPeekTicket, PeekError } from '../engine/peek-tickets.js';
 import { communityCard, cardLanguage, ACCOUNT_HINT_COOKIE, serveCommunityCardPage } from './community-card.js';
@@ -33,8 +33,8 @@ import { LISTINGS_MEMBERS_ONLY } from '../listings-members-only.js';
 import type { RouteDeps } from './types.js';
 
 const ANDROID_PACKAGE = 'org.beanpool.pillar';
-const APP_STORE_URL = 'https://apps.apple.com/app/id6761870086';
-const PLAY_BASE_URL = `https://play.google.com/store/apps/details?id=${ANDROID_PACKAGE}`;
+export const APP_STORE_URL = 'https://apps.apple.com/app/id6761870086';
+export const PLAY_BASE_URL = `https://play.google.com/store/apps/details?id=${ANDROID_PACKAGE}`;
 
 /** The most of a post's own words the share page shows, and its preview's description. */
 const PAGE_WORDS_MAX = 600;
@@ -138,8 +138,8 @@ export function peekDevice(ctx: Pick<Koa.Context, 'get'>): PeekDevice {
     return 'computer';
 }
 
-/** The page's colours: the web app's grounds and the brand roles, in each theme (as the community's card). */
-function pageStyle(): string {
+/** The page's colours: the web app's grounds and the brand roles, in each theme (as the community's card; the forum's public pages too). */
+export function pageStyle(): string {
     const GROUNDS = {
         light: { page: WEB_INK_GROUNDS.light[1], card: WEB_INK_GROUNDS.light[0] },
         dark: { page: WEB_INK_GROUNDS.dark[0], card: WEB_INK_GROUNDS.dark[1] },
@@ -220,8 +220,9 @@ export function renderPeekPage(input: PeekPageInput): string {
     const links = peekPageLinks(input);
 
     const kind = peekKindWord(post.type);
-    const price = (post.type === 'offer' || post.type === 'need') && typeof post.credits === 'number' && post.credits > 0
-        ? w.tn(post.credits, W.beans.one, W.beans.other, { n: post.credits.toLocaleString('en') }) : null;
+    // The price, whole hundredths, in the reader's words (formatHundredths); the plural form read from its Beans.
+    const price = (post.type === 'offer' || post.type === 'need') && isHundredths(post.price_c) && post.price_c > 0
+        ? w.tn(post.price_c / 100, W.beans.one, W.beans.other, { n: formatHundredths(post.price_c, lang) }) : null;
     const kindLine = [kind ? w.t(kind) : null, price].filter(Boolean).join(' · ');
     const description = typeof post.description === 'string' ? post.description : '';
     const photo = Array.isArray(post.photos) && typeof post.photos[0] === 'string' && post.photos[0].startsWith('/') ? `${origin}${post.photos[0]}` : null;

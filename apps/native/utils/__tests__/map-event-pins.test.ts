@@ -35,6 +35,11 @@ const maps = vi.hoisted(() => ({
     fits: [] as Array<Array<{ latitude: number; longitude: number }>>,
     /** The regions a tap asked the map to move to. */
     moves: [] as Array<Record<string, number>>,
+    /**
+     * The map's own first nudge, kept out of `moves` (see animateToRegion below): map.tsx's loadPosts asks for a region a
+     * millionth of a degree off the first, in 1 ms, 500 ms after the first posts (the library's first clustering).
+     */
+    nudges: [] as Array<Record<string, number>>,
     regionChanged: (_region: Record<string, number>) => {},
     /** The map moving under a finger, before it stops. */
     moving: () => {},
@@ -87,7 +92,14 @@ vi.mock('react-native-view-shot', () => ({
 // are JSX in plain .js, which vitest does not transform under node_modules, so they are transpiled here.
 vi.mock('../../components/Map', async () => {
     const NativeMap = forwardRef((props: Record<string, any>, ref) => {
-        useImperativeHandle(ref, () => ({ animateToRegion(region: Record<string, number>) { maps.moves.push(region); }, fitToCoordinates(coords: typeof maps.fits[number]) { maps.fits.push(coords); } }));
+        useImperativeHandle(ref, () => ({
+            // The nudge comes on the map's own clock, 500 ms after the posts, not on a tap's. A test's waits can run past those
+            // 500 ms on a loaded machine (the nightly's), and the nudge then landed in the middle of a test that counts the
+            // moves a tap made, or that lands on `moves[0]`. A move asked for in 1 ms is the nudge's alone: every tap's is 250 to
+            // 500 ms, so each of those is still in `moves`. The test about the nudge pins both halves of that.
+            animateToRegion(region: Record<string, number>, ms?: number) { (ms === 1 ? maps.nudges : maps.moves).push(region); },
+            fitToCoordinates(coords: typeof maps.fits[number]) { maps.fits.push(coords); },
+        }));
         maps.regionChanged = props.onRegionChangeComplete;
         maps.moving = props.onRegionChange;
         maps.bareTap = props.onPress;
@@ -157,8 +169,9 @@ vi.mock('../../app/ThemeContext', async () => {
     const { lightColors } = await import('../../constants/colors');
     return { useTheme: () => ({ theme: 'light', colors: lightColors }), useStyles: (f: any) => f({ theme: 'light', colors: lightColors }) };
 });
-// The event card's colour, from its own source (below): the card itself is not drawn here.
-vi.mock('../../components/EventCard', () => ({ EVENT_ACCENT: '#7c3aed' }));
+// The event's pin card is the Market's own EventCard (components/MapPreviewCard.tsx, slice M1), drawn for real; whose phone
+// this is, nobody's here (no 👤 YOU, no hosting line).
+vi.mock('../../app/IdentityContext', () => ({ useIdentity: () => ({ identity: null }) }));
 vi.mock('../../components/MemberAvatar', () => ({ MemberAvatar: () => null }));
 vi.mock('expo-image', () => ({ Image: (props: { source?: { uri?: string } }) => createElement('img', { 'data-uri': props.source?.uri ?? '' }) }));
 vi.mock('../photo-refresh', () => ({ refreshListingAfterPhotoError: () => {} }));
@@ -177,7 +190,7 @@ vi.mock('../../components/FilterChipPicker', () => ({
 vi.mock('../maps', () => ({ HAS_MAPS_KEY: true }));
 vi.mock('../use-node-profile', () => ({ useNodeProfile: () => null }));
 vi.mock('../market-global', () => ({ marketShowsBeans: () => true }));
-vi.mock('../db', () => ({ getPosts: async () => posts.now }));
+vi.mock('../db', () => ({ getPosts: async () => posts.now, getMemberRatings: async () => ({ average: 0, count: 0 }) }));
 
 import MapScreen from '../../app/(tabs)/map';
 import { buildVariantList, EVENT_PIN, PIN_ANCHOR, pinCacheKey } from '../../components/UnifiedMapPin';
@@ -219,6 +232,7 @@ beforeEach(() => {
     maps.markers = [];
     maps.fits = [];
     maps.moves = [];
+    maps.nudges = [];
     pushes.to = [];
     focus.effects = [];
     focus.anchor = null;
@@ -254,6 +268,8 @@ const bubbles = () => Array.from(host.querySelectorAll<HTMLElement>('[data-marke
 const heading = () => Array.from(host.querySelectorAll('span')).find((s) => /at this spot$/.test(s.textContent ?? ''))?.textContent ?? null;
 const rows = () => Array.from(host.querySelectorAll<HTMLElement>('[data-list] button'));
 const closeButton = () => host.querySelector<HTMLElement>('[data-list]')!.parentElement!.querySelector<HTMLElement>('button[aria-label="Close"]')!;
+/** An event's pin card is up: the one button the map draws for an event's card, named for the event (map-preview-opens-render). */
+const eventCardUp = () => host.querySelector('[data-testid="map-preview-open"][aria-label^="Open event: "]') !== null;
 
 describe('the event pin in the variant list (UnifiedMapPin)', () => {
     it('holds exactly one event pin, whatever the events: violet, a calendar, no emoji, no elder ring, a key of its own', () => {
@@ -361,7 +377,7 @@ describe('an event on the map (app/(tabs)/map.tsx)', () => {
         await drawMap();
         await act(async () => { markerAt(BEE)!.click(); });
         await settle();
-        expect(host.textContent).toContain('View event');
+        expect(eventCardUp()).toBe(true);
         expect(host.textContent).toContain(BEE.title);
     });
 });
@@ -460,6 +476,24 @@ describe('a tap on a bubble (utils/map-stack.ts, core map-stack.ts)', () => {
         expect(rows()).toHaveLength(3);
         expect(maps.moves).toEqual([]);
         expect(maps.fits).toEqual([]);
+    });
+
+    it('the map nudges itself once after its first posts, in 1 ms, and a tap never asks for that: what a tap moves stays in moves', async () => {
+        // The stand-in keeps the nudge out of `moves`, so the tests that count a tap's moves do not depend on how long they wait.
+        // This is the proof that nothing else is kept out with it.
+        posts.now = [ev('south', AT.lat, AT.lng), ev('north', metresNorth(400), AT.lng)];
+        await drawMap();
+        // Waited for on the map's own record, not by a sleep: it comes 500 ms after the first posts (map.tsx's loadPosts).
+        await vi.waitFor(() => expect(maps.nudges).toHaveLength(1), { timeout: 5_000, interval: 20 });
+        // A hair off the map's first region (0.0922 by 0.0421), where it already is.
+        expect(maps.nudges[0].latitudeDelta - 0.0922).toBeGreaterThan(0);
+        expect(maps.nudges[0].latitudeDelta - 0.0922).toBeLessThan(0.00001);
+        expect(maps.nudges[0].longitudeDelta - 0.0421).toBeGreaterThan(0);
+        expect(maps.nudges[0].longitudeDelta - 0.0421).toBeLessThan(0.00001);
+        expect(maps.moves).toEqual([]);
+        await openBubble();
+        expect(maps.moves).toHaveLength(1);
+        expect(maps.nudges).toHaveLength(1);
     });
 
     it('zooms a spread bubble, stops at the cap, and the bubble has parted when it lands', async () => {
@@ -659,7 +693,7 @@ describe('a tap on a bubble (utils/map-stack.ts, core map-stack.ts)', () => {
         await act(async () => { markerAt(BEE)!.click(); });
         await settle(2);
         expect(heading()).toBeNull();
-        expect(host.textContent).toContain('View event');
+        expect(eventCardUp()).toBe(true);
     });
 
     it('a tap on another bubble that zooms closes the list: it does not sit over the new place', async () => {
@@ -696,7 +730,7 @@ describe('a tap on a bubble (utils/map-stack.ts, core map-stack.ts)', () => {
             await settle(2);
             expect(heading()).toBe('3 at this spot');
             expect(rows()).toHaveLength(3);
-            expect(host.textContent).not.toContain('View event');
+            expect(eventCardUp()).toBe(false);
             expect(maps.moves).toEqual([]);
         });
 
@@ -710,7 +744,7 @@ describe('a tap on a bubble (utils/map-stack.ts, core map-stack.ts)', () => {
                 await act(async () => { pin.click(); });
                 await settle(2);
                 expect(heading()).toBe('3 at this spot');
-                expect(host.textContent).not.toContain('View event');
+                expect(eventCardUp()).toBe(false);
             }
         });
 
@@ -722,7 +756,7 @@ describe('a tap on a bubble (utils/map-stack.ts, core map-stack.ts)', () => {
             await act(async () => { hiddenPin(AT).click(); });
             await settle(2);
             expect(heading()).toBeNull();
-            expect(host.textContent).not.toContain('View event');
+            expect(eventCardUp()).toBe(false);
             expect(maps.moves).toHaveLength(1);
             const viaPin = maps.moves[0];
             await act(async () => { root.unmount(); });
@@ -740,7 +774,7 @@ describe('a tap on a bubble (utils/map-stack.ts, core map-stack.ts)', () => {
             expect(opacityAt(BEE)).toBe('1');
             await act(async () => { markerAt(BEE)!.click(); });
             await settle(2);
-            expect(host.textContent).toContain('View event');
+            expect(eventCardUp()).toBe(true);
             expect(heading()).toBeNull();
         });
 
@@ -783,6 +817,18 @@ describe('a tap on a bubble (utils/map-stack.ts, core map-stack.ts)', () => {
             expect(leaving.indexOf('liveFeatures()')).toBeLessThan(leaving.indexOf('features.clear()'));
         });
 
+        it('android: a marker taken off while the map is off the window leaves its old group, or later removes are skipped and it stays on the map, red or over a bubble', () => {
+            const library = dirname(createRequire(__filename).resolve('react-native-maps/package.json'));
+            const java = readFileSync(join(library, 'android/src/main/java/com/rnmaps/maps/MapView.java'), 'utf8');
+            const start = java.indexOf('public void removeFeatureAt');
+            const marker = java.slice(start, java.indexOf('feature instanceof MapHeatmap', start));
+            expect(marker).toContain('feature instanceof MapMarker');
+            // Off the window attacherGroup is null, so removing it from the group did nothing: the marker stayed a child of
+            // the old group, its next insert made Fabric mark it re-added, and Fabric skipped every later remove of it.
+            expect(marker).toContain('safeRemoveFromParent(feature)');
+            expect(marker).not.toContain('safeRemoveFeatureFromAttacherGroup(feature)');
+        });
+
         it('lifts a bubble tapped low on the map clear of where the list comes up', async () => {
             // The map's first region is centred just north of this, and the bubble sits low on the view.
             const low = { lat: -28.5398 - 0.0922 * 0.4, lng: 153.4996 };
@@ -805,8 +851,6 @@ describe('a tap on a bubble (utils/map-stack.ts, core map-stack.ts)', () => {
         const hall = () => [eventIn('a', 2), eventIn('b', 3), eventIn('c', 4)];
         const wait = async () => { await act(async () => { await new Promise((r) => setTimeout(r, STACK_REST_MS + 30)); }); await settle(2); };
         const stopAcross = async (region: MapRegion = ACROSS) => { await land(region as unknown as Record<string, number>); await wait(); };
-        /** The map nudges itself once after its first posts, from the first region (map.tsx's loadPosts). */
-        const pastFirstNudge = async () => { await act(async () => { await new Promise((r) => setTimeout(r, 520)); }); maps.moves = []; };
         const expectAGoodRegion = (region: Record<string, number>) => {
             for (const value of Object.values(region)) expect(Number.isFinite(value)).toBe(true);
             expect(region.latitudeDelta).toBeGreaterThan(0);
@@ -850,7 +894,6 @@ describe('a tap on a bubble (utils/map-stack.ts, core map-stack.ts)', () => {
             os.now = 'android';
             posts.now = [ev('south', AT.lat, AT.lng), ev('north', metresNorth(900), AT.lng)];
             await drawMap();
-            await pastFirstNudge();
             await stopAcross();
             expect(bubbles().map((b) => b.count)).toEqual([2]);
             await openBubble();
@@ -869,14 +912,13 @@ describe('a tap on a bubble (utils/map-stack.ts, core map-stack.ts)', () => {
             await act(async () => { markerAt(AT)!.click(); });
             await settle(2);
             expect(heading()).toBe('3 at this spot');
-            expect(host.textContent).not.toContain('View event');
+            expect(eventCardUp()).toBe(false);
         });
 
         it('android: lifting a stack clear of the list keeps the view: a negative delta swaps west and east and shows the Atlantic', async () => {
             os.now = 'android';
             posts.now = hall();
             await drawMap();
-            await pastFirstNudge();
             await stopAcross({ ...ACROSS, latitude: AT.lat + 20 });
             await openBubble();
             expect(heading()).toBe('3 at this spot');
@@ -920,8 +962,6 @@ describe('a tap on a bubble (utils/map-stack.ts, core map-stack.ts)', () => {
         const hall = () => [eventIn('a', 2), eventIn('b', 3), eventIn('c', 4)];
         const panned = (share: number) => ({ ...CAP, latitude: AT.lat + CAP.latitudeDelta * share });
         const zoomedOut = { ...CAP, latitudeDelta: CAP.latitudeDelta * 2, longitudeDelta: CAP.longitudeDelta * 2 };
-        /** The map nudges itself once after its first posts, the library's first clustering (map.tsx's loadPosts). */
-        const pastFirstNudge = async () => { await act(async () => { await new Promise((r) => setTimeout(r, 520)); }); maps.moves = []; };
 
         it('the region these tests stop at is the cap, and one zoom out is above it', () => {
             expect(clusterZoomAt(CAP, window320)).toBe(CLUSTER_CAP_ZOOM);
@@ -932,7 +972,6 @@ describe('a tap on a bubble (utils/map-stack.ts, core map-stack.ts)', () => {
             os.now = platform;
             posts.now = hall();
             await drawMap();
-            await pastFirstNudge();
             await stopAt(CAP);
             expect(heading()).toBe('3 at this spot');
             expect(rows()).toHaveLength(3);
@@ -1003,7 +1042,7 @@ describe('a tap on a bubble (utils/map-stack.ts, core map-stack.ts)', () => {
 
         describe("with a pin's card up (Marty, 2 Nov, on 1.2.89)", () => {
             const tapPin = async (p: { lat: number; lng: number }) => { await act(async () => { markerAt(p)!.click(); }); await settle(2); };
-            const cardOpen = () => (host.textContent ?? '').includes('View event');
+            const cardOpen = eventCardUp;
             /** About 1.1 km north of the stack: a long way off the view at the cap. */
             const away = () => ev('away', metresNorth(1100), AT.lng);
             /** About 60 m east of the stack: its own pin at the cap, and the stack still near the middle with this pin centred. */
@@ -1014,7 +1053,6 @@ describe('a tap on a bubble (utils/map-stack.ts, core map-stack.ts)', () => {
                 const far = away();
                 posts.now = [...hall(), far];
                 await drawMap();
-                await pastFirstNudge();
                 await stopAt({ ...CAP, latitude: far.lat });
                 await tapPin(far);
                 expect(cardOpen()).toBe(true);
@@ -1029,7 +1067,6 @@ describe('a tap on a bubble (utils/map-stack.ts, core map-stack.ts)', () => {
                 const pin = beside();
                 posts.now = [...hall(), pin];
                 await drawMap();
-                await pastFirstNudge();
                 await stopAt(CAP);
                 expect(heading()).toBe('3 at this spot');
                 await tapPin(pin);
@@ -1163,10 +1200,10 @@ describe('a tap on a bubble (utils/map-stack.ts, core map-stack.ts)', () => {
             await stopAt(zoomedOut);
             await act(async () => { markerAt({ lat: metresNorth(120), lng: AT.lng })!.click(); });
             await settle(2);
-            expect(host.textContent).toContain('View event');
+            expect(eventCardUp()).toBe(true);
             await stopAt(CAP);
             expect(heading()).toBeNull();
-            expect(host.textContent).toContain('View event');
+            expect(eventCardUp()).toBe(true);
         });
 
         it('does not open over the category panel', async () => {

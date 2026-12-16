@@ -294,3 +294,32 @@ Format: `## YYYY-MM-DD - [Title]\n**Gap:** [What was untested]\n**Learning:** [A
 **Gap:** `carriesHandoff`, `handoffRefusedMessage`, `handoffResumedMessage`, `otherSessionMessage`, and `HANDOFF_SECTIONS` in `apps/manager/src/lib/key-session.ts` lacked direct unit test assertions.
 **Learning:** Testing `otherSessionMessage` verifies notice distinctions when `who` is password vs member callsign or unknown account fallback, as well as `sure` flag boolean branching.
 **Action:** Check remaining utility files in `apps/manager/src/lib/` (e.g. `community-shape.ts`) for unasserted constants or helper functions.
+
+## 2026-11-04 - [manager tests] checkRecoveryCodeApi helper unit tests
+**Gap:** `checkRecoveryCodeApi` in `apps/manager/src/lib/node-client.ts` was untested directly.
+**Learning:** Testing `checkRecoveryCodeApi` verified matching recovery code response parsing, non-matching code handling (`matches: false, codeId: null`), typo status 400 responses (`typo: true` with error message), and unexpected server error rethrowing.
+**Action:** Continue identifying helper functions in `apps/manager/src/lib/node-client.ts` or other utilities for direct unit test coverage.
+
+## 2026-11-05 - [manager tests] ChangesLog component unit tests
+**Gap:** `ChangesLog` component in `apps/manager/src/components/modules/ChangesLog.tsx` was untested.
+**Learning:** `ShapeLogLine` requires `id: string` and string literal union `kept: 'community_settings_log' | 'known_floor_log'`. Testing verified empty log fallback text, actor resolution, core settings formatting (`core.lock`, `core.unlock`, advice lines), setting change transitions, and the `limit` display cap.
+**Action:** Continue identifying untested UI components or helper modules across `apps/manager/src/components/modules/`.
+
+## 2026-11-06 - [manager tests] voucher-words helper functions unit tests
+**Gap:** `voucherActorWords`, `formatHistoryDate`, `historyLineWords`, and `voucherPanelHeader` in `apps/manager/src/lib/voucher-words.ts` lacked a direct unit test suite.
+**Learning:** Testing `voucher-words.ts` directly verifies actor description translations (`node:claim`, `claim:*`, `server:*`, `migration:*`, null/empty/64-hex key fallback to "someone who has left"), UTC date formatting, history line descriptions across all kinds (`grant`, `top_up`, `lower`, `hold`, `return` with reason codes, `stop`), and panel header line formatting.
+**Action:** Identify remaining untested helper utilities or UI components in `apps/manager/` for direct unit test coverage.
+
+## 2026-11-07 - [manager tests] AdviseTheOwners component unit tests
+**Gap:** `AdviseTheOwners` component in `apps/manager/src/components/modules/AdviseTheOwners.tsx` was untested.
+**Learning:** `nodeCredential(activeNode)` inspects `automationToken` and `adminPassword` on `NodeProfile`. Mocking `adviseOwners` and `getTfaSessionToken` allowed full assertion on collapsed state, expand/cancel transitions, input character count formatting, send button disabled state on empty/whitespace text, error alert rendering, and callback triggering on success.
+**Action:** Continue identifying remaining untested modal or panel components in `apps/manager/src/components/modules/`.
+
+## 2026-11-08 - [manager tests] CoreWalkthrough component and helpers unit tests
+**Gap:** `CoreWalkthrough` component and helper functions (`currentDoor`, `draftFrom`, `knownFloorLock`, `changesFrom`, `knownFloorProblem`) in `apps/manager/src/components/modules/CoreWalkthrough.tsx` lacked a dedicated unit test suite.
+**Learning:** `CoreWalkthrough` requires partial mock of `@beanpool/core` preserving `wordsFor` used by `fresh-proof.ts` while mocking `createAddressLookup` to support place step location suggestions. Testing verified helper functions, step transitions, input validation gating on invalid known floor bounds, and lock confirmation via `confirmCoreSettings`.
+**Action:** Continue identifying remaining untested components or helper utilities across `apps/manager/src/components/`.
+## 2026-11-08 - [manager tests] ShapeRows and RowControls unit tests
+**Gap:** `ShapeRow`, `RowControls`, and helper functions (`joinDisplay`, `joinRadioTitle`, `joinRadioDescription`, `visitorsDisplay`) in `apps/manager/src/components/modules/ShapeRows.tsx` lacked a direct unit test suite.
+**Learning:** `ShapeLock.code` expects union type `ShapeLockCode` (e.g. `'server_env'`, `'auth_hatch_open'`). Testing verified expand toggle interactions, `serverBadge` interaction overrides, `auth_hatch_open` danger tint styling, `allowExpandWithLock` core lock overrides, and `RowControls` typed word gating.
+**Action:** Continue identifying remaining untested module components and helpers across `apps/manager/src/components/modules/`.

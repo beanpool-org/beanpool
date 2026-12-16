@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<!-- Generated from packages/beanpool-guide/content/it by packages/beanpool-guide/scripts/build.mjs. Do not edit by hand. -->
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Messaggi vocali — BeanPool members' guide</title>
+    <meta name="description" content="Registra un messaggio invece di scriverlo, in una chat con una persona o nella chat protetta di un gruppo. Dove puoi inviarlo, come ascoltarlo, per quanto tempo lo conserva il server e che cosa resta privato.">
+    <link rel="canonical" href="https://beanpool.org/guide/it/voice-messages">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="BeanPool">
+    <meta property="og:title" content="Messaggi vocali — BeanPool members' guide">
+    <meta property="og:description" content="Registra un messaggio invece di scriverlo, in una chat con una persona o nella chat protetta di un gruppo. Dove puoi inviarlo, come ascoltarlo, per quanto tempo lo conserva il server e che cosa resta privato.">
+    <meta property="og:url" content="https://beanpool.org/guide/it/voice-messages">
+    <meta property="og:image" content="https://beanpool.org/og-image.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="The BeanPool bean logo beside the words BeanPool and Exchange for Communities, Not Commercial Banks">
+    <meta property="og:locale" content="it_IT">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="icon" type="image/png" href="../../favicon.png">
+    <link rel="stylesheet" href="../../fonts/fonts.css">
+    <link rel="stylesheet" href="../../style.css?v=2.5">
+    <style>
+        /* Width only: .legal-content's top margin is what clears the fixed navbar. */
+        .guide { max-width: 760px; }
+        .guide .kicker { color: var(--text-muted); font-size: 0.85rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 0.4rem; }
+        .guide .lede { font-size: 1.1rem; color: var(--text-secondary); margin-bottom: 1.5rem; }
+        .guide h3 { font-family: var(--font-header); color: var(--text-primary); font-size: 1.1rem; margin: 1.4rem 0 0.5rem; }
+        .guide strong { color: var(--text-primary); }
+        .guide .guide-list { list-style: none; padding: 0; margin: 1.5rem 0 0; }
+        .guide .guide-list li { margin: 0 0 0.75rem; }
+        .guide .guide-list a { display: block; padding: 1rem 1.15rem; border: 1px solid var(--border); border-radius: 12px; text-decoration: none; }
+        .guide .guide-list a span { display: block; color: var(--text-secondary); font-size: 0.95rem; margin-top: 0.2rem; }
+        .guide .guide-toc { border: 1px solid var(--border); border-radius: 12px; padding: 0.9rem 1.15rem; margin: 1rem 0 0.5rem; }
+        .guide .guide-toc h2 { margin: 0 0 0.4rem; font-size: 1rem; }
+        .guide .guide-toc ul { margin: 0; padding-left: 1.1rem; }
+        .guide .guide-toc a { display: inline-block; padding: 0.7rem 0; min-height: 48px; box-sizing: border-box; }
+        .guide h2[id], .guide h3[id] { scroll-margin-top: 110px; }
+        .guide .guide-manual, .guide .guide-related { margin-top: 2.5rem; }
+        .guide .guide-foot { margin-top: 2.5rem; padding-top: 1.25rem; border-top: 1px solid var(--border); color: var(--text-muted); font-size: 0.95rem; }
+        .guide-nav .nav-links { gap: 1.25rem; }
+        /* The site hides nav links on phones (the home page has a menu instead); these stay, as 48px targets. */
+        @media (max-width: 768px) { .guide-nav .nav-links a { display: inline-flex !important; align-items: center; min-height: 48px; } }
+        @media (max-width: 480px) {
+            .guide { margin-left: 16px; margin-right: 16px; padding: 1.5rem 1.1rem; }
+            .guide-nav .logo span { display: none; }
+            /* Three links don't fit beside the logo at 320px with large text; the bean logo already goes home. */
+            .guide-nav .nav-inner { padding-left: 16px; padding-right: 16px; }
+            .guide-nav .nav-links a.guide-nav-home { display: none !important; }
+        }
+    </style>
+</head>
+<body>
+    <nav id="navbar" class="guide-nav">
+        <div class="nav-inner">
+            <a href="../../index.html" class="logo"><img src="../../bean.png" alt="BeanPool" style="width: 44px; height: 44px; object-fit: contain; vertical-align: middle; margin-right: 0.2rem;" /> <span>BeanPool</span></a>
+            <div class="nav-links">
+                <a href="../index.html">Members' guide</a>
+                <a href="../../help.html">Help</a>
+                <a href="../../index.html" class="guide-nav-home">Home</a>
+            </div>
+        </div>
+    </nav>
+
+    <main class="legal-content glass-panel guide">
+        <p class="kicker"><a href="../index.html">Members' guide</a> · <a href="../index.html#talk">Chat</a></p>
+        <h1>Messaggi vocali</h1>
+        <p class="lede">Registra un messaggio invece di scriverlo, in una chat con una persona o nella chat protetta di un gruppo. Dove puoi inviarlo, come ascoltarlo, per quanto tempo lo conserva il server e che cosa resta privato.</p>
+        <p class="guide-stale-note">This page is newer in English.</p>
+        <h2>Dove puoi inviarlo</h2>
+        <ul>
+            <li><strong>In una chat con una persona</strong>, quando è una chat normale: non finché il tuo primo messaggio è ancora una richiesta di messaggio.</li>
+            <li><strong>Nella chat di un gruppo</strong>, dove è protetta da un capo all'altro.</li>
+            <li>Sul telefono, e nell'app web con Chrome, Edge e Safari.</li>
+        </ul>
+        <p>Non si possono inviare messaggi vocali nelle chat degli eventi o delle imprese (il server della comunità può leggerle), in una richiesta di messaggio, nel forum, né in una chat con qualcuno di un'altra comunità. Il microfono compare solo dove il server della tua comunità accetta i messaggi vocali: un server più vecchio non li accetta, e allora non c'è il microfono. Se questo cambia mentre registri, la registrazione viene conservata e la casella dice &quot;Questa comunità non accetta ancora messaggi vocali. Non è stato inviato nulla.&quot;</p>
+        <p>Un messaggio vocale che qualcuno ti invia in una richiesta di messaggio appare come &quot;🎤 Messaggio vocale: visibile quando accetti&quot;. Non viene scaricato finché non accetti.</p>
+        <h2>Registrare sul telefono</h2>
+        <p>Quando la casella è vuota, il pulsante di invio è un microfono.</p>
+        <ul>
+            <li><strong>Tienilo premuto per registrare e rilascia per inviare.</strong> Il microfono diventa rosso e un orologio scorre mentre registri.</li>
+            <li><strong>Scorri a sinistra per annullare</strong> (&quot;Scorri per annullare&quot;). Non viene inviato nulla.</li>
+            <li><strong>Scorri in alto per bloccare</strong>, e puoi rilasciare. Tocca stop, poi riascoltalo, eliminalo con il cestino o invialo.</li>
+            <li>Meno di un secondo non invia nulla, e &quot;Tieni premuto per registrare&quot; compare sopra la casella.</li>
+            <li>Una registrazione può durare fino a 3 minuti. A 3:00 si ferma da sola e aspetta che tu la invii.</li>
+            <li>Con uno screen reader attivo, o con il testo a 1.5 volte o più grande, non c'è nulla da tenere premuto: tocca per iniziare (<strong>Registra un messaggio vocale</strong>), poi tocca stop.</li>
+        </ul>
+        <p>La prima volta, tenere premuto il microfono chiede solo al telefono di lasciare usare il microfono a BeanPool. Non lo chiede mai prima. Se il microfono è disattivato per BeanPool, l'app dice &quot;Il microfono è disattivato per BeanPool&quot; con <strong>Apri Impostazioni</strong>.</p>
+        <p>Passare a un'altra app interrompe una registrazione e la conserva perché tu la invii o la elimini: non viene mai inviata da sola. Uscire dalla chat scarta una registrazione che non hai inviato. Se un messaggio vocale non può essere inviato, l'app dice &quot;Messaggio vocale non inviato&quot; e conserva la registrazione, così puoi riprovare.</p>
+        <h2>Registrare nell'app web</h2>
+        <p>Clicca il microfono per iniziare e ferma quando hai finito. Poi riascolta, elimina o invia. Il primo clic chiede al browser di lasciare usare il microfono al sito. Se il browser rifiuta, l'app web dice &quot;Il microfono è disattivato per questo sito. Consentilo nelle impostazioni del sito del browser, poi riprova.&quot; Meno di un secondo non invia nulla: &quot;Troppo breve per essere inviato. Registra per almeno un secondo.&quot;</p>
+        <ul>
+            <li><strong>Firefox</strong> può riprodurre i messaggi vocali ma non registrarli. Al suo posto l'app web dice &quot;Questo browser non può registrare messaggi vocali. Chrome, Edge, Safari e l’app del telefono sì.&quot;</li>
+            <li><strong>La pagina di una comunità aperta con http semplice</strong>, come su una rete domestica, non può registrare nemmeno lei: &quot;A questo indirizzo non si possono registrare messaggi vocali. L’app del telefono sì.&quot;</li>
+        </ul>
+        <h2>Ascoltare</h2>
+        <ul>
+            <li>Tocca riproduci. Trascina lungo l'onda per spostarti.</li>
+            <li>Il pulsante della velocità passa per 1×, 1.5×, 2×, e ricorda la tua scelta.</li>
+            <li>Quando uno finisce, parte da solo il messaggio vocale subito successivo nella chat, se non è tuo e non l'hai già ascoltato. Ne parte uno solo alla volta.</li>
+            <li>Sul telefono suona dall'altoparlante, anche quando il telefono è in modalità silenziosa. Si ferma quando esci dalla chat o passi a un'altra app. Nell'app web si ferma quando esci dalla chat.</li>
+            <li>Nessuno viene avvisato che hai ascoltato. Le due spunte blu dicono ancora che un messaggio è stato letto.</li>
+        </ul>
+        <p>Sul telefono, l'elenco delle tue chat mostra &quot;🎤 Messaggio vocale&quot;; lo mostrano anche una scheda chat in Home e una risposta citata, in entrambe le app. Un avviso dice solo &quot;Hai un nuovo messaggio.&quot; (in un gruppo, &quot;Nuovo messaggio in uno dei tuoi gruppi.&quot;).</p>
+        <p>I messaggi vocali non si possono modificare. Puoi eliminarne uno tuo, come qualsiasi messaggio: vedi &quot;Messaggi&quot;.</p>
+        <p>Se un messaggio vocale non parte, dice perché: &quot;Questo messaggio vocale non può essere riprodotto.&quot; (nell'app web, &quot;Questo messaggio vocale non può essere riprodotto in questo browser.&quot; dove il browser non sa riprodurre il suono), oppure &quot;Messaggio vocale non disponibile. Tocca per riprovare.&quot;</p>
+        <h2>Per quanto tempo viene conservato</h2>
+        <p>Il server della tua comunità conserva un messaggio vocale per 30 giorni, poi elimina il suono. Il messaggio resta nella chat.</p>
+        <ul>
+            <li><strong>Sul telefono</strong>, i suoni che hai inviato o ascoltato vengono conservati sul telefono, fino a 200 MB, e i più vecchi escono per primi. Un messaggio vocale che hai ascoltato lì si riproduce ancora dopo i 30 giorni.</li>
+            <li><strong>Nell'app web</strong>, nel browser non viene conservato nulla. Dopo 30 giorni, e su un telefono che non l'ha mai ascoltato, il messaggio dice &quot;Questo messaggio vocale non è più sul server.&quot;</li>
+            <li>Un messaggio vocale segnalato nella chat di un gruppo viene conservato per i moderatori finché la segnalazione è in attesa.</li>
+        </ul>
+        <p>I messaggi vocali contano nelle foto che puoi inviare in un giorno (100 MB al giorno, a meno che la tua comunità fissi un'altra quantità). Oltre quel limite, l'app dice &quot;Oggi hai condiviso molte foto. Riprova domani.&quot;</p>
+        <h2>Che cosa è privato</h2>
+        <p>Un messaggio vocale viene protetto sul tuo telefono o nel tuo browser prima di essere inviato, con le stesse chiavi di una foto in quella chat, e firmato da te. Il server della tua comunità non può ascoltarlo. Sa quanto è grande, il che indica più o meno quanto dura, e chi l'ha inviato a chi, e quando. La sua durata e la sua onda sono dentro la protezione.</p>
+        <p>Puoi segnalare un messaggio vocale come qualsiasi messaggio (vedi &quot;Segnalare un problema&quot;). I moderatori della tua comunità non possono ancora riprodurre in Impostazioni un messaggio vocale segnalato: vedono che è stato segnalato, chi l'ha inviato e il tuo motivo.</p>
+        <p>Eliminare il tuo account elimina dal server della tua comunità ogni messaggio vocale che hai inviato. Vedi &quot;Lasciare o eliminare l'account&quot;.</p>
+        <h2 class="guide-related">Related</h2>
+        <ul class="guide-list">
+            <li><a href="messages.html"><strong>Messaggi</strong><span>Avvia una chat, invia foto, rispondi, invia reazioni, modifica, elimina, silenzia e gestisci la privacy.</span></a></li>
+            <li><a href="groups.html"><strong>Gruppi</strong><span>I tuoi gruppi e le loro chat, conversare, creare un gruppo, invitare persone, entrare su invito e le votazioni interne del gruppo.</span></a></li>
+            <li><a href="reporting.html"><strong>Segnalare un problema</strong><span>Segnala ai moderatori della comunità un post, un evento, un post su Polso, un progetto o un'impresa.</span></a></li>
+            <li><a href="notifications.html"><strong>Notifiche</strong><span>Scegli quali avvisi ricevere sul telefono e quando ricevere promemoria per gli eventi.</span></a></li>
+            <li><a href="privacy.html"><strong>La tua privacy</strong><span>Cosa possono vedere gli altri su di te e le impostazioni per controllarlo.</span></a></li>
+            <li><a href="forum.html"><strong>Il forum</strong><span>Argomenti con un titolo e le risposte sotto, divisi in sezioni, per i membri della tua comunità. Dove si trova, come pubblicare, il primo argomento di chi è nuovo nella comunità globale, seguire un argomento e chi può leggerlo.</span></a></li>
+        </ul>
+        <p class="guide-foot">The same guide is in the BeanPool app, and works there without a connection: open Settings, then "Help &amp; how it works" under BeanPool. Every other rule, guide and manual is in the <a href="../../help.html">Help Centre</a>. Guide version 9.</p>
+    </main>
+</body>
+</html>

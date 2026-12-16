@@ -31,7 +31,7 @@ import { recordRegistrarAnswer, registrarHostOf, registrarNames, REGISTRAR_ZONE 
 import { dropAddressRequest, nameAskedFor, replacesLiveOwnAddress, storeOwnAddress } from '../services/public-address-agent.js';
 import { claimReplacesAddress, claimTakesTunnelDark, forgetAddressNotice } from '../services/address-notice.js';
 import { isPublicIpv4Host, normalizeAddress, ownAddressProblem } from '../engine/host-kinds.js';
-import { dropReleasedAddress, primaryAddress, publishedAddresses, publishedBesides } from '../engine/own-addresses.js';
+import { chosenMainAddress, dropReleasedAddress, primaryAddress, publishedAddresses, publishedBesides } from '../engine/own-addresses.js';
 import { noteTurnedAway, settleUnansweredClaims, turnedAwayList } from '../config/turned-away-names.js';
 import { isAddressLabel } from '../address-request.js';
 import { requireAdminRole, requireFreshProof } from '../admin-auth.js';
@@ -130,11 +130,17 @@ const ADDRESS_FIELDS = [
  * The tunnel token is an owner's: an owner signed in with their key, or the admin password, which counts as one. Whoever
  * holds it can run a second connector for this node's name and be handed a share of its visitors, owners' Manage
  * sign-ins among them. An admin is told only that there is one (`tunnelTokenOwnerOnly`).
+ *
+ * The connecting address seen by the registrar (`seen_from`, design §4 & §5) is an owner's too, so an owner can compare
+ * it with their own A record, while keeping origin IP information undisclosed to non-owner admins on tunnel nodes.
  */
 function addressFields(ctx: any, answer: any): Record<string, unknown> {
     const out: Record<string, unknown> = {};
     if (!answer || typeof answer !== 'object') return out;
     for (const k of ADDRESS_FIELDS) if (answer[k] !== undefined) out[k] = answer[k];
+    if (typeof answer.seen_from === 'string' && answer.seen_from && ctx.state?.adminRole === 'owner') {
+        out.seen_from = answer.seen_from;
+    }
     if (typeof answer.tunnelToken === 'string' && answer.tunnelToken) {
         if (ctx.state?.adminRole === 'owner') out.tunnelToken = answer.tunnelToken;
         else out.tunnelTokenOwnerOnly = true;
@@ -163,7 +169,8 @@ const foldName = (n: unknown): string => String(n ?? '').trim().replace(/\.$/, '
  * public-address agent asks for, the owner's pending Settings pick (a claim that got no answer here, still their latest
  * choice, which the connector or Settings' status read may store at any moment: #1583 review r4176051848), or the name the
  * community lives at now (primaryAddress), which a former name is while the stored one waits for approval or after Take
- * offline: Release would end the only way in with no word to anyone, where Take offline tells the members.
+ * offline: Release would end the only way in with no word to anyone, where Take offline tells the members. The owner's
+ * chosen main (Make main) says the way out: another address made main first (several-addresses S1, review 4580901426).
  */
 function notReleasable(name: string): string | null {
     const host = `${name}.${REGISTRAR_ZONE}`;
@@ -174,6 +181,7 @@ function notReleasable(name: string): string | null {
     if (turnedAwayList().some((e) => e.why === 'unanswered' && foldName(e.name) === name)) {
         return `${host} is the name you chose last; another pick or Take offline replaces it.`;
     }
+    if (chosenMainAddress() === host) return `${host} is the main address. Make another address main first, then release it.`;
     if (primaryAddress() === host) return `${host} is where members reach this community now. It can be released once another name is live.`;
     return null;
 }
@@ -470,7 +478,7 @@ export function createPublicAddressRoutes(deps: RouteDeps): Router {
         // Moving the community's live own address to another IP, or another domain, changes where newcomers and the directory
         // are sent: the fresh proof, as the claim route asks over a live name (design case 18, B3; S2 review 4305409734).
         if (replacesLiveOwnAddress(given) && !(await requireFreshProof(ctx, b.code, 'replace this community\'s live address'))) return;
-        const got = storeOwnAddress(given, `Settings (${(ctx.state as any)?.actor || 'the admin password'})`);
+        const got = storeOwnAddress(given, `Settings (${(ctx.state as any)?.actor || 'an owner'})`);
         if (!got.ok) { ctx.status = 400; ctx.body = { error: got.error }; return; }
         ctx.set('Cache-Control', 'no-store');
         ctx.body = { success: true, address: got.host, kind: got.kind, communityAddress: got.communityAddress, addresses: publishedAddresses(), primaryAddress: primaryAddress() };

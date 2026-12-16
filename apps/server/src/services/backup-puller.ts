@@ -9,7 +9,7 @@
  *     SRV-20/21 ledger-forgery vector has no trusted writer on the primary.
  *   - The BACKUP (NODE_ROLE=backup) periodically PULLS a read-only signed
  *     snapshot from the primary over authenticated HTTPS
- *     (`GET /api/local/admin/sync-snapshot`, X-Admin-Password header) and imports
+ *     (`GET /api/local/admin/sync-snapshot`, X-Replication-Token header) and imports
  *     it locally via the existing `importRemoteState` path. That import enforces
  *     (1) payload Ed25519 signature, (2) the signer is the main server this
  *     standby is pinned to (data/standby-main.json), and (3) the zero-sum conservation guard — which on
@@ -28,12 +28,7 @@
  *   BACKUP_PRIMARY_URL            required — e.g. https://test.beanpool.org
  *   BACKUP_REPLICATION_TOKEN      the primary's replication token (or set it under Live
  *                                 Backup Server, which stores it in local-config.json);
- *                                 sent in X-Replication-Token
- *   BACKUP_ADMIN_PASSWORD         LEGACY — the primary's admin password. Still sent while no
- *                                 token is set (a primary with two-factor or token-only on
- *                                 refuses it), but on start the standby swaps it
- *                                 for a token when it safely can (migrateStandbyPassword) and
- *                                 warns every start while it can't.
+ *                                 sent in X-Replication-Token, the one credential a standby copies with
  *   BACKUP_PULL_INTERVAL_MS       optional — default 60000 (60s)
  *
  * The backup must ALSO be paired with the primary from its own shell (`beanpool pair`, a pairing
@@ -57,16 +52,17 @@ import { noteWholeCopyOfReplacedKeys, replacedKeysWantWholeCopy } from '../engin
 import { noteWholeCopyOfMemberBlocks, memberBlocksWantWholeCopy } from '../engine/member-blocks.js';
 import {
     REPLICA_FORMAT, replicaFormatOfCopy, noteLedgerMismatch, valueLeftOutName, OversizedCopyError, deleteSyncCursor, mergeCopyPages, isCopyPage,
-    namesPhotoObject, photoReferenceOf, type CopyPage, type PhotoReference, type ValueLeftOut,
+    namesPhotoObject, photoReferenceOf, attachmentReferenceOf, referenceLabel, type CopyPage, type PhotoReference, type ValueLeftOut,
 } from '../engine/sync.js';
 import { getImageStore, headObject, readObject, writeObject, MAX_OBJECT_BYTES } from '../storage/image-store.js';
 import {
     StagedCopy, StagedCopyRefused, roomForStaging, stagingDir, READY_FILE, PREVIOUS_DB, SWAPPED_COPY_KEY, keepFetchedObjects, releaseFetchedObjects, fetchedObjectsKept,
+    stagedVerdictInWords,
 } from './stager.js';
 import { COPY_MAX_MS } from '../engine/copy-pages.js';
 import { deletePreviousDatabase as deletePreviousFile, previousDatabaseThere, takeoverUnderWay } from '../db/swap-at-boot.js';
 import { noteCopyOpen, noteCopyClosed } from '../engine/open-copies.js';
-import { getLocalConfig, updateLocalConfig, clampBackupPullSeconds, clampBackupReconcileMinutes } from '../config/local-config.js';
+import { getLocalConfig, clampBackupPullSeconds, clampBackupReconcileMinutes } from '../config/local-config.js';
 import { pullTakeoverEnvelope } from './standby-envelopes.js';
 import { takeRecoverySealFullPull, clearCopiesDroppedBeforeSeal, noteWholeCopyThisProcess } from './recovery-seal-key.js';
 import { getNodeProfile, readProfileRecord, writeProfileRecord } from '../config/node-profile.js';
@@ -75,6 +71,7 @@ import { LEDGER_DIFFERS, STANDBY_REPORT_HEADER, standbyReportHeader } from './st
 import {
     HEALING_MS, lastMismatchResyncAt, noteCopyFailed, noteCopyLanded, noteMismatchResyncAsked, noteMismatchResyncTaken,
     notePastRetention, noteUncomparedCheck, noteWholeCopyCheck, noteWholeCopyTaken, pendingMismatchResync, readCopyRecord, standbyReport, whyOf,
+    type NotCompared,
 } from './standby-copy-record.js';
 import { errorMessage } from '../error-message.js';
 import { EXPORT_CATEGORIES, STATE_HASH_TABLES } from '@beanpool/engine';
@@ -282,7 +279,21 @@ let swapReady = false;
 // cadence; a whole copy taken over deltas that never came waits for the next routine one too, and the retention resync
 // RESYNC_RETRY_MS (pullOnce).
 let wholeRetryAt = 0;
-let resyncRetryAt = 0;
+// The force-resync's and first copy's wait (resyncRetryAt): when the last refused one began it, and how photosRetryWait
+// drew it when its listing photos could not all be fetched; and when the last failed retention resync began its own. Its
+// end is worked out at each read, from RESYNC_RETRY_MS as it reads then. No deployment sets BACKUP_RESYNC_RETRY_MS (the
+// compose file's list doesn't carry it), so that is the hour it always was; a suite sets it while it runs, to hold a wait
+// open across its steps however slow the machine is, and then to end it (test-standby-refusal-keeps-copy).
+let resyncWaitFrom = 0;
+let resyncWaitPhotos: { n: number; draw: number } | null = null;
+let retentionWaitFrom = 0;
+/** When the next force-resync or first copy may be asked for (N2); 0, or a time gone by: now. */
+function resyncRetryAt(): number {
+    const base = resyncRetryMs();
+    const copy = resyncWaitFrom === 0 ? 0
+        : resyncWaitFrom + (resyncWaitPhotos ? photosRetryWait(base, resyncWaitPhotos.n, resyncWaitPhotos.draw) : base);
+    return Math.max(copy, retentionWaitFrom === 0 ? 0 : retentionWaitFrom + base);
+}
 // Whole copies in a row whose pages came and whose listing photos' objects could not all be fetched (photosRetryWait).
 let photoFailuresInRow = 0;
 // The listing photos (`post_id|order_num`) those copies failed at, since a whole copy last landed. A copy that fails at one
@@ -510,9 +521,19 @@ async function readUpTo(res: Response, max: number): Promise<Buffer> {
  * The listing photos a copy's page names by reference (engine/sync.ts photoRowsByReference), each checked: a page that names
  * an object by anything but an address a store keeps (photoReferenceOf) came, and is refused. A photo with its bytes inline
  * is none of these: the import stores it as it always did.
+ *
+ * And its chat photos' objects (gap G4): each `message_attachments` row of the page (a plain table, its main server's rows
+ * verbatim) that names its object (engine/sync.ts attachmentReferenceOf). One that names none, or names it any other way,
+ * is written as it is, its photo unavailable here as long as no copy names its object: never a refused copy, which no later
+ * copy of the same row would mend.
  */
 function photoReferencesOf(page: CopyPage): PhotoReference[] {
     const out: PhotoReference[] = [];
+    const chat = (page.plainTables as Record<string, unknown> | undefined)?.message_attachments;
+    for (const row of Array.isArray(chat) ? chat : []) {
+        const ref = attachmentReferenceOf(row);
+        if (ref) out.push(ref);
+    }
     for (const row of Array.isArray(page.photos) ? page.photos : []) {
         if (!namesPhotoObject(row)) continue;
         const ref = photoReferenceOf(row);
@@ -572,6 +593,17 @@ class PhotoObjectNotItsPhoto extends Error {
     }
 }
 
+/**
+ * A chat photo's object the main server didn't send (404: no row there names it now, or its store lacks it; 410: its bytes
+ * there are not the ones its row names). Never a failed pull (fetchPhotoObjects): the row lands as the main server holds it.
+ */
+class ChatPhotoUnavailable extends Error {
+    constructor() {
+        super('a chat photo\'s object the main server did not send');
+        this.name = 'ChatPhotoUnavailable';
+    }
+}
+
 /** What fetching a copy's listing photos found (fetchPhotoObjects). */
 interface PhotoObjectsFetched {
     /** Photos by reference the copy named. */
@@ -585,6 +617,12 @@ interface PhotoObjectsFetched {
     stored?: number;
     /** The listing photo (`post_id|order_num`) whose object's fetch failed the pull, if one did. */
     failedOn?: string;
+    /**
+     * Chat photos (gap G4) whose object the main server didn't send (404 or 410): no failed pull, their rows land without it,
+     * as the main server holds them (it lost the object, or the photo went since the copy's snapshot, and its tombstone
+     * follows); a whole copy asks for them again.
+     */
+    chatUnavailable?: number;
 }
 
 /**
@@ -625,6 +663,7 @@ async function fetchPhotoObjects(
         for (let attempt = 1; ; attempt++) {
             stopIfStopped(stop);
             const bytes = await requests.object(ref.sha256, stop);
+            if (ref.message_id !== undefined && (bytes === 'not-its-photo' || bytes === null)) throw new ChatPhotoUnavailable();
             if (bytes === 'not-its-photo') {
                 throw new PhotoObjectNotItsPhoto(`listing photo ${ref.post_id}|${ref.order_num}'s object (sha256 ${ref.sha256.slice(0, 12)}…) is not that photo on the `
                     + 'main server, which answered 410: this copy is not taken, and the next leaves that photo out (this standby keeps its own copy of it)');
@@ -637,10 +676,11 @@ async function fetchPhotoObjects(
             out.fetchedBytes += bytes.length;
             const got = sha(bytes);
             if (bytes.length === ref.bytes && got === ref.sha256) return bytes;
-            logger.warn('P2P', `[Backup] Listing photo ${ref.post_id}|${ref.order_num}'s object came as ${bytes.length} bytes with sha256 ${got.slice(0, 12)}…, `
+            const label = referenceLabel(ref);
+            logger.warn('P2P', `[Backup] ${label[0].toUpperCase()}${label.slice(1)}'s object came as ${bytes.length} bytes with sha256 ${got.slice(0, 12)}…, `
                 + `not the ${ref.bytes} bytes and ${ref.sha256.slice(0, 12)}… its row names: not written${attempt < OBJECT_TRIES ? ', asked for again' : ''}.`);
             if (attempt >= OBJECT_TRIES) {
-                throw new PhotoObjectRefused(`listing photo ${ref.post_id}|${ref.order_num}'s object came ${OBJECT_TRIES} times as bytes its row doesn't name `
+                throw new PhotoObjectRefused(`${label}'s object came ${OBJECT_TRIES} times as bytes its row doesn't name `
                     + `(sha256 ${ref.sha256.slice(0, 12)}…, ${ref.bytes} bytes): refused, and nothing of it written`);
             }
         }
@@ -674,7 +714,14 @@ async function fetchPhotoObjects(
                 pending = fetchChecked(ref);
                 fetching.set(ref.sha256, pending);
             }
-            bytes = await pending;
+            try {
+                bytes = await pending;
+            } catch (e) {
+                if (!(e instanceof ChatPhotoUnavailable)) throw e;
+                fetching.delete(ref.sha256);
+                out.chatUnavailable = (out.chatUnavailable ?? 0) + 1;
+                return;
+            }
         }
         const put = bytes;
         await inOwnStore(`write ${ref.key}`, () => writeObject(store, ref.key, put, { mime: ref.mime, sha256: ref.sha256 }));
@@ -693,7 +740,7 @@ async function fetchPhotoObjects(
             const r = await it.next();
             if (r.done) return;
             try { await one(r.value); } catch (e) {
-                if (failure === null) out.failedOn = `${r.value.post_id}|${r.value.order_num}`;
+                if (failure === null) out.failedOn = r.value.message_id !== undefined ? `chat:${r.value.message_id}` : `${r.value.post_id}|${r.value.order_num}`;
                 failure ??= e;
             }
         }
@@ -706,8 +753,9 @@ async function fetchPhotoObjects(
     }
     if (failure !== null) throw failure;
     if (out.named > 0) {
-        logger.info('P2P', `[Backup] Listing photos by reference: ${out.named} named, ${out.held} already held here, ${out.fetched} object(s) fetched `
-            + `(${(out.fetchedBytes / 1048576).toFixed(1)} MB).`);
+        logger.info('P2P', `[Backup] Listing and chat photos by reference: ${out.named} named, ${out.held} already held here, ${out.fetched} object(s) fetched `
+            + `(${(out.fetchedBytes / 1048576).toFixed(1)} MB)`
+            + (out.chatUnavailable ? `; ${out.chatUnavailable} chat photo(s) the main server did not send, kept without their object as it holds them.` : '.'));
     }
     return out;
 }
@@ -776,12 +824,11 @@ async function pullOnce(mode: PullMode = 'delta', why: ResyncKind | null = null)
 
     const config = getLocalConfig();
     const primaryUrl = config.backupPrimaryUrl || process.env.BACKUP_PRIMARY_URL;
-    const adminPassword = config.backupAdminPassword || process.env.BACKUP_ADMIN_PASSWORD;
     const replicationToken = config.backupReplicationToken || process.env.BACKUP_REPLICATION_TOKEN;
 
-    if (!primaryUrl || (!replicationToken && !adminPassword)) {
+    if (!primaryUrl || !replicationToken) {
         // Quietly return when config is not yet set up
-        return { ok: false, error: 'Backup not configured (need a primary URL and a credential).' };
+        return { ok: false, error: 'Backup not configured (need a primary URL and a replication token).' };
     }
 
     if (!isAllowedPrimaryUrl(primaryUrl)) {
@@ -789,19 +836,14 @@ async function pullOnce(mode: PullMode = 'delta', why: ResyncKind | null = null)
         return { ok: false, error: 'Primary URL must be https:// (or http://localhost).' };
     }
 
-    // Prefer the scoped replication token. The admin password is only a fallback for a
-    // legacy standby that migrateStandbyPassword could not swap yet (it warns every start).
-    const authHeader: Record<string, string> = replicationToken
-        ? { 'X-Replication-Token': replicationToken }
-        : { 'X-Admin-Password': adminPassword as string };
+    // The scoped replication token, the one credential a standby copies with.
+    const authHeader: Record<string, string> = { 'X-Replication-Token': replicationToken };
     // What this standby's import reads (engine/sync.ts REPLICA_FORMAT): its main server sends a copy's listing photos by
     // reference only to one that says it reads them, and refuses any other (routes/backup.ts sync-copy).
     authHeader['X-Replica-Format'] = String(REPLICA_FORMAT);
     // How this standby's copies have gone, for its main server to tell the community's owners when it needs them
-    // (services/standby-health.ts). Only on the replication-token channel: the main server reads it nowhere else.
-    if (replicationToken) {
-        try { authHeader[STANDBY_REPORT_HEADER] = standbyReportHeader(standbyReport()); } catch { /* a pull never waits on its report */ }
-    }
+    // (services/standby-health.ts). The main server reads it on the replication-token channel and nowhere else.
+    try { authHeader[STANDBY_REPORT_HEADER] = standbyReportHeader(standbyReport()); } catch { /* a pull never waits on its report */ }
 
     const fresh = mode === 'resync';
     // Delta only when explicitly asked AND we already have a cursor to delta-from;
@@ -934,7 +976,7 @@ async function pullOnce(mode: PullMode = 'delta', why: ResyncKind | null = null)
             const restarting = swapRestart !== null;
             swapReady = restarting;
             logger.sync('P2P', `[Backup] ⬇️ ${fresh ? 'Re-seeded' : 'Whole copy'} from primary in ${checked.pages} page(s), ${checked.rows} rows, `
-                + `${checked.exact ? 'exact' : checked.hashed ? `not exact (${checked.differs.join(', ')}: values this server's tables refuse)` : 'not compared'}: `
+                + `${stagedVerdictInWords(checked)}: `
                 + (restarting ? 'restarting to swap it in.' : 'ready in data/staging; this process registered no restart, so the next start swaps it in.'));
             if (restarting) swapRestart!();
             return { ok: true, staged: true, restarting };
@@ -1057,7 +1099,7 @@ async function pullOnce(mode: PullMode = 'delta', why: ResyncKind | null = null)
             // The objects a failed delta fetched are named by this one's rows now, or are the sweep's again. Those a failed
             // whole copy fetched stay kept while it waits for its next.
             const nowMs = Date.now();
-            if (resyncRetryAt <= nowMs && wholeRetryAt <= nowMs) releaseFetchedObjects();
+            if (resyncRetryAt() <= nowMs && wholeRetryAt <= nowMs) releaseFetchedObjects();
             // The main server's deletions this delta left out: the rows they remove are still here. One force-resync, the
             // held kind, mends it, under the same six-hour limit as the one a whole copy that didn't match asks for.
             if (leftOut.includes('tombstones')) {
@@ -1127,7 +1169,12 @@ async function pullOnce(mode: PullMode = 'delta', why: ResyncKind | null = null)
             const draw = Math.random();
             const wait = (base: number) => (photosFailed ? photosRetryWait(base, photoFailuresInRow, draw) : base);
             wholeRetryAt = now + wait(getReconcileMs() || resyncRetryMs());
-            if (fresh || !hadCursor) resyncRetryAt = now + wait(resyncRetryMs());
+            // The same wait as now + wait(RESYNC_RETRY_MS), worked out at each read (resyncRetryAt), and in place of any before it.
+            if (fresh || !hadCursor) {
+                resyncWaitFrom = now;
+                resyncWaitPhotos = photosFailed ? { n: photoFailuresInRow, draw } : null;
+                retentionWaitFrom = 0;
+            }
         }
         // So does one taken over deltas that never came (the main server answering 503 or 500, a page it no longer has, or
         // a request timing out): asked for again on the next tick, it would be every tick's pull, and no delta would land
@@ -1139,7 +1186,7 @@ async function pullOnce(mode: PullMode = 'delta', why: ResyncKind | null = null)
         // The retention resync waits RESYNC_RETRY_MS after any failure, a copy that never came too. Asked for on the next
         // tick instead, it would be every tick's pull, and no delta would ever land. Deltas carry on meanwhile; the record
         // keeps it owed (nextMode). Never sooner than the wait its photos set (above).
-        if (why === 'retention') resyncRetryAt = Math.max(resyncRetryAt, Date.now() + resyncRetryMs());
+        if (why === 'retention') retentionWaitFrom = Date.now();
         // F5 of the standby review: the objects a pull fetched before it failed, kept from the orphan sweep until the next is
         // due and has had a copy's longest to bring its pages (COPY_MAX_MS), whose staging database then names them. The
         // sweep's hour of grace alone ends as the hour's wait for a first copy or a force-resync does, and the next would
@@ -1147,7 +1194,7 @@ async function pullOnce(mode: PullMode = 'delta', why: ResyncKind | null = null)
         // fails at every tick for as long as it can't. A pull that failed before it fetched anything moves on the time of
         // those kept: its next is due later than theirs was (stager.ts keepFetchedObjects).
         const nextAt = isDelta ? Date.now() + getPullMs()
-            : Math.max(Date.now(), fresh || !hadCursor || why === 'retention' ? resyncRetryAt : wholeRetryAt);
+            : Math.max(Date.now(), fresh || !hadCursor || why === 'retention' ? resyncRetryAt() : wholeRetryAt);
         keepFetchedObjects(fetchStartedAt, nextAt + COPY_MAX_MS + KEEP_FETCHED_MARGIN_MS, photos.stored ?? 0);
         const msg = e?.name === 'AbortError' ? `timeout after ${FETCH_TIMEOUT_MS}ms` : (e?.message || String(e));
         // What the wait is for, for Settings (getBackupStatus copyWait).
@@ -1155,7 +1202,8 @@ async function pullOnce(mode: PullMode = 'delta', why: ResyncKind | null = null)
             lastCopyWait = {
                 kind: !hadCursor ? 'first' : why === 'retention' ? 'retention' : fresh ? 'resync' : 'whole',
                 cause: photosFailed ? 'photos' : came ? 'refused' : 'never-came',
-                reason: photosFailed && photos.failedOn ? `listing photo ${photos.failedOn}: ${msg}` : msg,
+                reason: photosFailed && photos.failedOn
+                    ? `${photos.failedOn.startsWith('chat:') ? `chat photo ${photos.failedOn.slice(5)}` : `listing photo ${photos.failedOn}`}: ${msg}` : msg,
                 tries: photosFailed ? photoFailuresInRow : null,
             };
         }
@@ -1167,9 +1215,9 @@ async function pullOnce(mode: PullMode = 'delta', why: ResyncKind | null = null)
                 ? ` (${photoFailuresInRow} in a row whose listing photos could not all be fetched: each waits about twice as long as the one before, at most ${inWords(copyRetryMaxMs())})`
                 : '';
             const next = why === 'retention'
-                ? `no force-resync asked for before ${new Date(resyncRetryAt).toISOString()}${longer}; deltas meanwhile`
+                ? `no force-resync asked for before ${new Date(resyncRetryAt()).toISOString()}${longer}; deltas meanwhile`
                 : came && !isDelta
-                ? `no ${fresh || !hadCursor ? 'force-resync or first copy' : 'whole copy'} asked for before ${new Date(fresh || !hadCursor ? resyncRetryAt : wholeRetryAt).toISOString()}${longer}`
+                ? `no ${fresh || !hadCursor ? 'force-resync or first copy' : 'whole copy'} asked for before ${new Date(fresh || !hadCursor ? resyncRetryAt() : wholeRetryAt).toISOString()}${longer}`
                 : wholeNeverCame
                 ? `no whole copy asked for before ${new Date(wholeRetryAt).toISOString()}; deltas meanwhile`
                 : 'will retry in interval';
@@ -1243,18 +1291,18 @@ function staleTablesOfCopy(thisDelta: readonly string[]): string[] {
 
 /**
  * Of the tables a whole copy left out, the ones this standby holds exactly as the main server did when it made the copy:
- * the copy's own hash of each (SyncPayload `tableHashes`, as checkWholeCopy reads them) equals this standby's, hashed now.
- * None when the copy sent no hashes (one written to while it was being made), or they can't be read here.
+ * the copy's own hash of each (SyncPayload `tableHashes`, as checkWholeCopy reads them) was compared with this standby's,
+ * hashed now, and is equal (engine/replica-hashes.ts compareTableHashes: hashed the same way on both). None when the copy
+ * sent no hashes (one written to while it was being made), or they can't be read here. Exported so a suite can run it.
  */
-function leftOutTablesCurrent(payload: SyncPayload, leftOut: readonly string[]): string[] {
+export function leftOutTablesCurrent(payload: SyncPayload, leftOut: readonly string[]): string[] {
     try {
         const theirs = readTableHashes((payload as SyncPayload & { tableHashes?: unknown }).tableHashes);
-        if (!theirs) return [];
-        const hashed = leftOut.filter((t) => Object.hasOwn(theirs, t));
-        if (hashed.length === 0) return [];
+        if (!theirs || leftOut.length === 0) return [];
         const photosLeftOut = new Set((Array.isArray(payload.photosOmitted) ? payload.photosOmitted : []).filter((k): k is string => typeof k === 'string'));
-        const mine = tableContentHashes({ only: hashed, photosLeftOut }).tables;
-        return hashed.filter((t) => mine[t] !== undefined && mine[t].rows === theirs[t].rows && mine[t].hash === theirs[t].hash);
+        const found = compareTableHashes(theirs, tableContentHashes({ only: leftOut, photosLeftOut }), leftOut);
+        const differing = new Set(found.differing.map((d) => d.table));
+        return found.compared.filter((t) => !differing.has(t));
     } catch (e: any) {
         logger.warn('P2P', `[Backup] The tables this whole copy left out could not be hashed here: ${e?.message || e}`);
         return [];
@@ -1295,6 +1343,10 @@ function recordQuietly(write: () => void): void {
  * `tablesLeftOut`: the tables the import left out whole, over the row cap (engine/sync.ts ImportResult.tablesLeftOut,
  * design §5). The copy isn't exact, and says which, but none of them is a difference a force-resync mends (it would read
  * the same rows): they are neither compared nor counted in `differs`, and ask for none.
+ * A table the two servers hash another way, or one of them alone (engine/replica-hashes.ts compareTableHashes): with the
+ * same release's definitions on both it is schema drift, named and not exact, and asks for no force-resync (a copy brings
+ * rows, never a schema); with another release's it is not compared, and a copy that found nothing else differing gives no
+ * verdict ('release', the tables named).
  * Exported so a suite can run it on a copy it fetched.
  */
 export function checkWholeCopy(
@@ -1319,7 +1371,8 @@ export function checkWholeCopy(
     // it was being made). The listing photos the main server could not read from its own storage are not in the copy,
     // which names them, nor in its hash of that table (routes/backup.ts): no copy brings them, so they are left out here
     // too, and never read as a copy gone wrong that a force-resync would mend (review 4118340860).
-    const theirs = readTableHashes((payload as SyncPayload & { tableHashes?: unknown }).tableHashes);
+    const sent = (payload as SyncPayload & { tableHashes?: unknown }).tableHashes;
+    const theirs = readTableHashes(sent);
     const photosLeftOut = new Set((Array.isArray(payload.photosOmitted) ? payload.photosOmitted : []).filter((k): k is string => typeof k === 'string'));
     // The members values the import left out, as the copy names them: the main server's hash has them, this standby's row
     // can't, and they are reported on their own (valuesLeftOut above), never as a difference a force-resync would mend.
@@ -1334,7 +1387,10 @@ export function checkWholeCopy(
             membersLeftOut.set(v.publicKey, cells);
         }
     }
-    const contents = theirs ? compareTableHashes(theirs, { photosLeftOut, membersLeftOut }) : null;
+    // Each table both servers hash the same way, compared row for row (engine/replica-hashes.ts compareTableHashes); one
+    // hashed another way on one of them, or on one alone, is schema drift between the same release's definitions, and is
+    // not compared between two releases'.
+    const contents = theirs ? compareTableHashes(theirs, tableContentHashes({ photosLeftOut, membersLeftOut })) : null;
     // The ledger compared whole: every account the copy names is one this server can hold, each once, and c.ledger
     // compared each. A copy that names none carries no ledger, as the importer reads it: whole only when this server holds
     // none either. Otherwise the accounts' count, their sum and their content say nothing a force-resync would mend: it
@@ -1366,18 +1422,27 @@ export function checkWholeCopy(
     if (c.valuesLeftOut) differs.add('members');
     // And each plain table a row or value of the copy was left out of, the same way (review 4123472786).
     for (const t of plainLeftOut) differs.add(t);
+    // Something other than drift differs: the operator's "differs" line below. Drift has its own line, which names it.
+    const differsButDrift = differs.size > 0;
+    // Schema drift: never exact, and named, so its main server tells the owners at once (nothing mends it by itself), but
+    // no force-resync, which brings rows and never a schema: after `wrong`.
+    const drift = (contents?.drift ?? []).filter((t) => !tablesOut.has(t));
+    for (const t of drift) differs.add(t);
     // A verdict only from a check that compared everything: each table's content (a copy the main server sent without its
     // hashes, one written to while it was being made, can't show it differing) and every account. Finding nothing short
     // of that is no "exact": it neither ends nor starts anything the last verdict says, and the last exact copy's time
-    // stays the older one (review 4118340714).
-    const notCompared: ('content' | 'ledger')[] = [...(contents ? [] : ['content' as const]), ...(ledgerWhole ? [] : ['ledger' as const])];
+    // stays the older one (review 4118340714). Each table's content is not compared when the copy came without hashes
+    // (`content`), or with hashes made another way, or with tables hashed another way, by another release (`release`).
+    const otherRelease = contents?.otherRelease ?? [];
+    const contentNotCompared: NotCompared[] = contents ? (otherRelease.length > 0 ? ['release'] : []) : [sent === undefined || sent === null ? 'content' : 'release'];
+    const notCompared: NotCompared[] = [...contentNotCompared, ...(ledgerWhole ? [] : ['ledger' as const])];
     const verdict: 'exact' | 'inexact' | 'uncompared' = differs.size > 0 || tablesOut.size > 0 ? 'inexact' : notCompared.length === 0 ? 'exact' : 'uncompared';
     const exact = verdict === 'exact';
     if (tablesOut.size > 0) {
         logger.warn('P2P', `[Backup] ⚠️ This whole copy left out ${[...tablesOut].sort().join(', ')} (more rows than one copy carries): not compared, `
             + 'and no force-resync asked for them, which would read the same rows.');
     }
-    if (differs.size > 0) {
+    if (differsButDrift) {
         const bad = c.tables.filter(t => !t.match && !tablesOut.has(t.name)).map(t => `${t.name} ${t.backup}/${t.primary}`);
         if (c.ledger && !c.ledger.match) bad.push(`${c.ledger.differing} account(s) differ`);
         for (const d of contents?.differing ?? []) if (!bad.some((b) => b.startsWith(`${d.table} `))) bad.push(`${d.table} content`);
@@ -1391,11 +1456,18 @@ export function checkWholeCopy(
     const now = Date.now();
     const resync = wrong && askMismatchResync(now);
     const lastResyncAt = lastLedgerResyncAt;
+    if (drift.length > 0) {
+        logger.warn('P2P', `[Backup] ⚠️ Schema drift: ${drift.join(', ')} ${drift.length === 1 ? 'is' : 'are'} hashed another way here than on the main server, or `
+            + 'on one of the two alone, with the same release\'s definitions: one database\'s schema is not its code\'s. Not exact, and no force-resync asked for it.');
+    }
     if (verdict === 'uncompared') {
         logger.info('P2P', `[Backup] This whole copy could not be compared in full (${notCompared.map((n) => (n === 'content'
-            ? 'no table hashes: the main server was written to while making it' : 'accounts this server cannot hold')).join('; ')}); `
-            + 'nothing compared differs. No verdict.');
-        recordQuietly(() => noteUncomparedCheck({ at: now, notCompared, photosLeftOut: photosLeftOut.size, snapshotGeneratedAt: c.snapshotGeneratedAt }));
+            ? 'no table hashes: the main server was written to while making it'
+            : n === 'release' ? `the main server runs another release${otherRelease.length > 0 ? `, which hashes ${otherRelease.join(', ')} another way` : ', whose table hashes this one does not read'}`
+                : 'accounts this server cannot hold')).join('; ')}); nothing compared differs. No verdict.`);
+        recordQuietly(() => noteUncomparedCheck({
+            at: now, notCompared, otherRelease, photosLeftOut: photosLeftOut.size, snapshotGeneratedAt: c.snapshotGeneratedAt,
+        }));
     } else {
         recordQuietly(() => noteWholeCopyCheck({
             at: now, exact, differs: [...differs].sort(), ledgerDiffering, hashed: !!contents, photosLeftOut: photosLeftOut.size,
@@ -1491,7 +1563,7 @@ function nextMode(): PullMode | ResyncKind | Wait {
     const now = Date.now();
     // A force-resync, or a first copy, refused at its import in the last RESYNC_RETRY_MS (N2), or a retention resync that
     // failed in it at any stage (pullOnce): none asked for until then.
-    const resyncWaits = now < resyncRetryAt;
+    const resyncWaits = now < resyncRetryAt();
     // A copy an older importer made, or none yet (engine/sync.ts REPLICA_FORMAT): one force-resync, first, since no whole
     // copy repairs a row the old importer got wrong (it skips every row whose stamp hasn't moved). A new standby's first
     // pull is this one too, which also clears whatever its own boot seeded. Asked for until one lands (it records the
@@ -1589,248 +1661,28 @@ function nextMode(): PullMode | ResyncKind | Wait {
     return 'delta';
 }
 
-// ===================== LEGACY ADMIN-PASSWORD STANDBYS =====================
+// ===================== THE STANDBY'S CREDENTIAL =====================
 //
-// A standby used to be set up with the main server's admin password, which it kept in plain
-// text (local-config.json `backupAdminPassword`, or BACKUP_ADMIN_PASSWORD in .env). Anyone with
-// that disk, or a backup of it, then had the main server's admin password. A standby now
-// copies with a replication token only. One that still holds the password swaps it on start:
-//
-//   1. It already has a token too → the token is what it copies with; the password is wiped.
-//   2. The main server has NO replication token yet → the standby uses the password once to
-//      mint one, checks the new token works, stores only the token and wipes the password.
-//   3. Otherwise it keeps the password (never wipes it on a guess) and warns loudly every
-//      start; Settings shows a banner that says whether this standby is still copying.
-//
-// Case 3 covers a main server that already has a token (minting another would REPLACE it and
-// cut off whichever standby is using it — the server keeps a single token), a main server
-// with two-factor sign-in on or a changed password (it refuses the password, so the standby is
-// NOT copying), an older server without token routes (still takes the password), and a main
-// server that can't be reached right now (retried on a later pull, at most hourly). Token-only
-// on the main server also means NOT copying. Two old standbys swapping at the same moment could
-// both mint; the token is checked again after a pause so the one whose token was replaced keeps
-// its password.
-//
-// A password that came from BACKUP_ADMIN_PASSWORD in .env can't be wiped by the node (the file
-// is outside the container); once a token is stored it is never used, and the warning asks the
-// operator to delete the line.
+// A standby copies with its main server's replication token only: local-config.json `backupReplicationToken` (saved
+// under Live Backup Server, or by `beanpool pair`) or BACKUP_REPLICATION_TOKEN in .env. The node has no admin password
+// (Marty, 11 Nov 2026), so there is nothing else to copy with.
 
 export type StandbyCredentialState = {
     /** What the next pull authenticates with. */
-    using: 'token' | 'password' | 'none';
-    /** The legacy admin password is still in local-config.json. */
-    passwordStored: boolean;
-    /** BACKUP_ADMIN_PASSWORD is set in the environment. */
-    passwordInEnv: boolean;
-    /** Operator-facing warning, or null when all is well. Never contains a secret. */
-    warning: string | null;
-    /** What the last swap attempt did. */
-    lastSwap: 'not-needed' | 'wiped-unused-password' | 'minted-token' | 'failed' | null;
+    using: 'token' | 'none';
 };
-
-const MIGRATE_TIMEOUT_MS = 15_000;
-const MIGRATE_RETRY_MS = 60 * 60_000;
-let credentialState: StandbyCredentialState = { using: 'none', passwordStored: false, passwordInEnv: false, warning: null, lastSwap: null };
-let lastMigrateAttemptAt = 0;
-let migrateRetryable = false;
 
 function readCredentials() {
     const config = getLocalConfig();
     return {
-        storedPw: config.backupAdminPassword || null,
-        envPw: process.env.BACKUP_ADMIN_PASSWORD || null,
         token: config.backupReplicationToken || process.env.BACKUP_REPLICATION_TOKEN || null,
         primaryUrl: config.backupPrimaryUrl || process.env.BACKUP_PRIMARY_URL || null,
     };
 }
 
-function refreshCredentialState(warning: string | null, lastSwap: StandbyCredentialState['lastSwap']): StandbyCredentialState {
-    const { storedPw, envPw, token } = readCredentials();
-    credentialState = {
-        using: token ? 'token' : (storedPw || envPw) ? 'password' : 'none',
-        passwordStored: !!storedPw,
-        passwordInEnv: !!envPw,
-        warning,
-        lastSwap,
-    };
-    return credentialState;
-}
-
-/** The standby's credential state for Settings. Recomputed from config so a token saved since is reflected. */
+/** The standby's credential state for Settings, read from config so a token saved since is reflected. */
 export function getStandbyCredentialState(): StandbyCredentialState {
-    const { storedPw, envPw, token } = readCredentials();
-    // A token saved under Live Backup Server since the last swap attempt clears its warning.
-    const warning = token
-        ? (envPw ? ENV_PASSWORD_NOTE : null)
-        : (storedPw || envPw) ? (credentialState.warning || PASSWORD_PENDING_NOTE) : null;
-    return refreshCredentialState(warning, credentialState.lastSwap);
-}
-
-/**
- * A failure reason that never echoes a secret. `copying` is what that failure means for the
- * password pulls this standby falls back to: true = the main server still takes the password,
- * false = it refuses it (two-factor on, password changed, token-only on), null = not known
- * right now (main server unreachable or erroring).
- */
-class SwapError extends Error {
-    constructor(message: string, readonly retryable: boolean, readonly copying: boolean | null) { super(message); }
-}
-
-async function primaryPost(primaryUrl: string, apiPath: string, headers: Record<string, string>, body: Record<string, unknown>): Promise<Response> {
-    const controller = new AbortController();
-    const timer = setTimeout(() => controller.abort(), MIGRATE_TIMEOUT_MS);
-    const url = primaryUrl.replace(/\/$/, '') + apiPath;
-    let res: Response;
-    try {
-        // Never followed: a redirect would carry the password or token elsewhere (credential-redirect.ts).
-        res = await fetch(url, {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json', ...headers },
-            body: JSON.stringify(body),
-            redirect: 'manual',
-            signal: controller.signal,
-        });
-    } catch (e: any) {
-        throw new SwapError(e?.name === 'AbortError' ? 'the main server did not answer in time' : 'the main server could not be reached', true, null);
-    } finally {
-        clearTimeout(timer);
-    }
-    const refused = redirectRefusal(res, url);
-    if (refused) {
-        await res.body?.cancel().catch(() => {});
-        throw new SwapError(`the main server at ${refused.message}`, true, null);
-    }
-    return res;
-}
-
-/** True when the main server accepts this token for replication. */
-async function tokenWorks(primaryUrl: string, token: string): Promise<boolean> {
-    const res = await primaryPost(primaryUrl, '/api/local/admin/replication-access', { 'X-Replication-Token': token }, {});
-    return res.ok;
-}
-
-/** How long a freshly made token must keep working before the password is wiped (see race note). */
-function swapRecheckMs(): number {
-    const v = Number(process.env.BACKUP_SWAP_RECHECK_MS);
-    return Number.isFinite(v) && v >= 0 ? v : 3_000;
-}
-
-async function mintTokenWithPassword(primaryUrl: string, password: string): Promise<string> {
-    const pwHeaders = { 'X-Admin-Password': password };
-    const statusRes = await primaryPost(primaryUrl, '/api/local/admin/replication-token/status', pwHeaders, { password });
-    if (!statusRes.ok) {
-        const body = await statusRes.json().catch(() => ({} as any));
-        if (body?.totpRequired) throw new SwapError('the main server has two-factor sign-in on, so it refuses the password alone', false, false);
-        // Step 7c: with the main server's 2FA off its admin routes refuse the password alone, these two included. This
-        // standby has no code to send, so it says what to do. Its copy routes still take the password unless the main
-        // server is token-only, which this answer does not say: whether it is copying is not known here.
-        if (body?.code === 'password_needs_2fa') {
-            throw new SwapError("the main server's two-factor sign-in is off, so it no longer makes a replication token for the admin password alone: " +
-                "make one there from the owner's phone (Settings, Replication Access)", true, null);
-        }
-        if (statusRes.status === 401 || statusRes.status === 403) throw new SwapError(`the main server refused the stored password (HTTP ${statusRes.status}); it may have been changed`, false, false);
-        if (statusRes.status === 404) throw new SwapError('the main server is too old to make replication tokens', false, true);
-        throw new SwapError(`the main server answered HTTP ${statusRes.status}`, statusRes.status >= 500, null);
-    }
-    const status = await statusRes.json().catch(() => ({} as any));
-    // Token-only on the main server refuses password pulls: this standby is not copying.
-    const passwordStillCopies = !status?.tokenOnly;
-    if (status?.hasToken) {
-        throw new SwapError('the main server already has a replication token, and making a new one would cut off any standby using it', false, passwordStillCopies);
-    }
-    const genRes = await primaryPost(primaryUrl, '/api/local/admin/replication-token/generate', pwHeaders, { password });
-    const gen = await genRes.json().catch(() => ({} as any));
-    if (!genRes.ok || typeof gen?.token !== 'string' || !gen.token) {
-        throw new SwapError(`the main server did not make a token (HTTP ${genRes.status})`, genRes.status >= 500, genRes.status >= 500 ? null : passwordStillCopies);
-    }
-    // Prove the new token opens the replication door before trusting copying to it.
-    if (!(await tokenWorks(primaryUrl, gen.token))) throw new SwapError('the new token did not work', false, passwordStillCopies);
-    // Race: two old standbys of one tokenless main server can both see "no token" and both
-    // make one; the second replaces the first. Check again after a pause, so the standby whose
-    // token was replaced keeps its password instead of wiping it and being cut off.
-    const pause = swapRecheckMs();
-    if (pause > 0) await new Promise(r => setTimeout(r, pause));
-    if (!(await tokenWorks(primaryUrl, gen.token))) {
-        throw new SwapError('another standby made a replication token on the main server at the same moment, which replaced this one', false, passwordStillCopies);
-    }
-    return gen.token;
-}
-
-// The fix for every swap failure. The main server keeps only a hash of its token and shows it
-// once, so "copy it from the main server" is not possible: reuse a saved one or make a new one.
-const TOKEN_FIX_STEPS = 'To fix: if you saved the main server\'s replication token when it was made, paste it here under Live Backup Server and save. ' +
-    'If not, on the main server open Replication Access, make a new token, and paste it into every standby of that main server ' +
-    '(making one replaces the old one, which stops any standby still using it).';
-
-const PASSWORD_PENDING_NOTE = "This server holds the main server's admin password to copy with. It swaps it for a replication token when it starts as a standby; if it can't, this says why.";
-const ENV_PASSWORD_NOTE ="BACKUP_ADMIN_PASSWORD is still set in this server's .env. It holds the main server's admin password in plain text and is no longer used: delete that line and restart.";
-
-/** The operator-facing warning for a swap that did not happen. Never contains a secret. */
-function swapFailureWarning(why: string, copying: boolean | null, storedPw: boolean): string {
-    const where = storedPw ? 'in plain text in local-config.json' : 'in plain text in BACKUP_ADMIN_PASSWORD in .env';
-    const lead = copying === false
-        ? `This standby is NOT copying: the main server refuses its stored admin password. It could not swap the password for a replication token: ${why}.`
-        : copying === true
-            ? `This standby still copies with the main server's admin password, which is kept ${where}. It could not swap it for a replication token: ${why}.`
-            : `This standby could not swap the main server's admin password for a replication token: ${why}. It tries again every hour. Until then it copies with the password if the main server still takes it.`;
-    const tail = copying === false
-        ? ` The password is still kept ${where}.`
-        : '';
-    return `${lead}${tail} ${TOKEN_FIX_STEPS} The stored password is then wiped` +
-        (storedPw ? '.' : '; also delete BACKUP_ADMIN_PASSWORD from .env and restart.');
-}
-
-/**
- * Swap a legacy stored/env admin password for a replication token (see the block comment
- * above). Never throws and never logs a secret. Returns the resulting credential state.
- */
-export async function migrateStandbyPassword(): Promise<StandbyCredentialState> {
-    lastMigrateAttemptAt = Date.now();
-    migrateRetryable = false;
-    const { storedPw, envPw, token, primaryUrl } = readCredentials();
-
-    // 1. A token is already in use: the stored password is dead weight. Wipe it.
-    if (token) {
-        if (storedPw) {
-            updateLocalConfig({ backupAdminPassword: null });
-            if (getLocalConfig().backupAdminPassword) {
-                const warning = "This standby copies with its replication token, but could not delete the main server's admin password from local-config.json (the file could not be written). Check the data directory is writable and has free space, then restart.";
-                logger.security('P2P', `[Backup] ⚠️ ${warning}`);
-                return refreshCredentialState(warning, 'failed');
-            }
-            logger.info('P2P', "[Backup] 🔐 Removed the main server's admin password from this standby. It copies with its replication token.");
-        }
-        if (envPw) logger.security('P2P', `[Backup] ⚠️ ${ENV_PASSWORD_NOTE}`);
-        return refreshCredentialState(envPw ? ENV_PASSWORD_NOTE : null, storedPw ? 'wiped-unused-password' : 'not-needed');
-    }
-
-    const password = storedPw || envPw;
-    if (!password) return refreshCredentialState(null, 'not-needed');
-
-    // 2. Password only: use it once to mint a token.
-    try {
-        // The pull refuses a missing or non-https address too, so nothing is copying.
-        if (!primaryUrl || !isAllowedPrimaryUrl(primaryUrl)) throw new SwapError('the main server address is missing or not https', false, false);
-        const minted = await mintTokenWithPassword(primaryUrl, password);
-        updateLocalConfig({ backupReplicationToken: minted, backupAdminPassword: null });
-        // saveLocalConfig logs and swallows a failed write: read it back before claiming success.
-        const saved = getLocalConfig();
-        if (saved.backupReplicationToken !== minted || saved.backupAdminPassword) {
-            throw new SwapError('the new token could not be saved to local-config.json (check the data directory is writable and has free space)', true, null);
-        }
-        logger.info('P2P', "[Backup] 🔐 Swapped the main server's admin password for a replication token. The password is no longer stored on this standby.");
-        if (envPw) logger.security('P2P', `[Backup] ⚠️ ${ENV_PASSWORD_NOTE}`);
-        return refreshCredentialState(envPw ? ENV_PASSWORD_NOTE : null, 'minted-token');
-    } catch (e: any) {
-        // 3. Could not swap safely: keep the password (never wipe it on a guess) and say
-        // plainly whether this standby is still copying with it.
-        migrateRetryable = e instanceof SwapError ? e.retryable : true;
-        const why = e instanceof SwapError ? e.message : 'an unexpected error';
-        const copying = e instanceof SwapError ? e.copying : null;
-        const warning = swapFailureWarning(why, copying, !!storedPw);
-        logger.security('P2P', `[Backup] ⚠️ ${warning}`);
-        return refreshCredentialState(warning, 'failed');
-    }
+    return { using: readCredentials().token ? 'token' : 'none' };
 }
 
 /**
@@ -1854,7 +1706,7 @@ export function pullNow(): Promise<{ ok: boolean; error?: string; staged?: boole
     restoreFromDatabase();
     const next = nextMode();
     if (next === 'wait') {
-        const until = Math.max(resyncRetryAt, deltaTooBig ? wholeRetryAt : 0);
+        const until = Math.max(resyncRetryAt(), deltaTooBig ? wholeRetryAt : 0);
         const waiting = copyWaitNow(Date.now());
         return Promise.resolve({ ok: false, error: `${waiting ? waiting.waitingOn : "This standby's last copy came and was not taken."} The next is asked for at ${new Date(until).toISOString()}.` });
     }
@@ -1958,14 +1810,8 @@ export function initBackupPuller(): void {
     // takes effect on the next tick without restarting the node. The pull interval is
     // re-read each time from getPullMs().
     stopped = false;
-    refreshCredentialState(null, null);
     const loop = async () => {
         if (stopped) return;
-        // Swap a legacy admin password for a token before the first pull, and retry a swap
-        // that failed for a passing reason (main server unreachable) at most hourly.
-        if (lastMigrateAttemptAt === 0 || (migrateRetryable && Date.now() - lastMigrateAttemptAt >= MIGRATE_RETRY_MS)) {
-            await migrateStandbyPassword().catch(() => {});
-        }
         await pullNow().catch(() => {});
         // The main server's locked take-over keys (sealed-keys.md §4): a 304 on most ticks.
         await pullTakeoverEnvelopeNow().catch(() => {});
@@ -2067,7 +1913,7 @@ export interface CopyWait {
 function copyWaitNow(now: number): CopyWait | null {
     const w = lastCopyWait;
     if (!w) return null;
-    const until = w.kind === 'whole' ? wholeRetryAt : resyncRetryAt;
+    const until = w.kind === 'whole' ? wholeRetryAt : resyncRetryAt();
     if (!(until > now)) return null;
     const kept = fetchedObjectsKept(now);
     const what = w.kind === 'first' ? "This standby's first copy"
@@ -2106,6 +1952,7 @@ export function getBackupStatus(): {
 } {
     restoreCadence();
     const now = Date.now();
+    const resyncAt = resyncRetryAt();
     return {
         // How many pages the last whole copy took, and a whole copy made ready to swap in at the restart under way.
         lastWholePages,
@@ -2116,7 +1963,7 @@ export function getBackupStatus(): {
         lastPullMode,
         // After a refused copy (N2): no whole copy, or no force-resync or first copy, before these; null when none waits.
         wholeRetryAt: wholeRetryAt > now ? wholeRetryAt : null,
-        resyncRetryAt: resyncRetryAt > now ? resyncRetryAt : null,
+        resyncRetryAt: resyncAt > now ? resyncAt : null,
         copyWait: getNodeRole() === 'backup' ? copyWaitNow(now) : null,
         running: pullTimer !== null,
         consistency: lastConsistency,

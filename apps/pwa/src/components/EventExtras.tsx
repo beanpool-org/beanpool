@@ -8,10 +8,10 @@
  * error about a feature they never asked for.
  */
 
-import { useCallback, useEffect, useRef, useState } from 'react';
-import { t } from '@beanpool/core';
+import { useCallback, useEffect, useState, type ReactNode } from 'react';
+import { NOTIFY_TRUE_WORDS, eventNoticesComing, notifyRemindersOff, notifyTurnOn, t, type EventReminderChoiceRead } from '@beanpool/core';
 import {
-    getMyEvents, getNodeApiUrl, getNotificationPreferences, isRouteMissing, setEventReminder, type MarketplacePost,
+    getMyEvents, getNodeApiUrl, getNotificationPreferences, setEventReminder, type MarketplacePost,
 } from '../lib/api';
 import type { BeanPoolIdentity } from '../lib/identity';
 import {
@@ -20,9 +20,14 @@ import {
     reminderOffsetLabel, type ShareableEvent,
 } from '../lib/event-extras';
 import { eventShareWhen } from '../lib/events';
+import { useLanguage } from '../lib/useLanguage';
+import { TELL_ME_WORDS, readNotifyAsk, turnOnAsk, webPushFailureMessage } from '../lib/web-push';
+import { noteBrowserChanged, useNotifyBrowser } from './NotifyLine';
+import { WEB_PUSH_ROW_WORDS } from './WebPushRow';
 import { Sentence } from './Sentence';
-import { ShareOutsideButton } from './SharePost';
-import { InviteAndShareButton } from './InviteAndShare';
+import { useShare } from './SharePost';
+import { MenuChoices, useInFlowMenu } from './ShareMenu';
+import { PAGE_BOX, PAGE_BUTTON, PAGE_INK } from './market-card-shell';
 
 /** The community's own address: the node the web app is talking to, or wherever it is being served from. */
 export function nodeOrigin(): string {
@@ -43,25 +48,26 @@ export function shareableEvent(post: MarketplacePost): ShareableEvent {
     };
 }
 
-const BUTTON =
-    'min-h-[48px] px-3 rounded-xl border border-violet-300 dark:border-violet-800 text-sm font-bold text-violet-800 '
-    + 'dark:text-violet-200 bg-transparent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-violet-500 '
-    + 'focus-visible:ring-offset-1';
+/**
+ * The quiet row's button: the neutral outline (DESIGN-detail-pages-fable.md §2.2, slice DW1). Each one is as wide as its own
+ * words and only grows to share the row, so "📅 Add to calendar" drops to a row of its own before it is cut (320 px, 130%).
+ */
+const QUIET_ITEM = `grow basis-auto break-words ${PAGE_BUTTON.quiet}`;
 
 /**
- * Share and Add to calendar.
+ * Share and Add to calendar: the event page's quiet row (DESIGN-detail-pages-fable.md §2.1 row 8). `lead` is the page's own
+ * first item in the same row (the event's chat, for the host and anyone Going), so the row is one row of neutral buttons.
  *
- * Share hands the text to the browser's own share sheet where there is one (a phone, mostly); where there
- * is not, it copies the link and says so, which is the same job done by the only means a desktop browser
- * has. Add to calendar opens a choice between a calendar file (.ics) for any calendar app, and Google Calendar.
- * The calendar file builds the .ics here and downloads it: no node, no account, and the same file the
- * phone app shares. Google Calendar opens Google's template URL in a new tab.
+ * Share is ONE button (DESIGN-detail-pages-fable.md §2.5, slice DW2) that opens a menu of the ways this member has here,
+ * each with its sentence (components/SharePost.tsx useShare). Share with members hands the event's text to the browser's
+ * own share sheet where there is one (a phone, mostly); where there is not, it copies the link and says so, which is the
+ * same job done by the only means a desktop browser has. Add to calendar opens a choice between a calendar file (.ics)
+ * for any calendar app, and Google Calendar. The calendar file builds the .ics here and downloads it: no node, no account,
+ * and the same file the phone app shares. Google Calendar opens Google's template URL in a new tab.
  */
-export function EventShareAndCalendar({ post }: { post: MarketplacePost }) {
+export function EventShareAndCalendar({ post, lead }: { post: MarketplacePost; lead?: ReactNode }) {
     const [note, setNote] = useState<string | null>(null);
-    const [calendarMenuOpen, setCalendarMenuOpen] = useState(false);
-    const calendarMenuRef = useRef<HTMLDivElement | null>(null);
-    const calendarButtonRef = useRef<HTMLButtonElement | null>(null);
+    const calendar = useInFlowMenu();
     const event = shareableEvent(post);
     const link = eventLink(nodeOrigin(), post.id);
     // A shared time is read outside the app, by someone whose zone nobody knows: it names its zone.
@@ -97,10 +103,17 @@ export function EventShareAndCalendar({ post }: { post: MarketplacePost }) {
         }
     };
 
+    // Share with members hands over the event's own words (what, when, where, the link), not just its title.
+    const shareMenu = useShare(post, {
+        kind: 'event',
+        triggerClassName: QUIET_ITEM,
+        triggerTestId: 'event-share',
+        membersLineTestId: 'event-share-members-note',
+        shareWithMembers: share,
+    });
+
     const downloadIcs = () => {
-        setCalendarMenuOpen(false);
-        calendarButtonRef.current?.focus();
-        requestAnimationFrame(() => calendarButtonRef.current?.focus());
+        calendar.close();
         const blob = new Blob([buildIcs(event, link)], { type: 'text/calendar;charset=utf-8' });
         const url = URL.createObjectURL(blob);
         const a = document.createElement('a');
@@ -114,106 +127,109 @@ export function EventShareAndCalendar({ post }: { post: MarketplacePost }) {
     };
 
     const openGoogleCalendar = () => {
-        setCalendarMenuOpen(false);
-        calendarButtonRef.current?.focus();
-        requestAnimationFrame(() => calendarButtonRef.current?.focus());
+        calendar.close();
         window.open(googleCalendarUrl(event, link), '_blank', 'noopener,noreferrer');
-    };
-
-    useEffect(() => {
-        if (!calendarMenuOpen) return;
-        calendarMenuRef.current?.querySelector<HTMLButtonElement>('button:not([disabled])')?.focus();
-        const onDown = (e: MouseEvent | TouchEvent) => {
-            const target = e.target;
-            if (target instanceof Node && !calendarMenuRef.current?.contains(target) && !calendarButtonRef.current?.contains(target)) {
-                setCalendarMenuOpen(false);
-            }
-        };
-        document.addEventListener('mousedown', onDown);
-        document.addEventListener('touchstart', onDown);
-        return () => {
-            document.removeEventListener('mousedown', onDown);
-            document.removeEventListener('touchstart', onDown);
-        };
-    }, [calendarMenuOpen]);
-
-    const onCalendarKeyDown = (e: React.KeyboardEvent) => {
-        if (e.key === 'Escape') {
-            e.preventDefault();
-            setCalendarMenuOpen(false);
-            requestAnimationFrame(() => calendarButtonRef.current?.focus());
-            return;
-        }
-        if (e.key !== 'ArrowDown' && e.key !== 'ArrowUp' && e.key !== 'Tab') return;
-        const items = Array.from(calendarMenuRef.current?.querySelectorAll<HTMLButtonElement>('button:not([disabled])') ?? []);
-        if (!items.length) return;
-        const at = items.indexOf(document.activeElement as HTMLButtonElement);
-        if (e.key === 'Tab') {
-            setCalendarMenuOpen(false);
-            return;
-        }
-        e.preventDefault();
-        const next = e.key === 'ArrowDown' ? (at + 1) % items.length : (at - 1 + items.length) % items.length;
-        items[next]?.focus();
     };
 
     return (
         <div className="flex flex-col gap-2">
-            <div className="flex flex-wrap gap-2">
-                <button type="button" data-testid="event-share" onClick={share} className={`flex-1 min-w-[8rem] ${BUTTON}`}>
-                    <span aria-hidden="true">🔗 </span>{t('Share')}
-                </button>
-                <div className="flex-1 min-w-[8rem]">
+            <div data-testid="event-quiet-row" className="flex flex-wrap gap-2">
+                {lead}
+                {shareMenu.trigger}
+                <div className="grow basis-auto flex">
                     <button
-                        ref={calendarButtonRef}
+                        ref={calendar.buttonRef}
                         type="button"
                         data-testid="event-add-to-calendar"
-                        onClick={() => setCalendarMenuOpen(o => !o)}
-                        aria-expanded={calendarMenuOpen}
+                        onClick={calendar.toggle}
+                        aria-expanded={calendar.open}
                         aria-haspopup="menu"
-                        className={`w-full ${BUTTON}`}
+                        className={`w-full break-words ${PAGE_BUTTON.quiet}`}
                     >
                         <span aria-hidden="true">📅 </span>{t('Add to calendar')}
                     </button>
                 </div>
             </div>
-            {/* In the page's flow, not floating: the event's card is overflow-hidden and would cut a floating menu off. */}
-                {calendarMenuOpen && (
-                    <div
-                        ref={calendarMenuRef}
-                        role="menu"
-                        aria-label={t('Add to calendar')}
-                        onKeyDown={onCalendarKeyDown}
-                        className="w-full py-1 rounded-xl shadow-xl bg-white dark:bg-nature-900 border border-nature-200 dark:border-nature-800"
-                    >
-                        <button
-                            type="button"
-                            role="menuitem"
-                            data-testid="event-add-calendar-file"
-                            onClick={downloadIcs}
-                            className="w-full min-h-[48px] px-3 py-2 text-left bg-transparent border-0 hover:bg-nature-100 dark:hover:bg-nature-800 cursor-pointer focus-visible:outline-none focus-visible:bg-nature-100 dark:focus-visible:bg-nature-800 rounded-lg flex flex-col justify-center"
-                        >
-                            <span className="text-sm font-semibold text-nature-900 dark:text-nature-100">{t('Calendar file (.ics)')}</span>
-                            <span className="text-xs text-nature-600 dark:text-nature-300">{t('For any calendar app')}</span>
-                        </button>
-                        <button
-                            type="button"
-                            role="menuitem"
-                            data-testid="event-add-google-calendar"
-                            onClick={openGoogleCalendar}
-                            className="w-full min-h-[48px] px-3 py-2 text-left bg-transparent border-0 hover:bg-nature-100 dark:hover:bg-nature-800 cursor-pointer focus-visible:outline-none focus-visible:bg-nature-100 dark:focus-visible:bg-nature-800 rounded-lg flex flex-col justify-center"
-                        >
-                            <span className="text-sm font-semibold text-nature-900 dark:text-nature-100">{t('Google Calendar')}</span>
-                        </button>
-                    </div>
-                )}
-            {note && <p role="status" data-testid="event-share-note" className="m-0 text-xs text-nature-600 dark:text-nature-400">{note}</p>}
-            {/* Outside the community (front doors S6): a link to this event alone, for seven days, without names or faces. */}
-            <ShareOutsideButton post={post} />
-            {/* One invite for a friend, who lands on this event once they have joined (invite-and-share). */}
-            <InviteAndShareButton post={post} />
+            {/* In the page's flow, under the row it opened from (the calendar's menu was built so, and is keyboard-handled). */}
+            {shareMenu.menu}
+            {calendar.open && (
+                <MenuChoices
+                    menu={calendar}
+                    label={t('Add to calendar')}
+                    choices={[
+                        { key: 'ics', testId: 'event-add-calendar-file', label: t('Calendar file (.ics)'), line: t('For any calendar app'), onSelect: downloadIcs },
+                        { key: 'google', testId: 'event-add-google-calendar', label: t('Google Calendar'), onSelect: openGoogleCalendar },
+                    ]}
+                />
+            )}
+            {note && <p role="status" data-testid="event-share-note" className={`m-0 text-xs ${PAGE_INK.secondary}`}>{note}</p>}
+            {/* What a way of sharing leaves under the row: a link to copy by hand, the invite panel, the ask's answer. */}
+            {shareMenu.after}
         </div>
     );
+}
+
+/** What the page holds of the member's reminder choice for this event (useEventReminderChoice). */
+export interface EventReminderChoice extends EventReminderChoiceRead {
+    /** This event's own choice saved (null: back to the default). */
+    setOffsets: (next: number[] | null) => void;
+}
+
+const CHOICE_UNREAD: EventReminderChoiceRead = { offsets: null, defaults: DEFAULT_REMINDER_OFFSETS, marketplaceOn: true, known: false };
+
+/**
+ * The member's reminder choice for an event they answered (the phone's EventExtras useEventReminderChoice): what this event
+ * is set to comes from `/api/events/mine`, because that is the one place the contract puts it; the member's default and
+ * their Marketplace switch from their preferences. A member who has just tapped Going may not be in the list yet; they read
+ * as "my default", which is exactly what the node will do for them until they choose otherwise.
+ *
+ * Held by the event page (components/EventCard.tsx EventDetail), which draws both the reminder box and the named line under
+ * the answer: each says only what the node will send by this choice (core eventNoticesComing), and a choice changed in the
+ * box changes both. Read again whenever the member answers after having none. `known` only once both reads have answered:
+ * offline, nothing is promised.
+ */
+export function useEventReminderChoice(postId: string, publicKey: string | null | undefined, answered: boolean): EventReminderChoice {
+    const [choice, setChoice] = useState<EventReminderChoiceRead>(CHOICE_UNREAD);
+    useEffect(() => {
+        if (!answered) {
+            // No answer: no choice of its own; the next answer starts again from the member's default.
+            setChoice(c => (!c.known && c.offsets === null ? c : CHOICE_UNREAD));
+            return;
+        }
+        let cancelled = false;
+        (async () => {
+            let mineRead = false;
+            let offsets: number[] | null = null;
+            try {
+                const mine = await getMyEvents();
+                const row = mine.find(r => r.postId === postId);
+                offsets = row ? parseReminderOffsets(row.reminderOffsets) : null;
+                mineRead = true;
+            } catch {
+                // Offline, or a node having a bad minute: leaves the line reading "your default", which is what the node
+                // would in fact do; but nothing is promised from it.
+            }
+            if (cancelled) return;
+            if (mineRead) setChoice(c => ({ ...c, offsets }));
+            if (!publicKey) return;
+            try {
+                const prefs = await getNotificationPreferences(publicKey);
+                if (cancelled) return;
+                setChoice(c => ({
+                    ...c,
+                    defaults: parseReminderOffsets(prefs?.[REMINDER_PREF_KEY]) ?? DEFAULT_REMINDER_OFFSETS,
+                    // Settings' reading of the switch (pages/SettingsPage.tsx): on unless it says false, as text or a flag.
+                    marketplaceOn: String(prefs?.notify_marketplace) !== 'false',
+                    known: mineRead,
+                }));
+            } catch {
+                // Keep the documented default; it is right for everyone who has not changed it. Unknown, so nothing is promised.
+            }
+        })();
+        return () => { cancelled = true; };
+    }, [answered, postId, publicKey]);
+    const setOffsets = useCallback((next: number[] | null) => setChoice(c => ({ ...c, offsets: next })), []);
+    return { ...choice, setOffsets };
 }
 
 interface ReminderProps {
@@ -221,58 +237,59 @@ interface ReminderProps {
     identity?: BeanPoolIdentity | null;
     /** Shown only to someone with an RSVP; the host gets no RSVP buttons, so they get no reminders either. */
     myRsvp: 'going' | 'interested' | null | undefined;
+    /** The member's choice for this event, held by the page (useEventReminderChoice); read here when no page holds it. */
+    choice?: EventReminderChoice;
 }
 
 /**
  * "Remind me": the choice that applies to this event, and a way to change it or hand it back to the
- * member's default.
+ * member's default (read by useEventReminderChoice, held by the page).
  *
- * What this event is set to comes from `/api/events/mine`, because that is the one place the contract puts
- * it; the member's default comes from their preferences, so the line can say which it is. A 404 from
- * either takes the whole block away — that is an older node, and there is nothing here to offer on one.
- * A member who has just tapped Going may not be in the list yet; they read as "my default", which is
- * exactly what the node will do for them until they choose otherwise.
+ * While this browser can't tell the member (core notifyRemindersOff, read for the browser: web push reaches it and this
+ * account's notifications are not on here) and a reminder is still to come for them (core eventNoticesComing, the node's own
+ * rule: an event still on, a moment still ahead, their Marketplace switch on), the line is the true one instead
+ * (DESIGN-notify-and-backup-asks-fable-amend2.md §6, slice N5b, the phone's N2b): "⏰ Reminders need notifications on."
+ * [Turn on]. Not a soft ask but the state of something they asked for, so it shows every time, after a "Later" and after the
+ * browser's "no" alike. Its Turn on brings the browser's own prompt inside the tap (lib/web-push.ts turnOnFromAsk), or,
+ * where the browser blocks the site, says where only the browser can undo that. Never drawn where no reminder is coming, or
+ * where web push can't reach this browser: there turning notifications on would bring nothing, so the box is Remind me as
+ * it was, with its Change.
  */
-export function EventReminder({ post, identity, myRsvp }: ReminderProps) {
-    const [supported, setSupported] = useState(true);
-    const [defaults, setDefaults] = useState<number[]>(DEFAULT_REMINDER_OFFSETS);
-    const [offsets, setOffsets] = useState<number[] | null>(null);
+export function EventReminder({ post, identity, myRsvp, choice: given }: ReminderProps) {
+    const own = useEventReminderChoice(post.id, identity?.publicKey, !given && !!myRsvp);
+    const choice = given ?? own;
+    const { offsets, defaults, setOffsets } = choice;
     const [open, setOpen] = useState(false);
     const [draft, setDraft] = useState<number[]>([]);
     const [saving, setSaving] = useState(false);
     const [error, setError] = useState<string | null>(null);
-
-    const loadMine = useCallback(async () => {
-        try {
-            const mine = await getMyEvents();
-            const row = mine.find(r => r.postId === post.id);
-            setOffsets(row ? parseReminderOffsets(row.reminderOffsets) : null);
-        } catch (e) {
-            if (isRouteMissing(e)) setSupported(false);
-            // Anything else (offline, a node having a bad minute) leaves the line reading "your default",
-            // which is what the node would in fact do.
+    // A reminder still to come by the node's own rule: only then can turning notifications on bring one.
+    const reminderComing = eventNoticesComing({ answer: myRsvp, event: post, choice, nowMs: Date.now() }).reminders.length > 0;
+    // The browser's own answer, read only while the true line could be drawn.
+    const browser = useNotifyBrowser(identity?.publicKey, !!myRsvp && reminderComing);
+    const remindersOff = reminderComing && notifyRemindersOff(browser);
+    const [lang] = useLanguage();
+    const [turningOn, setTurningOn] = useState(false);
+    const [said, setSaid] = useState<{ text: string; failed: boolean } | null>(null);
+    const turnOn = () => {
+        if (!identity || !browser || turningOn) return;
+        setSaid(null);
+        // The browser blocks this site: only its own settings undo that, so nothing is asked; the line says where.
+        if (notifyTurnOn(browser, readNotifyAsk(identity.publicKey)) === 'settings') {
+            setSaid({ text: t(TELL_ME_WORDS.blocked), failed: false });
+            return;
         }
-    }, [post.id]);
+        setTurningOn(true);
+        // The browser's prompt is the first thing this tap waits on; its answer kept as a named line's Tell me keeps it.
+        void turnOnAsk(identity, lang, 'line').then(r => {
+            setTurningOn(false);
+            if (r.result === 'blocked') setSaid({ text: t(TELL_ME_WORDS.blocked), failed: false });
+            else if (r.result === 'failed') setSaid({ text: webPushFailureMessage(r.failure), failed: true });
+            noteBrowserChanged();
+        });
+    };
 
-    useEffect(() => {
-        if (!myRsvp) return;
-        let cancelled = false;
-        (async () => { if (!cancelled) await loadMine(); })();
-        return () => { cancelled = true; };
-    }, [loadMine, myRsvp]);
-
-    useEffect(() => {
-        if (!identity?.publicKey || !myRsvp) return;
-        let cancelled = false;
-        getNotificationPreferences(identity.publicKey)
-            .then(prefs => {
-                if (!cancelled) setDefaults(parseReminderOffsets(prefs?.[REMINDER_PREF_KEY]) ?? DEFAULT_REMINDER_OFFSETS);
-            })
-            .catch(() => { /* keep the documented default; it is right for everyone who has not changed it */ });
-        return () => { cancelled = true; };
-    }, [identity?.publicKey, myRsvp]);
-
-    if (!supported || !myRsvp) return null;
+    if (!myRsvp) return null;
 
     const openPicker = () => {
         setDraft(offsets ?? defaults);
@@ -289,20 +306,40 @@ export function EventReminder({ post, identity, myRsvp }: ReminderProps) {
             setOffsets(cleaned);
             setOpen(false);
         } catch (e) {
-            if (isRouteMissing(e)) {
-                setSupported(false);
-                return;
-            }
             setError((e as Error)?.message || t('Could not save your reminder.'));
         } finally {
             setSaving(false);
         }
     };
 
+    if (remindersOff) {
+        return (
+            <div data-testid="event-reminder" className={`flex flex-col gap-2 ${PAGE_BOX}`}>
+                <div data-testid="event-reminders-off" className="flex flex-wrap items-center justify-between gap-2 min-w-0">
+                    <p dir="auto" className={`m-0 min-w-0 text-sm font-semibold break-words ${PAGE_INK.body}`}>{t(NOTIFY_TRUE_WORDS.reminders)}</p>
+                    <button type="button" data-testid="event-reminders-turn-on" onClick={turnOn} disabled={turningOn} aria-busy={turningOn}
+                        className={`break-words disabled:opacity-60 disabled:cursor-wait ${PAGE_BUTTON.quiet}`}>
+                        {t(WEB_PUSH_ROW_WORDS.turnOn)}
+                    </button>
+                </div>
+                {said && (
+                    <p
+                        role={said.failed ? 'alert' : 'status'}
+                        dir="auto"
+                        data-testid="event-reminders-said"
+                        className={`m-0 text-xs break-words ${said.failed ? 'text-bp-ink-danger' : PAGE_INK.secondary}`}
+                    >
+                        {said.text}
+                    </p>
+                )}
+            </div>
+        );
+    }
+
     return (
-        <div data-testid="event-reminder" className="flex flex-col gap-2 p-3 rounded-xl border border-nature-200 dark:border-nature-800">
+        <div data-testid="event-reminder" className={`flex flex-col gap-2 ${PAGE_BOX}`}>
             <div className="flex flex-wrap items-center justify-between gap-2 min-w-0">
-                <p className="m-0 min-w-0 text-sm font-semibold text-nature-800 dark:text-nature-200">
+                <p className={`m-0 min-w-0 text-sm font-semibold ${PAGE_INK.body}`}>
                     <span aria-hidden="true">⏰ </span>
                     <Sentence
                         text={t('Remind me: {choice}')}
@@ -314,7 +351,7 @@ export function EventReminder({ post, identity, myRsvp }: ReminderProps) {
                     data-testid="event-reminder-change"
                     onClick={() => (open ? setOpen(false) : openPicker())}
                     aria-expanded={open}
-                    className={BUTTON}
+                    className={PAGE_BUTTON.quiet}
                 >
                     {open ? t('Close') : t('Change')}
                 </button>
@@ -330,7 +367,7 @@ export function EventReminder({ post, identity, myRsvp }: ReminderProps) {
                             <label key={minutes} className="flex items-center gap-2 min-h-[48px] text-sm font-semibold text-nature-800 dark:text-nature-200 cursor-pointer">
                                 <input
                                     type="checkbox"
-                                    className="w-5 h-5 accent-violet-700"
+                                    className="w-5 h-5 accent-bp-event-fill"
                                     checked={draft.includes(minutes)}
                                     onChange={e => setDraft(d => (e.target.checked ? [...d, minutes] : d.filter(m => m !== minutes)))}
                                 />
@@ -347,7 +384,7 @@ export function EventReminder({ post, identity, myRsvp }: ReminderProps) {
                             data-testid="event-reminder-save"
                             disabled={saving}
                             onClick={() => save(draft)}
-                            className="flex-1 min-w-[8rem] min-h-[48px] px-3 rounded-xl border border-violet-700 text-sm font-bold text-white bg-violet-700 dark:bg-violet-600 disabled:opacity-60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-violet-500 focus-visible:ring-offset-1"
+                            className={`flex-1 min-w-[8rem] ${PAGE_BUTTON.eventFill}`}
                         >
                             {saving ? t('Saving…') : t('Save for this event')}
                         </button>
@@ -357,7 +394,7 @@ export function EventReminder({ post, identity, myRsvp }: ReminderProps) {
                                 data-testid="event-reminder-reset"
                                 disabled={saving}
                                 onClick={() => save(null)}
-                                className={`flex-1 min-w-[8rem] disabled:opacity-60 ${BUTTON}`}
+                                className={`flex-1 min-w-[8rem] ${PAGE_BUTTON.quiet}`}
                             >
                                 {t('Use my default')}
                             </button>

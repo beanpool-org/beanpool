@@ -123,7 +123,7 @@ describe('Settings: sign-in recovery', () => {
 
     // Vault rethink VR2: a community whose rule is that it keeps no copies says so where the line says where the copy is.
     it("a community that keeps no copies: said with none here, and a copy from before stays until it's removed", async () => {
-        const NONE = { memberCount: 3, postCount: 0, transactionCount: 0, commonsBalance: 0, profile: 'local' as const, recoveryCopies: 'none' as const };
+        const NONE = { memberCount: 3, postCount: 0, transactionCount: 0, commonsBalance_c: 0, profile: 'local' as const, recoveryCopies: 'none' as const };
         vi.mocked(api.getCommunityInfo).mockResolvedValue(NONE);
         vi.mocked(api.getSignInRecovery).mockResolvedValue([]);
         renderSettings();
@@ -152,9 +152,17 @@ describe('Settings: sign-in recovery', () => {
     // The same rule on the card a 12-words member sees here (components/OneWayBack.tsx): where this community keeps no
     // copies, its sign-in only lifts the limits, as the phone's add-a-sign-in sheet says.
     it("a community that keeps no copies: the one-way-back card's sign-in promises no copy and no way back", async () => {
-        const NONE = { memberCount: 3, postCount: 0, transactionCount: 0, commonsBalance: 0, profile: 'global' as const, recoveryCopies: 'none' as const };
-        const wordsOnly = { publicKey: 'me-pk', probation: { rules: 'words', keptPosts: 0, ageEndsAt: null }, mute: { muted: false, until: null } } as unknown as api.CommunityStanding;
-        const me = vi.spyOn(api, 'getCommunityMe').mockResolvedValue(wordsOnly);
+        const NONE = { memberCount: 3, postCount: 0, transactionCount: 0, commonsBalance_c: 0, profile: 'global' as const, recoveryCopies: 'none' as const };
+        // The card's word is the node's Home answer (components/OneWayBack.tsx useWayBackWord): the 12-words door's own member, no sign-in.
+        const wordsOnly = {
+            notModified: false, etag: null,
+            answer: {
+                generatedAt: new Date().toISOString(), profile: 'global', features: {}, layout: null, cards: { safety: { words: true, signInLinked: false } },
+                me: { joinedAt: null, isKeeper: false, interests: [], area: null, firstOffer: false, standing: 'member', wayBack: 'words', wordsKept: false,
+                    probation: { onProbation: true, rules: 'words', keptPosts: 0, keptPostsNeeded: 3, ageEndsAt: null } },
+            },
+        } as unknown as api.HomeRead;
+        const me = vi.spyOn(api, 'getHome').mockResolvedValue(wordsOnly);
         try {
             vi.mocked(api.getCommunityInfo).mockResolvedValue(NONE);
             vi.mocked(api.getSignInRecovery).mockResolvedValue([]);
@@ -289,9 +297,9 @@ describe('Settings: sign-in recovery', () => {
  * (§B.3), as a row of the BEANPOOL group. jsdom serves the page at localhost.
  */
 describe('Settings: on your phone later, and the global community (W1)', () => {
-    const OURS = { memberCount: 3, postCount: 0, transactionCount: 0, commonsBalance: 0, profile: 'global' as const,
+    const OURS = { memberCount: 3, postCount: 0, transactionCount: 0, commonsBalance_c: 0, profile: 'global' as const,
         addresses: ['global.beanpool.org'], primaryAddress: 'global.beanpool.org', globalCommunityUrl: 'https://global.beanpool.org' };
-    const LOCAL = { memberCount: 3, postCount: 0, transactionCount: 0, commonsBalance: 0, profile: 'local' as const, addresses: ['localhost'] };
+    const LOCAL = { memberCount: 3, postCount: 0, transactionCount: 0, commonsBalance_c: 0, profile: 'local' as const, addresses: ['localhost'] };
     const lines = () => Array.from(screen.getByTestId('signin-recovery-phone-later').querySelectorAll('p')).map((p) => p.textContent);
 
     it('at global.beanpool.org, connected: Global community and your 12 words, and Recover with Social; no Global community row', async () => {
@@ -301,7 +309,7 @@ describe('Settings: on your phone later, and the global community (W1)', () => {
         const card = await screen.findByTestId('signin-recovery');
         await waitFor(() => expect(screen.getByTestId('signin-recovery-phone-later')).toHaveTextContent(/choose Global community/));
         expect(lines()).toEqual([
-            'To use BeanPool on your phone later: install the app, tap Already a member, choose Global community and type your 12 words.',
+            'To use BeanPool on your phone later: install the app, tap I\'ve used BeanPool before, choose Global community and type your 12 words.',
             'If you joined with Google, Recover with Social works too.',
         ]);
         expect(card).toContainElement(screen.getByTestId('signin-recovery-phone-later'));
@@ -314,7 +322,7 @@ describe('Settings: on your phone later, and the global community (W1)', () => {
         renderSettings();
         await screen.findByTestId('signin-recovery');
         await waitFor(() => expect(screen.getByTestId('signin-recovery-phone-later')).toHaveTextContent(/choose Global community/));
-        expect(lines()).toEqual(['To use BeanPool on your phone later: install the app, tap Already a member, choose Global community and type your 12 words.']);
+        expect(lines()).toEqual(['To use BeanPool on your phone later: install the app, tap I\'ve used BeanPool before, choose Global community and type your 12 words.']);
         expect(document.body.textContent).not.toMatch(/Recover with Social/);
     });
 
@@ -325,7 +333,7 @@ describe('Settings: on your phone later, and the global community (W1)', () => {
         await screen.findByTestId('signin-recovery');
         await waitFor(() => expect(screen.getByTestId('signin-recovery-phone-later')).toHaveTextContent(/Recover with Social/));
         // Review 4302869392: on its own, never "works too" pointing at a line that isn't drawn.
-        expect(lines()).toEqual(['To use BeanPool on your phone later: install the app, tap Already a member, then Recover with Social and sign in with Google.']);
+        expect(lines()).toEqual(['To use BeanPool on your phone later: install the app, tap I\'ve used BeanPool before, then Recover with Social and sign in with Google.']);
     });
 
     it('a browser without its 12 words on a local community: the sign-in line names its address', async () => {
@@ -335,7 +343,7 @@ describe('Settings: on your phone later, and the global community (W1)', () => {
         await screen.findByTestId('signin-recovery');
         await waitFor(() => expect(screen.getByTestId('signin-recovery-phone-later')).toHaveTextContent(/Recover with Social/));
         expect(lines()).toEqual([
-            `To use BeanPool on your phone later: install the app, tap Already a member, then Recover with Social, sign in with Google and type this community's address, localhost:3000.`,
+            `To use BeanPool on your phone later: install the app, tap I've used BeanPool before, then Recover with Social, sign in with Google and type this community's address, localhost:3000.`,
         ]);
     });
 
@@ -355,7 +363,7 @@ describe('Settings: on your phone later, and the global community (W1)', () => {
         expect(row).toHaveTextContent(about);
         expect(row).toHaveAccessibleDescription(about);
         // jsdom serves the page at http://localhost:3000: the address keeps its port (review 4302869884).
-        expect(lines()).toEqual(["To use BeanPool on your phone later: install the app, tap Already a member and type your 12 words and this community's address, localhost:3000."]);
+        expect(lines()).toEqual(["To use BeanPool on your phone later: install the app, tap I've used BeanPool before and type your 12 words and this community's address, localhost:3000."]);
     });
 
     it('a community served on a port of its own: the phone is told the port too, as the Node line says it (review 4302869884)', async () => {
@@ -369,7 +377,7 @@ describe('Settings: on your phone later, and the global community (W1)', () => {
             await screen.findByTestId('signin-recovery');
             await waitFor(() => expect(screen.getByTestId('signin-recovery-phone-later')).toHaveTextContent(/12 words/));
             expect(lines()).toEqual([
-                "To use BeanPool on your phone later: install the app, tap Already a member and type your 12 words and this community's address, mynode.example.org:8443.",
+                "To use BeanPool on your phone later: install the app, tap I've used BeanPool before and type your 12 words and this community's address, mynode.example.org:8443.",
                 'If you joined with Google, Recover with Social works too.',
             ]);
             cleanup();
@@ -380,7 +388,7 @@ describe('Settings: on your phone later, and the global community (W1)', () => {
             await screen.findByTestId('signin-recovery');
             await waitFor(() => expect(screen.getByTestId('signin-recovery-phone-later')).toHaveTextContent(/Recover with Social/));
             expect(lines()).toEqual([
-                "To use BeanPool on your phone later: install the app, tap Already a member, then Recover with Social, sign in with Google and type this community's address, mynode.example.org:8443.",
+                "To use BeanPool on your phone later: install the app, tap I've used BeanPool before, then Recover with Social, sign in with Google and type this community's address, mynode.example.org:8443.",
             ]);
         } finally {
             vi.unstubAllGlobals();

@@ -21,19 +21,38 @@
  * the next account on the phone.
  *
  * And the community keeps the block for the account (POST /api/blocks, the web app's route, apps/server routes/blocks.ts),
- * so it stops delivering the blocked member's messages (Marty, 23 Oct, design message-a-friend Q5): {@link syncBlocks}
- * brings the list the community the phone is set to keeps for the account in line with the phone's, after each block and
- * unblock, at start and as the app comes back. The phone's own list stays the one the screens read: it holds offline,
- * and on a community whose node has no block list.
+ * so it stops delivering the blocked member's messages (Marty, 23 Oct, design message-a-friend Q5). Every community this
+ * phone holds keeps it, not only the one in use (slice S7a, scratch/fable-design/DESIGN-s7-blocks-verified-everywhere-fable.md
+ * §2.2; Marty, 21 Nov): a block, an unblock and Unblock All reach each of them at the tap, side by side ({@link syncBlocks}).
+ *
+ * The community's list is the truth about a block; the phone's list is derived (review of #3268, round 4). What the
+ * phone keeps is the member's own changes, each block and unblock in the order they made them (storage-keys.ts
+ * `blockChangesStoreKey`): the queue the community hears ({@link syncBlocks}), which holds offline and shows on every
+ * screen at once. Every answer the community gives, to a change or to a read ({@link followRekeyedBlocks}), names the
+ * keys on its list, which keys a re-key made one person (`formerKeys`) and the person a change was of (`person`), and
+ * the phone takes from it which keys are one person (`blockedKeyChainsStoreKey`) and what the community holds of its
+ * own (`communityBlocksStoreKey`), never assuming either. The list the screens read is then, for each person, the
+ * member's latest change of any of their keys ({@link derive}): every key of a blocked person, Settings shows each once
+ * ({@link getBlockedPeople}), and an unblock of any key lifts them all. A change the community has not yet answered is
+ * never undone by an answer, and one it confirmed is never brought back: answers change only what the phone knows of
+ * the community, and the next sync sends what still differs. One writer ({@link serially}) reads and writes these
+ * stores, so no answer lands on a change made while it was out.
+ *
+ * A block made in the web app alone is the web app's: the phone neither shows it nor takes it off, and an Unblock All
+ * on the phone leaves it. A block of the phone's that the community no longer holds (an unblock in the web app, a list
+ * the node lost) is sent again: the member's change on the phone stands until they change it there.
  */
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import * as SecureStore from 'expo-secure-store';
 import { DeviceEventEmitter } from 'react-native';
 import { onAccountOnPhone } from './account-on-phone';
 import { loadIdentity } from './identity';
-import { signedPost } from './node-post';
+import { signedGet, signedPost } from './node-post';
+import { isPlainNodeAddress, plainOriginOf } from './node-url';
 import { isGuestNode } from './nodes';
-import { blockedUsersStoreKey, communityBlocksStoreKey, PENDING_ABUSE_REPORTS_STORE_KEY, pendingAbuseReportsStoreKey } from './storage-keys';
+import { readKeptCommunities, sameCommunity as sameAddress } from './push-pins';
+import { blockChangesStoreKey, blockedKeyChainsStoreKey, blockedUsersStoreKey, communityBlocksStoreKey, PENDING_ABUSE_REPORTS_STORE_KEY, pendingAbuseReportsStoreKey } from './storage-keys';
+import { blockedAnywhere, neverLetInQuietly, type BlockLists } from './block-rules';
 
 export const BLOCKLIST_UPDATED_EVENT = 'beanpool_blocklist_updated';
 
@@ -110,6 +129,213 @@ function parseKeys(raw: string | null): string[] {
     }
 }
 
+/** The keys a person on the list is known by (storage-keys.ts blockedKeyChainsStoreKey): a key a re-key put in place of others → those others. */
+type KeyChains = Record<string, string[]>;
+
+function parseChains(raw: string | null): KeyChains {
+    if (!raw) return {};
+    try {
+        const parsed = JSON.parse(raw);
+        if (!parsed || typeof parsed !== 'object' || Array.isArray(parsed)) return {};
+        const chains: KeyChains = {};
+        for (const [key, formers] of Object.entries(parsed as Record<string, unknown>)) {
+            if (Array.isArray(formers)) chains[key] = formers.filter((f): f is string => typeof f === 'string');
+        }
+        return chains;
+    } catch {
+        return {};
+    }
+}
+
+/** Every key the person known by `key` is known by on the chains, `key` among them: the chains that share a key, joined. */
+function personKeys(key: string, chains: KeyChains): Set<string> {
+    const keys = new Set([key]);
+    for (let grew = true; grew;) {
+        grew = false;
+        for (const [now, formers] of Object.entries(chains)) {
+            const chain = [now, ...formers];
+            if (chain.some(k => keys.has(k)) && chain.some(k => !keys.has(k))) {
+                chain.forEach(k => keys.add(k));
+                grew = true;
+            }
+        }
+    }
+    return keys;
+}
+
+/** `list` with each person on it once, under the key they hold now: the one of theirs on the list no re-key replaced. */
+function onePerPerson(list: readonly string[], chains: KeyChains): string[] {
+    const replaced = new Set(Object.values(chains).flat());
+    const seen = new Set<string>();
+    const people: string[] = [];
+    for (const key of list) {
+        if (seen.has(key)) continue;
+        const person = personKeys(key, chains);
+        person.forEach(k => seen.add(k));
+        people.push(list.find(k => person.has(k) && !replaced.has(k)) ?? key);
+    }
+    return people;
+}
+
+// ── the account's block stores, and their one writer ─────────────────────────────────────────────────────────────
+
+/** One change the member made of one key on this phone: a block or an unblock, and its place in the order they made them. */
+interface Change {
+    blocked: boolean;
+    n: number;
+}
+
+/** The member's latest change of each key (storage-keys.ts blockChangesStoreKey), and the place the next change takes. */
+interface Changes {
+    next: number;
+    of: Record<string, Change>;
+}
+
+/** What the phone keeps of one account's blocks: the list the screens read, which keys are one person, and the changes. */
+interface Blocks {
+    list: string[];
+    chains: KeyChains;
+    changes: Changes;
+}
+
+/**
+ * The most changes kept. A block's change stays while the person is blocked; past this many, the oldest unblocks go
+ * first (an unblock matters after its own sync only when a key it named turns out to be one person with a key blocked
+ * before it, and the community says so at that key's first answer).
+ */
+const CHANGES_MAX = 1000;
+
+function parseChanges(raw: string | null): Changes {
+    const none: Changes = { next: 0, of: {} };
+    if (!raw) return none;
+    try {
+        const parsed = JSON.parse(raw);
+        if (!parsed || typeof parsed !== 'object' || Array.isArray(parsed)) return none;
+        const of: Record<string, Change> = {};
+        let next = Number.isSafeInteger(parsed.next) && parsed.next >= 0 ? parsed.next : 0;
+        for (const [key, c] of Object.entries((parsed.of ?? {}) as Record<string, Partial<Change> | null>)) {
+            if (!c || typeof c.blocked !== 'boolean' || !Number.isSafeInteger(c.n)) continue;
+            of[key] = { blocked: c.blocked, n: c.n as number };
+            next = Math.max(next, (c.n as number) + 1);
+        }
+        return { next, of };
+    } catch {
+        return none;
+    }
+}
+
+/** Records the member's change of `keys`, as one change in the order: the newest. */
+function recordChange(changes: Changes, keys: readonly string[], blocked: boolean): void {
+    const n = changes.next;
+    changes.next += 1;
+    for (const key of keys) changes.of[key] = { blocked, n };
+    const unblocks = Object.entries(changes.of).filter(([, c]) => !c.blocked).sort((a, b) => a[1].n - b[1].n);
+    for (let over = Object.keys(changes.of).length - CHANGES_MAX, i = 0; over > 0 && i < unblocks.length; over--, i++) {
+        delete changes.of[unblocks[i][0]];
+    }
+}
+
+/**
+ * Whether the person known by these keys is blocked: as the member's latest change of any of their keys says; a key on
+ * the list the member made no change of here (a block from before this build, the move of the phone-wide list) counts as
+ * blocked before every change. Null when the phone has no word of them at all.
+ */
+function personBlocked(person: ReadonlySet<string>, list: readonly string[], changes: Changes): boolean | null {
+    let latest: Change | undefined;
+    for (const key of person) {
+        const change = changes.of[key];
+        if (change && (!latest || change.n > latest.n)) latest = change;
+    }
+    if (latest) return latest.blocked;
+    return list.some(k => person.has(k)) ? true : null;
+}
+
+/**
+ * The list the screens read: every key of each person the member's changes say is blocked, and none of anyone else's.
+ * Each person is every key the community has named as theirs (`chains`), so the same changes give the same list however
+ * the keys and the re-keys arrived, and a person the community later names as one with a key the member changed after
+ * takes that later change. In the order the keys were listed, a person's other keys after them.
+ */
+function derive(list: readonly string[], chains: KeyChains, changes: Changes): string[] {
+    const out: string[] = [];
+    const done = new Set<string>();
+    for (const key of [...list, ...Object.keys(changes.of)]) {
+        if (done.has(key)) continue;
+        const person = personKeys(key, chains);
+        person.forEach(k => done.add(k));
+        if (personBlocked(person, list, changes) !== true) continue;
+        for (const k of [...list.filter(l => person.has(l)), ...person]) if (!out.includes(k)) out.push(k);
+    }
+    return out;
+}
+
+/**
+ * Each person's latest change only: an earlier change of another key the community has named as theirs decides nothing
+ * now or after any later merge (the latest of a merged person is the latest of its parts), and kept, it could outlast
+ * the change that overrode it when {@link CHANGES_MAX} drops the oldest unblocks, and bring a block back.
+ */
+function latestOnly(blocks: Blocks): void {
+    const done = new Set<string>();
+    for (const key of Object.keys(blocks.changes.of)) {
+        if (done.has(key)) continue;
+        const person = [...personKeys(key, blocks.chains)].filter(k => blocks.changes.of[k]);
+        person.forEach(k => done.add(k));
+        const latest = person.reduce((a, b) => (blocks.changes.of[b].n > blocks.changes.of[a].n ? b : a));
+        for (const k of person) if (k !== latest) delete blocks.changes.of[k];
+    }
+}
+
+let writing: Promise<unknown> = Promise.resolve();
+
+/**
+ * The one writer of the account's block stores (the list, its chains, its changes, and the record of what each community
+ * holds): each read-then-write runs whole, after the one before it, and none spans a request to a community. So Block and
+ * Unblock never wait for a community's answer, and an answer never lands on what a change made while it was out: each
+ * reads again first (round 4 of #3268's review: the follow and Block each read, waited, then wrote, and an unblock made in
+ * between was written over).
+ */
+function serially<T>(work: () => Promise<T>): Promise<T> {
+    const run = writing.then(work, work);
+    writing = run.catch(() => undefined);
+    return run;
+}
+
+/** `owner`'s block stores, the list as its changes say. Only inside {@link serially}. */
+async function readBlocks(owner: string): Promise<Blocks> {
+    await movePhoneWide(owner);
+    const [list, chains, changes] = await Promise.all([
+        AsyncStorage.getItem(blockedUsersStoreKey(owner)),
+        AsyncStorage.getItem(blockedKeyChainsStoreKey(owner)),
+        AsyncStorage.getItem(blockChangesStoreKey(owner)),
+    ]);
+    const blocks = { list: parseKeys(list), chains: parseChains(chains), changes: parseChanges(changes) };
+    blocks.list = derive(blocks.list, blocks.chains, blocks.changes);
+    return blocks;
+}
+
+/** What {@link saveBlocks} compares with, to write only what changed. */
+function asRead(blocks: Blocks): { list: string[]; chains: string; changes: string } {
+    return { list: [...blocks.list], chains: JSON.stringify(blocks.chains), changes: JSON.stringify(blocks.changes) };
+}
+
+/**
+ * Writes what changed of `owner`'s stores, the changes first and the list, as they say, last; and when the account is
+ * still the one on the phone, the list in memory, and the screens hear of a list that changed. Only inside {@link serially}.
+ */
+async function saveBlocks(owner: string, blocks: Blocks, was: ReturnType<typeof asRead>): Promise<void> {
+    latestOnly(blocks);
+    const changes = JSON.stringify(blocks.changes);
+    const chains = JSON.stringify(blocks.chains);
+    if (changes !== was.changes) await AsyncStorage.setItem(blockChangesStoreKey(owner), changes);
+    if (chains !== was.chains) await AsyncStorage.setItem(blockedKeyChainsStoreKey(owner), chains);
+    blocks.list = derive(blocks.list, blocks.chains, blocks.changes);
+    const changed = blocks.list.length !== was.list.length || blocks.list.some((k, i) => k !== was.list[i]);
+    if (changed) await AsyncStorage.setItem(blockedUsersStoreKey(owner), JSON.stringify(blocks.list));
+    if ((await accountOnPhone()) !== owner) return;
+    cached = { owner, list: blocks.list };
+    if (changed) DeviceEventEmitter.emit(BLOCKLIST_UPDATED_EVENT, blocks.list);
+}
+
 /**
  * The list and the queue of offline reports the builds before this one kept for the whole phone go to the account on
  * the phone when this build starts, and the old keys go. Once: a marker says it is done, so a copy that could not be
@@ -179,13 +405,6 @@ async function moveOnce(owner: string): Promise<void> {
     await SecureStore.deleteItemAsync(PHONE_WIDE_LIST_KEY).catch(() => {});
 }
 
-/** `owner`'s list: the one in memory when it is theirs, otherwise read from the phone. */
-async function listOf(owner: string): Promise<string[]> {
-    if (cached?.owner === owner) return cached.list;
-    await movePhoneWide(owner);
-    return parseKeys(await AsyncStorage.getItem(blockedUsersStoreKey(owner)));
-}
-
 /**
  * The public keys the account on this phone has blocked; empty when the phone holds no account.
  * Uses AsyncStorage for unbounded capacity (avoiding SecureStore 2KB limits).
@@ -198,11 +417,12 @@ export async function getBlockedUsers(): Promise<string[]> {
             if (!owner) return [];
             if (cached?.owner === owner) return cached.list;
             const generation = accountGeneration;
-            const list = await listOf(owner);
-            if (generation === accountGeneration) {
-                cached = { owner, list };
-                return list;
-            }
+            const list = await serially(async () => {
+                const { list: read } = await readBlocks(owner);
+                if (generation === accountGeneration) cached = { owner, list: read };
+                return read;
+            });
+            if (generation === accountGeneration) return list;
         }
     } catch (e) {
         console.error('[blocklist] Failed to read blocked users from AsyncStorage', e);
@@ -219,37 +439,152 @@ export async function isUserBlocked(pubkey: string): Promise<boolean> {
 }
 
 /**
+ * The people the account on this phone has blocked, each once, by the key they hold now (Settings' Manage Blocked Users):
+ * a person re-keyed since is on the list under each of their keys, and one Unblock lifts them all.
+ */
+export async function getBlockedPeople(): Promise<string[]> {
+    try {
+        const owner = await accountOnPhone();
+        if (!owner) return [];
+        const { list, chains } = await serially(() => readBlocks(owner));
+        return onePerPerson(list, chains);
+    } catch (e) {
+        console.error('[blocklist] Failed to read the blocked people', e);
+        return [];
+    }
+}
+
+/**
+ * Every key of each person the account on this phone has blocked, now or before an unblock it still remembers (its changes:
+ * {@link CHANGES_MAX} drops the oldest unblocks first), as the community named their keys (`chains`). What "let in once"
+ * never accepts quietly (let-in.ts; Marty, 21 Nov 2026: someone unblocked is not let in quietly). Empty with no account on
+ * the phone; null when the stores can't be read, so nobody is let in on a guess.
+ */
+export async function getKeysOnceBlocked(): Promise<string[] | null> {
+    try {
+        const owner = await accountOnPhone();
+        if (!owner) return [];
+        const { list, chains, changes } = await serially(() => readBlocks(owner));
+        const keys = new Set<string>();
+        for (const key of [...list, ...Object.keys(changes.of)]) personKeys(key, chains).forEach(k => keys.add(k));
+        return [...keys];
+    } catch (e) {
+        console.error('[blocklist] Failed to read who was ever blocked', e);
+        return null;
+    }
+}
+
+// The account's block rules, pure (BlockLists, blockedAnywhere, neverLetInQuietly): kept in block-rules.ts, which loads no
+// native module, so a screen's test judges with the real rule (#3354 review); handed on here for every reader of this file.
+export { blockedAnywhere, neverLetInQuietly, type BlockLists };
+
+/**
+ * "Add people I've chatted with and my friends" (app/contacts.tsx addPeople): `people` less anyone let in once never lets
+ * in quietly for a block ({@link neverLetInQuietly}), by every key the phone knows them by (`keys`, and `key`): a bulk add
+ * is no step towards that one person, and a contact it links is let in everywhere (let-in.ts). For the account `me` only.
+ * Throws when the block lists can't be read, so nobody is linked on a guess.
+ */
+export async function withoutBlockedPeople<P extends { key: string; keys?: readonly string[] }>(me: string, people: readonly P[]): Promise<P[]> {
+    const lists = await readBlockLists(me);
+    if (!lists) throw new Error('The block lists could not be read');
+    return people.filter((p) => !neverLetInQuietly(lists, [p.key, ...(p.keys ?? [])]));
+}
+
+/**
+ * {@link BlockLists} for the account on this phone, read whole after any change under way; `account`: only for that account
+ * (null when another is on the phone). Empty with no account on the phone. Null when the stores can't be read, so nobody
+ * is let in on a guess. `seenThere` is every community's record for this account, one taken off the phone included: what
+ * it held was the member's own block, made there.
+ */
+export async function readBlockLists(account?: string): Promise<BlockLists | null> {
+    try {
+        const owner = await accountOnPhone();
+        if (account !== undefined && owner !== account) return null;
+        if (!owner) return { onPhone: new Set(), once: new Set(), seenThere: new Set() };
+        return await serially(async () => {
+            const { list, chains, changes } = await readBlocks(owner);
+            const record = parseCommunityBlocks(await AsyncStorage.getItem(communityBlocksStoreKey(owner)));
+            const once = new Set<string>();
+            for (const key of [...list, ...Object.keys(changes.of)]) personKeys(key, chains).forEach(k => once.add(k));
+            return { onPhone: new Set(list), once, seenThere: new Set(Object.values(record).flatMap((at) => at.seen ?? [])) };
+        });
+    } catch (e) {
+        console.error('[blocklist] Failed to read the block lists', e);
+        return null;
+    }
+}
+
+/**
+ * Whether `community`'s own list for `account` has been read in this run (S7 design §2.4 rule 3: no quiet Accept in a
+ * community until it has): when it hasn't, it is read now, one GET on that community's queue, as the round's read is
+ * ({@link followRekeyedBlocks}). False when that read fails, is waited for (a node with no block list, the hour after "no
+ * member"), is a guest's look, or `account` is not the one on the phone: the request is then an ordinary card.
+ */
+export async function blockListReadThisRun(account: string, community: string): Promise<boolean> {
+    try {
+        const at = await communityToSyncAt(community);
+        if (!account || !at) return false;
+        const key = `${account}\u0001${queueKey(at)}`;
+        if (readThisRun.has(key)) return true;
+        await queueAt(at, () => followOnce(at, false));
+        return readThisRun.has(key) && (await accountOnPhone()) === account;
+    } catch {
+        return false;
+    }
+}
+
+/** For tests: a new run of the app, which has read no community's list yet and sent no block request this minute. */
+export function _newBlockRunForTests(): void {
+    readThisRun.clear();
+    requestsSentAt.clear();
+    for (const timer of syncWhenRoom.values()) clearTimeout(timer);
+    syncWhenRoom.clear();
+}
+
+/**
  * Blocks a user for the account on this phone, notifies server moderation (per Apple Guideline 1.2) in that account's
  * name, queues a report the node didn't take for retry, and dispatches a global event for immediate UI updates.
- * With no account on the phone, nothing is blocked.
+ * With no account on the phone, nothing is blocked. The block stands on the phone at once, as a change the community
+ * hears next ({@link syncBlocks}); its answer names every key the person is known by, and the list follows.
  */
 export async function blockUser(
     targetPubkey: string,
     reporterPubkey?: string,
     reason: string = 'User Blocked by Member',
-    postId?: string
+    postId?: string,
+    /**
+     * Another community this phone holds, where the member blocked from (slice S3: a request card "In {community}", its
+     * saved address): its report goes there and nowhere else, and that community hears the block now as well
+     * ({@link syncBlocksAt}). Left out: the community the phone is set to, as before. The block itself is the account's,
+     * on every community on this phone either way, and every one it holds hears it ({@link syncBlocks}).
+     */
+    community?: string,
 ): Promise<boolean> {
     if (!targetPubkey) return false;
 
     try {
         const owner = await accountOnPhone();
         if (!owner) return false;
-        const generation = accountGeneration;
-        const list = await listOf(owner);
-        if (!list.includes(targetPubkey)) {
-            const newList = [...list, targetPubkey];
-            await AsyncStorage.setItem(blockedUsersStoreKey(owner), JSON.stringify(newList));
-            if (generation === accountGeneration) {
-                cached = { owner, list: newList };
-                DeviceEventEmitter.emit(BLOCKLIST_UPDATED_EVENT, newList);
-            }
-
-            // Blocked on the phone already: the block goes to the community without waiting for its answer, nor for a
-            // sync already under way. The report goes side by side, and is sent or queued before this returns.
-            void syncBlocks();
-            await reportBlock(owner, targetPubkey, reporterPubkey, reason, postId);
+        const made = await serially(async () => {
+            const blocks = await readBlocks(owner);
+            if (blocks.list.includes(targetPubkey)) return false;
+            const was = asRead(blocks);
+            recordChange(blocks.changes, [targetPubkey], true);
+            await saveBlocks(owner, blocks, was);
             return true;
-        }
+        });
+        // Blocked on the phone already: the block goes to every community this phone holds without waiting for their
+        // answers, nor for a sync already under way. The report goes side by side, and is sent or queued before this
+        // returns. Blocked from another community in place: that community hears it too, and has the report.
+        //
+        // Blocked on this phone before (nothing new is recorded, and false comes back), yet blocked again from a card: a
+        // community that has not heard it yet (offline at the block, a round cut off) goes on listing their request until
+        // it does (#3309 review F1). The same: every community is brought in line, and the report still goes where the
+        // member blocked (S7 design §2.2).
+        void syncBlocks();
+        if (community) void syncBlocksAt(community);
+        await reportBlock(owner, targetPubkey, reporterPubkey, reason, postId, community);
+        return made;
     } catch (e) {
         console.error('[blocklist] Failed to block user', e);
     }
@@ -260,12 +595,13 @@ export async function blockUser(
  * Apple Guideline 1.2: Blocking must notify developer of inappropriate content. The report a block of `targetPubkey` by
  * `owner` sends, when it names a reporter: queued when the node didn't take it.
  */
-async function reportBlock(owner: string, targetPubkey: string, reporterPubkey: string | undefined, reason: string, postId?: string): Promise<void> {
+async function reportBlock(owner: string, targetPubkey: string, reporterPubkey: string | undefined, reason: string, postId?: string, at?: string): Promise<void> {
     if (reporterPubkey && reporterPubkey !== owner) {
         console.warn('[blocklist] Not reporting the block: the reporter is not the account on this phone');
     } else if (reporterPubkey) {
-        // Made at the community the phone is set to now, where the member blocked, and sent only there.
-        const community = await AsyncStorage.getItem(ANCHOR_STORE_KEY);
+        // Made where the member blocked, and sent only there: the community in place they blocked from (slice S3), else
+        // the community the phone is set to now.
+        const community = at ? await communityToSyncAt(at) : await AsyncStorage.getItem(ANCHOR_STORE_KEY);
         if (!community) {
             console.warn('[blocklist] Not reporting the block: the phone is set to no community');
         } else {
@@ -286,8 +622,9 @@ async function reportBlock(owner: string, targetPubkey: string, reporterPubkey: 
 }
 
 /**
- * Unblocks a single user for the account on this phone, takes it off the community's list ({@link syncBlocks}), and
- * dispatches a global event.
+ * Unblocks a person for the account on this phone: the change is of the person, so every key the phone knows them by
+ * comes off the list, and so does any key the community later names as theirs ({@link derive}). Takes them off the
+ * community's list ({@link syncBlocks}), and dispatches a global event.
  */
 export async function unblockUser(targetPubkey: string): Promise<boolean> {
     if (!targetPubkey) return false;
@@ -295,19 +632,19 @@ export async function unblockUser(targetPubkey: string): Promise<boolean> {
     try {
         const owner = await accountOnPhone();
         if (!owner) return false;
-        const generation = accountGeneration;
-        const list = await listOf(owner);
-        if (list.includes(targetPubkey)) {
-            const newList = list.filter(pk => pk !== targetPubkey);
-            await AsyncStorage.setItem(blockedUsersStoreKey(owner), JSON.stringify(newList));
-            if (generation === accountGeneration) {
-                cached = { owner, list: newList };
-                DeviceEventEmitter.emit(BLOCKLIST_UPDATED_EVENT, newList);
-            }
-            // Unblocked on the phone already: the community hears of it without this waiting for its answer.
-            void syncBlocks();
+        const made = await serially(async () => {
+            const blocks = await readBlocks(owner);
+            const person = personKeys(targetPubkey, blocks.chains);
+            if (!blocks.list.some(k => person.has(k))) return false;
+            const was = asRead(blocks);
+            recordChange(blocks.changes, [targetPubkey], false);
+            await saveBlocks(owner, blocks, was);
             return true;
-        }
+        });
+        // Unblocked on the phone already: every community this phone holds hears of it without this waiting for an answer,
+        // each this phone put the block on taking it off (#3310 review N1: the community carrying an across chat too).
+        if (made) void syncBlocks();
+        return made;
     } catch (e) {
         console.error('[blocklist] Failed to unblock user', e);
     }
@@ -315,24 +652,23 @@ export async function unblockUser(targetPubkey: string): Promise<boolean> {
 }
 
 /**
- * Clears the account on this phone's whole blocklist in a single operation ("Unblock All").
- * Prevents thread blocking and O(N) storage writes when unblocking all users.
+ * Clears the account on this phone's whole blocklist in a single operation ("Unblock All"): one change, an unblock of
+ * everyone on it, the newest in the order.
  */
 export async function clearBlocklist(): Promise<boolean> {
     try {
         const owner = await accountOnPhone();
         if (!owner) return false;
-        const generation = accountGeneration;
-        // First, so a list an older build kept can't come back after it.
-        await movePhoneWide(owner);
-        await AsyncStorage.removeItem(blockedUsersStoreKey(owner));
-        if (generation === accountGeneration) {
-            cached = { owner, list: [] };
-            DeviceEventEmitter.emit(BLOCKLIST_UPDATED_EVENT, []);
-        }
-        // Takes off the community's list each block this phone sent there, even one the web app had made too (the community
-        // keeps one list), and no other: a block made only in the web app stays. One request each, not waited for, so the
-        // list on screen empties at once.
+        await serially(async () => {
+            const blocks = await readBlocks(owner);
+            const was = asRead(blocks);
+            const blocked = Object.entries(blocks.changes.of).filter(([, c]) => c.blocked).map(([k]) => k);
+            recordChange(blocks.changes, [...new Set([...blocks.list, ...blocked])], false);
+            await saveBlocks(owner, blocks, was);
+        });
+        // Takes off each held community's list each block this phone sent there, even one the web app had made too (a
+        // community keeps one list), and no other: a block made only in the web app stays. One request each, not waited
+        // for, so the list on screen empties at once.
         void syncBlocks();
         return true;
     } catch (e) {
@@ -359,169 +695,638 @@ const MEMBER_KEY = /^[0-9a-f]{64}$/;
  */
 const NO_MEMBER_CODES: ReadonlySet<string> = new Set(['not_a_member', 'account_closed']);
 /**
- * At most this many block requests a minute: a quarter of what a community takes from one member (the gateway's 120 a
- * minute, apps/server gateway-rate-limit.ts), so a first sync with many keys the community has no row for, each sent on
- * its own, or an Unblock All, never leaves the app's own requests answered 429. Measured on a real node before this: 150
- * such keys sent 121 requests in 0.6 s, and the 121st, and the member's next read of their chats, were answered 429.
+ * How long a community that answered that the account is no member there ({@link NO_MEMBER_CODES}) is left alone, unless
+ * the phone hears first that the account is a member there ({@link blocksAtJoin}; {@link blocksAtMember} for the community
+ * in use only, the one its membership check asks): a saved
+ * community is not always one the account belongs to, and asking each of them every 5 minutes was a rule for the one
+ * community in use (S7 design §2.2), which keeps it ({@link askedEachRound}).
+ */
+const NO_MEMBER_WAIT_MS = 60 * 60 * 1000;
+/**
+ * The most keys one person is on this phone: the key they hold now and 4 before it, as a DM pin keeps its former keys
+ * (dm-peer-pins.ts FORMER_MAX). A community's answer that would make anyone more is not learned (S7 design §2.5): which keys
+ * are one person is each community's word, and with every block reaching every community in minutes, a community that
+ * joined other people's keys to someone blocked would have them blocked at all the others.
+ */
+const PERSON_KEYS_MAX = 5;
+/**
+ * At most this many block requests a minute to each community: a quarter of what a community takes from one member (the
+ * gateway's 120 a minute, apps/server gateway-rate-limit.ts), so a first sync with many keys the community has no row for,
+ * each sent on its own, or an Unblock All, never leaves the app's own requests answered 429. Measured on a real node before
+ * this: 150 such keys sent 121 requests in 0.6 s, and the 121st, and the member's next read of their chats, were answered
+ * 429. Each community counts its own (S7 design §2.2): one community's turn uses nothing of another's.
  */
 const BLOCK_REQUESTS_PER_MINUTE = 30;
 const MINUTE_MS = 60 * 1000;
+/** Less than this left of a deadline ({@link syncOwedBlocks}): no further request starts. */
+const DEADLINE_MIN_MS = 1000;
 
 /**
- * What this phone knows of one community's list for one account: `on`, keys this phone put there that the community's
- * answer showed it holds; `sent`, keys sent whose answer never came, which it may hold. After a refusal asking again
- * won't soon change: `waitUntil`, when it may be asked anything again (it has no block list, or refused a removal);
- * `addsWaitUntil`, when it may be sent blocks again (it refused one), while unblocks still go.
+ * What this phone knows of one community's list for one account: `on`, the keys on the community's last answer of people
+ * this phone put there or blocks ({@link reconcile}); `sent`, keys sent since whose answer never came, which it may hold;
+ * `asked`, the keys of those people the community has answered about: on its list, named by it as a key a re-key replaced
+ * with one of that person's, or sent to it and answered, taken or not (a list takes only the keys it has a row for). A
+ * re-key is one community's own, so a key the phone learned at another community is one this community may not know:
+ * the person counts as held here only once this community has answered about every key the phone knows them by
+ * ({@link heldAt}). After a refusal asking again won't soon change: `waitUntil`, when it may be asked anything again (it
+ * has no block list, or refused a removal); `addsWaitUntil`, when it may be sent blocks again (it refused one), while
+ * unblocks still go; `noMemberUntil`, when it may be asked anything again after it said the account is no member there
+ * ({@link NO_MEMBER_WAIT_MS}; a join there lifts it, {@link blocksAtJoin}, and at the community in use so does the phone's check
+ * saying it is a member, {@link blocksAtMember}, which asks no other; never kept for the community in use at a round, {@link askedEachRound}). `seen`, the keys on the
+ * community's last answer that this phone did not put there, with the keys it names as replaced by them: a block made in the
+ * web app, on another device, or before a restore (slice S7b, S7 design §2.4, Marty's question 2 of 21 Nov). Kept for
+ * the block-first check alone ({@link readBlockLists}): never shown, spread to another community or sent again.
  */
 interface BlocksAt {
     on: string[];
     sent: string[];
+    asked: string[];
     waitUntil?: number;
     addsWaitUntil?: number;
+    noMemberUntil?: number;
+    seen?: string[];
 }
 
 /**
- * What a change met: the keys on the community's list after it; `later`, ask again at the next sync (no answer);
+ * What a change met: the community's list after it; `later`, ask again at the next sync (no answer);
  * `no member`, the account is no member there, yet or now ({@link NO_MEMBER_CODES}), so it keeps no list for it; `no
  * list`, a node with no block list (404, 405), where no change can land; `refused`, any other refusal (another 403, the
  * community's limit).
  */
-type ChangeAnswer = string[] | 'later' | 'no member' | 'no list' | 'refused';
+type ChangeAnswer = ListAnswer | 'later' | 'no member' | 'no list' | 'refused';
 
-let syncing: Promise<void> = Promise.resolve();
-/** When each block request of the last minute went, oldest first. */
-let requestsSentAt: number[] = [];
-/** The sync set for when there is room for another request, if one is. */
-let syncWhenRoom: ReturnType<typeof setTimeout> | null = null;
+/** A community's list, as its answer gives it ({@link listAnswerOf}). */
+interface ListAnswer {
+    keys: string[];
+    formerKeys: Record<string, string[]>;
+    person: string[] | null;
+}
 
 /**
- * Brings the block list the community the phone is set to keeps for the account on the phone (routes/blocks.ts) in line
- * with the phone's: each key on the phone's list that the community hasn't answered it holds is added, and each this
- * phone put there that is no longer on the phone's list is taken off. A key this phone never sent (a block made only in
- * the web app) is never touched; one it sent comes off when the member unblocks it on the phone, even if the web app had
- * blocked it too, since the community keeps one list for the member. Nothing is sent when nothing changed.
- *
- * - Each community the member is on with this phone gets the phone's list; the first time, every block from before this
- *   build, in one request (a key the community has no row for, which a list skips, goes again on its own, as the web
- *   app's move sends it). An unblock reaches each community this phone put that block on, when the phone is next there.
- * - A community the phone visits as a guest (nodes.ts markGuestNode: "Guest view first", Add & Connect) is sent nothing:
- *   the account is no member there, and the list is the member's own business. Joining there clears the mark (every
- *   invite join: db.ts redeemInvite), and the next sync sends the list.
- * - No answer (no connection, a timeout, a server error, 401, 408, 425, 429): asked again at the next sync. A block whose
- *   answer never came may be on the list, so it is taken off all the same when the member unblocks.
- * - A community that has the account as no member, yet or now (403 not_a_member, or account_closed: removed, or deleted by
- *   its owner), keeps no list for it: nothing this phone sent counts as on its list any more
- *   ({@link communityKeepsNoBlocks}), and it is asked again at the next sync. So a member who joins there, or whom a
- *   vote brings back, has the whole list sent then, not a day later and not never.
- * - A node with no block list (404, 405): that community is not asked again for a day. Any other refusal (a 403, the
- *   community's limit) of a block: it is sent no blocks for a day, but unblocks still go, so the blocked member's lines
- *   are withheld no longer than the member wants (the limit's own answer is "Unblock someone to block another"); of an
- *   unblock: it is asked nothing for a day. The phone's own block stands throughout.
- * - Only ever the account's own: sent to the community the phone is set to as the sync starts, each request signed by the
- *   key of the account whose list it is, and only while that account is on the phone. One sync at a time.
- * - At most {@link BLOCK_REQUESTS_PER_MINUTE} requests a minute: past that, the sync stops, and the next one starts by
- *   itself as soon as there is room.
+ * Each community's own queue of block work, by its address in one spelling ({@link queueKey}): its syncs, its list reads, and
+ * what the phone hears of the account's membership there run one at a time and in the order they were begun, so none writes
+ * back what it read before another; one community's queue never waits for another's (S7 design §2.2: one community failing
+ * never holds up the next).
  */
-export function syncBlocks(): Promise<void> {
-    // After the one before it, however that ended: a sync that failed never stops the next.
-    const run = syncing.then(syncBlocksOnce, syncBlocksOnce);
-    syncing = run;
+const queues = new Map<string, Promise<void>>();
+/** Every piece of block work begun so far, settled or not ({@link blockSyncsEndedForTests}). */
+let begun: Promise<unknown> = Promise.resolve();
+/** The rounds' reads of the held communities, one after another: a round's work at a community queues behind the one before it. */
+let listing: Promise<unknown> = Promise.resolve();
+/** When each block request of the last minute went to each community, oldest first. */
+const requestsSentAt = new Map<string, number[]>();
+/** The sync set for when a community has room for another request, if one is. */
+const syncWhenRoom = new Map<string, ReturnType<typeof setTimeout>>();
+
+/** A community's address in one spelling, for its queue and its count of requests: its origin (node-url.ts), else as written. */
+function queueKey(community: string): string {
+    return (plainOriginOf(community) ?? community.trim().replace(/\/+$/, '')).toLowerCase();
+}
+
+function track<T>(run: Promise<T>): Promise<T> {
+    // Settles to nothing, so the chain holds no value of the work before it (a bare Promise.all nested one array a call).
+    begun = Promise.all([begun, run.catch(() => undefined)]).then(() => undefined);
     return run;
 }
 
-/** For tests: settles once every sync begun so far has ended. Block, Unblock and Unblock All begin one and don't wait for it. */
-export function blockSyncsEndedForTests(): Promise<void> {
-    return syncing;
+/** `work` on `community`'s queue, after whatever is on it now, however that ended. */
+function queueAt(community: string, work: () => Promise<void>): Promise<void> {
+    const key = queueKey(community);
+    const run = (queues.get(key) ?? Promise.resolve()).then(work, work);
+    const settled = run.catch(() => undefined);
+    queues.set(key, settled);
+    void settled.then(() => {
+        if (queues.get(key) === settled) queues.delete(key);
+    });
+    return track(run);
 }
 
-async function syncBlocksOnce(): Promise<void> {
+/**
+ * The communities this phone holds (S7 design §2.2): the one it is set to first, then each one it saved, one of each however
+ * it is spelled. The list other-communities-unread.ts's rounds read (push-pins.ts readKeptCommunities); a saved one only at a
+ * plain address (node-url.ts: on iOS another reaches a host it doesn't name, and is signed for), and none the phone only looks
+ * at as a guest (nodes.ts markGuestNode, each spelling as {@link communityToSyncAt} reads it). Being saved is not belonging:
+ * a community that says the account is no member there is left alone for {@link NO_MEMBER_WAIT_MS}. A community taken off
+ * the phone is not on it, and is told nothing until it comes back; its record stays for then. Empty when the phone's storage
+ * can't be read.
+ */
+async function heldCommunities(): Promise<{ held: string[]; inUse: string | null }> {
     try {
-        const owner = await accountOnPhone();
-        if (!owner) return;
-        const anchor = await AsyncStorage.getItem(ANCHOR_STORE_KEY);
-        const community = anchor?.replace(/\/+$/, '');
-        if (!anchor || !community) return;
-        // Marked as the visit wrote the address, with or without its trailing slash.
-        for (const url of new Set([anchor, community, `${community}/`])) {
-            if (await isGuestNode(url)) return;
+        const { anchor, kept } = await readKeptCommunities(AsyncStorage);
+        const held: string[] = [];
+        for (const community of kept) {
+            if (held.some((h) => h === community || sameAddress(h, community))) continue;
+            if (community !== anchor && !isPlainNodeAddress(community)) continue;
+            if (!(await communityToSyncAt(community))) continue;
+            held.push(community);
         }
-        const list = await listOf(owner);
-        const storeKey = communityBlocksStoreKey(owner);
-        const record = parseCommunityBlocks(await AsyncStorage.getItem(storeKey));
-        const at: BlocksAt = record[community] ?? { on: [], sent: [] };
-        const now = Date.now();
-        if (at.waitUntil !== undefined && now < at.waitUntil) return;
-        delete at.waitUntil;
-        if (at.addsWaitUntil !== undefined && now >= at.addsWaitUntil) delete at.addsWaitUntil;
-        const save = async () => {
-            record[community] = at;
-            await AsyncStorage.setItem(storeKey, JSON.stringify(record));
-        };
-        const waitADay = async (what: 'waitUntil' | 'addsWaitUntil') => {
-            at[what] = Date.now() + BLOCKS_WAIT_MS;
-            await save();
-        };
-        // A refused block holds back the blocks only; a node with no block list, everything.
-        const addRefused = (answer: 'no list' | 'refused') => waitADay(answer === 'no list' ? 'waitUntil' : 'addsWaitUntil');
-        const noMember = async () => {
-            keepsNone(at);
-            await save();
-        };
-        const took = (keys: string[]) => {
-            at.on = [...new Set([...at.on, ...keys])];
-            at.sent = at.sent.filter(k => !keys.includes(k));
-        };
-
-        for (const key of [...new Set([...at.on, ...at.sent])]) {
-            if (list.includes(key)) continue;
-            const answer = await sendBlockChange(owner, community, BLOCKS_REMOVE_PATH, { targetPubkey: key });
-            if (answer === 'later') return;
-            if (answer === 'no member') return noMember();
-            if (answer === 'no list' || answer === 'refused') return waitADay('waitUntil');
-            at.on = at.on.filter(k => k !== key);
-            at.sent = at.sent.filter(k => k !== key);
-            await save();
-        }
-
-        if (at.addsWaitUntil !== undefined) return;
-        const adds = [...new Set(list)].filter(k => MEMBER_KEY.test(k) && k !== owner && !at.on.includes(k));
-        if (adds.length === 0) return;
-        // Written down before they go: one whose answer never comes may be on the list, and an unblock takes it off.
-        at.sent = [...new Set([...at.sent, ...adds])];
-        await save();
-        const alone: string[] = adds.length === 1 ? [adds[0]] : [];
-        for (let i = 0; adds.length > 1 && i < adds.length; i += COMMUNITY_BLOCKS_MAX) {
-            const batch = adds.slice(i, i + COMMUNITY_BLOCKS_MAX);
-            const answer = await sendBlockChange(owner, community, BLOCKS_PATH, { targetPubkeys: batch });
-            if (answer === 'later') return;
-            if (answer === 'no member') return noMember();
-            if (answer === 'no list' || answer === 'refused') return addRefused(answer);
-            took(batch.filter(k => answer.includes(k)));
-            alone.push(...batch.filter(k => !answer.includes(k)));
-            await save();
-        }
-        // One key on its own is taken whether or not the community has a row for it (routes/blocks.ts).
-        for (const key of alone) {
-            const answer = await sendBlockChange(owner, community, BLOCKS_PATH, { targetPubkey: key });
-            if (answer === 'later') return;
-            if (answer === 'no member') return noMember();
-            if (answer === 'no list' || answer === 'refused') return addRefused(answer);
-            took([key]);
-            await save();
-        }
+        return { held, inUse: anchor !== null && held.includes(anchor) ? anchor : null };
     } catch (e) {
-        console.warn('[blocklist] Could not bring the community\'s block list in line with this phone\'s; tried again at the next sync', e);
+        console.warn('[blocklist] Could not read the communities this phone holds; the next round tries again', e);
+        return { held: [], inUse: null };
     }
 }
 
 /**
- * One change to `community`'s list for `owner`, signed by `owner`'s key, which must be the one on the phone: when it
- * isn't, nothing is sent, and the change waits for its account (`later`).
+ * `work` for each community this phone holds ({@link heldCommunities}), each on its own queue, side by side, told whether it
+ * is the one in use; settles when every one has ended.
  */
-async function sendBlockChange(owner: string, community: string, path: string, body: Record<string, unknown>): Promise<ChangeAnswer> {
+function eachHeld(work: (community: string, inUse: boolean) => Promise<void>): Promise<void> {
+    const listed = listing.then(heldCommunities, heldCommunities);
+    listing = listed;
+    return track(listed.then(({ held, inUse }) => Promise.all(held.map((c) => queueAt(c, () => work(c, c === inUse)))))
+        .then(() => undefined));
+}
+
+/**
+ * Brings the block list each community this phone holds keeps for the account on the phone (routes/blocks.ts) in line
+ * with the member's changes, person by person ({@link planChange}): each person the member blocks whom the community's
+ * answers don't show it holds is sent, by every key the phone knows them by (a re-key is one community's own: the
+ * community says which of them it has), and each this phone put there whom the member no longer blocks is taken off.
+ * Each answer is taken before the next change is planned ({@link reconcile}): it names the person's keys, so two keys
+ * the phone hadn't known were one person take the member's later change, as the community would have taken the changes
+ * in their order. A person this phone never sent (a block made only in the web app) is never touched; one it sent comes
+ * off when the member unblocks them on the phone, even if the web app had blocked them too, since the community keeps
+ * one list for the member. Nothing is sent when nothing changed.
+ *
+ * - Every community this phone holds ({@link heldCommunities}: the one in use first, then each it saved) gets the phone's
+ *   list, side by side, each in its own turn: one that doesn't answer, or refuses, holds up no other (S7 design §2.2). The
+ *   first time, every block from before this build, in one request (a key the community has no row for, which a list
+ *   skips, goes again on its own, as the web app's move sends it). An unblock reaches each community this phone put that
+ *   block on. A community taken off the phone is told nothing while it is off; its record stays, so it hears what changed
+ *   if it comes back.
+ * - A community the phone visits as a guest (nodes.ts markGuestNode: "Guest view first", Add & Connect) is sent nothing:
+ *   the account is no member there, and the list is the member's own business. Joining there clears the mark (every
+ *   invite join: db.ts redeemInvite), and the list goes then ({@link blocksAtJoin}).
+ * - No answer (no connection, a timeout, a server error, 401, 408, 425, 429): asked again at the next sync. A block whose
+ *   answer never came may be on the list, so it is taken off all the same when the member unblocks.
+ * - A community that has the account as no member, yet or now (403 not_a_member, or account_closed: removed, or deleted by
+ *   its owner), keeps no list for it: nothing this phone sent counts as on its list any more
+ *   ({@link communityKeepsNoBlocks}). The community in use is asked again at every round, as it always was: one community
+ *   fits that rule (S7 design §2.2), and a member let in there, or brought back by a vote, may tell the phone nothing. Each
+ *   other community it holds is asked again in an hour ({@link NO_MEMBER_WAIT_MS}), or at once when the account joins there
+ *   with an invite, an answered request to join included ({@link blocksAtJoin}). The phone's own membership check
+ *   ({@link blocksAtMember}, app/NodeStatusContext.tsx) asks only the community in use, so it lifts the hour there alone
+ *   (for the background sync and {@link syncBlocksAt}, which keep it), once the phone is set to that community again; it
+ *   never reaches the other held communities. So a member who joins has the whole list sent at the join; one whom a vote
+ *   brings back, or the admins let in, at another held community has it sent within the hour, or at the first round once
+ *   the phone is set there, not a day later or never.
+ * - A node with no block list (404, 405): that community is not asked again for a day. Any other refusal (a 403, the
+ *   community's limit) of a block: it is sent no blocks for a day, but unblocks still go, so the blocked member's lines
+ *   are withheld no longer than the member wants (the limit's own answer is "Unblock someone to block another"); of an
+ *   unblock: it is asked nothing for a day. The phone's own block stands throughout.
+ * - Only ever the account's own: each request signed by the key of the account whose list it is, for that community's own
+ *   name, and only while that account is on the phone. One sync at a time at each community.
+ * - At most {@link BLOCK_REQUESTS_PER_MINUTE} requests a minute to each community: past that, its sync stops, and the next
+ *   one there starts by itself as soon as there is room.
+ */
+export function syncBlocks(): Promise<void> {
+    return eachHeld((community, inUse) => syncBlocksOnce(community, undefined, inUse));
+}
+
+/**
+ * {@link syncBlocks}, for `community` alone, by its saved address (slice S3: a block made on its request card in place; S4:
+ * the round of its across mail): the same plan, the same queue and the same limits, sent to that community and signed for
+ * its name. A guest's look is sent nothing, as there.
+ */
+export function syncBlocksAt(community: string): Promise<void> {
+    return queueAt(community, () => syncBlocksOnce(community));
+}
+
+/** For tests: settles once every sync begun so far has ended. Block, Unblock and Unblock All begin one and don't wait for it. */
+export function blockSyncsEndedForTests(): Promise<void> {
+    return begun.then(() => undefined);
+}
+
+/**
+ * One community's sync, until nothing is left, it is waited for, or an answer doesn't come. `deadline` (ms, the background
+ * task's: {@link syncOwedBlocks}): no request starts with less than {@link DEADLINE_MIN_MS} left, and none runs past it.
+ * `inUse`: the community the phone is set to, in a round ({@link syncBlocks}), asked whatever it last said of the account
+ * ({@link askedEachRound}).
+ */
+async function syncBlocksOnce(at: string, deadline?: number, inUse = false): Promise<void> {
+    try {
+        const owner = await accountOnPhone();
+        if (!owner) return;
+        const community = await communityToSyncAt(at);
+        if (!community) return;
+        if (inUse) await askedEachRound(owner, community);
+        // Each change at most once a sync: one the community's answer leaves undone waits for the next.
+        const tried = new Set<string>();
+        for (;;) {
+            const left = deadline === undefined ? REPORT_TIMEOUT_MS : deadline - Date.now();
+            if (left < DEADLINE_MIN_MS) return;
+            const change = await serially(() => planChange(owner, community, tried));
+            if (!change) return;
+            const answer = await sendBlockChange(owner, community, change.path, change.body, Math.min(REPORT_TIMEOUT_MS, left));
+            if (!(await serially(() => takeAnswer(owner, community, change, answer)))) return;
+        }
+    } catch (e) {
+        console.warn('[blocklist] Could not bring a community\'s block list in line with this phone\'s; tried again at the next sync', e);
+    }
+}
+
+/**
+ * `at`, an address the phone holds, as the records name it (no trailing slash): null for none, or a guest's look there,
+ * marked as the visit wrote the address, with or without its trailing slash.
+ */
+async function communityToSyncAt(at: string): Promise<string | null> {
+    const community = at.replace(/\/+$/, '');
+    if (!community) return null;
+    for (const url of new Set([at, community, `${community}/`])) {
+        if (await isGuestNode(url)) return null;
+    }
+    return community;
+}
+
+/**
+ * The background sync's turn for blocks (services/background-task.ts, every 15 minutes at best): each held community still
+ * owed a change ({@link owes}: worked out on the phone, nothing asked) gets its sync, side by side, inside `budgetMs`, what
+ * is left of that wake's time (S7 design §2.2). Nothing owed anywhere: nothing is sent, not even a read. Settles by the
+ * deadline whatever the communities do. Returns how many communities were owed. Never throws.
+ */
+export async function syncOwedBlocks(budgetMs: number): Promise<number> {
+    const deadline = Date.now() + budgetMs;
+    let timer: ReturnType<typeof setTimeout> | undefined;
+    try {
+        const owner = await accountOnPhone();
+        if (!owner || budgetMs < DEADLINE_MIN_MS) return 0;
+        const owed: string[] = [];
+        for (const held of (await heldCommunities()).held) {
+            const community = await communityToSyncAt(held);
+            if (community && await serially(() => owes(owner, community))) owed.push(community);
+        }
+        if (owed.length === 0) return 0;
+        const syncs = Promise.all(owed.map((c) => queueAt(c, () => syncBlocksOnce(c, deadline))));
+        const out = new Promise<void>((resolve) => { timer = setTimeout(resolve, Math.max(0, deadline - Date.now())); });
+        await Promise.race([syncs, out]);
+        return owed.length;
+    } catch (e) {
+        console.warn('[blocklist] The background sync\'s blocks wait for the next round', e);
+        return 0;
+    } finally {
+        clearTimeout(timer);
+    }
+}
+
+/** One change to send: where, its body, the keys it names, and whether it blocks. */
+interface PlannedChange {
+    path: string;
+    body: Record<string, unknown>;
+    keys: string[];
+    adds: boolean;
+}
+
+async function recordOf(owner: string, community: string): Promise<{ record: Record<string, BlocksAt>; at: BlocksAt }> {
+    const record = parseCommunityBlocks(await AsyncStorage.getItem(communityBlocksStoreKey(owner)));
+    return { record, at: record[community] ?? { on: [], sent: [], asked: [] } };
+}
+
+async function saveRecord(owner: string, record: Record<string, BlocksAt>, community: string, at: BlocksAt): Promise<void> {
+    record[community] = at;
+    await AsyncStorage.setItem(communityBlocksStoreKey(owner), JSON.stringify(record));
+}
+
+/** Each person among `keys`, once: every key the chains join to one of them. In the order the keys come. */
+function peopleOf(keys: readonly string[], chains: KeyChains): Set<string>[] {
+    const people: Set<string>[] = [];
+    const done = new Set<string>();
+    for (const key of keys) {
+        if (done.has(key)) continue;
+        const person = personKeys(key, chains);
+        person.forEach(k => done.add(k));
+        people.push(person);
+    }
+    return people;
+}
+
+/**
+ * Every key of a person, the ones no re-key replaced first (the key they hold now, as far as the phone knows), those on the
+ * list before the rest. All go to a community that doesn't hold them yet: the phone learns a re-key at any community, and
+ * the person may still hold a replaced key at another (review of #3268, round 4: sent only the newest, a community that
+ * never saw the re-key took a key nobody there signs with, and never the one they hold there).
+ */
+function keysNowFirst(person: ReadonlySet<string>, blocks: Blocks): string[] {
+    const replaced = new Set(Object.values(blocks.chains).flat());
+    const keys = [...new Set([...blocks.list.filter(k => person.has(k)), ...person])];
+    return [...keys.filter(k => !replaced.has(k)), ...keys.filter(k => replaced.has(k))];
+}
+
+/**
+ * Whether the community holds the person, as its answers show: one of their keys is on its list, and it has answered
+ * about every key the phone knows them by (`asked`). So a key the phone learned at another community goes here too, and
+ * this community's answer says which it has.
+ */
+function heldAt(at: BlocksAt, person: ReadonlySet<string>): boolean {
+    return at.on.some(k => person.has(k)) && [...person].every(k => at.on.includes(k) || at.asked.includes(k));
+}
+
+/**
+ * The next change `community`'s list needs to say what the phone's does, person by person: first an unblock of a person
+ * the member no longer blocks, by a key this phone put there (or sent, its answer lost); then a block of each person the
+ * member blocks whom the community's answers don't show it holds ({@link heldAt}), by every key the phone knows them by.
+ * Several keys go first in one request (the community takes only keys it has a row for, each as the key its member holds
+ * there now, one row per person), and each it didn't take on its own, while it holds none of that person's. Null when
+ * nothing is left, or the community is waited for. A block about to go is written down first: one whose answer never
+ * comes may be on the list, and an unblock takes it off.
+ */
+async function planChange(owner: string, community: string, tried: Set<string>): Promise<PlannedChange | null> {
+    const blocks = await readBlocks(owner);
+    const { record, at } = await recordOf(owner, community);
+    const { change, dirty } = nextChange(owner, blocks, at, tried, Date.now());
+    if (dirty) await saveRecord(owner, record, community, at);
+    return change;
+}
+
+/**
+ * Whether `community` is owed a change now ({@link planChange}'s plan, worked out and not written down): what the background
+ * sync asks before it sends anything ({@link syncOwedBlocks}), and the round of an across chat ({@link blocksOwedAt}). Only
+ * inside {@link serially}.
+ */
+async function owes(owner: string, community: string): Promise<boolean> {
+    const blocks = await readBlocks(owner);
+    const { at } = await recordOf(owner, community);
+    return nextChange(owner, blocks, { ...at, on: [...at.on], sent: [...at.sent], asked: [...at.asked] }, new Set(), Date.now()).change !== null;
+}
+
+/** Whether a wait set at most `most` ms long holds at `now`: a clock set back since says nothing of when it ends. */
+function waiting(until: number | undefined, now: number, most: number): boolean {
+    return until !== undefined && now < until && until - now <= most;
+}
+
+/** Each person the phone has a stake in at a community with record `at`: on the member's list, changed by them, or put there. */
+function peopleAt(blocks: Blocks, at: BlocksAt): Set<string>[] {
+    return peopleOf([...blocks.list, ...Object.keys(blocks.changes.of), ...at.on, ...at.sent], blocks.chains);
+}
+
+/**
+ * The key of the next unblock a community with record `at` is owed, or null: a key this phone put on its list (`on`), or
+ * sent there with no answer back (`sent`), of a person the member no longer blocks, by the member's latest change of any of
+ * their keys ({@link derive}), skipping keys already `tried` this sync. What {@link nextChange} sends first.
+ */
+function unblockDue(people: readonly Set<string>[], blocks: Blocks, at: BlocksAt, tried: ReadonlySet<string>): string | null {
+    for (const person of people) {
+        if (blocks.list.some(k => person.has(k))) continue;
+        const key = [...at.on, ...at.sent].find(k => person.has(k) && !tried.has(`unblock ${k}`));
+        if (key) return key;
+    }
+    return null;
+}
+
+/**
+ * {@link planChange}'s plan for one community from `blocks` and its record `at`, which it brings up to date (waits that are
+ * over go, a block about to go is written down as sent): `dirty` when it did.
+ */
+function nextChange(owner: string, blocks: Blocks, at: BlocksAt, tried: Set<string>, now: number): { change: PlannedChange | null; dirty: boolean } {
+    if (at.waitUntil !== undefined && now < at.waitUntil) return { change: null, dirty: false };
+    if (waiting(at.noMemberUntil, now, NO_MEMBER_WAIT_MS)) return { change: null, dirty: false };
+    let dirty = at.waitUntil !== undefined || at.noMemberUntil !== undefined;
+    delete at.waitUntil;
+    delete at.noMemberUntil;
+    if (at.addsWaitUntil !== undefined && now >= at.addsWaitUntil) {
+        delete at.addsWaitUntil;
+        dirty = true;
+    }
+    const people = peopleAt(blocks, at);
+    const blocked = (person: Set<string>) => blocks.list.some(k => person.has(k));
+    let change: PlannedChange | null = null;
+    const unblock = unblockDue(people, blocks, at, tried);
+    if (unblock) {
+        tried.add(`unblock ${unblock}`);
+        change = { path: BLOCKS_REMOVE_PATH, body: { targetPubkey: unblock }, keys: [unblock], adds: false };
+    }
+    if (!change && at.addsWaitUntil === undefined) {
+        const adds = people.filter(p => blocked(p) && !heldAt(at, p))
+            .flatMap(p => keysNowFirst(p, blocks))
+            .filter(k => MEMBER_KEY.test(k) && k !== owner);
+        const together = adds.filter(k => !tried.has(`together ${k}`) && !tried.has(`alone ${k}`)).slice(0, COMMUNITY_BLOCKS_MAX);
+        const alone = adds.find(k => !tried.has(`alone ${k}`));
+        if (together.length > 1) {
+            together.forEach(k => tried.add(`together ${k}`));
+            change = { path: BLOCKS_PATH, body: { targetPubkeys: together }, keys: together, adds: true };
+        } else if (alone) {
+            // One key on its own is taken whether or not the community has a row for it (routes/blocks.ts).
+            tried.add(`alone ${alone}`);
+            change = { path: BLOCKS_PATH, body: { targetPubkey: alone }, keys: [alone], adds: true };
+        }
+    }
+    if (change?.adds) {
+        at.sent = [...new Set([...at.sent, ...change.keys])];
+        dirty = true;
+    }
+    return { change, dirty };
+}
+
+/**
+ * What a change's answer means for the phone, read again first (a Block or an Unblock made while it was out stands).
+ * The community's list: the phone learns from it which keys are one person, and what the community holds of this
+ * phone's ({@link reconcile}). A refusal: the waits {@link syncBlocks} describes. True when the sync goes on.
+ */
+async function takeAnswer(owner: string, community: string, change: PlannedChange, answer: ChangeAnswer): Promise<boolean> {
+    if (answer === 'later') return false;
+    const { record, at } = await recordOf(owner, community);
+    if (answer === 'no member') {
+        // Asked again in an hour, or at once if the phone joins there (S7 design §2.2): not every round.
+        keepsNone(at);
+        at.noMemberUntil = Date.now() + NO_MEMBER_WAIT_MS;
+        await saveRecord(owner, record, community, at);
+        return false;
+    }
+    if (answer === 'no list' || answer === 'refused') {
+        // A refused block holds back the blocks only; a node with no block list, or a refused unblock, everything.
+        at[change.adds && answer === 'refused' ? 'addsWaitUntil' : 'waitUntil'] = Date.now() + BLOCKS_WAIT_MS;
+        await saveRecord(owner, record, community, at);
+        return false;
+    }
+    const blocks = await readBlocks(owner);
+    const was = asRead(blocks);
+    const seenBefore = JSON.stringify(at.seen ?? []);
+    reconcile(owner, blocks, at, answer, change.adds ? change.keys : []);
+    await saveBlocks(owner, blocks, was);
+    await saveRecord(owner, record, community, at);
+    listTaken(owner, community, seenBefore, at);
+    return true;
+}
+
+/** Each account's communities whose own list was read in this run, as `${account}\u0001${queueKey}` (S7 design §2.4 rule 3). */
+const readThisRun = new Set<string>();
+
+/**
+ * A community's whole list taken for `owner` (every answer is the list as it stands: a read's, or a change's): it has been
+ * read in this run. When what it holds that this phone did not put there changed, the screens hear
+ * {@link BLOCKLIST_UPDATED_EVENT} with the phone's own list, unchanged, so Chat draws its request cards again (slice S7b).
+ * Only inside {@link serially}: the list is read after it.
+ */
+function listTaken(owner: string, community: string, seenBefore: string, at: BlocksAt): void {
+    readThisRun.add(`${owner}\u0001${queueKey(community)}`);
+    if (JSON.stringify(at.seen ?? []) === seenBefore) return;
+    // The list of the account on the phone when it is read, as every announcement of it is.
+    void getBlockedUsers().then((list) => DeviceEventEmitter.emit(BLOCKLIST_UPDATED_EVENT, list));
+}
+
+/**
+ * The community's answer (any change's, or its read) is the truth about its list, and about whom a re-key made one person
+ * (apps/server routes/blocks.ts): the phone learns from `person` and `formerKeys` which keys are one person, for anyone
+ * it has blocked, unblocked or put there, and the list it shows follows ({@link derive}); and what the community holds
+ * of this phone's is what the answer lists, never what was assumed: `on` is each key on it of a person this phone put
+ * there, blocks, or just sent, and nothing is left in doubt (`sent`). A block of the member's the community no longer
+ * holds is sent again; a person the member unblocked that it still holds is taken off. The member's own changes are
+ * never changed here.
+ */
+function reconcile(owner: string, blocks: Blocks, at: BlocksAt, answer: ListAnswer, sentNow: readonly string[]): void {
+    const stake = new Set([...blocks.list, ...Object.keys(blocks.changes.of), ...at.on, ...at.sent, ...sentNow]);
+    const learn = (chain: readonly string[]) => {
+        const [now, ...formers] = chain;
+        if (!now || formers.length === 0 || chain.includes(owner) || !chain.some(k => stake.has(k))) return;
+        const known = blocks.chains[now] ?? [];
+        const more = formers.filter(f => f !== now && !known.includes(f));
+        if (more.length === 0) return;
+        const joined = [...known, ...more];
+        // Not learned when it would make anyone more than PERSON_KEYS_MAX keys (S7 design §2.5).
+        if (personKeys(now, { ...blocks.chains, [now]: joined }).size > PERSON_KEYS_MAX) return;
+        blocks.chains[now] = joined;
+    };
+    if (answer.person) learn(answer.person);
+    for (const [now, formers] of Object.entries(answer.formerKeys)) if (answer.keys.includes(now)) learn([now, ...formers]);
+    const shown = derive(blocks.list, blocks.chains, blocks.changes);
+    const ours = new Set([...at.on, ...at.sent, ...sentNow, ...shown]);
+    at.on = answer.keys.filter(k => [...personKeys(k, blocks.chains)].some(p => ours.has(p)));
+    at.sent = [];
+    // The rest of its list is not this phone's (slice S7b, S7 design §2.4): kept for the block-first check alone, with the keys
+    // it names as replaced by each (a person blocked in the web app before a re-key holds at a community that never heard it),
+    // at most a person's PERSON_KEYS_MAX keys. Never in `on`, `sent`, `asked` or the chains, so never shown, spread or sent.
+    // At most a list's worth (the server keeps COMMUNITY_BLOCKS_MAX), so no answer can fill the phone's storage.
+    const seen = answer.keys.filter(k => MEMBER_KEY.test(k) && k !== owner && !at.on.includes(k)).slice(0, COMMUNITY_BLOCKS_MAX);
+    const seenAll = [...new Set([...seen, ...seen.flatMap(k => (answer.formerKeys[k] ?? []).slice(0, PERSON_KEYS_MAX - 1))])].filter(k => k !== owner);
+    if (seenAll.length > 0) at.seen = seenAll;
+    else delete at.seen;
+    // What it has answered about: this answer's keys just sent (taken or not), those on its list, the keys it names as
+    // replaced by one there, and the person a block was of; and what it answered before about a person still on its list.
+    // A person it no longer lists starts again: what it said of a key they were known by before an unblock says nothing
+    // of the person now. Kept only for the people the phone still has a stake in.
+    const onList = (k: string) => [...personKeys(k, blocks.chains)].some(p => at.on.includes(p));
+    const named = [...sentNow, ...at.on, ...at.on.flatMap(k => answer.formerKeys[k] ?? []), ...(sentNow.length > 0 ? answer.person ?? [] : [])];
+    const people = new Set([...stake, ...shown].flatMap(k => [...personKeys(k, blocks.chains)]));
+    at.asked = [...new Set([...at.asked.filter(onList), ...named])].filter(k => people.has(k));
+}
+
+/**
+ * The community's read of the account's list (GET /api/blocks), taken as any change's answer is ({@link reconcile}): after
+ * an admin re-keys someone the member blocked (they lost their phone), the community moved its copy of the block to their
+ * new key (apps/server engine/member-blocks.ts moveBlocks) and names the old key as its former one, so the phone's list
+ * holds the person under every key they are known by, and every screen that reads one key (the DM's thread and Talk, a
+ * profile, the market, the forum) holds the block (review of #3268, finding 2; the DM screens also hold it before this
+ * runs, utils/dm-blocked.ts). It also finds what the community no longer holds of this phone's, and the next sync sends
+ * it again. Nothing is reported, and nothing is sent but the one read.
+ *
+ * At every community this phone holds, side by side (S7 design §2.5: a re-key at one community is learned there, and
+ * reaches the others in the same round, {@link syncBlocks}). At each, whether or not the account has blocks of its own
+ * (slice S7b, S7 design §2.4: the list may hold a block made in the web app, on another device, or before a restore, which
+ * the block-first check reads, {@link readBlockLists}), only for the account on the phone, never on a guest's look, never
+ * while it is waited for, and one at a time with that community's syncs. It runs at start, on each return and every 5
+ * minutes (app/_layout.tsx), just before the sync, and at the first quiet Accept of a run there ({@link blockListReadThisRun}).
+ */
+export function followRekeyedBlocks(): Promise<void> {
+    return eachHeld(followOnce);
+}
+
+async function followOnce(at: string, inUse: boolean): Promise<void> {
+    try {
+        const owner = await accountOnPhone();
+        if (!owner) return;
+        const community = await communityToSyncAt(at);
+        if (!community) return;
+        if (inUse) await askedEachRound(owner, community);
+        const ask = await serially(async () => {
+            const { at: record } = await recordOf(owner, community);
+            const now = Date.now();
+            return (record.waitUntil === undefined || now >= record.waitUntil) && !waiting(record.noMemberUntil, now, NO_MEMBER_WAIT_MS);
+        });
+        if (!ask) return;
+        const answer = await readList(owner, community);
+        if (!answer) return;
+        if (answer === 'no member') {
+            // As a change's "no member" (takeAnswer): it keeps no list for the account, and is asked again in an hour or at a
+            // join, not every round (S7 design §2.2), now that every held community is read whether or not it has blocks.
+            await serially(async () => {
+                const { record, at } = await recordOf(owner, community);
+                keepsNone(at);
+                at.noMemberUntil = Date.now() + NO_MEMBER_WAIT_MS;
+                await saveRecord(owner, record, community, at);
+            });
+            return;
+        }
+        await serially(async () => {
+            const blocks = await readBlocks(owner);
+            const was = asRead(blocks);
+            const { record, at } = await recordOf(owner, community);
+            const seenBefore = JSON.stringify(at.seen ?? []);
+            reconcile(owner, blocks, at, answer, []);
+            await saveBlocks(owner, blocks, was);
+            await saveRecord(owner, record, community, at);
+            listTaken(owner, community, seenBefore, at);
+        });
+    } catch (e) {
+        console.warn('[blocklist] Could not read the community\'s block list; tried again at the next sync', e);
+    }
+}
+
+/**
+ * The community's read of `owner`'s list; `no member` when it answers that the account is no member there
+ * ({@link NO_MEMBER_CODES}); null when it couldn't be read, or isn't the node's answer. Counted with the block requests to
+ * that community ({@link roomForARequest}).
+ */
+async function readList(owner: string, community: string): Promise<ListAnswer | 'no member' | null> {
+    const signer = await loadIdentity();
+    if (!signer?.privateKey || signer.publicKey !== owner) return null;
+    if (!roomForARequest(community)) return null;
+    const controller = new AbortController();
+    try {
+        const { res, text } = await withTimeout((async () => {
+            const answer = await signedGet(community, BLOCKS_PATH, signer, controller.signal);
+            return { res: answer, text: await answer.text() };
+        })(), REPORT_TIMEOUT_MS);
+        if (res.status === 403 && NO_MEMBER_CODES.has(changeErrorCode(text) ?? '')) return 'no member';
+        if (!res.ok) return null;
+        return listAnswerOf(JSON.parse(text));
+    } catch {
+        // Not left running behind the next sync.
+        controller.abort();
+        return null;
+    }
+}
+
+/**
+ * The list in a community's answer (routes/blocks.ts): the keys on it; for each, the keys a re-key replaced with it; and,
+ * for a change of one key, every key of the person it changed, their key now first. Null for anything that isn't a list:
+ * not the node's answer. Keys not in the one spelling are dropped. A node from before former keys names none.
+ */
+function listAnswerOf(answer: unknown): ListAnswer | null {
+    const parsed = answer as { blocked?: unknown; formerKeys?: unknown; person?: unknown } | null;
+    if (!parsed || typeof parsed !== 'object' || !Array.isArray(parsed.blocked)) return null;
+    const isKey = (k: unknown): k is string => typeof k === 'string' && MEMBER_KEY.test(k);
+    const keys = parsed.blocked.map((b: { publicKey?: unknown } | null) => b?.publicKey).filter((k: unknown): k is string => typeof k === 'string');
+    const formerKeys: Record<string, string[]> = {};
+    const named = parsed.formerKeys;
+    if (named && typeof named === 'object' && !Array.isArray(named)) {
+        for (const [key, formers] of Object.entries(named as Record<string, unknown>)) {
+            if (!isKey(key) || !Array.isArray(formers)) continue;
+            const valid = formers.filter(isKey);
+            if (valid.length > 0) formerKeys[key] = valid;
+        }
+    }
+    const person = Array.isArray(parsed.person) && parsed.person.length > 0 && parsed.person.every(isKey) ? parsed.person as string[] : null;
+    return { keys, formerKeys, person };
+}
+
+/**
+ * One change to `community`'s list for `owner`, signed by `owner`'s key, which must be the one on the phone: when it
+ * isn't, nothing is sent, and the change waits for its account (`later`). Given up at `timeoutMs`.
+ */
+async function sendBlockChange(owner: string, community: string, path: string, body: Record<string, unknown>, timeoutMs: number): Promise<ChangeAnswer> {
     const signer = await loadIdentity();
     if (!signer?.privateKey || signer.publicKey !== owner) return 'later';
-    if (!roomForARequest()) return 'later';
+    if (!roomForARequest(community)) return 'later';
     // One deadline over the request and the reading of its answer, and the request aborted at it (as purgeAccountOnNode
     // does, node-post.ts): fetch can settle as the headers arrive, and React Native's never gives up by itself, so an
     // answer whose body stalled after them would hold this sync, and every one queued behind it, until the app closed.
@@ -532,7 +1337,7 @@ async function sendBlockChange(owner: string, community: string, path: string, b
         ({ res, text } = await withTimeout((async () => {
             const answer = await signedPost(community, path, body, signer, controller.signal);
             return { res: answer, text: await answer.text() };
-        })(), REPORT_TIMEOUT_MS));
+        })(), timeoutMs));
     } catch {
         // Not left running behind the next sync.
         controller.abort();
@@ -542,9 +1347,8 @@ async function sendBlockChange(owner: string, community: string, path: string, b
         // Only the node's own answer counts: a 200 from something in front of it (a Wi-Fi login page) took nothing.
         try {
             const parsed = JSON.parse(text);
-            if (parsed?.success === true && Array.isArray(parsed.blocked)) {
-                return parsed.blocked.map((b: { publicKey?: unknown } | null) => b?.publicKey).filter((k: unknown): k is string => typeof k === 'string');
-            }
+            const list = parsed?.success === true ? listAnswerOf(parsed) : null;
+            if (list) return list;
         } catch {
             // Not JSON: not the node's answer.
         }
@@ -558,22 +1362,24 @@ async function sendBlockChange(owner: string, community: string, path: string, b
 }
 
 /**
- * Room for one more block request this minute ({@link BLOCK_REQUESTS_PER_MINUTE}), counted when there is. When there
- * isn't, a sync is set for the moment there will be, and the change waits for it.
+ * Room for one more block request to `community` this minute ({@link BLOCK_REQUESTS_PER_MINUTE}), counted when there is.
+ * When there isn't, a sync of that community is set for the moment there will be, and the change waits for it.
  */
-function roomForARequest(): boolean {
+function roomForARequest(community: string): boolean {
+    const key = queueKey(community);
     const now = Date.now();
     // A clock set back counts nothing sent in the future it came from.
-    requestsSentAt = requestsSentAt.filter(t => t <= now && now - t < MINUTE_MS);
-    if (requestsSentAt.length < BLOCK_REQUESTS_PER_MINUTE) {
-        requestsSentAt.push(now);
+    const sent = (requestsSentAt.get(key) ?? []).filter(t => t <= now && now - t < MINUTE_MS);
+    requestsSentAt.set(key, sent);
+    if (sent.length < BLOCK_REQUESTS_PER_MINUTE) {
+        sent.push(now);
         return true;
     }
-    if (!syncWhenRoom) {
-        syncWhenRoom = setTimeout(() => {
-            syncWhenRoom = null;
-            void syncBlocks();
-        }, requestsSentAt[0] + MINUTE_MS - now);
+    if (!syncWhenRoom.has(key)) {
+        syncWhenRoom.set(key, setTimeout(() => {
+            syncWhenRoom.delete(key);
+            void syncBlocksAt(community);
+        }, sent[0] + MINUTE_MS - now));
     }
     return false;
 }
@@ -586,36 +1392,108 @@ function roomForARequest(): boolean {
 function keepsNone(at: BlocksAt): void {
     at.sent = [...new Set([...at.on, ...at.sent])];
     at.on = [];
+    at.asked = [];
+    delete at.seen;
 }
 
 /**
  * The phone has heard, for certain, that the account `publicKey` is no member of `community`, so that community keeps no
  * block list for it: its membership check answered that the key is a stranger there or its account closed
- * (app/NodeStatusContext.tsx), or the account has just joined there as a new member (db.ts `redeemInvite`). A list the
- * community had is gone: removed accounts' and deleted ones' go with them (server adminPruneUser, purgeMemberSelf), and a
- * node set up again at the address never had one. So nothing this phone sent there counts as on its list any more, and
- * the next sync there, once the account is a member (it joins, or a vote brings it back), sends the whole list again.
+ * (app/NodeStatusContext.tsx), or the account has just joined there as a new member (db.ts `redeemInvite`, through
+ * {@link blocksAtJoin}). A list the community had is gone: removed accounts' and deleted ones' go with them (server
+ * adminPruneUser, purgeMemberSelf), and a node set up again at the address never had one. So nothing this phone sent there
+ * counts as on its list any more, and the next sync there, once the account is a member (it joins, or a vote brings it
+ * back), sends the whole list again.
  *
- * After any sync under way, as a sync is, so none writes back what it read before. Never throws, and never waited for by
- * those callers: they go on at once.
+ * After any sync under way there, as a sync is, so none writes back what it read before. Never throws, and never waited
+ * for by those callers: they go on at once.
  */
 export function communityKeepsNoBlocks(publicKey: string, community: string): Promise<void> {
-    const forget = async () => {
-        try {
-            const here = sameCommunity(community);
-            const storeKey = communityBlocksStoreKey(publicKey);
+    return queueAt(community, () => tellRecord(publicKey, community, { keepsNoList: true, joined: false }));
+}
+
+/**
+ * The account `publicKey` has just joined `community` with an invite (db.ts `redeemInvite`, an answered request to join too:
+ * its yes is an invite the phone redeems, join-another-community.ts; S7 design §2.2): the community
+ * gets the whole list now, not at the next round, and not an hour after it last said the account was no member there. A new
+ * member there keeps no list there yet ({@link communityKeepsNoBlocks}); one who was a member already keeps theirs. Then that
+ * community's sync, as the account on the phone's. Never throws, and never waited for by the join: it goes on at once.
+ */
+export function blocksAtJoin(publicKey: string, community: string, newMember: boolean): Promise<void> {
+    void queueAt(community, () => tellRecord(publicKey, community, { keepsNoList: newMember, joined: true }));
+    return syncBlocksAt(community);
+}
+
+/**
+ * The phone's own check of `community` answered that the account `publicKey` IS a member there (app/NodeStatusContext.tsx:
+ * at start, on each return to the app, and for each account that comes on the phone, one switched back included). That
+ * check asks only the community the phone is set to, so `community` is always the one in use, never another held one: the
+ * hour's wait after a "no member" answer there goes, and that community's sync runs now, as the account on the phone's.
+ * Whatever the phone counts as on its list stays: a member's list is still there. Nothing is sent when nothing is owed.
+ * Never throws, and never waited for by the check: it goes on at once.
+ */
+export function blocksAtMember(publicKey: string, community: string): Promise<void> {
+    return blocksAtJoin(publicKey, community, false);
+}
+
+/**
+ * The community the phone is set to is asked at every round, whatever it last said of the account ({@link syncBlocks}): the
+ * hour's wait after a "no member" answer is for the other communities the phone holds (S7 design §2.2: "today's every-round
+ * rule fits one community, not six"). A member let in there by its admins, or brought back by a vote, tells this phone
+ * nothing (blocks-reach-community-e2e.test.ts), so the round's own request is how it learns. On the queue, like a sync.
+ */
+async function askedEachRound(owner: string, community: string): Promise<void> {
+    await tellRecord(owner, community, { keepsNoList: false, joined: true });
+}
+
+/**
+ * What the phone heard of `publicKey`'s membership at `community` (its record there, in any spelling): `keepsNoList`, nothing
+ * this phone sent there counts as on its list any more ({@link keepsNone}); `joined`, the wait after a "no member" answer
+ * goes. Only on that community's queue. Never throws.
+ */
+async function tellRecord(publicKey: string, community: string, heard: { keepsNoList: boolean; joined: boolean }): Promise<void> {
+    try {
+        const here = sameCommunity(community);
+        const storeKey = communityBlocksStoreKey(publicKey);
+        await serially(async () => {
             const record = parseCommunityBlocks(await AsyncStorage.getItem(storeKey));
-            const entries = Object.entries(record).filter(([url, at]) => here(url) && at.on.length > 0);
+            const entries = Object.entries(record).filter(([url, at]) => here(url)
+                && ((heard.keepsNoList && (at.on.length > 0 || !!at.seen)) || (heard.joined && at.noMemberUntil !== undefined)));
             if (entries.length === 0) return;
-            for (const [, at] of entries) keepsNone(at);
+            for (const [, at] of entries) {
+                if (heard.keepsNoList) keepsNone(at);
+                if (heard.joined) delete at.noMemberUntil;
+            }
             await AsyncStorage.setItem(storeKey, JSON.stringify(record));
-        } catch (e) {
-            console.warn('[blocklist] Could not forget what a community that keeps no list held; the next refusal there does', e);
-        }
-    };
-    const run = syncing.then(forget, forget);
-    syncing = run;
-    return run;
+        });
+    } catch (e) {
+        console.warn('[blocklist] Could not write down what the phone heard of a community; the next answer there does', e);
+    }
+}
+
+/**
+ * Whether `community` (a saved address: another community this phone holds, carrying an across chat) is owed a change now,
+ * by the sync's own plan ({@link owes}, {@link nextChange}): one rule with the background sync's, so the latest of a block
+ * and an unblock wins at each community, whichever round brings it there. An unblock, of a person this phone put on its list
+ * there (or sent, its answer lost) whom the member has since unblocked, the unblock's own request at the tap not having
+ * reached it (triage 23 Nov item 43); a block of a person the member blocks whom its answers don't show it holds: one whose
+ * answer never came (no connection, a timeout, the minute's limit), or one never tried there, made while it was off the
+ * phone (review of #3372, N3). The round of that community's across mail sends it ({@link syncBlocksAt};
+ * utils/outside-chat-live.ts, #3310 r3 review F1), signed for that community's name and on its own queue, as soon as that
+ * round runs, before the next of the rounds that reach every held community ({@link syncBlocks}). A community waited for
+ * after a refusal is owed nothing the plan would hold back (its blocks for a day after it refused one; everything after a
+ * refused unblock, a "no member" answer, or no block list), so its round asks nothing of it. False on a guest's look, with
+ * no account, or on any failure.
+ */
+export async function blocksOwedAt(community: string): Promise<boolean> {
+    try {
+        const owner = await accountOnPhone();
+        const at = owner ? await communityToSyncAt(community) : null;
+        if (!owner || !at) return false;
+        return await serially(() => owes(owner, at));
+    } catch {
+        return false;
+    }
 }
 
 /** Whether a record's address is `community`'s: the same, whatever its case and trailing slash. */
@@ -647,9 +1525,12 @@ function parseCommunityBlocks(raw: string | null): Record<string, BlocksAt> {
         const out: Record<string, BlocksAt> = {};
         for (const [community, value] of Object.entries(parsed as Record<string, Partial<BlocksAt> | null>)) {
             if (!value || typeof value !== 'object') continue;
-            out[community] = { on: keysIn(value.on), sent: keysIn(value.sent) };
+            out[community] = { on: keysIn(value.on), sent: keysIn(value.sent), asked: keysIn(value.asked) };
             if (typeof value.waitUntil === 'number') out[community].waitUntil = value.waitUntil;
             if (typeof value.addsWaitUntil === 'number') out[community].addsWaitUntil = value.addsWaitUntil;
+            if (typeof value.noMemberUntil === 'number') out[community].noMemberUntil = value.noMemberUntil;
+            const seen = keysIn(value.seen).filter(k => MEMBER_KEY.test(k));
+            if (seen.length > 0) out[community].seen = seen;
         }
         return out;
     } catch {

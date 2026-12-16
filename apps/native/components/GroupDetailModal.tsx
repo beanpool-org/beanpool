@@ -28,9 +28,12 @@ import {
 import { MAKE_OBSERVER_MEMBER_FIRST, GROUP_CLOSED_NOTE, groupClosedShown, groupDescriptionShown, groupNameShown, inCapitalsOf, t, word, bundledGroupEmblem, type GroupPerson, type WordKey } from '@beanpool/core';
 import { useIdentity } from '../app/IdentityContext';
 import { PlaceCircleCard } from './PlaceCircleCard';
+import { ForumLinkedTopics } from './forum/ForumLinks';
 import { MemberAvatar } from './MemberAvatar';
 import { AvatarPickerSheet } from './AvatarPickerSheet';
 import { GroupSuccessionPanel } from './GroupSuccessionPanel';
+import { GroupInvitedList } from './GroupInvitedList';
+import { GroupGuestsList } from './GroupGuestsList';
 import { GroupDecisions } from './EnterpriseDecisions';
 import { Sentence } from './Sentence';
 import { buildRosterView, rosterHeading } from '../utils/group-roster';
@@ -89,6 +92,8 @@ export function GroupDetailModal({
     const [actionLoading, setActionLoading] = useState(false);
     const [members, setMembers] = useState<GroupMemberItem[]>([]);
     const [rosterRefused, setRosterRefused] = useState(false);
+    // Counts the times the roster was read, so "Invited, not joined yet" reads again with it (a join moves a person out of it).
+    const [rosterReads, setRosterReads] = useState(0);
     const [groupData, setGroupData] = useState<GroupItem | null>(group);
     const [showPolicyPicker, setShowPolicyPicker] = useState(false);
     const [pickingPicture, setPickingPicture] = useState(false);
@@ -104,6 +109,7 @@ export function GroupDetailModal({
                 // No roster this time (the node busy, or offline): keep the one on screen.
                 if (data.members) setMembers(data.members);
                 setRosterRefused(data.rosterRefused === true);
+                setRosterReads(n => n + 1);
             }
         } catch (e) {
             console.warn('[GroupDetail] Failed to load:', e);
@@ -519,7 +525,7 @@ export function GroupDetailModal({
             if (roster.handOverBlockedByObservers) {
                 // MAKE_OBSERVER_MEMBER_FIRST's words, after the line that says whose lead it is: one sentence.
                 Alert.alert(
-                    t('Make an Observer a Member First'),
+                    t('Not yet'),
                     t('You are the lead convenor of {group}. Make one of the observers a member first, then hand the lead to them.', { group: groupData.name }),
                 );
                 return;
@@ -793,6 +799,8 @@ export function GroupDetailModal({
                                 <Text style={styles.infoNoticeText} testID="group-closed-note">{groupClosedShown(groupData, t(LINES.closed))}</Text>
                             </View>
                         )}
+                        {/* The forum's topics about this group (forum slice F9): only those this member may read; nothing when none. */}
+                        <ForumLinkedTopics kind="group" id={groupData.id} onLeave={onClose} />
 
                         {/* The group's votes, high on the sheet: a vote's push and Home's line land here. It draws
                             nothing for someone the node doesn't answer, or when there is no vote and none can open. */}
@@ -1000,6 +1008,20 @@ export function GroupDetailModal({
                                     </View>
                                 );
                             })
+                        )}
+
+                        {/* Under the members: who is invited and has not joined, as this member may see it (the node decides). */}
+                        {isMember && !rosterRefused && !closed && (
+                            <GroupInvitedList
+                                groupId={groupData.id}
+                                myPubkey={myPubkey}
+                                reloadKey={rosterReads}
+                                onChanged={() => { if (onMembershipChanged) onMembershipChanged(); }}
+                            />
+                        )}
+                        {/* Guests from other communities in the group's chat (G2); a convenor adds one by their card. */}
+                        {isMember && !rosterRefused && !closed && (
+                            <GroupGuestsList groupId={groupData.id} isConvenor={isConvenor} reloadKey={rosterReads} />
                         )}
 
                         <View style={styles.actionArea}>

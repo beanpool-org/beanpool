@@ -7,6 +7,7 @@
  * node the tap lands Approximate and "Use the exact spot" takes it back; on a local node the tap is the spot, as before.
  */
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+vi.mock('../../components/useKeepCaretVisible', () => ({ useKeepCaretVisible: () => ({ scrollRef: { current: null }, scrollProps: {} }) })); // the real one needs the keyboard library's native side
 import { act, createElement } from 'react';
 import { createRoot, type Root } from 'react-dom/client';
 import { freshEventPin, approximatePin } from '../events';
@@ -30,7 +31,7 @@ vi.mock('react-native', () => {
         return createElement(tag, attrs, children);
     };
     return {
-        Platform: { OS: 'android', select: (o: any) => o.android ?? o.default },
+        Platform: { OS: 'android', select: (o: any) => o.android ?? o.default }, useWindowDimensions: () => ({ width: 390, height: 844, scale: 2, fontScale: 1 }),
         View: el('div'), Text: el('span'), Pressable: el('button'), ScrollView: el('div'), TextInput: () => null,
         Modal: ({ children, visible }: any) => (visible ? createElement('div', null, children) : null),
         ActivityIndicator: () => null,

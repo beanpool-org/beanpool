@@ -1,19 +1,23 @@
 import React, { useState, useEffect, useMemo, useRef } from 'react';
-import { View, Text, Pressable, Modal, FlatList, Image, StyleSheet, Dimensions } from 'react-native';
-import { Image as ExpoImage } from 'expo-image';
+import { View, Text, Pressable, Modal, FlatList, Image, StyleSheet, Dimensions, ScrollView } from 'react-native';
+import { ListPhoto } from './ListPhoto';
 import { router } from 'expo-router';
-import { getMarketplaceTransactions, getPosts, getMyPosts } from '../utils/db';
+import { getMarketplaceTransactions, getPosts, getMyPosts, peerReadCursors } from '../utils/db';
 import { ReviewModal } from './ReviewModal';
 import { MemberAvatar } from './MemberAvatar';
 import { palette } from '../constants/colors';
 import { useTheme, useStyles } from '../app/ThemeContext';
-import { dealsNeedingMe, openDeals, dealStep, dealStateWords, formatDate, listPhotoUrl, t, word, type WordKey } from '@beanpool/core';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
+import { listSheetLayout } from '../utils/bottom-sheet-layout';
+import { billLines, dealsNeedingMe, openDeals, dealStep, dealStateWords, formatDate, formatHundredths, itemDealTitle, notSeenOfDeal, notSeenWords, standingHistoryLine, standingLines, standingLoweredHistoryLine, standingPanel, t, word, type WordKey } from '@beanpool/core';
 import { Sentence } from './Sentence';
+import { LISTING_MOMENT, takeNotifyMoment, useNotifyLine } from './NotifyLine';
 import { ExampleHeader, LocalCommunityMark, LocalCommunitySheet } from './showcase/LocalCommunityMark';
 import { SAMPLE_DEALS_ME, sampleDeals } from './showcase/sample-screens';
 
 const { height: SCREEN_HEIGHT } = Dimensions.get('window');
 const NONE: any[] = [];
+const NO_CURSORS: ReadonlyMap<string, string | null> = new Map();
 
 /** A deal's status on its badge: word() keys, shown through t(); a status this build doesn't know, as the node wrote it. */
 const DEAL_STATUS_WORDS: Readonly<Record<string, WordKey>> = {
@@ -38,7 +42,12 @@ interface MyDealsSheetProps {
     identity: { publicKey: string } | null;
     onClose: () => void;
     /** Optional: which sub-tab to default open to */
-    initialTab?: 'active' | 'pending' | 'history';
+    initialTab?: DealsTab;
+    /**
+     * Your deals → Bills (DESIGN-getting-paid-fable §4), drawn by the screen (components/Bills.tsx BillsTab) where the node's
+     * `bills` switch is on or a door names a bill; handed the sheet's close, as every way forward closes it first. Absent: no tab.
+     */
+    bills?: ((leave: () => void) => React.ReactNode) | null;
     /** False on a community with Beans off (the Market's `showsBeans`): the cards draw no Beans amount. The sheet
      *  still opens there from a link (`dealsTab`), and My Posts lists the member's posts. */
     showsBeans?: boolean;
@@ -48,11 +57,18 @@ interface MyDealsSheetProps {
     preview?: boolean;
 }
 
-export function MyDealsSheet({ visible, identity: ownIdentity, onClose, preview = false, initialTab = 'pending', showsBeans = true }: MyDealsSheetProps) {
+export type DealsTab = 'active' | 'pending' | 'history' | 'bills';
+
+export function MyDealsSheet({ visible, identity: ownIdentity, onClose, preview = false, bills, initialTab = 'pending', showsBeans = true }: MyDealsSheetProps) {
     const identity = preview ? SAMPLE_DEALS_ME : ownIdentity;
+    // Bills where the screen draws them (never in preview: a node with bills has Beans).
+    const billsShown = !preview && !!bills;
     const [markOpen, setMarkOpen] = useState(false);
     const openMark = () => setMarkOpen(true);
     const { colors, theme } = useTheme();
+    // The room the sheet is drawn in, measured: on Android the Modal covers the navigation bar, which the window's height leaves out.
+    const [room, setRoom] = useState(SCREEN_HEIGHT);
+    const sheetLayout = listSheetLayout(room, useSafeAreaInsets());
     // The held and pending cards' tones: light keeps its tints; dark takes the scheme's success and warning tones, with
     // each status line in its tone's ink, so every text on them reads at 4.5:1 or more (my-deals-dark-render.test.ts).
     const isDark = theme === 'dark';
@@ -75,8 +91,6 @@ export function MyDealsSheet({ visible, identity: ownIdentity, onClose, preview 
             borderTopLeftRadius: 24,
             borderTopRightRadius: 24,
             padding: 20,
-            paddingBottom: 40,
-            maxHeight: SCREEN_HEIGHT * 0.75,
             shadowColor: '#000',
             shadowOffset: { width: 0, height: -4 },
             shadowOpacity: 0.1,
@@ -122,16 +136,21 @@ export function MyDealsSheet({ visible, identity: ownIdentity, onClose, preview 
         },
 
         // Tab bar
+        // Each tab is as wide as its words, and the tabs fill the bar; where they don't fit one line (320 dp at 1.3x, a longer
+        // language) they take a second, so a tab's name is never broken inside a word (walk 148: "In Pro / gress").
         tabBar: {
             flexDirection: 'row',
+            flexWrap: 'wrap',
             backgroundColor: colors.surface.subtle,
             borderRadius: 12,
             padding: 4,
             marginBottom: 16,
         },
         tab: {
-            flex: 1,
+            flexGrow: 1,
+            maxWidth: '100%',
             paddingVertical: 10,
+            paddingHorizontal: 4,
             alignItems: 'center',
             justifyContent: 'center',
             borderRadius: 8,
@@ -146,7 +165,7 @@ export function MyDealsSheet({ visible, identity: ownIdentity, onClose, preview 
             shadowRadius: 2,
             elevation: 1,
         },
-        // Wraps inside its third of the bar (a longer name in another language), never past it.
+        // A name longer than the whole bar wraps inside it, never past it.
         tabText: {
             fontSize: 13,
             fontWeight: '700',
@@ -359,10 +378,11 @@ export function MyDealsSheet({ visible, identity: ownIdentity, onClose, preview 
         },
     }));
 
-    const [dealsTab, setDealsTab] = useState<'active' | 'pending' | 'history'>(initialTab);
+    const [dealsTab, setDealsTab] = useState<DealsTab>(initialTab);
     const [historyFilter, setHistoryFilter] = useState<'all' | 'buying' | 'selling'>('all');
     const [heldPosts, setPosts] = useState<any[]>(NONE);
     const [heldTransactions, setTransactions] = useState<any[]>(NONE);
+    const [readCursors, setReadCursors] = useState<ReadonlyMap<string, string | null>>(NO_CURSORS);
     // Whether what is held is Example Valley's. It is drawn only in preview: a preview that turns live while the sheet is
     // open never shows the sample's deals as the member's own, nor lets a live press (a card, Review) reach a sample id
     // (review of #1852, finding 2). Nor, the other way, are the member's own drawn in preview.
@@ -380,6 +400,16 @@ export function MyDealsSheet({ visible, identity: ownIdentity, onClose, preview 
     useEffect(() => {
         if (initialTab) setDealsTab(initialTab);
     }, [initialTab]);
+
+    // Just posted (app/new-listing.tsx lands here on My Posts): the named line "Hear when someone answers." over the list
+    // (slice N2a; core's rule says whether). Never in the preview. Market keeps this sheet mounted and only flips `visible`,
+    // so the line belongs to one visit of My Posts: the sheet closed, or another tab of it, and the line is gone for good.
+    const notify = useNotifyLine(ownIdentity?.publicKey, visible && !preview && dealsTab === 'active');
+    useEffect(() => {
+        if (!visible || preview || dealsTab !== 'active') return;
+        const moment = takeNotifyMoment(LISTING_MOMENT);
+        if (moment) void notify.offer(moment);
+    }, [visible, preview, dealsTab]);
 
     // Each load's answers land only while it is the latest: a load begun before a switch to preview never draws the
     // member's own deals over Example Valley's.
@@ -414,6 +444,24 @@ export function MyDealsSheet({ visible, identity: ownIdentity, onClose, preview 
         }
     };
 
+    // For each request of mine still waiting, the other person's read cursor in our one chat (core notSeenOfDeal, slice N4),
+    // read once the deals are in. Never in preview; none read, nothing said.
+    const myKey = preview ? '' : identity?.publicKey ?? '';
+    const askedPeers = useMemo(() => (!myKey ? '' : transactions
+        .filter((tx: any) => dealStep(tx, myKey).state === 'asked')
+        .map((tx: any) => (tx.buyerPublicKey === myKey ? tx.sellerPublicKey : tx.buyerPublicKey))
+        .sort().join('\n')), [transactions, myKey]);
+    useEffect(() => {
+        setReadCursors(NO_CURSORS);
+        if (!visible || !myKey || !askedPeers) return;
+        let live = true;
+        Promise.resolve()
+            .then(() => peerReadCursors(myKey, askedPeers.split('\n')))
+            .then((cursors) => { if (live) setReadCursors(cursors); })
+            .catch(() => { /* no cursor: no line */ });
+        return () => { live = false; };
+    }, [visible, myKey, askedPeers]);
+
     // ⚡ Bolt: Group active/requested transactions by postId into a 1:N Map for O(1) lookups without array scans
     const activeTxsByPostId = useMemo(() => {
         const map = new Map<string, any[]>();
@@ -429,6 +477,11 @@ export function MyDealsSheet({ visible, identity: ownIdentity, onClose, preview 
         }
         return map;
     }, [transactions]);
+    // A one-off listing a standing deal took stays off the board ('pending') while the deal runs, yet nothing is held in
+    // trust: each period is paid at its start (DESIGN-standing-deals-upfront-fable §1, §3). Its card says 🔁 STANDING.
+    const standingPostIds = useMemo(() => new Set(transactions
+        .filter(t => !!t.standingId && (t.standingPhase === 'paid' || t.standingPhase === 'short'))
+        .map(t => t.postId)), [transactions]);
 
     // ── Data derivation ──
     const myPosts = posts.filter(p => {
@@ -500,12 +553,28 @@ export function MyDealsSheet({ visible, identity: ownIdentity, onClose, preview 
             const isPending = item.status === 'pending';
             const isRequested = item.status === 'requested';
             const step = dealStep(item, identity?.publicKey || '');
-            const needsReview = isCompleted && ((isBuyer && !item.ratedByBuyer) || (!isBuyer && !item.ratedBySeller));
+            // A standing deal still running, on its current period's row (DESIGN-standing-deals-fable §2.2): one card with
+            // 🔁 STANDING and its panel's line (the payer's short-funds warning, with the end of its week), as on the web.
+            const standing = dealsTab === 'pending' ? standingPanel(item, identity?.publicKey || '', (iso) => formatDate(new Date(iso), 'day-month')) : null;
+            // Core's rule: a standing deal asks for one review, on its first period (design §3).
+            const needsReview = !standing && isCompleted && step.state === 'done-to-review';
+            // An ended standing deal's History line: stopped in the grace, or its grace run out (amendment §1, §2); else a period
+            // paid at less than the price by agreement, in the Ledger memo's words (DESIGN-getting-paid-fable §3.2), as on the web.
+            const historyLine = dealsTab === 'history'
+                ? (standingHistoryLine(item, identity?.publicKey || '', (iso) => formatDate(new Date(iso), 'day-month'))
+                    ?? standingLoweredHistoryLine(item, transactions, identity?.publicKey || ''))
+                : null;
             const partnerPubkey = isBuyer ? item.sellerPublicKey : item.buyerPublicKey;
             // No card held for the partner yet (a community that says `membersOnDemand`): the key's first 8 characters,
             // never a blank after "From " (DESIGN-global-members-by-area §2.4).
             const partnerCallsign = (isBuyer ? item.sellerCallsign : item.buyerCallsign) || (partnerPubkey || '').slice(0, 8);
             const partnerAvatar = isBuyer ? item.sellerAvatar : item.buyerAvatar;
+            const notSeenText = !preview && dealsTab === 'pending' && !standing ? notSeenWords(notSeenOfDeal({
+                asked: step.state === 'asked',
+                chat: !!partnerPubkey && readCursors.has(partnerPubkey),
+                createdAt: item.createdAt,
+                peerReadAt: partnerPubkey ? readCursors.get(partnerPubkey) : null,
+            }, Date.now()), (isBuyer ? item.sellerCallsign : item.buyerCallsign) || null) : null;
 
             const card = (
                 <View testID={`deal-card-${item.id}`} style={[
@@ -513,40 +582,72 @@ export function MyDealsSheet({ visible, identity: ownIdentity, onClose, preview 
                     !isCompleted && !isPending && !isRequested && { opacity: 0.5 },
                     isPending && heldTone,
                 ]}>
-                    {item.coverImage && typeof item.coverImage === 'string' && item.coverImage.trim() !== '' && item.coverImage !== 'null' && item.coverImage !== 'undefined' ? (
-                        <ExpoImage source={{ uri: listPhotoUrl(item.coverImage) }} style={styles.dealThumb} contentFit="cover" cachePolicy="memory-disk" transition={150} />
-                    ) : (
-                        <View style={[styles.dealThumb, styles.dealThumbFallback]}>
-                            <Text style={{ fontSize: 24, opacity: 0.5 }}>{isBuyer ? '🛒' : '🏷️'}</Text>
-                        </View>
-                    )}
+                    <ListPhoto
+                        photo={item.coverImage && typeof item.coverImage === 'string' && item.coverImage.trim() !== '' && item.coverImage !== 'null' && item.coverImage !== 'undefined' ? item.coverImage : null}
+                        style={styles.dealThumb}
+                        contentFit="cover"
+                        cachePolicy="memory-disk"
+                        fallback={(
+                            <View style={[styles.dealThumb, styles.dealThumbFallback]}>
+                                <Text style={{ fontSize: 24, opacity: 0.5 }}>{isBuyer ? '🛒' : '🏷️'}</Text>
+                            </View>
+                        )}
+                    />
                     <View style={{ flex: 1, padding: 12, justifyContent: 'space-between', minHeight: 96 }}>
                         {/* Badge, date and Beans side by side, wrapping where they don't fit (320 dp at 1.3x text): the amount
                             keeps the right edge and never shrinks, so it drops to its own line whole instead of being pushed
                             off the card by the date. */}
                         <View testID={`deal-top-${item.id}`} style={{ flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', columnGap: 6, rowGap: 2 }}>
+                            {/* A standing deal's row out of trust (short: the period last settled) is no finished deal: its card
+                                says 🔁 STANDING only, never COMPLETED (round 2 of #3000), as on the web. */}
+                            {!(standing && !isPending) && (
                             <View style={[styles.statusBadge, isCompleted && styles.statusCompleted]}>
                                 <Text style={[styles.statusText, isCompleted && styles.statusTextCompleted]}>
                                     {dealStatusWords(item.status)}
                                 </Text>
                             </View>
+                            )}
+                            {!!standing && (
+                                <View testID={`standing-chip-${item.id}`} style={[styles.statusBadge, styles.statusCompleted]}>
+                                    <Text style={[styles.statusText, styles.statusTextCompleted]}>{standingLines.chip()}</Text>
+                                </View>
+                            )}
                             <Text style={styles.dateText}>
                                 {dealDate(item.createdAt)}
                             </Text>
+                            {/* What the deal holds, whole hundredths, as formatHundredths writes it ("—" for no figure). */}
                             {showsBeans && (
                             <View testID={`deal-amount-${item.id}`} style={{ flexDirection: 'row', alignItems: 'center', marginLeft: 'auto', flexShrink: 0 }}>
                                 <Text style={[styles.creditAmount, { color: isBuyer ? colors.feedback.danger.fg : colors.brand.primary }]} numberOfLines={1}>
-                                    {isBuyer ? '- ' : '+ '}{item.credits}
+                                    {isBuyer ? '- ' : '+ '}{formatHundredths(item.amount_c)}
                                 </Text>
                                 <Image source={require('../assets/images/bean.png')} style={styles.beanIcon} />
                             </View>
                             )}
                         </View>
-                        <Text style={styles.dealTitle} numberOfLines={1}>{item.postTitle}</Text>
+                        {/* A per-item deal says how many (DESIGN-per-item-price-fable.md §2.3): "3 × Solar Panels". */}
+                        <Text style={styles.dealTitle} numberOfLines={1}>{item.postTitle ? itemDealTitle(item, item.postTitle) : item.postTitle}</Text>
                         {dealsTab === 'pending' && (
-                            <Text style={styles.dealStateText} numberOfLines={1}>
-                                {dealStateWords(step, partnerCallsign)}
+                            <Text testID={`deal-state-${item.id}`} accessibilityRole={standing?.warning ? 'alert' : undefined}
+                                style={[styles.dealStateText, standing?.warning && { color: colors.feedback.warning.fg, fontWeight: '800' }]}
+                                numberOfLines={standing ? 3 : undefined}>
+                                {standing ? standing.status : dealStateWords(step, partnerCallsign)}
                             </Text>
+                        )}
+                        {/* My request still waiting, and the other person not in our chat since I made it (core notSeenOfDeal,
+                            slice N4): "Not seen yet." after a day, the other way after 3. The same for everyone: only the tick's cursor. */}
+                        {notSeenText && (
+                            <Text testID={`deal-not-seen-${item.id}`} style={[styles.dealStateText, { color: colors.text.secondary }]}>{notSeenText}</Text>
+                        )}
+                        {/* The payer's open ask to pay less, for either side (DESIGN-getting-paid-fable §3.2): its line only; the card
+                            opens the listing, where Answer and Take it back are (small cards open the item), as on the web. */}
+                        {!!standing?.askLine && (
+                            <Text testID={`deal-ask-${item.id}`} style={[styles.dealStateText, { color: colors.text.body, fontWeight: '700' }]} numberOfLines={3}>
+                                {standing.askLine}
+                            </Text>
+                        )}
+                        {historyLine && (
+                            <Text testID={`deal-history-${item.id}`} style={styles.dealStateText}>{historyLine}</Text>
                         )}
                         <View style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', marginTop: 2 }}>
                             <View style={{ flexDirection: 'row', alignItems: 'center', gap: 6, flex: 1 }}>
@@ -555,7 +656,8 @@ export function MyDealsSheet({ visible, identity: ownIdentity, onClose, preview 
                                     <Sentence text={isBuyer ? t('From {name}') : t('To {name}')} parts={{ name: <Text style={styles.partnerName}>{partnerCallsign}</Text> }} />
                                 </Text>
                             </View>
-                            {isCompleted && (
+                            {/* Review (or Edit a review) is for a finished deal; a standing one still running has neither, as on the web. */}
+                            {isCompleted && !standing && (
                                 needsReview ? (
                                     <Pressable
                                         accessibilityRole="button"
@@ -606,7 +708,9 @@ export function MyDealsSheet({ visible, identity: ownIdentity, onClose, preview 
         // Action Required is drawn bold.
         let actionRequired = false;
 
-        if (item.status === 'pending' || relatedTx?.status === 'pending') {
+        if (item.status === 'pending' && relatedTx?.status !== 'pending' && standingPostIds.has(item.id)) {
+            displayStatusText = standingLines.chip();
+        } else if (item.status === 'pending' || relatedTx?.status === 'pending') {
             displayStatusText = t('🤝 Held in Trust');
             highlightStyle = heldTone;
             if (isDark) statusInk = colors.feedback.success.fg;
@@ -626,13 +730,17 @@ export function MyDealsSheet({ visible, identity: ownIdentity, onClose, preview 
         return (
             <Pressable accessibilityRole="button" onPress={preview ? openMark : () => { onClose(); router.push(`/post/${item.id}`); }}>
                 <View testID={`deal-card-${item.id}`} style={[styles.dealCard, highlightStyle, item.status === 'paused' && styles.dealCardPaused]}>
-                    {coverImage && typeof coverImage === 'string' && coverImage.trim() !== '' && coverImage !== 'null' && coverImage !== 'undefined' ? (
-                        <ExpoImage source={{ uri: listPhotoUrl(coverImage) }} style={styles.dealThumb} contentFit="cover" cachePolicy="memory-disk" transition={150} />
-                    ) : (
-                        <View style={[styles.dealThumb, styles.dealThumbFallback]}>
-                            <Text style={{ fontSize: 24, opacity: 0.5 }}>📦</Text>
-                        </View>
-                    )}
+                    <ListPhoto
+                        photo={coverImage && typeof coverImage === 'string' && coverImage.trim() !== '' && coverImage !== 'null' && coverImage !== 'undefined' ? coverImage : null}
+                        style={styles.dealThumb}
+                        contentFit="cover"
+                        cachePolicy="memory-disk"
+                        fallback={(
+                            <View style={[styles.dealThumb, styles.dealThumbFallback]}>
+                                <Text style={{ fontSize: 24, opacity: 0.5 }}>📦</Text>
+                            </View>
+                        )}
+                    />
                     <View style={{ flex: 1, padding: 12, justifyContent: 'center', minHeight: 96 }}>
                         <View style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', marginBottom: 4 }}>
                             <View style={{ flexDirection: 'row', alignItems: 'center', gap: 6 }}>
@@ -643,10 +751,11 @@ export function MyDealsSheet({ visible, identity: ownIdentity, onClose, preview 
                                     <View style={styles.pausedBadge}><Text style={styles.pausedBadgeText}>{t('⏸ PAUSED')}</Text></View>
                                 )}
                             </View>
+                            {/* The listing's price, whole hundredths: none sent reads "?", as it always did; one that isn't whole hundredths "—". */}
                             {showsBeans && (
                             <View style={{ flexDirection: 'row', alignItems: 'center' }}>
                                 <Text style={styles.creditAmount} numberOfLines={1}>
-                                    {item.credits ?? '?'}
+                                    {item.price_c === undefined ? '?' : formatHundredths(item.price_c)}
                                 </Text>
                                 <Image source={require('../assets/images/bean.png')} style={styles.beanIcon} />
                             </View>
@@ -662,8 +771,8 @@ export function MyDealsSheet({ visible, identity: ownIdentity, onClose, preview 
 
     return (
         <Modal visible={visible} transparent animationType="slide">
-            <Pressable accessibilityRole="button" accessibilityLabel={t('Close')} style={styles.overlay} onPress={onClose}>
-                <Pressable accessibilityRole="button" style={styles.sheet} onPress={e => e.stopPropagation()}>
+            <Pressable accessibilityRole="button" accessibilityLabel={t('Close')} style={styles.overlay} onPress={onClose} onLayout={e => setRoom(e.nativeEvent.layout.height)}>
+                <Pressable accessibilityRole="button" style={[styles.sheet, sheetLayout]} onPress={e => e.stopPropagation()} testID="deals-sheet">
                     {/* Handle bar */}
                     <View style={styles.handleBar} />
 
@@ -679,12 +788,13 @@ export function MyDealsSheet({ visible, identity: ownIdentity, onClose, preview 
                     </View>
 
                     {/* Tab bar */}
-                    <View style={styles.tabBar}>
+                    <View style={styles.tabBar} testID="deals-tabs">
                         {[
                             { id: 'pending' as const, label: t('In Progress'), badge: pendingCount },
                             { id: 'active' as const, label: t('My Posts') },
                             { id: 'history' as const, label: t('History') },
-                        ].map(tab => (
+                            ...(billsShown ? [{ id: 'bills' as const, label: billLines.tab() }] : []),
+                        ].map((tab: { id: DealsTab; label: string; badge?: number }) => (
                             <Pressable
                                 accessibilityRole="button"
                                 accessibilityState={{ selected: dealsTab === tab.id }}
@@ -723,7 +833,12 @@ export function MyDealsSheet({ visible, identity: ownIdentity, onClose, preview 
                         </View>
                     )}
 
-                    {/* List */}
+                    {/* List; Bills is the screen's (components/Bills.tsx BillsTab), read from the node as it opens. */}
+                    {dealsTab === 'bills' && bills && !preview ? (
+                        <ScrollView contentContainerStyle={{ paddingBottom: 24 }} keyboardShouldPersistTaps="handled" testID="deals-bills">
+                            {bills(onClose)}
+                        </ScrollView>
+                    ) : (
                     <FlatList
                         data={listData}
                         keyExtractor={item => item.id}
@@ -738,7 +853,7 @@ export function MyDealsSheet({ visible, identity: ownIdentity, onClose, preview 
                                 <LocalCommunityMark variant="strip" feature="escrow" onLeave={onClose} />
                                 <ExampleHeader />
                             </View>
-                        ) : null}
+                        ) : dealsTab === 'active' && notify.view ? <View style={{ paddingHorizontal: 16, paddingTop: 4 }}>{notify.view}</View> : null}
                         ListEmptyComponent={
                             <View style={styles.emptyState}>
                                 <Text style={styles.emptyEmoji}>
@@ -766,6 +881,7 @@ export function MyDealsSheet({ visible, identity: ownIdentity, onClose, preview 
                             </View>
                         }
                     />
+                    )}
                 </Pressable>
             </Pressable>
 

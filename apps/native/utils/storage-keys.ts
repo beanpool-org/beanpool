@@ -1,7 +1,20 @@
 /**
- * AsyncStorage keys shared by modules that must agree on them, kept free of imports so any module (and its tests) can
- * use them without loading React Native.
+ * AsyncStorage keys shared by modules that must agree on them, kept free of React Native so any module (and its tests)
+ * can use them without loading it.
+ *
+ * Every store kept per community goes through the community's record (DESIGN-several-addresses-fable.md §3.1): a key
+ * built from an address asks utils/community-index.ts `communityKeyOf` for the name the community is kept under, and a
+ * store that holds addresses inside its value keys them the same way where it is read and written.
+ * utils/__tests__/community-record-stores.test.ts walks every export here and fails for one that doesn't say how.
  */
+import { communityKeyOf } from './community-index';
+
+/**
+ * This phone's community records, one per community (utils/community-record.ts): `{ v: 1, records }`. The saved things
+ * of each community are kept under its record's `id`, and requests go to its `using`. It goes with the saved list as an
+ * account leaves the phone (utils/account-leaves-phone.ts forgetCommunities).
+ */
+export const COMMUNITY_RECORDS_STORE_KEY = 'beanpool_community_records';
 
 /** The member's choice on notification permissions (utils/notification-permission.ts). Sign Out and Replace wipe it. */
 export const NOTIFICATION_PERMISSION_STORE_KEY = 'beanpool_notification_permission';
@@ -39,11 +52,25 @@ export const BRING_LISTINGS_STORE_KEY = 'beanpool_bring_listings';
  */
 export const SHOWN_ON_GLOBAL_STORE_KEY = 'beanpool_shown_on_global';
 
+/**
+ * The listings a member asked to join a community from, by a copy on the global community, each kept until that yes is
+ * joined (utils/listing-after-join.ts). Sign Out wipes them (utils/identity.ts wipeIdentityScopedStorage).
+ */
+export const LISTING_AFTER_JOIN_STORE_KEY = 'beanpool_listing_after_join';
+
 /** The key that has ticked "Take questions" on this phone (utils/global-requests.ts). Sign Out wipes it. */
 export const QUESTIONS_OPENED_STORE_KEY = 'beanpool_questions_opened';
 
 /** A town typed in "Find your community" (utils/typed-place.ts): where the member lives, roughly. Sign Out wipes it. */
 export const TYPED_PLACE_STORE_KEY = 'beanpool_find_typed_place';
+
+/**
+ * The community this phone last picked for "Beside my name on the worldwide forum" (utils/forum-label.ts): `{ member, key,
+ * community }`, the forum's directory key for it beside the record key it is kept under (community-index.ts communityKeyOf),
+ * so Settings ticks it and the note is renewed at its `using` on any later visit, when its record has no server key yet.
+ * Names the member: Sign Out wipes it (utils/identity.ts wipeIdentityScopedStorage).
+ */
+export const FORUM_LABEL_PICK_STORE_KEY = 'beanpool_forum_label_at';
 
 /** The member's one profile copy (utils/canonical-profile.ts). Sign Out wipes it (utils/identity.ts wipeIdentityScopedStorage). */
 export const CANONICAL_PROFILE_STORE_KEY = 'beanpool_canonical_profile';
@@ -76,12 +103,32 @@ export function blockedUsersStoreKey(publicKey: string): string {
 
 /**
  * Which of one account's blocks this phone has put on each community's own list for it (utils/blocklist.ts `syncBlocks`):
- * an object, community address → `{ on, sent, waitUntil? }`. Kept with {@link blockedUsersStoreKey}, the list it
+ * an object, community address → `{ on, sent, asked, waitUntil? }`. Kept with {@link blockedUsersStoreKey}, the list it
  * describes, when the account leaves the phone, so the same account restored here still takes off a community's list
  * the blocks it lifted; never read for another account.
  */
 export function communityBlocksStoreKey(publicKey: string): string {
     return `beanpool_community_blocks:${publicKey.toLowerCase()}`;
+}
+
+/**
+ * The keys one blocked person is known by on one account's block list, as the community's answers said (utils/blocklist.ts
+ * `reconcile`: every change's answer and every read): an object, a key a re-key put in place of others → those others. One person, one block: an
+ * unblock of any of their keys lifts them all, and Settings shows them once. Kept with {@link blockedUsersStoreKey}, the
+ * list it describes, when the account leaves the phone; never read for another account.
+ */
+export function blockedKeyChainsStoreKey(publicKey: string): string {
+    return `beanpool_blocked_key_chains:${publicKey.toLowerCase()}`;
+}
+
+/**
+ * The blocks and unblocks one account made on this phone, in the order it made them (utils/blocklist.ts): an object,
+ * `{ next, of }`, each key the member blocked or unblocked → its latest change and that change's place in the order. The
+ * list {@link blockedUsersStoreKey} is what these say, person by person, as the community names their keys. Kept with
+ * that list when the account leaves the phone; never read for another account.
+ */
+export function blockChangesStoreKey(publicKey: string): string {
+    return `beanpool_block_changes:${publicKey.toLowerCase()}`;
 }
 
 /** Every {@link messageRequestsStoreKey} key starts with this. */
@@ -99,6 +146,19 @@ export function messageRequestsStoreKey(publicKey: string, file: string): string
     return `${MESSAGE_REQUESTS_STORE_PREFIX}${publicKey.toLowerCase()}:${file}`;
 }
 
+/** Every {@link messageRequestsSeenStoreKey} key starts with this. */
+export const MESSAGE_REQUESTS_SEEN_STORE_PREFIX = 'beanpool_message_requests_seen:';
+
+/**
+ * How far one account had opened Chat's Message requests list in one community file (core dm-requests.ts RequestsSeen,
+ * JSON): the row's red dot shows while something newer waits (Marty, 19 Nov 2026). Times and counts (with the addresses of
+ * the phone's other communities where requests waited), nothing of who wrote. Per (account, file), as the list it marks is; Sign Out and Replace wipe every one by
+ * {@link MESSAGE_REQUESTS_SEEN_STORE_PREFIX} (utils/identity.ts wipeIdentityScopedStorage).
+ */
+export function messageRequestsSeenStoreKey(publicKey: string, file: string): string {
+    return `${MESSAGE_REQUESTS_SEEN_STORE_PREFIX}${publicKey.toLowerCase()}:${file}`;
+}
+
 /**
  * The key each of one account's direct messages in one community file is sealed to, as this phone pinned it
  * (utils/dm-peer-pins.ts): `{ pins }`, conversation id lower-cased → pin. One value per (account, file), so no community's
@@ -109,6 +169,16 @@ export function messageRequestsStoreKey(publicKey: string, file: string): string
  */
 export function dmPeerPinsStoreKey(publicKey: string, file: string): string {
     return `beanpool_dm_peer_pins:${publicKey.toLowerCase()}:${file}`;
+}
+
+/**
+ * The keys one account marked as verified on this phone (utils/dm-verified-keys.ts, DESIGN-s7-blocks-verified-everywhere §3.2):
+ * `{ keys: { <key>: <date> } }`. One per account, outside every community's file: a chat in any community is verified
+ * exactly when the key it is sealed to is here. Written only by the member's own taps; no sync, carry or community reset
+ * touches it. Kept when the account leaves the phone, as its block list is, and never read for another account.
+ */
+export function dmVerifiedKeysStoreKey(publicKey: string): string {
+    return `beanpool_dm_verified_keys:${publicKey.toLowerCase()}`;
 }
 
 /**
@@ -149,6 +219,18 @@ export function dmLinesAtUpdateStoreKey(publicKey: string, file: string): string
     return `beanpool_dm_lines_at_update:${publicKey.toLowerCase()}:${file}`;
 }
 
+/** Every {@link groupUnsentStoreKey} key starts with this: Sign Out and Replace wipe them (utils/identity.ts). */
+export const GROUP_UNSENT_STORE_PREFIX = 'beanpool_group_unsent:';
+
+/**
+ * The group's and enterprise's chat lines one account wrote in one community file that its node never took, by chat
+ * (utils/group-unsent.ts): shown again as not delivered after a relaunch, with Resend and Discard. `file`: the name db.ts
+ * opens the community under.
+ */
+export function groupUnsentStoreKey(publicKey: string, file: string): string {
+    return `${GROUP_UNSENT_STORE_PREFIX}${publicKey.toLowerCase()}:${file}`;
+}
+
 /**
  * Every key above kept per (account, community file): what goes with a community's copy when it moves to its new address
  * (utils/community-copy-carry.ts). A new key per account and file belongs here too, with its add-only way into a value
@@ -158,7 +240,7 @@ export function dmLinesAtUpdateStoreKey(publicKey: string, file: string): string
  */
 export const PER_FILE_STORE_KEYS: readonly ((publicKey: string, file: string) => string)[] = [
     dmPeerPinsStoreKey, dmPeerPinsSetAsideStoreKey, dmConversationsSeenStoreKey, dmConversationsSeenSetAsideStoreKey, dmLinesAtUpdateStoreKey,
-    messageRequestsStoreKey,
+    messageRequestsStoreKey, messageRequestsSeenStoreKey, groupUnsentStoreKey,
 ];
 
 /**
@@ -298,10 +380,12 @@ export function vaultConnectWantedStoreKey(publicKey: string): string {
 }
 
 /**
- * What this phone knows about a key vault copy for one account: '1' kept (it deposited one, restored the account from
- * one, or a status read listed one), '0:<ms>' none (a status read listed none, at that time), absent unknown (a restore
- * with the 12 words clears it). The app-open check and the Settings banner skip only a "none" less than a week old
- * (utils/vault.ts `vaultCopyKnowledge`, `VAULT_NONE_KEPT_MS`).
+ * What this phone knows about a key vault copy for one account: '1' a sign-in's copy kept (it deposited one for a sign-in,
+ * restored the account from one, or a status read listed one), 'c' only the half kept for a community's admins (a
+ * community deposit, or a status read listing community copies alone), '0:<ms>' none (a status read listed none, at that
+ * time), absent unknown (a restore with the 12 words clears it). Both '1' and 'c' are "kept" for what is still there to
+ * remove or ask about (utils/vault.ts `vaultCopyKnowledge`); only '1' is a way back (`vaultSignInCopyKnown`). The app-open
+ * check and the Settings banner skip only a "none" less than a week old (`VAULT_NONE_KEPT_MS`).
  */
 export function vaultCopyKnownStoreKey(publicKey: string): string {
     return `beanpool_vault_copy_known:${publicKey.toLowerCase()}`;
@@ -347,6 +431,14 @@ export function copyListsCommunitiesStoreKey(publicKey: string): string {
     return `beanpool_copy_lists_communities:${publicKey.toLowerCase()}`;
 }
 
+/**
+ * A "words_kept" say-so (utils/words-kept.ts) that didn't reach the account yet: the community's address it is owed to.
+ * Sent again at the next Home landing there, then removed.
+ */
+export function wordsKeptOwedStoreKey(publicKey: string): string {
+    return `beanpool_words_kept_owed:${publicKey.toLowerCase()}`;
+}
+
 /** The last time the "one way back" card asked the global community about this account, and its answer (one-way-back.ts). */
 export function oneWayBackAskedStoreKey(publicKey: string): string {
     return `beanpool_one_way_back_asked:${publicKey.toLowerCase()}`;
@@ -361,7 +453,18 @@ export function oneWayBackAskedStoreKey(publicKey: string): string {
  */
 export const HOME_STORE_PREFIX = 'beanpool_home:';
 
-const homeCommunity = (url: string) => url.trim().replace(/\/+$/, '').toLowerCase();
+/** The community a Home key is kept under: its record's name (community-index.ts), in one spelling. */
+const homeCommunity = (url: string) => communityKeyOf(url).trim().replace(/\/+$/, '').toLowerCase();
+
+/**
+ * BeanPool's part of Home's welcome, seen once per phone (scratch/fable-design/DESIGN-onboarding-home-landing-fable.md §4.3,
+ * slice S5): the community whose Home first drew the WELCOME TO BEANPOOL! tile for this account here, named in the value
+ * through the community's record (utils/welcome-part.ts), so a second community on the same phone shows only its own
+ * welcome. A Home key, so it leaves with the account; lost with the app's data, which only shows the tile once more.
+ */
+export function homeWelcomePartStoreKey(publicKey: string): string {
+    return `${HOME_STORE_PREFIX}welcome-part:${publicKey.toLowerCase()}`;
+}
 
 export function homeAnswerStoreKey(publicKey: string, url: string): string {
     return `${HOME_STORE_PREFIX}answer:${publicKey.toLowerCase()}:${homeCommunity(url)}`;
@@ -413,10 +516,6 @@ export function homeHintStoreKey(publicKey: string): string {
     return `${HOME_STORE_PREFIX}hint:${publicKey.toLowerCase()}`;
 }
 
-/** The one-time line "Home now starts with fewer cards" (CARD-FRAME §2.6), per account, like the hint. */
-export function homeFewerStoreKey(publicKey: string): string {
-    return `${HOME_STORE_PREFIX}fewer:${publicKey.toLowerCase()}`;
-}
 
 /**
  * The Tips card's record, per account (@beanpool/core home-tips.ts `TipsRecord`: the tips seen, the one on the card and

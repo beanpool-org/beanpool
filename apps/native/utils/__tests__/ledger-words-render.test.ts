@@ -3,7 +3,7 @@
  * The Ledger tab and its info sheets in the member's language (words slice S3, sweep B8): app/(tabs)/ledger.tsx rendered
  * for real inside the real LanguageProvider, with what only the Ledger draws drawn for real too: the frozen card's and
  * the bar's lines (utils/credit-line-card.ts), the rows' holds and dates, Example Valley's rows in preview, and every
- * sheet it opens (Trust & Reputation, Credit Slider Info, Available Balance, System Circulation) with their frame
+ * sheet it opens (Trust & Reputation, Your Beans and your credit line, Available Balance, System Circulation) with their frame
  * (components/InfoModal.tsx). The sheets nothing on the Ledger opens (Pricing & Fees, Your deals & Trust Hold, Invites &
  * Vouching) are rendered on their own. React Native's host components are plain tags carrying their accessibility props,
  * placeholders and the layout props the 320 dp checks read; the node client answers a member's ledger.
@@ -138,7 +138,7 @@ vi.mock('../../components/showcase/LocalCommunityMark', () => ({
 vi.mock('../../components/MemberAvatar', () => ({ MemberAvatar: () => createElement('span', { 'data-avatar': 'true' }) }));
 vi.mock('../../components/TrustBadge', () => ({ TrustBadge: ({ level }: { level: string }) => createElement('span', { 'data-badge': level }) }));
 
-import { BLOCKED_BEANS_NOTE, CIRCULATION_FREE_BEANS, SAMPLE_COMMUNITY, TIER_LEVELS, formatNumber, pseudoLocalise, setLanguage, type UiLang } from '@beanpool/core';
+import { BLOCKED_BEANS_NOTE, CIRCULATION_FREE_BEANS, CREDIT_SHEET_PARTS, SAMPLE_COMMUNITY, TIER_LEVELS, creditSheet, formatHundredths, formatNumber, pseudoLocalise, setLanguage, type UiLang } from '@beanpool/core';
 import { DrawnInLanguage, LanguageProvider } from '../../components/LanguageProvider';
 import { LanguageRow } from '../../components/LanguagePicker';
 import { PricingInfoModal } from '../../components/info-content/PricingInfoModal';
@@ -151,23 +151,26 @@ const NODE = 'https://mullum.example';
 const OFFER_ID = '123e4567-e89b-12d3-a456-426614174000';
 const DAY = Date.UTC(2026, 9, 3, 12);
 
-/** A Resident with 1200 Beans: spending paused below what one live offer unlocks, the known part of the line frozen. */
+/**
+ * A Resident with 1200 Beans: spending paused below what one live offer unlocks, the known part of the line frozen. Every
+ * figure is whole hundredths of a Bean, as getBalance answers them (db.ts: the node's `*_c` fields).
+ */
 const RESIDENT = {
-    balance: 1200, floor: -200, usableFloor: -150, liveOffers: 1, activated: true, frozen: true, creditFrozen: false, knownFrozen: true, knownGrant: 50,
-    tier: { name: 'Resident', emoji: '🏠' }, tierCredit: 200, earnedCredit: 150, qualifiedValue: 300, avgRating: 4.5, reviewCount: 3, commons: 12.5,
+    balance_c: 120000, floor_c: -20000, usableFloor_c: -15000, liveOffers: 1, activated: true, frozen: true, creditFrozen: false, knownFrozen: true, knownGrant_c: 5000,
+    tier: { name: 'Resident', emoji: '🏠' }, tierCredit_c: 20000, earnedCredit_c: 15000, qualifiedValue_c: 30000, avgRating: 4.5, reviewCount: 3, commons_c: 1250,
     trustStats: { uniquePartners: 4 },
 };
-/** The rows getTransactions answers: holds (to, from, no title), a project, Beans from someone blocked, an offer link. */
+/** The rows getTransactions answers (amount_c: whole hundredths): holds (to, from, no title), a project, Beans from someone blocked, an offer link. */
 const ROWS = [
-    { id: 't1', type: 'debit', amount: 30, peer: 'Held in Trust: Fix the gate (to Mia)', held: { title: 'Fix the gate', counterparty: 'Mia', toCounterparty: true }, projectWallet: false, peerPubkey: 'escrow_1', memo: 'Fresh eggs', timestamp: '03/10/2026', at: DAY },
-    { id: 't2', type: 'credit', amount: 12, peer: 'Held in Trust: Bike repair (from Mia)', held: { title: 'Bike repair', counterparty: 'Mia', toCounterparty: false }, projectWallet: false, peerPubkey: 'escrow_2', memo: '', timestamp: '03/10/2026', at: DAY },
-    { id: 't3', type: 'debit', amount: 5, peer: 'Held in Trust', held: { title: null, counterparty: null, toCounterparty: false }, projectWallet: false, peerPubkey: 'escrow_3', memo: '', timestamp: '03/10/2026', at: DAY },
-    { id: 't4', type: 'debit', amount: 25, peer: 'Project Wallet', held: null, projectWallet: true, peerPubkey: 'project_9', memo: 'Community garden', timestamp: '03/10/2026', at: DAY },
-    { id: 't5', type: 'credit', amount: 7, peer: 'Rex', held: null, projectWallet: false, peerPubkey: 'rex-key', memo: 'a note Ana never sees', timestamp: '03/10/2026', at: DAY },
-    { id: 't6', type: 'credit', amount: 40, peer: 'Mia', held: null, projectWallet: false, peerPubkey: 'mia-key', memo: `Paid for ${OFFER_ID} thanks`, timestamp: '03/10/2026', at: DAY },
+    { id: 't1', type: 'debit', amount_c: 3000, peer: 'Held in Trust: Fix the gate (to Mia)', held: { title: 'Fix the gate', counterparty: 'Mia', toCounterparty: true }, projectWallet: false, peerPubkey: 'escrow_1', memo: 'Fresh eggs', timestamp: '03/10/2026', at: DAY },
+    { id: 't2', type: 'credit', amount_c: 1200, peer: 'Held in Trust: Bike repair (from Mia)', held: { title: 'Bike repair', counterparty: 'Mia', toCounterparty: false }, projectWallet: false, peerPubkey: 'escrow_2', memo: '', timestamp: '03/10/2026', at: DAY },
+    { id: 't3', type: 'debit', amount_c: 500, peer: 'Held in Trust', held: { title: null, counterparty: null, toCounterparty: false }, projectWallet: false, peerPubkey: 'escrow_3', memo: '', timestamp: '03/10/2026', at: DAY },
+    { id: 't4', type: 'debit', amount_c: 2500, peer: 'Project Wallet', held: null, projectWallet: true, peerPubkey: 'project_9', memo: 'Community garden', timestamp: '03/10/2026', at: DAY },
+    { id: 't5', type: 'credit', amount_c: 700, peer: 'Rex', held: null, projectWallet: false, peerPubkey: 'rex-key', memo: 'a note Ana never sees', timestamp: '03/10/2026', at: DAY },
+    { id: 't6', type: 'credit', amount_c: 4000, peer: 'Mia', held: null, projectWallet: false, peerPubkey: 'mia-key', memo: `Paid for ${OFFER_ID} thanks`, timestamp: '03/10/2026', at: DAY },
 ];
 const MEMBERS = [{ publicKey: 'mia-key', callsign: 'Mia' }];
-const PLEDGES = [{ id: 'p1', projectTitle: 'Community garden', timestamp: DAY, amount: 25 }];
+const PLEDGES = [{ id: 'p1', projectTitle: 'Community garden', timestamp: DAY, amount_c: 2500 }];
 
 const ledger = vi.hoisted(() => ({ balance: null as any, rows: [] as any[], escrow: 0, send: null as null | (() => Promise<unknown>) }));
 
@@ -188,7 +191,7 @@ beforeEach(() => {
     blocked.keys = ['rex-key'];
     ledger.balance = RESIDENT;
     ledger.rows = ROWS;
-    ledger.escrow = 15;
+    ledger.escrow = 1500;
     ledger.send = null;
     store.map.clear();
     store.map.set('beanpool_anchor_url', NODE);
@@ -282,10 +285,10 @@ describe('the Ledger in the pseudo-locale: every word on it came through t() (wo
         await renderIn('xx');
         expect(text()).toContain(xx('YOUR TRUST LEVEL'));
         expect(text()).toContain(xx('Resident'));
-        expect(text()).toContain(xx('Level {level} of {levels} · {n} trust').replace('{level}', '2').replace('{levels}', '4').replace('{n}', '200'));
+        expect(text()).toContain(xx('Level {level} of {levels} · credit line {n} Beans').replace('{level}', '2').replace('{levels}', '4').replace('{n}', '200'));
         expect(text()).toContain(xx('Send Beans'));
         expect(text()).toContain(xx('Invite Members'));
-        expect(text()).toContain(xx("You've traded real value with the community. Your credit line deepens with every trade — the more value you exchange, the deeper it grows."));
+        expect(text()).toContain(xx('Recognised by the community for the value you bring. A level is recognition only: it gives no credit.'));
         expect(text()).toContain(xx('WHAT BUILDS YOUR TRUST'));
         expect(byTestId('page-title-ledger')?.textContent ?? text()).toContain(xx('Ledger'));
         expect(bracketed()).toBeGreaterThan(30);
@@ -301,24 +304,45 @@ describe('the Ledger in the pseudo-locale: every word on it came through t() (wo
         expect(text()).toContain(xx('Reach {min} trust ({left} to go) from the real value you trade.').replace('{min}', '600').replace('{left}', '400'));
     });
 
-    it('the credit card: the bar\'s label, the known part frozen, spending paused; Credit Slider Info with its three tabs', async () => {
+    it('the credit card: one button labelled with core\'s spoken sentence, the known part frozen; it opens the sheet, six parts, every word through t()', async () => {
         await renderIn('xx');
         expect(host.querySelector('[data-later-sweep="CreditBar"]')).not.toBeNull();
         expect(text()).toContain(xx(KNOWN_FROZEN.part));
-        expect(text()).toContain(xx('⚠️  Spending paused — your balance is below what your {n} active offer unlock (−{limit}). Post an Offer or trade back up to lift it. You can still receive and sell.').replace('{n}', '1').replace('{limit}', '150'));
+        // Slice R1: the card's sentences (spending paused among them) are core's, drawn by CreditBar (credit-bar-bubble-dark,
+        // rest-words-render); the button's label is core's spoken sentence, through the words layer.
+        expect(byTestId('credit-card')!.getAttribute('aria-label')).toMatch(/^\[.*\]$/s);
         expect(bypassing(), 'the card').toEqual([]);
-        await click(byLabel(xx('Credit position — tap to learn how it works')), 'the credit position');
-        expect(text()).toContain(xx('Credit Slider Info'));
-        expect(text()).toContain(xx('Zero is the Sweet Spot'));
-        expect(bypassing(), 'Credit Slider').toEqual([]);
-        await click(row('Overdraft Floors'), 'Overdraft Floors');
-        expect(text()).toContain(xx('~{amount}B traded').replace('{amount}', '10000'));
-        expect(bypassing(), 'Overdraft Floors').toEqual([]);
-        await click(row('Idle Balance Tiers'), 'Idle Balance Tiers');
-        expect(text()).toContain(xx('{rate}% (Fee-Free Zone)').replace('{rate}', '0.0'));
-        expect(text()).toContain(xx('{low} – {high}B').replace('{low}', '1000').replace('{high}', '2000'));
-        expect(bypassing(), 'Idle Balance Tiers').toEqual([]);
+        // Slice R2: the sheet "Your Beans and your credit line" (core's creditSheet) replaces Credit Slider Info.
+        expect(byTestId('credit-sheet')).toBeNull();
+        await click(byTestId('credit-card'), 'the credit card');
+        expect(byTestId('credit-sheet')).not.toBeNull();
+        expect(text()).toContain(xx('Your Beans and your credit line'));
+        expect(CREDIT_SHEET_PARTS.map((id) => byTestId(`credit-sheet-part-${id}`) !== null)).toEqual(CREDIT_SHEET_PARTS.map(() => true));
+        expect(text()).not.toMatch(/Credit Slider|Sweet Spot|Overdraft Floor|Fee-Free/);
+        expect(bypassing(), 'the sheet').toEqual([]);
         expect(byLabel(xx('Close'))).not.toBeNull();
+    });
+
+    it('the credit sheet in English: the same six parts as core\'s, every row\'s words and figures core\'s own for the member', async () => {
+        await renderIn('en');
+        await click(byTestId('credit-card'), 'the credit card');
+        const b = ledger.balance;
+        const sheet = creditSheet(b, { qualifiedValue: b.qualifiedValue_c, avgRating: b.avgRating, reviewCount: b.reviewCount });
+        expect(byTestId('credit-sheet')!.textContent).toContain('Your Beans and your credit line');
+        for (const part of sheet.parts) {
+            const el = byTestId(`credit-sheet-part-${part.id}`)!;
+            expect(el, part.id).not.toBeNull();
+            expect(el.textContent, part.id).toContain(part.title);
+            for (const r of part.rows) {
+                expect(el.textContent, `${part.id}: ${r.text}`).toContain(r.text);
+                if (r.line) expect(el.textContent, `${part.id}: ${r.line}`).toContain(r.line);
+            }
+        }
+        expect(Array.from(host.querySelectorAll('[data-testid^="credit-sheet-part-"]')).map((e) => e.getAttribute('data-testid')))
+            .toEqual(CREDIT_SHEET_PARTS.map((id) => `credit-sheet-part-${id}`));
+        // Its ✕ closes it.
+        await click(byLabel('Close'), 'Close');
+        expect(byTestId('credit-sheet')).toBeNull();
     });
 
     it('Trust & Reputation: the trust formula and the tiers, every number in place', async () => {
@@ -333,9 +357,12 @@ describe('the Ledger in the pseudo-locale: every word on it came through t() (wo
         expect(text()).toContain(xx('OPEN TO EVERYONE — NO TIER REQUIRED'));
         // The node's own table, never a copy: where Elder and Resident start, in trust. Never the credit floor: a confirmed
         // member's floor holds the known floor too, which no tier counts (Marty, 21 Oct: "Badge counts what they did only").
-        expect(text()).toContain(xx('Reached at **{trust}** trust').replace('{trust}', String(TIER_LEVELS[3].minCredit)).replace(/\*\*/g, ''));
+        // Trust is credit in whole hundredths (core's TIER_LEVELS), written as every figure is: Elder from 1400, and Resident
+        // up to one hundredth below Steward's 600 (599.99; "599" when trust was whole Beans).
+        expect(text()).toContain(xx('Reached at **{trust}** trust').replace('{trust}', formatHundredths(TIER_LEVELS[3].minCredit, 'xx')).replace(/\*\*/g, ''));
         expect(text()).toContain(xx('Reached at **{trust}** trust (up to {upTo})')
-            .replace('{trust}', String(TIER_LEVELS[1].minCredit)).replace('{upTo}', String(TIER_LEVELS[2].minCredit - 1)).replace(/\*\*/g, ''));
+            .replace('{trust}', formatHundredths(TIER_LEVELS[1].minCredit, 'xx')).replace('{upTo}', formatHundredths(TIER_LEVELS[2].minCredit - 1, 'xx')).replace(/\*\*/g, ''));
+        expect(text()).toContain(xx('Reached at **{trust}** trust (up to {upTo})').replace('{trust}', '200').replace('{upTo}', '599.99').replace(/\*\*/g, ''));
         expect(bypassing(), 'Tiers & Perks').toEqual([]);
     });
 
@@ -374,7 +401,8 @@ describe('the Ledger in the pseudo-locale: every word on it came through t() (wo
         await type(byPlaceholder('Amount'), '5000');
         expect(text()).toContain(xx('Recipient receives:'));
         await click(row('Confirm Transfer'), 'Confirm Transfer');
-        expect(text()).toContain(xx('You can only send beans you hold — your balance is {balance}B.').replace('{balance}', '1200.00'));
+        // The balance as every figure is written (core formatHundredths): no decimals when whole ("1200.00" before).
+        expect(text()).toContain(xx('You can only send beans you hold — your balance is {balance}B.').replace('{balance}', '1200'));
         await type(byPlaceholder('Amount'), 'abc');
         await click(row('Confirm Transfer'), 'Confirm Transfer');
         expect(text()).toContain(xx('Enter a valid amount'));
@@ -394,9 +422,9 @@ describe('the Ledger in the pseudo-locale: every word on it came through t() (wo
         await click(byTestId('bean-sheet-open'), 'About your balance');
         expect(text()).toContain(xx('Available Balance'));
         expect(bypassing(), 'Your Balance').toEqual([]);
-        await click(row('Floor Balance'), 'Floor Balance');
-        expect(text()).toContain(xx('WHY A FLOOR?'));
-        expect(bypassing(), 'Floor Balance').toEqual([]);
+        await click(row('Credit line'), 'Credit line');
+        expect(text()).toContain(xx('WHY A CREDIT LINE?'));
+        expect(bypassing(), 'Credit line').toEqual([]);
         await click(byLabel(xx('Close')), 'Close');
         await click(row('Community Circulation ⓘ'), 'Community Circulation');
         expect(text()).toContain(xx('System Circulation'));
@@ -407,11 +435,12 @@ describe('the Ledger in the pseudo-locale: every word on it came through t() (wo
     });
 
     it('a member with no credit line and no trade yet: the starter card, the sends that wait for a first trade and their question, no rows yet', async () => {
-        ledger.balance = { ...RESIDENT, balance: 0, floor: 0, usableFloor: 0, liveOffers: 0, activated: false, frozen: false, knownFrozen: false, tier: { name: 'Newcomer', emoji: '🌱' }, tierCredit: 0, earnedCredit: 0, qualifiedValue: 0, reviewCount: 0, avgRating: 0, commons: 0, trustStats: { uniquePartners: 0 } };
+        ledger.balance = { ...RESIDENT, balance_c: 0, floor_c: 0, usableFloor_c: 0, liveOffers: 0, activated: false, frozen: false, knownFrozen: false, tier: { name: 'Newcomer', emoji: '🌱' }, tierCredit_c: 0, earnedCredit_c: 0, qualifiedValue_c: 0, reviewCount: 0, avgRating: 0, commons_c: 0, trustStats: { uniquePartners: 0 } };
         ledger.rows = [];
         ledger.escrow = 0;
         await renderIn('xx');
-        expect(text()).toContain(xx('No credit line yet'));
+        // Slice R1: a newcomer sees the credit card too (its left half striped, "no credit line yet": CreditBar's own tests).
+        expect(byTestId('credit-card')).not.toBeNull();
         expect(text()).toContain(xx('no reviews yet'));
         await click(row('Send (needs 1st trade)'), 'Send (needs 1st trade)');
         expect(alerts.said).toEqual([xx('First trade required'), xx('Direct sends are unlocked after your first completed trade on the Marketplace, and require a positive balance.'), xx('OK')]);
@@ -423,7 +452,7 @@ describe('the Ledger in the pseudo-locale: every word on it came through t() (wo
     });
 
     it('a line the admins froze, in debit; the highest level; a send that needs Beans held', async () => {
-        ledger.balance = { ...RESIDENT, balance: -40, creditFrozen: true, frozen: false, knownFrozen: false, tier: { name: 'Elder', emoji: '⛰️' }, tierCredit: 1500, earnedCredit: 900 };
+        ledger.balance = { ...RESIDENT, balance_c: -4000, creditFrozen: true, frozen: false, knownFrozen: false, tier: { name: 'Elder', emoji: '⛰️' }, tierCredit_c: 150000, earnedCredit_c: 90000 };
         await renderIn('xx');
         expect(text()).toContain(xx(KNOWN_FROZEN.title));
         expect(text()).toContain(xx(KNOWN_FROZEN.body));
@@ -436,14 +465,15 @@ describe('the Ledger in the pseudo-locale: every word on it came through t() (wo
 
     it('a confirmed member (floor -1,000, 0 Trust Points): sees no level promising a floor, and their own line once', async () => {
         ledger.balance = {
-            balance: 0, floor: -1000, usableFloor: -1000, liveOffers: 0, activated: true, frozen: false, creditFrozen: false, knownFrozen: false, knownGrant: 1000,
-            tier: { name: 'Newcomer', emoji: '🌱' }, tierCredit: 0, earnedCredit: 0, qualifiedValue: 0, avgRating: 0, reviewCount: 0, commons: 0,
+            balance_c: 0, floor_c: -100000, usableFloor_c: -100000, liveOffers: 0, activated: true, frozen: false, creditFrozen: false, knownFrozen: false, knownGrant_c: 100000,
+            tier: { name: 'Newcomer', emoji: '🌱' }, tierCredit_c: 0, earnedCredit_c: 0, qualifiedValue_c: 0, avgRating: 0, reviewCount: 0, commons_c: 0,
             trustStats: { uniquePartners: 0 },
         };
         await renderIn('en');
-        // Own line shown once from their real floor (-1000)
-        expect(text()).toContain('Your current floor');
-        expect(text()).toContain('-1000');
+        // Own line shown once from their real floor (-1000), as the card names it (credit bar R4): "Your credit line" and a
+        // figure, never below zero, grouped in English ("Your current floor −1,000" before, "-1000" before that)
+        expect(text()).toContain('Your credit lineGrows as you trade more1,000');
+        expect(text()).not.toContain('Your current floor');
         expect(text()).not.toContain('Floor starts at');
         expect(text()).not.toContain('Floor from this tier');
         // Their line is open already: no 'your first completed trade … opens your credit line' above it
@@ -456,7 +486,7 @@ describe('the Ledger in the pseudo-locale: every word on it came through t() (wo
         expect(text()).toContain('from 200 trust');
         expect(text()).not.toContain('Floor starts at');
         expect(text()).not.toContain('Floor from this tier');
-        expect(text()).not.toContain('-200');
+        expect(text()).not.toMatch(/[-−]200\b/);
 
         // Tap Steward shelf button
         const stewardBtn = Array.from(host.querySelectorAll('button')).find((b) => (b.textContent ?? '').includes('Steward'));
@@ -464,12 +494,13 @@ describe('the Ledger in the pseudo-locale: every word on it came through t() (wo
         expect(text()).toContain('from 600 trust');
         expect(text()).not.toContain('Floor starts at');
         expect(text()).not.toContain('Floor from this tier');
-        expect(text()).not.toContain('-600');
+        expect(text()).not.toMatch(/[-−]600\b/);
 
         // Tap Elder shelf button
         const elderBtn = Array.from(host.querySelectorAll('button')).find((b) => (b.textContent ?? '').includes('Elder'));
         await click(elderBtn, 'Elder');
-        expect(text()).toContain('from 1400 trust');
+        // Trust as every figure is written (core formatHundredths), grouped in English ("from 1400 trust" before).
+        expect(text()).toContain('from 1,400 trust');
         expect(text()).not.toContain('Floor starts at');
         expect(text()).not.toContain('Floor from this tier');
     });
@@ -516,16 +547,18 @@ describe('the Ledger in the pseudo-locale: every word on it came through t() (wo
     it('in English nothing is bracketed, and the words are as they were', async () => {
         await renderIn('en');
         expect(bracketed()).toBe(0);
-        for (const english of ['YOUR TRUST LEVEL', 'Resident', 'Level 2 of 4 · 200 trust', '400 more trust to 🏛️ Steward', 'Send Beans', 'Invite Members', 'ALL LEVELS',
-            "You're here", '600 trust', 'Your current floor', 'Credit floor deepens with the value you trade', 'Invite others to join', '🚀 Reach 🏛️ Steward', 'Trust Manual', '400 trust to go',
+        for (const english of ['YOUR TRUST LEVEL', 'Resident', 'Level 2 of 4 · credit line 200 Beans', '400 more trust to 🏛️ Steward', 'Send Beans', 'Invite Members', 'ALL LEVELS',
+            "You're here", '600 trust', 'Your credit line', 'Recognised as a community Resident', 'Invite others to join', '🚀 Reach 🏛️ Steward', 'Trust Manual', '400 trust to go',
             'beans of value to trade', 'THE LEVER', 'new partners (roughly)', 'WHAT BUILDS YOUR TRUST', 'VALUE TRADED', '+150 trust', '3 reviews', 'diverse = faster', 'BEANS', 'Levels', 'Wallet',
-            KNOWN_FROZEN.part, '⚠️  Spending paused — your balance is below what your 1 active offer unlock (−150). Post an Offer or trade back up to lift it. You can still receive and sell.']) {
+            KNOWN_FROZEN.part]) {
             expect(text(), english).toContain(english);
         }
         await click(byTestId('ledger-wallet-tab'), 'Wallet');
-        for (const english of ['YOUR BALANCE', '≈ 30.0 hrs of value · Floor -200', 'COMMONS ⓘ', 'CREDIT FLOOR', 'HELD IN TRUST', 'Community Circulation ⓘ', 'per month → commons pool',
+        // The floor and the balance as every figure is written (core formatHundredths): a true minus, no decimals when whole,
+        // grouped in English ("Floor -200" and "+1200.0" before).
+        for (const english of ['YOUR BALANCE', '≈ 30.0 hrs of value · Credit line 200', 'COMMONS ⓘ', 'CREDIT LINE', 'HELD IN TRUST', 'Community Circulation ⓘ', 'per month → commons pool',
             'PROJECT PLEDGES', '-25 B', '3 Oct 2026', 'RECENT TRANSACTIONS', 'Export CSV', 'Held in Trust: Fix the gate (to Mia)', 'Held in Trust: Bike repair (from Mia)',
-            'Held in Trust', 'Project Wallet', BLOCKED_BEANS_NOTE, 'View Offer', '+1200.0']) {
+            'Held in Trust', 'Project Wallet', BLOCKED_BEANS_NOTE, 'View Offer', '+1,200']) {
             expect(text(), english).toContain(english);
         }
         expect(text()).toMatch(/\d{1,2} [A-Z][a-z]{2} · \d+d/);
@@ -537,10 +570,11 @@ describe('the Ledger in the pseudo-locale: every word on it came through t() (wo
 describe('the lines the Ledger takes from utils/credit-line-card.ts, in English exactly as before', () => {
     it('the frozen card and the debit line', () => {
         expect(KNOWN_FROZEN.title).toBe('Your credit line is frozen');
-        expect(frozenDebitLine(-400)).toBe('You are 400 Beans in debit. Selling or receiving Beans brings you back up, and once you are above zero you can spend what you hold.');
-        expect(frozenDebitLine(-12.34)).toMatch(/^You are 12\.4 Beans in debit\./);
+        // The balance in whole hundredths (getBalance's balance_c): the figure is exact now, never rounded up to the tenth.
+        expect(frozenDebitLine(-40000)).toBe('You are 400 Beans in debit. Selling or receiving Beans brings you back up, and once you are above zero you can spend what you hold.');
+        expect(frozenDebitLine(-1234)).toMatch(/^You are 12\.34 Beans in debit\./);
         setLanguage('xx');
-        expect(frozenDebitLine(-12.34)).toBe(xx('You are {n} Beans in debit. Selling or receiving Beans brings you back up, and once you are above zero you can spend what you hold.').replace('{n}', '12.4'));
+        expect(frozenDebitLine(-1234)).toBe(xx('You are {n} Beans in debit. Selling or receiving Beans brings you back up, and once you are above zero you can spend what you hold.').replace('{n}', '12.34'));
         setLanguage('en');
     });
 });
@@ -560,7 +594,9 @@ describe('the Ledger at 320 dp with 1.3× text, in the pseudo-locale', () => {
         expect(span.getAttribute('data-shrinks'), words).toBe('true');
         const px = Number(span.getAttribute('data-font')) * SCALE * Number(span.getAttribute('data-min-scale'));
         expect(widthOf(longestWord(words), px), longestWord(words)).toBeLessThanOrEqual(width);
-        expect(widthOf(words, px), words).toBeLessThanOrEqual(lines * width * 0.9);
+        // Plus one tilde at the smallest size: the pseudo pad rounds up to whole tildes (slice T4, 4 Nov 2026), so the 23-letter
+        // "beans of value to trade" carries 10 at 40 % / 30 % where 35 % gave 9 (232.7 against 230.4 dp; a tilde is 6.7 dp).
+        expect(widthOf(words, px), words).toBeLessThanOrEqual(lines * width * 0.9 + widthOf('~', px));
     }
 
     it('the shelf\'s four states, the three achievement labels and the two path labels take a second line and shrink, never cut short', async () => {
@@ -606,13 +642,12 @@ describe('the Ledger at 320 dp with 1.3× text, in the pseudo-locale', () => {
         expect(styleOf(title.parentElement).flexShrink).toBe(1);
     });
 
-    it('the Credit Slider\'s bracket rows wrap each side, the rate kept to the right', async () => {
+    it('the credit sheet\'s rows wrap beside their marks, and its links\' words shrink before the ›', async () => {
         await renderIn('xx');
-        await click(byLabel(xx('Credit position — tap to learn how it works')), 'the credit position');
-        await click(row('Idle Balance Tiers'), 'Idle Balance Tiers');
-        const rate = spanSaying(xx('{rate}% (Fee-Free Zone)').replace('{rate}', '0.0'))!;
-        expect(styleOf(rate)).toMatchObject({ flexShrink: 1, textAlign: 'right' });
-        expect(styleOf(rate.previousElementSibling)).toMatchObject({ flexShrink: 1 });
+        await click(byTestId('credit-card'), 'the credit card');
+        const words = spanSaying(xx('Where your balance is now.'))!;
+        expect(styleOf(words.parentElement)).toMatchObject({ flex: 1 });
+        expect(styleOf(spanSaying(xx('More in the guide')))).toMatchObject({ flexShrink: 1 });
     });
 
     it('labels in capitals carry their own capitals: none is upper-cased by the phone', async () => {
@@ -621,18 +656,18 @@ describe('the Ledger at 320 dp with 1.3× text, in the pseudo-locale', () => {
         await click(byTestId('ledger-wallet-tab'), 'Wallet');
         const wallet = Array.from(host.querySelectorAll('span')).filter((s) => styleOf(s).textTransform);
         expect([...levels, ...wallet].map((s) => s.textContent)).toEqual([]);
-        for (const label of ['YOUR BALANCE', 'COMMONS ⓘ', 'CREDIT FLOOR', 'HELD IN TRUST', 'RECENT TRANSACTIONS']) expect(text(), label).toContain(xx(label));
+        for (const label of ['YOUR BALANCE', 'COMMONS ⓘ', 'CREDIT LINE', 'HELD IN TRUST', 'RECENT TRANSACTIONS']) expect(text(), label).toContain(xx(label));
     });
 
     it('a confirmed member\'s levels card at 320 dp with 1.3× text in the pseudo-locale', async () => {
         ledger.balance = {
-            balance: 0, floor: -1000, usableFloor: -1000, liveOffers: 0, activated: true, frozen: false, creditFrozen: false, knownFrozen: false, knownGrant: 1000,
-            tier: { name: 'Newcomer', emoji: '🌱' }, tierCredit: 0, earnedCredit: 0, qualifiedValue: 0, avgRating: 0, reviewCount: 0, commons: 0,
+            balance_c: 0, floor_c: -100000, usableFloor_c: -100000, liveOffers: 0, activated: true, frozen: false, creditFrozen: false, knownFrozen: false, knownGrant_c: 100000,
+            tier: { name: 'Newcomer', emoji: '🌱' }, tierCredit_c: 0, earnedCredit_c: 0, qualifiedValue_c: 0, avgRating: 0, reviewCount: 0, commons_c: 0,
             trustStats: { uniquePartners: 0 },
         };
         await renderIn('xx');
         expect(bypassing()).toEqual([]);
-        expect(text()).toContain(xx('Your current floor'));
+        expect(text()).toContain(xx('Your credit line'));
         expect(text()).not.toContain(xx('Floor starts at'));
 
         const residentBtn = Array.from(host.querySelectorAll('button')).find((b) => (b.textContent ?? '').includes(xx('Resident')));
@@ -657,7 +692,7 @@ describe('the Ledger follows a language picked in Settings', () => {
     const MENU = { menuBtn: {}, menuIconWrap: {}, menuIcon: {}, menuText: {}, menuSub: {}, menuChevron: {} };
 
     it('a pick redraws it in the new language: the tier, Send Beans, the Commons line, with nothing by hand', async () => {
-        ledger.balance = { ...RESIDENT, balance: 150, frozen: false };
+        ledger.balance = { ...RESIDENT, balance_c: 15000, frozen: false };
         await act(async () => {
             root.render(createElement(LanguageProvider as any, { deviceTags: ['en-US'] },
                 createElement(DrawnInLanguage, null, createElement(LanguageRow as any, { styles: MENU }), createElement(LedgerScreen))) as any);
@@ -674,7 +709,7 @@ describe('the Ledger follows a language picked in Settings', () => {
         expect(text()).toContain(fr['Resident\u0004trust tier']);
         expect(text()).not.toContain('Send Beans');
         await click(byTestId('ledger-wallet-tab'), 'Wallet');
-        expect(text()).toContain(fr['Nothing goes to the Commons while you hold {free} Beans or less.'].replace('{free}', String(CIRCULATION_FREE_BEANS)));
+        expect(text()).toContain(fr['Nothing goes to the Commons while you hold {free} Beans or less.'].replace('{free}', formatHundredths(CIRCULATION_FREE_BEANS, 'fr')));
         expect(text()).toContain('Ana');
     });
 });
@@ -703,20 +738,21 @@ describe('Send Beans reads the amount in the member\'s language (#2202)', () => 
     it('fr "12,5": the confirmation reads 12,50 and 12.5 Beans are sent, never the 12 parseFloat read', async () => {
         const { sent, receives } = await sendIn('fr', '12,5');
         expect(receives).toContain('12,50');
-        expect(sent).toEqual([[me.identity.publicKey, 'mia-key', 12.5, '']]);
+        // Whole hundredths: 12.5 Beans is 1250, never a float.
+        expect(sent).toEqual([[me.identity.publicKey, 'mia-key', 1250, '']]);
         expect(text()).toContain(said('fr', '✓ Sent!'));
     });
 
     it('fr "12.5" is 12.5 too, shown the French way', async () => {
         const { sent, receives } = await sendIn('fr', '12.5');
         expect(receives).toContain('12,50');
-        expect(sent).toEqual([[me.identity.publicKey, 'mia-key', 12.5, '']]);
+        expect(sent).toEqual([[me.identity.publicKey, 'mia-key', 1250, '']]);
     });
 
     it('en "12.5" exactly as before: 12.50 shown, 12.5 sent', async () => {
         const { sent, receives } = await sendIn('en', '12.5');
         expect(receives).toContain('12.50');
-        expect(sent).toEqual([[me.identity.publicKey, 'mia-key', 12.5, '']]);
+        expect(sent).toEqual([[me.identity.publicKey, 'mia-key', 1250, '']]);
         expect(text()).toContain('✓ Sent!');
     });
 
@@ -837,5 +873,96 @@ describe('Send Beans reads the amount in the member\'s language (#2202)', () => 
         } finally {
             vi.useRealTimers();
         }
+    });
+});
+
+describe("the member's balance on the Ledger is whole hundredths, written as every figure is (M2)", () => {
+    /** The hero's balance as drawn: the figure beside "BEANS" in the header's balance (the bean icon's space trimmed). */
+    const heroBalance = () => spanSaying('BEANS')?.parentElement?.textContent?.replace(/BEANS$/, '').trim() ?? null;
+
+    it.each([
+        [1, '+0.01'], [100, '+1'], [4925, '+49.25'], [-982, '−9.82'], [50000, '+500'], [0, '+0'], [123456, '+1,234.56'],
+    ])('balance_c %i reads %s', async (balance_c, shown) => {
+        ledger.balance = { ...RESIDENT, balance_c, frozen: false, knownFrozen: false };
+        await renderIn('en');
+        expect(heroBalance()).toBe(shown);
+    });
+});
+
+describe('the credit card before the member\'s own line is in (round 2 of #3134): never a credit fact from an answer that isn\'t there', () => {
+    /** Words the card would say from an empty answer: the starter card's, untrue for a member with a line. */
+    const EMPTY_ANSWER_WORDS = /no credit line yet|nothing to spend|You are at zero|Your credit line opens with/i;
+    /** Every word on the screen and in every screen-reader label. */
+    const allSaid = () => [text(), ...Array.from(host.querySelectorAll('[aria-label]')).map((e) => e.getAttribute('aria-label') ?? '')].join('\n');
+    /** The node client answers as the default, but for the calls given here. */
+    const answering = (over: Record<string, (args: unknown[]) => Promise<unknown> | undefined>) => {
+        const base = net.answer!;
+        net.answer = (name, args) => (name in over ? over[name]!(args) : base(name, args));
+    };
+    const calls = (name: string) => net.calls.filter((c) => c === `db.${name}`).length;
+    /** A fresh screen in the same host, after the one drawn. */
+    const again = () => { act(() => root.unmount()); root = createRoot(host); };
+
+    it('while the balance is being read: the card\'s shape and "Loading…", no figure, no sentence, no note', async () => {
+        answering({ getBalance: () => new Promise(() => {}) });
+        await renderIn('en');
+        const reading = byTestId('credit-card-reading');
+        expect(reading).not.toBeNull();
+        expect(reading!.getAttribute('aria-label')).toBe('Loading…');
+        expect(byTestId('credit-card')).toBeNull();
+        expect(byTestId('credit-card-unread')).toBeNull();
+        expect(allSaid()).not.toMatch(EMPTY_ANSWER_WORDS);
+    });
+
+    it('a balance that could not be read: the card says so, and Try again reads it again and draws the card', async () => {
+        let first = true;
+        answering({ getBalance: () => { if (first) { first = false; return Promise.reject(new Error('disk')); } return Promise.resolve(ledger.balance); } });
+        const quiet = vi.spyOn(console, 'error').mockImplementation(() => {});
+        await renderIn('en');
+        quiet.mockRestore();
+        const unread = byTestId('credit-card-unread');
+        expect(unread).not.toBeNull();
+        expect(unread!.textContent).toContain('Your credit line couldn’t be read just now.');
+        expect(byTestId('credit-card')).toBeNull();
+        expect(allSaid()).not.toMatch(EMPTY_ANSWER_WORDS);
+        const before = calls('getBalance');
+        await click(byTestId('credit-card-retry'), 'Try again');
+        expect(calls('getBalance')).toBeGreaterThan(before);
+        expect(byTestId('credit-card')).not.toBeNull();
+        expect(byTestId('credit-card-unread')).toBeNull();
+        expect(byTestId('credit-card')!.getAttribute('aria-label')).toMatch(/^You hold 1,200 Beans\./);
+    });
+
+    it('a first open, none of the node\'s figures on this phone yet: asks the node, waits, and says so if the node can\'t be read', async () => {
+        // db.ts getBalance with no cached line: floor 0 and `lineKnown: false`, which is not "no credit line".
+        const firstOpen = { balance_c: 0, floor_c: 0, tier: { name: 'Newcomer', emoji: '🌱' }, earnedCredit_c: 0, commons_c: 0, trustStats: null, activated: false, lineKnown: false };
+        answering({ getBalance: () => Promise.resolve(firstOpen), refreshBalanceFromServer: () => new Promise(() => {}) });
+        await renderIn('en');
+        expect(calls('refreshBalanceFromServer')).toBeGreaterThan(0);
+        expect(byTestId('credit-card-reading')).not.toBeNull();
+        expect(byTestId('credit-card')).toBeNull();
+        expect(allSaid()).not.toMatch(EMPTY_ANSWER_WORDS);
+        again();
+
+        answering({ refreshBalanceFromServer: () => Promise.resolve(null) });
+        await renderIn('en');
+        expect(byTestId('credit-card-unread')).not.toBeNull();
+        expect(byTestId('credit-card')).toBeNull();
+        expect(allSaid()).not.toMatch(EMPTY_ANSWER_WORDS);
+    });
+
+    it('in the pseudo-locale: the reading and the unread card through t()', async () => {
+        answering({ getBalance: () => Promise.reject(new Error('disk')) });
+        const quiet = vi.spyOn(console, 'error').mockImplementation(() => {});
+        await renderIn('xx');
+        quiet.mockRestore();
+        expect(byTestId('credit-card-unread')!.textContent).toBe(`${xx('Your credit line couldn’t be read just now.')}${xx('Try again')}`);
+        expect(bypassing(), 'the unread card').toEqual([]);
+        again();
+
+        answering({ getBalance: () => new Promise(() => {}) });
+        await renderIn('xx');
+        expect(byTestId('credit-card-reading')!.getAttribute('aria-label')).toBe(xx('Loading…'));
+        expect(bypassing(), 'the reading card').toEqual([]);
     });
 });

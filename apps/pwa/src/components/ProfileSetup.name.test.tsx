@@ -20,7 +20,11 @@ vi.mock('../lib/api', () => ({
     // A photo is there already, so the steps are the name, then on.
     getMemberProfile: vi.fn(async () => ({ avatar: 'data:image/jpeg;base64,AAAA', bio: '', contact: null })),
     registerMember: vi.fn(),
+    nodeAddress: vi.fn(() => 'https://node.example.test'),
 }));
+// The page's shared read of /api/community/info: a community that asks for no photo before a post (Beans off). Where one is
+// asked, the photo step waits for a pick instead (PR #3416 item 2; ProfileSetup.photoRule.test.tsx has that table).
+vi.mock('../lib/visitor-lobby-gate', () => ({ communityInfoOnce: vi.fn(async () => ({ features: { beans: false } })) }));
 
 let saved: BeanPoolIdentity;
 

@@ -17,11 +17,18 @@
 
 # A run script may set its own LANE_DECIDE_BRIEF before sourcing lib.sh; this default applies only when it didn't (an
 # unconditional assignment here once overwrote a director's brief without anyone noticing, 2026-09-27).
+# GitHub CI is the full run (Marty, 16 Nov 2026: the Mac was overloaded; lib.sh's LANE_ONE_PUSH is the build side): a deciding
+# pass reads CI through pr-state.mjs and runs locally only the one file that proves or disproves a finding. Both scripts are named
+# from this library's directory, as in LANE_ONE_PUSH.
 : ${LANE_DECIDE_BRIEF:="DECIDING pass — the code merges if you find nothing new. Fast-model passes have missed real authorization and
 data-leak defects that a stronger model found on first look, so do not assume any earlier pass covered them.
 Order: data loss and privacy leaks, then authorization, then money conservation, then performance on hot paths,
 then everything else. Every authorization decision must act on the same row it decided about; anything moving
 beans belongs inside conservingTransaction with SUM(balances)+COMMONS_POOL unchanged.
+GITHUB CI IS THE FULL RUN (Marty, 16 Nov 2026: the Mac was overloaded): do not re-run a whole-app tsc --noEmit, a whole
+vitest or jest run or many server suites here. Read the PR's CI with node $LANE_DIR/pr-state.mjs <PR> -R $LANE_GH_REPO
+(one read, never a polling loop). Locally run only the single test file or single suite that proves or disproves a finding,
+and anything whole-app only through $LANE_DIR/tsc-slot.sh <command>.
 Read the existing comments first and do not repeat them. Post only NEW real defects, with file and line.
 Whatever you find, ALSO post exactly one summary issue comment (gh pr comment), CLEAN or NOT CLEAN in its first line,
 saying what you verified: a pass with inline findings and no summary leaves the rest of the PR unreviewed."}
@@ -79,6 +86,7 @@ ci_gate(){ # PR BRANCH — 0 once a deciding pass may run on the PR's head; sets
           CI_HEAD=$sha; CI_NOTE="This PR changes only .md files, so ci.yml started no run on its head $sha. Review that commit."
           log "#$pr changes only .md files — no run to wait for"; return 0
         fi
+        if pr_conflicting "$pr"; then ci_hold "$pr" "it conflicts with $LANE_BASE, so GitHub starts no run on ${sha[1,8]} until the branch is synced"; return 1; fi
         none=$((none+1))
         (( none < LANE_GREEN_NONE_TRIES )) || { ci_hold "$pr" "no run started on ${sha[1,8]} after $none polls"; return 1; };;
     esac
@@ -108,6 +116,7 @@ ci_beside(){ # PR SHA — after a pass on SHA, wait for GitHub's word on exactly
       unknown) CI_SAYS="unknown: GitHub did not answer about ${sha[1,8]}"; return 1;;
       none)
         if pr_only_md "$pr"; then CI_SAYS="no run on ${sha[1,8]}, which changes only .md files"; return 0; fi
+        if pr_conflicting "$pr"; then CI_SAYS="no run on ${sha[1,8]}: it conflicts with $LANE_BASE, and GitHub starts none until the branch is synced"; return 1; fi
         none=$((none+1))
         (( none < LANE_GREEN_NONE_TRIES )) || { CI_SAYS="no run started on ${sha[1,8]} after $none polls"; return 1; };;
     esac

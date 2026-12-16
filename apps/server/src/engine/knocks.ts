@@ -72,6 +72,25 @@
  * knock's status and, once approved, the invite. Nobody else, and nothing about knocks is in a public read or on the
  * global node. `fromNode` is what the applicant's app says it came from; the node does not check it.
  *
+ * ## Where it came from (shared-listing door A3, DESIGN-shared-listing-door-fable.md §2.2)
+ *
+ * A knock may carry `peek`, the ticket of a link a member shared outside (engine/peek-tickets.ts). The route resolves it
+ * (peekProvenance) when the knock is taken, and the row keeps the post and the member who shared it (`via_post_id`,
+ * `via_sharer_pubkey`), never the ticket. A ticket that opens nothing leaves the knock plain: it is never refused for one.
+ * The members who answer read one line under the request, the post's title as it is now and the sharer's name (`via`,
+ * Marty 9 Nov: both), and only while both still read: the post still this community's own for everyone here (not taken
+ * down, hidden by reports, a group's or a direct one), the sharer still a member here. The sharer
+ * gets their own push instead of the plain one, with fixed words and no name, and their link's count goes up; the post's
+ * author is told nothing. The applicant's status read, the card and the directory say nothing of it. It is cleared with
+ * what the applicant sent, and a re-key moves the sharer's key with the rest of their rows.
+ *
+ * ## Forum posts (forums F11, DESIGN-forums-fable.md §13)
+ *
+ * A knock may carry up to three of the applicant's posts on the worldwide forum and their secret (routes/knocks.ts reads them;
+ * engine/forum-ask-posts.ts makes each post's proof with the key that signed the knock). The row keeps the posts and the
+ * proofs (`forum_posts`), never the secret, and the members who answer read them as `forum`. Nothing here calls another
+ * server. Cleared with what the applicant sent.
+ *
  * ## What is kept, and for how long
  *
  * The members' list is the only thing that reads what an applicant sent (the name, message, picture and node), and it
@@ -119,7 +138,7 @@
  * (`mergeReplicatedKnocks`).
  */
 import crypto from 'node:crypto';
-import { db, writeTombstone, rethrowUnlessRowRefused } from '../db/db.js';
+import { db, deletePlainRows, writeTombstone, rethrowUnlessRowRefused } from '../db/db.js';
 import { alreadyJoined, getMember, type SyncJoinRequest } from '@beanpool/engine';
 import { generateInvite } from './invites.js';
 import { addEntry, assertNamesAdmin, reconcileHolders } from './names-list.js';
@@ -129,8 +148,12 @@ import { getNodeRole } from './sync.js';
 import { getProfileSwitches } from '../config/node-profile.js';
 import { isMemberKeySpelling } from './member-key.js';
 import { assertMayStorePhotoBytes, incomingPhotoBytes, recordStoredPhotoBytes } from './photo-upload-budget.js';
-import { dispatchPushNotification } from '../state-engine.js';
+import { deliverPushNotices, dispatchPushNotification } from '../state-engine.js';
 import { logger } from '../logger.js';
+import { pushTtl } from '../services/web-push.js';
+import { dropAskerSubscriptionsOf, dropLapsedMemberBrowsers } from './web-push-subscriptions.js';
+import { knockForumOf } from './forum-ask-posts.js';
+import type { KnockForum } from '@beanpool/core';
 
 const DAY_MS = 24 * 60 * 60 * 1000;
 const HOUR_MS = 60 * 60 * 1000;
@@ -171,6 +194,14 @@ export const KNOCK_RULES = {
 /** How long an invite lasts: `redeemInvite` refuses one older than this. */
 const INVITE_LIFETIME_MS = 30 * DAY_MS;
 
+/**
+ * The TTL of the `join.answered` web push (DESIGN-web-notifications-fable.md §2.2): the seconds left on the invite, so a
+ * browser shut for a week still hears of a yes it can use, and none it can't; capped by the push services (28 days).
+ */
+export function joinAnsweredTtl(inviteExpiresAt: number, now = Date.now()): number {
+    return pushTtl((inviteExpiresAt - now) / 1000);
+}
+
 export type KnockStatus = 'pending' | 'approved' | 'declined' | 'cancelled';
 
 interface KnockRow {
@@ -187,6 +218,9 @@ interface KnockRow {
     decided_at: string | null;
     ip_hash: string | null;
     updated_at: string;
+    via_post_id: string | null;
+    via_sharer_pubkey: string | null;
+    forum_posts: string | null;
 }
 
 const iso = (ms: number) => new Date(ms).toISOString();
@@ -273,6 +307,10 @@ export interface KnockInput {
     fromNode: string | null;
     /** The limiter's key for the address it came from (client-ip.ts `clientLimiterKey`). */
     address: string;
+    /** The post and the member whose shared link it came with (peek-tickets.ts peekProvenance), or null for a plain knock. */
+    via?: { postId: string; sharer: string } | null;
+    /** Its forum posts with their proofs, as `join_requests.forum_posts` keeps them (forum-ask-posts.ts knockForumPosts), or null. */
+    forumPosts?: string | null;
 }
 
 export type KnockOutcome =
@@ -339,17 +377,21 @@ export function submitKnock(input: KnockInput, now = Date.now()): KnockOutcome {
             }
 
             const at = iso(now);
+            const viaPost = input.via?.postId ?? null;
+            const viaSharer = input.via ? input.via.sharer.toLowerCase() : null;
+            const forumPosts = input.forumPosts ?? null;
             if (standing.kind === 'lapsed') {
-                db.prepare(`UPDATE join_requests SET callsign = ?, message = ?, avatar = ?, from_node = ?, created_at = ?, ip_hash = ?, updated_at = ?
+                db.prepare(`UPDATE join_requests SET callsign = ?, message = ?, avatar = ?, from_node = ?, created_at = ?, ip_hash = ?, updated_at = ?,
+                                via_post_id = ?, via_sharer_pubkey = ?, forum_posts = ?
                             WHERE id = ? AND status = 'pending'`)
-                    .run(input.callsign, input.message, input.avatar, input.fromNode, at, ipHash, at, standing.row.id);
+                    .run(input.callsign, input.message, input.avatar, input.fromNode, at, ipHash, at, viaPost, viaSharer, forumPosts, standing.row.id);
                 if (input.avatar) keepNewestPhotos(now);
                 return { ok: true, id: standing.row.id, reopened: true };
             }
             const id = crypto.randomUUID();
-            db.prepare(`INSERT INTO join_requests (id, pubkey, callsign, message, avatar, from_node, status, created_at, ip_hash, updated_at)
-                        VALUES (?, ?, ?, ?, ?, ?, 'pending', ?, ?, ?)`)
-                .run(id, pubkey, input.callsign, input.message, input.avatar, input.fromNode, at, ipHash, at);
+            db.prepare(`INSERT INTO join_requests (id, pubkey, callsign, message, avatar, from_node, status, created_at, ip_hash, updated_at, via_post_id, via_sharer_pubkey, forum_posts)
+                        VALUES (?, ?, ?, ?, ?, ?, 'pending', ?, ?, ?, ?, ?, ?)`)
+                .run(id, pubkey, input.callsign, input.message, input.avatar, input.fromNode, at, ipHash, at, viaPost, viaSharer, forumPosts);
             if (input.avatar) keepNewestPhotos(now);
             return { ok: true, id, reopened: false };
         })();
@@ -367,11 +409,16 @@ export function submitKnock(input: KnockInput, now = Date.now()): KnockOutcome {
     }
 }
 
-/** What the applicant's app reads (`GET /api/join/knock/status`). A decline in its block reads as `pending`. */
+/**
+ * What the applicant's app reads (`GET /api/join/knock/status`). A decline in its block reads as `pending`. `member`:
+ * the yes has been used, and the key is a member here now (DESIGN-global-yes-join-fable.md §2.1, slice Y1), so a page
+ * that holds the account at another address, and the phone's Find card, can drop the yes. Beside `approved` only, and
+ * never a new status value: an older app reads an unknown one as `pending`, and ignores the field.
+ */
 export type KnockStatusAnswer =
     | { status: 'none' }
     | { status: 'pending' }
-    | { status: 'approved'; invite: string; expiresAt: string | null };
+    | { status: 'approved'; invite: string; expiresAt: string | null; member?: true };
 
 export function knockStatusFor(pubkey: string, now = Date.now()): KnockStatusAnswer {
     const key = pubkey.toLowerCase();
@@ -380,9 +427,31 @@ export function knockStatusFor(pubkey: string, now = Date.now()): KnockStatusAns
     const standing = standingOf(latestKnock(key), now);
     switch (standing.kind) {
         case 'waiting': return { status: 'pending' };
-        case 'invited': return { status: 'approved', invite: standing.row.invite_code!, expiresAt: standing.expiresAt === null ? null : iso(standing.expiresAt) };
+        case 'invited': {
+            // A member here: a row that isn't a visitor's, and not a closed account (which joined once, and is no member).
+            const member = getMember(db, key);
+            const joined = !!member && member.status !== 'pruned' && alreadyJoined(db, key);
+            return {
+                status: 'approved', invite: standing.row.invite_code!, expiresAt: standing.expiresAt === null ? null : iso(standing.expiresAt),
+                ...(joined ? { member: true as const } : {}),
+            };
+        }
         default: return { status: 'none' };
     }
+}
+
+/**
+ * Whether this key may keep a browser for "Tell me when they answer" (routes/web-push.ts, DESIGN-web-notifications-fable.md
+ * §2.2): `open`, a request members can still answer; `held`, a decline still in its block, which the applicant is answered
+ * exactly as an open one (a no is never a message) and for which nothing is kept, since nothing will be sent; `none`,
+ * anything else (no request, lapsed, cancelled, approved, a member, a closed account or a replaced key).
+ */
+export function askerStanding(pubkey: string, now = Date.now()): 'open' | 'held' | 'none' {
+    const key = pubkey.toLowerCase();
+    if (knockerRefusal(key)) return 'none';
+    const standing = standingOf(latestKnock(key), now);
+    if (standing.kind !== 'waiting') return 'none';
+    return standing.row.status === 'pending' ? 'open' : 'held';
 }
 
 /**
@@ -399,7 +468,21 @@ export function cancelKnock(pubkey: string, now = Date.now()): { ok: true } | { 
         db.prepare(`UPDATE join_requests SET status = 'cancelled', decided_at = ?, updated_at = ? WHERE id = ? AND status = 'pending'`)
             .run(at, at, standing.row.id);
     }
+    // The browser it asked to be told on goes with it (engine/web-push-subscriptions.ts), and its phone (W4).
+    dropAskerSubscriptionsOf(standing.row.pubkey);
+    dropAskerPhonesOf(standing.row.pubkey);
     return { ok: true };
+}
+
+/**
+ * The phone of a key with no row here, gone (web push W4: the waiting phone registers its token under the key that asked;
+ * routes/community.ts POST /api/push-tokens): its request was cancelled or declined, so nothing will be sent to it. Only
+ * while the key has no row: a member's and a visitor's phones are theirs. Such rows never travel
+ * (engine/replication-manifest.ts MEMBERS_OWN), so no tombstone is written. How many went.
+ */
+export function dropAskerPhonesOf(pubkey: string): number {
+    return deletePlainRows('push_tokens', 'public_key = ? AND NOT EXISTS (SELECT 1 FROM members m WHERE m.public_key = push_tokens.public_key)',
+        pubkey.toLowerCase());
 }
 
 // ── The members ──────────────────────────────────────────────────────────────────────────────────────────────────
@@ -413,6 +496,27 @@ export interface OpenKnock {
     avatar: string | null;
     fromNode: string | null;
     createdAt: string;
+    /** The listing it came after and the member who shared it outside ("Where it came from", above), or null. */
+    via: { title: string; sharer: string } | null;
+    /** Up to three of their posts on the worldwide forum, each with the proof made of it ("Forum posts", above), or null. */
+    forum: KnockForum | null;
+}
+
+/**
+ * The line a knock's provenance reads as, or null: the post's title as it is now, only while it is still this community's
+ * own post for everyone here (not taken down, hidden by reports, or a group's or a direct one), and the sharer's name,
+ * only while they are still a member here (alreadyJoined: not a visitor's row, not closed). Anything else, and the line
+ * goes: it names nothing a member could not see.
+ */
+function viaLine(r: Pick<KnockRow, 'via_post_id' | 'via_sharer_pubkey'>): { title: string; sharer: string } | null {
+    if (!r.via_post_id || !r.via_sharer_pubkey) return null;
+    const post = db.prepare(`SELECT title FROM posts WHERE id = ? AND active = 1 AND origin_node IS NULL AND hidden_by_reports_at IS NULL AND type != 'knowledge'
+                               AND (audience_scope IS NULL OR audience_scope = 'public')`).get(r.via_post_id) as { title: string | null } | undefined;
+    const title = post?.title?.trim();
+    if (!title || !alreadyJoined(db, r.via_sharer_pubkey)) return null;
+    const sharer = getMember(db, r.via_sharer_pubkey);
+    const name = sharer && sharer.status !== 'pruned' ? sharer.callsign?.trim() : '';
+    return name ? { title, sharer: name } : null;
 }
 
 /** Open knocks from keys that are neither members here nor replaced by a re-key: newest first, and how many in all. */
@@ -423,6 +527,8 @@ export function listOpenKnocks(limit: number, offset: number, now = Date.now()):
     return {
         knocks: rows.map((r) => ({
             id: r.id, pubkey: r.pubkey, callsign: r.callsign, message: r.message, avatar: r.avatar, fromNode: r.from_node, createdAt: r.created_at,
+            via: viaLine(r),
+            forum: knockForumOf(r.forum_posts),
         })),
         total,
     };
@@ -558,9 +664,14 @@ export function knockAnswersForDirectory(now = Date.now()): KnockAnswers | null 
 }
 
 /**
- * Notifies active owners and admins (and opted-in members if door !== 'admins') of an incoming knock.
+ * Notifies active owners and admins (and opted-in members if door !== 'admins') of an incoming knock. `sharer`: the member
+ * whose link shared outside it came with ("Where it came from", above), told by their own push instead, with fixed words
+ * and no name, on any door (where only admins answer, they see the count only), and only while still an active member.
+ * It is about a listing they shared, so it goes under their listings' switch (`marketplace`, on unless they turned it
+ * off), not "Requests to join", which a member must opt in to; an owner or admin is told whatever their switch says, as
+ * for any request (state-engine.ts dispatchPushNotification). The post's author is told nothing of it.
  */
-export function notifyKnockReceived(_now = Date.now()): void {
+export function notifyKnockReceived(_now = Date.now(), sharer: string | null = null): void {
     const adminRows = db.prepare(`
         SELECT nr.member_pubkey AS pk
         FROM node_roles nr
@@ -580,7 +691,21 @@ export function notifyKnockReceived(_now = Date.now()): void {
         memberPks = memberRows.map(r => r.pk);
     }
 
-    const recipients = Array.from(new Set([...adminPks, ...memberPks]));
+    const sharerKey = sharer
+        && db.prepare(`SELECT 1 FROM members WHERE public_key = ? AND status = 'active' AND is_visitor = 0`).get(sharer.toLowerCase())
+        ? sharer.toLowerCase() : null;
+    let sharerTold = false;
+    if (sharerKey) {
+        try {
+            sharerTold = deliverPushNotices([sharerKey], 'SYSTEM', 'BeanPool', 'Someone asked to join after a listing you shared.',
+                { screen: 'shared-outside' }, 'marketplace', 'community.knock-shared').told > 0;
+        } catch { }
+    }
+
+    // One notice per person for one request: a sharer told by their own has theirs, on their phone or, with no phone, on
+    // their bell (web notifications W0). One whose wasn't kept (their listings' switch off) stays on the plain one if it
+    // is theirs to get, as for any member.
+    const recipients = Array.from(new Set([...adminPks, ...memberPks])).filter(pk => !(sharerTold && pk === sharerKey));
     if (recipients.length === 0) return;
 
     try {
@@ -599,7 +724,7 @@ export function notifyKnockReceived(_now = Date.now()): void {
 export type AnswerRefusal = 'not_found' | 'answered' | 'lapsed' | 'already_member' | 'key_invalidated' | 'admins_only';
 
 export type AnswerOutcome =
-    | { ok: true; knockId: string; status: 'approved'; invite: { code: string; expiresAt: string } }
+    | { ok: true; knockId: string; status: 'approved'; invite: { code: string; expiresAt: string; vouchAmount?: number } }
     | { ok: true; knockId: string; status: 'declined' }
     | { ok: false; reason: AnswerRefusal };
 
@@ -632,8 +757,15 @@ export interface KnockNamesBinding {
     entryId?: unknown;
 }
 
-export function approveKnock(id: string, member: string, now = Date.now(), names?: KnockNamesBinding): AnswerOutcome {
-    return db.transaction((): AnswerOutcome => {
+/**
+ * `vouchAmount`: a vouch the invite carries, from the answering member's own budget, as on any invite (engine/vouchers.ts;
+ * amend2 §4, the design §2's "answering a request to join"); a refused vouch throws its VoucherError, and nothing commits.
+ * An invite bound to a names-list entry carries it too (Marty, 8 Nov, amend3 Q1): confirmed on joining, they get the known
+ * floor and the vouch, which add up on their floor.
+ */
+export function approveKnock(id: string, member: string, now = Date.now(), names?: KnockNamesBinding, vouchAmount?: unknown): AnswerOutcome {
+    let asker: string | null = null;
+    const outcome = db.transaction((): AnswerOutcome => {
         // Where only admins invite (config/door.ts), a member who is no owner or admin answers nothing, before the
         // knock is looked at: the invite below would be refused just the same.
         if (!mayInviteHere(member)) return { ok: false, reason: 'admins_only' };
@@ -647,15 +779,34 @@ export function approveKnock(id: string, member: string, now = Date.now(), names
             assertNamesAdmin(member);
             entryId = names.entry !== undefined ? addEntry(member, names.entry).id : String(names.entryId);
         }
-        const invite = generateInvite(member, found.row.pubkey, undefined, entryId);
+        const invite = generateInvite(member, found.row.pubkey, undefined, entryId, vouchAmount);
         // generateInvite refuses only a key that isn't a member here (isNodeMember), which the route has ruled out. Thrown, so nothing commits.
         if (!invite) throw new Error('knock approval: the invite could not be made');
         db.prepare(`UPDATE join_requests SET status = 'approved', decided_by = ?, decided_at = ?, invite_code = ?, updated_at = ?
                     WHERE id = ? AND status = 'pending'`)
             .run(member, invite.createdAt, invite.code, invite.createdAt, id);
+        asker = found.row.pubkey;
         const expires = Date.parse(invite.createdAt) + INVITE_LIFETIME_MS;
-        return { ok: true, knockId: id, status: 'approved', invite: { code: invite.code, expiresAt: iso(expires) } };
+        // The vouch the invite carries, only when it carries one: the answer says what was made, never what was asked.
+        return { ok: true, knockId: id, status: 'approved', invite: { code: invite.code, expiresAt: iso(expires), ...(invite.vouchAmount ? { vouchAmount: invite.vouchAmount } : {}) } };
     })();
+    if (outcome.ok && outcome.status === 'approved' && asker) tellAskerAnswered(asker, member, Date.parse(outcome.invite.expiresAt));
+    return outcome;
+}
+
+/**
+ * After a yes is committed: `join.answered` to the browser the applicant asked to be told on (W1) and to the phone that
+ * registered under the key while waiting (W4), if any, with the fixed sentence and a signed notice, for as long as the
+ * invite works (joinAnsweredTtl). A decline sends nothing: it reads as waiting, by design. Never throws: the yes stands,
+ * and the waiting page reads it anyway.
+ */
+function tellAskerAnswered(asker: string, member: string, inviteExpiresAt: number): void {
+    try {
+        dispatchPushNotification([asker], member, 'Your request to join was answered', '', { door: 'ask' }, 'knocks', 'join.answered', false,
+            { ttlSeconds: joinAnsweredTtl(inviteExpiresAt) });
+    } catch (e) {
+        console.warn('[Knocks] Could not tell the applicant of the yes (it stands):', (e as Error)?.message || e);
+    }
 }
 
 /** "Not now": declined, by `member`. Nothing reaches the applicant; their status reads `pending` for the block. */
@@ -668,6 +819,10 @@ export function declineKnock(id: string, member: string, now = Date.now()): Answ
         const at = iso(now);
         db.prepare(`UPDATE join_requests SET status = 'declined', decided_by = ?, decided_at = ?, updated_at = ? WHERE id = ? AND status = 'pending'`)
             .run(member, at, at, id);
+        // Nothing will be sent to it now: the browser it asked to be told on goes (engine/web-push-subscriptions.ts), and
+        // its phone (W4).
+        dropAskerSubscriptionsOf(found.row.pubkey);
+        dropAskerPhonesOf(found.row.pubkey);
         return { ok: true, knockId: id, status: 'declined' };
     })();
 }
@@ -682,8 +837,10 @@ export function scrubKnocksOf(pubkey: string): void {
     // before that rule (pruned by its exact key) has none, and lower-casing its key would scrub the knock of the member
     // whose key it is.
     if (!isMemberKeySpelling(pubkey) && db.prepare('SELECT 1 FROM members WHERE public_key = ?').get(pubkey)) return;
-    db.prepare(`UPDATE join_requests SET callsign = 'Deleted Member', message = '', avatar = NULL, from_node = NULL, updated_at = ?
-                WHERE pubkey = ? AND (callsign != 'Deleted Member' OR message != '' OR avatar IS NOT NULL OR from_node IS NOT NULL)`)
+    db.prepare(`UPDATE join_requests SET callsign = 'Deleted Member', message = '', avatar = NULL, from_node = NULL,
+                    via_post_id = NULL, via_sharer_pubkey = NULL, forum_posts = NULL, updated_at = ?
+                WHERE pubkey = ? AND (callsign != 'Deleted Member' OR message != '' OR avatar IS NOT NULL OR from_node IS NOT NULL
+                    OR via_post_id IS NOT NULL OR via_sharer_pubkey IS NOT NULL OR forum_posts IS NOT NULL)`)
         .run(iso(Date.now()), pubkey.toLowerCase());
 }
 
@@ -703,6 +860,8 @@ export function moveKnocks(oldKey: string, newKey: string, at: string): void {
             .run(at, at, from, to);
         db.prepare('UPDATE join_requests SET pubkey = ?, updated_at = ? WHERE pubkey = ?').run(to, at, from);
         db.prepare('UPDATE join_requests SET decided_by = ?, updated_at = ? WHERE decided_by = ?').run(to, at, from);
+        // A knock that came with a link the member shared outside names the sharer by the key they hold now.
+        db.prepare('UPDATE join_requests SET via_sharer_pubkey = ?, updated_at = ? WHERE via_sharer_pubkey = ?').run(to, at, from);
     })();
 }
 
@@ -714,7 +873,7 @@ export function moveKnocks(oldKey: string, newKey: string, at: string): void {
  * makes the invite in that member's name.
  */
 const UNREAD = `(callsign NOT IN ('', 'Deleted Member') OR message != '' OR avatar IS NOT NULL OR from_node IS NOT NULL
-    OR (status = 'declined' AND decided_by IS NOT NULL))`;
+    OR via_post_id IS NOT NULL OR via_sharer_pubkey IS NOT NULL OR forum_posts IS NOT NULL OR (status = 'declined' AND decided_by IS NOT NULL))`;
 
 /**
  * The stamp for something taken off a row (by the tidy-up or the photo limit): later than the row's own stamp, even in
@@ -762,9 +921,27 @@ export function tidyKnocks(now = Date.now()): { cleared: number; deleted: number
         const unread = db.prepare(`SELECT id, updated_at FROM join_requests WHERE ${UNREAD} AND NOT (${LISTED})`)
             .all(openSince(now)) as { id: string; updated_at: string }[];
         const clear = db.prepare(`UPDATE join_requests SET callsign = '', message = '', avatar = NULL, from_node = NULL,
+                                      via_post_id = NULL, via_sharer_pubkey = NULL, forum_posts = NULL,
                                       decided_by = CASE WHEN status = 'approved' THEN decided_by END, updated_at = ?
                                   WHERE id = ?`);
         for (const row of unread) clear.run(laterStamp(row.updated_at, now), row.id);
+        // "Tell me when they answer" (engine/web-push-subscriptions.ts): a browser whose key has neither a request members
+        // can still answer, nor a yes whose invite still works, nor joined is let go (a lapse; a replaced key too).
+        db.prepare(`DELETE FROM web_push_subscriptions WHERE kind = 'asker' AND (
+                        EXISTS (SELECT 1 FROM invalidated_keys i WHERE i.public_key = web_push_subscriptions.public_key)
+                        OR (NOT EXISTS (SELECT 1 FROM members m WHERE m.public_key = web_push_subscriptions.public_key AND m.is_visitor = 0 AND m.status != 'pruned')
+                            AND NOT EXISTS (SELECT 1 FROM join_requests j WHERE j.pubkey = web_push_subscriptions.public_key
+                                AND ((j.status = 'pending' AND j.created_at >= ?) OR (j.status = 'approved' AND j.decided_at >= ?)))))`)
+            .run(openSince(now), iso(now - INVITE_LIFETIME_MS));
+        // The waiting phone's token (web push W4) by the same rule: a key with no row here keeps it only while its request
+        // is open or its yes still works (routes/community.ts POST /api/push-tokens). Those rows never travel: no tombstone.
+        deletePlainRows('push_tokens', `NOT EXISTS (SELECT 1 FROM members m WHERE m.public_key = push_tokens.public_key)
+                AND (EXISTS (SELECT 1 FROM invalidated_keys i WHERE i.public_key = push_tokens.public_key)
+                    OR NOT EXISTS (SELECT 1 FROM join_requests j WHERE j.pubkey = push_tokens.public_key
+                        AND ((j.status = 'pending' AND j.created_at >= ?) OR (j.status = 'approved' AND j.decided_at >= ?))))`,
+            openSince(now), iso(now - INVITE_LIFETIME_MS));
+        // A member's browsers (web push W2) go once the key is no member here (removed, replaced).
+        dropLapsedMemberBrowsers();
         return { cleared: unread.length + keepNewestPhotos(now), deleted: past.length };
     })();
 }
@@ -811,13 +988,14 @@ export function mergeReplicatedKnocks(rows: unknown, invitesCopied = false): Kno
     if (!Array.isArray(rows) || rows.length === 0) return merge;
     const current = db.prepare('SELECT updated_at FROM join_requests WHERE id = ?');
     const deleted = db.prepare("SELECT 1 FROM tombstones WHERE table_name = 'join_requests' AND row_key = ?");
-    const upsert = db.prepare(`INSERT INTO join_requests (id, pubkey, callsign, message, avatar, from_node, status, created_at, decided_by, invite_code, decided_at, updated_at)
-                               VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+    const upsert = db.prepare(`INSERT INTO join_requests (id, pubkey, callsign, message, avatar, from_node, status, created_at, decided_by, invite_code, decided_at, updated_at, via_post_id, via_sharer_pubkey, forum_posts)
+                               VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
                                ON CONFLICT(id) DO UPDATE SET
                                    pubkey = excluded.pubkey, callsign = excluded.callsign, message = excluded.message, avatar = excluded.avatar,
                                    from_node = excluded.from_node, status = excluded.status, created_at = excluded.created_at,
                                    decided_by = excluded.decided_by, invite_code = excluded.invite_code, decided_at = excluded.decided_at,
-                                   updated_at = excluded.updated_at`);
+                                   updated_at = excluded.updated_at, via_post_id = excluded.via_post_id, via_sharer_pubkey = excluded.via_sharer_pubkey,
+                                   forum_posts = excluded.forum_posts`);
     const memberExists = db.prepare('SELECT 1 FROM members WHERE public_key = ?');
     const makeInvite = db.prepare('INSERT OR IGNORE INTO invite_codes (code, created_by, created_at, intended_for) VALUES (?, ?, ?, ?)');
     const valid = (rows as unknown[]).filter((raw): raw is SyncJoinRequest => {
@@ -826,7 +1004,8 @@ export function mergeReplicatedKnocks(rows: unknown, invitesCopied = false): Kno
             && typeof r.message === 'string' && r.message.length <= 2_000 && isNullableText(r.avatar, KNOCK_RULES.avatarChars)
             && isNullableText(r.fromNode, 300) && typeof r.status === 'string' && STATUSES.has(r.status)
             && isText(r.createdAt, 40) && isNullableText(r.decidedBy, 128) && isNullableText(r.inviteCode, 64)
-            && isNullableText(r.decidedAt, 40) && isText(r.updatedAt, 40);
+            && isNullableText(r.decidedAt, 40) && isText(r.updatedAt, 40)
+            && isNullableText(r.viaPostId, 100) && isNullableText(r.viaSharerPubkey, 128) && isNullableText(r.forumPosts, 2_000);
         if (!ok) merge.invalid++;
         return ok;
     });
@@ -844,7 +1023,8 @@ export function mergeReplicatedKnocks(rows: unknown, invitesCopied = false): Kno
             if (here && here.updated_at >= r.updatedAt) { merge.kept++; continue; }
             try {
                 upsert.run(r.id, r.pubkey, r.callsign, r.message, r.avatar ?? null, r.fromNode ?? null, r.status, r.createdAt,
-                    r.decidedBy ?? null, r.inviteCode ?? null, r.decidedAt ?? null, r.updatedAt);
+                    r.decidedBy ?? null, r.inviteCode ?? null, r.decidedAt ?? null, r.updatedAt, r.viaPostId ?? null, r.viaSharerPubkey ?? null,
+                    r.forumPosts ?? null);
                 merge.written++;
                 if (!invitesCopied && r.status === 'approved' && r.inviteCode && r.decidedBy && memberExists.get(r.decidedBy)) {
                     merge.invitesMade += makeInvite.run(r.inviteCode, r.decidedBy, r.decidedAt ?? r.updatedAt, r.pubkey).changes;

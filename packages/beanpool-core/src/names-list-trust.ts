@@ -946,6 +946,75 @@ export function namesKeyLabel(pin: NamesPin, gens: Map<string, NamesGeneration>,
     return g ? { n: g.n, maker: g.maker } : null;
 }
 
+// ── Two devices, one key ─────────────────────────────────────────────────────────────────────
+
+/** A merge of two records of one admin's key: the pin, and the keys one record trusted that stand dropped here. */
+export interface NamesMerged {
+    pin: NamesPin;
+    recheck: string[];
+}
+
+/**
+ * Two devices with one key (DESIGN-names-list-merge-rule-fable.md §2, which re-rules the web design's §5.6 (a)): `local`
+ * is this device's pin, `other` the newer copy another device of this admin saved. Pure.
+ *
+ * - **The chain.** `other` is kept when its chain extends this device's (same links, as far or further); otherwise this
+ *   device's pin is. The other record's links off the kept chain (a fork) join `abandoned`, exactly as statements this
+ *   device Followed away from: the walk never takes an abandoned statement, and the fork's statements were never
+ *   candidates while the kept chain stands (ruling §2.4), so the chain a sync produces is unchanged. They join so that
+ *   every drop names a known statement (`readNamesPin`), a later restore's cross-check finds what this key made there,
+ *   and their keys stay in the ring.
+ * - **Checks and removals made on either device count.** A key dropped on either record stays dropped unless the drop is
+ *   *lifted*: its statement S is on the dropping record's own chain (so no later drop of the key there) and the record
+ *   that trusts the key took S itself (S on its chain or abandoned), so its trust is a human act after S (a check, or a
+ *   trusted header at or after S). Otherwise the order can't be told from the records and the drop wins (§2.3).
+ *   `trusted` is both records' trust less every drop; `manualDrops` the union. `took` and `lifted` read the two records
+ *   as they came in.
+ * - **`recheck`**: the keys one record trusted that stand dropped here, for the admin to check once on this device.
+ *
+ * The rings are united (restricted to the kept chain and `abandoned`), the copy number is the higher one, so the next
+ * copy is numbered past both, and `seen` stays this device's. Nothing is sent: a drop at a fork or abandoned statement is
+ * standing, so this device makes its own key without that admin before it writes ({@link syncNames}).
+ */
+export function mergeNamesPins(local: NamesPin, other: NamesPin): NamesMerged {
+    const me = local.me;
+    const extends_ = other.chain.length >= local.chain.length && local.chain.every((l, i) => other.chain[i]?.id === l.id);
+    const kept = extends_ ? other : local;
+    const left = extends_ ? local : other;
+    const keptIds = new Set(kept.chain.map((l) => l.id));
+    const fork = left.chain.map((l) => l.id).filter((id) => !keptIds.has(id));
+    const abandoned = [...new Set([...kept.abandoned, ...left.abandoned, ...fork])].filter((id) => !keptIds.has(id));
+    const known = new Set([...keptIds, ...abandoned]);
+
+    const onChain = (r: NamesPin, id: string) => r.chain.some((l) => l.id === id);
+    const took = (r: NamesPin, id: string) => onChain(r, id) || r.abandoned.includes(id);
+    // r dropped k at S, S is r's latest drop of k (on its own chain), and s trusts k and took S: s's trust is later.
+    const lifted = (r: NamesPin, s: NamesPin, k: string) => onChain(r, r.dropped[k]) && s.trusted.includes(k) && took(s, r.dropped[k]);
+
+    const dropped: Record<string, string> = {};
+    for (const [r, s] of [[kept, left], [left, kept]] as const) {
+        for (const [k, at] of Object.entries(r.dropped)) {
+            if (k === me || k in dropped) continue;
+            if (!lifted(r, s, k)) dropped[k] = at;
+        }
+    }
+    const both = [...new Set([...kept.trusted, ...left.trusted])];
+    const trusted = [...new Set([...both, me])].filter((k) => !(k in dropped)).sort();
+    const recheck = both.filter((k) => k in dropped).sort();
+    const manualDrops = [...new Set([...kept.manualDrops, ...left.manualDrops])].filter((k) => k !== me).sort();
+
+    const ring: Record<string, string> = {};
+    for (const [id, key] of [...Object.entries(other.ring), ...Object.entries(local.ring)]) if (known.has(id) && !ring[id]) ring[id] = key;
+    // This device's pending key: into the ring when its statement is known to the merged record, else still pending.
+    let pending = kept.pending;
+    if (local.pending && known.has(local.pending.id)) ring[local.pending.id] ??= local.pending.key;
+    else if (local.pending) pending = local.pending;
+    return {
+        pin: { ...kept, trusted, dropped, abandoned, ring, pending, manualDrops, seen: local.seen, copy: { seq: Math.max(local.copy.seq, other.copy.seq) } },
+        recheck,
+    };
+}
+
 // ── Checking a key in person ─────────────────────────────────────────────────────────────────
 
 /** What an admin's phone shows as a QR code: its own identity key, nothing else. */
@@ -1035,12 +1104,11 @@ export interface NamesCopy extends NamesCopyClaim {
 
 /**
  * Why a copy is refused (design §5's words): `bad_copy` (signature, box, shape, another account or community, a pin that
- * disagrees with its header), `other_address` (saved for another address), `stale_copy` (fails a §3 cross-check). The
- * `detail` names the check.
+ * disagrees with its header), `stale_copy` (fails a §3 cross-check). The `detail` names the check. A copy saved under
+ * another of the community's addresses is no refusal (DESIGN-names-list-web-fable.md §5.6 (b)): see {@link restoreNamesCopy}.
  */
 export type NamesCopyRefusal =
     | { ok: false; reason: 'bad_copy'; detail: 'shape' | 'version' | 'signature' | 'box' | 'digest' | 'not_mine' | 'other_community' | 'pin' | 'head' | 'seq' }
-    | { ok: false; reason: 'other_address'; detail: 'other_address'; address: string }
     | { ok: false; reason: 'stale_copy'; detail: 'own_statement' | 'own_share_head' | 'own_share_key' | 'own_share_trust' | 'node_seq' };
 
 /** The bytes a copy's owner signs, as text (lines joined by `\n`, no trailing newline). */
@@ -1110,13 +1178,20 @@ export function readNamesCopy(raw: unknown): { ok: true; copy: NamesCopy } | Ext
 
 /**
  * A wiped phone's restore (design §2, in its order): the copy read ({@link readNamesCopy}); its owner this phone's key;
- * its community the state's and its address this phone's own; the box opened with `me`'s key; the payload's `v` 1; the pin
- * read with {@link readNamesPin} (every chain link re-verified); its community, head n and head id the header's; and its
- * `copy.seq` the header's. Then the phone runs {@link checkNamesCopyAgainst}. Any failure is a refusal, never a partial pin.
+ * its community the state's; the box opened with `me`'s key, under the address the copy names; the payload's `v` 1; the
+ * pin read with {@link readNamesPin} (every chain link re-verified); its community, head n and head id the header's; and
+ * its `copy.seq` the header's. Then the phone runs {@link checkNamesCopyAgainst}. Any failure is a refusal, never a partial
+ * pin.
+ *
+ * The copy belongs to the community, not to an address (DESIGN-names-list-web-fable.md §5.6 (b)): a node may answer to
+ * two names (Byron: mullum and byron), an IP and a LAN address, and only this account's own devices can make a copy (it is
+ * signed by `me` and sealed to `me`), so a copy for this community saved under another address is this admin's own record.
+ * It is taken, and `otherAddress` names the address it was saved under, for the device to say once; it is absent when the
+ * copy names `ctx.address` (this device's). The address stays in the signed header and the box's associated data.
  */
 export function restoreNamesCopy(
     raw: unknown, ctx: { me: NamesSigner; communityId: string; address: string },
-): { ok: true; pin: NamesPin; copy: NamesCopy } | Exclude<NamesCopyRefusal, { reason: 'stale_copy' }> {
+): { ok: true; pin: NamesPin; copy: NamesCopy; otherAddress?: string } | Exclude<NamesCopyRefusal, { reason: 'stale_copy' }> {
     const read = readNamesCopy(raw);
     if (!read.ok) return read;
     const { copy } = read;
@@ -1124,7 +1199,6 @@ export function restoreNamesCopy(
     const me = lower(ctx.me.publicKey);
     if (copy.owner !== me) return bad('not_mine');
     if (copy.communityId !== ctx.communityId) return bad('other_community');
-    if (copy.address !== ctx.address) return { ok: false, reason: 'other_address', detail: 'other_address', address: copy.address };
     let text: string;
     try {
         text = openNamesCopy(copy.box, ctx.me.privateKey, { communityId: copy.communityId, address: copy.address, owner: copy.owner, seq: copy.seq });
@@ -1139,7 +1213,7 @@ export function restoreNamesCopy(
     const head = headOf(pin);
     if ((head?.n ?? 0) !== copy.headN || (head?.id ?? null) !== copy.headId) return bad('head');
     if (pin.copy.seq !== copy.seq) return bad('seq');
-    return { ok: true, pin: { ...pin, seen: [] }, copy };
+    return { ok: true, pin: { ...pin, seen: [] }, copy, ...(copy.address !== ctx.address ? { otherAddress: copy.address } : {}) };
 }
 
 /**

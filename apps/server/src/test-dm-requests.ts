@@ -13,9 +13,10 @@
  *      open with no line yet asks nothing (not listed, counted or ignorable), and the 30 days run from the line
  *   2. someone the person has added, and a node role, go straight through (R3, R6)
  *   3. Accept: the sender hears it and their next line arrives, pushed; only the person it was sent to decides (R8, R17);
+ *      she reads the acceptance as her own act (`acceptedByYou`), the sender never does (PR #3319 review F1);
  *      a decision's refusal comes in the member's language, its status and code as they were (member-words.ts, #2400)
- *   4. the person's own first line accepts it (an owner's answer from the node's inbox too), and so does adding the sender
- *      as a friend (R11)
+ *   4. the person's own first line accepts it (an owner's answer from the node's inbox too, as nobody's act: she never reads
+ *      `acceptedByYou` for it, PR #3319 review N1), and so does adding the sender as a friend (R11)
  *   5. Ignore: every answer the sender gets is the one a waiting request gets; the person's lists drop it (R9)
  *   6. Block, after the request or before it: the same answers again, and nothing listed (R10); once a block is lifted, the
  *      line kept during it doesn't count, the opener's own reads say their next line is the request, and it is the one Ann
@@ -44,7 +45,8 @@
  * Local (the child run):
  *  15. off by default: a stranger's open and two lines arrive as today, and nothing says requests (R1)
  *  16. an owner turns them on under How this community works (node/config's old dmRequests is refused); then a stranger's open is a request, and a chat opened before stays open
- *  17. a trade's chat and a pending or completed trade go straight through; a trade opening accepts a request (R5, R7)
+ *  17. a trade's chat and a pending or completed trade go straight through; a trade opening accepts a request (R5, R7),
+ *      one she Ignored too, as nobody's act: neither reads `acceptedByYou` (PR #3319 review F1)
  *  18. turned off again: a waiting request is an ordinary chat; one Ann ignored, or a removed member's (one that had lapsed
  *      too), stays out of her chats and her unread count until one of them writes in it again or she opens it herself; so
  *      does one she ignored and then blocked its opener, accepted by his own act while on, or written in by him while off,
@@ -66,7 +68,6 @@ const LOCAL_RUN = !!process.env.DM_REQUESTS_LOCAL_NODE;
 if (LOCAL_RUN) delete process.env.NODE_PROFILE; else process.env.NODE_PROFILE = 'global';
 delete process.env.ENFORCE_WS_AUTH;
 delete process.env.ENFORCE_READ_AUTH;
-process.env.ADMIN_PASSWORD = 'DmRequestsPass123!';
 
 import crypto from 'node:crypto';
 import fs from 'node:fs';
@@ -81,7 +82,6 @@ import {
     ensureTransactionConversation, dispatchPushNotification, exportSyncState, signSyncPayload, importRemoteState, setNodeRole,
 } from './state-engine.js';
 import { startHttpsServer } from './https-server.js';
-import { initAdminPassword } from './config/local-config.js';
 import { ownerTokenHeaders, ownerSessionHeaders } from './admin-auth-test-harness.js';
 import { db } from './db/db.js';
 import { resetGatewayRateLimit } from './gateway-rate-limit.js';
@@ -93,6 +93,7 @@ import { issueRekeyCode, completeRekey } from './engine/member-wizards.js';
 import { startP2P } from './p2p.js';
 import { pinMainServerForTests } from './standby-pin-test-helper.js';
 import { useCatalogsForTests } from './member-words.js';
+import { signRequest, signSocket, socketBinding, SIGNED_FOR_HEADER, signedForHost } from './signed-request-test-helper.js';
 
 let run = 0, passed = 0;
 function assert(cond: boolean, msg: string): void {
@@ -142,7 +143,7 @@ function member(name: string, opts: { words?: boolean } = {}): Id {
                 VALUES (?, ?, ?, ?, 'TEST', 'active', 0)`)
         .run(id.pk, name, iso(Date.now() - 30 * DAY), owner.pk);
     setMemberPhoto(db, id.pk, `https://example.org/${name}.jpg`);
-    db.prepare('INSERT OR IGNORE INTO accounts (public_key, balance, last_demurrage_epoch) VALUES (?, 0, 0)').run(id.pk);
+    db.prepare('INSERT OR IGNORE INTO accounts (public_key, balance_c, last_demurrage_epoch) VALUES (?, 0, 0)').run(id.pk);
     // A member who came in by the 12-words door (engine/probation.ts WORDS_PROBATION), joined just now.
     if (opts.words) {
         db.prepare('UPDATE members SET joined_at = ? WHERE public_key = ?').run(iso(Date.now()), id.pk);
@@ -161,7 +162,8 @@ async function call(method: 'GET' | 'POST', id: Id | null, route: string, body?:
         const ts = Date.now();
         const nonce = crypto.randomBytes(16).toString('hex');
         headers['X-Public-Key'] = id.pk;
-        headers['X-Signature'] = crypto.sign(null, Buffer.from(`${method}\n${route.split('?')[0]}\n${ts}\n${nonce}\n${raw}`), id.priv).toString('base64');
+        headers['X-Signature'] = signRequest(id.priv, { method, path: route.split('?')[0], timestamp: ts, nonce, body: raw });
+        headers[SIGNED_FOR_HEADER] = signedForHost();
         headers['X-Timestamp'] = String(ts);
         headers['X-Nonce'] = nonce;
     }
@@ -178,8 +180,8 @@ type Sock = { ws: WebSocket; events: any[] };
 function socket(id: Id): Promise<Sock> {
     const ts = Date.now();
     const nonce = crypto.randomBytes(16).toString('hex');
-    const sig = crypto.sign(null, Buffer.from(`WS\n/ws\n${ts}\n${nonce}\n`), id.priv).toString('base64');
-    const url = `${BASE.replace('https', 'wss')}/ws?pubkey=${id.pk}&ts=${ts}&nonce=${nonce}&sig=${encodeURIComponent(sig)}`;
+    const sig = signSocket(id.priv, ts, nonce);
+    const url = `${BASE.replace('https', 'wss')}/ws?pubkey=${id.pk}&ts=${ts}&nonce=${nonce}&sig=${encodeURIComponent(sig)}&${socketBinding()}`;
     return new Promise((resolve, reject) => {
         const ws = new WebSocket(url, { rejectUnauthorized: false });
         const s: Sock = { ws, events: [] };
@@ -252,7 +254,6 @@ async function senderSees(sender: Id, conv: string, firstLine: string, receiver:
 
 async function main(): Promise<void> {
     console.log(`\n=== Message requests (${LOCAL_RUN ? 'local' : 'global'} profile) ===\n`);
-    initAdminPassword();
     await initTls();
     initStateEngine();
     BASE = `https://localhost:${await startHttpsServer(0)}`;
@@ -404,6 +405,13 @@ async function globalRun(): Promise<void> {
     const annList3 = await listOf(ann);
     assert(inChats(annList3, boConv) && !inRequests(annList3, boConv) && entryOf(annList3, boConv)?.request?.state === 'accepted',
         'the chat moves to her chats');
+    // Whose act accepted it, to that person alone (the phone's let in once counts only an acceptance of the member's own:
+    // PR #3319 review F1): Ann reads it, in her answer and her list; Bo, the opener, never does, in his list or what he hears.
+    const boList3 = await listOf(bo);
+    assert(acc.body?.request?.acceptedByYou === true && entryOf(annList3, boConv)?.request?.acceptedByYou === true
+        && entryOf(boList3, boConv)?.request?.state === 'accepted' && !('acceptedByYou' in (entryOf(boList3, boConv)?.request ?? {}))
+        && heardOf(boSock, boConv, boHeard).every(e => !('acceptedByYou' in (e.request ?? {}))),
+        `Ann reads the acceptance as her own act, Bo reads no such thing (${JSON.stringify(entryOf(annList3, boConv)?.request)}; ${JSON.stringify(entryOf(boList3, boConv)?.request)})`);
     const pushed3 = pushesTo(ann).length;
     const b3 = await send(boConv, bo);
     await sleep(200);
@@ -467,6 +475,8 @@ async function globalRun(): Promise<void> {
     const annCy = await listOf(ann);
     assert(addCy.status === 200 && rowOf(cyConv)?.state === 'accepted' && inChats(annCy, cyConv) && !inRequests(annCy, cyConv),
         `Ann adds Cy as a friend: his request is accepted, and the chat is in her chats (${show(addCy)})`);
+    assert(entryOf(annCy, cyConv)?.request?.acceptedByYou === true && !('acceptedByYou' in (entryOf(await listOf(cy), cyConv)?.request ?? {})),
+        `her add is her own act: she reads acceptedByYou, Cy doesn't (${JSON.stringify(entryOf(annCy, cyConv)?.request)})`);
     const c3 = await send(cyConv, cy);
     assert(c3.status === 200, `and his next line arrives (${show(c3)})`);
     // Asking for the chat herself (Message on his profile) is reaching out to him, as writing is (§4.3 "opened the
@@ -479,7 +489,9 @@ async function globalRun(): Promise<void> {
         && rowOf(niaConv)?.state === 'accepted' && inChats(await listOf(ann), niaConv) && (await send(niaConv, nia)).status === 200,
         `Ann asking for the chat with Nia herself accepts Nia's request (${show(annAsks)})`);
     // The owner's answer from the node's inbox (POST /api/local/admin/inbox/send, the node's own line, written as her) is her
-    // line in the chat as much as one from her app: it accepts a request waiting for her (PR #2392 review 4355066390).
+    // line in the chat as much as one from her app: it accepts a request waiting for her (PR #2392 review 4355066390). But any
+    // admin, or an owner's token (as here), sends it in her name, so it is accepted as nobody's act (accepted_by null): she
+    // never reads `acceptedByYou` for it, which the phone's let in once would count as her own step (PR #3319 review N1).
     const tam = member('Tam');
     const tamSock = await socket(tam);
     await sleep(50);
@@ -492,9 +504,12 @@ async function globalRun(): Promise<void> {
     await sleep(150);
     // Read before Tam writes again, as above: his next line would be let through by the rule all the same.
     const oliveTam = await listOf(owner);
-    assert(inboxReply.status === 200 && linesBy(tamConv, owner) === 1 && rowOf(tamConv)?.state === 'accepted' && rowOf(tamConv)?.accepted_by === owner.pk
+    assert(inboxReply.status === 200 && linesBy(tamConv, owner) === 1 && rowOf(tamConv)?.state === 'accepted' && rowOf(tamConv)?.accepted_by === null
         && inChats(oliveTam, tamConv) && !inRequests(oliveTam, tamConv),
-        `Olive's answer from the node's inbox accepts it, and the chat is in her chats (${show(inboxReply)}; ${rowOf(tamConv)?.state})`);
+        `Olive's answer from the node's inbox accepts it, as nobody's act, and the chat is in her chats (${show(inboxReply)}; ${rowOf(tamConv)?.state}, by ${rowOf(tamConv)?.accepted_by})`);
+    const oliveReadsTam = entryOf(oliveTam, tamConv)?.request;
+    assert(oliveReadsTam?.state === 'accepted' && !('acceptedByYou' in oliveReadsTam),
+        `Olive never reads a notice sent in her name from the node's inbox as her own act (${JSON.stringify(oliveReadsTam)})`);
     assert(entryOf(await listOf(tam), tamConv)?.request?.state === 'accepted'
         && heardOf(tamSock, tamConv, tamHeard).some(e => e.type === 'dm_request_updated' && e.request?.state === 'accepted'),
         'Tam reads it accepted, and hears it: his app can write again');
@@ -716,7 +731,7 @@ async function globalRun(): Promise<void> {
     yulSock.ws.close();
     // A trade between Ann and Sid opening accepts it for both, as a trade accepts any request: it is a chat of hers.
     const sidPost = crypto.randomUUID();
-    db.prepare(`INSERT INTO posts (id, type, category, title, description, credits, author_pubkey, created_at, active, status)
+    db.prepare(`INSERT INTO posts (id, type, category, title, description, price_c, author_pubkey, created_at, active, status)
                 VALUES (?, 'offer', 'general', 'Eggs', 'A dozen', 5, ?, ?, 1, 'active')`).run(sidPost, ann.pk, iso(Date.now()));
     const sidSock = await socket(sid);
     await sleep(50);
@@ -848,7 +863,7 @@ async function globalRun(): Promise<void> {
     const adaReply = await send(adaConv, ann);
     const adaBefore = entryOf(await listOf(ada), adaConv)?.request?.state;
     const adaPost = crypto.randomUUID();
-    db.prepare(`INSERT INTO posts (id, type, category, title, description, credits, author_pubkey, created_at, active, status)
+    db.prepare(`INSERT INTO posts (id, type, category, title, description, price_c, author_pubkey, created_at, active, status)
                 VALUES (?, 'offer', 'general', 'Jam', 'Two jars', 5, ?, ?, 1, 'active')`).run(adaPost, ann.pk, iso(Date.now()));
     const adaSock = await socket(ada);
     await sleep(50);
@@ -1221,12 +1236,12 @@ async function localRun(): Promise<void> {
     console.log('── 17. trades go straight through ──');
     const post = (author: Id) => {
         const id = crypto.randomUUID();
-        db.prepare(`INSERT INTO posts (id, type, category, title, description, credits, author_pubkey, created_at, active, status)
+        db.prepare(`INSERT INTO posts (id, type, category, title, description, price_c, author_pubkey, created_at, active, status)
                     VALUES (?, 'offer', 'general', 'Eggs', 'A dozen', 5, ?, ?, 1, 'active')`).run(id, author.pk, iso(Date.now()));
         return id;
     };
     const trade = (buyer: Id, seller: Id, status: string) => db.prepare(
-        `INSERT INTO marketplace_transactions (id, post_id, buyer_pubkey, seller_pubkey, credits, status) VALUES (?, ?, ?, ?, 5, ?)`)
+        `INSERT INTO marketplace_transactions (id, post_id, buyer_pubkey, seller_pubkey, amount_c, status) VALUES (?, ?, ?, ?, 5, ?)`)
         .run(crypto.randomUUID(), post(seller), buyer.pk, seller.pk, status);
     const dee = member('Dee');
     const tradeConv = attempt(() => ensureTransactionConversation(post(ann), dee.pk, ann.pk));
@@ -1249,6 +1264,20 @@ async function localRun(): Promise<void> {
     await send(gusConv, gus);
     attempt(() => ensureTransactionConversation(post(gus), ann.pk, gus.pk));
     assert(rowOf(gusConv)?.state === 'accepted' && (await send(gusConv, gus)).status === 200, 'a trade between them opening accepts the request');
+    // A trade's acceptance is nobody's act (accepted_by null): neither reads it as their own, so the phone's let in once
+    // never counts it (PR #3319 review F1). Nor when Ann had Ignored the request and Sid then took up her Offer alone.
+    const gusRead = entryOf(await listOf(ann), gusConv)?.request;
+    assert(gusRead?.state === 'accepted' && !('acceptedByYou' in gusRead) && !('acceptedByYou' in (entryOf(await listOf(gus), gusConv)?.request ?? {})),
+        `a trade's acceptance reads as neither one's act (${JSON.stringify(gusRead)})`);
+    const sid = member('Sid');
+    const sidConv: string = (await open(sid, ann)).body?.conversation?.id;
+    await send(sidConv, sid);
+    const annIgnores = await decide(ann, sidConv, 'ignore');
+    attempt(() => ensureTransactionConversation(post(ann), sid.pk, ann.pk));
+    const sidRead = entryOf(await listOf(ann), sidConv)?.request;
+    assert(annIgnores.status === 200 && rowOf(sidConv)?.state === 'accepted' && rowOf(sidConv)?.accepted_by === null
+        && sidRead?.state === 'accepted' && !('acceptedByYou' in sidRead),
+        `Ann Ignores Sid, then he takes up her Offer: the trade accepts it, and she reads no act of hers in it (${show(annIgnores)}; ${JSON.stringify(sidRead)})`);
 
     // ── 18. turned off again ────────────────────────────────────────────────────────────────────
     console.log('── 18. turned off again ──');
@@ -1290,6 +1319,11 @@ async function localRun(): Promise<void> {
     const dovLate = [await send(dovConv, dov), await send(dovConv, dov)];
     const annReadsDov = (await call('GET', ann, `/api/messages/${dovConv}`)).body?.conversation?.request?.state;
     const unreadOn = (await listOf(ann))?.totalUnread;
+    // And Uma's, waiting for Olive, the owner, which a notice from the node's inbox answers once requests are off (below).
+    const uma = member('Uma');
+    const umaConv: string = (await open(uma, owner)).body?.conversation?.id;
+    await send(umaConv, uma);
+    const umaWaits = rowOf(umaConv)?.state;
     const off = await call('POST', null, SHAPE, { changes: { dmRequests: false } }, admin);
     const c3 = await send(cyConv, cy);
     const ro2 = await send(rosConv, ros);
@@ -1297,6 +1331,14 @@ async function localRun(): Promise<void> {
     const annOff = await listOf(ann);
     assert(off.status === 200 && off.body?.shape?.settings?.dmRequests?.configured === false && c3.status === 200 && inChats(annOff, cyConv) && !('requests' in (annOff ?? {})),
         `off again, Cy's waiting request is an ordinary chat (${show(c3)})`);
+    // Off, a notice from the node's inbox (an owner's token here; any admin may send one) answers a request waiting for Olive
+    // as her own line would, and as nobody's act (PR #3319 review N1): she never reads it as her own (no acceptedByYou).
+    const umaNotice = await call('POST', null, '/api/local/admin/inbox/send', { targetPubkey: uma.pk, message: 'Welcome, Uma' },
+        ownerTokenHeaders('admin', owner.pk));
+    const oliveReadsUma = entryOf(await listOf(owner), umaConv)?.request;
+    assert(umaWaits === 'pending' && umaNotice.status === 200 && rowOf(umaConv)?.state === 'accepted' && rowOf(umaConv)?.accepted_by === null
+        && !(oliveReadsUma && 'acceptedByYou' in oliveReadsUma),
+        `off, the node's inbox answers Uma's request to Olive as nobody's act (${umaWaits}; ${show(umaNotice)}; ${rowOf(umaConv)?.state}, by ${rowOf(umaConv)?.accepted_by}; ${JSON.stringify(oliveReadsUma)})`);
     // What Ann ignored, and what a removal ignored, stays out of her chats, her unread count and her badge (PR #2392 review
     // 4354581049): only Cy's chat, waiting until now, adds to her unread.
     const countsOff = attempt(() => getListedUnreadCounts(ann.pk)) ?? { [ikeConv]: 1 };

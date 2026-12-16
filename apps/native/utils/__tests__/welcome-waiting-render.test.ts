@@ -18,6 +18,14 @@
  *   6. An invite link on a waiting phone, which the root layout hands here (app/_layout.tsx, waiting-to-join.ts
  *      inviteLinkToWelcome): the invite step with the link's invite, its community and the account's name; Next joins with
  *      this key and the wizard goes on at Your Photo with the words new; a refused redeem leaves no community.
+ *   7. A yes shows itself while the screen is open: the screen asks again on the watcher's schedule (core knock-status-watch.ts).
+ *   8. A request sent again from Find a community (the same address, a newer `sentAt`) is read when the screen is back in front,
+ *      and the old answer ("no longer open", with its Got it) is not taken for it. The focus switch above stands in for
+ *      expo-router's: another screen covers this one, then it is back.
+ *   9. A visitor on global with no account, from a copy of a listing (list on global G4, DESIGN-list-on-global-fable.md §6
+ *      steps 1 to 3): the community's card asks with a key it makes at Send and keeps the listing; the phone waits here; the
+ *      yes is joined through the invite step; and Home's take (utils/listing-after-join.ts) opens the listing. Someone
+ *      else's invite to that community, or a redeem the community refuses, never marks it.
  */
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { act, createElement } from 'react';
@@ -33,6 +41,8 @@ const alerts = vi.hoisted(() => ({ said: [] as string[], buttons: [] as Array<{ 
 const prompts = vi.hoisted(() => ({ asked: [] as string[] }));
 /** The phone's back button: its handlers, as React Native keeps them (the latest first). */
 const backs = vi.hoisted(() => ({ handlers: new Set<() => boolean>() }));
+/** React Native's AppState, a switch the test turns (foreground / background), with the screens listening to it. */
+const appState = vi.hoisted(() => ({ now: 'active', listeners: new Set<(s: string) => void>() }));
 
 vi.mock('react-native', () => {
     const roles: Record<string, string> = { header: 'heading', button: 'button', link: 'link', radio: 'radio', alert: 'alert', checkbox: 'checkbox' };
@@ -44,6 +54,7 @@ vi.mock('react-native', () => {
         if (onPress && !disabled) attrs.onClick = (e: { stopPropagation(): void }) => { e.stopPropagation(); onPress({ stopPropagation() {}, nativeEvent: {} }); };
         if (onChangeText) { attrs.onChange = (e: { target: { value: string } }) => onChangeText(e.target.value); attrs.value = value ?? ''; }
         if (accessibilityLabel) attrs['aria-label'] = accessibilityLabel;
+        if (props.accessibilityLiveRegion) attrs['aria-live'] = props.accessibilityLiveRegion;
         if (accessibilityHint) attrs['data-hint'] = accessibilityHint;
         if (accessibilityRole && roles[accessibilityRole]) attrs.role = roles[accessibilityRole];
         if (placeholder) attrs.placeholder = placeholder;
@@ -71,7 +82,13 @@ vi.mock('react-native', () => {
                 for (const b of buttons ?? []) { if (b.text) alerts.said.push(b.text); alerts.buttons.push(b); }
             },
         },
-        AppState: { currentState: 'active', addEventListener: listener },
+        AppState: {
+            get currentState() { return appState.now; },
+            addEventListener: (_type: string, cb: (s: string) => void) => {
+                appState.listeners.add(cb);
+                return { remove() { appState.listeners.delete(cb); } };
+            },
+        },
         BackHandler: {
             addEventListener: (_event: string, handler: () => boolean) => {
                 backs.handlers.add(handler);
@@ -89,8 +106,10 @@ vi.mock('react-native', () => {
 });
 const params = vi.hoisted(() => ({ now: {} as Record<string, string> }));
 const nav = vi.hoisted(() => ({ replaced: [] as unknown[], pushed: [] as unknown[] }));
+/** Whether the screen is the one in front: a test turns it off (another screen covers it) and on (back), and every focus effect follows. */
+const focus = vi.hoisted(() => ({ on: true, listeners: new Set<() => void>() }));
 vi.mock('expo-router', async () => {
-    const { useEffect: effect } = await import('react');
+    const { useEffect: effect, useState: state } = await import('react');
     return {
         router: {
             push(to: unknown) { nav.pushed.push(to); }, navigate() {}, replace(to: unknown) { nav.replaced.push(to); }, back() {},
@@ -98,7 +117,16 @@ vi.mock('expo-router', async () => {
         },
         useGlobalSearchParams: () => params.now,
         useLocalSearchParams: () => params.now,
-        useFocusEffect: (cb: () => void | (() => void)) => effect(() => cb(), [cb]),
+        // As expo-router's: run while the screen is in front, its cleanup when another covers it, run again when it is back.
+        useFocusEffect: (cb: () => void | (() => void)) => {
+            const [turn, setTurn] = state(0);
+            effect(() => {
+                const l = () => setTurn((n: number) => n + 1);
+                focus.listeners.add(l);
+                return () => { focus.listeners.delete(l); };
+            }, []);
+            effect(() => (focus.on ? cb() : undefined), [cb, turn]);
+        },
         useIsFocused: () => true,
         ErrorBoundary: () => null,
     };
@@ -138,7 +166,7 @@ vi.mock('react-native-safe-area-context', () => ({
 }));
 vi.mock('react-native-keyboard-controller', () => {
     const pass = ({ children }: { children?: unknown }) => createElement('div', null, children as any);
-    return { KeyboardAvoidingView: pass, KeyboardAwareScrollView: pass, KeyboardController: { dismiss: async () => {} }, useKeyboardState: () => false };
+    return { KeyboardAvoidingView: pass, KeyboardAwareScrollView: pass, KeyboardStickyView: pass, KeyboardController: { dismiss: async () => {} }, useKeyboardState: () => false };
 });
 const store = vi.hoisted(() => ({ map: new Map<string, string>() }));
 vi.mock('@react-native-async-storage/async-storage', () => ({
@@ -167,6 +195,8 @@ const ids = vi.hoisted(() => {
         WORDS, OUT_WORDS,
         SALLY: { publicKey: 'a1'.repeat(32), privateKey: 'b2'.repeat(32), callsign: 'Sally', createdAt: '2026-01-01', mnemonic: WORDS },
         KIM: { publicKey: 'c3'.repeat(32), privateKey: 'd4'.repeat(32), callsign: 'Kim', createdAt: '2026-01-01', mnemonic: OUT_WORDS },
+        /** The key a phone with no account drafts on a community's card (section 9). */
+        VISITOR: { publicKey: '9a'.repeat(32), privateKey: '8b'.repeat(32), callsign: '', createdAt: '2026-11-14', mnemonic: WORDS },
     };
 });
 const phone = vi.hoisted(() => ({
@@ -180,19 +210,35 @@ const phone = vi.hoisted(() => ({
     records: [] as any[],
 }));
 /** The knocks this phone's key sent, what each community says, and the knock's mark on the key (utils/knock-key.ts). */
-const knocking = vi.hoisted(() => ({ asked: [] as any[], statuses: {} as Record<string, any>, mark: null as string | null, forgotten: [] as string[] }));
+const knocking = vi.hoisted(() => ({ asked: [] as any[], statuses: {} as Record<string, any>, mark: null as string | null, forgotten: [] as string[], reads: [] as string[] }));
 vi.mock('../knock', async (importOriginal) => {
     const real = await importOriginal<typeof import('../knock')>();
     return {
         ...real,
         rememberedKnocks: async () => knocking.asked,
-        readKnockStatus: async (url: string) => knocking.statuses[url] ?? { ok: true, value: { status: 'pending' } },
+        readKnockStatus: async (url: string) => { knocking.reads.push(url); return knocking.statuses[url] ?? { ok: true, value: { status: 'pending' } }; },
         forgetKnock: async (_pk: string, url: string) => { knocking.forgotten.push(url); knocking.asked = knocking.asked.filter((k) => k.url !== url); },
     };
 });
 vi.mock('../knock-key', () => ({
     knockKeyIsNew: async (pk: string) => knocking.mark === pk,
     forgetKnockKey: async () => { knocking.mark = null; },
+    // A community's card on a phone with no account (section 9): the key drafted when its form opens, and written at Send as
+    // utils/knock-key.ts writes it (knock-without-account.test.ts runs the real one): the look ends, there is no community in
+    // use, the key is marked as the knock's, and the phone holds it.
+    knockKeyForThisPhone: async (held: unknown) => held ?? { identity: { ...ids.VISITOR }, createdHere: true },
+    commitKnockKey: async (key: { identity: { publicKey: string } }, callsign: string) => {
+        const identity = { ...key.identity, callsign };
+        store.map.delete('beanpool_anchor_url');
+        knocking.mark = identity.publicKey;
+        phone.stored = identity;
+        return identity;
+    },
+}));
+// No named line on these screens here (slice N2a draws it in its own suites): the rule answers no.
+vi.mock('../notification-permission', async (importOriginal) => ({
+    ...(await importOriginal<typeof import('../notification-permission')>()),
+    offerNamedLine: vi.fn(async () => false),
 }));
 const door = vi.hoisted(() => ({
     check: { ok: true, profile: { features: {} } } as any,
@@ -229,6 +275,7 @@ vi.mock('../db', () => ({
     recordOnboardingEvent: async () => {},
     signedRequestWithMethod: async () => ({}),
     signedRequest: async () => ({}),
+    getMemberProfile: async () => null,
 }));
 vi.mock('../invite-next', async (importOriginal) => {
     const real = await importOriginal<typeof import('../invite-next')>();
@@ -331,7 +378,6 @@ vi.mock('../sso-recovery', async (importOriginal) => {
     const real = await importOriginal<typeof import('../sso-recovery')>();
     return {
         ...real,
-        lookupRestorable: async () => vaultState.candidates,
         waitingSsoRestore: async () => vaultState.waiting,
         checkSsoRestore: async () => vaultState.check,
         startSsoRestore: async () => vaultState.waiting,
@@ -377,6 +423,9 @@ vi.mock('../../components/SsoButton', () => {
 import { setLanguage } from '@beanpool/core';
 import { LanguageProvider } from '../../components/LanguageProvider';
 import WelcomeScreen from '../../app/welcome';
+import CommunityCardScreen from '../../app/community-card';
+import { keepListingAfterJoin, takeListingAfterJoin } from '../listing-after-join';
+import { KNOCKS_STORE_KEY, LISTING_AFTER_JOIN_STORE_KEY } from '../storage-keys';
 import { noVault } from './fake-vault';
 
 const RIVERSIDE = 'https://riverside.example.org';
@@ -400,7 +449,10 @@ beforeEach(() => {
     knocking.statuses = {};
     knocking.mark = KNOCKER.publicKey;
     knocking.forgotten = [];
-    door.check = { ok: true, profile: { profile: 'global', features: { openJoin: true, wordsDoor: true } } };
+    knocking.reads = [];
+    appState.now = 'active'; appState.listeners.clear();
+    focus.on = true;
+    door.check ={ ok: true, profile: { profile: 'global', features: { openJoin: true, wordsDoor: true } } };
     door.answer = null; door.signIn = null; door.cachedFeatures = null; door.cachedProfile = null;
     noVault();
     setLanguage('en');
@@ -423,6 +475,7 @@ async function mount(): Promise<void> {
     });
     await settle();
 }
+
 const all = (sel: string) => Array.from(host!.querySelectorAll(sel)) as HTMLElement[];
 const byId = (id: string) => host!.querySelector(`[data-testid="${id}"]`) as HTMLElement | null;
 function button(name: string): HTMLElement {
@@ -482,12 +535,14 @@ describe('1. the waiting mode', () => {
         expect(byId('welcome-waiting')).toBeNull();
     });
 
-    it('with no account at all, the first screen as before, with the quiet row to ask a community', async () => {
+    it('with no account at all, the front door, with "Ask a community to join" in its More ways in sheet', async () => {
         phone.stored = null;
         await mount();
         expect(byId('welcome-waiting')).toBeNull();
-        button('Explore BeanPool worldwide');
-        await press('Know a community near you? Ask to join it');
+        expect(byId('front-door')).toBeTruthy();
+        button('No invite? Look around');
+        await press('More ways in ›');
+        await press('Ask a community to join');
         expect(nav.pushed).toEqual(['/find-community']);
     });
 });
@@ -499,7 +554,7 @@ describe('2. a yes, joined with one tap', () => {
         expect(host!.textContent).toContain('Riverside said yes. Join now.');
         await press('Join Riverside');
         // Your Photo, the wizard's second step.
-        expect(host!.textContent).toContain('Your Photo');
+        expect(host!.textContent).toContain('Choose your look');
         expect(byId('welcome-waiting')).toBeNull();
         expect(store.map.get('beanpool_anchor_url')).toBe(RIVERSIDE);
         const last = phone.records.at(-1);
@@ -549,7 +604,7 @@ describe('5. Restore over the waiting key', () => {
         await mount();
         await press('Already a Member? Restore Account');
         await press('🔑 Recover with 12 Words');
-        await type('Community name or address (e.g. mullum)', 'riverside.example.org');
+        await type('Community name or address (e.g. riverside)', 'riverside.example.org');
         await press('Recover Identity');
         expect(host!.textContent).toContain("⚠️ Replace this phone's account?");
     });
@@ -558,16 +613,19 @@ describe('5. Restore over the waiting key', () => {
 describe('6. an invite link on a waiting phone, handed here by the root layout', () => {
     const field = (label: string) => all('input').find((i) => i.getAttribute('aria-label') === label) as HTMLInputElement | undefined;
 
-    it('the invite step, filled; Next joins with this key and lands on Your Photo; the words are new; the mark and the request go', async () => {
+    it('the invite step, filled; Join joins with this key and lands on Your Photo; the words are new; the mark and the request go', async () => {
         params.now = { invite: 'INV-ABCD-EFGH', server: RIVERSIDE, t: '1' };
         await mount();
         expect(byId('welcome-waiting')).toBeNull();
-        expect(field('Invite link or code')?.value).toBe('INV-ABCD-EFGH');
-        expect(field('Community name or node address')?.value).toBe(RIVERSIDE);
+        // A found invite skips the box (onboarding §3.1 B): the name screen, greeted, with no invite box on it.
+        expect(byId('invite-greeting')).toBeTruthy();
+        expect(field('Invite link or code')).toBeUndefined();
+        // Nor the address: the link named it (walk 148). Join goes there, below.
+        expect(field('Community name or node address')).toBeUndefined();
         // The account's name, as Join with an invite fills it.
         expect(field('Your name or nickname')?.value).toBe('River Kid');
-        await press('Next');
-        expect(host!.textContent).toContain('Your Photo');
+        await press('Join');
+        expect(host!.textContent).toContain('Choose your look');
         expect(store.map.get('beanpool_anchor_url')).toBe(RIVERSIDE);
         expect(phone.records.at(-1)).toMatchObject({ step: 'profileSetup', inviteCode: 'INV-ABCD-EFGH', anchorUrl: RIVERSIDE, callsign: 'River Kid', redeemed: true, newKey: KNOCKER.publicKey });
         expect(knocking.mark).toBeNull();
@@ -578,7 +636,7 @@ describe('6. an invite link on a waiting phone, handed here by the root layout',
         params.now = { invite: 'INV-ABCD-EFGH', server: RIVERSIDE, t: '1' };
         phone.redeemFails = 'This invite has expired.';
         await mount();
-        await press('Next');
+        await press('Join');
         expect(host!.textContent).toContain('This invite has expired.');
         expect(store.map.has('beanpool_anchor_url')).toBe(false);
         expect(phone.records.some((r) => r.step === 'profileSetup')).toBe(false);
@@ -590,5 +648,277 @@ describe('6. an invite link on a waiting phone, handed here by the root layout',
         await mount();
         await type('Your name or nickname', 'Riverside Kid');
         expect(field('Your name or nickname')?.value).toBe('Riverside Kid');
+    });
+});
+
+describe('7. a yes shows itself while the screen is open (Damo, 9 Nov 2026: it only showed after a manual refresh)', () => {
+    const YES = { ok: true, value: { status: 'approved', invite: 'INV-ABCD-EFGH', expiresAt: null } };
+    const goTo = async (state: 'active' | 'background') => {
+        appState.now = state;
+        await act(async () => { for (const cb of [...appState.listeners]) cb(state); });
+        await settle();
+    };
+
+    it('asks once as the screen opens (not twice), and the line says it is waiting', async () => {
+        await mount();
+        expect(knocking.reads).toEqual([RIVERSIDE]);
+        expect(host!.textContent).toContain('Waiting for Riverside: usually a few days.');
+        expect(byId('welcome-waiting-join')).toBeNull();
+    });
+
+    it('the yes comes in on its own when the app is next in front: "said yes. Join now." and a Join button, nothing pressed (fails before: the screen read once)', async () => {
+        await mount();
+        expect(byId('welcome-waiting-join')).toBeNull();
+        knocking.statuses = { [RIVERSIDE]: YES };
+        await goTo('background');
+        await goTo('active');
+        expect(host!.textContent).toContain('Riverside said yes. Join now.');
+        expect(byId('welcome-waiting-join')).not.toBeNull();
+        // Nothing took the phone anywhere by itself: Join is the member's tap.
+        expect(nav.pushed).toEqual([]);
+        expect(store.map.has('beanpool_anchor_url')).toBe(false);
+        // The line sits in a polite region, so TalkBack/VoiceOver say it.
+        expect(byId('welcome-waiting-invited')!.querySelector('[aria-live="polite"]')!.textContent).toContain('said yes');
+    });
+
+    it('in the background it asks nothing', async () => {
+        await mount();
+        await goTo('background');
+        knocking.reads = [];
+        await act(async () => { await new Promise((r) => setTimeout(r, 50)); });
+        expect(knocking.reads).toEqual([]);
+        await goTo('active');
+        expect(knocking.reads).toEqual([RIVERSIDE]);
+    });
+
+    it('a request that has its answer is not asked again when the app comes back', async () => {
+        knocking.statuses = { [RIVERSIDE]: YES };
+        await mount();
+        expect(host!.textContent).toContain('Riverside said yes. Join now.');
+        knocking.reads = [];
+        await goTo('background');
+        await goTo('active');
+        expect(knocking.reads).toEqual([]);
+    });
+
+    it('Check again reads every request again, an answered one too (a yes that has expired is nothing open)', async () => {
+        knocking.statuses = { [RIVERSIDE]: YES };
+        await mount();
+        knocking.statuses = { [RIVERSIDE]: { ok: true, value: { status: 'none' } } };
+        knocking.reads = [];
+        await press('Check again');
+        expect(knocking.reads).toEqual([RIVERSIDE]);
+        expect(host!.textContent).toContain('This request is no longer open.');
+    });
+
+    it('leaving the screen leaves no listener behind', async () => {
+        await mount();
+        expect(appState.listeners.size).toBeGreaterThan(0);
+        const before = knocking.reads.length;
+        act(() => root?.unmount()); host?.remove(); root = null; host = null;
+        await act(async () => { await new Promise((r) => setTimeout(r, 30)); });
+        await act(async () => { for (const cb of [...appState.listeners]) cb('active'); });
+        expect(knocking.reads.length).toBe(before);
+    });
+});
+
+describe('8. a request sent again from Find a community is a new request (round 2 of #3009: the old answer was taken for it)', () => {
+    const NONE = { ok: true, value: { status: 'none' } };
+    const YES = { ok: true, value: { status: 'approved', invite: 'INV-ABCD-EFGH', expiresAt: null } };
+    const NO_LONGER_OPEN = 'This request is no longer open.';
+    const goTo = async (state: 'active' | 'background') => {
+        appState.now = state;
+        await act(async () => { for (const cb of [...appState.listeners]) cb(state); });
+        await settle();
+    };
+    /** Another screen covers this one (true), or is gone and this one is back in front (false). */
+    const covered = async (yes: boolean) => {
+        await act(async () => { focus.on = !yes; for (const l of [...focus.listeners]) l(); });
+        await settle();
+    };
+    const gotIt = () => all('button, [role="button"]').filter((b) => b.textContent === 'Got it');
+    /** The phone holds a newer request to Riverside (Ask another community → Ask to join it again), and the community has it open. */
+    const askedAgain = () => {
+        knocking.asked = [{ ...knockAt(RIVERSIDE, 'Riverside'), sentAt: '2026-11-09T01:00:00.000Z' }];
+        knocking.statuses = { [RIVERSIDE]: { ok: true, value: { status: 'pending' } } };
+    };
+
+    it('back on the waiting screen, the new request is read: the old "no longer open" line and its Got it go, and the yes then shows by itself (fails before: nothing read, the old line stays)', async () => {
+        knocking.statuses = { [RIVERSIDE]: NONE };
+        await mount();
+        expect(host!.textContent).toContain(NO_LONGER_OPEN);
+        expect(gotIt().length).toBe(1);
+
+        await covered(true);
+        askedAgain();
+        knocking.reads = [];
+        await covered(false);
+        expect(knocking.reads).toEqual([RIVERSIDE]);
+        expect(host!.textContent).not.toContain(NO_LONGER_OPEN);
+        expect(host!.textContent).toContain('Waiting for Riverside: usually a few days.');
+        // Got it would have forgotten the request just sent.
+        expect(gotIt()).toEqual([]);
+        expect(knocking.forgotten).toEqual([]);
+
+        // And the yes to the new request comes in on its own, as for a first request.
+        knocking.statuses = { [RIVERSIDE]: YES };
+        await goTo('background');
+        await goTo('active');
+        expect(host!.textContent).toContain('Riverside said yes. Join now.');
+        expect(byId('welcome-waiting-join')).not.toBeNull();
+        expect(knocking.forgotten).toEqual([]);
+    });
+
+    it('a request forgotten with Got it and then asked again is read too (the forgotten one’s answer is not kept)', async () => {
+        knocking.statuses = { [RIVERSIDE]: NONE };
+        await mount();
+        await press('Got it');
+        expect(knocking.forgotten).toEqual([RIVERSIDE]);
+        expect(host!.textContent).not.toContain('Riverside');
+
+        await covered(true);
+        askedAgain();
+        knocking.reads = [];
+        await covered(false);
+        expect(knocking.reads).toEqual([RIVERSIDE]);
+        expect(host!.textContent).toContain('Waiting for Riverside: usually a few days.');
+        expect(host!.textContent).not.toContain(NO_LONGER_OPEN);
+    });
+
+    it('control: the same request when the screen is back is not read again, and its answer stays', async () => {
+        knocking.statuses = { [RIVERSIDE]: NONE };
+        await mount();
+        await covered(true);
+        knocking.reads = [];
+        await covered(false);
+        expect(knocking.reads).toEqual([]);
+        expect(host!.textContent).toContain(NO_LONGER_OPEN);
+        expect(gotIt().length).toBe(1);
+    });
+
+    it('control: a request still waiting is read again when the screen is back', async () => {
+        await mount();
+        await covered(true);
+        knocking.reads = [];
+        await covered(false);
+        expect(knocking.reads).toEqual([RIVERSIDE]);
+    });
+});
+
+describe('9. a visitor with no account, from a copy of a listing on global: the card, Send, the yes here, and the listing on Home (list on global G4 round 2)', () => {
+    const POST = '3f2b8c1e-5d4a-4e7b-9a10-0c6d2e8f1a34';
+    const LOOKED_AT = 'https://commons.example.org';
+    const YES = { ok: true, value: { status: 'approved', invite: 'INV-ABCD-EFGH', expiresAt: null } };
+    const realFetch = globalThis.fetch;
+    const knocksSent: Array<Record<string, unknown>> = [];
+    const kept = () => JSON.parse(store.map.get(LISTING_AFTER_JOIN_STORE_KEY) ?? 'null');
+
+    beforeEach(() => {
+        // Looking around another community, with no account: the copy's Ask to join opened the card for its own community.
+        phone.stored = null;
+        knocking.asked = [];
+        knocking.mark = null;
+        store.map.set('beanpool_anchor_url', LOOKED_AT);
+        knocksSent.length = 0;
+        globalThis.fetch = vi.fn(async (input: unknown, init?: RequestInit) => {
+            const u = String(input);
+            if (u === `${RIVERSIDE}/api/community/card`) {
+                return new Response(JSON.stringify({ name: 'Riverside', host: 'riverside.example.org', members: null, area: null, joining: 'requests', askUrl: null, globalUrl: null }), { status: 200 });
+            }
+            if (u === `${RIVERSIDE}/api/community/known-rule`) return new Response(JSON.stringify({ known: false }), { status: 200 });
+            if (u === `${RIVERSIDE}/api/join/knock` && init?.method === 'POST') {
+                knocksSent.push(JSON.parse(String(init.body)));
+                return new Response(JSON.stringify({ knock: { status: 'pending' } }), { status: 201 });
+            }
+            throw new TypeError(`Network request failed: ${u}`);
+        }) as typeof fetch;
+    });
+    afterEach(() => { globalThis.fetch = realFetch; });
+
+    /** The community's card, opened from the copy (`listing`), with no account: Ask to join, a name, a few words, Send. */
+    async function askFromTheCopy(): Promise<void> {
+        params.now = { node: RIVERSIDE, listing: POST };
+        host = document.createElement('div');
+        document.body.appendChild(host);
+        root = createRoot(host);
+        await act(async () => { root!.render(createElement(CommunityCardScreen) as any); });
+        await settle();
+        const ask = byId('community-card-ask');
+        expect(ask, 'Ask to join on the card').not.toBeNull();
+        await act(async () => { ask!.click(); });
+        await settle();
+        await type('Your name', 'River Kid');
+        await type('A few words about yourself', 'I live by the river and grow tomatoes.');
+        await press('Send');
+        act(() => root?.unmount());
+        host?.remove();
+        root = null; host = null;
+        params.now = {};
+    }
+
+    it('the listing opens on Home once the yes is joined here, once (fails before: welcome never marked it, and Home took nothing)', async () => {
+        await askFromTheCopy();
+        // Send: the request went, signed by the key made at Send; the look ended; the listing is kept, not yet to open; and
+        // the phone waits on welcome.
+        expect(knocksSent).toHaveLength(1);
+        expect(phone.stored).toMatchObject({ publicKey: ids.VISITOR.publicKey, callsign: 'River Kid' });
+        expect(store.map.has('beanpool_anchor_url')).toBe(false);
+        expect(kept()).toEqual({ 'riverside.example.org': { id: POST, at: expect.any(Number) } });
+        expect(nav.replaced).toEqual(['/welcome']);
+
+        // Welcome's waiting mode, with the request the card remembered, and its yes.
+        knocking.asked = JSON.parse(store.map.get(KNOCKS_STORE_KEY)!).knocks;
+        expect(knocking.asked).toEqual([expect.objectContaining({ url: RIVERSIDE, name: 'Riverside' })]);
+        knocking.statuses = { [RIVERSIDE]: YES };
+        await mount();
+        expect(host!.textContent).toContain('Riverside said yes. Join now.');
+        expect(await takeListingAfterJoin(RIVERSIDE)).toBeNull();
+        await press('Join Riverside');
+        expect(host!.textContent).toContain('Choose your look');
+        expect(store.map.get('beanpool_anchor_url')).toBe(RIVERSIDE);
+        expect(kept()).toEqual({ 'riverside.example.org': { id: POST, at: expect.any(Number), joined: true } });
+
+        // Home in Riverside, once its Bring my listings sheet has nothing to show: the listing, said once.
+        expect(await takeListingAfterJoin(store.map.get('beanpool_anchor_url')!)).toBe(`/post/${POST}?cameFor=1`);
+        expect(await takeListingAfterJoin(RIVERSIDE)).toBeNull();
+        expect(store.map.has(LISTING_AFTER_JOIN_STORE_KEY)).toBe(false);
+    });
+
+    it('a yes the card hands here (its Join, with no community in use) lands on the listing too', async () => {
+        await askFromTheCopy();
+        knocking.asked = JSON.parse(store.map.get(KNOCKS_STORE_KEY)!).knocks;
+        const { handKnockYesToWelcome } = await import('../waiting-to-join');
+        handKnockYesToWelcome({ url: RIVERSIDE, invite: 'INV-ABCD-EFGH', name: 'Riverside' }, ids.VISITOR.publicKey);
+        await mount();
+        expect(host!.textContent).toContain('Choose your look');
+        expect(await takeListingAfterJoin(RIVERSIDE)).toBe(`/post/${POST}?cameFor=1`);
+    });
+
+    it("someone else's invite to that community never marks it: the request's own yes is what lets it open", async () => {
+        phone.stored = { ...KNOCKER };
+        knocking.mark = KNOCKER.publicKey;
+        knocking.asked = [knockAt(RIVERSIDE, 'Riverside')];
+        store.map.delete('beanpool_anchor_url');
+        await keepListingAfterJoin(RIVERSIDE, POST);
+        // A friend's invite link, which the root layout hands to welcome's invite step.
+        params.now = { invite: 'INV-WXYZ-0001', server: RIVERSIDE, t: '1' };
+        await mount();
+        await press('Join');
+        expect(host!.textContent).toContain('Choose your look');
+        expect(store.map.get('beanpool_anchor_url')).toBe(RIVERSIDE);
+        expect(kept()).toEqual({ 'riverside.example.org': { id: POST, at: expect.any(Number) } });
+        expect(await takeListingAfterJoin(RIVERSIDE)).toBeNull();
+    });
+
+    it('a yes whose redeem the community refuses marks nothing: no community, and the listing still waits', async () => {
+        await askFromTheCopy();
+        knocking.asked = JSON.parse(store.map.get(KNOCKS_STORE_KEY)!).knocks;
+        knocking.statuses = { [RIVERSIDE]: YES };
+        phone.redeemFails = 'This invite has expired.';
+        await mount();
+        await press('Join Riverside');
+        expect(host!.textContent).toContain('This invite has expired.');
+        expect(store.map.has('beanpool_anchor_url')).toBe(false);
+        expect(kept()).toEqual({ 'riverside.example.org': { id: POST, at: expect.any(Number) } });
     });
 });

@@ -17,7 +17,7 @@ No community near you yet? You can start one: see "Nothing near you", below.
 
 On the global community, the **Find your community** card on **Home** shows the communities nearest you. For your first 30 days it stays near the top of Home and can't be removed or moved. After your first 30 days it stays while a request to join is waiting for an answer or you have a watch for a community near you. When a community no longer holds your request, the card says so; tap **Got it** and the card can be moved or removed again. In the web app, each community on the card is a link to its own page, with **Ask to join** under it. If it doesn't know where you are, tap **Share my area**, or **or type your town** and pick your town. The steps below are for the phone app.
 
-Not in the global community yet? Tap the bean at the top left and, under **Your communities**, tap **Global community**, then join it with the account you have: see "More than one community". With no account yet, tap **Explore BeanPool worldwide** on the app's first screen: see "Joining BeanPool". Or, if you know a community's address, ask it directly: see "Asking with no account yet", below.
+Not in the global community yet? Tap the bean at the top left and, under **Your communities**, tap **Global community**, then join it with the account you have: see "More than one community". With no account yet, on the app's first screen tap **No invite? Look around**: see "Joining BeanPool". Or, if you know a community's address, ask it directly: see "Asking with no account yet", below.
 
 - Tap **Communities near you** to see the whole list.
 - Communities are listed nearest first when the app knows where you are. If it doesn't, tap **Use my location**, or search by name. Rather not share your location? Tap **or type your town**, start typing, and pick your town from the list: only a rough point is kept, and **change** picks another.
@@ -35,7 +35,7 @@ A community whose server stays silent for a week is no longer listed, and comes 
 ## Asking to join
 
 - Tap **Ask to join** on a community.
-- Check your name, and write a few words about yourself, up to 280 characters: where you live, what you would like to share or learn.
+- Check your name, and write a few words about yourself, from 20 to 280 characters: where you live, what you would like to share or learn.
 - Tap **Send**.
 
 Your request goes straight to that community, not through the global community, with your name, your words and your picture. Only its members see it. Where the community lets only its admins invite, only its owners and admins see it. A member there can let you in: they tap **Invite**, and an invite is made that only your account can use.
@@ -44,7 +44,7 @@ While you wait, the waiting card on **Home** shows when you asked (**You asked t
 
 If you change your mind while waiting, tap **Cancel my request**. The request is really withdrawn, and you can ask again after 24 hours.
 
-When an admin or member invites you, you get a notification: **A community answered your request.** Your phone checks for an answer in the background every 15 minutes when the app isn't open.
+When an admin or member invites you, you get a notification: **A community answered your request to join.** It comes to a phone waiting with no community yet too, if the phone allows notifications. Your phone checks for an answer in the background every 15 minutes when the app isn't open.
 
 If nobody answers within 30 days, the card says **This request is no longer open. You can ask again.**
 
@@ -54,9 +54,11 @@ If a community can't take your request, the card shows its own words, for exampl
 
 You don't need an account, or the global community, to ask a community you know. On the phone app:
 
-- On the first screen, tap **Know a community near you? Ask to join it**.
+- On the first screen, tap **More ways in ›**, then **Ask a community to join**.
 - Type the community's address, such as riverside.example.org, or tap **Scan a code** and point the camera at its code. The camera is asked for only then. The list of communities near you shows once you have an account.
 - Tap **Ask to join**, check your name, write a few words about yourself, and tap **Send**.
+
+A community's card does the same: open its address, or a post a member shared with you, and tap **Ask to join** and the community's name.
 
 Sending makes your account on this phone: a key, with 12 words that bring it back. Nothing from the BeanPool project is needed, and the request goes only to that community. Your 12 words are shown to you when a community lets you in, as for any new account.
 
@@ -79,6 +81,16 @@ The card says **A member invited you**. Tap **Join** with the community's name.
 - A sign-in account you linked to get back into your account works in the new community too: BeanPool keeps one copy for all your communities.
 
 You stay a member of the global community, and can switch between them: see "More than one community".
+
+## In the web app
+
+You can ask from the **Find your community** card on the web app's **Home** too, and wait there.
+
+- While you wait, the waiting card has **Tell me when they answer**. Tap **Tell me**, and your browser asks you first; then **We'll tell you here when {name} answers.** The community you asked tells this browser itself, even with the page closed, and nothing else. The community you are on keeps nothing of your request.
+- On an iPhone it works only from the Home Screen, and the card says how. Where a browser can't be told, the card says so, with **Get the app** first on a phone; Home still checks for the answer every few minutes while it is open.
+- Tapping the notification opens **Home** at that community on the card, with **Join** and its name. A notification that didn't come from that community opens nothing and says so.
+- The bell at the top shows **🎉 {name} said yes.** too, until you tap it or **Join**. Tapping it opens the same place.
+- **Join** opens the community's page in this browser and brings your account with you: the same 12 words. When your request is answered and used, cancelled or no longer open, this browser stops being told.
 
 ## A post someone shared with you
 

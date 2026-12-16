@@ -6,7 +6,7 @@
  * Clicking the component opens the PublicProfileModal.
  *
  * The tier is the node's own (@beanpool/core tierForCredit). `energyCycled` is the post's
- * authorEnergyCycled, which the node fills with the author's tier credit (vouch + earned + granted),
+ * authorEnergyCycled, which the node fills with the author's tier credit (earned + granted),
  * so the badge matches the tier on the author's own Ledger. Only the colours live here.
  */
 
@@ -94,7 +94,7 @@ export function PostAuthorTrust({ callsign, energyCycled = 0, rating, mode = 'fu
         return (
             <>
                 <div
-                    className={`flex items-center gap-1 ${publicKey ? 'cursor-pointer hover:opacity-80' : ''} ${focusRing} ${className}`}
+                    className={`flex items-center gap-1 ${isInteractive ? 'cursor-pointer hover:opacity-80' : ''} ${focusRing} ${className}`}
                     onClick={handleClick}
                     {...interactiveProps}
                 >
@@ -125,11 +125,12 @@ export function PostAuthorTrust({ callsign, energyCycled = 0, rating, mode = 'fu
         );
     }
 
-    // Full mode (list cards)
+    // Full mode (list cards). It wraps: at 320 px with 1.3x text the stars and the count are wider than what is left beside
+    // the avatar, tier and name, and a row that cannot wrap runs them past the card's edge, where the card clips them.
     return (
         <>
             <div
-                className={`flex items-center gap-1.5 ${publicKey ? 'cursor-pointer hover:opacity-80' : ''} ${focusRing} ${className}`}
+                className={`flex flex-wrap items-center gap-1.5 min-w-0 ${isInteractive ? 'cursor-pointer hover:opacity-80' : ''} ${focusRing} ${className}`}
                 onClick={handleClick}
                 {...interactiveProps}
             >

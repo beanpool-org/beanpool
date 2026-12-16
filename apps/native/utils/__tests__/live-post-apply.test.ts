@@ -49,7 +49,7 @@ vi.mock('../nodes', () => ({
 vi.mock('../canonical-profile', () => ({ getCanonicalProfile: vi.fn(async () => null), saveCanonicalProfile: vi.fn(async () => {}) }));
 
 import AsyncStorage from '@react-native-async-storage/async-storage';
-import { applyDelta, getDb, getPost, getPosts } from '../db';
+import { applyDelta, getDb, getKnowledgePost, getKnowledgePosts, getPost, getPosts } from '../db';
 import { applyLivePostChange, performSync } from '../../services/pillar-sync';
 import { livePostChange } from '@beanpool/core';
 import { marketFeedQuery, type MarketTypeFilter } from '../market-filters';
@@ -59,7 +59,7 @@ const ANN = 'a'.repeat(64);
 
 function offer(extra: Record<string, unknown> = {}) {
     return {
-        id: 'post-1', type: 'offer', category: 'food', title: 'Spare lemons', description: 'A bag', credits: 5,
+        id: 'post-1', type: 'offer', category: 'food', title: 'Spare lemons', description: 'A bag', price_c: 500,
         priceType: 'fixed', authorPublicKey: ANN, authorCallsign: 'Ann',
         createdAt: '2026-09-24T01:00:00.000Z', updatedAt: '2026-09-24T01:00:00.000Z',
         active: true, status: 'active', audienceScope: 'public', lat: -28.5, lng: 153.4,
@@ -82,7 +82,45 @@ beforeEach(async () => {
     fetchMock.mockReset().mockResolvedValue({ ok: false, status: 404, json: async () => ({}), text: async () => '' });
     (globalThis as any).fetch = fetchMock;
     await getDb(); // schema in place
-    for (const t of ['posts', 'marketplace_transactions', 'conversations']) sql.exec(`DELETE FROM ${t}`);
+    for (const t of ['posts', 'marketplace_transactions', 'conversations', 'knowledge_posts']) sql.exec(`DELETE FROM ${t}`);
+});
+
+/** A page of Local knowledge as the node sends it (the sync reads pages because the phone names the type). */
+function knowledgePage(id: string, extra: Record<string, unknown> = {}) {
+    return {
+        id, type: 'knowledge', category: 'local-services', title: `Page ${id}`, description: 'The answer first.', authorPublicKey: ANN,
+        status: 'active', active: 1, audienceScope: 'public', createdAt: '2026-11-02T00:00:00.000Z', updatedAt: '2026-11-02T00:00:00.000Z',
+        knowledge: { sources: [], place: null, lang: 'en', checkedAt: '2026-11-03T00:00:00.000Z', helped: 0, gathered: false },
+        ...extra,
+    };
+}
+
+// A take-down (POST /api/knowledge/posts/:id/take-down, or Settings' removal) pushes `post_removed` for the page's id and rings no
+// doorbell. A page lives in `knowledge_posts`, not `posts`, so the push itself must take it out of Learn's copy, at once
+// (DESIGN-local-knowledge-fable.md §7 "takedown at once"; review of #3070).
+describe('a take-down of a page of Local knowledge, pushed live', () => {
+    it("takes the page out of Learn's copy at once and is written (no catch-up sync needed), creating nothing in posts", async () => {
+        await applyDelta({ posts: [knowledgePage('k1'), knowledgePage('k2')] });
+        expect((await getKnowledgePosts()).map((p) => p.id).sort()).toEqual(['k1', 'k2']);
+        expect(await applyLivePostChange(removal('k1'), ctx)).toBe(true);
+        expect((await getKnowledgePosts()).map((p) => p.id)).toEqual(['k2']);
+        expect(await getKnowledgePost('k1')).toBeNull();
+        expect(sql.prepare('SELECT id, active FROM knowledge_posts ORDER BY id').all()).toEqual([{ id: 'k1', active: 0 }, { id: 'k2', active: 1 }]);
+        expect(rowCount('k1')).toBe(0);
+    });
+
+    it('a sync whose pull left the node before the take-down replays the push over its own copy: the page stays out', async () => {
+        await applyDelta({ posts: [knowledgePage('k1')] });
+        await applyDelta({ posts: [knowledgePage('k1')], liveChanges: [removal('k1')] });
+        expect(await getKnowledgePosts()).toEqual([]);
+    });
+
+    it("a listing's removal leaves the pages alone", async () => {
+        await applyDelta({ posts: [offer(), knowledgePage('k1')] });
+        expect(await applyLivePostChange(removal('post-1'), ctx)).toBe(true);
+        expect(row()).toMatchObject({ status: 'cancelled', active: 0 });
+        expect((await getKnowledgePosts()).map((p) => p.id)).toEqual(['k1']);
+    });
 });
 
 describe('applyDelta liveChanges: a pushed listing goes through the delta sync\'s own row writer', () => {
@@ -175,14 +213,14 @@ describe('applyLivePostChange: written locally, no request to the node, cursor u
 
     it.each(['requested', 'pending'])('a listing I have a %s deal on is left to the catch-up sync', async (status) => {
         await applyDelta({ posts: [offer()] });
-        sql.prepare(`INSERT INTO marketplace_transactions (id, post_id, buyer_pubkey, seller_pubkey, credits, status) VALUES ('tx1', 'post-1', ?, ?, 5, ?)`).run(ME, ANN, status);
+        sql.prepare(`INSERT INTO marketplace_transactions (id, post_id, buyer_pubkey, seller_pubkey, amount_c, status) VALUES ('tx1', 'post-1', ?, ?, 500, ?)`).run(ME, ANN, status);
         expect(await applyLivePostChange(upsert(offer({ title: 'edited', updatedAt: '2026-09-24T02:00:00.000Z' })), ctx)).toBe(false);
         expect(await applyLivePostChange(removal(), ctx)).toBe(false);
         expect(row()).toMatchObject({ title: 'Spare lemons', status: 'active' });
     });
 
     it('a finished deal does not tie me to the listing', async () => {
-        sql.prepare(`INSERT INTO marketplace_transactions (id, post_id, buyer_pubkey, seller_pubkey, credits, status) VALUES ('tx1', 'post-1', ?, ?, 5, 'completed')`).run(ME, ANN);
+        sql.prepare(`INSERT INTO marketplace_transactions (id, post_id, buyer_pubkey, seller_pubkey, amount_c, status) VALUES ('tx1', 'post-1', ?, ?, 500, 'completed')`).run(ME, ANN);
         expect(await applyLivePostChange(upsert(offer(), true), ctx)).toBe(true);
     });
 
@@ -277,7 +315,7 @@ describe('every column the node sends survives the write, on a sync and on a pus
     /** A group listing as `getPosts` sends it to a member of the group (packages/beanpool-engine/src/posts.ts `rowToPost`). */
     function groupOffer(extra: Record<string, unknown> = {}) {
         return offer({
-            id: 'post-g', category: 'tools', title: 'Box trailer for the working bee', credits: 20, priceType: 'daily',
+            id: 'post-g', category: 'tools', title: 'Box trailer for the working bee', price_c: 2000, priceType: 'daily',
             repeatable: true, lendable: true, cashAlsoNeeded: true, status: 'pending', acceptedBy: BOB, acceptedByCallsign: 'Bob',
             acceptedAt: '2026-09-24T01:30:00.000Z', pendingTransactionId: 'tx-9', originNode: 'test.beanpool.org',
             photos: ['/api/marketplace/posts/post-g/photos/0?v=0'], reach: 'local',
@@ -288,7 +326,7 @@ describe('every column the node sends survives the write, on a sync and on a pus
     /** The whole cached row for `groupOffer()`: every column of the phone's posts table. */
     const GROUP_ROW = {
         id: 'post-g', type: 'offer', category: 'tools', title: 'Box trailer for the working bee', description: 'A bag',
-        credits: 20, author_pubkey: ANN, created_at: '2026-09-24T01:00:00.000Z', updated_at: '2026-09-24T01:00:00.000Z',
+        price_c: 2000, author_pubkey: ANN, created_at: '2026-09-24T01:00:00.000Z', updated_at: '2026-09-24T01:00:00.000Z',
         active: 1, status: 'pending', price_type: 'daily', repeatable: 1, lendable: 1, cash_also_needed: 1,
         accepted_by: BOB, accepted_by_callsign: 'Bob', accepted_at: '2026-09-24T01:30:00.000Z',
         pending_transaction_id: 'tx-9', completed_at: null, lat: -28.5, lng: 153.4, origin_node: 'test.beanpool.org',
@@ -307,6 +345,10 @@ describe('every column the node sends survives the write, on a sync and on a pus
         shown_from: null, // a member's copy on the global community says where it is from (below)
         pinned_until: null, // a pin (design pinning §4): none on a listing that was never pinned
         pinned_at: null,
+        units_left: null, // a price for each one (per-item prices, slice P2): the count, and the price for all of them with its number;
+        lot_price_c: null, // all three NULL on a listing priced any other way
+        lot_units: null,
+        photo_focus: null, // each photo's focus (core photo-focus.ts): none on a listing whose photos were never adjusted
     };
     const directNeed = (extra: Record<string, unknown> = {}) => offer({
         id: 'post-d', type: 'need', title: 'Lift to the station', audienceScope: 'direct', targetPubkey: ME, assignedTo: ME, ...extra,
@@ -389,6 +431,29 @@ describe('every column the node sends survives the write, on a sync and on a pus
         expect(row('post-g')).toEqual({ ...GROUP_ROW, title: 'v2', updated_at: LATER });
     });
 
+    it("each photo's focus survives a sync, a push, an edit's sync and an opened listing's refresh; one the node clears clears here", async () => {
+        const focus = [{ x: 0.25, y: 0.9 }];
+        const FOCUSED = { ...GROUP_ROW, photo_focus: JSON.stringify(focus) };
+        await applyDelta({ posts: [groupOffer({ photoFocus: focus })] });
+        expect(row('post-g')).toEqual(FOCUSED);
+        // A push goes through the same writer (writeSyncedPost).
+        sql.exec('DELETE FROM posts');
+        await applyDelta({ liveChanges: [{ kind: 'upsert', post: groupOffer({ photoFocus: focus }) as any, created: true }] });
+        expect(row('post-g')).toEqual(FOCUSED);
+        // An edit that leaves the photos alone: the node still sends the focus, and the row keeps it.
+        await applyDelta({ posts: [groupOffer({ photoFocus: focus, title: 'Box trailer (caged)', updatedAt: LATER })] });
+        expect(row('post-g')).toEqual({ ...FOCUSED, title: 'Box trailer (caged)', updated_at: LATER });
+        // Opening the listing refreshes it (refreshCachedPost): a focus moved on the web lands here though nothing else changed.
+        const moved = [{ x: 0.5, y: 0 }];
+        fetchMock.mockResolvedValue({ ok: true, status: 200, json: async () => [groupOffer({ photoFocus: moved, title: 'Box trailer (caged)', updatedAt: LATER })] });
+        await getPost('post-g');
+        await vi.waitFor(() => expect(row('post-g').photo_focus).toBe(JSON.stringify(moved)));
+        // The node cleared it (Reset on every photo): the next sync leaves the row with none, every card's own crop again.
+        const CLEARED_AT = '2026-09-24T03:00:00.000Z';
+        await applyDelta({ posts: [groupOffer({ title: 'Box trailer (caged)', updatedAt: CLEARED_AT })] });
+        expect(row('post-g')).toEqual({ ...GROUP_ROW, title: 'Box trailer (caged)', updated_at: CLEARED_AT });
+    });
+
     describe('reach_peers: the node sends it to the author alone and never in a broadcast', () => {
         const mine = (extra: Record<string, unknown> = {}) =>
             offer({ id: 'post-m', authorPublicKey: ME, reach: 'peers', reachPeers: ['peer-a', 'peer-b'], ...extra });
@@ -422,7 +487,7 @@ describe('every column the node sends survives the write, on a sync and on a pus
         const member = (groupId: string, pubkey: string, status: string) =>
             sql.prepare(`INSERT INTO group_members (group_id, member_pubkey, role, status) VALUES (?, ?, 'member', ?)`).run(groupId, pubkey, status);
         const groupEvent = offer({
-            id: 'event-g', type: 'event', category: 'community', title: 'Working bee', credits: 0,
+            id: 'event-g', type: 'event', category: 'community', title: 'Working bee', price_c: 0,
             eventStartAt: '2099-10-04T09:00:00.000Z', eventEndAt: '2099-10-04T12:00:00.000Z', eventPlaceName: 'The shed',
             audienceScope: 'group', targetGroupId: 'g1',
         });

@@ -1,8 +1,8 @@
 import { describe, it, expect } from 'vitest';
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { contrastRatio } from '@beanpool/core';
-import { darkColors, lightColors, palette } from '../../constants/colors';
+import { BRAND_SETS, brandScheme, contrastRatio } from '@beanpool/core';
+import { COLOUR_SETS, palette } from '../../constants/colors';
 
 /**
  * map.tsx, GlobalHeader.tsx, UnifiedMapPin.tsx and Map.web.tsx are protected: only Marty edits them. They still read
@@ -118,15 +118,34 @@ const PALETTE_ON_MAIN: Record<string, string> = {
 };
 
 /**
- * Pairs that read worse than on main and wait for Marty's edit to the protected file; `floor` is what they reach now,
- * so they cannot get worse still. None since his edit of 14 Oct (the * and a missing field's border, map.tsx:381/1087).
+ * Pairs that read worse than on main and wait for Marty's edit to the protected file, or his look at it; `floor` is
+ * what they reach now, so they cannot get worse still. His edit of 14 Oct cleared the first ones (the * and a missing
+ * field's border, map.tsx:381/1087).
+ *
+ * Home look S4 (Marty's yes, 2 Nov: "S4 dark cards own PR"): the dark card went from #1a1a1a to #222822 so cards lift
+ * off the doodle ground (1.01:1 before, 1.17 after). A lighter card lowers every light ink on it, so no value can read
+ * "no worse" here; the map's sheets in dark take the new card like every other screen. All three stay far above 4.5.
+ * They wait for Marty's look at the map in dark (the PR's screenshots); drop them once he has seen it.
  */
-const AWAITING_MARTY: Record<string, { floor: number; fix: string }> = {};
+const S4_LOOK = "Marty's look at the map's sheets in dark on the lifted card (#222822), home look S4";
+/**
+ * Colour themes T2 (Marty and Damo, 12 Nov 2026): Dark (`night`) has its own card, #24262c, as light as Classic's within
+ * 0.3 % and never lighter (core's lightness rule), so the same three pairs read a little better than Classic's (the
+ * design's §5: 15.12, 13.74, 5.96) and, like them, worse than main's #1a1a1a. They wait for the same look, in Dark, in
+ * the picker's screenshots (slice T3); no member can choose Dark before then.
+ */
+const NIGHT_LOOK = `${S4_LOOK}, and in Dark on its card (#24262c), in slice T3's screenshots`;
+const AWAITING_MARTY: Record<string, { floor: number; fix: string }> = {
+    'dark map.tsx text.heading words on surface.card': { floor: 15.06, fix: S4_LOOK },
+    'dark map.tsx text.body words on surface.card': { floor: 13.68, fix: S4_LOOK },
+    'dark map.tsx text.secondary words on surface.card': { floor: 5.93, fix: S4_LOOK },
+    'night map.tsx text.heading words on surface.card': { floor: 15.12, fix: NIGHT_LOOK },
+    'night map.tsx text.body words on surface.card': { floor: 13.74, fix: NIGHT_LOOK },
+    'night map.tsx text.secondary words on surface.card': { floor: 5.96, fix: NIGHT_LOOK },
+};
 
-const THEMES = [
-    ['light', lightColors, 0],
-    ['dark', darkColors, 1],
-] as const;
+/** Every colour set of the library; a dark set is judged against main's dark value (index 1), a light one its light. */
+const THEMES = BRAND_SETS.map((set) => [set, COLOUR_SETS[set], brandScheme(set) === 'dark' ? 1 : 0] as const);
 
 function resolve(tree: unknown, token: string): string {
     if (token.startsWith('#')) return token;
@@ -152,6 +171,10 @@ const CASES = THEMES.flatMap(([name, tree, index]) =>
 );
 
 describe('the protected files read every colour token at least as well as on main', () => {
+    it('judges every colour set of the library', () => {
+        expect(THEMES.map(([name]) => name)).toEqual(['light', 'dark', 'night']);
+    });
+
     it.each(CASES.map((c) => [c.key, c] as const))('%s', (_key, c) => {
         const waiting = AWAITING_MARTY[c.key];
         const floor = waiting ? Math.min(waiting.floor, c.main) : c.main;

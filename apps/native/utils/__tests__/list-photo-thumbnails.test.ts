@@ -18,12 +18,22 @@ const LISTS: [string, string[], RegExp[]][] = [
     // The Market's three views draw their picture through MarketCardPicture (its banner that fails gives way to the tile),
     // and none draws one itself.
     ['app/(tabs)/market.tsx', ['<MarketCardPicture'], [/uri: (coverImage|picture)\s*}/, /<Image\b/]],
-    ['components/MarketCardPicture.tsx', ['source={{ uri: listPhotoUrl(picture) }}'], [/uri: (cover|picture)\s*}/]],
-    ['components/home/HomeCardBodies.tsx', ['<Thumb uri={listPhotoUrl(onNode(nodeUrl, p.photoUrl || p.bannerUrl))}'], [/<Thumb uri=\{onNode\(/]],
-    ['components/EventCard.tsx', ['source={{ uri: listPhotoUrl(photo) }}'], [/uri: photo\s*}/]],
-    ['components/MyDealsSheet.tsx', ['uri: listPhotoUrl(item.coverImage) }}', 'uri: listPhotoUrl(coverImage) }}'], [/uri: (item\.)?coverImage\s*}/]],
-    ['app/public-profile.tsx', ['uri: listPhotoUrl(coverImage) }} style={styles.dealThumb}'], [/uri: coverImage\s*}/]],
-    ['app/(tabs)/chats.tsx', ['uri: listPhotoUrl(item.postPhoto) }}'], [/uri: item\.postPhoto\s*}/]],
+    // Both pictures take their URL from useListPhotoSteps: the small copy, then its retry past every cache, then the
+    // photo's own URL, then the tile or fallback (card-photo-blank; drawn and failed for real in list-photo-render.test.ts
+    // and market-card-picture-retry.test.ts).
+    ['components/useListPhotoSteps.ts', ['listPhotoUrl(photo)', 'nextListPhotoUrl(p, failed)'], []],
+    ['components/MarketCardPicture.tsx', ['useListPhotoSteps(picture', 'uri: steps.shown'], [/uri: (cover|picture)\s*}/]],
+    // Every other small card draws through ListPhoto, and none draws a listing photo's URL itself.
+    ['components/ListPhoto.tsx', ['useListPhotoSteps(photo)', 'uri: steps.shown'], [/uri: photo\s*}/]],
+    ['components/home/HomeCardBodies.tsx', ['<Thumb uri={onNode(nodeUrl, p.photoUrl || p.bannerUrl)}', '<ListPhoto'], [/listPhotoUrl/, /<Image\b/]],
+    // Home's Market card as picture tiles (slice S8): the same small copy through ListPhoto, at the tile's 4:3.
+    ['components/home/MarketTiles.tsx', ['<ListPhoto', 'photo={onNode(nodeUrl, p.photoUrl || p.bannerUrl)}'], [/listPhotoUrl/, /<Image\b/]],
+    // The Market's event card draws its picture as the listing card beside it does (style box P2), through MarketCardPicture.
+    ['components/EventCard.tsx', ['<MarketCardPicture', 'picture={photo}'], [/uri: photo\s*}/, /<Image\b/, /<ListPhoto/]],
+    ['components/MyDealsSheet.tsx', ['<ListPhoto'], [/uri: (item\.)?coverImage\s*}/, /ExpoImage/, /listPhotoUrl/]],
+    ['app/public-profile.tsx', ['<ListPhoto', 'accessibilityLabel={t(\'Listing photo\')}'], [/uri: coverImage\s*}/, /listPhotoUrl/]],
+    ['app/(tabs)/chats.tsx', ['<ListPhoto', 'photo={item.postPhoto}'], [/uri: item\.postPhoto\s*}/, /listPhotoUrl/]],
+    ['components/shopfront/Shopfront.tsx', ['<ListPhoto', 'photo={l.photo}'], [/uri: l\.photo\s*}/, /listPhotoUrl/]],
 ];
 /** The screens that show a listing's photos at their size. */
 const DETAILS = ['app/post/[id].tsx', 'components/PhotoCarousel.tsx', 'components/EventDetail.tsx'];

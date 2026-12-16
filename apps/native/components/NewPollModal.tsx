@@ -7,11 +7,14 @@
  * - Duration selector: 3, 7 (default), or 14 days.
  * - Open vote: off by default, so the poll is anonymous (everyone sees only the totals). On, members see who chose
  *   what. Fixed once someone has voted (Marty, 2026-09-28).
- * - Rate limit awareness: 1 open poll per member, 5 per node.
+ * - Rate limit awareness: 1 open poll per member, 5 per node, and one community poll started a week per member. A member who
+ *   cannot start one yet is told the day when the form opens, in place of its fields (the node's answer, @beanpool/core
+ *   poll-week). This form is always for the whole community, which is what the week counts; a poll for a group is not held to
+ *   it, and the phone has no group poll (the web composer does, and says so).
  * - Franchise: active members only, credit_frozen = 0.
  */
 
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import {
     View,
     Text,
@@ -20,22 +23,24 @@ import {
     TextInput,
     Pressable,
     ScrollView,
-    Alert,
     ActivityIndicator,
-    KeyboardAvoidingView,
     Platform,
 } from 'react-native';
+import { Alert } from '../utils/keyboard-alert';
+import { KeyboardAvoidingView } from 'react-native-keyboard-controller';
 import * as Crypto from 'expo-crypto';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useTheme, useStyles, type ThemeContextType } from '../app/ThemeContext';
 import { palette } from '../constants/colors';
 import { useIdentity } from '../app/IdentityContext';
-import { createPost } from '../utils/db';
+import { createPost, getPollNextStart, isOwnerOrAdminHere } from '../utils/db';
 import { pageSheetTopInset } from '../utils/modal-safe-area';
-import { placelessListingNote, pollOtherLines, t, tn } from '@beanpool/core';
+import { placelessListingNote, POLL_DAYS_DEFAULT, pollDayChoices, pollOtherLines, pollWeekNotice, t, tn, type PollDays } from '@beanpool/core';
 import { useNodeProfile } from '../utils/use-node-profile';
 import { nearbyListingsOn, useMyArea } from '../utils/member-area';
 import { signedRequestWords } from './signed-request-lines';
+import { useKeepCaretVisible } from './useKeepCaretVisible';
+import { useScreenKeyboardOffset } from './useScreenKeyboardOffset';
 
 const HEADER_PAD_TOP = 14;
 
@@ -43,14 +48,20 @@ interface NewPollModalProps {
     visible: boolean;
     onClose: () => void;
     onSuccess?: () => void;
+    /** The Modal has actually been shown (utils/screen-presented.ts: a refused one never fires it). */
+    onShow?: () => void;
 }
 
-export function NewPollModal({ visible, onClose, onSuccess }: NewPollModalProps) {
+export function NewPollModal({ visible, onClose, onSuccess, onShow }: NewPollModalProps) {
     const { colors, theme } = useTheme();
     const styles = useStyles(makeStyles);
     const { identity } = useIdentity();
     // Android draws this pageSheet full-screen under the status bar; see utils/modal-safe-area.
     const topInset = pageSheetTopInset(Platform.OS, useSafeAreaInsets().top);
+    const { scrollRef, scrollProps: keepCaretVisible } = useKeepCaretVisible();
+    // A page sheet starts below the window's top, so the keyboard view needs that much offset to lift the form clear of
+    // the keyboard (and the caret-follow above needs that lift: it keeps the field inside the visible part of the form).
+    const screenKeyboard = useScreenKeyboardOffset();
 
     const [question, setQuestion] = useState('');
     const [description, setDescription] = useState('');
@@ -58,7 +69,10 @@ export function NewPollModal({ visible, onClose, onSuccess }: NewPollModalProps)
         { id: '1', text: '' },
         { id: '2', text: '' },
     ]);
-    const [durationDays, setDurationDays] = useState<3 | 7 | 14>(7);
+    const [durationDays, setDurationDays] = useState<PollDays>(POLL_DAYS_DEFAULT);
+    // 30 and 90 days are an owner's and an admin's (@beanpool/core poll-length). Asked each time the form opens; a role the node could not
+    // say offers 3, 7 and 14, which every member may use. The node checks at Create, so this only decides what is offered.
+    const [longRuns, setLongRuns] = useState(false);
     const [openVote, setOpenVote] = useState(false);
     // A typed Other, off unless the maker asks, and offered only where the node says it can (@beanpool/core poll-other).
     const [offerOther, setOfferOther] = useState(false);
@@ -69,6 +83,25 @@ export function NewPollModal({ visible, onClose, onSuccess }: NewPollModalProps)
     const nodeHasOther = nodeProfile?.features?.pollOther === true;
     const byArea = nearbyListingsOn(nodeProfile?.features);
     const placelessNote = placelessListingNote(byArea, useMyArea(visible && byArea, identity));
+    // A member starts one community poll a week: asked each time the form opens, so a member who can't yet reads the day before typing a
+    // word. Nothing is held back while it is asked, or when the node can't say (an older node, offline): the node checks at Create.
+    const [waitUntil, setWaitUntil] = useState<number | null>(null);
+    useEffect(() => {
+        if (!visible || !identity?.publicKey) { setWaitUntil(null); return; }
+        let cancelled = false;
+        getPollNextStart().then((at) => { if (!cancelled) setWaitUntil(at); });
+        return () => { cancelled = true; };
+    }, [visible, identity?.publicKey]);
+
+    useEffect(() => {
+        if (!visible || !identity?.publicKey) { setLongRuns(false); return; }
+        let cancelled = false;
+        isOwnerOrAdminHere().then((yes) => { if (!cancelled) setLongRuns(yes); }, () => {});
+        return () => { cancelled = true; };
+    }, [visible, identity?.publicKey]);
+    const dayChoices = pollDayChoices(longRuns);
+    // A length the form no longer offers (the role was lost between two openings) falls back to the default instead of being sent.
+    const days: PollDays = dayChoices.includes(durationDays) ? durationDays : POLL_DAYS_DEFAULT;
 
     const handleAddOption = () => {
         if (options.length < 4) {
@@ -128,12 +161,13 @@ export function NewPollModal({ visible, onClose, onSuccess }: NewPollModalProps)
                 category: 'community',
                 title: cleanQuestion,
                 description: description.trim(),
-                credits: 0,
+                // A poll is never priced: 0 hundredths of a Bean.
+                price_c: 0,
                 price_type: 'fixed',
                 author_pubkey: identity.publicKey,
                 created_at: new Date().toISOString(),
                 poll_options: JSON.stringify(cleanOptionsObj),
-                durationDays,
+                durationDays: days,
                 pollOpenVote: openVote,
                 ...(offerOther && nodeHasOther ? { pollOther: true } : {}),
             });
@@ -142,7 +176,7 @@ export function NewPollModal({ visible, onClose, onSuccess }: NewPollModalProps)
             setQuestion('');
             setDescription('');
             setOptions([{ id: '1', text: '' }, { id: '2', text: '' }]);
-            setDurationDays(7);
+            setDurationDays(POLL_DAYS_DEFAULT);
             setOpenVote(false);
             setOfferOther(false);
 
@@ -163,10 +197,13 @@ export function NewPollModal({ visible, onClose, onSuccess }: NewPollModalProps)
             animationType="slide"
             presentationStyle="pageSheet"
             onRequestClose={onClose}
+            onShow={onShow}
         >
             <KeyboardAvoidingView
                 style={{ flex: 1 }}
-                behavior={Platform.OS === 'ios' ? 'padding' : undefined}
+                behavior="padding"
+                keyboardVerticalOffset={screenKeyboard.keyboardVerticalOffset}
+                onLayout={screenKeyboard.onScreenLayout}
             >
                 <View style={styles.container}>
                     {/* Header */}
@@ -181,6 +218,9 @@ export function NewPollModal({ visible, onClose, onSuccess }: NewPollModalProps)
                             <Text style={styles.cancelText} numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.7}>{t('Cancel')}</Text>
                         </Pressable>
                         <Text style={styles.headerTitle} numberOfLines={2} adjustsFontSizeToFit minimumFontScale={0.6}>{t('New Community Poll')}</Text>
+                        {waitUntil !== null ? (
+                            <View style={styles.postBtnGap} />
+                        ) : (
                         <Pressable
                             onPress={handleCreatePoll}
                             disabled={submitting}
@@ -197,9 +237,31 @@ export function NewPollModal({ visible, onClose, onSuccess }: NewPollModalProps)
                                 <Text style={styles.postText} numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.7}>{t('Create')}</Text>
                             )}
                         </Pressable>
+                        )}
                     </View>
 
+                    {waitUntil !== null ? (
+                    <ScrollView style={styles.body} contentContainerStyle={{ paddingBottom: 40 }} testID="poll-week-notice">
+                        <View style={styles.waitBanner}>
+                            <Text style={styles.noticeIcon}>🗳️</Text>
+                            <View style={{ flex: 1, marginLeft: 10 }}>
+                                <Text style={styles.waitText} accessibilityLiveRegion="polite">{pollWeekNotice(waitUntil)}</Text>
+                            </View>
+                        </View>
+                        <Pressable
+                            onPress={onClose}
+                            style={styles.waitClose}
+                            accessibilityRole="button"
+                            accessibilityLabel={t('Close')}
+                            testID="poll-week-close"
+                        >
+                            <Text style={styles.waitCloseText}>{t('Close')}</Text>
+                        </Pressable>
+                    </ScrollView>
+                    ) : (
                     <ScrollView
+                        ref={scrollRef}
+                        {...keepCaretVisible}
                         style={styles.body}
                         contentContainerStyle={{ paddingBottom: 40 }}
                         keyboardShouldPersistTaps="handled"
@@ -283,26 +345,26 @@ export function NewPollModal({ visible, onClose, onSuccess }: NewPollModalProps)
                         {/* Duration Selector */}
                         <Text style={[styles.label, { marginTop: 18 }]}>{t('DURATION')}</Text>
                         <View style={styles.durationRow}>
-                            {([3, 7, 14] as const).map(days => (
+                            {dayChoices.map(choice => (
                                 <Pressable
-                                    key={days}
-                                    onPress={() => setDurationDays(days)}
+                                    key={choice}
+                                    onPress={() => setDurationDays(choice)}
                                     style={[
                                         styles.durationBtn,
-                                        durationDays === days && styles.durationBtnActive,
+                                        days === choice && styles.durationBtnActive,
                                     ]}
                                     accessibilityRole="button"
-                                    accessibilityState={{ selected: durationDays === days }}
-                                    // English writes one form for both, as it always has (3, 7 or 14).
-                                    accessibilityLabel={durationDays === days ? tn(days, '{n} Days duration, selected', '{n} Days duration, selected') : tn(days, '{n} Days duration', '{n} Days duration')}
+                                    accessibilityState={{ selected: days === choice }}
+                                    // English writes one form for both, as it always has (3, 7, 14, 30 or 90).
+                                    accessibilityLabel={days === choice ? tn(choice, '{n} Days duration, selected', '{n} Days duration, selected') : tn(choice, '{n} Days duration', '{n} Days duration')}
                                 >
                                     <Text
                                         style={[
                                             styles.durationBtnText,
-                                            durationDays === days && styles.durationBtnTextActive,
+                                            days === choice && styles.durationBtnTextActive,
                                         ]}
                                     >
-                                        {tn(days, '{n} Days', '{n} Days')}
+                                        {tn(choice, '{n} Days', '{n} Days')}
                                     </Text>
                                 </Pressable>
                             ))}
@@ -348,6 +410,7 @@ export function NewPollModal({ visible, onClose, onSuccess }: NewPollModalProps)
                             <Text style={styles.openVoteHint} testID="poll-placeless-note" accessibilityLiveRegion="polite">{t('📍 {note}', { note: t(placelessNote) })}</Text>
                         )}
                     </ScrollView>
+                    )}
                 </View>
             </KeyboardAvoidingView>
         </Modal>
@@ -406,6 +469,41 @@ const makeStyles = ({ colors, theme }: ThemeContextType) =>
             fontSize: 14,
             fontWeight: '800',
             color: '#fff',
+        },
+        // Where Create stood, while the form is a notice: Cancel and the title keep their places.
+        postBtnGap: {
+            minWidth: 48,
+            flexShrink: 0,
+        },
+        // The notice and its Close are drawn from the central colour tokens, so light and dark are one place's job.
+        waitBanner: {
+            flexDirection: 'row',
+            alignItems: 'center',
+            backgroundColor: colors.surface.card,
+            borderColor: colors.border.strong,
+            borderWidth: 1,
+            borderRadius: 12,
+            padding: 14,
+            marginBottom: 18,
+        },
+        waitText: {
+            fontSize: 15,
+            lineHeight: 21,
+            fontWeight: '600',
+            color: colors.text.body,
+        },
+        waitClose: {
+            minHeight: 48,
+            borderRadius: 12,
+            paddingVertical: 12,
+            alignItems: 'center',
+            justifyContent: 'center',
+            backgroundColor: colors.surface.subtle,
+        },
+        waitCloseText: {
+            fontSize: 15,
+            fontWeight: '700',
+            color: colors.text.body,
         },
         body: {
             flex: 1,
@@ -513,13 +611,17 @@ const makeStyles = ({ colors, theme }: ThemeContextType) =>
             color: colors.feedback.danger.fg,
             fontWeight: '800',
         },
+        // Wraps: an owner or an admin has five lengths, three then two at 320 dp and 130% text; a member's three share one row as before.
         durationRow: {
             flexDirection: 'row',
+            flexWrap: 'wrap',
             gap: 10,
         },
         durationBtn: {
-            flex: 1,
+            flexGrow: 1,
+            flexBasis: '28%',
             paddingVertical: 10,
+            paddingHorizontal: 4,
             borderRadius: 10,
             borderWidth: 1,
             borderColor: theme === 'dark' ? '#4b5563' : '#d1d5db',

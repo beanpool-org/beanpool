@@ -46,8 +46,8 @@
         "sourceHash": "460b3a7da007b7af"
       },
       "summary": {
-        "text": "Mesajlar, gruplar ve sohbetleri, kişiler ve arkadaşlar, etkinlik sohbetleri, sessize alma, bahsetmeler ve değişen anahtarlar.",
-        "sourceHash": "e680a96492c72e47"
+        "text": "Mesajlar, sesli mesajlar, forum, gruplar ve sohbetleri, kişiler ve arkadaşlar, özel kişi listeniz, diğer topluluklardaki kişiler, etkinlik sohbetleri, sessize alma, bahsetmeler ve değişen anahtarlar.",
+        "sourceHash": "b65b2bfc90637c9f"
       }
     },
     "pulse": {
@@ -56,8 +56,8 @@
         "sourceHash": "f7a403c6cdf31e72"
       },
       "summary": {
-        "text": "Komşularınızın paylaştıkları, Öğren videoları ve kendi kanallarınızı ekleme.",
-        "sourceHash": "9ab06ad52ef86462"
+        "text": "Komşularınızın paylaştıkları, Nasıl çalışır videoları ve kendi kanallarınızı ekleme.",
+        "sourceHash": "29429fdc78b1185c"
       }
     },
     "commons": {
@@ -66,8 +66,8 @@
         "sourceHash": "6aa9f1a43424d37b"
       },
       "summary": {
-        "text": "Kararlar ve oylama, ortak fasulyeler, gruplarınız, girişimler ve sorumlular. Anketler ve etkinlikler de buradadır; onları Pazar'da bulabilirsiniz.",
-        "sourceHash": "bd9454f4374e35ae"
+        "text": "Kararlar ve oylama, ortak fasulyeler, gruplarınız, girişimler ve sorumlular, ve Öğren'deki Yerel bilgi. Anketler ve etkinlikler de buradadır; onları Pazar'da bulabilirsiniz.",
+        "sourceHash": "a3c8efef442da129"
       }
     },
     "ledger": {
@@ -430,8 +430,8 @@
         "sourceHash": "79c7dc48aa148094"
       },
       "summary": {
-        "text": "Sohbetin neden mesaj göndermeyi durdurduğu, anahtar kodunun kişiyle nasıl doğrulanacağı ve ne zaman devam edileceği.",
-        "sourceHash": "c7a3e58ca019f963"
+        "text": "Değişen bir anahtarla ilgili gri satırın ne anlama geldiği, anahtar kodunun kişiyle nasıl kontrol edileceği ve Doğrulanmış olarak işaretle seçeneğinin ne yaptığı.",
+        "sourceHash": "d59b33d9c938fae5"
       }
     },
     "the-pulse": {
@@ -450,8 +450,8 @@
     },
     "learn": {
       "title": {
-        "text": "Öğren bölümü",
-        "sourceHash": "498e66e5947ca0c3"
+        "text": "Nasıl çalışır videoları",
+        "sourceHash": "1f36f957425f7090"
       },
       "summary": {
         "text": "BeanPool hakkında kısa videolar ve bunlara eşlik eden kılavuz sayfaları.",
@@ -674,8 +674,8 @@
         "sourceHash": "59274c49ac87bb2f"
       },
       "summary": {
-        "text": "Bir ilan, etkinlik, Nabız paylaşımı, proje veya girişim hakkında topluluk moderatörlerine bildirimde bulunun.",
-        "sourceHash": "4b773ef8eef237fa"
+        "text": "Bir ilan, etkinlik, Nabız paylaşımı, proje, girişim, sohbetteki bir mesaj veya forumdaki bir gönderi hakkında topluluk moderatörlerine bildirimde bulunun.",
+        "sourceHash": "776b105137480ade"
       }
     },
     "notifications": {
@@ -684,8 +684,8 @@
         "sourceHash": "788011833a5a0f22"
       },
       "summary": {
-        "text": "Hangi uyarıların telefonunuza ulaşacağını ve etkinliklerin ne zaman hatırlatılacağını seçin.",
-        "sourceHash": "70c8aa586befc843"
+        "text": "Hangi uyarıların telefonunuza veya tarayıcınıza ulaşacağını ve etkinliklerin ne zaman hatırlatılacağını seçin.",
+        "sourceHash": "c5a783869bd5981b"
       },
       "help": {
         "text": "Hangi bildirimlerin size ulaşacağını ve etkinliklerin ne zaman hatırlatılacağını seçin.",
@@ -762,6 +762,82 @@
       "help": {
         "text": "Tüm Tekliflerin tek bir ad altında. Ona bir ad verin, ne tür olduğunu söyleyin, şimdilik kapatın ya da tamamen kapatın.",
         "sourceHash": "129a28e32f7e3d56"
+      }
+    },
+    "forum": {
+      "title": {
+        "text": "Forum",
+        "sourceHash": "b82e3eeaaa246390"
+      },
+      "summary": {
+        "text": "Başlığı olan konular ve altındaki yanıtlar, bölümler halinde, topluluğunuzun üyeleri için. Nerede olduğu, paylaşma, global toplulukta yeni birinin ilk konusu, bir konuyu takip etme ve kimlerin okuyabileceği.",
+        "sourceHash": "584d9e9d8e32ba45"
+      },
+      "help": {
+        "text": "Topluluğunuz için konular ve yanıtlar. Sohbet'in üstündeki Forum'a dokunun. Sunucusu yazıları tutar: bire bir sohbet gibi kilitli değildir.",
+        "sourceHash": "4c2967ddbdd326d2"
+      }
+    },
+    "voice-messages": {
+      "title": {
+        "text": "Sesli mesajlar",
+        "sourceHash": "45a7e7b9cb445ce8"
+      },
+      "summary": {
+        "text": "Bir mesajı yazmak yerine kaydedin, bire bir bir sohbette ya da bir grubun kilitli sohbetinde. Nerede gönderebileceğiniz, dinleme, sunucunun onu ne kadar tuttuğu ve nelerin gizli kaldığı.",
+        "sourceHash": "1d56fd61c4d9e5e8"
+      },
+      "help": {
+        "text": "Kaydetmek için mikrofonu basılı tutun, göndermek için bırakın. İptal için sola, kilitlemek için yukarı kaydırın. En fazla 3 dakika. Sunucu 30 gün tutar.",
+        "sourceHash": "a4c99f83c66ae115"
+      }
+    },
+    "contacts": {
+      "title": {
+        "text": "Özel kişi listeniz",
+        "sourceHash": "8187a0790a1ec762"
+      },
+      "summary": {
+        "text": "Yalnızca sizin açabildiğiniz bir kişi listesi; herhangi bir telefonda veya tarayıcıda ve üyesi olduğunuz her toplulukta. İnsanları listeye getirme, onları davet etme ve topluluğunuzun sunucusunun neleri görüp neleri göremediği.",
+        "sourceHash": "d6797ae4be69456a"
+      },
+      "help": {
+        "text": "Özel kişi listeniz. Listeyi yalnızca siz açabilirsiniz. İnsanları telefonunuzdan veya bir kişi dosyasından getirin, birini elle ekleyin ya da davet edin.",
+        "sourceHash": "783e4da3badc2f05"
+      }
+    },
+    "other-communities": {
+      "title": {
+        "text": "Diğer topluluklardaki kişiler",
+        "sourceHash": "c533e8a22b0abbe0"
+      },
+      "summary": {
+        "text": "Başka bir topluluğa ait birine mesaj gönderin. Adres kartınız, insanların size ulaşmasını sağlayan anahtarlar, birini tam adıyla bulmak ve her topluluğun neleri sakladığı.",
+        "sourceHash": "24c9f4e6e21e24a2"
+      },
+      "help": {
+        "text": "Adres kartınızı gösterin ya da buna izin verdiyse birini tam adıyla bulun. Size gelen ilk mesaj bir istektir: kabul edip etmeyeceğinizi siz seçersiniz.",
+        "sourceHash": "bd5e7fc4314d034a"
+      }
+    },
+    "bills": {
+      "title": {
+        "text": "Ödeme isteği",
+        "sourceHash": "245ad028f7d23252"
+      },
+      "summary": {
+        "text": "Birinden size bir şey karşılığında fasulye ödemesini istemek. Ödeme isteği kendiliğinden ödenmez; ödeyip ödemeyeceğine karşı taraf karar verir. Şimdilik bir ödeme isteği bir davetle birlikte gidebilir.",
+        "sourceHash": "18291f51ed018672"
+      }
+    },
+    "local-knowledge": {
+      "title": {
+        "text": "Yerel bilgi",
+        "sourceHash": "6157fb64436aa56a"
+      },
+      "summary": {
+        "text": "Öğren, topluluğunuzun bilmeye değer şeyler rafı: bir sayfayı bulmak, bir sayfa önermek, doğru tutmak ve bir sahibin ya da yöneticinin her birini nasıl kontrol ettiği.",
+        "sourceHash": "dac9ca5ca0ffb474"
       }
     }
   }

@@ -7,7 +7,7 @@ related: pulse-and-announcements, members-and-invites, decisions-and-emergencies
 
 ## How members report
 
-In the app, members report a post, an event, a Pulse item, a project, an enterprise, a message in a group's chat (and, in the web app, a person) and choose a reason: spam or scam, offensive content, misleading post, child safety, or other. Every report screen offers the same list. A note of up to 500 characters goes with it. Blocking someone in the phone app also files a report.
+In the app, members report a post, an event, a Pulse item, a project, an enterprise, a message in a group's chat, a post in the forum (see Running the forum) (and, in the web app, a person) and choose a reason: spam or scam, offensive content, misleading post, child safety, or other. Every report screen offers the same list. A note of up to 500 characters goes with it. Blocking someone in the phone app also files a report.
 
 - A member can file at most **10 reports an hour**.
 - Reporting the same thing again, while the first report is still open, does nothing new, unless the member now chooses **Child safety**: the open report changes to it, and you are told as for a new child-safety report.
@@ -32,10 +32,10 @@ Owners and admins: **People & Safety**, then **Triage & Moderation**. Moderators
 
 ## What each action does
 
-- **Dismiss Flag**: marks the report reviewed. Nothing happens to the person. If the report was about a post or an event, the member who reported it is told it was "reviewed and kept". If its author had already taken it down, they are told instead that it "is no longer up".
+- **Dismiss Flag**: marks the report reviewed. Nothing happens to the person. If the report was about a post or an event, the member who reported it is told it was "reviewed and kept". If its author had already taken it down, or an assistant's takedown has it on hold, they are told instead that it "is no longer up". A dismissal doesn't bring a post on hold back: **Put back**, under **Taken down by assistants**, does.
 - **Freeze Accounts**: freezes the person's credit line and their voting. It does not mark the report handled.
 - **Remove from the Pulse** (for Pulse items): hides the item from the Pulse and marks the report handled. The person is not suspended.
-- To stop a person using the community, **Suspend** them from their page (see Members and invites). Members then vote on removing them.
+- To stop a person using the community, **Suspend** them from their page (see Members and invites). A vote on removing them then opens: everyone who can vote decides it or, in a large community, a jury of members drawn at random.
 - **A false accusation**: the member a vote on removing them is about can report its case as false from the vote. The report is about whoever brought the case (the admin who suspended them), and its reason says which vote. If the case is shown to be false, **Hide case** on the vote (see Decisions and emergencies). If they already had a report waiting about that person, the case is added to it.
 - **A reply that harms someone**: the member a vote on removing them is about can reply to its case, and every member reads it. If it gives someone's address or phone number, or threatens them, **Take down reply** on the vote deletes it (see Decisions and emergencies).
 
@@ -48,7 +48,7 @@ You open Settings from the app's **🛡️ Moderate** button (it reads "Moderate
 - A **Child safety** report is marked so. While it is open it is listed first, before newer reports of any other kind; once handled it stays marked, and under **All** it takes its place by date. That covers a member who picked **Child safety**, and one whose words say it (from an older app). The owners' alert asks you to look at these first.
 - **Remove the post**: choose a reason (or none) and press **Remove it**. The post comes down exactly as below, and the report is marked handled.
 - **Remove from the Pulse** (for a Pulse item): takes it off the Pulse and marks the report handled.
-- **Dismiss (keep the post)**, or **Dismiss**: the report is closed and nothing happens to anyone. Whoever reported a post is told it was reviewed and kept.
+- **Dismiss (keep the post)**, or **Dismiss**: the report is closed and nothing happens to anyone. Whoever reported a post is told it was reviewed and kept. The exception is a post marked **on hold**: an owner's or an admin's assistant took it down, and it goes for good unless an owner or admin puts it back. The button then reads **Dismiss**. The post stays hidden, its removal goes ahead, and whoever reported it is told it is no longer up. Only an owner or admin can bring it back, with **Put back** under **Taken down by assistants**, so if you think it should stay, ask one of them before you dismiss.
 - **Mark handled** (for a report about a member, a group chat message, or a post already down): closes it without removing anything. Suspending a member is for the owners and admins: tell them, then mark it handled.
 - **Who joined with them** (on the global community, on an open report): the accounts that joined from the same internet connection within a day of the reported one. You can hide all their posts in one go, and undo that. Removing them is for the owners and admins. See "On the global community: accounts that joined together" below.
 
@@ -60,14 +60,14 @@ A direct message is end-to-end encrypted, and it has no key of its own to hand o
 
 - **Signature verified**: the member named really did send this sealed message to the reporter. Its sender can't take that back: the report keeps the sealed message, so deleting or changing it afterwards changes nothing here, and the report says it happened.
 - **Could not be verified**: the signature doesn't match the message, so nothing shows who wrote it.
-- **No signature**: it came from an older app, which doesn't sign its messages. Only your server's records say who sent it.
+- **No signature**: the message was sent before your server's update to BeanPool 1.4, and messages from before then aren't checked. Only your server's records say who sent it.
 - **What the reporter says it says**: their own words, in every case. The signature proves who sent the sealed message, not what it says. Weigh those words as you would any member's account.
 
 A photo stays sealed. No other message in the chat comes with a report, and nobody in the chat is told who reported it. Settings has no button to take a direct message down: its sender can delete it, and the owners and admins can suspend its sender.
 
 Report on a message request does the same, and blocks the sender for the member who reported them. If the sender deleted the message before the member tapped Report, or your server refused the message's report, you get a report of the person instead: the member's reason, and no message. **Child safety** still alerts you. If the member is over the hourly limit for reports, the sender is blocked and no report reaches you.
 
-Enough of these reports clear a sender's requests with no moderator needed, where **Reported posts hidden automatically** is on. The sender's waiting requests leave every list, and they can't send new ones for 7 days, then 14, 28 and 56 on a repeat, and at most 90. It takes two people reporting the same words, on a line of 40 or more letters or digits, or three people reporting anything, or one person when the sender is a 12-words newcomer on probation. Only someone a request reached counts, and one person's accounts count once. Words are compared only as reporters handed them over: your server can't read a sealed line. It is not a pause: the sender can still answer people who wrote to them, and post, and they are told in words. **Message requests cleared by reports**, at the top of Reports, names them, and **Undo** brings their requests back and lets them send new ones. Their reports stay in your queue. A pause or a mute clears a member's waiting requests too, until you lift it.
+Enough of these reports clear a sender's requests with no moderator needed, where **Reported posts hidden and message requests cleared automatically** is on. The sender's waiting requests leave every list, and they can't send new ones for 7 days, then 14, 28 and 56 on a repeat, and at most 90. It takes two people reporting the same words, on a line of 40 or more letters or digits, or three people reporting anything, or one person when the sender is a 12-words newcomer on probation. Only someone a request reached counts, and one person's accounts count once. Words are compared only as reporters handed them over: your server can't read a sealed line. It is not a pause: the sender can still answer people who wrote to them, and post, and they are told in words. **Message requests cleared by reports**, at the top of Reports, names them, and **Undo** brings their requests back and lets them send new ones. Their reports stay in your queue. A pause or a mute clears a member's waiting requests too, until you lift it.
 
 ## A message from a group's chat
 
@@ -76,8 +76,9 @@ A group's chat is end-to-end encrypted: your server stores it but cannot read it
 - **Verified**, the message's words, its photo if it has one, and whose key signed it: the message is exactly what its author sent.
 - **Could not be verified**, with no words: the key does not open the message, or the message is not signed by the member it names. A reporter can't make up a message, or change one, and have it read as someone else's. Judge the report on the reporter's words alone.
 - **Photo could not be verified**: the words check out, but the photo stored with them is not the one their author sent.
-- **Image unavailable**: the words check out, but this server holds no copy of the photo. Photos in chats are not copied to a standby, so a server that took over from another has none of them.
+- **Image unavailable**: the words check out, but this server holds no copy of the photo. A standby copies photos in chats, so this happens only when it took over before it had copied that photo, or the photo was lost from the server's storage.
 - That its author deleted it, or a convenor removed it, after it was reported: then there is nothing left to open.
+- **No words** for a voice message: Settings can't play a reported voice message yet. Your server opens it, and keeps its sound past the usual 30 days while the report waits, but the moderation list shows only that it carries no words. Judge it on the reporter's words. A voice message reported from a chat with one person reaches you without its sound: neither app hands it over yet.
 
 The key opens that message and nothing else: no other message in the chat, and no other photo. Nobody in the group is told who reported it. Settings has no button to take a group chat message down: a convenor removes it in the chat, and the owners and admins can suspend its author.
 
@@ -101,15 +102,17 @@ A report on a line in a circle's chat reaches you like a report on any group's c
 
 ## Automated safety and reports
 
-On the global community, automated safety rules are on by default. On a local community, an owner can choose to turn them on under **How this community works** (under Safety):
+On the global community, automated safety rules are on by default. On a local community, an owner can choose to turn them on under **People & Safety → Triage & Moderation** (**Rules the server applies**):
 
+- **First message from someone new (message requests)**: A member's first message to someone who hasn't added them, written to them or traded with them waits under **Message requests** until that person accepts it. On by default on the global community, off on a local one. See Message requests in Address, identity and peers.
 - **Limits on new accounts (probation)**: New accounts have small daily posting and messaging limits during their first days, protecting the community from rapid spam.
-- **Reported posts hidden automatically (auto-hide reports)**: Posts reported by members in 3 independent circles are hidden automatically until a moderator reviews them. Reports clear a sender's message requests by the same switch. Off by default on local communities (where reports wait for a moderator to review).
+- **Reported posts hidden and message requests cleared automatically (auto-hide reports)**: Posts reported by members in 3 independent circles are hidden automatically until a moderator reviews them. Reports clear a sender's message requests by the same switch. Off by default on local communities (where reports wait for a moderator to review).
 - **Repeat offenders muted automatically (auto-mute)**: A member whose posts moderators have removed 3 times in 30 days is automatically muted from posting and messaging until a moderator lifts it.
+- **Keep members' locked contact lists**: Each member may keep a locked copy of their private contacts list here, which only they can open. On by default on every community; only an owner changes it, and off deletes every copy kept here. See Members' locked contacts lists in Privacy and what your server can see.
 
 ### How posts are hidden by reports
 
-When automatic hiding is on (by default on the global community, or switched on for a local community under How this community works), reports can hide a post before anyone looks at it. Off, every report waits for a moderator to review.
+When automatic hiding is on (by default on the global community, or switched on for a local community under Triage & Moderation → Rules the server applies), reports can hide a post before anyone looks at it. Off, every report waits for a moderator to review.
 
 A post is hidden when reporters from **three independent circles** count towards it. A reporter counts when all of these hold:
 
@@ -125,9 +128,9 @@ So established members from three circles can hide a newcomer's spam, but not th
 
 A post by someone who joined with **12 words** and is still on the new-account limits needs only **one circle**: one report from an established member hides it. Their account cost nothing to make, so what protects the community is how cheaply a real member can hide its spam. Once its author is past the limits, or adds a sign-in, it needs three circles like anyone's.
 
-A hidden post's reports stay open, marked as on a hidden post. Its author still sees it, and so do you. **Dismiss (keep the post)** on its reports brings it back once too few circles count to hide it; **Remove the post** takes it down as above.
+A hidden post's reports stay open, marked as on a hidden post. Its author still sees it, and so do you. **Dismiss (keep the post)** on its reports brings it back once too few circles count to hide it; **Remove the post** takes it down as above. A post on hold is the exception: no dismissal brings it back, only an owner or admin with **Put back**.
 
-When **Repeat offenders muted automatically** is on (by default on the global community, or switched on for a local community under How this community works), a member whose posts moderators have removed 3 times in 30 days is muted. They can still read, but cannot post, edit a post or send messages until a moderator lifts it, and they are told. Pruning stale posts never counts towards this. Settings has no button to lift a mute yet.
+When **Repeat offenders muted automatically** is on (by default on the global community, or switched on for a local community under Triage & Moderation → Rules the server applies), a member whose posts moderators have removed 3 times in 30 days is muted. They can still read, but cannot post, edit a post or send messages until a moderator lifts it, and they are told. Pruning stale posts never counts towards this. Settings has no button to lift a mute yet.
 
 ## On the global community: accounts that joined together
 

@@ -46,7 +46,11 @@ vi.mock('../lib/features', async (orig) => ({
 
 // The page's children: stubbed, so only the page's own words are judged (see the note at the top).
 vi.mock('../components/MarketplaceCard', () => ({ MarketplaceCard: ({ post }: { post: { title: string } }) => <div data-testid="card-stub">{post.title}</div> }));
-vi.mock('../components/PollCard', () => ({ PollCard: ({ post }: { post: { title: string } }) => <div data-testid="poll-stub">{post.title}</div> }));
+// The card is a stub; its pure helpers stay real, because the grid's poll tile (PollGridTile) reads them, so the tile is drawn in the pseudo-locale too.
+vi.mock('../components/PollCard', async (importOriginal) => ({
+    ...(await importOriginal<typeof import('../components/PollCard')>()),
+    PollCard: ({ post }: { post: { title: string } }) => <div data-testid="poll-stub">{post.title}</div>,
+}));
 vi.mock('../components/EventCard', () => ({
     EventCard: ({ post }: { post: { title: string } }) => <div data-testid="event-stub">{post.title}</div>,
     EventDetail: ({ post }: { post: { title: string } }) => <div data-testid="event-detail-stub">{post.title}</div>,
@@ -79,16 +83,16 @@ const identity: BeanPoolIdentity = { publicKey: ME, privateKey: 'k', callsign: '
 const TODAY = new Date().toISOString();
 
 const offer = {
-    id: 'offer-1', type: 'offer', category: 'services', title: 'Bicycle Repair', description: 'Fix gears and brakes', credits: 20,
+    id: 'offer-1', type: 'offer', category: 'services', title: 'Bicycle Repair', description: 'Fix gears and brakes', price_c: 2000,
     priceType: 'hourly', status: 'active', active: true, authorPublicKey: 'david-pk', authorCallsign: 'David', createdAt: TODAY,
     photos: ['/assets/bean.png'], audienceScope: 'group', targetGroupId: 'g1', targetGroupName: 'Gardeners', lat: -28.6, lng: 153.4,
 };
 const need = {
-    id: 'need-1', type: 'need', category: 'transport', title: 'Lift to town', description: 'Tuesday morning', credits: 5,
+    id: 'need-1', type: 'need', category: 'transport', title: 'Lift to town', description: 'Tuesday morning', price_c: 500,
     priceType: 'fixed', status: 'active', active: true, authorPublicKey: 'ada-pk', authorCallsign: 'Ada', createdAt: '2026-09-01T00:00:00Z',
 };
 const poll = {
-    id: 'poll-1', type: 'poll', category: 'general', title: 'Market day?', description: 'Pick one', credits: 0, priceType: 'fixed',
+    id: 'poll-1', type: 'poll', category: 'general', title: 'Market day?', description: 'Pick one', price_c: 0, priceType: 'fixed',
     status: 'active', active: true, authorPublicKey: 'ada-pk', authorCallsign: 'Ada', createdAt: '2026-09-02T00:00:00Z', pollOptions: [],
 };
 
@@ -96,13 +100,12 @@ const poll = {
 const OTHERS = [
     'Bicycle Repair', 'Fix gears and brakes', 'David', 'Lift to town', 'Tuesday morning', 'Ada', 'Market day?', 'Mia', 'Bob',
     'Gardeners', 'Byron Link', 'Byron', 'Bean Bakery', 'Sourdough loaf', 'Fresh every Friday', 'Loves bikes', 'david@example.test',
-    'Daily Pulse', 'Kindness compounds', 'Share what you have',
 ];
 
 const said: string[] = [];
 const tx = (extra: Record<string, unknown>) => ({
     id: 'tx-1', postId: 'offer-1', postTitle: 'Bicycle Repair', buyerPublicKey: ME, buyerCallsign: 'Mia', sellerPublicKey: 'david-pk',
-    sellerCallsign: 'David', credits: 20, status: 'pending', createdAt: TODAY, ...extra,
+    sellerCallsign: 'David', amount_c: 2000, status: 'pending', createdAt: TODAY, ...extra,
 }) as unknown as api.MarketplaceTransaction;
 
 function stubNode(posts: unknown[]) {
@@ -114,7 +117,7 @@ function stubNode(posts: unknown[]) {
     vi.spyOn(api, 'getMembers').mockResolvedValue([]);
     vi.spyOn(api, 'getNodeInfo').mockResolvedValue({ peerNodes: [{ callsign: 'Byron', publicUrl: 'https://byron.example.test' }] } as any);
     vi.spyOn(api, 'getNodeConfig').mockResolvedValue({} as any);
-    vi.spyOn(api, 'getBalance').mockResolvedValue({ balance: 0, isBlockedFromTrading: false } as any);
+    vi.spyOn(api, 'getBalance').mockResolvedValue({ balance_c: 0, isBlockedFromTrading: false } as any);
     vi.spyOn(api, 'getGroups').mockResolvedValue([{ id: 'g1', name: 'Gardeners', viewerStatus: 'active', viewerRole: 'convenor' }] as any);
     vi.spyOn(api, 'getCommissionCapacity').mockResolvedValue({ links: [] });
     vi.spyOn(api, 'getCommunityMe').mockResolvedValue({ publicKey: ME, area: { lat: -28.5, lng: 153.5 } } as any);
@@ -163,9 +166,9 @@ describe('the Market in the pseudo-locale', () => {
         expect(screen.getByText(xx('Today'))).toBeInTheDocument();
         allThroughT(15);
 
-        // ★ For You: the interests, every category's name, then folded.
+        // ★ For You: the interests, each chip's short word (core interests.ts, #3408: "Food", as on Home), then folded.
         fireEvent.click(screen.getByRole('button', { name: xx('★ For You') }));
-        expect(screen.getByText(xx('Food & Produce'))).toBeInTheDocument();
+        expect(screen.getByText(xx('Food'))).toBeInTheDocument();
         allThroughT(30);
         fireEvent.click(screen.getByRole('button', { name: xx('✕ HIDE') }));
         expect(screen.getByText(xx('Prioritizing: None selected yet'))).toBeInTheDocument();
@@ -209,27 +212,27 @@ describe('the Market in the pseudo-locale', () => {
     });
 
     it('a need to fulfil, a fixed price and a free one, and the profile gate', async () => {
-        stubNode([need, { ...need, id: 'need-free', credits: 0 }]);
+        stubNode([need, { ...need, id: 'need-free', price_c: 0 }]);
         await showIn('xx');
         const view = render(<MarketplacePage identity={identity} isMember={true} openPostId="need-1" onPostOpened={() => {}} />);
         await screen.findByRole('heading', { name: /Lift to town/ });
         await settle();
-        fireEvent.click(screen.getByText(xx('✋ Offer to Fulfill')));
-        expect(await screen.findByText(xx('Offer to Fulfill this Need?'))).toBeInTheDocument();
+        fireEvent.click(screen.getByText(xx('✋ I can do this')));
+        expect(await screen.findByText(xx('I can do this'))).toBeInTheDocument();
         allThroughT(10);
         view.unmount();
 
         render(<MarketplacePage identity={identity} isMember={true} openPostId="need-free" onPostOpened={() => {}} />);
         await screen.findByRole('heading', { name: /Lift to town/ });
         await settle();
-        fireEvent.click(screen.getByText(xx('✋ Offer to Fulfill')));
-        expect(await screen.findByText(xx('This is a free listing (0 B). No credits transferred.'))).toBeInTheDocument();
+        fireEvent.click(screen.getByText(xx('✋ I can do this')));
+        expect(await screen.findByText(xx("You'd do it for free. {name} agrees, you do it, and {name} confirms.").split('{name}').join('Ada'))).toBeInTheDocument();
         allThroughT(10);
 
         // The profile gate's card is drawn by the list (as it has been): it shows once the listing is left.
         fireEvent.click(screen.getByText(xx('Cancel')));
         vi.mocked(getProfileStatus).mockResolvedValue({ complete: false, missingName: true, missingAvatar: true });
-        fireEvent.click(screen.getByText(xx('✋ Offer to Fulfill')));
+        fireEvent.click(screen.getByText(xx('✋ I can do this')));
         await waitFor(() => expect(getProfileStatus).toHaveBeenCalledTimes(3));
         await settle();
         fireEvent.click(screen.getByText(xx('Back to Market')));
@@ -238,8 +241,8 @@ describe('the Market in the pseudo-locale', () => {
     });
 
     it('a lendable Offer: asked for, never taken in one step (Free and priced), and the borrower waiting for a yes', async () => {
-        const lent = { ...offer, id: 'offer-lend', priceType: 'fixed', credits: 0, lendable: true, audienceScope: 'public', targetGroupId: undefined, targetGroupName: undefined };
-        const priced = { ...lent, id: 'offer-lend-fee', credits: 8 };
+        const lent = { ...offer, id: 'offer-lend', priceType: 'fixed', price_c: 0, lendable: true, audienceScope: 'public', targetGroupId: undefined, targetGroupName: undefined };
+        const priced = { ...lent, id: 'offer-lend-fee', price_c: 800 };
         stubNode([lent, priced]);
         const accept = vi.spyOn(api, 'acceptMarketplacePost').mockResolvedValue({} as any);
         const ask = vi.spyOn(api, 'requestMarketplacePost').mockResolvedValue({} as any);
@@ -272,7 +275,7 @@ describe('the Market in the pseudo-locale', () => {
 
         // Asked: the borrower's request waits for the lender's yes, and can be withdrawn.
         render(<MarketplacePage identity={identity} isMember={true} openPostId="offer-lend" onPostOpened={() => {}}
-            transactions={[tx({ id: 'tx-ask', postId: 'offer-lend', credits: 0, status: 'requested' })]} />);
+            transactions={[tx({ id: 'tx-ask', postId: 'offer-lend', amount_c: 0, status: 'requested' })]} />);
         await screen.findByRole('heading', { name: /Bicycle Repair/ });
         expect(await screen.findByText(xx('Asked to borrow'))).toBeInTheDocument();
         expect(screen.getByText(xx('Nothing is held until the lender says yes.'))).toBeInTheDocument();
@@ -282,7 +285,7 @@ describe('the Market in the pseudo-locale', () => {
     });
 
     it('a lendable Offer with a fee per day is never "Free to borrow", not even while its days are cleared or 0', async () => {
-        const daily = { ...offer, id: 'offer-lend-daily', priceType: 'daily', credits: 5, lendable: true, audienceScope: 'public', targetGroupId: undefined, targetGroupName: undefined };
+        const daily = { ...offer, id: 'offer-lend-daily', priceType: 'daily', price_c: 500, lendable: true, audienceScope: 'public', targetGroupId: undefined, targetGroupName: undefined };
         stubNode([daily]);
         await showIn('xx');
         render(<MarketplacePage identity={identity} isMember={true} openPostId="offer-lend-daily" onPostOpened={() => {}} />);
@@ -325,7 +328,7 @@ describe('the Market in the pseudo-locale', () => {
         const view = render(<MarketplacePage identity={identity} isMember={true} openPostId="offer-1" onPostOpened={() => {}} transactions={[tx({})]} />);
         await screen.findByRole('heading', { name: /Bicycle Repair/ });
         await settle();
-        fireEvent.click(screen.getByText(xx('✅ Release Credits')));
+        fireEvent.click(screen.getByText(xx('✅ Release Beans')));
         expect(screen.getByText(xx('ACTUAL HOURS WORKED'))).toBeInTheDocument();
         fireEvent.click(screen.getByText(xx('❌ Cancel Hold')));
         expect(said).toEqual([xx('Cancel this transaction and return the post to the market?')]);
@@ -449,23 +452,6 @@ describe('the Market in the pseudo-locale', () => {
         }
     });
 
-    it('an Offer to accept before listing one: the contribution card', async () => {
-        stubNode([offer]);
-        vi.mocked(api.getBalance).mockResolvedValue({ balance: 0, isBlockedFromTrading: true } as any);
-        await showIn('xx');
-        render(<MarketplacePage identity={identity} isMember={true} openPostId="offer-1" onPostOpened={() => {}} />);
-        await screen.findByRole('heading', { name: /Bicycle Repair/ });
-        await waitFor(() => expect(api.getBalance).toHaveBeenCalled());
-        await settle();
-        fireEvent.click(screen.getByText(xx('🤝 Accept Offer')));
-        await waitFor(() => expect(getProfileStatus).toHaveBeenCalled());
-        await settle();
-        // Drawn by the list (as it has been): it shows once the listing is left.
-        fireEvent.click(screen.getByText(xx('Back to Market')));
-        expect(await screen.findByText(xx('Contribution Required'))).toBeInTheDocument();
-        allThroughT(10);
-    });
-
     it('a partner community\'s listing: what can\'t be bought here, and the keeper\'s commission panel', async () => {
         const remote = { ...offer, priceType: 'fixed', originNode: 'https://byron.example.test', audienceScope: 'public', targetGroupId: undefined, targetGroupName: undefined };
         const link = { peerId: 'p', treasuryPubkey: 't', name: 'Byron Link', originNode: 'https://byron.example.test', energyBalance: -120, ceiling: 500, allowance: 620, redeemable: 120, treasuryBalance: 0, commonsBalance: 1000 };
@@ -501,15 +487,6 @@ describe('the Market in the pseudo-locale', () => {
         expect(screen.getByTestId('listing-in-return')).toBeInTheDocument();
         expect(screen.getByTestId('local-action-stub')).toBeInTheDocument();
         allThroughT(10);
-    });
-
-    it('a Daily Pulse listing: the way to post one\'s own', async () => {
-        stubNode([{ ...offer, id: 'pulse-1', title: 'Kindness compounds', description: 'Share what you have', authorCallsign: 'Daily Pulse', authorPublicKey: 'pulse-pk', audienceScope: 'public', targetGroupId: undefined, targetGroupName: undefined }]);
-        await showIn('xx');
-        render(<MarketplacePage identity={identity} isMember={true} openPostId="pulse-1" onPostOpened={() => {}} />);
-        expect(await screen.findByText(xx('Feeling Inspired?'))).toBeInTheDocument();
-        await settle();
-        allThroughT(6);
     });
 
     it('a visitor\'s list, its one line, and an empty Market', async () => {
@@ -549,7 +526,7 @@ describe('the Market in English', () => {
         expect(Array.from(screen.getByTestId('feed-type-filter').querySelectorAll('button')).map(b => b.textContent))
             .toEqual(['All', '★ For You', '🟢 Offers', '🟠 Needs', 'Events', '🗳️ Polls']);
         expect(screen.getByText('🔥').parentElement!.textContent).toContain('1 fresh listing posted today!');
-        expect(screen.getByTestId('market-near-line')).toHaveTextContent('Nearest to your area first, within 250 km.');
+        expect(screen.getByTestId('market-near-line')).toHaveTextContent('Newest within 250 km of your area.');
         // The date chips are lib/events.ts EVENT_WINDOWS' words, shown here through t().
         fireEvent.click(screen.getByRole('button', { name: 'Events' }));
         expect(Array.from(screen.getByTestId('feed-event-window-chips').querySelectorAll('button')).map(b => b.textContent))
@@ -561,7 +538,9 @@ describe('the Market in English', () => {
         await screen.findByRole('heading', { name: /Bicycle Repair/ });
         await settle();
         expect(bracketed()).toBe(0);
-        expect(screen.getByText('🟢 Offer · Services')).toBeInTheDocument();
+        // The header line ("🟢 Offer · Services") is the list card's chips on the page now (DESIGN-detail-pages-fable.md §2.8, DW3).
+        expect(screen.getByTestId('listing-type-chip').textContent).toBe('OFFER');
+        expect(screen.getByTestId('listing-category-chip').textContent).toBe('🤝 Services');
         expect(screen.getByText('Only Gardeners can see this')).toBeInTheDocument();
         expect(screen.getByText('/Hr')).toBeInTheDocument();
         expect(screen.getByText('≈ 0.5 hrs')).toBeInTheDocument();
@@ -577,6 +556,26 @@ describe('the Market in English', () => {
         expect(screen.getAllByRole('option').map(o => o.textContent)).toEqual(expect.arrayContaining(['Select a reason...', 'Spam or scam', 'Child safety']));
     });
 
+    // Marty, 14 Nov 2026: on a Need the poster is the one who would pay, so the listing's 💸 CASH TOO says the cash is offered.
+    it("a listing's 💸 CASH TOO: a Need's says the cash is offered, an Offer's as it was, in English and the pseudo-locale", async () => {
+        const cashNeed = { ...need, cashAlsoNeeded: true };
+        const cashOffer = { ...offer, cashAlsoNeeded: true };
+        stubNode([cashOffer, cashNeed]);
+        const chipTitleOf = async (id: string, heading: RegExp, chip: string) => {
+            const view = render(<MarketplacePage identity={identity} isMember={true} openPostId={id} onPostOpened={() => {}} />);
+            await screen.findByRole('heading', { name: heading });
+            await settle();
+            const title = screen.getByText(chip).getAttribute('title');
+            view.unmount();
+            return title;
+        };
+        expect(await chipTitleOf('need-1', /Lift to town/, '💸 CASH TOO')).toBe('Cash offered too for fuel or materials — agreed in chat');
+        expect(await chipTitleOf('offer-1', /Bicycle Repair/, '💸 CASH TOO')).toBe('Cash also needed for fuel or materials — agreed in chat');
+        await showIn('xx');
+        expect(await chipTitleOf('need-1', /Lift to town/, xx('💸 CASH TOO'))).toBe(xx('Cash offered too for fuel or materials — agreed in chat'));
+        expect(await chipTitleOf('offer-1', /Bicycle Repair/, xx('💸 CASH TOO'))).toBe(xx('Cash also needed for fuel or materials — agreed in chat'));
+    });
+
     it('the profile gate says what is missing, in the words lib/profile-status.ts gives it', async () => {
         stubNode([need]);
         for (const status of [
@@ -587,7 +586,7 @@ describe('the Market in English', () => {
             vi.mocked(getProfileStatus).mockResolvedValue(status);
             const view = render(<MarketplacePage identity={identity} isMember={true} openPostId="need-1" onPostOpened={() => {}} />);
             await screen.findByRole('heading', { name: /Lift to town/ });
-            fireEvent.click(screen.getByText('✋ Offer to Fulfill'));
+            fireEvent.click(screen.getByText('✋ I can do this'));
             await settle();
             fireEvent.click(screen.getByText('Back to Market'));
             expect((await screen.findByTestId('profile-gate-stub')).textContent)

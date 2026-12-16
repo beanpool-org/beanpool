@@ -1,13 +1,14 @@
 import React, { useState, useEffect, useMemo } from 'react';
 import { HelpLink } from '../manual/Manual';
-import type { DiagnosticsResponse, NodeDataPayload, MemberItem, NodeReport } from '../../lib/node-client';
-import { getTfaSessionToken } from '../../lib/node-client';
-import { FEEDBACK_LIVE } from '@beanpool/core';
+import { fetchTakeoverStatus, type DiagnosticsResponse, type NodeDataPayload, type MemberItem, type NodeReport } from '../../lib/node-client';
+import { FEEDBACK_LIVE, isHundredths } from '@beanpool/core';
+import { beansFigure } from '../../lib/beans';
 import { SuggestChangePanel } from './SuggestChangePanel';
 import { WebVisitsCard } from './WebVisitsCard';
 import { AppVersionsCard } from './AppVersionsCard';
 import { type NodeProfile, nodeCredential } from '../../lib/profiles';
 import { type Shape, fetchCommunityShape } from '../../lib/community-shape';
+import type { RolesViewer } from './NodeRolesPanel';
 
 /** The Alerts card (AlertsPanel, under Backups & Restore): where each of the server's alerts is listed and marked seen. */
 export const SERVER_ALERTS_ANCHOR = 'server-alerts';
@@ -41,8 +42,10 @@ interface HomeScreenProps {
     onForgetStandby?: (id: string) => Promise<void>;
     /** The node this Home is for: its web app visits card reads it. Without one the card is not shown. */
     activeNode?: NodeProfile;
-    /** How this community works shape settings (optional, will fetch from activeNode if omitted). */
+    /** Core settings: the community's shape (optional, will fetch from activeNode if omitted). */
     shape?: Shape | null;
+    /** Who is looking: an owner is offered the core settings walkthrough, an admin is told the owners haven't confirmed. */
+    viewer?: RolesViewer;
 }
 
 export function HomeScreen({
@@ -67,6 +70,7 @@ export function HomeScreen({
     onForgetStandby,
     activeNode,
     shape,
+    viewer,
 }: HomeScreenProps) {
     const [shutdownDismissed, setShutdownDismissed] = useState(false);
     const [communityShape, setCommunityShape] = useState<Shape | null>(shape ?? null);
@@ -78,7 +82,7 @@ export function HomeScreen({
         }
         let mounted = true;
         if (activeNode) {
-            fetchCommunityShape(activeNode.url, nodeCredential(activeNode), getTfaSessionToken(activeNode.id))
+            fetchCommunityShape(activeNode.url, nodeCredential(activeNode))
                 .then((data) => {
                     if (mounted) setCommunityShape(data);
                 })
@@ -89,10 +93,52 @@ export function HomeScreen({
         };
     }, [shape, activeNode?.id, activeNode?.url]);
 
+    // Who is looking: an owner (or the owners' automation token) is offered what only an owner does.
+    const isOwnerViewer = viewer?.kind === 'token' || viewer?.role === 'owner';
+
+    // What the take-over status (TakeoverLockPanel's) says about this server, read for an owner only: the node answers any
+    // admin, but both rows that use it are an owner's to do. Null until read, and on a read that fails or an answer that
+    // names no recovery code at all (an error body, an older server): Home then lists nothing it can't back.
+    // `mainServer`: it answered as no standby. The owner rows below go by this, never by the community shape's standby
+    // flag alone, a second read that may be slow or fail (#3147 review, note 2).
+    // `recoveryCodeMissing`: null on a standby (it has none of its own) and in the error state, which can't vouch for it.
+    const [takeoverRead, setTakeoverRead] = useState<{ mainServer: boolean; recoveryCodeMissing: boolean | null } | null>(null);
+    // Why the owner rows couldn't be checked, as Action required says it: the failed read's error, the node's own words in
+    // the error state, or '' for an answer that names no recovery code (a server from before it). Null while the read is
+    // on its way, and once it is read. Action required counts the rows unchecked until then (#3155 review).
+    const [takeoverWhy, setTakeoverWhy] = useState<string | null>(null);
+    const [takeoverTries, setTakeoverTries] = useState(0);
+    useEffect(() => {
+        setTakeoverRead(null);
+        setTakeoverWhy(null);
+        if (!activeNode || !isOwnerViewer) return;
+        let mounted = true;
+        fetchTakeoverStatus(activeNode.url, nodeCredential(activeNode))
+            .then((s) => {
+                if (!mounted) return;
+                if (!s || typeof s !== 'object' || !('recoveryCode' in s) || typeof s.state !== 'string') {
+                    setTakeoverWhy('');
+                    return;
+                }
+                const mainServer = s.state !== 'standby';
+                setTakeoverRead({
+                    mainServer,
+                    recoveryCodeMissing: mainServer && s.state !== 'error' ? s.recoveryCode === null : null,
+                });
+                if (mainServer && s.state === 'error') setTakeoverWhy(typeof s.message === 'string' ? s.message.replace(/\.$/, '') : '');
+            })
+            .catch((e) => {
+                if (mounted) setTakeoverWhy(e instanceof Error && e.message ? e.message : 'the request failed');
+            });
+        return () => {
+            mounted = false;
+        };
+    }, [activeNode?.id, activeNode?.url, isOwnerViewer, takeoverTries]);
+
     const shapeCardText = useMemo(() => {
         // An answer without the four settings (a node on an older build, an error body) draws no line: Home must still render.
         const s = communityShape?.settings;
-        if (!s?.join || !s.beans || !s.decisions || !s.knocks) return null;
+        if (!s?.join || !s.beans || !s.decisions) return null;
         const joinText =
             s.join.value === 'members'
                 ? 'any member invites'
@@ -103,8 +149,15 @@ export function HomeScreen({
                 : 'open door';
         const beansText = s.beans.value ? 'Beans on' : 'Beans off';
         const votesText = s.decisions.value ? 'votes on' : 'votes off';
-        const knocksText = s.knocks.value ? 'requests to join on' : 'requests to join off';
-        return `🧭 How this community works · ${joinText} · ${beansText} · ${votesText} · ${knocksText} · Change ›`;
+        const core = communityShape?.core;
+        const lockText = !core
+            ? null
+            : core.lock
+                ? (core.lock.at && !Number.isNaN(new Date(core.lock.at).getTime())
+                    ? `locked ${new Date(core.lock.at).toLocaleDateString('en-GB', { day: 'numeric', month: 'short' })}`
+                    : 'locked')
+                : 'not confirmed yet';
+        return `🧭 Core settings · ${joinText} · ${beansText} · ${votesText}${lockText ? ` · ${lockText}` : ''} ›`;
     }, [communityShape]);
 
     useEffect(() => {
@@ -124,30 +177,22 @@ export function HomeScreen({
             ? nodeData.reports.filter((r: NodeReport) => (r.outcome ? r.outcome === 'open' : (r.status === 'pending' || !r.status))).length
             : null);
 
-    const membersCount = members ? members.filter((m: MemberItem) => m && !m.isTreasury).length : null;
+    // The node's counts: `members` holds only the pages read so far (capacity fix 3).
+    const counts = nodeData?.counts;
+    const membersCount = counts ? counts.members - counts.treasuries : (members ? members.filter((m: MemberItem) => m && !m.isTreasury).length : null);
     const enterprisesCount = Array.isArray(nodeData?.enterprises)
         ? nodeData.enterprises.length
-        : (members ? members.filter((m: MemberItem) => m && m.isTreasury).length : null);
+        : (counts ? counts.treasuries : (members ? members.filter((m: MemberItem) => m && m.isTreasury).length : null));
 
-    const circulationVolume = (() => {
-        if (typeof nodeData?.tradeVolume === 'number') {
-            return nodeData.tradeVolume.toFixed(1);
-        }
-        if (typeof nodeData?.circulation === 'number') {
-            return nodeData.circulation.toFixed(1);
-        }
-        // The community's completed trade volume, each trade once: member stats carry no member's trades (queue item 29).
-        if (typeof nodeData?.tradeTotals?.volume === 'number') {
-            return nodeData.tradeTotals.volume.toFixed(1);
-        }
-        return null;
-    })();
+    // The community's completed trade volume, each trade once: member stats carry no member's trades (queue item 29). Whole
+    // hundredths of a Bean (state-engine getTradeTotals sums amount_c), in words; a figure that isn't one is no figure.
+    const tradeVolume_c = nodeData?.tradeTotals?.volume;
+    const circulationVolume = isHundredths(tradeVolume_c) ? beansFigure(tradeVolume_c) : null;
 
-    // The Commons pot, from the node's data (routes/admin.ts /admin/data). Not the ledger audit's sum of balances: that is
-    // the conservation baseline, which is no pool at all.
-    const commonsBalance = typeof nodeData?.commonsBalance === 'number' && Number.isFinite(nodeData.commonsBalance)
-        ? nodeData.commonsBalance.toFixed(1)
-        : null;
+    // The Commons pot, from the node's data (routes/admin.ts /admin/data): whole hundredths under its old name. Not the
+    // ledger audit's sum of balances: that is the conservation baseline, which is no pool at all.
+    const commonsBalance_c = nodeData?.commonsBalance;
+    const commonsBalance = isHundredths(commonsBalance_c) ? beansFigure(commonsBalance_c) : null;
 
     // Disk/storage usage percentage: prefer real diskHealth if provided by server
     const storagePercent = !diag ? null : typeof diag.diskHealth?.usedPercent === 'number'
@@ -227,6 +272,53 @@ export function HomeScreen({
         });
     }
 
+    // Local knowledge suggestions waiting for an owner or admin to check: answered only in the apps (phone Learn or web
+    // Learn), never in Settings. Home shows at most a plain count line telling owners and admins where to answer them.
+    const knowledgeDraftCount = typeof nodeData?.knowledgeDraftCount === 'number' ? nodeData.knowledgeDraftCount : 0;
+    const canCheckKnowledge = !viewer || viewer.kind === 'token' || viewer.role === 'owner' || viewer.role === 'admin';
+    const knowledgeDraftLine = canCheckKnowledge && knowledgeDraftCount > 0;
+
+    // Core settings nobody has confirmed (Core settings design §3): offered to owners, never forced; it ends when the lock row exists.
+    const coreUnconfirmed = Boolean(communityShape && !communityShape.standby && communityShape.core && !communityShape.core.lock);
+    const coreOwnerItem = coreUnconfirmed && isOwnerViewer;
+    const coreAdminLine = coreUnconfirmed && !isOwnerViewer && viewer?.role === 'admin';
+    if (coreOwnerItem) {
+        const joined = membersCount !== null && membersCount > 1 ? membersCount : 0;
+        actionItems.push({
+            key: 'core-settings',
+            icon: '🧭',
+            text: joined > 0
+                ? `${joined} members joined under core settings nobody confirmed yet · confirm and lock them ›`
+                : 'Core settings not confirmed yet · six settings, about five minutes ›',
+            tab: 'shape',
+            sub: joined > 0 ? 'review' : 'walk',
+        });
+    }
+
+    // The rest of the one "what next" after claiming (DESIGN-new-operator-path-fable.md S6, decision 3), after Core settings:
+    // a recovery code, then a second owner. Owners only (both are an owner's to do), only while missing, and never on a
+    // standby, whose main server's owners do both: both wait for the take-over status to say this is a main server. The
+    // owners are the node's count (counts.owners); a server that sends no counts gets no row.
+    const onMainServer = takeoverRead?.mainServer === true && !communityShape?.standby;
+    if (isOwnerViewer && onMainServer && takeoverRead?.recoveryCodeMissing === true) {
+        actionItems.push({
+            key: 'recovery-code',
+            icon: '🔑',
+            text: 'No recovery code yet · make one, so a backup can bring this community back on a new server ›',
+            tab: 'appliance',
+            sub: 'backups',
+        });
+    }
+    if (isOwnerViewer && onMainServer && counts && counts.owners === 1) {
+        actionItems.push({
+            key: 'second-owner',
+            icon: '👑',
+            text: 'One owner so far · add a second owner, so a lost phone never locks the community out ›',
+            tab: 'people',
+            sub: 'roles',
+        });
+    }
+
     const pendingDisputesCount = typeof nodeData?.escrowDisputesCount === 'number'
         ? nodeData.escrowDisputesCount
         : null;
@@ -253,15 +345,37 @@ export function HomeScreen({
     // What Action Required could not look at yet: "All clear" only when nothing is left here and nothing is listed.
     const fromData = [pendingReportsCount === null && 'reports', pendingDisputesCount === null && 'escrow disputes'].filter(Boolean) as string[];
     const fromDiag = diag ? [] : ['storage', "the server's alerts"];
-    const unchecked = [...fromData, ...fromDiag];
-    // Data that arrived without these fields (an older server) is no load to wait for: it is unchecked, and said so.
-    const uncheckedLoading = (fromData.length > 0 && dataState === 'loading') || (fromDiag.length > 0 && diagState === 'loading');
+    // The owner rows, where Home reads the take-over status (an owner, on a node, no standby by the shape): unchecked while
+    // that read is on its way or failed, and the recovery code too in the error state, which can't vouch for it. The
+    // second owner only matters with one owner. A standby's answer leaves nothing to check (#3155 review).
+    const takeoverNeeded = Boolean(activeNode) && isOwnerViewer && !communityShape?.standby && takeoverRead?.mainServer !== false;
+    const fromTakeover = takeoverNeeded
+        ? [
+            (takeoverRead === null || takeoverRead.recoveryCodeMissing === null) && 'the recovery code',
+            takeoverRead === null && counts?.owners === 1 && 'the second owner',
+        ].filter(Boolean) as string[]
+        : [];
+    const takeoverLoading = takeoverRead === null && takeoverWhy === null;
+    const unchecked = [...fromData, ...fromDiag, ...fromTakeover];
+    // Each read still on its way says "Checking …"; the rest say why they couldn't be checked, with the Retry. One read
+    // on its way never hides another's failure (a take-over status still coming over a failed diagnostics read). Data that
+    // arrived without these fields (an older server) is no load to wait for: it is unchecked, and said so.
+    const uncheckedPending = [
+        ...(dataState === 'loading' ? fromData : []),
+        ...(diagState === 'loading' ? fromDiag : []),
+        ...(takeoverLoading ? fromTakeover : []),
+    ];
+    const uncheckedFailed = unchecked.filter((what) => !uncheckedPending.includes(what));
     const retryChecks = () => {
         if (fromData.length > 0 && dataState !== 'loading') onRetryNodeData?.();
         if (fromDiag.length > 0 && diagState === 'failed') onRetryDiag?.();
+        if (fromTakeover.length > 0 && !takeoverLoading) setTakeoverTries((n) => n + 1);
     };
-    const uncheckedWhy = [fromData.length > 0 && dataState === 'failed' && nodeDataError, fromDiag.length > 0 && diagState === 'failed' && diagError]
-        .filter(Boolean).join('; ');
+    const uncheckedWhy = [
+        fromData.length > 0 && dataState === 'failed' && nodeDataError,
+        fromDiag.length > 0 && diagState === 'failed' && diagError,
+        fromTakeover.length > 0 && takeoverWhy,
+    ].filter(Boolean).join('; ');
 
     // The four figures: each the node's value, or null (loading, or couldn't load).
     const missingFigures = [
@@ -272,8 +386,9 @@ export function HomeScreen({
     ].filter(Boolean) as string[];
     const figuresLoading = missingFigures.length > 0 && dataState === 'loading';
 
+    // The audit's drift is whole hundredths (engine audit.ts runConservationCheck); null when it wasn't a number.
     const driftText = auditState.result
-        ? `Ledger ${auditState.result.ok ? 'balanced' : 'drift detected'} (${Number.isFinite(auditState.result.drift) ? auditState.result.drift : 'not a number'} drift)`
+        ? `Ledger ${auditState.result.ok ? 'balanced' : 'drift detected'} (${isHundredths(auditState.result.drift) ? beansFigure(auditState.result.drift) : 'not a number'} drift)`
         : 'Ledger not audited yet';
     const connections = typeof diag?.activeWsConnections === 'number' ? diag.activeWsConnections : null;
 
@@ -496,11 +611,23 @@ export function HomeScreen({
                     // The words the phone's "Needs you" said, so the owner who tapped it sees what it meant.
                     <p className="text-xs font-semibold text-nature-200 m-0">This server has alerts: {serverAlerts!.count}</p>
                 )}
-                {actionItems.length === 0 && unchecked.length === 0 && (
+                {actionItems.length === 0 && unchecked.length === 0 && !coreAdminLine && !knowledgeDraftLine && (
                     <div className="flex items-center gap-2 text-sm font-semibold text-emerald-400 bg-emerald-950/30 border border-emerald-800/40 px-4 py-3 rounded-xl">
                         <span>🟢</span>
                         <span>All clear — node is running cleanly with no pending actions.</span>
                     </div>
+                )}
+                {coreAdminLine && (
+                    <p data-testid="home-core-admin-line" className="text-xs text-nature-300 m-0 p-3 rounded-xl bg-nature-950 border border-nature-800">
+                        🧭 The owners haven&apos;t confirmed the core settings yet. You can read them and advise.
+                    </p>
+                )}
+                {knowledgeDraftLine && (
+                    <p data-testid="home-knowledge-drafts-line" className="text-xs text-nature-300 m-0 p-3 rounded-xl bg-nature-950 border border-nature-800 min-w-0 break-words">
+                        📖 {knowledgeDraftCount === 1
+                            ? '1 Local knowledge draft to check. Answer it in the BeanPool app, on Learn.'
+                            : `${knowledgeDraftCount} Local knowledge drafts to check. Answer them in the BeanPool app, on Learn.`}
+                    </p>
                 )}
                 {actionItems.length > 0 && (
                     <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-3">
@@ -520,21 +647,20 @@ export function HomeScreen({
                         ))}
                     </div>
                 )}
-                {unchecked.length > 0 && (
-                    uncheckedLoading ? (
-                        <p className="text-xs text-nature-400 m-0" role="status">Checking {listInWords(unchecked)}…</p>
-                    ) : (
-                        <div className="flex flex-wrap items-center gap-2" role="status">
-                            <p className="text-xs text-nature-300 m-0 min-w-0 break-words flex-1">
-                                Couldn't check {listInWords(unchecked)}{uncheckedWhy ? ` (${uncheckedWhy})` : ': this server doesn\'t send them yet, so update it'}.
-                            </p>
-                            {(onRetryNodeData || onRetryDiag) && <RetryButton onClick={retryChecks} label="Retry the checks" />}
-                        </div>
-                    )
+                {uncheckedPending.length > 0 && (
+                    <p className="text-xs text-nature-400 m-0" role="status">Checking {listInWords(uncheckedPending)}…</p>
+                )}
+                {uncheckedFailed.length > 0 && (
+                    <div className="flex flex-wrap items-center gap-2" role="status">
+                        <p className="text-xs text-nature-300 m-0 min-w-0 break-words flex-1">
+                            Couldn't check {listInWords(uncheckedFailed)}{uncheckedWhy ? ` (${uncheckedWhy})` : ': this server doesn\'t send them yet, so update it'}.
+                        </p>
+                        {(onRetryNodeData || onRetryDiag || (fromTakeover.length > 0 && !takeoverLoading)) && <RetryButton onClick={retryChecks} label="Retry the checks" />}
+                    </div>
                 )}
             </div>
 
-            {/* How this community works card */}
+            {/* Core settings card */}
             {shapeCardText && (
                 <button
                     type="button"

@@ -1,5 +1,5 @@
 import { render, screen, fireEvent, waitFor } from '@testing-library/react';
-import { describe, it, expect, vi } from 'vitest';
+import { describe, it, expect, vi, beforeEach } from 'vitest';
 import { PollCard } from './PollCard';
 import * as api from '../lib/api';
 
@@ -13,6 +13,10 @@ vi.mock('../lib/api', async () => {
 });
 
 describe('PollCard (PWA)', () => {
+    beforeEach(() => {
+        vi.spyOn(window, 'confirm').mockReturnValue(true);
+    });
+
     const mockPost: any = {
         id: 'post_poll_123',
         type: 'poll',
@@ -198,11 +202,36 @@ describe('PollCard (PWA)', () => {
             expect(screen.getByText('North Gate').className).not.toMatch(/(^|\s)truncate(\s|$)/);
         });
 
-        it('leaves the single-column, truncating layout alone anywhere else', () => {
-            for (const viewMode of [undefined, 'list' as const, 'compact' as const]) {
-                const view = render(<PollCard post={mockPost} identity={mockIdentity} viewMode={viewMode} />);
-                expect(optionsOf('North Gate').className).toBe('space-y-2 mb-3 mt-1');
-                expect(screen.getByText('North Gate').className).toMatch(/(^|\s)truncate(\s|$)/);
+        // Compact is not here: since C1 the poll is a compact row there, with no answers on it (PollCard.compact.test.tsx).
+        it('leaves the single-column, truncating layout alone in the Market\'s list', () => {
+            render(<PollCard post={mockPost} identity={mockIdentity} viewMode="list" />);
+            expect(optionsOf('North Gate').className).toBe('space-y-2 mb-3 mt-1');
+            expect(screen.getByText('North Gate').className).toMatch(/(^|\s)truncate(\s|$)/);
+        });
+
+        // The poll's own page (no viewMode) is where the grid's tile sends a member to vote (PollGridTile, Marty 5 Nov 2026):
+        // one answer column, as before, and every answer whole — a ballot option you cannot read is not a choice.
+        it('keeps one column on the poll\'s page, with every answer whole', () => {
+            render(<PollCard post={mockPost} identity={mockIdentity} />);
+            expect(optionsOf('North Gate').className).toBe('space-y-2 mb-3 mt-1');
+            expect(screen.getByText('North Gate').className).toContain('break-words');
+            expect(screen.getByText('North Gate').className).not.toMatch(/(^|\s)truncate(\s|$)/);
+        });
+
+        // G2 (DESIGN-market-grid-sizes-fable.md §2.3): so the poll fits its 2 x 2 square, its description is two lines at
+        // most in the grid (the whole of it on the poll's page), and the anonymous re-vote notice is left out there (the
+        // ballot note says which ballot it is). List and compact keep both.
+        it('clamps the description to two lines and leaves out the re-vote notice in the grid only', () => {
+            const anonymous = { ...mockPost, pollOpenVote: false, pollVotes: [] };
+            const grid = render(<PollCard post={anonymous} identity={mockIdentity} viewMode="grid" />);
+            expect(screen.getByTestId('poll-description').className).toMatch(/(^|\s)line-clamp-2(\s|$)/);
+            expect(screen.queryByText(/Re-voting overwrites/)).toBeNull();
+            expect(screen.getByTestId('poll-anonymous-note')).toBeTruthy();
+            grid.unmount();
+            for (const viewMode of [undefined, 'list' as const]) {
+                const view = render(<PollCard post={anonymous} identity={mockIdentity} viewMode={viewMode} />);
+                expect(screen.getByTestId('poll-description').className).not.toContain('line-clamp');
+                expect(screen.getByText(/Anonymous vote · Re-voting overwrites choice/)).toBeTruthy();
                 view.unmount();
             }
         });

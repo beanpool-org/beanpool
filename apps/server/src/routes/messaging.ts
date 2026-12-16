@@ -10,20 +10,17 @@ import {
     getConversationsByMember, toggleMessageReaction,
     getConversationMessages, getConversation,
     markConversationRead, getListedUnreadCounts, getUnreadCounts, getUnreadAnswer,
-    getMember, isNodeMember, isLiveVisitor, getNodeRole, passesReadGate, weighRequestReports,
+    isNodeMember, isLiveVisitor, getNodeRole, passesReadGate, weighRequestReports,
 } from '../state-engine.js';
 import { MessagingError, CHAT_GROUP_REMOVED_ERROR, DM_NAME_REFUSED_ERROR, isGroupChatMessage, assertMayOpenConversation, isVisitorsDirectLine } from '../engine/messaging.js';
-import { canReadEventThread, withEventChatReaders, loadEventForThread, isEventThreadExpired, eventHiddenFrom, eventChatUnknownTo, chatHiddenFrom, waitingForHost, EVENT_CHAT_GONE, EVENT_CHAT_WAITING, EVENT_CHAT_WAITING_CODE } from '../engine/event-thread.js';
+import { canReadEventThread, withEventChatReaders, loadEventForThread, isEventThreadExpired, eventHiddenFrom, eventChatUnknownTo, chatListedFor, waitingForHost, EVENT_CHAT_GONE, EVENT_CHAT_WAITING, EVENT_CHAT_WAITING_CODE } from '../engine/event-thread.js';
 import { GROUP_THREAD_TYPE, groupChatRefusal, groupLineForReader, syncGroupThreadMembership } from '../engine/group-thread.js';
 import { fromEpochOf } from '../engine/group-keys.js';
-import { isKeeperOfEnterprise, markKeeperThreadRead, isEnterpriseThreadGone } from '../engine/enterprise-thread.js';
+import { isKeeperOfEnterprise, markKeeperThreadRead, isEnterpriseThreadGone, enterpriseThreadReadRefusal } from '../engine/enterprise-thread.js';
 import { setChatMute, clearChatMute, getChatMutesFor, isChatMuteDuration } from '../engine/chat-mutes.js';
+import { mailWaitingFor } from '../engine/relay-mail.js';
 import { accountsDeletedAmong } from '../engine/message-tombstone.js';
 import { withDmFormerKeys } from '../engine/key-succession.js';
-import { getLocalConfig } from '../config/local-config.js';
-import { getConnectorByPublicUrl } from '../connector-manager.js';
-import { relayLineToPeer } from '../federation-protocol.js';
-import { getP2PNode } from '../p2p.js';
 import { chatRateLimit } from '../chat-rate-limit.js';
 import { assertDmLineFits, assertMayReachNewPeople } from '../engine/writer-bounds.js';
 import { assertNotMuted } from '../engine/auto-moderation.js';
@@ -34,18 +31,20 @@ import { READER_CACHE_CONTROL } from '../guest-cache.js';
 import type { RouteDeps } from './types.js';
 import { isNameableAccount, BAD_KEY_CODE, BAD_KEY_ERROR } from '../engine/member-key.js';
 import {
-    withheldConversationOwnedBy, withheldConversationById, withheldConversationView, withheldLine, pageWithOwnWithheld, listWithOwnWithheld, markWithheldConversationRead,
+    withheldConversationOwnedBy, withheldConversationById, withheldConversationView, pageWithOwnWithheld, listWithOwnWithheld, markWithheldConversationRead,
 } from '../engine/withheld-lines.js';
 import { withRequestFor, sortRequestsOut, decideRequest, ignoreAllRequests, RequestDecisionError } from '../engine/dm-requests.js';
 import { NOT_A_MEMBER_CODE, NOT_A_MEMBER_ERROR } from '../engine/members.js';
 import { checkDmLineReport, submitDmLineReport } from '../engine/dm-line-report.js';
 import { GroupLineReportError } from '../engine/group-chat-report.js';
 import { fileMessageReport } from './message-report.js';
+import { PhotoBudgetExceededError, StorageNearlyFullError } from '../engine/photo-upload-budget.js';
 import { word } from '@beanpool/core';
 
 /** May this member mute this chat? For an event chat and a DM, the same rules as reading it. An enterprise's
- *  thread is readable by any member (it is public), but only its keepers get it in "Your groups", so only they may
- *  mute it. A group chat goes through groupChatRefusal instead, which also says whether to answer 403 or 404. */
+ *  thread is readable by any member of this community (enterpriseThreadReadRefusal), but only its keepers get it in
+ *  "Your groups", so only they may mute it. A group chat goes through groupChatRefusal instead, which also says whether
+ *  to answer 403 or 404. */
 function canOpenChat(conv: { id: string; type: string; participants: string[] }, actor: string): boolean {
     if (conv.type === 'enterprise_thread') return isKeeperOfEnterprise(actor, conv.id);
     if (conv.type === 'event_thread') {
@@ -249,11 +248,12 @@ router.post('/api/messages/send', async (ctx) => {
         if (target?.type === 'dm' && target.participants.includes(authorPubkey)) {
             for (const other of target.participants) if (other !== authorPubkey) assertMayMessage(authorPubkey, other);
         }
-        // A line's words at most 64 KB as stored (W-main); a photo goes as an attachment and is not counted. Checked by
+        // A line's words at most 64 KB as stored (W-main); a photo or a voice message (type 'voice', engine/voice-lines.ts)
+        // goes as an attachment and is not counted. Checked by
         // the engine after every refusal of who may write in this conversation and just before the line is stored, so
         // a limit never answers for someone who may not write here (an enterprise or event chat's 403, an outsider's
         // 404). A group chat line is held to its own bound, GROUP_LINE_MAX_BYTES of sealed bytes (engine/group-thread.ts).
-        msg = sendMessage(conversationId, authorPubkey, ciphertext, nonce, type === 'image' ? 'image' : 'text', attachment, metadata, clientId,
+        msg = sendMessage(conversationId, authorPubkey, ciphertext, nonce, type === 'image' || type === 'voice' ? type : 'text', attachment, metadata, clientId,
             (stored) => assertDmLineFits(stored.ciphertext, stored.metadata));
     } catch (e: any) {
         if (respondProfileRefusal(ctx, e)) return;
@@ -265,52 +265,6 @@ router.post('/api/messages/send', async (ctx) => {
         ctx.body = { error: SEND_NOT_FOUND.error };
         return;
     }
-
-    // --- FEDERATION RELAY ---
-    try {
-        // Use the RESOLVED conversation id the message was actually stored under
-        // (sendMessage may remap a legacy/consolidated conversationId to the active
-        // DM). Looking up the raw request `conversationId` here would miss the
-        // participants of a consolidated thread and silently skip cross-node relay.
-        // A line kept for its sender alone (engine/withheld-lines.ts) goes nowhere.
-        const conv = withheldLine(msg.id) ? undefined : getConversation(msg.conversationId);
-        if (conv && conv.type === 'dm') {
-            const otherPubkey = conv.participants.find(p => p !== authorPubkey);
-            if (otherPubkey) {
-                const otherMember = getMember(otherPubkey);
-
-                // If the other member has a homeNodeUrl, they are a visitor from a remote node
-                if (otherMember && otherMember.homeNodeUrl) {
-                    const p2pNode = getP2PNode();
-                    if (p2pNode) {
-                        const targetConnector = getConnectorByPublicUrl(otherMember.homeNodeUrl);
-                        if (targetConnector && targetConnector.peerId) {
-                            const localMember = getMember(authorPubkey);
-                            const localConfig = getLocalConfig();
-                            const hostname = process.env.CF_RECORD_NAME || (localConfig.communityName ? localConfig.communityName.toLowerCase().replace(/\s+/g, '') + '.beanpool.org' : undefined);
-                            const localUrl = hostname ? `https://${hostname}` : undefined;
-
-                            // Fire-and-forget over secure Libp2p mesh; a refusal or a failure is logged, never thrown here.
-                            void relayLineToPeer(p2pNode, targetConnector.peerId, targetConnector.callsign || null, {
-                                // The line's id, carried verbatim: the line is sealed to it (relayedMessageId).
-                                id: msg.id,
-                                senderPublicKey: authorPubkey,
-                                senderCallsign: localMember?.callsign,
-                                senderNodeUrl: localUrl,
-                                recipientPublicKey: otherPubkey,
-                                ciphertext,
-                                nonce,
-                                metadata
-                            });
-                        }
-                    }
-                }
-            }
-        }
-    } catch (e) {
-        console.error('[Federation] Error during message relay:', e);
-    }
-    // -----------------------
 
     ctx.body = { success: true, message: msg };
 });
@@ -377,12 +331,19 @@ router.post('/api/messages/report', async (ctx) => {
         ctx.body = { error: e.message, code: e.code };
         return;
     }
-    fileMessageReport(ctx, actor, checked.messageId, checked.reason, () => {
-        const filed = submitDmLineReport(actor, checked);
-        // One on a request they received counts towards clearing its sender's requests (engine/request-limits.ts).
-        if (filed) weighRequestReports(checked.authorPubkey);
-        return filed;
-    });
+    try {
+        fileMessageReport(ctx, actor, checked.messageId, checked.reason, () => {
+            const filed = submitDmLineReport(actor, checked);
+            // One on a request they received counts towards clearing its sender's requests (engine/request-limits.ts).
+            if (filed) weighRequestReports(checked.authorPubkey);
+            return filed;
+        });
+    } catch (e) {
+        // A voice part over its reporter's day of photo bytes, or the disk nearly full (submitDmLineReport): nothing was
+        // filed, and the answer is the one sending a voice line gets.
+        if ((e instanceof PhotoBudgetExceededError || e instanceof StorageNearlyFullError) && respondProfileRefusal(ctx, e)) return;
+        throw e;
+    }
 });
 
 /**
@@ -435,8 +396,9 @@ router.get('/api/me/unread', async (ctx) => {
         return;
     }
     ctx.set('Cache-Control', 'private, no-store');
-    // Counts alone: nothing here says which chats are muted, so `alerts` beside `unread` tells only the signer.
-    ctx.body = getUnreadAnswer(actor);
+    // Counts alone: nothing here says which chats are muted, so `alerts` beside `unread` tells only the signer. `mail`
+    // (slice S4): the items held for the signer from other communities, so a phone's round fetches only where some wait.
+    ctx.body = { ...getUnreadAnswer(actor), mail: mailWaitingFor(actor) };
 });
 
 router.get('/api/messages/conversations/:publicKey', async (ctx) => {
@@ -463,7 +425,8 @@ router.get('/api/messages/conversations/:publicKey', async (ctx) => {
     // The member's own withheld conversations and lines (engine/withheld-lines.ts) are in their own list, read signed
     // by them, ordered as if nothing had been withheld; nobody else's list ever names one.
     const viewer: string = publicKey; // the verified signer, held above
-    const convs = listWithOwnWithheld(viewer, getConversationsByMember(publicKey).filter(c => !chatHiddenFrom(c, publicKey)));
+    // An event's chat only once someone has posted in it, and only for its readers (chatListedFor; Marty, 16 Nov 2026).
+    const convs = listWithOwnWithheld(viewer, getConversationsByMember(publicKey).filter(c => chatListedFor(c, publicKey)));
     // Where requests are on (engine/dm-requests.ts): each direct conversation says whether it is a message request, the
     // ones waiting for the viewer are listed apart in `requests`, and one they ignored, or from someone they blocked, in
     // neither. Their unread lines are in neither the list's count nor the badge (getListedUnreadCounts). Where requests are
@@ -738,17 +701,27 @@ router.get('/api/messages/:conversationId', async (ctx) => {
         ctx.body = { error: CONVERSATION_NOT_FOUND.error };
         return;
     }
-    // An enterprise's discussion reads like its own route's: gone with a pruned or deleted enterprise, for everyone.
-    else if (conv.type === 'enterprise_thread' && isEnterpriseThreadGone(conversationId)) {
-        ctx.status = CONVERSATION_NOT_FOUND.status;
-        ctx.body = { error: CONVERSATION_NOT_FOUND.error };
-        return;
+    // An enterprise's discussion reads like its own route's (routes/treasury.ts): to every member of this community and
+    // nobody else, whatever ENFORCE_READ_AUTH says (#2157), then gone with a pruned or deleted enterprise. It has no
+    // participants to check: a member reads it here without being one.
+    else if (conv.type === 'enterprise_thread') {
+        const refusal = enterpriseThreadReadRefusal(viewer);
+        if (refusal) {
+            ctx.status = refusal.status;
+            ctx.body = refusal.code ? { error: refusal.error, code: refusal.code } : { error: refusal.error };
+            return;
+        }
+        if (isEnterpriseThreadGone(conversationId)) {
+            ctx.status = CONVERSATION_NOT_FOUND.status;
+            ctx.body = { error: CONVERSATION_NOT_FOUND.error };
+            return;
+        }
     }
     // A2-2: only a participant may read a conversation's messages + metadata.
     // Require the signer (ctx.state.actor) to be in this conversation, whatever
     // ENFORCE_READ_AUTH says (#2119): with read auth opted out, anyone, unsigned
     // too, read any DM by id before.
-    else if (conv.type !== 'enterprise_thread' && (!ctx.state.actor || !conv.participants.includes(ctx.state.actor))) {
+    else if (!ctx.state.actor || !conv.participants.includes(ctx.state.actor)) {
         ctx.status = 403;
         // Going to an event whose host hasn't let them in yet (no seat until they do): the event chat route's words and code.
         ctx.body = conv.type === 'event_thread' && eventWaitingFor(conversationId, ctx.state.actor as string | undefined)
@@ -834,8 +807,8 @@ router.post('/api/messages/react', async (ctx) => {
     // share (PR #1048 review). A DM keeps the DM rules — its fan-out is the other phone.
     if (isGroupChatMessage(messageId) && !chatRateLimit(ctx, actor)) return;
     try {
-        // A reaction is up to 32 characters of anything, shown to everyone in the chat: a muted member (G3) adds none.
-        assertNotMuted(actor);
+        // A muted member (G3) adds or changes no reaction, and still takes their own back: the engine asks, where the toggle is
+        // known (engine/messaging.ts toggleMessageReaction).
         const result = toggleMessageReaction(messageId, actor, emoji.trim());
         if (!result) {
             ctx.status = 404;

@@ -7,6 +7,8 @@
  */
 import { render, screen, fireEvent, act, waitFor, within } from '@testing-library/react';
 import { describe, it, expect, vi, afterEach } from 'vitest';
+// The everyday rules card reads the community's shape on mount (its own tests: EverydayRuleRows.test.tsx); this file counts other calls.
+vi.mock('./EverydayRuleRows', () => ({ EverydayRuleRows: () => null }));
 import { PeopleSafetySection } from './PeopleSafetySection';
 import type { NodeProfile } from '../../lib/profiles';
 
@@ -15,12 +17,17 @@ vi.mock('./PostModerationPanel', () => ({ PostModerationPanel: () => null }));
 vi.mock('./AgentSuggestionsPanel', () => ({ AgentSuggestionsPanel: () => null }));
 // So does the card of who reports stopped from sending message requests (its own tests: RequestLimitsCard.test.tsx).
 vi.mock('./RequestLimitsCard', () => ({ RequestLimitsCard: () => null }));
+// So does "Taken down by assistants" (its own tests: AssistantTakedownsPanel.test.tsx).
+vi.mock('./AssistantTakedownsPanel', () => ({ AssistantTakedownsPanel: () => null }));
+// So does "Tags members typed" (its own tests: FreeTagsPanel.test.tsx).
+vi.mock('./FreeTagsPanel', () => ({ FreeTagsPanel: () => null }));
 
+const TOKEN = 'bp_' + 'a'.repeat(12) + '_' + 'b'.repeat(64);
 const mockProfile: NodeProfile = {
     id: 'test-node',
     name: 'Test Node',
     url: 'https://test-node.local',
-    adminPassword: 'admin-password',
+    automationToken: TOKEN,
 };
 
 const stale = (n: number) => Array.from({ length: n }, (_, i) => ({ id: `old_${i}`, createdAt: '2020-01-01T00:00:00Z', title: `Old ${i}` }));
@@ -39,7 +46,6 @@ function renderPrune(posts: any[], onRefresh = vi.fn()) {
             onFreezeUser={vi.fn()}
             onPruneUser={vi.fn()}
             onUpdateTier={vi.fn()}
-            onToggleVoucher={vi.fn()}
             onToggleOperator={vi.fn()}
             initialSubTab="moderation"
         />
@@ -99,7 +105,7 @@ describe('Prune Stale Posts sends batches of at most 200, one after another', ()
         expect(sizesOf(calls).every((s: number) => s <= 200)).toBe(true);
         // Every stale id sent exactly once, in order, with the admin headers.
         expect(calls.flatMap(([, init]: any) => JSON.parse(init.body).postIds)).toEqual(stale(n).map(p => p.id));
-        expect(calls.every(([, init]: any) => init.method === 'POST' && init.headers['X-Admin-Password'] === 'admin-password')).toBe(true);
+        expect(calls.every(([, init]: any) => init.method === 'POST' && init.headers.Authorization === `Bearer ${TOKEN}` && init.headers['X-Admin-Password'] === undefined)).toBe(true);
         // Never in parallel.
         expect(maxInFlight).toBe(1);
         expect(onRefresh).toHaveBeenCalledTimes(1);
@@ -138,5 +144,30 @@ describe('Prune Stale Posts sends batches of at most 200, one after another', ()
         await prune('Cancel');
         expect(bulkCalls(fetchMock)).toHaveLength(0);
         expect(confirmSpy).not.toHaveBeenCalled();
+    });
+
+    // Learn K9: the posts list holds the pages of Local knowledge (routes/admin.ts reads it withKnowledge), so a page can be
+    // taken down from it. A page never goes stale (it is sorted by topic and kept until someone takes it down), so the
+    // prune never sends one, however old.
+    it('pages of Local knowledge are kept, however old: only the stale posts are sent', async () => {
+        const fetchMock = vi.fn(async (_u: string, init: any) => okBatch(init));
+        vi.stubGlobal('fetch', fetchMock);
+        const pages = [
+            { id: 'page_1', type: 'knowledge', createdAt: '2020-01-01T00:00:00Z', title: 'How recycling works at the tip' },
+            { id: 'page_2', type: 'knowledge', createdAt: '2021-06-01T00:00:00Z', title: 'Who to call when the road floods' },
+        ];
+        renderPrune([...stale(2), ...pages]);
+        await prune();
+        await waitFor(() => expect(screen.getByText('Deleted 2 post(s).')).toBeInTheDocument());
+        expect(bulkCalls(fetchMock).flatMap(([, init]: any) => JSON.parse(init.body).postIds)).toEqual(['old_0', 'old_1']);
+    });
+
+    it('only old pages of Local knowledge: no request, none found', async () => {
+        const fetchMock = vi.fn();
+        vi.stubGlobal('fetch', fetchMock);
+        renderPrune([{ id: 'page_1', type: 'knowledge', createdAt: '2020-01-01T00:00:00Z', title: 'How recycling works at the tip' }]);
+        await prune();
+        expect(bulkCalls(fetchMock)).toHaveLength(0);
+        expect(screen.getByText('No posts older than 30 days found.')).toBeInTheDocument();
     });
 });

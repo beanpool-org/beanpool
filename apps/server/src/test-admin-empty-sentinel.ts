@@ -3,13 +3,11 @@
  * Refuse admin privileges when getAdminPubkey() is empty string sentinel.
  *
  * Verifies that when no genesis member exists (getAdminPubkey() returns ''):
- * 1. hasListedOffer('') is false (not exempt).
+ * 1. sharedOffer('') is false (not exempt).
  * 2. hasLiveOffer('') is false.
  * 3. liveOfferCount('') is 0 (not granted max band).
- * 4. canVouch('') is false (cannot vouch or mint floors).
  * 5. canOperate('') is false (cannot operate treasuries).
  * 6. canAdministerTreasury('', treasury) is false.
- * 7. unvouchMember('', target) refuses with not-admin error.
  * 9. adminSendMessage(target, body) throws no genesis admin error.
  * 10. resolveVouchedInBy(target) with invited_by = '' returns null (not admin).
  * 11. When genesis admin is seeded, real admin succeeds and '' is still rejected.
@@ -20,10 +18,10 @@ import crypto from 'node:crypto';
 import { db } from './db/db.js';
 import { setMemberPhoto } from '@beanpool/engine';
 import {
-    initStateEngine, getAdminPubkey, hasListedOffer, hasLiveOffer, liveOfferCount,
-    canVouch, canOperate, canAdministerTreasury, unvouchMember,
+    initStateEngine, getAdminPubkey, sharedOffer, hasLiveOffer, liveOfferCount,
+    canOperate, canAdministerTreasury,
     adminSendMessage, resolveVouchedInBy, createTreasury, seedGenesisMember,
-    vouchMember, adminSetVoucher, transfer
+    transfer
 } from './state-engine.js';
 
 let passed = 0;
@@ -46,7 +44,7 @@ function makeMember(callsign: string): string {
          VALUES (?, ?, strftime('%Y-%m-%dT%H:%M:%fZ','now'))`
     ).run(pubkey, callsign);
     setMemberPhoto(db, pubkey, 'data:image/png;base64,iVBORw0KGgo=');
-    db.prepare(`INSERT OR IGNORE INTO accounts (public_key, balance, last_demurrage_epoch) VALUES (?, 1000, 0)`).run(pubkey);
+    db.prepare(`INSERT OR IGNORE INTO accounts (public_key, balance_c, last_demurrage_epoch) VALUES (?, 1000, 0)`).run(pubkey);
     return pubkey;
 }
 
@@ -63,28 +61,13 @@ async function runTests() {
     const alice = makeMember('alice');
 
     // ── 1. Empty string identity does not get offer exemptions or max bands ──
-    check(hasListedOffer('') === false, "hasListedOffer('') is false");
+    check(sharedOffer('') === false, "sharedOffer('') is false");
     check(hasLiveOffer('') === false, "hasLiveOffer('') is false");
     check(liveOfferCount('') === 0, "liveOfferCount('') is 0");
 
-    // ── 2. Empty string identity does not get vouch or operate capabilities ──
-    check(canVouch('') === false, "canVouch('') is false");
+    // ── 2. Empty string identity does not get operate capabilities ──
     check(canOperate('') === false, "canOperate('') is false");
     check(canAdministerTreasury('', treasury) === false, "canAdministerTreasury('', treasury) is false");
-
-    // ── 3. Empty string identity cannot unvouch as admin ──
-    // Vouch alice via an appointed voucher
-    const voucher = makeMember('voucher');
-    adminSetVoucher(voucher, true);
-    vouchMember(voucher, alice);
-
-    try {
-        unvouchMember('', alice);
-        check(false, "unvouchMember('', alice) should have thrown");
-    } catch (e: any) {
-        check(e.message === 'Only the voucher who vouched, or an admin, can withdraw a vouch',
-            "unvouchMember('', alice) refuses with not-admin error");
-    }
 
     // ── 5. adminSendMessage throws when no admin exists ──
     try {
@@ -106,17 +89,15 @@ async function runTests() {
     check(getAdminPubkey() === adminPubkey, 'getAdminPubkey() returns seeded admin pubkey');
 
     // Admin has privileges:
-    check(hasListedOffer(adminPubkey) === true, 'Admin has listed offer exemption');
+    check(sharedOffer(adminPubkey) === true, 'Admin has listed offer exemption');
     check(hasLiveOffer(adminPubkey) === true, 'Admin has live offer exemption');
     check(liveOfferCount(adminPubkey) > 0, 'Admin has max offer count');
-    check(canVouch(adminPubkey) === true, 'Admin can vouch');
     check(canOperate(adminPubkey) === true, 'Admin coarse canOperate is true');
     check(canAdministerTreasury(adminPubkey, treasury) === true, 'Admin can administer treasury');
 
     // Empty string is STILL rejected:
-    check(hasListedOffer('') === false, "hasListedOffer('') remains false even when admin exists");
+    check(sharedOffer('') === false, "sharedOffer('') remains false even when admin exists");
     check(hasLiveOffer('') === false, "hasLiveOffer('') remains false even when admin exists");
-    check(canVouch('') === false, "canVouch('') remains false even when admin exists");
     check(canOperate('') === false, "canOperate('') remains false even when admin exists");
     check(canAdministerTreasury('', treasury) === false, "canAdministerTreasury('', treasury) remains false even when admin exists");
 

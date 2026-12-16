@@ -21,7 +21,7 @@ const grant = (over: Record<string, unknown> = {}) => ({
 type Call = { url: string; method: string; body: any };
 
 /** A fake node: the list is `state.grants`; connecting pushes one; disconnecting removes it; the preview answers its tools. */
-function fakeNode(state: { grants: any[]; disconnected?: Array<{ id: string; madePosts: number }>; removeProof?: 'phone'; allowed?: boolean; role?: 'owner' | 'admin'; canConnect?: boolean; seesAll?: boolean; makeStatus?: number; makeBody?: unknown; previewStatus?: number; previewBody?: unknown; previewTools?: unknown[]; postsPerDay?: number; perDayProof?: 'phone' | 'code' }) {
+function fakeNode(state: { grants: any[]; disconnected?: Array<{ id: string; madePosts: number }>; removeProof?: 'phone'; allowed?: boolean; role?: 'owner' | 'admin'; canConnect?: boolean; seesAll?: boolean; makeStatus?: number; makeBody?: unknown; previewStatus?: number; previewBody?: unknown; previewTools?: unknown[]; postsPerDay?: number; perDayProof?: 'phone' | 'stale' }) {
     const calls: Call[] = [];
     vi.spyOn(globalThis, 'fetch').mockImplementation(async (input: any, init?: RequestInit) => {
         const url = String(input);
@@ -49,23 +49,26 @@ function fakeNode(state: { grants: any[]; disconnected?: Array<{ id: string; mad
         }
         if (url.endsWith('/api/local/admin/agent/grants') && method === 'POST') {
             if (state.makeStatus && state.makeStatus !== 201) return new Response(JSON.stringify(state.makeBody ?? { error: 'bad' }), { status: state.makeStatus });
-            const g = grant({ name: body.name, canPost: body.canPost === true, postsToday: 0 });
+            const g = grant({ name: body.name, canPost: body.canPost === true, canModerate: body.canModerate === true, postsToday: 0 });
             state.grants = [...state.grants, g];
             return new Response(JSON.stringify({ token: NEW_TOKEN, grant: g }), { status: 201 });
         }
         const revoke = url.match(/agent\/grants\/([^/]+)\/revoke$/);
         if (revoke) {
+            const held = state.grants.find((g) => g.id === revoke[1])?.takedownsHeld ?? 0;
             state.grants = state.grants.filter((g) => g.id !== revoke[1]);
-            return new Response(JSON.stringify({ revoked: revoke[1] }), { status: 200 });
+            const putBack = body?.putBack === true ? { putBack: { back: Array.from({ length: held }, (_, i) => `p${i}`), stillHidden: held > 1 ? ['p0'] : [], gone: 0 } } : {};
+            return new Response(JSON.stringify({ revoked: revoke[1], ...putBack }), { status: 200 });
         }
         if (url.endsWith('/api/local/admin/agent/posts-per-day')) {
             // The owner's fresh proof (server requireFreshProof): a computer's key session is sent to the phone; the
-            // password asks a current code (here 123456).
+            // phone's Manage unlock past its 90 seconds is asked again once, and the next press goes through.
             if (state.perDayProof === 'phone') {
                 return new Response(JSON.stringify({ error: 'Do this from your phone: open BeanPool, press Manage, then make this change there.', code: 'phone_required', phoneRequired: true }), { status: 403 });
             }
-            if (state.perDayProof === 'code' && body.code !== '123456') {
-                return new Response(JSON.stringify({ error: body.code ? 'That code is not right.' : 'A current code is needed to change how many posts an assistant may make a day', totpRequired: true }), { status: 401 });
+            if (state.perDayProof === 'stale') {
+                state.perDayProof = undefined;
+                return new Response(JSON.stringify({ error: 'Press Manage on your phone again, then make this change within 90 seconds.', code: 'step_up_required' }), { status: 403 });
             }
             state.postsPerDay = body.perDay;
             return new Response(JSON.stringify({ postsPerDay: body.perDay }), { status: 200 });
@@ -130,7 +133,7 @@ describe('ConnectedAssistantsPanel', () => {
         fireEvent.click(screen.getByRole('button', { name: 'Connect' }));
         expect(await screen.findByTestId('agent-token-value')).toHaveTextContent(NEW_TOKEN);
         // Not ticked "May post for me" (off by default): it reads only, and the warning says only that.
-        expect(screen.getByTestId('agent-token-shown')).toHaveTextContent('whoever holds it reads what your assistant reads.');
+        expect(screen.getByTestId('agent-token-shown')).toHaveTextContent('Keep it private: whoever holds it reads what your assistant reads.');
         expect(screen.getByTestId('agent-token-shown')).not.toHaveTextContent('can post as you');
         expect(calls.find((c) => c.method === 'POST' && c.url.endsWith('/agent/grants'))?.body).toEqual({ name: 'Claude on my laptop', days: 7, canPost: false });
         expect(countIn(container.innerHTML, NEW_TOKEN)).toBe(1);
@@ -147,6 +150,21 @@ describe('ConnectedAssistantsPanel', () => {
         expect(countIn(container.innerHTML, 'c'.repeat(64))).toBe(0);
         // The list, reloaded, names it, never with a secret.
         expect(await screen.findByText('Claude on my laptop')).toBeInTheDocument();
+    });
+
+    it('"May take down posts for me" is its own tick, off until ticked, and a ticked row says so with its count (MCP-MODERATION S1)', async () => {
+        const calls = fakeNode({ grants: [grant({ id: 'aaaaaaaaaaaa', name: 'Sweeper', canPost: false, canModerate: true, takedownsToday: 4 })] });
+        render(<ConnectedAssistantsPanel activeNode={node} viewer={OWNER_KEY} />);
+        expect(await screen.findByTestId('agent-grant-moderates')).toHaveTextContent('May take down · 4 today');
+        fireEvent.change(screen.getByLabelText('Assistant’s name'), { target: { value: 'Reader' } });
+        const tick = screen.getByRole('checkbox', { name: /May take down posts for me/ });
+        expect(tick).not.toBeChecked();
+        expect(screen.getByRole('checkbox', { name: /May post for me/ })).not.toBeChecked();
+        fireEvent.click(tick);
+        fireEvent.click(screen.getByRole('button', { name: 'Connect' }));
+        await waitFor(() => expect(calls.find((c) => c.method === 'POST' && c.url.endsWith('/agent/grants'))?.body).toEqual({ name: 'Reader', days: 30, canPost: false, canModerate: true }));
+        // What a leak of this token can do, said where the token is shown.
+        expect(await screen.findByTestId('agent-token-shown')).toHaveTextContent('whoever holds it reads what your assistant reads, and can take posts down.');
     });
 
     it('"May post for me" is ticked or not at connect, each row says which, and an owner sets the posts a day (MCP-OWNER-POSTS)', async () => {
@@ -186,16 +204,19 @@ describe('ConnectedAssistantsPanel', () => {
         expect(screen.queryByText(/^Saved:/)).toBeNull();
     });
 
-    it('the "Owner and admin limit" with the password asks a current code, and sends it with the change', async () => {
-        const calls = fakeNode({ grants: [], perDayProof: 'code' });
+    it('the "Owner and admin limit" with a stale Manage unlock is told to press Manage again (no code field), and the next Save goes through with no code', async () => {
+        const calls = fakeNode({ grants: [], perDayProof: 'stale' });
         render(<ConnectedAssistantsPanel activeNode={node} />);
         fireEvent.change(await screen.findByLabelText(LIMIT), { target: { value: '500' } });
-        fireEvent.click(within(screen.getByTestId('agent-posts-per-day')).getByRole('button', { name: 'Save' }));
-        fireEvent.change(await screen.findByTestId('agent-posts-per-day-proof-input'), { target: { value: '123456' } });
-        fireEvent.click(screen.getByTestId('agent-posts-per-day-proof-confirm'));
+        const save = () => fireEvent.click(within(screen.getByTestId('agent-posts-per-day')).getByRole('button', { name: 'Save' }));
+        save();
+        expect(await screen.findByTestId('agent-posts-per-day-proof-step-up')).toHaveTextContent('Press Manage on your phone again, then make this change within 90 seconds.');
+        expect(screen.queryByTestId('agent-posts-per-day-proof-input')).toBeNull();
+        expect(screen.queryByText(/^Saved:/)).toBeNull();
+        save();
         expect(await screen.findByText('Saved: 500 a day, from the next post.')).toBeInTheDocument();
-        expect(calls.filter((c) => c.url.endsWith('/agent/posts-per-day')).map((c) => c.body)).toEqual([{ perDay: 500 }, { perDay: 500, code: '123456' }]);
-        expect(screen.queryByTestId('agent-posts-per-day-proof-code')).toBeNull();
+        expect(calls.filter((c) => c.url.endsWith('/agent/posts-per-day')).map((c) => c.body)).toEqual([{ perDay: 500 }, { perDay: 500 }]);
+        expect(screen.queryByTestId('agent-posts-per-day-proof-step-up')).toBeNull();
         expect(await screen.findByTestId('agent-posts-per-day')).toHaveTextContent(`${LIMIT}: 500.`);
     });
 
@@ -206,24 +227,30 @@ describe('ConnectedAssistantsPanel', () => {
         expect(screen.queryByLabelText(LIMIT)).toBeNull();
     });
 
-    it('the password session is told to connect with a key; the node\'s refusal is shown in its words', async () => {
+    it('a token session is told to connect with a key; the node\'s refusal is shown in its words', async () => {
         fakeNode({ grants: [grant({ mine: false, member: 'Adam', role: 'admin' })], canConnect: false });
         render(<ConnectedAssistantsPanel activeNode={node} />);
-        expect(await screen.findByTestId('agent-needs-key')).toHaveTextContent(/never the password/);
+        expect(await screen.findByTestId('agent-needs-key')).toHaveTextContent(/never a token/);
         expect(screen.queryByRole('button', { name: 'Connect' })).toBeNull();
         expect(screen.getByText(/Adam · admin · by token/)).toBeInTheDocument();
     });
 
     it('an admin connects from their assistant with the phone\'s approval (S2): the address and the steps, no token form', async () => {
         const calls = fakeNode({
-            grants: [grant({ mine: true, member: 'Adam', role: 'admin' }), grant({ id: 'oa0123456789', name: 'Claude', mine: true, member: 'Adam', role: 'admin', via: 'oauth', sendsTo: 'claude.ai', expiresAt: null })],
+            grants: [grant({ mine: true, member: 'Adam', role: 'admin' }), grant({ id: 'oa0123456789', name: 'Claude', mine: true, member: 'Adam', role: 'admin', via: 'oauth', sendsTo: 'claude.ai', expiresAt: null, canModerate: true, takedownsToday: 1 })],
             role: 'admin', canConnect: false, seesAll: false,
         });
         render(<ConnectedAssistantsPanel activeNode={node} viewer={ADMIN_KEY} />);
         const steps = await screen.findByTestId('agent-connect-oauth');
         expect(steps).toHaveTextContent('https://mullum.example/mcp');
         expect(steps).toHaveTextContent(/Settings → Connectors → Add custom connector → paste it/);
-        expect(steps).toHaveTextContent(/Approve on your phone.*type the two digits/);
+        // Risk 3: the ticks first, then the phone (which shows them and approves only those), then its six digits, one try.
+        expect(steps).toHaveTextContent(/first tick.*Then scan the page’s code in the BeanPool app.*your ticks.*type the six digits it shows \(one try\)/);
+        expect(steps).not.toHaveTextContent(/two digits/);
+        // MCP-MODERATION S3: the consent page's second tick, an admin's one post a call; never the owner's posting tick.
+        expect(steps).toHaveTextContent('On the page your assistant opens, first tick “May take down posts for me”, only if it should take posts down for you, one post a call.');
+        expect(steps).not.toHaveTextContent(/May post for me/);
+        expect(screen.getByTestId('agent-grant-moderates')).toHaveTextContent('May take down, one post a call · 1 today');
         expect(screen.getByRole('button', { name: 'Copy address' })).toBeInTheDocument();
         expect(screen.getByTestId('agent-admin-oauth')).toHaveTextContent(/Only an owner makes a token/);
         expect(screen.queryByTestId('agent-admin-soon')).toBeNull();
@@ -256,6 +283,17 @@ describe('ConnectedAssistantsPanel', () => {
         fireEvent.click(screen.getByRole('button', { name: 'Connect' }));
         expect(await screen.findByTestId('agent-make-proof-phone')).toHaveTextContent('Do this from your phone: open BeanPool, press Manage, then make this change there.');
         expect(screen.queryByTestId('agent-token-value')).toBeNull();
+    });
+
+    it('a node whose owners never turned assistants on shows the switch off, in words, and offers to allow them (risk 3)', async () => {
+        const calls = fakeNode({ grants: [], allowed: false });
+        render(<ConnectedAssistantsPanel activeNode={node} viewer={OWNER_KEY} />);
+        expect(await screen.findByText('AI assistants are turned off on this server until an owner turns them on: none can connect, and connected ones are refused.')).toBeInTheDocument();
+        const sw = screen.getByRole('switch');
+        expect(sw).toHaveAttribute('aria-checked', 'false');
+        expect(sw).toHaveTextContent('Allow AI assistants');
+        fireEvent.click(sw);
+        await waitFor(() => expect(calls.some((c) => c.url.endsWith('/agent/switch') && c.body?.allowed === true)).toBe(true));
     });
 
     it('an owner turns AI assistants off; an admin is told only an owner can', async () => {
@@ -303,6 +341,32 @@ describe('ConnectedAssistantsPanel', () => {
         await screen.findByTestId('agent-grant-row');
         expect(screen.queryByTestId('agent-remove-made')).toBeNull();
         expect(screen.queryByTestId('agent-disconnected-list')).toBeNull();
+    });
+
+    it('"Disconnect and put back" (MCP-MODERATION S2): an owner\'s, on a row with takedowns waiting; one confirm, then both at once', async () => {
+        const calls = fakeNode({ grants: [grant({ id: 'aaaaaaaaaaaa', name: 'Stolen laptop', canModerate: true, takedownsToday: 4, takedownsHeld: 3 }), grant({ id: 'bbbbbbbbbbbb', name: 'Quiet one', canModerate: true, takedownsHeld: 0 })] });
+        render(<ConnectedAssistantsPanel activeNode={node} viewer={OWNER_KEY} />);
+        const rows = await screen.findAllByTestId('agent-grant-row');
+        expect(within(rows[0]).getByTestId('agent-grant-moderates')).toHaveTextContent('May take down · 4 today · 3 waiting');
+        expect(within(rows[1]).queryByTestId('agent-grant-revoke-put-back')).toBeNull();
+        fireEvent.click(within(rows[0]).getByRole('button', { name: 'Disconnect Stolen laptop and put back what it took down' }));
+        expect(await screen.findByRole('alertdialog')).toHaveTextContent('the 3 posts it took down that are still waiting go back');
+        await answerInPageConfirm('Disconnect and put back');
+        await waitFor(() => expect(calls.find((c) => c.method === 'POST' && c.url.endsWith('/agent/grants/aaaaaaaaaaaa/revoke'))?.body).toEqual({ putBack: true }));
+        expect(await screen.findByText('Disconnected. 3 posts put back; 1 stays hidden for the moderators, as before the takedown.')).toBeInTheDocument();
+    });
+
+    it('plain Disconnect puts nothing back, and an admin is offered no "and put back"', async () => {
+        const calls = fakeNode({ grants: [grant({ canModerate: true, takedownsHeld: 2 })] });
+        const { unmount } = render(<ConnectedAssistantsPanel activeNode={node} viewer={OWNER_KEY} />);
+        fireEvent.click(await screen.findByRole('button', { name: 'Disconnect Claude on my laptop' }));
+        await answerInPageConfirm('Disconnect');
+        await waitFor(() => expect(calls.find((c) => c.method === 'POST' && c.url.endsWith('/revoke'))?.body).toEqual({}));
+        unmount();
+        fakeNode({ grants: [grant({ mine: true, role: 'admin', canModerate: true, takedownsHeld: 2 })], role: 'admin', seesAll: false });
+        render(<ConnectedAssistantsPanel activeNode={node} viewer={ADMIN_KEY} />);
+        await screen.findByTestId('agent-grant-row');
+        expect(screen.queryByTestId('agent-grant-revoke-put-back')).toBeNull();
     });
 
     it('Disconnect asks, then disconnects that assistant', async () => {

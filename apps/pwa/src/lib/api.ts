@@ -3,11 +3,15 @@
  *
  * Base URL is same-origin (the PWA is served by the node).
  */
-import type { CircleCard, CircleDemand, ShownFromLine, PinDays } from '@beanpool/core';
+import type { CircleCard, CircleDemand, PhotoFocus, ShownFromLine, PinDays, TakeUpBody } from '@beanpool/core';
 import { loadIdentity, type BeanPoolIdentity } from './identity';
-import { languageHeaders } from './language';
-import type { RepeatPattern, ScopedDecisionList, ScopedEffect, GroupEffect, TourRecord, CommunityCard, UnreadAnswer } from '@beanpool/core';
-import { readCommunityCard, t, type DmLineDisclosure, type DmLineSig, type VouchLevel } from '@beanpool/core';
+import { crossOriginLanguageHeaders, languageHeaders } from './language';
+import type { RepeatPattern, ScopedDecisionList, ScopedEffect, GroupEffect, TourRecord, CommunityCard, UnreadAnswer, JuryTurnout, ServedJury, WaitingVoucherRow } from '@beanpool/core';
+import { POLL_NEXT_START_PATH, pollNextStartMs, readCommunityCard, readKnockForum, readKnockVia, signInsToRefresh, t, type DmLineDisclosure, type KnockForum, type KnockVia } from '@beanpool/core';
+import { readGroupInvitations, type GroupInvitations } from '@beanpool/core';
+import { PULSE_KNOWLEDGE_WITH, type PulseKnowledgeCard } from '@beanpool/core';
+import { busyError, isBusyAnswer, isBusyError, waitBeforeRetry, unseenBellNotices, type BellNotice } from '@beanpool/core';
+import { communityTagsOf, libraryTagOf, type CommunityTag, type LibraryLabel } from '@beanpool/core';
 import { hexToBytes } from '@noble/hashes/utils.js';
 import {
     buildBoundRequestHeaders,
@@ -17,6 +21,18 @@ import {
     ed25519Signer,
     type Signer,
     signReEnroll,
+    signStandingAuthorisation,
+    signAddressCard,
+    signRelayEnvelope,
+    type AddressCard,
+    type RelayEnvelope,
+    type RelayEnvelopeFields,
+    type StandingAsk,
+    type BillView,
+    type StandingAuthorisationFields,
+    type StandingPeriodUnit,
+    type StandingPhase,
+    type StandingStartBody,
     audienceOf,
     onboardingEventKey,
     oncePerPersonVariant,
@@ -29,6 +45,13 @@ import type { OwnDecisionVote } from './decision-own-vote';
 import { wrapLng } from './listings-near';
 import { NOTICES_SEEN_EVENT, type HomeAnswer, type HomeCommunity } from './home-cards';
 import { ringProfileSaved } from './profile-saved';
+import { refuseIfNodeTooOld } from './node-version-gate';
+import { isDmEncryptedNonce } from '@beanpool/core';
+import { noteAnsweredLocked } from './group-chat-keys';
+import { answerShowsLock } from './group-chat-lines';
+import { GROUP_HOLD_EVENT_TEXT, readableLineTo } from './group-hold';
+import { sharedFigure } from './shared-figure';
+import { rememberLastPhoto } from './last-photo';
 import type { HomeLayoutV2 } from './home-layout';
 import type { MyEvent } from './event-extras';
 export type { MyEvent };
@@ -75,6 +98,8 @@ export async function testNodeConnection(url: string): Promise<{ ok: boolean; ca
     const start = Date.now();
     try {
         const sanitized = url.trim().replace(/\/+$/, '');
+        // A node not known to run 1.4.0 (below it, or its version unread) is refused here, with the gate's line (lib/node-version-gate.ts).
+        await refuseIfNodeTooOld(sanitized);
         const res = await fetch(`${sanitized}/api/community/info`, { cache: 'no-store' });
         const latencyMs = Date.now() - start;
         if (!res.ok) {
@@ -93,7 +118,7 @@ export async function testNodeConnection(url: string): Promise<{ ok: boolean; ca
  * @beanpool/core request-signing.ts), the host the fetch actually reaches, so a node can't take what a member signed
  * for it to another community.
  */
-function nodeAddress(): string {
+export function nodeAddress(): string {
     return getNodeApiUrl() || (typeof window !== 'undefined' ? window.location.origin : '');
 }
 
@@ -150,44 +175,61 @@ export async function signReEnrollAsk(code: string, privateKeyHex: string): Prom
     return { signature: await signReEnroll(base, code, memberSigner(privateKeyHex)), signedFor: host };
 }
 
-// Base request helper with auth
-export async function request<T>(method: string, path: string, body?: any, signal?: AbortSignal): Promise<T> {
-    const opts: RequestInit = {
-        method,
-        cache: 'no-cache',
-        headers: {
-            'Content-Type': 'application/json',
-            // The member's language, so the node's sentences can come back in it (lib/language.ts; outside the signed bytes).
-            ...languageHeaders(getNodeApiUrl()),
-        } as Record<string, string>,
-    };
-    if (signal) opts.signal = signal;
+// Base request helper with auth. `leaving`: a readable chat line's last ask (lib/group-hold.ts readableLineTo).
+export async function request<T>(method: string, path: string, body?: any, signal?: AbortSignal, leaving?: () => void): Promise<T> {
+    // One ask, signed afresh each time (a signature carries its own nonce, so an ask is never sent twice as it was).
+    const send = async (): Promise<Response> => {
+        const opts: RequestInit = {
+            method,
+            cache: 'no-cache',
+            headers: {
+                'Content-Type': 'application/json',
+                // The member's language, so the node's sentences can come back in it (lib/language.ts; outside the signed bytes).
+                ...languageHeaders(getNodeApiUrl()),
+            } as Record<string, string>,
+        };
+        if (signal) opts.signal = signal;
 
-    const bodyString = body ? JSON.stringify(body) : '';
-    if (body) {
-        opts.body = bodyString;
-    }
-
-    // Sign every request that has an identity available. Writes need it (X-1);
-    // and under the node's read-auth enforcement (SRV-2/SRV-4) gated GETs do too.
-    // GETs sign over an empty body, matching the server's `rawBody ?? ''`. Extra
-    // signature headers on a public read are simply ignored by the server.
-    const identity = await loadIdentity();
-    if (identity && identity.privateKey) {
-        try {
-            // Replay-proof signature over the host, method, path, timestamp, nonce and body (format 2).
-            // The path is signed without the query string, to match the server's ctx.path.
-            Object.assign(opts.headers as Record<string, string>,
-                await signedHeaders(method, path, bodyString, identity.privateKey, identity.publicKey));
-        } catch (e) {
-            console.warn('[API] Could not sign request:', e);
+        const bodyString = body ? JSON.stringify(body) : '';
+        if (body) {
+            opts.body = bodyString;
         }
-    }
 
-    const baseUrl = getNodeApiUrl();
-    const res = await fetch(`${baseUrl}${path}`, opts);
-    if (!res.ok) throw await refusalError(res);
-    return res.json();
+        // Sign every request that has an identity available. Writes need it (X-1);
+        // and under the node's read-auth enforcement (SRV-2/SRV-4) gated GETs do too.
+        // GETs sign over an empty body, matching the server's `rawBody ?? ''`. Extra
+        // signature headers on a public read are simply ignored by the server.
+        const identity = await loadIdentity();
+        if (identity && identity.privateKey) {
+            try {
+                // Replay-proof signature over the host, method, path, timestamp, nonce and body (format 2).
+                // The path is signed without the query string, to match the server's ctx.path.
+                Object.assign(opts.headers as Record<string, string>,
+                    await signedHeaders(method, path, bodyString, identity.privateKey, identity.publicKey));
+            } catch (e) {
+                console.warn('[API] Could not sign request:', e);
+            }
+        }
+
+        const baseUrl = getNodeApiUrl();
+        if (baseUrl) await refuseIfNodeTooOld(baseUrl, signal);
+        // Nothing is awaited between it and the request.
+        leaving?.();
+        return fetch(`${baseUrl}${path}`, opts);
+    };
+
+    const res = await send();
+    if (res.ok) return res.json();
+    const refusal = await refusalError(res);
+    // A busy network's 429 (core busy-answer.ts): a READ is asked again once, after the wait it named; a second busy answer
+    // is thrown as it is, never a loop. A write is never sent again by itself: no double post, no double payment.
+    if (method.toUpperCase() === 'GET' && isBusyError(refusal)) {
+        await waitBeforeRetry(refusal.retryAfterMs, signal);
+        const again = await send();
+        if (again.ok) return again.json();
+        throw await refusalError(again);
+    }
+    throw refusal;
 }
 
 /**
@@ -202,7 +244,9 @@ export async function signedFetch(method: string, path: string, body?: unknown, 
     if (identity && identity.privateKey) {
         Object.assign(headers, await signedHeaders(method, path, bodyString, identity.privateKey, identity.publicKey));
     }
-    return fetch(`${getNodeApiUrl()}${path}`, {
+    const baseUrl = getNodeApiUrl();
+    if (baseUrl) await refuseIfNodeTooOld(baseUrl, signal);
+    return fetch(`${baseUrl}${path}`, {
         method, cache: 'no-cache', headers, ...(body === undefined ? {} : { body: bodyString }), ...(signal ? { signal } : {}),
     });
 }
@@ -210,30 +254,47 @@ export async function signedFetch(method: string, path: string, body?: unknown, 
 /** How the group chat keyring reaches this node: signed as this browser's member. */
 export const groupKeysNet = {
     get: (path: string) => signedFetch('GET', path),
-    post: (path: string, body: unknown) => signedFetch('POST', path, body),
+    post: (path: string, body: unknown, signal?: AbortSignal) => signedFetch('POST', path, body, signal),
 };
 
 /** What `request` throws for an answer that isn't ok. */
 async function refusalError(res: Response): Promise<Error> {
     let unsaid = false;
     const err = await res.json().catch(() => { unsaid = true; return { error: res.statusText }; });
+    // The network in front of the node is too busy (a 429 that is not the node's own JSON, such as Cloudflare's page): one
+    // sentence in the member's language, code `busy`, never "Too Many Requests" (core busy-answer.ts; the phone says the same).
+    // Still `unsaid` when no JSON came: a payment's words read that (lib/debts.ts payFailureWords).
+    if (isBusyAnswer(res.status, unsaid ? undefined : err)) {
+        const busy = busyError(res.headers?.get?.('Retry-After'));
+        if (unsaid) (busy as Error & { unsaid?: boolean }).unsaid = true;
+        return busy;
+    }
     const error = new Error(err.message || err.error || t('Request failed: {status}', { status: res.status }));
     // An answer without JSON (a proxy's page): its words are only the status text. A screen may say it in its own.
     if (unsaid) (error as Error & { unsaid?: boolean }).unsaid = true;
-    // The status travels with the error: a node older than a route answers 404, and a screen that can
-    // hide a feature quietly needs to tell that apart from the node being down or refusing.
+    // The status travels with the error: a screen that reads a 404 as "nothing there" (a decision with no jury,
+    // isRouteMissing) needs to tell that apart from the node being down or refusing.
     (error as Error & { status?: number }).status = res.status;
     // So does the node's own code (a new account's limit, a moderation pause): a form shows those in place,
     // in the node's words (lib/node-refusal.ts).
     if (typeof err.code === 'string') (error as Error & { code?: string }).code = err.code;
+    // And the member's own gift beside GIFT_WAITING / OFFER_FIRST / bill_gift_waiting, so the spending sheet is drawn from
+    // the node's answer, never guessed (DESIGN-credit-unlock-offer-fable.md §2.7, §2.11; components/GiftCard.tsx).
+    if (err.gift && typeof err.gift === 'object') (error as Error & { gift?: unknown }).gift = err.gift;
+    // And the switch a 404 `feature_off` names: a bill's (`bills`) is never read as invites being off (lib/node-invites.ts).
+    if (typeof err.feature === 'string') (error as Error & { feature?: string }).feature = err.feature;
     // And the number a limit refusal names (a place watch's `watch_limit`), for the screen's own sentence.
     if (typeof err.limit === 'number' && Number.isInteger(err.limit) && err.limit > 0) (error as Error & { limit?: number }).limit = err.limit;
+    // And an existing vouch total for a member (`already_vouched`, `raise_not_above`), so a screen that took a raise for a first vouch shows the raise card.
+    if (typeof err.prior === 'number' && Number.isInteger(err.prior) && err.prior > 0) (error as Error & { prior?: number }).prior = err.prior;
     // And the deal a refusal names (a deal already under way on the listing, `deal_open`), for the screen to open it.
     if (typeof err.transactionId === 'string') (error as Error & { transactionId?: string }).transactionId = err.transactionId;
+    // And how many are left now beside `units_changed` (a take-up landed while the seller edited, DESIGN-per-item-price §2.5).
+    if (typeof err.unitsLeft === 'number' && Number.isInteger(err.unitsLeft)) (error as Error & { unitsLeft?: number }).unitsLeft = err.unitsLeft;
     return error;
 }
 
-/** True when a route does not exist on this node — an older node, not a failure worth showing anyone. */
+/** True when the node answered 404: nothing is there (a decision with no jury, say), not a failure worth showing anyone. */
 export function isRouteMissing(e: unknown): boolean {
     return (e as { status?: number } | null)?.status === 404;
 }
@@ -273,6 +334,8 @@ export async function signedFetchWithKey(
         ...(signal ? { signal } : {}),
         headers: {
             'Content-Type': 'application/json',
+            // The member's language, as request() sends it (lib/language.ts): a refusal read from here comes back in it.
+            ...languageHeaders(getNodeApiUrl()),
         } as Record<string, string>,
     };
 
@@ -285,6 +348,7 @@ export async function signedFetchWithKey(
         await signedHeaders(method, path, bodyString, privateKeyHex, publicKeyHex));
 
     const baseUrl = getNodeApiUrl();
+    if (baseUrl) await refuseIfNodeTooOld(baseUrl, signal);
     return fetch(`${baseUrl}${path}`, opts);
 }
 
@@ -309,7 +373,7 @@ export interface CommunityInfo {
     memberCount: number;
     postCount: number;
     transactionCount: number;
-    commonsBalance: number;
+    commonsBalance_c: number;
     /** What kind of node this is, and what it does (config/node-profile.ts). Absent on a node older than both. */
     profile?: 'local' | 'global';
     /**
@@ -320,10 +384,11 @@ export interface CommunityInfo {
      * (absent when off).
      */
     features?: {
+        door?: string | null; invites?: boolean | null; knocks?: boolean | null;
         openJoin?: boolean; guestListingsOnly?: boolean; beans?: boolean; exampleListings?: boolean; wordsDoor?: boolean; privatePreview?: boolean;
         /** This node carries online events (DESIGN-event-times §9). Absent (a node from before): the form offers no "Online". */
         onlineEvents?: boolean;
-        inviteVouch?: boolean;
+        inviteAsks?: boolean;
         /** Present only where the node keeps each member to the listings near their area (the worldwide community): the nearest `max` within `radiusKm`. */
         nearbyListings?: { radiusKm: number; max: number };
         /** An off feature is previewed from the sample community rather than hidden (lib/features.ts). Absent: hidden, as before. */
@@ -339,6 +404,28 @@ export interface CommunityInfo {
         /** Present, and true, only where members may share a post outside the community (front doors S6, lib/peek.ts):
          *  Share outside the community, and Settings' Shared outside. Absent (turned off, global, an older node): neither. */
         shareOutside?: true;
+        /** Present, and true, only once this node takes up an Offer priced for each one (DESIGN-per-item-price-fable.md §6; core
+         *  perItemOffered): the create and edit forms offer the unit Each only then. Absent (until every slice is merged, or an older node): not offered. */
+        perItem?: true;
+        /** Present, and true, only where a keeper can take up a member's Offer priced for each one for their enterprise in one
+         *  tap (POST /api/treasury/:treasury/take-up; core enterpriseTakeUpOffered): the item page shows "Buy for {enterprise}"
+         *  only then (stall slice 2). Absent (the global community, any of its four switches off, an older node): no such button. */
+        enterpriseTakeUp?: true;
+        /** Present, and true, only where a member can take up an Offer priced for each one and pay its seller in one tap (POST
+         *  /api/marketplace/posts/pay-now; core payNowShown): the item page shows "Pay now" only then (stall slice 6). Absent
+         *  (deals or Beans off, an older node): no such button. */
+        payNow?: true;
+        /** Present, and true, when this node accepts `yearly` (per year) and `per_kg` (per kilo) price units (core kgYearPriceUnitsOffered). */
+        priceUnitsKgYear?: true;
+        /** Present, and true, only where this community has a forum (core forumOn): the Chat tab's top is then Chats · Forum
+         *  (pages/ChatTabPage.tsx, slice T0). Absent (its owners switched it off, or an older node): the tab as before. */
+        forum?: true;
+        /** Present, and true, only where this community takes bills (core billsOn): the invite page offers "Add a bill for
+         *  them" (slice B3). Absent (the global community, or an older node): no bills. */
+        bills?: true;
+        /** What a member can star here, in the picker's order (core INTEREST_IDS, #3408): the Market's For You chips are drawn
+         *  from it (core interestsShown). Absent (a node from before it): the 17 categories, as before. Never who starred what. */
+        interestIds?: readonly string[];
     };
     /** Where Start a community's "how to run a node" leads (lib/features.ts startCommunityUrl). Absent: beanpool.org's. */
     startCommunityUrl?: string;
@@ -356,6 +443,8 @@ export interface CommunityInfo {
     primaryAddress?: string | null;
     /** The BeanPool names it had before, still accepted: the web app opened at one says it has moved. */
     formerAddresses?: string[];
+    /** True: `formerAddresses` leaves out every name it lost (core community-homes.ts). Absent: a node from before it said so. */
+    formerExcludesLost?: boolean;
     /**
      * The node's default language (design M5: an operator setting, global's English), one of core's LANGS. It applies to
      * a browser with no choice of its own and a language BeanPool doesn't write (lib/language.ts). Absent: English.
@@ -378,7 +467,13 @@ export interface Member {
     homeNodeUrl?: string;   // for federation visitors: their home node URL
     avatarUrl?: string | null;
     profileUpdatedAt?: string | null;
-    elderVouchedBy?: string | null;
+    /** The last-active DAY (midnight UTC) the node serves to anyone but the member (server lastActiveForViewer); null if never. */
+    lastActiveAt?: string | null;
+    /**
+     * members.earned_credit_c in hundredths: the granted-credit lane, a part of the credit line (engine trust.ts). Read only by
+     * the Trusted sort, which only an owner or admin is offered (lib/member-sort.ts); never shown.
+     */
+    earnedCredit?: number;
 }
 
 /**
@@ -424,6 +519,19 @@ export async function getCommunityInfo(): Promise<CommunityInfo> {
 }
 
 /**
+ * Whether this node has no owner yet: its GET /api/local/claim (apps/server routes/node-claim.ts) answers `unclaimed: true`.
+ * Any other answer (an owner, a standby), a failure, or a node too old to say is false, and the page stays as it was.
+ */
+export async function nodeHasNoOwner(): Promise<boolean> {
+    try {
+        const body = await request<{ unclaimed?: unknown } | null>('GET', '/api/local/claim');
+        return body?.unclaimed === true;
+    } catch {
+        return false;
+    }
+}
+
+/**
  * This community's public card (front doors S15, the node's GET /api/community/card): what a stranger at its address
  * reads. Null from a node too old to have one, or an answer that isn't one (core readCommunityCard).
  */
@@ -445,6 +553,10 @@ export async function getListedCommunityByHost(host: string): Promise<HomeCommun
         url: typeof row.url === 'string' ? row.url : null,
         memberCount: typeof row.memberCount === 'number' ? row.memberCount : null,
         distanceKm: null,
+        // What its directory push promised (mothership A3); core communityPromiseLines checks the shapes when they are shown.
+        ...(row.promise !== undefined ? { promise: row.promise } : {}),
+        acceptingKnocks: typeof row.acceptingKnocks === 'boolean' ? row.acceptingKnocks : null,
+        closingOn: typeof row.closingOn === 'string' ? row.closingOn : null,
     };
 }
 
@@ -484,6 +596,8 @@ export interface CommunityStanding {
     area?: { lat: number; lng: number; updatedAt?: string | null } | null;
     /** The reader's own effective features (lib/features.ts): today the node's. Absent on a node from before it. */
     features?: Record<string, unknown>;
+    /** Who decides a removal, to a member only, beside `features` (server config/features-for.ts): read through core shapeFeaturesOf. */
+    removalDecider?: 'automatic' | 'everyone' | 'jury';
 }
 
 /** The signer's own standing: members only, and only ever their own (the node reads the signature, not a parameter). */
@@ -507,10 +621,59 @@ export interface KeptNotice {
     seenAt: string | null;
 }
 
+/**
+ * The tags members of this community typed that the Tags field offers (GET /api/free-tags, slice F3), held to the rule by
+ * core's communityTagsOf. None when it can't be had (offline, a visitor, a node older than the route): never an error.
+ */
+export async function getCommunityTags(): Promise<CommunityTag[]> {
+    try {
+        return communityTagsOf(await request<unknown>('GET', '/api/free-tags'));
+    } catch {
+        return [];
+    }
+}
+
+/**
+ * The library tag a typed word is exactly the label of in one of the 25 languages, and that language, as the node knows
+ * them (GET /api/free-tags?q=, slice F5), read by core's libraryTagOf; the phone's utils/community-tags.ts asks the same.
+ * Null when the node names none (an F3 node answers its tag list, which names none). A failed ask REJECTS (offline, a
+ * refusal, a node without the route): the picker keeps only an answer, so a word asked during a network blip is asked again
+ * the next time the field rests on it, and meanwhile the field adds the word as the member's own, as before.
+ */
+export async function getLibraryTagFor(text: string): Promise<LibraryLabel | null> {
+    return libraryTagOf(await request<unknown>('GET', `/api/free-tags?q=${encodeURIComponent(text)}`));
+}
+
 /** The signer's own notices they have not marked seen, oldest first. A node older than the route answers 404. */
 export async function getUnseenNotices(): Promise<KeptNotice[]> {
     const res = await request<{ notices?: KeptNotice[] }>('GET', '/api/notices?unseen=1');
     return Array.isArray(res?.notices) ? res.notices : [];
+}
+
+/** The bell: the signer's own push notices not yet opened, newest first (GET /api/notices/push?unseen=1). */
+export async function getBellNotices(): Promise<BellNotice[]> {
+    return unseenBellNotices(await request<{ notices?: unknown[] }>('GET', '/api/notices/push?unseen=1'));
+}
+
+/**
+ * One push's details, read after a click on its notification (web push W2): what the sender wrote and where it lands; reading
+ * it takes it off the bell, as the phone's tap does. Null for an id not in the node's shape, or one it no longer has (7 days).
+ */
+export async function getPushNoticeDetails(id: string): Promise<{ id: string; kind: string; title: string; body: string; data: unknown } | null> {
+    if (!/^[0-9a-f]{32}$/.test(id)) return null;
+    return request<{ id: string; kind: string; title: string; body: string; data: unknown }>('GET', `/api/notices/push/${id}`).catch(() => null);
+}
+
+/** Takes these of the signer's own notices off the bell (a tap on the row, or its ✕); the node ignores an id that is not theirs. */
+export async function markBellNoticesSeen(ids: string[]): Promise<number> {
+    const answer = await request<{ marked?: number }>('POST', '/api/notices/push/seen', { ids });
+    return typeof answer?.marked === 'number' ? answer.marked : 0;
+}
+
+/** "Clear all": every one of the signer's own notices off the bell, in one request (the node marks only the signer's). */
+export async function clearAllBellNotices(): Promise<number> {
+    const answer = await request<{ marked?: number }>('POST', '/api/notices/push/seen', { all: true });
+    return typeof answer?.marked === 'number' ? answer.marked : 0;
 }
 
 /**
@@ -536,10 +699,33 @@ export interface InviteCode {
     usedBy: string | null;
     usedAt: string | null;
     intendedFor?: string;
+    vouchAmount?: number | null;
+    /** What the node tells the maker of an invite (GET /api/invite/mine): the names-list entry it is bound to, the budget it promises, when it lapses. */
+    namesEntryId?: string | null;
+    voucherLevel?: number | null;
+    expiresAt?: string | null;
+    forKnock?: boolean;
+    usedByCallsign?: string | null;
+    /** The bill that went with it (slice B3): what for and how many Beans. */
+    bill?: { whatFor: string; amount_c: number } | null;
 }
 
-export async function generateInvite(publicKey: string, intendedFor?: string, vouchLevel?: VouchLevel): Promise<{ success: boolean; invite: InviteCode }> {
-    return request('POST', '/api/invite/generate', { publicKey, intendedFor, vouchLevel });
+/**
+ * `bill`: a bill the invite carries (DESIGN-getting-paid-fable.md §4.5, slice B3), its own id made by this page so a second
+ * tap after a lost answer is the same bill. A refused bill throws with the node's words and code (bill_…, bills_…).
+ */
+export async function generateInvite(
+    publicKey: string,
+    intendedFor?: string,
+    vouchAmount?: number,
+    bill?: { id: string; whatFor: string; amount_c: number } | null,
+): Promise<{ success: boolean; invite: InviteCode }> {
+    return request('POST', '/api/invite/generate', {
+        publicKey,
+        intendedFor: intendedFor || undefined,
+        ...(vouchAmount !== undefined ? { vouchAmount } : {}),
+        ...(bill ? { bill } : {}),
+    });
 }
 
 export interface InviteCheck { valid: boolean; reason?: string; inviterCallsign?: string | null; communityName?: string | null }
@@ -551,7 +737,10 @@ export async function checkInvite(code: string): Promise<InviteCheck | null> {
     try {
         const data: any = await request('GET', `/api/invite/check?code=${encodeURIComponent(code)}`);
         return typeof data?.valid === 'boolean' ? (data as InviteCheck) : null;
-    } catch {
+    } catch (e) {
+        // A community whose invites are off (the global one, 404 `feature_off`): the code is some other community's, and the
+        // join box says so (WelcomePage handleCreate) instead of sending a redeem this community can only refuse.
+        if ((e as { code?: unknown })?.code === 'feature_off') return { valid: false, reason: 'invites_off' };
         return null;
     }
 }
@@ -607,7 +796,11 @@ export async function getCommunityHealth(): Promise<CommunityHealth> {
     return request('GET', '/api/community/health');
 }
 
-export async function checkMembership(publicKey: string): Promise<{ isMember: boolean; callsign: string | null }> {
+/**
+ * This community's answer to the key's own membership probe. `standing`, to a member: 'suspended' while their account is
+ * suspended or paused (still a member; this community refuses their lines to other communities and a new chat), else 'member'.
+ */
+export async function checkMembership(publicKey: string): Promise<{ isMember: boolean; callsign: string | null; standing?: 'member' | 'suspended' }> {
     return request('GET', `/api/community/membership/${encodeURIComponent(publicKey)}`);
 }
 
@@ -619,6 +812,7 @@ export async function checkMembership(publicKey: string): Promise<{ isMember: bo
 export async function fetchMembershipAt(community: string, publicKey: string, signal?: AbortSignal): Promise<Response> {
     const path = `/api/community/membership/${encodeURIComponent(publicKey)}`;
     const headers: Record<string, string> = { Accept: 'application/json' };
+    await refuseIfNodeTooOld(community, signal);
     const identity = await loadIdentity();
     if (identity?.privateKey && identity.publicKey === publicKey) {
         Object.assign(headers, await signedHeaders('GET', path, '', identity.privateKey, identity.publicKey, community));
@@ -628,16 +822,32 @@ export async function fetchMembershipAt(community: string, publicKey: string, si
 
 /**
  * A request signed by this browser's key to the community at `community` (an origin, any community, not only the one
- * this web app talks to), for the key's own business there: a pending "ask to join" (lib/knock.ts). Signed for that
- * host only. The caller keeps its own timeout and reads the Response; a POST carries `bodyString` as JSON.
+ * this web app talks to), for the key's own business there: a pending "ask to join" (lib/knock.ts), the browser it asked
+ * to be told on (lib/web-push.ts), the member's note for the worldwide forum (lib/forum-label.ts). Signed for that host
+ * only, with the member's language (each of those routes allows it from any origin: lib/language.ts
+ * crossOriginLanguageHeaders), so a refusal comes back in it. The caller keeps its own timeout and reads the Response; a
+ * POST or DELETE carries `bodyString` as JSON.
  */
 export async function signedFetchAt(
-    method: 'GET' | 'POST', community: string, path: string, bodyString: string, identity: BeanPoolIdentity,
+    method: 'GET' | 'POST' | 'DELETE', community: string, path: string, bodyString: string, identity: BeanPoolIdentity,
 ): Promise<Response> {
+    await refuseIfNodeTooOld(community);
     const signed = await signedHeaders(method, path, bodyString, identity.privateKey, identity.publicKey, community);
-    return fetch(`${community}${path}`, method === 'POST'
-        ? { method, headers: { 'Content-Type': 'application/json', ...signed }, body: bodyString }
-        : { method, headers: signed, cache: 'no-cache' });
+    return fetch(`${community}${path}`, method === 'GET'
+        ? { method, headers: { ...crossOriginLanguageHeaders(), ...signed }, cache: 'no-cache' }
+        : { method, headers: { 'Content-Type': 'application/json', ...crossOriginLanguageHeaders(), ...signed }, body: bodyString });
+}
+
+/**
+ * signedFetchAt's POST or DELETE, sent and never waited for: resolves once it is on its way (the version known, the signature
+ * made, both here), with keepalive, so a reload or a closed tab right after doesn't cut it. Its answer is read by nobody: for
+ * a request whose outcome changes nothing in this browser (web push W2: the community the web app moves away from lets go
+ * of this browser). Throws only before sending (a server not known to be new enough, a key that can't sign).
+ */
+export async function sendSignedAt(method: 'POST' | 'DELETE', community: string, path: string, bodyString: string, identity: BeanPoolIdentity): Promise<void> {
+    await refuseIfNodeTooOld(community);
+    const signed = await signedHeaders(method, path, bodyString, identity.privateKey, identity.publicKey, community);
+    void fetch(`${community}${path}`, { method, headers: { 'Content-Type': 'application/json', ...crossOriginLanguageHeaders(), ...signed }, body: bodyString, keepalive: true }).catch(() => null);
 }
 
 /**
@@ -650,11 +860,41 @@ export async function signedCopyFetch(
     method: 'GET' | 'POST' | 'DELETE', community: string, path: string, body: unknown, identity: BeanPoolIdentity, signal?: AbortSignal,
 ): Promise<Response> {
     const bodyString = body === undefined ? '' : JSON.stringify(body);
+    await refuseIfNodeTooOld(community, signal);
     const signed = await signedHeaders(method, path, bodyString, identity.privateKey, identity.publicKey, community);
     return fetch(`${community}${path}`, {
         method, headers: { 'Content-Type': 'application/json', 'Accept-Language': 'en', ...signed }, credentials: 'omit', referrerPolicy: 'no-referrer', cache: 'no-store',
         ...(body === undefined ? {} : { body: bodyString }), ...(signal ? { signal } : {}),
     });
+}
+
+/**
+ * A request for the member's own mail between communities at their community `community` (lib/outside-mail.ts: GET
+ * /api/mail, POST /api/mail/send and /api/mail/confirm; lib/guest-chat-live.ts, a group's guests): the community this web
+ * app talks to (outside-mail.ts standingNow), signed by `identity` for that host, with the member's language as request()
+ * sends it (lib/language.ts languageHeaders), so the community's refusal comes back in it. Every one carries the round's
+ * `signal`, so its deadline ends a stalled request and the round with it.
+ */
+export async function signedMailFetch(
+    method: 'GET' | 'POST' | 'DELETE', community: string, path: string, body: unknown, identity: BeanPoolIdentity, signal?: AbortSignal,
+): Promise<Response> {
+    const bodyString = body === undefined ? '' : JSON.stringify(body);
+    await refuseIfNodeTooOld(community, signal);
+    const signed = await signedHeaders(method, path, bodyString, identity.privateKey, identity.publicKey, community);
+    return fetch(`${community}${path}`, {
+        method, headers: { 'Content-Type': 'application/json', ...languageHeaders(community), ...signed }, cache: 'no-store',
+        ...(body === undefined ? {} : { body: bodyString }), ...(signal ? { signal } : {}),
+    });
+}
+
+/** The member's address card, signed in this browser by core's builder under its own tag (core outside-chat.ts). */
+export function signAddressCardFor(fields: { key: string; home: string; name: string }, identity: BeanPoolIdentity): Promise<AddressCard> {
+    return signAddressCard(fields, memberSigner(identity.privateKey));
+}
+
+/** An item's relay envelope, signed in this browser by core's builder under its own tag (core relay-envelope.ts). */
+export function signRelayEnvelopeFor(fields: RelayEnvelopeFields, identity: BeanPoolIdentity): Promise<RelayEnvelope> {
+    return signRelayEnvelope(fields, memberSigner(identity.privateKey));
 }
 
 /** Core's id for this key's copy of a listing (request-signing.ts copyIdOf): a phone on the same account works out the same one. */
@@ -671,6 +911,15 @@ function onGlobalCopy(run: (copy: typeof import('./show-on-global'), identity: B
 
 export async function getMyInvites(publicKey: string): Promise<{ invites: InviteCode[] }> {
     return request('GET', `/api/invite/mine/${encodeURIComponent(publicKey)}`);
+}
+
+/**
+ * Revoke one of this member's unused invites (invites-vouching I2: DELETE /api/invite/:code, signed; the maker, or an owner
+ * for anyone's). A vouch it held comes back to the budget. Refusals throw with the node's sentence and code: 409
+ * `invite_used`, 404 `no_invite` (the community holds no such unused code of theirs).
+ */
+export async function revokeInvite(code: string): Promise<{ revoked: number; returned: number; promiseEnded: boolean }> {
+    return request('DELETE', `/api/invite/${encodeURIComponent(code)}`);
 }
 
 // ===================== WANTS TO JOIN (front doors S2: the phone's utils/knock-inbox.ts) =====================
@@ -699,6 +948,10 @@ export interface JoinRequest {
     /** Where their app says it came from (`global.beanpool.org`); not checked by anyone. */
     fromNode: string | null;
     createdAt: string;
+    /** The listing shared outside it came after and who shared it (shared-listing door A3), or null. */
+    via: KnockVia | null;
+    /** Up to three of their posts on the worldwide forum, each with its proof (forums F11), or null. */
+    forum: KnockForum | null;
 }
 
 export type JoinRequestsResult =
@@ -725,6 +978,8 @@ function readJoinRequest(raw: unknown): JoinRequest | null {
         avatar: typeof k.avatar === 'string' && k.avatar ? k.avatar : null,
         fromNode: typeof k.fromNode === 'string' && k.fromNode ? k.fromNode : null,
         createdAt: typeof k.createdAt === 'string' ? k.createdAt : '',
+        via: readKnockVia(k.via),
+        forum: readKnockForum(k.forum),
     };
 }
 
@@ -750,9 +1005,10 @@ export async function getJoinRequests(offset: number = 0): Promise<JoinRequestsR
 }
 
 /** "Invite" (`approve`: the node makes an invite for the applicant's key, from this member) or "Not now" (`decline`). */
-export async function answerJoinRequest(id: string, verb: 'approve' | 'decline'): Promise<JoinRequestAnswer> {
+export async function answerJoinRequest(id: string, verb: 'approve' | 'decline', vouchAmount?: number): Promise<JoinRequestAnswer> {
     try {
-        const res = await signedFetch('POST', `${JOIN_REQUESTS_PATH}/${encodeURIComponent(id)}/${verb}`, {});
+        const payload = verb === 'approve' && vouchAmount !== undefined ? { vouchAmount } : {};
+        const res = await signedFetch('POST', `${JOIN_REQUESTS_PATH}/${encodeURIComponent(id)}/${verb}`, payload);
         if (!res.ok) return { ok: false, message: await joinRequestRefusal(res) };
         const body = await res.json().catch(() => null) as { knock?: { status?: unknown } } | null;
         const status = body?.knock?.status;
@@ -760,6 +1016,173 @@ export async function answerJoinRequest(id: string, verb: 'approve' | 'decline')
     } catch {
         return { ok: false, message: null };
     }
+}
+
+// ===================== VOUCHERS =====================
+
+export interface MyVouching {
+    voucher: boolean;
+    budget?: {
+        left: number;
+        held: number;
+        heldInvites: number;
+        vouched: number;
+        peopleVouched: number;
+        level: number;
+    };
+    source?: 'role' | 'entry';
+    history?: VoucherHistoryLine[];
+    /** An owner vouches with no budget limit (Marty, 9 Nov): show "No limit", never left or level; 200 and 500 too. */
+    noLimit?: boolean;
+    presets: number[];
+    vouchMax: number;
+    budgetMax: number;
+    vouchedBy: { memberPubkey: string; callsign: string; amount_c: number; at: string }[];
+    /**
+     * Ask for more (credit on the People list C3): the node's word on whether this voucher may ask and when they asked, null
+     * for an owner and for a member who is not a voucher. Read from the node each time, never worked out here.
+     */
+    ask?: { askedAt: string | null; lastAskedAt: string | null; askAgainAt: string | null; blocked: 'paused' | 'frozen' | null } | null;
+}
+
+export interface VoucherHistoryLine {
+    kind: string;
+    amount_c: number;
+    actor: string;
+    actorCallsign: string | null;
+    at: string;
+    for?: 'invite' | 'profile';
+    inviteMadeAt?: string | null;
+    outcome?: 'held' | 'vouched' | 'back';
+    why?: 'expired' | 'stopped' | 'not_landed';
+    person?: { memberPubkey: string; callsign: string } | null;
+}
+
+export interface VoucherSummary {
+    memberPubkey: string;
+    callsign: string;
+    source: 'role' | 'entry' | null;
+    entryId: string | null;
+    madeBy: string | null;
+    madeByCallsign: string;
+    madeAt: string | null;
+    stoppedAt: string | null;
+    stopReason: string | null;
+    /** An owner vouches with no budget limit (Marty, 9 Nov): show "No limit" and no set-to, never left or level. */
+    noLimit?: boolean;
+    left: number;
+    held: number;
+    heldInvites: number;
+    vouched: number;
+    peopleVouched: number;
+    level: number;
+    belowZero: number;
+    writtenOff: number;
+    /** What their vouches that landed in the last 30 days add up to, in hundredths: the card's headline (invites-vouching I4). */
+    vouchedLast30Days?: number;
+    passedOn: { amount_c: number; people: number };
+    invitesWithVouch: number;
+    trading: { withOthers: number; insideOnly: number };
+}
+
+export interface VoucherCardData extends VoucherSummary {
+    history: VoucherHistoryLine[];
+    people: {
+        memberPubkey: string;
+        callsign: string;
+        joinedAt: string | null;
+        amount_c: number;
+        raised: boolean;
+        byInvite: boolean;
+        belowZero: boolean;
+        left: boolean;
+        writtenOff: number;
+        vouchesForMe: boolean;
+        trading: 'others' | 'inside' | 'none';
+    }[];
+    canChange?: boolean;
+    /** Whether this viewer may stop this budget now: never an owner's; an admin's by an owner only (invites-vouching I5). */
+    canStop?: boolean;
+}
+
+/** Someone "+ Make someone a voucher" offers (I5): an admin (no entry needed), or someone confirmed on the names list. */
+export interface VoucherCandidate { memberPubkey: string; callsign: string; entryId?: string }
+
+export interface VouchersBlockData {
+    vouchers: VoucherSummary[];
+    /** Invites not used yet that promise a voucher budget, by names-list entry id (the name is on the phone). */
+    waiting?: WaitingVoucherRow[];
+    /** Whom "+ Make someone a voucher" offers this viewer (I5): admins (an owner's to make) and confirmed names.
+     *  `adminsOffered`: the node offers this viewer admins at all (an owner); false: only an owner makes an admin a voucher. */
+    candidates?: { admins: VoucherCandidate[]; confirmed: VoucherCandidate[]; adminsOffered: boolean };
+    settings: {
+        voucherBudget: number;
+        memberGift: number;
+        presets: number[];
+        vouchMax: number;
+        vouchesPerPerson: number;
+        budgetMax: number;
+    };
+}
+
+export async function getMyVouching(): Promise<MyVouching | null> {
+    const identity = await loadIdentity();
+    if (!identity) return null;
+    return request<MyVouching>('GET', '/api/vouchers/me');
+}
+
+/**
+ * A vouch from a profile: `{ vouchAmount }` for a first vouch (a preset), or `{ raiseTo }` for a raise, the total the vouches
+ * for this person end at (a preset of the voucher's), never an amount to add. The node lands the difference.
+ */
+export type VouchPick = { vouchAmount: number } | { raiseTo: number };
+
+export async function vouchForMember(
+    memberPubkey: string,
+    pick: VouchPick,
+): Promise<{ id: string; memberPubkey: string; amount: number; total: number; budget: any }> {
+    return request('POST', '/api/vouch', { memberPubkey, ...pick });
+}
+
+export async function getVouchersBlock(): Promise<VouchersBlockData> {
+    return request<VouchersBlockData>('GET', '/api/names/vouchers');
+}
+
+export async function getVoucherCard(memberPubkey: string): Promise<VoucherCardData> {
+    return request<VoucherCardData>('GET', `/api/names/vouchers/${encodeURIComponent(memberPubkey)}`);
+}
+
+export async function setVoucherBudget(
+    memberPubkey: string,
+    level: number,
+): Promise<VoucherCardData & { changed: boolean }> {
+    return request('POST', `/api/names/vouchers/${encodeURIComponent(memberPubkey)}/budget`, { level });
+}
+
+/**
+ * Make a voucher (I5): someone confirmed on the names list by its entry, or an admin by their key (an owner only). The budget
+ * is `amount_c`, whole hundredths (the node refuses the old `amount`); left out, the node gives the community's default.
+ */
+export async function makeVoucher(who: { entryId: string } | { memberPubkey: string }, amount_c?: number): Promise<VoucherCardData> {
+    return request('POST', '/api/names/vouchers', { ...who, ...(amount_c === undefined ? {} : { amount_c }) });
+}
+
+/** Stop vouching: the budget ends, its open holds come back; the credit lines given stay. */
+export async function stopVoucher(memberPubkey: string): Promise<VoucherCardData> {
+    return request('DELETE', `/api/names/vouchers/${encodeURIComponent(memberPubkey)}`);
+}
+
+export async function getTrustProfile(targetPubkey: string): Promise<any> {
+    return request('POST', '/api/trust/profile', { targetPubkey });
+}
+
+/** Your "Show who invited me to other members" (I3; server members.inviter_shown), yours alone. */
+export async function getProfilePrivacy(): Promise<{ inviterShown: boolean }> {
+    return request('GET', '/api/profile/privacy');
+}
+
+export async function setProfilePrivacy(inviterShown: boolean): Promise<{ success: boolean; inviterShown: boolean }> {
+    return request('PUT', '/api/profile/privacy', { inviterShown });
 }
 
 // ===================== PROFILES =====================
@@ -774,8 +1197,6 @@ export interface MemberProfile {
     } | null;
     callsign?: string;
     joinedAt?: string;
-    elderVouchedBy?: string | null;
-    elderVouchedByCallsign?: string | null;
     archetype?: string | null;
     /**
      * True only on an enterprise's or a project's profile (the node's MemberProfile.isTreasury, slice E0): the key is
@@ -794,18 +1215,9 @@ export async function updateMemberProfile(publicKey: string, update: {
     const answer = await request<{ success: boolean; profile: MemberProfile }>('POST', '/api/profile/update', { publicKey, ...update });
     // Taken: the page hears it (lib/profile-saved.ts), so the sidebar's picture follows the save.
     ringProfileSaved();
+    // A photo the member chose here is the one to offer when they join another community (lib/last-photo.ts); never read for display.
+    rememberLastPhoto(update.avatar, nodeAddress());
     return answer;
-}
-
-/** Vouch for a member — hands out the -20 credit floor. Signed POST; server verifies the
- *  actor holds the vouch capability (an admin-appointed voucher). */
-export async function vouchMemberApi(targetPubkey: string, level: 1 | 2 | 3 = 1): Promise<{ success: boolean; level: number }> {
-    return request('POST', '/api/profile/vouch', { targetPubkey, level });
-}
-
-/** Withdraw a vouch. The original voucher (or an admin) only; blocked while the target is negative. */
-export async function unvouchMemberApi(targetPubkey: string): Promise<{ success: boolean }> {
-    return request('POST', '/api/profile/unvouch', { targetPubkey });
 }
 
 /** Read a member's preference flags (holiday_mode, notify_*). Unset keys are absent. */
@@ -865,6 +1277,8 @@ export interface PulseFeedItem {
     publishedAt: string | null;
     source: string;
     isVerified: boolean;
+    /** Local knowledge's card only (`source: 'knowledge'`, slice KP): its pages that day. Core's PulseKnowledgeCard. */
+    knowledge?: PulseKnowledgeCard['knowledge'];
 }
 
 export interface PulseFeedResponse {
@@ -903,27 +1317,19 @@ export async function getPulseFeed(options?: {
     cursor?: string | null;
     category?: string | null;
     limit?: number;
+    /**
+     * Also Local knowledge's cards (slice KP: `with=knowledge`, one a day at most, `source: 'knowledge'`). Only a list that
+     * draws them asks (the Pulse page); every other read never holds one. The node gives none under a category.
+     */
+    withKnowledge?: boolean;
 }): Promise<PulseFeedResponse> {
     const params = new URLSearchParams();
     if (options?.cursor) params.set('cursor', options.cursor);
     if (options?.category && options.category !== 'all') params.set('category', options.category);
     if (options?.limit) params.set('limit', String(options.limit));
+    if (options?.withKnowledge) params.set('with', PULSE_KNOWLEDGE_WITH);
     const qs = params.toString();
     return request('GET', `/api/pulse/feed${qs ? `?${qs}` : ''}`);
-}
-
-export interface DailyPulseEntry {
-    date: string;
-    headline: string;
-    body: string;
-}
-
-/**
- * Fetches today's (or, by date=YYYY-MM-DD, a recent day's) Daily Pulse reflection.
- */
-export async function getDailyPulse(date?: string): Promise<DailyPulseEntry> {
-    const qs = date ? `?date=${encodeURIComponent(date)}` : '';
-    return request('GET', `/api/pulse/daily${qs}`);
 }
 
 /**
@@ -1055,6 +1461,8 @@ export interface Conversation {
     participants: string[];
     createdBy: string;
     createdAt: string;
+    /** When its newest line was written, null while it has none: what the list is ordered by (lib/chat-list-order.ts). */
+    lastMessageAt?: string | null;
     postId?: string;
     postTitle?: string;
     postStatus?: string;
@@ -1097,6 +1505,8 @@ export interface DmRequest {
      * their lines (PR #2404 review 4356625513). Absent from the other person's view.
      */
     nextLineIsRequest?: boolean;
+    /** Accepted by the reader's own act (the node's RequestView): what let in once counts of a request (lib/let-in.ts). */
+    acceptedByYou?: true;
 }
 
 /** A request waiting for the reader, as their conversation list gives it apart from their chats. */
@@ -1120,11 +1530,13 @@ export enum SystemMessageType {
     ESCROW_RELEASED = 'ESCROW_RELEASED',
     ESCROW_CANCELLED = 'ESCROW_CANCELLED',
     DISPUTE_OPENED = 'DISPUTE_OPENED',
-    REVIEW_LEFT = 'REVIEW_LEFT'
+    REVIEW_LEFT = 'REVIEW_LEFT',
+    /** A standing deal's record line (due, covered, ended, stopped in the grace): its words are the node's own sentence. */
+    STANDING_DEAL = 'STANDING_DEAL'
 }
 
 export interface SystemMessageMetadata {
-    amount?: number;        // The Beans involved
+    amount_c?: number;        // The Beans involved
     postId: string;         // Link back to the original post
     actorPubkey: string;    // Who triggered the event (Buyer/Seller)
     txHash?: string;        // The ledger transaction ID for verification
@@ -1139,7 +1551,7 @@ export interface ApiMessage {
     authorPubkey: string;
     ciphertext: string;
     nonce: string;
-    type?: 'text' | 'system' | 'image' | 'removed';
+    type?: 'text' | 'system' | 'image' | 'voice' | 'removed';
     systemType?: SystemMessageType;
     metadata?: string;
     timestamp: string;
@@ -1168,28 +1580,51 @@ export async function createConversationApi(
     return request('POST', '/api/messages/conversation', { type, participants, createdBy, name, postId });
 }
 
+/**
+ * A chat line for the DM and generic routes: sealed to a person, it goes; any other is readable, and goes only past the one
+ * check for those, whatever the screen that sends it asked (lib/group-hold.ts readableLineTo).
+ */
+async function leavingUnlessSealed(conversationId: string, nonce: string, attachment?: MessageAttachment): Promise<(() => void) | undefined> {
+    const sealed = isDmEncryptedNonce(nonce) && (!attachment || isDmEncryptedNonce(attachment.nonce));
+    return sealed ? undefined : (await readableLineTo(conversationId)).leaving;
+}
+
+/** A chat's own answer that shows it locked: noted before any screen has it, so nothing readable goes to it from this page. */
+function notedIfLocked<T>(conversationId: string, answer: T): T {
+    if (answerShowsLock(answer)) noteAnsweredLocked(conversationId);
+    return answer;
+}
+
 export async function sendMessageApi(
     conversationId: string,
     authorPubkey: string,
     ciphertext: string,
     nonce: string,
-    type?: 'text' | 'image',
+    type?: 'text' | 'image' | 'voice',
     attachment?: MessageAttachment,
     metadata?: string,
     /** The message's own id (a lower-case UUID v4), which a DM line is sealed to: the node stores the line under it. */
     id?: string,
+    /** The caller giving up (a voice send's 60 s, lib/voice.ts voiceSendWithin): the request is aborted. */
+    signal?: AbortSignal,
 ): Promise<{ success: boolean; message: ApiMessage }> {
-    return request('POST', '/api/messages/send', { conversationId, authorPubkey, ciphertext, nonce, type, attachment, metadata, id });
+    const leaving = await leavingUnlessSealed(conversationId, nonce, attachment);
+    return request('POST', '/api/messages/send', { conversationId, authorPubkey, ciphertext, nonce, type, attachment, metadata, id }, signal, leaving);
 }
 
+/**
+ * Edit a line: a DM line's new words carry their new signature in their own ciphertext (core dm-crypto.ts, format 4). One
+ * that goes readable names its chat (`readableIn`): with none, it is refused.
+ */
 export async function editMessageApi(
     messageId: string,
     authorPubkey: string,
     ciphertext: string,
     nonce: string,
-    lineSig?: DmLineSig,
+    readableIn = '',
 ): Promise<{ success: boolean; message: ApiMessage }> {
-    return request('POST', '/api/messages/edit', { messageId, authorPubkey, ciphertext, nonce, ...(lineSig ? { metadata: { lineSig } } : {}) });
+    const leaving = await leavingUnlessSealed(readableIn, nonce);
+    return request('POST', '/api/messages/edit', { messageId, authorPubkey, ciphertext, nonce }, undefined, leaving);
 }
 
 /** Report one line of a direct message with what this reporter hands over for it (core dm-line-report.ts). */
@@ -1205,20 +1640,21 @@ export async function toggleMessageReactionApi(
     return request('POST', '/api/messages/react', { messageId, authorPubkey, emoji });
 }
 
-export async function getConversations(publicKey: string): Promise<ConversationsAnswer> {
-    return request('GET', `/api/messages/conversations/${encodeURIComponent(publicKey)}`);
+/** `signal`: the caller gives up on it (let in once's time limit, lib/let-in.ts); without one, nothing changes. */
+export async function getConversations(publicKey: string, signal?: AbortSignal): Promise<ConversationsAnswer> {
+    return request('GET', `/api/messages/conversations/${encodeURIComponent(publicKey)}`, undefined, signal);
 }
 
 /**
  * What waits for the signer in this community, in counts alone (GET /api/me/unread): the Chat badge's number, without the
  * whole list. A visitor's row never joined, so the counts route refuses it, yet what is sent to it still waits, in the one
- * list it may read; an older node at a pasted address has no such route. Both read their number from the list.
+ * list it may read. Both read their number from the list.
  */
 export async function getMyUnread(publicKey: string): Promise<UnreadAnswer> {
     try {
         return await request('GET', '/api/me/unread');
     } catch (e) {
-        if (!isRouteMissing(e) && (e as { code?: unknown } | null)?.code !== 'not_a_member') throw e;
+        if ((e as { code?: unknown } | null)?.code !== 'not_a_member') throw e;
         const list = await getConversations(publicKey);
         return { unread: list.totalUnread, requests: list.requests?.count ?? 0, asOf: new Date().toISOString() };
     }
@@ -1270,7 +1706,7 @@ export interface GroupChatAnswer {
 }
 
 export async function getGroupChat(groupId: string, limit = 50): Promise<GroupChatAnswer> {
-    return request('GET', `/api/groups/${encodeURIComponent(groupId)}/chat?limit=${limit}`);
+    return notedIfLocked(groupId, await request<GroupChatAnswer>('GET', `/api/groups/${encodeURIComponent(groupId)}/chat?limit=${limit}`));
 }
 
 export async function deleteMessageApi(messageId: string): Promise<{ success: boolean; message?: ApiMessage }> {
@@ -1285,11 +1721,11 @@ export async function muteChatApi(conversationId: string, duration: '8h' | '1w' 
     return request('POST', '/api/messages/mute', { conversationId, duration });
 }
 
-export async function getConversationMessages(conversationId: string, limit = 50): Promise<{
+export async function getConversationMessages(conversationId: string, limit = 50, signal?: AbortSignal): Promise<{
     conversation: Conversation;
     messages: ApiMessage[];
 }> {
-    return request('GET', `/api/messages/${encodeURIComponent(conversationId)}?limit=${limit}`);
+    return notedIfLocked(conversationId, await request<{ conversation: Conversation; messages: ApiMessage[] }>('GET', `/api/messages/${encodeURIComponent(conversationId)}?limit=${limit}`, undefined, signal));
 }
 
 // ===================== LEDGER =====================
@@ -1301,17 +1737,17 @@ export interface TierInfo {
 }
 
 export interface BalanceInfo {
-    balance: number;
-    floor: number;
+    balance_c: number;
+    floor_c: number;
 
     tier: TierInfo;
-    tierCredit?: number;      // the credit `tier` is read from (what they did, never the known grant); memberLevel
-    earnedCredit?: number;
-    grantedCredit?: number;   // vouch/genesis/admin grants (separate lane, no vote weight)
+    tierCredit_c?: number;      // the credit `tier` is read from (what they did, never the known grant); memberLevel
+    earnedCredit_c?: number;
+    grantedCredit?: number;   // genesis/admin grants (separate lane, no vote weight)
     qualifiedValue?: number;  // diversity-capped trade value behind the earned score
     avgRating?: number;       // reputation multiplier inputs
     reviewCount?: number;
-    commonsBalance: number;
+    commonsBalance_c: number;
     commons?: number;
     callsign: string;
     trustStats?: {
@@ -1319,16 +1755,10 @@ export interface BalanceInfo {
         uniquePartners: number;
         ageDays: number;
     };
-    /** Elder who vouched for this member, if any. */
-    elderVouchedBy?: string | null;
-    /** True once the member has ever listed an Offer (Gate 1 cleared). */
-    hasListedOffer?: boolean;
-    /** True while the member still needs to list an Offer before posting Needs / accepting Offers. */
-    isBlockedFromTrading?: boolean;
-    /** True once the member has a credit line at all (vouched or granted). Un-vouched → false. */
+    /** Credit someone gave them (a vouch, a member's gift) and whether their first Offer has opened it (DESIGN-credit-unlock §2.11). */
+    gift?: { held_c: number; open: boolean };
+    /** True once the member has a credit line at all (earned, granted or confirmed known). None → false. */
     activated?: boolean;
-    /** True if this member holds the appointed-voucher capability (can hand out the vouch floor). */
-    canVouch?: boolean;
     /**
      * True if this member keeps *something* — the coarse "show the keeper layer at all" flag.
      * Never gate a specific enterprise's controls on it (#106); use `keeperOf` for that.
@@ -1344,24 +1774,32 @@ export interface BalanceInfo {
     /** True if the member has ≥1 live Offer posted (offer covenant, Gate 2). */
     hasLiveOffer?: boolean;
     /** Trust Model v3 — the floor you may actually reach now = shallower of earned limit & what your live Offers unlock. */
-    usableFloor?: number;
+    usableFloor_c?: number;
     /** Trust Model v3 — count of currently-live Offers (drives the offer-band credit ladder). */
     liveOffers?: number;
     /** The known floor's part of the limit (community modes slice 4): one live Offer unlocks all of it. Absent from an older node. */
-    knownGrant?: number;
+    knownGrant_c?: number;
+    /** The credit line people gave you (a vouch, a member's gift), less what you passed on: one live Offer opens it. Absent from an older node. */
+    roomHeld_c?: number;
     /** Trust Model v3 — true when your debt is below your usable floor (spending is frozen until you recover or post Offers). */
     frozen?: boolean;
     /** The community's admins froze your known floor (an exception) / your whole line (the manager's Freeze). Absent from an older node. */
     knownFrozen?: boolean;
     creditFrozen?: boolean;
+    vouchedBy?: Array<{
+        memberPubkey: string;
+        callsign: string;
+        amount_c: number;
+        at: string;
+    }>;
 }
 
 export interface Transaction {
     id: string;
     from: string;
     to: string;
-    amount: number;
-    taxFee?: number;
+    amount_c: number;
+    fee_c?: number;
     memo: string;
     timestamp: string;
 }
@@ -1370,15 +1808,16 @@ export async function getBalance(publicKey: string): Promise<BalanceInfo> {
     return request('GET', `/api/ledger/balance/${encodeURIComponent(publicKey)}`);
 }
 
-export async function sendTransfer(from: string, to: string, amount: number, memo: string): Promise<{ success: boolean; transaction: Transaction }> {
-    return request('POST', '/api/ledger/transfer', { from, to, amount, memo });
+/** A send of `amount_c` whole hundredths of a Bean (the node refuses anything else, and the old `amount`, with 400). */
+export async function sendTransfer(from: string, to: string, amount_c: number, memo: string): Promise<{ success: boolean; transaction: Transaction }> {
+    return request('POST', '/api/ledger/transfer', { from, to, amount_c, memo });
 }
 
-export async function getTransactions(publicKey?: string, limit = 50): Promise<Transaction[]> {
+export async function getTransactions(publicKey?: string, limit = 50, signal?: AbortSignal): Promise<Transaction[]> {
     const params = new URLSearchParams();
     if (publicKey) params.set('publicKey', publicKey);
     params.set('limit', String(limit));
-    return request('GET', `/api/ledger/transactions?${params}`);
+    return request('GET', `/api/ledger/transactions?${params}`, undefined, signal);
 }
 
 // ===================== MARKETPLACE =====================
@@ -1400,8 +1839,11 @@ export interface MarketplacePost {
     category: string;
     title: string;
     description: string;
-    credits: number;
-    priceType: 'fixed' | 'hourly' | 'daily' | 'weekly' | 'monthly';
+    price_c: number;
+    priceType: 'fixed' | 'each' | 'hourly' | 'daily' | 'weekly' | 'monthly' | 'yearly' | 'per_kg';
+    /** Priced for each one only (DESIGN-per-item-price-fable.md §3): how many can be taken up now, and the price for all of them as stored (core per-item.ts, where lot is `ItemLot | null`). */
+    unitsLeft?: number;
+    lot?: { units: number; price_c: number } | null;
     authorPublicKey: string;
     authorCallsign: string;
     createdAt: string;
@@ -1416,6 +1858,10 @@ export interface MarketplacePost {
     /** #108: a real cash outlay is involved (fuel / consumables used up doing the job). No amount by
      *  design — the app never touches the money, so terms are agreed in the chat. */
     cashAlsoNeeded?: boolean;
+    /** #143 step 4: how far the listing travels ('local' | 'peers' | 'everywhere'). */
+    reach?: PostReach;
+    /** Peer ids named when `reach === 'peers'` (returned to the listing's author). */
+    reachPeers?: string[];
     acceptedBy?: string;
     acceptedByCallsign?: string;
     acceptedAt?: string;
@@ -1426,6 +1872,8 @@ export interface MarketplacePost {
     /** How far from the point a read gave (`lat`/`lng`), as the node measured it: km, null for a listing with no place. */
     distanceKm?: number | null;
     photos?: string[];
+    /** Each photo's focus, the part a card's crop keeps, beside `photos` (@beanpool/core photo-focus.ts). Only on a post with one. */
+    photoFocus?: Array<PhotoFocus | null>;
     tags?: string | string[];
     /** The tags its author typed, absent for none (DESIGN-tags-free-entry-fable.md §2). */
     freeTags?: string[];
@@ -1503,7 +1951,7 @@ export interface MarketplaceTransaction {
     buyerCallsign: string;
     sellerPublicKey: string;
     sellerCallsign: string;
-    credits: number;
+    amount_c: number;
     hours?: number;
     status: 'requested' | 'rejected' | 'pending' | 'completed' | 'cancelled';
     createdAt: string;
@@ -1514,6 +1962,35 @@ export interface MarketplaceTransaction {
     postAuthorPublicKey?: string;
     postRepeatable?: boolean;
     postLendable?: boolean;
+    /** A deal on an Offer priced for each one (DESIGN-per-item-price-fable.md §3): 'each' (`hours` is how many) or 'lot' (all of them). */
+    itemOption?: 'each' | 'lot';
+    /**
+     * A period of a standing deal (DESIGN-standing-deals-fable §2.3; the node's read, @beanpool/engine escrow.ts): which one
+     * and its number; on its CURRENT period's row only, its phase, Beans per period, unit, count (null: until stopped), when
+     * the node next acts, its start, since when it is short, and whether either side has tapped Stop.
+     */
+    standingId?: string;
+    periodNo?: number;
+    standingPhase?: StandingPhase;
+    standingBeans_c?: number;
+    standingUnit?: StandingPeriodUnit;
+    standingMaxPeriods?: number | null;
+    standingNextDueAt?: string;
+    standingStartsAt?: string;
+    standingShortSince?: string | null;
+    /** On an ended standing deal's current row: why it ended, who tapped Stop (if anyone) and when it ended (its History line). */
+    standingEndedReason?: string | null;
+    standingStoppedBy?: string | null;
+    standingEndedAt?: string | null;
+    standingStopped?: boolean;
+    /**
+     * A short week (DESIGN-getting-paid-fable §5), on a running standing deal's current row: what the period due costs when
+     * lowered by agreement (absent at the full price), the payer's open ask, and how many asks are left (a node that takes a
+     * lowering always sends it: core standingLowerable shows no lowering without it).
+     */
+    standingDueBeans_c?: number;
+    standingAsk?: StandingAsk | null;
+    standingAsksLeft?: number;
 }
 
 export async function getMarketplacePosts(filter?: {
@@ -1581,12 +2058,18 @@ export async function createMarketplacePost(post: {
     category: string;
     title: string;
     description: string;
-    credits: number;
-    priceType?: 'fixed' | 'hourly' | 'daily' | 'weekly' | 'monthly';
+    /** The price, whole hundredths of a Bean (0: free). */
+    price_c: number;
+    priceType?: 'fixed' | 'each' | 'hourly' | 'daily' | 'weekly' | 'monthly' | 'yearly' | 'per_kg';
+    /** Priced for each one (DESIGN-per-item-price-fable.md §3): how many the seller has (1 to 9,999) and, optionally, the price for all of them. */
+    unitsLeft?: number;
+    lot?: { price_c: number };
     authorPublicKey: string;
     lat?: number;
     lng?: number;
     photos?: string[];
+    /** Each photo's focus, beside `photos` (@beanpool/core photo-focus.ts): sent only when the member set one; null clears it on an edit. */
+    photoFocus?: Array<PhotoFocus | null> | null;
     repeatable?: boolean;
     cashAlsoNeeded?: boolean;
     tags?: string[];
@@ -1622,7 +2105,8 @@ export async function createMarketplacePost(post: {
     /** How it repeats (the pattern only; the node adds the clock and length) and its last date; null = a one-off. */
     eventRepeat?: RepeatPattern | null;
     eventRepeatUntil?: string | null;
-}): Promise<{ success: boolean; post: MarketplacePost; eventTimeAdjusted?: EventTimeAdjusted }> {
+}): Promise<{ success: boolean; post: MarketplacePost; eventTimeAdjusted?: EventTimeAdjusted; giftOpened?: unknown }> {
+    // `giftOpened`: this Post opened credit someone gave the member (DESIGN-credit-unlock-offer-fable.md §2.8): the thank-you.
     return request('POST', '/api/marketplace/posts', post);
 }
 
@@ -1747,6 +2231,31 @@ export async function getGroupMembers(groupId: string, filter?: { status?: strin
     return request('GET', `/api/groups/${encodeURIComponent(groupId)}/members${qs ? `?${qs}` : ''}`);
 }
 
+/**
+ * Who has been invited to a group and has not joined yet, and which of the viewer's own invitations were declined, as the
+ * node lets THIS member read them (a convenor every pending one, any other member the ones they made; the node decides,
+ * not this app). Null when the node won't say (an older node, a refusal, no signal): the group's page then draws no list.
+ * Withdrawing a pending one is withdrawGroupInvitation (its own request, refused once they have joined), never removeGroupMember.
+ */
+export async function getGroupInvitations(groupId: string): Promise<GroupInvitations | null> {
+    try {
+        return readGroupInvitations(await request('GET', `/api/groups/${encodeURIComponent(groupId)}/invitations`));
+    } catch (e) {
+        console.warn('[Groups] Failed to fetch the invitations:', e);
+        return null;
+    }
+}
+
+/**
+ * Takes back an invitation still open: a convenor's for anyone's, the sender's for their own (the node decides). Its own
+ * request, never removeGroupMember: the list on screen may be minutes old, and if the person has accepted since, a
+ * removal would remove a member who just joined. The node withdraws only a row still invited and otherwise refuses, 409,
+ * saying they have joined (the thrown error carries those words).
+ */
+export async function withdrawGroupInvitation(groupId: string, memberPubkey: string): Promise<{ success: boolean }> {
+    return request('DELETE', `/api/groups/${encodeURIComponent(groupId)}/invitations/${encodeURIComponent(memberPubkey)}`);
+}
+
 export async function approveGroupMember(groupId: string, memberPubkey: string): Promise<{ success: boolean; member: GroupMember }> {
     return request('POST', `/api/groups/${encodeURIComponent(groupId)}/members`, {
         memberPubkey,
@@ -1842,6 +2351,19 @@ export interface PollOtherRead {
     canRemove: boolean;
 }
 
+/**
+ * When the node says this member's next poll can start (a member starts one a week, engine/poll-week.ts), asked before the poll
+ * form opens: the time in ms, or null when they may start one now, when the node is one from before the rule, or when it cannot
+ * be asked. It gates nothing: the node checks again at Create.
+ */
+export async function getPollNextStart(): Promise<number | null> {
+    try {
+        return pollNextStartMs(await request<unknown>('GET', POLL_NEXT_START_PATH));
+    } catch {
+        return null;
+    }
+}
+
 export async function getPollOtherAnswers(postId: string): Promise<PollOtherRead> {
     return request('GET', `/api/marketplace/posts/${encodeURIComponent(postId)}/other-answers`);
 }
@@ -1854,13 +2376,17 @@ export async function removePollOtherAnswer(postId: string, answerId: string): P
     return request('POST', `/api/marketplace/posts/${encodeURIComponent(postId)}/other-answers/${encodeURIComponent(answerId)}/remove`, {});
 }
 
-let myNodeRoleRead: Promise<string | null> | null = null;
+let myNodeRoleRead: Promise<string | null | undefined> | null = null;
 
-/** The signer's role here (GET /api/node-admin/me), asked once a page load, and only by a card that has something to offer an owner. It decides nothing: the node checks every read. */
-export function myNodeRoleOnce(): Promise<string | null> {
+/**
+ * The signer's role here (GET /api/node-admin/me), asked once a page load, and only by a card that has something to offer an owner.
+ * It decides nothing: the node checks every read. A role, null (the node answered: no role), or undefined (it did not answer:
+ * not known, and asked again next time), so a card never mistakes "not heard" for "not an admin".
+ */
+export function myNodeRoleOnce(): Promise<string | null | undefined> {
     myNodeRoleRead ??= (request('GET', '/api/node-admin/me') as Promise<{ role?: string | null }>)
         .then(r => r?.role ?? null)
-        .catch(() => { myNodeRoleRead = null; return null; });
+        .catch(() => { myNodeRoleRead = null; return undefined; });
     return myNodeRoleRead;
 }
 
@@ -1930,6 +2456,7 @@ export interface CommissionCapacity {
     /** `ceiling − energyBalance`, floored at 0. Fee included, so it is what an amount must fit inside. */
     allowance: number;
     /** How much of the allowance is credit already earned rather than fresh discretion. */
+    /** Every figure here is whole hundredths of a Bean (federation-commission.ts CommissionCapacity). */
     redeemable: number;
     treasuryBalance: number;
     commonsBalance: number;
@@ -1953,21 +2480,22 @@ export async function getCommissionCapacity(): Promise<{ links: CommissionCapaci
  * in flight and recovery will finish it — `request` surfaces the body either way, so the caller reads
  * `status` rather than assuming success.
  */
-export async function commissionListing(postId: string, amount?: number): Promise<{
+export async function commissionListing(postId: string, amount_c?: number): Promise<{
     status: 'settled' | 'pending' | 'refused' | 'reversed';
-    amount: number;
-    fee: number;
+    amount_c: number;
+    fee_c: number;
     drawnFromCommons: number;
     commissionedBy: string;
     peer: string;
     listing: string;
 }> {
-    return request('POST', '/api/federation/commission', amount === undefined ? { postId } : { postId, amount });
+    return request('POST', '/api/federation/commission', amount_c === undefined ? { postId } : { postId, amount_c });
 }
 
-export async function removeMarketplacePost(id: string, authorPublicKey: string): Promise<{ success: boolean }> {
+/** `post`: the listing as the page had it, so its copy on global comes down even where this browser holds no pair for it. */
+export async function removeMarketplacePost(id: string, authorPublicKey: string, post?: MarketplacePost): Promise<{ success: boolean }> {
     const answer = await request<{ success: boolean }>('POST', '/api/marketplace/posts/remove', { id, authorPublicKey });
-    onGlobalCopy((copy, identity) => copy.stopShowing(id, identity));
+    onGlobalCopy((copy, identity) => copy.stopShowing(id, identity, post?.id === id ? post : undefined));
     return answer;
 }
 
@@ -1979,12 +2507,25 @@ export async function updateMarketplacePost(
         category?: string;
         title?: string;
         description?: string;
-        credits?: number;
-        priceType?: 'fixed' | 'hourly' | 'daily' | 'weekly' | 'monthly';
+        price_c?: number;
+        priceType?: 'fixed' | 'each' | 'hourly' | 'daily' | 'weekly' | 'monthly' | 'yearly' | 'per_kg';
+        /**
+         * Priced for each one (§4.6): the count, the count the screen read (the node writes a changed count only if the row still
+         * holds it, else 409 `units_changed` with `unitsLeft`), and the price for all of them: `{ price_c }` sets it, null clears
+         * it, absent keeps what is stored.
+         */
+        unitsLeft?: number;
+        unitsLeftWas?: number;
+        lot?: { price_c: number } | null;
         lat?: number;
         lng?: number;
         repeatable?: boolean;
+        cashAlsoNeeded?: boolean;
+        reach?: PostReach;
+        reachPeers?: string[];
         photos?: string[];
+        /** Each photo's focus, beside `photos` (@beanpool/core photo-focus.ts): sent only when the member set one; null clears it on an edit. */
+        photoFocus?: Array<PhotoFocus | null> | null;
         tags?: string[];
         /** Named only when the member changed them: absent leaves them, [] clears them. */
         freeTags?: string[];
@@ -2045,10 +2586,91 @@ export async function getEventZones(): Promise<{ zones: EventZone[] }> {
 
 // ===================== MARKETPLACE TRANSACTIONS =====================
 
+/**
+ * Accept an Offer. A listing priced per week or per month is taken up as a standing deal (DESIGN-standing-deals-fable §2.2):
+ * `standing` carries the payer's signed authorisation (signStandingStart) and no hours.
+ */
+/**
+ * Take up an Offer. A listing priced for each one (DESIGN-per-item-price-fable.md §3) is taken up for `hours` of them, or all of
+ * them, with the total the box showed (`item`: core itemTakeUpBox's send); the node refuses any other figure, and holds nothing.
+ */
 export async function acceptMarketplacePost(
-    postId: string, buyerPublicKey: string, hours?: number
+    postId: string, buyerPublicKey: string, hours?: number, standing?: StandingStartBody,
+    item?: { itemOption: 'each' | 'lot'; expect_c: number },
 ): Promise<{ success: boolean; transaction: MarketplaceTransaction }> {
-    return request('POST', '/api/marketplace/posts/accept', { postId, buyerPublicKey, hours });
+    return request('POST', '/api/marketplace/posts/accept', standing ? { postId, buyerPublicKey, standing }
+        : item ? { postId, buyerPublicKey, hours, itemOption: item.itemOption, expect_c: item.expect_c }
+        : { postId, buyerPublicKey, hours });
+}
+
+/**
+ * "Pay now" (stall slice 6): a member takes up an Offer priced for each one and pays its seller at once (POST
+ * /api/marketplace/posts/pay-now, #3420). The body is core takeUpBody: the accept route's own fields and a retry id, no key
+ * (the member is the signer). Always 200 once Beans are held, `released` saying whether it was paid (core payNowAnswerOf);
+ * a refusal throws with its code.
+ */
+export async function payNowMarketplacePost(body: TakeUpBody): Promise<{ success: boolean; released: boolean; replay?: boolean; error?: string }> {
+    return request('POST', '/api/marketplace/posts/pay-now', body);
+}
+
+/**
+ * The payer's standing authorisation for the community this web app talks to (§6), signed by core's builder: the host is
+ * the one every request here is signed for, and the bytes are 0xFF and the text, as every member statement's.
+ */
+export async function signStandingStart(fields: StandingAuthorisationFields): Promise<StandingStartBody> {
+    const identity = await loadIdentity();
+    if (!identity?.privateKey) throw new Error('Cannot sign a standing deal: this browser holds no key');
+    return signStandingAuthorisation(nodeAddress(), fields, memberSigner(identity.privateKey));
+}
+
+/** Stop a standing deal (either side, §1.3): the period under way is still paid, and nothing more is held. */
+export async function stopStandingDeal(standingId: string): Promise<{ success: boolean }> {
+    return request('POST', `/api/marketplace/standing/${encodeURIComponent(standingId)}/stop`, {});
+}
+
+/**
+ * A short week (DESIGN-getting-paid-fable §3.1): the payee lowers one period alone, or the payer asks to pay less for it
+ * (the node reads the side from the signer). `changeId` is the app's UUID (core standingChangeId), the same on a retry.
+ */
+export async function lowerStandingPeriod(standingId: string, changeId: string, periodNo: number, beans_c: number): Promise<{ success: boolean }> {
+    return request('POST', `/api/marketplace/standing/${encodeURIComponent(standingId)}/lower`, { id: changeId, periodNo, beans_c });
+}
+
+/** The payee answers the payer's open ask: yes, that period costs what was asked; no, it stays as it was. */
+export async function answerStandingAsk(standingId: string, changeId: string, yes: boolean): Promise<{ success: boolean }> {
+    return request('POST', `/api/marketplace/standing/${encodeURIComponent(standingId)}/lower/${encodeURIComponent(changeId)}/answer`, { yes });
+}
+
+/** The payer takes their open ask back: nothing changes. */
+export async function withdrawStandingAsk(standingId: string, changeId: string): Promise<{ success: boolean }> {
+    return request('POST', `/api/marketplace/standing/${encodeURIComponent(standingId)}/lower/${encodeURIComponent(changeId)}/withdraw`, {});
+}
+
+// ===================== BILLS (DESIGN-getting-paid-fable §4; server routes/bills.ts) =====================
+
+/** The signer's bills: those waiting on them (`toPay`) and those they sent (`sent`), newest first. */
+export async function getBills(): Promise<{ toPay: BillView[]; sent: BillView[] }> {
+    return request('GET', '/api/bills');
+}
+
+/** Pay one, at once and for good. `requestId` (core billPayRequestFor) is the same on a retry, so it is never paid twice. */
+export async function payBill(billId: string, requestId: string): Promise<{ success: boolean; bill: BillView; transactionId: string }> {
+    return request('POST', `/api/bills/${encodeURIComponent(billId)}/pay`, { requestId });
+}
+
+/** Decline one, quietly: its sender is not told. */
+export async function declineBill(billId: string): Promise<{ success: boolean; bill: BillView }> {
+    return request('POST', `/api/bills/${encodeURIComponent(billId)}/decline`, {});
+}
+
+/** The sender takes back one not paid. */
+export async function withdrawBill(billId: string): Promise<{ success: boolean; bill: BillView }> {
+    return request('POST', `/api/bills/${encodeURIComponent(billId)}/withdraw`, {});
+}
+
+/** Report a bill to the community's owners, with the reason picked: the node declines it and names its sender. */
+export async function reportBill(billId: string, reason: string): Promise<{ success: boolean }> {
+    return request('POST', '/api/reports', { reason, targetBillId: billId });
 }
 
 export async function requestMarketplacePost(
@@ -2071,10 +2693,11 @@ export function openDealIn(e: unknown): { transactionId?: string } | null {
     return typeof err.transactionId === 'string' ? { transactionId: err.transactionId } : {};
 }
 
+/** Approve a request. On a Need priced per week or per month the author pays: `standing` is their signed authorisation (§4). */
 export async function approveMarketplaceRequest(
-    transactionId: string, authorPublicKey: string
+    transactionId: string, authorPublicKey: string, standing?: StandingStartBody,
 ): Promise<{ success: boolean; transaction: MarketplaceTransaction }> {
-    return request('POST', '/api/marketplace/transactions/approve', { transactionId, authorPublicKey });
+    return request('POST', '/api/marketplace/transactions/approve', standing ? { transactionId, authorPublicKey, standing } : { transactionId, authorPublicKey });
 }
 
 export async function rejectMarketplaceRequest(
@@ -2135,13 +2758,13 @@ export async function unpinMarketplacePost(
 
 /** Newest first; the node answers 50 when no `limit` is given, and at most 200 a page. */
 export async function getMyMarketplaceTransactions(
-    publicKey: string, status?: string, limit?: number, offset?: number
+    publicKey: string, status?: string, limit?: number, offset?: number, signal?: AbortSignal
 ): Promise<MarketplaceTransaction[]> {
     const params = new URLSearchParams({ publicKey });
     if (status) params.set('status', status);
     if (limit) params.set('limit', String(limit));
     if (offset) params.set('offset', String(offset));
-    return request('GET', `/api/marketplace/transactions?${params}`);
+    return request('GET', `/api/marketplace/transactions?${params}`, undefined, signal);
 }
 
 // ===================== RATINGS =====================
@@ -2240,8 +2863,8 @@ export interface FriendEntry {
     avatarUrl?: string | null;
 }
 
-export async function getFriends(publicKey: string): Promise<FriendEntry[]> {
-    return request('GET', `/api/friends/${publicKey}`);
+export async function getFriends(publicKey: string, signal?: AbortSignal): Promise<FriendEntry[]> {
+    return request('GET', `/api/friends/${publicKey}`, undefined, signal);
 }
 
 export async function addFriendApi(ownerPubkey: string, friendPubkey: string): Promise<{ success: boolean; friend: FriendEntry }> {
@@ -2290,8 +2913,7 @@ export interface MemberCard {
     nodeRole?: string | null;
     avatarUrl?: string | null;
     profileUpdatedAt?: string | null;
-    earnedCredit?: number;
-    elderVouchedBy?: string | null;
+    earnedCredit_c?: number;
     archetype?: string | null;
     distanceKm?: number | null;
 }
@@ -2312,6 +2934,7 @@ export interface NodeInfo {
 
 /** Fetch node info from a remote node */
 export async function getNodeInfo(baseUrl: string): Promise<NodeInfo> {
+    await refuseIfNodeTooOld(baseUrl);
     const res = await fetch(`${baseUrl}/api/node/info`);
     if (!res.ok) throw new Error(`Failed to fetch node info from ${baseUrl}`);
     return res.json();
@@ -2333,11 +2956,13 @@ export async function getRemotePosts(baseUrl: string, filters?: { type?: string;
     if (filters?.category) params.set('category', filters.category);
     const qs = params.toString() ? `?${params}` : '';
 
+    // One 5-second limit for the version check and the read together (lib/node-version-gate.ts).
     const controller = new AbortController();
     const timeoutId = setTimeout(() => controller.abort(), 5000);
 
     let res;
     try {
+        await refuseIfNodeTooOld(baseUrl, controller.signal);
         res = await fetch(`${baseUrl}/api/marketplace/posts${qs}`, { signal: controller.signal });
     } finally {
         clearTimeout(timeoutId);
@@ -2366,13 +2991,14 @@ function assertHttpsPeerUrl(url: string): void {
 }
 
 export async function sendRemoteTransfer(
-    baseUrl: string, from: string, to: string, amount: number, memo: string
+    baseUrl: string, from: string, to: string, amount_c: number, memo: string
 ): Promise<{ success: boolean; transaction: Transaction }> {
     assertHttpsPeerUrl(baseUrl);
+    await refuseIfNodeTooOld(baseUrl);
     const res = await fetch(`${baseUrl}/api/ledger/transfer`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ from, to, amount, memo }),
+        body: JSON.stringify({ from, to, amount_c, memo }),
     });
     if (!res.ok) {
         const err = await res.json().catch(() => ({ error: 'Transfer failed' }));
@@ -2382,21 +3008,15 @@ export async function sendRemoteTransfer(
 }
 
 // REMOVED (#109): sendFederationMessage() posted to /api/federation/relay-message on
-// both the peer and this node. Both routes are commented out in the server
-// (federation-api.ts) because they are unauthenticated HTTP stubs that would allow
-// remote message spoofing, so the call could only ever fail.
-//
-// It is deliberately NOT re-pointed at the working relay. That relay lives in
-// routes/messaging.ts and fires on the ordinary signed POST /api/messages/send, but
-// only when the DM's other participant is a local member carrying a home_node_url.
-// createConversation registers unknown participants WITHOUT one
-// (engine/messaging.ts), so for a cross-browsed remote author the relay can never
-// resolve their node — the message would be stored locally and silently never
-// delivered. Threading the home node URL through visitor registration is federation
-// messaging work, not a client-side rename.
+// both the peer and this node, an unauthenticated stub the server kept commented out,
+// so the call could only ever fail. The server has deleted that route since (X7), with
+// the libp2p relay the send route used to fire. A line to someone in another community
+// goes through the mailbox (POST /api/mail/send, over signed HTTPS between the two
+// servers): this app sends there from lib/outside-mail.ts (OutsideChats, AddressCardPanel).
 
 /** Check balance on a remote node */
 export async function getRemoteBalance(baseUrl: string, publicKey: string): Promise<BalanceInfo> {
+    await refuseIfNodeTooOld(baseUrl);
     const res = await fetch(`${baseUrl}/api/ledger/balance/${encodeURIComponent(publicKey)}`);
     if (!res.ok) throw new Error(`Failed to fetch balance from ${baseUrl}`);
     return res.json();
@@ -2416,20 +3036,13 @@ export interface CommunityProject {
     fundedAt?: string;
 }
 
-export async function getCommonsBalance(): Promise<{ balance: number }> {
+/** The Commons pot, whole hundredths of a Bean. */
+export async function getCommonsBalance(): Promise<{ balance_c: number }> {
     return request('GET', '/api/commons/balance');
 }
 
 export async function getCommonsProjects(): Promise<{ projects: CommunityProject[] }> {
     return request('GET', '/api/commons/projects');
-}
-
-export async function proposeProject(proposerPubkey: string, title: string, description: string, requestedAmount: number): Promise<{ success: boolean; project: CommunityProject }> {
-    return request('POST', '/api/commons/projects', { proposerPubkey, title, description, requestedAmount });
-}
-
-export async function updateCommunityProject(proposerPubkey: string, projectId: string, title: string, description: string, requestedAmount: number): Promise<{ success: boolean }> {
-    return request('POST', '/api/commons/projects/update', { proposerPubkey, projectId, title, description, requestedAmount });
 }
 
 export async function deleteCommunityProject(proposerPubkey: string, projectId: string): Promise<{ success: boolean }> {
@@ -2457,8 +3070,6 @@ export type DecisionEffect =
     | 'unsuspend_member'
     | 'freeze_credit'
     | 'unfreeze_credit'
-    | 'grant_voucher'
-    | 'revoke_voucher'
     | 'remove_lead_keeper'
     | 'reinstate_member'
     /**
@@ -2544,6 +3155,12 @@ export interface DecisionTally {
     minYes?: number;
     /** A pause's own vote fewer than 3 members could vote on, so its quorum can't be met: an owner may decide it. */
     tooFewToVote?: boolean;
+    /**
+     * A vote a drawn jury decides (removal jury J1): while it is open the node sends `turnout` and none of the split
+     * (yesWeight, noWeight, totalWeight, supportRatio, passed are absent then), so the card counts jurors (J2a, J3).
+     */
+    decider?: 'jury';
+    turnout?: JuryTurnout;
 }
 
 export interface DecisionWithTally extends Decision {
@@ -2609,6 +3226,25 @@ export async function reportRemovalCase(decisionId: string): Promise<{ success: 
     return request('POST', `/api/commons/decisions/${encodeURIComponent(decisionId)}/report`, {});
 }
 
+/**
+ * The jury of a vote a jury decides (removal jury, GET …/jury): its pool, the draw's facts and the signer's own seat, and
+ * after close who voted and who didn't serve. Signed: the node answers members only. Null for a vote no jury decides.
+ */
+export async function getDecisionJury(decisionId: string): Promise<ServedJury | null> {
+    try {
+        const res = await request<{ jury: ServedJury | null }>('GET', `/api/commons/decisions/${encodeURIComponent(decisionId)}/jury`);
+        return res.jury ?? null;
+    } catch (e) {
+        if (isRouteMissing(e)) return null;
+        throw e;
+    }
+}
+
+/** A seated juror's answer to their seat (J2b): Serve, or Step aside (no reason asked). The node answers with their jury read. */
+export async function answerJurySeat(decisionId: string, answer: 'serve' | 'step_aside'): Promise<{ success: boolean; jury: ServedJury | null }> {
+    return request('POST', `/api/commons/decisions/${encodeURIComponent(decisionId)}/jury/answer`, { answer });
+}
+
 // ===================== COMMUNITY TREASURIES =====================
 // A treasury is a real member account (the Commons' trading face for an enterprise, e.g. the eggs).
 export interface Treasury {
@@ -2617,17 +3253,17 @@ export interface Treasury {
     callsign?: string;
     avatar?: string | null;
     avatarUrl?: string | null;
-    balance: number;
-    creditLine: number;
-    floor?: number;
-    usableFloor?: number;
+    balance_c: number;
+    creditLine_c: number;
+    floor_c?: number;
+    usableFloor_c?: number;
     liveOffers: number;
-    earnedSurplus?: number;
-    workingCapitalCeiling?: number | null;
+    earnedSurplus_c?: number;
+    workingCapitalCeiling_c?: number | null;
     purpose?: string | null;
     description?: string | null;
-    goalAmount?: number | null;
-    currentAmount?: number | null;
+    goalAmount_c?: number | null;
+    currentAmount_c?: number | null;
     deadlineAt?: string | null;
     /** When the node gave a project's backers their Beans back, its goal not reached a week after its end date; else null. */
     pledgesReturnedAt?: string | null;
@@ -2636,7 +3272,7 @@ export interface Treasury {
     paused?: boolean;
     pausedAt?: string | null;
     pausedBy?: string | null;
-    pausedFloorSnapshot?: number | null;
+    pausedFloorSnapshot_c?: number | null;
     pauseExpiresAt?: string | null;
     pauseDaysRemaining?: number | null;
     pauseExpiringSoon?: boolean;
@@ -2676,8 +3312,8 @@ export interface EnterpriseLedgerEntry {
     id: string;
     timestamp: string;
     direction: 'income' | 'spend';
-    amount: number;
-    fee: number;
+    amount_c: number;
+    fee_c: number;
     netAmount: number;
     counterparty: string;
     counterpartyName: string;
@@ -2702,7 +3338,7 @@ export interface EnterpriseLedgerResponse {
         purpose: string | null;
         status: string;
         paused: boolean;
-        balance: number;
+        balance_c: number;
     };
     period: {
         since: string | null;
@@ -2823,8 +3459,8 @@ export async function getEnterpriseLedger(treasury: string, opts?: { since?: str
     return request('GET', `/api/enterprise/${encodeURIComponent(treasury)}/ledger${qs ? `?${qs}` : ''}`);
 }
 
-export async function treasuryPledge(treasury: string, amount: number, memo?: string): Promise<{ success: boolean; txId: string }> {
-    return request('POST', `/api/treasury/${encodeURIComponent(treasury)}/pledge`, { amount, memo });
+export async function treasuryPledge(treasury: string, amount_c: number, memo?: string): Promise<{ success: boolean; txId: string }> {
+    return request('POST', `/api/treasury/${encodeURIComponent(treasury)}/pledge`, { amount_c, memo });
 }
 
 export async function createEnterprise(data: {
@@ -2833,11 +3469,11 @@ export async function createEnterprise(data: {
     photos?: string[];
     purpose?: string;
     description?: string;
-    goalAmount?: number | null;
+    goalAmount_c?: number | null;
     deadlineAt?: string | null;
     lifecycle?: 'ongoing' | 'bounded';
-    creditLine?: number;
-    workingCapitalCeiling?: number | null;
+    creditLine_c?: number;
+    workingCapitalCeiling_c?: number | null;
 }): Promise<any> {
     return request('POST', '/api/treasury', data);
 }
@@ -2848,11 +3484,12 @@ export async function deleteCrowdfundProject(projectId: string, creatorPubkey?: 
 
 // Operator actions — signed as the operator; the treasury id rides the URL path (so it clears the
 // requireSignature spoof-guard, which pins body *pubkey fields to the signer). `photos`: JPEG data URLs, at most five
-// (lib/photo-resize.ts), checked by the node as a member's own listing's are.
-export async function treasuryPostOffer(treasury: string, body: { category: string; title: string; description?: string; credits: number; priceType?: string; repeatable?: boolean; photos?: string[]; tags?: string[]; freeTags?: string[] }): Promise<{ success: boolean; post: any }> {
+// (lib/photo-resize.ts), checked by the node as a member's own listing's are. An Offer priced `each` carries `unitsLeft`, how many,
+// and `lot`, an optional price for all of them (core per-item-form), held by the node to a member's own listing's rules.
+export async function treasuryPostOffer(treasury: string, body: { category: string; title: string; description?: string; price_c: number; priceType?: string; repeatable?: boolean; unitsLeft?: number; lot?: { price_c: number }; photos?: string[]; tags?: string[]; freeTags?: string[] }): Promise<{ success: boolean; post: any }> {
     return request('POST', `/api/treasury/${encodeURIComponent(treasury)}/offer`, body);
 }
-export async function treasuryPostNeed(treasury: string, body: { category: string; title: string; description?: string; credits: number; priceType?: string; photos?: string[]; tags?: string[]; freeTags?: string[] }): Promise<{ success: boolean; post: any }> {
+export async function treasuryPostNeed(treasury: string, body: { category: string; title: string; description?: string; price_c: number; priceType?: string; photos?: string[]; tags?: string[]; freeTags?: string[] }): Promise<{ success: boolean; post: any }> {
     return request('POST', `/api/treasury/${encodeURIComponent(treasury)}/need`, body);
 }
 /**
@@ -2868,6 +3505,8 @@ export async function treasuryPostEvent(treasury: string, body: {
     lat?: number;
     lng?: number;
     photos?: string[];
+    /** Each photo's focus, beside `photos` (@beanpool/core photo-focus.ts): sent only when the member set one; null clears it on an edit. */
+    photoFocus?: Array<PhotoFocus | null> | null;
     tags?: string[];
     freeTags?: string[];
     /** ISO UTC. The end is optional; the node sets start + 2 hours. */
@@ -2897,16 +3536,25 @@ export async function treasuryReject(treasury: string, transactionId: string): P
 export async function treasuryComplete(treasury: string, transactionId: string, hours?: number): Promise<{ success: boolean }> {
     return request('POST', `/api/treasury/${encodeURIComponent(treasury)}/complete`, { transactionId, hours });
 }
-export async function treasurySweep(treasury: string, amount: number): Promise<{ success: boolean; swept: number; balance: number }> {
-    return request('POST', `/api/treasury/${encodeURIComponent(treasury)}/sweep`, { amount });
+/**
+ * "Buy for {enterprise}" (stall slice 2): a keeper takes up a member's Offer priced for each one for the enterprise, which
+ * the node holds and releases at once (POST /api/treasury/:treasury/take-up, slice 1). The body is core takeUpBody: the
+ * member's own accept fields and a retry id, no key (the enterprise rides the path, the keeper is the signer). Always 200
+ * once Beans are held, `released` saying whether it was paid (core takeUpAnswerOf); a refusal throws with its code.
+ */
+export async function treasuryTakeUp(treasury: string, body: TakeUpBody): Promise<{ success: boolean; released: boolean; replay?: boolean; error?: string }> {
+    return request('POST', `/api/treasury/${encodeURIComponent(treasury)}/take-up`, body);
 }
-export async function treasuryPledgeBacking(treasury: string, amount: number): Promise<{ success: boolean; pledge: any; floor: number; allowance: number; derivedAllowance: number; legacyFloor: number; availableToBack: number }> {
-    return request('POST', `/api/treasury/${encodeURIComponent(treasury)}/backing`, { amount });
+export async function treasurySweep(treasury: string, amount_c: number): Promise<{ success: boolean; swept_c: number; balance_c: number }> {
+    return request('POST', `/api/treasury/${encodeURIComponent(treasury)}/sweep`, { amount_c });
 }
-export async function treasuryRelease(treasury: string, amount?: number): Promise<{ success: boolean; releasedAmount: number; remainingPledge: number; floor: number; allowance: number; derivedAllowance: number; legacyFloor: number; availableToBack: number }> {
-    return request('POST', `/api/treasury/${encodeURIComponent(treasury)}/release`, { amount });
+export async function treasuryPledgeBacking(treasury: string, amount_c: number): Promise<{ success: boolean; pledge: any; floor_c: number; allowance_c: number; derivedAllowance_c: number; availableToBack_c: number }> {
+    return request('POST', `/api/treasury/${encodeURIComponent(treasury)}/backing`, { amount_c });
 }
-export async function getTreasuryPledges(treasury: string): Promise<{ pledges: any[]; floor: number; allowance: number; derivedAllowance: number; legacyFloor: number; availableToBack: number | null }> {
+export async function treasuryRelease(treasury: string, amount_c?: number): Promise<{ success: boolean; releasedAmount_c: number; remainingPledge_c: number; floor_c: number; allowance_c: number; derivedAllowance_c: number; availableToBack_c: number }> {
+    return request('POST', `/api/treasury/${encodeURIComponent(treasury)}/release`, amount_c === undefined ? {} : { amount_c });
+}
+export async function getTreasuryPledges(treasury: string): Promise<{ pledges: any[]; floor_c: number; allowance_c: number; derivedAllowance_c: number; availableToBack_c: number | null }> {
     return request('GET', `/api/treasury/${encodeURIComponent(treasury)}/pledges`);
 }
 
@@ -2915,6 +3563,7 @@ export interface KeeperRequestItem {
     id: string;
     enterprisePubkey: string;
     memberPubkey: string;
+    /** The pledge, whole hundredths of a Bean: the node's answer keeps this key (a listed deviation); the request body sends pledgedBacking_c. */
     pledgedBacking: number;
     status: 'pending' | 'approved' | 'declined';
     createdAt: string;
@@ -2925,7 +3574,7 @@ export interface KeeperRequestItem {
     /** On a pending request, whether approving it would go through as far as the applicant's standing goes (null on a closed one): all the lead keeper learns of it. */
     canBackPledge?: boolean | null;
     /** What the applicant has left to back with: only on their own request (myPendingRequest), never on a keeper's list. */
-    availableToBack?: number;
+    availableToBack_c?: number;
     /** Approved by the lead and waiting out the other keepers' 3-day objection window. */
     pendingChange?: KeeperChangeItem | null;
 }
@@ -2938,6 +3587,7 @@ export interface KeeperChangeItem {
     memberPubkey: string;
     memberCallsign: string;
     requestId: string | null;
+    /** The pledge, whole hundredths of a Bean (the node keeps this key, as on KeeperRequestItem). */
     pledgedBacking: number;
     /** True when pledgedBacking is the pledge's named part only, as a keeper other than the lead reads it. */
     namedBackingOnly?: boolean;
@@ -2979,15 +3629,15 @@ export interface SuccessionProposalItem {
     hasVoted?: boolean;
 }
 
-export async function requestToJoinEnterprise(treasury: string, pledgedBacking: number): Promise<{ success: boolean; request: KeeperRequestItem }> {
-    return request('POST', `/api/enterprise/${encodeURIComponent(treasury)}/keepers/request`, { pledgedBacking });
+export async function requestToJoinEnterprise(treasury: string, pledgedBacking_c: number): Promise<{ success: boolean; request: KeeperRequestItem }> {
+    return request('POST', `/api/enterprise/${encodeURIComponent(treasury)}/keepers/request`, { pledgedBacking_c });
 }
 
 export async function getEnterpriseKeeperRequests(treasury: string, status = 'pending'): Promise<{ success: boolean; requests: KeeperRequestItem[] }> {
     return request('GET', `/api/enterprise/${encodeURIComponent(treasury)}/keepers/requests?status=${encodeURIComponent(status)}`);
 }
 
-export async function approveKeeperRequest(treasury: string, requestId: string): Promise<{ success: boolean; backing: number; applied: boolean; change: KeeperChangeItem | null }> {
+export async function approveKeeperRequest(treasury: string, requestId: string): Promise<{ success: boolean; backing_c: number; applied: boolean; change: KeeperChangeItem | null }> {
     return request('POST', `/api/enterprise/${encodeURIComponent(treasury)}/keepers/requests/${encodeURIComponent(requestId)}/approve`);
 }
 
@@ -3026,7 +3676,7 @@ export async function getEnterpriseDecisions(treasury: string): Promise<ScopedDe
 
 /** A keeper proposes a vote. A pay-out names its recipient as params.to; the node checks everything again. */
 export async function proposeEnterpriseDecision(treasury: string, body: {
-    title: string; description: string; effect: ScopedEffect; subject?: string; params?: { to: string; amount: number; memo?: string };
+    title: string; description: string; effect: ScopedEffect; subject?: string; params?: { to: string; amount_c: number; memo?: string };
 }): Promise<{ success: boolean }> {
     return request('POST', `/api/enterprise/${encodeURIComponent(treasury)}/decisions`, body);
 }
@@ -3100,11 +3750,13 @@ export interface EnterpriseThreadMessage {
 }
 
 export async function getEnterpriseThread(treasury: string, limit = 50, offset = 0): Promise<{ conversation: any; messages: EnterpriseThreadMessage[]; readOnly: boolean }> {
-    return request('GET', `/api/treasury/${encodeURIComponent(treasury)}/thread?limit=${limit}&offset=${offset}`);
+    return notedIfLocked(treasury, await request<{ conversation: any; messages: EnterpriseThreadMessage[]; readOnly: boolean }>('GET', `/api/treasury/${encodeURIComponent(treasury)}/thread?limit=${limit}&offset=${offset}`));
 }
 
+/** Readable by design, so never to a chat this browser has seen locked (lib/group-hold.ts readableLineTo). */
 export async function postEnterpriseThreadMessage(treasury: string, text: string, clientId?: string): Promise<{ success: boolean; message: EnterpriseThreadMessage }> {
-    return request('POST', `/api/treasury/${encodeURIComponent(treasury)}/thread/message`, { text, clientId });
+    const { leaving } = await readableLineTo(treasury, GROUP_HOLD_EVENT_TEXT);
+    return request('POST', `/api/treasury/${encodeURIComponent(treasury)}/thread/message`, { text, clientId }, undefined, leaving);
 }
 
 export async function removeEnterpriseThreadMessage(treasury: string, messageId: string): Promise<{ success: boolean; message: EnterpriseThreadMessage }> {
@@ -3146,11 +3798,13 @@ export interface EventThreadView {
 
 /** The chat of one event. The host and everyone marked Going may read it; everyone else gets a 403. */
 export async function getEventChat(postId: string, limit = 50, offset = 0): Promise<EventThreadView> {
-    return request('GET', `/api/marketplace/posts/${encodeURIComponent(postId)}/chat?limit=${limit}&offset=${offset}`);
+    return notedIfLocked(postId, await request<EventThreadView>('GET', `/api/marketplace/posts/${encodeURIComponent(postId)}/chat?limit=${limit}&offset=${offset}`));
 }
 
+/** Readable by design, so never to a chat this browser has seen locked (lib/group-hold.ts readableLineTo). */
 export async function postEventChatMessage(postId: string, text: string, clientId?: string): Promise<{ success: boolean; message: EventThreadMessage }> {
-    return request('POST', `/api/marketplace/posts/${encodeURIComponent(postId)}/chat/message`, { text, clientId });
+    const { leaving } = await readableLineTo(postId, GROUP_HOLD_EVENT_TEXT);
+    return request('POST', `/api/marketplace/posts/${encodeURIComponent(postId)}/chat/message`, { text, clientId }, undefined, leaving);
 }
 
 export async function removeEventChatMessage(postId: string, messageId: string): Promise<{ success: boolean; message: EventThreadMessage }> {
@@ -3210,27 +3864,13 @@ export async function cancelRecoveryCollection(collectionId: string): Promise<bo
  * Owner side: Stop It Now. Stops every live recovery session against the account and returns how many are still live,
  * by the node's own count, so "all cancelled" is said only when it is true.
  *
- * One request: the node stops them all however many there are, and answers with `live`. A node from before that
- * refuses a Stop naming no session: then one request per listed session (such a node lists every one, at most ten),
- * and what is left is the number that failed.
+ * One request: the node stops them all however many there are, and answers with `live`. Throws when the node gave no
+ * number: "all cancelled" is never said on a guess.
  */
-export async function stopEveryRecoveryCollection(listed: { collectionId: string }[]): Promise<number> {
-    try {
-        const res = await request<{ live?: number }>('POST', '/api/recovery/collect/cancel', {});
-        if (typeof res?.live === 'number') return res.live;
-    } catch {
-        // An older node ('Which session?'), or no answer: one by one below.
-    }
-    let failed = 0;
-    for (const session of listed) {
-        try {
-            await cancelRecoveryCollection(session.collectionId);
-        } catch (e) {
-            failed++;
-            console.warn(`[RecoveryAlert] Failed to cancel ${session.collectionId}:`, (e as Error).message);
-        }
-    }
-    return failed;
+export async function stopEveryRecoveryCollection(): Promise<number> {
+    const res = await request<{ live?: number }>('POST', '/api/recovery/collect/cancel', {});
+    if (typeof res?.live === 'number') return res.live;
+    throw new Error('The node did not say how many recovery sessions are still live');
 }
 
 /**
@@ -3244,6 +3884,20 @@ export async function getSignInRecovery(): Promise<string[] | null> {
         return Array.isArray(res?.enrolledSso) ? res.enrolledSso.filter((p): p is string => typeof p === 'string') : null;
     } catch {
         return null;
+    }
+}
+
+/**
+ * The sign-ins whose copy this community's server can't find from the sign-in alone yet (recovery S4): Account Protection
+ * offers each a Refresh. From the same signed `POST /api/recovery/shares/status`, by core's rule for both apps
+ * (signInsToRefresh): empty for a server from before S4, no answer, or anything else, so nothing is offered on a guess.
+ * Asked only once the node has named a sign-in (getSignInRecovery). Never throws.
+ */
+export async function getSignInsToRefresh(): Promise<string[]> {
+    try {
+        return signInsToRefresh(await request<unknown>('POST', '/api/recovery/shares/status', {}));
+    } catch {
+        return [];
     }
 }
 
@@ -3303,7 +3957,15 @@ export async function getHome(params: { cards?: readonly string[]; lat?: number;
     // S2, components/WantsToJoin): `people` gets "N people asked to join" as its own line landing there ({ to: 'people' }),
     // for owners and admins out of the admin line (whose settings page has no list of them), and for any member where any
     // member may answer, once a request has waited 3 days.
-    q.set('lands', 'enterprise,group,invite,people');
+    // `asks`: and a member's ask that an admin invite someone (components/InviteAsks).
+    // `first-need`: and First steps' line "Ask for one thing you'd pay a neighbour for", which opens the composer on a Need (cold-start
+    // N2): the node keeps First steps up for that line alone only for an app that says it draws it (home-answer.ts HomeLanding).
+    // `words`: and First steps' line "Keep your 12 words safe" (DESIGN-home-default-fable.md §2.4, slice D3): the node keeps the
+    // card up for that line only for an app that says it draws it.
+    // `learn`: and Learn's To check (slice K4): "Local knowledge to check: 3" in Needs you, and the Learn card's "3 to check ›".
+    // `bills`: and a line for each bill waiting on the member ({ to: 'bill', id }), which opens its sheet in Your deals → Bills
+    // (components/Bills.tsx; DESIGN-getting-paid-fable §4.4).
+    q.set('lands', 'enterprise,group,invite,people,asks,first-need,words,learn,bills');
     if (typeof params.lat === 'number' && typeof params.lng === 'number' && Number.isFinite(params.lat) && Number.isFinite(params.lng)) {
         q.set('lat', String(params.lat));
         q.set('lng', String(params.lng));
@@ -3312,7 +3974,8 @@ export async function getHome(params: { cards?: readonly string[]; lat?: number;
     const path = `/api/home${qs ? `?${qs}` : ''}`;
     const base = getNodeApiUrl();
     const sameOrigin = !base || (typeof window !== 'undefined' && base === window.location.origin);
-    const headers: Record<string, string> = {};
+    // The member's language, as request() sends it (lib/language.ts), so a refusal comes back in it.
+    const headers: Record<string, string> = { ...languageHeaders(base) };
     // Signed as request() signs: by the member when there is one, nothing for a visitor.
     const identity = await loadIdentity();
     if (identity && identity.privateKey) {
@@ -3324,6 +3987,7 @@ export async function getHome(params: { cards?: readonly string[]; lat?: number;
     }
     const conditional = !!etag && sameOrigin;
     if (conditional) headers['If-None-Match'] = etag!;
+    if (base) await refuseIfNodeTooOld(base, signal);
     const res = await fetch(`${base}${path}`, { method: 'GET', headers, cache: sameOrigin ? 'no-store' : 'no-cache', ...(signal ? { signal } : {}) });
     if (res.status === 304 && conditional) return { notModified: true, etag: etag! };
     if (!res.ok) throw await refusalError(res);
@@ -3341,22 +4005,30 @@ export interface SavedHomePreferences { success: boolean; 'home.layout'?: unknow
  * card frame refuses a version-2 layout with a 400 (the error carries `status`): pages/HomePage.tsx keeps the cards in
  * this browser then, and sends them again at the next landing.
  */
-export async function saveHomePreferences(publicKey: string, preferences: { 'home.layout'?: HomeLayoutV2; interests?: string[]; tour?: TourRecord; saw_ledger?: boolean }): Promise<SavedHomePreferences> {
+/**
+ * `words_kept`: "I still have my 12 words", or Yes after the recovery kit (DESIGN-home-default-fable.md §2.5): kept on
+ * the account, one way (a false never clears it), and First steps' words line and the 12-words card on Home end with it.
+ */
+export async function saveHomePreferences(publicKey: string, preferences: { 'home.layout'?: HomeLayoutV2; interests?: string[]; tour?: TourRecord; saw_ledger?: boolean; words_kept?: true }): Promise<SavedHomePreferences> {
     return request<SavedHomePreferences>('POST', '/api/members/preferences', { publicKey, preferences });
 }
 
 // ===================== DIAGNOSTICS & NODE STATS =====================
 
-export async function getNodeStats(): Promise<{ members: number; posts: number; transactions: number } | null> {
+/**
+ * The node's counts for Settings → Diagnostics, or null where the node did not answer. Each count is null where the node
+ * left it out (Share Member Count off, and this reader not answered as a member: lib/shared-figure.ts), never 0.
+ */
+export async function getNodeStats(): Promise<{ members: number | null; posts: number | null; transactions: number | null } | null> {
     try {
         const health = await request<{
-            tree?: { totalMembers?: number };
-            activity?: { totalPosts?: number; totalTransactions?: number };
+            tree?: { totalMembers?: unknown };
+            activity?: { totalPosts?: unknown; totalTransactions?: unknown };
         }>('GET', '/api/community/health');
         return {
-            members: health?.tree?.totalMembers ?? 0,
-            posts: health?.activity?.totalPosts ?? 0,
-            transactions: health?.activity?.totalTransactions ?? 0,
+            members: sharedFigure(health?.tree?.totalMembers),
+            posts: sharedFigure(health?.activity?.totalPosts),
+            transactions: sharedFigure(health?.activity?.totalTransactions),
         };
     } catch {
         return null;
@@ -3369,12 +4041,43 @@ export async function initPairingApi(sessionId: string, desktopPubHex: string): 
     return request<{ success: boolean; expiresAt: number }>('POST', '/api/pair/init', { sessionId, desktopPubHex });
 }
 
+/** The other way (front doors S9): this browser brings its account to a phone. The same session and binding cookie. */
+export async function initPairingToPhoneApi(sessionId: string, desktopPubHex: string): Promise<{ success: boolean; expiresAt: number }> {
+    return request<{ success: boolean; expiresAt: number }>('POST', '/api/pair/init', { sessionId, desktopPubHex, to: 'phone' });
+}
+
+/**
+ * This browser's view of a to-phone session: a phone scanned ('confirming'), its digits typed ('released', with its key),
+ * sent, collected (the phone has the seal, not yet the account), then the phone's own word: 'saved' or 'not-saved'.
+ */
+export async function pollPairingToPhoneApi(sessionId: string): Promise<{
+    status: 'waiting' | 'confirming' | 'released' | 'sent' | 'collected' | 'saved' | 'not-saved' | 'burned' | 'expired' | 'wrong-browser';
+    phonePubHex?: string;
+}> {
+    const base = getNodeApiUrl();
+    if (base) await refuseIfNodeTooOld(base);
+    const res = await fetch(`${base}/api/pair/poll?session=${encodeURIComponent(sessionId)}`, { cache: 'no-store' });
+    return res.json().catch(() => ({ status: 'expired' as const }));
+}
+
+/** The account, sealed to the phone's key, sent once its digits matched (the binding cookie goes with it). */
+export async function sendToPhoneApi(sessionId: string, nonceHex: string, ciphertextHex: string): Promise<{ ok: boolean; status: number }> {
+    const base = getNodeApiUrl();
+    if (base) await refuseIfNodeTooOld(base);
+    const res = await fetch(`${base}/api/pair/send`, {
+        method: 'POST', cache: 'no-store', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ sessionId, nonceHex, ciphertextHex }),
+    });
+    return { ok: res.ok, status: res.status };
+}
+
 /**
  * The four digits the phone shows (number matching). The relay holds the phone's account until this browser, the one
  * holding the session's binding cookie, types them: 'released', 'wrong' (tries left), or 'burned' after three wrong.
  */
 export async function confirmPairingApi(sessionId: string, code: string): Promise<{ result: 'released' | 'wrong' | 'burned' | 'wrong-browser' | 'expired' | 'not-confirming'; triesLeft?: number }> {
-    const res = await fetch(`${getNodeApiUrl()}/api/pair/confirm`, {
+    const base = getNodeApiUrl();
+    if (base) await refuseIfNodeTooOld(base);
+    const res = await fetch(`${base}/api/pair/confirm`, {
         method: 'POST', cache: 'no-store', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ sessionId, code }),
     });
     return res.json().catch(() => ({ result: 'expired' as const }));

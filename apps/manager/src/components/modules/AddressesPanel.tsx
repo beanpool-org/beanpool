@@ -6,8 +6,13 @@
  *  - "Check now": asks every address from outside, and says only what the rows show (a round still running, or the last
  *    round's results inside the server's 30-second gap, is never reported as a new check);
  *  - "Check from your phone": opens /check to verify outside reach on mobile data;
- *  - "Add an address": the three forms folded together (a free BeanPool name, this server's number, your own domain);
- *  - "Make main": heals / promotes an address, where the server can make it the community's address;
+ *  - "Add an address": the three forms folded together (a free BeanPool name, this server's number, your own domain), each
+ *    asked first: every listed address is one members' phones trust and people sign in at (several-addresses §7);
+ *  - "Make main": on every row the server can make main, of any kind (a BeanPool name, an own domain, a hand-set name, a
+ *    number while the community has no name), after the question of design several-addresses §8 and with the owner's fresh
+ *    proof, through the one route that moves the main (several-addresses S6, §2.1). Adding an address never moves it;
+ *  - one line saying what members' phones follow (the server's signed list), and under an own-domain main the BeanPool name
+ *    kept as the way back;
  *  - Recovery code reminder on the BeanPool name request: never a hard gate, protects against server loss.
  *
  * It replaces the top halves of the three panels below it, which stay for everything else an owner has: PublicAddressPanel
@@ -18,12 +23,12 @@
  * Central tokens only (bg-bp-*, text-bp-*, nature-*, oat-*, terra-*); accessible at 320 px with 130 % text.
  */
 import React, { useCallback, useEffect, useId, useRef, useState } from 'react';
-import { ADDRESS_SCREEN_WORDS, addressNextStep, type AddressReach } from '@beanpool/core';
+import { ADDRESS_SCREEN_WORDS, addressReachSentence, type AddressReach } from '@beanpool/core';
 import type { NodeProfile } from '../../lib/profiles';
 import { nodeCredential } from '../../lib/profiles';
 import {
-    buildAdminHeaders, checkAppAddresses, getAppAddresses, getTfaSessionToken, getTlsStatus,
-    passwordField, removeAppAddress, resolveNodeApiUrl, setOwnAddress,
+    buildAdminHeaders, checkAppAddresses, getAppAddresses, getTlsStatus, makeMainAddress,
+    removeAppAddress, resolveNodeApiUrl, setAddressSpare, setOwnAddress,
     type AppAddress, type AppAddressesReport,
 } from '../../lib/node-client';
 import { proofField, t, timeAgo, tn } from '../../lib/fresh-proof';
@@ -136,34 +141,32 @@ export function appsTodayText(today: number): string {
 
 /**
  * The reach sentence. Beside a name's standing, which says what to do, it never adds "Nothing to do": a lost name with
- * members still on it is not a closed matter. A step this manager doesn't know reads as the node said it.
+ * members still on it is not a closed matter. The rule is core's (addressReachSentence), which an owner's assistant reads
+ * too (apps/server agent/server-addresses.ts). A step this manager doesn't know reads as the node said it.
  */
 export function reachSentence(reach: AddressReach, besideStanding: boolean): string {
-    if (besideStanding && reach.step === 'fine') return t(W.reachFine);
-    if (besideStanding && reach.step === 'no-longer-ours') return t(W.reachNoLonger);
-    return addressNextStep(reach.step, reach.minutes, { t, tn }) || reach.nextStep;
+    return addressReachSentence(reach.step, reach.minutes, besideStanding, { t, tn }) || reach.nextStep;
 }
 
 /**
- * Whether the server can make `host` the community's address (services/public-address-agent.ts asCommunityAddress): a name
- * always, as a claim; an own address never over a BeanPool name, and a number never over a domain. A press that can only be
- * refused is not offered.
- */
-export function canBecomeMain(host: string, primary: string | null | undefined): boolean {
-    if (isBeanPoolName(host) || !primary) return true;
-    if (isBeanPoolName(primary)) return false;
-    return !(isIpAddress(host) && !isIpAddress(primary));
-}
-
-/**
- * Whether a row offers Make main. A hard-coded address is set by hand and no claim of it is held (design §6), and a name the
- * project stopped is only refused, or, paused, stored and left dark. The record says so whatever the check found: `stopped`
- * covers a former name and a stale check, which the step doesn't; the step covers a server before the record's flag. A name
- * another key holds is refused too, once a code is spent, and Add an address still reaches it if that reading is out of date.
- * A pause that isn't the project's stays: there Make main is the heal. So does a released name: there it is the take-back.
+ * Whether a row offers Make main (several-addresses S6, design §2.1): any address the server can make main, whatever its
+ * kind: a BeanPool name, an own domain, a hand-set name (BEANPOOL_ADDRESSES, CF_RECORD_NAME), a number while the community
+ * has no name. The server says of each row why it would refuse (`mainRefusal`: a name with no route yet, paused or stopped,
+ * a number beside a name, a home-network address beside one the Internet reaches), so a press that can only be refused is
+ * not offered. Never the main itself, nor a former or lost name: neither is on the list members' phones follow.
  */
 export function offersMakeMain(a: AppAddress, primary: string | null | undefined): boolean {
-    return a.source !== 'env' && !a.hardCoded && !a.stopped && a.reach?.step !== 'stopped' && a.standing?.registrarSays !== 'other' && canBecomeMain(a.address, primary);
+    return a.address !== primary && !a.former && !a.lost && !a.mainRefusal;
+}
+
+/**
+ * Under an own-domain main, the BeanPool name the community still lists and could make main again: the way back if the
+ * domain ever lapses (design several-addresses §5, §8). Only a name that works is a way back, so never a former or lost name
+ * nor one the server says can't be main (no route yet: waiting, paused, stopped). Null under a BeanPool name or a number.
+ */
+export function wayBackName(addresses: AppAddress[] | undefined, primary: string | null | undefined): string | null {
+    if (!primary || isBeanPoolName(primary) || isIpAddress(primary)) return null;
+    return (addresses ?? []).find((a) => isBeanPoolName(a.address) && a.address !== primary && !a.former && !a.lost && !a.mainRefusal)?.address ?? null;
 }
 
 /** A name as typed or pasted (a whole host, capitals, spaces): the label the claim takes. */
@@ -177,8 +180,8 @@ export interface AddressesPanelProps {
     viewer?: RolesViewer;
 }
 
-export function AddressesPanel({ activeNode, onRefreshDiag, viewer = { kind: 'password' } }: AddressesPanelProps) {
-    const isOwner = viewer.kind === 'password' || viewer.role === 'owner';
+export function AddressesPanel({ activeNode, onRefreshDiag, viewer = { kind: 'token' } }: AddressesPanelProps) {
+    const isOwner = viewer.kind === 'token' || viewer.role === 'owner';
     const [report, setReport] = useState<AppAddressesReport | null>(null);
     const [loading, setLoading] = useState(false);
     const [checking, setChecking] = useState(false);
@@ -205,6 +208,8 @@ export function AddressesPanel({ activeNode, onRefreshDiag, viewer = { kind: 'pa
     const [domainInput, setDomainInput] = useState('');
     const [formError, setFormError] = useState<string | null>(null);
     const [submittingAdd, setSubmittingAdd] = useState(false);
+    // Spares (several-addresses §6, S8): the address typed to add.
+    const [spareInput, setSpareInput] = useState('');
 
     // Fresh proof
     const proof = useFreshProof();
@@ -218,12 +223,13 @@ export function AddressesPanel({ activeNode, onRefreshDiag, viewer = { kind: 'pa
     const modeLabelId = useId();
     const ipInputId = useId();
     const domainInputId = useId();
+    const spareInputId = useId();
 
     const loadData = useCallback(async () => {
         setLoading(true);
         setError(null);
         try {
-            setReport(await getAppAddresses(activeNode.url, cred, getTfaSessionToken(activeNode.id)));
+            setReport(await getAppAddresses(activeNode.url, cred));
         } catch (e: unknown) {
             setError(e instanceof Error ? e.message : t('Failed to load addresses'));
         } finally {
@@ -262,7 +268,7 @@ export function AddressesPanel({ activeNode, onRefreshDiag, viewer = { kind: 'pa
         setChecking(true);
         setActionMessage(null);
         try {
-            const updated = await checkAppAddresses(activeNode.url, cred, getTfaSessionToken(activeNode.id));
+            const updated = await checkAppAddresses(activeNode.url, cred);
             setReport(updated);
             const after = latestCheck(updated.addresses);
             if (updated.checking) {
@@ -281,63 +287,55 @@ export function AddressesPanel({ activeNode, onRefreshDiag, viewer = { kind: 'pa
         }
     };
 
-    // Handle "Make main"
+    // A spare added (the question first: it is a door, as an address is) or removed, with the owner's fresh proof. Any refusal
+    // says the server's words, never success.
+    const handleSpare = async (action: 'add' | 'remove', address: string, code?: string) => {
+        setActionMessage(null);
+        const typed = address.trim();
+        if (!typed) return;
+        if (action === 'add' && code === undefined) {
+            const yes = await ask({
+                title: t(W.spareAdd), body: t(W.spareAddQuestion, { address: typed }), confirmLabel: t(W.addConfirm), cancelLabel: t(W.cancel),
+            });
+            if (!yes) return;
+        }
+        setBusy(`spare:${typed}`);
+        try {
+            await setAddressSpare(activeNode.url, action, typed, cred, code);
+            proof.close();
+            if (action === 'add') setSpareInput('');
+            setActionMessage({ text: action === 'add' ? t(W.spareAdded, { address: typed }) : t(W.spareRemoved, { address: typed }), type: 'success' });
+            await afterChange();
+        } catch (e: unknown) {
+            if (proof.checkError(e, (c) => handleSpare(action, typed, c), code)) return;
+            setActionMessage({ text: e instanceof Error ? e.message : t('Could not change spares'), type: 'error' });
+        } finally {
+            setBusy(null);
+        }
+    };
+
+    // Make main: the design's question first, then the one route that moves the main (several-addresses §2.1), with the
+    // owner's fresh proof. A stale Manage hand-off opens the box ("press Manage again"); a computer's session is sent to the
+    // phone; any other refusal says the server's words, never success.
     const handleMakeMain = async (a: AppAddress, code?: string) => {
         setActionMessage(null);
+        if (code === undefined) {
+            const yes = await ask({
+                title: t(W.makeMainTitle, { address: a.address }), body: t(W.makeMainQuestion),
+                confirmLabel: t(W.makeMain), cancelLabel: t(W.cancel),
+            });
+            if (!yes) return;
+        }
         setBusy(`make-main:${a.address}`);
         try {
-            let got: { communityAddress?: boolean } | undefined;
-            if (isBeanPoolName(a.address)) {
-                const name = extractSubdomain(a.address);
-                setClaiming(true);
-                // No contact or community name: the claim keeps what this server holds (routes/public-address.ts).
-                const res = await fetch(resolveNodeApiUrl(activeNode.url, '/api/local/admin/public-address/claim'), {
-                    method: 'POST',
-                    headers: buildAdminHeaders(cred, getTfaSessionToken(activeNode.id)),
-                    body: JSON.stringify({
-                        ...passwordField(cred),
-                        name,
-                        mode: 'tunnel',
-                        ...proofField(code),
-                    }),
-                });
-                if (await proof.check(res, (c) => handleMakeMain(a, c), code)) return;
-                const body = await res.json().catch(() => ({}));
-                if (!res.ok) {
-                    throw new Error(body?.error || `HTTP ${res.status}`);
-                }
-                // Only a live answer moves the community, but the claim stores any answer it gets: the panel below moves to a
-                // paused name (a heal refused, or a pause this row couldn't know of) while members stay where they are.
-                if (body?.status !== 'live') {
-                    proof.close();
-                    const current = report?.primaryAddress;
-                    const said = { address: a.address, status: String(body?.status ?? 'nothing') };
-                    setActionMessage({
-                        text: body?.status === 'pending' && body?.reason !== 'provisioning'
-                            ? t('Requested {address}, awaiting approval by the BeanPool project.', { address: a.address })
-                            : current ? t(W.notMainYetMembersAt, { ...said, current }) : t(W.notMainYet, said),
-                        type: 'warning',
-                    });
-                    await afterChange();
-                    return;
-                }
-            } else if (isIpAddress(a.address)) {
-                got = await setOwnAddress(activeNode.url, { ip: a.address }, cred, getTfaSessionToken(activeNode.id), code);
-            } else {
-                got = await setOwnAddress(activeNode.url, { domain: a.address }, cred, getTfaSessionToken(activeNode.id), code);
-            }
+            await makeMainAddress(activeNode.url, a.address, cred, code);
             proof.close();
-            if (got && !got.communityAddress) {
-                setActionMessage({ text: t('{address} added, but could not replace the active address.', { address: a.address }), type: 'warning' });
-            } else {
-                setActionMessage({ text: t('{address} is now the main address.', { address: a.address }), type: 'success' });
-            }
+            setActionMessage({ text: t(W.makeMainDone, { address: a.address }), type: 'success' });
             await afterChange();
         } catch (e: unknown) {
             if (proof.checkError(e, (c) => handleMakeMain(a, c), code)) return;
             setActionMessage({ text: e instanceof Error ? e.message : t('Could not make main'), type: 'error' });
         } finally {
-            setClaiming(false);
             setBusy(null);
         }
     };
@@ -395,9 +393,9 @@ export function AddressesPanel({ activeNode, onRefreshDiag, viewer = { kind: 'pa
                 const name = extractSubdomain(a.address);
                 const res = await fetch(resolveNodeApiUrl(activeNode.url, '/api/local/admin/public-address/release-name'), {
                     method: 'POST',
-                    headers: buildAdminHeaders(cred, getTfaSessionToken(activeNode.id)),
+                    headers: buildAdminHeaders(cred),
                     body: JSON.stringify({
-                        ...passwordField(cred),
+                        
                         name,
                         ...proofField(code),
                     }),
@@ -408,7 +406,7 @@ export function AddressesPanel({ activeNode, onRefreshDiag, viewer = { kind: 'pa
                     throw new Error(body?.error || `HTTP ${res.status}`);
                 }
             } else {
-                await removeAppAddress(activeNode.url, a.address, cred, getTfaSessionToken(activeNode.id), code);
+                await removeAppAddress(activeNode.url, a.address, cred, code);
             }
             proof.close();
             const done = release
@@ -433,7 +431,7 @@ export function AddressesPanel({ activeNode, onRefreshDiag, viewer = { kind: 'pa
 
     /** An own address taken: what happens next, and whether it became the community's address. */
     const ownAnswered = async (got: { address: string; communityAddress: boolean }) => {
-        const tls = await getTlsStatus(activeNode.url, cred, getTfaSessionToken(activeNode.id)).catch(() => null);
+        const tls = await getTlsStatus(activeNode.url, cred).catch(() => null);
         const ca = tls?.ca ?? 'the CA';
         setActionMessage({
             type: 'success',
@@ -453,15 +451,24 @@ export function AddressesPanel({ activeNode, onRefreshDiag, viewer = { kind: 'pa
             setFormError(t('Invalid name (3–32 chars: a–z, 0–9, hyphen, no leading/trailing hyphen)'));
             return;
         }
+        // Asked first (design several-addresses §7, §8): members' phones trust every listed address, and people sign in there.
+        const adding = addKind === 'beanpool' ? `${name}.beanpool.org` : addKind === 'ip' ? ipInput.trim() : domainOf(domainInput);
+        if (code === undefined) {
+            const yes = await ask({
+                title: t(W.addAddress), body: t(W.addQuestion, { address: adding }),
+                confirmLabel: t(W.addConfirm), cancelLabel: t(W.cancel),
+            });
+            if (!yes) return;
+        }
         setSubmittingAdd(true);
         try {
             if (addKind === 'beanpool') {
                 setClaiming(true);
                 const res = await fetch(resolveNodeApiUrl(activeNode.url, '/api/local/admin/public-address/claim'), {
                     method: 'POST',
-                    headers: buildAdminHeaders(cred, getTfaSessionToken(activeNode.id)),
+                    headers: buildAdminHeaders(cred),
                     body: JSON.stringify({
-                        ...passwordField(cred),
+                        
                         name,
                         // Always a tunnel: a direct name needs this server's public IPv4 address, which Settings can't know
                         // (SEC-REG-01, verified 2026-10-16). Direct stays for operators who set PUBLIC_ADDRESS_MODE=direct
@@ -480,11 +487,11 @@ export function AddressesPanel({ activeNode, onRefreshDiag, viewer = { kind: 'pa
                 setBeanpoolSubdomain('');
             } else if (addKind === 'ip') {
                 const ip = ipInput.trim();
-                await ownAnswered(await setOwnAddress(activeNode.url, { ip }, cred, getTfaSessionToken(activeNode.id), code));
+                await ownAnswered(await setOwnAddress(activeNode.url, { ip }, cred, code));
                 setIpInput('');
             } else {
                 const domain = domainOf(domainInput);
-                await ownAnswered(await setOwnAddress(activeNode.url, { domain }, cred, getTfaSessionToken(activeNode.id), code));
+                await ownAnswered(await setOwnAddress(activeNode.url, { domain }, cred, code));
                 setDomainInput('');
             }
             proof.close();
@@ -501,6 +508,8 @@ export function AddressesPanel({ activeNode, onRefreshDiag, viewer = { kind: 'pa
 
     // Sort addresses: main first, then active configured, then former and lost
     const primary = report?.primaryAddress;
+    const wayBack = wayBackName(report?.addresses, primary);
+    const followed = report?.list;
     const lastCheckedAt = latestCheck(report?.addresses);
     const sortedAddresses: AppAddress[] = (report?.addresses ? [...report.addresses] : []).sort((x, y) => {
         const xIsMain = x.address === primary || (!primary && x.source === 'public-address');
@@ -555,6 +564,12 @@ export function AddressesPanel({ activeNode, onRefreshDiag, viewer = { kind: 'pa
                         )}
                     </div>
                 </div>
+
+                {followed && (
+                    <p className="m-0 text-xs text-nature-300 [overflow-wrap:anywhere]" data-testid="addresses-follow-line">
+                        {tn(followed.addresses.length, W.followLine.one, W.followLine.other, { address: followed.main })}
+                    </p>
+                )}
 
                 {lastCheckedAt && (
                     <div className="text-[11px] text-nature-400 flex items-center gap-2" data-testid="addresses-last-checked">
@@ -997,7 +1012,7 @@ export function AddressesPanel({ activeNode, onRefreshDiag, viewer = { kind: 'pa
                                         )}
 
                                         {/* Make main (§5.2) */}
-                                        {!isMain && !a.lost && isOwner && offersMakeMain(a, primary) && (
+                                        {!isMain && isOwner && offersMakeMain(a, primary) && (
                                             <button
                                                 type="button"
                                                 disabled={busy !== null}
@@ -1047,6 +1062,83 @@ export function AddressesPanel({ activeNode, onRefreshDiag, viewer = { kind: 'pa
                         </div>
                     );
                 })}
+
+                {wayBack && (
+                    <div
+                        data-testid="addresses-way-back"
+                        className="p-3 rounded-xl bg-nature-950/60 border border-nature-800 text-xs text-nature-300 flex items-start gap-2.5"
+                    >
+                        <span className="text-base select-none" aria-hidden="true">↩️</span>
+                        <p className="m-0 leading-relaxed font-medium [overflow-wrap:anywhere]">
+                            {t(W.wayBack, { address: wayBack })}
+                        </p>
+                    </div>
+                )}
+
+                {isOwner && sortedAddresses.length > 0 && sortedAddresses.every((a) => isBeanPoolName(a.address)) && (
+                    <div
+                        data-testid="second-way-nudge"
+                        className="p-3 rounded-xl bg-nature-950/60 border border-nature-800 text-xs text-nature-300 flex items-start gap-2.5"
+                    >
+                        <span className="text-base select-none" aria-hidden="true">💡</span>
+                        <p className="m-0 leading-relaxed font-medium">
+                            {t(W.secondWayInNudge)}
+                        </p>
+                    </div>
+                )}
+            </div>
+
+            {/* Spares (several-addresses §6, §8, S8): where the community would go if this server were lost. */}
+            <div data-testid="addresses-spares" className="bg-nature-900/60 border border-nature-800 rounded-2xl p-4 space-y-3">
+                <h4 className="m-0 text-sm font-bold text-nature-100">{t(W.sparesTitle)}</h4>
+                <p className="m-0 text-xs text-nature-300 leading-relaxed">{t(W.sparesExplain)}</p>
+                {(report?.spares ?? []).length === 0 ? (
+                    <p className="m-0 text-xs text-nature-400">{t(W.sparesNone)}</p>
+                ) : (
+                    <ul className="m-0 p-0 list-none space-y-2">
+                        {(report?.spares ?? []).map((s) => (
+                            <li key={s} data-testid="addresses-spare-row" className="flex flex-wrap items-center justify-between gap-2">
+                                <span className="font-mono text-xs text-nature-100 [overflow-wrap:anywhere] min-w-0">{s}</span>
+                                {isOwner && (
+                                    <button
+                                        type="button"
+                                        onClick={() => handleSpare('remove', s)}
+                                        disabled={busy !== null}
+                                        aria-label={t('Remove {address}', { address: s })}
+                                        className="px-3 py-2 rounded-xl border border-nature-700 text-xs font-semibold text-nature-200 hover:bg-nature-800 disabled:opacity-50 min-h-[44px]"
+                                    >
+                                        {t(W.spareRemove)}
+                                    </button>
+                                )}
+                            </li>
+                        ))}
+                    </ul>
+                )}
+                {isOwner && (
+                    <form
+                        className="flex flex-wrap items-end gap-2"
+                        onSubmit={(e) => { e.preventDefault(); void handleSpare('add', spareInput); }}
+                    >
+                        <label htmlFor={spareInputId} className="sr-only">{t(W.spareAdd)}</label>
+                        <input
+                            id={spareInputId}
+                            type="text"
+                            autoComplete="off"
+                            spellCheck={false}
+                            value={spareInput}
+                            onChange={(e) => setSpareInput(e.target.value)}
+                            placeholder={t('e.g. standby.example.org')}
+                            className="bg-nature-900 border border-nature-700 rounded-xl px-3 py-2 text-xs text-white font-mono focus:outline-none focus:border-terra-500 min-h-[44px] flex-1 min-w-0 max-w-md"
+                        />
+                        <button
+                            type="submit"
+                            disabled={busy !== null || !spareInput.trim()}
+                            className="px-4 py-2.5 rounded-xl bg-bp-cta-fill hover:bg-bp-cta-hover text-xs font-semibold text-bp-cta-on disabled:opacity-50 min-h-[44px]"
+                        >
+                            {t(W.spareAdd)}
+                        </button>
+                    </form>
+                )}
             </div>
 
             {/* The lower halves of the panels this list replaces (design §5.2): nothing an owner has goes. */}

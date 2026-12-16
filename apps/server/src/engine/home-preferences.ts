@@ -1,12 +1,12 @@
 /**
- * A member's Home, kept on their account: which cards are on it (`home.layout`) and the categories they starred
- * (`interests`). Two keys of member_preferences (design: scratch/global-node/DESIGN-home-dashboard-fable.md §4.2,
+ * A member's Home, kept on their account: which cards are on it (`home.layout`) and what they starred (`interests`: Market
+ * categories and themes, @beanpool/core interests.ts, issue #3408 slice I2). Two keys of member_preferences (design: scratch/global-node/DESIGN-home-dashboard-fable.md §4.2,
  * §4.3; slice H1), saved through setMemberPreferences and served by getMemberPreferences to their owner alone.
  *
- * - **Unknown ids are dropped, never refused.** A phone newer than the node knows cards and categories the node doesn't, and
+ * - **Unknown ids are dropped, never refused.** A phone newer than the node knows cards and interests the node doesn't, and
  *   one older doesn't know the node's newest: either way the rest of what it sent is kept. Repeats are dropped too.
- * - **Bounded before anything is dropped.** More than 32 ids in a list of the layout (or 32 dismissals), or more than 17
- *   interests, is refused whole, with a sentence; so is any shape that isn't the one below, or a date that isn't one.
+ * - **Bounded before anything is dropped.** More than 32 ids in a list of the layout (or 32 dismissals), or more than core's
+ *   count of interests (INTEREST_IDS, 22: the Market's 17 categories and five themes), is refused whole, with a sentence; so is any shape that isn't the one below, or a date that isn't one.
  * - **`needs` and `community` can't be hidden or dismissed** (the card that costs a member something if missed, and the one
  *   that holds Arrange), so either is dropped from `hidden` and `dismissed`. `find`'s first 30 days on the global node are
  *   the Home route's to honour: it is stored like any other card.
@@ -38,7 +38,7 @@
  * The rows travel to a standby inside the member's row, as every preference does (replication-manifest.ts).
  */
 import {
-    HOME_FRAME_MESSAGES, PRICING_CATEGORIES, TOUR_PREF_KEY, TOUR_RECORD_MESSAGE, checkHomeLayout, checkTourRecord, readHomeLayout,
+    HOME_FRAME_MESSAGES, INTEREST_IDS as CORE_INTEREST_IDS, TOUR_PREF_KEY, TOUR_RECORD_MESSAGE, checkHomeLayout, checkTourRecord, readHomeLayout,
     readTourRecord, type HomeLayoutV2, type TourRecord,
 } from '@beanpool/core';
 import { db } from '../db/db.js';
@@ -46,10 +46,17 @@ import { db } from '../db/db.js';
 export const HOME_LAYOUT_PREF_KEY = 'home.layout';
 export const INTERESTS_PREF_KEY = 'interests';
 export const SAW_LEDGER_PREF_KEY = 'saw_ledger';
+/**
+ * "I still have my 12 words", kept on the account (DESIGN-home-default-fable.md §2.5, slice D1), so the phone and the web
+ * agree: said in Account Protection or on the 12-words card, or written by saving or printing the recovery kit. One way,
+ * as `saw_ledger`: a true is kept and nothing un-sets it (a done step never un-ticks). It ends the safety card and ticks
+ * First steps' `words` line; it is no way back, so `me.wayBack` never reads it.
+ */
+export const WORDS_KEPT_PREF_KEY = 'words_kept';
 /** When the interests last changed, stamped by the node beside them. Not a key an app may send. */
 export const INTERESTS_STAMP_PREF_KEY = 'interests.updatedAt';
 /** The preference keys this module owns, as the apps send and read them (and as they are stored). */
-export const HOME_PREFERENCE_KEYS: readonly string[] = [HOME_LAYOUT_PREF_KEY, INTERESTS_PREF_KEY, TOUR_PREF_KEY, SAW_LEDGER_PREF_KEY];
+export const HOME_PREFERENCE_KEYS: readonly string[] = [HOME_LAYOUT_PREF_KEY, INTERESTS_PREF_KEY, TOUR_PREF_KEY, SAW_LEDGER_PREF_KEY, WORDS_KEPT_PREF_KEY];
 export { TOUR_PREF_KEY };
 
 /** Every card Home can show, in the design's default order (§3.1). A member can't make a card; the catalogue is the catalogue. */
@@ -62,12 +69,15 @@ export type HomeCardId = (typeof HOME_CARD_IDS)[number];
 /** The cards a member can't hide (or dismiss): `needs`, and `community`, which carries Arrange. */
 export const UNHIDEABLE_HOME_CARDS: readonly HomeCardId[] = ['needs', 'community'];
 
-/** The category ids a member can star: the 17 the Market and the composer use. */
-export const INTEREST_IDS: readonly string[] = PRICING_CATEGORIES.map((c) => c.id);
+/**
+ * The ids a member can star: core's one list (@beanpool/core interests.ts), the Market's 17 categories and the themes found
+ * by a listing's tags. Never kept a second time here; GET /api/home and /api/community/info say it as `features.interestIds`.
+ */
+export const INTEREST_IDS: readonly string[] = CORE_INTEREST_IDS;
 
 /** The most ids a list of the layout (order, hidden) or its dismissals may carry, counted before anything is dropped. */
 export const MAX_LAYOUT_IDS = 32;
-/** The most interests a member may send, counted before anything is dropped: one of each category. */
+/** The most interests a member may send, counted before anything is dropped: one of each interest core names. */
 export const MAX_INTERESTS = INTEREST_IDS.length;
 
 /** A member's version-1 Home layout as it is stored and served (today's apps). */
@@ -91,13 +101,13 @@ export const HOME_LAYOUT_SHAPE_MESSAGE =
     'A Home layout is { v: 1, order: [card ids], hidden: [card ids], dismissed: { card id: date }, updatedAt: date }.';
 export const HOME_LAYOUT_TOO_MANY_MESSAGE = `A Home layout names at most ${MAX_LAYOUT_IDS} cards in each list.`;
 export const HOME_LAYOUT_DATE_MESSAGE = 'A date in a Home layout is a date and time, as 2026-10-02T15:40:00.000Z.';
-export const INTERESTS_SHAPE_MESSAGE = 'Interests are a list of category ids, such as ["food", "garden"].';
-export const INTERESTS_TOO_MANY_MESSAGE = `Interests name at most ${MAX_INTERESTS} categories, one of each.`;
+export const INTERESTS_SHAPE_MESSAGE = 'Interests are a list of interest ids, such as ["food", "music"].';
+export const INTERESTS_TOO_MANY_MESSAGE = `Interests name at most ${MAX_INTERESTS} interests, one of each.`;
 export const HOME_MEMBERS_ONLY_MESSAGE = 'Only a member of this community keeps a Home here.';
 
 const CARDS: ReadonlySet<string> = new Set(HOME_CARD_IDS);
 const UNHIDEABLE: ReadonlySet<string> = new Set(UNHIDEABLE_HOME_CARDS);
-const CATEGORIES: ReadonlySet<string> = new Set(INTEREST_IDS);
+const INTERESTS_KNOWN: ReadonlySet<string> = new Set(INTEREST_IDS);
 /** The longest date text taken: an ISO date with a six-digit year and an offset is 35 characters. */
 const MAX_DATE_LENGTH = 40;
 
@@ -205,7 +215,7 @@ export function parseHomeLayout(value: unknown, now: Date = new Date()): HomeLay
 /** A member's interests, as they sent them, made what is kept. THROWS a sentence for the member on a body it refuses. */
 export function parseInterests(value: unknown): string[] {
     if (!Array.isArray(value)) throw new Error(INTERESTS_SHAPE_MESSAGE);
-    return knownIds(value, CATEGORIES, { shape: INTERESTS_SHAPE_MESSAGE, max: MAX_INTERESTS, tooMany: INTERESTS_TOO_MANY_MESSAGE });
+    return knownIds(value, INTERESTS_KNOWN, { shape: INTERESTS_SHAPE_MESSAGE, max: MAX_INTERESTS, tooMany: INTERESTS_TOO_MANY_MESSAGE });
 }
 
 /** A stored layout through the same checks, or null when it isn't one. */
@@ -223,7 +233,7 @@ export function readStoredInterests(stored: string | null | undefined): string[]
     if (typeof stored !== 'string') return null;
     try {
         const list = JSON.parse(stored);
-        return Array.isArray(list) ? knownIds(list, CATEGORIES, null) : null;
+        return Array.isArray(list) ? knownIds(list, INTERESTS_KNOWN, null) : null;
     } catch {
         return null;
     }
@@ -298,6 +308,11 @@ export function homePreferenceWrites(publicKey: string, preferences: Record<stri
             if (!hasSawLedger(publicKey)) writes.push([SAW_LEDGER_PREF_KEY, 'true']);
         }
     }
+    if (Object.prototype.hasOwnProperty.call(preferences, WORDS_KEPT_PREF_KEY)) {
+        if (preferences[WORDS_KEPT_PREF_KEY] === true || preferences[WORDS_KEPT_PREF_KEY] === 'true') {
+            if (!hasKeptWords(publicKey)) writes.push([WORDS_KEPT_PREF_KEY, 'true']);
+        }
+    }
     return writes;
 }
 
@@ -305,8 +320,15 @@ export function hasSawLedger(publicKey: string): boolean {
     return storedValue(publicKey, SAW_LEDGER_PREF_KEY) === 'true';
 }
 
+/** Whether this member has said they still have their 12 words, or saved the recovery kit (WORDS_KEPT_PREF_KEY). Their own reads only. */
+export function hasKeptWords(publicKey: string): boolean {
+    return storedValue(publicKey, WORDS_KEPT_PREF_KEY) === 'true';
+}
+
 /** A member's Home keys as served: each one saved, through the checks; the interests with the node's stamp for them. */
-export type OwnHomePreferences = { 'home.layout'?: HomeLayout; interests?: string[]; interestsUpdatedAt?: string; tour?: TourRecord; saw_ledger?: boolean };
+export type OwnHomePreferences = {
+    'home.layout'?: HomeLayout; interests?: string[]; interestsUpdatedAt?: string; tour?: TourRecord; saw_ledger?: boolean; words_kept?: boolean;
+};
 
 /** The Home keys this member has, through the checks, for their own read: a key never saved (or unreadable) is absent. */
 export function ownHomePreferences(publicKey: string): OwnHomePreferences {
@@ -321,6 +343,7 @@ export function ownHomePreferences(publicKey: string): OwnHomePreferences {
     const tour = getTourRecord(publicKey);
     if (tour) out.tour = tour;
     if (hasSawLedger(publicKey)) out[SAW_LEDGER_PREF_KEY] = true;
+    if (hasKeptWords(publicKey)) out[WORDS_KEPT_PREF_KEY] = true;
     return out;
 }
 
@@ -340,6 +363,9 @@ export function homePreferencesNamed(publicKey: string, preferences: unknown): O
     if (Object.prototype.hasOwnProperty.call(preferences, TOUR_PREF_KEY) && own.tour) out.tour = own.tour;
     if (Object.prototype.hasOwnProperty.call(preferences, SAW_LEDGER_PREF_KEY) && own[SAW_LEDGER_PREF_KEY]) {
         out[SAW_LEDGER_PREF_KEY] = own[SAW_LEDGER_PREF_KEY];
+    }
+    if (Object.prototype.hasOwnProperty.call(preferences, WORDS_KEPT_PREF_KEY) && own[WORDS_KEPT_PREF_KEY]) {
+        out[WORDS_KEPT_PREF_KEY] = own[WORDS_KEPT_PREF_KEY];
     }
     return out;
 }

@@ -27,13 +27,11 @@
  * inside `shares[]`, so a body-supplied owner would sail past it. Taking it from the actor means
  * the question never arises.
  *
- * ## What the public read gives away
+ * ## Nothing here is public
  *
- * `GET /api/recovery/keepers/:callsign` is a membership oracle: it answers, to anyone, whether a
- * callsign exists on this node and roughly how it is protected. ONBOARDING accepts this — a
- * frightened user on a new phone has no identity to sign with, and the restore screen cannot be
- * drawn without it — and it is rate-limited and returns types and counts only, never identities.
- * Answering with keeper pubkeys would turn a callsign into a map of who trusts whom.
+ * Every route here answers its signed member alone (activeSigner), and none answers for a name: the public keeper
+ * summary by callsign went with keeper recovery, and a restore finds its account from a verified sign-in
+ * (routes/recovery-collect.ts), never from a typed name.
  */
 
 import Router from '@koa/router';
@@ -51,6 +49,7 @@ import {
     RecoveryShareError,
     type KeeperShareInput,
     type KeeperType,
+    type StoredKeeperShare,
 } from '../engine/recovery-shares.js';
 import { depositSsoKeeperGeneration, KeeperDepositError, type SsoKeeperResult } from '../engine/keeper-deposit.js';
 import { RecoverySealKeyMissing, RecoverySealUnopenable } from '../services/recovery-seal-key.js';
@@ -177,6 +176,8 @@ export function parseShares(raw: unknown): KeeperShareInput[] {
             ephemeralPubkey: optionalString(s.ephemeralPubkey, `shares[${i}].ephemeralPubkey`, MAX_FIELD_CHARS),
             ssoLookupHash: optionalString(s.ssoLookupHash, `shares[${i}].ssoLookupHash`, MAX_FIELD_CHARS),
             ssoLookupSalt: optionalString(s.ssoLookupSalt, `shares[${i}].ssoLookupSalt`, MAX_FIELD_CHARS),
+            // Read only so a deposit that sends one is refused (engine/keeper-deposit.ts): the node derives it.
+            ssoFindHash: optionalString(s.ssoFindHash, `shares[${i}].ssoFindHash`, MAX_FIELD_CHARS),
             kdfParams: optionalString(s.kdfParams, `shares[${i}].kdfParams`, MAX_FIELD_CHARS),
         };
     });
@@ -197,6 +198,8 @@ export function ssoDepositBody(owner: string, result: SsoKeeperResult) {
         threshold: isSingle ? 1 : TWO_LAYER_THRESHOLD,
         keepers: listKeeperTypes(owner),
         enrolledSso: currentShares.filter(s => s.holderType === 'sso').map(s => s.holderRef),
+        // As `/api/recovery/shares/status` says it: so a Refresh (the same Connect) shows the sign-in findable at once.
+        findableSso: findableSignIns(currentShares),
     };
 }
 
@@ -277,6 +280,18 @@ export function recoverySealFailure(ctx: any, e: unknown): boolean {
     ctx.status = 503;
     ctx.body = { error: e.message, code: e.code };
     return true;
+}
+
+/**
+ * The member's sign-ins whose current copy a restore here finds from the sign-in alone (recovery S4; scratch design
+ * DESIGN-recovery-no-callsign-fable.md §8): those whose copy holds its find hash (engine/recovery-find.ts). A copy made
+ * before the find hash has none until its member's first restore heals it, or until the member connects that sign-in again
+ * (Account Protection's Refresh); so does one only a key a take-over replaced opens (engine/recovery-shares.ts rowToShare
+ * reads it without, as the start's relock will leave it). Provider names only, of the member's own copies: never a hash,
+ * and nothing a stranger could test a sign-in against. Read from the replicated column, so a standby answers the same.
+ */
+export function findableSignIns(currentShares: readonly StoredKeeperShare[]): string[] {
+    return currentShares.filter(s => s.holderType === 'sso' && !!s.ssoFindHash).map(s => s.holderRef);
 }
 
 /**
@@ -524,6 +539,8 @@ export function createKeeperRoutes(deps: RouteDeps): Router {
                 shareTag: s.shareTag,
                 ssoLookupHash: s.ssoLookupHash,
                 ssoLookupSalt: s.ssoLookupSalt,
+                // Carried, so the sign-in that stays is still found by a restore (engine/recovery-find.ts).
+                ssoFindHash: s.ssoFindHash,
                 kdfParams: s.kdfParams,
             });
         }
@@ -663,6 +680,9 @@ export function createKeeperRoutes(deps: RouteDeps): Router {
             throw e;
         }
         const enrolledSso = currentShares.filter(s => s.holderType === 'sso').map(s => s.holderRef);
+        // Which of those a restore here finds from the sign-in alone (S4): Account Protection offers Refresh for the rest
+        // (@beanpool/core signInsToRefresh). A new field, so an app from before it reads every other field as it did.
+        const findableSso = findableSignIns(currentShares);
         const countOf = (t: KeeperType) => keepers.find(k => k.holderType === t)?.count ?? 0;
 
         // How many pieces the member can get WITHOUT another person choosing to help.
@@ -697,6 +717,7 @@ export function createKeeperRoutes(deps: RouteDeps): Router {
             generation: getCurrentGeneration(owner),
             keepers,
             enrolledSso,
+            findableSso,
             communityCopy: copy.kept ? { since: copy.since, placement: copy.placement, copy: copy.copy } : null,
             communityCopyUnopenable: copy.unopenable,
             // Which of the vault's community copies is this community's (the member's phone derives its own label from it).

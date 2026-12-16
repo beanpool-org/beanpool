@@ -1,6 +1,6 @@
 import React, { useCallback, useEffect, useState } from 'react';
 import type { NodeProfile } from '../../lib/profiles';
-import { acknowledgeAlerts, getAlertsStatus, saveAlertsChannel, sendTestAlert, getTfaSessionToken, type AlertsStatus } from '../../lib/node-client';
+import { acknowledgeAlerts, getAlertsStatus, saveAlertsChannel, sendTestAlert, type AlertsStatus } from '../../lib/node-client';
 import { nodeCredential } from '../../lib/profiles';
 
 /**
@@ -13,7 +13,7 @@ export interface AlertsPanelProps {
     activeNode: NodeProfile;
 }
 
-const TOO_OLD = "This server's BeanPool is older than alerts: update it to use them.";
+const NOT_A_STATUS = "The server's answer was not an alerts status.";
 
 /** " (×5)": the same line told that many times, kept as one, as the channel shows it; nothing when once. */
 function times(count: number | undefined): string {
@@ -40,23 +40,23 @@ export function AlertsPanel({ activeNode }: AlertsPanelProps) {
     const [form, setForm] = useState<{ url: string; format: 'ntfy' | 'json'; token: string } | null>(null);
     const [busy, setBusy] = useState(false);
 
-    const creds = useCallback(() => [nodeCredential(activeNode), getTfaSessionToken(activeNode.id)] as const, [activeNode.id, nodeCredential(activeNode)]);
+    const creds = useCallback(() => [nodeCredential(activeNode)] as const, [activeNode.id, nodeCredential(activeNode)]);
 
     const load = useCallback(async () => {
         try {
             const s = await getAlertsStatus(activeNode.url, ...creds());
-            if (!s || typeof s !== 'object' || !Array.isArray(s.active)) throw new Error(TOO_OLD);
+            if (!s || typeof s !== 'object' || !Array.isArray(s.active)) throw new Error(NOT_A_STATUS);
             setStatus(s);
             setLoadError(null);
         } catch (e: unknown) {
             setStatus(null);
-            setLoadError((e as { status?: number })?.status === 404 ? TOO_OLD : e instanceof Error ? e.message : String(e));
+            setLoadError(e instanceof Error ? e.message : String(e));
         }
     }, [activeNode.url, creds]);
 
     useEffect(() => { void load(); }, [load]);
 
-    const run = async (work: () => Promise<{ status: AlertsStatus }>, done: string | ((r: any) => string)) => {
+    const run = async <T extends { status: AlertsStatus }>(work: () => Promise<T>, done: string | ((r: T) => string)) => {
         setBusy(true);
         setMessage(null);
         try {
@@ -135,7 +135,7 @@ export function AlertsPanel({ activeNode }: AlertsPanelProps) {
                         ))}
                         {status.assistants && (status.assistants.connected > 0 || status.assistants.calls > 0) && (
                             <p className="text-xs text-nature-300 m-0 break-words" data-testid="alerts-assistants">
-                                AI assistants today: {status.assistants.calls} call{status.assistants.calls === 1 ? '' : 's'} · {status.assistants.connected} connected.
+                                AI assistants today: {status.assistants.calls} call{status.assistants.calls === 1 ? '' : 's'} · {status.assistants.connected} connected{(status.assistants.takedowns ?? 0) > 0 ? ` · ${status.assistants.takedowns} post${status.assistants.takedowns === 1 ? '' : 's'} taken down` : ''}.
                             </p>
                         )}
                         {status.acknowledge && (

@@ -1,8 +1,13 @@
 import React, { useState, useEffect, useCallback, useRef } from 'react';
-import { View, Text, StyleSheet, Image, Pressable, ScrollView, TextInput, Alert, Keyboard, ActivityIndicator, DeviceEventEmitter } from 'react-native';
-import { KeyboardAvoidingView } from 'react-native-keyboard-controller';
+import { View, Text, StyleSheet, Image, Pressable, ScrollView, TextInput, Keyboard, ActivityIndicator, DeviceEventEmitter, useWindowDimensions } from 'react-native';
+import { Alert } from '../../utils/keyboard-alert';
+import { KeyboardAvoidingView, KeyboardAwareScrollView } from 'react-native-keyboard-controller';
+import { useKeepCaretVisible } from '../../components/useKeepCaretVisible';
+import { DotMark } from '../../components/DotMark';
+import { useScreenKeyboardOffset } from '../../components/useScreenKeyboardOffset';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useLocalSearchParams, router, useFocusEffect, ErrorBoundary } from 'expo-router';
+import { leaveScreen } from '../../utils/leave-screen';
 
 export { ErrorBoundary };
 import { Picker } from '@react-native-picker/picker';
@@ -11,10 +16,31 @@ import {
     getPost, updatePost, deletePost, pausePost, resumePost,
     requestMarketplacePost, approveMarketplaceRequest, rejectMarketplaceRequest, cancelMarketplaceRequest,
     acceptMarketplacePost, completeMarketplaceTransaction, cancelMarketplaceTransaction,
-    submitRating, reportAbuse, getDb, getMemberRatings, createConversationApi, insertMessage, getUnreadCountForPost, getBalance,
-    treasuryApprove, treasuryComplete, treasuryReject, getMarketplaceTransactions, getDealsFor,
-    fetchGroupDetails, deleteGroupPostApi, unpinPostOnNode
+    submitRating, reportAbuse, getDb, getMemberRatings, createConversationApi, insertMessage, getUnreadCountForPost, getBalance, refreshBalanceFromServer,
+    treasuryApprove, treasuryComplete, treasuryReject, getMarketplaceTransactions, getDealsFor, treasuryTakeUp, payNowMarketplacePost, getEnterpriseStatuses,
+    fetchGroupDetails, deleteGroupPostApi, unpinPostOnNode, signStandingStart, stopStandingDeal, getListingItems, refreshPost,
+    lowerStandingPeriod, answerStandingAsk, withdrawStandingAsk, getReachablePeers,
 } from '../../utils/db';
+import { PerItemFields } from '../../components/PerItemFields';
+import {
+    CashAlsoNeededField, EDIT_LOCK_LINES, ListingLocationRow, ListingPinDropModal, ListingReachField,
+    parseStoredReachPeers, requestDeviceLocation, type ReachChoice, type ReachPeerOption,
+} from '../../components/ListingFormFields';
+import { chatMoment, noteNotifyMoment, useScreenShowing } from '../../components/NotifyLine';
+import { PerItemTakeUp } from '../../components/PerItemTakeUp';
+// "Buy for {enterprise}": a keeper takes up a member's Offer priced for each one for the enterprise (stall slice 2).
+import { EnterpriseTakeUp } from '../../components/EnterpriseTakeUp';
+import { enterpriseTakeUpOffered, takeUpButtons, TAKE_UP_WORDS, PAY_NOW_WORDS, payNowShown, giftSpendSheet, type GiftSpendSheet, type TakeUpAnswer, type TakeUpButton, type TakeUpEnterprise } from '@beanpool/core';
+import { PayNow } from '../../components/PayNow';
+import { GiftSpendSheetView, useCommunityHere, useGiftIdeas } from '../../components/GiftSheets';
+import {
+    carryTotalToEach, itemsHeldIn, perItemAfterUnitsChanged, perItemEditFields, perItemEditStart, perItemHeldNote, perItemLines,
+    perItemLotForOtherLine, perItemRefusalText, priceUnitTakesQuantity, priceUnitsOffered, type ItemLot, type PerItemField,
+    ITEM_BOX_START, itemDealRow, itemDealTakenLine, itemSellerStock, itemTakeUpBox, itemTakeUpRefusalIn, type ItemBoxState,
+} from '@beanpool/core';
+import { StandingPanel, StandingTakeUp, type StandingChoice, type StandingLowerStep } from '../../components/StandingDeal';
+import { standingOfRow } from '../../utils/standing-row';
+import { missingListingLine, openedForListing } from '../../utils/listing-after-join';
 import { isPostPinned, pinnedDetailLine, showPinMenu, pinFailureText } from '../../utils/pins';
 import { usePinRole } from '../../utils/use-pin-role';
 import { PinSheet } from '../../components/PinSheet';
@@ -24,11 +50,17 @@ import { loadIdentity } from '../../utils/identity';
 import { getProfileStatus, acceptNeedsProfileLine } from '../../utils/profile-status';
 import { ReviewModal } from '../../components/ReviewModal';
 import { MyDealsSheet } from '../../components/MyDealsSheet';
-import { askForPostPhoto } from '../../utils/post-photo';
+import { BillsGiftTab } from '../../components/BillsGift';
+import { askForPostPhotos } from '../../utils/post-photo';
+import { usePhotoFocusList } from '../../utils/use-photo-focus-list';
+import { PhotoFocusAdjust } from '../../components/PhotoFocusAdjust';
 import { CurrencyDisplay } from '../../components/CurrencyDisplay';
-import { MemberAvatar } from '../../components/MemberAvatar';
+import { BeansText } from '../../components/BeansText';
+import { AuthorCard } from '../../components/AuthorCard';
 import { PhotoCarousel } from '../../components/PhotoCarousel';
+import { ChatPhotoViewer } from '../../components/chat/ChatPhoto';
 import { CategoryTile } from '../../components/CategoryTile';
+import { CardChip, useCardShell } from '../../components/market-card-shell';
 import { POST_CATEGORIES, categoryEmoji, categoryLabel } from '../../constants/categories';
 import { hapticSuccess, hapticWarning, hapticTick } from '../../utils/haptics';
 import { blockUser } from '../../utils/blocklist';
@@ -40,12 +72,16 @@ import { ShowOnGlobalHostRow, listingForCopy } from '../../components/ShowOnGlob
 import { isHiddenAuthor } from '../../utils/posts-view';
 import { shownPostAfterReload } from '../../utils/shown-post';
 import { useNodeProfile } from '../../utils/use-node-profile';
+import { ForumLinkedTopics } from '../../components/forum/ForumLinks';
 import { SharePostButtons } from '../../components/SharePost';
-import { useReaderFeatures } from '../../utils/use-reader-features';
+import { useReaderFeatures, useShowcaseMode } from '../../utils/use-reader-features';
 import { readsOwn } from '../../utils/reads-own';
-import { showcaseMode } from '../../utils/node-profile';
+import { pollsInformal, showcaseMode } from '../../utils/node-profile';
+import { PollCard } from '../../components/PollCard';
 import { LocalCommunityMark } from '../../components/showcase/LocalCommunityMark';
-import { eventCopyOf, LOCAL_COMMUNITY_LINES, LOCAL_COMMUNITY_EMOJI, placeShownRoughly, PLACE_WORDS, formatDate, formatNumber, t, tn, upperCase, parseAmount, amountRefusalWords, ANY_DECIMALS, dealQuantityUnit, type DealQuantityUnit, listingDeals, listingDealLines, dealSideOf, dealMoves, releaseLine, type DealMoves, type DealRow, editedTagsOver, FREE_TAGS_MAX, listingFreeTags, postTagsOf, storedFreeTags, storedPostTags } from '@beanpool/core';
+import { eventCopyOf, LOCAL_COMMUNITY_LINES, LOCAL_COMMUNITY_EMOJI, placeShownRoughly, PLACE_WORDS, formatDate, formatNumber, t, tn, parseAmount, amountRefusalWords, ANY_DECIMALS, dealQuantityUnit, listingDeals, listingDealLines, dealSideOf, dealMoves, releaseLine, type DealMoves, type DealRow, editedTagsOver, FREE_TAGS_MAX, listingFreeTags, postTagsOf, storedFreeTags, storedPostTags, MARKET_CARD_SHELL as SHELL, MARKET_CARD_TYPE, NEED_ANSWER_WORDS, needAnswerLine, freePriceWords, freePriceLabel, perItemCard, upperCase, standingFieldsFor, standingRoomOf, standingUnitForListing, aboutOfPost, chatAboutDrafts, feeOf, formatHundredths, isHundredths, parseHundredths, weightTakeUpLine } from '@beanpool/core';
+import { dealAmountOrNull, priceAsTyped } from '../../utils/listing-money';
+import { committedOfferWords, confirmWorkedLabel, netWords, priceUnitWords, requestedNeedWords, requestQuantityWords, trustCommitmentCopy } from '../../utils/price-unit-words';
 import { TagPicker } from '../../components/TagPicker';
 import { PostTagChips } from '../../components/PostTagChips';
 import { Sentence } from '../../components/Sentence';
@@ -58,11 +94,15 @@ import { REPORT_REASONS, CHILD_SAFETY_REASON, CHILD_SAFETY_HINT, reportedAlertBo
 import { changedElsewhere } from '../../utils/changed-elsewhere';
 import { requestSync } from '../../services/pillar-sync';
 import { signedRequestWords } from '../../components/signed-request-lines';
+import { eventLineWords } from '../../components/event-lines';
 import { openLookDoor } from '../../utils/look-door';
+import { KnowledgeDetail, KnowledgeMissing } from '../../components/learn/KnowledgeDetail';
+import { useKnowledgePage } from '../../components/learn/useKnowledgePage';
 
-// Turn a server trade-gate rejection into a friendly title + message. The covenant / contribution
-// / holiday gates carry a stable "PREFIX: <human text>" so we can give them a helpful heading. The headings and the
-// phone's own sentences are in the member's language; the node's own sentence is shown as it sent it (slice S4).
+// Turn a server trade-gate rejection into a friendly title + message. The covenant and holiday gates carry a stable
+// "PREFIX: <human text>" so we can give them a helpful heading. The headings and the phone's own sentences are in the
+// member's language; the node's own sentence is shown as it sent it (slice S4). Credit someone gave them that waits for a
+// first Offer (GIFT_WAITING) is not here: it is the gift's own sheet (DESIGN-credit-unlock-offer-fable.md §2.7).
 function explainTradeError(e: any): { title: string; message: string } {
     const raw = String(e?.message || e || t('Something went wrong'));
     // Offer covenant, banded (Trust Model v3): "FLOOR_LOCKED:live:need:unlockedAt:wouldReach: <sentence>".
@@ -70,121 +110,19 @@ function explainTradeError(e: any): { title: string; message: string } {
     if (raw.startsWith('FLOOR_LOCKED')) {
         return { title: t('🎣 Post an Offer to go deeper'), message: raw.replace(/^FLOOR_LOCKED(:\d+){4}:\s*/, '') };
     }
-    if (raw.startsWith('COVENANT_REQUIRED')) {
-        return { title: t('🎣 Post an Offer first'), message: t('To spend on community credit (take your balance negative) you need at least one active Offer posted — a line in the water so others can trade with you in return. Post an Offer, then try again.') };
-    }
-    if (raw.startsWith('CONTRIBUTION_REQUIRED')) {
-        return { title: t('List an Offer first'), message: t('List at least one Offer of your own before you can request or accept from others.') };
-    }
     if (raw.startsWith('HOLIDAY_MODE')) {
         return { title: t('🌴 Holiday mode is on'), message: t('Turn off holiday mode in Settings before trading.') };
     }
     return { title: t('Error'), message: signedRequestWords(raw.replace(/^[A-Z_]+:\s*/, '')) };
 }
 
-/** A request's estimated length, in the listing price's own unit ("for {n} days" or "for {n} weeks" for a loan). */
-function requestQuantityWords(unit: DealQuantityUnit | null, isLoan: boolean, n: number): string {
-    if (isLoan) {
-        if (unit === 'week') return tn(n, 'for {n} week', 'for {n} weeks');
-        return tn(n, 'for {n} day', 'for {n} days');
-    }
-    if (unit === 'day') return tn(n, '{n} day', '{n} days');
-    if (unit === 'week') return tn(n, '{n} week', '{n} weeks');
-    if (unit === 'month') return tn(n, '{n} month', '{n} months');
-    if (unit === 'hour') return tn(n, '{n} hours estimated', '{n} hours estimated');
-    return '';
-}
-
-/** The commitment sentence for an Offer, in the price's own unit. Never a loan's: nothing is held while a loan is asked for. */
-function committedOfferWords(unit: DealQuantityUnit | null, hours: number, credits: number): string {
-    if (unit === 'day') {
-        return tn(
-            hours,
-            'You have committed {credits} credits ({n} day) to a Trust Wallet for this offer.',
-            'You have committed {credits} credits ({n} days) to a Trust Wallet for this offer.',
-            { credits }
-        );
-    }
-    if (unit === 'week') {
-        return tn(
-            hours,
-            'You have committed {credits} credits ({n} week) to a Trust Wallet for this offer.',
-            'You have committed {credits} credits ({n} weeks) to a Trust Wallet for this offer.',
-            { credits }
-        );
-    }
-    if (unit === 'month') {
-        return tn(
-            hours,
-            'You have committed {credits} credits ({n} month) to a Trust Wallet for this offer.',
-            'You have committed {credits} credits ({n} months) to a Trust Wallet for this offer.',
-            { credits }
-        );
-    }
-    if (unit === 'hour') {
-        return t('You have committed {credits} credits ({hours} hours) to a Trust Wallet for this offer.', { credits, hours });
-    }
-    return t('You have committed {credits} credits to a Trust Wallet for this offer.', { credits });
-}
-
-/** The commitment sentence for a Need: in the price's own unit (a Need is never a loan). */
-function requestedNeedWords(unit: DealQuantityUnit | null, hours: number, credits: number, net: string): string {
-    if (unit === 'day') {
-        return tn(
-            hours,
-            'You have requested to earn {credits} credits ({n} day) ({net} net after 1.5% transaction fee) {owned} for fulfilling this need.',
-            'You have requested to earn {credits} credits ({n} days) ({net} net after 1.5% transaction fee) {owned} for fulfilling this need.',
-            { credits, net }
-        );
-    }
-    if (unit === 'week') {
-        return tn(
-            hours,
-            'You have requested to earn {credits} credits ({n} week) ({net} net after 1.5% transaction fee) {owned} for fulfilling this need.',
-            'You have requested to earn {credits} credits ({n} weeks) ({net} net after 1.5% transaction fee) {owned} for fulfilling this need.',
-            { credits, net }
-        );
-    }
-    if (unit === 'month') {
-        return tn(
-            hours,
-            'You have requested to earn {credits} credits ({n} month) ({net} net after 1.5% transaction fee) {owned} for fulfilling this need.',
-            'You have requested to earn {credits} credits ({n} months) ({net} net after 1.5% transaction fee) {owned} for fulfilling this need.',
-            { credits, net }
-        );
-    }
-    if (unit === 'hour') {
-        return t('You have requested to earn {credits} credits ({hours} hours) ({net} net after 1.5% transaction fee) {owned} for fulfilling this need.', { credits, hours, net });
-    }
-    return t('You have requested to earn {credits} credits ({net} net after 1.5% transaction fee) {owned} for fulfilling this need.', { credits, net });
-}
-
 /** Lines kept as word() elsewhere (utils/market-global.ts, core), shown here in the member's language. */
 const LINES = { noBeansEditNote: NO_BEANS_EDIT_NOTE, childSafety: CHILD_SAFETY_REASON, childSafetyHint: CHILD_SAFETY_HINT };
 
-/** The unit after a price: per hour, day, week or month, or none for a total. */
-function priceUnitWords(priceType: string | null | undefined): string {
-    if (priceType === 'hourly') return t('/ Hr', undefined, 'price per hour');
-    if (priceType === 'daily') return t('/ Dy', undefined, 'price per day');
-    if (priceType === 'weekly') return t('/ Wk', undefined, 'price per week');
-    if (priceType === 'monthly') return t('/ Mo', undefined, 'price per month');
-    return '';
-}
-
-/** The label over the time a payer confirms at Release, for a deal priced by the hour, day, week or month. */
-function confirmWorkedLabel(priceType: string | null | undefined): string {
-    if (priceType === 'hourly') return t('CONFIRM ACTUAL HOURS WORKED');
-    if (priceType === 'daily') return t('CONFIRM ACTUAL DAYS WORKED');
-    if (priceType === 'weekly') return t('CONFIRM ACTUAL WEEKS WORKED');
-    if (priceType === 'monthly') return t('CONFIRM ACTUAL MONTHS WORKED');
-    return t('CONFIRM ACTUAL UNITS WORKED');
-}
-
-/** "(4.5) • 3 Reviews": a member's average and how many reviews, in the member's language. */
-const reviewsLine = (average: number, count: number) => tn(count, '({average}) • {n} Reviews', '({average}) • {n} Reviews', { average: formatNumber(average, 1) });
-
-export default function PostDetailModal() {
+function PostDetailModal() {
     const insets = useSafeAreaInsets();
+    // Whether this screen is the one in front: an event's named line goes when the page is covered (slice N2b).
+    const inFront = useScreenShowing();
     const { theme, colors } = useTheme();
     const styles = useStyles(({ theme, colors }) => StyleSheet.create({
         container: { flex: 1, backgroundColor: colors.surface.page },
@@ -193,65 +131,85 @@ export default function PostDetailModal() {
         closeBtn: { backgroundColor: colors.action.cta, paddingVertical: 12, paddingHorizontal: 24, borderRadius: 12 },
         closeBtnText: { color: colors.text.inverse, fontWeight: 'bold' },
 
-        header: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', paddingHorizontal: 16, paddingVertical: 12, borderBottomWidth: 1, borderBottomColor: colors.surface.subtle },
+        header: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', paddingHorizontal: 16, paddingVertical: 8, borderBottomWidth: 1, borderBottomColor: colors.surface.subtle },
         // Grows for a longer word than Back (up to 120, then the word shrinks), so it is never cut at 320dp and 1.3x.
-        backButton: { flexDirection: 'row', minWidth: 68, maxWidth: 120, height: 40, alignItems: 'center' },
+        backButton: { flexDirection: 'row', minWidth: 68, maxWidth: 120, minHeight: 48, alignItems: 'center' },
         backText: { color: colors.text.body, fontSize: 24, marginTop: -2 },
         headerTitle: { fontSize: 18, fontWeight: 'bold', color: colors.text.body, letterSpacing: 1, textTransform: 'uppercase' },
 
-        scroll: { paddingBottom: 60 },
+        // The page's column: 16 a side, as the event page's (DESIGN-detail-pages-fable.md §2.1); no block carries its own.
+        scroll: { padding: 16, paddingBottom: 60 },
 
-        // Type Badge
-        typeBadgeRow: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', paddingHorizontal: 20, paddingTop: 20, paddingBottom: 4 },
-        catBadge: { flex: 1, minWidth: 0, flexDirection: 'row', alignItems: 'center', gap: 8 },
-        catEmoji: { fontSize: 20 },
-        catLabel: { flexShrink: 1, fontSize: 12, fontWeight: '900', letterSpacing: 0.5 },
-        timeAgo: { color: colors.text.muted, fontSize: 12, fontWeight: '600', flexShrink: 0, marginLeft: 8 },
+        // The rhythm (§2.3, as DESIGN-detail-pages-frame-fable.md §3 amends it): 8 between lines inside a part, 12 from the title
+        // to the terms box and from the box to the action, 16 from the action to the photo and from the photo to the quiet row,
+        // 16 between parts. Radii, chips, boxes and button heights from the style box (components/market-card-shell.ts).
+        // 1. The chips, wrapping, never shrunk; the time at the right, never pushed off.
+        chipLine: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'flex-start', gap: 8, marginBottom: 8 },
+        chipLineChips: { flex: 1, minWidth: 0 },
+        timeAgo: { color: colors.text.muted, fontSize: 12, fontWeight: '600', flexShrink: 0 },
 
-        // Title & Description
-        postTitle: { color: colors.text.body, fontSize: 24, fontWeight: '800', paddingHorizontal: 20, paddingTop: 8, paddingBottom: 4 },
-        description: { color: colors.text.secondary, fontSize: 15, lineHeight: 22, paddingHorizontal: 20, paddingBottom: 16 },
+        // 4. The title: 22/800 in the heading's ink.
+        postTitle: { color: colors.text.heading, fontSize: 22, fontWeight: '800', lineHeight: 28, marginBottom: 12 },
+        // 10. The description: 15 on 22 in the body's ink.
+        description: { color: colors.text.body, fontSize: MARKET_CARD_TYPE.page.descriptionSize, lineHeight: MARKET_CARD_TYPE.page.descriptionLine, marginBottom: 16 },
 
-        // Photos
-        carouselWrap: { marginHorizontal: 20, marginBottom: 16 },
+        // 8. The photo: 4:3 of the column, under the column's corners; the tile 3:1 without one. 16 under the action (its
+        // last part's own gap is the take-up's 0, so the frame keeps 16 of its own above), 16 over the quiet row.
+        photoFrame: {
+            width: '100%', aspectRatio: SHELL.photo.grid.aspectWidth / SHELL.photo.grid.aspectHeight,
+            borderRadius: SHELL.radius, overflow: 'hidden', backgroundColor: colors.surface.subtle, marginTop: 16, marginBottom: 16,
+        },
+        tileBanner: { width: '100%', aspectRatio: 3, borderRadius: SHELL.radius, overflow: 'hidden', marginTop: 16, marginBottom: 16 },
 
-        // Price Card
-        priceCard: { marginHorizontal: 20, backgroundColor: colors.surface.card, borderRadius: 16, borderWidth: 1, borderColor: colors.border.default, paddingVertical: 20, alignItems: 'center', marginBottom: 16, shadowColor: '#000', shadowOffset: { width: 0, height: 1 }, shadowOpacity: 0.05, shadowRadius: 2, elevation: 1 },
-        priceLabel: { color: colors.text.muted, fontSize: 11, fontWeight: '800', letterSpacing: 1.5, textTransform: 'uppercase', marginBottom: 4 },
-        priceValue: { color: colors.text.body, fontSize: 36, fontWeight: '800' },
-        priceCurrency: { fontSize: 20, fontWeight: '500', color: colors.text.secondary },
+        // 6. The terms box: the page box, the label over the value, left-aligned. The value 18/800; a price 28/800, its unit 15/500.
+        termsBox: { marginBottom: 12 },
+        termsLabel: { marginBottom: 8 },
+        termsValue: { color: colors.text.heading, fontSize: MARKET_CARD_TYPE.page.termsValue.size, fontWeight: '800' },
+        termsNote: { color: colors.text.secondary, fontSize: 13, lineHeight: 18, marginTop: 4 },
+        termsMore: { minHeight: MARKET_CARD_TYPE.page.buttonHeight, justifyContent: 'center', alignSelf: 'flex-start', paddingRight: 12 },
+        termsMoreText: { fontSize: 14, fontWeight: '700', color: colors.text.link },
+        priceRow: { flexDirection: 'row', alignItems: 'center', flexWrap: 'wrap' },
+        priceValue: { color: colors.text.heading, fontSize: MARKET_CARD_TYPE.page.pagePrice.size, fontWeight: '800' },
+        priceUnit: { fontSize: 15, fontWeight: '500', color: colors.text.secondary, marginLeft: 2 },
 
-        // Author Card
-        authorCard: { marginHorizontal: 20, backgroundColor: colors.surface.card, borderRadius: 16, borderWidth: 1, borderColor: colors.border.default, padding: 16, marginBottom: 20, shadowColor: '#000', shadowOffset: { width: 0, height: 1 }, shadowOpacity: 0.05, shadowRadius: 2, elevation: 1 },
-        authorCardLabel: { color: colors.text.muted, fontSize: 10, fontWeight: '800', letterSpacing: 1.5, marginBottom: 12 },
-        authorRow: { flexDirection: 'row', alignItems: 'center' },
-        avatar: { width: 48, height: 48, borderRadius: 24, backgroundColor: theme === 'dark' ? 'rgba(217,119,87,0.2)' : 'rgba(217,119,87,0.1)', justifyContent: 'center', alignItems: 'center' },
-        avatarLetter: { color: palette.orangeAlt500, fontSize: 20, fontWeight: 'bold' },
-        authorInfo: { marginLeft: 12 },
-        authorName: { color: colors.text.body, fontSize: 16, fontWeight: '700' },
-        authorRating: { color: colors.text.secondary, fontSize: 12, marginTop: 2 },
+        // 9. The quiet row: Message and Share, each sized to its words and growing to share the line; wrapping by whole buttons.
+        quietRow: { flexDirection: 'row', flexWrap: 'wrap', gap: 8, alignItems: 'flex-start', marginBottom: 16 },
+        quietItem: { flexGrow: 1, flexBasis: 'auto', flexShrink: 0, maxWidth: '100%' },
+        quietButton: { borderWidth: 1.5, borderColor: colors.border.strong, backgroundColor: colors.surface.card, paddingHorizontal: 12 },
+        quietButtonText: { color: colors.text.body },
+
+        // The author card's own styles live in components/AuthorCard.tsx.
         roughPlace: { color: colors.text.secondary, fontSize: 13, lineHeight: 18, marginTop: -8, marginBottom: 16 },
 
         // Own Post Actions
-        ownPostActions: { paddingHorizontal: 20, gap: 10 },
+        ownPostActions: { gap: 10 },
         editPostBtn: { backgroundColor: colors.action.cta, borderRadius: 14, paddingVertical: 16, alignItems: 'center' },
         editPostBtnText: { color: colors.text.inverse, fontSize: 16, fontWeight: '800' },
         deletePostBtn: { borderRadius: 14, paddingVertical: 14, alignItems: 'center', borderWidth: 2, borderColor: colors.feedback.danger.border },
         deletePostBtnText: { color: colors.feedback.danger.fg, fontSize: 14, fontWeight: '700' },
-        pauseOfferBtn: { borderRadius: 14, paddingVertical: 14, alignItems: 'center', borderWidth: 2, borderColor: '#f59e0b' },
+        pauseOfferBtn: { borderRadius: 14, paddingVertical: 14, alignItems: 'center', borderWidth: 2, borderColor: colors.feedback.warning.border },
         pauseOfferBtnText: { color: colors.feedback.warning.fg, fontSize: 14, fontWeight: '700' },
 
         // Other's Post Actions
-        otherPostActions: { paddingHorizontal: 20, gap: 10 },
-        messageBtn: { backgroundColor: colors.surface.card, borderRadius: 14, paddingVertical: 16, alignItems: 'center', borderWidth: 1, borderColor: colors.border.default },
-        messageBtnText: { color: colors.text.body, fontSize: 16, fontWeight: '700' },
-        acceptBtn: { borderRadius: 14, paddingVertical: 16, alignItems: 'center' },
+        otherPostActions: { gap: 10 },
+        // A Message button (the quiet row's, a deal's): the neutral outline, 48 tall, corners 12, the body's words 15/700 (§2.2).
+        messageBtn: {
+            backgroundColor: colors.surface.card, minHeight: MARKET_CARD_TYPE.page.buttonHeight, borderRadius: MARKET_CARD_TYPE.page.buttonRadius,
+            paddingHorizontal: 12, paddingVertical: 8, alignItems: 'center', justifyContent: 'center', borderWidth: 1.5, borderColor: colors.border.strong,
+        },
+        messageInner: { flexDirection: 'row', alignItems: 'center', justifyContent: 'center', maxWidth: '100%' },
+        messageBtnText: { color: colors.text.body, fontSize: MARKET_CARD_TYPE.page.button.size, fontWeight: '700', textAlign: 'center', flexShrink: 1 },
+        // The commit (Accept / Fulfill / Borrow, Release): the filled page button, 48 tall, corners 12, 15/700 (§2.2).
+        acceptBtn: {
+            minHeight: MARKET_CARD_TYPE.page.buttonHeight, borderRadius: MARKET_CARD_TYPE.page.buttonRadius,
+            paddingHorizontal: 12, paddingVertical: 8, alignItems: 'center', justifyContent: 'center',
+        },
         acceptBtnOffer: { backgroundColor: colors.brand.fill },
         acceptBtnNeed: { backgroundColor: colors.action.fab },
-        acceptBtnText: { color: colors.text.inverse, fontSize: 16, fontWeight: '800' },
+        acceptBtnText: { color: colors.text.inverse, fontSize: MARKET_CARD_TYPE.page.button.size, fontWeight: '700', textAlign: 'center' },
 
         // Edit Section
-        editSection: { marginHorizontal: 20, backgroundColor: colors.surface.card, borderRadius: 16, borderWidth: 1, borderColor: colors.border.default, padding: 16 },
+        editSection: { backgroundColor: colors.surface.card, borderRadius: SHELL.radius, borderWidth: 1, borderColor: colors.border.default, padding: 16 },
         editSectionTitle: { color: colors.text.body, fontSize: 18, fontWeight: '800', marginBottom: 16 },
         editTypeRow: { flexDirection: 'row', gap: 10, marginBottom: 12 },
         editTypeBtn: { flex: 1, paddingVertical: 12, borderRadius: 12, borderWidth: 1, borderColor: colors.border.default, backgroundColor: colors.surface.app, alignItems: 'center' },
@@ -262,9 +220,20 @@ export default function PostDetailModal() {
         editPickerWrap: { backgroundColor: colors.surface.card, borderRadius: 12, borderWidth: 1, borderColor: colors.border.default, marginBottom: 10, overflow: 'hidden' },
         editPicker: { color: colors.text.body, height: 50 },
         editInput: { backgroundColor: colors.surface.card, borderRadius: 12, borderWidth: 1, borderColor: colors.border.default, paddingHorizontal: 14, paddingVertical: 12, color: colors.text.body, fontSize: 15, marginBottom: 10 },
+        editInputDisabled: { opacity: 0.6, backgroundColor: colors.surface.subtle },
+        editSectionLabel: { color: colors.text.secondary, fontSize: 12, fontWeight: '700', textTransform: 'uppercase', letterSpacing: 0.8, marginBottom: 4, marginTop: 4 },
+        editLockedBox: { backgroundColor: colors.surface.app, borderRadius: 12, borderWidth: 1, borderColor: colors.border.default, padding: 12, marginBottom: 12 },
+        editLockedTitle: { color: colors.text.heading, fontSize: 14, fontWeight: '800' },
+        editLockedHint: { color: colors.text.secondary, fontSize: 12, lineHeight: 17, marginTop: 4 },
+        editFreeChip: { paddingHorizontal: 10, paddingVertical: 8, minHeight: 44, justifyContent: 'center', borderRadius: 12, borderWidth: 2, borderColor: colors.brand.primary, backgroundColor: colors.brand.tint },
+        editFreeChipActive: { backgroundColor: colors.brand.fill, borderColor: colors.brand.fill },
+        editFreeChipText: { color: colors.brand.primary, fontSize: 13, fontWeight: '800' },
+        editFreeChipTextActive: { color: colors.text.onBrand },
+        editFeeNote: { color: colors.text.secondary, fontSize: 13, lineHeight: 18, marginBottom: 10 },
         editPhotoLabel: { color: colors.text.muted, fontSize: 11, fontWeight: '800', letterSpacing: 1, marginBottom: 8 },
         requiredStar: { color: colors.feedback.danger.fg },
         editPhotosRow: { flexDirection: 'row', gap: 8, marginBottom: 16, flexWrap: 'wrap' },
+        editPhotoHint: { color: colors.text.secondary, fontSize: 12, marginTop: -10, marginBottom: 16 },
         editPhotoThumb: { width: 60, height: 60, borderRadius: 12, overflow: 'hidden', position: 'relative' },
         editPhotoImg: { width: 60, height: 60, borderRadius: 12 },
         editPhotoRemove: { position: 'absolute', top: -2, right: -2, width: 20, height: 20, borderRadius: 10, backgroundColor: colors.feedback.danger.solid, justifyContent: 'center', alignItems: 'center' },
@@ -279,8 +248,14 @@ export default function PostDetailModal() {
         editSaveBtnText: { color: colors.text.inverse, fontSize: 15, fontWeight: '800' },
 
         // Transaction Logic Components
-        confirmBox: { backgroundColor: colors.surface.card, borderRadius: 16, padding: 16, marginTop: 8, borderWidth: 1, borderColor: colors.border.default, shadowColor: '#000', shadowOffset: { width: 0, height: 1 }, shadowOpacity: 0.05, shadowRadius: 2, elevation: 1 },
+        // The deal boxes on the style box's numbers (§2.2): its corners, border, ground, padding and the one card shadow.
+        confirmBox: {
+            backgroundColor: colors.surface.card, borderRadius: SHELL.radius, padding: SHELL.textPadding, marginTop: 8, borderWidth: SHELL.borderWidth,
+            borderColor: colors.border.default, shadowColor: '#000', shadowOffset: { width: 0, height: SHELL.shadow.offsetY },
+            shadowOpacity: SHELL.shadow.opacity, shadowRadius: SHELL.shadow.blur, elevation: SHELL.shadow.elevation,
+        },
         confirmBoxTitle: { color: colors.text.body, fontSize: 15, fontWeight: '800', textAlign: 'center', marginBottom: 12 },
+        needAnswerLine: { color: colors.text.body, fontSize: 14, lineHeight: 20, textAlign: 'center', marginBottom: 16 },
         confirmBoxLabel: { color: colors.text.muted, fontSize: 10, fontWeight: '800', letterSpacing: 1.5, marginBottom: 6 },
         confirmBoxInput: { backgroundColor: colors.surface.app, borderRadius: 12, borderWidth: 1, borderColor: colors.border.default, paddingHorizontal: 16, paddingVertical: 14, color: colors.text.body, fontSize: 16, fontWeight: '600', textAlign: 'center', marginBottom: 8 },
         cancelActionBtn: { flex: 1, paddingVertical: 12, borderRadius: 12, borderWidth: 1, borderColor: colors.border.default, backgroundColor: colors.surface.card, alignItems: 'center', justifyContent: 'center' },
@@ -291,12 +266,17 @@ export default function PostDetailModal() {
         cancelTxBtn: { marginTop: 12, borderWidth: 1, borderColor: colors.feedback.danger.border, backgroundColor: colors.surface.card, borderRadius: 12, paddingVertical: 14, alignItems: 'center' },
         cancelTxBtnText: { color: colors.feedback.danger.fg, fontSize: 14, fontWeight: '700' },
         requestsContainer: {
-            marginTop: 20,
+            marginTop: 16,
             backgroundColor: colors.surface.card,
-            borderRadius: 12,
-            padding: 16,
-            borderWidth: 1,
-            borderColor: colors.border.default
+            borderRadius: SHELL.radius,
+            padding: SHELL.textPadding,
+            borderWidth: SHELL.borderWidth,
+            borderColor: colors.border.default,
+            shadowColor: '#000',
+            shadowOffset: { width: 0, height: SHELL.shadow.offsetY },
+            shadowOpacity: SHELL.shadow.opacity,
+            shadowRadius: SHELL.shadow.blur,
+            elevation: SHELL.shadow.elevation,
         },
         requestsTitle: {
             color: colors.text.body,
@@ -307,10 +287,10 @@ export default function PostDetailModal() {
         requestCard: {
             flexDirection: 'column',
             backgroundColor: colors.surface.app,
-            borderWidth: 1,
-            borderColor: colors.surface.subtle,
-            borderRadius: 8,
-            padding: 12,
+            borderWidth: SHELL.borderWidth,
+            borderColor: colors.border.default,
+            borderRadius: SHELL.radius,
+            padding: SHELL.textPadding,
             marginBottom: 8
         },
         requestName: {
@@ -420,61 +400,12 @@ export default function PostDetailModal() {
             fontSize: 10,
             fontWeight: 'bold',
         },
-        pulseInspirationBox: {
-            backgroundColor: colors.feedback.warning.bg,
-            borderRadius: 16,
-            padding: 20,
-            alignItems: 'center',
-            borderWidth: 1,
-            borderColor: colors.feedback.warning.border,
-            marginVertical: 16,
-        },
-        pulseIcon: {
-            fontSize: 36,
-            marginBottom: 8,
-        },
-        pulseInspirationTitle: {
-            fontSize: 18,
-            fontWeight: '800',
-            color: colors.text.heading,
-            marginBottom: 6,
-            textAlign: 'center',
-        },
-        pulseInspirationText: {
-            fontSize: 14,
-            color: colors.text.secondary,
-            lineHeight: 20,
-            textAlign: 'center',
-            marginBottom: 16,
-        },
-        pulsePostOfferBtn: {
-            backgroundColor: palette.amber700,
-            paddingVertical: 12,
-            paddingHorizontal: 20,
-            borderRadius: 12,
-            alignItems: 'center',
-            justifyContent: 'center',
-            shadowColor: '#000',
-            shadowOffset: { width: 0, height: 2 },
-            shadowOpacity: 0.1,
-            shadowRadius: 4,
-            elevation: 2,
-        },
-        pulsePostOfferBtnText: {
-            color: '#ffffff',
-            fontWeight: '800',
-            fontSize: 15,
-        },
-        pulseFooterText: {
-            fontSize: 11,
-            color: colors.text.muted,
-            marginTop: 12,
-            fontStyle: 'italic',
-            textAlign: 'center',
-        },
     }));
 
-    const { id, txId } = useLocalSearchParams<{ id?: string | string[]; txId?: string | string[] }>();
+    const { id, txId, cameFor: cameForParam } = useLocalSearchParams<{ id?: string | string[]; txId?: string | string[]; cameFor?: string | string[] }>();
+    // Opened for the listing a member came for from a copy on the global community (utils/listing-after-join.ts): if it has
+    // gone, the missing view says so in those words, and its button goes to the Market.
+    const cameFor = openedForListing(cameForParam);
     const [keyboardHeight, setKeyboardHeight] = useState(0);
 
     useEffect(() => {
@@ -484,8 +415,10 @@ export default function PostDetailModal() {
     }, []);
     const { identity } = useIdentity();
     const [activeTx, setActiveTx] = useState<any>(null);
-    // The status of the deal a door named (an alert's txId) when that deal is over: said in one line, never the live deal.
-    const [pinnedOver, setPinnedOver] = useState<string | null>(null);
+    // The deal a door named (an alert's txId) when its Beans are not held: its status, and its standing deal's phase on the
+    // phone's copy (a short one's row is the period last settled, but the deal runs on). Said in one line when it is over,
+    // never the live deal (core listingDealLines.finished).
+    const [pinnedOver, setPinnedOver] = useState<Parameters<typeof listingDealLines.finished>[0] | null>(null);
     const [post, setPost] = useState<any>(null);
     // True only once the post is confirmed absent (local miss + the server-side
     // check has had time to land). Until then a local miss renders as loading,
@@ -515,7 +448,29 @@ export default function PostDetailModal() {
     const [editCredits, setEditCredits] = useState('');
     const [editPriceType, setEditPriceType] = useState<string>('fixed');
     const [editRepeatable, setEditRepeatable] = useState(false);
+    const [editCashAlsoNeeded, setEditCashAlsoNeeded] = useState(false);
+    const [editLat, setEditLat] = useState<number | null>(null);
+    const [editLng, setEditLng] = useState<number | null>(null);
+    const [editPinDropVisible, setEditPinDropVisible] = useState(false);
+    const [editReach, setEditReach] = useState<ReachChoice>('local');
+    const [editReachPeers, setEditReachPeers] = useState<string[]>([]);
+    const [editReachTouched, setEditReachTouched] = useState(false);
+    const [reachablePeerList, setReachablePeerList] = useState<ReachPeerOption[]>([]);
+    // A listing priced for each one (DESIGN-per-item-price-fable.md §2.5): the two boxes, the count and price for all of them the
+    // node held when the form opened (what the count is saved against), whether the seller touched the price-for-all box, and
+    // a stored price for all that was for another number than are left (its box opens empty and says why).
+    const [editItemCount, setEditItemCount] = useState('');
+    const [editItemLot, setEditItemLot] = useState('');
+    const [editLotTouched, setEditLotTouched] = useState(false);
+    const [editItemRefusal, setEditItemRefusal] = useState<{ field: PerItemField; text: string } | null>(null);
+    const [editItemStored, setEditItemStored] = useState<{ unitsLeft: number | null; lot: ItemLot | null } | null>(null);
+    /** The form for a listing priced each is waiting for the count to be read from the node: it can't be saved before. */
+    const [editItemLoading, setEditItemLoading] = useState(false);
+    const editPriceRef = useRef<TextInput>(null);
     const [editPhotos, setEditPhotos] = useState<string[]>([]);
+    // Each photo's focus, the part its card keeps (core photo-focus.ts): held by the photo itself, so it goes wherever that
+    // photo goes in editPhotos (taken off, several picked at once).
+    const editFocus = usePhotoFocusList();
     // "Put this in your shop" (slice S4′): where the listing is now, as the node says, and where the edit puts it.
     const [editShop, setEditShop] = useState<ShopToggleState>({ kind: 'hidden' });
     const [editInShop, setEditInShop] = useState(false);
@@ -534,11 +489,45 @@ export default function PostDetailModal() {
     // Transactions / Reporting state
     const [accepting, setAccepting] = useState(false);
     const [showAcceptConfirm, setShowAcceptConfirm] = useState(false);
-    const scrollViewRef = useRef<ScrollView>(null);
-    // Contribution-first gate: accepting an Offer requires having listed one.
-    const [blockedFromTrading, setBlockedFromTrading] = useState(false);
-    const [showContributionRequired, setShowContributionRequired] = useState(false);
+    // The per-item box's choice (core ItemBoxState), and the node's refusal of its last Confirm, said until the count changes.
+    const [eachState, setEachState] = useState<ItemBoxState>(ITEM_BOX_START);
+    const [eachRefusal, setEachRefusal] = useState<string | null>(null);
+    // Keeps the field being typed in (the edit form, the rating comment, the reply box) above the keyboard.
+    const { scrollRef: scrollViewRef, scrollProps: keepCaretVisible } = useKeepCaretVisible();
+    // This page is always an iPhone page sheet (sheetOptions in app/_layout.tsx), which starts below the window's top: the
+    // keyboard view below needs that much offset, or it lifts the page short by the sheet's top (utils/screen-keyboard-offset.ts).
+    const screenKeyboard = useScreenKeyboardOffset();
+    // The style box (components/market-card-shell.ts): the card's chips, the page's boxes and buttons, as the event page draws them.
+    const shell = useCardShell();
+    // The photo frame is 4:3 of the column (the screen less the page's 16 a side); the carousel needs the number.
+    const { width: screenWidth, fontScale } = useWindowDimensions();
+    const photoHeight = Math.round((screenWidth - 32) * SHELL.photo.grid.aspectHeight / SHELL.photo.grid.aspectWidth);
+    // The photo a tap opened whole (the frame crops to 4:3), among the photos the carousel drew: the same ~800 px photos in the
+    // full-screen viewer, which swipes through all of them from the one tapped.
+    const [viewer, setViewer] = useState<{ photos: string[]; index: number } | null>(null);
+    // The note under IN RETURN, once the member has asked for the whole of it ("More").
+    const [termsNoteOpen, setTermsNoteOpen] = useState(false);
+    // Where the take-up sits in the page, for the scroll that brings its confirmation into view.
+    const takeUpTop = useRef(0);
+    const [spendRoom, setSpendRoom] = useState<number | null>(null);
+    // Credit someone gave them that waits for a first Offer (DESIGN-credit-unlock-offer-fable.md §2.7, slice FO3): the sheet
+    // is drawn from the node's refusal (its code and gift), at every spending door on this page; its gift is kept for the
+    // ideas' "Not sure? Ask {name} ›". After Post the composer comes back here.
+    const [giftSheet, setGiftSheet] = useState<GiftSpendSheet | null>(null);
+    const [giftOfRefusal, setGiftOfRefusal] = useState<unknown>(null);
+    const giftCommunity = useCommunityHere();
+    /** A refusal the gift's sheet answers (GIFT_WAITING, with the gift beside it): drawn, and true. Anything else is the caller's. */
+    const giftRefused = (e: unknown): boolean => {
+        const sheet = giftSpendSheet(e, giftCommunity);
+        if (!sheet) return false;
+        setGiftOfRefusal((e as { gift?: unknown } | null)?.gift ?? null);
+        setGiftSheet(sheet);
+        return true;
+    };
+    const giftIdeas = useGiftIdeas({ gift: giftOfRefusal, beans: showsBeans, colors, me: identity?.publicKey, back: true });
     const [acceptHours, setAcceptHours] = useState('1');
+    // The request on a standing Need whose author is agreeing to pay for it (DESIGN-standing-deals-fable §4): its payer screen shows.
+    const [approvingStanding, setApprovingStanding] = useState<string | null>(null);
     const [showCompleteConfirm, setShowCompleteConfirm] = useState(false);
     const [completeHours, setCompleteHours] = useState('');
     const [showRatingForm, setShowRatingForm] = useState(false);
@@ -617,6 +606,8 @@ export default function PostDetailModal() {
     const [unreadCount, setUnreadCount] = useState<number>(0);
     const [reqUnreadCounts, setReqUnreadCounts] = useState<Record<string, number>>({});
     const [operatedTreasuries, setOperatedTreasuries] = useState<string[]>([]);
+    // Every enterprise by name and state, read only for a keeper on an Offer priced each where the node has the door (slice 2).
+    const [takeUpEnterprises, setTakeUpEnterprises] = useState<TakeUpEnterprise[]>([]);
     const [isConvenor, setIsConvenor] = useState(false);
     const [deletingAsConvenor, setDeletingAsConvenor] = useState(false);
 
@@ -710,7 +701,7 @@ export default function PostDetailModal() {
                             // Its requests, in the shape the phone's own rows have, for the keepers who answer them.
                             setKeptRequests(kept.filter(tx => tx.status === 'requested').map((tx: any) => ({
                                 id: tx.id, post_id: tx.postId, status: tx.status, buyer_pubkey: tx.buyerPublicKey, seller_pubkey: tx.sellerPublicKey,
-                                buyer_callsign: tx.buyerCallsign, seller_callsign: tx.sellerCallsign, credits: tx.credits, hours: tx.hours ?? null,
+                                buyer_callsign: tx.buyerCallsign, seller_callsign: tx.sellerCallsign, amount_c: tx.amount_c, hours: tx.hours ?? null,
                                 created_at: tx.createdAt, avgRating: 0, count: 0,
                                 resolvedReqPubkey: listed?.type === 'need' ? tx.sellerPublicKey : tx.buyerPublicKey,
                             })));
@@ -733,7 +724,7 @@ export default function PostDetailModal() {
 
                     // The deal a door named stands as the live one only while its Beans are held, as on the web (MarketplacePage
                     // pinnedTx). One that is over (an alert for a request declined, a deal cancelled, released or settled) never
-                    // does: it hid Accept, Ask to borrow and Offer to Fulfill from one the node lets take the listing up again.
+                    // does: it hid Accept, Ask to borrow and I can do this from one the node lets take the listing up again.
                     // Nor does a request (Your deals, Home): it hid the asker's own box and Withdraw. The listing's own read below
                     // gives what the reader has on it now, and the page says what became of a deal that is over.
                     const pinned: any = singleTxId ? await database.getFirstAsync(`
@@ -744,7 +735,7 @@ export default function PostDetailModal() {
                         WHERE t.id = ? AND t.post_id = ?
                     `, [singleTxId, singleId]).catch(() => null) : null;   // a deal shows only on ITS listing (a hand-made link pairs any)
                     const pinHeld = pinned?.status === 'pending';
-                    setPinnedOver(pinned && !pinHeld ? String(pinned.status) : null);
+                    setPinnedOver(pinned && !pinHeld ? { status: String(pinned.status), ...standingOfRow(pinned) } : null);
                     if (pinHeld) {
                         updateActiveTx(pinned);
                     } else if (activeIdentity) {
@@ -904,18 +895,17 @@ export default function PostDetailModal() {
         }
     }, [activeTx?.id, post?.pending_transaction_id, identity?.publicKey]);
 
-    // Track whether the viewer still needs to list an Offer (Gate 1) and enterprises they operate.
+    // The enterprises the viewer operates.
     useEffect(() => {
         if (!identity?.publicKey) return;
         let cancelled = false;
         const key = identity.publicKey;
-        // Gate 1 is a Beans rule and keeperOf an enterprises one: where both are in preview (the global node) the
-        // reader's balance is never asked (utils/reads-own.ts).
-        Promise.all([readsOwn('beans', key), readsOwn('enterprises', key)])
-            .then(([beans, enterprises]) => (beans || enterprises ? getBalance(key) : null))
+        // keeperOf is an enterprises rule: where enterprises are in preview (the global node) the reader's balance is never
+        // asked (utils/reads-own.ts).
+        readsOwn('enterprises', key)
+            .then((enterprises) => (enterprises ? getBalance(key) : null))
             .then(b => {
                 if (!cancelled && b) {
-                    setBlockedFromTrading(!!(b as any).isBlockedFromTrading);
                     const mine: string[] = Array.isArray((b as any).keeperOf) ? (b as any).keeperOf : [];
                     setOperatedTreasuries(mine);
                 }
@@ -923,6 +913,32 @@ export default function PostDetailModal() {
             .catch(() => {});
         return () => { cancelled = true; };
     }, [identity?.publicKey]);
+
+    // "Buy for {enterprise}" (stall slice 2) names each enterprise the reader keeps: read their names only when a button
+    // could show (a keeper, an Offer priced each, the node has the door), never for anyone else.
+    const takeUpCould = operatedTreasuries.length > 0 && enterpriseTakeUpOffered(nodeProfile?.features) && post?.type === 'offer' && post?.price_type === 'each';
+    useEffect(() => {
+        if (!takeUpCould) return;
+        let cancelled = false;
+        getEnterpriseStatuses().then((list) => { if (!cancelled) setTakeUpEnterprises(list); }).catch(() => {});
+        return () => { cancelled = true; };
+    }, [takeUpCould]);
+
+    // What a standing take-up can pay now (core standingRoomOf), read only from the node's own balance read: the phone's
+    // cached getBalance reads floor 0 when its copy is missing or stale, and would disable Agree on a guess. Unknown until
+    // that read lands, and when it fails: Agree stays and the node checks (DESIGN-standing-deals-upfront-fable §3).
+    const takesStanding = !!post && !!standingUnitForListing(post.price_type, post.price_c);
+    useEffect(() => {
+        setSpendRoom(null);
+        if (!identity?.publicKey || !takesStanding) return;
+        let cancelled = false;
+        const key = identity.publicKey;
+        readsOwn('beans', key)
+            .then(beans => (beans ? refreshBalanceFromServer(key) : null))
+            .then(fresh => { if (!cancelled) setSpendRoom(standingRoomOf(fresh)); })
+            .catch(() => {});
+        return () => { cancelled = true; };
+    }, [identity?.publicKey, takesStanding]);
 
     if (!post) {
         if (!postMissing) {
@@ -934,8 +950,8 @@ export default function PostDetailModal() {
         }
         return (
             <View style={[styles.errorContainer, { paddingTop: insets.top }]}>
-                <Text style={styles.errorText}>{t('Post not found. It may have been expired by the Network.')}</Text>
-                <Pressable accessibilityRole="button" onPress={() => { if (router.canGoBack()) router.back(); else router.replace('/(tabs)'); }} style={styles.closeBtn}>
+                <Text style={styles.errorText} testID="post-missing-line">{missingListingLine(cameFor)}</Text>
+                <Pressable accessibilityRole="button" onPress={() => { if (cameFor) router.replace('/(tabs)/market'); else leaveScreen(router, 'post/[id]'); }} style={styles.closeBtn}>
                     <Text style={styles.closeBtnText}>{t('Return to Market')}</Text>
                 </Pressable>
             </View>
@@ -944,7 +960,36 @@ export default function PostDetailModal() {
 
     // Events have their own screen: no price, no escrow, RSVP instead of accept (docs/events-on-the-map.md §3).
     if (post.type === 'event') {
-        return <EventDetail post={post} openMembership={hostLetsInDefault(nodeProfile?.features)} onLocalCommunity={nodeProfile?.profile === 'local'} pinsOn={pinsOn} />;
+        return <EventDetail post={post} openMembership={hostLetsInDefault(nodeProfile?.features)} onLocalCommunity={nodeProfile?.profile === 'local'} pinsOn={pinsOn} showing={inFront} />;
+    }
+    // A poll's page (slice C1, DESIGN-card-style-box-fable.md §2): the Market's compact row opens it. The page is the poll's
+    // own card, as the web's is (MarketplacePage setSelectedPost), under this screen's Back: its answers, its Close Poll and its
+    // ··· are here, and its author's name opens their profile (a profile from inside the item, Marty 4 Nov).
+    if (post.type === 'poll') {
+        const leave = () => leaveScreen(router, 'post/[id]');
+        return (
+            <View style={[styles.container, { paddingTop: insets.top }]} testID="poll-page">
+                <View style={styles.header}>
+                    <Pressable accessibilityRole="button" onPress={leave} style={styles.backButton}>
+                        <Text style={styles.backText}>←</Text>
+                        <Text style={{ color: colors.text.body, fontSize: 16, fontWeight: 'bold', marginLeft: 4, flexShrink: 1 }} numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.7}>{t('Back')}</Text>
+                    </Pressable>
+                    <Text style={[styles.headerTitle, { flex: 1, textAlign: 'center' }]} numberOfLines={1}>{t('Poll')}</Text>
+                    <View style={{ width: 68 }} />
+                </View>
+                <ScrollView contentContainerStyle={{ padding: 16, paddingBottom: 60 }}>
+                    <PollCard
+                        post={post}
+                        currentPubkey={identity?.publicKey}
+                        onVoteSuccess={() => { void getPost(post.id).then(p => { if (p) setPost(p); }); }}
+                        informal={pollsInformal(nodeProfile)}
+                        decisionsPreview={showcaseMode('decisions', reader.node, reader.reader) === 'preview'}
+                        pinsOn={pinsOn}
+                        onOpenProfile={(who) => router.push({ pathname: '/public-profile', params: { publicKey: who.publicKey, callsign: who.callsign } })}
+                    />
+                </ScrollView>
+            </View>
+        );
     }
     // A member's copy on the global community has its own screen, so nothing of a deal or a person can be drawn on one: no
     // price card, no author, no Message, no Accept (@beanpool/core eventCopyOf). The node refuses them all the same.
@@ -952,7 +997,6 @@ export default function PostDetailModal() {
 
     const isOperatorOfAuthor = !!(post.author_pubkey && operatedTreasuries.includes(post.author_pubkey));
     const isOwnPost = identity?.publicKey === post.author_pubkey || isOperatorOfAuthor;
-    const isPulsePost = (post.author_callsign || post.authorCallsign) === 'Daily Pulse';
     
     // --- Escrow Roles ---
     const isAcceptedByMe = activeTx 
@@ -979,7 +1023,42 @@ export default function PostDetailModal() {
     const isLoan = isOffer && Boolean(post.lendable);
     const emoji = categoryEmoji(post.category);
     const cardAuthor = post.author_callsign || post.author_pubkey?.slice(0, 6) || t('Unknown');
-    const priceLabel = isOffer ? t('ASKING PRICE') : t('WILLING TO PAY');
+    // A listing priced at 0 reads Free (core listing-price.ts, as on every card): a Need says "Free help wanted", and its label is
+    // "Price", not "Willing to pay" over a figure that pays nothing. The words are the figure: no Beans icon, no unit.
+    // `price_c`: whole hundredths of a Bean, or null when the phone holds no figure for it ("—", never Free).
+    const freeWords = freePriceWords(post.price_c, post.type, 'box');
+    const freeLabel = freePriceLabel(post.price_c, post.type);
+    // An Offer priced for each one: the price box's three lines (core per-item.ts); null for any other listing.
+    const eachBox = isOffer ? perItemCard(post) : null;
+    const eachPrice = eachBox?.price ? (
+        <Text style={styles.priceValue} accessibilityLabel={eachBox.label} testID="price-each">
+            <BeansText text={eachBox.price} size={MARKET_CARD_TYPE.page.pagePrice.size} />
+        </Text>
+    ) : null;
+    const priceLabel = freeLabel ? upperCase(freeLabel) : isOffer ? t('ASKING PRICE') : t('WILLING TO PAY');
+    // The buyer's "How many would you like?" (DESIGN-per-item-price-fable.md §2.2, slice P3): core's box, the web's too; null for
+    // any listing not priced each, which keeps its own confirm. Its Confirm sends exactly the total it shows.
+    const eachTakeUp = isOffer && !isLoan ? itemTakeUpBox(post, eachState, post.author_callsign || t('Peer')) : null;
+    // Units priced by quantity (`hourly`, `daily`, `weekly`, `monthly`, `yearly`, and `per_kg`, whose quantity is the weight in
+    // kilos) ask for one; `fixed` and `each` pay what is held.
+    const asksTime = priceUnitTakesQuantity(post.price_type);
+    // "I can do this" on a Need (cold start N4): the plain sentence under it, with the deal's own total (a price by the hour, day,
+    // week, month or year is the price times the quantity typed) and the name the Need shows. No usable quantity yet: no sentence, and
+    // never an amount that isn't one. The 1.5% fee is on the deal itself (the request card and the Payee's line), not here.
+    // A standing deal (DESIGN-standing-deals-fable §2.2, §4; Marty, 9 Nov: the price unit decides it): a listing priced per
+    // week or per month is taken up as one, its payer signing the authorisation. A standing Need's helper offers one period.
+    // A free one (0 Beans: nothing to hold each period) stays a one-off deal, by core's one rule, as on the web.
+    const standingUnit = standingUnitForListing(post.price_type, post.price_c);
+    const standingOffer = !!standingUnit && post.type === 'offer' && !post.lendable;
+    const standingNeed = !!standingUnit && post.type === 'need';
+    const needQuantity = asksTime ? parseAmount(standingNeed ? '1' : acceptHours, undefined, ANY_DECIMALS) : null;
+    // A quantity of 0 is no usable quantity (as the web's acceptHoursValue > 0): it would read "for free" on a priced Need.
+    // In whole hundredths: the price times the quantity as the node holds it (core dealAmountFor). A price the phone holds
+    // no figure for gives no sentence, never "for free".
+    const needTotal = !isHundredths(post.price_c) ? null
+        : needQuantity === null ? post.price_c
+        : needQuantity.ok && needQuantity.value > 0 ? dealAmountOrNull(post.price_c, needQuantity.value) : null;
+    const needAnswerWords = !isOffer && needTotal !== null ? needAnswerLine(needTotal, post.author_callsign) : null;
     // Every deal on it the reader stands on (DESIGN-deals-fable §3.2, slice S4), by core's one rule, as on the web: its own
     // people (its author, or a keeper of the enterprise that wrote it) see a row for each deal under way, the one a door
     // named first; anyone else sees their own deal, or nothing of anyone else's.
@@ -987,6 +1066,8 @@ export default function PostDetailModal() {
     const deals = listingDeals(listingTxs, { id: post.id, authorPublicKey: post.author_pubkey, type: post.type, status: post.status }, me, operatedTreasuries);
     const pinnedTxId = Array.isArray(txId) ? txId[0] : txId;
     const ownRows = deals.own ? [...deals.held].sort((a, b) => Number(b.tx.id === pinnedTxId) - Number(a.tx.id === pinnedTxId)) : [];
+    // The price box's stock line: its own people also read how many their deals under way hold, "17 left · 3 held for buyers" (§2.3).
+    const eachStock = eachBox ? (deals.own ? itemSellerStock(post, deals.held.map((m) => m.tx)) ?? eachBox.stock : eachBox.stock) : null;
     // The reader's own request, by core's one rule (dealMoves), as on the web: theirs to withdraw, a keeper's too (the node
     // lets a keeper ask for their enterprise's lendable Offer or offer to help with its Need), and never on its own people's
     // list to approve or deny as the enterprise. Every other request stays on that list, as it always did (an older row on
@@ -997,10 +1078,167 @@ export default function PostDetailModal() {
     }, me, operatedTreasuries);
     const toAnswer = requests.filter(r => !requestMoves(r)?.withdraw);
     const afterDealStep = () => { DeviceEventEmitter.emit('sync_data_updated'); };
+    // A standing deal running on it shows its panel: nothing of it is held, so it is never a deal to release.
+    const standingRunning = deals.standing.length > 0;
+    const standingStep = async (step: () => Promise<unknown>) => {
+        setAccepting(true);
+        try {
+            await step();
+            requestSync().catch(console.error);
+            afterDealStep();
+        } catch (e: any) { hapticWarning(); Alert.alert(t('Error'), signedRequestWords(e.message)); } finally { setAccepting(false); }
+    };
+    // A short week (DESIGN-getting-paid-fable §3.1): the panel's lowering, ask, answer or take-back. A refusal comes back to
+    // the panel in words, which shows it on its sheet and changes nothing; once the node has said yes, the deal is read again
+    // so the card says what holds now (a sync that fails after a yes is not a refusal).
+    const lowerStep = async (step: StandingLowerStep) => {
+        try {
+            if (step.move === 'lower') await lowerStandingPeriod(step.standingId, step.changeId, step.periodNo, step.beans_c);
+            else if (step.move === 'answer') await answerStandingAsk(step.standingId, step.changeId, step.yes);
+            else await withdrawStandingAsk(step.standingId, step.changeId);
+        } catch (e: any) {
+            hapticWarning();
+            throw new Error(signedRequestWords(String(e?.message ?? '')));
+        }
+        hapticSuccess();
+        // Wait a little for the fresh read, so the card doesn't offer the same step again meanwhile; never long.
+        await Promise.race([requestSync().catch(console.error), new Promise(done => setTimeout(done, 5000))]);
+        afterDealStep();
+    };
+    // Agree (§2.2, §6): the payer's phone signs the authorisation (core builds the text and its bytes) and sends it with the
+    // accept (an Offer) or the approval (a Need's author, paying the helper the request names).
+    const takeUpStanding = async (choice: StandingChoice, payee: string, approveTxId?: string) => {
+        if (!identity || !standingUnit || accepting) return;
+        setAccepting(true);
+        try {
+            const standing = await signStandingStart(standingFieldsFor({
+                // The listing's price exactly, whole hundredths: the node compares the signed figure with it and refuses a mismatch.
+                listingId: post.id, payee, beansPerPeriod_c: post.price_c, unit: standingUnit, maxPeriods: choice.periods, startsAt: choice.startsAt,
+            }));
+            if (approveTxId) await approveMarketplaceRequest(approveTxId, identity.publicKey, standing);
+            else await acceptMarketplacePost(post.id, identity.publicKey, undefined, standing);
+            hapticSuccess();
+            setShowAcceptConfirm(false);
+            setApprovingStanding(null);
+            if (approveTxId) setRequests(prev => prev.filter(r => r.id !== approveTxId));
+            requestSync().catch(console.error);
+            afterDealStep();
+            // Then the chat with the one paid, as the phone's accept and approval of a one-off deal open it.
+            try {
+                const conv = await createConversationApi('dm', [payee, identity.publicKey], identity.publicKey, undefined, post.id);
+                if (conv) router.replace(`/chat/${conv.id}`);
+            } catch (chatError) {
+                console.error('Failed to start chat after a standing deal began', chatError);
+            }
+        } catch (e: any) {
+            hapticWarning();
+            if (changedElsewhere(e, 'deal_open')) {
+                Alert.alert(t('Already under way'), t('You already have a deal under way on this. Finish or cancel it first.'));
+                requestSync().catch(console.error);
+                setShowAcceptConfirm(false);
+            } else if (!giftRefused(e)) {
+                const x = explainTradeError(e);
+                Alert.alert(x.title, x.message);
+            }
+        } finally { setAccepting(false); }
+    };
+    // Confirm in the per-item box (§2.2): exactly the number, the way and the total it showed (core itemTakeUpBox's send). When
+    // the listing has moved on since (a count, the price for all, a price), the node holds nothing and says why: the sentence
+    // goes in the box and the listing is read again, so the member chooses on it as it is now. Never a different amount.
+    const takeUpEach = async (send: { hours: number; itemOption: 'each' | 'lot'; expect_c: number } | null) => {
+        if (accepting || !identity || !post.id || !send) return;
+        setAccepting(true);
+        setEachRefusal(null);
+        try {
+            await acceptMarketplacePost(post.id, identity.publicKey, send.hours, undefined, { itemOption: send.itemOption, expect_c: send.expect_c });
+            hapticSuccess();
+            setShowAcceptConfirm(false);
+            requestSync().catch(console.error);
+            // Then the chat with the seller, as every one-step accept opens it.
+            try {
+                const conv = await createConversationApi('dm', [post.author_pubkey, identity.publicKey], identity.publicKey, undefined, post.id);
+                if (conv) { router.replace(`/chat/${conv.id}`); return; }
+            } catch (chatError) {
+                console.error('Failed to start chat after a per-item take-up', chatError);
+            }
+            router.replace({ pathname: '/(tabs)/market', params: { tab: 'deals', dealsTab: 'pending' } });
+        } catch (e: any) {
+            hapticWarning();
+            const refused = itemTakeUpRefusalIn(e);
+            if (refused) {
+                setEachRefusal(refused.text);
+                await refreshPost(post.id).catch(() => false);
+                requestSync().catch(console.error);
+            } else if (changedElsewhere(e, 'deal_open')) {
+                Alert.alert(t('Already under way'), t('You already have a deal under way on this. Finish or cancel it first.'));
+                requestSync().catch(console.error);
+                setShowAcceptConfirm(false);
+            } else if (changedElsewhere(e, 'post_gone')) {
+                Alert.alert(t('Already Updated'), t('This post was already accepted or modified elsewhere. Refreshing your screen...'));
+                requestSync().catch(console.error);
+                setShowAcceptConfirm(false);
+            } else if (!giftRefused(e)) {
+                const x = explainTradeError(e);
+                Alert.alert(x.title, x.message);
+            }
+        } finally {
+            setAccepting(false);
+        }
+    };
+    // "Buy for {enterprise}" (stall slice 2): one per enterprise the reader keeps, by core's one rule (the web's too).
+    const takeUps = escrowOn ? takeUpButtons({ features: nodeProfile?.features, listing: post, me, keeperOf: operatedTreasuries, enterprises: takeUpEnterprises }) : [];
+    // A take-up for an enterprise refused because the listing moved on: read it again, so the keeper chooses on it as it is now.
+    const readListingAgain = () => {
+        refreshPost(post.id).catch(() => false);
+        requestSync().catch(console.error);
+    };
+    // The node answered a take-up for an enterprise: paid, or held, with where to find it (the enterprise's console, its deals).
+    const afterTakeUp = (b: TakeUpButton, answer: TakeUpAnswer) => {
+        readListingAgain();
+        if (answer.released) {
+            hapticSuccess();
+            Alert.alert(t('Payment Released ✅'), t('The beans have been paid to the member.'));
+            return;
+        }
+        hapticWarning();
+        // A short title the member knows from the console, the node's words in the message (utils/__tests__/alert-words-in-message).
+        Alert.alert(t('Release Payment'), answer.held ?? t(TAKE_UP_WORDS.fallback), [
+            { text: t('OK'), style: 'cancel' },
+            { text: t('Release Payment'), onPress: () => router.push({ pathname: '/treasury-manage', params: { publicKey: b.enterprise, name: b.name } }) },
+        ]);
+    };
+    // "Pay now" (stall slice 6): beside the member's own take-up, drawn only where that is, by core's one rule (the web's too).
+    const payNowHere = escrowOn && payNowShown({ features: nodeProfile?.features, listing: post, me, member: !!identity });
+    // Pay now asks what the member's own take-up asks before its box opens: a name and a photo, and a member able to trade.
+    const payNowGate = async () => {
+        const status = await getProfileStatus(identity);
+        if (!status.complete) {
+            Alert.alert(t('Finish your profile first'), acceptNeedsProfileLine(status), [
+                { text: t('Not now'), style: 'cancel' },
+                { text: t('Set up profile'), onPress: () => router.push('/profile-setup') },
+            ]);
+            return false;
+        }
+        return true;
+    };
+    // The node answered a Pay now: paid, or held with the node's words saying where (Your deals), and a way there.
+    const afterPayNow = (answer: TakeUpAnswer) => {
+        readListingAgain();
+        if (answer.released) {
+            hapticSuccess();
+            Alert.alert(t('Payment Released ✅'), t('The beans have been paid to the member.'));
+            return;
+        }
+        hapticWarning();
+        Alert.alert(t('Your deals'), answer.held ?? t(PAY_NOW_WORDS.held), [
+            { text: t('OK'), style: 'cancel' },
+            { text: t('Your deals'), onPress: () => router.replace({ pathname: '/(tabs)/market', params: { tab: 'deals', dealsTab: 'pending' } }) },
+        ]);
+    };
     // Release where the reader pays, as themselves or, a keeper, at the enterprise's own door (routes/treasury.ts).
     const releaseRow = async (m: DealMoves) => {
         if (!identity) return;
-        const hoursRead = post.price_type !== 'fixed' ? parseAmount(completeHours, undefined, ANY_DECIMALS) : null;
+        const hoursRead = asksTime ? parseAmount(completeHours, undefined, ANY_DECIMALS) : null;
         if (hoursRead && !hoursRead.ok) { Alert.alert(t('Error'), amountRefusalWords(hoursRead.refusal)); return; }
         const finalHours = hoursRead?.ok ? hoursRead.value : undefined;
         setAccepting(true);
@@ -1014,7 +1252,7 @@ export default function PostDetailModal() {
             // The reader's own trade is theirs to rate, as the panel it replaces asked and the web asks; a keeper's is the
             // enterprise's. Release is the payer's, so the one to rate is the deal's seller.
             if (!m.asKeeper) setPromptReviewForTx({ txId: m.tx.id!, targetPubkey: m.tx.sellerPublicKey, targetCallsign: m.tx.sellerCallsign || t('Peer') });
-        } catch (e: any) { hapticWarning(); Alert.alert(t('Error'), signedRequestWords(e.message)); } finally { setAccepting(false); }
+        } catch (e: any) { hapticWarning(); if (!giftRefused(e)) Alert.alert(t('Error'), signedRequestWords(e.message)); } finally { setAccepting(false); }
     };
     const cancelRow = (m: DealMoves) => {
         Alert.alert(t('Cancel Transaction'), t('Return post to the market?'), [
@@ -1044,7 +1282,7 @@ export default function PostDetailModal() {
         if (!identity) return;
         try {
             const conv = await createConversationApi('dm', [peer, identity.publicKey], identity.publicKey, undefined, post.id);
-            if (conv) router.push(`/chat/${conv.id}`);
+            if (conv) { chatAboutDrafts.set(conv.id, aboutOfPost(post)); router.push(`/chat/${conv.id}`); }
         } catch (e: any) {
             Alert.alert(t('Error'), e.message ? signedRequestWords(e.message) : t('Failed to start chat.'));
         }
@@ -1062,10 +1300,10 @@ export default function PostDetailModal() {
     );
     // What Release moves on a deal, at its own rate for the time typed, and to whom (core releaseLine, as the web's panel and
     // rows say it): a Need's author who changes 3 days to 5 sees the 100 Beans that will go, not the 60 held.
-    const renderReleaseLine = (deal: { credits?: number | null; hours?: number | null }, payee: string, testID: string) => (
+    const renderReleaseLine = (deal: { amount_c?: number | null; hours?: number | null }, payee: string, testID: string) => (
         <Text testID={testID} style={{ color: colors.brand.primary, fontSize: 13, fontWeight: '700', textAlign: 'center', marginBottom: 12 }}>
             {releaseLine(deal, { priceType: post.price_type, lendable: post.lendable },
-                post.price_type !== 'fixed' ? parseAmount(completeHours, undefined, ANY_DECIMALS) : null, payee)}
+                asksTime ? parseAmount(completeHours, undefined, ANY_DECIMALS) : null, payee)}
         </Text>
     );
     const renderOwnDeal = (m: DealMoves) => {
@@ -1077,9 +1315,10 @@ export default function PostDetailModal() {
         const confirming = showCompleteConfirm && releaseRowId === tx.id;
         const since = tx.createdAt ? formatDate(new Date(tx.createdAt), 'day-month') : '';
         return (
-            <View key={tx.id} testID={`deal-row-${tx.id}`} style={{ borderWidth: 1, borderColor: tx.id === pinnedTxId ? colors.brand.primary : colors.border.default, borderRadius: 10, padding: 12, gap: 8, marginBottom: 8 }}>
+            <View key={tx.id} testID={`deal-row-${tx.id}`} style={{ borderWidth: 1, borderColor: tx.id === pinnedTxId ? colors.brand.primary : colors.border.default, borderRadius: SHELL.radius, padding: SHELL.textPadding, gap: 8, marginBottom: 8 }}>
                 <Text style={{ color: colors.text.heading, fontSize: 14, fontWeight: '700' }}>
-                    {listingDealLines.heldRow(otherName, Number((tx as any).credits ?? 0), since)}
+                    {/* A per-item deal says how many (§2.3): "Dana · 3 for 900 Beans held · since 11 Nov". */}
+                    {itemDealRow(tx, otherName, since) ?? listingDealLines.heldRow(otherName, (tx as any).amount_c ?? 0, since)}
                 </Text>
                 {!m.release && (
                     <Text style={{ color: colors.feedback.warning.fg, fontSize: 13, fontWeight: '700' }}>
@@ -1088,20 +1327,20 @@ export default function PostDetailModal() {
                 )}
                 {m.release && (confirming ? (
                     <View style={styles.confirmBox}>
-                        {post.price_type !== 'fixed' && renderWorkedField()}
-                        {renderReleaseLine({ credits: Number((tx as any).credits ?? 0), hours: (tx as any).hours ?? null }, otherName, `release-line-${tx.id}`)}
+                        {asksTime && renderWorkedField()}
+                        {renderReleaseLine({ amount_c: (tx as any).amount_c ?? null, hours: (tx as any).hours ?? null }, otherName, `release-line-${tx.id}`)}
                         <View style={{ flexDirection: 'row', gap: 10 }}>
                             <Pressable accessibilityRole="button" style={styles.cancelActionBtn} onPress={() => { setShowCompleteConfirm(false); setReleaseRowId(null); }} disabled={accepting}>
                                 <Text style={styles.cancelActionBtnText} numberOfLines={1}>{t('Cancel')}</Text>
                             </Pressable>
-                            <Pressable accessibilityRole="button" style={[styles.confirmActionBtn, styles.confirmActionBtnGreen]} disabled={accepting || (post.price_type !== 'fixed' && !completeHours)} onPress={() => releaseRow(m)}>
-                                <Text style={styles.confirmActionBtnText}>{accepting ? t('Processing...') : t('Release Credits')}</Text>
+                            <Pressable accessibilityRole="button" style={[styles.confirmActionBtn, styles.confirmActionBtnGreen]} disabled={accepting || (asksTime && !completeHours)} onPress={() => releaseRow(m)}>
+                                <Text style={styles.confirmActionBtnText}>{accepting ? t('Processing...') : t('Release Beans')}</Text>
                             </Pressable>
                         </View>
                     </View>
                 ) : (
-                    <Pressable accessibilityRole="button" style={[styles.acceptBtn, styles.acceptBtnOffer]} onPress={() => { setReleaseRowId(tx.id!); setShowCompleteConfirm(true); if (post.price_type !== 'fixed') setCompleteHours((tx as any).hours ? formatNumber((tx as any).hours) : '1'); }}>
-                        <Text style={styles.acceptBtnText}>{t('✅ Release Credits')}</Text>
+                    <Pressable accessibilityRole="button" style={[styles.acceptBtn, styles.acceptBtnOffer]} onPress={() => { setReleaseRowId(tx.id!); setShowCompleteConfirm(true); if (asksTime) setCompleteHours((tx as any).hours ? formatNumber((tx as any).hours) : '1'); }}>
+                        <Text style={styles.acceptBtnText}>{t('✅ Release Beans')}</Text>
                     </Pressable>
                 ))}
                 {m.cancelHold && (
@@ -1133,6 +1372,41 @@ export default function PostDetailModal() {
         } catch {}
     }
 
+    // The edit's units: Each (right after Total) on an Offer once the node says it takes them up, and for a listing already
+    // priced each, so an edit never takes its unit away. Lendable offers keep lendable units only (fixed, daily, weekly).
+    const isEditLendable = Boolean(post.lendable);
+    const baseEditUnits = priceUnitsOffered(reader.effective ?? nodeProfile?.features, editType, post.price_type);
+    const editUnits = isEditLendable ? baseEditUnits.filter((u) => u === 'fixed' || u === 'daily' || u === 'weekly') : baseEditUnits;
+    const editUnit: string = (editUnits as readonly string[]).includes(editPriceType) ? editPriceType : 'fixed';
+    const editEach = showsBeans && editUnit === 'each';
+    // The node freezes price & unit while any non-standing deal on the listing is requested or held (engine/posts.ts assertPriceNotFrozen).
+    const hasOpenNonStandingDeal = deals.held.some((m) => !m.tx.standingId)
+        || requests.some((r) => (r.status === 'requested' || r.status === 'pending') && !r.standing_id && !r.standingId);
+    const editScope = post.audience_scope ?? post.audienceScope ?? 'public';
+    const isEditGroupPost = editScope === 'group' || Boolean(post.target_group_id || post.targetGroupId);
+    const isEditPublicLocal = editScope === 'public' && !post.origin_node && !isEditGroupPost && !(post.target_pubkey ?? post.targetPubkey);
+    /** What the node held of this listing when the form opened: the count the save is made against, and a stored price for all. */
+    const editStoredItems = post.price_type === 'each' && editItemStored
+        ? { wasEach: true, unitsLeft: editItemStored.unitsLeft, lot: editItemStored.lot }
+        : { wasEach: false, unitsLeft: null, lot: null };
+    /** The unit button: the next unit. Into Each from Total, the Total typed moves to "Or all of them for" and the price for one is focused (§2.4). */
+    const nextEditUnit = () => {
+        const next = editUnits[(editUnits.indexOf(editUnit as (typeof editUnits)[number]) + 1) % editUnits.length];
+        if (next === 'each') {
+            if (editUnit === 'fixed') {
+                const moved = carryTotalToEach({ price: editCredits, count: editItemCount, lot: editItemLot });
+                if (moved.price !== editCredits) {
+                    setEditCredits(moved.price);
+                    setEditItemLot(moved.lot);
+                    setTimeout(() => editPriceRef.current?.focus(), 60);
+                }
+            }
+            setEditRepeatable(false);
+        }
+        setEditItemRefusal(null);
+        setEditPriceType(next);
+    };
+
     const startEdit = () => {
         setEditType(post.type);
         setEditCategory(post.category);
@@ -1142,11 +1416,36 @@ export default function PostDetailModal() {
         setEditFreeTags(editFreeTagsFrom.current);
         setEditTitle(post.title);
         setEditDescription(post.description || '');
-        // In the language's way ("12,5"), so it reads back as the same price.
-        setEditCredits(formatNumber(post.credits));
+        // In the language's way ("12,50"), so it reads back as the same price (core parseHundredths).
+        setEditCredits(priceAsTyped(post.price_c));
         setEditPriceType(post.price_type || 'fixed');
-        setEditRepeatable(!!post.repeatable);
+        setEditRepeatable(Boolean(post.repeatable || post.lendable));
+        setEditCashAlsoNeeded(Boolean(post.cash_also_needed || post.cashAlsoNeeded));
+        setEditLat(typeof post.lat === 'number' ? post.lat : null);
+        setEditLng(typeof post.lng === 'number' ? post.lng : null);
+        setEditPinDropVisible(false);
+        setEditReach(post.reach === 'peers' || post.reach === 'everywhere' ? post.reach : 'local');
+        setEditReachPeers(parseStoredReachPeers(post.reach_peers ?? post.reachPeers));
+        setEditReachTouched(false);
+        // Priced for each one: its count and price for all of them are read from the node now (the phone's copy doesn't keep
+        // them), and the count read is the one the save is made against. A listing that is not starts with empty boxes.
+        setEditItemCount(''); setEditItemLot(''); setEditLotTouched(false); setEditItemRefusal(null); setEditItemStored(null);
+        setEditItemLoading(post.price_type === 'each');
+        if (post.price_type === 'each') {
+            void getListingItems(post.id).then((items) => {
+                if (!items || items.unitsLeft === null) throw new Error('no count');
+                const start = perItemEditStart({ wasEach: true, unitsLeft: items.unitsLeft, lot: items.lot });
+                setEditItemStored({ unitsLeft: items.unitsLeft, lot: items.lot });
+                setEditItemCount(start.count);
+                setEditItemLot(start.lot);
+            }).catch(() => {
+                // Not opened on a count it never saw: the node couldn't be read, so the form closes and says so.
+                setEditMode(false);
+                Alert.alert(t('Error'), t("Your community couldn't be reached. Try again."));
+            }).finally(() => setEditItemLoading(false));
+        }
         setEditPhotos(photos);
+        editFocus.resetFrom(photos, post);
         setEditMode(true);
         // A member's own Offer for everyone here can go in their shop: the toggle starts where the node says it is now, and
         // shows nothing while that can't be read (an enterprise's shop is a later slice).
@@ -1162,15 +1461,39 @@ export default function PostDetailModal() {
                 setEditInShop(inShop);
             });
         }
+        if (scope === 'public' && !post.origin_node && !(post.target_group_id ?? post.targetGroupId) && !(post.target_pubkey ?? post.targetPubkey)) {
+            void getReachablePeers()
+                .then((peers) => { if (Array.isArray(peers)) setReachablePeerList(peers); })
+                .catch(() => {});
+        } else {
+            setReachablePeerList([]);
+        }
+    };
+
+    const useEditMyLocation = async () => {
+        const coords = await requestDeviceLocation();
+        if (!coords) return;
+        setEditLat(coords.lat);
+        setEditLng(coords.lng);
     };
 
     const handleSave = async () => {
         if (!editTitle.trim()) { Alert.alert(t('Error'), t('Title is required')); return; }
         if (photos.length > 0 && editPhotos.length === 0) { Alert.alert(t('Error'), t('Add a photo first')); return; }
-        // The price in the language's decimal mark (core parseAmount): fr "12,5" is 12.5, never saved as 0. Any decimals, as
-        // before; an empty box is 0, as before.
-        const price = showsBeans ? parseAmount(editCredits, undefined, ANY_DECIMALS) : null;
+        // The price in the language's decimal mark, as whole hundredths (core parseHundredths): fr "12,5" is 1250, never saved
+        // as 0, and never past two decimals (the one rule everywhere). An empty box is 0, as before.
+        const price = showsBeans ? parseHundredths(editCredits) : null;
         if (price && !price.ok && price.refusal !== 'empty') { Alert.alert(t('Error'), amountRefusalWords(price.refusal)); return; }
+        // Priced for each one: how many, and the price for all of them, held to the node's own rules (core per-item-form). An
+        // empty price box is 0 here, as it is for every unit, so a Free listing is checked as one.
+        const itemSave = editEach ? perItemEditFields({ price: editCredits.trim() === '' ? '0' : editCredits, count: editItemCount, lot: editItemLot }, editStoredItems, editLotTouched) : null;
+        if (editEach && editItemLoading) return;
+        if (itemSave && !itemSave.ok) {
+            setEditItemRefusal({ field: itemSave.refusal.field, text: itemSave.refusal.text });
+            Alert.alert(t('Error'), itemSave.refusal.text);
+            return;
+        }
+        setEditItemRefusal(null);
         setSaving(true);
         try {
             // Its shop: in, out (a Need never stays in one), or left as it is; a shop the member has none of yet is opened first.
@@ -1178,17 +1501,27 @@ export default function PostDetailModal() {
             const shopId = await shopIdForEdit(editShop, startedIn, editType === 'offer' && editInShop);
             const tagsChanged = storedPostTags(editTags) !== storedPostTags(editTagsFrom.current);
             const freeTagsChanged = storedFreeTags(editFreeTags) !== storedFreeTags(editFreeTagsFrom.current);
+            const effectiveReach: ReachChoice = (editReach === 'peers' && editReachPeers.length === 0) ? 'local' : editReach;
             await updatePost(post.id, {
-                type: editType,
+                type: post.type,
                 category: editCategory,
                 ...(tagsChanged ? { tags: editTags } : {}),
                 ...(freeTagsChanged ? { freeTags: editFreeTags } : {}),
                 title: editTitle.trim(),
                 description: editDescription.trim(),
-                credits: price?.ok ? price.value : 0,
-                price_type: editPriceType,
-                repeatable: editRepeatable,
+                price_c: price?.ok ? price.value : 0,
+                price_type: editEach ? 'each' : editUnit,
+                ...(itemSave && itemSave.ok ? itemSave.fields : {}),
+                repeatable: editEach ? false : editRepeatable,
+                cash_also_needed: editCashAlsoNeeded ? 1 : 0,
+                ...(editLat != null && editLng != null ? { lat: editLat, lng: editLng } : {}),
+                ...(isEditPublicLocal && reachablePeerList.length > 0 && editReachTouched ? {
+                    reach: effectiveReach,
+                    ...(effectiveReach === 'peers' ? { reachPeers: editReachPeers } : {}),
+                } : {}),
                 photos: editPhotos.length > 0 ? JSON.stringify(editPhotos) : null,
+                // Each photo's focus, only when the member changed one here (null clears it); untouched, the node keeps each photo's.
+                ...(editFocus.touched ? { photoFocus: editFocus.forEdit(editPhotos) } : {}),
                 ...(shopId !== undefined ? { shopId } : {}),
             });
             // Refresh the post
@@ -1196,8 +1529,22 @@ export default function PostDetailModal() {
             setPost(updated);
             setEditMode(false);
         } catch (e: any) {
-            // The node's own words when it gave any: a price held by an open deal says so, and how to change it.
-            Alert.alert(t('Error'), e?.message ? signedRequestWords(String(e.message)) : t('Failed to save changes'));
+            if (e?.code === 'units_changed' && typeof e.unitsLeft === 'number') {
+                // A take-up landed while the seller edited (§2.5): the count box now shows what is left, the save is made against
+                // it, and the seller is told to check the number and save again. Nothing of this save was written. The price-for-all
+                // box is read again for that count (core): one the seller did not touch showed the stored price because it was for
+                // the old count, and sent back unchanged the node would keep it for that number.
+                const text = perItemRefusalText({ code: 'units_changed', count: e.unitsLeft });
+                const after = perItemAfterUnitsChanged(editItemStored?.lot ?? null, e.unitsLeft, editItemLot, editLotTouched);
+                setEditItemStored(after.stored);
+                setEditItemCount(after.count);
+                setEditItemLot(after.lot);
+                setEditItemRefusal({ field: 'count', text });
+                Alert.alert(t('Error'), text);
+            } else {
+                // The node's own words when it gave any: a price held by an open deal says so, and how to change it.
+                Alert.alert(t('Error'), e?.message ? signedRequestWords(String(e.message)) : t('Failed to save changes'));
+            }
         }
         setSaving(false);
     };
@@ -1224,9 +1571,11 @@ export default function PostDetailModal() {
                 setDeleting(true);
                 try {
                     await deletePost(post.id);
-                    if (router.canGoBack()) router.back(); else router.replace('/(tabs)');
-                } catch (e) {
-                    Alert.alert(t('Error'), t('Failed to delete post'));
+                    leaveScreen(router, 'post/[id]');
+                } catch (e: any) {
+                    // The node's own sentence (a deal in escrow, its words in the member's language), or db.ts's "Offline or anchor node
+                    // unreachable: …" for a send that never got an answer; "Failed to delete post" only when the error says nothing.
+                    Alert.alert(t('Error'), e?.message ? eventLineWords(String(e.message)) : t('Failed to delete post'));
                     setDeleting(false);
                 }
             }},
@@ -1261,7 +1610,7 @@ export default function PostDetailModal() {
                     console.error('Failed to create chat on approve', e);
                 }
             }
-        } catch (e: any) { hapticWarning(); Alert.alert(t('Error'), signedRequestWords(e.message)); }
+        } catch (e: any) { hapticWarning(); if (!giftRefused(e)) Alert.alert(t('Error'), signedRequestWords(e.message)); }
         setAccepting(false);
     };
 
@@ -1344,13 +1693,13 @@ export default function PostDetailModal() {
                     t('Nothing is held until the lender says yes.')
                 ) : isOffer ? (
                     req.hours
-                        ? committedOfferWords(dealQuantityUnit(post.price_type), req.hours, req.credits)
-                        : t('You have committed {credits} credits to a Trust Wallet for this offer.', { credits: req.credits })
+                        ? committedOfferWords(dealQuantityUnit(post.price_type), req.hours, req.amount_c)
+                        : t('You have committed {credits} credits to a Trust Wallet for this offer.', { credits: formatHundredths(req.amount_c) })
                 ) : (
                     <Sentence
                         text={req.hours
-                            ? requestedNeedWords(dealQuantityUnit(post.price_type, post.lendable), req.hours, req.credits, formatNumber(req.credits * 0.985, 2))
-                            : t('You have requested to earn {credits} credits ({net} net after 1.5% transaction fee) {owned} for fulfilling this need.', { credits: req.credits, net: formatNumber(req.credits * 0.985, 2) })}
+                            ? requestedNeedWords(dealQuantityUnit(post.price_type, post.lendable), req.hours, req.amount_c)
+                            : t('You have requested to earn {credits} credits ({net} net after 1.5% transaction fee) {owned} for fulfilling this need.', { credits: formatHundredths(req.amount_c), net: netWords(req.amount_c) })}
                         parts={{ owned: <Text style={{ color: colors.brand.primary, fontWeight: 'bold' }}>{t('(100% community owned)')}</Text> }}
                     />
                 )}
@@ -1363,15 +1712,29 @@ export default function PostDetailModal() {
 
     const pickEditPhoto = () => {
         if (editPhotos.length >= 5) return;
-        askForPostPhoto((photo) => {
+        // The photos this pick added open Adjust by themselves, one after another (Marty, 28 Nov 2026); the post's own photos never do.
+        askForPostPhotos(5 - editPhotos.length, (photo) => {
             setEditPhotos(prev => (prev.length < 5 ? [...prev, photo] : prev));
-        });
+        }, undefined, editFocus.added);
     };
 
-    const goBack = () => { if (router.canGoBack()) router.back(); else router.replace('/(tabs)'); };
+    const goBack = () => leaveScreen(router, 'post/[id]');
+
+    // The peer's part of the page, as one condition (it was one block): the rating with the action, Message in the quiet row,
+    // the convenor's box and Report at the foot. Message is not drawn where the deal's own box has it (a deal pending to them).
+    const peerActions = !!identity && (!isOwnPost || post.status === 'pending' || post.status === 'completed' || !!activeTx);
+    const peerMessage = peerActions && !!targetPeerPubkey && !((post.status === 'pending' || activeTx?.status === 'pending') && (isPayer || isPayee));
+    // The take-up on the first screen (DESIGN-detail-pages-frame-fable.md §2): the note under IN RETURN runs to seven or eight
+    // lines at 320 dp and 1.3x (the worldwide community's, which says what a local community does), so it clamps to three with
+    // "More", the frame's first fallback (§1.7). Only where it would run to six lines or more: below that, three lines and a 48 dp
+    // More are no shorter than the note. The lines are estimated as the page's own tests lay text out, half the font size a
+    // character across the box's inner width.
+    const termsNote = noBeansTermsNote(beansPreview);
+    const termsNoteLines = Math.ceil(termsNote.length / Math.max(1, (screenWidth - 32 - 2 * (SHELL.textPadding + SHELL.borderWidth)) / (13 * (fontScale || 1) * 0.5)));
+    const termsNoteClamped = !termsNoteOpen && termsNoteLines >= 6;
 
     return (
-        <View style={[styles.container, { paddingTop: insets.top }]}>
+        <View style={[styles.container, { paddingTop: insets.top }]} onLayout={screenKeyboard.onScreenLayout}>
             {/* Header */}
             <View style={styles.header}>
                 <Pressable accessibilityRole="button" onPress={goBack} style={styles.backButton}>
@@ -1395,24 +1758,33 @@ export default function PostDetailModal() {
                 </View>
             </View>
 
-            {/* No keyboardVerticalOffset: this screen draws its own header (no navigation header), and keyboard-controller
-                already measures this view's frame, so an offset only adds that many dp of blank space above the keyboard. */}
-            <KeyboardAvoidingView style={{ flex: 1 }} behavior="padding">
-            <ScrollView ref={scrollViewRef} contentContainerStyle={[styles.scroll, { paddingBottom: keyboardHeight > 0 ? keyboardHeight + 60 : 60 }]} keyboardShouldPersistTaps="handled">
-                {/* Type + Category Badge */}
-                <View style={styles.typeBadgeRow}>
-                    <View style={styles.catBadge}>
-                        <Text style={styles.catEmoji}>{isPulsePost ? '🗞️' : emoji}</Text>
-                        <Text style={[styles.catLabel, { color: isPulsePost ? colors.feedback.warning.fg : (isOffer ? colors.brand.primary : colors.market.need.fg) }]} numberOfLines={1}>
-                            {isPulsePost ? t('● DAILY PULSE') : post.repeatable
-                                ? t('● {type} · {category} · RECURRING', { type: isOffer ? t('OFFER') : t('NEED'), category: upperCase(categoryLabel(post.category)) })
-                                : t('● {type} · {category}', { type: isOffer ? t('OFFER') : t('NEED'), category: upperCase(categoryLabel(post.category)) })}
-                        </Text>
+            {/* keyboard-controller pads by this view's frame in its parent less the keyboard's top in the WINDOW. This page is an
+                iPhone page sheet, which starts below the window's top, so the screen's top in the window is the offset (0 on a
+                full-screen page and on Android). Without it the lift came up short by the sheet's top, and the caret-follow kept
+                the reply box inside a viewport that reached under the keyboard. */}
+            <KeyboardAvoidingView style={{ flex: 1 }} behavior="padding" keyboardVerticalOffset={screenKeyboard.keyboardVerticalOffset}>
+            <ScrollView ref={scrollViewRef} {...keepCaretVisible} contentContainerStyle={[styles.scroll, { paddingBottom: keyboardHeight > 0 ? keyboardHeight + 60 : 60 }]} keyboardShouldPersistTaps="handled">
+                {/*
+                  * The page's parts in DESIGN-detail-pages-fable.md §2.1's order, as DESIGN-detail-pages-frame-fable.md §1.7 and §3 amend it,
+                  * the event page's (components/EventDetail.tsx): the chips, the title, the terms box, the whole action area, the photo, the
+                  * quiet row, the description, the person, the rest, Report. The action is on the first screen: at 320 x 569 and 1.3x text
+                  * the take-up's top is at or above 500 dp and its bottom on the screen (post-listing-states-render.test.ts, the stop).
+                  * Only where each part is drawn changed: the deal logic, its states and their words are as they were.
+                  */}
+                {/* 1. The chip row and the time: the list card's own chips, in its order (components/market-card-shell.ts), "3d ago" at the right. */}
+                <View style={styles.chipLine} testID="post-chip-row">
+                    <View style={[shell.chipRow, styles.chipLineChips]}>
+                        <CardChip shell={shell} role={isOffer ? 'offer' : 'need'} label={isOffer ? t('OFFER') : t('NEED')} testID="post-type-chip" />
+                        {isPostPinned(post) && <CardChip shell={shell} role="pinned" label={t('📌 PINNED')} testID="pinned-chip" />}
+                        <CardChip shell={shell} role="quiet" label={emoji + ' ' + categoryLabel(post.category)} testID="post-category-chip" />
+                        {!!post.repeatable && <CardChip shell={shell} role="quiet" label={t('↻ RECURRING')} testID="post-recurring-chip" />}
+                        {post.cash_also_needed === 1 && <CardChip shell={shell} role="warn" label={t('💸 CASH TOO')} />}
+                        {post.status === 'paused' && <CardChip shell={shell} role="warn" label={t('⏸ PAUSED')} />}
                     </View>
                     <Text style={styles.timeAgo} numberOfLines={1}>{getTimeAgo(post.created_at)}</Text>
                 </View>
                 {isPostPinned(post) && (
-                    <View style={{ marginHorizontal: 20, marginBottom: 8, flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' }} testID="pinned-detail-line">
+                    <View style={{ marginBottom: 8, flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' }} testID="pinned-detail-line">
                         <Text style={{ fontSize: 13, color: colors.text.secondary, fontWeight: '600', flex: 1 }} numberOfLines={2}>
                             {pinnedDetailLine(post)}
                         </Text>
@@ -1443,13 +1815,14 @@ export default function PostDetailModal() {
                     </View>
                 )}
                 {/* #108: the detail view is where the terms get discussed, so say what the flag means
-                    rather than just badging it. No amount — that's agreed in chat. */}
+                    rather than just badging it. No amount — that's agreed in chat. On a Need the poster
+                    is the one who pays, so it says the cash is offered (Marty, 14 Nov 2026). */}
                 {post.cash_also_needed === 1 && (
                     <View style={{ backgroundColor: colors.feedback.warning.bg, borderColor: colors.feedback.warning.border, borderWidth: 1, borderRadius: 10, paddingHorizontal: 10, paddingVertical: 8, marginBottom: 10 }}>
                         <Text style={{ color: colors.feedback.warning.fg, fontSize: 12, lineHeight: 17 }}>
                             <Sentence
                                 text={t('💸 {cash} for fuel or materials, at cost. Time and tools are beans. Agree the details in chat — the app never handles the money.')}
-                                parts={{ cash: <Text style={{ fontWeight: '700' }}>{t('Cash also needed')}</Text> }}
+                                parts={{ cash: <Text style={{ fontWeight: '700' }}>{post.type === 'need' ? t('Cash offered too') : t('Cash also needed')}</Text> }}
                             />
                         </Text>
                     </View>
@@ -1457,7 +1830,7 @@ export default function PostDetailModal() {
 
                 {/* Audience Scope Banner (Item 10) */}
                 {(post.audience_scope === 'group' || post.audienceScope === 'group' || !!post.target_group_id || !!post.targetGroupId) && (
-                    <View style={{ backgroundColor: colors.brand.tint, borderColor: colors.brand.primary, borderWidth: 1.5, borderRadius: 12, padding: 12, marginHorizontal: 20, marginBottom: 12, flexDirection: 'row', alignItems: 'center', gap: 8 }}>
+                    <View style={{ backgroundColor: colors.brand.tint, borderColor: colors.brand.primary, borderWidth: 1.5, borderRadius: 12, padding: 12, marginBottom: 12, flexDirection: 'row', alignItems: 'center', gap: 8 }}>
                         <MaterialCommunityIcons name="lock" size={18} color={colors.brand.primary} />
                         <Text style={{ fontSize: 13, fontWeight: '800', color: colors.brand.primary, flex: 1 }}>
                             {post.target_group_name || post.targetGroupName
@@ -1467,129 +1840,53 @@ export default function PostDetailModal() {
                     </View>
                 )}
 
-                {/* Photos or CategoryTile Banner */}
-                {photos.length === 0 && (
-                    <View style={{ width: '100%', aspectRatio: 3 / 1, borderRadius: 16, overflow: 'hidden', marginBottom: 16 }}>
-                        <CategoryTile
-                            category={post.category}
-                            kind={isPulsePost ? 'pulse' : (post.type === 'event' ? 'event' : 'listing')}
-                            size="banner"
-                        />
-                    </View>
-                )}
+                {/* 4. The loud line: the title. */}
+                <Text style={styles.postTitle} testID="post-title">{post.title}</Text>
 
-                {/* Title */}
-                <Text style={styles.postTitle}>{post.title}</Text>
-
-                {/* Description */}
-                <Text style={styles.description}>{post.description || t('No description provided.')}</Text>
-
-                <PostTagChips tags={post.tags} freeTags={listingFreeTags(post)} inset={20} />
-
-                {/* Photos */}
-                {photos.length > 0 && (
-                    <View style={styles.carouselWrap}>
-                        <PhotoCarousel photos={photos} />
-                    </View>
-                )}
-
-                {/* Price Card: where there are no Beans, what the poster would like in return is in the description. */}
-                {/* The words are one element to a screen reader; the marker's line sits beside them, in the card but outside
-                    that group, so VoiceOver reads it and reaches it as a button (review of #1852, finding 8). */}
-                {!isPulsePost && !showsBeans && (
-                    <View style={styles.priceCard} testID="no-beans-terms">
-                        <View style={{ alignSelf: 'stretch', alignItems: 'center' }} accessible accessibilityLabel={t('{terms}. {note}', { terms: t(NO_BEANS_TERMS.value), note: noBeansTermsNote(beansPreview) })}>
-                            <Text style={styles.priceLabel}>{t(NO_BEANS_TERMS.label)}</Text>
-                            <Text style={[styles.priceValue, { fontSize: 22, textAlign: 'center', paddingHorizontal: 12 }]}>{t(NO_BEANS_TERMS.value)}</Text>
-                            <Text style={{ color: colors.text.secondary, fontSize: 13, lineHeight: 18, textAlign: 'center', marginTop: 6, paddingHorizontal: 16 }}>{noBeansTermsNote(beansPreview)}</Text>
+                {/*
+                  * 6. The terms box (§2.2): the label in small capitals, the value under it, left-aligned, on the style box's page box. Where
+                  * there are no Beans, what the poster would like in return is in the description. The words are one element to a screen
+                  * reader; the marker's line sits beside them, in the box but outside that group, so VoiceOver reads it and reaches it as a
+                  * button (review of #1852, finding 8).
+                  */}
+                {!showsBeans && (
+                    <View style={[shell.pageBox, styles.termsBox]} testID="no-beans-terms">
+                        <View accessible accessibilityLabel={t('{terms}. {note}', { terms: t(NO_BEANS_TERMS.value), note: noBeansTermsNote(beansPreview) })}>
+                            <Text style={[shell.boxLabel, styles.termsLabel]}>{t(NO_BEANS_TERMS.label)}</Text>
+                            <Text style={styles.termsValue}>{t(NO_BEANS_TERMS.value)}</Text>
+                            <Text style={styles.termsNote} testID="no-beans-terms-note" numberOfLines={termsNoteClamped ? 3 : undefined}>{termsNote}</Text>
                         </View>
-                        {beansPreview && <View style={{ paddingHorizontal: 16 }}><LocalCommunityMark variant="line" feature="beans" text={t(LOCAL_COMMUNITY_LINES.price)} /></View>}
+                        {/* The rest of the note: the words above are read whole to a screen reader; this shows them whole. */}
+                        {termsNoteClamped && (
+                            <Pressable onPress={() => setTermsNoteOpen(true)} style={styles.termsMore} accessibilityRole="button" accessibilityState={{ expanded: false }} testID="no-beans-terms-more">
+                                <Text style={styles.termsMoreText}>{t('More', undefined, 'show the rest of a text')}</Text>
+                            </Pressable>
+                        )}
+                        {beansPreview && <LocalCommunityMark variant="line" feature="beans" text={t(LOCAL_COMMUNITY_LINES.price)} />}
                     </View>
                 )}
-                {!isPulsePost && showsBeans && (
-                    <View style={styles.priceCard}>
-                        <Text style={styles.priceLabel}>{priceLabel}</Text>
-                        <View style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'center' }}>
-                            <CurrencyDisplay amount={post.credits} style={styles.priceValue} asView={true} />
+                {showsBeans && (
+                    <View style={[shell.pageBox, styles.termsBox]} testID="price-terms">
+                        <Text style={[shell.boxLabel, styles.termsLabel]}>{priceLabel}</Text>
+                        <View style={styles.priceRow}>
+                            {freeWords ? <Text style={styles.priceValue} testID="price-free">{freeWords}</Text> : eachPrice ?? <>
+                            <CurrencyDisplay amount={formatHundredths(post.price_c)} style={styles.priceValue} asView={true} />
                             {/* The unit, a space after the amount: " / Hr". */}
-                            <Text style={[styles.priceCurrency, { marginLeft: 2 }]}>{priceUnitWords(post.price_type) ? ` ${priceUnitWords(post.price_type)}` : ''}</Text>
+                            <Text style={styles.priceUnit}>{priceUnitWords(post.price_type) ? ` ${priceUnitWords(post.price_type)}` : ''}</Text>
+                            </>}
                         </View>
+                        {/* An Offer priced for each one (DESIGN-per-item-price-fable.md §2.2): how many are left, then the price for all of
+                            them while it is on offer, each its own line. */}
+                        {!!eachStock && <Text style={styles.termsNote} testID="price-each-stock">{eachStock}</Text>}
+                        {!!eachBox?.boxLot && <Text style={styles.termsNote} testID="price-each-lot">{eachBox.boxLot}</Text>}
                     </View>
                 )}
 
-                {/* Author / Counterparty Card */}
-                {isOwnPost && targetPeerPubkey ? (
-                    <Pressable accessibilityRole="button" style={styles.authorCard} onPress={() => router.push({ pathname: '/public-profile', params: { publicKey: targetPeerPubkey, callsign: targetPeerCallsign } })}>
-                        <Text style={styles.authorCardLabel}>{isOffer ? t('ACCEPTED BY') : t('PROVIDER')}</Text>
-                        <View style={styles.authorRow}>
-                            <View style={styles.avatar}>
-                                <MemberAvatar avatarUrl={targetPeerAvatar} pubkey={targetPeerPubkey} callsign={targetPeerCallsign} size={48} borderRadius={24} />
-                            </View>
-                            <View style={styles.authorInfo}>
-                                <Text style={styles.authorName}>🤝 {targetPeerCallsign}</Text>
-                                <Text style={styles.authorRating}>
-                                    {targetPeerAvgRating !== null && targetPeerRatingCount > 0 ? (
-                                        <>
-                                            <Text style={{ color: colors.trust.star, letterSpacing: -1 }}>{renderBeans(targetPeerAvgRating)}</Text>
-                                            <Text> {reviewsLine(targetPeerAvgRating, targetPeerRatingCount)}</Text>
-                                        </>
-                                    ) : (
-                                        <Text>{t('☆☆☆☆☆ No ratings yet')}</Text>
-                                    )}
-                                </Text>
-                            </View>
-                        </View>
-                    </Pressable>
-                ) : (
-                    <Pressable
-                        accessibilityRole="button"
-                        style={styles.authorCard}
-                        // A visitors' view hides who posted (utils/posts-view.ts): there is no profile to open.
-                        disabled={isHiddenAuthor(post.author_pubkey)}
-                        onPress={() => router.push({ pathname: '/public-profile', params: { publicKey: post.author_pubkey, callsign: cardAuthor } })}
-                    >
-                        <Text style={styles.authorCardLabel}>{t('POSTED BY')}</Text>
-                        <View style={styles.authorRow}>
-                            <View style={styles.avatar}>
-                                <MemberAvatar avatarUrl={post.author_avatar} pubkey={post.author_pubkey} callsign={cardAuthor} size={48} borderRadius={24} />
-                            </View>
-                            <View style={styles.authorInfo}>
-                                <Text style={styles.authorName}>🤝 {cardAuthor}</Text>
-                                <Text style={styles.authorRating}>
-                                    {authorAvgRating !== null && authorRatingCount > 0 ? (
-                                        <>
-                                            <Text style={{ color: colors.trust.star, letterSpacing: -1 }}>{renderBeans(authorAvgRating)}</Text>
-                                            <Text> {reviewsLine(authorAvgRating, authorRatingCount)}</Text>
-                                        </>
-                                    ) : (
-                                        <Text>{t('☆☆☆☆☆ No ratings yet')}</Text>
-                                    )}
-                                </Text>
-                            </View>
-                        </View>
-                    </Pressable>
-                )}
-                {/* Where anyone can join, another member reads this place to about 1 km (DESIGN-global-member-privacy-fable.md §4):
-                    said here, so a pin on the map is never taken for the door. A keeper reads their enterprise's exactly. */}
-                {placeShownRoughly({ authorPublicKey: post.author_pubkey, type: post.type, lat: post.lat, lng: post.lng }, identity?.publicKey, hostLetsInDefault(nodeProfile?.features))
-                    && !isOperatorOfAuthor && (
-                    <Text style={styles.roughPlace} testID="rough-place-line">{t(PLACE_WORDS.roughPlace, { name: cardAuthor })}</Text>
-                )}
-
-                {/* Share with members, and outside the community where it allows it (front doors S6). */}
-                <SharePostButtons post={post} />
-
-                {!isOperatorOfAuthor && (
-                    <ShowOnGlobalHostRow
-                        event={listingForCopy(post, photos)}
-                        enabled={nodeProfile?.profile === 'local' && identity?.publicKey === post.author_pubkey && (post.audience_scope ?? 'public') === 'public' && !post.origin_node
-                            && typeof post.lat === 'number' && typeof post.lng === 'number' && ['active', 'paused', 'pending'].includes(post.status)}
-                        listing
-                    />
-                )}
-
-                {/* Action Buttons */}
-
+                {/*
+                  * 7. The action, the whole area as one block, right under the terms box (§2.4; DESIGN-detail-pages-frame-fable.md §1.7):
+                  * the deal an alert named, a deal under way, the author's own tools, the take-up and its confirmation, the requests, and
+                  * the rating once a deal is done. Each part is drawn as it was, only here, above the photo.
+                  */}
                 {/* The deal an alert named, when it is over: what became of it, above the listing as it stands for the reader now.
                     Not once the reader has taken the listing up again (a deal of their own held or asked for: no take-up left,
                     and not its own people): that deal's box is the page, as on the web. */}
@@ -1599,19 +1896,34 @@ export default function PostDetailModal() {
                     </Text>
                 )}
 
+                {/* A standing deal running on it, one panel for each the reader stands on (design §3): Stop and Message. */}
+                {deals.standing.map(m => {
+                    const other = m.tx.buyerPublicKey === m.actingAs ? m.tx.sellerPublicKey : m.tx.buyerPublicKey;
+                    const otherName = (m.tx.buyerPublicKey === m.actingAs ? m.tx.sellerCallsign : m.tx.buyerCallsign) || t('Peer');
+                    return (
+                        <StandingPanel key={m.tx.id} tx={m.tx as any} actingAs={m.actingAs} busy={accepting}
+                            onStop={() => standingStep(() => stopStandingDeal(m.tx.standingId!))}
+                            onLower={lowerStep}
+                            onMessage={m.asKeeper ? undefined : () => messageRow(other)}
+                            messageLabel={t('Message {name}', { name: otherName })} />
+                    );
+                })}
+
                 {/* 1. Pending Escrow State (Applies to both Payer and Payee) */}
-                {ownRows.length === 0 && (post.status === 'pending' || activeTx?.status === 'pending') && (isPayer || isPayee) && (
+                {ownRows.length === 0 && !standingRunning && (post.status === 'pending' || activeTx?.status === 'pending') && (isPayer || isPayee) && (
                     <View style={styles.ownPostActions}>
                         {isPayer ? (
                             <>
                                 {/* The taker's line (design §3.2): never the author's (on a Need the author pays), and only with the
                                     deal's own date, never the post's while the deals are still loading. */}
                                 {!isOwnPost && !!(activeTx?.created_at || activeTx?.createdAt) && (
-                                    <Text style={{ color: colors.brand.primary, fontSize: 13, fontWeight: '700', textAlign: 'center', marginBottom: 4 }}>
-                                        {t('✅ You took this up on {date} · {n} Beans held in trust', {
-                                            date: formatDate(new Date(activeTx.created_at || activeTx.createdAt), 'day-month'),
-                                            n: formatNumber(activeTx.credits ?? post.credits),
-                                        })}
+                                    <Text testID="taker-line" style={{ color: colors.brand.primary, fontSize: 13, fontWeight: '700', textAlign: 'center', marginBottom: 4 }}>
+                                        {/* A per-item deal says how many it is for (§2.3): "✅ You took up 3 on 11 Nov · 900 Beans held in trust". */}
+                                        {itemDealTakenLine(activeTx, formatDate(new Date(activeTx.created_at || activeTx.createdAt), 'day-month'))
+                                            ?? t('✅ You took this up on {date} · {n} Beans held in trust', {
+                                                date: formatDate(new Date(activeTx.created_at || activeTx.createdAt), 'day-month'),
+                                                n: formatHundredths(activeTx.amount_c ?? post.price_c),
+                                            })}
                                     </Text>
                                 )}
                                 <Text style={{ color: colors.text.secondary, fontSize: 11, textAlign: 'center', marginBottom: post.type === 'offer' && !!post.repeatable ? 4 : 12, paddingHorizontal: 16 }}>
@@ -1626,14 +1938,14 @@ export default function PostDetailModal() {
                                 {showCompleteConfirm ? (
                                     <View style={styles.confirmBox}>
                                         <Text style={styles.confirmBoxTitle}>{t('Finalize Transaction')}</Text>
-                                        {post.price_type !== 'fixed' && renderWorkedField()}
+                                        {asksTime && renderWorkedField()}
                                         {/* The deal's own rate; the listing's price while the deal is still loading. */}
-                                        {renderReleaseLine(activeTx ?? { credits: post.credits, hours: 1 }, targetPeerCallsign, 'release-line-panel')}
+                                        {renderReleaseLine(activeTx ?? { amount_c: post.price_c, hours: 1 }, targetPeerCallsign, 'release-line-panel')}
                                         <View style={{ flexDirection: 'row', gap: 10 }}>
                                             <Pressable accessibilityRole="button" style={styles.cancelActionBtn} onPress={() => setShowCompleteConfirm(false)} disabled={accepting}>
                                                 <Text style={styles.cancelActionBtnText} numberOfLines={1}>{t('Cancel')}</Text>
                                             </Pressable>
-                                            <Pressable accessibilityRole="button" style={[styles.confirmActionBtn, styles.confirmActionBtnGreen]} disabled={accepting || (post.price_type !== 'fixed' && !completeHours)} onPress={async () => {
+                                            <Pressable accessibilityRole="button" testID="release-confirm" style={[styles.confirmActionBtn, styles.confirmActionBtnGreen]} disabled={accepting || (asksTime && !completeHours)} onPress={async () => {
                                                 const txToComplete = activeTx?.id || post.pending_transaction_id;
                                                 if (!txToComplete) {
                                                     Alert.alert(t('Loading'), t('Trust transaction details are still loading. Please wait a moment and try again.'));
@@ -1641,7 +1953,7 @@ export default function PostDetailModal() {
                                                 }
                                                 if (!identity) return;
                                                 // Hours in the language's decimal mark (core parseAmount): fr "2,5" is 2.5, never sent as no hours.
-                                                const hoursRead = post.price_type !== 'fixed' ? parseAmount(completeHours, undefined, ANY_DECIMALS) : null;
+                                                const hoursRead = asksTime ? parseAmount(completeHours, undefined, ANY_DECIMALS) : null;
                                                 if (hoursRead && !hoursRead.ok) { Alert.alert(t('Error'), amountRefusalWords(hoursRead.refusal)); return; }
                                                 const finalHours = hoursRead?.ok ? hoursRead.value : undefined;
                                                 setAccepting(true);
@@ -1662,13 +1974,13 @@ export default function PostDetailModal() {
                                                     hapticSuccess();
                                                 } catch(e: any) { hapticWarning(); Alert.alert(t('Error'), signedRequestWords(e.message)); } finally { setAccepting(false); }
                                             }}>
-                                                <Text style={styles.confirmActionBtnText}>{accepting ? t('Processing...') : t('Release Credits')}</Text>
+                                                <Text style={styles.confirmActionBtnText}>{accepting ? t('Processing...') : t('Release Beans')}</Text>
                                             </Pressable>
                                         </View>
                                     </View>
                                 ) : (
-                                    <Pressable accessibilityRole="button" style={[styles.acceptBtn, styles.acceptBtnOffer]} onPress={() => { setShowCompleteConfirm(true); if(post.price_type !== 'fixed' && !completeHours) setCompleteHours(activeTx?.hours ? formatNumber(activeTx.hours) : '1'); }}>
-                                        <Text style={styles.acceptBtnText}>{t('✅ Release Credits')}</Text>
+                                    <Pressable accessibilityRole="button" testID="release-open" style={[styles.acceptBtn, styles.acceptBtnOffer]} onPress={() => { setShowCompleteConfirm(true); if(asksTime && !completeHours) setCompleteHours(activeTx?.hours ? formatNumber(activeTx.hours) : '1'); }}>
+                                        <Text style={styles.acceptBtnText}>{t('✅ Release Beans')}</Text>
                                     </Pressable>
                                 )}
                             </>
@@ -1677,7 +1989,7 @@ export default function PostDetailModal() {
                                 {/* The helper's line (design §3.2): the Beans are held for them, with the deal's own amount (none on a free Need). */}
                                 {!isOwnPost && !!activeTx && (
                                     <Text style={{ color: colors.brand.primary, fontSize: 13, fontWeight: '700', textAlign: 'center', marginTop: 8 }}>
-                                        {listingDealLines.helping(Number(activeTx.credits ?? 0))}
+                                        {listingDealLines.helping(activeTx.amount_c ?? 0)}
                                     </Text>
                                 )}
                                 <Text style={{ color: colors.feedback.warning.fg, fontSize: 13, fontWeight: '700', textAlign: 'center', marginTop: 8, marginBottom: 8 }}>
@@ -1706,7 +2018,7 @@ export default function PostDetailModal() {
                                     if (!identity) return;
                                     try {
                                         const conv = await createConversationApi('dm', [targetPeerPubkey, identity.publicKey], identity.publicKey, undefined, post.id);
-                                        if (conv) router.push(`/chat/${conv.id}`);
+                                        if (conv) { chatAboutDrafts.set(conv.id, aboutOfPost(post)); router.push(`/chat/${conv.id}`); }
                                     } catch (e: any) {
                                         Alert.alert(t('Error'), e.message ? signedRequestWords(e.message) : t('Failed to start chat.'));
                                     }
@@ -1737,12 +2049,12 @@ export default function PostDetailModal() {
                                         setAccepting(true);
                                         try {
                                             await cancelMarketplaceTransaction(txToCancel, identity.publicKey);
-                                            if (router.canGoBack()) router.back(); else router.replace('/(tabs)');
+                                            leaveScreen(router, 'post/[id]');
                                         } catch(e:any) { 
                                             if (changedElsewhere(e, 'transaction_gone')) {
                                                 Alert.alert(t('Already Updated'), t('This transaction was already cancelled or completed on another device. Your feed will automatically refresh.'));
                                                 requestSync().catch(console.error);
-                                                if (router.canGoBack()) router.back(); else router.replace('/(tabs)');
+                                                leaveScreen(router, 'post/[id]');
                                             } else {
                                                 Alert.alert(t('Error'), signedRequestWords(e.message));
                                             }
@@ -1760,7 +2072,7 @@ export default function PostDetailModal() {
                                 onPress={() => {
                                     setShowDealsSheet(true);
                                 }}
-                                style={{ alignItems: 'center', marginTop: 8, paddingVertical: 4 }}
+                                style={{ alignItems: 'center', justifyContent: 'center', marginTop: 8, minHeight: 48 }}
                             >
                                 <Text style={{ color: colors.text.secondary, fontSize: 13, fontWeight: '500' }}>
                                     {t('All your deals ›')}
@@ -1786,7 +2098,7 @@ export default function PostDetailModal() {
                             accessibilityRole="button"
                             accessibilityLabel={t('All your deals')}
                             onPress={() => setShowDealsSheet(true)}
-                            style={{ alignItems: 'center', marginTop: 4, paddingVertical: 4 }}
+                            style={{ alignItems: 'center', justifyContent: 'center', marginTop: 4, minHeight: 48 }}
                         >
                             <Text style={{ color: colors.text.secondary, fontSize: 13, fontWeight: '500' }}>
                                 {t('All your deals ›')}
@@ -1805,23 +2117,38 @@ export default function PostDetailModal() {
                     </View>
                 )}
 
-                {/* 3. Own Active Posts (Edit / Delete) */}
-                {isOwnPost && post.status === 'active' && (!activeTx || activeTx.status !== 'pending') && (
+                {/* 3. Own Active Posts (Edit / Delete). A listing priced each stays on offer under its deals, so its seller edits
+                    it with deals held, as on the web (the count is theirs, §2.5; the node freezes the price for one and refuses a
+                    delete while a deal is held, each with its own words). */}
+                {isOwnPost && post.status === 'active' && (!activeTx || activeTx.status !== 'pending' || post.price_type === 'each') && (
                     editMode ? (
                         <View style={styles.editSection}>
                             <Text style={styles.editSectionTitle}>{t('✏️ Edit Post')}</Text>
 
-                            {/* Type Toggle */}
-                            <View style={styles.editTypeRow}>
-                                <Pressable accessibilityRole="button" accessibilityState={{ selected: editType === 'offer' }} style={[styles.editTypeBtn, editType === 'offer' && styles.editTypeBtnOffer]} onPress={() => setEditType('offer')}>
-                                    <Text style={[styles.editTypeBtnText, editType === 'offer' && styles.editTypeBtnTextActive]}>{t('🟢 Offer')}</Text>
-                                </Pressable>
-                                <Pressable accessibilityRole="button" accessibilityState={{ selected: editType === 'need' }} style={[styles.editTypeBtn, editType === 'need' && styles.editTypeBtnNeed]} onPress={() => setEditType('need')}>
-                                    <Text style={[styles.editTypeBtnText, editType === 'need' && styles.editTypeBtnTextActive]}>{t('🟠 Need')}</Text>
-                                </Pressable>
+                            {/* Type — read-only because the node keeps Offer vs Need fixed after posting */}
+                            <View style={styles.editLockedBox} testID="edit-type-readonly">
+                                <Text style={styles.editLockedTitle}><DotMark color={editType === 'offer' ? colors.market.offer.fg : colors.market.need.fg} /> {editType === 'offer' ? t('Offer') : t('Need')}</Text>
+                                <Text style={styles.editLockedHint}>{t(EDIT_LOCK_LINES.typeFixed)}</Text>
                             </View>
 
+                            {/* Audience Scope — read-only on group posts */}
+                            {isEditGroupPost && (
+                                <View style={styles.editLockedBox} testID="edit-audience-readonly">
+                                    <Text style={styles.editLockedTitle}>
+                                        {post.target_group_name || post.targetGroupName
+                                            ? t('Only {group} can see this', { group: post.target_group_name || post.targetGroupName })
+                                            : t('Only group members can see this')}
+                                    </Text>
+                                    <Text style={styles.editLockedHint}>{t(EDIT_LOCK_LINES.audienceFixed)}</Text>
+                                </View>
+                            )}
+
+                            {/* Title */}
+                            <Text style={styles.editSectionLabel}>{upperCase(t('Title'))} <Text style={styles.requiredStar}>*</Text></Text>
+                            <TextInput accessibilityLabel={t('Title')} style={styles.editInput} value={editTitle} onChangeText={setEditTitle} placeholder={t('What do you need/offer?')} placeholderTextColor={colors.text.muted} />
+
                             {/* Category */}
+                            <Text style={styles.editSectionLabel}>{upperCase(t('Category'))} <Text style={styles.requiredStar}>*</Text></Text>
                             <View style={styles.editPickerWrap}>
                                 <Picker selectedValue={editCategory} onValueChange={v => setEditCategory(v)} style={styles.editPicker} dropdownIconColor={colors.text.secondary}>
                                     {POST_CATEGORIES.map(c => <Picker.Item key={c.id} label={t('{emoji} {label}', { emoji: c.emoji, label: t(c.label) })} value={c.id} />)}
@@ -1839,52 +2166,9 @@ export default function PostDetailModal() {
                                 description={editDescription}
                             />
 
-                            {/* Title */}
-                            <TextInput accessibilityLabel={t('Title')} style={styles.editInput} value={editTitle} onChangeText={setEditTitle} placeholder={t('Title')} placeholderTextColor={colors.text.muted} />
-
                             {/* Description */}
-                            <TextInput accessibilityLabel={t('Description')} style={[styles.editInput, { minHeight: 80 }]} value={editDescription} onChangeText={setEditDescription} placeholder={t('Description')} placeholderTextColor={colors.text.muted} multiline textAlignVertical="top" />
-
-                            {/* Credits + Price Type; where there are no Beans, a note instead */}
-                            {!showsBeans ? (
-                                <View style={{ marginBottom: 10 }}>
-                                    <Text style={{ color: colors.text.secondary, fontSize: 13, lineHeight: 18 }}>{t(LINES.noBeansEditNote)}</Text>
-                                    {beansPreview && <LocalCommunityMark variant="line" feature="beans" text={t(LOCAL_COMMUNITY_LINES.price)} />}
-                                </View>
-                            ) : (
-                            <View style={{ flexDirection: 'row', gap: 8, marginBottom: 10 }}>
-                                <TextInput accessibilityLabel={t('Credits')} style={[styles.editInput, { flex: 1, marginBottom: 0 }]} value={editCredits} onChangeText={setEditCredits} placeholder={t('Credits (B)')} placeholderTextColor={colors.text.muted} keyboardType="numeric" />
-                                <Pressable accessibilityRole="button" onPress={() => {
-                                    const types = ['fixed', 'hourly', 'daily', 'weekly', 'monthly'];
-                                    setEditPriceType(types[(types.indexOf(editPriceType) + 1) % types.length]);
-                                }} style={{ backgroundColor: colors.surface.card, borderRadius: 12, borderWidth: 1, borderColor: colors.border.default, paddingHorizontal: 16, justifyContent: 'center' }}>
-                                    <Text style={{ color: colors.text.body, fontSize: 13, fontWeight: '700' }}>{priceUnitWords(editPriceType) || t('Total', undefined, 'a price for the whole job')}</Text>
-                                </Pressable>
-                            </View>
-                            )}
-
-                            {/* Repeatable Toggle */}
-                            <Pressable
-                                accessibilityRole="button"
-                                accessibilityState={{ selected: editRepeatable }}
-                                onPress={() => setEditRepeatable(!editRepeatable)}
-                                style={{ flexDirection: 'row', alignItems: 'center', backgroundColor: colors.surface.app, padding: 12, borderRadius: 12, borderWidth: 1, borderColor: colors.border.default, marginBottom: 15 }}
-                            >
-                                <View style={{ width: 22, height: 22, borderRadius: 6, borderWidth: 2, borderColor: editRepeatable ? palette.orange500 : colors.border.strong, backgroundColor: editRepeatable ? colors.action.fab : 'transparent', alignItems: 'center', justifyContent: 'center', marginRight: 12 }}>
-                                    {editRepeatable && <Text style={{ color: 'white', fontWeight: 'bold', fontSize: 14 }}>✓</Text>}
-                                </View>
-                                <View style={{ flex: 1 }}>
-                                    <Text style={{ color: colors.text.heading, fontSize: 14, fontWeight: '700' }}>{t('Recurring Need / Offer')}</Text>
-                                    <Text style={{ color: colors.text.secondary, fontSize: 12, marginTop: 2 }}>{t('Post remains active after completion.')}</Text>
-                                </View>
-                            </Pressable>
-
-                            {/* Put this in your shop (slice S4′): an Offer only */}
-                            {editType === 'offer' ? (
-                                <View style={{ marginBottom: 15 }}>
-                                    <ShopToggle state={editShop} on={editInShop} onChange={setEditInShop} colors={colors} testID="edit-post-shop" />
-                                </View>
-                            ) : null}
+                            <Text style={styles.editSectionLabel}>{upperCase(t('Description'))} <Text style={styles.requiredStar}>*</Text></Text>
+                            <TextInput accessibilityLabel={t('Description')} style={[styles.editInput, { minHeight: 80 }]} value={editDescription} onChangeText={setEditDescription} placeholder={t('Describe what you need/offer...')} placeholderTextColor={colors.text.muted} multiline textAlignVertical="top" />
 
                             {/* Photos */}
                             <Text style={styles.editPhotoLabel}>
@@ -1895,8 +2179,10 @@ export default function PostDetailModal() {
                                 {editPhotos.map((uri, i) => (
                                     uri && typeof uri === 'string' && uri.trim() !== '' && uri !== 'null' && uri !== 'undefined' ? (
                                         <View key={i} style={styles.editPhotoThumb}>
-                                            <Image accessibilityLabel={t('Post photo')} source={{ uri }} style={styles.editPhotoImg} />
-                                            <Pressable accessibilityRole="button" accessibilityLabel={t('Remove photo')} accessibilityHint={t('Removes this photo from the post')} style={styles.editPhotoRemove} onPress={() => setEditPhotos(prev => prev.filter((_, j) => j !== i))}>
+                                            <Pressable accessibilityRole="button" accessibilityLabel={t('Choose what the card shows')} testID={`photo-adjust-${i}`} onPress={() => editFocus.open(uri)}>
+                                                <Image accessibilityLabel={t('Post photo')} source={{ uri }} style={styles.editPhotoImg} />
+                                            </Pressable>
+                                            <Pressable accessibilityRole="button" accessibilityLabel={t('Remove photo')} accessibilityHint={t('Removes this photo from the post')} style={styles.editPhotoRemove} onPress={() => { setEditPhotos(prev => prev.filter((_, j) => j !== i)); editFocus.removed(); }}>
                                                 <Text style={styles.editPhotoRemoveText}>✕</Text>
                                             </Pressable>
                                         </View>
@@ -1908,13 +2194,165 @@ export default function PostDetailModal() {
                                     </Pressable>
                                 )}
                             </View>
+                            {editPhotos.length > 0 ? <Text style={styles.editPhotoHint}>{t('Tap a photo to choose what its card shows.')}</Text> : null}
+                            <PhotoFocusAdjust
+                                visible={editFocus.adjusting !== null}
+                                uri={editFocus.adjusting}
+                                focus={editFocus.at(editFocus.adjusting)}
+                                step={editFocus.step}
+                                onCancel={editFocus.close}
+                                onDone={editFocus.done}
+                                onSkip={editFocus.skip}
+                            />
+
+                            {/* Location — same controls as Create (My location + Drop a pin modal) */}
+                            <ListingLocationRow
+                                hasLocation={editLat != null && editLng != null}
+                                pinDropActive={editPinDropVisible}
+                                required={false}
+                                onUseMyLocation={useEditMyLocation}
+                                onDropPin={() => { Keyboard.dismiss(); setEditPinDropVisible(true); }}
+                                testID="edit-location-row"
+                            />
+                            <ListingPinDropModal
+                                visible={editPinDropVisible}
+                                initialLat={editLat}
+                                initialLng={editLng}
+                                postType={editType}
+                                onConfirm={(lat, lng) => { setEditLat(lat); setEditLng(lng); setEditPinDropVisible(false); }}
+                                onCancel={() => setEditPinDropVisible(false)}
+                            />
+
+                            {/* Price + Price Unit + FREE chip; read-only while an open deal holds it, or note when Beans are off */}
+                            {!showsBeans ? (
+                                <View style={{ marginBottom: 10 }}>
+                                    <Text style={{ color: colors.text.secondary, fontSize: 13, lineHeight: 18 }}>{t(LINES.noBeansEditNote)}</Text>
+                                    {beansPreview && <LocalCommunityMark variant="line" feature="beans" text={t(LOCAL_COMMUNITY_LINES.price)} />}
+                                </View>
+                            ) : (
+                            <View style={{ marginBottom: 10 }}>
+                                <Text style={styles.editSectionLabel}>{upperCase(editEach ? perItemLines.priceForOne() : t('Price'))} <Text style={styles.requiredStar}>*</Text></Text>
+                                <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 8, alignItems: 'center' }}>
+                                    <TextInput
+                                        ref={editPriceRef}
+                                        accessibilityLabel={editEach ? perItemLines.priceForOne() : t('Price')}
+                                        editable={!hasOpenNonStandingDeal}
+                                        style={[styles.editInput, { flex: 1, minWidth: 96, marginBottom: 0 }, hasOpenNonStandingDeal && styles.editInputDisabled]}
+                                        value={editCredits}
+                                        onChangeText={setEditCredits}
+                                        placeholder="0"
+                                        placeholderTextColor={colors.text.muted}
+                                        keyboardType="numeric"
+                                    />
+                                    <Pressable
+                                        accessibilityRole="button"
+                                        accessibilityState={{ disabled: hasOpenNonStandingDeal }}
+                                        disabled={hasOpenNonStandingDeal}
+                                        onPress={nextEditUnit}
+                                        style={[{ backgroundColor: colors.surface.card, borderRadius: 12, borderWidth: 1, borderColor: colors.border.default, paddingHorizontal: 14, justifyContent: 'center', minHeight: 44 }, hasOpenNonStandingDeal && styles.editInputDisabled]}
+                                    >
+                                        <Text style={{ color: colors.text.body, fontSize: 13, fontWeight: '700' }}>{editUnit === 'each' ? perItemLines.unitEach() : priceUnitWords(editUnit) || t('Total', undefined, 'a price for the whole job')}</Text>
+                                    </Pressable>
+                                    <Pressable
+                                        accessibilityRole="button"
+                                        accessibilityState={{ selected: editCredits === '0', disabled: hasOpenNonStandingDeal }}
+                                        disabled={hasOpenNonStandingDeal}
+                                        style={[styles.editFreeChip, editCredits === '0' && styles.editFreeChipActive, hasOpenNonStandingDeal && styles.editInputDisabled]}
+                                        onPress={() => setEditCredits('0')}
+                                        testID="edit-free-chip"
+                                    >
+                                        <Text style={[styles.editFreeChipText, editCredits === '0' && styles.editFreeChipTextActive]}>{t('FREE')}</Text>
+                                    </Pressable>
+                                </View>
+                                {hasOpenNonStandingDeal && (
+                                    <Text style={styles.editLockedHint} testID="edit-price-frozen-reason">{t(EDIT_LOCK_LINES.priceFrozen)}</Text>
+                                )}
+                                {!editEach && (
+                                    <Text style={styles.editFeeNote}>
+                                        {(() => {
+                                            const parsed = parseHundredths(editCredits);
+                                            if (parsed.ok && parsed.value > 0) {
+                                                const net = formatHundredths(parsed.value - feeOf(parsed.value));
+                                                return editType === 'offer'
+                                                    ? t('1.5% fee: You will receive {amount} Beans.', { amount: net })
+                                                    : t('1.5% fee: Helper receives {amount} Beans.', { amount: net });
+                                            }
+                                            return t('1.5% transaction fee funds community projects & solvency.');
+                                        })()}
+                                    </Text>
+                                )}
+                            </View>
+                            )}
+
+                            {/* Each: how many are left, and the price for all of them, with their live line (core per-item-form) */}
+                            {editEach && (editItemLoading ? (
+                                <ActivityIndicator color={colors.brand.primary} style={{ marginBottom: 10 }} testID="per-item-loading" />
+                            ) : (
+                                <PerItemFields
+                                    edit
+                                    text={{ price: editCredits, count: editItemCount, lot: editItemLot }}
+                                    onCount={(v) => { setEditItemCount(v); setEditItemRefusal(null); }}
+                                    onLot={(v) => { setEditItemLot(v); setEditLotTouched(true); setEditItemRefusal(null); }}
+                                    refusal={editItemRefusal}
+                                    heldNote={perItemHeldNote(itemsHeldIn(deals.held.map((m) => m.tx)))}
+                                    lotForOtherLine={editItemStored?.lot && editItemStored.unitsLeft !== null && editItemStored.lot.units !== editItemStored.unitsLeft ? perItemLotForOtherLine(editItemStored.lot, editItemStored.unitsLeft) : null}
+                                    showFeeLine
+                                />
+                            ))}
+
+                            {/* Repeatable Toggle: not on Each, where the count takes its place (DESIGN-per-item-price-fable.md D4) */}
+                            {!editEach && (
+                            <Pressable
+                                accessibilityRole="checkbox"
+                                accessibilityState={{ checked: editRepeatable, selected: editRepeatable, disabled: isEditLendable }}
+                                disabled={isEditLendable}
+                                onPress={() => setEditRepeatable(!editRepeatable)}
+                                testID="edit-repeatable-toggle"
+                                style={[{ flexDirection: 'row', alignItems: 'center', gap: 10, paddingVertical: 6, minHeight: 44, marginBottom: 4 }, isEditLendable && { opacity: 0.7 }]}
+                            >
+                                <View style={{ width: 22, height: 22, borderRadius: 4, borderWidth: 2, borderColor: editRepeatable ? colors.brand.fill : colors.border.strong, backgroundColor: editRepeatable ? colors.brand.fill : 'transparent', alignItems: 'center', justifyContent: 'center' }}>
+                                    {editRepeatable && <Text style={{ color: colors.text.onBrand, fontWeight: '800', fontSize: 14 }}>✓</Text>}
+                                </View>
+                                <View style={{ flex: 1 }}>
+                                    <Text style={{ color: colors.text.secondary, fontSize: 13, fontWeight: '500', lineHeight: 18 }}>{t('🔁 Repeatable — keep listing active for ongoing bookings')}</Text>
+                                    {isEditLendable && <Text style={styles.editLockedHint}>{t(EDIT_LOCK_LINES.lendableRepeatable)}</Text>}
+                                </View>
+                            </Pressable>
+                            )}
+
+                            {/* #108 Cash-also-needed toggle (shared with create form) */}
+                            <CashAlsoNeededField
+                                checked={editCashAlsoNeeded}
+                                onChange={setEditCashAlsoNeeded}
+                                type={editType}
+                                testID="edit-cash-also-needed"
+                            />
+
+                            {/* Put this in your shop (slice S4′): an Offer only */}
+                            {editType === 'offer' ? (
+                                <View style={{ marginBottom: 10 }}>
+                                    <ShopToggle state={editShop} on={editInShop} onChange={setEditInShop} colors={colors} testID="edit-post-shop" />
+                                </View>
+                            ) : null}
+
+                            {/* #143 step 4 — Where does this travel? (shared with create form; public local listings only) */}
+                            {isEditPublicLocal && (
+                                <ListingReachField
+                                    reach={editReach}
+                                    onReachChange={(next) => { setEditReach(next); setEditReachTouched(true); }}
+                                    reachPeers={editReachPeers}
+                                    onReachPeersChange={(next) => { setEditReachPeers(next); setEditReachTouched(true); }}
+                                    peerList={reachablePeerList}
+                                    testID="edit-reach-field"
+                                />
+                            )}
 
                             {/* Save / Cancel */}
                             <View style={styles.editBtnRow}>
                                 <Pressable accessibilityRole="button" style={styles.editCancelBtn} onPress={() => setEditMode(false)}>
                                     <Text style={styles.editCancelBtnText}>{t('Cancel')}</Text>
                                 </Pressable>
-                                <Pressable accessibilityRole="button" style={[styles.editSaveBtn, (saving || !editTitle.trim() || (photos.length > 0 && editPhotos.length === 0)) && styles.editSaveBtnDisabled]} onPress={handleSave} disabled={saving || !editTitle.trim() || (photos.length > 0 && editPhotos.length === 0)}>
+                                <Pressable accessibilityRole="button" style={[styles.editSaveBtn, (saving || editItemLoading || !editTitle.trim() || (photos.length > 0 && editPhotos.length === 0)) && styles.editSaveBtnDisabled]} onPress={handleSave} disabled={saving || editItemLoading || !editTitle.trim() || (photos.length > 0 && editPhotos.length === 0)}>
                                     <Text style={styles.editSaveBtnText}>{saving ? t('Saving...') : t('💾 Save')}</Text>
                                 </Pressable>
                             </View>
@@ -1955,7 +2393,7 @@ export default function PostDetailModal() {
                 )}
 
                 {/* Where deals are previewed, the deal action keeps its place as the marker's action: it opens the sheet. */}
-                {!isPulsePost && !isOwnPost && post.status === 'active' && escrowPreview && (
+                {!isOwnPost && post.status === 'active' && escrowPreview && (
                     <View style={styles.otherPostActions}>
                         <LocalCommunityMark variant="action" feature="escrow" label={t(LOCAL_COMMUNITY_LINES.dealAction).replace(LOCAL_COMMUNITY_EMOJI, '').trim()} />
                     </View>
@@ -1989,72 +2427,88 @@ export default function PostDetailModal() {
                 )}
 
                 {/* 3. Unaccepted Posts Displayed to Browsers */}
-                {isPulsePost ? (
-                    <View style={styles.pulseInspirationBox}>
-                        <Text style={styles.pulseIcon} aria-hidden={true} accessibilityElementsHidden={true} importantForAccessibility="no-hide-descendants">🗞️</Text>
-                        <Text style={styles.pulseInspirationTitle}>{t('Feeling Inspired?')}</Text>
-                        <Text style={styles.pulseInspirationText}>
-                            {t('The best way to participate in BeanPool is by offering your skills, surplus produce, or lending tools to your neighbors.')}
-                        </Text>
-                        <Pressable
-                            accessibilityRole="button"
-                            accessibilityLabel={t('Post your own offer')}
-                            style={styles.pulsePostOfferBtn}
-                            onPress={() => {
-                                router.push({ pathname: '/new-listing', params: { newPost: 'true' } });
-                            }}
-                        >
-                            <Text style={styles.pulsePostOfferBtnText}>
-                                <Text aria-hidden={true} accessibilityElementsHidden={true}>💡 </Text>{t('Post Your Own Offer →')}
-                            </Text>
-                        </Pressable>
-                        <Text style={styles.pulseFooterText}>
-                            {t('Daily Pulse — a daily thought for the post-extraction economy')}
-                        </Text>
-                    </View>
-                ) : !isOwnPost && post.status === 'active' && !isAcceptedByMe && escrowOn && (
-                    <View style={styles.otherPostActions}>
-                        {myRequest ? renderMyRequest(myRequest) : showAcceptConfirm ? (
+                {!isOwnPost && post.status === 'active' && !isAcceptedByMe && escrowOn && (myRequest || deals.canTakeUp) && (
+                    // Accept only where core's canTakeUp says (as the web): not while the reader's own deal on it is open,
+                    // a standing one short or between its periods included (its row is no held one, so isAcceptedByMe misses it).
+                    <View style={styles.otherPostActions} testID="post-take-up-area" onLayout={(e) => { takeUpTop.current = e.nativeEvent.layout.y; }}>
+                        {myRequest ? renderMyRequest(myRequest) : showAcceptConfirm && standingOffer && standingUnit ? (
+                            // A listing priced per week or per month (§2.2): the take-up screen, signed, in place of the hours.
+                            <StandingTakeUp unit={standingUnit} beans_c={post.price_c} title={post.title} payeeName={post.author_callsign || t('Peer')}
+                                room={spendRoom}
+                                busy={accepting} onCancel={() => setShowAcceptConfirm(false)}
+                                onAgree={(choice) => takeUpStanding(choice, post.author_pubkey)} />
+                        ) : showAcceptConfirm && eachTakeUp ? (
+                            // An Offer priced for each one (§2.2): how many, or all of them, in the confirm box; Confirm sends its total.
+                            <View style={styles.confirmBox} testID="each-confirm">
+                                <Text style={styles.confirmBoxTitle}>{eachTakeUp.title}</Text>
+                                <PerItemTakeUp listing={post} box={eachTakeUp} state={eachState} nodeRefusal={eachRefusal} disabled={accepting}
+                                    onState={(next) => { setEachState(next); setEachRefusal(null); }} />
+                                <View style={{ flexDirection: 'row', gap: 10 }}>
+                                    <Pressable accessibilityRole="button" style={styles.cancelActionBtn} onPress={() => { setShowAcceptConfirm(false); setEachRefusal(null); }} disabled={accepting}>
+                                        <Text style={styles.cancelActionBtnText}>{t('Cancel')}</Text>
+                                    </Pressable>
+                                    <Pressable accessibilityRole="button" testID="each-confirm-btn" style={[styles.confirmActionBtn, styles.confirmActionBtnGreen, (accepting || !eachTakeUp.send) && { opacity: 0.6 }]}
+                                        disabled={accepting || !eachTakeUp.send} onPress={() => takeUpEach(eachTakeUp.send)}>
+                                        <Text style={styles.confirmActionBtnText}>{accepting ? t('Processing...') : t('Confirm')}</Text>
+                                    </Pressable>
+                                </View>
+                            </View>
+                        ) : showAcceptConfirm ? (
                             <View style={styles.confirmBox}>
-                                <Text style={styles.confirmBoxTitle}>{isLoan ? t('Ask to borrow this?') : isOffer ? t('Accept this Offer?') : t('Offer to Fulfill?')}</Text>
-                                
+                                <Text style={styles.confirmBoxTitle}>{isLoan ? t('Ask to borrow this?') : isOffer ? t('Accept this Offer?') : t(NEED_ANSWER_WORDS.title)}</Text>
+
+                                {isOffer ? (
                                 <View style={{ backgroundColor: colors.feedback.warning.bg, padding: 12, borderRadius: 8, borderColor: colors.feedback.warning.border, borderWidth: 1, marginBottom: 16 }}>
                                     <Text style={{ color: theme === 'dark' ? colors.feedback.warning.fg : palette.orange700, fontSize: 12, fontWeight: 'bold', marginBottom: 4 }}>{t('🔒 Trust Wallet Protocol')}</Text>
                                     <Text style={{ color: theme === 'dark' ? colors.text.secondary : palette.gray600, fontSize: 12, lineHeight: 18 }}>
                                         <Sentence
-                                            text={!isOffer
-                                                ? t('This transaction is protected and held in trust. The payer has already committed the credits. Upon completion, you will receive the credits net of 1.5% transaction fee {owned} to fund the Commons Pool.')
-                                                : isLoan
-                                                    ? (post.credits
-                                                        ? t('Nothing is held until the lender says yes. Then the fee goes into a temporary Trust Wallet, and once it is back the lender receives it net of 1.5% transaction fee {owned} to fund the Commons Pool.')
-                                                        : t('Free to borrow. Nothing is held: the lender says yes first.'))
-                                                : post.price_type === 'fixed'
-                                                    ? t('By proceeding, you commit {credits} credits to a temporary Trust Wallet. Upon completion, the provider receives the credits net of 1.5% transaction fee {owned} to fund the Commons Pool.', { credits: post.credits })
+                                            text={isLoan
+                                                ? (post.price_c
+                                                    ? t('Nothing is held until the lender says yes. Then the fee goes into a temporary Trust Wallet, and once it is back the lender receives it net of 1.5% transaction fee {owned} to fund the Commons Pool.')
+                                                    : t('Free to borrow. Nothing is held: the lender says yes first.'))
+                                                : !asksTime
+                                                    ? t('By proceeding, you commit {credits} credits to a temporary Trust Wallet. Upon completion, the provider receives the credits net of 1.5% transaction fee {owned} to fund the Commons Pool.', { credits: formatHundredths(post.price_c) })
                                                     : t('By proceeding, you commit your authorized credits to a temporary Trust Wallet. Upon completion, the provider receives the credits net of 1.5% transaction fee {owned} to fund the Commons Pool.')}
                                             parts={{ owned: <Text style={{ color: colors.brand.primary, fontWeight: 'bold' }}>{t('(100% community owned)')}</Text> }}
                                         />
                                     </Text>
                                 </View>
-                                {post.price_type !== 'fixed' && (
-                                    <View style={{ marginBottom: 12 }}>
-                                        <Text style={styles.confirmBoxLabel}>{t('TRUST COMMITMENT (HOURS)')}</Text>
-                                        <TextInput accessibilityLabel={t('Trust commitment in hours')} style={styles.confirmBoxInput} value={acceptHours} onChangeText={setAcceptHours} placeholder={t('Hours')} placeholderTextColor={colors.text.muted} keyboardType="numeric" editable={post.price_type !== 'fixed'} />
-                                        <Text style={{ color: colors.text.muted, fontSize: 10, textAlign: 'center', marginTop: 4 }}>{t('Credits will be required upon approval.')}</Text>
-                                    </View>
+                                ) : needAnswerWords !== null && (
+                                    // A Need says the plain thing (cold start N4): what they'd be paid and who has to agree. The 1.5% fee is on the
+                                    // deal itself, the request card and the Payee's line, not here.
+                                    <Text testID="need-answer-line" style={styles.needAnswerLine}>{needAnswerWords}</Text>
                                 )}
+                                {/* A standing Need asks for no time: the helper offers one period, and its author agrees to the run (§4). */}
+                                {asksTime && !standingNeed && (() => {
+                                    const commitmentCopy = trustCommitmentCopy(post.price_type);
+                                    return (
+                                        <View style={{ marginBottom: 12 }}>
+                                            <Text style={styles.confirmBoxLabel}>{commitmentCopy.label}</Text>
+                                            <TextInput accessibilityLabel={commitmentCopy.accessibilityLabel} style={styles.confirmBoxInput} value={acceptHours} onChangeText={setAcceptHours} placeholder={commitmentCopy.placeholder} placeholderTextColor={colors.text.muted} keyboardType="numeric" editable={asksTime} />
+                                            <Text style={{ color: colors.text.muted, fontSize: 10, textAlign: 'center', marginTop: 4 }}>{t('Credits will be required upon approval.')}</Text>
+                                            {/* Per kilo: the kilos and what they come to, as the node will hold it (core weightTakeUpLine), as on the web. */}
+                                            {post.price_type === 'per_kg' && (() => {
+                                                const line = weightTakeUpLine(post.price_c, needQuantity);
+                                                return line ? <Text testID="weight-take-up-line" style={{ color: colors.text.body, fontSize: 13, fontWeight: 'bold', textAlign: 'center', marginTop: 8 }}>{line}</Text> : null;
+                                            })()}
+                                        </View>
+                                    );
+                                })()}
                                 <View style={{ flexDirection: 'row', gap: 10 }}>
                                     <Pressable accessibilityRole="button" style={styles.cancelActionBtn} onPress={() => setShowAcceptConfirm(false)} disabled={accepting}>
                                         <Text style={styles.cancelActionBtnText}>{t('Cancel')}</Text>
                                     </Pressable>
-                                    <Pressable accessibilityRole="button" style={[styles.confirmActionBtn, styles.confirmActionBtnGreen]} disabled={accepting || (post.price_type !== 'fixed' && !acceptHours)} onPress={async () => {
+                                    <Pressable accessibilityRole="button" style={[styles.confirmActionBtn, styles.confirmActionBtnGreen]} disabled={accepting || (asksTime && !(needQuantity?.ok && needQuantity.value > 0))} onPress={async () => {
                                         if (accepting) return;
                                         if (!identity || !post.id) return;
                                         // Hours in the language's decimal mark (core parseAmount): fr "2,5" is 2.5, never sent as no hours.
-                                        const hoursRead = post.price_type !== 'fixed' ? parseAmount(acceptHours, undefined, ANY_DECIMALS) : null;
+                                        const hoursRead = asksTime ? needQuantity : null;
                                         if (hoursRead && !hoursRead.ok) { Alert.alert(t('Error'), amountRefusalWords(hoursRead.refusal)); return; }
                                         setAccepting(true);
                                         try {
                                             const estimatedHrs = hoursRead?.ok ? hoursRead.value : undefined;
+                                            // Asked, not taken (a Need, or a loan): the author's yes is the next step.
+                                            const waitsForYes = !(isOffer && !isLoan);
                                             if (isOffer && !isLoan) {
                                                 await acceptMarketplacePost(post.id, identity.publicKey, estimatedHrs);
                                             } else {
@@ -2065,8 +2519,9 @@ export default function PostDetailModal() {
                                                     id: asked?.transaction?.id ?? Crypto.randomUUID(), post_id: post.id,
                                                     buyer_pubkey: isLoan ? identity.publicKey : post.author_pubkey,
                                                     seller_pubkey: isLoan ? post.author_pubkey : identity.publicKey,
-                                                    credits: post.price_type === 'fixed' ? post.credits : post.credits * (estimatedHrs ?? 0),
-                                                    hours: post.price_type === 'fixed' ? null : estimatedHrs, status: 'requested'
+                                                    // What the deal holds, whole hundredths (core dealAmountFor), as the node holds it.
+                                                    amount_c: !asksTime ? post.price_c : (dealAmountOrNull(post.price_c, estimatedHrs ?? 0) ?? 0),
+                                                    hours: !asksTime ? null : estimatedHrs, status: 'requested'
                                                 }]);
                                             }
                                             setShowAcceptConfirm(false);
@@ -2075,6 +2530,8 @@ export default function PostDetailModal() {
                                             try {
                                                 const conv = await createConversationApi('dm', [post.author_pubkey, identity.publicKey], identity.publicKey, undefined, post.id);
                                                 if (conv) {
+                                                    // The named line "Hear when Asha says yes." (slice N2a) in the chat it opens.
+                                                    if (waitsForYes) noteNotifyMoment(chatMoment(String(conv.id)), { kind: 'offer', name: post.author_callsign || null });
                                                     router.replace(`/chat/${conv.id}`);
                                                     return;
                                                 }
@@ -2095,7 +2552,7 @@ export default function PostDetailModal() {
                                                 Alert.alert(t('Already under way'), t('You already have a deal under way on this. Finish or cancel it first.'));
                                                 requestSync().catch(console.error);
                                                 setShowAcceptConfirm(false);
-                                            } else {
+                                            } else if (!giftRefused(e)) {
                                                 const x = explainTradeError(e);
                                                 Alert.alert(x.title, x.message);
                                             }
@@ -2107,8 +2564,12 @@ export default function PostDetailModal() {
                                     </Pressable>
                                 </View>
                             </View>
+                        ) : eachBox?.stockOut ? (
+                            // None can be taken just now (all held in deals under way): the listing says so, and there is nothing to accept.
+                            <Text testID="each-all-taken" style={{ color: colors.text.secondary, fontSize: 14, textAlign: 'center', marginTop: 12 }}>{eachBox.stock}</Text>
                         ) : (
-                            <Pressable accessibilityRole="button" style={[styles.acceptBtn, isOffer ? styles.acceptBtnOffer : styles.acceptBtnNeed, (accepting || post.status === 'pending') && { opacity: 0.6 }]} disabled={accepting || post.status === 'pending'} onPress={async () => {
+                            <>
+                            <Pressable accessibilityRole="button" testID="post-take-up" style={[styles.acceptBtn, isOffer ? styles.acceptBtnOffer : styles.acceptBtnNeed, (accepting || post.status === 'pending') && { opacity: 0.6 }]} disabled={accepting || post.status === 'pending'} onPress={async () => {
                                 // A name AND a photo are required before you can accept or fulfil — routed to the setup wizard.
                                 const status = await getProfileStatus(identity);
                                 if (!status.complete) {
@@ -2122,18 +2583,35 @@ export default function PostDetailModal() {
                                     );
                                     return;
                                 }
-                                // Accepting an Offer extracts value → gated. Fulfilling a Need is a contribution → allowed.
-                                if (isOffer && blockedFromTrading) { setShowContributionRequired(true); } else {
-                                    setShowAcceptConfirm(true);
-                                    // Scroll down so the confirmation box + Confirm button is visible
-                                    setTimeout(() => scrollViewRef.current?.scrollToEnd({ animated: true }), 350);
-                                }
+                                // What credit allows is the node's to say: a gift waiting for a first Offer is its sheet, at Confirm.
+                                // A per-item box opens at one, with no refusal left from before.
+                                setEachState(ITEM_BOX_START);
+                                setEachRefusal(null);
+                                setShowAcceptConfirm(true);
+                                // The confirmation opens where the button is, near the top now: scroll it up to the screen's top so
+                                // its Confirm is in view (to the page's end, as when it was the last thing here, would scroll it away).
+                                setTimeout(() => scrollViewRef.current?.scrollTo({ y: Math.max(0, takeUpTop.current - 16), animated: true }), 350);
                             }}>
                                 <Text style={styles.acceptBtnText}>
-                                    {accepting ? t('Processing...') : (post.status === 'pending' ? t('⏳ Pending Confirmation') : (isLoan ? t('📦 Ask to borrow') : isOffer ? t('🤝 Accept Offer') : t('✋ Offer to Fulfill')))}
+                                    {accepting ? t('Processing...') : (post.status === 'pending' ? t('⏳ Pending Confirmation') : (isLoan ? t('📦 Ask to borrow') : isOffer ? t('🤝 Accept Offer') : t(NEED_ANSWER_WORDS.button)))}
                                 </Text>
                             </Pressable>
+                            {/* "Pay now" (stall slice 6): beside the take-up, only where it is drawn; the take-up stays as it is. */}
+                            {payNowHere && !!identity && (
+                                <PayNow listing={post} postId={post.id} me={identity.publicKey} sellerName={post.author_callsign || t('Peer')}
+                                    disabled={accepting} beforeOpen={payNowGate} send={payNowMarketplacePost} onListingMoved={readListingAgain} onDone={afterPayNow} onRefused={giftRefused} />
+                            )}
+                            </>
                         )}
+                    </View>
+                )}
+
+                {/* "Buy for {enterprise}" (stall slice 2): a keeper takes this Offer up for the enterprise they keep, which pays the
+                    seller at once. Only where the node has the door and core's takeUpButtons says, as on the web. */}
+                {takeUps.length > 0 && (
+                    <View style={styles.otherPostActions}>
+                        <EnterpriseTakeUp listing={post} postId={post.id} title={post.title} sellerName={post.author_callsign || t('Peer')}
+                            buttons={takeUps} disabled={accepting} send={treasuryTakeUp} onListingMoved={readListingAgain} onDone={afterTakeUp} />
                     </View>
                 )}
 
@@ -2184,7 +2662,7 @@ export default function PostDetailModal() {
                                                 if (!identity || !reqPubkey) return;
                                                 try {
                                                     const conv = await createConversationApi('dm', [reqPubkey, identity.publicKey], identity.publicKey, undefined, post.id);
-                                                    if (conv) router.push(`/chat/${conv.id}`);
+                                                    if (conv) { chatAboutDrafts.set(conv.id, aboutOfPost(post)); router.push(`/chat/${conv.id}`); }
                                                 } catch (e: any) { Alert.alert(t('Error'), signedRequestWords(e.message)); }
                                             }}
                                         >
@@ -2200,10 +2678,18 @@ export default function PostDetailModal() {
                                         <Pressable accessibilityRole="button" style={[styles.rejectBtn, accepting && {opacity: 0.5}, { flex: 1, alignItems: 'center' }]} disabled={accepting} onPress={() => handleReject(req.id)}>
                                             <Text style={styles.rejectBtnText} numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.7}>{t('Deny')}</Text>
                                         </Pressable>
-                                        <Pressable accessibilityRole="button" style={[styles.approveBtn, accepting && {opacity: 0.5}, { flex: 2, alignItems: 'center' }]} disabled={accepting} onPress={() => handleApprove(req.id)}>
+                                        <Pressable accessibilityRole="button" style={[styles.approveBtn, accepting && {opacity: 0.5}, { flex: 2, alignItems: 'center' }]} disabled={accepting}
+                                            onPress={() => (standingNeed && !isOperatorOfAuthor ? setApprovingStanding(req.id) : handleApprove(req.id))}>
                                             <Text style={styles.approveBtnText} numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.7}>{t('Approve & Commit')}</Text>
                                         </Pressable>
                                     </View>
+                                    {/* A standing Need: its author pays, and agrees to the run on the payer's screen first (§4). */}
+                                    {approvingStanding === req.id && standingUnit && (
+                                        <StandingTakeUp unit={standingUnit} beans_c={post.price_c} title={post.title} payeeName={reqCallsign}
+                                            room={post.author_pubkey === identity?.publicKey ? spendRoom : null}
+                                            busy={accepting} onCancel={() => setApprovingStanding(null)}
+                                            onAgree={(choice) => takeUpStanding(choice, req.seller_pubkey, req.id)} />
+                                    )}
                                 </View>
                             );
                         })}
@@ -2212,7 +2698,7 @@ export default function PostDetailModal() {
 
                 {/* A visitor with no account, looking around (slice S12, utils/look-around.ts): nothing here can be signed, so
                     the one action is the door, where the key is made. */}
-                {!identity && !isPulsePost && (
+                {!identity && (
                     <View style={[styles.otherPostActions, { marginTop: 10 }]}>
                         <Pressable accessibilityRole="button" style={styles.messageBtn} onPress={openLookDoor} testID="post-join-to-message">
                             <Text style={styles.messageBtnText}>{t('Join to message')}</Text>
@@ -2220,29 +2706,8 @@ export default function PostDetailModal() {
                     </View>
                 )}
 
-                {/* 4. Universal Actions for Peer (Message, Rate, Report) */}
-                {!!identity && ((!isOwnPost && !isPulsePost) || post.status === 'pending' || post.status === 'completed' || activeTx) && (
-                    <View style={[styles.otherPostActions, { marginTop: post.status === 'pending' || post.status === 'active' ? 10 : 0 }]}>
-                        {targetPeerPubkey && !((post.status === 'pending' || activeTx?.status === 'pending') && (isPayer || isPayee)) && (
-                            <Pressable accessibilityRole="button" style={styles.messageBtn} onPress={async () => {
-                                if (!identity) return;
-                                try {
-                                    const conv = await createConversationApi('dm', [targetPeerPubkey, identity.publicKey], identity.publicKey, undefined, post.id);
-                                    if (conv) router.push(`/chat/${conv.id}`);
-                                } catch (e: any) {
-                                    Alert.alert(t('Error'), e.message ? signedRequestWords(e.message) : t('Failed to start chat.'));
-                                }
-                            }}>
-                                <View style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'center' }}>
-                                    <Text style={styles.messageBtnText}>{!isOwnPost ? t('💬 Message {name}', { name: targetPeerCallsign }) : t('💬 Message')}</Text>
-                                    {unreadCount > 0 && (
-                                        <View style={styles.unreadBadge}>
-                                            <Text style={styles.unreadBadgeText}>{unreadCount}</Text>
-                                        </View>
-                                    )}
-                                </View>
-                            </Pressable>
-                        )}
+                {peerActions && (
+                    <View style={styles.otherPostActions}>
                         {identity && (post.status === 'completed' || activeTx?.status === 'completed') && (activeTx?.id || post.pending_transaction_id) && targetPeerPubkey && (
                             <View style={{ marginTop: 16 }}>
                                 <Pressable accessibilityRole="button" style={[styles.messageBtn, { borderColor: hasExistingRating ? colors.brand.primary : colors.feedback.warning.border, backgroundColor: hasExistingRating ? colors.feedback.success.bg : colors.feedback.warning.bg }]} onPress={() => setShowRatingForm(!showRatingForm)}>
@@ -2280,7 +2745,102 @@ export default function PostDetailModal() {
                                 )}
                             </View>
                         )}
+                    </View>
+                )}
 
+                {/*
+                  * 8. The photo, under the action (DESIGN-detail-pages-frame-fable.md §1.7, §3): 4:3, the column's width, under the
+                  * column's corners (the grid tile's frame, so the page shows the picture the member tapped), as the event page has it. No
+                  * photo: the category tile, 3:1, inside the column. 16 over the quiet row.
+                  */}
+                {photos.length > 0 ? (
+                    <View style={styles.photoFrame} testID="post-photo-frame">
+                        <PhotoCarousel photos={photos} height={photoHeight} borderRadius={SHELL.radius} onOpen={(index, _uri, shown) => setViewer({ photos: shown, index })} />
+                    </View>
+                ) : (
+                    <View style={styles.tileBanner} testID="post-tile-banner">
+                        <CategoryTile
+                            category={post.category}
+                            kind={post.type === 'event' ? 'event' : 'listing'}
+                            size="banner"
+                        />
+                    </View>
+                )}
+
+                {/* 9. The quiet row: Message {name} (its unread on it) and Share, in the neutral outline, wrapping by whole buttons, never cut. */}
+                <View style={styles.quietRow} testID="post-quiet-row">
+                    {peerMessage && (
+                        <Pressable accessibilityRole="button" style={[styles.messageBtn, styles.quietItem]} testID="post-message" onPress={async () => {
+                            if (!identity) return;
+                            try {
+                                const conv = await createConversationApi('dm', [targetPeerPubkey, identity.publicKey], identity.publicKey, undefined, post.id);
+                                if (conv) { chatAboutDrafts.set(conv.id, aboutOfPost(post)); router.push(`/chat/${conv.id}`); }
+                            } catch (e: any) {
+                                Alert.alert(t('Error'), e.message ? signedRequestWords(e.message) : t('Failed to start chat.'));
+                            }
+                        }}>
+                            <View style={styles.messageInner}>
+                                <Text style={styles.messageBtnText}>{!isOwnPost ? t('💬 Message {name}', { name: targetPeerCallsign }) : t('💬 Message')}</Text>
+                                {unreadCount > 0 && (
+                                    <View style={styles.unreadBadge}>
+                                        <Text style={styles.unreadBadgeText}>{unreadCount}</Text>
+                                    </View>
+                                )}
+                            </View>
+                        </Pressable>
+                    )}
+                    {/* Share with members, and outside the community where it allows it (front doors S6): the one button and its sheet. */}
+                    <SharePostButtons post={post} style={styles.quietItem} buttonStyle={[shell.pageButton, styles.quietButton]} textStyle={[shell.pageButtonText, styles.quietButtonText]} />
+                </View>
+
+                {/* 10. The description and the tags, after the action and the photo (DESIGN-detail-pages-fable.md question 1). */}
+                <Text style={styles.description} testID="post-description">{post.description || t('No description provided.')}</Text>
+                <PostTagChips tags={post.tags} freeTags={listingFreeTags(post)} />
+                {/* The forum's topics that link this listing (forum slice F9): only those this member may read; nothing when none. */}
+                {(post.type === 'offer' || post.type === 'need') && <ForumLinkedTopics kind="listing" id={post.id} />}
+
+                {/* 11. The person: the Author / Counterparty Card, components/AuthorCard.tsx, the one box an event's "HOSTED BY" is too. */}
+                {isOwnPost && targetPeerPubkey ? (
+                    <AuthorCard
+                        label={isOffer ? t('ACCEPTED BY') : t('PROVIDER')}
+                        pubkey={targetPeerPubkey}
+                        callsign={targetPeerCallsign}
+                        avatarUrl={targetPeerAvatar}
+                        rating={{ average: targetPeerAvgRating, count: targetPeerRatingCount }}
+                        onPress={() => router.push({ pathname: '/public-profile', params: { publicKey: targetPeerPubkey, callsign: targetPeerCallsign } })}
+                    />
+                ) : (
+                    <AuthorCard
+                        label={t('POSTED BY')}
+                        pubkey={post.author_pubkey}
+                        callsign={cardAuthor}
+                        avatarUrl={post.author_avatar}
+                        rating={{ average: authorAvgRating, count: authorRatingCount }}
+                        // A visitors' view hides who posted (utils/posts-view.ts): there is no profile to open.
+                        disabled={isHiddenAuthor(post.author_pubkey)}
+                        onPress={() => router.push({ pathname: '/public-profile', params: { publicKey: post.author_pubkey, callsign: cardAuthor } })}
+                    />
+                )}
+                {/* Where anyone can join, another member reads this place to about 1 km (DESIGN-global-member-privacy-fable.md §4):
+                    said here, so a pin on the map is never taken for the door. A keeper reads their enterprise's exactly. */}
+                {placeShownRoughly({ authorPublicKey: post.author_pubkey, type: post.type, lat: post.lat, lng: post.lng }, identity?.publicKey, hostLetsInDefault(nodeProfile?.features))
+                    && !isOperatorOfAuthor && (
+                    <Text style={styles.roughPlace} testID="rough-place-line">{t(PLACE_WORDS.roughPlace, { name: cardAuthor })}</Text>
+                )}
+
+                {/* 12. Show it on the global community (the author's). */}
+                {!isOperatorOfAuthor && (
+                    <ShowOnGlobalHostRow
+                        event={listingForCopy(post, photos)}
+                        enabled={nodeProfile?.profile === 'local' && identity?.publicKey === post.author_pubkey && (post.audience_scope ?? 'public') === 'public' && !post.origin_node
+                            && typeof post.lat === 'number' && typeof post.lng === 'number' && ['active', 'paused', 'pending'].includes(post.status)}
+                        listing
+                    />
+                )}
+
+                {/* 12, 13. The rest and Report, at the foot: the convenor's moderation, Report and Block, the reason box. */}
+                {peerActions && (
+                    <View style={styles.otherPostActions}>
                         {/* Convenor Post Moderation (Item 10) */}
                         {!isOwnPost && isConvenor && Boolean(post.target_group_id || post.targetGroupId) && (
                             <View style={{ marginTop: 14, padding: 14, borderRadius: 14, borderWidth: 1, borderColor: colors.brand.primary, backgroundColor: colors.brand.tint }}>
@@ -2310,7 +2870,7 @@ export default function PostDetailModal() {
                                                             const gId = (post.target_group_id || post.targetGroupId)!;
                                                             await deleteGroupPostApi(gId, post.id);
                                                             Alert.alert(t('Post Deleted'), t('The post has been removed from the group.'), [
-                                                                { text: t('OK'), onPress: () => router.back() }
+                                                                { text: t('OK'), onPress: () => leaveScreen(router, 'post/[id]') }
                                                             ]);
                                                         } catch (e: any) {
                                                             Alert.alert(t('Error'), e?.message ? signedRequestWords(e.message) : t('Failed to delete post'));
@@ -2330,11 +2890,12 @@ export default function PostDetailModal() {
                             </View>
                         )}
 
-                        <View style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 16, marginTop: 12 }}>
+                        <View style={{ flexDirection: 'row', alignItems: 'center', flexWrap: 'wrap', columnGap: 16, marginTop: 12 }}>
                             <Pressable 
                                 accessibilityRole="button"
                                 accessibilityLabel={t('Report Post')}
                                 hitSlop={{ top: 12, bottom: 12, left: 12, right: 12 }}
+                                style={{ minHeight: 48, justifyContent: 'center' }}
                                 onPress={() => {
                                     const next = !showReportForm;
                                     setShowReportForm(next);
@@ -2354,12 +2915,12 @@ export default function PostDetailModal() {
                                 accessibilityState={{ busy: isBlocking }}
                                 hitSlop={{ top: 14, bottom: 14, left: 14, right: 14 }}
                                 disabled={isBlocking}
-                                style={{ flexDirection: 'row', alignItems: 'center', minHeight: 44, paddingVertical: 4 }}
+                                style={{ flexDirection: 'row', alignItems: 'center', minHeight: 48, paddingVertical: 4 }}
                                 onPress={() => {
                                     if (!post?.author_pubkey || isBlocking) return;
                                     const authorName = post.author_callsign;
                                     Alert.alert(
-                                        authorName ? t('Block {name}?', { name: authorName }) : t('Block this user?'),
+                                        t('Block this user?'),
                                         authorName
                                             ? t('This will instantly hide all posts from {name} and notify moderation.', { name: authorName })
                                             : t('This will instantly hide all posts from this user and notify moderation.'),
@@ -2375,7 +2936,7 @@ export default function PostDetailModal() {
                                                         Alert.alert(t('User Blocked'), authorName
                                                             ? t('{name} has been blocked and removed from your feed.', { name: authorName })
                                                             : t('This user has been blocked and removed from your feed.'), [
-                                                            { text: t('OK'), onPress: () => router.back() }
+                                                            { text: t('OK'), onPress: () => leaveScreen(router, 'post/[id]') }
                                                         ]);
                                                     } catch (e) {
                                                         Alert.alert(t('Error'), t('Failed to block user. Please try again.'));
@@ -2463,7 +3024,7 @@ export default function PostDetailModal() {
                                         }
                                     }}
                                 >
-                                    <Text style={styles.confirmActionBtnText}>{submittingReport ? t('Sending...') : t('Submit Report')}</Text>
+                                    <Text style={styles.confirmActionBtnText}>{submittingReport ? t('Sending...') : t('Submit report')}</Text>
                                 </Pressable>
                             </View>
                         )}
@@ -2479,11 +3040,11 @@ export default function PostDetailModal() {
                     targetCallsign={promptReviewForTx.targetCallsign}
                     onClose={() => {
                         setPromptReviewForTx(null);
-                        if (router.canGoBack()) router.back(); else router.replace('/(tabs)');
+                        leaveScreen(router, 'post/[id]');
                     }}
                     onSuccess={() => {
                         setPromptReviewForTx(null);
-                        if (router.canGoBack()) router.back(); else router.replace('/(tabs)');
+                        leaveScreen(router, 'post/[id]');
                     }}
                 />
             )}
@@ -2493,6 +3054,7 @@ export default function PostDetailModal() {
                     identity={identity}
                     onClose={() => setShowDealsSheet(false)}
                     initialTab="pending"
+                    bills={identity && reader.node?.bills === true ? (leave) => <BillsGiftTab me={identity.publicKey} leave={leave} /> : null}
                 />
             )}
             
@@ -2500,7 +3062,9 @@ export default function PostDetailModal() {
             {rejectModalTxId && (
                 <View style={StyleSheet.absoluteFill}>
                     <Pressable accessibilityRole="button" accessibilityLabel={t('Close')} style={styles.modalOverlay} onPress={() => setRejectModalTxId(null)}>
-                        <KeyboardAvoidingView behavior="padding" style={{ width: '100%' }}>
+                        {/* A scroll view, not a second KeyboardAvoidingView stacked on the page's own: it scrolls the message box above
+                            the keyboard, and flexGrow 0 keeps the card centred (and no taller than the overlay) when there is no keyboard. */}
+                        <KeyboardAwareScrollView style={{ width: '100%', flexGrow: 0 }} keyboardShouldPersistTaps="handled" bottomOffset={24}>
                             <Pressable style={styles.modalContent} onPress={e => e.stopPropagation()}>
                                 <Text style={styles.modalTitle}>{t('Decline Offer')}</Text>
                                 <Text style={styles.modalSubtext}>{t('Are you sure you want to decline this offer?')}</Text>
@@ -2523,36 +3087,17 @@ export default function PostDetailModal() {
                                     </Pressable>
                                 </View>
                             </Pressable>
-                        </KeyboardAvoidingView>
+                        </KeyboardAwareScrollView>
                     </Pressable>
                 </View>
             )}
 
-            {/* Contribution-first gate: blocks accepting an Offer until the member lists one. */}
-            {showContributionRequired && (
-                <View style={StyleSheet.absoluteFill}>
-                    <Pressable accessibilityRole="button" accessibilityLabel={t('Close')} style={styles.modalOverlay} onPress={() => setShowContributionRequired(false)}>
-                        <Pressable style={styles.modalContent} onPress={e => e.stopPropagation()}>
-                            <Text style={[styles.modalTitle, { textAlign: 'center' }]}>{t('🔒 Contribution Required')}</Text>
-                            <Text style={[styles.modalSubtext, { textAlign: 'center' }]}>
-                                {t('To accept Offers or post Needs, first list at least one Offer detailing what you can contribute to the community.')}
-                            </Text>
-                            <Pressable
-                                accessibilityRole="button"
-                                style={{ marginTop: 8, paddingVertical: 14, borderRadius: 12, backgroundColor: colors.brand.fill, alignItems: 'center' }}
-                                onPress={() => { setShowContributionRequired(false); router.push({ pathname: '/new-listing', params: { newPost: 'true' } }); }}
-                            >
-                                <Text style={{ color: '#fff', fontWeight: '800', fontSize: 15 }}>{t('➕ Create an Offer')}</Text>
-                            </Pressable>
-                            {/* flex: 0 — editCancelBtn is flex: 1 for the row layouts; in this column it squashed the
-                                button to ~30dp and hid the label. */}
-                            <Pressable accessibilityRole="button" style={[styles.editCancelBtn, { flex: 0, marginTop: 10, minHeight: 48 }]} onPress={() => setShowContributionRequired(false)}>
-                                <Text style={styles.editCancelBtnText}>{t('Not now')}</Text>
-                            </Pressable>
-                        </Pressable>
-                    </Pressable>
-                </View>
-            )}
+            {/* Credit someone gave them waits for a first Offer (§2.7): the node's refusal, as the gift's sheet; Post my Offer
+                opens the ideas, and the composer comes back here after Post. */}
+            <GiftSpendSheetView sheet={giftSheet} colors={colors} onClose={() => setGiftSheet(null)} onPost={() => { setGiftSheet(null); giftIdeas.open(); }} />
+            {giftIdeas.sheet}
+            {/* The photo whole, over the page, until tapped or closed. Drawn only while open: it is a Modal, and most visits never open it. */}
+            {!!viewer && <ChatPhotoViewer uri={viewer.photos[viewer.index]} photos={viewer.photos} index={viewer.index} onClose={() => setViewer(null)} />}
             {showPinSheet && (
                 <PinSheet
                     visible
@@ -2568,9 +3113,27 @@ export default function PostDetailModal() {
     );
 }
 
-function renderBeans(rating: number): string {
-    const r = Math.round(rating) || 0;
-    return '★'.repeat(Math.min(r, 5)) + '☆'.repeat(Math.max(0, 5 - r));
+/**
+ * The route for a post. A page of Local knowledge opens here too (DESIGN-local-knowledge-fable.md amended §2.11): a Learn row,
+ * a bell line and a shared link land on one place. A route that says it is a page (`kind=knowledge`, as Learn's rows do) is
+ * never drawn as a listing; one that doesn't (a pasted link) draws the listing at once, and the page instead if the phone's
+ * copy turns out to hold one by that id. A page that leaves while open (a take-down) turns into "This page isn't in Learn any
+ * more", never the listing screen. The listing screen above is as it was.
+ */
+export default function PostRoute() {
+    const { id, kind } = useLocalSearchParams<{ id?: string | string[]; kind?: string | string[] }>();
+    const pageId = Array.isArray(id) ? id[0] : id;
+    const asked = (Array.isArray(kind) ? kind[0] : kind) === 'knowledge';
+    const { page, settled, isPage } = useKnowledgePage(pageId, asked);
+    if (page) return <KnowledgePageRoute page={page} />;
+    if (!isPage) return <PostDetailModal />;
+    return <KnowledgeMissing settled={settled} />;
+}
+
+/** A page of Local knowledge, told whether Beans are live here: its "🫘 Thank {name}" opens the Ledger's Send form (K8). */
+function KnowledgePageRoute({ page }: { page: React.ComponentProps<typeof KnowledgeDetail>['page'] }) {
+    const beansLive = useShowcaseMode('beans') === 'live';
+    return <KnowledgeDetail page={page} beansLive={beansLive} />;
 }
 
 function getTimeAgo(dateStr: string): string {

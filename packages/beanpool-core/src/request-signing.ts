@@ -45,6 +45,8 @@ export const SIGNED_FOR_HEADER = 'X-Signed-For';
 export const REQUEST_TAG = 'beanpool-request/2';
 export const ADMIN_SIGNIN_TAG = 'beanpool-admin-signin/2';
 export const SETTINGS_SIGNIN_TAG = 'beanpool-settings-signin/2';
+/** An owner's or admin's approval of an AI assistant, naming what it may do (security inventory risk 3, 18 Nov). */
+export const ASSISTANT_CONSENT_TAG = 'beanpool-assistant-consent/1';
 export const INVITE_TICKET_TAG = 'beanpool-invite-ticket/2';
 /** An offline ticket bound to a names-list entry (community modes slice 3): format 2 with the entry's id after the date. */
 export const NAMED_INVITE_TICKET_TAG = 'beanpool-invite-ticket-named/1';
@@ -170,7 +172,8 @@ export function signedRequestText(f: RequestFields & { host: string }): string {
 
 /**
  * The text of an old-format request, bound to no community: `METHOD\nPATH\nTIMESTAMP\nNONCE\nBODY`, signed as plain
- * UTF-8. Servers accept it only until the switch. Kept here so verifiers and tests of the old apps state it once.
+ * UTF-8. Servers from 1.4.0 refuse a request in this shape without checking it (426 app_too_old, CUT4). Kept here so
+ * tests of the old apps state it once.
  */
 export function unboundRequestText(f: RequestFields): string {
     return `${f.method}\n${f.path}\n${f.timestamp}\n${f.nonce}\n${f.body}`;
@@ -230,6 +233,17 @@ export function adminSigninText(host: string, challengeId: string): string {
 /** Approving (or declining) a browser's "Sign in with your phone" pairing. */
 export function settingsSigninText(host: string, action: 'approve' | 'decline', pairingId: string, shortCode: string): string {
     return `${SETTINGS_SIGNIN_TAG}\n${host}\n${action}\n${pairingId}\n${shortCode}`;
+}
+
+/** What an assistant asks to do beyond reading: "May post for me" and "May take down posts for me". Each off unless true. */
+export interface AssistantTicks { canPost: boolean; canModerate: boolean }
+
+/**
+ * Approving an AI assistant's connection: the pairing, its short code, and the ticks the phone showed. The node grants
+ * only these ticks, so a tick the browser adds after the phone said yes is never granted.
+ */
+export function assistantConsentText(host: string, pairingId: string, shortCode: string, ticks: AssistantTicks): string {
+    return `${ASSISTANT_CONSENT_TAG}\n${host}\napprove\n${pairingId}\n${shortCode}\npost=${ticks.canPost === true ? 1 : 0}\ntakedown=${ticks.canModerate === true ? 1 : 0}`;
 }
 
 /**
@@ -369,11 +383,33 @@ export interface BoundRequestInput {
     timestamp?: number;
     /** Defaults to 16 random bytes in hex. */
     nonce?: string;
+    /**
+     * The host to sign for instead of the URL's ({@link explicitAudience}): only the phone's own saved community name
+     * while it is on the hall laptop's number (lights-out, apps/native utils/hall.ts). Never a host a node named.
+     */
+    audience?: string | null;
 }
 
-/** The signed-request headers for a fetch of `url`, in format 2. Throws when the URL has no host to sign for. */
+/**
+ * The host a request is signed for when the caller names one (lights-out: the bytes go to the hall laptop's number, the
+ * signature is for the community's own name, scratch/fable-design/DESIGN-lights-out-plain-ip-fable.md §2.3). It must
+ * already be a bare host exactly as {@link audienceOf} writes one (lower case, no scheme, port, path or trailing dot), so
+ * the bytes are the same as signing for that host's URL. Throws for anything else: a caller that got here with a URL or
+ * an odd spelling has read the audience from somewhere it shouldn't. Null when none is named (the URL's host is used).
+ */
+export function explicitAudience(audience: string | null | undefined): string | null {
+    if (audience === undefined || audience === null) return null;
+    const host = typeof audience === 'string' && !/[/:@?#\\\s]/.test(audience) ? audienceOf(audience) : null;
+    if (!host || host !== audience) throw new Error(`Cannot sign for audience ${JSON.stringify(audience)}: not a bare host name`);
+    return host;
+}
+
+/**
+ * The signed-request headers for a fetch of `url`, in format 2: signed for `url`'s host, or for `audience` when one is
+ * named (the path is still `url`'s). Throws when there is no host to sign for.
+ */
 export async function buildBoundRequestHeaders(input: BoundRequestInput): Promise<Record<string, string>> {
-    const host = audienceOf(input.url);
+    const host = explicitAudience(input.audience) ?? audienceOf(input.url);
     if (!host) throw new Error(`Cannot sign a request for ${JSON.stringify(input.url)}: it names no host`);
     const timestamp = String(input.timestamp ?? Date.now());
     const nonce = input.nonce ?? freshNonce();
@@ -397,11 +433,13 @@ export interface BoundWsInput {
     sign: Signer;
     timestamp?: number;
     nonce?: string;
+    /** As {@link BoundRequestInput.audience}: the host signed for instead of the socket URL's. */
+    audience?: string | null;
 }
 
 /** The `/ws` connect params in format 2, as an `&`-joinable fragment. Throws when the URL has no host. */
 export async function buildBoundWsParams(input: BoundWsInput): Promise<string> {
-    const host = audienceOf(input.wsUrl);
+    const host = explicitAudience(input.audience) ?? audienceOf(input.wsUrl);
     if (!host) throw new Error(`Cannot sign a socket for ${JSON.stringify(input.wsUrl)}: it names no host`);
     const timestamp = String(input.timestamp ?? Date.now());
     const nonce = input.nonce ?? freshNonce();
@@ -426,6 +464,15 @@ export async function signSettingsSignin(
     const host = audienceOf(nodeUrl);
     if (!host) throw new Error('Cannot sign in: the node address names no host');
     return toBase64(await sign(signedRequestBytes(settingsSigninText(host, action, pairingId, shortCode))));
+}
+
+/** The approval of an AI assistant's connection at the node at `nodeUrl`, with the ticks the phone showed (base64). */
+export async function signAssistantConsent(
+    nodeUrl: string, pairingId: string, shortCode: string, ticks: AssistantTicks, sign: Signer,
+): Promise<string> {
+    const host = audienceOf(nodeUrl);
+    if (!host) throw new Error('Cannot connect the assistant: the node address names no host');
+    return toBase64(await sign(signedRequestBytes(assistantConsentText(host, pairingId, shortCode, ticks))));
 }
 
 /** An offline invite ticket for the community at `nodeUrl`, as the `BP-` code carries it (base64 of `{p, s}`). */

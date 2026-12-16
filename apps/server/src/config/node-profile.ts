@@ -51,9 +51,11 @@
  * the boot log says why. Both locks only ever keep money on and the door shut, never the reverse.
  */
 import { db } from '../db/db.js';
-import { prepared, MAX_POST_PHOTOS } from '@beanpool/engine';
+import { prepared, readWhileUnchanged, MAX_POST_PHOTOS } from '@beanpool/engine';
+import { INTEREST_IDS, askedPushSent, newEventPushSent } from '@beanpool/core';
 import { noteTakeoverInputsChanged } from '../services/takeover-signal.js';
 import { isPrivatePreview, privatePreviewAtBoot } from './private-preview.js';
+import { PRICE_UNITS_KG_YEAR_BUILT } from '../engine/post-fields.js';
 
 export type NodeProfile = 'local' | 'global';
 
@@ -116,7 +118,7 @@ export interface ProfileSwitches {
      *  their rough area, and not the people: no author, name, face, trade, voter or exact place (routes/viewer.ts,
      *  the engine's guestPost). The Commons decisions, pool balance and Pulse feed are members-only, and the membership
      *  probe names only the signer. Faces are served only to URLs carrying a member-only key (engine/avatar-keys.ts,
-     *  read at boot), and the recovery lookup matches the typed name exactly, with no photo or join date. On, a main
+     *  read at boot), and no route finds an account by a typed name (the recovery lookup by name went in S3). On, a main
      *  server refuses to start with ENFORCE_READ_AUTH=false or ENFORCE_WS_AUTH=false, either of which would undo it
      *  (GuestViewAuthOffError). */
     guestListingsOnly: boolean;
@@ -145,7 +147,7 @@ export interface ProfileSwitches {
      *  members' and listings' versions still move, so anyone's next read has the new card. Measured on the global node's
      *  load rehearsal (scratch/global-node/REPORT-global-load-rehearsal.md §3): 2,400 photos set in a minute to 3,500
      *  sockets were 8.4 million frames, a whole core, before each app's sync of about ten requests. A change to a
-     *  member's standing (a suspension, a vouch, holiday, a re-key) is not an edit of their card, and goes to every
+     *  member's standing (a suspension, a grant, holiday, a re-key) is not an edit of their card, and goes to every
      *  member's socket as before. */
     announceProfiles: boolean;
     /** A member's phone may ask for its own set of listings (`nearby=1` on the posts sync read, routes/marketplace.ts):
@@ -178,9 +180,10 @@ export interface ProfileSwitches {
     openMembership: boolean;
     /** A listing (an Offer or a Need) is archived `profileLimits().listingArchiveDays` after it last changed: taken off
      *  the Market as its author's own removal takes it, and its photos deleted (engine/posts.ts archiveStaleListings;
-     *  DESIGN-global-mothership-fable §4.2, decision 7, Marty 2026-10-18). On (the global node): photos are the cost that
-     *  grows, and a lobby of the world's listings would otherwise keep every one for good. Off (a local community): a
-     *  listing stays until its author takes it down, as before. */
+     *  DESIGN-global-mothership-fable §4.2, decision 7, Marty 2026-10-18); an event's photos are deleted a week after it ends,
+     *  and a poll leaves the board a week after it closes (engine/posts.ts archiveEndedPosts). On (the global node): photos
+     *  are the cost that grows, and a lobby of the world's listings would otherwise keep every one for good. Off (a local
+     *  community): a listing stays until its author takes it down, and a closed poll stays on the board, as before. */
     retention: boolean;
     /** A member's first message to someone who hasn't added them, written to them or traded with them waits as a request
      *  until that person accepts it (engine/dm-requests.ts; DESIGN-message-a-friend-fable.md §4, Marty 2026-10-23). On (the
@@ -189,6 +192,22 @@ export interface ProfileSwitches {
      *  runs on members writing to each other, so a direct message arrives as before. The operator's switch in Settings
      *  (`dmRequests`) is this switch's override. Off again, a request still waiting is an ordinary chat. */
     dmRequests: boolean;
+    /** Messages from other communities (messages across communities X2: engine/relay-mail.ts, engine/relay-outbox.ts;
+     *  scratch/fable-design/DESIGN-cross-chat-voice-fable.md §3.5): another community's server may bring sealed items for a
+     *  member here, held until their device has them, and members here may send to someone in another community. On by
+     *  default on every kind (decided 1 Nov 2026: the owner's outside-messages switch is on by default; a member's own door
+     *  is their address card, X3). Off: every item another server brings is answered 202 and dropped, exactly as for a key
+     *  that is no member here, and a member's send is refused. The owners' setting under How this community works
+     *  (`outsideMessages`) is this switch's override. */
+    outsideMessages: boolean;
+    /** Groups may invite guests from other communities (slice G1: engine/group-guests.ts; scratch/fable-design/
+     *  DESIGN-cross-chat-voice-fable.md §4.2, DESIGN-forums-messaging-joint-fable.md §2.3): a convenor may invite someone from
+     *  another community into a group's chat, by their address card; they read and write the chat and nothing else of the
+     *  group. On by default on every kind (design §4.2: "on by default"). Their lines ride the mailbox, so guests also need
+     *  `outsideMessages` on. Off: no invitation goes out and none is taken, every guest in a group here is removed and their
+     *  home told, as at a convenor's Remove. The owners' setting under How this community works (`groupGuests`) is this
+     *  switch's override. */
+    groupGuests: boolean;
     /** A member may share one listing or event outside the community: a link that opens that post, under the
      *  visitors' rules (the engine's guestPost), to whoever holds it, for seven days or until the member stops it
      *  (engine/peek-tickets.ts; front doors S6, DESIGN-entry-points-fable.md §3.4, Marty 2026-10-27). On (a local
@@ -196,6 +215,35 @@ export interface ProfileSwitches {
      *  community"), which stops every link at once. Off (the global community): its listings are a visitor's read
      *  already, so a plain link shows them. Never on in a private preview, which shows visitors nothing. */
     shareOutside: boolean;
+    /** Local knowledge, read in Learn (scratch/fable-design/DESIGN-local-knowledge-fable.md §2.9, Marty's picks, 11 Nov 2026):
+     *  members' pages about this place, each approved by an owner or admin (engine/knowledge.ts). On (a local community):
+     *  every /api/knowledge route answers, and a member's read of the posts may name the type. Off (the global community,
+     *  which is not a place and whose moderators can't know a town's facts): every /api/knowledge route is 404 `feature_off`
+     *  (routes/profile-feature-gate.ts), and no read of the posts gives one, asked or not; the apps preview Learn from
+     *  Example Valley where `showcase` is on. The owners' setting under How this community works ("Local knowledge (Learn)",
+     *  config/community-shape-write.ts) is this switch's override, either way, with no lock: off, every page and waiting
+     *  suggestion is kept for when it is on again. */
+    knowledge: boolean;
+    /** Bills (engine/bills.ts; DESIGN-getting-paid-fable.md §4): a member, or an enterprise by a keeper, sends a member a
+     *  request to pay that never pays itself. On wherever Beans are on (a local community); off where they are off (the
+     *  global node), where every /api/bills route refuses. A bill holds no Beans, so an operator may turn it off on a live
+     *  community: the bills out then wait unpaid and expire. */
+    bills: boolean;
+    /** The forum (engine/forum.ts; DESIGN-forums-fable.md §4, Marty Q3, 14 Nov 2026): sections, topics and replies for this
+     *  community's members. On for every kind from the start, with starter sections; the owners may switch it off under How
+     *  this community works, which makes every /api/forum route 404 `feature_off` (routes/profile-feature-gate.ts) and keeps
+     *  every topic for when it is on again. Reported in `features` only while on. */
+    forum: boolean;
+    /** Anyone on the web will be able to read this forum (the global community; slice F7 builds the pages). Set by the
+     *  server's kind: a local community's forum is for its members. While on, a member's first post is refused until they
+     *  were told so (engine/forum.ts assertTold). Reported in `features` only while on, beside `forum`. */
+    forumPublic: boolean;
+    /** A new member's first topic waits for one look by a moderator before it shows (engine/forum-first-look.ts; design §4,
+     *  §5, slice F2). New is on probation here (engine/probation.ts), holding no node role, with no topic a moderator OK'd:
+     *  so it only bites where probation is on. On (the global community), off (a local community). Set by the server's kind
+     *  in this build (KIND_ONLY_SWITCHES); the owners' setting beside probation comes with a Settings slice. Not in
+     *  `features`: the forum's front tells each member whether their own topic would wait. */
+    forumFirstLook: boolean;
 }
 
 export type ProfileSwitch = keyof ProfileSwitches;
@@ -233,7 +281,14 @@ const DEFAULTS: Record<NodeProfile, ProfileSwitches> = {
         openMembership: false,
         retention: false,
         dmRequests: false,
+        outsideMessages: true,
+        groupGuests: true,
         shareOutside: true,
+        knowledge: true,
+        bills: true,
+        forum: true,
+        forumPublic: false,
+        forumFirstLook: false,
     },
     global: {
         openJoin: true,
@@ -281,8 +336,21 @@ const DEFAULTS: Record<NodeProfile, ProfileSwitches> = {
         retention: true,
         // A stranger's first message waits until it is accepted (Marty, 2026-10-23): the lobby is where strangers are.
         dmRequests: true,
+        // On, as on every kind (decided 1 Nov 2026): a line from outside is always a request on the phone, whatever this says.
+        outsideMessages: true,
+        // On, as on every kind (design §4.2): a guest in a group here reads and writes its chat only.
+        groupGuests: true,
         // Its listings are a visitor's read already (guestListingsOnly): a plain link to one shows it to anyone.
         shareOutside: false,
+        // Not a place (Marty, 11 Nov 2026): Local knowledge lives in a local community; global previews it (showcase).
+        knowledge: false,
+        // No Beans here, so no bills (DESIGN-getting-paid-fable §4.1).
+        bills: false,
+        // The worldwide forum, readable on the web once its public pages are built (slice F7).
+        forum: true,
+        forumPublic: true,
+        // A stranger's first topic waits for one look (design §5; Marty Q4, 14 Nov 2026: owners, admins and moderators look).
+        forumFirstLook: true,
     },
 };
 
@@ -313,7 +381,14 @@ export interface NodeFeatures {
      *  where it is true: a server from before it would refuse the event, or keep it from everyone but its host. */
     onlineEvents: boolean;
     pins: boolean;
-    inviteVouch: boolean;
+    /** The ids a member can star here, in the picker's order (@beanpool/core INTEREST_IDS: the Market's 17 categories and the
+     *  themes a listing's tags are matched to; #3408, slice I2). A capability of the build, on every profile, as `pins`
+     *  is: an app draws a chip only for an id named here (core interestsShown), so a star never quietly goes out on a
+     *  server that would drop it. Absent (a server from before it): the apps draw the 17 categories, as before. The list
+     *  of what can be starred, never who starred what: stars stay their owner's alone. */
+    interestIds: readonly string[];
+    /** A member can ask an admin to invite someone here: with `door` 'admins', what core offersInviteAsk reads. */
+    inviteAsks: boolean;
     /** New accounts have daily limits; `GET /api/community/me` says a member's own. */
     probation: boolean;
     /** A post reported by members in 3 independent circles, each with at least half its author's standing, is hidden
@@ -359,6 +434,14 @@ export interface NodeFeatures {
      *  conversation in the lists says whether it is one (`request`), and a member's list holds the requests waiting for
      *  them apart (`requests`). Absent (a local community, or a server from before it): every message arrives as before. */
     dmRequests?: true;
+    /** Present, and true, only where `outsideMessages` is on: another community's server may bring sealed mail for members
+     *  here (POST /api/relay/mail), and a member may send to someone in another community (POST /api/mail/send) and fetch
+     *  what waits for them (GET /api/mail). Absent (switched off, or a server from before it): nothing from outside is
+     *  taken, and the apps offer no outside chat. */
+    outsideMessages?: true;
+    /** Present, and true, only where `groupGuests` and `outsideMessages` are both on: a convenor may invite someone from
+     *  another community into a group's chat (POST /api/groups/:id/guests). Absent: the apps offer no invitation. */
+    groupGuests?: true;
     /** Present only on member-authenticated reads (GET /api/community/me, GET /api/home) when Beans and the confirmation
      *  dial are on: the community's known floor amount (design §4.2, §4.3, §6.2, S5). Absent for non-members and on public info. */
     knownFloor?: number;
@@ -370,7 +453,74 @@ export interface NodeFeatures {
      *  under Shared outside. Absent (the global community, a community that turned it off, a server from before it): the
      *  apps offer only the members' link, as before. */
     shareOutside?: true;
+    /** Present, and true, only where this community tells a member when a neighbour posts a Need they starred (its
+     *  category, or a theme one of its tags sits under) (`market.asked`, engine/asked-push.ts; core askedPushSent: a local community with Beans on). The apps say
+     *  so on the What are you into? card and show its switch (`notify_asked`) in Settings → Notifications only here: a
+     *  server from before it sends no such push and refuses the key. */
+    askedPush?: true;
+    /** Present, and true, only where this community tells its members when someone posts an event for all of them
+     *  (`event.new`, engine/event-new-push.ts; core newEventPushSent: a local community). The apps show its switch
+     *  (`notify_new_events`) in Settings → Notifications only here (slice NEb): a server from before it sends no such push and
+     *  refuses the key. */
+    newEventPush?: true;
+    /** Present, and true, only where `knowledge` is on: the apps show Learn, and its routes answer (/api/knowledge/*). Absent
+     *  (the global community, or a server from before it): no Learn, which @beanpool/core knowledgeFeatureMode reads as off. */
+    knowledge?: true;
+    /** Present, and true, only where bills are on (`bills`, engine/bills.ts): the apps offer "Send a bill" and list Your
+     *  deals → Bills. Absent (the global community, a server from before it): no bills, as before. */
+    bills?: true;
+    /** Present, and true, only once this build takes up an Offer priced for each one (DESIGN-per-item-price-fable.md §6;
+     *  engine/per-item.ts): the create and edit forms offer the unit Each only where it is (@beanpool/core perItemOffered).
+     *  Present on every node from 1.4.1 (PER_ITEM_BUILT); absent on an older one, so a phone's forms offer Each only there. */
+    perItem?: true;
+    /** Present, and true, only where an enterprise can take up a member's Offer priced for each one by one keeper's tap
+     *  (POST /api/treasury/:treasury/take-up; DESIGN-stall-consignment-fable.md §6, slice 1): enterprises, treasuries, deals
+     *  held in trust and Beans all on. Slice 2's apps show "Buy for {enterprise}" only where it is said. Absent (the global
+     *  community, a community with any of the four off, a server from before it): no such button. Nothing reads it in slice 1. */
+    enterpriseTakeUp?: true;
+    /** Present, and true, only where a member can Pay now: take up an Offer priced for each one and release it in one tap
+     *  (POST /api/marketplace/posts/pay-now; DESIGN-stall-consignment-fable.md §6, slice 6), for a buyer standing at a stall
+     *  with the goods in hand: deals held in trust and Beans on, on a build that prices for each one (PER_ITEM_BUILT). The
+     *  apps show "Pay now" only where it is said. Absent (the global community, a community with either off, a server from
+     *  before it): no such button, and the take-up and its later release are the only way. */
+    payNow?: true;
+    /** Present, and true, once both app stores carry the mobile build with `yearly` (per year) and `per_kg` (per kilo)
+     *  labels and `priceUnitTakesQuantity` (PRICE_UNITS_KG_YEAR_BUILT): the forms offer both units only where it is
+     *  (@beanpool/core kgYearPriceUnitsOffered). Absent until then, and absent on an older node that refuses them. */
+    priceUnitsKgYear?: true;
+    /** True on every node of this build: it stores a voice line as one (engine/voice-lines.ts, DESIGN-cross-chat-voice-fable.md
+     *  §5.4, slice V2), in a direct chat and in a locked group's. The apps offer the microphone only where it is
+     *  (@beanpool/core voiceLinesOn). A node from before V2 says nothing, and stores a voice line as a text line carrying a
+     *  sound no one can play (a live community, 14 Nov): its version can't tell it from one that takes them, so this says it outright. */
+    voiceLines: true;
+    /** Present, and true, only where `forum` is on (engine/forum.ts): the apps show the Forum, and its routes answer
+     *  (/api/forum/*). Absent (a community whose owners switched it off, or a server from before it): no Forum, which
+     *  @beanpool/core forumOn reads as off. */
+    forum?: true;
+    /** Present, and true, only where the forum is on and public (`forumPublic`, the global community): the apps tell a member
+     *  once, before their first post, that anyone on the web can read it with their name (POST /api/forum/told). */
+    forumPublic?: true;
+    /** Present, and true, only where the forum is on, on a build that sends its notices (engine/forum-notices.ts, slice F5):
+     *  the apps show the Forum switch (`notify_forum`) in Settings → Notifications only here (@beanpool/core forumNoticesOn),
+     *  since a server from before it refuses the key and the web app saves every switch at once. */
+    forumNotices?: true;
 }
+
+/**
+ * On from node 1.4.1: the forms offer Each (DESIGN-per-item-price-fable.md §6, §8). It was false while the slices went in
+ * (P1 deals, P2 cards, P3 the take-up box, P4 the forms), and stayed false until both stores carried phone 1.4.1 (Marty,
+ * decided.md 12 Nov, per-item Q6): a phone build from before the slices draws an Each listing as a bare price and asks
+ * for hours, and its take-up is refused (design §6). The same release raises the app floor to 1.4.1
+ * (app-store-versions.ts DEFAULT_MIN_APP_VERSION), so such a phone is told "Update required" instead.
+ */
+const PER_ITEM_BUILT = true;
+
+/**
+ * Held false until both app stores carry the phone build with `yearly` and `per_kg` labels and `priceUnitTakesQuantity`
+ * (mirroring PER_ITEM_BUILT above). Defined in engine/post-fields.ts so assertPostFields enforces the same rollout gate
+ * without importing db.ts; flip true there alongside raising DEFAULT_MIN_APP_VERSION once both stores carry that build.
+ */
+export { PRICE_UNITS_KG_YEAR_BUILT };
 
 export const NODE_PROFILE_KEY = 'nodeProfile';
 const OVERRIDE_PREFIX = `${NODE_PROFILE_KEY}.`;
@@ -407,8 +557,27 @@ export function profileDefaults(profile: NodeProfile): ProfileSwitches {
     return { ...DEFAULTS[profile] };
 }
 
-/** The operator's overrides from `node_config`, valid ones only. An unknown switch or a value other than true/false is logged and ignored. */
+/**
+ * The operator's overrides from `node_config`, valid ones only. An unknown switch or a value other than true/false is logged and ignored.
+ * A new object every time: nobody who changes it changes what the next read gets.
+ */
 export function readProfileOverrides(): Partial<ProfileSwitches> {
+    return { ...sharedOverrides() };
+}
+
+/**
+ * The overrides as the table holds them now, read again only after the database has been written (statements.ts
+ * readWhileUnchanged: any write by anyone, in this process or another, so a switch set from the owner's console, an MCP
+ * tool, the command line, a standby's copy or a takeover is the next read's). Every listing of a page asks whether Beans are on
+ * (the known floor's dial), so this read was 3.8% of the launch mix's busy time on the global node
+ * (scratch/global-node/REPORT-global-load-rehearsal-2026-11-07.md §7). Shared and never changed: the callers that hand it on copy it.
+ */
+const PROFILE_OVERRIDES_SLOT = 'nodeProfile.overrides';
+function sharedOverrides(): Readonly<Partial<ProfileSwitches>> {
+    return readWhileUnchanged(db, PROFILE_OVERRIDES_SLOT, loadProfileOverrides);
+}
+
+function loadProfileOverrides(): Partial<ProfileSwitches> {
     const overrides: Partial<ProfileSwitches> = {};
     for (const { key, value } of overrideRows()) {
         const name = key.slice(OVERRIDE_PREFIX.length) as ProfileSwitch;
@@ -450,7 +619,7 @@ function overrideRows(): { key: string; value: string }[] {
 
 /** The profile's defaults with the operator's overrides on top: what the node is SET to do. */
 export function getConfiguredSwitches(profile: NodeProfile = getNodeProfile()): ProfileSwitches {
-    return { ...DEFAULTS[profile], ...readProfileOverrides() };
+    return { ...DEFAULTS[profile], ...sharedOverrides() };
 }
 
 /**
@@ -514,6 +683,14 @@ export function nearbyListingsLimits(): { radiusKm: number; max: number } {
 
 /** A listing is archived this many days after it last changed, where `retention` is on (Marty, 2026-10-18). */
 export const LISTING_ARCHIVE_DAYS_DEFAULT = 90;
+/** An event's photos are deleted this many days after it ended, where `retention` is on (design §4.2: "events a week
+ *  after they end"). Not an env: the 30-day scrub takes the rest of an ended event on every node, so a longer number
+ *  would mean nothing and a shorter one would take photos the people who went still look at. */
+export const EVENT_ARCHIVE_DAYS = 7;
+/** A closed poll leaves the board this many days after it closed, where `retention` is on: as an ended event's week (the
+ *  director, 3 Nov, for Marty; reversible). Its result, an anonymous poll's typed Other answers (for its maker) and, on the
+ *  global node, where an anonymous poll's votes came from show only once it has closed, so the week is when they are read. Not an env, as EVENT_ARCHIVE_DAYS. */
+export const POLL_ARCHIVE_DAYS = 7;
 /** LISTING_ARCHIVE_DAYS's range: under a month would take listings their authors still mean; ten years is "keep them". */
 const LISTING_ARCHIVE_DAYS_MIN = 30;
 const LISTING_ARCHIVE_DAYS_MAX = 3_650;
@@ -527,9 +704,14 @@ const PLACE_WATCHES_CEILING = 20;
  * profile's default unless the operator set its env; a value out of range is the default, and the log says so once.
  */
 export interface ProfileLimits {
-    /** Days after it last changed (an edit, a pause, being put back up) a listing is archived: LISTING_ARCHIVE_DAYS, 90.
+    /** Days after it last changed (an edit, a pause, being put back up, a deal on it) a listing is archived: LISTING_ARCHIVE_DAYS, 90.
      *  Null where `retention` is off: a listing stays until its author takes it down. */
     listingArchiveDays: number | null;
+    /** Days after it ended an event loses its photos: EVENT_ARCHIVE_DAYS, 7. Null where `retention` is off. */
+    eventArchiveDays: number | null;
+    /** Days after it closed a poll is taken off the board: POLL_ARCHIVE_DAYS, 7. Its author still reads it by id, with its
+     *  result and its typed answers. Null where `retention` is off: a closed poll stays on the board with its result. */
+    pollArchiveDays: number | null;
     /** Photos a listing or an event may carry: 5 on every node, as the apps' five photo slots are (@beanpool/engine
      *  MAX_POST_PHOTOS). Not an env: a lower number would meet five slots in the apps. */
     photosPerListing: number;
@@ -559,6 +741,8 @@ export function profileLimits(): ProfileLimits {
     const s = getProfileSwitches();
     return {
         listingArchiveDays: s.retention ? archiveDaysSetting() : null,
+        eventArchiveDays: s.retention ? EVENT_ARCHIVE_DAYS : null,
+        pollArchiveDays: s.retention ? POLL_ARCHIVE_DAYS : null,
         photosPerListing: MAX_POST_PHOTOS,
         nearbyListingsMax: s.nearbyListings ? nearbyListingsLimits().max : null,
         placeWatches: envLimit('PLACE_WATCHES_MAX', PLACE_WATCHES_DEFAULT, 1, PLACE_WATCHES_CEILING),
@@ -580,9 +764,11 @@ export function getNodeFeatures(): NodeFeatures {
         onlineEvents: true,
         // And pins (engine/pins.ts): an app offers one only where the node says so (DESIGN-pinning-fable.md §2.11).
         pins: true,
-        // And a vouch on an invite (engine/invites.ts), which means nothing where there are no Beans: an app offers one
-        // only where the node says so, so a phone newer than its node never shows a choice the node would drop.
-        inviteVouch: s.beans,
+        // And the interests a member can star (core's one list, #3408 slice I2): the apps draw a chip only for these.
+        interestIds: INTEREST_IDS,
+        // And an ask that an admin invite someone (engine/invite-asks.ts): answered with an invite, so never where invites
+        // are off. An app offers one only where the node says so, and where only admins invite (`door`).
+        inviteAsks: s.invites,
         probation: s.probation,
         autoHideReports: s.autoHideReports,
         autoMute: s.autoMute,
@@ -596,12 +782,35 @@ export function getNodeFeatures(): NodeFeatures {
         ...(s.showcase ? { showcase: true as const } : {}),
         ...(s.openMembership ? { openMembership: true as const } : {}),
         ...(s.dmRequests ? { dmRequests: true as const } : {}),
+        ...(s.outsideMessages ? { outsideMessages: true as const } : {}),
+        ...(s.groupGuests && s.outsideMessages ? { groupGuests: true as const } : {}),
         ...(s.shareOutside ? { shareOutside: true as const } : {}),
+        ...(askedPushSent(getNodeProfile(), s.beans) ? { askedPush: true as const } : {}),
+        ...(newEventPushSent(getNodeProfile()) ? { newEventPush: true as const } : {}),
+        ...(s.knowledge ? { knowledge: true as const } : {}),
+        ...(s.bills ? { bills: true as const } : {}),
+        // A capability of the build, as pins are: on every node from 1.4.1.
+        ...(PER_ITEM_BUILT ? { perItem: true as const } : {}),
+        // And an enterprise's take-up of a member's Offer priced for each one (routes/treasury.ts): only where all it stands on is on.
+        ...(s.enterprises && s.treasuries && s.escrow && s.beans ? { enterpriseTakeUp: true as const } : {}),
+        // And Pay now, a member's take-up and release in one tap (routes/marketplace.ts): only where what it stands on is on.
+        ...(PER_ITEM_BUILT && s.escrow && s.beans ? { payNow: true as const } : {}),
+        // Per year (`yearly`) and per kilo (`per_kg`) price units on Needs and Offers (core kgYearPriceUnitsOffered).
+        // Held off by PRICE_UNITS_KG_YEAR_BUILT until both stores carry the mobile build and DEFAULT_MIN_APP_VERSION is raised.
+        ...(PRICE_UNITS_KG_YEAR_BUILT ? { priceUnitsKgYear: true as const } : {}),
+        // And voice lines (engine/voice-lines.ts): every profile stores one. The apps offer the microphone only where it is said.
+        voiceLines: true,
+        ...(s.forum ? { forum: true as const } : {}),
+        ...(s.forum && s.forumPublic ? { forumPublic: true as const } : {}),
+        // And the forum's notices (engine/forum-notices.ts): a capability of this build, wherever the forum is on.
+        ...(s.forum ? { forumNotices: true as const } : {}),
     };
     // In a private preview no door takes a join, so the apps offer none: only an owner's or admin's invite. Nor does a
-    // post go outside: the preview shows visitors nothing.
+    // post go outside, nor is the forum public (engine/forum-public.ts forumPublicOn): the preview shows visitors nothing.
+    // Members are still told before their first post, by the forum's own front (`public`): what they write goes public
+    // once the preview ends.
     if (isPrivatePreview()) {
-        const { shareOutside: _off, ...rest } = features;
+        const { shareOutside: _off, forumPublic: _closed, ...rest } = features;
         return { ...rest, openJoin: false, wordsDoor: false, privatePreview: true };
     }
     return features;
@@ -617,7 +826,7 @@ export function ledgerHistory(): string | null {
     const any = (sql: string) => !!db.prepare(sql).get();
     if (any('SELECT 1 FROM transactions LIMIT 1')) return 'it has recorded transactions';
     if (any('SELECT 1 FROM marketplace_transactions LIMIT 1')) return 'it has opened escrows';
-    if (any('SELECT 1 FROM accounts WHERE balance != 0 LIMIT 1')) return 'an account holds a balance';
+    if (any('SELECT 1 FROM accounts WHERE balance_c != 0 LIMIT 1')) return 'an account holds a balance';
     if (any('SELECT 1 FROM enterprise_pledges LIMIT 1')) return 'members have pledged backing';
     if (any('SELECT 1 FROM settlements LIMIT 1')) return 'it has settled with another community';
     return null;
@@ -664,6 +873,8 @@ function lockToLedger(s: ProfileSwitches): ProfileSwitches {
         s.enterprises = false;
         s.treasuries = false;
         s.crowdfund = false;
+        // A bill is paid in Beans: none where they are off.
+        s.bills = false;
     }
     return s;
 }
@@ -721,6 +932,8 @@ const FEATURE_OFF_MESSAGES: Partial<Record<ProfileSwitch, string>> = {
     directoryMirror: 'This node does not keep the communities directory. Find communities near you on the global community.',
     knocks: 'This community isn’t taking requests to join. Ask one of its members for an invite.',
     decisions: 'Community votes are switched off on this node, so nothing here can be proposed or voted on. Its moderators look after it instead.',
+    bills: 'Bills are switched off on this node.',
+    forum: 'This community’s forum is switched off by its owners.',
 };
 
 /** Invites off, to a member who would make one and to someone holding a code: what to do instead. */
@@ -948,7 +1161,8 @@ export function mirrorNodeProfileAtBoot(role: 'primary' | 'backup' = 'primary'):
     }
     if (configured.retention) {
         console.log(`🗄️  Retention is on: a listing is archived ${archiveDaysSetting()} days after it last changed, and its photos are `
-            + 'deleted (LISTING_ARCHIVE_DAYS).');
+            + `deleted (LISTING_ARCHIVE_DAYS); an event loses its photos ${EVENT_ARCHIVE_DAYS} days after it ends; a poll leaves the `
+            + `board ${POLL_ARCHIVE_DAYS} days after it closes.`);
     }
     return { profile, previous };
 }

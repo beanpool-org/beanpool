@@ -12,6 +12,8 @@
  *   the per-member cap hold for every one.
  * - "May post for me" (agent/owner-posts.ts; design Q1): a tick on the make form, default off, kept on the token; only a
  *   ticked owner's assistant is offered the posting tools. The list shows it, and the posts each made today.
+ * - "May take down posts for me" (agent/owner-takedowns.ts): its own tick, default off, with the same fresh proof; the list shows it
+ *   and the posts each took down today. A token only: the consent page's tick is a later slice, so an OAuth grant has no such tools.
  * - "Owner and admin limit", first "Assistant posts a day" (`POST …/agent/posts-per-day`): how many posts one ticked
  *   assistant may make in a UTC day, and since 31 Oct owners' and admins' own content limits in the apps
  *   (engine/owner-admin-limit.ts), 1–1,000, 100 unless set (agent/limits.ts). An owner change with a fresh proof every time, as the gateway's settings
@@ -19,6 +21,11 @@
  *   standby), and the owners are told (sec.agent).
  * - List: an owner sees every assistant (member, name, role, via, last used, calls today); an admin their own.
  * - Disconnect: an owner any assistant, an admin their own. Its next call to /mcp is 401.
+ * - Disconnect and put back (`putBack: true` on the same route; MCP-MODERATION S2, design §3.8): an owner's only, asked before
+ *   anything is written (requireAdminRole reads the role, refuses every token, and asks the phone's step-up), so a refused one
+ *   disconnects nothing. Then everything that assistant took down that still waits is put back, as Moderation's "Put back
+ *   everything since" does (engine/agent-takedowns.ts putBackTakedowns); what is final stays final. No fresh proof: it is the undo of a stolen
+ *   token's day, and has to be one tap. Each row says how many of its takedowns wait (`takedownsHeld`).
  * - Preview (`POST …/agent/preview`): what a tool answers, run by the same table /mcp runs (agent/tools.ts), with the
  *   same redaction and the same fences. Never a write: take_backup is not previewed. Not counted against any limit. With
  *   the switch off, an admin's preview lists the tools but runs none: an owner reads the owner-only routes the tools draw
@@ -32,16 +39,19 @@ import {
     type AutomationTokenView,
 } from '../automation-tokens.js';
 import { grantIdsWithMadePosts, madePostsCount, removeAllMadeBy } from './owner-posts.js';
+import { takedownsHeldBy, takedownsTodayBy } from '../engine/agent-takedowns.js';
 import { nodeRoleOf } from '../engine/node-roles.js';
-import { getMember } from '../state-engine.js';
+import { getMember, putBackTakedowns } from '../state-engine.js';
 import { logger } from '../logger.js';
 import { noteSecurityEvent } from '../services/security-signal.js';
+import { clipName, NAME_LINE_CHARS } from '@beanpool/core';
 import { cleanMemberText, newBoundary } from './fence.js';
 import {
     agentCallsToday, agentCreatesToday, agentPostsPerDay, forgetAgentGrant, isAgentPostsPerDay, setAgentPostsPerDay,
     AGENT_POSTS_PER_DAY_DEFAULT, AGENT_POSTS_PER_DAY_MAX, AGENT_POSTS_PER_DAY_MIN,
 } from './limits.js';
 import { dropSuggestionsOf } from './suggestions.js';
+import { assistantKnowledgeCounts, dropAssistantKnowledgeDrafts } from '../engine/knowledge-drafts.js';
 import { dropUploadedPhotosOf } from './owner-photos.js';
 import { aiAssistantsAllowed, MCP_PATH, nodeUrlFor } from './mcp-route.js';
 import { offersSuggestions, toolDescription, toolsFor, type AgentGrant } from './tools.js';
@@ -59,7 +69,7 @@ const ROLE_ERROR = 'Only an owner or an admin of this node can see its AI assist
 export const OWNER_ONLY_CODE = 'agent_owner_only';
 const OWNER_ONLY_ERROR = 'Only an owner makes an assistant token. Connect yours by adding this server\'s address as a connector in your assistant and approving on your phone.';
 const SWITCH_OFF_ERROR = 'AI assistants are turned off on this server: an owner turns them on here first';
-const NEEDS_KEY_ERROR = 'Connect an assistant from the app: sign in with your own key (Manage, or a computer signed in by scanning a code). An assistant acts for a member, and the admin password is nobody\'s.';
+const NEEDS_KEY_ERROR = 'Connect an assistant from the app: sign in with your own key (Manage, or a computer signed in by scanning a code). An assistant acts for a named member.';
 
 type Role = 'owner' | 'admin';
 
@@ -108,7 +118,7 @@ function oauthGrantView(g: OAuthGrantView, me: string | null, now = Date.now()) 
         id: g.id,
         name: cleanMemberText(g.clientName, 60) || 'AI assistant',
         sendsTo: redirectHost(g.redirectUri),
-        member: cleanMemberText(getMember(g.member)?.callsign ?? '', 60) || null,
+        member: cleanMemberText(clipName(getMember(g.member)?.callsign), NAME_LINE_CHARS) || null,
         mine: !!me && g.member === me,
         role: role === 'owner' || role === 'admin' ? role : null,
         via: 'oauth' as const,
@@ -118,8 +128,12 @@ function oauthGrantView(g: OAuthGrantView, me: string | null, now = Date.now()) 
         lastUsedAt: g.lastUsedAt,
         callsToday: agentCallsToday(g.id, now),
         canPost: g.canPost === true,
+        canModerate: g.canModerate === true,
+        takedownsToday: takedownsTodayBy(g.id, now),
+        takedownsHeld: takedownsHeldBy(g.id),
         postsToday: agentCreatesToday(g.id, now),
         madePosts: madePostsCount(g.id),
+        knowledgeDraftsWaiting: assistantKnowledgeCounts(g.id, now).waiting,
     };
 }
 
@@ -129,7 +143,7 @@ function grantView(t: AutomationTokenView, me: string | null, now = Date.now()) 
     return {
         id: t.id,
         name: cleanMemberText(t.name, 60),
-        member: cleanMemberText(getMember(t.createdBy)?.callsign ?? '', 60) || null,
+        member: cleanMemberText(clipName(getMember(t.createdBy)?.callsign), NAME_LINE_CHARS) || null,
         mine: !!me && t.createdBy === me,
         /** The maker's role now: null when they are no longer an owner or admin (the assistant answers 401 then). */
         role: role === 'owner' || role === 'admin' ? role : null,
@@ -140,9 +154,15 @@ function grantView(t: AutomationTokenView, me: string | null, now = Date.now()) 
         lastUsedAt: t.lastUsedAt,
         callsToday: agentCallsToday(t.id, now),
         canPost: t.canPost === true,
+        canModerate: t.canModerate === true,
+        takedownsToday: takedownsTodayBy(t.id, now),
+        /** Its takedowns still waiting (not put back, not final), which "Disconnect and put back" puts back. */
+        takedownsHeld: takedownsHeldBy(t.id),
         postsToday: agentCreatesToday(t.id, now),
         /** Its live posts (created_via), which "Remove its posts" takes down. */
         madePosts: madePostsCount(t.id),
+        /** Its drafts of Local knowledge waiting for an owner or admin (Local knowledge K6), which Disconnect drops. */
+        knowledgeDraftsWaiting: assistantKnowledgeCounts(t.id, now).waiting,
     };
 }
 
@@ -159,16 +179,17 @@ function previewGrant(ctx: any, grantId: unknown): AgentGrant | { error: string 
         if (o) {
             const r = nodeRoleOf(o.member);
             if (r !== 'owner' && r !== 'admin') return { error: 'Its member is no longer an owner or admin: it reads nothing now' };
-            return { id: o.id, name: o.clientName || 'AI assistant', member: o.member, role: r, via: 'oauth', createdAt: o.createdAt, expiresAt: null, canPost: o.canPost === true };
+            return { id: o.id, name: o.clientName || 'AI assistant', member: o.member, role: r, via: 'oauth', createdAt: o.createdAt, expiresAt: null, canPost: o.canPost === true, canModerate: o.canModerate === true };
         }
         const t = visibleGrants(ctx).find((g) => g.id === grantId);
         if (!t) return { error: 'No such assistant' };
         const role = nodeRoleOf(t.createdBy);
         if (role !== 'owner' && role !== 'admin') return { error: 'Its member is no longer an owner or admin: it reads nothing now' };
-        return { id: t.id, name: t.name, member: t.createdBy, role, via: 'token', createdAt: t.createdAt, expiresAt: t.expiresAt, canPost: t.canPost === true };
+        return { id: t.id, name: t.name, member: t.createdBy, role, via: 'token', createdAt: t.createdAt, expiresAt: t.expiresAt, canPost: t.canPost === true, canModerate: t.canModerate === true };
     }
     return {
-        // An owner's own preview lists every tool their assistant can be given, the posting ones ticked (none is run here).
+        // An owner's own preview lists the tools their assistant can be given, the posting ones ticked (none is run here). Not the
+        // takedown tools: a preview shows what an assistant reads, and those read nothing.
         id: 'preview', name: 'Preview', member: actorOf(ctx) ?? 'owner:password', role: roleOf(ctx), via: 'token',
         createdAt: Date.now(), expiresAt: null, canPost: roleOf(ctx) === 'owner',
     };
@@ -224,7 +245,7 @@ export function createAgentGrantRoutes(deps: RouteDeps): Router {
         if (!(await requireFreshProof(ctx, body(ctx).code, 'remove the posts an assistant made'))) return;
         const by = actorOf(ctx) ?? 'owner:password';
         const out = removeAllMadeBy(id, 'settings', by);
-        ctx.body = { grant: id, removed: out.removed, kept: out.kept };
+        ctx.body = { grant: id, removed: out.removed, kept: out.kept, leftStanding: out.leftStanding };
     });
 
     router.post('/api/local/admin/agent/grants', async (ctx) => {
@@ -267,6 +288,8 @@ export function createAgentGrantRoutes(deps: RouteDeps): Router {
         // (routes/automation-tokens.ts) and as the posts-a-day number does (below): a computer's key session is sent to the phone.
         // After the range checks: a code is spent when it is checked (#2002 NB1). An unticked token keeps the gate it had.
         const canPost = b.canPost === true && role === 'owner';
+        // "May take down posts for me": its own tick, and the same proof: a token that can hide members' posts is a bigger one to leak.
+        const canModerate = b.canModerate === true && role === 'owner';
         // The name too (MCP-OWNER-POSTS-W): a name left out or too long is refused before the proof, so it spends no code.
         const name = typeof b.name === 'string' ? b.name.trim() : '';
         if (!name || name.length > TOKEN_NAME_MAX) {
@@ -274,17 +297,17 @@ export function createAgentGrantRoutes(deps: RouteDeps): Router {
             ctx.body = { error: name ? `A token's name is at most ${TOKEN_NAME_MAX} characters` : 'Give the token a name, so you know later what uses it' };
             return;
         }
-        if (canPost && !(await requireFreshProof(ctx, b.code, 'connect an assistant that may post for you'))) return;
-        const res = issueAutomationToken({ name: b.name, scope: 'agent', expiresAt: now + days * DAY_MS, createdBy: me, canPost }, now);
+        if ((canPost || canModerate) && !(await requireFreshProof(ctx, b.code, canPost ? 'connect an assistant that may post for you' : 'connect an assistant that may take down posts for you'))) return;
+        const res = issueAutomationToken({ name: b.name, scope: 'agent', expiresAt: now + days * DAY_MS, createdBy: me, canPost, canModerate }, now);
         if (!res.ok) {
             ctx.status = 400;
             ctx.body = { error: res.error };
             return;
         }
-        logger.info('AUTH', 'AI assistant connected', { tokenId: res.record.id, role, by: me.slice(0, 16), expiresAt: res.record.expiresAt, canPost });
+        logger.info('AUTH', 'AI assistant connected', { tokenId: res.record.id, role, by: me.slice(0, 16), expiresAt: res.record.expiresAt, canPost, canModerate });
         noteSecurityEvent({
             key: 'sec.agent', actor: me, actorRole: role,
-            detail: agentConnectedWords(cleanMemberText(res.record.name, 60), role, role === 'owner', offersSuggestions(), role === 'owner' && canPost),
+            detail: agentConnectedWords(cleanMemberText(res.record.name, 60), role, role === 'owner', offersSuggestions(), role === 'owner' && canPost, canModerate),
         });
         ctx.status = 201;
         ctx.body = { token: res.token, grant: grantView(res.record, me) };
@@ -318,21 +341,39 @@ export function createAgentGrantRoutes(deps: RouteDeps): Router {
         ctx.body = { postsPerDay: perDay };
     });
 
+    /**
+     * What "Disconnect and put back" puts back once the grant is gone: everything it took down that still waits, the 7 days' hold and
+     * any left hidden past them (a deal, a Child safety report), so it matches the row's `takedownsHeld`. What is final stays final.
+     */
+    const putBackAfter = (ctx: any, id: string) => {
+        const out = putBackTakedowns({ grantId: id, since: new Date(0).toISOString() });
+        logger.info('ADMIN', 'Posts an AI assistant took down put back', {
+            grant: id, posts: out.back.slice(0, 200), stillHidden: out.stillHidden.length, gone: out.gone, role: ctx.state?.adminRole ?? null,
+            by: String(actorOf(ctx) ?? 'owner:password').slice(0, 16), disconnected: true,
+        });
+        return { back: out.back, stillHidden: out.stillHidden, gone: out.gone };
+    };
+
     router.post('/api/local/admin/agent/grants/:id/revoke', async (ctx) => {
         ctx.set('Cache-Control', 'no-store');
         if (!(await personOnly(ctx, deps))) return;
         const id = String(ctx.params.id || '');
+        // Asked before anything changes: a refused "and put back" disconnects nothing.
+        const putBack = body(ctx).putBack === true;
+        if (putBack && !requireAdminRole(ctx, ['owner'], 'Only an owner puts back everything an assistant took down: disconnect it, and an owner puts its takedowns back')) return;
         const oauth = visibleOAuthGrants(ctx).find((g) => g.id === id);
         if (oauth && revokeOAuthGrant(id)) {
             forgetAgentGrant(id);
             dropSuggestionsOf(id);
+            // Local knowledge K6: its drafts still waiting go with it (engine/knowledge-drafts.ts); what a person approved stays.
+            dropAssistantKnowledgeDrafts(id);
             dropUploadedPhotosOf(id);
             const by = actorOf(ctx) ?? 'owner:password';
             const role = roleOf(ctx);
             const name = `${cleanMemberText(oauth.clientName, 60) || 'unnamed'}, sending to ${redirectHost(oauth.redirectUri)}`;
             logger.info('AUTH', 'AI assistant disconnected', { grant: id, via: 'oauth', role, by: by.slice(0, 16) });
             noteSecurityEvent({ key: 'sec.agent', actor: by, actorRole: role, detail: agentDisconnectedWords(name, role) });
-            ctx.body = { revoked: id };
+            ctx.body = { revoked: id, ...(putBack ? { putBack: putBackAfter(ctx, id) } : {}) };
             return;
         }
         const target = visibleGrants(ctx).find((t) => t.id === id);
@@ -343,12 +384,14 @@ export function createAgentGrantRoutes(deps: RouteDeps): Router {
         }
         forgetAgentGrant(id);
         dropSuggestionsOf(id);
+        // Local knowledge K6: its drafts still waiting go with it (engine/knowledge-drafts.ts); what a person approved stays.
+        dropAssistantKnowledgeDrafts(id);
         dropUploadedPhotosOf(id);
         const by = actorOf(ctx) ?? 'owner:password';
         const role = roleOf(ctx);
         logger.info('AUTH', 'AI assistant disconnected', { tokenId: id, role, by: by.slice(0, 16) });
         noteSecurityEvent({ key: 'sec.agent', actor: by, actorRole: role, detail: agentDisconnectedWords(cleanMemberText(target.name, 60), role) });
-        ctx.body = { revoked: id };
+        ctx.body = { revoked: id, ...(putBack ? { putBack: putBackAfter(ctx, id) } : {}) };
     });
 
     router.post('/api/local/admin/agent/preview', async (ctx) => {

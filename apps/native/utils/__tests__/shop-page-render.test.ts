@@ -16,6 +16,8 @@ vi.hoisted(() => {
     Loader._extensions['.png'] = (m: { exports: unknown }) => { m.exports = 1; };
 });
 import Module from 'node:module';
+import { readFileSync } from 'node:fs';
+import path from 'node:path';
 import { act, createElement, useEffect } from 'react';
 import { createRoot, type Root } from 'react-dom/client';
 
@@ -50,7 +52,7 @@ vi.mock('react-native', () => {
         TouchableOpacity: el('button'), SafeAreaView: el('div'), RefreshControl: () => null, ActivityIndicator: () => createElement('span', { 'data-spinner': 'true' }),
         Modal: ({ visible, children }: { visible: boolean; children?: unknown }) => (visible ? createElement('div', { 'data-modal': 'true' }, children as any) : null),
         StyleSheet: { create: (s: unknown) => s, hairlineWidth: 1, absoluteFill: {}, absoluteFillObject: {}, flatten: (s: unknown) => flat(s) },
-        Alert: { alert: () => {} },
+        Alert: { alert: (...a: unknown[]) => { ((globalThis as any).__shopAlerts ??= []).push(a); } },
         Share: { share: async () => ({}) },
         Linking: { openURL: async () => {}, openSettings: async () => {} },
         DeviceEventEmitter: { addListener: listener, emit() {} },
@@ -139,10 +141,11 @@ function memberShop(over: Record<string, unknown> = {}) {
         paused: false, backOn: null, openedAt: '2026-08-14T09:00:00.000Z', updatedAt: '2026-10-20T09:00:00.000Z', ...over,
     };
 }
+// Each price whole hundredths of a Bean, as GET /api/marketplace/posts sends it (price_c): 2, 1 and 3 Beans.
 const LISTINGS = [
-    { id: 'l1', type: 'offer', category: 'tools', title: 'Ladder, 3 m', credits: 2, priceType: 'daily', status: 'active', lendable: true, featuredAt: '2026-10-20T00:00:00.000Z', shopId: SHOP, photos: ['/api/marketplace/posts/l1/photos/0'], authorEnergyCycled: 200 },
-    { id: 'l2', type: 'offer', category: 'tools', title: 'Cordless drill', credits: 1, priceType: 'daily', status: 'pending', lendable: true, shopId: SHOP, authorEnergyCycled: 200 },
-    { id: 'l3', type: 'offer', category: 'tools', title: 'Box of screws', credits: 3, priceType: 'fixed', status: 'active', shopId: SHOP, authorEnergyCycled: 200 },
+    { id: 'l1', type: 'offer', category: 'tools', title: 'Ladder, 3 m', price_c: 200, priceType: 'daily', status: 'active', lendable: true, featuredAt: '2026-10-20T00:00:00.000Z', shopId: SHOP, photos: ['/api/marketplace/posts/l1/photos/0'], authorEnergyCycled: 200 },
+    { id: 'l2', type: 'offer', category: 'tools', title: 'Cordless drill', price_c: 100, priceType: 'daily', status: 'pending', lendable: true, shopId: SHOP, authorEnergyCycled: 200 },
+    { id: 'l3', type: 'offer', category: 'tools', title: 'Box of screws', price_c: 300, priceType: 'fixed', status: 'active', shopId: SHOP, authorEnergyCycled: 200 },
 ];
 type Answer = { status: number; json?: unknown } | 'down';
 function node(shop: Answer = { status: 200, json: memberShop() }, listings: Answer = { status: 200, json: LISTINGS }) {
@@ -250,6 +253,19 @@ for (const dark of [false, true]) {
             await click(byId('shopfront-message'), 'Message Dave');
             expect(net.args.find(([n]) => n === 'createConversationApi')?.[1]).toEqual(['dm', [ME, DAVE], ME]);
             expect(nav.pushes).toContainEqual('/chat/dm-dave');
+        });
+
+        it("Message refused because reports cleared the member's message requests (R1): said in the member's language, dated, not in the node's English", async () => {
+            const LIMITED = "People you wrote to reported your message requests, so they were cleared and you can't send new ones until 2026-11-08. You can still answer people who wrote to you, and post.";
+            const es = JSON.parse(readFileSync(path.resolve(__dirname, '../../../../packages/beanpool-core/words/es.json'), 'utf8'));
+            const inner = node();
+            net.answer = (name, args) => (name === 'createConversationApi' ? Promise.reject(Object.assign(new Error(LIMITED), { code: 'dm_requests_limited' })) : inner(name, args));
+            await renderIn();
+            ((globalThis as any).__shopAlerts ??= []).length = 0;
+            setLanguage('es', [es]);
+            await click(byId('shopfront-message'), 'Message Dave');
+            expect((globalThis as any).__shopAlerts.at(-1)?.[1]).toBe('Personas a las que escribiste denunciaron tus solicitudes de mensaje, así que se borraron y no puedes enviar nuevas hasta el 2026-11-08. Todavía puedes responder a quienes te escribieron y publicar.');
+            expect(nav.pushes).not.toContainEqual('/chat/dm-dave');
         });
 
         it("the owner's line is a 48 dp target to their profile", async () => {

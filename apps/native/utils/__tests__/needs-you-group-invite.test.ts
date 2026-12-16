@@ -30,7 +30,7 @@ vi.mock('react-native', async () => {
     };
     return {
         Platform: { OS: 'android' },
-        View: el('div'), Text: el('span'), Pressable: el('button'),
+        View: el('div'), Text: el('span'), Pressable: el('button'), ScrollView: el('div'),
         Modal: ({ visible, children }: { visible: boolean; children?: ReactNode }) => (visible ? createElement('div', null, children) : null),
         StyleSheet: { create: (s: unknown) => s },
         AppState: { currentState: 'active', addEventListener: vi.fn(() => ({ remove: vi.fn() })) },
@@ -114,7 +114,7 @@ describe('the invitation line (utils/needs-you.ts buildNeedsYou)', () => {
     });
 
     it('sits after a vote and before messages and group lines', () => {
-        expect(NEEDS_YOU_PRIORITY).toEqual(['admin', 'knock', 'deal', 'vote', 'invite', 'message', 'group']);
+        expect(NEEDS_YOU_PRIORITY).toEqual(['admin', 'knock', 'ask', 'learn', 'deal', 'bill', 'vote', 'invite', 'message', 'group']);
         const entries = buildNeedsYou(base({
             groupInvites: [{ groupId: GARDEN, name: 'Garden Club' }],
             conversations: [{ id: 'c1', type: 'dm', unread: 1, peer: 'Bea' }],
@@ -141,7 +141,7 @@ describe('where the line lands (needsTargetHref)', () => {
     });
 
     it('Home asks the node for it: lands=invite', () => {
-        expect(homePath(['needs'])).toBe('/api/home?cards=needs&lands=enterprise,group,invite,people');
+        expect(homePath(['needs'])).toBe('/api/home?cards=needs&lands=enterprise,group,invite,people,asks,first-need,words,bills,learn');
     });
 });
 
@@ -206,6 +206,9 @@ async function renderHeader() {
     root = createRoot(host);
     await act(async () => { root!.render(createElement(NeedsYouIcons, { sheetTop: 80 }) as unknown as Parameters<Root['render']>[0]); });
     for (let i = 0; i < 10; i++) await act(async () => { await new Promise(r => setTimeout(r, 0)); });
+    // The bell took the icons' place (Marty, 9 Nov 2026): what needs the member is the top of its sheet, open here.
+    const bell = document.querySelector('[data-icon="bell-outline"]')?.closest('button') as HTMLElement | null;
+    await act(async () => { bell?.click(); });
 }
 
 const inviteIcon = () => document.querySelector('[data-icon="email-outline"]');
@@ -249,5 +252,48 @@ describe('the header (components/NeedsYouIcons.tsx)', () => {
         // Hers: the header's next read is its own (GET /api/your-groups lists what is open).
         await ws({ type: 'group_member_invited', groupId: GARDEN, member: { memberPubkey: ME, status: 'invited' } });
         expect(freshHomeForHeader(NODE, ME)).toBeNull();
+    });
+    // Capacity rehearsal 7 Nov (scratch/global-node/REPORT-global-load-rehearsal-2026-11-07.md §8 fix 2): a new listing by
+    // someone else rang every nearby phone's your-groups read. Nothing in "your groups" or this row changes with it.
+    describe('a doorbell, 3 s on', () => {
+        const groupReads = () => vi.mocked(db.signedGet).mock.calls.filter(([p]) => String(p) === '/api/your-groups').length;
+        const listing = (author: string, extra: Record<string, unknown> = {}) => ({
+            type: 'new_post', post: { id: 'post-9', type: 'event', authorPublicKey: author, updatedAt: '2026-10-24T09:00:00.000Z', audienceScope: 'public', ...extra },
+        });
+        // The header's own read has a 15 s gap between reads; the clock moves a minute on so a bell's read is not held by it.
+        const ringAndWait = async (data: unknown) => {
+            await act(async () => { bus.listeners.get('ws_activity')?.forEach(fn => fn(data)); });
+            await act(async () => { await vi.advanceTimersByTimeAsync(4_000); });
+        };
+        afterEach(() => { vi.useRealTimers(); });
+
+        it('a new event, need or offer by someone else reads no groups, however many ring', async () => {
+            await renderHeader();
+            const before = groupReads();
+            expect(before).toBeGreaterThan(0);
+            vi.useFakeTimers({ now: Date.now() + 60_000, toFake: ['setTimeout', 'clearTimeout', 'Date'] });
+            for (const type of ['event', 'need', 'offer', 'poll']) await ringAndWait(listing('d'.repeat(64), { type }));
+            expect(groupReads()).toBe(before);
+        });
+
+        it('a group bell, a chat bell, an update to a listing and the member\'s own listing still read them', async () => {
+            await renderHeader();
+            let n = groupReads();
+            vi.useFakeTimers({ now: Date.now() + 60_000, toFake: ['setTimeout', 'clearTimeout', 'Date'] });
+            const bells = [
+                { type: 'group_member_invited', groupId: CHOIR, member: { memberPubkey: 'c'.repeat(64), status: 'invited' } },
+                { type: 'new_message' },
+                { type: 'post_updated', post: listing('d'.repeat(64)).post },
+                listing(ME),
+                listing('d'.repeat(64), { audienceScope: 'group' }),
+            ];
+            for (const bell of bells) {
+                // 16 s on from the last read: the header's gap is over.
+                await act(async () => { await vi.advanceTimersByTimeAsync(16_000); });
+                await ringAndWait(bell);
+                n += 1;
+                expect(groupReads()).toBe(n);
+            }
+        });
     });
 });

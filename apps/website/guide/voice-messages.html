@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<!-- Generated from packages/beanpool-guide/content by packages/beanpool-guide/scripts/build.mjs. Do not edit by hand. -->
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Voice messages — BeanPool members' guide</title>
+    <meta name="description" content="Record a message instead of typing it, in a chat with one person or a group's locked chat. Where you can send one, listening, how long the server keeps it, and what stays private.">
+    <link rel="canonical" href="https://beanpool.org/guide/voice-messages">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="BeanPool">
+    <meta property="og:title" content="Voice messages — BeanPool members' guide">
+    <meta property="og:description" content="Record a message instead of typing it, in a chat with one person or a group's locked chat. Where you can send one, listening, how long the server keeps it, and what stays private.">
+    <meta property="og:url" content="https://beanpool.org/guide/voice-messages">
+    <meta property="og:image" content="https://beanpool.org/og-image.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="The BeanPool bean logo beside the words BeanPool and Exchange for Communities, Not Commercial Banks">
+    <meta property="og:locale" content="en_AU">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="icon" type="image/png" href="../favicon.png">
+    <link rel="stylesheet" href="../fonts/fonts.css">
+    <link rel="stylesheet" href="../style.css?v=2.5">
+    <style>
+        /* Width only: .legal-content's top margin is what clears the fixed navbar. */
+        .guide { max-width: 760px; }
+        .guide .kicker { color: var(--text-muted); font-size: 0.85rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 0.4rem; }
+        .guide .lede { font-size: 1.1rem; color: var(--text-secondary); margin-bottom: 1.5rem; }
+        .guide h3 { font-family: var(--font-header); color: var(--text-primary); font-size: 1.1rem; margin: 1.4rem 0 0.5rem; }
+        .guide strong { color: var(--text-primary); }
+        .guide .guide-list { list-style: none; padding: 0; margin: 1.5rem 0 0; }
+        .guide .guide-list li { margin: 0 0 0.75rem; }
+        .guide .guide-list a { display: block; padding: 1rem 1.15rem; border: 1px solid var(--border); border-radius: 12px; text-decoration: none; }
+        .guide .guide-list a span { display: block; color: var(--text-secondary); font-size: 0.95rem; margin-top: 0.2rem; }
+        .guide .guide-toc { border: 1px solid var(--border); border-radius: 12px; padding: 0.9rem 1.15rem; margin: 1rem 0 0.5rem; }
+        .guide .guide-toc h2 { margin: 0 0 0.4rem; font-size: 1rem; }
+        .guide .guide-toc ul { margin: 0; padding-left: 1.1rem; }
+        .guide .guide-toc a { display: inline-block; padding: 0.7rem 0; min-height: 48px; box-sizing: border-box; }
+        .guide h2[id], .guide h3[id] { scroll-margin-top: 110px; }
+        .guide .guide-manual, .guide .guide-related { margin-top: 2.5rem; }
+        .guide .guide-foot { margin-top: 2.5rem; padding-top: 1.25rem; border-top: 1px solid var(--border); color: var(--text-muted); font-size: 0.95rem; }
+        .guide-nav .nav-links { gap: 1.25rem; }
+        /* The site hides nav links on phones (the home page has a menu instead); these stay, as 48px targets. */
+        @media (max-width: 768px) { .guide-nav .nav-links a { display: inline-flex !important; align-items: center; min-height: 48px; } }
+        @media (max-width: 480px) {
+            .guide { margin-left: 16px; margin-right: 16px; padding: 1.5rem 1.1rem; }
+            .guide-nav .logo span { display: none; }
+            /* Three links don't fit beside the logo at 320px with large text; the bean logo already goes home. */
+            .guide-nav .nav-inner { padding-left: 16px; padding-right: 16px; }
+            .guide-nav .nav-links a.guide-nav-home { display: none !important; }
+        }
+    </style>
+</head>
+<body>
+    <nav id="navbar" class="guide-nav">
+        <div class="nav-inner">
+            <a href="../index.html" class="logo"><img src="../bean.png" alt="BeanPool" style="width: 44px; height: 44px; object-fit: contain; vertical-align: middle; margin-right: 0.2rem;" /> <span>BeanPool</span></a>
+            <div class="nav-links">
+                <a href="index.html">Members' guide</a>
+                <a href="../help.html">Help</a>
+                <a href="../index.html" class="guide-nav-home">Home</a>
+            </div>
+        </div>
+    </nav>
+
+    <main class="legal-content glass-panel guide">
+        <p class="kicker"><a href="index.html">Members' guide</a> · <a href="index.html#talk">Chat</a></p>
+        <h1>Voice messages</h1>
+        <p class="lede">Record a message instead of typing it, in a chat with one person or a group's locked chat. Where you can send one, listening, how long the server keeps it, and what stays private.</p>
+        <h2>Where you can send one</h2>
+        <ul>
+            <li><strong>In a chat with one person</strong>, once it is an ordinary chat: not while your first message is still a message request.</li>
+            <li><strong>In a group's chat</strong>, where it is locked end to end.</li>
+            <li>On the phone, and in the web app in any browser that lets the site use a microphone (Chrome, Edge, Safari, Firefox, Brave).</li>
+        </ul>
+        <p>Voice messages can't be sent in event chats or enterprise chats (the community's server can read those), in a message request, in the forum, or in a chat with someone from another community. The microphone shows only where your community's server takes voice messages: an older server doesn't, and then there is no microphone. If that changes while you are recording, the recording is kept and the box says &quot;This community doesn't take voice messages yet. Nothing was sent.&quot;</p>
+        <p>A voice message someone sends you in a message request shows as &quot;🎤 Voice message: shown when you accept&quot;. It isn't fetched until you accept.</p>
+        <h2>Recording on the phone</h2>
+        <p>When the box is empty, the send button is a microphone.</p>
+        <ul>
+            <li><strong>Hold it to record, and let go to send.</strong> The microphone turns red and a clock runs while you record.</li>
+            <li><strong>Slide left to cancel</strong> (&quot;Slide to cancel&quot;). Nothing is sent.</li>
+            <li><strong>Slide up to lock</strong>, and you can let go. Tap stop, then play it back, delete it with the bin, or send it.</li>
+            <li>Shorter than a second sends nothing, and &quot;Hold to record&quot; shows above the box.</li>
+            <li>A recording can be up to 3 minutes. At 3:00 it stops by itself and waits for you to send it.</li>
+            <li>With a screen reader on, or with text at 1.5 times or larger, there is nothing to hold: tap to start (<strong>Record a voice message</strong>), then tap stop.</li>
+        </ul>
+        <p>The first time, holding the microphone only asks the phone to let BeanPool use it. It never asks before then. If the microphone is off for BeanPool, the app says &quot;The microphone is off for BeanPool&quot; with <strong>Open Settings</strong>.</p>
+        <p>Switching to another app stops a recording and keeps it for you to send or delete: it is never sent by itself. Leaving the chat throws away a recording you haven't sent. If a voice message can't be sent, the app says &quot;Voice message not sent&quot; and keeps the recording, so you can try again.</p>
+        <h2>Recording in the web app</h2>
+        <p>Click the microphone to start, and stop when you are done. Then play it back, delete it, or send it. The first click asks your browser to let the site use the microphone. If the browser refuses, the web app says &quot;The microphone is off for this site. Allow it in the browser's site settings, then try again.&quot; Shorter than a second sends nothing: &quot;Too short to send. Record for at least a second.&quot;</p>
+        <ul>
+            <li><strong>Firefox, and Brave on Android,</strong> record through the web app's own recorder, which makes the same kind of file as the phone. It is fetched from your community's server the first time you click the microphone there, and never before. If it doesn't load, the web app says &quot;The voice recorder didn't load in this browser. Nothing was recorded. You can still type a message.&quot;</li>
+            <li><strong>A browser that can't record at all</strong> shows &quot;This browser can't record voice messages. The phone app can.&quot; in the microphone's place.</li>
+            <li><strong>A community's page opened over plain http</strong>, as on a home network, can't record either: &quot;Voice messages can't be recorded on this address. The phone app can.&quot;</li>
+        </ul>
+        <h2>Listening</h2>
+        <ul>
+            <li>Tap play. Drag along the wave to move through it.</li>
+            <li>The speed button goes 1×, 1.5×, 2×, and remembers your choice.</li>
+            <li>When one ends, the very next voice message in the chat plays by itself, if it isn't yours and you haven't played it. Only one plays at a time.</li>
+            <li>On the phone it plays through the speaker, even when the phone is set to silent. It stops when you leave the chat, or switch to another app. In the web app it stops when you leave the chat.</li>
+            <li>Nobody is told that you listened. The two blue ticks still say a message was read.</li>
+        </ul>
+        <p>On the phone, your list of chats shows &quot;🎤 Voice message&quot;; so do a chat card on Home and a quoted reply, in both apps. An alert says only &quot;You have a new message.&quot; (in a group, &quot;New message in one of your groups.&quot;).</p>
+        <p>Voice messages can't be edited. You can delete one of yours, as any message: see &quot;Messages&quot;.</p>
+        <p>If a voice message won't play, it says why: &quot;This voice message can't be played.&quot; (in the web app, &quot;This voice message can't be played in this browser.&quot; where the browser can't play the sound), or &quot;Voice message unavailable. Tap to try again.&quot;</p>
+        <h2>How long it is kept</h2>
+        <p>Your community's server keeps a voice message for 30 days, then deletes the sound. The message stays in the chat.</p>
+        <ul>
+            <li><strong>On the phone</strong>, the sounds you sent or played are kept on the phone, up to 200 MB, the oldest going first. A voice message you played there still plays after the 30 days.</li>
+            <li><strong>In the web app</strong>, nothing is kept in the browser. After 30 days, and on a phone that never played it, the message says &quot;This voice message is no longer on the server.&quot;</li>
+            <li>A voice message reported in a group's chat is kept for the moderators while the report waits.</li>
+        </ul>
+        <p>Voice messages count towards the photos you can send in a day (100 MB a day unless your community sets another amount). Past it, the app says &quot;You've shared a lot of photos today. Try again tomorrow.&quot;</p>
+        <h2>What is private</h2>
+        <p>A voice message is locked on your phone or in your browser before it is sent, with the same keys as a photo in that chat, and signed by you. Your community's server can't listen to it. It knows how big it is, which tells roughly how long it is, and who sent it to whom, and when. Its length and its wave are inside the lock.</p>
+        <p>You can report a voice message as you report any message (see &quot;Reporting a problem&quot;). Your community's moderators can't play a reported voice message in Settings yet: they see that it was reported, who sent it and your reason.</p>
+        <p>Deleting your account deletes every voice message you sent from your community's server. See &quot;Leaving or deleting your account&quot;.</p>
+        <h2 class="guide-related">Related</h2>
+        <ul class="guide-list">
+            <li><a href="messages.html"><strong>Messages</strong><span>Start a chat, send photos, reply, react, edit, delete, mute, and what is private.</span></a></li>
+            <li><a href="groups.html"><strong>Groups</strong><span>Your groups and their chats, talking in them, starting a group, inviting people, joining by invitation, and the group's own votes.</span></a></li>
+            <li><a href="reporting.html"><strong>Reporting a problem</strong><span>Tell your community's moderators about a post, an event, a Pulse post, a project, an enterprise, a message in a chat or a post in the forum.</span></a></li>
+            <li><a href="notifications.html"><strong>Notifications</strong><span>Choose which alerts reach your phone or your browser, and when events remind you.</span></a></li>
+            <li><a href="privacy.html"><strong>Your privacy</strong><span>What others can see about you, and the settings that control it.</span></a></li>
+            <li><a href="forum.html"><strong>The forum</strong><span>Topics with a title and replies under them, in sections, for your community's members. Where it is, posting, a new person's first topic on the global community, following a topic, and who can read it.</span></a></li>
+        </ul>
+        <p class="guide-foot">The same guide is in the BeanPool app, and works there without a connection: open Settings, then "Help &amp; how it works" under BeanPool. Every other rule, guide and manual is in the <a href="../help.html">Help Centre</a>. Guide version 168.</p>
+    </main>
+</body>
+</html>

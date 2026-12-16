@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<!-- Generated from packages/beanpool-guide/content/ja by packages/beanpool-guide/scripts/build.mjs. Do not edit by hand. -->
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>地元の知識 — BeanPool members' guide</title>
+    <meta name="description" content="「学び」は、コミュニティで知っておきたいことを集めた小さな本棚です。ページの探し方、提案の仕方、内容を正しく保つ方法、オーナーや管理者による確認の流れを説明します。">
+    <link rel="canonical" href="https://beanpool.org/guide/ja/local-knowledge">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="BeanPool">
+    <meta property="og:title" content="地元の知識 — BeanPool members' guide">
+    <meta property="og:description" content="「学び」は、コミュニティで知っておきたいことを集めた小さな本棚です。ページの探し方、提案の仕方、内容を正しく保つ方法、オーナーや管理者による確認の流れを説明します。">
+    <meta property="og:url" content="https://beanpool.org/guide/ja/local-knowledge">
+    <meta property="og:image" content="https://beanpool.org/og-image.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="The BeanPool bean logo beside the words BeanPool and Exchange for Communities, Not Commercial Banks">
+    <meta property="og:locale" content="ja_JP">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="icon" type="image/png" href="../../favicon.png">
+    <link rel="stylesheet" href="../../fonts/fonts.css">
+    <link rel="stylesheet" href="../../style.css?v=2.5">
+    <style>
+        /* Width only: .legal-content's top margin is what clears the fixed navbar. */
+        .guide { max-width: 760px; }
+        .guide .kicker { color: var(--text-muted); font-size: 0.85rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 0.4rem; }
+        .guide .lede { font-size: 1.1rem; color: var(--text-secondary); margin-bottom: 1.5rem; }
+        .guide h3 { font-family: var(--font-header); color: var(--text-primary); font-size: 1.1rem; margin: 1.4rem 0 0.5rem; }
+        .guide strong { color: var(--text-primary); }
+        .guide .guide-list { list-style: none; padding: 0; margin: 1.5rem 0 0; }
+        .guide .guide-list li { margin: 0 0 0.75rem; }
+        .guide .guide-list a { display: block; padding: 1rem 1.15rem; border: 1px solid var(--border); border-radius: 12px; text-decoration: none; }
+        .guide .guide-list a span { display: block; color: var(--text-secondary); font-size: 0.95rem; margin-top: 0.2rem; }
+        .guide .guide-toc { border: 1px solid var(--border); border-radius: 12px; padding: 0.9rem 1.15rem; margin: 1rem 0 0.5rem; }
+        .guide .guide-toc h2 { margin: 0 0 0.4rem; font-size: 1rem; }
+        .guide .guide-toc ul { margin: 0; padding-left: 1.1rem; }
+        .guide .guide-toc a { display: inline-block; padding: 0.7rem 0; min-height: 48px; box-sizing: border-box; }
+        .guide h2[id], .guide h3[id] { scroll-margin-top: 110px; }
+        .guide .guide-manual, .guide .guide-related { margin-top: 2.5rem; }
+        .guide .guide-foot { margin-top: 2.5rem; padding-top: 1.25rem; border-top: 1px solid var(--border); color: var(--text-muted); font-size: 0.95rem; }
+        .guide-nav .nav-links { gap: 1.25rem; }
+        /* The site hides nav links on phones (the home page has a menu instead); these stay, as 48px targets. */
+        @media (max-width: 768px) { .guide-nav .nav-links a { display: inline-flex !important; align-items: center; min-height: 48px; } }
+        @media (max-width: 480px) {
+            .guide { margin-left: 16px; margin-right: 16px; padding: 1.5rem 1.1rem; }
+            .guide-nav .logo span { display: none; }
+            /* Three links don't fit beside the logo at 320px with large text; the bean logo already goes home. */
+            .guide-nav .nav-inner { padding-left: 16px; padding-right: 16px; }
+            .guide-nav .nav-links a.guide-nav-home { display: none !important; }
+        }
+    </style>
+</head>
+<body>
+    <nav id="navbar" class="guide-nav">
+        <div class="nav-inner">
+            <a href="../../index.html" class="logo"><img src="../../bean.png" alt="BeanPool" style="width: 44px; height: 44px; object-fit: contain; vertical-align: middle; margin-right: 0.2rem;" /> <span>BeanPool</span></a>
+            <div class="nav-links">
+                <a href="../index.html">Members' guide</a>
+                <a href="../../help.html">Help</a>
+                <a href="../../index.html" class="guide-nav-home">Home</a>
+            </div>
+        </div>
+    </nav>
+
+    <main class="legal-content glass-panel guide">
+        <p class="kicker"><a href="../index.html">Members' guide</a> · <a href="../index.html#commons">コモンズ</a></p>
+        <h1>地元の知識</h1>
+        <p class="lede">「学び」は、コミュニティで知っておきたいことを集めた小さな本棚です。ページの探し方、提案の仕方、内容を正しく保つ方法、オーナーや管理者による確認の流れを説明します。</p>
+        <h2>これは何か</h2>
+        <p><strong>学び</strong>は、コミュニティが<strong>地元の知識</strong>を置いておく場所です。この土地について、メンバーが書いた短いページです。たとえば、ごみ処理場でのリサイクルの方法、道路が冠水したときの連絡先、バスの乗り場など。どのページも、他の人に見える前に、オーナーか管理者が確認します。</p>
+        <p>「学び」は、オーナーが有効にしているローカルコミュニティで使えます。グローバルコミュニティでは、Example Valleyのページ例がいくつか表示されるだけです。そこには12語があれば誰でも参加でき、その土地のことを本当に知っている人かどうかは誰にも確認できないためです。使うには、ローカルコミュニティに参加してください。</p>
+        <h2>「学び」を開く</h2>
+        <p>「学び」には専用のタブはありません。次の場所から開けます。</p>
+        <ul>
+            <li><strong>ホーム：</strong>「<strong>地元のことを学ぶ</strong>」カード。ページをタップするか、<strong>すべて見る</strong>をタップします。<strong>あなたのコミュニティ</strong>カードにも「知っておきたいこと 6 件」のような行があり、タップすると「学び」が開きます。「ホーム」を参照してください。</li>
+            <li><strong>マーケット：</strong>検索ボックスに言葉を入力します。一致するページが「学び」にあるときは、結果の上に <strong>📖 学びで「tip」に一致：2 件 ›</strong> のような行が1つ表示されます。タップすると、入力した言葉で検索された状態で「学び」が開きます。地元の知識のページが、マーケットの掲載と混ざることはありません。</li>
+            <li><strong>パルス：</strong>「学び」に新しいページが入ると、パルスに小さなカード、<strong>新しい地元の知識</strong>が表示されます。1日に最大1枚です。タップするとそのページが開きます。「The Pulse」を参照してください。</li>
+            <li><strong>投稿を追加：</strong>ページを書くには <strong>📖 地元の知識</strong> を選びます（下を参照）。Webアプリでは、新規投稿パネルにあるボタンです。</li>
+        </ul>
+        <p><strong>戻る</strong>をタップすると、元の場所に戻れます。</p>
+        <h2>ページを探す</h2>
+        <p>「学び」はトピック別に並んでいて、日付順にはなりません。🚨 緊急時、🚰 地域のサービス、🚌 移動、🌿 育てる・動物、⛑️ 健康と助け合い、🏞️ 場所と歴史、💡 知っておくと役立つこと。各トピックには最大3ページが表示され、より多くのメンバーの役に立ったものが先に並びます。残りは<strong>すべて見る</strong>をタップしてください。上部のチップは、トピックを1つずつ表示します。</p>
+        <p><strong>「学び」を検索</strong>に入力すると、タイトル、本文、場所、タグを検索できます。一致するものがなければ、<strong>マーケットで「…」を検索 ›</strong> をタップして、そちらで探せます。ページ上でタグをタップすると、そのタグで「学び」を検索します。</p>
+        <p>スマートフォンでは、「学び」は接続なしでも使えます。端末にすでにあるページが表示され、「コミュニティに接続できませんでした。保存済みの内容を表示しています。」と出ます。Webアプリには接続が必要です。</p>
+        <h2>ページを読む</h2>
+        <p>ページは答えを先に示します。トピック、タイトル、知っておきたいことの順で、場所に関するページなら <strong>場所：</strong>、続いてタグと写真があります。<strong>情報源</strong>の下には、内容を確かめられるWebページがあります。それぞれがどのサイトのものかが表示され、ブラウザで開きます。</p>
+        <ul>
+            <li><strong>確認済み</strong>と月：オーナーまたは管理者がそのページを最後に確認した時期です。琥珀色の<strong>1年以上前に確認</strong>は、1年以上誰も確認していないことを表します。</li>
+            <li><strong>書いた人</strong>：ページを書いたメンバーです。タップするとプロフィールが見られます。オーナーや管理者がAIアシスタントと一緒にまとめたページには、<strong>アシスタントが上記の情報源からまとめました。確認：</strong>と、その人の名前が表示されます。</li>
+            <li><strong>記載言語</strong>と言語名：そのページが、あなたがBeanPoolを使っている言語とは別の言語で書かれています。</li>
+            <li><strong>古くなっている可能性があります。</strong>（琥珀色のボックス）：書いた人、オーナー、管理者が、内容の一部が変わったかもしれないと考えています。下のメモを読み、情報源を確かめてください。</li>
+        </ul>
+        <p>どのページも、最後は同じ一文で終わります。「地元の知識はメンバーが書いています。頼る前に情報源を確かめてください。」</p>
+        <h2>役に立った</h2>
+        <p>ページが役に立ったら、<strong>👍 役に立った</strong>をタップします。もう一度タップすると取り消せます。ページには、何人のメンバーの役に立ったかが<strong>12人の役に立ちました</strong>のように表示されますが、誰かは表示されません。自分のページには押せません。</p>
+        <h2>地元ガイド</h2>
+        <p>いま「学び」に入っているページを3ページ書き、そのそれぞれが3人以上のメンバーの役に立ったメンバーには、<strong>🗺️ 地元ガイド</strong>が表示されます。表示されるのは、その人のページの<strong>書いた人</strong>の行と、その人のプロフィールです。AIアシスタントと一緒にまとめたページは数えません。その人のページがなくなったり、「学び」がオフになったりすると、また消えます。これはお礼のしるしにすぎません。豆はもらえず、誰かができることが増えることもありません。</p>
+        <h2>書いた人にお礼をする</h2>
+        <p>ほかの人が書いたページの下で、その人の名前が入ったボタン（<strong>🫘 Adaさんにお礼</strong>など）をタップします。台帳のふつうの豆を送るフォームが開き、書いた人が選ばれた状態で、<strong>「町へのバス」をありがとう</strong>のようなメモが入力されています。金額やメモを変えて、自分の豆を贈るほかのギフトと同じように送ります。ほかの人が何かを払うことはありません。このボタンは、コミュニティが豆を使っている場合にだけ表示され、AIアシスタントと一緒にまとめたページには表示されません。「ギフトを送る」を参照してください。</p>
+        <h2>ページを提案する</h2>
+        <p>「学び」の下にある <strong>＋ 知識を提案</strong> をタップするか、<strong>投稿を追加</strong>で <strong>📖 地元の知識</strong> を選びます。物事の仕組み、行く場所、連絡先などについて書いてください。個人のことは書かず、必ずご自身の言葉で書きます。</p>
+        <ul>
+            <li><strong>タイトル</strong>と<strong>知っておきたいこと</strong>は必須です。答えを先に、次に詳細を書きます。<strong>トピック</strong>を選びます。</li>
+            <li><strong>場所</strong>、<strong>どこで確かめられますか？</strong>の下のリンク（最大5件）、タグ、写真は任意です。写真はご自身のものだけを追加してください。写真がなければ、ページにはトピックの画像が表示されます。</li>
+            <li><strong>管理者に送る</strong>をタップします。オーナーか管理者が確認するまで、他の人には見えません。</li>
+        </ul>
+        <p>同時に3件まで、1日に5件まで提案できます。提案するには、マーケットに投稿するときと同じく、プロフィールに名前と写真が必要です。</p>
+        <p>返事は通知で届きます。<strong>地元の知識が追加されました</strong>、または<strong>地元の知識は追加されませんでした</strong>と、理由、オーナーや管理者が添えた言葉が表示されます。通知に、誰が回答したかが書かれることはありません。</p>
+        <h2>自分の提案</h2>
+        <p>確認待ちのものがあると、「学び」には <strong>あなたの提案1件が管理者の確認待ちです ›</strong> のような行が表示されます。タップすると<strong>自分の提案</strong>が開き、それぞれに<strong>新規</strong>か<strong>修正</strong>と、待ち始めてからの期間が表示されます。回答が出る前なら、<strong>取り下げる</strong>をタップして取り下げられます。回答済みのものは30日間リストに残り、<strong>追加済み</strong>または<strong>追加されませんでした</strong>と理由が付きます。</p>
+        <h2>変わったことは？</h2>
+        <p>どのページでも、<strong>変わった？修正を提案</strong>をタップします。<strong>何が変わりましたか？</strong>に、今どう違うかを書きます（例：「ごみ処理場は3月から月曜日が休みです」）。本文を直してもよく、メモだけを送ることもできます。オーナーか管理者が先に確認し、それまでページはそのままです。ページごとに、確認待ちの修正は1件までです。結果は、<strong>修正が反映されました</strong>または<strong>修正は使われませんでした</strong>で届きます。</p>
+        <p>ページを書いた人は、<strong>古い情報としてマーク</strong>をタップして理由を書くこともできます。すると、オーナーか管理者がマークを外すまで、ページに琥珀色のボックスが表示されます。</p>
+        <h2>オーナーと管理者向け</h2>
+        <ul>
+            <li>自分で書いた内容は、すぐに「学び」に入ります。ボタンは <strong>＋ 地元の知識を追加</strong>、その後<strong>公開</strong>です。パルスでお知らせされます。</li>
+            <li><strong>確認待ち</strong>はWebアプリにあります。「学び」に <strong>確認待ち 3 件 ›</strong> のような行が表示され、メンバーが提案するとベルでお知らせします。提案を開くと、メンバーに見える形で確認できます。修正の場合は、変更点が現在のページと並んで表示されます。そのうえで<strong>承認</strong>、<strong>先に編集</strong>、または理由を添えて<strong>今回は見送る</strong>を選びます。新しいページを承認すると「学び」に追加され、パルスでお知らせされます。AIアシスタントの下書きは、<strong>情報源を開いて、そう書かれていることを確認しました。</strong>にチェックを入れるまで保留されます。</li>
+            <li>どのページでも、<strong>編集</strong>はすぐ反映されます。<strong>問題なし</strong>はそのままの内容を確認したことにして、<strong>確認済み</strong>を今月にします。<strong>古い情報としてマーク</strong>と<strong>マークを外す</strong>で、琥珀色のボックスを表示したり消したりします。</li>
+            <li><strong>確認待ち</strong>には、1年間誰も確認していないページも、<strong>1年間未確認</strong>の下に並びます。</li>
+            <li>ページを非表示にするには、設定を開きます。<strong>People &amp; Safety → Triage &amp; Moderation</strong> で、投稿リストの <strong>Type Filter</strong> から <strong>Local knowledge</strong> を選び、削除します。</li>
+        </ul>
+        <p>スマートフォンでは、確認待ちは今後のアップデートで使えるようになります。それまではWebアプリをお使いください。</p>
+        <h2>ページに問題があるとき</h2>
+        <p>ページの下にある <strong>🚩 通報</strong> をタップして、他の投稿と同じように理由を選びます。「問題の通報」を参照してください。コミュニティを運営する人が確認し、オーナーか管理者はそのページを非表示にできます。</p>
+        <h2 class="guide-related">Related</h2>
+        <ul class="guide-list">
+            <li><a href="home.html"><strong>ホーム</strong><span>ホームの概要、スマートフォンやWebアプリで表示されるカード、追加・移動・削除方法、興味の設定、サインアウト時のプライバシーについて説明します。</span></a></li>
+            <li><a href="the-pulse.html"><strong>The Pulse</strong><span>近隣住民が作成・共有した外部コンテンツを1つのフィードで確認できます。</span></a></li>
+            <li><a href="browsing-the-market.html"><strong>マーケットの閲覧</strong><span>検索、フィルター、距離を利用して提供と求めを探します。</span></a></li>
+            <li><a href="reporting.html"><strong>問題の通報</strong><span>投稿、イベント、パルスの投稿、プロジェクト、事業体についてコミュニティのモデレーターに通報します。</span></a></li>
+            <li><a href="admins-ai-assistants.html"><strong>管理者がAIアシスタントを使う場合</strong><span>オーナーや管理者のAIアシスタントが確認できる情報、決して見られない情報、送信先について説明します。</span></a></li>
+            <li><a href="gifts.html"><strong>ギフトを送る</strong><span>取引を伴わずに、誰かに豆をプレゼントします。</span></a></li>
+        </ul>
+        <p class="guide-foot">The same guide is in the BeanPool app, and works there without a connection: open Settings, then "Help &amp; how it works" under BeanPool. Every other rule, guide and manual is in the <a href="../../help.html">Help Centre</a>. Guide version 9.</p>
+    </main>
+</body>
+</html>

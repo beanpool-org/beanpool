@@ -33,6 +33,8 @@ vi.mock('../lib/api', async (orig) => ({
     handOverGroupLead: vi.fn(),
     updateGroup: vi.fn(),
     createGroup: vi.fn(),
+    // "Invited, not joined yet" (GroupInvitedList): the node says nothing here, so the section is not drawn.
+    getGroupInvitations: vi.fn(async () => null),
     getGroupSuccession: vi.fn(),
     proposeGroupSuccession: vi.fn(),
     voteGroupSuccession: vi.fn(),
@@ -143,13 +145,13 @@ describe('Create a Group in the pseudo-locale', () => {
         const others = ['ℹ️'];
         expect(bypassing(document.body, { others })).toEqual([]);
 
-        fireEvent.change(screen.getByPlaceholderText(xx('e.g. Bindarrabi Garden Crew, Solar Guild')), { target: { value: 'A' } });
+        fireEvent.change(screen.getByPlaceholderText(xx('e.g. Riverside Garden Crew, Solar Guild')), { target: { value: 'A' } });
         fireEvent.click(screen.getByRole('button', { name: xx('Create Group (You become Convenor)') }));
         expect(await screen.findByText(xx('Group name must be at least 2 characters long.'))).toBeInTheDocument();
         expect(bypassing(document.body, { others })).toEqual([]);
 
         vi.mocked(createGroup).mockReturnValue(new Promise(() => {}));
-        fireEvent.change(screen.getByPlaceholderText(xx('e.g. Bindarrabi Garden Crew, Solar Guild')), { target: { value: 'Bees' } });
+        fireEvent.change(screen.getByPlaceholderText(xx('e.g. Riverside Garden Crew, Solar Guild')), { target: { value: 'Bees' } });
         fireEvent.click(screen.getByRole('button', { name: xx('Create Group (You become Convenor)') }));
         expect(await screen.findByRole('button', { name: xx('Creating...') })).toBeInTheDocument();
         expect(bypassing(document.body, { others })).toEqual([]);

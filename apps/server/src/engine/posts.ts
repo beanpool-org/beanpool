@@ -2,9 +2,10 @@
 //
 // Extracted from apps/server/src/state-engine.ts.
 
-import { isSyntheticAccount, cleanPollOtherWords, pollIsSealed, pollOtherOption, POLL_BALLOT_SEALED, POLL_OTHER_WORDS_MAX, isBeanAmount, isLendablePriceType, POST_ID_TAKEN_CODE, postRulesFor, parseReachPeers, storedFreeTags, storedPostTags, type PostReach, type AudienceScope, type PushNoticeKind, word, wordsFor } from '@beanpool/core';
+import { photoFocusList, storedPhotoFocus, type PhotoFocus } from '@beanpool/core';
+import { POLL_DAYS_DEFAULT, isLongPollDays, pollDaysAllowed, formatHundredths, isSyntheticAccount, cleanPollOtherWords, pollIsSealed, pollOtherOption, POLL_BALLOT_SEALED, POLL_OTHER_WORDS_MAX, isBeanAmount, isLendablePriceType, POST_ID_TAKEN_CODE, postRulesFor, parseReachPeers, storedFreeTags, storedPostTags, type PostReach, type AudienceScope, type PushNoticeKind, word, wordsFor, FORUM_LIMITS } from '@beanpool/core';
 import { db, writeTombstone, deletePlainRows, afterTransactionCommit, idNamesMoney, memberHasPhoto } from '../db/db.js';
-import { takeBackPollLine } from './poll-other.js';
+import { pollLineReportWaitsSql, takeBackPollLine } from './poll-other.js';
 import { getNodeRole, assertPlainTablesWritable } from '../config/node-role.js';
 import { recordActivity } from '../db/activity-feed-db.js';
 import crypto from 'node:crypto';
@@ -26,10 +27,19 @@ import { nudgeOrphanSweep } from './storage-health.js';
 import { deleteStoredObjects, photoDataOf, storeUploadedPhotoColumns, type PhotoColumns } from '../storage/image-columns.js';
 import { assertMayStorePhotoBytes, incomingPhotosBytes, recordStoredPhotoBytes } from './photo-upload-budget.js';
 import { assertFreeTags, assertLendFields, assertPostTags, type LendFieldsIn } from './post-fields.js';
+import { noteFreeTagsSeen } from './free-tags.js';
+import { itemColumnsOnCreate, itemColumnsOnEdit, writeItemCount } from './per-item.js';
 import { ownerAdminLimit } from './owner-admin-limit.js';
+import { isNodeAdmin } from './node-roles.js';
+import { assertPollStartRoom } from './poll-week.js';
+import { assertNeedAllowed } from './credit-unlock.js';
+import { offerOpened, offerOpeners, type OfferOpened } from './credit-unlock-tell.js';
+import { forumHeldPollSql, forumPollSection, forumSectionOpenPolls } from './forum-sections.js';
 import { copyRsvpRefusal, type CopyColumns } from './event-copy.js';
 import { postSearchKeywords } from './search-keywords.js';
 import { assertShopForPost, assertShopOpenForResume, forgetPausedPost, shopOnEdit } from './shops.js';
+import { endStandingDealsOnRemovedListing, stopStandingDealsOnListing, tellStanding, type StandingNotice } from './standing-deals.js';
+import type { KeptNoticePushOptions } from './kept-notices.js';
 import {
     canonicalZone,
     parseRepeatPattern,
@@ -42,13 +52,11 @@ import {
     isVisitorKey,
     withoutPollVoters,
     validatePostPhotos,
-    hasListedOffer,
     isEventHost,
     convenorHostPaused,
     CONVENOR_POWERS_PAUSED,
     EVENT_READABLE_AFTER_END_MS,
     publicBroadcastPost,
-    CONTRIBUTION_REQUIRED_ERROR,
     type MarketplacePost,
     type PollOption,
     type EventRsvpStatus,
@@ -125,7 +133,57 @@ function storedPhotoColumns(postId: string, photos: string[], authorPublicKey?: 
     return columns;
 }
 
+/**
+ * A post's photos become `next`, in that order, stamped `now`: the one way a post's photos change after it is made, for a
+ * listing's edit (updatePost) and for a page of Local knowledge whose owner or admin takes a picture off (engine/knowledge.ts
+ * editKnowledge, DESIGN-learn-web-pictures-fable.md §9 slice 3). Inside the caller's transaction; the columns are stored
+ * already (storedPhotoColumns, or the rows the post holds now).
+ *
+ * Tombstones before caches (storage design §7): the row goes inside the transaction and the object only after it commits, so
+ * the serving route, which reads the row first, can never answer from an object whose row has gone. The keys `next` holds
+ * are excluded: an unchanged photo re-stores to the same content-addressed key (or is the very row kept), and deleting it here
+ * would delete the object the row about to be written points at. deleteStoredObjects also keeps an object any other row names.
+ */
+export function writePostPhotoRows(id: string, next: readonly PhotoColumns[], now: string): void {
+    const keeping = new Set(next.map(c => c.storage_key).filter(Boolean) as string[]);
+    const doomed = (db.prepare(`SELECT storage_key FROM post_photos WHERE post_id = ? AND storage_key IS NOT NULL`).all(id) as any[])
+        .map(r => r.storage_key as string)
+        .filter(k => !keeping.has(k));
+    // A slot the new set doesn't fill is deleted for good, so a standby is told (its import writes only the slots a copy
+    // names): without the tombstone a photo taken off a listing stayed there on the standby, and on the listing after a
+    // take-over. The slots refilled below are written again, stamped after it.
+    const dropped = db.prepare(`SELECT order_num FROM post_photos WHERE post_id = ? AND order_num >= ?`).all(id, next.length) as { order_num: number }[];
+    db.prepare(`DELETE FROM post_photos WHERE post_id = ?`).run(id);
+    for (const d of dropped) writeTombstone('post_photos', `${id}|${d.order_num}`);
+    const insertPhoto = db.prepare(
+        `INSERT INTO post_photos (post_id, photo_data, order_num, updated_at, storage_key, sha256, bytes, mime)
+         VALUES (?, ?, ?, ?, ?, ?, ?, ?)`
+    );
+    next.forEach((c, idx) => insertPhoto.run(id, c.photo_data, idx, now, c.storage_key, c.sha256, c.bytes, c.mime));
+    if (doomed.length > 0) afterTransactionCommit(() => deleteStoredObjects(db, doomed));
+}
+
 export const POST_PHOTO_FORMAT_ERROR = word('Each photo must be a JPEG, PNG or WebP image');
+
+/**
+ * `posts.photo_focus` after an edit, or `undefined` to leave it as it is. An edit that sends `photoFocus` sets it, for the
+ * photos the post will have (held as on a create). One that changes the photos without it (an app from before focus points)
+ * keeps each photo's focus with that photo: a photo handed back unchanged (`keptFrom`, its old slot) keeps its own, a new one
+ * has none. One that names neither leaves it.
+ */
+export function photoFocusOnEdit(
+    existing: ReadonlyArray<PhotoFocus | null> | null,
+    sent: unknown,
+    keptFrom: ReadonlyArray<number | null> | null,
+    photoCount: number,
+): string | null | undefined {
+    const count = Math.min(photoCount, 5);
+    if (sent !== undefined) return storedPhotoFocus(photoFocusList(sent, count));
+    if (!keptFrom) return undefined;
+    const carried = keptFrom.slice(0, count).map((slot) => (slot === null ? null : existing?.[slot] ?? null));
+    return storedPhotoFocus(carried);
+}
+
 export const POST_ID_TAKEN_ERROR = 'A new post needs an id nothing else has. Send it without one and this community makes one.';
 export const POST_ID_SHAPE_ERROR = 'A post id is up to 128 lowercase letters, digits, dots, dashes and underscores. Send it without one and this community makes one.';
 const HOLIDAY_MODE_ERROR = 'HOLIDAY_MODE: turn off holiday mode in Settings before trading.';
@@ -143,7 +201,8 @@ function assertMemberActive(publicKey: string): void {
     if (member.status === 'completed') throw new Error(word('Enterprise has wound up — account closed'));
 }
 
-function assertProfileComplete(publicKey: string): void {
+/** A name, and a face where the community asks for one, before a member posts: a suggestion for Learn too (engine/knowledge-drafts.ts). */
+export function assertProfileComplete(publicKey: string): void {
     const member = db.prepare("SELECT callsign FROM members WHERE public_key = ?").get(publicKey) as any;
     if (!member) return;
     // An avatar the node serves (@beanpool/core avatarRefOf): never this node's own /api/avatar/ URL sent back, which
@@ -229,6 +288,8 @@ type PushFn = (
     data: Record<string, any>,
     categoryId: 'chat' | 'marketplace' | 'escrow' | 'recovery',
     kind: PushNoticeKind,
+    rehearsal?: boolean,
+    options?: KeptNoticePushOptions,
 ) => void;
 
 export const EVENT_PUSH_CATEGORY = 'marketplace' as const;
@@ -463,8 +524,12 @@ function sweepExpiredPolls(): void {
  * Whether `authorPublicKey` may have one more active poll, for each way a poll goes active: createPost and resumePost
  * (no other path makes a poll active). `ownersLimit` is ownerAdminLimit's answer for the member acting: their number in
  * place of a member's 1, or null. The node-wide 5 is every author's, owners' and admins' too.
+ *
+ * A poll a forum topic holds (`forumSectionId`, slice F8, DESIGN-forums-fable.md §10.1) is counted in its section's own pool,
+ * FORUM_LIMITS.pollsPerSection open, and never in the node-wide 5, which counts only the polls no topic holds; the author's
+ * one open poll counts every poll of theirs, a topic's included.
  */
-function assertActivePollRoom(authorPublicKey: string, ownersLimit: number | null): void {
+function assertActivePollRoom(authorPublicKey: string, ownersLimit: number | null, forumSectionId: string | null = null): void {
     const authorOpen = db.prepare("SELECT COUNT(*) as c FROM posts WHERE author_pubkey = ? AND type = 'poll' AND status = 'active'").get(authorPublicKey) as any;
     if (ownersLimit !== null) {
         if (authorOpen && authorOpen.c >= ownersLimit) {
@@ -474,20 +539,42 @@ function assertActivePollRoom(authorPublicKey: string, ownersLimit: number | nul
         throw new Error(word('Rate limit: You can only have 1 active poll at a time'));
     }
 
-    const nodeOpen = db.prepare("SELECT COUNT(*) as c FROM posts WHERE type = 'poll' AND status = 'active'").get() as any;
+    if (forumSectionId !== null) {
+        if (forumSectionOpenPolls(forumSectionId) >= FORUM_LIMITS.pollsPerSection) {
+            throw new Error(tr('A section can have {n} open polls at a time. Try again when one closes.', { n: FORUM_LIMITS.pollsPerSection }));
+        }
+        return;
+    }
+    const nodeOpen = db.prepare(`SELECT COUNT(*) as c FROM posts WHERE type = 'poll' AND status = 'active' AND NOT ${forumHeldPollSql('posts.id')}`).get() as any;
     if (nodeOpen && nodeOpen.c >= 5) {
         throw new Error(word('Rate limit: Node limit of 5 active polls reached'));
     }
 }
 
+/**
+ * A knowledge post's own columns, as engine/knowledge.ts publishKnowledge hands them to createPost: checked and cleaned
+ * there. `sources` is the stored JSON list, or null for none.
+ */
+export interface KnowledgeColumns {
+    sources: string | null;
+    place: string | null;
+    lang: string | null;
+    checkedAt: string;
+    /** Its place and topic words, added to its search words (engine/knowledge.ts knowledgeKeywords). */
+    keywords: string;
+}
+
+/** createPost asked for a knowledge post by anything but publishKnowledge, or given its columns for another type. */
+export const KNOWLEDGE_ONLY_BY_PUBLISH = 'Local knowledge is added in Learn, never as a listing';
+
 export function createPost(
     broadcast: BroadcastFn,
-    type: 'offer' | 'need' | 'poll' | 'event',
+    type: 'offer' | 'need' | 'poll' | 'event' | 'knowledge',
     category: string,
     title: string,
     description: string,
-    credits: number,
-    priceType: 'fixed' | 'hourly' | 'daily' | 'weekly' | 'monthly' | string,
+    price_c: number,
+    priceType: 'fixed' | 'each' | 'hourly' | 'daily' | 'weekly' | 'monthly' | 'yearly' | 'per_kg' | string,
     authorPublicKey: string,
     lat?: number,
     lng?: number,
@@ -531,14 +618,23 @@ export function createPost(
         lendMaxDays?: unknown;
         lendTerms?: unknown;
         replacementValue?: unknown;
+        /** An Offer priced for each one: how many, and a price for all of them, as sent (engine/per-item.ts). */
+        unitsLeft?: unknown;
+        lot?: unknown;
         /** The shop to put it in, as sent: its author's own (engine/shops.ts assertShopForPost). */
         shopId?: unknown;
         /** Its tags: ids from the library in core, at most 5 (post-fields.ts assertPostTags). */
         tags?: unknown;
         /** The tags its author typed, at most 5 (post-fields.ts assertFreeTags). */
         freeTags?: unknown;
-        /** Allowed only for system-created internal posts like Daily Pulse. */
+        /** No photo needed: for the server's own callers only (tests); no route passes it. */
         allowNoPhoto?: boolean;
+        /**
+         * A poll a forum topic will hold, in this section (engine/forum.ts addForumPoll, slice F8): counted in the section's own
+         * pool instead of the community's five, and not as the author's community poll of the week. The forum's door alone
+         * passes it, linking the poll to its topic in the same transaction; no route takes it from a body.
+         */
+        forumSectionId?: string;
         /** A member's copy from their own community (engine/event-copy.ts copyOfRequest): no chat, no activity line. */
         shownCopy?: CopyColumns | null;
         /**
@@ -552,15 +648,35 @@ export function createPost(
          * (agent/owner-posts.ts). Kept in `posts.created_via` for moderators and the audit; never on a card.
          */
         createdVia?: string;
+        /**
+         * A knowledge post's own columns: given by engine/knowledge.ts publishKnowledge, the only code that makes one
+         * (DESIGN-local-knowledge-fable.md §2.2). Required with `type: 'knowledge'` and refused with any other type.
+         */
+        knowledge?: KnowledgeColumns;
+        /** The photos were charged to their sender's photo budget already: a Local knowledge suggestion's, at its approval. */
+        photosPaidFor?: boolean;
+        /**
+         * Each photo's focus, beside `photos` in the same order, raw: held to two numbers 0 to 1 each, a bad one that photo's
+         * none (@beanpool/core photoFocusList). An app that sends none makes the post as before: every card's own crop.
+         */
+        photoFocus?: unknown;
+        /**
+         * Filled when this Offer opens a gift (engine/credit-unlock-tell.ts offerOpened): `giftOpened` for the one who posted it,
+         * and the givers' notices, kept in this post's transaction, for the caller to tell once it has committed.
+         */
+        opened?: OfferOpened;
     },
 ): MarketplacePost | null {
+    if ((type === 'knowledge') !== !!options?.knowledge) throw new Error(KNOWLEDGE_ONLY_BY_PUBLISH);
     const now = Date.now();
     assertMemberActive(authorPublicKey);
     if (!getMember(db, authorPublicKey)) {
         return null;
     }
     assertProfileComplete(authorPublicKey);
-    assertNotOnHoliday(authorPublicKey);
+    // Holiday pauses trade, and a page of Local knowledge is none (the review of #3063): an owner on holiday still publishes one,
+    // and a member's suggestion is still approved while they are away (engine/knowledge-drafts.ts).
+    if (type !== 'knowledge') assertNotOnHoliday(authorPublicKey);
     assertEnterpriseCanPost(authorPublicKey);
     // A post's id, when the caller sends one (the phone app makes its own, a UUID, so a post made offline keeps it), is
     // text that names no money: no account, member, escrow, project, deal or settlement (db.ts idNamesMoney). Nothing turns
@@ -642,6 +758,9 @@ export function createPost(
     // Before a poll's or an event's fields are forced: a poll or an event asked to be lent is refused, not quietly made one.
     const lend = lendColumnsOnCreate(type, priceType, options);
     if (lend.lendable === 1) repeatable = true;
+    // A price for each one (engine/per-item.ts): its count and price for all, or none. The count takes Repeatable's place.
+    const items = itemColumnsOnCreate(type, priceType, price_c, options);
+    if (items.units_left !== null) repeatable = false;
 
     let cleanPollOptions: PollOption[] | null = null;
     let pollClosesAt: string | null = null;
@@ -689,15 +808,20 @@ export function createPost(
         });
         if (options?.pollOther === true) cleanPollOptions = withPollOther(cleanPollOptions);
 
-        const durationDays = options?.durationDays ? Number(options.durationDays) : 7;
-        if (![3, 7, 14].includes(durationDays)) {
-            throw new Error(word('Poll duration must be 3, 7, or 14 days'));
+        const durationDays = options?.durationDays ? Number(options.durationDays) : POLL_DAYS_DEFAULT;
+        // 3, 7 or 14 days for anyone; 30 or 90 only for an owner or an admin NOW (@beanpool/core poll-length), read as the owners'
+        // limits are (ownerAdminLimit: the keeper acting, else the author). A member who asks for a long one is told so in words.
+        const mayRunLong = isNodeAdmin(options?.createdBy ?? authorPublicKey);
+        if (!pollDaysAllowed(durationDays, mayRunLong)) {
+            throw new Error(isLongPollDays(durationDays)
+                ? word('Polls that run 30 or 90 days are for owners and admins. Choose 3, 7, or 14 days')
+                : mayRunLong ? word('Poll duration must be 3, 7, 14, 30, or 90 days') : word('Poll duration must be 3, 7, or 14 days'));
         }
         pollClosesAt = new Date(now + durationDays * 24 * 60 * 60 * 1000).toISOString();
 
         // Enforce poll isolation defaults
         category = 'community';
-        credits = 0;
+        price_c = 0;
         priceType = 'fixed';
         repeatable = false;
         lat = undefined;
@@ -759,9 +883,22 @@ export function createPost(
         // What polls force, less the pin and photos an event keeps. Reach is local until the listings pull
         // carries event fields (§2.4).
         category = 'community';
-        credits = 0;
+        price_c = 0;
         priceType = 'fixed';
         repeatable = false;
+        cashAlsoNeeded = false;
+        options = { ...options, reach: 'local', reachPeers: null };
+    } else if (type === 'knowledge') {
+        // Local knowledge (DESIGN-local-knowledge-fable.md §2.2): a page for everyone here, never a listing. No price, no
+        // deal, no reach past this community, and no place but in words (§2.6): not even its author's area, so no map, no
+        // member's set and no distance ever meets one. A photo is the writer's own and optional (§2.5).
+        if (audienceScope !== 'public') throw new Error(KNOWLEDGE_ONLY_BY_PUBLISH);
+        if (photos && photos.length > 0) validatePostPhotos(photos);
+        price_c = 0;
+        priceType = 'fixed';
+        repeatable = false;
+        lat = undefined;
+        lng = undefined;
         cashAlsoNeeded = false;
         options = { ...options, reach: 'local', reachPeers: null };
     } else {
@@ -771,11 +908,12 @@ export function createPost(
         validatePostPhotos(photos);
     }
 
-    if (type !== 'event' && (lat == null || lng == null)) ({ lat, lng } = placelessListingArea(authorPublicKey) ?? { lat, lng });
+    if (type !== 'event' && type !== 'knowledge' && (lat == null || lng == null)) ({ lat, lng } = placelessListingArea(authorPublicKey) ?? { lat, lng });
 
-    // Offer first keeps a community's credit pool healthy; where Beans are off there is no credit to protect, so a newcomer's
-    // first post may be a Need (M2/B4, 14 Oct).
-    if (type === 'need' && postRulesFor(getProfileSwitches().beans).offerFirst && !hasListedOffer(db, authorPublicKey)) throw new Error(CONTRIBUTION_REQUIRED_ERROR);
+    // A Need is a promise to pay (Marty, 5 Dec 2026, D1; engine/credit-unlock.ts needCheck): fine once the author has shared
+    // an Offer, or when the Beans they hold cover its price (one unit's, by the hour or the kilo); where Beans are off there
+    // is no check. Otherwise the invitation, with no code in front of the sentence (an older phone prints it as it comes).
+    if (type === 'need') assertNeedAllowed(authorPublicKey, price_c);
     options?.beforeWrite?.();
 
     const finalId = id || crypto.randomUUID();
@@ -783,17 +921,35 @@ export function createPost(
     // Held to the library here too, for a caller that comes past state-engine's createPost (post-fields.ts).
     const tags = options?.tags === undefined ? [] : assertPostTags(options.tags);
     const freeTags = options?.freeTags === undefined ? [] : assertFreeTags(options.freeTags);
-    const searchKeywords = postSearchKeywords(title, description, category, tags, freeTags);
+    const searchKeywords = postSearchKeywords(title, description, category, tags, freeTags) + (options?.knowledge?.keywords ? ` ${options.knowledge.keywords}` : '');
     const { reach, reachPeers } = normaliseReach(options?.reach, options?.reachPeers);
     // A poll has had its photos stripped above; `photos` is whatever survived validatePostPhotos. A keeper's listing for
     // their enterprise charges the keeper who sent the photos, as its edit and its logo do, never the enterprise.
-    const photoColumns = storedPhotoColumns(finalId, (photos || []).slice(0, 5), options?.createdBy ?? authorPublicKey);
+    // A suggestion's photos, approved as a page's, were charged to their sender when sent (photosPaidFor): never twice.
+    const photoColumns = storedPhotoColumns(finalId, (photos || []).slice(0, 5), options?.createdBy ?? authorPublicKey, options?.photosPaidFor ? 0 : undefined);
+    // The part of each photo its cards keep (posts.photo_focus): one per photo kept, none for a poll, which keeps no photo.
+    const photoFocus = storedPhotoFocus(photoFocusList(options?.photoFocus, photoColumns.length));
 
+    // A typed tag's week is each listing's own (engine/free-tags.ts): this listing's words start theirs now, and a stamp left
+    // under its id that no pass saw go is marked gone first, so it starts again too.
+    if (freeTags.length > 0) noteFreeTagsSeen();
+    // An Offer that counts as shared (engine posts.ts SHARED_OFFER_BASE: never a copy, never one for one named person; a post
+    // made here never names origin_node) can open the gift of its author or of the keeper who posted it for an enterprise (D2).
+    const opensAGift = type === 'offer' && !options?.shownCopy && audienceScope !== 'direct';
     db.transaction(() => {
         // An owner or admin acting (a keeper for an enterprise, by their own role) is held to the owners' "Owner and admin
         // limit" in place of a member's 1 active poll and 5 upcoming events (engine/owner-admin-limit.ts), read now.
         const ownersLimit = type === 'poll' || type === 'event' ? ownerAdminLimit(options?.createdBy ?? authorPublicKey) : null;
-        if (type === 'poll') assertActivePollRoom(authorPublicKey, ownersLimit);
+        // One open at a time (assertActivePollRoom, any audience), then one started a week for the whole community
+        // (assertPollStartRoom, engine/poll-week.ts; a poll for a group or for one person is not held to it): a member who closes
+        // or removes theirs has not made room for another community poll until the week is up. This is the one door every new
+        // poll comes through, the apps' route and an owner's assistant alike; resumePost puts back the same poll, not a new one.
+        // A topic's poll (slice F8) is in its section's own pool and is nobody's community poll of the week.
+        const forumSectionId = type === 'poll' && typeof options?.forumSectionId === 'string' ? options.forumSectionId : null;
+        if (type === 'poll') {
+            assertActivePollRoom(authorPublicKey, ownersLimit, forumSectionId);
+            if (forumSectionId === null) assertPollStartRoom(authorPublicKey, ownersLimit, audienceScope, now);
+        }
 
         if (type === 'event') {
             // Upcoming cap (§2.2). Three separate pools: a group's events count against the group, and
@@ -815,14 +971,19 @@ export function createPost(
             }
         }
 
+        // Read before the row is written, in its transaction: who has no Offer that counts yet (DESIGN-credit-unlock §2.8).
+        const openers = opensAGift ? offerOpeners([authorPublicKey, options?.createdBy]) : [];
+
         db.prepare(`INSERT INTO posts (
-            id, type, category, title, description, credits, price_type, author_pubkey, created_at, active, status, repeatable, lat, lng, updated_at, search_keywords, cash_also_needed, reach, reach_peers, created_by, poll_options, poll_closes_at, poll_open_vote, audience_scope, target_group_id, target_pubkey, assigned_to,
+            id, type, category, title, description, price_c, price_type, author_pubkey, created_at, active, status, repeatable, lat, lng, updated_at, search_keywords, cash_also_needed, reach, reach_peers, created_by, poll_options, poll_closes_at, poll_open_vote, audience_scope, target_group_id, target_pubkey, assigned_to,
             event_start_at, event_end_at, event_place_name, event_private_note, event_state,
             event_start_local, event_end_local, event_tz, event_online, event_link, event_host_lets_in,
             event_repeat, event_repeat_until, event_repeat_skips,
-            lendable, lend_max_days, lend_terms, replacement_value, shop_id, created_via, tags, free_tags, shown_from_host, shown_from_post_id, shown_price, shown_takes_questions
-        ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, 1, 'active', ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`).run(
-            finalId, type, category, title, description, credits, priceType, authorPublicKey, createdAt,
+            lendable, lend_max_days, lend_terms, replacement_value, shop_id, created_via, tags, free_tags, shown_from_host, shown_from_post_id, shown_price, shown_takes_questions,
+            knowledge_sources, knowledge_place, knowledge_lang, knowledge_checked_at,
+            units_left, lot_price_c, lot_units, photo_focus
+        ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, 1, 'active', ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`).run(
+            finalId, type, category, title, description, price_c, priceType, authorPublicKey, createdAt,
             repeatable ? 1 : 0, lat ?? null, lng ?? null, createdAt, searchKeywords,
             cashAlsoNeeded ? 1 : 0, reach, reachPeers, options?.createdBy ?? null,
             cleanPollOptions ? JSON.stringify(cleanPollOptions) : null,
@@ -847,6 +1008,12 @@ export function createPost(
             options?.shownCopy?.postId ?? null,
             options?.shownCopy?.price ?? null,
             options?.shownCopy?.takesQuestions ? 1 : null,
+            options?.knowledge?.sources ?? null,
+            options?.knowledge?.place ?? null,
+            options?.knowledge?.lang ?? null,
+            options?.knowledge?.checkedAt ?? null,
+            items.units_left, items.lot_price_c, items.lot_units,
+            photoFocus,
         );
 
         if (photoColumns.length > 0) {
@@ -862,12 +1029,21 @@ export function createPost(
             // participant is the acting member — the keeper or convenor for an enterprise or group event.
             ensureEventThread(finalId);
         }
+
+        // The gift this Offer opened, and the givers' notices (D3), kept with the row: a refused create keeps none.
+        if (openers.length > 0) {
+            const told = offerOpened(openers, options?.createdBy ?? authorPublicKey, {
+                id: finalId, title, audienceScope, targetGroupId: audienceScope === 'group' ? (options?.targetGroupId ?? null) : null,
+            });
+            if (options?.opened) Object.assign(options.opened, told);
+        }
     })();
+    if (freeTags.length > 0) noteFreeTagsSeen();
 
     // getPosts appends `AND p.id = ?` and posts.id is the primary key, so the row is unique and
     // the old `.find(p => p.id === id)` only re-checked what the SQL already guaranteed.
     bumpPostsVersion();
-    const post = getPosts(db, { id: finalId, viewerPubkey: authorPublicKey, includeVoters: true })[0]!;
+    const post = getPosts(db, { id: finalId, viewerPubkey: authorPublicKey, includeVoters: true, withKnowledge: type === 'knowledge' })[0]!;
 
     let recipients: string[] | undefined;
     if (audienceScope === 'group') {
@@ -877,19 +1053,31 @@ export function createPost(
         recipients = Array.from(new Set([authorPublicKey, options?.targetPubkey, options?.assignedTo].filter(Boolean) as string[]));
     }
 
-    broadcast({ type: 'new_post', post: publicBroadcastPost(post) }, recipients);
+    // Local knowledge rings the doorbell only (@beanpool/core live-updates.ts applies Offers and Needs alone): its words go to
+    // no socket, so an app built before it holds nothing of one, and an app that knows it reads it by its own sync.
+    broadcast({ type: 'new_post', post: type === 'knowledge' ? knowledgeDoorbell(post) : publicBroadcastPost(post) }, recipients);
 
     // Activity feed isolation (docs/the-commons.md §9, Item 10)
     // Only public posts are recorded to the public activity feed
     // Nor a member's copy: the feed names who posted, and a copy names nobody (engine/event-copy.ts).
-    if (audienceScope === 'public' && !options?.shownCopy) {
+    // Nor Local knowledge: an app built before it would draw "X posted …" and open a page the node won't give it (§2.3).
+    if (audienceScope === 'public' && !options?.shownCopy && type !== 'knowledge') {
         try {
-            recordActivity('post_created', authorPublicKey, null, { postId: finalId, title, type, category, credits });
+            recordActivity('post_created', authorPublicKey, null, { postId: finalId, title, type, category, price_c });
         } catch (e) {
             console.warn('[ActivityFeed] Could not record post_created:', e);
         }
     }
     return forActor(post, authorPublicKey);
+}
+
+/**
+ * What a socket hears of a knowledge post (DESIGN-local-knowledge-fable.md §2.3): its id, its type and when it changed, no
+ * words. @beanpool/core livePostChange applies Offers and Needs alone, so every app reads it as a doorbell and runs its own
+ * sync, which asks for knowledge only if the app knows it.
+ */
+export function knowledgeDoorbell(post: { id: string; updatedAt?: string; createdAt: string }): { id: string; type: 'knowledge'; audienceScope: 'public'; updatedAt: string } {
+    return { id: post.id, type: 'knowledge', audienceScope: 'public', updatedAt: post.updatedAt ?? post.createdAt };
 }
 
 /**
@@ -946,11 +1134,14 @@ export function removePost(broadcast: BroadcastFn, id: string, callerPublicKey: 
     // prune, and a pending re-key leaves them on the old key.
     if (!isDirectAuthor) assertNodeMember(callerPublicKey);
 
-    const pendingTx = db.prepare(`SELECT COUNT(*) as c FROM marketplace_transactions WHERE post_id = ? AND status = 'pending'`).get(id) as any;
+    // A standing deal's period held doesn't stop its author removing the listing (DESIGN-standing-deals-fable §1.5): the
+    // standing deal stops after its current period, which is still paid at its end, and the listing hides at once.
+    const pendingTx = db.prepare(`SELECT COUNT(*) as c FROM marketplace_transactions WHERE post_id = ? AND status = 'pending' AND standing_id IS NULL`).get(id) as any;
     const dealSides = openDealSides(id);
     if (pendingTx && pendingTx.c > 0) throw new Error(word('This post has a deal in escrow — complete or cancel the deal before deleting it'));
 
     let removed = false;
+    let standingTold: StandingNotice[] = [];
     db.transaction(() => {
         const shopId = (db.prepare('SELECT shop_id FROM posts WHERE id = ?').get(id) as { shop_id: string | null } | undefined)?.shop_id;
         const result = db.prepare(`
@@ -970,6 +1161,9 @@ export function removePost(broadcast: BroadcastFn, id: string, callerPublicKey: 
         `).run(id, callerPublicKey, callerPublicKey, callerPublicKey);
         if (result.changes === 0) return;
         removed = true;
+        // Its standing deals stop after their current period (engine/standing-deals.ts), at once where nothing is held; the
+        // other side of each is told.
+        standingTold = stopStandingDealsOnListing(id, callerPublicKey);
         // Ended while its shop is closed for now: the shop's pause no longer holds it.
         if (shopId) forgetPausedPost(shopId, id);
         cancelPostFollowOns(id);
@@ -977,7 +1171,18 @@ export function removePost(broadcast: BroadcastFn, id: string, callerPublicKey: 
     if (!removed) return false;
     bumpPostsVersion();
     announcePostCancelled(broadcast, postRow, dealSides, push, callerPublicKey);
+    tellStanding(standingHooksOf(broadcast, push), standingTold);
     return true;
+}
+
+/** The two things tellStanding sends a standing deal's notices with, from a removal's own: no push where none was given. */
+function standingHooksOf(broadcast: BroadcastFn, push: PushFn | undefined): Parameters<typeof tellStanding>[0] {
+    return {
+        broadcast: (event, recipients) => broadcast(event, recipients),
+        // Every argument through: a standing deal's notice names its kept copy for the bell (options.detailsFor).
+        dispatchPushNotification: (to, actor, title, body, data, category, kind, rehearsal, options) =>
+            push?.(to, actor, title, body, data, category, kind, rehearsal, options),
+    };
 }
 
 /** What a cancelled post takes with it, in the caller's transaction (removePost; a group's close, cancelClosedGroupPosts). */
@@ -1051,11 +1256,13 @@ export const PRICE_FROZEN_ERROR = word('This post has a deal in progress, so its
  * refused: an edit that sends the same price back (every edit form does) goes through. Before anything is written.
  */
 function assertPriceNotFrozen(id: string, existingPost: MarketplacePost, updates: Partial<MarketplacePost>): void {
-    const creditsChange = updates.credits !== undefined && Number(updates.credits) !== Number(existingPost.credits);
+    const creditsChange = updates.price_c !== undefined && Number(updates.price_c) !== Number(existingPost.price_c);
     const unitChange = updates.priceType !== undefined && updates.priceType !== existingPost.priceType;
     if (!creditsChange && !unitChange) return;
+    // A standing deal's periods don't freeze it (DESIGN-standing-deals-fable §2.4): the standing deal keeps the price per
+    // period its payer signed for (standing_deals.beans_per_period_c), whatever the listing says after.
     const open = db.prepare(
-        "SELECT 1 FROM marketplace_transactions WHERE post_id = ? AND status IN ('requested', 'pending') LIMIT 1"
+        "SELECT 1 FROM marketplace_transactions WHERE post_id = ? AND status IN ('requested', 'pending') AND standing_id IS NULL LIMIT 1"
     ).get(id);
     if (open) throw Object.assign(new Error(PRICE_FROZEN_ERROR), { status: 409, statusCode: 409, code: 'price_frozen' });
 }
@@ -1271,10 +1478,11 @@ export function updatePost(broadcast: BroadcastFn, id: string, authorPublicKey: 
             }
         }
         // Enforce poll isolation during updates
-        delete updates.credits;
+        delete updates.price_c;
         delete updates.lat;
         delete updates.lng;
         delete updates.photos;
+        delete updates.photoFocus;
         delete updates.category;
         delete updates.priceType;
         delete updates.repeatable;
@@ -1298,7 +1506,7 @@ export function updatePost(broadcast: BroadcastFn, id: string, authorPublicKey: 
     // Set when it went from ticked to unticked: the chat so far opens to everyone Going, and a line in it says so.
     let hostOpenedChat = false;
     if (existingPost.type === 'event') {
-        delete updates.credits;
+        delete updates.price_c;
         delete updates.category;
         delete updates.priceType;
         delete updates.repeatable;
@@ -1429,11 +1637,15 @@ export function updatePost(broadcast: BroadcastFn, id: string, authorPublicKey: 
 
     assertPriceNotFrozen(id, existingPost, updates);
     const lendCells = lendColumnsOnEdit(id, existingPost, updates as Record<string, any>);
+    // A price for each one (engine/per-item.ts): the price for all as it will be, and the count's guarded write, or null.
+    const itemCells = itemColumnsOnEdit(existingPost, updates as Record<string, any>);
     // Its shop (the edit's "Put this in your shop" toggle, engine/shops.ts): put in, held to the create's rules; taken out
     // (null); or, unnamed, left as it is.
     const nextShop = shopOnEdit(existingPost, (updates as { shopId?: unknown }).shopId);
 
     let uploadPhotoBytes: number | undefined;
+    // Each photo of the edit's list: the slot of this post's photo it hands back unchanged (its URL), or null for a new one.
+    let keptFrom: Array<number | null> | null = null;
     if (updates.photos !== undefined && Array.isArray(updates.photos)) {
         if (existingPost.photos && existingPost.photos.length > 0 && updates.photos.length === 0) {
             throw new Error(word('Add a photo first'));
@@ -1464,14 +1676,17 @@ export function updatePost(broadcast: BroadcastFn, id: string, authorPublicKey: 
                     return data ? [[r.order_num, data] as [number, string]] : [];
                 })
         );
+        const slots: Array<number | null> = [];
         updates.photos = updates.photos.map(p => {
             const m = typeof p === 'string' ? p.match(/(?:^|[a-z][a-z0-9+.-]*:\/\/[^/\s]*)\/api\/marketplace\/posts\/([^/]+)\/photos\/(\d+)(?:\?.*)?$/i) : null;
             if (m && m[1] === id) {
                 const data = existingByOrder.get(Number(m[2]));
-                if (data) return data;
+                if (data) { slots.push(Number(m[2])); return data; }
             }
+            slots.push(null);
             return p;
         });
+        keptFrom = slots;
         validatePostPhotos(updates.photos);
     }
 
@@ -1488,9 +1703,9 @@ export function updatePost(broadcast: BroadcastFn, id: string, authorPublicKey: 
     if (updates.title !== undefined) { fields.push('title = ?'); values.push(updates.title); }
     if (updates.description !== undefined) { fields.push('description = ?'); values.push(updates.description); }
     if (updates.category !== undefined) { fields.push('category = ?'); values.push(updates.category); }
-    if (updates.credits !== undefined) { fields.push('credits = ?'); values.push(updates.credits); }
+    if (updates.price_c !== undefined) { fields.push('price_c = ?'); values.push(updates.price_c); }
     if (updates.priceType !== undefined) { fields.push('price_type = ?'); values.push(updates.priceType); }
-    if (updates.repeatable !== undefined) { fields.push('repeatable = ?'); values.push(updates.repeatable ? 1 : 0); }
+    if (updates.repeatable !== undefined) { fields.push('repeatable = ?'); values.push((updates.repeatable === true || (updates.repeatable as any) === 'true') ? 1 : 0); }
     // The string "false" is truthy, so a stringified payload could never CLEAR the flag.
     // Normalise the same way the create route does.
     if (updates.cashAlsoNeeded !== undefined) { fields.push('cash_also_needed = ?'); values.push((updates.cashAlsoNeeded === true || (updates.cashAlsoNeeded as any) === 'true') ? 1 : 0); }
@@ -1499,6 +1714,12 @@ export function updatePost(broadcast: BroadcastFn, id: string, authorPublicKey: 
     if (lendCells) {
         fields.push('lendable = ?', 'lend_max_days = ?', 'lend_terms = ?', 'replacement_value = ?');
         values.push(lendCells.lendable, lendCells.lend_max_days, lendCells.lend_terms, lendCells.replacement_value);
+    }
+    // The count is never written blind (writeItemCount, in the transaction below); leaving Each clears it with the other two.
+    if (itemCells) {
+        fields.push('lot_price_c = ?', 'lot_units = ?');
+        values.push(itemCells.cols.lot_price_c, itemCells.cols.lot_units);
+        if (itemCells.cols.units_left === null) fields.push('units_left = NULL');
     }
     // Out of its shop, or into another, it is featured in none (engine/shops.ts featureOffer): the stamp goes with the shop.
     if (nextShop !== undefined) { fields.push('shop_id = ?', 'featured_at = NULL'); values.push(nextShop); }
@@ -1575,6 +1796,9 @@ export function updatePost(broadcast: BroadcastFn, id: string, authorPublicKey: 
     const newKeywords = postSearchKeywords(newTitle, newDesc, newCat, newTags, newFreeTags);
     fields.push('search_keywords = ?');
     values.push(newKeywords);
+    const nextFocus = photoFocusOnEdit(existingPost.photoFocus ?? null, (updates as { photoFocus?: unknown }).photoFocus,
+        keptFrom, Array.isArray(updates.photos) ? updates.photos.length : (existingPost.photos?.length ?? 0));
+    if (nextFocus !== undefined) { fields.push('photo_focus = ?'); values.push(nextFocus); }
 
     values.push(id, authorPublicKey);
 
@@ -1584,8 +1808,13 @@ export function updatePost(broadcast: BroadcastFn, id: string, authorPublicKey: 
         : null;
 
     let openedLine: EventThreadMessage | null = null;
+    // An edit of the typed tags starts a word's week on this listing now, however old the listing (engine/free-tags.ts): the
+    // pass before marks a word taken off it since the last count as gone, so putting it back starts again at this edit.
+    const freeTagsEdited = updates.freeTags !== undefined;
+    if (freeTagsEdited) noteFreeTagsSeen();
     db.transaction(() => {
         db.prepare(`UPDATE posts SET ${fields.join(', ')} WHERE id = ? AND author_pubkey = ?`).run(...values);
+        if (itemCells?.count) writeItemCount(id, itemCells.count);
         // Out of a shop that is closed for now: its reopen no longer puts this one back up.
         if (nextShop !== undefined && existingPost.shopId && nextShop !== existingPost.shopId) forgetPausedPost(existingPost.shopId, id);
         if (occurrenceMove) moveOccurrence(id, occurrenceMove.from, occurrenceMove.to);
@@ -1599,30 +1828,9 @@ export function updatePost(broadcast: BroadcastFn, id: string, authorPublicKey: 
         // (Marty, 15 Oct, board card privacy-global-calls; the #1953 review's N1).
         if (hostOpenedChat) openedLine = writeEventOpenedLine(id);
 
-        if (nextPhotoColumns) {
-            // Tombstones before caches (storage design §7): the row goes inside the transaction and the
-            // object only after it commits, so the serving route — which reads the row first — can never
-            // answer from an object whose row has gone. The keys the NEW photos just took are excluded:
-            // an unchanged photo re-stores to the same content-addressed key, and deleting it here would
-            // delete the object the row about to be written points at.
-            const keeping = new Set(nextPhotoColumns.map(c => c.storage_key).filter(Boolean) as string[]);
-            const doomed = (db.prepare(`SELECT storage_key FROM post_photos WHERE post_id = ? AND storage_key IS NOT NULL`).all(id) as any[])
-                .map(r => r.storage_key as string)
-                .filter(k => !keeping.has(k));
-            // A slot the new set doesn't fill is deleted for good, so a standby is told (its import writes only the slots
-            // a copy names): without the tombstone a photo taken off a listing stayed there on the standby, and on the
-            // listing after a take-over. The slots refilled below are written again, stamped after it.
-            const dropped = db.prepare(`SELECT order_num FROM post_photos WHERE post_id = ? AND order_num >= ?`).all(id, nextPhotoColumns.length) as { order_num: number }[];
-            db.prepare(`DELETE FROM post_photos WHERE post_id = ?`).run(id);
-            for (const d of dropped) writeTombstone('post_photos', `${id}|${d.order_num}`);
-            const insertPhoto = db.prepare(
-                `INSERT INTO post_photos (post_id, photo_data, order_num, updated_at, storage_key, sha256, bytes, mime)
-                 VALUES (?, ?, ?, ?, ?, ?, ?, ?)`
-            );
-            nextPhotoColumns.forEach((c, idx) => insertPhoto.run(id, c.photo_data, idx, now, c.storage_key, c.sha256, c.bytes, c.mime));
-            if (doomed.length > 0) afterTransactionCommit(() => deleteStoredObjects(db, doomed));
-        }
+        if (nextPhotoColumns) writePostPhotoRows(id, nextPhotoColumns, now);
     })();
+    if (freeTagsEdited) noteFreeTagsSeen();
     if (openedLine) broadcastEventThreadMessage({ broadcast }, id, openedLine);
 
     // getPosts appends `AND p.id = ?` and posts.id is the primary key, so the row is unique and
@@ -2046,12 +2254,11 @@ export function votePoll(
     otherWords?: unknown
 ): { success: boolean; post: MarketplacePost } {
     assertMemberActive(voterPublicKey);
-    const memberRow = db.prepare("SELECT status, credit_frozen FROM members WHERE public_key = ?").get(voterPublicKey) as any;
+    // A freeze is about Beans, not citizenship: a member whose credit is frozen still answers a poll (RV-S7). Starting one
+    // stays refused (createPost).
+    const memberRow = db.prepare("SELECT status FROM members WHERE public_key = ?").get(voterPublicKey) as any;
     if (!memberRow || memberRow.status !== 'active') {
         throw new Error(word('Only active members can vote in polls'));
-    }
-    if (memberRow.credit_frozen) {
-        throw new Error(word('Credit-frozen members cannot vote in polls'));
     }
 
     const post = getPosts(db, { id: postId, includeAllScopes: true })[0];
@@ -2196,8 +2403,9 @@ export function votePoll(
  * ended, is false.
  */
 export function pausePost(broadcast: BroadcastFn, postId: string, authorPublicKey: string, actorPubkey?: string, keeps?: (enterprisePubkey: string) => boolean): boolean {
-    const postRow = db.prepare("SELECT author_pubkey, audience_scope, origin_node, target_group_id, target_pubkey, assigned_to FROM posts WHERE id = ?").get(postId) as any;
-    if (!postRow) return false;
+    const postRow = db.prepare("SELECT author_pubkey, audience_scope, origin_node, target_group_id, target_pubkey, assigned_to, type FROM posts WHERE id = ?").get(postId) as any;
+    // Local knowledge is never paused (engine/knowledge.ts): only an owner or admin changes a page, and Learn has no pause.
+    if (!postRow || postRow.type === 'knowledge') return false;
     const mutator = resolvePostMutator(postRow, authorPublicKey, actorPubkey, keeps);
     if (!mutator) return false;
     const effectiveAuthor = mutator.authorPublicKey;
@@ -2229,7 +2437,8 @@ export function pausePost(broadcast: BroadcastFn, postId: string, authorPublicKe
 
 export function resumePost(broadcast: BroadcastFn, postId: string, authorPublicKey: string, actorPubkey?: string, keeps?: (enterprisePubkey: string) => boolean): boolean {
     const postRow = db.prepare("SELECT author_pubkey, audience_scope, origin_node, target_group_id, target_pubkey, assigned_to, type, status FROM posts WHERE id = ?").get(postId) as any;
-    if (!postRow) return false;
+    // Nor resumed, so no hand-made request puts back one taken off the board (pausePost).
+    if (!postRow || postRow.type === 'knowledge') return false;
     const mutator = resolvePostMutator(postRow, authorPublicKey, actorPubkey, keeps);
     if (!mutator) return false;
     const effectiveAuthor = mutator.authorPublicKey;
@@ -2244,7 +2453,8 @@ export function resumePost(broadcast: BroadcastFn, postId: string, authorPublicK
     // A poll back up is one more active poll: the limits createPost holds it to, for the member acting.
     if (postRow.type === 'poll' && postRow.status === 'paused') {
         sweepExpiredPolls();
-        assertActivePollRoom(effectiveAuthor, ownerAdminLimit(actorPubkey ?? effectiveAuthor));
+        // A topic's poll back up counts in its section's pool, as when it was made (slice F8).
+        assertActivePollRoom(effectiveAuthor, ownerAdminLimit(actorPubkey ?? effectiveAuthor), forumPollSection(postId));
     }
     const res = db.prepare(`UPDATE posts SET status = 'active', updated_at = strftime('%Y-%m-%dT%H:%M:%fZ', 'now') WHERE id = ? AND author_pubkey = ? AND status = 'paused'`).run(postId, effectiveAuthor);
     if (res.changes > 0) {
@@ -2287,8 +2497,8 @@ export interface EscrowRefundShortfall {
 /** A shortfall in words, for the moderator who made the removal. */
 export function describeRefundShortfall(s: EscrowRefundShortfall): string {
     return s.owed === null
-        ? `trade ${s.transactionId} held no valid amount, so its buyer got back what its escrow held, ${s.refunded}`
-        : `trade ${s.transactionId} owed ${s.owed}, refunded ${s.refunded}`;
+        ? `trade ${s.transactionId} held no valid amount, so its buyer got back what its escrow held, ${formatHundredths(s.refunded, 'en')} Beans`
+        : `trade ${s.transactionId} owed ${formatHundredths(s.owed, 'en')} Beans, refunded ${formatHundredths(s.refunded, 'en')}`;
 }
 
 /** How much this escrow account actually holds. Supplied by the host, which owns the ledger. */
@@ -2324,13 +2534,17 @@ export function adminDeletePost(broadcast: BroadcastFn, postId: string, transfer
     const holdsDeal = !!transferFn && !!db.prepare("SELECT 1 FROM marketplace_transactions WHERE post_id = ? AND status = 'pending' LIMIT 1").get(postId);
     const dealSides = openDealSides(postId);
     const runTx = conservingTxn && holdsDeal ? (fn: () => void) => conservingTxn(fn) : (fn: () => void) => db.transaction(fn)();
+    // A standing deal's notices, kept in the transaction and sent after it (engine/standing-deals.ts).
+    let standingTold: StandingNotice[] = [];
     runTx(() => {
+        standingTold = [];
+        const at = new Date().toISOString();
         if (transferFn) {
             const pending = db.prepare("SELECT * FROM marketplace_transactions WHERE post_id=? AND status='pending'").all(postId) as any[];
             for (const tx of pending) {
                 const escrowAccount = `escrow_${tx.id}`;
                 // REFUND WHAT THE ESCROW HOLDS, NOT WHAT THE ROW CLAIMS. This loop used to refund
-                // `tx.credits` outright and ignore the result, so a trade row pointing at an escrow that
+                // `tx.amount_c` outright and ignore the result, so a trade row pointing at an escrow that
                 // held nothing paid the buyer out of thin air — measured on the test node (2026-09-24):
                 // two escrow accounts left at -5 and -10 by a single moderator removal, each with no hold
                 // ever recorded against it. A removal is a tidy-up; it must never create Beans.
@@ -2340,7 +2554,7 @@ export function adminDeletePost(broadcast: BroadcastFn, postId: string, transfer
                 // Beans stayed in an escrow of a cancelled deal, which nothing else can reach (sync check F1,
                 // 2026-10-02). Nobody can say what such a row owed, so its buyer gets everything the escrow holds. An
                 // escrow that isn't a number of Beans itself (NaN, NULL, below 0) gives back nothing.
-                const owed = isBeanAmount(tx.credits) ? tx.credits : null;
+                const owed = isBeanAmount(tx.amount_c) ? tx.amount_c : null;
                 const rawHeld = hooks?.balanceOf ? hooks.balanceOf(escrowAccount) : owed ?? 0;
                 const held = isBeanAmount(rawHeld) ? rawHeld : 0;
                 const refund = owed === null ? held : Math.min(owed, held);
@@ -2351,7 +2565,7 @@ export function adminDeletePost(broadcast: BroadcastFn, postId: string, transfer
                     if (!refunded) throw new Error(`Escrow refund failed for trade ${tx.id} (${refund} from ${escrowAccount})`);
                 }
                 if (owed === null || refund < owed) {
-                    console.warn(`[Moderation] Escrow short on trade ${tx.id} (post ${postId}): row says ${String(tx.credits)}, escrow held ${String(rawHeld)}, refunded ${refund}`);
+                    console.warn(`[Moderation] Escrow short on trade ${tx.id} (post ${postId}): row says ${String(tx.amount_c)}, escrow held ${String(rawHeld)}, refunded ${refund}`);
                     hooks?.onRefundShortfall?.({
                         transactionId: tx.id,
                         postId,
@@ -2369,8 +2583,11 @@ export function adminDeletePost(broadcast: BroadcastFn, postId: string, transfer
             deleted = true;
             db.prepare("UPDATE deferred_wage_claims SET status = 'cancelled' WHERE post_id = ? AND status = 'pending'").run(postId);
             if (eventRow) db.prepare("UPDATE posts SET event_state = 'cancelled' WHERE id = ?").run(postId);
+            // Every standing deal still running on it ends now (nothing of one is held: each period was paid at its start).
+            standingTold.push(...endStandingDealsOnRemovedListing(postId, at));
         }
     });
+    tellStanding(standingHooksOf(broadcast, push), standingTold);
     if (!deleted) return false;
     broadcast({ type: 'post_removed', id: postId, audienceScope: audienceRow?.audience_scope ?? 'public' }, audienceRow?.audience_scope === 'direct'
         ? Array.from(new Set([audienceRow.author_pubkey, audienceRow.target_pubkey, audienceRow.assigned_to].filter(Boolean) as string[]))
@@ -2452,6 +2669,12 @@ export function scrubEndedEvents(nowMs = Date.now()): number {
                 // shell of a chat nobody can open any more, and deleting it would cascade nothing useful
                 // while giving a replica a row key it has no tombstone handler for.
                 const msgs = db.prepare('SELECT id FROM messages WHERE conversation_id = ?').all(id) as any[];
+                // An event chat takes no photos (they are for locked chats), but a photo row hung off one of its lines
+                // goes with it, with its tombstone (a standby copies them, gap G4), and its object once this commits.
+                const photoKeys = (db.prepare('SELECT storage_key FROM message_attachments WHERE storage_key IS NOT NULL AND message_id IN (SELECT id FROM messages WHERE conversation_id = ?)')
+                    .all(id) as { storage_key: string }[]).map((r) => r.storage_key);
+                deletePlainRows('message_attachments', 'message_id IN (SELECT id FROM messages WHERE conversation_id = ?)', id);
+                if (photoKeys.length > 0) afterTransactionCommit(() => deleteStoredObjects(db, photoKeys));
                 db.prepare('DELETE FROM messages WHERE conversation_id = ?').run(id);
                 for (const m of msgs) writeTombstone('messages', m.id);
 
@@ -2506,7 +2729,10 @@ type ArchiveRow = CancelledPostRow & { status: string | null };
  * - One already off (done, or taken down) that still holds photos loses them, and is stamped so a phone reads it again
  *   without them.
  *
- * Changed means its row was: an edit (saving it unchanged counts), a pause, being put back up. A message about it doesn't.
+ * Changed means its row was: an edit (saving it unchanged counts), a pause, being put back up; or a member traded on it,
+ * a deal on it asked for, accepted, declined or done inside the window (its marketplace_transactions row moved), which
+ * leaves the listing's own row as it was. A message about it doesn't. A copy its lease took off (engine/copy-lease.ts) is
+ * the one exception: that pause is no device's word, so it counts from the last one (its lease's `confirmed_at`).
  *
  * The photos go as a listing's photos always go: each row DELETEd with its `post_photos` tombstone, so a standby deletes
  * its copy too, and a pricing guide picture taken from one forgotten. Their objects are then orphans, which the image
@@ -2534,20 +2760,27 @@ export function archiveStaleListings(broadcast: BroadcastFn, push?: PushFn, nowM
     const days = profileLimits().listingArchiveDays;
     if (days === null) return run;
     const cutoff = new Date(nowMs - days * DAY_MS).toISOString();
+    // A copy the lease took off the board (engine/copy-lease.ts, `hidden_at`) counts from the older of its last change and a
+    // device's last word for it: the lease's own pause is a change (phones' sync reads updated_at) but no device's word, so it
+    // restarts nothing, and an untended copy goes 90 days after a device last spoke for it. Every other listing, a copy its
+    // author paused or a device rested among them (a resting copy is not confirmed), counts from its last change, as before.
+    const lastWord = `MIN(COALESCE(p.updated_at, p.created_at), COALESCE(CASE WHEN l.hidden_at IS NOT NULL THEN l.confirmed_at END, p.updated_at, p.created_at))`;
     const due = db.prepare(`
         SELECT p.id, p.type, p.title, p.author_pubkey, p.target_group_id, p.audience_scope, p.target_pubkey, p.assigned_to, p.status
           FROM posts p
+          LEFT JOIN copy_leases l ON l.post_id = p.id
          WHERE (p.type IN ('offer', 'need') OR p.shown_from_host IS NOT NULL)
            AND p.origin_node IS NULL
            AND p.hidden_by_reports_at IS NULL
-           AND COALESCE(p.updated_at, p.created_at) < ?
+           AND ${lastWord} < ?
            AND (COALESCE(p.status, 'active') IN ('active', 'paused')
                 OR (p.status IN ('completed', 'cancelled') AND EXISTS (SELECT 1 FROM post_photos ph WHERE ph.post_id = p.id)))
-           AND NOT EXISTS (SELECT 1 FROM marketplace_transactions t WHERE t.post_id = p.id AND t.status IN ('requested', 'pending'))
+           AND NOT EXISTS (SELECT 1 FROM marketplace_transactions t WHERE t.post_id = p.id
+                            AND (t.status IN ('requested', 'pending') OR COALESCE(t.updated_at, t.completed_at, t.created_at) >= ?))
            AND NOT EXISTS (SELECT 1 FROM abuse_reports r WHERE r.target_post_id = p.id AND r.status = 'pending')
            AND NOT EXISTS (SELECT 1 FROM deferred_wage_claims w WHERE w.post_id = p.id AND w.status = 'pending')
-         ORDER BY COALESCE(p.updated_at, p.created_at), p.id
-         LIMIT ?`).all(cutoff, batch + 1) as ArchiveRow[];
+         ORDER BY ${lastWord}, p.id
+         LIMIT ?`).all(cutoff, cutoff, batch + 1) as ArchiveRow[];
     run.more = due.length > batch;
 
     const photosOf = db.prepare('SELECT order_num FROM post_photos WHERE post_id = ?');
@@ -2610,4 +2843,130 @@ function tellArchivedAuthors(push: PushFn, archived: ArchiveRow[], days: number)
             console.warn('[Retention] archive notice not sent:', e);
         }
     }
+}
+
+// ===================== EVENTS A WEEK AFTER THEY END, POLLS A WEEK AFTER THEY CLOSE =====================
+
+/** At most this many events and this many polls a run; the rest wait for the next minute's run. */
+export const ENDED_POST_ARCHIVE_BATCH = 200;
+
+export interface EndedPostArchiveRun {
+    /** Ended events whose photos went. */
+    events: number;
+    /** Closed polls taken off the board. */
+    polls: number;
+    /** The events' photo rows deleted. */
+    photosDropped: number;
+    /** More were due than one run takes. */
+    more: boolean;
+}
+
+/**
+ * The rest of retention (config/node-profile.ts `retention`, on for the global node; DESIGN-global-mothership-fable §4.2:
+ * "events a week after they end, polls when they close", the polls' week the director's, 3 Nov), beside the listings'
+ * archive (archiveStaleListings).
+ *
+ * - An event that ended `profileLimits().eventArchiveDays` (7) ago loses its photos. Nothing else of it changes here: every
+ *   list, the map, Home and search already leave an event out from the moment it ends (getPosts), so its photos are what
+ *   is left to archive. Its host and the people who went still open it by id, its chat is kept, and the 30-day scrub
+ *   (scrubEndedEvents) takes its RSVPs and chat on every node as before: retention never cuts a chat short. Left alone:
+ *   a repeating event whose series goes on (its next date rolls in), one changed inside the week (its host's edits after
+ *   the day, adding photos, say: an ended event refuses RSVPs), one a report waits on or hidden for the moderators, and
+ *   another community's copy.
+ * - A poll that closed `profileLimits().pollArchiveDays` (7) ago (by its author, or at its closing time: closeExpiredPolls,
+ *   the line before this one in the minute's tick, and each stamps the row as it closes it) is taken off the board
+ *   (`active = 0`, its status stays `completed`) and its audience told `post_removed`. For that week it stays on the board,
+ *   closed: its result, where an anonymous poll's votes came from (shown only once it has closed, from each vote's own stamp,
+ *   so the week changes no count: a closed poll takes no vote) and its typed answers for its maker are read then. A poll
+ *   carries no photos (createPost strips them). Its votes and answers stay in their tables, its typed Other answers too
+ *   (engine/poll-other.ts pollWordsGoWithThePoll leaves a poll closed before and after alone): its author still reads it by
+ *   id, with its result and its lines (@beanpool/engine getPosts), and an owner's assistant its counts (agent/owner-posts.ts
+ *   poll_results). Left alone as an event is: a report waiting, of the poll or of one of its lines (an owner removes a line
+ *   from the poll's card), hidden for the moderators, another community's copy, one changed inside the week (an owner
+ *   removing a line stamps it).
+ *
+ * An event's photos go as archiveStaleListings sends a listing's: each row DELETEd with its `post_photos` tombstone, so a
+ * standby deletes its copy too, the objects left to the image store's orphan sweep, brought forward. The post row is stamped, so a phone's
+ * delta and a standby's next copy carry the change; nothing in it shrinks.
+ *
+ * Safe on every tick: each post is its own transaction, and its end state (an event with no photo, a poll off the board)
+ * is what keeps the next run from finding it. Main server only. A no-op where `retention` is off. Each scan reads a partial
+ * index (db/schema.sql idx_posts_event_end, idx_posts_poll_closed_on_board), not every post the node holds.
+ */
+export function archiveEndedPosts(broadcast: BroadcastFn, nowMs = Date.now(), batch = ENDED_POST_ARCHIVE_BATCH): EndedPostArchiveRun {
+    const run: EndedPostArchiveRun = { events: 0, polls: 0, photosDropped: 0, more: false };
+    if (getNodeRole() !== 'primary') return run;
+    const limits = profileLimits();
+    if (limits.eventArchiveDays === null && limits.pollArchiveDays === null) return run;
+
+    // What leaves every archive alone: a moderator's case, and another community's copy.
+    const notHeld = `p.origin_node IS NULL AND p.hidden_by_reports_at IS NULL
+           AND NOT EXISTS (SELECT 1 FROM abuse_reports r WHERE r.target_post_id = p.id AND r.status = 'pending')`;
+    let events: CancelledPostRow[] = [];
+    if (limits.eventArchiveDays !== null) {
+        const cutoff = new Date(nowMs - limits.eventArchiveDays * DAY_MS).toISOString();
+        events = db.prepare(`
+            SELECT p.id, p.type, p.title, p.author_pubkey, p.target_group_id, p.audience_scope, p.target_pubkey, p.assigned_to
+              FROM posts p
+             WHERE p.type = 'event'
+               AND p.event_end_at IS NOT NULL AND p.event_end_at <= ?
+               AND COALESCE(p.updated_at, p.created_at) < ?
+               AND NOT (p.event_repeat IS NOT NULL AND (p.event_repeat_until IS NULL OR p.event_start_local IS NULL
+                        OR p.event_repeat_until > substr(p.event_start_local, 1, 10)))
+               AND ${notHeld}
+               AND EXISTS (SELECT 1 FROM post_photos ph WHERE ph.post_id = p.id)
+             ORDER BY p.event_end_at, p.id
+             LIMIT ?`).all(cutoff, cutoff, batch + 1) as CancelledPostRow[];
+        if (events.length > batch) { run.more = true; events = events.slice(0, batch); }
+    }
+    let polls: CancelledPostRow[] = [];
+    if (limits.pollArchiveDays !== null) {
+        const cutoff = new Date(nowMs - limits.pollArchiveDays * DAY_MS).toISOString();
+        polls = db.prepare(`
+            SELECT p.id, p.type, p.title, p.author_pubkey, p.target_group_id, p.audience_scope, p.target_pubkey, p.assigned_to
+              FROM posts p
+             WHERE p.type = 'poll' AND p.status = 'completed' AND p.active = 1
+               AND COALESCE(p.updated_at, p.created_at) < ?
+               AND ${notHeld}
+               AND NOT ${pollLineReportWaitsSql('p.id')}
+             ORDER BY COALESCE(p.updated_at, p.created_at), p.id
+             LIMIT ?`).all(cutoff, batch + 1) as CancelledPostRow[];
+        if (polls.length > batch) { run.more = true; polls = polls.slice(0, batch); }
+    }
+    if (events.length === 0 && polls.length === 0) return run;
+
+    const photosOf = db.prepare('SELECT order_num FROM post_photos WHERE post_id = ?');
+    const dropPhotos = db.prepare('DELETE FROM post_photos WHERE post_id = ?');
+    const stamp = db.prepare('UPDATE posts SET updated_at = ? WHERE id = ?');
+    const takeOff = db.prepare('UPDATE posts SET active = 0, updated_at = ? WHERE id = ? AND active = 1');
+
+    for (const row of events) {
+        try {
+            const dropped = db.transaction(() => {
+                stamp.run(new Date().toISOString(), row.id);
+                const slots = photosOf.all(row.id) as { order_num: number }[];
+                dropPhotos.run(row.id);
+                for (const s of slots) writeTombstone('post_photos', `${row.id}|${s.order_num}`);
+                return slots.length;
+            })();
+            run.photosDropped += dropped;
+            run.events++;
+        } catch (e) {
+            // One bad row must not stop the rest, nor the tick that runs this.
+            console.warn(`[Retention] could not archive event ${row.id.slice(0, 8)}:`, e);
+        }
+    }
+    const takenOff: CancelledPostRow[] = [];
+    for (const row of polls) {
+        try {
+            if (takeOff.run(new Date().toISOString(), row.id).changes > 0) { run.polls++; takenOff.push(row); }
+        } catch (e) {
+            console.warn(`[Retention] could not archive poll ${row.id.slice(0, 8)}:`, e);
+        }
+    }
+    if (run.events === 0 && takenOff.length === 0) return run;
+    bumpPostsVersion();
+    if (run.photosDropped > 0) nudgeOrphanSweep();
+    for (const row of takenOff) announcePostCancelled(broadcast, row, [], undefined, 'SYSTEM');
+    return run;
 }

@@ -1,11 +1,13 @@
 import React, { useState, useEffect } from 'react';
-import { View, Text, StyleSheet, Pressable, ScrollView, TextInput, ActivityIndicator, Alert, Share, Linking, Platform, AppState, Modal, RefreshControl } from 'react-native';
+import { View, Text, StyleSheet, Pressable, ScrollView, TextInput, ActivityIndicator, Share, Linking, Platform, AppState, Modal, RefreshControl } from 'react-native';
+import { Alert } from '../../utils/keyboard-alert';
 import { KeyboardAwareScrollView } from 'react-native-keyboard-controller';
 import * as Clipboard from 'expo-clipboard';
 import { useIdentity } from '../IdentityContext';
 import * as SecureStore from 'expo-secure-store';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { AvatarPickerSheet } from '../../components/AvatarPickerSheet';
+import { DOT } from '../../components/DotMark';
 import { updateCallsign, hasMnemonic } from '../../utils/identity';
 import { forgetCommunityPush, namesCopiesBeforeSignOut, signOutOfThisPhone } from '../../utils/account-leaves-phone';
 import { sameCommunity } from '../../utils/push-pins';
@@ -16,7 +18,7 @@ import {
 } from '../../utils/delete-here';
 import { hapticTick } from '../../utils/haptics';
 import { buildSignedHeaders } from '../../utils/crypto';
-import { updateMemberProfile, getMemberProfile, fetchNodeCallsign, signedRequest, signedGet, resetDmChatMemory } from '../../utils/db';
+import { updateMemberProfile, getMemberProfile, fetchNodeCallsign, signedRequest, signedGet, signedRequestWithMethod, resetDmChatMemory } from '../../utils/db';
 import {
     DEFAULT_REMINDER_OFFSETS, REMINDER_OFFSETS, REMINDER_PREF_KEY, normaliseReminderOffsets, parseReminderOffsets,
 } from '../../utils/event-extras';
@@ -26,27 +28,33 @@ import {
     clearWaitingArchetype, keepPendingProfileChange, nameRefusedForGood, pendingNameAccepted, pendingNameRefused, pendingProfileChange, takeNameRefusal,
 } from '../../utils/pending-profile-sync';
 import { MemberAvatar } from '../../components/MemberAvatar';
-import { getBlockedUsers, unblockUser, clearBlocklist } from '../../utils/blocklist';
-import { getSavedNodes, SavedNode, removeSavedNode, getDatabaseFilenameForNode, recordRequestSigning } from '../../utils/nodes';
+import { getBlockedPeople, unblockUser, clearBlocklist } from '../../utils/blocklist';
+import { getSavedNodes, SavedNode, removeSavedNode, getDatabaseFilenameForNode } from '../../utils/nodes';
 import { isPlainNodeAddress, UNSAFE_NODE_ADDRESS_MESSAGE } from '../../utils/node-url';
 import { withNodeScheme } from '../../utils/node-address-scheme';
+import { claimNodeOrigin } from '../../utils/claim-link';
+import { NoOwnerCard, type OwnerlessServer } from '../../components/NoOwnerCard';
 import { fetchMembership } from '../../utils/membership-probe';
 import { remoteOwnTransactionCount } from '../../utils/diagnostics-own-count';
+import { inSyncWith, remoteStatsFrom, type RemoteStats } from '../../utils/shared-figure';
 import * as FileSystem from 'expo-file-system/legacy';
 import * as Location from 'expo-location';
 import { router, useLocalSearchParams, useFocusEffect } from 'expo-router';
 import { communitySwitched } from '../../utils/community-switch';
+import { whileCommunityMoves, writeCommunityAddress } from '../../utils/community-move-lock';
 import Constants from 'expo-constants';
 import appConfig from '../../app.json';
 import { palette } from '../../constants/colors';
+import { Spacing } from '../../constants/responsive';
 import { useTheme, useStyles } from '../ThemeContext';
-import { THEME_PREFERENCE_OPTIONS } from '../../utils/theme-preference';
+import { AppearanceChoice } from '../../components/AppearanceChoice';
+import { ForumLabelRow } from '../../components/forum/ForumLabelRow';
 import { APP_LOCK_NEEDS_SCREEN_LOCK, authenticateUser, getAppLockEnabled, getScreenLock, setAppLockEnabled } from '../../utils/LocalAuth';
 import { readWordsBehindLock } from '../../utils/words-behind-lock';
 import { usePutAwayAfterLeave } from '../../utils/words-put-away';
 import { KeeperProtectionPanel } from '../../components/KeeperProtectionPanel';
 import { CommunityAdminsRow } from '../../components/CommunityAdminsRow';
-import { KnownConsentCard } from '../../components/KnownConsentCard';
+import { BeansSignButtons } from '../../components/BeansSignButtons';
 import { NoWordsNotice } from '../../components/NoWordsNotice';
 import { AddWordsForm } from '../../components/AddWordsForm';
 import { CopyClearsNote, NoScreenCapture, NoScreenLockNote } from '../../components/WordsOnScreen';
@@ -60,31 +68,34 @@ import {
 import { RecoveryAlertBanner } from '../../components/RecoveryAlertBanner';
 import { SsoEnrolSheet } from '../../components/SsoEnrolSheet';
 import { protectionFrom } from '../../utils/protection-state';
-import { enrolmentFromVault, vaultProtection, type KeeperEnrolmentResult } from '../../utils/keeper-enrolment';
+import { enrolmentFromVault, findableFrom, vaultProtection, type KeeperEnrolmentResult } from '../../utils/keeper-enrolment';
 import { hasVault, signInCopiesAt, VAULT_MESSAGES, VaultError, type SignInCopies } from '../../utils/vault';
 import { copiesRuleForScreen } from '../../utils/copies-rule';
 import { VaultMoveCard } from '../../components/VaultMoveCard';
 import { SSO_PROVIDER_NAMES, type SsoProvider } from '../../utils/sso-providers';
 import { signedPost, anchorUrl as getAnchorUrl } from '../../utils/node-post';
-import { FEEDBACK_LIVE, beanPoolSettingsEntries, CONTACT_VALUE_LIMIT, knockSwitchShown, PEEK_WORDS, t, word, formatNumber, type QuizResult } from '@beanpool/core';
+import { ASKED_PUSH_WORDS, FEEDBACK_LIVE, FORUM_PUSH_WORDS, NEW_EVENT_PUSH_WORDS, askedPushOn, forumNoticesOn, forumPublicOn, newEventPushOn, beanPoolSettingsEntries, CONTACT_VALUE_LIMIT, knockSwitchShown, NAME_BOX_WORDS, notANameIn, PEEK_WORDS, signInsToRefresh, t, word, formatNumber, type QuizResult, showInviterSwitchWords } from '@beanpool/core';
 import { openBeanPoolWebsite } from '../../utils/beanpool-links';
 import { PricingGuideModal } from '../../components/PricingGuideModal';
 import { useNodeProfile } from '../../utils/use-node-profile';
 import { useOwnProfile } from '../../utils/use-own-profile';
 import { nearbyListingsOn, areaRowLine } from '../../utils/member-area';
-import { beansOn, effectiveFeatures, shareOutsideOn } from '../../utils/node-profile';
+import { beansOn, effectiveFeatures, invitesOn, outsideMessagesOn, shareOutsideOn } from '../../utils/node-profile';
 import { useReaderFeatures } from '../../utils/use-reader-features';
 import { NodeAdminEntry } from '../../components/NodeAdminEntry';
+import { UseOnComputerRow } from '../../components/UseOnComputerRow';
 import { CommunityShapeSheet } from '../../components/CommunityShapeSheet';
 import { howThisCommunityWorksLabelWords, howThisCommunityWorksSubtitleWords } from '../../components/settings/settings-lines';
 import { askNodeRole, canManageNode } from '../../utils/node-admin';
 import { MyKeyCodeCard } from '../../components/MyKeyCodeCard';
 import { ChatMemoryCard } from '../../components/ChatMemoryCard';
+import { CopyProfileCard } from '../../components/CopyProfileCard';
 import { CHAT_MEMORY_COPY } from '../../utils/chat-memory';
 import { communityName } from '../../utils/community-name';
 import { useGlobalEntry } from '../../utils/use-global-entry';
 import { useGlobalGuestVisit } from '../../utils/use-global-guest-visit';
 import { isGlobalInUse } from '../../utils/one-way-back';
+import { keepWords } from '../../utils/words-kept';
 import { OwnerWordsCard } from '../../components/OwnerWordsCard';
 import { OneWayBackCard } from '../../components/OneWayBackCard';
 import { BlockedFriendRemove } from '../../components/BlockedFriendRemove';
@@ -215,6 +226,11 @@ export default function SettingsScreen() {
         menuIcon: { fontSize: 18 },
         menuText: { fontSize: 15, fontWeight: '600', color: colors.text.body },
         menuSub: { fontSize: 12, color: colors.text.muted, marginTop: 1 },
+        // The text column of a row that ends in a switch (every `toggle` row): it takes the room the switch leaves and its
+        // words wrap (never shrink or cut), and a gap keeps even a long line, a longer language or large text from running
+        // right up to the switch. `sm`, not `md`: at 320 dp with 1.3x text the column is about 106 dp wide beside the icon and
+        // the 50 dp switch, and a 12 dp gap broke "Marketplace" into "Market / place" (measured on a 320 dp emulator).
+        menuTextBesideSwitch: { flex: 1, marginRight: Spacing.sm },
         menuChevron: { fontSize: 22, color: colors.border.strong, fontWeight: '300', marginLeft: 8 },
 
         // ─── Toggle ───
@@ -229,29 +245,14 @@ export default function SettingsScreen() {
         },
         toggleThumbOn: { transform: [{ translateX: 22 }] },
 
-        // ─── Appearance (Same as phone / Light / Dark) ───
-        // Three equal segments that wrap rather than truncate: "Same as phone" takes two lines at
-        // 320dp + 1.3x text, and every segment keeps a 48dp touch target. A longer language's words shrink (to 0.6) to
-        // stay whole on their two lines.
+        // ─── Appearance (Same as phone / Classic / Light / Dark) ───
+        // The block holds the header and components/AppearanceChoice.tsx's list of four rows, each full width, at least
+        // 48dp tall, with words that wrap rather than truncate at 320dp + 1.3x text.
         appearanceBlock: {
             padding: 14,
             borderBottomWidth: 1, borderBottomColor: colors.surface.subtle,
         },
         appearanceHeader: { flexDirection: 'row', alignItems: 'center' },
-        segmentRow: {
-            flexDirection: 'row', marginTop: 12, padding: 3, gap: 3,
-            borderRadius: 12, backgroundColor: colors.surface.subtle,
-        },
-        segment: {
-            flex: 1, minHeight: 48, borderRadius: 9,
-            alignItems: 'center', justifyContent: 'center', paddingHorizontal: 4, paddingVertical: 6,
-        },
-        segmentSelected: {
-            backgroundColor: colors.surface.card,
-            borderWidth: 1, borderColor: colors.brand.primary,
-        },
-        segmentText: { fontSize: 13, fontWeight: '500', color: colors.text.secondary, textAlign: 'center' },
-        segmentTextSelected: { fontWeight: '700', color: colors.text.heading },
 
         // ─── Danger Zone ───
         dangerGroup: {
@@ -326,7 +327,7 @@ export default function SettingsScreen() {
         // ─── Archetype Card ───
     }));
 
-    const [mode, setMode] = useState<'menu' | 'profile' | 'seed' | 'advanced' | 'wipe' | 'notifications' | 'diagnostics' | 'protection' | 'chatMemory'>('menu');
+    const [mode, setMode] = useState<'menu' | 'profile' | 'seed' | 'advanced' | 'wipe' | 'notifications' | 'diagnostics' | 'protection' | 'chatMemory' | 'copyProfile'>('menu');
 
     // --- Protection state ---
     const [protectionResult, setProtectionResult] = useState<KeeperEnrolmentResult | null>(null);
@@ -486,6 +487,7 @@ export default function SettingsScreen() {
             const body = await res.json() as {
                 keepers: { holderType: string; count: number }[];
                 enrolledSso?: string[];
+                findableSso?: unknown;
                 threshold: number;
                 recoverable: boolean;
                 total: number;
@@ -505,6 +507,8 @@ export default function SettingsScreen() {
                 skipped: [],
                 available: body.total,
                 enrolledSso: body.enrolledSso ?? [],
+                // Which of them a restore here finds with nothing typed (recovery S4): the panel offers Refresh for the rest.
+                ...findableFrom(body.findableSso),
                 threshold: body.threshold,
                 isSingleBlob: body.threshold === 1,
             });
@@ -572,7 +576,7 @@ export default function SettingsScreen() {
     const [dbStats, setDbStats] = useState<{ members: number, posts: number, transactions: number, messages: number, integrity: string } | null>(null);
     const [diagLoading, setDiagLoading] = useState(false);
     const [dbSize, setDbSize] = useState<string>(() => t('{size} MB', { size: formatNumber(0, 1) }));
-    const [remoteStats, setRemoteStats] = useState<{ members: number, posts: number, transactions: number } | null>(null);
+    const [remoteStats, setRemoteStats] = useState<RemoteStats | null>(null);
     const params = useLocalSearchParams<{ section?: string }>();
 
     // Location permission (relocated here from the global header)
@@ -650,6 +654,15 @@ export default function SettingsScreen() {
     const [notifMarketplace, setNotifMarketplace] = useState(true);
     const [notifEscrow, setNotifEscrow] = useState(true);
     const [notifKnocks, setNotifKnocks] = useState(false);
+    // "When a neighbour asks for something I'm into" (cold start N3): on until the member turns it off, and shown only where
+    // the community sends that push (core askedPushOn): elsewhere there is nothing for it to switch.
+    const [notifAsked, setNotifAsked] = useState(true);
+    // The Forum switch (slice F5; core forumNoticesOn): on until the member turns it off, shown only where the community
+    // sends the forum's notices.
+    const [notifForum, setNotifForum] = useState(true);
+    // "When someone posts a new event" (notifications NEb; core newEventPushOn): on until the member turns it off, shown only
+    // where the community sends that notice. Saved as `notify_new_events`, its own key alone, as each switch here is.
+    const [notifNewEvents, setNotifNewEvents] = useState(true);
     // "Requests to join" only where it changes something (core knockSwitchShown): not for an owner or admin, who is always
     // told, nor on a Known community, whose members are never told. Asked as the screen opens; a node that gave no answer
     // (offline, a timeout, a 5xx) is a role not known yet, so the switch waits (askNodeRole, never fetchMyNodeRole's "no role").
@@ -956,18 +969,10 @@ export default function SettingsScreen() {
                     const res = await fetch(`${cleanUrl}/api/community/info?_t=${Date.now()}`);
                      if (res.ok) {
                         const data = await res.json();
-                        await recordRequestSigning(cleanUrl, data);
-                        let remoteTxCount = data.transactionCount || 0;
-                        
                         // The member's own ledger is Beans: never asked where they are a preview (the global node).
                         const ownCount = await remoteOwnTransactionCount(cleanUrl, data, identity?.publicKey);
-                        if (ownCount !== null) remoteTxCount = ownCount;
-
-                        setRemoteStats({
-                            members: data.memberCount || 0,
-                            posts: data.postCount || 0,
-                            transactions: remoteTxCount
-                        });
+                        // A count the node left out stays null and is not compared (utils/shared-figure.ts): never a 0.
+                        setRemoteStats(remoteStatsFrom(data, ownCount));
                     }
                 } catch (err) {
                     console.warn('[Diagnostics] Could not fetch remote stats for comparison:', err);
@@ -982,6 +987,8 @@ export default function SettingsScreen() {
     
     // Advanced subsystem state
     const [newAnchorInput, setNewAnchorInput] = useState('');
+    // "Add a community by address" on a server with no owner yet: its card, instead of the server saved as a community.
+    const [ownerless, setOwnerless] = useState<OwnerlessServer | null>(null);
     const [changeConfirm, setChangeConfirm] = useState('');
     const [wipeConfirm, setWipeConfirm] = useState('');
     const [wipeType, setWipeType] = useState<'options' | 'local' | 'purge'>('options');
@@ -1036,6 +1043,13 @@ export default function SettingsScreen() {
     usePutAwayAfterLeave(revealWords, putProtectionWordsAway);
     usePutAwayAfterLeave(seedWords !== null, putSeedWordsAway);
 
+    // The member's Yes after the recovery kit (RecoveryKitButtons asks it; the kit alone never counts) is "I still have my 12
+    // words", kept on the account (DESIGN-home-default-fable.md §2.5).
+    const keptFromKit = () => {
+        const who = identity;
+        if (who) void getAnchorUrl().catch(() => null).then(u => keepWords(u, who));
+    };
+
     const handleShowSeedWords = async () => {
         const turn = seedWordsTurnRef.current;
         const words = await readWordsBehindLock(identity, t('Confirm your security to view your recovery phrase.'));
@@ -1076,6 +1090,19 @@ export default function SettingsScreen() {
             .catch(e => console.warn('[Prefs] Could not read the connection-in-common setting:', e));
         return () => { cancelled = true; };
     }, [identity?.publicKey]);
+    // "Show who invited me to other members" (I3; server members.inviter_shown), on unless turned off. null until the node
+    // says (GET /api/profile/privacy, the member's alone); where invites are off nobody was invited, so it isn't asked.
+    const [inviterShown, setInviterShown] = useState<boolean | null>(null);
+    const invitesHere = invitesOn(nodeProfile?.features);
+    useEffect(() => {
+        if (!identity?.publicKey || !invitesHere) { setInviterShown(null); return; }
+        let cancelled = false;
+        signedGet('/api/profile/privacy')
+            .then(res => (res.ok ? res.json() : null))
+            .then(body => { if (!cancelled && body && typeof body.inviterShown === 'boolean') setInviterShown(body.inviterShown); })
+            .catch(e => console.warn('[Prefs] Could not read the show-who-invited-me setting:', e));
+        return () => { cancelled = true; };
+    }, [identity?.publicKey, invitesHere]);
     const [blockedUsersList, setBlockedUsersList] = useState<{ pubkey: string; callsign?: string }[]>([]);
     const [loadingBlockedList, setLoadingBlockedList] = useState(false);
 
@@ -1083,7 +1110,9 @@ export default function SettingsScreen() {
         setLoadingBlockedList(true);
         setShowBlockedModal(true);
         try {
-            const pubkeys = await getBlockedUsers();
+            // Each person once, by the key they hold now: one re-keyed since is on the list under each of their keys, and
+            // Unblock lifts them all (utils/blocklist.ts).
+            const pubkeys = await getBlockedPeople();
             const items = await Promise.all(pubkeys.map(async (pk) => {
                 let callsign = pk.length > 16 ? `${pk.slice(0, 8)}...${pk.slice(-6)}` : pk;
                 try {
@@ -1229,6 +1258,13 @@ export default function SettingsScreen() {
         const renames = !knownCallsign || newCallsign !== knownCallsign;
         if (renames && newCallsign.length < 2) {
             Alert.alert(t('Error'), t('Callsign must be at least 2 characters.'));
+            return;
+        }
+        // An invite or a web address is no name (core name-box.ts; card callsign-link-guard), and the node refuses it. The
+        // name already held is not a rename, so it saves as it is, whatever it is (no conversion code).
+        const notAName = renames ? notANameIn(newCallsign) : null;
+        if (notAName) {
+            Alert.alert(t('Error'), t(NAME_BOX_WORDS[notAName]));
             return;
         }
         profileLoadSeqRef.current++;
@@ -1385,14 +1421,16 @@ export default function SettingsScreen() {
         }
         setAdvancedLoading(true);
         try {
-            const { closeDB, initDB } = await import('../../utils/db');
-            await closeDB(); 
-            // The database is successfully suspended to Cold Storage.
-            await AsyncStorage.setItem('beanpool_anchor_url', targetUrl);
-            await initDB();
-            // The update screen's block was the community left's (utils/community-switch.ts).
-            communitySwitched();
-            
+            // The one switch (utils/reconnect.ts switchPhoneTo), as the BeanPool sheet's: its own database, the address written
+            // inside the one move lock (utils/community-move-lock.ts), and the update screen asked again for the community now
+            // in use (utils/community-switch.ts).
+            const { switchPhoneTo } = await import('../../utils/reconnect');
+            await switchPhoneTo(targetUrl);
+            // The root guard reads this community's answer, not the one of the community left, as the sheet's switch asks it
+            // (utils/recognition-afresh.ts): a guest there switching to their own is never held on Welcome's front door.
+            const { askRecognitionAfresh } = await import('../../utils/recognition-afresh');
+            void askRecognitionAfresh(targetUrl);
+
             // Hard bounce the Application State Tree via the Welcome resolver
             router.replace('/welcome');
         } catch (e: any) {
@@ -1444,22 +1482,25 @@ export default function SettingsScreen() {
                         onPress: () => forgetCommunityPush(identity, anchorUrl, async () => {
                             for (const url of everySpelling) await removeSavedNode(url);
                             setSavedNodes(remainingNodes);
-                            try {
-                                const filename = getDatabaseFilenameForNode(targetUrl);
-                                const paths = getDatabaseFilePaths(filename);
-                                for (const p of paths) {
-                                    await FileSystem.deleteAsync(p, { idempotent: true });
-                                }
-                                // Its cursors go with its copy, so a rejoin reads it whole.
-                                const { syncCursorKeysOf } = await import('../../services/pillar-sync');
-                                await AsyncStorage.multiRemove(syncCursorKeysOf(filename));
-                            } catch(e) {}
-                            
+
                             // Automatically pivot to the next available node
                             await handleSwitchNode(remainingNodes[0].url);
                             // Any read of the list before the phone moved put the community in use back on it
                             // (nodes.ts getSavedNodes), and a community on the list gets the push token.
                             for (const url of everySpelling) await removeSavedNode(url);
+                            // Its copy goes once the phone is off it, never while it is the copy in use (a sync tick
+                            // would open it again under the address still set): with its cursors, held handles closed
+                            // first, the WAL too (utils/community-cache.ts forgetCommunityCopy). A switch that failed
+                            // (it says so) leaves the phone there, and its copy with it.
+                            const now = await AsyncStorage.getItem('beanpool_anchor_url');
+                            if (!now || !sameCommunity(now, targetUrl)) {
+                                try {
+                                    const { forgetCommunityCopy } = await import('../../utils/community-cache');
+                                    await forgetCommunityCopy(targetUrl);
+                                } catch (e) {
+                                    console.warn('[Settings] Could not delete the forgotten community\'s copy', e);
+                                }
+                            }
                         })
                     }
                 ]
@@ -1478,17 +1519,15 @@ export default function SettingsScreen() {
                     onPress: () => forgetCommunityPush(identity, targetUrl, async () => {
                         await removeSavedNode(targetUrl);
                         setSavedNodes(prev => prev.filter(n => n.url !== targetUrl));
-                        // Physically delete the dormant .db file from the OS folder
+                        // Its copy off the phone, with its cursors so a rejoin reads it whole: every held handle closed
+                        // first and none opened until it has gone, the WAL too, in expo-sqlite's own directory
+                        // (utils/community-cache.ts forgetCommunityCopy).
                         try {
-                            const filename = getDatabaseFilenameForNode(targetUrl);
-                            const paths = getDatabaseFilePaths(filename);
-                            for (const p of paths) {
-                                    await FileSystem.deleteAsync(p, { idempotent: true });
-                            }
-                            // Its cursors go with its copy, so a rejoin reads it whole.
-                            const { syncCursorKeysOf } = await import('../../services/pillar-sync');
-                            await AsyncStorage.multiRemove(syncCursorKeysOf(filename));
-                        } catch(e) {}
+                            const { forgetCommunityCopy } = await import('../../utils/community-cache');
+                            await forgetCommunityCopy(targetUrl);
+                        } catch (e) {
+                            console.warn('[Settings] Could not delete the forgotten community\'s copy', e);
+                        }
                     })
                 }
             ]
@@ -1513,13 +1552,11 @@ export default function SettingsScreen() {
                         setResyncProgressStage('Clearing Local Database Cache...');
                         setResyncModalVisible(true);
                         try {
+                            // This phone's own communities only: until 14 Nov 2026 three of BeanPool's servers were listed here too.
                             const urlsToClear = [
                                 targetUrl,
                                 await AsyncStorage.getItem('beanpool_anchor_url'),
                                 null,
-                                'https://test.beanpool.org',
-                                'https://review.beanpool.org:8443',
-                                'https://beanpool.org:8443'
                             ];
                             const keysToRemove: string[] = [
                                 'beanpool_last_version_check_time',
@@ -1584,17 +1621,38 @@ export default function SettingsScreen() {
 
     async function handleUpdateAnchor() {
         if (!newAnchorInput.trim()) {
-            Alert.alert(t("Invalid URL"), t("Please enter a valid BeanPool Node IP address."));
+            Alert.alert(t("Invalid URL"), t("Type the community's address, like yourtown.beanpool.org."));
             return;
         }
 
         setAdvancedLoading(true);
+        setOwnerless(null);
         try {
             // A bare public IP gets https://; http:// only for localhost and a LAN address (utils/node-address-scheme.ts).
             const finalAnchorUrl = withNodeScheme(newAnchorInput);
             // Only a plain host[:port] becomes the phone's community (utils/node-url.ts); refused before anything moves.
             if (!isPlainNodeAddress(finalAnchorUrl)) throw new Error(UNSAFE_NODE_ADDRESS_MESSAGE);
-            await AsyncStorage.setItem('beanpool_anchor_url', finalAnchorUrl);
+            // A server with no owner yet and its one-time code waiting is one its installer claims, not a community to
+            // visit: asked BEFORE anything is saved (DESIGN-new-operator-path-fable.md, decision 1, Marty 9 Nov). On that
+            // answer nothing is saved, nothing switches and no guest mark is written; its card offers Claim. Any other
+            // answer (an owner, no code waiting, busy, no answer) adds the community as before.
+            const claimOrigin = claimNodeOrigin(finalAnchorUrl);
+            if (claimOrigin) {
+                const { readClaimStatus } = await import('../../utils/node-claim');
+                const status = await readClaimStatus(claimOrigin);
+                if (status.kind === 'unclaimed') {
+                    setOwnerless({ origin: claimOrigin, name: status.communityName, codeId: status.codeId });
+                    return;
+                }
+            }
+            // A member move (utils/community-move-lock.ts): the copy closed, the address written and the next copy open, in one
+            // move, so the address check never acts on the community this one replaces.
+            const { closeDB, initDB } = await import('../../utils/db');
+            await whileCommunityMoves(async (held) => {
+                await closeDB();
+                await writeCommunityAddress(held, finalAnchorUrl);
+                await initDB();
+            });
             // A switch too: the update screen asks the community now in use at once, whatever fails below
             // (utils/community-switch.ts).
             communitySwitched();
@@ -1624,10 +1682,6 @@ export default function SettingsScreen() {
                     // diverts, so nothing ejects the member while the node is down.
                 }
             }
-
-            const { closeDB, initDB } = await import('../../utils/db');
-            await closeDB();
-            await initDB();
 
             const { requestSync } = await import('../../services/pillar-sync');
             requestSync()
@@ -1829,6 +1883,9 @@ export default function SettingsScreen() {
                 setShowSsoSheet(true);
             } : undefined}
             onDisconnectSso={Platform.OS !== 'web' ? handleDisconnectSso : undefined}
+            // The community's copies its server can't find from the sign-in alone yet (recovery S4): Refresh, which is the
+            // ordinary Connect (onProtectSso). Only from the community's own answer, so never at the vault.
+            refreshSso={signInsToRefresh(protectionResult)}
             listCommunitiesFor={identity?.publicKey}
             listShown={listTickShown}
             onListShown={setListTickShown}
@@ -1854,9 +1911,6 @@ export default function SettingsScreen() {
                 />
             }
         >
-            {/* A known community's consent (community modes slice 6): offered, never required. */}
-            <KnownConsentCard />
-
             {/* ─── Identity Dashboard Card ─── */}
             <View style={styles.identityCard}>
                 <View style={styles.identityInner}>
@@ -1967,6 +2021,16 @@ export default function SettingsScreen() {
                         <Text style={styles.menuChevron}>›</Text>
                     </Pressable>
 
+                    {/* Copy on request (Profile S4): this community's name and photo, in another community, only when the member asks. */}
+                    <Pressable style={styles.menuBtn} onPress={() => setMode('copyProfile')} accessibilityRole="button" testID="settings-copy-profile">
+                        <View style={styles.menuIconWrap}><Text style={styles.menuIcon}>📋</Text></View>
+                        <View style={{ flex: 1 }}>
+                            <Text style={styles.menuText}>{t("Use this name and photo in another community")}</Text>
+                            <Text style={styles.menuSub}>{t("Copy them across, only when you ask")}</Text>
+                        </View>
+                        <Text style={styles.menuChevron}>›</Text>
+                    </Pressable>
+
                     <Pressable style={styles.menuBtn} onPress={() => { setMode('protection'); }} accessibilityRole="button">
                         <View style={styles.menuIconWrap}><Text style={styles.menuIcon}>🛡️</Text></View>
                         <View style={{ flex: 1 }}>
@@ -2026,6 +2090,9 @@ export default function SettingsScreen() {
                         </Pressable>
                     )}
 
+                    {/* For every member, owners too: BeanPool on a computer is the web app at this community's address (there is no desktop app). Above Link a device, which brings the account across. Not the owners' "Manage this community from a computer" (NodeAdminEntry). */}
+                    <UseOnComputerRow />
+
                     <Pressable style={styles.menuBtn} onPress={() => router.push('/pair-device')} accessibilityRole="button" accessibilityLabel={t('Link a device')} accessibilityHint={t('Copies your own account to a browser, to use BeanPool there as you')}>
                         <View style={styles.menuIconWrap}><Text style={styles.menuIcon}>📲</Text></View>
                         {/* Not "Manage this community from a computer" (NodeAdminEntry), which signs a browser into the community's Settings. Older apps: "Use your account on another device", before it "Link Another Device" (Marty, 16 Oct: renamed). */}
@@ -2067,33 +2134,16 @@ export default function SettingsScreen() {
                 {/* ─── App Settings ─── */}
                 <Text style={styles.sectionHeader}>{t("APP SETTINGS")}</Text>
                 <View style={styles.menuGroup}>
-                    {/* Appearance: follow the phone, or always light / dark */}
+                    {/* Appearance: the look, one list of four (components/AppearanceChoice.tsx); per device, the same in every community */}
                     <View style={styles.appearanceBlock}>
                         <View style={styles.appearanceHeader}>
                             <View style={styles.menuIconWrap}><Text style={styles.menuIcon}>🌙</Text></View>
                             <View style={{ flex: 1 }}>
                                 <Text style={styles.menuText}>{t("Appearance")}</Text>
-                                <Text style={styles.menuSub}>{t("Light or dark, or the same as your phone")}</Text>
+                                <Text style={styles.menuSub}>{t("How BeanPool looks on this phone")}</Text>
                             </View>
                         </View>
-                        <View style={styles.segmentRow} accessibilityRole="radiogroup" accessibilityLabel={t("Appearance")}>
-                            {THEME_PREFERENCE_OPTIONS.map((option) => {
-                                const { value } = option;
-                                const selected = themePreference === value;
-                                return (
-                                    <Pressable
-                                        key={value}
-                                        style={[styles.segment, selected && styles.segmentSelected]}
-                                        accessibilityRole="radio"
-                                        accessibilityLabel={t(option.label)}
-                                        accessibilityState={{ checked: selected }}
-                                        onPress={() => setThemePreference(value)}
-                                    >
-                                        <Text style={[styles.segmentText, selected && styles.segmentTextSelected]} numberOfLines={2} adjustsFontSizeToFit minimumFontScale={0.6}>{t(option.label)}</Text>
-                                    </Pressable>
-                                );
-                            })}
-                        </View>
+                        <AppearanceChoice value={themePreference} onChange={setThemePreference} />
                     </View>
 
                     {/* Language: per device, live; each language in its own name (components/LanguagePicker.tsx). */}
@@ -2102,7 +2152,7 @@ export default function SettingsScreen() {
                     {/* Background pattern: the doodle wallpaper, or a plain colour. Per device. */}
                     <View style={styles.menuBtn}>
                         <View style={styles.menuIconWrap}><Text style={styles.menuIcon}>🎨</Text></View>
-                        <View style={{ flex: 1 }}>
+                        <View style={styles.menuTextBesideSwitch}>
                             <Text style={styles.menuText}>{t("Background pattern")}</Text>
                             <Text style={styles.menuSub}>{t("Doodles behind the app, or a plain background")}</Text>
                         </View>
@@ -2120,7 +2170,7 @@ export default function SettingsScreen() {
                     {/* App Lock Switch */}
                     <View style={styles.menuBtn}>
                         <View style={styles.menuIconWrap}><Text style={styles.menuIcon}>🔒</Text></View>
-                        <View style={{ flex: 1 }}>
+                        <View style={styles.menuTextBesideSwitch}>
                             <Text style={styles.menuText}>{t("App Lock")}</Text>
                             <Text style={styles.menuSub}>{t("Asks for your phone's screen lock when BeanPool opens")}</Text>
                         </View>
@@ -2148,6 +2198,9 @@ export default function SettingsScreen() {
                                     setEventReminders(parseReminderOffsets(prefs[REMINDER_PREF_KEY]) ?? DEFAULT_REMINDER_OFFSETS);
                                     setNotifEscrow(prefs.notify_escrow !== 'false');
                                     setNotifKnocks(prefs.notify_knocks === 'true');
+                                    setNotifAsked(prefs.notify_asked !== 'false');
+                                    setNotifForum(prefs.notify_forum !== 'false');
+                                    setNotifNewEvents(prefs.notify_new_events !== 'false');
                                 }
                                 if (identity.privateKey) setKnockSwitch(knockSwitchShown(nodeProfile?.features, (await askNodeRole(url, identity))?.role));
                             }
@@ -2163,7 +2216,7 @@ export default function SettingsScreen() {
                     </Pressable>
                     <View style={styles.menuBtn}>
                         <View style={styles.menuIconWrap}><Text style={styles.menuIcon}>📍</Text></View>
-                        <View style={{ flex: 1 }}>
+                        <View style={styles.menuTextBesideSwitch}>
                             <Text style={styles.menuText}>{t("Location")}</Text>
                             <Text style={styles.menuSub}>{locationEnabled ? t('Enabled — used for nearby posts & map') : t('Disabled — tap to enable')}</Text>
                         </View>
@@ -2196,7 +2249,7 @@ export default function SettingsScreen() {
                     {/* Holiday Mode — pause your presence; hides your offers, stops new requests */}
                     <View style={[styles.menuBtn, styles.menuBtnLast]}>
                         <View style={styles.menuIconWrap}><Text style={styles.menuIcon}>🌴</Text></View>
-                        <View style={{ flex: 1 }}>
+                        <View style={styles.menuTextBesideSwitch}>
                             <Text style={styles.menuText}>{t("Holiday Mode")}</Text>
                             <Text style={styles.menuSub}>{holidayMode ? t("You're away — offers hidden, no new requests") : t('Going away? Hide your offers and pause requests')}</Text>
                         </View>
@@ -2211,6 +2264,12 @@ export default function SettingsScreen() {
                             <View style={[styles.toggleThumb, holidayMode && styles.toggleThumbOn]} />
                         </Pressable>
                     </View>
+                </View>
+
+                {/* ─── "Beans accepted here": the A4 window sign and the A6 stall card for this community, as a PDF to share
+                    (components/BeansSignButtons.tsx). Anyone may print one; the keepers of an enterprise have the same in their Manage console. ─── */}
+                <View style={styles.card}>
+                    <BeansSignButtons colors={colors} />
                 </View>
 
                 {/* ─── BeanPool: the members' sheet, Suggest a change (goes to beanpool.org, not this community's node), the website ─── */}
@@ -2263,7 +2322,7 @@ export default function SettingsScreen() {
                     {showAsConnection !== null && (
                         <View style={styles.menuBtn}>
                             <View style={styles.menuIconWrap}><Text style={styles.menuIcon}>🤝</Text></View>
-                            <View style={{ flex: 1 }}>
+                            <View style={styles.menuTextBesideSwitch}>
                                 <Text style={styles.menuText}>{t("Show me as a connection in common")}</Text>
                                 <Text style={styles.menuSub}>{t("When you and two people are friends both ways, each can see your name on the other's profile")}</Text>
                             </View>
@@ -2279,6 +2338,38 @@ export default function SettingsScreen() {
                                 <View style={[styles.toggleThumb, showAsConnection && styles.toggleThumbOn]} />
                             </Pressable>
                         </View>
+                    )}
+                    {/* What shows beside the member's name on the worldwide forum (slice F10): only where the forum is public. */}
+                    {forumPublicOn(nodeProfile?.features) && <ForumLabelRow myName={cardCallsign} />}
+                    {inviterShown !== null && (
+                        <View style={styles.menuBtn} testID="settings-show-inviter">
+                            <View style={styles.menuIconWrap}><Text style={styles.menuIcon}>🌱</Text></View>
+                            <View style={styles.menuTextBesideSwitch}>
+                                <Text style={styles.menuText}>{showInviterSwitchWords().label}</Text>
+                                <Text style={styles.menuSub}>{showInviterSwitchWords().hint}</Text>
+                            </View>
+                            <Pressable style={[styles.toggle, inviterShown && styles.toggleOn]} accessibilityRole="switch" accessibilityLabel={showInviterSwitchWords().label} accessibilityState={{ checked: inviterShown }} onPress={async () => {
+                                const next = !inviterShown; setInviterShown(next);
+                                try {
+                                    await signedRequestWithMethod('PUT', '/api/profile/privacy', { inviterShown: next });
+                                } catch (e: any) {
+                                    setInviterShown(!next);
+                                    Alert.alert(t('Not saved'), e?.message ? signedRequestWords(e.message) : t('Your community could not save that.'));
+                                }
+                            }}>
+                                <View style={[styles.toggleThumb, inviterShown && styles.toggleThumbOn]} />
+                            </Pressable>
+                        </View>
+                    )}
+                    {outsideMessagesOn(nodeProfile?.features) && (
+                        <Pressable style={styles.menuBtn} onPress={() => router.push('/address-card')} accessibilityRole="button" testID="settings-address-card">
+                            <View style={styles.menuIconWrap}><Text style={styles.menuIcon}>🪪</Text></View>
+                            <View style={styles.menuTextBesideSwitch}>
+                                <Text style={styles.menuText}>{t('My address card')}</Text>
+                                <Text style={styles.menuSub}>{t('Who in other communities can send you a message request')}</Text>
+                            </View>
+                            <Text style={styles.menuChevron} aria-hidden={true} importantForAccessibility="no">›</Text>
+                        </Pressable>
                     )}
                     <Pressable style={styles.menuBtn} onPress={() => Linking.openURL('https://beanpool.org/privacy.html')} accessibilityRole="button">
                         <View style={styles.menuIconWrap}><Text style={styles.menuIcon}>🛡️</Text></View>
@@ -2457,7 +2548,7 @@ export default function SettingsScreen() {
                                         </Pressable>
                                     </View>
                                     <View style={{ marginTop: 10 }}>
-                                        <RecoveryKitButtons words={mnemonicWords ? mnemonicWords.split(' ') : null} colors={colors} />
+                                        <RecoveryKitButtons words={mnemonicWords ? mnemonicWords.split(' ') : null} colors={colors} onKept={keptFromKit} />
                                     </View>
                                     <CopyClearsNote style={{ color: colors.text.secondary, fontSize: 12, lineHeight: 17, marginTop: 10 }} />
                                     <NoScreenLockNote style={{ color: colors.text.secondary, fontSize: 12, lineHeight: 17, marginTop: 8 }} />
@@ -2651,7 +2742,7 @@ export default function SettingsScreen() {
                         <View style={styles.menuGroup}>
                             <View style={styles.menuBtn}>
                                 <View style={styles.menuIconWrap}><Text style={styles.menuIcon}>💬</Text></View>
-                                <View style={{ flex: 1 }}>
+                                <View style={styles.menuTextBesideSwitch}>
                                     <Text style={styles.menuText}>{t("Direct Messages")}</Text>
                                     <Text style={styles.menuSub}>{t("Get notified when someone messages you")}</Text>
                                 </View>
@@ -2662,9 +2753,24 @@ export default function SettingsScreen() {
                                     <View style={[styles.toggleThumb, notifChat && styles.toggleThumbOn]} />
                                 </Pressable>
                             </View>
+                            {forumNoticesOn(nodeProfile?.features) && (
+                                <View style={styles.menuBtn} testID="settings-notify-forum">
+                                    <View style={styles.menuIconWrap}><Text style={styles.menuIcon}>🗣️</Text></View>
+                                    <View style={styles.menuTextBesideSwitch}>
+                                        <Text style={styles.menuText}>{t(FORUM_PUSH_WORDS.switchName)}</Text>
+                                        <Text style={styles.menuSub}>{t(FORUM_PUSH_WORDS.switchLine)}</Text>
+                                    </View>
+                                    <Pressable style={[styles.toggle, notifForum && styles.toggleOn]} accessibilityRole="button" accessibilityLabel={t(FORUM_PUSH_WORDS.switchName)} accessibilityState={{ checked: notifForum }} testID="settings-notify-forum-toggle" onPress={async () => {
+                                        const next = !notifForum; setNotifForum(next);
+                                        try { if (identity?.publicKey) { await signedRequest('/api/members/preferences', { publicKey: identity.publicKey, preferences: { notify_forum: next } }); } } catch (e) { console.warn('[Prefs]', e); }
+                                    }}>
+                                        <View style={[styles.toggleThumb, notifForum && styles.toggleThumbOn]} />
+                                    </Pressable>
+                                </View>
+                            )}
                             <View style={styles.menuBtn}>
                                 <View style={styles.menuIconWrap}><Text style={styles.menuIcon}>📬</Text></View>
-                                <View style={{ flex: 1 }}>
+                                <View style={styles.menuTextBesideSwitch}>
                                     <Text style={styles.menuText}>{t("Marketplace Activity")}</Text>
                                     <Text style={styles.menuSub}>{t("Requests, approvals & rejections")}</Text>
                                 </View>
@@ -2675,9 +2781,39 @@ export default function SettingsScreen() {
                                     <View style={[styles.toggleThumb, notifMarketplace && styles.toggleThumbOn]} />
                                 </Pressable>
                             </View>
+                            {askedPushOn(nodeProfile?.features) && (
+                                <View style={styles.menuBtn} testID="settings-notify-asked">
+                                    <View style={styles.menuIconWrap}><Text style={styles.menuIcon}>🙋</Text></View>
+                                    <View style={styles.menuTextBesideSwitch}>
+                                        <Text style={styles.menuText}>{t(ASKED_PUSH_WORDS.switchName)}</Text>
+                                        <Text style={styles.menuSub}>{t(ASKED_PUSH_WORDS.switchLine)}</Text>
+                                    </View>
+                                    <Pressable style={[styles.toggle, notifAsked && styles.toggleOn]} accessibilityRole="button" accessibilityLabel={t(ASKED_PUSH_WORDS.switchName)} accessibilityState={{ checked: notifAsked }} testID="settings-notify-asked-toggle" onPress={async () => {
+                                        const next = !notifAsked; setNotifAsked(next);
+                                        try { if (identity?.publicKey) { await signedRequest('/api/members/preferences', { publicKey: identity.publicKey, preferences: { notify_asked: next } }); } } catch (e) { console.warn('[Prefs]', e); }
+                                    }}>
+                                        <View style={[styles.toggleThumb, notifAsked && styles.toggleThumbOn]} />
+                                    </Pressable>
+                                </View>
+                            )}
+                            {newEventPushOn(nodeProfile?.features) && (
+                                <View style={styles.menuBtn} testID="settings-notify-new-events">
+                                    <View style={styles.menuIconWrap}><Text style={styles.menuIcon}>📅</Text></View>
+                                    <View style={styles.menuTextBesideSwitch}>
+                                        <Text style={styles.menuText}>{t(NEW_EVENT_PUSH_WORDS.switchName)}</Text>
+                                        <Text style={styles.menuSub}>{t(NEW_EVENT_PUSH_WORDS.switchLine)}</Text>
+                                    </View>
+                                    <Pressable style={[styles.toggle, notifNewEvents && styles.toggleOn]} accessibilityRole="button" accessibilityLabel={t(NEW_EVENT_PUSH_WORDS.switchName)} accessibilityState={{ checked: notifNewEvents }} testID="settings-notify-new-events-toggle" onPress={async () => {
+                                        const next = !notifNewEvents; setNotifNewEvents(next);
+                                        try { if (identity?.publicKey) { await signedRequest('/api/members/preferences', { publicKey: identity.publicKey, preferences: { notify_new_events: next } }); } } catch (e) { console.warn('[Prefs]', e); }
+                                    }}>
+                                        <View style={[styles.toggleThumb, notifNewEvents && styles.toggleThumbOn]} />
+                                    </Pressable>
+                                </View>
+                            )}
                             <View style={knockSwitch ? styles.menuBtn : [styles.menuBtn, styles.menuBtnLast]}>
                                 <View style={styles.menuIconWrap}><Text style={styles.menuIcon}>🔒</Text></View>
-                                <View style={{ flex: 1 }}>
+                                <View style={styles.menuTextBesideSwitch}>
                                     <Text style={styles.menuText}>{t("Held in Trust & System")}</Text>
                                     <Text style={styles.menuSub}>{t("Credits held in trust, released, or disputed")}</Text>
                                 </View>
@@ -2691,7 +2827,7 @@ export default function SettingsScreen() {
                             {knockSwitch && (
                                 <View style={[styles.menuBtn, styles.menuBtnLast]}>
                                     <View style={styles.menuIconWrap}><Text style={styles.menuIcon}>🚪</Text></View>
-                                    <View style={{ flex: 1 }}>
+                                    <View style={styles.menuTextBesideSwitch}>
                                         <Text style={styles.menuText}>{t("Requests to join")}</Text>
                                         <Text style={styles.menuSub}>{t("When someone asks to join your community")}</Text>
                                     </View>
@@ -2775,6 +2911,16 @@ export default function SettingsScreen() {
                 </View>
             )}
 
+            {mode === 'copyProfile' && (
+                <View style={styles.card}>
+                    <Text style={styles.sectionTitle}>{t("Use this name and photo in another community")}</Text>
+                    <CopyProfileCard publicKey={identity.publicKey} />
+                    <Pressable style={styles.backBtn} onPress={() => setMode('menu')} accessibilityRole="button">
+                        <Text style={styles.backBtnText}>{t('← Back')}</Text>
+                    </Pressable>
+                </View>
+            )}
+
             {mode === 'advanced' && (
                 <View style={styles.card}>
                     <Text style={styles.sectionTitle}>{t("Saved communities")}</Text>
@@ -2788,7 +2934,7 @@ export default function SettingsScreen() {
                             <View key={i} style={[{ padding: 12, borderWidth: isActive ? 2 : 1, borderColor: isActive ? colors.accent.primary : colors.border.default, borderRadius: 14, marginBottom: 10 }]}>
                                 <View style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', marginBottom: 4 }}>
                                     <View style={{ flexDirection: 'row', alignItems: 'center', gap: 8 }}>
-                                        <Text style={{ fontSize: 16 }}>{node.status === 'pinging' ? '🟡' : node.status === 'online' ? '🟢' : '🔴'}</Text>
+                                        <Text style={{ fontSize: 16, color: node.status === 'pinging' ? colors.feedback.warning.fg : node.status === 'online' ? colors.feedback.success.fg : colors.feedback.danger.fg }}>{DOT}</Text>
                                         <Text style={{ fontSize: 14, fontWeight: 'bold', color: colors.text.heading }}>{node.url}</Text>
                                     </View>
                                     <Text style={{ fontSize: 12, color: colors.text.secondary, fontWeight: 'bold' }}>{t('{size} MB', { size: formatNumber(node.sizeBytes / 1024 / 1024, 1) })}</Text>
@@ -2901,16 +3047,27 @@ export default function SettingsScreen() {
                     <TextInput
                         style={styles.input}
                         value={newAnchorInput}
-                        onChangeText={setNewAnchorInput}
-                        placeholder={t('e.g. {address}', { address: 'http://192.168.1.55' })}
+                        onChangeText={(v) => { setNewAnchorInput(v); setOwnerless(null); }}
+                        placeholder={t('e.g. {address}', { address: 'yourtown.beanpool.org' })}
                         placeholderTextColor={colors.text.secondary}
                         autoCapitalize="none"
                         autoCorrect={false}
+                        keyboardType="url"
                         accessibilityLabel={t("Community address")}
+                        testID="settings-add-address"
                     />
-                    
-                    <Pressable style={[styles.primaryBtn, { backgroundColor: colors.brand.fill }, advancedLoading && { opacity: 0.5 }]} onPress={handleUpdateAnchor} disabled={advancedLoading} accessibilityRole="button">
+
+                    <Pressable style={[styles.primaryBtn, { backgroundColor: colors.brand.fill }, advancedLoading && { opacity: 0.5 }]} onPress={handleUpdateAnchor} disabled={advancedLoading} accessibilityRole="button" testID="settings-add-connect">
                         {advancedLoading ? <ActivityIndicator color={colors.text.onBrand} /> : <Text style={styles.primaryBtnText}>{t("Add & Connect")}</Text>}
+                    </Pressable>
+
+                    {/* The typed server has no owner yet: claim it (app/claim-community.tsx), nothing saved. */}
+                    {ownerless && <NoOwnerCard server={ownerless} style={{ marginTop: 12, marginBottom: 0 }} testID="settings-no-owner" />}
+
+                    {/* Lights-out H2: the typed hall door (app/hall.tsx). Your own community, on the hall laptop's number,
+                        checked first and with your copy carried: not a new community in this list. */}
+                    <Pressable testID="settings-hall-door" style={styles.backBtn} onPress={() => router.push('/hall')} accessibilityRole="button">
+                        <Text style={styles.backBtnText}>{t("In the hall? Enter the laptop's address")}</Text>
                     </Pressable>
 
                     <Pressable style={styles.backBtn} onPress={() => setMode('menu')} accessibilityRole="button">
@@ -2939,14 +3096,12 @@ export default function SettingsScreen() {
                                       <Text style={{ fontWeight: 'bold', color: theme === 'dark' ? colors.text.body : palette.gray700 }}>{t("Database Status:")}</Text>
                                       {(() => {
                                           const hasIntegrityError = dbStats && dbStats.integrity !== 'ok';
-                                          const isSynced = !remoteStats || (dbStats && 
-                                              dbStats.members === remoteStats.members &&
-                                              dbStats.posts === remoteStats.posts);
+                                          const isSynced = inSyncWith(dbStats, remoteStats);
 
                                           let pillBg: string = palette.emerald100;
                                           let pillBorder: string = palette.emerald400;
                                           let textColor: string = palette.emerald800;
-                                          let displayText = t('🟢 Healthy & Synced');
+                                          let displayText = t('✅ Healthy & Synced');
 
                                           if (hasIntegrityError) {
                                               pillBg = palette.red100;
@@ -2983,9 +3138,9 @@ export default function SettingsScreen() {
                                     <Text style={{ fontSize: 24, marginBottom: 2 }}>👥</Text>
                                     <Text style={{ fontSize: 18, fontWeight: 'bold', color: colors.text.heading }} numberOfLines={1}>{formatNumber(dbStats?.members ?? 0)}</Text>
                                     <Text style={{ fontSize: 12, color: colors.text.muted, fontWeight: '600' }} numberOfLines={2}>{t('Cached Members')}</Text>
-                                    {remoteStats && (
+                                    {remoteStats && remoteStats.members !== null && (
                                         <Text style={{ fontSize: 10, color: dbStats?.members === remoteStats.members ? colors.brand.primary : colors.feedback.warning.fg, fontWeight: 'bold', marginTop: 4 }}>
-                                            {dbStats?.members === remoteStats.members ? t('🟢 Node In Sync') : t('⚠️ Node has {n}', { n: remoteStats.members })}
+                                            {dbStats?.members === remoteStats.members ? t('✅ Node In Sync') : t('⚠️ Node has {n}', { n: remoteStats.members })}
                                         </Text>
                                     )}
                                 </View>
@@ -2993,9 +3148,9 @@ export default function SettingsScreen() {
                                     <Text style={{ fontSize: 24, marginBottom: 2 }}>🛒</Text>
                                     <Text style={{ fontSize: 18, fontWeight: 'bold', color: colors.text.heading }} numberOfLines={1}>{formatNumber(dbStats?.posts ?? 0)}</Text>
                                     <Text style={{ fontSize: 12, color: colors.text.muted, fontWeight: '600' }} numberOfLines={2}>{t('Active Posts')}</Text>
-                                    {remoteStats && (
+                                    {remoteStats && remoteStats.posts !== null && (
                                         <Text style={{ fontSize: 10, color: dbStats?.posts === remoteStats.posts ? colors.brand.primary : colors.feedback.warning.fg, fontWeight: 'bold', marginTop: 4 }}>
-                                            {dbStats?.posts === remoteStats.posts ? t('🟢 Node In Sync') : t('⚠️ Node has {n}', { n: remoteStats.posts })}
+                                            {dbStats?.posts === remoteStats.posts ? t('✅ Node In Sync') : t('⚠️ Node has {n}', { n: remoteStats.posts })}
                                         </Text>
                                     )}
                                 </View>
@@ -3003,9 +3158,9 @@ export default function SettingsScreen() {
                                     <Text style={{ fontSize: 24, marginBottom: 2 }}>💸</Text>
                                     <Text style={{ fontSize: 18, fontWeight: 'bold', color: colors.text.heading }} numberOfLines={1}>{formatNumber(dbStats?.transactions ?? 0)}</Text>
                                     <Text style={{ fontSize: 12, color: colors.text.muted, fontWeight: '600' }} numberOfLines={2}>{t('Your Ledger Deals')}</Text>
-                                    {remoteStats && (
+                                    {remoteStats && remoteStats.transactions !== null && (
                                         <Text style={{ fontSize: 10, color: colors.brand.primary, fontWeight: 'bold', marginTop: 4 }}>
-                                            {t('🟢 Node History ({n})', { n: remoteStats.transactions })}
+                                            {t('✅ Node History ({n})', { n: remoteStats.transactions })}
                                         </Text>
                                     )}
                                 </View>
@@ -3015,7 +3170,7 @@ export default function SettingsScreen() {
                                     <Text style={{ fontSize: 12, color: colors.text.muted, fontWeight: '600' }}>{t('Messages')}</Text>
                                     {remoteStats && (
                                         <Text style={{ fontSize: 10, color: colors.brand.primary, fontWeight: 'bold', marginTop: 4 }}>
-                                            {t("🟢 Local First Offline")}
+                                            {t("✅ Local First Offline")}
                                         </Text>
                                     )}
                                 </View>
@@ -3174,7 +3329,7 @@ export default function SettingsScreen() {
                                         </Text>
                                     </Pressable>
                                     <View style={{ marginTop: 12 }}>
-                                        <RecoveryKitButtons words={seedWords} colors={colors} />
+                                        <RecoveryKitButtons words={seedWords} colors={colors} onKept={keptFromKit} />
                                     </View>
                                     <CopyClearsNote style={[styles.infoText, { marginTop: 10, marginBottom: 0 }]} />
                                     <NoScreenLockNote style={[styles.infoText, { marginTop: 8, marginBottom: 0 }]} />

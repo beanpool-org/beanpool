@@ -20,11 +20,15 @@ import {
 } from '../lib/api';
 import { MemberAvatar } from './MemberAvatar';
 import { FoldedChatText } from './FoldedChatText';
+import { CopyMessageButton } from './CopyMessageButton';
+import { copyableChatText } from '../lib/copy-chat-text';
 import { imageFromTransfer, dragCarriesFile, NODE_READABLE_NO_PHOTOS_TEXT } from '../lib/chat-image-transfer';
 import type { BeanPoolIdentity } from '../lib/identity';
 import { sendRouteOf, GROUP_HOLD_EVENT_TEXT, GROUP_HOLD_UNREAD_TEXT } from '../lib/group-hold';
 import { blankedWithAccount } from '../lib/chat-tombstone';
 import { eventChatWaitingText, eventChatSystemText, isWaitingForHost } from '../lib/events';
+import { useGrowingComposer } from '../lib/use-growing-composer';
+import { draftKey, draftSent, useKeptDraft } from '../lib/chat-drafts';
 
 /**
  * Messages are stored base64 `plaintext-v1`: node-readable by design, not end-to-end encrypted. A removed one is the
@@ -61,11 +65,13 @@ interface Props {
      * after it ends, or after the host cancels it — so the header always carries the way to it.
      */
     onOpenEvent?: () => void;
+    /** The node took a line of the member's: the chat list puts this chat at the top at once (lib/chat-list-order.ts). */
+    onSent?: () => void;
     /** Poll interval while the chat is open; 0 turns it off (tests). */
     refreshMs?: number;
 }
 
-export function EventChat({ postId, identity, onBack, onOpenEvent, refreshMs = 12000 }: Props) {
+export function EventChat({ postId, identity, onBack, onOpenEvent, onSent, refreshMs = 12000 }: Props) {
     const [view, setView] = useState<EventThreadView | null>(null);
     const [loadError, setLoadError] = useState<string | null>(null);
     const [draft, setDraft] = useState('');
@@ -76,6 +82,12 @@ export function EventChat({ postId, identity, onBack, onOpenEvent, refreshMs = 1
     // says so in one line here rather than failing silently or in an alert().
     const [imageNotice, setImageNotice] = useState<string | null>(null);
     const bottomRef = useRef<HTMLDivElement | null>(null);
+    // The box grows with the draft up to five lines, then scrolls (lib/use-growing-composer.ts).
+    const draftRef = useRef<HTMLTextAreaElement | null>(null);
+    useGrowingComposer(draftRef);
+    // Words left unsent here wait in the box while the page is open (lib/chat-drafts.ts): Back, or Chat in the menu, keeps them.
+    const boxKey = draftKey(identity?.publicKey, 'event', postId);
+    useKeptDraft(boxKey, draft, setDraft);
 
     const load = useCallback(async () => {
         try {
@@ -139,6 +151,8 @@ export function EventChat({ postId, identity, onBack, onOpenEvent, refreshMs = 1
     const submitDraft = async () => {
         const text = draft.trim();
         if (!text || posting) return;
+        // This chat's key, taken now: the member may have left it when the answer lands (lib/chat-drafts.ts draftSent).
+        const sentFrom = boxKey;
         setPosting(true);
         setPostError(null);
         try {
@@ -150,7 +164,11 @@ export function EventChat({ postId, identity, onBack, onOpenEvent, refreshMs = 1
                 return;
             }
             await postEventChatMessage(postId, text);
-            setDraft('');
+            // The line went: this chat goes to the top of the list (onSent, the closure taken at Send, so it lifts this chat
+            // even if the member has moved on), and its words are not this chat's draft any more, wherever the member is now;
+            // a box showing another chat is left be.
+            onSent?.();
+            draftSent(sentFrom, text);
             setImageNotice(null);
             await load();
         } catch (err: any) {
@@ -248,6 +266,8 @@ export function EventChat({ postId, identity, onBack, onOpenEvent, refreshMs = 1
                             }
                             const isRemoved = m.type === 'removed';
                             const author = m.authorCallsign || m.authorPubkey?.slice(0, 8) || t('Member');
+                            // The words as drawn; nothing to copy on a removed line.
+                            const copyWords = copyableChatText(decodeEventChatText(m.ciphertext, m.type, m.metadata), { removed: isRemoved });
                             return (
                                 <li key={m.id} className="py-3 flex items-start gap-2 min-w-0">
                                     <MemberAvatar avatarUrl={m.authorAvatar} pubkey={m.authorPubkey} callsign={author} size={32} alt="" className="flex-shrink-0 bg-nature-100 dark:bg-nature-800" />
@@ -256,19 +276,29 @@ export function EventChat({ postId, identity, onBack, onOpenEvent, refreshMs = 1
                                             <span className="flex-1 min-w-[5rem] truncate text-sm font-bold text-nature-900 dark:text-white">{author}</span>
                                             <span className="flex-shrink-0 text-[11px] text-nature-400">{formatTime(m.timestamp)}</span>
                                         </div>
-                                        <p dir="auto" className={`m-0 mt-1 text-sm leading-relaxed whitespace-pre-wrap break-words ${isRemoved ? 'italic text-nature-400 dark:text-nature-400' : 'text-nature-800 dark:text-nature-200'}`}>
-                                            <FoldedChatText text={decodeEventChatText(m.ciphertext, m.type, m.metadata)} enabled={!isRemoved} display="block" />
+                                        <p dir="auto" className={`m-0 mt-1 text-sm leading-relaxed whitespace-pre-wrap break-words select-text ${isRemoved ? 'italic text-nature-400 dark:text-nature-400' : 'text-nature-800 dark:text-nature-200'}`}>
+                                            <FoldedChatText text={decodeEventChatText(m.ciphertext, m.type, m.metadata)} enabled={!isRemoved} display="block" links={copyWords !== null} />
                                         </p>
-                                        {view.isHost && !isRemoved && (
-                                            <button
-                                                type="button"
-                                                onClick={() => remove(m)}
-                                                disabled={removingId === m.id}
-                                                aria-label={t('Remove message from {name}', { name: author })}
-                                                className="mt-1 min-h-[48px] px-2 -ml-2 bg-transparent border-0 text-xs font-bold text-rose-600 dark:text-rose-400 cursor-pointer disabled:opacity-50"
-                                            >
-                                                {removingId === m.id ? t('Removing…') : t('Remove')}
-                                            </button>
+                                        {(copyWords !== null || (view.isHost && !isRemoved)) && (
+                                            <div className="flex flex-wrap items-center -ml-2">
+                                                {copyWords !== null && (
+                                                    <CopyMessageButton
+                                                        text={copyWords}
+                                                        className="mt-1 min-h-[48px] px-2 bg-transparent border-0 text-xs font-bold text-nature-700 dark:text-nature-300 cursor-pointer"
+                                                    />
+                                                )}
+                                                {view.isHost && !isRemoved && (
+                                                    <button
+                                                        type="button"
+                                                        onClick={() => remove(m)}
+                                                        disabled={removingId === m.id}
+                                                        aria-label={t('Remove message from {name}', { name: author })}
+                                                        className="mt-1 min-h-[48px] px-2 bg-transparent border-0 text-xs font-bold text-rose-600 dark:text-rose-400 cursor-pointer disabled:opacity-50"
+                                                    >
+                                                        {removingId === m.id ? t('Removing…') : t('Remove')}
+                                                    </button>
+                                                )}
+                                            </div>
                                         )}
                                     </div>
                                 </li>
@@ -322,6 +352,7 @@ export function EventChat({ postId, identity, onBack, onOpenEvent, refreshMs = 1
                     }}
                 >
                     <textarea
+                        ref={draftRef}
                         value={draft}
                         onChange={e => setDraft(e.target.value.slice(0, EVENT_CHAT_MESSAGE_MAX))}
                         onPaste={e => {
@@ -344,7 +375,7 @@ export function EventChat({ postId, identity, onBack, onOpenEvent, refreshMs = 1
                         maxLength={EVENT_CHAT_MESSAGE_MAX}
                         placeholder={t('Message everyone going…')}
                         aria-label={t('Message everyone going')}
-                        className="flex-1 min-w-0 min-h-[48px] resize-y rounded-xl border border-nature-300 dark:border-nature-700 bg-white dark:bg-nature-900 px-3 py-3 text-sm text-nature-900 dark:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-violet-500"
+                        className="flex-1 min-w-0 min-h-[48px] resize-none placeholder:truncate rounded-xl border border-nature-300 dark:border-nature-700 bg-white dark:bg-nature-900 px-3 py-3 text-sm text-nature-900 dark:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-violet-500"
                     />
                     <button
                         type="submit"
@@ -367,13 +398,16 @@ function ChatHeader({ title, onBack, onOpenEvent }: { title: string; onBack?: ()
     return (
         <div className="flex-shrink-0 flex items-center gap-2 px-3 py-2 border-b border-nature-200 dark:border-nature-800 min-w-0">
             {onBack && (
+                // Its own 44 x 48 target, the arrow centred in it (it was the arrow's width and 16 px: Marty, 16 Nov, "the tiny
+                // back arrow"). An event chat opens only inside Chat, so Back always lands on the chat list.
                 <button
                     type="button"
+                    data-testid="chat-back"
                     onClick={onBack}
-                    aria-label={t('Back')}
-                    className="flex-shrink-0 min-h-[48px] px-2 bg-transparent border-0 text-violet-700 dark:text-violet-300 text-base cursor-pointer"
+                    aria-label={t('Back to chats')}
+                    className="flex-shrink-0 inline-flex items-center justify-center min-w-[44px] min-h-[48px] p-0 rounded-lg bg-transparent border-0 text-violet-700 dark:text-violet-300 text-base cursor-pointer"
                 >
-                    ←
+                    <span aria-hidden="true">←</span>
                 </button>
             )}
             <div className="min-w-0 flex-1">

@@ -69,6 +69,7 @@ import { admitAgentPhoto, agentCreatesToday, agentPhotosPerDay, agentPhotosToday
 import { pinnedHostResolver, type HostResolver } from './engine/pulse-resolver.js';
 import { __usePhotoFetchResolverForTests, PHOTO_UPLOAD_KEEP_MS, sweepUploadedPhotos, uploadedPhotosWaiting } from './agent/owner-photos.js';
 import { enterpriseRef } from './agent/owner-posts.js';
+import { adminSigninFields } from './signed-request-test-helper.js';
 
 let BASE = '';
 let PORT = 0;
@@ -96,6 +97,15 @@ async function call(method: string, p: string, opts: { body?: unknown; raw?: str
     return { status: res.status, body, text, headers: res.headers };
 }
 const show = (r: Reply) => `${r.status} ${r.text.slice(0, 160)}`;
+/** True as soon as `cond()` holds, false once `limitMs` has passed: a wait on a condition, the limit only ends a hang. */
+async function until(cond: () => boolean, limitMs = 30_000): Promise<boolean> {
+    const end = Date.now() + limitMs;
+    while (!cond()) {
+        if (Date.now() > end) return false;
+        await new Promise(r => setTimeout(r, 10));
+    }
+    return true;
+}
 const asSession = (id: string | null): Record<string, string> => ({ 'X-Admin-Session': id ?? '' });
 const bearer = (t: string): Record<string, string> => ({ Authorization: `Bearer ${t}` });
 
@@ -114,7 +124,7 @@ function keypair(): Key {
 async function keySignIn(k: Key): Promise<string | null> {
     const chal = await call('POST', '/api/local/admin/auth/challenge', { body: {} });
     const solved = await call('POST', '/api/local/admin/auth/verify-challenge', {
-        body: { challengeId: chal.body?.challengeId, memberPubkey: k.pub, signature: crypto.sign(null, Buffer.from(chal.body?.challenge ?? ''), k.priv).toString('hex') },
+        body: { challengeId: chal.body?.challengeId, memberPubkey: k.pub, ...adminSigninFields(k.priv, chal.body?.challengeId ?? '') },
     });
     const res = await fetch(`${BASE}/api/local/admin/auth/exchange`, {
         method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ token: solved.body?.handshakeToken }),
@@ -369,6 +379,8 @@ async function main(): Promise<void> {
 
     await initTls();
     initStateEngine();
+    // AI assistants are OFF unless an owner turns them on (risk 3, 18 Nov): this suite tests a node whose owners did.
+    (await import('./config/local-config.js')).updateLocalConfig({ aiAssistantsAllowed: true });
     const owner = keypair(), owner2 = keypair(), keeper = keypair();
     seedGenesisMember(owner.pub, 'Olive');
     const longAgo = new Date(Date.now() - 60 * DAY).toISOString();
@@ -377,7 +389,7 @@ async function main(): Promise<void> {
     const addMember = (k: Key, callsign: string) => {
         db.prepare(`INSERT INTO members (public_key, callsign, status, joined_at, invited_by, invite_code)
                     VALUES (?, ?, 'active', ?, ?, 'inv-test')`).run(k.pub, callsign, longAgo, owner.pub);
-        db.prepare('INSERT OR IGNORE INTO accounts (public_key, balance, last_demurrage_epoch) VALUES (?, 0, 0)').run(k.pub);
+        db.prepare('INSERT OR IGNORE INTO accounts (public_key, balance_c, last_demurrage_epoch) VALUES (?, 0, 0)').run(k.pub);
         setMemberPhoto(db, k.pub, AVATAR);
     };
     addMember(owner2, 'Ottilie');
@@ -387,7 +399,7 @@ async function main(): Promise<void> {
         const pk = keypair().pub;
         db.prepare(`INSERT INTO members (public_key, callsign, joined_at, invited_by, invite_code, status, is_treasury)
                     VALUES (?, ?, ?, ?, 'inv-test', 'active', 1)`).run(pk, name, longAgo, owner.pub);
-        db.prepare('INSERT OR IGNORE INTO accounts (public_key, balance, last_demurrage_epoch) VALUES (?, 0, 0)').run(pk);
+        db.prepare('INSERT OR IGNORE INTO accounts (public_key, balance_c, last_demurrage_epoch) VALUES (?, 0, 0)').run(pk);
         setMemberPhoto(db, pk, AVATAR);
         for (const k of keepers) {
             db.prepare('INSERT INTO treasury_operators (treasury_pubkey, member_pubkey) VALUES (?, ?)').run(pk, k.pub);
@@ -772,17 +784,17 @@ async function main(): Promise<void> {
         // bodies end, and the places are free at once, not at the read deadline.
         const S = await makeToken(owner, 'Olive\'s slow line');
         const stillArriving = Array.from({ length: PHOTO_UPLOADS_AT_ONCE }, () => stillSending(S.token));
-        let busy: Reply | null = null;
-        let busyCounted = true;
-        for (let i = 0; i < 20 && busy?.status !== 503; i++) {
-            await new Promise(r => setTimeout(r, 150));
-            const before = agentPhotosToday(S.id);
-            busy = await upload(S.token, smallWebp, 'image/webp');
-            busyCounted = agentPhotosToday(S.id) !== before;
-        }
-        assert(busy?.status === 503 && busy.headers.get('retry-after') === '5' && !busyCounted
+        // Wait until the server has taken them all, not for a clock. Each body is counted as a photo and takes its place in
+        // the same turn (photo-upload-route.ts: admitAgentPhoto, then `reading++`, nothing awaited between), so the count is
+        // the places filled. An upload sent sooner is taken into a place the last body needs (that body is refused, and no
+        // upload after it ever meets a full server), or has its "before" counted ahead of that body (a 503 that looks counted).
+        const placesFull = await until(() => agentPhotosToday(S.id) === PHOTO_UPLOADS_AT_ONCE);
+        const before = agentPhotosToday(S.id);
+        const busy = await upload(S.token, smallWebp, 'image/webp');
+        const busyCounted = agentPhotosToday(S.id) !== before;
+        assert(placesFull && busy.status === 503 && busy.headers.get('retry-after') === '5' && !busyCounted
             && busy.body?.error === 'This server is taking other photos now: send it again in a few seconds.',
-            `${PHOTO_UPLOADS_AT_ONCE} bodies still arriving → one more upload 503 with Retry-After 5, in words, not counted (${busy ? show(busy) : 'no answer'})`);
+            `${PHOTO_UPLOADS_AT_ONCE} bodies still arriving → one more upload 503 with Retry-After 5, in words, not counted (${placesFull ? '' : `only ${before} reached the server; `}${show(busy)})`);
         const left = Date.now();
         stillArriving.forEach(s => s.leave());
         let afterLeft: Reply | null = null;

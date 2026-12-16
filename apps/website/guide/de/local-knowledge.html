@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<!-- Generated from packages/beanpool-guide/content/de by packages/beanpool-guide/scripts/build.mjs. Do not edit by hand. -->
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ortswissen — BeanPool members' guide</title>
+    <meta name="description" content="Lernen, das Regal deiner Community mit Wissenswertem: eine Seite finden, eine vorschlagen, sie aktuell halten und wie ein Eigentümer oder Admin jede einzelne prüft.">
+    <link rel="canonical" href="https://beanpool.org/guide/de/local-knowledge">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="BeanPool">
+    <meta property="og:title" content="Ortswissen — BeanPool members' guide">
+    <meta property="og:description" content="Lernen, das Regal deiner Community mit Wissenswertem: eine Seite finden, eine vorschlagen, sie aktuell halten und wie ein Eigentümer oder Admin jede einzelne prüft.">
+    <meta property="og:url" content="https://beanpool.org/guide/de/local-knowledge">
+    <meta property="og:image" content="https://beanpool.org/og-image.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="The BeanPool bean logo beside the words BeanPool and Exchange for Communities, Not Commercial Banks">
+    <meta property="og:locale" content="de_DE">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="icon" type="image/png" href="../../favicon.png">
+    <link rel="stylesheet" href="../../fonts/fonts.css">
+    <link rel="stylesheet" href="../../style.css?v=2.5">
+    <style>
+        /* Width only: .legal-content's top margin is what clears the fixed navbar. */
+        .guide { max-width: 760px; }
+        .guide .kicker { color: var(--text-muted); font-size: 0.85rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 0.4rem; }
+        .guide .lede { font-size: 1.1rem; color: var(--text-secondary); margin-bottom: 1.5rem; }
+        .guide h3 { font-family: var(--font-header); color: var(--text-primary); font-size: 1.1rem; margin: 1.4rem 0 0.5rem; }
+        .guide strong { color: var(--text-primary); }
+        .guide .guide-list { list-style: none; padding: 0; margin: 1.5rem 0 0; }
+        .guide .guide-list li { margin: 0 0 0.75rem; }
+        .guide .guide-list a { display: block; padding: 1rem 1.15rem; border: 1px solid var(--border); border-radius: 12px; text-decoration: none; }
+        .guide .guide-list a span { display: block; color: var(--text-secondary); font-size: 0.95rem; margin-top: 0.2rem; }
+        .guide .guide-toc { border: 1px solid var(--border); border-radius: 12px; padding: 0.9rem 1.15rem; margin: 1rem 0 0.5rem; }
+        .guide .guide-toc h2 { margin: 0 0 0.4rem; font-size: 1rem; }
+        .guide .guide-toc ul { margin: 0; padding-left: 1.1rem; }
+        .guide .guide-toc a { display: inline-block; padding: 0.7rem 0; min-height: 48px; box-sizing: border-box; }
+        .guide h2[id], .guide h3[id] { scroll-margin-top: 110px; }
+        .guide .guide-manual, .guide .guide-related { margin-top: 2.5rem; }
+        .guide .guide-foot { margin-top: 2.5rem; padding-top: 1.25rem; border-top: 1px solid var(--border); color: var(--text-muted); font-size: 0.95rem; }
+        .guide-nav .nav-links { gap: 1.25rem; }
+        /* The site hides nav links on phones (the home page has a menu instead); these stay, as 48px targets. */
+        @media (max-width: 768px) { .guide-nav .nav-links a { display: inline-flex !important; align-items: center; min-height: 48px; } }
+        @media (max-width: 480px) {
+            .guide { margin-left: 16px; margin-right: 16px; padding: 1.5rem 1.1rem; }
+            .guide-nav .logo span { display: none; }
+            /* Three links don't fit beside the logo at 320px with large text; the bean logo already goes home. */
+            .guide-nav .nav-inner { padding-left: 16px; padding-right: 16px; }
+            .guide-nav .nav-links a.guide-nav-home { display: none !important; }
+        }
+    </style>
+</head>
+<body>
+    <nav id="navbar" class="guide-nav">
+        <div class="nav-inner">
+            <a href="../../index.html" class="logo"><img src="../../bean.png" alt="BeanPool" style="width: 44px; height: 44px; object-fit: contain; vertical-align: middle; margin-right: 0.2rem;" /> <span>BeanPool</span></a>
+            <div class="nav-links">
+                <a href="../index.html">Members' guide</a>
+                <a href="../../help.html">Help</a>
+                <a href="../../index.html" class="guide-nav-home">Home</a>
+            </div>
+        </div>
+    </nav>
+
+    <main class="legal-content glass-panel guide">
+        <p class="kicker"><a href="../index.html">Members' guide</a> · <a href="../index.html#commons">Gemeingut</a></p>
+        <h1>Ortswissen</h1>
+        <p class="lede">Lernen, das Regal deiner Community mit Wissenswertem: eine Seite finden, eine vorschlagen, sie aktuell halten und wie ein Eigentümer oder Admin jede einzelne prüft.</p>
+        <h2>Was es ist</h2>
+        <p><strong>Lernen</strong> ist der Ort, an dem deine Community ihr <strong>Ortswissen</strong> sammelt: kurze Seiten über diese Gegend, geschrieben von Mitgliedern. Wie das Recycling auf dem Wertstoffhof funktioniert, wen man anruft, wenn die Straße überflutet ist, wo der Bus abfährt. Ein Eigentümer oder Admin prüft jede Seite, bevor sie jemand sonst sieht.</p>
+        <p>Lernen gibt es in einer lokalen Community, in der die Eigentümer es eingeschaltet haben. In der globalen Community zeigt es ein paar Beispielseiten aus Example Valley, denn dort kann jeder mit 12 Wörtern beitreten und niemand kann prüfen, wer einen Ort kennt. Tritt einer lokalen Community bei, um es zu nutzen.</p>
+        <h2>Lernen öffnen</h2>
+        <p>Lernen hat keinen eigenen Tab. Du erreichst es so:</p>
+        <ul>
+            <li><strong>Startseite:</strong> die Karte <strong>Etwas Lokales lernen</strong>. Tippe auf eine Seite oder auf <strong>Alle anzeigen</strong>. Die Karte <strong>Deine Community</strong> hat außerdem eine Zeile wie „6 Dinge, die man wissen sollte“, die Lernen öffnet. Siehe „Startseite“.</li>
+            <li><strong>Der Markt:</strong> Gib Wörter in das Suchfeld ein. Wenn es in Lernen passende Seiten gibt, steht über den Ergebnissen eine Zeile, zum Beispiel <strong>📖 In Lernen: 2 für „Wertstoffhof“ ›</strong>. Tippe darauf, um Lernen mit deinen Wörtern schon gesucht zu öffnen. Seiten des Ortswissens werden nie unter die Angebote des Markts gemischt.</li>
+            <li><strong>Der Puls:</strong> Wenn eine neue Seite in Lernen kommt, zeigt der Puls eine kleine Karte, <strong>Neues Ortswissen</strong>, höchstens eine pro Tag. Tippe darauf, um die Seite zu öffnen. Siehe „Der Puls“.</li>
+            <li><strong>Beitrag hinzufügen:</strong> Wähle <strong>📖 Ortswissen</strong>, um eine Seite zu schreiben (siehe unten). In der Web-App ist das eine Schaltfläche im Panel für neue Beiträge.</li>
+        </ul>
+        <p>Tippe auf <strong>Zurück</strong>, um dorthin zurückzukehren, wo du warst.</p>
+        <h2>Eine Seite finden</h2>
+        <p>Lernen ist nach Themen sortiert, nie nach Datum: 🚨 Notfälle, 🚰 Lokale Dienste, 🚌 Unterwegs, 🌿 Anbau und Tiere, ⛑️ Gesundheit und Hilfe, 🏞️ Orte und Geschichte und 💡 Gut zu wissen. Jedes Thema zeigt bis zu drei Seiten, zuerst die, die den meisten Mitgliedern geholfen haben; tippe auf <strong>Alle anzeigen</strong> für den Rest. Die Chips oben zeigen jeweils ein Thema.</p>
+        <p>Tippe in <strong>Lernen durchsuchen</strong>, um Titel, Wörter, Orte und Tags zu durchsuchen. Wenn nichts passt, tippe auf <strong>Im Markt nach „…“ suchen ›</strong>, um dort zu schauen. Tippe auf einer Seite auf einen Tag, um in Lernen danach zu suchen.</p>
+        <p>Auf dem Telefon funktioniert Lernen auch ohne Verbindung: Es zeigt die Seiten, die dein Telefon schon hat, mit „Deine Community war nicht erreichbar; hier ist, was wir hatten.“ Die Web-App braucht eine Verbindung.</p>
+        <h2>Eine Seite lesen</h2>
+        <p>Eine Seite nennt zuerst die Antwort: ihr Thema, den Titel und was man wissen sollte, dann <strong>Wo:</strong>, wenn es um einen Ort geht, ihre Tags und ihre Fotos. Unter <strong>Quellen</strong> stehen die Webseiten, auf denen du es nachprüfen kannst. Jede zeigt, auf welcher Seite sie liegt, und öffnet sich in deinem Browser.</p>
+        <ul>
+            <li><strong>Geprüft</strong> und ein Monat: wann ein Eigentümer oder Admin die Seite zuletzt bestätigt hat. <strong>Vor über einem Jahr geprüft</strong>, in Bernstein, heißt: Seit mehr als einem Jahr hat sie niemand bestätigt.</li>
+            <li><strong>Geschrieben von</strong>: das Mitglied, das sie geschrieben hat. Tippe darauf, um sein Profil zu sehen. Bei einer Seite, die ein Eigentümer oder Admin mit seinem KI-Assistenten zusammengestellt hat, steht <strong>Mit dem Assistenten aus den obigen Quellen zusammengestellt. Geprüft von</strong> und der Name.</li>
+            <li><strong>Geschrieben auf</strong> und eine Sprache: Die Seite ist in einer anderen Sprache als der, in der du BeanPool nutzt.</li>
+            <li><strong>Das kann veraltet sein.</strong>, in einem bernsteinfarbenen Kasten: Die Autorin oder der Autor, ein Eigentümer oder ein Admin glaubt, dass sich etwas geändert haben könnte. Lies den Hinweis darunter und prüfe die Quellen.</li>
+        </ul>
+        <p>Jede Seite endet mit derselben Zeile: „Ortswissen wird von Mitgliedern geschrieben. Prüfe die Quelle, bevor du dich darauf verlässt.“</p>
+        <h2>Das hat geholfen</h2>
+        <p>Wenn dir eine Seite geholfen hat, tippe auf <strong>👍 Das hat geholfen</strong>. Tippe noch einmal, um es zurückzunehmen. Die Seite zeigt, wie vielen Mitgliedern sie geholfen hat, zum Beispiel <strong>Geholfen: 12</strong>, und nie, wem. Auf deiner eigenen Seite kannst du es nicht antippen.</p>
+        <h2>Ortskundig</h2>
+        <p>Ein Mitglied, das 3 Seiten geschrieben hat, die jetzt in Lernen stehen und von denen jede mindestens 3 Mitgliedern geholfen hat, zeigt <strong>🗺️ Ortskundig</strong>: in der Zeile <strong>Geschrieben von</strong> seiner Seiten und in seinem Profil. Seiten, die mit einem KI-Assistenten zusammengestellt wurden, zählen nicht. Es verschwindet wieder, wenn seine Seiten verschwinden oder wenn Lernen ausgeschaltet wird. Es ist nur ein Dankeschön: Es bringt keine Bohnen und erlaubt niemandem, mehr zu tun.</p>
+        <h2>Der Autorin oder dem Autor danken</h2>
+        <p>Tippe unter einer Seite, die jemand anderes geschrieben hat, auf die Schaltfläche mit dem Namen, zum Beispiel <strong>🫘 Ada danken</strong>. Sie öffnet das gewöhnliche Formular im Buch zum Senden von Bohnen, mit der Autorin oder dem Autor schon ausgewählt und einer Notiz wie <strong>Danke für „Bus in die Stadt“</strong> schon eingetragen. Ändere den Betrag oder die Notiz und sende es dann wie jedes Geschenk deiner eigenen Bohnen. Niemand sonst zahlt etwas. Die Schaltfläche erscheint nur, wo deine Community Bohnen nutzt, und nicht auf einer Seite, die mit einem KI-Assistenten zusammengestellt wurde. Siehe „Bohnen schenken“.</p>
+        <h2>Eine Seite vorschlagen</h2>
+        <p>Tippe unten in Lernen auf <strong>＋ Wissen vorschlagen</strong> oder wähle <strong>📖 Ortswissen</strong> unter <strong>Beitrag hinzufügen</strong>. Schreibe darüber, wie etwas funktioniert, wohin man geht oder wen man anruft: nie über eine Privatperson, und immer in deinen eigenen Worten.</p>
+        <ul>
+            <li><strong>Titel</strong> und <strong>Was man wissen sollte</strong> sind nötig: erst die Antwort, dann die Einzelheiten. Wähle ein <strong>Thema</strong>.</li>
+            <li><strong>Wo</strong>, Links unter <strong>Wo kann man das prüfen?</strong> (bis zu 5), Tags und ein Foto sind freiwillig. Füge nur dein eigenes Foto hinzu: Ohne eins zeigt die Seite ein Bild zu ihrem Thema.</li>
+            <li>Tippe auf <strong>An die Admins senden</strong>. Niemand sonst sieht es, bis ein Eigentümer oder Admin es geprüft hat.</li>
+        </ul>
+        <p>Du kannst 3 Vorschläge gleichzeitig warten lassen und 5 pro Tag senden. Um etwas vorzuschlagen, braucht dein Profil einen Namen und ein Foto, wie beim Veröffentlichen im Markt.</p>
+        <p>Die Antwort kommt als Mitteilung: <strong>Dein Ortswissen ist drin</strong> oder <strong>Dein Ortswissen wurde nicht aufgenommen</strong>, mit dem Grund und allen Worten, die der Eigentümer oder Admin hinzugefügt hat. Eine Mitteilung sagt nie, wer geantwortet hat.</p>
+        <h2>Meine Vorschläge</h2>
+        <p>Wenn etwas auf Antwort wartet, zeigt Lernen eine Zeile wie <strong>1 von dir wartet auf einen Admin ›</strong>. Tippe darauf, um <strong>Meine Vorschläge</strong> zu sehen: Jeder sagt <strong>Neu</strong> oder <strong>Korrektur</strong> und seit wann er wartet. Tippe auf <strong>Zurückziehen</strong>, um einen vor der Antwort zurückzunehmen. Beantwortete bleiben 30 Tage in der Liste, markiert als <strong>Aufgenommen</strong> oder <strong>Nicht aufgenommen</strong> mit dem Grund.</p>
+        <h2>Hat sich etwas geändert?</h2>
+        <p>Tippe auf einer Seite auf <strong>Hat sich etwas geändert? Korrektur vorschlagen</strong>. Schreibe unter <strong>Was hat sich geändert?</strong>, was jetzt anders ist, zum Beispiel „Der Wertstoffhof ist seit März montags geschlossen“, und ändere den Text, wenn du magst, oder sende nur den Hinweis. Ein Eigentümer oder Admin prüft es zuerst: Bis dahin bleibt die Seite, wie sie ist. Pro Seite kann eine Korrektur warten. Du erfährst es als <strong>Deine Korrektur ist drin</strong> oder <strong>Deine Korrektur wurde nicht übernommen</strong>.</p>
+        <p>Die Autorin oder der Autor einer Seite kann auch auf <strong>Als veraltet markieren</strong> tippen und sagen, warum. Dann steht der bernsteinfarbene Kasten auf der Seite, bis ein Eigentümer oder Admin die Markierung entfernt.</p>
+        <h2>Für Eigentümer und Admins</h2>
+        <ul>
+            <li>Was du selbst schreibst, kommt sofort in Lernen: Die Schaltfläche heißt <strong>＋ Ortswissen hinzufügen</strong>, dann <strong>Veröffentlichen</strong>. Der Puls kündigt es an.</li>
+            <li><strong>Zu prüfen</strong> gibt es in der Web-App: Lernen zeigt eine Zeile wie <strong>3 zu prüfen ›</strong>, und die Glocke meldet, wenn ein Mitglied etwas vorschlägt. Öffne einen Vorschlag, um ihn so zu sehen, wie ihn Mitglieder sehen würden. Bei einer Korrektur siehst du, was sich geändert hat, neben der Seite, wie sie jetzt ist. Dann <strong>Genehmigen</strong>, <strong>Erst bearbeiten</strong> oder <strong>Nicht diese</strong> mit einem Grund. Wenn du eine neue Seite genehmigst, kommt sie in Lernen und der Puls kündigt sie an. Ein Entwurf eines KI-Assistenten wartet, bis du <strong>Ich habe die Quellen geöffnet und sie sagen das.</strong> ankreuzt.</li>
+            <li>Auf jeder Seite: <strong>Bearbeiten</strong> ändert sie sofort, <strong>Stimmt noch</strong> bestätigt sie so, wie sie ist, und setzt <strong>Geprüft</strong> auf diesen Monat, und <strong>Als veraltet markieren</strong> oder <strong>Markierung entfernen</strong> setzt den bernsteinfarbenen Kasten oder nimmt ihn weg.</li>
+            <li><strong>Zu prüfen</strong> listet auch die Seiten, die seit einem Jahr niemand bestätigt hat, unter <strong>Seit einem Jahr nicht geprüft</strong>.</li>
+            <li>Um eine Seite zu entfernen, öffne Einstellungen: Wähle unter <strong>People &amp; Safety → Triage &amp; Moderation</strong> in der <strong>Type Filter</strong> der Beitragsliste <strong>Local knowledge</strong> und lösche sie.</li>
+        </ul>
+        <p>Auf dem Telefon kommt Zu prüfen mit einem späteren Update: Nutze dafür die Web-App.</p>
+        <h2>Etwas stimmt mit einer Seite nicht</h2>
+        <p>Tippe unten auf der Seite auf <strong>🚩 Melden</strong> und wähle den Grund, wie bei jedem Beitrag. Siehe „Ein Problem melden“. Die Leute, die deine Community betreuen, sehen es sich an, und ein Eigentümer oder Admin kann die Seite entfernen.</p>
+        <h2 class="guide-related">Related</h2>
+        <ul class="guide-list">
+            <li><a href="home.html"><strong>Startseite</strong><span>Was die Startseite ist, welche Karten sie auf dem Smartphone und im Web zeigt, wie man sie anordnet oder entfernt, Interessen wählen und Datenschutz beim Abmelden.</span></a></li>
+            <li><a href="the-pulse.html"><strong>Der Puls</strong><span>Was Nachbarn anderswo erstellen und teilen, gesammelt in einem Feed.</span></a></li>
+            <li><a href="browsing-the-market.html"><strong>Im Markt stöbern</strong><span>Angebote und Gesuche über Suche, Filter und Entfernung finden.</span></a></li>
+            <li><a href="reporting.html"><strong>Ein Problem melden</strong><span>Den Moderatoren deiner Community einen Beitrag, ein Event, einen Puls-Beitrag, ein Projekt oder einen Betrieb melden.</span></a></li>
+            <li><a href="admins-ai-assistants.html"><strong>Wenn Admins KI-Hilfe nutzen</strong><span>Was der KI-Assistent eines Eigentümers oder Admins über dich lesen kann, was er nie sieht und wer Daten erhält.</span></a></li>
+            <li><a href="gifts.html"><strong>Bohnen schenken</strong><span>Jemandem Bohnen ohne Gegenleistung senden.</span></a></li>
+        </ul>
+        <p class="guide-foot">The same guide is in the BeanPool app, and works there without a connection: open Settings, then "Help &amp; how it works" under BeanPool. Every other rule, guide and manual is in the <a href="../../help.html">Help Centre</a>. Guide version 9.</p>
+    </main>
+</body>
+</html>

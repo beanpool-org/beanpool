@@ -3,12 +3,12 @@
 // Extracted from apps/server/src/state-engine.ts.
 
 import type Database from 'better-sqlite3';
-import { freeTagsOf, parseReachPeers, pollOtherOption } from '@beanpool/core';
+import { freeTagsOf, parseReachPeers, photoFocusFromStored, pollOtherOption } from '@beanpool/core';
 
 type Db = Database.Database;
 
 import { rowToMember, type Member } from './members.js';
-import { seriesFieldsOf, type MarketplacePost } from './posts.js';
+import { itemFieldsOf, seriesFieldsOf, type MarketplacePost } from './posts.js';
 import type { Rating } from './social.js';
 import type { Message } from './messaging.js';
 
@@ -16,8 +16,9 @@ export interface Transaction {
     id: string;
     from: string;
     to: string;
-    amount: number;
-    taxFee?: number;
+    /** Whole hundredths (@beanpool/core hundredths.ts), as every money field here. */
+    amount_c: number;
+    fee_c?: number;
     memo: string;
     timestamp: string;
     authSigner?: string | null;
@@ -53,8 +54,8 @@ export interface Project {
     title: string;
     description: string | null;
     photos: string | null;
-    goal_amount: number;
-    current_amount: number;
+    goal_amount_c: number;
+    current_amount_c: number;
     deadline_at: string | null;
     status: string;
     /** When the unify migration made it an enterprise (apps/server db/unify-projects-migration.ts), or when it was made as one. */
@@ -68,7 +69,7 @@ export interface Project {
 
 export interface SyncAccount {
     publicKey: string;
-    balance: number;
+    balance_c: number;
     /** As the main server holds it: a standby's copy is its rows verbatim (null only for a row that has none). */
     lastUpdatedAt: string | null;
     lastDemurrageEpoch: number;
@@ -115,6 +116,10 @@ export interface SyncAbuseReport {
     requestConversationId?: string | null;
     /** A SHA-256 of the wording it handed over, folded, on a line long enough to compare. */
     requestWording?: string | null;
+    /** A report of one forum post (the server's engine/forum-moderation.ts). */
+    targetForumPostId?: string | null;
+    /** A reported person's home community, from another community (written by messages across communities X5). */
+    targetHome?: string | null;
 }
 
 export interface SyncCreatorChannel {
@@ -191,7 +196,7 @@ export interface SyncMarketplaceTransaction {
     sellerPubkey?: string;
     sellerPublicKey?: string;
     seller_pubkey?: string;
-    credits: number;
+    amount_c: number;
     hours: number | null;
     status: string;
     createdAt: string;
@@ -205,6 +210,11 @@ export interface SyncMarketplaceTransaction {
     disputeResolution?: string | null;
     disputeResolvedAt?: string | null;
     disputeResolvedBy?: string | null;
+    /** The standing deal this deal is a period of, and which period (schema.sql standing_deals). */
+    standingId?: string | null;
+    periodNo?: number | null;
+    /** A deal on an Offer priced for each one: 'each' (a number of them, in `hours`) or 'lot' (all of them). */
+    itemOption?: string | null;
     ratedByBuyer?: boolean;
     ratedBySeller?: boolean;
 }
@@ -226,8 +236,8 @@ export interface SyncSettlement {
     buyerHomeNode: string | null;
     sellerPubkey: string | null;
     postId: string | null;
-    amount: number;
-    fee: number;
+    amount_c: number;
+    fee_c: number;
     reservedUntil: string | null;
     state: string;
     receipt: string | null;
@@ -256,6 +266,8 @@ export interface SyncRecoveryShare {
     ephemeralPubkey: string | null;
     ssoLookupHash: string | null;
     ssoLookupSalt: string | null;
+    /** The keyed find hash a restore by sign-in finds the copy by (server engine/recovery-find.ts); absent from a main server before it. */
+    ssoFindHash?: string | null;
     kdfParams: string | null;
     generation: number;
     createdAt: string;
@@ -435,6 +447,17 @@ export interface SyncJoinRequest {
     inviteCode: string | null;
     decidedAt: string | null;
     updatedAt: string;
+    /**
+     * The post and the member whose link shared outside the knock came with (shared-listing door A3), or null; cleared
+     * with what the applicant sent. Absent from a main server older than them.
+     */
+    viaPostId?: string | null;
+    viaSharerPubkey?: string | null;
+    /**
+     * The applicant's posts on the worldwide forum and the proofs made of them (forums F11), as the JSON text the row keeps,
+     * or null; cleared with what the applicant sent. Absent from a main server older than them.
+     */
+    forumPosts?: string | null;
 }
 
 /**
@@ -530,6 +553,8 @@ export interface SyncCommunitySettings {
         confirmation?: string | null;
         known_floor?: string | null;
         credit_cap?: string | null;
+        voucher_budget?: string | null;
+        member_gift?: string | null;
         health_debt_line_pct?: string | null;
         health_quiet_days?: string | null;
         balance_rule_from?: string | null;
@@ -539,6 +564,16 @@ export interface SyncCommunitySettings {
         directory_promise?: string | null;
         /** Where members' copies go: `server` or `none`, or null for BeanPool's key vault, the default (apps/server config/recovery-copies.ts). */
         recovery_copies?: string | null;
+        /** Who decides a removal: `automatic`, `everyone` or `jury`, or null for the default (apps/server config/removal-decider.ts). */
+        removal_decider?: string | null;
+        /** The core settings confirmed and locked, `{ at, by }` as JSON text, or null for never (apps/server config/core-settings.ts). */
+        core_settings_lock?: string | null;
+        /** Whether members' locked contact lists are kept: `off`, or null for on, the default (apps/server config/contact-copies.ts). */
+        contact_copies?: string | null;
+        /** The owners' welcome for new members, plain text, or null for none, the default (apps/server config/community-welcome.ts). */
+        community_welcome?: string | null;
+        /** The owners' last reminder about credit waiting on a first Offer, `{ at, by, count }` as JSON text, or null for none (apps/server engine/gift-reminder.ts). */
+        gift_reminder?: string | null;
     };
     /** Fields of the `node_config` row's object: the service area and the directory's switches. */
     directory: {
@@ -548,6 +583,8 @@ export interface SyncCommunitySettings {
         publishContactEmail?: boolean;
         publishContactPhone?: boolean;
         publishHealth?: boolean;
+        /** The community's name beside its members' listings on the global community; left out by a main server from before it. */
+        publishListingsFromHere?: boolean;
         directoryPushIntervalHours?: number;
         /** The town or area a stranger's card names while the place is shared, or null for none (apps/server routes/community-card.ts). */
         areaName?: string | null;
@@ -582,6 +619,11 @@ export interface SyncDirectoryCommunity {
     closingOn?: string | null;
     /** How promptly the community answers requests to join ('week' | 'slow' | 'none'), or null. */
     answers?: 'week' | 'slow' | 'none' | null;
+    /**
+     * Whether its name and door are drawn beside its members' listings on the global community (list-on-global G5): false only
+     * where its push said so. Left out by a main server from before it: on.
+     */
+    listingsFromHere?: boolean;
 }
 
 /**
@@ -595,7 +637,7 @@ export interface SyncTreasuryOperator {
     role: string;
     grantedAt: string | null;
     grantedBy: string | null;
-    backing: number | null;
+    backing_c: number | null;
     autoPromotedAt: string | null;
 }
 
@@ -608,7 +650,7 @@ export interface SyncEnterprisePledge {
     id: string;
     keeper: string;
     enterprise: string;
-    amount: number;
+    amount_c: number;
     pledgedAt: string | null;
     releasedAt: string | null;
 }
@@ -628,7 +670,8 @@ export interface SyncPayload {
     conversations?: SyncConversation[];
     conversationParticipants?: SyncConversationParticipant[];
     messages?: Message[];
-    commonsBalance?: number;
+    /** The Commons pot, whole hundredths, exact. */
+    commonsBalance_c?: number;
     abuseReports?: SyncAbuseReport[];
     creatorChannels?: SyncCreatorChannel[];
     pulseItems?: SyncPulseItem[];
@@ -972,7 +1015,7 @@ function groupsWithPictures(db: Db, rows: any[]): SyncGroup[] {
 // directory is built from it too. The named fields beside it (the mute, the area, the visitor's mark, the owner's
 // delete, the board standing) are what a standby older than `standing` reads. This payload goes only to a standby
 // pulling with the replication token or the admin password (routes/backup.ts): the database's own trust. Never
-// `callsign_fold`: each server makes its own from the name (the server's db.ts migrateCallsignFold).
+// `callsign_fold`: each server makes its own from the name (installNameFold's triggers, names.ts).
 function memberOfRow(row: any, preferencesOf: ReadonlyMap<string, Record<string, string>>): Member {
     const { public_key: _key, updated_at: _stamp, callsign_fold: _fold, ...standing } = row;
     return {
@@ -998,7 +1041,7 @@ export function exportTreasuryOperators(db: Db): SyncTreasuryOperator[] {
             role: r.role,
             grantedAt: r.granted_at ?? null,
             grantedBy: r.granted_by ?? null,
-            backing: r.backing ?? null,
+            backing_c: r.backing_c ?? null,
             autoPromotedAt: r.auto_promoted_at ?? null,
         }));
     } catch {
@@ -1012,7 +1055,7 @@ function enterprisePledgeOfRow(r: any): SyncEnterprisePledge {
         id: r.id,
         keeper: r.keeper,
         enterprise: r.enterprise,
-        amount: r.amount,
+        amount_c: r.amount_c,
         pledgedAt: r.pledged_at ?? null,
         releasedAt: r.released_at ?? null,
     };
@@ -1054,7 +1097,7 @@ function postOfRow(row: any): MarketplacePost {
         category: row.category,
         title: row.title,
         description: row.description,
-        credits: row.credits,
+        price_c: row.price_c,
         priceType: row.price_type || 'fixed',
         authorPublicKey: row.author_pubkey,
         authorCallsign: '',
@@ -1080,6 +1123,9 @@ function postOfRow(row: any): MarketplacePost {
             ...(row.lend_terms != null ? { lendTerms: row.lend_terms } : {}),
             ...(row.replacement_value != null ? { replacementValue: row.replacement_value } : {}),
         } : {}),
+        // An Offer priced for each one: its count and price for all, as the main server holds them (apps/server engine/sync.ts
+        // postItems). None said is none.
+        ...itemFieldsOf(row),
         // The shop it is in, as the main server holds it (apps/server engine/sync.ts postShop): none said is none.
         ...(row.shop_id != null ? { shopId: row.shop_id } : {}),
         // When it was featured in its shop, as the main server holds it (apps/server engine/sync.ts postFeatured).
@@ -1093,11 +1139,22 @@ function postOfRow(row: any): MarketplacePost {
         ...(typeof row.tags === 'string' && row.tags ? { tags: row.tags.split(' ').filter(Boolean) } : {}),
         // The tags its author typed, as the main server holds them (apps/server engine/sync.ts postFreeTags): none said is none.
         ...(freeTagsOf(row.free_tags).length > 0 ? { freeTags: freeTagsOf(row.free_tags) } : {}),
+        // Each photo's focus, as the main server holds it (apps/server engine/sync.ts postPhotoFocus): none said is none.
+        ...(photoFocusFromStored(row.photo_focus) ? { photoFocus: photoFocusFromStored(row.photo_focus)! } : {}),
         // A member's copy from their own community, as the main server holds it (apps/server engine/sync.ts postShownFrom).
         ...(row.shown_from_host != null ? { shownFromHost: row.shown_from_host } : {}),
         ...(row.shown_from_post_id != null ? { shownFromPostId: row.shown_from_post_id } : {}),
         ...(row.shown_price != null ? { shownPrice: row.shown_price } : {}),
         ...(row.shown_takes_questions === 1 ? { shownTakesQuestions: 1 } : {}),
+        // A knowledge post's own columns, as the main server holds them (apps/server engine/sync.ts postKnowledge): every one
+        // of them, verbatim, on a knowledge post only.
+        ...(row.type === 'knowledge' ? {
+            knowledgeColumns: {
+                sources: row.knowledge_sources ?? null, place: row.knowledge_place ?? null, lang: row.knowledge_lang ?? null,
+                checkedAt: row.knowledge_checked_at ?? null, outdatedAt: row.knowledge_outdated_at ?? null,
+                outdatedNote: row.knowledge_outdated_note ?? null, helped: Number(row.knowledge_helped) || 0,
+            },
+        } : {}),
         // This server's search words for it (synonyms included), so a standby's search finds what this one's does.
         searchKeywords: row.search_keywords ?? '',
         createdBy: row.created_by ?? undefined,
@@ -1155,7 +1212,7 @@ function ratingOfRow(r: any): Rating {
 function accountOfRow(row: any): SyncAccount {
     return {
         publicKey: row.public_key,
-        balance: row.balance,
+        balance_c: row.balance_c,
         lastUpdatedAt: row.last_updated_at ?? null,
         lastDemurrageEpoch: row.last_demurrage_epoch,
     };
@@ -1166,10 +1223,10 @@ function transactionOfRow(row: any): Transaction {
         id: row.id,
         from: row.from_pubkey,
         to: row.to_pubkey,
-        amount: row.amount,
+        amount_c: row.amount_c,
         // The Commons' fee on the trade and the project it belongs to, so a standby's trades are these ones (the grant cap
         // counts the fees, decisions-engine.ts commonsGrantCap).
-        taxFee: row.tax_fee ?? 0,
+        fee_c: row.fee_c ?? 0,
         projectId: row.project_id ?? null,
         memo: row.memo || '',
         timestamp: row.timestamp,
@@ -1199,7 +1256,7 @@ function marketplaceTransactionOfRow(row: any, ratingTxKeys: ReadonlySet<string>
         sellerPubkey: row.seller_pubkey,
         sellerPublicKey: row.seller_pubkey,
         seller_pubkey: row.seller_pubkey,
-        credits: row.credits,
+        amount_c: row.amount_c,
         hours: row.hours,
         status: row.status,
         createdAt: row.created_at,
@@ -1209,6 +1266,9 @@ function marketplaceTransactionOfRow(row: any, ratingTxKeys: ReadonlySet<string>
         disputeResolution: row.dispute_resolution ?? null,
         disputeResolvedAt: row.dispute_resolved_at ?? null,
         disputeResolvedBy: row.dispute_resolved_by ?? null,
+        standingId: row.standing_id ?? null,
+        periodNo: row.period_no ?? null,
+        itemOption: row.item_option ?? null,
         ratedByBuyer: ratingTxKeys.has(`${row.id}|${row.buyer_pubkey}`),
         ratedBySeller: ratingTxKeys.has(`${row.id}|${row.seller_pubkey}`),
     };
@@ -1285,6 +1345,8 @@ function abuseReportOfRow(row: any): SyncAbuseReport {
         disclosure: row.disclosure ?? null,
         requestConversationId: row.request_conversation_id ?? null,
         requestWording: row.request_wording ?? null,
+        targetForumPostId: row.target_forum_post_id ?? null,
+        targetHome: row.target_home ?? null,
     };
 }
 
@@ -1346,6 +1408,7 @@ function recoveryShareOfRow(row: any): SyncRecoveryShare {
         ephemeralPubkey: row.ephemeral_pubkey ?? null,
         ssoLookupHash: row.sso_lookup_hash ?? null,
         ssoLookupSalt: row.sso_lookup_salt ?? null,
+        ssoFindHash: row.sso_find_hash ?? null,
         kdfParams: row.kdf_params ?? null,
         generation: row.generation,
         createdAt: row.created_at,
@@ -1362,8 +1425,8 @@ function settlementOfRow(row: any): SyncSettlement {
         buyerHomeNode: row.buyer_home_node ?? null,
         sellerPubkey: row.seller_pubkey ?? null,
         postId: row.post_id ?? null,
-        amount: row.amount,
-        fee: row.fee ?? 0,
+        amount_c: row.amount_c,
+        fee_c: row.fee_c ?? 0,
         reservedUntil: row.reserved_until ?? null,
         state: row.state,
         receipt: row.receipt ?? null,
@@ -1482,6 +1545,9 @@ function directoryCommunityOfRow(r: any): SyncDirectoryCommunity {
         acceptingKnocks: r.accepting_knocks === 1 ? true : r.accepting_knocks === 0 ? false : null,
         closingOn: r.closing_on ?? null,
         answers: r.answers ?? null,
+        // Never NULL here (the server's schema.sql: an unlisted row, and one from before the column, hold 1), so the
+        // standby stores what this server stores and the two hash the table the same.
+        listingsFromHere: r.listings_from_here !== 0,
     };
 }
 
@@ -1506,6 +1572,9 @@ function joinRequestOfRow(r: any): SyncJoinRequest {
         inviteCode: r.invite_code ?? null,
         decidedAt: r.decided_at ?? null,
         updatedAt: r.updated_at,
+        viaPostId: r.via_post_id ?? null,
+        viaSharerPubkey: r.via_sharer_pubkey ?? null,
+        forumPosts: r.forum_posts ?? null,
     };
 }
 
@@ -1649,7 +1718,9 @@ export function exportSyncState(
             : db.prepare(`SELECT * FROM ${table}`).all() as any[];
 
     // Each member's preferences (holiday, notification settings, reminder defaults) travel with their row, in one query:
-    // every writer moves the member's updated_at, so a delta that carries a change carries the member (design G2b).
+    // every writer moves the member's updated_at, so a delta that carries a change carries the member (design G2b). All
+    // but one: the server's engine/asked-push.ts writes its daily stamp alone, so a standby takes that stamp only with the
+    // row's next change or a whole copy (a standby promoted that day may send one more of that push).
     const preferencesOf = new Map<string, Record<string, string>>();
     try {
         const prefRows = (delta
@@ -1842,9 +1913,9 @@ export function exportSyncState(
         conversations,
         conversationParticipants,
         messages,
-        // EXACT, not rounded to 2dp: a replica that loads a rounded pot cannot balance against the
-        // primary's books, and after promotion it would reverse trades using a figure it never held.
-        commonsBalance,
+        // EXACT whole hundredths: a replica that loads another pot cannot balance against the primary's books, and after
+        // promotion it would reverse trades using a figure it never held.
+        commonsBalance_c: commonsBalance,
         abuseReports,
         creatorChannels,
         pulseItems,

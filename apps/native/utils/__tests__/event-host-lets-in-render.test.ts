@@ -39,6 +39,7 @@ vi.mock('react-native', () => {
 });
 vi.mock('react-native-keyboard-controller', () => ({
     KeyboardAvoidingView: ({ children }: { children?: unknown }) => createElement('div', { 'data-kav': 'padding' }, children as any),
+    KeyboardAwareScrollView: ({ children, keyboardShouldPersistTaps }: { children?: unknown; keyboardShouldPersistTaps?: string }) => createElement('div', { 'data-kav': 'scroll', 'data-taps': keyboardShouldPersistTaps }, children as any),
 }));
 vi.mock('expo-router', () => ({ router: { canGoBack: () => false, back: vi.fn(), replace: vi.fn(), push: vi.fn() } }));
 vi.mock('react-native-safe-area-context', () => ({ useSafeAreaInsets: () => ({ top: 24, bottom: 0, left: 0, right: 0 }) }));
@@ -56,9 +57,12 @@ vi.mock('../db', () => ({
 }));
 vi.mock('../haptics', () => ({ hapticTick: () => {} }));
 vi.mock('../../components/PhotoCarousel', () => ({ PhotoCarousel: () => null }));
+// The page draws the photo viewer (a Modal with a close icon) only while a photo is open; the icon library cannot load outside a device.
+vi.mock('@expo/vector-icons', () => ({ MaterialCommunityIcons: () => null }));
+vi.mock('../../components/MemberAvatar', () => ({ MemberAvatar: () => createElement('span', { 'data-avatar': 'true' }) }));
 vi.mock('../../components/EventCard', () => ({ EVENT_ACCENT: '#0a7' }));
 vi.mock('../../components/NewEventModal', () => ({ NewEventModal: () => null }));
-vi.mock('../../components/EventExtras', () => ({ EventReminder: () => null, EventShareAndCalendar: () => null }));
+vi.mock('../../components/EventExtras', () => ({ useEventReminderChoice: () => ({ supported: true, offsets: null, defaults: [1440], marketplaceOn: true, known: false, setOffsets: () => {}, setUnsupported: () => {} }), EventReminder: () => null, EventShareAndCalendar: () => null }));
 
 import { EventDetail } from '../../components/EventDetail';
 
@@ -82,27 +86,27 @@ describe('a member, where the host lets people in (drawn)', () => {
         await draw({ ...base, eventHostLetsIn: true, myRsvp: null, myLetIn: null });
         expect(host.textContent).toContain('The host lets people in. Tap Going, and the note and the chat open once they do.');
         expect(host.textContent).not.toContain(NOTE);
-        expect(button('Open event chat')).toBeUndefined();
+        expect(button('Chat with people going')).toBeUndefined();
     });
     it('Going and waiting: the waiting words, and the chat entry disabled with its own words', async () => {
         await draw({ ...base, eventHostLetsIn: true, myRsvp: 'going', myLetIn: false });
         expect(host.textContent).toContain("You're going. The host hasn't let you in yet: the note and the chat open when they do.");
         const entry = button('Chat opens when the host lets you in.');
         expect(entry?.getAttribute('aria-disabled')).toBe('true');
-        expect(button('Open event chat')).toBeUndefined();
+        expect(button('Chat with people going')).toBeUndefined();
         expect(host.textContent).not.toContain('Only the host and people going');
         expect(host.textContent).not.toContain(NOTE);
     });
     it('let in: the note and the chat, no waiting words', async () => {
         await draw({ ...base, eventHostLetsIn: true, myRsvp: 'going', myLetIn: true, eventPrivateNote: NOTE });
         expect(host.textContent).toContain(NOTE);
-        expect(button('Open event chat')).toBeTruthy();
+        expect(button('Chat with people going')).toBeTruthy();
         expect(host.textContent).not.toContain("hasn't let you in");
     });
     it('where the host does not let people in, Going opens it as before', async () => {
         await draw({ ...base, myRsvp: 'going', eventPrivateNote: NOTE });
         expect(host.textContent).toContain(NOTE);
-        expect(button('Open event chat')).toBeTruthy();
+        expect(button('Chat with people going')).toBeTruthy();
         expect(host.textContent).not.toContain('The host lets people in');
     });
 });

@@ -4,8 +4,8 @@
  * of #2565, finding 8): app/(tabs)/market.tsx rendered for real in each of its three views, and Home's Market row
  * (components/home/HomeCardBodies.tsx MarketBody). A banner fails when the connection is weak, or when the phone holds a
  * URL from before the enterprise replaced or took it down (its key is bound to the photo as it is now). A listing's own
- * photo that fails is healed as before: its listing is read again (utils/photo-refresh.ts), and the tile does not take
- * its place. React Native's host components are plain tags; expo-image's Image is an <img> that carries its URL and its
+ * photo that fails is healed as before: its listing is read again (utils/photo-refresh.ts), and it draws the photo's own
+ * URL before the tile takes its place (card-photo-retry). React Native's host components are plain tags; expo-image's Image is an <img> that carries its URL and its
  * onError, so the test makes it fail as a phone does. The node is the net-spy stand-in for utils/db (market-words-render).
  */
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
@@ -87,7 +87,7 @@ vi.mock('@react-native-async-storage/async-storage', () => ({
 vi.mock('@expo/vector-icons', () => ({ MaterialCommunityIcons: ({ name }: { name: string }) => createElement('i', { 'data-icon': name }) }));
 // The picture as a phone draws it: its URL, and what it does when the picture will not load.
 vi.mock('expo-image', () => ({
-    Image: ({ source, onError }: { source?: { uri?: string }; onError?: () => void }) => createElement('img', { 'data-src': source?.uri, onError }),
+    Image: ({ source, onError, onLoad }: { source?: { uri?: string }; onError?: () => void; onLoad?: () => void }) => createElement('img', { 'data-src': source?.uri, onError, onLoad }),
 }));
 vi.mock('expo-linear-gradient', () => ({ LinearGradient: ({ children }: { children?: unknown }) => createElement('div', null, children as any) }));
 vi.mock('expo-haptics', () => ({ impactAsync: async () => {}, notificationAsync: async () => {}, selectionAsync: async () => {}, ImpactFeedbackStyle: {}, NotificationFeedbackType: {} }));
@@ -150,17 +150,17 @@ const JAM_PHOTO = `${NODE}/api/marketplace/posts/p-jam/photos/0?v=1791608803169&
 const POSTS = [
     {
         id: 'p-bread', type: 'offer', status: 'active', title: 'Sourdough from the bakery', description: 'Daily', category: 'food',
-        author_pubkey: 'bakery-key', author_callsign: 'Valley Bakery', author_energy_cycled: 0, credits: 5, price_type: 'fixed',
+        author_pubkey: 'bakery-key', author_callsign: 'Valley Bakery', author_energy_cycled: 0, price_c: 500, price_type: 'fixed',
         photos: [], authorBannerUrl: BANNER, created_at: iso(now - 60_000),
     },
     {
         id: 'p-jam', type: 'offer', status: 'active', title: 'Plum jam jars', description: 'Homemade', category: 'food',
-        author_pubkey: 'kofi-key', author_callsign: 'Kofi', author_energy_cycled: 0, credits: 3, price_type: 'fixed',
+        author_pubkey: 'kofi-key', author_callsign: 'Kofi', author_energy_cycled: 0, price_c: 300, price_type: 'fixed',
         photos: [JAM_PHOTO], created_at: iso(now - 120_000),
     },
     {
         id: 'p-ladder', type: 'need', status: 'active', title: 'Borrow a long ladder', description: 'Gutters', category: 'tools',
-        author_pubkey: 'mia-key', author_callsign: 'Mia', author_energy_cycled: 0, credits: 2, price_type: 'fixed',
+        author_pubkey: 'mia-key', author_callsign: 'Mia', author_energy_cycled: 0, price_c: 200, price_type: 'fixed',
         photos: [], created_at: iso(now - 180_000),
     },
 ];
@@ -208,6 +208,11 @@ async function failToLoad(img: HTMLImageElement | null) {
     await act(async () => { img!.dispatchEvent(new Event('error')); });
     await settle(2);
 }
+async function loads(img: HTMLImageElement | null) {
+    expect(img).not.toBeNull();
+    await act(async () => { img!.dispatchEvent(new Event('load')); });
+    await settle(2);
+}
 
 describe("the Market's cards: a banner that will not load gives way to the tile", () => {
     // The Market opens in list view; its view button goes list → grid → compact.
@@ -223,20 +228,28 @@ describe("the Market's cards: a banner that will not load gives way to the tile"
         // The enterprise's listing draws its banner, not the tile.
         const bread = pictureOf(cardOf('Sourdough from the bakery'));
         expect(bread?.getAttribute('data-src')).toBe(BANNER);
-        expect(tileOf(cardOf('Sourdough from the bakery'))).toBeNull();
+        // card-photo-blank: the tile holds the slot until the picture has drawn, never an empty slot.
+        expect(tileOf(cardOf('Sourdough from the bakery'))).not.toBeNull();
         // It will not load: the tile takes its place, and nothing is read again (a banner is no listing photo).
         await failToLoad(bread);
         expect(pictureOf(cardOf('Sourdough from the bakery'))).toBeNull();
         expect(tileOf(cardOf('Sourdough from the bakery'))).not.toBeNull();
         expect(healed.calls).toEqual([]);
 
-        // A listing's own photo that will not load is healed by its own URL, and stays a picture, as before.
+        // A listing's own photo that will not load is healed by its own URL, then draws the photo's own URL (the small copy
+        // failed, the detail screen's photo may not), and only when that fails too does the tile take its place.
         const jam = pictureOf(cardOf('Plum jam jars'));
         expect(jam?.getAttribute('data-src')).toBe(`${JAM_PHOTO}&size=thumb2`);
         await failToLoad(jam);
         expect(healed.calls).toEqual([['p-jam', JAM_PHOTO]]);
-        expect(pictureOf(cardOf('Plum jam jars'))).not.toBeNull();
-        expect(tileOf(cardOf('Plum jam jars'))).toBeNull();
+        // card-photo-blank: the small copy is asked once more past every cache before the photo's own URL.
+        expect(pictureOf(cardOf('Plum jam jars'))?.getAttribute('data-src')).toBe(`${JAM_PHOTO}&size=thumb2&retry=1`);
+        await failToLoad(pictureOf(cardOf('Plum jam jars')));
+        expect(pictureOf(cardOf('Plum jam jars'))?.getAttribute('data-src')).toBe(JAM_PHOTO);
+        expect(tileOf(cardOf('Plum jam jars'))).not.toBeNull();
+        await failToLoad(pictureOf(cardOf('Plum jam jars')));
+        expect(pictureOf(cardOf('Plum jam jars'))).toBeNull();
+        expect(tileOf(cardOf('Plum jam jars'))).not.toBeNull();
 
         // And a listing with neither draws its tile.
         expect(pictureOf(cardOf('Borrow a long ladder'))).toBeNull();
@@ -246,8 +259,8 @@ describe("the Market's cards: a banner that will not load gives way to the tile"
 
 describe("Home's Market row: a banner that will not load gives way to the tile", () => {
     const items: HomeMarketItem[] = [
-        { id: 'h-bread', type: 'offer', title: 'Sourdough from the bakery', category: 'food', credits: 5, photoUrl: null, bannerUrl: '/api/shops/shop-1/photo?v=ref1&k=Yq' },
-        { id: 'h-tools', type: 'need', title: 'Borrow a long ladder', category: 'tools', credits: 2, photoUrl: null },
+        { id: 'h-bread', type: 'offer', title: 'Sourdough from the bakery', category: 'food', price_c: 500, photoUrl: null, bannerUrl: '/api/shops/shop-1/photo?v=ref1&k=Yq' },
+        { id: 'h-tools', type: 'need', title: 'Borrow a long ladder', category: 'tools', price_c: 200, photoUrl: null },
     ];
     const body = (list = items) => createElement(MarketBody, { items: list, examples: false, nodeUrl: NODE, showsBeans: true, colors: lightColors, onSeeAll: () => {} });
     const row = (id: string) => host.querySelector(`[data-testid="home-market-${id}"]`) as HTMLElement;
@@ -256,7 +269,8 @@ describe("Home's Market row: a banner that will not load gives way to the tile",
         await show(body());
         const img = row('h-bread').querySelector<HTMLImageElement>('img[data-src]');
         expect(img?.getAttribute('data-src')).toBe(`${NODE}/api/shops/shop-1/photo?v=ref1&k=Yq`);
-        expect(row('h-bread').querySelector('[data-testid="category-tile"]')).toBeNull();
+        // card-photo-blank: the tile holds the slot until the picture has drawn.
+        expect(row('h-bread').querySelector('[data-testid="category-tile"]')).not.toBeNull();
         await failToLoad(img);
         expect(row('h-bread').querySelector('img[data-src]')).toBeNull();
         expect(row('h-bread').querySelector('[data-testid="category-tile"]')).not.toBeNull();
@@ -264,6 +278,23 @@ describe("Home's Market row: a banner that will not load gives way to the tile",
         // The enterprise put a new banner up: the next answer's URL is drawn.
         await show(body([{ ...items[0], bannerUrl: '/api/shops/shop-1/photo?v=ref2&k=Zz' }, items[1]]));
         expect(row('h-bread').querySelector('img[data-src]')?.getAttribute('data-src')).toBe(`${NODE}/api/shops/shop-1/photo?v=ref2&k=Zz`);
+        await loads(row('h-bread').querySelector<HTMLImageElement>('img[data-src]'));
+        expect(row('h-bread').querySelector('[data-testid="category-tile"]')).toBeNull();
         expect(row('h-tools').querySelector('[data-testid="category-tile"]')).not.toBeNull();
+    });
+
+    it("steps a listing's own photo down: the small copy, once more past every cache, then the photo's own URL, then the tile", async () => {
+        const photoUrl = '/api/marketplace/posts/h-jam/photos/0?v=1&k=Kk';
+        await show(body([{ id: 'h-jam', type: 'offer', title: 'Plum jam jars', category: 'food', price_c: 300, photoUrl }]));
+        const picture = () => row('h-jam').querySelector<HTMLImageElement>('img[data-src]');
+        expect(picture()?.getAttribute('data-src')).toBe(`${NODE}${photoUrl}&size=thumb2`);
+        await failToLoad(picture());
+        expect(picture()?.getAttribute('data-src')).toBe(`${NODE}${photoUrl}&size=thumb2&retry=1`);
+        await failToLoad(picture());
+        expect(picture()?.getAttribute('data-src')).toBe(`${NODE}${photoUrl}`);
+        expect(row('h-jam').querySelector('[data-testid="category-tile"]')).not.toBeNull();
+        await failToLoad(picture());
+        expect(picture()).toBeNull();
+        expect(row('h-jam').querySelector('[data-testid="category-tile"]')).not.toBeNull();
     });
 });

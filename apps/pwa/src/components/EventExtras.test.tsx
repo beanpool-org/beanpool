@@ -3,6 +3,15 @@ import { describe, it, expect, vi, beforeEach } from 'vitest';
 import { EventDetail } from './EventCard';
 import { YourEvents } from './YourEvents';
 import * as api from '../lib/api';
+import * as features from '../lib/features';
+
+vi.mock('../lib/features', async () => {
+    const actual = await vi.importActual('../lib/features');
+    return {
+        ...actual,
+        useCommunityInfo: vi.fn(),
+    };
+});
 
 vi.mock('../lib/api', async () => {
     const actual = await vi.importActual('../lib/api');
@@ -15,7 +24,14 @@ vi.mock('../lib/api', async () => {
         setEventReminder: vi.fn(async () => ({ success: true })),
         getNotificationPreferences: vi.fn(async () => ({})),
         getNodeApiUrl: () => 'https://mullum.beanpool.org',
+        myNodeRoleOnce: vi.fn(async () => null),
     };
+});
+
+// The real Invite and share button needs a key; this file's identity stands in for it.
+vi.mock('../lib/identity', async () => {
+    const actual = await vi.importActual('../lib/identity');
+    return { ...actual, loadIdentity: vi.fn(async () => ({ publicKey: 'me-pk', privateKey: 'priv', callsign: 'Me', createdAt: '2026-09-27T00:00:00.000Z' })) };
 });
 
 const HOUR = 60 * 60 * 1000;
@@ -45,6 +61,7 @@ function notFound(): Error {
 }
 
 beforeEach(() => {
+    vi.mocked(features.useCommunityInfo).mockReturnValue({ features: { door: 'members' } } as any);
     vi.mocked(api.getMyEvents).mockReset().mockResolvedValue([]);
     vi.mocked(api.setEventReminder).mockReset().mockResolvedValue({ success: true } as any);
     vi.mocked(api.getNotificationPreferences).mockReset().mockResolvedValue({} as any);
@@ -64,9 +81,10 @@ describe('"Your events" (decision 1)', () => {
         expect(cards).toHaveLength(2);
         expect(within(cards[0]).getByRole('button', { name: /Open event/ }).textContent).toContain('Working bee at the hall');
         expect(within(cards[1]).getByRole('button', { name: /Open event/ }).textContent).toContain('Seed swap');
-        // The viewer's own RSVP is on the filled button, from the row the node sent.
-        expect(within(cards[0]).getByRole('button', { name: 'Going ✓' })).toHaveAttribute('aria-pressed', 'true');
-        expect(within(cards[1]).getByRole('button', { name: 'Interested ✓' })).toHaveAttribute('aria-pressed', 'true');
+        // The viewer's own RSVP is shown as text on the card (Marty, 4 Nov 2026: cards open, pages act), from the row the node sent.
+        expect(within(cards[0]).getByTestId('event-my-answer')).toHaveTextContent('Going ✓');
+        expect(within(cards[1]).getByTestId('event-my-answer')).toHaveTextContent('Interested ✓');
+        for (const card of cards) expect(within(card).getAllByRole('button')).toHaveLength(1);
     });
 
     it('never claims nobody is going: this route carries no counts, so the card leaves the line out', async () => {
@@ -181,24 +199,6 @@ describe('"Remind me" on an event (decision 2)', () => {
         await waitFor(() => expect(screen.queryByTestId('event-reminder')).toBeNull());
     });
 
-    it('disappears on a node that has no such route, rather than showing an error (decision 7)', async () => {
-        vi.mocked(api.getMyEvents).mockRejectedValue(notFound());
-        render(<EventDetail post={event} identity={identity} />);
-        await waitFor(() => expect(api.getMyEvents).toHaveBeenCalled());
-        expect(screen.queryByTestId('event-reminder')).toBeNull();
-    });
-
-    it('takes itself away if the save is the thing that finds the older node', async () => {
-        vi.mocked(api.getMyEvents).mockResolvedValue([mine({ reminderOffsets: null })]);
-        vi.mocked(api.setEventReminder).mockRejectedValue(notFound());
-        render(<EventDetail post={event} identity={identity} />);
-        await screen.findByTestId('event-reminder');
-        fireEvent.click(screen.getByTestId('event-reminder-change'));
-        fireEvent.click(screen.getByTestId('event-reminder-save'));
-        await waitFor(() => expect(screen.queryByTestId('event-reminder')).toBeNull());
-        expect(screen.queryByRole('alert')).toBeNull();
-    });
-
     it('says so when a save fails for any other reason', async () => {
         vi.mocked(api.getMyEvents).mockResolvedValue([mine({ reminderOffsets: null })]);
         vi.mocked(api.setEventReminder).mockRejectedValue(new Error('You are not going to this event.'));
@@ -213,12 +213,15 @@ describe('"Remind me" on an event (decision 2)', () => {
 describe('Share and Add to calendar (decisions 3 and 4)', () => {
     const LINK = 'https://mullum.beanpool.org/?post=ev-1';
     const TEXT = `Working bee at the hall\nSAT 28 SEP · 9:00–12:00\nBindarrabi Hall\n${LINK}`;
+    // Share is ONE button (DESIGN-detail-pages-fable.md §2.5, slice DW2): the ways are the items of the menu it opens.
+    const openShare = () => fireEvent.click(screen.getByTestId('event-share'));
+    const shareWithMembers = () => { openShare(); fireEvent.click(screen.getByTestId('share-members-button')); };
 
     it('hands the title, when, where and the link to the share sheet', async () => {
         const share = vi.fn(async () => {});
         Object.defineProperty(navigator, 'share', { value: share, configurable: true, writable: true });
         render(<EventDetail post={event} identity={identity} />);
-        fireEvent.click(screen.getByTestId('event-share'));
+        shareWithMembers();
         await waitFor(() => expect(share).toHaveBeenCalledWith({ title: 'Working bee at the hall', text: TEXT, url: LINK }));
         delete (navigator as any).share;
     });
@@ -228,7 +231,7 @@ describe('Share and Add to calendar (decisions 3 and 4)', () => {
         const writeText = vi.fn(async () => {});
         Object.defineProperty(navigator, 'clipboard', { value: { writeText }, configurable: true, writable: true });
         render(<EventDetail post={event} identity={identity} />);
-        fireEvent.click(screen.getByTestId('event-share'));
+        shareWithMembers();
         await waitFor(() => expect(writeText).toHaveBeenCalledWith(TEXT));
         expect(await screen.findByTestId('event-share-note')).toHaveTextContent('Link copied.');
     });
@@ -239,7 +242,7 @@ describe('Share and Add to calendar (decisions 3 and 4)', () => {
         const writeText = vi.fn(async () => {});
         Object.defineProperty(navigator, 'clipboard', { value: { writeText }, configurable: true, writable: true });
         render(<EventDetail post={event} identity={identity} />);
-        fireEvent.click(screen.getByTestId('event-share'));
+        shareWithMembers();
         await waitFor(() => expect((navigator as any).share).toHaveBeenCalled());
         expect(writeText).not.toHaveBeenCalled();
         expect(screen.queryByTestId('event-share-note')).toBeNull();
@@ -347,5 +350,73 @@ describe('Share and Add to calendar (decisions 3 and 4)', () => {
         expect(screen.queryByTestId('event-add-google-calendar')).toBeNull();
         expect(document.activeElement).toBe(trigger);
         open.mockRestore();
+    });
+
+    it('the Share row on an event gets the share-says line, under Share with members in the menu', () => {
+        render(<EventDetail post={event} identity={identity} />);
+        // Before the tap: one Share button, and none of the sentences on the page.
+        expect(screen.queryByTestId('event-share-members-note')).toBeNull();
+        openShare();
+        const note = screen.getByTestId('event-share-members-note');
+        expect(note).toBeInTheDocument();
+        expect(note).toHaveTextContent('This link opens for members only.');
+        expect(screen.getByTestId('share-members-button')).toContainElement(note);
+    });
+
+    it('the event Share row says "event" (not "listing") under Share outside', () => {
+        vi.mocked(features.useCommunityInfo).mockReturnValue({ features: { door: 'members', shareOutside: true, knocks: true } } as any);
+        render(<EventDetail post={event} identity={identity} />);
+        openShare();
+        const line = screen.getByTestId('share-outside-line');
+        expect(line).toHaveTextContent('Anyone with the link can read this event for 7 days, without names or faces, then ask to join. You can stop it any time.');
+        expect(line.textContent).not.toMatch(/listing/);
+        expect(screen.queryByTestId('share-outside-privacy')).toBeNull();
+    });
+
+    it('where only admins invite, an event row says nothing until the role is known, and nothing if it could not be read', async () => {
+        vi.mocked(features.useCommunityInfo).mockReturnValue({ features: { door: 'admins', shareOutside: false } } as any);
+        vi.mocked(api.myNodeRoleOnce).mockResolvedValue(undefined);
+        render(<EventDetail post={event} identity={identity} />);
+        openShare();
+        await waitFor(() => expect(api.myNodeRoleOnce).toHaveBeenCalled());
+        // Read open: the menu is there, with Share with members alone in it, and no line under it.
+        expect(screen.getByTestId('share-members-button')).toBeInTheDocument();
+        expect(screen.queryByTestId('event-share-members-note')).toBeNull();
+        vi.mocked(api.myNodeRoleOnce).mockResolvedValue(null);
+    });
+
+    it('one flow: a member who may invite sees exactly ONE invite action on an event, and the line', async () => {
+        vi.mocked(features.useCommunityInfo).mockReturnValue({ features: { door: 'members', shareOutside: false } } as any);
+        render(<EventDetail post={event} identity={identity} />);
+        openShare();
+        await screen.findByTestId('invite-and-share-button');
+        expect(screen.getAllByTestId('invite-and-share-button')).toHaveLength(1);
+        expect(screen.queryByTestId('invite-someone-button')).toBeNull();
+        expect(screen.queryByText('Invite someone')).toBeNull();
+        expect(screen.getByTestId('event-share-members-note')).toHaveTextContent('This link opens for members only.');
+    });
+
+    it('one flow: an event row where only admins invite and the member is none has the line and no invite action', async () => {
+        vi.mocked(features.useCommunityInfo).mockReturnValue({ features: { door: 'admins', shareOutside: false } } as any);
+        vi.mocked(api.myNodeRoleOnce).mockResolvedValue(null);
+        render(<EventDetail post={event} identity={identity} />);
+        openShare();
+        await waitFor(() => expect(screen.getByTestId('event-share-members-note')).toHaveTextContent('only admins invite here'));
+        await new Promise(r => setTimeout(r, 30));
+        expect(screen.queryByTestId('invite-and-share-button')).toBeNull();
+        expect(screen.queryByTestId('invite-someone-button')).toBeNull();
+    });
+
+    it('one flow: an unknown role on an admins-only community shows no invite action', async () => {
+        vi.mocked(features.useCommunityInfo).mockReturnValue({ features: { door: 'admins', shareOutside: false } } as any);
+        vi.mocked(api.myNodeRoleOnce).mockResolvedValue(undefined);
+        render(<EventDetail post={event} identity={identity} />);
+        openShare();
+        await waitFor(() => expect(api.myNodeRoleOnce).toHaveBeenCalled());
+        await new Promise(r => setTimeout(r, 30));
+        expect(screen.getByTestId('share-members-button')).toBeInTheDocument();
+        expect(screen.queryByTestId('invite-and-share-button')).toBeNull();
+        expect(screen.queryByTestId('event-share-members-note')).toBeNull();
+        vi.mocked(api.myNodeRoleOnce).mockResolvedValue(null);
     });
 });

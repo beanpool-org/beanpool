@@ -39,7 +39,7 @@ vi.mock('react-native', () => {
 });
 vi.mock('@react-native-community/datetimepicker', () => ({ default: () => createElement('span', { 'data-testid': 'date-picker' }) }));
 vi.mock('react-native-keyboard-controller', () => ({
-    KeyboardAvoidingView: ({ children }: { children?: unknown }) => createElement('div', null, children as any),
+    KeyboardAvoidingView: ({ children }: { children?: unknown }) => createElement('div', null, children as any), KeyboardAwareScrollView: ({ children }: { children?: unknown }) => createElement('div', null, children as any), KeyboardStickyView: ({ children }: { children?: unknown }) => createElement('div', null, children as any),
 }));
 vi.mock('expo-router', () => ({ router: { canGoBack: () => false, back: vi.fn(), replace: vi.fn(), push: vi.fn() } }));
 vi.mock('react-native-safe-area-context', () => ({ useSafeAreaInsets: () => ({ top: 24, bottom: 0, left: 0, right: 0 }) }));
@@ -64,10 +64,13 @@ vi.mock('../db', () => ({
 }));
 vi.mock('../haptics', () => ({ hapticTick: () => {} }));
 vi.mock('../../components/PhotoCarousel', () => ({ PhotoCarousel: () => null }));
+// The page draws the photo viewer (a Modal with a close icon) only while a photo is open; the icon library cannot load outside a device.
+vi.mock('@expo/vector-icons', () => ({ MaterialCommunityIcons: () => null }));
+vi.mock('../../components/MemberAvatar', () => ({ MemberAvatar: () => createElement('span', { 'data-avatar': 'true' }) }));
 vi.mock('../../components/EventCard', () => ({ EVENT_ACCENT: '#0a7' }));
 const copies = vi.hoisted(() => [] as any[]);
 vi.mock('../../components/NewEventModal', () => ({ NewEventModal: (p: any) => { if (p.prefill) copies.push(p.prefill); return null; } }));
-vi.mock('../../components/EventExtras', () => ({ EventReminder: () => null, EventShareAndCalendar: () => null }));
+vi.mock('../../components/EventExtras', () => ({ useEventReminderChoice: () => ({ supported: true, offsets: null, defaults: [1440], marketplaceOn: true, known: false, setOffsets: () => {}, setUnsupported: () => {} }), EventReminder: () => null, EventShareAndCalendar: () => null }));
 
 import { setLanguage } from '@beanpool/core';
 import { EventDetail } from '../../components/EventDetail';
@@ -114,17 +117,41 @@ const expectLabelInName = (els: HTMLElement[]) => {
         expect((el.getAttribute('aria-label') ?? shown).startsWith(shown), `"${el.getAttribute('aria-label')}" starts with "${shown}"`).toBe(true);
     }
 };
+/**
+ * The page, then its next dates opened. The rule is their door (DESIGN-web-dates-stop-fable.md §4): one button with the rule
+ * in it, no date listed; one tap opens the list, and the rule heads it. Returns the door as it read before the tap.
+ */
 const draw = async (view: any) => {
     node.view = view;
     await act(async () => { root.render(createElement(EventDetail, { post: series }) as unknown as Parameters<Root['render']>[0]); await new Promise((r) => setTimeout(r, 0)); });
+    const open = byTestId('event-next-dates-open');
+    expect(open, "the rule, the next dates' door").toHaveLength(1);
+    expect(byTestId('event-next-date')).toHaveLength(0);
+    expect(byTestId('event-repeat-caption'), 'the rule, drawn once: in the door').toHaveLength(1);
+    expect(open[0].contains(byTestId('event-repeat-caption')[0])).toBe(true);
+    const door = { text: open[0].textContent, name: open[0].getAttribute('aria-label') };
+    await click(open[0]);
+    expect(byTestId('event-next-dates-open')).toHaveLength(0);
+    expect(byTestId('event-repeat-caption'), "the rule, drawn once: the list's heading").toHaveLength(1);
+    expect(byTestId('event-next-dates')[0].contains(byTestId('event-repeat-caption')[0])).toBe(true);
+    return door;
 };
 
 describe('the detail, drawn at 320 dp and 1.3×', () => {
+    // Now is a month before the series' first date (#3303 date bombs): the series is in 2027, and on the wall's clock its
+    // dates pass and Next dates goes stale. Only Date is held; the timers stay real.
+    beforeEach(() => { vi.useFakeTimers({ toFake: ['Date'], now: new Date('2027-09-15T00:00:00.000Z'), shouldAdvanceTime: true }); });
+    afterEach(() => { vi.useRealTimers(); });
     it.each(['light', 'dark'] as const)('a member (%s): the ↻ caption, Next dates with the cancelled one marked, no host controls; nothing cut to one line', async (name) => {
         theme.name = name;
         me.key = 'me'.repeat(32);
-        await draw(series);
+        const door = await draw(series);
+        // The door: the rule, a dot, "Next dates"; no date and no "and 2 more". No label of its own: its name is the words it shows.
+        expect(door).toEqual({ text: '↻ Every Friday·Next dates', name: null });
+        // Opened: the rule heads the list, "Next dates" is the box's name.
         expect(byTestId('event-repeat-caption')[0].textContent).toBe('↻ Every Friday');
+        expect(byTestId('event-next-dates')[0].getAttribute('aria-label')).toBe('Next dates');
+        expect(host.textContent).not.toContain('and 2 more');
         expect(byTestId('event-next-date').map(d => d.textContent)).toEqual(['Fri 15 Oct', 'Fri 22 OctCancelled', 'Fri 29 Oct']);
         expect(byTestId('event-date-cancel')).toHaveLength(0);
         for (const id of ['event-repeat-caption', 'event-next-date']) for (const el of byTestId(id)) expect(el.getAttribute('data-lines')).toBeNull();

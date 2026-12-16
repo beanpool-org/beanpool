@@ -46,12 +46,17 @@ async function signedOverPath(req: Sent, publicKey: string): Promise<boolean> {
 }
 
 const knock = { id: 'k1', pubkey: 'ab'.repeat(32), callsign: 'Robin', message: 'I grow tomatoes.', avatar: null, fromNode: 'global.beanpool.org', createdAt: '2026-09-25T10:00:00.000Z' };
+/**
+ * The row as the phone keeps it: a request that came from no shared listing reads `via: null` (shared-listing door A3), and
+ * one that carried no forum posts `forum: null` (forums F11).
+ */
+const kept = { ...knock, via: null, forum: null };
 
 describe('the list', () => {
     it('is a signed GET of the member’s own community, signed over the path without the query', async () => {
         const me = await member();
         answer = () => ({ status: 200, body: { knocks: [knock], total: 1, limit: 20, offset: 0 } });
-        expect(await fetchJoinRequests(NODE, me)).toEqual({ ok: true, knocks: [knock], total: 1 });
+        expect(await fetchJoinRequests(NODE, me)).toEqual({ ok: true, knocks: [kept], total: 1 });
         expect(sent[0].url).toBe(`${NODE}/api/join/knocks?limit=20&offset=0`);
         expect(await signedOverPath(sent[0], me.publicKey)).toBe(true);
     });
@@ -75,9 +80,36 @@ describe('the list', () => {
         expect(await fetchJoinRequests(NODE, await member())).toMatchObject({ ok: false, kind: 'error' });
     });
 
+    it('keeps where a request came from: the listing and who shared it, trimmed; anything less reads null', async () => {
+        const shared = { ...knock, id: 'k3', via: { title: '  Short-term shelter  ', sharer: 'Sarah' } };
+        const half = { ...knock, id: 'k4', via: { title: 'Duck eggs' } };
+        answer = () => ({ status: 200, body: { knocks: [shared, half], total: 2 } });
+        expect(await fetchJoinRequests(NODE, await member())).toEqual({
+            ok: true, total: 2,
+            knocks: [{ ...shared, via: { title: 'Short-term shelter', sharer: 'Sarah' }, forum: null }, { ...half, via: null, forum: null }],
+        });
+    });
+
+    it('keeps the forum posts a request carried (forums F11): an https address, each post it names with its proof, nothing else; a post without a proof is left out', async () => {
+        const proof = 'ab'.repeat(32);
+        const named = { postId: 'fp-1', topicId: 'ft-1', number: 2, proof };
+        // A title or words beside a post are not the forum's: the reader drops them (the rows show only what the forum answers).
+        const post = { ...named, title: 'Ran the seed swap for two years', words: 'I organised every swap.' };
+        const withPosts = { ...knock, id: 'k5', forum: { at: 'https://forum.example', posts: [post, { ...post, postId: 'fp-2', proof: 'no' }] } };
+        const plainHttp = { ...knock, id: 'k6', forum: { at: 'http://forum.example', posts: [post] } };
+        answer = () => ({ status: 200, body: { knocks: [withPosts, plainHttp], total: 2 } });
+        expect(await fetchJoinRequests(NODE, await member())).toEqual({
+            ok: true, total: 2,
+            knocks: [
+                { ...withPosts, via: null, forum: { at: 'https://forum.example', posts: [named] } },
+                { ...plainHttp, via: null, forum: null },
+            ],
+        });
+    });
+
     it('drops a row that is not a request', async () => {
         answer = () => ({ status: 200, body: { knocks: [knock, { id: 'k2' }], total: 2 } });
-        expect(await fetchJoinRequests(NODE, await member())).toEqual({ ok: true, knocks: [knock], total: 2 });
+        expect(await fetchJoinRequests(NODE, await member())).toEqual({ ok: true, knocks: [kept], total: 2 });
     });
 });
 

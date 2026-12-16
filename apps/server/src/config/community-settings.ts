@@ -13,12 +13,12 @@
  *   over, it could lock the owners out of the Settings they need right then.
  * - node_config rows: the accepted audit baseline and its note, the pricing guide's source and seasonality, the snapshot
  *   schedule, the door (who may invite, config/door.ts), whether a confirmation against the names list needs two
- *   admins (engine/names-list.ts), the listing promise's ticked lines and closing day (engine/directory-promise.ts), where members' copies go (config/recovery-copies.ts), and when the rule on what the admins can see starts (config/balance-rule.ts). The baseline travels only where the main server has one (every main server writes one at its first
+ *   admins (engine/names-list.ts), the listing promise's ticked lines and closing day (engine/directory-promise.ts), where members' copies go (config/recovery-copies.ts), when the rule on what the admins can see starts (config/balance-rule.ts), the owners' welcome for new members (config/community-welcome.ts), and when an owner last reminded members whose credit waits on a first Offer (engine/gift-reminder.ts: a standby that takes over allows no second reminder inside the 30 days). The baseline travels only where the main server has one (every main server writes one at its first
  *   boot): installing "none" would make the next audit accept whatever the ledger sums to, and hide a drift.
  * - The `node_config` row's object: the service area and the town or area its card names, the four directory switches and
  *   how often the directory is told.
  *
- * Never: the admin password and two-factor (the take-over bundle brings those), the replication token, a standby's
+ * Never: the recovery code record (the take-over bundle brings it), the replication token, a standby's
  * main server and its pull settings, TLS, the node key, the identity epoch, the role. Every field is named here, and
  * engine/replication-manifest.ts classifies each one the same way (test-replication-manifest.ts checks both agree).
  *
@@ -50,6 +50,9 @@ import { cleanPromiseRow } from '../engine/directory-promise.js';
 import { REMOVED_GATEWAY_SWITCHES } from './gateway.js';
 import { upgradeLegacyShape, type ShapeUpgrade } from './community-shape-upgrade.js';
 import { readRuleInstant } from './balance-rule.js';
+import { parseCoreLockRow } from './core-settings.js';
+import { isBudgetLevel, isMemberGiftSetting, isKeptCommunityWelcome } from '@beanpool/core';
+import { parseGiftReminder } from '../engine/gift-reminder.js';
 
 export type { SyncCommunitySettings };
 
@@ -63,14 +66,15 @@ export const COMMUNITY_LOCAL_CONFIG_FIELDS = [
 /** node_config rows that are the community's. */
 export const COMMUNITY_NODE_CONFIG_KEYS = [
     'ledger_audit_baseline', 'ledger_audit_rebaseline_note', 'pricing_data_source', 'pricing_show_seasonality', 'autosnapshot_config', 'door',
-    'names_two_admins', 'confirmation', 'known_floor', 'credit_cap', 'health_debt_line_pct', 'health_quiet_days', 'startCommunityUrl',
-    'directory_promise', 'recovery_copies', 'balance_rule_from',
+    'names_two_admins', 'confirmation', 'known_floor', 'credit_cap', 'voucher_budget', 'member_gift', 'health_debt_line_pct', 'health_quiet_days', 'startCommunityUrl',
+    'directory_promise', 'recovery_copies', 'balance_rule_from', 'removal_decider', 'core_settings_lock', 'contact_copies', 'community_welcome',
+    'gift_reminder',
 ] as const;
 
 /** Fields of the `node_config` row's object that are the community's. */
 export const COMMUNITY_DIRECTORY_FIELDS = [
-    'serviceRadius', 'publishLocation', 'publishMembers', 'publishContactEmail', 'publishContactPhone', 'publishHealth', 'directoryPushIntervalHours',
-    'areaName',
+    'serviceRadius', 'publishLocation', 'publishMembers', 'publishContactEmail', 'publishContactPhone', 'publishHealth', 'publishListingsFromHere',
+    'directoryPushIntervalHours', 'areaName',
 ] as const;
 
 /** Where a standby keeps its main server's record. */
@@ -123,6 +127,7 @@ export function readCommunitySettings(): SyncCommunitySettings {
             publishContactEmail: n.publishContactEmail === true,
             publishContactPhone: n.publishContactPhone === true,
             publishHealth: n.publishHealth !== false,
+            publishListingsFromHere: n.publishListingsFromHere !== false,
             directoryPushIntervalHours: n.directoryPushIntervalHours ?? DEFAULT_DIRECTORY_PUSH_INTERVAL_HOURS,
             areaName: n.areaName ?? null,
         },
@@ -145,8 +150,13 @@ const text = (max: number): Check<string> => (v) => (typeof v === 'string' ? v.s
 const label = (max: number): Check<string> => (v) => (typeof v === 'string' ? (cleanLabel(v, max) ?? '') : BAD);
 const oneOf = <T extends string>(...allowed: T[]): Check<T> => (v) => (allowed.includes(v as T) ? v as T : BAD);
 const bool: Check<boolean> = (v) => (typeof v === 'boolean' ? v : BAD);
-/** A whole number of Beans written as text, at most 6 digits (a node_config value). */
+/** A whole number written as text, at most 6 digits (a node_config value). */
 const wholeBeans: Check<string> = (v) => (typeof v === 'string' && /^\d{1,6}$/.test(v) ? v : BAD);
+/**
+ * Whole hundredths of a Bean written as text, as a money setting is stored (`String(hundredths)`): digits only, at most 6
+ * (the largest a setting may be, the cap's most, is 500000).
+ */
+const hundredthsText = (v: unknown): v is string => typeof v === 'string' && /^\d{1,6}$/.test(v);
 
 const place: Check<{ lat: number; lng: number }> = (v) =>
     isObject(v) && finite(v.lat) && finite(v.lng) && Math.abs(v.lat) <= 90 && Math.abs(v.lng) <= 180 ? { lat: v.lat, lng: v.lng } : BAD;
@@ -185,8 +195,11 @@ const gateway: Check<NonNullable<SyncCommunitySettings['localConfig']['gateway']
     return out;
 };
 
-/** A number, as the row stores it. */
-const baseline: Check<string> = (v) => (typeof v === 'string' && v.length <= 40 && v.trim() !== '' && Number.isFinite(Number(v)) ? v : BAD);
+/**
+ * Whole hundredths, signed, as the row stores it and the ledger audit reads it (@beanpool/engine audit.ts: integer text
+ * only). A figure in another form ('-9.82', from before whole hundredths) is one the audit can't hold the ledger to.
+ */
+const baseline: Check<string> = (v) => (typeof v === 'string' && /^-?\d{1,16}$/.test(v) ? v : BAD);
 
 /**
  * The snapshot schedule as snapshot-scheduler.ts updateAutoSnapshotConfig writes it: whole hours the scheduler's timer
@@ -230,10 +243,15 @@ const NODE_CONFIG_CHECKS: Record<(typeof COMMUNITY_NODE_CONFIG_KEYS)[number], Ch
     // Only `true` is stored: one admin confirms, the default, is no row (engine/names-list.ts).
     names_two_admins: orNull(oneOf('true')),
     // The known floor (config/known-floor.ts): the dial is on with no row, `off` once the owner switches it off (an `on`
-    // row from before that default reads on); the two numbers are whole Beans.
+    // row from before that default reads on); the two numbers are whole hundredths of a Bean as text ('100000' is 1,000).
     confirmation: orNull(oneOf('on', 'off')),
-    known_floor: orNull(wholeBeans),
-    credit_cap: orNull(wholeBeans),
+    known_floor: orNull((v) => (hundredthsText(v) ? v : BAD)),
+    credit_cap: orNull((v) => (hundredthsText(v) ? v : BAD)),
+    // Vouchers (engine/vouchers.ts, which writes String(hundredths)): an appointment's prefilled budget, 100 to 2,000
+    // Beans in 100s ('10000' to '200000'), and a member's credit-line gift, 0 (off) to 100 whole Beans ('0' to '10000');
+    // no row is the default. Core's checks decide, in hundredths.
+    voucher_budget: orNull((v) => (hundredthsText(v) && isBudgetLevel(Number(v)) ? v : BAD)),
+    member_gift: orNull((v) => (hundredthsText(v) && isMemberGiftSetting(Number(v)) ? v : BAD)),
     // The Community health panel's two lines (engine/community-health.ts): whole numbers as text.
     health_debt_line_pct: orNull(wholeBeans),
     health_quiet_days: orNull(wholeBeans),
@@ -245,6 +263,19 @@ const NODE_CONFIG_CHECKS: Record<(typeof COMMUNITY_NODE_CONFIG_KEYS)[number], Ch
     recovery_copies: orNull(oneOf('server', 'none')),
     // When the rule on what the admins can see starts (config/balance-rule.ts): a take-over keeps the community's date.
     balance_rule_from: orNull((v) => readRuleInstant(v) === null ? BAD : v as string),
+    // Who decides a removal (config/removal-decider.ts): every rule an owner chose is stored, the default included.
+    removal_decider: orNull(oneOf('automatic', 'everyone', 'jury')),
+    // The core settings confirmed and locked (config/core-settings.ts): `{ at, by }` as JSON text, or null for never. A
+    // standby promoted with it is locked from its first boot as a main server.
+    core_settings_lock: orNull((v) => (parseCoreLockRow(v) ? v as string : BAD)),
+    // Whether members' locked contact lists are kept (config/contact-copies.ts): only the owners' `off` is stored.
+    contact_copies: orNull(oneOf('off')),
+    // The owners' welcome for new members (config/community-welcome.ts): taken only as the main server keeps one, text core's
+    // rule leaves as it is; anything else is left out, and this server keeps its own.
+    community_welcome: orNull((v) => (isKeptCommunityWelcome(v) ? v : BAD)),
+    // The owners' last reminder about credit waiting on a first Offer (engine/gift-reminder.ts): `{ at, by, count }` as JSON
+    // text, or null for none. A take-over keeps it, so no second reminder goes inside the 30 days.
+    gift_reminder: orNull((v) => (parseGiftReminder(v) ? v as string : BAD)),
 };
 
 /**
@@ -270,6 +301,7 @@ const DIRECTORY_CHECKS: Record<(typeof COMMUNITY_DIRECTORY_FIELDS)[number], Chec
     publishContactEmail: bool,
     publishContactPhone: bool,
     publishHealth: bool,
+    publishListingsFromHere: bool,
     directoryPushIntervalHours: (v) => (isDirectoryPushInterval(v) || v === LEGACY_NEVER_INTERVAL ? v : BAD),
     // The town or area a stranger's card names (routes/community-card.ts), as the node config route keeps it.
     areaName: orNull(label(AREA_NAME_MAX)),

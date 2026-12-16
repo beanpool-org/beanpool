@@ -78,6 +78,7 @@ const review = vi.hoisted(() => ({ opened: 0, txIds: [] as string[] }));
 vi.mock('../../components/ReviewModal', () => ({ ReviewModal: ({ txId }: { txId: string }) => { review.opened++; review.txIds.push(txId); return createElement('div', { 'data-testid': 'review-modal' }); } }));
 // Light or dark: the two sets the phone has (docs/brand-colours.md).
 const theme = vi.hoisted(() => ({ dark: false }));
+vi.mock('react-native-safe-area-context', () => ({ useSafeAreaInsets: () => ({ top: 24, bottom: 48, left: 0, right: 0 }) }));
 vi.mock('../../app/ThemeContext', async () => {
     const { lightColors: light, darkColors: dark } = await import('../../constants/colors');
     const colors = () => (theme.dark ? dark : light);
@@ -96,7 +97,7 @@ const net = vi.hoisted(() => ({ calls: [] as string[] }));
 vi.mock('../db', async () => (await import('./net-spy-db')).dbStandIn(net.calls));
 
 import { LocalCommunityMark, LocalCommunitySheet, markTone } from '../../components/showcase/LocalCommunityMark';
-import { CommonsPreview } from '../../components/showcase/Previews';
+import { CommonsPreview, beansText } from '../../components/showcase/Previews';
 import { DecideSection } from '../../components/DecideSection';
 import { sampleDecisions, samplePoolVoting } from '../../components/showcase/sample-screens';
 import { MyDealsSheet } from '../../components/MyDealsSheet';
@@ -197,12 +198,15 @@ describe('the marker in every palette', () => {
 
 for (const scheme of ['light', 'dark'] as const) {
     const colors: AppColors = scheme === 'dark' ? (darkColors as unknown as AppColors) : lightColors;
+    // The dashed edge: in light info.border. On the lifted dark card (#222822, home look S4) info.border is 2.92 and
+    // info.solid 2.91, under 3, so the tone's own blue words draw it.
+    const edge = scheme === 'dark' ? colors.feedback.info.fg : colors.feedback.info.border;
     describe(`the showcase in ${scheme} at 320 dp and 1.3× text`, () => {
         beforeEach(() => { theme.dark = scheme === 'dark'; });
 
         it('the marker reads in the info tone on its own background, and is never greyed, faded or locked', () => {
             const tone = markTone(colors);
-            expect(tone).toEqual({ fg: colors.feedback.info.fg, bg: colors.feedback.info.bg, border: colors.feedback.info.border });
+            expect(tone).toEqual({ fg: colors.feedback.info.fg, bg: colors.feedback.info.bg, border: edge });
             expect(contrast(tone.fg, tone.bg)).toBeGreaterThanOrEqual(4.5);
             expect(contrast(colors.text.body, tone.bg)).toBeGreaterThanOrEqual(4.5);
             expect(contrast(colors.surface.card, tone.fg)).toBeGreaterThanOrEqual(4.5);
@@ -213,7 +217,7 @@ for (const scheme of ['light', 'dark'] as const) {
             const strip = host.querySelector('[data-testid="local-community-strip"]')!;
             expect(text()).toContain(LOCAL_COMMUNITY_STRIP.lead.beans);
             expect(text()).toContain(LOCAL_COMMUNITY_STRIP.body.beans);
-            expect(styleOf(strip)).toMatchObject({ borderStyle: 'dashed', borderWidth: 1, backgroundColor: colors.feedback.info.bg, borderColor: colors.feedback.info.border });
+            expect(styleOf(strip)).toMatchObject({ borderStyle: 'dashed', borderWidth: 1, backgroundColor: colors.feedback.info.bg, borderColor: edge });
             expect(styleOf(strip).opacity).toBeUndefined();
             const buttons = Array.from(strip.querySelectorAll('button')).filter(b => /Start a community|Communities near you/.test(b.textContent ?? ''));
             expect(buttons).toHaveLength(2);
@@ -288,6 +292,18 @@ for (const scheme of ['light', 'dark'] as const) {
             expect(onClose).toHaveBeenCalledTimes(2);
         });
 
+        it('a row\'s amount is whole hundredths, written as every figure is: 0.01, 1, 49.25, −9.82, 500', () => {
+            expect(beansText(1)).toBe('0.01 Beans');
+            expect(beansText(100)).toBe('1 Bean');
+            expect(beansText(4925)).toBe('49.25 Beans');
+            expect(beansText(-982)).toBe('−9.82 Beans');
+            expect(beansText(50000)).toBe('500 Beans');
+            expect(beansText(1250, true)).toBe('+12.50 Beans');
+            expect(beansText(-1250, true)).toBe('−12.50 Beans');
+            // Not whole hundredths: no figure, never a number made up.
+            expect(beansText(12.5)).toBe('— Beans');
+        });
+
         it('Commons in preview: the pool and the Bakery; Pledge and Pause open the sheet', async () => {
             await render(createElement(CommonsPreview));
             expect(text()).toContain('Example Valley');
@@ -310,7 +326,7 @@ for (const scheme of ['light', 'dark'] as const) {
                 decisions: sampleDecisions(),
                 myPoolVoting: samplePoolVoting(),
                 identity: { publicKey: 'a-real-member' } as any,
-                balanceState: { earnedCredit: 0, commons: 640 },
+                balanceState: { earnedCredit_c: 0, commons_c: 64000 },
                 activeView: 'open',
                 onChangeView: () => {},
                 onRefresh: async () => {},

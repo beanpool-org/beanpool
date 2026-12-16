@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>ایک کمیونٹی شروع کریں — BeanPool</title>
-    <meta name="description" content="ہر کمیونٹی اپنے نوڈ پر چلتی ہے: ایک چھوٹا سرور جو اس کمیونٹی کے اراکین، پوسٹس اور لیجر کو رکھتا ہے۔ کوئی مقامی شخص اسے چلاتا ہے۔ اگر آپ کے قصبے یا وادی میں ابھی تک کوئی نہیں ہے، تو وہ آپ ہو سکتے ہیں۔">
+    <meta name="description" content="گھر کے کسی فالتو کمپیوٹر یا کرائے کے ایک چھوٹے سرور پر BeanPool کمیونٹی شروع کریں: اس کے لیے کیا درکار ہے، اپنا پتہ کیسے چنیں، اور انسٹال کرنے کے لیے پیسٹ کرنے والا ایک بلاک۔">
     <link rel="icon" type="image/png" href="../favicon.png">
     <link rel="stylesheet" href="../fonts/fonts.css">
     <link rel="stylesheet" href="../style.css?v=2.9">
@@ -19,6 +19,7 @@
         /* The button keeps its own colours: .legal-content a would write its words amber on the amber fill */
         .start-community a.btn-primary, .start-community a.btn-primary:hover { color: var(--on-accent); min-height: 48px; text-decoration: none; text-align: center; }
     </style>
+    <link rel="canonical" href="https://beanpool.org/ur/start">
     <link rel="alternate" hreflang="en" href="https://beanpool.org/start">
     <link rel="alternate" hreflang="es" href="https://beanpool.org/es/start">
     <link rel="alternate" hreflang="pt" href="https://beanpool.org/pt/start">
@@ -45,6 +46,17 @@
     <link rel="alternate" hreflang="ja" href="https://beanpool.org/ja/start">
     <link rel="alternate" hreflang="ko" href="https://beanpool.org/ko/start">
     <link rel="alternate" hreflang="x-default" href="https://beanpool.org/start">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="BeanPool">
+    <meta property="og:title" content="ایک کمیونٹی شروع کریں — BeanPool">
+    <meta property="og:description" content="گھر کے کسی فالتو کمپیوٹر یا کرائے کے ایک چھوٹے سرور پر BeanPool کمیونٹی شروع کریں: اس کے لیے کیا درکار ہے، اپنا پتہ کیسے چنیں، اور انسٹال کرنے کے لیے پیسٹ کرنے والا ایک بلاک۔">
+    <meta property="og:url" content="https://beanpool.org/ur/start">
+    <meta property="og:image" content="https://beanpool.org/og-image.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="The BeanPool bean logo beside the words BeanPool and Exchange for Communities, Not Commercial Banks">
+    <meta property="og:locale" content="ur_PK">
+    <meta name="twitter:card" content="summary_large_image">
 </head>
 <body dir="rtl">
     <!-- Navigation Bar -->
@@ -150,6 +162,7 @@
     </nav>
 
         <main class="legal-content start-community">
+    <div class="website-machine-banner"><p>مشینی ترجمہ۔ <a href="../start.html">انگریزی اصل پڑھیں ←</a></p></div>
         <h1>ایک کمیونٹی شروع کریں</h1>
         <p class="lede">ہر کمیونٹی اپنے نوڈ پر چلتی ہے: ایک چھوٹا سرور جو اس کمیونٹی کے اراکین، پوسٹس اور لیجر کو رکھتا ہے۔ کوئی مقامی شخص اسے چلاتا ہے۔ اگر آپ کے قصبے یا وادی میں ابھی تک کوئی نہیں ہے، تو وہ آپ ہو سکتے ہیں۔</p>
 
@@ -219,10 +232,14 @@ docker compose exec beanpool-node beanpool claim</code>
             </div>
         </div>
 
+        <h3 class="run-node-sub" id="hostinger">یا کرائے کے سرور پر: ایک کلک میں</h3>
+        <p>Hostinger آپ کے لیے سرور تیار کر سکتا ہے۔ یہ بٹن اس کا Docker ہوسٹنگ صفحہ کھولتا ہے جس میں BeanPool پہلے سے چنا ہوتا ہے: ایک پلان چنیں، اپنا اکاؤنٹ بنائیں اور ادائیگی کریں۔ اس کی سب سے کم قیمت کے لیے دو سال کی پیشگی ادائیگی ضروری ہے۔ جب سرور چلنے لگے تو Hostinger کے پینل میں اس کا ٹرمینل کھولیں اور مثال والے پتے کی جگہ سرور کا IP پتہ لکھ کر یہ چلائیں: <code dir="ltr">docker exec -it beanpool-node beanpool claim --ip 203.0.113.7</code></p>
+        <p class="run-node-host"><a href="https://www.hostinger.com/docker-hosting?compose_url=https://raw.githubusercontent.com/beanpool-org/beanpool/main/install/docker-compose.yml" class="btn btn-primary" target="_blank" rel="noopener">Hostinger پر ڈیپلائے کریں</a></p>
+
         <h3 class="run-node-sub">آخری لائن: beanpool claim</h3>
         <ol class="run-node-steps">
-            <li><strong>کوڈ اور QR۔</strong> یہ ایک وقتی کلیم کوڈ اور ایک QR کوڈ دکھاتا ہے۔ اپنے فون کے کیمرے سے QR کوڈ اسکین کریں، یا BeanPool کھولیں، <strong>اپنی کمیونٹی تلاش کریں</strong> کے تحت سرور کا پتہ ٹائپ کریں اور <strong>کلیم کریں</strong> پر ٹیپ کریں۔ وہ فون مالک بن جاتا ہے۔</li>
-            <li><strong>سیٹنگز۔</strong> اپنا پتہ (یا سرور کا اپنا پتہ) اور اس کے بعد <strong>/settings</strong> کھولیں۔ سیٹ اپ وزرڈ آپ کی کمیونٹی کا نام رکھتا ہے، آپ سے دوسرا مالک شامل کرنے کو کہتا ہے، اور تین بانی دعوت نامے بناتا ہے۔ نوڈ شناخت کے تحت نقشے پر اپنا مقام متعین کریں تاکہ آس پاس کے لوگ آپ کو تلاش کر سکیں۔</li>
+            <li><strong>کوڈ اور QR۔</strong> یہ ایک وقتی کلیم کوڈ، ایک QR کوڈ اور، نمبر وار، آگے کیا کرنا ہے دکھاتا ہے۔ پہلے، جو فون کمیونٹی کا مالک ہوگا اس پر <a href="https://play.google.com/store/apps/details?id=org.beanpool.pillar&amp;hl=ur" target="_blank" rel="noopener">Google Play</a> یا <a href="https://apps.apple.com/au/app/bean-pool/id6761870086" target="_blank" rel="noopener">App Store</a> سے BeanPool انسٹال کریں۔ پھر اپنے فون کے کیمرے سے QR کوڈ اسکین کریں، یا BeanPool کھولیں، اس کی پہلی اسکرین پر <strong>شامل ہونے کے مزید طریقے ›</strong> پر ٹیپ کریں، پھر <strong>اپنا انسٹال کیا ہوا سرور حاصل کریں</strong> پر ٹیپ کریں (اگر فون پر پہلے سے اکاؤنٹ ہے: اوپر پھلی پر ٹیپ کریں، پھر <strong>نیا کمیونٹی سرور قائم کریں</strong> پر)۔ دعویٰ صرف فون ایپ سے ہوتا ہے۔ دعویٰ اس فون پر آپ کا BeanPool اکاؤنٹ بناتا ہے، بغیر کسی دعوت کے اور BeanPool پروجیکٹ سے کچھ لیے بغیر: اپنا نام لکھیں، <strong>دعویٰ کریں اور مالک بنیں</strong> پر ٹیپ کریں، اور جو 12 الفاظ دکھائے جائیں انہیں لکھ لیں۔ جس فون پر پہلے سے اکاؤنٹ ہو وہ اسی اکاؤنٹ سے دعویٰ کرتا ہے۔ وہ فون مالک بن جاتا ہے۔</li>
+            <li><strong>سیٹنگز۔</strong> اپنا پتہ (یا سرور کا اپنا پتہ) اور اس کے بعد <strong dir="ltr">/settings</strong> کھولیں: اپنی بنیادی سیٹنگز (Core settings) کی تصدیق کریں، ایک ریکوری کوڈ بنائیں، دوسرا مالک شامل کریں اور اپنے پہلے اراکین کو مدعو کریں۔ جب تک پہلے تین میں سے کوئی کام باقی ہو، سیٹنگز کا ہوم صفحہ (Home) اسے <strong>Action Required</strong> (کارروائی درکار ہے) کے تحت دکھاتا ہے۔ Home پر Cold-Start وزرڈ اختیاری ہے: اس کا آخری مرحلہ تین بانی دعوت نامے بناتا ہے جنہیں آپ پرنٹ کر سکتے ہیں۔ Node Identity کے تحت نقشے پر اپنا مقام متعین کریں تاکہ آس پاس کے لوگ آپ کو تلاش کر سکیں۔</li>
         </ol>
         <p class="run-node-note">اگر بلاک <strong>No claim code after 5 minutes</strong> کہتا ہے، یا <code>beanpool claim</code> یہ کہتا ہے کہ <strong>This community has no claim code waiting</strong>، تو سرور نے شروع ہونا ختم نہیں کیا ہے: <code>docker compose logs beanpool-node</code> دکھاتا ہے کہ یہ کہاں تک پہنچا ہے۔ ایک بار جب لاگ بتائے کہ کمیونٹی کا ابھی تک کوئی مالک نہیں ہے اور اس کے پاس کلیم کوڈ موجود ہے، تو آخری لائن دوبارہ چلائیں۔ مکمل اقدامات آپریٹر مینوئل کے <a href="../guide/operators/first-time-setup.html">پہلی بار سیٹ اپ</a> میں موجود ہیں۔</p>
 

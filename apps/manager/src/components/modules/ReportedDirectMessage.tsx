@@ -21,11 +21,10 @@ function when(iso: string | null): string {
     return Number.isNaN(t.getTime()) ? '' : t.toLocaleString(undefined, { dateStyle: 'medium', timeStyle: 'short' });
 }
 
-export function ReportedDirectMessage({ nodeUrl, reportId, adminPassword, tfaToken }: {
+export function ReportedDirectMessage({ nodeUrl, reportId, credential }: {
     nodeUrl: string;
     reportId: string;
-    adminPassword?: string;
-    tfaToken?: string;
+    credential?: string;
 }) {
     const [message, setMessage] = useState<ReportedDirectLine | null>(null);
     const [error, setError] = useState<string | null>(null);
@@ -34,11 +33,11 @@ export function ReportedDirectMessage({ nodeUrl, reportId, adminPassword, tfaTok
         let live = true;
         setMessage(null);
         setError(null);
-        fetchReportedDirectMessage(nodeUrl, reportId, adminPassword, tfaToken)
+        fetchReportedDirectMessage(nodeUrl, reportId, credential)
             .then((m) => { if (live) setMessage(m); })
             .catch((e: unknown) => { if (live) setError(e instanceof Error ? e.message : 'The node did not answer'); });
         return () => { live = false; };
-    }, [nodeUrl, reportId, adminPassword, tfaToken]);
+    }, [nodeUrl, reportId, credential]);
 
     const author = message?.authorCallsign || (message?.authorPubkey ? `@${message.authorPubkey.slice(0, 8)}` : null);
     const lineNow = message ? LINE_NOW[message.line] : null;
@@ -70,7 +69,7 @@ export function ReportedDirectMessage({ nodeUrl, reportId, adminPassword, tfaTok
                     ) : (
                         <p className="m-0 flex flex-wrap items-center gap-2 text-sm text-nature-300">
                             <ReportVerdict ok={false}>No signature</ReportVerdict>
-                            <span>It came from an older app, which doesn't sign its messages. Only the server's records say who sent it.</span>
+                            <span>It was sent before the server's update to BeanPool 1.4, and messages from before then aren't checked. Only the server's records say who sent it.</span>
                         </p>
                     )}
                     {message.words.text ? (
@@ -86,7 +85,18 @@ export function ReportedDirectMessage({ nodeUrl, reportId, adminPassword, tfaTok
                         two people can read it.
                     </p>
                     {message.photo && <p className="text-xs text-nature-400 m-0">It had a photo, which stays sealed.</p>}
-                    {lineNow && <p className="text-xs text-nature-400 m-0">{lineNow}</p>}
+                    {message.from ? (
+                        // A line from another community (server: engine/relay-complaint.ts): no server keeps it, and only its own
+                        // community can act on its sender.
+                        <p className="text-xs text-nature-400 m-0" data-testid="report-outside-line">
+                            {`It came from another community, ${message.from}. `}
+                            {message.blocked ? 'Its sender is blocked for the member who reported it. '
+                                : "Its sender isn't blocked for the member who reported it (their block list was full, or they unblocked them since). "}
+                            {message.told === 'sent' ? 'Their community has been told, without who reported it.'
+                                : message.told === 'failed' ? "Their community's server didn't take the complaint."
+                                : 'Their community is being told, without who reported it.'}
+                        </p>
+                    ) : lineNow && <p className="text-xs text-nature-400 m-0">{lineNow}</p>}
                 </div>
             )}
             <p className="text-xs text-nature-400 m-0">

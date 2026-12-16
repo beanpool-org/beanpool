@@ -9,16 +9,16 @@ import path from 'node:path';
 import os from 'node:os';
 import { getVersion, shownVersion } from '../version.js';
 import {
-    getAllMembers, getAllProfiles, getMember,
+    getAllMembers, getAllProfiles, getMember, getAdminMembersPage, parseAdminMemberPageKey, getAdminMemberCounts, type Member,
     getPosts, getCommunityHealth,
     getReports, getReportCount,
-    adminSetCreditFrozen, adminSetElder, adminSetVoucher, adminSetTier,
+    adminSetCreditFrozen, creditFreezeRefusal, CREDIT_FREEZE_WORDS, broadcast, dispatchPushNotification,
     adminDeletePost, adminPruneUser, adminBulkDeletePosts,
     type EscrowRefundShortfall,
     adminPruneBranch, adminBroadcastAnnouncement, adminSendMessage,
     dismissReport, actionReport,
     getFirstNodeAdminPubkey, getAdminPubkey, isAdminPubkey, listNodeRoles, grantNodeRole, revokeNodeRole, isNodeOwner, isNodeAdmin, isOwnerLevelActor, nodeRoleOf, heldNodeRoleOf, type MemberNodeRole,
-    canVouch, getMemberTrustProfile,
+    getMemberTrustProfile,
     getMemberStats,
     getTradeTotals,
     getConversationsByMember, getConversationMessages, getUnreadCounts,
@@ -31,11 +31,12 @@ import {
     runLedgerAudit,
     getEscrowDisputes, countEscrowDisputes, getEscrowDispute, resolveEscrowDispute, type EscrowDisputeAction,
     lastActiveForViewer,
-    restoreHiddenPost, liftModerationMute, liftRequestsLimit, pushServiceRefusals,
+    restoreHiddenPost, restoreHiddenForumPost, liftModerationMute, liftRequestsLimit, pushServiceRefusals,
     hideBurst, undoBurst,
-    removalVoteRefusal, branchRemovalRefusal, REMOVAL_IS_THE_VOTE_CODE, reportPauseRefusal,
+    removalVoteRefusal, branchRemovalRefusal, REMOVAL_IS_THE_VOTE_CODE, reportPauseRefusal, branchPrunePreview,
 } from '../state-engine.js';
-import { listMutedMembers } from '../engine/auto-moderation.js';
+import { listMutedMembers, onHold } from '../engine/auto-moderation.js';
+import { forumPostWriter, reportedForumPost } from '../engine/forum-moderation.js';
 import { listRequestLimits } from '../engine/request-limits.js';
 import { listBrokenBalances, BROKEN_BALANCE_REPAIR, answerPotPaused } from '../engine/audit.js';
 import { logAlertsLook, logBalanceLook, logDisputesLook, type TradeLookAction } from '../engine/community-health.js';
@@ -46,10 +47,11 @@ import {
 import {
     decisionsOn, adminActionNeedsOwner, adminActionRemovesOwner, suspendReasonProblem, adminHideCase, adminHideReply,
     emergencySuspendRefusal, pauseChainRefusal, OPEN_PAUSES_PROOF_CODE, PAUSE_REFUSAL_CODES, ownerDecideTooFew, ownerDecisionRefusal,
+    tallyForReader, pauseBranch, pauseBranchRefusal, branchPauseSelection,
     type OwnerOnlyAdminAction, type PauseRefusal,
 } from '../decisions-engine.js';
 import {
-    getLocalConfig, verifyPasswordAsync,
+    getLocalConfig,
     getGatewayConfig, updateGatewayConfig,
 } from '../config/local-config.js';
 import { getConnectors } from '../connector-manager.js';
@@ -58,6 +60,7 @@ import { clientIp, clientLimiterKey } from '../client-ip.js';
 import { logger } from '../logger.js';
 import { openReportedGroupLine } from '../engine/group-chat-report.js';
 import { openReportedDmLine } from '../engine/dm-line-report.js';
+import { openReportedComplaint, openReportedOutsideLine } from '../engine/relay-complaint.js';
 import { admitSuggestion, settleSuggestion, suggestionAuditSuffix } from '../agent/suggestions.js';
 import { noteSecurityEvent, OWNER_ALERT_WORDS } from '../services/security-signal.js';
 import { db, getCrowdfundProjects } from '../db/db.js';
@@ -67,12 +70,17 @@ import { expoAccessTokenStatus } from '../config/expo-access-token.js';
 import { getWebVisits, clampVisitDays, VISIT_RETENTION_DAYS } from '../engine/web-visits.js';
 import { getAppVersionCounts } from '../app-version-counts.js';
 import { APP_PLATFORMS, appStoreCheckDisabled, getMinAppVersion, getMinAppVersionFrom, getPlatformFloorDetail, getAppStoreVersions } from '../app-store-versions.js';
-import { issueCsrfToken, issueWsTicket, requireAdminRole, requirePhoneStepUp, requireFreshProof, checkAdminPasswordAuth, revoke2faSession, PASSWORD_CSRF_BINDING, passwordSessionNeedsTotpSetup, TOKEN_REFUSED_CODE, refusePasswordRetired, lookTokenOf } from '../admin-auth.js';
+import { issueCsrfToken, issueWsTicket, requireAdminRole, requirePhoneStepUp, requireFreshProof, TOKEN_REFUSED_CODE, lookTokenOf } from '../admin-auth.js';
 import { isMemberKeySpelling, provenKeySpelling, BAD_KEY_CODE, BAD_KEY_ERROR } from '../engine/member-key.js';
 import { NonceStore, verifyMemberSignature } from '../engine/member-signature.js';
-import { SIGNED_FOR_HEADER, avatarUrlOf } from '@beanpool/core';
+import { SIGNED_FOR_HEADER, avatarUrlOf, hundredthsAsDecimalText, wordsFor } from '@beanpool/core';
 import { listStrandedEscrows, writeOffStrandedEscrow } from '../engine/escrow-write-off.js';
 import { describeRefundShortfall } from '../engine/posts.js';
+import { setMemberBadge, BadgeError } from '../engine/badges.js';
+import { FREE_TAG_OFFER_AUTHORS, FREE_TAG_OFFER_DAYS, FreeTagRuleError, freeTagCounts, setFreeTagRule } from '../engine/free-tags.js';
+import { emptyAccountRefusal, retireEmptyDuplicate, bringBackRetired, isRetiredKey, RETIRE_WORDS } from '../engine/retire-duplicate.js';
+import { StandbyLedgerError } from '../config/node-role.js';
+import { tellVoucherNotice } from '../engine/vouchers.js';
 import type { RouteDeps } from './types.js';
 import { ensureBeanPoolIdentity, BEANPOOL_LEARN_CHANNEL_ID } from '../engine/pulse-seed.js';
 import { addChannel, deleteChannel, getChannel, ChannelError, type ChannelPlatform } from '../engine/creator-channels.js';
@@ -90,13 +98,10 @@ import {
     enrolAdminOwnerKey,
     issueBreakGlassCode,
     retireBreakGlassCode,
-    createPasswordSession,
     setAdminSessionCookie,
     clearAdminSessionCookie,
     ADMIN_SESSION_COOKIE,
-    endPasswordSessions,
 } from '../admin-key-auth.js';
-import { isBreakGlassMode, setBreakGlassMode, isPasswordRetired, updateLocalConfig, removeFirstPasswordFile } from '../config/local-config.js';
 import {
     issueRekeyCode,
     cancelRekeyCode,
@@ -118,7 +123,9 @@ import { getUnhandledRejectionSummary } from '../process-handlers.js';
 import { getDiskHealth, getStorageCleanPreview, cleanStorageAndCompressLogs, type DiskHealth } from '../engine/storage-health.js';
 import { ANNOUNCEMENT_LIMITS } from '../engine/push-notices.js';
 import { actionableKnockCount } from '../engine/knocks.js';
-import { likeContains, withoutTradeParty } from '@beanpool/engine';
+import { knowledgeDraftCount } from '../engine/knowledge-drafts.js';
+import { likeContains, withoutTradeParty, parsePageKey, memberBadge, type SyncPage } from '@beanpool/engine';
+import { heavyRead, heavyReadKey } from '../heavy-reads.js';
 
 // The most post ids one POST /api/local/admin/posts/bulk-delete takes. The manager (PeopleSafetySection.tsx) and the
 // node's own settings page (static/settings.js) send longer lists in batches of this size, one after another.
@@ -129,11 +136,11 @@ export function createAdminRoutes(deps: RouteDeps): Router {
     const { checkAdminAuth, activeConnections, calculateAnalytics } = deps;
 
 // ===================== WS TICKET ENDPOINT =====================
-// Issues short-lived single-use ticket for WebSocket authentication to avoid exposing
-// admin passwords in URL query strings (which browser console & proxy logs capture).
+// Issues short-lived single-use ticket for WebSocket authentication, so no session id travels in a URL (which browser
+// console & proxy logs capture).
 router.post('/api/local/admin/ws-ticket', async (ctx) => {
     if (!(await checkAdminAuth(ctx as any))) return;
-    // Bound to the session this request rides (none for the password itself): the log socket ends with it.
+    // Bound to the session this request rides: the log socket ends with it.
     const ticket = issueWsTicket((ctx.state as any)?.adminSessionId);
     if (!ticket) {
         ctx.status = 401;
@@ -144,15 +151,20 @@ router.post('/api/local/admin/ws-ticket', async (ctx) => {
 });
 
 // ===================== CSRF TOKEN ENDPOINT =====================
-// #133: Clients call this with their password to receive a short-lived CSRF token.
-// The token must be sent as X-CSRF-Token on subsequent admin state-mutation requests.
-// This provides defence-in-depth beyond the X-Admin-Password header.
+// #133: A signed-in session calls this to receive a short-lived CSRF token, sent as X-CSRF-Token on its later admin
+// state-mutation requests (defence-in-depth beyond the SameSite cookie).
 
 router.post('/api/local/admin/csrf-token', async (ctx) => {
     if (!(await checkAdminAuth(ctx as any))) return;
-    // For the session this request rides, and no other (admin-auth.ts, CSRF TOKEN STORE); a password caller's token is
-    // for password callers.
-    const token = issueCsrfToken((ctx.state as any)?.adminSessionId || PASSWORD_CSRF_BINDING);
+    // For the session this request rides, and no other (admin-auth.ts, CSRF TOKEN STORE). Only a session reaches here: a
+    // token is refused on this route (automation-tokens.ts isRefusedToEveryToken), a break-glass code opens enrolment only.
+    const sessionId = (ctx.state as any)?.adminSessionId;
+    if (typeof sessionId !== 'string' || !sessionId) {
+        ctx.status = 401;
+        ctx.body = { error: 'Not signed in: no admin session was sent', sessionExpired: true, notSignedIn: true };
+        return;
+    }
+    const token = issueCsrfToken(sessionId);
     ctx.set('X-CSRF-Token', token);
     ctx.body = { csrfToken: token };
 });
@@ -161,7 +173,7 @@ router.post('/api/local/admin/csrf-token', async (ctx) => {
 // Implements docs/admin-surface.md §2 (all):
 // Signed challenge auth for phone & desktop QR flow, single-use 60s handshake tokens,
 // browser sessions (2h idle / 12h hard), instant revocation via session_epoch,
-// break-glass mode gating, and per-owner break-glass enrolment.
+// and per-owner break-glass enrolment.
 
 /**
  * POST /api/local/admin/auth/challenge
@@ -283,51 +295,6 @@ router.post('/api/local/admin/auth/exchange', async (ctx) => {
     };
 });
 
-/**
- * POST /api/local/admin/auth/password — Settings' password sign-in. Body: { password, totpCode? }.
- *
- * The password (and, with 2FA on, a code) is checked once, exactly as checkAdminAuth checks it on any route (the brake,
- * the tarpit, break-glass mode, which refuses it here), and exchanged for an admin session: the httpOnly, SameSite
- * strict admin_session cookie and a CSRF token bound to it, as a key sign-in gets. The browser keeps no copy of the
- * password, in web storage or anywhere else (Fable's web review, M1): the members' web app shares this origin, so
- * anything stored there is one script away. A session the browser already held is ended. Answers the role (owner),
- * the CSRF token and the session's limits; never the session's id.
- */
-router.post('/api/local/admin/auth/password', async (ctx) => {
-    ctx.set('Cache-Control', 'no-store');
-    if (isPasswordRetired()) { refusePasswordRetired(ctx); return; }
-    const body = (ctx as any).requestBody || (ctx.request as any)?.body || {};
-    if (typeof body.password !== 'string' || !body.password.trim()) {
-        ctx.status = 400;
-        ctx.body = { error: 'Enter the admin password' };
-        return;
-    }
-    // opensSession: this session is held to the 2FA setup card while the node's 2FA is off (admin-auth.ts step 7c).
-    if (!(await checkAdminPasswordAuth(ctx as any, { opensSession: true }))) return;
-    // checkAdminAuth hands a header client a 2FA session for its next requests (X-Admin-2FA-Session); this sign-in's
-    // next requests ride the cookie, so it is not handed out.
-    const tfa = (ctx.state as any)?.tfaSessionToken;
-    if (tfa) {
-        revoke2faSession(tfa);
-        delete (ctx.state as any).tfaSessionToken;
-    }
-    const held = ctx.cookies.get(ADMIN_SESSION_COOKIE);
-    if (held) revokeAdminSession(held);
-    const session = createPasswordSession();
-    setAdminSessionCookie(ctx, session.sessionId);
-    ctx.set('X-CSRF-Token', session.csrfToken);
-    logger.security('AUTH', 'Successful administrative login.');
-    ctx.body = {
-        success: true,
-        role: 'owner',
-        // With the node's 2FA off this session opens only the 2FA setup card (admin-auth.ts TOTP_SETUP_ROUTES).
-        totpSetupRequired: passwordSessionNeedsTotpSetup(),
-        csrfToken: session.csrfToken,
-        hardExpiresAt: session.hardExpiresAt,
-        idleExpiresAt: session.idleExpiresAt,
-    };
-});
-
 // "Sign me out everywhere" from the app: its own nonces, within a 60-second window (engine/member-signature.ts).
 const revocationNonces = new NonceStore(60_000);
 
@@ -336,8 +303,7 @@ const revocationNonces = new NonceStore(60_000);
  * Revoke all web sessions for a member by bumping session_epoch in SQLite. Who can end whose:
  *   - a key session (owner, admin, moderator) or the app's signed request: the caller's own; the signed request always
  *     the signer's, whatever the body names;
- *   - an owner's key session, or the password: another member's too, named in the body (from the phone, after its
- *     unlock again); the password naming nobody is refused (400), as it has no sessions of its own;
+ *   - an owner's key session: another member's too, named in the body (from the phone, after its unlock again);
  *   - an automation token: nobody's (403 token_not_allowed, as on every sign-in route).
  * test-automation-tokens section 4b measures each over HTTP.
  */
@@ -347,7 +313,7 @@ router.post('/api/local/admin/auth/revoke-all', async (ctx) => {
     // The caller's own key, from their authentication alone (a key session, or the app's signature), never the body.
     let selfPubkey = '';
 
-    // Check if called with an active admin session or password auth
+    // Check if called with an active admin session
     const isAuthed = await checkAdminAuth(ctx as any);
     // An automation token has no sessions of its own, so it signs out nobody: checkAdminAuth refuses it here as on every
     // sign-in route (403 token_not_allowed), and that answer stands rather than falling through to the app's signature.
@@ -364,12 +330,6 @@ router.post('/api/local/admin/auth/revoke-all', async (ctx) => {
         // Signing someone else out everywhere is owner-only (above): from the phone it asks for its unlock again. Ending
         // your own sessions is not asked.
         if (targetPubkey && targetPubkey !== callerPubkey && !requirePhoneStepUp(ctx)) return;
-        // The password is nobody's own session: it signs out only the member it names, never one picked for it.
-        if (!targetPubkey && !callerPubkey) {
-            ctx.status = 400;
-            ctx.body = { error: 'Name the member to sign out everywhere (memberPubkey)' };
-            return;
-        }
         targetPubkey = targetPubkey || callerPubkey;
     } else {
         // Allow mobile app with signed headers (X-Public-Key, X-Signature). This path skips the signature middleware, so
@@ -377,7 +337,7 @@ router.post('/api/local/admin/auth/revoke-all', async (ctx) => {
         // provenKeySpelling). The signature check forgives case, so as sent, a key in capitals was the row an old door
         // stored under that spelling, and "sign me out everywhere" ended that row's sessions instead of the member's.
         // Verified as every signed request is (engine/member-signature.ts): signed for this community (421 for
-        // another's, 426 for the old format after the switch), and the nonce spent only once all of that holds.
+        // another's, 426 for the old format, unchecked: CUT4), and the nonce spent only once all of that holds.
         const pubKeyHex = provenKeySpelling(ctx.get('X-Public-Key'));
         const signatureBase64 = ctx.get('X-Signature');
         if (pubKeyHex && signatureBase64 && nodeRoleOf(pubKeyHex)) {
@@ -424,7 +384,7 @@ router.post('/api/local/admin/auth/revoke-all', async (ctx) => {
     const newEpoch = revokeAllMemberSessions(targetPubkey);
     // An owner signing out their OWN sessions everywhere (a key session naming itself or nobody, or the app's signed
     // request) also retires their break-glass code (#1531), so a code a stolen session made does not outlive it. Signing
-    // someone else out leaves their code alone, as does the password, which is nobody's own session.
+    // someone else out leaves their code alone.
     const breakGlassCodeRetired = !!selfPubkey && selfPubkey === targetPubkey && nodeRoleOf(targetPubkey) === 'owner'
         && retireBreakGlassCode(targetPubkey);
     clearAdminSessionCookie(ctx);
@@ -451,19 +411,6 @@ router.get('/api/local/admin/auth/session', async (ctx) => {
 
     if (sessionToken) {
         const res = validateAdminSession(sessionToken);
-        if (res.valid && res.session?.kind === 'password') {
-            ctx.body = {
-                authenticated: true,
-                isKeySession: false,
-                isPasswordSession: true,
-                memberPubkey: null,
-                role: 'owner',
-                totpSetupRequired: passwordSessionNeedsTotpSetup(),
-                hardExpiresAt: res.session.hardExpiresAt,
-                idleExpiresAt: res.session.idleExpiresAt,
-            };
-            return;
-        }
         if (res.valid && res.session) {
             ctx.body = {
                 authenticated: true,
@@ -475,27 +422,6 @@ router.get('/api/local/admin/auth/session', async (ctx) => {
                 sessionEpoch: res.session.sessionEpoch,
                 hardExpiresAt: res.session.hardExpiresAt,
                 idleExpiresAt: res.session.idleExpiresAt,
-            };
-            return;
-        }
-    }
-
-    // Check if authenticated via password
-    const hasPasswordCreds =
-        (typeof ctx.get === 'function' && (ctx.get('x-admin-password') || ctx.get('x-break-glass-code'))) ||
-        ctx.request?.headers?.['x-admin-password'] ||
-        ctx.headers?.['x-admin-password'] ||
-        ctx.request?.headers?.['x-break-glass-code'] ||
-        ctx.headers?.['x-break-glass-code'];
-
-    if (hasPasswordCreds) {
-        const ok = await checkAdminAuth(ctx as any);
-        if (ok) {
-            ctx.body = {
-                authenticated: true,
-                isKeySession: !!(ctx.state as any)?.isKeySession,
-                memberPubkey: (ctx.state as any)?.actor || null,
-                role: (ctx.state as any)?.adminRole || 'owner',
             };
             return;
         }
@@ -527,7 +453,7 @@ router.post('/api/local/admin/auth/logout', async (ctx) => {
  * POST /api/local/admin/auth/enrol
  * POST /api/local/admin/auth/break-glass/enrol
  * Enrols a member key and generates a unique per-owner break-glass code.
- * In break-glass mode, this is the ONLY route password/break-glass credentials can access.
+ * With the break-glass/enrol route, the only routes an owner's break-glass code opens (admin-auth.ts).
  */
 /**
  * Whether a role change needs an owner (engine/node-roles.ts): it names 'owner' or 'admin', or its target holds owner or
@@ -540,9 +466,7 @@ router.post('/api/local/admin/auth/logout', async (ctx) => {
  * moves their role to the new key (rekeyProof). An owner: the fresh proof every time (design case 18, C6 and C8), so a
  * stolen session can't give a key of its own an owner's or admin's role (enrol, node-roles, re-key), or take one away
  * with a role change. Removing (pruning, offboarding) or suspending an owner asks it too (ownerRemovalProof; #1984
- * confirmation N-1, Marty 15 Oct). In break-glass mode too (#1984 review B2): the password
- * and an earlier 2FA session are the stolen session C6 is for, and the owner recovering sends a current code with the
- * password. Anyone else (an admin, a break-glass code) is
+ * confirmation N-1, Marty 15 Oct). Anyone else (an admin, a break-glass code) is
  * asked what they were asked before, the phone step-up, and the engine decides as it always has: it refuses them unless
  * the node has no acting owner (grantNodeRole's bootstrap, #1006), and a break-glass code is the owners' recovery factor
  * itself.
@@ -595,7 +519,7 @@ async function ownerRemovalProof(ctx: any, action: OwnerOnlyAdminAction, target:
 /**
  * The pause tripwire's proof (removal by vote S4, design §3.4; decisions-engine.ts pauseChainRefusal): an admin with
  * OPEN_PAUSES_BEFORE_PROOF pauses whose votes are still open makes another only with an owner's fresh proof, the one the
- * owner-only routes ask (requireFreshProof). An owner, or the password, gives it; it stands for the proof pausing an owner
+ * owner-only routes ask (requireFreshProof). An owner gives it; it stands for the proof pausing an owner
  * asks too (ownerRemovalProof), so a code is never asked twice. An admin who is no owner can't give it, and is refused in
  * the engine's words. Asked only once nothing else refuses the pause. Answers and returns false when refused.
  */
@@ -641,7 +565,7 @@ const handleEnrol = async (ctx: any) => {
     }
 
     const callerRole = (ctx.state as any)?.adminRole;
-    const isBreakGlass = !!(ctx.state as any)?.isBreakGlassAuth || (isBreakGlassMode() && !(ctx.state as any)?.isKeySession);
+    const isBreakGlass = !!(ctx.state as any)?.isBreakGlassAuth;
     const requestedRole = body.role || 'owner';
     // The role's value before the proof, as the node-roles route checks it: a misspelt role must not spend a code (#2018 NB2).
     if (requestedRole !== 'owner' && requestedRole !== 'admin' && requestedRole !== 'moderator') {
@@ -650,7 +574,7 @@ const handleEnrol = async (ctx: any) => {
         return;
     }
 
-    // Enrol never bootstraps an owner: an owner key comes from an owner, the password, or break-glass,
+    // Enrol never bootstraps an owner: an owner key comes from an owner or a break-glass code,
     // full stop. The node-roles route DOES bootstrap, and #1006 was the two disagreeing about whether a
     // node whose sole owner is suspended has an owner. They cannot disagree again: both reach
     // `grantNodeRole`, and `nodeHasOwner()` answers that question once, inside it.
@@ -666,10 +590,10 @@ const handleEnrol = async (ctx: any) => {
     try {
         const res = enrolAdminOwnerKey({
             targetPubkey,
-            actorPubkey: (ctx.state as any)?.actor || (isBreakGlass ? 'break-glass:enrolment' : 'owner:password'),
+            actorPubkey: (ctx.state as any)?.actor,
             isBreakGlass,
             role: requestedRole,
-            madeBy: (ctx.state as any)?.isKeySession ? 'key-session' : isBreakGlass ? 'break-glass' : 'password',
+            madeBy: isBreakGlass ? 'break-glass' : 'key-session',
         });
         ctx.body = {
             success: true,
@@ -693,10 +617,8 @@ router.post('/api/local/admin/auth/break-glass/enrol', handleEnrol);
 /**
  * POST /api/local/admin/auth/break-glass/issue
  * Settings' "Make a break-glass code": a new code for an owner, shown once; the owner's earlier code stops working.
- * Owners only. A key session makes one for its own key and nobody else's. The password (an owner with no key behind it)
- * names the owner in `memberPubkey`, which must hold the owner role already: this grants nothing. A break-glass code is
- * a wrong password here (admin-auth.ts opens only the enrol routes to it), and break-glass mode closes it to the
- * password, as it does every route but enrolment.
+ * Owners only, signed in with their own key: a key session makes one for its own key and nobody else's. A break-glass
+ * code does not reach this route (admin-auth.ts opens only the enrol routes to it).
  */
 router.post('/api/local/admin/auth/break-glass/issue', async (ctx) => {
     // First, so a refusal is never cached either (#1531).
@@ -705,34 +627,23 @@ router.post('/api/local/admin/auth/break-glass/issue', async (ctx) => {
     if (!requireAdminRole(ctx, ['owner'], 'Only a node owner can make a break-glass code')) return;
     const state = ctx.state as any;
     const body = (ctx as any).requestBody || (ctx.request as any)?.body || {};
-    let target: string;
-    if (state.isKeySession) {
-        target = state.actor;
-        if (body.memberPubkey && body.memberPubkey !== target) {
-            ctx.status = 403;
-            ctx.body = { error: 'A break-glass code is made by its own owner: sign in with that owner\'s key' };
-            return;
-        }
-    } else {
-        target = typeof body.memberPubkey === 'string' ? body.memberPubkey : '';
-        if (!target) {
-            ctx.status = 400;
-            ctx.body = { error: 'memberPubkey is required: name the owner the code is for' };
-            return;
-        }
-        if (!isMemberKeySpelling(target)) {
-            ctx.status = 400;
-            ctx.body = { error: BAD_KEY_ERROR, code: BAD_KEY_CODE };
-            return;
-        }
+    if (!state.isKeySession) {
+        ctx.status = 403;
+        ctx.body = { error: 'A break-glass code is made by its own owner: sign in with that owner\'s key' };
+        return;
+    }
+    const target: string = state.actor;
+    if (body.memberPubkey && body.memberPubkey !== target) {
+        ctx.status = 403;
+        ctx.body = { error: 'A break-glass code is made by its own owner: sign in with that owner\'s key' };
+        return;
     }
     // A break-glass code is a full owner credential for one enrolment: the fresh proof every time (design case 18, C7).
     // Last, after the checks of the request itself: a current code is spent when it is checked (#2002 NB1). Whether the
     // named key holds the owner role is the engine's answer, after it.
     if (!(await requireFreshProof(ctx, body.code, 'make a break-glass code'))) return;
     try {
-        const code = issueBreakGlassCode(target, state.isKeySession ? `their own key session` : 'the admin password',
-            state.isKeySession ? 'key-session' : 'password');
+        const code = issueBreakGlassCode(target, 'their own key session', 'key-session');
         ctx.body = {
             success: true,
             memberPubkey: target,
@@ -743,148 +654,6 @@ router.post('/api/local/admin/auth/break-glass/issue', async (ctx) => {
         ctx.status = Number(e?.status) || 400;
         ctx.body = { error: e?.message || 'Could not make a break-glass code' };
     }
-});
-
-/**
- * POST /api/local/admin/auth/break-glass-mode
- * Toggles break-glass mode on or off.
- */
-router.post('/api/local/admin/auth/break-glass-mode', async (ctx) => {
-    if (!(await checkAdminAuth(ctx as any))) return;
-    if ((ctx.state as any)?.adminRole !== 'owner') {
-        ctx.status = 403;
-        ctx.body = { error: 'Only node owners can toggle break-glass mode' };
-        return;
-    }
-    // On, the password reaches key enrolment only, so a password-only co-owner is shut out of Settings: the fresh proof
-    // every time (design case 18, C5).
-    const body = (ctx as any).requestBody || (ctx.request as any)?.body || {};
-    if (typeof body.enabled !== 'boolean') {
-        ctx.status = 400;
-        ctx.body = { error: 'enabled (boolean) is required' };
-        return;
-    }
-    // After the check of the request: a current code is spent when it is checked (#2002 NB1).
-    if (!(await requireFreshProof(ctx, body.code, 'turn break-glass mode on or off'))) return;
-    setBreakGlassMode(body.enabled);
-    ctx.body = { success: true, breakGlassMode: isBreakGlassMode() };
-});
-
-/**
- * GET /api/local/admin/auth/break-glass-status: whether break-glass mode is on, for a signed-in admin only (public-routes
- * audit SEC-PUB-08: it was one bit to anyone, and no app reads it).
- */
-router.get('/api/local/admin/auth/break-glass-status', async (ctx) => {
-    if (!(await checkAdminAuth(ctx as any))) return;
-    ctx.body = { breakGlassMode: isBreakGlassMode() };
-});
-router.get('/api/local/admin/auth/break-glass/status', async (ctx) => {
-    if (!(await checkAdminAuth(ctx as any))) return;
-    ctx.body = { breakGlassMode: isBreakGlassMode() };
-});
-
-// ===================== RETIRE THE ADMIN PASSWORD (node sign-in design step 10, D1(c), D6) =====================
-
-/** The owners whose role acts now (a visitor's old row or a suspended owner is not one). */
-function actingOwners() {
-    return listNodeRoles().filter(r => r.role === 'owner' && nodeRoleOf(r.member_pubkey) === 'owner');
-}
-
-/** What Access & Security's "Retire the admin password" card shows. */
-function passwordRetirementView(callerPubkey: string | null) {
-    const retired = getLocalConfig().passwordRetired || null;
-    const owners = actingOwners();
-    return {
-        passwordRetired: !!retired,
-        retiredAt: retired?.at ?? null,
-        retiredByCallsign: retired?.byCallsign ?? null,
-        owners: owners.length,
-        // The caller's own break-glass code: retiring needs one (below). Null for a caller with no key (the password).
-        hasBreakGlassCode: callerPubkey ? !!owners.find(o => o.member_pubkey === callerPubkey)?.has_break_glass : null,
-    };
-}
-
-/**
- * GET /api/local/admin/auth/password-retirement — owners only.
- */
-router.get('/api/local/admin/auth/password-retirement', async (ctx) => {
-    ctx.set('Cache-Control', 'no-store');
-    if (!(await checkAdminAuth(ctx as any))) return;
-    if (!requireAdminRole(ctx, ['owner'], 'Only a node owner can see whether the admin password is retired')) return;
-    const state = ctx.state as any;
-    ctx.body = passwordRetirementView(state.isKeySession ? state.actor : null);
-});
-
-/**
- * POST /api/local/admin/auth/retire-password { acceptOneOwner?: true } — retires the admin password for good.
- * An owner signed in with their own key only (never the password itself, never a token), with the phone step-up of every
- * owner-only change. Refused while the caller has no break-glass code: with the password gone it is how an owner whose
- * phone is lost gets back in without the server's shell, and Settings makes one in a tap (step 3). Refused with one owner
- * unless the owner ticks "I accept one owner" (D6), which is logged. Then: the hash, the salt and the 2FA that guarded the
- * password are deleted, passwordRetired records when and by whom, every password session ends now (and the log sockets
- * they opened), the first-password file goes, a SECURITY line is logged and the community gets a critical announcement.
- * No route sets a password again; ADMIN_PASSWORD in .env is ignored on every later start (initAdminPassword).
- */
-router.post('/api/local/admin/auth/retire-password', async (ctx) => {
-    ctx.set('Cache-Control', 'no-store');
-    if (!(await checkAdminAuth(ctx as any))) return;
-    const state = ctx.state as any;
-    if (!state.isKeySession || state.adminRole !== 'owner') {
-        ctx.status = 403;
-        ctx.body = {
-            error: 'Only an owner signed in with their own key (Manage in the app, or "Sign in with your phone" on a computer) can retire the admin password',
-            code: 'owner_key_required',
-        };
-        return;
-    }
-    // Every password holder is shut out for good: Manage pressed within the last 90 seconds (design case 18, C4).
-    if (!(await requireFreshProof(ctx, undefined, 'retire the admin password'))) return;
-    if (isPasswordRetired()) {
-        ctx.status = 409;
-        ctx.body = { error: 'The admin password is already retired', code: 'password_retired', ...passwordRetirementView(state.actor) };
-        return;
-    }
-    const owners = actingOwners();
-    const me = owners.find(o => o.member_pubkey === state.actor);
-    if (!me?.has_break_glass) {
-        ctx.status = 409;
-        ctx.body = {
-            error: 'Make your break-glass code first (Access & Security, Break-glass code) and keep it somewhere safe: once the password is gone, it is how you get back in if your phone is lost.',
-            code: 'break_glass_code_needed',
-        };
-        return;
-    }
-    const body = (ctx as any).requestBody || (ctx.request as any)?.body || {};
-    const oneOwner = owners.length < 2;
-    if (oneOwner && body.acceptOneOwner !== true) {
-        ctx.status = 409;
-        ctx.body = {
-            error: 'This community has one owner. Add a second owner first, or tick "I accept one owner": if your phone and your 12 words are both lost, only your break-glass code or "beanpool recover" on the server get you back in.',
-            code: 'one_owner',
-            owners: owners.length,
-        };
-        return;
-    }
-    const at = Date.now();
-    const callsign = me.callsign || null;
-    updateLocalConfig({
-        adminHash: null, salt: null,
-        totpEnabled: false, totpSecret: null, totpBackupCodesHashes: [], totpPendingSecret: null, totpPendingBackupCodesHashes: [],
-        passwordRetired: { at, by: state.actor, byCallsign: callsign, acceptedOneOwner: oneOwner },
-    });
-    removeFirstPasswordFile('The admin password was retired');
-    const ended = endPasswordSessions();
-    const who = `${callsign || 'an owner'} (${String(state.actor).slice(0, 12)}…)`;
-    logger.security('AUTH', `The admin password was retired for good by ${who}${oneOwner ? ', who accepted being the only owner' : ''}; ${ended} password session(s) ended`);
-    noteSecurityEvent({
-        key: 'sec.keys',
-        detail: `The admin password was retired for good, by an owner; ${ended} password session${ended === 1 ? '' : 's'} ended. Owners now sign in with their keys.`,
-        actor: String(state.actor), actorRole: 'owner', high: true,
-    });
-    adminBroadcastAnnouncement('Admin Password Retired',
-        `${callsign || 'An owner'} retired this community's admin password. Settings now opens only with an owner's or admin's phone. If you did not expect this, tell your community's owners.`,
-        'critical');
-    ctx.body = { success: true, ...passwordRetirementView(state.actor), acceptedOneOwner: oneOwner, endedSessions: ended };
 });
 
 // ===================== LEDGER AUDIT ENDPOINTS =====================
@@ -952,8 +721,10 @@ router.post('/api/local/admin/ledger-rebaseline', async (ctx) => {
             };
             return;
         }
-        const normalizedBaseline = (Math.round(result.sumBalances * 10000) / 10000).toString();
-        const note = `[${new Date().toISOString()}] rebaselined at ${result.sumBalances.toFixed(4)} (drift was ${result.drift.toFixed(4)}): ${sanitizedReason}`;
+        // Whole hundredths (every balance was a number, asked just above): the baseline is the integer as text, read back
+        // exactly by LedgerAudit; the note says it in Beans.
+        const normalizedBaseline = String(result.sumBalances);
+        const note = `[${new Date().toISOString()}] rebaselined at ${hundredthsAsDecimalText(result.sumBalances)} Beans (drift was ${hundredthsAsDecimalText(result.drift)}): ${sanitizedReason}`;
         // Wrap both writes in a transaction so baseline and note are always consistent.
         db.transaction(() => {
             db.prepare(`INSERT INTO node_config (key, value) VALUES ('ledger_audit_baseline', ?) ON CONFLICT(key) DO UPDATE SET value=excluded.value`).run(normalizedBaseline);
@@ -1002,13 +773,13 @@ router.post('/api/local/admin/stranded-escrows/:escrowId/write-off', async (ctx)
     }
     // The log redacts anything shaped like a 64-hex key, so a key session's actor goes in short, as on the other
     // admin lines here. The full signer is on the ledger row's auth_signer, which `transactionId` points to.
-    logger.info('ADMIN', `Wrote off stranded ${result.escrowId} from the Commons: ${result.amount} Beans (Commons ${result.commonsBefore} → ${result.commonsAfter})`, {
+    logger.info('ADMIN', `Wrote off stranded ${result.escrowId} from the Commons: ${result.amount_c} hundredths (Commons ${result.commonsBefore_c} → ${result.commonsAfter_c})`, {
         escrowId: result.escrowId,
         tradeId: result.tradeId,
-        amount: result.amount,
+        amount_c: result.amount_c,
         transactionId: result.transactionId,
-        commonsBefore: result.commonsBefore,
-        commonsAfter: result.commonsAfter,
+        commonsBefore_c: result.commonsBefore_c,
+        commonsAfter_c: result.commonsAfter_c,
         actor: /^[0-9a-f]{64}$/i.test(actor) ? actor.substring(0, 12) : actor,
         memo: result.memo,
     });
@@ -1122,10 +893,36 @@ function readableServerAlerts(): ReturnType<typeof serverAlertsBanner> | undefin
     }
 }
 
-router.post('/api/local/admin/data', async (ctx) => {
-    if (!(await checkAdminAuth(ctx as any))) return;
-    
-    const pushTokenRows = (db.prepare(`SELECT public_key, platform FROM push_tokens`).all() as any[]) || [];
+/**
+ * The most members and posts /admin/data sends whole, in one answer, to a reader that asks for the lists (an older owner
+ * console, Settings' moderation page, scripts/grant-operator.mjs). Built in one go on the main thread, that answer cost a
+ * 10,000-member node 5 s with everything else waiting, 11.6 MB, and killed a 100,000-member one (out of heap after 65 s;
+ * capacity report 5 Nov, bottleneck 3). At these sizes it is about 1.2 MB and half a second, under the heavy-read cap.
+ * Past them the node says so (413, `code: admin_data_paged`) and the reader pages: /admin/data/members and /data/posts.
+ */
+const ADMIN_DATA_WHOLE_MAX_MEMBERS = 1_000;
+const ADMIN_DATA_WHOLE_MAX_POSTS = 3_000;
+const ADMIN_DATA_PAGED_CODE = 'admin_data_paged';
+/** A page of members: at most, and when no size is asked. Each row reads its member's trust profile (about 0.5 ms). */
+const ADMIN_MEMBERS_PAGE_MAX = 200;
+const ADMIN_MEMBERS_PAGE_DEFAULT = 100;
+/** A page of posts: at most, and when no size is asked. */
+const ADMIN_POSTS_PAGE_MAX = 100;
+const ADMIN_POSTS_PAGE_DEFAULT = 50;
+
+function pageLimit(asked: unknown, fallback: number, max: number): number {
+    const n = typeof asked === 'number' ? asked : parseInt(String(asked ?? ''), 10);
+    return Number.isInteger(n) && n > 0 ? Math.min(n, max) : fallback;
+}
+
+/**
+ * The admins' rows of these members, as /admin/data has always sent them. Each push token's platform, read for `keys`
+ * alone when given (a page) or every one (the whole list).
+ */
+function adminMemberRows(members: Member[], keys?: string[]) {
+    const pushTokenRows = ((keys
+        ? db.prepare(`SELECT public_key, platform FROM push_tokens WHERE public_key IN (SELECT value FROM json_each(?))`).all(JSON.stringify(keys))
+        : db.prepare(`SELECT public_key, platform FROM push_tokens`).all()) as any[]) || [];
     const platformMap = new Map<string, string>();
     for (const row of pushTokenRows) {
         if (row.public_key && row.platform) {
@@ -1138,42 +935,57 @@ router.post('/api/local/admin/data', async (ctx) => {
     for (const r of rolesList) {
         rolesByPubkey.set(r.member_pubkey, r.role);
     }
+    // The member's credit freeze as the node holds it (members.credit_frozen), so the manager's Freeze shows what the node
+    // did, not a guess: a refused freeze never shows as frozen, nor a done one as unfrozen after a refresh (the deciding
+    // review of #3121; Marty, 14 Nov 2026: four presses each froze, and the panel showed none of them); and a retired
+    // empty duplicate (engine/retire-duplicate.ts), which the list shows as such.
+    const STANDING_SQL = 'SELECT m.public_key, m.credit_frozen, r.retired_at FROM members m LEFT JOIN retired_accounts r ON r.member_pubkey = m.public_key';
+    const standingRows = (keys
+        ? db.prepare(`${STANDING_SQL} WHERE m.public_key IN (SELECT value FROM json_each(?))`).all(JSON.stringify(keys))
+        : db.prepare(STANDING_SQL).all()) as Array<{ public_key: string; credit_frozen: number | null; retired_at: string | null }>;
+    const standingOf = new Map(standingRows.map(r => [r.public_key, r]));
 
-    ctx.body = {
-        members: getAllMembers().filter(m => m.status !== 'pruned').map(m => {
-            const isVoucher = canVouch(m.publicKey);
-            // The member's real tier, from the same profile their own app shows. `m.earnedCredit` is only
-            // the granted lane (it leaves out earned trade and vouches), and vouching is a capability
-            // shown by canVouch, not a tier.
-            const tier = getMemberTrustProfile(m.publicKey).tier.name;
-            // An admin sees no more of a member's contact details than any member does: the choice reads "Hidden —
-            // only you can see it", and the manager never shows them. `profiles` below goes through the same rule as
-            // the profile page (contactVisibleTo) with no viewer, and a password proves no member, so it carries no
-            // contact details at all. The rest of the row stays: the manager draws the invite tree, pruning and roles
-            // from it. Each photo as its URL (avatarUrlOf, from the row's avatar_ref), which the manager, served by this node,
-            // shows as it shows a photo: a list of every member never reads every photo (it sent each one twice, here and in
-            // `profiles`, which at 30,000 members with photos would be 1.6 GB).
-            const { contactValue, contactVisibility, avatarRef, ...row } = m;
-            void contactValue; void contactVisibility;
-            return {
-                ...row,
-                avatarUrl: avatarUrlOf(m.publicKey, avatarRef),
-                // Admins see the day too: a node admin could otherwise match secret-ballot votes to voters.
-                lastActiveAt: lastActiveForViewer(m.lastActiveAt, m.publicKey),
-                tier,
-                standing: tier,
-                canVouch: isVoucher,
-                nodeRole: rolesByPubkey.get(m.publicKey) ?? null,
-                platform: platformMap.get(m.publicKey) || (m as any).platform || 'unknown',
-            };
-        }),
-        profiles: getAllProfiles(),
-        // The admins see posts hidden by reports too (G3), marked hiddenByReportsAt. Polls carry their counts and not
-        // who voted for what: that is for members (includeVoters), and the manager never shows it. A listing someone took
-        // shows its status and dates, not who took it or its deal (withoutTradeParty): a trade shows only its two people,
-        // and an admin's look at one is the logged one, /admin/disputes (queue item 29, Marty 4 Oct). The manager and
-        // the settings page read none of the three.
-        posts: getPosts({ includeHidden: true }).filter(p => p.status !== 'cancelled').map(withoutTradeParty),
+    return members.filter(m => m.status !== 'pruned').map(m => {
+        // The member's real tier, from the same profile their own app shows. `m.earnedCredit` is only
+        // the granted lane (it leaves out earned trade).
+        const tier = getMemberTrustProfile(m.publicKey).tier.name;
+        // An admin sees no more of a member's contact details than any member does: the choice reads "Hidden —
+        // only you can see it", and the manager never shows them. `profiles` goes through the same rule as
+        // the profile page (contactVisibleTo) with no viewer, and a password proves no member, so it carries no
+        // contact details at all. The rest of the row stays: the manager draws the invite tree, pruning and roles
+        // from it. Each photo as its URL (avatarUrlOf, from the row's avatar_ref), which the manager, served by this node,
+        // shows as it shows a photo: a list of every member never reads every photo (it sent each one twice, here and in
+        // `profiles`, which at 30,000 members with photos would be 1.6 GB).
+        const { contactValue, contactVisibility, avatarRef, ...row } = m;
+        void contactValue; void contactVisibility;
+        return {
+            ...row,
+            avatarUrl: avatarUrlOf(m.publicKey, avatarRef),
+            // Admins see the day too: a node admin could otherwise match secret-ballot votes to voters.
+            lastActiveAt: lastActiveForViewer(m.lastActiveAt, m.publicKey),
+            tier,
+            standing: tier,
+            // The badge an owner or admin gave them (engine/badges.ts), or null: the tier picker's value. Recognition only.
+            badge: memberBadge(db, m.publicKey),
+            nodeRole: rolesByPubkey.get(m.publicKey) ?? null,
+            platform: platformMap.get(m.publicKey) || (m as any).platform || 'unknown',
+            creditFrozen: standingOf.get(m.publicKey)?.credit_frozen === 1,
+            retiredAt: standingOf.get(m.publicKey)?.retired_at ?? null,
+        };
+    });
+}
+
+/**
+ * The owner console's data. `lists: 'none'` (the console since the capacity fix) is the summary: the health, the
+ * reports, the counts, and no member or post, so it costs much the same on any node; the console then reads the members
+ * and the posts a page at a time. Without it, the lists come whole as before, up to the sizes above, and past them a
+ * plain refusal that says how many and where the pages are, never a list cut short with nothing to say so.
+ */
+router.post('/api/local/admin/data', async (ctx) => {
+    if (!(await checkAdminAuth(ctx as any))) return;
+    const body = (ctx as any).requestBody || (ctx.request as any)?.body || {};
+    const counts = getAdminMemberCounts();
+    const summary = {
         health: healthFor(ctx),
         reports: getReports().reports,
         reportCount: getReportCount(),
@@ -1186,13 +998,109 @@ router.post('/api/local/admin/data', async (ctx) => {
         // Requests to join waiting for an answer (front doors S1): a count, no names. Home's Action Required says where
         // they are answered (People → Invites in the app); the manager has no list of them.
         knockCount: actionableKnockCount(),
-        // Each member's posts and messages; of trades, only the community's totals (queue item 29, Marty 4 Oct).
-        memberStats: getMemberStats(),
+        // Local knowledge suggestions waiting for an owner or admin to check (engine/knowledge-drafts.ts): a count, no names.
+        // Settings Home shows only the count and says where they are answered (in the BeanPool app, on Learn).
+        knowledgeDraftCount: knowledgeDraftCount(),
+        // Of trades, only the community's totals (queue item 29, Marty 4 Oct).
         tradeTotals: getTradeTotals(),
         // The Commons pot, as members' apps show it (public in /api/community/info): Settings' Home card. Before this the
         // card read a field no node sent, and said 0.0 on every node.
         commonsBalance: getCommonsBalance(),
+        // What the screens counted by listing every member (getAdminMemberCounts), and what a walk of the pages meets.
+        counts,
     };
+    if (body.lists === 'none') {
+        ctx.body = summary;
+        return;
+    }
+    const postCount = db.prepare(`SELECT COUNT(*) FROM posts WHERE status IS NOT 'cancelled'`).pluck().get() as number;
+    if (counts.members > ADMIN_DATA_WHOLE_MAX_MEMBERS || postCount > ADMIN_DATA_WHOLE_MAX_POSTS) {
+        ctx.status = 413;
+        ctx.body = {
+            error: `This node has ${counts.members.toLocaleString('en')} members and ${postCount.toLocaleString('en')} posts, too many to send in one answer. `
+                + 'Reload the owner console: it reads them a page at a time.',
+            code: ADMIN_DATA_PAGED_CODE,
+            counts,
+            pages: { members: '/api/local/admin/data/members', posts: '/api/local/admin/data/posts' },
+        };
+        return;
+    }
+    await heavyRead(ctx, 'admin-data', () => {
+        ctx.body = {
+            ...summary,
+            members: adminMemberRows(getAllMembers()),
+            profiles: getAllProfiles(),
+            // The admins see posts hidden by reports too (G3), marked hiddenByReportsAt. Polls carry their counts and not
+            // who voted for what: that is for members (includeVoters), and the manager never shows it. A listing someone took
+            // shows its status and dates, not who took it or its deal (withoutTradeParty): a trade shows only its two people,
+            // and an admin's look at one is the logged one, /admin/disputes (queue item 29, Marty 4 Oct). The manager and
+            // the settings page read none of the three.
+            // Pages of Local knowledge too (`withKnowledge`): Settings' posts list is where an owner or admin takes one down
+            // (its Type Filter's "Local knowledge", DESIGN-local-knowledge-fable.md §8 K9). No app reads this answer.
+            posts: getPosts({ includeHidden: true, withKnowledge: true }).filter(p => p.status !== 'cancelled').map(withoutTradeParty),
+            // Each member's posts and messages.
+            memberStats: getMemberStats(),
+        };
+    });
+});
+
+/**
+ * The admins' members, a page at a time: the rows, profiles and member stats /admin/data sent for every member, for
+ * `limit` of them (at most ADMIN_MEMBERS_PAGE_MAX), oldest joined first (getAdminMembersPage). `cursor` is the
+ * `nextCursor` of the page before; a page with none is the last. `q` narrows it to a callsign or key holding the words,
+ * and `total` counts what the walk will meet. The same admins as /admin/data, and nothing it didn't send.
+ */
+router.post('/api/local/admin/data/members', async (ctx) => {
+    if (!(await checkAdminAuth(ctx as any))) return;
+    ctx.set('Cache-Control', 'no-store');
+    const body = (ctx as any).requestBody || (ctx.request as any)?.body || {};
+    const limit = pageLimit(body.limit, ADMIN_MEMBERS_PAGE_DEFAULT, ADMIN_MEMBERS_PAGE_MAX);
+    const cursor = body.cursor ?? null;
+    const after = typeof cursor === 'string' ? parseAdminMemberPageKey(cursor) : null;
+    if (cursor !== null && !after) {
+        ctx.status = 400;
+        ctx.body = { error: 'Not a page cursor this node handed out', code: 'bad_cursor' };
+        return;
+    }
+    const q = typeof body.q === 'string' ? body.q.trim().slice(0, 100) : '';
+    await heavyRead(ctx, heavyReadKey('admin-data-members', { limit }), () => {
+        const page = getAdminMembersPage(after, limit, q || undefined);
+        ctx.body = {
+            members: adminMemberRows(page.members, page.members.map(m => m.publicKey)),
+            profiles: page.profiles,
+            memberStats: page.stats,
+            nextCursor: page.next,
+            total: page.total,
+            limit,
+        };
+    });
+});
+
+/**
+ * The admins' posts, a page at a time: the posts /admin/data sent, as it sent them (withoutTradeParty), `limit` of them
+ * (at most ADMIN_POSTS_PAGE_MAX), newest changed first, each page below the last row of the one before (engine SyncPage).
+ * A post that changes while the console pages moves above every cursor handed out: the next first page has it. A
+ * cancelled post is left out after the read, so a page can hold fewer than `limit` and still have a `nextCursor`. The
+ * read looks one row past the page, so a full last page has none.
+ */
+router.post('/api/local/admin/data/posts', async (ctx) => {
+    if (!(await checkAdminAuth(ctx as any))) return;
+    ctx.set('Cache-Control', 'no-store');
+    const body = (ctx as any).requestBody || (ctx.request as any)?.body || {};
+    const limit = pageLimit(body.limit, ADMIN_POSTS_PAGE_DEFAULT, ADMIN_POSTS_PAGE_MAX);
+    const cursor = body.cursor ?? null;
+    if (cursor !== null && (typeof cursor !== 'string' || !parsePageKey(cursor))) {
+        ctx.status = 400;
+        ctx.body = { error: 'Not a page cursor this node handed out', code: 'bad_cursor' };
+        return;
+    }
+    await heavyRead(ctx, heavyReadKey('admin-data-posts', { limit }), () => {
+        // One row past the page, as the members pages read: a full last page hands out no cursor (SyncPage.lookAhead).
+        const page: SyncPage = { after: cursor, next: null, lookAhead: true };
+        // With Local knowledge, as the whole answer above: Settings' posts list holds every page.
+        const posts = getPosts({ includeHidden: true, withKnowledge: true, syncPage: page, limit }).filter(p => p.status !== 'cancelled').map(withoutTradeParty);
+        ctx.body = { posts, nextCursor: page.next, limit };
+    });
 });
 
 router.post('/api/local/admin/ws-connections', async (ctx) => {
@@ -1594,18 +1502,84 @@ function refuseModeratorsOwnPost(ctx: any, postId: string | null | undefined, do
     const post = db.prepare('SELECT author_pubkey FROM posts WHERE id = ?').get(postId) as { author_pubkey: string | null } | undefined;
     if (!isModeratorsOwn(ctx, post?.author_pubkey)) return false;
     ctx.status = 403;
-    ctx.body = { success: false, error: `A moderator cannot ${doing} their own post, or one by an enterprise they keep. Ask another moderator, an admin or an owner.` };
+    ctx.body = { success: false, error: ownPostWords(doing) };
     return true;
+}
+
+const ownPostWords = (doing: string) => `A moderator cannot ${doing} their own post, or one by an enterprise they keep. Ask another moderator, an admin or an owner.`;
+const ownForumPostWords = (doing: string) => `A moderator cannot ${doing} their own forum post. Ask another moderator, an admin or an owner.`;
+
+/** What a moderator reads on trying to restore a post on hold. Their card already says it (apps/manager lib/post-on-hold-words.ts). */
+const HELD_RESTORE_REFUSAL = 'This post is on hold: only an owner or admin can put it back.';
+const HELD_RESTORE_CODE = 'on_hold_owner_or_admin';
+
+/**
+ * Who may put back a post on hold, an assistant's takedown that goes for good at 7 days (engine/agent-takedowns.ts,
+ * engine/forum-takedowns.ts): an owner's or an admin's own session, as Settings' Put back (agent/takedowns-route.ts). Never a
+ * moderator, and never a token.
+ */
+const mayPutBackHeld = (ctx: any): boolean =>
+    !ctx.state?.automationTokenId && (ctx.state?.adminRole === 'owner' || ctx.state?.adminRole === 'admin');
+
+type RestoreTarget = { kind: 'post' | 'forum'; id: string };
+type RestoreAnswer = { status: 200 } | { status: 403 | 404 | 409; error: string; code?: string };
+
+/**
+ * What this caller's restore of this post answers, before anything changes. Decided here once, for listings and forum posts
+ * alike: both restore routes refuse by it, and Settings' list hands each report's card the answer (`restorable`), so a card
+ * offers Restore only when pressing it works (#3239 round 3).
+ * - No such post: 404. Nothing to restore: 409, for a post not hidden, or a forum post removed already (a listing its author
+ *   took down while hidden can still be restored: its reporters hear it is no longer up).
+ * - A moderator's own post, or one by an enterprise they keep: 403, what members did about it is someone else's to undo.
+ * - A post on hold: 403 unless an owner or an admin asks (mayPutBackHeld). A post merely hidden by reports stays a moderator's.
+ */
+function restoreAnswer(ctx: any, t: RestoreTarget): RestoreAnswer {
+    let hidden: boolean, held: boolean, writer: string | null;
+    if (t.kind === 'post') {
+        const p = db.prepare('SELECT author_pubkey, active, status, hidden_by_reports_at, removed_by_moderator_at FROM posts WHERE id = ?').get(t.id) as
+            { author_pubkey: string | null; active: number; status: string | null; hidden_by_reports_at: string | null; removed_by_moderator_at: string | null } | undefined;
+        if (!p) return { status: 404, error: 'Post not found' };
+        hidden = !!p.hidden_by_reports_at;
+        held = onHold(p as any);
+        writer = p.author_pubkey;
+    } else {
+        const f = reportedForumPost(t.id);
+        if (!f) return { status: 404, error: 'Forum post not found' };
+        if (f.removed) return { status: 409, error: 'This forum post was removed, so there is nothing to restore' };
+        hidden = f.hidden;
+        held = f.onHold;
+        writer = forumPostWriter(t.id);
+    }
+    if (isModeratorsOwn(ctx, writer)) return { status: 403, error: t.kind === 'post' ? ownPostWords('restore') : ownForumPostWords('restore') };
+    if (!hidden) return { status: 409, error: t.kind === 'post' ? 'This post is not hidden, so there is nothing to restore' : 'This forum post is not hidden, so there is nothing to restore' };
+    if (held && !mayPutBackHeld(ctx)) return { status: 403, error: HELD_RESTORE_REFUSAL, code: HELD_RESTORE_CODE };
+    return { status: 200 };
+}
+
+/** Answers the refusal and returns true when restoreAnswer refuses this caller. */
+function refuseRestore(ctx: any, t: RestoreTarget): boolean {
+    const answer = restoreAnswer(ctx, t);
+    if (answer.status === 200) return false;
+    ctx.status = answer.status;
+    ctx.body = { success: false, error: answer.error, ...(answer.code ? { code: answer.code } : {}) };
+    return true;
+}
+
+/** The post a report names, as restoreAnswer reads it: a listing's or a forum post's, never a Pulse item's. */
+function reportRestoreTarget(r: { postId?: unknown; targetPulseItemId?: unknown; targetForumPostId?: unknown }): RestoreTarget | null {
+    if (typeof r.targetForumPostId === 'string' && r.targetForumPostId) return { kind: 'forum', id: r.targetForumPostId };
+    if (typeof r.postId === 'string' && r.postId && !r.targetPulseItemId) return { kind: 'post', id: r.postId };
+    return null;
 }
 
 /**
  * Restore a post hidden by reports (G3, engine/auto-moderation.ts). Owners, admins and moderators: every open report
  * on it is dismissed (its reporters hear it was kept, and cannot hide it again), and everyone sees it again. A
- * moderator can't restore their own.
+ * moderator can't restore their own, nor a post on hold: that is an owner's or an admin's (restoreAnswer).
  */
 router.post('/api/local/admin/posts/:id/restore', async (ctx) => {
     if (!(await checkAdminAuth(ctx as any))) return;
-    if (refuseModeratorsOwnPost(ctx, ctx.params.id, 'restore')) return;
+    if (refuseRestore(ctx, { kind: 'post', id: ctx.params.id })) return;
     // An assistant's suggestion is approved by this same call (agent/suggestions.ts): it must match before anything changes.
     if (!admitSuggestion(ctx, { kind: 'restore_post', postId: ctx.params.id })) return;
     const result = restoreHiddenPost(ctx.params.id);
@@ -1623,6 +1597,39 @@ router.post('/api/local/admin/posts/:id/restore', async (ctx) => {
     logger.info('ADMIN', `Restored post ${ctx.params.id}, hidden by reports, by ${by} (${(ctx.state as any)?.adminRole})${suggestionAuditSuffix(ctx)}`);
     ctx.body = { success: true };
     settleSuggestion(ctx, '', { logged: true });
+});
+
+/** The same refusal for a forum post of the moderator's own (slice F2): what members did about it is someone else's to undo. */
+function refuseModeratorsOwnForumPost(ctx: any, postId: string | null | undefined, doing: string): boolean {
+    if (!postId || !isModeratorsOwn(ctx, forumPostWriter(postId))) return false;
+    ctx.status = 403;
+    ctx.body = { success: false, error: ownForumPostWords(doing) };
+    return true;
+}
+
+/**
+ * Restore a forum post hidden while the moderators look (slice F2, engine/forum-moderation.ts). Owners, admins and
+ * moderators: every open report on it is dismissed (its reporters hear it was kept, and cannot hide it again), and everyone
+ * reads it again. A moderator can't restore their own, nor a post on hold: that is an owner's or an admin's (restoreAnswer). No
+ * assistant's suggestion reaches it (DESIGN-forums-fable.md §6).
+ */
+router.post('/api/local/admin/forum/posts/:id/restore', async (ctx) => {
+    if (!(await checkAdminAuth(ctx as any))) return;
+    if (refuseRestore(ctx, { kind: 'forum', id: ctx.params.id })) return;
+    const result = restoreHiddenForumPost(ctx.params.id);
+    if (result === 'not_found') {
+        ctx.status = 404;
+        ctx.body = { success: false, error: 'Forum post not found' };
+        return;
+    }
+    if (result === 'not_hidden') {
+        ctx.status = 409;
+        ctx.body = { success: false, error: 'This forum post is not hidden, so there is nothing to restore' };
+        return;
+    }
+    const by = ctx.state?.actor ? String(ctx.state.actor).substring(0, 12) : 'owner:password';
+    logger.info('ADMIN', `Restored forum post ${ctx.params.id}, hidden while moderators looked, by ${by} (${(ctx.state as any)?.adminRole})`);
+    ctx.body = { success: true };
 });
 
 /**
@@ -1911,6 +1918,12 @@ router.post('/api/local/admin/users/:pubkey/status', async (ctx) => {
     }
     const actor = resolveAdminActor(ctx);
     if (!actor) return;
+    // A retired empty duplicate is no suspension: Bring back undoes it (POST …/unretire), which clears its mark too.
+    if (isRetiredKey(ctx.params.pubkey)) {
+        ctx.status = 409;
+        ctx.body = { error: RETIRE_WORDS.useBringBack, code: 'retired' };
+        return;
+    }
     if (!stepUpIfOwnerOnly(ctx, 'lift', ctx.params.pubkey)) return;
     const result = adminLiftSuspension(ctx.params.pubkey, actor);
     if (!result.success) {
@@ -1922,18 +1935,108 @@ router.post('/api/local/admin/users/:pubkey/status', async (ctx) => {
     ctx.body = { success: true };
 });
 
+/**
+ * Retire an empty duplicate, and bring one back (engine/retire-duplicate.ts; Marty, 14 Nov 2026: an account made in error
+ * should not go to the community's vote). An owner only, by their own key session, which names them in the log and in the
+ * row (retired_by); never an automation token, and from the phone's hand-off the unlock again (requireAdminRole). The GET
+ * says whether this account may be retired now (the manager shows the button only then) and, if not, why in words.
+ * Answers the owner, with its own key session, after the role and session checks; `null` when they fail.
+ */
+function retireActor(ctx: any): string | null {
+    if (!requireAdminRole(ctx, ['owner'], RETIRE_WORDS.ownerOnly)) return null;
+    const actor = (ctx.state as any)?.actor;
+    if ((ctx.state as any)?.automationTokenId || typeof actor !== 'string' || !/^[0-9a-f]{64}$/.test(actor)) {
+        ctx.status = 403;
+        ctx.body = { error: RETIRE_WORDS.keyOnly, code: 'key_session_only' };
+        return null;
+    }
+    return actor;
+}
+
+router.get('/api/local/admin/users/:pubkey/retire', async (ctx) => {
+    if (!(await checkAdminAuth(ctx as any))) return;
+    ctx.set('Cache-Control', 'no-store');
+    const actor = retireActor(ctx);
+    if (!actor) return;
+    const why = emptyAccountRefusal(actor, ctx.params.pubkey);
+    ctx.body = why ? { allowed: false, rule: why.rule, code: why.code, error: why.error } : { allowed: true };
+});
+
+router.post('/api/local/admin/users/:pubkey/retire', async (ctx) => {
+    if (!(await checkAdminAuth(ctx as any))) return;
+    const actor = retireActor(ctx);
+    if (!actor) return;
+    const target = ctx.params.pubkey;
+    try {
+        const why = retireEmptyDuplicate(actor, target);
+        if (why) {
+            ctx.status = why.status;
+            ctx.body = { error: why.error, code: why.code, rule: why.rule };
+            return;
+        }
+    } catch (e) {
+        if (!(e instanceof StandbyLedgerError)) throw e;
+        ctx.status = e.status;
+        ctx.body = { error: e.message, code: e.code };
+        return;
+    }
+    // Whom, then by whom (both short keys, and the owner's name); the log row carries when.
+    logger.info('ADMIN', `Retired ${target.substring(0, 12)} as an empty duplicate by ${actor.substring(0, 12)} (@${getMember(actor)?.callsign ?? ''})`);
+    ctx.body = { success: true, retired: true };
+});
+
+router.post('/api/local/admin/users/:pubkey/unretire', async (ctx) => {
+    if (!(await checkAdminAuth(ctx as any))) return;
+    const actor = retireActor(ctx);
+    if (!actor) return;
+    const target = ctx.params.pubkey;
+    try {
+        if (!bringBackRetired(target)) {
+            ctx.status = 409;
+            ctx.body = { error: RETIRE_WORDS.notRetired, code: 'not_retired' };
+            return;
+        }
+    } catch (e) {
+        if (!(e instanceof StandbyLedgerError)) throw e;
+        ctx.status = e.status;
+        ctx.body = { error: e.message, code: e.code };
+        return;
+    }
+    logger.info('ADMIN', `Brought back ${target.substring(0, 12)} (retired as an empty duplicate) by ${actor.substring(0, 12)} (@${getMember(actor)?.callsign ?? ''})`);
+    ctx.body = { success: true, retired: false };
+});
+
+// Freeze or unfreeze a member's whole credit line (the manager's "Freeze"; Marty, 14 Nov 2026). An owner or admin, by their
+// own key session, which names them in the log; never their own account, and only an owner an owner (state-engine
+// creditFreezeRefusal), with the phone's step-up there (adminActionNeedsOwner 'freeze'). Body: { freeze }.
 router.post('/api/local/admin/users/:pubkey/freeze', async (ctx) => {
     if (!(await checkAdminAuth(ctx as any))) return;
+    if (!requireAdminRole(ctx, ['owner', 'admin'], 'Only an owner or admin of this community can freeze a member.')) return;
+    const actor = (ctx.state as any)?.actor;
+    if ((ctx.state as any)?.automationTokenId || typeof actor !== 'string' || !/^[0-9a-f]{64}$/.test(actor)) {
+        ctx.status = 403;
+        ctx.body = { error: wordsFor('en').t(CREDIT_FREEZE_WORDS.keyOnly), code: 'key_session_only' };
+        return;
+    }
+    const target = ctx.params.pubkey;
+    const refusal = creditFreezeRefusal(actor, target);
+    if (refusal) {
+        ctx.status = refusal.status;
+        ctx.body = { error: refusal.error, code: refusal.code };
+        return;
+    }
+    if (!stepUpIfOwnerOnly(ctx, 'freeze', target, actor)) return;
     const body = (ctx as any).requestBody || {};
     const freeze = body.freeze === true;
     try {
-        const ok = adminSetCreditFrozen(ctx.params.pubkey, freeze);
+        const ok = adminSetCreditFrozen(target, freeze);
         if (!ok) {
             ctx.status = 404;
             ctx.body = { error: 'Member not found' };
             return;
         }
-        logger.info('ADMIN', `${freeze ? 'Froze' : 'Unfroze'} credit floor for ${ctx.params.pubkey.substring(0, 12)}`);
+        // Whom, then by whom (both short keys); the log row carries when.
+        logger.info('ADMIN', `${freeze ? 'Froze' : 'Unfroze'} the credit line of ${target.substring(0, 12)} by ${actor.substring(0, 12)}`);
         ctx.body = { success: true, frozen: freeze };
     } catch (e: any) {
         ctx.status = 400;
@@ -1941,61 +2044,61 @@ router.post('/api/local/admin/users/:pubkey/freeze', async (ctx) => {
     }
 });
 
-// Promote a member to (or demote from) the Elder tier — grants Elder *standing* (a deep
-// credit floor via granted credit), but NOT password-admin powers. NOTE: Elder standing no
-// longer confers the power to vouch; that is the separate, explicit voucher capability below.
-// Body: { password, grant?: boolean } (defaults to grant).
-router.post('/api/local/admin/users/:pubkey/elder', async (ctx) => {
-    if (!(await checkAdminAuth(ctx as any))) return;
-    const body = (ctx as any).requestBody || {};
-    const grant = body.grant !== false; // default: grant
-    try {
-        adminSetElder(ctx.params.pubkey, grant);
-        logger.info('ADMIN', `${grant ? 'Granted' : 'Revoked'} Elder for ${ctx.params.pubkey.substring(0, 12)}`);
-        ctx.body = { success: true, granted: grant };
-    } catch (e: any) {
-        ctx.status = 400;
-        ctx.body = { error: e?.message || 'Failed to update Elder status' };
-    }
-});
-
-// Grant or revoke the vouch capability (the "appointed voucher" / super-Elder switch). This
-// is the single Sybil-critical power: an appointed voucher can hand out the -20 credit floor
-// to newcomers. Admin-only, decoupled from tier so grinding to Elder never confers it.
-// Body: { password, grant?: boolean } (defaults to grant).
-router.post('/api/local/admin/users/:pubkey/voucher', async (ctx) => {
-    if (!(await checkAdminAuth(ctx as any))) return;
-    const body = (ctx as any).requestBody || {};
-    const grant = body.grant !== false; // default: grant
-    try {
-        adminSetVoucher(ctx.params.pubkey, grant);
-        logger.info('ADMIN', `${grant ? 'Granted' : 'Revoked'} vouch capability for ${ctx.params.pubkey.substring(0, 12)}`);
-        ctx.body = { success: true, granted: grant };
-    } catch (e: any) {
-        ctx.status = 400;
-        ctx.body = { error: e?.message || 'Failed to update voucher capability' };
-    }
-});
-
-// Assign a TIER BADGE to a member. The badge grants that tier's trust value (granted-credit
-// lane), landing the member's floor at the tier entry: Resident -200, Steward -600, Elder
-// -1400, Newcomer clears it. Distinct from the vouch capability above. Body: { password, tier }.
+// Give a member a tier BADGE, or take it back (Newcomer): recognition only, it gives no credit (Marty, 12 Nov 2026: "tiers
+// badge only"; engine/badges.ts). An owner or admin, by their own key session, which names them in the log; never their own.
+// The member is told (a kept notice, live and as a push). Body: { tier }.
 router.post('/api/local/admin/users/:pubkey/tier', async (ctx) => {
     if (!(await checkAdminAuth(ctx as any))) return;
+    if (!requireAdminRole(ctx, ['owner', 'admin'], 'Only an owner or admin of this community can give a badge.')) return;
+    const actor = (ctx.state as any)?.actor;
+    if ((ctx.state as any)?.automationTokenId || typeof actor !== 'string' || !/^[0-9a-f]{64}$/.test(actor)) {
+        ctx.status = 403;
+        ctx.body = { error: 'Sign in with your own key to give a badge, so it is logged in your name.', code: 'key_session_only' };
+        return;
+    }
     const body = (ctx as any).requestBody || {};
-    const tier = body.tier;
-    if (!['Newcomer', 'Resident', 'Steward', 'Elder'].includes(tier)) {
-        ctx.status = 400;
-        ctx.body = { error: 'tier must be one of Newcomer, Resident, Steward, Elder' };
+    try {
+        const result = setMemberBadge(actor, ctx.params.pubkey, body.tier, (notice) => tellVoucherNotice(notice, { broadcast, dispatchPushNotification }));
+        if (result.changed) logger.info('ADMIN', `Badge ${result.badge} for ${ctx.params.pubkey.substring(0, 12)} by ${actor.substring(0, 12)}`);
+        ctx.body = { success: true, tier: result.badge, changed: result.changed };
+    } catch (e) {
+        if (!(e instanceof BadgeError) && !(e instanceof StandbyLedgerError)) throw e;
+        ctx.status = e.status;
+        ctx.body = { error: e.message, code: e.code };
+    }
+});
+
+// The tags members typed on listings here, for the owners' and admins' Tags page (engine/free-tags.ts, slice F3): each
+// with its live listings, its authors and when it was first seen (counts, never who), whether members are offered it, and
+// the rule on it. Not a moderator's (MODERATOR_ROUTES).
+router.get('/api/local/admin/free-tags', async (ctx) => {
+    if (!(await checkAdminAuth(ctx as any))) return;
+    if (!requireAdminRole(ctx, ['owner', 'admin'], 'Only an owner or admin of this community can see its tags.')) return;
+    ctx.body = { tags: freeTagCounts(), offerAuthors: FREE_TAG_OFFER_AUTHORS, offerDays: FREE_TAG_OFFER_DAYS };
+});
+
+// Hide a typed tag from what members are offered, merge it into a library tag ({ into }), or clear its rule; any other
+// action is 400 `bad_action` (after the sign-in check, as every admin route). Admin level, as hiding a post is; a key session
+// only, so each rule is in someone's name. Listings keep their text either way.
+router.post('/api/local/admin/free-tags/:key/:action', async (ctx) => {
+    if (!(await checkAdminAuth(ctx as any))) return;
+    if (!requireAdminRole(ctx, ['owner', 'admin'], 'Only an owner or admin of this community can change how a tag is offered.')) return;
+    const actor = (ctx.state as any)?.actor;
+    if ((ctx.state as any)?.automationTokenId || typeof actor !== 'string' || !/^[0-9a-f]{64}$/.test(actor)) {
+        ctx.status = 403;
+        ctx.body = { error: 'Sign in with your own key to change how a tag is offered, so it is logged in your name.', code: 'key_session_only' };
         return;
     }
     try {
-        adminSetTier(ctx.params.pubkey, tier);
-        logger.info('ADMIN', `Set tier ${tier} for ${ctx.params.pubkey.substring(0, 12)}`);
-        ctx.body = { success: true, tier };
-    } catch (e: any) {
-        ctx.status = 400;
-        ctx.body = { error: e?.message || 'Failed to set tier' };
+        const result = setFreeTagRule(actor, ctx.params.key, ctx.params.action, ((ctx as any).requestBody || {}).into);
+        if (result.changed) {
+            logger.info('ADMIN', `Typed tag ${JSON.stringify(result.tag)} ${result.rule === 'hide' ? 'hidden from suggestions' : result.rule === 'merge' ? `merged into ${result.mergeInto}` : 'rule cleared'} by ${actor.substring(0, 12)}`);
+        }
+        ctx.body = { success: true, tag: result.tag, rule: result.rule, mergeInto: result.mergeInto, changed: result.changed };
+    } catch (e) {
+        if (!(e instanceof FreeTagRuleError) && !(e instanceof StandbyLedgerError)) throw e;
+        ctx.status = e.status;
+        ctx.body = { error: e.message, code: e.code };
     }
 });
 
@@ -2026,6 +2129,44 @@ router.post('/api/local/admin/users/:pubkey/prune', async (ctx) => {
     }
 });
 
+// What pruning this branch would do, for the owner's confirmation (the console's PruneBranchModal): how many members it
+// removes and the Beans it settles with the Commons, over the whole subtree (state-engine branchPrunePreview), not the
+// pages of members the console holds. The same owners as the prune; totals only, no names. Each balance in the totals is
+// a look at a member's balance while removing them, as the offboarding preview is: a line each in the access log the
+// owners read, all written before the answer, or no answer. A removal the node refuses where the community votes (a
+// branch of one: branchRemovalRefusal, as the prune asks it) is refused here the same way, before any balance is read, so
+// no look is logged and no figure is sent for it (as the offboarding preview refuses: engine/member-wizards.ts removalToSettle).
+router.get('/api/local/admin/branches/:pubkey/prune', async (ctx) => {
+    if (!(await checkAdminAuth(ctx as any))) return;
+    if (!requireAdminRole(ctx, ['owner'], 'Only an owner of this node can remove a whole invite branch')) return;
+    const actor = resolveAdminActor(ctx);
+    if (!actor) return;
+    ctx.set('Cache-Control', 'no-store');
+    const root = ctx.params.pubkey;
+    if (!getMember(root)) {
+        ctx.status = 404;
+        ctx.body = { error: 'Member not found' };
+        return;
+    }
+    const refusal = branchRemovalRefusal(root, actor);
+    if (refusal) {
+        ctx.status = 400;
+        ctx.body = { error: refusal, code: REMOVAL_IS_THE_VOTE_CODE };
+        return;
+    }
+    await heavyRead(ctx, 'admin-branch-prune-preview', () => {
+        try {
+            const { keys, ...totals } = branchPrunePreview(root);
+            const token = lookTokenOf(ctx);
+            db.transaction(() => { for (const key of keys) logBalanceLook(actor, key, 'offboard_preview', token); })();
+            ctx.body = totals;
+        } catch (e: any) {
+            ctx.status = e?.status || 400;
+            ctx.body = { error: e?.message || "Couldn't work out what pruning this branch would do" };
+        }
+    });
+});
+
 router.post('/api/local/admin/branches/:pubkey/prune', async (ctx) => {
     if (!(await checkAdminAuth(ctx as any))) return;
     // A whole branch is a mass removal: an owner's always (design case 18, D3), whoever is inside it.
@@ -2049,6 +2190,52 @@ router.post('/api/local/admin/branches/:pubkey/prune', async (ctx) => {
         ctx.status = e?.status || 400;
         ctx.body = { error: e?.message || 'Failed to prune branch', code: e?.code };
     }
+});
+
+/** The established accounts an owner names for a branch pause (`include`): member keys only, as many as a branch holds. */
+function includeKeys(raw: unknown): string[] {
+    return Array.isArray(raw) ? raw.filter((k): k is string => typeof k === 'string' && k.length > 0).slice(0, 1000) : [];
+}
+
+// What pausing this member's invite branch would do (removal by vote S5, design §3.5): who would be paused, and who would be
+// left off and why (an established account the owner may name, a node role, one already paused). Reads only; owners only.
+router.get('/api/local/admin/branches/:pubkey/pause', async (ctx) => {
+    if (!(await checkAdminAuth(ctx as any))) return;
+    if (!requireAdminRole(ctx, ['owner'], 'Only an owner of this node can pause a whole invite branch')) return;
+    const include = includeKeys(String(ctx.query.include || '').split(',').filter(Boolean));
+    const { accounts, refusal } = branchPauseSelection(ctx.params.pubkey, include);
+    ctx.body = { votes: decisionsOn(), accounts, ...(refusal ? { refusal: refusal.error } : {}) };
+});
+
+// An owner pauses a member and their whole invite branch, and one vote opens on removing every account paused (removal by
+// vote S5, design §3.5): the branch's removal where the community votes. Owners only, with the fresh proof each time (as
+// removing or suspending an owner asks), a reason members read, and `include` naming established accounts to pause too.
+// Refused, before the proof is spent, as the engine would refuse it (pauseBranchRefusal).
+router.post('/api/local/admin/branches/:pubkey/pause', async (ctx) => {
+    if (!(await checkAdminAuth(ctx as any))) return;
+    if (!requireAdminRole(ctx, ['owner'], 'Only an owner of this node can pause a whole invite branch')) return;
+    const actor = resolveAdminActor(ctx);
+    if (!actor) return;
+    const { reason, include: rawInclude, code } = (ctx as any).requestBody || {};
+    const include = includeKeys(rawInclude);
+    const before = pauseBranchRefusal(ctx.params.pubkey, actor, typeof reason === 'string' ? reason : '', { include, freshProof: true });
+    if (before.refusal) {
+        ctx.status = before.refusal.status;
+        ctx.body = { error: before.refusal.error, ...(before.refusal.code ? { code: before.refusal.code } : {}) };
+        return;
+    }
+    if (!(await requireFreshProof(ctx, code ?? ctx.get('x-fresh-proof'), 'pause a whole invite branch'))) return;
+    const result = pauseBranch(ctx.params.pubkey, actor, reason, { include, freshProof: true });
+    if (!result.success) {
+        ctx.status = result.status;
+        ctx.body = { error: result.error, ...(result.code ? { code: result.code } : {}) };
+        return;
+    }
+    ctx.body = {
+        success: true,
+        decision: decisionForAdmin(result.decision, (ctx.state as any)?.isKeySession ? actor : null),
+        leftOff: result.leftOff.map(a => ({ pubkey: a.pubkey, name: a.name, leftOff: a.leftOff })),
+    };
 });
 
 router.post('/api/local/admin/announcements', async (ctx) => {
@@ -2097,7 +2284,11 @@ router.get('/api/local/admin/reports', async (ctx) => {
         const result = getReports(statusFilter, limit, offset);
         ctx.body = {
             success: true,
-            reports: result.reports,
+            // Whether this caller's restore of the reported post would work (restoreAnswer): each card draws Restore from it.
+            reports: result.reports.map((r: any) => {
+                const target = reportRestoreTarget(r);
+                return { ...r, restorable: !!target && restoreAnswer(ctx, target).status === 200 };
+            }),
             total: result.total,
             pendingCount: result.pendingCount,
             limit,
@@ -2118,7 +2309,7 @@ router.get('/api/local/admin/reports', async (ctx) => {
  */
 router.get('/api/local/admin/reports/:id/message', async (ctx) => {
     if (!(await checkAdminAuth(ctx as any))) return;
-    const message = openReportedDmLine(ctx.params.id) ?? await openReportedGroupLine(ctx.params.id);
+    const message = openReportedDmLine(ctx.params.id) ?? openReportedOutsideLine(ctx.params.id) ?? openReportedComplaint(ctx.params.id) ?? await openReportedGroupLine(ctx.params.id);
     if (!message) {
         ctx.status = 404;
         ctx.body = { success: false, error: 'This report does not name a message' };
@@ -2132,8 +2323,10 @@ router.post('/api/local/admin/reports/:id/dismiss', async (ctx) => {
     if (!(await checkAdminAuth(ctx as any))) return;
     try {
         // A Pulse report is about its item, whatever post id it carries (state-engine reportSubjectOf).
-        const reported = db.prepare('SELECT CASE WHEN target_pulse_item_id IS NULL THEN target_post_id END AS target_post_id FROM abuse_reports WHERE id = ?').get(ctx.params.id) as { target_post_id: string | null } | undefined;
+        const reported = db.prepare('SELECT CASE WHEN target_pulse_item_id IS NULL THEN target_post_id END AS target_post_id, target_forum_post_id FROM abuse_reports WHERE id = ?').get(ctx.params.id) as
+            { target_post_id: string | null; target_forum_post_id: string | null } | undefined;
         if (refuseModeratorsOwnPost(ctx, reported?.target_post_id, 'dismiss a report on')) return;
+        if (refuseModeratorsOwnForumPost(ctx, reported?.target_forum_post_id, 'dismiss a report on')) return;
         if (!admitSuggestion(ctx, { kind: 'dismiss_report', reportId: ctx.params.id })) return;
         const ok = dismissReport(ctx.params.id);
         if (!ok) {
@@ -2189,8 +2382,9 @@ router.post('/api/local/admin/reports/:id/action', async (ctx) => {
             ctx.body = { success: false, error: chain.error, code: chain.code };
             return;
         } else if (suspendUser && !(await ownerRemovalProof(ctx, 'report-suspend', ctx.params.id))) return;
-        const report = db.prepare('SELECT status, CASE WHEN target_pulse_item_id IS NULL THEN target_post_id END AS target_post_id FROM abuse_reports WHERE id = ?').get(ctx.params.id) as
-            { status: string | null; target_post_id: string | null } | undefined;
+        const report = db.prepare('SELECT status, CASE WHEN target_pulse_item_id IS NULL THEN target_post_id END AS target_post_id, target_forum_post_id FROM abuse_reports WHERE id = ?').get(ctx.params.id) as
+            { status: string | null; target_post_id: string | null; target_forum_post_id: string | null } | undefined;
+        if (!deletePost && refuseModeratorsOwnForumPost(ctx, report?.target_forum_post_id, 'close a report on')) return;
         // Closing a report on a moderator's own post, or one by an enterprise they keep, without taking the post down
         // is a dismissal by another name (G3): a closed report no longer counts towards the 3 that hide it, and its
         // reporter hears nothing. Refused as restore and dismiss are. A Pulse removal takes nothing off a post, so only
@@ -2373,7 +2567,8 @@ router.post('/api/local/admin/decisions', async (ctx) => {
     const reader = (ctx.state as any)?.isKeySession ? (ctx.state as any).actor as string | undefined : undefined;
     const shown = (d: (typeof actionable)[number]) => {
         const subject = d.subject ? callsignOfKey.get(d.subject) as { callsign: string } | undefined : null;
-        return { ...decisionForAdmin(d, reader), subjectName: subject?.callsign ?? null, tally: tallyDecision(d.id) };
+        // A vote a jury decides shows its turnout while open, never the split, to admins as to members (tallyForReader).
+        return { ...decisionForAdmin(d, reader), subjectName: subject?.callsign ?? null, tally: tallyForReader(d, tallyDecision(d.id)) };
     };
     // Votes on removing a member that have closed, newest first: an admin can still hide the case of one (removal by vote,
     // Amendment A point 4), which is most often shown false after its vote.
@@ -2406,8 +2601,9 @@ router.post('/api/local/admin/decisions/:id/hide-reply', async (ctx) => {
     if (!(await checkAdminAuth(ctx as any))) return;
     const signedActor = resolveAdminActor(ctx);
     if (!signedActor) return;
-    const { reason } = (ctx as any).requestBody || {};
-    const result = adminHideReply(ctx.params.id, signedActor, reason);
+    // `member`: on a branch's vote, whose reply (each account on its list replies for itself).
+    const { reason, member } = (ctx as any).requestBody || {};
+    const result = adminHideReply(ctx.params.id, signedActor, reason, undefined, member);
     if (!result.success) {
         ctx.status = result.status;
         ctx.body = { error: result.error };
@@ -2495,8 +2691,8 @@ router.post('/api/local/admin/commons/projects', async (ctx) => {
             description: p.description,
             proposerPubkey: p.creator_pubkey,
             proposerCallsign: member?.callsign || 'Unknown',
-            requestedAmount: p.goal_amount,
-            currentAmount: p.current_amount,
+            requestedAmount: p.goal_amount_c,
+            currentAmount: p.current_amount_c,
             status: (p.status || 'ACTIVE').toLowerCase(),
             createdAt: p.created_at,
             photos: p.photos,
@@ -2704,7 +2900,9 @@ router.get('/api/local/admin/node-roles', async (ctx) => {
 router.post('/api/local/admin/node-roles', async (ctx) => {
     if (!(await checkAdminAuth(ctx as any))) return;
     const body = (ctx as any).requestBody || {};
-    const targetPubkey = body.pubkey || body.publicKey || body.member_pubkey;
+    // One spelling, `pubkey`, the manager's (node-client.ts grantNodeRoleApi): the `publicKey` / `member_pubkey`
+    // aliases a pre-14-Sep manager sent went in the cutover (1.4.0, audit E3).
+    const targetPubkey = body.pubkey;
     const role = body.role;
 
     // Never read actor from request body or headers (interim rule: docs/admin-surface.md §2).

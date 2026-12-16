@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<!-- Generated from packages/beanpool-guide/content/vi by packages/beanpool-guide/scripts/build.mjs. Do not edit by hand. -->
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hóa đơn — BeanPool members' guide</title>
+    <meta name="description" content="Nhờ ai đó trả đậu cho bạn vì một việc gì đó. Hóa đơn không tự trả; người nhận tự quyết định có trả hay không. Hiện tại, hóa đơn có thể đi kèm một lời mời.">
+    <link rel="canonical" href="https://beanpool.org/guide/vi/bills">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="BeanPool">
+    <meta property="og:title" content="Hóa đơn — BeanPool members' guide">
+    <meta property="og:description" content="Nhờ ai đó trả đậu cho bạn vì một việc gì đó. Hóa đơn không tự trả; người nhận tự quyết định có trả hay không. Hiện tại, hóa đơn có thể đi kèm một lời mời.">
+    <meta property="og:url" content="https://beanpool.org/guide/vi/bills">
+    <meta property="og:image" content="https://beanpool.org/og-image.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="The BeanPool bean logo beside the words BeanPool and Exchange for Communities, Not Commercial Banks">
+    <meta property="og:locale" content="vi_VN">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="icon" type="image/png" href="../../favicon.png">
+    <link rel="stylesheet" href="../../fonts/fonts.css">
+    <link rel="stylesheet" href="../../style.css?v=2.5">
+    <style>
+        /* Width only: .legal-content's top margin is what clears the fixed navbar. */
+        .guide { max-width: 760px; }
+        .guide .kicker { color: var(--text-muted); font-size: 0.85rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 0.4rem; }
+        .guide .lede { font-size: 1.1rem; color: var(--text-secondary); margin-bottom: 1.5rem; }
+        .guide h3 { font-family: var(--font-header); color: var(--text-primary); font-size: 1.1rem; margin: 1.4rem 0 0.5rem; }
+        .guide strong { color: var(--text-primary); }
+        .guide .guide-list { list-style: none; padding: 0; margin: 1.5rem 0 0; }
+        .guide .guide-list li { margin: 0 0 0.75rem; }
+        .guide .guide-list a { display: block; padding: 1rem 1.15rem; border: 1px solid var(--border); border-radius: 12px; text-decoration: none; }
+        .guide .guide-list a span { display: block; color: var(--text-secondary); font-size: 0.95rem; margin-top: 0.2rem; }
+        .guide .guide-toc { border: 1px solid var(--border); border-radius: 12px; padding: 0.9rem 1.15rem; margin: 1rem 0 0.5rem; }
+        .guide .guide-toc h2 { margin: 0 0 0.4rem; font-size: 1rem; }
+        .guide .guide-toc ul { margin: 0; padding-left: 1.1rem; }
+        .guide .guide-toc a { display: inline-block; padding: 0.7rem 0; min-height: 48px; box-sizing: border-box; }
+        .guide h2[id], .guide h3[id] { scroll-margin-top: 110px; }
+        .guide .guide-manual, .guide .guide-related { margin-top: 2.5rem; }
+        .guide .guide-foot { margin-top: 2.5rem; padding-top: 1.25rem; border-top: 1px solid var(--border); color: var(--text-muted); font-size: 0.95rem; }
+        .guide-nav .nav-links { gap: 1.25rem; }
+        /* The site hides nav links on phones (the home page has a menu instead); these stay, as 48px targets. */
+        @media (max-width: 768px) { .guide-nav .nav-links a { display: inline-flex !important; align-items: center; min-height: 48px; } }
+        @media (max-width: 480px) {
+            .guide { margin-left: 16px; margin-right: 16px; padding: 1.5rem 1.1rem; }
+            .guide-nav .logo span { display: none; }
+            /* Three links don't fit beside the logo at 320px with large text; the bean logo already goes home. */
+            .guide-nav .nav-inner { padding-left: 16px; padding-right: 16px; }
+            .guide-nav .nav-links a.guide-nav-home { display: none !important; }
+        }
+    </style>
+</head>
+<body>
+    <nav id="navbar" class="guide-nav">
+        <div class="nav-inner">
+            <a href="../../index.html" class="logo"><img src="../../bean.png" alt="BeanPool" style="width: 44px; height: 44px; object-fit: contain; vertical-align: middle; margin-right: 0.2rem;" /> <span>BeanPool</span></a>
+            <div class="nav-links">
+                <a href="../index.html">Members' guide</a>
+                <a href="../../help.html">Help</a>
+                <a href="../../index.html" class="guide-nav-home">Home</a>
+            </div>
+        </div>
+    </nav>
+
+    <main class="legal-content glass-panel guide">
+        <p class="kicker"><a href="../index.html">Members' guide</a> · <a href="../index.html#market">Chợ</a></p>
+        <h1>Hóa đơn</h1>
+        <p class="lede">Nhờ ai đó trả đậu cho bạn vì một việc gì đó. Hóa đơn không tự trả; người nhận tự quyết định có trả hay không. Hiện tại, hóa đơn có thể đi kèm một lời mời.</p>
+        <h2>Hóa đơn là gì</h2>
+        <p>Hóa đơn nhờ một thành viên trả cho bạn một số đậu. Hóa đơn cho biết nó từ ai, để làm gì và bao nhiêu đậu. <strong>Hóa đơn không bao giờ tự trả. Không có gì bị tự động trừ.</strong> Người nhận hóa đơn tự chọn có trả hay không, và có thể từ chối.</p>
+        <ul>
+            <li><strong>Để làm gì:</strong> từ 3 đến 80 ký tự, bằng lời của bạn.</li>
+            <li><strong>Bao nhiêu đậu:</strong> hơn 0 và tối đa 2,000.</li>
+            <li>Đây không phải là giao dịch. Không có gì được giữ ký quỹ, không có đánh giá, và hóa đơn đã trả không làm tăng hạn mức tín dụng của ai. Lòng tin và tín dụng được xây dựng trên Chợ, qua các giao dịch.</li>
+        </ul>
+        <p>BeanPool và cộng đồng của bạn không bao giờ gửi hóa đơn. Hóa đơn luôn ghi tên thành viên đã gửi.</p>
+        <h2>Hóa đơn trong ứng dụng hiện nay</h2>
+        <p>Hiện tại, nơi duy nhất để gửi hóa đơn là lời mời: bạn có thể thêm hóa đơn cho người bạn mời (xem bên dưới). Người tham gia chưa thể thấy hóa đơn trong ứng dụng, nên cũng chưa thể trả. Hóa đơn chờ họ. Xem &quot;Sắp ra mắt&quot; ở cuối trang này.</p>
+        <h2>Thêm hóa đơn vào lời mời</h2>
+        <ul>
+            <li>Mở <strong>Lời mời</strong>: trên điện thoại, biểu tượng người có dấu cộng ở góc trên bên phải; trên ứng dụng web, <strong>Mọi người</strong>, rồi <strong>Lời mời</strong>. Xem &quot;Tham gia BeanPool&quot;.</li>
+            <li>Dưới phần ghi chú (và dưới <strong>Bảo lãnh cho họ</strong>, nếu bạn là người bảo lãnh), nhấn <strong>Thêm hóa đơn cho họ (không bắt buộc)</strong>. Hai ô mở ra: <strong>Hóa đơn này để làm gì?</strong> và <strong>Bao nhiêu đậu?</strong></li>
+            <li>Bên dưới sẽ cho biết bạn nhận được bao nhiêu, ví dụ <strong>Bạn nhận 59.10 trên 60 đậu: 1.5% thuộc về cộng đồng.</strong>, và <strong>Họ tự chọn có trả hay không, sau khi đã tham gia. Không có gì bị tự động trừ.</strong></li>
+            <li>Nhấn <strong>Tạo vé</strong> (trên ứng dụng web, <strong>Tạo lời mời mới</strong>). Hóa đơn chỉ đi kèm lời mời khi phần này đang mở: đóng lại thì lời mời đi không có hóa đơn. Những gì bạn đã nhập vẫn còn, phòng khi bạn mở lại.</li>
+            <li>Mỗi lời mời một hóa đơn. Không thể gắn hóa đơn vào vé tạo khi không có kết nối. Nếu không có phản hồi, ứng dụng sẽ báo chưa biết lời mời đã được tạo hay chưa, và <strong>Hãy thử lại đúng hóa đơn đó khi có mạng: nếu lời mời đã được tạo, bạn sẽ nhận lại chính lời mời đó, không phải lời mời thứ hai.</strong></li>
+            <li>Trên điện thoại, lời mời cho một cái tên trong danh sách tên không có phần hóa đơn.</li>
+        </ul>
+        <p><strong>Họ thấy gì.</strong> Khi bạn chia sẻ lời mời, tin nhắn ghi <strong>Rob cũng đã gửi cho bạn một hóa đơn để trả bằng đậu sau khi bạn vào.</strong> Tin nhắn không bao giờ nói số tiền. Quá trình tham gia không bao giờ hiển thị hóa đơn và không bao giờ chờ hóa đơn: không bước nào trong đó hỏi về hóa đơn.</p>
+        <p><strong>Khi chưa ai dùng lời mời.</strong> Dưới <strong>Đang chờ</strong>, lời mời ghi <strong>hóa đơn 60 đậu</strong>. Nếu bạn thu hồi, ứng dụng báo <strong>Ai có liên kết cũng không dùng được nữa, và hóa đơn đi kèm đã được rút lại.</strong> Lời mời không ai dùng trong 30 ngày sẽ hết hạn, và hóa đơn hết hạn cùng nó.</p>
+        <p><strong>Khi họ đã tham gia.</strong> Hóa đơn thuộc về họ kể từ lúc họ tham gia bằng lời mời đó, và chờ 30 ngày kể từ hôm đó. Một lời bảo lãnh trên cùng lời mời cho họ tín dụng, nhưng không thể dùng để trả hóa đơn của bạn: hóa đơn đầu tiên từ bạn chỉ có thể được trả bằng đậu họ đang có, cho đến khi hai bạn hoàn tất một giao dịch (xem bên dưới).</p>
+        <h2>Trả hóa đơn</h2>
+        <p>Đây là những quy tắc máy chủ của cộng đồng bạn áp dụng cho mọi hóa đơn.</p>
+        <ul>
+            <li>Trả hóa đơn chuyển đậu ngay lập tức và vĩnh viễn. Không thể hoàn tác.</li>
+            <li>Phí cộng đồng 1.5% được trừ vào số người gửi nhận, như trong mọi giao dịch. Hóa đơn 60 đậu cho người gửi 59.10, và 0.90 vào Commons của cộng đồng bạn.</li>
+            <li><strong>Hóa đơn đầu tiên dùng đậu bạn đang có.</strong> Nếu bạn và người gửi đã hoàn tất một giao dịch trên một tin đăng (bên nào trả cũng được), hoặc đang có một giao dịch định kỳ, bạn có thể trả hóa đơn của họ từ hạn mức tín dụng, trong phạm vi các Lời đề nghị đang đăng của bạn mở ra (xem &quot;Hạn mức tín dụng&quot;). Nếu không, hóa đơn từ họ chỉ có thể được trả bằng đậu bạn đang có: không bao giờ đưa bạn xuống dưới mức không.</li>
+            <li>Từ chối là âm thầm. Người gửi không được báo: hóa đơn của họ hiển thị &quot;chưa trả&quot; cho đến khi hết hạn.</li>
+            <li>Hóa đơn chờ 30 ngày kể từ lúc đến tay bạn, rồi hết hạn. Cho đến khi được trả, người gửi có thể rút lại.</li>
+            <li>Ứng dụng không bao giờ nhắc bạn về hóa đơn. Hóa đơn từ người bạn chưa từng thêm, nhắn tin hay giao dịch cùng không tạo cảnh báo và không cộng vào bất kỳ số đếm nào.</li>
+            <li>Hóa đơn từ người bạn đã chặn không bao giờ hiển thị với bạn và không thể trả.</li>
+            <li>Nếu một trong hai người xóa tài khoản, hoặc bị loại khỏi cộng đồng, các hóa đơn giữa hai người sẽ chấm dứt và không có gì được trả.</li>
+        </ul>
+        <h2>Giới hạn</h2>
+        <p>Để không ai làm ngập người khác bằng hóa đơn, trong mỗi 24 giờ một thành viên có thể gửi:</p>
+        <ul>
+            <li>10 hóa đơn;</li>
+            <li>trong đó, 3 hóa đơn cho người chưa từng hoàn tất giao dịch cùng. Hóa đơn trên lời mời tính là một trong 3 hóa đơn này.</li>
+        </ul>
+        <p>Và tại mọi thời điểm:</p>
+        <ul>
+            <li>3 hóa đơn chưa trả cho một người trong 30 ngày. Hóa đơn bị từ chối cũng được tính, hóa đơn đã rút lại cũng vậy, nên giới hạn không bao giờ cho biết một hóa đơn đã bị từ chối.</li>
+            <li>20 hóa đơn đang gửi mà chưa được trả.</li>
+        </ul>
+        <p>Khi vượt giới hạn, máy chủ cho biết khi nào bạn có thể gửi thêm, ví dụ <strong>Hôm nay bạn đã gửi 10 hóa đơn. Gửi thêm được từ 16 Nov, 14:30 UTC.</strong> Giới hạn của một doanh nghiệp gấp mười lần của một thành viên.</p>
+        <p>Nếu ba thành viên khác nhau báo cáo hóa đơn của cùng một người trong 7 ngày, hóa đơn của người đó bị tạm giữ: họ không thể gửi hóa đơn nào, và không hóa đơn nào của họ có thể được trả, cho đến khi các chủ sở hữu hoặc quản trị viên xem xét các báo cáo. Các chủ sở hữu được thông báo.</p>
+        <h2>Cần biết</h2>
+        <ul>
+            <li><strong>Doanh nghiệp.</strong> Doanh nghiệp chưa thể trả hóa đơn, nên không ai gửi hóa đơn cho doanh nghiệp được.</li>
+            <li><strong>Nơi có hóa đơn.</strong> Hóa đơn cần đậu. Cộng đồng toàn cầu và cộng đồng không có đậu không có hóa đơn, và <strong>Thêm hóa đơn cho họ</strong> không xuất hiện.</li>
+        </ul>
+        <h2>Sắp ra mắt</h2>
+        <ul>
+            <li>Gửi hóa đơn cho bất kỳ thành viên nào, từ hồ sơ của họ hoặc từ phía bạn của một giao dịch định kỳ.</li>
+            <li>Xem các hóa đơn gửi đến bạn và các hóa đơn bạn đã gửi, trong <strong>Giao dịch của bạn</strong>.</li>
+            <li>Trả hóa đơn, từ chối, chặn người gửi hoặc báo cáo, kèm một dòng cho biết số dư của bạn sẽ là bao nhiêu sau khi trả.</li>
+            <li>Một dòng dưới <strong>Cần bạn xử lý</strong> cho hóa đơn đang chờ bạn.</li>
+        </ul>
+        <h2 class="guide-related">Related</h2>
+        <ul class="guide-list">
+            <li><a href="joining.html"><strong>Tham gia BeanPool</strong><span>Hai cách tham gia: cộng đồng qua lời mời từ thành viên, hoặc cộng đồng toàn cầu khi mở, bằng 12 từ bí mật hoặc đăng nhập. Xin gia nhập và mời người khác.</span></a></li>
+            <li><a href="../standing-deals.html"><strong>Standing deals</strong><span>Paying for something by the week or the month. Each week or month is paid when it starts, nothing is held, and either of you can stop it.</span></a></li>
+            <li><a href="credit-line.html"><strong>Hạn mức tín dụng</strong><span>Mức âm tối đa bạn có thể chi tiêu và cách hạn mức này tăng lên.</span></a></li>
+            <li><a href="a-deal-step-by-step.html"><strong>Giao dịch từng bước một</strong><span>Từ yêu cầu đến khi nhận thanh toán, cho Lời đề nghị và Nhu cầu, cùng việc để lại đánh giá.</span></a></li>
+            <li><a href="blocking.html"><strong>Chặn một người</strong><span>Ẩn bài đăng và tin nhắn của ai đó khỏi bạn và bỏ chặn bất cứ lúc nào.</span></a></li>
+            <li><a href="reporting.html"><strong>Báo cáo vấn đề</strong><span>Báo cho kiểm duyệt viên cộng đồng về bài đăng, sự kiện, bài đăng Nhịp đập hoặc dự án.</span></a></li>
+        </ul>
+        <p class="guide-foot">The same guide is in the BeanPool app, and works there without a connection: open Settings, then "Help &amp; how it works" under BeanPool. Every other rule, guide and manual is in the <a href="../../help.html">Help Centre</a>. Guide version 9.</p>
+    </main>
+</body>
+</html>

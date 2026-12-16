@@ -116,7 +116,6 @@ async function openAs(browser, origin, identity, theme = 'light') {
     await context.addInitScript((mode) => {
         try {
             localStorage.setItem('beanpool-theme-mode', mode);
-            localStorage.setItem('beanpool-theme-default-light-v1', 'done');
             localStorage.setItem('beanpool-install-dismissed-forever', '1');
         } catch { /* none */ }
     }, theme);
@@ -261,10 +260,10 @@ async function main() {
         await noSidewaysScroll(a.page, "Ana's report card");
         // The chips and Submit fade to their picked colours (transition-all): the picture is taken once they have.
         await a.page.waitForTimeout(400);
-        const submitFill = await card.getByRole('button', { name: 'Submit Report' }).evaluate((b) => getComputedStyle(b).backgroundColor);
+        const submitFill = await card.getByRole('button', { name: 'Submit report' }).evaluate((b) => getComputedStyle(b).backgroundColor);
         check(submitFill === 'rgb(185, 28, 28)', `with a reason picked, Submit is the danger fill (${submitFill})`);
         await shot(a.page, '1b-ana-report-card');
-        await card.getByRole('button', { name: 'Submit Report' }).click();
+        await card.getByRole('button', { name: 'Submit report' }).click();
         await card.getByTestId('report-sent').waitFor({ timeout: 10_000 });
         await shot(a.page, '1b-ana-report-sent');
         const bens = stored.find((r) => r.author === ben.publicKey);
@@ -334,7 +333,7 @@ async function main() {
         const afterRefused = await rows();
         check(afterRefused.length === 3, `"unlocked" and the keys refused: no line reaches the node (${afterRefused.length} rows)`);
         check(plainPosts === 0, `nothing goes by the readable messages route (${plainPosts} posts)`);
-        check(/held its keys|Only members of this group/.test(told), `Ana is told why nothing was sent (${JSON.stringify(told)})`);
+        check(/has seen it locked|Only members of this group/.test(told), `Ana is told why nothing was sent (${JSON.stringify(told)})`);
         await shot(a.page, '3-ana-keys-refused');
         await a.page.getByRole('button', { name: /dismiss|close/i }).first().click({ timeout: 2_000 }).catch(() => {});
         await a.context.unroute(isKeys, refuseKeys);

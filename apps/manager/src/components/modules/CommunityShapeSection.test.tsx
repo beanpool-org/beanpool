@@ -18,10 +18,9 @@ import {
 import type { NodeProfile } from '../../lib/profiles';
 import type { RolesViewer } from './NodeRolesPanel';
 
-const NODE: NodeProfile = { id: 'n1', name: 'Mullum', url: 'https://mullum.test', adminPassword: 'pw' };
+const NODE: NodeProfile = { id: 'n1', name: 'Mullum', url: 'https://mullum.test', automationToken: 'pw' };
 const OWNER_KEY: RolesViewer = { kind: 'key', memberPubkey: 'o'.repeat(64), role: 'owner' };
 const ADMIN_KEY: RolesViewer = { kind: 'key', memberPubkey: 'a'.repeat(64), role: 'admin' };
-const PASSWORD: RolesViewer = { kind: 'password' };
 
 function makeDefaultShape(overrides: Partial<ShapeSettings> = {}, meta: Partial<Shape> = {}): Shape {
     return {
@@ -61,8 +60,9 @@ function makeDefaultShape(overrides: Partial<ShapeSettings> = {}, meta: Partial<
                 actorCallsign: null,
                 actorRole: 'owner',
                 setting: 'knownFloor.cap',
-                from: '2000',
-                to: '3000',
+                // The log keeps hundredths text (config/known-floor.ts log, community-shape-write.ts).
+                from: '200000',
+                to: '300050',
                 note: null,
             },
         ],
@@ -79,9 +79,10 @@ function makeDefaultShape(overrides: Partial<ShapeSettings> = {}, meta: Partial<
                 lock: null,
                 includes: { escrow: true, enterprises: true, treasuries: true, crowdfund: true },
             },
+            // The shape reads the known floor in whole hundredths of a Bean (config/community-shape.ts readShape).
             knownFloor: {
-                value: { on: true, floor: 1000, cap: 2000, capMax: 5000 },
-                configured: { on: true, floor: 1000, cap: 2000, capMax: 5000 },
+                value: { on: true, floor: 100000, cap: 200000, capMax: 500000 },
+                configured: { on: true, floor: 100000, cap: 200000, capMax: 500000 },
                 source: 'default',
                 lock: null,
             },
@@ -175,18 +176,23 @@ describe('CommunityShapeSection — Re-homed Door & Known Floor contract', () =>
     });
 
     it('says the known floor in hours', () => {
-        expect(hoursWording(1000)).toBe('1,000 Beans is about 25 hours of work the community is trusting you for.');
-        expect(hoursWording(40)).toBe('40 Beans is about 1 hour of work the community is trusting you for.');
-        expect(hoursWording(3000)).toBe('3,000 Beans is about 75 hours of work the community is trusting you for.');
+        // Whole hundredths of a Bean: 100000 is 1,000 Beans, 25 hours at 40 Beans an hour.
+        expect(hoursWording(100000)).toBe('1,000 Beans is about 25 hours of work the community is trusting you for.');
+        expect(hoursWording(4000)).toBe('40 Beans is about 1 hour of work the community is trusting you for.');
+        expect(hoursWording(300000)).toBe('3,000 Beans is about 75 hours of work the community is trusting you for.');
+        expect(hoursWording(100050)).toBe('1,000.50 Beans is about 25 hours of work the community is trusting you for.');
     });
 
     it('reads only a whole known floor answer', () => {
-        const s = { confirmation: false, knownFloor: 1000, creditCap: 2000, creditCapDefault: 2000, creditCapMax: 5000 };
-        expect(readKnownFloorSettings(s)).toMatchObject({ confirmation: false, knownFloor: 1000, creditCap: 2000 });
+        // As GET /api/local/admin/known-floor sends it (config/known-floor.ts knownFloorSettings): `*_c`, whole hundredths.
+        const s = { confirmation: false, knownFloor_c: 100000, creditCap_c: 200000, creditCapDefault_c: 200000, creditCapMax_c: 500000 };
+        expect(readKnownFloorSettings(s)).toMatchObject({ confirmation: false, knownFloor_c: 100000, creditCap_c: 200000 });
         expect(readKnownFloorSettings({ error: 'Not found' })).toBeNull();
+        // The old names are no answer at all.
+        expect(readKnownFloorSettings({ confirmation: false, knownFloor: 1000, creditCap: 2000 })).toBeNull();
         const before = readKnownFloorSettings(s)!;
-        expect(readShapeKnownFloor({ settings: { knownFloor: { value: { on: true, floor: 1500, cap: 3000, capMax: 5000 } } } }, before))
-            .toEqual({ confirmation: true, knownFloor: 1500, creditCap: 3000, creditCapDefault: 2000, creditCapMax: 5000 });
+        expect(readShapeKnownFloor({ settings: { knownFloor: { value: { on: true, floor: 150000, cap: 300000, capMax: 500000 } } } }, before))
+            .toEqual({ confirmation: true, knownFloor_c: 150000, creditCap_c: 300000, creditCapDefault_c: 200000, creditCapMax_c: 500000 });
         expect(readShapeKnownFloor({ error: 'Only an owner of this community can change how it works' }, before)).toBeNull();
     });
 });
@@ -202,8 +208,8 @@ describe('CommunityShapeSection — 320 px layout & role access', () => {
 
         // Header and role hint
         expect(screen.getByText('🧭')).toBeInTheDocument();
-        expect(screen.getByText('How this community works')).toBeInTheDocument();
-        expect(screen.getByTestId('shape-role-hint')).toHaveTextContent("You're an admin: this page is read-only.");
+        expect(screen.getByText('Core settings')).toBeInTheDocument();
+        expect(screen.getByTestId('shape-role-hint')).toHaveTextContent("You're an admin: you can read these and advise the owners.");
 
         // Admins see no expand arrows or buttons to change
         expect(container.querySelectorAll('button[type="submit"]')).toHaveLength(0);
@@ -213,8 +219,9 @@ describe('CommunityShapeSection — 320 px layout & role access', () => {
         expect(screen.getByTestId('shape-val-join')).toHaveTextContent('Any member invites');
         expect(screen.getByTestId('shape-val-beans')).toHaveTextContent('On');
         expect(screen.getByTestId('shape-val-decisions')).toHaveTextContent('On');
-        expect(screen.getByTestId('shape-val-knocks')).toHaveTextContent('On');
-        expect(screen.getByTestId('shape-val-listed')).toHaveTextContent('Yes');
+        // The everyday rules moved to where they are used (EverydayRuleRows.test.tsx).
+        expect(screen.queryByTestId('shape-val-knocks')).toBeNull();
+        expect(screen.queryByTestId('shape-val-listed')).toBeNull();
     });
 
     it('standby server shows standby banner and refuses all editing', async () => {
@@ -270,33 +277,10 @@ describe('CommunityShapeSection — Owner editing and saving single changes', ()
         const payload = JSON.parse(postCall![1].body);
         expect(payload.changes).toEqual({ join: 'admins' });
         expect(payload.note).toBe('Winter lockdown');
-        expect(payload.password).toBe('pw');
+        expect(payload).not.toHaveProperty('password');
     });
 
-    it('owner can switch requests to join (knocks) off alone', async () => {
-        const shape = makeDefaultShape();
-        const fetchMock = mockShapeApi(shape);
-
-        render(<CommunityShapeSection activeNode={NODE} viewer={PASSWORD} />);
-        await waitFor(() => expect(screen.getByTestId('shape-val-knocks')).toHaveTextContent('On'));
-
-        fireEvent.click(screen.getByTestId('shape-expand-knocks'));
-        const checkbox = screen.getByRole('checkbox', { name: /Take requests to join/i });
-        expect(checkbox).toBeChecked();
-
-        fireEvent.click(checkbox);
-        expect(checkbox).not.toBeChecked();
-        expect(screen.getByTestId('shape-consequence')).toHaveTextContent(/Nobody can ask to join, and members stop seeing requests/);
-
-        fireEvent.click(screen.getByRole('button', { name: 'Save' }));
-        await waitFor(() => expect(screen.getByRole('status')).toHaveTextContent('Saved, and every member is told.'));
-
-        const postCall = fetchMock.mock.calls.find((c: any[]) => c[1]?.method === 'POST');
-        expect(postCall).toBeDefined();
-        expect(JSON.parse(postCall![1].body).changes).toEqual({ knocks: false });
-    });
-
-    it('owner can configure known floor numbers and saves { knownFloor: { on, floor, cap } }', async () => {
+    it('owner can configure known floor numbers and saves { knownFloor: { on, floor_c, cap_c } } in whole hundredths', async () => {
         const shape = makeDefaultShape();
         const fetchMock = mockShapeApi(shape);
 
@@ -309,18 +293,76 @@ describe('CommunityShapeSection — Owner editing and saving single changes', ()
         const capInput = screen.getByLabelText(/Cap: the most anyone may owe/i);
         expect(screen.getByTestId('known-floor-hours')).toHaveTextContent('1,000 Beans is about 25 hours');
 
-        fireEvent.change(floorInput, { target: { value: '3000' } });
+        // The boxes start from the shape's figures, as Beans.
+        expect(floorInput).toHaveValue(1000);
+        expect(capInput).toHaveValue(2000);
+        fireEvent.change(floorInput, { target: { value: '3000.50' } });
         fireEvent.change(capInput, { target: { value: '5000' } });
-        expect(screen.getByTestId('known-floor-hours')).toHaveTextContent('3,000 Beans is about 75 hours');
+        expect(screen.getByTestId('known-floor-hours')).toHaveTextContent('3,000.50 Beans is about 75 hours');
 
         fireEvent.click(screen.getByRole('button', { name: 'Save' }));
         await waitFor(() => expect(screen.getByRole('status')).toHaveTextContent('Saved, and every member is told.'));
 
         const postCall = fetchMock.mock.calls.find((c: any[]) => c[1]?.method === 'POST');
         expect(postCall).toBeDefined();
+        // As config/community-shape-write.ts takes it: `{ on, floor_c, cap_c }` in whole hundredths, never floor/cap.
         expect(JSON.parse(postCall![1].body).changes).toEqual({
-            knownFloor: { on: true, floor: 3000, cap: 5000 },
+            knownFloor: { on: true, floor_c: 300050, cap_c: 500000 },
         });
+    });
+
+    it('the voucher budget sits beside the known floor and saves { voucherBudget: 150000 }, whole hundredths (V5)', async () => {
+        const shape = makeDefaultShape({ voucherBudget: { value: 100000, configured: 100000, source: 'default', lock: null } });
+        const fetchMock = mockShapeApi(shape);
+
+        render(<CommunityShapeSection activeNode={NODE} viewer={OWNER_KEY} />);
+        await waitFor(() => expect(screen.getByTestId('shape-val-voucherBudget')).toHaveTextContent('1,000 Beans'));
+        const rows = Array.from(document.querySelectorAll('[data-testid^="shape-val-"]')).map((el) => el.getAttribute('data-testid'));
+        expect(rows.indexOf('shape-val-voucherBudget')).toBe(rows.indexOf('shape-val-knownFloor') + 1);
+
+        fireEvent.click(screen.getByTestId('shape-expand-voucherBudget'));
+        const input = screen.getByLabelText(/Budget per voucher/i);
+        expect(screen.getByRole('button', { name: 'Save' })).toBeDisabled();
+        fireEvent.change(input, { target: { value: '1500' } });
+        expect(screen.getByText(/New vouchers start with a budget of 1,500 Beans/i)).toBeInTheDocument();
+        fireEvent.click(screen.getByRole('button', { name: 'Save' }));
+        await waitFor(() => expect(screen.getByRole('status')).toHaveTextContent('Saved, and every member is told.'));
+
+        const postCall = fetchMock.mock.calls.find((c: any[]) => c[1]?.method === 'POST');
+        expect(JSON.parse(postCall![1].body).changes).toEqual({ voucherBudget: 150000 });
+    });
+
+    it('the members\' credit-line gift sits beside the known floor and saves { memberGift: 0 } to turn it off (G1)', async () => {
+        const shape = makeDefaultShape({ memberGift: { value: 10000, configured: 10000, source: 'default', lock: null } });
+        const fetchMock = mockShapeApi(shape);
+
+        render(<CommunityShapeSection activeNode={NODE} viewer={OWNER_KEY} />);
+        await waitFor(() => expect(screen.getByTestId('shape-val-memberGift')).toHaveTextContent('On · up to 100 Beans'));
+        // Beside the known floor: the row right after it.
+        const rows = Array.from(document.querySelectorAll('[data-testid^="shape-val-"]')).map((el) => el.getAttribute('data-testid'));
+        expect(rows.indexOf('shape-val-memberGift')).toBe(rows.indexOf('shape-val-knownFloor') + 1);
+
+        fireEvent.click(screen.getByTestId('shape-expand-memberGift'));
+        const input = screen.getByLabelText(/Most one gift can be/i);
+        expect(screen.getByRole('button', { name: 'Save' })).toBeDisabled();
+        fireEvent.change(input, { target: { value: '0' } });
+        expect(screen.getByText('Members can no longer give part of their credit line to each other. What was given stays given.')).toBeInTheDocument();
+        fireEvent.click(screen.getByRole('button', { name: 'Save' }));
+        await waitFor(() => expect(screen.getByRole('status')).toHaveTextContent('Saved, and every member is told.'));
+
+        const postCall = fetchMock.mock.calls.find((c: any[]) => c[1]?.method === 'POST');
+        expect(JSON.parse(postCall![1].body).changes).toEqual({ memberGift: 0 });
+    });
+
+    it('the gift row reads Off at 0, and a server from before it has no row', async () => {
+        mockShapeApi(makeDefaultShape({ memberGift: { value: 0, configured: 0, source: 'owner', lock: null } }));
+        const { unmount } = render(<CommunityShapeSection activeNode={NODE} viewer={OWNER_KEY} />);
+        await waitFor(() => expect(screen.getByTestId('shape-val-memberGift')).toHaveTextContent('Off'));
+        unmount();
+        mockShapeApi(makeDefaultShape());
+        render(<CommunityShapeSection activeNode={NODE} viewer={OWNER_KEY} />);
+        await waitFor(() => expect(screen.getByTestId('shape-val-knownFloor')).toBeInTheDocument());
+        expect(screen.queryByTestId('shape-val-memberGift')).toBeNull();
     });
 
     it('client validation: refuses known floor above cap before sending', async () => {
@@ -411,94 +453,6 @@ describe('CommunityShapeSection — Locks and Refusals (409)', () => {
             expect(screen.getByRole('alert')).toHaveTextContent('Switching Beans off would freeze what members hold.');
         });
     });
-
-    it('Finding 1: Listed row opens under held_back, schedule_never, and server_env (configured: true) so owner can switch OFF', async () => {
-        for (const code of ['held_back', 'schedule_never', 'server_env'] as const) {
-            const shape = makeDefaultShape({
-                listed: {
-                    value: false,
-                    configured: true,
-                    source: 'owner',
-                    lock: { code, why: `Locked by ${code}` },
-                },
-            });
-            const fetchMock = mockShapeApi(shape);
-
-            const { unmount } = render(<CommunityShapeSection activeNode={NODE} viewer={OWNER_KEY} />);
-            await waitFor(() => expect(screen.getByTestId('shape-lock-listed')).toBeInTheDocument());
-
-            // Lock line is visible
-            expect(screen.getByTestId('shape-lock-listed')).toHaveTextContent(`Locked by ${code}`);
-
-            // Row CAN expand
-            fireEvent.click(screen.getByTestId('shape-expand-listed'));
-            const checkbox = screen.getByRole('checkbox', { name: /Publish to directory/i }) as HTMLInputElement;
-            expect(checkbox).toBeInTheDocument();
-            // Starts checked from configured (true), not value (false)
-            expect(checkbox.checked).toBe(true);
-
-            // Save is disabled initially because draftValue === configured
-            const saveBtn = screen.getByRole('button', { name: 'Save' });
-            expect(saveBtn).toBeDisabled();
-
-            // Clicking unchecks it
-            fireEvent.click(checkbox);
-            expect(checkbox.checked).toBe(false);
-            expect(saveBtn).not.toBeDisabled();
-
-            // If server_env, cannot re-check it to true
-            if (code === 'server_env') {
-                expect(checkbox).toBeDisabled();
-            }
-
-            // Save sends listed: false
-            fireEvent.click(saveBtn);
-            await waitFor(() => {
-                const call = fetchMock.mock.calls.find((c: any[]) => c[1]?.method === 'POST');
-                expect(call).toBeDefined();
-                expect(JSON.parse(call![1].body)).toMatchObject({
-                    changes: { listed: false },
-                });
-            });
-
-            unmount();
-        }
-    });
-
-    it('Finding 1: Listed row does not expand under profile (global) or server_env when configured is false', async () => {
-        // Global kind with profile lock
-        const globalShape = makeDefaultShape({
-            listed: {
-                value: false,
-                configured: true,
-                source: 'server',
-                lock: { code: 'profile', why: "Set by this server's kind (global)" },
-            },
-        }, { kind: 'global' });
-        mockShapeApi(globalShape);
-        const { unmount } = render(<CommunityShapeSection activeNode={NODE} viewer={OWNER_KEY} />);
-        await waitFor(() => expect(screen.getByTestId('shape-lock-listed')).toBeInTheDocument());
-
-        fireEvent.click(screen.getByTestId('shape-expand-listed'));
-        expect(screen.queryByRole('checkbox', { name: /Publish to directory/i })).toBeNull();
-        unmount();
-
-        // server_env when configured is already false: cannot turn on
-        const envOffShape = makeDefaultShape({
-            listed: {
-                value: false,
-                configured: false,
-                source: 'owner',
-                lock: { code: 'server_env', why: 'Held back by env' },
-            },
-        });
-        mockShapeApi(envOffShape);
-        render(<CommunityShapeSection activeNode={NODE} viewer={OWNER_KEY} />);
-        await waitFor(() => expect(screen.getByTestId('shape-lock-listed')).toBeInTheDocument());
-
-        fireEvent.click(screen.getByTestId('shape-expand-listed'));
-        expect(screen.queryByRole('checkbox', { name: /Publish to directory/i })).toBeNull();
-    });
 });
 
 describe('CommunityShapeSection — Folded fixes from PR #2415 review', () => {
@@ -570,13 +524,13 @@ describe('CommunityShapeSection — Audit log', () => {
         expect(logBlock).toHaveTextContent('Who can join: Any member invites → Only admins invite');
         expect(logBlock).toHaveTextContent('“Summer visitors”');
 
-        // Password session displays "the owner (password)" and On/Off
-        expect(logBlock).toHaveTextContent('the owner (password)');
-        expect(logBlock).toHaveTextContent('Share email: Off → On');
+        // An everyday line (Share email) sits with its own card now, not here.
+        expect(logBlock).not.toHaveTextContent('Share email');
 
         // Raw key without callsign is shortened
         expect(logBlock).toHaveTextContent('abcdef01… (owner)');
-        expect(logBlock).toHaveTextContent('Floor cap: 2000 → 3000');
+        // The cap's log line is hundredths text, said as Beans: '300050' is 3,000.50.
+        expect(logBlock).toHaveTextContent('Floor cap: 2,000 Beans → 3,000.50 Beans');
     });
 });
 
@@ -600,7 +554,8 @@ describe('CommunityShapeSection — Accessibility (Finding 5)', () => {
         const radiogroup = screen.getByRole('radiogroup', { name: /Who can join/i });
         expect(radiogroup).toBeInTheDocument();
         const radios = within(radiogroup).getAllByRole('radio');
-        expect(radios).toHaveLength(3);
+        // Two doors: pausing new members is an everyday rule, under Invites & QR.
+        expect(radios).toHaveLength(2);
     });
 
     it('row headers are not buttons for read-only admin viewers', async () => {
@@ -636,7 +591,7 @@ describe("CommunityShapeSection — where members' copies go (vault rethink VR2)
         fireEvent.click(screen.getByTestId('shape-expand-recoveryCopies'));
         const group = screen.getByRole('radiogroup', { name: "Where members' copies go" });
         expect(within(group).getAllByRole('radio')).toHaveLength(3);
-        expect(within(group).getByText("Members' sign-in copies are kept by BeanPool's key vault, a small server in Iceland, which BeanPool looks after and can open. Where a member lets your admins bring them back, your server keeps half of a locked copy and the vault the other half, and neither can open it alone. Nothing on your server needs the vault.")).toBeInTheDocument();
+        expect(within(group).getByText("BeanPool's key vault, a separate server that BeanPool looks after and can open, will keep members' sign-in copies. It is not running yet: until it is, members' copies are kept on your server, as under This server. Once it is, where a member lets your admins bring them back, your server keeps half of a locked copy and the vault the other half, and neither can open it alone. Nothing on your server needs the vault.")).toBeInTheDocument();
         expect(within(group).getByText(/A copy a member made elsewhere is theirs: this community can't remove it\./)).toBeInTheDocument();
         expect(screen.getByRole('button', { name: 'Save' })).toBeDisabled();
 
@@ -673,5 +628,48 @@ describe("CommunityShapeSection — where members' copies go (vault rethink VR2)
         mockShapeApi(shape);
         render(<CommunityShapeSection activeNode={NODE} viewer={OWNER_KEY} />);
         await waitFor(() => expect(screen.getByTestId('shape-audit-log')).toHaveTextContent("Where members' copies go: BeanPool's key vault → Nowhere"));
+    });
+});
+
+// Learn K9 (DESIGN-local-knowledge-fable.md §2.9): the owners' "Local knowledge (Learn)" setting, the server's `knowledge`
+// switch, no longer set by the server's kind alone. On a local community by default, off on the global one; no lock.
+describe('CommunityShapeSection — Local knowledge (Learn)', () => {
+    const learn = (value: boolean) => ({ knowledge: { value, configured: value, source: 'profile' as const, lock: null } });
+
+    it('the row is drawn where the server has the setting, with its value and no control for an admin', async () => {
+        mockShapeApi(makeDefaultShape(learn(true)));
+        render(<CommunityShapeSection activeNode={NODE} viewer={ADMIN_KEY} />);
+        await waitFor(() => expect(screen.getByTestId('shape-val-knowledge')).toHaveTextContent('On'));
+        expect(screen.getByText('Local knowledge (Learn)')).toBeInTheDocument();
+        expect(screen.queryByRole('checkbox', { name: 'Learn on' })).toBeNull();
+    });
+
+    it('an owner switches Learn off: what it does is said first, and exactly { knowledge: false } is saved', async () => {
+        const fetchMock = mockShapeApi(makeDefaultShape(learn(true)));
+        render(<CommunityShapeSection activeNode={NODE} viewer={OWNER_KEY} />);
+        await waitFor(() => expect(screen.getByTestId('shape-val-knowledge')).toHaveTextContent('On'));
+        fireEvent.click(screen.getByTestId('shape-expand-knowledge'));
+        const box = screen.getByRole('checkbox', { name: 'Learn on' });
+        expect(box).toBeChecked();
+        fireEvent.click(box);
+        expect(screen.getByTestId('shape-consequence')).toHaveTextContent(
+            'Learn disappears from both apps. Its pages and the suggestions waiting are kept, and come back when it is turned on again.');
+        fireEvent.click(screen.getByRole('button', { name: 'Save' }));
+        await waitFor(() => expect(screen.getByRole('status')).toHaveTextContent('Saved, and every member is told.'));
+        const postCall = fetchMock.mock.calls.find((c: any[]) => c[1]?.method === 'POST');
+        expect(JSON.parse(postCall![1].body).changes).toEqual({ knowledge: false });
+    });
+
+    it('turned on (the global community\'s owners may too), the line says what members get', () => {
+        const shape = makeDefaultShape(learn(false));
+        expect(getConsequenceSentence('knowledge', true, shape)).toBe(
+            'Members read and suggest pages of things worth knowing about this place, in both apps. An owner or admin checks each page first.');
+    });
+
+    it('a server from before the setting draws no Learn row', async () => {
+        mockShapeApi(makeDefaultShape());
+        render(<CommunityShapeSection activeNode={NODE} viewer={OWNER_KEY} />);
+        await waitFor(() => expect(screen.getByTestId('shape-val-decisions')).toHaveTextContent('On'));
+        expect(screen.queryByTestId('shape-val-knowledge')).toBeNull();
     });
 });

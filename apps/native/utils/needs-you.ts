@@ -4,7 +4,7 @@
  * (utils/__tests__/needs-you.test.ts); the component only loads the data and draws the result.
  */
 
-import { capitalFirst, dealsNeedingMe, fitNeedsYou, isOwnInviteChange, NEEDS_YOU_PRIORITY, NEEDS_YOU_SLOT, needsYouRowOrder, t, tn, type NeedsYouKind } from '@beanpool/core';
+import { capitalFirst, dealsNeedingMe, fitNeedsYou, formatDate, standingNeedsLines, type StandingAsk, type StandingPeriodUnit, type StandingPhase, inviteAskNeedsLine, isOwnInviteChange, knowledgeToCheckLine, NEEDS_YOU_PRIORITY, NEEDS_YOU_SLOT, needsYouRowOrder, t, tn, type NeedsYouKind } from '@beanpool/core';
 import type { DecisionWithTally, MyPoolVoting } from './db';
 import { isMuted, type YourChatMute } from './your-groups';
 import { isOwnRemoval, poolVoteBlocker } from './decision-card';
@@ -51,7 +51,17 @@ export type NeedsYouTarget =
      * People → Invites, where requests to join are listed with Invite and Not now (front doors S1). The node sends it only
      * to an app that asks with `lands=people` (utils/home-store.ts homePath).
      */
-    | { to: 'people' };
+    | { to: 'people' }
+    /**
+     * One bill waiting on the member (DESIGN-getting-paid-fable §4.4): Your deals → Bills with its sheet (components/Bills.tsx).
+     * The node sends it only to an app that asks with `lands=bills` (utils/home-store.ts homePath).
+     */
+    | { to: 'bill'; id: string }
+    /**
+     * Local knowledge suggestions waiting for an owner or admin to check (app/learn/check.tsx). The node sends it only
+     * to an app that asks with `lands=learn` (utils/home-store.ts homePath) or `/api/node-admin/queue?learn=1`.
+     */
+    | { to: 'learn-check' };
 
 /** A chat group's vote lands on the group: its chat screen, told it is a group, with its info sheet open (`info=1`). */
 export function groupVoteHref(groupId: string): { pathname: string; params: Record<string, string> } {
@@ -88,6 +98,8 @@ export function needsTargetHref(target: Exclude<NeedsYouTarget, { to: 'admin' }>
         case 'invite': return { pathname: '/group/[id]', params: { id: target.id, invited: '1' } };
         case 'invites': return { pathname: '/(tabs)/projects', params: { section: 'groups' } };
         case 'people': return { pathname: '/(tabs)/people', params: { view: 'invites' } };
+        case 'bill': return { pathname: '/(tabs)/market', params: { dealsTab: 'bills', bill: target.id } };
+        case 'learn-check': return { pathname: '/learn/check' };
     }
 }
 
@@ -100,6 +112,12 @@ export interface NeedsYouEntry {
     /** In words, for screen readers and the "Needs you" sheet. */
     label: string;
     target: NeedsYouTarget;
+    /**
+     * A short standing deal's live line (DESIGN-standing-deals-upfront-amend-fable §2): one per deal per side, written fresh
+     * from the row on every draw; the payer's is amber and counts, the payee's is listed and calm. ✕ and Clear all never touch
+     * it; it leaves when the period is paid or the deal ends.
+     */
+    standingId?: string;
 }
 
 export const VOTE_ACCENT_WINDOW_MS = 48 * 3600_000;
@@ -117,6 +135,24 @@ export interface NeedsYouTransaction {
     createdAt?: string | null;
     ratedByBuyer?: boolean;
     ratedBySeller?: boolean;
+    /** A standing deal's current row carries it (utils/standing-row.ts): its live line when it is short. */
+    postTitle?: string | null;
+    buyerCallsign?: string | null;
+    sellerCallsign?: string | null;
+    standingId?: string | null;
+    periodNo?: number | null;
+    standingPhase?: StandingPhase | null;
+    /** Per period, whole hundredths of a Bean (the node's standingBeans_c). */
+    standingBeans_c?: number | null;
+    standingUnit?: StandingPeriodUnit | null;
+    standingStartsAt?: string | null;
+    standingShortSince?: string | null;
+    standingStopped?: boolean;
+    /** A short week (utils/standing-row.ts): the payer's open ask is the payee's live line (core standingAskNeedsLine). */
+    standingMaxPeriods?: number | null;
+    standingDueBeans_c?: number | null;
+    standingAsk?: StandingAsk | null;
+    standingAsksLeft?: number | null;
 }
 
 export interface NeedsYouConversation {
@@ -189,6 +225,8 @@ export function adminItemInWords(i: Pick<AdminQueueItem, 'kind' | 'count' | 'lab
         case 'removals': return tn(n, '{n} removal in its 7-day grace period', '{n} removals in their 7-day grace period');
         case 'unclean_shutdown': return t('the node restarted after an unclean shutdown');
         case 'knocks': return tn(n, '{n} person asked to join', '{n} people asked to join');
+        case 'invite_asks': return inviteAskNeedsLine(n);
+        case 'knowledge_drafts': return knowledgeToCheckLine(n);
         // A kind a newer node added: its own label, with the count.
         default: return `${i.label.charAt(0).toLowerCase()}${i.label.slice(1)}: ${n}`;
     }
@@ -215,9 +253,25 @@ export function closesInWords(closesAt: string, now: number): string {
     return tn(days, 'closes in {n} day', 'closes in {n} days');
 }
 
-/** A step that is the member's to take: accept a request made to them, or release Beans on a deal in progress. */
+/**
+ * A step that is the member's to take: accept a request made to them, or release Beans on a deal in progress. A standing
+ * deal still running has its own live line (standingEntries), never this one, as the node's Home answer does.
+ */
 function dealsWaiting(txns: NeedsYouTransaction[], me: string, now: number = Date.now()): NeedsYouTransaction[] {
-    return dealsNeedingMe(txns, me, now);
+    return dealsNeedingMe(txns, me, now).filter(tx => !(tx.standingId && tx.standingPhase));
+}
+
+const standingDay = (iso: string) => formatDate(new Date(iso), 'day-month');
+
+/**
+ * One live line per short standing deal the member is a side of, and the payee's while the payer asks to pay less for a period
+ * (DESIGN-getting-paid-fable §3.3: amber, counted), in core's words (standingNeedsLines), oldest due first.
+ */
+function standingEntries(txns: NeedsYouTransaction[], me: string, now: number): NeedsYouEntry[] {
+    return standingNeedsLines(txns, me, now, standingDay).map((line): NeedsYouEntry => ({
+        kind: 'deal', count: 1, accent: line.accent, label: line.label, standingId: line.standingId,
+        target: line.postId && line.txId ? { to: 'deal', postId: line.postId, txId: line.txId } : { to: 'my-deals' },
+    }));
 }
 
 export function buildNeedsYou(i: NeedsYouInputs): NeedsYouEntry[] {
@@ -229,7 +283,13 @@ export function buildNeedsYou(i: NeedsYouInputs): NeedsYouEntry[] {
     const queued = (queue?.items || []).filter(x => x.count > 0);
     // Requests to join are answered in People → Invites, which Settings has no list for (front doors S1): their own line.
     const knocks = queued.find(x => x.kind === 'knocks');
-    const adminItems = queued.filter(x => x.kind !== 'knocks');
+    // A member's ask that an admin invite someone: answered in the same place, so the same.
+    const asks = queued.find(x => x.kind === 'invite_asks');
+    // Members' suggestions of Local knowledge to check: owners and admins only, answered in Learn → To check.
+    const knowledgeDrafts = (i.admin?.role === 'owner' || i.admin?.role === 'admin')
+        ? queued.find(x => x.kind === 'knowledge_drafts')
+        : undefined;
+    const adminItems = queued.filter(x => x.kind !== 'knocks' && x.kind !== 'invite_asks' && x.kind !== 'knowledge_drafts');
     if (queue && adminItems.length) {
         out.push({
             kind: 'admin', count: adminItems.reduce((n, x) => n + x.count, 0), accent: true,
@@ -241,6 +301,12 @@ export function buildNeedsYou(i: NeedsYouInputs): NeedsYouEntry[] {
     if (knocks) {
         out.push({ kind: 'knock', count: knocks.count, accent: true, label: capitalFirst(adminItemInWords(knocks)), target: { to: 'people' } });
     }
+    if (asks) {
+        out.push({ kind: 'ask', count: asks.count, accent: true, label: capitalFirst(adminItemInWords(asks)), target: { to: 'people' } });
+    }
+    if (knowledgeDrafts) {
+        out.push({ kind: 'learn', count: knowledgeDrafts.count, accent: true, label: knowledgeToCheckLine(knowledgeDrafts.count), target: { to: 'learn-check' } });
+    }
 
     const deals = dealsWaiting(i.transactions || [], i.me, i.now);
     if (deals.length) {
@@ -251,6 +317,7 @@ export function buildNeedsYou(i: NeedsYouInputs): NeedsYouEntry[] {
             target: deals.length === 1 && first.postId ? { to: 'deal', postId: first.postId, txId: first.id } : { to: 'my-deals' },
         });
     }
+    out.push(...standingEntries(i.transactions || [], i.me, i.now));
 
     if (i.decisions?.signed) {
         const blocked = poolVoteBlocker(i.decisions.myPoolVoting) !== null;

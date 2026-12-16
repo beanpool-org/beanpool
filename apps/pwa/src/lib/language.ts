@@ -24,6 +24,7 @@ import {
     type Catalog, type DateWords, type Lang, type UiLang,
 } from '@beanpool/core';
 import { addGuideTitles } from './guide-titles';
+import { applyPageWords } from './page-words';
 
 export const LANGUAGE_STORAGE_KEY = 'beanpool-language';
 
@@ -151,6 +152,8 @@ function applyToDocument(lang: UiLang): void {
     // The pseudo-locale is English underneath: en-XA is the tag Android gives its own accented pseudo-locale.
     root.lang = lang === PSEUDO_LANG ? 'en-XA' : lang;
     root.dir = 'ltr';
+    // The tab title and the page description are words too (lib/page-words.ts): they follow the language like <html lang>.
+    applyPageWords(document);
 }
 
 /**
@@ -236,6 +239,19 @@ export function languageHeaders(nodeApiUrl: string): Record<string, string> {
     if (!isLang(lang)) return {};
     const sameOrigin = nodeApiUrl === '' || (typeof window !== 'undefined' && nodeApiUrl === window.location.origin);
     return sameOrigin ? { [LANGUAGE_HEADER]: lang } : {};
+}
+
+/**
+ * The header a request to ANOTHER community carries, on a route that allows it from any origin, so that community's refusal
+ * comes back in the member's language too (#3271 review 4590770780): the signed requests of an "ask to join" and its push,
+ * and the note for the worldwide forum (apps/pwa api.ts signedFetchAt, sendSignedAt). Each route names
+ * `x-language` among the headers it allows (apps/server https-server.ts SIGNED_KNOCK_HEADERS, ALLOWED_REQUEST_HEADERS);
+ * lib/cross-origin-language.test.ts checks that, and lists every request that goes without it, and why. Never the
+ * pseudo-locale.
+ */
+export function crossOriginLanguageHeaders(): Record<string, string> {
+    const lang = currentLanguage();
+    return isLang(lang) ? { [LANGUAGE_HEADER]: lang } : {};
 }
 
 /** Tests only: forget this page load's language, as a new page load would. */

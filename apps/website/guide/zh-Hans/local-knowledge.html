@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<!-- Generated from packages/beanpool-guide/content/zh-Hans by packages/beanpool-guide/scripts/build.mjs. Do not edit by hand. -->
+<html lang="zh-Hans">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>本地知识 — BeanPool members' guide</title>
+    <meta name="description" content="“学习”是你的社区里值得了解的事的小书架：怎么找到一页、怎么建议一页、怎么保持准确，以及所有者或管理员如何逐页核对。">
+    <link rel="canonical" href="https://beanpool.org/guide/zh-Hans/local-knowledge">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="BeanPool">
+    <meta property="og:title" content="本地知识 — BeanPool members' guide">
+    <meta property="og:description" content="“学习”是你的社区里值得了解的事的小书架：怎么找到一页、怎么建议一页、怎么保持准确，以及所有者或管理员如何逐页核对。">
+    <meta property="og:url" content="https://beanpool.org/guide/zh-Hans/local-knowledge">
+    <meta property="og:image" content="https://beanpool.org/og-image.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="The BeanPool bean logo beside the words BeanPool and Exchange for Communities, Not Commercial Banks">
+    <meta property="og:locale" content="zh_CN">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="icon" type="image/png" href="../../favicon.png">
+    <link rel="stylesheet" href="../../fonts/fonts.css">
+    <link rel="stylesheet" href="../../style.css?v=2.5">
+    <style>
+        /* Width only: .legal-content's top margin is what clears the fixed navbar. */
+        .guide { max-width: 760px; }
+        .guide .kicker { color: var(--text-muted); font-size: 0.85rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 0.4rem; }
+        .guide .lede { font-size: 1.1rem; color: var(--text-secondary); margin-bottom: 1.5rem; }
+        .guide h3 { font-family: var(--font-header); color: var(--text-primary); font-size: 1.1rem; margin: 1.4rem 0 0.5rem; }
+        .guide strong { color: var(--text-primary); }
+        .guide .guide-list { list-style: none; padding: 0; margin: 1.5rem 0 0; }
+        .guide .guide-list li { margin: 0 0 0.75rem; }
+        .guide .guide-list a { display: block; padding: 1rem 1.15rem; border: 1px solid var(--border); border-radius: 12px; text-decoration: none; }
+        .guide .guide-list a span { display: block; color: var(--text-secondary); font-size: 0.95rem; margin-top: 0.2rem; }
+        .guide .guide-toc { border: 1px solid var(--border); border-radius: 12px; padding: 0.9rem 1.15rem; margin: 1rem 0 0.5rem; }
+        .guide .guide-toc h2 { margin: 0 0 0.4rem; font-size: 1rem; }
+        .guide .guide-toc ul { margin: 0; padding-left: 1.1rem; }
+        .guide .guide-toc a { display: inline-block; padding: 0.7rem 0; min-height: 48px; box-sizing: border-box; }
+        .guide h2[id], .guide h3[id] { scroll-margin-top: 110px; }
+        .guide .guide-manual, .guide .guide-related { margin-top: 2.5rem; }
+        .guide .guide-foot { margin-top: 2.5rem; padding-top: 1.25rem; border-top: 1px solid var(--border); color: var(--text-muted); font-size: 0.95rem; }
+        .guide-nav .nav-links { gap: 1.25rem; }
+        /* The site hides nav links on phones (the home page has a menu instead); these stay, as 48px targets. */
+        @media (max-width: 768px) { .guide-nav .nav-links a { display: inline-flex !important; align-items: center; min-height: 48px; } }
+        @media (max-width: 480px) {
+            .guide { margin-left: 16px; margin-right: 16px; padding: 1.5rem 1.1rem; }
+            .guide-nav .logo span { display: none; }
+            /* Three links don't fit beside the logo at 320px with large text; the bean logo already goes home. */
+            .guide-nav .nav-inner { padding-left: 16px; padding-right: 16px; }
+            .guide-nav .nav-links a.guide-nav-home { display: none !important; }
+        }
+    </style>
+</head>
+<body>
+    <nav id="navbar" class="guide-nav">
+        <div class="nav-inner">
+            <a href="../../index.html" class="logo"><img src="../../bean.png" alt="BeanPool" style="width: 44px; height: 44px; object-fit: contain; vertical-align: middle; margin-right: 0.2rem;" /> <span>BeanPool</span></a>
+            <div class="nav-links">
+                <a href="../index.html">Members' guide</a>
+                <a href="../../help.html">Help</a>
+                <a href="../../index.html" class="guide-nav-home">Home</a>
+            </div>
+        </div>
+    </nav>
+
+    <main class="legal-content glass-panel guide">
+        <p class="kicker"><a href="../index.html">Members' guide</a> · <a href="../index.html#commons">公共资金池</a></p>
+        <h1>本地知识</h1>
+        <p class="lede">“学习”是你的社区里值得了解的事的小书架：怎么找到一页、怎么建议一页、怎么保持准确，以及所有者或管理员如何逐页核对。</p>
+        <h2>它是什么</h2>
+        <p><strong>学习</strong>是你的社区存放<strong>本地知识</strong>的地方：由成员撰写的、关于这个地方的简短页面。比如垃圾站怎么回收、路被水淹了该打给谁、在哪里搭公交。每一页在别人看到之前，都会先由所有者或管理员核对。</p>
+        <p>“学习”出现在所有者已开启它的本地社区里。在全球社区里，它只显示几个来自 Example Valley 的示例页面，因为任何人都能用 12 个词加入那里，没有人能核实谁真正了解一个地方。想使用它，请加入一个本地社区。</p>
+        <h2>打开“学习”</h2>
+        <p>“学习”没有自己的标签页。你可以从这些地方进入：</p>
+        <ul>
+            <li><strong>首页：</strong>“<strong>了解本地知识</strong>”卡片。点一个页面，或点<strong>查看全部</strong>。<strong>你的社区</strong>卡片上也有一行类似“6 条值得了解的信息”的字，点开就是“学习”。参见“首页”。</li>
+            <li><strong>市集：</strong>在搜索框里输入文字。当“学习”里有匹配的页面时，结果上方会有一行，比如 <strong>📖 学习中：“tip”有 2 条 ›</strong>。点它就会打开“学习”，并带上你搜索的词。本地知识的页面绝不会混进市集的商品列表里。</li>
+            <li><strong>社区动态：</strong>当“学习”里新增一页，社区动态会显示一张小卡片，<strong>新的本地知识</strong>，每天最多一张。点它即可打开该页。参见“社区动态”。</li>
+            <li><strong>添加帖子：</strong>选择 <strong>📖 本地知识</strong> 来写一页（见下文）。在网页版里，它是“新帖子”面板里的一个按钮。</li>
+        </ul>
+        <p>点<strong>返回</strong>就回到你刚才的地方。</p>
+        <h2>找到一页</h2>
+        <p>“学习”按主题排序，从不按日期：🚨 紧急情况、🚰 本地服务、🚌 出行、🌿 种植与动物、⛑️ 健康与帮助、🏞️ 地点与历史，以及 💡 实用小知识。每个主题最多显示三页，帮到最多成员的排在前面；点<strong>查看全部</strong>看其余的。顶部的标签一次显示一个主题。</p>
+        <p>在<strong>搜索“学习”</strong>里输入，可以搜索标题、正文、地点和标签。如果没有匹配，点<strong>在市集中搜索“…” ›</strong>，改去那里找。在某一页上，点一个标签，就能在“学习”里搜索它。</p>
+        <p>在手机上，“学习”没有网络也能用：它会显示你手机里已有的页面，并提示“无法连接你的社区，显示的是之前保存的内容。”网页版需要网络连接。</p>
+        <h2>阅读一页</h2>
+        <p>一页把答案放在最前面：先是它的主题、标题和要了解的内容，然后是<strong>地点：</strong>（如果和某个地方有关）、它的标签和照片。在<strong>来源</strong>下面是可以核实它的网页。每个来源会显示它在哪个网站，并在你的浏览器里打开。</p>
+        <ul>
+            <li><strong>已核对</strong>和一个月份：所有者或管理员最近一次确认这一页的时间。<strong>超过一年未核对</strong>（琥珀色）表示已经一年多没有人确认过。</li>
+            <li><strong>作者</strong>：撰写它的成员。点他们可以查看个人资料。如果是所有者或管理员借助 AI 助手整理的页面，会写着<strong>由助手根据上述来源整理。核对人：</strong>以及他们的名字。</li>
+            <li><strong>撰写语言</strong>和一种语言：这一页使用的语言与你使用 BeanPool 的语言不同。</li>
+            <li><strong>这可能已经过时。</strong>（琥珀色方框）：作者、所有者或管理员认为其中一部分可能已经变了。请阅读下面的说明，并核对来源。</li>
+        </ul>
+        <p>每一页都以同一句话结尾：“本地知识由成员撰写。依赖它之前，请先核对来源。”</p>
+        <h2>这很有帮助</h2>
+        <p>如果一页帮到了你，点 <strong>👍 这很有帮助</strong>。再点一次可以取消。页面会显示它帮到了多少成员，比如<strong>帮到 12 人</strong>，但绝不显示是谁。你不能给自己的页面点这个。</p>
+        <h2>本地向导</h2>
+        <p>如果一位成员写的页面中有 3 页现在在“学习”里，并且每一页都帮到了至少 3 名成员，他就会显示 <strong>🗺️ 本地向导</strong>：显示在他们页面的<strong>作者</strong>一行，以及他们的个人资料上。借助 AI 助手整理的页面不计算在内。如果他们的页面没有了，或者“学习”被关闭，它也会消失。它只是一份感谢：不会带来任何豆子，也不会让任何人能多做任何事。</p>
+        <h2>感谢作者</h2>
+        <p>在别人写的页面下方，点带有作者名字的按钮，例如 <strong>🫘 感谢 Ada</strong>。它会打开账本中发送豆子的普通表单，已经选好作者，并填好一条备注，例如<strong>感谢“去镇上的巴士”</strong>。你可以修改数量或备注，然后像赠送你自己的任何豆子一样发送。其他人不需要付任何东西。只有在你的社区使用豆子时才会显示这个按钮，借助 AI 助手整理的页面上也不会显示。参见“赠送豆子”。</p>
+        <h2>建议一页</h2>
+        <p>点“学习”底部的 <strong>＋ 建议新知识</strong>，或在<strong>添加帖子</strong>里选择 <strong>📖 本地知识</strong>。写一写某件事怎么运作、去哪里或打给谁：绝不要写私人，并且一定用你自己的话。</p>
+        <ul>
+            <li><strong>标题</strong>和<strong>要了解的内容</strong>必须填写：先写答案，再写细节。选择一个<strong>主题</strong>。</li>
+            <li><strong>地点</strong>、<strong>别人可以在哪里核实？</strong>下的链接（最多 5 个）、标签和一张照片是可选的。只添加你自己的照片：没有照片的话，页面会显示该主题的图片。</li>
+            <li>点<strong>发送给管理员</strong>。在所有者或管理员核对之前，其他人都看不到它。</li>
+        </ul>
+        <p>你最多可以同时有 3 条建议在等待，一天最多发送 5 条。要提建议，你的个人资料需要有名字和照片，和在市集发帖一样。</p>
+        <p>答复会以通知的形式送到你这里：<strong>你的本地知识已添加</strong>，或<strong>你的本地知识未添加</strong>，附上原因以及所有者或管理员写下的话。通知绝不会说是谁回复的。</p>
+        <h2>我的建议</h2>
+        <p>当你有建议在等待时，“学习”会显示类似 <strong>你有 1 条在等管理员处理 ›</strong> 的一行。点它可以看到<strong>我的建议</strong>：每一条都标着<strong>新页面</strong>或<strong>修正</strong>，以及已经等了多久。在被答复之前，点<strong>撤回</strong>可以收回一条。已答复的会在列表里保留 30 天，标着<strong>已添加</strong>或<strong>未添加</strong>以及原因。</p>
+        <h2>有变化吗？</h2>
+        <p>在任何一页上，点<strong>有变化？建议修正</strong>。在<strong>有什么变化？</strong>下说说现在有什么不同，比如“自 3 月起，垃圾站周一关门”，也可以修改正文，或者只发送这条说明。所有者或管理员会先核对：在此之前，页面保持原样。每一页你同时可以有一条修正在等待。你会收到通知，<strong>你的修改已采纳</strong>或<strong>你的修改未被采用</strong>。</p>
+        <p>页面的作者还可以点<strong>标记为已过时</strong>并说明原因。这会在页面上显示琥珀色方框，直到所有者或管理员清除这个标记。</p>
+        <h2>给所有者和管理员</h2>
+        <ul>
+            <li>你自己写的内容会立刻进入“学习”：按钮是 <strong>＋ 添加本地知识</strong>，然后点<strong>发布</strong>。社区动态会发布公告。</li>
+            <li><strong>待核对</strong>在网页版里：“学习”会显示类似 <strong>3 条待核对 ›</strong> 的一行，有成员提出建议时铃铛会通知你。打开一条建议，就能像成员那样看到它。如果是修正，你会看到变化与页面现在的样子并排显示。然后点<strong>批准</strong>、<strong>先编辑</strong>，或者<strong>不采用这条</strong>并写明原因。批准新页面会把它加入“学习”，并在社区动态里公布。来自 AI 助手的草稿要等你勾选<strong>我打开了来源，它们确实这么说。</strong>才会处理。</li>
+            <li>在任何一页上：<strong>编辑</strong>会立即修改，<strong>仍然正确</strong>会确认它保持原样并把<strong>已核对</strong>设为本月，<strong>标记为已过时</strong>或<strong>清除标记</strong>会显示或取消琥珀色方框。</li>
+            <li><strong>待核对</strong>还会列出一年没有人确认过的页面，在<strong>一年未核对</strong>下面。</li>
+            <li>要下架一页，请打开设置：在 <strong>People &amp; Safety → Triage &amp; Moderation</strong> 下，在帖子列表的 <strong>Type Filter</strong> 里选择 <strong>Local knowledge</strong>，然后删除它。</li>
+        </ul>
+        <p>在手机上，待核对会在之后的更新里提供：请先用网页版。</p>
+        <h2>页面有问题</h2>
+        <p>点页面底部的 <strong>🚩 举报</strong>，选择原因，和对任何帖子一样。参见“举报问题”。管理你社区的人会查看，所有者或管理员可以下架这一页。</p>
+        <h2 class="guide-related">Related</h2>
+        <ul class="guide-list">
+            <li><a href="home.html"><strong>首页</strong><span>首页是什么、在手机与网页版上显示的卡片、如何添加、移动或移除卡片、选择兴趣偏好以及退出登录时的隐私保护。</span></a></li>
+            <li><a href="the-pulse.html"><strong>社区动态</strong><span>邻居在外部平台创作和分享的内容，汇总于一条动态流中。</span></a></li>
+            <li><a href="browsing-the-market.html"><strong>浏览市集</strong><span>通过搜索、分类筛选和距离范围查找提供与需求。</span></a></li>
+            <li><a href="reporting.html"><strong>举报问题</strong><span>向社区协调员反映帖子、活动、动态内容、项目或企业方面的问题。</span></a></li>
+            <li><a href="admins-ai-assistants.html"><strong>当管理员使用 AI 助手时</strong><span>所有者或管理员的 AI 助手可以读取关于你的哪些信息、绝不会看到什么，以及数据传输给谁。</span></a></li>
+            <li><a href="gifts.html"><strong>赠送豆子</strong><span>无需任何交易即可向他人赠送豆子。</span></a></li>
+        </ul>
+        <p class="guide-foot">The same guide is in the BeanPool app, and works there without a connection: open Settings, then "Help &amp; how it works" under BeanPool. Every other rule, guide and manual is in the <a href="../../help.html">Help Centre</a>. Guide version 9.</p>
+    </main>
+</body>
+</html>

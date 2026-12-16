@@ -43,6 +43,7 @@ import { listingFields } from './engine/directory-promise.js';
 import { listCommunities, insertDirectoryRowForTesting, clearDirectoryForTesting } from './engine/directory-cache.js';
 import { ownerSessionHeaders } from './admin-auth-test-harness.js';
 import { registerVisitor } from './engine/members.js';
+import { signRequest, SIGNED_FOR_HEADER, signedForHost } from './signed-request-test-helper.js';
 
 let PORT = 0;
 let BASE = '';
@@ -74,7 +75,8 @@ async function call(id: Id | null, method: 'GET' | 'POST', path: string, body?: 
         const nonce = crypto.randomBytes(16).toString('hex');
         const signedPath = path.split('?')[0];
         headers['X-Public-Key'] = id.pk;
-        headers['X-Signature'] = crypto.sign(null, Buffer.from(`${method}\n${signedPath}\n${ts}\n${nonce}\n${raw}`), id.priv).toString('base64');
+        headers['X-Signature'] = signRequest(id.priv, { method, path: signedPath, timestamp: ts, nonce, body: raw });
+        headers[SIGNED_FOR_HEADER] = signedForHost();
         headers['X-Timestamp'] = String(ts);
         headers['X-Nonce'] = nonce;
     }
@@ -215,7 +217,7 @@ async function main() {
     putPushTokenRow(visitorAdmin.pk, 'ExponentPushToken[visitor-admin]', 'android');
     pushedBatches.length = 0;
     const knocker3 = newId('KnockerThree');
-    const knock3 = await call(knocker3, 'POST', '/api/join/knock', { callsign: 'KnockerThree', message: 'Hello from three', fromNode: 'https://global.beanpool.org/' });
+    const knock3 = await call(knocker3, 'POST', '/api/join/knock', { callsign: 'KnockerThree', message: 'Hello from three, I live nearby', fromNode: 'https://global.beanpool.org/' });
     await new Promise(r => setTimeout(r, 50));
     const told3 = pushedBatches.map(p => p.to);
     assert(knock3.status === 201 && told3.includes('ExponentPushToken[owner]') && told3.includes('ExponentPushToken[optin]')

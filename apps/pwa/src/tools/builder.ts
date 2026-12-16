@@ -167,19 +167,26 @@ export interface ComposerDraft {
     description: string;
     category: string | null;
     credits: number | null;
-    priceType: 'fixed' | 'hourly' | 'daily' | 'weekly' | 'monthly' | null;
+    priceType: 'fixed' | 'hourly' | 'daily' | 'weekly' | 'monthly' | 'yearly' | 'per_kg' | null;
     repeatable: boolean;
     cashAlsoNeeded: boolean;
     /** Whether the tool's draft asked for "Put this in your shop". */
     shop?: boolean;
     /** The tool's photos for an Offer, as the composer keeps them (JPEG data URLs at 800 px); absent when it has none. */
     photos?: string[];
+    /** Make this a Need (forum slice F9): the topic the listing it makes is linked to, once posted; absent from a tool's draft. */
+    forumTopicId?: string;
+    /**
+     * The photo box's helping line, for a draft opened from one of the ideas (DESIGN-credit-unlock-offer-fable.md §2.6, D5:
+     * "Add one photo: you, your garden, your tools, anything that shows it."); absent from a tool's draft.
+     */
+    photoHint?: string;
 }
 
 /** The composer keeps at most this many photos. */
 const COMPOSER_PHOTOS = 5;
 
-const PRICE_TYPES = new Set(['fixed', 'hourly', 'daily', 'weekly', 'monthly']);
+const PRICE_TYPES = new Set(['fixed', 'hourly', 'daily', 'weekly', 'monthly', 'yearly', 'per_kg']);
 export const COMPOSER_TITLE_CHARS = 120;
 export const COMPOSER_DESCRIPTION_CHARS = 2000;
 const clip = (s: unknown, n: number) => (typeof s === 'string' ? [...s].slice(0, n).join('') : '');

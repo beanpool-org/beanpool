@@ -31,6 +31,8 @@ delete process.env.CF_RECORD_NAME;
 delete process.env.NODE_PROFILE;
 
 import crypto from 'node:crypto';
+import { INTEREST_IDS } from '@beanpool/core';
+import { signRequest, SIGNED_FOR_HEADER, signedForHost } from './signed-request-test-helper.js';
 
 let PORT = 0; // the port startHttpsServer(0) bound
 let BASE = '';
@@ -59,7 +61,8 @@ async function getInfo(id?: Id): Promise<{ status: number; body: any }> {
         const ts = Date.now();
         const nonce = crypto.randomBytes(16).toString('hex');
         headers['X-Public-Key'] = id.pubKeyHex;
-        headers['X-Signature'] = crypto.sign(null, Buffer.from(`GET\n${path}\n${ts}\n${nonce}\n`), id.privateKey).toString('base64');
+        headers['X-Signature'] = signRequest(id.privateKey, { method: 'GET', path, timestamp: ts, nonce });
+        headers[SIGNED_FOR_HEADER] = signedForHost();
         headers['X-Timestamp'] = String(ts);
         headers['X-Nonce'] = nonce;
     }
@@ -73,7 +76,8 @@ async function getSigned(path: string, id: Id): Promise<{ status: number; body: 
     const nonce = crypto.randomBytes(16).toString('hex');
     const headers: Record<string, string> = {
         'X-Public-Key': id.pubKeyHex,
-        'X-Signature': crypto.sign(null, Buffer.from(`GET\n${path}\n${ts}\n${nonce}\n`), id.privateKey).toString('base64'),
+        'X-Signature': signRequest(id.privateKey, { method: 'GET', path, timestamp: ts, nonce }),
+        [SIGNED_FOR_HEADER]: signedForHost(),
         'X-Timestamp': String(ts),
         'X-Nonce': nonce,
     };
@@ -93,10 +97,27 @@ async function getSigned(path: string, id: Id): Promise<{ status: number; body: 
 // showcase (DESIGN-global-showcase-fable.md W1): reported on the lobby only, so a local node's features are unchanged. Message
 // requests (DESIGN-message-a-friend-fable.md §4): on the lobby only, reported only while on (test-dm-requests). Sharing a post
 // outside (front doors S6): on for a local community, off on the lobby, whose listings a visitor reads already; reported only
-// while on (test-peek-ticket). The PR that builds one of these changes its line here, with the test that proves it.
+// while on (test-peek-ticket). The push when a neighbour asks for something a member starred (cold start N3): a local
+// community with Beans on, reported only there (test-asked-push). Bills (DESIGN-getting-paid-fable §4): on where Beans are
+// on, reported only while on (test-bills). The PR that builds one of these changes its line here,
+// with the test that proves it. Members' locked contact lists (DESIGN-private-contacts-fable.md C1): kept on every profile
+// while the owners' switch is on, as it is by default (test-contact-copies). A price for each one (DESIGN-per-item-price-fable.md
+// §6): a capability of the build, on every profile from 1.4.1 (config/node-profile.ts PER_ITEM_BUILT; test-per-item-listings).
+// An enterprise's take-up of a member's Offer priced for each one (DESIGN-stall-consignment-fable.md §6, slice 1): said only
+// where enterprises, treasuries, deals held in trust and Beans are all on, so a local community only (test-enterprise-take-up).
+// A member's Pay now (slice 6): said where deals held in trust and Beans are on, so a local community only (test-pay-now).
+// Voice lines (DESIGN-cross-chat-voice-fable.md §5.4, V2): a capability of the build, on every profile, said outright so a
+// phone offers its microphone only where the node stores a voice line as one (test-voice-line; a live community, 14 Nov).
+// The forum (DESIGN-forums-fable.md §4, F1): on for every kind until its owners switch it off, public on the global community
+// only (test-forum). Its notices (F5): a capability of the build, said wherever the forum is on (test-forum-notices).
+// Messages from other communities (DESIGN-cross-chat-voice-fable.md §3.5, X2): the owners' switch, on by default on every
+// kind, said while on (test-relay-mail). Per year and per kilo price units (config/node-profile.ts PRICE_UNITS_KG_YEAR_BUILT;
+// test-price-units): held off until both stores carry the mobile build and DEFAULT_MIN_APP_VERSION is raised. The ids a
+// member can star (#3408, slice I2): core's one list, a capability of the build on every profile, said outright as pins are
+// (test-interests-table holds it to core's list for a member and a visitor).
 const BUILT_TODAY = {
-    local: { beans: true, escrow: true, enterprises: true, openJoin: false, knocks: true, distanceSearch: true, onlineEvents: true, pins: true, inviteVouch: true, probation: false, autoHideReports: false, autoMute: false, guestListingsOnly: false, exampleListings: false, decisions: true, invites: true, wordsDoor: false, shareOutside: true, door: 'members' },
-    global: { beans: false, escrow: false, enterprises: false, openJoin: true, knocks: false, distanceSearch: true, onlineEvents: true, pins: true, inviteVouch: false, probation: true, autoHideReports: true, autoMute: true, guestListingsOnly: true, exampleListings: true, decisions: false, invites: false, wordsDoor: true, nearbyListings: { radiusKm: 250, max: 500 }, membersOnDemand: true, showcase: true, openMembership: true, dmRequests: true, door: 'open' },
+    local: { beans: true, escrow: true, enterprises: true, openJoin: false, knocks: true, distanceSearch: true, onlineEvents: true, pins: true, interestIds: INTEREST_IDS, inviteAsks: true, probation: false, autoHideReports: false, autoMute: false, guestListingsOnly: false, exampleListings: false, decisions: true, invites: true, wordsDoor: false, outsideMessages: true, groupGuests: true, shareOutside: true, askedPush: true, newEventPush: true, knowledge: true, bills: true, perItem: true, enterpriseTakeUp: true, payNow: true, voiceLines: true, forum: true, forumNotices: true, contacts: true, door: 'members' },
+    global: { beans: false, escrow: false, enterprises: false, openJoin: true, knocks: false, distanceSearch: true, onlineEvents: true, pins: true, interestIds: INTEREST_IDS, inviteAsks: false, probation: true, autoHideReports: true, autoMute: true, guestListingsOnly: true, exampleListings: true, decisions: false, invites: false, wordsDoor: true, nearbyListings: { radiusKm: 250, max: 500 }, membersOnDemand: true, showcase: true, openMembership: true, dmRequests: true, outsideMessages: true, groupGuests: true, perItem: true, voiceLines: true, forum: true, forumPublic: true, forumNotices: true, contacts: true, door: 'open' },
 };
 
 async function main() {
@@ -163,6 +184,10 @@ async function main() {
         'message requests: a stranger\'s first message waits to be accepted on the lobby only; a local community\'s arrive as before (test-dm-requests)');
     assert(local.shareOutside === true && global.shareOutside === false,
         'sharing a post outside: on for a local community, off on the lobby, whose listings a visitor reads already (test-peek-ticket)');
+    assert(local.knowledge === true && global.knowledge === false,
+        'Local knowledge (Learn): on for a local community, off on the lobby, which is not a place (test-knowledge-publish, test-knowledge-reads)');
+    assert(local.bills === true && global.bills === false,
+        'bills: on for a local community, off on the lobby, where Beans are off (DESIGN-getting-paid-fable §4.1; test-bills)');
     profileDefaults('local').openJoin = true;
     assert(profileDefaults('local').openJoin === false, 'profileDefaults hands out a copy: a caller cannot change the table');
 
@@ -201,7 +226,7 @@ async function main() {
     const alice: Id = { pubKeyHex: publicKey.export({ type: 'spki', format: 'der' }).subarray(-32).toString('hex'), privateKey };
     db.prepare(`INSERT INTO members (public_key, callsign, status, joined_at, invited_by, invite_code)
                 VALUES (?, 'alice', 'active', strftime('%Y-%m-%dT%H:%M:%fZ','now'), 'seed', 'seed')`).run(alice.pubKeyHex);
-    db.prepare('INSERT OR IGNORE INTO accounts (public_key, balance, last_demurrage_epoch) VALUES (?, 0, 0)').run(alice.pubKeyHex);
+    db.prepare('INSERT OR IGNORE INTO accounts (public_key, balance_c, last_demurrage_epoch) VALUES (?, 0, 0)').run(alice.pubKeyHex);
 
     const checkInfo = async (want: 'local' | 'global', label: string) => {
         for (const [who, id] of [['unsigned', undefined], ['signed member', alice]] as const) {
@@ -212,8 +237,8 @@ async function main() {
                 `${label}, ${who}: features are exactly what this build does on ${want} (got ${JSON.stringify(r.body.features)})`);
             const b = r.body;
             assert(typeof b.memberCount === 'number' && typeof b.postCount === 'number' && typeof b.transactionCount === 'number'
-                && typeof b.commonsBalance === 'number' && typeof b.currency?.type === 'string' && typeof b.currency?.value === 'string',
-                `${label}, ${who}: every field from before is still there, same types`);
+                && Number.isInteger(b.commonsBalance_c) && typeof b.currency?.type === 'string' && typeof b.currency?.value === 'string',
+                `${label}, ${who}: every field from before is still there, same types (the Commons pot as commonsBalance_c, whole hundredths)`);
         }
     };
     await checkInfo('local', 'NODE_PROFILE unset');
@@ -388,7 +413,7 @@ async function main() {
     setOverride('invites', 'true');
     // Probation (G3) and knocks (G6) are built, so the operator's nodeProfile.probation=false and knocks=true reach the API.
     // With invites on, the door (config/door.ts) is who makes them, `members` by default, not the sign-in door alone.
-    assert(JSON.stringify((await getInfo()).body.features) === JSON.stringify({ ...BUILT_TODAY.global, probation: false, knocks: true, invites: true, door: 'members' }),
+    assert(JSON.stringify((await getInfo()).body.features) === JSON.stringify({ ...BUILT_TODAY.global, probation: false, knocks: true, invites: true, inviteAsks: true, door: 'members' }),
         'global with overrides: /api/community/info reports what this build does, the built overrides (probation off, knocks on, invites on) included');
     db.prepare('DELETE FROM node_config WHERE key = ?').run(`${NODE_PROFILE_KEY}.invites`);
     assert(getProfileSwitches().probation === false && getProfileSwitches().autoHideReports === true,

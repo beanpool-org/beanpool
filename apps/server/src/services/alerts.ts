@@ -16,7 +16,7 @@
  *
  * And who gains power on it (slice S4, services/security-signal.ts): an owner, admin or moderator role granted or taken
  * away, and how (by an owner, by the password, break-glass, with the claim code); the community claimed; a break-glass
- * code made or retired, the admin password retired, new 2FA backup codes; wrong admin passwords or claim proofs arriving
+ * code made or retired; wrong sign-in codes or claim proofs arriving
  * (ended by an hour without another); the community's address naming another community; and this server replaced by
  * another with the same keys, told urgent and daily until an owner acknowledges it. A one-shot security event counts in
  * the banner for a day, or until an owner acknowledges it. Each says what happened and how, never who.
@@ -104,9 +104,10 @@ import { getReplacedInfo } from './identity-epoch.js';
 import { keysAtShareSince, requestNoncePressure } from '../engine/nonce-pressure.js';
 import { reportKind, type ReportKind } from './report-kind.js';
 import { setSecurityAlertHandler, SECURITY_PUSHES_PER_HOUR, NAME_ALERT_WORDS, OWNER_ALERT_WORDS, type SecurityNote } from './security-signal.js';
-import { registrarNames } from '../engine/registrar-names.js';
+import { liveRegistrarName, registrarNames } from '../engine/registrar-names.js';
 import { listAutomationTokens } from '../automation-tokens.js';
 import { agentCallsTodayAll } from '../agent/limits.js';
+import { takedownsToday } from '../engine/agent-takedowns.js';
 import { listOAuthGrants } from '../agent/oauth.js';
 import { suggestionCountsToday } from '../agent/suggestions.js';
 
@@ -167,7 +168,8 @@ export type AlertKey =
     | 'door.busy'
     | 'knock.busy'
     | 'knock.waiting'
-    | 'requests.flood';
+    | 'requests.flood'
+    | 'reset.vouching';
 
 interface Row {
     title: string;
@@ -179,6 +181,12 @@ interface Row {
     /** Counted in the admin queue's `server_alert` banner (the standby and an unclean stop have banners of their own). */
     banner: boolean;
 }
+
+/** Words for the wrong sign-in codes alert (`sec.password-burst`), kept in one place for tests and docs. */
+export const PASSWORD_BURST_ALERT_WORDS = {
+    title: 'wrong sign-in codes',
+    cleared: 'No wrong sign-in code for an hour.',
+} as const;
 
 const DAY = 24 * 60 * 60_000;
 /** Pushed every time it is told, under the per-actor bound of raiseSecurity (SECURITY_PUSHES_PER_HOUR). */
@@ -204,14 +212,14 @@ const ROWS: Record<AlertKey, Row> = {
     /** Less than TLS_EXPIRING_MS left on a certificate this server serves: after it, apps and browsers refuse the address. */
     'tls.expiring': { title: 'certificate expires within a day', priority: 5, webhook: true, pushEveryMs: EACH, banner: true },
     'sec.role': { title: 'a role changed', priority: 4, webhook: true, pushEveryMs: EACH, banner: true },
-    'sec.password-burst': { title: 'wrong admin passwords', priority: 3, webhook: true, pushEveryMs: DAY, banner: true },
+    'sec.password-burst': { title: PASSWORD_BURST_ALERT_WORDS.title, priority: 3, webhook: true, pushEveryMs: DAY, banner: true },
     'sec.claim': { title: 'claimed with its claim code', priority: 4, webhook: true, pushEveryMs: EACH, banner: true },
     'sec.claim-guess': { title: 'wrong claim proofs', priority: 3, webhook: true, pushEveryMs: DAY, banner: true },
     'sec.keys': { title: 'a sign-in key or code changed', priority: 3, webhook: true, pushEveryMs: EACH, banner: true },
     'sec.replaced': { title: 'replaced by another server', priority: 5, webhook: true, pushEveryMs: DAY, banner: true },
     'sec.name': { title: 'its address is not its own', priority: 4, webhook: true, pushEveryMs: DAY, banner: true },
-    /** An AI assistant connected to /mcp or disconnected (admin MCP design §8): told as a role change is. */
-    'sec.agent': { title: 'an AI assistant connected or disconnected', priority: 4, webhook: true, pushEveryMs: EACH, banner: true },
+    /** An AI assistant connected to /mcp or disconnected (admin MCP design §8), told as a role change is; or it took posts down. */
+    'sec.agent': { title: 'an AI assistant connected, disconnected or took posts down', priority: 4, webhook: true, pushEveryMs: EACH, banner: true },
     /** Owner-delete S5 (design case 18 §7): a restore or roll-back, and refused uploads of another community's backup. */
     'sec.restore': { title: 'restored from a backup', priority: 4, webhook: true, pushEveryMs: EACH, banner: true },
     /** A change to where backups go or who copies this server: one line each, folded hourly past the actor's bound. */
@@ -249,6 +257,8 @@ const ROWS: Record<AlertKey, Row> = {
     'knock.waiting': { title: 'a request to join is waiting', priority: 3, webhook: true, pushEveryMs: DAY, banner: false },
     /** Signed requests turned away for room in the nonce store (nonceConditions): 4 when a member is, or the newer accounts' share is full. */
     'requests.flood': { title: 'signed requests turned away', priority: 3, webhook: true, pushEveryMs: DAY, banner: true },
+    /** The vouching reset at this release's first boot (db/vouch-reset.ts, R0): its counts, told once. */
+    'reset.vouching': { title: 'old vouching turned off', priority: 2, webhook: true, pushEveryMs: EACH, banner: false },
 };
 
 /** Told because members reported: urgent ones too are never kept over another line (keepIn), and the same line is counted. */
@@ -721,12 +731,22 @@ const NTFY_TAGS: Record<AlertPriority, string> = { 1: 'bar_chart', 2: 'white_che
 /**
  * One POST to the channel. A 2xx is delivered; anything else, a redirect included (never followed: `redirect: 'manual'`),
  * is a failure in a few words that never repeat the address or the token.
+ *
+ * Each POST goes on a connection of its own (`Connection: close`), never on one fetch kept open from the last send. The
+ * channel closes an idle connection on its own clock, and fetch only notices when it next reads that socket: a send
+ * written onto it first is reset ("other side closed"), and fetch never tries a POST again, so the alert failed as
+ * "unreachable" and waited 5 minutes for its retry while Settings showed the channel as failing. It takes the channel's
+ * close to land after fetch last read its sockets and before the send is written: a tick's sync work stretches that gap,
+ * and fetch's own idle timer, which would otherwise close the connection first, waits on the same busy thread. Measured on
+ * Node 22's fetch (HTTP/1.1), the node image's: test-alerts step 11 told its end 5 minutes late (merge-queue run
+ * 43647481293). A fetch that speaks HTTP/2 to the channel drops the header, harmlessly. Messages are a few an hour at
+ * most (ALERT_HOURLY_CAP), so a new connection each costs nothing.
  */
 export async function sendToChannel(c: AlertChannel, m: AlertMessage): Promise<{ ok: true; status: number } | { ok: false; error: string }> {
     const controller = new AbortController();
     const timer = setTimeout(() => controller.abort(), WEBHOOK_TIMEOUT_MS);
     try {
-        const headers: Record<string, string> = {};
+        const headers: Record<string, string> = { Connection: 'close' };
         let body: string;
         if (c.format === 'ntfy') {
             body = m.text;
@@ -1149,12 +1169,12 @@ setSecurityAlertHandler((note) => {
     raiseSecurity(note).catch((e) => logger.warn('SYS', `[Alerts] A security alert could not be told: ${errorMessage(e)}`));
 });
 
-/** Wrong passwords or claim proofs: over once an hour went by without another (then held 15 minutes, as every end is). */
+/** Wrong sign-in codes or claim proofs: over once an hour went by without another (then held 15 minutes, as every end is). */
 function securityQuietConditions(s: BookState, t: number): Condition[] {
     const out: Condition[] = [];
     for (const key of SECURITY_SEEN) {
         if (!s.raised[key] || t - (s.seenAt[key] ?? 0) < SECURITY_QUIET_MS) continue;
-        out.push({ key, active: false, detail: key === 'sec.claim-guess' ? 'No wrong claim proof for an hour.' : 'No wrong admin password for an hour.' });
+        out.push({ key, active: false, detail: key === 'sec.claim-guess' ? 'No wrong claim proof for an hour.' : PASSWORD_BURST_ALERT_WORDS.cleared });
     }
     return out;
 }
@@ -1540,8 +1560,16 @@ function backupConditions(): Condition[] {
         : { key: 'backups.offbox', active: false, detail: 'Off-box backups are arriving again.' };
     let locked = true;
     try { locked = backupLockState().locked; } catch { /* unknown: no nudge */ }
+    // Whether a .beanpool.org name is live decides the words; the name itself never goes into an alert (the Backups card names it).
+    const hasLiveName = liveRegistrarName() !== null;
     const none: Condition = status.destinations.length === 0 && !locked
-        ? { key: 'backups.none', active: true, detail: 'No backup leaves this server, and backups are not locked to a recovery code. Open Settings → Backups.' }
+        ? {
+            key: 'backups.none',
+            active: true,
+            detail: hasLiveName
+                ? "No backup leaves this server, and backups are not locked to a recovery code. This community's address belongs to this server's own key. Without a locked backup a lost server loses the key, and only the BeanPool project can give the name back, by hand. Make a recovery code in Settings → Backups: then every backup carries the key."
+                : 'No backup leaves this server, and backups are not locked to a recovery code. Open Settings → Backups.',
+        }
         : { key: 'backups.none', active: false, detail: 'Backups are set up.' };
     return [offbox, none];
 }
@@ -1826,9 +1854,9 @@ export interface AlertsStatus {
     acknowledge: boolean;
     /**
      * AI assistants today (admin MCP design §8), counts only: calls let in since midnight UTC, how many are connected, and
-     * the suggestions they filed and the ones approved (agent/suggestions.ts).
+     * the suggestions they filed and the ones approved (agent/suggestions.ts), and the posts they took down (engine/agent-takedowns.ts).
      */
-    assistants: { calls: number; connected: number; suggestions: number; approved: number };
+    assistants: { calls: number; connected: number; suggestions: number; approved: number; takedowns: number };
 }
 
 /**
@@ -1859,6 +1887,6 @@ export function getAlertsStatus(): AlertsStatus {
         history: s.history.slice().reverse().map((e) => ({ ...e, title: ROWS[e.key].title })),
         recent: recentSecurityEvents(s, t).map((e) => ({ ...e, title: ROWS[e.key].title })),
         acknowledge: recentSecurityEvents(s, t).length > 0 || (!!s.raised['sec.replaced'] && s.raised['sec.replaced'].endedAt === undefined),
-        assistants: { calls: agentCallsTodayAll(t), connected: connectedAssistants(t), ...suggestionCountsToday(t) },
+        assistants: { calls: agentCallsTodayAll(t), connected: connectedAssistants(t), ...suggestionCountsToday(t), takedowns: takedownsToday(t) },
     };
 }

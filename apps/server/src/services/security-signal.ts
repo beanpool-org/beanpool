@@ -98,12 +98,36 @@ export const OWNER_ALERT_WORDS = {
         one: `A member's account was moved to a new phone in the last day, ${how}.`,
         many: `{n} members' accounts were moved to a new phone in the last day, ${how}.`,
     }),
+    /** Posts an owner's AI assistant took down (engine/agent-takedowns.ts): a day's count, with no member and no assistant named. */
+    assistantTakedowns: { one: 'An AI assistant took down a post in the last day.', many: 'An AI assistant took down {n} posts in the last day.' },
     branchesPruned: { one: 'A branch of invites was pruned in the last day, by an owner.', many: '{n} branches of invites were pruned in the last day, by an owner.' },
+    /** An owner paused a whole invite branch, which opened one vote on removing it (decisions-engine.ts pauseBranch; removal by vote S5). */
+    branchesPaused: (how: string) => ({
+        one: `A branch of invites was paused in the last day, ${how}, and the community votes on removing it.`,
+        many: `{n} branches of invites were paused in the last day, ${how}, and the community votes on removing them.`,
+    }),
     communityRenamed: "The community's name was changed, by an admin.",
     callsignChanged: "The community's callsign was changed, by an admin.",
     contactsChanged: "The community's contact details were changed, by an admin.",
     /** How this community works (config/community-shape-write.ts): every change, the owner's own too, `settings` their names. */
     shapeChanged: (settings: string) => `How this community works was changed, by an owner: ${settings}. Every change is listed under How it works.`,
+    /**
+     * Core settings (config/core-settings.ts, DESIGN-core-settings-fable.md §8.6): confirmed and locked, `changed` the
+     * names of what the same request changed (empty: confirmed as they were). Never who: these leave for the owners'
+     * channel, so "an owner", as every line here (the design's callsign stays in Settings' log).
+     */
+    coreLocked: (changed: string) => `The core settings were confirmed and locked, by an owner${changed ? `, with ${changed} changed` : ''}. `
+        + "Every change to one from now on asks for an owner's proof.",
+    /** A Core setting changed while locked, with an owner's fresh proof: `changes` each "<setting> (<from> → <to>)". */
+    coreUnlocked: (changes: string) => `A core setting was unlocked and changed, by an owner: ${changes}. `
+        + "If that wasn't an owner you know, open Settings: How it works, then People & Safety → Owners & admins.",
+    /**
+     * Advice an admin (or an owner) left the owners about one Core setting (config/core-advice.ts, design §8.6). Names neither
+     * the adviser nor the advice: this leaves for the owners' channel, which "names no member"; the advice itself is read in
+     * Settings → Core settings, in the Changes log.
+     */
+    coreAdvice: (role: 'admin' | 'owner', setting: string) => `${role === 'owner' ? 'An owner' : 'An admin'} advised the owners about Core settings → ${setting}. `
+        + 'Read it in Settings, under Core settings.',
     channelChanged: (community: string) => `${community}: the alert channel was changed, by an owner. This is the last alert sent here.`,
     channelRemoved: (community: string) => `${community}: the alert channel was removed, by an owner. This is the last alert sent here.`,
     /** To the same channel, with its old token, when only the token changed (#2033 C1-N2): not "the last alert sent here". */
@@ -130,7 +154,7 @@ export interface SecurityNote {
      * and hour: kept as a hash, never told. Left out: the server itself.
      */
     actor?: string;
-    /** The actor's role in words for the hourly "N more changes by the same …" line: 'owner', 'admin', 'admin password'. */
+    /** The actor's role in words for the hourly "N more changes by the same …" line: 'owner', 'admin', 'sign-in code'. */
     actorRole?: string;
     /** An owner made or removed, break-glass: never folded out of the channel or the Alerts card, pushed under its own bound. */
     high?: boolean;
@@ -153,10 +177,10 @@ export interface SecurityNote {
     alsoPush?: string[];
 }
 
-/** Who acted, for the per-actor bound only (never told): a key session's member, else the admin password. */
+/** Who acted, for the per-actor bound only (never told): a key session's member, else a sign-in code. */
 export function actingAs(state: unknown, role = 'owner'): { actor: string; actorRole: string } {
     const s = state as { isKeySession?: boolean; actor?: unknown } | undefined;
-    return s?.isKeySession && s.actor ? { actor: String(s.actor), actorRole: role } : { actor: 'owner:password', actorRole: 'admin password' };
+    return s?.isKeySession && s.actor ? { actor: String(s.actor), actorRole: role } : { actor: 'owner:password', actorRole: 'sign-in code' };
 }
 
 type Handler = (note: SecurityNote) => void;

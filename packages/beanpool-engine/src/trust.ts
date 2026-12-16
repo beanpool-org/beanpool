@@ -6,9 +6,10 @@
 // so the node and the fleet manager compute an identical floor instead of the
 // manager keeping a hand-copied, drift-prone reimplementation.
 import type Database from 'better-sqlite3';
-import { earnedCreditFromValue, getTier, PROTOCOL_CONSTANTS, PER_COUNTERPARTY_VOLUME_CAP } from '@beanpool/core';
+import { earnedCreditFromValue, getTier, withBadge, PROTOCOL_CONSTANTS, PER_COUNTERPARTY_VOLUME_CAP } from '@beanpool/core';
 import type { TrustStats, TierInfo } from '@beanpool/core';
 import { prepared } from './statements.js';
+import { memberBadge } from './badges.js';
 import { memberUsableKnownGrant, creditCap, confirmationDialOn, enterpriseKnownShareOf, enterpriseHasKnownPledge, isConfirmed, knownFloorException } from './known-floor.js';
 
 type Db = Database.Database;
@@ -105,7 +106,7 @@ export const WASH_BFS_STEP_NODES = 5000;
 export interface ThirtyDayTrade {
     buyer_pubkey: string;
     seller_pubkey: string;
-    credits: number;
+    amount_c: number;
 }
 
 /**
@@ -119,14 +120,14 @@ export interface ThirtyDayTrade {
 export function* thirtyDayTradePages(db: Db, pageRows = WASH_30_DAY_PAGE_ROWS): Generator<ThirtyDayTrade[]> {
     const { since } = db.prepare(`SELECT datetime('now', '-30 days') AS since`).get() as { since: string };
     const firstPage = db.prepare(`
-        SELECT rowid AS rid, completed_at AS at, buyer_pubkey, seller_pubkey, credits
+        SELECT rowid AS rid, completed_at AS at, buyer_pubkey, seller_pubkey, amount_c
         FROM marketplace_transactions
         WHERE status = 'completed' AND buyer_pubkey != seller_pubkey
           AND completed_at > ?
         ORDER BY completed_at, rowid LIMIT ?
     `);
     const nextPage = db.prepare(`
-        SELECT rowid AS rid, completed_at AS at, buyer_pubkey, seller_pubkey, credits
+        SELECT rowid AS rid, completed_at AS at, buyer_pubkey, seller_pubkey, amount_c
         FROM marketplace_transactions
         WHERE status = 'completed' AND buyer_pubkey != seller_pubkey
           AND completed_at >= ? AND (completed_at > ? OR rowid > ?)
@@ -181,7 +182,7 @@ function* analysisSteps(db: Db, strict: boolean, countFor: Db): Generator<void, 
                 WHERE buyer_pubkey > ? AND status = 'completed' ORDER BY buyer_pubkey LIMIT ?)
         `);
         const pageTotals = db.prepare(`
-            SELECT buyer_pubkey, seller_pubkey, SUM(credits) as vol
+            SELECT buyer_pubkey, seller_pubkey, SUM(amount_c) as vol
             FROM marketplace_transactions
             WHERE buyer_pubkey >= ? AND buyer_pubkey <= ? AND status = 'completed' AND buyer_pubkey != seller_pubkey
             GROUP BY buyer_pubkey, seller_pubkey
@@ -247,7 +248,7 @@ function* analysisSteps(db: Db, strict: boolean, countFor: Db): Generator<void, 
                 adj.get(v)!.add(u);
 
                 const key = u < v ? `${u}|${v}` : `${v}|${u}`;
-                edgeVol30.set(key, (edgeVol30.get(key) || 0) + tx.credits);
+                edgeVol30.set(key, (edgeVol30.get(key) || 0) + tx.amount_c);
             }
             yield;
         }
@@ -317,7 +318,7 @@ function* analysisSteps(db: Db, strict: boolean, countFor: Db): Generator<void, 
                     let totalVol = 0;
                     try {
                         const allTimeRes = db.prepare(`
-                            SELECT COALESCE(SUM(credits), 0) as s FROM marketplace_transactions
+                            SELECT COALESCE(SUM(amount_c), 0) as s FROM marketplace_transactions
                             WHERE status = 'completed' AND (buyer_pubkey IN (${placeholders}) OR seller_pubkey IN (${placeholders}))
                         `).get(...comp, ...comp) as any;
                         totalVol = allTimeRes ? allTimeRes.s : 0;
@@ -686,14 +687,14 @@ export function qualifiedTradeValue(db: Db, publicKey: string, wash: WashAnalysi
     const { flaggedPairs, flaggedClusters } = wash;
 
     const rows = prepared(db, `
-        SELECT counterparty, COALESCE(SUM(credits), 0) as v,
-            COALESCE(SUM(CASE WHEN bought THEN credits END), 0) AS bought,
-            COALESCE(SUM(CASE WHEN bought THEN NULL ELSE credits END), 0) AS sold
+        SELECT counterparty, COALESCE(SUM(amount_c), 0) as v,
+            COALESCE(SUM(CASE WHEN bought THEN amount_c END), 0) AS bought,
+            COALESCE(SUM(CASE WHEN bought THEN NULL ELSE amount_c END), 0) AS sold
         FROM (
-            SELECT seller_pubkey AS counterparty, credits, 1 AS bought FROM marketplace_transactions
+            SELECT seller_pubkey AS counterparty, amount_c, 1 AS bought FROM marketplace_transactions
                 WHERE buyer_pubkey = ? AND status = 'completed' AND seller_pubkey != ?
             UNION ALL
-            SELECT buyer_pubkey AS counterparty, credits, 0 AS bought FROM marketplace_transactions
+            SELECT buyer_pubkey AS counterparty, amount_c, 0 AS bought FROM marketplace_transactions
                 WHERE seller_pubkey = ? AND status = 'completed' AND buyer_pubkey != ?
         ) GROUP BY counterparty
     `).all(publicKey, publicKey, publicKey, publicKey) as { counterparty: string; v: number; bought: number; sold: number }[];
@@ -782,11 +783,11 @@ export function getMemberTrustStats(db: Db, publicKey: string): TrustStats {
     };
 }
 
+/** An enterprise's limit and floor, whole hundredths. */
 export interface EnterpriseFloorInfo {
     allowance: number;
     floor: number;
     derivedAllowance: number;
-    legacyFloor: number;
     activated: boolean;
 }
 
@@ -810,7 +811,7 @@ export function clearEnterpriseFloorCache(db?: Db, enterprisePubkey?: string): v
 export function enterpriseEarnedPledges(db: Db, enterprisePubkey: string, exceptKeeper?: string): number {
     try {
         const row = db.prepare(`
-            SELECT COALESCE(SUM(p.amount), 0) as total
+            SELECT COALESCE(SUM(p.amount_c), 0) as total
             FROM enterprise_pledges p
             JOIN members m ON m.public_key = p.keeper
             WHERE p.enterprise = ?
@@ -829,11 +830,10 @@ export function enterpriseEarnedPledges(db: Db, enterprisePubkey: string, except
 /**
  * An enterprise's limit, the one rule every reader takes: its floor here (the badge, tier and enterprise page), the spend
  * check (state-engine getEnterpriseUnderlyingFloor), the release covenant and an unbinding's lock (docs/the-commons.md §2.4,
- * §6 Slice 4). It is the bigger of its opening line or its keepers' pledges, never both (Marty, 21 Oct): the line
- * (members.legacy_credit_floor) is a starting limit until keepers pledge, and their pledges take over; once their earned
- * pledges reach it, it is cleared. The pledges are the earned rows plus the known rows as the known floor counts them
- * (known-floor.ts), all under the community's cap. The enterprise's own members.earned_credit, which createTreasury sets
- * to its opening line, is no part of it: the spend check once added it, and so stacked the line on the pledges (#2313).
+ * §6 Slice 4). It is its keepers' pledges: the earned rows plus the known rows as the known floor counts them
+ * (known-floor.ts), all under the community's cap. The grandfathered opening line is gone (E29, Marty's yes, 10 Nov 2026:
+ * no trades to protect). The enterprise's own members.earned_credit_c is no part of it: the spend check once added it, and
+ * so stacked a line on the pledges (#2313).
  *
  * `exceptKeeper`: as if that keeper's pledges were gone (what the others would still back if they left). Read fresh every
  * time, and blind to a freeze or a wind-up, which readEnterpriseFloor takes to 0.
@@ -841,24 +841,14 @@ export function enterpriseEarnedPledges(db: Db, enterprisePubkey: string, except
 export function enterpriseAllowance(db: Db, enterprisePubkey: string, exceptKeeper?: string): {
     allowance: number;
     derivedAllowance: number;
-    legacyFloor: number;
     knownShare: number;
 } {
     const derivedAllowance = enterpriseEarnedPledges(db, enterprisePubkey, exceptKeeper);
-    const memberRow = db.prepare("SELECT legacy_credit_floor FROM members WHERE public_key = ?").get(enterprisePubkey) as any;
-    let legacyFloor = Number(memberRow?.legacy_credit_floor || 0);
-
-    // Auto-clear legacy floor once keepers' derived pledges reach or exceed it (Slice 4).
-    // Strictly read-only here: persistent database UPDATE is executed inside state mutation endpoints.
-    if (legacyFloor > 0 && derivedAllowance >= legacyFloor) {
-        legacyFloor = 0;
-    }
-
     // The known floor (slice 4): the keepers' known pledges (known-floor.ts, recorded and locked like any pledge) and the
     // community's cap, only with the confirmation dial on; off, both are main's (share 0, cap CREDIT_FLOOR_CAP).
     const knownShare = enterpriseKnownShareOf(db, enterprisePubkey, exceptKeeper);
-    const allowance = Math.min(creditCap(db), Math.max(legacyFloor, derivedAllowance + knownShare));
-    return { allowance, derivedAllowance, legacyFloor, knownShare };
+    const allowance = Math.min(creditCap(db), derivedAllowance + knownShare);
+    return { allowance, derivedAllowance, knownShare };
 }
 
 /**
@@ -869,13 +859,12 @@ export function readEnterpriseFloor(db: Db, enterprisePubkey: string): Enterpris
     const memberRow = db.prepare(
         "SELECT COALESCE(credit_frozen, 0) as credit_frozen, status FROM members WHERE public_key = ?"
     ).get(enterprisePubkey) as any;
-    const { allowance: limit, derivedAllowance, legacyFloor, knownShare } = enterpriseAllowance(db, enterprisePubkey);
+    const { allowance: limit, derivedAllowance, knownShare } = enterpriseAllowance(db, enterprisePubkey);
     const allowance = memberRow?.credit_frozen === 1 || memberRow?.status === 'completed' ? 0 : limit;
     return {
         allowance,
         floor: PROTOCOL_CONSTANTS.CREDIT_BASE_FLOOR - allowance,
         derivedAllowance,
-        legacyFloor,
         activated: allowance > 0,
         knownShare,
     };
@@ -883,9 +872,6 @@ export function readEnterpriseFloor(db: Db, enterprisePubkey: string): Enterpris
 
 /**
  * Enterprise Derived Credit Floor (docs/the-commons.md §2.4 Rules 1-4, §6 Slice 4): readEnterpriseFloor, kept.
- *
- * Grandfathering: existing enterprises keep their fixed line as a legacy floor until
- * keepers' pledges reach or exceed it, at which point the legacy floor is auto-cleared (enterpriseAllowance).
  *
  * O(1) reads via an in-memory cache WeakMap per DB handle. The spend check never reads the cache: readEnterpriseFloor.
  */
@@ -898,12 +884,11 @@ export function getEnterpriseFloor(db: Db, enterprisePubkey: string): Enterprise
     const cached = cache.get(enterprisePubkey);
     if (cached) return cached;
 
-    const { allowance, floor, derivedAllowance, legacyFloor, activated } = readEnterpriseFloor(db, enterprisePubkey);
+    const { allowance, floor, derivedAllowance, activated } = readEnterpriseFloor(db, enterprisePubkey);
     const result: EnterpriseFloorInfo = {
         allowance,
         floor,
         derivedAllowance,
-        legacyFloor,
         activated,
     };
 
@@ -912,6 +897,61 @@ export function getEnterpriseFloor(db: Db, enterprisePubkey: string): Enterprise
     // one, and every pledge clears its enterprise here; the cap changes only with the owner's settings, which clear it all.
     if (!confirmationDialOn(db) || !enterpriseHasKnownPledge(db, enterprisePubkey)) cache.set(enterprisePubkey, result);
     return result;
+}
+
+/**
+ * The credit line people gave this member (DESIGN-invites-and-names-list-amend2-fable.md §6): every piece of room they
+ * received (`room_gifts.to_pubkey`: a voucher's vouch, a member's gift) less what they passed on to someone else (their own
+ * gifts, kind 'gift'). A voucher's vouches come out of their budget (`voucher_allocations`), never out of their own line,
+ * so a vouch they gave counts nothing here. Whole hundredths, never below 0. 0 on a database from before the table: the boot's
+ * vouching reset (apps/server db/vouch-reset.ts) reads profiles before schema.sql makes it.
+ */
+export function roomHeldOf(db: Db, publicKey: string): number {
+    try {
+        const r = prepared(db, `SELECT COALESCE((SELECT SUM(amount_c) FROM room_gifts WHERE to_pubkey = ?), 0)
+            - COALESCE((SELECT SUM(amount_c) FROM room_gifts WHERE from_pubkey = ? AND kind = 'gift'), 0) AS held`).get(publicKey, publicKey) as { held: number | null } | undefined;
+        return Math.max(0, Number(r?.held ?? 0));
+    } catch (e) {
+        if (/no such table/i.test((e as Error)?.message ?? '')) return 0;
+        throw e;
+    }
+}
+
+/**
+ * Who vouched for this member and how much each, oldest first (§6 `vouchedBy`): the member's own `room_gifts` rows of kind
+ * 'vouch', each voucher's first vouch and raises together. Only for the member's own Ledger (never a public profile).
+ */
+export function vouchesFor(db: Db, publicKey: string): Array<{ voucher: string; amount_c: number }> {
+    try {
+        return (prepared(db, `SELECT from_pubkey AS voucher, SUM(amount_c) AS amount_c FROM room_gifts WHERE to_pubkey = ? AND kind = 'vouch'
+            GROUP BY from_pubkey ORDER BY MIN(at) ASC, from_pubkey ASC`).all(publicKey) as Array<{ voucher: string; amount_c: number }>);
+    } catch (e) {
+        if (/no such table/i.test((e as Error)?.message ?? '')) return [];
+        throw e;
+    }
+}
+
+/**
+ * A person's EARNED credit, the one formula getMemberTrustProfile reads (Trust Model v2 / F3): a saturating function of
+ * qualified trade VALUE (only completed marketplace trades, per counterparty, wash pairs and clusters out), scaled 0.5–1.0×
+ * by their star rating; granted credit is not in it. `value`, `reviewCount` and `avgRating` are what the profile returns
+ * beside it. Exported so a reader that needs only whether this part is above 0 (the People list's "No credit yet", apps/server
+ * engine/credit-sight.ts) works it out exactly as the line does, never by a second rule.
+ */
+export function earnedCreditOf(db: Db, publicKey: string, wash?: WashAnalysis): { value: number; reviewCount: number; avgRating: number; earnedCredit: number } {
+    const value = qualifiedTradeValue(db, publicKey, wash);
+    const rawEarned = earnedCreditFromValue(value);
+
+    // Star rating scales EARNED value only (0.5–1.0×); granted credit passes through intact.
+    const ratingsRow = prepared(db, `
+        SELECT AVG(stars) as avg, COUNT(*) as cnt
+        FROM ratings
+        WHERE target_pubkey = ?
+    `).get(publicKey) as any;
+    const reviewCount = ratingsRow?.cnt || 0;
+    const avgRating = ratingsRow?.avg || 5.0;
+    const multiplier = reviewCount > 0 ? (0.5 + 0.5 * (avgRating / 5.0)) : 1.0;
+    return { value, reviewCount, avgRating, earnedCredit: Math.max(0, Math.floor(rawEarned * multiplier)) };
 }
 
 /**
@@ -931,27 +971,28 @@ export function getMemberTrustProfile(db: Db, publicKey: string, extraKnownPledg
     grantedCredit: number;
     /** The known grant (community modes slice 4): 0 unless the confirmation dial is on and the member is confirmed. */
     knownGrant: number;
-    /** vouch + earned + granted, before the cap: the part the offer bands meter. */
+    /** The credit line people gave them (roomHeldOf): opened like the known grant, by a first shared Offer (core usableAllowance `shared`); never in the tier. */
+    roomHeld: number;
+    /** earned + granted, before the cap: the part the offer bands meter. */
     otherAllowance: number;
     /** An admin froze this confirmed member's known floor (known_floor_exceptions.frozen): no known line while it lasts. */
     knownFrozen: boolean;
     /** An admin froze this member's whole credit line (members.credit_frozen, the manager's "Freeze"): no line while it lasts. */
     creditFrozen: boolean;
     /**
-     * The credit `tier` is read from (tierForCredit(tierCredit) is `tier`): what the member did, vouch + earned + granted
-     * under the cap, never the known grant (an enterprise: its line less its keepers' known pledges). A freeze doesn't move
+     * The credit `tier` is read from: what the member did, earned + granted under the cap, never the known grant, and
+     * never a badge (`tier` is tierForCredit(tierCredit), or the member's badge where that is higher) (an enterprise: its line less its keepers' known pledges). A freeze doesn't move
      * it. A post card's badge takes it, so every surface shows the same tier.
      */
     tierCredit: number;
     qualifiedValue: number;
     avgRating: number;
     reviewCount: number;
-    vouched: boolean;
     activated: boolean;
 } {
     const stats = getMemberTrustStats(db, publicKey);
 
-    const memberRow = prepared(db, "SELECT earned_credit, elder_vouched_by, vouch_credit, COALESCE(credit_frozen, 0) as credit_frozen, is_treasury FROM members WHERE public_key = ?").get(publicKey) as any;
+    const memberRow = prepared(db, "SELECT earned_credit_c, COALESCE(credit_frozen, 0) as credit_frozen, is_treasury FROM members WHERE public_key = ?").get(publicKey) as any;
     const isTreasury = memberRow?.is_treasury === 1;
 
     // Enterprise Derived Floor model (docs/the-commons.md §2.4, §6 Slice 4)
@@ -961,20 +1002,20 @@ export function getMemberTrustProfile(db: Db, publicKey: string, extraKnownPledg
         // Its tier leaves out what its keepers' known pledges add (enterpriseKnownShareOf): a known pledge is carved from a
         // keeper's confirmation, which stays private (Marty, 21 Oct), so a keeper's confirmation never moves the enterprise's
         // badge. Without one (and always with the dial off) this is the line itself, as before.
-        const tierCredit = memberRow?.credit_frozen === 1 ? 0 : Math.min(creditCap(db), Math.max(ef.legacyFloor, ef.derivedAllowance));
+        const tierCredit = memberRow?.credit_frozen === 1 ? 0 : Math.min(creditCap(db), ef.derivedAllowance);
         const tier = getTier(PROTOCOL_CONSTANTS.CREDIT_BASE_FLOOR - tierCredit);
         return {
             stats,
             floor,
             tier,
             earnedCredit: ef.allowance,
-            grantedCredit: ef.legacyFloor,
+            grantedCredit: 0,
             knownGrant: 0,
+            roomHeld: 0,
             otherAllowance: ef.allowance,
             qualifiedValue: 0,
             avgRating: 5.0,
             reviewCount: 0,
-            vouched: false,
             activated: ef.activated,
             knownFrozen: false,
             creditFrozen: false,
@@ -982,15 +1023,10 @@ export function getMemberTrustProfile(db: Db, publicKey: string, extraKnownPledg
         };
     }
 
-    // GRANTED-credit lane: genesis pre-seed + admin Elder grants (adminSetElder) + Elder vouch.
-    // Stored in members.earned_credit (legacy column name). It is a credit-*limit* input only —
-    // it mints/moves no beans — and it is kept SEPARATE from the earned score, so grants deepen
-    // the floor but never count as "earned" (governance votes use earned/value only, not grants).
-    const grantedCredit = memberRow?.earned_credit || 0;
-    const elderVouched = !!memberRow?.elder_vouched_by;
-    // The vouch level's credit floor (25/50/100). A vouch recorded before the level system, or
-    // with no stored amount, defaults to the light level.
-    const vouchCredit = elderVouched ? (memberRow?.vouch_credit > 0 ? memberRow.vouch_credit : PROTOCOL_CONSTANTS.VOUCH_CREDIT_LIGHT) : 0;
+    // GRANTED-credit lane: members.earned_credit_c (its old name). Nothing in the product writes it for a member any more:
+    // a tier is a badge only (badges.ts) and a genesis invite gives a badge, not credit (Marty, 12 Nov 2026). It is a
+    // credit-*limit* input only — it mints/moves no beans — kept SEPARATE from the earned score.
+    const grantedCredit = memberRow?.earned_credit_c || 0;
     const isCreditFrozen = memberRow?.credit_frozen === 1;
 
     const c = PROTOCOL_CONSTANTS;
@@ -1000,40 +1036,29 @@ export function getMemberTrustProfile(db: Db, publicKey: string, extraKnownPledg
     // per-counterparty (A2-26 diversity), crediting both buyer and seller. Direct "send credits"
     // are gifts, not trades, and build no trust. Earning a deep floor requires real, diverse,
     // completed trade — not gifts or 1-bean pings across sock accounts.
-    const value = qualifiedTradeValue(db, publicKey, wash);
-    const rawEarned = earnedCreditFromValue(value);
+    const { value, reviewCount, avgRating, earnedCredit } = earnedCreditOf(db, publicKey, wash);
 
-    // Star rating scales EARNED value only (0.5–1.0×); granted credit passes through intact.
-    const ratingsRow = prepared(db, `
-        SELECT AVG(stars) as avg, COUNT(*) as cnt
-        FROM ratings
-        WHERE target_pubkey = ?
-    `).get(publicKey) as any;
-    const reviewCount = ratingsRow?.cnt || 0;
-    const avgRating = ratingsRow?.avg || 5.0;
-    const multiplier = reviewCount > 0 ? (0.5 + 0.5 * (avgRating / 5.0)) : 1.0;
-    const earnedCredit = Math.max(0, Math.floor(rawEarned * multiplier));
-
-    // Activation gate — a member has NO credit line at all (floor stays at 0; no overdraft) until an
-    // appointed voucher vouches for them, or an admin/genesis grant graduates a founding member.
-    // Trust Model v3: a completed real trade (earnedCredit > 0) opens the floor on its own — no
-    // vouch required. Restores the documented behaviour (docs/trust-model-shipped.md §1).
+    // Activation gate — a member has NO credit line at all (floor stays at 0; no overdraft) until a
+    // completed real trade (earnedCredit > 0) opens it (Trust Model v3, docs/trust-model-shipped.md §1),
+    // an admin/genesis grant graduates a founding member, or an admin confirms them (the known grant).
     // The known floor (community modes slice 4): a confirmed member's grant, and the community's cap (default
     // CREDIT_FLOOR_CAP). With the confirmation dial off both are today's: knownGrant 0, cap 2,000.
     // Less what of it they have pledged to enterprises (known-floor.ts: own line + known pledges <= their grant).
     const knownGrant = memberUsableKnownGrant(db, publicKey, extraKnownPledged);
+    // The credit line a voucher's vouch or a member's gift gave them (amend2 §6): it opens the line as the known grant does.
+    const roomHeld = roomHeldOf(db, publicKey);
     const cap = creditCap(db);
-    const activated = elderVouched || grantedCredit > 0 || earnedCredit > 0 || knownGrant > 0;
-    const otherAllowance = vouchCredit + earnedCredit + grantedCredit;
+    const activated = grantedCredit > 0 || earnedCredit > 0 || knownGrant > 0 || roomHeld > 0;
+    const otherAllowance = earnedCredit + grantedCredit;
     const allowance = (activated && !isCreditFrozen)
-        ? Math.min(cap, knownGrant + otherAllowance)
+        ? Math.min(cap, knownGrant + roomHeld + otherAllowance)
         : 0;
 
-    // Floor = -(voucher + earned + granted) once activated, clamped so the deepest floor is
-    // -CREDIT_FLOOR_CAP; 0 for an un-vouched member. CREDIT_BASE_FLOOR is 0 — no baked-in overdraft.
+    // Floor = -(known + room held + earned + granted) once activated, clamped so the deepest floor is the community's
+    // cap; 0 for a member with none of them. CREDIT_BASE_FLOOR is 0 — no baked-in overdraft.
     const floor = c.CREDIT_BASE_FLOOR - allowance;
 
-    // The tier counts what the member did: vouch + earned + granted, under the same cap (Marty, 21 Oct: "Badge counts what
+    // The tier counts what the member did: earned + granted, under the same cap (Marty, 21 Oct: "Badge counts what
     // they did only"). The known grant is the admins' confirmation, which stays private, and every member reads the tier
     // (a post card's badge, the trust profile), so it never counts towards it: a confirmed member's limit is higher than
     // their badge. A freeze takes the line away, not the tier: tiers are merit badges, and a frozen member keeps the one
@@ -1041,11 +1066,13 @@ export function getMemberTrustProfile(db: Db, publicKey: string, extraKnownPledg
     // the whole line's (members.credit_frozen) or the known floor's, nor a lowered or raised exception, moves a tier.
     const knownFrozen = confirmationDialOn(db) && knownFloorException(db, publicKey)?.frozen === true && isConfirmed(db, publicKey);
     const tierCredit = Math.min(cap, otherAllowance);
-    const tier = getTier(c.CREDIT_BASE_FLOOR - tierCredit);
+    // A badge an owner or admin gave them (badges.ts) shows where it is higher than that: recognition only, so it moves
+    // neither the floor above nor tierCredit (Marty, 12 Nov 2026: "tiers badge only").
+    const tier = withBadge(getTier(c.CREDIT_BASE_FLOOR - tierCredit), memberBadge(db, publicKey));
 
     // qualifiedValue: raw diversity-capped trade value (drives the native "value traded"
     // achievement + value-to-next-tier estimate). avgRating/reviewCount: the reputation
     // multiplier inputs, surfaced so the client can show them honestly.
-    return { stats, floor, tier, earnedCredit, grantedCredit, knownGrant: isCreditFrozen ? 0 : knownGrant, otherAllowance: isCreditFrozen ? 0 : otherAllowance, qualifiedValue: value, avgRating, reviewCount, vouched: elderVouched, activated, knownFrozen, creditFrozen: isCreditFrozen, tierCredit };
+    return { stats, floor, tier, earnedCredit, grantedCredit, knownGrant: isCreditFrozen ? 0 : knownGrant, roomHeld: isCreditFrozen ? 0 : roomHeld, otherAllowance: isCreditFrozen ? 0 : otherAllowance, qualifiedValue: value, avgRating, reviewCount, activated, knownFrozen, creditFrozen: isCreditFrozen, tierCredit };
 }
 

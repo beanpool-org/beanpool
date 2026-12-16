@@ -1,6 +1,6 @@
 import React, { useState, useEffect, useCallback, useRef } from 'react';
 import type { NodeProfile } from '../../lib/profiles';
-import { resolveNodeApiUrl, buildAdminHeaders, getTfaSessionToken } from '../../lib/node-client';
+import { resolveNodeApiUrl, buildAdminHeaders } from '../../lib/node-client';
 import type { RolesViewer } from './NodeRolesPanel';
 import { nodeCredential } from '../../lib/profiles';
 import { useInPageConfirm } from '../common/InPageConfirm';
@@ -12,9 +12,14 @@ import { proofField, throwIfFreshProof } from '../../lib/fresh-proof';
  * connects their OWN AI assistant (Claude, ChatGPT, Cursor) to this server's `/mcp`: it reads health, backups, totals,
  * reports and join requests, redacted by the server, and never messages, balances, keys, photos or logs. An owner sees
  * every connected assistant and can disconnect any; an admin sees and disconnects their own. "What it sees" runs the very
- * tools the assistant would, so the answer shown is the answer it gets. An owner can turn AI assistants off.
+ * tools the assistant would, so the answer shown is the answer it gets. AI assistants are off until an owner turns them on
+ * (security inventory risk 3, 18 Nov), and an owner can turn them off again.
  *
- * Only an owner's KEY session connects one (an assistant acts for a member; the password is nobody's). Admins connect
+ * Connecting from the assistant (OAuth): the consent page's ticks are set FIRST, before the phone scans it; the phone shows
+ * them and signs them, the page locks them once the phone answers, and the page then takes the phone's six digits, one try
+ * (server agent/oauth-route.ts, settings-signin-pairing.ts). The steps on the card say so, in that order.
+ *
+ * Only an owner's KEY session connects one (an assistant acts for a member; a token is nobody's). Admins connect
  * theirs with the phone's approval once that lands (S2, OAuth); until then the card tells them so and offers no Connect
  * button, and "What would my assistant see?" still shows what theirs will read. The token is shown
  * ONCE: it lives in this component's state and nowhere else (never web storage, a log or the list), appears in the page
@@ -22,10 +27,15 @@ import { proofField, throwIfFreshProof } from '../../lib/fresh-proof';
  * command line with it at the moment of copying; the line on screen shows a placeholder.
  *
  * An owner's assistant posts Offers, Needs, events and polls for them only if "May post for me" was ticked when it was connected
- * (here on the token form, or on the consent page; default off), and each row says whether it was. The "Owner and admin
+ * (here on the token form, or on the consent page before the phone approves; default off), and each row says whether it was. The "Owner and admin
  * limit" (first "Assistant posts a day"; Marty, 31 Oct: owners' and admins' own content limits in the apps too, server
  * engine/owner-admin-limit.ts) is the owners' number (100 unless an owner sets 1 to 1,000), shown to every viewer, changed
  * by an owner with a fresh proof each time (FreshProofBox: a code, or the phone's Manage).
+ *
+ * "May take down posts for me" (server agent/owner-takedowns.ts) is its own tick on the token form, off by default, with the same fresh
+ * proof; each row says whether it was ticked and how many posts it took down today. What they took down is on Moderation
+ * (AssistantTakedownsPanel). An owner's row for an assistant with takedowns still waiting also offers "Disconnect and put back"
+ * (MCP-MODERATION S2): one tap stops it and puts back everything it took down that waits, the undo of a stolen token's day.
  */
 
 interface AgentGrantRow {
@@ -46,8 +56,15 @@ interface AgentGrantRow {
     /** "May post for me", ticked when it was connected (a server older than it sends none). */
     canPost?: boolean;
     postsToday?: number;
+    /** "May take down posts for me", ticked when it was connected (a server older than it sends none). */
+    canModerate?: boolean;
+    takedownsToday?: number;
+    /** Its takedowns still waiting, not put back and not final (MCP-MODERATION S2): what "Disconnect and put back" puts back. */
+    takedownsHeld?: number;
     /** Its posts still up (slice S2), which "Remove its posts" takes down (a server older than it sends none). */
     madePosts?: number;
+    /** Its drafts of Local knowledge waiting for an owner or admin in the app (Local knowledge K6), which Disconnect drops. */
+    knowledgeDraftsWaiting?: number;
 }
 
 /** An assistant disconnected or expired whose posts are still up (slice S2): an owner removes them by its id. */
@@ -112,11 +129,11 @@ function commandLine(mcpUrl: string, token: string): string {
     return `claude mcp add --transport http beanpool ${mcpUrl} --header "Authorization: Bearer ${token}"`;
 }
 
-export function ConnectedAssistantsPanel({ activeNode, viewer = { kind: 'password' } }: ConnectedAssistantsPanelProps) {
+export function ConnectedAssistantsPanel({ activeNode, viewer = { kind: 'token' } }: ConnectedAssistantsPanelProps) {
     // Removing or replacing data, keys or roles is confirmed in the page, never with window.confirm() (owner-delete S4b).
     const [ask, confirmation] = useInPageConfirm();
-    const drawn = viewer.kind === 'password' || viewer.role === 'owner' || viewer.role === 'admin';
-    const isOwner = viewer.kind === 'password' || viewer.role === 'owner';
+    const drawn = viewer.kind === 'token' || viewer.role === 'owner' || viewer.role === 'admin';
+    const isOwner = viewer.kind === 'token' || viewer.role === 'owner';
 
     const [data, setData] = useState<GrantsAnswer | null>(null);
     const [listMessage, setListMessage] = useState('');
@@ -124,7 +141,10 @@ export function ConnectedAssistantsPanel({ activeNode, viewer = { kind: 'passwor
     const [days, setDays] = useState(30);
     // "May post for me": off until ticked, and off again after each connect.
     const [canPost, setCanPost] = useState(false);
+    // "May take down posts for me": the same, its own tick.
+    const [canModerate, setCanModerate] = useState(false);
     const [shownCanPost, setShownCanPost] = useState(false);
+    const [shownCanModerate, setShownCanModerate] = useState(false);
     const [perDayDraft, setPerDayDraft] = useState('');
     const [perDayMessage, setPerDayMessage] = useState('');
     // Changing the "Owner and admin limit" asks an owner's fresh proof each time (server agent/grants-route.ts).
@@ -148,7 +168,7 @@ export function ConnectedAssistantsPanel({ activeNode, viewer = { kind: 'passwor
     const [previewMessage, setPreviewMessage] = useState('');
 
     const headers = useCallback(
-        () => buildAdminHeaders(nodeCredential(activeNode), getTfaSessionToken(activeNode.id)),
+        () => buildAdminHeaders(nodeCredential(activeNode)),
         [nodeCredential(activeNode), activeNode.id],
     );
 
@@ -167,8 +187,6 @@ export function ConnectedAssistantsPanel({ activeNode, viewer = { kind: 'passwor
             if (res.ok && Array.isArray(json.grants)) {
                 setData(json as GrantsAnswer);
                 setListMessage('');
-            } else if (res.status === 404) {
-                setListMessage("This server's BeanPool is older than AI assistants: update it to connect one.");
             } else {
                 setListMessage(`The assistants could not be listed: ${json.error || `HTTP ${res.status}`}`);
             }
@@ -216,19 +234,21 @@ export function ConnectedAssistantsPanel({ activeNode, viewer = { kind: 'passwor
         }
         setBusy(true);
         try {
-            const { res, json } = await post(GRANTS, { name: trimmed, days, canPost, ...proofField(code) });
+            const { res, json } = await post(GRANTS, { name: trimmed, days, canPost, ...(canModerate ? { canModerate } : {}), ...proofField(code) });
             // A ticked connect asks the owner's fresh proof: the box opens and says how (a code, the phone, or Manage again). An
             // unticked one keeps its own answer below (a stale phone session: "press Manage again").
-            if (canPost) {
+            if (canPost || canModerate) {
                 throwIfFreshProof(res.status, json);
                 makeProof.close();
             }
             if (res.ok && typeof json.token === 'string') {
                 setShownToken(json.token);
                 setShownCanPost(json.grant?.canPost === true);
+                setShownCanModerate(json.grant?.canModerate === true);
                 setCopied(null);
                 setName('');
                 setCanPost(false);
+                setCanModerate(false);
                 await load();
             } else {
                 // The node's own words, including its "press Manage again" for a stale phone session.
@@ -304,6 +324,32 @@ export function ConnectedAssistantsPanel({ activeNode, viewer = { kind: 'passwor
         try {
             const { res, json } = await post(`${GRANTS}/${encodeURIComponent(g.id)}/revoke`, {});
             if (!res.ok) setMessage(`Not disconnected: ${json.error || `HTTP ${res.status}`}`);
+            if (previewFor === g.id) setPreviewFor(null);
+        } catch (e: unknown) {
+            setMessage(e instanceof Error ? e.message : String(e));
+        }
+        await load();
+    };
+
+    // Disconnect and put back (server agent/grants-route.ts, `putBack`): an owner's, one tap after the in-page confirm, no code.
+    const handleRevokeAndPutBack = async (g: AgentGrantRow) => {
+        const n = g.takedownsHeld ?? 0;
+        const whose = g.mine || !g.member ? '' : ` (${g.member}'s)`;
+        if (!(await ask({
+            title: `Disconnect "${g.name}"${whose} and put back what it took down?`,
+            body: `It stops at once, and the ${n} post${n === 1 ? '' : 's'} it took down that ${n === 1 ? 'is' : 'are'} still waiting go${n === 1 ? 'es' : ''} back to where ${n === 1 ? 'it' : 'they'} stood.`,
+            confirmLabel: 'Disconnect and put back',
+        }))) return;
+        setMessage('');
+        try {
+            const { res, json } = await post(`${GRANTS}/${encodeURIComponent(g.id)}/revoke`, { putBack: true });
+            if (!res.ok) {
+                setMessage(`Not disconnected: ${json.error || `HTTP ${res.status}`}`);
+            } else {
+                const back = Array.isArray(json.putBack?.back) ? json.putBack.back.length : 0;
+                const hidden = Array.isArray(json.putBack?.stillHidden) ? json.putBack.stillHidden.length : 0;
+                setMessage(`Disconnected. ${back} post${back === 1 ? '' : 's'} put back${hidden ? `; ${hidden} stay${hidden === 1 ? 's' : ''} hidden for the moderators, as before the takedown` : ''}.`);
+            }
             if (previewFor === g.id) setPreviewFor(null);
         } catch (e: unknown) {
             setMessage(e instanceof Error ? e.message : String(e));
@@ -490,8 +536,14 @@ export function ConnectedAssistantsPanel({ activeNode, viewer = { kind: 'passwor
                                 </li>
                                 <li>In Claude or ChatGPT: Settings → Connectors → Add custom connector → paste it.</li>
                                 <li>
-                                    Approve on your phone when it asks: check it names the assistant&rsquo;s address, then type the two digits.
-                                    {isOwner ? ' Tick “May post for me” on that page only if it should post for you.' : ''}
+                                    {/* The ticks come FIRST (risk 3, 18 Nov): the phone shows them and approves only those, and the page
+                                        locks them once the phone answers. MCP-MODERATION S3: the takedown tick is an owner's assistant's or
+                                        an admin's (one post a call); posting is an owner's only. */}
+                                    {isOwner
+                                        ? 'On the page your assistant opens, first tick “May post for me” or “May take down posts for me”, only if it should do that for you.'
+                                        : 'On the page your assistant opens, first tick “May take down posts for me”, only if it should take posts down for you, one post a call.'}
+                                    {' '}Then scan the page&rsquo;s code in the BeanPool app: check your phone names the assistant&rsquo;s address and your ticks,
+                                    and type the six digits it shows (one try).
                                 </li>
                                 <li>Ask it: &ldquo;what needs me?&rdquo;</li>
                             </ol>
@@ -501,12 +553,12 @@ export function ConnectedAssistantsPanel({ activeNode, viewer = { kind: 'passwor
                             </p>
                         </div>
                     )}
-                    {/* The owner switch (design pick 5: on, inert until someone connects; an owner can turn it off). */}
+                    {/* The owner switch: OFF until an owner turns it on (security inventory risk 3, 18 Nov; it was on by default). */}
                     <div className="p-4 rounded-xl bg-nature-950/60 border border-nature-800/80 space-y-2 min-w-0" data-testid="agent-switch">
                         <p className="text-xs text-white m-0 break-words">
                             {data.allowed
                                 ? 'AI assistants may connect to this server.'
-                                : 'AI assistants are turned off on this server: none can connect, and connected ones are refused.'}
+                                : 'AI assistants are turned off on this server until an owner turns them on: none can connect, and connected ones are refused.'}
                         </p>
                         {isOwner ? (
                             <button
@@ -596,7 +648,7 @@ export function ConnectedAssistantsPanel({ activeNode, viewer = { kind: 'passwor
                                 <li>Ask it: &ldquo;what needs me?&rdquo;</li>
                             </ol>
                             <p className="text-[11px] text-amber-300 m-0 break-words">
-                                Copy the token now: it is not shown again. Keep it like a password: whoever holds it reads what your assistant reads{shownCanPost ? ', and can post as you' : ''}.
+                                Copy the token now: it is not shown again. Keep it private: whoever holds it reads what your assistant reads{shownCanPost ? ', and can post as you' : ''}{shownCanModerate ? ', and can take posts down' : ''}.
                             </p>
                             <div className="flex flex-col sm:flex-row gap-2">
                                 <button
@@ -625,7 +677,7 @@ export function ConnectedAssistantsPanel({ activeNode, viewer = { kind: 'passwor
                     ) : !data.canConnect ? (
                         data.role === 'owner' ? (
                             <p className="text-xs text-nature-400 m-0 break-words" data-testid="agent-needs-key">
-                                An assistant acts for a member, so it is connected with your own key, never the password: use Manage in the app, or
+                                An assistant acts for a member, so it is connected with your own key, never a token: use Manage in the app, or
                                 sign in on a computer by scanning a code.
                             </p>
                         ) : (
@@ -677,6 +729,18 @@ export function ConnectedAssistantsPanel({ activeNode, viewer = { kind: 'passwor
                                     May post for me: it posts Offers, Needs and events as you (or an enterprise you keep) and polls as you, at once, with no
                                     approval, up to the posts a day set here. Leave it off and it never posts: it still reads, takes a backup when
                                     asked, and suggests moderation steps for you to approve.
+                                </span>
+                            </label>
+                            <label className="flex items-start gap-2 min-h-[48px] text-xs text-nature-200 break-words">
+                                <input
+                                    type="checkbox"
+                                    checked={canModerate}
+                                    onChange={(e) => setCanModerate(e.target.checked)}
+                                    className="w-5 h-5 mt-0.5 shrink-0"
+                                    data-testid="agent-can-moderate"
+                                />
+                                <span className="min-w-0">
+                                    May take down posts for me: it hides spam and reported posts at once, events included, up to the owner and admin limit a day. You can put them back under Moderation for 7 days; after that they are removed. It never moves Beans, and it can&apos;t dismiss a report, put a post back, lift a mute, or remove or suspend a member. Leave it off and it can take nothing down.
                                 </span>
                             </label>
                             <button
@@ -733,6 +797,16 @@ export function ConnectedAssistantsPanel({ activeNode, viewer = { kind: 'passwor
                                                         : 'Reads only: not ticked to post'}
                                                 </p>
                                             )}
+                                            {(g.role === 'owner' || g.role === 'admin') && g.canModerate === true && (
+                                                <p className="text-[11px] text-nature-400 m-0 break-words" data-testid="agent-grant-moderates">
+                                                    May take down{g.role === 'admin' ? ', one post a call' : ''} · {g.takedownsToday ?? 0} today{(g.takedownsHeld ?? 0) > 0 ? ` · ${g.takedownsHeld} waiting` : ''}
+                                                </p>
+                                            )}
+                                            {typeof g.knowledgeDraftsWaiting === 'number' && g.knowledgeDraftsWaiting > 0 && (
+                                                <p className="text-[11px] text-nature-400 m-0 break-words" data-testid="agent-grant-knowledge-drafts">
+                                                    Drafts waiting: {g.knowledgeDraftsWaiting} (Local knowledge, checked in the app under Learn)
+                                                </p>
+                                            )}
                                             {typeof g.madePosts === 'number' && g.madePosts > 0 && (
                                                 <p className="text-[11px] text-nature-400 m-0 break-words" data-testid="agent-grant-made">
                                                     Made: {g.madePosts} post{g.madePosts === 1 ? '' : 's'} still up
@@ -767,6 +841,17 @@ export function ConnectedAssistantsPanel({ activeNode, viewer = { kind: 'passwor
                                             >
                                                 Disconnect
                                             </button>
+                                            {isOwner && (g.takedownsHeld ?? 0) > 0 && (
+                                                <button
+                                                    type="button"
+                                                    onClick={() => void handleRevokeAndPutBack(g)}
+                                                    aria-label={`Disconnect ${g.name} and put back what it took down`}
+                                                    data-testid="agent-grant-revoke-put-back"
+                                                    className="min-h-[48px] w-full sm:w-auto sm:flex-1 px-3 py-2.5 break-words rounded-xl bg-nature-800 hover:bg-nature-700 text-xs font-bold text-white border border-nature-700"
+                                                >
+                                                    Disconnect and put back
+                                                </button>
+                                            )}
                                             {isOwner && typeof g.madePosts === 'number' && g.madePosts > 0 && removeButton(g.id, `"${g.name}"`, g.madePosts)}
                                         </div>
                                         {previewFor === g.id && previewPanel}

@@ -23,6 +23,7 @@ assert.strictEqual(standbyRefuses('/api/ledger/transfer', 'OPTIONS'), false, 'OP
 const protectedPaths = [
     '/api/ledger/transfer',
     '/api/marketplace/posts/accept',
+    '/api/marketplace/posts/pay-now',
     '/api/marketplace/posts/request',
     '/api/marketplace/transactions/approve',
     '/api/marketplace/transactions/reject',
@@ -31,6 +32,7 @@ const protectedPaths = [
     '/api/marketplace/transactions/cancel',
     '/api/treasury/corp1/approve',
     '/api/enterprise/corp1/complete',
+    '/api/treasury/corp1/take-up',
     '/api/treasury/corp1/sweep',
     '/api/treasury/corp1/pledge',
     '/api/treasury/corp1/wind-up/finalise',

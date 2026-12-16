@@ -16,9 +16,10 @@ vi.mock('@react-native-async-storage/async-storage', () => ({
 }));
 import * as path from 'node:path';
 import {
-    marketShowsBeans, marketExtras, marketSearchDistanceParams, nearestFirst, marketFeedSections, sortsByDistance, POLLS_HEADING,
-    NO_BEANS_TERMS, NO_BEANS_EDIT_NOTE, NEAREST_FIRST_HEADING,
-    postFormCredits, postFormPriceType, postFormPriceMissing, postFormPriceInvalid, postFormSubmitLabel, type PostFormState,
+    marketShowsBeans, marketExtras, marketSearchDistanceParams, nearestFirst, marketFeedSections, sortsByDistance,
+    nearbyCircle, newestWithinLine, distancesFrom, marketStream,
+    NO_BEANS_TERMS, NO_BEANS_EDIT_NOTE,
+    postFormPrice_c, postFormPriceType, postFormPriceMissing, postFormPriceInvalid, postFormSubmitLabel, type PostFormState,
 } from '../market-global';
 import { readNodeProfile, nodeProfileIsFresh, NODE_PROFILE_FRESH_MS, type NodeProfile } from '../node-profile';
 import { START_COMMUNITY_COPY, RUN_A_NODE_URL, communityDetailsText, canCopyDetails, runANodeUrl, runANodeLabel } from '../start-community';
@@ -63,37 +64,41 @@ describe('Beans on the Market', () => {
 describe('the map’s Offer/Need form where there are no Beans (map.tsx)', () => {
     // Today's rules, as map.tsx wrote them inline before a node could have Beans off. Every local community, and a
     // node that says nothing about Beans, must get exactly these.
+    // M2 (whole hundredths, DESIGN-atomic-beans-fable.md): a typed price is read as every typed amount is (core
+    // parseHundredths), so the figure is whole hundredths, and a negative ('-3') or an exponent ('1e3'), which Number() took,
+    // is no price: it goes up as 0 and is marked, as words are.
+    const AMOUNTS: Record<string, number> = { '0': 0, '12': 1200, '12.5': 1250, ' 7 ': 700 };
     const today = {
-        credits: (f: string) => Number(f) || 0,
+        price_c: (f: string) => AMOUNTS[f] ?? 0,
         missing: (f: string) => f === '',
-        invalid: (f: string) => f.trim() === '' || isNaN(Number(f)),
+        invalid: (f: string) => !(f in AMOUNTS),
+        // No "List an Offer first to post Needs" (D1, 5 Dec 2026): the node decides a Need, and its refusal is the gift's sheet.
         label: (s: PostFormState) => s.posting ? 'Posting...'
-            : s.needBlocked ? '🟢 List an Offer first to post Needs'
             : (!s.category) ? '📂 Select a category'
             : (!s.hasLocation) ? '📍 Set a location'
             : (s.photoCount < 1) ? '📷 Add a photo'
-            : (s.credits === '') ? '💰 Set a price'
+            : (s.priceText === '') ? '💰 Set a price'
             : (!s.title.trim() || !s.description.trim()) ? '✏️ Fill required fields'
             : `Post ${s.postType === 'offer' ? 'Offer' : 'Need'}`,
     };
     const fields = ['', '0', '12', '12.5', ' 7 ', ' ', 'abc', '-3', '1e3'];
     const priceTypes = ['fixed', 'hourly', 'daily', 'weekly', 'monthly'];
     const ready: PostFormState = {
-        posting: false, needBlocked: false, postType: 'offer', category: 'food', hasLocation: true, photoCount: 1,
-        credits: '', title: 'Sourdough loaf', description: 'Baked Saturday',
+        posting: false, postType: 'offer', category: 'food', hasLocation: true, photoCount: 1,
+        priceText: '', title: 'Sourdough loaf', description: 'Baked Saturday',
     };
     // Every state the button can be in.
     const states: PostFormState[] = [];
-    for (const posting of [false, true]) for (const needBlocked of [false, true]) for (const postType of ['offer', 'need'] as const)
+    for (const posting of [false, true]) for (const postType of ['offer', 'need'] as const)
         for (const category of ['', 'food']) for (const hasLocation of [false, true]) for (const photoCount of [0, 1, 5])
-            for (const credits of ['', '0', '12']) for (const title of ['', ' ', 'Bread']) for (const description of ['', 'Fresh'])
-                states.push({ posting, needBlocked, postType, category, hasLocation, photoCount, credits, title, description });
+            for (const priceText of ['', '0', '12']) for (const title of ['', ' ', 'Bread']) for (const description of ['', 'Fresh'])
+                states.push({ posting, postType, category, hasLocation, photoCount, priceText, title, description });
 
     it('Beans off: the post goes up at 0 Beans and a total price, whatever the field held', () => {
         const pickedOffer = String(40);        // onSelectOfferItem: setPostCredits(String(effectivePrice))
         const draft = { postCredits: '25' };   // a draft saved with a price, restored by setPostCredits(d.postCredits || '')
         for (const f of ['', '12', pickedOffer, draft.postCredits || '', ...fields]) {
-            expect(postFormCredits(f, GLOBAL.features)).toBe(0);
+            expect(postFormPrice_c(f, GLOBAL.features)).toBe(0);
         }
         for (const t of priceTypes) expect(postFormPriceType(t, GLOBAL.features)).toBe('fixed');
     });
@@ -109,7 +114,7 @@ describe('the map’s Offer/Need form where there are no Beans (map.tsx)', () =>
             const label = postFormSubmitLabel(s, GLOBAL.features);
             expect(label).not.toMatch(/price|bean/i);
             // The same button as today with the price step skipped.
-            expect(label).toBe(today.label({ ...s, credits: '12' }));
+            expect(label).toBe(today.label({ ...s, priceText: '12' }));
         }
     });
 
@@ -117,10 +122,14 @@ describe('the map’s Offer/Need form where there are no Beans (map.tsx)', () =>
         for (const features of [LOCAL.features, OLD.features, null, undefined]) {
             expect(postFormPriceMissing('', features)).toBe(true);
             expect(postFormPriceInvalid('', features)).toBe(true);
-            expect(postFormCredits('12', features)).toBe(12);
+            expect(postFormPrice_c('12', features)).toBe(1200);
+            expect(postFormPrice_c('49.25', features)).toBe(4925);
+            expect(postFormPrice_c('0.01', features)).toBe(1);
+            expect(postFormPrice_c('12.345', features)).toBe(0);
+            expect(postFormPriceInvalid('12.345', features)).toBe(true);
             expect(postFormSubmitLabel(ready, features)).toBe('💰 Set a price');
             for (const f of fields) {
-                expect(postFormCredits(f, features)).toBe(today.credits(f));
+                expect(postFormPrice_c(f, features)).toBe(today.price_c(f));
                 expect(postFormPriceMissing(f, features)).toBe(today.missing(f));
                 expect(postFormPriceInvalid(f, features)).toBe(today.invalid(f));
             }
@@ -138,40 +147,101 @@ describe('nearest first', () => {
         { id: 'byron', type: 'need', lat: -28.64, lng: 153.61, created_at: '2026-09-20T08:00:00Z' },
         { id: 'zero', type: 'offer', lat: 0, lng: 0, created_at: '2026-09-26T08:00:00Z' },
         { id: 'brisbane', type: 'offer', lat: -27.47, lng: 153.03, created_at: '2026-09-25T08:00:00Z' },
-        { id: 'event', type: 'event', lat: -28.55, lng: 153.5, event_start_at: '2026-10-01T08:00:00Z' },
+        { id: 'event', type: 'event', lat: -28.55, lng: 153.5, created_at: '2026-09-26T08:00:00Z', event_start_at: '2026-10-01T08:00:00Z' },
     ];
 
     it('orders by distance from the member, places unknown (or 0,0) last in their own order', () => {
         expect(nearestFirst(posts.filter(p => p.type !== 'event'), here).map(p => p.id)).toEqual(['byron', 'brisbane', 'melbourne', 'noplace', 'zero']);
     });
 
-    it('the global feed: events first as everywhere, then every listing nearest first under one heading', () => {
-        const sections = marketFeedSections(posts, GLOBAL, here, Date.parse('2026-09-26T12:00:00Z'));
-        expect(sections.map(s => s.title)).toEqual(['Upcoming events', NEAREST_FIRST_HEADING]);
-        expect(sections[1].posts.map(p => p.id)).toEqual(['byron', 'brisbane', 'melbourne', 'noplace', 'zero']);
+    // The headings Upcoming events, Polls and Nearest first are gone (Market order, DESIGN-market-order-fable.md): every
+    // community is newest listed first under the day headings, and the worldwide one is that order inside a circle.
+    const BY_AREA = readNodeProfile({ profile: 'global', features: { beans: false, distanceSearch: true, nearbyListings: { radiusKm: 250, max: 500 } } })!;
+    const now = Date.parse('2026-09-26T12:00:00Z');
+    const idsOf = (sections: Array<{ posts: Array<{ id: string }> }>) => sections.flatMap(s => s.posts.map(p => p.id));
+
+    it('the worldwide feed is the same newest-listed order under the day headings, with no nearest-first heading', () => {
+        const sections = marketFeedSections(posts, GLOBAL, here, now);
+        // Newest listed first (ties by id, newest first), under the day headings and no others.
+        expect(idsOf(sections)).toEqual(['zero', 'noplace', 'melbourne', 'event', 'brisbane', 'byron']);
+        for (const gone of ['Polls', 'Upcoming events', 'Nearest first']) expect(sections.map(s => s.title)).not.toContain(gone);
+        expect(sections.every(s => ['Today', 'Yesterday', 'This Week', 'Older Listings'].includes(s.title))).toBe(true);
     });
 
-    it('polls have no place: on the nearest-first feed they get their own heading after events, in feed order, not sunk below every listing', () => {
+    it('polls and events are in the days they were listed, not under headings of their own', () => {
         const withPolls = [
             ...posts,
             { id: 'poll-new', type: 'poll', lat: null, lng: null, created_at: '2026-09-26T09:00:00Z' },
             { id: 'poll-old', type: 'poll', lat: null, lng: null, created_at: '2026-09-20T09:00:00Z' },
         ];
-        const sections = marketFeedSections(withPolls, GLOBAL, here, Date.parse('2026-09-26T12:00:00Z'));
-        expect(sections.map(s => s.title)).toEqual(['Upcoming events', POLLS_HEADING, NEAREST_FIRST_HEADING]);
-        expect(sections[1].posts.map(p => p.id)).toEqual(['poll-new', 'poll-old']);
-        expect(sections[2].posts.map(p => p.id)).toEqual(['byron', 'brisbane', 'melbourne', 'noplace', 'zero']);
-        // polls only (a feed filtered to Polls): no empty "Nearest first" heading
-        const onlyPolls = marketFeedSections(withPolls.filter(p => p.type === 'poll'), GLOBAL, here);
-        expect(onlyPolls.map(s => s.title)).toEqual([POLLS_HEADING]);
+        const sections = marketFeedSections(withPolls, GLOBAL, here, now);
+        for (const gone of ['Polls', 'Upcoming events', 'Nearest first']) expect(sections.map(s => s.title)).not.toContain(gone);
+        const all = idsOf(sections);
+        expect(all).toHaveLength(withPolls.length);
+        expect(all.indexOf('poll-new')).toBeLessThan(all.indexOf('poll-old'));
     });
 
-    it('a local community, or no location yet: the day headings, as before', () => {
-        const now = Date.parse('2026-09-26T12:00:00Z');
-        const byDay = ['Upcoming events', 'Today', 'Yesterday', 'This Week'];
-        expect(marketFeedSections(posts, LOCAL, here, now).map(s => s.title)).toEqual(byDay);
-        expect(marketFeedSections(posts, GLOBAL, null, now).map(s => s.title)).toEqual(byDay);
-        expect(marketFeedSections(posts, null, here, now).map(s => s.title)).toEqual(byDay);
+    it("on a node that gives phones the listings near an area, the order is cut to the radius of the member's area", () => {
+        const ids = idsOf(marketFeedSections(posts, BY_AREA, here, now));
+        // Melbourne is about 1,200 km away. No place (and 0,0), an event here, Brisbane (about 100 km) and Byron stay.
+        expect(ids).not.toContain('melbourne');
+        expect([...ids].sort()).toEqual(['brisbane', 'byron', 'event', 'noplace', 'zero']);
+        // No area known: no cut. A node without the feature: no cut.
+        expect(idsOf(marketFeedSections(posts, BY_AREA, null, now))).toContain('melbourne');
+        expect(idsOf(marketFeedSections(posts, GLOBAL, here, now))).toContain('melbourne');
+    });
+
+    it("the member's own listing is never cut, however far", () => {
+        const mine = { id: 'mine', type: 'offer', author_pubkey: 'me', lat: -37.81, lng: 144.96, created_at: '2026-09-26T08:00:00Z' };
+        const ids = idsOf(marketFeedSections([mine, ...posts], BY_AREA, here, now, 'me'));
+        expect(ids).toContain('mine');
+        expect(ids).not.toContain('melbourne');
+    });
+
+    it("a post tied to the member (a deal, a chat, an answer) is never cut, however far, and keeps its newest-first place", () => {
+        const kept = new Set(['melbourne']);
+        const ids = idsOf(marketFeedSections(posts, BY_AREA, here, now, 'me', kept));
+        // Melbourne (about 1,200 km) stays because it is tied; without the tie it goes. The order is the same newest-first order.
+        expect(ids).toEqual(['zero', 'noplace', 'melbourne', 'event', 'brisbane', 'byron']);
+        expect(idsOf(marketFeedSections(posts, BY_AREA, here, now, 'me', new Set()))).not.toContain('melbourne');
+        expect(idsOf(marketFeedSections(posts, BY_AREA, here, now, 'me', null))).not.toContain('melbourne');
+        // Only the tied one is spared: a far post that is not tied is still cut.
+        const ids2 = idsOf(marketFeedSections([...posts, { id: 'perth', type: 'offer', lat: -31.95, lng: 115.86, created_at: '2026-09-26T07:00:00Z' }], BY_AREA, here, now, 'me', kept));
+        expect(ids2).toContain('melbourne');
+        expect(ids2).not.toContain('perth');
+    });
+
+    it('a local community, or no area yet, keeps every post', () => {
+        for (const profile of [LOCAL, GLOBAL, null]) {
+            expect(idsOf(marketFeedSections(posts, profile, here, now))).toHaveLength(posts.length);
+        }
+    });
+
+    it('the circle is there only where the node has the feature and the member an area', () => {
+        expect(nearbyCircle(BY_AREA, here)).toEqual({ area: here, radiusKm: 250 });
+        expect(nearbyCircle(BY_AREA, null)).toBeNull();
+        expect(nearbyCircle(GLOBAL, here)).toBeNull();
+        expect(nearbyCircle(LOCAL, here)).toBeNull();
+        expect(nearbyCircle(null, here)).toBeNull();
+    });
+
+    it('says the line in English with the radius, and measures each placed post from the area', () => {
+        expect(newestWithinLine({ area: here, radiusKm: 250 })).toBe('Newest within 250 km of your area.');
+        const d = distancesFrom(posts, here);
+        expect(d.get('event')).toBeCloseTo(0, 5);
+        expect(d.get('byron')).toBeGreaterThan(5);
+        expect(d.get('byron')).toBeLessThan(20);
+        expect(d.has('noplace')).toBe(false);
+        expect(d.has('zero')).toBe(false);
+    });
+
+    it('under Events it is soonest first, under a search the order given stands, and a post by "Daily Pulse" is not put first', () => {
+        // The Daily Pulse is gone (Marty, 15 Nov 2026), and with it the rule that put its post first.
+        const ev = (id: string, start: string) => ({ id, type: 'event', created_at: '2026-09-01T00:00:00Z', event_start_at: start });
+        const named = { id: 'pulse', type: 'offer', author_callsign: 'Daily Pulse', created_at: '2026-09-01T00:00:00Z' };
+        const listed = [ev('later', '2026-10-05T10:00:00Z'), ev('soon', '2026-09-28T10:00:00Z'), named];
+        expect(marketStream(listed, now, { eventsOnly: true }).map(p => p.id)).toEqual(['soon', 'later', 'pulse']);
+        expect(marketStream(listed, now, { narrowedBySearch: true }).map(p => p.id)).toEqual(['later', 'soon', 'pulse']);
     });
 
     it('the Market search asks for distance order only where the node sorts by it and the phone knows where it is', () => {
@@ -243,10 +313,11 @@ const GLOBAL_INFO_FOR_START = { profile: 'global', features: { beans: false, sho
 describe('the screens draw Beans only behind that rule (source check)', () => {
     const read = (rel: string) => fs.readFileSync(path.resolve(__dirname, rel), 'utf-8');
 
-    it('the Market: every Beans figure, the "Beans only" chip and the first-offer quest are gated', () => {
+    it('the Market: every Beans figure and the "Beans only" chip are gated; the first-offer quest is gone', () => {
         const src = read('../../app/(tabs)/market.tsx');
         const lines = src.split('\n');
-        const currency = lines.flatMap((l, i) => (l.includes('<CurrencyDisplay') ? [i] : []));
+        // The three cards' price is core's one rule, drawn by ListingPrice (a figure and its Beans sign, or "Free" at 0).
+        const currency = lines.flatMap((l, i) => (l.includes('<ListingPrice') ? [i] : []));
         expect(currency.length).toBe(3);
         for (const i of currency) {
             // The condition that draws it sits on one of the few lines above the tag.
@@ -254,7 +325,9 @@ describe('the screens draw Beans only behind that rule (source check)', () => {
         }
         expect(src).toContain("{rowExtras.includes('beans') && (");
         expect(src).not.toContain("secondRow.extras.includes('beans')");
-        expect(src).toContain('{showFirstOfferQuest && showsBeans && !categoryPanel.open && (');
+        // "One step to unlock trading" went with D1 (DESIGN-credit-unlock-offer-fable.md §2.5): Home's gift card asks instead.
+        expect(src).not.toContain('showFirstOfferQuest');
+        expect(src).not.toContain('One step to unlock trading');
     });
 
     it('the Market no longer draws Find your community: it is a Home card since H4 (components/home/FindCommunityBody.tsx)', () => {
@@ -272,23 +345,27 @@ describe('the screens draw Beans only behind that rule (source check)', () => {
     it('a post’s page: the price card and the edit form’s price field are gated, and there is no escrow accept', () => {
         const src = read('../../app/post/[id].tsx');
         const lines = src.split('\n');
-        const i = lines.findIndex(l => l.includes('<CurrencyDisplay amount={post.credits}'));
+        const i = lines.findIndex(l => l.includes('<CurrencyDisplay amount={formatHundredths(post.price_c)}'));
         expect(i).toBeGreaterThan(0);
         // The card's condition, then its View, label and row, then the figure.
-        expect(lines.slice(i - 5, i).join('\n')).toContain('{!isPulsePost && showsBeans && (');
+        expect(lines.slice(i - 5, i).join('\n')).toContain('{showsBeans && (');
         expect(src).toContain('{!showsBeans ? (');
         // Beans off: no price is read, and the post is saved at 0 (the price read in the language's way since #2202).
-        expect(src).toContain('const price = showsBeans ? parseAmount(editCredits, undefined, ANY_DECIMALS) : null;');
-        expect(src).toContain('credits: price?.ok ? price.value : 0,');
+        expect(src).toContain('const price = showsBeans ? parseHundredths(editCredits) : null;');
+        expect(src).toContain('price_c: price?.ok ? price.value : 0,');
         expect(src).toContain('!isOwnPost && post.status === \'active\' && !isAcceptedByMe && escrowOn && (');
     });
 
     it('the map: the Offer/Need form’s price section and the preview’s amount are gated, and the post goes up at 0', () => {
-        // The preview's amount is the map's (map.tsx); the form is its own screen since MAP-FORM (app/new-listing.tsx).
-        const map = read('../../app/(tabs)/map.tsx').split('\n');
-        const currency = map.flatMap((l, i) => (l.includes('<CurrencyDisplay') ? [i] : []));
+        // The preview's amount is the pin card's since M1 (components/MapPreviewCard.tsx, #2879): map.tsx draws none of its own
+        // and hands the card its rule; the form is its own screen since MAP-FORM (app/new-listing.tsx).
+        const mapSrc = read('../../app/(tabs)/map.tsx');
+        expect(mapSrc).not.toContain('<CurrencyDisplay');
+        expect(mapSrc).toContain('showsBeans={showsBeans}');
+        const card = read('../../components/MapPreviewCard.tsx').split('\n');
+        const currency = card.flatMap((l, i) => (l.includes('<ListingPrice') ? [i] : []));
         expect(currency.length).toBe(1);
-        for (const i of currency) expect(map.slice(Math.max(0, i - 3), i).join('\n')).toMatch(/\{showsBeans && (!previewCopy && )?\(/);
+        for (const i of currency) expect(card.slice(Math.max(0, i - 3), i).join('\n')).toMatch(/\{showsBeans && (!copy && )?\(/);
         const src = read('../../app/new-listing.tsx');
         const lines = src.split('\n');
         expect(lines.some(l => l.includes('<CurrencyDisplay'))).toBe(false);
@@ -309,7 +386,7 @@ describe('the screens draw Beans only behind that rule (source check)', () => {
         expect(src).toContain('const LINES = { noBeansEditNote: NO_BEANS_EDIT_NOTE };');
         // What the form submits and when it lets a member post: the helpers above, not the field.
         expect(src).toContain("if (postFormPriceInvalid(postCredits, nodeFeatures)) errors.add('credits');");
-        expect(src).toContain('credits: postFormCredits(postCredits, nodeFeatures),');
+        expect(src).toContain('price_c: postFormPrice_c(postCredits, nodeFeatures),');
         expect(src).toContain('price_type: postFormPriceType(postPriceType, nodeFeatures),');
         expect(src).toContain('const submitLabel = postFormSubmitLabel(');
         expect(src).toContain('postFormPriceMissing(postCredits, nodeFeatures)');

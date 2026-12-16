@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<!-- Generated from packages/beanpool-guide/content/tr by packages/beanpool-guide/scripts/build.mjs. Do not edit by hand. -->
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ödeme isteği — BeanPool members' guide</title>
+    <meta name="description" content="Birinden size bir şey karşılığında fasulye ödemesini istemek. Ödeme isteği kendiliğinden ödenmez; ödeyip ödemeyeceğine karşı taraf karar verir. Şimdilik bir ödeme isteği bir davetle birlikte gidebilir.">
+    <link rel="canonical" href="https://beanpool.org/guide/tr/bills">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="BeanPool">
+    <meta property="og:title" content="Ödeme isteği — BeanPool members' guide">
+    <meta property="og:description" content="Birinden size bir şey karşılığında fasulye ödemesini istemek. Ödeme isteği kendiliğinden ödenmez; ödeyip ödemeyeceğine karşı taraf karar verir. Şimdilik bir ödeme isteği bir davetle birlikte gidebilir.">
+    <meta property="og:url" content="https://beanpool.org/guide/tr/bills">
+    <meta property="og:image" content="https://beanpool.org/og-image.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="The BeanPool bean logo beside the words BeanPool and Exchange for Communities, Not Commercial Banks">
+    <meta property="og:locale" content="tr_TR">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="icon" type="image/png" href="../../favicon.png">
+    <link rel="stylesheet" href="../../fonts/fonts.css">
+    <link rel="stylesheet" href="../../style.css?v=2.5">
+    <style>
+        /* Width only: .legal-content's top margin is what clears the fixed navbar. */
+        .guide { max-width: 760px; }
+        .guide .kicker { color: var(--text-muted); font-size: 0.85rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 0.4rem; }
+        .guide .lede { font-size: 1.1rem; color: var(--text-secondary); margin-bottom: 1.5rem; }
+        .guide h3 { font-family: var(--font-header); color: var(--text-primary); font-size: 1.1rem; margin: 1.4rem 0 0.5rem; }
+        .guide strong { color: var(--text-primary); }
+        .guide .guide-list { list-style: none; padding: 0; margin: 1.5rem 0 0; }
+        .guide .guide-list li { margin: 0 0 0.75rem; }
+        .guide .guide-list a { display: block; padding: 1rem 1.15rem; border: 1px solid var(--border); border-radius: 12px; text-decoration: none; }
+        .guide .guide-list a span { display: block; color: var(--text-secondary); font-size: 0.95rem; margin-top: 0.2rem; }
+        .guide .guide-toc { border: 1px solid var(--border); border-radius: 12px; padding: 0.9rem 1.15rem; margin: 1rem 0 0.5rem; }
+        .guide .guide-toc h2 { margin: 0 0 0.4rem; font-size: 1rem; }
+        .guide .guide-toc ul { margin: 0; padding-left: 1.1rem; }
+        .guide .guide-toc a { display: inline-block; padding: 0.7rem 0; min-height: 48px; box-sizing: border-box; }
+        .guide h2[id], .guide h3[id] { scroll-margin-top: 110px; }
+        .guide .guide-manual, .guide .guide-related { margin-top: 2.5rem; }
+        .guide .guide-foot { margin-top: 2.5rem; padding-top: 1.25rem; border-top: 1px solid var(--border); color: var(--text-muted); font-size: 0.95rem; }
+        .guide-nav .nav-links { gap: 1.25rem; }
+        /* The site hides nav links on phones (the home page has a menu instead); these stay, as 48px targets. */
+        @media (max-width: 768px) { .guide-nav .nav-links a { display: inline-flex !important; align-items: center; min-height: 48px; } }
+        @media (max-width: 480px) {
+            .guide { margin-left: 16px; margin-right: 16px; padding: 1.5rem 1.1rem; }
+            .guide-nav .logo span { display: none; }
+            /* Three links don't fit beside the logo at 320px with large text; the bean logo already goes home. */
+            .guide-nav .nav-inner { padding-left: 16px; padding-right: 16px; }
+            .guide-nav .nav-links a.guide-nav-home { display: none !important; }
+        }
+    </style>
+</head>
+<body>
+    <nav id="navbar" class="guide-nav">
+        <div class="nav-inner">
+            <a href="../../index.html" class="logo"><img src="../../bean.png" alt="BeanPool" style="width: 44px; height: 44px; object-fit: contain; vertical-align: middle; margin-right: 0.2rem;" /> <span>BeanPool</span></a>
+            <div class="nav-links">
+                <a href="../index.html">Members' guide</a>
+                <a href="../../help.html">Help</a>
+                <a href="../../index.html" class="guide-nav-home">Home</a>
+            </div>
+        </div>
+    </nav>
+
+    <main class="legal-content glass-panel guide">
+        <p class="kicker"><a href="../index.html">Members' guide</a> · <a href="../index.html#market">Pazar</a></p>
+        <h1>Ödeme isteği</h1>
+        <p class="lede">Birinden size bir şey karşılığında fasulye ödemesini istemek. Ödeme isteği kendiliğinden ödenmez; ödeyip ödemeyeceğine karşı taraf karar verir. Şimdilik bir ödeme isteği bir davetle birlikte gidebilir.</p>
+        <h2>Ödeme isteği nedir</h2>
+        <p>Ödeme isteği, bir üyeden size biraz fasulye ödemesini ister. Kimden geldiğini, ne için olduğunu ve kaç fasulye olduğunu söyler. <strong>Ödeme isteği kendiliğinden ödenmez. Hiçbir şey kendiliğinden çekilmez.</strong> Gönderildiği kişi ödeyip ödemeyeceğine kendisi karar verir ve hayır diyebilir.</p>
+        <ul>
+            <li><strong>Ne için:</strong> 3 ila 80 karakter, kendi sözlerinizle.</li>
+            <li><strong>Kaç fasulye:</strong> 0'dan fazla, en çok 2,000.</li>
+            <li>Bu bir takas değildir. Hiçbir şey emanette tutulmaz, değerlendirme yoktur ve ödenen bir ödeme isteği kimsenin kredi limitini büyütmez. Güven ve kredi Pazar'da, takaslarla kazanılır.</li>
+        </ul>
+        <p>BeanPool ve topluluğunuz asla ödeme isteği göndermez. Bir ödeme isteği her zaman onu gönderen üyenin adını taşır.</p>
+        <h2>Ödeme istekleri bugün uygulamada</h2>
+        <p>Şimdilik ödeme isteği göndermenin tek yeri bir davettir: davet ettiğiniz kişi için bir ödeme isteği ekleyebilirsiniz (aşağıda). Katılan kişi ödeme isteğini henüz uygulamada göremez, bu yüzden henüz ödeyemez de. İstek onu bekler. Bu sayfanın sonundaki &quot;Yakında&quot; bölümüne bakın.</p>
+        <h2>Davete ödeme isteği ekleme</h2>
+        <ul>
+            <li><strong>Davetler</strong>'i açın: telefonda sağ üstteki artılı kişi simgesi; web uygulamasında <strong>Kişiler</strong>, sonra <strong>Davetler</strong>. &quot;BeanPool'a katılma&quot; bölümüne bakın.</li>
+            <li>Notun altında (ve kefilseniz <strong>Onlara kefil ol</strong>'un altında) <strong>Onlar için ödeme isteği ekle (isteğe bağlı)</strong> düğmesine dokunun. İki kutu açılır: <strong>Ne için?</strong> ve <strong>Kaç fasulye?</strong></li>
+            <li>Altında alacağınız tutar yazar, örneğin <strong>60 fasulyenin 59,10'unu alırsınız: %1,5'i topluluğa gider.</strong> ve <strong>Katıldıktan sonra ödeyip ödemeyeceklerine kendileri karar verir. Hiçbir şey kendiliğinden çekilmez.</strong></li>
+            <li><strong>Bilet Oluştur</strong>'a dokunun (web uygulamasında <strong>Yeni Davetiye Oluştur</strong>). Ödeme isteği davetle yalnızca bölüm açıkken gider: kapatırsanız davet ödeme isteği olmadan gider. Yazdıklarınız, yeniden açarsanız diye durur.</li>
+            <li>Davet başına bir ödeme isteği. Bağlantısız oluşturulmuş bir bilete ödeme isteği eklenemez. Yanıt gelmezse uygulama davetin oluşturulup oluşturulmadığının bilinmediğini söyler ve <strong>Çevrimiçi olunca aynı ödeme isteğini yeniden deneyin: oluşturulduysa ikinci bir davet değil, o davet size gelir.</strong></li>
+            <li>Telefonda, isimler listesindeki bir isim için hazırlanan davette ödeme isteği bölümü yoktur.</li>
+        </ul>
+        <p><strong>Ne görürler.</strong> Daveti paylaştığınızda mesajda <strong>Rob size ayrıca, içeri girdiğinizde fasulyeyle ödemeniz için bir ödeme isteği gönderdi.</strong> yazar. Tutarı hiçbir zaman söylemez. Katılma ödeme isteğini hiçbir zaman göstermez ve onu beklemez: katılmadaki hiçbir şey ona dair bir şey sormaz.</p>
+        <p><strong>Kimse daveti kullanmadıysa.</strong> <strong>Bekliyor</strong> altında davette <strong>ödeme isteği 60 fasulye</strong> yazar. Daveti iptal ederseniz uygulama <strong>Bağlantısı olan kişi onu kullanamaz ve onunla giden ödeme isteği geri çekildi.</strong> der. 30 gün içinde kimsenin kullanmadığı bir davet sona erer ve ödeme isteği de onunla birlikte sona erer.</p>
+        <p><strong>Katıldıklarında.</strong> Ödeme isteği, o davetle katıldıkları andan itibaren onlarındır ve o günden itibaren 30 gün bekler. Aynı davetteki bir kefillik onlara kredi verir ama ödeme isteğinizi ödeyemez: sizden gelen ilk ödeme isteği, ikiniz bir takası bitirene kadar yalnızca ellerindeki fasulyeyle ödenebilir (aşağıya bakın).</p>
+        <h2>Ödeme isteğini ödeme</h2>
+        <p>Topluluğunuzun sunucusu her ödeme isteği için şu kuralları uygular.</p>
+        <ul>
+            <li>Ödeme fasulyeleri hemen ve kalıcı olarak taşır. Geri alınamaz.</li>
+            <li>%1,5 topluluk ücreti, her takasta olduğu gibi göndericinin aldığından düşülür. 60 fasulyelik bir ödeme isteği göndericiye 59,10 verir, 0,90 topluluğunuzun Ortak Alanına gider.</li>
+            <li><strong>İlk ödeme isteği elinizdeki fasulyeyle ödenir.</strong> Gönderenle bir ilan üzerinden bir takası bitirdiyseniz (ödemeyi hanginiz yaptıysa) ya da aranızda süren düzenli bir takas varsa, onun ödeme isteğini, yayındaki Tekliflerinizin açtığı kadarıyla kredi limitinizden ödeyebilirsiniz (&quot;Kredi limitiniz&quot; bölümüne bakın). Aksi halde ondan gelen bir ödeme isteği yalnızca elinizdeki fasulyeyle ödenebilir: sizi asla sıfırın altına indiremez.</li>
+            <li>Hayır demek sessizdir. Gönderene söylenmez: ödeme isteği süresi dolana kadar &quot;ödenmedi&quot; görünür.</li>
+            <li>Ödeme isteği size ulaştığı günden itibaren 30 gün bekler, sonra sona erer. Ödenene kadar gönderen onu geri çekebilir.</li>
+            <li>Uygulama ödeme isteği için asla hatırlatma yapmaz. Hiç eklemediğiniz, yazmadığınız ya da takas yapmadığınız birinden gelen ödeme isteği uyarı oluşturmaz ve hiçbir sayıya eklenmez.</li>
+            <li>Engellediğiniz birinden gelen ödeme isteği size asla gösterilmez ve ödenemez.</li>
+            <li>Biriniz hesabını silerse ya da topluluktan çıkarılırsa aranızdaki ödeme istekleri sona erer ve hiçbir şey ödenmez.</li>
+        </ul>
+        <h2>Sınırlar</h2>
+        <p>Kimse insanlara ödeme isteği yağdıramasın diye, herhangi bir 24 saatte bir üye şunları gönderebilir:</p>
+        <ul>
+            <li>10 ödeme isteği;</li>
+            <li>bunlardan 3'ü, hiç takas bitirmediği kişilere. Davetteki bir ödeme isteği bu 3'ten biridir.</li>
+        </ul>
+        <p>Ve her zaman:</p>
+        <ul>
+            <li>30 günde bir kişiye ödenmemiş 3 ödeme isteği. Hayır denen de sayılır, geri çekilen de, böylece sınır bir ödeme isteğinin reddedildiğini asla belli etmez.</li>
+            <li>Ödenmemiş 20 giden ödeme isteği.</li>
+        </ul>
+        <p>Sınır aşılınca sunucu ne zaman daha fazla gönderebileceğinizi söyler, örneğin <strong>Bugün 10 ödeme isteği gönderdiniz. 16 Kas, 14:30 UTC'den itibaren daha fazlası.</strong> Bir girişimin sınırları bir üyeninkinin on katıdır.</p>
+        <p>Üç farklı üye 7 gün içinde bir kişinin ödeme isteklerini şikâyet ederse, o kişinin ödeme istekleri askıya alınır: hiçbirini gönderemez ve onunkilerin hiçbiri ödenemez; sahipler veya yöneticiler şikâyetlere bakana kadar. Sahiplere haber verilir.</p>
+        <h2>Bilmekte fayda var</h2>
+        <ul>
+            <li><strong>Girişimler.</strong> Bir girişim henüz ödeme isteği ödeyemez, bu yüzden kimse ona ödeme isteği gönderemez.</li>
+            <li><strong>Ödeme isteklerinin olduğu yerler.</strong> Ödeme istekleri fasulye gerektirir. Küresel toplulukta ve fasulyesi olmayan bir toplulukta ödeme isteği yoktur ve <strong>Onlar için ödeme isteği ekle</strong> orada görünmez.</li>
+        </ul>
+        <h2>Yakında</h2>
+        <ul>
+            <li>Bir üyenin profilinden ya da düzenli bir takasın sizin tarafınızdan, herhangi bir üyeye ödeme isteği gönderme.</li>
+            <li>Size gönderilen ve sizin gönderdiğiniz ödeme isteklerini <strong>Anlaşmaların</strong> içinde görme.</li>
+            <li>Bir ödeme isteğini ödeme, hayır deme, göndericisini engelleme ya da şikâyet etme; ödemeden sonra bakiyenizin nerede olacağını söyleyen bir satırla.</li>
+            <li><strong>Sana ihtiyacı var</strong> altında sizi bekleyen bir ödeme isteği için bir satır.</li>
+        </ul>
+        <h2 class="guide-related">Related</h2>
+        <ul class="guide-list">
+            <li><a href="joining.html"><strong>BeanPool'a katılma</strong><span>Giriş için iki yol: bir üyenin davetiyle yerel topluluğa katılmak veya açık olduğunda 12 gizli kelime ya da tek bir girişle küresel topluluğa katılmak. Katılım isteme ve başkalarını davet etme.</span></a></li>
+            <li><a href="../standing-deals.html"><strong>Standing deals</strong><span>Paying for something by the week or the month. Each week or month is paid when it starts, nothing is held, and either of you can stop it.</span></a></li>
+            <li><a href="credit-line.html"><strong>Kredi limitiniz</strong><span>Sıfırın ne kadar altına inebileceğiniz ve bu limitin nasıl büyüdüğü.</span></a></li>
+            <li><a href="a-deal-step-by-step.html"><strong>Adım adım bir takas</strong><span>Teklif ve İhtiyaç için sormaktan ödeme almaya kadar tüm aşamalar ve değerlendirme bırakma.</span></a></li>
+            <li><a href="blocking.html"><strong>Birini engelleme</strong><span>Birinin ilanlarını ve mesajlarını sizden gizleyin ve daha sonra bu işlemi geri alın.</span></a></li>
+            <li><a href="reporting.html"><strong>Sorun bildirme</strong><span>Bir ilan, etkinlik, Nabız paylaşımı, proje veya girişim hakkında topluluk moderatörlerine bildirimde bulunun.</span></a></li>
+        </ul>
+        <p class="guide-foot">The same guide is in the BeanPool app, and works there without a connection: open Settings, then "Help &amp; how it works" under BeanPool. Every other rule, guide and manual is in the <a href="../../help.html">Help Centre</a>. Guide version 9.</p>
+    </main>
+</body>
+</html>

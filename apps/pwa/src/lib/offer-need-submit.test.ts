@@ -3,7 +3,7 @@ import { offerNeedSubmit, type OfferNeedForm } from './offer-need-submit';
 
 const filled: OfferNeedForm = {
     type: 'offer', title: 'Vibe coding', description: 'Vibe coding for your project', credits: '',
-    priceMarked: true, hasLocation: true, photoCount: 1, needBlocked: false, posting: false,
+    priceMarked: true, hasLocation: true, photoCount: 1, posting: false,
 };
 
 describe('posting an Offer or Need from the map', () => {
@@ -30,8 +30,10 @@ describe('posting an Offer or Need from the map', () => {
         expect(offerNeedSubmit({ ...need, photoCount: 1 })).toEqual({ disabled: false, label: 'Post Need' });
     });
 
-    it('a Need waits for an Offer first, and the button says so', () => {
-        expect(offerNeedSubmit({ ...filled, type: 'need', needBlocked: true })).toEqual({ disabled: true, label: '🟢 List an Offer first to post Needs' });
+    // D1 (Marty, 5 Dec 2026): the old "Offer first" block went. A Need is the node's to decide (a GIFT_WAITING or OFFER_FIRST
+    // refusal opens the gift's sheet); the form itself never holds a filled-in Need back.
+    it('a filled-in Need with its photo can always be posted: no "List an Offer first" (D1)', () => {
+        expect(offerNeedSubmit({ ...filled, type: 'need' })).toEqual({ disabled: false, label: 'Post Need' });
     });
 });
 
@@ -43,7 +45,7 @@ describe('the button in the member\'s language', () => {
             expect(offerNeedSubmit(filled).label).toBe('Publicar Oferta');
             expect(offerNeedSubmit({ ...filled, hasLocation: false }).label).toBe('📍 Falta a localização no mapa');
             setLanguage('xx');
-            for (const f of [filled, { ...filled, type: 'need' as const }, { ...filled, posting: true }, { ...filled, needBlocked: true }, { ...filled, title: '' }]) {
+            for (const f of [filled, { ...filled, type: 'need' as const }, { ...filled, posting: true }, { ...filled, photoCount: 0 }, { ...filled, title: '' }]) {
                 expect(offerNeedSubmit(f).label).toMatch(/^\[.*\]$/);
             }
         } finally {

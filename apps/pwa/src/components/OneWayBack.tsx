@@ -1,19 +1,45 @@
 /**
- * "Your account has one way back" (two-doors design §2.5, slice S5): a member who joined with 12 words alone has no other
- * way back to their account, by their own choice. The web app says so plainly, and offers a sign-in as a second way,
- * without ever making either a gate:
+ * "Your way back in" (two-doors design §2.5; DESIGN-notify-and-backup-asks-fable.md §5.2, amend2 slice B2): a member whose
+ * 12 words are the only way back to their account is told so plainly, and offered a sign-in as a second way where one
+ * works, without ever making either a gate. The same card as the phone's (apps/native/components/OneWayBackCard.tsx), from
+ * the same rule (@beanpool/core way-back-schedule.ts), in a browser's words:
  *
- *   - on the landing screen, a plain card (not a dot) until they have looked at their 12 words from it or added a
- *     sign-in. It can be put away; it comes back once after their next post that stays up, and once when their first
- *     week is over, then lives in Settings only;
- *   - in Settings, the same card for as long as the account has no sign-in, with the sign-ins to add.
+ *   - one sentence on every card, "If this browser forgets your account, this is how you get back in." (core
+ *     `WAY_BACK_WORDS.lineBrowser`: a browser loses an account to its saved data being cleared, Safari's after a week
+ *     without a visit, a sign-out or a lost device; "this phone is lost" would not be true here), and at the first Beans
+ *     the fact: "You have 40 Beans here now. Keep a way back in, so they don't go if this browser forgets your account.";
+ *   - on the landing screen, while core's schedule says so: from the first landing after a join here that ended with no way
+ *     back kept (Safety Backup's Next with its tick not ticked, the web's "Later"), until it is put away; then once at the
+ *     first Beans, once 30 days after joining, then every 90 days while there is something to lose. ✕ puts it away, here
+ *     and on the account (`onPutAway`, Home keeps it in `home.layout` `dismissed.safety`), and a put-away on the phone or
+ *     another browser counts here too (`accountPutAwayAt`), as the phone reads the web's;
+ *   - in Settings, the same card for as long as the account has no way back kept, with the sign-ins to add where they work.
  *
- * Who it is for is the node's word, never a guess: `GET /api/community/me` says `rules: 'words'` for a member who came
- * in with 12 words and has added no sign-in. Nothing is drawn while it has not answered, for an older node that does
- * not say, or offline. Home's answer says it too (its `safety` card, passed as `known`), so there the card not yet put
- * away is drawn with the answer, and its cell is there from the first paint; a return after ✕ waits for the node's
- * counts. A ✕ before they have come (still asking, or the request failed) is written at once and settled by the counts
- * when the node next answers, on this visit or a later one; Home is told whether the card is drawn (`onDrawn`).
+ * Kept, as on the phone: a sign-in's copy linked here (Home's `me.wayBack` covered), or "I still have my 12 words" said on
+ * any device or after the kit (the account's `words_kept`, or the join's tick). Looking at the 12 words is not keeping them:
+ * "See my 12 words" opens them, and the card stays on its schedule, as the phone's "Show my 12 words" does. The web keeps no
+ * recovery key and never reaches BeanPool's key vault, so on the web the 12 words (and a sign-in where the community takes
+ * one) are the only way back.
+ *
+ * "Something to lose" is what Home's answer holds: a balance that isn't zero, or an open deal. Your Beans and Your deals are
+ * asked with this card whether or not the member keeps them on Home (core `WAY_BACK_ASKS`; review of #3341), so the first
+ * Beans and the 90 days come as on the phone whatever is on Home. Home's answer says nothing of the member's live listings
+ * or role, and the card asks for nothing later (a card arriving late moved every card after it, PR #2411), so on the web
+ * those two don't bring the 90-day return; a balance, an open deal and the 30 days do.
+ *
+ * Who it is for is the node's word, never a guess: its Home answer, read by lib/home-cards.ts `wayBackOf`
+ * (DESIGN-home-default-fable.md §2.5): every member whose 12 words are the only way back (`me.wayBack`), however they
+ * joined, until they say they still have them. On Home it is passed as `home`, so the card's first paint is what it settles
+ * on: nothing drawn and pulled, nothing popped in late; Home is told whether the card is drawn (`onDrawn`). In Settings the
+ * card asks for the same answer itself (`GET /api/home?cards=safety`, {@link useWayBackWord}). Nothing is drawn while it has
+ * not answered, or offline.
+ *
+ * What it offers is only what works for that member: "Add a sign-in" only where the node's link route takes them (the
+ * 12-words door's own, `cards.safety`; anyone else is refused with 404 invite_only or 409 not_words_member). Sign-up counts
+ * as the first showing for a member this browser has no record of (joined on another device, or brought back here), but
+ * the 12-words door's own: their schedule starts as put away at the join, as the phone's does after a restore. "I still have
+ * my 12 words" is kept on the account (`onKept`), from the card on Home and in Settings; in Settings a member the node still
+ * takes a sign-in from is then offered one quietly, with no warning, as the phone's Settings does.
  *
  * Adding a sign-in (lib/link-signin.ts) leaves the page for the provider, as joining with one does; App.tsx finishes it
  * on the way back and shows the result here (`result`). Where the community keeps no copies of members' accounts (its
@@ -21,146 +47,131 @@
  * words say so rather than promise a copy or a way back.
  */
 import { useEffect, useLayoutEffect, useRef, useState, type ReactNode } from 'react';
-import { t, word } from '@beanpool/core';
-import { getCommunityMe } from '../lib/api';
+import { t, word, wayBackBeansSeen, wayBackLine, wayBackSchedule, type WayBackSchedule } from '@beanpool/core';
+import { getHome } from '../lib/api';
+import { beansAmount, wayBackOf, type HomeAnswer, type WayBackOnHome } from '../lib/home-cards';
 import { hasMnemonic, type BeanPoolIdentity } from '../lib/identity';
 import { NONCE_FRESH_MS, offeredProviders, providerLabel, type JoinNonce } from '../lib/web-join';
 import { leaveForLink, linkResultMessage, requestLinkNonce, type LinkResult } from '../lib/link-signin';
+import { wordsKeptOwed } from '../lib/words-kept';
 import { keyLineWords } from './key-lines';
 import { saidWords, type Said } from './WebJoin';
 
-/** The card's words, marked here and translated where they are shown. */
+/** The card's own words, marked here and translated where they are shown. Its sentence is core's (`WAY_BACK_WORDS`). */
 export const ONE_WAY_BACK_WORDS = {
-    line: word('Your account has one way back: your 12 words. Check you still have them, or add a sign-in.'),
+    /** The say-so, kept on the account (DESIGN-home-default-fable.md §2.5). */
+    kept: word('I still have my 12 words'),
     /** Why a sign-in, for an account that has only its 12 words: what it is, and who can open the copy it keeps. */
     why: word("A sign-in with Google, Apple or Facebook is a second way back if you lose this device. We keep only a scrambled reference to it, never your email or name from there. It also locks a copy of your account; the people who run this community's server can open that copy."),
     /** Why a sign-in where this community keeps no copies (its rule `none`): no copy is made, so it is no way back. */
     whyNoCopies: word("A sign-in with Google, Apple or Facebook only lifts the limits on new 12-words accounts. We keep only a scrambled reference to it, never your email or name from there. This community keeps no copies of members' accounts, so your 12 words are your way back."),
 } as const;
 
-export const ONE_WAY_BACK = ONE_WAY_BACK_WORDS.line;
-export const ADD_SIGN_IN_WHY = ONE_WAY_BACK_WORDS.why;
-
-interface Standing {
-    words: boolean;
-    keptPosts: number;
-    weekOverAt: number | null;
+/** What the card goes by: Home's own answer, read by lib/home-cards.ts `wayBackOf`, and where it is. */
+export interface WayBackWord extends WayBackOnHome {
+    /** The worldwide community. */
+    global: boolean;
+    /**
+     * The words are said to be kept, but the node still takes a sign-in from this member (the 12-words door's own, while
+     * their probation says so): Settings offers one quietly, with no warning, as the phone's Settings does.
+     */
+    quietSignIn?: boolean;
 }
 
-/** The node's word on whether this member has only their 12 words: null while asking, or when it could not be asked. */
-export function useOneWayBack(publicKey: string, refreshKey?: unknown): Standing | null {
-    const [standing, setStanding] = useState<Standing | null>(null);
+/** The card's word from a Home answer (Settings' own read of it; Home builds its `home` from the same `wayBackOf`). */
+export function wayBackWordOf(answer: HomeAnswer): WayBackWord {
+    const w = wayBackOf(answer);
+    const me = answer.me;
+    const quietSignIn = !w.forThem && !!me && !answer.welcome && me.standing === 'member'
+        && me.probation?.rules === 'words' && me.wayBack !== 'covered';
+    return { ...w, global: answer.profile === 'global', quietSignIn };
+}
+
+/**
+ * The node's word on this member where Home's answer isn't handed in (Settings): the same answer, built for this card
+ * alone (`GET /api/home?cards=safety`, a read that changes nothing). null while asking, or when it could not be asked.
+ */
+export function useWayBackWord(publicKey: string, refreshKey?: unknown, ask = true): WayBackWord | null {
+    const [found, setFound] = useState<WayBackWord | null>(null);
     useEffect(() => {
+        if (!ask) return;
         let cancelled = false;
         Promise.resolve()
-            .then(() => getCommunityMe())
-            .then((me) => {
-                if (cancelled) return;
-                const p = me?.probation;
-                const ends = p?.ageEndsAt ? Date.parse(p.ageEndsAt) : NaN;
-                setStanding({ words: p?.rules === 'words', keptPosts: Number(p?.keptPosts) || 0, weekOverAt: Number.isFinite(ends) ? ends : null });
-            })
-            .catch(() => { if (!cancelled) setStanding(null); });
+            .then(() => getHome({ cards: ['safety'] }))
+            .then((read) => { if (!cancelled) setFound(read.notModified ? null : wayBackWordOf(read.answer)); })
+            .catch(() => { if (!cancelled) setFound(null); });
         return () => { cancelled = true; };
-    }, [publicKey, refreshKey]);
-    return standing;
+    }, [publicKey, refreshKey, ask]);
+    return found;
 }
 
-// ---------- the landing card's schedule, kept in this browser for this account ----------
+// ---------- the landing card's schedule: core's rule, with what this browser keeps beside it ----------
 
 /**
- * Two returns, each independent of the other (design §2.5, the guide page): once after a post has stayed up since it
- * was first put away, and once when the first week is over. ✕ marks every return that is due at that moment as shown,
- * so it always puts the card away until the next one is due.
+ * What this browser keeps for the card, per account, under the key it always had (`beanpool_one_way_back_<key>`): times
+ * only, nothing secret. When it next shows is core's (way-back-schedule.ts), never worked out here.
+ * A record from before (its `dismissed`, post and week flags, `checked`) has none of these and is read as no record: the
+ * card then starts as a member this browser never saw would (below), and the next write keeps only these.
  */
-interface Schedule {
-    /** It has been put away at least once. */
-    dismissed: boolean;
-    /** Posts that had stayed up when it was first put away. */
-    keptPostsAtDismissal: number;
-    /** The return after a post that stayed up has been shown and put away. */
-    postReturnShown: boolean;
-    /** The return when the first week is over has been shown and put away (or was due when it was put away). */
-    weekReturnShown: boolean;
-    /** They looked at their 12 words from the card: it is done on the landing screen. */
-    checked: boolean;
-    /** When it was first put away, if the node's counts weren't known then: they settle it when they come (null once settled). */
-    awayBeforeCounts: number | null;
+export interface WayBackHere {
+    /** The join in this browser ended with no way back kept (the web's "Later"): the card is up from the first landing. */
+    shownFrom?: number;
+    /** The last ✕ here. */
+    putAwayAt?: number;
+    /** When this browser first saw a balance above zero on the account: the card comes back once for it (core `wayBackBeansSeen`). */
+    beansAt?: number;
 }
 
-const scheduleKey = (publicKey: string) => `beanpool_one_way_back_${publicKey}`;
-const NEW_SCHEDULE: Schedule = { dismissed: false, keptPostsAtDismissal: 0, postReturnShown: false, weekReturnShown: false, checked: false, awayBeforeCounts: null };
+const hereKey = (publicKey: string) => `beanpool_one_way_back_${publicKey}`;
+const time = (v: unknown): number | undefined => (typeof v === 'number' && Number.isFinite(v) ? v : undefined);
 
-export function readSchedule(publicKey: string): Schedule {
+/** This browser's record for the account; empty when there is none, it can't be read, or it is from before. */
+export function readWayBackHere(publicKey: string): WayBackHere {
     try {
-        const v = JSON.parse(localStorage.getItem(scheduleKey(publicKey)) || 'null');
+        const v = JSON.parse(localStorage.getItem(hereKey(publicKey)) || 'null');
         if (v && typeof v === 'object') {
-            return {
-                dismissed: v.dismissed === true,
-                keptPostsAtDismissal: Number(v.keptPostsAtDismissal) || 0,
-                postReturnShown: v.postReturnShown === true,
-                weekReturnShown: v.weekReturnShown === true,
-                checked: v.checked === true,
-                awayBeforeCounts: typeof v.awayBeforeCounts === 'number' && Number.isFinite(v.awayBeforeCounts) ? v.awayBeforeCounts : null,
-            };
+            const here: WayBackHere = {};
+            const shownFrom = time(v.shownFrom);
+            const putAwayAt = time(v.putAwayAt);
+            const beansAt = time(v.beansAt);
+            if (shownFrom !== undefined) here.shownFrom = shownFrom;
+            if (putAwayAt !== undefined) here.putAwayAt = putAwayAt;
+            if (beansAt !== undefined) here.beansAt = beansAt;
+            return here;
         }
     } catch { /* private window, or not ours */ }
-    return { ...NEW_SCHEDULE };
+    return {};
 }
 
-function writeSchedule(publicKey: string, s: Schedule): void {
-    try { localStorage.setItem(scheduleKey(publicKey), JSON.stringify(s)); } catch { /* private window: shown again next time */ }
-}
-
-function postReturnDue(s: Schedule, standing: Standing): boolean {
-    return s.dismissed && !s.postReturnShown && standing.keptPosts > s.keptPostsAtDismissal;
-}
-
-function weekReturnDue(s: Schedule, standing: Standing, now: number): boolean {
-    return !s.weekReturnShown && standing.weekOverAt !== null && now >= standing.weekOverAt;
+function writeWayBackHere(publicKey: string, here: WayBackHere): void {
+    try { localStorage.setItem(hereKey(publicKey), JSON.stringify(here)); } catch { /* private window: as if never written */ }
 }
 
 /**
- * Whether the landing screen shows the card now: until it is first put away; then once after a post that stayed up
- * since, and once when the first week is over, in whichever order they come; then never (Settings keeps it).
+ * The web's join ended on Safety Backup with no way back kept (its tick not ticked; pages/WelcomePage.tsx): as after the
+ * phone's "Later", Home's card is up from the first landing until it is put away or a way back is kept. A record already
+ * here is kept as it is.
  */
-export function landingDue(s: Schedule, standing: Standing | null, now: number = Date.now()): boolean {
-    if (s.checked) return false;
-    if (!s.dismissed) return true;
-    // Put away before the counts came: nothing was due at that moment, and they settle it (settleAway) when they come.
-    if (s.awayBeforeCounts !== null) return false;
-    // A return goes by the node's counts: none until it has answered.
-    return !!standing && (postReturnDue(s, standing) || weekReturnDue(s, standing, now));
-}
-
-/** ✕: put away until the next return is due. Every return due now counts as shown. */
-export function putAway(s: Schedule, standing: Standing, now: number = Date.now()): Schedule {
-    const postDue = postReturnDue(s, standing);
-    const weekDue = weekReturnDue(s, standing, now);
-    return {
-        ...s,
-        dismissed: true,
-        keptPostsAtDismissal: s.dismissed ? s.keptPostsAtDismissal : standing.keptPosts,
-        postReturnShown: s.postReturnShown || postDue,
-        weekReturnShown: s.weekReturnShown || weekDue,
-    };
+export function startWayBackShown(publicKey: string, now: number = Date.now()): void {
+    const here = readWayBackHere(publicKey);
+    if (here.shownFrom !== undefined || here.putAwayAt !== undefined) return;
+    writeWayBackHere(publicKey, { ...here, shownFrom: now });
 }
 
 /**
- * ✕ before the node's counts were known: put away now, with no count yet (the card is only drawn then when it was never
- * put away, so this is always the first time).
+ * Core's schedule for this member here: Home's word (`home`), this browser's record, and the account's own put-away (the
+ * phone's ✕ or another browser's, `home.layout` `dismissed.safety`), whichever is later. With no showing or put-away known,
+ * sign-up was its first showing for all but the 12-words door's own (`startsAway`): put away at the join.
  */
-export function putAwayBeforeCounts(s: Schedule, now: number = Date.now()): Schedule {
-    return { ...s, dismissed: true, awayBeforeCounts: now };
-}
-
-/**
- * The counts that came after such a ✕: the posts up now are the ones it was put away with, and a week that was over at
- * the ✕ counts as shown, as {@link putAway} would have had it. Anything else is left as it is.
- */
-export function settleAway(s: Schedule, standing: Standing): Schedule {
-    if (s.awayBeforeCounts === null) return s;
-    return putAway({ ...s, dismissed: false, awayBeforeCounts: null }, standing, s.awayBeforeCounts);
+export function wayBackScheduleHere(home: WayBackOnHome, here: WayBackHere, accountPutAwayAt: string | null | undefined, now: number): WayBackSchedule {
+    const account = accountPutAwayAt ? Date.parse(accountPutAwayAt) : NaN;
+    const known = [here.putAwayAt, Number.isFinite(account) ? account : undefined].filter((v): v is number => v !== undefined);
+    const joinedAt = home.joinedAt ?? here.shownFrom ?? now;
+    const putAwayAt = known.length ? Math.max(...known) : here.shownFrom === undefined && home.startsAway ? joinedAt : null;
+    return wayBackSchedule({
+        joinedAt, now, kept: false, putAwayAt,
+        beansAt: wayBackBeansSeen(here.beansAt, home.balance_c, now), balance_c: home.balance_c, holds: home.holds,
+    });
 }
 
 // ---------- adding a sign-in ----------
@@ -289,11 +300,12 @@ export function AddSignIn({ identity, label, navigate, origin, onLeaving, autoSt
     );
 }
 
+
 // ---------- the card ----------
 
 interface CardProps {
     identity: BeanPoolIdentity;
-    /** The landing screen (can be put away, on its schedule) or Settings (kept while the account has no sign-in). */
+    /** The landing screen (can be put away, on core's schedule) or Settings (kept while the account has no way back kept). */
     placement: 'landing' | 'settings';
     /** Open the 12 words (Settings → Recovery Phrase). */
     onSeeWords?: () => void;
@@ -305,36 +317,64 @@ interface CardProps {
     refreshKey?: unknown;
     /** What the card stands in (Home's cell, with its "…"): drawn only with the card, so a card with nothing to say takes no place. */
     frame?: (card: ReactNode) => ReactNode;
-    /** The node has already said this member has only their 12 words (Home's answer): drawn without waiting for it again. */
-    known?: boolean;
+    /**
+     * Home's own answer, read by lib/home-cards.ts `wayBackOf`: who the card is for, what works for them, and what its
+     * schedule goes by. Given, it is the one word, at the first paint and after, and nothing is asked. Not given
+     * (Settings), the card asks for the same answer itself ({@link useWayBackWord}).
+     */
+    home?: WayBackWord;
+    /** "I still have my 12 words": kept on the account (lib/words-kept.ts sends `words_kept`). The card is done here at once. */
+    onKept?: () => void;
     /** Told whether the card is drawn, before the page paints (Home: a card not drawn is not a place to move another to). */
     onDrawn?: (drawn: boolean) => void;
     /** This community keeps no copies of members' accounts (its rule `none`, from the page's /api/community/info). */
     keepsNoCopies?: boolean;
+    /** The account's own put-away of the card (`home.layout` `dismissed.safety`): the phone's ✕, another browser's, or this one's. */
+    accountPutAwayAt?: string | null;
+    /** ✕, at the moment this browser keeps too: Home keeps it on the account (lib/home-layout.ts dismissSafety), as the phone does. */
+    onPutAway?: (at: number) => void;
 }
 
-export function OneWayBackCard({ identity, placement, onSeeWords, result, navigate, origin, refreshKey, frame = (card) => card, known = false, onDrawn, keepsNoCopies = false }: CardProps) {
-    const standing = useOneWayBack(identity.publicKey, `${String(refreshKey)}:${result?.kind ?? ''}`);
-    const [schedule, setSchedule] = useState(() => readSchedule(identity.publicKey));
-    useEffect(() => { setSchedule(readSchedule(identity.publicKey)); }, [identity.publicKey]);
+export function OneWayBackCard({ identity, placement, onSeeWords, result, navigate, origin, refreshKey, frame = (card) => card, home, onKept, onDrawn, keepsNoCopies = false, accountPutAwayAt, onPutAway }: CardProps) {
+    const asked = useWayBackWord(identity.publicKey, `${String(refreshKey)}:${result?.kind ?? ''}`, !home);
+    const wayBack = home ?? asked;
+    // Said here just now: the card is done at once, before any answer says so.
+    const [keptNow, setKeptNow] = useState(false);
+    const [here, setHere] = useState(() => readWayBackHere(identity.publicKey));
+    useEffect(() => { setHere(readWayBackHere(identity.publicKey)); }, [identity.publicKey]);
     // A sign-in that just came back: its result is the first thing read on the page that opened for it.
     const resultRef = useRef<HTMLParagraphElement | null>(null);
     useEffect(() => { if (result) resultRef.current?.scrollIntoView?.({ block: 'center' }); }, [result]);
 
-    const shown = (standing?.words ?? known) && (placement === 'settings' || landingDue(schedule, standing));
+    // A way back kept ends it: the node's word (`forThem`), said here just now, or said here and still owed to the node
+    // (lib/words-kept.ts sends it again at the next landing), so a say-so the node didn't hear yet never brings it back.
+    const forThem = !!wayBack?.forThem && !keptNow && !wordsKeptOwed(identity.publicKey);
+    // Only what works for this member (§2.5): a sign-in where the node's link route takes them.
+    const signIn = !!wayBack?.canAddSignIn;
+    // Core's schedule, on the landing screen: whether it is up now, and why (the first Beans bring their own sentence).
+    const schedule = forThem && placement === 'landing' && wayBack ? wayBackScheduleHere(wayBack, here, accountPutAwayAt, Date.now()) : null;
+    const shown = forThem && (placement === 'settings' || !!schedule?.show);
+    // Settings, once the words are said to be kept: a sign-in still offered, quietly, where the node takes one.
+    const quietOffer = placement === 'settings' && !shown && (keptNow ? signIn : !!wayBack?.quietSignIn);
 
-    function update(next: Schedule) {
-        setSchedule(next);
-        writeSchedule(identity.publicKey, next);
+    function update(next: WayBackHere) {
+        setHere(next);
+        writeWayBackHere(identity.publicKey, next);
     }
 
-    // A ✕ before the node's counts were known, on this visit or an earlier one: settled once they are.
+    // The first Beans seen here (a balance above zero in Home's answer): kept once, so the card comes back for them. The
+    // schedule above already counts them on this paint (core wayBackBeansSeen), so nothing pops in when this lands.
+    const balance = wayBack?.balance_c ?? null;
+    const firstBeans = placement === 'landing' && forThem && here.beansAt === undefined && balance !== null && balance > 0;
     useEffect(() => {
-        if (standing && schedule.awayBeforeCounts !== null) update(settleAway(schedule, standing));
-    }, [standing, schedule]);
+        if (firstBeans) update({ ...readWayBackHere(identity.publicKey), beansAt: Date.now() });
+    }, [firstBeans, identity.publicKey]);
 
     useLayoutEffect(() => { onDrawn?.(shown); }, [shown]);
     useLayoutEffect(() => () => { onDrawn?.(false); }, []);
+
+    // One sentence on every card, in a browser's words (core way-back-schedule.ts); at the first Beans, the fact with the amount.
+    const line = wayBackLine(schedule?.why ?? null, balance !== null && balance > 0 ? beansAmount(balance) : null, 'browser');
 
     return (
         <>
@@ -351,28 +391,45 @@ export function OneWayBackCard({ identity, placement, onSeeWords, result, naviga
                     className="bg-white dark:bg-nature-900 rounded-2xl shadow-sm border border-amber-300 dark:border-amber-700 p-4 mb-3 min-w-0">
                     <div className="flex items-start justify-between gap-2">
                         <h2 id={`one-way-back-title-${placement}`} className="font-bold text-base text-nature-900 dark:text-white m-0 min-w-0 break-words">
-                            <span aria-hidden="true">🔑 </span>{t('One way back')}
+                            <span aria-hidden="true">🔑 </span>{t('Your way back in')}
                         </h2>
                         {placement === 'landing' && (
                             <button type="button" aria-label={t('Hide this for now')}
-                                onClick={() => update(standing ? putAway(schedule, standing) : putAwayBeforeCounts(schedule))}
-                                className="shrink-0 min-w-[44px] min-h-[44px] w-11 h-11 flex items-center justify-center rounded-full bg-transparent border-none text-nature-400 hover:text-nature-600 dark:hover:text-nature-200 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500">
+                                onClick={() => {
+                                    // One moment for this browser and the account (Home keeps it in `home.layout`).
+                                    const at = Date.now();
+                                    update({ ...here, putAwayAt: at });
+                                    onPutAway?.(at);
+                                }}
+                                className="shrink-0 min-w-[44px] min-h-[44px] w-11 h-11 flex items-center justify-center rounded-full bg-transparent border-none text-nature-400 dark:text-nature-300 hover:text-nature-600 dark:hover:text-nature-200 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500">
                                 ✕
                             </button>
                         )}
                     </div>
-                    <p data-testid="one-way-back-text" className="text-sm text-nature-700 dark:text-nature-200 mt-1 mb-3 leading-relaxed break-words">{t(ONE_WAY_BACK_WORDS.line)}</p>
+                    <p data-testid="one-way-back-text" className="text-sm text-nature-700 dark:text-nature-200 mt-1 mb-3 leading-relaxed break-words">{line}</p>
                     <div className="space-y-2">
                         {onSeeWords && hasMnemonic(identity) && (
-                            <button type="button" data-testid="one-way-back-words"
-                                onClick={() => { if (placement === 'landing') update({ ...schedule, checked: true }); onSeeWords(); }}
+                            // Looking at them is not keeping them: the card stays on its schedule, as the phone's "Show my 12 words".
+                            <button type="button" data-testid="one-way-back-words" onClick={() => onSeeWords()}
                                 className="w-full min-h-[44px] px-4 py-2.5 rounded-xl text-sm font-bold bg-bp-gold-fill hover:bg-bp-gold-hover text-bp-gold-on border-none cursor-pointer break-words focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-500">
                                 {t('See my 12 words')}
                             </button>
                         )}
-                        <AddSignIn identity={identity} navigate={navigate} origin={origin} keepsNoCopies={keepsNoCopies} />
+                        {onKept && (
+                            <button type="button" data-testid="one-way-back-kept"
+                                onClick={() => { setKeptNow(true); onKept(); }}
+                                className="w-full min-h-[44px] px-4 py-2.5 rounded-xl text-sm font-bold bg-transparent text-nature-900 dark:text-white border border-nature-300 dark:border-nature-700 cursor-pointer break-words focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500">
+                                {t(ONE_WAY_BACK_WORDS.kept)}
+                            </button>
+                        )}
+                        {signIn && <AddSignIn identity={identity} navigate={navigate} origin={origin} keepsNoCopies={keepsNoCopies} />}
                     </div>
                 </section>
+            )}
+            {quietOffer && (
+                <div data-testid="one-way-back-quiet" className="min-w-0">
+                    <AddSignIn identity={identity} navigate={navigate} origin={origin} keepsNoCopies={keepsNoCopies} />
+                </div>
             )}
         </>
     );

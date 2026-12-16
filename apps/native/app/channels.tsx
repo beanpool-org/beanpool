@@ -21,16 +21,22 @@
 
 import React, { useState, useEffect, useCallback, useRef } from 'react';
 import {
-    View, Text, StyleSheet, Pressable, TextInput, ScrollView,
-    ActivityIndicator, Switch, Alert,
+    View,
+    Text,
+    StyleSheet,
+    Pressable,
+    TextInput,
+    ActivityIndicator,
+    Switch,
 } from 'react-native';
+import { Alert } from '../utils/keyboard-alert';
 // react-native's own SafeAreaView is iOS-only — on Android it is a plain View, so under SDK 55's
 // edge-to-edge the header and Back control would sit under the status bar. Every other pushed
 // screen uses this one, and _layout.tsx already provides the SafeAreaProvider.
 import { SafeAreaView } from 'react-native-safe-area-context';
 // The house keyboard pattern: RN's own KeyboardAvoidingView is broken under Android edge-to-edge.
 // KeyboardProvider already wraps the app in _layout.tsx, so a pushed screen needs no provider.
-import { KeyboardAvoidingView } from 'react-native-keyboard-controller';
+import { KeyboardAwareScrollView, type KeyboardAwareScrollViewRef } from 'react-native-keyboard-controller';
 import { router, ErrorBoundary } from 'expo-router';
 
 export { ErrorBoundary };
@@ -77,6 +83,7 @@ import {
     type PulseOAuthConfig,
     PulseOAuthError,
 } from '../utils/pulse-oauth';
+import { twoParagraphs } from '../utils/alert-words';
 
 interface Channel {
     id: string;
@@ -119,7 +126,7 @@ export default function ChannelsScreen() {
 
     // A list-level error renders above the cards, which is off-screen once the member has scrolled
     // to the form at the bottom — so the view is scrolled back to it rather than reporting silently.
-    const scrollRef = useRef<ScrollView>(null);
+    const scrollRef = useRef<KeyboardAwareScrollViewRef>(null);
     // Mirrors `channels` for callbacks that would otherwise read a stale render closure — the
     // same draftRef pattern used for the offer composer, and for the same class of bug.
     const channelsRef = useRef<Channel[]>([]);
@@ -239,10 +246,10 @@ export default function ChannelsScreen() {
                 // among more than the two it mentions.
                 const several = others.length > 1;
                 Alert.alert(
-                    several ? t('You post video in more than one place') : t('You post video in two places'),
-                    t("If you put the same videos on {platform} and {other}, they'd show up twice on the feed.\n\nWhich should the feed use?", {
+                    t('Channels & Showcase'),
+                    twoParagraphs(several ? t('You post video in more than one place') : t('You post video in two places'), t("If you put the same videos on {platform} and {other}, they'd show up twice on the feed.\n\nWhich should the feed use?", {
                         platform: platformName(platform), other: platformName(rival.platform),
-                    }),
+                    })),
                     [
                         {
                             text: label(platform, data.channel?.supportsAutolist === true),
@@ -476,10 +483,8 @@ export default function ChannelsScreen() {
                 <Text style={styles.title}>{t('Channels & Showcase')}</Text>
             </View>
 
-            {/* No keyboardVerticalOffset: this screen draws its own header (no navigation header), and keyboard-controller
-                already measures this view's frame, so an offset only adds that many dp of blank space above the keyboard. */}
-            <KeyboardAvoidingView behavior="padding" style={{ flex: 1 }}>
-                <ScrollView ref={scrollRef} contentContainerStyle={styles.body} keyboardShouldPersistTaps="handled">
+            {/* The scroll view scrolls the field being typed in above the keyboard (it replaced a KeyboardAvoidingView around a plain ScrollView, which shrank the page but never scrolled to the field). */}
+            <KeyboardAwareScrollView ref={scrollRef} contentContainerStyle={styles.body} keyboardShouldPersistTaps="handled" bottomOffset={24}>
                     {loading ? (
                         <ActivityIndicator style={{ marginTop: 32 }} color={colors.brand.primary} />
                     ) : (
@@ -807,8 +812,7 @@ export default function ChannelsScreen() {
                             )}
                         </>
                     )}
-                </ScrollView>
-            </KeyboardAvoidingView>
+            </KeyboardAwareScrollView>
         </SafeAreaView>
     );
 }

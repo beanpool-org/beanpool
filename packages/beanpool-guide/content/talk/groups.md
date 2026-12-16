@@ -14,11 +14,12 @@ The people who look after a chat group are its **convenors**; one of them is the
 
 ## Your groups
 
-Tap **Chat**, then **Groups**. Every group you are in is listed there, newest message first, with the projects you lead or work on (🎯), the enterprises you keep (🥖) and the events you host or are going to (📅). An enterprise's chat is its public discussion: any member of your community can read it. See "Messages". Each shows its latest message and how many you have not read. In an encrypted chat the row shows who wrote last and **🔒 Message**, not the words.
+Tap **Chat**, then **Groups**. Every group you are in is listed there, newest message first, with the projects you lead or work on (🎯), the enterprises you keep (🥖) and the events you host or are going to (📅), once someone has written in the event's chat. An enterprise's chat is its public discussion: any member of your community can read it. See "Messages". Each shows its latest message and how many you have not read. In an encrypted chat the row shows who wrote last and **🔒 Message**, not the words.
 
 - The number on **Groups** at the top adds up your unread messages, except in chats you have muted.
 - Tap a group to open its chat. That marks it read.
 - Pull the list down to refresh it.
+- On the phone, the groups you are in at the other communities you have joined on it are listed here too, each with its community's name under the group's. Tap one to read it and write in it: your phone stays where it is, and what you write goes to that community. Its photos and voice messages can be seen and heard there too. To send one, to invite people or to open the group's page, tap **⋮**, then **Open Riverside ›** (with that community's name). To leave the group, tap **⋮**, then **Leave Group**. The event chats you can read there are listed too: see "Event chat". Their projects and enterprises are not in this list.
 
 On the phone, **Commons** shows **Yours** at the top of **Groups**: the enterprises and projects you keep first (with a **Manage** button to run them), then the groups you are in, opening the same chats.
 
@@ -86,6 +87,8 @@ Under your own message: a clock while it is sending, a tick once the group's ser
 
 In a locked group chat, you can send one photo per message, with or without a caption, on the phone and the web. Photos are made at most 800 px on their longest side. Tap a photo to open it full screen, on the phone and the web. Photos in a group chat are encrypted like the words: only the group's members can open them, and only for the time they were in the group (a newcomer doesn't see photos from before they joined; a removed member sees none from after). A photo that can't be opened, such as one someone else swapped on the server, reads **🔒 Image unavailable**. A photo message cannot be edited. It can be deleted like any message (the author; a convenor can remove it), on the phone and the web.
 
+In a locked group chat you can also send a voice message, on the phone and in the web app: on the phone, hold the microphone and let go to send; in the web app, click it to start. See "Voice messages".
+
 A deal cannot be started in a group's chat: deals belong in a chat between two people. See "Messages".
 
 An **observer** can read the chat but not write in it, react or reply. They can report a message.
@@ -125,7 +128,7 @@ While your account is suspended, you cannot start a group, join one, ask to join
 
 ## Joining by invitation
 
-When someone invites you to a group, your phone gets an alert, "You were invited to join a group.", and **Needs you** shows the invitation, on Home and, on the phone and in the web app, as an icon at the top (an envelope). Tap the alert or the line to open the invitation. It stays in **Needs you** until you join or say no, or the convenor takes it back. The alert comes with your **Direct Messages** alerts (**Chat Messages** in the web app's settings), so it doesn't come if you switch those off.
+When someone invites you to a group, your phone gets an alert, "You were invited to join a group.", and **Needs you** shows the invitation, on Home and, on the phone and in the web app, as an icon at the top (an envelope). Tap the alert or the line to open the invitation. It stays in **Needs you** until you join or say no, or the convenor takes it back. The alert comes with your **Direct Messages** alerts, so it doesn't come if you switch those off.
 
 A group you are invited to also shows in **Commons**, under **Groups**, marked **INVITED**. On the phone, in a community with no **Commons** tab, it is under **Find groups** in **Chat**. Tap it to see the invitation: who invited you, what the group is, who is in it (for an invite-only group, how many), and who can read its chat. On the phone:
 

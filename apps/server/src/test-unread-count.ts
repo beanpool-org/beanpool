@@ -134,7 +134,7 @@ async function main(): Promise<void> {
                     VALUES (?, ?, ?, ?, 'TEST', 'active', 0)`)
             .run(id.pk, name, iso(Date.now() - 30 * DAY), owner.pk);
         setMemberPhoto(db, id.pk, `https://example.org/${name}.jpg`);
-        db.prepare('INSERT OR IGNORE INTO accounts (public_key, balance, last_demurrage_epoch) VALUES (?, 0, 0)').run(id.pk);
+        db.prepare('INSERT OR IGNORE INTO accounts (public_key, balance_c, last_demurrage_epoch) VALUES (?, 0, 0)').run(id.pk);
         // A member who came in by the 12-words door just now (engine/probation.ts): a newer account's nonce share.
         if (opts.newcomer) {
             db.prepare('UPDATE members SET joined_at = ? WHERE public_key = ?').run(iso(Date.now()), id.pk);
@@ -179,8 +179,11 @@ async function main(): Promise<void> {
     const answer = await unreadOf(ann);
     const after = Date.now();
     const asOf = Date.parse(answer.body?.asOf);
-    assert(JSON.stringify(Object.keys(answer.body ?? {}).sort()) === JSON.stringify(['alerts', 'asOf', 'requests', 'unread']),
-        `four fields and no others (${show(answer)})`);
+    // `contacts` is the number of the member's locked contacts list kept here (contacts design §4.4), null while they keep none.
+    // `mail` (slice S4): the items held here for them from other communities, a count, none here.
+    assert(JSON.stringify(Object.keys(answer.body ?? {}).sort()) === JSON.stringify(['alerts', 'asOf', 'contacts', 'mail', 'requests', 'unread'])
+        && answer.body.mail === 0, `six fields and no others, \`mail\` a count (${show(answer)})`);
+    assert(answer.body?.contacts === null, `Ann keeps no contacts list here, so contacts is null (${show(answer)})`);
     assert(Number.isFinite(asOf) && new Date(asOf).toISOString() === answer.body?.asOf && asOf >= before - 1 && asOf <= after + 1,
         `asOf is the moment of the count, in ISO 8601 (${answer.body?.asOf})`);
     assert(answer.headers.get('cache-control') === 'private, no-store', `private and never stored (${answer.headers.get('cache-control')})`);
@@ -254,6 +257,9 @@ async function main(): Promise<void> {
     } as any)!;
     ensureEventThread(eventPost.id);
     db.prepare('INSERT OR IGNORE INTO conversation_participants (conversation_id, public_key) VALUES (?, ?)').run(eventPost.id, ann.pk);
+    // Going (and let in, where the host lets people in), as the chat list asks of a reader (engine/event-thread.ts
+    // chatListedFor): a seat alone lists nothing.
+    db.prepare("INSERT INTO event_rsvps (post_id, member_pubkey, status, signature, let_in_at, let_in_by) VALUES (?, ?, 'going', '', ?, ?)").run(eventPost.id, ann.pk, iso(Date.now()), cy.pk);
     se.postEventThreadMessage(eventPost.id, cy.pk, 'See you there');
     await counted(ann, 'a line in the chat of an event she is going to', { unread: 1, requests: 0 });
     db.prepare('UPDATE posts SET hidden_by_reports_at = ? WHERE id = ?').run(iso(Date.now()), eventPost.id);
@@ -315,8 +321,17 @@ async function main(): Promise<void> {
     const fete = createPost('event', 'general', 'Street fete', 'Bring a plate', 0, 'fixed', kit.pk, -28.6, 153.6, [TINY_PNG], false, undefined, false, {
         eventStartAt: iso(Date.now() + 3 * DAY), eventEndAt: iso(Date.now() + 3 * DAY + 3_600_000),
     } as any)!;
+    // Posted for the whole community by Kit: on a local community Mae, a member with a phone and not its host, is told of it
+    // once (`event.new`, engine/event-new-push.ts, notifications NEa), on the global one not at all. That push is the
+    // event's posting, not a line in its chat: held here, so the next step's count is the chat line's alone.
+    await flush();
+    const toldOfFete = pushes.filter(p => p.to === tokenOf(mae)).map(p => (p as { data?: { k?: string } }).data?.k);
+    pushes.length = 0;
+    assert(JSON.stringify(toldOfFete) === JSON.stringify(LOCAL_RUN ? ['event.new'] : []),
+        `a new event for everyone: ${LOCAL_RUN ? 'she is told of it once, as a new event' : 'the global community tells nobody'} (${JSON.stringify(toldOfFete)})`);
     ensureEventThread(fete.id);
     db.prepare('INSERT OR IGNORE INTO conversation_participants (conversation_id, public_key) VALUES (?, ?)').run(fete.id, mae.pk);
+    db.prepare("INSERT INTO event_rsvps (post_id, member_pubkey, status, signature, let_in_at, let_in_by) VALUES (?, ?, 'going', '', ?, ?)").run(fete.id, mae.pk, iso(Date.now()), kit.pk);
     se.postEventThreadMessage(fete.id, kit.pk, 'Who is bringing chairs?');
     await says("an event's chat: unread, and it never pushes", { unread: 1, alerts: 0, told: 0 });
     await markRead(mae, fete.id);

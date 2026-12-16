@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<!-- Generated from packages/beanpool-guide/content/vi by packages/beanpool-guide/scripts/build.mjs. Do not edit by hand. -->
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tri thức địa phương — BeanPool members' guide</title>
+    <meta name="description" content="Tìm hiểu, kệ sách của cộng đồng bạn về những điều đáng biết: tìm một trang, đề xuất một trang, giữ cho trang luôn đúng, và cách chủ sở hữu hoặc quản trị viên kiểm tra từng trang.">
+    <link rel="canonical" href="https://beanpool.org/guide/vi/local-knowledge">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="BeanPool">
+    <meta property="og:title" content="Tri thức địa phương — BeanPool members' guide">
+    <meta property="og:description" content="Tìm hiểu, kệ sách của cộng đồng bạn về những điều đáng biết: tìm một trang, đề xuất một trang, giữ cho trang luôn đúng, và cách chủ sở hữu hoặc quản trị viên kiểm tra từng trang.">
+    <meta property="og:url" content="https://beanpool.org/guide/vi/local-knowledge">
+    <meta property="og:image" content="https://beanpool.org/og-image.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="The BeanPool bean logo beside the words BeanPool and Exchange for Communities, Not Commercial Banks">
+    <meta property="og:locale" content="vi_VN">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="icon" type="image/png" href="../../favicon.png">
+    <link rel="stylesheet" href="../../fonts/fonts.css">
+    <link rel="stylesheet" href="../../style.css?v=2.5">
+    <style>
+        /* Width only: .legal-content's top margin is what clears the fixed navbar. */
+        .guide { max-width: 760px; }
+        .guide .kicker { color: var(--text-muted); font-size: 0.85rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 0.4rem; }
+        .guide .lede { font-size: 1.1rem; color: var(--text-secondary); margin-bottom: 1.5rem; }
+        .guide h3 { font-family: var(--font-header); color: var(--text-primary); font-size: 1.1rem; margin: 1.4rem 0 0.5rem; }
+        .guide strong { color: var(--text-primary); }
+        .guide .guide-list { list-style: none; padding: 0; margin: 1.5rem 0 0; }
+        .guide .guide-list li { margin: 0 0 0.75rem; }
+        .guide .guide-list a { display: block; padding: 1rem 1.15rem; border: 1px solid var(--border); border-radius: 12px; text-decoration: none; }
+        .guide .guide-list a span { display: block; color: var(--text-secondary); font-size: 0.95rem; margin-top: 0.2rem; }
+        .guide .guide-toc { border: 1px solid var(--border); border-radius: 12px; padding: 0.9rem 1.15rem; margin: 1rem 0 0.5rem; }
+        .guide .guide-toc h2 { margin: 0 0 0.4rem; font-size: 1rem; }
+        .guide .guide-toc ul { margin: 0; padding-left: 1.1rem; }
+        .guide .guide-toc a { display: inline-block; padding: 0.7rem 0; min-height: 48px; box-sizing: border-box; }
+        .guide h2[id], .guide h3[id] { scroll-margin-top: 110px; }
+        .guide .guide-manual, .guide .guide-related { margin-top: 2.5rem; }
+        .guide .guide-foot { margin-top: 2.5rem; padding-top: 1.25rem; border-top: 1px solid var(--border); color: var(--text-muted); font-size: 0.95rem; }
+        .guide-nav .nav-links { gap: 1.25rem; }
+        /* The site hides nav links on phones (the home page has a menu instead); these stay, as 48px targets. */
+        @media (max-width: 768px) { .guide-nav .nav-links a { display: inline-flex !important; align-items: center; min-height: 48px; } }
+        @media (max-width: 480px) {
+            .guide { margin-left: 16px; margin-right: 16px; padding: 1.5rem 1.1rem; }
+            .guide-nav .logo span { display: none; }
+            /* Three links don't fit beside the logo at 320px with large text; the bean logo already goes home. */
+            .guide-nav .nav-inner { padding-left: 16px; padding-right: 16px; }
+            .guide-nav .nav-links a.guide-nav-home { display: none !important; }
+        }
+    </style>
+</head>
+<body>
+    <nav id="navbar" class="guide-nav">
+        <div class="nav-inner">
+            <a href="../../index.html" class="logo"><img src="../../bean.png" alt="BeanPool" style="width: 44px; height: 44px; object-fit: contain; vertical-align: middle; margin-right: 0.2rem;" /> <span>BeanPool</span></a>
+            <div class="nav-links">
+                <a href="../index.html">Members' guide</a>
+                <a href="../../help.html">Help</a>
+                <a href="../../index.html" class="guide-nav-home">Home</a>
+            </div>
+        </div>
+    </nav>
+
+    <main class="legal-content glass-panel guide">
+        <p class="kicker"><a href="../index.html">Members' guide</a> · <a href="../index.html#commons">Chung</a></p>
+        <h1>Tri thức địa phương</h1>
+        <p class="lede">Tìm hiểu, kệ sách của cộng đồng bạn về những điều đáng biết: tìm một trang, đề xuất một trang, giữ cho trang luôn đúng, và cách chủ sở hữu hoặc quản trị viên kiểm tra từng trang.</p>
+        <h2>Đó là gì</h2>
+        <p><strong>Tìm hiểu</strong> là nơi cộng đồng của bạn lưu giữ <strong>Tri thức địa phương</strong>: những trang ngắn về nơi này, do các thành viên viết. Việc tái chế ở bãi rác diễn ra thế nào, gọi cho ai khi đường bị ngập, bắt xe buýt ở đâu. Chủ sở hữu hoặc quản trị viên kiểm tra mọi trang trước khi người khác nhìn thấy.</p>
+        <p>Tìm hiểu có ở cộng đồng địa phương, khi chủ sở hữu đã bật nó. Ở cộng đồng toàn cầu, mục này chỉ hiện vài trang mẫu từ Example Valley, vì ai cũng có thể tham gia ở đó bằng 12 từ và không ai kiểm tra được ai thật sự biết một nơi. Hãy tham gia một cộng đồng địa phương để dùng mục này.</p>
+        <h2>Mở Tìm hiểu</h2>
+        <p>Tìm hiểu không có tab riêng. Bạn mở nó từ:</p>
+        <ul>
+            <li><strong>Trang chủ:</strong> thẻ <strong>Tìm hiểu chuyện địa phương</strong>. Nhấn một trang, hoặc <strong>Xem tất cả</strong>. Thẻ <strong>Cộng đồng của bạn</strong> cũng có một dòng như &quot;6 điều đáng biết&quot; để mở Tìm hiểu. Xem &quot;Trang chủ&quot;.</li>
+            <li><strong>Chợ:</strong> gõ chữ vào ô tìm kiếm. Khi Tìm hiểu có trang khớp, một dòng nằm phía trên kết quả, như <strong>📖 Trong Tìm hiểu: 2 cho &quot;bãi rác&quot; ›</strong>. Nhấn vào đó để mở Tìm hiểu với những chữ bạn vừa gõ đã được tìm sẵn. Các trang Tri thức địa phương không bao giờ bị trộn lẫn với các tin đăng của Chợ.</li>
+            <li><strong>Nhịp đập:</strong> khi một trang mới được đưa vào Tìm hiểu, Nhịp đập hiện một thẻ nhỏ, <strong>Tri thức địa phương mới</strong>, nhiều nhất mỗi ngày một lần. Nhấn vào đó để mở trang. Xem &quot;Nhịp đập&quot;.</li>
+            <li><strong>Đăng tin:</strong> chọn <strong>📖 Tri thức địa phương</strong> để viết một trang (xem bên dưới). Trong ứng dụng web, đó là một nút trong bảng Bài đăng mới.</li>
+        </ul>
+        <p>Nhấn <strong>Quay lại</strong> để trở về nơi bạn vừa ở.</p>
+        <h2>Tìm một trang</h2>
+        <p>Tìm hiểu được sắp xếp theo chủ đề, không bao giờ theo ngày: 🚨 Khẩn cấp, 🚰 Dịch vụ địa phương, 🚌 Đi lại, 🌿 Trồng trọt và chăn nuôi, ⛑️ Sức khỏe và trợ giúp, 🏞️ Địa điểm và lịch sử và 💡 Nên biết. Mỗi chủ đề hiện tối đa ba trang, những trang giúp được nhiều thành viên nhất đứng đầu; nhấn <strong>Xem tất cả</strong> để xem phần còn lại. Các chip ở trên cùng hiện từng chủ đề một.</p>
+        <p>Gõ vào <strong>Tìm trong Tìm hiểu</strong> để tìm trong tiêu đề, nội dung, địa điểm và thẻ gắn. Nếu không có gì khớp, nhấn <strong>Tìm &quot;…&quot; trong Chợ ›</strong> để tìm ở đó. Trên một trang, nhấn một thẻ gắn để tìm nó trong Tìm hiểu.</p>
+        <p>Trên điện thoại, Tìm hiểu cũng dùng được khi không có kết nối: nó hiện các trang điện thoại của bạn đã có, kèm dòng &quot;Không kết nối được với cộng đồng của bạn; đang hiện những gì chúng tôi đã có.&quot; Ứng dụng web cần có kết nối.</p>
+        <h2>Đọc một trang</h2>
+        <p>Một trang đặt câu trả lời lên trước: chủ đề, tiêu đề và những điều cần biết, rồi <strong>Ở đâu:</strong> nếu trang nói về một địa điểm, các thẻ gắn và ảnh. Dưới <strong>Nguồn</strong> là các trang web nơi bạn có thể kiểm chứng. Mỗi nguồn cho biết nó thuộc trang nào, và mở trong trình duyệt của bạn.</p>
+        <ul>
+            <li><strong>Đã kiểm tra</strong> và một tháng: lần gần nhất chủ sở hữu hoặc quản trị viên xác nhận trang. <strong>Đã kiểm tra hơn một năm trước</strong>, màu hổ phách, nghĩa là hơn một năm nay chưa ai xác nhận.</li>
+            <li><strong>Người viết</strong>: thành viên đã viết trang. Nhấn vào họ để xem hồ sơ. Một trang mà chủ sở hữu hoặc quản trị viên soạn cùng trợ lý AI của họ ghi <strong>Soạn cùng trợ lý từ các nguồn ở trên. Kiểm tra bởi</strong> và tên họ.</li>
+            <li><strong>Viết bằng</strong> và một ngôn ngữ: trang viết bằng ngôn ngữ khác với ngôn ngữ bạn dùng BeanPool.</li>
+            <li><strong>Có thể đã lỗi thời.</strong>, trong một khung màu hổ phách: người viết, chủ sở hữu hoặc quản trị viên cho rằng một phần có thể đã thay đổi. Đọc ghi chú bên dưới, và kiểm tra các nguồn.</li>
+        </ul>
+        <p>Mỗi trang kết thúc bằng cùng một dòng: &quot;Tri thức địa phương do các thành viên viết. Hãy kiểm tra nguồn trước khi dựa vào.&quot;</p>
+        <h2>Điều này hữu ích</h2>
+        <p>Nếu một trang đã giúp bạn, nhấn <strong>👍 Điều này hữu ích</strong>. Nhấn lần nữa để rút lại. Trang cho biết nó đã giúp bao nhiêu thành viên, như <strong>Đã giúp 12</strong>, và không bao giờ cho biết là ai. Bạn không thể nhấn nút này ở trang của chính mình.</p>
+        <h2>Người hướng dẫn địa phương</h2>
+        <p>Một thành viên đã viết 3 trang hiện có trong Tìm hiểu, mỗi trang đã giúp ít nhất 3 thành viên, sẽ có <strong>🗺️ Người hướng dẫn địa phương</strong>: trên dòng <strong>Người viết</strong> của các trang họ viết, và trên hồ sơ của họ. Các trang soạn cùng trợ lý AI không được tính. Danh hiệu này mất đi nếu các trang của họ không còn, hoặc nếu Tìm hiểu bị tắt. Đây chỉ là một lời cảm ơn: nó không mang lại đậu và không cho ai làm thêm điều gì.</p>
+        <h2>Cảm ơn người viết</h2>
+        <p>Bên dưới một trang do người khác viết, nhấn nút có tên của họ, chẳng hạn <strong>🫘 Cảm ơn Ada</strong>. Nút này mở biểu mẫu gửi đậu thông thường của Sổ cái, với người viết đã được chọn và một ghi chú như <strong>Cảm ơn vì “Xe buýt vào thị trấn”</strong> đã được điền sẵn. Thay đổi số lượng hoặc ghi chú, rồi gửi như bất kỳ món quà nào bằng đậu của chính bạn. Không ai khác phải trả gì. Nút này chỉ hiện ở nơi cộng đồng của bạn dùng đậu, và không hiện trên trang soạn cùng trợ lý AI. Xem &quot;Gửi quà tặng&quot;.</p>
+        <h2>Đề xuất một trang</h2>
+        <p>Nhấn <strong>＋ Đề xuất tri thức</strong> ở cuối Tìm hiểu, hoặc chọn <strong>📖 Tri thức địa phương</strong> trong <strong>Đăng tin</strong>. Hãy viết về cách một việc vận hành, nơi cần đến hoặc người cần gọi: không bao giờ viết về một cá nhân riêng tư, và luôn bằng lời của chính bạn.</p>
+        <ul>
+            <li><strong>Tiêu đề</strong> và <strong>Điều cần biết</strong> là bắt buộc: đặt câu trả lời lên trước, rồi đến chi tiết. Chọn một <strong>Chủ đề</strong>.</li>
+            <li><strong>Ở đâu</strong>, các liên kết dưới <strong>Mọi người có thể kiểm chứng điều này ở đâu?</strong> (tối đa 5), thẻ gắn và ảnh là tùy chọn. Chỉ thêm ảnh của chính bạn: nếu không có ảnh, trang hiện một hình theo chủ đề.</li>
+            <li>Nhấn <strong>Gửi cho quản trị viên</strong>. Không ai khác nhìn thấy cho đến khi chủ sở hữu hoặc quản trị viên đã kiểm tra.</li>
+        </ul>
+        <p>Bạn có thể có 3 đề xuất đang chờ cùng lúc, và gửi 5 đề xuất mỗi ngày. Để đề xuất, hồ sơ của bạn cần có tên và ảnh, như khi đăng ở Chợ.</p>
+        <p>Câu trả lời đến với bạn dưới dạng thông báo: <strong>Tri thức địa phương của bạn đã được đưa vào</strong>, hoặc <strong>Tri thức địa phương của bạn chưa được thêm</strong>, kèm lý do và những lời chủ sở hữu hoặc quản trị viên thêm vào. Thông báo không bao giờ nói ai đã trả lời.</p>
+        <h2>Đề xuất của tôi</h2>
+        <p>Khi bạn có đề xuất đang chờ, Tìm hiểu hiện một dòng như <strong>1 đề xuất của bạn đang chờ quản trị viên ›</strong>. Nhấn vào đó để xem <strong>Đề xuất của tôi</strong>: mỗi đề xuất ghi <strong>Mới</strong> hoặc <strong>Sửa</strong> và đã chờ từ khi nào. Nhấn <strong>Rút lại</strong> để thu hồi một đề xuất trước khi nó được trả lời. Các đề xuất đã được trả lời vẫn ở trong danh sách 30 ngày, đánh dấu <strong>Đã thêm</strong> hoặc <strong>Chưa thêm</strong> kèm lý do.</p>
+        <h2>Có gì thay đổi không?</h2>
+        <p>Trên bất kỳ trang nào, nhấn <strong>Có gì thay đổi không? Đề xuất sửa lại</strong>. Hãy nói ở <strong>Điều gì đã thay đổi?</strong> bây giờ có gì khác, như &quot;Bãi rác đóng cửa vào thứ Hai từ tháng Ba&quot;, và đổi chữ nếu bạn muốn, hoặc chỉ gửi ghi chú. Chủ sở hữu hoặc quản trị viên kiểm tra trước: trang giữ nguyên cho đến lúc đó. Mỗi trang bạn có thể có một đề xuất sửa đang chờ. Bạn nhận được tin là <strong>Bản sửa của bạn đã được đưa vào</strong> hoặc <strong>Bản sửa của bạn không được dùng</strong>.</p>
+        <p>Người viết một trang cũng có thể nhấn <strong>Đánh dấu là lỗi thời</strong> và nói lý do. Việc đó đặt khung màu hổ phách lên trang cho đến khi chủ sở hữu hoặc quản trị viên gỡ dấu.</p>
+        <h2>Dành cho chủ sở hữu và quản trị viên</h2>
+        <ul>
+            <li>Những gì bạn tự viết sẽ vào Tìm hiểu ngay: nút ghi <strong>＋ Thêm tri thức địa phương</strong>, rồi <strong>Xuất bản</strong>. Nhịp đập thông báo việc đó.</li>
+            <li><strong>Cần kiểm tra</strong> có trong ứng dụng web: Tìm hiểu hiện một dòng như <strong>3 cần kiểm tra ›</strong>, và chuông báo khi một thành viên đề xuất gì đó. Mở một đề xuất để xem nó như các thành viên sẽ thấy. Với một bản sửa, bạn thấy điều đã thay đổi bên cạnh trang như hiện tại. Rồi <strong>Phê duyệt</strong>, <strong>Chỉnh sửa trước</strong>, hoặc <strong>Không phải trang này</strong> kèm lý do. Phê duyệt một trang mới sẽ thêm nó vào Tìm hiểu và thông báo trong Nhịp đập. Một bản nháp từ trợ lý AI chờ cho đến khi bạn đánh dấu <strong>Tôi đã mở các nguồn và chúng nói đúng như vậy.</strong></li>
+            <li>Trên bất kỳ trang nào: <strong>Chỉnh sửa</strong> đổi ngay, <strong>Vẫn đúng</strong> xác nhận trang như hiện có và đặt <strong>Đã kiểm tra</strong> thành tháng này, còn <strong>Đánh dấu là lỗi thời</strong> hoặc <strong>Gỡ dấu</strong> đặt hoặc bỏ khung màu hổ phách.</li>
+            <li><strong>Cần kiểm tra</strong> cũng liệt kê các trang một năm nay chưa ai xác nhận, dưới <strong>Một năm chưa kiểm tra</strong>.</li>
+            <li>Để gỡ một trang xuống, mở Cài đặt: trong <strong>People &amp; Safety → Triage &amp; Moderation</strong>, chọn <strong>Local knowledge</strong> trong <strong>Type Filter</strong> của danh sách bài đăng rồi xóa.</li>
+        </ul>
+        <p>Trên điện thoại, Cần kiểm tra sẽ có trong bản cập nhật sau: hãy dùng ứng dụng web cho việc này.</p>
+        <h2>Trang có gì không ổn</h2>
+        <p>Nhấn <strong>🚩 Báo cáo</strong> ở cuối trang và chọn lý do, như với mọi bài đăng. Xem &quot;Báo cáo vấn đề&quot;. Những người điều hành cộng đồng của bạn sẽ xem, và chủ sở hữu hoặc quản trị viên có thể gỡ trang xuống.</p>
+        <h2 class="guide-related">Related</h2>
+        <ul class="guide-list">
+            <li><a href="home.html"><strong>Trang chủ</strong><span>Trang chủ là gì, các thẻ hiển thị trên điện thoại và web, cách thêm, di chuyển hoặc xóa thẻ, chọn sở thích và quyền riêng tư khi đăng xuất.</span></a></li>
+            <li><a href="the-pulse.html"><strong>Nhịp đập</strong><span>Những gì hàng xóm chia sẻ ở nơi khác, tập hợp trong một bảng tin duy nhất.</span></a></li>
+            <li><a href="browsing-the-market.html"><strong>Xem qua chợ</strong><span>Tìm Lời đề nghị và Nhu cầu bằng tìm kiếm, bộ lọc và khoảng cách.</span></a></li>
+            <li><a href="reporting.html"><strong>Báo cáo vấn đề</strong><span>Báo cho kiểm duyệt viên cộng đồng về bài đăng, sự kiện, bài đăng Nhịp đập hoặc dự án.</span></a></li>
+            <li><a href="admins-ai-assistants.html"><strong>Khi quản trị viên dùng trợ lý AI</strong><span>Những gì trợ lý AI của chủ sở hữu hay quản trị viên có thể đọc về bạn, những gì không bao giờ thấy và ai nhận được dữ liệu.</span></a></li>
+            <li><a href="gifts.html"><strong>Gửi quà tặng</strong><span>Gửi đậu cho ai đó mà không cần giao dịch trao đổi.</span></a></li>
+        </ul>
+        <p class="guide-foot">The same guide is in the BeanPool app, and works there without a connection: open Settings, then "Help &amp; how it works" under BeanPool. Every other rule, guide and manual is in the <a href="../../help.html">Help Centre</a>. Guide version 9.</p>
+    </main>
+</body>
+</html>

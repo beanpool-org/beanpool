@@ -4,6 +4,7 @@ import { bytesToHex } from '@noble/hashes/utils.js';
 import {
     PUSH_NOTICE_KINDS, PUSH_NOTICE_LIFETIME_SECONDS, PUSH_NOTICE_MARKER, PUSH_NOTICE_TITLE, isPushNoticeId, isPushNoticeKind,
     knockSwitchShown, pushCommunityTag, pushNoticeBytes, pushNoticeWords, verifyPushNotice, type PushNoticeData, type PushNoticeKind,
+    ASKED_PUSH_WORDS, askedPushOn, askedPushSent,
 } from '../push-notice.js';
 import { wordsFor } from '../words.js';
 
@@ -50,12 +51,61 @@ describe('the kinds', () => {
         });
     });
 
+    it('a removal jury is five kinds of its own, landing on Home: seated, seated late, the two reminders and the member answering, each naming nobody (removal jury J2b)', () => {
+        const jury = ['decision.jury', 'decision.jury-late', 'decision.jury-reminder', 'decision.jury-last-day', 'decision.jury-reply'] as const;
+        for (const kind of jury) {
+            expect(isPushNoticeKind(kind)).toBe(true);
+            expect(PUSH_NOTICE_KINDS[kind].tab).toBe('home');
+            // Not the community, the member, the admin or the case: a lock screen is anyone's to read.
+            expect(PUSH_NOTICE_KINDS[kind].body).not.toMatch(/Mullum|admin|paused|remov/i);
+        }
+        expect(pushNoticeWords('decision.jury').body).toBe('You were drawn for a jury in your community. Open BeanPool within three days to serve or step aside.');
+        // A juror seated with less than two days left is told so (JURY_LATE_SEAT_HOURS), and no three-day ask.
+        expect(pushNoticeWords('decision.jury-late').body).toMatch(/less than two days/);
+        expect(pushNoticeWords('decision.jury-late').body).not.toMatch(/three days/);
+        expect(new Set(jury.map((k) => PUSH_NOTICE_KINDS[k].body)).size).toBe(jury.length);
+    });
+
     it('a knock notice lands on People with fixed generic words, and the answer is no push kind (the phone posts it)', () => {
         expect(isPushNoticeKind('community.knock')).toBe(true);
         expect(PUSH_NOTICE_KINDS['community.knock'].tab).toBe('people');
         expect(pushNoticeWords('community.knock')).toEqual({ title: PUSH_NOTICE_TITLE, body: 'Someone asked to join your community.' });
 
         expect(isPushNoticeKind('community.knock-answer')).toBe(false);
+    });
+
+    it('the forum has five kinds of its own (slice F5; F9 the Ask for a Learn page), each opening the Chat tab, each sentence its own, naming nothing', () => {
+        const forum = ['forum.reply', 'forum.mention', 'forum.first-look', 'forum.first-look-answer', 'forum.learn-ask'] as const;
+        for (const kind of forum) {
+            expect(isPushNoticeKind(kind)).toBe(true);
+            expect(PUSH_NOTICE_KINDS[kind].tab).toBe('chats');
+            expect(PUSH_NOTICE_KINDS[kind].body).not.toMatch(/\d|admin|http/i);
+        }
+        expect(new Set(forum.map((k) => PUSH_NOTICE_KINDS[k].body)).size).toBe(forum.length);
+        expect(pushNoticeWords('forum.reply')).toEqual({ title: PUSH_NOTICE_TITLE, body: 'There is a new reply in a topic you follow.' });
+        expect(pushNoticeWords('forum.mention').body).toBe('You were mentioned in the forum.');
+        expect(pushNoticeWords('forum.learn-ask').body).toBe('You were asked to make your answer a Learn page.');
+    });
+
+    it("a neighbour's Need is a kind of its own, landing on the Market, that names nobody and no listing (cold start N3)", () => {
+        expect(isPushNoticeKind('market.asked')).toBe(true);
+        expect(PUSH_NOTICE_KINDS['market.asked'].tab).toBe('market');
+        expect(pushNoticeWords('market.asked')).toEqual({ title: PUSH_NOTICE_TITLE, body: "Someone in your community asked for something you're into." });
+    });
+
+    it('a community sends market.asked only where it is local with Beans on, and an app believes only the features it was told', () => {
+        expect(askedPushSent('local', true)).toBe(true);
+        expect(askedPushSent('global', true)).toBe(false);
+        expect(askedPushSent('local', false)).toBe(false);
+        expect(askedPushSent(undefined, true)).toBe(false);
+        expect(askedPushOn({ askedPush: true })).toBe(true);
+        // A server from before N3 says nothing: no switch, no promise on the card.
+        expect(askedPushOn({})).toBe(false);
+        expect(askedPushOn(null)).toBe(false);
+        expect(askedPushOn({ askedPush: 'true' })).toBe(false);
+        // The card's sentence says what the push does, and the switch is a whole sentence for a screen reader too.
+        expect(ASKED_PUSH_WORDS.interestsNote).toMatch(/tell you when a neighbour asks/);
+        expect(ASKED_PUSH_WORDS.switchLine).toMatch(/once a day/);
     });
 
     it('the "Requests to join" switch shows only where it changes something', () => {

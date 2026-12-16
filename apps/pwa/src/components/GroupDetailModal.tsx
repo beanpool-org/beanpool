@@ -23,11 +23,15 @@ import { AvatarPresetPicker } from './AvatarPresetPicker';
 import { usePictureCrop } from './PictureCropDialog';
 import { buildRosterView } from '../lib/group-roster';
 import { GroupSuccessionPanel } from './GroupSuccessionPanel';
+import { GroupInvitedList } from './GroupInvitedList';
+import { GroupGuestsPanel } from './GuestChats';
 import { GroupDecisions } from './EnterpriseDecisions';
 import { InvitePeopleSheet } from './InvitePeopleSheet';
 import { alreadyInGroup, canInviteToGroup } from '../lib/group-invite';
-import { t, tn, word, type WordKey } from '@beanpool/core';
+import { forumOn, t, tn, word, type WordKey } from '@beanpool/core';
 import { Sentence } from './Sentence';
+import { GroupForumRows } from './forum/ForumLinks';
+import { useCommunityInfo } from '../lib/features';
 
 /** Sentences marked in core, translated here where they are shown. */
 const LINES = { closed: GROUP_CLOSED_NOTE };
@@ -64,6 +68,8 @@ interface Props {
     onPostToGroup?: (group: Group) => void;
     /** "Start a community" on a place circle's card. */
     onStartCommunity?: () => void;
+    /** The forum's rows (slice F9): "Topics about this group", its own section's Topics, a circle's "Talk about it in the forum". */
+    onNavigate?: (tab: string, contextId?: string) => void;
 }
 
 export function GroupDetailModal({
@@ -75,12 +81,16 @@ export function GroupDetailModal({
     onMembershipChanged,
     onPostToGroup,
     onStartCommunity,
+    onNavigate,
 }: Props) {
+    const forumHere = forumOn(useCommunityInfo()?.features) && !!onNavigate;
     const [groupData, setGroupData] = useState<Group | null>(group);
     const [members, setMembers] = useState<GroupMember[]>([]);
     // Where anyone can join in a minute (openMembership) the roster is its members': anyone else is told to join
     // (join_to_see), and sees the count and why, never "Roster (N)" over an empty box (#1939 review N5).
     const [rosterRefused, setRosterRefused] = useState(false);
+    // Counts the times the roster was read, so "Invited, not joined yet" reads again with it (a join moves a person out of it).
+    const [rosterReads, setRosterReads] = useState(0);
     const [loading, setLoading] = useState(false);
     const [actionLoading, setActionLoading] = useState(false);
     const [error, setError] = useState<string | null>(null);
@@ -137,6 +147,7 @@ export function GroupDetailModal({
             const m = await getGroupMembers(group.id);
             setMembers(Array.isArray(m) ? m : []);
             setRosterRefused(false);
+            setRosterReads(n => n + 1);
         } catch (err: any) {
             setRosterRefused(err?.code === 'join_to_see');
             console.warn('[GroupDetail] Failed to load roster:', err);
@@ -366,7 +377,7 @@ export function GroupDetailModal({
                     <button
                         type="button"
                         onClick={onClose}
-                        className="p-1 rounded-lg text-nature-500 hover:text-nature-900 dark:hover:text-white hover:bg-nature-200 dark:hover:bg-nature-800 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500"
+                        className="min-w-[44px] min-h-[44px] w-11 h-11 flex items-center justify-center p-1 rounded-lg text-nature-500 hover:text-nature-900 dark:hover:text-white hover:bg-nature-200 dark:hover:bg-nature-800 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500"
                         aria-label={t('Close')}
                     >
                         ✕
@@ -451,6 +462,7 @@ export function GroupDetailModal({
 
                     {groupData.circle && (
                         <PlaceCircleCard id={groupData.id} circle={groupData.circle} identity={identity} closed={closed} onStart={onStartCommunity}
+                            onTalk={forumHere ? () => { onClose(); onNavigate!('forum-start-community', ''); } : undefined}
                             onChange={circle => setGroupData(g => (g ? { ...g, circle } : g))} />
                     )}
                     {groupDescriptionShown(groupData) && (
@@ -668,7 +680,21 @@ export function GroupDetailModal({
                                 })}
                             </div>
                         )}
+
+                        {/* Under the members: who is invited and has not joined, as this member may see it (the node decides). */}
+                        {isMember && !rosterRefused && !closed && (
+                            <GroupInvitedList
+                                groupId={groupData.id}
+                                myPubkey={myPubkey}
+                                reloadKey={rosterReads}
+                                onChanged={onMembershipChanged}
+                            />
+                        )}
+                        {/* Guests from other communities in the group's chat (G2); a convenor adds one by their card. */}
+                        {isMember && !rosterRefused && !closed && <GroupGuestsPanel groupId={groupData.id} isConvenor={isConvenor} />}
                     </div>
+
+                    {forumHere && <GroupForumRows groupId={groupData.id} onNavigate={(tab, id) => { onClose(); onNavigate!(tab, id); }} />}
 
                     {/* Action Area */}
                     <div className="pt-2 space-y-2">

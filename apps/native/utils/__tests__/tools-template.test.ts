@@ -123,6 +123,8 @@ vi.mock('../canonical-profile', () => ({ getCanonicalAvatar: async () => null })
 // The one store, for real: tool_docs in SQLite (node:sqlite behind expo-sqlite's calls) and photos in a real folder.
 const disk = vi.hoisted(() => ({ dir: '', db: null as any }));
 const posts = vi.hoisted(() => ({ rows: new Map<string, Record<string, unknown>>(), paused: [] as string[], resumed: [] as string[], deals: [] as Array<Record<string, unknown>> }));
+// The node's balance answer, as utils/need-aside.ts reads it for a Need set aside (refreshBalanceFromServer); null: not read.
+const balanceRead = vi.hoisted(() => ({ now: null as unknown, asked: [] as string[] }));
 /**
  * The community's server, for a tool that asks for node-copy (slice T0.4): its tool store as engine/tool-state.ts keeps
  * it, the member's own copies only (the signer is ME). Today's node (S2) unless `sendsDeletedAt` (S2.1) or `refusesOff`
@@ -179,6 +181,7 @@ vi.mock('../db', () => ({
     getPost: async (id: string) => posts.rows.get(id) ?? null,
     getMyPosts: async (pubkey: string) => [...posts.rows.values()].filter((p) => p.author_pubkey === pubkey),
     getMarketplaceTransactions: async (pubkey: string) => posts.deals.filter((d) => d.sellerPublicKey === pubkey || d.buyerPublicKey === pubkey),
+    refreshBalanceFromServer: async (pubkey: string) => { balanceRead.asked.push(pubkey); return balanceRead.now; },
     pausePost: async (id: string) => { posts.paused.push(id); },
     resumePost: async (id: string) => { posts.resumed.push(id); },
     // The app's signed helpers, as the node copy calls them (tools/node-copy.ts), the member's deals as the node answers
@@ -281,7 +284,7 @@ vi.mock('@beanpool/core', async (importOriginal) => {
 import { DatabaseSync } from 'node:sqlite';
 import {
     GARDEN, HOME_CARD_TYPES, TOOLS, pseudoLocalise, setLanguage, toolFixtureProblems, toolHomeCardType, toolManifestProblems, word,
-    type ToolFixtures, type ToolManifest, type ToolScreenProps,
+    type StarterOpening, type ToolFixtures, type ToolManifest, type ToolScreenProps,
 } from '@beanpool/core';
 import { TOOL_APPS, phoneTools, type PhoneTool } from '../../tools/index';
 import { TOOL_DOCS_TABLE, TOOL_SETTINGS_PREFIX } from '../../tools/schema';
@@ -292,8 +295,9 @@ import {
 import { communityKey } from '../../tools/community';
 import { keepToolPhoto, toolPhotoUri } from '../../tools/photos';
 import { hostFor, phoneHost, ungrantedPermissions, type PhoneHostContext } from '../../tools/builder';
-import { composerDraft, openNeedComposer, OFFER_DRAFT_KEY } from '../../tools/doors';
-import { decideDraftOpen } from '../compose-options';
+import { composerDraft, openNeedComposer, openStarterOffer, OFFER_DRAFT_KEY, STARTER_DRAFT_SOURCE } from '../../tools/doors';
+import { clearDraftToolMarker, decideDraftOpen } from '../compose-options';
+import { NEED_ASIDE_KEY } from '../need-aside';
 import { remindersToSchedule, scheduleToolReminders, toolReminderRoute, cancelToolReminders, TOOL_REMINDER_CHANNEL } from '../../tools/reminders';
 import { ToolButton, ToolButtons, ToolChips, ToolEmpty, ToolField, ToolNote, ToolRow, ToolScreen, ToolSection } from '../../tools/ui';
 import { ToolHomeBody, afterModal, backupLine } from '../../tools/frame';
@@ -1496,6 +1500,8 @@ describe("the doors write the composer's own draft (app/new-listing.tsx, map.tsx
         for (const field of restore.match(/\bd\.(\w+)/g)!.map((m) => m.slice(2))) expect(Object.keys(d), field).toContain(field);
         expect(map).toContain("const OFFER_DRAFT_KEY = 'beanpool_offer_draft'");
         expect(d).toMatchObject({ postType: 'offer', postTitle: 'Ladder', postCredits: '3', postPriceType: 'daily', postLat: null, postLng: null, anchorUrl: 'https://mullum.example' });
+        // The composer's two boxes for an Offer priced for each one are in the draft, empty: a tool's fee is never priced each.
+        expect(d).toMatchObject({ postItemCount: '', postItemLot: '' });
         expect(d).not.toHaveProperty('lendable');
         expect(composerDraft('offer', { title: 'x' }, null, [], { kind: 'free', beans: 9 }, NOW)).toMatchObject({ postCredits: '0', postPriceType: 'fixed' });
     });
@@ -1527,6 +1533,150 @@ describe("the doors write the composer's own draft (app/new-listing.tsx, map.tsx
         expect(JSON.parse(store.map.get(OFFER_DRAFT_KEY)!)).toMatchObject({ postType: 'need', postTitle: 'A tent', source: 'tool', tool: 'fixture-kit' });
         expect(decideDraftOpen(JSON.parse(store.map.get(OFFER_DRAFT_KEY)!), 'https://mullum.example')).toBe('open-tool');
         expect(nav.pushed).toHaveLength(2);
+    });
+
+    it('needDoor opens nothing over a Need set aside at the Need door: it says so plainly, and the Offer on its way and the Need both stay', async () => {
+        // The Need door (DESIGN-credit-unlock-offer-fable.md §2.7, review of #3432): a newcomer's Need was refused, it waits
+        // aside (utils/need-aside.ts) and the draft is the Offer they were writing. A second Need would push one of them out.
+        setLanguage('en');
+        const here = store.map.get('beanpool_anchor_url')!;
+        const offer = JSON.stringify({ anchorUrl: here, postType: 'offer', postTitle: 'An hour of help', postDescription: 'My own words' });
+        const aside = JSON.stringify({ anchorUrl: here, form: { postType: 'need', postTitle: 'Borrow a long ladder' }, focus: null, seed: null });
+        store.map.set(OFFER_DRAFT_KEY, offer);
+        store.map.set(NEED_ASIDE_KEY, aside);
+        await openNeedComposer(ME.publicKey, 'fixture-kit', { title: 'A tent' });
+        expect(alerts.said).toEqual(['A Need is already waiting', 'Post your first Offer, and the Need you started comes back to you. Then you can post this one.']);
+        expect(alerts.buttons.map((b) => b.text)).toEqual(['OK']);
+        expect([store.map.get(OFFER_DRAFT_KEY), store.map.get(NEED_ASIDE_KEY), nav.pushed]).toEqual([offer, aside, []]);
+        // Another community's Need set aside stops nothing here: the door opens the Need composer as it always has.
+        store.map.set(NEED_ASIDE_KEY, JSON.stringify({ ...JSON.parse(aside), anchorUrl: 'https://hillside.example' }));
+        store.map.delete(OFFER_DRAFT_KEY);
+        alerts.said.length = 0;
+        await openNeedComposer(ME.publicKey, 'fixture-kit', { title: 'A tent' });
+        expect(alerts.said).toEqual([]);
+        expect(JSON.parse(store.map.get(OFFER_DRAFT_KEY)!)).toMatchObject({ postType: 'need', postTitle: 'A tent', source: 'tool' });
+        expect(nav.pushed).toEqual(['/new-listing?newPost=need']);
+    });
+
+    it('needDoor over a Need set aside that the node takes by now (an Offer of theirs counts, or Beans cover it): says it comes first, and OK opens the form on it', async () => {
+        // The follow-up the FO3 review named (tools/doors.ts:147): "Post your first Offer…" is no longer true once an Offer was
+        // posted elsewhere (a group's form, the web) or Beans paid to them cover the Need. The node's balance answer says so.
+        setLanguage('en');
+        const here = store.map.get('beanpool_anchor_url')!;
+        const offer = JSON.stringify({ anchorUrl: here, postType: 'offer', postTitle: 'An hour of help', postDescription: 'My own words' });
+        const aside = JSON.stringify({ anchorUrl: here, form: { postType: 'need', postTitle: 'Borrow a long ladder', postCredits: '5' }, focus: null, seed: null });
+        for (const read of [{ balance_c: 0, gift: { held_c: 10_000, open: true } }, { balance_c: 500, gift: { held_c: 10_000, open: false } }]) {
+            store.map.set(OFFER_DRAFT_KEY, offer);
+            store.map.set(NEED_ASIDE_KEY, aside);
+            balanceRead.now = read;
+            balanceRead.asked.length = 0;
+            alerts.said.length = 0;
+            nav.pushed.length = 0;
+            await openNeedComposer(ME.publicKey, 'fixture-kit', { title: 'A tent' });
+            expect(balanceRead.asked, 'the node read for this member').toEqual([ME.publicKey]);
+            expect(alerts.said).toEqual(['A Need is already waiting', 'The Need you started can be posted now. Continue it first, then you can post this one.']);
+            // Nothing written or opened until OK; then the form, whose Continue brings that Need back (need-door-set-aside-render).
+            expect([store.map.get(OFFER_DRAFT_KEY), store.map.get(NEED_ASIDE_KEY), nav.pushed]).toEqual([offer, aside, []]);
+            alerts.buttons.find((b) => b.text === 'OK')!.onPress!();
+            expect(nav.pushed).toEqual(['/new-listing?newPost=need']);
+            expect([store.map.get(OFFER_DRAFT_KEY), store.map.get(NEED_ASIDE_KEY)]).toEqual([offer, aside]);
+        }
+        // Too few Beans held, no Offer counting, or no answer: the old line, as before.
+        for (const read of [{ balance_c: 499, gift: { held_c: 10_000, open: false } }, null]) {
+            balanceRead.now = read;
+            alerts.said.length = 0;
+            nav.pushed.length = 0;
+            await openNeedComposer(ME.publicKey, 'fixture-kit', { title: 'A tent' });
+            expect(alerts.said).toEqual(['A Need is already waiting', 'Post your first Offer, and the Need you started comes back to you. Then you can post this one.']);
+            expect(nav.pushed).toEqual([]);
+        }
+        balanceRead.now = null;
+    });
+
+    describe('the "What could you offer?" door (slice O2)', () => {
+        const HOUR: StarterOpening = { title: 'An hour of help', description: 'An extra pair of hands for jobs around the house or yard. Tell me what and when.', category: 'labour', credits: 25, priceType: 'hourly' };
+        beforeEach(() => { store.map.delete(OFFER_DRAFT_KEY); store.map.delete('beanpool_offer_shop_choice'); nav.pushed.length = 0; alerts.said.length = 0; });
+
+        it('writes the composer\'s own draft with the draft\'s words and price, opens the composer without asking, and posts nothing', async () => {
+            expect(await openStarterOffer(HOUR)).toBe(true);
+            const written = JSON.parse(store.map.get(OFFER_DRAFT_KEY)!);
+            expect(written).toMatchObject({
+                postType: 'offer', postCategory: 'labour', postTitle: 'An hour of help', postDescription: HOUR.description,
+                postCredits: '25', postPriceType: 'hourly', postPhotos: [], postLat: null, postLng: null, postReach: 'local',
+                anchorUrl: 'https://mullum.example', source: 'tool', tool: STARTER_DRAFT_SOURCE,
+            });
+            // No photo and no place: the composer asks for both, and Post is the member's tap.
+            expect(decideDraftOpen(written, 'https://mullum.example')).toBe('open-tool');
+            expect(nav.pushed).toEqual(['/new-listing?newPost=offer']);
+            expect(alerts.said).toEqual([]);
+        });
+
+        it('an idea for credit someone gave you carries the photo box\'s helping line (D5), and opened from a listing\'s sheet it comes back there after Post (§2.7)', async () => {
+            const hint = 'Add one photo: you, your garden, your tools, anything that shows it.';
+            expect(await openStarterOffer({ ...HOUR, photoHint: hint })).toBe(true);
+            expect(JSON.parse(store.map.get(OFFER_DRAFT_KEY)!)).toMatchObject({ postPhotoHint: hint, postPhotos: [] });
+            expect(nav.pushed).toEqual(['/new-listing?newPost=offer']);
+            store.map.delete(OFFER_DRAFT_KEY);
+            expect(await openStarterOffer({ ...HOUR, photoHint: hint }, { back: true })).toBe(true);
+            expect(nav.pushed[1]).toEqual({ pathname: '/new-listing', params: { newPost: 'offer', after: 'back' } });
+            // An opening written by hand with no line leaves the line empty: the composer shows only its own.
+            store.map.delete(OFFER_DRAFT_KEY);
+            await openStarterOffer(HOUR);
+            expect(JSON.parse(store.map.get(OFFER_DRAFT_KEY)!)).toMatchObject({ postPhotoHint: '' });
+        });
+
+        it('a free draft opens at 0 (the FREE chip), a paid one with no figure opens with the price box empty so the composer asks', async () => {
+            await openStarterOffer({ ...HOUR, title: 'Lend a tool', category: 'tools', credits: 0, priceType: 'fixed' });
+            expect(JSON.parse(store.map.get(OFFER_DRAFT_KEY)!)).toMatchObject({ postCredits: '0', postPriceType: 'fixed' });
+            // The first draft is now the member's unfinished post (the next pick would ask before replacing it): start clean.
+            store.map.delete(OFFER_DRAFT_KEY);
+            await openStarterOffer({ ...HOUR, credits: null });
+            expect(JSON.parse(store.map.get(OFFER_DRAFT_KEY)!)).toMatchObject({ postCredits: '', postPriceType: 'hourly', postTitle: 'An hour of help' });
+        });
+
+        it('asks before it replaces an unfinished post on the map, and keeping it leaves everything as it was', async () => {
+            setLanguage('en');
+            const unfinished = JSON.stringify({ anchorUrl: 'https://mullum.example', postType: 'offer', postTitle: 'My half-written post' });
+            store.map.set(OFFER_DRAFT_KEY, unfinished);
+            const asked = openStarterOffer(HOUR);
+            await settle(3);
+            expect(alerts.said).toEqual(['Replace your unfinished post?', 'You have an unfinished post on the map. Going on replaces it.']);
+            alerts.buttons.find((b) => b.text === 'Cancel')!.onPress!();
+            expect(await asked).toBe(false);
+            expect([store.map.get(OFFER_DRAFT_KEY), nav.pushed]).toEqual([unfinished, []]);
+            const goOn = openStarterOffer(HOUR);
+            await settle(3);
+            alerts.buttons.find((b) => b.text === 'Go on')!.onPress!();
+            expect(await goOn).toBe(true);
+            expect(JSON.parse(store.map.get(OFFER_DRAFT_KEY)!)).toMatchObject({ postTitle: 'An hour of help', tool: STARTER_DRAFT_SOURCE });
+            expect(nav.pushed).toEqual(['/new-listing?newPost=offer']);
+        });
+
+        it('a starter draft the composer never opened (it stopped at "Finish your profile first") is replaced by the next pick without asking; one the member has opened is theirs and is asked about', async () => {
+            setLanguage('en');
+            await openStarterOffer(HOUR);
+            const unopened = JSON.parse(store.map.get(OFFER_DRAFT_KEY)!);
+            expect(unopened).toMatchObject({ source: 'tool', tool: STARTER_DRAFT_SOURCE });
+            // Back on Home after the profile: another pick, nothing asked.
+            alerts.said.length = 0;
+            await openStarterOffer({ ...HOUR, title: 'Lend a tool', category: 'tools', credits: 0, priceType: 'fixed' });
+            expect(alerts.said).toEqual([]);
+            expect(JSON.parse(store.map.get(OFFER_DRAFT_KEY)!)).toMatchObject({ postTitle: 'Lend a tool', tool: STARTER_DRAFT_SOURCE });
+            // The composer opened it (the marker is cleared as it does, and the member's edits are saved): now it is theirs.
+            store.map.set(OFFER_DRAFT_KEY, JSON.stringify({ ...clearDraftToolMarker(unopened), postTitle: 'An hour of help in my own words' }));
+            const asked = openStarterOffer(HOUR);
+            await settle(3);
+            expect(alerts.said).toEqual(['Replace your unfinished post?', 'You have an unfinished post on the map. Going on replaces it.']);
+            alerts.buttons.find((b) => b.text === 'Cancel')!.onPress!();
+            expect(await asked).toBe(false);
+            expect(JSON.parse(store.map.get(OFFER_DRAFT_KEY)!)).toMatchObject({ postTitle: 'An hour of help in my own words' });
+        });
+
+        it('forgets a "Put this in your shop" choice an earlier List sheet left: this is not that Offer', async () => {
+            store.map.set('beanpool_offer_shop_choice', JSON.stringify({ anchorUrl: 'https://mullum.example', title: 'Ladder', savedAt: NOW }));
+            await openStarterOffer(HOUR);
+            expect(store.map.has('beanpool_offer_shop_choice')).toBe(false);
+        });
     });
 });
 

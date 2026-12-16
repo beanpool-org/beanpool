@@ -3,7 +3,10 @@
  * Generates the member-facing facts from `features` (+ `door`), the Home summary line,
  * and handles an old node that says nothing (produces no line).
  */
-import { formatCount, t, word } from './words.js';
+import { formatCount, formatDate, t, tn, word } from './words.js';
+import { formatHundredths } from './hundredths.js';
+import { removalDeciderLine } from './jury-card.js';
+import { CREDIT_SIGHT_WORDS } from './credit-sight.js';
 
 export interface CommunityShapeFeatures {
     beans?: boolean;
@@ -19,7 +22,44 @@ export interface CommunityShapeFeatures {
     autoMute?: boolean;
     dmRequests?: boolean;
     knownFloor?: number;
+    /** The rule's two lines, beside the floor (S1): absent from a node older than the rule, which then draws no rule line. */
+    debtLinePct?: number;
+    quietDays?: number;
     showcase?: boolean;
+    /**
+     * Who decides a removal (server config/removal-decider.ts): to members, from a node that has the rule (slice J3). A
+     * member's answer says it beside its `features`, never in them: shapeFeaturesOf puts it here for the sheet.
+     */
+    removalDecider?: 'automatic' | 'everyone' | 'jury';
+}
+
+/**
+ * The features "How this community works" reads from a member's own answer (GET /api/community/me or GET /api/home): its
+ * `features`, with who decides a removal, which the answer says BESIDE them (server config/features-for.ts
+ * removalDeciderFor, slice J3): `features` stays the node's own set for every reader, and the rule is told to members
+ * only. One of the three rules, or none. Undefined when the answer has no features (an older node, or none yet).
+ */
+export function shapeFeaturesOf<F extends object>(
+    answer: { features?: F | null; removalDecider?: unknown } | null | undefined,
+): (F & Pick<CommunityShapeFeatures, 'removalDecider'>) | undefined {
+    const features = answer?.features;
+    if (!features || typeof features !== 'object') return undefined;
+    const rule = answer.removalDecider;
+    return rule === 'automatic' || rule === 'everyone' || rule === 'jury'
+        ? { ...features, removalDecider: rule }
+        : (features as F & Pick<CommunityShapeFeatures, 'removalDecider'>);
+}
+
+/** A known community's two lines, as the owner set them. */
+export interface KnownRuleLines {
+    debtLinePct?: number;
+    quietDays?: number;
+}
+
+/** A tightened line's date while it waits (GET /api/community/known-rule). Null: it applies now. */
+export interface WaitingLines extends KnownRuleLines {
+    debtLineFrom?: string | null;
+    quietDaysFrom?: string | null;
 }
 
 /**
@@ -52,6 +92,16 @@ export const COMMUNITY_SHAPE_CARD_WORDS = {
     beansOnLine: word('**Beans:** on — trades, credit and the Commons'),
     beansOffLine: word('**Beans:** off — no prices, no credit here'),
     knownFloorLine: word('**Confirmed members** can owe up to {amount} Beans (the known floor)'),
+    // The rule (DESIGN-balance-rule-fable.md §2), reworded beside the sentence that every giver sees each balance
+    // (DESIGN-credit-list-amend-fable.md §5.3, F7): the list itself, its two settings and the 14-day wait are untouched.
+    // "Half" when the line is 50, as the design's Q-D; {days} is "60 days" in the language's own plural, so each line is
+    // one sentence to translate however long the gap. {days} is since the last sale, never how long the debit has lasted:
+    // nothing records when a debit began (openExceptions), so a member who has bought and not sold is listed from their
+    // first Bean of debit, and no wording may promise them a wait.
+    listLineHalf: word("The admins also keep a list of confirmed members who owe more than half their credit line, or are in debit and haven't made a sale for {days}."),
+    listLinePct: word("The admins also keep a list of confirmed members who owe more than {pct}% of their credit line, or are in debit and haven't made a sale for {days}."),
+    debtLineFrom: word('The line of {pct}% applies from {date}.'),
+    quietDaysFrom: word('The line of {days} applies from {date}.'),
     dmRequestsOnLine: word('**Messages:** a first message from someone new waits until you accept it'),
     dmRequestsOffLine: word('**Messages:** arrive straight away'),
     decisionsOnLine: word('**Decisions:** members vote; anyone who has completed a trade, and the admins, can propose'),
@@ -81,12 +131,72 @@ export function isOldNodeWithoutShape(features: CommunityShapeFeatures | null | 
         && features.privatePreview === undefined;
 }
 
+/** "60 days", in the language's own plural. */
+function daysWords(n: number): string {
+    return tn(n, '{n} days', '{n} days', { n: formatCount(n) });
+}
+
+/**
+ * The sentence that tells every member who sees their balance and credit line (DESIGN-credit-list-amend-fable.md §5.3), or
+ * null: drawn on the join screen and "How this community works" on a node with Beans that says so (`beans: true` in its
+ * features, `creditSight: true` in its known-rule answer). Never on global, where Beans are off.
+ */
+export function creditSightLine(on: boolean | null | undefined): string | null {
+    return on === true ? t(CREDIT_SIGHT_WORDS.told) : null;
+}
+
+/**
+ * The rule in the community's own numbers, on the join screen, "How this community works" and the doors into a known
+ * community; null from a node that doesn't state both lines, which draws no rule line (DESIGN-balance-rule-fable.md §2,
+ * §5). It reads "The admins also keep a list…", so where the node says givers see balances (`creditSight`) the sentence
+ * that says so comes first, in the same line, and a door that draws this line alone draws both.
+ */
+export function knownRuleLine(lines: (KnownRuleLines & { creditSight?: boolean }) | null | undefined): string | null {
+    const pct = lines?.debtLinePct;
+    const quiet = lines?.quietDays;
+    if (typeof pct !== 'number' || typeof quiet !== 'number') return null;
+    const days = daysWords(quiet);
+    const list = pct === 50
+        ? t(COMMUNITY_SHAPE_CARD_WORDS.listLineHalf, { days })
+        : t(COMMUNITY_SHAPE_CARD_WORDS.listLinePct, { pct: formatCount(pct), days });
+    const told = creditSightLine(lines?.creditSight);
+    return told ? `${told} ${list}` : list;
+}
+
+/**
+ * The join screen's lines: in a known community the floor, then the rule that comes with it (both or neither: a floor
+ * alone isn't the rule); on any other node that says givers see balances, that sentence alone.
+ */
+export function joinRuleLines(rule: KnownRuleLines & { knownFloor?: number; creditSight?: boolean } | null | undefined): string[] {
+    const line = knownRuleLine(rule);
+    if (line && typeof rule?.knownFloor === 'number') {
+        return [t('**Confirmed members** can owe up to {amount} Beans (the known floor)', { amount: formatHundredths(rule.knownFloor) }), line];
+    }
+    const told = creditSightLine(rule?.creditSight);
+    return told ? [told] : [];
+}
+
+/** "The line of 30% applies from 16 November.", one per line waiting out its notice (design §4). */
+export function waitingLineSentences(rule: WaitingLines | null | undefined): string[] {
+    const on = (iso: string | null | undefined) => {
+        const at = iso ? Date.parse(iso) : NaN;
+        return Number.isFinite(at) ? formatDate(new Date(at), 'day-month', { width: 'long' }) : null;
+    };
+    const debt = on(rule?.debtLineFrom);
+    const quiet = on(rule?.quietDaysFrom);
+    const lines: string[] = [];
+    if (debt && typeof rule?.debtLinePct === 'number') lines.push(t(COMMUNITY_SHAPE_CARD_WORDS.debtLineFrom, { pct: formatCount(rule.debtLinePct), date: debt }));
+    if (quiet && typeof rule?.quietDays === 'number') lines.push(t(COMMUNITY_SHAPE_CARD_WORDS.quietDaysFrom, { days: daysWords(rule.quietDays), date: quiet }));
+    return lines;
+}
+
 /**
  * The full list of member-facing community facts (design §4.2 Table 4.2).
  * One line per fact; only facts that are true are drawn; nothing is drawn as locked.
- * An old node that says nothing returns an empty array.
+ * An old node that says nothing returns an empty array. `waiting`: GET /api/community/known-rule's answer, for the date
+ * on a tightened line; `features` carries no dates.
  */
-export function communityShapeLines(features: CommunityShapeFeatures | null | undefined): string[] {
+export function communityShapeLines(features: CommunityShapeFeatures | null | undefined, waiting?: WaitingLines | null): string[] {
     if (isOldNodeWithoutShape(features)) return [];
 
     const lines: string[] = [];
@@ -129,9 +239,17 @@ export function communityShapeLines(features: CommunityShapeFeatures | null | un
         lines.push(t('**Beans:** on — trades, credit and the Commons'));
     }
 
+    // 3b. Who sees each member's balance and credit line (DESIGN-credit-list-amend-fable.md §5.3): every node with Beans on.
+    // In a known community the rule line below carries it, first, so it is said once.
+    const givers = features?.beans === true;
+    const known = typeof features?.knownFloor === 'number' ? knownRuleLine({ ...features, creditSight: givers }) : null;
+    const told = known ? null : creditSightLine(givers);
+    if (told) lines.push(told);
+
     // 4. Known floor (only drawn when present, i.e. dial and beans are on)
     if (typeof features?.knownFloor === 'number') {
-        lines.push(t('**Confirmed members** can owe up to {amount} Beans (the known floor)', { amount: formatCount(features.knownFloor) }));
+        lines.push(t('**Confirmed members** can owe up to {amount} Beans (the known floor)', { amount: formatHundredths(features.knownFloor) }));
+        if (known) lines.push(known, ...waitingLineSentences(waiting));
     }
 
     // 5. Messages / dmRequests
@@ -147,6 +265,11 @@ export function communityShapeLines(features: CommunityShapeFeatures | null | un
     } else if (features?.decisions === false || features?.openJoin || features?.door === 'open') {
         lines.push(t('**Decisions:** off — the moderators look after this community'));
     }
+
+    // 6b. Who decides a removal, under Decisions while they are on (only from a node that says, to a member)
+    const decisionsOn = features?.decisions === true || (features?.decisions === undefined && !features?.openJoin && features?.door !== 'open');
+    const removals = decisionsOn ? removalDeciderLine(features) : null;
+    if (removals) lines.push(removals);
 
     // 7. Probation (only drawn when on)
     if (features?.probation === true) {

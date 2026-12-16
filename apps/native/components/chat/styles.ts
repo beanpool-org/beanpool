@@ -15,6 +15,15 @@ export const CHAT_INPUT_MIN_HEIGHT = 40;
 export const CHAT_INPUT_MAX_HEIGHT = 100;
 /** paddingTop + paddingBottom inside the composer: onContentSizeChange reports the text height only. */
 export const CHAT_INPUT_V_PADDING = 16;
+/** The margin over and under each line's row, inside its cell in the thread. */
+export const CHAT_ROW_MARGIN = 2;
+/** How far a line's emoji row is set past its row: over it (top) or, opened near the screen's top, under it (bottom). */
+export const CHAT_EMOJI_ROW_OFFSET = 45;
+/**
+ * How far the emoji row reaches past its line's cell in the thread. It is drawn outside the cell (absolutely positioned), so the
+ * cell's measured height leaves it out; the thread counts it as part of the line's menu (ChatMessageList, chatLineInView).
+ */
+export const CHAT_EMOJI_ROW_PAST_CELL = CHAT_EMOJI_ROW_OFFSET - CHAT_ROW_MARGIN;
 
 export const makeChatStyles = ({ theme, colors }: ThemeContextType) => StyleSheet.create({
     // Inverted list: the container's TOP edge renders at the visual bottom, so paddingTop is the gap above
@@ -25,7 +34,7 @@ export const makeChatStyles = ({ theme, colors }: ThemeContextType) => StyleShee
     daySeparatorPill: { backgroundColor: colors.chat.daySeparatorBg, paddingHorizontal: 12, paddingVertical: 4, borderRadius: 12 },
     daySeparatorText: { fontSize: 11, fontWeight: '600', color: colors.text.secondary },
 
-    messageRowContainer: { width: '100%', marginVertical: 2, position: 'relative' },
+    messageRowContainer: { width: '100%', marginVertical: CHAT_ROW_MARGIN, position: 'relative' },
     messageRowMe: { alignItems: 'flex-end' },
     messageRowOther: { alignItems: 'flex-start' },
     messageBubble: { maxWidth: '80%', paddingVertical: 6, paddingHorizontal: 10, borderRadius: 12 },
@@ -58,6 +67,14 @@ export const makeChatStyles = ({ theme, colors }: ThemeContextType) => StyleShee
     systemActionBtn: { flexDirection: 'row', alignItems: 'center', marginTop: 8, backgroundColor: colors.surface.card, paddingHorizontal: 12, paddingVertical: 6, borderRadius: 12, borderWidth: 1, borderColor: colors.brand.primary },
     systemActionText: { color: colors.brand.primary, fontWeight: '700', fontSize: 12 },
 
+    /**
+     * A line with its round buttons beside it (ChatMessageRow): they wrap to a line of their own, under it, when the two don't
+     * fit. Mine come first in the row (left of my line), so my row wraps in reverse to put them under it too: never between my
+     * line and the one over it, and never under the emoji row, which opens over the line. Their line (32 dp and the 6-dp gap)
+     * counts in the DM's room for an open line and its menu (utils/chat-column-fit CHAT_MENU_ROOM).
+     */
+    lineRow: { flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', rowGap: 6, maxWidth: '85%' },
+    lineRowMe: { justifyContent: 'flex-end', flexWrap: 'wrap-reverse' },
     actionButtonsContainer: { flexDirection: 'row', gap: 6, alignItems: 'center' },
     actionButtonsMe: { marginRight: 8 },
     actionButtonsOther: { marginLeft: 8 },
@@ -83,6 +100,12 @@ export const makeChatStyles = ({ theme, colors }: ThemeContextType) => StyleShee
         borderRadius: 22, borderWidth: 1, borderColor: colors.border.default, backgroundColor: colors.surface.card, maxWidth: '85%',
     },
     reportLineText: { fontSize: 14, fontWeight: '600', color: colors.text.body, flexShrink: 1 },
+    // "Copy message" under a line, the same shape as Report's: a 44dp target of its own, so it never crowds the bubble at 320dp.
+    copyLineButton: {
+        flexDirection: 'row', alignItems: 'center', gap: 6, minHeight: 44, marginTop: 4, paddingHorizontal: 14,
+        borderRadius: 22, borderWidth: 1, borderColor: colors.border.default, backgroundColor: colors.surface.card, maxWidth: '85%',
+    },
+    copyLineText: { fontSize: 14, fontWeight: '600', color: colors.text.body, flexShrink: 1 },
     editClosedText: {
         fontSize: 11,
         lineHeight: 14,
@@ -90,7 +113,7 @@ export const makeChatStyles = ({ theme, colors }: ThemeContextType) => StyleShee
     },
 
     reactionPickerContainer: {
-        position: 'absolute', top: -45, backgroundColor: colors.text.body, borderRadius: 24,
+        position: 'absolute', top: -CHAT_EMOJI_ROW_OFFSET, backgroundColor: colors.text.body, borderRadius: 24,
         paddingHorizontal: 12, paddingVertical: 6, flexDirection: 'row', alignItems: 'center',
         shadowColor: '#000', shadowOffset: { width: 0, height: 4 }, shadowOpacity: 0.3, shadowRadius: 4,
         elevation: 8, zIndex: 100, gap: 10,

@@ -1,13 +1,13 @@
 import { Tabs, ErrorBoundary } from 'expo-router';
 export { ErrorBoundary };
-import { StatusBar } from 'expo-status-bar';
+import { ScreenStatusBar } from '../../components/ScreenStatusBar';
 import { GlobalHeader, HEADER_ROW_HEIGHT } from '../../components/GlobalHeader';
 import { View, Text, Platform, DeviceEventEmitter, AppState, type AppStateStatus } from 'react-native';
 import { useState, useEffect, useRef, useCallback } from 'react';
 import { useIdentity } from '../IdentityContext';
 import { usePathname, router } from 'expo-router';
 import { useMemo } from 'react';
-import { dealsNeedingMe, helpSheetFor, messageBackstopDue, MESSAGE_BACKSTOP_TICK_MS, phoneHelpKey, tourStepForTab, tourSteps as coreTourSteps, word } from '@beanpool/core';
+import { FORUM_HOME_WORDS, dealsNeedingMe, forumOn, helpSheetFor, isOthersListingDoorbell, messageBackstopDue, MESSAGE_BACKSTOP_TICK_MS, phoneHelpKey, tourStepForTab, tourSteps as coreTourSteps, welcomeTileLines, word } from '@beanpool/core';
 import { webSocketAliveSince } from '../../services/ws-client';
 import { useWords } from '../../components/LanguageProvider';
 import { TourBar, tourSceneInset } from '../../components/TourBar';
@@ -22,8 +22,12 @@ import { useTheme } from '../ThemeContext';
 import { useNodeStatus } from '../NodeStatusContext';
 import { withJitter } from '../../utils/jitter';
 import { fetchNodeProfile, getCachedNodeProfile, hiddenTabsFor, type HideableTab } from '../../utils/node-profile';
+import { useVisitorForum } from '../../utils/forum-public';
 import { UNKNOWN_NODE_PROFILE, anchorRead, profileArrived, type AnchoredNodeProfile } from '../../utils/node-profile-anchor';
 import { keepCommunityIdentity } from '../../utils/address-follow';
+import { verifyAddressInUse } from '../../utils/address-verify';
+import { HallBanner } from '../../components/HallBanner';
+import { marketTabLit } from '../../utils/pulse-door';
 
 /** Each tour step's tab as a route, written out so every link into the app is checked (deep-links-resolve.test.ts). */
 const TOUR_ROUTES: Record<string, '/(tabs)' | '/(tabs)/market' | '/(tabs)/map' | '/(tabs)/chats' | '/(tabs)/projects' | '/(tabs)/ledger'> = {
@@ -153,7 +157,6 @@ export default function TabLayout() {
     }, []);
     const [unread, setUnread] = useState(0);
     const [dealsCount, setDealsCount] = useState(0);
-    const [needsBackup, setNeedsBackup] = useState(false);
     // When the last network read of the messages started (the doorbell's 10 s gap), and when the last read that worked
     // and the last that failed started: only one that worked counts for the backstop (review of #2558).
     const lastNetSyncAtRef = useRef(0);
@@ -169,6 +172,9 @@ export default function TabLayout() {
     const [strip, setStrip] = useState<AnchoredNodeProfile>(UNKNOWN_NODE_PROFILE);
     const stripReadFor = useRef<string | null | undefined>(undefined);
     const hiddenTabs: HideableTab[] = hiddenTabsFor(strip.profile?.features);
+    // A visitor on the global community (a guest there, with a key or none): the Forum, read only, in Chat's place (slice F7;
+    // Talk is an account's). Asked again for each community the strip is read for.
+    const visitorForum = useVisitorForum(strip.profile);
     useEffect(() => {
         // No `cancelled`: an answer is kept only while the phone is still on the community it is for, so one still
         // out when the screen changes lands as it should, and one for the community before never does.
@@ -185,6 +191,9 @@ export default function TabLayout() {
             // Who the community is at this address, kept the first time it answers here, before any move to follow is on
             // offer (utils/address-follow.ts keepCommunityIdentity): once per address, and the strip doesn't wait for it.
             if (fresh) keepCommunityIdentity(url).catch(() => {});
+            // Its addresses verified, and followed by itself (utils/address-verify.ts, addresses S4): at most hourly while
+            // the address in use answers, and the strip doesn't wait for it.
+            verifyAddressInUse().catch(() => {});
             // Nothing known of it (offline, and no copy yet): read it again at the next screen change rather than
             // show Commons and Ledger for the rest of the session. Only while the phone is still on it.
             if (!cached && !fresh && stripReadFor.current === url) stripReadFor.current = undefined;
@@ -194,24 +203,6 @@ export default function TabLayout() {
     useEffect(() => {
         if (!identity?.publicKey) return;
 
-        const checkBackup = async () => {
-            try {
-                const backedUp = await AsyncStorage.getItem('beanpool_identity_backed_up');
-                if (backedUp !== 'true') {
-                    // Check if identity is older than 24 hours
-                    const createdAt = new Date(identity.createdAt).getTime();
-                    const now = new Date().getTime();
-                    if (now - createdAt > 24 * 60 * 60 * 1000) {
-                        setNeedsBackup(true);
-                    } else {
-                        setNeedsBackup(false);
-                    }
-                } else {
-                    setNeedsBackup(false);
-                }
-            } catch (e) {}
-        };
-        checkBackup();
         // Badge math is all local reads and safe to run often. syncMessages is NOT:
         // it hits the network and takes the DB write lock per changed conversation,
         // and running it here every 5s (this layout stays mounted under pushed
@@ -302,7 +293,9 @@ export default function TabLayout() {
                 if (lastReadOkAtRef.current <= lastDoorbellAt) readForDoorbell();
             }, DOORBELL_READ_GAP_MS - sinceRead + 1);
         };
-        const wsSub = DeviceEventEmitter.addListener('ws_activity', () => {
+        // A new listing by someone else changes no chat and no unread count: it reads nothing here (core isOthersListingDoorbell).
+        const wsSub = DeviceEventEmitter.addListener('ws_activity', (data?: unknown) => {
+            if (isOthersListingDoorbell(data, identity.publicKey)) return;
             lastDoorbellAt = Date.now();
             readForDoorbell();
         });
@@ -327,7 +320,9 @@ export default function TabLayout() {
     const guide = useGuide();
     const isGlobal = strip.profile?.profile === 'global';
     const moneyShown = !hiddenTabs.includes('ledger');
-    const steps = useMemo(() => coreTourSteps('phone', { global: isGlobal, beans: moneyShown }), [isGlobal, moneyShown]);
+    // Where the forum is on, the Chat step names both sides of the tab's Chats · Forum switch (core tourSteps).
+    const forumShown = forumOn(strip.profile?.features);
+    const steps = useMemo(() => coreTourSteps('phone', { global: isGlobal, beans: moneyShown, forum: forumShown }), [isGlobal, moneyShown, forumShown]);
     const tourRunning = !!tour && !!identity && tour.publicKey === identity.publicKey;
     const tourIndex = tour ? Math.min(tour.step, steps.length - 1) : 0;
     const tourTab = tourRunning ? steps[tourIndex]?.tab ?? null : null;
@@ -365,8 +360,10 @@ export default function TabLayout() {
     return (
         <View style={{ flex: 1 }}>
             {/* Tab screens always sit under the dark-green vine header, so the status-bar
-                text must be light regardless of the app's light/dark theme. */}
-            <StatusBar style="light" />
+                text must be light regardless of the app's light/dark theme. Only while the tabs
+                can be seen: a screen opened over them that sets no bar of its own reads the root
+                layout's, by theme, not this one (components/ScreenStatusBar.tsx; WALK 3 phone). */}
+            <ScreenStatusBar style="light" />
             {/* EXPERIMENT (feat/top-tabs): tab bar moved to the top, UNDER the brand band.
                 A top tab bar renders before the screen container, so a per-screen `header`
                 would land above the tabs. Rendering GlobalHeader here instead keeps the
@@ -381,6 +378,8 @@ export default function TabLayout() {
             <View style={isMapScreen ? { height: measuredHeaderHeight } : undefined}>
                 <GlobalHeader onMeasure={onHeaderMeasure} />
             </View>
+            {/* Lights-out H2: on the hall laptop, the record's age (components/HallBanner.tsx). Nothing otherwise. */}
+            <HallBanner />
             <View style={{ flex: 1, marginBottom: tourSceneInset(tourRunning, tourBarHeight) }} testID="tab-scenes">
             <Tabs backBehavior="none" screenOptions={{
                 tabBarPosition: 'top',
@@ -426,7 +425,11 @@ export default function TabLayout() {
                         title: t(TAB.market),
                         tabBarAccessibilityLabel: t(TAB.market),
                         tabBarButtonTestID: 'tab-market',
-                        tabBarIcon: ({ focused, color }) => <TabItem label={t(TAB.market)} icon="🤝" focused={focused} color={color} count={dealsCount} />
+                        // Lit while the Pulse is open too: its door is at the top of the Market (utils/pulse-door.ts).
+                        tabBarIcon: ({ focused, color }) => {
+                            const lit = marketTabLit(focused, pathname);
+                            return <TabItem label={t(TAB.market)} icon="🤝" focused={lit} color={lit ? colors.accent.primary : color} count={dealsCount} />;
+                        }
                     }}
                 />
                 <Tabs.Screen
@@ -444,10 +447,22 @@ export default function TabLayout() {
                 <Tabs.Screen
                     name="chats"
                     options={{
+                        ...(visitorForum ? { href: null } : {}),
                         title: t(TAB.chats),
                         tabBarAccessibilityLabel: t(TAB.chats),
                         tabBarButtonTestID: 'tab-talk',
                         tabBarIcon: ({ focused, color }) => <TabItem label={t(TAB.chats)} icon="💬" focused={focused} color={color} count={unread} />
+                    }}
+                />
+                {/* The visitors' Forum (slice F7): in the bar only for a visitor on the global community, in Chat's place. */}
+                <Tabs.Screen
+                    name="visitor-forum"
+                    options={{
+                        ...(visitorForum ? {} : { href: null }),
+                        title: t(FORUM_HOME_WORDS.name),
+                        tabBarAccessibilityLabel: t(FORUM_HOME_WORDS.name),
+                        tabBarButtonTestID: 'tab-forum',
+                        tabBarIcon: ({ focused, color }) => <TabItem label={t(FORUM_HOME_WORDS.name)} icon="💬" focused={focused} color={color} />
                     }}
                 />
                 {/* Still a route: GlobalHeader and public-profile deep-link here with a `view`
@@ -503,9 +518,6 @@ export default function TabLayout() {
                                 icon="⚙️"
                                 focused={focused}
                                 color={color}
-                                badge={needsBackup ? (
-                                    <View style={{ position: 'absolute', top: 4, right: '30%', backgroundColor: colors.feedback.danger.solid, width: 14, height: 14, borderRadius: 7, borderWidth: 1.5, borderColor: colors.surface.app }} />
-                                ) : null}
                             />
                         )
                     }} 
@@ -516,7 +528,6 @@ export default function TabLayout() {
                 <TourBar
                     steps={steps}
                     index={tourIndex}
-                    home={tourHomeNow}
                     colors={colors}
                     bottomInset={insets.bottom}
                     onHeight={setTourBarHeight}
@@ -530,6 +541,8 @@ export default function TabLayout() {
                 sheet={helpWords}
                 tourOpen={tourRunning}
                 canTour={!!identity && !!tourHomeNow}
+                // A member's: the Home tile's words for this community (Beans on or off, global's own lines), DESIGN-onboarding-home-landing §4.2.
+                welcome={identity ? welcomeTileLines({ profile: isGlobal ? 'global' : 'local', beans: strip.profile?.features?.beans !== false }) : null}
                 colors={colors}
                 onClose={() => setHelpOpen(false)}
                 onReadPage={() => {

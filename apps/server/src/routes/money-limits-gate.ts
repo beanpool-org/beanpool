@@ -14,6 +14,10 @@
  * What each counts (P payment, with who it pays; R marketplace request; L pledge change):
  *   POST /api/ledger/transfer                               P to `to`                       the sender
  *   POST /api/marketplace/posts/accept                      P to the seller, R              the buyer (a one-step buy of an offer)
+ *   POST /api/marketplace/posts/pay-now                     P to the seller, R              the buyer (Pay now: a one-step buy
+ *                                                                                           of an offer priced for each one,
+ *                                                                                           released at once); nothing for a
+ *                                                                                           retry whose request id is answered
  *   POST /api/marketplace/posts/request                     P to the seller on an offer, R  the one asking: on an offer the
  *                                                                                           buyer, whose Beans go into escrow
  *                                                                                           when the seller says yes (the
@@ -26,6 +30,11 @@
  *                                                           author's own need
  *   POST /api/(treasury|enterprise)/:id/approve             R, and P to the helper on its   the enterprise, and the
  *                                                           need                            keeper's enterprise work
+ *   POST /api/treasury/:id/take-up                          P to the seller, R              the enterprise, and the
+ *                                                                                           keeper's enterprise work (a
+ *                                                                                           one-step buy of a member's offer
+ *                                                                                           for it); nothing for a retry
+ *                                                                                           whose request id is answered
  *   POST /api/(treasury|enterprise)/:id/sweep               P (to the Commons: nobody new)  the enterprise, and the
  *                                                                                           keeper's enterprise work
  *   POST /api/(treasury|enterprise)/:id/pledge              L, and P when it is a crowdfund the member (pledges are a
@@ -37,6 +46,9 @@
  *   POST .../release, .../pledge/release, .../backing/release, DELETE .../pledge, .../backing
  *                                                           L                               the member
  *   POST /api/crowdfund/projects/:id/pledge                 P (into its escrow), L          the member
+ *   POST /api/bills/:id/pay                                 P to the bill's sender          the payer (engine/bills.ts); nothing
+ *                                                                                           for a bill not waiting on them, so a
+ *                                                                                           retry of one paid counts nothing
  *   POST /api/federation/purchase, /api/federation/commission: checked in the route itself, just before the settlement
  *     escrows the Beans (a purchase: the buyer; a commission: the link's enterprise, known only once the route has found
  *     the listing's link, and the keeper's enterprise work), and counted from the settlements row that escrow writes (a
@@ -65,7 +77,9 @@ import { canOperateTreasury } from '../state-engine.js';
 import { db } from '../db/db.js';
 import { getNodeRole } from '../config/node-role.js';
 import { admitMoneyActs, assertMoneyActsAllowed, MoneyLimitError, type MoneyAct, type MoneyActHold, type MoneyActsCheck } from '../engine/money-limits.js';
-import { pledgeDispatchKind } from './treasury.js';
+import { pledgeDispatchKind, TAKE_UP_ROUTE } from './treasury.js';
+import { PAY_NOW_ROUTE } from './marketplace.js';
+import { positiveHundredthsOf } from '../money-body.js';
 
 /** The account whose acts they are, and `keeper` when that is an enterprise the signer keeps (their enterprise work). */
 type Plan = { account: string; keeper?: string; acts: MoneyAct[] } | null;
@@ -106,7 +120,7 @@ export function enterpriseActingFor(actor: string | null | undefined, path: stri
 function listing(postId: unknown): { author: string; type: string } | null {
     const id = str(postId);
     if (!id) return null;
-    return (db.prepare('SELECT author_pubkey AS author, type FROM posts WHERE id = ? AND shown_from_host IS NULL').get(id) as { author: string; type: string } | undefined) ?? null;
+    return (db.prepare("SELECT author_pubkey AS author, type FROM posts WHERE id = ? AND shown_from_host IS NULL AND type != 'knowledge'").get(id) as { author: string; type: string } | undefined) ?? null;
 }
 
 /**
@@ -144,6 +158,15 @@ export const MONEY_ROUTES: readonly MoneyRoute[] = [
         plan: (actor, _m, b) => ({ account: actor, acts: [{ kind: 'payment', recipient: listing(b.postId)?.author ?? null }, { kind: 'request' }] }),
     },
     {
+        // Pay now (routes/marketplace.ts): what the accept above counts, against the buyer. A retry whose request id is
+        // already answered pays nothing more (the route answers the first sale), so it counts nothing, as the take-up's doesn't.
+        method: 'POST', path: /^\/api\/marketplace\/posts\/pay-now\/?$/, ids: ['postId'],
+        plan: (actor, _m, b) => {
+            if (typeof b.requestId === 'string' && db.prepare('SELECT 1 FROM money_requests WHERE payer_pubkey = ? AND request_id = ? AND route = ?').get(actor, b.requestId, PAY_NOW_ROUTE)) return null;
+            return { account: actor, acts: [{ kind: 'payment', recipient: listing(b.postId)?.author ?? null }, { kind: 'request' }] };
+        },
+    },
+    {
         method: 'POST', path: /^\/api\/marketplace\/posts\/request\/?$/, ids: ['postId'],
         plan: (actor, _m, b) => {
             const post = listing(b.postId);
@@ -157,6 +180,18 @@ export const MONEY_ROUTES: readonly MoneyRoute[] = [
         plan: (actor, m, b) => {
             const ent = enterpriseActingFor(actor, m[0]);
             return ent ? { account: ent, keeper: actor, acts: approval(ent, b.transactionId) } : null;
+        },
+    },
+    {
+        // An enterprise's take-up of a member's offer (routes/treasury.ts): what the accept above counts, against the enterprise
+        // and the keeper's enterprise work, as its approve is. A retry whose request id is already answered pays nothing more
+        // (the route answers the first take-up), so it counts nothing, as a paid bill's retry doesn't.
+        method: 'POST', path: at('take-up'), ids: ['postId'],
+        plan: (actor, m, b) => {
+            const ent = enterpriseActingFor(actor, m[0]);
+            if (!ent) return null;
+            if (typeof b.requestId === 'string' && db.prepare('SELECT 1 FROM money_requests WHERE payer_pubkey = ? AND request_id = ? AND route = ?').get(ent, b.requestId, TAKE_UP_ROUTE)) return null;
+            return { account: ent, keeper: actor, acts: [{ kind: 'payment', recipient: listing(b.postId)?.author ?? null }, { kind: 'request' }] };
         },
     },
     {
@@ -178,17 +213,27 @@ export const MONEY_ROUTES: readonly MoneyRoute[] = [
     },
     { method: 'POST', path: at('backing'), plan: (actor) => pledge(actor) },
     {
-        // Read as the handler and requestToJoinEnterprise read it (the same `??` chain, then Number): a zero pledge, which
-        // the apps send when there is none, is no pledge; anything else the handler would take as one counts (and is
-        // given back when it refuses it).
+        // Read as the handler reads it (routes/treasury.ts: `pledgedBacking_c`, whole hundredths): a zero pledge, which the
+        // apps send when there is none, is no pledge, and so is a figure the handler refuses (400 amount_c_required, nothing
+        // stored); a pledge the handler would take counts (and is given back when it refuses it for another reason).
         method: 'POST', path: at('keepers/request'),
-        plan: (actor, _m, b) => (Number(b.pledgedBacking ?? b.amount ?? b.backing ?? 0) === 0 ? null : pledge(actor)),
+        plan: (actor, _m, b) => (positiveHundredthsOf(b, 'pledgedBacking_c') === null ? null : pledge(actor)),
     },
     { method: 'POST', path: at('(?:release|pledge/release|backing/release)'), plan: (actor) => pledge(actor) },
     { method: 'DELETE', path: at('(?:pledge|backing)'), plan: (actor) => pledge(actor) },
     {
         method: 'POST', path: /^\/api\/crowdfund\/projects\/[^/]+\/pledge\/?$/,
         plan: (actor) => ({ account: actor, acts: [{ kind: 'payment', recipient: null }, { kind: 'pledge' }] }),
+    },
+    {
+        // Paying a bill is a payment to its sender (DESIGN-getting-paid-fable §4.4), counted only while the bill waits on the
+        // signer: a retry of one already paid answers the first payment and counts nothing.
+        method: 'POST', path: /^\/api\/bills\/([^/]+)\/pay\/?$/,
+        plan: (actor, m) => {
+            const id = segment(m[1]);
+            const bill = id ? db.prepare(`SELECT biller_pubkey FROM bills WHERE id = ? AND payer_pubkey = ? AND state = 'sent'`).get(id, actor) as { biller_pubkey: string } | undefined : undefined;
+            return bill ? { account: actor, acts: [{ kind: 'payment', recipient: bill.biller_pubkey }] } : null;
+        },
     },
 ];
 

@@ -29,6 +29,8 @@ import { createRoot, type Root } from 'react-dom/client';
 (globalThis as any).IS_REACT_ACT_ENVIRONMENT = true;
 
 const alerts = vi.hoisted(() => ({ said: [] as string[], buttons: [] as Array<{ text?: string; onPress?: () => unknown }> }));
+// What the share sheet was given and what the clipboard was told to hold ("Use BeanPool on a computer"'s Share and Copy).
+const sent = vi.hoisted(() => ({ shared: [] as unknown[], copied: [] as string[] }));
 
 vi.mock('react-native', () => {
     const roles: Record<string, string> = { header: 'heading', button: 'button', link: 'link', radio: 'radio', alert: 'alert', switch: 'switch', checkbox: 'checkbox' };
@@ -44,6 +46,7 @@ vi.mock('react-native', () => {
         if (accessibilityHint) attrs['data-hint'] = accessibilityHint;
         if (accessibilityRole && roles[accessibilityRole]) attrs.role = roles[accessibilityRole];
         if (accessibilityState?.disabled !== undefined) attrs['aria-disabled'] = String(accessibilityState.disabled);
+        if (accessibilityState?.checked !== undefined) attrs['aria-checked'] = String(accessibilityState.checked);
         if (accessibilityState?.busy !== undefined) attrs['aria-busy'] = String(accessibilityState.busy);
         if (placeholder) attrs.placeholder = placeholder;
         if (numberOfLines) attrs['data-lines'] = String(numberOfLines);
@@ -52,8 +55,12 @@ vi.mock('react-native', () => {
         const s = flat(props.style);
         if (s.flexWrap) attrs['data-wrap'] = s.flexWrap;
         if (s.flex !== undefined) attrs['data-flex'] = String(s.flex);
+        if (typeof s.minHeight === 'number') attrs['data-min-height'] = String(s.minHeight);
         if (typeof s.fontSize === 'number') attrs['data-font'] = String(s.fontSize);
         if (s.textTransform) attrs['data-transform'] = s.textTransform;
+        // The colours a row is drawn in, so a case can check a row in light and in dark against its neighbours (NEb).
+        if (typeof s.color === 'string') attrs['data-color'] = s.color;
+        if (typeof s.backgroundColor === 'string') attrs['data-bg'] = s.backgroundColor;
         return createElement(tag, attrs, children);
     };
     const listener = () => ({ remove() {} });
@@ -73,7 +80,7 @@ vi.mock('react-native', () => {
                 for (const b of buttons ?? []) { if (b.text) alerts.said.push(b.text); alerts.buttons.push(b); }
             },
         },
-        Share: { share: async () => ({}) },
+        Share: { share: async (content: unknown) => { sent.shared.push(content); return {}; } },
         Linking: { openURL: async () => {}, openSettings: async () => {} },
         DeviceEventEmitter: { addListener: listener, emit() {} },
         AppState: { currentState: 'active', addEventListener: () => ({ remove() {} }) },
@@ -107,7 +114,7 @@ vi.mock('@expo/vector-icons', () => ({ MaterialCommunityIcons: ({ name }: { name
 vi.mock('expo-image', () => ({ Image: () => createElement('img') }));
 vi.mock('expo-haptics', () => ({ impactAsync: async () => {}, notificationAsync: async () => {}, selectionAsync: async () => {}, ImpactFeedbackStyle: {}, NotificationFeedbackType: {} }));
 vi.mock('expo-secure-store', () => ({ getItemAsync: async () => null, setItemAsync: async () => {}, deleteItemAsync: async () => {}, WHEN_UNLOCKED_THIS_DEVICE_ONLY: 1, WHEN_UNLOCKED: 2, AFTER_FIRST_UNLOCK: 3 }));
-vi.mock('expo-clipboard', () => ({ setStringAsync: async () => true }));
+vi.mock('expo-clipboard', () => ({ setStringAsync: async (text: string) => { sent.copied.push(text); return true; } }));
 vi.mock('expo-web-browser', () => ({ openBrowserAsync: async () => ({}), openAuthSessionAsync: async () => ({ type: 'cancel' }), maybeCompleteAuthSession: () => ({}) }));
 vi.mock('react-native-qrcode-svg', () => ({ default: () => createElement('div', { 'data-qr': 'true' }) }));
 vi.mock('react-native-safe-area-context', () => ({
@@ -137,11 +144,15 @@ vi.mock('expo-location', () => ({
     getForegroundPermissionsAsync: async () => ({ status: 'granted', canAskAgain: true }),
     requestForegroundPermissionsAsync: async () => ({ status: 'granted' }),
 }));
+const chosen = vi.hoisted(() => ({ now: '' }));
+/** The theme the screen is drawn in: light, unless a case draws it dark (the preference the menu shows stays Light). */
+const look = vi.hoisted(() => ({ theme: 'light' as 'light' | 'dark' }));
 vi.mock('../../app/ThemeContext', async () => {
-    const { lightColors } = await import('../../constants/colors');
+    const { lightColors, darkColors } = await import('../../constants/colors');
+    const colours = () => (look.theme === 'dark' ? darkColors : lightColors);
     return {
-        useTheme: () => ({ theme: 'light', colors: lightColors, themePreference: 'light', setThemePreference() {}, patternEnabled: false, setPatternEnabled() {} }),
-        useStyles: (make: (t: { theme: string; colors: unknown; patternEnabled: boolean }) => unknown) => make({ theme: 'light', colors: lightColors, patternEnabled: false }),
+        useTheme: () => ({ theme: look.theme, colors: colours(), themePreference: 'light', setThemePreference(v: string) { chosen.now = v; }, patternEnabled: false, setPatternEnabled() {} }),
+        useStyles: (make: (t: { theme: string; colors: unknown; patternEnabled: boolean }) => unknown) => make({ theme: look.theme, colors: colours(), patternEnabled: false }),
     };
 });
 
@@ -174,9 +185,10 @@ vi.mock('../../components/useManageNode', () => ({ useManageNode: () => ({ busy:
 
 // The node, the key vault and the phone's lock, as the cases set them.
 const node = vi.hoisted(() => ({
-    consent: null as Record<string, unknown> | null,
     sessions: [] as Array<{ collectionId: string; startedAt: string }>,
     role: null as null | 'owner' | 'admin' | 'moderator',
+    /** What the node says of the core settings to an owner or admin (GET /api/node-admin/me `coreSettings`); undefined: it says nothing. */
+    core: undefined as undefined | { locked: boolean; at?: string },
     /** Whether `GET /api/node-admin/me` answered at all (false: offline, a timeout, a 5xx). */
     heard: true,
     /** While set, the node's role answer waits for it: the screen between asking and being told. */
@@ -186,14 +198,28 @@ const node = vi.hoisted(() => ({
     lastPlan: false,
     /** The community's rule for copies, as its info says it (vault rethink VR2); undefined: it says none, the default. */
     rule: undefined as undefined | 'vault' | 'server' | 'none',
+    /** `features` on GET /api/community/me; null: the reader's own read goes unanswered. */
+    me: null as null | Record<string, unknown>,
+    /** What GET /api/community/me says beside `features` (removal jury J3: who decides a removal, to a member). */
+    meBeside: {} as Record<string, unknown>,
+    /** GET /api/community/known-rule's answer; null: a 404, as an older node. */
+    knownRule: null as null | Record<string, unknown>,
+    /** The preferences the screen saved (signedRequest to /api/members/preferences), in order. */
+    prefsSaved: [] as Record<string, unknown>[],
+    /** What GET /api/members/preferences answers beside holiday mode. */
+    prefsServed: {} as Record<string, unknown>,
+    /** Whether GET /api/community/info carries the counts: false, Share Member Count off and this reader not a member's (#3292). */
+    shareCounts: true,
 }));
 const vault = vi.hoisted(() => ({ on: false, holds: [] as any[], offer: null as any, note: null as null | string }));
 vi.mock('../db', () => ({
     getMemberProfile: async (pk: string) => (pk === 'mia-key' ? { callsign: 'Mia' } : { callsign: 'Ana', bio: 'Grows beans by the river', contact_value: '0400 000 000', contact_visibility: 'friends' }),
     updateMemberProfile: async () => {},
-    signedRequest: async (route: string) => (route === '/api/recovery/collect/mine' ? { collections: node.sessions, count: node.sessions.length } : {}),
+    signedRequest: async (route: string, body?: { preferences?: Record<string, unknown> }) => {
+        if (route === '/api/members/preferences' && body?.preferences) node.prefsSaved.push(body.preferences);
+        return route === '/api/recovery/collect/mine' ? { collections: node.sessions, count: node.sessions.length } : {};
+    },
     signedGet: async (route: string) => {
-        if (route === '/api/names/consent') return node.consent ? new Response(JSON.stringify(node.consent), { status: 200 }) : new Response('{}', { status: 404 });
         return new Response(JSON.stringify({ show_as_connection_in_common: 'true' }), { status: 200 });
     },
     signedRequestWithMethod: async () => ({}),
@@ -203,12 +229,15 @@ vi.mock('../db', () => ({
     removeFriendOnNode: async () => {},
     closeDB: async () => {}, initDB: async () => {}, clearDB: async () => {}, redeemInvite: async () => {}, syncMessages: async () => {},
 }));
-vi.mock('../blocklist', () => ({ getBlockedUsers: async () => node.blocked, unblockUser: async () => {}, clearBlocklist: async () => {}, BLOCKLIST_UPDATED_EVENT: 'blocklist_updated' }));
+vi.mock('../blocklist', () => ({ getBlockedUsers: async () => node.blocked, getBlockedPeople: async () => node.blocked, unblockUser: async () => {}, clearBlocklist: async () => {}, BLOCKLIST_UPDATED_EVENT: 'blocklist_updated' }));
 vi.mock('../crypto', () => ({ buildSignedHeaders: async () => ({}) }));
 vi.mock('../node-post', async (importOriginal) => {
     const { PURGE_NO_ANSWER, PURGE_TIMEOUT_MS } = await importOriginal<typeof import('../node-post')>();
     return {
         signedPost: async () => new Response(JSON.stringify({ keepers: [], enrolledSso: [], threshold: 1, recoverable: false, total: 0 }), { status: 200 }),
+        signedGet: async (_url: string, route: string) => (route === '/api/community/me' && node.me
+            ? new Response(JSON.stringify({ features: node.me, ...node.meBeside }), { status: 200 })
+            : new Response('{}', { status: 404 })),
         anchorUrl: async () => store.map.get('beanpool_anchor_url') ?? null,
         // The node doesn't answer the delete in time: what purgeAccountOnNode throws then.
         purgeAccountOnNode: async () => { throw new Error(PURGE_NO_ANSWER); },
@@ -220,7 +249,7 @@ vi.mock('../node-admin', () => {
     // As the real pair: askNodeRole is null when the node gave no answer, and fetchMyNodeRole makes that "no role".
     const askNodeRole = async () => {
         if (node.hold) await node.hold;
-        return node.heard ? { role: node.role, communityName: 'Mullum Commons' } : null;
+        return node.heard ? { role: node.role, communityName: 'Mullum Commons', ...(node.core ? { coreSettings: node.core } : {}) } : null;
     };
     return {
         askNodeRole,
@@ -276,6 +305,12 @@ vi.mock('../../services/pillar-sync', () => ({
     performSyncWhenFree: async () => ({ success: true }), forceResyncNotice: () => ({ title: 'Success', message: '' }), syncCursorKeysOf: () => [],
 }));
 vi.mock('../use-global-entry', () => ({ useGlobalEntry: () => 'join' }));
+// The saved list and the guest mark, real but watched: "Add a community by address" on a server with no owner must write
+// neither (DESIGN-new-operator-path-fable.md, decision 1).
+vi.mock('../nodes', async (importOriginal) => {
+    const real = await importOriginal<typeof import('../nodes')>();
+    return { ...real, addSavedNode: vi.fn(real.addSavedNode), markGuestNode: vi.fn(real.markGuestNode), clearGuestNode: vi.fn(real.clearGuestNode) };
+});
 // The guest visit (utils/use-global-guest-visit.ts): what Saved communities' global button starts, recorded.
 const visits = vi.hoisted(() => ({ n: 0, pushed: [] as unknown[], visiting: false }));
 vi.mock('../use-global-guest-visit', () => ({
@@ -284,15 +319,19 @@ vi.mock('../use-global-guest-visit', () => ({
 
 import { pseudoLocalise, setLanguage, type UiLang } from '@beanpool/core';
 import { LanguageProvider, DrawnInLanguage } from '../../components/LanguageProvider';
-import { CONSENT_LINES, consentLineWords } from '../../components/KnownConsentCard';
 import { ownerRowWords } from '../../components/OwnerWordsCard';
 import { holdEndsWords } from '../../components/RecoveryAlertBanner';
-import { consentHeading, saveKnownConsent } from '../known-consent';
 import { OWNER_WORDS_COPY } from '../owner-words';
 import { holdEndsText } from '../vault';
 import { copiesRuleNow } from '../copies-rule';
 import { PUSH_REGISTERED_AT_STORE_KEY } from '../storage-keys';
+import { readerFeaturesHeld } from '../reads-own';
 import SettingsScreen from '../../app/(tabs)/settings';
+import { lightColors, darkColors } from '../../constants/colors';
+import AsyncStorage from '@react-native-async-storage/async-storage';
+import { addSavedNode, clearGuestNode, markGuestNode } from '../nodes';
+import { transferTarget } from '../pair-device-target';
+import { SAVED_NODES_STORE_KEY } from '../storage-keys';
 
 const NODE = 'https://mullum.example';
 
@@ -300,7 +339,8 @@ const NODE = 'https://mullum.example';
 const OTHERS = [
     'Ana', 'Mia', 'Grows beans by the river', '0400 000 000', 'Mullum Commons', 'Castlemaine', 'Hills', NODE, 'https://castle.example',
     'beanpool.org', 'CONFIRM', 'WIPE', 'DELETE', 'Google', 'mia-key', `${KEY.slice(0, 6)}...${KEY.slice(-6)}`, KEY.slice(0, 16),
-    'http://192.168.1.55', 'INV-', 'mullum.example', ...WORDS.split(' '),
+    // "Use BeanPool on a computer" draws the address a piece to each dotted part ("mullum." "example"), without its https://.
+    'yourtown.beanpool.org', 'INV-', 'mullum.example', 'mullum.', 'example', ...WORDS.split(' '),
 ].sort((a, b) => b.length - a.length);
 
 let host: HTMLDivElement;
@@ -312,6 +352,8 @@ beforeEach(() => {
     params.now = {};
     alerts.said.length = 0;
     alerts.buttons.length = 0;
+    sent.shared.length = 0;
+    sent.copied.length = 0;
     visits.n = 0;
     visits.pushed.length = 0;
     visits.visiting = false;
@@ -319,15 +361,23 @@ beforeEach(() => {
     store.map.set('beanpool_anchor_url', NODE);
     store.map.set('beanpool_node_profiles', JSON.stringify({ [NODE]: { profile: 'local', features: { beans: true, escrow: true, nearbyListings: { radiusKm: 10, max: 500 } }, checkedAt: new Date().toISOString() } }));
     who.identity = { publicKey: KEY, privateKey: 'me-priv', callsign: 'Ana', mnemonic: WORDS };
-    node.consent = null;
     node.sessions = [];
     node.role = null;
+    node.core = undefined;
     node.heard = true;
     node.hold = null;
     node.ownerChecked = null;
     node.blocked = [];
     node.lastPlan = false;
     node.rule = undefined;
+    node.me = null;
+    node.meBeside = {};
+    node.knownRule = null;
+    node.prefsSaved = [];
+    node.prefsServed = {};
+    node.shareCounts = true;
+    look.theme = 'light';
+    readerFeaturesHeld.clear();
     sheet.props = null;
     vault.on = false;
     vault.holds = [];
@@ -335,8 +385,9 @@ beforeEach(() => {
     vault.note = null;
     globalThis.fetch = vi.fn(async (url: RequestInfo | URL) => {
         const u = String(url);
-        if (u.includes('/api/members/preferences')) return new Response(JSON.stringify({ holiday_mode: 'false' }), { status: 200 });
-        if (u.includes('/api/community/info')) return new Response(JSON.stringify({ memberCount: 14, postCount: 30, transactionCount: 9, ...(node.rule ? { recoveryCopies: node.rule } : {}) }), { status: 200 });
+        if (u.includes('/api/members/preferences')) return new Response(JSON.stringify({ holiday_mode: 'false', ...node.prefsServed }), { status: 200 });
+        if (u.includes('/api/community/known-rule') && node.knownRule) return new Response(JSON.stringify(node.knownRule), { status: 200 });
+        if (u.includes('/api/community/info')) return new Response(JSON.stringify({ ...(node.shareCounts ? { memberCount: 14, postCount: 30, transactionCount: 9 } : {}), commonsBalance_c: 0, ...(node.rule ? { recoveryCopies: node.rule } : {}) }), { status: 200 });
         return new Response('{}', { status: 404 });
     }) as typeof fetch;
 });
@@ -426,8 +477,7 @@ describe('Settings in the pseudo-locale: every word on it came through t() (word
         expect(bypassing()).toEqual([]);
     });
 
-    it('what only Settings draws: the consent card, a recovery underway, a restore at the key vault, the move card, Community Admin and Community Keys', async () => {
-        node.consent = { known: true, version: '2', text: 'Admins can see your balance.', consentedVersion: '1', consentedAt: new Date(Date.UTC(2026, 9, 5)).toISOString() };
+    it('what only Settings draws: a recovery underway, a restore at the key vault, the move card, Community Admin and Community Keys', async () => {
         node.sessions = [{ collectionId: 'c1', startedAt: new Date(Date.now() - 3600_000).toISOString() }, { collectionId: 'c2', startedAt: new Date().toISOString() }];
         node.role = 'owner';
         node.ownerChecked = Date.UTC(2026, 9, 3);
@@ -435,8 +485,6 @@ describe('Settings in the pseudo-locale: every word on it came through t() (word
         vault.holds = [{ holdId: 'h1', provider: 'google', openedAt: Date.now() - 3600_000, releaseAt: Date.now() + 5 * 3600_000 }];
         vault.offer = { kind: 'move', provider: 'google', communityUrl: NODE };
         await renderIn('xx');
-        OTHERS.push('Admins can see your balance.');
-        expect(host.textContent).toContain(pseudoLocalise('Your community changed what its admins can see'));
         expect(host.textContent).toContain(pseudoLocalise('Someone is recovering your account'));
         expect(host.textContent).toContain(pseudoLocalise('Someone is getting back into your account'));
         expect(host.textContent).toContain(pseudoLocalise('COMMUNITY ADMIN'));
@@ -453,7 +501,6 @@ describe('Settings in the pseudo-locale: every word on it came through t() (word
         await click(row('Sign out everywhere'), 'Sign out everywhere');
         expect(alerts.said.length).toBeGreaterThan(8);
         expect(bypassing()).toEqual([]);
-        OTHERS.splice(OTHERS.indexOf('Admins can see your balance.'), 1);
     });
 
     it('Account Protection: My key code, the vault\'s word when it can\'t say, the 12 words shown, copied and put away', async () => {
@@ -654,6 +701,41 @@ describe('Settings in the pseudo-locale: every word on it came through t() (word
     });
 });
 
+describe('Settings → Database Health on a community that shares no counts with this reader (#3292)', () => {
+    // A suspended member or a visitor's row reads the node's info without its counts when the owners turned Share Member
+    // Count off. The compare is drawn only for a count the node gave: never "Node has 0", and no false "Out of Sync".
+    async function openHealth() {
+        await renderIn('en');
+        await click(row('Database Health & Stats', 'en'), 'Database Health');
+        await settle();
+    }
+    for (const theme of ['light', 'dark'] as const) {
+        it(`counts left out, in ${theme} at 320 dp and 1.3x text: no compare line for them, and the status is not Out of Sync`, async () => {
+            look.theme = theme;
+            node.shareCounts = false;
+            await openHealth();
+            const text = host.textContent ?? '';
+            expect(text).toContain('Cached Members');
+            expect(text).toContain('✅ Healthy & Synced');
+            expect(text).not.toContain('Out of Sync');
+            expect(text).not.toContain('Node has');
+            expect(text).not.toContain('Node In Sync');
+            expect(text).not.toContain('Node History');
+            // The phone's own cache is still drawn, as it was.
+            expect(text).toContain('✅ Local First Offline');
+        });
+
+        it(`a member's counts, in ${theme}: the compare as before (the node has 14 members, this phone 12)`, async () => {
+            look.theme = theme;
+            await openHealth();
+            const text = host.textContent ?? '';
+            expect(text).toContain('⚠️ Node has 14');
+            expect(text).toContain('✅ Node In Sync');
+            expect(text).toContain('Out of Sync');
+        });
+    }
+});
+
 describe('Notification Preferences: "Requests to join" only where it changes something (front doors S1)', () => {
     const knockSwitch = () => byLabel('Requests to join notifications');
     const openPreferences = async () => {
@@ -678,6 +760,407 @@ describe('Notification Preferences: "Requests to join" only where it changes som
         node.heard = false;
         await openPreferences();
         expect(knockSwitch()).toBeNull();
+    });
+});
+
+describe('Notification Preferences: "When a neighbour asks for something I\'m into" only where the community sends it (cold start N3)', () => {
+    const SWITCH = "When a neighbour asks for something I'm into";
+    const askedSwitch = () => byLabel(SWITCH);
+    const sayAskedPush = (on: boolean) => store.map.set('beanpool_node_profiles', JSON.stringify({
+        [NODE]: { profile: 'local', features: { beans: true, escrow: true, ...(on ? { askedPush: true } : {}) }, checkedAt: new Date().toISOString() },
+    }));
+    const openPreferences = async () => {
+        await renderIn('en');
+        await click(row('Notification Preferences', 'en'), 'Notification Preferences');
+        expect(host.textContent).toContain('1 day before');
+    };
+
+    it('a community that says askedPush: the switch and its line, on until turned off; a tap saves notify_asked off, a second on', async () => {
+        sayAskedPush(true);
+        await openPreferences();
+        expect(askedSwitch()).not.toBeNull();
+        expect(host.textContent).toContain(SWITCH);
+        expect(host.textContent).toContain("At most once a day, and only for what you've starred");
+        await click(askedSwitch(), SWITCH);
+        await click(askedSwitch(), SWITCH);
+        expect(node.prefsSaved).toEqual([{ notify_asked: false }, { notify_asked: true }]);
+    });
+
+    it('a member who turned it off reads it off: the first tap turns it back on', async () => {
+        sayAskedPush(true);
+        node.prefsServed = { notify_asked: 'false' };
+        await openPreferences();
+        await click(askedSwitch(), SWITCH);
+        expect(node.prefsSaved).toEqual([{ notify_asked: true }]);
+    });
+
+    it('a community that says nothing of it (the global one, Beans off, a node from before N3): no switch, nothing saved', async () => {
+        sayAskedPush(false);
+        await openPreferences();
+        expect(askedSwitch()).toBeNull();
+        expect(host.textContent).not.toContain(SWITCH);
+        expect(node.prefsSaved).toEqual([]);
+    });
+});
+
+describe('Notification Preferences: the Forum switch only where the community sends the forum\'s notices (slice F5)', () => {
+    const SWITCH = 'Forum';
+    const forumSwitch = () => host.querySelector('[data-testid="settings-notify-forum-toggle"]') as HTMLElement | null;
+    const sayForumNotices = (on: boolean) => store.map.set('beanpool_node_profiles', JSON.stringify({
+        [NODE]: { profile: 'local', features: { beans: true, escrow: true, ...(on ? { forumNotices: true } : {}) }, checkedAt: new Date().toISOString() },
+    }));
+    const openPreferences = async () => {
+        await renderIn('en');
+        await click(row('Notification Preferences', 'en'), 'Notification Preferences');
+        expect(host.textContent).toContain('1 day before');
+    };
+
+    it('a community that says forumNotices: the switch and its line, on until turned off; a tap saves notify_forum off, a second on', async () => {
+        sayForumNotices(true);
+        await openPreferences();
+        expect(forumSwitch()).not.toBeNull();
+        expect(forumSwitch()?.getAttribute('aria-label')).toBe(SWITCH);
+        expect(host.textContent).toContain('Replies in topics you follow, mentions, and first topics');
+        await click(forumSwitch(), SWITCH);
+        await click(forumSwitch(), SWITCH);
+        expect(node.prefsSaved).toEqual([{ notify_forum: false }, { notify_forum: true }]);
+    });
+
+    it('a member who turned it off reads it off: the first tap turns it back on', async () => {
+        sayForumNotices(true);
+        node.prefsServed = { notify_forum: 'false' };
+        await openPreferences();
+        await click(forumSwitch(), SWITCH);
+        expect(node.prefsSaved).toEqual([{ notify_forum: true }]);
+    });
+
+    it('a community that says nothing of it (no forum, or a node from before F5): no switch, nothing saved', async () => {
+        sayForumNotices(false);
+        await openPreferences();
+        expect(forumSwitch()).toBeNull();
+        expect(host.textContent).not.toContain('Replies in topics you follow');
+        expect(node.prefsSaved).toEqual([]);
+    });
+});
+
+describe('Notification Preferences: "When someone posts a new event" only where the community sends it (notifications NEb)', () => {
+    // Its own switch for `event.new` (amend2 §12.3 row 15): on until the member turns it off, saved as notify_new_events alone,
+    // and shown only where the node says newEventPush (core newEventPushOn): not the global community, not a node from before
+    // NEa. Drawn at 320 dp with 1.3x text (this file's screen), in light and in dark.
+    const SWITCH = 'When someone posts a new event';
+    const LINE = 'At most once a day, and only for events open to everyone here';
+    const newEventsRow = () => host.querySelector('[data-testid="settings-notify-new-events"]');
+    const newEventsSwitch = () => host.querySelector('[data-testid="settings-notify-new-events-toggle"]') as HTMLElement | null;
+    type Said = 'on' | 'off' | 'older';
+    // askedPush too, so the row beside it is drawn to compare colours with.
+    const sayNewEventPush = (said: Said) => store.map.set('beanpool_node_profiles', JSON.stringify({
+        [NODE]: { profile: 'local', features: { beans: true, escrow: true, askedPush: true, ...(said === 'on' ? { newEventPush: true } : said === 'off' ? { newEventPush: false } : {}) }, checkedAt: new Date().toISOString() },
+    }));
+    const openPreferences = async (lang: UiLang = 'en') => {
+        await renderIn(lang);
+        await click(row('Notification Preferences', lang), 'Notification Preferences');
+        expect(host.textContent).toContain(lang === 'xx' ? pseudoLocalise('1 day before') : '1 day before');
+    };
+    /** What the node keeps of what was saved, served back as the server serves it: each value a string. */
+    const keepSaved = () => {
+        for (const saved of node.prefsSaved) for (const [k, v] of Object.entries(saved)) node.prefsServed[k] = String(v);
+    };
+    /** Opened afresh: the screen unmounted and drawn again, reading the preferences from the node. */
+    const reopen = async () => {
+        act(() => root.unmount());
+        root = createRoot(host);
+        await openPreferences();
+    };
+
+    // One row per state; each is red without its line in settings.tsx (the gate, the read, or the state's default).
+    const rows: Array<{ name: string; said: Said; served: Record<string, string>; shown: boolean; on?: boolean; readFails?: boolean }> = [
+        { name: 'the node says newEventPush, the member never chose: shown, on', said: 'on', served: {}, shown: true, on: true },
+        { name: "the node says newEventPush, the preferences read fails: shown, on (the node's own default)", said: 'on', served: {}, shown: true, on: true, readFails: true },
+        { name: "the node says newEventPush, the member left it on ('true'): shown, on", said: 'on', served: { notify_new_events: 'true' }, shown: true, on: true },
+        { name: "the node says newEventPush, the member turned it off ('false'): shown, off", said: 'on', served: { notify_new_events: 'false' }, shown: true, on: false },
+        { name: 'the node says newEventPush is off (the global community): no switch', said: 'off', served: {}, shown: false },
+        { name: 'an older node, without the field: no switch', said: 'older', served: {}, shown: false },
+    ];
+    for (const theme of ['light', 'dark'] as const) {
+        for (const r of rows) {
+            it(`${theme}, 320 dp at 1.3x: ${r.name}`, async () => {
+                look.theme = theme;
+                sayNewEventPush(r.said);
+                node.prefsServed = { ...r.served };
+                if (r.readFails) {
+                    const answered = globalThis.fetch;
+                    globalThis.fetch = vi.fn(async (url: RequestInfo | URL, init?: RequestInit) => (String(url).includes('/api/members/preferences')
+                        ? new Response('', { status: 503 })
+                        : answered(url, init))) as typeof fetch;
+                }
+                await openPreferences();
+                // The asked switch's row beside it is drawn in every case: the screen is the notifications screen.
+                expect(byLabel("When a neighbour asks for something I'm into")).not.toBeNull();
+                if (!r.shown) {
+                    expect(newEventsRow()).toBeNull();
+                    expect(host.textContent).not.toContain(SWITCH);
+                    expect(host.textContent).not.toContain(LINE);
+                    expect(node.prefsSaved).toEqual([]);
+                    return;
+                }
+                expect(newEventsRow()?.textContent).toContain(SWITCH);
+                expect(newEventsRow()?.textContent).toContain(LINE);
+                const toggle = newEventsSwitch()!;
+                expect(toggle.getAttribute('aria-label')).toBe(SWITCH);
+                expect(toggle.getAttribute('aria-checked')).toBe(String(r.on));
+                // Its colours are the shared tokens, the same as the asked row's beside it, in this theme.
+                const palette = theme === 'dark' ? darkColors : lightColors;
+                const asked = host.querySelector('[data-testid="settings-notify-asked"]')!;
+                const title = (el: Element) => el.querySelector('span[data-font="15"]')!;
+                const sub = (el: Element) => el.querySelector('span[data-font="12"]')!;
+                expect(title(newEventsRow()!).getAttribute('data-color')).toBe(palette.text.body);
+                expect(sub(newEventsRow()!).getAttribute('data-color')).toBe(palette.text.muted);
+                expect(title(newEventsRow()!).getAttribute('data-color')).toBe(title(asked).getAttribute('data-color'));
+                expect(sub(newEventsRow()!).getAttribute('data-color')).toBe(sub(asked).getAttribute('data-color'));
+                expect(toggle.getAttribute('data-bg')).toBe(r.on ? palette.brand.fill : palette.border.default);
+                // At 320 dp its words wrap beside the switch (flex: 1), never held to a line or shrunk.
+                const words = title(newEventsRow()!).parentElement!;
+                expect(words.getAttribute('data-flex')).toBe('1');
+                for (const span of [title(newEventsRow()!), sub(newEventsRow()!)]) {
+                    expect(span.getAttribute('data-lines')).toBeNull();
+                    expect(span.getAttribute('data-shrinks')).toBeNull();
+                }
+            });
+        }
+    }
+
+    it('a tap saves notify_new_events off, alone; a reload reads it back off; a second tap saves it on, and a reload reads that', async () => {
+        sayNewEventPush('on');
+        await openPreferences();
+        await click(newEventsSwitch(), SWITCH);
+        expect(node.prefsSaved).toEqual([{ notify_new_events: false }]);
+        expect(newEventsSwitch()?.getAttribute('aria-checked')).toBe('false');
+        keepSaved();
+        await reopen();
+        expect(newEventsSwitch()?.getAttribute('aria-checked')).toBe('false');
+        await click(newEventsSwitch(), SWITCH);
+        expect(node.prefsSaved).toEqual([{ notify_new_events: false }, { notify_new_events: true }]);
+        keepSaved();
+        await reopen();
+        expect(newEventsSwitch()?.getAttribute('aria-checked')).toBe('true');
+    });
+
+    it('in the pseudo-locale: the switch, its line and its label all came through t()', async () => {
+        sayNewEventPush('on');
+        await openPreferences('xx');
+        expect(newEventsRow()?.textContent).toContain(pseudoLocalise(SWITCH));
+        expect(newEventsRow()?.textContent).toContain(pseudoLocalise(LINE));
+        expect(newEventsSwitch()?.getAttribute('aria-label')).toBe(pseudoLocalise(SWITCH));
+        expect(bypassing()).toEqual([]);
+    });
+});
+
+describe('Settings → "Use BeanPool on a computer: open <address>": every member, with this community\'s address (computer-line)', () => {
+    // What Share sends and a screen reader reads: the whole line, https:// and all. What is drawn leaves the https:// off the address.
+    const LINE = `Use BeanPool on a computer: open ${NODE}`;
+    const SHOWN = 'Use BeanPool on a computer: open mullum.example';
+    const lineRow = () => host.querySelector('[data-testid="settings-use-on-computer"]') as HTMLElement | null;
+    /** The address as drawn: one piece per dotted part (it may break after a dot), put back together. */
+    const addressShown = () => lineRow()?.querySelector('[data-testid="settings-use-on-computer-address"]')?.textContent ?? '';
+    /** The line as drawn: the lead-in, then the address on the line under it (separate blocks, so a space is put between). */
+    const lineShown = () => {
+        const lead = Array.from(lineRow()?.querySelectorAll('span') ?? []).find((e) => e.getAttribute('data-font') === '15');
+        return lead ? `${lead.textContent} ${addressShown()}` : '';
+    };
+    /** What this phone kept of what its community last said of its own names (the tab strip keeps it at each start and switch). */
+    const keepNames = (url: string, names: { primaryAddress?: string; addresses?: string[] }) => store.map.set('beanpool_node_profiles', JSON.stringify({
+        [url]: { profile: 'local', features: { beans: true }, checkedAt: new Date().toISOString(), ...names },
+    }));
+    const copyButton = () => host.querySelector('[data-testid="settings-use-on-computer-copy"]') as HTMLElement | null;
+    const shareButton = () => host.querySelector('[data-testid="settings-use-on-computer-share"]') as HTMLElement | null;
+    /** The rows under a section's header, as the phone draws them: the header, then its group. */
+    const groupUnder = (header: string) => Array.from(host.querySelectorAll('span')).find((e) => e.textContent === header)?.nextElementSibling ?? null;
+    const holdTheAnswer = () => {
+        let release = () => {};
+        node.hold = new Promise<void>((resolve) => { release = resolve; });
+        return release;
+    };
+
+    it('a member with no role sees the line with this community\'s address, and not the owners\' row', async () => {
+        await renderIn('en');
+        expect(lineRow(), 'the row').toBeTruthy();
+        expect(lineShown()).toBe(SHOWN);
+        expect(host.textContent).not.toContain('Manage this community from a computer');
+        expect(host.textContent).not.toContain('Moderate this community from a computer');
+    });
+
+    it('it sits in Account & identity, right above Link a device, where a member looks for a computer', async () => {
+        await renderIn('en');
+        const group = groupUnder('ACCOUNT & IDENTITY');
+        expect(group, 'the group').toBeTruthy();
+        expect(group!.contains(lineRow())).toBe(true);
+        expect(lineRow()!.nextElementSibling?.getAttribute('aria-label')).toBe('Link a device');
+    });
+
+    it('it does not wait for the node: shown while the role is still being asked', async () => {
+        const release = holdTheAnswer();
+        await renderIn('en');
+        expect(lineShown()).toBe(SHOWN);
+        release();
+        await settle();
+        expect(lineShown()).toBe(SHOWN);
+    });
+
+    it('an owner sees both rows: Manage this community from a computer in the admin group, and this line outside it', async () => {
+        node.role = 'owner';
+        await renderIn('en');
+        const manage = byLabel('Manage this community from a computer');
+        expect(manage, 'the owners\' row').toBeTruthy();
+        expect(groupUnder('COMMUNITY ADMIN')!.contains(manage!)).toBe(true);
+        expect(lineShown()).toBe(SHOWN);
+        expect(groupUnder('COMMUNITY ADMIN')!.contains(lineRow())).toBe(false);
+        expect(groupUnder('ACCOUNT & IDENTITY')!.contains(lineRow())).toBe(true);
+    });
+
+    it.each([['admin', 'Manage this community from a computer'], ['moderator', 'Moderate this community from a computer']] as const)('%s: keeps %s and sees the line too', async (role, label) => {
+        node.role = role;
+        await renderIn('en');
+        expect(byLabel(label)).toBeTruthy();
+        expect(lineShown()).toBe(SHOWN);
+    });
+
+    it('Copy puts this community\'s address on the clipboard, and says Copied', async () => {
+        await renderIn('en');
+        expect(copyButton()!.textContent).toBe('Copy');
+        await click(copyButton(), 'Copy');
+        expect(sent.copied).toEqual([NODE]);
+        expect(copyButton()!.textContent).toBe('Copied');
+    });
+
+    it('Share hands the share sheet the same line', async () => {
+        await renderIn('en');
+        await click(shareButton(), 'Share');
+        expect(sent.shared).toEqual([{ message: LINE }]);
+    });
+
+    it('the address is the one the phone uses now: another community\'s, with a path or a slash on it, is shown as an origin', async () => {
+        store.map.set('beanpool_anchor_url', 'https://byron.beanpool.org/');
+        await renderIn('en');
+        expect(lineShown()).toBe('Use BeanPool on a computer: open byron.beanpool.org');
+        await click(copyButton(), 'Copy');
+        expect(sent.copied).toEqual(['https://byron.beanpool.org']);
+    });
+
+    // Rounds 3 and 4: a phone still on mullum, in a community whose main name is byron (measured: GET /api/community/info on either
+    // host answers primaryAddress byron, addresses [byron, mullum]). The row says the main name ONLY when Link a device (the row under
+    // it) would take a code from it: the phone's own community or a saved one. Else the phone's own address. Display only: the
+    // phone's own address is never changed.
+    describe('the community\'s main address, only where Link a device would take its code (rounds 3 and 4)', () => {
+        const MULLUM = 'https://mullum.beanpool.org';
+        const BYRON = 'https://byron.beanpool.org';
+        const BYRON_NAMES = { primaryAddress: 'byron.beanpool.org', addresses: ['byron.beanpool.org', 'mullum.beanpool.org'] };
+        const BYRON_LINE = 'Use BeanPool on a computer: open https://byron.beanpool.org';
+        const MULLUM_LINE = 'Use BeanPool on a computer: open https://mullum.beanpool.org';
+        /** What Link a device (app/pair-device.tsx) asks of the code a computer's page at `address` shows: the same inputs it reads. */
+        const linkADeviceTakesTheCodeAt = (address: string) => {
+            const saved = (JSON.parse(store.map.get('beanpool_saved_nodes') ?? '[]') as Array<{ url: string }>).map((n) => n.url);
+            return transferTarget(address, store.map.get('beanpool_anchor_url') ?? null, saved).kind === 'ok';
+        };
+
+        it('anchor mullum + primary byron, byron not saved: shows mullum (Link a device would refuse byron\'s code), Copy and Share give the full https://mullum.beanpool.org', async () => {
+            store.map.set('beanpool_anchor_url', MULLUM);
+            keepNames(MULLUM, BYRON_NAMES);
+            await renderIn('en');
+            expect(lineShown()).toBe('Use BeanPool on a computer: open mullum.beanpool.org');
+            expect(lineRow()!.textContent).not.toContain('https://');
+            expect(byLabel(MULLUM_LINE), 'a screen reader gets the whole line, https:// and all').toBeTruthy();
+            await click(copyButton(), 'Copy');
+            expect(sent.copied).toEqual([MULLUM]);
+            await click(shareButton(), 'Share');
+            expect(sent.shared).toEqual([{ message: MULLUM_LINE }]);
+            expect(store.map.get('beanpool_anchor_url'), 'display only: the phone talks to the node it did').toBe(MULLUM);
+            // The row and Link a device agree: the address shown is one Link a device takes a code from; byron's is not.
+            expect(linkADeviceTakesTheCodeAt(MULLUM)).toBe(true);
+            expect(linkADeviceTakesTheCodeAt(BYRON)).toBe(false);
+        });
+
+        it('anchor byron + primary byron: shows byron.beanpool.org (no https://), Copy and Share give the full https://byron.beanpool.org', async () => {
+            store.map.set('beanpool_anchor_url', BYRON);
+            keepNames(BYRON, BYRON_NAMES);
+            await renderIn('en');
+            expect(lineShown()).toBe('Use BeanPool on a computer: open byron.beanpool.org');
+            expect(lineRow()!.textContent).not.toContain('https://');
+            expect(byLabel(BYRON_LINE)).toBeTruthy();
+            await click(copyButton(), 'Copy');
+            expect(sent.copied).toEqual([BYRON]);
+            await click(shareButton(), 'Share');
+            expect(sent.shared).toEqual([{ message: BYRON_LINE }]);
+            expect(linkADeviceTakesTheCodeAt(BYRON)).toBe(true);
+        });
+
+        it('anchor mullum + primary byron, byron saved on this phone: shows byron (Link a device takes its code), and the phone stays on mullum', async () => {
+            store.map.set('beanpool_anchor_url', MULLUM);
+            store.map.set('beanpool_saved_nodes', JSON.stringify([{ url: MULLUM }, { url: BYRON }]));
+            keepNames(MULLUM, BYRON_NAMES);
+            await renderIn('en');
+            expect(lineShown()).toBe('Use BeanPool on a computer: open byron.beanpool.org');
+            await click(copyButton(), 'Copy');
+            expect(sent.copied).toEqual([BYRON]);
+            expect(linkADeviceTakesTheCodeAt(BYRON)).toBe(true);
+            expect(store.map.get('beanpool_anchor_url'), 'display only: the phone talks to the node it did').toBe(MULLUM);
+        });
+
+        it('a main name that is not one of the community\'s own addresses is never shown: the phone\'s own address', async () => {
+            store.map.set('beanpool_anchor_url', MULLUM);
+            keepNames(MULLUM, { primaryAddress: 'evil.example', addresses: ['mullum.beanpool.org'] });
+            await renderIn('en');
+            expect(lineShown()).toBe('Use BeanPool on a computer: open mullum.beanpool.org');
+            await click(copyButton(), 'Copy');
+            expect(sent.copied).toEqual([MULLUM]);
+        });
+
+        it('no answer kept from the community: the phone\'s own address, as before', async () => {
+            store.map.set('beanpool_anchor_url', MULLUM);
+            store.map.delete('beanpool_node_profiles');
+            await renderIn('en');
+            expect(lineShown()).toBe('Use BeanPool on a computer: open mullum.beanpool.org');
+        });
+
+        it('a plain-http address (a home network\'s) keeps itself, with its http://', async () => {
+            store.map.set('beanpool_anchor_url', 'http://192.168.1.20:3000');
+            keepNames('http://192.168.1.20:3000', BYRON_NAMES);
+            await renderIn('en');
+            expect(lineShown()).toBe('Use BeanPool on a computer: open http://192.168.1.20:3000');
+            await click(copyButton(), 'Copy');
+            expect(sent.copied).toEqual(['http://192.168.1.20:3000']);
+        });
+    });
+
+    it('a phone with no community address has no row: never a line with a blank in it', async () => {
+        store.map.delete('beanpool_anchor_url');
+        await renderIn('en');
+        expect(lineRow()).toBeNull();
+        expect(host.textContent).not.toContain('Use BeanPool on a computer');
+    });
+
+    it('at 320 dp and 1.3x text: the sentence and the address wrap (no line count, no shrinking), read as one line, the buttons are 48 dp and wrap beside them', async () => {
+        await renderIn('en');
+        const words = Array.from(lineRow()!.querySelectorAll('span')).filter((e) => e.getAttribute('data-font') === '15');
+        expect(lineShown()).toBe(SHOWN);
+        // The address on its own line under the lead-in: ONE text holding a nested piece for each dotted part ("mullum." "example").
+        expect(words.map((e) => e.textContent)).toEqual(['Use BeanPool on a computer: open', 'mullum.example']);
+        const address = lineRow()!.querySelector('[data-testid="settings-use-on-computer-address"]')!;
+        expect(Array.from(address.querySelectorAll('span')).map((e) => e.textContent)).toEqual(['mullum.', 'example']);
+        for (const e of words) {
+            expect(e.getAttribute('data-lines'), e.textContent!).toBeNull();
+            expect(e.getAttribute('data-shrinks'), e.textContent!).toBeNull();
+        }
+        expect(byLabel(LINE), 'a screen reader gets the whole line at once').toBeTruthy();
+        for (const b of [copyButton()!, shareButton()!]) expect(Number(b.getAttribute('data-min-height'))).toBeGreaterThanOrEqual(48);
+        expect(copyButton()!.parentElement!.getAttribute('data-wrap')).toBe('wrap');
+    });
+
+    it('in the pseudo-locale every word of it came through t(), the address as written', async () => {
+        await renderIn('xx');
+        expect(lineShown()).toBe(`${pseudoLocalise('Use BeanPool on a computer: open')} mullum.example`);
+        expect(copyButton()!.textContent).toBe(pseudoLocalise('Copy'));
+        expect(shareButton()!.textContent).toBe(pseudoLocalise('Share'));
+        expect(bypassing()).toEqual([]);
     });
 });
 
@@ -723,17 +1206,147 @@ describe('Settings → COMMUNITY: "How this community works" for a member, and i
     });
 });
 
+describe('Settings → Community admin: an owner\'s and admin\'s row is "Core settings", a moderator\'s and a member\'s stays "How this community works" (core settings C3)', () => {
+    const rowText = () => host.querySelector('[data-testid="settings-how-this-community-works"]')?.textContent ?? '';
+    const LIST = 'Who can join, Beans, votes, sharing outside, where copies go';
+
+    it.each(['owner', 'admin'] as const)('%s, locked: the row says Core settings and when', async (role) => {
+        node.role = role;
+        node.core = { locked: true, at: '2026-11-03T10:00:00.000Z' };
+        await renderIn('en');
+        expect(rowText()).toBe(`🧭Core settings${LIST} · Locked since 3 Nov›`);
+        expect(host.textContent).not.toContain('How this community works');
+    });
+
+    it('an owner, not confirmed yet: says so', async () => {
+        node.role = 'owner';
+        node.core = { locked: false };
+        await renderIn('en');
+        expect(rowText()).toContain(`${LIST} · Not confirmed yet`);
+    });
+
+    it('an owner of a node that says nothing of the lock: the list alone, never "Not confirmed yet"', async () => {
+        node.role = 'owner';
+        await renderIn('en');
+        expect(rowText()).toContain('Core settings');
+        expect(rowText()).toContain(LIST);
+        expect(rowText()).not.toContain('Not confirmed');
+        expect(rowText()).not.toContain('Locked');
+    });
+
+    it('a moderator keeps the members\' row and its words', async () => {
+        node.role = 'moderator';
+        node.core = { locked: true, at: '2026-11-03T10:00:00.000Z' };
+        await renderIn('en');
+        expect(rowText()).toContain('How this community works');
+        expect(rowText()).not.toContain('Core settings');
+        expect(rowText()).not.toContain('Locked');
+    });
+
+    it('a member keeps the members\' row and its words', async () => {
+        await renderIn('en');
+        expect(rowText()).toContain('How this community works');
+        expect(rowText()).not.toContain('Core settings');
+    });
+
+    it('in the pseudo-language the row\'s words are translated whole, date and all', async () => {
+        node.role = 'owner';
+        node.core = { locked: true, at: '2026-11-03T10:00:00.000Z' };
+        await renderIn('xx');
+        expect(rowText()).toContain(pseudoLocalise('Core settings'));
+        expect(rowText()).not.toContain('Who can join');
+    });
+
+    it('an owner\'s sheet: the members\' title, the lock line naming the core settings, the facts, the way to change them', async () => {
+        node.role = 'owner';
+        node.core = { locked: true, at: '2026-11-03T10:00:00.000Z' };
+        node.me = { beans: true, escrow: true, door: 'members' };
+        await renderIn('en');
+        await click(host.querySelector('[data-testid="settings-how-this-community-works"]'), 'the row');
+        const sheet = host.querySelector('[data-testid="community-shape-sheet"]')?.textContent ?? '';
+        // Only the row is "Core settings": the sheet also lists everyday settings, so its lock line names what it covers (review of #2809).
+        expect(sheet).toContain('🧭 How this community works');
+        expect(sheet).toContain('🔒 Core settings (who can join, Beans, votes, sharing outside, where copies go) locked since 3 Nov.');
+        expect(sheet).toContain('Beans: on');
+        expect(sheet).toContain('Change them on a computer, or press Manage: Settings opens there.');
+    });
+
+    it('a member\'s sheet has no lock line and no footer', async () => {
+        node.me = { beans: true, escrow: true, door: 'members' };
+        await renderIn('en');
+        await click(host.querySelector('[data-testid="settings-how-this-community-works"]'), 'the row');
+        const sheet = host.querySelector('[data-testid="community-shape-sheet"]')?.textContent ?? '';
+        expect(sheet).toContain('How this community works');
+        expect(sheet).not.toContain('Core settings');
+        expect(sheet).not.toContain('Change them on a computer');
+    });
+});
+
+describe('Settings → "How this community works": the floor and the rule through both rows, from what the node sends (review of #2746)', () => {
+    // What GET /api/community/me says to a member of a known community (apps/server config/features-for.ts), through the
+    // screen's real reader read, profile and sheet: nothing of the path is stubbed but the node.
+    const WIRE = { beans: true, escrow: true, door: 'members', knownFloor: 1000, debtLinePct: 50, quietDays: 60 };
+    // Beans on: who sees each balance, then the admins' list (credit sight C1, core knownRuleLine).
+    const RULE = "People who give credit here (the owners, admins and vouchers) can see your balance and your credit line, and each look is recorded. The admins also keep a list of confirmed members who owe more than half their credit line, or are in debit and haven't made a sale for 60 days.";
+    const shapeSheet = () => host.querySelector('[data-testid="community-shape-sheet"]')?.textContent ?? '';
+    const open = () => click(host.querySelector('[data-testid="settings-how-this-community-works"]'), 'the row');
+
+    it('a member, from the COMMUNITY section: the floor, then the rule', async () => {
+        node.me = WIRE;
+        await renderIn('en');
+        expect(host.textContent).toContain('COMMUNITY');
+        expect(host.textContent).not.toContain('COMMUNITY ADMIN');
+        await open();
+        expect(shapeSheet()).toContain(`(the known floor)${RULE}`);
+    });
+
+    it.each([['owner', 'COMMUNITY ADMIN'], ['admin', 'COMMUNITY ADMIN'], ['moderator', 'COMMUNITY MODERATION']] as const)('a role holder (%s), from the group NodeAdminEntry draws: the floor, then the rule', async (role, group) => {
+        node.role = role;
+        node.me = WIRE;
+        await renderIn('en');
+        expect(host.textContent).toContain(group);
+        await open();
+        expect(shapeSheet()).toContain(`(the known floor)${RULE}`);
+    });
+
+    it.each([['member', null], ['role holder', 'admin']] as const)('a line of its own and a tightened date reach the %s too', async (_who, role) => {
+        node.role = role;
+        node.me = { ...WIRE, debtLinePct: 30, quietDays: 90 };
+        node.knownRule = { known: true, knownFloor: 1000, debtLinePct: 30, quietDays: 90, ruleFrom: '2026-11-01T04:00:00.000Z', debtLineFrom: '2026-11-16T04:00:00.000Z', quietDaysFrom: null };
+        await renderIn('en');
+        await open();
+        expect(shapeSheet()).toContain("more than 30% of their credit line, or are in debit and haven't made a sale for 90 days");
+        expect(shapeSheet()).toContain('The line of 30% applies from 16 November.');
+    });
+
+    it('a node older than the rule: the floor alone, and the sheet still opens', async () => {
+        node.me = { beans: true, escrow: true, door: 'members', knownFloor: 1000 };
+        await renderIn('en');
+        await open();
+        expect(shapeSheet()).toContain('(the known floor)');
+        expect(shapeSheet()).not.toContain('admins can see');
+    });
+
+    it('a community that doesn\'t confirm its members says none of it, and draws no floor or rule', async () => {
+        node.me = { beans: true, escrow: true, door: 'members' };
+        await renderIn('en');
+        await open();
+        expect(shapeSheet()).toContain('How this community works');
+        expect(shapeSheet()).not.toContain('(the known floor)');
+        expect(shapeSheet()).not.toContain('admins can see');
+    });
+
+    it('who decides a removal, from beside the features a member\'s answer says (removal jury J3)', async () => {
+        node.me = WIRE;
+        node.meBeside = { removalDecider: 'jury' };
+        await renderIn('en');
+        await open();
+        expect(shapeSheet()).toContain('decided by a jury drawn at random; while fewer than 36 members could serve on one, by everyone who can vote');
+    });
+});
+
 describe('the lower layers\' lines the cards translate where they show them, held to their sources', () => {
-    it('known-consent.ts\'s heading and refusals; owner-words.ts\'s row lines; vault.ts holdEndsText\'s shape', async () => {
-        for (const consentedVersion of ['1', undefined]) {
-            const heading = consentHeading({ known: true, version: '2', text: '', confirmed: false, consentedAt: null, consentedVersion: consentedVersion ?? null, withdrawnAt: null });
-            expect(consentLineWords(heading)).toBe(heading);
-            expect(Object.keys(CONSENT_LINES)).toContain(heading);
-        }
-        for (const failure of [new TypeError('offline'), new Error('Request failed: 500'), new SyntaxError('x')]) {
-            const out = await saveKnownConsent(async () => { throw failure; });
-            expect(Object.keys(CONSENT_LINES)).toContain((out as { error: string }).error);
-        }
+    it('owner-words.ts\'s row lines; vault.ts holdEndsText\'s shape', async () => {
         for (const line of [OWNER_WORDS_COPY.title, OWNER_WORDS_COPY.notChecked, OWNER_WORDS_COPY.unlockTitle, OWNER_WORDS_COPY.unlockSub]) {
             expect(ownerRowWords(line)).toBe(line);
             setLanguage('xx');
@@ -761,8 +1374,19 @@ describe('Settings at 320 dp with 1.3× text, in the pseudo-locale', () => {
     // 320 - 2 × 20 (the page's padding) - 2 × 14 (a row's) - 48 (its icon) = 204; a switch takes 50 more, a chevron ~22.
     const ROW_TEXT = 204;
 
+    /**
+     * The text column of an Appearance row (components/AppearanceChoice.tsx): 320 - 2 × 20 (the page) - 2 × 14 (the block)
+     * - 2 × 2 (the row's border) - 2 × 12 (its padding) - the dots (30 wide for every row, 10 before the words) - the tick (18 + 6).
+     */
+    const appearanceColumn = (radio: Element): number => {
+        expect(radio.children[0].children.length).toBeLessThanOrEqual(3);
+        return 320 - 40 - 28 - 4 - 24 - (30 + 10) - 24;
+    };
+
     /** A menu row's text column: beside a switch, a chevron, or nothing. */
     const columnOf = (span: Element): number => {
+        const radio = span.closest('[role="radio"]');
+        if (radio) return appearanceColumn(radio);
         const rowEl = span.getAttribute('data-flex') === '1' ? span.parentElement! : span.parentElement!.parentElement!;
         const kids = Array.from(rowEl.children);
         if (kids.some((k) => k.tagName === 'BUTTON' && !(k.textContent ?? '').trim())) return ROW_TEXT - 50;
@@ -793,6 +1417,30 @@ describe('Settings at 320 dp with 1.3× text, in the pseudo-locale', () => {
         expect(tooWide()).toEqual([]);
     });
 
+    it('Notification Preferences\' "When someone posts a new event" (NEb): its name and line fit the column beside its switch, in light and dark', async () => {
+        store.map.set('beanpool_node_profiles', JSON.stringify({
+            [NODE]: { profile: 'local', features: { beans: true, escrow: true, newEventPush: true }, checkedAt: new Date().toISOString() },
+        }));
+        for (const theme of ['light', 'dark'] as const) {
+            look.theme = theme;
+            act(() => root.unmount());
+            root = createRoot(host);
+            await renderIn('xx');
+            await click(row('Notification Preferences'), 'Notification Preferences');
+            const newEvents = host.querySelector('[data-testid="settings-notify-new-events"]');
+            expect(newEvents, theme).not.toBeNull();
+            const spans = Array.from(newEvents!.querySelectorAll('span[data-font="15"], span[data-font="12"]'));
+            expect(spans).toHaveLength(2);
+            for (const span of spans) {
+                // Beside a switch: 204 - 50. Its longest word, at 1.3x the size it is drawn, fits that column.
+                expect(columnOf(span)).toBe(ROW_TEXT - 50);
+                const px = Number(span.getAttribute('data-font')) * SCALE;
+                const word = longestWord(span.textContent ?? '');
+                expect(widthOf(word, px), `${theme}: ${word}`).toBeLessThanOrEqual(ROW_TEXT - 50);
+            }
+        }
+    });
+
     it('section headers carry their own capitals: none is upper-cased by the phone', async () => {
         node.role = 'moderator';
         await renderIn('xx');
@@ -801,20 +1449,42 @@ describe('Settings at 320 dp with 1.3× text, in the pseudo-locale', () => {
         for (const h of headers) expect(h.getAttribute('data-transform'), h.textContent ?? '').toBeNull();
     });
 
-    it('Appearance\'s three choices: each stays whole on its two lines in its third, shrinking to fit', async () => {
+    it('Appearance\'s four choices: a full-width row each, 48 dp tall, its name and line wrapping whole in the row, none cut short or shrunk', async () => {
         await renderIn('xx');
-        // 320 - 2 × 20 - 2 × 14 (the block's padding) - 2 × 3 (the row's) - 2 × 3 (its gaps), in thirds, less 2 × 4 each.
-        const third = (320 - 40 - 28 - 6 - 6) / 3 - 8;
         const radios = Array.from(host.querySelectorAll('[role="radio"]'));
-        expect(radios).toHaveLength(3);
+        expect(radios).toHaveLength(4);
+        expect(radios.map((r) => r.getAttribute('aria-label'))).toEqual(
+            ['Same as phone', 'Classic', 'Light', 'Dark'].map((name) => pseudoLocalise(name)),
+        );
         for (const radio of radios) {
-            const label = radio.querySelector('span[data-shrinks]')!;
-            const text = label.textContent ?? '';
-            expect(label.getAttribute('data-lines'), text).toBe('2');
-            const px = 13 * SCALE * Number(label.getAttribute('data-min-scale'));
-            expect(widthOf(longestWord(text), px), longestWord(text)).toBeLessThanOrEqual(third);
-            expect(widthOf(text, px), text).toBeLessThanOrEqual(2 * third * 0.9);
+            const name = radio.querySelector('span[data-font="15"]')!;
+            const line = radio.querySelector('span[data-font="12"]')!;
+            // The row is at least 48 dp, and what it says to a screen reader is its name, then its line as the hint.
+            expect(radio.getAttribute('data-min-height'), name.textContent ?? '').toBe('48');
+            expect(radio.getAttribute('aria-label')).toBe(name.textContent);
+            expect(radio.getAttribute('data-hint')).toBe(line.textContent);
+            for (const span of [name, line]) {
+                const text = span.textContent ?? '';
+                // Wrapped, never cut short or shrunk: no line count, no fit-to-width.
+                expect(span.getAttribute('data-lines'), text).toBeNull();
+                expect(span.getAttribute('data-shrinks'), text).toBeNull();
+                // In the pseudo-locale every word is bracketed, so one that bypassed t() shows.
+                expect(text, text).toMatch(/^\[/);
+                // Its longest word, at 1.3×, fits the column the row leaves for words (the dots and the tick take the rest).
+                const px = Number(span.getAttribute('data-font')) * SCALE;
+                expect(widthOf(longestWord(text), px), longestWord(text)).toBeLessThanOrEqual(appearanceColumn(radio));
+            }
         }
+    });
+
+    it('Appearance: the chosen row is the one the phone holds, and a tap on another chooses it at once', async () => {
+        await renderIn('en');
+        const checked = () => Array.from(host.querySelectorAll('[role="radio"]')).filter((r) => r.getAttribute('aria-checked') === 'true').map((r) => r.getAttribute('aria-label'));
+        // The test's ThemeContext holds Light (its mock, above).
+        expect(checked()).toEqual(['Light']);
+        const dark = Array.from(host.querySelectorAll('[role="radio"]')).find((r) => r.getAttribute('aria-label') === 'Dark')!;
+        await click(dark, 'Dark');
+        expect(chosen.now).toBe('night');
     });
 });
 
@@ -950,5 +1620,132 @@ describe('Saved communities: the global community, guest view first (Marty, 21 O
         expect(button?.getAttribute('aria-label')).toBe('Loading');
         expect(button?.getAttribute('aria-busy')).toBe('true');
         expect(button?.getAttribute('aria-disabled')).toBe('true');
+    });
+});
+
+/**
+ * "Add a community by address" (Settings → Saved communities) on a server that has no owner yet and its one-time code
+ * waiting: GET /api/local/claim is asked BEFORE anything is saved; nothing is saved, nothing switches and no guest mark is
+ * written, and a card offers Claim ‹name›, which opens the claim screen on that server with the code's id
+ * (DESIGN-new-operator-path-fable.md S2, decision 1). Before it, the phone saved the server, marked itself its guest,
+ * switched to it ("Node Added") and left a dead "Join this community" (Marty's claim of apollobay, 9 Nov: four tries).
+ * Any other answer adds the community as before.
+ */
+describe('Add a community by address: a server with no owner yet is claimed, not saved', () => {
+    const TYPED = 'apollobay.example.org';
+    const SERVER = 'https://apollobay.example.org';
+    const CODE_ID = '0a1b2c3d';
+    const claimAsks: string[] = [];
+    /** GET /api/local/claim at the typed server answers `claim`; everything else as the node above. */
+    function serverAnswers(claim: Record<string, unknown>) {
+        const node = globalThis.fetch;
+        globalThis.fetch = vi.fn(async (url: RequestInfo | URL, init?: RequestInit) => {
+            const u = String(url);
+            if (u === `${SERVER}/api/local/claim`) { claimAsks.push(u); return new Response(JSON.stringify(claim), { status: 200, headers: { 'Content-Type': 'application/json' } }); }
+            return node(url, init);
+        }) as typeof fetch;
+    }
+    const watched = ['beanpool_anchor_url', SAVED_NODES_STORE_KEY, 'beanpool_guest_nodes'];
+    const snapshot = () => watched.map((k) => store.map.get(k) ?? null);
+    /** Types the address and presses Add & Connect; what the watched keys held just before the press. */
+    async function addAndConnect(lang: UiLang): Promise<Array<string | null>> {
+        await renderIn(lang);
+        await click(row('Saved communities', lang), 'Saved communities');
+        await settle();
+        await type(host.querySelector('[data-testid="settings-add-address"]'), TYPED);
+        vi.mocked(AsyncStorage.setItem).mockClear();
+        vi.mocked(addSavedNode).mockClear();
+        vi.mocked(markGuestNode).mockClear();
+        vi.mocked(clearGuestNode).mockClear();
+        const before = snapshot();
+        await click(host.querySelector('[data-testid="settings-add-connect"]'), 'Add & Connect');
+        // The press is over when its spinner goes (settings.tsx handleUpdateAnchor's finally), not after a fixed number
+        // of ticks: its first step loads utils/node-claim.ts for the first time, which on a loaded runner took longer
+        // than the ticks did (CI, 4df1a0b5: the claim not yet asked when checked).
+        await vi.waitFor(async () => {
+            await act(async () => { await new Promise((r) => setTimeout(r, 0)); });
+            if (host.querySelector('[data-testid="settings-add-connect"] [data-spinner]')) throw new Error('Add & Connect still running');
+        }, { timeout: 5_000, interval: 10 });
+        await settle();
+        return before;
+    }
+    beforeEach(() => { claimAsks.length = 0; });
+
+    it('no owner, a code waiting: the card, in its words; nothing saved, switched or marked; Claim opens the claim screen', async () => {
+        serverAnswers({ unclaimed: true, codeId: CODE_ID, salt: 'ab'.repeat(16), communityName: 'Apollo Bay' });
+        const before = await addAndConnect('en');
+        expect(claimAsks).toEqual([`${SERVER}/api/local/claim`]);
+        const card = host.querySelector('[data-testid="settings-no-owner"]');
+        expect(card, 'the no-owner card').not.toBeNull();
+        expect(card!.textContent).toContain('Apollo Bay has no owner yet');
+        expect(card!.textContent).toContain(SERVER);
+        expect(card!.textContent).toContain('If you installed it, claim it with the one-time code on the server.');
+        // Nothing saved, nothing switched, no guest mark, no "Node Added".
+        expect(addSavedNode).not.toHaveBeenCalled();
+        expect(markGuestNode).not.toHaveBeenCalled();
+        expect(clearGuestNode).not.toHaveBeenCalled();
+        expect(vi.mocked(AsyncStorage.setItem).mock.calls.map(([k]) => k).filter((k) => watched.includes(k))).toEqual([]);
+        expect(snapshot()).toEqual(before);
+        expect(store.map.get('beanpool_anchor_url')).toBe(NODE);
+        expect(alerts.said).not.toContain('Node Added');
+        // Claim ‹name›: the claim screen on that server, with the code's id and no code.
+        const claim = Array.from(card!.querySelectorAll('button')).find((b) => b.textContent === 'Claim Apollo Bay');
+        expect(claim, 'Claim Apollo Bay').toBeTruthy();
+        visits.pushed.length = 0;
+        await click(claim, 'Claim Apollo Bay');
+        expect(visits.pushed).toEqual([`/claim-community?node=${encodeURIComponent(SERVER)}&id=${CODE_ID}`]);
+        // Typing another address takes the card away.
+        await type(host.querySelector('[data-testid="settings-add-address"]'), 'riverside.example.org');
+        expect(host.querySelector('[data-testid="settings-no-owner"]')).toBeNull();
+    });
+
+    it('the card and the field in the pseudo-locale: every word through t(); the example address as written', async () => {
+        serverAnswers({ unclaimed: true, codeId: CODE_ID, salt: 'ab'.repeat(16), communityName: 'Apollo Bay' });
+        await addAndConnect('xx');
+        const card = host.querySelector('[data-testid="settings-no-owner"]');
+        expect(card).not.toBeNull();
+        expect(card!.textContent).toContain(pseudoLocalise('{name} has no owner yet').replace('{name}', 'Apollo Bay'));
+        expect(card!.textContent).toContain(pseudoLocalise('Claim {name}').replace('{name}', 'Apollo Bay'));
+        // The example is a name under beanpool.org, as most communities' are, not a LAN number (was http://192.168.1.55).
+        expect(host.querySelector('[data-testid="settings-add-address"]')!.getAttribute('placeholder')).toBe(pseudoLocalise('e.g. {address}').replace('{address}', 'yourtown.beanpool.org'));
+        const before = OTHERS.length;
+        OTHERS.push(SERVER, TYPED, 'Apollo Bay');
+        OTHERS.sort((a, b) => b.length - a.length);
+        try { expect(bypassing(), 'the no-owner card').toEqual([]); } finally { for (const o of [SERVER, TYPED, 'Apollo Bay']) OTHERS.splice(OTHERS.indexOf(o), 1); expect(OTHERS.length).toBe(before); }
+    });
+
+    it('an empty address: the alert says what to type', async () => {
+        await renderIn('en');
+        await click(row('Saved communities', 'en'), 'Saved communities');
+        await settle();
+        // The field starts with the address in use; emptied, Add & Connect says what to type.
+        await type(host.querySelector('[data-testid="settings-add-address"]'), '');
+        await click(host.querySelector('[data-testid="settings-add-connect"]'), 'Add & Connect');
+        expect(alerts.said).toContain("Type the community's address, like yourtown.beanpool.org.");
+        expect(claimAsks).toEqual([]);
+    });
+
+    it.each([
+        ['has an owner', { unclaimed: false }],
+        ['has no owner and no code waiting', { unclaimed: true, communityName: 'Apollo Bay' }],
+    ])('a server that %s: added and switched to, as before', async (_what, claim) => {
+        serverAnswers(claim);
+        await addAndConnect('en');
+        expect(claimAsks).toEqual([`${SERVER}/api/local/claim`]);
+        expect(host.querySelector('[data-testid="settings-no-owner"]')).toBeNull();
+        expect(addSavedNode).toHaveBeenCalledWith(SERVER, undefined);
+        expect(store.map.get('beanpool_anchor_url')).toBe(SERVER);
+        // The membership probe (stood in for above) says member: the guest mark is cleared, as before.
+        expect(clearGuestNode).toHaveBeenCalledWith(SERVER);
+        expect(alerts.said).toContain('Node Added');
+    });
+
+    it('a server that does not answer the question: added as before', async () => {
+        // The node above answers 404 to anything it doesn't know, /api/local/claim included.
+        await addAndConnect('en');
+        expect(host.querySelector('[data-testid="settings-no-owner"]')).toBeNull();
+        expect(addSavedNode).toHaveBeenCalledWith(SERVER, undefined);
+        expect(store.map.get('beanpool_anchor_url')).toBe(SERVER);
+        expect(alerts.said).toContain('Node Added');
     });
 });

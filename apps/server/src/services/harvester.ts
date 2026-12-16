@@ -37,7 +37,7 @@ import { Readable } from 'node:stream';
 import { pipeline } from 'node:stream/promises';
 import { generateKeyPair, privateKeyFromProtobuf, privateKeyToProtobuf } from '@libp2p/crypto/keys';
 import { peerIdFromPrivateKey, peerIdFromString } from '@libp2p/peer-id';
-import { readSealedHeader, verifySealedHeader, type CodeStanza, type SealedEnvelopeHeader } from '@beanpool/core';
+import { fleetNodeSlug, readSealedHeader, verifySealedHeader, type CodeStanza, type SealedEnvelopeHeader } from '@beanpool/core';
 import { sealFileVerified, MISSING_MEMBER, IN_BUCKET_MEMBER } from './sealed-backup.js';
 import { extractBackupArchive } from './restore-checks.js';
 import { peerIdOfKeyFile } from './takeover-envelope.js';
@@ -49,11 +49,9 @@ export interface FleetNodeConfig {
     id: string;
     name: string;
     url: string;
-    /** An owner's automation token with the backups scope (bp_<id>_<secret>, made in the node's Settings). Sent as
-     *  `Authorization: Bearer`, and then nothing else is: the admin password below is the legacy credential. */
+    /** An owner's automation token with the backups scope (bp_<id>_<secret>, made in the node's Settings), sent as
+     *  `Authorization: Bearer`: the one credential a node's backup route takes from the fleet (it has no admin password). */
     automationToken?: string;
-    adminPassword?: string;
-    replicationToken?: string;
     /** The node's PeerId (its libp2p key), set by the operator. The seal-old pass trusts only a header it signed. */
     peerId?: string;
 }
@@ -67,8 +65,12 @@ export interface NodeHarvestState {
     status: 'idle' | 'harvesting' | 'ok' | 'error';
     error: string | null;
     dbSizeBytes: number;
-    memberCount: number;
-    postCount: number;
+    /** The node's member and post counts at the last harvest, or null when it shares none (its owners turned "Share Member
+     *  Count" off, #3292): never a 0 the node didn't say, which the dashboard printed as "0 members · 0 posts". */
+    memberCount: number | null;
+    postCount: number | null;
+    /** When the last pull came through: a node that shares no counts is pulled again UNSHARED_COUNTS_PULL_MS after it. */
+    lastPullAt?: string;
     /** 'secured' = a locked backup is held, and it carries the node keys. 'partial' = only a readable backup (no keys). */
     identityStatus: 'secured' | 'partial' | 'missing';
     /** Why identity is not 'secured', in words for the dashboard; null when it is. */
@@ -120,43 +122,13 @@ const NODES_FILE = path.join(DATA_DIR, 'manager-nodes.json');
 const DEFAULT_HARVEST_INTERVAL_MS = 60_000;
 let harvesterTimer: NodeJS.Timeout | null = null;
 
-// Default starter nodes if manager-nodes.json doesn't exist yet
-const DEFAULT_NODES: FleetNodeConfig[] = [
-    { id: 'test', name: 'Test Staging Node', url: 'https://test.beanpool.org' },
-    { id: 'mullum', name: 'Mullumbimby', url: 'https://byron.beanpool.org' },
-    { id: 'bris', name: 'Brisbane', url: 'https://bris.beanpool.org' },
-    { id: 'bindarrabi', name: 'Bindarrabi', url: 'https://bindarrabi.beanpool.org' },
-    { id: 'eastgippy', name: 'East Gippsland', url: 'https://eastgippy.beanpool.org' },
-    { id: 'gippsland', name: 'Gippsland', url: 'https://gippsland.beanpool.org' },
-    { id: 'castlemaine', name: 'Castlemaine', url: 'https://castlemaine.beanpool.org' },
-    { id: 'melb', name: 'Melbourne', url: 'https://melb.beanpool.org' },
-    { id: 'review', name: 'Review Node', url: 'https://review.beanpool.org' },
-];
+// With no manager-nodes.json, no nodes: the harvester pulls only what its operator lists. Until 14 Nov 2026 this was a list
+// of BeanPool's own servers, so anyone who turned the harvester on without a list would have pulled from ours.
+const DEFAULT_NODES: FleetNodeConfig[] = [];
 
+/** The node's folder under backups/ and its key in harvester-state.json: core's fleetNodeSlug, which the manager reads too. */
 export function nodeSlug(target: string | { id: string; url?: string; name?: string }): string {
-    if (!target) return 'unknown';
-    const rawId = typeof target === 'string' ? target : (target?.id || '');
-    const cleanId = rawId.replace(/[^a-zA-Z0-9_-]/g, '_');
-    const url = typeof target === 'object' ? (target?.url || '') : '';
-    const name = typeof target === 'object' ? (target?.name || '') : '';
-
-    if (['test', 'mullum', 'bris', 'bindarrabi', 'eastgippy', 'gippsland', 'castlemaine', 'melb', 'review', 'local-node'].includes(cleanId)) {
-        return cleanId;
-    }
-
-    const str = `${rawId} ${url} ${name}`.toLowerCase();
-    if (str.includes('test')) return 'test';
-    if (str.includes('mullum')) return 'mullum';
-    if (str.includes('bris')) return 'bris';
-    if (str.includes('bindarrabi')) return 'bindarrabi';
-    if (str.includes('eastgippy') || str.includes('east-gippsland')) return 'eastgippy';
-    if (str.includes('gippsland')) return 'gippsland';
-    if (str.includes('castlemaine')) return 'castlemaine';
-    if (str.includes('melb') || str.includes('melbourne')) return 'melb';
-    if (str.includes('review')) return 'review';
-    if (str.includes('localhost') || str.includes('127.0.0.1')) return 'local-node';
-
-    return cleanId || 'unknown';
+    return fleetNodeSlug(target);
 }
 
 export function getNodes(): FleetNodeConfig[] {
@@ -171,7 +143,7 @@ export function getNodes(): FleetNodeConfig[] {
         // the file holds owner tokens and passwords. Only the position is kept from it.
         const at = e instanceof SyntaxError ? /(line \d+ column \d+|position \d+)/.exec(e.message)?.[1] : null;
         const what = e instanceof SyntaxError ? `not valid JSON${at ? ` (at ${at})` : ''}` : ((e as NodeJS.ErrnoException)?.code ?? 'unreadable');
-        console.warn(`[Harvester] Failed to read ${NODES_FILE}: ${what}. Using the built-in node list.`);
+        console.warn(`[Harvester] Failed to read ${NODES_FILE}: ${what}. Harvesting no nodes until it reads.`);
     }
     return DEFAULT_NODES;
 }
@@ -205,20 +177,40 @@ function normalizeUrl(url: string): string {
     return trimmed.replace(/\/+$/, '');
 }
 
-/** Fetch remote counts from the public /api/community/info: it needs no credential, so none is sent. */
-async function fetchRemoteCounts(node: FleetNodeConfig): Promise<{ members: number; posts: number } | null> {
+/**
+ * How often a node that does not share its counts is pulled: its owners turned "Share Member Count" off, so its public
+ * /api/community/info carries no counts to tell a change by (risk 10), and with no figure to compare the harvester would
+ * otherwise never pull it again after the first.
+ */
+export const UNSHARED_COUNTS_PULL_MS = 60 * 60_000;
+
+/** The node's counts as the public /api/community/info gives them: both numbers, or `shared: false` and no figures. */
+type RemoteCounts = { shared: true; members: number; posts: number } | { shared: false; members: null; posts: null };
+
+/**
+ * Fetch remote counts from the public /api/community/info: it needs no credential, so none is sent. `shared: false`, and
+ * no figures, when the node answered without them (its owners turned "Share Member Count" off): the harvester then pulls
+ * on the clock, and keeps null rather than a 0 the node never said.
+ */
+async function fetchRemoteCounts(node: FleetNodeConfig): Promise<RemoteCounts | null> {
     try {
         const baseUrl = normalizeUrl(node.url);
         const res = await fetch(`${baseUrl}/api/community/info`, { signal: AbortSignal.timeout(10000) });
         if (res.ok) {
             const data = await res.json() as any;
-            return {
-                members: Number(data.memberCount) || 0,
-                posts: Number(data.postCount) || 0,
-            };
+            const members = data?.memberCount;
+            const posts = data?.postCount;
+            if (Number.isFinite(members) && Number.isFinite(posts)) return { shared: true, members, posts };
+            return { shared: false, members: null, posts: null };
         }
     } catch { /* ignore error and return null */ }
     return null;
+}
+
+/** Whether a node that shares no counts is due a pull: none yet, or the last more than UNSHARED_COUNTS_PULL_MS ago. */
+function unsharedPullDue(prev: NodeHarvestState, now = Date.now()): boolean {
+    const last = prev.lastPullAt ? Date.parse(prev.lastPullAt) : NaN;
+    return !Number.isFinite(last) || now - last >= UNSHARED_COUNTS_PULL_MS;
 }
 
 // ── Sealed files (sealed-keys.md §6.3) ─────────────────────────────────────────────────────
@@ -582,31 +574,21 @@ export function listPlainHistory(target: string | FleetNodeConfig): { file: stri
  * backup it can by default and labels it, so the retry has nothing left to ask for.
  */
 export async function pullBackupForNode(node: FleetNodeConfig): Promise<PullResult> {
-    if (!node.automationToken && !node.adminPassword && !node.replicationToken) {
-        throw new Error('No admin credentials (automationToken / adminPassword / replicationToken) configured');
+    if (!node.automationToken) {
+        throw new Error("No automationToken configured: make one with the backups scope in the node's Settings (Automation tokens)");
     }
     // The whole shape, as the node checks it, before any header is built. The messages never repeat the value: fetch's
     // own error for a header with a control character in it does, and the error is kept in harvester-state.json.
-    if (node.automationToken && !isAutomationTokenShape(node.automationToken)) {
+    if (!isAutomationTokenShape(node.automationToken)) {
         throw new Error('automationToken is not an automation token (bp_ + 12 hex + _ + 64 hex, nothing before or after): make one with the backups scope in the node\'s Settings and copy it whole');
     }
 
     const baseUrl = normalizeUrl(node.url);
-    const headers: Record<string, string> = {};
-    if (node.automationToken) {
-        // An owner's token with the backups scope: the node decides on it alone, so the password is never sent beside it.
-        headers['Authorization'] = `Bearer ${node.automationToken}`;
-    } else {
-        for (const [field, value] of [['adminPassword', node.adminPassword], ['replicationToken', node.replicationToken]] as const) {
-            // eslint-disable-next-line no-control-regex -- control characters are what this looks for
-            if (value && /[\x00-\x1f\x7f]/.test(value)) throw new Error(`${field} has a control character in it (a line break from a paste?): it cannot be sent`);
-        }
-        if (node.adminPassword) headers['X-Admin-Password'] = node.adminPassword;
-        if (node.replicationToken) headers['X-Replication-Token'] = node.replicationToken;
-    }
+    // An owner's token with the backups scope: the node decides on it alone.
+    const headers: Record<string, string> = { Authorization: `Bearer ${node.automationToken}` };
 
     const url = `${baseUrl}/api/local/admin/backup`;
-    // Never followed: a redirect would carry the password and the replication token to wherever it points, and that
+    // Never followed: a redirect would carry the token to wherever it points, and that
     // origin's answer would be kept as this node's backup (credential-redirect.ts).
     const res = await fetch(url, {
         method: 'POST',
@@ -991,8 +973,8 @@ export async function harvestNode(node: FleetNodeConfig, force = false): Promise
         status: 'idle',
         error: null,
         dbSizeBytes: 0,
-        memberCount: 0,
-        postCount: 0,
+        memberCount: null,
+        postCount: null,
         identityStatus: 'missing',
         identityFiles: [],
         historyCount: 0,
@@ -1011,8 +993,9 @@ export async function harvestNode(node: FleetNodeConfig, force = false): Promise
     try {
         const counts = await fetchRemoteCounts(node);
         // Also pull once after this update (backupLock unset), to learn whether the node's backups are locked.
-        const hasDrift = force || !counts || counts.members !== prev.memberCount || counts.posts !== prev.postCount
-            || prev.dbSizeBytes === 0 || prev.backupLock === undefined;
+        // A count is compared only where the node gave one: with none, the clock decides (unsharedPullDue).
+        const hasDrift = force || !counts || prev.dbSizeBytes === 0 || prev.backupLock === undefined
+            || (counts.shared ? counts.members !== prev.memberCount || counts.posts !== prev.postCount : unsharedPullDue(prev));
         const waitUntil = prev.pullBackoff ? Date.parse(prev.pullBackoff.nextPullAt) : 0;
 
         if (hasDrift && !force && waitUntil > Date.now()) {
@@ -1022,6 +1005,7 @@ export async function harvestNode(node: FleetNodeConfig, force = false): Promise
             console.log(`[Harvester] Pulling backup for ${node.name} (${slug}) [force: ${force}]`);
             try {
                 const r = await pullBackupForNode(node);
+                prev.lastPullAt = new Date().toISOString();
                 prev.dbSizeBytes = r.dbSize;
                 prev.backupLock = r.kind === 'sealed'
                     ? { locked: true, message: 'Backups are locked.', at: new Date().toISOString() }
@@ -1081,6 +1065,7 @@ export async function harvestNode(node: FleetNodeConfig, force = false): Promise
             }
         }
 
+        // The node's figures, or null for both when it shares none (never a 0 it didn't say).
         if (counts) {
             prev.memberCount = counts.members;
             prev.postCount = counts.posts;

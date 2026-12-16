@@ -34,6 +34,7 @@ import { db } from './db/db.js';
 import { addConnector } from './connector-manager.js';
 import { setMemberPhoto } from '@beanpool/engine';
 import { TEST_PHOTOS } from './post-test-helper.js';
+import { signRequest, SIGNED_FOR_HEADER, signedForHost } from './signed-request-test-helper.js';
 
 let PORT = 0; // the port startHttpsServer(0) bound
 let BASE = '';
@@ -53,7 +54,7 @@ function makeAuthor(callsign: string) {
          VALUES (?, ?, strftime('%Y-%m-%dT%H:%M:%fZ','now'))`
     ).run(pubKeyHex, callsign);
     setMemberPhoto(db, pubKeyHex, 'data:image/png;base64,iVBORw0KGgo=');
-    db.prepare(`INSERT OR IGNORE INTO accounts (public_key, balance, last_demurrage_epoch) VALUES (?, 0, 0)`).run(pubKeyHex);
+    db.prepare(`INSERT OR IGNORE INTO accounts (public_key, balance_c, last_demurrage_epoch) VALUES (?, 0, 0)`).run(pubKeyHex);
     return { pubKeyHex, privateKey };
 }
 
@@ -62,10 +63,11 @@ async function signedFetch(method: 'GET' | 'POST', path: string, id: { pubKeyHex
     const ts = Date.now();
     const nonce = crypto.randomBytes(16).toString('hex');
     const signPath = path.split('?')[0];
-    const canonical = `${method}\n${signPath}\n${ts}\n${nonce}\n${bodyString}`;
+    const canonical = { method, path: signPath, timestamp: ts, nonce, body: bodyString };
     const headers: Record<string, string> = {
         'X-Public-Key': id.pubKeyHex,
-        'X-Signature': crypto.sign(null, Buffer.from(canonical), id.privateKey).toString('base64'),
+        'X-Signature': signRequest(id.privateKey, canonical),
+        [SIGNED_FOR_HEADER]: signedForHost(),
         'X-Timestamp': String(ts),
         'X-Nonce': nonce,
         ...(extraHeaders || {}),
@@ -76,9 +78,10 @@ async function signedFetch(method: 'GET' | 'POST', path: string, id: { pubKeyHex
     return { status: res.status, body: json, error: json?.error as string | undefined };
 }
 
+/** A listing's price is whole hundredths on the wire (`price_c`): 20 Beans is 2000. */
 const post = (title: string, cashAlsoNeeded: boolean) => ({
     type: 'offer', category: 'general', title, description: 'test listing',
-    credits: 20, priceType: 'fixed', cashAlsoNeeded, photos: TEST_PHOTOS,
+    price_c: 2000, priceType: 'fixed', cashAlsoNeeded, photos: TEST_PHOTOS,
 });
 
 async function main() {
@@ -154,6 +157,29 @@ async function main() {
         ((await signedFetch('GET', `/api/marketplace/posts?id=${cashId}`, author)).body as any[])[0]?.cashAlsoNeeded === true,
         'the string "true" SETS the flag',
     );
+
+    // Invalid flag values on edit (and create) are refused with 400 and leave the stored row untouched.
+    for (const bad of ['yes', 123, null, {}, []]) {
+        const badEdit = await signedFetch('POST', '/api/marketplace/posts/update', author,
+            { id: cashId, authorPublicKey: author.pubKeyHex, cashAlsoNeeded: bad });
+        assert(badEdit.status === 400, `invalid cashAlsoNeeded=${JSON.stringify(bad)} on edit is refused 400 (got ${badEdit.status})`);
+    }
+    assert(
+        ((await signedFetch('GET', `/api/marketplace/posts?id=${cashId}`, author)).body as any[])[0]?.cashAlsoNeeded === true,
+        'refused invalid cashAlsoNeeded edits left the stored flag intact',
+    );
+    // Same rule for repeatable on edit: string "false" clears, invalid value is refused.
+    const repOn = await signedFetch('POST', '/api/marketplace/posts/update', author,
+        { id: cashId, authorPublicKey: author.pubKeyHex, repeatable: true });
+    assert(repOn.status === 200 && ((await signedFetch('GET', `/api/marketplace/posts?id=${cashId}`, author)).body as any[])[0]?.repeatable === true,
+        'repeatable: true is stored on edit');
+    const repStrOff = await signedFetch('POST', '/api/marketplace/posts/update', author,
+        { id: cashId, authorPublicKey: author.pubKeyHex, repeatable: 'false' });
+    assert(repStrOff.status === 200 && ((await signedFetch('GET', `/api/marketplace/posts?id=${cashId}`, author)).body as any[])[0]?.repeatable === false,
+        'repeatable: "false" CLEARS the flag on edit');
+    const repBad = await signedFetch('POST', '/api/marketplace/posts/update', author,
+        { id: cashId, authorPublicKey: author.pubKeyHex, repeatable: 'maybe' });
+    assert(repBad.status === 400, `invalid repeatable="maybe" on edit is refused 400 (got ${repBad.status})`);
 
     // ── 4. Cash cannot travel: a peer node never sees a cash-flagged listing ────
     // Remote browsing hits this same endpoint, so the peer Origin is the signal.

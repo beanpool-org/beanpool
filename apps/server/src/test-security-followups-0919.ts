@@ -125,11 +125,11 @@ async function callRouter(
 function makeMember(callsign: string): string {
     const pk = crypto.randomBytes(32).toString('hex');
     db.prepare(`
-        INSERT INTO members (public_key, callsign, joined_at, status, earned_credit, updated_at)
+        INSERT INTO members (public_key, callsign, joined_at, status, earned_credit_c, updated_at)
         VALUES (?, ?, ?, 'active', 100, strftime('%Y-%m-%dT%H:%M:%fZ','now'))
     `).run(pk, callsign, new Date(Date.now() - 60 * 86400_000).toISOString());
     setMemberPhoto(db, pk, 'data:image/png;base64,iVBORw0KGgo=');
-    db.prepare('INSERT INTO accounts (public_key, balance, last_demurrage_epoch) VALUES (?, 0, 0) ON CONFLICT(public_key) DO NOTHING').run(pk);
+    db.prepare('INSERT INTO accounts (public_key, balance_c, last_demurrage_epoch) VALUES (?, 0, 0) ON CONFLICT(public_key) DO NOTHING').run(pk);
     return pk;
 }
 
@@ -142,7 +142,7 @@ const closeForTick = (id: string) => db.prepare("UPDATE decisions SET closes_at 
 function pendingEscrowRow(buyer: string, seller: string): string {
     const id = 'mt-' + crypto.randomUUID();
     db.prepare(`
-        INSERT INTO marketplace_transactions (id, post_id, buyer_pubkey, seller_pubkey, credits, status, created_at)
+        INSERT INTO marketplace_transactions (id, post_id, buyer_pubkey, seller_pubkey, amount_c, status, created_at)
         VALUES (?, ?, ?, ?, 10, 'pending', ?)
     `).run(id, 'post-' + crypto.randomUUID(), buyer, seller, new Date().toISOString());
     return id;
@@ -194,12 +194,13 @@ async function run() {
     const removeOwner = { id: removalInGraceFromBefore(owner, doomedOwner, 'Remove DoomedOwner') };
     const accelPlainOwner = await callRouter(admin, 'POST', `/api/local/admin/decisions/${removeOwner.id}/accelerate`, { actor: plainAdmin });
     assert(accelPlainOwner.status === 403 && statusOf(doomedOwner) === 'disabled', 'nor on removing an owner');
-    // Cutting short an owner's removal removes an owner: the owner's fresh proof (#1984 confirmation N-1). The password with
-    // the node's 2FA off has none to give, so it is refused (fail closed); the phone's Manage, pressed just now, is one.
-    const accelPassword = await callRouter(admin, 'POST', `/api/local/admin/decisions/${removeOwner.id}/accelerate`);
-    assert(accelPassword.status === 403 && accelPassword.body?.code === 'fresh_proof_needs_2fa' && statusOf(doomedOwner) === 'disabled'
+    // Cutting short an owner's removal removes an owner: the owner's fresh proof (#1984 confirmation N-1). An owner's
+    // computer session has none to give (phone_required); the phone's Manage, pressed just now, is one.
+    const accelNoProof = await callRouter(admin, 'POST', `/api/local/admin/decisions/${removeOwner.id}/accelerate`,
+        { actor: owner, state: { isKeySession: true, phoneHandoff: false, keySessionCreatedAt: Date.now() } });
+    assert(accelNoProof.status === 403 && accelNoProof.body?.code === 'phone_required' && statusOf(doomedOwner) === 'disabled'
         && getDecision(removeOwner.id)!.status === 'execution_pending_grace',
-        `the password (owner level) without a fresh proof cannot: still in grace (got ${accelPassword.status} ${JSON.stringify(accelPassword.body)})`);
+        `an owner without a fresh proof (a computer's session) cannot: still in grace (got ${accelNoProof.status} ${JSON.stringify(accelNoProof.body)})`);
     const accelFresh = await callRouter(admin, 'POST', `/api/local/admin/decisions/${removeOwner.id}/accelerate`,
         { actor: owner, state: { isKeySession: true, phoneHandoff: true, keySessionCreatedAt: Date.now() } });
     assert(accelFresh.status === 200 && statusOf(doomedOwner) === 'pruned', `an owner with a fresh proof (Manage just now) can (got ${accelFresh.status} ${JSON.stringify(accelFresh.body)})`);
@@ -339,8 +340,8 @@ async function run() {
         }
     }
     assert(sentOk === 20, `20 group lines from two members behind one IP all go through (got ${sentOk})`);
-    const lookup = await callRouter(community, 'GET', '/api/recovery/lookup/alice', { ip: NAT_IP });
-    assert(lookup.status === 200, `a recovery lookup from that IP is not locked out (got ${lookup.status} ${JSON.stringify(lookup.body)})`);
+    const nameCheck = await callRouter(community, 'GET', '/api/members/callsign-available/alice', { ip: NAT_IP });
+    assert(nameCheck.status === 200, `a name check from that IP, which the auth limiter counts, is not locked out (got ${nameCheck.status} ${JSON.stringify(nameCheck.body)})`);
     const viaSend = await callRouter(messaging, 'POST', '/api/messages/send', {
         actor: bob, ip: NAT_IP,
         // The sealed form of a group line (the readable one an old app sent is refused, and is the keeper-read-cursor suite's check).
@@ -356,8 +357,8 @@ async function run() {
     assert(aliceOver.status === 429, `line ${CHAT_LINES_PER_MINUTE + 1} from Alice is refused`);
     const bobStill = await callRouter(groups, 'POST', `/api/groups/${hall.id}/chat/message`, { actor: bob, ip: NAT_IP, body: lockedGroupLine(db, hall.id) });
     assert(bobStill.status === 201, 'while Bob, on the same IP, keeps his own budget');
-    const lookupAfter = await callRouter(community, 'GET', '/api/recovery/lookup/bob', { ip: NAT_IP });
-    assert(lookupAfter.status === 200, 'and recovery lookup from that IP still works');
+    const nameCheckAfter = await callRouter(community, 'GET', '/api/members/callsign-available/bob', { ip: NAT_IP });
+    assert(nameCheckAfter.status === 200, 'and a name check from that IP still works');
 
     // ── 4. Branch prune that would leave no owner ────────────────────────────────────────
     // Last: it rearranges who the node's owners are.
@@ -367,11 +368,12 @@ async function run() {
     db.prepare('UPDATE members SET invited_by = ? WHERE public_key IN (?, ?)').run(root, sibling, owner);
     const otherOwners = (db.prepare("SELECT nr.member_pubkey FROM node_roles nr JOIN members m ON m.public_key = nr.member_pubkey WHERE nr.role = 'owner' AND m.status = 'active' AND nr.member_pubkey != ?").all(owner) as any[]);
     assert(otherOwners.length === 0, 'setup: Owner is the only active owner');
-    // A branch with an owner in it asks the owner's fresh proof first (#1984 confirmation N-1): the password with the node's
-    // 2FA off has none (fail closed). With the phone's Manage just now, the engine's sole-owner rule answers.
+    // A branch with an owner in it asks the owner's fresh proof first (#1984 confirmation N-1): a computer's session has none
+    // (phone_required). With the phone's Manage just now, the engine's sole-owner rule answers.
     const freshPhone = () => ({ isKeySession: true, phoneHandoff: true, keySessionCreatedAt: Date.now() });
-    const pruneNoProof = await callRouter(admin, 'POST', `/api/local/admin/branches/${root}/prune`);
-    assert(pruneNoProof.status === 403 && pruneNoProof.body?.code === 'fresh_proof_needs_2fa' && [root, sibling, owner].every(pk => statusOf(pk) === 'active'),
+    const pruneNoProof = await callRouter(admin, 'POST', `/api/local/admin/branches/${root}/prune`,
+        { state: { isKeySession: true, phoneHandoff: false, keySessionCreatedAt: Date.now() } });
+    assert(pruneNoProof.status === 403 && pruneNoProof.body?.code === 'phone_required' && [root, sibling, owner].every(pk => statusOf(pk) === 'active'),
         `without a fresh proof a branch with an owner in it is refused, nobody pruned (got ${pruneNoProof.status} ${JSON.stringify(pruneNoProof.body)})`);
     const pruneSole = await callRouter(admin, 'POST', `/api/local/admin/branches/${root}/prune`, { state: freshPhone() });
     assert(pruneSole.status === 400 && /only owner/.test(pruneSole.body?.error || ''), `a branch holding the only owner is refused (got ${pruneSole.status} ${JSON.stringify(pruneSole.body)})`);

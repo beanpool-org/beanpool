@@ -4,6 +4,8 @@
  * rendered with react-dom and React Native stood in for. New app, old node: a node that doesn't say it can gets no tick.
  */
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+vi.mock('react-native-keyboard-controller', () => ({ KeyboardAvoidingView: ({ children }: any) => children }));
+vi.mock('../../components/useKeepCaretVisible', () => ({ useKeepCaretVisible: () => ({ scrollRef: { current: null }, scrollProps: {} }) })); // the real one needs the keyboard library's native side
 import { act, createElement, type ReactNode } from 'react';
 import { createRoot, type Root } from 'react-dom/client';
 import { POLL_BALLOT_SEALED, POLL_OTHER_WORDS_MAX } from '@beanpool/core';
@@ -14,7 +16,7 @@ vi.mock('react-native', () => {
         createElement(tag, { 'data-testid': testID, 'aria-label': accessibilityLabel, onClick: onPress, disabled }, children);
     return {
         View: el('div'), Text: el('span'), Pressable: el('button'), ActivityIndicator: () => null, ScrollView: el('div'), Modal: ({ visible, children }: any) => (visible ? createElement('div', null, children) : null),
-        KeyboardAvoidingView: el('div'), Platform: { OS: 'android' },
+        KeyboardAvoidingView: el('div'), Platform: { OS: 'android' }, useWindowDimensions: () => ({ width: 390, height: 844, scale: 2, fontScale: 1 }),
         TextInput: ({ testID, value, maxLength, onChangeText, placeholder }: any) => createElement('input', { 'data-testid': testID, value: value ?? '', maxLength, placeholder, onChange: (e: any) => onChangeText?.(e.target.value) }),
         Alert: { alert: vi.fn() }, StyleSheet: { create: <T,>(s: T) => s },
     };
@@ -27,6 +29,10 @@ vi.mock('../../app/ThemeContext', () => ({
 vi.mock('../../components/MemberAvatar', () => ({ MemberAvatar: () => null }));
 vi.mock('../../components/showcase/LocalCommunityMark', () => ({ LocalCommunityMark: () => null }));
 vi.mock('../db', () => ({
+    // The poll form asks when this member may start their next poll (poll-once-a-week): null = now.
+    getPollNextStart: async () => null,
+    // The poll form asks the signer's role for its 30 and 90 day lengths (poll-length-render.test.ts): a member here.
+    isOwnerOrAdminHere: async () => false,
     votePoll: vi.fn(), closePoll: vi.fn(), isOwnerHere: vi.fn(), createPost: vi.fn(),
     getPollOtherAnswers: vi.fn(), reportPollOtherAnswer: vi.fn(), removePollOtherAnswer: vi.fn(),
 }));

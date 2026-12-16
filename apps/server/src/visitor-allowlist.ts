@@ -19,9 +19,9 @@
  * holds no role (engine/node-roles.ts NODE_ROLE_ACTS).
  *
  * Federation needs nothing here. Its paths reach a federation visitor's row through the peer protocol and engine calls,
- * never a request that row signs on this node: the relayed DM (federation-protocol.ts relay_message: registerVisitor,
- * then createConversation and sendMessage as the visitor), the settlement exchange (handleReserve: registerVisitor), the
- * listing pull (registerVisitor and a posts insert) and the handshake (registerVisitor). The cross-community purchase
+ * never a request that row signs on this node: the settlement exchange (handleReserve: registerVisitor), the listing pull
+ * (registerVisitor and a posts insert) and the handshake (registerVisitor). The relayed DM (relay_message) is deleted
+ * (X7): mail from another community makes no row here at all (engine/relay-mail.ts). The cross-community purchase
  * and commission (/api/federation/purchase, /api/federation/commission) are the buyer's own node's routes, signed by a
  * member there; a visitor's row signing one here gets this refusal where it had the route's ("buy from home").
  */
@@ -85,6 +85,8 @@ export const VISITOR_WRITES: readonly VisitorWrite[] = [
     { method: 'POST', path: '/api/join/sso-nonce', why: "the open door's sign-in" },
     { method: 'POST', path: '/api/join/knock', why: 'a knock (its status is a public read)' },
     { method: 'POST', path: '/api/join/knock/cancel', why: 'cancel an open knock' },
+    { method: 'POST', path: '/api/web-push', why: "Tell me when they answer, on its open knock's waiting page (routes/web-push.ts)" },
+    { method: 'DELETE', path: '/api/web-push', why: 'its own browser subscription, gone' },
     // Asking to take over a member's account with an admin's re-key code (engine/rekey-redeem.ts): the route refuses every
     // key that has a row here, a visitor's included, with the sentence that says to use a phone with no account here.
     { method: 'POST', path: '/api/member/re-enroll', why: "a re-key ask, which the route itself refuses for any key with a row here, with its own plain sentence" },

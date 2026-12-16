@@ -7,11 +7,12 @@ import {
     TextInput,
     Pressable,
     ScrollView,
-    Alert,
     ActivityIndicator,
-    KeyboardAvoidingView,
-    Platform,
 } from 'react-native';
+import { Alert } from '../utils/keyboard-alert';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
+import { useModalKeyboardLift } from './useModalKeyboardLift';
+import { useScrollFieldIntoView } from './useScrollFieldIntoView';
 import { MaterialCommunityIcons } from '@expo/vector-icons';
 import { useTheme, useStyles } from '../app/ThemeContext';
 import {
@@ -21,7 +22,7 @@ import {
 } from '../utils/db';
 import { beansOn, type NodeFeatures } from '../utils/node-profile';
 import { decisionTouchesFor, decisionEffectsFor, proposeTitlePlaceholder } from '../utils/beans-off';
-import { amountRefusalWords, ANY_DECIMALS, inCapitalsOf, isAmbiguousAmount, keeperWords, parseAmount, t, word, type WordKey } from '@beanpool/core';
+import { amountRefusalWords, inCapitalsOf, isAmbiguousAmount, isHundredths, keeperWords, parseHundredths, t, word, type WordKey } from '@beanpool/core';
 import { Sentence } from './Sentence';
 import { signedRequestWords } from './signed-request-lines';
 
@@ -30,10 +31,14 @@ interface Props {
     onClose: () => void;
     onCreated: () => void;
     identity: any;
-    /** Not read since removal by vote S3: it fed the removal's debt line, and a removal is no longer proposed here. */
+    /**
+     * The Commons pot, whole hundredths of a Bean. Not read since removal by vote S3: it fed the removal's debt line, and a
+     * removal is no longer proposed here.
+     */
     commonsBalance: number;
-    members?: Array<{ publicKey: string; callsign?: string; balance?: number }>;
-    treasuries?: Array<{ publicKey: string; name: string; balance?: number; lifecycle?: string | null }>;
+    members?: Array<{ publicKey: string; callsign?: string }>;
+    /** The Commons list's rows; each balance_c, whole hundredths, as the node sends it (not read here). */
+    treasuries?: Array<{ publicKey: string; name: string; balance_c?: number; lifecycle?: string | null }>;
     features?: NodeFeatures | null;
 }
 
@@ -53,10 +58,8 @@ const EFFECTS_BY_TOUCH: Record<DecisionTouch, Array<{ id: DecisionEffect; label:
         { id: 'suspend_member', label: word('Suspend Member'), desc: word('Temporary freeze of trading and messaging') },
         { id: 'unsuspend_member', label: word('Unsuspend Member'), desc: word('Restore member to active standing (simple majority)') },
         { id: 'reinstate_member', label: word('Reinstate Member'), desc: word('Cancel pending removal and restore account (simple majority)') },
-        { id: 'freeze_credit', label: word('Freeze Credit'), desc: word('Lock credit floor to zero') },
-        { id: 'unfreeze_credit', label: word('Unfreeze Credit'), desc: word('Restore credit floor (simple majority)') },
-        { id: 'grant_voucher', label: word('Grant Voucher'), desc: word('Authorise member to vouch for newcomers') },
-        { id: 'revoke_voucher', label: word('Revoke Voucher'), desc: word('Remove vouching privileges') },
+        { id: 'freeze_credit', label: word('Freeze Credit'), desc: word('Lock the credit line at zero') },
+        { id: 'unfreeze_credit', label: word('Unfreeze Credit'), desc: word('Restore the credit line (simple majority)') },
         { id: 'remove_lead_keeper', label: word('Remove a lead keeper or project leader'), desc: word("Replace an enterprise's lead keeper or a project's leader") },
     ],
     pool: [
@@ -99,6 +102,11 @@ export function ProposeDecisionModal({
     features,
 }: Props) {
     const { colors } = useTheme();
+    // Lifted by the keyboard's height, never React Native's KeyboardAvoidingView (iOS-only: Android got no lift) and never a
+    // nested KeyboardProvider: see components/useModalKeyboardLift. The form scrolls the field being typed in into view.
+    const insets = useSafeAreaInsets();
+    const lift = useModalKeyboardLift(insets.top + 8);
+    const fieldScroll = useScrollFieldIntoView();
     const showsBeans = beansOn(features);
     const availableTouches = useMemo(() => TOUCH_OPTIONS.filter(opt => decisionTouchesFor(features).includes(opt.id)), [features]);
     const [title, setTitle] = useState('');
@@ -337,19 +345,20 @@ export function ProposeDecisionModal({
 
         let params: any = {};
         if (effect === 'grant_enterprise' || effect === 'grant_hardship') {
-            // The language's decimal mark (core parseAmount): fr "12,5" is 12.5, never refused as not a number; "1.000", which
-            // could be a thousand, is refused in words that say so. The node's cents rule decides the decimals, as before.
-            const read = parseAmount(grantAmount, undefined, ANY_DECIMALS);
-            if (!read.ok && isAmbiguousAmount(read.refusal)) {
+            // The language's decimal mark, to whole hundredths (core parseHundredths): fr "12,5" is 1,250, never refused as not a
+            // number; "1.000", which could be a thousand, and a third decimal are refused in words that say so. The node takes
+            // the grant as params.amount_c (decisions-engine.ts), the old `amount` refused.
+            const read = parseHundredths(grantAmount);
+            if (!read.ok && (isAmbiguousAmount(read.refusal) || read.refusal === 'too-many-decimals')) {
                 Alert.alert(t('Invalid Amount'), amountRefusalWords(read.refusal));
                 return;
             }
-            const amount = read.ok ? read.value : NaN;
-            if (!amount || amount <= 0) {
+            const amount_c = read.ok ? read.value : NaN;
+            if (!isHundredths(amount_c) || amount_c <= 0) {
                 Alert.alert(t('Invalid Amount'), t('Please specify a valid grant amount in Beans.'));
                 return;
             }
-            params = { amount };
+            params = { amount_c };
         } else if (effect === 'remove_lead_keeper') {
             if (!enterprisePubkey.trim()) {
                 Alert.alert(t('Missing project or enterprise'), t('Please pick the project or enterprise, or enter its public key.'));
@@ -402,11 +411,8 @@ export function ProposeDecisionModal({
 
     return (
         <Modal visible={isOpen} animationType="slide" transparent onRequestClose={onClose}>
-            <KeyboardAvoidingView
-                behavior={Platform.OS === 'ios' ? 'padding' : undefined}
-                style={styles.overlay}
-            >
-                <View style={styles.sheet}>
+            <View style={styles.overlay}>
+                <View style={[styles.sheet, { maxHeight: lift.maxHeight, marginBottom: lift.lift }]}>
                     <View style={styles.header}>
                         <Text style={styles.headerTitle}>{t('Propose a Community Decision')}</Text>
                         <Pressable accessibilityRole="button" accessibilityLabel={t('Close modal')} onPress={onClose} style={styles.closeBtn}>
@@ -414,7 +420,7 @@ export function ProposeDecisionModal({
                         </Pressable>
                     </View>
 
-                    <ScrollView style={styles.body} contentContainerStyle={{ paddingBottom: 24 }}>
+                    <ScrollView {...fieldScroll.scrollProps} style={styles.body} contentContainerStyle={{ paddingBottom: 24 }} keyboardShouldPersistTaps="handled">
                         {/* What it touches */}
                         <Text style={styles.sectionLabel}>{inCapitalsOf(t('What does this decision touch? (§3.6)'))}</Text>
                         <View style={styles.segmentRow}>
@@ -440,6 +446,7 @@ export function ProposeDecisionModal({
                         {/* Title & Description */}
                         <Text style={styles.sectionLabel}>{inCapitalsOf(t('Title'))}</Text>
                         <TextInput
+                            {...fieldScroll.inputProps}
                             style={styles.input}
                             placeholder={proposeTitlePlaceholder(features)}
                             placeholderTextColor={colors.text.muted}
@@ -449,6 +456,7 @@ export function ProposeDecisionModal({
 
                         <Text style={styles.sectionLabel}>{inCapitalsOf(t('Description & Case'))}</Text>
                         <TextInput
+                            {...fieldScroll.inputProps}
                             style={[styles.input, styles.textArea]}
                             placeholder={t('Explain why this decision is needed, what will be done, and who is responsible.')}
                             placeholderTextColor={colors.text.muted}
@@ -509,6 +517,7 @@ export function ProposeDecisionModal({
                                     </View>
                                 )}
                                 <TextInput
+                                    {...fieldScroll.inputProps}
                                     style={styles.input}
                                     placeholder={t('Or enter its public key...')}
                                     placeholderTextColor={colors.text.muted}
@@ -525,6 +534,7 @@ export function ProposeDecisionModal({
                                     {inCapitalsOf(effect === 'remove_lead_keeper' ? lead.label : t('Target Member Public Key or Callsign'))}
                                 </Text>
                                 <TextInput
+                                    {...fieldScroll.inputProps}
                                     style={styles.input}
                                     placeholder={effect === 'remove_lead_keeper' ? lead.placeholder : t('Enter member callsign or pubkey...')}
                                     placeholderTextColor={colors.text.muted}
@@ -538,6 +548,7 @@ export function ProposeDecisionModal({
                             <>
                                 <Text style={styles.sectionLabel}>{inCapitalsOf(t('Project or enterprise public key'))}</Text>
                                 <TextInput
+                                    {...fieldScroll.inputProps}
                                     style={styles.input}
                                     placeholder={t('Enter its public key...')}
                                     placeholderTextColor={colors.text.muted}
@@ -546,6 +557,7 @@ export function ProposeDecisionModal({
                                 />
                                 <Text style={styles.sectionLabel}>{inCapitalsOf(t('Grant Amount (Beans)'))}</Text>
                                 <TextInput
+                                    {...fieldScroll.inputProps}
                                     style={styles.input}
                                     placeholder={t('e.g. {amount}', { amount: 250 })}
                                     placeholderTextColor={colors.text.muted}
@@ -560,6 +572,7 @@ export function ProposeDecisionModal({
                             <>
                                 <Text style={styles.sectionLabel}>{inCapitalsOf(t('Recipient Member Public Key'))}</Text>
                                 <TextInput
+                                    {...fieldScroll.inputProps}
                                     style={styles.input}
                                     placeholder={t('Enter recipient pubkey...')}
                                     placeholderTextColor={colors.text.muted}
@@ -568,6 +581,7 @@ export function ProposeDecisionModal({
                                 />
                                 <Text style={styles.sectionLabel}>{inCapitalsOf(t('Hardship Amount (Beans)'))}</Text>
                                 <TextInput
+                                    {...fieldScroll.inputProps}
                                     style={styles.input}
                                     placeholder={t('e.g. {amount}', { amount: 100 })}
                                     placeholderTextColor={colors.text.muted}
@@ -609,7 +623,7 @@ export function ProposeDecisionModal({
                         </Pressable>
                     </ScrollView>
                 </View>
-            </KeyboardAvoidingView>
+            </View>
         </Modal>
     );
 }

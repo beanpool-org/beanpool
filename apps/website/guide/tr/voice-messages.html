@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<!-- Generated from packages/beanpool-guide/content/tr by packages/beanpool-guide/scripts/build.mjs. Do not edit by hand. -->
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sesli mesajlar — BeanPool members' guide</title>
+    <meta name="description" content="Bir mesajı yazmak yerine kaydedin, bire bir bir sohbette ya da bir grubun kilitli sohbetinde. Nerede gönderebileceğiniz, dinleme, sunucunun onu ne kadar tuttuğu ve nelerin gizli kaldığı.">
+    <link rel="canonical" href="https://beanpool.org/guide/tr/voice-messages">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="BeanPool">
+    <meta property="og:title" content="Sesli mesajlar — BeanPool members' guide">
+    <meta property="og:description" content="Bir mesajı yazmak yerine kaydedin, bire bir bir sohbette ya da bir grubun kilitli sohbetinde. Nerede gönderebileceğiniz, dinleme, sunucunun onu ne kadar tuttuğu ve nelerin gizli kaldığı.">
+    <meta property="og:url" content="https://beanpool.org/guide/tr/voice-messages">
+    <meta property="og:image" content="https://beanpool.org/og-image.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="The BeanPool bean logo beside the words BeanPool and Exchange for Communities, Not Commercial Banks">
+    <meta property="og:locale" content="tr_TR">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="icon" type="image/png" href="../../favicon.png">
+    <link rel="stylesheet" href="../../fonts/fonts.css">
+    <link rel="stylesheet" href="../../style.css?v=2.5">
+    <style>
+        /* Width only: .legal-content's top margin is what clears the fixed navbar. */
+        .guide { max-width: 760px; }
+        .guide .kicker { color: var(--text-muted); font-size: 0.85rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 0.4rem; }
+        .guide .lede { font-size: 1.1rem; color: var(--text-secondary); margin-bottom: 1.5rem; }
+        .guide h3 { font-family: var(--font-header); color: var(--text-primary); font-size: 1.1rem; margin: 1.4rem 0 0.5rem; }
+        .guide strong { color: var(--text-primary); }
+        .guide .guide-list { list-style: none; padding: 0; margin: 1.5rem 0 0; }
+        .guide .guide-list li { margin: 0 0 0.75rem; }
+        .guide .guide-list a { display: block; padding: 1rem 1.15rem; border: 1px solid var(--border); border-radius: 12px; text-decoration: none; }
+        .guide .guide-list a span { display: block; color: var(--text-secondary); font-size: 0.95rem; margin-top: 0.2rem; }
+        .guide .guide-toc { border: 1px solid var(--border); border-radius: 12px; padding: 0.9rem 1.15rem; margin: 1rem 0 0.5rem; }
+        .guide .guide-toc h2 { margin: 0 0 0.4rem; font-size: 1rem; }
+        .guide .guide-toc ul { margin: 0; padding-left: 1.1rem; }
+        .guide .guide-toc a { display: inline-block; padding: 0.7rem 0; min-height: 48px; box-sizing: border-box; }
+        .guide h2[id], .guide h3[id] { scroll-margin-top: 110px; }
+        .guide .guide-manual, .guide .guide-related { margin-top: 2.5rem; }
+        .guide .guide-foot { margin-top: 2.5rem; padding-top: 1.25rem; border-top: 1px solid var(--border); color: var(--text-muted); font-size: 0.95rem; }
+        .guide-nav .nav-links { gap: 1.25rem; }
+        /* The site hides nav links on phones (the home page has a menu instead); these stay, as 48px targets. */
+        @media (max-width: 768px) { .guide-nav .nav-links a { display: inline-flex !important; align-items: center; min-height: 48px; } }
+        @media (max-width: 480px) {
+            .guide { margin-left: 16px; margin-right: 16px; padding: 1.5rem 1.1rem; }
+            .guide-nav .logo span { display: none; }
+            /* Three links don't fit beside the logo at 320px with large text; the bean logo already goes home. */
+            .guide-nav .nav-inner { padding-left: 16px; padding-right: 16px; }
+            .guide-nav .nav-links a.guide-nav-home { display: none !important; }
+        }
+    </style>
+</head>
+<body>
+    <nav id="navbar" class="guide-nav">
+        <div class="nav-inner">
+            <a href="../../index.html" class="logo"><img src="../../bean.png" alt="BeanPool" style="width: 44px; height: 44px; object-fit: contain; vertical-align: middle; margin-right: 0.2rem;" /> <span>BeanPool</span></a>
+            <div class="nav-links">
+                <a href="../index.html">Members' guide</a>
+                <a href="../../help.html">Help</a>
+                <a href="../../index.html" class="guide-nav-home">Home</a>
+            </div>
+        </div>
+    </nav>
+
+    <main class="legal-content glass-panel guide">
+        <p class="kicker"><a href="../index.html">Members' guide</a> · <a href="../index.html#talk">Sohbet</a></p>
+        <h1>Sesli mesajlar</h1>
+        <p class="lede">Bir mesajı yazmak yerine kaydedin, bire bir bir sohbette ya da bir grubun kilitli sohbetinde. Nerede gönderebileceğiniz, dinleme, sunucunun onu ne kadar tuttuğu ve nelerin gizli kaldığı.</p>
+        <p class="guide-stale-note">This page is newer in English.</p>
+        <h2>Nerede gönderebilirsiniz</h2>
+        <ul>
+            <li><strong>Bire bir bir sohbette</strong>, sıradan bir sohbet olduktan sonra: ilk mesajınız hâlâ bir mesaj isteğiyken değil.</li>
+            <li><strong>Bir grubun sohbetinde</strong>, uçtan uca kilitli olduğu yerde.</li>
+            <li>Telefonda ve web uygulamasında Chrome, Edge ve Safari'de.</li>
+        </ul>
+        <p>Sesli mesajlar etkinlik veya girişim sohbetlerinde (topluluğun sunucusu bunları okuyabilir), mesaj isteğinde, forumda ya da başka bir topluluktan biriyle olan sohbette gönderilemez. Mikrofon yalnızca topluluğunuzun sunucusunun sesli mesaj aldığı yerde görünür: eski bir sunucu almaz ve o zaman mikrofon yoktur. Siz kaydederken bu değişirse kayıt saklanır ve kutu şunu söyler: &quot;Bu topluluk henüz sesli mesaj almıyor. Hiçbir şey gönderilmedi.&quot;</p>
+        <p>Biri size mesaj isteğinde sesli mesaj gönderirse şöyle görünür: &quot;🎤 Sesli mesaj: kabul ettiğinizde görünür&quot;. Siz kabul edene kadar indirilmez.</p>
+        <h2>Telefonda kaydetme</h2>
+        <p>Kutu boşken gönder düğmesi bir mikrofondur.</p>
+        <ul>
+            <li><strong>Kaydetmek için basılı tutun, göndermek için bırakın.</strong> Kaydederken mikrofon kırmızıya döner ve bir saat işler.</li>
+            <li><strong>İptal için sola kaydırın</strong> (&quot;İptal için kaydırın&quot;). Hiçbir şey gönderilmez.</li>
+            <li><strong>Kilitlemek için yukarı kaydırın</strong>, sonra bırakabilirsiniz. Durdur'a dokunun, ardından dinleyin, çöp kutusuyla silin veya gönderin.</li>
+            <li>Bir saniyeden kısa olan hiçbir şey göndermez ve kutunun üstünde &quot;Kaydetmek için basılı tutun&quot; görünür.</li>
+            <li>Bir kayıt en fazla 3 dakika olabilir. 3:00'te kendiliğinden durur ve göndermenizi bekler.</li>
+            <li>Ekran okuyucu açıkken ya da metin 1.5 kat veya daha büyükken basılı tutulacak bir şey yoktur: başlatmak için dokunun (<strong>Sesli mesaj kaydet</strong>), sonra durdurmak için dokunun.</li>
+        </ul>
+        <p>İlk seferde, mikrofonu basılı tutmak yalnızca telefondan BeanPool'un onu kullanmasına izin vermesini ister. Ondan önce asla sormaz. Mikrofon BeanPool için kapalıysa uygulama &quot;BeanPool için mikrofon kapalı&quot; der ve <strong>Ayarları Aç</strong> gösterir.</p>
+        <p>Başka bir uygulamaya geçmek kaydı durdurur ve göndermeniz ya da silmeniz için saklar: asla kendiliğinden gönderilmez. Sohbetten ayrılmak göndermediğiniz bir kaydı atar. Bir sesli mesaj gönderilemezse uygulama &quot;Sesli mesaj gönderilmedi&quot; der ve kaydı saklar, böylece yeniden deneyebilirsiniz.</p>
+        <h2>Web uygulamasında kaydetme</h2>
+        <p>Başlatmak için mikrofona tıklayın, işiniz bitince durdurun. Sonra dinleyin, silin veya gönderin. İlk tıklama tarayıcınızdan siteye mikrofonu kullanma izni vermesini ister. Tarayıcı reddederse web uygulaması &quot;Mikrofon bu site için kapalı. Tarayıcının site ayarlarından izin verin, sonra tekrar deneyin.&quot; der. Bir saniyeden kısa olan hiçbir şey göndermez: &quot;Göndermek için çok kısa. En az bir saniye kaydedin.&quot;</p>
+        <ul>
+            <li><strong>Firefox</strong> sesli mesajları oynatabilir ama kaydedemez. Bunun yerine web uygulaması &quot;Bu tarayıcı sesli mesaj kaydedemiyor. Chrome, Edge, Safari ve telefon uygulaması kaydedebilir.&quot; der.</li>
+            <li><strong>Düz http üzerinden açılan bir topluluk sayfası</strong>, ev ağında olduğu gibi, o da kaydedemez: &quot;Bu adreste sesli mesaj kaydedilemez. Telefon uygulaması kaydedebilir.&quot;</li>
+        </ul>
+        <h2>Dinleme</h2>
+        <ul>
+            <li>Oynat'a dokunun. İçinde ilerlemek için dalga boyunca sürükleyin.</li>
+            <li>Hız düğmesi 1×, 1.5×, 2× arasında döner ve seçiminizi hatırlar.</li>
+            <li>Biri bittiğinde sohbette hemen ardından gelen sesli mesaj, sizin değilse ve henüz oynatmadıysanız kendiliğinden oynar. Aynı anda yalnızca biri oynar.</li>
+            <li>Telefonda telefon sessizdeyken bile hoparlörden oynar. Sohbetten ayrıldığınızda ya da başka bir uygulamaya geçtiğinizde durur. Web uygulamasında sohbetten ayrıldığınızda durur.</li>
+            <li>Dinlediğinizi kimseye söylenmez. İki mavi onay işareti yine de bir mesajın okunduğunu söyler.</li>
+        </ul>
+        <p>Telefonda sohbet listeniz &quot;🎤 Sesli mesaj&quot; gösterir; Ana Sayfa'daki bir sohbet kartı ve alıntılanmış bir yanıt da her iki uygulamada bunu gösterir. Bir uyarı yalnızca şunu söyler: &quot;Yeni bir mesajın var.&quot; (bir grupta, &quot;Gruplarından birinde yeni mesaj var.&quot;).</p>
+        <p>Sesli mesajlar düzenlenemez. Kendi sesli mesajlarınızdan birini, her mesaj gibi, silebilirsiniz: bkz. &quot;Mesajlar&quot;.</p>
+        <p>Bir sesli mesaj oynamazsa nedenini söyler: &quot;Bu sesli mesaj oynatılamıyor.&quot; (web uygulamasında, tarayıcı sesi oynatamadığı yerde, &quot;Bu sesli mesaj bu tarayıcıda oynatılamıyor.&quot;), ya da &quot;Sesli mesaj kullanılamıyor. Tekrar denemek için dokunun.&quot;</p>
+        <h2>Ne kadar saklanır</h2>
+        <p>Topluluğunuzun sunucusu bir sesli mesajı 30 gün tutar, sonra sesi siler. Mesaj sohbette kalır.</p>
+        <ul>
+            <li><strong>Telefonda</strong>, gönderdiğiniz veya oynattığınız sesler telefonda saklanır, en fazla 200 MB, en eskiler önce gider. Orada oynattığınız bir sesli mesaj 30 günden sonra da oynar.</li>
+            <li><strong>Web uygulamasında</strong> tarayıcıda hiçbir şey saklanmaz. 30 günden sonra ve onu hiç oynatmamış bir telefonda mesaj şunu söyler: &quot;Bu sesli mesaj artık sunucuda yok.&quot;</li>
+            <li>Bir grubun sohbetinde bildirilen bir sesli mesaj, bildirim beklerken moderatörler için saklanır.</li>
+        </ul>
+        <p>Sesli mesajlar bir günde gönderebileceğiniz fotoğraflara sayılır (topluluğunuz başka bir miktar belirlemedikçe günde 100 MB). Bunun ötesinde uygulama şunu der: &quot;Bugün çok fazla fotoğraf paylaştınız. Yarın tekrar deneyin.&quot;</p>
+        <h2>Nelerin gizli olduğu</h2>
+        <p>Bir sesli mesaj gönderilmeden önce telefonunuzda veya tarayıcınızda, o sohbetteki bir fotoğrafla aynı anahtarlarla kilitlenir ve sizin tarafınızdan imzalanır. Topluluğunuzun sunucusu onu dinleyemez. Ne kadar büyük olduğunu bilir, bu da yaklaşık ne kadar uzun olduğunu söyler, ve kimin kime, ne zaman gönderdiğini. Uzunluğu ve dalgası kilidin içindedir.</p>
+        <p>Bir sesli mesajı her mesajı bildirdiğiniz gibi bildirebilirsiniz (bkz. &quot;Sorun bildirme&quot;). Topluluğunuzun moderatörleri bildirilen bir sesli mesajı henüz Ayarlar'da oynatamaz: bildirildiğini, kimin gönderdiğini ve nedeninizi görürler.</p>
+        <p>Hesabınızı silmek, gönderdiğiniz her sesli mesajı topluluğunuzun sunucusundan siler. Bkz. &quot;Ayrılma veya hesabı silme&quot;.</p>
+        <h2 class="guide-related">Related</h2>
+        <ul class="guide-list">
+            <li><a href="messages.html"><strong>Mesajlar</strong><span>Sohbet başlatma, fotoğraf gönderme, yanıtlama, tepki verme, düzenleme, silme, sessize alma ve gizlilik.</span></a></li>
+            <li><a href="groups.html"><strong>Gruplar</strong><span>Gruplarınız ve sohbetleri, grup içinde konuşma, grup kurma, insanları davet etme, davetle katılma ve grubun kendi oylamaları.</span></a></li>
+            <li><a href="reporting.html"><strong>Sorun bildirme</strong><span>Bir ilan, etkinlik, Nabız paylaşımı, proje veya girişim hakkında topluluk moderatörlerine bildirimde bulunun.</span></a></li>
+            <li><a href="notifications.html"><strong>Bildirimler</strong><span>Hangi uyarıların telefonunuza ulaşacağını ve etkinliklerin ne zaman hatırlatılacağını seçin.</span></a></li>
+            <li><a href="privacy.html"><strong>Gizliliğiniz</strong><span>Başkalarının sizin hakkınızda neleri görebileceği ve bunu denetleyen ayarlar.</span></a></li>
+            <li><a href="forum.html"><strong>Forum</strong><span>Başlığı olan konular ve altındaki yanıtlar, bölümler halinde, topluluğunuzun üyeleri için. Nerede olduğu, paylaşma, global toplulukta yeni birinin ilk konusu, bir konuyu takip etme ve kimlerin okuyabileceği.</span></a></li>
+        </ul>
+        <p class="guide-foot">The same guide is in the BeanPool app, and works there without a connection: open Settings, then "Help &amp; how it works" under BeanPool. Every other rule, guide and manual is in the <a href="../../help.html">Help Centre</a>. Guide version 9.</p>
+    </main>
+</body>
+</html>

@@ -10,7 +10,6 @@ describe('MemberDetailModal', () => {
         publicKey: 'pubkey-1234567890-abcdef',
         platform: 'ios',
         standing: 'Citizen',
-        vouched_by_pubkey: 'root-pubkey-001',
         joinedAt: '2026-01-01T00:00:00Z',
         lastActiveAt: '2026-08-20T12:00:00Z',
     };
@@ -65,27 +64,25 @@ describe('MemberDetailModal', () => {
         );
 
         await userEvent.click(screen.getByText('🛑 Freeze'));
-        expect(handleToggleFreeze).toHaveBeenCalledWith('pubkey-1234567890-abcdef');
+        // The freeze it asks for: Freeze on a member not frozen (the page then shows what the node answers).
+        expect(handleToggleFreeze).toHaveBeenCalledWith('pubkey-1234567890-abcdef', true);
     });
 
-    it('handles vouch and operator toggles when provided', async () => {
-        const handleToggleVouch = vi.fn();
+    it('handles the operator toggle when provided, and has no voucher switch (the reset, R0)', async () => {
         const handleToggleOperator = vi.fn();
         render(
             <MemberDetailModal
                 member={mockMember}
                 isFrozen={false}
-                isVoucher={false}
                 isOperator={false}
                 onToggleFreeze={vi.fn()}
-                onToggleVouch={handleToggleVouch}
                 onToggleOperator={handleToggleOperator}
                 onClose={vi.fn()}
             />
         );
 
-        await userEvent.click(screen.getByText('🛡️ Promote'));
-        expect(handleToggleVouch).toHaveBeenCalledWith('pubkey-1234567890-abcdef', false);
+        expect(screen.queryByText(/Promote|Demote/)).toBeNull();
+        expect(document.body.textContent).not.toMatch(/vouch/i);
 
         await userEvent.click(screen.getByText('🏛️ Grant Operator'));
         expect(handleToggleOperator).toHaveBeenCalledWith('pubkey-1234567890-abcdef', false);
@@ -110,7 +107,7 @@ describe('MemberDetailModal', () => {
         expect(screen.getByText('⚠️ Confirm Permanent Prune / Delete')).toBeInTheDocument();
 
         await userEvent.click(screen.getByText('Yes, Prune Account'));
-        expect(handlePrune).toHaveBeenCalledWith('pubkey-1234567890-abcdef');
+        expect(handlePrune).toHaveBeenCalledWith('pubkey-1234567890-abcdef', undefined);
     });
 
     it('renders security flags matching the member pubkey', () => {
@@ -133,7 +130,9 @@ describe('MemberDetailModal', () => {
         );
 
         expect(screen.getByText('Security Alerts & Flags (1)')).toBeInTheDocument();
-        expect(screen.getByText('SUSPICIOUS_ACTIVITY')).toBeInTheDocument();
+        // Words for the flag, never the raw type the node sends (Marty, 4 Nov); a type this manager does not know reads in general words.
+        expect(screen.getByText('Something on this server needs a look')).toBeInTheDocument();
+        expect(screen.queryByText('SUSPICIOUS_ACTIVITY')).not.toBeInTheDocument();
         expect(screen.getByText('Flagged node for pubkey-1234567890-abcdef anomaly')).toBeInTheDocument();
     });
 
@@ -152,7 +151,7 @@ describe('MemberDetailModal', () => {
 
         expect(screen.getByText('No Node Role')).toBeInTheDocument();
         await userEvent.click(screen.getByText('⚡ Grant Admin'));
-        expect(handleGrantRole).toHaveBeenCalledWith('pubkey-1234567890-abcdef', 'admin');
+        expect(handleGrantRole).toHaveBeenCalledWith('pubkey-1234567890-abcdef', 'admin', undefined);
     });
 
     it('does not call a newly granted owner the only one when another owner exists (ownerCount 1)', async () => {
@@ -171,7 +170,7 @@ describe('MemberDetailModal', () => {
 
         expect(screen.queryByText(/This is the community's only owner/i)).not.toBeInTheDocument();
         await userEvent.click(screen.getByText('👑 Grant Owner'));
-        expect(handleGrantRole).toHaveBeenCalledWith('pubkey-1234567890-abcdef', 'owner');
+        expect(handleGrantRole).toHaveBeenCalledWith('pubkey-1234567890-abcdef', 'owner', undefined);
         // ownerCount 1 is someone else: granting makes two owners, so this member is NOT the only one
         await screen.findByText('Revoke owner');
         expect(screen.queryByText(/This is the community's only owner/i)).not.toBeInTheDocument();
@@ -228,7 +227,7 @@ describe('MemberDetailModal', () => {
 
         expect(screen.getByText("This is the community's only owner. Another owner must be added before this one can step down or be removed.")).toBeInTheDocument();
         await userEvent.click(screen.getByText('Revoke owner'));
-        expect(handleRevokeRole).toHaveBeenCalledWith('pubkey-1234567890-abcdef', 'owner');
+        expect(handleRevokeRole).toHaveBeenCalledWith('pubkey-1234567890-abcdef', 'owner', undefined);
         expect(await screen.findByText(/Cannot remove the last owner/)).toBeInTheDocument();
     });
 
@@ -342,25 +341,24 @@ describe('MemberDetailModal', () => {
         expect(screen.queryByText("Only an owner can change this member's role.")).not.toBeInTheDocument();
     });
 
-    it('forwards accounts to PruneBranchModal and surfaces calculated financial impact', async () => {
+    it("opens PruneBranchModal on the node's figures for the whole branch, and surfaces its financial impact", async () => {
         const childMember = {
             publicKey: 'child-pubkey-789',
             callsign: 'ChildMember',
             invitedBy: 'pubkey-1234567890-abcdef',
         };
-        const mockAccounts = [
-            { publicKey: 'pubkey-1234567890-abcdef', balance: -150 },
-            { publicKey: 'child-pubkey-789', balance: 350 },
-        ];
+        // The root owing 150 and the child holding 350, as the node works them out over the whole branch (whole hundredths).
+        const figures = vi.spyOn(nodeClient, 'fetchBranchPruneFigures').mockResolvedValue({ members: 2, badDebt_c: 15000, surplus_c: 35000, net_c: 20000 });
 
         render(
             <MemberDetailModal
                 member={mockMember}
                 members={[mockMember, childMember]}
-                accounts={mockAccounts}
                 isFrozen={false}
                 onToggleFreeze={vi.fn()}
                 onPruneBranch={vi.fn()}
+                nodeUrl="https://node.example"
+                credential="pw"
                 onClose={vi.fn()}
             />
         );
@@ -369,8 +367,10 @@ describe('MemberDetailModal', () => {
         expect(pruneBranchBtn).toBeInTheDocument();
         await userEvent.click(pruneBranchBtn);
 
-        // Verify PruneBranchModal opened with accounts passed through
+        // Verify PruneBranchModal opened on the node's figures for this member's branch
         expect(screen.getByText('Prune Invite Branch')).toBeInTheDocument();
+        expect(await screen.findByText('2')).toBeInTheDocument();
+        expect(figures).toHaveBeenCalledWith('https://node.example', 'pubkey-1234567890-abcdef', 'pw');
         expect(document.getElementById('prune-debt-written-off')?.textContent).toContain('150 🫘 bad debt');
         expect(document.getElementById('prune-credit-confiscated')?.textContent).toContain('350 🫘 credit');
         expect(document.getElementById('prune-net-impact')?.textContent).toContain('+200 🫘');
@@ -404,10 +404,10 @@ describe('MemberDetailModal', () => {
                 status: 'active',
                 joinedAt: '2026-01-01',
             },
-            balance: 50,
-            commonsBalance: 200,
-            costToCommunity: 0,
-            projectedCommonsBalance: 250,
+            balance_c: 5000,
+            commonsBalance_c: 20000,
+            costToCommunity_c: 0,
+            projectedCommonsBalance_c: 25000,
             pendingEscrowsCount: 0,
             isSoleOwner: false,
             activeMembers: [],
@@ -443,7 +443,7 @@ describe('MemberDetailModal', () => {
                 onToggleFreeze={vi.fn()}
                 onClose={vi.fn()}
                 nodeUrl="https://test-node.local"
-                adminPassword="pw"
+                credential="pw"
                 onSuspensionChanged={onChanged}
             />
         );
@@ -476,7 +476,7 @@ describe('MemberDetailModal', () => {
                 onToggleFreeze={vi.fn()}
                 onClose={vi.fn()}
                 nodeUrl="https://test-node.local"
-                adminPassword="pw"
+                credential="pw"
             />
         );
         await userEvent.click(screen.getByText('⏸️ Suspend'));
@@ -502,7 +502,7 @@ describe('MemberDetailModal', () => {
                 onToggleFreeze={vi.fn()}
                 onClose={vi.fn()}
                 nodeUrl="https://test-node.local"
-                adminPassword="pw"
+                credential="pw"
                 onSuspensionChanged={vi.fn()}
             />
         );
@@ -524,11 +524,11 @@ describe('MemberDetailModal', () => {
                 onToggleFreeze={vi.fn()}
                 onClose={vi.fn()}
                 nodeUrl="https://test-node.local"
-                adminPassword="pw"
+                credential="pw"
             />
         );
         await userEvent.click(screen.getByText('Lift suspension'));
-        expect(lift).toHaveBeenCalledWith('https://test-node.local', 'pubkey-1234567890-abcdef', 'pw', undefined);
+        expect(lift).toHaveBeenCalledWith('https://test-node.local', 'pubkey-1234567890-abcdef', 'pw');
         expect(await screen.findByText(/Suspension lifted/)).toBeInTheDocument();
     });
 
@@ -551,7 +551,7 @@ describe('MemberDetailModal', () => {
                 onToggleFreeze={vi.fn()}
                 onClose={vi.fn()}
                 nodeUrl="https://test-node.local"
-                adminPassword="pw"
+                credential="pw"
                 onPrune={vi.fn()}
                 {...extra}
             />

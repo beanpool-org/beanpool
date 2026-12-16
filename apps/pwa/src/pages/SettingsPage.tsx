@@ -3,30 +3,38 @@
  * database diagnostics, notification preferences, and subsystem controls.
  */
 
-import { AREA_STEP_WORDS, COMMUNITY_SHAPE_CARD_WORDS, LANGS, describeArea, formatNumber, isLang, knockSwitchShown, t, tn } from '@beanpool/core';
+import { ASKED_PUSH_WORDS, AREA_STEP_WORDS, addressBreakPoints, addressToOpenOnAComputer, addressToShow, askedPushOn, COMMUNITY_SHAPE_CARD_WORDS, FORUM_PUSH_WORDS, forumNoticesOn, forumPublicOn, LANGS, describeArea, formatNumber, isLang, knockSwitchShown, NEW_EVENT_PUSH_WORDS, newEventPushOn, shapeFeaturesOf, showInviterSwitchWords, t, tn, USE_ON_COMPUTER_WORDS } from '@beanpool/core';
+import { copyChatText } from '../lib/copy-chat-text';
 import { CommunityShapeModal } from '../components/CommunityShapeModal';
 import { AreaStep, areaFailureWords } from '../components/AreaStep';
 import { readMyArea, recallAreaPlace, rememberAreaPlace, senderForMe, useNearbyLimits, writeArea, type MemberArea } from '../lib/member-area';
-import { useState, useEffect, useRef } from 'react';
+import { Fragment, useState, useEffect, useRef } from 'react';
 import { type BeanPoolIdentity, wipeIdentity, getMnemonic, hasMnemonic, seedViewedKey } from '../lib/identity';
+import { letGoOfWebPushAt, stopEveryTellMeAtHome, turnOffWebPush, webPushOrigin } from '../lib/web-push';
+import { WebPushRow } from '../components/WebPushRow';
+import { ForumLabelRow } from '../components/ForumLabelRow';
 import { clearAccountStorage } from '../lib/device-prefs';
+import { forgetThisBrowserAtSignOut } from '../lib/outside-mail';
 import { clearHomeCache } from '../lib/home-cache';
 import {
     WEB_DELETE_CARD_LINE, WEB_DELETE_CHECKING_LINE, hostOf, leaveThisCommunity, planWebDelete, purgeHere, webDeleteFailedLine,
     webDeletedButLine, webKeepsKeyLine, webLastCommunityLine, WEB_VAULT_COPY_LINE, type WebDeletePlan,
 } from '../lib/delete-here';
 import {
-    getMemberProfile, redeemInvite, getMemberPreferences, setHolidayModeApi, type MemberProfile,
+    getMemberProfile, redeemInvite, getMemberPreferences, setHolidayModeApi, getProfilePrivacy, setProfilePrivacy, type MemberProfile,
     getFriends, removeFriendApi,
     getNodeApiUrl, getStoredNodeApiUrl, setNodeApiUrl, testNodeConnection, getNotificationPreferences,
-    updateNotificationPreferences, getNodeStats, getSignInRecovery, request, getCommunityMe,
+    updateNotificationPreferences, getNodeStats, getSignInRecovery, getSignInsToRefresh, request, getCommunityMe,
 } from '../lib/api';
+import { keepWordsOnAccount } from '../lib/words-kept';
 import { signInNames } from '../lib/join-recovery';
 import { useCommunityInfo, useReaderFeatures } from '../lib/features';
 import { globalCommunityLink, isAppsGlobal, phoneLaterLines, usePhoneBrowser } from '../lib/global-entry';
 import { isInstalled, useDeferredInstallPrompt, clearDeferredPrompt, DesktopInstallSteps } from '../components/InstallPrompt';
 import { StoreBadges, ApkDownloadLink } from '../components/UsePhoneAppCard';
+import { BringToPhone } from '../components/BringToPhone';
 import { SharedOutsideSection } from '../components/SharedOutsideSection';
+import { BeansSignButtons } from '../components/BeansSignButtons';
 import { webAppAddress, webAppHost } from '../lib/former-address';
 import { RecoveryKitButton } from '../components/RecoveryKitButton';
 import { noWordsHere, SignInRecoveryLine, waysBackWithoutWords } from '../components/SignInRecoveryLine';
@@ -34,17 +42,21 @@ import { WaysBackSection } from '../components/WaysBackSection';
 import { CommunityAdminsSection } from '../components/CommunityAdminsSection';
 import { webCommunityCopyStatus, type WebCommunityCopyStatus } from '../lib/community-copy';
 import { MemberAvatar } from '../components/MemberAvatar';
+import { CopyPhotoHere } from '../components/CopyPhotoHere';
+import { MyKeyCodeCard } from '../components/KeyCode';
 import {
     DEFAULT_REMINDER_OFFSETS, REMINDER_OFFSETS, REMINDER_PREF_KEY, normaliseReminderOffsets, parseReminderOffsets,
 } from '../lib/event-extras';
 import { ProfilePage } from './ProfilePage';
-import { type ThemePreference, THEME_PREFERENCE_OPTIONS } from '../lib/useTheme';
+import { type ThemePreference } from '../lib/useTheme';
+import { AppearanceChoice } from '../components/AppearanceChoice';
 import { LANGUAGE_NAMES, WORDS_FEEDBACK_URL } from '../lib/language';
 import { useLanguage } from '../lib/useLanguage';
 import { LanguageLoadNote } from '../components/LanguageSwitch';
 import { loadPatternPreference, setPatternPreference } from '../lib/usePatternBackground';
 import { RecoveryAlertBanner } from '../components/RecoveryAlertBanner';
 import { NodeAdminLink } from '../components/NodeAdminLink';
+import { CreditLooksSection } from '../components/CreditLooksSection';
 import { OwnerWordsCheck } from '../components/OwnerWordsCheck';
 import { OwnerUnlockCard } from '../components/OwnerUnlockCard';
 import { NewAccountCard } from '../components/NewAccountCard';
@@ -53,17 +65,18 @@ import { keyLineWords } from '../components/key-lines';
 import { saidWords, type Said } from '../components/WebJoin';
 import type { LinkResult } from '../lib/link-signin';
 import { ModerationPauseCard } from '../components/ModerationPauseCard';
-import { KnownConsentCard } from '../components/KnownConsentCard';
 import { ArchetypeQuizModal } from '../components/ArchetypeQuizModal';
 import { SuggestChangeForm } from '../components/SuggestChangeForm';
-import { adoptWorkingStyle, keepQuizResult, publishQuizResult, readWorkingStyle } from '../lib/working-style';
-import { parseArchetype, newestArchetype, ARCHETYPES, FEEDBACK_LIVE, BEANPOOL_WEBSITE_URL, beanPoolSettingsEntries, type QuizResult } from '@beanpool/core';
+import { adoptWorkingStyle, keepQuizResult, publishQuizResult, shownWorkingStyle } from '../lib/working-style';
+import { RemoveWorkingStyleButton } from '../components/RemoveWorkingStyleButton';
+import { parseArchetype, ARCHETYPES, FEEDBACK_LIVE, BEANPOOL_WEBSITE_URL, beanPoolSettingsEntries, type QuizResult } from '@beanpool/core';
 import { MemberGuide } from '../components/MemberGuide';
 import { BoldWords } from '../components/BoldWords';
 import { Sentence } from '../components/Sentence';
-import { loadBlocklist, unblockUser, clearBlocklist, onBlocklistUpdated, getBlocklistFullNote } from '../lib/blocklist';
+import { loadBlocklist, unblockUser, clearBlocklist, onBlocklistUpdated } from '../lib/blocklist';
 import { clearSyncCursor } from '../lib/sync';
 import { WEB_COPY_CLEARS_LINE, anotherCopyMade, copyWordsForAMinute, leftTheWordsScreen } from '../lib/words-clipboard';
+import { ContactsSignOutNote } from '../components/ContactsSignOutNote';
 
 const PURGE_CONFIRM_WORD = 'DELETE';
 const BEANPOOL_DOMAIN = 'beanpool.org';
@@ -239,9 +252,18 @@ export function SettingsPage({ identity, onIdentityUpdated, onBack, themePrefere
     // Whether a sign-in also brings this account back (G11-c): the node's list, asked once. Undefined while asking,
     // null when it could not be asked; neither is drawn as "connected" or "not connected".
     const [signInRecovery, setSignInRecovery] = useState<string[] | null | undefined>(undefined);
+    // Recovery S4: which of those sign-ins' copies the server can't find from the sign-in alone yet, each offered a Refresh.
+    // Asked only once the node names a sign-in.
+    const [signInsToRefresh, setSignInsToRefresh] = useState<string[]>([]);
+    const readSignInRecovery = (alive: () => boolean = () => true) => getSignInRecovery().then((r) => {
+        if (!alive()) return;
+        setSignInRecovery(r);
+        if (!r?.length) { setSignInsToRefresh([]); return; }
+        getSignInsToRefresh().then((list) => { if (alive()) setSignInsToRefresh(list); });
+    });
     useEffect(() => {
         let cancelled = false;
-        getSignInRecovery().then((r) => { if (!cancelled) setSignInRecovery(r); });
+        void readSignInRecovery(() => !cancelled);
         return () => { cancelled = true; };
     }, [identity.publicKey]);
     const signInRecoveryNames = signInRecovery ? signInNames(signInRecovery) : null;
@@ -269,9 +291,9 @@ export function SettingsPage({ identity, onIdentityUpdated, onBack, themePrefere
         let cancelled = false;
         getCommunityMe()
             .then((me) => {
-                if (!cancelled && me?.features && typeof me.features === 'object') {
-                    setMemberFeatures(me.features as Record<string, unknown>);
-                }
+                // The features, and who decides a removal, which a member's answer says beside them (removal jury J3).
+                const features = shapeFeaturesOf(me);
+                if (!cancelled && features) setMemberFeatures(features);
             })
             .catch(() => {});
         return () => { cancelled = true; };
@@ -304,6 +326,34 @@ export function SettingsPage({ identity, onIdentityUpdated, onBack, themePrefere
         return () => { cancelled = true; };
     }, [identity.publicKey]);
 
+    // "Show who invited me to other members" (I3; server members.inviter_shown): on unless turned off, served to you alone.
+    // null until the node says; where invites are off nobody was invited, so it isn't asked and the row isn't shown.
+    const [inviterShown, setInviterShown] = useState<boolean | null>(null);
+    const [inviterShownError, setInviterShownError] = useState<string | null>(null);
+    const invitesHere = communityInfo?.features?.invites !== false;
+    useEffect(() => {
+        let cancelled = false;
+        setInviterShown(null);
+        if (!invitesHere) return;
+        getProfilePrivacy()
+            .then(body => { if (!cancelled && typeof body?.inviterShown === 'boolean') setInviterShown(body.inviterShown); })
+            .catch(() => { });
+        return () => { cancelled = true; };
+    }, [identity.publicKey, invitesHere]);
+
+    const handleToggleInviterShown = async () => {
+        if (inviterShown === null) return;
+        const next = !inviterShown;
+        setInviterShown(next);
+        setInviterShownError(null);
+        try {
+            await setProfilePrivacy(next);
+        } catch (e: any) {
+            setInviterShown(!next);
+            setInviterShownError(e?.message || t('Your community could not save that. Try again.'));
+        }
+    };
+
     const handleToggleShowAsConnection = async () => {
         if (showAsConnection === null) return;
         const next = !showAsConnection;
@@ -331,12 +381,37 @@ export function SettingsPage({ identity, onIdentityUpdated, onBack, themePrefere
         }
     };
 
+    /**
+     * Sign-out and delete-everything: this community lets go of this browser while the key is still here (web push W2). Where
+     * the key leaves this browser (`keyGoes`), so does every community asked from Home and told to tell it (Tell me, global
+     * yes Y2), and their registrations end: nothing for the account that has gone can arrive here. With the key, this
+     * browser's mail from other communities goes too (X2b): its mail id is read before the store is cleared, and this
+     * community is asked to forget it, 4 s at most, alongside the rest (lib/outside-mail.ts forgetThisBrowserForMail).
+     */
+    const stopWebPushHere = async (keyGoes: boolean) => {
+        const origin = webPushOrigin(getNodeApiUrl());
+        await Promise.all([
+            origin ? turnOffWebPush(origin, identity).catch(() => {}) : undefined,
+            keyGoes ? stopEveryTellMeAtHome(identity, origin).catch(() => {}) : undefined,
+            keyGoes ? forgetThisBrowserAtSignOut(identity).then(({ done }) => done).catch(() => {}) : undefined,
+        ]);
+    };
+
     // Notification Preferences
     const [notifLoading, setNotifLoading] = useState(false);
     const [notifChat, setNotifChat] = useState(true);
     const [notifMarketplace, setNotifMarketplace] = useState(true);
     const [notifEscrow, setNotifEscrow] = useState(true);
     const [notifKnocks, setNotifKnocks] = useState(false);
+    // "When a neighbour asks for something I'm into" (cold start N3): on until the member turns it off, and shown only where
+    // the community sends that push (core askedPushOn).
+    const [notifAsked, setNotifAsked] = useState(true);
+    // The Forum switch (slice F5): on until the member turns it off, shown only where the community sends the forum's
+    // notices (core forumNoticesOn).
+    const [notifForum, setNotifForum] = useState(true);
+    // "When someone posts a new event" (notifications NEb): on until the member turns it off, shown only where the community
+    // sends that notice (core newEventPushOn), saved as `notify_new_events`.
+    const [notifNewEvents, setNotifNewEvents] = useState(true);
     // Whether "Requests to join" means anything to this member (core knockSwitchShown): their node role, as the node says
     // it. Not known yet (or no answer): the switch waits.
     const [nodeRole, setNodeRole] = useState<unknown>(undefined);
@@ -361,6 +436,9 @@ export function SettingsPage({ identity, onIdentityUpdated, onBack, themePrefere
                 setNotifMarketplace(prefs.notify_marketplace !== 'false' && prefs.notify_marketplace !== false);
                 setNotifEscrow(prefs.notify_escrow !== 'false' && prefs.notify_escrow !== false);
                 setNotifKnocks(prefs.notify_knocks === 'true' || prefs.notify_knocks === true);
+                setNotifAsked(prefs.notify_asked !== 'false' && prefs.notify_asked !== false);
+                setNotifForum(prefs.notify_forum !== 'false' && prefs.notify_forum !== false);
+                setNotifNewEvents(prefs.notify_new_events !== 'false' && prefs.notify_new_events !== false);
                 setEventReminders(parseReminderOffsets(prefs[REMINDER_PREF_KEY]) ?? DEFAULT_REMINDER_OFFSETS);
             }
         } catch (e) {
@@ -396,16 +474,22 @@ export function SettingsPage({ identity, onIdentityUpdated, onBack, themePrefere
         }
     };
 
-    const handleToggleNotif = async (key: 'chat' | 'marketplace' | 'escrow' | 'knocks') => {
+    const handleToggleNotif = async (key: 'chat' | 'marketplace' | 'escrow' | 'knocks' | 'asked' | 'forum' | 'newEvents') => {
         const nextChat = key === 'chat' ? !notifChat : notifChat;
         const nextMkt = key === 'marketplace' ? !notifMarketplace : notifMarketplace;
         const nextEscrow = key === 'escrow' ? !notifEscrow : notifEscrow;
         const nextKnocks = key === 'knocks' ? !notifKnocks : notifKnocks;
+        const nextAsked = key === 'asked' ? !notifAsked : notifAsked;
+        const nextForum = key === 'forum' ? !notifForum : notifForum;
+        const nextNewEvents = key === 'newEvents' ? !notifNewEvents : notifNewEvents;
 
         if (key === 'chat') setNotifChat(nextChat);
         if (key === 'marketplace') setNotifMarketplace(nextMkt);
         if (key === 'escrow') setNotifEscrow(nextEscrow);
         if (key === 'knocks') setNotifKnocks(nextKnocks);
+        if (key === 'asked') setNotifAsked(nextAsked);
+        if (key === 'forum') setNotifForum(nextForum);
+        if (key === 'newEvents') setNotifNewEvents(nextNewEvents);
 
         try {
             await updateNotificationPreferences(identity.publicKey, {
@@ -413,6 +497,12 @@ export function SettingsPage({ identity, onIdentityUpdated, onBack, themePrefere
                 notify_marketplace: nextMkt,
                 notify_escrow: nextEscrow,
                 notify_knocks: nextKnocks,
+                // Only to a community that takes it (core askedPushOn): one from before it refuses the whole save.
+                ...(askedPushOn(communityInfo?.features) ? { notify_asked: nextAsked } : {}),
+                // The same for the Forum switch (core forumNoticesOn).
+                ...(forumNoticesOn(communityInfo?.features) ? { notify_forum: nextForum } : {}),
+                // The same for the new-events switch (core newEventPushOn).
+                ...(newEventPushOn(communityInfo?.features) ? { notify_new_events: nextNewEvents } : {}),
             });
         } catch (e) {
             console.warn('[NotifPrefs] Save failed:', e);
@@ -427,8 +517,6 @@ export function SettingsPage({ identity, onIdentityUpdated, onBack, themePrefere
     const [blockedActionError, setBlockedActionError] = useState<string | null>(null);
     /** The key being unblocked, or 'all' for Unblock All, while the community answers. */
     const [blockedBusy, setBlockedBusy] = useState<string | null>(null);
-    /** Said while blocks wait in this browser because the list on the community is full (lib/blocklist). */
-    const [blockedFullNote, setBlockedFullNote] = useState<string | null>(null);
     const blockedNames = useRef(new Map<string, string>());
     /**
      * Blocked members who are still your friends. A block does not end a friendship (guide settings/blocking.md), and the
@@ -443,7 +531,6 @@ export function SettingsPage({ identity, onIdentityUpdated, onBack, themePrefere
 
     const showBlockedList = async (pubkeys: string[]) => {
         const shown = ++blockedShown.current;
-        setBlockedFullNote(getBlocklistFullNote());
         const items = await Promise.all(pubkeys.map(async (pk) => {
             let callsign = blockedNames.current.get(pk) ?? (pk.length > 16 ? `${pk.slice(0, 8)}...${pk.slice(-6)}` : pk);
             if (!blockedNames.current.has(pk)) {
@@ -559,11 +646,12 @@ export function SettingsPage({ identity, onIdentityUpdated, onBack, themePrefere
                 postCount = keys.filter(k => k.includes('post') || k.includes('offer')).length;
             } catch {}
 
+            // A count the node left out stays null (lib/shared-figure.ts), and its tile is not drawn: never a 0 it was not given.
             setDbStats({
                 integrity: 'ok',
                 members: stats ? stats.members : memberCount,
                 posts: stats ? stats.posts : postCount,
-                transactions: stats?.transactions ?? 0,
+                transactions: stats ? stats.transactions : 0,
                 messages: 0
             });
         } catch (e) {
@@ -695,15 +783,26 @@ export function SettingsPage({ identity, onIdentityUpdated, onBack, themePrefere
         setTestingNode(false);
     };
 
-    const handleSaveNodeUrl = () => {
-        setNodeApiUrl(customNodeUrl.trim() || null);
+    // The address changes on the tap. Pointed at another community, the one the app talked to lets go of this browser (web
+    // push W2: the pin follows the node the app talks to, so the old one's notices would only be refused here): its origin is
+    // read first, the signed DELETE goes there with keepalive and is never waited for (web-push.ts letGoOfWebPushAt), so an
+    // old community out of reach holds nothing up. The same community however typed (case, :443, a trailing /) keeps it.
+    const [movingNode, setMovingNode] = useState(false);
+    const moveNodeAddress = async (next: string | null) => {
+        if (movingNode) return;
+        const before = webPushOrigin(getNodeApiUrl());
+        setNodeApiUrl(next);
+        const after = webPushOrigin(getNodeApiUrl());
+        if (before && before !== after) {
+            setMovingNode(true);
+            await letGoOfWebPushAt(before, identity);
+        }
         window.location.reload();
     };
-
+    const handleSaveNodeUrl = () => moveNodeAddress(customNodeUrl.trim().replace(/\/+$/, '') || null);
     const handleResetNodeUrl = () => {
-        setNodeApiUrl(null);
         setCustomNodeUrl('');
-        window.location.reload();
+        return moveNodeAddress(null);
     };
 
     useEffect(() => {
@@ -745,9 +844,6 @@ export function SettingsPage({ identity, onIdentityUpdated, onBack, themePrefere
                 clearSyncCursor();
                 localStorage.removeItem('beanpool-sync-state');
                 localStorage.removeItem(`bp_offline_invites_${identity.publicKey}`);
-                localStorage.removeItem('bp_geo_settings');
-                localStorage.removeItem('bp_peer_prefs');
-                localStorage.removeItem('beanpool-privacy-tier');
 
                 setSuccess(t('Cache cleared. Resynced & reloading application...'));
                 setTimeout(() => {
@@ -840,15 +936,18 @@ export function SettingsPage({ identity, onIdentityUpdated, onBack, themePrefere
                         <RecoveryAlertBanner identity={identity} />
                         {/* A paused member only, until a moderator lifts it (G3). */}
                         <ModerationPauseCard />
-                        {/* An account made with 12 words alone, for as long as it has no sign-in: one way back, and a
-                            sign-in to add (two-doors design §2.5). With the result of one that just came back. */}
-                        <OneWayBackCard identity={identity} placement="settings" onSeeWords={() => setMode('seed')} result={linkResult} keepsNoCopies={communityInfo?.recoveryCopies === 'none'} />
+                        {/* Every account whose 12 words are its only way back, however it joined, until a sign-in is added or
+                            the member says they still have them (DESIGN-home-default-fable.md §2.5: "then Settings only"), with
+                            a sign-in to add where the node takes one. With the result of one that just came back. */}
+                        <OneWayBackCard identity={identity} placement="settings" onSeeWords={() => setMode('seed')} result={linkResult} keepsNoCopies={communityInfo?.recoveryCopies === 'none'}
+                            onKept={() => keepWordsOnAccount(identity.publicKey, 'Settings')} />
                         {/* A new account only, until the node says its limits are over (G11-e). */}
                         <NewAccountCard />
-                        {/* A known community only, until the member agrees to what its admins can see (slice 6); never blocks. */}
-                        <KnownConsentCard />
                         {/* Owners and admins only — the node answers the role. */}
                         <NodeAdminLink />
+                        {/* Owners and admins only, and only where credit lives (Beans on, never the global node; the section
+                            checks both itself, lib/credit-sight creditOnNode): who looked at credit, the log of looks. */}
+                        <CreditLooksSection />
                         {/* Owners only: "Check your 12 words" (sealed-keys.md §7). */}
                         <OwnerWordsCheck identity={identity} startOpen={openOwnerWordsCheck} hasWords={hasWords} />
                         {/* Owners only, remembered: take over or restore with this browser (sealed keys slice 6). */}
@@ -859,7 +958,7 @@ export function SettingsPage({ identity, onIdentityUpdated, onBack, themePrefere
                                 {t('COMMUNITY WORKING STYLE')}
                             </div>
                             {(() => {
-                                const parsed = parseArchetype(newestArchetype(profile?.archetype, readWorkingStyle(identity.publicKey)));
+                                const parsed = parseArchetype(shownWorkingStyle(identity.publicKey, profile?.archetype));
                                 const primary = parsed ? ARCHETYPES[parsed.primary] : null;
                                 const secondary = parsed ? ARCHETYPES[parsed.secondary] : null;
 
@@ -935,6 +1034,7 @@ export function SettingsPage({ identity, onIdentityUpdated, onBack, themePrefere
                                                     {t('🔄 Retake')}
                                                 </button>
                                             </div>
+                                            <RemoveWorkingStyleButton publicKey={identity.publicKey} onRemoved={() => setProfile(prev => (prev ? { ...prev, archetype: null } : prev))} />
                                         </div>
                                     );
                                 }
@@ -1010,8 +1110,13 @@ export function SettingsPage({ identity, onIdentityUpdated, onBack, themePrefere
                                         <span className="text-nature-400 dark:text-nature-300 group-hover:translate-x-1 transition-transform">→</span>
                                     </button>
                                 )}
+                                {/* Copy on request (Profile S4): the photo this browser kept from another community, into this one, only on the tap. */}
+                                <CopyPhotoHere publicKey={identity.publicKey} />
 
-
+                                {/* My key code (DESIGN-dm-key-signal-model §5, S3): the phone's card from Settings → Account
+                                    Protection, at the head of the same things here (the ways back below). Worked out from this
+                                    browser's own key, so it never waits on the community; nothing is stored. */}
+                                <MyKeyCodeCard publicKey={identity.publicKey} />
 
                                 <button
                                     onClick={() => setMode('seed')}
@@ -1026,7 +1131,8 @@ export function SettingsPage({ identity, onIdentityUpdated, onBack, themePrefere
                                     </div>
                                     <span className="text-nature-400 dark:text-nature-300 group-hover:translate-x-1 transition-transform">→</span>
                                 </button>
-                                <SignInRecoveryLine enrolled={signInRecovery} hasWords={hasWords} phoneLater={phoneLater} keepsNoCopies={communityInfo?.recoveryCopies === 'none'} />
+                                <SignInRecoveryLine enrolled={signInRecovery} hasWords={hasWords} phoneLater={phoneLater} keepsNoCopies={communityInfo?.recoveryCopies === 'none'}
+                                    refresh={signInsToRefresh} identity={identity} />
                                 {/* Where a copy of this account is kept, as far as this browser can ask, and removing this
                                     server's (vault rethink VR1). After a removal the server's list is read again, so the
                                     line above says what it keeps now. */}
@@ -1037,7 +1143,7 @@ export function SettingsPage({ identity, onIdentityUpdated, onBack, themePrefere
                                     adminsHalf={communityCopy?.shared ? { since: communityCopy.since } : null}
                                     hasWords={hasWords}
                                     onShowWords={() => setMode('seed')}
-                                    onChanged={() => { getSignInRecovery().then(setSignInRecovery); void readCommunityCopy(); }}
+                                    onChanged={() => { void readSignInRecovery(); void readCommunityCopy(); }}
                                 />
                                 {/* The third way back (vault rethink VR3): your community's admins, where this community keeps
                                     copies itself and is not the global community, or where it already keeps this member's. */}
@@ -1056,34 +1162,16 @@ export function SettingsPage({ identity, onIdentityUpdated, onBack, themePrefere
                                 {t('APP SETTINGS')}
                             </div>
                             <div className="space-y-2.5">
-                                {/* Appearance: follow the device, or always light / dark */}
+                                {/* Appearance: the look, one list of four (components/AppearanceChoice.tsx); per device */}
                                 <div className="bg-white dark:bg-nature-900 rounded-2xl px-5 py-4 shadow-sm border border-nature-200 dark:border-nature-800">
                                     <div className="flex items-center gap-3">
                                         <span className="text-xl">🌙</span>
                                         <div>
                                             <div className="text-[15px] font-bold text-nature-900 dark:text-white">{t('Appearance')}</div>
-                                            <div className="text-xs text-nature-500 dark:text-nature-400">{t('Light or dark, or the same as your device')}</div>
+                                            <div className="text-xs text-nature-500 dark:text-nature-400">{t('How BeanPool looks on this device')}</div>
                                         </div>
                                     </div>
-                                    <div role="radiogroup" aria-label={t('Appearance')} className="mt-3 flex gap-1 p-1 rounded-xl bg-nature-100 dark:bg-nature-800">
-                                        {THEME_PREFERENCE_OPTIONS.map(({ value }, i) => {
-                                            const selected = themePreference === value;
-                                            return (
-                                                <button
-                                                    key={value}
-                                                    type="button"
-                                                    role="radio"
-                                                    aria-checked={selected}
-                                                    onClick={() => onThemePreferenceChange(value)}
-                                                    className={`flex-1 min-w-0 min-h-[48px] px-1.5 py-1.5 rounded-lg text-[13px] text-center leading-tight break-words cursor-pointer transition-colors ${selected
-                                                        ? 'bg-white dark:bg-nature-950 border border-nature-500 font-bold text-nature-900 dark:text-white'
-                                                        : 'border border-transparent font-medium text-nature-600 dark:text-nature-300'}`}
-                                                >
-                                                    {t(THEME_PREFERENCE_OPTIONS[i].label)}
-                                                </button>
-                                            );
-                                        })}
-                                    </div>
+                                    <AppearanceChoice value={themePreference} onChange={onThemePreferenceChange} />
                                 </div>
 
                                 {/* Language: per device, like Appearance (lib/language.ts). Each language listed in itself. */}
@@ -1139,10 +1227,10 @@ export function SettingsPage({ identity, onIdentityUpdated, onBack, themePrefere
                                 )}
 
                                 {/* Modern Map Pins */}
-                                <div className="bg-white dark:bg-nature-900 rounded-2xl px-5 py-4 shadow-sm border border-nature-200 dark:border-nature-800 flex justify-between items-center">
-                                    <div className="flex items-center gap-3">
+                                <div className="bg-white dark:bg-nature-900 rounded-2xl px-5 py-4 shadow-sm border border-nature-200 dark:border-nature-800 flex justify-between items-center gap-3">
+                                    <div className="flex items-center gap-3 min-w-0">
                                         <span className="text-xl">🗺️</span>
-                                        <div>
+                                        <div className="min-w-0">
                                             <div className="text-[15px] font-bold text-nature-900 dark:text-white">{t('Modern Map Pins')}</div>
                                             <div className="text-xs text-nature-500 dark:text-nature-400">{t('Toggle custom pin markers')}</div>
                                         </div>
@@ -1156,10 +1244,10 @@ export function SettingsPage({ identity, onIdentityUpdated, onBack, themePrefere
                                 </div>
 
                                 {/* Holiday Mode */}
-                                <div className="bg-white dark:bg-nature-900 rounded-2xl px-5 py-4 shadow-sm border border-nature-200 dark:border-nature-800 flex justify-between items-center">
-                                    <div className="flex items-center gap-3">
+                                <div className="bg-white dark:bg-nature-900 rounded-2xl px-5 py-4 shadow-sm border border-nature-200 dark:border-nature-800 flex justify-between items-center gap-3">
+                                    <div className="flex items-center gap-3 min-w-0">
                                         <span className="text-xl">🌴</span>
-                                        <div>
+                                        <div className="min-w-0">
                                             <div className="text-[15px] font-bold text-nature-900 dark:text-white">{t('Holiday Mode')}</div>
                                             <div className="text-xs text-nature-500 dark:text-nature-400">
                                                 {holidayMode ? t('Away — offers hidden') : t('Hide offers & pause requests')}
@@ -1181,6 +1269,12 @@ export function SettingsPage({ identity, onIdentityUpdated, onBack, themePrefere
                              sharing. Only where the community lets members share outside. ─── */}
                         <SharedOutsideSection />
 
+                        {/* ─── "Beans accepted here": the A4 window sign and the A6 stall card for this community, printed or saved as a PDF
+                             (components/BeansSignButtons.tsx). Anyone may print one; the keepers of an enterprise have the same in their Manage tab. ─── */}
+                        <div className="bg-white dark:bg-nature-900 rounded-2xl px-5 py-4 shadow-sm border border-nature-200 dark:border-nature-800">
+                            <BeansSignButtons />
+                        </div>
+
                         {/* ─── BEANPOOL: the members' guide, Suggest a change (only while FEEDBACK_LIVE; goes to beanpool.org,
                              not this community's node), the website. The same rows as the member app's Settings. ─── */}
                         <BeanPoolSettingsGroup
@@ -1192,6 +1286,11 @@ export function SettingsPage({ identity, onIdentityUpdated, onBack, themePrefere
                             globalCommunity={globalCommunity}
                             phoneLater={phoneLater}
                             onOpenShape={() => setShapeModalOpen(true)}
+                            onRemoveHere={() => {
+                                setDeletionMode('confirm_local');
+                                setPurgeError(null);
+                                setTimeout(() => document.querySelector('[data-testid="sign-out-device-confirm"]')?.scrollIntoView({ block: 'center' }), 0);
+                            }}
                         />
 
                         {/* ─── LEGAL & PRIVACY ─── */}
@@ -1219,7 +1318,25 @@ export function SettingsPage({ identity, onIdentityUpdated, onBack, themePrefere
                                             checked={showAsConnection}
                                             onChange={handleToggleShowAsConnection}
                                             label={t('Show me as a connection in common')}
-                                            activeBgClass="bg-accent border-accent"
+                                            activeBgClass="bg-bp-sage-fill border-bp-sage-fill"
+                                            inactiveBgClass="bg-bg-hover border-border-primary"
+                                        />
+                                    </div>
+                                )}
+                                {/* What shows beside the member's name on the worldwide forum (slice F10): only where the forum is public. */}
+                                {forumPublicOn(communityInfo?.features) && <ForumLabelRow myName={identity.callsign} />}
+                                {inviterShown !== null && (
+                                    <div className="p-4 flex items-center justify-between gap-3" data-testid="show-inviter">
+                                        <span className="min-w-0">
+                                            <span className="block text-text-primary font-bold text-[15px]">🌱 <>{showInviterSwitchWords().label}</></span>
+                                            <span className="block text-text-muted text-[12px] mt-0.5">{showInviterSwitchWords().hint}</span>
+                                            {inviterShownError && <span role="alert" className="block text-text-primary text-[12px] mt-1 font-semibold">{inviterShownError}</span>}
+                                        </span>
+                                        <ToggleSwitch
+                                            checked={inviterShown}
+                                            onChange={handleToggleInviterShown}
+                                            label={showInviterSwitchWords().label}
+                                            activeBgClass="bg-bp-sage-fill border-bp-sage-fill"
                                             inactiveBgClass="bg-bg-hover border-border-primary"
                                         />
                                     </div>
@@ -1351,6 +1468,8 @@ export function SettingsPage({ identity, onIdentityUpdated, onBack, themePrefere
                                             ? t('Are you sure you want to remove your account from this device? Ensure you have written down your 12-word recovery phrase if you plan to sign in again later.')
                                             : t('Are you sure you want to remove your account from this device? {noWords} {waysBack}', { noWords: noWordsHere(), waysBack: waysBackWithoutWords(signInRecovery) })}
                                     </p>
+                                    {/* Signing out takes this browser's contacts copy: said first when the community lacks the latest. */}
+                                    <ContactsSignOutNote identity={identity} />
                                     <div className="flex gap-3 pt-2">
                                         <button
                                             onClick={() => setDeletionMode('options')}
@@ -1363,6 +1482,8 @@ export function SettingsPage({ identity, onIdentityUpdated, onBack, themePrefere
                                             onClick={async () => {
                                                 setIsPurging(true);
                                                 try {
+                                                    // The community lets go of this browser first, signed while the key is here (web push W2).
+                                                    await stopWebPushHere(true);
                                                     await wipeIdentity();
                                                     await clearAccountStorage();
                                                     setDeletionMode('purged');
@@ -1458,10 +1579,13 @@ export function SettingsPage({ identity, onIdentityUpdated, onBack, themePrefere
                                                         }
                                                         if (plan.kind === 'this-one') {
                                                             // The page's own community keeps the key: back to it, key and settings kept.
+                                                            // The key stays here, and Home's Tell me with it: the page's own Home lets those go.
+                                                            await stopWebPushHere(false);
                                                             await leaveThisCommunity();
                                                             setPurgedNote(t('Account deleted at {here}. This browser keeps your key for {kept}. Reloading app...', { here: hostOf(plan.here), kept: hostOf(plan.keeps.url) }));
                                                         } else {
                                                             try {
+                                                                await stopWebPushHere(true);
                                                                 await wipeIdentity();
                                                                 await clearAccountStorage();
                                                             } catch (e) {
@@ -1538,7 +1662,8 @@ export function SettingsPage({ identity, onIdentityUpdated, onBack, themePrefere
                                     )}
                                 </div>
 
-                                <RecoveryKitButton words={seedWords} />
+                                {/* Yes to the kit's one question counts as "I still have my 12 words", on the account (lib/words-kept.ts). */}
+                                <RecoveryKitButton words={seedWords} onKept={() => keepWordsOnAccount(identity.publicKey, 'Settings')} />
 
                                 <button
                                     onClick={handleCopySeed}
@@ -1594,21 +1719,27 @@ export function SettingsPage({ identity, onIdentityUpdated, onBack, themePrefere
 
                                 {/* Cache Metrics Grid */}
                                 <div className="grid grid-cols-2 gap-3 mb-5">
-                                    <div className="p-3.5 rounded-xl border border-nature-200 dark:border-nature-800 bg-oat-50/50 dark:bg-nature-950/50">
-                                        <div className="text-xl mb-1">👥</div>
-                                        <div className="text-lg font-black text-nature-900 dark:text-white">{dbStats?.members ?? 0}</div>
-                                        <div className="text-[11px] text-nature-500 dark:text-nature-400 font-semibold">{t('Community Members')}</div>
-                                    </div>
-                                    <div className="p-3.5 rounded-xl border border-nature-200 dark:border-nature-800 bg-oat-50/50 dark:bg-nature-950/50">
-                                        <div className="text-xl mb-1">🛒</div>
-                                        <div className="text-lg font-black text-nature-900 dark:text-white">{dbStats?.posts ?? 0}</div>
-                                        <div className="text-[11px] text-nature-500 dark:text-nature-400 font-semibold">{t('Active Posts')}</div>
-                                    </div>
-                                    <div className="p-3.5 rounded-xl border border-nature-200 dark:border-nature-800 bg-oat-50/50 dark:bg-nature-950/50">
-                                        <div className="text-xl mb-1">💸</div>
-                                        <div className="text-lg font-black text-nature-900 dark:text-white">{dbStats?.transactions ?? 0}</div>
-                                        <div className="text-[11px] text-nature-500 dark:text-nature-400 font-semibold">{t('Ledger Deals')}</div>
-                                    </div>
+                                    {typeof dbStats?.members === 'number' && (
+                                        <div className="p-3.5 rounded-xl border border-nature-200 dark:border-nature-800 bg-oat-50/50 dark:bg-nature-950/50" data-testid="diagnostics-members">
+                                            <div className="text-xl mb-1">👥</div>
+                                            <div className="text-lg font-black text-nature-900 dark:text-white">{dbStats.members}</div>
+                                            <div className="text-[11px] text-nature-500 dark:text-nature-400 font-semibold">{t('Community Members')}</div>
+                                        </div>
+                                    )}
+                                    {typeof dbStats?.posts === 'number' && (
+                                        <div className="p-3.5 rounded-xl border border-nature-200 dark:border-nature-800 bg-oat-50/50 dark:bg-nature-950/50" data-testid="diagnostics-posts">
+                                            <div className="text-xl mb-1">🛒</div>
+                                            <div className="text-lg font-black text-nature-900 dark:text-white">{dbStats.posts}</div>
+                                            <div className="text-[11px] text-nature-500 dark:text-nature-400 font-semibold">{t('Active Posts')}</div>
+                                        </div>
+                                    )}
+                                    {typeof dbStats?.transactions === 'number' && (
+                                        <div className="p-3.5 rounded-xl border border-nature-200 dark:border-nature-800 bg-oat-50/50 dark:bg-nature-950/50" data-testid="diagnostics-transactions">
+                                            <div className="text-xl mb-1">💸</div>
+                                            <div className="text-lg font-black text-nature-900 dark:text-white">{dbStats.transactions}</div>
+                                            <div className="text-[11px] text-nature-500 dark:text-nature-400 font-semibold">{t('Ledger Deals')}</div>
+                                        </div>
+                                    )}
                                     <div className="p-3.5 rounded-xl border border-nature-200 dark:border-nature-800 bg-oat-50/50 dark:bg-nature-950/50">
                                         <div className="text-xl mb-1">💬</div>
                                         <div className="text-lg font-black text-nature-900 dark:text-white">{dbStats?.messages ?? 0}</div>
@@ -1697,60 +1828,100 @@ export function SettingsPage({ identity, onIdentityUpdated, onBack, themePrefere
                 {mode === 'notifications' && (
                     <div className="bg-white dark:bg-nature-900 rounded-2xl p-6 shadow-soft border border-nature-200 dark:border-nature-800">
                         <h3 className="text-lg font-bold text-nature-950 dark:text-white mb-2">{t('🔔 Notification Preferences')}</h3>
-                        <div className="p-3.5 mb-5 rounded-xl bg-amber-50/80 dark:bg-amber-950/20 border border-amber-200 dark:border-amber-800 text-xs text-amber-900 dark:text-amber-200 leading-relaxed">
-                            <div className="font-bold flex items-center gap-1.5 mb-1 text-amber-800 dark:text-amber-300">
-                                <span>📱</span> {t('Phone App Only')}
-                            </div>
-                            <p>{t('These preferences govern push notifications delivered to the mobile app for this account. Web browsers do not receive push notifications.')}</p>
-                            <p className="mt-1.5">{t('Alerts reach your phone from every community you keep. You can turn them off for a community on the BeanPool sheet.')}</p>
-                        </div>
+                        {/* The phone's words (apps/native app/(tabs)/settings.tsx): the switches now reach this browser too (web push W2). */}
+                        <p className="m-0 mb-1 text-xs text-nature-600 dark:text-nature-300 leading-relaxed">{t('Control which push notifications wake up your device. Changes are saved automatically.')}</p>
+                        <p className="m-0 mb-5 text-xs text-nature-600 dark:text-nature-300 leading-relaxed">{t('Alerts reach your phone from every community you keep. You can turn them off for a community on the BeanPool sheet.')}</p>
 
                         {notifLoading ? (
                             <div className="py-8 text-center text-sm text-nature-400 animate-pulse">{t('Loading preferences...')}</div>
                         ) : (
                             <div className="space-y-4 mb-6">
-                                <div className="flex justify-between items-center p-4 rounded-xl border border-nature-200 dark:border-nature-800">
-                                    <div>
-                                        <div className="text-sm font-bold text-nature-900 dark:text-white">{t('Chat Messages')}</div>
-                                        <div className="text-xs text-nature-500 dark:text-nature-400">{t('Push alerts on your phone when someone messages you')}</div>
+                                <WebPushRow identity={identity} />
+
+                                <div className="flex justify-between items-center gap-3 p-4 rounded-xl border border-nature-200 dark:border-nature-800">
+                                    <div className="min-w-0">
+                                        <div className="text-sm font-bold text-nature-900 dark:text-white">{t('Direct Messages')}</div>
+                                        <div className="text-xs text-nature-500 dark:text-nature-400">{t('Get notified when someone messages you')}</div>
                                     </div>
                                     <ToggleSwitch
                                         checked={notifChat}
                                         onChange={() => handleToggleNotif('chat')}
-                                        label={t('Chat Messages Notifications')}
+                                        label={t('Direct messages notifications')}
                                     />
                                 </div>
 
-                                <div className="flex justify-between items-center p-4 rounded-xl border border-nature-200 dark:border-nature-800">
-                                    <div>
+                                {forumNoticesOn(communityInfo?.features) && (
+                                    <div className="flex justify-between items-center gap-3 p-4 rounded-xl border border-nature-200 dark:border-nature-800" data-testid="settings-notify-forum">
+                                        <div className="min-w-0">
+                                            <div className="text-sm font-bold text-nature-900 dark:text-white">{t(FORUM_PUSH_WORDS.switchName)}</div>
+                                            <div className="text-xs text-nature-500 dark:text-nature-400">{t(FORUM_PUSH_WORDS.switchLine)}</div>
+                                        </div>
+                                        <ToggleSwitch
+                                            checked={notifForum}
+                                            onChange={() => handleToggleNotif('forum')}
+                                            label={t(FORUM_PUSH_WORDS.switchName)}
+                                        />
+                                    </div>
+                                )}
+
+                                <div className="flex justify-between items-center gap-3 p-4 rounded-xl border border-nature-200 dark:border-nature-800">
+                                    <div className="min-w-0">
                                         <div className="text-sm font-bold text-nature-900 dark:text-white">{t('Marketplace Activity')}</div>
-                                        <div className="text-xs text-nature-500 dark:text-nature-400">{t('Push alerts on your phone for new offers & needs in your area')}</div>
+                                        <div className="text-xs text-nature-500 dark:text-nature-400">{t('Requests, approvals & rejections')}</div>
                                     </div>
                                     <ToggleSwitch
                                         checked={notifMarketplace}
                                         onChange={() => handleToggleNotif('marketplace')}
-                                        label={t('Marketplace Activity Notifications')}
+                                        label={t('Marketplace activity notifications')}
                                     />
                                 </div>
 
-                                <div className="flex justify-between items-center p-4 rounded-xl border border-nature-200 dark:border-nature-800">
-                                    <div>
-                                        <div className="text-sm font-bold text-nature-900 dark:text-white">{t('Held in Trust & Deals')}</div>
-                                        <div className="text-xs text-nature-500 dark:text-nature-400">{t('Push alerts on your phone for trade updates & credit transfers')}</div>
+                                {askedPushOn(communityInfo?.features) && (
+                                    <div className="flex justify-between items-center gap-3 p-4 rounded-xl border border-nature-200 dark:border-nature-800" data-testid="settings-notify-asked">
+                                        <div className="min-w-0">
+                                            <div className="text-sm font-bold text-nature-900 dark:text-white">{t(ASKED_PUSH_WORDS.switchName)}</div>
+                                            <div className="text-xs text-nature-500 dark:text-nature-400">{t(ASKED_PUSH_WORDS.switchLine)}</div>
+                                        </div>
+                                        <ToggleSwitch
+                                            checked={notifAsked}
+                                            onChange={() => handleToggleNotif('asked')}
+                                            label={t(ASKED_PUSH_WORDS.switchName)}
+                                        />
+                                    </div>
+                                )}
+
+                                {newEventPushOn(communityInfo?.features) && (
+                                    <div className="flex justify-between items-center gap-3 p-4 rounded-xl border border-nature-200 dark:border-nature-800" data-testid="settings-notify-new-events">
+                                        <div className="min-w-0">
+                                            <div className="text-sm font-bold text-nature-900 dark:text-white">{t(NEW_EVENT_PUSH_WORDS.switchName)}</div>
+                                            <div className="text-xs text-nature-500 dark:text-nature-400">{t(NEW_EVENT_PUSH_WORDS.switchLine)}</div>
+                                        </div>
+                                        <ToggleSwitch
+                                            checked={notifNewEvents}
+                                            onChange={() => handleToggleNotif('newEvents')}
+                                            label={t(NEW_EVENT_PUSH_WORDS.switchName)}
+                                        />
+                                    </div>
+                                )}
+
+                                <div className="flex justify-between items-center gap-3 p-4 rounded-xl border border-nature-200 dark:border-nature-800">
+                                    <div className="min-w-0">
+                                        <div className="text-sm font-bold text-nature-900 dark:text-white">{t('Held in Trust & System')}</div>
+                                        <div className="text-xs text-nature-500 dark:text-nature-400">{t('Credits held in trust, released, or disputed')}</div>
                                     </div>
                                     <ToggleSwitch
                                         checked={notifEscrow}
                                         onChange={() => handleToggleNotif('escrow')}
-                                        label={t('Held in Trust & Deals Notifications')}
+                                        label={t('Held in trust and system notifications')}
                                     />
                                 </div>
 
                                 {/* Only where it changes something: owners and admins are always told, and a Known community never tells its members. */}
                                 {knockSwitchShown(communityInfo?.features as { door?: unknown; knocks?: unknown } | undefined, nodeRole) && (
-                                    <div className="flex justify-between items-center p-4 rounded-xl border border-nature-200 dark:border-nature-800">
-                                        <div>
+                                    <div className="flex justify-between items-center gap-3 p-4 rounded-xl border border-nature-200 dark:border-nature-800">
+                                        <div className="min-w-0">
                                             <div className="text-sm font-bold text-nature-900 dark:text-white">{t('Requests to join')}</div>
-                                            <div className="text-xs text-nature-500 dark:text-nature-400">{t('Push alerts when someone asks to join your community')}</div>
+                                            <div className="text-xs text-nature-500 dark:text-nature-400">{t('When someone asks to join your community')}</div>
                                         </div>
                                         <ToggleSwitch
                                             checked={notifKnocks}
@@ -1834,9 +2005,6 @@ export function SettingsPage({ identity, onIdentityUpdated, onBack, themePrefere
                         )}
                         {blockedActionError && (
                             <p role="alert" className="mb-4 text-xs font-semibold text-red-600 dark:text-red-300 leading-relaxed">{blockedActionError}</p>
-                        )}
-                        {blockedFullNote && (
-                            <p role="status" className="mb-4 text-xs font-semibold text-nature-700 dark:text-nature-300 leading-relaxed">{blockedFullNote}</p>
                         )}
 
                         {loadingBlockedList ? (
@@ -1933,7 +2101,8 @@ export function SettingsPage({ identity, onIdentityUpdated, onBack, themePrefere
                                     <button
                                         type="button"
                                         onClick={handleResetNodeUrl}
-                                        className="w-full py-2.5 rounded-xl text-xs font-bold bg-oat-100 dark:bg-nature-800 text-nature-800 dark:text-nature-200 border-none cursor-pointer"
+                                        disabled={movingNode}
+                                        className="w-full py-2.5 rounded-xl text-xs font-bold bg-oat-100 dark:bg-nature-800 text-nature-800 dark:text-nature-200 border-none cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed"
                                     >
                                         {t('Reset to this page’s community')}
                                     </button>
@@ -1944,7 +2113,7 @@ export function SettingsPage({ identity, onIdentityUpdated, onBack, themePrefere
                                 type="text"
                                 value={customNodeUrl}
                                 onChange={(e) => { setCustomNodeUrl(e.target.value); setNodeTestResult(null); }}
-                                placeholder={t('Node API URL (e.g. https://mullum1.beanpool.org)')}
+                                placeholder={t('Node API URL (e.g. https://riverside.example.org)')}
                                 className="w-full py-2.5 px-4 mb-3 rounded-xl border border-nature-200 dark:border-nature-800 bg-oat-50/50 dark:bg-nature-950/50 text-nature-900 dark:text-white font-mono text-xs"
                                 autoCapitalize="none"
                             />
@@ -1963,7 +2132,8 @@ export function SettingsPage({ identity, onIdentityUpdated, onBack, themePrefere
                                 </button>
                                 <button
                                     onClick={handleSaveNodeUrl}
-                                    className="flex-1 py-2.5 rounded-xl text-xs font-bold bg-nature-900 dark:bg-white text-white dark:text-nature-900 border-none cursor-pointer"
+                                    disabled={movingNode}
+                                    className="flex-1 py-2.5 rounded-xl text-xs font-bold bg-nature-900 dark:bg-white text-white dark:text-nature-900 border-none cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed"
                                 >
                                     {t('💾 Save & Connect')}
                                 </button>
@@ -2062,22 +2232,43 @@ export function SettingsPage({ identity, onIdentityUpdated, onBack, themePrefere
 
 /**
  * Settings → BeanPool: Help & how it works, Suggest a change (hidden while FEEDBACK_LIVE is false), beanpool.org,
- * Use the phone app (both), Install on this computer (desktop only).
+ * "BeanPool works in any browser: open <address> on any computer or phone" (every member; computer-line), Use the phone app
+ * (both), Install on this computer (desktop only).
  * The rows come from beanPoolSettingsEntries in @beanpool/core, the same list the member app's Settings uses.
  */
-export function BeanPoolSettingsGroup({ onHelp, onSuggest, feedbackLive = FEEDBACK_LIVE, globalCommunity = null, phoneLater = null, onOpenShape }: {
+export function BeanPoolSettingsGroup({ onHelp, onSuggest, feedbackLive = FEEDBACK_LIVE, globalCommunity = null, phoneLater = null, onOpenShape, onRemoveHere }: {
     onHelp: () => void; onSuggest: () => void; feedbackLive?: boolean;
     /** The global community this node names (lib/global-entry.ts globalCommunityLink): a row of its own. Null: none. */
     globalCommunity?: { href: string; host: string } | null;
     /** How to restore on phone (lib/global-entry.ts phoneLaterLines) */
     phoneLater?: string[] | null;
     onOpenShape?: () => void;
+    /** After Put your account on your phone: the Danger zone's own "remove from this device" confirm (front doors S9). */
+    onRemoveHere?: () => void;
 }) {
     const isPhone = usePhoneBrowser();
     const installed = isInstalled();
     const deferredPrompt = useDeferredInstallPrompt();
     const [showPhoneApp, setShowPhoneApp] = useState(false);
     const [showInstallSteps, setShowInstallSteps] = useState(false);
+    // The address this page is served from: BeanPool on a computer is this web app, in any browser, at the community's own address (the
+    // phone's Settings says the matching line). The member is signed in here, so a Link a device code made on this page matches the
+    // phone that signed in here; the community's other names are the phone's to weigh (apps/native utils/computer-address.ts), not
+    // this page's. Display only. Null for no http(s) address.
+    const browserAddress = addressToOpenOnAComputer(window.location.origin);
+    // 'copied' only when the address is on the clipboard; 'failed' when the browser refused (a plain http:// home-network node has no
+    // clipboard API, and its older copy command can be refused too): the button then says so, as the phone's row does, never "Copied".
+    const [addressCopy, setAddressCopy] = useState<'idle' | 'copied' | 'failed'>('idle');
+    const addressCopyTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
+    useEffect(() => () => { if (addressCopyTimer.current) clearTimeout(addressCopyTimer.current); }, []);
+    const copyBrowserAddress = async () => {
+        if (!browserAddress) return;
+        const done = await copyChatText(browserAddress);
+        setAddressCopy(done ? 'copied' : 'failed');
+        if (addressCopyTimer.current) clearTimeout(addressCopyTimer.current);
+        addressCopyTimer.current = setTimeout(() => setAddressCopy('idle'), 2000);
+    };
+    const addressCopySaid = addressCopy === 'copied' ? t('✓ Copied!') : addressCopy === 'failed' ? t('Could not copy') : '';
 
     const handleDesktopInstall = async () => {
         if (deferredPrompt) {
@@ -2165,6 +2356,39 @@ export function BeanPoolSettingsGroup({ onHelp, onSuggest, feedbackLive = FEEDBA
                     </span>
                     <span className="text-nature-400 dark:text-nature-300" aria-hidden="true">›</span>
                 </button>
+                {/* BeanPool on a computer is this web app (there is no desktop app): the community's address, in any browser. For every
+                    member, owners too; the phone's Settings says the same line. Text, not a link: the page is already open. */}
+                {browserAddress && (
+                    <div className="w-full min-h-[56px] p-4 flex items-start gap-3" data-testid="settings-use-in-browser">
+                        <span className="text-xl" aria-hidden="true">🌐</span>
+                        <span className="flex-1 min-w-0">
+                            <span className="block text-[15px] font-bold text-nature-900 dark:text-white break-words" data-testid="settings-use-in-browser-line">
+                                {/* The address on its own line, without https:// (Copy still copies the whole address), and breaking only
+                                    after a dot (a <wbr> between the dotted parts; no invisible character goes into the text): a name
+                                    never splits mid-word unless one part alone is wider than the screen. */}
+                                <Sentence text={t(USE_ON_COMPUTER_WORDS.webLine)} parts={{ address: (
+                                    <code className="block font-mono font-bold text-nature-700 dark:text-nature-300 [overflow-wrap:anywhere]" data-testid="settings-use-in-browser-address">
+                                        {addressBreakPoints(addressToShow(browserAddress)).map((piece, i) => <Fragment key={i}>{i > 0 && <wbr />}{piece}</Fragment>)}
+                                    </code>
+                                ) }} />
+                            </span>
+                            <button
+                                type="button"
+                                onClick={() => { void copyBrowserAddress(); }}
+                                className={`mt-2 min-h-[44px] py-2 px-4 rounded-xl border text-[14px] font-bold cursor-pointer transition-all ${
+                                    addressCopy === 'copied'
+                                        ? 'bg-emerald-100 border-emerald-500 text-emerald-700 dark:bg-emerald-900/50 dark:border-emerald-500 dark:text-emerald-400'
+                                        : 'bg-white dark:bg-nature-800 border-nature-200 dark:border-nature-700 text-nature-900 dark:text-white hover:bg-nature-50 dark:hover:bg-nature-700'
+                                }`}
+                                aria-label={addressCopySaid || t("Copy this community's link")}
+                            >
+                                {addressCopySaid || t('📋 Copy')}
+                            </button>
+                            {/* Announced, not just drawn: a screen reader hears the answer too. */}
+                            <span role="status" className="sr-only">{addressCopySaid}</span>
+                        </span>
+                    </div>
+                )}
                 {/* Use the phone app (front doors S4): both phone and computer */}
                 <div>
                     <button
@@ -2185,6 +2409,8 @@ export function BeanPoolSettingsGroup({ onHelp, onSuggest, feedbackLive = FEEDBA
                         <div className="p-4 bg-nature-50 dark:bg-nature-950/50" data-testid="settings-use-phone-app-details">
                             <StoreBadges />
                             <ApkDownloadLink />
+                            {/* Then bring this browser's account to the app by its code (front doors S9). */}
+                            <BringToPhone isPhone={isPhone} onRemoveHere={onRemoveHere} />
                             {phoneLater && phoneLater.length > 0 && (
                                 <div className="mt-3 space-y-1 text-xs text-nature-600 dark:text-nature-300">
                                     {phoneLater.map((line, i) => (

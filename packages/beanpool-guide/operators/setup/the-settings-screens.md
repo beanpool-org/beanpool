@@ -10,7 +10,7 @@ Settings is where owners and admins run the community's server. Members never se
 ## The screens
 
 - **Home**: what needs you, the community at a glance, how many times the web app was opened each day, and shortcuts to invite someone, make an enterprise, download a backup and check the books. **Action Required** lists your server's alerts (the same ones the app's "This server has alerts" counts; press one to open the Alerts card), reports, disputes and a disk filling up. It says **All clear** only when it could check all of them. A number that didn't load says "Couldn't load", with **Retry**, never 0.
-- **How it works** (the page is titled **How this community works**): Who can join, Beans, decisions, directory listing, and safety switches. The one screen where owners set the structural rules of the community. Admins can view every setting and its reasons, but only owners can make changes.
+- **Core settings** (last in the menu): Who can join, Beans, the known floor, votes, sharing outside and where members' copies go. Set once when you start your community, then locked: an owner presses **Unlock to change** and gives their proof. Admins can read every setting and its reasons and advise the owners about it, but only owners can make changes. The everyday rules (pausing new members, the safety switches, being found) sit on the screens where you use them.
 - **People & Safety**: Members (each person's page and role), Invites & QR, Onboarding Funnel (where people stop when they try to join), Triage & Moderation (reports and taking posts down), and Owners & admins (who runs the server).
 - **Shared Projects & Economy**: Enterprises, Proposals (the community's Decisions), Commons Pool, and Escrow Disputes (deals that are stuck).
 - **Bulletin & News**: Announcements to every member, and Pulse Channels.
@@ -28,7 +28,7 @@ The top of the side bar (on a phone, the **☰** menu and the right of the top b
 
 Settings remembers where you came from until you close the tab, so it still says the right thing after a reload.
 
-**View my profile** sits under it when you signed in from the app, and opens your own profile in the same place. After a password sign-in there is no person to show, so it is not there. It is not there either when Settings cannot tell where you came from, which happens with an older copy of the app: update the app to get it.
+**View my profile** sits under it when you signed in from the app, and opens your own profile in the same place. It is not there when Settings cannot tell where you came from, which happens with an older copy of the app: update the app to get it.
 
 ## On a laptop
 

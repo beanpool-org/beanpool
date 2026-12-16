@@ -21,6 +21,8 @@ import { fileURLToPath } from 'node:url';
 import WebSocket from 'ws';
 import { setMemberPhoto } from '@beanpool/engine';
 import { POLL_OTHER_WORDS_MAX } from '@beanpool/core';
+import { aWeekPasses } from './post-test-helper.js';
+import { signRequest, signSocket, socketBinding, SIGNED_FOR_HEADER, signedForHost } from './signed-request-test-helper.js';
 
 let BASE = '';
 let run = 0, passed = 0;
@@ -38,10 +40,11 @@ function keypair(): Id {
 function signedHeaders(method: string, p: string, body: string, id: Id): Record<string, string> {
     const ts = Date.now();
     const nonce = crypto.randomBytes(16).toString('hex');
-    const canonical = `${method}\n${p.split('?')[0]}\n${ts}\n${nonce}\n${body}`;
+    const canonical = { method, path: p.split('?')[0], timestamp: ts, nonce, body };
     return {
         'X-Public-Key': id.pubKeyHex,
-        'X-Signature': crypto.sign(null, Buffer.from(canonical), id.privateKey).toString('base64'),
+        'X-Signature': signRequest(id.privateKey, canonical),
+        [SIGNED_FOR_HEADER]: signedForHost(),
         'X-Timestamp': String(ts),
         'X-Nonce': nonce,
     };
@@ -64,8 +67,8 @@ async function post(p: string, payload: unknown, id: Id): Promise<{ status: numb
 function signedWsQuery(id: Id): string {
     const ts = Date.now();
     const nonce = crypto.randomBytes(16).toString('hex');
-    const sig = crypto.sign(null, Buffer.from(`WS\n/ws\n${ts}\n${nonce}\n`), id.privateKey).toString('base64');
-    return `pubkey=${id.pubKeyHex}&ts=${ts}&nonce=${nonce}&sig=${encodeURIComponent(sig)}`;
+    const sig = signSocket(id.privateKey, ts, nonce);
+    return `pubkey=${id.pubKeyHex}&ts=${ts}&nonce=${nonce}&sig=${encodeURIComponent(sig)}&${socketBinding()}`;
 }
 function openSocket(url: string): Promise<{ ws: WebSocket; raw: string[] }> {
     return new Promise((resolve, reject) => {
@@ -105,7 +108,7 @@ async function main() {
         db.prepare(`INSERT INTO members (public_key, callsign, status, joined_at, invited_by, invite_code)
                     VALUES (?, ?, 'active', strftime('%Y-%m-%dT%H:%M:%fZ','now'), 'seed', ?)`).run(id.pubKeyHex, callsign, `INV-${callsign.toUpperCase()}`);
         setMemberPhoto(db, id.pubKeyHex, AVATAR);
-        db.prepare(`INSERT OR IGNORE INTO accounts (public_key, balance, last_demurrage_epoch) VALUES (?, 0, 0)`).run(id.pubKeyHex);
+        db.prepare(`INSERT OR IGNORE INTO accounts (public_key, balance_c, last_demurrage_epoch) VALUES (?, 0, 0)`).run(id.pubKeyHex);
         return id;
     };
     const owner = seed('OwnerOona');
@@ -121,7 +124,9 @@ async function main() {
 
     // A member has one open poll and a node five: each poll here closes the ones before it, but the one being read.
     let keep = '';
-    const clearRoom = () => db.prepare("UPDATE posts SET status = 'completed' WHERE type = 'poll' AND status = 'active' AND id != ?").run(keep);
+    // Room for the next poll: the others closed, and a week on, so it is Other this suite holds and not the week a member waits
+    // between polls (engine/poll-week.ts, held in test-poll-week.ts).
+    const clearRoom = () => { db.prepare("UPDATE posts SET status = 'completed' WHERE type = 'poll' AND status = 'active' AND id != ?").run(keep); aWeekPasses(db); };
     const makePoll = async (extra: Record<string, unknown>, by: Id = maker) => (clearRoom(), post('/api/marketplace/posts', {
         type: 'poll', category: 'community', title: `What is missing? ${crypto.randomBytes(3).toString('hex')}`, description: '', authorPublicKey: by.pubKeyHex,
         pollOptions: [{ id: 'opt_1', text: 'Buses' }, { id: 'opt_2', text: 'Beans' }], durationDays: 7, ...extra,
@@ -545,6 +550,61 @@ async function main() {
         const noOther = await makePoll({});
         const noOtherCopy = (await exportSyncState('test-node') as any).posts.find((p: any) => p.id === noOther.body.post.id);
         assert(noOtherCopy && !('pollAnswers' in noOtherCopy), 'a poll with no Other carries no such field');
+    }
+
+    console.log('── a report of another kind is never parsed for a poll ──');
+    {
+        // A DM line's report keeps what its reporter handed over, up to ~1.25 MB with a voice part (engine/dm-line-report.ts),
+        // and reports are never deleted. A read of a poll's lines, the archive sweep's wait and the trigger a removed poll fires
+        // test how a disclosure begins before a JSON function reads it. SQLite's own json_valid and json_extract are wrapped
+        // here to count what they are handed; each still answers as SQLite's own, from a second connection.
+        const { default: Database } = await import('better-sqlite3');
+        const { pollLineReportWaitsSql } = await import('./engine/poll-other.js');
+        const side = new Database(':memory:');
+        const realValid = side.prepare('SELECT json_valid(?)').pluck();
+        const realExtract = side.prepare('SELECT json_extract(?, ?)').pluck();
+        const dmShaped = JSON.stringify({ kind: 'dm-line', v: 1, ciphertext: 'A'.repeat(100_000), nonce: 'n', conversationId: 'c', words: 'planted', voice: { ciphertext: 'B'.repeat(100_000), nonce: 'n' } });
+        const groupShaped = JSON.stringify({ epoch: 1, mk: 'planted' });
+        const plantedIds = [crypto.randomUUID(), crypto.randomUUID()];
+        const plantRow = db.prepare(`INSERT INTO abuse_reports (id, reporter_pubkey, target_pubkey, target_message_id, disclosure, reason, created_at, status)
+            VALUES (?, ?, ?, ?, ?, 'Harassment', strftime('%Y-%m-%dT%H:%M:%fZ','now'), 'pending')`);
+        plantRow.run(plantedIds[0], reader.pubKeyHex, typist.pubKeyHex, crypto.randomUUID(), dmShaped);
+        plantRow.run(plantedIds[1], reader.pubKeyHex, typist2.pubKeyHex, crypto.randomUUID(), groupShaped);
+        const parsed = { others: 0, polls: 0 };
+        const seen = (d: unknown) => {
+            if (d === dmShaped || d === groupShaped) parsed.others++;
+            else if (typeof d === 'string' && d.startsWith('{"kind":"poll-answer",')) parsed.polls++;
+        };
+        db.function('json_valid', { deterministic: true }, (d: unknown) => (seen(d), realValid.get(d)));
+        db.function('json_extract', { deterministic: true }, (d: unknown, p: unknown) => (seen(d), realExtract.get(d, p)));
+        const counted = async <T>(f: () => T | Promise<T>): Promise<{ value: T; others: number; polls: number }> => {
+            parsed.others = 0;
+            parsed.polls = 0;
+            const value = await f();
+            return { value, ...parsed };
+        };
+
+        const p = await makePoll({ pollOther: true, pollOpenVote: true });
+        const id = p.body.post.id as string;
+        await vote(id, p.body.post.pollOptions.find((o: any) => o.other).id, typist, 'Parsed-only-as-a-poll-line');
+        const line = (await get(`/api/marketplace/posts/${id}/other-answers`, maker)).body.answers[0];
+        const filed = await post(`/api/marketplace/posts/${id}/other-answers/${line.id}/report`, {}, maker);
+        assert(filed.status === 200 && filed.body?.duplicate === false, `the maker reports the line (${filed.status})`);
+        const filedDisclosure = JSON.stringify({ kind: 'poll-answer', postId: id, answerId: line?.id });
+
+        const read = await counted(() => get(`/api/marketplace/posts/${id}/other-answers`, maker));
+        assert(read.value.body.answers[0]?.reported === true && read.polls > 0 && read.others === 0,
+            `a read of the poll's lines finds its reported line, parsing ${read.polls} poll report value(s) and ${read.others} of another kind`);
+        // The sweep asks it of every poll it might archive, most with no report: an EXISTS that finds none reads every report.
+        const waitsFor = db.prepare(`SELECT ${pollLineReportWaitsSql('?')} AS w`).pluck();
+        const waits = await counted(() => [waitsFor.get(id), waitsFor.get(crypto.randomBytes(16).toString('hex'))]);
+        assert(JSON.stringify(waits.value) === '[1,0]' && waits.polls > 0 && waits.others === 0,
+            `the archive sweep's wait finds the report, and none for a poll without one, parsing ${waits.polls} poll report value(s) and ${waits.others} of another kind`);
+        const removed = await counted(() => post('/api/marketplace/posts/remove', { id, authorPublicKey: maker.pubKeyHex }, maker));
+        const status = (db.prepare('SELECT status FROM abuse_reports WHERE disclosure = ?').get(filedDisclosure) as any)?.status;
+        assert(removed.value.status === 200 && status === 'actioned' && removed.polls > 0 && removed.others === 0,
+            `the trigger a removed poll fires closes the report, parsing ${removed.polls} poll report value(s) and ${removed.others} of another kind (${removed.value.status}, ${status})`);
+        db.prepare(`DELETE FROM abuse_reports WHERE id IN (?, ?)`).run(...plantedIds);
     }
 
     console.log('── the only code that reads the words ──');

@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>بدء مجتمع — BeanPool</title>
-    <meta name="description" content="يعمل كل مجتمع على خادمه الخاص: خادم صغير يحتوي على أعضاء ذلك المجتمع ومنشوراته وسجله. يديره شخص محلي. وإذا لم تكن بلدتك أو منطقتك تمتلك خادماً بعد، فيمكنك أن تكون أنت هذا الشخص.">
+    <meta name="description" content="ابدأ مجتمع BeanPool على حاسوب غير مستخدم في المنزل أو على خادم صغير مستأجر: ما يتطلبه ذلك، وكيف تختار عنوانك، والكتلة الوحيدة التي تلصقها لتثبيته.">
     <link rel="icon" type="image/png" href="../favicon.png">
     <link rel="stylesheet" href="../fonts/fonts.css">
     <link rel="stylesheet" href="../style.css?v=2.9">
@@ -19,6 +19,7 @@
         /* The button keeps its own colours: .legal-content a would write its words amber on the amber fill */
         .start-community a.btn-primary, .start-community a.btn-primary:hover { color: var(--on-accent); min-height: 48px; text-decoration: none; text-align: center; }
     </style>
+    <link rel="canonical" href="https://beanpool.org/ar/start">
     <link rel="alternate" hreflang="en" href="https://beanpool.org/start">
     <link rel="alternate" hreflang="es" href="https://beanpool.org/es/start">
     <link rel="alternate" hreflang="pt" href="https://beanpool.org/pt/start">
@@ -45,6 +46,17 @@
     <link rel="alternate" hreflang="ja" href="https://beanpool.org/ja/start">
     <link rel="alternate" hreflang="ko" href="https://beanpool.org/ko/start">
     <link rel="alternate" hreflang="x-default" href="https://beanpool.org/start">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="BeanPool">
+    <meta property="og:title" content="بدء مجتمع — BeanPool">
+    <meta property="og:description" content="ابدأ مجتمع BeanPool على حاسوب غير مستخدم في المنزل أو على خادم صغير مستأجر: ما يتطلبه ذلك، وكيف تختار عنوانك، والكتلة الوحيدة التي تلصقها لتثبيته.">
+    <meta property="og:url" content="https://beanpool.org/ar/start">
+    <meta property="og:image" content="https://beanpool.org/og-image.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="The BeanPool bean logo beside the words BeanPool and Exchange for Communities, Not Commercial Banks">
+    <meta property="og:locale" content="ar_AR">
+    <meta name="twitter:card" content="summary_large_image">
 </head>
 <body dir="rtl">
     <!-- Navigation Bar -->
@@ -150,6 +162,7 @@
     </nav>
 
         <main class="legal-content start-community">
+    <div class="website-machine-banner"><p>ترجمة آلية. <a href="../start.html">اقرأ الأصل الإنجليزي ←</a></p></div>
         <h1>بدء مجتمع</h1>
         <p class="lede">يعمل كل مجتمع على خادمه الخاص: خادم صغير يحتوي على أعضاء ذلك المجتمع ومنشوراته وسجله. يديره شخص محلي. وإذا لم تكن بلدتك أو منطقتك تمتلك خادماً بعد، فيمكنك أن تكون أنت هذا الشخص.</p>
 
@@ -219,10 +232,14 @@ docker compose exec beanpool-node beanpool claim</code>
             </div>
         </div>
 
+        <h3 class="run-node-sub" id="hostinger">أو على خادم مستأجر: بنقرة واحدة</h3>
+        <p>يمكن لـ Hostinger إعداد الخادم نيابةً عنك. يفتح الزر صفحة استضافة Docker لديها وقد اختير BeanPool مسبقًا: اختر خطة، وأنشئ حسابك، وادفع. أدنى أسعارها يتطلب دفع سنتين مقدمًا. عندما يعمل الخادم، افتح الطرفية الخاصة به في لوحة Hostinger وشغّل هذا الأمر، مع عنوان IP الخاص بالخادم بدلًا من عنوان المثال: <code dir="ltr">docker exec -it beanpool-node beanpool claim --ip 203.0.113.7</code></p>
+        <p class="run-node-host"><a href="https://www.hostinger.com/docker-hosting?compose_url=https://raw.githubusercontent.com/beanpool-org/beanpool/main/install/docker-compose.yml" class="btn btn-primary" target="_blank" rel="noopener">النشر على Hostinger</a></p>
+
         <h3 class="run-node-sub">السطر الأخير: beanpool claim</h3>
         <ol class="run-node-steps">
-            <li><strong>الرمز ورمز QR.</strong> يعرض رمز مطالبة لمرة واحدة ورمز QR. امسح رمز QR بكاميرا هاتفك، أو افتح BeanPool، واكتب عنوان الخادم ضمن <strong>اعثر على مجتمعك</strong> وانقر على <strong>مطالبة</strong>. يصبح ذلك الهاتف هو المالك.</li>
-            <li><strong>الإعدادات.</strong> افتح عنوانك (أو عنوان الخادم نفسه) متبوعاً بـ <strong>/settings</strong>. يساعدك معالج الإعداد في تسمية مجتمعك، ويطلب منك إضافة مالك ثانٍ، وينشئ ثلاث دعوات تأسيسية. حدد موقعك على الخريطة ضمن هوية الخادم حتى يتمكن الأشخاص القريبون منك من العثور عليك.</li>
+            <li><strong>الرمز ورمز QR.</strong> يعرض رمز مطالبة لمرة واحدة، ورمز QR، وخطوات مرقّمة لما عليك فعله بعد ذلك. أولاً، على الهاتف الذي سيملك المجتمع، ثبّت BeanPool من <a href="https://play.google.com/store/apps/details?id=org.beanpool.pillar&amp;hl=ar" target="_blank" rel="noopener">Google Play</a> أو <a href="https://apps.apple.com/au/app/bean-pool/id6761870086" target="_blank" rel="noopener">App Store</a>. ثم امسح رمز QR بكاميرا هاتفك، أو افتح BeanPool واضغط على <strong>طرق أخرى للانضمام ›</strong> في شاشته الأولى، ثم على <strong>استلم خادماً ثبّتَّه</strong> (إذا كان على الهاتف حساب بالفعل: اضغط على حبة الفاصوليا في الأعلى، ثم <strong>إعداد خادم مجتمع جديد</strong>). لا تتم المطالبة إلا من تطبيق الهاتف. تُنشئ المطالبة حسابك في BeanPool على ذلك الهاتف، دون دعوة ودون أي شيء من مشروع BeanPool: اكتب اسمك، واضغط على <strong>المطالبة وتولي الملكية</strong>، ودوّن الكلمات الـ 12 التي تظهر لك. الهاتف الذي عليه حساب بالفعل يطالب بهذا الحساب. يصبح ذلك الهاتف هو المالك.</li>
+            <li><strong>الإعدادات.</strong> افتح عنوانك (أو عنوان الخادم نفسه) متبوعاً بـ <strong dir="ltr">/settings</strong>: أكّد إعداداتك الأساسية (Core settings)، وأنشئ رمز استعادة، وأضف مالكاً ثانياً، وادعُ أعضاءك الأوائل. وإلى أن تُنجز كل خطوة من الخطوات الثلاث الأولى، تعرضها الصفحة الرئيسية للإعدادات (Home) ضمن <strong>Action Required</strong> (إجراء مطلوب). معالج Cold-Start في صفحة Home اختياري: خطوته الأخيرة تنشئ ثلاث دعوات تأسيسية يمكنك طباعتها. حدد موقعك على الخريطة ضمن Node Identity حتى يتمكن الأشخاص القريبون منك من العثور عليك.</li>
         </ol>
         <p class="run-node-note">إذا ظهرت عبارة <strong>No claim code after 5 minutes</strong>، أو أظهر <code>beanpool claim</code> عبارة <strong>This community has no claim code waiting</strong>، فهذا يعني أن الخادم لم يكتمل تشغيله بعد: يوضح <code>docker compose logs beanpool-node</code> المرحلة التي وصل إليها. بمجرد أن يذكر السجل أن المجتمع ليس له مالك بعد ولديه رمز مطالبة، شغّل السطر الأخير مرة أخرى. الخطوات الكاملة موجودة في <a href="../guide/operators/first-time-setup.html">الإعداد للمرة الأولى</a> في دليل المشغل.</p>
 

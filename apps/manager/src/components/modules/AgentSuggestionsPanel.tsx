@@ -1,7 +1,8 @@
 import React, { useState, useEffect, useCallback } from 'react';
 import type { NodeProfile } from '../../lib/profiles';
-import { resolveNodeApiUrl, buildAdminHeaders, getTfaSessionToken } from '../../lib/node-client';
+import { resolveNodeApiUrl, buildAdminHeaders } from '../../lib/node-client';
 import { nodeCredential } from '../../lib/profiles';
+import { POST_ON_HOLD_WORDS } from '../../lib/post-on-hold-words';
 import type { RolesViewer } from './NodeRolesPanel';
 
 /**
@@ -22,13 +23,14 @@ interface Original {
     id: string;
     at: string | number;
     status: string;
-    targetKind: 'post' | 'pulse_item' | 'member';
+    targetKind: 'post' | 'forum_post' | 'pulse_item' | 'member';
     reason: string | null;
     title: string | null;
     description: string | null;
     author: string | null;
     postRemoved: boolean;
     hiddenByReports: boolean;
+    postOnHold?: boolean;
 }
 
 export interface SuggestionCard {
@@ -56,14 +58,14 @@ function hoursLeft(expiresAt: number, now = Date.now()): string {
     return h <= 1 ? 'less than an hour' : `${h} hours`;
 }
 
-export function AgentSuggestionsPanel({ activeNode, viewer = { kind: 'password' }, onChanged }: AgentSuggestionsPanelProps) {
-    const drawn = viewer.kind === 'password' || viewer.role === 'owner' || viewer.role === 'admin';
+export function AgentSuggestionsPanel({ activeNode, viewer = { kind: 'token' }, onChanged }: AgentSuggestionsPanelProps) {
+    const drawn = viewer.kind === 'token' || viewer.role === 'owner' || viewer.role === 'admin';
     const [items, setItems] = useState<SuggestionCard[] | null>(null);
     const [message, setMessage] = useState('');
     const [busy, setBusy] = useState<string | null>(null);
 
     const headers = useCallback(
-        () => buildAdminHeaders(nodeCredential(activeNode), getTfaSessionToken(activeNode.id)),
+        () => buildAdminHeaders(nodeCredential(activeNode)),
         [nodeCredential(activeNode), activeNode.id],
     );
 
@@ -73,8 +75,6 @@ export function AgentSuggestionsPanel({ activeNode, viewer = { kind: 'password' 
             const json = await res.json().catch(() => ({}));
             if (res.ok && Array.isArray(json.suggestions)) {
                 setItems(json.suggestions as SuggestionCard[]);
-            } else if (res.status === 404) {
-                setItems([]);
             } else {
                 setMessage(`The assistants' suggestions could not be listed: ${json.error || `HTTP ${res.status}`}`);
             }
@@ -121,7 +121,7 @@ export function AgentSuggestionsPanel({ activeNode, viewer = { kind: 'password' 
                     Suggested by an AI assistant ({items.length})
                 </h3>
                 <p className="text-xs text-nature-400 m-0 mt-1 break-words">
-                    An assistant cannot act: it suggests, and nothing changes until its member approves. Read the report itself, not only the assistant&apos;s words.
+                    A suggestion changes nothing until its member approves. Read the report itself, not only the assistant&apos;s words.
                 </p>
             </div>
             {message && <p role="status" className="text-sm text-nature-200 m-0 break-words">{message}</p>}
@@ -138,6 +138,7 @@ export function AgentSuggestionsPanel({ activeNode, viewer = { kind: 'password' 
                                 {s.report.title && <p className="text-sm text-white m-0 break-words">{s.report.title}</p>}
                                 {s.report.description && <p className="text-sm text-nature-200 m-0 break-words whitespace-pre-wrap">{s.report.description}</p>}
                                 {s.report.author && <p className="text-xs text-nature-400 m-0 break-words">By {s.report.author}</p>}
+                                {s.report.postOnHold && <p className="text-sm font-semibold text-nature-100 m-0 break-words" data-testid="suggestion-post-on-hold">{POST_ON_HOLD_WORDS}</p>}
                                 {s.report.reason && (
                                     <p className="text-sm text-nature-100 m-0 break-words whitespace-pre-wrap">
                                         <span className="text-nature-400">Why it was reported: </span>{s.report.reason}
@@ -152,10 +153,10 @@ export function AgentSuggestionsPanel({ activeNode, viewer = { kind: 'password' 
                             <p className="text-sm text-nature-200 m-0 break-words whitespace-pre-wrap" data-testid="agent-reason">{s.reason.text}</p>
                         </div>
                         <p className="text-xs text-nature-400 m-0">Goes away in {hoursLeft(s.expiresAt)} if nobody answers.</p>
-                        {!s.approve && (viewer.kind === 'password' || s.mine) && (
+                        {!s.approve && (viewer.kind === 'token' || s.mine) && (
                             <p className="text-xs text-nature-300 m-0 break-words" data-testid="agent-approve-hint">
-                                {viewer.kind === 'password'
-                                    ? 'Its member approves from Manage in the app, signed in with their own key; this password session can only decline.'
+                                {viewer.kind === 'token'
+                                    ? 'Its member approves from Manage in the app, signed in with their own key; this token can only decline.'
                                     : 'Nothing left to approve: the report was closed since, or what it was about is gone. Decline clears it.'}
                             </p>
                         )}

@@ -12,14 +12,15 @@
  *      A moderator is let in (happy path), with a session that reaches reports and is refused everything else.
  *   5. Expiry: an expired pairing can be neither approved nor redeemed. A role revoked between approval and
  *      redemption gives no session.
- *   6. The node's 2FA code is still asked for, on the phone.
+ *   6. No code is asked for on the phone: the phone's unlock is the key's factor (the node has no server 2FA).
  *   7. Decline, and the brakes: creation per client, approvals through the auth limiter.
  *   8. The phone is told the computer's address as the node saw it, how long ago it asked, the time left, and
  *      "same network" when the phone's address matches.
- *   9. Number matching: a new app's approval gives two digits; the page must type them. Wrong digits, three tries,
- *      30 s, a replay, or a browser without the binding cookie: no session. An older app (no `confirm`) is refused,
- *      426 app_too_old (fable-security-signin finding 2). Every sign-in in sections 1-6 therefore approves as the app
- *      does (`confirm: true`) and types the two digits it is shown (typeDigits) before the browser has a session.
+ *   9. Number matching: a new app's approval gives six digits; the page must type them. ONE wrong try (security
+ *      inventory risk 2, 18 Nov: it was two digits and three tries), 30 s, a replay, or a browser without the binding
+ *      cookie: no session. An older app (no `confirm`, or `confirm: true`: it can show only two) is refused, 426
+ *      app_too_old. Every sign-in in sections 1-6 therefore approves as the app does (`confirm: 'six-digits'`) and
+ *      types the six digits it is shown (typeDigits) before the browser has a session.
  *
  * Local only — it talks to the server it starts on localhost and nothing else.
  *
@@ -36,14 +37,12 @@ import { resolveClientIp, setTrustConfigForTests } from './client-ip.js';
 import { startHttpsServer } from './https-server.js';
 import { db } from './db/db.js';
 import { updateLocalConfig } from './config/local-config.js';
-import { generateTotpSecret, generateTotpCode } from './totp.js';
 import {
     approvePairing,
     confirmPairing,
     createPairing,
     describePairing,
     redeemPairing,
-    pairingMessage,
     bindingCookieName,
     resetPairingsForTests,
     PAIRING_TTL_MS,
@@ -51,6 +50,7 @@ import {
     PAIRING_MAX_REFUSALS,
     PAIRING_CONFIRM_TTL_MS,
 } from './settings-signin-pairing.js';
+import { settingsSigninFields } from './signed-request-test-helper.js';
 
 let PORT = 0; // the port startHttpsServer(0) bound
 let BASE = '';
@@ -71,7 +71,7 @@ const signText = (who: Identity, text: string) => crypto.sign(null, Buffer.from(
 function seedMember(pk: string, callsign: string) {
     db.prepare(`INSERT INTO members (public_key, callsign, status, joined_at, invited_by, invite_code)
                 VALUES (?, ?, 'active', strftime('%Y-%m-%dT%H:%M:%fZ','now'), 'genesis', 'genesis')`).run(pk, callsign);
-    db.prepare(`INSERT INTO accounts (public_key, balance, last_demurrage_epoch) VALUES (?, 0, 0)`).run(pk);
+    db.prepare(`INSERT INTO accounts (public_key, balance_c, last_demurrage_epoch) VALUES (?, 0, 0)`).run(pk);
 }
 
 /** Every scenario comes from its own client address (loopback is a trusted proxy), so limiters don't bleed. */
@@ -112,17 +112,17 @@ async function poll(b: Browser, opts: { cookie?: string | null; wait?: boolean }
     return { ...r, sessionId: session ? session.split(';')[0].slice('admin_session='.length) : null };
 }
 
-/** The two digits each approval showed on the phone, by pairing: the member reads them off the phone. */
+/** The six digits each approval showed on the phone, by pairing: the member reads them off the phone. */
 const shownDigits = new Map<string, string>();
 
-/** What the app does after the phone's unlock: it can show the two digits (`confirm: true`), as every app now must. */
+/** What the app does after the phone's unlock: it can show the six digits (`confirm: 'six-digits'`), as every app now must. */
 async function approve(pairingId: string, shortCode: string, signer: Identity, opts: { claimed?: string; totpCode?: string; ip?: string; olderApp?: boolean } = {}) {
     const r = await call('POST', `/api/local/admin/auth/pairing/${pairingId}/approve`, {
         body: {
             memberPubkey: opts.claimed ?? signer.pub,
-            signature: signText(signer, pairingMessage('approve', pairingId, shortCode)),
+            ...settingsSigninFields(signer.priv, 'approve', pairingId, shortCode),
             ...(opts.totpCode ? { totpCode: opts.totpCode } : {}),
-            ...(opts.olderApp ? {} : { confirm: true }),
+            ...(opts.olderApp ? {} : { confirm: 'six-digits' }),
         },
         headers: via(opts.ip ?? freshIp()),
     });
@@ -130,7 +130,7 @@ async function approve(pairingId: string, shortCode: string, signer: Identity, o
     return r;
 }
 
-/** The member types the phone's two digits on the computer: the page's answer, a session when they are right. */
+/** The member types the phone's six digits on the computer: the page's answer, a session when they are right. */
 async function typeDigits(b: Browser) {
     const r = await call('POST', `/api/local/admin/auth/pairing/${b.pairingId}/confirm`, {
         body: { code: shownDigits.get(b.pairingId) },
@@ -176,7 +176,7 @@ async function main() {
     grantNodeRole(owner.pub, 'owner', 'SYSTEM');
     grantNodeRole(admin.pub, 'admin', owner.pub);
     grantNodeRole(moderator.pub, 'moderator', owner.pub);
-    updateLocalConfig({ totpEnabled: false, totpSecret: null, totpBackupCodesHashes: [], breakGlassMode: false, communityName: 'QR Test' } as any);
+    updateLocalConfig({ communityName: 'QR Test' });
 
     PORT = await startHttpsServer(0);
     BASE = `https://localhost:${PORT}`;
@@ -286,8 +286,8 @@ async function main() {
         const b = await newPairing();
         const body = {
             memberPubkey: owner.pub,
-            signature: signText(owner, pairingMessage('approve', b.pairingId, b.shortCode)),
-            confirm: true,
+            ...settingsSigninFields(owner.priv, 'approve', b.pairingId, b.shortCode),
+            confirm: 'six-digits',
         };
         const first = await call('POST', `/api/local/admin/auth/pairing/${b.pairingId}/approve`, { body, headers: via(freshIp()) });
         assert(first.status === 200, 'the first approval is accepted');
@@ -301,7 +301,7 @@ async function main() {
         assert((await poll(b2)).body.status === 'waiting', 'and that other pairing is still waiting');
 
         const wrongCode = await call('POST', `/api/local/admin/auth/pairing/${b2.pairingId}/approve`, {
-            body: { memberPubkey: owner.pub, signature: signText(owner, pairingMessage('approve', b2.pairingId, 'AAAAAA')), confirm: true },
+            body: { memberPubkey: owner.pub, ...settingsSigninFields(owner.priv, 'approve', b2.pairingId, 'AAAAAA'), confirm: 'six-digits' },
             headers: via(freshIp()),
         });
         assert(wrongCode.status === 403, 'an approval over a different short code is refused');
@@ -350,7 +350,7 @@ async function main() {
         const late = approvePairing({
             pairingId: b.pairingId,
             memberPubkey: owner.pub,
-            signature: signText(owner, pairingMessage('approve', b.pairingId, b.shortCode)),
+            ...settingsSigninFields(owner.priv, 'approve', b.pairingId, b.shortCode),
             now: Date.now() + PAIRING_TTL_MS + 1_000,
         });
         assert(!late.ok && late.reason === 'expired', 'an approval after two minutes is refused');
@@ -375,24 +375,21 @@ async function main() {
         grantNodeRole(admin.pub, 'admin', owner.pub);
     }
 
-    // ── 6. The node's 2FA ──
-    console.log("\n6. The node's 2FA code is not asked for on the phone (decision D2: the phone's unlock is the key's factor)");
+    // ── 6. No code on the phone ──
+    console.log("\n6. No code is asked for on the phone (decision D2: the phone's unlock is the key's factor)");
     {
-        const secret = generateTotpSecret();
-        updateLocalConfig({ totpEnabled: true, totpSecret: secret } as any);
         const b = await newPairing();
         const noCode = await approve(b.pairingId, b.shortCode, owner);
-        assert(noCode.status === 200 && noCode.body.totpRequired === undefined, `with 2FA on, the phone approves without a code (got ${noCode.status} ${JSON.stringify(noCode.body)})`);
+        assert(noCode.status === 200 && noCode.body.totpRequired === undefined, `the phone approves without a code (got ${noCode.status} ${JSON.stringify(noCode.body)})`);
         assert((await typeDigits(b)).body.status === 'signed-in', 'and the browser is signed in');
         const b2 = await newPairing();
-        const stale = await approve(b2.pairingId, b2.shortCode, admin, { totpCode: '000000' === generateTotpCode(secret) ? '111111' : '000000' });
+        const stale = await approve(b2.pairingId, b2.shortCode, admin, { totpCode: '000000' });
         assert(stale.status === 200, 'a code an older app still sends is not looked at');
         const b3 = await newPairing();
         const forged = await approve(b3.pairingId, b3.shortCode, member, { claimed: owner.pub });
         assert(forged.status === 403 && forged.body.reason === 'bad-signature' && forged.body.totpRequired === undefined,
-            `with 2FA on, an approval signed by another key is still refused (got ${forged.status})`);
+            `an approval signed by another key is still refused (got ${forged.status})`);
         assert((await poll(b3)).body.status === 'waiting', 'and that pairing is still waiting');
-        updateLocalConfig({ totpEnabled: false, totpSecret: null } as any);
     }
 
     // ── 7. Decline, and the brakes ──
@@ -400,12 +397,12 @@ async function main() {
     {
         const b = await newPairing();
         const badDecline = await call('POST', `/api/local/admin/auth/pairing/${b.pairingId}/decline`, {
-            body: { memberPubkey: owner.pub, signature: signText(member, pairingMessage('decline', b.pairingId, b.shortCode)) },
+            body: { memberPubkey: owner.pub, ...settingsSigninFields(member.priv, 'decline', b.pairingId, b.shortCode) },
             headers: via(freshIp()),
         });
         assert(badDecline.status === 403, 'a decline with a wrong signature is refused');
         const decline = await call('POST', `/api/local/admin/auth/pairing/${b.pairingId}/decline`, {
-            body: { memberPubkey: owner.pub, signature: signText(owner, pairingMessage('decline', b.pairingId, b.shortCode)) },
+            body: { memberPubkey: owner.pub, ...settingsSigninFields(owner.priv, 'decline', b.pairingId, b.shortCode) },
             headers: via(freshIp()),
         });
         assert(decline.status === 200, 'the phone declines');
@@ -462,7 +459,7 @@ async function main() {
         const byOutsider = await signedLookup(b.pairingId, outsider, via(b.ip));
         assert(byOutsider.status === 200 && !('fromAddress' in byOutsider.body), 'nor one signed by a key that is no member here');
         const byOwner = await signedLookup(b.pairingId, owner, via(b.ip));
-        const forged = await call('GET', `/api/local/admin/auth/pairing/${b.pairingId}`, { headers: { ...via(b.ip), 'X-Public-Key': owner.pub, 'X-Signature': Buffer.alloc(64).toString('base64'), 'X-Timestamp': String(Date.now()), 'X-Nonce': 'ab'.repeat(16) } });
+        const forged = await call('GET', `/api/local/admin/auth/pairing/${b.pairingId}`, { headers: { ...via(b.ip), 'X-Public-Key': owner.pub, 'X-Signature': Buffer.alloc(64).toString('base64'), 'X-Timestamp': String(Date.now()), 'X-Nonce': 'ab'.repeat(16), 'X-Signed-For': 'localhost' } });
         assert(byOwner.status === 200 && 'fromAddress' in byOwner.body && forged.status === 200 && !('fromAddress' in forged.body),
             'nor one that names an owner\'s key without the owner\'s signature');
 
@@ -471,7 +468,7 @@ async function main() {
         const fromLoopback = await signedLookup(local.body.pairingId, owner, {});
         assert(local.status === 200 && fromLoopback.status === 200 && fromLoopback.body.sameNetwork === false,
             `a computer and a phone that both reach the node as its local proxy (no forwarding header) are not told "same network" (${fromLoopback.body?.sameNetwork})`);
-        setTrustConfigForTests({ loopback: false, localSubnets: false });
+        setTrustConfigForTests({ loopback: false });
         try {
             const proxied = await call('POST', '/api/local/admin/auth/pairing', { body: {}, headers: { 'x-forwarded-for': '203.0.113.66' } });
             const look = await signedLookup(proxied.body.pairingId, owner, { 'x-forwarded-for': '192.0.2.9' });
@@ -491,10 +488,10 @@ async function main() {
         }
     }
 
-    // ── 9. Number matching: the computer types the two digits the phone shows (design §5 fix 3) ──
-    console.log('\n9. Two digits typed on the computer');
+    // ── 9. Number matching: the computer types the six digits the phone shows (design §5 fix 3; risk 2, 18 Nov) ──
+    console.log('\n9. Six digits typed on the computer, one try');
     const approveNew = (b: Browser, signer: Identity) => call('POST', `/api/local/admin/auth/pairing/${b.pairingId}/approve`, {
-        body: { memberPubkey: signer.pub, signature: signText(signer, pairingMessage('approve', b.pairingId, b.shortCode)), confirm: true },
+        body: { memberPubkey: signer.pub, ...settingsSigninFields(signer.priv, 'approve', b.pairingId, b.shortCode), confirm: 'six-digits' },
         headers: via(freshIp()),
     });
     const confirmDigits = (b: Browser, code: string, cookie: string | null = b.cookie) => call('POST', `/api/local/admin/auth/pairing/${b.pairingId}/confirm`, {
@@ -505,20 +502,17 @@ async function main() {
         const s = r.cookies.find(c => c.startsWith('admin_session='));
         return s ? s.split(';')[0].slice('admin_session='.length) : null;
     };
-    const wrongOf = (code: string) => String((Number(code) + 1) % 100).padStart(2, '0');
+    const wrongOf = (code: string) => String((Number(code) + 1) % 1_000_000).padStart(6, '0');
     {
         // Right digits: a session, once.
         const b = await newPairing();
         const ok = await approveNew(b, owner);
-        assert(ok.status === 200 && /^\d{2}$/.test(ok.body.confirmCode || ''), `a new app's approval gets two digits to show (${ok.body.confirmCode})`);
+        assert(ok.status === 200 && /^\d{6}$/.test(ok.body.confirmCode || ''), `a new app's approval gets six digits to show (${ok.body.confirmCode})`);
         const waiting = await poll(b);
         assert(waiting.status === 200 && waiting.body.status === 'confirm' && !waiting.sessionId,
             'the page is asked for the digits, and holds no session yet');
         const noCookie = await confirmDigits(b, ok.body.confirmCode, null);
         assert(noCookie.status === 403 && !sessionOf(noCookie), 'digits from a browser without the binding cookie are refused');
-        const wrong = await confirmDigits(b, wrongOf(ok.body.confirmCode));
-        assert(wrong.status === 400 && wrong.body.status === 'wrong' && wrong.body.triesLeft === 2 && !sessionOf(wrong),
-            'wrong digits give no session and say how many tries are left (the cookie-less try was not counted)');
         const right = await confirmDigits(b, ok.body.confirmCode);
         const sid = sessionOf(right);
         assert(right.status === 200 && right.body.status === 'signed-in' && !!sid, 'the right digits sign the browser in');
@@ -529,27 +523,51 @@ async function main() {
         assert(again.status === 410 && !again.sessionId, 'the page cannot redeem the pairing a second time');
     }
     {
-        // Three wrong: the pairing is burned, the right digits are then useless.
+        // ONE wrong try: the pairing is burned, the right digits are then useless (the cookie-less try above was not counted).
         const b = await newPairing();
         const ok = await approveNew(b, admin);
-        for (let i = 0; i < 3; i++) await confirmDigits(b, wrongOf(ok.body.confirmCode));
+        const wrong = await confirmDigits(b, wrongOf(ok.body.confirmCode));
+        assert(wrong.status === 410 && wrong.body.status === 'refused' && !sessionOf(wrong), 'one wrong try gives no session and ends the pairing');
         const late = await confirmDigits(b, ok.body.confirmCode);
-        assert(late.status === 410 && late.body.status === 'refused' && !sessionOf(late), 'three wrong tries burn the pairing; the right digits then give nothing');
+        assert(late.status === 410 && late.body.status === 'refused' && !sessionOf(late), 'the right digits after one wrong try give nothing');
         assert((await poll(b)).body.status === 'refused', 'the page is told the sign-in was refused');
         assert(auditLines().some(l => l.includes('wrong digits')), 'the burn is logged');
     }
     {
         // An older app sends no `confirm`, so it cannot show the digits: refused (finding 2). Letting it through would sign
-        // in whoever made the QR, with nothing typed.
+        // in whoever made the QR, with nothing typed. One that sends `confirm: true` shows only two (1.4.x): refused too.
         const b = await newPairing();
         const old = await approve(b.pairingId, b.shortCode, owner, { olderApp: true });
         assert(old.status === 426 && old.body.code === 'app_too_old' && old.body.reason === 'app-too-old' && !('confirmCode' in old.body),
             `an older app's approval is refused, 426 app_too_old (${old.status} ${JSON.stringify(old.body)})`);
         assert(/Update the BeanPool app/.test(old.body.error || ''), 'and it says to update the app');
+        const two = await call('POST', `/api/local/admin/auth/pairing/${b.pairingId}/approve`, {
+            body: { memberPubkey: owner.pub, ...settingsSigninFields(owner.priv, 'approve', b.pairingId, b.shortCode), confirm: true },
+            headers: via(freshIp()),
+        });
+        assert(two.status === 426 && two.body.code === 'app_too_old' && !('confirmCode' in two.body) && /six digits/.test(two.body.error || ''),
+            `an app that can show only two digits (confirm: true) is refused, 426, told it can't show six (${two.status} ${JSON.stringify(two.body)})`);
         const r = await poll(b);
         assert(r.body.status === 'waiting' && !r.sessionId, 'the browser is not signed in: the pairing still waits');
         assert((await approve(b.pairingId, b.shortCode, owner)).status === 200 && (await typeDigits(b)).body.status === 'signed-in',
             'and the same pairing then signs in from an app that shows the digits');
+    }
+    {
+        // An app from before request binding signs the old v1 text and names no host: refused as too old, unchecked
+        // (the cutover, 1.4.0, CUT4), with the words that tell the member to update. The pairing still waits.
+        const b = await newPairing();
+        const v1 = `beanpool-settings-signin:v1:approve:${b.pairingId}:${b.shortCode}`;
+        const old = await call('POST', `/api/local/admin/auth/pairing/${b.pairingId}/approve`, {
+            body: { memberPubkey: owner.pub, signature: signText(owner, v1), confirm: 'six-digits' },
+            headers: via(freshIp()),
+        });
+        assert(old.status === 426 && old.body.code === 'app_too_old' && old.body.reason === 'app-too-old' && !('confirmCode' in old.body),
+            `an approval signed in the old v1 form is refused, 426 app_too_old (${old.status} ${JSON.stringify(old.body)})`);
+        assert(/too old/.test(old.body.error || '') && /update BeanPool/i.test(old.body.error || ''), `and it says the app is too old, to update it (${old.body.error})`);
+        const r = await poll(b);
+        assert(r.body.status === 'waiting' && !r.sessionId, 'the browser is not signed in: the pairing still waits');
+        assert((await approve(b.pairingId, b.shortCode, owner)).status === 200 && (await typeDigits(b)).body.status === 'signed-in',
+            'and the same pairing then signs in from an app that signs format 2');
     }
     {
         // Expiry, at the module level with a clock: 30 s for the digits.
@@ -558,9 +576,9 @@ async function main() {
         if (!created.ok) throw new Error('create failed');
         const res = approvePairing({
             pairingId: created.pairingId, memberPubkey: owner.pub,
-            signature: signText(owner, pairingMessage('approve', created.pairingId, created.shortCode)), confirm: true, now: t + 1_000,
+            ...settingsSigninFields(owner.priv, 'approve', created.pairingId, created.shortCode), confirm: 'six-digits', now: t + 1_000,
         });
-        assert(res.ok && /^\d{2}$/.test(res.confirmCode || ''), 'the module hands out two digits');
+        assert(res.ok && /^\d{6}$/.test(res.confirmCode || ''), 'the module hands out six digits');
         const code = res.ok ? res.confirmCode! : '';
         const late = confirmPairing(created.pairingId, created.secret, code, t + 1_000 + PAIRING_CONFIRM_TTL_MS + 1);
         assert(late.kind === 'expired', `the right digits after ${PAIRING_CONFIRM_TTL_MS / 1000}s give no session (${late.kind})`);

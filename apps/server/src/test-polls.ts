@@ -9,8 +9,9 @@
  *    - Category forced to 'community', lat/lng null, credits 0, photos empty.
  *    - Trade routes (request, accept, approve, complete) reject polls.
  *    - Search queries exclude polls unless explicitly requested.
- * 3. Rate limits: 1 active poll per member, 5 active polls per node.
- * 4. Franchise rules: Active members only; credit-frozen members cannot create or vote.
+ * 3. Rate limits: 1 active poll per member, 5 active polls per node. (One started a week per member: test-poll-week.ts; here a
+ *    week passes where a member needs a second poll, aWeekPasses.)
+ * 4. Franchise rules: Active members only; credit-frozen members cannot create a poll but do vote (a freeze moves no vote).
  * 5. Re-voting overwrites choice rather than duplicating.
  * 6. Immutability: Question and options cannot be edited once votes exist.
  * 7. Author departure/prune: Closes open polls (status='completed', active=0), retains votes.
@@ -21,6 +22,7 @@ process.env.NODE_TLS_REJECT_UNAUTHORIZED = '0';
 delete process.env.CF_RECORD_NAME;
 
 import { db, initSchema } from './db/db.js';
+import { aWeekPasses } from './post-test-helper.js';
 import {
     createPost,
     getPosts,
@@ -37,7 +39,7 @@ import {
 } from './state-engine.js';
 import {
     liveOfferCount,
-    hasListedOffer,
+    sharedOffer,
     setMemberPhoto,
 } from '@beanpool/engine';
 
@@ -131,7 +133,8 @@ async function main() {
     assert(errThrew, 'Threw error for credit-frozen creator');
 
     console.log('\n--- 2. Successful Creation & Isolation Invariants ---');
-    const poll1 = createPost('poll', 'tools', 'Community Timber Workshop on Sunday?', 'Should we open the workshop?', 50, 'hourly', 'pub-alice', 12.34, 56.78, ['data:image/jpeg;base64,...'], true, undefined, true, {
+    // Asked for at 50 Beans an hour (5000 hundredths): a poll takes no price, whatever it is sent.
+    const poll1 = createPost('poll', 'tools', 'Community Timber Workshop on Sunday?', 'Should we open the workshop?', 5000, 'hourly', 'pub-alice', 12.34, 56.78, ['data:image/jpeg;base64,...'], true, undefined, true, {
         pollOptions: [
             { id: 'opt_yes', text: 'Yes, definitely' },
             { id: 'opt_no', text: 'No, busy' }
@@ -144,7 +147,7 @@ async function main() {
     assert(poll1 !== null, 'Poll created successfully');
     assert(poll1!.type === 'poll', 'Post type is poll');
     assert(poll1!.category === 'community', 'Category forced to community (cannot pose as tools)');
-    assert(poll1!.credits === 0, 'Credits forced to 0');
+    assert(poll1!.price_c === 0, 'Price forced to 0');
     assert(poll1!.lat === null || poll1!.lat === undefined, 'Lat is null to prevent map pin drop');
     assert(poll1!.lng === null || poll1!.lng === undefined, 'Lng is null to prevent map pin drop');
     assert(poll1!.photos === undefined || poll1!.photos.length === 0, 'Photos forced empty');
@@ -154,13 +157,14 @@ async function main() {
 
     // Offer counting & credit covenant isolation
     assert(liveOfferCount(db, 'pub-alice') === 0, 'liveOfferCount does NOT count polls');
-    assert(hasListedOffer(db, 'pub-alice') === false, 'hasListedOffer is false (poll is not an offer)');
+    // The one definition of a shared Offer (engine posts.ts sharedOffer) replaced hasListedOffer (Marty, 5 Dec 2026, D1).
+    assert(sharedOffer(db, 'pub-alice').shared === false, 'sharedOffer is false (a poll is not an Offer)');
     assert(usableFloor('pub-alice') === 0, 'usableFloor is not widened by polls');
 
     // Need covenant check: Alice cannot post a Need without an Offer
     errThrew = false;
     try {
-        createPost('need', 'tools', 'Need Chainsaw', 'Need for clearing', 10, 'fixed', 'pub-alice');
+        createPost('need', 'tools', 'Need Chainsaw', 'Need for clearing', 1000, 'fixed', 'pub-alice');
     } catch (e: any) {
         errThrew = true;
     }
@@ -208,15 +212,11 @@ async function main() {
     assert(errThrew, 'Blocked 6th active poll on node');
 
     console.log('\n--- 4. Voting & Franchise ---');
-    // Credit-frozen Dave cannot vote
-    errThrew = false;
-    try {
-        votePoll(poll1!.id, 'pub-dave', 'opt_yes');
-    } catch (e: any) {
-        errThrew = true;
-        assert(e.message.includes('Credit-frozen'), 'Credit-frozen member cannot vote');
-    }
-    assert(errThrew, 'Blocked vote from credit-frozen member');
+    // A freeze is about Beans, not citizenship (RV-S7): credit-frozen Dave answers a poll, and his answer counts.
+    // (Frank's poll: no other section of this suite counts its votes.)
+    const daveVote = votePoll(pollFrank!.id, 'pub-dave', '1');
+    assert(daveVote.success && daveVote.post.totalVotes === 1 && daveVote.post.userVotedOptionId === '1',
+        'Credit-frozen member votes, and the vote counts');
 
     // Inactive Eve cannot vote
     errThrew = false;
@@ -335,7 +335,8 @@ async function main() {
     assert(pollInFeed?.status === 'completed', 'Feed shows poll as completed');
     assert(pollInFeed?.totalVotes === 1, 'Feed shows final vote count');
 
-    // Alice can now create a new poll since her previous one is completed
+    // Alice can now create a new poll since her previous one is completed, a week on (a member starts one a week, test-poll-week.ts)
+    aWeekPasses(db, 'pub-alice');
     const aliceNewPoll = createPost('poll', 'community', 'Alice Second Poll (After Close)', '', 0, 'fixed', 'pub-alice', undefined, undefined, undefined, false, undefined, false, {
         pollOptions: [{ id: '1', text: 'Option A' }, { id: '2', text: 'Option B' }]
     });
@@ -536,9 +537,9 @@ async function main() {
         const pollOptionsJson = rp.pollOptions != null
             ? (typeof rp.pollOptions === 'string' ? rp.pollOptions : JSON.stringify(rp.pollOptions))
             : null;
-        replicaDb.prepare(`INSERT INTO posts (id, type, category, title, description, credits, author_pubkey, created_at, active, status, repeatable, lat, lng, origin_node, price_type, accepted_by, accepted_at, pending_transaction_id, completed_at, updated_at, poll_options, poll_closes_at, poll_open_vote)
+        replicaDb.prepare(`INSERT INTO posts (id, type, category, title, description, price_c, author_pubkey, created_at, active, status, repeatable, lat, lng, origin_node, price_type, accepted_by, accepted_at, pending_transaction_id, completed_at, updated_at, poll_options, poll_closes_at, poll_open_vote)
                     VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`).run(
-            rp.id, rp.type, rp.category, rp.title, rp.description, rp.credits, rp.authorPublicKey, rp.createdAt,
+            rp.id, rp.type, rp.category, rp.title, rp.description, rp.price_c, rp.authorPublicKey, rp.createdAt,
             rp.active ? 1 : 0, rp.status, rp.repeatable ? 1 : 0, rp.lat ?? null, rp.lng ?? null, rp.originNode || 'node',
             rp.priceType || 'fixed', rp.acceptedBy || null, rp.acceptedAt || null, rp.pendingTransactionId || null,
             rp.completedAt || null, rp.updatedAt || rp.createdAt, pollOptionsJson, rp.pollClosesAt || null, rp.pollOpenVote === true ? 1 : 0

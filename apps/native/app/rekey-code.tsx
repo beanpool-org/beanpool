@@ -15,18 +15,21 @@
  */
 
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { View, Text, StyleSheet, Pressable, TextInput, ActivityIndicator, Alert, Modal } from 'react-native';
+import { View, Text, StyleSheet, Pressable, TextInput, ActivityIndicator } from 'react-native';
+import { LightBarModal } from '../components/LightBarModal';
+import { Alert } from '../utils/keyboard-alert';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { KeyboardAwareScrollView } from 'react-native-keyboard-controller';
 import { router, useLocalSearchParams, ErrorBoundary } from 'expo-router';
+import { leaveScreen } from '../utils/leave-screen';
 import { MaterialCommunityIcons } from '@expo/vector-icons';
 
 export { ErrorBoundary };
 import { CameraView, useCameraPermissions, type BarcodeScanningResult } from 'expo-camera';
-import AsyncStorage from '@react-native-async-storage/async-storage';
 import { useStyles, useTheme } from './ThemeContext';
 import { useIdentity } from './IdentityContext';
 import { communitySwitched } from '../utils/community-switch';
+import { moveCommunityAddress, whileCommunityMoves, writeCommunityAddress } from '../utils/community-move-lock';
 import { assertPlainNodeAddress } from '../utils/node-url';
 import { draftIdentity, getMnemonic, importIdentity, loadIdentity, StoredKeyUnreadableError, type BeanPoolIdentity } from '../utils/identity';
 import { forgetTheLook } from '../utils/look-around';
@@ -47,6 +50,7 @@ import {
     abandonRekey, askRekey, beginRekey, cleanRekeyCode, endsRekey, finishRekey, isBringBackCode, openBringBack, parseRekeyLink, pollRekey,
     rekeyCommunityUrl, resumeRekey, REKEY_POLL_MS, REKEY_TEXT, RekeyHeldError, type RekeyAnswer, type RekeyDeps, type RekeySlot,
 } from '../utils/rekey-redeem';
+import { twoParagraphs } from '../utils/alert-words';
 
 type Phase = 'form' | 'asking' | 'waiting' | 'holding' | 'words' | 'linkAgain' | 'broughtBack' | 'ended';
 
@@ -67,9 +71,12 @@ async function moveOntoCommunity(url: string, name: string): Promise<void> {
     assertPlainNodeAddress(url);
     const db = await import('../utils/db');
     const nodes = await import('../utils/nodes');
-    await db.closeDB();
-    await AsyncStorage.setItem('beanpool_anchor_url', url);
-    await db.initDB();
+    // A member move (utils/community-move-lock.ts): closed, written and opened in one move.
+    await whileCommunityMoves(async (held) => {
+        await db.closeDB();
+        await writeCommunityAddress(held, url);
+        await db.initDB();
+    });
     communitySwitched();
     await nodes.addSavedNode(url, name || undefined).catch(() => {});
 }
@@ -166,7 +173,7 @@ export default function RekeyCodeScreen() {
             const done = await finishRekey(s, answer, deps);
             if (done.newWords) {
                 assertPlainNodeAddress(s.community);
-                await AsyncStorage.setItem('beanpool_anchor_url', s.community);
+                await moveCommunityAddress(s.community);
                 communitySwitched();
             } else {
                 await moveOntoCommunity(s.community, answer.communityName);
@@ -406,7 +413,8 @@ export default function RekeyCodeScreen() {
     // The way out when an earlier ask can't be checked: its record and key go, after one warning.
     const forgetHeld = () => {
         if (!heldHost) return;
-        Alert.alert(t('Forget the re-key at {host}?', { host: heldHost }), t('If an admin at {host} has typed the number this phone showed, or types it later, your account there moves to a key this phone will no longer have. Only a new code from them gets you back in.', { host: heldHost }), [
+        // The address in the message: a title is cut at two lines.
+        Alert.alert(t('Re-key code'), twoParagraphs(t('Forget the re-key at {host}?', { host: heldHost }), t('If an admin at {host} has typed the number this phone showed, or types it later, your account there moves to a key this phone will no longer have. Only a new code from them gets you back in.', { host: heldHost })), [
             { text: t('Keep it'), style: 'cancel' },
             { text: t('Forget it'), style: 'destructive', onPress: async () => { await abandonRekey(deps); setHeldHost(null); setError(null); } },
         ]);
@@ -442,7 +450,7 @@ export default function RekeyCodeScreen() {
     const bringingBack = params.bringBack === '1' || isBringBackCode(code) || phase === 'holding';
     const header = (
         <View style={styles.header}>
-            <Pressable style={styles.backButton} onPress={() => router.back()} accessibilityRole="button" accessibilityLabel={t('Back')}>
+            <Pressable style={styles.backButton} onPress={() => leaveScreen(router, 'rekey-code')} accessibilityRole="button" accessibilityLabel={t('Back')}>
                 <MaterialCommunityIcons name="arrow-left" size={24} color={colors.brand.primary} />
             </Pressable>
             <Text style={styles.headerTitle} numberOfLines={2}>{upperCase(bringingBack ? t('Ways back') : t('Re-key code'), lang)}</Text>
@@ -612,7 +620,7 @@ export default function RekeyCodeScreen() {
             <KeyboardAwareScrollView contentContainerStyle={styles.scroll} keyboardShouldPersistTaps="handled">
                 {body}
             </KeyboardAwareScrollView>
-            <Modal visible={scanning} animationType="slide" onRequestClose={() => setScanning(false)}>
+            <LightBarModal visible={scanning} animationType="slide" onRequestClose={() => setScanning(false)}>
                 <View style={styles.scanWrap}>
                     <CameraView style={StyleSheet.absoluteFillObject} barcodeScannerSettings={{ barcodeTypes: ['qr'] }} onBarcodeScanned={onScanned} />
                     <Text style={styles.scanHint}>{t('Point the camera at the QR code on your admin’s screen.')}</Text>
@@ -620,7 +628,7 @@ export default function RekeyCodeScreen() {
                         <MaterialCommunityIcons name="close" size={24} color="#fff" />
                     </Pressable>
                 </View>
-            </Modal>
+            </LightBarModal>
         </SafeAreaView>
     );
 }

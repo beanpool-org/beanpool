@@ -11,7 +11,13 @@
  *   other platform opens its own app. This screen owns only one part of that: a video scrolled out
  *   of sight stops, which needs the list's viewability and so cannot live in the card.
  * - Prioritizes creator attribution: "my neighbour made this".
- * - Honest empty states for newly syndicated nodes.
+ * - Honest empty states. A quiet week asks nothing: two plain sentences, the one add button in the middle, and the How it
+ *   works lane (DESIGN-pulse-home-fable.md §3.4; the lane was "Learn" until Learn became the Local knowledge place).
+ * - Local knowledge's card (slice KP, DESIGN-local-knowledge-amend-fable.md §2.12, §3.8): the feed is read with
+ *   `with=knowledge`, the list draws components/PulseKnowledgeCard for `source === 'knowledge'` before anything else, and
+ *   pages are merged by id so a day's card is never drawn twice (utils/pulse mergePulsePage).
+ * - One add button, Add to Pulse, bottom right as the Market's ADD POST; none on the worldwide community until adding
+ *   there has rules for new people (§3.2, §3.8; core pulseAddsHere).
  * - Responsive at 320dp and 1.3x font scale with pull-to-refresh & infinite cursor scroll.
  */
 
@@ -31,30 +37,38 @@ import {
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { router } from 'expo-router';
 import * as Haptics from 'expo-haptics';
-import { CATEGORIES, formatNumber, t, tn, word, type ChannelCategory, type WordKey } from '@beanpool/core';
+import { CATEGORIES, PULSE_PAGE_WORDS, formatNumber, isPulseKnowledgeCard, pulseAddsHere, t, tn, word, type ChannelCategory, type WordKey } from '@beanpool/core';
 import { useIdentity } from '../IdentityContext';
 import { useTheme, useStyles } from '../ThemeContext';
 import {
     fetchPulseFeed,
     isOfficialSource,
+    mergePulsePage,
     mutePulseItem,
+    pulseItemsOf,
     reportPulseItem,
     type PulseFeedItem,
 } from '../../utils/pulse';
 import { PulseFeedCard } from '../../components/PulseFeedCard';
+import { PulseKnowledgeCard } from '../../components/PulseKnowledgeCard';
 import { pulseLineWords } from '../../components/pulse-lines';
 import { pulseVideoViewabilityChanged } from '../../utils/pulse-video-player';
-import { anchorUrl } from '../../utils/node-post';
 import { PageTitle, useTabRetapScrollTop } from '../../components/PageTitle';
+import { useNodeProfile } from '../../utils/use-node-profile';
+import { FAB_BAND_DP } from '../../utils/fab-band';
 import { useQuickReturn, QuickReturnBlock } from '../../components/QuickReturn';
 
 type LaneId = 'neighbours' | 'local' | 'learn';
 
-/** Each lane's name on the switch, shown through t(). */
+/**
+ * Each lane's name on the switch, shown through t(). The `learn` lane (BeanPool's how-to videos, `category=learn`) is called
+ * How it works, the name the web gives the same videos, so "Learn" means one thing: the Local knowledge place
+ * (DESIGN-local-knowledge-amend-fable.md §2.1, Marty's Question 3).
+ */
 const LANE_NAMES: Record<LaneId, WordKey> = {
     neighbours: word('Neighbours'),
     local: word('Local'),
-    learn: word('Learn'),
+    learn: word('How it works'),
 };
 
 /** What a screen reader says for a lane: its name, and how many items it holds when it holds any. Whole sentences. */
@@ -62,7 +76,7 @@ function laneSpoken(id: LaneId, count: number): string {
     switch (id) {
         case 'neighbours': return count > 0 ? tn(count, 'Neighbours feed, {n} item', 'Neighbours feed, {n} items') : t('Neighbours feed');
         case 'local': return count > 0 ? tn(count, 'Local feed, {n} item', 'Local feed, {n} items') : t('Local feed');
-        case 'learn': return count > 0 ? tn(count, 'Learn feed, {n} item', 'Learn feed, {n} items') : t('Learn feed');
+        case 'learn': return count > 0 ? tn(count, 'How it works feed, {n} item', 'How it works feed, {n} items') : t('How it works feed');
     }
 }
 
@@ -70,6 +84,8 @@ export default function PulseScreen() {
     const { colors, theme } = useTheme();
     const { identity } = useIdentity();
     const styles = useStyles(makeStyles);
+    // Add to Pulse waits on the worldwide community (Marty's pick 3 of 14 Nov 2026); a local community adds at once.
+    const addsHere = pulseAddsHere(useNodeProfile()?.profile);
     // The rule the feed card's header uses: under 360 dp of room once text is scaled, the lane names need the icons' room.
     const { width: windowWidth, fontScale } = useWindowDimensions();
     const compactLanes = windowWidth / fontScale < 360;
@@ -100,7 +116,6 @@ export default function PulseScreen() {
     const [loadingMore, setLoadingMore] = useState(false);
     const [error, setError] = useState<string | null>(null);
     const [hasLocalLane, setHasLocalLane] = useState(false);
-    const [nodeUrl, setNodeUrl] = useState<string | null>(null);
 
     // Client-side split is a prototype shortcut — see isOfficialSource(). Production
     // should pass the lane to the API so pagination stays correct per lane.
@@ -148,7 +163,6 @@ export default function PulseScreen() {
             : (category === 'all' ? undefined : category);
 
         try {
-            anchorUrl().then(setNodeUrl).catch(() => {});
             const res = await fetchPulseFeed({
                 category: fetchCat,
                 limit: 20,
@@ -157,7 +171,7 @@ export default function PulseScreen() {
             // Prevent race condition if category or lane switched mid-flight
             if (activeCategoryRef.current !== category || activeLaneRef.current !== currentLane) return;
 
-            setItems(res.items);
+            setItems(pulseItemsOf(res));
             setNextCursor(res.nextCursor);
         } catch (e: any) {
             if (activeCategoryRef.current === category && activeLaneRef.current === currentLane) {
@@ -198,11 +212,8 @@ export default function PulseScreen() {
 
             if (activeCategoryRef.current !== selectedCategory || activeLaneRef.current !== lane) return;
 
-            setItems(prev => {
-                const existingIds = new Set(prev.map(i => i.id));
-                const newItems = res.items.filter(i => !existingIds.has(i.id));
-                return [...prev, ...newItems];
-            });
+            // Keyed by id: a Local knowledge card that comes again on a later page is one card, the newest copy (mergePulsePage).
+            setItems(prev => mergePulsePage(prev, pulseItemsOf(res)));
             setNextCursor(res.nextCursor);
         } catch (e: any) {
             console.warn('[PulseScreen] Failed to load more items:', e);
@@ -250,6 +261,10 @@ export default function PulseScreen() {
         }
     };
 
+    // The quiet week's page (below): no item in this lane under All, outside the Learn lane, and the feed was read. A feed
+    // that would not load is no quiet week: the error box says so, with Retry, and the add button stays in its place.
+    const quiet = !loading && !error && activeLane !== 'learn' && selectedCategory === 'all' && visibleItems.length === 0;
+
     const renderEmptyState = () => {
         if (loading) return null;
 
@@ -257,9 +272,9 @@ export default function PulseScreen() {
             return (
                 <View style={styles.emptyContainer}>
                     <Text style={styles.emptyIcon}>📚</Text>
-                    <Text style={styles.emptyTitle}>{t('No learning guides yet')}</Text>
+                    <Text style={styles.emptyTitle}>{t('No videos here yet')}</Text>
                     <Text style={styles.emptyBody}>
-                        {t('Curated guides and reflections will appear here.')}
+                        {t('Short videos on how BeanPool works will appear here.')}
                     </Text>
                 </View>
             );
@@ -285,20 +300,34 @@ export default function PulseScreen() {
             );
         }
 
+        // A quiet week (§3.4): what there is to do, said plainly, and nothing asked. The add button steps into the middle so
+        // there is still only one; on the worldwide community there is none yet and the How it works lane leads. The line
+        // names the lane as its tab reads ({chip}), the web's own sentence for its How it works chip.
+        if (!quiet) return null;
         return (
             <View style={styles.emptyContainer}>
                 <Text style={styles.emptyIcon}>🗞️</Text>
-                <Text style={styles.emptyTitle}>{t('The Pulse is quiet right now')}</Text>
-                <Text style={styles.emptyBody}>
-                    {t("Items from neighbours' YouTube channels and blogs appear here automatically once syndicated. As more members connect their channels, this feed will fill up.")}
-                </Text>
-                <Pressable
-                    onPress={() => router.push('/channels')}
-                    style={styles.emptyPrimaryBtn}
-                    accessibilityRole="button"
-                    accessibilityLabel={t('Connect your channels')}
-                >
-                    <Text style={styles.emptyPrimaryBtnText}>{t('+ Connect your channels')}</Text>
+                <Text style={styles.emptyTitle}>{t(PULSE_PAGE_WORDS.quietTitle)}</Text>
+                {addsHere ? (
+                    <>
+                        <Text style={styles.emptyBody}>{t(PULSE_PAGE_WORDS.quietBody)}</Text>
+                        <Pressable
+                            testID="pulse-add-quiet"
+                            onPress={() => router.push('/pulse-intake')}
+                            style={styles.emptyPrimaryBtn}
+                            accessibilityRole="button"
+                            accessibilityLabel={t(PULSE_PAGE_WORDS.add)}
+                        >
+                            <Text style={styles.emptyPrimaryBtnText}>{t(PULSE_PAGE_WORDS.add)}</Text>
+                        </Pressable>
+                    </>
+                ) : null}
+                <Pressable onPress={() => setLane('learn')} accessibilityRole="link" style={styles.learnLink}>
+                    <Text style={styles.learnLinkText}>
+                        {addsHere
+                            ? t(PULSE_PAGE_WORDS.learnLineWeb, { chip: t(LANE_NAMES.learn) })
+                            : t(PULSE_PAGE_WORDS.learnGlobalWeb, { chip: t(LANE_NAMES.learn) })}
+                    </Text>
                 </Pressable>
             </View>
         );
@@ -336,7 +365,7 @@ export default function PulseScreen() {
     return (
         <SafeAreaView style={styles.screen} edges={['left', 'right']}>
             <View style={{ flex: 1, overflow: 'hidden' }}>
-            {/* + Channels rides on the title's line rather than costing a row of its own. */}
+            {/* Your channels rides on the title's line rather than costing a row of its own (§3.2: it was "+ Channels"). */}
             <QuickReturnBlock qr={qr} title={<>
                 <PageTitle title={t('Pulse')} testID="page-title-pulse" right={
                     <Pressable
@@ -345,7 +374,7 @@ export default function PulseScreen() {
                         accessibilityRole="button"
                         accessibilityLabel={t('Manage your channels')}
                     >
-                        <Text style={styles.channelsBtnText}>{t('+ Channels')}</Text>
+                        <Text style={styles.channelsBtnText}>{t(PULSE_PAGE_WORDS.yourChannels)}</Text>
                     </Pressable>
                 } />
                 {/* Back and the subtitle belong to the title: they go with it and do not come back with the
@@ -372,7 +401,7 @@ export default function PulseScreen() {
                     <View style={[styles.titleRow, !router.canGoBack() && { marginTop: 0 }]}>
                         <Text style={styles.subtitle}>
                             {activeLane === 'learn'
-                                ? t('How BeanPool works and daily reflections')
+                                ? t('Short videos on how BeanPool works')
                                 : activeLane === 'local'
                                 ? t('News and notices from around the shire')
                                 : t('What your neighbours are creating and sharing')}
@@ -405,13 +434,14 @@ export default function PulseScreen() {
                             >
                                 {/* A third of the bar each: a longer name in another language shrinks to fit rather than
                                     being cut. On a narrow, text-scaled screen the icon gives the name its room, as the
-                                    card's category pill does. */}
+                                    card's category pill does. "How it works" is the longest English name, and longer
+                                    in most languages: it may shrink to 0.4 so it still fits its third at 320 dp. */}
                                 <Text
                                     style={[styles.laneTabText, active && styles.laneTabTextActive]}
                                     numberOfLines={1}
                                     ellipsizeMode="tail"
                                     adjustsFontSizeToFit
-                                    minimumFontScale={0.5}
+                                    minimumFontScale={0.4}
                                 >
                                     {compactLanes ? name : `${l.icon}  ${name}`}
                                 </Text>
@@ -500,7 +530,12 @@ export default function PulseScreen() {
                     {...qr.listProps}
                     data={visibleItems}
                     keyExtractor={(item: any) => item.id}
-                    renderItem={({ item }: { item: PulseFeedItem }) => (
+                    // `nodeUrl`: each card's pictures are asked of the community its item came from, never the one in use as it is drawn.
+                    renderItem={({ item, item: { nodeUrl } }: { item: PulseFeedItem }) => isPulseKnowledgeCard(item) ? (
+                        // Local knowledge's card first, before anything else reads the item (amended §3.8): it has no owner,
+                        // no link and nothing to hide or report, so the creator's card must never draw it.
+                        <PulseKnowledgeCard item={item} nodeUrl={nodeUrl} />
+                    ) : (
                         <PulseFeedCard
                             item={item}
                             currentPubkey={identity?.publicKey}
@@ -527,6 +562,19 @@ export default function PulseScreen() {
                     ListEmptyComponent={renderEmptyState}
                     ListFooterComponent={renderFooter}
                 />
+            )}
+            {/* The one add button, the Market's ADD POST in shape and place (§3.2). On a quiet week it is in the middle of
+                the page instead, so there is still one. */}
+            {addsHere && !quiet && (
+                <Pressable
+                    testID="pulse-add"
+                    accessibilityRole="button"
+                    accessibilityLabel={t(PULSE_PAGE_WORDS.add)}
+                    onPress={() => router.push('/pulse-intake')}
+                    style={styles.fab}
+                >
+                    <Text style={styles.fabText} numberOfLines={1} maxFontSizeMultiplier={1.3}>{t(PULSE_PAGE_WORDS.add)}</Text>
+                </Pressable>
             )}
             </View>
         </SafeAreaView>
@@ -710,9 +758,17 @@ const makeStyles = ({ colors, theme }: { colors: any; theme: string }) =>
         },
         listContent: {
             padding: 16,
-            paddingBottom: 36,
+            // The last card clears the add button's band (utils/fab-band.ts), as the Market's does.
+            paddingBottom: FAB_BAND_DP,
             flexGrow: 1,
         },
+        fab: {
+            position: 'absolute', bottom: 32, right: 24, maxWidth: '70%', backgroundColor: colors.action.fab, paddingVertical: 14, paddingHorizontal: 20,
+            borderRadius: 28, shadowColor: '#000', shadowOffset: { width: 0, height: 4 }, shadowOpacity: 0.2, shadowRadius: 6, elevation: 8, zIndex: 100,
+        },
+        fabText: { color: colors.text.inverse, fontSize: 13, fontWeight: '800', letterSpacing: 0.5 },
+        learnLink: { marginTop: 20, minHeight: 44, justifyContent: 'center' },
+        learnLinkText: { fontSize: 14, lineHeight: 21, color: colors.text.link, textAlign: 'center' },
         footerLoader: {
             flexDirection: 'row',
             justifyContent: 'center',

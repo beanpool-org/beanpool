@@ -4,7 +4,7 @@ import { render, screen, waitFor, fireEvent, within } from '@testing-library/rea
 import { TakeoverPanel, type TakeoverPreview, type TakeoverProgressData } from './TakeoverPanel';
 import type { NodeProfile } from '../../lib/profiles';
 
-const node: NodeProfile = { id: 'standby-1', name: 'Standby', url: 'https://standby.example.org', adminPassword: 'standby-own-pw' };
+const node: NodeProfile = { id: 'standby-1', name: 'Standby', url: 'https://standby.example.org', automationToken: 'standby-own-pw' };
 
 const MISSING = ['Decisions and their votes', 'enterprise pledges and keeper changes', 'invites', "members' notification settings"];
 const STEPS = ['opened', 'undo-copy', 'identity-files', 'admin-settings', 'roles', 'public-address', 'role', 'pull-config', 'restart', 'audit', 'announcement', 'reseal', 'tunnel', 'done'];
@@ -24,7 +24,7 @@ function progress(state: TakeoverProgressData['state'], doneUpTo = -1, extra: Pa
             ? { roles: { written: 2, owners: ['@Anna'], skipped: [] }, audit: { ok: true, drift: 0, strandedEscrows: 0 }, tunnel: { source: 'older-envelope', message: 'The newest keys had no tunnel token, so it came from the copy locked earlier.' } }
             : null,
         missing: MISSING,
-        afterwards: ["Sign in to this server's Settings with the community's admin password or an owner's key. This standby's own admin password no longer works."],
+        afterwards: ["Sign in to this server's Settings with an owner's phone (Sign in with your phone). There is no admin password."],
         codeUsed: state === 'complete' ? { codeId: 1, at: '2026-09-20T01:00:00.000Z', message: 'Your recovery code #1 was used to take over on 2026-09-20. Make a new one.' } : null,
         ...extra,
     };
@@ -117,7 +117,10 @@ describe('TakeoverPanel', () => {
         expect(within(dialog).getByText(/Do this only if the main server is really gone/)).toBeInTheDocument();
         const missing = dialog.querySelector('#takeover-missing')!;
         for (const m of MISSING) expect(within(missing as HTMLElement).getByText(m)).toBeInTheDocument();
-        expect(within(dialog).getByText(/this standby's own password stops working/)).toBeInTheDocument();
+        expect(within(dialog).getByText(/after it, sign in to Settings with an owner's phone/)).toBeInTheDocument();
+        // There is no admin password to take, or to lose.
+        expect(within(dialog).queryByText(/admin password/i)).toBeNull();
+        expect(within(dialog).queryByText(/own password stops working/)).toBeNull();
         expect(calls.some((c) => c.path.endsWith('/open'))).toBe(false);
 
         fireEvent.click(within(dialog).getByRole('button', { name: 'I understand, continue' }));
@@ -234,7 +237,7 @@ describe('TakeoverPanel', () => {
         expect(await screen.findByText(/This server is now the community's main server/)).toBeInTheDocument();
         expect(screen.getByText('The ledger adds up.')).toBeInTheDocument();
         expect(screen.getByText(/came from the copy locked earlier/)).toBeInTheDocument();
-        expect(screen.getByText(/This standby's own admin password no longer works/)).toBeInTheDocument();
+        expect(screen.getByText(/Sign in to this server's Settings with an owner's phone \(Sign in with your phone\)\. There is no admin password\./)).toBeInTheDocument();
         expect(screen.getByRole('alert').textContent).toContain('Make a new one');
         const steps = document.querySelectorAll('[data-step]');
         expect(steps).toHaveLength(14);
@@ -246,7 +249,8 @@ describe('TakeoverPanel', () => {
     });
 
     it("says why the ledger audit failed: a copy that adds up but isn't the main server's, a difference, or no record", async () => {
-        const lastCopy = { accounts: 7, holdings: 76.71, generatedAt: '2026-09-20T00:59:00.000Z' };
+        // The audit's money figures are whole hundredths of a Bean (server engine/audit.ts): 7671 is 76.71 Beans.
+        const lastCopy = { accounts: 7, holdings: 7671, generatedAt: '2026-09-20T00:59:00.000Z' };
         const complete = (audit: NonNullable<NonNullable<TakeoverProgressData['result']>['audit']>) => {
             const p = progress('complete', 13);
             return { ...p, result: { ...p.result, audit } };
@@ -255,7 +259,7 @@ describe('TakeoverPanel', () => {
             // Every balance 0: the difference is 0, so "does NOT add up (difference 0)" would contradict the steps list.
             {
                 audit: { ok: false, drift: 0, strandedEscrows: 0, addsUp: true, copy: { match: false, here: { accounts: 7, holdings: 0 }, lastCopy } },
-                says: [/The ledger is not the main server's as this server last copied it: here 7 account\(s\) holding 0\.00 Beans, the main server's 7 account\(s\) holding 76\.71 Beans\. Check it before members trade\./],
+                says: [/The ledger is not the main server's as this server last copied it: here 7 account\(s\) holding 0 Beans, the main server's 7 account\(s\) holding 76\.71 Beans\. Check it before members trade\./],
                 never: [/does NOT add up/],
             },
             {
@@ -264,23 +268,25 @@ describe('TakeoverPanel', () => {
                 never: [/does NOT add up/],
             },
             {
-                audit: { ok: false, drift: -9.82, strandedEscrows: 0, addsUp: false, copy: { match: true, here: { accounts: 7, holdings: 76.71 }, lastCopy } },
-                says: [/The ledger does NOT add up \(difference -9\.82\)\. Check it before members trade\./],
+                audit: { ok: false, drift: -982, strandedEscrows: 0, addsUp: false, copy: { match: true, here: { accounts: 7, holdings: 7671 }, lastCopy } },
+                says: [/The ledger does NOT add up \(difference −9\.82\)\. Check it before members trade\./],
                 never: [/not the main server's/],
             },
             // A server from before the copy was checked: its "not ok" is the sum's, as it always said.
-            { audit: { ok: false, drift: 2.5, strandedEscrows: 0 }, says: [/The ledger does NOT add up \(difference 2\.5\)\. Check it before members trade\./], never: [/main server's/] },
+            { audit: { ok: false, drift: 250, strandedEscrows: 0 }, says: [/The ledger does NOT add up \(difference 2\.50\)\. Check it before members trade\./], never: [/main server's/] },
+            // One hundredth off is off: whole hundredths have no slack to round under.
+            { audit: { ok: false, drift: 1, strandedEscrows: 0, addsUp: false }, says: [/The ledger does NOT add up \(difference 0\.01\)\. Check it before members trade\./], never: [/main server's/] },
             // Balances that are not a number, and nothing else: said as themselves, never "does NOT add up (difference 0)".
             {
-                audit: { ok: false, drift: 0, strandedEscrows: 0, addsUp: false, badBalances: 2, copy: { match: true, here: { accounts: 7, holdings: 76.71 }, lastCopy } },
+                audit: { ok: false, drift: 0, strandedEscrows: 0, addsUp: false, badBalances: 2, copy: { match: true, here: { accounts: 7, holdings: 7671 }, lastCopy } },
                 says: [/2 account balance\(s\) are not a number, so the ledger can't add up\. Check it before members trade\./],
                 never: [/does NOT add up/, /not the main server's/],
             },
             // A balance of Infinity, as a real take-over sends it (test-takeover-infinite-balance): JSON wrote the drift as
             // null. Said as the balance that isn't a number and the copy; never "difference null", and nothing throws.
             {
-                audit: { ok: false, drift: null, strandedEscrows: 0, addsUp: false, badBalances: 1, copy: { match: false, here: { accounts: 1, holdings: 5 }, lastCopy: { accounts: 2, holdings: 10, generatedAt: '2026-10-02T00:00:00.000Z' } } },
-                says: [/1 account balance\(s\) are not a number, so the ledger can't add up\. The ledger is not the main server's as this server last copied it: here 1 account\(s\) holding 5\.00 Beans, the main server's 2 account\(s\) holding 10\.00 Beans\. Check it before members trade\./],
+                audit: { ok: false, drift: null, strandedEscrows: 0, addsUp: false, badBalances: 1, copy: { match: false, here: { accounts: 1, holdings: 500 }, lastCopy: { accounts: 2, holdings: 1000, generatedAt: '2026-10-02T00:00:00.000Z' } } },
+                says: [/1 account balance\(s\) are not a number, so the ledger can't add up\. The ledger is not the main server's as this server last copied it: here 1 account\(s\) holding 5 Beans, the main server's 2 account\(s\) holding 10 Beans\. Check it before members trade\./],
                 never: [/null/, /NaN/, /Infinity/],
             },
             // A drift that isn't a number with no count of bad balances (or a holdings figure that isn't one): plain words.
@@ -297,8 +303,8 @@ describe('TakeoverPanel', () => {
             },
             // Both: each said.
             {
-                audit: { ok: false, drift: -3, strandedEscrows: 0, addsUp: false, badBalances: 1, copy: { match: true, here: { accounts: 7, holdings: 76.71 }, lastCopy } },
-                says: [/1 account balance\(s\) are not a number, so the ledger can't add up\. The ledger does NOT add up \(difference -3\)\. Check it before members trade\./],
+                audit: { ok: false, drift: -300, strandedEscrows: 0, addsUp: false, badBalances: 1, copy: { match: true, here: { accounts: 7, holdings: 7671 }, lastCopy } },
+                says: [/1 account balance\(s\) are not a number, so the ledger can't add up\. The ledger does NOT add up \(difference −3\)\. Check it before members trade\./],
                 never: [/not the main server's/],
             },
         ];
@@ -426,8 +432,9 @@ describe('TakeoverPanel', () => {
         stubFetch({ '/api/local/admin/takeover/progress': () => 'network' });
         render(<TakeoverPanel activeNode={node} isStandby pollMs={60_000} />);
         fireEvent.click(await screen.findByRole('button', { name: 'Take over as the main server' }));
-        expect(screen.getByText('photos sent in chats')).toBeInTheDocument();
         expect(screen.getByText('Commons project proposals still waiting for a decision')).toBeInTheDocument();
+        // Chat photos are copied to a standby now (gap G4): no longer among what a take-over lacks.
+        expect(screen.queryByText('photos sent in chats')).not.toBeInTheDocument();
     });
 });
 

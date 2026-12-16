@@ -20,6 +20,8 @@ function checkVaultVars(env) {
   }
 }
 
+const { iosPermissionLocales } = require('./plugins/ios-permission-locales');
+
 module.exports = ({ config }) => {
   checkVaultVars(process.env);
   return withSecrets(config);
@@ -27,6 +29,9 @@ module.exports = ({ config }) => {
 
 const withSecrets = (config) => ({
   ...config,
+  // The iOS permission pop-ups in each declared language (plugins/ios-permission-locales.js); English until translated.
+  // app.json's own files per language (infoplist-words) are read and kept beside them, never replaced.
+  locales: { ...(config.locales || {}), ...iosPermissionLocales(config.ios && config.ios.infoPlist, undefined, config.locales || {}) },
   android: {
     ...config.android,
     config: {

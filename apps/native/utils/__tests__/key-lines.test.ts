@@ -39,7 +39,7 @@ import { OWNER_WORDS_COPY, ownerWordsFindThem } from '../owner-words';
 import { NO_DEVICE_LOCK_MESSAGE } from '../node-admin';
 import { openedFromLinkWarning, scanProblemMessage as unlockScanProblem, unlockRefusalMessage } from '../takeover-unlock';
 import {
-    AGENT_QUESTION, AGENT_WARNING, DIGITS_PRIVATE, SIGNIN_QUESTION, SIGNIN_WARNING, agentLines, computerLines, confirmDigitsLine, digitsDone,
+    AGENT_QUESTION, AGENT_WARNING, DIGITS_PRIVATE, OTHER_NETWORK_WARNING, SIGNIN_QUESTION, SIGNIN_WARNING, agentLines, computerLines, confirmDigitsLine, digitsDone,
     formatTimeLeft, scanProblemMessage as signinScanProblem, type PairingLookup,
 } from '../settings-signin';
 import { REKEY_TEXT } from '../rekey-redeem';
@@ -50,7 +50,7 @@ import { NAMES_COPY, UNREACHABLE, firstSentence } from '../names-list';
 import { DEBT_COPY, DEBT_UNREACHABLE, SETTLE_UNANSWERED } from '../names-debts';
 import { HEALTH_COPY } from '../community-health';
 import {
-    agentLinesWords, claimOutcomeWords, computerLinesWords, confirmDigitsWords, confirmedByWords, digitsDoneWords, keyLineWords, knownKeyLines,
+    agentLinesWords, claimOutcomeWords, computerLinesWords, confirmDigitsWords, confirmedByWords, digitsDoneWords, keyLineWords, knownKeyLines, otherNetworkWords,
     newPhoneConfirmWords, newPhoneEndWords, newPhoneProgressWords, oldWordsEndWords, oldWordsProgressWords, openedFromLinkWords,
     ownerWordsCountWords, stillKeptWords, timeLeftWords,
 } from '../../components/key-lines';
@@ -115,7 +115,7 @@ const WHOLE: string[] = [
     claimOutcomeMessage({ kind: 'braked', retryAfter: null }, 'Riverbend'),
     "The claim didn't reach the server. Try again.", 'The claim could not be made.',
     NO_OTHER_COMMUNITY_LINE, SIGN_OUT_FROM_SETTINGS_LINE,
-    NAMES_COPY.copyUnreachable, NAMES_COPY.copyBad, NAMES_COPY.copyTooBig, NAMES_COPY.copyNotSaved, NAMES_COPY.copyNewer, NAMES_COPY.startAfresh,
+    NAMES_COPY.copyUnreachable, NAMES_COPY.copyBad, NAMES_COPY.copyTooBig, NAMES_COPY.copyNotSaved, NAMES_COPY.secondDevice, NAMES_COPY.startAfresh,
     firstSentence(NAMES_COPY.who).first, NAMES_COPY.who, NAMES_COPY.whoMore, NAMES_COPY.whoLess, NAMES_COPY.compareListKey, NAMES_COPY.refusedDifferent,
     NAMES_COPY.refusedDifferentNone, NAMES_COPY.wait([]), NAMES_COPY.otherCommunity, NAMES_COPY.missingRecord, NAMES_COPY.waitNewKey([]),
     NAMES_COPY.tooMany, NAMES_COPY.notReady, NAMES_COPY.reloading, NAMES_COPY.openAgainButton, NAMES_COPY.notShownToMembers,
@@ -144,7 +144,7 @@ describe('key-lines.ts: the whole sentences it knows', () => {
         // The ones read from the sources above are still written there.
         for (const line of WHOLE.filter((l) => !knownKeyLines().includes(l))) expect(keyLineWords(line), line).toBe(line);
         // The names list's inline refusals are still written in names-list.ts.
-        for (const line of NAMES_LIST_INLINE) expect(writtenIn('utils/names-list.ts', line), line).toBe(true);
+        for (const line of NAMES_LIST_INLINE) expect(writtenIn('../../packages/beanpool-core/src/names-list-flows.ts', line), line).toBe(true);
     });
 
     it('the node\'s refusal of a removed member\'s bring-back is the sentence both apps translate: it arrives in English', () => {
@@ -187,6 +187,11 @@ describe('key-lines.ts: sentences with a name, an address or a number, read back
         { line: NAMES_COPY.codeMismatch('Wren'), names: ['@Wren'] },
         { line: NAMES_COPY.mismatch('Wren'), names: ['@Wren'] },
         { line: NAMES_COPY.matched('Wren'), names: ['@Wren'] },
+        { line: NAMES_COPY.checkAgainOtherDevice('Wren'), names: ['@Wren'] },
+        { line: NAMES_COPY.newKeyCarried(['Wren']), names: ['@Wren'] },
+        { line: NAMES_COPY.newKeyCarried(['Wren', 'Ash']), names: ['@Wren and @Ash'] },
+        // A copy saved under the community's other address (DESIGN-names-list-web-fable.md §5.6 (b), §5.7 copyOtherAddress).
+        { line: NAMES_COPY.copyOtherAddress('https://mullum.beanpool.org', 'https://byron.beanpool.org'), names: ['https://mullum.beanpool.org', 'https://byron.beanpool.org'] },
 
         { line: NAMES_COPY.refusedRolledBack(2, 5), names: [] },
         { line: entryRefusal({ name: 'x'.repeat(NAMES_LIMITS.nameChars + 1) }), names: [] },
@@ -291,16 +296,18 @@ describe('key-lines.ts: sentences built again from the same values read word for
 
     it('a computer signing in: its lines, the time left, the digits and the held Done', () => {
         const look = (over: Partial<Extract<PairingLookup, { kind: 'ok' }>>): Extract<PairingLookup, { kind: 'ok' }> => ({
-            kind: 'ok', browser: 'Firefox on Linux', expiresAt: 0, expiresInSeconds: 90, askedSecondsAgo: 12, fromAddress: '203.0.113.7', sameNetwork: false, agent: null, ...over,
+            kind: 'ok', browser: 'Firefox on Linux', expiresAt: 0, expiresInSeconds: 90, askedSecondsAgo: 12, fromAddress: '203.0.113.7', sameNetwork: false, otherNetwork: false, agent: null, ...over,
         });
         const looks = [look({}), look({ askedSecondsAgo: 0, sameNetwork: true }), look({ askedSecondsAgo: 1 }), look({ askedSecondsAgo: 125, fromAddress: null }),
             look({ browser: 'A browser', askedSecondsAgo: null })];
         for (const l of looks) for (const open of [0, 7, 59]) expect(computerLinesWords(l, open)).toEqual(computerLines(l, open));
         for (const s of [0, 1, 59.2, 95, 600]) expect(timeLeftWords(s)).toBe(formatTimeLeft(s));
-        expect(confirmDigitsWords('42')).toBe(confirmDigitsLine('42'));
+        expect(confirmDigitsWords('042 193')).toBe(confirmDigitsLine('042 193'));
+        expect(otherNetworkWords()).toBe(OTHER_NETWORK_WARNING);
         for (const ms of [0, -5, 1, 9_000, 30_000]) expect(digitsDoneWords(ms)).toBe(digitsDone(ms).label);
-        for (const a of [{ name: 'Claude', sendsTo: 'api.example.com' }, { name: '', sendsTo: 'api.example.com' }]) expect(agentLinesWords(a)).toEqual(agentLines(a));
-        const xx = inXx(() => [...computerLinesWords(look({}), 3), ...agentLinesWords({ name: 'Claude', sendsTo: 'api.example.com' }), timeLeftWords(95), confirmDigitsWords('42'), digitsDoneWords(9_000)]);
+        const none = { canPost: false, canModerate: false }, both = { canPost: true, canModerate: true };
+        for (const a of [{ name: 'Claude', sendsTo: 'api.example.com', asks: none }, { name: '', sendsTo: 'api.example.com', asks: both }]) expect(agentLinesWords(a)).toEqual(agentLines(a));
+        const xx = inXx(() => [...computerLinesWords(look({}), 3), ...agentLinesWords({ name: 'Claude', sendsTo: 'api.example.com', asks: both }), timeLeftWords(95), confirmDigitsWords('42'), digitsDoneWords(9_000)]);
         expect(xx.filter((line) => outsideBrackets(line, ['Firefox on Linux', 'Claude', 'api.example.com']) !== '')).toEqual([]);
     });
 

@@ -30,14 +30,27 @@ import { LocalCommunityLine, type LocalCommunityWays } from './LocalCommunityMar
 import { LOCAL_COMMUNITY_LINES, pinLive, t, tn } from '@beanpool/core';
 import { pollVoteOriginsLine, pollOptionOriginsLine, pollOriginsShown, pollIsSealed, pollOtherLines, pollOtherOption, POLL_OTHER_WORDS_MAX } from '@beanpool/core';
 import { PollOtherAnswers } from './PollOtherAnswers';
+import {
+    CARD_INK, COMPACT_END, COMPACT_LEAD, COMPACT_LINE, COMPACT_MARK, COMPACT_PICTURE, COMPACT_POLL_TILE, COMPACT_ROW, COMPACT_TEXT, COMPACT_TITLE,
+    COMPACT_WORD, LIST_TYPE, POLL_CARD, chip,
+} from './market-card-shell';
+
+/** Where the compact row splits its mark's one key (`{label} ✓`) round the answer: a character no answer holds. */
+const MARK_SPLIT = '\u0001';
 
 interface PollCardProps {
     post: MarketplacePost;
     identity?: BeanPoolIdentity | null;
     onVoteSuccess?: () => void;
     onOpenProfile?: (pubkey: string) => void;
-    /** Where the card is drawn. In the Market grid it is given two columns, so the answers get two columns too. */
+    /**
+     * Where the card is drawn. In the Market grid it is given two columns, so the answers get two columns too. In the compact
+     * view (slice C1, DESIGN-card-style-box-fable.md §2) the poll is a compact row like a listing's (the question, its quiet
+     * status, your answer ✓) that opens the poll's page (`onOpen`); its answers are on that page, never on the row.
+     */
     viewMode?: 'grid' | 'list' | 'compact';
+    /** The compact row's one press: the Market opens the poll's page, as a listing's row opens its own. */
+    onOpen?: () => void;
     /**
      * A visitor to the global lobby (G9b): the question, its answers and the counts, read only. No author row (the node
      * sends none), no voting, and no voter list.
@@ -49,34 +62,35 @@ interface PollCardProps {
     localWays?: LocalCommunityWays;
 }
 
-export function PollCard({ post, identity, onVoteSuccess, onOpenProfile, viewMode, visitor = false, informal = false, localWays }: PollCardProps) {
-    const decisionsMarked = marked(useFeatureMode('decisions'));
-    const [livePost, setLivePost] = useState<MarketplacePost>(post);
-    const [votingOptionId, setVotingOptionId] = useState<string | null>(null);
-    const [isClosing, setIsClosing] = useState(false);
-    const [showVoters, setShowVoters] = useState(false);
-    const [error, setError] = useState<string | null>(null);
-    const [typingOther, setTypingOther] = useState(false);
-    const [otherWords, setOtherWords] = useState('');
-    const [ownerHere, setOwnerHere] = useState(false);
+/**
+ * The poll's quiet status, as its card and its grid tile say it: Closed, Active (no end), or the time left. The words are the
+ * card's own, so the grid tile (PollGridTile) can never say it differently.
+ */
+export function pollStatusWords(post: MarketplacePost, isClosed: boolean, now = Date.now()): string {
+    if (isClosed) return t('Closed', undefined, 'poll');
+    const closesAt = post.pollClosesAt;
+    if (!closesAt) return t('Active', undefined, 'poll');
+    const diffMs = new Date(closesAt).getTime() - now;
+    if (diffMs <= 0) return t('Closed', undefined, 'poll');
+    const diffHours = Math.floor(diffMs / (1000 * 60 * 60));
+    if (diffHours < 24) return t('Closes in {n}h', { n: diffHours });
+    const diffDays = Math.floor(diffHours / 24);
+    return t('Closes in {n}d', { n: diffDays });
+}
 
-    useEffect(() => {
-        setLivePost(post);
-    }, [post]);
-
-    // The Market grid hands a poll two columns from `md` up (MarketplacePage). List and the single-post view give it
-    // the full width of a page column, where a single answer column already fits: they are left exactly as they were.
-    const isGrid = viewMode === 'grid';
-
+/**
+ * What the card knows about a poll, the one place it is read (the card and the grid tile, PollGridTile): its answers, its
+ * total, whether it has closed, its ballot (open vote, sealed) and whether a sealed poll has the member's answer.
+ */
+export function pollFacts(post: MarketplacePost, now = Date.now()) {
     // Only a poll its creator made an open vote names its voters; a node before the choice sends no flag, and its polls
     // showed voters to members, so a list that comes with the poll is shown there as before.
-    const openVote = livePost.pollOpenVote === true || (livePost.pollOpenVote === undefined && Array.isArray(livePost.pollVotes) && livePost.pollVotes.length > 0);
-    const isAuthor = Boolean(identity?.publicKey && livePost.authorPublicKey === identity.publicKey);
-    const isClosed = livePost.status === 'completed' || (livePost.pollClosesAt ? new Date(livePost.pollClosesAt).getTime() <= Date.now() : false);
-    const authorName = livePost.authorCallsign || (livePost.authorPublicKey ? livePost.authorPublicKey.slice(0, 6) : t('Anonymous'));
-    const avatarSrc = resolveAvatarUrl((livePost as any).authorAvatarUrl || (livePost as any).author_avatar);
+    const openVote = post.pollOpenVote === true || (post.pollOpenVote === undefined && Array.isArray(post.pollVotes) && post.pollVotes.length > 0);
+    const isClosed = post.status === 'completed' || (post.pollClosesAt ? new Date(post.pollClosesAt).getTime() <= now : false);
+    const authorName = post.authorCallsign || (post.authorPublicKey ? post.authorPublicKey.slice(0, 6) : t('Anonymous'));
+    const avatarSrc = resolveAvatarUrl((post as any).authorAvatarUrl || (post as any).author_avatar);
 
-    const rawOptions = livePost.pollOptions;
+    const rawOptions = post.pollOptions;
     let options: PollOption[] = [];
     if (Array.isArray(rawOptions)) {
         options = rawOptions;
@@ -88,28 +102,44 @@ export function PollCard({ post, identity, onVoteSuccess, onOpenProfile, viewMod
         }
     }
 
-    const totalVotes = livePost.totalVotes ?? options.reduce((sum, o) => sum + (o.votes || 0), 0);
-    // Where its votes came from: only once an anonymous poll has closed. While it is open the card says nothing about it,
-    // not even that it will (the node sends nothing then either: @beanpool/engine pollOriginsMayShow).
-    const showOrigins = pollOriginsShown(isClosed, openVote);
-    const originsLine = showOrigins ? pollVoteOriginsLine(totalVotes, livePost.pollNewOrWordsVotes) : null;
+    const totalVotes = post.totalVotes ?? options.reduce((sum, o) => sum + (o.votes || 0), 0);
+    const sealed = pollIsSealed(options, post.pollOpenVote);
+    const answered = sealed && post.pollAnswered === true;
+    return { openVote, isClosed, authorName, avatarSrc, options, totalVotes, sealed, answered };
+}
+
+/**
+ * The card's vote, the one path for the card and the grid's tile (PollGridTile, voted in place when the whole poll is in front
+ * of the member: Marty and Damo, 6 Nov 2026): votePoll, the node's answer drawn in place (`setLivePost`), and a change of vote
+ * asked first (#2907: "You voted for “{current}”. Change it to “{new}”?"). `onSent` is the card's own tidy-up after a vote (its
+ * Other line).
+ */
+export function usePollVote(
+    livePost: MarketplacePost,
+    setLivePost: (post: MarketplacePost) => void,
+    { identity, onVoteSuccess, onSent }: { identity?: BeanPoolIdentity | null; onVoteSuccess?: () => void; onSent?: () => void },
+) {
+    const [votingOptionId, setVotingOptionId] = useState<string | null>(null);
+    const [error, setError] = useState<string | null>(null);
+    const { isClosed, options } = pollFacts(livePost);
     const userVotedOptionId = livePost.userVotedOptionId;
-    const votesList: PollVoteRecord[] = livePost.pollVotes || [];
 
-    // ⚡ Bolt: O(1) Map lookup for poll option metadata in open ballot voter list instead of O(O) .find() scans
-    const optionsById = useMemo(() => new Map(options.map(o => [o.id, o])), [options]);
-
-    const offersOther = pollOtherOption(options) !== null;
-    const sealed = pollIsSealed(options, livePost.pollOpenVote);
-    const answered = sealed && livePost.pollAnswered === true;
-    // Only a card with words to offer asks; a member's card asks nothing. The node decides who reads.
-    const asksRole = offersOther && !visitor && !isAuthor && Boolean(identity);
-    useEffect(() => {
-        if (!asksRole) return;
-        let cancelled = false;
-        void myNodeRoleOnce().then(role => { if (!cancelled && role === 'owner') setOwnerHere(true); });
-        return () => { cancelled = true; };
-    }, [asksRole]);
+    const sendVote = async (optionId: string, typed?: string) => {
+        setVotingOptionId(optionId);
+        setError(null);
+        try {
+            const res = await (typed === undefined ? votePoll(livePost.id, optionId) : votePoll(livePost.id, optionId, typed));
+            if (res?.post) {
+                setLivePost(res.post);
+            }
+            onSent?.();
+            onVoteSuccess?.();
+        } catch (err: any) {
+            setError(err.message || t('Could not record your vote.'));
+        } finally {
+            setVotingOptionId(null);
+        }
+    };
 
     const handleVote = async (optionId: string, typed?: string) => {
         if (isClosed) {
@@ -121,22 +151,68 @@ export function PollCard({ post, identity, onVoteSuccess, onOpenProfile, viewMod
             return;
         }
 
-        setVotingOptionId(optionId);
-        setError(null);
-        try {
-            const res = await (typed === undefined ? votePoll(livePost.id, optionId) : votePoll(livePost.id, optionId, typed));
-            if (res?.post) {
-                setLivePost(res.post);
+        if (userVotedOptionId && userVotedOptionId !== optionId) {
+            const currentOpt = options.find(o => o.id === userVotedOptionId);
+            const currentLabel = currentOpt ? (currentOpt.other ? pollOtherLines.other() : currentOpt.text) : (userVotedOptionId ?? '');
+            const newOpt = options.find(o => o.id === optionId);
+            const newLabel = newOpt ? (newOpt.other ? pollOtherLines.other() : newOpt.text) : optionId;
+            if (!window.confirm(t('You voted for “{current}”. Change it to “{new}”?', { current: currentLabel, new: newLabel }))) {
+                return;
             }
-            setTypingOther(false);
-            setOtherWords('');
-            onVoteSuccess?.();
-        } catch (err: any) {
-            setError(err.message || t('Could not record your vote.'));
-        } finally {
-            setVotingOptionId(null);
         }
+
+        await sendVote(optionId, typed);
     };
+
+    return { votingOptionId, error, setError, handleVote };
+}
+
+export function PollCard({ post, identity, onVoteSuccess, onOpenProfile, viewMode, onOpen, visitor = false, informal = false, localWays }: PollCardProps) {
+    const decisionsMarked = marked(useFeatureMode('decisions'));
+    const [livePost, setLivePost] = useState<MarketplacePost>(post);
+    const [isClosing, setIsClosing] = useState(false);
+    const [showVoters, setShowVoters] = useState(false);
+    const [typingOther, setTypingOther] = useState(false);
+    const [otherWords, setOtherWords] = useState('');
+    const [ownerHere, setOwnerHere] = useState(false);
+    // The vote, the one path the grid's tile votes by too: after a vote the Other line closes and empties.
+    const { votingOptionId, error, setError, handleVote } = usePollVote(livePost, setLivePost, {
+        identity, onVoteSuccess, onSent: () => { setTypingOther(false); setOtherWords(''); },
+    });
+
+    useEffect(() => {
+        setLivePost(post);
+    }, [post]);
+
+    // `grid`: the card given two columns (the Market's grid draws PollGridTile now, Marty 5 Nov 2026). List and the
+    // single-post view give it the full width of a page column, where a single answer column already fits.
+    const isGrid = viewMode === 'grid';
+    // An answer is a choice only where it can be read whole: on the poll's own page (no viewMode), where the grid's tile
+    // opens it to be voted, and in the two-column card. The Market's list keeps its one line, as it was.
+    const answersWhole = viewMode !== 'list';
+
+    const { openVote, isClosed, authorName, avatarSrc, options, totalVotes, sealed, answered } = pollFacts(livePost);
+    const isAuthor = Boolean(identity?.publicKey && livePost.authorPublicKey === identity.publicKey);
+    // Where its votes came from: only once an anonymous poll has closed. While it is open the card says nothing about it,
+    // not even that it will (the node sends nothing then either: @beanpool/engine pollOriginsMayShow).
+    const showOrigins = pollOriginsShown(isClosed, openVote);
+    const originsLine = showOrigins ? pollVoteOriginsLine(totalVotes, livePost.pollNewOrWordsVotes) : null;
+    const userVotedOptionId = livePost.userVotedOptionId;
+    const votesList: PollVoteRecord[] = livePost.pollVotes || [];
+
+    // ⚡ Bolt: O(1) Map lookup for poll option metadata in open ballot voter list instead of O(O) .find() scans
+    const optionsById = useMemo(() => new Map(options.map(o => [o.id, o])), [options]);
+
+    const offersOther = pollOtherOption(options) !== null;
+    // Only a card with words to offer asks; a member's card asks nothing. The node decides who reads.
+    // The compact row shows no answers' words, so a row asks nothing either.
+    const asksRole = offersOther && !visitor && !isAuthor && Boolean(identity) && viewMode !== 'compact';
+    useEffect(() => {
+        if (!asksRole) return;
+        let cancelled = false;
+        void myNodeRoleOnce().then(role => { if (!cancelled && role === 'owner') setOwnerHere(true); });
+        return () => { cancelled = true; };
+    }, [asksRole]);
 
     const handleClosePoll = async () => {
         if (!window.confirm(t('Are you sure you want to close this poll early? No more votes will be accepted.'))) {
@@ -160,41 +236,74 @@ export function PollCard({ post, identity, onVoteSuccess, onOpenProfile, viewMod
         }
     };
 
-    const formatTimeRemaining = () => {
-        if (isClosed) return t('Closed', undefined, 'poll');
-        const closesAt = livePost.pollClosesAt;
-        if (!closesAt) return t('Active', undefined, 'poll');
-        const diffMs = new Date(closesAt).getTime() - Date.now();
-        if (diffMs <= 0) return t('Closed', undefined, 'poll');
-        const diffHours = Math.floor(diffMs / (1000 * 60 * 60));
-        if (diffHours < 24) return t('Closes in {n}h', { n: diffHours });
-        const diffDays = Math.floor(diffHours / 24);
-        return t('Closes in {n}d', { n: diffDays });
-    };
+    const formatTimeRemaining = () => pollStatusWords(livePost, isClosed);
+
+    const pinned = pinLive(post as any);
+
+    if (viewMode === 'compact') {
+        // The compact row (slice C1; the phone's, #2903): the poll's tile where a listing's picture is, the question on one line,
+        // then 📌 PINNED and its quiet status ("Closes in 11d", "Closed"), and, when the member has answered, that answer ✓ on a
+        // line of its own, the mark an event's row has (the answer gives way, the ✓ never does). A sealed poll (anonymous with
+        // Other) names no answer: the node cannot say which, and the page says that it has one. POLL at the end. The whole row
+        // is one button that opens the poll's page, where its answers are: no answer, no Close Poll and no voter list here.
+        const chosen = sealed ? undefined : options.find(o => o.id === userVotedOptionId);
+        const chosenText = chosen ? (chosen.other ? pollOtherLines.other() : chosen.text) : null;
+        const rowMark = chosenText ? t('{label} ✓', { label: chosenText }) : null;
+        // The one key, split where the answer goes, so each language keeps its own order; a key that cannot be split is drawn whole.
+        const markPieces = chosenText ? t('{label} ✓', { label: MARK_SPLIT }).split(MARK_SPLIT) : [];
+        const status = formatTimeRemaining();
+        return (
+            <div data-testid="poll-card" className="w-full min-w-0">
+                <button
+                    type="button"
+                    data-testid="poll-compact-row"
+                    onClick={onOpen}
+                    disabled={!onOpen}
+                    aria-label={[t('Open poll: {title}', { title: livePost.title }), status, rowMark].filter(Boolean).join(', ')}
+                    className={`${COMPACT_ROW} text-start disabled:cursor-default focus:outline-none focus-visible:ring-2 focus-visible:ring-nature-500`}
+                >
+                    <span className={COMPACT_LEAD}>
+                        <span data-testid="compact-picture" className={COMPACT_PICTURE}>
+                            <span aria-hidden="true" className={COMPACT_POLL_TILE}>🗳️</span>
+                        </span>
+                        <span className={COMPACT_TEXT}>
+                            <span dir="auto" data-testid="poll-row-question" className={`block ${COMPACT_TITLE}`}>{livePost.title}</span>
+                            <span data-testid="poll-compact-line" className={`${COMPACT_LINE} font-medium ${CARD_INK.secondary}`}>
+                                {pinned && <><span data-testid="poll-pinned-chip" className={COMPACT_WORD.pinned}>{t('📌 PINNED')}</span>{' · '}</>}
+                                <span data-testid="poll-status">{status}</span>
+                            </span>
+                            {rowMark && (markPieces.length === 2 ? (
+                                <span data-testid="poll-mark" className={`flex min-w-0 text-[11px] leading-snug ${COMPACT_MARK}`}>
+                                    <span dir="auto" className="min-w-0 truncate">{markPieces[0]}{chosenText}</span>
+                                    {markPieces[1] && <span className="shrink-0 whitespace-pre">{markPieces[1]}</span>}
+                                </span>
+                            ) : (
+                                <span data-testid="poll-mark" className={`${COMPACT_LINE} ${COMPACT_MARK}`}>{rowMark}</span>
+                            ))}
+                        </span>
+                    </span>
+                    <span className={COMPACT_END}>
+                        <span data-testid="poll-badge" className={chip('poll')}><span aria-hidden="true">🗳️ </span>{t('POLL')}</span>
+                    </span>
+                </button>
+            </div>
+        );
+    }
 
     return (
-        <div className="bg-white dark:bg-nature-950 border-2 border-purple-200 dark:border-purple-900/60 rounded-2xl p-4 shadow-sm hover:shadow-md transition-all flex flex-col h-full relative overflow-hidden">
-            {/* Header: Badges & Actions */}
+        <div data-testid="poll-card" className={POLL_CARD}>
+            {/* Header: the chips from the style box (📌 PINNED, POLL in the poll's plum, its quiet status), Close Poll at the right */}
             <div className="flex items-center justify-between gap-2 mb-3">
-                <div className="flex items-center gap-1.5 flex-wrap">
-                    {pinLive(post as any) && (
-                        <span
-                            data-testid="poll-pinned-chip"
-                            className="bg-bp-chip-accent-tint text-bp-chip-accent-ink font-black text-[10px] tracking-wider uppercase px-2.5 py-1 rounded-lg border border-transparent shadow-xs"
-                        >
+                <div className="flex items-center gap-1 flex-wrap min-w-0">
+                    {pinned && (
+                        <span data-testid="poll-pinned-chip" className={chip('pinned')}>
                             {t('📌 PINNED')}
                         </span>
                     )}
-                    <span className="bg-purple-100 dark:bg-purple-900/40 text-purple-700 dark:text-purple-300 font-black text-[10px] tracking-wider uppercase px-2.5 py-1 rounded-lg border border-purple-300/40">
+                    <span data-testid="poll-badge" className={chip('poll')}>
                         <span aria-hidden="true">🗳️ </span>{t('POLL')}
                     </span>
-                    <span
-                        className={`text-[10px] font-extrabold uppercase tracking-wide px-2 py-0.5 rounded-lg border ${
-                            isClosed
-                                ? 'bg-nature-100 text-nature-600 dark:bg-nature-800 dark:text-nature-300 border-nature-300/40'
-                                : 'bg-purple-50 text-purple-700 dark:bg-purple-950/40 dark:text-purple-300 border-purple-200 dark:border-purple-800'
-                        }`}
-                    >
+                    <span data-testid="poll-status" className={chip('quiet')}>
                         {formatTimeRemaining()}
                     </span>
                 </div>
@@ -216,28 +325,41 @@ export function PollCard({ post, identity, onVoteSuccess, onOpenProfile, viewMod
             {/* Author Row: never for a visitor, whom the node sends no author. */}
             {!visitor && (
             <div className="flex items-center gap-2 mb-2">
-                <button
-                    type="button"
-                    onClick={() => onOpenProfile?.(livePost.authorPublicKey)}
-                    aria-label={t("View {name}'s profile", { name: authorName })}
-                    className="flex items-center gap-2 cursor-pointer group bg-transparent border-0 p-0 text-left rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-purple-500"
-                >
-                    <MemberAvatar avatarUrl={avatarSrc} pubkey={livePost.authorPublicKey} callsign={authorName} size={24} className="border border-nature-200 dark:border-nature-700" />
-                    <span className="text-xs font-bold text-nature-600 dark:text-nature-300 group-hover:text-nature-900 dark:group-hover:text-white transition-colors">
-                        {authorName} {isAuthor && <span className="text-blue-600 dark:text-blue-400 font-extrabold">{t('(You)')}</span>}
-                    </span>
-                </button>
+                {onOpenProfile ? (
+                    <button
+                        type="button"
+                        onClick={() => onOpenProfile(livePost.authorPublicKey)}
+                        aria-label={t("View {name}'s profile", { name: authorName })}
+                        className="flex items-center gap-2 cursor-pointer group bg-transparent border-0 p-0 text-left rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-purple-500"
+                    >
+                        <MemberAvatar avatarUrl={avatarSrc} pubkey={livePost.authorPublicKey} callsign={authorName} size={24} className="border border-nature-200 dark:border-nature-700" />
+                        <span className="text-xs font-bold text-nature-600 dark:text-nature-300 group-hover:text-nature-900 dark:group-hover:text-white transition-colors">
+                            {authorName} {isAuthor && <span className="text-blue-600 dark:text-blue-400 font-extrabold">{t('(You)')}</span>}
+                        </span>
+                    </button>
+                ) : (
+                    // On a card in the Market's list or grid the poster is shown, not pressed: a small card opens its item, never the
+                    // poster's profile (Marty, 4 Nov). The poll's own page passes `onOpenProfile`, and there the poster is a button.
+                    <div data-testid="poll-author" className="flex items-center gap-2 text-left">
+                        <MemberAvatar avatarUrl={avatarSrc} pubkey={livePost.authorPublicKey} callsign={authorName} size={24} className="border border-nature-200 dark:border-nature-700" />
+                        <span className="text-xs font-bold text-nature-600 dark:text-nature-300">
+                            {authorName} {isAuthor && <span className="text-blue-600 dark:text-blue-400 font-extrabold">{t('(You)')}</span>}
+                        </span>
+                    </div>
+                )}
             </div>
             )}
 
-            {/* Question Title */}
-            <h3 className="font-extrabold text-base text-nature-950 dark:text-white mb-1 leading-snug">
+            {/* The question: the list card's loud line, 16/900 */}
+            <h3 dir="auto" className={`m-0 mb-1 break-words ${LIST_TYPE.loud} ${CARD_INK.title}`}>
                 {livePost.title}
             </h3>
 
             {/* Background Context (if provided) */}
+            {/* In the grid two lines at most, so the poll fits its 2 x 2 square (DESIGN-market-grid-sizes-fable.md §2.3); the
+                whole of it is on the poll's page. */}
             {livePost.description && (
-                <p className="text-xs text-nature-600 dark:text-nature-400 mb-3 whitespace-pre-wrap leading-relaxed">
+                <p data-testid="poll-description" className={`text-[13px] text-nature-600 dark:text-nature-400 mb-3 whitespace-pre-wrap leading-relaxed${isGrid ? ' line-clamp-2' : ''}`}>
                     {livePost.description}
                 </p>
             )}
@@ -285,7 +407,7 @@ export function PollCard({ post, identity, onVoteSuccess, onOpenProfile, viewMod
                                     >
                                         {isVoted ? '✓' : null}
                                     </div>
-                                    <span className={`font-bold ${isGrid ? 'break-words' : 'truncate'} ${isVoted ? 'text-purple-950 dark:text-purple-200' : 'text-nature-900 dark:text-white'}`}>
+                                    <span className={`font-bold ${answersWhole ? 'break-words' : 'truncate'} ${isVoted ? 'text-purple-950 dark:text-purple-200' : 'text-nature-900 dark:text-white'}`}>
                                         {optionText}
                                     </span>
                                 </div>
@@ -468,8 +590,10 @@ export function PollCard({ post, identity, onVoteSuccess, onOpenProfile, viewMod
             {/* The words, for the poll's maker and the owners. */}
             {offersOther && !visitor && (isAuthor || ownerHere) && <PollOtherAnswers postId={livePost.id} />}
 
-            {/* Village Notice */}
-            {!visitor && (
+            {/* Village Notice: the re-vote line is not in the grid, where the ballot note above says which ballot it is and the
+                square has no row to spare (§2.3); it stays in list and compact and on the poll's page. A sealed poll's line
+                stays everywhere: an answer there is final, and the grid's answers can be pressed. */}
+            {!visitor && (!isGrid || sealed) && (
             <p className="mt-2 text-[9px] text-nature-400 dark:text-nature-400 text-center">
                 <span aria-hidden="true">ℹ️ </span>{sealed ? pollOtherLines.sealedNote() : openVote ? t('Open vote · Re-voting overwrites choice') : t('Anonymous vote · Re-voting overwrites choice')}
             </p>

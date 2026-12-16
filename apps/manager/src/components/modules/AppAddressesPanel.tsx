@@ -6,8 +6,8 @@
  * engine/own-addresses.ts, engine/member-signature.ts). The addresses themselves are the Addresses list above this panel
  * (AddressesPanel, design §5.2), which draws each row's source and standing with the words here. This panel says how many
  * apps still reach it by a name it had before, and where it lives now (lost-name L4); lets the owner confirm an address
- * the node doesn't know (a self-hoster's custom domain behind a proxy); and says how many apps too old to name a community
- * still reach it before the switch date.
+ * the node doesn't know (a self-hoster's custom domain behind a proxy); and says that apps too old to name a community are
+ * refused (since the cutover, 1.4.0: apps/server engine/member-signature.ts, CUT4).
  *
  * An owner or admin confirms; nothing here is ever learned from a request by itself. Only the address this page is
  * open at is offered with one tap (apps/server engine/address-offers.ts): members' keys can all be one person's, and
@@ -23,11 +23,10 @@
  * many apps were refused there today and what to do.
  */
 import { useCallback, useEffect, useState } from 'react';
-import { audienceOf } from '@beanpool/core';
+import { addressStandingText, audienceOf } from '@beanpool/core';
 import type { NodeProfile } from '../../lib/profiles';
 import {
-    confirmAppAddress, getAppAddresses, getTfaSessionToken,
-    type AddressSighting, type AppAddress, type AppAddressesReport, type HeldBackAddress,
+    confirmAppAddress, getAppAddresses, type AddressSighting, type AppAddress, type AppAddressesReport, type HeldBackAddress,
 } from '../../lib/node-client';
 import { nodeCredential } from '../../lib/profiles';
 
@@ -89,7 +88,7 @@ const listedName = (h: HeldBackAddress) => h.directory?.name || 'another communi
 /** The node's answer, or null for anything else (an older server's page, a proxy's error page). */
 function asReport(r: unknown): AppAddressesReport | null {
     const x = r as AppAddressesReport | null;
-    return x && Array.isArray(x.addresses) && Array.isArray(x.unconfirmed) && x.oldApps && typeof x.oldApps === 'object' ? x : null;
+    return x && Array.isArray(x.addresses) && Array.isArray(x.unconfirmed) ? x : null;
 }
 
 /** A moment as a day, as Settings shows dates (UTC), or '' for none. */
@@ -98,43 +97,12 @@ function formatDay(iso: string | null | undefined): string {
     return Number.isFinite(t) ? new Date(t).toLocaleDateString(undefined, { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' }) : '';
 }
 
-/** What a BeanPool name's standing means here, in words (design §4.4), or null when there is nothing to say. */
+/**
+ * What a BeanPool name's standing means here, in words (design §4.4), or null when there is nothing to say. The rule is
+ * core's (addressStandingText), which an owner's assistant reads too (apps/server agent/server-addresses.ts).
+ */
 export function standingText(a: AppAddress): { text: string; lost: boolean } | null {
-    const s = a.standing;
-    const n = a.address;
-    if (a.lost || s?.state === 'lost') {
-        const tried = a.tried ? ` ${apps(a.tried.today)} tried it today.` : '';
-        if (s?.why === 'released') {
-            return {
-                lost: true,
-                text: `This community released ${n}${s.releasedOn ? ` on ${formatDay(s.releasedOn)}` : ''} and its hold is over, so it no longer accepts what apps sign for ${n}.${tried} Ask members who still use it to add this community again at its current address, or claim ${n} again.`,
-            };
-        }
-        return {
-            lost: true,
-            text: `${s?.lostSince ? `Since ${formatDay(s.lostSince)} a` : 'A'}nother community holds ${n} and answers there. Members' apps that still use ${n} are talking to that community, so this one refuses what they sign for ${n}.${tried} Ask them to add this community again at its current address, or choose a new name for it.`,
-        };
-    }
-    if (!s) return null;
-    if (s.state === 'contradiction') {
-        return { lost: false, text: `The address service says another community holds ${n}, but ${n} still leads to this server. It stays accepted.` };
-    }
-    const accepted = s.leadsHere ? `${n} still leads to this server, so members' apps that use it are still accepted.` : "Members' apps that use it are still accepted.";
-    switch (s.registrarSays) {
-        case 'released':
-            return {
-                lost: false,
-                text: `This community released ${n}${s.releasedOn ? ` on ${formatDay(s.releasedOn)}` : ''}, and it is held for this community${s.acceptedUntil ? ` until ${formatDay(s.acceptedUntil)}` : ''}. ${s.leadsHere ? `${n} still leads to this server, and m` : 'M'}embers' apps that use it are accepted until then.`,
-            };
-        case 'other':
-            return { lost: false, text: `The address service says another community holds ${n}. ${accepted} This server checks what answers there before it stops accepting it.` };
-        case 'free':
-            return { lost: false, text: `The address service says no community holds ${n}. ${accepted}` };
-        case 'none':
-            return { lost: false, text: `The address service has no record of ${n}. ${accepted}` };
-        default:
-            return { lost: false, text: `The address service says ${n} is ${s.registrarSays ?? 'not this community’s'}. ${accepted}` };
-    }
+    return addressStandingText(a, formatDay);
 }
 
 export function formatSwitchDay(day: string | null): string {
@@ -166,7 +134,7 @@ export function AppAddressesPanel({ activeNode, onChanged, refreshSignal = 0 }: 
 
     const load = useCallback(async () => {
         try {
-            const got = asReport(await getAppAddresses(activeNode.url, nodeCredential(activeNode), getTfaSessionToken(activeNode.id)));
+            const got = asReport(await getAppAddresses(activeNode.url, nodeCredential(activeNode)));
             setReport(got);
             setLoadFailed(!got);
         } catch {
@@ -180,7 +148,7 @@ export function AppAddressesPanel({ activeNode, onChanged, refreshSignal = 0 }: 
         setBusy(address);
         setActionError(null);
         try {
-            const got = asReport(await confirmAppAddress(activeNode.url, address, nodeCredential(activeNode), getTfaSessionToken(activeNode.id)));
+            const got = asReport(await confirmAppAddress(activeNode.url, address, nodeCredential(activeNode)));
             if (got) setReport(got); else await load();
             onChanged?.();
         } catch (e) {
@@ -307,11 +275,7 @@ export function AppAddressesPanel({ activeNode, onChanged, refreshSignal = 0 }: 
             {actionError && <p className="text-sm text-red-300 m-0 break-words" role="alert">{actionError}</p>}
 
             <p className="text-sm text-nature-300 m-0 leading-relaxed" data-testid="old-apps">
-                {report.unboundSignaturesAccepted
-                    ? (report.oldApps.busiestDay > 0
-                        ? `${apps(report.oldApps.today)} too old to name this community reached it today (most in one day this week: ${report.oldApps.busiestDay}). From ${switchDay} this community refuses apps that old, and their members see a message asking them to update BeanPool.`
-                        : `No app too old to name this community reached it this week. From ${switchDay} such apps are refused here.`)
-                    : 'Apps too old to name this community are refused here. Members using one see a message asking them to update BeanPool.'}
+                Apps too old to name this community are refused here. Members using one see a message asking them to update BeanPool.
             </p>
         </div>
     );

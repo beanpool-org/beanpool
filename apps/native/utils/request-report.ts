@@ -7,9 +7,11 @@
  * Report on a request always blocks. A line its sender deleted leaves a tombstone and the request waiting: nothing is left to
  * hand over (`no_line`). A line the node refuses blocks too (`refused`). In both the block carries a report of the person,
  * with the member's reason, so a sender can't take the moderators out of it by deleting their line: Child safety still alerts,
- * and a report that can't be sent yet is queued (blocklist.ts). Over the hourly limit (429, `over_limit`) it blocks with no
- * report: someone flooded with requests is who reaches it. A report that went needs no second one. Only no answer from the
- * node at all stops it, and that throws as any report does, for a second try.
+ * and a report that can't be sent yet is queued (blocklist.ts). Over the hourly limit (the node's own JSON 429,
+ * `over_limit`) it blocks with no report: someone flooded with requests is who reaches it. A report that went needs no second
+ * one. Only no answer from the node at all stops it, and that throws as any report does, for a second try. A busy network's
+ * 429 (core busyError: the proxy in front of the node answered, not the node) is no answer from the node: it is not the
+ * hourly limit, blocks nobody and throws the busy sentence.
  */
 import { requestReportRefused, t, type RequestReportOutcome } from '@beanpool/core';
 import { reportDmLine } from './db';
@@ -46,11 +48,15 @@ export function wordsOfLine(line: { text?: string | null; unattributed?: boolean
  * Report `line` (null: none is left to hand over) and block `peer`: what became of the report, once they are blocked.
  * `myPubkey` is the account on this phone, which reports the person when the line's report can't go.
  */
-export async function reportRequestAndBlock(conversationId: string, line: { id: string; text?: string | null; unattributed?: boolean } | null, peer: string, reason: string, myPubkey: string): Promise<RequestReportOutcome> {
+export async function reportRequestAndBlock(conversationId: string, line: { id: string; text?: string | null; unattributed?: boolean } | null, peer: string, reason: string, myPubkey: string, community?: string): Promise<RequestReportOutcome> {
+    // `community`: a request of another community this phone holds, answered there in place (slice S3): the line's report,
+    // the person's report and the block each go to THAT community's server, signed for its name, never the one in use.
+    // The community in use: each call exactly as before, with no community named.
+    const there = community ? [community] as const : [] as const;
     let outcome: RequestReportOutcome = 'no_line';
     if (line) {
         try {
-            await reportDmLine(conversationId, String(line.id), wordsOfLine(line), reason);
+            await reportDmLine(conversationId, String(line.id), wordsOfLine(line), reason, ...there);
             outcome = 'reported';
         } catch (e: any) {
             const refused = requestReportRefused(e);
@@ -58,7 +64,9 @@ export async function reportRequestAndBlock(conversationId: string, line: { id: 
             outcome = refused;
         }
     }
-    const blocked = await (outcome === 'no_line' || outcome === 'refused' ? blockUser(peer, myPubkey, reason) : blockUser(peer));
+    const blocked = await (outcome === 'no_line' || outcome === 'refused'
+        ? (community ? blockUser(peer, myPubkey, reason, undefined, community) : blockUser(peer, myPubkey, reason))
+        : (community ? blockUser(peer, undefined, undefined, undefined, community) : blockUser(peer)));
     // blockUser says false rather than throwing (no account on the phone, the list not written, or blocked already).
     if (!blocked && !(await isUserBlocked(peer))) {
         throw outcome === 'reported' ? new ReportedNotBlockedError() : new Error(t('That did not go through. Please try again.'));

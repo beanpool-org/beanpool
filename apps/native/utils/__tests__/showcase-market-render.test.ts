@@ -13,6 +13,7 @@
  * given (the composer, pickers, cards) are stand-ins; the screen, its hooks and Your deals are real.
  */
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+vi.mock('react-native-keyboard-controller', () => ({ KeyboardAwareScrollView: ({ children }: any) => children, KeyboardAvoidingView: ({ children }: any) => children, KeyboardStickyView: ({ children }: any) => children })); // the real one needs the keyboard library's native side
 import Module from 'node:module';
 import { act, createElement, Fragment } from 'react';
 import { createRoot, type Root } from 'react-dom/client';
@@ -57,6 +58,7 @@ vi.mock('react-native', () => {
         Alert: { alert() {} },
         Linking: { openURL: async () => {} },
         DeviceEventEmitter: { addListener: listener, emit() {} },
+        AppState: { addEventListener: () => ({ remove() {} }) },
         Keyboard: { addListener: listener, dismiss() {} },
         LayoutAnimation: { configureNext() {}, create: () => ({}), Presets: { easeInEaseOut: {} } },
         useWindowDimensions: () => ({ width: 320, height: 569, scale: 1.5, fontScale: 1.3 }),
@@ -87,6 +89,7 @@ vi.mock('expo-location', () => ({
     getForegroundPermissionsAsync: async () => ({ status: 'denied' }), getLastKnownPositionAsync: async () => null,
 }));
 vi.mock('../../services/pillar-sync', () => ({ requestSync: async () => {}, isPillarSyncActive: () => false, syncLandedOnThisCopy: async () => false, PILLAR_SYNC_ENDED: 'pillar_sync_ended' }));
+vi.mock('react-native-safe-area-context', () => ({ useSafeAreaInsets: () => ({ top: 24, bottom: 48, left: 0, right: 0 }) }));
 vi.mock('../../app/ThemeContext', async () => {
     const { lightColors } = await import('../../constants/colors');
     return {
@@ -179,7 +182,10 @@ describe("the control: a local community's Market, the same screen", () => {
     it("reads the member's own balance and deals, so the spy sees this screen's calls", async () => {
         rememberProfile('local', { beans: true, escrow: true, showcase: false });
         await render(createElement(MarketScreen));
-        expect(net.calls).toEqual(expect.arrayContaining(['db.getPosts', 'db.getBalance', 'db.getMarketplaceTransactions']));
+        expect(net.calls).toEqual(expect.arrayContaining(['db.getPosts', 'db.getMarketplaceTransactions']));
+        // Its one balance read went with the "One step" banner (D1, Marty 5 Dec 2026; DESIGN-credit-unlock-offer-fable.md §2.5):
+        // credit someone gave a member is Home's card now, so the Market reads no balance anywhere.
+        expect(net.calls).not.toContain('db.getBalance');
         expect(dealsPill()).not.toBeNull();
     });
 });

@@ -12,7 +12,11 @@ import AsyncStorage from '@react-native-async-storage/async-storage';
 import { peekLink, readCommunityCard, readPeekShares, t, type PeekShare } from '@beanpool/core';
 import { signedGet, signedRequestWithMethod } from './db';
 
-const TIMEOUT_MS = 15_000;
+/**
+ * How long the phone waits for the community: the visitor's two reads, and making a link to share outside. The Share sheet
+ * holds while a link is being made (components/ShareSheet.tsx), so a community that never answers must not hold it for good.
+ */
+export const TIMEOUT_MS = 15_000;
 
 /** A post as the node answers a ticket: guestPost's fields (the listing, its area, nobody). Only what the screen draws. */
 export interface PeekPost {
@@ -21,7 +25,8 @@ export interface PeekPost {
     title: string;
     description?: string;
     category?: string;
-    credits?: number;
+    /** Its price, whole hundredths of a Bean (the node's `price_c`); left out when the answer's figure isn't one. */
+    price_c?: number;
     priceType?: string;
     photos?: string[];
     status?: string;
@@ -42,7 +47,7 @@ export function readPeekPost(raw: unknown, postId: string): PeekPost | null {
     return {
         id: postId, type: o.type, title: o.title.slice(0, 200),
         description: str(o.description)?.slice(0, 4000), category: str(o.category),
-        credits: typeof o.credits === 'number' && Number.isFinite(o.credits) ? o.credits : undefined,
+        price_c: typeof o.price_c === 'number' && Number.isSafeInteger(o.price_c) && o.price_c >= 0 ? o.price_c : undefined,
         priceType: str(o.priceType),
         // Only the node's own photo paths: a photo is fetched from the community the link named, never from anywhere else.
         photos: Array.isArray(o.photos) ? o.photos.filter((x): x is string => typeof x === 'string' && x.startsWith('/api/')).slice(0, 6) : [],
@@ -99,22 +104,39 @@ export async function fetchPeekCommunityName(origin: string, fetchImpl: typeof f
  * A signed write to this phone's community. An answer without the node's words (`unsaid`: a proxy's 502 page, an empty
  * 500) is "Request failed: 502", in English: said in words instead, as utils/shop.ts says it, with its status, code and
  * `unsaid` kept, so a screen can still tell it from a refusal. A refusal keeps the node's own words.
+ *
+ * With `timeoutMs`, no answer by then is the same words (`unsaid`, no status): the request is given up (its signal aborted;
+ * React Native's fetch has no time limit of its own), and an answer that still comes after it is not used.
  */
-async function signedWrite(path: string, body: unknown): Promise<any> {
+async function signedWrite(path: string, body: unknown, timeoutMs?: number): Promise<any> {
+    const unreached = (extra: Record<string, unknown> = {}) =>
+        Object.assign(new Error(t("Your community couldn't be reached. Try again.")), { unsaid: true }, extra);
+    const stop = new AbortController();
+    let timer: ReturnType<typeof setTimeout> | undefined;
+    const limit = timeoutMs ? new Promise<never>((_, reject) => {
+        timer = setTimeout(() => { stop.abort(); reject(unreached()); }, timeoutMs);
+    }) : null;
     try {
-        return await signedRequestWithMethod('POST', path, body, { withStatus: true });
+        const asked = signedRequestWithMethod('POST', path, body, { withStatus: true, ...(limit ? { signal: stop.signal } : {}) });
+        return await (limit ? Promise.race([asked, limit]) : asked);
     } catch (e) {
+        if (stop.signal.aborted) throw unreached();
         const err = e as { unsaid?: unknown; status?: unknown; code?: unknown } | null;
         if (err?.unsaid !== true) throw e;
-        throw Object.assign(new Error(t("Your community couldn't be reached. Try again.")), { status: err.status, unsaid: true }, typeof err.code === 'string' ? { code: err.code } : {});
+        throw unreached({ status: err.status, ...(typeof err.code === 'string' ? { code: err.code } : {}) });
+    } finally {
+        clearTimeout(timer);
     }
 }
 
-/** A new link to share `postId` outside this phone's community. Throws the node's refusal in its own words. */
+/**
+ * A new link to share `postId` outside this phone's community. Throws the node's refusal in its own words, and "couldn't be
+ * reached" when there is no answer within {@link TIMEOUT_MS}: the Share sheet holds while the link is being made.
+ */
 export async function makePeekLink(postId: string): Promise<{ link: string; expiresAt: string }> {
     const anchor = await AsyncStorage.getItem('beanpool_anchor_url');
     if (!anchor) throw new Error('You are off-grid. Please connect to a BeanPool Node.');
-    const made = await signedWrite('/api/peek', { postId }) as { ticket: string; postId: string; expiresAt: string };
+    const made = await signedWrite('/api/peek', { postId }, TIMEOUT_MS) as { ticket: string; postId: string; expiresAt: string };
     return { link: peekLink(anchor, made.postId || postId, made.ticket), expiresAt: made.expiresAt };
 }
 

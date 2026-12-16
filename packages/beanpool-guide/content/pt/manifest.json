@@ -46,8 +46,8 @@
         "sourceHash": "460b3a7da007b7af"
       },
       "summary": {
-        "text": "Mensagens, grupos e chats, pessoas e amigos, conversas de eventos, silenciar, menções e chave alterada.",
-        "sourceHash": "e680a96492c72e47"
+        "text": "Mensagens, mensagens de voz, o fórum, grupos e chats, pessoas e amigos, seus contatos privados, pessoas de outras comunidades, conversas de eventos, silenciar, menções e chave alterada.",
+        "sourceHash": "b65b2bfc90637c9f"
       }
     },
     "pulse": {
@@ -56,8 +56,8 @@
         "sourceHash": "f7a403c6cdf31e72"
       },
       "summary": {
-        "text": "O que seus vizinhos compartilham, os vídeos do Aprender e como adicionar seus próprios canais.",
-        "sourceHash": "9ab06ad52ef86462"
+        "text": "O que seus vizinhos compartilham, os vídeos de Como funciona e como adicionar seus próprios canais.",
+        "sourceHash": "29429fdc78b1185c"
       }
     },
     "commons": {
@@ -66,8 +66,8 @@
         "sourceHash": "6aa9f1a43424d37b"
       },
       "summary": {
-        "text": "Decisões e votação, os feijões compartilhados, seus grupos, empreendimentos e custódios. As enquetes e eventos também ficam aqui; você os encontra no Mercado.",
-        "sourceHash": "bd9454f4374e35ae"
+        "text": "Decisões e votação, os feijões compartilhados, seus grupos, empreendimentos e custódios, e o Conhecimento local em Aprender. As enquetes e eventos também ficam aqui; você os encontra no Mercado.",
+        "sourceHash": "a3c8efef442da129"
       }
     },
     "ledger": {
@@ -430,8 +430,8 @@
         "sourceHash": "79c7dc48aa148094"
       },
       "summary": {
-        "text": "Por que uma conversa para de enviar, como checar o código de chave com a pessoa e quando continuar.",
-        "sourceHash": "c7a3e58ca019f963"
+        "text": "O que significa a linha cinza sobre uma chave alterada, como conferir um código de chave com a pessoa e o que faz Marcar como verificado.",
+        "sourceHash": "d59b33d9c938fae5"
       }
     },
     "the-pulse": {
@@ -450,8 +450,8 @@
     },
     "learn": {
       "title": {
-        "text": "A seção Aprender",
-        "sourceHash": "498e66e5947ca0c3"
+        "text": "Vídeos de Como funciona",
+        "sourceHash": "1f36f957425f7090"
       },
       "summary": {
         "text": "Vídeos curtos sobre o BeanPool e as páginas do guia que os acompanham.",
@@ -674,8 +674,8 @@
         "sourceHash": "59274c49ac87bb2f"
       },
       "summary": {
-        "text": "Avise os moderadores da sua comunidade sobre uma publicação, evento, post no Pulso, projeto ou empreendimento.",
-        "sourceHash": "4b773ef8eef237fa"
+        "text": "Avise os moderadores da sua comunidade sobre uma publicação, evento, post no Pulso, projeto, empreendimento, mensagem de uma conversa ou publicação do fórum.",
+        "sourceHash": "776b105137480ade"
       }
     },
     "notifications": {
@@ -684,8 +684,8 @@
         "sourceHash": "788011833a5a0f22"
       },
       "summary": {
-        "text": "Escolha quais alertas chegam ao seu celular e quando os eventos enviam lembretes.",
-        "sourceHash": "70c8aa586befc843"
+        "text": "Escolha quais alertas chegam ao seu celular ou ao seu navegador e quando os eventos enviam lembretes.",
+        "sourceHash": "c5a783869bd5981b"
       },
       "help": {
         "text": "Escolha quais alertas chegam até você e quando os eventos enviam lembretes.",
@@ -762,6 +762,82 @@
       "help": {
         "text": "Suas Ofertas sob um só nome. Dê um nome a ela, diga que tipo de loja é, feche por enquanto ou feche de vez.",
         "sourceHash": "129a28e32f7e3d56"
+      }
+    },
+    "forum": {
+      "title": {
+        "text": "O fórum",
+        "sourceHash": "b82e3eeaaa246390"
+      },
+      "summary": {
+        "text": "Tópicos com título e respostas embaixo, em seções, para os membros da sua comunidade. Onde fica, como publicar, o primeiro tópico de quem é novo na comunidade global, seguir um tópico e quem pode lê-lo.",
+        "sourceHash": "584d9e9d8e32ba45"
+      },
+      "help": {
+        "text": "Tópicos e respostas da sua comunidade. Toque em Fórum no topo do Bate-papo. O servidor guarda as palavras: não é protegido como uma conversa com uma pessoa.",
+        "sourceHash": "4c2967ddbdd326d2"
+      }
+    },
+    "voice-messages": {
+      "title": {
+        "text": "Mensagens de voz",
+        "sourceHash": "45a7e7b9cb445ce8"
+      },
+      "summary": {
+        "text": "Grave uma mensagem em vez de digitar, em uma conversa com uma pessoa ou na conversa protegida de um grupo. Onde enviar, como ouvir, por quanto tempo o servidor guarda e o que continua privado.",
+        "sourceHash": "1d56fd61c4d9e5e8"
+      },
+      "help": {
+        "text": "Segure o microfone para gravar e solte para enviar. Deslize para a esquerda para cancelar, para cima para travar. Até 3 minutos. O servidor guarda por 30 dias.",
+        "sourceHash": "a4c99f83c66ae115"
+      }
+    },
+    "contacts": {
+      "title": {
+        "text": "Seus contatos privados",
+        "sourceHash": "8187a0790a1ec762"
+      },
+      "summary": {
+        "text": "Uma lista de contatos que só você pode abrir, em qualquer celular ou navegador e em todas as comunidades de que você faz parte. Como trazer pessoas, convidá-las e o que o servidor da sua comunidade pode e não pode ver.",
+        "sourceHash": "d6797ae4be69456a"
+      },
+      "help": {
+        "text": "Seus contatos privados. Só você pode abrir a lista. Traga pessoas do seu celular ou de um arquivo de contatos, adicione alguém à mão ou convide.",
+        "sourceHash": "783e4da3badc2f05"
+      }
+    },
+    "other-communities": {
+      "title": {
+        "text": "Pessoas de outras comunidades",
+        "sourceHash": "c533e8a22b0abbe0"
+      },
+      "summary": {
+        "text": "Envie mensagens para alguém que pertence a outra comunidade. Seu cartão de endereço, os interruptores que permitem que as pessoas falem com você, como encontrar alguém pelo nome exato e o que cada comunidade guarda.",
+        "sourceHash": "24c9f4e6e21e24a2"
+      },
+      "help": {
+        "text": "Mostre seu cartão de endereço, ou encontre alguém pelo nome exato, se a pessoa disse sim. A primeira mensagem dela é um pedido: você escolhe se aceita.",
+        "sourceHash": "bd5e7fc4314d034a"
+      }
+    },
+    "bills": {
+      "title": {
+        "text": "Cobranças",
+        "sourceHash": "245ad028f7d23252"
+      },
+      "summary": {
+        "text": "Pedir a alguém que pague feijões a você por alguma coisa. Uma cobrança nunca se paga sozinha: a outra pessoa decide se paga. Por enquanto, uma cobrança pode ir junto com um convite.",
+        "sourceHash": "18291f51ed018672"
+      }
+    },
+    "local-knowledge": {
+      "title": {
+        "text": "Conhecimento local",
+        "sourceHash": "6157fb64436aa56a"
+      },
+      "summary": {
+        "text": "Aprender, a estante da sua comunidade com o que vale a pena saber: encontrar uma página, sugerir uma, mantê-la correta e como um proprietário ou administrador confere cada uma.",
+        "sourceHash": "dac9ca5ca0ffb474"
       }
     }
   }

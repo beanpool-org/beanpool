@@ -4,7 +4,7 @@
  * Multi-view People tab with search, avatars, and relative dates.
  */
 
-import { useState, useEffect, useMemo, useRef, type KeyboardEvent } from 'react';
+import { useState, useEffect, useMemo, useRef, useCallback, type KeyboardEvent } from 'react';
 import {
     getFriends, addFriendApi, removeFriendApi, getAddedYou, getJoinRequests, request,
     type FriendEntry, type Member, type MemberCard, type AddedYou, type CommunityInfo,
@@ -18,20 +18,28 @@ import {
     useMembersOnDemand, useMemberSearch, membersNear, dayBudgetWords, getMembersWhole, isMembersOnDemandRefusal,
     MEMBERS_SEARCH_LIMIT, MEMBERS_SEARCH_MIN_CHARS,
 } from '../lib/members-on-demand';
-import { t, tn, word, type WordKey } from '@beanpool/core';
+import { MEMBER_SORT_WORDS, t, tn, word, type MemberSort, type WordKey } from '@beanpool/core';
+import { MEMBERS_DRAWN_STEP, keepMemberSort, keptMemberSort, memberSortsFor, orderMembers } from '../lib/member-sort';
 import { readMyArea } from '../lib/member-area';
 import { type LocalCommunityWays } from '../components/LocalCommunityMark';
 import { Sentence } from '../components/Sentence';
 import { communityInfoOnce } from '../lib/visitor-lobby-gate';
-import { onlyAdminsInvite, readInviteRole, mayInviteHere, takesKnocks, type InviteRole } from '../lib/node-invites';
+import { onlyAdminsInvite, readInviteRole, roleReadRefused, mayInviteHere, takesKnocks, type InviteRole } from '../lib/node-invites';
+import { CreditPeoplePanel, type CreditStart } from '../components/CreditPeoplePanel';
 
 interface Props extends LocalCommunityWays {
     identity: BeanPoolIdentity;
     initialView?: SubView;
+    navNonce?: number;
+    onViewChange?: (view: SubView) => void;
+    /** Opened from the line "N people asked to join" (the Needs-you icon, Home): Invites says so if nobody is waiting now. */
+    fromNotice?: boolean;
     onNavigate?: (tab: string, conversationId?: string) => void;
     onOpenProfile?: (pubkey: string) => void;
     preview?: boolean;
     canSeeKnocks?: boolean;
+    /** Opened from the bell's `credit` row or the Invites door: Community with Show credit on at this chip (App carries it). */
+    creditStart?: CreditStart | null;
 }
 
 type SubView = 'friends' | 'community' | 'invites';
@@ -81,14 +89,33 @@ function Avatar({ callsign, avatarUrl, pubkey, size = 40 }: { callsign: string; 
     );
 }
 
-export function PeoplePage({ identity, initialView = 'friends', onNavigate, onOpenProfile, preview, canSeeKnocks, ...ways }: Props) {
+export function PeoplePage({ identity, initialView = 'friends', navNonce, onViewChange, fromNotice, onNavigate, onOpenProfile, preview, canSeeKnocks, creditStart, ...ways }: Props) {
     const [view, setView] = useState<SubView>(initialView);
+    // Invites was opened from the line "N people asked to join" (App carries it across a remount; it ends here with the next
+    // pill the member picks, and in App with a tab-bar visit): WantsToJoin says so if nobody is waiting now.
+    const [askedNotice, setAskedNotice] = useState(!!fromNotice);
+    useEffect(() => { setAskedNotice(!!fromNotice); }, [fromNotice, navNonce]);
+    const switchView = (v: SubView) => {
+        setView(v);
+        setAskedNotice(false);
+        onViewChange?.(v);
+    };
     const [friends, setFriends] = useState<FriendEntry[]>([]);
     const [members, setMembers] = useState<Member[]>([]);
     const [loading, setLoading] = useState(false);
     // The whole list couldn't be read (offline, the node busy): said, with Try again, never an empty list.
     const [membersFailed, setMembersFailed] = useState(false);
     const [searchQuery, setSearchQuery] = useState('');
+    // Show credit is on: the node's credit list replaces the plain member list below (same people, search and order).
+    const [creditShowing, setCreditShowing] = useState(false);
+    // The credit start (the bell's ask, the Invites door) already used in this visit: Community opened by hand starts with credit off.
+    const [creditUsed, setCreditUsed] = useState<number | null>(null);
+    // The Show credit panel says this viewer's credit view is an owner's or admin's: only then is Trusted offered (lib/member-sort).
+    const [seesGrantedCredit, setSeesGrantedCredit] = useState(false);
+    // The Community list's sort, the phone's five (Newest first): the last one picked, kept for the life of the page as the
+    // phone keeps it (lib/member-sort).
+    const [sortPicked, setSortPicked] = useState<MemberSort>(keptMemberSort);
+    const pickSort = (s: MemberSort) => { keepMemberSort(s); setSortPicked(s); };
 
     const [blocklistVersion, setBlocklistVersion] = useState(0);
 
@@ -105,7 +132,7 @@ export function PeoplePage({ identity, initialView = 'friends', onNavigate, onOp
         else if (e.key === 'End') next = SUB_VIEWS[SUB_VIEWS.length - 1];
         if (!next) return;
         e.preventDefault();
-        setView(next);
+        switchView(next);
         tabRefs.current[next]?.focus();
     };
 
@@ -136,10 +163,7 @@ export function PeoplePage({ identity, initialView = 'friends', onNavigate, onOp
         let alive = true;
         request<{ role?: unknown }>('GET', '/api/node-admin/me')
             .then((body) => { if (alive) setPageRole(readInviteRole(body?.role)); })
-            .catch((e) => {
-                const status = (e as { status?: unknown } | null)?.status;
-                if (alive && typeof status === 'number' && status < 500) setPageRole(null);
-            });
+            .catch((e) => { if (alive && roleReadRefused(e)) setPageRole(null); });
         return () => { alive = false; };
     }, [pageDoorAdmins]);
 
@@ -159,7 +183,7 @@ export function PeoplePage({ identity, initialView = 'friends', onNavigate, onOp
 
     useEffect(() => { loadFriends(); loadAddedYou(); }, []);
     useEffect(() => { if (view === 'community' && onDemand === false) loadMembers(); }, [view, onDemand]);
-    useEffect(() => { if (initialView) setView(initialView); }, [initialView]);
+    useEffect(() => { if (initialView) setView(initialView); }, [initialView, navNonce]);
 
     useEffect(() => {
         if (view !== 'community' || onDemand !== true) return;
@@ -335,6 +359,36 @@ export function PeoplePage({ identity, initialView = 'friends', onNavigate, onOp
         return base.filter(m => m.callsign.toLowerCase().includes(q));
     }, [members, searchQuery, identity.publicKey, blockedSet]);
 
+    // The sorts this viewer is offered, and the one in force: a pick it isn't offered (Trusted, kept from an owner's visit, or
+    // before the node has said who this is) is Newest, never an order by a figure this viewer may not see.
+    const sorts = memberSortsFor(seesGrantedCredit);
+    const sort: MemberSort = sorts.includes(sortPicked) ? sortPicked : sorts[0];
+    // Search filters the whole list, then the sort applies.
+    const sortedMembers = useMemo(() => orderMembers(filteredMembers, sort, friendPubkeys), [filteredMembers, sort, friendPubkeys]);
+
+    // Drawn 50 at a time (the whole list is already here: no request), more as its end comes into view or with Show more. A new
+    // sort or search starts again from the first 50.
+    const drawnFor = `${sort}\u0000${searchQuery}`;
+    const [drawn, setDrawn] = useState({ for: drawnFor, count: MEMBERS_DRAWN_STEP });
+    const drawnCount = drawn.for === drawnFor ? drawn.count : MEMBERS_DRAWN_STEP;
+    const moreToDraw = sortedMembers.length > drawnCount;
+    const drawMore = () => setDrawn({ for: drawnFor, count: drawnCount + MEMBERS_DRAWN_STEP });
+    const drawMoreNow = useRef(drawMore);
+    drawMoreNow.current = drawMore;
+    // The list's end, watched from the moment it is on the page until it leaves (a callback ref, so an end drawn again, after a
+    // reload's "Loading" or Show credit, is the one watched). It is keyed by the step, so each step watches a new end: one still
+    // in view after a step (a tall screen) draws the next. No observer (an older browser): Show more, always there while more
+    // remain, is the way on.
+    const endWatch = useRef<IntersectionObserver | null>(null);
+    const watchListEnd = useCallback((end: HTMLDivElement | null) => {
+        endWatch.current?.disconnect();
+        endWatch.current = null;
+        if (!end || typeof IntersectionObserver === 'undefined') return;
+        const seen = new IntersectionObserver((entries) => { if (entries.some(e => e.isIntersecting)) drawMoreNow.current(); }, { rootMargin: '0px 0px 400px 0px' });
+        seen.observe(end);
+        endWatch.current = seen;
+    }, []);
+
     return (
         <div className="p-4 md:p-6 max-w-4xl lg:max-w-6xl xl:max-w-7xl mx-auto w-full">
             {/* Sub-nav pills */}
@@ -349,7 +403,7 @@ export function PeoplePage({ identity, initialView = 'friends', onNavigate, onOp
                         aria-selected={view === v}
                         aria-controls={panelId(v)}
                         tabIndex={view === v ? 0 : -1}
-                        onClick={() => setView(v)}
+                        onClick={() => switchView(v)}
                         onKeyDown={onTabKeyDown}
                         // A tab never goes narrower than its longest word (no min-w-0; break-keep keeps a Chinese, Japanese or Korean
                         // name whole too), so a word is never split. Each tab starts from that width and shares what is left; where
@@ -388,7 +442,7 @@ export function PeoplePage({ identity, initialView = 'friends', onNavigate, onOp
                                         type="button"
                                         onClick={() => onOpenProfile?.(a.publicKey)}
                                         aria-label={t('{name} added you. Open their profile', { name: a.callsign })}
-                                        className="flex items-center gap-3 min-w-0 min-h-[44px] bg-transparent border-none p-0 cursor-pointer text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-accent rounded-lg"
+                                        className="flex items-center gap-3 min-w-0 min-h-[44px] bg-transparent border-none p-0 cursor-pointer text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-bp-accent-fill rounded-lg"
                                     >
                                         <Avatar callsign={a.callsign} avatarUrl={a.avatarUrl} pubkey={a.publicKey} size={32} />
                                         <span className="min-w-0 text-[14px] text-text-primary break-words">
@@ -399,7 +453,7 @@ export function PeoplePage({ identity, initialView = 'friends', onNavigate, onOp
                                         type="button"
                                         onClick={() => handleAddFriend(a.publicKey)}
                                         aria-label={t('Add {name} back', { name: a.callsign })}
-                                        className="shrink-0 min-h-[44px] min-w-[44px] px-3 rounded-lg border border-accent bg-transparent text-text-primary text-xs font-bold cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+                                        className="shrink-0 min-h-[44px] min-w-[44px] px-3 rounded-lg border border-bp-accent-fill bg-transparent text-text-primary text-xs font-bold cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-bp-accent-fill"
                                     >
                                         {t('Add back')}
                                     </button>
@@ -561,6 +615,9 @@ export function PeoplePage({ identity, initialView = 'friends', onNavigate, onOp
                         <Sentence text={t('All members on this node. Tap {add} to add someone as a friend.')} parts={{ add: <strong className="text-emerald-600 dark:text-emerald-400 font-bold bg-emerald-50 dark:bg-emerald-900/40 px-1.5 py-0.5 rounded shadow-sm border border-emerald-100 dark:border-emerald-800">{t('+ Add')}</strong> }} />
                     </p>
 
+                    {/* Show credit: only for someone who can give credit, the node's word; off at every visit (components/CreditPeoplePanel). */}
+                    {!preview && <CreditPeoplePanel query={searchQuery} blocked={blockedSet} onOpenProfile={onOpenProfile} start={creditStart && creditStart.nonce !== creditUsed ? creditStart : null} onShowing={setCreditShowing} onStartUsed={setCreditUsed} onFullSight={setSeesGrantedCredit} />}
+
                     {/* Search */}
                     <div className="mb-4">
                         <input
@@ -570,14 +627,35 @@ export function PeoplePage({ identity, initialView = 'friends', onNavigate, onOp
                             onChange={e => setSearchQuery(e.target.value)}
                             className="w-full p-3 rounded-xl border border-nature-200 dark:border-nature-500 bg-white dark:bg-nature-900 text-nature-900 dark:text-white text-[14px] font-medium focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 outline-none shadow-sm transition-all placeholder:text-nature-400"
                         />
-                        {searchQuery && (
+                        {searchQuery && !creditShowing && (
                             <div className="text-xs text-nature-400 mt-1.5 font-medium">
                                 {tn(filteredMembers.length, '{n} member found', '{n} members found')}
                             </div>
                         )}
                     </div>
 
-                    {loading || onDemand === null ? (
+                    {/* The phone's sort row (people.tsx), gone while the credit list replaces this one. It wraps: five sorts in a
+                        longer language need more than 320 px at 130 % text. */}
+                    {!creditShowing && (
+                        <div className="flex flex-wrap gap-2 mb-4" role="group" aria-label={t('Sort by')} data-testid="member-sort">
+                            {sorts.map(s => (
+                                <button
+                                    key={s}
+                                    type="button"
+                                    aria-pressed={sort === s}
+                                    onClick={() => pickSort(s)}
+                                    // A rem size (13 px at the browser's default), so a larger text setting grows the words too.
+                                    className={`min-h-[44px] px-3 rounded-xl border text-[0.8125rem] font-bold cursor-pointer break-words focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500 ${sort === s
+                                        ? 'border-transparent bg-bp-commit-fill text-bp-commit-on'
+                                        : 'border-nature-200 dark:border-nature-700 bg-white dark:bg-nature-900 text-nature-900 dark:text-white'}`}
+                                >
+                                    {t(MEMBER_SORT_WORDS[s])}
+                                </button>
+                            ))}
+                        </div>
+                    )}
+
+                    {creditShowing ? null : loading || onDemand === null ? (
                         <p className="text-center text-nature-500 p-8 font-medium animate-pulse">{t('Loading community...')}</p>
                     ) : membersFailed && members.length === 0 ? (
                         <p className={`${lineText} flex flex-wrap items-center gap-x-2`} data-testid="people-members-failed">
@@ -585,9 +663,10 @@ export function PeoplePage({ identity, initialView = 'friends', onNavigate, onOp
                             <button type="button" onClick={() => loadMembers()} className={linkButton}>{t('Try again')}</button>
                         </p>
                     ) : (
+                        <>
                         <div className="bg-white dark:bg-nature-900 rounded-2xl border border-nature-200 dark:border-nature-800 shadow-sm divide-y divide-nature-100 dark:divide-nature-800 overflow-hidden">
-                            {filteredMembers.map(m => (
-                                    <div key={m.publicKey} className="p-3 px-4 flex flex-wrap items-center justify-between gap-2 transition-colors hover:bg-oat-50/50 dark:hover:bg-nature-800/30">
+                            {sortedMembers.slice(0, drawnCount).map(m => (
+                                    <div key={m.publicKey} data-testid="community-row" className="p-3 px-4 flex flex-wrap items-center justify-between gap-2 transition-colors hover:bg-oat-50/50 dark:hover:bg-nature-800/30">
                                         <div className="flex items-center gap-3 min-w-0">
                                             <button 
                                                 type="button"
@@ -641,6 +720,16 @@ export function PeoplePage({ identity, initialView = 'friends', onNavigate, onOp
                                     </div>
                                 ))}
                         </div>
+                        {moreToDraw && (
+                            <>
+                                {/* The list's end: coming into view draws the next 50 (watchListEnd above). */}
+                                <div key={`${drawnFor}\u0000${drawnCount}`} ref={watchListEnd} aria-hidden="true" className="h-px" />
+                                <button type="button" onClick={drawMore} className="mt-3 w-full min-h-[48px] rounded-xl border border-bp-accent-fill bg-transparent text-text-primary text-sm font-bold cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500">
+                                    {t('Show more people')}
+                                </button>
+                            </>
+                        )}
+                        </>
                     )}
                 </div>
             )}
@@ -651,7 +740,10 @@ export function PeoplePage({ identity, initialView = 'friends', onNavigate, onOp
             <div role="tabpanel" id={panelId('invites')} aria-labelledby={tabId('invites')} hidden={view !== 'invites'} tabIndex={0} className="focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500 rounded-2xl">
             {view === 'invites' && (
                 <div className="animate-in fade-in slide-in-from-bottom-2 duration-300 bg-white dark:bg-nature-900 rounded-2xl shadow-soft border border-nature-200 dark:border-nature-800 overflow-hidden">
-                    {!preview && <WantsToJoin onCount={setKnockCount} canSee={canSee} />}
+                    {/* Each visit the line begins is a new Wants to join: People stays mounted while the owner sits on Invites, so the
+                        list read when Invites opened may be old, and "nobody is waiting" is said only from a read this visit made
+                        (and an answer given in an earlier visit no longer counts). The nav nonce changes with every tap of the line. */}
+                    {!preview && <WantsToJoin key={askedNotice ? `asked-${navNonce ?? 0}` : 'ordinary'} onCount={setKnockCount} canSee={canSee} fromNotice={askedNotice} />}
                     <InvitePage identity={identity} onNavigate={onNavigate} preview={preview} {...ways} />
                 </div>
             )}

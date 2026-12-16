@@ -46,8 +46,8 @@
         "sourceHash": "460b3a7da007b7af"
       },
       "summary": {
-        "text": "Ujumbe, vikundi na soga zao, watu na marafiki, soga za matukio, kunyamazisha, kutaja, na ufunguo uliobadilika.",
-        "sourceHash": "e680a96492c72e47"
+        "text": "Ujumbe, jumbe za sauti, jukwaa, vikundi na soga zao, watu na marafiki, anwani zako za faragha, watu wa jumuiya nyingine, soga za matukio, kunyamazisha, kutaja, na ufunguo uliobadilika.",
+        "sourceHash": "b65b2bfc90637c9f"
       }
     },
     "pulse": {
@@ -56,8 +56,8 @@
         "sourceHash": "f7a403c6cdf31e72"
       },
       "summary": {
-        "text": "Kile majirani wanashiriki, video za Jifunze, na kuongeza chaneli zako.",
-        "sourceHash": "9ab06ad52ef86462"
+        "text": "Kile majirani wanashiriki, video za Jinsi inavyofanya kazi, na kuongeza chaneli zako.",
+        "sourceHash": "29429fdc78b1185c"
       }
     },
     "commons": {
@@ -66,8 +66,8 @@
         "sourceHash": "6aa9f1a43424d37b"
       },
       "summary": {
-        "text": "Maamuzi na kupiga kura, maharagwe ya pamoja, vikundi, miradi na wasimamizi. Kura za maoni na matukio pia yapo; unayapata katika Soko.",
-        "sourceHash": "bd9454f4374e35ae"
+        "text": "Maamuzi na kupiga kura, maharagwe ya pamoja, vikundi, miradi na wasimamizi, na Maarifa ya eneo kwenye Jifunze. Kura za maoni na matukio pia yapo; unayapata katika Soko.",
+        "sourceHash": "a3c8efef442da129"
       }
     },
     "ledger": {
@@ -430,8 +430,8 @@
         "sourceHash": "79c7dc48aa148094"
       },
       "summary": {
-        "text": "Kwa nini soga inasimama kutuma, jinsi ya kuangalia nambari ya ufunguo na mhusika, na wakati wa kuendelea.",
-        "sourceHash": "c7a3e58ca019f963"
+        "text": "Maana ya mstari wa kijivu kuhusu ufunguo uliobadilika, jinsi ya kukagua msimbo wa ufunguo na mhusika, na kazi ya Weka alama ya kuthibitishwa.",
+        "sourceHash": "d59b33d9c938fae5"
       }
     },
     "the-pulse": {
@@ -450,8 +450,8 @@
     },
     "learn": {
       "title": {
-        "text": "Sehemu ya Jifunze",
-        "sourceHash": "498e66e5947ca0c3"
+        "text": "Video: Jinsi inavyofanya",
+        "sourceHash": "1f36f957425f7090"
       },
       "summary": {
         "text": "Video fupi kuhusu BeanPool, na kurasa za mwongozo zinazoambatana nazo.",
@@ -674,8 +674,8 @@
         "sourceHash": "59274c49ac87bb2f"
       },
       "summary": {
-        "text": "Waambie wasimamizi wa jumuiya yako kuhusu tangazo, tukio, chapisho la Mwenendo, au mradi.",
-        "sourceHash": "4b773ef8eef237fa"
+        "text": "Waambie wasimamizi wa jumuiya yako kuhusu chapisho, tukio, chapisho la Mwenendo, mradi, biashara, ujumbe kwenye gumzo au chapisho kwenye jukwaa.",
+        "sourceHash": "776b105137480ade"
       }
     },
     "notifications": {
@@ -684,8 +684,8 @@
         "sourceHash": "788011833a5a0f22"
       },
       "summary": {
-        "text": "Chagua arifa zinazofika kwenye simu yako, na wakati matukio yanakukumbusha.",
-        "sourceHash": "70c8aa586befc843"
+        "text": "Chagua arifa zinazofika kwenye simu yako au kivinjari chako, na wakati matukio yanakukumbusha.",
+        "sourceHash": "c5a783869bd5981b"
       },
       "help": {
         "text": "Chagua arifa zinazokufikia, na wakati matukio yanakukumbusha.",
@@ -762,6 +762,82 @@
       "help": {
         "text": "Ofa zako chini ya jina moja. Lipe jina, sema ni aina gani, lifunge kwa sasa, au lifunge kabisa.",
         "sourceHash": "129a28e32f7e3d56"
+      }
+    },
+    "forum": {
+      "title": {
+        "text": "Jukwaa",
+        "sourceHash": "b82e3eeaaa246390"
+      },
+      "summary": {
+        "text": "Mada zenye kichwa na majibu chini yake, katika sehemu, kwa wanachama wa jumuiya yako. Mahali lilipo, kuchapisha, mada ya kwanza ya mtu mpya kwenye jumuiya ya kimataifa, kufuatilia mada, na nani anaweza kulisoma.",
+        "sourceHash": "584d9e9d8e32ba45"
+      },
+      "help": {
+        "text": "Mada na majibu kwa jumuiya yako. Gusa Jukwaa juu ya Gumzo. Seva yake ndiyo inayoshika maneno: halijafungwa kama gumzo la mtu mmoja.",
+        "sourceHash": "4c2967ddbdd326d2"
+      }
+    },
+    "voice-messages": {
+      "title": {
+        "text": "Jumbe za sauti",
+        "sourceHash": "45a7e7b9cb445ce8"
+      },
+      "summary": {
+        "text": "Rekodi ujumbe badala ya kuuandika, kwenye gumzo na mtu mmoja au gumzo lililofungwa la kikundi. Mahali unapoweza kutuma, kusikiliza, seva inauhifadhi kwa muda gani, na nini kinabaki cha faragha.",
+        "sourceHash": "1d56fd61c4d9e5e8"
+      },
+      "help": {
+        "text": "Shikilia maikrofoni ili kurekodi na uachilie ili kutuma. Telezesha kushoto kughairi, juu kufunga. Hadi dakika 3. Seva huuhifadhi siku 30.",
+        "sourceHash": "a4c99f83c66ae115"
+      }
+    },
+    "contacts": {
+      "title": {
+        "text": "Anwani zako za faragha",
+        "sourceHash": "8187a0790a1ec762"
+      },
+      "summary": {
+        "text": "Orodha ya anwani ambayo wewe tu unaweza kuifungua, kwenye simu au kivinjari chochote na katika kila jumuiya uliyomo. Kuleta watu, kuwaalika, na kile ambacho seva ya jumuiya yako inaweza kuona na isichoweza.",
+        "sourceHash": "d6797ae4be69456a"
+      },
+      "help": {
+        "text": "Anwani zako za faragha. Wewe tu unaweza kufungua orodha. Leta watu kutoka simuni au faili ya anwani, ongeza mtu kwa mkono, au waalike.",
+        "sourceHash": "783e4da3badc2f05"
+      }
+    },
+    "other-communities": {
+      "title": {
+        "text": "Watu wa jumuiya nyingine",
+        "sourceHash": "c533e8a22b0abbe0"
+      },
+      "summary": {
+        "text": "Mtumie ujumbe mtu aliye wa jumuiya nyingine. Kadi yako ya anwani, swichi zinazowawezesha watu kukufikia, kumpata mtu kwa jina lake kamili, na kile kila jumuiya inachohifadhi.",
+        "sourceHash": "24c9f4e6e21e24a2"
+      },
+      "help": {
+        "text": "Onyesha kadi yako ya anwani, au mtafute mtu kwa jina lake kamili ikiwa amekubali. Ujumbe wake wa kwanza ni ombi: wewe ndiye unayechagua kama utaukubali.",
+        "sourceHash": "bd5e7fc4314d034a"
+      }
+    },
+    "bills": {
+      "title": {
+        "text": "Ombi la malipo",
+        "sourceHash": "245ad028f7d23252"
+      },
+      "summary": {
+        "text": "Kumwomba mtu akulipe maharagwe kwa jambo fulani. Ombi la malipo halijilipi lenyewe; mtu huyo huchagua kama atalipa. Kwa sasa, ombi la malipo linaweza kuambatana na mwaliko.",
+        "sourceHash": "18291f51ed018672"
+      }
+    },
+    "local-knowledge": {
+      "title": {
+        "text": "Maarifa ya eneo",
+        "sourceHash": "6157fb64436aa56a"
+      },
+      "summary": {
+        "text": "Jifunze, rafu ya jumuiya yako ya mambo yanayostahili kujulikana: kupata ukurasa, kupendekeza mmoja, kuuweka sahihi, na jinsi mmiliki au msimamizi anavyokagua kila mmoja.",
+        "sourceHash": "dac9ca5ca0ffb474"
       }
     }
   }

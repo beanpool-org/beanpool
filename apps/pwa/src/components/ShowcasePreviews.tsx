@@ -1,7 +1,8 @@
 /**
  * The preview mode of the Ledger, the Commons' enterprises and Decide, and Your deals (scratch/global-node/
  * DESIGN-global-showcase-fable.md §1 rows 3, 5, 6; §2): the member's screen drawn from Example Valley, the sample
- * community in @beanpool/core, under the 🏘️ Local community strip. The ONLY web file that imports the sample.
+ * community in @beanpool/core, under the 🏘️ Local community strip. The ONLY web file that imports the sample. Learn's three
+ * pages of Local knowledge are made here too (`sampleLearnPosts`), for Learn's preview on a node with Learn off.
  *
  * - **Nothing here talks to the node.** No fetch, no write: the sample is bundled, and every action that would move
  *   Beans, vote or pledge is a marker action that opens the sheet. The explainers stay live (CommonsInfoModal).
@@ -20,6 +21,7 @@ import { LocalCommunityAction, LocalCommunityStrip, type LocalCommunityWays } fr
 import { CommonsInfoModal } from './CommonsInfoModal';
 import { EnterpriseCard } from './EnterpriseCard';
 import type { BalanceInfo, DecisionWithTally, EnterpriseLedgerResponse, InviteCode, MarketplacePost, MarketplaceTransaction, MyPoolVoting, Treasury } from '../lib/api';
+import type { LearnPost } from '../lib/learn';
 
 const S = SAMPLE_COMMUNITY;
 
@@ -73,21 +75,22 @@ export function sampleLedger(): { member: string; balance: BalanceInfo; rows: Le
     const tier = TIER_LEVELS[Math.max(0, Math.min(TIER_LEVELS.length - 1, c.level - 1))];
     return {
         member: c.member,
+        // The sample's figures are written in Beans; the balance answer carries whole hundredths, as a node's does.
         balance: {
-            balance: c.balance,
-            floor: c.floor,
-            usableFloor: c.floor,
+            balance_c: c.balance * 100,
+            floor_c: c.floor * 100,
+            usableFloor_c: c.floor * 100,
             liveOffers: c.liveOffers,
             activated: true,
             frozen: false,
-            knownGrant: 0,
+            knownGrant_c: 0,
             tier: { name: tier.name, emoji: tier.emoji },
-            tierCredit: c.trust,
-            earnedCredit: c.trust,
-            qualifiedValue: c.valueTraded,
+            tierCredit_c: c.trust * 100,
+            earnedCredit_c: c.trust * 100,
+            qualifiedValue: c.valueTraded * 100,
             avgRating: c.rating,
             reviewCount: c.reviews,
-            commonsBalance: c.pool,
+            commonsBalance_c: c.pool * 100,
             callsign: c.member,
             trustStats: { tradeCount: c.transactions.filter(x => x.kind === 'trade' || x.kind === 'deal').length, uniquePartners: c.partners, ageDays: 0 },
         },
@@ -99,12 +102,45 @@ export function sampleLedger(): { member: string; balance: BalanceInfo; rows: Le
                 : x.amount < 0
                 ? t('to {who} · {when}', { who: x.who, when: ago(x.daysAgo) })
                 : t('from {who} · {when}', { who: x.who, when: ago(x.daysAgo) }),
-            amount: Math.abs(x.amount),
+            amount: Math.abs(x.amount) * 100,
         })),
     };
 }
 
 const DAY_MS = 24 * 60 * 60 * 1000;
+
+/**
+ * Example Valley's three pages of Local knowledge in the shape a node sends (Learn's preview on a community with Learn off and
+ * `showcase` on, slice K2; amended §2.9). Each is "checked" the days ago the sample says. Nobody is named, and no page has a
+ * source or a photo: nothing on it opens outside the preview, and nothing about it is asked of the node.
+ */
+export function sampleLearnPosts(now: number = Date.now()): LearnPost[] {
+    return S.knowledge.map((k) => {
+        const checkedAt = new Date(now - k.checkedDaysAgo * DAY_MS).toISOString();
+        return {
+            id: k.id,
+            type: 'knowledge' as const,
+            category: k.topic,
+            title: t(k.title),
+            description: t(k.body),
+            authorPublicKey: '',
+            authorCallsign: '',
+            createdAt: checkedAt,
+            status: 'active',
+            photos: [],
+            knowledge: {
+                sources: [],
+                place: k.place ? t(k.place) : null,
+                lang: null,
+                checkedAt,
+                outdatedAt: null,
+                outdatedNote: null,
+                helped: k.helped,
+                gathered: false,
+            },
+        };
+    });
+}
 
 /**
  * Example Valley's invitations in the shape InvitePage reads (design §1 row 8, Marty's 16 Oct pick):
@@ -188,7 +224,7 @@ export function sampleDecisions(): DecisionWithTally[] {
         touches: d.touches,
         effect: d.effect,
         subject: d.subject,
-        params: { amount: d.fromPool, subject: d.subject },
+        params: { amount_c: d.fromPool * 100, subject: d.subject },
         franchise: d.franchise,
         status: 'open',
         opensAt: new Date(now - 4 * DAY_MS).toISOString(),
@@ -228,9 +264,9 @@ export function samplePoolVoting(): MyPoolVoting {
     };
 }
 
-/** The Commons pool balance in Beans from Example Valley (640). */
+/** The Commons pool balance from Example Valley (640 Beans), as whole hundredths: what the Decide screen takes (64000). */
 export function sampleCommonsBalance(): number {
-    return S.pool;
+    return S.pool * 100;
 }
 
 /**
@@ -265,7 +301,7 @@ export function CommonsPreview({ enterprises = true, onOpenEnterprise, ...ways }
             <section className="mb-4" data-testid="sample-project">
                 <EnterpriseCard treasury={project} onOpen={onOpenEnterprise} sample />
             </section>
-            <CommonsInfoModal isOpen={commonsInfo} onClose={() => setCommonsInfo(false)} commonsBalance={S.pool} />
+            <CommonsInfoModal isOpen={commonsInfo} onClose={() => setCommonsInfo(false)} commonsBalance={S.pool * 100} />
         </div>
     );
 }
@@ -300,7 +336,7 @@ export function sampleDeals(now: number = Date.now()): SampleDealsResult {
             authorPublicKey: me,
             authorCallsign: S.member,
             acceptedBy: undefined,
-            credits: d.amount,
+            price_c: d.amount * 100,
             photos: [],
             createdAt: at(d.daysAgo),
             category: 'services',
@@ -317,7 +353,7 @@ export function sampleDeals(now: number = Date.now()): SampleDealsResult {
             authorPublicKey: SAMPLE_NEIGHBOUR,
             authorCallsign: d.who,
             acceptedBy: me,
-            credits: d.amount,
+            price_c: d.amount * 100,
             photos: [],
             createdAt: at(d.daysAgo),
             category: 'services',
@@ -337,7 +373,7 @@ export function sampleDeals(now: number = Date.now()): SampleDealsResult {
             buyerCallsign: bought ? S.member : d.who,
             sellerPublicKey: bought ? SAMPLE_NEIGHBOUR : me,
             sellerCallsign: bought ? d.who : S.member,
-            credits: d.amount,
+            amount_c: d.amount * 100,
             createdAt: at(d.daysAgo),
             ratedByBuyer: false,
             ratedBySeller: false,

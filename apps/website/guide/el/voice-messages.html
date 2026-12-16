@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<!-- Generated from packages/beanpool-guide/content/el by packages/beanpool-guide/scripts/build.mjs. Do not edit by hand. -->
+<html lang="el">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Φωνητικά μηνύματα — BeanPool members' guide</title>
+    <meta name="description" content="Ηχογράφησε ένα μήνυμα αντί να το πληκτρολογήσεις, σε συνομιλία με ένα άτομο ή στην κλειδωμένη συνομιλία μιας ομάδας. Πού μπορείς να στείλεις ένα, η ακρόαση, πόσο το κρατά ο διακομιστής και τι μένει ιδιωτικό.">
+    <link rel="canonical" href="https://beanpool.org/guide/el/voice-messages">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="BeanPool">
+    <meta property="og:title" content="Φωνητικά μηνύματα — BeanPool members' guide">
+    <meta property="og:description" content="Ηχογράφησε ένα μήνυμα αντί να το πληκτρολογήσεις, σε συνομιλία με ένα άτομο ή στην κλειδωμένη συνομιλία μιας ομάδας. Πού μπορείς να στείλεις ένα, η ακρόαση, πόσο το κρατά ο διακομιστής και τι μένει ιδιωτικό.">
+    <meta property="og:url" content="https://beanpool.org/guide/el/voice-messages">
+    <meta property="og:image" content="https://beanpool.org/og-image.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="The BeanPool bean logo beside the words BeanPool and Exchange for Communities, Not Commercial Banks">
+    <meta property="og:locale" content="el_GR">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="icon" type="image/png" href="../../favicon.png">
+    <link rel="stylesheet" href="../../fonts/fonts.css">
+    <link rel="stylesheet" href="../../style.css?v=2.5">
+    <style>
+        /* Width only: .legal-content's top margin is what clears the fixed navbar. */
+        .guide { max-width: 760px; }
+        .guide .kicker { color: var(--text-muted); font-size: 0.85rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 0.4rem; }
+        .guide .lede { font-size: 1.1rem; color: var(--text-secondary); margin-bottom: 1.5rem; }
+        .guide h3 { font-family: var(--font-header); color: var(--text-primary); font-size: 1.1rem; margin: 1.4rem 0 0.5rem; }
+        .guide strong { color: var(--text-primary); }
+        .guide .guide-list { list-style: none; padding: 0; margin: 1.5rem 0 0; }
+        .guide .guide-list li { margin: 0 0 0.75rem; }
+        .guide .guide-list a { display: block; padding: 1rem 1.15rem; border: 1px solid var(--border); border-radius: 12px; text-decoration: none; }
+        .guide .guide-list a span { display: block; color: var(--text-secondary); font-size: 0.95rem; margin-top: 0.2rem; }
+        .guide .guide-toc { border: 1px solid var(--border); border-radius: 12px; padding: 0.9rem 1.15rem; margin: 1rem 0 0.5rem; }
+        .guide .guide-toc h2 { margin: 0 0 0.4rem; font-size: 1rem; }
+        .guide .guide-toc ul { margin: 0; padding-left: 1.1rem; }
+        .guide .guide-toc a { display: inline-block; padding: 0.7rem 0; min-height: 48px; box-sizing: border-box; }
+        .guide h2[id], .guide h3[id] { scroll-margin-top: 110px; }
+        .guide .guide-manual, .guide .guide-related { margin-top: 2.5rem; }
+        .guide .guide-foot { margin-top: 2.5rem; padding-top: 1.25rem; border-top: 1px solid var(--border); color: var(--text-muted); font-size: 0.95rem; }
+        .guide-nav .nav-links { gap: 1.25rem; }
+        /* The site hides nav links on phones (the home page has a menu instead); these stay, as 48px targets. */
+        @media (max-width: 768px) { .guide-nav .nav-links a { display: inline-flex !important; align-items: center; min-height: 48px; } }
+        @media (max-width: 480px) {
+            .guide { margin-left: 16px; margin-right: 16px; padding: 1.5rem 1.1rem; }
+            .guide-nav .logo span { display: none; }
+            /* Three links don't fit beside the logo at 320px with large text; the bean logo already goes home. */
+            .guide-nav .nav-inner { padding-left: 16px; padding-right: 16px; }
+            .guide-nav .nav-links a.guide-nav-home { display: none !important; }
+        }
+    </style>
+</head>
+<body>
+    <nav id="navbar" class="guide-nav">
+        <div class="nav-inner">
+            <a href="../../index.html" class="logo"><img src="../../bean.png" alt="BeanPool" style="width: 44px; height: 44px; object-fit: contain; vertical-align: middle; margin-right: 0.2rem;" /> <span>BeanPool</span></a>
+            <div class="nav-links">
+                <a href="../index.html">Members' guide</a>
+                <a href="../../help.html">Help</a>
+                <a href="../../index.html" class="guide-nav-home">Home</a>
+            </div>
+        </div>
+    </nav>
+
+    <main class="legal-content glass-panel guide">
+        <p class="kicker"><a href="../index.html">Members' guide</a> · <a href="../index.html#talk">Συνομιλία</a></p>
+        <h1>Φωνητικά μηνύματα</h1>
+        <p class="lede">Ηχογράφησε ένα μήνυμα αντί να το πληκτρολογήσεις, σε συνομιλία με ένα άτομο ή στην κλειδωμένη συνομιλία μιας ομάδας. Πού μπορείς να στείλεις ένα, η ακρόαση, πόσο το κρατά ο διακομιστής και τι μένει ιδιωτικό.</p>
+        <p class="guide-stale-note">This page is newer in English.</p>
+        <h2>Πού μπορείς να στείλεις ένα</h2>
+        <ul>
+            <li><strong>Σε συνομιλία με ένα άτομο</strong>, όταν είναι πια συνηθισμένη συνομιλία: όχι όσο το πρώτο σου μήνυμα είναι ακόμη αίτημα μηνύματος.</li>
+            <li><strong>Στη συνομιλία μιας ομάδας</strong>, όπου είναι κλειδωμένη από άκρο σε άκρο.</li>
+            <li>Στο κινητό, και στην εφαρμογή ιστού σε Chrome, Edge και Safari.</li>
+        </ul>
+        <p>Τα φωνητικά μηνύματα δεν μπορούν να σταλούν σε συνομιλίες εκδηλώσεων ή εγχειρημάτων (που ο διακομιστής της κοινότητας μπορεί να τις διαβάσει), σε αίτημα μηνύματος, στο φόρουμ ή σε συνομιλία με κάποιον από άλλη κοινότητα. Το μικρόφωνο εμφανίζεται μόνο εκεί που ο διακομιστής της κοινότητάς σου δέχεται φωνητικά μηνύματα: ένας παλιότερος διακομιστής δεν τα δέχεται και τότε δεν υπάρχει μικρόφωνο. Αν αυτό αλλάξει όσο ηχογραφείς, η ηχογράφηση κρατιέται και το πλαίσιο λέει «Αυτή η κοινότητα δεν δέχεται ακόμη φωνητικά μηνύματα. Δεν στάλθηκε τίποτα.»</p>
+        <p>Ένα φωνητικό μήνυμα που σου στέλνουν σε αίτημα μηνύματος εμφανίζεται ως «🎤 Φωνητικό μήνυμα: εμφανίζεται όταν αποδεχτείς». Δεν κατεβαίνει μέχρι να αποδεχτείς.</p>
+        <h2>Ηχογράφηση στο κινητό</h2>
+        <p>Όταν το πλαίσιο είναι άδειο, το κουμπί αποστολής είναι μικρόφωνο.</p>
+        <ul>
+            <li><strong>Κράτα το πατημένο για ηχογράφηση και άφησέ το για αποστολή.</strong> Το μικρόφωνο γίνεται κόκκινο και τρέχει ένα ρολόι όσο ηχογραφείς.</li>
+            <li><strong>Σύρε αριστερά για ακύρωση</strong> («Σύρε για ακύρωση»). Δεν στέλνεται τίποτα.</li>
+            <li><strong>Σύρε πάνω για κλείδωμα</strong> και μπορείς να το αφήσεις. Πάτα στοπ και μετά άκουσέ το, σβήσ’ το με τον κάδο ή στείλ’ το.</li>
+            <li>Μικρότερο από ένα δευτερόλεπτο δεν στέλνει τίποτα και πάνω από το πλαίσιο εμφανίζεται «Κράτα πατημένο για ηχογράφηση».</li>
+            <li>Μια ηχογράφηση μπορεί να διαρκέσει έως 3 λεπτά. Στο 3:00 σταματά μόνη της και περιμένει να τη στείλεις.</li>
+            <li>Με ενεργό αναγνώστη οθόνης ή με κείμενο 1,5 φορές μεγαλύτερο ή περισσότερο, δεν υπάρχει τίποτα να κρατήσεις πατημένο: πάτα για να ξεκινήσεις (<strong>Ηχογράφηση φωνητικού μηνύματος</strong>) και μετά πάτα στοπ.</li>
+        </ul>
+        <p>Την πρώτη φορά, το πάτημα του μικροφώνου μόνο ζητά από το κινητό να αφήσει το BeanPool να το χρησιμοποιεί. Δεν ρωτά ποτέ νωρίτερα. Αν το μικρόφωνο είναι κλειστό για το BeanPool, η εφαρμογή λέει «Το μικρόφωνο είναι κλειστό για το BeanPool» με <strong>Άνοιγμα Ρυθμίσεων</strong>.</p>
+        <p>Η μετάβαση σε άλλη εφαρμογή σταματά μια ηχογράφηση και την κρατά για να τη στείλεις ή να τη σβήσεις: δεν στέλνεται ποτέ από μόνη της. Αν βγεις από τη συνομιλία, μια ηχογράφηση που δεν έχεις στείλει πετιέται. Αν ένα φωνητικό μήνυμα δεν μπορεί να σταλεί, η εφαρμογή λέει «Το φωνητικό μήνυμα δεν στάλθηκε» και κρατά την ηχογράφηση, ώστε να δοκιμάσεις ξανά.</p>
+        <h2>Ηχογράφηση στην εφαρμογή ιστού</h2>
+        <p>Κάνε κλικ στο μικρόφωνο για να ξεκινήσεις και σταμάτα όταν τελειώσεις. Μετά άκουσέ το, σβήσ’ το ή στείλ’ το. Στο πρώτο κλικ ο περιηγητής σε ρωτά αν ο ιστότοπος μπορεί να χρησιμοποιήσει το μικρόφωνο. Αν ο περιηγητής αρνηθεί, η εφαρμογή ιστού λέει «Το μικρόφωνο είναι κλειστό για αυτόν τον ιστότοπο. Επίτρεψέ το στις ρυθμίσεις ιστότοπου του προγράμματος περιήγησης και δοκίμασε ξανά.» Μικρότερο από ένα δευτερόλεπτο δεν στέλνει τίποτα: «Πολύ σύντομο για αποστολή. Ηχογράφησε τουλάχιστον 1 δευτερόλεπτο.»</p>
+        <ul>
+            <li>Το <strong>Firefox</strong> μπορεί να παίξει φωνητικά μηνύματα αλλά δεν μπορεί να τα ηχογραφήσει. Στη θέση τους η εφαρμογή ιστού λέει «Αυτό το πρόγραμμα περιήγησης δεν ηχογραφεί φωνητικά μηνύματα. Το Chrome, το Edge, το Safari και η εφαρμογή για κινητό μπορούν.»</li>
+            <li><strong>Η σελίδα μιας κοινότητας που ανοίγει με απλό http</strong>, όπως σε ένα οικιακό δίκτυο, δεν μπορεί να ηχογραφήσει ούτε αυτή: «Σε αυτή τη διεύθυνση δεν μπορούν να ηχογραφηθούν φωνητικά μηνύματα. Η εφαρμογή για κινητό μπορεί.»</li>
+        </ul>
+        <h2>Ακρόαση</h2>
+        <ul>
+            <li>Πάτα αναπαραγωγή. Σύρε κατά μήκος του κύματος για να μετακινηθείς μέσα του.</li>
+            <li>Το κουμπί ταχύτητας πηγαίνει 1×, 1,5×, 2× και θυμάται την επιλογή σου.</li>
+            <li>Όταν τελειώσει ένα, το αμέσως επόμενο φωνητικό μήνυμα της συνομιλίας παίζει μόνο του, αν δεν είναι δικό σου και δεν το έχεις ακούσει. Παίζει μόνο ένα τη φορά.</li>
+            <li>Στο κινητό παίζει από το ηχείο, ακόμη κι όταν το κινητό είναι σε αθόρυβη λειτουργία. Σταματά όταν βγεις από τη συνομιλία ή περάσεις σε άλλη εφαρμογή. Στην εφαρμογή ιστού σταματά όταν βγεις από τη συνομιλία.</li>
+            <li>Κανείς δεν μαθαίνει ότι άκουσες. Τα δύο μπλε τικ εξακολουθούν να λένε ότι ένα μήνυμα διαβάστηκε.</li>
+        </ul>
+        <p>Στο κινητό, η λίστα των συνομιλιών σου δείχνει «🎤 Φωνητικό μήνυμα»· το ίδιο και μια κάρτα συνομιλίας στην Αρχική και μια παρατιθέμενη απάντηση, και στις δύο εφαρμογές. Μια ειδοποίηση λέει μόνο «Έχετε νέο μήνυμα.» (σε ομάδα, «Νέο μήνυμα σε μία από τις ομάδες σας.»).</p>
+        <p>Τα φωνητικά μηνύματα δεν μπορούν να επεξεργαστούν. Μπορείς να σβήσεις ένα δικό σου, όπως κάθε μήνυμα: δες «Μηνύματα».</p>
+        <p>Αν ένα φωνητικό μήνυμα δεν παίζει, λέει γιατί: «Αυτό το φωνητικό μήνυμα δεν μπορεί να αναπαραχθεί.» (στην εφαρμογή ιστού, «Αυτό το φωνητικό μήνυμα δεν αναπαράγεται σε αυτό το πρόγραμμα περιήγησης.», όταν ο περιηγητής δεν μπορεί να παίξει τον ήχο) ή «Το φωνητικό μήνυμα δεν είναι διαθέσιμο. Πάτα για να δοκιμάσεις ξανά.»</p>
+        <h2>Πόσο καιρό κρατιέται</h2>
+        <p>Ο διακομιστής της κοινότητάς σου κρατά ένα φωνητικό μήνυμα για 30 ημέρες και μετά σβήνει τον ήχο. Το μήνυμα μένει στη συνομιλία.</p>
+        <ul>
+            <li><strong>Στο κινητό</strong>, οι ήχοι που έστειλες ή άκουσες κρατιούνται στο κινητό, έως 200 MB, με τους παλαιότερους να φεύγουν πρώτοι. Ένα φωνητικό μήνυμα που άκουσες εκεί παίζει και μετά τις 30 ημέρες.</li>
+            <li><strong>Στην εφαρμογή ιστού</strong> δεν κρατιέται τίποτα στον περιηγητή. Μετά από 30 ημέρες, και σε ένα κινητό που δεν το έπαιξε ποτέ, το μήνυμα λέει «Αυτό το φωνητικό μήνυμα δεν βρίσκεται πια στον διακομιστή.»</li>
+            <li>Ένα φωνητικό μήνυμα που αναφέρθηκε στη συνομιλία μιας ομάδας κρατιέται για τους συντονιστές όσο η αναφορά περιμένει.</li>
+        </ul>
+        <p>Τα φωνητικά μηνύματα μετράνε στις φωτογραφίες που μπορείς να στείλεις μέσα σε μια μέρα (100 MB τη μέρα, εκτός αν η κοινότητά σου ορίσει άλλο ποσό). Πέρα από αυτό, η εφαρμογή λέει «Μοιράστηκες πολλές φωτογραφίες σήμερα. Δοκίμασε ξανά αύριο.»</p>
+        <h2>Τι μένει ιδιωτικό</h2>
+        <p>Ένα φωνητικό μήνυμα κλειδώνεται στο κινητό ή στον περιηγητή σου πριν σταλεί, με τα ίδια κλειδιά όπως μια φωτογραφία σε εκείνη τη συνομιλία, και υπογράφεται από σένα. Ο διακομιστής της κοινότητάς σου δεν μπορεί να το ακούσει. Ξέρει πόσο μεγάλο είναι, κάτι που δείχνει περίπου πόσο διαρκεί, και ποιος το έστειλε σε ποιον και πότε. Η διάρκειά του και το κύμα του είναι μέσα στο κλείδωμα.</p>
+        <p>Μπορείς να αναφέρεις ένα φωνητικό μήνυμα όπως αναφέρεις οποιοδήποτε μήνυμα (δες «Αναφορά προβλήματος»). Οι συντονιστές της κοινότητάς σου δεν μπορούν ακόμη να παίξουν ένα αναφερμένο φωνητικό μήνυμα στις Ρυθμίσεις: βλέπουν ότι αναφέρθηκε, ποιος το έστειλε και τον λόγο σου.</p>
+        <p>Η διαγραφή του λογαριασμού σου σβήνει από τον διακομιστή της κοινότητάς σου κάθε φωνητικό μήνυμα που έστειλες. Δες «Αποχώρηση ή διαγραφή λογαριασμού».</p>
+        <h2 class="guide-related">Related</h2>
+        <ul class="guide-list">
+            <li><a href="messages.html"><strong>Μηνύματα</strong><span>Έναρξη συνομιλίας, αποστολή φωτογραφιών, απάντηση, αντιδράσεις, επεξεργασία, διαγραφή, σίγαση και τι είναι ιδιωτικό.</span></a></li>
+            <li><a href="groups.html"><strong>Ομάδες</strong><span>Είσοδος σε ομάδα, δημιουργία ομάδας, ομαδικές συνομιλίες, ανοιχτές και κλειστές ομάδες, συντονιστές και επικεφαλής, και επιλογή νέου επικεφαλής.</span></a></li>
+            <li><a href="reporting.html"><strong>Αναφορά προβλήματος</strong><span>Ενημερώστε τους συντονιστές της κοινότητάς σας για μια ανάρτηση, εκδήλωση, ανάρτηση Παλμού, έργο ή εγχείρημα.</span></a></li>
+            <li><a href="notifications.html"><strong>Ειδοποιήσεις</strong><span>Επιλέξτε ποιες ειδοποιήσεις φτάνουν στο τηλέφωνό σας και πότε σας υπενθυμίζουν οι εκδηλώσεις.</span></a></li>
+            <li><a href="privacy.html"><strong>Το απόρρητό σου</strong><span>Τι μπορούν να δουν οι άλλοι για εσάς και οι ρυθμίσεις που το ελέγχουν.</span></a></li>
+            <li><a href="forum.html"><strong>Το φόρουμ</strong><span>Θέματα με τίτλο και απαντήσεις από κάτω, σε ενότητες, για τα μέλη της κοινότητάς σου. Πού βρίσκεται, πώς δημοσιεύεις, το πρώτο θέμα ενός νέου μέλους στην παγκόσμια κοινότητα, πώς παρακολουθείς ένα θέμα και ποιος μπορεί να το διαβάσει.</span></a></li>
+        </ul>
+        <p class="guide-foot">The same guide is in the BeanPool app, and works there without a connection: open Settings, then "Help &amp; how it works" under BeanPool. Every other rule, guide and manual is in the <a href="../../help.html">Help Centre</a>. Guide version 9.</p>
+    </main>
+</body>
+</html>

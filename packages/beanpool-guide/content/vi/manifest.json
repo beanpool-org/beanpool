@@ -46,8 +46,8 @@
         "sourceHash": "460b3a7da007b7af"
       },
       "summary": {
-        "text": "Tin nhắn, nhóm và các đoạn chat, mọi người và bạn bè, chat sự kiện, tắt thông báo, nhắc đến và khóa đã đổi.",
-        "sourceHash": "e680a96492c72e47"
+        "text": "Tin nhắn, tin nhắn thoại, diễn đàn, nhóm và các đoạn chat của nhóm, mọi người và bạn bè, danh bạ riêng của bạn, người ở cộng đồng khác, chat sự kiện, tắt thông báo, nhắc đến và khóa đã đổi.",
+        "sourceHash": "b65b2bfc90637c9f"
       }
     },
     "pulse": {
@@ -56,8 +56,8 @@
         "sourceHash": "f7a403c6cdf31e72"
       },
       "summary": {
-        "text": "Những gì hàng xóm chia sẻ, video Tìm hiểu và thêm các kênh của riêng bạn.",
-        "sourceHash": "9ab06ad52ef86462"
+        "text": "Những gì hàng xóm chia sẻ, các video Cách thức hoạt động và thêm các kênh của riêng bạn.",
+        "sourceHash": "29429fdc78b1185c"
       }
     },
     "commons": {
@@ -66,8 +66,8 @@
         "sourceHash": "6aa9f1a43424d37b"
       },
       "summary": {
-        "text": "Quyết định và bỏ phiếu, đậu chung, các nhóm, dự án cộng đồng và người quản lý. Thăm dò và sự kiện cũng có ở đây; bạn tìm thấy chúng trong Chợ.",
-        "sourceHash": "bd9454f4374e35ae"
+        "text": "Quyết định và bỏ phiếu, đậu chung, các nhóm, dự án cộng đồng và người quản lý, cùng Tri thức địa phương trong Tìm hiểu. Thăm dò và sự kiện cũng có ở đây; bạn tìm thấy chúng trong Chợ.",
+        "sourceHash": "a3c8efef442da129"
       }
     },
     "ledger": {
@@ -358,7 +358,7 @@
         "sourceHash": "04d7b48339271ea6"
       },
       "summary": {
-        "text": "Bắt đầu cuộc trò chuyện, gửi ảnh, trả lời, thả cảm xúc, chỉnh sửa, xóa, tắt thông báo và tính riêng tư.",
+        "text": "Bắt đầu cuộc trò chuyện, gửi tin nhắn và ảnh, trả lời, thả cảm xúc, chỉnh sửa, xóa, tắt thông báo và tính riêng tư.",
         "sourceHash": "d97a6ef5d498fdde"
       },
       "help": {
@@ -430,8 +430,8 @@
         "sourceHash": "79c7dc48aa148094"
       },
       "summary": {
-        "text": "Tại sao đoạn chat ngừng gửi tin, cách kiểm tra mã khóa với người đó và khi nào nên tiếp tục.",
-        "sourceHash": "c7a3e58ca019f963"
+        "text": "Ý nghĩa của dòng màu xám về khóa đã thay đổi, cách kiểm tra mã khóa với người đó và tác dụng của Đánh dấu đã xác minh.",
+        "sourceHash": "d59b33d9c938fae5"
       }
     },
     "the-pulse": {
@@ -450,8 +450,8 @@
     },
     "learn": {
       "title": {
-        "text": "Mục Tìm hiểu",
-        "sourceHash": "498e66e5947ca0c3"
+        "text": "Video cách thức hoạt động",
+        "sourceHash": "1f36f957425f7090"
       },
       "summary": {
         "text": "Các video ngắn về BeanPool và các trang hướng dẫn đi kèm.",
@@ -674,8 +674,8 @@
         "sourceHash": "59274c49ac87bb2f"
       },
       "summary": {
-        "text": "Báo cho kiểm duyệt viên cộng đồng về bài đăng, sự kiện, bài đăng Nhịp đập hoặc dự án.",
-        "sourceHash": "4b773ef8eef237fa"
+        "text": "Báo cho điều hành viên cộng đồng về một bài đăng, sự kiện, bài đăng Nhịp đập, dự án, doanh nghiệp, tin nhắn trong chat hoặc bài trong diễn đàn.",
+        "sourceHash": "776b105137480ade"
       }
     },
     "notifications": {
@@ -684,8 +684,8 @@
         "sourceHash": "788011833a5a0f22"
       },
       "summary": {
-        "text": "Chọn thông báo gửi đến điện thoại của bạn và thời điểm sự kiện nhắc nhở.",
-        "sourceHash": "70c8aa586befc843"
+        "text": "Chọn thông báo gửi đến điện thoại hoặc trình duyệt của bạn và thời điểm sự kiện nhắc nhở.",
+        "sourceHash": "c5a783869bd5981b"
       },
       "help": {
         "text": "Chọn thông báo gửi đến bạn và thời điểm sự kiện nhắc nhở bạn.",
@@ -762,6 +762,82 @@
       "help": {
         "text": "Các Chia sẻ của bạn dưới một cái tên. Đặt tên, cho biết đó là loại gì, tạm đóng hoặc đóng hẳn.",
         "sourceHash": "129a28e32f7e3d56"
+      }
+    },
+    "forum": {
+      "title": {
+        "text": "Diễn đàn",
+        "sourceHash": "b82e3eeaaa246390"
+      },
+      "summary": {
+        "text": "Các chủ đề có tiêu đề và trả lời bên dưới, chia theo mục, dành cho thành viên cộng đồng của bạn. Diễn đàn ở đâu, cách đăng bài, chủ đề đầu tiên của người mới ở cộng đồng toàn cầu, theo dõi một chủ đề và ai đọc được.",
+        "sourceHash": "584d9e9d8e32ba45"
+      },
+      "help": {
+        "text": "Chủ đề và trả lời cho cộng đồng của bạn. Chạm Diễn đàn ở đầu Chat. Máy chủ giữ nội dung: diễn đàn không bị khóa như chat với một người.",
+        "sourceHash": "4c2967ddbdd326d2"
+      }
+    },
+    "voice-messages": {
+      "title": {
+        "text": "Tin nhắn thoại",
+        "sourceHash": "45a7e7b9cb445ce8"
+      },
+      "summary": {
+        "text": "Ghi âm một tin nhắn thay vì gõ, trong chat với một người hoặc chat nhóm được khóa. Nơi bạn gửi được, nghe, máy chủ giữ bao lâu, và điều gì vẫn riêng tư.",
+        "sourceHash": "1d56fd61c4d9e5e8"
+      },
+      "help": {
+        "text": "Giữ micro để ghi âm và thả ra để gửi. Vuốt sang trái để hủy, lên trên để khóa. Tối đa 3 phút. Máy chủ giữ 30 ngày.",
+        "sourceHash": "a4c99f83c66ae115"
+      }
+    },
+    "contacts": {
+      "title": {
+        "text": "Danh bạ riêng của bạn",
+        "sourceHash": "8187a0790a1ec762"
+      },
+      "summary": {
+        "text": "Một danh bạ chỉ mình bạn mở được, trên mọi điện thoại hay trình duyệt và trong mọi cộng đồng bạn tham gia. Cách đưa mọi người vào, mời họ, và những gì máy chủ của cộng đồng bạn thấy được và không thấy được.",
+        "sourceHash": "d6797ae4be69456a"
+      },
+      "help": {
+        "text": "Danh bạ riêng của bạn. Chỉ bạn mở được danh sách. Đưa người từ điện thoại hoặc tệp danh bạ vào, thêm ai đó thủ công, hoặc mời họ.",
+        "sourceHash": "783e4da3badc2f05"
+      }
+    },
+    "other-communities": {
+      "title": {
+        "text": "Người ở cộng đồng khác",
+        "sourceHash": "c533e8a22b0abbe0"
+      },
+      "summary": {
+        "text": "Nhắn tin cho một người thuộc cộng đồng khác. Thẻ địa chỉ của bạn, các công tắc cho phép người khác liên lạc với bạn, tìm một người theo đúng tên của họ, và mỗi cộng đồng lưu giữ những gì.",
+        "sourceHash": "24c9f4e6e21e24a2"
+      },
+      "help": {
+        "text": "Cho xem thẻ địa chỉ của bạn, hoặc tìm một người theo đúng tên nếu họ đã đồng ý. Tin nhắn đầu tiên của họ là một yêu cầu: bạn chọn có chấp nhận hay không.",
+        "sourceHash": "bd5e7fc4314d034a"
+      }
+    },
+    "bills": {
+      "title": {
+        "text": "Hóa đơn",
+        "sourceHash": "245ad028f7d23252"
+      },
+      "summary": {
+        "text": "Nhờ ai đó trả đậu cho bạn vì một việc gì đó. Hóa đơn không tự trả; người nhận tự quyết định có trả hay không. Hiện tại, hóa đơn có thể đi kèm một lời mời.",
+        "sourceHash": "18291f51ed018672"
+      }
+    },
+    "local-knowledge": {
+      "title": {
+        "text": "Tri thức địa phương",
+        "sourceHash": "6157fb64436aa56a"
+      },
+      "summary": {
+        "text": "Tìm hiểu, kệ sách của cộng đồng bạn về những điều đáng biết: tìm một trang, đề xuất một trang, giữ cho trang luôn đúng, và cách chủ sở hữu hoặc quản trị viên kiểm tra từng trang.",
+        "sourceHash": "dac9ca5ca0ffb474"
       }
     }
   }

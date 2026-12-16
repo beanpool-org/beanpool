@@ -10,10 +10,19 @@
  */
 
 import { offerNeedSubmit } from '../lib/offer-need-submit';
-import { placelessListingNote, looksLikeStreetAddress, PLACE_WORDS, pollOtherLines } from '@beanpool/core';
-import { copyPriceLine, eventCopyOf } from '@beanpool/core';
+import { placelessListingNote, looksLikeStreetAddress, PLACE_WORDS, POLL_DAYS_DEFAULT, pollOtherLines, pollWeekGroupNote, pollWeekNotice, type PollDays } from '@beanpool/core';
+import { POST_TYPE_LINES, upperCase, feeOf, formatHundredths, parseHundredths } from '@beanpool/core';
+import { photoFocusByPhoto, photoFocusForPhotos, storedPhotoFocus, type PhotoFocus } from '@beanpool/core';
+import { PhotoFocusDialog } from '../components/PhotoFocusDialog';
+import { cardObjectPosition, usePhotoFocusByPhoto } from '../lib/photo-focus';
+import { carryTotalToEach, isPriceUnit, perItemCreateFields, perItemFeeLine, perItemLines, priceUnitsOffered, type PerItemField, type PriceUnit } from '@beanpool/core';
+import { PerItemFields } from '../components/PerItemFields';
+import { CashAlsoNeededField, ListingReachField, RepeatableField } from '../components/ListingFormFields';
 import { useMyArea, useNearbyLimits } from '../lib/member-area';
-import { useEffect, useLayoutEffect, useRef, useState, useCallback, useMemo } from 'react';
+import { useLearn } from '../lib/learn';
+import { usePollNextStart } from '../lib/poll-week';
+import { usePollDayChoices } from '../lib/poll-length';
+import { useEffect, useLayoutEffect, useRef, useState, useCallback, useMemo, type CSSProperties, type KeyboardEvent as ReactKeyboardEvent } from 'react';
 import type { BeanPoolIdentity } from '../lib/identity';
 import L from 'leaflet';
 import 'leaflet/dist/leaflet.css';
@@ -38,42 +47,52 @@ import { changeMyShop, readMyShop, shopTakesOffers, shopToggleState, type ShopTo
 import { haversineDistance, loadRadiusSettings } from '../lib/geo';
 import { nearRead, nearParams, listingDistanceKm, readNearestInCircle } from '../lib/listings-near';
 import { standingFromRefusal } from '../lib/standing-refusal';
-import { MARKETPLACE_CATEGORIES, MARKETPLACE_CATEGORIES_BY_ID, POST_TYPE_COLORS } from '../lib/marketplace';
+import { MARKETPLACE_CATEGORIES, MARKETPLACE_CATEGORIES_BY_ID, POST_TYPE_COLORS, openListingLabel } from '../lib/marketplace';
+import { clusterIcon, elderHaloHtml } from '../lib/map-pin-style';
 import { loadEnabledPeers } from '../lib/peer-prefs';
 import { CommonsInfoModal } from '../components/CommonsInfoModal';
 import { ProfileGateModal } from '../components/ProfileGateModal';
 import { TagPicker } from '../components/TagPicker';
 import { getProfileStatus, type ProfileStatus } from '../lib/profile-status';
-import { TIER_WORDS } from '../lib/trust-tier';
 import { getBlockedUsers, onBlocklistUpdated } from '../lib/blocklist';
 import { withJitter } from '../lib/jitter';
 import { onSyncActivity } from '../lib/sync';
 import {
     onLivePostChange, registerLivePostTie, heldPostTie, applyLivePostChange, liveChangeMark, replayLiveChanges, postFitsList,
 } from '../lib/live-posts';
-import { ImageLightbox } from '../components/ImageLightbox';
-import { MapCalendar } from '../components/MapCalendar';
+import { MapCalendar, CARD_STOPS_AT_CALENDAR_CLASS, CHIPS_STOP_AT_CALENDAR_CLASS, calendarPanelWidth } from '../components/MapCalendar';
+import { ScrollHintRow } from '../components/ScrollHintRow';
 import { MapStackList } from '../components/MapStackList';
 import { bubblesOnMap, planBubbleTap, stackPins, stackPinFromPost, type StackPin } from '../lib/map-stack';
 import { EventCard } from '../components/EventCard';
+import { MarketplaceCard } from '../components/MarketplaceCard';
+import { CategoryTile } from '../components/CategoryTile';
+import { CARD_INK, LIST_PHOTO, LIST_PHOTO_FILL, LIST_TEXT, LIST_TYPE, POP_UP, POP_UP_CLOSE, POP_UP_CLOSE_DOT, POP_UP_CLOSE_ROOM, chip, listCard } from '../components/market-card-shell';
 import { Sentence } from '../components/Sentence';
-import { approximateLocation, listPhotoUrl, tierForCredit, type AddressResult } from '@beanpool/core';
+import { approximateLocation, tierForCredit, type AddressResult } from '@beanpool/core';
+import { ListPhoto } from '../components/ListPhoto';
 import { AddressSearch } from '../components/AddressSearch';
 import { NewAccountCard } from '../components/NewAccountCard';
 import { nodeRefusal, PROBATION_LIMIT, type NodeRefusal } from '../lib/node-refusal';
+import { giftSheetFor, giftThanksFor } from '../lib/gift-moment';
+import { dropComposerPost, keepComposerPost, keptPostClosed, keptPostHasWords, keptPostPrint, readComposerPost, type KeptPost } from '../lib/composer-draft';
 import { composerVisitorNote, visitorsSeeListings } from '../lib/visitor-lobby';
 import { communityInfoOnce } from '../lib/visitor-lobby-gate';
 import { ShowOnGlobalTick, TakeQuestionsTick, showEventOnGlobal, useTakeQuestionsTick } from '../components/ShowOnGlobalRow';
-import { marked, treasuriesFallback, useCommunityInfo, useFeatureMode, useReadsOwn } from '../lib/features';
+import { marked, useCommunityInfo, useFeatureMode, useReadsOwn } from '../lib/features';
 import { LocalCommunityLine } from '../components/LocalCommunityMark';
 import { PricingGuideModal } from '../components/PricingGuideModal';
+import { PhotosLeftOut, pickedPostPhotos, usePhotosLeftOut } from '../components/PostPhotoPicker';
 import type { ComposerDraft } from '../tools/builder';
+import { linkForumThing } from '../lib/forum';
 import { LOCAL_COMMUNITY_LINES, postRulesFor } from '@beanpool/core';
+import { marketPinMatchesFilter, visibleEventPins as filterEventPins, mapFiltersActive, type MapTypeFilter, type MapFilterState } from '@beanpool/core';
+import { MAP_CATEGORY_CHIPS, MAP_EVENT_WINDOWS, MAP_TYPE_PILLS, mapCategoryChipLabel } from '../lib/map-filters';
 import { MAP_TAP_CAP_ZOOM, STACK_LIST_CLOSED, areaRingLeafletStyle, settleMapStop, stackDropped, stackHeading, stackLift, stackRestWatch, stackShut, stackTapped, type MapFrame, type StackListState } from '@beanpool/core';
 import {
-    CLIENT_POST_TYPES, EVENT_WINDOWS, buildEventCopy, eventEditBlockedReason, eventEditForm, eventEditNotifies, eventEditPayload, formatDistance,
+    CLIENT_POST_TYPES, buildEventCopy, eventEditBlockedReason, eventEditForm, eventEditNotifies, eventEditPayload, formatDistance,
     eventRepeatCreate, parseCopyEventContext, withMovedFromLine,
-    eventInWindow, formatEventWhen, isEventHostView, isEventOpen, type EventEditForm, type EventWindow,
+    eventInWindow, formatEventWhen, isEventHostView, type EventEditForm, type EventWindow,
     hostLetsInLabel, hostLetsInHint, hostLetsInOffWarning, hostLetsInDefault, privateNoteHelper,
 } from '../lib/events';
 
@@ -187,13 +206,21 @@ function visibleMapFrame(map: L.Map): MapFrame {
     return { width: x, height: y - nav };
 }
 
+/** A Need as the member typed it, kept while an Offer is written in its place (the Need door, DESIGN-credit-unlock-offer-fable.md §2.7). */
+interface NeedAside {
+    title: string; description: string; category: string; tags: string[]; freeTags: string[]; credits: string; priceType: PriceUnit;
+    repeatable: boolean; cashAlsoNeeded: boolean; reach: PostReach; reachPeers: string[]; photos: string[]; focus: unknown;
+    audienceScope: 'public' | 'group'; targetGroupId: string; topic: string | null;
+    lat: number | null; lng: number | null; approximate: boolean; exact: { lat: number; lng: number } | null;
+}
+
 interface Props {
     /** Null for a visitor to the global lobby (`visitor`), who has no key at all. */
     identity: BeanPoolIdentity | null;
     openNewPost?: boolean;
     initialGroupId?: string;
-    /** The kind the composer opens on when `openNewPost` comes from Commons' Start something (Poll, Event); else Need. */
-    initialPostType?: 'poll' | 'event';
+    /** The kind the composer opens on when `openNewPost` comes from Commons' Start something (Poll, Event) or First steps (Need); else Need. */
+    initialPostType?: 'poll' | 'event' | 'need' | 'offer';
     onOpenNewPostHandled?: () => void;
     /**
      * A tool's offer or need door (scratch/tools/DESIGN-tool-template-fable.md §1.4, T0.3): the composer opens with the
@@ -257,7 +284,6 @@ export function MapPage({ identity, openNewPost, initialGroupId, initialPostType
      * layer of its own).
      */
     const markersRef = useRef<L.LayerGroup | null>(null);
-    const eventChipsRef = useRef<HTMLDivElement | null>(null);
     const userMarkerRef = useRef<L.Marker | null>(null);
     const radiusCircleRef = useRef<L.Circle | null>(null);
 
@@ -271,6 +297,8 @@ export function MapPage({ identity, openNewPost, initialGroupId, initialPostType
     const [showCommonsInfo, setShowCommonsInfo] = useState(false);
     const [showPricingGuide, setShowPricingGuide] = useState(false);
     const [newPostType, setNewPostType] = useState<'offer' | 'need' | 'poll' | 'event'>('need');
+    // The New Post panel's fifth button, Local knowledge, shows only where Learn is on here (slice K4): asked once a member opens it.
+    const learnLive = useLearn(!!identity && !visitor && showNewPost).mode === 'live';
     // Events (docs/events-on-the-map.md §3). Start and end hold <input type="datetime-local"> values.
     const [eventStart, setEventStart] = useState('');
     const [eventEnd, setEventEnd] = useState('');
@@ -282,6 +310,11 @@ export function MapPage({ identity, openNewPost, initialGroupId, initialPostType
     // "Only people I let in see the note and chat" (DESIGN-global-member-privacy-fable.md §2.2): null until the host touches
     // it, so the node's default (ticked where anyone can join in a minute) holds even when its info arrives late.
     const [eventHostLetsInChoice, setEventHostLetsIn] = useState<boolean | null>(null);
+    // The post's pin and its preview marker. Above the kept post (below), which keeps the pin with the words.
+    const [postLat, setPostLat] = useState<number | null>(null);
+    const [postLng, setPostLng] = useState<number | null>(null);
+    const [pinDropMode, setPinDropMode] = useState(false);
+    const pinDropMarkerRef = useRef<L.Marker | null>(null);
     const [postApproximate, setPostApproximate] = useState(false);
     // The spot a new pin was placed at, kept while the pin shows Approximate, so the member can still choose it.
     const exactPinRef = useRef<{ lat: number; lng: number } | null>(null);
@@ -300,13 +333,55 @@ export function MapPage({ identity, openNewPost, initialGroupId, initialPostType
     const [keeperOf, setKeeperOf] = useState<string[]>([]);
     const [keeperNames, setKeeperNames] = useState<Record<string, string>>({});
     const [eventWindow, setEventWindow] = useState<EventWindow>('all');
+    // The phone's filter (apps/native map.tsx): the type pills, a category under Offers / Needs / All, the date chips under Events.
+    // The category and the date window are remembered across type switches and each only filters while its row shows
+    // (@beanpool/core map-type-filter.ts).
+    const [mapType, setMapType] = useState<MapTypeFilter>('all');
+    const [mapCategory, setMapCategory] = useState('all');
+    const [categoryOpen, setCategoryOpen] = useState(false);
+    const mapFilterState: MapFilterState<EventWindow> = { type: mapType, category: mapCategory, eventWindow };
+    // The filter bar's height, measured, so the notes about where the pins were read from sit under it (two rows, and more at large text).
+    const filterBarRef = useRef<HTMLDivElement | null>(null);
+    const [filterH, setFilterH] = useState(0);
+    // Offers and All fill with the brand green, Needs with the action orange: the phone's pill colours, from the central tokens.
+    const categoryFill = mapType === 'needs' ? 'bg-bp-action-fill text-bp-action-on' : 'bg-bp-commit-fill text-bp-commit-on';
+    function selectMapType(type: MapTypeFilter) {
+        setMapType(type);
+        setCategoryOpen(false);
+        setPreviewPost(null);
+        // Events brings its pins into view below the rows, as a date chip does (events round 2, B2).
+        if (type === 'events') fitEventPins(eventWindow);
+    }
+    function clearMapFilters() {
+        setMapType('all');
+        setMapCategory('all');
+        setEventWindow('all');
+        setCategoryOpen(false);
+    }
+    useLayoutEffect(() => {
+        const el = filterBarRef.current;
+        if (!el) { setFilterH(0); return; }
+        const measure = () => setFilterH(Math.round(el.getBoundingClientRect().height));
+        measure();
+        if (typeof ResizeObserver === 'undefined') return;
+        const watch = new ResizeObserver(measure);
+        watch.observe(el);
+        return () => watch.disconnect();
+    }, [showNewPost]);
+    // Escape folds the category panel away.
+    useEffect(() => {
+        if (!categoryOpen) return;
+        const onKey = (e: globalThis.KeyboardEvent) => { if (e.key === 'Escape') setCategoryOpen(false); };
+        window.addEventListener('keydown', onKey);
+        return () => window.removeEventListener('keydown', onKey);
+    }, [categoryOpen]);
     /** True while the event form holds a copy of an existing event, so the form can say what did not come with it. */
     const [eventIsCopy, setEventIsCopy] = useState(false);
     /** Non-null while the event form is editing an existing event: its id and the form as it was opened. */
     const [eventEdit, setEventEdit] = useState<{ id: string; before: EventEditForm } | null>(null);
     const [userLocation, setUserLocation] = useState<{ lat: number; lng: number } | null>(null);
     const [pollOptions, setPollOptions] = useState<string[]>(['', '']);
-    const [pollDurationDays, setPollDurationDays] = useState<3 | 7 | 14>(7);
+    const [pollDurationDays, setPollDurationDays] = useState<PollDays>(POLL_DAYS_DEFAULT);
     // Polls are anonymous unless their creator makes them an open vote, fixed once someone votes (2026-09-28).
     const [pollOpenVote, setPollOpenVote] = useState(false);
     // A typed Other, off unless the maker asks, and offered only where the node says it can (@beanpool/core poll-other).
@@ -317,6 +392,16 @@ export function MapPage({ identity, openNewPost, initialGroupId, initialPostType
     const nearbyLimits = useNearbyLimits(!!identity && showNewPost && newPostType === 'poll');
     const pollAuthorArea = useMyArea(showNewPost && newPostType === 'poll' && nearbyLimits !== null);
     const pollPlacelessNote = placelessListingNote(nearbyLimits !== null, pollAuthorArea);
+    // A member starts one poll a week for the whole community: asked each time the Poll choice is open, so a member who can't yet
+    // reads the day in place of the form (nothing is held back while it is asked, or where the node can't say; the node checks at
+    // Create). A poll for one of the member's groups is not held to the week, so the notice stands only while the audience is
+    // Everyone, and says a group is still open to them. `pollWeekHolds` is that: it replaces the fields and the Create button.
+    const pollWaitUntil = usePollNextStart(!!identity && showNewPost && newPostType === 'poll');
+    const pollWeekHolds = newPostType === 'poll' && pollWaitUntil !== null && audienceScope === 'public';
+    // 3, 7 and 14 days for every member; 30 and 90 for an owner or an admin (@beanpool/core poll-length), read the way the other owner
+    // controls are. A length the form no longer offers (the role was lost between two openings) falls back to the default.
+    const pollDayChoices = usePollDayChoices(!!identity && showNewPost && newPostType === 'poll');
+    const pollDays: PollDays = pollDayChoices.includes(pollDurationDays) ? pollDurationDays : POLL_DAYS_DEFAULT;
     const [newPostCategory, setNewPostCategory] = useState('general');
     const [newPostTags, setNewPostTags] = useState<string[]>([]);
     const [newPostFreeTags, setNewPostFreeTags] = useState<string[]>([]);
@@ -332,13 +417,25 @@ export function MapPage({ identity, openNewPost, initialGroupId, initialPostType
     // Beans are off (the global node) a Need needs no Offer first and no photo, and no post waits for a profile photo.
     // Until the node's info arrives, the local rules stand.
     const nodeInfo = useCommunityInfo(!visitor);
-    const postRules = postRulesFor((nodeInfo?.features as { beans?: unknown } | undefined)?.beans !== false);
+    const beansHere = (nodeInfo?.features as { beans?: unknown } | undefined)?.beans !== false;
+    const postRules = postRulesFor(beansHere);
     const openMembership = hostLetsInDefault(nodeInfo?.features as { openMembership?: boolean } | undefined);
     // Read by the map's tap handler, which is bound once per pin-drop mode.
     const openMembershipRef = useRef(openMembership);
     openMembershipRef.current = openMembership;
     const eventHostLetsIn = eventHostLetsInChoice ?? openMembership;
-    const [newPostPriceType, setNewPostPriceType] = useState<'fixed' | 'hourly' | 'daily' | 'weekly' | 'monthly'>('fixed');
+    const [newPostPriceType, setNewPostPriceType] = useState<PriceUnit>('fixed');
+    // A price for each one (DESIGN-per-item-price-fable.md §2.4): how many the seller has, and the optional price for all of them.
+    const [newPostItemCount, setNewPostItemCount] = useState('');
+    const [newPostItemLot, setNewPostItemLot] = useState('');
+    /** The box a refusal of the two above is about, with its sentence under it. */
+    const [itemRefusal, setItemRefusal] = useState<{ field: PerItemField; text: string } | null>(null);
+    const newPostPriceRef = useRef<HTMLInputElement>(null);
+    // The units the list offers: Each (right after Total) only on an Offer and only once the node says it takes them up;
+    // per year and per kilo only where the node's features answer says `priceUnitsKgYear`.
+    const postUnits = priceUnitsOffered(nodeInfo?.features, newPostType);
+    const postUnit: PriceUnit = postUnits.includes(newPostPriceType) ? newPostPriceType : 'fixed';
+    const eachChosen = !priceMarked && postUnit === 'each';
     const [newPostRepeatable, setNewPostRepeatable] = useState(false);
     const [newPostCashAlsoNeeded, setNewPostCashAlsoNeeded] = useState(false);  // #108
     // #143 step 4 — per-listing reach. 'local' is the default and stays the default.
@@ -350,9 +447,253 @@ export function MapPage({ identity, openNewPost, initialGroupId, initialPostType
     const [newPostReachPeers, setNewPostReachPeers] = useState<string[]>([]);
     const [reachablePeerList, setReachablePeerList] = useState<ReachablePeer[]>([]);
     const [newPostPhotos, setNewPostPhotos] = useState<string[]>([]);
+    // The photo box's helping line, for a form opened from one of the ideas (ComposerDraft photoHint, D5); none otherwise.
+    const [newPostPhotoHint, setNewPostPhotoHint] = useState<string | null>(null);
+    // Each photo's focus, the part its card keeps (core photo-focus.ts): held by the photo itself, so it goes wherever that photo
+    // goes in newPostPhotos (taken off, several picked at once, the list put in whole), and the Adjust dialog opens on the photo,
+    // not its place. And the focus an event edit opened with, to send only a change.
+    const newPostFocus = usePhotoFocusByPhoto();
+    const { resetFrom: resetNewPostFocus } = newPostFocus;
+    const eventFocusFrom = useRef<string | null>(null);
+    // The form's photos cleared (a post made, a form reset): their focus goes with them.
+    useEffect(() => { if (newPostPhotos.length === 0) resetNewPostFocus([]); }, [newPostPhotos.length, resetNewPostFocus]);
+    const [photosLeftOut, notePhotosLeftOut] = usePhotosLeftOut(newPostPhotos.length);
     const [composerShop, setComposerShop] = useState<ShopToggleState>({ kind: 'hidden' });
     const [composerInShop, setComposerInShop] = useState(false);
     const cancelDraftShopRef = useRef<(() => void) | null>(null);
+    // Make this a Need (forum slice F9): the topic the draft came from, so the listing it makes is linked there once posted.
+    // Held only from that draft to its post: any other way the composer opens or closes lets go of it.
+    const draftTopicRef = useRef<string | null>(null);
+    // One-shot (round 2, #3252 finding 1): every way the composer closes lets go of the topic, here in one place: the ✕, a
+    // Poll or an Event posted from the topic's draft, a refusal's close. The listing's own post reads it before it closes.
+    // Declared above the openDraft effect, so on a first render with a draft this clears first and the draft's topic stays.
+    // The unfinished post kept in this browser (below) carries the topic, so a Need from a topic that waits while the page is
+    // gone ("See my Offer" leaves the Map) is still linked once it posts: a composer closed lets the kept topic go too, and
+    // the kept pin, as every close takes the pin off the map (the ✕). Only a close: the page mounting shut keeps them, for
+    // the kept post read just below. And only the topic and pin of a post the form held: a kept post a door left outside the
+    // form (`keptAside`, below) keeps its own (invariant A).
+    const composerWasOpen = useRef(false);
+    useEffect(() => {
+        if (showNewPost) { composerWasOpen.current = true; return; }
+        draftTopicRef.current = null;
+        // Closed with a door's question still open (D, below): the kept post goes back to wait outside the form, as it was,
+        // its topic too, as the phone's Cancel leaves its draft; the next + or visit brings it back.
+        const asking = kindAskRef.current;
+        if (asking) setKindAsk(null);
+        if (!composerWasOpen.current) return;
+        composerWasOpen.current = false;
+        if (keptAside.current) return;
+        if (asking) { setKeptAside(); return; }
+        const pending = keptPending.current;
+        if (pending) keptPending.current = { ...pending, post: { ...pending.post, topic: null, pin: null } };
+        if (identity?.publicKey) keptPostClosed(identity.publicKey);
+    }, [showNewPost, identity?.publicKey]);
+    // The Need door (DESIGN-credit-unlock-offer-fable.md §2.7, "What they typed is kept"; the phone's FO3 the same): the Need the
+    // node refused for the gift, as typed, set aside while an Offer from the gift's ideas is written in this same composer
+    // (`offering`), and put back once that Offer posts. Let go of when the composer closes, a Need posts, or anything but an
+    // Offer opens in it.
+    const needAsideRef = useRef<{ need: NeedAside; offering: boolean } | null>(null);
+    useEffect(() => { if (!showNewPost) needAsideRef.current = null; }, [showNewPost]);
+    // The unfinished Offer or Need kept in this browser (lib/composer-draft.ts; DESIGN-credit-unlock-offer-fable.md §2.6, the
+    // phone's draft the same): leaving the Map tab unmounts this page, so what was typed is put back as the page mounts,
+    // and the composer says "Unfinished post · Start fresh" over it (`resumed`) until it goes up, starts fresh or another
+    // post is put in its place.
+    //
+    // THE KEPT POST AND THE DOORS (review of #3435, round 2: the class, not its two cases). Every door that opens the
+    // composer meets the kept post in doorMeetsKeptPost (below): the page's + (openFromPlus), another tab's openNewPost (the
+    // Market's + ADD POST and Home's first post and first Offer, `map-post`; `map-post-need`, `-offer`, `-event`, `-poll`;
+    // a bill's Post an Offer; a group's post here), the calendar's Start an event, and an event's Copy and Edit.
+    //  A. The kept post goes back into the form when the door asks for no kind, or for the kept post's own kind, and not
+    //     for a group (and asks first for the other of Offer and Need: D). Otherwise (an event, a poll, a group, an event's
+    //     Copy or Edit, the calendar's Start an event) it stays kept, untouched (words, photos, topic), outside the form
+    //     (`keptAside`), and comes back on the next plain + or the next visit. An event or a poll never takes its words, and
+    //     a Copy's or an Edit's words are the event's: the ✕ drops them, so the next + brings the kept post back.
+    //  B. When the kept post does go back in, its topic stays with it through every door: a door lets a topic go only when
+    //     the form doesn't hold the kept post (`formKept`).
+    //  C. The Offer posted from the gift's ideas over a Need set aside is never linked to the topic: the topic goes with the
+    //     Need (needNow / putNeedBack), never with the Offer.
+    //  D. A door that asks for an Offer over a kept Need, or a Need over a kept Offer (a bill's Post an Offer, the ideas'
+    //     Something else, Home's first Need, `map-post-offer` / `-need`, and the form's own Offer and Need over a kept post
+    //     waiting outside a blank form), asks as the phone does (new-listing.tsx:551-560, "Unfinished post"): the form holds
+    //     the kept post, its own kind and words, under the question. Continue keeps it as it is; Start fresh empties the
+    //     form on the door's kind, and only then does the kept post go. Typed into before a choice, it is still the kept
+    //     post; closed with the question open, it goes back to wait outside the form, as it was.
+    // As the page mounts the kept post is put in first, then the door App opened the page with has its say (the openNewPost
+    // effect below), in the same render, so a door that doesn't take it never shows its words.
+    const [resumed, setResumed] = useState(false);
+    const keptRead = useRef(false);
+    // The kind of the kept post the form holds (put back, or written as the kept post), or null when it holds none.
+    const formKept = useRef<'offer' | 'need' | null>(null);
+    // A kept post waits in this browser outside the form (A): nothing in the form writes over it, drops it or lets its topic go.
+    const keptAside = useRef(false);
+    // D: the kind a door asked for while the form holds the kept post of the other kind, under the question; null when none.
+    const [kindAsk, setKindAskState] = useState<'offer' | 'need' | null>(null);
+    const kindAskRef = useRef<'offer' | 'need' | null>(null);
+    function setKindAsk(kind: 'offer' | 'need' | null) { kindAskRef.current = kind; setKindAskState(kind); }
+    // The post as a door last put it in the form (keptPostPrint), so another door replaces it without asking until the member
+    // changes it; `doorArm`: a door has just put its draft in, read as the form next draws.
+    const doorPrint = useRef<string | null>(null);
+    const doorArm = useRef(false);
+    // A kept post's pin put back but not yet drawn on the map (the effect below putKeptIn).
+    const keptPinToDraw = useRef<KeptPost['pin']>(null);
+    function putKeptIn(kept: KeptPost) {
+        keptAside.current = false;
+        formKept.current = kept.type;
+        setNewPostType(kept.type);
+        setNewPostTitle(kept.title); setNewPostDescription(kept.description); setNewPostCategory(kept.category);
+        setNewPostTags(kept.tags); setNewPostFreeTags(kept.freeTags); setNewPostCredits(kept.credits);
+        setNewPostPriceType(isPriceUnit(kept.priceType) ? kept.priceType : 'fixed');
+        setNewPostRepeatable(kept.repeatable); setNewPostCashAlsoNeeded(kept.cashAlsoNeeded);
+        setNewPostPhotos(kept.photos); notePhotosLeftOut(0, 0); resetNewPostFocus(kept.photos, kept.focus);
+        setEventIsCopy(false);
+        draftTopicRef.current = kept.topic;
+        // Its pin as it was kept, at the precision the member chose; an Approximate one has no exact spot behind it any more.
+        // A kept post with no pin leaves the form's pin as it is, as before the pin was kept.
+        const pin = kept.pin;
+        keptPinToDraw.current = pin;
+        if (pin) {
+            setPostLat(pin.lat); setPostLng(pin.lng); setPostApproximate(pin.approximate);
+            exactPinRef.current = null;
+            setPinDropMode(false);
+        }
+        doorPrint.current = kept.door ? keptPostPrint(kept) : null;
+        setResumed(true);
+    }
+    // A kept pin put back as the page mounts (before the map is drawn) or while the composer is shut (keptPinToDraw, above):
+    // drawn on the map once both are there, as a pin placed in the open composer is. Only while the form still holds that pin.
+    useEffect(() => {
+        const at = keptPinToDraw.current;
+        if (!showNewPost || !at || !mapRef.current) return;
+        keptPinToDraw.current = null;
+        if (postLat === at.lat && postLng === at.lng) placePreviewPin(at.lat, at.lng);
+    }, [showNewPost, postLat, postLng]);
+    useEffect(() => {
+        if (keptRead.current || !identity?.publicKey) return;
+        keptRead.current = true;
+        const kept = readComposerPost(identity.publicKey);
+        if (kept) putKeptIn(kept);
+    }, [identity?.publicKey]);
+    /**
+     * A: the kept post the form holds stays kept as it is, outside the form, its pin with it; the form starts blank for the
+     * door. A post that can't carry a pin (a poll, a group's post) starts off the kept post's spot (takeKeptPinOff); an event
+     * keeps it, as the phone's event opens on the saved draft's pin (new-listing resolveDroppedPin) and the form's own Event tab
+     * does: it is still a place the member chose.
+     */
+    function setKeptAside(keepPin = false) {
+        const pending = keptPending.current;
+        keptPending.current = null;
+        if (pending) keepComposerPost(pending.author, pending.post);
+        keptAside.current = true;
+        formKept.current = null;
+        doorPrint.current = null;
+        draftTopicRef.current = null;
+        setResumed(false);
+        blankOverNeed();
+        if (!keepPin) takeKeptPinOff();
+        setNewPostPhotoHint(null);
+    }
+    /**
+     * A door that would take it (A: no kind or its own, no group) on a page already open: a kept post waiting outside the form
+     * comes back, as it would as the page mounts, unless the form holds words of the member's (a Copy's are the event's).
+     */
+    function keptBack(kind?: string, group?: string) {
+        if (!keptAside.current || !identity?.publicKey || group) return;
+        if (!eventIsCopy && keptPostHasWords({ title: newPostTitle, description: newPostDescription, photos: newPostPhotos })) return;
+        const kept = readComposerPost(identity.publicKey);
+        if (kept && kind && kind !== kept.type) return;
+        keptAside.current = false;
+        if (kept) putKeptIn(kept);
+    }
+    /**
+     * A door opens the composer, asking for `kind` (or none) and for `group` (or none): A, B and D above. True when it asks
+     * (D): the form then holds the kept post on its own kind, and the caller leaves the kind alone.
+     */
+    function doorMeetsKeptPost(kind?: 'offer' | 'need' | 'event' | 'poll', group?: string, ownPin = false): boolean {
+        setKindAsk(null);
+        const listing = group ? null : kind === 'offer' ? 'offer' : kind === 'need' ? 'need' : null;
+        keptBack(listing ? undefined : kind, group);
+        const held = formKept.current;
+        let asks = false;
+        if (held && listing && listing !== held) { setKindAsk(listing); asks = true; }
+        else if (held && (group || (kind && kind !== held))) setKeptAside(kind === 'event' && !group && !ownPin);
+        if (!formKept.current) draftTopicRef.current = null;
+        return asks;
+    }
+    /** D: Start fresh under a door's question: the form empty on the door's kind, and only now the kept post goes. */
+    function startFreshAs(kind: 'offer' | 'need') {
+        setKindAsk(null);
+        startFresh();
+        setNewPostType(kind);
+    }
+    /**
+     * Start fresh (the resumed banner's, and under a door's question): the kept post goes and the form empties, its pin with
+     * it, as the phone's Start fresh does (new-listing resetNewPost). The Need door's blank Offer keeps the pin
+     * (blankOverNeed): there it is the member's place; here it was the kept post's.
+     */
+    function startFresh() {
+        letKeptPostGo(); needAsideRef.current = null; blankOverNeed(); setNewPostPhotoHint(null);
+        takeKeptPinOff();
+    }
+    /** The kept post's pin out of the form and off the map, as the ✕ takes a pin off; one put back but not yet drawn too. */
+    function takeKeptPinOff() {
+        keptPinToDraw.current = null;
+        setPostLat(null); setPostLng(null); setPostApproximate(false); setPinDropMode(false);
+        exactPinRef.current = null;
+        if (pinDropMarkerRef.current) {
+            pinDropMarkerRef.current.remove();
+            pinDropMarkerRef.current = null;
+        }
+    }
+    function openFromPlus() {
+        doorMeetsKeptPost();
+        tryOpenComposer();
+    }
+    // Kept as it is written: an Offer or a Need in the composer, never an event or a poll, an edit or a copy. Written after a
+    // short pause (a list of photos is not written on every key), and at once if the page goes first (leaving the Map tab).
+    const keptPending = useRef<{ author: string; post: KeptPost } | null>(null);
+    const keptFocus = JSON.stringify(newPostFocus.forPhotos(newPostPhotos) ?? null);
+    useEffect(() => {
+        const author = identity?.publicKey;
+        if (!showNewPost || !author || eventEdit || eventIsCopy || (newPostType !== 'offer' && newPostType !== 'need')) return;
+        const post: KeptPost = {
+            type: newPostType, title: newPostTitle, description: newPostDescription, category: newPostCategory, tags: newPostTags,
+            freeTags: newPostFreeTags, credits: newPostCredits, priceType: newPostPriceType, repeatable: newPostRepeatable,
+            cashAlsoNeeded: newPostCashAlsoNeeded, photos: newPostPhotos, focus: JSON.parse(keptFocus), door: false,
+            topic: draftTopicRef.current,
+            // As it would be sent: an Approximate pin rounded, never the exact spot behind it (exactPinRef).
+            pin: postLat != null && postLng != null ? { lat: postLat, lng: postLng, approximate: postApproximate } : null,
+        };
+        // A kept post waiting outside the form (A) stays as it is while the form holds nothing of the member's; an Offer or a
+        // Need they write there takes its place, as the one kept post.
+        if (keptAside.current) {
+            // A group's post never takes the kept post's place (the phone's group posts are their own screen).
+            if (!keptPostHasWords(post) || audienceScope === 'group') return;
+            keptAside.current = false;
+        }
+        const print = keptPostPrint(post);
+        if (doorArm.current) { doorArm.current = false; doorPrint.current = print; }
+        // Every word and photo taken out: nothing is kept any more (the phone's draft, written empty, offers nothing back).
+        if (!keptPostHasWords(post)) { keptPending.current = null; formKept.current = null; dropComposerPost(author); return; }
+        post.door = doorPrint.current === print;
+        formKept.current = newPostType;
+        keptPending.current = { author, post };
+        const timer = setTimeout(() => { keptPending.current = null; keepComposerPost(author, post); }, 300);
+        return () => clearTimeout(timer);
+    }, [showNewPost, identity?.publicKey, eventEdit, eventIsCopy, audienceScope, newPostType, newPostTitle, newPostDescription, newPostCategory, newPostTags,
+        newPostFreeTags, newPostCredits, newPostPriceType, newPostRepeatable, newPostCashAlsoNeeded, newPostPhotos, keptFocus, postLat, postLng,
+        postApproximate]);
+    useEffect(() => () => { const p = keptPending.current; if (p) keepComposerPost(p.author, p.post); }, []);
+    /**
+     * The post went up, or the member started fresh: nothing kept, nothing waiting to be written, no topic to link. A kept
+     * post waiting outside the form (A) is never the one that went up: it stays.
+     */
+    function letKeptPostGo() {
+        keptPending.current = null;
+        if (!keptAside.current) dropComposerPost();
+        formKept.current = null;
+        draftTopicRef.current = null;
+        setResumed(false);
+    }
     const [posting, setPosting] = useState(false);
     // The node refused the post for a new account's limit or a moderation pause (G3): its own words, shown in the
     // form above the button, and the limits card for a limit. Cleared when the form closes.
@@ -379,16 +720,18 @@ export function MapPage({ identity, openNewPost, initialGroupId, initialPostType
     }, [showNewPost, nodeHasPollOther]);
     /** A failed save: the node's refusal in the form, anything else as before. */
     function showPostError(e: any, fallback: string) {
+        // A Need the Beans they hold don't cover (GIFT_WAITING or OFFER_FIRST, DESIGN-credit-unlock-offer-fable.md §2.7): the one
+        // sheet, and the composer stays open behind it with what they typed, kept while an Offer is written in its place.
+        if (giftSheetFor(e)) {
+            if (newPostType === 'need') needAsideRef.current = { need: needNow(), offering: false };
+            return;
+        }
         const refusal = nodeRefusal(e);
         if (refusal) setPostRefusal(refusal);
         // A repeating event's refusals are the node's own sentences, shown in the member's language (DESIGN-event-times §8).
         else alert(repeatRefusalText(e?.message) || fallback);
     }
     const [validationErrors, setValidationErrors] = useState<Set<string>>(new Set());
-    const [postLat, setPostLat] = useState<number | null>(null);
-    const [postLng, setPostLng] = useState<number | null>(null);
-    const [pinDropMode, setPinDropMode] = useState(false);
-    const pinDropMarkerRef = useRef<L.Marker | null>(null);
     const [nodeRadius, setNodeRadius] = useState<{lat: number, lng: number, radiusKm: number} | null>(null);
     // Whether the node has told us where this community is. 'unknown' when the config could not be fetched, so
     // the page never claims the location is missing when it only failed to ask.
@@ -409,6 +752,11 @@ export function MapPage({ identity, openNewPost, initialGroupId, initialPostType
     const pinKeysRef = useRef(new Map<L.Layer, string>());
     const stack = useMemo(() => (stackKeys ? stackPins(stackKeys, pinsOnMap) : []), [stackKeys, pinsOnMap]);
     const stackOpen = stack.length > 0;
+    // The category panel folds away on anything that takes the map's attention, as the phone's does (its 'dismiss'): a pin's
+    // card, a bubble's list, the composer.
+    useEffect(() => {
+        if (previewPost || stackOpen || showNewPost) setCategoryOpen(false);
+    }, [previewPost, stackOpen, showNewPost]);
     const stackListRef = useRef(stackList);
     stackListRef.current = stackList;
     const [calendarOpen, setCalendarOpen] = useState(false);
@@ -418,28 +766,21 @@ export function MapPage({ identity, openNewPost, initialGroupId, initialPostType
     useEffect(() => {
         if (stackKeys && !stackOpen && pinsFromPosts) setStackList(stackDropped);
     }, [stackKeys, stackOpen, pinsFromPosts]);
-    const [lightboxState, setLightboxState] = useState<{
-        isOpen: boolean;
-        photos: string[];
-        initialIndex: number;
-        title?: string;
-        triggerElement?: HTMLElement | null;
-    } | null>(null);
-    // A post over the map, the composer or a photo wins: the list neither opens nor closes under them.
+    // A post over the map or the composer wins: the list neither opens nor closes under them. (No card here opens a photo
+    // any more: a card's photo is part of the card and opens the item, whose own page has the enlarge.)
     const stackBlocked = useRef(false);
-    stackBlocked.current = covered || showNewPost || pinDropMode || !!lightboxState?.isOpen;
+    stackBlocked.current = covered || showNewPost || pinDropMode;
     const previewRef = useRef(previewPost);
     previewRef.current = previewPost;
     const [blocklistVersion, setBlocklistVersion] = useState(0);
     const [inactiveEnterpriseKeys, setInactiveEnterpriseKeys] = useState<Set<string>>(new Set());
     const [enterprises, setEnterprises] = useState<EnterpriseMapPin[]>([]);
 
-    // Keyboard accessibility: Escape closes preview card or stack list (defers to lightbox if open)
+    // Keyboard accessibility: Escape closes preview card or stack list
     useEffect(() => {
         if ((!previewPost && !stackOpen) || covered) return;
         const handleKeyDown = (e: globalThis.KeyboardEvent) => {
             if (e.key === 'Escape') {
-                if (lightboxState?.isOpen) return;
                 e.preventDefault();
                 e.stopPropagation();
                 setPreviewPost(null);
@@ -448,7 +789,7 @@ export function MapPage({ identity, openNewPost, initialGroupId, initialPostType
         };
         window.addEventListener('keydown', handleKeyDown);
         return () => window.removeEventListener('keydown', handleKeyDown);
-    }, [previewPost, stackOpen, lightboxState?.isOpen, covered]);
+    }, [previewPost, stackOpen, covered]);
 
     // A pin's card takes the list's place.
     useEffect(() => {
@@ -472,32 +813,20 @@ export function MapPage({ identity, openNewPost, initialGroupId, initialPostType
     const [useModernMarkers, setUseModernMarkers] = useState(() => {
         return localStorage.getItem('beanpool_modern_markers') !== 'false';
     });
-    // Contribution-first gate: until the member has listed an Offer they can't post
-    // Needs. Default the form to Offer and warn if they switch to Need while blocked.
-    const [blockedFromTrading, setBlockedFromTrading] = useState(false);
     // A guest has no balance on the node, so it is only asked once App knows the viewer is a member.
     const canLoadBalance = isMember !== false && isMember !== null;
-    // Gate 1 is a Beans rule and keeperOf an enterprises one: where both are in preview (the global node) the member's
-    // balance is never asked (lib/features readsOwn).
-    const readsBalance = useReadsOwn('beans', canLoadBalance && !!identity);
+    // keeperOf is an enterprises rule: where it is in preview (the global node) the member's balance is never asked (lib/features
+    // readsOwn). A Need is the node's to decide (the one credit rule, D1): its refusal opens the gift's sheet (showPostError).
     const readsKeeperOf = useReadsOwn('enterprises', canLoadBalance && !!identity);
 
     useEffect(() => {
-        if (!canLoadBalance || !identity || !(readsBalance || readsKeeperOf)) return;
+        if (!canLoadBalance || !identity || !readsKeeperOf) return;
         let cancelled = false;
         getBalance(identity.publicKey)
-            .then(b => {
-                if (cancelled) return;
-                const blocked = !!b.isBlockedFromTrading;
-                setBlockedFromTrading(blocked);
-                setKeeperOf(Array.isArray(b.keeperOf) ? b.keeperOf : []);
-                if (blocked) setNewPostType('offer');
-            })
+            .then(b => { if (!cancelled) setKeeperOf(Array.isArray(b.keeperOf) ? b.keeperOf : []); })
             .catch(() => {});
         return () => { cancelled = true; };
-    }, [identity?.publicKey, canLoadBalance, readsBalance, readsKeeperOf]);
-
-    const needBlocked = postRules.offerFirst && blockedFromTrading && newPostType === 'need';
+    }, [identity?.publicKey, canLoadBalance, readsKeeperOf]);
     const photoRequired = newPostType !== 'need' || postRules.needPhoto;
 
     // Names for the "Post as" choices, fetched only when a keeper opens the event form.
@@ -553,6 +882,7 @@ export function MapPage({ identity, openNewPost, initialGroupId, initialPostType
         ]);
         if (!postRulesFor((info?.features as { beans?: unknown } | undefined)?.beans !== false).profilePhoto) status.missingAvatar = false;
         if (status.missingName || status.missingAvatar) {
+            draftTopicRef.current = null;
             setProfileGateMsg(postGateSentence(status));
             return;
         }
@@ -577,11 +907,23 @@ export function MapPage({ identity, openNewPost, initialGroupId, initialPostType
     useEffect(() => {
         if (openNewPost) {
             onOpenNewPostHandled?.();
+            // The ideas' "Something else" at the Need door: a blank Offer over the Need set aside, on the member's pin. The
+            // topic goes with the Need, never the Offer (C). Any other door meets the kept post (A, B), before its group.
+            // A door that asks (D) leaves the form on the kept post's own kind, under its question.
+            const aside = needAsideRef.current;
+            let asks = false;
+            if (aside && initialPostType === 'offer') {
+                aside.offering = true; blankOverNeed(); setResumed(false); setKindAsk(null); draftTopicRef.current = null;
+            } else {
+                needAsideRef.current = null;
+                asks = doorMeetsKeptPost(initialPostType, initialGroupId);
+            }
             if (initialGroupId) {
                 setAudienceScope('group');
                 setTargetGroupId(initialGroupId);
             }
-            if (initialPostType) setNewPostType(initialPostType);
+            if (initialPostType && !asks) setNewPostType(initialPostType);
+            setNewPostPhotoHint(null);
             tryOpenComposer();
         }
     }, [openNewPost, initialGroupId, initialPostType, onOpenNewPostHandled, tryOpenComposer]);
@@ -589,9 +931,36 @@ export function MapPage({ identity, openNewPost, initialGroupId, initialPostType
     // A tool's draft (openDraft): its fields in the composer, as the member would have typed them, and nothing posted.
     // Everything the draft doesn't say starts as a new post's would: a composer left open on a group, a pin or a peer
     // reach never carries into the tool's post.
+    // Over an unfinished post of the member's own (kept, or being typed, and not a door's untouched draft), it asks first, as
+    // the phone's doors do (apps/native/tools/doors.ts replaceUnfinishedPost): Go on puts the draft in, Cancel keeps the post.
+    // Never over the Need the Need door sets aside: its Offer is written beside it, not in its place.
+    const [replaceAsk, setReplaceAsk] = useState<ComposerDraft | null>(null);
+    // Before the door's effect below, which may ask as the page mounts: a form closed lets the question go with it.
+    useEffect(() => { if (!showNewPost) setReplaceAsk(null); }, [showNewPost]);
     useEffect(() => {
         if (!openDraft) return;
         onDraftOpened?.();
+        setKindAsk(null);
+        const overNeed = !!needAsideRef.current && openDraft.type === 'offer';
+        const author = identity?.publicKey;
+        const own = keptPending.current?.post ?? (author ? readComposerPost(author) : null);
+        if (!overNeed && own && !own.door) {
+            setReplaceAsk(openDraft);
+            tryOpenComposer();
+            return;
+        }
+        putDraftIn(openDraft);
+    }, [openDraft, onDraftOpened, tryOpenComposer]);
+    function putDraftIn(openDraft: ComposerDraft) {
+        setReplaceAsk(null);
+        setResumed(false);
+        keptAside.current = false; // the draft is the kept post now (Go on replaced it, or nothing of the member's was kept)
+        doorArm.current = true;
+        draftTopicRef.current = openDraft.forumTopicId ?? null;
+        // An idea at the Need door (§2.7): the Offer is written here with the Need set aside, on the member's own pin.
+        const aside = needAsideRef.current;
+        const overNeed = !!aside && openDraft.type === 'offer';
+        if (aside && overNeed) aside.offering = true; else needAsideRef.current = null;
         resetEventForm();
         setNewPostType(openDraft.type);
         setNewPostTitle(openDraft.title);
@@ -601,20 +970,28 @@ export function MapPage({ identity, openNewPost, initialGroupId, initialPostType
         setNewPostFreeTags([]);
         setNewPostCredits(openDraft.credits === null ? '' : String(openDraft.credits));
         setNewPostPriceType(openDraft.priceType ?? 'fixed');
+        setNewPostItemCount('');
+        setNewPostItemLot('');
+        setItemRefusal(null);
         setNewPostRepeatable(openDraft.repeatable);
         setNewPostCashAlsoNeeded(openDraft.cashAlsoNeeded);
         setNewPostReach('local');
         setNewPostReachPeers([]);
         setNewPostPhotos(openDraft.photos ?? []);
+        setNewPostPhotoHint(openDraft.photoHint ?? null);
+        notePhotosLeftOut(0, 0); // a list put in whole is no pick: no 'left out' line (review of #3391)
+        resetNewPostFocus(openDraft.photos ?? []); // and no focus: a tool's photos carry none (review of #3390)
         setAudienceScope('public');
         setTargetGroupId('');
-        setPostLat(null);
-        setPostLng(null);
-        setPinDropMode(false);
-        exactPinRef.current = null;
-        if (pinDropMarkerRef.current) {
-            pinDropMarkerRef.current.remove();
-            pinDropMarkerRef.current = null;
+        if (!overNeed) {
+            setPostLat(null);
+            setPostLng(null);
+            setPinDropMode(false);
+            exactPinRef.current = null;
+            if (pinDropMarkerRef.current) {
+                pinDropMarkerRef.current.remove();
+                pinDropMarkerRef.current = null;
+            }
         }
         setValidationErrors(new Set());
         // A newer draft drops the older draft's shop read; App clearing openDraft (onDraftOpened) must not, or the shop
@@ -642,7 +1019,7 @@ export function MapPage({ identity, openNewPost, initialGroupId, initialPostType
             setComposerInShop(false);
         }
         tryOpenComposer();
-    }, [openDraft, onDraftOpened, tryOpenComposer]);
+    }
 
     // Initialize map
     useEffect(() => {
@@ -675,6 +1052,7 @@ export function MapPage({ identity, openNewPost, initialGroupId, initialPostType
         map.on('click', () => {
             setPreviewPost(null);
             setStackList(stackShut);
+            setCategoryOpen(false);
         });
 
         // Markers layer
@@ -685,13 +1063,8 @@ export function MapPage({ identity, openNewPost, initialGroupId, initialPostType
             // 2 Nov). The library's zoom has no cap and its spiral is what the list replaces.
             zoomToBoundsOnClick: false,
             spiderfyOnMaxZoom: false,
-            iconCreateFunction: (cluster) => {
-                return L.divIcon({
-                    html: `<div style="background-color: #1f2937; color: white; width: 36px; height: 36px; display: flex; align-items: center; justify-content: center; border-radius: 18px; font-weight: bold; border: 3px solid white; box-shadow: 0 2px 4px rgba(0,0,0,0.2);">${cluster.getChildCount()}</div>`,
-                    className: 'custom-cluster-icon',
-                    iconSize: [36, 36],
-                });
-            }
+            // The phone's bubble (lib/map-pin-style.ts): blue, a white ring and a glow, sized by the pins inside, 99+ from 99.
+            iconCreateFunction: (cluster) => L.divIcon({ ...clusterIcon(cluster.getChildCount()), className: 'custom-cluster-icon' }),
         });
         clusterGroup.on('clusterclick clusterkeypress', (e: any) => {
             if (e.type === 'clusterkeypress' && e.originalEvent?.keyCode !== 13) return;
@@ -926,18 +1299,7 @@ export function MapPage({ identity, openNewPost, initialGroupId, initialPostType
                             .map((t: any) => t.publicKey)
                     );
                     setInactiveEnterpriseKeys(inactiveKeys);
-                }).catch((e) => {
-                    // Never where enterprises are a preview or off (lib/features treasuriesFallback).
-                    treasuriesFallback(e).then(res => {
-                        if (!res) return;
-                        const inactiveKeys = new Set(
-                            (res?.treasuries || [])
-                                .filter((t: any) => t.paused || t.status === 'winding_up' || t.status === 'completed')
-                                .map((t: any) => t.publicKey)
-                        );
-                        setInactiveEnterpriseKeys(inactiveKeys);
-                    }).catch(() => {});
-                });
+                }).catch(() => { /* nothing is hidden when the statuses can't be read */ });
                 const [pinsRes, localData, ownData] = await Promise.all([
                     visitor ? Promise.resolve({ enterprises: [] }) : getEnterpriseMapPins().catch(() => ({ enterprises: [] })),
                     // Events are opt-in on the node (docs/events-on-the-map.md §2.6); this page pins them. Where the node
@@ -1147,6 +1509,7 @@ export function MapPage({ identity, openNewPost, initialGroupId, initialPostType
     }
 
     function closeEventForm() {
+        draftTopicRef.current = null;
         setNewPostTitle('');
         setNewPostDescription('');
         setNewPostPhotos([]);
@@ -1188,7 +1551,10 @@ export function MapPage({ identity, openNewPost, initialGroupId, initialPostType
         if (errors.size > 0) return;
 
         const id = eventEdit.id;
-        const payload = eventEditPayload(eventEdit.before, currentEventForm());
+        const payload: Parameters<typeof updateMarketplacePost>[2] = eventEditPayload(eventEdit.before, currentEventForm());
+        // Its photo's focus, when the host changed it (or the photos, which carry their focus with them on the node).
+        const focusNow = newPostFocus.forPhotos(newPostPhotos);
+        if (storedPhotoFocus(focusNow) !== eventFocusFrom.current) payload.photoFocus = focusNow;
         if (Object.keys(payload).length === 0) {
             closeEventForm();
             onNavigate?.('marketplace', id);
@@ -1252,6 +1618,7 @@ export function MapPage({ identity, openNewPost, initialGroupId, initialPostType
                 description: newPostDescription.trim(),
                 ...(eventOnline ? { eventOnline: true } : { lat: postLat!, lng: postLng! }),
                 photos: newPostPhotos,
+                ...focusBody(),
                 audienceScope: eventAudienceScope,
                 ...(eventAudienceScope === 'group' && targetGroupId ? { targetGroupId } : {}),
                 ...eventClockBody(eventStart, eventEnd, eventOnline, zone),
@@ -1274,7 +1641,7 @@ export function MapPage({ identity, openNewPost, initialGroupId, initialPostType
                 : await createMarketplacePost({
                     type: 'event',
                     category: 'community',
-                    credits: 0,
+                    price_c: 0,
                     priceType: 'fixed',
                     authorPublicKey: identity?.publicKey || '',
                     repeatable: false,
@@ -1339,12 +1706,12 @@ export function MapPage({ identity, openNewPost, initialGroupId, initialPostType
                     category: 'community',
                     title: newPostTitle.trim(),
                     description: newPostDescription.trim(),
-                    credits: 0,
+                    price_c: 0,
                     priceType: 'fixed',
                     authorPublicKey: identity?.publicKey || '',
                     repeatable: false,
                     pollOptions: validOptions.map((text, idx) => ({ id: `opt_${idx + 1}`, text })),
-                    durationDays: pollDurationDays,
+                    durationDays: pollDays,
                     pollOpenVote,
                     ...(pollOther && nodeHasPollOther ? { pollOther: true } : {}),
                     audienceScope,
@@ -1354,7 +1721,7 @@ export function MapPage({ identity, openNewPost, initialGroupId, initialPostType
                 setNewPostDescription('');
                 setPollOther(false);
                 setPollOptions(['', '']);
-                setPollDurationDays(7);
+                setPollDurationDays(POLL_DAYS_DEFAULT);
                 setPollOpenVote(false);
                 setAudienceScope('public');
                 setTargetGroupId('');
@@ -1372,10 +1739,15 @@ export function MapPage({ identity, openNewPost, initialGroupId, initialPostType
         // Validate all fields
         const errors = new Set<string>();
         if (!newPostTitle.trim()) errors.add('title');
-        // The price in the language's decimal mark (core parseAmount): fr "12,5" is 12.5, any decimals, as before.
-        const priceRead = parseAmount(newPostCredits, undefined, ANY_DECIMALS);
+        // The price in the language's decimal mark, to whole hundredths (core parseHundredths): fr "12,5" is 1,250; a third
+        // decimal is refused rather than rounded.
+        const priceRead = parseHundredths(newPostCredits);
         const priceValue = priceRead.ok ? priceRead.value : NaN;
         if (!priceMarked && (newPostCredits.trim() === '' || isNaN(priceValue) || priceValue < 0)) errors.add('credits');
+        // A price for each one: how many, and the optional price for all of them, held to the node's own rules (core per-item-form).
+        const item = eachChosen ? perItemCreateFields({ price: newPostCredits, count: newPostItemCount, lot: newPostItemLot }) : null;
+        setItemRefusal(item && !item.ok ? { field: item.refusal.field, text: item.refusal.text } : null);
+        if (item && !item.ok && item.refusal.field !== 'price') errors.add(item.refusal.field === 'lot' ? 'itemLot' : 'itemCount');
         if (!newPostDescription.trim()) errors.add('description');
         if (postLat == null || postLng == null) errors.add('location');
         if (photoRequired && newPostPhotos.length < 1) errors.add('photos');
@@ -1406,40 +1778,59 @@ export function MapPage({ identity, openNewPost, initialGroupId, initialPostType
                 }
             }
         }
+        let afterPost: (() => void) | null = null;
         try {
             const made = await createMarketplacePost({
                 type: newPostType,
                 category: newPostCategory,
                 title: newPostTitle.trim(),
                 description: newPostDescription.trim(),
-                credits: priceMarked ? 0 : priceValue || 0,
-                priceType: priceMarked ? 'fixed' : newPostPriceType,
+                price_c: priceMarked ? 0 : priceValue || 0,
+                priceType: priceMarked ? 'fixed' : postUnit,
+                ...(item && item.ok ? { unitsLeft: item.fields.unitsLeft, ...(item.fields.lot ? { lot: item.fields.lot } : {}) } : {}),
                 authorPublicKey: identity?.publicKey || '',
-                repeatable: newPostRepeatable,
+                repeatable: newPostRepeatable && !eachChosen,
                 cashAlsoNeeded: newPostCashAlsoNeeded,
                 ...(shopId ? { shopId } : {}),
                 reach: audienceScope === 'group' ? 'local' : newPostReach,
                 ...(audienceScope !== 'group' && newPostReach === 'peers' ? { reachPeers: newPostReachPeers } : {}),
                 ...(postLat != null && postLng != null ? { lat: postLat, lng: postLng } : {}),
                 photos: newPostPhotos,
+                ...focusBody(),
                 audienceScope,
                 ...(newPostTags.length > 0 ? { tags: newPostTags } : {}),
                 ...(newPostFreeTags.length > 0 ? { freeTags: newPostFreeTags } : {}),
                 ...(audienceScope === 'group' && targetGroupId ? { targetGroupId } : {}),
             });
             if (alsoOnGlobal && made?.post && identity) void showEventOnGlobal(made.post, identity, takesQuestions).catch(() => {});
+            // Made from a forum topic (Make this a Need): linked there, and the member is back on the topic, its chip showing.
+            const fromTopic = draftTopicRef.current;
+            draftTopicRef.current = null;
+            if (fromTopic && made?.post?.id) {
+                // Said aloud, not in the composer's refusal row: the composer closes below, and that row closes with it.
+                const linked = await linkForumThing(fromTopic, 'listing', made.post.id).then(() => true, () => { alert(t('Your Need is posted, but it couldn’t be linked to the topic.')); return false; });
+                if (linked) afterPost = () => onNavigate?.('forum-topic', fromTopic);
+            }
             setAlsoOnGlobal(false);
+            letKeptPostGo();
+            const aside = needAsideRef.current;
+            needAsideRef.current = null;
+            const needBack = aside?.offering && newPostType === 'offer' ? aside.need : null;
             setNewPostTitle('');
             setNewPostDescription('');
             setNewPostTags([]);
             setNewPostFreeTags([]);
             setNewPostCredits('');
             setNewPostPriceType('fixed');
+            setNewPostItemCount('');
+            setNewPostItemLot('');
+            setItemRefusal(null);
             setNewPostRepeatable(false);
             setNewPostCashAlsoNeeded(false);
             setNewPostReach('local');
             setNewPostReachPeers([]);
             setNewPostPhotos([]);
+            setNewPostPhotoHint(null);
             setAudienceScope('public');
             setTargetGroupId('');
             setPostLat(null);
@@ -1452,15 +1843,61 @@ export function MapPage({ identity, openNewPost, initialGroupId, initialPostType
                 pinDropMarkerRef.current.remove();
                 pinDropMarkerRef.current = null;
             }
-            setShowNewPost(false);
             setShowPricingGuide(false);
             refreshPosts();
-            if (onNavigate) onNavigate('marketplace', 'deals_active');
+            if (needBack) {
+                // An Offer posted from the Need door's ideas (§2.7): back to the Need as it was typed, the composer still open.
+                // The thank-you names the Offer just made: "See my Offer" opens it, and the Need, kept as it is put back here
+                // (lib/composer-draft.ts), is in the composer again with "Unfinished post" when the member comes back to post it.
+                putNeedBack(needBack);
+                giftThanksFor(made);
+            } else {
+                setShowNewPost(false);
+                if (afterPost) afterPost();
+                else if (onNavigate) onNavigate('marketplace', 'deals_active');
+                // The Post that opened credit someone gave them: the thank-you, over Your deals (§2.8). Words only, no payout.
+                giftThanksFor(made);
+            }
         } catch (e: any) {
             // No rollback, as on the phone: closing "the shop" here could delete one the member opened elsewhere meanwhile.
             showPostError(e, t('Failed to create post. Are you offline?'));
         }
         setPosting(false);
+    }
+
+    /** The Need as it stands in the composer (the Need door, §2.7): what was typed, its photos with their focus, its pin. */
+    function needNow(): NeedAside {
+        return {
+            title: newPostTitle, description: newPostDescription, category: newPostCategory, tags: newPostTags, freeTags: newPostFreeTags,
+            credits: newPostCredits, priceType: newPostPriceType, repeatable: newPostRepeatable, cashAlsoNeeded: newPostCashAlsoNeeded,
+            reach: newPostReach, reachPeers: newPostReachPeers, photos: newPostPhotos, focus: newPostFocus.forPhotos(newPostPhotos),
+            audienceScope, targetGroupId, topic: draftTopicRef.current,
+            lat: postLat, lng: postLng, approximate: postApproximate, exact: exactPinRef.current,
+        };
+    }
+
+    /** The fields a blank Offer starts with, over a Need set aside: the pin stays, it is the member's place. */
+    function blankOverNeed() {
+        setNewPostTitle(''); setNewPostDescription(''); setNewPostCategory('general'); setNewPostTags([]); setNewPostFreeTags([]);
+        setNewPostCredits(''); setNewPostPriceType('fixed'); setNewPostItemCount(''); setNewPostItemLot(''); setItemRefusal(null);
+        setNewPostRepeatable(false); setNewPostCashAlsoNeeded(false); setNewPostReach('local'); setNewPostReachPeers([]);
+        setNewPostPhotos([]); notePhotosLeftOut(0, 0); resetNewPostFocus([]); setAudienceScope('public'); setTargetGroupId('');
+        setValidationErrors(new Set());
+    }
+
+    /** The Need set aside, back in the composer as it was typed, once the Offer written in its place has posted. */
+    function putNeedBack(n: NeedAside) {
+        setNewPostType('need');
+        setNewPostTitle(n.title); setNewPostDescription(n.description); setNewPostCategory(n.category); setNewPostTags(n.tags);
+        setNewPostFreeTags(n.freeTags); setNewPostCredits(n.credits); setNewPostPriceType(n.priceType); setNewPostRepeatable(n.repeatable);
+        setNewPostCashAlsoNeeded(n.cashAlsoNeeded); setNewPostReach(n.reach); setNewPostReachPeers(n.reachPeers);
+        setNewPostPhotos(n.photos); notePhotosLeftOut(0, 0); resetNewPostFocus(n.photos, n.focus); setNewPostPhotoHint(null);
+        setAudienceScope(n.audienceScope); setTargetGroupId(n.targetGroupId);
+        draftTopicRef.current = n.topic;
+        setPostLat(n.lat); setPostLng(n.lng); setPostApproximate(n.approximate);
+        exactPinRef.current = n.exact;
+        if (n.lat != null && n.lng != null) placePreviewPin(n.lat, n.lng);
+        setValidationErrors(new Set());
     }
 
     // Use current GPS location for the post
@@ -1589,11 +2026,13 @@ export function MapPage({ identity, openNewPost, initialGroupId, initialPostType
         return () => { map.off('click', onMapClick); };
     }, [pinDropMode]);
 
-    const visibleEventPins = useMemo(() => posts.filter(post => post.type === 'event' && post.lat != null && post.lng != null
-        && eventInWindow(post, eventWindow)
-        && !(post as any)._remoteNode
-        && !blockedSet.has(post.authorPublicKey) && !inactiveEnterpriseKeys.has(post.authorPublicKey)),
-    [posts, eventWindow, blockedSet, inactiveEnterpriseKeys]);
+    // Events pin under All and Events only; under Events the date chips narrow them (@beanpool/core map-type-filter.ts).
+    const visibleEventPins = useMemo(() => filterEventPins(
+        posts.filter(post => !(post as any)._remoteNode && !blockedSet.has(post.authorPublicKey) && !inactiveEnterpriseKeys.has(post.authorPublicKey)),
+        { type: mapType, category: mapCategory, eventWindow },
+        (post, window) => eventInWindow(post, window),
+    ),
+    [posts, mapType, mapCategory, eventWindow, blockedSet, inactiveEnterpriseKeys]);
 
     /**
      * A tap on a date chip brings that chip's events into view BELOW the chip row, so a member who asks for
@@ -1609,7 +2048,7 @@ export function MapPage({ identity, openNewPost, initialGroupId, initialPostType
             .map(post => [post.lat!, post.lng!] as [number, number]);
         if (points.length === 0) return;
         const container = map.getContainer().getBoundingClientRect();
-        const chips = eventChipsRef.current?.getBoundingClientRect();
+        const chips = filterBarRef.current?.getBoundingClientRect();
         // The pin is drawn 48px tall above its point, so clear the chips by that much and a margin.
         const top = Math.max(110, (chips ? chips.bottom - container.top : 120) + 48 + 16);
         map.fitBounds(points, { paddingTopLeft: [40, top], paddingBottomRight: [40, 140], maxZoom: FIT_MAX_ZOOM });
@@ -1634,7 +2073,9 @@ export function MapPage({ identity, openNewPost, initialGroupId, initialPostType
         };
 
         posts
-            .filter(post => post.type !== 'poll' && post.type !== 'event' && (!post.status || post.status === 'active') && !blockedSet.has(post.authorPublicKey) && !inactiveEnterpriseKeys.has(post.authorPublicKey))
+            // Offers and Needs under the type filter and its category (@beanpool/core map-type-filter.ts). A listing with no
+            // coordinates still pins near the community's centre below, so the place is not asked here.
+            .filter(post => post.type !== 'poll' && marketPinMatchesFilter(post, mapFilterState) && !blockedSet.has(post.authorPublicKey) && !inactiveEnterpriseKeys.has(post.authorPublicKey))
             .forEach((post) => {
             const cat = MARKETPLACE_CATEGORIES_BY_ID.get(post.category);
             const emoji = cat?.emoji || '📌';
@@ -1666,12 +2107,12 @@ export function MapPage({ identity, openNewPost, initialGroupId, initialPostType
             if (useModernMarkers) {
                 html = `
                 <div style="position: relative; width: 40px; height: 48px; display: flex; flex-direction: column; align-items: center; filter: drop-shadow(0 3px 4px rgba(0, 0, 0, 0.15));">
+                    ${elderHaloHtml(hasElderGlow, 40)}
                     <div style="
                         width: 40px; height: 40px; border-radius: 50%;
                         background: rgba(255,255,255,0.95); border: 2.5px solid ${borderColor};
                         display: flex; align-items: center; justify-content: center;
                         box-sizing: border-box; z-index: 2; position: relative;
-                        ${hasElderGlow ? 'border-color: #fbbf24; box-shadow: 0 0 6px rgba(251,191,36,0.8);' : ''}
                     ">
                         <span style="font-size: 22px; line-height: 1; padding-bottom: 2px;">${emoji}</span>
                     </div>
@@ -1686,6 +2127,7 @@ export function MapPage({ identity, openNewPost, initialGroupId, initialPostType
             } else {
                 html = `
                 <div style="position: relative; width: 44px; height: 56px; display: flex; flex-direction: column; align-items: center; filter: drop-shadow(0 4px 6px rgba(0, 0, 0, 0.15));">
+                    ${elderHaloHtml(hasElderGlow, 44)}
                     <div style="
                         width: 44px; height: 44px; border-radius: 50%;
                         background: rgba(255,255,255,0.95); border: 2.5px solid ${borderColor};
@@ -1776,8 +2218,10 @@ export function MapPage({ identity, openNewPost, initialGroupId, initialPostType
                 "'": '&#39;',
             }[m] || m));
 
+        // The phone's map has no enterprise pins, so the filter has no rule for them: a business is neither an Offer, a Need
+        // nor an Event and has no category, so they show only while nothing is filtered ("Offers shows offers only").
         enterprises
-            .filter(ent => ent.lat != null && ent.lng != null && ent.status !== 'completed')
+            .filter(ent => !mapFiltersActive(mapFilterState) && ent.lat != null && ent.lng != null && ent.status !== 'completed')
             .forEach(ent => {
                 const isPaused = ent.paused || ent.status === 'paused';
                 const borderColor = isPaused ? '#f59e0b' : '#e06d53';
@@ -1859,7 +2303,7 @@ export function MapPage({ identity, openNewPost, initialGroupId, initialPostType
         pinKeysRef.current = pinKeys;
         setPinsOnMap(pinRows);
         setPinsFromPosts(pinsLoaded);
-    }, [posts, enterprises, useModernMarkers, blockedSet, inactiveEnterpriseKeys, onOpenTreasury, onNavigate, visibleEventPins, nodeRadius, visitor, pinsLoaded]);
+    }, [posts, enterprises, useModernMarkers, blockedSet, inactiveEnterpriseKeys, onOpenTreasury, onNavigate, visibleEventPins, mapType, mapCategory, nodeRadius, visitor, pinsLoaded]);
 
     // No location from the node: centre once on this community's own pins, which are its real centre. Posts from
     // partner communities are left out — they are somewhere else. Nothing to centre on leaves the neutral view and
@@ -1914,6 +2358,7 @@ export function MapPage({ identity, openNewPost, initialGroupId, initialPostType
                 return;
             }
             const copy = buildEventCopy(source, identity?.publicKey);
+            doorMeetsKeptPost('event', undefined, true); // a Copy brings its event's own place, or none
             setNewPostType('event');
             setNewPostTitle(copy.title);
             setNewPostDescription(moved ? withMovedFromLine(seriesMovedFromLine(source.eventRepeat), copy.description) : copy.description);
@@ -1948,6 +2393,7 @@ export function MapPage({ identity, openNewPost, initialGroupId, initialPostType
                 centredRef.current = true;
                 mapRef.current?.setView([copy.lat, copy.lng], Math.max(mapRef.current.getZoom?.() ?? DEFAULT_ZOOM, 15));
             }
+            draftTopicRef.current = null;
             setShowNewPost(true);
         })();
         // `posts` is only a fallback for an offline fetch; it is deliberately not a dependency here, because
@@ -1984,11 +2430,18 @@ export function MapPage({ identity, openNewPost, initialGroupId, initialPostType
                 return;
             }
             const form = eventEditForm(source);
+            doorMeetsKeptPost('event', undefined, true); // an Edit brings its event's own place, or none
             setNewPostType('event');
             setEventIsCopy(false);
             setNewPostTitle(form.title);
             setNewPostDescription(form.description);
             setNewPostPhotos(form.photos);
+            notePhotosLeftOut(0, 0);
+            // The list put in whole: each photo's focus as the event holds it, held by photo, and that list read the same way,
+            // so an edit that changes nothing sends nothing.
+            const eventFocus = (source as { photoFocus?: unknown }).photoFocus;
+            resetNewPostFocus(form.photos, eventFocus);
+            eventFocusFrom.current = storedPhotoFocus(photoFocusForPhotos(form.photos, photoFocusByPhoto(form.photos, eventFocus)));
             setEventStart(form.start);
             setEventEnd(form.end);
             setEventRepeat(form.repeat ?? 'never');
@@ -2018,6 +2471,7 @@ export function MapPage({ identity, openNewPost, initialGroupId, initialPostType
                 centredRef.current = true;
                 mapRef.current?.setView([form.lat, form.lng], Math.max(mapRef.current.getZoom?.() ?? DEFAULT_ZOOM, 15));
             }
+            draftTopicRef.current = null;
             setShowNewPost(true);
         })();
     }, [editEventPostId, onEditEventHandled]);
@@ -2031,6 +2485,10 @@ export function MapPage({ identity, openNewPost, initialGroupId, initialPostType
             centredRef.current = true;
             mapRef.current.setView([target.lat, target.lng], Math.max(mapRef.current.getZoom?.() ?? DEFAULT_ZOOM, 16));
         }
+        // Every filter off, not just the date window: the pins follow the filter, and a card with no pin under it reads as lost.
+        setMapType('all');
+        setMapCategory('all');
+        setCategoryOpen(false);
         setEventWindow('all');
         setPreviewPost(target);
         onFocusPostHandled?.();
@@ -2046,11 +2504,68 @@ export function MapPage({ identity, openNewPost, initialGroupId, initialPostType
         onOpenCalendarHandled?.();
     }, [openCalendar, onOpenCalendarHandled]);
 
-    // Only an event the map can pin: an online one has no place, so the chips would filter nothing (review of #1952, finding 8).
-    const hasOpenEvents = posts.some(p => p.type === 'event' && p.lat != null && p.lng != null && isEventOpen(p) && !(p as any)._remoteNode);
-    // The notes about where the pins were read from take the event chips' spot, so while the chips show they sit under
-    // them (#1770): the chips' row is its 48px buttons with 0.25rem above and below, then a 0.25rem gap.
-    const nearNoteTop = hasOpenEvents ? 'top-[calc(5rem+48px)] md:top-[calc(1.5rem+48px)]' : 'top-[4.25rem] md:top-3';
+    // Where a pin card (event, offer, need) stands. On a phone it is centred and as wide as the screen allows. From md up
+    // (a tablet and wider) it stands at the LEFT of the map, so it never sits in the middle of the pins, and with the calendar
+    // open it stops where the panel starts, so the two cannot meet at any width. The panel's width rule is written once, in
+    // MapCalendar, as the panel's classes, as this clamp and as a number, and its test pins that they agree.
+    const previewWrapClass = `absolute bottom-0 left-0 right-0 ${calendarOpen ? CARD_STOPS_AT_CALENDAR_CLASS : 'md:right-0'} z-[150] flex flex-col justify-end items-center md:items-start pointer-events-none pb-[calc(var(--bottom-nav-offset)+0.5rem)] md:pb-4`;
+
+    // How far the pin card's item is: from where the member is, once they tapped the target; else the node's number from
+    // their area, or measured here from the exact place they picked (the node had it rounded). An event's place line and a
+    // listing's 📍 line both read it.
+    const previewDistanceKm = (p: MarketplacePost): number | null => userLocation && p.lat != null && p.lng != null
+        ? haversineDistance(userLocation.lat, userLocation.lng, p.lat, p.lng)
+        : listingDistanceKm(p, near?.from === 'setting'
+            ? (lat, lng) => haversineDistance(near.circle.lat, near.circle.lng, lat, lng) : null, near);
+    const previewCategory = previewPost ? MARKETPLACE_CATEGORIES_BY_ID.get(previewPost.category) : undefined;
+    // A listing's pin card is one tap target, as the Market's tiles are: the card holds blocks, so a role rather than a
+    // <button>, named as the Market names it, and Enter or Space opens it as a click does. The ✕ is its sibling.
+    const previewTap = (p: MarketplacePost) => ({
+        'data-testid': 'map-preview-tap',
+        role: 'button',
+        tabIndex: 0,
+        'aria-label': openListingLabel(p),
+        onClick: () => onNavigate && onNavigate('marketplace', p.id),
+        onKeyDown: (e: ReactKeyboardEvent) => {
+            if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); if (onNavigate) onNavigate('marketplace', p.id); }
+        },
+        className: `${POP_UP} cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-nature-500`,
+    });
+    // The card's one other control: closes the card and opens nothing (a 44 px target, its 28 px circle inside it).
+    const previewClose = (
+        <button type="button" onClick={(e) => { e.stopPropagation(); setPreviewPost(null); }} aria-label={t('Close preview')} className={POP_UP_CLOSE}>
+            <span aria-hidden="true" className={POP_UP_CLOSE_DOT}>✕</span>
+        </button>
+    );
+
+    // A card beside the open calendar needs about 19.5rem of map to its left (a card's width with its 0.75rem gutters). Where
+    // the map is too narrow for that, on a phone (the panel covers the map) and on a tablet whose side bar leaves little
+    // map, a card opening closes the calendar: the phone does the same (map.tsx drops the stack list when a card opens), and
+    // a card squeezed to a sliver or lying over the panel is the thing this is here to prevent. Measured when the card opens
+    // and when the map's width changes, in rem so larger text asks for more room.
+    useEffect(() => {
+        if (!calendarOpen || !previewPost) return;
+        const fit = () => {
+            const el = mapContainer.current;
+            if (!el) return;
+            const rem = parseFloat(getComputedStyle(document.documentElement).fontSize) || 16;
+            const wide = typeof window.matchMedia === 'function' && window.matchMedia('(min-width: 768px)').matches;
+            if (el.clientWidth - calendarPanelWidth(el.clientWidth, wide) < 19.5 * rem) {
+                calendarFromDoor.current = false;
+                setCalendarOpen(false);
+            }
+        };
+        fit();
+        if (typeof ResizeObserver === 'undefined' || !mapContainer.current) return;
+        const watch = new ResizeObserver(fit);
+        watch.observe(mapContainer.current);
+        return () => watch.disconnect();
+    }, [calendarOpen, previewPost]);
+
+    // The notes about where the pins were read from take the filter bar's spot, so they sit under it, whatever its height (two
+    // rows, and more at large text): the bar's measured height, then a 0.25rem gap. The bar is at 4.25rem, under the header.
+    const noteTop = 'top-[calc(4.25rem+var(--map-filter-h,0px)+0.25rem)]';
+    const noteStyle = { '--map-filter-h': `${filterH}px` } as CSSProperties;
 
     // Shared by the offer/need and event forms.
     function renderLocationPicker() {
@@ -2106,15 +2621,29 @@ export function MapPage({ identity, openNewPost, initialGroupId, initialPostType
         );
     }
 
+    /** The form's focus points for the post's body: named only when the member set one (core photo-focus.ts). */
+    function focusBody(): { photoFocus?: Array<PhotoFocus | null> } {
+        const list = newPostFocus.forPhotos(newPostPhotos);
+        return list ? { photoFocus: list } : {};
+    }
+
     function renderPhotoPicker(required: boolean) {
         return (
             <div className="mb-5">
                 <div className="flex gap-2 flex-wrap items-center">
                     {newPostPhotos.map((photo, i) => (
                         <div key={i} className="relative">
-                            <img src={photo} alt={t('photo {n}', { n: i + 1 })} className="w-16 h-16 object-cover rounded-xl border border-nature-200 shadow-sm" />
                             <button
-                                onClick={() => setNewPostPhotos(prev => prev.filter((_, j) => j !== i))}
+                                type="button"
+                                data-testid={`photo-adjust-${i}`}
+                                onClick={() => newPostFocus.open(photo)}
+                                aria-label={t('Choose what the card shows')}
+                                className="block p-0 border-0 bg-transparent rounded-xl cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500"
+                            >
+                                <img src={photo} alt={t('photo {n}', { n: i + 1 })} className="w-16 h-16 object-cover rounded-xl border border-nature-200 shadow-sm" />
+                            </button>
+                            <button
+                                onClick={() => { setNewPostPhotos(prev => prev.filter((_, j) => j !== i)); newPostFocus.removed(); }}
                                 aria-label={t('Remove photo')}
                                 className="absolute -top-1.5 -right-1.5 w-6 h-6 bg-bp-danger-fill hover:bg-bp-danger-hover border-none rounded-full text-bp-danger-on text-[11px] font-bold cursor-pointer flex items-center justify-center shadow-md transition-colors transform hover:scale-110"
                             >
@@ -2128,38 +2657,48 @@ export function MapPage({ identity, openNewPost, initialGroupId, initialPostType
                             <input
                                 type="file"
                                 accept="image/*"
+                                multiple
                                 className="hidden"
                                 onChange={(e) => {
-                                    const file = e.target.files?.[0];
-                                    if (!file) return;
-                                    const reader = new FileReader();
-                                    reader.onload = () => {
-                                        const img = new Image();
-                                        img.onload = () => {
-                                            const canvas = document.createElement('canvas');
-                                            const MAX = 800;
-                                            let w = img.width, h = img.height;
-                                            if (w > h) { if (w > MAX) { h = Math.round(h * MAX / w); w = MAX; } }
-                                            else { if (h > MAX) { w = Math.round(w * MAX / h); h = MAX; } }
-                                            canvas.width = w; canvas.height = h;
-                                            canvas.getContext('2d')!.drawImage(img, 0, 0, w, h);
-                                            const dataUrl = canvas.toDataURL('image/jpeg', 0.7);
-                                            setNewPostPhotos(prev => [...prev.slice(0, 4), dataUrl]);
-                                        };
-                                        img.src = reader.result as string;
-                                    };
-                                    reader.readAsDataURL(file);
+                                    // Several in one go, up to the room left, each through the same 800 px redraw, in the order picked.
+                                    const files = Array.from(e.target.files ?? []);
                                     e.target.value = '';
+                                    if (files.length === 0) return;
+                                    const before = newPostPhotos.length;
+                                    void pickedPostPhotos(files, 5 - before).then((picked) => {
+                                        if (picked.photos.length > 0) setNewPostPhotos(prev => [...prev, ...picked.photos].slice(0, 5));
+                                        // The photos this pick added open Adjust by themselves, one after another (Marty, 28 Nov 2026).
+                                        newPostFocus.added(picked.photos);
+                                        notePhotosLeftOut(picked.leftOut, Math.min(5, before + picked.photos.length));
+                                    });
                                 }}
                             />
                         </label>
                     )}
                 </div>
+                <PhotosLeftOut leftOut={photosLeftOut} />
+                {/* From one of the ideas (D5): what a first Offer's photo can show. The camera is asked for only at the photo's tap. */}
+                {newPostPhotoHint && newPostPhotos.length === 0 && (
+                    <p data-testid="composer-photo-hint" className="m-0 mt-2 text-sm text-nature-700 dark:text-nature-200 break-words">{newPostPhotoHint}</p>
+                )}
                 <p className={`text-xs font-semibold mt-2 uppercase tracking-wide ${required && validationErrors.has('photos') && newPostPhotos.length === 0 ? 'text-red-500' : 'text-nature-400'}`}>
                     {newPostPhotos.length === 0
                         ? (required ? t('0/5 photos (at least 1 required)') : t('0/5 photos (optional)'))
                         : t('{n}/5 photos', { n: newPostPhotos.length })}
                 </p>
+                {newPostPhotos.length > 0 && (
+                    <p className="m-0 mt-1 text-sm text-nature-600 dark:text-nature-300">{t('Tap a photo to choose what its card shows.')}</p>
+                )}
+                {newPostFocus.adjusting !== null && newPostPhotos.includes(newPostFocus.adjusting) && (
+                    <PhotoFocusDialog
+                        src={newPostFocus.adjusting}
+                        focus={newPostFocus.at(newPostFocus.adjusting)}
+                        step={newPostFocus.step}
+                        onCancel={newPostFocus.close}
+                        onDone={newPostFocus.done}
+                        onSkip={newPostFocus.skip}
+                    />
+                )}
                 {visitorNote && (
                     <p data-testid="composer-visitor-note" className="m-0 mt-2 text-sm text-nature-600 dark:text-nature-300">{visitorNote}</p>
                 )}
@@ -2173,7 +2712,7 @@ export function MapPage({ identity, openNewPost, initialGroupId, initialPostType
         ? (posting || !newPostTitle.trim() || !eventStart || (!eventOnline && postLat == null) || eventPhotoMissing)
         : newPostType === 'poll'
             ? (posting || !newPostTitle.trim() || pollOptions.filter(o => o.trim()).length < 2)
-            : offerNeedSubmit({ type: newPostType === 'need' ? 'need' : 'offer', title: newPostTitle, description: newPostDescription, credits: newPostCredits, priceMarked, hasLocation: postLat != null, photoCount: newPostPhotos.length, photoRequired, needBlocked, posting }).disabled;
+            : offerNeedSubmit({ type: newPostType === 'need' ? 'need' : 'offer', title: newPostTitle, description: newPostDescription, credits: newPostCredits, priceMarked, hasLocation: postLat != null, photoCount: newPostPhotos.length, photoRequired, posting }).disabled;
 
 
     return (
@@ -2192,7 +2731,8 @@ export function MapPage({ identity, openNewPost, initialGroupId, initialPostType
                 <p
                     role="status"
                     data-testid="map-location-hint"
-                    className="absolute top-[4.25rem] md:top-3 left-3 right-3 z-[100] m-0 mx-auto w-fit max-w-[calc(100%-1.5rem)] px-3.5 py-2 rounded-full bg-white/95 dark:bg-nature-900/95 border border-nature-200 dark:border-nature-700 shadow-md text-sm font-semibold text-center text-nature-800 dark:text-oat-50 pointer-events-none"
+                    style={noteStyle}
+                    className={`absolute ${noteTop} left-3 right-3 z-[100] m-0 mx-auto w-fit max-w-[calc(100%-1.5rem)] px-3.5 py-2 rounded-full bg-white/95 dark:bg-nature-900/95 border border-nature-200 dark:border-nature-700 shadow-md text-sm font-semibold text-center text-nature-800 dark:text-oat-50 pointer-events-none`}
                 >
                     {t("This community hasn't set its location yet")}
                 </p>
@@ -2202,7 +2742,8 @@ export function MapPage({ identity, openNewPost, initialGroupId, initialPostType
                 <p
                     role="status"
                     data-testid="map-near-empty"
-                    className={`absolute ${nearNoteTop} left-3 right-3 z-[100] m-0 mx-auto w-fit max-w-[calc(100%-1.5rem)] px-3.5 py-1 rounded-3xl bg-white/95 dark:bg-nature-900/95 border border-nature-200 dark:border-nature-700 shadow-md text-sm font-semibold text-center text-nature-800 dark:text-oat-50 flex flex-wrap items-center justify-center gap-x-2`}
+                    style={noteStyle}
+                    className={`absolute ${noteTop} left-3 right-3 z-[100] m-0 mx-auto w-fit max-w-[calc(100%-1.5rem)] px-3.5 py-1 rounded-3xl bg-white/95 dark:bg-nature-900/95 border border-nature-200 dark:border-nature-700 shadow-md text-sm font-semibold text-center text-nature-800 dark:text-oat-50 flex flex-wrap items-center justify-center gap-x-2`}
                 >
                     <span>
                         {near.from === 'area'
@@ -2217,7 +2758,8 @@ export function MapPage({ identity, openNewPost, initialGroupId, initialPostType
                 <p
                     role="status"
                     data-testid="map-area-failed"
-                    className={`absolute ${nearNoteTop} left-3 right-3 z-[100] m-0 mx-auto w-fit max-w-[calc(100%-1.5rem)] px-3.5 py-1 rounded-3xl bg-white/95 dark:bg-nature-900/95 border border-nature-200 dark:border-nature-700 shadow-md text-sm font-semibold text-center text-nature-800 dark:text-oat-50 flex flex-wrap items-center justify-center gap-x-2`}
+                    style={noteStyle}
+                    className={`absolute ${noteTop} left-3 right-3 z-[100] m-0 mx-auto w-fit max-w-[calc(100%-1.5rem)] px-3.5 py-1 rounded-3xl bg-white/95 dark:bg-nature-900/95 border border-nature-200 dark:border-nature-700 shadow-md text-sm font-semibold text-center text-nature-800 dark:text-oat-50 flex flex-wrap items-center justify-center gap-x-2`}
                 >
                     <span>{areaStanding}</span>
                 </p>
@@ -2227,7 +2769,8 @@ export function MapPage({ identity, openNewPost, initialGroupId, initialPostType
                 <p
                     role="status"
                     data-testid="map-area-failed"
-                    className={`absolute ${nearNoteTop} left-3 right-3 z-[100] m-0 mx-auto w-fit max-w-[calc(100%-1.5rem)] px-3.5 py-1 rounded-3xl bg-white/95 dark:bg-nature-900/95 border border-nature-200 dark:border-nature-700 shadow-md text-sm font-semibold text-center text-nature-800 dark:text-oat-50 flex flex-wrap items-center justify-center gap-x-2`}
+                    style={noteStyle}
+                    className={`absolute ${noteTop} left-3 right-3 z-[100] m-0 mx-auto w-fit max-w-[calc(100%-1.5rem)] px-3.5 py-1 rounded-3xl bg-white/95 dark:bg-nature-900/95 border border-nature-200 dark:border-nature-700 shadow-md text-sm font-semibold text-center text-nature-800 dark:text-oat-50 flex flex-wrap items-center justify-center gap-x-2`}
                 >
                     <span>{t("Couldn't check your area just now, so this is the newest from everywhere.")}</span>
                     <button type="button" onClick={() => setAreaTry(n => n + 1)} className="min-h-[44px] px-2 font-bold underline cursor-pointer">{t('Try again')}</button>
@@ -2237,7 +2780,8 @@ export function MapPage({ identity, openNewPost, initialGroupId, initialPostType
             {nearAgain && !showLocationHint && !showNewPost && (
                 <p
                     data-testid="map-near-again"
-                    className={`absolute ${nearNoteTop} left-3 right-3 z-[100] m-0 mx-auto w-fit max-w-[calc(100%-1.5rem)] px-3.5 py-1 rounded-3xl bg-white/95 dark:bg-nature-900/95 border border-nature-200 dark:border-nature-700 shadow-md text-sm font-semibold text-center text-nature-800 dark:text-oat-50 flex flex-wrap items-center justify-center gap-x-2`}
+                    style={noteStyle}
+                    className={`absolute ${noteTop} left-3 right-3 z-[100] m-0 mx-auto w-fit max-w-[calc(100%-1.5rem)] px-3.5 py-1 rounded-3xl bg-white/95 dark:bg-nature-900/95 border border-nature-200 dark:border-nature-700 shadow-md text-sm font-semibold text-center text-nature-800 dark:text-oat-50 flex flex-wrap items-center justify-center gap-x-2`}
                 >
                     <span>{t('Newest from everywhere.')}</span>
                     <button type="button" onClick={() => setEverywhere(false)} className="min-h-[44px] px-2 font-bold underline cursor-pointer">
@@ -2246,31 +2790,103 @@ export function MapPage({ identity, openNewPost, initialGroupId, initialPostType
                 </p>
             )}
 
-            {/* Event chips (docs/events-on-the-map.md §3) and Calendar button (DESIGN-map-calendar-fable.md §2, §6).
-                One row that scrolls sideways rather than wraps, so it holds at 320px with large text.
-                The calendar button is always shown; chips alone are gated by hasOpenEvents. */}
+            {/* The map's filter (the phone's, apps/native map.tsx; the rule is @beanpool/core map-type-filter.ts) and the Calendar
+                button (DESIGN-map-calendar-fable.md §2, §6). Row one: the type pills (All · Offers · Needs · Events) with a ✕ while
+                a filter is on, then the calendar button. Row two, always under it: one chip naming the category (it opens every
+                category as tiles) for All / Offers / Needs, or the date chips under Events. Each row scrolls sideways rather than
+                wraps, so it holds at 320px with large text. It sits under the header at every width: the header draws on the
+                map at md and up too (see AppHeader), so at md:top-3 the bar stood on the header's sync chip. */}
             {/* Hidden while composing: at 320px the New Post panel leaves only a strip of map to drop a pin in. */}
             {!showNewPost && (
                 <div
-                    className="absolute top-[4.25rem] md:top-3 left-0 z-[100] w-fit max-w-full px-3 py-1 flex flex-nowrap items-center gap-2 overflow-x-auto overscroll-x-contain"
-                    style={{ scrollbarWidth: 'none' }}
+                    ref={filterBarRef}
+                    data-testid="map-filter-bar"
+                    // Over the locate pill and the + button while the panel is open: the phone hides them then, and the tiles under them are taps.
+                    className={`absolute top-[4.25rem] left-0 ${categoryOpen ? 'z-[120]' : 'z-[100]'} w-fit max-w-full ${calendarOpen ? CHIPS_STOP_AT_CALENDAR_CLASS : ''} px-3 py-1 flex flex-col items-start gap-1.5 pointer-events-none`}
                 >
-                    {hasOpenEvents && (
+                    <ScrollHintRow
+                        testId="map-filter-row"
+                        className="max-w-full flex flex-nowrap items-center gap-2 overflow-x-auto overscroll-x-contain py-1"
+                    >
                         <div
-                            ref={eventChipsRef}
-                            data-testid="event-window-chips"
+                            data-testid="map-type-pills"
                             role="group"
-                            aria-label={t('Show events')}
-                            className="flex flex-nowrap items-center gap-2 overflow-x-auto overscroll-x-contain"
-                            style={{ scrollbarWidth: 'none' }}
+                            className="flex-shrink-0 flex flex-nowrap items-center p-0.5 rounded-full border border-nature-200 dark:border-nature-700 bg-white/95 dark:bg-nature-900/95 shadow-md"
                         >
-                            {EVENT_WINDOWS.map(w => (
+                            {MAP_TYPE_PILLS.map(pill => {
+                                const on = mapType === pill.id;
+                                const filled = pill.id === 'offers' ? 'bg-bp-commit-fill text-bp-commit-on'
+                                    : pill.id === 'needs' ? 'bg-bp-action-fill text-bp-action-on'
+                                    : pill.id === 'events' ? 'bg-violet-700 text-white'
+                                    : 'bg-nature-200 dark:bg-nature-700 text-nature-900 dark:text-white';
+                                return (
+                                    <button
+                                        key={pill.id}
+                                        type="button"
+                                        data-testid={`map-type-${pill.id}`}
+                                        aria-pressed={on}
+                                        onClick={() => selectMapType(pill.id)}
+                                        className={`flex-shrink-0 whitespace-nowrap min-h-[44px] px-3.5 rounded-full text-sm cursor-pointer transition-colors ${
+                                            on ? `${filled} font-extrabold` : 'text-nature-700 dark:text-oat-100 font-semibold'
+                                        }`}
+                                    >
+                                        {t(pill.label)}
+                                    </button>
+                                );
+                            })}
+                            {mapFiltersActive(mapFilterState) && (
+                                <button
+                                    type="button"
+                                    data-testid="map-filter-clear"
+                                    aria-label={t('Clear filters')}
+                                    onClick={clearMapFilters}
+                                    className="flex-shrink-0 min-h-[44px] min-w-[44px] px-2 rounded-full text-sm font-extrabold text-nature-600 dark:text-nature-300 cursor-pointer"
+                                >
+                                    <span aria-hidden="true">✕</span>
+                                </button>
+                            )}
+                        </div>
+                        <button
+                            type="button"
+                            data-testid="map-calendar-button"
+                            aria-label={t('Calendar')}
+                            aria-pressed={calendarOpen}
+                            onClick={() => {
+                                calendarFromDoor.current = false;
+                                setCalendarOpen(open => !open);
+                                setPreviewPost(null);
+                                setStackList(stackShut);
+                            }}
+                            className={`flex-shrink-0 min-h-[48px] min-w-[48px] px-3.5 rounded-full border text-sm font-bold shadow-md transition-colors flex items-center justify-center cursor-pointer ${
+                                calendarOpen
+                                    ? 'bg-violet-700 border-violet-700 text-white'
+                                    : 'bg-white/95 dark:bg-nature-900/95 border-nature-200 dark:border-nature-700 text-nature-800 dark:text-oat-50'
+                            }`}
+                        >
+                            <svg data-calendar-icon width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                                <rect x="3.5" y="5" width="17" height="15.5" rx="2.5" />
+                                <path d="M3.5 10h17M8 3v4M16 3v4" />
+                                <circle cx="8.5" cy="14.5" r="0.6" fill="currentColor" />
+                                <circle cx="12" cy="14.5" r="0.6" fill="currentColor" />
+                                <circle cx="15.5" cy="14.5" r="0.6" fill="currentColor" />
+                            </svg>
+                        </button>
+                    </ScrollHintRow>
+
+                    {mapType === 'events' ? (
+                        <ScrollHintRow
+                            testId="event-window-chips"
+                            role="group"
+                            aria-label={t('Filter events by date')}
+                            className="max-w-full flex flex-nowrap items-center gap-2 overflow-x-auto overscroll-x-contain py-1"
+                        >
+                            {MAP_EVENT_WINDOWS.map(w => (
                                 <button
                                     key={w.id}
                                     type="button"
                                     aria-pressed={eventWindow === w.id}
                                     onClick={() => { setEventWindow(w.id); setPreviewPost(null); fitEventPins(w.id); }}
-                                    className={`flex-shrink-0 whitespace-nowrap min-h-[48px] px-3.5 rounded-full border text-sm font-bold shadow-md transition-colors ${
+                                    className={`flex-shrink-0 whitespace-nowrap min-h-[48px] px-3.5 rounded-full border text-sm font-bold shadow-md transition-colors cursor-pointer ${
                                         eventWindow === w.id
                                             ? 'bg-violet-700 border-violet-700 text-white'
                                             : 'bg-white/95 dark:bg-nature-900/95 border-nature-200 dark:border-nature-700 text-nature-800 dark:text-oat-50'
@@ -2279,38 +2895,53 @@ export function MapPage({ identity, openNewPost, initialGroupId, initialPostType
                                     {w.id === 'all' ? t('All events') : w.id === 'today' ? t('Today') : w.id === 'weekend' ? t('This weekend') : t('Next 7 days')}
                                 </button>
                             ))}
+                        </ScrollHintRow>
+                    ) : (
+                        <div className="relative pointer-events-auto max-w-full">
+                            <button
+                                type="button"
+                                data-testid="map-category-chip"
+                                aria-expanded={categoryOpen}
+                                onClick={() => setCategoryOpen(open => !open)}
+                                className={`whitespace-nowrap min-h-[44px] px-3.5 rounded-full border text-sm font-bold shadow-md transition-colors cursor-pointer ${
+                                    mapCategory !== 'all'
+                                        ? `${categoryFill} border-transparent`
+                                        : 'bg-white/95 dark:bg-nature-900/95 border-nature-200 dark:border-nature-700 text-nature-800 dark:text-oat-50'
+                                }`}
+                            >
+                                {mapCategoryChipLabel(mapCategory, categoryOpen)}
+                            </button>
+                            {categoryOpen && (
+                                <div
+                                    data-testid="map-category-panel"
+                                    role="group"
+                                    aria-label={t('Filter by category')}
+                                    className="absolute left-0 top-full mt-1.5 w-[min(24rem,calc(100vw-1.5rem))] max-h-[min(60vh,28rem)] overflow-y-auto overscroll-contain grid gap-1 p-1 rounded-2xl bg-white dark:bg-nature-900 border border-nature-200 dark:border-nature-700 shadow-xl"
+                                    style={{ gridTemplateColumns: 'repeat(auto-fill, minmax(4.5rem, 1fr))' }}
+                                >
+                                    {MAP_CATEGORY_CHIPS.map(c => (
+                                        <button
+                                            key={c.id}
+                                            type="button"
+                                            aria-pressed={mapCategory === c.id}
+                                            onClick={() => { setMapCategory(c.id); setCategoryOpen(false); setPreviewPost(null); }}
+                                            className={`min-h-[48px] px-0.5 py-1 rounded-xl flex flex-col items-center justify-center text-center cursor-pointer ${
+                                                mapCategory === c.id ? `${categoryFill} font-extrabold` : 'bg-black/5 dark:bg-white/10 text-nature-800 dark:text-oat-50 font-semibold'
+                                            }`}
+                                        >
+                                            <span className="text-lg leading-snug" aria-hidden="true">{c.emoji}</span>
+                                            <span className="text-[0.7rem] leading-tight">{t(c.label)}</span>
+                                        </button>
+                                    ))}
+                                </div>
+                            )}
                         </div>
                     )}
-                    <button
-                        type="button"
-                        data-testid="map-calendar-button"
-                        aria-label={t('Calendar')}
-                        aria-pressed={calendarOpen}
-                        onClick={() => {
-                            calendarFromDoor.current = false;
-                            setCalendarOpen(open => !open);
-                            setPreviewPost(null);
-                            setStackList(stackShut);
-                        }}
-                        className={`flex-shrink-0 min-h-[48px] min-w-[48px] px-3.5 rounded-full border text-sm font-bold shadow-md transition-colors flex items-center justify-center cursor-pointer ${
-                            calendarOpen
-                                ? 'bg-violet-700 border-violet-700 text-white'
-                                : 'bg-white/95 dark:bg-nature-900/95 border-nature-200 dark:border-nature-700 text-nature-800 dark:text-oat-50'
-                        }`}
-                    >
-                        <svg data-calendar-icon width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                            <rect x="3.5" y="5" width="17" height="15.5" rx="2.5" />
-                            <path d="M3.5 10h17M8 3v4M16 3v4" />
-                            <circle cx="8.5" cy="14.5" r="0.6" fill="currentColor" />
-                            <circle cx="12" cy="14.5" r="0.6" fill="currentColor" />
-                            <circle cx="15.5" cy="14.5" r="0.6" fill="currentColor" />
-                        </svg>
-                    </button>
                 </div>
             )}
 
-            {/* FAB Pill - Bottom Left (avoids header overlap). It gives way to the list or calendar, which would cut it in half. */}
-            <div className={`${stackOpen || calendarOpen ? 'hidden' : 'flex'} absolute bottom-[6.5rem] left-3 flex-col items-center bg-white/95 dark:bg-nature-900/95 backdrop-blur-md shadow-[0_8px_30px_rgb(0,0,0,0.15)] border border-nature-200 dark:border-nature-700 rounded-2xl z-[100] overflow-hidden`}>
+            {/* FAB Pill - Bottom Left (avoids header overlap). It gives way to the list or calendar, which would cut it in half, and from md up to a pin card, which stands at the same left edge. */}
+            <div className={`${stackOpen || calendarOpen ? 'hidden' : previewPost ? 'flex md:hidden' : 'flex'} absolute bottom-[6.5rem] left-3 flex-col items-center bg-white/95 dark:bg-nature-900/95 backdrop-blur-md shadow-[0_8px_30px_rgb(0,0,0,0.15)] border border-nature-200 dark:border-nature-700 rounded-2xl z-[100] overflow-hidden`}>
                 <button
                     onClick={handleLocate}
                     aria-label={t('My location')}
@@ -2355,7 +2986,7 @@ export function MapPage({ identity, openNewPost, initialGroupId, initialPostType
             {/* Floating Add Button — bottom right. A visitor posts nothing; the lobby's Join is the way. */}
             {!showNewPost && !visitor && (
                 <button
-                    onClick={tryOpenComposer}
+                    onClick={openFromPlus}
                     aria-label={t('New Post')}
                     className="fixed bottom-[calc(var(--bottom-nav-offset)+1.5rem)] md:bottom-6 right-3 w-14 h-14 rounded-full bg-bp-cta-fill hover:bg-bp-cta-hover text-bp-cta-on text-3xl font-light z-[101] shadow-[0_8px_30px_rgb(226,114,91,0.4)] flex items-center justify-center transition-transform transform hover:scale-105 border-2 border-white/20"
                     style={{ bottom: 'calc(var(--bottom-nav-offset) + 1.5rem)' }}
@@ -2393,148 +3024,96 @@ export function MapPage({ identity, openNewPost, initialGroupId, initialPostType
                 onStartEvent={visitor ? undefined : () => {
                     calendarFromDoor.current = false;
                     setCalendarOpen(false);
+                    doorMeetsKeptPost('event');
                     setNewPostType('event');
                     tryOpenComposer();
                 }}
             />
         )}
 
-        {/* Map Preview Card — an event shows its own card (§3) */}
+        {/* The map's pop-up is the Market's list card with a ✕ (DESIGN-card-style-box-fable.md §2, slice M1; Marty, 4 Nov:
+            "look at the similar market place offer and map card offer"): the same photo slot, chips, title, who or date,
+            place and mark, lifted off the map by the floating shadow. A tap anywhere on the card opens the item (Marty,
+            4 Nov), so it has no View button; the ✕ is its one other control and sits beside the card's tap target, never
+            inside it. An event keeps Going / Interested on its card (decided 4 Nov): the web map's only way to answer. */}
         {previewPost && previewPost.type === 'event' && (
-            <div data-testid="map-preview-card" className="absolute bottom-0 left-0 right-0 z-[150] flex flex-col justify-end items-center pointer-events-none pb-[calc(var(--bottom-nav-offset)+0.5rem)] md:pb-4" style={covered ? { display: 'none' } : undefined}>
-                <div className="m-3 w-[calc(100%-1.5rem)] max-w-[28rem] pointer-events-auto relative flex flex-col gap-2 bg-white dark:bg-nature-900 rounded-[24px] p-2 shadow-[0_10px_20px_rgba(0,0,0,0.15)] border border-nature-200 dark:border-nature-800">
-                    <EventCard
-                        post={previewPost}
-                        identity={identity}
-                        visitor={visitor}
-                        // From where the member is, once they tapped the target (as before); else the node's number from
-                        // their area, or measured here from the exact place they picked (the node had it rounded).
-                        distanceKm={userLocation && previewPost.lat != null && previewPost.lng != null
-                            ? haversineDistance(userLocation.lat, userLocation.lng, previewPost.lat, previewPost.lng)
-                            : listingDistanceKm(previewPost, near?.from === 'setting'
-                                ? (lat, lng) => haversineDistance(near.circle.lat, near.circle.lng, lat, lng) : null, near)}
-                        onOpen={() => onNavigate && onNavigate('marketplace', previewPost.id)}
-                        onRsvpChange={(p) => { setPreviewPost(p); refreshPosts().catch(() => {}); }}
-                    />
-                    <div className="flex gap-2">
-                        <button
-                            type="button"
-                            onClick={() => onNavigate && onNavigate('marketplace', previewPost.id)}
-                            className="flex-1 min-h-[48px] rounded-xl border-none font-bold text-white text-sm bg-violet-700 hover:bg-violet-800"
-                        >
-                            {t('View Details')}
-                        </button>
-                        <button
-                            type="button"
-                            onClick={() => setPreviewPost(null)}
-                            aria-label={t('Close preview')}
-                            className="flex-shrink-0 min-h-[48px] min-w-[48px] rounded-xl bg-black/5 dark:bg-white/10 border-none text-sm font-extrabold text-gray-600 dark:text-gray-300"
-                        >
-                            ✕
-                        </button>
+            <div data-testid="map-preview-card" className={previewWrapClass} style={covered ? { display: 'none' } : undefined}>
+                <div className="m-4 w-[calc(100%-2rem)] max-w-[28rem] pointer-events-auto relative">
+                    <div className={POP_UP}>
+                        <EventCard
+                            post={previewPost}
+                            identity={identity}
+                            visitor={visitor}
+                            viewMode="list"
+                            popUp
+                            distanceKm={previewDistanceKm(previewPost)}
+                            onOpen={() => onNavigate && onNavigate('marketplace', previewPost.id)}
+                            onRsvpChange={(p) => { setPreviewPost(p); refreshPosts().catch(() => {}); }}
+                            // The map's pop-up is one card, not a list, and the web's only way to answer from the map.
+                            rsvpOnCard
+                        />
                     </div>
+                    {previewClose}
                 </div>
             </div>
         )}
         {previewPost && previewPost.type !== 'event' && visitor && (
-            // A visitor's pin card (G9a §7): the listing's title and "near here", since the pin is its area's centre, and
-            // the way to its detail sheet. No price, no name, no badge.
-            <div data-testid="map-preview-card" className="absolute bottom-0 left-0 right-0 z-[150] flex flex-col justify-end items-center pointer-events-none pb-[calc(var(--bottom-nav-offset)+0.5rem)] md:pb-4" style={covered ? { display: 'none' } : undefined}>
-                <div className="bg-white dark:bg-nature-900 m-4 w-[calc(100%-2rem)] max-w-[28rem] rounded-[24px] p-4 flex flex-row gap-4 shadow-[0_10px_20px_rgba(0,0,0,0.15)] pointer-events-auto relative border border-nature-200 dark:border-nature-800">
-                    {/* A 44 px target, as the event card's ✕ (48 px) is: the small circle sits where it was, inside it. */}
-                    <button
-                        type="button"
-                        onClick={() => setPreviewPost(null)}
-                        aria-label={t('Close preview')}
-                        className="absolute top-1 right-1 min-w-[44px] min-h-[44px] p-0 rounded-full bg-transparent flex items-center justify-center border-none cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500"
-                    >
-                        <span aria-hidden="true" className="w-7 h-7 rounded-full bg-black/5 dark:bg-white/10 flex items-center justify-center text-xs font-extrabold text-gray-500 dark:text-gray-300">✕</span>
-                    </button>
-                    <div className="w-[72px] h-[72px] rounded-2xl overflow-hidden bg-gray-100 dark:bg-nature-800 flex items-center justify-center shrink-0">
-                        {previewPost.photos && previewPost.photos.length > 0
-                            ? <img src={listPhotoUrl(previewPost.photos[0])} alt="" className="w-full h-full object-cover" />
-                            : <span className="text-3xl" aria-hidden="true">{MARKETPLACE_CATEGORIES_BY_ID.get(previewPost.category)?.emoji || '📦'}</span>}
+            // A visitor's pin card (G9a §7): the list card with the listing's own words only, its title and "near here",
+            // since the pin is its area's centre. No price, no name, no badge.
+            <div data-testid="map-preview-card" className={previewWrapClass} style={covered ? { display: 'none' } : undefined}>
+                <div className="m-4 w-[calc(100%-2rem)] max-w-[28rem] pointer-events-auto relative">
+                    <div {...previewTap(previewPost)}>
+                        <div className={listCard()}>
+                            <div className={LIST_PHOTO}>
+                                <ListPhoto
+                                    photo={previewPost.photos?.[0]}
+                                    fallback={<span className={LIST_PHOTO_FILL}><CategoryTile category={previewPost.category} kind="listing" size="thumb" /></span>}
+                                    alt="" className={`${LIST_PHOTO_FILL} object-cover`}
+                                    style={cardObjectPosition(previewPost, previewPost.photos?.[0])}
+                                />
+                            </div>
+                            <div className={LIST_TEXT}>
+                                <span className={`flex flex-wrap items-center gap-1 min-w-0 ${POP_UP_CLOSE_ROOM}`}>
+                                    <span className={chip(previewPost.type === 'need' ? 'need' : 'offer')}>
+                                        {upperCase(previewPost.type === 'need' ? t('need', undefined, 'post type') : t('offer', undefined, 'post type'))}
+                                    </span>
+                                    {previewCategory && (
+                                        <span className={chip('quiet')}>{previewCategory.emoji} <span>{t(previewCategory.label)}</span></span>
+                                    )}
+                                </span>
+                                <span data-testid="map-preview-title" dir="auto" className={`block w-full min-w-0 break-words line-clamp-2 ${LIST_TYPE.loud} ${CARD_INK.title}`}>
+                                    {previewPost.title}
+                                </span>
+                                <span data-testid="map-preview-near" className={`block w-full truncate ${LIST_TYPE.place} ${CARD_INK.secondary}`}>
+                                    <span aria-hidden="true">📍 </span>{t('near here')}
+                                </span>
+                            </div>
+                        </div>
                     </div>
-                    <div className="flex-1 min-w-0 flex flex-col justify-center pr-6">
-                        <span data-testid="map-preview-title" className="text-base font-extrabold text-gray-900 dark:text-white leading-tight break-words">
-                            {previewPost.title}
-                        </span>
-                        <span data-testid="map-preview-near" className="text-sm font-medium text-gray-500 dark:text-gray-300 mb-2">{t('near here')}</span>
-                        <button
-                            onClick={() => onNavigate && onNavigate('marketplace', previewPost.id)}
-                            className="min-h-[44px] py-2 px-4 rounded-xl border-none font-bold text-white text-sm cursor-pointer bg-indigo-600 hover:bg-indigo-700"
-                        >
-                            {t('View Details')}
-                        </button>
-                    </div>
+                    {previewClose}
                 </div>
             </div>
         )}
         {previewPost && previewPost.type !== 'event' && !visitor && (
-            <div data-testid="map-preview-card" className="absolute bottom-0 left-0 right-0 z-[150] flex flex-col justify-end items-center pointer-events-none pb-[calc(var(--bottom-nav-offset)+0.5rem)] md:pb-4" style={covered ? { display: 'none' } : undefined}>
-                <div className="bg-white dark:bg-nature-900 m-4 w-[calc(100%-2rem)] max-w-[28rem] rounded-[24px] p-4 flex flex-row shadow-[0_10px_20px_rgba(0,0,0,0.15)] pointer-events-auto relative border border-nature-200 dark:border-nature-800 transition-colors">
-                    <button 
-                        onClick={() => setPreviewPost(null)}
-                        aria-label={t('Close preview')}
-                        className="absolute top-3 right-3 w-7 h-7 rounded-full bg-black/5 dark:bg-white/10 flex items-center justify-center border-none text-xs font-extrabold text-gray-500 dark:text-gray-200 cursor-pointer hover:bg-black/10 dark:hover:bg-white/20 transition-colors"
-                    >
-                        ✕
-                    </button>
-                    {previewPost.photos && previewPost.photos.length > 0 ? (
-                        <button
-                            type="button"
-                            onClick={(e) =>
-                                setLightboxState({
-                                    isOpen: true,
-                                    photos: previewPost.photos!,
-                                    initialIndex: 0,
-                                    title: previewPost.title,
-                                    triggerElement: e.currentTarget,
-                                })
-                            }
-                            aria-label={t('View enlarged photo: {title}', { title: previewPost.title })}
-                            className="w-[90px] h-[90px] rounded-2xl overflow-hidden cursor-zoom-in focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-nature-500 shrink-0"
-                        >
-                            <img src={listPhotoUrl(previewPost.photos[0])} alt="" className="w-full h-full object-cover bg-gray-100 dark:bg-nature-800" />
-                        </button>
-                    ) : (
-                        <div className="w-[90px] h-[90px] rounded-2xl bg-gray-100 dark:bg-nature-800 flex items-center justify-center transition-colors">
-                            <span className="text-4xl">{MARKETPLACE_CATEGORIES_BY_ID.get(previewPost.category)?.emoji || '📦'}</span>
-                        </div>
-                    )}
-                    <div className="flex-1 ml-4 min-w-0 flex flex-col justify-center">
-                        <div className="flex items-center mb-1 pr-7">
-                            <span className="text-xs font-bold text-gray-500 dark:text-gray-300 uppercase tracking-wider truncate flex-1">
-                                {MARKETPLACE_CATEGORIES_BY_ID.get(previewPost.category)?.label || previewPost.category}
-                            </span>
-                        </div>
-                        <div className="flex items-baseline justify-between gap-2 mb-1">
-                            <span data-testid="map-preview-title" className="text-lg font-extrabold text-gray-900 dark:text-white mb-1 leading-tight line-clamp-1 transition-colors flex-1 min-w-0">
-                                {previewPost.title}
-                            </span>
-                            {/* A member's copy has no price here: `credits` is 0, and its line below says what it is at home. */}
-                            {!eventCopyOf(previewPost) && (
-                                <span className="text-sm font-extrabold text-emerald-500 dark:text-emerald-400 shrink-0">
-                                    {t('{amount}B', { amount: previewPost.credits })}
-                                </span>
-                            )}
-                        </div>
-                        {eventCopyOf(previewPost)
-                            ? <span data-testid="map-copy-line" className="text-sm font-medium text-gray-500 dark:text-gray-300 mb-3 break-words transition-colors">{copyPriceLine(eventCopyOf(previewPost)!)}</span>
-                            : (
-                                <span className="text-sm font-medium text-gray-500 dark:text-gray-300 mb-3 truncate transition-colors">
-                                    {previewPost.authorCallsign} {(previewPost as any)._remoteNode ? '🌐' : ''}{tierForCredit(previewPost.authorEnergyCycled ?? 0).name === 'Elder' ? <> ⛰️ <span>{t(TIER_WORDS.Elder)}</span></> : ''}
-                                </span>
-                            )}
-                        <button
-                            onClick={() => onNavigate && onNavigate('marketplace', previewPost.id)}
-                            className={`py-2 px-4 rounded-xl border-none font-bold text-sm cursor-pointer shadow-sm transition-transform hover:scale-[1.02] active:scale-[0.98] ${
-                                previewPost.type === 'offer' ? 'bg-indigo-600 hover:bg-indigo-700 text-white' : 'bg-bp-cta-fill hover:bg-bp-cta-hover text-bp-cta-on'
-                            }`}
-                        >
-                            {t('View Details')}
-                        </button>
+            <div data-testid="map-preview-card" className={previewWrapClass} style={covered ? { display: 'none' } : undefined}>
+                <div className="m-4 w-[calc(100%-2rem)] max-w-[28rem] pointer-events-auto relative">
+                    {/* The owner's name is shown, not pressed: a press on it opens the listing like any part of the card. A
+                        member's copy has no price and no name: its line says what it is at home (MarketplaceCard). */}
+                    <div {...previewTap(previewPost)}>
+                        <MarketplaceCard
+                            // The API's post, as the Market passes it (lib/marketplace's type also asks for a `location`).
+                            post={previewPost as any}
+                            viewMode="list"
+                            popUp
+                            authorEnergy={previewPost.authorEnergyCycled ?? 0}
+                            authorAvatarUrl={previewPost.authorAvatarUrl}
+                            remoteNode={(previewPost as any)._remoteNode ?? (previewPost as any).originNode}
+                            isOwnPost={!!(identity?.publicKey && previewPost.authorPublicKey === identity.publicKey)}
+                            distanceKm={previewDistanceKm(previewPost)}
+                            beansMarked={priceMarked}
+                        />
                     </div>
+                    {previewClose}
                 </div>
             </div>
         )}
@@ -2554,6 +3133,7 @@ export function MapPage({ identity, openNewPost, initialGroupId, initialPostType
                 <div className="flex justify-between items-center mb-4">
                     <span className="font-bold text-lg text-nature-950 dark:text-white tracking-tight">{eventEdit ? t('Edit Event') : eventIsCopy ? t('Copy Event') : t('New Post')}</span>
                     <button onClick={() => {
+                        draftTopicRef.current = null;
                         setShowNewPost(false);
                         setShowPricingGuide(false);
                         setPostApproximate(false);
@@ -2566,8 +3146,10 @@ export function MapPage({ identity, openNewPost, initialGroupId, initialPostType
                         setComposerShop({ kind: 'hidden' });
                         setComposerInShop(false);
                         setEventIsCopy(false);
-                        if (eventEdit) {
-                            // Leaving an edit drops what was typed: the next New Post starts empty, not as this event.
+                        if (eventEdit || eventIsCopy) {
+                            // Leaving an edit drops what was typed: the next New Post starts empty, not as this event. A copy
+                            // the same: its words are the source event's, not the member's, so the next + brings the kept
+                            // post back and never writes the event's words over it (review of #3435, round 3).
                             setNewPostTitle('');
                             setNewPostDescription('');
                             setNewPostPhotos([]);
@@ -2582,6 +3164,43 @@ export function MapPage({ identity, openNewPost, initialGroupId, initialPostType
                     </button>
                 </div>
 
+                {/* A post started earlier and kept in this browser (lib/composer-draft.ts), back in the form: the phone's
+                    "Unfinished post" with its Start fresh, which empties the form and lets the kept post go. */}
+                {/* A door's draft over that post: the phone's "Replace your unfinished post?", asked here in the form. */}
+                {replaceAsk && (
+                    <div data-testid="composer-replace-ask" role="group" aria-label={t('Replace your unfinished post?')} className="mb-3 px-3 py-2 rounded-xl border border-border-primary bg-bg-card min-w-0">
+                        <p className="m-0 text-sm font-bold text-text-primary break-words">{t('Replace your unfinished post?')}</p>
+                        <p className="m-0 mt-1 text-sm text-text-secondary break-words">{t('You have an unfinished post on the map. Going on replaces it.')}</p>
+                        <div className="flex flex-wrap justify-end gap-2 mt-1">
+                            <button type="button" onClick={() => setReplaceAsk(null)}
+                                className="min-h-[44px] px-3 bg-transparent border-none cursor-pointer text-sm font-bold text-text-secondary">{t('Cancel')}</button>
+                            <button type="button" onClick={() => putDraftIn(replaceAsk)}
+                                className="min-h-[44px] px-3 bg-transparent border-none cursor-pointer text-sm font-bold text-link underline">{t('Go on')}</button>
+                        </div>
+                    </div>
+                )}
+                {/* A door that asked for the other of Offer and Need (D): the phone's "Unfinished post" question, asked here over
+                    the kept post. Continue keeps it; Start fresh empties the form on the door's kind and lets the kept post go. */}
+                {kindAsk && !replaceAsk && (
+                    <div data-testid="composer-kind-ask" role="group" aria-label={t('Unfinished post')} className="mb-3 px-3 py-2 rounded-xl border border-border-primary bg-bg-card min-w-0">
+                        <p className="m-0 text-sm font-bold text-text-primary break-words">{t('Unfinished post')}</p>
+                        <p className="m-0 mt-1 text-sm text-text-secondary break-words">{t('You started a post earlier. Continue it, or start fresh?')}</p>
+                        <div className="flex flex-wrap justify-end gap-2 mt-1">
+                            <button type="button" onClick={() => startFreshAs(kindAsk)}
+                                className="min-h-[44px] px-3 bg-transparent border-none cursor-pointer text-sm font-bold text-text-secondary">{t('Start fresh')}</button>
+                            <button type="button" onClick={() => setKindAsk(null)}
+                                className="min-h-[44px] px-3 bg-transparent border-none cursor-pointer text-sm font-bold text-link underline">{t('Continue')}</button>
+                        </div>
+                    </div>
+                )}
+                {resumed && !replaceAsk && !kindAsk && !eventEdit && !eventIsCopy && (newPostType === 'offer' || newPostType === 'need') && (
+                    <div data-testid="composer-resumed" className="flex flex-wrap items-center justify-between gap-2 mb-3 px-3 py-1 rounded-xl border border-border-primary bg-bg-card min-w-0">
+                        <span className="text-sm font-bold text-text-primary break-words min-w-0">{t('Unfinished post')}</span>
+                        <button type="button" onClick={startFresh}
+                            className="min-h-[44px] px-2 shrink-0 bg-transparent border-none cursor-pointer text-sm font-bold text-link underline">{t('Start fresh')}</button>
+                    </div>
+                )}
+
                 {/* Editing: the type, the audience and the host are what the event IS, and the node keeps them —
                     say so once instead of showing controls that would do nothing. */}
                 {eventEdit && (
@@ -2594,14 +3213,24 @@ export function MapPage({ identity, openNewPost, initialGroupId, initialPostType
 
                 {/* Type toggle */}
                 {!eventEdit && (<>
-                <div className="grid grid-cols-2 min-[400px]:grid-cols-4 gap-2 mb-4">
+                {/* One short line under each choice (core's POST_TYPE_LINES, as the phone's chooser says it): the button's own name stays
+                    its title, and the line is its description. Two columns, so a line has room at 320 px with 1.3x text. */}
+                <div className="grid grid-cols-2 gap-2 mb-4">
                     {(['offer', 'need', 'poll', 'event'] as const).map(tName => (
+                        <div key={tName} className="min-w-0">
                         <button
-                            key={tName}
                             type="button"
                             aria-pressed={newPostType === tName}
-                            onClick={() => { setNewPostType(tName); setValidationErrors(new Set()); if (tName !== 'event') setEventIsCopy(false); }}
-                            className={`flex-1 py-3 rounded-xl border text-[15px] font-bold capitalize transition-all shadow-sm ${
+                            aria-describedby={`new-post-type-line-${tName}`}
+                            onClick={() => {
+                                setValidationErrors(new Set());
+                                // A kept post waiting outside a blank form (A): its Offer or Need is a door that asks for that kind (D).
+                                if (keptAside.current && audienceScope !== 'group' && (tName === 'offer' || tName === 'need') && doorMeetsKeptPost(tName)) return;
+                                // The member picked a kind themselves: the door's question is answered (never left over another form).
+                                if (kindAskRef.current) setKindAsk(null);
+                                setNewPostType(tName); if (tName !== 'event') setEventIsCopy(false);
+                            }}
+                            className={`w-full py-3 rounded-xl border text-[15px] font-bold capitalize transition-all shadow-sm ${
                                 newPostType === tName
                                     ? (tName === 'offer' ? 'bg-bp-commit-fill border-bp-commit-fill text-bp-commit-on shadow-md scale-[1.02]' : tName === 'need' ? 'bg-bp-action-fill border-bp-action-fill text-bp-action-on shadow-md scale-[1.02]' : tName === 'event' ? 'bg-violet-700 border-violet-700 text-white shadow-md scale-[1.02]' : 'bg-purple-600 border-purple-600 text-white shadow-md scale-[1.02]')
                                     : 'bg-white dark:bg-nature-800 border-nature-200 dark:border-nature-700 text-nature-500 dark:text-nature-300 hover:bg-oat-50 dark:hover:bg-nature-700 dark:hover:text-nature-200'
@@ -2609,7 +3238,24 @@ export function MapPage({ identity, openNewPost, initialGroupId, initialPostType
                         >
                             {tName === 'offer' ? t('🟢 Offer') : tName === 'need' ? t('🟠 Need') : tName === 'event' ? t('Event') : t('🗳️ Poll')}
                         </button>
+                        <p id={`new-post-type-line-${tName}`} data-testid={`new-post-type-line-${tName}`} className="m-0 mt-1 px-1 text-center text-xs leading-snug text-nature-600 dark:text-nature-300 break-words">
+                            {t(POST_TYPE_LINES[tName])}
+                        </p>
+                        </div>
                     ))}
+                    {/* The fifth (slice K4): Local knowledge is written in Learn, never on the map, so this hands over to Learn's
+                        form (the `learn-suggest` door) and the panel holds no form of its own. Only where Learn is on. */}
+                    {learnLive && onNavigate && !visitor && (
+                        <div className="min-w-0 col-span-2">
+                            <button type="button" data-testid="new-post-type-knowledge" aria-describedby="new-post-type-line-knowledge" onClick={() => onNavigate('learn-suggest')}
+                                className="w-full py-3 rounded-xl border text-[15px] font-bold transition-all shadow-sm bg-white dark:bg-nature-800 border-nature-200 dark:border-nature-700 text-nature-500 dark:text-nature-300 hover:bg-oat-50 dark:hover:bg-nature-700 dark:hover:text-nature-200">
+                                {t('📖 Local knowledge')}
+                            </button>
+                            <p id="new-post-type-line-knowledge" className="m-0 mt-1 px-1 text-center text-xs leading-snug text-nature-600 dark:text-nature-300 break-words">
+                                {t(POST_TYPE_LINES.knowledge)}
+                            </p>
+                        </div>
+                    )}
                 </div>
 
                 {/* Audience Scope Selector — scope must be unmistakable before posting (Item 10) */}
@@ -3034,6 +3680,12 @@ export function MapPage({ identity, openNewPost, initialGroupId, initialPostType
                         )}
                     </div>
                 ) : newPostType === 'poll' ? (
+                    pollWeekHolds && pollWaitUntil !== null ? (
+                    <p data-testid="poll-week-notice" role="status" className="m-0 mb-4 p-4 rounded-xl border border-purple-200 dark:border-purple-800 bg-purple-50 dark:bg-purple-950/30 text-[15px] leading-relaxed font-semibold text-purple-900 dark:text-purple-100" style={{ overflowWrap: 'anywhere' }}>
+                        🗳️ {pollWeekNotice(pollWaitUntil)}
+                        {userGroups.length > 0 && <span data-testid="poll-week-group-note" className="block mt-2 font-medium">{pollWeekGroupNote()}</span>}
+                    </p>
+                    ) : (
                     <div className="space-y-4 mb-4">
                         <div>
                             <label className="block text-xs font-bold text-nature-600 dark:text-nature-300 uppercase tracking-wider mb-1">
@@ -3080,7 +3732,7 @@ export function MapPage({ identity, openNewPost, initialGroupId, initialPostType
                                                 setPollOptions(next);
                                                 setValidationErrors(prev => { const n = new Set(prev); n.delete('options'); return n; });
                                             }}
-                                            className="flex-1 py-2.5 px-3.5 rounded-xl border border-nature-200 dark:border-nature-700 bg-white dark:bg-nature-800 text-nature-900 dark:text-white text-sm focus:outline-none focus:ring-2 focus:ring-purple-300"
+                                            className="flex-1 min-w-0 py-2.5 px-3.5 rounded-xl border border-nature-200 dark:border-nature-700 bg-white dark:bg-nature-800 text-nature-900 dark:text-white text-sm focus:outline-none focus:ring-2 focus:ring-purple-300"
                                         />
                                         {pollOptions.length > 2 && (
                                             <button
@@ -3120,15 +3772,16 @@ export function MapPage({ identity, openNewPost, initialGroupId, initialPostType
                             <label className="block text-xs font-bold text-nature-600 dark:text-nature-300 uppercase tracking-wider mb-1">
                                 {t('Duration')}
                             </label>
-                            <div className="flex gap-2">
-                                {([3, 7, 14] as const).map(days => (
+                            {/* Wraps: an owner or an admin has five lengths, three then two on a narrow screen; a member's three share one row. */}
+                            <div className="flex flex-wrap gap-2">
+                                {pollDayChoices.map(days => (
                                     <button
                                         key={days}
                                         type="button"
-                                        aria-pressed={pollDurationDays === days}
+                                        aria-pressed={pollDays === days}
                                         onClick={() => setPollDurationDays(days)}
-                                        className={`flex-1 min-h-[44px] py-2 rounded-xl border text-sm font-semibold transition-all ${
-                                            pollDurationDays === days
+                                        className={`grow basis-[28%] min-w-0 min-h-[44px] px-1 py-2 rounded-xl border text-sm font-semibold transition-all ${
+                                            pollDays === days
                                                 ? 'bg-purple-600 border-purple-600 text-white shadow-sm'
                                                 : 'bg-white dark:bg-nature-800 border-nature-200 dark:border-nature-700 text-nature-600 dark:text-nature-300'
                                         }`}
@@ -3178,27 +3831,16 @@ export function MapPage({ identity, openNewPost, initialGroupId, initialPostType
                             </p>
                         )}
                     </div>
+                    )
                 ) : (
                     <>
-                        {needBlocked && (
-                            <div className="mb-4 p-3 rounded-xl border border-amber-300 dark:border-amber-800 bg-amber-50 dark:bg-amber-950/20 text-amber-800 dark:text-amber-200 text-sm">
-                                <p className="font-bold mb-1">{t('💡 Contributions First')}</p>
-                                <p className="text-[13px] leading-snug">
-                                    <Sentence
-                                        text={t('BeanPool is a mutual-credit community. To encourage a culture of giving, new members must list at least one Offer before they can post Needs. Let the community know what you can give back — switch to {offer} above. (Or ask an Elder to vouch for you.)')}
-                                        parts={{
-                                            offer: <span className="font-bold">{t('🟢 Offer')}</span>
-                                        }}
-                                    />
-                                </p>
-                            </div>
-                        )}
 
-                        {/* Category */}
+                        {/* Category. px-3, not px-4: at 320 px with 1.3x text the 8 px are what "Food & Produce" needed whole. A
+                            longer name ends at the box's edge (a native select can't wrap); its open list shows every name whole. */}
                         <select
                             value={newPostCategory}
                             onChange={e => setNewPostCategory(e.target.value)}
-                            className="w-full mb-3 py-3 px-4 rounded-xl border border-nature-200 dark:border-nature-700 bg-white dark:bg-nature-800 text-nature-900 dark:text-white text-[15px] focus:outline-none focus:ring-2 focus:ring-terra-300 shadow-sm appearance-auto cursor-pointer"
+                            className="w-full mb-3 py-3 px-3 rounded-xl border border-nature-200 dark:border-nature-700 bg-white dark:bg-nature-800 text-nature-900 dark:text-white text-[15px] focus:outline-none focus:ring-2 focus:ring-terra-300 shadow-sm appearance-auto cursor-pointer"
                         >
                             {MARKETPLACE_CATEGORIES.map(c => (
                                 <option key={c.id} value={c.id}>{t('{emoji} {label}', { emoji: c.emoji, label: t(c.label) })}</option>
@@ -3220,41 +3862,85 @@ export function MapPage({ identity, openNewPost, initialGroupId, initialPostType
 
                         {renderLocationPicker()}
 
-                        {/* Title + Credits */}
-                        <div className="flex gap-2 mb-3">
+                        {/* Title + Credits. Each wraps: the title on its own line, then PRICE FOR ONE with its box and unit (§2.4).
+                            Otherwise the price sits beside the title where the panel has room for both (12rem of title), and wraps
+                            under it where it hasn't: at 320 px with 1.3x text the panel is 220 px, and the title box alone, at its
+                            natural width, had pushed the price and its unit past the panel's edge, out of sight (walk of 6 Dec).
+                            min-w-0 on every box: an input's natural width never holds the row open. */}
+                        <div className={`flex flex-wrap gap-2 mb-3 ${eachChosen ? 'items-center' : ''}`}>
                             <input
                                 placeholder={t('What do you need/offer?')}
                                 value={newPostTitle}
                                 onChange={e => { setNewPostTitle(e.target.value); setValidationErrors(prev => { const n = new Set(prev); n.delete('title'); return n; }); }}
-                                className={`flex-1 py-3 px-4 rounded-xl border bg-white dark:bg-nature-800 text-nature-900 dark:text-white text-[15px] focus:outline-none focus:ring-2 focus:ring-terra-300 shadow-sm transition-all ${
+                                className={`grow min-w-0 ${eachChosen ? 'basis-full' : 'basis-48'} py-3 px-4 rounded-xl border bg-white dark:bg-nature-800 text-nature-900 dark:text-white text-[15px] focus:outline-none focus:ring-2 focus:ring-terra-300 shadow-sm transition-all ${
                                     validationErrors.has('title') ? 'border-red-400 bg-red-50 ring-1 ring-red-400' : 'border-nature-200 dark:border-nature-700'
                                 }`}
                             />
                             {!priceMarked && (<>
+                            {eachChosen && (
+                                <span className="basis-full text-xs font-bold text-nature-500 dark:text-nature-300 uppercase tracking-widest -mb-1">
+                                    {upperCase(perItemLines.priceForOne())} <span className="text-bp-ink-danger">*</span>
+                                </span>
+                            )}
+                            {/* The box and its unit stay together on one line, which never grows past the panel: they shrink with it. */}
+                            <div className="flex gap-2 min-w-0 max-w-full">
                             {/* Text, not type="number": a number box reads "12,5" by the browser's language, not the member's (#2202). */}
                             <input
                                 placeholder={t('B', undefined, 'the Beans sign')}
                                 type="text"
                                 inputMode="decimal"
+                                ref={newPostPriceRef}
+                                aria-label={eachChosen ? perItemLines.priceForOne() : undefined}
                                 value={newPostCredits}
                                 onChange={e => { setNewPostCredits(e.target.value); setValidationErrors(prev => { const n = new Set(prev); n.delete('credits'); return n; }); }}
-                                className={`w-20 py-3 px-2 rounded-xl border bg-white dark:bg-nature-800 text-nature-900 dark:text-white text-[15px] focus:outline-none focus:ring-2 focus:ring-terra-300 shadow-sm text-center font-bold tracking-tight transition-all ${
+                                className={`w-20 min-w-0 py-3 px-2 rounded-xl border bg-white dark:bg-nature-800 text-nature-900 dark:text-white text-[15px] focus:outline-none focus:ring-2 focus:ring-terra-300 shadow-sm text-center font-bold tracking-tight transition-all ${
                                     validationErrors.has('credits') ? 'border-red-400 bg-red-50 ring-1 ring-red-400' : 'border-nature-200 dark:border-nature-700'
                                 }`}
                             />
                             <select
-                                value={newPostPriceType}
-                                onChange={e => setNewPostPriceType(e.target.value as 'fixed' | 'hourly' | 'daily' | 'weekly' | 'monthly')}
-                                className="w-24 py-3 px-2 rounded-xl border bg-white dark:bg-nature-800 text-nature-900 dark:text-white text-[14px] font-semibold focus:outline-none focus:ring-2 focus:ring-terra-300 shadow-sm transition-all border-nature-200 dark:border-nature-700 cursor-pointer appearance-auto"
+                                value={postUnit}
+                                onChange={e => {
+                                    const next = e.target.value as typeof newPostPriceType;
+                                    if (next === 'each') {
+                                        // Total -> Each (§2.4): the figure typed as the Total moves to "Or all of them for", and the price for one
+                                        // is emptied and focused. Each has no Repeatable.
+                                        if (postUnit === 'fixed') {
+                                            const moved = carryTotalToEach({ price: newPostCredits, count: newPostItemCount, lot: newPostItemLot });
+                                            if (moved.price !== newPostCredits) {
+                                                setNewPostCredits(moved.price);
+                                                setNewPostItemLot(moved.lot);
+                                                setTimeout(() => newPostPriceRef.current?.focus(), 0);
+                                            }
+                                        }
+                                        setNewPostRepeatable(false);
+                                    }
+                                    setItemRefusal(null);
+                                    setNewPostPriceType(next);
+                                }}
+                                className="w-24 min-w-0 py-3 px-2 rounded-xl border bg-white dark:bg-nature-800 text-nature-900 dark:text-white text-[14px] font-semibold focus:outline-none focus:ring-2 focus:ring-terra-300 shadow-sm transition-all border-nature-200 dark:border-nature-700 cursor-pointer appearance-auto"
                             >
                                 <option value="fixed">{t('Total', undefined, 'a price for the whole job')}</option>
+                                {postUnits.includes('each') && <option value="each">{perItemLines.unitEach()}</option>}
                                 <option value="hourly">{t('/ Hr', undefined, 'price per hour')}</option>
                                 <option value="daily">{t('/ Dy', undefined, 'price per day')}</option>
                                 <option value="weekly">{t('/ Wk', undefined, 'price per week')}</option>
                                 <option value="monthly">{t('/ Mo', undefined, 'price per month')}</option>
+                                {postUnits.includes('yearly') && <option value="yearly">{t('/ Yr', undefined, 'price per year')}</option>}
+                                {postUnits.includes('per_kg') && <option value="per_kg">{t('/ kg', undefined, 'price per kilo')}</option>}
                             </select>
+                            </div>
                             </>)}
                         </div>
+
+                        {/* Each: how many, and the optional price for all of them, with their live line (core per-item-form) */}
+                        {eachChosen && (
+                            <PerItemFields
+                                text={{ price: newPostCredits, count: newPostItemCount, lot: newPostItemLot }}
+                                onCount={v => { setNewPostItemCount(v); setItemRefusal(null); }}
+                                onLot={v => { setNewPostItemLot(v); setItemRefusal(null); }}
+                                refusal={itemRefusal}
+                            />
+                        )}
 
                         {priceMarked && (
                             <div className="mt-1 mb-3" data-testid="composer-price-line">
@@ -3280,55 +3966,41 @@ export function MapPage({ identity, openNewPost, initialGroupId, initialPostType
                             className="text-[13.5px] text-nature-700 dark:text-nature-300 mt-1 mb-3 font-semibold cursor-pointer hover:text-nature-900 dark:hover:text-white transition-colors"
                         >
                             {(() => {
+                                // Each: what the seller receives for one, and for all of them (core per-item-form).
+                                const eachFee = eachChosen ? perItemFeeLine({ price: newPostCredits, count: newPostItemCount, lot: newPostItemLot }) : null;
+                                if (eachFee) return eachFee;
                                 // The price as the post sends it (handleCreatePost): what could be a thousand says so here.
-                                const read = parseAmount(newPostCredits, undefined, ANY_DECIMALS);
+                                const read = parseHundredths(newPostCredits);
                                 if (!read.ok && isAmbiguousAmount(read.refusal)) return `${amountRefusalWords(read.refusal)} `;
                                 const parsed = read.ok ? read.value : NaN;
                                 if (!isNaN(parsed) && parsed > 0) {
-                                    const net = Math.round(parsed * 0.985 * 100) / 100;
+                                    // The fee as the node takes it: core feeOf, whole hundredths, truncated once.
+                                    const net = parsed - feeOf(parsed);
                                     return newPostType === 'offer'
-                                        ? t('1.5% fee: You will receive {amount} B.', { amount: formatNumber(net, 2) })
-                                        : t('1.5% fee: Fulfiller receives {amount} B.', { amount: formatNumber(net, 2) });
+                                        ? t('1.5% fee: You will receive {amount} Beans.', { amount: formatHundredths(net) })
+                                        : t('1.5% fee: Fulfiller receives {amount} Beans.', { amount: formatHundredths(net) });
                                 }
                                 return t('1.5% transaction fee funds community projects & solvency.');
                             })()}{' '}<span className="text-amber-600 dark:text-amber-500 font-bold underline decoration-dotted underline-offset-2 ml-1">{t('Learn more ⓘ')}</span>
                             <span className="text-emerald-600 dark:text-emerald-400 font-bold ml-1">{t('(100% community owned)')}</span>
                         </p>}
 
-                        {/* Repeatable toggle */}
-                        <label className="flex items-center gap-3 text-sm font-medium text-nature-700 dark:text-nature-400 cursor-pointer py-2 px-1 mb-1">
-                            <input
-                                type="checkbox"
+                        {/* Repeatable toggle: not on Each, where the count takes its place (DESIGN-per-item-price-fable.md D4) */}
+                        {!eachChosen && (
+                            <RepeatableField
                                 checked={newPostRepeatable}
-                                onChange={e => setNewPostRepeatable(e.target.checked)}
-                                className="w-5 h-5 rounded border-nature-300 text-blue-600 focus:ring-blue-500 shadow-sm accent-blue-600 cursor-pointer transition-all"
+                                onChange={setNewPostRepeatable}
+                                testId="composer-repeatable"
                             />
-                            {t('🔁 Repeatable — keep listing active for ongoing bookings')}
-                        </label>
-
-                        {/* #108 Cash-also-needed toggle. The nudge sits directly under the box, because the
-                            moment of ticking is where the rule actually lands. No amount field by design:
-                            the app can escrow beans, not cash, and a figure would imply it settles money it
-                            never touches. */}
-                        <label className="flex items-center gap-3 text-sm font-medium text-nature-700 dark:text-nature-400 cursor-pointer py-2 px-1">
-                            <input
-                                type="checkbox"
-                                checked={newPostCashAlsoNeeded}
-                                onChange={e => setNewPostCashAlsoNeeded(e.target.checked)}
-                                className="w-5 h-5 rounded border-nature-300 text-amber-600 focus:ring-amber-500 shadow-sm accent-amber-600 cursor-pointer transition-all"
-                            />
-                            {t('💸 Cash also needed — for fuel or materials')}
-                        </label>
-                        {newPostCashAlsoNeeded && (
-                            <p className="text-[13px] leading-snug text-amber-700 dark:text-amber-500 bg-amber-50 dark:bg-amber-900/20 border border-amber-200 dark:border-amber-800 rounded-xl px-3 py-2 mb-1">
-                                <Sentence
-                                    text={t('Cash is for fuel and consumables you paid for — {notTools}. At cost, no markup. Agree the details in chat; the app never handles the money.')}
-                                    parts={{
-                                        notTools: <strong>{t('not your time, not your tools')}</strong>
-                                    }}
-                                />
-                            </p>
                         )}
+
+                        {/* #108 Cash-also-needed toggle (shared with edit form). */}
+                        <CashAlsoNeededField
+                            checked={newPostCashAlsoNeeded}
+                            onChange={setNewPostCashAlsoNeeded}
+                            type={newPostType === 'need' ? 'need' : 'offer'}
+                            testId="composer-cash-also-needed"
+                        />
 
                         {newPostType === 'offer' && audienceScope === 'public' && composerShop.kind !== 'hidden' && (
                             <div className="py-2 px-1">
@@ -3341,87 +4013,16 @@ export function MapPage({ identity, openNewPost, initialGroupId, initialPostType
                             </div>
                         )}
 
-                        {/* #143 step 4 — how far this listing travels. Shown ONLY when this community actually has
-                            trading partners: a reach chooser on a node with no peers is a decision about nothing.
-                            Default stays "Stays here", because a member who has never heard of federation has not
-                            agreed to their listing appearing somewhere else.
-
-                            THE COPY IS ABOUT TRAVEL, NOT VISIBILITY, and that distinction is the whole point. This
-                            read "Who can see this?" over a "Just here" button, which promises more than the code
-                            keeps: reach decides what this node hands a PEER that asks over libp2p, and every board
-                            has always been a public HTTPS read, so anyone with the node's URL can list every active
-                            listing regardless. That is by design (Rule 9 — reach is a discovery filter, not an
-                            access control), so the honest fix is the words, not a guarantee we cannot make. */}
-                        {audienceScope !== 'group' && reachablePeerList.length > 0 && (
-                            <div className="py-2 px-1">
-                                <label id="reach-chooser-label" className="block text-sm font-medium text-nature-700 dark:text-nature-300 mb-1.5">{t('Where does this travel?')}</label>
-                                {/* role="group" with aria-pressed toggles, NOT role="radiogroup" with role="radio"
-                                    (review suggestion, departed from deliberately): a radiogroup promises arrow-key
-                                    navigation between options, and implementing the role without the keys leaves a
-                                    screen-reader user told "1 of 3" by a control that does not respond to arrows.
-                                    A labelled group of pressed-state buttons is complete exactly as written. */}
-                                <div className="flex gap-2" role="group" aria-labelledby="reach-chooser-label">
-                                    {([
-                                        { value: 'local' as const, label: t('🏠 Stays here') },
-                                        { value: 'peers' as const, label: t('🤝 Chosen') },
-                                        { value: 'everywhere' as const, label: t('🌏 Everywhere') },
-                                    ]).map(opt => (
-                                        <button
-                                            key={opt.value}
-                                            type="button"
-                                            onClick={() => setNewPostReach(opt.value)}
-                                            aria-pressed={newPostReach === opt.value}
-                                            className={`flex-1 text-xs font-medium rounded-xl px-2 py-2.5 border transition-all min-h-[44px] ${
-                                                newPostReach === opt.value
-                                                    ? 'bg-nature-700 dark:bg-nature-600 text-white border-nature-700 dark:border-nature-500 shadow-sm'
-                                                    : 'bg-white dark:bg-nature-800 text-nature-700 dark:text-nature-300 border-nature-300 dark:border-nature-700'
-                                            }`}
-                                        >
-                                            {opt.label}
-                                        </button>
-                                    ))}
-                                </div>
-                                {newPostReach === 'peers' && (
-                                    <div className="mt-2 flex flex-wrap gap-2" role="group" aria-label={t('Communities this listing is aimed at')}>
-                                        {reachablePeerList.map(p => {
-                                            const on = newPostReachPeers.includes(p.peerId);
-                                            return (
-                                                <button
-                                                    key={p.peerId}
-                                                    type="button"
-                                                    onClick={() => setNewPostReachPeers(prev =>
-                                                        on ? prev.filter(x => x !== p.peerId) : [...prev, p.peerId])}
-                                                    aria-pressed={on}
-                                                    className={`text-xs rounded-full px-3 py-2 border transition-all min-h-[36px] ${
-                                                        on
-                                                            ? 'bg-nature-700 dark:bg-nature-600 text-white border-nature-700 dark:border-nature-500'
-                                                            : 'bg-white dark:bg-nature-800 text-nature-700 dark:text-nature-300 border-nature-300 dark:border-nature-700'
-                                                    }`}
-                                                >
-                                                    {on ? '✓ ' : ''}{p.callsign || t('Peer {id}', { id: p.peerId.slice(-8) })}
-                                                </button>
-                                            );
-                                        })}
-                                    </div>
-                                )}
-                                {/* "Chosen" with nothing ticked is a real dead end — the listing silently stays home —
-                                    so it reads as a warning rather than as neutral help text. Not a blocking error:
-                                    staying home is a valid outcome, and refusing the post would be worse than
-                                    honouring the safe default. */}
-                                <p className={`text-[13px] leading-snug mt-1.5 ${
-                                    newPostReach === 'peers' && newPostReachPeers.length === 0
-                                        ? 'text-amber-600 dark:text-amber-400 font-medium'
-                                        : 'text-nature-500 dark:text-nature-400'
-                                }`}>
-                                    {newPostReach === 'local'
-                                        ? t("Stays on this community's board.")
-                                        : newPostReach === 'everywhere'
-                                            ? t('Appears on the board of every community you trade with, and they can buy it.')
-                                            : newPostReachPeers.length > 0
-                                                ? t('Appears on the board of the communities you ticked.')
-                                                : t('⚠️ Tick at least one community, or it stays here.')}
-                                </p>
-                            </div>
+                        {/* #143 step 4 — how far this listing travels (shared with edit form). */}
+                        {audienceScope !== 'group' && (
+                            <ListingReachField
+                                reach={newPostReach}
+                                onReachChange={setNewPostReach}
+                                reachPeers={newPostReachPeers}
+                                onReachPeersChange={setNewPostReachPeers}
+                                peerList={reachablePeerList}
+                                testId="composer-reach"
+                            />
                         )}
 
                         {/* Description */}
@@ -3466,7 +4067,7 @@ export function MapPage({ identity, openNewPost, initialGroupId, initialPostType
                 )}
                 {alsoOnGlobal && newPostType !== 'event' && newPostType !== 'poll' && <TakeQuestionsTick checked={takesQuestions} onChange={setTakesQuestions} />}
 
-                <button
+                {!pollWeekHolds && <button
                     onClick={handleCreatePost}
                     disabled={submitDisabled}
                     className={`w-full p-3 min-h-[48px] rounded-xl font-semibold transition-all ${
@@ -3478,8 +4079,8 @@ export function MapPage({ identity, openNewPost, initialGroupId, initialPostType
                     {posting ? t('Posting...') :
                      newPostType === 'event' ? (!eventOnline && postLat == null ? t('📍 Map location required') : !newPostTitle.trim() || !eventStart ? t('✏️ Add a title and start time') : eventPhotoMissing ? t('📷 Add a photo') : eventEdit ? t('Save changes') : t('Create Event')) :
                      newPostType === 'poll' ? t('🗳️ Create Poll') :
-                     offerNeedSubmit({ type: newPostType === 'need' ? 'need' : 'offer', title: newPostTitle, description: newPostDescription, credits: newPostCredits, priceMarked, hasLocation: postLat != null, photoCount: newPostPhotos.length, photoRequired, needBlocked, posting }).label}
-                </button>
+                     offerNeedSubmit({ type: newPostType === 'need' ? 'need' : 'offer', title: newPostTitle, description: newPostDescription, credits: newPostCredits, priceMarked, hasLocation: postLat != null, photoCount: newPostPhotos.length, photoRequired, posting }).label}
+                </button>}
             </div>
         )}
         <CommonsInfoModal 
@@ -3500,16 +4101,6 @@ export function MapPage({ identity, openNewPost, initialGroupId, initialPostType
                 setShowPricingGuide(false);
             }}
         />
-        {lightboxState?.isOpen && (
-            <ImageLightbox
-                isOpen={lightboxState.isOpen}
-                photos={lightboxState.photos}
-                initialIndex={lightboxState.initialIndex}
-                title={lightboxState.title}
-                triggerElement={lightboxState.triggerElement}
-                onClose={() => setLightboxState(null)}
-            />
-        )}
     </>
     );
 }

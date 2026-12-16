@@ -1,6 +1,8 @@
 import AsyncStorage from '@react-native-async-storage/async-storage';
-import { archetypeIsNewer } from '@beanpool/core';
+import { archetypeIsAfter, archetypeIsNewer, CALLSIGN_LINK_CODE } from '@beanpool/core';
 import { plainOriginOf } from './node-url';
+import { communityKeyOf } from './community-index';
+import { communityRecordsReady } from './community-record';
 import { PENDING_ARCHETYPE_STORE_PREFIX, PENDING_PROFILE_REFUSAL_STORE_PREFIX, PENDING_PROFILE_STORE_PREFIX } from './storage-keys';
 
 /**
@@ -22,12 +24,12 @@ import { PENDING_ARCHETYPE_STORE_PREFIX, PENDING_PROFILE_REFUSAL_STORE_PREFIX, P
  * The bio and contact are in the row, which no sync writes over, and the retry reads them from there. An entry with
  * neither still says a change is waiting there: the retry publishes that community's row.
  *
- * A name the community refuses for good (nameRefusedForGood: someone else holds it there, or it is too short) would get
- * the same answer every time, and the photo and bio waiting with it would never arrive. So it leaves the entry
- * (pendingNameRefused), which keeps `refusedCallsign`: the retry then sends no name at all, and the community keeps the
- * one it holds, and a Save sends that name again only when the member types it. What the community said is kept
- * beside the entry until Settings has said it once (takeNameRefusal). A busy, limited or unreachable community, and any
- * other refusal, leave everything waiting for the next retry.
+ * A name the community refuses for good (nameRefusedForGood: someone else holds it there, it is too short, or it is a
+ * link) would get the same answer every time, and the photo and bio waiting with it would never arrive. So it leaves
+ * the entry (pendingNameRefused), which keeps `refusedCallsign`: the retry then sends no name at all, and the community
+ * keeps the one it holds, and a Save sends that name again only when the member types it. What the community said is
+ * kept beside the entry until Settings has said it once (takeNameRefusal). A busy, limited or unreachable community,
+ * and any other refusal, leave everything waiting for the next retry.
  *
  * Each entry names the account it was made under, and is read only for that account: a change is never sent under
  * another key. It is published only to its own community (pushProfileToServer reads the entry of the community it
@@ -58,6 +60,12 @@ export interface PendingProfileChange {
     avatar?: string;
     /** A name the community refused for good: the retry sends none, and the community keeps the one it holds. */
     refusedCallsign?: string;
+    /**
+     * Holds nothing but a copy the member asked for (Profile S4): the retry publishes the name and the photo kept here and
+     * NOTHING from this community's row, whose bio and contact may be older than the community's own. Set only by a copy
+     * made where nothing else waited; any other change kept here takes it off, so the row goes with that change.
+     */
+    chosenOnly?: true;
 }
 
 /** What a community answered when it refused a name for good: its status and its own sentence, if it gave one. */
@@ -86,9 +94,12 @@ const OLDER_AVATAR = 'pending_profile_avatar';
 /** The community open on the phone (db.ts getDb opens its copy). */
 const OPEN_COMMUNITY = 'beanpool_anchor_url';
 
-/** The key of `community`'s entry, or null for an address that isn't plain (node-url.ts): it is no community's. */
+/**
+ * The key of `community`'s entry, or null for an address that isn't plain (node-url.ts): it is no community's. Kept under
+ * the community's record (community-index.ts `communityKeyOf`), as every store kept per community is.
+ */
 function keyOf(community: string | null | undefined, prefix = PENDING_PROFILE_STORE_PREFIX): string | null {
-    const origin = plainOriginOf(community);
+    const origin = plainOriginOf(typeof community === 'string' ? communityKeyOf(community) : community);
     return origin ? `${prefix}${origin}` : null;
 }
 
@@ -99,15 +110,18 @@ const refusalKeyOf = (community: string | null | undefined) => keyOf(community, 
 const archetypeKeyOf = (community: string | null | undefined) => keyOf(community, PENDING_ARCHETYPE_STORE_PREFIX);
 
 async function readEntry(key: string, storage: PendingProfileStorage): Promise<PendingProfileChange | null> {
+    // Kept under the community's record (S4 may have followed it): the records load first.
+    await communityRecordsReady();
     try {
         const parsed: unknown = JSON.parse((await storage.getItem(key)) ?? 'null');
         if (!parsed || typeof parsed !== 'object' || typeof (parsed as PendingProfileChange).publicKey !== 'string') return null;
-        const { publicKey, callsign, avatar, refusedCallsign } = parsed as PendingProfileChange;
+        const { publicKey, callsign, avatar, refusedCallsign, chosenOnly } = parsed as PendingProfileChange;
         return {
             publicKey,
             ...(typeof callsign === 'string' ? { callsign } : {}),
             ...(typeof avatar === 'string' ? { avatar } : {}),
             ...(typeof refusedCallsign === 'string' ? { refusedCallsign } : {}),
+            ...(chosenOnly === true ? { chosenOnly: true as const } : {}),
         };
     } catch {
         return null;
@@ -115,7 +129,8 @@ async function readEntry(key: string, storage: PendingProfileStorage): Promise<P
 }
 
 const sameEntry = (a: PendingProfileChange | null, b: PendingProfileChange | null) =>
-    a?.publicKey === b?.publicKey && a?.callsign === b?.callsign && a?.avatar === b?.avatar && a?.refusedCallsign === b?.refusedCallsign;
+    a?.publicKey === b?.publicKey && a?.callsign === b?.callsign && a?.avatar === b?.avatar && a?.refusedCallsign === b?.refusedCallsign
+    && a?.chosenOnly === b?.chosenOnly;
 
 /**
  * An older build's flag, moved to the community its anchor names, for `publicKey` (the account on the phone: Sign Out
@@ -166,12 +181,27 @@ export async function pendingProfileChange(community: string | null | undefined,
 /**
  * A Save that couldn't reach `community`: keep `change` for it, over what already waits there (a field left out keeps
  * the one waiting). Nothing is kept for an address that isn't plain, nor with no community: answers whether it was.
+ *
+ * `copy`: the change is a copy the member asked for from another community (Profile S4, utils/profile-copy.ts), so where
+ * nothing waited it is kept `chosenOnly`, and the retry publishes it and nothing of this community's row. Where a change
+ * already waits, that change stays as it is (a bio edit still goes with the row), and a change that is not a copy takes
+ * `chosenOnly` off whatever it finds.
  */
-export async function keepPendingProfileChange(community: string | null | undefined, publicKey: string, change: ProfileChange): Promise<boolean> {
+export async function keepPendingProfileChange(
+    community: string | null | undefined,
+    publicKey: string,
+    change: ProfileChange,
+    opts?: { copy?: boolean },
+): Promise<boolean> {
     const key = keyOf(community);
     if (!key || !publicKey) return false;
     const held = await pendingProfileChange(community, publicKey);
     const kept: PendingProfileChange = { ...(held ?? {}), publicKey };
+    if (opts?.copy) {
+        if (!held) kept.chosenOnly = true;
+    } else {
+        delete kept.chosenOnly;
+    }
     if (change.callsign) {
         kept.callsign = change.callsign;
         // A name the member gives now goes, whatever was refused before.
@@ -227,7 +257,45 @@ export async function keepWaitingArchetype(community: string | null | undefined,
 export async function keepCarriedArchetype(community: string | null | undefined, publicKey: string, archetype: string): Promise<void> {
     const waiting = await waitingArchetype(community, publicKey);
     if (waiting && !archetypeIsNewer(archetype, waiting)) return;
+    // A removal waiting there stands over a result from before it: only one taken after the removal takes its place.
+    const removal = await waitingRemoval(community, publicKey);
+    if (removal && !archetypeIsAfter(archetype, removal.removedOn)) return;
     await keepWaitingArchetype(community, publicKey, archetype, true);
+}
+
+/**
+ * The member took their working style off this device (working-style.ts removeWorkingStyle), and `community` is still to
+ * be told: the day it was removed, UTC. It waits in the same place as a result waiting there, so a retake (a result kept
+ * over it) replaces it and a removal made after a result waiting there replaces that: one slot, the later wins. It is
+ * read by waitingRemoval, never by waitingEntry, so no publish mistakes it for a result.
+ */
+export async function keepWaitingRemoval(community: string | null | undefined, publicKey: string, removedOn: string): Promise<void> {
+    const key = archetypeKeyOf(community);
+    if (!key || !publicKey) return;
+    await AsyncStorage.setItem(key, JSON.stringify({ publicKey, removedOn }));
+}
+
+/** The removal waiting to reach `community` for `publicKey`, or null: none, a result, or one of another account's. */
+export async function waitingRemoval(community: string | null | undefined, publicKey: string): Promise<{ removedOn: string } | null> {
+    const key = archetypeKeyOf(community);
+    if (!key || !publicKey) return null;
+    try {
+        const held: { publicKey?: unknown; removedOn?: unknown } | null = JSON.parse((await AsyncStorage.getItem(key)) ?? 'null');
+        return held?.publicKey === publicKey && typeof held.removedOn === 'string' ? { removedOn: held.removedOn } : null;
+    } catch {
+        return null;
+    }
+}
+
+/** The removal reached `community`, or it was overtaken or isn't needed there: it stops waiting, only while still that one. */
+export async function clearWaitingRemoval(community: string | null | undefined, removedOn: string): Promise<void> {
+    const key = archetypeKeyOf(community);
+    if (!key) return;
+    try {
+        const held: { removedOn?: unknown } | null = JSON.parse((await AsyncStorage.getItem(key)) ?? 'null');
+        if (held?.removedOn !== removedOn) return;
+    } catch { /* unreadable: it goes */ }
+    await AsyncStorage.removeItem(key);
 }
 
 /** What waits to reach `community` for `publicKey`, and whether it was carried (keepCarriedArchetype), or null. */
@@ -272,18 +340,24 @@ export async function pendingNameAccepted(community: string | null | undefined):
     await AsyncStorage.removeItem(refusalKeyOf(community)!);
     const entry = await readEntry(key, AsyncStorage);
     if (!entry || (entry.callsign === undefined && entry.refusedCallsign === undefined)) return;
-    const rest: PendingProfileChange = { publicKey: entry.publicKey, ...(entry.avatar !== undefined ? { avatar: entry.avatar } : {}) };
+    const rest: PendingProfileChange = {
+        publicKey: entry.publicKey,
+        ...(entry.avatar !== undefined ? { avatar: entry.avatar } : {}),
+        ...(entry.chosenOnly ? { chosenOnly: true as const } : {}),
+    };
     await AsyncStorage.setItem(key, JSON.stringify(rest));
 }
 
 /**
  * Whether a community's answer to a profile update refuses the name in it for good: someone else holds that name there
- * (409 `callsign_taken`) or it is too short (400 `callsign_too_short`), as the server's profile route answers
- * (apps/server/src/routes/community.ts). The same name gets the same answer every time. Any other answer is not: a busy,
- * limited or unreachable community, or a refusal of something else, leaves the change waiting for the next retry.
+ * (409 `callsign_taken`), it is too short (400 `callsign_too_short`), or it is an invite or a web address (400
+ * `callsign_link`, core name-box.ts: a link name copied from the community that holds it), as the server's profile route
+ * answers (apps/server/src/routes/community.ts). The same name gets the same answer every time. Any other answer is not:
+ * a busy, limited or unreachable community, or a refusal of something else, leaves the change waiting for the next retry.
  */
 export function nameRefusedForGood(status: number, error: unknown): boolean {
-    return (status === 409 && error === 'callsign_taken') || (status === 400 && error === 'callsign_too_short');
+    return (status === 409 && error === 'callsign_taken')
+        || (status === 400 && (error === 'callsign_too_short' || error === CALLSIGN_LINK_CODE));
 }
 
 /**
@@ -304,6 +378,7 @@ export async function pendingNameRefused(
     const rest: PendingProfileChange = {
         publicKey: onlyIf.publicKey,
         ...(onlyIf.avatar !== undefined ? { avatar: onlyIf.avatar } : {}),
+        ...(onlyIf.chosenOnly ? { chosenOnly: true as const } : {}),
         refusedCallsign: callsign,
     };
     await AsyncStorage.setItem(key, JSON.stringify(rest));

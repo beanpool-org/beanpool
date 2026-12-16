@@ -119,6 +119,8 @@ describe('Settings → Chat memory at 320dp with 1.3× text (amendment 6 §3)', 
         act(() => button(page, CHAT_MEMORY_COPY.reset, 1).click());
         whole(page, chatMemoryConfirmTitle(COMMUNITIES[1].name));
         whole(page, CHAT_MEMORY_COPY.confirm);
+        // S7c: the marks are no longer the community's, so no sentence about verified people follows the confirmation.
+        expect(page.textContent).not.toMatch(/verified/);
         expect(onReset).not.toHaveBeenCalled();
         act(() => button(page, CHAT_MEMORY_COPY.cancel).click());
         expect(span(page, CHAT_MEMORY_COPY.confirm)).toBeUndefined();

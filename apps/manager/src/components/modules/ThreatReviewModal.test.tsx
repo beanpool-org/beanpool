@@ -7,9 +7,10 @@ import { ThreatReviewModal, ThreatItem, MemberItem } from './ThreatReviewModal';
 describe('ThreatReviewModal', () => {
     const mockThreat: ThreatItem = {
         id: 'threat-1',
-        type: 'CIRCULAR_VOUCH_RING',
+        type: 'sybil_ring',
         severity: 'critical',
-        description: 'Detected 0.85 insularity with reciprocal flow ratio 0.45 gross: 1200.00 and 2 cohort component of 5 members for wash1-1784649014864123',
+        // The node writes the gross in Beans, grouped, to the cent (state-engine wash check: formatHundredths(gross, 'en') Beans).
+        description: 'Detected 0.85 insularity with reciprocal flow ratio 0.45 (gross: 1,200.50 Beans) and 2 cohort component of 5 members for wash1-1784649014864123',
     };
 
     const mockMembers: MemberItem[] = [
@@ -32,12 +33,14 @@ describe('ThreatReviewModal', () => {
             />
         );
 
-        expect(screen.getByText('CIRCULAR_VOUCH_RING')).toBeInTheDocument();
+        // The heading is words, never the raw type the node sends (Marty, 4 Nov).
+        expect(screen.getByText('A tight ring of mostly new accounts')).toBeInTheDocument();
+        expect(screen.queryByText('sybil_ring')).not.toBeInTheDocument();
         expect(screen.getByText('critical')).toBeInTheDocument();
         expect(screen.getByText('Reciprocal Flow Ratio')).toBeInTheDocument();
         expect(screen.getByText('0.45')).toBeInTheDocument();
         expect(screen.getByText('Gross Volume')).toBeInTheDocument();
-        expect(screen.getByText('1200.00 BP')).toBeInTheDocument();
+        expect(screen.getByText('1,200.50 Beans')).toBeInTheDocument();
     });
 
     it('calls onClose when close button is clicked', async () => {
@@ -190,7 +193,7 @@ describe('ThreatReviewModal', () => {
     it('freezing for a security alert (not a report) still dismisses the alert', async () => {
         vi.useFakeTimers();
         const handleDismiss = vi.fn();
-        const alert: ThreatItem = { type: 'WASH TRADING', description: 'Suspicious activity for wash1-1784649014864123' };
+        const alert: ThreatItem = { type: 'wash_trading', description: 'Suspicious activity for wash1-1784649014864123' };
         try {
             render(
                 <ThreatReviewModal
@@ -281,11 +284,12 @@ describe('ThreatReviewModal', () => {
         expect(screen.getByText('Ring Size')).toBeInTheDocument();
         expect(screen.getByText('8 Nodes')).toBeInTheDocument();
 
+        // The old cohort numbers ("Affected Cohorts", "Floor Depth: Anomaly") are gone (Marty, 14 Nov 2026: the flag names
+        // each member's allowance instead, ThreatReviewModal.cohort.test.tsx): a description that mentions cohorts shows none.
         rerender(<ThreatReviewModal threat={cohortThreat} onClose={vi.fn()} />);
 
-        expect(screen.getByText('Affected Cohorts')).toBeInTheDocument();
-        expect(screen.getByText('3')).toBeInTheDocument();
-        expect(screen.getByText('Evaluation Window')).toBeInTheDocument();
+        expect(screen.queryByText('Affected Cohorts')).not.toBeInTheDocument();
+        expect(screen.queryByText('Floor Depth')).not.toBeInTheDocument();
     });
 
     it('handles report dismissal via onDismissReport and displays error when report dismissal fails', async () => {

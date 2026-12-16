@@ -2,7 +2,7 @@ import { render, screen, act, waitFor, cleanup, within, fireEvent } from '@testi
 import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
 import { ed25519 } from '@noble/curves/ed25519.js';
 import { bytesToHex } from '@noble/hashes/utils.js';
-import { toEd25519Pkcs8 } from '@beanpool/core';
+import { dmLineSigOf, toEd25519Pkcs8 } from '@beanpool/core';
 import { MessagesPage } from './MessagesPage';
 import type { BeanPoolIdentity } from '../lib/identity';
 import type { ApiMessage } from '../lib/api';
@@ -13,6 +13,7 @@ import { lockForDm } from '../lib/dm-lock';
 import { memoryIndexedDB } from '../lib/memory-indexeddb';
 import { resetGroupChatLockStoreForTest } from '../lib/group-chat-lock-store';
 import { forgetGroupKeys } from '../lib/group-chat-keys';
+import { requestsSeenStoreKey } from '../lib/requests-seen';
 
 // Message requests in the web app (DESIGN-message-a-friend-fable.md §4, slice S3), against the server's answers as PR #2392
 // gives them at 7d20c62d: every listing, read and refusal below was captured from that server on localhost (an open, a first
@@ -106,10 +107,6 @@ function line(from: typeof ann, text: string, at = LINE_AT, extra: Partial<ApiMe
         type: 'text', systemType: null, metadata: null, timestamp: at, editedAt: null, updatedAt: at, ...extra,
     } as unknown as ApiMessage;
 }
-/** The line as the node serves it: its sender's signature in its metadata (MessagesPage's lineMetadata). */
-function signed(l: ApiMessage): ApiMessage {
-    return { ...l, metadata: JSON.stringify({ lineSig: (l as unknown as { lineSig: unknown }).lineSig }) } as ApiMessage;
-}
 /** A photo with its caption, sealed as MessagesPage's handleSendImage seals one. */
 function photo(from: typeof ann, caption: string): ApiMessage {
     const id = crypto.randomUUID();
@@ -190,20 +187,68 @@ beforeEach(() => {
 afterEach(() => { cleanup(); vi.unstubAllGlobals(); });
 
 describe('the Message requests row', () => {
-    it('is one plain row at the top of Chat: no count and no badge, and no filter pill', async () => {
+    // Marty, 19 Nov 2026: the row shows how many wait and a small red dot until the list is opened (it replaced his 1 Nov
+    // "no count and no badge until one is accepted" for this row alone). Still no filter pill, chip count or unread count.
+    it('is one row at the top of Chat with the count in a pill and a red dot while unopened, and no filter pill', async () => {
+        localStorage.clear();
         node.list = annListWith([requestEntry(bo, CONV)]);
         render(<MessagesPage identity={idOf(ann)} />);
         const row = await screen.findByTestId('message-requests-row');
-        expect(row).toHaveAccessibleName('Message requests');
-        expect(row.textContent).not.toMatch(/\d/);
+        expect(row).toHaveAccessibleName('Message requests: 1 waiting');
+        expect(within(row).getByTestId('message-requests-count').textContent).toBe('1');
+        expect(within(row).getByTestId('message-requests-dot')).toBeInTheDocument();
+        expect(row.getAttribute('aria-description')).toBe('New since you last looked');
         expect(screen.queryByTestId('conversation-filter-count-requests')).toBeNull();
         expect(Array.from((await chips()).querySelectorAll('button')).map(b => b.textContent)).toEqual(['All', 'Transactions', 'Direct', 'Groups']);
     });
 
-    it('shows no number however many wait', async () => {
+    it('counts what the node says waits, more than it lists, as 99+ past 99', async () => {
         node.list = annListWith([requestEntry(bo, CONV)], 120);
         render(<MessagesPage identity={idOf(ann)} />);
-        expect((await screen.findByTestId('message-requests-row')).textContent).not.toMatch(/\d/);
+        const row = await screen.findByTestId('message-requests-row');
+        expect(within(row).getByTestId('message-requests-count').textContent).toBe('99+');
+        expect(row).toHaveAccessibleName('Message requests: 120 waiting');
+    });
+
+    it('loses the dot once the list has been opened, and gets it back for a newer request', async () => {
+        localStorage.clear();
+        node.list = annListWith([requestEntry(bo, CONV)]);
+        const { unmount } = render(<MessagesPage identity={idOf(ann)} />);
+        expect(within(await screen.findByTestId('message-requests-row')).queryByTestId('message-requests-dot')).not.toBeNull();
+        fireEvent.click(within(await openRequests()).getByRole('button', { name: 'Back to chats' }));
+        const row = await screen.findByTestId('message-requests-row');
+        expect(within(row).queryByTestId('message-requests-dot')).toBeNull();
+        expect(row.getAttribute('aria-description')).toBeNull();
+        unmount();
+        // Next visit, a newer request has come: the dot is back.
+        const cy = person('Cy');
+        const NEWER = new Date(Date.parse(REQUESTED_AT) + 60_000).toISOString();
+        node.list = annListWith([
+            requestEntry(cy, 'conv-cy', { request: { state: 'pending', from: cy.publicKey, at: NEWER }, participants: [ann.publicKey, cy.publicKey] }),
+            requestEntry(bo, CONV),
+        ]);
+        render(<MessagesPage identity={idOf(ann)} />);
+        const again = await screen.findByTestId('message-requests-row');
+        expect(within(again).getByTestId('message-requests-count').textContent).toBe('2');
+        expect(within(again).queryByTestId('message-requests-dot')).not.toBeNull();
+    });
+
+    it('opens a view of its own, as a chat does: Back to chats at its top, with no Chats · Forum switch, title or filter chips above it (walk 2)', async () => {
+        node.list = annListWith([requestEntry(bo, CONV)]);
+        render(<MessagesPage identity={idOf(ann)} frame={<div data-testid="chat-frame" />} />);
+        expect(await screen.findByTestId('chat-frame')).toBeInTheDocument();
+        expect(await chips()).toBeInTheDocument();
+        const view = await openRequests();
+        const back = within(view).getByRole('button', { name: 'Back to chats' });
+        expect(view.firstElementChild).toBe(back);
+        expect(screen.queryByTestId('chat-frame')).toBeNull();
+        expect(screen.queryByTestId('conversation-filter-chips')).toBeNull();
+        expect(screen.queryByRole('heading', { name: /Messages/ })).toBeNull();
+        // Nothing of the page's own is drawn before the view: its back link is the first control on the page.
+        expect(document.body.querySelector('button')).toBe(back);
+        fireEvent.click(back);
+        expect(await screen.findByTestId('chat-frame')).toBeInTheDocument();
+        expect(await chips()).toBeInTheDocument();
     });
 
     it('Back to chats leaves the requests', async () => {
@@ -289,6 +334,79 @@ describe('requests waiting on the global community, behind the same row', () => 
         await ringDoorbell();
         expect(await onGlobal()).toBeInTheDocument();
         expect(screen.getByTestId('message-requests')).toBeInTheDocument();
+    });
+
+    // PR #3298 review: the page passed 0 for global until it answered, so the mark followed a false fall and the same count a
+    // moment later lit the dot on every page load (and after any ask with no answer).
+    describe('the red dot, for what waits there', () => {
+        const markGlobal = () => JSON.parse(localStorage.getItem(requestsSeenStoreKey(ann.publicKey)) ?? 'null')?.global;
+        const dotNow = async () => within(await screen.findByTestId('message-requests-row')).queryByTestId('message-requests-dot');
+        async function seenWithTwo() {
+            localStorage.clear();
+            node.list = annListWith([]);
+            waitingOnGlobal.answer.mockResolvedValue(THERE);
+            const page = render(<MessagesPage identity={idOf(ann)} />);
+            fireEvent.click(within(await openRequests()).getByRole('button', { name: 'Back to chats' }));
+            expect(await dotNow()).toBeNull();
+            expect(markGlobal()).toBe(2);
+            page.unmount();
+        }
+
+        it('a count already seen keeps no dot on the next visit, read before global answers', async () => {
+            await seenWithTwo();
+            let answer: (found: typeof THERE) => void = () => {};
+            waitingOnGlobal.answer.mockReturnValueOnce(new Promise((resolve) => { answer = resolve; }));
+            render(<MessagesPage identity={idOf(ann)} />);
+            await chips();
+            await act(async () => {});
+            expect(markGlobal()).toBe(2);
+            await act(async () => { answer(THERE); });
+            expect((await screen.findByTestId('message-requests-row')).querySelector('[data-testid="message-requests-count"]')?.textContent).toBe('2');
+            expect(await dotNow()).toBeNull();
+            expect(markGlobal()).toBe(2);
+        });
+
+        it('an ask with no answer and nothing heard (not known) moves nothing, so the next answer of the same count has no dot', async () => {
+            await seenWithTwo();
+            waitingOnGlobal.answer.mockResolvedValue(undefined);
+            const page = render(<MessagesPage identity={idOf(ann)} />);
+            await chips();
+            await act(async () => {});
+            expect(screen.queryByTestId('message-requests-row')).toBeNull();
+            expect(markGlobal()).toBe(2);
+            page.unmount();
+            waitingOnGlobal.answer.mockResolvedValue(THERE);
+            render(<MessagesPage identity={idOf(ann)} />);
+            expect(await dotNow()).toBeNull();
+        });
+
+        it('another account on the same page: the count before was the last one\'s, so its own mark moves on nothing until global answers', async () => {
+            localStorage.clear();
+            localStorage.setItem(requestsSeenStoreKey(bo.publicKey), JSON.stringify({ here: 0, outside: 0, guest: 0, global: 3 }));
+            node.list = annListWith([]);
+            waitingOnGlobal.answer.mockResolvedValue(THERE);
+            const { rerender } = render(<MessagesPage identity={idOf(ann)} />);
+            expect(await screen.findByTestId('message-requests-row')).toBeInTheDocument();
+            let answer: (found: typeof THERE) => void = () => {};
+            waitingOnGlobal.answer.mockReturnValueOnce(new Promise((resolve) => { answer = resolve; }));
+            rerender(<MessagesPage identity={idOf(bo)} />);
+            await act(async () => {});
+            expect(JSON.parse(localStorage.getItem(requestsSeenStoreKey(bo.publicKey))!).global).toBe(3);
+            await act(async () => { answer({ ...THERE, count: 3 }); });
+            expect(await dotNow()).toBeNull();
+        });
+
+        it('a real fall there (one answered on global) is followed, so the next one there shows the dot', async () => {
+            await seenWithTwo();
+            waitingOnGlobal.answer.mockResolvedValue({ ...THERE, count: 1 });
+            const page = render(<MessagesPage identity={idOf(ann)} />);
+            expect(await dotNow()).toBeNull();
+            await waitFor(() => expect(markGlobal()).toBe(1));
+            page.unmount();
+            waitingOnGlobal.answer.mockResolvedValue(THERE);
+            render(<MessagesPage identity={idOf(ann)} />);
+            expect(await screen.findByTestId('message-requests-dot')).toBeInTheDocument();
+        });
     });
 
     it('nothing waiting there: no row and no way to them', async () => {
@@ -382,7 +500,8 @@ describe('requests waiting on the global community, behind the same row', () => 
             render(<MessagesPage identity={idOf(ann)} />);
             await chips();
             await act(async () => {});
-            expect(waitingOnGlobal.answer.mock.calls[0][1]).toBeNull();
+            // Nothing heard yet: undefined, not known (a null here would be a "none waiting" the row's dot reads as a fall).
+            expect(waitingOnGlobal.answer.mock.calls[0][1]).toBeUndefined();
             clock += 6 * MINUTE;
             await flick();
             expect(waitingOnGlobal.answer.mock.calls[1][1]).toEqual(THERE);
@@ -527,7 +646,7 @@ describe('a request card', () => {
     });
 
     it('Report reports the line, as sealed and signed, with its words, then blocks its sender, and files no second report', async () => {
-        const hello = signed(line(bo, 'Hello'));
+        const hello = line(bo, 'Hello');
         node.list = annListWith([requestEntry(bo, CONV)]);
         node.reads[CONV] = readOf(pending(), [hello]);
         render(<MessagesPage identity={idOf(ann)} />);
@@ -535,14 +654,16 @@ describe('a request card', () => {
         const card = await screen.findByRole('dialog');
         expect(within(card).getByTestId('report-note')).toHaveTextContent('Reporting a request blocks its sender too.');
         fireEvent.click(within(card).getByRole('button', { name: 'Spam or scam' }));
-        await act(async () => { fireEvent.click(within(card).getByRole('button', { name: 'Submit Report' })); });
+        await act(async () => { fireEvent.click(within(card).getByRole('button', { name: 'Submit report' })); });
         await waitFor(() => expect(blockUser).toHaveBeenCalledWith(bo.publicKey));
         const [messageId, reason, disclosure] = vi.mocked(reportDmLineApi).mock.calls[0];
         expect(messageId).toBe(hello.id);
         expect(reason).toContain('Spam or scam');
         expect(disclosure).toMatchObject({ v: 1, ciphertext: hello.ciphertext, nonce: hello.nonce, conversationId: CONV, words: 'Hello' });
-        expect(disclosure.lineSig).toEqual(JSON.parse(hello.metadata as string).lineSig);
-        expect(Object.keys(disclosure).sort()).toEqual(['ciphertext', 'conversationId', 'lineSig', 'nonce', 'v', 'words']);
+        // The line as the node serves it, its sender's signature in its own ciphertext (format 4): nothing beside it.
+        expect(dmLineSigOf(disclosure.ciphertext)).toEqual(dmLineSigOf(hello.ciphertext));
+        expect(dmLineSigOf(disclosure.ciphertext)).not.toBeNull();
+        expect(Object.keys(disclosure).sort()).toEqual(['ciphertext', 'conversationId', 'nonce', 'v', 'words']);
         expect(decideMessageRequest).not.toHaveBeenCalled();
     });
 
@@ -554,7 +675,7 @@ describe('a request card', () => {
         fireEvent.click(within(await openRequests()).getByRole('button', { name: 'Report' }));
         const card = await screen.findByRole('dialog');
         fireEvent.click(within(card).getByRole('button', { name: 'Spam or scam' }));
-        await act(async () => { fireEvent.click(within(card).getByRole('button', { name: 'Submit Report' })); });
+        await act(async () => { fireEvent.click(within(card).getByRole('button', { name: 'Submit report' })); });
         expect(await within(card).findByText(/The node refused it/)).toBeInTheDocument();
         expect(blockUser).not.toHaveBeenCalled();
     });
@@ -567,7 +688,7 @@ describe('a request card', () => {
         fireEvent.click(within(await openRequests()).getByRole('button', { name: 'Report' }));
         const card = await screen.findByRole('dialog');
         fireEvent.click(within(card).getByRole('button', { name: 'Spam or scam' }));
-        await act(async () => { fireEvent.click(within(card).getByRole('button', { name: 'Submit Report' })); });
+        await act(async () => { fireEvent.click(within(card).getByRole('button', { name: 'Submit report' })); });
         await waitFor(() => expect(blockUser).toHaveBeenCalledWith(bo.publicKey));
         expect(await within(card).findByText('You have sent a lot of reports recently, so this one did not go. They are blocked.')).toBeInTheDocument();
     });
@@ -579,7 +700,7 @@ describe('a request card', () => {
         fireEvent.click(within(await openRequests()).getByRole('button', { name: 'Report' }));
         const card = await screen.findByRole('dialog');
         fireEvent.click(within(card).getByRole('button', { name: 'Spam or scam' }));
-        await act(async () => { fireEvent.click(within(card).getByRole('button', { name: 'Submit Report' })); });
+        await act(async () => { fireEvent.click(within(card).getByRole('button', { name: 'Submit report' })); });
         return card;
     }
 
@@ -597,7 +718,7 @@ describe('a request card', () => {
     });
 
     it('with an older line of theirs still there, that is the one it reports', async () => {
-        const older = signed(line(bo, 'Hello', LINE_AT));
+        const older = line(bo, 'Hello', LINE_AT);
         node.list = annListWith([requestEntry(bo, CONV)]);
         node.reads[CONV] = readOf(pending(), [older, tombstone(line(bo, 'Gone', new Date(Date.parse(LINE_AT) + 1000).toISOString()))]);
         render(<MessagesPage identity={idOf(ann)} />);
@@ -621,7 +742,7 @@ describe('a request card', () => {
     it('a block the node refuses shows the node\'s own sentence, whichever way the report went', async () => {
         const full = 'You can block up to 500 people. Unblock someone to block another.';
         node.list = annListWith([requestEntry(bo, CONV)]);
-        node.reads[CONV] = readOf(pending(), [signed(line(bo, 'Hello'))]);
+        node.reads[CONV] = readOf(pending(), [line(bo, 'Hello')]);
         vi.mocked(blockUser).mockRejectedValueOnce(Object.assign(new Error(full), { status: 409, code: 'block_limit' }));
         render(<MessagesPage identity={idOf(ann)} />);
         expect(await within(await submitReport()).findByText(full)).toBeInTheDocument();
@@ -654,7 +775,7 @@ describe('a request card', () => {
         fireEvent.click(within(await openRequests()).getByRole('button', { name: 'Report' }));
         const card = await screen.findByRole('dialog');
         fireEvent.click(within(card).getByRole('button', { name: 'Spam or scam' }));
-        await act(async () => { fireEvent.click(within(card).getByRole('button', { name: 'Submit Report' })); });
+        await act(async () => { fireEvent.click(within(card).getByRole('button', { name: 'Submit report' })); });
         expect(await within(card).findByText('Reported, but not blocked. Please try again.')).toBeInTheDocument();
     });
 
@@ -724,7 +845,7 @@ describe('a request card', () => {
         await within(list).findByText('Cy here');
         fireEvent.click(await within(list).findByText('Hello'));
         await screen.findByTestId('request-mode');
-        fireEvent.click(screen.getByRole('button', { name: 'Back to messages' }));
+        fireEvent.click(screen.getByRole('button', { name: 'Back to chats' }));
         const again = await screen.findByTestId('message-requests');
         expect(within(again).getByText('Cy here')).toBeInTheDocument();
         expect(within(again).getByText('Hello')).toBeInTheDocument();
@@ -748,7 +869,7 @@ describe('a request card', () => {
 
 describe('a line of an ordinary direct message (R0)', () => {
     it('Report under someone else\'s line sends that line, as sealed and signed, with its words, and blocks nobody', async () => {
-        const hello = signed(line(bo, 'Hello'));
+        const hello = line(bo, 'Hello');
         const mine = line(ann, 'Mine', '2026-10-27T01:00:00.000Z');
         const { addedYou: _, ...entry } = requestEntry(bo, CONV, { request: null });
         node.list = { conversations: [entry], totalUnread: 0, deletedAccounts: [], requests: { count: 0, conversations: [] } };
@@ -762,11 +883,11 @@ describe('a line of an ordinary direct message (R0)', () => {
         const card = screen.getByRole('dialog');
         expect(within(card).getByTestId('report-note')).not.toHaveTextContent('blocks');
         fireEvent.click(within(card).getByRole('button', { name: 'Spam or scam' }));
-        await act(async () => { fireEvent.click(within(card).getByRole('button', { name: 'Submit Report' })); });
+        await act(async () => { fireEvent.click(within(card).getByRole('button', { name: 'Submit report' })); });
         const [messageId, , disclosure] = vi.mocked(reportDmLineApi).mock.calls[0];
         expect(messageId).toBe(hello.id);
         expect(disclosure).toMatchObject({ ciphertext: hello.ciphertext, nonce: hello.nonce, conversationId: CONV, words: 'Hello' });
-        expect(disclosure.lineSig).toEqual(JSON.parse(hello.metadata as string).lineSig);
+        expect(dmLineSigOf(disclosure.ciphertext)).toEqual(dmLineSigOf(hello.ciphertext));
         expect(blockUser).not.toHaveBeenCalled();
     });
 });
@@ -957,7 +1078,7 @@ describe('the sender\'s side', () => {
         node.list = boList(pending());
         node.reads[CONV] = readOf(pending(), [line(bo, 'Hi Ann')]);
         render(<MessagesPage identity={idOf(bo)} openConversationId={CONV} />);
-        expect(await screen.findByTestId('request-waiting')).toHaveTextContent('Sent as a request. Ann will see it under Message requests. You can write more once they accept.');
+        expect(await screen.findByTestId('request-waiting')).toHaveTextContent('Sent as a message request. Ann will see it under Message requests, without a notification. You can write again once they accept.');
         expect(screen.queryByPlaceholderText('Message...')).toBeNull();
         expect(screen.queryByRole('button', { name: 'React to message' })).toBeNull();
         expect(screen.queryByRole('button', { name: 'Reply to message' })).toBeNull();
@@ -976,7 +1097,7 @@ describe('the sender\'s side', () => {
         expect(screen.queryByTestId('request-first-line')).toBeNull();
         expect(screen.queryByTitle('Send photo')).toBeNull();
         await act(async () => { open(); });
-        expect(await screen.findByTestId('request-waiting')).toHaveTextContent('Sent as a request. Ann will see it under Message requests. You can write more once they accept.');
+        expect(await screen.findByTestId('request-waiting')).toHaveTextContent('Sent as a message request. Ann will see it under Message requests, without a notification. You can write again once they accept.');
         expect(screen.queryByTestId('request-first-line')).toBeNull();
     });
 
@@ -1064,7 +1185,7 @@ describe('the sender\'s side', () => {
         node.gates[CONV] = new Promise<void>(() => {});
         fireEvent.change(screen.getByPlaceholderText('Message...'), { target: { value: 'Hello again' } });
         fireEvent.click(screen.getByTitle('Send message'));
-        expect(await screen.findByTestId('request-waiting')).toHaveTextContent('Sent as a request. Ann will see it under Message requests. You can write more once they accept.');
+        expect(await screen.findByTestId('request-waiting')).toHaveTextContent('Sent as a message request. Ann will see it under Message requests, without a notification. You can write again once they accept.');
         expect(sendMessageApi).toHaveBeenCalledTimes(1);
         expect(screen.queryByPlaceholderText('Message...')).toBeNull();
     });
@@ -1118,7 +1239,7 @@ describe('the sender\'s side', () => {
         node.list = { ...boList(hers), conversations: [{ ...boList(hers).conversations[0], peerCallsign: 'Bo' }] };
         node.reads[CONV] = readOf(hers, [herLine]);
         render(<MessagesPage identity={idOf(ann)} openConversationId={CONV} />);
-        expect(await screen.findByTestId('request-waiting')).toHaveTextContent('Sent as a request. Bo will see it under Message requests. You can write more once they accept.');
+        expect(await screen.findByTestId('request-waiting')).toHaveTextContent('Sent as a message request. Bo will see it under Message requests, without a notification. You can write again once they accept.');
         expect(screen.queryByPlaceholderText('Message...')).toBeNull();
         expect(screen.queryByText('Are you still there?')).toBeNull();
     });

@@ -21,6 +21,7 @@ import { useTheme } from '../ThemeContext';
 import { useIdentity } from '../IdentityContext';
 import { createConversationApi, getMemberProfile } from '../../utils/db';
 import { isUserBlocked } from '../../utils/blocklist';
+import { signedRequestWords } from '../../components/signed-request-lines';
 import { useReaderFeatures } from '../../utils/use-reader-features';
 import { marketShowsBeans } from '../../utils/market-global';
 import { HOME_TARGET_DP } from '../../components/home/HomeParts';
@@ -33,6 +34,7 @@ import { shopStateLine, shopTitle } from '../../utils/shop';
 import {
     featuredOf, messageLabel, readShopListingsForReader, readShopPage, shopSectionsOf, sinceLine, type ShopfrontListing, type ShopPageRead,
 } from '../../utils/shopfront';
+import { twoParagraphs } from '../../utils/alert-words';
 
 export default function ShopPageScreen() {
     const { colors } = useTheme();
@@ -73,7 +75,7 @@ export default function ShopPageScreen() {
         setMessaging(true);
         try {
             if (await isUserBlocked(shop.ownerPublicKey)) {
-                Alert.alert(t('You have blocked {name}', { name: shop.ownerName }), t('Unblock them from their profile to write to them.'));
+                Alert.alert(t('User Blocked'), twoParagraphs(t('You have blocked {name}', { name: shop.ownerName }), t('Unblock them from their profile to write to them.')));
                 return;
             }
             const conv = await createConversationApi('dm', [identity.publicKey, shop.ownerPublicKey], identity.publicKey);
@@ -81,7 +83,7 @@ export default function ShopPageScreen() {
         } catch (e) {
             const said = e instanceof Error ? e.message : '';
             const offline = !said || /off-grid|network|fetch failed|failed to fetch|offline|timeout|abort/i.test(said);
-            Alert.alert(t('Error'), offline ? t('Connect to your community to start a chat.') : said);
+            Alert.alert(t('Error'), offline ? t('Connect to your community to start a chat.') : signedRequestWords(said));
         } finally {
             setMessaging(false);
         }

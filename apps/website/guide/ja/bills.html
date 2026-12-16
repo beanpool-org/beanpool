@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<!-- Generated from packages/beanpool-guide/content/ja by packages/beanpool-guide/scripts/build.mjs. Do not edit by hand. -->
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>請求書 — BeanPool members' guide</title>
+    <meta name="description" content="何かの代金として、誰かに豆の支払いをお願いするしくみです。請求書が自動で支払われることはなく、払うかどうかは相手が決めます。今のところ、請求書は招待に付けられます。">
+    <link rel="canonical" href="https://beanpool.org/guide/ja/bills">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="BeanPool">
+    <meta property="og:title" content="請求書 — BeanPool members' guide">
+    <meta property="og:description" content="何かの代金として、誰かに豆の支払いをお願いするしくみです。請求書が自動で支払われることはなく、払うかどうかは相手が決めます。今のところ、請求書は招待に付けられます。">
+    <meta property="og:url" content="https://beanpool.org/guide/ja/bills">
+    <meta property="og:image" content="https://beanpool.org/og-image.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="The BeanPool bean logo beside the words BeanPool and Exchange for Communities, Not Commercial Banks">
+    <meta property="og:locale" content="ja_JP">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="icon" type="image/png" href="../../favicon.png">
+    <link rel="stylesheet" href="../../fonts/fonts.css">
+    <link rel="stylesheet" href="../../style.css?v=2.5">
+    <style>
+        /* Width only: .legal-content's top margin is what clears the fixed navbar. */
+        .guide { max-width: 760px; }
+        .guide .kicker { color: var(--text-muted); font-size: 0.85rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 0.4rem; }
+        .guide .lede { font-size: 1.1rem; color: var(--text-secondary); margin-bottom: 1.5rem; }
+        .guide h3 { font-family: var(--font-header); color: var(--text-primary); font-size: 1.1rem; margin: 1.4rem 0 0.5rem; }
+        .guide strong { color: var(--text-primary); }
+        .guide .guide-list { list-style: none; padding: 0; margin: 1.5rem 0 0; }
+        .guide .guide-list li { margin: 0 0 0.75rem; }
+        .guide .guide-list a { display: block; padding: 1rem 1.15rem; border: 1px solid var(--border); border-radius: 12px; text-decoration: none; }
+        .guide .guide-list a span { display: block; color: var(--text-secondary); font-size: 0.95rem; margin-top: 0.2rem; }
+        .guide .guide-toc { border: 1px solid var(--border); border-radius: 12px; padding: 0.9rem 1.15rem; margin: 1rem 0 0.5rem; }
+        .guide .guide-toc h2 { margin: 0 0 0.4rem; font-size: 1rem; }
+        .guide .guide-toc ul { margin: 0; padding-left: 1.1rem; }
+        .guide .guide-toc a { display: inline-block; padding: 0.7rem 0; min-height: 48px; box-sizing: border-box; }
+        .guide h2[id], .guide h3[id] { scroll-margin-top: 110px; }
+        .guide .guide-manual, .guide .guide-related { margin-top: 2.5rem; }
+        .guide .guide-foot { margin-top: 2.5rem; padding-top: 1.25rem; border-top: 1px solid var(--border); color: var(--text-muted); font-size: 0.95rem; }
+        .guide-nav .nav-links { gap: 1.25rem; }
+        /* The site hides nav links on phones (the home page has a menu instead); these stay, as 48px targets. */
+        @media (max-width: 768px) { .guide-nav .nav-links a { display: inline-flex !important; align-items: center; min-height: 48px; } }
+        @media (max-width: 480px) {
+            .guide { margin-left: 16px; margin-right: 16px; padding: 1.5rem 1.1rem; }
+            .guide-nav .logo span { display: none; }
+            /* Three links don't fit beside the logo at 320px with large text; the bean logo already goes home. */
+            .guide-nav .nav-inner { padding-left: 16px; padding-right: 16px; }
+            .guide-nav .nav-links a.guide-nav-home { display: none !important; }
+        }
+    </style>
+</head>
+<body>
+    <nav id="navbar" class="guide-nav">
+        <div class="nav-inner">
+            <a href="../../index.html" class="logo"><img src="../../bean.png" alt="BeanPool" style="width: 44px; height: 44px; object-fit: contain; vertical-align: middle; margin-right: 0.2rem;" /> <span>BeanPool</span></a>
+            <div class="nav-links">
+                <a href="../index.html">Members' guide</a>
+                <a href="../../help.html">Help</a>
+                <a href="../../index.html" class="guide-nav-home">Home</a>
+            </div>
+        </div>
+    </nav>
+
+    <main class="legal-content glass-panel guide">
+        <p class="kicker"><a href="../index.html">Members' guide</a> · <a href="../index.html#market">市場</a></p>
+        <h1>請求書</h1>
+        <p class="lede">何かの代金として、誰かに豆の支払いをお願いするしくみです。請求書が自動で支払われることはなく、払うかどうかは相手が決めます。今のところ、請求書は招待に付けられます。</p>
+        <h2>請求書とは</h2>
+        <p>請求書は、あるメンバーにあなたへ豆を支払ってほしいとお願いするものです。誰からか、何のためか、豆がいくつかが書かれています。<strong>請求書が自動で支払われることはありません。勝手に引き落とされることもありません。</strong> 受け取った人が支払うかどうかを選べて、断ることもできます。</p>
+        <ul>
+            <li><strong>何のため:</strong> 3〜80文字、自分の言葉で書きます。</li>
+            <li><strong>豆がいくつ:</strong> 0より多く、2,000まで。</li>
+            <li>取引ではありません。預かり(エスクロー)も、レビューもなく、支払われた請求書で誰かの信用枠が増えることもありません。信頼と信用は、マーケットでの取引を通じて育ちます。</li>
+        </ul>
+        <p>BeanPoolやあなたのコミュニティが請求書を送ることはありません。請求書には、必ず送ったメンバーの名前が書かれます。</p>
+        <h2>いまのアプリでの請求書</h2>
+        <p>今のところ、請求書を送れる場所は招待だけです。招待する相手のために請求書を付けられます(下をご覧ください)。参加した人は、アプリでまだ請求書を見られないので、まだ支払うこともできません。請求書は相手を待っています。このページの最後の「近日実装予定」をご覧ください。</p>
+        <h2>招待に請求書を付ける</h2>
+        <ul>
+            <li><strong>招待</strong>を開きます。スマートフォンでは右上のプラス付きの人のマーク、Webアプリでは<strong>メンバー</strong>から<strong>招待</strong>です。「BeanPoolへの参加」をご覧ください。</li>
+            <li>メモの下(保証する立場なら<strong>この人を保証する</strong>の下)で、<strong>その人への請求を付ける（任意）</strong>をタップします。二つの欄が開きます。<strong>何のための請求ですか?</strong>と<strong>豆はいくつですか?</strong>です。</li>
+            <li>その下に受け取る金額が表示されます。たとえば<strong>60豆のうち59.10を受け取ります。1.5%はコミュニティに入ります。</strong>、そして<strong>参加したあとで、支払うかどうかは相手が選びます。勝手に引き落とされることはありません。</strong>と出ます。</li>
+            <li><strong>チケットを作成</strong>をタップします(Webアプリでは<strong>新しい招待を作成</strong>)。請求書が招待に付くのは、この欄が開いているあいだだけです。閉じると、請求書なしで招待が作られます。入力した内容は残るので、また開いたときに使えます。</li>
+            <li>一つの招待に請求書は一つです。接続なしで作ったチケットには請求書を付けられません。返事が来なかったときは、アプリは、招待が作られたかどうかわからないと伝え、<strong>オンラインになったら、同じ請求書でもう一度試してください。作られていた場合は、二つ目ではなく、その招待が届きます。</strong>と案内します。</li>
+            <li>スマートフォンでは、名前リストにある名前への招待には、請求書の欄がありません。</li>
+        </ul>
+        <p><strong>相手に見えるもの。</strong> 招待を共有すると、メッセージに<strong>Robさんが、参加後に豆で支払う請求書も送りました。</strong>と入ります。金額は書かれません。参加の手続きで請求書が表示されることも、待たされることもありません。参加のどの手順でも請求書のことは聞かれません。</p>
+        <p><strong>まだ誰も招待を使っていないとき。</strong> <strong>保留中</strong>の下で、招待に<strong>請求 60豆</strong>と出ます。取り消すと、アプリが<strong>リンクを持っている人は使えなくなり、一緒に送った請求も取り下げられます。</strong>と伝えます。30日間誰も使わなかった招待は終了し、その請求書も一緒に終わります。</p>
+        <p><strong>参加したあと。</strong> その招待で参加した瞬間から請求書は相手のものになり、その日から30日間待ちます。同じ招待での保証は相手に信用を与えますが、あなたの請求書の支払いには使えません。あなたからの最初の請求書は、二人が取引を終えるまで、相手が持っている豆でしか支払えません(下をご覧ください)。</p>
+        <h2>請求書を支払う</h2>
+        <p>あなたのコミュニティのサーバーが、すべての請求書に対して守るルールです。</p>
+        <ul>
+            <li>支払うと、豆はすぐに、元に戻せない形で移ります。取り消せません。</li>
+            <li>1.5%のコミュニティ手数料は、どの取引とも同じく、送った側が受け取る額から引かれます。60豆の請求書なら、送った側は59.10を受け取り、0.90があなたのコミュニティのコモンズに入ります。</li>
+            <li><strong>最初の請求書は、持っている豆で払います。</strong> あなたと送った人が、投稿をもとにした取引を終えている(どちらが払った場合でも)か、定期取引が動いているなら、有効な提供が開いている範囲で、信用枠から相手の請求書を払えます(「信用枠」をご覧ください)。そうでなければ、相手からの請求書は持っている豆でしか払えません。ゼロ未満になることはありません。</li>
+            <li>断るときは静かに断れます。送った人には知らされず、期限が切れるまで請求書は「未払い」のままです。</li>
+            <li>請求書は、あなたに届いてから30日間待ち、その後に期限が切れます。支払われるまでは、送った人が取り下げることもできます。</li>
+            <li>アプリが請求書についてリマインドすることはありません。追加したことも、メッセージを送ったことも、取引したこともない人からの請求書は、通知を出さず、どの件数にも加わりません。</li>
+            <li>ブロックした人からの請求書は、表示されず、支払うこともできません。</li>
+            <li>どちらかがアカウントを削除したり、コミュニティから外されたりすると、二人のあいだの請求書は終了し、何も支払われません。</li>
+        </ul>
+        <h2>上限</h2>
+        <p>誰かが請求書を大量に送りつけることがないよう、24時間のうちに一人のメンバーが送れるのは次のとおりです。</p>
+        <ul>
+            <li>請求書10通。</li>
+            <li>そのうち、まだ取引を終えていない相手への請求書は3通まで。招待に付けた請求書は、この3通のうちの一つです。</li>
+        </ul>
+        <p>さらに、いつでも次の上限があります。</p>
+        <ul>
+            <li>同じ一人に対して、30日間で未払いの請求書は3通まで。相手が断ったものも、取り下げたものも数えるので、上限から請求書が断られたことはわかりません。</li>
+            <li>未払いのまま出ている請求書は20通まで。</li>
+        </ul>
+        <p>上限を超えると、いつまた送れるかをサーバーが伝えます。たとえば<strong>今日は請求書を10通送りました。16 Nov, 14:30 UTC 以降に送れます。</strong>事業体の上限は、メンバーの十倍です。</p>
+        <p>三人の異なるメンバーが、7日以内に同じ人の請求書を通報すると、その人の請求書は保留されます。その人は請求書を送れなくなり、その人の請求書はどれも支払えなくなります。オーナーまたは管理者が通報を確認するまでです。オーナーには通知が届きます。</p>
+        <h2>知っておくこと</h2>
+        <ul>
+            <li><strong>事業体。</strong> 事業体はまだ請求書を支払えないので、誰も事業体に請求書を送れません。</li>
+            <li><strong>請求書があるところ。</strong> 請求書には豆が必要です。グローバルコミュニティと、豆のないコミュニティには請求書はなく、<strong>その人への請求を付ける</strong>も表示されません。</li>
+        </ul>
+        <h2>近日実装予定</h2>
+        <ul>
+            <li>プロフィールから、または定期取引のあなた側から、どのメンバーにも請求書を送れるようにします。</li>
+            <li>あなた宛ての請求書と、あなたが送った請求書を、<strong>あなたの取引</strong>で見られるようにします。</li>
+            <li>請求書を支払う、断る、送った人をブロックする、通報する。支払ったあとの残高がいくらになるかも一行で表示します。</li>
+            <li>あなたの返事を待つ請求書を、<strong>要対応</strong>の下に一行で表示します。</li>
+        </ul>
+        <h2 class="guide-related">Related</h2>
+        <ul class="guide-list">
+            <li><a href="joining.html"><strong>BeanPoolへの参加</strong><span>参加方法は2つあります。メンバーからの招待によるコミュニティ参加、または公開されているグローバルコミュニティへの12個の秘密の単語か1つのサインインによる参加です。参加申請や他者の招待方法も説明します。</span></a></li>
+            <li><a href="../standing-deals.html"><strong>Standing deals</strong><span>Paying for something by the week or the month. Each week or month is paid when it starts, nothing is held, and either of you can stop it.</span></a></li>
+            <li><a href="credit-line.html"><strong>信用枠</strong><span>残高をどこまでマイナスにできるか、またその枠がどのように増えるかを説明します。</span></a></li>
+            <li><a href="a-deal-step-by-step.html"><strong>取引のステップ</strong><span>問い合わせから支払いまで、提供と求めの双方について、そしてレビューの記入方法を説明します。</span></a></li>
+            <li><a href="blocking.html"><strong>ユーザーのブロック</strong><span>特定の人の投稿やメッセージを非表示にし、後から解除する方法について説明します。</span></a></li>
+            <li><a href="reporting.html"><strong>問題の通報</strong><span>投稿、イベント、パルスの投稿、プロジェクト、事業体についてコミュニティのモデレーターに通報します。</span></a></li>
+        </ul>
+        <p class="guide-foot">The same guide is in the BeanPool app, and works there without a connection: open Settings, then "Help &amp; how it works" under BeanPool. Every other rule, guide and manual is in the <a href="../../help.html">Help Centre</a>. Guide version 9.</p>
+    </main>
+</body>
+</html>

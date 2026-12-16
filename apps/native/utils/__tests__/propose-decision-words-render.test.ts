@@ -36,8 +36,15 @@ vi.mock('react-native', () => {
         Modal: ({ visible, children }: { visible: boolean; children?: unknown }) => (visible ? createElement('div', { 'data-modal': 'true' }, children as any) : null),
         StyleSheet: { create: (s: unknown) => s, hairlineWidth: 1, absoluteFill: {} },
         Alert: { alert: (title: string, body: string) => { alerts.push([title, body]); } },
+        useWindowDimensions: () => ({ width: 320, height: 569, scale: 1.5, fontScale: 1.3 }),
     };
 });
+// The sheet keeps clear of the keyboard with useModalKeyboardLift (keyboard-controller's state, the safe-area insets): their
+// React Native source doesn't load here, so a closed keyboard and no insets.
+vi.mock('react-native-keyboard-controller', () => ({
+    useKeyboardState: (pick: (s: { height: number; isVisible: boolean }) => unknown) => pick({ height: 0, isVisible: false }),
+}));
+vi.mock('react-native-safe-area-context', () => ({ useSafeAreaInsets: () => ({ top: 0, bottom: 0, left: 0, right: 0 }) }));
 vi.mock('@expo/vector-icons', () => ({ MaterialCommunityIcons: () => null }));
 vi.mock('../../app/ThemeContext', async () => {
     const { lightColors } = await import('../../constants/colors');
@@ -168,10 +175,10 @@ describe('the phone propose form on a Beans-off community ({ beans: false, decis
         expect(radio('Suspend Member')).toBeTruthy();
         expect(radio('Unsuspend Member')).toBeTruthy();
         expect(radio('Reinstate Member')).toBeTruthy();
-        expect(radio('Grant Voucher')).toBeTruthy();
-        expect(radio('Revoke Voucher')).toBeTruthy();
 
-        // Refused effects are absent
+        // Refused effects are absent. The old voucher switch is no Decision at all (the vouching reset, R0).
+        expect(radio('Grant Voucher')).toBeFalsy();
+        expect(radio('Revoke Voucher')).toBeFalsy();
         expect(radio('Freeze Credit')).toBeFalsy();
         expect(radio('Unfreeze Credit')).toBeFalsy();
         expect(radio('Remove a lead keeper or project leader')).toBeFalsy();

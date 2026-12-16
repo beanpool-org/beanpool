@@ -30,6 +30,7 @@ export type CountedEvent =
     | 'invite_reentry'      // ...or the submitter was already a member (not a rejection,
                             // and not a signup — kept off invite_failed so the dashboard's
                             // failure rate means what it says)
+    | 'invite_revoked'      // an unused invite revoked by its maker or an owner (invites I2)
     | 'open_join_attempt'   // a signed join with a sign-in reached the open door (global
                             // profile) — variant is the provider it claims
     | 'open_join_failed'    // ...and was refused — variant carries the reason. A join that
@@ -37,14 +38,19 @@ export type CountedEvent =
     | 'avatar_published'    // step 2 done — first avatar only, not later edits
     | 'protection_shown'    // step 3 drawn
     | 'protection_choice'   // step 3 answered — sub-type is sso|words|skip
-    | 'guide_complete';     // step 4 done
+    | 'guide_complete'      // step 4 done
+    | 'notify_shown'        // the join's notifications screen drawn (its last screen, on a phone
+                            // that has to ask; amend2 §4.4)
+    | 'notify_choice';      // ...and answered — sub-type is on|later|no
 
-// The three above are reported by the phone and the PWA, and since this change each client
-// reports each of them at most ONCE per identity per node: those rows carry a variant of
-// `once` or `once:<sub-type>` (see @beanpool/core's onboarding-funnel helpers). Rows without
-// that marker are the older one-per-showing counts, which cannot be corrected after the
-// fact — the node never kept the per-person trail that would let it — and which the
-// operator's screen therefore ignores rather than silently mixing in.
+// The five above from protection_shown are reported by members' apps (@beanpool/core
+// CLIENT_FUNNEL_EVENTS), and since the per-person change each client reports each of them at
+// most ONCE per identity per node: those rows carry a variant of `once` or `once:<sub-type>`
+// (see @beanpool/core's onboarding-funnel helpers). Rows without that marker are the older
+// one-per-showing counts, which cannot be corrected after the fact — the node never kept the
+// per-person trail that would let it — and which the operator's screen therefore ignores
+// rather than silently mixing in. The two notification steps never had an older form, so the
+// server takes them only per person (core's clientFunnelReport).
 
 /** Steps computed from tables that already hold the answer. */
 export type DerivedEvent =
@@ -171,7 +177,7 @@ function derivedCohort(since: string): FunnelRow[] {
                m.avatar_ref IS NOT NULL AS hasPhoto,
                EXISTS (
                    SELECT 1 FROM posts p
-                   WHERE p.author_pubkey = m.public_key AND p.origin_node IS NULL
+                   WHERE p.author_pubkey = m.public_key AND p.origin_node IS NULL AND p.type != 'knowledge'
                ) AS posted,
                CASE WHEN substr(COALESCE(m.invited_by, ''), 1, 5) = 'open:' THEN m.invited_by END AS openDoor
         FROM members m
@@ -232,7 +238,7 @@ function derivedActivated(since: string): FunnelRow[] {
             SELECT p.author_pubkey, MIN(p.created_at) AS first_post
             FROM posts p
             JOIN members m ON m.public_key = p.author_pubkey
-            WHERE p.origin_node IS NULL
+            WHERE p.origin_node IS NULL AND p.type != 'knowledge'
               AND ${JOINED_HERE}
             GROUP BY p.author_pubkey
         )

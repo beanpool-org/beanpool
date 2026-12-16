@@ -22,10 +22,18 @@ export const STANDBY_LEDGER_ROUTES: readonly RegExp[] = [
     // A member's send.
     /^\/api\/ledger\/transfer\/?$/,
     // Every step of a trade: buying, asking, approving (the Beans go into escrow), completing or cancelling (they come
-    // out), and turning a request down; and an enterprise's, taken by a keeper.
-    /^\/api\/marketplace\/posts\/(accept|request)\/?$/,
+    // out), and turning a request down; Pay now (the hold and its release in one request); and an enterprise's, taken by a
+    // keeper.
+    /^\/api\/marketplace\/posts\/(accept|request|pay-now)\/?$/,
     /^\/api\/marketplace\/transactions\/(approve|reject|cancel-request|complete|cancel)\/?$/,
-    /^\/api\/(treasury|enterprise)\/[^/]+\/(approve|complete|reject)\/?$/,
+    // A standing deal's Stop and Extend (engine/standing-deals.ts): each writes the arrangement that bounds the node's
+    // payments.
+    /^\/api\/marketplace\/standing\/[^/]+\/(stop|extend)\/?$/,
+    // Paying a bill (engine/bills.ts): one ledger row.
+    /^\/api\/bills\/[^/]+\/pay\/?$/,
+    // An enterprise's steps of a trade, taken by a keeper: approving, completing, turning down, and taking up a member's
+    // offer (the hold and its release in one request, routes/treasury.ts).
+    /^\/api\/(treasury|enterprise)\/[^/]+\/(approve|complete|reject|take-up)\/?$/,
     // An enterprise's sweep to the Commons, a pledge to it (a crowdfund's moves Beans), and its wind-up's final sweep.
     /^\/api\/(treasury|enterprise)\/[^/]+\/(sweep|pledge|wind-up\/finalise)\/?$/,
     // A keeper's backing pledged or released (every alias, and DELETE .../pledge above): a pledge makes the enterprise's
@@ -72,6 +80,12 @@ export const STANDBY_WRITE_ROUTES: readonly RegExp[] = [
     /^\/api\/groups\/[^/]+\/succession\/(propose|[^/]+\/vote)\/?$/,
     // An admin's emergency suspension and its lift (a Decision, and the role it holds aside), and a replacement phone's code.
     /^\/api\/local\/admin\/users\/[^/]+\/(suspend|status)\/?$/,
+    // A member's badge given or taken back (engine/badges.ts), and a member's known floor (config/known-floor.ts): each is a
+    // row, a line in the log every owner and admin reads, and a notice to the member, all the main server's alone.
+    /^\/api\/local\/admin\/users\/[^/]+\/tier\/?$/,
+    /^\/api\/local\/admin\/known-floor\/exception\/?$/,
+    // A hide or merge of a typed tag, or its clearing (engine/free-tags.ts): a row the main server's alone.
+    /^\/api\/local\/admin\/free-tags\/[^/]+\/(hide|merge|clear)\/?$/,
     // A vote on removing a member: its case hidden as false, the member's reply taken down, or an owner deciding it when too
     // few can vote (decisions-engine.ts). No Beans move, so not with the halt above. Refused here, before its fresh proof
     // is asked: a code must not be spent on a server that can't write the decision.
@@ -80,7 +94,11 @@ export const STANDBY_WRITE_ROUTES: readonly RegExp[] = [
     // A moderator's undo of a limit on sending message requests (engine/request-limits.ts).
     /^\/api\/local\/admin\/members\/[^/]+\/request-limit\/undo\/?$/,
     // A recovery fragment released: the log of which fragments left the community.
-    /^\/api\/recovery\/collect\/(hub|sso)\/?$/,
+    /^\/api\/recovery\/collect\/hub\/?$/,
+    // A restore that finds the account from the sign-in (engine/recovery-find.ts): a find makes copies findable in the main
+    // server's rows and leads only to a release, so it is refused before the provider's sheet opens. The collect by its
+    // hold, /api/recovery/collect, refuses in its handler (assertPlainTablesWritable), before the hold is touched.
+    /^\/api\/recovery\/find(-nonce)?\/?$/,
     // A link's commissioning ceiling.
     /^\/api\/local\/federation\/links\/ceiling\/?$/,
     // Members' devices and conveniences (design G4): a phone registered or removed, a leave statement, a chat muted or
@@ -93,9 +111,16 @@ export const STANDBY_WRITE_ROUTES: readonly RegExp[] = [
     /^\/api\/(treasury\/[^/]+\/)?tools\/[^/]+\/?$/,
     // A shop opened, changed, paused, closed or filled, a member's own or an enterprise's by a keeper (engine/shops.ts).
     /^\/api\/(shops\/mine|treasury\/[^/]+\/shop)(\/(close|offers))?\/?$/,
+    // A bill sent, declined or withdrawn (engine/bills.ts): its row, which a paid bill's ledger row is written beside.
+    /^\/api\/bills\/?$/,
+    /^\/api\/bills\/[^/]+\/(decline|withdraw)\/?$/,
     // The names list (engine/names-list.ts): an entry, the list's key, a confirmation, the owner's settings. Its reads are
     // refused on a standby too, by its own routes (routes/names-list.ts): a read writes the access log.
     /^\/api\/names(\/|$)/,
+    // A member's locked contacts list saved or removed (engine/contact-copies.ts): its GET still answers from the copy kept.
+    /^\/api\/contacts\/copy\/?$/,
+    // A re-keyed member's old contacts list removed (engine/contact-copies.ts, contacts C6): its GET still answers too.
+    /^\/api\/contacts\/former\/?$/,
 ];
 
 /** What a standby answers this request here: a write to a route above, refused with its message; null when it goes on. */

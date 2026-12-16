@@ -1,5 +1,8 @@
 /**
- * The brake on guessing the admin password.
+ * The brake on guessing an owner's secret online. The node has no admin password any more (Marty, 11 Nov 2026): what this
+ * brakes now is an owner's break-glass code on the enrol routes (admin-auth.ts), the recovery code on its routes
+ * (routes/takeover-envelope.ts) and a standby's replication token on the copy routes (routes/backup.ts). The text below
+ * was written for the password, and holds for each of them: read "password" as the secret the route takes.
  *
  * The password is the one secret an outsider can try online, so guessing it must stay slow. But on a node with no
  * key owner yet (every node right after its launch update) the password is also the only way in, so no stranger may
@@ -75,7 +78,6 @@
  * break-glass code is still checked while a source is braked: it is 64 random bits, not guessable online.
  */
 import type Koa from 'koa';
-import { getLocalConfig, verifyPasswordAsync } from './config/local-config.js';
 import { clientLimiterKey, isSharedSourceKey } from './client-ip.js';
 import { logger } from './logger.js';
 import { noteSecurityEvent } from './services/security-signal.js';
@@ -112,6 +114,32 @@ export const SHARED_SOURCE_MAX_DELAY_MS = 10 * 60_000;
 export const MAX_SOURCES = 100_000;
 export const MAX_PREFIXES = 100_000;
 
+/**
+ * Every operator- and caller-facing line the brake writes (logs, the `sec.password-burst` alert details, and the 429
+ * refusal messages). The node has no admin password any more: what this brakes is wrong sign-in codes (break-glass
+ * codes on the enrol routes, and recovery codes on the take-over / restore / check routes).
+ */
+export const SIGNIN_CODE_BRAKE_WORDS = {
+    nodeCapLog: (checksPerMin: number) =>
+        `[password-brake] wrong sign-in codes are arriving from many addresses; this node now checks at most ${checksPerMin} a minute from addresses that failed in the last day. Addresses with no failure, and key sign-in, are unaffected.`,
+    nodeCapAlert: (checksPerMin: number) =>
+        `Wrong sign-in codes are arriving from many addresses: this server now checks at most ${checksPerMin} a minute from addresses that failed. Key sign-in is unaffected.`,
+    sourceBackoffLog: (failures: number, addressTag: string, maxDelayMin: number) =>
+        `[password-brake] ${failures} wrong sign-in codes from ${addressTag} (the address, hashed with a key that changes daily); that address now backs off (up to ${maxDelayMin} min between attempts). Other addresses and key sign-in are unaffected.`,
+    sourceBackoffAlert: (failures: number) =>
+        `${failures} wrong sign-in codes came from one address, which now waits between tries. Other addresses and key sign-in are unaffected.`,
+    sharedProxyLog: (addressTag: string, maxDelayMin: number) =>
+        `[password-brake] A proxy (${addressTag}) passes on requests for other people, but it is not in TRUSTED_PROXIES, so this node sees everyone behind it as one address: wrong sign-in codes from any of them make all of them wait (up to ${maxDelayMin} min). Add your proxy's address to TRUSTED_PROXIES in the node's .env and restart the node; the restart also clears the brake.`,
+    refuseSource: (waitSec: number) =>
+        `Too many wrong sign-in codes from your network. Try again in ${waitSec}s, or from another network (mobile data, another Wi-Fi), or sign in with your key.`,
+    refuseNode: (waitSec: number) =>
+        `This node is getting a lot of wrong sign-in codes from elsewhere, so it is checking fewer right now. Try again in ${waitSec}s, or from another network, or sign in with your key.`,
+    refuseRecoverySource: (waitSec: number) =>
+        `Too many wrong recovery codes from your network. Try again in ${waitSec}s, or from another network (mobile data, another Wi-Fi).`,
+    refuseRecoveryNode: (waitSec: number) =>
+        `This node is getting a lot of wrong recovery codes from elsewhere, so it is checking fewer right now. Try again in ${waitSec}s, or from another network.`,
+} as const;
+
 interface SourceState {
     failures: number;
     lastFailureAt: number;
@@ -133,6 +161,21 @@ const pending = new Map<string, number>();
 let nodeChecks: number[] = [];
 let lastNodeCapLog = 0;
 let lastSharedLog = 0;
+let clock: () => number = () => Date.now();
+
+/**
+ * Tests only: the clock the brake reads (every `now` below defaults to it, and so does admin-auth.ts's held-source
+ * check). An HTTP test stops it, so a source's 2 s wait cannot run out between two requests on a slow runner and let
+ * the brake check that source again, rightly, before the test looks. Null restores the real clock.
+ */
+export function setPasswordBrakeClockForTests(now: (() => number) | null): void {
+    clock = now ?? (() => Date.now());
+}
+
+/** Now, by the brake's clock: Date.now() unless a test set it. */
+export function passwordBrakeNow(): number {
+    return clock();
+}
 
 function delayFor(failures: number, shared: boolean): number {
     const over = failures - SOURCE_FREE_FAILURES;
@@ -254,7 +297,7 @@ export type Admission =
  * Decide one attempt from `key` without waiting. 'wait' means another attempt from the same source is in flight.
  * Exported for tests (with an injected clock); callers use acquirePasswordAttempt.
  */
-export function tryAdmit(key: string, now = Date.now()): Admission | 'wait' {
+export function tryAdmit(key: string, now = passwordBrakeNow()): Admission | 'wait' {
     const s = sourceFor(key, now);
     if (now < s.closedUntil) {
         return { admitted: false, retryAfter: Math.max(1, Math.ceil((s.closedUntil - now) / 1000)), reason: 'source' };
@@ -280,11 +323,11 @@ export function tryAdmit(key: string, now = Date.now()): Admission | 'wait' {
             if (now - lastNodeCapLog > 10 * 60_000) {
                 lastNodeCapLog = now;
                 try {
-                    logger.security('AUTH', `[password-brake] wrong admin passwords are arriving from many addresses; this node now checks at most ${NODE_CHECKS_PER_MIN} a minute from addresses that failed in the last day. Addresses with no failure, and key sign-in, are unaffected.`);
+                    logger.security('AUTH', SIGNIN_CODE_BRAKE_WORDS.nodeCapLog(NODE_CHECKS_PER_MIN));
                 } catch { /* logging never blocks auth */ }
                 noteSecurityEvent({
                     key: 'sec.password-burst', state: 'seen', priority: 4,
-                    detail: `Wrong admin passwords are arriving from many addresses: this server now checks at most ${NODE_CHECKS_PER_MIN} a minute from addresses that failed. Key sign-in is unaffected.`,
+                    detail: SIGNIN_CODE_BRAKE_WORDS.nodeCapAlert(NODE_CHECKS_PER_MIN),
                 });
             }
             return { admitted: false, retryAfter: Math.min(60, Math.max(1, Math.ceil((freesAt - now) / 1000))), reason: 'node' };
@@ -322,7 +365,7 @@ export async function acquirePasswordAttempt(key: string): Promise<Admission> {
 }
 
 /** Count one failure from `key` (also used for a wrong 2FA code after a right password). */
-export function notePasswordFailure(key: string, now = Date.now()): void {
+export function notePasswordFailure(key: string, now = passwordBrakeNow()): void {
     const s = sourceFor(key, now);
     s.failures++;
     s.lastFailureAt = now;
@@ -335,17 +378,17 @@ export function notePasswordFailure(key: string, now = Date.now()): void {
         if (s.failures === SOURCE_FREE_FAILURES + 1) {
             try {
                 // The address by its daily keyed hash, never itself (log-address.ts).
-                logger.security('AUTH', `[password-brake] ${s.failures} wrong admin passwords from ${logAddressTag(key)} (the address, hashed with a key that changes daily); that address now backs off (up to ${(shared ? SHARED_SOURCE_MAX_DELAY_MS : MAX_DELAY_MS) / 60_000} min between attempts). Other addresses and key sign-in are unaffected.`);
+                logger.security('AUTH', SIGNIN_CODE_BRAKE_WORDS.sourceBackoffLog(s.failures, logAddressTag(key), (shared ? SHARED_SOURCE_MAX_DELAY_MS : MAX_DELAY_MS) / 60_000));
             } catch { /* logging never blocks auth */ }
             noteSecurityEvent({
                 key: 'sec.password-burst', state: 'seen', priority: 3,
-                detail: `${s.failures} wrong admin passwords came from one address, which now waits between tries. Other addresses and key sign-in are unaffected.`,
+                detail: SIGNIN_CODE_BRAKE_WORDS.sourceBackoffAlert(s.failures),
             });
         }
         if (shared && now - lastSharedLog > 10 * 60_000) {
             lastSharedLog = now;
             try {
-                logger.warn('AUTH', `[password-brake] A proxy (${logAddressTag(key)}) passes on requests for other people, but it is not in TRUSTED_PROXIES, so this node sees everyone behind it as one address: wrong admin passwords from any of them make all of them wait (up to ${SHARED_SOURCE_MAX_DELAY_MS / 60_000} min). Add your proxy's address to TRUSTED_PROXIES in the node's .env and restart the node; the restart also clears the brake.`);
+                logger.warn('AUTH', SIGNIN_CODE_BRAKE_WORDS.sharedProxyLog(logAddressTag(key), SHARED_SOURCE_MAX_DELAY_MS / 60_000));
             } catch { /* logging never blocks auth */ }
         }
     }
@@ -366,7 +409,7 @@ export function notePasswordSuccess(key: string): void {
  * The outcome of an admitted attempt. `ok` with `reset: false` (a right password still waiting on its 2FA code)
  * counts nothing either way; the caller reports the 2FA outcome with notePasswordSuccess/notePasswordFailure.
  */
-export function settlePasswordAttempt(key: string, ok: boolean, reset = true, now = Date.now()): void {
+export function settlePasswordAttempt(key: string, ok: boolean, reset = true, now = passwordBrakeNow()): void {
     const s = sources.get(key);
     if (!ok) notePasswordFailure(key, now);
     else if (reset) notePasswordSuccess(key);
@@ -377,55 +420,29 @@ export function settlePasswordAttempt(key: string, ok: boolean, reset = true, no
     for (const w of wake) w();
 }
 
-/** Answer a request the brake refused. A recovery code's caller sets its own words after (the take-over, the restore). */
-export function refuseBraked(ctx: Koa.Context | any, refusal: { retryAfter: number; reason: 'source' | 'node' }): void {
+/** Answer a request the brake refused. Pass `kind: 'recovery'` on recovery-code routes so an already-signed-in owner is not told to sign in with their key. */
+export function refuseBraked(
+    ctx: Koa.Context | any,
+    refusal: { retryAfter: number; reason: 'source' | 'node' },
+    kind: 'signin' | 'recovery' = 'signin',
+): void {
     const wait = refusal.retryAfter;
     ctx.status = 429;
     if (typeof ctx.set === 'function') ctx.set('Retry-After', String(wait));
+    const error = kind === 'recovery'
+        ? (refusal.reason === 'source'
+            ? SIGNIN_CODE_BRAKE_WORDS.refuseRecoverySource(wait)
+            : SIGNIN_CODE_BRAKE_WORDS.refuseRecoveryNode(wait))
+        : (refusal.reason === 'source'
+            ? SIGNIN_CODE_BRAKE_WORDS.refuseSource(wait)
+            : SIGNIN_CODE_BRAKE_WORDS.refuseNode(wait));
     ctx.body = {
-        error: refusal.reason === 'source'
-            ? `Too many wrong admin passwords from your network. Try again in ${wait}s, or from another network (mobile data, another Wi-Fi), or sign in with your key.`
-            : `This node is getting a lot of wrong admin passwords from elsewhere, so it is checking fewer right now. Try again in ${wait}s, or from another network, or sign in with your key.`,
+        error,
         retryAfter: wait,
         // Which rule held it: this source's own count, or the node-wide one (design case 18 §9 S2 reads it).
         reason: refusal.reason,
         passwordBackoff: true,
     };
-}
-
-/**
- * Check the node's admin password under the brake.
- *   'ok'     — correct (the source's record is cleared);
- *   'wrong'  — missing or incorrect (counted), the caller answers 401 as before;
- *   'braked' — not checked; 429 is already set on ctx.
- * A missing password is 'wrong' without being counted: nothing was guessed.
- *
- * Under 2FA a right password alone never clears the record: only a right 2FA code does (the caller reports it with
- * notePasswordSuccess). Otherwise anyone who knows the password could wipe their source's count of wrong codes
- * between guesses by sending the password somewhere that takes it alone (#937 review, finding 1).
- */
-export async function checkAdminPassword(ctx: Koa.Context | any, password: unknown): Promise<'ok' | 'wrong' | 'braked'> {
-    const config = getLocalConfig();
-    if (!password || !config.adminHash || !config.salt) return 'wrong';
-    const key = clientLimiterKey(ctx);
-    const admission = await acquirePasswordAttempt(key);
-    if (!admission.admitted) {
-        refuseBraked(ctx, admission);
-        return 'braked';
-    }
-    let ok = false;
-    try {
-        ok = await verifyPasswordAsync(String(password), config.adminHash, config.salt);
-    } finally {
-        settlePasswordAttempt(key, ok, !twoFactorOn());
-    }
-    return ok ? 'ok' : 'wrong';
-}
-
-/** Whether the node asks for a 2FA code after the password; while it does, a right password alone clears nothing. */
-export function twoFactorOn(): boolean {
-    const c = getLocalConfig();
-    return !!(c.totpEnabled && c.totpSecret);
 }
 
 /** Tests only. */

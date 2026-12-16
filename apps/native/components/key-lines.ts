@@ -81,6 +81,8 @@ const FIXED: Readonly<Record<string, WordKey>> = {
     'Connect to your community first.': word('Connect to your community first.'),
     'It looks like a sign-in code but part of it is missing. Get a new code on the computer and scan again.': word('It looks like a sign-in code but part of it is missing. Get a new code on the computer and scan again.'),
     'Not a sign-in code': word('Not a sign-in code'),
+    'A code to link a device': word('A code to link a device'),
+    'That code copies your own account to a browser. Open Settings → Link a device and scan it there.': word('That code copies your own account to a browser. Open Settings → Link a device and scan it there.'),
     "That isn't a BeanPool Settings sign-in code. On the computer, open your community's Settings and choose “Sign in with your phone”.": word("That isn't a BeanPool Settings sign-in code. On the computer, open your community's Settings and choose “Sign in with your phone”."),
     "The code on the computer doesn't match this QR. Get a new code on the computer and scan again.": word("The code on the computer doesn't match this QR. Get a new code on the computer and scan again."),
     'Could not reach the node.': word('Could not reach the node.'),
@@ -132,7 +134,7 @@ const FIXED: Readonly<Record<string, WordKey>> = {
     'The copy of your names-list record on the server didn’t check out: it wasn’t saved by this account, or it was changed. Nothing was read.': word('The copy of your names-list record on the server didn’t check out: it wasn’t saved by this account, or it was changed. Nothing was read.'),
     'Your names-list record is too big to keep a copy on the server. Keep this phone signed in, or save the names as a PDF.': word('Your names-list record is too big to keep a copy on the server. Keep this phone signed in, or save the names as a PDF.'),
     'The server didn’t keep a copy of your names-list record just now, so no keys were sent. The next open tries again.': word('The server didn’t keep a copy of your names-list record just now, so no keys were sent. The next open tries again.'),
-    'Another phone signed in as you saved the names list’s record. Use one phone.': word('Another phone signed in as you saved the names list’s record. Use one phone.'),
+    'Your account opened the names list on another device since this one last did. This device has taken what that one saved: its checks, its removals and its keys.': word('Your account opened the names list on another device since this one last did. This device has taken what that one saved: its checks, its removals and its keys.'),
     'Start afresh on this phone': word('Start afresh on this phone'),
     'Only this community’s owners and admins can read these names, on their own phones.': word('Only this community’s owners and admins can read these names, on their own phones.'),
     'Only this community’s owners and admins can read these names, on their own phones. The server keeps them scrambled: a backup, a copy or a stolen database holds nothing readable. This phone gives the list’s keys only to admins whose phones were checked, on a call or in person, by you or by an admin you trust, and takes a new key only from them. What it can’t protect: a check made with the wrong person, a phone someone else gets into, a lost phone until an admin removes its key, and an admin’s phone that the server keeps from learning of a removal: what that phone writes until it learns, the removed admin’s keys can read. Each admin’s phone learns of a removal when it opens the list, unless the server hides it. After an admin is removed, look at this phone’s admins: if it still shows them, tap Remove @X’s old key. Whatever the server says, this phone then makes a key without them or writes nothing.': word('Only this community’s owners and admins can read these names, on their own phones. The server keeps them scrambled: a backup, a copy or a stolen database holds nothing readable. This phone gives the list’s keys only to admins whose phones were checked, on a call or in person, by you or by an admin you trust, and takes a new key only from them. What it can’t protect: a check made with the wrong person, a phone someone else gets into, a lost phone until an admin removes its key, and an admin’s phone that the server keeps from learning of a removal: what that phone writes until it learns, the removed admin’s keys can read. Each admin’s phone learns of a removal when it opens the list, unless the server hides it. After an admin is removed, look at this phone’s admins: if it still shows them, tap Remove @X’s old key. Whatever the server says, this phone then makes a key without them or writes nothing.'),
@@ -211,7 +213,7 @@ const FIXED: Readonly<Record<string, WordKey>> = {
 /** Placeholders read back as a number (and given to t() as one, so the language writes its digits). */
 const NUMBER_PLACES = new Set(['n', 'm', 'count', 'seconds', 'hours']);
 /** Placeholders read back as one unbroken token: a status, a code, an address. */
-const TOKEN_PLACES = new Set(['status', 'code', 'host', 'other_host']);
+const TOKEN_PLACES = new Set(['status', 'code', 'host', 'other_host', 'address', 'this_address', 'codeHost', 'currentHost']);
 /** What a lower layer writes when it has no name: read back inside a sentence, it would be English in another language. */
 const NO_NAME = new Set(['an admin', 'this person', 'this member', 'the entry', 'this entry', 'this community', 'your community', 'This sign-in', 'Your sign-in']);
 
@@ -235,7 +237,7 @@ const FILLED: readonly WordKey[] = [
     word('{host} did not answer ({status}).'),
     word('Could not reach {host}.'),
     // utils/settings-signin.ts.
-    word('That code is for {host}, but this app is signed in to {other_host}. You can only sign in to the Settings of the community this app belongs to.'),
+    word('This code is for {codeHost}. Your phone uses {currentHost}. Open Settings at {currentHost} and scan again, or move your phone first.'),
     word('The node did not answer ({status}).'),
     word("You are not an owner, admin or moderator of {name}, so you can't open its Settings."),
     // utils/rekey-redeem.ts RekeyHeldError: an earlier re-key this phone still holds.
@@ -257,7 +259,12 @@ const FILLED: readonly WordKey[] = [
     word('Those digits aren’t {who}’s key as the server lists it. Nothing was trusted. Scan their QR code instead, on a video call or together, and tell your other admins.'),
     word('The key you scanned isn’t the one the server lists for {who}. Your phone trusts the key you scanned and nothing is sent to the server’s key. Either the server has put {who}’s name on another key, or this isn’t {who}’s phone. Tell your other admins.'),
     word('Checked: this phone now trusts {who}’s phone.'),
+    // Two devices, one key (DESIGN-names-list-merge-rule-fable.md §4).
+    word('{who}’s key was removed on one of your devices and checked on another, and this device can’t tell which came last, so the removal stands here. If {who} is an admin, check their code here once.'),
+    word('The list has a new key without {who}: their key had been removed on a key history this device isn’t on.'),
     word('The server offers an older key history (up to key {n}) than this phone has (key {m}). A server put back to an older copy does that. Nothing was read or written. You can put the key history back from this phone; entries written since the copy are gone and must be typed again from your paper copy.'),
+    // NAMES_COPY.copyOtherAddress: a copy saved under another of the community's addresses, taken (DESIGN-names-list-web-fable.md §5.6 (b)).
+    word('Your names-list record was saved from {address}. This device uses {this_address} for the same community, so it has taken the record as it is.'),
     // core names-list-crypto.ts normaliseNamesEntryText: a name or a note over NAMES_LIMITS.
     word('Keep the name to {n} characters.'),
     word('Keep the note to {n} characters.'),
@@ -433,7 +440,22 @@ export function agentLinesWords(a: AgentAsking): string[] {
         a.name ? t('Assistant: “{name}” (the name it gave itself)', { name: a.name }) : t('Assistant: no name given'),
         t('Sends what it reads to: {host}', { host: a.sendsTo }),
         t('It reads health, backups, totals, reports and join requests as you. If you are an owner, it can also take a backup and post Offers, Needs, events and polls for you, at once, with no approval. Anything else it can only suggest, and nothing changes until you approve.'),
+        ...asksLinesWords(a.asks),
     ];
+}
+
+/** asksLines: what the computer's page asks the assistant may do; the approval covers exactly these. */
+export function asksLinesWords(asks: AgentAsking['asks']): string[] {
+    const lines: string[] = [];
+    if (asks.canPost) lines.push(t("Ticked on the computer: May post for me. An owner's assistant posts Offers, Needs, events and polls as you, at once."));
+    if (asks.canModerate) lines.push(t('Ticked on the computer: May take down posts for me, at once.'));
+    if (!lines.length) lines.push(t('Nothing ticked on the computer: it posts nothing and takes nothing down.'));
+    return lines;
+}
+
+/** OTHER_NETWORK_WARNING: the loud line when the computer is on another network than this phone. */
+export function otherNetworkWords(): string {
+    return t('The computer is on a different network from this phone. If it is not your own computer, in front of you, tap No.');
 }
 
 /** "1:35", as a count-down. */

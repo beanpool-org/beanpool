@@ -7,25 +7,34 @@
  * answer carries a key, a balance of any member, a reporter, a DM, a photo, an address or URL (the node's own included:
  * links are Settings paths the assistant joins to the address in its welcome), a host, a log line, or a destination's name.
  * The one exception is what a tool is for: photo_upload_link answers an address on this node, which the assistant sends photos to.
+ * The other is this community's own hosts, which it publishes anyway: node_overview's addressHost, and server_health's
+ * `addresses` (DNS robustness S6, agent/server-addresses.ts), each with what this server's check found there, never what it points at.
  * (my_posts reads back an online event's join link, as the fenced text it is.)
  * Member-written text comes back only fenced (agent/fence.ts) and, in lists, only when `include_text` is asked for.
  *
  * Slice S1: reads, and `take_backup` for owner grants. Slice S4: `suggest_action`, which changes nothing: it files a card the
  * member approves on their phone (agent/suggestions.ts). MCP-OWNER-POSTS: an owner's grant also posts Offers, Needs, events and
  * enterprise listings for them, photos required, 50 a day, and polls (agent/owner-posts.ts). Tags T4: every create and update_post takes
- * library tags and free tags, and tags_search finds the library's (agent/owner-reads.ts).
+ * library tags and free tags, and tags_search finds the library's (agent/owner-reads.ts). MCP-MODERATION S1: an owner's grant ticked
+ * "May take down posts for me" takes posts down directly (agent/owner-takedowns.ts): the one way an assistant changes moderation,
+ * and it moves no Bean. It still can't dismiss a report, put a post back, lift a mute, or remove or suspend a member.
+ * MCP-MODERATION S3: an admin's grant ticked the same way (on the OAuth consent page) has `take_down`, one post a call, and never
+ * `take_down_many` or `takedowns_list`, the line Settings draws (only an owner deletes many). The role is the member's at each call.
+ * Local knowledge K6: every owner's and admin's grant, with no tick, while Learn is on, drafts Local knowledge and reads what shows
+ * (agent/knowledge.ts): a draft waits for a person to approve it in the app, so the assistant still publishes nothing.
  */
 import os from 'node:os';
 import { db } from '../db/db.js';
 import { getVersion } from '../version.js';
 import { getNodeRole } from '../config/node-role.js';
-import { getLocalConfig, isPasswordRetired } from '../config/local-config.js';
+import { getLocalConfig } from '../config/local-config.js';
 import { getProfileSwitches } from '../config/node-profile.js';
 import {
-    communityCountsCached, directoryName, getCommunityHealth, getMember, getReports, readWatchdogStatus, resolvePublicNodeUrl,
+    communityCountsCached, directoryName, getCommunityHealth, getMember, getReports, readWatchdogStatus,
     type AbuseReport,
 } from '../state-engine.js';
 import { getAdminQueue } from '../engine/admin-queue.js';
+import { mainPublicUrl } from '../engine/own-addresses.js';
 import { getDiskHealth } from '../engine/storage-health.js';
 import { getShutdownStatus } from '../engine/shutdown-recovery.js';
 import { communityTotals } from '../engine/community-health.js';
@@ -47,8 +56,13 @@ import {
 import { assistantPostsToday, OWNER_POST_TOOLS, photoRoomWords } from './owner-posts.js';
 import { PHOTO_UPLOAD_PATH, PHOTO_WAYS } from './owner-photos.js';
 import { OWNER_READ_TOOLS } from './owner-reads.js';
+import { OWNER_TAKEDOWN_TOOLS, takedownsSummary } from './owner-takedowns.js';
+import { FORUM_TAKEDOWN_TOOLS } from './forum-takedowns.js';
+import { OWNER_SEED_TOOLS } from './owner-seeds.js';
+import { KNOWLEDGE_TOOLS, knowledgeOn, knowledgeSummary } from './knowledge.js';
+import { serverAddresses, NOT_CHECKED_STEP, SERVER_ADDRESS_KINDS, SERVER_ADDRESS_STANDINGS } from './server-addresses.js';
 import {
-    fileSuggestion, SUGGESTION_KINDS, SUGGESTION_REASON_MAX_BYTES, SUGGESTION_WORDS, SUGGESTIONS_OPEN_MAX, SUGGESTIONS_PER_DAY,
+    fileSuggestion, SUGGESTION_KINDS, SUGGESTION_REASON_MAX_BYTES, suggestionAsks, SUGGESTIONS_OPEN_MAX, SUGGESTIONS_PER_DAY,
     type SuggestionKind,
 } from './suggestions.js';
 
@@ -65,6 +79,11 @@ export interface AgentGrant {
     expiresAt: number | null;
     /** "May post for me", ticked when it was connected (token form or consent page): only then are the posting tools listed. */
     canPost: boolean;
+    /**
+     * "May take down posts for me", ticked when it was connected: only then are the takedown tools listed. Left out, it may not. An
+     * owner's grant has all three; an admin's `take_down` alone, one post a call (MCP-MODERATION S3), by `role` above, read per call.
+     */
+    canModerate?: boolean;
 }
 
 export type ToolResult =
@@ -84,9 +103,25 @@ export interface AgentTool {
     ownerOnly?: boolean;
     /** Only a grant ticked "May post for me" has it (agent/owner-posts.ts): listed and callable. */
     posts?: boolean;
+    /** Only a grant ticked "May take down posts for me" (agent/owner-takedowns.ts): listed and callable. */
+    moderates?: boolean;
+    /** A `posts` read a grant ticked "May take down posts for me" has too (listings_search, categories: MCP-MODERATION S2). */
+    alsoModerates?: boolean;
+    /** Local knowledge (agent/knowledge.ts): every owner's and admin's grant has it, with no tick, while Learn is on here. */
+    knowledge?: boolean;
     write?: boolean;
-    /** Takes something down (remove_post, remove_all_i_made): the MCP annotation says so. */
+    /** Takes something down (remove_post, remove_all_i_made, take_down, take_down_many): the MCP annotation says so. */
     destructive?: boolean;
+    /**
+     * Reaches a server outside this one (a tool that takes photo_urls fetches any public address; knowledge_draft asks Wikimedia
+     * Commons): the MCP annotation's openWorldHint says so.
+     */
+    openWorld?: boolean;
+    /**
+     * A grant that does not have this tool but calls it by name (a tools list read before its member's role changed): why, in words.
+     * Null, or left out: "There is no tool …".
+     */
+    refusedTo?: (grant: AgentGrant) => string | null;
     inputSchema: JsonSchema;
     outputSchema: JsonSchema;
     /**
@@ -118,6 +153,29 @@ const FENCED_OR_NULL = {
 };
 const ARR = { type: 'array' };
 const FIRST_TRADE_WINDOW = OBJ({ joined: NUM, firstListing: NUM, firstTrade: NUM_OR_NULL, daysToFirstListing: NUM_OR_NULL, daysFromListingToTrade: NUM_OR_NULL });
+const NEEDS_THIS_MONTH = OBJ({ deals: BOOL, minGroup: NUM, posted: NUM, answeredWithinWeek: NUM_OR_NULL });
+/** Credit someone gave members (engine/gift-reminder.ts giftCounts): four counts, or null where Beans are off. Never the reminder. */
+const GIFT_COUNTS_OR_NULL = { ...OBJ({ holding: NUM, shared: NUM, waiting: NUM, openedNoOfferUp: NUM }), type: ['object', 'null'] };
+const HEALTH_PROPS: Record<string, JsonSchema> = {
+    diskUsedPercent: NUM_OR_NULL, memory: OBJ({ systemUsedPercent: NUM, processMb: NUM }), uncleanStop: BOOL, crashLoop: BOOL,
+    watchdog: OBJ({ present: BOOL, healthy: BOOL }), tlsFallback: BOOL, standbyIncident: { type: ['boolean', 'null'] },
+    serverAlerts: { type: ['array', 'null'] }, communityAlerts: ARR,
+};
+/** One of server_health's `addresses` (agent/server-addresses.ts). */
+const SERVER_ADDRESS_ROW = OBJ({
+    host: STR,
+    kind: { type: 'string', enum: [...SERVER_ADDRESS_KINDS] },
+    main: BOOL,
+    answers: { type: ['string', 'null'], enum: ['own', 'other', 'other-origin', 'silence', 'tls', null] },
+    checkedAt: STR_OR_NULL,
+    step: STR,
+    nextStep: STR,
+    standing: {
+        type: ['object', 'null'],
+        properties: { state: { type: 'string', enum: [...SERVER_ADDRESS_STANDINGS] }, registrarSays: STR_OR_NULL, words: STR },
+        required: ['state', 'registrarSays', 'words'],
+    },
+});
 
 function clampLimit(v: unknown, def = 20): number {
     const n = Math.floor(Number(v));
@@ -145,9 +203,14 @@ function iso(value: unknown): string | null {
     return null;
 }
 
-function targetKind(r: AbuseReport): 'post' | 'pulse_item' | 'group_message' | 'direct_message' | 'member' {
+function targetKind(r: AbuseReport): 'post' | 'forum_post' | 'pulse_item' | 'group_message' | 'direct_message' | 'outside_message' | 'member' {
     if (r.targetPulseItemId) return 'pulse_item';
     if (r.targetPostId || r.postId) return 'post';
+    // A forum post's report (slice F2): forum_take_down takes it by its report_id (slice F2b, agent/forum-takedowns.ts).
+    if (r.targetForumPostId) return 'forum_post';
+    // A complaint from another community's server (engine/relay-complaint.ts): about a line a member here sent there. Before
+    // the group line below, as it names a message too and no group: never read as a group chat message.
+    if (r.fromAnotherCommunity) return 'outside_message';
     // A chat message's report (engine/group-chat-report.ts, dm-line-report.ts): about its author, and never its key or its
     // words here.
     if (r.directMessage) return 'direct_message';
@@ -168,8 +231,10 @@ function reportView(r: AbuseReport, withText: boolean, boundary: string): Record
         // Read as the alerts and the queue read it (the review of #1912, finding 5): the list's order alone said so.
         childSafety: r.childSafety === true,
         targetKind: targetKind(r),
-        postRemoved: r.postRemoved === true || r.pulseItem?.removed === true,
-        hiddenByReports: r.postHiddenByReports === true,
+        // A complaint another community's server sent: that a community did, never which one (it is the report's reporter).
+        fromAnotherCommunity: !!r.fromAnotherCommunity,
+        postRemoved: r.postRemoved === true || r.pulseItem?.removed === true || r.forumPost?.removed === true,
+        hiddenByReports: r.postHiddenByReports === true || r.forumPost?.hidden === true,
         pulsePlatform: r.pulseItem ? cleanMemberText(r.pulseItem.platform, 40) || null : null,
         settingsPath: reportSettingsPath(r.id),
     };
@@ -179,17 +244,22 @@ function reportView(r: AbuseReport, withText: boolean, boundary: string): Record
     view.reason = fence(boundary, what('reason'), r.reason);
     view.postTitle = kind === 'pulse_item'
         ? fence(boundary, what('reported Pulse item title'), r.pulseItem?.title)
-        : fence(boundary, what('reported post title'), r.postTitle);
-    view.postDescription = kind === 'post' ? fence(boundary, what('reported post description'), r.postDescription) : null;
+        : kind === 'forum_post' ? fence(boundary, what("reported forum post's topic title"), r.forumPost?.topicTitle)
+            : fence(boundary, what('reported post title'), r.postTitle);
+    view.postDescription = kind === 'post' ? fence(boundary, what('reported post description'), r.postDescription)
+        : kind === 'forum_post' ? fence(boundary, what('reported forum post words'), r.forumPost?.words) : null;
     view.authorCallsign = kind === 'post'
         ? fence(boundary, what("reported post author's name"), r.postAuthorCallsign)
+        : kind === 'forum_post' ? fence(boundary, what("reported forum post writer's name"), r.forumPost?.writerName)
         : kind === 'member' ? fence(boundary, what("reported member's name"), r.targetCallsign)
-            : kind === 'group_message' || kind === 'direct_message' ? fence(boundary, what("reported message author's name"), r.targetCallsign) : null;
+            : kind === 'group_message' || kind === 'direct_message' || kind === 'outside_message'
+                ? fence(boundary, what("reported message author's name"), r.targetCallsign) : null;
     return view;
 }
 
 const REPORT_SUMMARY_PROPS: Record<string, JsonSchema> = {
-    id: STR, at: STR, status: STR, targetKind: STR, postRemoved: BOOL, hiddenByReports: BOOL, pulsePlatform: STR_OR_NULL, settingsPath: STR,
+    id: STR, at: STR, status: STR, targetKind: STR, fromAnotherCommunity: BOOL, postRemoved: BOOL, hiddenByReports: BOOL, pulsePlatform: STR_OR_NULL,
+    settingsPath: STR,
 };
 const REPORT_TEXT_PROPS: Record<string, JsonSchema> = {
     reason: FENCED_OR_NULL, postTitle: FENCED_OR_NULL, postDescription: FENCED_OR_NULL, authorCallsign: FENCED_OR_NULL,
@@ -240,8 +310,21 @@ export const AGENT_CANNOT = [
     'read messages, balances, keys, addresses, photos or logs',
     'approve a suggestion, or act on a report itself (the admin approves on their phone or in Settings)',
     'answer a join request or send an announcement',
+    // Local knowledge K6: it drafts; an owner or admin approves each draft in the app (agent/knowledge.ts).
+    'publish Local knowledge',
     'reach another server',
 ];
+
+/** What this grant can't do: `connection_info`, said by what it was ticked for, and by its member's role now. */
+export function agentCannot(canModerate: boolean, role: 'owner' | 'admin' = 'owner'): string[] {
+    if (!canModerate) return AGENT_CANNOT;
+    const lines = AGENT_CANNOT.map((line) => (line === AGENT_CANNOT[3]
+        ? 'approve a suggestion, dismiss a report, put a post back or lift a mute (the admin does, on their phone or in Settings)' : line));
+    // The forum (slice F2b, agent/forum-takedowns.ts): it reads the waiting list, and a person answers each first look in the app.
+    lines.push('OK a first look in the forum, or say no to one (a moderator does, in the app)');
+    // An admin's assistant takes one post a call (MCP-MODERATION S3), as an admin deletes one at a time in Settings.
+    return role === 'owner' ? lines : [...lines, "take more than one post down in a call (an owner's assistant can)"];
+}
 
 export const AGENT_TOOLS: AgentTool[] = [
     {
@@ -257,12 +340,13 @@ export const AGENT_TOOLS: AgentTool[] = [
         }),
         run: (grant) => {
             const counts = communityCountsCached();
-            const queue = getAdminQueue({ forOwner: grant.role === 'owner' });
+            // Members' suggestions of Local knowledge are a count the admin's assistant may say (design §5.1); invite asks stay out.
+            const queue = getAdminQueue({ forOwner: grant.role === 'owner', knowledgeDrafts: true });
             return {
                 ok: true, rows: 1,
                 result: {
                     community: cleanMemberText(directoryName(), 120),
-                    addressHost: hostOnly(resolvePublicNodeUrl()),
+                    addressHost: hostOnly(mainPublicUrl()),
                     version: getVersion(),
                     role: getNodeRole() === 'backup' ? 'standby' : 'primary',
                     uptimeSeconds: Math.floor(process.uptime()),
@@ -280,14 +364,20 @@ export const AGENT_TOOLS: AgentTool[] = [
         name: 'server_health',
         title: 'Server health',
         reads: 'disk use, memory, an unclean stop, a crash loop, the watchdog, a certificate fallback, a standby incident, the '
-            + "server's active alerts by name (owner grants), and the community alerts' types without names",
-        never: "a flag's members or description, an alert's detail, the alerts channel's address, or log lines",
+            + "server's active alerts by name (owner grants), the community alerts' types without names, and, on the main server, "
+            + "`addresses`: each published address of this community, main first, with its host, its kind, whether it is the main one, "
+            + 'what answered there when this server last checked it (own: this server; other: a server with another key; other-origin: '
+            + "something that isn't a BeanPool server; silence: nothing; tls: a certificate phones refuse; null: not asked, or "
+            + `step ${NOT_CHECKED_STEP}), when, and the one next step in words to pass on. A BeanPool name the address service doesn't `
+            + "simply give this community has a `standing` (at-risk or contradiction: what the address service says, and Settings' "
+            + 'words for it, which say what to do; pass those on with the next step, which then never says there is nothing to do), '
+            + 'otherwise null. The check looks from this server every '
+            + '15 minutes and can be wrong where phones are right: the check link it may name is https://<that host>/check, opened '
+            + 'on a phone on mobile data',
+        never: "a flag's members or description, an alert's detail, the alerts channel's address, what a name points at, a "
+            + "server's key, or log lines",
         inputSchema: NO_ARGS,
-        outputSchema: OBJ({
-            diskUsedPercent: NUM_OR_NULL, memory: OBJ({ systemUsedPercent: NUM, processMb: NUM }), uncleanStop: BOOL, crashLoop: BOOL,
-            watchdog: OBJ({ present: BOOL, healthy: BOOL }), tlsFallback: BOOL, standbyIncident: { type: ['boolean', 'null'] },
-            serverAlerts: { type: ['array', 'null'] }, communityAlerts: ARR,
-        }),
+        outputSchema: OBJ({ ...HEALTH_PROPS, addresses: { type: 'array', items: SERVER_ADDRESS_ROW } }, Object.keys(HEALTH_PROPS)),
         run: (grant) => {
             let diskUsedPercent: number | null = null;
             try { diskUsedPercent = Math.round(getDiskHealth().usedPercent * 10) / 10; } catch { /* a disk that cannot be read is unknown */ }
@@ -296,6 +386,8 @@ export const AGENT_TOOLS: AgentTool[] = [
             const watchdog = readWatchdogStatus();
             const flags = getCommunityHealth().flags ?? [];
             const total = os.totalmem();
+            // On the main server only, for owners and admins alike (Settings shows both the report): a standby's answer is today's.
+            const addresses = serverAddresses();
             return {
                 ok: true, rows: 1,
                 result: {
@@ -314,6 +406,7 @@ export const AGENT_TOOLS: AgentTool[] = [
                     communityAlerts: flags.map((f) => ({
                         type: f.type, severity: f.severity, namesMembers: Array.isArray(f.members) && f.members.length > 0,
                     })),
+                    ...(addresses ? { addresses } : {}),
                 },
             };
         },
@@ -365,29 +458,40 @@ export const AGENT_TOOLS: AgentTool[] = [
     {
         name: 'community_totals',
         title: 'Community totals',
-        reads: 'Beans in circulation, the sums of credit and debt, how many members are in debit, the Commons pot, trades this month, '
+        reads: 'Beans in circulation, the sums of credit and debt, how many members are in debit, the Commons pot (each money figure a '
+            + 'whole number of hundredths of a Bean, named *_c: 4925 is 49.25 Beans), trades this month, '
             + 'new members in the last 7 and 30 days, the number of posts, and how far members who joined got (newMembers, for the last '
             + `90 days and all time): how many joined and made a first listing, how many completed a first trade (at least this many, in steps of ${FIRST_TRADE_MIN_GROUP}), `
             + 'and the median days from joining to a first listing and from a first listing to a first trade. '
             + `A null there means held back: under ${FIRST_TRADE_MIN_GROUP} people in that group, or under ${FIRST_TRADE_MIN_GROUP} between the two windows, so it can hide a large number: say it is held back, never read it as 0 or as a small number. `
-            + 'beans false means this community has no Beans, so no trades to measure; anyTrades false means no trade has been finished here yet',
-        never: "any member's balance, per-member figures, any member's dates, names or keys, or the list of members in debit",
+            + 'beans false means this community has no Beans, so no trades to measure; anyTrades false means no trade has been finished here yet. '
+            + 'needs is this month (since the first, in UTC): posted is how many Needs members asked, exact; answeredWithinWeek is how many of those someone other than the asker put in a request on within a week of the Need going up '
+            + `(at least this many, in steps of ${FIRST_TRADE_MIN_GROUP}), and null means held back (under ${FIRST_TRADE_MIN_GROUP}) or, with deals false, that this community has no deals: say it is held back, never read it as 0 or as a small number. `
+            + 'A Need still in its first week with no request yet counts as posted only. '
+            + 'gifts is credit someone gave members (a vouch, a gift of credit line, the confirmation), which opens when they share a first Offer: '
+            + 'holding is how many members hold some, shared how many of them have shared an Offer (theirs to use), waiting how many have not yet, '
+            + 'and openedNoOfferUp how many shared one but have no Offer up now; null means this community has no Beans',
+        never: "any member's balance, per-member figures, any member's dates, names or keys, the list of members in debit, or who holds or waits on credit",
         inputSchema: NO_ARGS,
         outputSchema: OBJ({
-            beansInCirculation: NUM, sumOfCredit: NUM, sumOfDebt: NUM, membersInDebit: NUM, accounts: NUM, commonsPot: NUM,
+            beansInCirculation_c: NUM, sumOfCredit_c: NUM, sumOfDebt_c: NUM, membersInDebit: NUM, accounts: NUM, commonsPot_c: NUM,
             tradesThisMonth: NUM, newMembers7Days: NUM, newMembers30Days: NUM, posts: NUM,
             newMembers: OBJ({ beans: BOOL, anyTrades: BOOL, minGroup: NUM, last90Days: FIRST_TRADE_WINDOW, allTime: FIRST_TRADE_WINDOW }),
+            needs: NEEDS_THIS_MONTH,
+            gifts: GIFT_COUNTS_OR_NULL,
         }),
         run: () => {
             const t = communityTotals();
             return {
                 ok: true, rows: 1,
                 result: {
-                    beansInCirculation: t.beansInCirculation, sumOfCredit: t.sumOfCredit, sumOfDebt: t.sumOfDebt,
-                    membersInDebit: t.membersInDebit, accounts: t.accounts, commonsPot: t.commonsPot, tradesThisMonth: t.tradesThisMonth,
+                    beansInCirculation_c: t.beansInCirculation_c, sumOfCredit_c: t.sumOfCredit_c, sumOfDebt_c: t.sumOfDebt_c,
+                    membersInDebit: t.membersInDebit, accounts: t.accounts, commonsPot_c: t.commonsPot_c, tradesThisMonth: t.tradesThisMonth,
                     newMembers7Days: newMembersSince(7), newMembers30Days: newMembersSince(30),
                     posts: communityCountsCached().postCount,
                     newMembers: t.newMembers,
+                    needs: t.needs,
+                    gifts: t.gifts,
                 },
             };
         },
@@ -396,9 +500,10 @@ export const AGENT_TOOLS: AgentTool[] = [
         name: 'reports_list',
         title: 'Moderation reports',
         reads: `the moderation reports, open (the default) or all, open child-safety reports first, then newest first, at most `
-            + `${AGENT_LIST_MAX}: id, when, status, whether it is a child-safety report, what kind of thing was reported and a `
-            + 'Settings path; with include_text, the reason, the reported title and description and its '
-            + "author's name, fenced",
+            + `${AGENT_LIST_MAX}: id, when, status, whether it is a child-safety report, what kind of thing was reported (an `
+            + "outside_message is a complaint another community's server sent about a message a member here sent there), whether "
+            + 'it came from another community, and a Settings path; with include_text, the reason, the reported title and '
+            + "description and its author's name, fenced",
         never: "who reported (their name or key), any key, a Pulse item's URL, or chat text",
         memberText: true,
         inputSchema: {
@@ -426,8 +531,8 @@ export const AGENT_TOOLS: AgentTool[] = [
     {
         name: 'report_get',
         title: 'One moderation report',
-        reads: "one moderation report with its text: id, when, status, what kind of thing was reported, the reason, the reported title "
-            + "and description and its author's name (fenced), and the Settings path that opens it",
+        reads: "one moderation report with its text: id, when, status, what kind of thing was reported, whether it came from another "
+            + "community, the reason, the reported title and description and its author's name (fenced), and the Settings path that opens it",
         never: "who reported (their name or key), any key, a Pulse item's URL, or chat text",
         memberText: true,
         inputSchema: {
@@ -489,13 +594,13 @@ export const AGENT_TOOLS: AgentTool[] = [
     {
         name: 'safety_settings',
         title: 'Safety settings',
-        reads: 'yes-or-no answers only: join requests on, open joining on, read sign-in required, auto-hide and auto-mute on, two-factor '
-            + 'sign-in on, at least two owners, the admin password retired, backups leaving the server, a recovery code set, an alerts channel set',
+        reads: 'yes-or-no answers only: join requests on, open joining on, read sign-in required, auto-hide and auto-mute on, '
+            + 'at least two owners, backups leaving the server, a recovery code set, an alerts channel set',
         never: 'any value, URL, name or secret behind a yes or no',
         inputSchema: NO_ARGS,
         outputSchema: OBJ({
-            joinRequestsOn: BOOL, openJoinOn: BOOL, readAuthOn: BOOL, autoHideOn: BOOL, autoMuteOn: BOOL, twoFactorOn: BOOL,
-            atLeastTwoOwners: BOOL, passwordRetired: BOOL, backupsLeaving: BOOL, recoveryCodeSet: BOOL, alertsChannelSet: BOOL,
+            joinRequestsOn: BOOL, openJoinOn: BOOL, readAuthOn: BOOL, autoHideOn: BOOL, autoMuteOn: BOOL,
+            atLeastTwoOwners: BOOL, backupsLeaving: BOOL, recoveryCodeSet: BOOL, alertsChannelSet: BOOL,
         }),
         run: () => {
             const sw = getProfileSwitches();
@@ -511,9 +616,7 @@ export const AGENT_TOOLS: AgentTool[] = [
                     readAuthOn: process.env.ENFORCE_READ_AUTH !== 'false',
                     autoHideOn: sw.autoHideReports === true,
                     autoMuteOn: sw.autoMute === true,
-                    twoFactorOn: !!(cfg.totpEnabled && cfg.totpSecret),
                     atLeastTwoOwners: ownerCount() >= 2,
-                    passwordRetired: isPasswordRetired(),
                     backupsLeaving: off.state === 'sending' && off.destinations.length > 0,
                     recoveryCodeSet: !!cfg.recoveryCode,
                     alertsChannelSet: channel,
@@ -531,8 +634,10 @@ export const AGENT_TOOLS: AgentTool[] = [
         outputSchema: OBJ({
             name: STR, member: STR, role: STR, via: STR, createdAt: STR_OR_NULL, expiresAt: STR_OR_NULL,
             calls: OBJ({ today: NUM, perMinute: NUM, perDay: NUM }), backups: OBJ({ today: NUM, perDay: NUM }), tools: ARR, cannot: ARR,
-            posts: OBJ({ today: NUM, perDay: NUM, photoRoom: STR }), canPost: { type: 'boolean' },
+            posts: OBJ({ today: NUM, perDay: NUM, photoRoom: STR }), canPost: { type: 'boolean' }, canModerate: { type: 'boolean' },
+            takedowns: OBJ({ today: NUM, perDay: NUM, perCall: NUM }),
             photos: OBJ({ today: NUM, perDay: NUM, uploadPath: STR, ways: STR }),
+            knowledge: OBJ({ waiting: NUM, waitingMax: NUM, today: NUM, perDay: NUM }),
         }, ['name', 'member', 'role', 'via', 'createdAt', 'expiresAt', 'calls', 'backups', 'tools', 'cannot', 'canPost']),
         run: (grant) => ({
             ok: true, rows: 1,
@@ -552,8 +657,13 @@ export const AGENT_TOOLS: AgentTool[] = [
                 // Slice S4: the photos it has had fetched or uploaded today against the day's (limits.ts agentPhotosPerDay; agent/
                 // owner-photos.ts), where an upload goes (a path it joins to the address in its welcome), and the ways besides base64, in words.
                 ...(grantPosts(grant) ? { photos: { today: agentPhotosToday(grant.id), perDay: agentPhotosPerDay(), uploadPath: PHOTO_UPLOAD_PATH, ways: PHOTO_WAYS } } : {}),
+                // "May take down posts for me", and the posts it took down today against the same limit, on their own count.
+                canModerate: grantModerates(grant),
+                ...(grantModerates(grant) ? { takedowns: takedownsSummary(grant) } : {}),
+                // Local knowledge K6: its drafts waiting and sent in 24 hours, against its limits, while Learn is on here.
+                ...(knowledgeOn() ? { knowledge: knowledgeSummary(grant) } : {}),
                 tools: toolsFor(grant).map((t) => t.name),
-                cannot: AGENT_CANNOT,
+                cannot: agentCannot(grantModerates(grant), grant.role),
             },
         }),
     },
@@ -634,6 +744,14 @@ AGENT_TOOLS.push({
         if (kind === 'remove_reported' && kindOf === 'member') return { ok: false, error: 'That report is about a member, not a post: there is nothing to remove.' };
         if (kind === 'remove_reported' && kindOf === 'group_message') return { ok: false, error: 'That report is about a group chat message, not a post: there is nothing to remove.' };
         if (kind === 'remove_reported' && kindOf === 'direct_message') return { ok: false, error: 'That report is about a direct message, not a post: there is nothing to remove.' };
+        if (kind === 'remove_reported' && kindOf === 'outside_message') {
+            return { ok: false, error: 'That report is a complaint from another community about a message a member here sent there, not a post: there is nothing to remove.' };
+        }
+        // A forum post's report (slice F2b): a dismissal and a removal each have their card's Approve (agent/suggestions.ts approveCall);
+        // a restore is a moderator's own act in the forum, which no assistant's word reaches (DESIGN-forums-fable.md §6).
+        if (kind === 'restore_post' && kindOf === 'forum_post') {
+            return { ok: false, error: 'That report is about a forum post: bringing one back is a moderator\'s own act in the app, and no suggestion can ask for it. Tell the member if you think it should come back.' };
+        }
         if (kind !== 'restore_post' && (r.status === 'reviewed' || r.status === 'actioned')) {
             return { ok: false, error: 'That report is already closed: there is nothing to suggest about it.' };
         }
@@ -646,7 +764,7 @@ AGENT_TOOLS.push({
         return {
             ok: true, rows: 1,
             result: {
-                id: filed.suggestion.id, kind, reportId: r.id, asks: SUGGESTION_WORDS[kind],
+                id: filed.suggestion.id, kind, reportId: r.id, asks: suggestionAsks(kind, r),
                 expiresAt: new Date(filed.suggestion.expiresAt).toISOString(),
                 waitingFor: `Waiting for ${callsign} to approve on their phone. Nothing has changed: say you suggested it, never that it is done.`,
                 changed: false,
@@ -657,16 +775,43 @@ AGENT_TOOLS.push({
 
 // An owner's assistant posts for them: Offers, Needs, events, enterprise listings and polls (agent/owner-posts.ts); slice S2, what it
 // reads for seeding, and its own undo: my_posts, update_post, remove_post, remove_all_i_made (agent/owner-reads.ts).
-AGENT_TOOLS.push(...OWNER_POST_TOOLS, ...OWNER_READ_TOOLS);
+// Slice S3: groups, a group's post and enterprises, content only (agent/owner-seeds.ts). MCP-MODERATION S1: its takedowns
+// (agent/owner-takedowns.ts).
+AGENT_TOOLS.push(...OWNER_POST_TOOLS, ...OWNER_SEED_TOOLS, ...OWNER_READ_TOOLS, ...OWNER_TAKEDOWN_TOOLS, ...FORUM_TAKEDOWN_TOOLS);
+// Local knowledge K6: drafts and reads, every owner's and admin's grant while Learn is on (agent/knowledge.ts).
+AGENT_TOOLS.push(...KNOWLEDGE_TOOLS);
 
-/** The tools this grant has: an admin's grant has no owner-only tool. */
+/** The tools this grant has: an admin's grant has no owner-only tool; none has Local knowledge's while Learn is off here. */
 export function toolsFor(grant: AgentGrant): AgentTool[] {
-    return AGENT_TOOLS.filter((t) => (!t.ownerOnly || grant.role === 'owner') && (!t.posts || grant.canPost));
+    const learn = knowledgeOn();
+    return AGENT_TOOLS.filter((t) => (!t.ownerOnly || grant.role === 'owner')
+        && (!t.posts || grant.canPost || (t.alsoModerates === true && grant.canModerate === true))
+        && (!t.moderates || grant.canModerate)
+        && (!t.knowledge || learn));
+}
+
+/** Whether this grant drafts Local knowledge now (agent/knowledge.ts): Learn on here; the welcome and prompts say so only then. */
+export function grantDraftsKnowledge(grant: AgentGrant): boolean {
+    return toolsFor(grant).some((t) => t.name === 'knowledge_draft');
 }
 
 /** Whether this grant posts: an owner's, ticked "May post for me" (agent/owner-posts.ts). */
 export function grantPosts(grant: AgentGrant): boolean {
     return grant.role === 'owner' && grant.canPost && AGENT_TOOLS.some((t) => t.posts);
+}
+
+/**
+ * Whether this grant takes posts down: ticked "May take down posts for me" (agent/owner-takedowns.ts), its member an owner or, one post
+ * a call, an admin (MCP-MODERATION S3). `role` is read on every call (agent/mcp-route.ts agentGrantFrom), never kept on the grant.
+ */
+export function grantModerates(grant: AgentGrant): boolean {
+    return (grant.role === 'owner' || grant.role === 'admin') && grant.canModerate === true;
+}
+
+/** Words for a tool called by name that this grant does not have (agent/mcp-route.ts): the tool's own, else "There is no tool …". */
+export function unlistedToolWords(name: string, grant: AgentGrant): string {
+    const words = AGENT_TOOLS.find((t) => t.name === name)?.refusedTo?.(grant);
+    return words || `There is no tool "${name.slice(0, 60)}" for this assistant.`;
 }
 
 /** Whether the table offers suggestions (slice S4); the welcome and prompts say so only then. */

@@ -10,6 +10,7 @@
  * The listing page's harness is post-deal-open-render.test.ts's.
  */
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+vi.mock('../../components/useKeepCaretVisible', () => ({ useKeepCaretVisible: () => ({ scrollRef: { current: null }, scrollProps: {} }) })); // the real one needs the keyboard library's native side
 import Module from 'node:module';
 import { act, createElement, useEffect } from 'react';
 import { createRoot, type Root } from 'react-dom/client';
@@ -23,9 +24,9 @@ const alerts = vi.hoisted(() => ({ said: [] as string[], buttons: [] as Array<{ 
 const events = vi.hoisted(() => ({ listeners: new Map<string, Set<(...args: unknown[]) => void>>() }));
 vi.mock('react-native', () => {
     const roles: Record<string, string> = { header: 'heading', button: 'button', link: 'link' };
-    const flat = (style: unknown): Record<string, any> => Object.assign({}, ...[style].flat(4).filter((x) => x && typeof x === 'object'));
+    const flat = (style: unknown): Record<string, any> => Object.assign({}, ...[style].flat(8).filter((x) => x && typeof x === 'object'));
     const el = (tag: string) => function Host(props: Record<string, any>) {
-        const { children, onPress, accessibilityLabel, accessibilityRole, testID, placeholder, onLayout, value, onChangeText, disabled } = props;
+        const { children, onPress, accessibilityLabel, accessibilityRole, testID, placeholder, onLayout, value, onChangeText, disabled, numberOfLines } = props;
         useEffect(() => { onLayout?.({ nativeEvent: { layout: { x: 0, y: 0, width: 280, height: 40 } } }); }, []);
         const attrs: Record<string, unknown> = {};
         if (testID) attrs['data-testid'] = testID;
@@ -34,8 +35,15 @@ vi.mock('react-native', () => {
         if (accessibilityLabel) attrs['aria-label'] = accessibilityLabel;
         if (accessibilityRole && roles[accessibilityRole]) attrs.role = roles[accessibilityRole];
         if (placeholder) attrs.placeholder = placeholder;
-        void flat(props.style);
+        // What yoga-dom-layout.ts lays out (the DP3 cases): the host's style as it was given, and a Text's line limit.
+        attrs['data-style'] = JSON.stringify(flat(typeof props.style === 'function' ? props.style({ pressed: false }) : props.style));
+        if (numberOfLines) attrs['data-lines'] = String(numberOfLines);
         return createElement(tag, attrs, children);
+    };
+    // A scroll view around its content container, as the phone builds it: the page's column is the container's style.
+    const Scroll = function Scroll(props: Record<string, any>) {
+        return createElement('div', { 'data-style': JSON.stringify(flat(props.style)) },
+            createElement('div', { 'data-testid': props.horizontal ? undefined : 'post-column', 'data-style': JSON.stringify(flat(props.contentContainerStyle)) }, props.children));
     };
     const listener = () => ({ remove() {} });
     const absolute = { position: 'absolute', top: 0, left: 0, right: 0, bottom: 0 };
@@ -43,7 +51,7 @@ vi.mock('react-native', () => {
         Platform: { OS: 'android', select: (o: Record<string, unknown>) => o.android ?? o.default },
         Image: el('img'),
         Dimensions: { get: () => ({ width: 320, height: 569, scale: 1.5, fontScale: 1.3 }) },
-        View: el('div'), Text: el('span'), Pressable: el('button'), ScrollView: el('div'), TextInput: el('input'), TouchableOpacity: el('button'),
+        View: el('div'), Text: el('span'), Pressable: el('button'), ScrollView: Scroll, TextInput: el('input'), TouchableOpacity: el('button'),
         ActivityIndicator: () => createElement('span', { 'data-spinner': 'true' }),
         Modal: ({ visible, children }: { visible: boolean; children?: unknown }) => (visible ? createElement('div', { 'data-modal': 'true' }, children as any) : null),
         StyleSheet: { create: (s: unknown) => s, hairlineWidth: 1, absoluteFill: absolute, absoluteFillObject: absolute, flatten: (s: unknown) => flat(s) },
@@ -76,11 +84,14 @@ const params = vi.hoisted(() => ({ now: {} as Record<string, string> }));
 const nav = vi.hoisted(() => ({ to: [] as unknown[] }));
 vi.mock('expo-router', async () => {
     const { useEffect: effect } = await import('react');
+    const router = {
+        push(to: unknown) { nav.to.push(to); }, navigate(to: unknown) { nav.to.push(to); }, replace(to: unknown) { nav.to.push(to); },
+        back() {}, canGoBack: () => true, setParams() {},
+    };
     return {
-        router: {
-            push(to: unknown) { nav.to.push(to); }, navigate(to: unknown) { nav.to.push(to); }, replace(to: unknown) { nav.to.push(to); },
-            back() {}, canGoBack: () => true, setParams() {},
-        },
+        router,
+        // A page of Local knowledge's screens (components/learn/KnowledgeDetail.tsx) read the same router through the hook.
+        useRouter: () => router,
         useFocusEffect: (cb: () => void | (() => void)) => effect(() => cb(), [cb]),
         useNavigation: () => ({ addListener: () => () => {}, isFocused: () => true }),
         useLocalSearchParams: () => params.now,
@@ -107,7 +118,7 @@ vi.mock('expo-local-authentication', () => ({ SecurityLevel: { NONE: 0 }, hasHar
 vi.mock('expo-image-picker', () => ({}));
 vi.mock('expo-image-manipulator', () => ({}));
 vi.mock('expo-location', () => ({ getForegroundPermissionsAsync: async () => ({ status: 'denied' }), getLastKnownPositionAsync: async () => null }));
-vi.mock('react-native-keyboard-controller', () => ({ KeyboardAvoidingView: ({ children }: { children?: unknown }) => createElement('div', null, children as any) }));
+vi.mock('react-native-keyboard-controller', () => ({ KeyboardAvoidingView: ({ children }: { children?: unknown }) => createElement('div', null, children as any), KeyboardAwareScrollView: ({ children }: { children?: unknown }) => createElement('div', null, children as any), KeyboardStickyView: ({ children }: { children?: unknown }) => createElement('div', null, children as any) }));
 vi.mock('react-native-safe-area-context', () => ({ useSafeAreaInsets: () => ({ top: 24, bottom: 0, left: 0, right: 0 }) }));
 vi.mock('@react-native-picker/picker', () => ({
     Picker: Object.assign(({ children }: { children?: unknown }) => createElement('select', null, children as any), {
@@ -133,6 +144,12 @@ const ME = { publicKey: 'me-key', callsign: 'Ana', privateKey: 'p' };
 vi.mock('../../app/IdentityContext', () => ({ useIdentity: () => ({ identity: ME }) }));
 vi.mock('../../components/MemberAvatar', () => ({ MemberAvatar: () => createElement('span', { 'data-avatar': 'true' }) }));
 vi.mock('../../components/EventDetail', () => ({ EventDetail: () => null }));
+// The carousel as the frame hands it (event-page-shell-render.test.ts's stand-in): the height and the corners it was given.
+vi.mock('../../components/PhotoCarousel', () => ({
+    PhotoCarousel: (p: { height?: number; borderRadius?: number }) => createElement('div', {
+        'data-testid': 'post-carousel', 'data-height': String(p.height), 'data-radius': String(p.borderRadius), 'data-style': JSON.stringify({ height: p.height }),
+    }),
+}));
 vi.mock('../blocklist', () => ({ blockUser: async () => {}, getBlockedUsers: async () => [], BLOCKLIST_UPDATED_EVENT: 'blocklist_updated' }));
 vi.mock('../profile-status', async (importOriginal) => ({
     ...(await importOriginal<typeof import('../profile-status')>()),
@@ -144,6 +161,9 @@ vi.mock('../db', async () => (await import('./net-spy-db')).dbStandIn(net.calls,
 import { LanguageProvider } from '../../components/LanguageProvider';
 import PostDetailScreen from '../../app/post/[id]';
 import { SHOWN_ON_GLOBAL_STORE_KEY } from '../storage-keys';
+import { layOut } from './yoga-dom-layout';
+import { MARKET_CARD_SHELL, chatAboutDrafts } from '@beanpool/core';
+import { lightColors, darkColors } from '../../constants/colors';
 
 const NODE = 'https://mullum.example';
 const iso = (ms: number) => new Date(ms).toISOString();
@@ -151,23 +171,31 @@ const AT = '2026-10-24T10:00:00.000Z';
 const ENT = 'farm-co-key';
 const listing = (over: Record<string, unknown>) => ({
     id: 'p-1', type: 'offer', status: 'active', title: 'Pottery course', description: 'Six weeks on the wheel', category: 'education',
-    author_pubkey: 'damo-key', author_callsign: 'Damo', credits: 45, price_type: 'fixed', photos: '[]', repeatable: 1,
+    author_pubkey: 'damo-key', author_callsign: 'Damo', price_c: 4500, price_type: 'fixed', photos: '[]', repeatable: 1,
     audience_scope: 'public', created_at: iso(Date.now() - 3 * 60 * 60_000), ...over,
 });
 /** A deal as utils/db.ts getMarketplaceTransactions and getDealsFor answer it (camelCase, the node's shape). */
 const deal = (over: Record<string, unknown>) => ({
     id: 'tx-1', postId: 'p-1', status: 'pending', buyerPublicKey: ME.publicKey, buyerCallsign: ME.callsign, sellerPublicKey: 'damo-key',
-    sellerCallsign: 'Damo', credits: 45, hours: null, createdAt: AT, ...over,
+    sellerCallsign: 'Damo', amount_c: 4500, hours: null, createdAt: AT, ...over,
 });
 
 const node = {
     mine: [] as Array<Record<string, unknown>>, kept: [] as Array<Record<string, unknown>>, keeperOf: [] as string[],
     /** Messages unread on this listing, by the one who wrote them; and every chat the page opened (its arguments). */
     unread: {} as Record<string, number>, chats: [] as unknown[][],
+    /** The phone's cached balance (getBalance), and the node's own read (refreshBalanceFromServer; undefined: it never answers). */
+    cached: null as Record<string, unknown> | null, fresh: undefined as unknown,
 };
 function answers(post: Record<string, unknown>) {
+    // The phone's copy of a row (utils/db.ts applyDelta): a standing deal's current period keeps its phase in the `standing` column.
     const snake = (d: Record<string, any>) => ({ id: d.id, post_id: d.postId, status: d.status, buyer_pubkey: d.buyerPublicKey, buyer_callsign: d.buyerCallsign,
-        seller_pubkey: d.sellerPublicKey, seller_callsign: d.sellerCallsign, credits: d.credits, hours: d.hours, created_at: d.createdAt });
+        seller_pubkey: d.sellerPublicKey, seller_callsign: d.sellerCallsign, amount_c: d.amount_c, hours: d.hours, created_at: d.createdAt,
+        standing_id: d.standingId ?? null, period_no: d.periodNo ?? null,
+        standing: d.standingId && d.standingPhase ? JSON.stringify({
+            phase: d.standingPhase, beans_c: d.standingBeans_c ?? null, unit: d.standingUnit ?? null, max: d.standingMaxPeriods ?? null,
+            nextDueAt: d.standingNextDueAt ?? null, startsAt: d.standingStartsAt ?? null, shortSince: d.standingShortSince ?? null, stopped: !!d.standingStopped,
+        }) : null });
     const database = {
         getFirstAsync: async (sql: string, args: unknown[] = []) => {
             if (!sql.includes('FROM marketplace_transactions')) return null;
@@ -182,13 +210,14 @@ function answers(post: Record<string, unknown>) {
     };
     const table: Record<string, unknown> = {
         getPost: post, getDb: database, getMemberRatings: { average: 4.5, count: 3 },
-        getBalance: { isBlockedFromTrading: false, keeperOf: node.keeperOf }, fetchGroupDetails: { group: { viewerRole: null } },
+        getBalance: { isBlockedFromTrading: false, keeperOf: node.keeperOf, ...(node.cached ?? {}) }, fetchGroupDetails: { group: { viewerRole: null } },
         getMarketplaceTransactions: node.mine, getDealsFor: node.kept, treasuryComplete: { success: true }, completeMarketplaceTransaction: { success: true },
         treasuryReject: { success: true },
     };
     return (name: string, args: unknown[]) => {
         if (name === 'getUnreadCountForPost') return Promise.resolve(node.unread[String(args[2])] ?? 0);
         if (name === 'createConversationApi') { node.chats.push(args); return Promise.resolve({ id: 'conv-1' }); }
+        if (name === 'refreshBalanceFromServer' && node.fresh !== undefined) return Promise.resolve(node.fresh);
         return name in table ? Promise.resolve(table[name]) : undefined;
     };
 }
@@ -203,7 +232,8 @@ beforeEach(() => {
     nav.to.length = 0;
     alerts.said.length = 0;
     alerts.buttons = [];
-    node.mine = []; node.kept = []; node.keeperOf = []; node.unread = {}; node.chats = [];
+    node.mine = []; node.kept = []; node.keeperOf = []; node.unread = {}; node.chats = []; node.cached = null; node.fresh = undefined;
+    chatAboutDrafts.clear();
     events.listeners.clear();
     store.map.clear();
     store.map.set('beanpool_anchor_url', NODE);
@@ -244,7 +274,7 @@ for (const theme of ['light', 'dark'] as const) {
         it('the author of a recurring Offer with two deals under way: one row each, the one the alert named first', async () => {
             node.mine = [
                 deal({ id: 'tx-a', buyerPublicKey: 'marty-key', buyerCallsign: 'Marty', sellerPublicKey: ME.publicKey, createdAt: '2026-10-26T10:00:00.000Z' }),
-                deal({ id: 'tx-b', buyerPublicKey: 'kofi-key', buyerCallsign: 'Kofi', sellerPublicKey: ME.publicKey, credits: 30, createdAt: AT }),
+                deal({ id: 'tx-b', buyerPublicKey: 'kofi-key', buyerCallsign: 'Kofi', sellerPublicKey: ME.publicKey, amount_c: 3000, createdAt: AT }),
             ];
             await open(listing({ author_pubkey: ME.publicKey, author_callsign: ME.callsign }), { txId: 'tx-b' });
             const list = host.querySelector('[data-testid="deals-under-way"]') as HTMLElement;
@@ -253,7 +283,7 @@ for (const theme of ['light', 'dark'] as const) {
             expect(row('tx-a')?.textContent).toContain('Marty · 45 Beans held · since 26 Oct');
             expect(row('tx-b')?.textContent).toContain('Kofi · 30 Beans held · since 24 Oct');
             expect(row('tx-a')?.textContent).toContain('⏳ Pending Release by Marty');
-            expect(host.textContent).not.toContain('✅ Release Credits');
+            expect(host.textContent).not.toContain('✅ Release Beans');
             expect(host.textContent?.match(/❌ Cancel Trust Hold/g)).toHaveLength(2);
             expect(host.textContent).not.toContain('🤝 Accept Offer');
         });
@@ -261,7 +291,7 @@ for (const theme of ['light', 'dark'] as const) {
         it("a row's Cancel on a deal already over elsewhere: said so, the sync asked for, and that row gone at once", async () => {
             node.mine = [
                 deal({ id: 'tx-a', buyerPublicKey: 'marty-key', buyerCallsign: 'Marty', sellerPublicKey: ME.publicKey, createdAt: '2026-10-26T10:00:00.000Z' }),
-                deal({ id: 'tx-b', buyerPublicKey: 'kofi-key', buyerCallsign: 'Kofi', sellerPublicKey: ME.publicKey, credits: 30, createdAt: AT }),
+                deal({ id: 'tx-b', buyerPublicKey: 'kofi-key', buyerCallsign: 'Kofi', sellerPublicKey: ME.publicKey, amount_c: 3000, createdAt: AT }),
             ];
             await open(listing({ author_pubkey: ME.publicKey, author_callsign: ME.callsign }));
             // The node: Marty cancelled tx-a on his side a moment ago.
@@ -287,7 +317,7 @@ for (const theme of ['light', 'dark'] as const) {
         it("the author messages each deal's other side from its row (its unread on it), and reaches all their deals", async () => {
             node.mine = [
                 deal({ id: 'tx-a', buyerPublicKey: 'marty-key', buyerCallsign: 'Marty', sellerPublicKey: ME.publicKey, createdAt: '2026-10-26T10:00:00.000Z' }),
-                deal({ id: 'tx-b', buyerPublicKey: 'kofi-key', buyerCallsign: 'Kofi', sellerPublicKey: ME.publicKey, credits: 30, createdAt: AT }),
+                deal({ id: 'tx-b', buyerPublicKey: 'kofi-key', buyerCallsign: 'Kofi', sellerPublicKey: ME.publicKey, amount_c: 3000, createdAt: AT }),
             ];
             node.unread = { 'kofi-key': 2 };
             await open(listing({ author_pubkey: ME.publicKey, author_callsign: ME.callsign }));
@@ -299,19 +329,29 @@ for (const theme of ['light', 'dark'] as const) {
             await press(row('tx-a')!, '💬 Message Marty');
             expect(node.chats).toEqual([['dm', ['marty-key', ME.publicKey], ME.publicKey, undefined, 'p-1']]);
             expect(nav.to).toContain('/chat/conv-1');
+            // The chat opens with this listing above its composer (core chat-about.ts).
+            expect(chatAboutDrafts.get('conv-1')).toMatchObject({ postId: 'p-1', title: 'Pottery course', kind: 'offer', price: '45 Beans' });
+        });
+
+        it('Message on a listing (the quiet row) opens the chat with the listing as the chip: a Need says Need, and Free', async () => {
+            await open(listing({ id: 'p-apples', type: 'need', title: 'Apples needed', price_c: 0, author_pubkey: 'marty-key', author_callsign: 'Marty' }));
+            await press(host.querySelector('[data-testid="post-quiet-row"]') as HTMLElement, 'Message Marty');
+            expect(node.chats).toEqual([['dm', ['marty-key', ME.publicKey], ME.publicKey, undefined, 'p-apples']]);
+            expect(nav.to).toContain('/chat/conv-1');
+            expect(chatAboutDrafts.get('conv-1')).toMatchObject({ postId: 'p-apples', title: 'Apples needed', kind: 'need', price: 'Free' });
         });
 
         it('a lender with a free loan out: the row says no Beans are held, never "0 Beans held"', async () => {
-            node.mine = [deal({ id: 'tx-l', credits: 0, buyerPublicKey: 'mo-key', buyerCallsign: 'Mo', sellerPublicKey: ME.publicKey, sellerCallsign: ME.callsign })];
-            await open(listing({ title: 'Ladder', lendable: 1, repeatable: 0, credits: 0, status: 'pending', author_pubkey: ME.publicKey, author_callsign: ME.callsign }));
+            node.mine = [deal({ id: 'tx-l', amount_c: 0, buyerPublicKey: 'mo-key', buyerCallsign: 'Mo', sellerPublicKey: ME.publicKey, sellerCallsign: ME.callsign })];
+            await open(listing({ title: 'Ladder', lendable: 1, repeatable: 0, price_c: 0, status: 'pending', author_pubkey: ME.publicKey, author_callsign: ME.callsign }));
             expect(row('tx-l')?.textContent).toContain('Mo · no Beans held · since 24 Oct');
             expect(host.textContent).not.toContain('0 Beans held');
         });
 
         it("a keeper of the enterprise on its Need: its deal read for it, Release at the enterprise's door, no Cancel", async () => {
             node.keeperOf = [ENT];
-            node.kept = [deal({ id: 'tx-f', postId: 'p-1', buyerPublicKey: ENT, buyerCallsign: 'Farm Co-op', sellerPublicKey: 'mo-key', sellerCallsign: 'Mo', credits: 20 })];
-            await open(listing({ type: 'need', title: 'Mend the polytunnel', author_pubkey: ENT, author_callsign: 'Farm Co-op', credits: 20 }));
+            node.kept = [deal({ id: 'tx-f', postId: 'p-1', buyerPublicKey: ENT, buyerCallsign: 'Farm Co-op', sellerPublicKey: 'mo-key', sellerCallsign: 'Mo', amount_c: 2000 })];
+            await open(listing({ type: 'need', title: 'Mend the polytunnel', author_pubkey: ENT, author_callsign: 'Farm Co-op', price_c: 2000 }));
             expect(net.calls).toContain('db.getDealsFor');
             expect(host.textContent).toContain('You act for Farm Co-op here.');
             const r = row('tx-f')!;
@@ -319,8 +359,8 @@ for (const theme of ['light', 'dark'] as const) {
             expect(r.textContent).not.toContain('❌ Cancel Trust Hold');
             // The keeper messages Mo as themselves (the panel this replaced did too).
             expect(r.textContent).toContain('💬 Message Mo');
-            await press(r, '✅ Release Credits');
-            await press(r, 'Release Credits');
+            await press(r, '✅ Release Beans');
+            await press(r, 'Release Beans');
             expect(net.calls).toContain('db.treasuryComplete');
             expect(net.calls).not.toContain('db.completeMarketplaceTransaction');
             // The enterprise's trade is not the keeper's to rate.
@@ -328,31 +368,31 @@ for (const theme of ['light', 'dark'] as const) {
         });
 
         it("a Need's author, who pays, releases from their row: then asked to rate the helper, as the web asks", async () => {
-            node.mine = [deal({ id: 'tx-h', credits: 20, buyerPublicKey: ME.publicKey, buyerCallsign: ME.callsign, sellerPublicKey: 'helper-key', sellerCallsign: 'Helper' })];
-            await open(listing({ type: 'need', title: 'Fix the fence', author_pubkey: ME.publicKey, author_callsign: ME.callsign, credits: 20 }));
+            node.mine = [deal({ id: 'tx-h', amount_c: 2000, buyerPublicKey: ME.publicKey, buyerCallsign: ME.callsign, sellerPublicKey: 'helper-key', sellerCallsign: 'Helper' })];
+            await open(listing({ type: 'need', title: 'Fix the fence', author_pubkey: ME.publicKey, author_callsign: ME.callsign, price_c: 2000 }));
             const r = row('tx-h')!;
             expect(host.textContent).not.toContain('How was your experience');
-            await press(r, '✅ Release Credits');
-            await press(r, 'Release Credits');
+            await press(r, '✅ Release Beans');
+            await press(r, 'Release Beans');
             expect(net.calls).toContain('db.completeMarketplaceTransaction');
             expect(host.textContent).toContain('How was your experience with Helper?');
         });
 
         it("a daily Need's author releasing from their row is asked for DAYS, with what changing them does, as the panel asks", async () => {
-            node.mine = [deal({ id: 'tx-d', credits: 60, hours: 3, buyerPublicKey: ME.publicKey, buyerCallsign: ME.callsign, sellerPublicKey: 'helper-key', sellerCallsign: 'Helper' })];
-            await open(listing({ type: 'need', title: 'Pick the olives', author_pubkey: ME.publicKey, author_callsign: ME.callsign, credits: 20, price_type: 'daily' }));
+            node.mine = [deal({ id: 'tx-d', amount_c: 6000, hours: 3, buyerPublicKey: ME.publicKey, buyerCallsign: ME.callsign, sellerPublicKey: 'helper-key', sellerCallsign: 'Helper' })];
+            await open(listing({ type: 'need', title: 'Pick the olives', author_pubkey: ME.publicKey, author_callsign: ME.callsign, price_c: 2000, price_type: 'daily' }));
             const r = row('tx-d')!;
-            await press(r, '✅ Release Credits');
+            await press(r, '✅ Release Beans');
             expect(r.textContent).toContain('CONFIRM ACTUAL DAYS WORKED');
             expect(r.textContent).toContain('Adjust the final time up or down if the scope changed.');
             expect((r.querySelector('input[aria-label="Actual time worked"]') as HTMLInputElement).value).toBe('3');
         });
 
         it("a daily Need's author changing 3 days to 5 on their row sees the 100 Beans that will go, not the 60 held, as the web says", async () => {
-            node.mine = [deal({ id: 'tx-d', credits: 60, hours: 3, buyerPublicKey: ME.publicKey, buyerCallsign: ME.callsign, sellerPublicKey: 'helper-key', sellerCallsign: 'Helper' })];
-            await open(listing({ type: 'need', title: 'Pick the olives', author_pubkey: ME.publicKey, author_callsign: ME.callsign, credits: 20, price_type: 'daily' }));
+            node.mine = [deal({ id: 'tx-d', amount_c: 6000, hours: 3, buyerPublicKey: ME.publicKey, buyerCallsign: ME.callsign, sellerPublicKey: 'helper-key', sellerCallsign: 'Helper' })];
+            await open(listing({ type: 'need', title: 'Pick the olives', author_pubkey: ME.publicKey, author_callsign: ME.callsign, price_c: 2000, price_type: 'daily' }));
             const r = row('tx-d')!;
-            await press(r, '✅ Release Credits');
+            await press(r, '✅ Release Beans');
             const line = () => r.querySelector('[data-testid="release-line-tx-d"]')?.textContent;
             expect(line()).toBe('Transferring 60 B to Helper');
             await typeInto(r.querySelector('input[aria-label="Actual time worked"]') as HTMLInputElement, '5');
@@ -363,9 +403,9 @@ for (const theme of ['light', 'dark'] as const) {
         });
 
         it("one who took up an hourly Offer releases from the panel: the deal's own total, to the one they pay", async () => {
-            node.mine = [deal({ id: 'tx-h', credits: 30, hours: 2 })];
-            await open(listing({ title: 'Garden help', repeatable: 0, status: 'pending', accepted_by: ME.publicKey, credits: 15, price_type: 'hourly' }));
-            await press(host, '✅ Release Credits');
+            node.mine = [deal({ id: 'tx-h', amount_c: 3000, hours: 2 })];
+            await open(listing({ title: 'Garden help', repeatable: 0, status: 'pending', accepted_by: ME.publicKey, price_c: 1500, price_type: 'hourly' }));
+            await press(host, '✅ Release Beans');
             const line = () => host.querySelector('[data-testid="release-line-panel"]')?.textContent;
             expect(line()).toBe('Transferring 30 B to Damo');
             await typeInto(host.querySelector('input[aria-label="Actual time worked"]') as HTMLInputElement, '3');
@@ -374,8 +414,8 @@ for (const theme of ['light', 'dark'] as const) {
 
         it("a keeper denies a request on the enterprise's Need at its door: it leaves the page at once", async () => {
             node.keeperOf = [ENT];
-            node.kept = [deal({ id: 'tx-q', status: 'requested', buyerPublicKey: ENT, buyerCallsign: 'Farm Co-op', sellerPublicKey: 'mo-key', sellerCallsign: 'Mo', credits: 20 })];
-            await open(listing({ type: 'need', title: 'Mend the polytunnel', author_pubkey: ENT, author_callsign: 'Farm Co-op', credits: 20 }));
+            node.kept = [deal({ id: 'tx-q', status: 'requested', buyerPublicKey: ENT, buyerCallsign: 'Farm Co-op', sellerPublicKey: 'mo-key', sellerCallsign: 'Mo', amount_c: 2000 })];
+            await open(listing({ type: 'need', title: 'Mend the polytunnel', author_pubkey: ENT, author_callsign: 'Farm Co-op', price_c: 2000 }));
             expect(host.textContent).toContain('✋ Fulfillment Requests (1)');
             await press(host, 'Deny');
             // The modal's own Decline (its overlay is a button around it, which closes it).
@@ -391,10 +431,10 @@ for (const theme of ['light', 'dark'] as const) {
 
         it("a keeper's own offer to help on the enterprise's Need: theirs to withdraw, never on the farm's list to approve or deny", async () => {
             node.keeperOf = [ENT];
-            const mine = deal({ id: 'tx-mine', status: 'requested', buyerPublicKey: ENT, buyerCallsign: 'Farm Co-op', sellerPublicKey: ME.publicKey, sellerCallsign: ME.callsign, credits: 20 });
+            const mine = deal({ id: 'tx-mine', status: 'requested', buyerPublicKey: ENT, buyerCallsign: 'Farm Co-op', sellerPublicKey: ME.publicKey, sellerCallsign: ME.callsign, amount_c: 2000 });
             node.mine = [mine];
-            node.kept = [mine, deal({ id: 'tx-mo', status: 'requested', buyerPublicKey: ENT, buyerCallsign: 'Farm Co-op', sellerPublicKey: 'mo-key', sellerCallsign: 'Mo', credits: 20 })];
-            await open(listing({ type: 'need', title: 'Mend the polytunnel', author_pubkey: ENT, author_callsign: 'Farm Co-op', credits: 20 }));
+            node.kept = [mine, deal({ id: 'tx-mo', status: 'requested', buyerPublicKey: ENT, buyerCallsign: 'Farm Co-op', sellerPublicKey: 'mo-key', sellerCallsign: 'Mo', amount_c: 2000 })];
+            await open(listing({ type: 'need', title: 'Mend the polytunnel', author_pubkey: ENT, author_callsign: 'Farm Co-op', price_c: 2000 }));
             // Mo's offer is the farm's to answer; the keeper's own is not.
             expect(host.textContent).toContain('✋ Fulfillment Requests (1)');
             expect(Array.from(host.querySelectorAll('button')).filter(b => b.textContent === 'Approve & Commit')).toHaveLength(1);
@@ -405,18 +445,137 @@ for (const theme of ['light', 'dark'] as const) {
             expect(net.calls).not.toContain('db.treasuryReject');
         });
 
+        // Standing deals (DESIGN-standing-deals-upfront-fable §3): each period is paid at its start and nothing is held, so the
+        // payer sees the standing panel (Stop, Message), never a Release, Cancel or Hold back. Month 1 (9 Oct – 9 Nov) paid.
+        const standing = (over: Record<string, unknown> = {}) => deal({
+            id: 'tx-s', amount_c: 5000, status: 'completed', standingId: 'sd-1', periodNo: 1, standingPhase: 'paid', standingBeans_c: 5000, standingUnit: 'month',
+            standingMaxPeriods: null, standingNextDueAt: '2026-11-09T08:00:00.000Z', standingStartsAt: '2026-10-09T08:00:00.000Z',
+            standingShortSince: null, standingStopped: false, ...over,
+        });
+        const storage = { title: 'Vehicle Storage', repeatable: 0, status: 'pending', accepted_by: ME.publicKey, price_c: 5000, price_type: 'monthly' };
+        it('one who took up a monthly Offer, running: its panel with Stop and Message, never Release, Cancel or Hold back', async () => {
+            node.mine = [standing()];
+            await open(listing(storage));
+            const panel = host.querySelector('[data-testid="standing-panel-tx-s"]') as HTMLElement;
+            expect(panel?.textContent).toContain('the next 50 go on 9 Nov');
+            expect(buttons()).toEqual(expect.arrayContaining(['Stop…', 'Message Damo']));
+            expect(buttons()).not.toContain('Hold back this month');
+            expect(host.textContent).not.toContain('✅ Release Beans');
+            expect(host.textContent).not.toContain('❌ Cancel Trust Hold');
+        });
+        // Month 2 (9 Nov – 9 Dec, 30 days) unpaid: its grace is 15 days, to 24 Nov (the same day in every time zone at 08:00 UTC).
+        const SHORT = { status: 'completed', standingPhase: 'short', standingShortSince: '2026-11-09T08:00:00.000Z', standingNextDueAt: '2026-11-09T09:00:00.000Z' };
+        it("the same payer short of the month now due: the banner with the grace's end, Stop now, and no Release", async () => {
+            node.mine = [standing(SHORT)];
+            await open(listing(storage));
+            expect(host.querySelector('[data-testid="standing-status"]')?.textContent).toBe("⚠️ This month's 50 Beans couldn't be paid · 50 needed by 24 Nov or it ends");
+            expect(buttons()).toContain('Stop now');
+            expect(host.textContent).not.toContain('✅ Release Beans');
+        });
+
+        // Round 2 of #3000 (deciding review on e07a97d3).
+        const repeatable = { ...storage, repeatable: 1, status: 'active', accepted_by: null };
+        it('finding 5: the payer short on a repeatable monthly Offer (still on the board): the banner, and no Accept under it', async () => {
+            node.mine = [standing(SHORT)];
+            await open(listing(repeatable));
+            expect(host.querySelector('[data-testid="standing-status"]')?.textContent).toBe("⚠️ This month's 50 Beans couldn't be paid · 50 needed by 24 Nov or it ends");
+            expect(buttons()).not.toContain('🤝 Accept Offer');
+            expect(host.querySelector('[data-testid="post-take-up-area"]')).toBeNull();
+        });
+        it('finding 3: its payee, opened at the short row from Your deals: the panel and Stop now, never "That deal is done."', async () => {
+            node.mine = [standing({ ...SHORT, buyerPublicKey: 'marty-key', buyerCallsign: 'Marty', sellerPublicKey: ME.publicKey, sellerCallsign: ME.callsign })];
+            await open(listing({ ...repeatable, author_pubkey: ME.publicKey, author_callsign: ME.callsign }), { txId: 'tx-s' });
+            expect(host.querySelector('[data-testid="standing-panel-tx-s"]')?.textContent).toContain("This month isn't paid yet · we'll keep trying until 24 Nov");
+            expect(buttons()).toContain('Stop now');
+            expect(host.textContent).not.toContain('That deal is done.');
+        });
+        it('the same link once it has ended says what became of it, as for any deal', async () => {
+            node.mine = [standing({ ...SHORT, standingPhase: 'ended', buyerPublicKey: 'marty-key', buyerCallsign: 'Marty', sellerPublicKey: ME.publicKey, sellerCallsign: ME.callsign })];
+            await open(listing({ ...repeatable, author_pubkey: ME.publicKey, author_callsign: ME.callsign }), { txId: 'tx-s' });
+            expect(host.textContent).toContain('That deal is done.');
+        });
+        it('finding 1: a FREE monthly Offer: Accept opens the one-off box, never the take-up, and the accept carries no standing deal', async () => {
+            await open(listing({ title: 'Vehicle Storage', price_type: 'monthly', price_c: 0 }));
+            const asked: unknown[][] = [];
+            const base = net.answer!;
+            net.answer = (name, args) => {
+                if (name === 'acceptMarketplacePost') { asked.push(args); return Promise.resolve({ transaction: { id: 'tx-new', amount_c: 0, status: 'pending' } }); }
+                return base(name, args);
+            };
+            await press(host, '🤝 Accept Offer');
+            expect(host.querySelector('[data-testid="standing-take-up"]')).toBeNull();
+            expect(host.textContent).not.toContain('Agree and pay 0 Beans');
+            expect(host.textContent).toContain('Accept this Offer?');
+            await typeInto(host.querySelector('input[aria-label="Trust commitment in months"]') as HTMLInputElement, '2');
+            await press(host, 'Confirm');
+            expect(asked).toEqual([['p-1', ME.publicKey, 2]]);
+        });
+        it("finding 1: a FREE weekly Need: its author's Approve is the one-off approval, with no take-up to sign", async () => {
+            node.mine = [deal({ id: 'tx-req', status: 'requested', buyerPublicKey: ME.publicKey, buyerCallsign: ME.callsign, sellerPublicKey: 'kofi-key', sellerCallsign: 'Kofi', amount_c: 0 })];
+            await open(listing({ type: 'need', title: 'Dog minding', price_type: 'weekly', price_c: 0, author_pubkey: ME.publicKey, author_callsign: ME.callsign }));
+            const base = net.answer!;
+            net.answer = (name, args) => (name === 'approveMarketplaceRequest' ? Promise.resolve({ success: true }) : base(name, args));
+            await press(host, 'Approve & Commit');
+            expect(host.querySelector('[data-testid="standing-take-up"]')).toBeNull();
+            expect(net.calls).toContain('db.approveMarketplaceRequest');
+        });
+
+        // The take-up's room (#3032 round 2, the deciding review's inline): only the node's own balance read can disable Agree.
+        // The phone's cached getBalance reads floor 0 when its copy is missing or stale, so a member with room on the node
+        // (10 Beans, usable floor −200) would read 10 and be refused on a guess; unknown room leaves Agree, and the node checks.
+        const MONTHLY = { title: 'Vehicle Storage', price_type: 'monthly', price_c: 5000 };
+        const agree = () => host.querySelector('[data-testid="standing-agree"]') as HTMLElement;
+        const agreeOff = () => JSON.parse(agree().getAttribute('data-style') ?? '{}').opacity === 0.6;
+        const takeUp = async () => {
+            await open(listing(MONTHLY));
+            await press(host, '🤝 Accept Offer');
+            expect(host.querySelector('[data-testid="standing-take-up"]'), 'the take-up').not.toBeNull();
+        };
+        const tapAgree = async () => { await act(async () => { agree().click(); }); await settle(4); };
+        it("take-up room: the phone's cached balance alone (10 Beans, floor 0: a missing or stale copy) never disables Agree", async () => {
+            node.cached = { balance_c: 1000, floor_c: 0, usableFloor_c: 0 };
+            await takeUp();
+            expect(host.querySelector('[data-testid="standing-no-room"]')).toBeNull();
+            expect(agreeOff()).toBe(false);
+            await tapAgree();
+            expect(net.calls).toContain('db.signStandingStart');
+        });
+        it("take-up room: the node's read failed: room unknown, Agree stays", async () => {
+            node.cached = { balance_c: 1000, floor_c: 0, usableFloor_c: 0 };
+            node.fresh = null;
+            await takeUp();
+            expect(net.calls).toContain('db.refreshBalanceFromServer');
+            expect(host.querySelector('[data-testid="standing-no-room"]')).toBeNull();
+            expect(agreeOff()).toBe(false);
+        });
+        it("take-up room: the node's own read with room (10 Beans, usable floor −200) over a stale cache: Agree stays", async () => {
+            node.cached = { balance_c: 1000, floor_c: 0, usableFloor_c: 0 };
+            node.fresh = { balance_c: 1000, floor_c: -20000, usableFloor_c: -20000 };
+            await takeUp();
+            expect(host.querySelector('[data-testid="standing-no-room"]')).toBeNull();
+            expect(agreeOff()).toBe(false);
+        });
+        it("take-up room: the node's own read with no room (10 Beans, usable floor 0): Agree disabled, the plain line under it", async () => {
+            node.fresh = { balance_c: 1000, floor_c: 0, usableFloor_c: 0 };
+            await takeUp();
+            expect(host.querySelector('[data-testid="standing-no-room"]')?.textContent).toBe('You need 50 Beans of room; you have 10');
+            expect(agreeOff()).toBe(true);
+            await tapAgree();
+            expect(net.calls).not.toContain('db.signStandingStart');
+        });
+
         it('a helper on a Need, approved: the Beans held for them, the payer named, Cancel; no Release', async () => {
-            node.mine = [deal({ buyerPublicKey: 'kofi-key', buyerCallsign: 'Kofi', sellerPublicKey: ME.publicKey, credits: 20 })];
-            await open(listing({ type: 'need', title: 'Stall help', author_pubkey: 'kofi-key', author_callsign: 'Kofi', credits: 20 }));
+            node.mine = [deal({ buyerPublicKey: 'kofi-key', buyerCallsign: 'Kofi', sellerPublicKey: ME.publicKey, amount_c: 2000 })];
+            await open(listing({ type: 'need', title: 'Stall help', author_pubkey: 'kofi-key', author_callsign: 'Kofi', price_c: 2000 }));
             expect(host.textContent).toContain("You're helping with this · 20 Beans held for you");
             expect(host.textContent).toContain('⏳ Pending Release by Kofi');
             expect(host.textContent).toContain('❌ Cancel Trust Hold');
-            expect(host.textContent).not.toContain('✅ Release Credits');
+            expect(host.textContent).not.toContain('✅ Release Beans');
         });
 
         it('a helper on a free Need, approved: no Beans held, never "0 Beans held for you"', async () => {
-            node.mine = [deal({ buyerPublicKey: 'kofi-key', buyerCallsign: 'Kofi', sellerPublicKey: ME.publicKey, credits: 0 })];
-            await open(listing({ type: 'need', title: 'Carry chairs', author_pubkey: 'kofi-key', author_callsign: 'Kofi', credits: 0 }));
+            node.mine = [deal({ buyerPublicKey: 'kofi-key', buyerCallsign: 'Kofi', sellerPublicKey: ME.publicKey, amount_c: 0 })];
+            await open(listing({ type: 'need', title: 'Carry chairs', author_pubkey: 'kofi-key', author_callsign: 'Kofi', price_c: 0 }));
             expect(host.textContent).toContain("You're helping with this · no Beans held");
             expect(host.textContent).not.toContain('0 Beans held');
         });
@@ -430,7 +589,7 @@ for (const theme of ['light', 'dark'] as const) {
         it('a stranger reaching a one-off someone else has taken: told so, and shown nothing of their deal', async () => {
             await open(listing({ title: 'Lawn mower', repeatable: 0, status: 'pending', accepted_by: 'kofi-key' }));
             expect(host.querySelector('[data-testid="taken-by-other"]')?.textContent).toBe('Taken up by someone else for now.');
-            expect(host.textContent).not.toContain('✅ Release Credits');
+            expect(host.textContent).not.toContain('✅ Release Beans');
             expect(host.textContent).not.toContain('❌ Cancel Trust Hold');
         });
     });
@@ -448,9 +607,9 @@ describe("a finished deal's alert lands on the listing as it is now (review on #
     const kinds = [
         {
             push: '❌ Request Declined: a helper whose offer Kofi declined',
-            post: { type: 'need', title: 'Stall help', author_pubkey: 'kofi-key', author_callsign: 'Kofi', credits: 20, repeatable: 0 },
-            tx: { id: 'tx-r', status: 'rejected', buyerPublicKey: 'kofi-key', buyerCallsign: 'Kofi', sellerPublicKey: ME.publicKey, sellerCallsign: ME.callsign, credits: 20 },
-            takeUp: '✋ Offer to Fulfill', said: 'That request was declined.',
+            post: { type: 'need', title: 'Stall help', author_pubkey: 'kofi-key', author_callsign: 'Kofi', price_c: 2000, repeatable: 0 },
+            tx: { id: 'tx-r', status: 'rejected', buyerPublicKey: 'kofi-key', buyerCallsign: 'Kofi', sellerPublicKey: ME.publicKey, sellerCallsign: ME.callsign, amount_c: 2000 },
+            takeUp: '✋ I can do this', said: 'That request was declined.',
         },
         {
             push: '🚫 Deal Cancelled: a taker whose one-off Offer deal was cancelled',
@@ -466,15 +625,15 @@ describe("a finished deal's alert lands on the listing as it is now (review on #
         },
         {
             push: '⚖️ Escrow Dispute Resolved, refunded: a borrower on a lendable Offer',
-            post: { title: 'Ladder', lendable: 1, repeatable: 0, credits: 5 },
-            tx: { id: 'tx-x', status: 'cancelled', credits: 5 },
+            post: { title: 'Ladder', lendable: 1, repeatable: 0, price_c: 500 },
+            tx: { id: 'tx-x', status: 'cancelled', amount_c: 500 },
             takeUp: '📦 Ask to borrow', said: 'That deal was cancelled.',
         },
         {
             push: '⚖️ Escrow Dispute Resolved, released: a helper on a repeatable Need',
-            post: { type: 'need', title: 'Weekly weeding', author_pubkey: 'kofi-key', author_callsign: 'Kofi', credits: 20, repeatable: 1 },
-            tx: { id: 'tx-y', status: 'completed', buyerPublicKey: 'kofi-key', buyerCallsign: 'Kofi', sellerPublicKey: ME.publicKey, sellerCallsign: ME.callsign, credits: 20, completedAt: '2026-10-27T10:00:00.000Z' },
-            takeUp: '✋ Offer to Fulfill', said: 'That deal is done.',
+            post: { type: 'need', title: 'Weekly weeding', author_pubkey: 'kofi-key', author_callsign: 'Kofi', price_c: 2000, repeatable: 1 },
+            tx: { id: 'tx-y', status: 'completed', buyerPublicKey: 'kofi-key', buyerCallsign: 'Kofi', sellerPublicKey: ME.publicKey, sellerCallsign: ME.callsign, amount_c: 2000, completedAt: '2026-10-27T10:00:00.000Z' },
+            takeUp: '✋ I can do this', said: 'That deal is done.',
         },
     ];
     for (const k of kinds) {
@@ -492,7 +651,7 @@ describe("a finished deal's alert lands on the listing as it is now (review on #
             expect(buttons().some((b) => b.includes(k.takeUp))).toBe(true);
             expect(buttons()).toEqual(fromFeed);
             expect(over()).toBe(k.said);
-            expect(host.textContent).not.toContain('✅ Release Credits');
+            expect(host.textContent).not.toContain('✅ Release Beans');
             expect(host.textContent).not.toContain('❌ Cancel Trust Hold');
         });
     }
@@ -541,11 +700,11 @@ describe("a finished deal's alert lands on the listing as it is now (review on #
     });
 
     it("a deal's alert while it is open still lands on it: an approved helper sees the Beans held for them, no take-up", async () => {
-        node.mine = [deal({ id: 'tx-a', buyerPublicKey: 'kofi-key', buyerCallsign: 'Kofi', sellerPublicKey: ME.publicKey, credits: 20 })];
-        await open(listing({ type: 'need', title: 'Stall help', author_pubkey: 'kofi-key', author_callsign: 'Kofi', credits: 20, status: 'pending', accepted_by: ME.publicKey }), { txId: 'tx-a' });
+        node.mine = [deal({ id: 'tx-a', buyerPublicKey: 'kofi-key', buyerCallsign: 'Kofi', sellerPublicKey: ME.publicKey, amount_c: 2000 })];
+        await open(listing({ type: 'need', title: 'Stall help', author_pubkey: 'kofi-key', author_callsign: 'Kofi', price_c: 2000, status: 'pending', accepted_by: ME.publicKey }), { txId: 'tx-a' });
         expect(host.textContent).toContain("You're helping with this · 20 Beans held for you");
         expect(host.textContent).toContain('❌ Cancel Trust Hold');
-        expect(buttons().some((b) => b.includes('✋ Offer to Fulfill'))).toBe(false);
+        expect(buttons().some((b) => b.includes('✋ I can do this'))).toBe(false);
         expect(over()).toBeNull();
     });
 
@@ -560,7 +719,7 @@ describe("a finished deal's alert lands on the listing as it is now (review on #
     it("a recurring Offer's author opened on one finished deal by its alert: the other deal's row and Edit, and that one's line", async () => {
         node.mine = [
             deal({ id: 'tx-done', status: 'completed', buyerPublicKey: 'marty-key', buyerCallsign: 'Marty', sellerPublicKey: ME.publicKey, completedAt: '2026-10-27T10:00:00.000Z' }),
-            deal({ id: 'tx-b', buyerPublicKey: 'kofi-key', buyerCallsign: 'Kofi', sellerPublicKey: ME.publicKey, credits: 30, createdAt: AT }),
+            deal({ id: 'tx-b', buyerPublicKey: 'kofi-key', buyerCallsign: 'Kofi', sellerPublicKey: ME.publicKey, amount_c: 3000, createdAt: AT }),
         ];
         await open(listing({ author_pubkey: ME.publicKey, author_callsign: ME.callsign }), { txId: 'tx-done' });
         expect(over()).toBe('That deal is done.');
@@ -577,8 +736,8 @@ describe("a finished deal's alert lands on the listing as it is now (review on #
  */
 describe("a member's copy on the global community, on the listing's page (slice G1′)", () => {
     const LINE = "20 Beans in Mullumbimby · You can't buy or take this until Mullumbimby welcomes you.";
-    const fromHome = JSON.stringify({ host: 'mullum.example', postId: 'home-1', name: 'Mullumbimby', url: 'https://mullum.example', door: 'ask', price: '20 fixed' });
-    const copy = (over: Record<string, unknown> = {}) => listing({ credits: 0, repeatable: 0, author_pubkey: 'hidden', author_callsign: 'another member', shown_from: fromHome, ...over });
+    const fromHome = JSON.stringify({ host: 'mullum.example', postId: 'home-1', name: 'Mullumbimby', url: 'https://mullum.example', door: 'ask', price: '2000 fixed' });
+    const copy = (over: Record<string, unknown> = {}) => listing({ price_c: 0, repeatable: 0, author_pubkey: 'hidden', author_callsign: 'another member', shown_from: fromHome, ...over });
     const onGlobal = () => store.map.set('beanpool_node_profiles', JSON.stringify({ [NODE]: { profile: 'global', features: { beans: false, escrow: false }, checkedAt: new Date().toISOString() } }));
     const offered = () => host.querySelector('[data-testid="show-on-global-host"]') !== null;
     const mine = (over: Record<string, unknown> = {}) => listing({ author_pubkey: ME.publicKey, author_callsign: ME.callsign, repeatable: 0, lat: -28.68731, lng: 153.52219, ...over });
@@ -647,5 +806,287 @@ describe("a member's copy on the global community, on the listing's page (slice 
         expect(offered()).toBe(true);
         expect(host.textContent).toContain('Stop showing');
         expect(host.textContent).not.toContain('Shown on the global community');
+    });
+});
+
+// The person on an item's own screen is where their profile opens (Marty, 4 Nov 2026: "Once they are in the item and then they
+// click on the person that is a good time to go to the profile"). The small cards that lead here open the listing and never its
+// owner (cards-open-item-render.test.ts, map-preview-opens-render.test.ts).
+describe("the listing's own page: the person on it opens their profile", () => {
+    beforeEach(() => { look.theme = 'light'; });
+
+    it('"Posted by" is a button, and a tap on it opens the poster\'s profile', async () => {
+        await open(listing({ repeatable: 0 }));
+        await press(host, 'POSTED BY');
+        expect(nav.to).toContainEqual({ pathname: '/public-profile', params: { publicKey: 'damo-key', callsign: 'Damo' } });
+    });
+});
+
+// Slice C1 (DESIGN-card-style-box-fable.md §2 row "Compact row, poll"): the Market's compact row opens /post/{id}, so a poll has
+// a page. It is the poll's own card under Back, as the web's poll page is its card: the answers are here (never on the row), and
+// its author's name opens their profile, from inside the item (Marty, 4 Nov).
+describe('a poll has a page: its card under Back, the answers on it, its author opening their profile', () => {
+    beforeEach(() => { look.theme = 'light'; });
+    const POLL = {
+        id: 'poll-1', type: 'poll', status: 'active', title: 'Where should the new tool shed go?', description: 'The working bee is on the 12th',
+        author_pubkey: 'dee-key', author_callsign: 'Dee', created_at: iso(Date.now() - 60_000), poll_closes_at: iso(Date.now() + 3 * 86_400_000),
+        poll_options: JSON.stringify([{ id: 'o1', text: 'North of the hall', votes: 2 }, { id: 'o2', text: 'Behind the south barn', votes: 1 }]),
+        poll_open_vote: 0, photos: '[]',
+    };
+
+    it('the page is the poll card: its question, its answers to choose from, no price and no Offer or Need heading', async () => {
+        await open(POLL);
+        expect(host.querySelector('[data-testid="poll-page"]'), 'the poll page').not.toBeNull();
+        expect(host.querySelector('[data-testid="poll-card"]'), 'the poll card on it').not.toBeNull();
+        expect(host.textContent).toContain('Where should the new tool shed go?');
+        expect(buttons().some(b => b.includes('North of the hall')), buttons().join(' | ')).toBe(true);
+        expect(buttons().some(b => b.includes('Behind the south barn'))).toBe(true);
+        expect(host.textContent).not.toContain('OFFER');
+        expect(host.textContent).not.toContain('NEED');
+    });
+
+    it("the author's name opens their profile", async () => {
+        await open(POLL);
+        await press(host, 'Dee');
+        expect(nav.to).toContainEqual({ pathname: '/public-profile', params: { publicKey: 'dee-key', callsign: 'Dee' } });
+    });
+});
+
+/**
+ * Slice DP3 (DESIGN-detail-pages-fable.md §3; DESIGN-detail-pages-frame-fable.md §1.7, §2 and §3; Marty, 6 Nov 2026, on the
+ * item page beside the new event page: "Yes let's make them consistent"): app/post/[id].tsx in the event page's order, laid out
+ * with Yoga (yoga-dom-layout.ts) at the floor: 320 dp wide, 569 tall, the text at 1.3×, the status bar's 24 in, light and dark.
+ * The chips, the title, the terms box, the take-up, the 4:3 photo, the quiet row (Message, Share), the description, POSTED BY,
+ * Report; nothing wider than the screen; the share button inside the page's 16 dp column (it ran edge to edge).
+ *
+ * The fixtures are Marty's apples (a Need on the global community: Beans off, so the terms box says IN RETURN with the long
+ * note and the local community's line) and an Offer with Beans (45 B, a price and no note), each with a photo and without.
+ */
+describe('DP3: the listing page in the event page\'s order, at 320 × 569 and 1.3× text', () => {
+    const DAY = 86_400_000;
+    const PHOTO = JSON.stringify(['https://mullum.example/uploads/apples.webp']);
+    const APPLES = (over: Record<string, unknown> = {}) => listing({
+        id: 'p-apples', type: 'need', title: 'Apples needed', description: 'Looking for fresh apples', category: 'food',
+        author_pubkey: 'marty-key', author_callsign: 'Marty', price_c: 0, repeatable: 1, photos: PHOTO, created_at: iso(Date.now() - 3 * DAY), ...over,
+    });
+    const POTTERY = (over: Record<string, unknown> = {}) => listing({ photos: PHOTO, ...over });
+    /** The global community as Marty's shot has it: Beans off and shown as the local community's (showcase), deals on. */
+    const onGlobalBeansOff = () => store.map.set('beanpool_node_profiles', JSON.stringify({ [NODE]: {
+        profile: 'global', features: { beans: false, escrow: true, showcase: true, invites: true, decisions: false }, checkedAt: new Date().toISOString(),
+    } }));
+    const byId = (id: string) => host.querySelector(`[data-testid="${id}"]`) as HTMLElement | null;
+    const spanWith = (text: string) => Array.from(host.querySelectorAll('span')).find((s) => s.textContent === text) as HTMLElement | undefined;
+    const styleOf = (el: Element | null | undefined): Record<string, any> => JSON.parse(el?.getAttribute('data-style') || '{}');
+    const before = (a: Element, b: Element) => !!(a.compareDocumentPosition(b) & Node.DOCUMENT_POSITION_FOLLOWING);
+    /** Yoga's layout of the whole screen, and an element's box in screen coordinates. */
+    const screen = () => {
+        const layout = layOut(host.firstElementChild!, { width: 320, height: 569 }, { fontScale: 1.3 });
+        return (el: Element) => {
+            const b = layout.box(el);
+            let left = b.left; let top = b.top;
+            for (let p = el.parentElement; p && p !== host; p = p.parentElement) {
+                const pb = layout.box(p);
+                left += pb.left; top += pb.top;
+            }
+            return { left, top, width: b.width, height: b.height };
+        };
+    };
+    const takeUp = (abs: ReturnType<typeof screen>) => { const b = abs(byId('post-take-up')!); return { top: b.top, bottom: b.top + b.height }; };
+
+    for (const [theme, colors] of [['light', lightColors], ['dark', darkColors]] as const) {
+        it(`Marty's apples (${theme}): the chips, the title, IN RETURN, I can do this, the photo, Message and Share, then POSTED BY`, async () => {
+            look.theme = theme;
+            onGlobalBeansOff();
+            await open(APPLES());
+            // The chip row: the list card's chips, each its own node, the time at the right.
+            const row = byId('post-chip-row')!;
+            expect(Array.from(row.querySelectorAll(':scope > div > div')).map((c) => c.textContent)).toEqual(['NEED', '🥕 Food', '↻ RECURRING']);
+            expect(styleOf(byId('post-type-chip'))).toMatchObject({ backgroundColor: colors.market.need.bg, borderRadius: 6 });
+            expect(row.textContent).toContain('3d ago');
+            expect(host.textContent).not.toContain('● NEED');
+            // The title 22/800; the terms box on the page box, left-aligned, IN RETURN and the long note.
+            expect(styleOf(byId('post-title'))).toMatchObject({ fontSize: 22, fontWeight: '800', color: colors.text.heading });
+            const terms = byId('no-beans-terms')!;
+            expect(styleOf(terms)).toMatchObject({ borderRadius: MARKET_CARD_SHELL.radius, padding: MARKET_CARD_SHELL.textPadding, backgroundColor: colors.surface.card, borderColor: colors.border.default });
+            expect(styleOf(terms).alignItems).toBeUndefined();
+            expect(styleOf(spanWith('IN RETURN'))).toMatchObject({ fontSize: 10, fontWeight: '800', letterSpacing: 1.5, color: colors.text.muted });
+            expect(styleOf(byId('no-beans-terms-note')).textAlign).toBeUndefined();
+            expect(byId('no-beans-terms-note')!.textContent).toContain('No Beans here yet. In a local community');
+
+            // The order: chips → title → the terms box → the take-up → the photo → Message, Share → description → POSTED BY → Report.
+            const take = byId('post-take-up')!;
+            expect(take.textContent).toBe('✋ I can do this');
+            const message = byId('post-message')!;
+            const share = host.querySelector('[data-testid="share-open-button"]')!;
+            const posted = spanWith('POSTED BY')!;
+            const report = host.querySelector('[aria-label="Report Post"]')!;
+            for (const [a, b, what] of [
+                [row, byId('post-title')!, 'the chips, then the title'], [byId('post-title')!, terms, 'the title, then the terms'],
+                [terms, take, 'the terms, then the take-up'], [take, byId('post-photo-frame')!, 'the take-up, then the photo'],
+                [byId('post-photo-frame')!, message, 'the photo, then Message'], [message, share, 'Message, then Share'],
+                [share, byId('post-description')!, 'Share, then the description'], [take, posted, 'the take-up before POSTED BY'],
+                [byId('post-description')!, posted, 'the description, then POSTED BY'], [posted, report, 'POSTED BY, then Report'],
+            ] as const) expect(before(a, b), what).toBe(true);
+            expect(message.textContent).toBe('💬 Message Marty');
+
+            const abs = screen();
+            // The column pads 16: the share button sits inside it, never at the screen's edge.
+            expect(abs(byId('share-post')!).left).toBeCloseTo(16, 1);
+            expect(abs(byId('post-column')!).width).toBe(320);
+            // The quiet row in the neutral outline, 48 tall at least, inside the column.
+            for (const b of [message, share]) {
+                expect(styleOf(b)).toMatchObject({ borderColor: colors.border.strong, backgroundColor: colors.surface.card, minHeight: 48, borderRadius: 12 });
+                expect(abs(b).height).toBeGreaterThanOrEqual(48);
+                expect(abs(b).left).toBeGreaterThanOrEqual(15.5);
+                expect(abs(b).left + abs(b).width).toBeLessThanOrEqual(304.5);
+            }
+            // The take-up: the filled page button, the Need's orange, the column's width.
+            expect(styleOf(take)).toMatchObject({ backgroundColor: colors.action.fab, minHeight: 48, borderRadius: 12 });
+            expect(abs(take).width).toBeCloseTo(288, 0);
+            // The photo: 4:3 of the 288 dp column, under the column's corners, handed its height.
+            const frame = byId('post-photo-frame')!;
+            expect(abs(frame).width).toBeCloseTo(288, 0);
+            expect(abs(frame).height).toBeCloseTo(216, 0);
+            expect(styleOf(frame)).toMatchObject({ borderRadius: MARKET_CARD_SHELL.radius, overflow: 'hidden' });
+            expect(byId('post-carousel')!.getAttribute('data-height')).toBe('216');
+            // POSTED BY in the column, the page box, no margin of its own a side.
+            const postedBox = posted.parentElement!;
+            expect(abs(postedBox).left).toBeCloseTo(16, 1);
+            expect(abs(postedBox).width).toBeCloseTo(288, 0);
+            expect(styleOf(postedBox)).toMatchObject({ borderRadius: MARKET_CARD_SHELL.radius, marginBottom: 16 });
+            expect(styleOf(postedBox).marginHorizontal).toBeUndefined();
+            // Nothing is wider than the screen.
+            for (const el of Array.from(host.querySelectorAll('[data-style]'))) {
+                if (el.closest('[data-modal]') || el.parentElement?.closest('span')) continue;
+                const b = abs(el);
+                if (b.width === 0 && b.height === 0) continue;
+                expect(b.left + b.width, `${el.tagName} "${(el.textContent ?? '').slice(0, 40)}" ends at ${Math.round(b.left + b.width)}`).toBeLessThanOrEqual(320.5);
+            }
+            // The note clamps to three lines with "More" (the frame's first fallback); More shows it whole and goes.
+            expect(byId('no-beans-terms-note')!.getAttribute('data-lines')).toBe('3');
+            const more = byId('no-beans-terms-more')!;
+            expect(more.textContent).toBe('More');
+            expect(abs(more).height).toBeGreaterThanOrEqual(48);
+            expect(styleOf(more.querySelector('span')).color).toBe(colors.text.link);
+            await act(async () => { more.click(); });
+            await settle(2);
+            expect(byId('no-beans-terms-note')!.getAttribute('data-lines')).toBeNull();
+            expect(byId('no-beans-terms-more')).toBeNull();
+        });
+    }
+
+    it('an Offer with Beans: the price box left-aligned (45, its unit), Accept Offer on the brand fill, under it the photo', async () => {
+        await open(POTTERY({ price_type: 'hourly', price_c: 3000 }));
+        const terms = byId('price-terms')!;
+        expect(terms.textContent).toContain('ASKING PRICE');
+        expect(terms.textContent).toContain('30');
+        expect(terms.textContent).toContain('/ Hr');
+        expect(byId('no-beans-terms')).toBeNull();
+        const take = byId('post-take-up')!;
+        expect(take.textContent).toBe('🤝 Accept Offer');
+        expect(styleOf(take).backgroundColor).toBe(lightColors.brand.fill);
+        expect(before(terms, take) && before(take, byId('post-photo-frame')!)).toBe(true);
+        expect(before(take, spanWith('POSTED BY')!)).toBe(true);
+    });
+
+    /**
+     * The stop (DESIGN-detail-pages-frame-fable.md §2): at 320 × 569 with the text at 1.3× (the status bar's 24 in), with a photo
+     * and without, the take-up's top at or above 500 dp and its bottom on the 569 dp screen. The photo is under the take-up, so the
+     * take-up does not move with the picture. Measured here, Yoga, from the screen's top:
+     *
+     *                                                   the take-up's top · its bottom
+     *   Marty's apples (a Need, Beans off), as built      557.6   · 605.6   the note at eight lines: over the stop
+     *   the same, the note clamped to three, "More"       488.6   · 536.6   the frame's first fallback (§1.7)
+     *   an Offer with Beans (45 B, fixed)                315.65  · 363.65  a price and no note
+     *
+     * Each the same with a photo and without. The fixed top is the event page's: the status bar 24, the header 65, the column's 16.
+     */
+    const STOP = 500;
+    const SCREEN = 569;
+    const measured = async (row: Record<string, unknown>, prep: () => void) => {
+        act(() => root.unmount());
+        root = createRoot(host);
+        prep();
+        await open(row);
+        return takeUp(screen());
+    };
+    const onLocalBeansOn = () => store.map.set('beanpool_node_profiles', JSON.stringify({ [NODE]: {
+        profile: 'local', features: { beans: true, escrow: true, enterprises: true, decisions: true, invites: true, showcase: false }, checkedAt: new Date().toISOString(),
+    } }));
+    for (const [name, row, prep, top] of [
+        ["Marty's apples with a photo", APPLES(), onGlobalBeansOff, 488.6],
+        ["Marty's apples without a photo", APPLES({ photos: '[]' }), onGlobalBeansOff, 488.6],
+        ['an Offer with Beans with a photo', POTTERY(), onLocalBeansOn, 315.65],
+        ['an Offer with Beans without a photo', POTTERY({ photos: '[]' }), onLocalBeansOn, 315.65],
+    ] as const) {
+        it(`${name}: the take-up's top at ${top} dp (≤ ${STOP}) and its bottom at ${top + 48} (≤ ${SCREEN})`, async () => {
+            const t = await measured(row, prep);
+            expect(t.top, `the take-up's top at ${t.top}`).toBeLessThanOrEqual(STOP);
+            expect(t.bottom, `its bottom at ${t.bottom}`).toBeLessThanOrEqual(SCREEN);
+            expect(t.top).toBeCloseTo(top, 1);
+            expect(t.bottom).toBeCloseTo(top + 48, 1);
+        });
+    }
+});
+
+// A page of Local knowledge opens through this route too (PostRoute). A take-down pushes `post_removed`, which takes the page out of
+// the phone's copy and lands as `sync_data_updated`; an open page must then leave the screen (review of #3070, finding 2).
+describe('a page of Local knowledge open on the post route leaves when the copy no longer holds it', () => {
+    const PAGE = {
+        id: 'k-1', type: 'knowledge', title: 'Where the tip is', description: 'Off the Main Road, open every day.', category: 'local-services',
+        status: 'active', active: 1, authorPublicKey: 'bea-key', authorCallsign: 'Bea', createdAt: AT, updatedAt: AT,
+        knowledge: { sources: [], place: null, lang: 'en', checkedAt: AT, outdatedAt: null, outdatedNote: null, helped: 0, gathered: false },
+    };
+    const page = { copy: new Map<string, unknown>(), node: null as unknown[] | null, asked: [] as string[] };
+    async function openPage(extra: Record<string, string>) {
+        page.copy = new Map([[PAGE.id, PAGE]]);
+        page.asked = [];
+        const base = answers(listing({}));
+        net.answer = (name, args) => {
+            if (name === 'getKnowledgePost') return Promise.resolve(page.copy.get(String(args[0])) ?? null);
+            if (name === 'signedGet') {
+                page.asked.push(String(args[0]));
+                return page.node === null ? Promise.reject(new TypeError('offline')) : Promise.resolve({ ok: true, json: async () => page.node });
+            }
+            return base(name, args);
+        };
+        params.now = { id: PAGE.id, ...extra };
+        await act(async () => { root.render(createElement(LanguageProvider as any, { deviceTags: ['en-US'], initial: 'en' }, createElement(PostDetailScreen)) as any); });
+        await settle();
+    }
+    const takenDown = async () => {
+        page.copy.delete(PAGE.id);
+        await act(async () => { for (const fn of events.listeners.get('sync_data_updated') ?? []) fn(); });
+        await settle();
+    };
+    const missing = () => host.querySelector('[data-testid="knowledge-missing"]');
+
+    const ways: Array<[string, Record<string, string>, unknown[] | null]> = [
+        ['opened from a Learn row (kind=knowledge), the node answering without it', { kind: 'knowledge' }, []],
+        ['opened from a Learn row (kind=knowledge), the node out of reach', { kind: 'knowledge' }, null],
+        ['opened from a pasted link (no kind)', {}, []],
+    ];
+    for (const [how, extra, node] of ways) {
+        it(`${how}: the page turns into "This page isn't in Learn any more", never the listing screen`, async () => {
+            page.node = node;
+            await openPage(extra);
+            expect(host.textContent).toContain('Where the tip is');
+            expect(missing()).toBeNull();
+            await takenDown();
+            expect(missing()).toBeTruthy();
+            expect(host.textContent).toContain('This page isn’t in Learn any more.');
+            expect(host.textContent).not.toContain('Where the tip is');
+            expect(host.textContent).not.toContain('Pottery course');
+        });
+    }
+
+    it('a page the copy still holds stays open when a sync lands, and the node is asked nothing', async () => {
+        page.node = [];
+        await openPage({ kind: 'knowledge' });
+        await act(async () => { for (const fn of events.listeners.get('sync_data_updated') ?? []) fn(); });
+        await settle();
+        expect(host.textContent).toContain('Where the tip is');
+        expect(missing()).toBeNull();
+        expect(page.asked).toEqual([]);
     });
 });

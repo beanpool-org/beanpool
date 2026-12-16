@@ -20,6 +20,7 @@
 
 import * as LocalAuthentication from 'expo-local-authentication';
 import AsyncStorage from '@react-native-async-storage/async-storage';
+import { isBusyStatus } from '@beanpool/core';
 import { phoneLockPrompt, timeDoorPrompt } from './LocalAuth';
 import { buildSignedHeaders } from './crypto';
 import type { BeanPoolIdentity } from './identity';
@@ -34,9 +35,30 @@ function base(nodeUrl: string): string {
     return nodeUrl.replace(/\/+$/, '');
 }
 
+/**
+ * Whether the community's core settings are confirmed and locked, as GET /api/node-admin/me says it to an owner or
+ * admin (DESIGN-core-settings-fable.md §8.4). `at` is when, only while locked. Absent for a moderator, a member and an
+ * older node: "not told" is never read as "not confirmed".
+ */
+export interface CoreSettingsState {
+    locked: boolean;
+    at?: string;
+}
+
 export interface MyNodeRole {
     role: ManageRole | null;
     communityName: string | null;
+    /** An owner's or admin's only; undefined when the node did not say. */
+    coreSettings?: CoreSettingsState;
+}
+
+/** The node's `coreSettings`, or undefined unless it is the shape the node sends (a boolean `locked`, a parseable `at`). */
+export function readCoreSettings(raw: unknown): CoreSettingsState | undefined {
+    if (!raw || typeof raw !== 'object') return undefined;
+    const { locked, at } = raw as { locked?: unknown; at?: unknown };
+    if (typeof locked !== 'boolean') return undefined;
+    if (!locked) return { locked: false };
+    return typeof at === 'string' && Number.isFinite(Date.parse(at)) ? { locked: true, at } : { locked: true };
 }
 
 /**
@@ -59,11 +81,17 @@ export async function askNodeRole(nodeUrl: string, identity: BeanPoolIdentity): 
         const headers = await buildSignedHeaders('GET', url, '', identity.privateKey, identity.publicKey);
         delete headers['Content-Type'];
         const res = await fetch(url, { method: 'GET', headers: { Accept: 'application/json', ...headers } });
-        if (!res.ok) return res.status < 500 ? NO_ROLE : null;
-        const body = await res.json() as { role?: unknown; communityName?: unknown };
+        // A refusal is an answer (no role) and is remembered for ten minutes. A 429 is not one: the network in front of the node
+        // is busy (or its gateway's limit), and it says nothing of this member's role, so it is "not heard" and not remembered.
+        if (!res.ok) return res.status < 500 && !isBusyStatus(res.status) ? NO_ROLE : null;
+        const body = await res.json() as { role?: unknown; communityName?: unknown; coreSettings?: unknown };
+        const role = canManageNode(body.role) ? body.role : null;
+        // Only an owner's or admin's: a node never says it to anyone else, and a phone never reads it for anyone else.
+        const coreSettings = role === 'owner' || role === 'admin' ? readCoreSettings(body.coreSettings) : undefined;
         return {
-            role: canManageNode(body.role) ? body.role : null,
+            role,
             communityName: typeof body.communityName === 'string' && body.communityName.trim() ? body.communityName.trim() : null,
+            ...(coreSettings ? { coreSettings } : {}),
         };
     } catch {
         return null;
@@ -78,23 +106,27 @@ export async function askNodeRole(nodeUrl: string, identity: BeanPoolIdentity): 
  * on every sign-in link.
  */
 export const ROLE_CACHE_MS = 10 * 60_000;
-const roleCache = new Map<string, { at: number; value: Promise<MyNodeRole> }>();
+const roleCache = new Map<string, { at: number; value: Promise<MyNodeRole | null> }>();
 const roleKey = (nodeUrl: string, publicKey: string) => `${base(nodeUrl)} ${publicKey}`;
 
-export function cachedNodeRole(nodeUrl: string, identity: BeanPoolIdentity, now = Date.now()): Promise<MyNodeRole> {
+export function cachedNodeRoleHeard(nodeUrl: string, identity: BeanPoolIdentity, now = Date.now()): Promise<MyNodeRole | null> {
     const key = roleKey(nodeUrl, identity.publicKey);
     const hit = roleCache.get(key);
     if (hit && now - hit.at < ROLE_CACHE_MS) return hit.value;
     const entry = {
         at: now,
         value: askNodeRole(nodeUrl, identity).then(r => {
-            if (r) return r;
-            if (roleCache.get(key) === entry) roleCache.delete(key);
-            return NO_ROLE;
+            if (!r && roleCache.get(key) === entry) roleCache.delete(key);
+            return r;
         }),
     };
     roleCache.set(key, entry);
     return entry.value;
+}
+
+/** As {@link cachedNodeRoleHeard}, with "no answer" read as no role (the header's icon, which only decides whether to ask). */
+export async function cachedNodeRole(nodeUrl: string, identity: BeanPoolIdentity, now = Date.now()): Promise<MyNodeRole> {
+    return (await cachedNodeRoleHeard(nodeUrl, identity, now)) ?? NO_ROLE;
 }
 
 /** A fresher answer (Settings asks on every focus) replaces the remembered one. */
@@ -133,7 +165,9 @@ export function forgetNodeRole(nodeUrl: string, publicKey: string): void {
 /** Pending admin work on this node (for the header badge). Null when unavailable or not an admin. */
 export async function fetchAdminQueue(nodeUrl: string, identity: BeanPoolIdentity): Promise<{ total: number; items: AdminQueueItem[] } | null> {
     try {
-        const url = `${base(nodeUrl)}/api/node-admin/queue`;
+        // `asks=1`: this app answers a member's ask that an admin invite someone (apps/server engine/admin-queue.ts).
+        // `learn=1`: this app opens To check in Learn (app/learn/check.tsx), where members' suggestions are answered.
+        const url = `${base(nodeUrl)}/api/node-admin/queue?asks=1&learn=1`;
         const headers = await buildSignedHeaders('GET', url, '', identity.privateKey, identity.publicKey);
         delete headers['Content-Type'];
         const res = await fetch(url, { method: 'GET', headers: { Accept: 'application/json', ...headers } });

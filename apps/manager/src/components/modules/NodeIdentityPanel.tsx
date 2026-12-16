@@ -3,11 +3,10 @@ import L from 'leaflet';
 import 'leaflet/dist/leaflet.css';
 import type { NodeProfile } from '../../lib/profiles';
 import type { DiagnosticsResponse } from '../../lib/node-client';
-import { resolveNodeApiUrl, buildAdminHeaders, getTfaSessionToken, fetchDiagnostics, fetchNodePrivatePreview } from '../../lib/node-client';
+import { resolveNodeApiUrl, buildAdminHeaders, fetchDiagnostics, fetchNodePrivatePreview } from '../../lib/node-client';
 import { useTimeout } from '../../lib/use-timeout';
 import { areaRingLeafletStyle, createAddressLookup, type AddressLookup, type AddressResult } from '@beanpool/core';
 import { nodeCredential } from '../../lib/profiles';
-import { passwordField } from '../../lib/node-client';
 import { t } from '../../lib/fresh-proof';
 
 export interface NodeIdentityPanelProps {
@@ -124,7 +123,7 @@ export function NodeIdentityPanel({
                 // which Save would then write back as the community's pin.
                 const configUrl = resolveNodeApiUrl(activeNode.url, '/api/node/config');
                 const configRes = await fetch(configUrl, {
-                    headers: buildAdminHeaders(nodeCredential(activeNode), getTfaSessionToken(activeNode.id)),
+                    headers: buildAdminHeaders(nodeCredential(activeNode)),
                     credentials: 'same-origin',
                 }).catch(() => null);
                 if (configRes && configRes.ok && mounted) {
@@ -175,7 +174,7 @@ export function NodeIdentityPanel({
         // holds up nothing else. Each is text, or null for none stored; anything else, or no answer, is not the node's.
         const loadContacts = async () => {
             try {
-                const admin = await fetchDiagnostics(activeNode.url, nodeCredential(activeNode), getTfaSessionToken(activeNode.id));
+                const admin = await fetchDiagnostics(activeNode.url, nodeCredential(activeNode));
                 const text = (v: unknown) => (typeof v === 'string' ? v : v === null ? '' : undefined);
                 const name = text(admin.communityName);
                 const email = text(admin.contactEmail);
@@ -372,8 +371,8 @@ export function NodeIdentityPanel({
             const url = resolveNodeApiUrl(activeNode.url, '/api/local/admin/directory/push');
             const res = await fetch(url, {
                 method: 'POST',
-                headers: buildAdminHeaders(nodeCredential(activeNode), getTfaSessionToken(activeNode.id)),
-                body: JSON.stringify({ ...passwordField(nodeCredential(activeNode)) }),
+                headers: buildAdminHeaders(nodeCredential(activeNode)),
+                body: JSON.stringify({}),
             });
             const data = await res.json().catch(() => ({}));
             if (res.ok && data.success) {
@@ -408,7 +407,7 @@ export function NodeIdentityPanel({
         try {
             // 1. Save identity info (/api/local/update-identity)
             const identityPayload: Record<string, unknown> = {
-                ...passwordField(nodeCredential(activeNode)),
+                
                 callsign: callsign.trim(),
                 ...(nameLoaded || communityName.trim() ? { communityName: communityName.trim() } : {}),
                 // Only contacts the admin route loaded: boxes that never loaded would erase the node's.
@@ -422,7 +421,7 @@ export function NodeIdentityPanel({
             const identityUrl = resolveNodeApiUrl(activeNode.url, '/api/local/update-identity');
             const identityRes = await fetch(identityUrl, {
                 method: 'POST',
-                headers: buildAdminHeaders(nodeCredential(activeNode), getTfaSessionToken(activeNode.id)),
+                headers: buildAdminHeaders(nodeCredential(activeNode)),
                 body: JSON.stringify(identityPayload),
             });
 
@@ -430,9 +429,9 @@ export function NodeIdentityPanel({
             const configUrl = resolveNodeApiUrl(activeNode.url, '/api/local/admin/node/config');
             const configRes = await fetch(configUrl, {
                 method: 'POST',
-                headers: buildAdminHeaders(nodeCredential(activeNode), getTfaSessionToken(activeNode.id)),
+                headers: buildAdminHeaders(nodeCredential(activeNode)),
                 body: JSON.stringify({
-                    ...passwordField(nodeCredential(activeNode)),
+                    
                     // Only settings the node gave:
                     ...(directory === 'loaded' && directoryPushIntervalHours !== 0
                         ? { directoryPushIntervalHours }
@@ -457,9 +456,7 @@ export function NodeIdentityPanel({
                 const failingRes = !identityRes.ok ? identityRes : configRes;
                 const errData = await failingRes.json().catch(() => ({}));
                 setSaveStatus({
-                    text: errData.totpRequired
-                        ? '2FA session expired. Please re-authenticate.'
-                        : (errData.error || 'Save failed'),
+                    text: errData.error || 'Save failed',
                     isError: true,
                 });
             }
@@ -527,7 +524,7 @@ export function NodeIdentityPanel({
                         maxLength={60}
                         value={communityName}
                         onChange={(e) => setCommunityName(e.target.value)}
-                        placeholder="e.g. Mullumbimby Community Exchange"
+                        placeholder="e.g. Riverside Exchange"
                         className="w-full bg-nature-950 border border-nature-700 rounded-xl px-3.5 py-2 text-sm text-white focus:outline-none focus:border-terra-500"
                     />
                     <p className="text-xs text-nature-400 mt-1 m-0">
@@ -546,7 +543,7 @@ export function NodeIdentityPanel({
                         maxLength={20}
                         value={callsign}
                         onChange={(e) => setCallsign(e.target.value)}
-                        placeholder="e.g. mullum"
+                        placeholder="e.g. riverside"
                         className="w-full bg-nature-950 border border-nature-700 rounded-xl px-3.5 py-2 text-sm text-white font-mono focus:outline-none focus:border-terra-500"
                     />
                     <p className="text-xs text-nature-400 mt-1 m-0">
@@ -655,9 +652,6 @@ export function NodeIdentityPanel({
                         </div>
                     </div>
 
-                    {/* Hidden Coordinate Fields for Legacy ID Compatibility */}
-                    <input type="hidden" id="cfg-lat" value={lat ?? ''} />
-                    <input type="hidden" id="cfg-lng" value={lng ?? ''} />
                 </div>
 
                 {/* Service Radius */}
@@ -711,7 +705,7 @@ export function NodeIdentityPanel({
                         value={areaName}
                         maxLength={AREA_NAME_MAX}
                         onChange={(e) => setAreaName(e.target.value)}
-                        placeholder="e.g. Castlemaine and around"
+                        placeholder="e.g. Riverside and around"
                         disabled={area !== 'loaded'}
                         aria-describedby="area-name-help"
                         className="w-full bg-nature-950 border border-nature-700 rounded-xl px-3 py-2 text-sm text-white focus:outline-none focus:border-terra-500 disabled:opacity-50"
@@ -814,7 +808,7 @@ export function NodeIdentityPanel({
                     <div>
                         <h4 className="text-sm font-bold text-white m-0">Community Contacts</h4>
                         <p className="text-xs text-nature-400 mt-0.5 m-0">
-                            {t('The email and phone stay private unless you turn each on under How this community works; then anyone can read it.')}
+                            {t('The email and phone stay private unless you turn each on under Being found, further down this page; then anyone can read it.')}
                         </p>
                         {contacts === 'failed' && (
                             <p id="contacts-not-loaded" role="status" className="text-[11px] text-amber-300 mt-1 m-0 leading-normal">

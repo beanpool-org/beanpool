@@ -36,7 +36,7 @@ import { adminSigninText, signedRequestBytes } from '@beanpool/core';
 import * as LocalAuthentication from 'expo-local-authentication';
 import {
     canManageNode, manageLabel, manageSubtitle, computerSigninLabel, fetchMyNodeRole, fetchAdminQueue, requireDeviceUnlock, requestSettingsLink,
-    buildSettingsHandoffUrl, manageNode, cachedNodeRole, forgetNodeRole, rememberNodeRole, ROLE_CACHE_MS,
+    buildSettingsHandoffUrl, manageNode, cachedNodeRole, cachedNodeRoleHeard, forgetNodeRole, rememberNodeRole, ROLE_CACHE_MS,
 } from '../node-admin';
 
 // The phone's since-boot clock (modules/boot-clock), as every phone build has it: a door acts only on a pass it can time
@@ -108,6 +108,27 @@ describe('role gating — owners and admins see Manage, moderators see Moderate'
         expect((calls[0].init?.headers as any)['X-Signature']).toBe('sig:GET:https://mullum.beanpool.org/api/node-admin/me');
     });
 
+    it('core settings (C3): an owner or admin is told whether they are locked, and when; nothing else is read', async () => {
+        const reply = (role: string, coreSettings: unknown) => mockFetch({ '/api/node-admin/me': { status: 200, body: { role, communityName: 'Mullum', coreSettings } } });
+        reply('owner', { locked: true, at: '2026-11-03T10:00:00.000Z' });
+        expect(await fetchMyNodeRole(NODE, identity)).toEqual({ role: 'owner', communityName: 'Mullum', coreSettings: { locked: true, at: '2026-11-03T10:00:00.000Z' } });
+        reply('admin', { locked: false });
+        expect(await fetchMyNodeRole(NODE, identity)).toEqual({ role: 'admin', communityName: 'Mullum', coreSettings: { locked: false } });
+        // Locked with no readable date: locked, no date. A date on an unlocked answer is dropped.
+        reply('owner', { locked: true, at: 'yesterday' });
+        expect((await fetchMyNodeRole(NODE, identity)).coreSettings).toEqual({ locked: true });
+        reply('owner', { locked: false, at: '2026-11-03T10:00:00.000Z' });
+        expect((await fetchMyNodeRole(NODE, identity)).coreSettings).toEqual({ locked: false });
+        // Not the shape the node sends: not told, never read as "not confirmed".
+        for (const bad of [undefined, null, 'locked', { locked: 'yes' }, {}, []]) {
+            reply('owner', bad);
+            expect((await fetchMyNodeRole(NODE, identity)).coreSettings, JSON.stringify(bad)).toBeUndefined();
+        }
+        // A moderator's phone does not read it even if a node sent it.
+        reply('moderator', { locked: true, at: '2026-11-03T10:00:00.000Z' });
+        expect(await fetchMyNodeRole(NODE, identity)).toEqual({ role: 'moderator', communityName: 'Mullum' });
+    });
+
     it('a plain member or an unknown role gets no button', async () => {
         for (const role of [null, 'member', 'superuser']) {
             mockFetch({ '/api/node-admin/me': { status: 200, body: { role } } });
@@ -159,6 +180,16 @@ describe("the header's remembered role (so non-admins never ask for the queue)",
         expect(calls).toHaveLength(3);
     });
 
+    it('cachedNodeRoleHeard tells "no answer" (null) from "no role" (a role of null), and does not remember the first', async () => {
+        const url = 'https://cache-heard.example';
+        (globalThis as any).fetch = vi.fn(async () => { throw new Error('offline'); });
+        expect(await cachedNodeRoleHeard(url, identity, T)).toBeNull();
+        mockFetch({ '/api/node-admin/me': me('member') });
+        const heard = await cachedNodeRoleHeard(url, identity, T + 1);
+        expect(heard).not.toBeNull();
+        expect(heard?.role).toBeNull();
+    });
+
     it('no answer (offline, a 5xx) is not remembered; a refusal is', async () => {
         const url = 'https://cache-d.example';
         (globalThis as any).fetch = vi.fn(async () => { throw new Error('offline'); });
@@ -174,6 +205,21 @@ describe("the header's remembered role (so non-admins never ask for the queue)",
         await cachedNodeRole(refused, identity, T);
         await cachedNodeRole(refused, identity, T + 1);
         expect(calls).toHaveLength(1);
+    });
+
+    // Deciding review of #2960 (round 2), the 429 sweep: a busy network's 429 was "a refusal" (no role), and a refusal is
+    // remembered for ten minutes, so an admin lost the header's shield for ten minutes of a busy moment. A 429 is not heard.
+    it('a 429 (a busy network) is no answer about the role: not "no role", and not remembered', async () => {
+        const url = 'https://cache-busy.example';
+        mockFetch({ '/api/node-admin/me': { status: 429, body: { error: 'x' } } });
+        expect(await cachedNodeRoleHeard(url, identity, T)).toBeNull();
+        const calls = mockFetch({ '/api/node-admin/me': me('admin') });
+        expect((await cachedNodeRole(url, identity, T + 1)).role).toBe('admin');
+        expect(calls).toHaveLength(1);
+        // A real refusal is still an answer, and is remembered.
+        const refused = 'https://cache-busy-b.example';
+        mockFetch({ '/api/node-admin/me': { status: 403, body: { error: 'not a member' } } });
+        expect((await cachedNodeRoleHeard(refused, identity, T))?.role).toBeNull();
     });
 
     it('forgetting asks again at once (a refused queue looks like a demotion); Settings can hand over a fresh answer', async () => {

@@ -27,6 +27,8 @@ import { confirmationDialOn, isConfirmed, knownFloor } from '@beanpool/engine';
 import { getBalance, getCommonsBalance, getMember, isVisitorKey } from '../state-engine.js';
 import { listDebts } from './names-debts.js';
 import { firstTradeFunnel } from './time-to-first-trade.js';
+import { needsThisMonth } from './needs-this-month.js';
+import { giftCounts, giftReminderState, giftTally, type GiftTally } from './gift-reminder.js';
 import { stepBack } from './names-list.js';
 import { getNodeProfile } from '../config/node-profile.js';
 import { assertPlainTablesWritable } from '../config/node-role.js';
@@ -128,7 +130,7 @@ export function confirmationOf(pubkey: string): { confirmed: boolean; confirmedA
 export function stepBackFromConfirmed(member: string) {
     return stepBack(member, () => {
         const b = getBalance(member);
-        return b.balance < b.floor;
+        return b.balance_c < b.floor_c;
     });
 }
 
@@ -162,17 +164,29 @@ export function setHealthSettings(actor: string, body: { debtLinePct?: unknown; 
     return healthSettings();
 }
 
-const round2 = (n: number) => Math.round(n * 100) / 100;
+/** The gift counts, or null when they can't be read: the panel and the assistant's totals still answer without them. */
+function readGiftTally(now: number): GiftTally | null {
+    try {
+        return giftTally(now);
+    } catch (e) {
+        console.warn('[Health] The counts of credit waiting on a first Offer could not be read:', (e as Error)?.message || e);
+        return null;
+    }
+}
 
 /**
- * The community's totals: public by rule. Members and enterprises; the Commons pot on its own line. `newMembers` is not
- * public, and goes only where this does, to owners and admins: how far new members get (engine/time-to-first-trade.ts).
+ * The community's totals: public by rule. Members and enterprises; the Commons pot on its own line. `newMembers`, `needs` and
+ * `gifts` are not public, and go only where this does, to owners and admins: how far new members get
+ * (engine/time-to-first-trade.ts), how many Needs were asked this month and answered within a week
+ * (engine/needs-this-month.ts), and the four counts of credit someone gave members, waiting on a first Offer or opened by one
+ * (engine/gift-reminder.ts; null where Beans are off). `tally`: the gift counts already read, so a caller that needs them
+ * twice reads them once.
  */
-export function communityTotals(now = new Date()) {
+export function communityTotals(now = new Date(), tally: GiftTally | null = readGiftTally(now.getTime())) {
     const t = db.prepare(`SELECT
-            COALESCE(SUM(CASE WHEN a.balance > 0 THEN a.balance ELSE 0 END), 0) AS credit,
-            COALESCE(SUM(CASE WHEN a.balance < 0 THEN -a.balance ELSE 0 END), 0) AS debt,
-            COALESCE(SUM(CASE WHEN a.balance < 0 THEN 1 ELSE 0 END), 0) AS in_debit,
+            COALESCE(SUM(CASE WHEN a.balance_c > 0 THEN a.balance_c ELSE 0 END), 0) AS credit,
+            COALESCE(SUM(CASE WHEN a.balance_c < 0 THEN -a.balance_c ELSE 0 END), 0) AS debt,
+            COALESCE(SUM(CASE WHEN a.balance_c < 0 THEN 1 ELSE 0 END), 0) AS in_debit,
             COUNT(*) AS accounts
         FROM accounts a JOIN members m ON m.public_key = a.public_key WHERE m.status = 'active'`).get() as
         { credit: number; debt: number; in_debit: number; accounts: number };
@@ -181,25 +195,34 @@ export function communityTotals(now = new Date()) {
         .get(monthStart) as { n: number };
     const commons = getCommonsBalance();
     return {
-        beansInCirculation: round2(t.credit + Math.max(0, commons)),
-        sumOfCredit: round2(t.credit),
-        sumOfDebt: round2(t.debt),
+        // Whole hundredths, exact (`*_c`, @beanpool/core names-list-health.ts reads them).
+        beansInCirculation_c: t.credit + Math.max(0, commons),
+        sumOfCredit_c: t.credit,
+        sumOfDebt_c: t.debt,
         membersInDebit: t.in_debit,
         accounts: t.accounts,
-        commonsPot: commons,
+        commonsPot_c: commons,
         tradesThisMonth: trades.n,
         monthStart,
         newMembers: firstTradeFunnel(now),
+        needs: needsThisMonth(now),
+        gifts: giftCounts(tally),
     };
 }
 
-/** What the panel opens with: the totals, the settings, whether this community has exceptions at all, and the rule's dates. */
+/**
+ * What the panel opens with: the totals, the settings, whether this community has exceptions at all, the rule's dates, and
+ * the owners' reminder about credit waiting on a first Offer (engine/gift-reminder.ts: how many it would reach, the last
+ * one's date and count, never who; null where Beans are off).
+ */
 export function healthSummary() {
-    return { totals: communityTotals(), settings: healthSettings(), known: isKnownCommunity(), rule: ruleNow() };
+    const now = new Date();
+    const tally = readGiftTally(now.getTime());
+    return { totals: communityTotals(now, tally), settings: healthSettings(), known: isKnownCommunity(), rule: ruleNow(), giftReminder: giftReminderState(tally, now.getTime()) };
 }
 
 export interface HealthException {
-    memberPubkey: string; entryId: string; balance: number; floor: number; reasons: Array<'past_debt_line' | 'quiet_in_debit' | 'stepped_back_owing'>;
+    memberPubkey: string; entryId: string; balance_c: number; floor_c: number; reasons: Array<'past_debt_line' | 'quiet_in_debit' | 'stepped_back_owing'>;
 }
 
 /**
@@ -225,15 +248,15 @@ export function openExceptions(actor: string, now = Date.now()) {
     for (const r of rows) {
         if (!told || !isConfirmed(db, r.member_pubkey) || isVisitorKey(r.member_pubkey)) continue;
         const b = getBalance(r.member_pubkey);
-        if (!(b.balance < 0)) continue;
-        const floor = Math.abs(b.floor);
+        if (!(b.balance_c < 0)) continue;
+        const floor = Math.abs(b.floor_c);
         const reasons: HealthException['reasons'] = [];
-        if (-b.balance > (floor * debtLinePct) / 100) reasons.push('past_debt_line');
+        if (-b.balance_c > (floor * debtLinePct) / 100) reasons.push('past_debt_line');
         const saleAt = (lastSale.get(r.member_pubkey) as { at: string | null }).at;
         // Quiet: no sale since the window opened, and confirmed before it opened (a new member has had no chance yet).
         if ((!saleAt || saleAt < quietSince) && r.confirmed_at < quietSince) reasons.push('quiet_in_debit');
         // Only which line was crossed: never a trade fact (when the last sale was), which the rule doesn't show.
-        if (reasons.length) exceptions.push({ memberPubkey: r.member_pubkey, entryId: r.entry_id, balance: b.balance, floor, reasons });
+        if (reasons.length) exceptions.push({ memberPubkey: r.member_pubkey, entryId: r.entry_id, balance_c: b.balance_c, floor_c: floor, reasons });
     }
     // Who stepped back owing past their ordinary line, until they are back within it. Their step-back, not a later
     // confirmation that never went live: one an admin got seconded takes them back into the list above.
@@ -246,11 +269,11 @@ export function openExceptions(actor: string, now = Date.now()) {
         if (isVisitorKey(r.member_pubkey)) continue;
         const b = getBalance(r.member_pubkey);
         // Back within it, they are off the list for good: a line that falls later is no reason to see them again.
-        if (b.balance >= b.floor) { db.prepare('UPDATE confirmations SET stepped_back_owing = 0 WHERE id = ?').run(r.id); continue; }
-        if (told) exceptions.push({ memberPubkey: r.member_pubkey, entryId: r.entry_id, balance: b.balance, floor: Math.abs(b.floor), reasons: ['stepped_back_owing'] });
+        if (b.balance_c >= b.floor_c) { db.prepare('UPDATE confirmations SET stepped_back_owing = 0 WHERE id = ?').run(r.id); continue; }
+        if (told) exceptions.push({ memberPubkey: r.member_pubkey, entryId: r.entry_id, balance_c: b.balance_c, floor_c: Math.abs(b.floor_c), reasons: ['stepped_back_owing'] });
     }
     const departed = listDebts().filter(d => d.status === 'open')
-        .map(d => ({ id: d.id, entryId: d.entry_id, amount: d.amount, reason: d.reason, removedAt: d.removed_at, repaid: d.repaid, repaying: !!d.repaying_pubkey }));
+        .map(d => ({ id: d.id, entryId: d.entry_id, amount_c: d.amount_c, reason: d.reason, removedAt: d.removed_at, repaid_c: d.repaid_c, repaying: !!d.repaying_pubkey }));
     return { settings: { debtLinePct, quietDays }, rule, exceptions, departed };
 }
 
@@ -289,13 +312,19 @@ export function logAlertsLook(actor: string, flags: ReadonlyArray<{ members: str
     if (!named.length) return;
     assertPlainTablesWritable();
     const since = new Date(Date.now() - ALERTS_LOOK_WINDOW_MS).toISOString();
-    const seen = db.prepare("SELECT 1 FROM health_access_log WHERE actor_pubkey = ? AND token_id IS ? AND action = 'alerts_read' AND subject_pubkey = ? AND at > ? LIMIT 1");
+    const seen = db.prepare(ALERTS_SEEN_SQL);
     const insert = db.prepare("INSERT INTO health_access_log (id, actor_pubkey, action, subject_pubkey, token_id, token_name) VALUES (?, ?, 'alerts_read', ?, ?, ?)");
     const tokenId = token?.id ?? null;
     db.transaction(() => {
         for (const m of named) if (!seen.get(actor, tokenId, m, since)) insert.run(crypto.randomBytes(16).toString('hex'), actor, m, tokenId, token ? token.name : null);
     })();
 }
+
+/**
+ * The question logAlertsLook asks once per named member: has this admin (or this token) looked at them in the window?
+ * Exported so a test can ask the database how it answers it: idx_health_access_log_look (schema.sql) serves it.
+ */
+export const ALERTS_SEEN_SQL = "SELECT 1 FROM health_access_log WHERE actor_pubkey = ? AND token_id IS ? AND action = 'alerts_read' AND subject_pubkey = ? AND at > ? LIMIT 1";
 
 export type TradeLookAction = 'disputes_listed' | 'dispute_opened' | 'stranded_escrows_read';
 

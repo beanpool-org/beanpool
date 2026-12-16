@@ -3,7 +3,7 @@
  * boot wrote on the server. Opened only for a node that answered GET /api/local/claim `unclaimed: true`: from the
  * `beanpool://claim?node=…[&id=…][&code=…]` link (the terminal QR `beanpool claim` prints, the manager's unclaimed card),
  * from Find a community's address check, or with no server yet from "Set up a new community server" (Find a community,
- * Start a community: components/SetUpServerRow.tsx) and the first screen's "Installed BeanPool on a server? Claim it",
+ * Start a community: components/SetUpServerRow.tsx) and the front door's "More ways in ›" → "Claim a server you installed",
  * where Scan the code reads the server's QR before its address is known. utils/node-claim.ts has the steps and the
  * reasons; the code never leaves the phone.
  *
@@ -17,21 +17,25 @@
  * truncated: it is the one thing a phishing server cannot make look right.
  */
 import React, { useCallback, useEffect, useRef, useState } from 'react';
-import { View, Text, StyleSheet, Pressable, TextInput, ActivityIndicator, Alert, Modal, BackHandler } from 'react-native';
+import { View, Text, StyleSheet, Pressable, TextInput, ActivityIndicator, BackHandler } from 'react-native';
+import { LightBarModal } from '../components/LightBarModal';
+import { Alert } from '../utils/keyboard-alert';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { KeyboardAwareScrollView } from 'react-native-keyboard-controller';
 import { router, useLocalSearchParams, ErrorBoundary } from 'expo-router';
+import { leaveScreen } from '../utils/leave-screen';
 import { MaterialCommunityIcons } from '@expo/vector-icons';
-import { t, tn, upperCase } from '@beanpool/core';
+import { NAME_BOX_WORDS, notANameIn, t, tn, upperCase } from '@beanpool/core';
 import { claimOutcomeWords, keyLineWords } from '../components/key-lines';
+import { coreSettingsNextWords } from '../components/settings/settings-lines';
 import { CameraView, useCameraPermissions, type BarcodeScanningResult } from 'expo-camera';
 import * as Clipboard from 'expo-clipboard';
-import AsyncStorage from '@react-native-async-storage/async-storage';
 import { useStyles, useTheme } from './ThemeContext';
 import { useIdentity } from './IdentityContext';
 import { useManageNode } from '../components/useManageNode';
 import { anchorUrl as getAnchorUrl } from '../utils/node-post';
 import { communitySwitched } from '../utils/community-switch';
+import { whileCommunityMoves, writeCommunityAddress } from '../utils/community-move-lock';
 import { fetchMembership } from '../utils/membership-probe';
 import { assertPlainNodeAddress, plainOriginOf } from '../utils/node-url';
 import { hasDeviceLock, requireDeviceUnlock, NO_DEVICE_LOCK_MESSAGE } from '../utils/node-admin';
@@ -45,7 +49,8 @@ import {
 } from '../utils/claim-key';
 import type { JoinKey } from '../utils/door-key';
 import type { BeanPoolIdentity } from '../utils/identity';
-import { numberNudge, numberOnlyAddress } from '../utils/address-follow';
+import { numberNudge, numberOnlyAddress, registrarNameOf } from '../utils/address-follow';
+import { twoParagraphs } from '../utils/alert-words';
 
 export { ErrorBoundary };
 
@@ -268,6 +273,7 @@ export default function ClaimCommunityScreen() {
     const [hasAddress, setHasAddress] = useState<boolean | null>(null);
     // Claimed at the server's public number, with no name yet: the owner is told what that means for members (D3).
     const [numberOnly, setNumberOnly] = useState<string | null>(null);
+    const [registrarName, setRegistrarName] = useState<string | null>(null);
     const [switching, setSwitching] = useState(false);
 
     const afterOwner = async (o: string) => {
@@ -276,6 +282,7 @@ export default function ClaimCommunityScreen() {
         const addresses = await readNodeAddresses(o);
         setHasAddress(addresses ? addresses.length > 0 : null);
         setNumberOnly(numberOnlyAddress(o, addresses));
+        setRegistrarName(registrarNameOf(o, addresses));
         setPhase('done');
     };
 
@@ -324,6 +331,12 @@ export default function ClaimCommunityScreen() {
     const claim = async () => {
         if (!canClaim || !origin || status?.kind !== 'unclaimed' || !code) return;
         const o = origin;
+        // An invite or a web address is no name (core name-box.ts; card callsign-link-guard): the node refuses it too.
+        const notAName = needsCallsign ? notANameIn(callsign) : null;
+        if (notAName) {
+            setError(t(NAME_BOX_WORDS[notAName]));
+            return;
+        }
         setError(null);
         setPhase('unlocking');
         // The phone's lock asks in the member's language, the same English node-admin.ts writes when given none. With
@@ -385,13 +398,19 @@ export default function ClaimCommunityScreen() {
             assertPlainNodeAddress(origin);
             // Each community has its own local database: swapped the way node-mismatch.tsx and Settings do.
             const { closeDB, initDB } = await import('../utils/db');
-            await closeDB();
-            await AsyncStorage.setItem('beanpool_anchor_url', origin);
-            await initDB();
+            // A member move (utils/community-move-lock.ts): closed, written and opened in one move.
+            await whileCommunityMoves(async (held) => {
+                await closeDB();
+                await writeCommunityAddress(held, origin);
+                await initDB();
+            });
             communitySwitched();
             setIsAnchor(true);
         } catch (e: any) {
-            Alert.alert(named ? t("Couldn't switch to {name}", { name: named }) : t("Couldn't switch to this community"), e?.message ? keyLineWords(e.message) : t('Try again.'));
+            Alert.alert(
+                t("Couldn't switch community"),
+                twoParagraphs(named ? t("Couldn't switch to {name}", { name: named }) : t("Couldn't switch to this community"), e?.message ? keyLineWords(e.message) : t('Try again.')),
+            );
         } finally {
             setSwitching(false);
         }
@@ -411,8 +430,7 @@ export default function ClaimCommunityScreen() {
             heldKey.current = null;
             // The app loaded that key at its start (a restart while the claim was out): it holds no account now.
             if (removed && identity && key && identity.publicKey === key.identity.publicKey) setIdentity(null);
-            if (router.canGoBack()) router.back();
-            else router.replace(account ? '/(tabs)' : '/welcome');
+            leaveScreen(router, 'claim-community', account ? {} : { fallback: '/welcome' });
         })();
     };
     // Android's back button too: the same way out, so a key the claim made never stays behind by another door.
@@ -490,7 +508,13 @@ export default function ClaimCommunityScreen() {
                 <Text style={styles.title}>{named ? t('You own {name}', { name: named }) : t('You own this community')}</Text>
                 <Text style={styles.address} selectable>{origin}</Text>
                 <Text style={styles.lead}>{t("This phone's screen lock is how you manage it; keep it on. Add a second owner soon.")}</Text>
+                <Text style={styles.note} testID="claim-core-settings-next">{coreSettingsNextWords()}</Text>
                 {numberOnly ? <Text style={styles.note} testID="claim-number-nudge">{numberNudge(numberOnly)}</Text> : null}
+                {registrarName ? (
+                    <Text style={styles.note} testID="claim-registrar-key-note">
+                        {t("{name} belongs to this server's own key. Make a recovery code in Settings → Backups, so a new server can keep the name.", { name: registrarName })}
+                    </Text>
+                ) : null}
                 {actions.includes('set-address') || actions.includes('open-settings') ? (
                     <Pressable style={styles.primary} onPress={() => manage.start(name)} disabled={manage.busy} accessibilityRole="button">
                         <Text style={styles.primaryText}>{manage.busy ? t('Opening…') : actions.includes('set-address') ? t('Set the address') : t('Open Settings')}</Text>
@@ -688,7 +712,7 @@ export default function ClaimCommunityScreen() {
             <KeyboardAwareScrollView contentContainerStyle={styles.scroll} keyboardShouldPersistTaps="handled">
                 {body}
             </KeyboardAwareScrollView>
-            <Modal visible={scanning} animationType="slide" onRequestClose={() => setScanning(false)}>
+            <LightBarModal visible={scanning} animationType="slide" onRequestClose={() => setScanning(false)}>
                 <View style={styles.scanWrap}>
                     <CameraView style={StyleSheet.absoluteFillObject} barcodeScannerSettings={{ barcodeTypes: ['qr'] }} onBarcodeScanned={onScanned} />
                     <Text style={styles.scanHint}>{t("Point the camera at the claim QR on the server's screen.")}</Text>
@@ -696,7 +720,7 @@ export default function ClaimCommunityScreen() {
                         <MaterialCommunityIcons name="close" size={24} color="#fff" />
                     </Pressable>
                 </View>
-            </Modal>
+            </LightBarModal>
         </SafeAreaView>
     );
 }

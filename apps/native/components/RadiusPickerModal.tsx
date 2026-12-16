@@ -12,6 +12,7 @@ import { pageSheetTopInset } from '../utils/modal-safe-area';
 import { radiusWords } from '../utils/market-filters';
 import { darkMapStyle, mapSchemeKey } from '../utils/map-scheme';
 import { t, tn } from '@beanpool/core';
+import { readDevicePosition } from '../utils/device-position';
 
 const HEADER_PAD_TOP = 18;
 
@@ -97,9 +98,11 @@ export function RadiusPickerModal({ visible, initialRadius, initialLat, initialL
             }
             if (status !== 'granted') return;
             
-            const location = await Location.getCurrentPositionAsync({});
-            const lat = location.coords.latitude;
-            const lng = location.coords.longitude;
+            // Also on a phone without Google Play services (utils/device-position.ts); none found is the same error.
+            const here = await readDevicePosition(Location);
+            if (!here) throw new Error('no position');
+            const lat = here.latitude;
+            const lng = here.longitude;
             
             setCenter({ latitude: lat, longitude: lng });
             

@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Eine Gemeinschaft gründen — BeanPool</title>
-    <meta name="description" content="Jede Gemeinschaft läuft auf ihrem eigenen Server: ein kleiner Rechner, der die Mitglieder, Beiträge und das Buch verwaltet. Jemand vor Ort betreibt ihn. Wenn deine Stadt oder dein Tal noch keinen hat, könntest du das sein.">
+    <meta name="description" content="Gründe eine BeanPool-Gemeinschaft auf einem ungenutzten Computer zu Hause oder einem kleinen gemieteten Server: was es braucht, wie du deine Adresse wählst, und der eine Block, den du zum Installieren einfügst.">
     <link rel="icon" type="image/png" href="../favicon.png">
     <link rel="stylesheet" href="../fonts/fonts.css">
     <link rel="stylesheet" href="../style.css?v=2.9">
@@ -19,6 +19,7 @@
         /* The button keeps its own colours: .legal-content a would write its words amber on the amber fill */
         .start-community a.btn-primary, .start-community a.btn-primary:hover { color: var(--on-accent); min-height: 48px; text-decoration: none; text-align: center; }
     </style>
+    <link rel="canonical" href="https://beanpool.org/de/start">
     <link rel="alternate" hreflang="en" href="https://beanpool.org/start">
     <link rel="alternate" hreflang="es" href="https://beanpool.org/es/start">
     <link rel="alternate" hreflang="pt" href="https://beanpool.org/pt/start">
@@ -45,6 +46,17 @@
     <link rel="alternate" hreflang="ja" href="https://beanpool.org/ja/start">
     <link rel="alternate" hreflang="ko" href="https://beanpool.org/ko/start">
     <link rel="alternate" hreflang="x-default" href="https://beanpool.org/start">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="BeanPool">
+    <meta property="og:title" content="Eine Gemeinschaft gründen — BeanPool">
+    <meta property="og:description" content="Gründe eine BeanPool-Gemeinschaft auf einem ungenutzten Computer zu Hause oder einem kleinen gemieteten Server: was es braucht, wie du deine Adresse wählst, und der eine Block, den du zum Installieren einfügst.">
+    <meta property="og:url" content="https://beanpool.org/de/start">
+    <meta property="og:image" content="https://beanpool.org/og-image.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="The BeanPool bean logo beside the words BeanPool and Exchange for Communities, Not Commercial Banks">
+    <meta property="og:locale" content="de_DE">
+    <meta name="twitter:card" content="summary_large_image">
 </head>
 <body>
     <!-- Navigation Bar -->
@@ -150,6 +162,7 @@
     </nav>
 
         <main class="legal-content start-community">
+    <div class="website-machine-banner"><p>Maschinelle Übersetzung. <a href="../start.html">Englisches Original lesen →</a></p></div>
         <h1>Eine Gemeinschaft gründen</h1>
         <p class="lede">Jede Gemeinschaft läuft auf ihrem eigenen Server: ein kleiner Rechner, der die Mitglieder, Beiträge und das Buch verwaltet. Jemand vor Ort betreibt ihn. Wenn deine Stadt oder dein Tal noch keinen hat, könntest du das sein.</p>
 
@@ -219,10 +232,14 @@ docker compose exec beanpool-node beanpool claim</code>
             </div>
         </div>
 
+        <h3 class="run-node-sub" id="hostinger">Oder auf einem gemieteten Server: ein Klick</h3>
+        <p>Hostinger kann den Server für dich einrichten. Die Schaltfläche öffnet die Docker-Hosting-Seite von Hostinger mit BeanPool schon ausgewählt: Wähle einen Tarif, lege dein Konto an und bezahle. Der günstigste Preis setzt zwei Jahre Vorauszahlung voraus. Sobald der Server läuft, öffne sein Terminal im Hostinger-Panel und führe dies aus, mit der IP-Adresse des Servers statt der aus dem Beispiel: <code>docker exec -it beanpool-node beanpool claim --ip 203.0.113.7</code></p>
+        <p class="run-node-host"><a href="https://www.hostinger.com/docker-hosting?compose_url=https://raw.githubusercontent.com/beanpool-org/beanpool/main/install/docker-compose.yml" class="btn btn-primary" target="_blank" rel="noopener">Auf Hostinger bereitstellen</a></p>
+
         <h3 class="run-node-sub">Die letzte Zeile: beanpool claim</h3>
         <ol class="run-node-steps">
-            <li><strong>Code und QR-Code.</strong> Es wird ein einmaliger Beanspruchungscode und ein QR-Code angezeigt. Scanne den QR-Code mit der Kamera deines Smartphones oder öffne BeanPool, gib die Serveradresse unter <strong>Finde deine Community</strong> ein und tippe auf <strong>Beanspruchen</strong>. Dieses Telefon wird zum Eigentümer.</li>
-            <li><strong>Einstellungen.</strong> Öffne deine Adresse (oder die eigene Adresse des Servers) gefolgt von <strong>/settings</strong>. Der Einrichtungsassistent gibt deiner Gemeinschaft einen Namen, fordert dich auf, einen zweiten Eigentümer hinzuzufügen, und erstellt drei Gründungseinladungen. Lege deinen Standort auf der Karte unter Node-Identität fest, damit Menschen in der Nähe dich finden können.</li>
+            <li><strong>Code und QR-Code.</strong> Es zeigt einen QR-Code, einen einmaligen Beanspruchungscode und, nummeriert, die nächsten Schritte. Installiere zuerst auf dem Smartphone, dem die Gemeinschaft gehören soll, BeanPool aus <a href="https://play.google.com/store/apps/details?id=org.beanpool.pillar&amp;hl=de" target="_blank" rel="noopener">Google Play</a> oder dem <a href="https://apps.apple.com/au/app/bean-pool/id6761870086" target="_blank" rel="noopener">App Store</a>. Scanne dann den QR-Code mit der Kamera deines Smartphones oder öffne BeanPool, tippe auf dem ersten Bildschirm auf <strong>Weitere Wege hinein ›</strong> und dann auf <strong>Einen installierten Server übernehmen</strong> (wenn auf dem Smartphone schon ein Konto ist: tippe oben auf die Bohne, dann auf <strong>Neuen Community-Server einrichten</strong>). Beansprucht wird nur in der Smartphone-App. Die Beanspruchung legt dein BeanPool-Konto auf diesem Smartphone an, ohne Einladung und ohne etwas vom BeanPool-Projekt: Gib deinen Namen ein, tippe auf <strong>Beanspruchen und Eigentümer werden</strong> und schreibe die 12 Wörter auf, die angezeigt werden. Ein Smartphone, auf dem schon ein Konto ist, beansprucht mit diesem Konto. Dieses Smartphone wird zum Eigentümer.</li>
+            <li><strong>Einstellungen.</strong> Öffne deine Adresse (oder die eigene Adresse des Servers) gefolgt von <strong>/settings</strong>: Bestätige deine Kerneinstellungen (Core settings), erstelle einen Wiederherstellungscode, füge einen zweiten Eigentümer hinzu und lade deine ersten Mitglieder ein. Solange einer der ersten drei Punkte offen ist, steht er auf der Startseite der Einstellungen (Home) unter <strong>Action Required</strong> (Aktion erforderlich). Der Cold-Start-Assistent auf Home ist freiwillig: Sein letzter Schritt erstellt drei Gründungseinladungen zum Ausdrucken. Lege deinen Standort auf der Karte unter Node Identity fest, damit Menschen in der Nähe dich finden können.</li>
         </ol>
         <p class="run-node-note">Wenn der Block <strong>No claim code after 5 minutes</strong> anzeigt oder <code>beanpool claim</code> meldet <strong>This community has no claim code waiting</strong>, ist der Server noch nicht vollständig gestartet: <code>docker compose logs beanpool-node</code> zeigt den Status an. Sobald das Protokoll besagt, dass die Gemeinschaft noch keinen Eigentümer hat und ein Beanspruchungscode vorliegt, führe die letzte Zeile erneut aus. Alle Einzelschritte findest du in der <a href="../guide/operators/first-time-setup.html">Ersteinrichtung</a> des Betreiber-Handbuchs.</p>
 

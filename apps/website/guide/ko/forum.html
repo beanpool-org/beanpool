@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<!-- Generated from packages/beanpool-guide/content/ko by packages/beanpool-guide/scripts/build.mjs. Do not edit by hand. -->
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>포럼 — BeanPool members' guide</title>
+    <meta name="description" content="제목과 답글이 있는 주제를 섹션별로 모아 둔, 커뮤니티 멤버를 위한 공간이에요. 포럼이 있는 곳, 글쓰기, 글로벌 커뮤니티에서 새 사람의 첫 주제, 주제 팔로우, 읽을 수 있는 사람을 안내해요.">
+    <link rel="canonical" href="https://beanpool.org/guide/ko/forum">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="BeanPool">
+    <meta property="og:title" content="포럼 — BeanPool members' guide">
+    <meta property="og:description" content="제목과 답글이 있는 주제를 섹션별로 모아 둔, 커뮤니티 멤버를 위한 공간이에요. 포럼이 있는 곳, 글쓰기, 글로벌 커뮤니티에서 새 사람의 첫 주제, 주제 팔로우, 읽을 수 있는 사람을 안내해요.">
+    <meta property="og:url" content="https://beanpool.org/guide/ko/forum">
+    <meta property="og:image" content="https://beanpool.org/og-image.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="The BeanPool bean logo beside the words BeanPool and Exchange for Communities, Not Commercial Banks">
+    <meta property="og:locale" content="ko_KR">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="icon" type="image/png" href="../../favicon.png">
+    <link rel="stylesheet" href="../../fonts/fonts.css">
+    <link rel="stylesheet" href="../../style.css?v=2.5">
+    <style>
+        /* Width only: .legal-content's top margin is what clears the fixed navbar. */
+        .guide { max-width: 760px; }
+        .guide .kicker { color: var(--text-muted); font-size: 0.85rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 0.4rem; }
+        .guide .lede { font-size: 1.1rem; color: var(--text-secondary); margin-bottom: 1.5rem; }
+        .guide h3 { font-family: var(--font-header); color: var(--text-primary); font-size: 1.1rem; margin: 1.4rem 0 0.5rem; }
+        .guide strong { color: var(--text-primary); }
+        .guide .guide-list { list-style: none; padding: 0; margin: 1.5rem 0 0; }
+        .guide .guide-list li { margin: 0 0 0.75rem; }
+        .guide .guide-list a { display: block; padding: 1rem 1.15rem; border: 1px solid var(--border); border-radius: 12px; text-decoration: none; }
+        .guide .guide-list a span { display: block; color: var(--text-secondary); font-size: 0.95rem; margin-top: 0.2rem; }
+        .guide .guide-toc { border: 1px solid var(--border); border-radius: 12px; padding: 0.9rem 1.15rem; margin: 1rem 0 0.5rem; }
+        .guide .guide-toc h2 { margin: 0 0 0.4rem; font-size: 1rem; }
+        .guide .guide-toc ul { margin: 0; padding-left: 1.1rem; }
+        .guide .guide-toc a { display: inline-block; padding: 0.7rem 0; min-height: 48px; box-sizing: border-box; }
+        .guide h2[id], .guide h3[id] { scroll-margin-top: 110px; }
+        .guide .guide-manual, .guide .guide-related { margin-top: 2.5rem; }
+        .guide .guide-foot { margin-top: 2.5rem; padding-top: 1.25rem; border-top: 1px solid var(--border); color: var(--text-muted); font-size: 0.95rem; }
+        .guide-nav .nav-links { gap: 1.25rem; }
+        /* The site hides nav links on phones (the home page has a menu instead); these stay, as 48px targets. */
+        @media (max-width: 768px) { .guide-nav .nav-links a { display: inline-flex !important; align-items: center; min-height: 48px; } }
+        @media (max-width: 480px) {
+            .guide { margin-left: 16px; margin-right: 16px; padding: 1.5rem 1.1rem; }
+            .guide-nav .logo span { display: none; }
+            /* Three links don't fit beside the logo at 320px with large text; the bean logo already goes home. */
+            .guide-nav .nav-inner { padding-left: 16px; padding-right: 16px; }
+            .guide-nav .nav-links a.guide-nav-home { display: none !important; }
+        }
+    </style>
+</head>
+<body>
+    <nav id="navbar" class="guide-nav">
+        <div class="nav-inner">
+            <a href="../../index.html" class="logo"><img src="../../bean.png" alt="BeanPool" style="width: 44px; height: 44px; object-fit: contain; vertical-align: middle; margin-right: 0.2rem;" /> <span>BeanPool</span></a>
+            <div class="nav-links">
+                <a href="../index.html">Members' guide</a>
+                <a href="../../help.html">Help</a>
+                <a href="../../index.html" class="guide-nav-home">Home</a>
+            </div>
+        </div>
+    </nav>
+
+    <main class="legal-content glass-panel guide">
+        <p class="kicker"><a href="../index.html">Members' guide</a> · <a href="../index.html#talk">대화</a></p>
+        <h1>포럼</h1>
+        <p class="lede">제목과 답글이 있는 주제를 섹션별로 모아 둔, 커뮤니티 멤버를 위한 공간이에요. 포럼이 있는 곳, 글쓰기, 글로벌 커뮤니티에서 새 사람의 첫 주제, 주제 팔로우, 읽을 수 있는 사람을 안내해요.</p>
+        <h2>포럼이 있는 곳</h2>
+        <p>하단 탭에서 <strong>대화</strong>를 탭하세요. 커뮤니티에 포럼이 있으면 <strong>대화</strong> 맨 위에 전환 버튼이 있어요. <strong>대화</strong>와 <strong>포럼</strong>이에요. <strong>대화</strong>에는 전과 같이 메시지와 모임이 있어요. <strong>포럼</strong>이 포럼이에요. 커뮤니티 소유자가 포럼을 꺼 두었거나 서버가 오래된 버전이면 전환 버튼이 없고, <strong>대화</strong>는 늘 보던 모습 그대로예요. 휴대폰과 웹 앱 모두 같아요.</p>
+        <p>소유자가 끄지 않는 한 모든 커뮤니티에 포럼이 있어요. 끄는 곳은 설정의 <strong>핵심 설정</strong>이에요. 끄면 주제는 다시 켤 때까지 보관되고, 멤버에게는 홈에서 이렇게 알려요. &quot;커뮤니티 소유자가 운영 방식을 바꿨어요. 포럼이 꺼졌어요. 주제는 다시 켤 때까지 보관돼요.&quot;</p>
+        <p>휴대폰에서는 <strong>카드 추가</strong>로 홈에 <strong>포럼</strong> 카드를 추가할 수도 있어요. 최신 주제가 보이고 <strong>포럼 열기 ›</strong>가 있어요. 웹 앱에는 아직 포럼 카드가 없어요.</p>
+        <p>이 휴대폰이 글로벌 커뮤니티에도 가입했다면, 다른 각 커뮤니티의 포럼에 <strong>전 세계 포럼 ›</strong>이 보여요. 누르면 글로벌 커뮤니티의 포럼으로 전환돼요. 웹 앱에는 이 줄이 없어요.</p>
+        <h2>섹션과 주제</h2>
+        <p>포럼에는 섹션이 있고, 각 주제는 그중 하나에 들어가요. 맨 위의 <strong>모든 섹션</strong>에서 보여 줄 섹션을 고르거나 전체를 볼 수 있어요. 고정된 주제가 맨 앞에 오고, 그다음은 가장 최근에 답글이 달린 주제예요. 각 주제에는 답글 수가 표시되고, 팔로우하는 주제에 읽지 않은 답글이 있으면 <strong>새 답글</strong>이 붙어요.</p>
+        <p>글로벌 커뮤니티의 포럼에는 처음에 이런 섹션이 있어요. <strong>BeanPool 소식</strong>, <strong>자기소개</strong>, <strong>내 근처에서 커뮤니티 시작하기</strong>, <strong>기술과 사용법</strong>, <strong>BeanPool에 대한 아이디어</strong>예요. <strong>BeanPool 소식</strong>에서는 소유자와 관리자만 주제를 시작할 수 있고, 답글은 누구나 달 수 있어요. 지역 커뮤니티의 포럼에는 처음에 <strong>일반</strong>과 <strong>우리 커뮤니티에 대한 아이디어</strong>가 있어요.</p>
+        <h2>주제 시작하기</h2>
+        <p><strong>＋ 새 주제</strong>를 탭하세요. <strong>섹션</strong>을 고르고, <strong>제목</strong>(최대 100자)과 <strong>무슨 말을 하고 싶으세요?</strong>(최대 5,000자)를 쓰세요. 원하면 &quot;시청 근처&quot;처럼 <strong>장소를 말로 (선택)</strong>(최대 80자)도 쓸 수 있어요. 장소는 말로만 적는 거라서 지도에 핀이 찍히지는 않아요. 사진은 최대 3장까지 추가할 수 있고, 긴 쪽이 최대 800 px로 줄어들어요. 그런 다음 <strong>주제 게시</strong>를 탭하세요.</p>
+        <h2>답글 달기</h2>
+        <p>주제를 열고 맨 아래 <strong>답글 쓰기…</strong>에 최대 3,000자까지 쓴 다음 <strong>보내기</strong>를 탭하세요. 사진 버튼으로 사진을 최대 3장 추가할 수 있어요(웹 앱에서는 <strong>📎</strong>). 답글은 쓴 순서대로 주제 아래에 30개씩 나열돼요. <strong>답글 더 보기</strong>를 누르면 다음 답글이 나와요.</p>
+        <ul>
+            <li><strong>답글 하나에 답하기:</strong> 그 답글의 <strong>⋯</strong>를 탭한 다음 <strong>답장</strong>을 탭하세요. 대화에서처럼 내 답글이 그 답글을 인용해요. <strong>인용 안 함</strong>을 누르면 인용이 사라져요.</li>
+            <li><strong>누군가 언급하기:</strong> <strong>@</strong>와 이름을 입력하세요. 글 하나에 최대 5명까지예요.</li>
+            <li><strong>링크:</strong> 글 안의 웹 주소는 탭할 수 있고, 글 하나에 최대 5개까지예요.</li>
+            <li><strong>휴대폰에서는</strong> 보내지 않은 답글이 인용, 사진과 함께 입력란에 남아 있어서, 다음에 그 주제를 열 때도 그대로 있어요.</li>
+        </ul>
+        <p>멤버는 24시간 동안 주제를 최대 10개, 답글을 최대 100개까지 쓸 수 있어요. 소유자와 관리자는 대신 커뮤니티가 정한 한도가 적용돼요. 삭제한 글도 개수에 포함돼요.</p>
+        <p>포럼에는 음성 메시지가 없어요.</p>
+        <h2>글 메뉴</h2>
+        <p>글의 <strong>⋯</strong>를 탭하면 <strong>답장</strong>, <strong>복사</strong>, <strong>신고</strong>, <strong>차단</strong>과 상대방의 이름이 나오고, 내 글에는 <strong>제거</strong>도 있어요.</p>
+        <ul>
+            <li><strong>제거</strong>는 먼저 물어봐요. &quot;이 게시물을 삭제할까요? 글과 사진이 모두에게서 사라져요.&quot; 그러면 글은 <strong>작성자가 삭제했어요</strong>로 표시돼요.</li>
+            <li>내 주제의 첫 글을 제거하는 경우: 다른 사람이 답글을 달지 않았다면 주제 전체가 사라져요. 답글이 있다면 제목과 첫 글이 사라지고 <strong>삭제된 주제</strong>로 표시되며 닫히지만, 다른 사람의 답글은 남아요.</li>
+            <li>앱에는 아직 <strong>수정</strong>이 없어요. 쓴 글을 바꾸려면 제거한 다음 다시 쓰세요.</li>
+        </ul>
+        <p>주제 맨 위의 <strong>⋯</strong>에는 <strong>이 주제 알림 끄기</strong>와 <strong>이 주제 닫기</strong>가 있어요. 주제는 쓴 사람, 소유자, 관리자가 닫을 수 있어요. 닫힌 주제도 읽을 수 있고, &quot;이 주제는 닫혀 있어서 새 답글을 받지 않아요.&quot;라고 표시돼요.</p>
+        <h2>주제 팔로우하기</h2>
+        <p>주제를 시작하거나 답글을 달면 그 주제를 팔로우하게 돼요. 주제 맨 위의 종으로 읽기만 한 주제를 팔로우할 수 있고(<strong>이 주제 팔로우</strong>), 다시 탭하면 중지돼요(<strong>팔로우 중: 눌러서 중지</strong>). <strong>이 주제 알림 끄기</strong>는 참여 중인 주제를 조용하게 해 줘요.</p>
+        <ul>
+            <li>팔로우하는 주제에 답글이 달리면 종에 한 줄이 생기고 알림이 하나 와요. &quot;팔로우하는 주제에 새 답글이 있어요.&quot; 주제를 열 때까지는 답글이 더 달려도 같은 줄에 합쳐지므로, 활발한 주제 때문에 알림이 넘쳐나지 않아요. 답글 하나가 알리는 사람은 그 주제 팔로워 중 최대 200명이고, 최근에 그 주제에서 활동한 사람이 먼저예요.</li>
+            <li>누군가 나를 언급하면 &quot;포럼에서 언급되었어요.&quot;라고 알려요. 같은 사람에게서는 한 시간에 한 번까지예요.</li>
+            <li>이 알림에는 전용 스위치가 있어요. 알림 설정의 <strong>포럼</strong>(&quot;팔로우하는 주제의 답글, 언급, 첫 주제&quot;)이고, 휴대폰과 웹 앱 모두에 있어요. &quot;알림&quot;을 참고하세요.</li>
+        </ul>
+        <h2>검색하기</h2>
+        <p><strong>포럼 검색</strong>은 입력한 단어가 모두 들어 있는 주제와 답글을 최신순으로 찾아 줘요. 24시간 동안 최대 100번까지 검색할 수 있어요. 검색에는 제거되었거나 숨겨진 글, 첫 확인을 기다리는 주제, 내가 차단한 사람의 글이 보이지 않아요.</p>
+        <h2>글로벌 커뮤니티의 새 사람: 첫 주제</h2>
+        <p>글로벌 커뮤니티에서는 새 계정이 차근차근 시작해요.</p>
+        <ul>
+            <li>바로 답글을 달 수 있어요.</li>
+            <li>첫 주제는 다른 사람에게 보이기 전에 운영자가 살펴볼 때까지 기다려요. 작성 화면에도 이렇게 나와요. &quot;첫 주제는 운영자가 확인한 뒤에 표시돼요.&quot; 최근 20번의 첫 확인으로 계산한, 보통 몇 시간이 걸리는지도 함께 알려 줘요. 기다리는 동안 포럼에는 &quot;첫 주제 '…'이(가) 첫 확인을 기다리고 있어요.&quot;가 표시되고, <strong>철회</strong>로 되돌릴 수 있어요. 한 번에 주제 하나만 기다릴 수 있어요.</li>
+            <li>운영자가 올리면 종에 이렇게 나와요. &quot;첫 주제 '…'이(가) 포럼에 올라갔어요. 이제부터 내 주제는 바로 올라가요.&quot; 올리지 않으면 이유를 알려 주고, 누가 살펴봤는지는 알려 주지 않아요. 30일 안에 아무도 살펴보지 않으면 주제가 돌아오고, 다시 시작할 수 있어요.</li>
+            <li>계정이 새 계정인 동안에는 사진을 그 첫 주제에만 넣을 수 있고, 운영자가 먼저 봐요. 글 속 링크는 일반 글자로 보이고, 누군가를 언급해도 상대에게 알리지 않아요.</li>
+            <li>24시간 동안 주제를 2개, 답글을 10개까지 쓸 수 있어요(12단어로 가입했다면 1개와 5개).</li>
+        </ul>
+        <p>처음 며칠이 지나거나(72시간이 지나고 올라가 있는 글이 3개일 때, 12단어로 가입했다면 7일), 운영자가 내 주제 하나를 올려 주거나, 역할을 받으면 계정은 더 이상 새 계정이 아니에요. 아직 올라가 있는 포럼 글도 그 글 수에 포함돼요. 지역 커뮤니티에는 첫 확인이 없고, 모든 주제가 바로 올라가요.</p>
+        <p>글로벌 커뮤니티의 소유자, 관리자 또는 운영자라면 포럼 맨 위에 숫자가 붙은 <strong>첫 확인 대기 중</strong>이 보여요. 열어서 <strong>네, 올릴게요</strong>를 탭하거나, <strong>아니요</strong>를 탭한 다음 이유(<strong>왜 안 되나요?</strong>)를 고르세요. <strong>스팸 또는 사기</strong>, <strong>불쾌감을 주는 콘텐츠</strong>, <strong>오해를 부르는 내용</strong>, <strong>위험하거나 불법인 내용</strong>, <strong>이 커뮤니티의 규칙에 어긋나요</strong> 중 하나를 고른 뒤 <strong>거절</strong>을 탭하세요.</p>
+        <h2>읽을 수 있는 사람</h2>
+        <ul>
+            <li><strong>지역 커뮤니티의 포럼</strong>은 그 멤버를 위한 곳이에요. 다른 사람은 읽을 수 없어요.</li>
+            <li><strong>글로벌 커뮤니티의 포럼</strong>은 지금은 글로벌 커뮤니티의 멤버가 읽을 수 있어요. 거기에 처음 글을 쓰기 전에 이런 메시지가 나와요. &quot;웹에서 누구나 이 포럼을 읽을 수 있어요. 이름만 보이고, 사진, 지역, 프로필은 보이지 않아요.&quot; <strong>게시</strong>와 <strong>나중에</strong>가 있어요. 포럼의 웹 페이지는 아직 만들어지지 않았어요. 웹 페이지가 생길 때 내가 쓴 글이 뜻하지 않게 공개되는 일이 없도록 지금 알려 드려요. 서버는 내가 이 메시지를 볼 때까지 첫 글을 받지 않아요.</li>
+            <li><strong>1:1 대화처럼 잠겨 있지 않아요.</strong> 마켓과 마찬가지로 커뮤니티의 서버가 글과 사진을 보관하고, 서버를 운영하는 사람들은 읽을 수 있어요. 커뮤니티의 소유자, 관리자, 운영자는 모든 섹션을 읽을 수 있어요.</li>
+            <li>내가 차단한 사람의 글은 보이지 않아요. 열어 둔 그 사람의 주제에는 &quot;{name}님을 차단해서 그 사람의 주제가 더 이상 보이지 않아요.&quot;가 상대 이름과 함께 표시돼요. &quot;멤버 차단하기&quot;를 참고하세요.</li>
+            <li>계정을 삭제하면 내가 쓴 모든 글에서 글과 사진이 사라지고, 각각 <strong>작성자가 삭제했어요</strong>로 표시돼요. &quot;로그아웃 또는 계정 삭제&quot;를 참고하세요.</li>
+        </ul>
+        <h2>글 신고하기</h2>
+        <p>글의 <strong>⋯</strong>를 탭한 다음 <strong>신고</strong>를 탭하세요. &quot;이 커뮤니티의 운영자가 이 게시물과 신고 이유를 볼 수 있어요.&quot; 신고 이유는 다른 곳과 같아요. &quot;문제 신고하기&quot;를 참고하세요.</p>
+        <p>글로벌 커뮤니티에서는 충분한 사람이 신고한 글이 운영자가 살펴볼 때까지 숨겨지고, 다른 사람에게는 <strong>운영자가 살펴보는 동안 숨겨져 있어요</strong>로 보여요. 그런 다음 운영자가 글을 제거해 <strong>운영자가 삭제했어요</strong>로 표시되거나, 다시 보이게 해요. 내 글이라면 단계마다 알려 주고, 제거되면 이유도 알려 줘요. 커뮤니티가 자동 음소거를 쓰는 곳에서는, 30일 안에 운영자에게 글 세 개가 제거된 계정이 음소거돼요. 음소거되는 동안에는 주제를 시작하거나 답글을 달 수 없지만, 자기 글을 제거하거나 닫을 수는 있어요.</p>
+        <h2 class="guide-related">Related</h2>
+        <ul class="guide-list">
+            <li><a href="messages.html"><strong>메시지</strong><span>대화 시작, 사진 전송, 답장, 반응, 수정, 삭제, 알림 끄기와 대화 보호 안내예요.</span></a></li>
+            <li><a href="notifications.html"><strong>알림</strong><span>휴대폰으로 받을 알림과 행사 미리림 시점을 선택하세요.</span></a></li>
+            <li><a href="reporting.html"><strong>문제 신고하기</strong><span>게시글, 행사, 동향 게시물, 프로젝트나 기업에 관해 커뮤니티 중재자에게 알리세요.</span></a></li>
+            <li><a href="blocking.html"><strong>멤버 차단하기</strong><span>특정 멤버의 게시글과 메시지를 숨기고, 나중에 차단을 해제하는 방법이에요.</span></a></li>
+            <li><a href="global-community-limits.html"><strong>글로벌 커뮤니티의 제한</strong><span>글로벌 커뮤니티는 무료이며 유지 비용을 줄이기 위한 몇 가지 제한이 있어요. 게시글은 마지막 수정 후 90일 뒤 보관돼요. 사진은 최대 5장, 휴대폰에는 가장 가까운 게시글 500개가 보관되며, 관심 장소는 3곳까지 지정할 수 있어요.</span></a></li>
+            <li><a href="what-the-admins-can-see.html"><strong>관리자가 볼 수 있는 정보</strong><span>관리자가 명단을 관리하는 커뮤니티에서: 나에 대해 보관되는 정보, 열람 권한자, 서버 보관 내용 및 확인 완료의 의미예요.</span></a></li>
+            <li><a href="voice-messages.html"><strong>음성 메시지</strong><span>글자를 입력하는 대신 메시지를 녹음해서 1:1 대화나 모임의 잠긴 대화에서 보낼 수 있어요. 보낼 수 있는 곳, 듣기, 서버가 보관하는 기간, 비공개로 남는 내용을 안내해요.</span></a></li>
+        </ul>
+        <p class="guide-foot">The same guide is in the BeanPool app, and works there without a connection: open Settings, then "Help &amp; how it works" under BeanPool. Every other rule, guide and manual is in the <a href="../../help.html">Help Centre</a>. Guide version 9.</p>
+    </main>
+</body>
+</html>

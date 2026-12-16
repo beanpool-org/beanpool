@@ -187,6 +187,20 @@ export interface SampleInvite {
     usedDaysAgo?: number;
 }
 
+/**
+ * One page of Local knowledge (knowledge.ts), as Learn's row and page draw it: no source (a sample carries no link), no
+ * writer's name, nothing a screen could open outside the preview. `topic` is a KNOWLEDGE_TOPICS id.
+ */
+export interface SampleKnowledge {
+    id: string;
+    title: WordKey;
+    body: WordKey;
+    topic: 'emergencies' | 'local-services' | 'getting-around';
+    place: WordKey | null;
+    helped: number;
+    checkedDaysAgo: number;
+}
+
 export interface SampleTreeMember {
     id: string;
     who: WordKey;
@@ -210,8 +224,9 @@ export interface SampleCommunity {
     level: number;
     levels: number;
     /**
-     * The trust behind the level, as a Levels card shows it ("Level 2 of 4 · 200 trust"): the credit that backs the floor
-     * (CREDIT_BASE_FLOOR − floor), all of it earned by trading here, so it sits in level 2's band of TIER_LEVELS.
+     * The trust behind the level, as a Levels card counts it ("+200 trust" in what builds it): the credit that backs the
+     * floor (CREDIT_BASE_FLOOR − floor), all of it earned by trading here, so it sits in level 2's band of TIER_LEVELS. The
+     * card's level line says the credit line itself ("Level 2 of 4 · credit line 200 Beans").
      */
     trust: number;
     /** The value traded that earned it (earnedCreditFromValue(valueTraded) === trust): "What builds your trust". */
@@ -235,6 +250,8 @@ export interface SampleCommunity {
     invites: readonly SampleInvite[];
     /** Who came in through whom: the member, and the two they brought in. */
     inviteTree: SampleTreeMember;
+    /** Three pages of Local knowledge, one per topic, for Learn's preview on the global community (amended §2.9). */
+    knowledge: readonly SampleKnowledge[];
     /** The Commons pool, in Beans. */
     pool: number;
 }
@@ -388,16 +405,47 @@ export const SAMPLE_COMMUNITY: SampleCommunity = deepFreeze({
         ],
     },
     pool: 640,
+    knowledge: [
+        {
+            id: 'sample-know-flood',
+            title: word('Who to call when the creek floods the road'),
+            body: word('Call the council roads line first, and emergency services if anyone is in danger; the low bridge goes under first.'),
+            topic: 'emergencies',
+            place: word('The low bridge by the creek'),
+            helped: 14,
+            checkedDaysAgo: 20,
+        },
+        {
+            id: 'sample-know-tip',
+            title: word('How recycling works at the tip'),
+            body: word('Bring glass, cans and paper sorted into their own boxes; green waste is free on the first weekend of the month, and paint and batteries go in the shed by the gate.'),
+            topic: 'local-services',
+            place: word('The tip on the quarry road'),
+            helped: 9,
+            checkedDaysAgo: 45,
+        },
+        {
+            id: 'sample-know-bus',
+            title: word('Getting to town without a car'),
+            body: word('The valley bus leaves the shop at 8 and at 1 on weekdays and comes back at 12 and at 5; neighbours going to town often offer a lift.'),
+            topic: 'getting-around',
+            place: null,
+            helped: 6,
+            checkedDaysAgo: 70,
+        },
+    ],
 });
 
 const DAY_MS = 24 * 60 * 60 * 1000;
 const at = (now: number, days: number) => new Date(now + days * DAY_MS).toISOString();
+/** The sample's figures are written in Beans; a node's answer carries whole hundredths (`*_c`, hundredths.ts). */
+const toC = (beans: number) => Math.round(beans * 100);
 
 /** A card as the Commons list reads it: the fields both apps' card and page use. */
 export interface SampleEnterpriseCard {
-    publicKey: string; name: string; avatar: null; avatarUrl: null; balance: number; creditLine: number;
-    liveOffers: number; earnedSurplus: number; workingCapitalCeiling: number | null; purpose: string; goalAmount: number;
-    currentAmount: number | null; deadlineAt: string | null; lifecycle: string; status: string; paused: boolean;
+    publicKey: string; name: string; avatar: null; avatarUrl: null; balance_c: number; creditLine_c: number;
+    liveOffers: number; earnedSurplus_c: number; workingCapitalCeiling_c: number | null; purpose: string; goalAmount_c: number;
+    currentAmount_c: number | null; deadlineAt: string | null; lifecycle: string; status: string; paused: boolean;
     keepers: Array<{ pubkey: string; publicKey: string; callsign: string; role: string }>;
 }
 
@@ -418,14 +466,14 @@ export function sampleEnterpriseCards(now = Date.now()): [SampleEnterpriseCard, 
     return [
         {
             publicKey: e.id, name: t(e.name), avatar: null, avatarUrl: null,
-            balance: e.balance, creditLine: e.creditLine, liveOffers: e.liveOffers, earnedSurplus: e.earnedSurplus,
-            workingCapitalCeiling: e.capitalCeiling, purpose: t(e.what), goalAmount: 0, currentAmount: null, deadlineAt: null,
+            balance_c: toC(e.balance), creditLine_c: toC(e.creditLine), liveOffers: e.liveOffers, earnedSurplus_c: toC(e.earnedSurplus),
+            workingCapitalCeiling_c: e.capitalCeiling === null ? null : toC(e.capitalCeiling), purpose: t(e.what), goalAmount_c: 0, currentAmount_c: null, deadlineAt: null,
             lifecycle: 'ongoing', status: e.lifecycle.status, paused: false, keepers: sampleKeepers(e.keepers),
         },
         {
             publicKey: p.id, name: t(p.title), avatar: null, avatarUrl: null,
-            balance: p.pledged, creditLine: 0, liveOffers: 0, earnedSurplus: 0, workingCapitalCeiling: null, purpose: t(p.what),
-            goalAmount: p.goal, currentAmount: p.pledged, deadlineAt: at(now, p.daysToGo), lifecycle: 'bounded', status: 'active',
+            balance_c: toC(p.pledged), creditLine_c: 0, liveOffers: 0, earnedSurplus_c: 0, workingCapitalCeiling_c: null, purpose: t(p.what),
+            goalAmount_c: toC(p.goal), currentAmount_c: toC(p.pledged), deadlineAt: at(now, p.daysToGo), lifecycle: 'bounded', status: 'active',
             paused: false, keepers: sampleKeepers(1),
         },
     ];
@@ -436,7 +484,7 @@ const isSampleProject = (id: string | undefined) => id === SAMPLE_COMMUNITY.proj
 
 /** Its recent activity as the page lists it: the P&L's rows, newest first. */
 function sampleFlow(rows: readonly SamplePnlRow[], now: number) {
-    return rows.map(r => ({ id: r.id, memo: t(r.what), amount: Math.abs(r.amount), incoming: r.amount > 0, timestamp: at(now, -r.daysAgo) }));
+    return rows.map(r => ({ id: r.id, memo: t(r.what), amount_c: toC(Math.abs(r.amount)), incoming: r.amount > 0, timestamp: at(now, -r.daysAgo) }));
 }
 
 /** One enterprise or project as the enterprise page reads it (GET /api/treasury/:key): the project's for its id, else the Bakery's. */
@@ -449,7 +497,7 @@ export function sampleEnterpriseDetail(id: string | undefined, now = Date.now())
     const e = SAMPLE_COMMUNITY.enterprises[0];
     return {
         ...enterprise, id: e.id, description: enterprise.purpose,
-        posts: e.listings.map(l => ({ id: l.id, title: t(l.title), type: l.type, credits: l.price, price: l.price, description: '', repeatable: true })),
+        posts: e.listings.map(l => ({ id: l.id, title: t(l.title), type: l.type, price_c: toC(l.price), description: '', repeatable: true })),
         flow: sampleFlow(e.pnl.rows, now), pendingBids: [], activeDeals: [], deferredClaims: [],
     };
 }
@@ -463,22 +511,23 @@ export function sampleEnterpriseLedger(id: string | undefined, now = Date.now())
     const project = isSampleProject(id);
     const e = SAMPLE_COMMUNITY.enterprises[0];
     const p = SAMPLE_COMMUNITY.projects[0];
-    const rows = project ? p.rows : e.pnl.rows;
-    const balance = project ? p.pledged : e.balance;
+    // Every figure whole hundredths, as the node answers (amount_c, fee_c; the totals and running balances in hundredths).
+    const rows = (project ? p.rows : e.pnl.rows).map(r => ({ ...r, amount: toC(r.amount) }));
+    const balance = toC(project ? p.pledged : e.balance);
     const cameIn = rows.filter(r => r.amount > 0).reduce((n, r) => n + r.amount, 0);
     const wentOut = rows.filter(r => r.amount < 0).reduce((n, r) => n - r.amount, 0);
     let running = balance;
     const entries = rows.map(r => {
         const entry = {
             id: r.id, timestamp: at(now, -r.daysAgo), direction: (r.amount > 0 ? 'income' : 'spend') as 'income' | 'spend',
-            amount: Math.abs(r.amount), fee: 0, netAmount: r.amount, counterparty: 'sample-member-neighbour',
+            amount_c: Math.abs(r.amount), fee_c: 0, netAmount: r.amount, counterparty: 'sample-member-neighbour',
             counterpartyName: t('a neighbour'), memo: t(r.what), runningBalance: running, authSigner: null,
         };
         running -= r.amount;
         return entry;
     }).reverse();
     return {
-        enterprise: { publicKey: project ? p.id : e.id, name: project ? t(p.title) : t(e.name), purpose: project ? t(p.what) : t(e.what), status: project ? 'active' : e.lifecycle.status, paused: false, balance },
+        enterprise: { publicKey: project ? p.id : e.id, name: project ? t(p.title) : t(e.name), purpose: project ? t(p.what) : t(e.what), status: project ? 'active' : e.lifecycle.status, paused: false, balance_c: balance },
         period: { since: null, until: null },
         summary: { totalIncome: cameIn, totalSpend: wentOut, netChange: cameIn - wentOut, startingBalance: running, endingBalance: balance, transactionCount: rows.length },
         entries,

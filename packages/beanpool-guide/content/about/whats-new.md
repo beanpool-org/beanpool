@@ -5,15 +5,72 @@ summary: What changed in the app, in plain words.
 related: home, the-bean, how-it-works, rules, faq, communities
 ---
 
+## Credit someone gave you
+
+On the phone you get these with an up-to-date app; in a web browser, when your community's server is updated.
+
+- **Your first Offer opens it.** Credit a voucher, another member or your community gave you is yours to use once you share one Offer, any Offer, and small is fine. After that it stays open. See "Credit someone gave you".
+- **A card on Home** names who gave it, with ideas for a first Offer that open the form with words already in it.
+- **The Beans you hold are always yours.** You can take up an Offer with them, and post a Need they cover, before your first Offer.
+- **The giver hears.** When you share your first Offer, the people who gave you credit get a short note with its title, never your Beans.
+
+## A short week, and bills
+
+On the phone you get these with an up-to-date app; in a web browser, when your community's server is updated.
+
+- **A short week.** One week or month of a standing deal can cost less, from 0 Beans up. The provider taps **Lower next week…**, or the payer taps **Ask to pay less next week…** and the provider says yes or no. A lowered week counts as paid in full in the app, and the week after is the full price again. See "Standing deals".
+- **Pricing by the week.** "Standing deals" now says what a weekly price asks of the person paying, and how to set one they can keep up.
+- **A bill with an invite.** On **Invites**, **Add a bill for them (optional)** sends a bill with the invite, for the person to pay in Beans once they have joined. A bill never pays itself: nothing is ever taken by itself. Seeing and paying bills in the app is coming soon. See "Bills".
+
+## BeanPool on a computer
+
+On the phone you get this with an up-to-date app; in a web browser, when your community's server is updated.
+
+- **Open your community's address in a browser.** BeanPool on a computer is the web app, and it's the same account. There is no separate desktop app. See "Using BeanPool in a web browser".
+- **Use BeanPool on a computer: it's in Settings.** The phone's **Settings** has **Use BeanPool on a computer** with your community's address, **Copy** and **Share**. In the web app, **Settings** → **BeanPool** says **BeanPool works in any browser**, with the address and **Copy**.
+
+## Credit on the People list
+
+On the phone you get these with an up-to-date app; in a web browser, when your community's server is updated. The first three are for the people who give credit here: the owners, admins and vouchers. Other members see no new switch, and their app never asks.
+
+- **Show credit.** In **People**, under **Community**, a switch shows each person's credit line, how much of it they can use now, their balance with its sign, and their credit risk. People with no credit yet come first. See "People and friends".
+- **Give credit.** One button on each row opens a sheet to vouch, confirm someone as known (owners and admins) or raise a known floor (owners and admins), then **Next ›** opens the next person.
+- **Vouchers' budgets.** Owners and the credit committee see each voucher's budget, a flag when one is running low (under 100 Beans left) and a one-tap **Top up**. A voucher can tap **Ask for more**, once a week.
+- **Credit risk: what it reads.** One word with its reasons, and a page that says how it is worked out and how it can be gamed.
+- **What people who give credit see.** On your own Ledger you can read what they see about you.
+- **Every look is recorded.** The owners, admins and vouchers can see your balance and your credit line, and the owners and admins can read who looked, for 12 months. The join screen and "How this community works" say so. See "What the admins can see".
+
+## Classic, Light and Dark
+
+On the phone you get these with an up-to-date app; in a web browser, when your community's server is updated.
+
+- **One list in Settings.** Under **Appearance**: **Same as phone**, **Classic**, **Light** and **Dark**. You choose one and it changes at once. See "Classic, Light and Dark".
+- **Classic is how BeanPool starts.** It is the dark look you may know, with olive green, and it is now the starting look on the phone as well as in the web app. A phone or browser that already has a choice keeps it, and the phone app used to start light.
+- **Dark is new.** Charcoal and blue, always dark.
+- **Yours, on each device.** The choice stays on your phone or in your browser, the same in every community. It is not sent to your community's server.
+
+## The Market in one order
+
+On the phone you get these with an up-to-date app; in a web browser, when your community's server is updated.
+
+- **Newest first, the same on the phone and the web.** The Market lists posts newest first under **Today**, **Yesterday**, **This Week** and **Older Listings**, by the day each was listed. The headings **Upcoming events**, **Polls** and **Nearest first** are gone.
+- **An event comes back once.** The day before it starts, an event is listed again under **Today**. A poll does the same the day before it closes. Then they sink like any other post.
+- **Two places a day.** A person's third post of a day, and any after it, come after everyone else's from that day.
+- **Editing a post does not move it up.** To be seen again, post again.
+- **On the global community**, the Market shows the newest within 250 km of your area, each post with how far away it is. A line above the list says so. The phone no longer needs your location for it. In the web app the same goes for a **Distance** you pick.
+- **Not changed:** posts an owner pinned stay at the top, **Events** still lists the soonest first, and a search finds what best matches your words. See "Browsing the market".
+
 ## Where your sign-in's copy is kept
 
 On the phone you get these with an up-to-date app; in a web browser, when your community's server is updated.
 
-- **Said where it is made.** When you link Google, Apple or Facebook in the phone app, or join with one, **Safety Backup** and **Account Protection** now say, under **A sign-in you link**, that BeanPool's key vault, a small server in Iceland, keeps a locked copy of your key and 12 words for it, and who can open that copy, with the whole answer under **Who can open it**. See "Getting your account back".
+BeanPool's key vault is not running yet. Until it is, a sign-in you link in the phone app keeps its copy on your community's own server, and the app says so. What this section says about the key vault comes when it is live, and "Getting your account back" will say so.
+
+- **Said where it is made.** When you link Google, Apple or Facebook in the phone app, or join with one, **Safety Backup** and **Account Protection** now say, under **A sign-in you link**, where a locked copy of your key and 12 words is kept for it, and who can open that copy, with the whole answer under **Who can open it**. See "Getting your account back".
 - **Your 12 words first.** **Account Protection** lists **Your 12 words** first, then **A sign-in you link**.
 - **In a web browser.** **Safety Backup** and Settings say whether the community's server keeps a copy of your account: on the global community it does, for a sign-in you joined with. The web app never uses BeanPool's key vault.
-- **Where your account can be brought back from.** In **Account Protection**, a new screen lists every copy of your account your phone can find, at the key vault (with the day each was made) and at your communities' servers, with **Remove** next to each and **Remove everything**. Before the last one goes, it asks **Show my 12 words first?**. The web app's Settings lists the copy that community's server keeps. See "Getting your account back".
-- **Your community chooses where copies go.** Its owners can keep members' copies at BeanPool's key vault, on the community's own server, or nowhere. The app follows the choice when you link a sign-in, and a card on **Home** tells you when it changes. A copy you already have stays yours. See "Getting your account back".
+- **Where your account can be brought back from.** In **Account Protection**, a new screen lists every copy of your account your phone can find, at your communities' servers and, once it is live, at the key vault (with the day each was made), with **Remove** next to each and **Remove everything**. Before the last one goes, it asks **Show my 12 words first?**. The web app's Settings lists the copy that community's server keeps. See "Getting your account back".
+- **Your community chooses where copies go.** Its owners can keep members' copies at BeanPool's key vault, on the community's own server, or nowhere. The key vault isn't running yet: until it is, copies meant for it stay on the community's server. The app follows the choice when you link a sign-in, and a card on **Home** tells you when it changes. A copy you already have stays yours. See "Getting your account back".
 
 ## The global community, near you
 
@@ -24,7 +81,7 @@ You get these when the global community's server is updated. On the phone they n
 - **Your area.** In the web app, joining the global community has one more step after your photo: **Roughly where are you?** On the phone it is asked when you join with an account you already have; a new phone account sets it later in Settings, under **Your area**. In that step, tap **Use my location**, **Type a town or suburb**, or **Skip for now**. It is kept to about 10 km, never your exact spot. Change or clear it in Settings, under **Your area**. See "Your area".
 - **No area, no problem.** Without one you see the newest listings from everywhere, and a line above the Market says so. On the phone, tap it to set your area.
 - **New listings near you.** They come in as they are posted. Ones far away no longer reach your phone.
-- **In the web app**, the Market and the Map start from your area, or from a place you pick with **Distance**: nearest first, each listing with how far away it is. See "Finding things near you".
+- **In the web app**, the Market and the Map start from your area, or from a place you pick with **Distance**: each listing with how far away it is. The Map shows the nearest first. The Market lists the newest first, as "The Market in one order", above, says. See "Finding things near you".
 - **Polls** have no place of their own, so each is shown at the area of the member who made it.
 - **Type your town.** On the global community, **Find your community** on Home no longer needs your location: tap **or type your town** and pick your town. Only a rough point is kept. See "Finding a community near you".
 - **Posting without a price.** On the global community the post form asks for no price, because Beans live in local communities. In the web app, **Post Offer** and **Post Need** now work without one. A local community still asks for a price.
@@ -43,7 +100,7 @@ You get these when the global community's server is updated. On the phone they n
 
 These changes live on your community's server. You get them when your community's server is updated. The Poll choice needs an up-to-date app.
 
-- **Your balance and trades are yours.** Nobody else in your community can read your balance or your history. A trade shows only its two people, on the community activity too. A vote on removing a member shows that member's balance to the people who can vote in it, and nowhere else.
+- **Your trades are yours.** Members who don't give credit can't read your balance or your history. The people who give credit (the owners, admins and vouchers) can see your balance and your credit line, never your history, and each look is recorded: see "What the admins can see". A trade shows only its two people, on the community activity too. A vote on removing a member shows that member's balance to the people who can vote in it, and nowhere else.
 - **Listings are for members.** Someone who has not joined can't see your community's listings or their photos. They are shown the way to the global community instead, where anyone can look around.
 - **Anonymous polls.** Polls show only the totals, unless the person who starts one makes it an **Open vote**.
 - **Enterprises' books.** Everyone still sees an enterprise's amounts. Who paid it, and the note, only its keepers and that member see.

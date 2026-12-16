@@ -14,10 +14,11 @@ describe('HomeScreen Component', () => {
         onCreateEnterprise: vi.fn(),
         onDownloadBackup: vi.fn().mockResolvedValue(undefined),
         onRunLedgerAudit: vi.fn().mockResolvedValue(undefined),
-        auditState: { running: false, result: { ok: true, drift: 0, sumBalances: 100 } },
+        // The audit's figures are whole hundredths of a Bean (engine audit.ts runConservationCheck).
+        auditState: { running: false, result: { ok: true, drift: 0, sumBalances: 10000 } },
     };
 
-    it('renders 0 enterprises and 0.0 circulation beans on cold start / empty node data', () => {
+    it('renders 0 enterprises and 0 circulation beans on cold start / empty node data', () => {
         // A cold-start node's real answer: no members yet, and trade totals of zero (every node sends tradeTotals). A 0
         // here is the node's; a payload without the field is "couldn't load" (below), never 0.
         render(<HomeScreen {...defaultProps} nodeData={{ members: [], tradeTotals: { deals: 0, volume: 0, cancelled: 0 } }} />);
@@ -26,9 +27,9 @@ describe('HomeScreen Component', () => {
         const enterpriseCard = screen.getByRole('button', { name: /Shared Enterprises/i });
         expect(enterpriseCard).toHaveTextContent('0');
 
-        // Circulation card should render 0.0 beans
+        // Circulation card should render 0 beans (a whole figure has no decimals: formatHundredths)
         const circulationCard = screen.getByRole('button', { name: /Circulation/i });
-        expect(circulationCard).toHaveTextContent('0.0 beans');
+        expect(circulationCard).toHaveTextContent('0 beans');
     });
 
     it('derives enterprises count and circulation volume dynamically from nodeData', () => {
@@ -42,7 +43,8 @@ describe('HomeScreen Component', () => {
                 'pk-user1': { posts: 1, messages: 2 },
                 'pk-corp1': { posts: 4, messages: 0 },
             },
-            tradeTotals: { deals: 3, volume: 50.4, cancelled: 0 },
+            // The volume is whole hundredths (getTradeTotals sums amount_c): 5040 is 50.40 Beans.
+            tradeTotals: { deals: 3, volume: 5040, cancelled: 0 },
         };
 
         render(<HomeScreen {...defaultProps} nodeData={mockNodeData} />);
@@ -53,7 +55,7 @@ describe('HomeScreen Component', () => {
 
         // The community's completed volume, from its trade totals (member stats carry no trades)
         const circulationCard = screen.getByRole('button', { name: /Circulation/i });
-        expect(circulationCard).toHaveTextContent('50.4 beans');
+        expect(circulationCard).toHaveTextContent('50.40 beans');
     });
 
     it('renders plain-language reassurance card on clean recovery after unclean shutdown', async () => {
@@ -130,6 +132,49 @@ describe('HomeScreen Component', () => {
         expect(screen.getByRole('button', { name: /^1 person asked to join/ })).toBeInTheDocument();
         rerender(<HomeScreen {...defaultProps} onNavigate={onNavigate} nodeData={{ members: [], reportCount: 0, escrowDisputesCount: 0, knockCount: 0 }} />);
         expect(screen.queryByRole('button', { name: /asked to join/ })).toBeNull();
+    });
+
+    it('shows a plain Home line for waiting Local knowledge drafts (count only, no button, owners/admins only)', () => {
+        const key = 'a'.repeat(64);
+        const { rerender } = render(
+            <HomeScreen
+                {...defaultProps}
+                viewer={{ kind: 'key', memberPubkey: key, role: 'owner' }}
+                nodeData={{ members: [], reportCount: 0, escrowDisputesCount: 0, knowledgeDraftCount: 9 }}
+            />,
+        );
+        const line = screen.getByTestId('home-knowledge-drafts-line');
+        expect(line.tagName).toBe('P');
+        expect(line).toHaveTextContent('9 Local knowledge drafts to check. Answer them in the BeanPool app, on Learn.');
+        expect(screen.queryByRole('button', { name: /Local knowledge/ })).toBeNull();
+        expect(screen.queryByRole('link', { name: /Local knowledge/ })).toBeNull();
+
+        rerender(
+            <HomeScreen
+                {...defaultProps}
+                viewer={{ kind: 'key', memberPubkey: key, role: 'admin' }}
+                nodeData={{ members: [], reportCount: 0, escrowDisputesCount: 0, knowledgeDraftCount: 1 }}
+            />,
+        );
+        expect(screen.getByTestId('home-knowledge-drafts-line')).toHaveTextContent('1 Local knowledge draft to check. Answer it in the BeanPool app, on Learn.');
+
+        rerender(
+            <HomeScreen
+                {...defaultProps}
+                viewer={{ kind: 'key', memberPubkey: key, role: 'moderator' }}
+                nodeData={{ members: [], reportCount: 0, escrowDisputesCount: 0, knowledgeDraftCount: 9 }}
+            />,
+        );
+        expect(screen.queryByTestId('home-knowledge-drafts-line')).toBeNull();
+
+        rerender(
+            <HomeScreen
+                {...defaultProps}
+                viewer={{ kind: 'key', memberPubkey: key, role: 'owner' }}
+                nodeData={{ members: [], reportCount: 0, escrowDisputesCount: 0, knowledgeDraftCount: 0 }}
+            />,
+        );
+        expect(screen.queryByTestId('home-knowledge-drafts-line')).toBeNull();
     });
 
     it('resets shutdownDismissed state when active node communityName or diagnostic status changes', async () => {
@@ -232,7 +277,8 @@ describe('HomeScreen Component', () => {
     describe("the server's alerts and figures that didn't load (Marty, 19 Oct: 'This server has alerts: 1' on the phone, 'All clear' and 0 members here)", () => {
         const loaded = {
             members: [{ publicKey: 'a', isTreasury: false }, { publicKey: 'b', isTreasury: false }, { publicKey: 'c', isTreasury: true }],
-            reportCount: 0, escrowDisputesCount: 0, tradeTotals: { deals: 2, volume: 12.5, cancelled: 0 }, commonsBalance: 40.25,
+            // Whole hundredths of a Bean, as /admin/data sends both (getTradeTotals, getCommonsBalance).
+            reportCount: 0, escrowDisputesCount: 0, tradeTotals: { deals: 2, volume: 1250, cancelled: 0 }, commonsBalance: 4025,
         };
         const alertItems = [
             { key: 'backups.none', title: 'backups stay on this server', priority: 2, since: 1, detail: 'Backups stay on this server: no destination and no recovery code.' },
@@ -306,9 +352,10 @@ describe('HomeScreen Component', () => {
         });
 
         it("the Commons pool is the node's pot, not the ledger audit's sum of balances", () => {
-            render(<HomeScreen {...defaultProps} auditState={{ running: false, result: { ok: true, drift: 0, sumBalances: -9.82 } }} nodeData={loaded} diag={diagWith({ count: 0, items: [] })} />);
+            render(<HomeScreen {...defaultProps} auditState={{ running: false, result: { ok: true, drift: 0, sumBalances: -982 } }} nodeData={loaded} diag={diagWith({ count: 0, items: [] })} />);
             const pool = screen.getByTestId('home-figure-pool');
-            expect(pool).toHaveTextContent('40.3 beans');
+            // Exact, to the cent: 4025 is 40.25 Beans (never 40.3, never 4,025).
+            expect(pool).toHaveTextContent('40.25 beans');
             expect(pool).not.toHaveTextContent('9.8');
         });
 
@@ -316,7 +363,7 @@ describe('HomeScreen Component', () => {
             const onNavigate = vi.fn();
             render(<HomeScreen {...defaultProps} onNavigate={onNavigate} nodeData={loaded} diag={diagWith({ count: 0, items: [] })} />);
             fireEvent.click(screen.getByTestId('home-figure-pool'));
-            // The Pool sub-tab still shows a fixed "240.0 beans" and "0.0 drift" (EconomySection), next to the real pot here.
+            // The Pool sub-tab's drift tile is still fixed text (EconomySection), so the card opens Shared Projects & Economy.
             expect(onNavigate).toHaveBeenCalledWith('economy');
         });
 
@@ -333,23 +380,34 @@ describe('HomeScreen Component', () => {
         });
     });
 
-    describe('How this community works card', () => {
-        it('renders the one-line summary matching shape settings and navigates to shape on click', () => {
+    describe('Core settings card and the Action required item', () => {
+        const baseShape = (core: any): any => ({
+            standby: false,
+            settings: { join: { value: 'members' }, beans: { value: true }, decisions: { value: true }, knocks: { value: true } },
+            ...(core === undefined ? {} : { core }),
+        });
+        const UNLOCKED = { settings: [], lock: null, place: { needed: true, set: true } };
+        const LOCKED = { settings: [], lock: { at: '2026-11-03T10:00:00.000Z', by: 'k', byCallsign: 'ada' }, place: { needed: true, set: true } };
+        const read = { members: [{ publicKey: 'a', isTreasury: false }], reportCount: 0, escrowDisputesCount: 0, tradeTotals: { deals: 0, volume: 0, cancelled: 0 }, commonsBalance: 0 };
+        const diag: any = { activeWsConnections: 1, dbSizeBytes: 1, walSizeBytes: 0, serverAlerts: { count: 0, items: [] } };
+        const OWNER = { kind: 'key', memberPubkey: 'o', role: 'owner' } as const;
+        const ADMIN = { kind: 'key', memberPubkey: 'a', role: 'admin' } as const;
+
+        it('renders the one-line summary and navigates to Core settings on click', () => {
             const onNavigate = vi.fn();
-            const shape: any = {
-                settings: {
-                    join: { value: 'members' },
-                    beans: { value: true },
-                    decisions: { value: true },
-                    knocks: { value: true },
-                },
-            };
-            render(<HomeScreen {...defaultProps} onNavigate={onNavigate} shape={shape} />);
+            render(<HomeScreen {...defaultProps} onNavigate={onNavigate} shape={baseShape(LOCKED)} />);
             const card = screen.getByTestId('home-community-shape-card');
-            expect(card).toBeInTheDocument();
-            expect(card).toHaveTextContent('🧭 How this community works · any member invites · Beans on · votes on · requests to join on · Change ›');
+            expect(card).toHaveTextContent('🧭 Core settings · any member invites · Beans on · votes on · locked 3 Nov ›');
             fireEvent.click(card);
             expect(onNavigate).toHaveBeenCalledWith('shape');
+        });
+
+        it('says not confirmed yet while there is no lock, and nothing about a lock on a server from before them', () => {
+            const { unmount } = render(<HomeScreen {...defaultProps} shape={baseShape(UNLOCKED)} />);
+            expect(screen.getByTestId('home-community-shape-card')).toHaveTextContent('🧭 Core settings · any member invites · Beans on · votes on · not confirmed yet ›');
+            unmount();
+            render(<HomeScreen {...defaultProps} shape={baseShape(undefined)} />);
+            expect(screen.getByTestId('home-community-shape-card')).toHaveTextContent('🧭 Core settings · any member invites · Beans on · votes on ›');
         });
 
         it('an answer without the settings (an older node, an error body) draws no line and Home still renders', () => {
@@ -359,6 +417,51 @@ describe('HomeScreen Component', () => {
                 expect(screen.getByText('Action Required')).toBeInTheDocument();
                 unmount();
             }
+        });
+
+        it('an owner is offered the walkthrough: one setting a line, five minutes, and All clear stays hidden', () => {
+            const onNavigate = vi.fn();
+            render(<HomeScreen {...defaultProps} viewer={OWNER} nodeData={read as any} diag={diag} onNavigate={onNavigate} shape={baseShape(UNLOCKED)} />);
+            const panel = screen.getByTestId('home-action-required');
+            expect(panel).toHaveTextContent('Core settings not confirmed yet · six settings, about five minutes ›');
+            expect(panel).not.toHaveTextContent(/All clear/);
+            fireEvent.click(screen.getByRole('button', { name: /Core settings not confirmed yet/ }));
+            expect(onNavigate).toHaveBeenCalledWith('shape', 'walk', undefined);
+        });
+
+        it('with members it counts them and opens the review', () => {
+            const onNavigate = vi.fn();
+            const withMembers = { ...read, members: [{ publicKey: 'a', isTreasury: false }, { publicKey: 'b', isTreasury: false }, { publicKey: 'c', isTreasury: false }, { publicKey: 'e', isTreasury: true }] };
+            render(<HomeScreen {...defaultProps} viewer={OWNER} nodeData={withMembers as any} diag={diag} onNavigate={onNavigate} shape={baseShape(UNLOCKED)} />);
+            expect(screen.getByTestId('home-action-required')).toHaveTextContent('3 members joined under core settings nobody confirmed yet · confirm and lock them ›');
+            fireEvent.click(screen.getByRole('button', { name: /3 members joined under core settings/ }));
+            expect(onNavigate).toHaveBeenCalledWith('shape', 'review', undefined);
+        });
+
+        it('an owner-token viewer is offered it too', () => {
+            render(<HomeScreen {...defaultProps} viewer={{ kind: 'token' }} nodeData={read as any} diag={diag} shape={baseShape(UNLOCKED)} />);
+            expect(screen.getByRole('button', { name: /Core settings not confirmed yet/ })).toBeInTheDocument();
+        });
+
+        it('an admin gets a grey line and no button; All clear is hidden', () => {
+            render(<HomeScreen {...defaultProps} viewer={ADMIN} nodeData={read as any} diag={diag} shape={baseShape(UNLOCKED)} />);
+            expect(screen.getByTestId('home-core-admin-line')).toHaveTextContent("The owners haven't confirmed the core settings yet. You can read them and advise.");
+            expect(screen.queryByRole('button', { name: /Core settings not confirmed yet/ })).toBeNull();
+            expect(screen.getByTestId('home-action-required')).not.toHaveTextContent(/All clear/);
+        });
+
+        it('once locked the item is gone and All clear returns; a server from before them shows no item', () => {
+            const { unmount } = render(<HomeScreen {...defaultProps} viewer={OWNER} nodeData={read as any} diag={diag} shape={baseShape(LOCKED)} />);
+            expect(screen.queryByRole('button', { name: /Core settings not confirmed yet/ })).toBeNull();
+            expect(screen.getByText(/All clear/)).toBeInTheDocument();
+            unmount();
+            render(<HomeScreen {...defaultProps} viewer={OWNER} nodeData={read as any} diag={diag} shape={baseShape(undefined)} />);
+            expect(screen.queryByRole('button', { name: /Core settings not confirmed yet/ })).toBeNull();
+        });
+
+        it('a standby is told nothing: the main server confirms', () => {
+            render(<HomeScreen {...defaultProps} viewer={OWNER} nodeData={read as any} diag={diag} shape={{ ...baseShape(UNLOCKED), standby: true }} />);
+            expect(screen.queryByRole('button', { name: /Core settings not confirmed yet/ })).toBeNull();
         });
     });
 

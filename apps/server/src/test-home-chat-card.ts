@@ -33,6 +33,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { lockedDm } from './dm-test-payload.js';
 import { localFetch } from './keepalive-test-fetch.js';
+import { signRequest, SIGNED_FOR_HEADER, signedForHost } from './signed-request-test-helper.js';
 
 let run = 0, passed = 0;
 function assert(cond: boolean, msg: string): void {
@@ -53,7 +54,8 @@ function signedHeaders(method: string, urlPath: string, body: string, id: Id): R
     const nonce = crypto.randomBytes(16).toString('hex');
     return {
         'X-Public-Key': id.pk,
-        'X-Signature': crypto.sign(null, Buffer.from(`${method}\n${urlPath.split('?')[0]}\n${ts}\n${nonce}\n${body}`), id.privateKey).toString('base64'),
+        'X-Signature': signRequest(id.privateKey, { method, path: urlPath.split('?')[0], timestamp: ts, nonce, body }),
+        [SIGNED_FOR_HEADER]: signedForHost(),
         'X-Timestamp': String(ts),
         'X-Nonce': nonce,
     };
@@ -109,7 +111,7 @@ async function main(): Promise<void> {
         db.prepare(`INSERT INTO members (public_key, callsign, status, joined_at, invited_by, invite_code) VALUES (?, ?, 'active', ?, ?, ?)`)
             .run(id.pk, name, new Date(Date.now() - 60 * DAY).toISOString(), owner.pk, `INV-${name.toUpperCase()}`);
         setMemberPhoto(db, id.pk, TINY_PNG);
-        db.prepare('INSERT OR REPLACE INTO accounts (public_key, balance, last_demurrage_epoch) VALUES (?, 0, 0)').run(id.pk);
+        db.prepare('INSERT OR REPLACE INTO accounts (public_key, balance_c, last_demurrage_epoch) VALUES (?, 0, 0)').run(id.pk);
         return id;
     };
     const ana = member('ChatAna');
@@ -148,6 +150,7 @@ async function main(): Promise<void> {
     assert(full.status === 200 && card?.kind === 'dm' && card?.name === 'ChatBen' && card?.muted === false && Array.isArray(card?.lines),
         `Ana's pinned chat: a direct one, named for Ben, not muted (${show(card)})`);
     assert((homeCardBuilds.chat ?? 0) === before + 1, `built once, as asked (${before} → ${homeCardBuilds.chat})`);
+    assert(card?.peer === ben.pk, `it names Ben by his key (peer), what the web builds the chat's key context from (${show(card?.peer)})`);
     const lines: any[] = card?.lines ?? [];
     assert(JSON.stringify(lines.map(l => l.id)) === JSON.stringify(sent.slice(1)), `its last 3 lines, oldest first (${show(lines.map(l => l.id))})`);
     const untouched = lines.length === 3 && lines.every(l => {
@@ -251,6 +254,7 @@ async function main(): Promise<void> {
     setLayout(ben, [pin('chat-ben1', group.id, 'group'), pin('chat-ben2', dmId, 'dm')]);
     const inGroup = await cardOf(ben, 'chat-ben1');
     assert(inGroup?.kind === 'group' && inGroup?.name === 'ChatSentinel garden crew', `Ben, in the group, has its chat (${show(inGroup)})`);
+    assert(inGroup && !('peer' in inGroup), `a group's chat names no peer: only a direct chat has one other person (${show(inGroup)})`);
     db.prepare("UPDATE group_members SET status = 'removed' WHERE group_id = ? AND member_pubkey = ?").run(group.id, ben.pk);
     const left = await cardOf(ben, 'chat-ben1');
     assert(JSON.stringify(left) === '{"gone":"left"}', `removed from it: { gone: 'left' } (${show(left)})`);

@@ -5,6 +5,23 @@
  * which the tests may use and the phone may not; English is checked against what the apps print today, word for word.
  * When a new Node's CLDR changes a name, these ICU checks fail ON PURPOSE: re-check the table with
  * `node scripts/words/generate-date-words.mjs --check` (and PLURAL_RULES by hand); it is not a regression in the app.
+ *
+ * WHICH CLDR (Marty, 5 Dec 2026: "skip where they differ"). The tables were checked against CHECKED_CLDR below, the CLDR of
+ * the Node that CI runs. A Node with another CLDR (a newer Homebrew Node on a Mac: Node 26.14 carries CLDR 49, which first
+ * differs from these tables in vi's plural for 0, fa's month name before a year and hi's comma in a date) SKIPS the ICU
+ * comparisons and prints one note saying so. A test made only of ICU comparisons (itICU) skips whole, with the two
+ * checks inside its loops (PLURAL_CATEGORIES holds each language's forms; digits stay null); in a test that also holds
+ * hand-written pins only the ICU loop skips and the pins still run. The capitals checks run on any Node (they compare
+ * with ICU's casing, not CLDR's tables).
+ * CI never skips: there the ICU comparisons run whatever its Node's CLDR is, so they keep failing on purpose if a new
+ * CI Node disagrees with the tables, as they always have.
+ *
+ * MOVING THE TABLES TO A NEW CLDR (when CI's Node moves, or to follow a newer CLDR on purpose): one PR that
+ *   1. sets CI's Node (`node-version` in .github/workflows/ci.yml) to one that carries the new CLDR, if it does not already;
+ *   2. under that same Node, runs `node scripts/words/generate-date-words.mjs` and commits what it writes, then re-checks
+ *      PLURAL_RULES by hand against `new Intl.PluralRules(lang)` for every language in LANGS;
+ *   3. sets CHECKED_CLDR to that Node's `node -p process.versions.cldr`, and CHECKED_WITH to its version and ICU.
+ * Read CI's Node version in any shard log ("Found in cache @ /opt/hostedtoolcache/node/<version>"); never guess its CLDR.
  */
 
 import { afterEach, describe, expect, it } from 'vitest';
@@ -16,7 +33,7 @@ import { bytesToHex } from '@noble/hashes/utils.js';
 import {
     areCatalogsMachineDraft,
     canonicalLang, capitalFirst, currentLanguage, DATE_WORDS, formatCount, formatDate, formatNumber, inCapitalsOf, isLang, isMachineDraft, isMachineDraftCatalog, LANGS, LANGUAGE_HEADER,
-    normaliseLang, PLURAL_CATEGORIES, PLURAL_RULES, pluralCategory, pluralKey, PSEUDO_LANG, pseudoLocalise, setLanguage, t, timeAgo, tn, upperCase,
+    normaliseLang, PLURAL_CATEGORIES, PLURAL_RULES, pluralCategory, pluralKey, PSEUDO_LANG, pseudoLocalise, pseudoPadLength, setLanguage, t, timeAgo, tn, upperCase,
     withDigits, word,
     wordKey, wordn, wordsFor, type Lang, type UiLang,
 } from '../words.js';
@@ -30,6 +47,28 @@ afterEach(() => setLanguage('en'));
 /** ICU's tag for a language: Western digits and the Gregorian calendar, as the tables are (v1). */
 const INTL_TAG = (lang: Lang) => `${lang}-u-ca-gregory-nu-latn`;
 const RECHECK = 'ICU disagrees with the table: re-check it (scripts/words/generate-date-words.mjs --check; PLURAL_RULES by hand)';
+
+/**
+ * The CLDR the tables were checked against, as Node's process.versions.cldr writes it, and the Node that carries it. CI's
+ * Node on 5 Dec 2026, measured: setup-node's `node-version: 22` resolved to 22.23.5 (CI run 47449283925, vitest-rest shard),
+ * whose deps/icu-small is ICU 78.3 (tools/icu/current_ver.dep at tag v22.23.5), whose data says cldrVersion "48".
+ */
+const CHECKED_CLDR = '48.0';
+const CHECKED_WITH = 'Node 22.23.5, ICU 78.3';
+const THIS_CLDR = process.versions.cldr ?? 'none';
+/** GitHub Actions sets CI: there the ICU comparisons always run, so a CI Node with a new CLDR can never skip them quietly. */
+const ON_CI = Boolean(process.env.CI);
+const SAME_CLDR = THIS_CLDR === CHECKED_CLDR;
+/** Whether the ICU comparisons run here: under the CLDR the tables were checked against, or on CI. */
+const ICU_CHECKS = SAME_CLDR || ON_CI;
+if (!SAME_CLDR) {
+    const icu = `tables checked against CLDR ${CHECKED_CLDR} (${CHECKED_WITH}); this Node has CLDR ${THIS_CLDR} (ICU ${process.versions.icu ?? 'none'})`;
+    console.warn(ON_CI
+        ? `words.test: ${icu}: ICU checks RUN, because this is CI; if they fail, move the tables per the comment at the top of words.test.ts`
+        : `words.test: ${icu}: ICU checks skipped; re-check per the comment at the top of words.test.ts`);
+}
+/** A test made only of ICU comparisons: skipped under another CLDR (see ICU_CHECKS). */
+const itICU = it.skipIf(!ICU_CHECKS);
 
 describe('plural categories', () => {
     // The design's fail-first table, with every plural family of the 25: {0, 1, 2, 5, 21}.
@@ -51,7 +90,7 @@ describe('plural categories', () => {
         });
     }
 
-    it('agrees with Node ICU for 0–1200, round millions and decimals, in every language in LANGS', () => {
+    itICU('agrees with Node ICU for 0–1200, round millions and decimals, in every language in LANGS', () => {
         const numbers = [...Array.from({ length: 1201 }, (_, i) => i), 1_000_000, 2_000_000, 1_500_000, 0.5, 1.5, 2.5, 3.5, 11.5, 21.1, 0.4, 1.4, 2.6, 103.5];
         expect(LANGS.length).toBe(25);
         for (const lang of LANGS) {
@@ -60,7 +99,7 @@ describe('plural categories', () => {
         }
     });
 
-    it('each language\'s forms (required + optional) are exactly the categories ICU gives it', () => {
+    itICU('each language\'s forms (required + optional) are exactly the categories ICU gives it', () => {
         for (const lang of LANGS) {
             const icu = new Intl.PluralRules(lang).resolvedOptions().pluralCategories as string[];
             const ours = allowedPluralForms(lang);
@@ -71,7 +110,8 @@ describe('plural categories', () => {
 
     it('EXACT forms: only the categories that hold ONE number may drop {n}, measured against ICU', () => {
         const numbers = [...Array.from({ length: 1201 }, (_, i) => i), 1_000_000, 2_000_000, 0.5, 1.5, 2.5, 0.1, 1.1, 21.1, 101.5];
-        for (const lang of LANGS) {
+        // The ICU comparison (skipped under another CLDR, see ICU_CHECKS); the hand-written pins below always run.
+        for (const lang of ICU_CHECKS ? LANGS : []) {
             const rules = new Intl.PluralRules(lang);
             const by = new Map<string, Set<number>>();
             for (const n of numbers) by.set(rules.select(n), (by.get(rules.select(n)) ?? new Set()).add(n));
@@ -206,16 +246,19 @@ describe('t and tn', () => {
         expect(isMachineDraft()).toBe(false);
     });
 
-    it('the pseudo-locale pads at least 35 %, accents, brackets, and keeps placeholders whole', () => {
+    it('the pseudo-locale pads a short sentence 40 %, accents, brackets, and keeps placeholders whole', () => {
         const out = pseudoLocalise('Save {name} now');
         expect(out.startsWith('[') && out.endsWith(']')).toBe(true);
         expect(out).toContain('{name}');
         expect(out.replace('{name}', '')).not.toMatch(/[A-Za-z]/);
-        expect(out.length - 2).toBeGreaterThanOrEqual(Math.ceil('Save {name} now'.length * 1.35));
+        // 15 characters, 40 % = 6 tildes: the sentence plus a pad of exactly 6, and the two brackets (the pad's zero-width
+        // breaks, which a 6-tilde pad carries, are not characters a person sees).
+        expect(out.replace(/\u200B/g, '').length - 2).toBe('Save {name} now'.length + 6);
         setLanguage(PSEUDO_LANG);
         expect(t('Save')).toBe('[Ŝāṽé~~]');
         expect(t('Hello {name}', { name: 'Ana' })).toMatch(/^\[Ĥéļļö Ana~+\]$/);
-        expect(tn(3, '{n} new message', '{n} new messages')).toMatch(/^\[3 ñéŵ ɱéššāĝéš~+\]$/);
+        // 16 characters: a pad of 7, which breaks with a zero-width space (see the boundary test below).
+        expect(tn(3, '{n} new message', '{n} new messages')).toMatch(/^\[3 ñéŵ ɱéššāĝéš[\u200B~]+\]$/);
     });
 
     it('a long pseudo-locale pad breaks like words do: never a run a 320 px screen cannot wrap', () => {
@@ -223,12 +266,71 @@ describe('t and tn', () => {
         const out = pseudoLocalise(long);
         const pad = out.slice(out.indexOf('\u200B') + 1, -1);
         expect(out).toContain('.\u200B~');
-        expect(out.replace(/\u200B/g, '').match(/~/g)).toHaveLength(Math.ceil(long.length * 0.35));
+        // 73 characters, over 30: 30 % = 21.9, rounded up to 22 tildes.
+        expect(out.replace(/\u200B/g, '').match(/~/g)).toHaveLength(22);
         expect(pad.split('\u200B').every((w) => w.length <= 5)).toBe(true);
         expect(Math.max(...out.split(/[\s\u200B]/).map((w) => w.length))).toBeLessThanOrEqual(15);
         // Short pads stay one run, as the screens' button checks have always read them.
         expect(pseudoLocalise('Save')).toBe('[Ŝāṽé~~]');
-        expect(pseudoLocalise('{n} new messages')).not.toContain('\u200B');
+        // The boundary: 12 characters pad 5 (one run), 13 pad 6 (the first pad that breaks: a 6-tilde pad glued to a 9-letter
+        // word was a 17-glyph run no real word would be, the web garden's "Warm temperate" zone line).
+        expect(pseudoLocalise('Hello {name}')).not.toContain('\u200B');
+        expect(pseudoLocalise('Hello, {name}!')).toBe('[Ĥéļļö, {name}!\u200B~~~~~\u200B~]');
+        expect(pseudoLocalise('Warm temperate')).toBe('[Ŵāŕɱ ţéɱþéŕāţé\u200B~~~~~\u200B~]');
+    });
+
+    // Slice T4 (translation tooling design §2.5): 40 % on a short sentence, 30 % on a long one.
+    describe('the pseudo-locale pad: 40 % up to 30 characters, 30 % above', () => {
+        const tildes = (s: string) => s.replace(/\u200B/g, '').match(/~/g)?.length ?? 0;
+
+        it('"Save" is 4 letters and gets 2 tildes (40 %)', () => {
+            expect(pseudoLocalise('Save')).toBe('[Ŝāṽé~~]');
+            expect(pseudoPadLength(4)).toBe(2);
+        });
+
+        it('a short sentence grows by 40 % rounded up: 8 letters get 4 tildes, where 35 % gave 3', () => {
+            expect(pseudoLocalise('Settings')).toBe('[Ŝéţţîñĝš~~~~]');
+            expect(tildes(pseudoLocalise('Settings'))).toBe(4);
+            expect([1, 2, 3, 5, 10, 15, 20].map((n) => pseudoPadLength(n))).toEqual([1, 1, 2, 2, 4, 6, 8]);
+        });
+
+        it('a 100-letter sentence gets 30 tildes (30 %), in runs of 5 after a zero-width space', () => {
+            const sentence = `${'abcd '.repeat(19)}abcde`;
+            expect(sentence).toHaveLength(100);
+            const out = pseudoLocalise(sentence);
+            expect(tildes(out)).toBe(30);
+            const runs = out.slice(0, -1).split('\u200B').slice(1);
+            expect(runs).toEqual(Array(6).fill('~~~~~'));
+        });
+
+        it('the step is at 30 → 31 characters: 12 tildes, then 10', () => {
+            expect(tildes(pseudoLocalise('x'.repeat(30)))).toBe(12);
+            expect(tildes(pseudoLocalise('x'.repeat(31)))).toBe(10);
+            expect(pseudoPadLength(30)).toBe(12);
+            expect(pseudoPadLength(31)).toBe(10);
+        });
+
+        it('whole-number arithmetic: the pad never gains a tilde from floating point', () => {
+            // 10 × 40 % and 100 × 30 % are exact, so no rounding up; 11 × 40 % = 4.4 does round up.
+            expect([10, 20, 30, 40, 50, 100, 1000].map((n) => pseudoPadLength(n))).toEqual([4, 8, 12, 12, 15, 30, 300]);
+            expect(pseudoPadLength(11)).toBe(5);
+            expect(pseudoPadLength(0)).toBe(1);
+        });
+
+        it('placeholders and bold marks count towards the length and survive whole', () => {
+            const out = pseudoLocalise('**Hi** {name}');
+            expect(out).toContain('**');
+            expect(out).toContain('{name}');
+            // 13 characters, 40 % = 5.2, rounded up to 6.
+            expect(tildes(out)).toBe(6);
+        });
+
+        it('the same in the device language: t() and tn() in xx use the rule', () => {
+            setLanguage(PSEUDO_LANG);
+            expect(t('Settings')).toBe('[Ŝéţţîñĝš~~~~]');
+            expect(tildes(t('Your identity is yours. It lives on this device, backed by cryptography.'))).toBe(22);
+            expect(tildes(tn(2, '{n} new message', '{n} new messages'))).toBe(7);
+        });
     });
 
     it('normaliseLang maps device tags to the 25 BCP-47 tags, and nothing else', () => {
@@ -372,7 +474,7 @@ describe('dates and numbers from tables', () => {
         expect(formatDate(dec, 'day-month-year', { utc: true })).toBe('17 Dec 2026');
     });
 
-    it('every language\'s month and day tables are CLDR\'s (checked against Node ICU)', () => {
+    itICU('every language\'s month and day tables are CLDR\'s (checked against Node ICU)', () => {
         for (const lang of LANGS.filter((l) => l !== 'en')) {
             const w = DATE_WORDS[lang]!;
             for (let m = 0; m < 12; m++) {
@@ -402,7 +504,8 @@ describe('dates and numbers from tables', () => {
 
     it('every language\'s dates read the way ICU writes them, in its own word order (all 24 beside English)', () => {
         const dates = [dec, new Date(Date.UTC(2026, 0, 1, 0, 2)), new Date(Date.UTC(2026, 4, 9, 9, 5)), new Date(Date.UTC(2027, 7, 28, 13, 59))];
-        for (const lang of LANGS.filter((l) => l !== 'en')) {
+        // The ICU comparison (skipped under another CLDR, see ICU_CHECKS); the review's examples below always run.
+        for (const lang of ICU_CHECKS ? LANGS.filter((l) => l !== 'en') : []) {
             setLanguage(lang);
             for (const d of dates) {
                 const intl = (o: Intl.DateTimeFormatOptions) => new Intl.DateTimeFormat(INTL_TAG(lang), { ...o, timeZone: 'UTC' }).format(d);
@@ -509,7 +612,8 @@ describe('dates and numbers from tables', () => {
             expect(formatNumber(1234.5)).toBe('1234,5');
             expect(formatNumber(-0.25, 2)).toBe('-0,25');
         }
-        for (const lang of LANGS) {
+        // The ICU comparison (skipped under another CLDR, see ICU_CHECKS); the pins above always run.
+        for (const lang of ICU_CHECKS ? LANGS : []) {
             const icu = new Intl.NumberFormat(INTL_TAG(lang)).formatToParts(1.5).find((p) => p.type === 'decimal')!.value;
             expect([lang, DATE_WORDS[lang]!.decimal], RECHECK).toEqual([lang, icu]);
         }

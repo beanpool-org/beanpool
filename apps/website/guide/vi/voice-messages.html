@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<!-- Generated from packages/beanpool-guide/content/vi by packages/beanpool-guide/scripts/build.mjs. Do not edit by hand. -->
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tin nhắn thoại — BeanPool members' guide</title>
+    <meta name="description" content="Ghi âm một tin nhắn thay vì gõ, trong chat với một người hoặc chat nhóm được khóa. Nơi bạn gửi được, nghe, máy chủ giữ bao lâu, và điều gì vẫn riêng tư.">
+    <link rel="canonical" href="https://beanpool.org/guide/vi/voice-messages">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="BeanPool">
+    <meta property="og:title" content="Tin nhắn thoại — BeanPool members' guide">
+    <meta property="og:description" content="Ghi âm một tin nhắn thay vì gõ, trong chat với một người hoặc chat nhóm được khóa. Nơi bạn gửi được, nghe, máy chủ giữ bao lâu, và điều gì vẫn riêng tư.">
+    <meta property="og:url" content="https://beanpool.org/guide/vi/voice-messages">
+    <meta property="og:image" content="https://beanpool.org/og-image.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="The BeanPool bean logo beside the words BeanPool and Exchange for Communities, Not Commercial Banks">
+    <meta property="og:locale" content="vi_VN">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="icon" type="image/png" href="../../favicon.png">
+    <link rel="stylesheet" href="../../fonts/fonts.css">
+    <link rel="stylesheet" href="../../style.css?v=2.5">
+    <style>
+        /* Width only: .legal-content's top margin is what clears the fixed navbar. */
+        .guide { max-width: 760px; }
+        .guide .kicker { color: var(--text-muted); font-size: 0.85rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 0.4rem; }
+        .guide .lede { font-size: 1.1rem; color: var(--text-secondary); margin-bottom: 1.5rem; }
+        .guide h3 { font-family: var(--font-header); color: var(--text-primary); font-size: 1.1rem; margin: 1.4rem 0 0.5rem; }
+        .guide strong { color: var(--text-primary); }
+        .guide .guide-list { list-style: none; padding: 0; margin: 1.5rem 0 0; }
+        .guide .guide-list li { margin: 0 0 0.75rem; }
+        .guide .guide-list a { display: block; padding: 1rem 1.15rem; border: 1px solid var(--border); border-radius: 12px; text-decoration: none; }
+        .guide .guide-list a span { display: block; color: var(--text-secondary); font-size: 0.95rem; margin-top: 0.2rem; }
+        .guide .guide-toc { border: 1px solid var(--border); border-radius: 12px; padding: 0.9rem 1.15rem; margin: 1rem 0 0.5rem; }
+        .guide .guide-toc h2 { margin: 0 0 0.4rem; font-size: 1rem; }
+        .guide .guide-toc ul { margin: 0; padding-left: 1.1rem; }
+        .guide .guide-toc a { display: inline-block; padding: 0.7rem 0; min-height: 48px; box-sizing: border-box; }
+        .guide h2[id], .guide h3[id] { scroll-margin-top: 110px; }
+        .guide .guide-manual, .guide .guide-related { margin-top: 2.5rem; }
+        .guide .guide-foot { margin-top: 2.5rem; padding-top: 1.25rem; border-top: 1px solid var(--border); color: var(--text-muted); font-size: 0.95rem; }
+        .guide-nav .nav-links { gap: 1.25rem; }
+        /* The site hides nav links on phones (the home page has a menu instead); these stay, as 48px targets. */
+        @media (max-width: 768px) { .guide-nav .nav-links a { display: inline-flex !important; align-items: center; min-height: 48px; } }
+        @media (max-width: 480px) {
+            .guide { margin-left: 16px; margin-right: 16px; padding: 1.5rem 1.1rem; }
+            .guide-nav .logo span { display: none; }
+            /* Three links don't fit beside the logo at 320px with large text; the bean logo already goes home. */
+            .guide-nav .nav-inner { padding-left: 16px; padding-right: 16px; }
+            .guide-nav .nav-links a.guide-nav-home { display: none !important; }
+        }
+    </style>
+</head>
+<body>
+    <nav id="navbar" class="guide-nav">
+        <div class="nav-inner">
+            <a href="../../index.html" class="logo"><img src="../../bean.png" alt="BeanPool" style="width: 44px; height: 44px; object-fit: contain; vertical-align: middle; margin-right: 0.2rem;" /> <span>BeanPool</span></a>
+            <div class="nav-links">
+                <a href="../index.html">Members' guide</a>
+                <a href="../../help.html">Help</a>
+                <a href="../../index.html" class="guide-nav-home">Home</a>
+            </div>
+        </div>
+    </nav>
+
+    <main class="legal-content glass-panel guide">
+        <p class="kicker"><a href="../index.html">Members' guide</a> · <a href="../index.html#talk">Chat</a></p>
+        <h1>Tin nhắn thoại</h1>
+        <p class="lede">Ghi âm một tin nhắn thay vì gõ, trong chat với một người hoặc chat nhóm được khóa. Nơi bạn gửi được, nghe, máy chủ giữ bao lâu, và điều gì vẫn riêng tư.</p>
+        <p class="guide-stale-note">This page is newer in English.</p>
+        <h2>Nơi bạn gửi được</h2>
+        <ul>
+            <li><strong>Trong chat với một người</strong>, khi đó đã là chat bình thường: không phải khi tin nhắn đầu tiên của bạn vẫn là một yêu cầu tin nhắn.</li>
+            <li><strong>Trong chat của một nhóm</strong>, nơi chat được khóa đầu cuối.</li>
+            <li>Trên điện thoại, và trên ứng dụng web ở Chrome, Edge và Safari.</li>
+        </ul>
+        <p>Không gửi được tin nhắn thoại trong chat sự kiện hoặc chat doanh nghiệp (máy chủ của cộng đồng đọc được các chat đó), trong một yêu cầu tin nhắn, trong diễn đàn, hoặc trong chat với người ở cộng đồng khác. Micro chỉ hiện ở nơi máy chủ của cộng đồng bạn nhận tin nhắn thoại: máy chủ cũ hơn thì không nhận, và khi đó không có micro. Nếu điều đó thay đổi lúc bạn đang ghi âm, bản ghi được giữ lại và khung nhập hiện &quot;Cộng đồng này chưa nhận tin nhắn thoại. Chưa có gì được gửi đi.&quot;</p>
+        <p>Tin nhắn thoại ai đó gửi cho bạn trong một yêu cầu tin nhắn hiện là &quot;🎤 Tin nhắn thoại: hiện ra khi bạn chấp nhận&quot;. Nó không được tải về cho đến khi bạn chấp nhận.</p>
+        <h2>Ghi âm trên điện thoại</h2>
+        <p>Khi khung nhập trống, nút gửi là một micro.</p>
+        <ul>
+            <li><strong>Giữ để ghi âm, và thả ra để gửi.</strong> Micro chuyển sang đỏ và một đồng hồ chạy trong lúc bạn ghi âm.</li>
+            <li><strong>Vuốt sang trái để hủy</strong> (&quot;Vuốt để hủy&quot;). Không có gì được gửi.</li>
+            <li><strong>Vuốt lên để khóa</strong>, rồi bạn có thể thả tay. Chạm dừng, rồi nghe lại, xóa bằng biểu tượng thùng rác, hoặc gửi.</li>
+            <li>Ngắn hơn một giây thì không gửi gì, và &quot;Giữ để ghi âm&quot; hiện phía trên khung nhập.</li>
+            <li>Một bản ghi tối đa 3 phút. Ở 3:00 nó tự dừng và chờ bạn gửi.</li>
+            <li>Khi bật trình đọc màn hình, hoặc khi cỡ chữ từ 1,5 lần trở lên, không cần giữ gì cả: chạm để bắt đầu (<strong>Ghi âm tin nhắn thoại</strong>), rồi chạm dừng.</li>
+        </ul>
+        <p>Lần đầu tiên, việc giữ micro chỉ xin điện thoại cho phép BeanPool dùng nó. Ứng dụng không bao giờ xin trước đó. Nếu micro đang tắt đối với BeanPool, ứng dụng hiện &quot;Micro đang tắt đối với BeanPool&quot; kèm <strong>Mở Cài đặt</strong>.</p>
+        <p>Chuyển sang ứng dụng khác sẽ dừng bản ghi và giữ lại để bạn gửi hoặc xóa: nó không bao giờ tự gửi. Rời khỏi chat sẽ bỏ bản ghi bạn chưa gửi. Nếu không gửi được tin nhắn thoại, ứng dụng hiện &quot;Tin nhắn thoại chưa được gửi&quot; và giữ lại bản ghi, để bạn thử lại.</p>
+        <h2>Ghi âm trên ứng dụng web</h2>
+        <p>Nhấp micro để bắt đầu, và dừng khi xong. Rồi nghe lại, xóa, hoặc gửi. Lần nhấp đầu tiên xin trình duyệt cho phép trang dùng micro. Nếu trình duyệt từ chối, ứng dụng web hiện &quot;Micro đang tắt đối với trang này. Hãy cho phép trong cài đặt trang của trình duyệt, rồi thử lại.&quot; Ngắn hơn một giây thì không gửi gì: &quot;Quá ngắn để gửi. Hãy ghi âm ít nhất một giây.&quot;</p>
+        <ul>
+            <li><strong>Firefox</strong> phát được tin nhắn thoại nhưng không ghi âm được. Thay vào đó ứng dụng web hiện &quot;Trình duyệt này không ghi âm được tin nhắn thoại. Chrome, Edge, Safari và ứng dụng trên điện thoại thì được.&quot;</li>
+            <li><strong>Trang của một cộng đồng mở qua http thường</strong>, như trên mạng gia đình, cũng không ghi âm được: &quot;Không ghi âm được tin nhắn thoại ở địa chỉ này. Ứng dụng trên điện thoại thì được.&quot;</li>
+        </ul>
+        <h2>Nghe</h2>
+        <ul>
+            <li>Chạm phát. Kéo dọc theo sóng âm để di chuyển trong đó.</li>
+            <li>Nút tốc độ đi qua 1×, 1,5×, 2×, và nhớ lựa chọn của bạn.</li>
+            <li>Khi một tin kết thúc, tin nhắn thoại ngay sau nó trong chat sẽ tự phát, nếu không phải của bạn và bạn chưa nghe. Mỗi lúc chỉ một tin phát.</li>
+            <li>Trên điện thoại, âm thanh phát qua loa, kể cả khi điện thoại đặt chế độ im lặng. Nó dừng khi bạn rời khỏi chat, hoặc chuyển sang ứng dụng khác. Trên ứng dụng web, nó dừng khi bạn rời khỏi chat.</li>
+            <li>Không ai được báo là bạn đã nghe. Hai dấu tích xanh vẫn cho biết một tin nhắn đã được đọc.</li>
+        </ul>
+        <p>Trên điện thoại, danh sách chat của bạn hiện &quot;🎤 Tin nhắn thoại&quot;; thẻ chat ở Trang chủ và một trả lời có trích dẫn cũng vậy, trên cả hai ứng dụng. Một cảnh báo chỉ ghi &quot;Bạn có tin nhắn mới.&quot; (trong nhóm, &quot;Tin nhắn mới trong một nhóm của bạn.&quot;).</p>
+        <p>Tin nhắn thoại không chỉnh sửa được. Bạn có thể xóa tin của mình, như mọi tin nhắn khác: xem &quot;Tin nhắn&quot;.</p>
+        <p>Nếu một tin nhắn thoại không phát được, nó cho biết lý do: &quot;Không phát được tin nhắn thoại này.&quot; (trên ứng dụng web, &quot;Trình duyệt này không phát được tin nhắn thoại này.&quot; khi trình duyệt không phát được âm thanh), hoặc &quot;Tin nhắn thoại không khả dụng. Chạm để thử lại.&quot;</p>
+        <h2>Được giữ bao lâu</h2>
+        <p>Máy chủ của cộng đồng bạn giữ một tin nhắn thoại trong 30 ngày, rồi xóa phần âm thanh. Tin nhắn vẫn ở lại trong chat.</p>
+        <ul>
+            <li><strong>Trên điện thoại</strong>, những âm thanh bạn đã gửi hoặc đã nghe được giữ trên điện thoại, tối đa 200 MB, cũ nhất đi trước. Tin nhắn thoại bạn đã nghe ở đó vẫn phát được sau 30 ngày.</li>
+            <li><strong>Trên ứng dụng web</strong>, không có gì được giữ trong trình duyệt. Sau 30 ngày, và trên điện thoại chưa từng nghe, tin nhắn hiện &quot;Tin nhắn thoại này không còn trên máy chủ.&quot;</li>
+            <li>Một tin nhắn thoại bị báo cáo trong chat nhóm được giữ cho các điều hành viên trong lúc báo cáo đang chờ.</li>
+        </ul>
+        <p>Tin nhắn thoại được tính vào số ảnh bạn gửi được trong một ngày (100 MB một ngày trừ khi cộng đồng của bạn đặt mức khác). Vượt mức đó, ứng dụng hiện &quot;Hôm nay bạn đã chia sẻ rất nhiều ảnh. Ngày mai hãy thử lại.&quot;</p>
+        <h2>Điều gì riêng tư</h2>
+        <p>Một tin nhắn thoại được khóa trên điện thoại hoặc trong trình duyệt của bạn trước khi gửi, bằng cùng các khóa như một tấm ảnh trong chat đó, và được bạn ký. Máy chủ của cộng đồng bạn không nghe được nó. Máy chủ biết dung lượng của nó, cho biết đại khái dài bao lâu, và ai gửi cho ai, và khi nào. Độ dài và sóng âm của nó nằm trong lớp khóa.</p>
+        <p>Bạn có thể báo cáo một tin nhắn thoại như báo cáo mọi tin nhắn (xem &quot;Báo cáo vấn đề&quot;). Điều hành viên của cộng đồng bạn chưa phát được tin nhắn thoại bị báo cáo trong Cài đặt: họ thấy nó bị báo cáo, ai gửi và lý do của bạn.</p>
+        <p>Xóa tài khoản sẽ xóa mọi tin nhắn thoại bạn đã gửi khỏi máy chủ của cộng đồng bạn. Xem &quot;Rời khỏi hoặc xóa tài khoản&quot;.</p>
+        <h2 class="guide-related">Related</h2>
+        <ul class="guide-list">
+            <li><a href="messages.html"><strong>Tin nhắn</strong><span>Bắt đầu cuộc trò chuyện, gửi ảnh, trả lời, thả cảm xúc, chỉnh sửa, xóa, tắt thông báo và tính riêng tư.</span></a></li>
+            <li><a href="groups.html"><strong>Nhóm</strong><span>Các nhóm và đoạn chat nhóm, trò chuyện, tạo nhóm, mời người khác, tham gia qua lời mời và các cuộc bỏ phiếu riêng của nhóm.</span></a></li>
+            <li><a href="reporting.html"><strong>Báo cáo vấn đề</strong><span>Báo cho kiểm duyệt viên cộng đồng về bài đăng, sự kiện, bài đăng Nhịp đập hoặc dự án.</span></a></li>
+            <li><a href="notifications.html"><strong>Thông báo</strong><span>Chọn thông báo gửi đến điện thoại của bạn và thời điểm sự kiện nhắc nhở.</span></a></li>
+            <li><a href="privacy.html"><strong>Quyền riêng tư</strong><span>Những gì người khác có thể thấy về bạn và các cài đặt để kiểm soát điều đó.</span></a></li>
+            <li><a href="forum.html"><strong>Diễn đàn</strong><span>Các chủ đề có tiêu đề và trả lời bên dưới, chia theo mục, dành cho thành viên cộng đồng của bạn. Diễn đàn ở đâu, cách đăng bài, chủ đề đầu tiên của người mới ở cộng đồng toàn cầu, theo dõi một chủ đề và ai đọc được.</span></a></li>
+        </ul>
+        <p class="guide-foot">The same guide is in the BeanPool app, and works there without a connection: open Settings, then "Help &amp; how it works" under BeanPool. Every other rule, guide and manual is in the <a href="../../help.html">Help Centre</a>. Guide version 9.</p>
+    </main>
+</body>
+</html>

@@ -43,7 +43,7 @@ vi.mock('../lib/api', async () => {
 });
 vi.mock('../lib/blocklist', async () => {
     const actual = await vi.importActual('../lib/blocklist');
-    return { ...actual, loadBlocklist: vi.fn(async () => ['blocked-pk-0000000000000000']), getBlocklistFullNote: vi.fn(() => null) };
+    return { ...actual, loadBlocklist: vi.fn(async () => ['blocked-pk-0000000000000000']) };
 });
 // Your area draws only on a community that syncs listings by area: the row and its screen once the limits are answered.
 vi.mock('../lib/member-area', async () => {
@@ -109,6 +109,15 @@ describe('Settings in the pseudo-locale: every word on it came through t() (word
         expect(screen.getByRole('radiogroup', { name: xx('Appearance') })).toBeInTheDocument();
         expect(screen.getByRole('radio', { name: xx('Same as device') })).toBeInTheDocument();
         expect(bracketed()).toBeGreaterThan(40);
+        expect(unwrapped()).toEqual([]);
+    });
+
+    it('"BeanPool works in any browser: open <address> on any computer or phone": its words through t(), the address as written', async () => {
+        await showIn('xx');
+        renderSettings();
+        const line = await screen.findByTestId('settings-use-in-browser-line');
+        expect(line.textContent).toBe(xx('BeanPool works in any browser: open {address} on any computer or phone').replace('{address}', window.location.origin));
+        expect(screen.getByRole('button', { name: xx("Copy this community's link") }).textContent).toBe(xx('📋 Copy'));
         expect(unwrapped()).toEqual([]);
     });
 

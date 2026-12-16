@@ -1,7 +1,9 @@
 /**
  * Your deals modal: tabbed overview of in-progress (escrow) and completed deals.
- * Accessible: focus trap and Escape to close; the tabs, filters, photos, a deal card that opens something and its
- * Leave Review all work from the keyboard. On a local node the modal is exactly as before the preview came
+ * Accessible: focus trap and Escape to close; the tabs, filters, a deal card that opens something and its
+ * Leave Review all work from the keyboard. A card's photo is part of the card (Marty, 4 Nov 2026: a tap anywhere on a
+ * small card opens the item): a press on it does what a press on the card does, and the enlarge lives on the item's
+ * own page. On a local node the modal is exactly as before the preview came
  * (it still sits under the bottom nav at 320 px, an old bug kept out of this change).
  *
  * In preview (on a node where escrow is off, scratch/global-node/DESIGN-global-showcase-fable.md §1 row 3):
@@ -10,14 +12,15 @@
  * and no member deal or balance is read.
  */
 
-import { useState, useEffect, useRef, useMemo, type KeyboardEvent } from 'react';
-import type { MarketplacePost, MarketplaceTransaction } from '../lib/api';
-import { ImageLightbox } from './ImageLightbox';
-import { dealsNeedingMe, openDeals, dealStep, dealStateWords, formatDate, formatNumber, listPhotoUrl, t, word, type WordKey } from '@beanpool/core';
+import { useState, useEffect, useRef, useMemo } from 'react';
+import { getConversations, type Conversation, type MarketplacePost, type MarketplaceTransaction } from '../lib/api';
+import { billLines, dealsNeedingMe, openDeals, dealStep, dealStateWords, formatDate, formatNumber, itemDealTitle, notSeenOfDeal, notSeenWords, standingHistoryLine, standingLines, standingLoweredHistoryLine, standingPanel, t, word, type WordKey, formatHundredths } from '@beanpool/core';
+import { ListPhoto } from './ListPhoto';
 import { LocalCommunityAction, LocalCommunityStrip, LocalCommunitySheet, type LocalCommunityWays } from './LocalCommunityMark';
 import { StartCommunityScreen } from './StartCommunityScreen';
 import { SampleHeader, sampleDealChip, sampleDeals } from './ShowcasePreviews';
 import { Sentence } from './Sentence';
+import { BillsPanel } from './Bills';
 
 /** A marker's own sheet or Start screen (LocalCommunityAction draws them inside the card): its Escape is its own. */
 const MARKER_SHEET = '[data-testid="local-community-sheet"], [data-testid="start-community-screen"]';
@@ -49,8 +52,9 @@ function dealDate(iso: string | null | undefined): string {
 }
 
 /** A Beans amount on a card, the language's way (English as before: String(n)); anything else as it came. */
+/** A deal's amount (whole hundredths) as every figure is written; anything else as it came. */
 function beans(n: unknown): string {
-    return typeof n === 'number' ? formatNumber(n) : n === null || n === undefined ? '' : String(n);
+    return typeof n === 'number' ? formatHundredths(n) : n === null || n === undefined ? '' : String(n);
 }
 
 interface Props extends LocalCommunityWays {
@@ -59,10 +63,43 @@ interface Props extends LocalCommunityWays {
     onClose: () => void;
     posts?: MarketplacePost[];
     transactions?: MarketplaceTransaction[];
-    initialTab?: 'active' | 'pending' | 'history';
+    initialTab?: DealsTab;
     onNavigateToPost?: (postId: string, txId?: string) => void;
     onPromptReview?: (tx: { txId: string; targetPubkey: string; targetCallsign: string; targetRole: 'provider' | 'receiver' }) => void;
     preview?: boolean;
+    /**
+     * Bills are on here (the node's `features.bills`; DESIGN-getting-paid-fable §4): the Bills tab (components/Bills.tsx), opened
+     * at `openBillId`'s sheet when a door names one. Never in preview: a node with bills has Beans.
+     */
+    bills?: boolean;
+    openBillId?: string | null;
+    onBillOpened?: () => void;
+    onMessage?: (publicKey: string) => void;
+    onPostOffer?: () => void;
+}
+
+export type DealsTab = 'active' | 'pending' | 'history' | 'bills';
+
+const NO_CURSORS: ReadonlyMap<string, string | null> = new Map();
+
+/**
+ * Each of `peers`' read cursor in the one DM the member has with them (the node keeps one per pair), for a request that sits
+ * unseen (core notSeenOfDeal, slice N4): null when they have never read it; a peer with no DM is left out, as there is no
+ * tick to go by. So is a chat that is still a message request, either way: the node withholds the other's cursor until it
+ * is accepted (engine/dm-requests.ts), so a null there says nothing. Only the cursor, the tick's own source.
+ */
+export function peerCursorsFrom(conversations: readonly Conversation[], me: string, peers: readonly string[]): Map<string, string | null> {
+    const out = new Map<string, string | null>();
+    for (const c of conversations) {
+        if (c.type !== 'dm' || !c.participants?.includes(me)) continue;
+        if (c.request && c.request.state !== 'accepted') continue;
+        const peer = c.participants.find((p) => p !== me);
+        if (!peer || !peers.includes(peer)) continue;
+        const at = c.peerLastReadAt ?? null;
+        const had = out.get(peer) ?? null;
+        out.set(peer, had && (!at || had > at) ? had : at);
+    }
+    return out;
 }
 
 export function MyDealsModal({
@@ -77,16 +114,16 @@ export function MyDealsModal({
     preview = false,
     onNearYou,
     onGuide,
+    bills = false,
+    openBillId,
+    onBillOpened,
+    onMessage,
+    onPostOffer,
 }: Props) {
-    const [dealsTab, setDealsTab] = useState<'active' | 'pending' | 'history'>(initialTab);
+    const [dealsTab, setDealsTab] = useState<DealsTab>(initialTab);
+    // A door to a bill opens the tab even before the node's info says bills are on: only a node with bills sends one.
+    const billsShown = !preview && (bills || initialTab === 'bills');
     const [historyFilter, setHistoryFilter] = useState<'all' | 'buying' | 'selling'>('all');
-    const [lightboxState, setLightboxState] = useState<{
-        isOpen: boolean;
-        photos: string[];
-        initialIndex: number;
-        title?: string;
-        triggerElement?: HTMLElement | null;
-    } | null>(null);
 
     // The card's sheet: read by the key handler through a ref, so opening it does not re-run the focus effect
     // (which would pull focus back to Close Your deals behind the sheet). Closing it gives focus back to the card.
@@ -102,25 +139,27 @@ export function MyDealsModal({
     const effectivePosts = preview ? sample?.posts ?? [] : posts;
     const effectiveTransactions = preview ? sample?.transactions ?? [] : transactions;
 
+    // For each request of mine still waiting, the other person's read cursor in our one chat (core notSeenOfDeal, slice N4),
+    // read once each time the list opens with one in it. Never in preview; none read, nothing said.
+    const myKey = preview ? '' : identity?.publicKey ?? '';
+    const askedPeers = useMemo(() => (!myKey ? '' : transactions
+        .filter((tx) => dealStep(tx, myKey).state === 'asked')
+        .map((tx) => (tx.buyerPublicKey === myKey ? tx.sellerPublicKey : tx.buyerPublicKey))
+        .sort().join('\n')), [transactions, myKey]);
+    const [readCursors, setReadCursors] = useState<ReadonlyMap<string, string | null>>(NO_CURSORS);
+    useEffect(() => {
+        setReadCursors(NO_CURSORS);
+        if (!visible || !myKey || !askedPeers) return;
+        let live = true;
+        Promise.resolve()
+            .then(() => getConversations(myKey))
+            .then((answer) => { if (live) setReadCursors(peerCursorsFrom(answer?.conversations ?? [], myKey, askedPeers.split('\n'))); })
+            .catch(() => { /* no cursor: no line */ });
+        return () => { live = false; };
+    }, [visible, myKey, askedPeers]);
+
     const modalRef = useRef<HTMLDivElement>(null);
     const closeBtnRef = useRef<HTMLButtonElement>(null);
-    const lightboxOpenRef = useRef(false);
-    lightboxOpenRef.current = !!lightboxState?.isOpen;
-
-    const openLightbox = (photos: string[], title?: string, triggerElement?: HTMLElement | null) =>
-        setLightboxState({ isOpen: true, photos, initialIndex: 0, title, triggerElement });
-
-    // Both deal cards are themselves keyboard-activatable and call preventDefault() on
-    // Enter/Space, which suppresses the synthetic click on any nested button. So a photo
-    // button has to handle the key itself AND stop the event reaching the card — otherwise
-    // a keyboard user asking to enlarge the photo gets navigated away to the post instead.
-    const photoKeyDown = (photos: string[], title?: string) => (e: KeyboardEvent) => {
-        if (e.key === 'Enter' || e.key === ' ') {
-            e.stopPropagation();
-            e.preventDefault();
-            openLightbox(photos, title, e.currentTarget as HTMLElement);
-        }
-    };
 
     // Accessibility: Focus trap & Escape key handling for MyDealsModal
     useEffect(() => {
@@ -135,8 +174,8 @@ export function MyDealsModal({
         }, 30);
 
         const handleKeyDown = (e: globalThis.KeyboardEvent) => {
-            // If the lightbox or a sheet (card's sheet or a marker's sheet) is open, its own trap and Escape listener take precedence
-            if (lightboxOpenRef.current || sheetShownRef.current || document.querySelector(MARKER_SHEET)) return;
+            // If a sheet (card's sheet or a marker's sheet) is open, its own trap and Escape listener take precedence
+            if (sheetShownRef.current || document.querySelector(MARKER_SHEET)) return;
 
             if (e.key === 'Escape') {
                 e.preventDefault();
@@ -209,6 +248,11 @@ export function MyDealsModal({
         }
         return map;
     }, [preview, effectiveTransactions, transactions]);
+    // A one-off listing a standing deal took stays off the board ('pending') while the deal runs, yet nothing is held in
+    // trust: each period is paid at its start (DESIGN-standing-deals-upfront-fable §1, §3). Its card says 🔁 STANDING.
+    const standingPostIds = useMemo(() => new Set((preview ? effectiveTransactions : transactions)
+        .filter(t => !!t.standingId && (t.standingPhase === 'paid' || t.standingPhase === 'short'))
+        .map(t => t.postId)), [preview, effectiveTransactions, transactions]);
 
     const currentPubkey = (preview ? effectiveIdentity : identity)?.publicKey || '';
     const rawTxs = preview ? effectiveTransactions : transactions;
@@ -303,24 +347,28 @@ export function MyDealsModal({
 
                 {/* Tab bar */}
                 <div className="px-4 pt-4 pb-3 border-b border-nature-100 dark:border-nature-800 shrink-0 bg-nature-50/50 dark:bg-nature-900/20">
-                    <div className="flex bg-nature-100 dark:bg-nature-800 rounded-xl p-1 shadow-inner">
+                    {/* A word is never broken inside it (at 320 px with 1.3x text the tabs read "In Progr|ess", "Histor|y"):
+                        a label wraps at its spaces, each tab is at least as wide as its longest word and its count, and
+                        where even those don't fit side by side the tabs wrap onto a second row. */}
+                    <div className="flex flex-wrap gap-y-1 bg-nature-100 dark:bg-nature-800 rounded-xl p-1 shadow-inner">
                         {[
                             { id: 'pending' as const, label: t('In Progress'), badge: pendingCount },
                             { id: 'active' as const, label: t('My Posts') },
                             { id: 'history' as const, label: t('History') },
-                        ].map(tab => (
+                            ...(billsShown ? [{ id: 'bills' as const, label: billLines.tab() }] : []),
+                        ].map((tab: { id: DealsTab; label: string; badge?: number }) => (
                             <button
                                 key={tab.id}
                                 onClick={() => setDealsTab(tab.id)}
-                                className={`flex-1 min-w-0 flex gap-2 justify-center items-center px-1 py-2 text-sm font-bold leading-tight rounded-lg transition-all ${preview ? 'min-h-[44px] ' : ''}${
+                                className={`flex-1 flex gap-2 justify-center items-center px-1 py-2 text-sm font-bold leading-tight rounded-lg transition-all ${preview ? 'min-h-[44px] ' : ''}${
                                     dealsTab === tab.id
                                         ? 'bg-white dark:bg-nature-900 text-nature-900 dark:text-white shadow-sm'
                                         : 'text-nature-500 hover:text-nature-700 dark:text-nature-300 dark:hover:text-nature-300'
                                 }`}
                             >
-                                <span className="min-w-0 break-words text-center">{tab.label}</span>
+                                <span className="text-center">{tab.label}</span>
                                 {tab.badge && tab.badge > 0 ? (
-                                    <span className="bg-bp-danger-fill text-bp-danger-on text-[10px] font-black px-1.5 py-0.5 rounded-full shadow-sm">
+                                    <span className="shrink-0 bg-bp-danger-fill text-bp-danger-on text-[10px] font-black px-1.5 py-0.5 rounded-full shadow-sm">
                                         {tab.badge}
                                     </span>
                                 ) : null}
@@ -362,7 +410,10 @@ export function MyDealsModal({
                             <SampleHeader />
                         </div>
                     )}
-                    {listData.length === 0 ? (
+                    {dealsTab === 'bills' && billsShown ? (
+                        <BillsPanel me={currentPubkey} openBillId={openBillId} onBillOpened={onBillOpened} onMessage={onMessage}
+                            onOpenPost={onNavigateToPost ? (postId) => onNavigateToPost(postId) : undefined} onPostOffer={onPostOffer} />
+                    ) : listData.length === 0 ? (
                         <div className="flex flex-col items-center justify-center py-16 text-center">
                             <span className="text-5xl opacity-30 mb-4">{dealsTab === 'history' ? '📜' : dealsTab === 'pending' ? '🤝' : '📋'}</span>
                             <h4 className="font-bold text-lg text-nature-900 dark:text-white mb-2">
@@ -393,9 +444,28 @@ export function MyDealsModal({
                                     const isCompleted = item.status === 'completed';
                                     const isPending = item.status === 'pending';
                                     const isRequested = item.status === 'requested';
-                                    const isInteractive = isPending || (dealsTab === 'pending' && isRequested);
-                                    const needsReview = isCompleted && ((isBuyer && !item.ratedByBuyer) || (!isBuyer && !item.ratedBySeller));
+                                    // A standing deal still running, on its current period's row (DESIGN-standing-deals-fable §2.2): one card
+                                    // with 🔁 STANDING and its panel's line; short of the next period, its row is the period last settled,
+                                    // and the card still opens the listing, where Stop is.
+                                    const standing = dealsTab === 'pending' ? standingPanel(item, currentPubkey, (iso) => formatDate(new Date(iso), 'day-month')) : null;
+                                    const isInteractive = isPending || !!standing || (dealsTab === 'pending' && isRequested);
+                                    // Core's rule: a standing deal asks for one review, on its first period (design §3).
+                                    const needsReview = !standing && isCompleted && dealStep(item, currentPubkey).state === 'done-to-review';
+                                    // An ended standing deal's History line: stopped in the grace, or its grace run out (amendment §1, §2);
+                                    // else a period paid at less than the price by agreement, in the Ledger memo's words
+                                    // (DESIGN-getting-paid-fable §3.2), as on the phone.
+                                    const historyLine = dealsTab === 'history'
+                                        ? (standingHistoryLine(item, currentPubkey, (iso) => formatDate(new Date(iso), 'day-month'))
+                                            ?? standingLoweredHistoryLine(item, effectiveTransactions, currentPubkey))
+                                        : null;
                                     const partnerCallsign = isBuyer ? item.sellerCallsign : item.buyerCallsign;
+                                    const partnerKey = isBuyer ? item.sellerPublicKey : item.buyerPublicKey;
+                                    const notSeenText = !preview && dealsTab === 'pending' && !standing ? notSeenWords(notSeenOfDeal({
+                                        asked: dealStep(item, currentPubkey).state === 'asked',
+                                        chat: readCursors.has(partnerKey),
+                                        createdAt: item.createdAt,
+                                        peerReadAt: readCursors.get(partnerKey) ?? null,
+                                    }, Date.now()), partnerCallsign || null) : null;
 
                                     if (!preview) {
                                         return (
@@ -404,7 +474,7 @@ export function MyDealsModal({
                                                 data-testid={`deal-card-${item.id}`}
                                                 role={isInteractive ? 'button' : undefined}
                                                 tabIndex={isInteractive ? 0 : undefined}
-                                                aria-label={isInteractive ? t('View deal: {title}', { title: item.postTitle }) : undefined}
+                                                aria-label={isInteractive ? t('View deal: {title}', { title: item.postTitle ? itemDealTitle(item, item.postTitle) : item.postTitle }) : undefined}
                                                 onKeyDown={isInteractive ? (e) => {
                                                     if (e.key === 'Enter' || e.key === ' ') {
                                                         e.preventDefault();
@@ -429,18 +499,9 @@ export function MyDealsModal({
                                             >
                                                 <div className="flex gap-3 mb-2">
                                                     {item.coverImage ? (
-                                                        <button
-                                                            type="button"
-                                                            onClick={(e) => {
-                                                                e.stopPropagation();
-                                                                openLightbox([item.coverImage!], item.postTitle, e.currentTarget);
-                                                            }}
-                                                            onKeyDown={photoKeyDown([item.coverImage!], item.postTitle)}
-                                                            aria-label={t('View enlarged photo: {title}', { title: item.postTitle })}
-                                                            className="w-14 h-14 rounded-xl overflow-hidden border border-nature-100 dark:border-nature-800 shrink-0 cursor-zoom-in focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500"
-                                                        >
-                                                            <img src={listPhotoUrl(item.coverImage)} alt={t('Cover', undefined, "a listing's cover photo")} className="w-full h-full object-cover" />
-                                                        </button>
+                                                        <div className="relative w-14 h-14 rounded-xl overflow-hidden border border-nature-100 dark:border-nature-800 shrink-0">
+                                                            <ListPhoto photo={item.coverImage} fallback={<span className="w-full h-full flex items-center justify-center bg-nature-100 dark:bg-nature-800" aria-hidden="true"><span className="text-xl opacity-50">{isBuyer ? '🛒' : '🏷️'}</span></span>} alt={t('Cover', undefined, "a listing's cover photo")} className="w-full h-full object-cover" />
+                                                        </div>
                                                     ) : (
                                                         <div className="w-14 h-14 rounded-xl bg-nature-100 dark:bg-nature-800 flex items-center justify-center shrink-0">
                                                             <span className="text-xl opacity-50">{isBuyer ? '🛒' : '🏷️'}</span>
@@ -449,6 +510,9 @@ export function MyDealsModal({
                                                     <div className="flex-1 min-w-0">
                                                         <div className="flex flex-wrap justify-between items-start gap-x-2 gap-y-1 mb-1">
                                                             <div className="flex flex-wrap items-center gap-x-2 gap-y-0.5 min-w-0">
+                                                                {/* A standing deal's row out of trust (short: the period last settled) is no finished deal:
+                                                                    its card says 🔁 STANDING only, never "completed" (round 2 of #3000), as on the phone. */}
+                                                                {!(standing && !isPending) && (
                                                                 <span className={`text-[9px] font-black uppercase tracking-wider px-2 py-0.5 rounded-md ${
                                                                     isCompleted ? 'bg-bp-chip-ok-tint text-bp-chip-ok-ink'
                                                                     : (isPending || isRequested) ? 'bg-bp-chip-warn-tint text-bp-chip-warn-ink'
@@ -456,24 +520,44 @@ export function MyDealsModal({
                                                                 }`}>
                                                                     {dealStatusWords(item.status)}
                                                                 </span>
+                                                                )}
+                                                                {standing && (
+                                                                    <span data-testid={`standing-chip-${item.id}`} className="text-[9px] font-black uppercase tracking-wider px-2 py-0.5 rounded-md bg-bp-chip-ok-tint text-bp-chip-ok-ink">
+                                                                        {standingLines.chip()}
+                                                                    </span>
+                                                                )}
                                                                 <span className="text-[10px] text-nature-400 font-bold">
                                                                     {dealDate(item.createdAt)}
                                                                 </span>
                                                             </div>
                                                             <div className="flex items-center shrink-0 whitespace-nowrap ml-auto">
                                                                 <span className={`font-black text-sm ${isBuyer ? 'text-red-500 dark:text-red-300' : 'text-emerald-500 dark:text-emerald-400'}`}>
-                                                                    {isBuyer ? '- ' : '+ '}{beans(item.credits)}
+                                                                    {isBuyer ? '- ' : '+ '}{beans(item.amount_c)}
                                                                 </span>
                                                                 <img src="/assets/bean.png" className="w-3.5 h-3.5 ml-1" alt={t('B', undefined, 'the Beans sign')} />
                                                             </div>
                                                         </div>
                                                         <h4 dir="auto" className="font-bold text-nature-950 dark:text-white text-[15px] truncate">
-                                                            {item.postTitle}
+                                                            {item.postTitle ? itemDealTitle(item, item.postTitle) : item.postTitle}
                                                         </h4>
                                                         {dealsTab === 'pending' && (
-                                                            <p className="text-xs text-nature-600 dark:text-nature-400 mt-1">
-                                                                {dealStateWords(dealStep(item, currentPubkey), partnerCallsign)}
+                                                            <p data-testid={`deal-state-${item.id}`} role={standing?.warning ? 'alert' : undefined}
+                                                                className={`text-xs mt-1 break-words ${standing?.warning ? 'font-bold text-amber-800 dark:text-amber-300' : 'text-nature-600 dark:text-nature-400'}`}>
+                                                                {standing ? standing.status : dealStateWords(dealStep(item, currentPubkey), partnerCallsign)}
                                                             </p>
+                                                        )}
+                                                        {/* My request still waiting, and the other person not in our chat since I made it
+                                                            (core notSeenOfDeal): the same for everyone, from the tick's cursor alone. */}
+                                                        {notSeenText && (
+                                                            <p data-testid={`deal-not-seen-${item.id}`} dir="auto" className="text-xs mt-1 break-words text-nature-600 dark:text-nature-400">{notSeenText}</p>
+                                                        )}
+                                                        {/* The payer's open ask to pay less, for either side (DESIGN-getting-paid-fable §3.2): its line only;
+                                                            the card opens the listing, where Answer and Take it back are (small cards open the item). */}
+                                                        {standing?.askLine && (
+                                                            <p data-testid={`deal-ask-${item.id}`} dir="auto" className="text-xs mt-1 break-words font-bold text-nature-900 dark:text-white">{standing.askLine}</p>
+                                                        )}
+                                                        {historyLine && (
+                                                            <p data-testid={`deal-history-${item.id}`} dir="auto" className="text-xs mt-1 break-words text-nature-600 dark:text-nature-400">{historyLine}</p>
                                                         )}
                                                     </div>
                                                 </div>
@@ -533,18 +617,9 @@ export function MyDealsModal({
                                         >
                                             <div className="flex gap-3 mb-2">
                                                 {item.coverImage ? (
-                                                    <button
-                                                        type="button"
-                                                        onClick={(e) => {
-                                                            e.stopPropagation();
-                                                            openLightbox([item.coverImage!], item.postTitle, e.currentTarget);
-                                                        }}
-                                                        onKeyDown={photoKeyDown([item.coverImage!], item.postTitle)}
-                                                        aria-label={t('View enlarged photo: {title}', { title: item.postTitle })}
-                                                        className="w-14 h-14 rounded-xl overflow-hidden border border-nature-100 dark:border-nature-800 shrink-0 cursor-zoom-in focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500"
-                                                    >
-                                                        <img src={listPhotoUrl(item.coverImage)} alt={t('Cover', undefined, "a listing's cover photo")} className="w-full h-full object-cover" />
-                                                    </button>
+                                                    <div className="relative w-14 h-14 rounded-xl overflow-hidden border border-nature-100 dark:border-nature-800 shrink-0">
+                                                        <ListPhoto photo={item.coverImage} fallback={<span className="w-full h-full flex items-center justify-center bg-nature-100 dark:bg-nature-800 text-xl text-nature-600 dark:text-nature-300" aria-hidden="true">{isBuyer ? '🛒' : '🏷️'}</span>} alt={t('Cover', undefined, "a listing's cover photo")} className="w-full h-full object-cover" />
+                                                    </div>
                                                 ) : (
                                                     <div className="w-14 h-14 rounded-xl bg-nature-100 dark:bg-nature-800 flex items-center justify-center shrink-0">
                                                         <span className="text-xl text-nature-600 dark:text-nature-300">{isBuyer ? '🛒' : '🏷️'}</span>
@@ -567,7 +642,7 @@ export function MyDealsModal({
                                                         </div>
                                                         <div className="flex items-center shrink-0 whitespace-nowrap ml-auto">
                                                             <span className={`font-black text-sm whitespace-nowrap shrink-0 ${isBuyer ? 'text-bp-ink-danger' : 'text-emerald-500 dark:text-emerald-400'}`}>
-                                                                {isBuyer ? '- ' : '+ '}{beans(item.credits)}
+                                                                {isBuyer ? '- ' : '+ '}{beans(item.amount_c)}
                                                             </span>
                                                             <img src="/assets/bean.png" className="w-3.5 h-3.5 ml-1 shrink-0" alt={t('B', undefined, 'the Beans sign')} />
                                                         </div>
@@ -631,7 +706,8 @@ export function MyDealsModal({
                                 if (!preview) {
                                     const coverImage = item.photos && item.photos.length > 0 ? item.photos[0] : null;
                                     const relatedTx = activeTxsByPostId.get(item.id)?.[0];
-                                    const isHeld = item.status === 'pending' || relatedTx?.status === 'pending';
+                                    const standingTaken = item.status === 'pending' && relatedTx?.status !== 'pending' && standingPostIds.has(item.id);
+                                    const isHeld = !standingTaken && (item.status === 'pending' || relatedTx?.status === 'pending');
                                     const isActionRequired = relatedTx?.status === 'requested' && ((item.authorPublicKey ?? (item as any).author_pubkey) === currentPubkey);
 
                                     return (
@@ -666,18 +742,9 @@ export function MyDealsModal({
                                         >
                                             <div className="flex gap-4">
                                                 {coverImage ? (
-                                                    <button
-                                                        type="button"
-                                                        onClick={(e) => {
-                                                            e.stopPropagation();
-                                                            openLightbox(item.photos || [coverImage], item.title, e.currentTarget);
-                                                        }}
-                                                        onKeyDown={photoKeyDown(item.photos || [coverImage], item.title)}
-                                                        aria-label={t('View enlarged photo: {title}', { title: item.title })}
-                                                        className="w-14 h-14 rounded-xl overflow-hidden border border-nature-100 dark:border-nature-800 shrink-0 cursor-zoom-in focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500"
-                                                    >
-                                                        <img src={listPhotoUrl(coverImage)} alt={t('Cover', undefined, "a listing's cover photo")} className="w-full h-full object-cover" />
-                                                    </button>
+                                                    <div className="relative w-14 h-14 rounded-xl overflow-hidden border border-nature-100 dark:border-nature-800 shrink-0">
+                                                        <ListPhoto photo={coverImage} fallback={<span className="w-full h-full flex items-center justify-center bg-nature-100 dark:bg-nature-800" aria-hidden="true"><span className="text-xl opacity-50">📦</span></span>} alt={t('Cover', undefined, "a listing's cover photo")} className="w-full h-full object-cover" />
+                                                    </div>
                                                 ) : (
                                                     <div className="w-14 h-14 rounded-xl bg-nature-100 dark:bg-nature-800 flex items-center justify-center shrink-0">
                                                         <span className="text-xl opacity-50">📦</span>
@@ -700,7 +767,7 @@ export function MyDealsModal({
                                                         </div>
                                                         <div className="flex items-center">
                                                             <span className="font-black text-sm text-indigo-500 dark:text-indigo-300">
-                                                                {beans(item.credits ?? '?')}
+                                                                {beans(item.price_c ?? '?')}
                                                             </span>
                                                             <img src="/assets/bean.png" className="w-3.5 h-3.5 ml-1" alt={t('B', undefined, 'the Beans sign')} />
                                                         </div>
@@ -712,7 +779,9 @@ export function MyDealsModal({
                                                         isActionRequired ? 'text-amber-800 dark:text-amber-400' : 'text-nature-500 dark:text-nature-400'
                                                     }`}>
                                                         {(() => {
-                                                            if (isHeld) {
+                                                            if (standingTaken) {
+                                                                return standingLines.chip();
+                                                            } else if (isHeld) {
                                                                 return t('🤝 Held in Trust');
                                                             } else if (relatedTx?.status === 'requested') {
                                                                 return isActionRequired ? t('⚠️ Action Required') : t('⏳ Awaiting Approval');
@@ -749,18 +818,9 @@ export function MyDealsModal({
                                     >
                                         <div className="flex gap-4">
                                             {coverImage ? (
-                                                <button
-                                                    type="button"
-                                                    onClick={(e) => {
-                                                        e.stopPropagation();
-                                                        openLightbox(item.photos || [coverImage], item.title, e.currentTarget);
-                                                    }}
-                                                    onKeyDown={photoKeyDown(item.photos || [coverImage], item.title)}
-                                                    aria-label={t('View enlarged photo: {title}', { title: item.title })}
-                                                    className="w-14 h-14 rounded-xl overflow-hidden border border-nature-100 dark:border-nature-800 shrink-0 cursor-zoom-in focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500"
-                                                >
-                                                    <img src={listPhotoUrl(coverImage)} alt={t('Cover', undefined, "a listing's cover photo")} className="w-full h-full object-cover" />
-                                                </button>
+                                                <div className="relative w-14 h-14 rounded-xl overflow-hidden border border-nature-100 dark:border-nature-800 shrink-0">
+                                                    <ListPhoto photo={coverImage} fallback={<span className="w-full h-full flex items-center justify-center bg-nature-100 dark:bg-nature-800 text-xl text-nature-600 dark:text-nature-300" aria-hidden="true">📦</span>} alt={t('Cover', undefined, "a listing's cover photo")} className="w-full h-full object-cover" />
+                                                </div>
                                             ) : (
                                                 <div className="w-14 h-14 rounded-xl bg-nature-100 dark:bg-nature-800 flex items-center justify-center shrink-0">
                                                     <span className="text-xl text-nature-600 dark:text-nature-300">📦</span>
@@ -776,7 +836,7 @@ export function MyDealsModal({
                                                     </span>
                                                     <div className="flex items-center shrink-0 whitespace-nowrap ml-auto">
                                                         <span className="font-black text-sm text-indigo-500 dark:text-indigo-300 whitespace-nowrap shrink-0">
-                                                            {beans(item.credits ?? '?')}
+                                                            {beans(item.price_c ?? '?')}
                                                         </span>
                                                         <img src="/assets/bean.png" className="w-3.5 h-3.5 ml-1 shrink-0" alt={t('B', undefined, 'the Beans sign')} />
                                                     </div>
@@ -798,16 +858,6 @@ export function MyDealsModal({
                 </div>
             </div>
             </div>
-            {lightboxState?.isOpen && (
-                <ImageLightbox
-                    isOpen={lightboxState.isOpen}
-                    photos={lightboxState.photos}
-                    initialIndex={lightboxState.initialIndex}
-                    title={lightboxState.title}
-                    triggerElement={lightboxState.triggerElement}
-                    onClose={() => setLightboxState(null)}
-                />
-            )}
             {sheetShown === 'sheet' && (
                 <LocalCommunitySheet
                     feature="escrow"

@@ -1,35 +1,43 @@
-import React, { useState, useEffect, useRef, useReducer, useCallback } from 'react';
-import { StyleSheet, View, Text, FlatList, Animated, Pressable, useWindowDimensions, Platform, Alert, TextInput, ScrollView, DeviceEventEmitter, ActivityIndicator, RefreshControl, LayoutAnimation } from 'react-native';
+import React, { useState, useEffect, useRef, useReducer, useCallback, useMemo } from 'react';
+import { StyleSheet, View, Text, FlatList, Animated, Pressable, useWindowDimensions, Platform, TextInput, ScrollView, DeviceEventEmitter, ActivityIndicator, RefreshControl, LayoutAnimation, AppState } from 'react-native';
+import { fabClearanceDp } from '../../utils/fab-band';
 import { MaterialCommunityIcons } from '@expo/vector-icons';
+import { keyboardAwareList } from '../../components/keyboardAwareList';
 import * as SecureStore from 'expo-secure-store';
 import { useFocusEffect, router, useLocalSearchParams } from 'expo-router';
 import { setHelpContext } from '../../utils/tour-store';
-import { getPosts, getMarketplaceTransactions, getBalance, fetchGroups, fetchMyEvents, isRouteMissing, type GroupItem } from '../../utils/db';
+import { getPosts, getNearbyKeptPostIds, getMarketplaceTransactions, fetchGroups, fetchMyEvents, isRouteMissing, type GroupItem } from '../../utils/db';
 import { marketCardPicture } from '../../utils/market-card-picture';
 import { getBlockedUsers, BLOCKLIST_UPDATED_EVENT } from '../../utils/blocklist';
 import { refusalHere, type Refusal } from '../../utils/members-only-listings';
 import { marketEmptyState, refusalLines } from '../../utils/market-empty-state';
-import { noAreaLineHere } from '../../utils/nearby-area';
+import { noAreaLineHere, memberAreaHere, type NearbyArea } from '../../utils/nearby-area';
 import { NoAreaLine } from '../../components/NoAreaLine';
 import { pollsInformal, showcaseMode } from '../../utils/node-profile';
 import { useGlobalGuestVisit } from '../../utils/use-global-guest-visit';
 import { requestSync, isPillarSyncActive, syncLandedOnThisCopy, PILLAR_SYNC_ENDED } from '../../services/pillar-sync';
 import { useIdentity } from '../IdentityContext';
 import { RadiusPickerModal } from '../../components/RadiusPickerModal';
-import { MyDealsSheet, usePendingDealsCount } from '../../components/MyDealsSheet';
+import { MyDealsSheet, usePendingDealsCount, type DealsTab } from '../../components/MyDealsSheet';
+import { BillsGiftTab } from '../../components/BillsGift';
 import { PostAuthorTrust, isElder } from '../../components/PostAuthorTrust';
 import { ListingCopyLine } from '../../components/ListingCopyLine';
 import { TrustPickerSheet, TRUST_FILTERS } from '../../components/TrustPickerSheet';
-import { CurrencyDisplay } from '../../components/CurrencyDisplay';
+import { ListingPrice } from '../../components/ListingPrice';
+import { ListingEachLine } from '../../components/ListingEachLine';
 import { ActivityWaterfall } from '../../components/ActivityWaterfall';
 import { categoryEmoji, categoryLabel } from '../../constants/categories';
 import { palette } from '../../constants/colors';
 import { useTheme, useStyles } from '../ThemeContext';
 import { PollCard } from '../../components/PollCard';
+import { PollGridTile } from '../../components/PollGridTile';
 import { NewPollModal } from '../../components/NewPollModal';
 import { EventCard, EVENT_ACCENT } from '../../components/EventCard';
 import { CategoryTile } from '../../components/CategoryTile';
 import { MARKET_GRID_CROP, MarketCardPicture } from '../../components/MarketCardPicture';
+import { cardContentPosition } from '../../utils/photo-focus';
+import { CardChip, gridTextBlock, useCardShell } from '../../components/market-card-shell';
+import { gridRows, type GridRow } from '../../utils/market-grid-rows';
 import { NewEventModal } from '../../components/NewEventModal';
 import { NewPostTypeSheet } from '../../components/NewPostTypeSheet';
 import { OwnerWordsPrompt } from '../../components/OwnerWordsPrompt';
@@ -42,16 +50,18 @@ import { FilterChipRow, FilterChipBar } from '../../components/FilterChipRow';
 import { FilterChipButton, FilterChipPanel } from '../../components/FilterChipPicker';
 import { CATEGORY_FILTER_CHIPS, categoryChipLabel, categoryPanelReducer } from '../../utils/map-filters';
 import {
-    MARKET_TYPE_PILLS, marketFilterFromLink, marketSearchFromLink, marketSecondRow, feedPostVisible, marketFiltersActive, marketFilterSummary, marketFeedQuery, distanceChipLabel, trustChipLabel, beansChipLabel,
+    MARKET_TYPE_PILLS, marketFilterFromLink, marketSearchFromLink, marketSecondRow, feedPostVisible, forYouEmojis, marketFiltersActive, marketFilterSummary, marketFeedQuery, distanceChipLabel, trustChipLabel, beansChipLabel,
     type MarketTypeFilter, type MarketFilterState,
     marketSearchQuery, marketAnswerStands, marketSearchMatches, marketSearchToSave, saveSearchParam,
 } from '../../utils/market-filters';
 import { SaveSearchButton } from '../../components/SaveSearchButton';
-import { localDaysAgo } from '../../utils/feed-sections';
+import { localDaysAgo, sectionsOfOrdered } from '../../utils/feed-sections';
 import { useNodeProfile } from '../../utils/use-node-profile';
 import { useReaderFeatures } from '../../utils/use-reader-features';
-import { marketShowsBeans, marketExtras, marketSearchDistanceParams, marketFeedSections } from '../../utils/market-global';
+import { marketShowsBeans, marketExtras, marketSearchDistanceParams, marketStream, nearbyCircle, newestWithinLine, distancesFrom } from '../../utils/market-global';
+import { formatDistance } from '../../utils/events';
 import { readPhoneInterests, saveInterests } from '../../utils/home-store';
+import { interestChips } from '../../utils/home-cards';
 import { anchorUrl } from '../../utils/node-post';
 import { ExampleListings } from '../../components/ExampleListings';
 import { LookAroundCard } from '../../components/LookAroundCard';
@@ -59,52 +69,44 @@ import { openLookDoor } from '../../utils/look-door';
 import { useLookingAround } from '../../utils/use-looking-around';
 import { exampleListingsOn, showExampleListings } from '../../utils/example-listings';
 import { MarketCircleLine } from '../../components/MarketCircleLine';
+import { MarketLearnLine } from '../../components/learn/MarketLearnLine';
 import * as Location from 'expo-location';
 import AsyncStorage from '@react-native-async-storage/async-storage';
-import { copyPriceLine, eventCopyOf, listingChips, listingChipWords, listingFreeTags, readsOwnData, t, tn, upperCase, word, elsewhereFill, FILL_BELOW, postTagsOf, searchTagsFor, tagIndex, freshBanner, recordFreshBannerDismissal, type WordKey } from '@beanpool/core';
+import { copyPriceLine, eventCopyOf, listingChips, listingChipWords, listingFreeTags, readsOwnData, t, tn, upperCase, word, elsewhereFill, FILL_BELOW, postTagsOf, searchTagsFor, tagIndex, freshBanner, recordFreshBannerDismissal, MARKET_SEEN_KEY, NEW_SINCE_LINE, newestListed, newSinceIndex, parseSeenListed, INTERESTS_WORDS, type WordKey } from '@beanpool/core';
+// A price for each one: the card's pieces (slice P2).
+import { isPriceUnit, perItemCard } from '@beanpool/core';
 import { ELSEWHERE_HEADING, fillWanted as marketFillWanted, readElsewhere, marketServerFilter, normalizeServerPosts } from '../../utils/market-fill';
 import { isPostPinned, anyLivePin, marketPins } from '../../utils/pins';
-
-/** The For You interests' categories. Labels are word() keys (the same as constants/categories.ts), shown through t(). */
-export const MARKETPLACE_CATEGORIES: ReadonlyArray<{ id: string; emoji: string; label: WordKey }> = [
-    { id: 'all', emoji: '🏷️', label: word('All Categories') },
-    { id: 'food', emoji: '🥕', label: word('Food') },
-    { id: 'services', emoji: '🤝', label: word('Services') },
-    { id: 'labour', emoji: '👷', label: word('Labour') },
-    { id: 'tools', emoji: '🛠️', label: word('Tools') },
-    { id: 'goods', emoji: '📦', label: word('Goods') },
-    { id: 'garden', emoji: '🌻', label: word('Garden') },
-    { id: 'housing', emoji: '🏠', label: word('Housing') },
-    { id: 'transport', emoji: '🚗', label: word('Transport') },
-    { id: 'education', emoji: '📚', label: word('Education') },
-    { id: 'arts', emoji: '🎨', label: word('Arts') },
-    { id: 'health', emoji: '🌿', label: word('Health') },
-    { id: 'care', emoji: '❤️', label: word('Care') },
-    { id: 'animals', emoji: '🐾', label: word('Animals') },
-    { id: 'tech', emoji: '💻', label: word('Tech') },
-    { id: 'energy', emoji: '☀️', label: word('Energy') },
-    { id: 'general', emoji: '🌱', label: word('General') },
-];
-
-// ⚡ Bolt: O(1) Map lookup for marketplace categories instead of repeated O(C) .find() scans
-export const MARKETPLACE_CATEGORIES_BY_ID = new Map(MARKETPLACE_CATEGORIES.map(c => [c.id, c]));
 
 const MIN_FEED_UNDER_PANEL = 48;
 
 /** The headings the list view draws between its rows: word() keys, shown through t() (renderItem). */
 const YOUR_EVENTS_HEADING = word('Your events');
+/** The "New since you last looked" line's words (core's key, shown through t()). */
+const NEW_SINCE_WORDS = { line: NEW_SINCE_LINE };
 const FOR_YOU_HEADING = word('★ For You Feed');
 
 /** A listing's type badge, in the member's language (the listing branch only: polls and events have cards of their own). */
 const typeBadge = (type: string): string => (type === 'offer' ? t('OFFER') : t('NEED'));
 
-/** The unit after a listing's price: per hour, day, week or month, or none for a total. */
+/** The unit after a listing's price: per hour, day, week, month, year or kilo, or none for a total. */
 function priceUnit(priceType: string | null | undefined): string {
-    if (priceType === 'hourly') return t('/Hr', undefined, 'price per hour');
-    if (priceType === 'daily') return t('/Dy', undefined, 'price per day');
-    if (priceType === 'weekly') return t('/Wk', undefined, 'price per week');
-    if (priceType === 'monthly') return t('/Mo', undefined, 'price per month');
-    return '';
+    if (!isPriceUnit(priceType)) return '';
+    switch (priceType) {
+        case 'hourly': return t('/Hr', undefined, 'price per hour');
+        case 'daily': return t('/Dy', undefined, 'price per day');
+        case 'weekly': return t('/Wk', undefined, 'price per week');
+        case 'monthly': return t('/Mo', undefined, 'price per month');
+        case 'yearly': return t('/Yr', undefined, 'price per year');
+        case 'per_kg': return t('/kg', undefined, 'price per kilo');
+        case 'fixed':
+        case 'each':
+            return '';
+        default: {
+            const _exhaustive: never = priceType;
+            return _exhaustive;
+        }
+    }
 }
 
 /** The compact row's author line: whole sentences per variant, with the Elder mark and the member's own. */
@@ -134,6 +136,8 @@ export default function MarketScreen() {
     // for a member's first 30 days). Local communities are unchanged: a node that says nothing trades in Beans.
     const nodeProfile = useNodeProfile();
     const showsBeans = marketShowsBeans(nodeProfile?.features);
+    // For You's chips: what this community keeps (its `interestIds`, #3408 slice I4), the Market's 17 where it names none.
+    const forYouChips = useMemo(() => interestChips(nodeProfile?.features), [nodeProfile?.features]);
     // Each feature's mode for this reader, `undefined` until the phone's copy of the node's profile is read (a moment, no
     // network): nothing of a feature is read until its mode is known, and a preview reads none of the reader's own.
     const reader = useReaderFeatures();
@@ -145,43 +149,12 @@ export default function MarketScreen() {
     const escrowMode = modeOf('escrow');
     const dealsPreview = escrowMode === 'preview';
     const showsDeals = escrowMode !== 'hidden';
-    const beansMode = modeOf('beans');
     // The loads below run from listeners set up once: they read the mode as it is now, not as it was then.
     const escrowModeNow = useRef(escrowMode);
     escrowModeNow.current = escrowMode;
     // The phone's own-data rule (utils/reads-own.ts, core's readsOwnData): not until the mode is known, never in preview.
     const readsOwnDeals = () => readsOwnData(escrowModeNow.current);
 
-    // Contributions-First quest card: shown until the member has listed their
-    // first Offer (the gate that unlocks posting Needs / accepting Offers), so
-    // the rule reads as a friendly next step here instead of being discovered
-    // through a rejection modal mid-trade. Re-checked on every focus, so it
-    // disappears the moment their first Offer is posted.
-    const [showFirstOfferQuest, setShowFirstOfferQuest] = useState(false);
-    useFocusEffect(
-        React.useCallback(() => {
-            let cancelled = false;
-            (async () => {
-                if (!identity?.publicKey) return;
-                // A Beans quest: not asked until Beans' mode is known, and never where they are previewed (getBalance
-                // also asks the node for the reader's own balance).
-                if (beansMode === undefined) return;
-                if (beansMode === 'preview') { setShowFirstOfferQuest(false); return; }
-                if (await AsyncStorage.getItem('beanpool_first_offer_quest_dismissed')) return;
-                try {
-                    const b: any = await getBalance(identity.publicKey);
-                    if (!cancelled) setShowFirstOfferQuest(!!b?.isBlockedFromTrading);
-                } catch {
-                    // Unknown (offline / old node) — don't show the card on a guess.
-                }
-            })();
-            return () => { cancelled = true; };
-        }, [identity?.publicKey, beansMode])
-    );
-    const dismissFirstOfferQuest = () => {
-        setShowFirstOfferQuest(false);
-        AsyncStorage.setItem('beanpool_first_offer_quest_dismissed', 'true').catch(() => {});
-    };
     const [filter, setFilter] = useState<MarketTypeFilter>('all');
     // The "?" names Polls' own guide page while they are what the Market shows (DESIGN-getting-started-fable.md §4).
     useFocusEffect(useCallback(() => {
@@ -189,6 +162,10 @@ export default function MarketScreen() {
         return () => setHelpContext(null);
     }, [filter]));
     
+    // The style box (components/market-card-shell.ts): the list card's shell, its picture slot and its chips, shared with EventCard;
+    // and the grid tile's four-row text block at this phone's font scale.
+    const shell = useCardShell();
+    const gridBlock = useMemo(() => gridTextBlock(fontScale), [fontScale]);
     const styles = useStyles(({ theme, colors }) => StyleSheet.create({
         safeArea: { flex: 1, backgroundColor: colors.surface.page },
         listContent: { paddingHorizontal: 16, paddingTop: 0, paddingBottom: 100 },
@@ -267,69 +244,21 @@ export default function MarketScreen() {
         },
         chipDivider: { width: 1, height: 24, backgroundColor: colors.border.default, alignSelf: 'center' },
 
-        // Cards
-        card: {
-            backgroundColor: colors.surface.card,
-            borderRadius: 14,
-            marginBottom: 8,
-            borderWidth: 1,
-            borderColor: colors.border.default,
-            shadowColor: '#000',
-            shadowOffset: { width: 0, height: 2 },
-            shadowOpacity: 0.05,
-            shadowRadius: 8,
-            elevation: 2,
-            overflow: 'hidden'
-        },
+        // Cards: the shell is the style box's (shell.card); these are the variants the screen lays over it.
         elderCard: {
             borderLeftWidth: 3,
             borderLeftColor: colors.trust.star,
             shadowColor: colors.trust.star,
             shadowOpacity: 0.15,
         },
-        pulseCard: {
-            borderWidth: 2,
-            borderColor: palette.amber400,
-            backgroundColor: theme === 'dark' ? colors.feedback.warning.bg : '#fffbeb',
-            shadowColor: palette.amber500,
-            shadowOpacity: 0.25,
-            shadowRadius: 10,
-        },
-        gridRow: { gap: 16 },
-        gridCard: { flex: 1, marginBottom: 16 },
-        gridImageWrapper: { position: 'relative', width: '100%', aspectRatio: 4 / 3 },
-        gridImage: { width: '100%', height: '100%' },
-        gridFallback: { backgroundColor: colors.surface.subtle, justifyContent: 'center', alignItems: 'center' },
-        gridFallbackEmoji: { fontSize: 32, opacity: 0.3 },
-        gridBadgeRow: { position: 'absolute', left: 8, right: 8, bottom: 8, flexDirection: 'row', flexWrap: 'wrap', alignItems: 'flex-end', gap: 4 },
-        gridBadge: { backgroundColor: colors.overlay.scrim, paddingHorizontal: 8, paddingVertical: 4, borderRadius: 8, borderWidth: 1, borderColor: colors.overlay.scrimEdge, maxWidth: '100%' },
-        gridPriceEnd: { marginLeft: 'auto' },
-        gridPriceText: { color: colors.text.inverse, fontSize: 13, fontWeight: 'bold' },
-        gridTypeBadge: { position: 'absolute', top: 8, left: 8, paddingHorizontal: 8, paddingVertical: 3, borderRadius: 8 },
-        gridTextContent: { padding: 12 },
-        gridCardTitle: { fontSize: 14, fontWeight: '700', color: colors.text.body, marginBottom: 4 },
-        badge: { paddingHorizontal: 10, paddingVertical: 4, borderRadius: 8 },
-        badgeOffer: { backgroundColor: colors.market.offer.bg, borderWidth: 0 },
-        badgeNeed: { backgroundColor: colors.market.need.bg, borderWidth: 0 },
-        badgeText: { fontSize: 11, fontWeight: '800', color: colors.market.offer.fg, letterSpacing: 0.5 },
+        // The grid tile's photo, its type chip and its foot row of pills are the style box's (shell.gridImageWrapper and the
+        // rest, components/market-card-shell.ts), shared with the event tile (EventCard, slice P3').
         price: { fontSize: 16, fontWeight: '800', color: colors.text.body },
+        // The Pulse's door (DESIGN-pulse-home-fable.md §3.1, P2): the blue of the Pulse card's band on Home, so the Pulse has one
+        // colour everywhere and is never mistaken for the amber Your deals beside the search. 44 dp, no badge, no count.
+        pulseDoor: { minHeight: 44, flexShrink: 1, maxWidth: '45%', marginLeft: 8, paddingHorizontal: 12, borderRadius: 22, justifyContent: 'center', alignItems: 'center', backgroundColor: colors.card.blue.tint },
+        pulseDoorText: { fontSize: 14, fontWeight: '800', color: colors.card.blue.ink },
         fab: { position: 'absolute', bottom: 32, right: 24, backgroundColor: colors.action.fab, paddingVertical: 14, paddingHorizontal: 20, borderRadius: 28, shadowColor: '#000', shadowOffset: { width: 0, height: 4 }, shadowOpacity: 0.2, shadowRadius: 6, elevation: 8, zIndex: 100 },
-        compactRow: {
-            flexDirection: 'row',
-            backgroundColor: colors.surface.card,
-            borderRadius: 14,
-            paddingVertical: 10,
-            paddingHorizontal: 12,
-            marginBottom: 8,
-            borderWidth: 1,
-            borderColor: colors.border.default,
-            alignItems: 'center',
-            shadowColor: '#000',
-            shadowOffset: { width: 0, height: 1 },
-            shadowOpacity: 0.02,
-            shadowRadius: 1,
-            elevation: 1,
-        },
         elderCompactRow: {
             borderLeftWidth: 3,
             borderLeftColor: colors.trust.star,
@@ -346,27 +275,6 @@ export default function MarketScreen() {
             fontSize: 11,
             color: colors.text.secondary,
             marginTop: 1,
-        },
-        compactPrice: {
-            fontSize: 14,
-            fontWeight: '900',
-            color: colors.text.body,
-        },
-        compactBadge: {
-            paddingHorizontal: 6,
-            paddingVertical: 2,
-            borderRadius: 8,
-        },
-        compactBadgeOffer: {
-            backgroundColor: colors.market.offer.bg,
-        },
-        compactBadgeNeed: {
-            backgroundColor: colors.market.need.bg,
-        },
-        compactBadgeText: {
-            fontSize: 9,
-            fontWeight: '800',
-            letterSpacing: 0.5,
         },
         sectionHeader: {
             flexDirection: 'row',
@@ -529,25 +437,31 @@ export default function MarketScreen() {
     const [viewMode, setViewMode] = useState<'list' | 'grid' | 'compact'>('list');
     const [favCategories, setFavCategories] = useState<string[]>([]);
     const [isCustomizerExpanded, setIsCustomizerExpanded] = useState(true);
-    const [, setNowTick] = useState(Date.now()); // A live pin redraws the screen; each draw reads the time itself.
+    // The clock of the Market's order (a live pin ends by it, an event comes back by it): every draw reads the time itself, and the
+    // order is worked out again when this changes or the minute does.
+    const [nowTick, setNowTick] = useState(Date.now());
 
     // "Your events" under ★ For You: the signer's own upcoming RSVPs (decision 1). Its own read, only while
     // that pill is chosen. Empty on anything that goes wrong — a node without the route answers 404, and a
     // community that does not have the feature should show no row rather than an error about it (decision 7).
+    // Read on choosing the pill AND each time the Market comes back into view on it: the event's page is the only place to
+    // answer (the card has no buttons; EventDetail is the one caller of rsvpEvent), and that page is a sheet (post/[id]) over
+    // the Market, which stays mounted under it. The page emits nothing when an answer changes; closing the sheet focuses the
+    // Market again, as does coming back from any other tab, so the rows never keep a mark the member has just changed there
+    // beside a For You copy of the same event that shows the new one (the deciding review of #2874). A read that lands after
+    // the Market has lost focus or left the pill is dropped: the next visit reads again.
     const [myEvents, setMyEvents] = useState<MyEvent[]>([]);
-    const loadMyEvents = useCallback(async () => {
-        if (!identity?.publicKey) return;
-        try {
-            setMyEvents(await fetchMyEvents());
-        } catch (e) {
-            setMyEvents([]);
-            if (!isRouteMissing(e)) console.warn('[Market] Could not read your events:', e);
-        }
-    }, [identity?.publicKey]);
-    useEffect(() => {
-        if (filter !== 'for-you') return;
-        loadMyEvents();
-    }, [filter, loadMyEvents]);
+    useFocusEffect(useCallback(() => {
+        if (filter !== 'for-you' || !identity?.publicKey) return;
+        let live = true;
+        fetchMyEvents()
+            .then(rows => { if (live) setMyEvents(rows); })
+            .catch(e => {
+                if (live) setMyEvents([]);
+                if (!isRouteMissing(e)) console.warn('[Market] Could not read your events:', e);
+            });
+        return () => { live = false; };
+    }, [filter, identity?.publicKey]));
 
     // Fresh listings banner dismissal. The banner is the list's first row, so it scrolls away with it.
     const [dismissedFresh, setDismissedFresh] = useState<string | null>(null);
@@ -591,12 +505,39 @@ export default function MarketScreen() {
             }
         }).catch(() => {});
     }, []);
+
+    // "New since you last looked" (DESIGN-market-order-fable.md §2.9): one stamp on this phone, beside the fresh banner's: the
+    // newest listed time that was on screen, with no search or filter, when the Market was last left. It is read as the Market
+    // comes into view and written as it goes out of view, so the line is where the member stopped, whatever came in since.
+    const [seenListed, setSeenListed] = useState<number | null>(null);
+    const newestOnScreen = useRef<number | null>(null);
+    useFocusEffect(useCallback(() => {
+        let live = true;
+        AsyncStorage.getItem(MARKET_SEEN_KEY).then(val => { if (live) setSeenListed(parseSeenListed(val)); }).catch(() => {});
+        const save = () => {
+            const newest = newestOnScreen.current;
+            if (newest !== null) AsyncStorage.setItem(MARKET_SEEN_KEY, String(newest)).catch(() => {});
+        };
+        // Leaving by Home or by swiping the app away never blurs the screen, so the stamp is also written as the app goes to
+        // the background (or inactive), as the web writes on pagehide; else a member who closes the app from the Market
+        // keeps an old stamp and the seen posts pile up above the line.
+        const appState = AppState.addEventListener('change', (state) => { if (state === 'background' || state === 'inactive') save(); });
+        return () => {
+            live = false;
+            appState.remove();
+            setSeenListed(null);
+            save();
+        };
+    }, []));
     const [searchQuery, setSearchQuery] = useState('');
     const [selectedTag, setSelectedTag] = useState<string | null>(null);
     // A `#tag` tapped: the Market with exactly that typed tag (DESIGN-tags-free-entry-fable.md §4). One filter by tag at a time.
     const [selectedFree, setSelectedFree] = useState<string | null>(null);
     const [blockedUsers, setBlockedUsers] = useState<string[]>([]);
     const [posts, setPosts] = useState<any[]>([]);
+    // The posts tied to the member on this phone (a deal, a chat, an answer): the Market's circle never cuts them, as the copy keeps them.
+    // Null until read: the circle waits for it, so a tie is never cut for a moment.
+    const [keptIds, setKeptIds] = useState<ReadonlySet<string> | null>(null);
     // The clock that ends a pin on screen by the time, without a sync. It runs only while a pin is live in the list: a
     // Market with none (most of them) wakes nothing every 30 seconds. A pin that arrives with a sync changes `posts`.
     const hasLivePin = anyLivePin(posts);
@@ -626,9 +567,14 @@ export default function MarketScreen() {
     // newest listings worldwide, and one line above the feed says so, with the way to Settings → Your area. After each
     // sync, which is when the phone learns the area.
     const [noArea, setNoArea] = useState(false);
+    // The member's own area on such a community (utils/nearby-area.ts memberAreaHere): the Market's circle and each card's distance.
+    const [memberArea, setMemberArea] = useState<NearbyArea | null>(null);
     useFocusEffect(useCallback(() => {
         let live = true;
-        const read = () => { noAreaLineHere(identity?.publicKey).then(v => { if (live) setNoArea(v); }); };
+        const read = () => {
+            noAreaLineHere(identity?.publicKey).then(v => { if (live) setNoArea(v); });
+            memberAreaHere(identity?.publicKey).then(v => { if (live) setMemberArea(prev => (prev && v && prev.lat === v.lat && prev.lng === v.lng) || (!prev && !v) ? prev : v); });
+        };
         read();
         const ended = DeviceEventEmitter.addListener(PILLAR_SYNC_ENDED, read);
         return () => { live = false; ended.remove(); };
@@ -688,12 +634,17 @@ export default function MarketScreen() {
     
     // Deals Sheet
     const [showDealsSheet, setShowDealsSheet] = useState(false);
-    const [dealsInitialTab, setDealsInitialTab] = useState<'active' | 'pending' | 'history'>('pending');
+    const [dealsInitialTab, setDealsInitialTab] = useState<DealsTab>('pending');
     const [showNewPollModal, setShowNewPollModal] = useState(false);
     const [showNewEventModal, setShowNewEventModal] = useState(false);
     // For the distance on event cards. Read only when location is already allowed; the feed never prompts.
     const [myLocation, setMyLocation] = useState<{ lat: number; lng: number } | null>(null);
     const [showNewPostTypePicker, setShowNewPostTypePicker] = useState(false);
+    // "Post your first Offer", the activity list's create and the empty feed's "+ Post a Deal" open this screen's own chooser (the
+    // one the + and ADD POST open), not a chooser on the listing screen. That screen is a full-window transparentModal that
+    // drew nothing until its chooser opened, and on iOS a chooser asked for while it was still being presented was refused:
+    // the empty screen stayed on top and took every tap and scroll (Rob, 9 Nov). Each pick below opens the same form as before.
+    const openNewPostChooser = () => setShowNewPostTypePicker(true);
     const [myTransactions, setMyTransactions] = useState<any[]>([]);
 
     // In preview the pill counts none of the reader's own deals, even one read before the switch that lands after it.
@@ -738,7 +689,9 @@ export default function MarketScreen() {
         }, [filter, groupFilter, identity?.publicKey, userGroupsKey, escrowMode])
     );
 
-    const params = useLocalSearchParams<{ tab?: string, dealsTab?: string, filter?: string, q?: string, new?: string, tag?: string, free?: string }>();
+    const params = useLocalSearchParams<{ tab?: string, dealsTab?: string, bill?: string, filter?: string, q?: string, new?: string, tag?: string, free?: string }>();
+    const [openBillId, setOpenBillId] = useState<string | null>(null);
+    const clearOpenBill = useCallback(() => setOpenBillId(null), []);
 
     // A tag chip tapped on a post detail page opens the Market filtered by that tag (§4.4)
     useEffect(() => {
@@ -795,7 +748,12 @@ export default function MarketScreen() {
             setShowDealsSheet(true);
             router.setParams({ dealsTab: '' });
         }
-    }, [params.tab, params.dealsTab]);
+        // A bill's bell row, push or notice (utils/needs-you.ts billHref): Bills, with that bill's sheet once it is read.
+        if (params.bill) {
+            setOpenBillId(params.bill);
+            router.setParams({ bill: '' });
+        }
+    }, [params.tab, params.dealsTab, params.bill]);
 
     useEffect(() => {
         // Data changed on SOME sync path (messages, balance, or marketplace) → refresh the
@@ -971,6 +929,9 @@ export default function MarketScreen() {
         const runLoad = async () => {
             const data = await getPosts(queryFilter);
             setPosts(data);
+            // The ties the circle never cuts. Not waited for: the list and the deals below never depend on it, and a read that
+            // fails leaves the circle off (nothing cut), never an empty Market.
+            getNearbyKeptPostIds(identity?.publicKey).then(setKeptIds, () => {});
             // The member's own deals: only where deals are live (or read-only) and known to be; an answer that lands
             // after a switch to preview is dropped.
             if (identity && readsOwnDeals()) {
@@ -1035,66 +996,67 @@ export default function MarketScreen() {
     // No answer has no words, whatever the last one was for: a failed read leaves the phone's copy, which the words must narrow.
     const answerStands = marketAnswerStands(searchQuery, searchResults !== null ? searchResultsWords : null);
 
-    let filteredPosts = basePosts.filter(p => {
-        // Type pills, the category chip, the date chips, Distance, Trust, Beans only, groups (utils/market-filters.ts)
-        if (!feedPostVisible(p, filterState, filterCtx)) return false;
+    // The Market's list: what passes the filters, the live pins taken out (utils/pins.ts marketPins), and the rest in the Market's order
+    // (core market-order via utils/market-global.ts marketStream). Worked out again only when an input changes: the posts, the
+    // filters, the search, the circle, the pin clock (nowTick) or the minute, not on every draw, because at eight thousand posts
+    // a sort per draw is felt.
+    const nowMinute = Math.floor(Date.now() / 60_000);
+    const market = useMemo(() => {
+        const nowMs = Date.now();
+        const state: MarketFilterState = {
+            type: filter, category: categoryFilter, eventWindow, trust: trustFilter, beansOnly, radiusKm, center: locationCenter, groupId: groupFilter,
+        };
+        const ctx = { blockedUsers, favCategories, nowMs };
+        const passing = basePosts.filter(p => {
+            // Type pills, the category chip, the date chips, Distance, Trust, Beans only, groups (utils/market-filters.ts)
+            if (!feedPostVisible(p, state, ctx)) return false;
 
-        // Goods search isolation: searching marketplace keywords must not return polls unless explicitly filtered
-        if (searchQuery.trim() && p.type === 'poll' && filter !== 'polls') return false;
+            // Goods search isolation: searching marketplace keywords must not return polls unless explicitly filtered
+            if (searchQuery.trim() && p.type === 'poll' && filter !== 'polls') return false;
 
-        // The node's answer stands for its words, as on the web. Synonym-aware local search for everything else: the phone's
-        // copy, and an answer until the read for these words lands.
-        if (searchQuery.trim() && !answerStands && !marketSearchMatches(p, searchQuery)) return false;
+            // The node's answer stands for its words, as on the web. Synonym-aware local search for everything else: the phone's
+            // copy, and an answer until the read for these words lands.
+            if (searchQuery.trim() && !answerStands && !marketSearchMatches(p, searchQuery)) return false;
 
-        // Tag filter (§4.4 post detail tap)
-        if (selectedTag) {
-            const pTags = postTagsOf(p.tags);
-            if (!pTags.some(t => t === selectedTag || t.startsWith(selectedTag + '.'))) return false;
-        }
-        if (selectedFree && !listingFreeTags(p).includes(selectedFree)) return false;
-        return true;
-    });
+            // Tag filter (§4.4 post detail tap)
+            if (selectedTag) {
+                const pTags = postTagsOf(p.tags);
+                if (!pTags.some(t => t === selectedTag || t.startsWith(selectedTag + '.'))) return false;
+            }
+            if (selectedFree && !listingFreeTags(p).includes(selectedFree)) return false;
+            return true;
+        });
 
-    // Maintainer rule: Daily Pulse appears ONLY where marketplace has fewer than 2 listings (< 2).
-    const realMemberListingsCount = posts.filter(p => {
-        const isPulse = (p.author_callsign || p.authorCallsign) === 'Daily Pulse' && !p.origin_node && !p.originNode;
-        return !isPulse && p.type !== 'poll' && p.type !== 'event' && p.status === 'active';
-    }).length;
-    if (realMemberListingsCount >= 2) {
-        filteredPosts = filteredPosts.filter(p => !((p.author_callsign || p.authorCallsign) === 'Daily Pulse' && !p.origin_node && !p.originNode));
-    }
+        // Pins on the Market (DESIGN-pinning-fable.md §0.2, §2.2, §2.9):
+        // Up to 3 live pins matching current filters, newest pin first.
+        // Absent under search, tag, or distance narrowing.
+        const searching = Boolean(
+            (searchQuery && searchQuery.trim().length > 0) || isSearching || searchResults !== null || selectedTag !== null || selectedFree !== null,
+        );
+        const narrowed = searching || radiusKm !== null;
 
-    // Pin Daily Pulse to the top of the feed (local only)
-    filteredPosts.sort((a, b) => {
-        const isPulseA = (a.author_callsign || a.authorCallsign) === 'Daily Pulse' && !a.origin_node && !a.originNode;
-        const isPulseB = (b.author_callsign || b.authorCallsign) === 'Daily Pulse' && !b.origin_node && !b.originNode;
-        if (isPulseA && !isPulseB) return -1;
-        if (!isPulseA && isPulseB) return 1;
-        return 0;
-    });
-
-    // Pins on the Market (DESIGN-pinning-fable.md §0.2, §2.2, §2.9):
-    // Up to 3 live pins matching current filters, newest pin first.
-    // Absent under search, tag, or distance narrowing.
-    const isNarrowed = Boolean(
-        (searchQuery && searchQuery.trim().length > 0) ||
-        isSearching ||
-        searchResults !== null ||
-        selectedTag !== null ||
-        selectedFree !== null ||
-        radiusKm !== null
-    );
-
-    // The rule is utils/pins.ts marketPins, which a test holds: the screen only says what passes the member's filters.
-    const pinsRead = marketPins<any>({
-        basePosts, filtered: filteredPosts, narrowed: isNarrowed, now: Date.now(),
-        visible: p => feedPostVisible(p, filterState, filterCtx)
-            && !((p.author_callsign || p.authorCallsign) === 'Daily Pulse' && !p.origin_node && !p.originNode),
-    });
-    const pinnedPosts = pinsRead.pinned;
-    filteredPosts = pinsRead.rest;
-    const allMatchingPosts = pinsRead.allMatching;
-    const realMatchingCount = pinsRead.realMatchingCount;
+        // The rule is utils/pins.ts marketPins, which a test holds: the screen only says what passes the member's filters.
+        const pinsRead = marketPins<any>({
+            basePosts, filtered: passing, narrowed, now: nowMs,
+            visible: p => feedPostVisible(p, state, ctx),
+        });
+        // The worldwide community: the same order, cut to the circle round the member's area. Not under Events, a search or a
+        // Distance, which have their own say.
+        const circle = !narrowed && filter !== 'events' && keptIds ? nearbyCircle(nodeProfile, memberArea) : null;
+        const stream = marketStream(pinsRead.rest, nowMs, {
+            eventsOnly: filter === 'events', narrowedBySearch: searching, circle, ownKey: identity?.publicKey, keptIds,
+        });
+        const distances = circle ? distancesFrom([...pinsRead.pinned, ...stream], circle.area) : null;
+        // What the fill, the empty state and the example listings weigh is what is drawn: inside the circle a cut post counts for
+        // nothing, and the fill may bring it back under Newest from elsewhere.
+        const drawn = circle ? [...stream, ...pinsRead.pinned] : pinsRead.allMatching;
+        return { pinned: pinsRead.pinned, stream, allMatching: drawn, realMatchingCount: drawn.length, circle, distances };
+    }, [basePosts, filter, categoryFilter, eventWindow, trustFilter, beansOnly, radiusKm, locationCenter, groupFilter, blockedUsers, favCategories,
+        searchQuery, answerStands, selectedTag, selectedFree, isSearching, searchResults, nodeProfile, memberArea, identity?.publicKey, keptIds, nowTick, nowMinute]);
+    const pinnedPosts = market.pinned;
+    const filteredPosts = market.stream;
+    const allMatchingPosts = market.allMatching;
+    const realMatchingCount = market.realMatchingCount;
 
     // The fill (utils/market-fill.ts, core market-fill): fewer than FILL_BELOW shown near the member, under their filters, and the
     // newest from elsewhere come beneath, read as the search reads the node. The same filters apply to both parts.
@@ -1130,13 +1092,19 @@ export default function MarketScreen() {
     }, [fillNeeded, fillKey, posts]);
     const elsewhereRead = fillNeeded && elsewhere?.key === fillKey ? elsewhere.posts : null;
     const fillPending = fillNeeded && elsewhere?.key !== fillKey;
-    const isOwnPulse = (p: any) => (p.author_callsign || p.authorCallsign) === 'Daily Pulse' && !p.origin_node && !p.originNode;
     const fillRows: any[] = elsewhereRead
-        ? elsewhereFill(allMatchingPosts, elsewhereRead.filter(p => feedPostVisible(p, filterState, filterCtx) && !isOwnPulse(p)))
+        ? elsewhereFill(allMatchingPosts, elsewhereRead.filter(p => feedPostVisible(p, filterState, filterCtx)))
         : [];
 
     const selectedTrustFilter = TRUST_FILTERS.find(f => f.id === trustFilter);
     const hasActiveFilters = marketFiltersActive(filterState) || searchQuery.trim().length > 0 || !!selectedTag || !!selectedFree;
+    // What the stamp is taken from, and where the line may show: the whole Market, under no search and no filter.
+    const seenEligible = !hasActiveFilters && !isSearching && searchResults === null;
+    const newestListedOnScreen = useMemo(
+        () => (seenEligible ? newestListed(filteredPosts, Date.now()) : null),
+        [seenEligible, filteredPosts, nowMinute],
+    );
+    useEffect(() => { if (newestListedOnScreen !== null) newestOnScreen.current = newestListedOnScreen; }, [newestListedOnScreen]);
 
     // A few example cards while the Market is nearly empty, where the node asks for them (utils/example-listings.ts):
     // never under a search or a filter, and never in listData, so nothing counts, opens or pins them. Above the
@@ -1454,6 +1422,9 @@ export default function MarketScreen() {
     // Out of the list's 16dp gutter: these rows bring their own 16dp margins, as they did above the list.
     const ListHeader = (
         <View style={{ marginHorizontal: -16 }}>
+            {/* Learn's one line (Local knowledge, DESIGN-local-knowledge-fable.md amended §3.9): while words are typed and Learn
+                has a match. It is a door to Learn, never a listing: no knowledge is among the Market's rows, counts or pills. */}
+            <MarketLearnLine words={searchQuery} />
             {/* Looking around with no account (slice S12, utils/look-around.ts): nothing is kept until Join. */}
             {lookingAround && (
                 <View style={{ marginHorizontal: 16 }}>
@@ -1476,29 +1447,8 @@ export default function MarketScreen() {
             )}
             {/* The worldwide community's way out to a local one (design §3.1) is a Home card since H4, and "Your account
                 has one way back" lives on Home, the landing screen, since H2: neither is drawn here. */}
-            {/* "Unlock trading" is a Beans rule; there is none where Beans are off. */}
-            {showFirstOfferQuest && showsBeans && !categoryPanel.open && (
-                <View style={{ marginHorizontal: 16, marginBottom: 8, borderRadius: 14, borderWidth: 1, borderColor: 'rgba(245, 158, 11, 0.4)', backgroundColor: 'rgba(245, 158, 11, 0.10)', padding: 14 }}>
-                    <View style={{ flexDirection: 'row', alignItems: 'flex-start' }}>
-                        <Text style={{ fontSize: 15, fontWeight: '800', color: colors.text.heading, flex: 1 }}>
-                            {identity?.callsign ? t('🫘 Welcome, {name}! One step to unlock trading', { name: identity.callsign }) : t('🫘 Welcome! One step to unlock trading')}
-                        </Text>
-                        <Pressable onPress={dismissFirstOfferQuest} hitSlop={8} accessibilityRole="button" accessibilityLabel={t('Dismiss')}>
-                            <Text style={{ fontSize: 15, color: colors.text.secondary, fontWeight: '700', paddingLeft: 8 }}>✕</Text>
-                        </Pressable>
-                    </View>
-                    <Text style={{ fontSize: 13.5, color: colors.text.body, lineHeight: 19, marginTop: 4 }}>
-                        {t('List one Offer — anything you can give: a skill, produce, tools, a lift. That unlocks accepting Offers and posting Needs.')}
-                    </Text>
-                    <Pressable
-                        style={{ marginTop: 10, backgroundColor: colors.feedback.warning.solid, borderRadius: 10, paddingVertical: 10, alignItems: 'center' }}
-                        onPress={() => router.push({ pathname: '/new-listing', params: { newPost: 'true' } })}
-                        accessibilityRole="button"
-                    >
-                        <Text style={{ color: colors.text.onGold, fontSize: 14, fontWeight: '800' }}>{t('➕ Post your first Offer')}</Text>
-                    </Pressable>
-                </View>
-            )}
+            {/* No first-Offer banner on the Market (removed, DESIGN-credit-unlock-offer-fable.md §2.5, slice FO3): credit
+                someone gave a member waits for a first Offer, and Home's own card says so with the giver's name and ideas. */}
             {/* Interests Tag Cloud when in For You mode */}
             {filter === 'for-you' && !categoryPanel.open && (
                 isCustomizerExpanded ? (
@@ -1513,9 +1463,10 @@ export default function MarketScreen() {
                                 <Text style={{ fontSize: 10, fontWeight: '800', color: colors.accent.primary }}>{t('✕ HIDE')}</Text>
                             </Pressable>
                         </View>
-                        <Text style={styles.favPanelSub}>{t('Select categories to prioritize in your feed:')}</Text>
+                        {/* Core's one line for starring, Home's card's and the web's panel's too: five of the chips are themes, not categories. */}
+                        <Text style={styles.favPanelSub} testID="for-you-panel-line">{t(INTERESTS_WORDS.line)}</Text>
                         <View style={styles.favTagsContainer}>
-                            {MARKETPLACE_CATEGORIES.filter(c => c.id !== 'all').map(cat => {
+                            {forYouChips.map(cat => {
                                 const isFav = favCategories.includes(cat.id);
                                 return (
                                     <Pressable
@@ -1534,7 +1485,7 @@ export default function MarketScreen() {
                                         accessibilityState={{ selected: isFav }}
                                     >
                                         <Text style={[styles.favTagText, isFav && styles.favTagTextActive]}>
-                                            {isFav ? t('{emoji} {label} ★', { emoji: cat.emoji, label: t(cat.label) }) : t('{emoji} {label}', { emoji: cat.emoji, label: t(cat.label) })}
+                                            {isFav ? t('{emoji} {label} ★', { emoji: cat.emoji, label: t(cat.short) }) : t('{emoji} {label}', { emoji: cat.emoji, label: t(cat.short) })}
                                         </Text>
                                     </Pressable>
                                 );
@@ -1552,7 +1503,7 @@ export default function MarketScreen() {
                                 <Text style={{ fontSize: 13, color: colors.accent.primary, fontWeight: 'bold' }}>★</Text>
                                 <Text style={styles.favSummaryText} numberOfLines={1}>
                                     {favCategories.length > 0
-                                        ? t('Prioritizing: {emojis}', { emojis: favCategories.map(id => MARKETPLACE_CATEGORIES_BY_ID.get(id)?.emoji || '').join(' ') })
+                                        ? t('Prioritizing: {emojis}', { emojis: forYouEmojis(favCategories) })
                                         : t('Prioritizing: None selected yet')}
                                 </Text>
                             </View>
@@ -1599,7 +1550,12 @@ export default function MarketScreen() {
 
     let listData: any[] = [];
     if (viewMode === 'grid') {
-        listData = filteredPosts;
+        // The grid has no headings: the pins (three at most, newest pin first) are its first cells, each with its 📌 PINNED pill on
+        // the photo, and the stream carries on in the same row, so no cell is left empty (DESIGN-market-grid-sizes-fable.md §2.1,
+        // Marty 4 Nov). marketPins already took them out of the stream, so none is drawn twice. List and compact keep the block.
+        // The list's items are the grid's rows (utils/market-grid-rows.ts, slice PG2): two tiles that share one height, or a poll
+        // the list's whole width.
+        listData = gridRows([...pinnedPosts, ...filteredPosts]);
     } else {
         if (filter === 'for-you') {
             // What you said you would be at, above what you might like: it is the one part of For You you
@@ -1613,16 +1569,79 @@ export default function MarketScreen() {
                 listData.push(...filteredPosts);
             }
         } else {
-            // Events under their own heading, soonest first; listings by the local day they were posted.
-            // By the day posted, or nearest first where the node sorts by distance (utils/market-global.ts).
-            for (const section of marketFeedSections(filteredPosts, nodeProfile, myLocation)) {
-                listData.push({ isHeader: true, title: section.title, id: section.id });
-                listData.push(...section.posts);
+            if (filter === 'events') {
+                // The Events pill is a date list: soonest first, under no heading.
+                listData.push(...filteredPosts);
+            } else {
+                // Newest listed first under Today / Yesterday / This Week / Older Listings, by the local day each was listed.
+                // "New since you last looked": one line above the first post listed at or before this phone's stamp. Where that post
+                // starts a day, the line is above its heading.
+                const nowForList = Date.now();
+                const sections = sectionsOfOrdered(filteredPosts, nowForList);
+                const lineAt = seenEligible ? newSinceIndex(sections.flatMap(s => s.posts), seenListed, nowForList) : -1;
+                const newLine = { isNewSince: true, id: 'new-since-line' };
+                let flat = 0;
+                for (const section of sections) {
+                    if (lineAt === flat) listData.push(newLine);
+                    listData.push({ isHeader: true, title: section.title, id: section.id });
+                    section.posts.forEach((post, i) => {
+                        if (i > 0 && lineAt === flat + i) listData.push(newLine);
+                        listData.push(post);
+                    });
+                    flat += section.posts.length;
+                }
             }
         }
     }
 
+    // How far from the member's area, on each card of the worldwide community's circle (market.distances; none elsewhere).
+    const distanceWords = (item: any) => {
+        const km = market.distances?.get(String(item.id));
+        return km == null ? null : formatDistance(km);
+    };
+    const distanceLine = (item: any) => {
+        const words = distanceWords(item);
+        return words ? (
+            <Text testID="card-distance" numberOfLines={1} style={{ fontSize: 12, fontWeight: '600', color: colors.text.secondary, marginTop: 2 }}>{t('📍 {distance}', { distance: words })}</Text>
+        ) : null;
+    };
+
     const renderItem = ({ item }: { item: any }) => {
+        if (item.isGridRow) {
+            // A row of the grid (utils/market-grid-rows.ts): a poll on its own, both cells wide at a tile row's height, a summary
+            // voted in place when the whole poll is in front of the member, else one press that opens the poll's page
+            // (components/PollGridTile, Marty 5 Nov 2026; Marty and Damo 6 Nov); or two cells that the row stretches to one
+            // height, each tile filling its cell, so the pair is one height whatever each holds. A last odd tile keeps its half:
+            // an empty cell beside it holds the width.
+            const row: GridRow<any> = item;
+            if ('poll' in row) {
+                const poll = row.poll;
+                return (
+                    <PollGridTile
+                        post={poll}
+                        fontScale={fontScale}
+                        informal={pollsInformal(nodeProfile)}
+                        onOpen={() => router.push(`/post/${poll.id}`)}
+                        currentPubkey={identity?.publicKey}
+                        onVoteSuccess={() => loadPosts()}
+                    />
+                );
+            }
+            return (
+                <View style={shell.gridRow} testID="market-grid-row">
+                    {row.pair.map(cell => <View key={cell.id} style={shell.gridCell}>{renderItem({ item: cell })}</View>)}
+                    {row.pair.length === 1 ? <View style={shell.gridCell} /> : null}
+                </View>
+            );
+        }
+        if (item.isNewSince) {
+            return (
+                <View style={styles.sectionHeader} testID="new-since-line">
+                    <Text style={styles.sectionHeaderText}>{upperCase(t(NEW_SINCE_WORDS.line))}</Text>
+                    <View style={styles.sectionHeaderLine} />
+                </View>
+            );
+        }
         if (item.isHeader) {
             const heading: { title: WordKey } = item;
             return (
@@ -1634,20 +1653,20 @@ export default function MarketScreen() {
         }
 
         if (item.type === 'event') {
-            return (
-                <EventCard
-                    post={item}
-                    currentPubkey={identity?.publicKey}
-                    myLocation={myLocation}
-                    onRsvpChanged={() => { loadPosts(); if (filter === 'for-you') loadMyEvents(); }}
-                />
-            );
+            const eventWhere = { post: item, currentPubkey: identity?.publicKey, myLocation: market.circle ? market.circle.area : myLocation };
+            // In the grid an event is a tile like the listing beside it (slice P3'): its text block is the listing tiles' own,
+            // built at this phone's font scale, so its four rows are theirs at every width and text size.
+            return viewMode === 'grid'
+                ? <EventCard {...eventWhere} viewMode="grid" fontScale={fontScale} />
+                : <EventCard {...eventWhere} viewMode={viewMode} />;
         }
 
         if (item.type === 'poll') {
             return (
                 <PollCard
                     post={item}
+                    viewMode={viewMode}
+                    onOpen={() => router.push(`/post/${item.id}`)}
                     currentPubkey={identity?.publicKey}
                     onVoteSuccess={() => loadPosts()}
                     informal={pollsInformal(nodeProfile)}
@@ -1661,11 +1680,10 @@ export default function MarketScreen() {
         const { cover: coverImage, picture } = marketCardPicture(item);
 
         const cardAuthor = item.author_callsign || item.author_pubkey?.slice(0, 6) || t('Unknown');
-        const isPulse = (item.author_callsign || item.authorCallsign) === 'Daily Pulse';
         // Elder is a tier, and a tier is Beans: no Elder look where the community shows none (as the tier chip below).
-        const elderCard = !isPulse && showsBeans && isElder(item.author_energy_cycled);
-        const isOwn = !isPulse && !!(identity?.publicKey && item.author_pubkey === identity.publicKey);
-        const dealChip = isPulse ? undefined : dealChips.get(item.id);
+        const elderCard = showsBeans && isElder(item.author_energy_cycled);
+        const isOwn = !!(identity?.publicKey && item.author_pubkey === identity.publicKey);
+        const dealChip = dealChips.get(item.id);
         const isGroupScope = item.audience_scope === 'group' || item.audienceScope === 'group' || !!item.target_group_id || !!item.targetGroupId;
         const groupName = item.target_group_name || item.targetGroupName || t('Group');
         const groupScopeBadgeText = isGroupScope ? t('🔒 Only {group} can see this', { group: groupName }) : null;
@@ -1673,113 +1691,114 @@ export default function MarketScreen() {
         const priceLabel = priceUnit(item.price_type);
         // A member's copy on the global community: where it is from and its price there, in words, where its author would be.
         const copy = eventCopyOf(item);
+        // An Offer priced for each one (core per-item.ts, DESIGN-per-item-price-fable.md §2.1): "300 🫘 each" where the price stands and
+        // how many are left (and the price for all of them while it is on offer) in its own phrases. Where the price is not shown (a
+        // copy, Beans off) there is no count either; any other listing is drawn as it always was.
+        const eachCard = showsBeans && !copy ? perItemCard(item) : null;
 
         const catEmoji = categoryEmoji(item.category);
         const catLabel = categoryLabel(item.category);
 
+        // The whole card is one button that opens the listing (Marty, 4 Nov): the author's chip inside is display only, and
+        // the card reads out as the listing (its title and that it is a listing), never as its owner.
+        const openLabel = t('Open listing: {title}', { title: item.title });
+
         if (viewMode === 'grid') {
+            const gridDistance = distanceWords(item);
             return (
                 <Pressable
                     style={[
-                        styles.card,
-                        styles.gridCard,
+                        shell.card,
+                        shell.gridTile,
                         elderCard && styles.elderCard,
-                        isPulse && styles.pulseCard,
                     ]}
-                    disabled={isPulse}
-                    onPress={isPulse ? undefined : () => router.push(`/post/${item.id}`)}
-                    accessibilityRole={isPulse ? undefined : "button"}
+                    onPress={() => router.push(`/post/${item.id}`)}
+                    accessibilityRole="button"
+                    accessibilityLabel={openLabel}
+                    testID={`market-card-${item.id}`}
                 >
-                    <View style={styles.gridImageWrapper}>
+                    <View style={shell.gridImageWrapper}>
                         <MarketCardPicture
                             postId={item.id}
                             cover={coverImage}
                             picture={picture}
                             category={item.category}
-                            kind={isPulse ? 'pulse' : (item.type === 'event' ? 'event' : 'listing')}
+                            kind={item.type === 'event' ? 'event' : 'listing'}
                             size="grid"
-                            contentPosition={MARKET_GRID_CROP}
+                            contentPosition={cardContentPosition(item, picture, coverImage, MARKET_GRID_CROP)}
                             accessibilityLabel={item.title}
-                            imageStyle={styles.gridImage}
+                            imageStyle={shell.gridImage}
                         />
                         {/* One row along the photo's foot, the badges at its start and the price at its end. It wraps,
                             growing upwards: RECURRING and YOU in a longer language (or at 320dp and 1.3x) stack instead
                             of overlapping each other or the price, as fixed offsets did. */}
-                        <View style={styles.gridBadgeRow} testID="grid-badge-row">
-                        {isPulse && (
-                            <View style={[
-                                styles.gridBadge,
-                                {
-                                    backgroundColor: theme === 'dark' ? colors.feedback.warning.bg : '#fef3c7',
-                                    borderColor: theme === 'dark' ? colors.feedback.warning.border : '#f59e0b',
-                                    borderWidth: 1,
-                                }
-                            ]}>
-                                <Text style={[styles.gridPriceText, { color: colors.feedback.warning.fg, fontWeight: '900' }]}>{t('🗞️ PULSE')}</Text>
-                            </View>
-                        )}
-                        {!isPulse && (() => {
+                        <View style={shell.gridBadgeRow} testID="grid-badge-row">
+                        {(() => {
                             if (item.status === 'pending') {
                                 return (
-                                    <View style={[styles.gridBadge, { backgroundColor: colors.feedback.warning.solid, borderColor: colors.feedback.warning.solid }]}>
-                                        <Text style={[styles.gridPriceText, { color: colors.text.onGold, fontWeight: '900' }]}>{t('⏳ PENDING')}</Text>
+                                    <View style={[shell.gridBadge, { backgroundColor: colors.feedback.warning.solid, borderColor: colors.feedback.warning.solid }]}>
+                                        <Text style={[shell.gridPriceText, { color: colors.text.onGold, fontWeight: '900' }]}>{t('⏳ PENDING')}</Text>
                                     </View>
                                 );
                             }
                             if (isOwn) {
                                 return (
-                                    <View style={[styles.gridBadge, { backgroundColor: '#2563eb' }]}>
-                                        <Text style={styles.gridPriceText}>{t('👤 YOU')}</Text>
+                                    <View style={[shell.gridBadge, { backgroundColor: '#2563eb' }]}>
+                                        <Text style={shell.gridPriceText}>{t('👤 YOU')}</Text>
                                     </View>
                                 );
                             }
                             return null;
                         })()}
                         {isPostPinned(item, Date.now()) && (
-                            <View style={[styles.gridBadge, { backgroundColor: colors.overlay.scrim, borderColor: colors.overlay.scrimEdge }]} testID="pinned-chip">
-                                <Text style={[styles.gridPriceText, { fontSize: 10, fontWeight: '700' }]}>{t('📌 PINNED')}</Text>
+                            <View style={shell.gridBadge} testID="pinned-chip">
+                                <Text style={shell.gridPinText}>{t('📌 PINNED')}</Text>
                             </View>
                         )}
                         {dealChip && (
-                            <View testID="card-deal-chip" style={[styles.gridBadge, dealChip === 'in-trust'
+                            <View testID="card-deal-chip" style={[shell.gridBadge, dealChip === 'in-trust'
                                 ? { backgroundColor: colors.feedback.success.solid, borderColor: colors.feedback.success.solid }
                                 : { backgroundColor: colors.feedback.warning.solid, borderColor: colors.feedback.warning.solid }]}>
-                                <Text style={[styles.gridPriceText, { color: dealChip === 'in-trust' ? colors.text.onBrand : colors.text.onGold, fontWeight: '900' }]}>{listingChipWords(dealChip)}</Text>
+                                <Text style={[shell.gridPriceText, { color: dealChip === 'in-trust' ? colors.text.onBrand : colors.text.onGold, fontWeight: '900' }]}>{listingChipWords(dealChip)}</Text>
                             </View>
                         )}
-                        {!isPulse && showsBeans && !copy && (
-                            <View style={[styles.gridBadge, styles.gridPriceEnd]}>
-                                <CurrencyDisplay
-                                    amount={`${item.credits !== undefined && item.credits !== null ? item.credits : '?'}${priceLabel || ''}`}
-                                    style={styles.gridPriceText}
-                                    asView={true}
-                                />
+                        {showsBeans && !copy && (
+                            <View style={[shell.gridBadge, shell.gridPriceEnd]}>
+                                <ListingPrice price_c={item.price_c} type={item.type} unit={priceLabel || ''} style={shell.gridPriceText} listing={item} showAll />
                             </View>
                         )}
                         </View>
-                        {!isPulse && (
-                            <View style={[styles.gridTypeBadge, item.type === 'offer' ? styles.badgeOffer : styles.badgeNeed]}>
-                                <Text style={[styles.badgeText, { color: item.type === 'offer' ? colors.market.offer.fg : colors.market.need.fg }]}>{typeBadge(item.type)}</Text>
-                            </View>
-                        )}
+                        <View style={shell.gridTypeSlot}>
+                            <CardChip shell={shell} role={item.type === 'offer' ? 'offer' : 'need'} label={typeBadge(item.type)} testID="grid-type-chip" />
+                        </View>
                     </View>
-                    <View style={styles.gridTextContent}>
-                        <Text style={styles.gridCardTitle} numberOfLines={2}>
-                            {item.cash_also_needed === 1 ? '💸 ' : ''}{item.title}
-                        </Text>
-                        {copy ? <ListingCopyLine copy={copy} /> : <PostAuthorTrust pubkey={item.author_pubkey} callsign={cardAuthor} energyCycled={item.author_energy_cycled} avatarUrl={item.author_avatar} mode="compact" isFounding={showsBeans && item.authorFoundingNeeded} showTier={showsBeans} />}
-                        {!!item.repeatable && !isOwn && item.status !== 'pending' && (
-                            <View style={{ marginTop: 4, alignSelf: 'flex-start', backgroundColor: colors.surface.subtle, paddingHorizontal: 6, paddingVertical: 2, borderRadius: 8, borderWidth: 1, borderColor: colors.border.default }}>
-                                <Text style={{ fontSize: 10, fontWeight: '700', color: colors.text.secondary }}>{t('↻ RECURRING')}</Text>
-                            </View>
-                        )}
-                        {groupScopeBadgeText && (
-                            <View style={{ marginTop: 4, alignSelf: 'flex-start', backgroundColor: colors.brand.tint, borderColor: colors.brand.primary, borderWidth: 1, borderRadius: 6, paddingHorizontal: 6, paddingVertical: 2 }}>
-                                <Text style={{ fontSize: 9, fontWeight: '800', color: colors.brand.primary }} numberOfLines={1}>
-                                    {groupScopeBadgeText}
-                                </Text>
-                            </View>
-                        )}
+                    {/* The text block is always four rows, whatever the tile holds (DESIGN-market-grid-sizes-fable.md §2.2): the
+                        title's two, the author (or a copy's line), and one last line that is cut, never wrapped: the distance,
+                        then one chip at most, the group's lock before RECURRING (a deal is on the photo). What a tile has no
+                        room for is on the page it opens. */}
+                    <View style={gridBlock.block} testID="grid-text-block">
+                        <View style={gridBlock.titleBox}>
+                            <Text style={shell.gridTitle} numberOfLines={2}>
+                                {item.cash_also_needed === 1 ? '💸 ' : ''}{item.title}
+                            </Text>
+                        </View>
+                        <View style={gridBlock.row}>
+                            {copy
+                                ? <Text style={shell.gridLine} numberOfLines={1} testID="listing-copy-line">{copyPriceLine(copy)}</Text>
+                                : <PostAuthorTrust pubkey={item.author_pubkey} callsign={cardAuthor} energyCycled={item.author_energy_cycled} avatarUrl={item.author_avatar} mode="compact" isFounding={showsBeans && item.authorFoundingNeeded} showTier={showsBeans} navigable={false} />}
+                        </View>
+                        <View style={gridBlock.lastRow} testID="grid-last-row">
+                            {gridDistance ? (
+                                <Text testID="card-distance" style={[shell.gridLine, gridBlock.lastRowPiece]} numberOfLines={1}>{t('📍 {distance}', { distance: gridDistance })}</Text>
+                            ) : null}
+                            {groupScopeBadgeText ? (
+                                <View style={gridBlock.lastRowPiece}><CardChip shell={shell} role="quiet" label={groupScopeBadgeText} testID="card-group-chip" /></View>
+                            ) : eachCard ? (
+                                <View style={gridBlock.lastRowPiece}><CardChip shell={shell} role={eachCard.stockOut ? 'warn' : 'quiet'} label={eachCard.chip} testID="card-stock-chip" /></View>
+                            ) : !!item.repeatable && !isOwn && item.status !== 'pending' ? (
+                                <View style={gridBlock.lastRowPiece}><CardChip shell={shell} role="quiet" label={t('↻ RECURRING')} /></View>
+                            ) : null}
+                        </View>
                     </View>
                 </Pressable>
             );
@@ -1789,29 +1808,33 @@ export default function MarketScreen() {
         if (viewMode === 'compact') {
             return (
                 <Pressable
-                    disabled={isPulse}
-                    accessibilityRole={isPulse ? undefined : "button"}
-                    onPress={isPulse ? undefined : () => router.push(`/post/${item.id}`)}
+                    accessibilityRole="button"
+                    accessibilityLabel={openLabel}
+                    testID={`market-card-${item.id}`}
+                    onPress={() => router.push(`/post/${item.id}`)}
                 >
-                    <View style={[styles.compactRow, elderCard && styles.elderCompactRow, isPulse && styles.pulseCard]}>
-                        <View style={{ width: 32, height: 32, borderRadius: 8, overflow: 'hidden', marginRight: 10 }}>
+                    {/* The box's compact row (shell.compactRow, slice C1), the one an event and a poll are drawn on too. */}
+                    <View style={[shell.compactRow, elderCard && styles.elderCompactRow]}>
+                        <View style={shell.compactPicture}>
                             <MarketCardPicture
                                 postId={item.id}
                                 cover={coverImage}
                                 picture={picture}
                                 category={item.category}
-                                kind={isPulse ? 'pulse' : (item.type === 'event' ? 'event' : 'listing')}
+                                kind={item.type === 'event' ? 'event' : 'listing'}
                                 size="thumb"
-                                imageStyle={{ width: '100%', height: '100%' }}
+                                imageStyle={shell.compactImage}
                             />
                         </View>
-                        <View style={{ flex: 1, marginRight: 8, justifyContent: 'center' }}>
+                        <View style={shell.compactText}>
                             <Text style={styles.compactTitle} numberOfLines={1}>
                                 {item.cash_also_needed === 1 ? '💸 ' : ''}{item.title}
                             </Text>
                             <Text style={styles.compactAuthor} numberOfLines={copy ? 3 : 1}>
                                 {copy ? copyPriceLine(copy) : byLine(cardAuthor, elderCard, isOwn)}
                             </Text>
+                            {distanceLine(item)}
+                            {eachCard && <Text style={styles.compactAuthor} numberOfLines={1} testID="card-stock">{eachCard.stock}</Text>}
                             {groupScopeBadgeText && (
                                 <View style={{ marginTop: 2, alignSelf: 'flex-start', backgroundColor: colors.brand.tint, borderColor: colors.brand.primary, borderWidth: 1, borderRadius: 6, paddingHorizontal: 6, paddingVertical: 1 }}>
                                     <Text style={{ fontSize: 9, fontWeight: '800', color: colors.brand.primary }} numberOfLines={1}>
@@ -1820,32 +1843,17 @@ export default function MarketScreen() {
                                 </View>
                             )}
                         </View>
-                        <View style={{ alignItems: 'flex-end', justifyContent: 'center', gap: 4 }}>
-                            {!isPulse && showsBeans && !copy && (
-                                <CurrencyDisplay
-                                    amount={`${item.credits !== undefined && item.credits !== null ? item.credits : '?'}${priceLabel || ''}`}
-                                    style={styles.compactPrice}
-                                    asView={true}
-                                />
+                        <View style={shell.compactEnd}>
+                            {showsBeans && !copy && (
+                                <ListingPrice price_c={item.price_c} type={item.type} unit={priceLabel || ''} style={shell.compactPrice} listing={item} showAll />
                             )}
-                            <View style={[
-                                styles.compactBadge, 
-                                isPulse ? {
-                                    backgroundColor: theme === 'dark' ? colors.feedback.warning.bg : '#fef3c7',
-                                    borderColor: theme === 'dark' ? colors.feedback.warning.border : '#f59e0b',
-                                    borderWidth: 1,
-                                } : (item.type === 'offer' ? styles.compactBadgeOffer : styles.compactBadgeNeed)
-                            ]}>
-                                <Text style={[
-                                    styles.compactBadgeText, 
-                                    {
-                                        color: isPulse ? colors.feedback.warning.fg : (item.type === 'offer' ? colors.market.offer.fg : colors.market.need.fg),
-                                        fontWeight: '800',
-                                    }
-                                ]}>
-                                    {isPulse ? t('PULSE') : typeBadge(item.type)}
-                                </Text>
-                            </View>
+                            {/* The one chip (10/800, 6 x 2, corners 6): OFFER / NEED in their pairs. */}
+                            <CardChip
+                                shell={shell}
+                                role={item.type === 'offer' ? 'offer' : 'need'}
+                                label={typeBadge(item.type)}
+                                testID="compact-type-chip"
+                            />
                         </View>
                     </View>
                 </Pressable>
@@ -1855,137 +1863,90 @@ export default function MarketScreen() {
         // List View
         return (
             <Pressable
-                disabled={isPulse}
-                accessibilityRole={isPulse ? undefined : "button"}
-                onPress={isPulse ? undefined : () => router.push(`/post/${item.id}`)}
+                accessibilityRole="button"
+                accessibilityLabel={openLabel}
+                testID={`market-card-${item.id}`}
+                onPress={() => router.push(`/post/${item.id}`)}
             >
-                <View style={[styles.card, { flexDirection: 'row', padding: 0 }, elderCard && styles.elderCard, isPulse && styles.pulseCard]}>
+                <View style={[shell.card, shell.list, elderCard && styles.elderCard]}>
                     {/* The slot is 80 dp wide and as tall as the text beside it (at least 80): stretched by the row. Never a
-                        percentage height, which Yoga reads against the whole list and made a lone card fill the screen. */}
+                        percentage height, which Yoga reads against the whole list and made a lone card fill the screen. The
+                        shell, the slot and the chips are the style box's (components/market-card-shell.ts), as the event's are. */}
                     <MarketCardPicture
                         postId={item.id}
                         cover={coverImage}
                         picture={picture}
                         category={item.category}
-                        kind={isPulse ? 'pulse' : (item.type === 'event' ? 'event' : 'listing')}
+                        kind={item.type === 'event' ? 'event' : 'listing'}
                         size="thumb"
-                        imageStyle={{ width: 80, minHeight: 80, alignSelf: 'stretch', borderTopLeftRadius: 14, borderBottomLeftRadius: 14 }}
-                        tileBox={{ width: 80, minHeight: 80, alignSelf: 'stretch', borderTopLeftRadius: 14, borderBottomLeftRadius: 14, overflow: 'hidden' }}
+                        contentPosition={cardContentPosition(item, picture, coverImage)}
+                        imageStyle={shell.listPhoto}
+                        tileBox={shell.listPhotoBox}
                     />
-                    <View style={{ flex: 1, padding: 12, justifyContent: 'center' }}>
+                    <View style={shell.listText}>
                         <View style={{ flexDirection: 'row', justifyContent: 'space-between', marginBottom: 4 }}>
-                            <View style={{ flexDirection: 'row', alignItems: 'center', gap: 6, flexWrap: 'wrap', flex: 1 }}>
-                                {!isPulse && (
-                                    <View style={[styles.badge, item.type === 'offer' ? styles.badgeOffer : styles.badgeNeed, { paddingHorizontal: 6, paddingVertical: 2, borderRadius: 8, margin: 0 }]}>
-                                        <Text style={[styles.badgeText, { fontSize: 10, color: item.type === 'offer' ? colors.market.offer.fg : colors.market.need.fg }]}>{typeBadge(item.type)}</Text>
-                                    </View>
-                                )}
-                                {isPulse && (
-                                    <View style={{
-                                        backgroundColor: theme === 'dark' ? colors.feedback.warning.bg : '#fef3c7',
-                                        paddingHorizontal: 6,
-                                        paddingVertical: 2,
-                                        borderRadius: 8,
-                                        borderWidth: 1,
-                                        borderColor: theme === 'dark' ? colors.feedback.warning.border : '#f59e0b'
-                                    }}>
-                                        <Text style={{
-                                            fontSize: 10,
-                                            fontWeight: '800',
-                                            color: colors.feedback.warning.fg
-                                        }}>{t('🗞️ DAILY PULSE')}</Text>
-                                    </View>
-                                )}
-                                {isOwn && (
-                                    <View style={{ backgroundColor: '#dbeafe', paddingHorizontal: 6, paddingVertical: 2, borderRadius: 8 }}>
-                                        <Text style={{ fontSize: 10, fontWeight: '700', color: '#1e40af' }}>{t('👤 YOU')}</Text>
-                                    </View>
-                                )}
-                                {isPostPinned(item, Date.now()) && (
-                                    <View testID="pinned-chip" style={{ backgroundColor: colors.surface.subtle, paddingHorizontal: 6, paddingVertical: 2, borderRadius: 8, borderWidth: 1, borderColor: colors.border.default }}>
-                                        <Text style={{ fontSize: 10, fontWeight: '700', color: colors.text.secondary }}>{t('📌 PINNED')}</Text>
-                                    </View>
-                                )}
-                                {dealChip && (
-                                    <View testID="card-deal-chip" style={{ backgroundColor: dealChip === 'in-trust' ? colors.feedback.success.bg : colors.feedback.warning.bg, paddingHorizontal: 6, paddingVertical: 2, borderRadius: 8, borderWidth: 1, borderColor: dealChip === 'in-trust' ? colors.feedback.success.border : colors.feedback.warning.border }}>
-                                        <Text style={{ fontSize: 10, fontWeight: '700', color: dealChip === 'in-trust' ? colors.feedback.success.fg : colors.feedback.warning.fg }}>{listingChipWords(dealChip)}</Text>
-                                    </View>
-                                )}
-                                <Text style={{ fontSize: 11, fontWeight: '700', color: colors.text.secondary }}>
-                                    {catEmoji} {catLabel}
-                                </Text>
-                                {!!item.repeatable && (
-                                    <View style={{ backgroundColor: colors.surface.subtle, paddingHorizontal: 6, paddingVertical: 2, borderRadius: 8, borderWidth: 1, borderColor: colors.border.default }}>
-                                        <Text style={{ fontSize: 10, fontWeight: '700', color: colors.text.secondary }}>{t('↻ RECURRING')}</Text>
-                                    </View>
-                                )}
+                            <View style={[shell.chipRow, { flex: 1 }]}>
+                                <CardChip shell={shell} role={item.type === 'offer' ? 'offer' : 'need'} label={typeBadge(item.type)} />
+                                {isOwn && <CardChip shell={shell} role="info" label={t('👤 YOU')} />}
+                                {isPostPinned(item, Date.now()) && <CardChip shell={shell} role="pinned" label={t('📌 PINNED')} testID="pinned-chip" />}
+                                {dealChip && <CardChip shell={shell} role={dealChip === 'in-trust' ? 'ok' : 'warn'} label={listingChipWords(dealChip)} testID="card-deal-chip" />}
+                                <CardChip shell={shell} role="quiet" label={catEmoji + ' ' + catLabel} />
+                                {!!item.repeatable && <CardChip shell={shell} role="quiet" label={t('↻ RECURRING')} />}
                                 {/* #108: on the card, not just the detail view */}
-                                {item.cash_also_needed === 1 && (
-                                    <View style={{ backgroundColor: colors.feedback.warning.bg, paddingHorizontal: 6, paddingVertical: 2, borderRadius: 8, borderWidth: 1, borderColor: colors.feedback.warning.border }}>
-                                        <Text style={{ fontSize: 10, fontWeight: '700', color: colors.feedback.warning.fg }}>{t('💸 CASH TOO')}</Text>
-                                    </View>
-                                )}
-                                {groupScopeBadgeText && (
-                                    <View style={{ backgroundColor: colors.brand.tint, borderColor: colors.brand.primary, borderWidth: 1, borderRadius: 8, paddingHorizontal: 6, paddingVertical: 2 }}>
-                                        <Text style={{ fontSize: 10, fontWeight: '800', color: colors.brand.primary }}>
-                                            {groupScopeBadgeText}
-                                        </Text>
-                                    </View>
-                                )}
+                                {item.cash_also_needed === 1 && <CardChip shell={shell} role="warn" label={t('💸 CASH TOO')} />}
+                                {groupScopeBadgeText && <CardChip shell={shell} role="quiet" label={groupScopeBadgeText} testID="card-group-chip" wrap />}
                             </View>
-                            {!isPulse && showsBeans && !copy && (
-                                <CurrencyDisplay
-                                    amount={`${item.credits !== undefined && item.credits !== null ? item.credits : '?'}${priceLabel || ''}`}
-                                    style={[styles.price, { fontSize: 16 }]}
-                                    asView={true}
-                                />
+                            {showsBeans && !copy && (
+                                <ListingPrice price_c={item.price_c} type={item.type} unit={priceLabel || ''} style={[styles.price, { fontSize: 16 }]} listing={item} />
                             )}
                         </View>
 
                         <Text style={{ fontSize: 16, fontWeight: '900', color: colors.text.body, marginBottom: 4 }} numberOfLines={1}>
                             {item.title}
                         </Text>
+                        {eachCard && <View style={{ marginBottom: 4 }}><ListingEachLine listing={item} /></View>}
 
-                        {copy ? <ListingCopyLine copy={copy} /> : <PostAuthorTrust pubkey={item.author_pubkey} callsign={cardAuthor} energyCycled={item.author_energy_cycled} avatarUrl={item.author_avatar} mode="full" isFounding={showsBeans && item.authorFoundingNeeded} showTier={showsBeans} />}
+                        {copy ? <ListingCopyLine copy={copy} /> : <PostAuthorTrust pubkey={item.author_pubkey} callsign={cardAuthor} energyCycled={item.author_energy_cycled} avatarUrl={item.author_avatar} mode="full" isFounding={showsBeans && item.authorFoundingNeeded} showTier={showsBeans} navigable={false} />}
+                        {distanceLine(item)}
                     </View>
                 </View>
             </Pressable>
         );
     };
 
+    // The worldwide community's one line above the list, under the Pinned block (in the grid the pins are the list's first cells, so
+    // it is above them): the list is the newest, inside the circle round the member's area.
+    const newestLine = market.circle && filteredPosts.length > 0 ? (
+        <View style={{ marginHorizontal: 16, marginBottom: 8 }}>
+            <Text testID="market-newest-within" numberOfLines={2}style={{ fontSize: 13, fontWeight: '600', color: colors.text.secondary }}>
+                {newestWithinLine(market.circle)}
+            </Text>
+        </View>
+    ) : null;
+
     // The fill beneath the nearby listings (see fillRows): in the list's footer so every view mode has it. A grid takes its cards
-    // two to a row, as its FlatList does.
+    // in the grid's own rows, as its FlatList does (utils/market-grid-rows.ts).
     const fillCards = viewMode === 'grid'
-        ? Array.from({ length: Math.ceil(fillRows.length / 2) }, (_, i) => fillRows.slice(i * 2, i * 2 + 2)).map(pair => (
-            <View key={pair[0].id} style={{ flexDirection: 'row', gap: 16 }}>
-                {pair.map(item => <React.Fragment key={item.id}>{renderItem({ item })}</React.Fragment>)}
-                {pair.length === 1 ? <View style={{ flex: 1 }} /> : null}
-            </View>
-        ))
+        ? gridRows(fillRows).map(row => <React.Fragment key={row.id}>{renderItem({ item: row })}</React.Fragment>)
         : fillRows.map(item => <View key={item.id}>{renderItem({ item })}</View>);
 
-    // Pinned posts block (DESIGN-pinning-fable.md §0.2, §2.2, §2.9)
-    const pinnedCards = (pinnedPosts.length > 0 && !categoryPanel.open) ? (
-        <View style={{ marginHorizontal: 16, marginTop: 4, marginBottom: 8 }} testID="market-pinned-block">
+    // Pinned posts block (DESIGN-pinning-fable.md §0.2, §2.2, §2.9). It sits inside the list's own 16 dp of padding and takes
+    // the spacing of the stream's own rows: no margin of its own at the sides or the top, and each card keeps only the bottom
+    // margin its style gives it (8 dp in the list and compact views), so a pinned card is the same width, at the same left edge,
+    // as every other card (tester Byron, 4 Nov). The grid draws no block: its pins are listData's first cells (see listData), so
+    // only the list and compact views have a Pinned heading.
+    const pinnedCards = (viewMode !== 'grid' && pinnedPosts.length > 0 && !categoryPanel.open) ? (
+        <View style={{ marginBottom: 8 }} testID="market-pinned-block">
             <View style={styles.sectionHeader} testID="pinned-section-header">
                 <Text style={styles.sectionHeaderText}>{upperCase(t('Pinned'))}</Text>
                 <View style={styles.sectionHeaderLine} />
             </View>
-            <View style={{ marginTop: 8 }}>
-                {viewMode === 'grid' ? (
-                    Array.from({ length: Math.ceil(pinnedPosts.length / 2) }, (_, i) => pinnedPosts.slice(i * 2, i * 2 + 2)).map(pair => (
-                        <View key={pair[0].id} style={{ flexDirection: 'row', gap: 16, marginBottom: 12 }}>
-                            {pair.map(item => <React.Fragment key={item.id}>{renderItem({ item })}</React.Fragment>)}
-                            {pair.length === 1 ? <View style={{ flex: 1 }} /> : null}
-                        </View>
-                    ))
-                ) : (
-                    pinnedPosts.map(item => (
-                        <View key={item.id} style={{ marginBottom: 8 }}>
-                            {renderItem({ item })}
-                        </View>
-                    ))
-                )}
+            <View>
+                {pinnedPosts.map(item => (
+                    <View key={item.id}>
+                        {renderItem({ item })}
+                    </View>
+                ))}
             </View>
         </View>
     ) : null;
@@ -2016,25 +1977,40 @@ export default function MarketScreen() {
         <View style={styles.safeArea} onLayout={e => setScreenH(e.nativeEvent.layout.height)}>
             {/* The feed and, riding over its top, the controls. Clipped, so the block slides up under the tab bar. */}
             <View style={{ flex: 1, overflow: 'hidden' }}>
-            <QuickReturnBlock qr={qr} title={<PageTitle title={t('Market')} testID="page-title-market" />} below={categoryPanelOverlay}>
+            {/* The Pulse's door rides on the title's line, in a slot that is empty otherwise (DESIGN-pulse-home-fable.md §3.1,
+                Marty's pick 1 of 14 Nov 2026). The Market's own feed, its pills and its filters are not touched. Members only,
+                as reading the Pulse is: a visitor looking in has no door. */}
+            <QuickReturnBlock qr={qr} title={<PageTitle title={t('Market')} testID="page-title-market" right={identity ? (
+                <Pressable
+                    testID="market-pulse-door"
+                    accessibilityRole="button"
+                    accessibilityLabel={t('Open the Pulse')}
+                    onPress={() => router.push('/pulse')}
+                    style={styles.pulseDoor}
+                >
+                    <Text style={styles.pulseDoorText} numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.7} maxFontSizeMultiplier={1.3}>
+                        {t('📡 Pulse ›')}
+                    </Text>
+                </Pressable>
+            ) : undefined} />} below={categoryPanelOverlay}>
                 {controls}
             </QuickReturnBlock>
             <Animated.FlatList
                 ref={listRef}
                 key={viewMode}
-                numColumns={viewMode === 'grid' ? 2 : 1}
                 data={listData}
                 keyExtractor={(item: any) => item.id}
                 renderItem={renderItem}
-                ListHeaderComponent={<>{ListHeader}{pinnedCards}</>}
+                // A poll card's "Other" line is typed mid-feed: the library's scroll view keeps it above the keyboard.
+                renderScrollComponent={keyboardAwareList}
+                ListHeaderComponent={<>{ListHeader}{pinnedCards}{newestLine}</>}
                 ListFooterComponent={fillFooter || (showExamples && realMatchingCount > 0) ? (
                     <>
                         {fillFooter}
                         {showExamples && realMatchingCount + fillRows.length > 0 ? <ExampleListings /> : null}
                     </>
                 ) : null}
-                contentContainerStyle={[styles.listContent, { paddingTop: qr.listInset }]}
-                columnWrapperStyle={viewMode === 'grid' ? styles.gridRow : undefined}
+                contentContainerStyle={[styles.listContent, { paddingTop: qr.listInset, paddingBottom: fabClearanceDp(fontScale) }]}
                 showsVerticalScrollIndicator={false}
                 {...qr.listProps}
                 keyboardShouldPersistTaps="handled"
@@ -2155,7 +2131,7 @@ export default function MarketScreen() {
                                 </Pressable>
                             </View>
                             {showExamples && <ExampleListings />}
-                            <ActivityWaterfall onCreatePostPress={() => router.push({ pathname: '/new-listing', params: { newPost: 'true' } })}
+                            <ActivityWaterfall onCreatePostPress={openNewPostChooser}
                                 viewerPubkey={identity?.publicKey}
                                 onOpenPost={(postId) => router.push(`/post/${postId}`)}
                                 onOpenProfile={(publicKey, callsign) => router.push({ pathname: '/public-profile', params: { publicKey: publicKey, callsign: callsign || '' } })}
@@ -2180,7 +2156,7 @@ export default function MarketScreen() {
                         <Pressable
                             accessibilityRole="button"
                             style={{ backgroundColor: palette.gray900, paddingHorizontal: 20, paddingVertical: 10, borderRadius: 12 }}
-                            onPress={() => router.push({ pathname: '/new-listing', params: { newPost: 'true' } })}
+                            onPress={() => openNewPostChooser()}
                         >
                             <Text style={{ fontWeight: '700', color: colors.text.inverse, fontSize: 14 }}>{t('+ Post a Deal')}</Text>
                         </Pressable>
@@ -2241,10 +2217,14 @@ export default function MarketScreen() {
             <MyDealsSheet
                 visible={showDealsSheet && escrowMode !== undefined}
                 identity={identity}
-                onClose={() => setShowDealsSheet(false)}
+                onClose={() => { setShowDealsSheet(false); setDealsInitialTab((tab) => (tab === 'bills' ? 'pending' : tab)); }}
                 initialTab={dealsInitialTab}
                 showsBeans={showsBeans || dealsPreview}
                 preview={dealsPreview}
+                // Bills where the node has them on, or a door names a bill (only a node with bills sends one).
+                bills={identity && (reader.node?.bills === true || dealsInitialTab === 'bills')
+                    ? (leave) => <BillsGiftTab me={identity.publicKey} openBillId={openBillId} onBillOpened={clearOpenBill} leave={leave} />
+                    : null}
             />
 
             {/* The one way to post: the same chooser the map's + opens (components/NewPostTypeSheet). */}
@@ -2255,6 +2235,7 @@ export default function MarketScreen() {
                     const target = composeTargetFor(type);
                     if (target === 'poll-modal') { setShowNewPollModal(true); return; }
                     if (target === 'event-modal') { setShowNewEventModal(true); return; }
+                    if (target === 'knowledge-screen') { router.push('/learn/new'); return; }
                     // The offer/need form is its own screen (app/new-listing.tsx), so this hands the chosen type
                     // over in the link. It used to push a bare `newPost=true`, which dropped the choice and
                     // opened the form on Offer even when the member had picked Need.

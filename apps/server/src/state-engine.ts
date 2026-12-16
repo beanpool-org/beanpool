@@ -1,11 +1,12 @@
 import crypto from 'node:crypto';
-import { LedgerManager, COMMONS_BALANCE, setCommonsBalance, getTier, getGenesisEarnedCredit, vouchCreditForLevel, isVouchLevel, grantedCreditForTier, offerCapForCount, offersRequiredForDepth, OFFER_BANDS, usableAllowance, PROTOCOL_CONSTANTS, TRANSACTION_FEE_RATE, isSyntheticAccount, isEscrowAccount, ESCROW_FLOOR, postTagsOf, freeTagsOf, isBeanAmount, BLOCKED_BEANS_NOTE } from '@beanpool/core';
-import type { TrustStats, TierInfo, GenesisInviteType, VouchLevel, TierName, AudienceScope, PushNoticeKind, TourRecord, UnreadAnswer } from '@beanpool/core';
-import { pushNoticeWords, PUSH_NOTICE_KINDS, DM_FROM_ADMINS_KEY, DM_LINE_DISCLOSURE_KIND, isLang, type Lang } from '@beanpool/core';
+import { LedgerManager, COMMONS_BALANCE, setCommonsBalance, isHundredths, formatHundredths, beans, HUNDREDTHS_PER_BEAN, hundredthsAsDecimalText, halves, shareOf, getTier, offerCapForCount, offersRequiredForDepth, OFFER_BANDS, usableAllowance, PROTOCOL_CONSTANTS, isSyntheticAccount, isEscrowAccount, ESCROW_FLOOR, postTagsOf, freeTagsOf, isBeanAmount, BLOCKED_BEANS_NOTE } from '@beanpool/core';
+import type { TrustStats, TierInfo, GenesisInviteType, TierName, AudienceScope, PushNoticeKind, TourRecord, UnreadAnswer, BillView, ItemTakeUpIn, AddressListFields } from '@beanpool/core';
+import { pushNoticeWords, PUSH_NOTICE_KINDS, DM_FROM_ADMINS_KEY, DM_LINE_DISCLOSURE_KIND, FORUM_PUSH_PREF, NEW_EVENT_PUSH_PREF, isLang, standingLines, type Lang } from '@beanpool/core';
+import { notifyReachCount, type NotifyReach, type NotifyReachRow } from '@beanpool/core';
 import { wordsIn } from './member-words.js';
 export type { EscrowRefundShortfall };
 import * as engine from '@beanpool/engine';
-import type { WashAnalysis } from '@beanpool/engine';
+import type { WashAnalysis, AllowancePart } from '@beanpool/engine';
 export type { WashAnalysis };
 import { getThresholds, getLocalConfig } from './config/local-config.js';
 import { assertLedgerWritable, assertPlainTablesWritable, standbyWritesNothing, onNodeRoleChange } from './config/node-role.js';
@@ -21,18 +22,20 @@ import { placeAs, placeShownTo } from './config/community-place.js';
 import { getDoor, mayInviteHere, type Door } from './config/door.js';
 import { installAvatarKeysAtBoot, noteFaceUrlShapeNow } from './engine/avatar-keys.js';
 import { closeCopyDoors, readOfCopy, setCopyQuestions as setCopyQuestionsEngine, type CopyColumns } from './engine/event-copy.js';
+import { confirmCopies as confirmCopiesEngine, sweepCopyLeases as sweepCopyLeasesEngine } from './engine/copy-lease.js';
 import { installPhotoKeysAtBoot, notePhotoUrlShapeNow } from './engine/photo-keys.js';
 import { dropOpenVoteWordsOf, pollWordsGoWithThePoll, POLL_ANSWER_REPORT_SUBJECT } from './engine/poll-other.js';
 import { installPollVoteOriginsAtBoot } from './engine/probation.js';
 import { loadMemberAreas, memberAreaFor, refreshMemberAreas } from './engine/member-area.js';
 import { WsClients } from './ws-area-index.js';
 import { installRecoverySealAtBoot, clearCopiesDroppedBeforeSeal } from './services/recovery-seal-key.js';
+import { noteUnfindableSignInCopiesAtBoot } from './engine/recovery-find.js';
 import { installPushTokenSealAtBoot, lockPushToken, pushTokenOpener, pushTokenId, retiredPushTokenIds, type PushTokenOpener } from './services/push-token-seal.js';
 import { installOpenJoinKeyAtBoot } from './services/open-join-key.js';
 import { reportKind } from './services/report-kind.js';
 import { getVersion } from './version.js';
 import { getAppStoreVersions, getUnnamedAppFloor, getMinAppVersionFrom, getAppFloors, type AppStoreVersions, type AppPlatform, type PlatformFloor } from './app-store-versions.js';
-import { db, initSchema, runMainServerSchemaPasses, migrateLegacyState, writeTombstone, deletePlainRows, setBalanceMutationHook, setDemurrageSettleHook, setMoneyGuardHook, setNodeAdminCheckHook, setProjectCancelLedgerHook, noteKeeperLeftProject, afterTransactionCommit, whenPostCommitBatchOver, isOperatorSwitchedOff, OPERATOR_SWITCHED_OFF_CREATE_ERROR, INACTIVE_MEMBER_CREATE_ERROR, raiseCreatorOperatorSwitch, isAcceptableGoal, GOAL_AMOUNT_ERROR, resumeMemberPhotoMove, isWholeCents, WHOLE_CENTS_ERROR } from './db/db.js';
+import { db, initSchema, runMainServerSchemaPasses, writeTombstone, deletePlainRows, setBalanceMutationHook, setDemurrageSettleHook, setMoneyGuardHook, setNodeAdminCheckHook, setProjectCancelLedgerHook, noteKeeperLeftProject, afterTransactionCommit, whenPostCommitBatchOver, isOperatorSwitchedOff, OPERATOR_SWITCHED_OFF_CREATE_ERROR, INACTIVE_MEMBER_CREATE_ERROR, raiseCreatorOperatorSwitch, isAcceptableGoal, GOAL_AMOUNT_ERROR } from './db/db.js';
 import { registerBridgeDecayExemptions, ensureBridgeAccount } from './federation-bridge.js';
 import { peerFromBridgeAccountId, audienceOf, replaceLoneSurrogates } from '@beanpool/core';
 import { readFileSync, existsSync } from 'node:fs';
@@ -40,14 +43,20 @@ import { join } from 'node:path';
 import { getPrivateKey } from './p2p.js';
 import { publicKeyToProtobuf, publicKeyFromProtobuf } from '@libp2p/crypto/keys';
 import { ledger } from './engine/ledger.js';
+import { AMOUNT_C_REQUIRED, AMOUNT_C_REQUIRED_TEXT } from './money-body.js';
 import { pruneFunnel } from './engine/funnel.js';
 import { pruneWebVisits } from './engine/web-visits.js';
 import { startPruningUnusedInvites } from './engine/writer-bounds.js';
+import { grantMissingRoleBudgets, voucherBudgetSetting, vouchingOnDeparture, profileVoucherButton, tellVoucherNotice, type ProfileVoucherButton } from './engine/vouchers.js';
+import type { OfferOpened } from './engine/credit-unlock-tell.js';
 import { startSweepingRecoveryCollections } from './engine/recovery-release.js';
 import { writeAddressHash, releaseOpenJoin } from './engine/open-join.js';
 import { noteRemovedNewcomer } from './engine/door-signal.js';
 import { admitByAddress } from './db/writes-by-address.js';
 import { pruneAgedOut } from './engine/plain-tables.js';
+import { pruneOldLooks } from './engine/credit-looks.js';
+import { assertCanSpend } from './engine/credit-unlock.js';
+import { noteFreeTagsSeen } from './engine/free-tags.js';
 import { avatarValueRefusal, photoValueRefusal, photoRefusalError, AVATAR_FORMAT_ERROR, getAvatarService } from './engine/avatar.js';
 import { assertMayStorePhotoBytes, incomingPhotoBytes, recordStoredPhotoBytes } from './engine/photo-upload-budget.js';
 import { stripImageValue } from './storage/image-metadata.js';
@@ -56,13 +65,21 @@ import { scrubChannelRows, clearUnprovenOauthBadges } from './engine/creator-cha
 import { getUnhandledRejectionSummary } from './process-handlers.js';
 import { scrubPulseItems } from './engine/pulse-resolver.js';
 import { adminActorName } from './engine/admin-actor-name.js';
-import { closeOpenReportsOnPost, notifyPostTakedown, notifyPostsCleared, notifyReportDismissed, normaliseRemovalReason, REMOVAL_REASON_LABELS, tell as tellMembers } from './engine/moderation-notices.js';
+import { closeOpenReportsOnPost, ensureChildSafetyFn, notifyPostTakedown, notifyPostsCleared, notifyReportDismissed, normaliseRemovalReason, REMOVAL_REASON_LABELS, tell as tellMembers } from './engine/moderation-notices.js';
 import { dropPlaceWatches } from './engine/place-watches.js';
 import { afterClosingCircle, afterLeavingCircle, CIRCLE_CLOSED_BY } from './engine/place-circles.js';
+import { closeGroupGuests, takeDownLinesOf } from './engine/group-guests.js';
 import { scrubKnocksOf } from './engine/knocks.js';
-import { dropKeptNoticesOf, tidyKeptNotices } from './engine/kept-notices.js';
+import { dropKeptNoticesOf, tidyKeptNotices, markKeptNoticesSeen } from './engine/kept-notices.js';
+import { dropKnowledgeOf } from './engine/knowledge-drafts.js';
+import { dropForumOf, removeForumPostAsModerator } from './engine/forum.js';
 import { tidyEndedPins } from './engine/pins.js';
-import { newPushNotice, keepPushNotices, tidyPushNotices, dropPushNoticesOf, neutralisePushNoticesNaming, type PushNoticeRow } from './engine/push-notices.js';
+import {
+    newPushNotice, keepPushNotices, tidyPushNotices, dropPushNoticesOf, neutralisePushNoticesNaming, markPushNoticesSeen, markPushNoticesSeenWhere, markAllPushNoticesSeen,
+    keptNoticeIdsOf, type PushNoticeRow,
+} from './engine/push-notices.js';
+import { sendWebPushes, webPushDelivery, webPushTargetOpener, type WebPushSend } from './engine/web-push-subscriptions.js';
+import type { PushDetailsFor } from './engine/kept-notices.js';
 import { dropBlocksOf, blockersOf, blockersOfKept, hasBlocked } from './engine/member-blocks.js';
 import { linesPushedAbout } from './engine/chat-mutes.js';
 import { dropToolStateOf } from './engine/tool-state.js';
@@ -72,24 +89,47 @@ import { setRequestBroadcast, heldFromUnread, countRequestsWaitingFor, expireOld
 import { evaluateRequestReports, liftRequestLimit, requestReceived, dropRequestLimitsOf } from './engine/request-limits.js';
 import { repaymentOf, assertPayableDebt, countDebtPayment, PAID_TO_COMMONS_MEMO } from './engine/names-debts.js';
 import { moneyRequestOf, priorAnswer, recordAnswer } from './engine/money-requests.js';
-import { dropNamesListHoldOf } from './engine/names-list.js';
+import { dropNamesListHoldOf, mayReadNamesList } from './engine/names-list.js';
+import { dropContactCopyOf, contactCopySeqOf } from './engine/contact-copies.js';
+import { keepsContactCopies } from './config/contact-copies.js';
 import { withholdsNote, keepWithheldNote, noteAsReadBy, dropWithheldNotesOf, WITHHELD_NOTE_COLUMN, WITHHELD_NOTE_JOIN } from './engine/withheld-notes.js';
 import { scrubPostsOf } from './engine/post-scrub.js';
 import { blankMessagesOf } from './engine/message-tombstone.js';
 import { truncateWalAfterDelete } from './db/wal-truncate.js';
-import { scrubMemberFromLogs } from './logger.js';
+import { scrubMemberFromLogs, logger } from './logger.js';
 import { deleteAllShares, applyRecordedRecoveryTombstones } from './engine/recovery-shares.js';
 import { deleteCommunityCopy } from './engine/community-copy.js';
 import { removeGithubSignInsAtBoot } from './engine/github-sign-in-removal.js';
 import { returnStrandedPledges, isClosedAccount } from './engine/stranded-pledges.js';
 import { returnUnfundedPledges, noticeEndDateMoved, closedPledgeToCommons } from './engine/unfunded-pledges.js';
 import {
+    tickStandingDeals, endStandingDealsOf, standingDealBlockingHoliday, stopStandingDeal as stopStandingDealEngine,
+    extendStandingDeal as extendStandingDealEngine, hasShortStandingDeal, payShortStandingDealsOf, type StandingStart, type StandingHooks,
+    lowerStandingPeriod as lowerStandingPeriodEngine, answerStandingAsk as answerStandingAskEngine, withdrawStandingAsk as withdrawStandingAskEngine,
+    type StandingLowerBody,
+} from './engine/standing-deals.js';
+import {
+    sendBill as sendBillEngine, payBill as payBillEngine, declineBill as declineBillEngine, withdrawBill as withdrawBillEngine,
+    listBills as listBillsEngine, billReported as billReportedEngine, expireBills, endBillsOf, billReportReason, billsReportedIn,
+    inviteBillsOf, type BillRow, type BillSend, type PaidBill,
+} from './engine/bills.js';
+import {
     evaluateAutoHide, recheckHiddenPost, restoreHiddenPost as restoreHiddenPostEngine, recordModeratorRemoval,
-    evaluateAutoMute, liftMute as liftMuteEngine,
+    evaluateAutoMute, liftMute as liftMuteEngine, onHold,
 } from './engine/auto-moderation.js';
 import { hideBurstPosts, undoBurstHide, forgetBurstActionsOf, type BurstActorRole, type BurstActionSummary, type UndoOutcome } from './engine/burst-cleanup.js';
+import {
+    closeOpenReportsOnForumPost, evaluateForumAutoHide, forumPostWriter, forumRemovalOf, recheckHiddenForumPost, reportedForumPost,
+    restoreHiddenForumPost as restoreHiddenForumPostEngine, tellForumRemoval, tellForumReportDismissed, type ForumRemoval, type ReportedForumPost,
+} from './engine/forum-moderation.js';
+import {
+    forgetTakedownsOf, hasOpenChildSafetyReport, hasPendingDeal, markTakedownFinal, putBackTakedowns as putBackTakedownsEngine, setTakedownRemoval, takeDownPosts as takeDownPostsEngine,
+    type PutBackResult, type PutBackScope, type TakeDownInput, type TakeDownResult,
+} from './engine/agent-takedowns.js';
+import {
+    putBackForumTakedowns, setForumTakedownRemoval, takeDownForumPost as takeDownForumPostEngine, type ForumTakeDownInput, type ForumTakeDownResult,
+} from './engine/forum-takedowns.js';
 import { seedPulseCurated, getBeanPoolPubkey } from './engine/pulse-seed.js';
-import { getPulseTreasuryPubkey } from './daily-pulse.js';
 import {
     nodeRoleOf,
     heldNodeRoleOf,
@@ -105,6 +145,7 @@ import {
     getNodeRoleBreakGlassHash,
     NODE_ROLE_ACTS,
     dropNodeRoleRow,
+    noteListedRoleStatus,
     isOwnerWaitingOnRekey,
     heldPrivilegedRole,
     type MemberNodeRole,
@@ -236,7 +277,6 @@ import {
     writeVisitorRow,
     updateProfile as updateProfileEngine,
     isCallsignAvailable,
-    findRecoveryCandidates,
     setMemberActivityHook,
     NOT_A_MEMBER_ERROR,
     NOT_A_MEMBER_CODE,
@@ -284,6 +324,7 @@ import {
     type Member,
     type DirectoryRow,
     type InviteCode,
+    type MyInvite,
     type MemberProfile,
     type InviteCheckResult,
     type InviteTreeNode,
@@ -300,10 +341,10 @@ import {
     withoutTradeParty,
     isTradeParty,
     getActivePostCount as getActivePostCountEngine,
-    hasListedOffer as hasListedOfferEngine,
+    sharedOffer as sharedOfferEngine,
+    offerRemovedByAPerson as offerRemovedByAPersonEngine,
     hasLiveOffer as hasLiveOfferEngine,
     liveOfferCount as liveOfferCountEngine,
-    CONTRIBUTION_REQUIRED_ERROR,
     COVENANT_REQUIRED_ERROR,
     type MarketplacePost,
     type PostFilter,
@@ -351,6 +392,7 @@ import {
     joinGroup as joinGroupEngine,
     setMemberRole as setMemberRoleEngine,
     removeGroupMember as removeGroupMemberEngine,
+    withdrawGroupInvitation as withdrawGroupInvitationEngine,
     updateGroupPolicy as updateGroupPolicyEngine,
     updateGroup as updateGroupEngine,
     approveGroupMember as approveGroupMemberEngine,
@@ -369,6 +411,7 @@ import {
     exactPlaceReaders,
     neighbourhoodOf,
     placeForOthers, unauthorized,
+    likeContains,
 } from '@beanpool/engine';
 import {
     addRating,
@@ -391,6 +434,7 @@ import {
     adminDeletePost as adminDeletePostEngine,
     assertPostWagesWritable,
     archiveStaleListings as archiveStaleListingsEngine,
+    archiveEndedPosts as archiveEndedPostsEngine,
     type EscrowRefundShortfall,
     type EventTimeOut
 } from './engine/posts.js';
@@ -429,6 +473,7 @@ import {
     syncGroupThreadMembership,
     postGroupSystemLine,
     callsignOf,
+    groupLineAuthorName,
     getGroupThread as getGroupThreadEngine,
     postGroupThreadMessage as postGroupThreadMessageEngine,
     removeGroupThreadMessage as removeGroupThreadMessageEngine,
@@ -437,6 +482,9 @@ import {
 } from './engine/group-thread.js';
 export { GROUP_THREAD_NOTICE, GROUP_THREAD_MESSAGE_MAX, GroupSystemType, canReadGroupThread } from './engine/group-thread.js';
 import { withMembershipEpoch, markGroupEpochsStaleFor, markGroupEpochStale, groupKeyRoster, setMembershipFromEpoch } from './engine/group-keys.js';
+// For a re-key's roster changes (engine/member-wizards.ts), which can't import group-keys itself without a cycle.
+export { markGroupEpochsStaleFor };
+import { clearInviteDecline, recordInviteDecline } from './engine/group-invitations.js';
 import {
     proposeGroupConvenor as proposeGroupConvenorEngine,
     voteGroupConvenor as voteGroupConvenorEngine,
@@ -459,7 +507,7 @@ import {
     getEventThread as getEventThreadEngine,
     postEventThreadMessage as postEventThreadMessageEngine,
     removeEventThreadMessage as removeEventThreadMessageEngine,
-    chatHiddenFrom,
+    chatListedFor,
     type EventThreadMessage,
     type EventThreadView
 } from './engine/event-thread.js';
@@ -482,6 +530,8 @@ export {
 } from './engine/event-reminders.js';
 import { rollDueSeries, pruneStaleRsvps, setSeriesDateSkipped } from './engine/event-series-roll.js';
 import { HOME_PREFERENCE_KEYS, HOME_MEMBERS_ONLY_MESSAGE, homePreferenceWrites, ownHomePreferences, type HomeLayout } from './engine/home-preferences.js';
+import { ASKED_PUSH_PREF, noticeNeedAsked } from './engine/asked-push.js';
+import { noticeNewEvent } from './engine/event-new-push.js';
 export {
     HOME_PREFERENCE_KEYS, HOME_CARD_IDS, INTEREST_IDS, getHomeLayout, getInterests, ownHomePreferences, homePreferencesNamed,
     type HomeLayout, type HomeCardId,
@@ -558,8 +608,10 @@ export interface Transaction {
     id: string;
     from: string;
     to: string;
-    amount: number;
-    taxFee?: number;
+    /** Whole hundredths of a Bean (@beanpool/core hundredths.ts): left the payer; amount_c - fee_c reached the payee. */
+    amount_c: number;
+    /** The Commons fee taken from it, whole hundredths, truncated once by the ledger (feeOf). */
+    fee_c?: number;
     memo: string;
     timestamp: string;
     // SRV-20: cryptographic authorship, carried over sync so importing nodes can
@@ -608,6 +660,11 @@ export interface AbuseReport {
     postRemoved?: boolean | null;
     /** The reported post is hidden by reports, waiting for a moderator (global profile, G3). */
     postHiddenByReports?: boolean | null;
+    /**
+     * The reported post is a takedown on hold (engine/auto-moderation.ts onHold): hidden, and going for good unless an owner or admin
+     * puts it back. Dismissing a report doesn't keep it, so no screen may say so. A flag only, beside the report. Null when no post is reported.
+     */
+    postOnHold?: boolean | null;
     /** The reported post was made by an owner's AI assistant (posts.created_via, agent/owner-posts.ts); null when no post is reported. */
     postMadeByAssistant?: boolean | null;
     /** Present when the report targets a Pulse item. `removed` is true once it is tombstoned (url/title are then NULL). */
@@ -618,9 +675,27 @@ export interface AbuseReport {
      * That message's chat and whether it is a photo line, never its words: the moderators' view opens it on its own
      * (GET /api/local/admin/reports/:id/message). `removed` once it was deleted or removed, or is not on this server.
      */
-    groupMessage?: { groupId: string | null; groupName: string | null; photo: boolean; removed: boolean } | null;
+    groupMessage?: { groupId: string | null; groupName: string | null; photo: boolean; voice: boolean; removed: boolean } | null;
     /** The same for a direct message's line, which names no chat: the moderators' view opens it on its own too. */
-    directMessage?: { photo: boolean; removed: boolean } | null;
+    directMessage?: { photo: boolean; voice: boolean; removed: boolean } | null;
+    /** A report of one forum post (engine/forum-moderation.ts, slice F2): its id. */
+    targetForumPostId?: string;
+    /**
+     * The forum post it names, for Settings' list: its topic's title, its words (the first 500), its writer, whether it is
+     * hidden while the moderators look or already removed. Null when the report names no forum post.
+     */
+    forumPost?: ReportedForumPost | null;
+    /**
+     * A report of a line from another community (messages across communities X5, engine/relay-complaint.ts): the sender's
+     * community, `host[:port]`. The moderators open the line as a direct message's (directMessage), with whether that
+     * community has the complaint. Null for every other report.
+     */
+    targetHome?: string | null;
+    /**
+     * A complaint from another community's server about a member here: which community. Its reporter is that community
+     * (reporterPubkey `community:<home>`), never a person; its words are opened with the message, as a line's are.
+     */
+    fromAnotherCommunity?: { from: string } | null;
 }
 
 export type { FriendEntry };
@@ -650,7 +725,8 @@ export interface CommunityProject {
     description: string;
     proposerPubkey: string;
     proposerCallsign: string;
-    requestedAmount: number;
+    /** Whole hundredths of a Bean. */
+    requestedAmount_c: number;
     status: 'proposed' | 'active' | 'funded' | 'rejected' | 'completed';
     createdAt: string;
     fundedAt?: string;
@@ -675,6 +751,12 @@ export interface NodeConfig {
     publishContactEmail?: boolean;
     publishContactPhone?: boolean;
     publishHealth?: boolean;
+    /**
+     * Whether the community's name, and Ask to join, appear beside a member's listing shown on the global community
+     * (DESIGN-list-on-global-fable.md §2, G5): the push's `listingsFromHere`. On unless an owner turned it off: only a stored
+     * `false` is off. A member can show a listing there either way.
+     */
+    publishListingsFromHere?: boolean;
     directoryPushIntervalHours?: number;
     lastDirectoryPush?: string;
     /**
@@ -702,6 +784,32 @@ export interface NodeConfig {
      * answer deletes an entry. Carried in the take-over envelope beside `ownerAddresses`.
      */
     registrarNames?: RegistrarName[];
+    /**
+     * The owner's main address (Settings → Addresses → Make main; engine/own-addresses.ts chosenMainAddress, design
+     * scratch/fable-design/DESIGN-several-addresses-fable.md §2.1): one of the published addresses, of any kind. Unset (or
+     * one that is no longer an address) leaves the main worked out as before an owner chose.
+     */
+    mainAddress?: string | null;
+    /**
+     * The address list this server last signed (services/address-list.ts, design scratch/fable-design/
+     * DESIGN-several-addresses-fable.md §2.2): its content and its number, so `seq` goes up by one for each change of content
+     * and never for none, across restarts. Carried in the take-over envelope, so a promoted server goes on from it.
+     */
+    addressList?: AddressListFields;
+    /**
+     * The owner's spares (Settings → Addresses → Spares; design scratch/fable-design/DESIGN-several-addresses-fable.md §6):
+     * where the community would go if this server were lost, a standby's own address. Published in the signed list's
+     * `spares`, apart from its addresses; never one of this community's names (no signature for one is accepted here).
+     * Carried in the take-over envelope: the promoted standby lists its own spare as an address (services/takeover.ts).
+     */
+    addressSpares?: string[];
+    /**
+     * Set when a restore onto a new machine numbered the list by one with this server's clock behind it
+     * (services/address-list.ts renumberAddressListAfterSwap): the seq it fell back to. While it is set, the list is numbered
+     * from the clock's floor every 10 minutes of it, content unchanged; it goes when the floor is 30 days past it (listNow).
+     * This server's own: it is about this machine's clock, and a promoted standby signs at a higher take-over count anyway.
+     */
+    addressListFloorOwed?: number;
 }
 
 // Indexed by member and area for the listing pushes by area (ws-area-index.ts); otherwise a plain Set. An open socket's
@@ -714,12 +822,15 @@ export function initStateEngine(): void {
     bumpPostsVersion();
     bumpMembersVersion();
     initSchema();
+    // Here and not at this file's top level: engine/agent-takedowns.ts is in an import cycle with this file, so a process that loads
+    // engine/pulse-resolver.ts first runs this file's top level before that one has set up its own.
+    setTakedownRemoval(makeTakedownFinal);
+    setForumTakedownRemoval(makeForumTakedownFinal);
     pollWordsGoWithThePoll();
     // A verified-account badge no platform was asked about proves nothing (#1830): cleared once, re-verified on connect.
     // Never blocks a boot: it is idempotent, so a failure here is retried at the next one.
     try { clearUnprovenOauthBadges(); } catch (e) { console.error('[Boot] Could not clear unproven channel badges:', e); }
     clearEnterpriseFloorCache();
-    migrateLegacyState();
     // NODE_PROFILE decides what the node runs as; node_config.nodeProfile records it, and a main server recorded as
     // global refuses to start under another profile (config/node-profile.ts). Before the ledger is loaded: a node
     // that must not open never reads it.
@@ -755,6 +866,9 @@ export function initStateEngine(): void {
     // serves. The key travels only inside the take-over bundle, so a take-over and a sealed-backup restore bring it.
     // Never throws.
     installRecoverySealAtBoot({ standby: getNodeRole() === 'backup' });
+    // How many sign-in copies a restore can't find from the sign-in yet (engine/recovery-find.ts): one line on a main
+    // server, 0 included. Never throws.
+    noteUnfindableSignInCopiesAtBoot({ standby: getNodeRole() === 'backup' });
     // Members' push tokens are locked with a key from the same file (services/push-token-seal.ts): a main server locks
     // the rows stored in the clear before and checks every row opens; a standby drops those rows (it has no key). Never
     // throws.
@@ -773,8 +887,8 @@ export function initStateEngine(): void {
     setMoneyGuardHook(() => assertBeansOn());
     // The BeanPool enterprise and its learn channel, on a main server only. A standby holds its main server's, copied
     // (G9): one of its own, made under its own key at every boot, met the main server's on the callsign index and refused
-    // a new standby's first copy, and at a later boot renamed the copied one and put the channel under its own. The Daily
-    // Pulse skips a standby the same way (daily-pulse.ts scheduleDailyPulse). A take-over's restart runs as a main server.
+    // a new standby's first copy, and at a later boot renamed the copied one and put the channel under its own. A
+    // take-over's restart runs as a main server.
     if (getNodeRole() !== 'backup') seedPulseCurated();
     
     // Seed SYSTEM user securely
@@ -782,7 +896,7 @@ export function initStateEngine(): void {
     db.prepare("INSERT OR IGNORE INTO members (public_key, callsign, invited_by, invite_code) VALUES ('SYSTEM', 'System', 'genesis', 'genesis')").run();
 
     // Load ledger accounts into LedgerManager
-    const accounts = db.prepare("SELECT public_key as id, balance, last_demurrage_epoch as lastDemurrageEpoch FROM accounts").all() as any[];
+    const accounts = db.prepare("SELECT public_key as id, balance_c, last_demurrage_epoch as lastDemurrageEpoch FROM accounts").all() as any[];
     if (accounts.length > 0) {
         ledger.loadState(accounts);
     }
@@ -835,25 +949,25 @@ export function initStateEngine(): void {
     // broken pot, a take-over reported the old pot as drift, and a rebaseline accepted it. As NaN it is the non-finite pot
     // every path already handles: nothing writes it (engine/audit.ts persistCommonsBalance), the audit counts the row as
     // a balance that is not a number and names it, the rebaseline refuses, and nothing draws on it.
-    const commonsRow = db.prepare("SELECT balance FROM accounts WHERE public_key = 'COMMONS_POOL'").get() as { balance: unknown } | undefined;
-    const restoredPot = commonsRow ? commonsPotFromRow(commonsRow.balance) : null;
+    const commonsRow = db.prepare("SELECT balance_c FROM accounts WHERE public_key = 'COMMONS_POOL'").get() as { balance_c: unknown } | undefined;
+    const restoredPot = commonsRow ? commonsPotFromRow(commonsRow.balance_c) : null;
     //
-    // A row of ±Infinity is restored as it is, and is no more usable: it gets the same 🛑 line, not "Restored" (and not
-    // "IN DEFICIT", which blamed write-offs for a broken row). While the pot isn't a finite number no Beans move at all,
+    // A row of ±Infinity, or any figure that isn't whole hundredths, is the unknown pot too (commonsPotFromRow: NaN) and no
+    // more usable: it gets the same 🛑 line, not "Restored" (and not "IN DEFICIT", which blamed write-offs for a broken row). While the pot isn't a finite number no Beans move at all,
     // since every move's conservingTransaction flushes the pot first and that flush refuses it (#1465 review, NB-2).
     if (restoredPot !== null && !Number.isFinite(restoredPot)) {
         setCommonsBalance(restoredPot);
-        console.error(`🛑 The Commons pot's row (COMMONS_POOL) holds ${describeRowBalance(commonsRow!.balance)}, not a number of Beans, so `
+        console.error(`🛑 The Commons pot's row (COMMONS_POOL) holds ${describeRowBalance(commonsRow!.balance_c)}, not a number of Beans, so `
             + 'the pot is unknown. Nothing will be written over the row, and no Beans move at all until it is mended: no deal, '
             + 'refund, removal, account deletion or payment from the Commons. A Decision that comes due meanwhile waits if it '
             + 'moves Beans. Mend it as soon as you see this (operator manual, "A balance that isn\'t a number").');
     } else if (restoredPot !== null) {
         setCommonsBalance(restoredPot);
         const note = restoredPot < 0 ? ' ⚠️ IN DEFICIT — write-offs have exceeded collections' : '';
-        console.log(`🏛️ Restored Commons Pool balance: ${restoredPot.toFixed(2)}${note}`);
+        console.log(`🏛️ Restored Commons Pool balance: ${String(restoredPot)} hundredths${note}`);
     } else {
         // Seed the COMMONS_POOL account if it doesn't exist
-        db.prepare("INSERT OR IGNORE INTO accounts (public_key, balance, last_demurrage_epoch) VALUES ('COMMONS_POOL', 0, 0)").run();
+        db.prepare("INSERT OR IGNORE INTO accounts (public_key, balance_c, last_demurrage_epoch) VALUES ('COMMONS_POOL', 0, 0)").run();
         console.log(`🏛️ Commons Pool account seeded (starting from 0)`);
     }
 
@@ -904,9 +1018,9 @@ export function initStateEngine(): void {
             console.error('╔════════════════════════════════════════════════════════╗');
             console.error('║ ⚠️  LEDGER CONSERVATION WARNING — NODE STARTED WITH DRIFT ║');
             console.error('╠════════════════════════════════════════════════════════╣');
-            console.error(`║  sum(balances) = ${String(auditResult.sumBalances.toFixed(4)).padEnd(10)} baseline = ${String(auditResult.baseline.toFixed(4)).padEnd(10)}    ║`);
-            console.error(`║  drift         = ${String(auditResult.drift.toFixed(4)).padEnd(10)} stranded = ${String(auditResult.strandedEscrows).padEnd(10)}    ║`);
-            console.error(`║  balances that are not a finite number = ${String(auditResult.badBalances).padEnd(12)} ║`);
+            console.error(`║  sum(balances) = ${String(auditResult.sumBalances).padEnd(10)} baseline = ${String(auditResult.baseline).padEnd(10)}    ║`);
+            console.error(`║  drift         = ${String(auditResult.drift).padEnd(10)} stranded = ${String(auditResult.strandedEscrows).padEnd(10)}    ║`);
+            console.error(`║  (whole hundredths)  balances not whole hundredths = ${String(auditResult.badBalances).padEnd(4)} ║`);
             console.error('║                                                        ║');
             console.error('║  Run POST /api/local/admin/ledger-audit to inspect.   ║');
             console.error('║  Run POST /api/local/admin/ledger-rebaseline to       ║');
@@ -926,7 +1040,6 @@ export function initStateEngine(): void {
     reportBackingFigureDriftAtBoot();
     // How many enterprises lost their opening line to a known pledge before only earned pledges could clear it, counts
     // only: stored rows, no balance read.
-    reportOpeningLinesClearedByKnownPledgesAtBoot();
 
     // Daily ledger conservation audit (also once shortly after boot)
     setTimeout(() => {
@@ -988,6 +1101,16 @@ export function initStateEngine(): void {
     // Every role: the sessions are each server's own.
     startSweepingRecoveryCollections();
 
+    // Each typed tag's day on each listing (engine/free-tags.ts), kept to the listings when nobody has read the count for a
+    // while: a listing back from a pause starts its week again. Every role, hourly: the stamps are each server's own, and a
+    // standby's follow its copy, so a take-over does not start from stamps last made at a read long ago.
+    if (!freeTagsTickArmed) {
+        freeTagsTickArmed = true;
+        setInterval(() => {
+            try { noteFreeTagsSeen(); } catch (e) { console.warn('[Tags] Could not keep the typed tags\' days:', e); }
+        }, 60 * 60 * 1000);
+    }
+
     const memberCount = db.prepare("SELECT COUNT(*) as c FROM members").get() as any;
     const postCount = db.prepare("SELECT COUNT(*) as c FROM posts").get() as any;
     console.log(`📒 SQLite DB initialized: ${memberCount.c} members, ${postCount.c} posts`);
@@ -1004,6 +1127,13 @@ function runMainServerMigrations(): void {
     migrateConsolidateConversations();
     repairConsolidatedMessagesMetadata();
 
+    // Vouchers (engine/vouchers.ts): every owner and admin who never had a budget gets one, actor `migration:vouchers`, so a
+    // community's owners and admins vouch on the day this lands. Stored rows only, no balance read; never throws.
+    try {
+        const granted = grantMissingRoleBudgets();
+        if (granted > 0) logger.info('SYS', `Vouchers: ${granted} owner(s) and admin(s) given a budget of ${formatHundredths(voucherBudgetSetting(), 'en')} Beans to vouch from.`, { granted });
+    } catch (e) { console.warn('[Vouchers] Could not give owners and admins their budgets:', e); }
+
     // Groups redesign slice 1 (2026-09-19): the old chat groups are deleted outright (decision 2), and
     // every Commons group gets its chat (decision 3). Both idempotent; tombstones carry the delete to backups.
     try { removeOldChatGroups(); } catch (e) { console.warn('[Groups] Could not remove old chat groups:', e); }
@@ -1018,65 +1148,10 @@ function runMainServerMigrations(): void {
     } catch (e) { console.warn('[Groups] Could not remove readable group chat lines:', e); }
 }
 
-/**
- * The wait before the first turn of a members' photo move resumed after boot, and before a retry once one stops: short,
- * because phones reconnect right after an upgrade, and until the move ends the members list says "no photo" for those
- * it has not reached (armMemberPhotoMoveResume).
- */
-export const MEMBER_PHOTO_RESUME_MS = 5 * 1000;
-/** The wait between two turns while the resumed move has rows left: the event loop is the members' between batches. */
-export const MEMBER_PHOTO_RESUME_GAP_MS = 250;
-/** The longest wait between retries of a resumed move that keeps stopping (a disk still full). */
-export const MEMBER_PHOTO_RESUME_MAX_MS = 60 * 60 * 1000;
-
-/**
- * How long the resumed members' photo move waits before its next turn (armMemberPhotoMoveResume): a short gap while it
- * has rows left; after `failures` turns in a row that stopped, the first wait doubled each time, never past the longest.
- */
-export function memberPhotoResumeWait(outcome: 'more' | 'stopped', failures: number, first = MEMBER_PHOTO_RESUME_MS): number {
-    if (outcome === 'more') return MEMBER_PHOTO_RESUME_GAP_MS;
-    return Math.min(first * 2 ** Math.min(Math.max(failures - 1, 0), 20), MEMBER_PHOTO_RESUME_MAX_MS);
-}
-
-/**
- * A members' photo move that stopped at boot (a full disk, an I/O error) carries on while the node runs (db.ts
- * resumeMemberPhotoMove, #1482), so its photos reach member_photos without waiting for a restart: one batch a turn,
- * a short gap between turns while rows are left, a longer wait each time a turn stops (memberPhotoResumeWait), and no
- * more turns once the move is done. A node whose move finished at boot does one cheap turn (no old column) and stops.
- * On a main server only, and each turn asks the role again: a standby's copy never writes the old column, and its rows
- * are its main server's (engine/sync.ts MEMBER_PHOTO_COLUMNS). Each turn that clears a row's old value bumps the members'
- * and the listings' versions, so no app is answered 304 from a copy made before: the members list gives a photo still
- * inline a stand-in URL (db.ts MEMBER_PHOTO_INLINE_REF), which changes once the photo moves, or goes once a value that
- * was no photo is cleared.
- */
-function armMemberPhotoMoveResume(): void {
-    const first = Number(process.env.MEMBER_PHOTO_RESUME_MS) || MEMBER_PHOTO_RESUME_MS;
-    let failures = 0;
-    const turn = () => {
-        let wait: number;
-        if (getNodeRole() !== 'primary') {
-            wait = MEMBER_PHOTO_RESUME_MAX_MS;
-        } else {
-            let outcome: 'done' | 'more' | 'stopped';
-            try {
-                const done = resumeMemberPhotoMove();
-                outcome = done.outcome;
-                if (done.cleared > 0) { bumpMembersVersion(); bumpPostsVersion(); }
-            } catch (e) {
-                console.warn("[DB] Members' photos: a turn of the resumed move failed:", e);
-                outcome = 'stopped';
-            }
-            if (outcome === 'done') return;
-            failures = outcome === 'stopped' ? failures + 1 : 0;
-            wait = memberPhotoResumeWait(outcome, failures, first);
-        }
-        setTimeout(turn, wait).unref();
-    };
-    setTimeout(turn, first).unref();
-}
-
 /** Whether this process armed the main server's timers (armMainServerTimers): once, whatever promotes it. */
 let mainServerTimersArmed = false;
+/** The hourly pass over the typed tags' days (initStateEngine), armed once on every role. */
+let freeTagsTickArmed = false;
 
 // Marketplace hygiene: expire stale requests, nudge lingering escrows (hourly + once at
 // boot). Primary only — it dispatches real push notifications to members, which a
@@ -1092,7 +1167,6 @@ function armMainServerTimers(): void {
     if (mainServerTimersArmed) return;
     mainServerTimersArmed = true;
     const onMainServer = (tick: () => void) => () => { if (getNodeRole() === 'primary') tick(); };
-    armMemberPhotoMoveResume();
     setTimeout(onMainServer(() => {
         try { runMarketplaceHygiene(); } catch (e) { console.warn('[Marketplace] Hygiene sweep failed:', e); }
     }), 60 * 1000);
@@ -1100,6 +1174,10 @@ function armMainServerTimers(): void {
         try { runMarketplaceHygiene(); } catch (e) { console.warn('[Marketplace] Hygiene sweep failed:', e); }
         // Message requests that waited 30 days are over (engine/dm-requests.ts).
         try { expireOldRequests(); } catch (e) { console.warn('[Messaging] Request expiry failed:', e); }
+        // Bills past their 30 days expire (engine/bills.ts): a state flip, no Beans move.
+        try { expireBills(); } catch (e) { console.warn('[Bills] Expiry failed:', e); }
+        // Lines of the log of credit looks 12 months old go (engine/credit-looks.ts; the manifest's age rule, no tombstone).
+        try { pruneOldLooks(); } catch (e) { console.warn('[Credit] Could not drop old credit looks:', e); }
     }), 60 * 60 * 1000);
 
     // Community Decisions Engine (§3.4, §3.7): periodic tick to close expired voting windows,
@@ -1120,6 +1198,9 @@ function armMainServerTimers(): void {
         // Polls past their closing time, closed for good: a phone's next delta then brings the closed result, and with it
         // where an anonymous poll's votes came from, which it says only once closed (engine/posts.ts closeExpiredPolls).
         try { closeExpiredPolls(); } catch (e) { console.warn('[Polls] Closing sweep failed:', e); }
+        // Retention, where the node profile's `retention` switch is on (the global node): a poll a week past its close leaves
+        // the board, and an event a week past its end loses its photos (engine/posts.ts archiveEndedPosts). Safe every minute.
+        try { archiveEndedPosts(); } catch (e) { console.warn('[Retention] Event and poll archive failed:', e); }
         // Repeating events whose date has ended move to their next date (DESIGN-event-times §8), and RSVPs for dates a
         // month gone are pruned, hourly, inside this tick (engine/event-series-roll.ts). Main server only, like the rest.
         try { rollDueSeries(broadcast); } catch (e) { console.warn('[Events] Series roll failed:', e); }
@@ -1127,7 +1208,52 @@ function armMainServerTimers(): void {
         // A project that ended short of its goal gives its backers their Beans back a week after its end date, at the first
         // tick from then on, and tells them and its leader (engine/unfunded-pledges.ts).
         try { returnUnfundedProjectPledges(); } catch (e) { console.warn('[Pledges] Unfunded pledges return failed:', e); }
+        // Standing deals (engine/standing-deals.ts): each period paid to the payee at its start, short ones tried again and
+        // ended when their grace is over, the grace's pushes on their cadence, payers warned ahead. Main server only, like
+        // the rest; Beans off moves nothing.
+        try { runStandingDeals(); } catch (e) { console.warn('[Standing] Standing deals tick failed:', e); }
     }), 60 * 1000);
+}
+
+/**
+ * Run the standing deals that are due (engine/standing-deals.ts tickStandingDeals) with this node's escrow callbacks. The main
+ * server's minute tick calls it; on a standby it does nothing. Never throws.
+ */
+export function runStandingDeals(now?: number, wrap?: (hooks: StandingHooks) => StandingHooks): ReturnType<typeof tickStandingDeals> {
+    const hooks: StandingHooks = { ...getEscrowCb(), clearEnterpriseFloorCache };
+    // `wrap`: a suite's way to watch or fail the node's own primitives (a crash in the middle of a step).
+    return tickStandingDeals(wrap ? wrap(hooks) : hooks, now);
+}
+
+/**
+ * A suite's way to watch or fail the hook's primitives too, as runStandingDeals' `wrap` does the tick's, and to pin its clock
+ * as runStandingDeals' `now` does (a suite runs periods that start in the future).
+ */
+let standingHookWrap: ((hooks: StandingHooks) => StandingHooks) | null = null;
+let standingHookNow: (() => number) | null = null;
+export function setStandingHookForTests(wrap: ((hooks: StandingHooks) => StandingHooks) | null, now: (() => number) | null = null): void {
+    standingHookWrap = wrap;
+    standingHookNow = now;
+}
+
+/**
+ * Beans reached `to` and the move that brought them has committed (transfer() and payFromCommons(), the two doors every
+ * credit to a member goes through): each of their short standing deals is paid at once, the whole period, oldest due first
+ * (DESIGN-standing-deals-upfront-amend-fable §3). Run when the batch of after-commit work now running is over, so each
+ * payment is its own transaction, one after another and never nested in another's commit; a payee paid there who is short
+ * on a standing deal of their own is tried in the same way, and every payment moves one deal out of short, so a chain ends.
+ * Main server only (payShortStandingDealsOf); a cheap read first, so a credit to anyone not short costs one indexed lookup.
+ */
+function payShortStandingDealsAfterCredit(to: string): void {
+    if (isSyntheticAccount(to) || to === 'genesis' || to === 'COMMONS_POOL' || !hasShortStandingDeal(to)) return;
+    whenPostCommitBatchOver(() => {
+        try {
+            const hooks: StandingHooks = { ...getEscrowCb(), clearEnterpriseFloorCache };
+            payShortStandingDealsOf(standingHookWrap ? standingHookWrap(hooks) : hooks, to, standingHookNow ? standingHookNow() : Date.now());
+        } catch (e) {
+            console.warn('[Standing] Paying short standing deals after a credit failed:', e);
+        }
+    });
 }
 
 /** The node's own primitives, for the return of an unfunded project's pledges and its notices (engine/unfunded-pledges.ts). */
@@ -1409,7 +1535,7 @@ export function runMarketplaceHygiene(): void {
             [row.buyer_pubkey],
             'SYSTEM',
             loan ? '⏳ Is it back?' : '⏳ Deal Awaiting Completion',
-            loan ? loanNudgeBody(row.seller_callsign, row.post_title, Number(row.credits) > 0)
+            loan ? loanNudgeBody(row.seller_callsign, row.post_title, Number(row.amount_c) > 0)
                 : `"${row.post_title || 'A deal'}" has been in escrow for over ${ESCROW_NUDGE_DAYS} days — release the Beans to the seller or cancel the deal.`,
             // The deal itself, so a recurring listing's tap lands on this one (DESIGN-deals-fable §2.2, slice S4).
             { screen: 'post', postId: row.post_id, txId: row.id },
@@ -1452,6 +1578,14 @@ export function runMarketplaceHygiene(): void {
         console.warn('[Retention] Listing archive failed:', e);
     }
 
+    // 6b. A member's copy that no device of theirs has confirmed in 14 days comes off the board (engine/copy-lease.ts).
+    try {
+        const off = sweepCopyLeases();
+        if (off > 0) console.log(`🪧 Took ${off} copy(ies) off the board: no device of their member confirmed them in 14 days`);
+    } catch (e) {
+        console.warn('[Copies] Lease sweep failed:', e);
+    }
+
     // 7. The pins that ended (engine/pins.ts): every read has already stopped treating them as pins, by the clock.
     try {
         const cleared = tidyEndedPins();
@@ -1471,58 +1605,27 @@ export function archiveStaleListings(nowMs = Date.now()): ReturnType<typeof arch
     return run;
 }
 
+/** One run of the events' and polls' archive (the minute's tick, after closeExpiredPolls), with this node's broadcast. */
+export function archiveEndedPosts(nowMs = Date.now()): ReturnType<typeof archiveEndedPostsEngine> {
+    const run = archiveEndedPostsEngine(broadcast, nowMs);
+    if (run.events > 0 || run.polls > 0) {
+        console.log(`🗄️  Took ${run.polls} poll(s) ${profileLimits().pollArchiveDays} days past their close off the board and the photos `
+            + `off ${run.events} event(s) ${profileLimits().eventArchiveDays} days past their end: ${run.photosDropped} photo(s) deleted`
+            + `${run.more ? '; more wait for the next minute' : ''}`);
+    }
+    return run;
+}
+
 function sweepSettledEscrowAccounts(): void {
     // Not on a standby: it moves dust into the Commons and deletes accounts, and a standby's ledger is its main server's
     // (config/node-role.ts), whose own sweep reaches it with the next copy.
     if (getNodeRole() === 'backup') return;
-    const DUST_THRESHOLD = 1e-6;
-    // #160: Absorb floating-point dust (< 1e-6) on settled escrow accounts into COMMONS_POOL in SQLite & memory before sweeping.
-    // Uses indexed NOT EXISTS query to avoid unindexed table scans.
-    const dustSumRow = db.prepare(`
-        SELECT COALESCE(SUM(balance), 0) AS dustSum
-        FROM accounts 
-        WHERE public_key LIKE 'escrow_%' 
-          AND ABS(balance) < ? 
-          AND ABS(balance) > 0
-          AND NOT EXISTS (
-              SELECT 1 FROM marketplace_transactions mt 
-              WHERE mt.id = SUBSTR(accounts.public_key, 8) 
-                AND mt.status IN ('pending', 'requested')
-          )
-    `).get(DUST_THRESHOLD) as { dustSum: number };
-
-    // Not while the pot is unknown or not finite (its row holds no number, or ±Infinity): the absorb below is a raw
-    // `balance + ?` on the pot's row, which SQLite reads as 0 + dust for text and would write over it (NB-1 on #1445), and
-    // zeroing the dust without crediting a pot would destroy it. The dust stays where it is until the pot is mended.
-    const potKnown = Number.isFinite(COMMONS_BALANCE);
-    if (potKnown && dustSumRow && dustSumRow.dustSum !== 0) {
-        setCommonsBalance(COMMONS_BALANCE + dustSumRow.dustSum);
-        db.prepare(`
-            UPDATE accounts 
-            SET balance = balance + ?,
-                last_updated_at = strftime('%Y-%m-%dT%H:%M:%fZ', 'now')
-            WHERE public_key = 'COMMONS_POOL'
-        `).run(dustSumRow.dustSum);
-    }
-
-    if (potKnown) db.prepare(`
-        UPDATE accounts 
-        SET balance = 0,
-            last_updated_at = strftime('%Y-%m-%dT%H:%M:%fZ', 'now')
-        WHERE public_key LIKE 'escrow_%' 
-          AND ABS(balance) < ? 
-          AND ABS(balance) > 0
-          AND NOT EXISTS (
-              SELECT 1 FROM marketplace_transactions mt 
-              WHERE mt.id = SUBSTR(accounts.public_key, 8) 
-                AND mt.status IN ('pending', 'requested')
-          )
-    `).run(DUST_THRESHOLD);
-
+    // Whole hundredths (DESIGN-atomic-beans-fable.md §3): a settled escrow drains to exactly 0, so there is no dust to move
+    // into the Commons; only the DELETE of a settled escrow that holds nothing stays.
     const result = db.prepare(`
         DELETE FROM accounts 
         WHERE public_key LIKE 'escrow_%' 
-          AND balance = 0
+          AND balance_c = 0
           AND NOT EXISTS (
               SELECT 1 FROM marketplace_transactions mt 
               WHERE mt.id = SUBSTR(accounts.public_key, 8) 
@@ -1539,13 +1642,15 @@ function sweepSettledEscrowAccounts(): void {
 export function addWsClient(ws: any): void {
     wsClients.add(ws);
     try {
-        // The cached counts (communityCountsCached): every socket's greeting ran three full-table counts before.
+        // The cached counts (communityCountsCached): every socket's greeting ran three full-table counts before. The member
+        // and listing counts go to a socket that reads as a member's (`_memberFeed`, https-server.ts), and to anyone else
+        // only with "Share Member Count" on (publicFiguresShownTo, risk 10): an unsigned socket is anyone's.
         const counts = communityCountsCached();
+        const shown = ws._memberFeed === true ? { counts: true } : publicFiguresShownTo(null);
         ws.send(JSON.stringify({
             type: 'state_snapshot',
-            memberCount: counts.memberCount,
-            postCount: counts.postCount,
-            commonsBalance: COMMONS_BALANCE,
+            ...communityInfoShown({ memberCount: counts.memberCount, postCount: counts.postCount }, shown),
+            commonsBalance_c: COMMONS_BALANCE,
         }));
     } catch { /* ignore */ }
 }
@@ -1562,6 +1667,9 @@ import { noteTakeoverInputsChanged } from './services/takeover-signal.js';
 import { withoutOldAddresses } from './services/address-retention.js';
 import type { RegistrarName } from './engine/registrar-names.js';
 import { preferredAddress, reachableFromInternet } from './engine/host-kinds.js';
+// Read only inside functions (getDirectoryInfo), never at load: own-addresses reads this module too.
+import { mainPublicUrl } from './engine/own-addresses.js';
+import { memberBadges } from './engine/local-guide.js';
 import { cleanLabel, AREA_NAME_MAX } from './config/clean-label.js';
 // A refusal with values in it, in English as a template literal wrote it, its sentence marked for the way out to find
 // again in the member's language (member-words.ts).
@@ -1621,8 +1729,8 @@ let listingDoorbellsDue: Set<ListingDoorbell> | null = null;
 /**
  * The listings changed with no post event to say so, and every socket that gets public doorbells must hear it: a member
  * removed (their posts cancelled), an enterprise paused or winding up (the board leaves its posts out) or back, a member
- * on holiday or back, a report's suspension (their posts paused), a trade that took a listing or put it back, the
- * Daily Pulse listing, a peer's listings. Its member-feed sockets get that change's own events (profile_updated,
+ * on holiday or back, a report's suspension (their posts paused), a trade that took a listing or put it back, a peer's
+ * listings. Its member-feed sockets get that change's own events (profile_updated,
  * user_pruned, a trade's) as before, and the open feed gets every event; every other socket has had none of those, and
  * its app kept the listings as they were: a bare `post_removed` (the listings went) or `post_updated` (they came back,
  * or changed) is a doorbell each app reads the listings again on (@beanpool/core livePostChange takes one with no id or
@@ -2118,19 +2226,29 @@ export function getAllMembers(): Member[] {
     return getAllMembersEngine(db);
 }
 
+/**
+ * A retired empty duplicate's rows leave the directory (engine/retire-duplicate.ts): nobody lists, finds or opens one. The
+ * few retired keys, read once a call.
+ */
+function withoutRetired(rows: DirectoryRow[]): DirectoryRow[] {
+    const retired = new Set(db.prepare(`SELECT r.member_pubkey FROM retired_accounts r JOIN members m ON m.public_key = r.member_pubkey
+        WHERE m.status = 'disabled'`).pluck().all() as string[]);
+    return retired.size === 0 ? rows : rows.filter(r => !retired.has(r.public_key as string));
+}
+
 /** The member directory's rows, every one or those changed after a delta cursor (engine members.ts). */
 export function getMemberDirectoryRows(updatedAfter?: unknown): DirectoryRow[] {
-    return getMemberDirectoryRowsEngine(db, updatedAfter);
+    return withoutRetired(getMemberDirectoryRowsEngine(db, updatedAfter));
 }
 
 /** The directory's rows of these members, in the order asked; with `updatedAfter`, only those changed after it (engine members.ts). */
 export function getMemberDirectoryRowsByKeys(keys: string[], updatedAfter?: string): DirectoryRow[] {
-    return getMemberDirectoryRowsByKeysEngine(db, keys, updatedAfter);
+    return withoutRetired(getMemberDirectoryRowsByKeysEngine(db, keys, updatedAfter));
 }
 
 /** The members whose name starts with `prefix`, shortest first, at most `limit` (engine members.ts). */
 export function searchMemberDirectoryRows(prefix: string, limit: number): DirectoryRow[] {
-    return searchMemberDirectoryRowsEngine(db, prefix, limit);
+    return withoutRetired(searchMemberDirectoryRowsEngine(db, prefix, limit));
 }
 
 // ===================== INVITE CODES =====================
@@ -2138,8 +2256,8 @@ export function searchMemberDirectoryRows(prefix: string, limit: number): Direct
 export { generateInvite, adminGenerateInvite };
 
 /** `joinerSigned`: the request carries a fresh signature by `publicKey` itself, the only way a visitor's row joins. */
-export function redeemInvite(code: string, publicKey: string, callsign: string, joinerSigned = false): { success: boolean; error?: string; code?: string; member?: Member; alreadyMember?: boolean } {
-    return redeemInviteEngine(broadcast, code, publicKey, callsign, joinerSigned, vouchOnJoin);
+export function redeemInvite(code: string, publicKey: string, callsign: string, joinerSigned = false): ReturnType<typeof redeemInviteEngine> {
+    return redeemInviteEngine(broadcast, code, publicKey, callsign, joinerSigned);
 }
 
 export function redeemOfflineTicket(ticketB64: string, joinerPublicKey: string, callsign: string, joinerSigned = false): { success: boolean; error?: string; code?: string; member?: Member; alreadyMember?: boolean } {
@@ -2168,8 +2286,45 @@ export function checkInvite(codeOrTicket: string): ServerInviteCheckResult {
     return result;
 }
 
-export function getInvitesByMember(pubkey: string): InviteCode[] {
-    return getInvitesByMemberEngine(db, pubkey);
+/** An invite as its maker reads it: the engine's row, and two things only this node can add. */
+export interface MyInviteRead extends MyInvite {
+    /** Made when this member said yes to someone's request to join: its note (`intendedFor`) is then the applicant's key, not a name. */
+    forKnock: boolean;
+    /** The callsign of whoever joined with it, once used. */
+    usedByCallsign: string | null;
+    /** The bill that went with it (engine/bills.ts WITH AN INVITE, slice B3): what for and how many Beans; absent without one. */
+    bill?: { whatFor: string; amount_c: number };
+}
+
+/**
+ * A member's own invites, for their eyes alone (GET /api/invite/mine/:publicKey checks the signer is the maker).
+ *
+ * An invite bound to a names-list entry says which entry (`namesEntryId`) only while its maker may read the names list
+ * (engine/names-list.ts mayReadNamesList: an owner or admin whose role acts, asked now): with it their phone shows that
+ * person's name beside the invite (Marty, 12 Nov). A maker who has since stopped being one (role revoked, changed to
+ * moderator, suspended) still has the invite, to share or revoke, with `namesEntryId` null, as a plain invite has it.
+ */
+export function getInvitesByMember(pubkey: string): MyInviteRead[] {
+    const found = getInvitesByMemberEngine(db, pubkey);
+    if (found.length === 0) return [];
+    const rows = mayReadNamesList(pubkey) ? found : found.map((r) => (r.namesEntryId ? { ...r, namesEntryId: null } : r));
+    const knocked = new Set((db.prepare('SELECT invite_code FROM join_requests WHERE decided_by = ? AND invite_code IS NOT NULL').all(pubkey) as { invite_code: string }[])
+        .map((r) => r.invite_code));
+    const callsignOf = db.prepare('SELECT callsign FROM members WHERE public_key = ?');
+    const joiners = new Map<string, string | null>();
+    const bills = inviteBillsOf(pubkey);
+    return rows.map((r) => {
+        if (r.usedBy && !joiners.has(r.usedBy)) joiners.set(r.usedBy, (callsignOf.get(r.usedBy) as { callsign: string } | undefined)?.callsign ?? null);
+        // The knock row is deleted 30 days after the yes (tidyKnocks, engine/knocks.ts), so a used code is told by its own
+        // columns: while the row lived, redeemInvite admitted only the applicant's key to this code, so a used one has its
+        // note (the applicant's key) equal to the key that used it. A re-key moves used_by and not the note, so a note that
+        // is a key spelling counts too (a maker typing a whole key as a note is the one false positive). A plain invite's note
+        // is the maker's own words.
+        const forKnock = knocked.has(r.code)
+            || (!!r.usedBy && (r.intendedFor === r.usedBy || (r.intendedFor != null && isMemberKeySpelling(r.intendedFor))));
+        const bill = bills.get(r.code);
+        return { ...r, forKnock, usedByCallsign: r.usedBy ? joiners.get(r.usedBy) ?? null : null, ...(bill ? { bill } : {}) };
+    });
 }
 
 export function getInviteTree(rootPubkey?: string): InviteTreeNode[] {
@@ -2181,16 +2336,17 @@ export type { InviteCheckResult, InviteTreeNode };
 // ===================== PROFILES =====================
 
 /**
- * The node's own accounts: BeanPool, which owns the curated learn channel and every channel an admin adds
- * (engine/pulse-seed.ts), and Daily Pulse (daily-pulse.ts). They are treasury rows, so the People directory leaves them
- * out, but neither is an enterprise or a project (no keepers, no purpose): their profile and trust profile carry no
- * `isTreasury`, so both apps open the profile, with its channels, and not an empty enterprise page (review of #2367).
- * Found by the same lookups their owners use, and never created here. Not `createTreasury`'s `systemCreated`: a
+ * The node's own account: BeanPool, which owns the curated learn channel and every channel an admin adds
+ * (engine/pulse-seed.ts). It is a treasury row, so the People directory leaves it out, but it is no enterprise or project
+ * (no keepers, no purpose): its profile and trust profile carry no `isTreasury`, so both apps open the profile, with its
+ * channels, and not an empty enterprise page (review of #2367). Found by the same lookup its owner uses, and never
+ * created here. Not `createTreasury`'s `systemCreated`: a
  * member's enterprise made without a photo passes it too (routes/treasury.ts), and so does a federation link.
  */
 function nodeOwnAccountKeys(): Set<string> {
     const keys = new Set<string>();
-    for (const pk of [getBeanPoolPubkey(), getPulseTreasuryPubkey()]) if (pk) keys.add(pk);
+    const beanpool = getBeanPoolPubkey();
+    if (beanpool) keys.add(beanpool);
     return keys;
 }
 
@@ -2205,6 +2361,124 @@ export function getAllProfiles(requesterPubkey?: string): MemberProfile[] {
     const own = nodeOwnAccountKeys();
     for (const profile of profiles) if (profile.isTreasury && own.has(profile.publicKey)) delete profile.isTreasury;
     return profiles;
+}
+
+/**
+ * The admins' member list, a page at a time (POST /api/local/admin/data/members): the members /admin/data listed (every
+ * one not pruned), oldest joined first, the key last, so the order is total and nothing a member does moves them in it.
+ * A walk from the first page to the last meets each member once, and one who joins during it at the end. An inviter
+ * joined before the members they brought in, so a page never names an inviter a later page holds. Each page's keys are
+ * ranked on the two columns of the order first, and only those rows are read in full. `query` narrows it to a callsign
+ * or key holding the words. `after` is the key the page before handed out (parseAdminMemberPageKey: null when it is not
+ * one this node made), and `next` is null on the last page.
+ */
+export interface AdminMembersPage {
+    members: Member[];
+    profiles: MemberProfile[];
+    stats: Record<string, { posts: number; messages: number }>;
+    next: string | null;
+    total: number;
+}
+
+const ADMIN_MEMBER_JOINED = "COALESCE(joined_at, '')";
+
+export function adminMemberPageKeyOf(joinedAt: string, publicKey: string): string {
+    return Buffer.from(JSON.stringify([joinedAt, publicKey])).toString('base64url');
+}
+
+export function parseAdminMemberPageKey(key: string): [string, string] | null {
+    try {
+        const parts = JSON.parse(Buffer.from(key, 'base64url').toString('utf8'));
+        return Array.isArray(parts) && parts.length === 2 && parts.every(p => typeof p === 'string' && p.length <= 200)
+            ? parts as [string, string] : null;
+    } catch {
+        return null;
+    }
+}
+
+export function getAdminMembersPage(after: [string, string] | null, limit: number, query?: string): AdminMembersPage {
+    let where = "status != 'pruned'";
+    const params: unknown[] = [];
+    if (query) {
+        where += " AND (callsign LIKE ? ESCAPE '\\' OR public_key LIKE ? ESCAPE '\\')";
+        params.push(likeContains(query), likeContains(query));
+    }
+    const total = db.prepare(`SELECT COUNT(*) FROM members WHERE ${where}`).pluck().get(...params) as number;
+    const below = after ? ` AND (${ADMIN_MEMBER_JOINED} > ? OR (${ADMIN_MEMBER_JOINED} = ? AND public_key > ?))` : '';
+    const ranked = db.prepare(`SELECT public_key, ${ADMIN_MEMBER_JOINED} AS joined FROM members WHERE ${where}${below}
+        ORDER BY ${ADMIN_MEMBER_JOINED}, public_key LIMIT ?`).all(...params, ...(after ? [after[0], after[0], after[1]] : []), limit + 1) as
+        Array<{ public_key: string; joined: string }>;
+    // One past the page says whether another follows, so the last page hands out no cursor, even when it is full.
+    const more = ranked.length > limit;
+    if (more) ranked.length = limit;
+    const keys = JSON.stringify(ranked.map(r => r.public_key));
+    const rows = db.prepare('SELECT * FROM members WHERE public_key IN (SELECT value FROM json_each(?))').all(keys) as any[];
+    const byKey = new Map(rows.map(row => [row.public_key as string, row]));
+    const inOrder = ranked.flatMap(r => byKey.get(r.public_key) ?? []);
+    // The profiles as getAllProfiles gives them: the photo as its URL, no contact details a reader with no key may not see.
+    const viewer = contactViewerEngine(db, undefined);
+    const own = nodeOwnAccountKeys();
+    const profiles = inOrder.map(row => {
+        const profile = rowToProfile(row);
+        profile.avatar = avatarUrlOf(row.public_key, row.avatar_ref);
+        if (profile.contact && !contactVisibleTo(profile.publicKey, row.contact_visibility, viewer)) profile.contact = null;
+        if (profile.isTreasury && own.has(profile.publicKey)) delete profile.isTreasury;
+        return profile;
+    });
+    const last = ranked[ranked.length - 1];
+    return {
+        members: inOrder.map(rowToMember),
+        profiles,
+        stats: getMemberStats(ranked.map(r => r.public_key)),
+        next: more && last ? adminMemberPageKeyOf(last.joined, last.public_key) : null,
+        total,
+    };
+}
+
+/**
+ * The counts the admins' screens show where they listed every member to count them (/admin/data's `counts`): members not
+ * pruned, of them the community's own accounts (treasuries), those who came in through the open door ('open:<provider>'),
+ * the owners among them, and their phones' platforms as the list's rows give them (each push token's platform, or unknown).
+ * `notify` is the owner's count on the Members page (notifications N6): members a phone can notify, of how many, by
+ * core's rule (notifyReachCount: the community's own accounts, visitors and retired duplicates are not members there).
+ * A count only: it names nobody.
+ */
+export function getAdminMemberCounts(): { members: number; treasuries: number; doorMembers: number; owners: number; platforms: Record<string, number>; notify: NotifyReach } {
+    const r = db.prepare(`SELECT COUNT(*) AS members,
+            COALESCE(SUM(CASE WHEN is_treasury = 1 THEN 1 ELSE 0 END), 0) AS treasuries,
+            COALESCE(SUM(CASE WHEN invited_by LIKE 'open:%' THEN 1 ELSE 0 END), 0) AS doorMembers
+        FROM members WHERE status != 'pruned'`).get() as { members: number; treasuries: number; doorMembers: number };
+    const live = new Set(db.prepare("SELECT public_key FROM members WHERE status != 'pruned'").pluck().all() as string[]);
+    const owners = listNodeRoles().filter(role => role.role === 'owner' && live.has(role.member_pubkey)).length;
+    const platformOf = new Map<string, string>();
+    // Every token's platform, for the owner's count: a member counts as a phone when any one of theirs is a phone's.
+    const tokenPlatformsOf = new Map<string, Array<string | null>>();
+    for (const row of db.prepare('SELECT public_key, platform FROM push_tokens').all() as Array<{ public_key: string; platform: string | null }>) {
+        if (row.public_key && row.platform) platformOf.set(row.public_key, row.platform.toLowerCase());
+        if (row.public_key) {
+            const held = tokenPlatformsOf.get(row.public_key);
+            if (held) held.push(row.platform);
+            else tokenPlatformsOf.set(row.public_key, [row.platform]);
+        }
+    }
+    const reachRows = db.prepare(`SELECT m.public_key, m.status, m.is_treasury, m.is_visitor, r.member_pubkey IS NOT NULL AS retired
+        FROM members m LEFT JOIN retired_accounts r ON r.member_pubkey = m.public_key WHERE m.status != 'pruned'`).all() as
+        Array<{ public_key: string; status: string | null; is_treasury: number | null; is_visitor: number | null; retired: number }>;
+    const notify = notifyReachCount(reachRows.map((row): NotifyReachRow => ({
+        accountId: row.public_key,
+        status: row.status,
+        isTreasury: row.is_treasury === 1,
+        isVisitor: row.is_visitor === 1,
+        retired: row.retired === 1,
+        tokenPlatforms: tokenPlatformsOf.get(row.public_key) ?? [],
+    })));
+    const platforms: Record<string, number> = { ios: 0, android: 0, web: 0, unknown: 0 };
+    for (const key of live) {
+        const p = platformOf.get(key) || 'unknown';
+        const bucket = p === 'ios' || p === 'android' ? p : p === 'web' || p === 'pwa' ? 'web' : 'unknown';
+        platforms[bucket]++;
+    }
+    return { ...r, owners, platforms, notify };
 }
 
 // Who may see a member's contact details: THE rule, shared by the profile page and every list that sends member
@@ -2317,8 +2591,7 @@ export function updateProfile(publicKey: string, update: any): MemberProfile | n
 
 // Per-node callsign availability (case-insensitive). Pure read — re-exported as-is
 // for the /api/members/callsign-available endpoint and any caller that needs it.
-// findRecoveryCandidates backs /api/recovery/lookup and shares that status predicate.
-export { isCallsignAvailable, findRecoveryCandidates };
+export { isCallsignAvailable };
 
 // ===================== TRUST STATS =====================
 
@@ -2375,11 +2648,11 @@ export function getMemberTrustProfile(publicKey: string): {
     earnedCredit: number;
     grantedCredit: number;
     knownGrant: number;
+    roomHeld: number;
     otherAllowance: number;
     qualifiedValue: number;
     avgRating: number;
     reviewCount: number;
-    vouched: boolean;
     activated: boolean;
     knownFrozen: boolean;
     creditFrozen: boolean;
@@ -2400,7 +2673,7 @@ export interface TradeRiskAssessment {
 /**
  * Shared safety verdict used by the Trust Profile and (later) the at-trade
  * accept/confirm gate, so badge / profile / gate all agree. Friction scales
- * with risk: invisible for trusted circles, explicit caution for new+unvouched.
+ * with risk: invisible for trusted circles, explicit caution for someone new with no record.
  * See docs/trust-profile-and-trade-safety.md §4.
  */
 export function assessTradeRisk(s: {
@@ -2429,7 +2702,7 @@ export function assessTradeRisk(s: {
         return { band: 'green', headline: "You've traded together before", reasons, tips: [] };
     }
     if (s.mutualCount >= 1 && !poorCompletion) {
-        reasons.push(`You share ${s.mutualCount} connection${s.mutualCount === 1 ? '' : 's'} — someone you know can vouch for them.`);
+        reasons.push(`You share ${s.mutualCount} connection${s.mutualCount === 1 ? '' : 's'} — someone you know can speak for them.`);
         if (s.tradeCount > 0) reasons.push(`${s.tradeCount} completed trade${s.tradeCount === 1 ? '' : 's'} on record.`);
         return { band: 'green', headline: 'In your circle', reasons, tips: [] };
     }
@@ -2443,7 +2716,7 @@ export function assessTradeRisk(s: {
         return { band: 'green', headline: 'Established member', reasons, tips: [] };
     }
 
-    // 🔴 New & unvouched, or a poor track record → explicit caution + tips.
+    // 🔴 New with no record, or a poor track record → explicit caution + tips.
     const brandNew = s.tradeCount === 0 && s.ageDays < 14;
     if (brandNew || poorCompletion) {
         if (poorCompletion) {
@@ -2452,7 +2725,7 @@ export function assessTradeRisk(s: {
             reasons.push('New member with no completed trades yet.');
         }
         reasons.push('No connections in common with you.');
-        return { band: 'red', headline: 'New & unvouched — take normal precautions', reasons, tips: meetingTips };
+        return { band: 'red', headline: 'New here — take normal precautions', reasons, tips: meetingTips };
     }
 
     // 🟡 New to you — a real but limited record, no shared connections.
@@ -2495,40 +2768,53 @@ export interface ViewerTrustProfile {
     mutualCount: number; // mutualConnections.length: the same four-way rule, never a one-way count
     priorTradesWithViewer: number;
     vouchedInBy: {
-        kind: 'member' | 'admin' | 'founder';
+        kind: 'member' | 'founder' | 'card';
         publicKey: string | null; // set only for kind 'member'
         callsign: string | null;  // set only for kind 'member'
         avatarUrl: string | null;
         tier: string | null;
+        role: 'owner' | 'admin' | null; // the inviter's node role now, for kind 'member'; null otherwise
     } | null;
-    // Elder endorsement (distinct from vouchedInBy / inviter). Present when an
-    // Elder has vouched for this member; lifts the floor-gate for founding members.
-    elderVouch: {
-        publicKey: string;
-        callsign: string;
-        avatarUrl: string | null;
-    } | null;
+    /**
+     * How many people this member brought in (members whose invited_by is this member: the first level of GET
+     * /api/invite/tree?root=), for an owner or admin of this node and for the member themself; absent for anyone else.
+     */
+    broughtIn?: number;
+    /**
+     * The button an owner or admin sees on someone else's profile, following that person's state (engine/vouchers.ts
+     * profileVoucherButton; invites-vouching I4): Add to the names list, Make a voucher, or Voucher · n left. Absent for anyone else.
+     */
+    voucherButton?: ProfileVoucherButton;
+    /** The member's own "Show who invited me to other members" switch, to the member themself only. */
+    inviterShown?: boolean;
     risk: TradeRiskAssessment;
+    /**
+     * The member's badges (slice K8): `['local-guide']` for a Local guide (engine/local-guide.ts), else `[]`. Worked out as it
+     * is read; a badge gates nothing.
+     */
+    badges: string[];
     /**
      * Present, and true, only for an enterprise's or a project's key: the phone's profile screen reads this trust profile
      * and replaces itself with the enterprise page on it (MemberProfile.isTreasury, slice E0). A member's has no such key,
-     * nor has the node's own BeanPool or Daily Pulse account (nodeOwnAccountKeys).
+     * nor has the node's own BeanPool account (nodeOwnAccountKeys).
      */
     isTreasury?: true;
 }
 
 /**
- * "Vouched in by" — who brought this member in.
+ * "Invited by" — who brought this member in (DESIGN-invites-vouching-review-fable.md §3 ask 2, slice I3).
  *
- * A peer inviter is returned by name, so invitations carry accountability: bringing someone in
- * puts your name on their profile and makes you a reachable reference if a trade goes wrong. When
- * the inviter is the system admin or a founder there is no peer to reach out to, so the kind says
- * so and `publicKey` is null — the UI shows a clear, non-actionable label rather than a dead link.
+ * Every member inviter is returned by name, whatever node role they hold, with that role (`owner`, `admin` or null), so
+ * invitations carry accountability: bringing someone in puts your name on their profile and makes you a reachable
+ * reference if a trade goes wrong. An owner or an admin is no exception: owner tags are on profiles already, and "invited
+ * by the system admin" named nobody while every member an owner invited read it. Two kinds name no person:
+ *  - `founder`: the member the community began with (invited_by 'genesis');
+ *  - `card`: a seed invite made under the node password (invite_codes.issued_by 'owner:password', routes/community.ts):
+ *    an owner made it, and no key says which one. A seed invite made under an owner's or admin's key hangs off that
+ *    person (adminGenerateInvite's `created_by`), so it names them as kind `member`.
+ * Anyone else (no inviter, an open door's `open:<provider>`, a key with no member row here) is null.
  *
- * Shared with the keyholder system (K3), where those null cases are not cosmetic: a member with no
- * human inviter has NOBODY to hold their inviter fragment, and lands at signup with two pieces
- * rather than three. Both callers must agree on who counts as an inviter, so there is one
- * implementation rather than two that drift.
+ * Who may read it is getTrustProfileForViewer's (viewerSeesInviterOf): this names the inviter whatever the switch says.
  */
 export function resolveVouchedInBy(targetPubkey: string): ViewerTrustProfile['vouchedInBy'] {
     const member = getMember(targetPubkey);
@@ -2536,20 +2822,73 @@ export function resolveVouchedInBy(targetPubkey: string): ViewerTrustProfile['vo
     if (!inviterKey || inviterKey === targetPubkey) return null;
 
     if (inviterKey === 'genesis') {
-        return { kind: 'founder', publicKey: null, callsign: null, avatarUrl: null, tier: null };
+        return { kind: 'founder', publicKey: null, callsign: null, avatarUrl: null, tier: null, role: null };
     }
-    if (inviterKey === 'SYSTEM' || isAdminPubkey(inviterKey)) {
-        return { kind: 'admin', publicKey: null, callsign: null, avatarUrl: null, tier: null };
+    // invite_code is the code as the joiner typed it (redeemInvite matches it without case); the codes are made in capitals.
+    const code = member?.inviteCode;
+    if (code) {
+        const issued = (db.prepare('SELECT issued_by FROM invite_codes WHERE code IN (?, UPPER(?))').get(code, code) as { issued_by: string | null } | undefined)?.issued_by;
+        if (issued === 'owner:password') {
+            return { kind: 'card', publicKey: null, callsign: null, avatarUrl: null, tier: null, role: null };
+        }
     }
     const inviter = getMember(inviterKey);
-    if (!inviter) return null;
+    if (!inviter || isVisitorKey(inviterKey)) return null;
+    const role = nodeRoleOf(inviterKey);
     return {
         kind: 'member',
         publicKey: inviterKey,
         callsign: inviter.callsign,
         avatarUrl: avatarUrlOf(inviter.publicKey, inviter.avatarRef),
         tier: getMemberTrustProfile(inviterKey).tier.name,
+        role: role === 'owner' || role === 'admin' ? role : null,
     };
+}
+
+/** Whether `viewer` is an owner or admin of this node whose role acts (isNodeAdmin, owners included). */
+function seesWhoInvitedWhom(viewer: string | null | undefined): boolean {
+    return !!viewer && isNodeAdmin(viewer);
+}
+
+/** A member's own "Show who invited me to other members" (members.inviter_shown): on unless they switched it off. */
+export function inviterShownOf(publicKey: string): boolean {
+    const row = db.prepare('SELECT inviter_shown FROM members WHERE public_key = ?').get(publicKey) as { inviter_shown: number | null } | undefined;
+    return !row || row.inviter_shown === null || Number(row.inviter_shown) !== 0;
+}
+
+/**
+ * Whether `viewer` reads who invited `target`: always the target themself, an owner or admin of this node, and the
+ * inviter; any other member only while the target's switch is on (inviterShownOf). A caller with no signed viewer is
+ * any other member (the routes that call this refuse such a caller first).
+ */
+export function viewerSeesInviterOf(viewer: string | null | undefined, target: string, inviterKey: string | null | undefined): boolean {
+    if (viewer && viewer === target) return true;
+    if (viewer && inviterKey && viewer === inviterKey) return true;
+    if (seesWhoInvitedWhom(viewer)) return true;
+    return inviterShownOf(target);
+}
+
+/**
+ * viewerSeesInviterOf for many targets at once (the invite tree): the viewer's role and the switched-off members read
+ * once, not once per member.
+ */
+export function inviterVisibilityFor(viewer: string | null | undefined): (target: string, inviterKey: string | null | undefined) => boolean {
+    if (seesWhoInvitedWhom(viewer)) return () => true;
+    const hidden = new Set((db.prepare('SELECT public_key AS pk FROM members WHERE inviter_shown = 0').all() as { pk: string }[]).map(r => r.pk));
+    return (target, inviterKey) => !hidden.has(target) || (!!viewer && (viewer === target || (!!inviterKey && viewer === inviterKey)));
+}
+
+/** How many people `publicKey` brought in: the first level of their branch of the invite tree (getInviteTree). */
+function broughtInCount(publicKey: string): number {
+    return (db.prepare('SELECT COUNT(*) AS n FROM members WHERE invited_by = ? AND public_key != ?').get(publicKey, publicKey) as { n: number }).n;
+}
+
+export const INVITER_SHOWN_MEMBERS_ONLY_MESSAGE = word('Only a member of this community chooses who sees who invited them.');
+
+/** A member's "Show who invited me to other members", their own (PUT /api/profile/privacy). A member's alone. */
+export function setInviterShown(publicKey: string, shown: boolean): void {
+    if (!isNodeMember(publicKey)) throw new Error(INVITER_SHOWN_MEMBERS_ONLY_MESSAGE);
+    db.prepare('UPDATE members SET inviter_shown = ? WHERE public_key = ?').run(shown ? 1 : 0, publicKey);
 }
 
 /**
@@ -2633,13 +2972,18 @@ export function getTrustProfileForViewer(viewerPubkey: string, targetPubkey: str
         priorTradesWithViewer = priorRow?.count || 0;
     }
 
-    // "Vouched in by" — who brought this member in. A peer inviter is shown by
-    // name with a tappable link, so invitations carry accountability: bringing
-    // someone in puts your name on their profile and makes you a reachable
-    // reference if a trade goes wrong. When the inviter is the system admin or a
-    // founder there's no peer to reach out to — show a clear, non-actionable
-    // label instead (and never a dead-end tappable link).
-    const vouchedInBy = resolveVouchedInBy(targetPubkey);
+    // "Invited by" — who brought this member in, by name whatever their role (resolveVouchedInBy). A member who switched
+    // "Show who invited me to other members" off (inviter_shown 0) has it left out for a plain member; the member
+    // themself, an owner or admin, and the inviter still read it (viewerSeesInviterOf, I3).
+    // Where invites are off (the global node, config/node-profile.ts) nobody brought anybody in, and neither line shows:
+    // a member there came through the open door, and a row from before the switch names nobody to anyone (I3 STOP rule).
+    const invitesOn = getProfileSwitches().invites;
+    const vouchedInBy = invitesOn && viewerSeesInviterOf(viewerPubkey, targetPubkey, member.invitedBy) ? resolveVouchedInBy(targetPubkey) : null;
+    // "Brought in n people ›": for an owner or admin of this node, and for the member on their own profile (I3).
+    const isSelf = !!viewerPubkey && viewerPubkey === targetPubkey;
+    const broughtIn = invitesOn && (isSelf || seesWhoInvitedWhom(viewerPubkey)) ? broughtInCount(targetPubkey) : undefined;
+    // The names-list / voucher button: for an owner or admin only, on another member's profile (I4).
+    const voucherButton = profileVoucherButton(viewerPubkey, targetPubkey) ?? undefined;
 
     const risk = assessTradeRisk({
         tier,
@@ -2650,19 +2994,6 @@ export function getTrustProfileForViewer(viewerPubkey: string, targetPubkey: str
         wardsCount,
         ageDays: stats.ageDays,
     });
-
-    // Elder endorsement badge — who (if anyone) has vouched for this member.
-    let elderVouch: ViewerTrustProfile['elderVouch'] = null;
-    if (member.elderVouchedBy) {
-        const voucher = getMember(member.elderVouchedBy);
-        if (voucher) {
-            elderVouch = {
-                publicKey: voucher.publicKey,
-                callsign: voucher.callsign,
-                avatarUrl: avatarUrlOf(voucher.publicKey, voucher.avatarRef),
-            };
-        }
-    }
 
     return {
         publicKey: targetPubkey,
@@ -2680,32 +3011,45 @@ export function getTrustProfileForViewer(viewerPubkey: string, targetPubkey: str
         mutualCount,
         priorTradesWithViewer,
         vouchedInBy,
-        elderVouch,
         risk,
+        badges: memberBadges(targetPubkey),
+        ...(broughtIn !== undefined ? { broughtIn } : {}),
+        ...(voucherButton ? { voucherButton } : {}),
+        ...(isSelf ? { inviterShown: inviterShownOf(targetPubkey) } : {}),
         ...(member.isTreasury && !nodeOwnAccountKeys().has(targetPubkey) ? { isTreasury: true as const } : {}),
     };
 }
 
 // ===================== LEDGER =====================
 
-/** A member's balance as getBalance gives it, rounded to the cent. */
-function roundedBalance(publicKey: string): number {
-    return Math.round(ledger.getAccount(publicKey).balance * 100) / 100;
+/**
+ * A member's balance answer (GET /api/ledger/balance and every reader of it). Every money figure is whole hundredths of a
+ * Bean, named `*_c` on the wire (@beanpool/core hundredths.ts): the apps check each with isHundredths and show "—" for
+ * anything else.
+ */
+export interface BalanceAnswer {
+    balance_c: number; floor_c: number; usableFloor_c: number; knownGrant_c: number; roomHeld_c: number; liveOffers: number;
+    frozen: boolean; knownFrozen: boolean; creditFrozen: boolean; tier: TierInfo; tierCredit_c: number; earnedCredit_c: number;
+    commonsBalance_c: number; activated: boolean; canOperate: boolean; keeperOf: string[]; isTreasury: boolean; nodeRole: MemberNodeRole | null;
 }
 
-export function getBalance(publicKey: string): { balance: number; floor: number; usableFloor: number; knownGrant: number; liveOffers: number; frozen: boolean; knownFrozen: boolean; creditFrozen: boolean; tier: TierInfo; tierCredit: number; earnedCredit: number; commonsBalance: number; activated: boolean; canVouch: boolean; canOperate: boolean; keeperOf: string[]; isTreasury: boolean; nodeRole: MemberNodeRole | null } {
-    const { floor, tier, tierCredit, earnedCredit, activated, knownGrant, knownFrozen, creditFrozen } = getMemberTrustProfile(publicKey);
-    const balance = roundedBalance(publicKey);
+export function getBalance(publicKey: string): BalanceAnswer {
+    const { floor, tier, tierCredit, earnedCredit, activated, knownGrant, roomHeld, knownFrozen, creditFrozen } = getMemberTrustProfile(publicKey);
+    // Whole hundredths as the ledger holds them: no rounding to do.
+    const balance = ledger.getAccount(publicKey).balance_c;
     const liveOffers = liveOfferCount(publicKey);
     const isTreasury = !!(db.prepare("SELECT is_treasury FROM members WHERE public_key = ?").get(publicKey) as any)?.is_treasury;
     const effectiveFloor = isTreasury ? getEnterpriseUnderlyingFloor(publicKey).floor : floor;
     const uFloor = usableFloor(publicKey);
     return {
-        balance,
-        floor: effectiveFloor,
-        usableFloor: uFloor,
-        // The known floor's part of the limit (community modes slice 4): one live offer unlocks all of it. 0 elsewhere.
-        knownGrant: isTreasury ? 0 : knownGrant,
+        balance_c: balance,
+        floor_c: effectiveFloor,
+        usableFloor_c: uFloor,
+        // The known floor's part of the limit (community modes slice 4): a first shared Offer opens all of it. 0 elsewhere.
+        knownGrant_c: isTreasury ? 0 : knownGrant,
+        // The credit line a voucher's vouch or a member's gift gave them (amend2 §6): like the known grant, one live offer
+        // opens all of it once shared (core usableAllowance `shared`, Marty 5 Dec 2026). 0 elsewhere.
+        roomHeld_c: isTreasury ? 0 : roomHeld,
         liveOffers,
         frozen: balance < uFloor,
         // knownFrozen / creditFrozen: the community's admins froze this member's known floor (an exception,
@@ -2714,16 +3058,14 @@ export function getBalance(publicKey: string): { balance: number; floor: number;
         knownFrozen: !isTreasury && knownFrozen,
         creditFrozen: !isTreasury && creditFrozen,
         tier,
-        // tierCredit: the credit `tier` is read from (vouch + earned + granted, never the known grant, so a confirmed
+        // tierCredit: the credit `tier` is read from (earned + granted, never the known grant, so a confirmed
         // member's limit is higher than it; a freeze doesn't move it): the apps' trust figure, so the Levels card reads
         // the same level as the badge (memberLevel in @beanpool/core).
-        tierCredit,
-        earnedCredit,
-        commonsBalance: Math.round(COMMONS_BALANCE * 100) / 100,
-        // activated: has a credit line at all (earned/vouched/granted) — a brand-new member is false.
-        // canVouch: this member holds the appointed-voucher capability (drives the client vouch UI).
+        tierCredit_c: tierCredit,
+        earnedCredit_c: earnedCredit,
+        commonsBalance_c: COMMONS_BALANCE,
+        // activated: has a credit line at all (earned/granted/known) — a brand-new member is false.
         activated,
-        canVouch: canVouch(publicKey),
         // canOperate: this member is a keeper of SOMETHING — a coarse "show the steward layer at all"
         // flag. Never gate a specific enterprise's controls on it (#106); use keeperOf below.
         canOperate: canOperate(publicKey),
@@ -2742,7 +3084,7 @@ export function getBalance(publicKey: string): { balance: number; floor: number;
  *
  * The in-memory ledger is the source of truth for balance reads + floor checks
  * (getBalance, transfer), and `transfer` writes the in-memory balance back to the
- * DB. Crowdfund pledge/refund paths in db.ts mutate `accounts.balance` with raw
+ * DB. Crowdfund pledge/refund paths in db.ts mutate `accounts.balance_c` with raw
  * SQL OUTSIDE the ledger; without this resync the in-memory ledger goes stale and
  * the next `transfer()` clobbers the DB with the stale (pre-mutation) value,
  * erasing the debit → unbacked credit. Registered as db.ts's balance-mutation
@@ -2756,7 +3098,7 @@ export function getBalance(publicKey: string): { balance: number; floor: number;
  * demurrage not yet persisted.
  */
 export function reconcileLedgerFromDb(): void {
-    const accounts = db.prepare("SELECT public_key as id, balance, last_demurrage_epoch as lastDemurrageEpoch FROM accounts").all() as any[];
+    const accounts = db.prepare("SELECT public_key as id, balance_c, last_demurrage_epoch as lastDemurrageEpoch FROM accounts").all() as any[];
     ledger.loadState(accounts);
 }
 
@@ -2788,8 +3130,8 @@ export function transfer(from: string, to: string, amount: number, memo: string,
         const dest = db.prepare("SELECT status FROM members WHERE public_key = ?").get(to) as any;
         if (dest?.status === 'completed') throw new Error(word('Enterprise has wound up — account closed'));
     }
-    // Not an amount of Beans (NaN, Infinity, a string, a negative): refused here, OUTSIDE the transaction below, so it is
-    // a plain refusal and not a rollback and resync. `amount < 0` alone let NaN through (review F1); core's
+    // Not whole hundredths (a float, NaN, Infinity, a string, a negative): refused here, OUTSIDE the transaction below, so
+    // it is a plain refusal and not a rollback and resync. `amount < 0` alone let NaN through (review F1); core's
     // ledger.transfer refuses it again as a primitive.
     if (!isBeanAmount(amount)) return null;
     // Only register real members — skip synthetic wallets. Uses the shared predicate so a new synthetic
@@ -2842,7 +3184,7 @@ export function transfer(from: string, to: string, amount: number, memo: string,
 
     // Sender's spending limit:
     //  • System wallets (COMMONS_POOL, genesis) — unbounded.
-    //  • Escrow wallets (escrow_*) — only what they hold (`ESCROW_FLOOR`, a hair below zero); see below.
+    //  • Escrow wallets (escrow_*) — only what they hold (`ESCROW_FLOOR`, exactly 0); see below.
     //  • Marketplace / escrow spends — the full earned credit LINE (your floor, may be negative):
     //    the overdraft exists so you can trade for real goods/services, backed by a promise to reciprocate.
     //  • Direct "send credits" gifts — POSITIVE BALANCE ONLY (floor 0). You can only gift beans you
@@ -2889,8 +3231,9 @@ export function transfer(from: string, to: string, amount: number, memo: string,
     // the outer commit is still what makes anything durable. The two callers that did NOT wrap — the
     // member-to-member send route and the old escrow-key boot migration (since removed) — are the ones this closed.
     const txn = conservingTransaction<Transaction | null>(() => {
-        const success = ledger.transfer(from, to, amount, senderFloor, feeExempt);
-        if (!success) return null;
+        // The fee is truncated ONCE, by the ledger, and the row is written from what it returns: never recomputed here.
+        const moved = ledger.transfer(from, to, amount, senderFloor, feeExempt);
+        if (!moved.ok) return null;
         // The rows only: ledger.transfer has just made the in-memory account it credited, and persistAccount below
         // writes its balance over the row's 0.
         if (newRecipient) writeVisitorRow(to);
@@ -2899,12 +3242,10 @@ export function transfer(from: string, to: string, amount: number, memo: string,
             recordActivity(from);
         }
 
-        const taxFee = feeExempt ? 0 : amount * TRANSACTION_FEE_RATE;
-
         const built: Transaction = {
             id: crypto.randomUUID(),
-            from, to, amount,
-            taxFee,
+            from, to, amount_c: amount,
+            fee_c: moved.fee,
             memo: memo || '',
             timestamp: new Date().toISOString(),
         };
@@ -2912,8 +3253,8 @@ export function transfer(from: string, to: string, amount: number, memo: string,
             // SRV-20: persist the caller's request signature (if supplied) so this
             // transaction's authorship is re-verifiable on import. NULL for
             // system/internal transfers (those become node-signed in a later step).
-            db.prepare(`INSERT INTO transactions (id, from_pubkey, to_pubkey, amount, tax_fee, memo, timestamp, auth_signer, auth_signature, auth_payload) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`).run(
-                built.id, built.from, built.to, built.amount, built.taxFee, withheldNote ? '' : built.memo, built.timestamp,
+            db.prepare(`INSERT INTO transactions (id, from_pubkey, to_pubkey, amount_c, fee_c, memo, timestamp, auth_signer, auth_signature, auth_payload) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`).run(
+                built.id, built.from, built.to, built.amount_c, built.fee_c, withheldNote ? '' : built.memo, built.timestamp,
                 auth?.signer ?? null, auth?.signature ?? null, auth?.payload ?? null,
             );
             if (withheldNote) keepWithheldNote(built.id, built.memo);
@@ -2929,16 +3270,16 @@ export function transfer(from: string, to: string, amount: number, memo: string,
         // to be safe only because escrow.ts INSERT OR IGNOREs first. This closes the class rather than one
         // instance of it.
         const persistAccount = db.prepare(`
-            INSERT INTO accounts (public_key, balance, last_demurrage_epoch, last_updated_at)
+            INSERT INTO accounts (public_key, balance_c, last_demurrage_epoch, last_updated_at)
             VALUES (?, ?, ?, ?)
             ON CONFLICT(public_key) DO UPDATE SET
-                balance = excluded.balance,
+                balance_c = excluded.balance_c,
                 last_demurrage_epoch = excluded.last_demurrage_epoch,
                 last_updated_at = excluded.last_updated_at
         `);
         const nowIso = new Date().toISOString();
-        persistAccount.run(from, fromAcc.balance, fromAcc.lastDemurrageEpoch, nowIso);
-        persistAccount.run(to, toAcc.balance, toAcc.lastDemurrageEpoch, nowIso);
+        persistAccount.run(from, fromAcc.balance_c, fromAcc.lastDemurrageEpoch, nowIso);
+        persistAccount.run(to, toAcc.balance_c, toAcc.lastDemurrageEpoch, nowIso);
 
         // Persist demurrage decay rows + commons balance (transfers trigger decay on both accounts)
         persistDecayEvents();
@@ -2956,8 +3297,9 @@ export function transfer(from: string, to: string, amount: number, memo: string,
             sweepEnterpriseCeiling(to);
         } else {
             // What this payment brought them, net of the fee: the hardship shield is read against it.
-            sweepRepayment(to, txn.amount - (txn.taxFee || 0));
+            sweepRepayment(to, txn.amount_c - (txn.fee_c || 0));
         }
+        payShortStandingDealsAfterCredit(to);
     });
 
     const fromMember = getMember(from);
@@ -3016,10 +3358,10 @@ export function settleDemurrage(publicKeys: string[]): void {
     assertLedgerWritable();
 
     const persistAccount = db.prepare(`
-        INSERT INTO accounts (public_key, balance, last_demurrage_epoch, last_updated_at)
+        INSERT INTO accounts (public_key, balance_c, last_demurrage_epoch, last_updated_at)
         VALUES (?, ?, ?, ?)
         ON CONFLICT(public_key) DO UPDATE SET
-            balance = excluded.balance,
+            balance_c = excluded.balance_c,
             last_demurrage_epoch = excluded.last_demurrage_epoch,
             last_updated_at = excluded.last_updated_at
     `);
@@ -3040,7 +3382,7 @@ export function settleDemurrage(publicKeys: string[]): void {
     conservingTransaction(() => {
         for (const publicKey of accountIds) {
             const account = ledger.getAccount(publicKey);   // applies + queues any decay, and stamps the epoch
-            persistAccount.run(publicKey, account.balance, account.lastDemurrageEpoch, nowIso);
+            persistAccount.run(publicKey, account.balance_c, account.lastDemurrageEpoch, nowIso);
         }
         persistDecayEvents();
         persistCommonsBalance();
@@ -3144,11 +3486,12 @@ export function conservingTransaction<T>(fn: () => T): T {
 }
 
 /**
- * The Commons pot as its `COMMONS_POOL` row holds it: the row's number (finite or not), or NaN, the unknown pot, for a
- * row holding NULL or text. Never 0: a guessed 0 was flushed over the row and the pot's Beans left the books (NB-1).
+ * The Commons pot as its `COMMONS_POOL` row holds it: the row's whole hundredths, or NaN, the unknown pot, for a row
+ * holding anything else (NULL, text, a fraction of a hundredth, an infinity). Never 0: a guessed 0 was flushed over the
+ * row and the pot's Beans left the books (NB-1).
  */
 function commonsPotFromRow(balance: unknown): number {
-    return typeof balance === 'number' ? balance : NaN;
+    return isHundredths(balance) ? balance : NaN;
 }
 
 /** A row's balance in an operator's words, as the audit's list names it (engine/audit.ts listBrokenBalances). */
@@ -3185,8 +3528,8 @@ function resyncMemoryToRows(commonsSnapshot: number | null, cause: unknown): voi
             setCommonsBalance(commonsSnapshot);
         } else {
             // A row holding no number makes the pot unknown (NaN), as at boot: memory never keeps a pot the rows don't hold.
-            const row = db.prepare("SELECT balance FROM accounts WHERE public_key = 'COMMONS_POOL'").get() as { balance: unknown } | undefined;
-            if (row) setCommonsBalance(commonsPotFromRow(row.balance));
+            const row = db.prepare("SELECT balance_c FROM accounts WHERE public_key = 'COMMONS_POOL'").get() as { balance_c: unknown } | undefined;
+            if (row) setCommonsBalance(commonsPotFromRow(row.balance_c));
         }
     } catch (resyncError: any) {
         // Unrecoverable: memory and rows now disagree with no way to reconcile them, and every later
@@ -3267,23 +3610,23 @@ export function moveToCommons(
 
         const txn: Transaction = {
             id: crypto.randomUUID(),
-            from, to: 'COMMONS_POOL', amount, taxFee: 0,
+            from, to: 'COMMONS_POOL', amount_c: amount, fee_c: 0,
             memo: memo || '', timestamp: new Date().toISOString(),
             authSigner: opts?.authSigner ?? null,
         };
-        db.prepare(`INSERT INTO transactions (id, from_pubkey, to_pubkey, amount, tax_fee, memo, timestamp, auth_signer) VALUES (?, ?, ?, ?, ?, ?, ?, ?)`).run(
-            txn.id, txn.from, txn.to, txn.amount, 0, txn.memo, txn.timestamp, opts?.authSigner ?? null
+        db.prepare(`INSERT INTO transactions (id, from_pubkey, to_pubkey, amount_c, fee_c, memo, timestamp, auth_signer) VALUES (?, ?, ?, ?, ?, ?, ?, ?)`).run(
+            txn.id, txn.from, txn.to, txn.amount_c, 0, txn.memo, txn.timestamp, opts?.authSigner ?? null
         );
 
         const fromAcc = ledger.getAccount(from);
         db.prepare(`
-            INSERT INTO accounts (public_key, balance, last_demurrage_epoch, last_updated_at)
+            INSERT INTO accounts (public_key, balance_c, last_demurrage_epoch, last_updated_at)
             VALUES (?, ?, ?, ?)
             ON CONFLICT(public_key) DO UPDATE SET
-                balance = excluded.balance,
+                balance_c = excluded.balance_c,
                 last_demurrage_epoch = excluded.last_demurrage_epoch,
                 last_updated_at = excluded.last_updated_at
-        `).run(from, fromAcc.balance, fromAcc.lastDemurrageEpoch, txn.timestamp);
+        `).run(from, fromAcc.balance_c, fromAcc.lastDemurrageEpoch, txn.timestamp);
 
         persistDecayEvents();
         persistCommonsBalance();   // must come last — it is what makes the credit durable
@@ -3319,14 +3662,14 @@ export function payFromCommons(
     // standby's rows 2,102.34 Beans over its main server's, and every copy after it was refused (review 4117546944).
     assertLedgerWritable();
     // The recipient's balance must stay a finite number (a NULL row reads as null): checked before the pot is drawn down.
-    const recipientNow = ledger.getAccount(to).balance;
-    if (typeof recipientNow !== 'number' || !Number.isFinite(recipientNow + amount)) return null;
+    const recipientNow = ledger.getAccount(to).balance_c;
+    if (!isHundredths(recipientNow) || !Number.isSafeInteger(recipientNow + amount)) return null;
     // A pot that is unknown (its row held no number at boot, so it is NaN) or not finite pays nothing, `allowDeficit` or
     // not, and nothing moves (#1445 confirmation, NB-3). `allowDeficit` used to go on to credit the recipient and write the
     // history row, and only the flush at the end refused the pot: called outside a conservingTransaction, the credit stayed
     // and the pot's debit was never written, Beans minted (measured, test-commons-pot-edges: 1 Bean per call). Before
     // anything moves, so a caller inside a conservingTransaction gets a plain refusal, not a throw and a ledger resync.
-    if (!Number.isFinite(getCommonsBalanceExact())) {
+    if (!isHundredths(getCommonsBalanceExact())) {
         console.warn(`[Commons] Refused to pay ${amount} from a Commons pot that is not a number (${String(getCommonsBalanceExact())}). Memo: ${memo}`);
         return null;
     }
@@ -3346,24 +3689,24 @@ export function payFromCommons(
         }
 
         const toAcc = ledger.getAccount(to);
-        toAcc.balance += amount;
+        toAcc.balance_c += amount;
 
         const built: Transaction = {
             id: crypto.randomUUID(),
-            from: 'COMMONS_POOL', to, amount, taxFee: 0,
+            from: 'COMMONS_POOL', to, amount_c: amount, fee_c: 0,
             memo: memo || '', timestamp: new Date().toISOString(),
             authSigner: opts?.authSigner ?? null,
         };
-        db.prepare(`INSERT INTO transactions (id, from_pubkey, to_pubkey, amount, tax_fee, memo, timestamp, auth_signer) VALUES (?, ?, ?, ?, ?, ?, ?, ?)`)
-            .run(built.id, built.from, built.to, built.amount, 0, built.memo, built.timestamp, opts?.authSigner ?? null);
+        db.prepare(`INSERT INTO transactions (id, from_pubkey, to_pubkey, amount_c, fee_c, memo, timestamp, auth_signer) VALUES (?, ?, ?, ?, ?, ?, ?, ?)`)
+            .run(built.id, built.from, built.to, built.amount_c, 0, built.memo, built.timestamp, opts?.authSigner ?? null);
         db.prepare(`
-            INSERT INTO accounts (public_key, balance, last_demurrage_epoch, last_updated_at)
+            INSERT INTO accounts (public_key, balance_c, last_demurrage_epoch, last_updated_at)
             VALUES (?, ?, ?, ?)
             ON CONFLICT(public_key) DO UPDATE SET
-                balance = excluded.balance,
+                balance_c = excluded.balance_c,
                 last_demurrage_epoch = excluded.last_demurrage_epoch,
                 last_updated_at = excluded.last_updated_at
-        `).run(to, toAcc.balance, toAcc.lastDemurrageEpoch, built.timestamp);
+        `).run(to, toAcc.balance_c, toAcc.lastDemurrageEpoch, built.timestamp);
 
         // ledger.getAccount(to) above applies any pending demurrage, which queues decay events. Without this they are
         // stranded and the transactions table drifts from account balances — `moveToCommons` persists them and this must
@@ -3380,8 +3723,9 @@ export function payFromCommons(
         if (toMember?.isTreasury) {
             sweepEnterpriseCeiling(to);
         } else {
-            sweepRepayment(to, txn.amount);
+            sweepRepayment(to, txn.amount_c);
         }
+        payShortStandingDealsAfterCredit(to);
     });
 
     return txn;
@@ -3399,7 +3743,7 @@ export function getTransactions(publicKey?: string, limit = 50, offset = 0): Tra
     } else {
         rows = db.prepare(`SELECT * FROM transactions ORDER BY timestamp DESC LIMIT ? OFFSET ?`).all(limit, offset) as any[];
     }
-    return rows.map(r => ({ id: r.id, from: r.from_pubkey, to: r.to_pubkey, amount: r.amount, taxFee: r.tax_fee || 0, memo: publicKey ? noteAsReadBy(r, publicKey) : r.memo, timestamp: r.timestamp }));
+    return rows.map(r => ({ id: r.id, from: r.from_pubkey, to: r.to_pubkey, amount_c: r.amount_c, fee_c: r.fee_c || 0, memo: publicKey ? noteAsReadBy(r, publicKey) : r.memo, timestamp: r.timestamp }));
 }
 // ===================== MARKETPLACE =====================
 
@@ -3428,16 +3772,16 @@ function validatePostPhotos(photos: string[] | undefined): void {
     }
 }
 
-// Contribution-first gate (Gate 1). Stable prefix so clients can detect this
-// specific rejection and show the "list an Offer" prompt instead of a raw error.
-export { CONTRIBUTION_REQUIRED_ERROR, COVENANT_REQUIRED_ERROR };
+export { COVENANT_REQUIRED_ERROR };
 
-// Offer covenant — BANDED (Trust Model v3). How deep you may spend on credit scales with how many
-// LIVE offers you keep posted (see docs/trust-model-v3.md §3-4). Superset of the flat covenant
-// above: 0 offers → no credit; 1→−200, 2→−500, 3→−1000, 4→−1500, 5→−2000. Stable prefix so clients
-// can detect it and show the ladder / "post another Offer" prompt with the exact numbers.
+// Offer covenant — BANDED (Trust Model v3). How deep you may spend on credit EARNED by trading scales with how many
+// LIVE offers you keep posted (see docs/trust-model-v3.md §3-4): 0 offers → none of it; 1→−200, 2→−500, 3→−1000,
+// 4→−1500, 5→−2000. Credit someone gave them opens with one Offer shared, ever (engine/credit-unlock.ts). Stable prefix
+// and four fields so clients can detect it and show the ladder with the exact numbers: apps in the stores parse
+// `FLOOR_LOCKED:<live>:<need>:<unlockedAt>:<wouldReach>:` byte for byte. Spoken by engine/credit-unlock.ts
+// assertCanSpend as its `offers_needed` refusal.
 export const FLOOR_LOCKED_PREFIX = 'FLOOR_LOCKED';
-function floorLockedError(publicKey: string, postBalance: number): Error {
+export function floorLockedError(publicKey: string, postBalance: number): Error {
     const live = liveOfferCount(publicKey);
     const need = offersRequiredForDepth(Math.abs(postBalance));
     const more = Math.max(1, need - live);
@@ -3447,20 +3791,37 @@ function floorLockedError(publicKey: string, postBalance: number): Error {
     // on the way out, the prefix as it is).
     const unlocked = trn(live, 'Your {n} active Offer unlock a −{unlockedAt} credit line.', 'Your {n} active Offers unlock a −{unlockedAt} credit line.', { unlockedAt });
     const toReach = trn(more, 'Post {n} more Offer to spend down to −{wouldReach}.', 'Post {n} more Offers to spend down to −{wouldReach}.', { wouldReach });
-    const said = live === 0 ? word('Post an Offer to open your credit line — your first Offer lets you spend down to −200.') : `${unlocked} ${toReach}`;
+    // None up: the part of their earned credit one Offer would open (DESIGN-credit-unlock-offer-fable.md §2.4: never the
+    // whole earned figure, and the gift is not in it: it follows a shared Offer, not a live one). An enterprise's line is
+    // its keepers' pledges, never credit earned by trading (§1.1, §2.1 "An enterprise is unchanged"), so its keeper, who
+    // reads the enterprise's own reason (§2.2), reads its own sentence: its line, named, opens with an Offer of its own.
+    const said = live === 0 ? noneUpSentence(publicKey) : `${unlocked} ${toReach}`;
     return new Error(`${FLOOR_LOCKED_PREFIX}:${live}:${need}:${unlockedAt}:${wouldReach}: ${said}`);
 }
 
 /**
- * Has this member ever listed an Offer? Founding members must contribute an
- * Offer of their own before they can post Needs or accept/request Offers.
- * Live-derived (mirrors the authorFoundingNeeded style); removePost soft-deletes,
- * so a once-listed Offer's row persists and still counts ("listed once, ever").
- * The system admin is exempt — it acts at the system level, not as a participant.
+ * Has this member shared an Offer, ever (engine posts.ts sharedOffer: their own or, for a keeper, an enterprise's they
+ * posted; never one a person removed)? It opens the credit someone gave them, for good (Marty, 4 and 5 Dec 2026). The
+ * system admin is exempt: it acts at the system level, not as a participant, as in the two reads below.
  */
-export function hasListedOffer(publicKey: string): boolean {
+export function sharedOffer(publicKey: string): boolean {
     if (isAdminPubkey(publicKey)) return true;
-    return hasListedOfferEngine(db, publicKey);
+    return sharedOfferEngine(db, publicKey).shared;
+}
+
+/**
+ * When the earliest Offer of theirs that counts was posted (engine posts.ts sharedOffer `firstAt`), or null when none does:
+ * what Home's thank-you is keyed on (engine/credit-unlock-tell.ts homeGift). The system admin has none to be thanked for.
+ */
+export function sharedOfferAt(publicKey: string): string | null {
+    if (isAdminPubkey(publicKey)) return null;
+    return sharedOfferEngine(db, publicKey).firstAt;
+}
+
+/** Whether a person ever took away an Offer of theirs that would count (engine posts.ts offerRemovedByAPerson). */
+export function offerRemovedByAPerson(publicKey: string): boolean {
+    if (isAdminPubkey(publicKey)) return false;
+    return offerRemovedByAPersonEngine(db, publicKey);
 }
 
 export function hasLiveOffer(publicKey: string): boolean {
@@ -3477,9 +3838,9 @@ export function liveOfferCount(publicKey: string): number {
  * An enterprise's underlying credit floor, the one the spend check holds it to (getBalance's floor, usableFloor): the
  * engine's, read fresh (engine trust.ts readEnterpriseFloor), so the spend check, the badge and the enterprise page read
  * one limit. That is the bigger of its opening line or its keepers' pledges, never both (Marty, 21 Oct; engine
- * enterpriseAllowance). Two things were once read here that no other reader counted: treasury_operators.backing, the
+ * enterpriseAllowance). Two things were once read here that no other reader counted: treasury_operators.backing_c, the
  * figure a keeper pledged as they joined (a released pledge kept its floor and a known pledge counted twice, #2309), and
- * the enterprise's own members.earned_credit, which createTreasury sets to its opening line, so the line stacked on the
+ * the enterprise's own members.earned_credit_c, which createTreasury sets to its opening line, so the line stacked on the
  * pledges at spending (200 line + 100 pledged spent to -300 where the engine said -200). An enterprise that already owes
  * more than this is spend-frozen; nothing is clawed back.
  */
@@ -3490,7 +3851,7 @@ export function getEnterpriseUnderlyingFloor(enterprisePubkey: string): { floor:
 }
 
 /**
- * The enterprises getEnterpriseUnderlyingFloor read higher before it stopped reading treasury_operators.backing (unless a
+ * The enterprises getEnterpriseUnderlyingFloor read higher before it stopped reading treasury_operators.backing_c (unless a
  * legacy line or the cap held them anyway): open, unfrozen ones whose active, unfrozen keepers' joining figures add up to
  * more than those keepers' earned pledges standing now (a release since, or a known part, which the floor counts once
  * among the known pledges), as it took the larger of the two. `frozen`: how many of them now owe more than their floor
@@ -3506,20 +3867,20 @@ export function getEnterpriseUnderlyingFloor(enterprisePubkey: string): { floor:
 export function backingFigureDrift(): { enterprises: number; frozen: number } {
     const rows = db.prepare(`
         SELECT o.treasury_pubkey AS pk,
-               COALESCE((SELECT a.balance FROM accounts a WHERE a.public_key = o.treasury_pubkey), 0) AS balance
+               COALESCE((SELECT a.balance_c FROM accounts a WHERE a.public_key = o.treasury_pubkey), 0) AS balance_c
         FROM treasury_operators o
         JOIN members m ON m.public_key = o.member_pubkey
         JOIN members e ON e.public_key = o.treasury_pubkey
         WHERE m.status = 'active' AND COALESCE(m.credit_frozen, 0) = 0
           AND e.is_treasury = 1 AND e.status != 'completed' AND COALESCE(e.credit_frozen, 0) = 0
         GROUP BY o.treasury_pubkey
-        HAVING COALESCE(SUM(o.backing), 0) > (
-            SELECT COALESCE(SUM(p.amount), 0) FROM enterprise_pledges p
+        HAVING COALESCE(SUM(o.backing_c), 0) > (
+            SELECT COALESCE(SUM(p.amount_c), 0) FROM enterprise_pledges p
             JOIN members k ON k.public_key = p.keeper
             WHERE p.enterprise = o.treasury_pubkey AND p.released_at IS NULL AND p.id NOT LIKE 'known:%'
               AND k.status = 'active' AND COALESCE(k.credit_frozen, 0) = 0)
-    `).all() as { pk: string; balance: number }[];
-    const frozen = rows.filter(r => Math.round(Number(r.balance) * 100) / 100 < usableFloor(r.pk)).length;
+    `).all() as { pk: string; balance_c: number }[];
+    const frozen = rows.filter(r => (Number(r.balance_c)) < usableFloor(r.pk)).length;
     return { enterprises: rows.length, frozen };
 }
 
@@ -3548,59 +3909,6 @@ function reportBackingFigureDriftAtBoot(): void {
     }
 }
 
-/** The line every enterprise of before Slice 4 was given at least (db.ts, the grandfather migration). */
-const GRANDFATHERED_LINE_MIN = 200;
-
-/**
- * The open enterprises whose opening line a known pledge cleared for good, before only earned pledges could clear it
- * (clearOpeningLineOncePledged; Marty, 21 Oct). Nothing is restored: a line comes back only by a decision about it, so this
- * counts them, never who (reportOpeningLinesClearedByKnownPledgesAtBoot).
- *
- * The line is gone (legacy_credit_floor NULL, and not by a wind-up) and the enterprise has had a known pledge. Its line on
- * record is members.earned_credit, which createTreasury writes beside it. It counts in `enterprises` when its keepers'
- * pledges, known ones included, once stood at that line or above while their earned pledges never did, read from the
- * pledge rows' dates (a release keeps its row, dated). `maybe`: the same with the grandfathered 200 for the line, so an
- * enterprise from before Slice 4 with a smaller line on record; one started with no line at all reads the same, so these
- * may have had no line to lose. Reads stored rows only, and no balance.
- */
-export function openingLinesClearedByKnownPledges(): { enterprises: number; maybe: number } {
-    const candidates = db.prepare(`
-        SELECT e.public_key AS pk, COALESCE(e.earned_credit, 0) AS line
-        FROM members e
-        WHERE e.is_treasury = 1 AND e.legacy_credit_floor IS NULL
-          AND e.status NOT IN ('completed', 'pruned', 'deleted')
-          AND EXISTS (SELECT 1 FROM enterprise_pledges k WHERE k.enterprise = e.public_key AND k.id LIKE 'known:%')
-    `).all() as { pk: string; line: number }[];
-    const pledgesOf = db.prepare('SELECT id, amount, pledged_at, released_at FROM enterprise_pledges WHERE enterprise = ?');
-    let enterprises = 0, maybe = 0;
-    for (const c of candidates) {
-        const rows = pledgesOf.all(c.pk) as { id: string; amount: number; pledged_at: string; released_at: string | null }[];
-        // The most ever pledged at once, all and earned only: a clear runs as a pledge is written, so at a pledge's date.
-        let allMost = 0, earnedMost = 0;
-        for (const at of new Set(rows.map(r => r.pledged_at))) {
-            const standing = rows.filter(r => r.pledged_at <= at && (r.released_at == null || r.released_at > at));
-            allMost = Math.max(allMost, standing.reduce((s, r) => s + Number(r.amount), 0));
-            earnedMost = Math.max(earnedMost, standing.filter(r => !r.id.startsWith(engine.KNOWN_PLEDGE_PREFIX)).reduce((s, r) => s + Number(r.amount), 0));
-        }
-        const clearedByKnown = (line: number) => line > 0 && allMost >= line && earnedMost < line;
-        if (clearedByKnown(Number(c.line))) enterprises++;
-        else if (clearedByKnown(Math.max(Number(c.line), GRANDFATHERED_LINE_MIN))) maybe++;
-    }
-    return { enterprises, maybe };
-}
-
-/** Says at boot how many enterprises lost their opening line to a known pledge (openingLinesClearedByKnownPledges). Never throws. */
-function reportOpeningLinesClearedByKnownPledgesAtBoot(): void {
-    try {
-        const { enterprises, maybe } = openingLinesClearedByKnownPledges();
-        if (enterprises > 0 || maybe > 0) {
-            console.log(`[Boot] Enterprise opening lines clear on earned pledges only now: ${enterprises} enterprise(s) lost their opening line to a known pledge before (${maybe} more may have, if they held the grandfathered ${GRANDFATHERED_LINE_MIN}); not restored, nothing moved`);
-        }
-    } catch (e) {
-        console.error('[Boot] Could not count enterprises whose opening line a known pledge cleared:', e);
-    }
-}
-
 /** The keepers' known pledges to this enterprise, as its floor counts them (engine enterpriseKnownShareOf). */
 export function enterpriseKnownShareOf(enterprisePubkey: string): number {
     return engine.enterpriseKnownShareOf(db, enterprisePubkey);
@@ -3611,17 +3919,46 @@ export function usableFloor(publicKey: string): number {
 }
 
 /**
+ * The usable floor as if this member had one Offer up and counting (shared, and at least one live): what sharing a first
+ * Offer would open, read by the same function as the floor itself, never worked out from the gift's parts by hand (the
+ * cap, a keeper's known pledges and a freeze all change it: DESIGN-credit-unlock-offer-fable.md §9 item 2). An
+ * enterprise's floor ignores it (its line is its keepers' pledges).
+ */
+export function usableFloorIfShared(publicKey: string): number {
+    return usableFloorWithKnownPledge(publicKey, 0, true);
+}
+
+/**
+ * FLOOR_LOCKED's sentence with no Offer up: what one live Offer would open now. A member's is the part of the credit they
+ * earned by trading; an enterprise's is the part of its own line (its keepers' pledges or its opening line), with its name.
+ */
+function noneUpSentence(publicKey: string): string {
+    const m = db.prepare('SELECT is_treasury, callsign FROM members WHERE public_key = ?').get(publicKey) as { is_treasury?: number; callsign?: string } | undefined;
+    if (m?.is_treasury) {
+        const n = formatHundredths(Math.min(Math.abs(getEnterpriseUnderlyingFloor(publicKey).floor), offerCapForCount(1)), 'en');
+        return tr("{name}'s credit line opens while it has an Offer up. Post one for {name}, and {n} Beans of it are ready to use.", { name: m.callsign?.trim() ?? '', n });
+    }
+    const { otherAllowance } = engine.getMemberTrustProfile(db, publicKey, 0);
+    const n = formatHundredths(Math.min(engine.creditCap(db), Math.max(0, otherAllowance), offerCapForCount(1)), 'en');
+    return tr('Credit you earned by trading is open while you have an Offer up. Post one, and {n} Beans of it are yours to use.', { n });
+}
+
+/**
  * A member's usable floor with `extraKnownPledged` more of their known grant pledged than is written: the floor binding
  * them with that pledge would leave (applicantCanBackPledge), read without writing it. An enterprise's own floor never
- * counts what it pledges as a keeper, so it ignores the extra.
+ * counts what it pledges as a keeper, so it ignores the extra. `ifShared`: as if one Offer were up and counting
+ * (usableFloorIfShared).
  */
-function usableFloorWithKnownPledge(publicKey: string, extraKnownPledged: number): number {
-    const m = db.prepare("SELECT is_treasury, paused, paused_at, paused_floor_snapshot, status FROM members WHERE public_key = ?").get(publicKey) as any;
+function usableFloorWithKnownPledge(publicKey: string, extraKnownPledged: number, ifShared = false): number {
+    const m = db.prepare("SELECT is_treasury, paused, paused_at, paused_floor_snapshot_c, status FROM members WHERE public_key = ?").get(publicKey) as any;
     if (!m?.is_treasury) {
-        const { floor, knownGrant, otherAllowance } = engine.getMemberTrustProfile(db, publicKey, extraKnownPledged);
-        if (knownGrant <= 0) return Math.max(floor, -offerCapForCount(liveOfferCount(publicKey)));
-        // A confirmed member in a known community: one band for the known grant, the bands for the rest (slice 4).
-        const usable = usableAllowance({ knownGrant, otherAllowance, cap: engine.creditCap(db), liveOffers: liveOfferCount(publicKey) });
+        const { floor, knownGrant, roomHeld, otherAllowance } = engine.getMemberTrustProfile(db, publicKey, extraKnownPledged);
+        const liveOffers = ifShared ? Math.max(1, liveOfferCount(publicKey)) : liveOfferCount(publicKey);
+        if (knownGrant <= 0 && roomHeld <= 0) return Math.max(floor, -offerCapForCount(liveOffers));
+        // A confirmed member in a known community, or one a voucher or a member gave a credit line: that gift opens whole
+        // once they have shared one Offer, ever; the bands on live Offers meter the rest (D7).
+        const shared = ifShared || sharedOffer(publicKey);
+        const usable = usableAllowance({ knownGrant, roomHeld, otherAllowance, cap: engine.creditCap(db), liveOffers, shared });
         return Math.max(floor, -usable);
     }
 
@@ -3634,13 +3971,13 @@ function usableFloorWithKnownPledge(publicKey: string, extraKnownPledged: number
     const normalDerivedAllowance = Math.min(underlyingAllowance, covenantAllowance);
 
     // If enterprise is paused (docs/the-commons.md §2.2):
-    if (m.paused === 1 && m.paused_floor_snapshot != null) {
+    if (m.paused === 1 && m.paused_floor_snapshot_c != null) {
         const pausedAt = m.paused_at ? new Date(m.paused_at).getTime() : Date.now();
         const ninetyDaysMs = 90 * 24 * 60 * 60 * 1000;
         const isExpired = (Date.now() - pausedAt) > ninetyDaysMs;
 
         if (!isExpired) {
-            const snapshotAllowance = Math.abs(Number(m.paused_floor_snapshot));
+            const snapshotAllowance = Math.abs(Number(m.paused_floor_snapshot_c));
             // While paused (up to 90 days):
             // - Covenant floor can never pull it below snapshot (even with 0 offers).
             // - Earned growth still counts (if earned credit raises the floor, use the higher value).
@@ -3654,19 +3991,6 @@ function usableFloorWithKnownPledge(publicKey: string, extraKnownPledged: number
     }
 
     return -normalDerivedAllowance;
-}
-
-/**
- * Does this member hold the vouch capability (the "appointed voucher" / super-Elder)?
- * Handing out the -20 credit floor is the one Sybil-critical power, so it is NOT derived
- * from Elder *tier* (an earned cosmetic badge — grinding to Elder must not confer the power
- * to mint floors for a sock army). It is an explicit, admin-granted flag (members.can_vouch,
- * set via adminSetVoucher), plus the system admin who always holds it.
- */
-export function canVouch(publicKey: string): boolean {
-    if (isAdminPubkey(publicKey)) return true;
-    const row = db.prepare("SELECT can_vouch FROM members WHERE public_key = ?").get(publicKey) as any;
-    return !!row?.can_vouch;
 }
 
 /**
@@ -3800,12 +4124,12 @@ export function treasuryKeepers(treasuryPubkey: string): Array<{
     avatarUrl: string | null;
     grantedAt: string | null;
     role: string;
-    backing: number;
+    backing_c: number;
     lastActiveAt: string | null;
     suspended: boolean;
 }> {
     return (db.prepare(`
-        SELECT m.public_key, m.callsign, m.avatar_ref, o.granted_at, o.role, o.backing, m.last_active_at, m.joined_at,
+        SELECT m.public_key, m.callsign, m.avatar_ref, o.granted_at, o.role, o.backing_c, m.last_active_at, m.joined_at,
                m.can_operate, m.status, m.is_visitor
         FROM treasury_operators o
         JOIN members m ON m.public_key = o.member_pubkey
@@ -3817,7 +4141,7 @@ export function treasuryKeepers(treasuryPubkey: string): Array<{
         avatarUrl: avatarUrlOf(r.public_key, r.avatar_ref),
         grantedAt: r.granted_at ?? null,
         role: r.role || 'keeper',
-        backing: Number(r.backing || 0),
+        backing_c: Number(r.backing_c || 0),
         lastActiveAt: lastActiveForViewer(r.last_active_at || r.joined_at, r.public_key),
         suspended: r.can_operate !== 1 || r.status !== 'active' || !!r.is_visitor,
     }));
@@ -3903,7 +4227,7 @@ function assertPledgeWritable(): void {
 
 function activePledgeTotal(treasuryPubkey: string, memberPubkey: string): number {
     const row = db.prepare(
-        "SELECT COALESCE(SUM(amount), 0) as total FROM enterprise_pledges WHERE keeper = ? AND enterprise = ? AND released_at IS NULL"
+        "SELECT COALESCE(SUM(amount_c), 0) as total FROM enterprise_pledges WHERE keeper = ? AND enterprise = ? AND released_at IS NULL"
     ).get(memberPubkey, treasuryPubkey) as any;
     return Number(row?.total || 0);
 }
@@ -3911,7 +4235,7 @@ function activePledgeTotal(treasuryPubkey: string, memberPubkey: string): number
 /** The known part of one keeper's active pledge to one enterprise (engine known-floor.ts KNOWN_PLEDGE_PREFIX). */
 function activeKnownPledge(treasuryPubkey: string, memberPubkey: string): number {
     const row = db.prepare(
-        "SELECT COALESCE(SUM(amount), 0) as total FROM enterprise_pledges WHERE keeper = ? AND enterprise = ? AND released_at IS NULL AND id LIKE 'known:%'"
+        "SELECT COALESCE(SUM(amount_c), 0) as total FROM enterprise_pledges WHERE keeper = ? AND enterprise = ? AND released_at IS NULL AND id LIKE 'known:%'"
     ).get(memberPubkey, treasuryPubkey) as any;
     return Number(row?.total || 0);
 }
@@ -3920,24 +4244,9 @@ function activeKnownPledge(treasuryPubkey: string, memberPubkey: string): number
 function earnedPledgeRoom(keeperPubkey: string): number {
     const { earnedCredit } = getMemberTrustProfile(keeperPubkey);
     const row = db.prepare(
-        "SELECT COALESCE(SUM(amount), 0) as total FROM enterprise_pledges WHERE keeper = ? AND released_at IS NULL AND id NOT LIKE 'known:%'"
+        "SELECT COALESCE(SUM(amount_c), 0) as total FROM enterprise_pledges WHERE keeper = ? AND released_at IS NULL AND id NOT LIKE 'known:%'"
     ).get(keeperPubkey) as any;
     return Math.max(0, earnedCredit - Number(row?.total || 0));
-}
-
-/**
- * The persisted half of the opening line's auto-clear (Slice 4; engine enterpriseAllowance clears it as it reads): once the
- * keepers' EARNED pledges reach the line, it is cleared for good. Known pledges never clear it (Marty, 21 Oct), as no
- * read-time clear counts them: they count only with the confirmation dial on, so a line they cleared would leave the
- * enterprise with neither once the dial went off. Runs inside the caller's transaction, after the pledge rows are written;
- * true when it cleared the line.
- */
-function clearOpeningLineOncePledged(enterprisePubkey: string): boolean {
-    const row = db.prepare("SELECT legacy_credit_floor FROM members WHERE public_key = ?").get(enterprisePubkey) as any;
-    const legacyFloor = Number(row?.legacy_credit_floor || 0);
-    if (legacyFloor <= 0 || engine.enterpriseEarnedPledges(db, enterprisePubkey) < legacyFloor) return false;
-    db.prepare("UPDATE members SET legacy_credit_floor = NULL WHERE public_key = ?").run(enterprisePubkey);
-    return true;
 }
 
 /**
@@ -3948,12 +4257,12 @@ function insertPledgeRows(keeperPubkey: string, enterprisePubkey: string, earned
     let id = '';
     if (earnedPart > 0) {
         id = crypto.randomUUID();
-        db.prepare(`INSERT INTO enterprise_pledges (id, keeper, enterprise, amount, pledged_at, released_at) VALUES (?, ?, ?, ?, ?, NULL)`)
+        db.prepare(`INSERT INTO enterprise_pledges (id, keeper, enterprise, amount_c, pledged_at, released_at) VALUES (?, ?, ?, ?, ?, NULL)`)
             .run(id, keeperPubkey, enterprisePubkey, earnedPart, at);
     }
     if (knownPart > 0) {
         const knownId = engine.KNOWN_PLEDGE_PREFIX + crypto.randomUUID();
-        db.prepare(`INSERT INTO enterprise_pledges (id, keeper, enterprise, amount, pledged_at, released_at) VALUES (?, ?, ?, ?, ?, NULL)`)
+        db.prepare(`INSERT INTO enterprise_pledges (id, keeper, enterprise, amount_c, pledged_at, released_at) VALUES (?, ?, ?, ?, ?, NULL)`)
             .run(knownId, keeperPubkey, enterprisePubkey, knownPart, at);
         if (!id) id = knownId;
     }
@@ -3971,10 +4280,10 @@ function splitNewPledge(keeperPubkey: string, amount: number): { earnedPart: num
     if (amount > earnedRoom + knownRoom) {
         // With no known grant to draw on (the dial off, or not confirmed) it is main's refusal, word for word.
         if (engine.memberKnownGrant(db, keeperPubkey) === 0) {
-            throw new Error(tr('Pledge amount ({amount}) exceeds available earned credit ({earnedRoom} available to add across all enterprises)', { amount, earnedRoom }));
+            throw new Error(tr('Pledge amount ({amount}) exceeds available earned credit ({earnedRoom} available to add across all enterprises)', { amount: formatHundredths(amount, 'en'), earnedRoom: formatHundredths(earnedRoom, 'en') }));
         }
         throw new Error(tr('Pledge amount ({amount}) exceeds what you can pledge ({room} available: {earnedRoom} earned credit, {knownRoom} from your known floor)',
-            { amount, room: earnedRoom + knownRoom, earnedRoom, knownRoom }));
+            { amount: formatHundredths(amount, 'en'), room: formatHundredths(earnedRoom + knownRoom, 'en'), earnedRoom: formatHundredths(earnedRoom, 'en'), knownRoom: formatHundredths(knownRoom, 'en') }));
     }
     const earnedPart = Math.min(amount, earnedRoom);
     return { earnedPart, knownPart: amount - earnedPart };
@@ -3985,11 +4294,11 @@ function splitNewPledge(keeperPubkey: string, amount: number): { earnedPart: num
  * approving them, or the scheduler storing a failed change), the caller passes `othersRefusal`, a refusal in words.
  */
 function assertKeeperOwnDebtCovered(keeperPubkey: string, othersRefusal?: string): void {
-    const balance = roundedBalance(keeperPubkey);
+    const balance = ledger.getAccount(keeperPubkey).balance_c;
     const floor = usableFloor(keeperPubkey);
     if (balance < floor) {
         // A refusal, not a passing database error: the scheduler's applyKeeperChange closes the change instead of retrying it.
-        throw new KeeperChangeRefused(othersRefusal ?? tr('Your own balance ({balance} beans) is using your known floor. Pledging that part to an enterprise would take you below your own floor ({floor} beans); pay down first or pledge less.', { balance, floor }));
+        throw new KeeperChangeRefused(othersRefusal ?? tr('Your own balance ({balance} beans) is using your known floor. Pledging that part to an enterprise would take you below your own floor ({floor} beans); pay down first or pledge less.', { balance: formatHundredths(balance, 'en'), floor: formatHundredths(floor, 'en') }));
     }
 }
 
@@ -4016,7 +4325,7 @@ function unbindKeeper(treasuryPubkey: string, memberPubkey: string): void {
     if (!left?.c) db.prepare("UPDATE members SET can_operate = 0 WHERE public_key = ?").run(memberPubkey);
 
     if (keeperPledge > 0) {
-        const deficit = Math.max(0, -getBalance(treasuryPubkey).balance);
+        const deficit = Math.max(0, -getBalance(treasuryPubkey).balance_c);
         const otherAllowance = allowanceWithoutKeeper(treasuryPubkey, memberPubkey);
         if (otherAllowance >= deficit) {
             db.prepare(
@@ -4093,7 +4402,7 @@ export function promoteOrPauseAfterLeadLeft(enterprisePubkey: string, by: string
     const currentUsable = usableFloor(enterprisePubkey);
     const { floor: underlyingFloor } = getEnterpriseUnderlyingFloor(enterprisePubkey);
     const snapshot = currentUsable !== 0 ? currentUsable : underlyingFloor;
-    db.prepare("UPDATE members SET paused = 1, paused_at = ?, paused_by = ?, paused_floor_snapshot = ? WHERE public_key = ?")
+    db.prepare("UPDATE members SET paused = 1, paused_at = ?, paused_by = ?, paused_floor_snapshot_c = ? WHERE public_key = ?")
         .run(nowIso, by, snapshot, enterprisePubkey);
     // Its listings leave the board (engine posts.ts leaves a paused author's out). Its callers announce the pause on the
     // member feed only (profile_updated, enterprise_keeper_stepped_down), which a socket off it never gets.
@@ -4125,11 +4434,11 @@ export function getEnterprisePledges(enterprisePubkey: string): Array<{
     keeper: string;
     callsign: string;
     avatarUrl: string | null;
-    amount: number;
+    amount_c: number;
     pledgedAt: string;
 }> {
     return (db.prepare(`
-        SELECT p.id, p.keeper, p.amount, p.pledged_at, m.callsign, m.avatar_ref
+        SELECT p.id, p.keeper, p.amount_c, p.pledged_at, m.callsign, m.avatar_ref
         FROM enterprise_pledges p
         JOIN members m ON m.public_key = p.keeper
         WHERE p.enterprise = ? AND p.released_at IS NULL
@@ -4139,7 +4448,7 @@ export function getEnterprisePledges(enterprisePubkey: string): Array<{
         keeper: r.keeper,
         callsign: r.callsign,
         avatarUrl: avatarUrlOf(r.keeper, r.avatar_ref),
-        amount: Number(r.amount),
+        amount_c: Number(r.amount_c),
         pledgedAt: r.pledged_at,
     }));
 }
@@ -4173,7 +4482,7 @@ export function getEnterprisePledgesForReader(enterprisePubkey: string, reader: 
     keeper: string;
     callsign: string;
     avatarUrl: string | null;
-    amount: number;
+    amount_c: number;
     pledgedAt: string | null;
 }> {
     const pledges = getEnterprisePledges(enterprisePubkey);
@@ -4182,8 +4491,8 @@ export function getEnterprisePledgesForReader(enterprisePubkey: string, reader: 
     const known = pledges.filter(isKnown);
     const named = pledges.filter(p => !isKnown(p));
     if (known.length === 0) return named;
-    const amount = Math.round(known.reduce((sum, p) => sum + p.amount, 0) * 100) / 100;
-    return [...named, { id: KNOWN_BACKING_ENTRY_ID, kind: 'known', keeper: '', callsign: '', avatarUrl: null, amount, pledgedAt: null }];
+    const amount = (known.reduce((sum, p) => sum + p.amount_c, 0));
+    return [...named, { id: KNOWN_BACKING_ENTRY_ID, kind: 'known', keeper: '', callsign: '', avatarUrl: null, amount_c: amount, pledgedAt: null }];
 }
 
 /**
@@ -4196,11 +4505,11 @@ export function treasuryKeepersForReader(treasuryPubkey: string, reader: Backing
     const keepers = treasuryKeepers(treasuryPubkey);
     if (reader.nodeAdmin) return keepers;
     const named = new Map((db.prepare(`
-        SELECT keeper, SUM(amount) AS total FROM enterprise_pledges
+        SELECT keeper, SUM(amount_c) AS total FROM enterprise_pledges
         WHERE enterprise = ? AND released_at IS NULL AND id NOT LIKE 'known:%'
         GROUP BY keeper
-    `).all(treasuryPubkey) as { keeper: string; total: number }[]).map(r => [r.keeper, Math.round(Number(r.total) * 100) / 100]));
-    return keepers.map(k => k.publicKey === reader.pubkey ? k : { ...k, backing: named.get(k.publicKey) ?? 0 });
+    `).all(treasuryPubkey) as { keeper: string; total: number }[]).map(r => [r.keeper, (Number(r.total))]));
+    return keepers.map(k => k.publicKey === reader.pubkey ? k : { ...k, backing_c: named.get(k.publicKey) ?? 0 });
 }
 
 /**
@@ -4220,11 +4529,11 @@ export function getKeeperPledges(keeperPubkey: string): Array<{
     enterprise: string;
     callsign: string;
     avatarUrl: string | null;
-    amount: number;
+    amount_c: number;
     pledgedAt: string;
 }> {
     return (db.prepare(`
-        SELECT p.id, p.enterprise, p.amount, p.pledged_at, m.callsign, m.avatar_ref
+        SELECT p.id, p.enterprise, p.amount_c, p.pledged_at, m.callsign, m.avatar_ref
         FROM enterprise_pledges p
         JOIN members m ON m.public_key = p.enterprise
         WHERE p.keeper = ? AND p.released_at IS NULL
@@ -4234,7 +4543,7 @@ export function getKeeperPledges(keeperPubkey: string): Array<{
         enterprise: r.enterprise,
         callsign: r.callsign,
         avatarUrl: avatarUrlOf(r.enterprise, r.avatar_ref),
-        amount: Number(r.amount),
+        amount_c: Number(r.amount_c),
         pledgedAt: r.pledged_at,
     }));
 }
@@ -4247,7 +4556,7 @@ export function pledgeEnterpriseBacking(
     enterprisePubkey: string,
     keeperPubkey: string,
     amount: number
-): { id: string; enterprise: string; keeper: string; amount: number; pledgedAt: string } {
+): { id: string; enterprise: string; keeper: string; amount_c: number; pledgedAt: string } {
     assertPledgeWritable();
     const res = db.transaction(() => {
         const t = db.prepare("SELECT is_treasury, status FROM members WHERE public_key = ?").get(enterprisePubkey) as any;
@@ -4268,8 +4577,9 @@ export function pledgeEnterpriseBacking(
             throw new Error(word('You are not an authorized keeper of this enterprise'));
         }
 
-        const parsedAmount = Number(amount);
-        if (!Number.isFinite(parsedAmount) || parsedAmount <= 0) {
+        // Whole hundredths above 0 (every boundary asks isHundredths; the routes read it through money-body.ts).
+        const parsedAmount = amount;
+        if (!isHundredths(parsedAmount) || parsedAmount <= 0) {
             throw new Error(word('Pledge amount must be a positive number'));
         }
 
@@ -4281,9 +4591,8 @@ export function pledgeEnterpriseBacking(
         const pledgeId = insertPledgeRows(keeperPubkey, enterprisePubkey, earnedPart, knownPart, pledgedAt);
         if (knownPart > 0) assertKeeperOwnDebtCovered(keeperPubkey);
 
-        if (clearOpeningLineOncePledged(enterprisePubkey)) broadcast({ type: 'profile_updated', publicKey: enterprisePubkey });
 
-        return { id: pledgeId, enterprise: enterprisePubkey, keeper: keeperPubkey, amount: pledgeToAdd, pledgedAt };
+        return { id: pledgeId, enterprise: enterprisePubkey, keeper: keeperPubkey, amount_c: pledgeToAdd, pledgedAt };
     })();
 
     clearEnterpriseFloorCache(enterprisePubkey);
@@ -4306,7 +4615,7 @@ export function releaseEnterpriseBacking(
         if (!t?.is_treasury) throw new Error(word('Not an enterprise'));
 
         const activeRow = db.prepare(
-            "SELECT COALESCE(SUM(amount), 0) as total FROM enterprise_pledges WHERE keeper = ? AND enterprise = ? AND released_at IS NULL"
+            "SELECT COALESCE(SUM(amount_c), 0) as total FROM enterprise_pledges WHERE keeper = ? AND enterprise = ? AND released_at IS NULL"
         ).get(keeperPubkey, enterprisePubkey) as any;
         const currentKeeperPledge = Number(activeRow?.total || 0);
 
@@ -4328,7 +4637,7 @@ export function releaseEnterpriseBacking(
         toRelease = Math.min(toRelease, currentKeeperPledge);
 
         // Covenant check: enterprise balance deficit
-        const balance = getBalance(enterprisePubkey).balance;
+        const balance = getBalance(enterprisePubkey).balance_c;
         const deficit = Math.max(0, -balance);
 
         const remainingPledge = currentKeeperPledge - toRelease;
@@ -4356,7 +4665,7 @@ export function releaseEnterpriseBacking(
         // earned pledges + known pledges as the floor counts them, whichever is bigger); refused, the transaction writes nothing.
         const newAllowance = engine.enterpriseAllowance(db, enterprisePubkey).allowance;
         if (newAllowance < deficit) {
-            throw new Error(tr('Cannot release backing: enterprise is in deficit ({deficit} beans) and remaining allowance ({allowance} beans) would not cover it', { deficit, allowance: newAllowance }));
+            throw new Error(tr('Cannot release backing: enterprise is in deficit ({deficit} beans) and remaining allowance ({allowance} beans) would not cover it', { deficit: formatHundredths(deficit, 'en'), allowance: formatHundredths(newAllowance, 'en') }));
         }
 
         return { releasedAmount: toRelease, remainingPledge };
@@ -4445,21 +4754,22 @@ export function requestToJoinEnterprise(
         throw new Error(word('A pending request already exists for this enterprise'));
     }
 
-    const parsedAmount = Number(pledgedBacking);
-    if (!Number.isFinite(parsedAmount) || parsedAmount < 0) {
+    // Whole hundredths, 0 or more (the route reads it with optionalHundredthsOf; every other caller is asked the same here).
+    const parsedAmount = pledgedBacking;
+    if (!isHundredths(parsedAmount) || parsedAmount < 0) {
         throw new Error(word('Pledge amount must be non-negative'));
     }
 
     const available = getAvailableBacking(memberPubkey);
     if (parsedAmount > available) {
-        throw new Error(tr('Pledge amount ({amount}) exceeds available earned credit ({available} available to back across all enterprises)', { amount: parsedAmount, available }));
+        throw new Error(tr('Pledge amount ({amount}) exceeds available earned credit ({available} available to back across all enterprises)', { amount: formatHundredths(parsedAmount, 'en'), available: formatHundredths(available, 'en') }));
     }
 
     const id = crypto.randomUUID();
     const now = new Date().toISOString();
 
     db.prepare(`
-        INSERT INTO enterprise_keeper_requests (id, enterprise_pubkey, member_pubkey, pledged_backing, status, created_at)
+        INSERT INTO enterprise_keeper_requests (id, enterprise_pubkey, member_pubkey, pledged_backing_c, status, created_at)
         VALUES (?, ?, ?, ?, 'pending', ?)
     `).run(id, enterprisePubkey, memberPubkey, parsedAmount, now);
 
@@ -4481,7 +4791,7 @@ export function requestToJoinEnterprise(
  */
 export function getKeeperRequests(enterprisePubkey: string, filterStatus?: string): KeeperJoinRequest[] {
     let sql = `
-        SELECT r.id, r.enterprise_pubkey, r.member_pubkey, r.pledged_backing, r.status,
+        SELECT r.id, r.enterprise_pubkey, r.member_pubkey, r.pledged_backing_c, r.status,
                r.created_at, r.decided_at, r.decided_by, m.callsign, m.avatar_ref
         FROM enterprise_keeper_requests r
         JOIN members m ON m.public_key = r.member_pubkey
@@ -4501,7 +4811,7 @@ export function getKeeperRequests(enterprisePubkey: string, filterStatus?: strin
 
     return (db.prepare(sql).all(...params) as any[]).map(r => {
         const trust = getMemberTrustProfile(r.member_pubkey);
-        const pledged = Number(r.pledged_backing);
+        const pledged = Number(r.pledged_backing_c);
         return {
             id: r.id,
             enterprisePubkey: r.enterprise_pubkey,
@@ -4583,7 +4893,7 @@ function applicantCanBackPledge(_enterprisePubkey: string, memberPubkey: string,
     const fits = pledged <= earnedRoom + engine.knownPledgeRoom(db, memberPubkey);
     // Split as splitNewPledge does: earned credit first, then the known grant.
     const knownPart = Math.max(0, pledged - Math.min(pledged, earnedRoom));
-    const covered = roundedBalance(memberPubkey) >= usableFloorWithKnownPledge(memberPubkey, knownPart);
+    const covered = ledger.getAccount(memberPubkey).balance_c >= usableFloorWithKnownPledge(memberPubkey, knownPart);
     return !blocked && fits && (knownPart <= 0 || covered);
 }
 
@@ -4625,7 +4935,7 @@ function bindApprovedKeeper(enterprisePubkey: string, memberPubkey: string, pled
     // `backing` records the figure they pledged as they joined, earned and known together, for the keepers list. The pledge
     // itself is the rows written below, which every floor reads; nothing keeps this figure up after a release or a top-up.
     db.prepare(`
-        INSERT INTO treasury_operators (treasury_pubkey, member_pubkey, role, granted_by, backing)
+        INSERT INTO treasury_operators (treasury_pubkey, member_pubkey, role, granted_by, backing_c)
         VALUES (?, ?, 'keeper', ?, ?)
     `).run(enterprisePubkey, memberPubkey, grantedBy, pledged);
     engine.keepersChanged(db, enterprisePubkey);
@@ -4646,7 +4956,6 @@ function bindApprovedKeeper(enterprisePubkey: string, memberPubkey: string, pled
         insertPledgeRows(memberPubkey, enterprisePubkey, earnedPart, knownPart, new Date().toISOString());
         if (knownPart > 0) assertKeeperOwnDebtCovered(memberPubkey, APPLICANT_STANDING_REFUSAL);
 
-        clearOpeningLineOncePledged(enterprisePubkey);
     }
 }
 
@@ -4667,7 +4976,7 @@ function broadcastKeeperBound(enterprisePubkey: string, memberPubkey: string): v
  * the scheduler binds the applicant when the window ends, re-checking their pledge then.
  */
 export function approveKeeperRequest(requestId: string, actorPubkey: string): {
-    ok: true; keeper: string; backing: number; applied: boolean; change: KeeperChangeInfo | null;
+    ok: true; keeper: string; backing_c: number; applied: boolean; change: KeeperChangeInfo | null;
 } {
     assertPlainTablesWritable();
     const req = db.prepare("SELECT * FROM enterprise_keeper_requests WHERE id = ?").get(requestId) as any;
@@ -4681,7 +4990,7 @@ export function approveKeeperRequest(requestId: string, actorPubkey: string): {
         throw new Error(word('This request is already approved and waiting out its objection window'));
     }
 
-    const pledged = Number(req.pledged_backing || 0);
+    const pledged = Number(req.pledged_backing_c || 0);
     assertApplicantStillEligible(req.enterprise_pubkey, req.member_pubkey, pledged);
 
     const actorIsKeeper = !!db.prepare("SELECT 1 FROM treasury_operators WHERE treasury_pubkey = ? AND member_pubkey = ?")
@@ -4700,17 +5009,17 @@ export function approveKeeperRequest(requestId: string, actorPubkey: string): {
             bindApprovedKeeper(req.enterprise_pubkey, req.member_pubkey, pledged, actorPubkey);
         })();
         broadcastKeeperBound(req.enterprise_pubkey, req.member_pubkey);
-        return { ok: true, keeper: req.member_pubkey, backing: pledged, applied: true, change: null };
+        return { ok: true, keeper: req.member_pubkey, backing_c: pledged, applied: true, change: null };
     }
 
     const changeId = crypto.randomUUID();
     const appliesAt = new Date(Date.now() + KEEPER_CHANGE_OBJECTION_MS).toISOString();
     db.prepare(`
-        INSERT INTO enterprise_keeper_changes (id, enterprise_pubkey, kind, member_pubkey, request_id, pledged_backing, proposed_by, status, created_at, applies_at)
+        INSERT INTO enterprise_keeper_changes (id, enterprise_pubkey, kind, member_pubkey, request_id, pledged_backing_c, proposed_by, status, created_at, applies_at)
         VALUES (?, ?, 'add', ?, ?, ?, ?, 'pending', ?, ?)
     `).run(changeId, req.enterprise_pubkey, req.member_pubkey, requestId, pledged, actorPubkey, now, appliesAt);
     broadcast({ type: 'enterprise_keeper_change_proposed', enterprisePubkey: req.enterprise_pubkey, changeId, kind: 'add', memberPubkey: req.member_pubkey, appliesAt });
-    return { ok: true, keeper: req.member_pubkey, backing: pledged, applied: false, change: getKeeperChange(changeId) };
+    return { ok: true, keeper: req.member_pubkey, backing_c: pledged, applied: false, change: getKeeperChange(changeId) };
 }
 
 /**
@@ -4778,7 +5087,7 @@ function toKeeperChangeInfo(r: any): KeeperChangeInfo {
         memberPubkey: r.member_pubkey,
         memberCallsign: r.member_callsign || r.member_pubkey.slice(0, 8),
         requestId: r.request_id ?? null,
-        pledgedBacking: Number(r.pledged_backing || 0),
+        pledgedBacking: Number(r.pledged_backing_c || 0),
         proposedBy: r.proposed_by,
         proposedByCallsign: r.proposer_callsign ?? null,
         status: r.status,
@@ -4824,7 +5133,7 @@ function boundNamedPledge(enterprisePubkey: string, memberPubkey: string, boundF
     const first = db.prepare('SELECT MIN(pledged_at) AS at FROM enterprise_pledges WHERE enterprise = ? AND keeper = ? AND pledged_at >= ?')
         .get(enterprisePubkey, memberPubkey, boundFrom) as { at: string | null } | undefined;
     if (!first?.at) return 0;
-    const row = db.prepare("SELECT COALESCE(SUM(amount), 0) AS total FROM enterprise_pledges WHERE enterprise = ? AND keeper = ? AND pledged_at = ? AND id NOT LIKE 'known:%'")
+    const row = db.prepare("SELECT COALESCE(SUM(amount_c), 0) AS total FROM enterprise_pledges WHERE enterprise = ? AND keeper = ? AND pledged_at = ? AND id NOT LIKE 'known:%'")
         .get(enterprisePubkey, memberPubkey, first.at) as { total: number };
     return Math.min(pledged, Number(row.total));
 }
@@ -4849,7 +5158,7 @@ function keeperPledgeForReader(
     const named = j.open
         ? Math.min(j.pledged, earnedPledgeRoom(j.memberPubkey))
         : boundNamedPledge(j.enterprisePubkey, j.memberPubkey, j.boundFrom, j.pledged);
-    return { pledgedBacking: Math.round(named * 100) / 100, namedBackingOnly: true };
+    return { pledgedBacking: named, namedBackingOnly: true };
 }
 
 /** A keeper change as `reader` may read it: an addition's pledge by keeperPledgeForReader. */
@@ -4940,7 +5249,7 @@ export function proposeKeeperRemoval(enterprisePubkey: string, actorPubkey: stri
     const now = new Date(nowMs).toISOString();
     const appliesAt = new Date(nowMs + KEEPER_CHANGE_OBJECTION_MS).toISOString();
     db.prepare(`
-        INSERT INTO enterprise_keeper_changes (id, enterprise_pubkey, kind, member_pubkey, pledged_backing, proposed_by, status, created_at, applies_at)
+        INSERT INTO enterprise_keeper_changes (id, enterprise_pubkey, kind, member_pubkey, pledged_backing_c, proposed_by, status, created_at, applies_at)
         VALUES (?, ?, 'remove', ?, 0, ?, 'pending', ?, ?)
     `).run(changeId, enterprisePubkey, memberPubkey, actorPubkey, now, appliesAt);
     broadcast({ type: 'enterprise_keeper_change_proposed', enterprisePubkey, changeId, kind: 'remove', memberPubkey, appliesAt });
@@ -4995,12 +5304,12 @@ function applyKeeperChange(c: any, nowIso: string): 'applied' | 'failed' | 'retr
             if (!isLeadOrSoleKeeperOrAdmin(c.enterprise_pubkey, c.proposed_by)) throw new KeeperChangeRefused(word('The keeper who made this change is no longer the lead'));
 
             if (c.kind === 'add') {
-                assertApplicantStillEligible(c.enterprise_pubkey, c.member_pubkey, Number(c.pledged_backing || 0));
+                assertApplicantStillEligible(c.enterprise_pubkey, c.member_pubkey, Number(c.pledged_backing_c || 0));
                 if (c.request_id) {
                     db.prepare(`UPDATE enterprise_keeper_requests SET status = 'approved', decided_at = ?, decided_by = ?
                                 WHERE id = ? AND status = 'pending'`).run(nowIso, c.proposed_by, c.request_id);
                 }
-                bindApprovedKeeper(c.enterprise_pubkey, c.member_pubkey, Number(c.pledged_backing || 0), c.proposed_by);
+                bindApprovedKeeper(c.enterprise_pubkey, c.member_pubkey, Number(c.pledged_backing_c || 0), c.proposed_by);
             } else {
                 const target = db.prepare("SELECT role FROM treasury_operators WHERE treasury_pubkey = ? AND member_pubkey = ?")
                     .get(c.enterprise_pubkey, c.member_pubkey) as any;
@@ -5091,7 +5400,7 @@ export function keeperRemovalByVoteRefusal(enterprisePubkey: string, memberPubke
     if (op.role === 'lead') return 'The lead keeper is replaced by a vote, not removed';
     if (keeperBindingCount(enterprisePubkey) <= 1) return 'They are the only keeper left';
     const pledge = activePledgeTotal(enterprisePubkey, memberPubkey);
-    const deficit = Math.max(0, -getBalance(enterprisePubkey).balance);
+    const deficit = Math.max(0, -getBalance(enterprisePubkey).balance_c);
     if (pledge > 0 && allowanceWithoutKeeper(enterprisePubkey, memberPubkey) < deficit) {
         return 'Not yet: their pledge is part of what covers this enterprise\'s debt. They can be removed once the debt is '
             + 'covered without it.';
@@ -5149,14 +5458,14 @@ export function stepDownAsKeeper(enterprisePubkey: string, memberPubkey: string)
     }
 
     const pledge = activePledgeTotal(enterprisePubkey, memberPubkey);
-    const deficit = Math.max(0, -getBalance(enterprisePubkey).balance);
+    const deficit = Math.max(0, -getBalance(enterprisePubkey).balance_c);
     const othersCover = allowanceWithoutKeeper(enterprisePubkey, memberPubkey);
     if (pledge > 0 && othersCover < deficit) {
-        const gap = Math.round((deficit - othersCover) * 100) / 100;
-        const dr = Math.round(deficit * 100) / 100;
-        const oc = Math.round(othersCover * 100) / 100;
-        const inDebt = tr('This enterprise is {debt} beans in debt and your pledge is part of what covers it.', { debt: dr });
-        const whenFree = tr('You can step down once the debt is down to {covered} beans, or once the other keepers pledge {gap} beans more.', { covered: oc, gap });
+        const gap = ((deficit - othersCover));
+        const dr = deficit;
+        const oc = othersCover;
+        const inDebt = tr('This enterprise is {debt} beans in debt and your pledge is part of what covers it.', { debt: formatHundredths(dr, 'en') });
+        const whenFree = tr('You can step down once the debt is down to {covered} beans, or once the other keepers pledge {gap} beans more.', { covered: formatHundredths(oc, 'en'), gap: formatHundredths(gap, 'en') });
         throw new Error(`${inDebt} ${whenFree}`);
     }
 
@@ -5608,99 +5917,6 @@ export function tickEnterpriseKeepers(asOfTime?: number): { applied: number; fai
 
 
 
-/**
- * Record an appointed voucher's vouch for a member at a chosen level. Server-authoritative:
- * only a member holding the vouch capability (or the system admin) may vouch, and never for
- * themselves. A vouch hands out the level's credit floor (level 1 = -25, 2 = -50, 3 = -100):
- * it lifts the no-overdraft activation gate (see getMemberTrustProfile), unlocking that floor
- * plus any earned trust already banked. Monotonic — a later vouch overwrites the recorded one
- * (a re-vouch can raise or lower the level).
- */
-export function vouchMember(voucherPubkey: string, targetPubkey: string, level: VouchLevel = 1): { ok: true } {
-    writeVouch(voucherPubkey, targetPubkey, level);
-    broadcast({ type: 'profile_updated', publicKey: targetPubkey });
-    return { ok: true };
-}
-
-/** A vouch's checks and its row: vouchMember's, and an invite's at the redeem, which announces it once that has committed. */
-function writeVouch(voucherPubkey: string, targetPubkey: string, level: VouchLevel): void {
-    if (voucherPubkey === targetPubkey) throw new Error(word('You cannot vouch for yourself'));
-    // A visitor's row is no voucher, as a key with no row is none (getActingMember).
-    if (!getActingMember(voucherPubkey)) throw new Error(word('Voucher not found'));
-    // can_vouch outlasts a prune, and a pending re-key leaves it on the old key: neither hands out a credit floor.
-    assertNodeMember(voucherPubkey);
-    const target = getMember(targetPubkey);
-    if (!target) throw new Error(word('Member not found'));
-    // An enterprise or a project is kept by its keepers, not vouched for (DESIGN-shops-round3 §0 row 11): its credit line
-    // is its keepers' pledges, so a vouch's floor does nothing for it, and the profile it opened showed one as trust. A
-    // vouch an enterprise already has is left as it is.
-    if (target.isTreasury) throw new Error(word('An enterprise is kept, not vouched for.'));
-    if (!canVouch(voucherPubkey)) throw new Error(word('Only appointed vouchers can vouch for members'));
-    const lvl: VouchLevel = level === 2 || level === 3 ? level : 1;
-    const vouchCredit = vouchCreditForLevel(lvl);
-    // profile_updated_at too: the member directory names who vouched, and a phone's delta read carries only the rows whose
-    // profile_updated_at moved (engine getMemberDirectoryRows). Without it the vouch reached phones at their hourly full read.
-    db.prepare(`UPDATE members SET elder_vouched_by = ?, vouch_credit = ?, profile_updated_at = ? WHERE public_key = ?`)
-        .run(voucherPubkey, vouchCredit, new Date().toISOString(), targetPubkey);
-}
-
-/**
- * The vouch an invite carries, at its redeem (engine/invites.ts), inside the redeem's transaction. It is a hand vouch by
- * the invite's maker in every way but the moment: the same checks and the same row, so "Vouched by" shows and it can be
- * withdrawn the same way. The right is asked again here: a maker who has lost it vouches for nobody, and the person
- * still joins, because a vouch never stops a join. So whatever refuses is caught, and nothing rolls back. A maker who is
- * paused or has left never gets here: their invite admits nobody, with a vouch or without (redeemInvite's canInvite).
- */
-function vouchOnJoin(voucherPubkey: string, joinerPubkey: string, level: VouchLevel): boolean {
-    if (!getProfileSwitches().beans) return false;
-    try {
-        writeVouch(voucherPubkey, joinerPubkey, level);
-        return true;
-    } catch (e) {
-        console.warn(`🤝 An invite's vouch was not applied: ${(e as Error)?.message}`);
-        return false;
-    }
-}
-
-/** What a level asked for on a new invite comes to: the level (none: undefined), or the refusal. No code is made on one. */
-export function readInviteVouch(inviterPubkey: string, raw: unknown): { level?: VouchLevel; refusal?: { status: number; error: string; code: string } } {
-    if (raw === undefined || raw === null) return {};
-    if (!isVouchLevel(raw)) return { refusal: { status: 400, error: word('A vouch on an invite is 25, 50 or 100 Beans, or none.'), code: 'bad_vouch_level' } };
-    if (!getProfileSwitches().beans) return { refusal: { status: 403, error: BEANS_OFF_MESSAGE, code: PROFILE_NO_BEANS } };
-    if (!canVouch(inviterPubkey)) return { refusal: { status: 403, error: word('Only owners, admins and appointed vouchers can vouch for someone on an invite.'), code: 'not_a_voucher' } };
-    return { level: raw };
-}
-
-/**
- * Withdraw a vouch. The original voucher may withdraw their own; the system admin may
- * force-revoke anyone's. Removing a vouch removes the -20 floor, so a non-admin withdrawal
- * is blocked while the member is still carrying a negative balance (they'd be stranded below
- * the new floor of 0) — they must return to >= 0 first. Idempotent when not currently vouched.
- */
-export function unvouchMember(actorPubkey: string, targetPubkey: string): { ok: true } {
-    const target = getMember(targetPubkey);
-    if (!target) throw new Error(word('Member not found'));
-    const row = db.prepare("SELECT elder_vouched_by FROM members WHERE public_key = ?").get(targetPubkey) as any;
-    const vouchedBy = row?.elder_vouched_by || null;
-    if (!vouchedBy) return { ok: true };
-    const isAdmin = isAdminPubkey(actorPubkey);
-    if (!isAdmin && actorPubkey !== vouchedBy) throw new Error(word('Only the voucher who vouched, or an admin, can withdraw a vouch'));
-    // Nor a pruned voucher, nor the old key of one being re-keyed (whose node role, if any, waits on the old key
-    // until the re-key completes). An admin key with no member row at all, the legacy single-admin setting, is as before.
-    if (!isAdmin || getMember(actorPubkey)) assertNodeMember(actorPubkey);
-    // An enterprise's or a project's line is its keepers' pledges, never the vouch (the treasury branch of
-    // getMemberTrustProfile returns before it reads vouch_credit): withdrawing one leaves its floor where it was, so its
-    // voucher is not held until it is back at 0 (an enterprise trades below 0 as a matter of course).
-    if (!isAdmin && !target.isTreasury && getBalance(targetPubkey).balance < 0) {
-        throw new Error(word('Cannot withdraw: this member is still carrying a negative balance. They must return to 0 first.'));
-    }
-    // profile_updated_at too, for the directory's delta (vouchMember).
-    db.prepare(`UPDATE members SET elder_vouched_by = NULL, vouch_credit = 0, profile_updated_at = ? WHERE public_key = ?`)
-        .run(new Date().toISOString(), targetPubkey);
-    broadcast({ type: 'profile_updated', publicKey: targetPubkey });
-    return { ok: true };
-}
-
 export function createPost(
     type: 'offer' | 'need' | 'poll' | 'event', category: string, title: string, description: string, credits: number,
     priceType: 'fixed' | 'hourly' | 'daily' | 'weekly' | 'monthly' | string, authorPublicKey: string, lat?: number, lng?: number, photos?: string[], repeatable?: boolean, id?: string, cashAlsoNeeded?: boolean,
@@ -5737,32 +5953,68 @@ export function createPost(
         lendMaxDays?: unknown;
         lendTerms?: unknown;
         replacementValue?: unknown;
+        /** An Offer priced for each one: how many, and a price for all of them (engine/per-item.ts itemColumnsOnCreate). */
+        unitsLeft?: unknown;
+        lot?: unknown;
         /** The shop to put it in (engine/shops.ts assertShopForPost). */
         shopId?: unknown;
         /** Its tags: ids from the library in core (engine/post-fields.ts assertPostTags). */
         tags?: unknown;
         /** The tags its author typed (engine/post-fields.ts assertFreeTags). */
         freeTags?: unknown;
-        /** Allowed only for system-created internal posts like Daily Pulse. */
+        /** No photo needed: for the server's own callers only (tests); no route passes it. */
         allowNoPhoto?: boolean;
+        /** A poll a forum topic will hold, in this section (engine/forum.ts addForumPoll): its own pool. No route passes it from a body. */
+        forumSectionId?: string;
         shownCopy?: CopyColumns | null;
         /** A caller's own limit, run after every refusal and before anything is stored (engine/posts.ts). */
         beforeWrite?: () => void;
         /** `assistant:<grant id>` for an owner's AI assistant (engine/posts.ts, posts.created_via). */
         createdVia?: string;
+        /** Each photo's focus, beside `photos`, raw (engine/posts.ts; @beanpool/core photoFocusList). */
+        photoFocus?: unknown;
+        /** Filled when this Offer opens a gift: `giftOpened` for the route's answer (engine/credit-unlock-tell.ts offerOpened). */
+        opened?: OfferOpened;
     }
 ): MarketplacePost | null {
     // The same rules an edit is held to (engine/post-fields.ts), before anything else: a price that is not a finite
     // number of Beans never reaches a listing, whichever route made it.
-    const postFields: PostFieldsIn = { title, description, category, credits, priceType, lat, lng, tags: options?.tags, freeTags: options?.freeTags };
+    const postFields: PostFieldsIn = {
+        title, description, category, price_c: credits, priceType, lat, lng,
+        ...(repeatable !== undefined ? { repeatable } : {}),
+        ...(cashAlsoNeeded !== undefined ? { cashAlsoNeeded } : {}),
+        tags: options?.tags, freeTags: options?.freeTags,
+    };
     assertPostFields(postFields, 'create');
     if (options?.tags !== undefined) options = { ...options, tags: postFields.tags };
     if (options?.freeTags !== undefined) options = { ...options, freeTags: postFields.freeTags };
     title = postFields.title as string;
     description = postFields.description as string;
     category = postFields.category as string;
+    if (postFields.repeatable !== undefined) repeatable = postFields.repeatable as boolean;
+    if (postFields.cashAlsoNeeded !== undefined) cashAlsoNeeded = postFields.cashAlsoNeeded as boolean;
     credits = beansOffPrice(credits);
+    // Every door that makes an Offer comes through here: the givers' notices an opened gift kept (D3) are told once the post
+    // has committed, whether or not the caller answers with `giftOpened` (an owner's assistant reads no credit).
+    const opened: OfferOpened = options?.opened ?? { notices: [] };
+    options = { ...options, opened };
     const post = createPostEngine(broadcast, type, category, title, description, credits, priceType, authorPublicKey, lat, lng, photos, repeatable, id, cashAlsoNeeded, options);
+    if (post) for (const n of opened.notices) tellVoucherNotice(n, { broadcast, dispatchPushNotification });
+    // A Need for the whole community tells the members who starred its category or a theme one of its tags sits under, at
+    // most once a day each, on a community that sends these (engine/asked-push.ts; cold start N3, #3408 I2). Not one an
+    // owner's assistant made, nor a copy. Its tags as stored: the read-back's `tags` (engine posts.ts rowToPost).
+    if (post && type === 'need') {
+        noticeNeedAsked({
+            id: post.id, type, status: post.status, category: post.category, tags: post.tags ?? null, author: authorPublicKey, actor: options?.createdBy ?? null,
+            audienceScope: options?.audienceScope ?? 'public', copied: !!options?.shownCopy || !!post.originNode, createdVia: options?.createdVia ?? null,
+        }, dispatchPushNotification);
+    }
+    // An event for the whole community tells its members, at most once a day each, under their own switch, on a local
+    // community (engine/event-new-push.ts; notifications amend2 slice NEa). Read back as stored: never a group's own or one
+    // person's, a copy, an owner's assistant's, a hidden one or one already over.
+    if (post && type === 'event') {
+        noticeNewEvent({ id: post.id, author: authorPublicKey, actor: options?.createdBy ?? null, copied: !!options?.shownCopy }, dispatchPushNotification);
+    }
     // An event or a poll posted to a group shows up in the group's chat as a card line (decision 12). The
     // acting member is named — the keeper or convenor, not an enterprise's own key.
     if (post && options?.audienceScope === 'group' && options.targetGroupId && (type === 'event' || type === 'poll')) {
@@ -5803,6 +6055,16 @@ export function removePost(id: string, authorPublicKey: string): boolean {
     return removePostEngine(broadcast, id, authorPublicKey, dispatchPushNotification);
 }
 
+/** A device's word that the signer's copies are still in step at home (engine/copy-lease.ts), with this node's broadcast. */
+export function confirmCopies(ids: readonly string[], signer: string): string[] {
+    return confirmCopiesEngine(broadcast, ids, signer);
+}
+
+/** One run of the copies' lease (runMarketplaceHygiene step 6b), with this node's broadcast. */
+export function sweepCopyLeases(nowMs = Date.now()): number {
+    return sweepCopyLeasesEngine(broadcast, nowMs);
+}
+
 /** A member's copy takes questions, or stops (engine/event-copy.ts). Null for anything but the signer's own copy. */
 export function setCopyQuestions(id: string, signer: string, on: boolean): boolean | null {
     return setCopyQuestionsEngine(broadcast, id, signer, on);
@@ -5812,9 +6074,9 @@ export function updatePost(id: string, authorPublicKey: string, updates: Partial
     // Every field the edit names, held to the create path's rules (engine/post-fields.ts) before anything is written: a
     // price of "abc" stored as text poisoned every buyer's balance with NaN (review F1, measured). The listing's own text,
     // sent back unchanged, is not held to a length limit it was stored before (#1493).
-    const storedText = db.prepare('SELECT title, description, category, tags, free_tags FROM posts WHERE id = ?').get(id) as PostTextStored | undefined;
+    const storedText = db.prepare('SELECT title, description, category, tags, free_tags, price_type FROM posts WHERE id = ?').get(id) as PostTextStored | undefined;
     assertPostFields(updates as PostFieldsIn, 'edit', storedText);
-    if (updates.credits !== undefined) updates = { ...updates, credits: beansOffPrice(updates.credits) };
+    if (updates.price_c !== undefined) updates = { ...updates, price_c: beansOffPrice(updates.price_c) };
     // A keeper may edit their enterprise's Offer or Need signed with their own key: the signed caller only, by the rule the
     // enterprise's create and remove routes use.
     const keeps = actorPubkey ? (enterprise: string) => isTreasuryKey(enterprise) && canOperateTreasury(actorPubkey, enterprise) : undefined;
@@ -5823,8 +6085,9 @@ export function updatePost(id: string, authorPublicKey: string, updates: Partial
 
 /**
  * A post's Beans price, on a node whose `beans` switch is off: none. Refused rather than quietly dropped, so an
- * author never believes they posted a price nobody will see; anything that isn't a price is stored as 0. Every
- * route that makes or edits a post comes through createPost/updatePost (marketplace, treasury, events).
+ * author never believes they posted a price nobody will see; a price of 0 (or none) is stored as 0. A price that isn't
+ * whole hundredths never gets here: engine/post-fields.ts isListingPrice refuses it first. Every route that makes or
+ * edits a post comes through createPost/updatePost (marketplace, treasury, events).
  */
 function beansOffPrice(credits: unknown): number {
     if (getProfileSwitches().beans) return credits as number;
@@ -5877,23 +6140,23 @@ export function processDeferredWageClaims(enterprisePubkey: string): number {
             }
         }
 
-        const { balance } = getBalance(enterprisePubkey);
-        const trow = db.prepare('SELECT earned_surplus FROM members WHERE public_key = ?').get(enterprisePubkey) as any;
-        const earnedSurplus = Number(trow?.earned_surplus) || 0;
+        const { balance_c: balance } = getBalance(enterprisePubkey);
+        const trow = db.prepare('SELECT earned_surplus_c FROM members WHERE public_key = ?').get(enterprisePubkey) as any;
+        const earnedSurplus = Number(trow?.earned_surplus_c) || 0;
 
         // Condition: positive balance AND sufficient earned surplus (Rule 5 & Rule 6)
-        if (balance >= claim.amount && earnedSurplus >= claim.amount && balance - claim.amount >= 0) {
+        if (balance >= claim.amount_c && earnedSurplus >= claim.amount_c && balance - claim.amount_c >= 0) {
             let success = false;
             // Whether paying it closed its listing (a one-off one comes off the board).
             let listingDone = false;
             try {
                 success = conservingTransaction(() => {
                     const memo = `Deferred wage claim payout for ${claim.post_id || 'keeper work'}`;
-                    const txn = transfer(enterprisePubkey, claim.keeper_pubkey, claim.amount, memo, 'escrow', false);
+                    const txn = transfer(enterprisePubkey, claim.keeper_pubkey, claim.amount_c, memo, 'escrow', false);
                     if (!txn) return false;
 
-                    db.prepare('UPDATE members SET earned_surplus = COALESCE(earned_surplus, 0) - ? WHERE public_key = ?')
-                        .run(claim.amount, enterprisePubkey);
+                    db.prepare('UPDATE members SET earned_surplus_c = COALESCE(earned_surplus_c, 0) - ? WHERE public_key = ?')
+                        .run(claim.amount_c, enterprisePubkey);
                     db.prepare("UPDATE deferred_wage_claims SET status = 'paid', paid_at = strftime('%Y-%m-%dT%H:%M:%fZ', 'now') WHERE id = ?")
                         .run(claim.id);
 
@@ -5901,16 +6164,18 @@ export function processDeferredWageClaims(enterprisePubkey: string): number {
                         const tx = db.prepare('SELECT status FROM marketplace_transactions WHERE id = ?').get(claim.transaction_id) as any;
                         if (tx?.status === 'completed') {
                             // Extra hours adjustment: base hold was already completed, increment credits by deferred diff
-                            db.prepare("UPDATE marketplace_transactions SET credits = credits + ?, completed_at = strftime('%Y-%m-%dT%H:%M:%fZ', 'now') WHERE id = ?")
-                                .run(claim.amount, claim.transaction_id);
+                            db.prepare("UPDATE marketplace_transactions SET amount_c = amount_c + ?, completed_at = strftime('%Y-%m-%dT%H:%M:%fZ', 'now') WHERE id = ?")
+                                .run(claim.amount_c, claim.transaction_id);
                         } else {
                             db.prepare("UPDATE marketplace_transactions SET status = 'completed', completed_at = strftime('%Y-%m-%dT%H:%M:%fZ', 'now') WHERE id = ? AND status != 'completed'")
                                 .run(claim.transaction_id);
                         }
                     }
                     if (claim.post_id) {
-                        // Not a repeatable or a lendable one: it stays on the board (engine/escrow.ts).
-                        listingDone = db.prepare("UPDATE posts SET status = 'completed', completed_at = strftime('%Y-%m-%dT%H:%M:%fZ', 'now') WHERE id = ? AND repeatable = 0 AND lendable = 0 AND status != 'completed'")
+                        // Not a repeatable or a lendable one: it stays on the board (engine/escrow.ts). Nor one priced for
+                        // each one: only its count says it is sold out (engine/per-item.ts settleItemDeal). Its take-up never
+                        // records a claim (escrow.ts offerHoldChecks), so a claim here is from before its seller priced it so.
+                        listingDone = db.prepare("UPDATE posts SET status = 'completed', completed_at = strftime('%Y-%m-%dT%H:%M:%fZ', 'now') WHERE id = ? AND repeatable = 0 AND lendable = 0 AND COALESCE(price_type, '') != 'each' AND status != 'completed'")
                             .run(claim.post_id).changes > 0;
                     }
                     return true;
@@ -5928,7 +6193,7 @@ export function processDeferredWageClaims(enterprisePubkey: string): number {
                         claimId: claim.id,
                         enterprise: enterprisePubkey,
                         keeper: claim.keeper_pubkey,
-                        amount: claim.amount,
+                        amount_c: claim.amount_c,
                     }, deferredWageRecipients(enterprisePubkey, claim.keeper_pubkey));
                 } catch { }
                 // deferred_wage_paid goes to its keeper and the enterprise's keepers only; every other socket hears the
@@ -5946,15 +6211,15 @@ export function processDeferredWageClaims(enterprisePubkey: string): number {
  * When balance exceeds ceiling, the excess sweeps to COMMONS_POOL via moveToCommons inside a conservingTransaction.
  */
 export function sweepEnterpriseCeiling(enterprisePubkey: string): number {
-    const row = db.prepare('SELECT working_capital_ceiling, is_treasury, earned_surplus FROM members WHERE public_key = ?').get(enterprisePubkey) as any;
-    if (row?.is_treasury === 1 && row.working_capital_ceiling !== null && row.working_capital_ceiling !== undefined) {
-        const ceiling = Number(row.working_capital_ceiling);
+    const row = db.prepare('SELECT working_capital_ceiling_c, is_treasury, earned_surplus_c FROM members WHERE public_key = ?').get(enterprisePubkey) as any;
+    if (row?.is_treasury === 1 && row.working_capital_ceiling_c !== null && row.working_capital_ceiling_c !== undefined) {
+        const ceiling = Number(row.working_capital_ceiling_c);
         if (ceiling >= 0) {
-            const { balance } = getBalance(enterprisePubkey);
-            const earnedSurplus = Math.max(0, Number(row.earned_surplus ?? 0));
+            const { balance_c: balance } = getBalance(enterprisePubkey);
+            const earnedSurplus = Math.max(0, Number(row.earned_surplus_c ?? 0));
             // THE SWEEP TAKES ONLY EARNED SURPLUS, NEVER GRANT MONEY (docs/the-commons.md §2.4 Rule 7).
             // sweepable = max(0, min(balance − working_capital_ceiling, earned_surplus))
-            const excess = Math.round(Math.max(0, Math.min(balance - ceiling, earnedSurplus)) * 100) / 100;
+            const excess = (Math.max(0, Math.min(balance - ceiling, earnedSurplus)));
             if (excess > 0) {
                 let sweptTxn: Transaction | null = null;
                 try {
@@ -5962,9 +6227,9 @@ export function sweepEnterpriseCeiling(enterprisePubkey: string): number {
                         const txn = moveToCommons(
                             enterprisePubkey,
                             excess,
-                            `Surplus swept to Commons above working capital ceiling (${ceiling} Beans)`
+                            `Surplus swept to Commons above working capital ceiling (${formatHundredths(ceiling, 'en')} Beans)`
                         );
-                        db.prepare('UPDATE members SET earned_surplus = MAX(0, COALESCE(earned_surplus, 0) - ?) WHERE public_key = ?')
+                        db.prepare('UPDATE members SET earned_surplus_c = MAX(0, COALESCE(earned_surplus_c, 0) - ?) WHERE public_key = ?')
                             .run(excess, enterprisePubkey);
                         return txn;
                     });
@@ -6020,13 +6285,13 @@ const forgetAtBatchEnd = (memberPubkey: string) => whenPostCommitBatchOver(() =>
  * all of them off. Writes only a shield that gets smaller.
  */
 function shrinkWaitingShield(memberPubkey: string, received: number): void {
-    const held = db.prepare(`SELECT id FROM names_debts WHERE repaying_pubkey = ? AND status = 'open' AND hardship_held > 0`).get(memberPubkey) as { id: string } | undefined;
+    const held = db.prepare(`SELECT id FROM names_debts WHERE repaying_pubkey = ? AND status = 'open' AND hardship_held_c > 0`).get(memberPubkey) as { id: string } | undefined;
     if (!held) return;
     const brought = (receivedWaiting.get(memberPubkey) ?? 0) + Math.max(0, received);
     receivedWaiting.set(memberPubkey, brought);
     forgetAtBatchEnd(memberPubkey);
-    const left = Math.max(0, getBalance(memberPubkey).balance - brought);
-    db.prepare('UPDATE names_debts SET hardship_held = ? WHERE id = ? AND hardship_held > ?').run(left, held.id, left);
+    const left = Math.max(0, getBalance(memberPubkey).balance_c - brought);
+    db.prepare('UPDATE names_debts SET hardship_held_c = ? WHERE id = ? AND hardship_held_c > ?').run(left, held.id, left);
 }
 
 export function sweepRepayment(memberPubkey: string, received = 0): number {
@@ -6035,31 +6300,31 @@ export function sweepRepayment(memberPubkey: string, received = 0): number {
         shrinkWaitingShield(memberPubkey, received);
         return 0;
     }
-    const { balance } = getBalance(memberPubkey);
+    const { balance_c: balance } = getBalance(memberPubkey);
     // Several payments to one member in one transaction run their sweeps one after another, after it commits: the first
     // already swept what the later ones brought, so a later one must not count that again as money it brought (it would
     // read the grant as spent and sweep it). Cleared when that batch of after-commit hooks is over (db.ts), never later.
     const ahead = sweptAhead.get(memberPubkey) ?? 0;
     const own = Math.max(0, received - ahead);
-    const shield = Math.max(0, Math.min(Number(debt.hardship_held) || 0, balance - own));
-    // Down to the cent, never up: rounding up would take a part of a cent below 0.
-    const amount = Math.floor(Math.max(0, Math.min(balance - shield, debt.amount - debt.repaid)) * 100 + 1e-9) / 100;
+    const shield = Math.max(0, Math.min(Number(debt.hardship_held_c) || 0, balance - own));
+    // Whole hundredths: never more than they hold above the shield, never more than is left on the debt.
+    const amount = Math.max(0, Math.min(balance - shield, Number(debt.amount_c) - Number(debt.repaid_c)));
     if (!(amount > 0)) return 0;
     try {
         conservingTransaction(() => {
             const txn = moveToCommons(memberPubkey, amount, 'Working off a debt to the Commons', { allowMemberDebit: true });
             if (!txn) throw new Error('the Commons refused the repayment');
             // The same `repaid` a payment made for the debt adds to (engine/names-debts.ts countDebtPayment): never past the amount.
-            const counted = db.prepare(`UPDATE names_debts SET repaid = ROUND(repaid + ?, 2) WHERE id = ? AND status = 'open' AND ROUND(repaid + ?, 2) <= amount`)
+            const counted = db.prepare(`UPDATE names_debts SET repaid_c = repaid_c + ? WHERE id = ? AND status = 'open' AND repaid_c + ? <= amount_c`)
                 .run(amount, debt.id, amount);
             if (counted.changes !== 1) throw new Error('the debt is no longer open, or less is left on it');
             // What is left of the grant: what was spent of it is gone from the shield.
-            db.prepare('UPDATE names_debts SET hardship_held = ? WHERE id = ?').run(shield, debt.id);
-            db.prepare(`UPDATE names_debts SET status = 'settled', settled_how = 'work_off', settled_by = 'node', settled_at = ?, settle_ref = ?, hardship_held = 0
-                        WHERE id = ? AND status = 'open' AND repaid >= amount`).run(new Date().toISOString(), txn.id, debt.id);
+            db.prepare('UPDATE names_debts SET hardship_held_c = ? WHERE id = ?').run(shield, debt.id);
+            db.prepare(`UPDATE names_debts SET status = 'settled', settled_how = 'work_off', settled_by = 'node', settled_at = ?, settle_ref = ?, hardship_held_c = 0
+                        WHERE id = ? AND status = 'open' AND repaid_c >= amount_c`).run(new Date().toISOString(), txn.id, debt.id);
         });
     } catch (err) {
-        console.error(`[NamesDebts] Failed to sweep ${amount} Beans of a repayment:`, err);
+        console.error(`[NamesDebts] Failed to sweep ${formatHundredths(amount, 'en')} Beans of a repayment:`, err);
         return 0;
     }
     const over = amount - own;
@@ -6069,7 +6334,7 @@ export function sweepRepayment(memberPubkey: string, received = 0): number {
         forgetAtBatchEnd(memberPubkey);
     }
     // To the member alone: who is working off a debt, and how much, is nobody else's business (debts are admins-only).
-    try { broadcast({ type: 'debt_repaid', publicKey: memberPubkey, amount }, [memberPubkey]); } catch { }
+    try { broadcast({ type: 'debt_repaid', publicKey: memberPubkey, amount_c: amount }, [memberPubkey]); } catch { }
     return amount;
 }
 
@@ -6083,7 +6348,7 @@ export function sweepRepayment(memberPubkey: string, received = 0): number {
  * The checks run before the payment's conservingTransaction (a refusal is no ledger rebuild); the id is written inside it.
  */
 export function payToCommons(memberPubkey: string, amount: unknown, debtId?: unknown, requestId?: unknown): PaidToCommons {
-    const request = moneyRequestOf(memberPubkey, PAY_COMMONS_ROUTE, requestId, { amount, debtId });
+    const request = moneyRequestOf(memberPubkey, PAY_COMMONS_ROUTE, requestId, { amount_c: amount, debtId });
     if (request) {
         const first = priorAnswer<PaidToCommons>(request);
         if (first) return first;
@@ -6092,25 +6357,25 @@ export function payToCommons(memberPubkey: string, amount: unknown, debtId?: unk
     if (!m || m.status !== 'active' || m.isTreasury || isVisitorKey(memberPubkey) || isSyntheticAccount(memberPubkey)) {
         throw Object.assign(new Error(word('Only an active member pays the Commons.')), { status: 403 });
     }
-    if (!isWholeCents(amount)) {
-        throw Object.assign(new Error(WHOLE_CENTS_ERROR), { status: 400 });
+    // Whole hundredths, at least one (the wire's amount_c): a float, a string, 0, a negative or the old `amount` (which
+    // leaves amount_c undefined) is refused as every money body is, 400 amount_c_required (money-body.ts).
+    if (!isHundredths(amount) || amount < 1) {
+        throw Object.assign(new Error(AMOUNT_C_REQUIRED_TEXT), { status: 400, code: AMOUNT_C_REQUIRED });
     }
-    // Within float noise of a cent (0.1 + 0.2): what is paid, stored and linked is that cent, never the noise.
-    const beans = Math.round(amount * 100) / 100;
+    const beans = amount;
     const debt = debtId === undefined || debtId === null ? null : assertPayableDebt(debtId, beans);
-    // The same test as ledger.moveToCommons's guard inside the transaction, on the raw balance (decay leaves fractions of a
-    // cent; getBalance's is rounded): a refusal is here, in plain words, never a rollback and a ledger rebuild.
-    const raw = ledger.getAccount(memberPubkey).balance;
+    // The same test as ledger.moveToCommons's guard inside the transaction: a refusal is here, in plain words, never a
+    // rollback and a ledger rebuild.
+    const raw = ledger.getAccount(memberPubkey).balance_c;
     if (raw - beans < 0) {
-        const held = Math.max(0, Math.floor(raw * 100) / 100);
-        throw Object.assign(new Error(tr('You hold {held} Beans: you can pay the Commons only what you hold.', { held })), { status: 409 });
+        throw Object.assign(new Error(tr('You hold {held} Beans: you can pay the Commons only what you hold.', { held: formatHundredths(Math.max(0, raw), 'en') })), { status: 409 });
     }
     const answer = conservingTransaction(() => {
         const t = moveToCommons(memberPubkey, beans, PAID_TO_COMMONS_MEMO, { allowMemberDebit: true, authSigner: memberPubkey });
         if (!t) throw Object.assign(new Error(word('The Commons refused the payment.')), { status: 409 });
         // Made for a debt: it pays that much off at once, and settles the debt when nothing is left.
         const leftAfter = debt ? countDebtPayment(debt.id, t.id, memberPubkey, beans) : undefined;
-        const paid: PaidToCommons = { transactionId: t.id, amount: t.amount, ...(debt ? { left: debt.left, leftAfter, settled: leftAfter === 0 } : {}) };
+        const paid: PaidToCommons = { transactionId: t.id, amount_c: t.amount_c, ...(debt ? { left_c: debt.left, leftAfter_c: leftAfter, settled: leftAfter === 0 } : {}) };
         if (request) recordAnswer(request, paid);
         return paid;
     });
@@ -6124,9 +6389,10 @@ export function payToCommons(memberPubkey: string, amount: unknown, debtId?: unk
  */
 export interface PaidToCommons {
     transactionId: string;
-    amount: number;
-    left?: number;
-    leftAfter?: number;
+    /** Whole hundredths, as every money field here. */
+    amount_c: number;
+    left_c?: number;
+    leftAfter_c?: number;
     settled?: boolean;
 }
 const PAY_COMMONS_ROUTE = 'POST /api/commons/pay';
@@ -6148,7 +6414,7 @@ export function pauseEnterprise(enterprisePubkey: string, actorPubkey: string): 
     pausedFloorSnapshot?: number;
     alreadyPaused?: boolean;
 } {
-    const member = db.prepare("SELECT is_treasury, paused, paused_at, paused_floor_snapshot, status FROM members WHERE public_key = ?").get(enterprisePubkey) as any;
+    const member = db.prepare("SELECT is_treasury, paused, paused_at, paused_floor_snapshot_c, status FROM members WHERE public_key = ?").get(enterprisePubkey) as any;
     if (!member || !member.is_treasury) throw new Error(word('Not an enterprise'));
     if (member.status === 'completed') throw new Error(word('Enterprise has wound up — account closed'));
     if (!canAdministerTreasury(actorPubkey, enterprisePubkey)) {
@@ -6160,7 +6426,7 @@ export function pauseEnterprise(enterprisePubkey: string, actorPubkey: string): 
             ok: true,
             paused: true,
             pausedAt: member.paused_at,
-            pausedFloorSnapshot: member.paused_floor_snapshot != null ? Number(member.paused_floor_snapshot) : undefined,
+            pausedFloorSnapshot: member.paused_floor_snapshot_c != null ? Number(member.paused_floor_snapshot_c) : undefined,
             alreadyPaused: true,
         };
     }
@@ -6172,7 +6438,7 @@ export function pauseEnterprise(enterprisePubkey: string, actorPubkey: string): 
     const now = new Date().toISOString();
     db.prepare(`
         UPDATE members
-        SET paused = 1, paused_at = ?, paused_by = ?, paused_floor_snapshot = ?
+        SET paused = 1, paused_at = ?, paused_by = ?, paused_floor_snapshot_c = ?
         WHERE public_key = ?
     `).run(now, actorPubkey, snapshot, enterprisePubkey);
 
@@ -6216,7 +6482,7 @@ export function resumeEnterprise(enterprisePubkey: string, actorPubkey: string):
 
     db.prepare(`
         UPDATE members
-        SET paused = 0, paused_at = NULL, paused_by = NULL, paused_floor_snapshot = NULL
+        SET paused = 0, paused_at = NULL, paused_by = NULL, paused_floor_snapshot_c = NULL
         WHERE public_key = ?
     `).run(enterprisePubkey);
 
@@ -6346,7 +6612,7 @@ export function initiateWindUp(enterprisePubkey: string, actorPubkey: string): {
         throw new Error(word('Only the lead keeper may initiate wind-up'));
     }
 
-    const currentBal = getBalance(enterprisePubkey).balance;
+    const currentBal = getBalance(enterprisePubkey).balance_c;
     if (currentBal < 0) {
         throw new Error(word('Cannot wind up an enterprise in deficit — debt must be resolved or written off first'));
     }
@@ -6460,7 +6726,7 @@ export function finaliseWindUp(enterprisePubkey: string, actorPubkey: string): {
         throw new Error(word('Cannot finalise wind-up before 7-day grace period has elapsed'));
     }
 
-    const currentBal = getBalance(enterprisePubkey).balance;
+    const currentBal = getBalance(enterprisePubkey).balance_c;
     if (currentBal < 0) {
         throw new Error(word('Cannot wind up an enterprise in deficit — debt must be resolved or written off first'));
     }
@@ -6486,7 +6752,7 @@ export function finaliseWindUp(enterprisePubkey: string, actorPubkey: string): {
     const now = new Date().toISOString();
 
     conservingTransaction(() => {
-        const bal = ledger.getAccount(enterprisePubkey).balance;
+        const bal = ledger.getAccount(enterprisePubkey).balance_c;
         if (bal > 0) {
             const swept = moveToCommons(enterprisePubkey, bal, `Final wind-up sweep from ${enterprisePubkey.slice(0, 8)}`, { authSigner: actorPubkey });
             if (!swept) throw new Error(word('Failed to sweep remaining balance to Commons'));
@@ -6521,8 +6787,7 @@ export function finaliseWindUp(enterprisePubkey: string, actorPubkey: string): {
         db.prepare(`
             UPDATE members
             SET status = 'completed', wind_up_finalised_at = ?,
-                legacy_credit_floor = NULL,
-                paused = 0, paused_at = NULL, paused_by = NULL, paused_floor_snapshot = NULL
+                paused = 0, paused_at = NULL, paused_by = NULL, paused_floor_snapshot_c = NULL
             WHERE public_key = ?
         `).run(now, enterprisePubkey);
         if (hadLocation) {
@@ -6564,8 +6829,8 @@ export interface EnterpriseLedgerEntry {
     id: string;
     timestamp: string;
     direction: 'income' | 'spend';
-    amount: number;
-    fee: number;
+    amount_c: number;
+    fee_c: number;
     netAmount: number;
     counterparty: string;
     counterpartyName: string;
@@ -6591,7 +6856,7 @@ export interface EnterpriseLedgerResponse {
         purpose: string | null;
         status: string;
         paused: boolean;
-        balance: number;
+        balance_c: number;
     };
     period: {
         since: string | null;
@@ -6615,7 +6880,7 @@ export function getEnterpriseLedger(
     if (!member) throw new Error(word('Not an enterprise'));
 
     const allTxns = db.prepare(`
-        SELECT id, from_pubkey, to_pubkey, amount, tax_fee, memo, timestamp, auth_signer
+        SELECT id, from_pubkey, to_pubkey, amount_c, fee_c, memo, timestamp, auth_signer
         FROM transactions
         WHERE from_pubkey = ? OR to_pubkey = ?
         ORDER BY timestamp ASC, rowid ASC
@@ -6655,11 +6920,11 @@ export function getEnterpriseLedger(
     for (const tx of allTxns) {
         const txTime = new Date(tx.timestamp).getTime();
         const isIncoming = tx.to_pubkey === enterprisePubkey;
-        const fee = Number(tx.tax_fee) || 0;
-        const gross = Number(tx.amount) || 0;
+        const fee = Number(tx.fee_c) || 0;
+        const gross = Number(tx.amount_c) || 0;
         const netAmount = isIncoming ? (gross - fee) : -gross;
 
-        running = Math.round((running + netAmount) * 100) / 100;
+        running = ((running + netAmount));
 
         const inPeriod = (!sinceTime || txTime >= sinceTime) && (!untilTime || txTime <= untilTime);
 
@@ -6680,9 +6945,9 @@ export function getEnterpriseLedger(
                 id: tx.id,
                 timestamp: tx.timestamp,
                 direction: isIncoming ? 'income' : 'spend',
-                amount: gross,
-                fee,
-                netAmount: Math.round(netAmount * 100) / 100,
+                amount_c: gross,
+                fee_c: fee,
+                netAmount: netAmount,
                 counterparty,
                 counterpartyName: resolveName(counterparty),
                 memo: tx.memo || '',
@@ -6698,7 +6963,7 @@ export function getEnterpriseLedger(
         periodEndingBalance = startingBalance;
     }
 
-    const currentBal = getBalance(enterprisePubkey).balance;
+    const currentBal = getBalance(enterprisePubkey).balance_c;
     const entries = opts?.limit ? filteredEntries.slice(-opts.limit) : filteredEntries;
 
     return {
@@ -6708,18 +6973,18 @@ export function getEnterpriseLedger(
             purpose: member.purpose ?? null,
             status: member.status ?? 'active',
             paused: member.paused === 1,
-            balance: currentBal,
+            balance_c: currentBal,
         },
         period: {
             since: opts?.since ?? null,
             until: opts?.until ?? null,
         },
         summary: {
-            totalIncome: Math.round(periodIncome * 100) / 100,
-            totalSpend: Math.round(periodSpend * 100) / 100,
-            netChange: Math.round((periodEndingBalance - startingBalance) * 100) / 100,
-            startingBalance: Math.round(startingBalance * 100) / 100,
-            endingBalance: Math.round(periodEndingBalance * 100) / 100,
+            totalIncome: periodIncome,
+            totalSpend: periodSpend,
+            netChange: ((periodEndingBalance - startingBalance)),
+            startingBalance: startingBalance,
+            endingBalance: periodEndingBalance,
             transactionCount: filteredEntries.length,
         },
         entries,
@@ -6776,7 +7041,7 @@ function getEscrowCb() {
         injectSystemMessage,
         dispatchPushNotification,
         getBalance,
-        floorLockedError,
+        assertCanSpend,
         SystemMessageType,
         canOperateTreasury,
         conservingTransaction,
@@ -6793,7 +7058,7 @@ export function requestPost(postId: string, requesterPublicKey: string, hours?: 
     return requestPostEngine(getEscrowCb(), postId, requesterPublicKey, hours);
 }
 
-export function approvePostRequest(transactionId: string, authorPublicKey: string, opts?: { authSigner?: string }): MarketplaceTransaction | null {
+export function approvePostRequest(transactionId: string, authorPublicKey: string, opts?: { authSigner?: string; standing?: StandingStart }): MarketplaceTransaction | null {
     assertLedgerWritable();
     return approvePostRequestEngine(getEscrowCb(), transactionId, authorPublicKey, opts);
 }
@@ -6808,7 +7073,7 @@ export function cancelPostRequest(transactionId: string, requesterPublicKey: str
     return cancelPostRequestEngine(getEscrowCb(), transactionId, requesterPublicKey);
 }
 
-export function acceptPost(postId: string, buyerPublicKey: string, hours?: number, opts?: { authSigner?: string }): MarketplaceTransaction {
+export function acceptPost(postId: string, buyerPublicKey: string, hours?: number, opts?: { authSigner?: string; standing?: StandingStart; item?: ItemTakeUpIn }): MarketplaceTransaction {
     assertLedgerWritable();
     return acceptPostEngine(getEscrowCb(), postId, buyerPublicKey, hours, opts);
 }
@@ -6825,6 +7090,67 @@ export function completePostTransaction(transactionId: string, confirmerPublicKe
 export function cancelPostTransaction(transactionId: string, cancellerPublicKey: string): MarketplaceTransaction | null {
     assertLedgerWritable();
     return cancelPostTransactionEngine(getEscrowCb(), transactionId, cancellerPublicKey);
+}
+
+// A standing deal's Stop and Extend (engine/standing-deals.ts): each writes the arrangement that bounds the node's payments,
+// so each refuses on a standby first, as every step of a trade does.
+export function stopStandingDeal(id: string, actor: string): Record<string, unknown> {
+    assertLedgerWritable();
+    return stopStandingDealEngine(getEscrowCb(), id, actor);
+}
+
+export function extendStandingDeal(id: string, actor: string, standing: StandingStart): Record<string, unknown> {
+    assertLedgerWritable();
+    return extendStandingDealEngine(getEscrowCb(), id, actor, standing);
+}
+
+/**
+ * The node's own primitives for a short week's steps, which may pay a short period at once (engine/standing-deals.ts
+ * payNowIfShort), as the after-commit hook's: a suite's wrap and pinned clock apply to them too (setStandingHookForTests).
+ */
+function standingStepHooks(): StandingHooks {
+    const hooks: StandingHooks = { ...getEscrowCb(), clearEnterpriseFloorCache };
+    return standingHookWrap ? standingHookWrap(hooks) : hooks;
+}
+const standingStepNow = (): number => (standingHookNow ? standingHookNow() : Date.now());
+
+// A short week (engine/standing-deals.ts; DESIGN-getting-paid-fable §3): a period lowered or an ask to, its answer and its
+// take-back. Each writes what a period costs, so each refuses on a standby first; a lowering or a yes in the grace pays.
+export function lowerStandingPeriod(id: string, actor: string, body: StandingLowerBody): Record<string, unknown> {
+    assertLedgerWritable();
+    return lowerStandingPeriodEngine(standingStepHooks(), id, actor, body, standingStepNow());
+}
+
+export function answerStandingAsk(id: string, changeId: string, actor: string, yes: unknown): Record<string, unknown> {
+    assertLedgerWritable();
+    return answerStandingAskEngine(standingStepHooks(), id, changeId, actor, yes, standingStepNow());
+}
+
+export function withdrawStandingAsk(id: string, changeId: string, actor: string): Record<string, unknown> {
+    assertLedgerWritable();
+    return withdrawStandingAskEngine(standingStepHooks(), id, changeId, actor);
+}
+
+// Bills (engine/bills.ts; DESIGN-getting-paid-fable §4): a request to pay, never a payment, each step with this node's escrow
+// callbacks. Paying one is a transfer(); sending, declining and withdrawing write the bill alone.
+export function sendBill(signer: string, body: BillSend): BillView {
+    return sendBillEngine(getEscrowCb(), signer, body);
+}
+export function payBill(payer: string, billId: string, requestId?: unknown): PaidBill {
+    return payBillEngine(getEscrowCb(), payer, billId, requestId);
+}
+export function declineBill(payer: string, billId: string): BillView {
+    return declineBillEngine(payer, billId);
+}
+export function withdrawBill(signer: string, billId: string): BillView {
+    return withdrawBillEngine(getEscrowCb(), signer, billId);
+}
+export function listBills(signer: string, enterprise?: unknown): { toPay: BillView[]; sent: BillView[] } {
+    return listBillsEngine(getEscrowCb(), signer, enterprise);
+}
+/** A report filed on a bill: it is declined, names the report, and three reporters within 7 days hold its sender's bills. */
+export function noteBillReported(bill: BillRow, reportId: string): void {
+    billReportedEngine(getEscrowCb(), bill, reportId);
 }
 
 export type { EscrowDisputeAction };
@@ -6844,7 +7170,7 @@ export function resolveEscrowDispute(
 export interface EscrowDisputeContext {
     id: string;
     postId: string;
-    credits: number;
+    amount_c: number;
     hours?: number;
     status: string;
     createdAt: string;
@@ -6868,7 +7194,7 @@ export interface EscrowDisputeContext {
         type: string;
         category: string;
         priceType: string;
-        credits: number;
+        price_c: number;
         authorPubkey: string;
         photos: string[];
     } | null;
@@ -6952,7 +7278,7 @@ function mapDisputeRow(r: any): EscrowDisputeContext {
     return {
         id: r.id,
         postId: r.post_id,
-        credits: r.credits,
+        amount_c: r.amount_c,
         hours: r.hours ?? undefined,
         status: r.status,
         createdAt: r.created_at,
@@ -6976,7 +7302,7 @@ function mapDisputeRow(r: any): EscrowDisputeContext {
             type: r.post_type || 'offer',
             category: r.post_category || 'general',
             priceType: r.post_price_type || 'fixed',
-            credits: r.post_credits ?? r.credits,
+            price_c: r.post_price_c ?? r.amount_c,
             authorPubkey: r.post_author_pubkey || r.seller_pubkey,
             photos
         } : null,
@@ -7006,7 +7332,7 @@ export function getEscrowDisputes(minDays = 7, limit = 50, offset = 0, status: '
                p.type AS post_type,
                p.category AS post_category,
                p.price_type AS post_price_type,
-               p.credits AS post_credits,
+               p.price_c AS post_price_c,
                p.author_pubkey AS post_author_pubkey,
                p.audience_scope AS post_audience_scope,
                buyer.callsign AS buyer_callsign,
@@ -7055,7 +7381,7 @@ export function getEscrowDispute(transactionId: string): EscrowDisputeContext | 
                p.type AS post_type,
                p.category AS post_category,
                p.price_type AS post_price_type,
-               p.credits AS post_credits,
+               p.price_c AS post_price_c,
                p.author_pubkey AS post_author_pubkey,
                p.audience_scope AS post_audience_scope,
                buyer.callsign AS buyer_callsign,
@@ -7093,13 +7419,15 @@ export function getMarketplaceTransactions(publicKey: string, filter?: { status?
 
 // ===================== COMMUNITY INFO =====================
 
-type CommunityInfo = { memberCount: number; postCount: number; transactionCount: number; commonsBalance: number; currency: { type: string, value: string }; profile: NodeProfile; features: NodeFeatures & { door: Door } };
+type CommunityInfo = { memberCount: number; postCount: number; transactionCount: number; commonsBalance_c: number; currency: { type: string, value: string }; profile: NodeProfile; features: NodeFeatures & { door: Door; contacts: boolean } };
 
 interface CommunityCounts { memberCount: number; postCount: number; transactionCount: number }
 
 function countCommunity(): CommunityCounts {
     return {
-        memberCount: (db.prepare("SELECT COUNT(*) as c FROM members WHERE status != 'pruned'").get() as any).c,
+        // A retired empty duplicate is no member to count (engine/retire-duplicate.ts).
+        memberCount: (db.prepare(`SELECT COUNT(*) as c FROM members WHERE status != 'pruned'
+            AND NOT (status = 'disabled' AND public_key IN (SELECT member_pubkey FROM retired_accounts))`).get() as any).c,
         postCount: getActivePostCount(),
         transactionCount: (db.prepare("SELECT COUNT(*) as c FROM transactions").get() as any).c,
     };
@@ -7138,10 +7466,11 @@ function communityInfoWith(counts: CommunityCounts, publicKey?: string): Communi
     const { memberCount, postCount } = counts;
     // profile + features are additive: the apps read them to know what this node does; older apps ignore them.
     return {
-        memberCount, postCount, transactionCount: txCount, commonsBalance: Math.round(COMMONS_BALANCE * 100) / 100,
+        memberCount, postCount, transactionCount: txCount, commonsBalance_c: COMMONS_BALANCE,
         currency: { type: config.currencyType || 'image', value: config.currencyValue || 'bean' },
-        // `door` (config/door.ts) last, so older apps ignore it: who may invite here.
-        profile: getNodeProfile(), features: { ...getNodeFeatures(), door: getDoor() },
+        // `contacts` (config/contact-copies.ts): whether members' locked contact lists are kept here. `door` (config/door.ts)
+        // last, so older apps ignore it: who may invite here.
+        profile: getNodeProfile(), features: { ...getNodeFeatures(), contacts: keepsContactCopies(), door: getDoor() },
     };
 }
 
@@ -7156,6 +7485,30 @@ export function getCommunityInfo(publicKey?: string): CommunityInfo {
  */
 export function getPublicCommunityInfo(publicKey?: string): CommunityInfo {
     return communityInfoWith(communityCountsCached(), publicKey);
+}
+
+/**
+ * What a reader who is not a member here is told of the community's size, activity and running (security inventory
+ * 17 Nov 2026, risk 10): its exact member, listing and trade counts only with the owners' "Share Member Count" on
+ * (`publishMembers`), and its activity over 7 and 30 days and the host watchdog's report only with "Share Node Health &
+ * Version" on (`publishHealth`). A reader who reads as a member (readsAsMember: a verified signer, not suspended, not a
+ * visitor's row) is told all of it, whatever the switches say. Every public answer that carries one of them asks this:
+ * GET /api/community/info, /api/community/health, /api/node/info and the /ws greeting.
+ */
+export function publicFiguresShownTo(reader: string | null | undefined): { counts: boolean; health: boolean } {
+    if (readsAsMember(reader)) return { counts: true, health: true };
+    const config = getNodeConfig();
+    return { counts: config.publishMembers !== false, health: config.publishHealth !== false };
+}
+
+/** The node-wide counts a CommunityInfo carries, left out where `shown.counts` is false (publicFiguresShownTo). */
+export function communityInfoShown<T extends Partial<CommunityCounts>>(info: T, shown: { counts: boolean }): T {
+    if (shown.counts) return info;
+    const out = { ...info };
+    delete out.memberCount;
+    delete out.postCount;
+    delete out.transactionCount;
+    return out;
 }
 
 /**
@@ -7183,7 +7536,7 @@ export function createConversation(type: 'dm', participants: string[], createdBy
     return createConversationEngine(getMessagingCb(), type, participants, createdBy, name, beforeWrite, opts);
 }
 
-export function sendMessage(conversationId: string, authorPubkey: string, ciphertext: string, nonce: string, type: 'text' | 'image' = 'text', attachment?: { data: string; nonce: string; mime?: string }, metadata?: string, clientId?: string, beforeStore?: (stored: { ciphertext: string; metadata?: string }) => void): Message | null {
+export function sendMessage(conversationId: string, authorPubkey: string, ciphertext: string, nonce: string, type: 'text' | 'image' | 'voice' = 'text', attachment?: { data: string; nonce: string; mime?: string }, metadata?: string, clientId?: string, beforeStore?: (stored: { ciphertext: string; metadata?: string }) => void): Message | null {
     return sendMessageEngine(getMessagingCb(), conversationId, authorPubkey, ciphertext, nonce, type, attachment, metadata, clientId, { beforeStore });
 }
 
@@ -7218,7 +7571,108 @@ export function getConversation(id: string): Conversation | undefined {
 }
 
 export function markConversationRead(pubkey: string, conversationId: string): void {
-    return markConversationReadEngine(pubkey, conversationId);
+    markConversationReadEngine(pubkey, conversationId);
+    // Opening a chat takes its notices off the bell, on every app the member has open.
+    markBellNoticesSeenWhere(pubkey, 'conversationId', [conversationId]);
+}
+
+/**
+ * One of the bell's socket events (@beanpool/core notice-bell.ts BELL_EVENTS) to the member's own sockets, found by the
+ * socket index's key (an announcement to every member is one lookup each, never every socket per member), and only those
+ * whose app said it reads them (`bell=1` on its connect, https-server.ts `_bell`): an app from before them takes any event
+ * it doesn't know for a doorbell, and an old phone runs a full sync for each. Never a visitor's socket. Never throws.
+ */
+function tellBell(pubkey: string, event: { type: string } & Record<string, unknown>): void {
+    try {
+        const msg = JSON.stringify(event);
+        for (const ws of wsClients.reachable([pubkey], null, 0)) {
+            if (!ws._bell || ws._visitor || ws._memberPubkey !== pubkey) continue;
+            try { ws.send(msg); } catch { wsClients.delete(ws); }
+        }
+    } catch { /* the app's next read catches up */ }
+}
+
+/**
+ * The forum's doorbells (engine/forum-notices.ts, slice F5; design §9): to these members' sockets, or with `to` null to every
+ * member's, and only those whose app said it reads them (`forum=1` on its connect, https-server.ts `_forum`): an app from
+ * before them takes any event it doesn't know for a doorbell, and an old phone runs a full sync for each. Never a visitor's
+ * socket, nor one that doesn't read as a member's (a paused member reads no forum). The event names a topic at most, never
+ * words. Never throws.
+ */
+function tellForumSockets(to: readonly string[] | null, event: { type: string } & Record<string, unknown>): void {
+    try {
+        const msg = JSON.stringify(event);
+        const keys = to ? new Set(to) : null;
+        for (const ws of keys ? wsClients.reachable([...keys], null, 0) : wsClients) {
+            if (!ws._forum || ws._visitor || !ws._memberFeed || !ws._memberPubkey || (keys && !keys.has(ws._memberPubkey))) continue;
+            try { ws.send(msg); } catch { wsClients.delete(ws); }
+        }
+    } catch { /* the app's next read catches up */ }
+}
+
+/** The bell rows opening a forum topic takes off (POST /api/forum/topics/:id/read): the forum's own kinds that name a topic. */
+const FORUM_TOPIC_READ_KINDS: readonly PushNoticeKind[] = ['forum.reply', 'forum.mention', 'forum.first-look-answer'];
+
+/**
+ * What the forum's notices go out by (engine/forum-notices.ts): the dispatcher, the bell's own event for a row a reply folded
+ * into (its id again: the apps read their list anew), a bell mark when a member opens a topic, and the forum's doorbells.
+ */
+const forumNoticeCallbacks = {
+    deliverPushNotices: (...args: Parameters<typeof deliverPushNotices>) => deliverPushNotices(...args),
+    bellRowChanged: (pubkey: string, id: string, kind: PushNoticeKind) => tellBell(pubkey, { type: 'push_notice', id, kind }),
+    // Only the forum's own rows for the topic (a reply's fold, a mention, a first look's answer), never a moderation notice
+    // that names it; and through afterBellMark, so a first look's answer (a kept notice) is marked with its kept copy and the
+    // web app never shows that alert again after the topic was opened.
+    bellSeenWhere: (pubkey: string, topicId: string) =>
+        afterBellMark(pubkey, markPushNoticesSeenWhere(pubkey, 'topicId', [topicId], undefined, FORUM_TOPIC_READ_KINDS)),
+    tellForum: tellForumSockets,
+};
+export function forumNoticeCb(): typeof forumNoticeCallbacks {
+    return forumNoticeCallbacks;
+}
+
+/** The bell's marks told to the member's own sockets, so every open app's count follows. */
+function toldBellSeen(pubkey: string, ids: string[]): string[] {
+    if (ids.length > 0) tellBell(pubkey, { type: 'push_notices_seen', ids });
+    return ids;
+}
+
+/**
+ * A member takes these of their own notices off the bell (a tap on the row or on its ✕: POST /api/notices/push/seen; a tap on
+ * its phone notification: GET /api/notices/push/:id). A kept notice's row marks its alert's kept copy too (engine/kept-notices.ts
+ * keptNoticeDetails), so the web app never shows that alert after.
+ */
+export function markBellNoticesSeen(pubkey: string, ids: readonly string[]): string[] {
+    return afterBellMark(pubkey, markPushNoticesSeen(pubkey, ids));
+}
+
+/**
+ * Rows another member's act took off this member's bell (a voucher's Ask for more answered by a budget change:
+ * engine/vouchers.ts clearAskNotices marks them in its transaction): their open apps hear which, as for their own mark.
+ */
+export function tellBellSeen(pubkey: string, ids: readonly string[]): void {
+    toldBellSeen(pubkey, [...ids]);
+}
+
+/** Rows just marked: each kept alert's copy is marked with its row, and the member's sockets hear which. */
+function afterBellMark(pubkey: string, marked: string[]): string[] {
+    const kept = keptNoticeIdsOf(pubkey, marked);
+    if (kept.length > 0) markKeptNoticesSeen(pubkey, kept);
+    return toldBellSeen(pubkey, marked);
+}
+
+/**
+ * "Clear all" (POST /api/notices/push/seen { all: true }): every notice of the member's own off the bell at once, and each
+ * kept alert's copy with it, as a tap on a row does. Their sockets hear which, so every open app's count follows.
+ */
+export function markAllBellNoticesSeen(pubkey: string): string[] {
+    return afterBellMark(pubkey, markAllPushNoticesSeen(pubkey));
+}
+
+/** The member opened the thing these notices are about (a chat; a kept alert acknowledged): off the bell. A forum topic
+ *  opened goes by forumNoticeCallbacks.bellSeenWhere, which marks the forum's own kinds only. */
+export function markBellNoticesSeenWhere(pubkey: string, field: 'conversationId' | 'noticeId', values: readonly string[]): string[] {
+    return toldBellSeen(pubkey, markPushNoticesSeenWhere(pubkey, field, values));
 }
 
 export function getUnreadCounts(pubkey: string): Record<string, number> {
@@ -7226,9 +7680,10 @@ export function getUnreadCounts(pubkey: string): Record<string, number> {
 }
 
 /**
- * A member's unread counts over the chats their conversation list shows: an event's chat is left out while the event
- * is hidden from them by reports (G3, chatHiddenFrom). GET /api/messages/conversations and the badge every push
- * carries both read this, so the number on the app icon is always one the member can open and clear.
+ * A member's unread counts over the chats their conversation list shows (engine/event-thread.ts chatListedFor): an event's
+ * chat is left out while the event is hidden from them by reports (G3), while nobody has posted in it, and when they are
+ * not one of its readers (Marty, 16 Nov 2026). GET /api/messages/conversations and the badge every push carries both read
+ * this, so the number on the app icon is always one the member can open and clear.
  */
 export function getListedUnreadCounts(pubkey: string): Record<string, number> {
     return Object.fromEntries(listedUnreadChats(pubkey).map(c => [c.id, c.unread]));
@@ -7243,7 +7698,7 @@ function listedUnreadChats(pubkey: string): { id: string; type: string; unread: 
     for (const [id, unread] of Object.entries(getUnreadCounts(pubkey))) {
         if (held.has(id)) continue;
         const type = (typeOf.get(id) as { type: string } | undefined)?.type ?? '';
-        if (!chatHiddenFrom({ id, type }, pubkey)) chats.push({ id, type, unread });
+        if (chatListedFor({ id, type }, pubkey)) chats.push({ id, type, unread });
     }
     return chats;
 }
@@ -7267,6 +7722,9 @@ export function getUnreadAnswer(pubkey: string): UnreadAnswer {
         unread: chats.reduce((sum, chat) => sum + chat.unread, 0),
         alerts: getMemberPreference(pubkey, 'notify_chat') === 'false' ? 0 : linesPushedAbout(pubkey, chats, now),
         requests: countRequestsWaitingFor(pubkey, now),
+        // The number of the member's locked contacts list kept here, or null (engine/contact-copies.ts): a phone's rounds
+        // learn from it whether this community's copy is behind or ahead, with no extra request (contacts design §4.4).
+        contacts: contactCopySeqOf(pubkey),
         asOf: new Date(now).toISOString(),
     };
 }
@@ -7461,17 +7919,17 @@ export const REPORTS_PER_REPORTER_PER_HOUR = 10;
  * or null. A second report on the same thing adds nothing an operator does not already have. A report of one group chat
  * message keeps its own rule (engine/group-chat-report.ts groupLineReportOnFile) and is never this one.
  */
-export function findPendingReport(reporterPubkey: string, targetPubkey: string, targetPostId?: string, targetPulseItemId?: string): AbuseReport | null {
+export function findPendingReport(reporterPubkey: string, targetPubkey: string, targetPostId?: string, targetPulseItemId?: string, targetForumPostId?: string): AbuseReport | null {
     const row = db.prepare(
         `SELECT id, reporter_pubkey, target_pubkey, target_post_id, target_pulse_item_id, reason, created_at
            FROM abuse_reports
           WHERE reporter_pubkey = ? AND target_pubkey = ?
-            AND target_post_id IS ? AND target_pulse_item_id IS ?
+            AND target_post_id IS ? AND target_pulse_item_id IS ? AND target_forum_post_id IS ?
             -- A report of a member's group chat message is its own (engine/group-chat-report.ts), not one of the member.
             AND target_message_id IS NULL
             AND (status = 'pending' OR status IS NULL)
           ORDER BY created_at ASC LIMIT 1`
-    ).get(reporterPubkey, targetPubkey, targetPostId || null, targetPulseItemId || null) as any;
+    ).get(reporterPubkey, targetPubkey, targetPostId || null, targetPulseItemId || null, targetForumPostId || null) as any;
     if (!row) return null;
     return {
         id: row.id, reporterPubkey: row.reporter_pubkey, targetPubkey: row.target_pubkey,
@@ -7518,23 +7976,25 @@ export function liftRequestsLimit(pubkey: string): boolean {
     return liftRequestLimit(moderationNoticeCb, pubkey);
 }
 
-export function submitReport(reporterPubkey: string, targetPubkey: string, reason: string, targetPostId?: string, targetPulseItemId?: string): AbuseReport | null {
+export function submitReport(reporterPubkey: string, targetPubkey: string, reason: string, targetPostId?: string, targetPulseItemId?: string, targetForumPostId?: string): AbuseReport | null {
     // A member of this node, not just a row: a pruned account, or a re-keyed phone's old key, reports nobody.
     if (!isNodeMember(reporterPubkey) || reporterPubkey === targetPubkey) return null;
-    const existing = findPendingReport(reporterPubkey, targetPubkey, targetPostId, targetPulseItemId);
+    const existing = findPendingReport(reporterPubkey, targetPubkey, targetPostId, targetPulseItemId, targetForumPostId);
     if (existing) return existing;
     const safeReason = typeof reason === 'string' ? reason.slice(0, 500) : String(reason ?? '').slice(0, 500);
     const id = crypto.randomUUID();
     const createdAt = new Date().toISOString();
     // A report of a person who wrote to them as a request counts towards clearing their requests (engine/request-limits.ts):
-    // it is how both apps report one whose line is gone. A report of a post or a Pulse item is about that, not a request.
-    const request = targetPostId || targetPulseItemId ? null : requestReceived(reporterPubkey, targetPubkey, false);
-    db.prepare(`INSERT INTO abuse_reports (id, reporter_pubkey, target_pubkey, target_post_id, target_pulse_item_id, reason, created_at, request_conversation_id) VALUES (?, ?, ?, ?, ?, ?, ?, ?)`).run(id, reporterPubkey, targetPubkey, targetPostId || null, targetPulseItemId || null, safeReason, createdAt, request);
-    // On the global profile, enough established reporters hide the post until a moderator looks (G3). A report of
-    // a member or a Pulse item never hides anything.
+    // it is how both apps report one whose line is gone. A report of a post, a Pulse item or a forum post is about that.
+    const request = targetPostId || targetPulseItemId || targetForumPostId ? null : requestReceived(reporterPubkey, targetPubkey, false);
+    db.prepare(`INSERT INTO abuse_reports (id, reporter_pubkey, target_pubkey, target_post_id, target_pulse_item_id, reason, created_at, request_conversation_id, target_forum_post_id)
+                VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)`).run(id, reporterPubkey, targetPubkey, targetPostId || null, targetPulseItemId || null, safeReason, createdAt, request, targetForumPostId || null);
+    // On the global profile, enough established reporters hide the post until a moderator looks (G3), a forum post too
+    // (engine/forum-moderation.ts, slice F2). A report of a member or a Pulse item never hides anything.
     if (targetPostId && !targetPulseItemId) evaluateAutoHide(moderationNoticeCb, targetPostId);
+    if (targetForumPostId) evaluateForumAutoHide(moderationNoticeCb, targetForumPostId);
     if (request) evaluateRequestReports(moderationNoticeCb, targetPubkey);
-    return { id, reporterPubkey, targetPubkey, targetPostId, targetPulseItemId, reason: safeReason, createdAt, status: 'pending' };
+    return { id, reporterPubkey, targetPubkey, targetPostId, targetPulseItemId, ...(targetForumPostId ? { targetForumPostId } : {}), reason: safeReason, createdAt, status: 'pending' };
 }
 
 /**
@@ -7557,18 +8017,19 @@ export function getReportablePulseItemOwner(itemId: string): string | null {
     return row?.owner_pubkey ?? null;
 }
 
-/** The databases that have report_is_child_safety() (a test may open more than one in a process). */
-const childSafetyFnOn = new WeakSet<object>();
+/** How a DM line report's disclosure begins, as submitDmLineReport writes it: {"kind":"dm-line" then , or }. */
+const DM_LINE_DISCLOSURE_HEAD = JSON.stringify({ kind: DM_LINE_DISCLOSURE_KIND }).slice(0, -1);
+// A line from another community (engine/relay-complaint.ts submitOutsideLineReport), read from its disclosure's first
+// characters as a direct line's is; a complaint from another community by its reporter, `community:<home>` (receiveComplaint).
+const OUTSIDE_LINE_HEAD = '{"kind":"outside-line",';
+const COMPLAINT_REPORTER = 'community:';
 
 export function getReports(statusFilter?: string, limit?: number, offset?: number): { reports: AbuseReport[]; total: number; pendingCount: number } {
     // Open child-safety reports first, read as the alerts read them, in SQL so a page of the queue holds the right ones
     // (the alert says "look at it first, in the Manager's Reports queue": the follow-up to #1895). Once handled, one takes
     // its date's place, so "All" never keeps a dismissed one (a false positive among them) above open ordinary reports
     // (director, 14 Oct, on the review of #1912). It stays marked (childSafety) wherever it is listed.
-    if (!childSafetyFnOn.has(db)) {
-        db.function('report_is_child_safety', { deterministic: true }, (reason: unknown) => (reportKind(reason) === 'child safety' ? 1 : 0));
-        childSafetyFnOn.add(db);
-    }
+    ensureChildSafetyFn();
     let whereClause = '';
     const params: any[] = [];
 
@@ -7586,18 +8047,26 @@ export function getReports(statusFilter?: string, limit?: number, offset?: numbe
 
     const pendingCount = (db.prepare("SELECT COUNT(*) as c FROM abuse_reports WHERE status = 'pending' OR status IS NULL").get() as any)?.c || 0;
 
+    // The report's own columns by name, never ar.*: a DM line's report keeps what its reporter handed over in disclosure, up
+    // to ~1.25 MB with a voice part (engine/dm-line-report.ts), and the queue reads none of it. Its kind is read from the
+    // disclosure's first characters, never by parsing the whole of it: a DM line's is written {"kind":"dm-line",...}
+    // (submitDmLineReport), a group line's {"epoch":...} (group-chat-report.ts), a poll line's {"kind":"poll-answer",...}.
     let querySql = `
-        SELECT ar.*, 
+        SELECT ar.id, ar.reporter_pubkey, ar.target_pubkey, ar.target_post_id, ar.target_pulse_item_id, ar.reason, ar.status,
+               ar.created_at, ar.target_message_id, ar.target_forum_post_id,
                mr.callsign as reporter_callsign, 
                mt.callsign as target_callsign,
                p.title as post_title, substr(p.description, 1, 500) as post_description,
                p.id as post_row_id, p.active as post_active, p.status as post_status,
-               p.hidden_by_reports_at as post_hidden_at, p.created_via as post_created_via,
+               p.hidden_by_reports_at as post_hidden_at, p.removed_by_moderator_at as post_removed_by_moderator_at, p.created_via as post_created_via,
                mp.callsign as post_author_callsign, p.author_pubkey as post_author_pubkey,
                pi.title as pulse_title, pi.platform as pulse_platform, pi.url as pulse_url,
                pi.deleted_at as pulse_deleted_at, pi.owner_pubkey as pulse_owner_pubkey, mpi.callsign as pulse_owner_callsign,
                gm.conversation_id as gm_group_id, gm.type as gm_type, gg.name as gm_group_name,
-               CASE WHEN json_valid(ar.disclosure) THEN json_extract(ar.disclosure, '$.kind') END as disclosure_kind
+               CASE WHEN substr(ar.disclosure, 1, ${DM_LINE_DISCLOSURE_HEAD.length + 1}) IN ('${DM_LINE_DISCLOSURE_HEAD},', '${DM_LINE_DISCLOSURE_HEAD}}')
+                    THEN '${DM_LINE_DISCLOSURE_KIND}'
+                    WHEN substr(ar.disclosure, 1, ${OUTSIDE_LINE_HEAD.length}) = '${OUTSIDE_LINE_HEAD}' THEN 'outside-line' END as disclosure_kind,
+               ar.target_home
         FROM abuse_reports ar
         LEFT JOIN members mr ON ar.reporter_pubkey = mr.public_key
         LEFT JOIN members mt ON ar.target_pubkey = mt.public_key
@@ -7625,23 +8094,39 @@ export function getReports(statusFilter?: string, limit?: number, offset?: numbe
     }
 
     const rows = db.prepare(querySql).all(...queryParams) as any[];
-    const reports = rows.map(r => ({ 
+    // A report on a bill keeps its reporter's reason alone (routes/community.ts POST /api/reports): the queue reads what each
+    // bill it was filed on was for, and how much, after it. Marked and sorted on the reason kept, the reporter's, never on a
+    // bill's words (engine/bills.ts billReportReason).
+    const billsOf = billsReportedIn(rows.map((r) => r.id));
+    const reports = rows.map(r => {
+        const outside = r.disclosure_kind === 'outside-line';
+        const complaint = typeof r.reporter_pubkey === 'string' && r.reporter_pubkey.startsWith(COMPLAINT_REPORTER)
+            ? { from: r.reporter_pubkey.slice(COMPLAINT_REPORTER.length) } : null;
+        const forumPost = r.target_forum_post_id ? reportedForumPost(r.target_forum_post_id) : null;
+        // A group chat line's report names its author as the chat serves the line (group-thread.ts groupLineAuthorName): a
+        // member by name, a guest of that group in any state by core's guest line, never "@" and a short key for a guest.
+        const groupLine = !!r.target_message_id && !r.disclosure_kind && !complaint && !!r.gm_group_id;
+        const lineAuthor = groupLine && r.target_pubkey ? groupLineAuthorName(r.gm_group_id, r.target_pubkey, r.target_callsign) : null;
+        return {
         // Who the report is about (reportSubjectOf, what actionReport acts on): on a Pulse item its owner, read from the
         // item, whatever post id the row carries; on a post its author, read from the post, never the key the reporter
         // wrote beside it. So every screen that names or freezes the target names the right member.
         id: r.id, reporterPubkey: r.reporter_pubkey,
         targetPubkey: r.target_pulse_item_id ? (r.pulse_owner_pubkey || r.target_pubkey)
             : r.post_row_id ? (r.post_author_pubkey || '') : r.target_pubkey,
-        targetPostId: r.target_pulse_item_id ? undefined : r.target_post_id, reason: r.reason, createdAt: r.created_at,
+        targetPostId: r.target_pulse_item_id ? undefined : r.target_post_id,
+        reason: billsOf.has(r.id) ? billReportReason(r.reason, billsOf.get(r.id)!) : r.reason, createdAt: r.created_at,
         childSafety: reportKind(r.reason) === 'child safety',
         status: r.status || 'pending',
         outcome: (r.status === 'reviewed' ? 'dismissed' : r.status === 'actioned' ? 'actioned' : 'open') as AbuseReport['outcome'],
-        reporterCallsign: r.reporter_callsign || (r.reporter_pubkey ? `@${r.reporter_pubkey.substring(0, 8)}` : 'Unknown Member'),
+        // A complaint from another community names that community, never a person: its reporter is that community.
+        reporterCallsign: complaint ? complaint.from
+            : r.reporter_callsign || (r.reporter_pubkey ? `@${r.reporter_pubkey.substring(0, 8)}` : 'Unknown Member'),
         targetCallsign: r.target_pulse_item_id && r.pulse_owner_pubkey
             ? (r.pulse_owner_callsign || `@${r.pulse_owner_pubkey.substring(0, 8)}`)
             : r.post_row_id
             ? (r.post_author_callsign || (r.post_author_pubkey ? `@${r.post_author_pubkey.substring(0, 8)}` : 'Unknown Member'))
-            : (r.target_callsign || (r.target_pubkey ? `@${r.target_pubkey.substring(0, 8)}` : 'Unknown Member')),
+            : (lineAuthor || r.target_callsign || (r.target_pubkey ? `@${r.target_pubkey.substring(0, 8)}` : 'Unknown Member')),
         postTitle: r.post_title || null,
         title: r.post_title || null,
         // The reported post, for a moderation list (fields added; the ones above are unchanged for old callers).
@@ -7656,6 +8141,10 @@ export function getReports(statusFilter?: string, limit?: number, offset?: numbe
         postRemoved: r.post_row_id ? (r.post_active !== 1 || r.post_status === 'cancelled') : null,
         // Hidden by reports, waiting for a moderator (G3): restore it or remove it.
         postHiddenByReports: r.post_row_id ? !!r.post_hidden_at : null,
+        // A takedown on hold: "kept" is no longer on offer, whatever a dismissal does. A forum post's too (slice F2b), so a card and the
+        // moderators' list read it the same way.
+        postOnHold: r.post_row_id ? onHold({ active: r.post_active, status: r.post_status, hidden_by_reports_at: r.post_hidden_at, removed_by_moderator_at: r.post_removed_by_moderator_at })
+            : forumPost ? forumPost.onHold : null,
         // Made by an owner's AI assistant (agent/owner-posts.ts): moderators see it; members never do.
         postMadeByAssistant: r.post_row_id ? (typeof r.post_created_via === 'string' && r.post_created_via.startsWith('assistant:')) : null,
         targetPulseItemId: r.target_pulse_item_id || undefined,
@@ -7670,17 +8159,26 @@ export function getReports(statusFilter?: string, limit?: number, offset?: numbe
             : null,
         targetMessageId: r.target_message_id || undefined,
         directMessage: r.disclosure_kind === DM_LINE_DISCLOSURE_KIND
-            ? { photo: r.gm_type === 'image', removed: !r.gm_type || r.gm_type === 'removed' }
+            ? { photo: r.gm_type === 'image', voice: r.gm_type === 'voice', removed: !r.gm_type || r.gm_type === 'removed' }
+            // A line from another community: no server keeps it, and what was handed over opens as a direct message's.
+            : outside ? { photo: false, voice: false, removed: false }
             : null,
-        groupMessage: r.target_message_id && r.disclosure_kind !== DM_LINE_DISCLOSURE_KIND
+        targetHome: outside ? (r.target_home || null) : null,
+        fromAnotherCommunity: complaint,
+        // A forum post's report (slice F2): the post with its topic's title, for Settings' list beside reported listings.
+        ...(r.target_forum_post_id ? { targetForumPostId: r.target_forum_post_id as string } : {}),
+        forumPost,
+        groupMessage: r.target_message_id && !r.disclosure_kind && !complaint
             ? {
                 groupId: r.gm_group_id ?? null,
                 groupName: r.gm_group_name ?? null,
                 photo: r.gm_type === 'image',
+                voice: r.gm_type === 'voice',
                 removed: !r.gm_type || r.gm_type === 'removed',
             }
             : null,
-    }));
+        };
+    });
 
     return { reports, total, pendingCount };
 }
@@ -7698,7 +8196,10 @@ export function getReportCount(): number {
  * Each member's posts up and messages sent, for the admins' member stats. No trade figures: an admin sees those only
  * as the community's totals (getTradeTotals; queue item 29, Marty 4 Oct: "totals only in member stats").
  */
-export function getMemberStats(): Record<string, { posts: number; messages: number }> {
+export function getMemberStats(keys?: string[]): Record<string, { posts: number; messages: number }> {
+    // A page's members only (getAdminMembersPage), each count read for them alone, or every member.
+    const of = (column: string) => keys ? ` AND ${column} IN (SELECT value FROM json_each(?))` : '';
+    const list = keys ? [JSON.stringify(keys)] : [];
     const rows = db.prepare(`
         SELECT m.public_key,
             COALESCE(p.post_count, 0) as post_count,
@@ -7706,15 +8207,16 @@ export function getMemberStats(): Record<string, { posts: number; messages: numb
         FROM members m
         LEFT JOIN (
             SELECT author_pubkey, COUNT(*) as post_count 
-            FROM posts WHERE active = 1 
+            FROM posts WHERE active = 1${of('author_pubkey')}
             GROUP BY author_pubkey
         ) p ON m.public_key = p.author_pubkey
         LEFT JOIN (
             SELECT author_pubkey, COUNT(*) as msg_count 
-            FROM messages WHERE author_pubkey != 'SYSTEM' 
+            FROM messages WHERE author_pubkey != 'SYSTEM'${of('author_pubkey')}
             GROUP BY author_pubkey
         ) msg ON m.public_key = msg.author_pubkey
-    `).all() as any[];
+        WHERE 1=1${of('m.public_key')}
+    `).all(...list, ...list, ...list) as any[];
 
     const stats: Record<string, { posts: number; messages: number }> = {};
     for (const r of rows) stats[r.public_key] = { posts: r.post_count, messages: r.msg_count };
@@ -7725,26 +8227,36 @@ export function getMemberStats(): Record<string, { posts: number; messages: numb
 export function getTradeTotals(): { deals: number; volume: number; cancelled: number } {
     const r = db.prepare(`SELECT
             COALESCE(SUM(CASE WHEN status = 'completed' THEN 1 ELSE 0 END), 0) AS deals,
-            COALESCE(SUM(CASE WHEN status = 'completed' THEN credits ELSE 0 END), 0) AS volume,
+            COALESCE(SUM(CASE WHEN status = 'completed' THEN amount_c ELSE 0 END), 0) AS volume,
             COALESCE(SUM(CASE WHEN status = 'cancelled' THEN 1 ELSE 0 END), 0) AS cancelled
         FROM marketplace_transactions`).get() as { deals: number; volume: number; cancelled: number };
-    return { deals: r.deals, volume: Math.round(r.volume * 100) / 100, cancelled: r.cancelled };
+    return { deals: r.deals, volume: r.volume, cancelled: r.cancelled };
 }
 
 export function dismissReport(reportId: string): boolean {
     // A Pulse report is about its item, whatever post id it carries (reportSubjectOf): no post is rechecked or named.
-    const report = db.prepare("SELECT reporter_pubkey, CASE WHEN target_pulse_item_id IS NULL THEN target_post_id END AS target_post_id, status FROM abuse_reports WHERE id = ?").get(reportId) as any;
+    const report = db.prepare("SELECT reporter_pubkey, CASE WHEN target_pulse_item_id IS NULL THEN target_post_id END AS target_post_id, target_forum_post_id, status FROM abuse_reports WHERE id = ?").get(reportId) as any;
+    // A forum post's report (slice F2): the same, on the forum post. A hidden one whose remaining reports no longer add up
+    // is shown again, then the reporter hears it was kept (or only that it is gone).
+    if (report?.target_forum_post_id) {
+        const res = db.prepare("UPDATE abuse_reports SET status = 'reviewed', updated_at = strftime('%Y-%m-%dT%H:%M:%fZ','now') WHERE id = ?").run(reportId);
+        if (res.changes === 0) return false;
+        recheckHiddenForumPost(moderationNoticeCb, report.target_forum_post_id);
+        if (report.status === 'pending' || report.status == null) tellForumReportDismissed(moderationNoticeCb, report.reporter_pubkey, report.target_forum_post_id);
+        return true;
+    }
     // updated_at moves with status: the sync export selects on it, and without the bump replicas keep
     // showing the report as pending.
     const res = db.prepare("UPDATE abuse_reports SET status = 'reviewed', updated_at = strftime('%Y-%m-%dT%H:%M:%fZ','now') WHERE id = ?").run(reportId);
     // Its reporter hears the post was reviewed and kept — once, when an open report is dismissed. If the
-    // author had already taken it down, "kept" would be untrue: they hear it is no longer up.
-    const post = report?.target_post_id ? db.prepare('SELECT active, status FROM posts WHERE id = ?').get(report.target_post_id) as any : null;
+    // author had already taken it down, "kept" would be untrue: they hear it is no longer up. The same for a takedown on hold: a
+    // dismissal doesn't bring it back (recheckHiddenPost refuses), here or on a standby that took over.
+    const post = report?.target_post_id ? db.prepare('SELECT active, status, hidden_by_reports_at, removed_by_moderator_at FROM posts WHERE id = ?').get(report.target_post_id) as any : null;
     // A hidden post whose remaining reports no longer add up to a hide is visible again (G3), before the reporter
     // is told it was kept.
     if (res.changes > 0 && report?.target_post_id) recheckHiddenPost(moderationNoticeCb, report.target_post_id);
     if (res.changes > 0 && post && (report.status === 'pending' || report.status == null)) {
-        notifyReportDismissed(moderationNoticeCb, report.reporter_pubkey, report.target_post_id, post.active === 1 && post.status !== 'cancelled');
+        notifyReportDismissed(moderationNoticeCb, report.reporter_pubkey, report.target_post_id, post.active === 1 && post.status !== 'cancelled' && !onHold(post));
     }
     return res.changes > 0;
 }
@@ -7755,6 +8267,19 @@ export function dismissReport(reportId: string): boolean {
  */
 export function restoreHiddenPost(postId: string): 'restored' | 'not_hidden' | 'not_found' {
     return restoreHiddenPostEngine(moderationNoticeCb, postId);
+}
+
+/**
+ * A moderator restores a forum post hidden while the moderators look (engine/forum-moderation.ts, slice F2): shown to
+ * everyone again, and every open report on it dismissed.
+ */
+export function restoreHiddenForumPost(postId: string): 'restored' | 'not_hidden' | 'not_found' {
+    return restoreHiddenForumPostEngine(moderationNoticeCb, postId);
+}
+
+/** The callbacks every moderation and forum notice goes out by: the live socket and the push, with its kept copy. */
+export function moderationNoticesCb(): typeof moderationNoticeCb {
+    return moderationNoticeCb;
 }
 
 /** A moderator lifts a member's mute (G3). False when they were not muted. */
@@ -7772,6 +8297,26 @@ export function undoBurst(actionId: string): UndoOutcome {
     return undoBurstHide(moderationNoticeCb, actionId);
 }
 
+/** An owner's AI assistant takes posts down (engine/agent-takedowns.ts). */
+export function takeDownPosts(input: TakeDownInput): TakeDownResult {
+    return takeDownPostsEngine(moderationNoticeCb, input);
+}
+
+/** An owner's or an admin's AI assistant takes one forum post down (engine/forum-takedowns.ts, slice F2b). */
+export function takeDownForumPost(input: ForumTakeDownInput): ForumTakeDownResult {
+    return takeDownForumPostEngine(moderationNoticeCb, input);
+}
+
+/**
+ * A person puts an assistant's takedowns back (engine/agent-takedowns.ts), the forum's with them (engine/forum-takedowns.ts): a post
+ * id is a listing's or a forum post's, a call's id either kind's, and "since a time" both, so a stolen token's day is one tap.
+ */
+export function putBackTakedowns(scope: PutBackScope): PutBackResult {
+    const listings = putBackTakedownsEngine(moderationNoticeCb, scope);
+    const forum = putBackForumTakedowns(moderationNoticeCb, scope);
+    return { back: [...listings.back, ...forum.back], stillHidden: [...listings.stillHidden, ...forum.stillHidden], gone: listings.gone + forum.gone };
+}
+
 /**
  * Who a report is about, as every moderator's action on it must read it. A report on a Pulse item is about the item's
  * owner, read from the item, whatever post id the row carries: the route sets no post id on one since #1444, but a row
@@ -7782,9 +8327,11 @@ export function undoBurst(actionId: string): UndoOutcome {
  * member, a Pulse item, whose owner the route sets, or an enterprise, whose key the phone sends in both fields) the key
  * the report names. Null when it names nobody.
  */
-function reportSubjectOf(report: { target_pubkey?: string | null; target_post_id?: string | null; target_pulse_item_id?: string | null }): string | null {
+function reportSubjectOf(report: { target_pubkey?: string | null; target_post_id?: string | null; target_pulse_item_id?: string | null; target_forum_post_id?: string | null }): string | null {
     // A report of a poll's typed answer is about nobody (engine/poll-other.ts): no action on it reaches a member.
     if (report.target_pubkey === POLL_ANSWER_REPORT_SUBJECT) return null;
+    // A forum post's report is about its writer, read from the post (slice F2), whatever key the row carries.
+    if (report.target_forum_post_id) return forumPostWriter(report.target_forum_post_id) || report.target_pubkey || null;
     if (report.target_pulse_item_id) {
         const item = db.prepare('SELECT owner_pubkey FROM pulse_items WHERE id = ?').get(report.target_pulse_item_id) as { owner_pubkey: string | null } | undefined;
         return item?.owner_pubkey || report.target_pubkey || null;
@@ -7818,8 +8365,8 @@ export function reportPauseNeedsOwner(reportId: string): boolean {
 
 /** Who actioning this report with suspendUser would pause (reportSubjectOf), or null: it names nobody, or a closed account. */
 function reportPauseSubject(reportId: string): string | null {
-    const report = db.prepare('SELECT target_pubkey, target_post_id, target_pulse_item_id FROM abuse_reports WHERE id = ?').get(reportId) as
-        { target_pubkey: string | null; target_post_id: string | null; target_pulse_item_id: string | null } | undefined;
+    const report = db.prepare('SELECT target_pubkey, target_post_id, target_pulse_item_id, target_forum_post_id FROM abuse_reports WHERE id = ?').get(reportId) as
+        { target_pubkey: string | null; target_post_id: string | null; target_pulse_item_id: string | null; target_forum_post_id: string | null } | undefined;
     const subject = report ? reportSubjectOf(report) : null;
     return subject && !isClosedAccountKey(subject) ? subject : null;
 }
@@ -7878,6 +8425,8 @@ export function actionReport(
 ): boolean {
     // Notices go out after the commit, never from inside it: a rollback must not leave a member told of a removal.
     let takedown: { post: NonNullable<ReturnType<typeof removePostByAdmin>>; reporters: string[] } | null = null;
+    // The same for a forum post's removal (slice F2, engine/forum-moderation.ts).
+    let forumTakedown: { removal: ForumRemoval; reporters: string[] } | null = null;
     // Refund shortfalls are held back for the same reason. This is the report flow — the path a moderator
     // actually uses — so a buyer refunded less than the trade row said has to reach the moderator here too,
     // not just the two direct removal routes; a shortfall only `console.warn` knows about is how the
@@ -7944,6 +8493,21 @@ export function actionReport(
             }
         }
 
+        // A forum post's report takes the forum post down (slice F2): its words and photos go, its open reports close, and
+        // its writer and the reporters are told after the commit.
+        if (deletePost && report.target_forum_post_id) {
+            const removal = forumRemovalOf(report.target_forum_post_id);
+            if (removal && removeForumPostAsModerator(report.target_forum_post_id)) {
+                const reporters = closeOpenReportsOnForumPost(report.target_forum_post_id);
+                if (wasOpen) reporters.push(report.reporter_pubkey);
+                forumTakedown = { removal, reporters };
+            } else if (removal && !removal.wasUp && wasOpen) {
+                // Removed already (its writer did, or a moderator before): this report's reporter hears it was removed, as a listing's
+                // does on the same call (removePostByAdmin), and nobody else is told anything (slice F2b round 2).
+                forumTakedown = { removal, reporters: [report.reporter_pubkey] };
+            }
+        }
+
         // Tombstoned exactly as the owner's own delete does. The member is not penalised unless
         // suspendUser is also set. The caller evicts the cached thumbnail, as the owner route does.
         if (removePulseItem && report.target_pulse_item_id) {
@@ -7972,6 +8536,12 @@ export function actionReport(
         notifyPostTakedown(moderationNoticeCb, done.post, done.reporters, normaliseRemovalReason(opts?.reasonCategory));
         // The third removal in 30 days mutes its author on the global profile (G3).
         if (done.post.wasLive) evaluateAutoMute(moderationNoticeCb, done.post.authorPubkey);
+    }
+    const forumDone = forumTakedown as { removal: ForumRemoval; reporters: string[] } | null;
+    if (ok && forumDone) {
+        tellForumRemoval(moderationNoticeCb, forumDone.removal, [...new Set(forumDone.reporters)], normaliseRemovalReason(opts?.reasonCategory));
+        // A forum post's removal counts towards the mute as a listing's does (design §6).
+        if (forumDone.removal.wasUp) evaluateAutoMute(moderationNoticeCb, forumDone.removal.row.writer_pubkey);
     }
     if (ok) for (const shortfall of shortfalls) opts?.onRefundShortfall?.(shortfall);
     return ok;
@@ -8009,7 +8579,18 @@ export function adminBulkDeletePosts(postIds: string[], opts?: { onRefundShortfa
 
 // ===================== COMMUNITY HEALTH =====================
 
-export interface HealthFlag { type: 'wash_trading' | 'isolated_branch' | 'inactive_member' | 'invite_spam' | 'sybil_funnel' | 'sybil_ring' | 'aggregate_spike' | 'cohort_velocity' | 'delinquency' | 'watchdog_recovery' | 'watchdog_down' | 'unhandled_rejections'; severity: 'warning' | 'alert' | 'critical'; description: string; members: string[]; }
+/**
+ * A new member the cohort_velocity flag names: their whole credit allowance, the part counted (not an owner's or admin's
+ * grant), the whole days after joining the check first saw it past the line, and what gave it (engine audit.ts
+ * AllowancePart: earned, vouch, gift, known, granted, with `from` the giver's key for a vouch or gift). Hundredths.
+ */
+export interface CohortAllowance { member: string; allowance_c: number; counted_c: number; daysAfterJoining: number; parts: AllowancePart[] }
+export interface HealthFlag {
+    type: 'wash_trading' | 'isolated_branch' | 'invite_spam' | 'sybil_funnel' | 'sybil_ring' | 'aggregate_spike' | 'cohort_velocity' | 'delinquency' | 'watchdog_recovery' | 'watchdog_down' | 'unhandled_rejections';
+    severity: 'warning' | 'alert' | 'critical'; description: string; members: string[];
+    /** cohort_velocity only: each named member's allowance, one per `members` entry. Dropped with the names (alertsSummary). */
+    allowances?: CohortAllowance[];
+}
 export interface WatchdogStatus { present: boolean; lastSeenAt: string | null; status: string | null; recoveries: number; lastRecoveryAt: string | null; healthy: boolean; }
 export interface CommunityHealth { nodeName: string; version: string; minAppVersion: string; minAppVersionFrom: string | null; appFloors: Record<AppPlatform, PlatformFloor>; appVersions: AppStoreVersions; currency: { type: string; value: string }; tree: any; activity: any; flags: HealthFlag[]; reportCount: number; watchdog: WatchdogStatus; }
 
@@ -8117,7 +8698,7 @@ function healthBody(counts: HealthCounts, reportCount: number, watchdog: Watchdo
             last30Days: counts.last30Days,
             activeMemberCount: counts.activeMemberCount,
             inactiveMemberCount: counts.inactiveMemberCount,
-            commonsBalance: Math.round(COMMONS_BALANCE * 100) / 100
+            commonsBalance_c: COMMONS_BALANCE
         },
         reportCount,
         watchdog
@@ -8147,6 +8728,49 @@ export function getPublicCommunityHealth(now = Date.now()): Omit<CommunityHealth
     return health;
 }
 
+/**
+ * The public health as `reader` may read it (publicFiguresShownTo): a member reads it whole. Anyone else reads the
+ * member, listing and trade totals (`tree`, `activity.totalPosts`, `activity.totalTransactions`) only with
+ * `publishMembers` on; the trades over 7 and 30 days and the host watchdog's report (recoveries, the last one's time)
+ * only with `publishHealth` on; and the active and inactive members only with both, because the two add up to the member
+ * count. The name, version, app floors, store versions, currency and the Commons pot are everyone's: the apps read them
+ * before anyone signs in (node-version-gate, force-update).
+ */
+export function getPublicCommunityHealthFor(reader: string | null | undefined, now = Date.now()): Partial<Omit<CommunityHealth, 'flags' | 'reportCount'>> {
+    const health: Partial<Omit<CommunityHealth, 'flags' | 'reportCount'>> = getPublicCommunityHealth(now);
+    const shown = publicFiguresShownTo(reader);
+    if (shown.counts && shown.health) return health;
+    const out = { ...health };
+    const activity: Record<string, unknown> = { ...(health.activity ?? {}) };
+    if (!shown.counts) {
+        delete out.tree;
+        delete activity.totalTransactions;
+        delete activity.totalPosts;
+    }
+    if (!shown.health) {
+        delete out.watchdog;
+        delete activity.last7Days;
+        delete activity.last30Days;
+    }
+    delete activity.activeMemberCount;
+    delete activity.inactiveMemberCount;
+    out.activity = activity;
+    return out;
+}
+
+/**
+ * The fewest members a "tight ring of mostly new accounts" (sybil_ring) can have. Two new members who trade only with each
+ * other are how every community starts (Marty, 14 Nov 2026: the owner and an admin were named as a ring): a pair is no
+ * ring. Two accounts moving Beans between them are the wash-trading rule's (flaggedPairs, the reciprocal flow), and each
+ * partner already counts for at most PER_COUNTERPARTY_VOLUME_CAP of the other's earned credit. A ring takes a third.
+ */
+export const SYBIL_RING_MIN_MEMBERS = 3;
+
+/** Whether a component of the wash analysis is a ring the owners are told about: insular, mostly new, and three or more. */
+function isSybilRingFlag(d: { size: number; insularity: number; newRatio: number }): boolean {
+    return d.size >= SYBIL_RING_MIN_MEMBERS && d.insularity >= 0.8 && d.newRatio >= 0.5;
+}
+
 export function getCommunityHealth(): CommunityHealth {
     const now = Date.now();
     const t = getThresholds();
@@ -8155,34 +8779,15 @@ export function getCommunityHealth(): CommunityHealth {
     // ========== HEALTH FLAG DETECTION ==========
     const flags: HealthFlag[] = [];
     
-    // 1. Inactive Members: no transactions in N days, and must have joined > N days ago
-    try {
-        const inactiveRows = db.prepare(`
-            SELECT m.public_key, m.callsign FROM members m 
-            WHERE m.status = 'active' AND m.invited_by != 'genesis'
-            AND m.joined_at <= datetime('now', '-${t.inactiveMemberDays} days')
-            AND m.public_key NOT IN (
-                SELECT DISTINCT from_pubkey FROM transactions WHERE timestamp > datetime('now', '-${t.inactiveMemberDays} days')
-                UNION
-                SELECT DISTINCT to_pubkey FROM transactions WHERE timestamp > datetime('now', '-${t.inactiveMemberDays} days')
-            )
-        `).all() as any[];
-        if (inactiveRows.length > 0) {
-            flags.push({
-                type: 'inactive_member',
-                severity: 'warning',
-                description: `${inactiveRows.length} member${inactiveRows.length > 1 ? 's' : ''} with no activity for ${t.inactiveMemberDays}+ days`,
-                members: inactiveRows.map(r => r.public_key)
-            });
-        }
-    } catch (e) { console.error('Health flag check (inactive) failed:', e); }
-    
+    // There is no check 1. Members with no trades for a while are no flag: the owner does not need a scan for it (Marty,
+    // 4 Nov 2026). The count stays in `activity`; `inactiveMemberDays` still sets what that count looks back over.
+
     // 2. Wash Trading / Sybil Ring soft enforcement (Change 3)
     try {
         const enforcement = getWashTradingEnforcement();
         // Callsigns only for members who can appear in a flag. A healthy community has none, so
         // the common path reads no member rows at all (#673); a flagged one reads just those keys.
-        const ringsToName = enforcement.clusterDetails.filter(d => d.insularity >= 0.8 && d.newRatio >= 0.5);
+        const ringsToName = enforcement.clusterDetails.filter(isSybilRingFlag);
         const keysToName = new Set<string>([
             ...[...enforcement.flaggedPairs].flatMap(pairKey => pairKey.split('|')),
             ...ringsToName.flatMap(d => d.members),
@@ -8204,12 +8809,12 @@ export function getCommunityHealth(): CommunityHealth {
             flags.push({
                 type: 'wash_trading',
                 severity: 'alert',
-                description: `Wash trading detected: reciprocal flow ratio ${r.toFixed(3)} < 0.15 for pair ${callsignA} ↔ ${callsignB} (gross: ${gross.toFixed(1)})`,
+                description: `Wash trading detected: reciprocal flow ratio ${r.toFixed(3)} < 0.15 for pair ${callsignA} ↔ ${callsignB} (gross: ${formatHundredths(gross, 'en')} Beans)`,
                 members: [a, b]
             });
         }
         for (const detail of enforcement.clusterDetails) {
-            if (detail.insularity >= 0.8 && detail.newRatio >= 0.5) {
+            if (isSybilRingFlag(detail)) {
                 // Skip if all members of the ring are already credit-frozen by admin
                 const placeholders = detail.members.map(() => '?').join(',');
                 const frozenCount = (db.prepare(`SELECT COUNT(*) as cnt FROM members WHERE public_key IN (${placeholders}) AND credit_frozen = 1`).get(...detail.members) as any)?.cnt || 0;
@@ -8230,13 +8835,16 @@ export function getCommunityHealth(): CommunityHealth {
 
     // 3. Sybil Funnel: invitees purchasing from their inviter via marketplace
     try {
+        // The sums are whole hundredths; the owner's threshold is Beans (thresholds.sybilFunnelMinAmount, fractions allowed),
+        // so it is compared in hundredths, to the nearest one.
+        const funnelMin_c = Math.round(t.sybilFunnelMinAmount * HUNDREDTHS_PER_BEAN);
         // Primary: completed marketplace deals where buyer was invited by seller
         const funnelRows = db.prepare(`
-            SELECT 
+            SELECT
                 seller.public_key as farmer_pubkey,
                 seller.callsign as farmer_callsign,
                 COUNT(DISTINCT mt.buyer_pubkey) as puppet_count,
-                ROUND(SUM(mt.credits), 2) as total_funneled,
+                SUM(mt.amount_c) as total_funneled,
                 GROUP_CONCAT(DISTINCT buyer.callsign) as puppet_names,
                 GROUP_CONCAT(DISTINCT buyer.public_key) as puppet_keys
             FROM marketplace_transactions mt
@@ -8248,15 +8856,15 @@ export function getCommunityHealth(): CommunityHealth {
             GROUP BY seller.public_key
             HAVING puppet_count >= ?
                AND total_funneled >= ?
-        `).all(`-${t.sybilFunnelWindowDays}`, t.sybilFunnelMinInvitees, t.sybilFunnelMinAmount) as any[];
+        `).all(`-${t.sybilFunnelWindowDays}`, t.sybilFunnelMinInvitees, funnelMin_c) as any[];
 
         // Secondary: direct transfers (for Resident+ accounts that graduated past Ghost)
         const directFunnelRows = db.prepare(`
-            SELECT 
+            SELECT
                 inviter.public_key as farmer_pubkey,
                 inviter.callsign as farmer_callsign,
                 COUNT(DISTINCT txn.from_pubkey) as puppet_count,
-                ROUND(SUM(txn.amount), 2) as total_funneled,
+                SUM(txn.amount_c) as total_funneled,
                 GROUP_CONCAT(DISTINCT puppet.callsign) as puppet_names,
                 GROUP_CONCAT(DISTINCT puppet.public_key) as puppet_keys
             FROM transactions txn
@@ -8272,7 +8880,7 @@ export function getCommunityHealth(): CommunityHealth {
             GROUP BY inviter.public_key
             HAVING puppet_count >= ?
                AND total_funneled >= ?
-        `).all(`-${t.sybilFunnelWindowDays}`, t.sybilFunnelMinInvitees, t.sybilFunnelMinAmount) as any[];
+        `).all(`-${t.sybilFunnelWindowDays}`, t.sybilFunnelMinInvitees, funnelMin_c) as any[];
 
         // Merge & deduplicate by farmer
         const seen = new Set<string>();
@@ -8314,7 +8922,7 @@ export function getCommunityHealth(): CommunityHealth {
             flags.push({
                 type: 'sybil_funnel',
                 severity: 'alert',
-                description: `Invite funnel: ${row.puppet_count} invitees of "${row.farmer_callsign}" sent ${row.total_funneled}B back (${isolatedPuppets} with 0 other partners)`,
+                description: `Invite funnel: ${row.puppet_count} invitees of "${row.farmer_callsign}" sent ${formatHundredths(row.total_funneled, 'en')} Beans back (${isolatedPuppets} with 0 other partners)`,
                 members: [row.farmer_pubkey, ...(row.puppet_keys?.split(',') || [])]
             });
         }
@@ -8348,12 +8956,13 @@ export function getCommunityHealth(): CommunityHealth {
             const previous = previousMetricRow.metric_value;
             if (previous > 0) {
                 const growthRatio = (current - previous) / previous;
+                // The metric is whole hundredths (engine audit.ts: SUM(balance_c)), so the 500-Bean floor is beans(500).
                 const absoluteGrowth = current - previous;
-                if (growthRatio > 0.20 && absoluteGrowth >= 500) {
+                if (growthRatio > 0.20 && absoluteGrowth >= beans(500)) {
                     flags.push({
                         type: 'aggregate_spike',
                         severity: 'alert',
-                        description: `Aggregate credit spike: total negative balance increased by ${(growthRatio * 100).toFixed(1)}% (+${absoluteGrowth.toFixed(1)}B) in 24h`,
+                        description: `Aggregate credit spike: total negative balance increased by ${(growthRatio * 100).toFixed(1)}% (+${formatHundredths(absoluteGrowth, 'en')} Beans) in 24h`,
                         members: []
                     });
                 }
@@ -8361,19 +8970,25 @@ export function getCommunityHealth(): CommunityHealth {
         }
     } catch (e) { console.error('Health flag check (aggregate credit spike) failed:', e); }
 
-    // 5. Cohort Velocity Anomaly
+    // 5. New members whose credit allowance reached the line within two weeks of joining: who, from the metrics audit's last
+    // cohort check (cohort_allowance_members; engine audit.ts), each with how deep, when, and what gave it. Only owners and
+    // admins read flags (the admin routes; a look at one that names members is logged). About the allowance, not spending;
+    // an owner's or admin's grant is never counted. The old count rows (system_metrics 'cohort_anomalies') are not read.
     try {
-        const cohortAnomalyRow = db.prepare(`
-            SELECT metric_value FROM system_metrics 
-            WHERE metric_key = 'cohort_anomalies' 
-            ORDER BY timestamp DESC, id DESC LIMIT 1
-        `).get() as any;
-        if (cohortAnomalyRow && cohortAnomalyRow.metric_value > 0) {
+        const rows = db.prepare(`SELECT member_pubkey, allowance_c, counted_c, days_after_joining, parts FROM cohort_allowance_members
+            ORDER BY counted_c DESC, member_pubkey ASC`).all() as { member_pubkey: string; allowance_c: number; counted_c: number; days_after_joining: number; parts: string }[];
+        if (rows.length > 0) {
+            const allowances: CohortAllowance[] = rows.map(r => {
+                let parts: CohortAllowance['parts'] = [];
+                try { const p = JSON.parse(r.parts); if (Array.isArray(p)) parts = p; } catch { /* a row that can't be read names its member with no parts */ }
+                return { member: r.member_pubkey, allowance_c: r.allowance_c, counted_c: r.counted_c, daysAfterJoining: r.days_after_joining, parts };
+            });
             flags.push({
                 type: 'cohort_velocity',
                 severity: 'warning',
-                description: `Cohort Velocity Anomaly: ${cohortAnomalyRow.metric_value} cohort(s) reached deep floors within 14 days of creation`,
-                members: []
+                description: `${rows.length} new member${rows.length === 1 ? '' : 's'} reached a credit allowance of ${formatHundredths(-PROTOCOL_CONSTANTS.RESIDENT_THRESHOLD, 'en')} Beans or more within 14 days of joining, not counting what an owner or admin gave. This is about how much credit they may use, not what they spent.`,
+                members: rows.map(r => r.member_pubkey),
+                allowances,
             });
         }
     } catch (e) { console.error('Health flag check (cohort velocity) failed:', e); }
@@ -8480,7 +9095,26 @@ export function setUserStatusRow(publicKey: string, status: 'active' | 'disabled
     // transaction so nothing it wrote alongside stays either.
     if (status !== 'pruned' && isDeletedByOwner(publicKey)) throw new Error(OWNER_DELETED_REFUSAL);
     const was = (db.prepare('SELECT status FROM members WHERE public_key = ?').get(publicKey) as { status: string | null } | undefined)?.status;
+    // A retired empty duplicate is out of the member directory (withoutRetired) while it stays 'disabled'.
+    const wasRetired = was === 'disabled' && !!db.prepare('SELECT 1 FROM retired_accounts WHERE member_pubkey = ?').get(publicKey);
     db.prepare("UPDATE members SET status=? WHERE public_key=?").run(status, publicKey);
+    // Back in the member directory (GET /api/members) from a removal (a reinstate vote) or a retire (Bring back): the card
+    // moved for every phone that dropped it at a whole read, so a phone's delta read (joined_at or profile_updated_at after
+    // its cursor) must carry the row, as a node role's change does (node-roles.ts noteRoleChanged). Neither moved.
+    if (status !== 'pruned' && (was === 'pruned' || (wasRetired && status !== 'disabled'))) {
+        db.prepare('UPDATE members SET profile_updated_at = ? WHERE public_key = ?').run(new Date().toISOString(), publicKey);
+    }
+    // Into or out of 'active', a role holder's listed role shows or goes (node-roles.ts noteListedRoleStatus).
+    if (was !== undefined && (was === 'active') !== (status === 'active')) noteListedRoleStatus(publicKey);
+    // Into or out of 'pruned', the key leaves or rejoins every group chat roster they hold a row in (isNodeMember; a
+    // prune keeps the group rows, so a reinstate vote brings the key back): stale, and the roster to the guests' homes.
+    // A pause ('disabled') changes no roster: the account keeps every membership and its key while it lasts.
+    if (was !== undefined && (was === 'pruned') !== (status === 'pruned')) markGroupEpochsStaleFor(publicKey);
+    // A retired empty duplicate's mark (retired_accounts, engine/retire-duplicate.ts) holds only while the account stays
+    // 'disabled' from that retire. Every way out of 'disabled' but one comes through here (Bring back, a passed unsuspend
+    // or reinstate vote, Lift, a prune), so the mark goes here: a later pause is then a pause, with its own vote and its
+    // own Lift, and never reads as "retired". The one, the account deleting itself, drops it too (purgeMemberSelf).
+    if (status !== 'disabled') deletePlainRows('retired_accounts', 'member_pubkey = ?', publicKey);
     // A paused account's listings are off the board (engine posts.ts ENTERPRISE_ON_BOARD_SQL), and back when it is active
     // again; members_touch_board_standing moves its standing, which a phone's delta reads. Every other socket hears the
     // listings' doorbell, as for a holiday (setHolidayMode). Asked inside the caller's transaction, it goes once that is
@@ -8508,6 +9142,27 @@ export function adminSetUserStatus(publicKey: string, status: 'active' | 'disabl
     broadcast({ type: 'profile_updated', publicKey });
 }
 
+/**
+ * Who may freeze or unfreeze a member's whole credit line by hand (the manager's "Freeze", POST
+ * /api/local/admin/users/:pubkey/freeze; Marty, 14 Nov 2026: an admin could freeze the owner and himself). Nobody their
+ * own account, either way: a frozen admin can't lift it himself. Only an owner an owner (one whose role acts or is held
+ * aside by a suspension, heldPrivilegedRole), either way; an admin freezes a member or another admin. The route asks
+ * this of the person's own key session only (no automation token), and the phone's step-up on an owner
+ * (decisions-engine adminActionNeedsOwner 'freeze'). A community vote's freeze (decisions-engine) asks none of it.
+ */
+export const CREDIT_FREEZE_WORDS = {
+    own: word("You can't freeze or unfreeze your own account. Another owner or admin can."),
+    owner: word('Only an owner can freeze or unfreeze an owner.'),
+    keyOnly: word('Sign in with your own key to freeze or unfreeze a member, so it is logged in your name.'),
+} as const;
+
+export function creditFreezeRefusal(actor: string, target: string): { status: number; code: string; error: string } | null {
+    const { t } = wordsFor('en');
+    if (actor === target) return { status: 403, code: 'own_account', error: t(CREDIT_FREEZE_WORDS.own) };
+    if (heldPrivilegedRole(target) === 'owner' && !isNodeOwner(actor)) return { status: 403, code: 'owner_only', error: t(CREDIT_FREEZE_WORDS.owner) };
+    return null;
+}
+
 export function adminSetCreditFrozen(publicKey: string, frozen: boolean): boolean {
     const res = db.prepare("UPDATE members SET credit_frozen=? WHERE public_key=?").run(frozen ? 1 : 0, publicKey);
     if (res.changes === 0) return false;
@@ -8518,56 +9173,7 @@ export function adminSetCreditFrozen(publicKey: string, frozen: boolean): boolea
 }
 
 /**
- * Admin: promote a member to (or demote from) the Elder tier so they can help verify
- * (vouch for) other members. Pulls the SAME lever as a genesis "Elder invite" — it sets
- * the member's pre-seeded earned_credit, which lowers their credit floor into the Elder
- * band; tier follows from floor as usual (one source of truth, no separate role). Grants
- * the Elder vouch/verify capability + Elder borrowing/gifting standing, but NOT
- * password-admin powers (prune, delete, announcements), which stay behind the admin
- * password.
- *
- * Balance-safe: earned_credit is a borrowing *limit*, not a ledger balance. This makes no
- * transaction and mints/moves no beans — the member keeps their exact balance (positive
- * OR negative) and the double-entry books stay balanced. Granting only widens their credit
- * limit; revoking (back to 0) narrows it, leaving any balance untouched. Idempotent.
- */
-/**
- * Assign a tier BADGE to a member (admin-only). The badge grants that tier's trust value into
- * the granted-credit lane, so the member's floor lands at the tier's entry (Resident -200,
- * Steward -600, Elder -1400; Newcomer clears the grant). Balance-safe — grants a credit *limit*,
- * mints/moves no beans. This is a floor grant only; the separate can_vouch capability
- * (adminSetVoucher) is what confers the power to vouch. Idempotent.
- */
-export function adminSetTier(publicKey: string, tier: TierName): { ok: true } {
-    if (!getMember(publicKey)) throw new Error('Member not found');
-    const granted = grantedCreditForTier(tier);
-    // profile_updated_at too: the member directory carries the badge (earnedCredit), and a phone's delta read carries only
-    // the rows whose profile_updated_at moved (engine getMemberDirectoryRows).
-    db.prepare("UPDATE members SET earned_credit=?, profile_updated_at=? WHERE public_key=?").run(granted, new Date().toISOString(), publicKey);
-    broadcast({ type: 'profile_updated', publicKey });
-    return { ok: true };
-}
-
-// Back-compat wrapper: Elder is simply the top tier badge.
-export function adminSetElder(publicKey: string, granted: boolean): { ok: true } {
-    return adminSetTier(publicKey, granted ? 'Elder' : 'Newcomer');
-}
-
-/**
- * Grant or revoke the vouch capability (the "appointed voucher" / super-Elder switch).
- * Admin-only — this is the single Sybil-critical power (handing out the -20 floor), so it is
- * never derived from tier; an admin appoints trusted members (typically Elders) explicitly.
- * Toggling can_vouch mints no beans and changes no floors of its own. Idempotent.
- */
-export function adminSetVoucher(publicKey: string, granted: boolean): { ok: true } {
-    if (!getMember(publicKey)) throw new Error('Member not found');
-    db.prepare("UPDATE members SET can_vouch=? WHERE public_key=?").run(granted ? 1 : 0, publicKey);
-    broadcast({ type: 'profile_updated', publicKey });
-    return { ok: true };
-}
-
-/**
- * Grant or revoke the treasury operator capability. Admin-only; mirrors adminSetVoucher.
+ * Grant or revoke the treasury operator capability. Admin-only.
  * Toggling can_operate mints no beans and changes no floors. Idempotent.
  */
 export function adminSetOperator(publicKey: string, granted: boolean): { ok: true } {
@@ -8637,7 +9243,8 @@ export function createTreasury(
     if (opts.leadKeeperPubkey && isOperatorSwitchedOff(opts.leadKeeperPubkey)) {
         throw new Error(OPERATOR_SWITCHED_OFF_CREATE_ERROR);
     }
-    const line = Math.max(0, Math.min(PROTOCOL_CONSTANTS.CREDIT_FLOOR_CAP, Math.round(creditLine)));
+    // Whole hundredths: anything else is no line.
+    const line = isHundredths(creditLine) ? Math.max(0, Math.min(PROTOCOL_CONSTANTS.CREDIT_FLOOR_CAP, creditLine)) : 0;
     let ceiling: number | null = null;
     if (opts.workingCapitalCeiling !== undefined && opts.workingCapitalCeiling !== null) {
         const num = Number(opts.workingCapitalCeiling);
@@ -8684,14 +9291,13 @@ export function createTreasury(
         // invited_by/invite_code left NULL: a treasury is system-created, it has no inviter
         // (and invited_by is an FK to members — 'genesis' is not itself a member row).
         // Enterprise credit model: earned_surplus = 0, working_capital_ceiling = ceiling (docs/the-commons.md §2.4 Rules 6 & 7)
-        // Grandfather legacy floor: preserved if line > 0, otherwise derived from keepers' pledges.
         const signerVal = opts.locationAuthSigner || opts.leadKeeperPubkey || null;
         const now = new Date().toISOString();
-        db.prepare(`INSERT INTO members (public_key, callsign, joined_at, status, is_treasury, earned_credit, earned_surplus, working_capital_ceiling, legacy_credit_floor, purpose, goal_amount, deadline_at, lifecycle, paused, lat, lng, location_auth_signer, auth_signer, location_updated_at)
-                    VALUES (?, ?, ?, 'active', 1, ?, 0, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`)
-            .run(pubKeyHex, trimmed, now, line, ceiling, line > 0 ? line : null, purpose, goalAmount, deadlineAt, lifecycle, paused, latVal, lngVal, latVal != null ? signerVal : null, latVal != null ? signerVal : null, latVal != null ? now : null);
+        db.prepare(`INSERT INTO members (public_key, callsign, joined_at, status, is_treasury, earned_credit_c, earned_surplus_c, working_capital_ceiling_c, purpose, goal_amount_c, deadline_at, lifecycle, paused, lat, lng, location_auth_signer, auth_signer, location_updated_at)
+                    VALUES (?, ?, ?, 'active', 1, ?, 0, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`)
+            .run(pubKeyHex, trimmed, now, line, ceiling, purpose, goalAmount, deadlineAt, lifecycle, paused, latVal, lngVal, latVal != null ? signerVal : null, latVal != null ? signerVal : null, latVal != null ? now : null);
         setMemberPhoto(db, pubKeyHex, avatar);
-        db.prepare(`INSERT OR IGNORE INTO accounts (public_key, balance, last_demurrage_epoch) VALUES (?, 0, 0)`).run(pubKeyHex);
+        db.prepare(`INSERT OR IGNORE INTO accounts (public_key, balance_c, last_demurrage_epoch) VALUES (?, 0, 0)`).run(pubKeyHex);
         if (opts.leadKeeperPubkey) {
             const bound = db.prepare(`INSERT OR IGNORE INTO treasury_operators (treasury_pubkey, member_pubkey, role, granted_at, granted_by)
                         VALUES (?, ?, 'lead', strftime('%Y-%m-%dT%H:%M:%fZ','now'), 'creator')`).run(pubKeyHex, opts.leadKeeperPubkey);
@@ -8746,11 +9352,51 @@ function removePostByAdmin(postId: string, onRefundShortfall?: (s: EscrowRefundS
     const ok = adminDeletePostEngine(broadcast, postId, transfer, conservingTransaction, dispatchPushNotification, {
         // Straight off the in-memory ledger, which is what `transfer()` checks its floor against — a
         // refund capped by any other reading of the balance could still be refused, or still overdraw.
-        balanceOf: (escrowAccount: string) => ledger.getAccount(escrowAccount).balance,
+        balanceOf: (escrowAccount: string) => ledger.getAccount(escrowAccount).balance_c,
         onRefundShortfall,
     });
     if (ok && before && takedown && before.wasLive) recordModeratorRemoval(postId);
+    // Removed by a person while an assistant's takedown held it: it is final now, and the sweep has nothing to do.
+    if (ok) markTakedownFinal(postId);
     return ok && before ? before : null;
+}
+
+/**
+ * What makes an assistant's takedown final (engine/agent-takedowns.ts sweepTakedowns). Never on a post with a pending deal, and
+ * with no transfer function, so adminDeletePost has no way to move a Bean: removePostByAdmin's refund is a person's, on a
+ * person's account. Never on a post with a Child safety report open either: this closes what is open, and that one waits for a
+ * person. The takedown stamped the removal and told the author, so neither happens again here; an event is cancelled
+ * and its goers told now, unless it ended during the hold: they heard nothing of the takedown, so it may well have gone ahead, and
+ * no push says otherwise. A report filed while it was hidden closes, and its reporter hears the post was removed.
+ */
+function makeTakedownFinal(postId: string): boolean {
+    if (hasPendingDeal(postId) || hasOpenChildSafetyReport(postId)) return false;
+    const before = postBeforeTakedown(postId);
+    const end = (db.prepare('SELECT event_end_at FROM posts WHERE id = ?').get(postId) as { event_end_at: string | null } | undefined)?.event_end_at;
+    const ended = !!end && Date.parse(end) <= Date.now();
+    if (!before || !adminDeletePostEngine(broadcast, postId, undefined, undefined, ended ? undefined : dispatchPushNotification)) return false;
+    notifyPostTakedown(moderationNoticeCb, { ...before, wasLive: false }, closeOpenReportsOnPost(postId));
+    return true;
+}
+
+/**
+ * What makes an assistant's forum takedown final (engine/forum-takedowns.ts sweepForumTakedowns): a moderator's removal, its words
+ * and photos gone. Its writer heard at the takedown, so nothing more; a report filed while it was hidden closes, and its reporter
+ * hears it was removed. It counts towards the mute now, the hold being over (G3's rule, as a moderator's removal counts).
+ */
+function makeForumTakedownFinal(postId: string): boolean {
+    const removal = forumRemovalOf(postId);
+    if (!removal) return false;
+    let reporters: string[] = [];
+    const done = db.transaction(() => {
+        if (!removeForumPostAsModerator(postId)) return false;
+        reporters = closeOpenReportsOnForumPost(postId);
+        return true;
+    })();
+    if (!done) return false;
+    tellForumRemoval(moderationNoticeCb, { ...removal, wasUp: false }, reporters, null);
+    evaluateAutoMute(moderationNoticeCb, removal.row.writer_pubkey);
+    return true;
 }
 
 /**
@@ -8850,11 +9496,15 @@ export type PruneDoor = 'direct' | 'owner-branch' | 'settles-removal';
  * vote passed, so nothing may say the community voted for it.
  */
 export function removalInGraceOf(publicKey: string): { id: string; gracePeriodEndsAt: string | null; decidedByOwner: boolean } | null {
+    // A branch's vote names its accounts in its params, not its subject (decisions-engine pauseBranch, namesMemberSql).
     const row = db.prepare(`
-        SELECT id, grace_period_ends_at, owner_decision_carried_at FROM decisions
-        WHERE subject = ? AND effect = 'remove_member' AND status = 'execution_pending_grace'
-        ORDER BY created_at DESC LIMIT 1
-    `).get(publicKey) as { id: string; grace_period_ends_at: string | null; owner_decision_carried_at: string | null } | undefined;
+        SELECT id, grace_period_ends_at, owner_decision_carried_at FROM decisions d
+        WHERE (d.subject = @pk OR (d.subject IS NULL AND EXISTS (
+                SELECT 1 FROM json_each(CASE WHEN json_valid(d.params) THEN d.params ELSE '{}' END, '$.branch') bm
+                WHERE json_extract(bm.value, '$.pubkey') = @pk)))
+          AND d.effect = 'remove_member' AND d.status = 'execution_pending_grace'
+        ORDER BY d.created_at DESC LIMIT 1
+    `).get({ pk: publicKey }) as { id: string; grace_period_ends_at: string | null; owner_decision_carried_at: string | null } | undefined;
     return row ? { id: row.id, gracePeriodEndsAt: row.grace_period_ends_at, decidedByOwner: !!row.owner_decision_carried_at } : null;
 }
 
@@ -8926,8 +9576,13 @@ export function adminPruneUser(publicKey: string, actor: string, door: PruneDoor
     // next persistCommonsBalance() would make the wrong figure durable. Reachable, not theoretical —
     // adminPruneBranch drives this recursively over a whole invite subtree.
     conservingTransaction(() => {
+        // Their standing deals end at once (engine/standing-deals.ts): nothing more is held for or from them. A period still
+        // held stays for the other side to close, as every open deal of a removed member does.
+        endStandingDealsOf(publicKey);
+        // Their bills end (engine/bills.ts): the ones they sent are withdrawn, the ones waiting on them expire. None holds Beans.
+        endBillsOf(publicKey);
         const account = ledger.getAccount(publicKey);
-        const balance = account.balance;
+        const balance = account.balance_c;
 
         // #124. These used to go through `transfer(..., 'COMMONS_POOL', ...)`, which moves the COMMONS_POOL
         // *account* — only the persisted shadow of the `COMMONS_BALANCE` global, rewritten from that global
@@ -8979,6 +9634,8 @@ export function adminPruneUser(publicKey: string, actor: string, door: PruneDoor
         scrubPulseItems({ ownerPubkey: publicKey }, prunedAt);
         // The node role went with setUserStatusRow above, told once; the one a suspension held aside goes here.
         deletePlainRows('suspended_node_roles', 'member_pubkey = ?', publicKey);
+        // A badge an admin gave them (engine/badges.ts), with a tombstone so a standby drops it too.
+        deletePlainRows('member_badges', 'member_pubkey = ?', publicKey);
         // Their groups' chats are locked to a roster they are no longer in: the next line waits for a rotation (§2.3).
         markGroupEpochsStaleFor(publicKey);
         // Their phones, with a tombstone each, so a standby drops them too (a plain table, design G4).
@@ -8987,6 +9644,14 @@ export function adminPruneUser(publicKey: string, actor: string, door: PruneDoor
         dropPlaceWatches(publicKey);
         // What they wrote when they asked to join (G6) goes with them; the record of the knock stays.
         scrubKnocksOf(publicKey);
+        // Their asks that an admin invite someone go whole, with a tombstone each (engine/invite-asks.ts).
+        deletePlainRows('invite_asks', 'asker_pubkey = ?', publicKey);
+        // And their suggestions of Local knowledge, those photos and their "This helped" taps (engine/knowledge-drafts.ts); the
+        // pages already showing are cancelled with all their posts.
+        dropKnowledgeOf(publicKey);
+        // Their forum posts blanked as markers, the topics they started with them, their photos and earlier wordings deleted
+        // (engine/forum.ts): taken down with their listings.
+        dropForumOf(publicKey);
         // The moderation notices kept for them, and their pushes' details: nobody can read them now (engine/kept-notices.ts,
         // engine/push-notices.ts).
         dropKeptNoticesOf(publicKey);
@@ -9009,6 +9674,11 @@ export function adminPruneUser(publicKey: string, actor: string, door: PruneDoor
         dropWithheldNotesOf(publicKey);
         // Their confirmation against the names list is revoked, and they no longer count as holding its key (engine/names-list.ts).
         dropNamesListHoldOf(publicKey, 'removed', balance);
+        // Their locked contacts list (engine/contact-copies.ts), with a tombstone: their devices and other communities keep theirs.
+        dropContactCopyOf(publicKey);
+        // Any budget to vouch from stops, and the room they held is stamped with the debt the Commons paid (engine/vouchers.ts):
+        // the Commons' row above is the record, unchanged; this never throws.
+        vouchingOnDeparture(publicKey, actor, balance);
     });
     // Both announcements happen only once the transaction has committed.
     broadcast({ type: 'profile_updated', publicKey });
@@ -9107,9 +9777,13 @@ export function purgeMemberSelf(publicKey: string): { ok: boolean; message: stri
     const repliesErased: string[] = [];
     // Atomically settle balance, anonymize profile, cancel listings, and purge personal records
     conservingTransaction(() => {
+        // Their standing deals end (engine/standing-deals.ts): the guard above already refused while a period is held.
+        endStandingDealsOf(publicKey);
+        // Their bills end (engine/bills.ts): the ones they sent are withdrawn, the ones waiting on them expire.
+        endBillsOf(publicKey);
         // 3. Settle balance with Commons Pool. A removal settled it already, so a closed account's is 0 and nothing moves.
         const account = ledger.getAccount(publicKey);
-        const balance = account.balance;
+        const balance = account.balance_c;
         const who = publicKey.slice(0, 8);
 
         if (balance < 0) {
@@ -9134,11 +9808,8 @@ export function purgeMemberSelf(publicKey: string): { ok: boolean; message: stri
                 contact_value = NULL,
                 contact_visibility = NULL,
                 archetype = NULL,
-                can_vouch = 0,
-                vouch_credit = 0,
                 can_operate = 0,
                 credit_frozen = 0,
-                elder_vouched_by = NULL,
                 area_lat = NULL,
                 area_lng = NULL,
                 area_updated_at = NULL,
@@ -9175,6 +9846,9 @@ export function purgeMemberSelf(publicKey: string): { ok: boolean; message: stri
         // "This message was deleted", with the photos they sent gone (data-at-rest report F1, engine/message-tombstone.ts).
         // Not in a try either, for the same reason.
         blankMessagesOf(publicKey);
+        // And each of those lines in a group with guests from other communities is taken down for them too: no copy still
+        // queued for their communities goes, and each is told, as at their own delete (engine/group-guests.ts takeDownLinesOf).
+        takeDownLinesOf(publicKey);
         // And their reply to the case on each vote on removing them, open or closed, which every member reads beside it
         // (decisions-engine.ts eraseRepliesOf). Not in a try either.
         repliesErased.push(...eraseRepliesOf(publicKey, now));
@@ -9182,8 +9856,15 @@ export function purgeMemberSelf(publicKey: string): { ok: boolean; message: stri
         // 6. Purge private device tokens, communication links, and recovery metadata. The plain tables' rows (design G4)
         // with a tombstone each, so a standby drops them too.
         deletePlainRows('push_tokens', 'public_key = ?', publicKey);
+        deletePlainRows('member_badges', 'member_pubkey = ?', publicKey);
+        // A retired empty duplicate may delete itself (https-server.ts isOwnDeleteAccount): its mark goes too, as
+        // setUserStatusRow drops it on every other way out of 'disabled' (this one writes 'pruned' itself, above).
+        deletePlainRows('retired_accounts', 'member_pubkey = ?', publicKey);
         dropPlaceWatches(publicKey);
         scrubKnocksOf(publicKey);
+        deletePlainRows('invite_asks', 'asker_pubkey = ?', publicKey);
+        dropKnowledgeOf(publicKey);
+        dropForumOf(publicKey);
         dropKeptNoticesOf(publicKey);
         dropPushNoticesOf(publicKey);
         // Their block list goes with the profile, under one tombstone for the list, so a standby deletes it too (engine/member-blocks.ts).
@@ -9235,6 +9916,8 @@ export function purgeMemberSelf(publicKey: string): { ok: boolean; message: stri
             // With their connection label goes every record of a burst action that names them (engine/burst-cleanup.ts).
             forgetBurstActionsOf(publicKey);
         }
+        // Their posts leave what an assistant took down, whatever else their leaving keeps (engine/agent-takedowns.ts).
+        if (!closed) forgetTakedownsOf(publicKey);
         try {
             const existingFriends = db.prepare("SELECT owner_pubkey, friend_pubkey FROM friends WHERE owner_pubkey = ? OR friend_pubkey = ?").all(publicKey, publicKey) as { owner_pubkey: string; friend_pubkey: string }[];
             for (const f of existingFriends) {
@@ -9275,6 +9958,10 @@ export function purgeMemberSelf(publicKey: string): { ok: boolean; message: stri
         // Their confirmation against the names list is revoked, and they no longer count as holding its key (engine/names-list.ts).
         // The entry an admin keeps is the community's record, not theirs: an admin deletes it.
         dropNamesListHoldOf(publicKey, 'account_deleted', balance);
+        // Their locked contacts list (engine/contact-copies.ts), with a tombstone.
+        dropContactCopyOf(publicKey);
+        // As adminPruneUser: a budget stops, and the room they held is stamped with the debt the Commons paid (never throws).
+        vouchingOnDeparture(publicKey, publicKey, balance);
         // 8. Last, so a line logged above is caught too: their name and key out of this server's log, as "a deleted member"
         // (data-at-rest report F5, logger.ts scrubMemberFromLogs). With the keys a re-key replaced, which a re-key's
         // line names. Not in a try, as deleteAllShares above: a line left behind would keep their name.
@@ -9323,6 +10010,29 @@ export function inviteBranchOf(rootPublicKey: string): string[] {
     }
     walk(rootPublicKey);
     return branch;
+}
+
+/**
+ * What an owner's prune of this branch would do, for its confirmation (GET /api/local/admin/branches/:pubkey/prune): the
+ * whole subtree adminPruneBranch walks (inviteBranchOf), not the console's pages. `members` counts the rows it would mark
+ * pruned (each one not pruned already). Each one's balance as the prune settles it (adminPruneUser): a debt the Commons
+ * pays (`badDebt_c`), a surplus it takes back (`surplus_c`), and what the Commons gains or pays overall (`net_c`), each in
+ * whole hundredths. Totals only, and no names; `keys` are the members whose balances they hold, for the route's access-log lines.
+ */
+export function branchPrunePreview(rootPublicKey: string): { members: number; badDebt_c: number; surplus_c: number; net_c: number; keys: string[] } {
+    const status = db.prepare('SELECT status FROM members WHERE public_key = ?');
+    const keys = inviteBranchOf(rootPublicKey).filter((pubkey) => {
+        const row = status.get(pubkey) as { status: string } | undefined;
+        return !!row && row.status !== 'pruned';
+    });
+    let badDebt = 0;
+    let surplus = 0;
+    for (const pubkey of keys) {
+        const balance = ledger.getAccount(pubkey).balance_c;
+        if (balance < 0) badDebt += -balance;
+        else if (balance > 0) surplus += balance;
+    }
+    return { members: keys.length, badDebt_c: badDebt, surplus_c: surplus, net_c: surplus - badDebt, keys };
 }
 
 /**
@@ -9422,8 +10132,6 @@ export function adminSendMessage(targetPubkey: string, body: string, senderPubke
     }
 }
 
-export function migrateAdminConversations() {} // Deprecated, state is clean now.
-
 // ===================== ACTIVITY =====================
 
 export { recordActivity };
@@ -9463,11 +10171,16 @@ export function getNodeConfig(): NodeConfig {
         publishContactEmail: config.publishContactEmail === true,
         publishContactPhone: config.publishContactPhone === true,
         publishHealth: config.publishHealth !== false,
+        publishListingsFromHere: config.publishListingsFromHere !== false,
         directoryPushIntervalHours: typeof config.directoryPushIntervalHours === 'number' ? config.directoryPushIntervalHours : 12,
         lastDirectoryPush: config.lastDirectoryPush,
         publicAddress: config.publicAddress ?? null,
         ...(Array.isArray(config.ownerAddresses) ? { ownerAddresses: config.ownerAddresses.filter((a: unknown) => typeof a === 'string') } : {}),
         ...(Array.isArray(config.registrarNames) ? { registrarNames: config.registrarNames } : {}),
+        ...(typeof config.mainAddress === 'string' ? { mainAddress: config.mainAddress } : {}),
+        ...(config.addressList && typeof config.addressList === 'object' ? { addressList: config.addressList } : {}),
+        ...(Array.isArray(config.addressSpares) ? { addressSpares: config.addressSpares.filter((a: unknown) => typeof a === 'string') } : {}),
+        ...(Number.isSafeInteger(config.addressListFloorOwed) && config.addressListFloorOwed >= 0 ? { addressListFloorOwed: config.addressListFloorOwed } : {}),
     };
 
     if (migrated) {
@@ -9504,6 +10217,9 @@ export function updateNodeConfig(update: Partial<NodeConfig>): NodeConfig {
     if ('publicAddress' in update) noteTakeoverInputsChanged('public address changed');
     if ('ownerAddresses' in update) noteTakeoverInputsChanged('confirmed app addresses changed');
     if ('registrarNames' in update) noteTakeoverInputsChanged('registrar names changed');
+    if ('mainAddress' in update) noteTakeoverInputsChanged('main address changed');
+    if ('addressList' in update) noteTakeoverInputsChanged('address list changed');
+    if ('addressSpares' in update) noteTakeoverInputsChanged('spares changed');
     return next;
 }
 
@@ -9622,7 +10338,8 @@ export function getDirectoryInfo(): any {
     const localConfig = getLocalConfig();
     const info: any = {
         name: directoryName(),
-        publicUrl: resolvePublicNodeUrl(PUBLIC_URL_RULES.community, config),
+        // Where it lives: the owner's main address once chosen (engine/own-addresses.ts mainPublicUrl, design several-addresses §2.1).
+        publicUrl: mainPublicUrl(),
         communityName: localConfig.communityName || null,
     };
 
@@ -9644,6 +10361,10 @@ export function getDirectoryInfo(): any {
     // Each only when the owner turned it on; otherwise null, so the directory drops one it was sent before.
     info.contactEmail = config.publishContactEmail && localConfig.contactEmail ? localConfig.contactEmail : null;
     info.contactPhone = config.publishContactPhone && localConfig.contactPhone ? localConfig.contactPhone : null;
+
+    // Always said, true or false: absent at the registry reads as on (a node from before the switch), so a community that
+    // turned it off says so at every push. A global node draws no from-line and no door on its members' copies while false.
+    info.listingsFromHere = config.publishListingsFromHere !== false;
 
     if (config.publishHealth) {
         const realVersion = getVersion();
@@ -9671,12 +10392,12 @@ export function exportLedgerFor(publicKey: string): { balancesCsv: string; trans
 
 // ===================== COMMUNITY COMMONS =====================
 
-export function createProject(proposerPubkey: string, title: string, description: string, requestedAmount: number): CommunityProject | null {
+export function createProject(proposerPubkey: string, title: string, description: string, requestedAmount: unknown): CommunityProject | null {
     const member = getMember(proposerPubkey);
     // A2-5: reject non-finite/non-positive requested amounts (NaN/Infinity would
     // poison the grant + conservation math). The upper bound on what can actually
     // be funded is enforced at round close by deductFromCommons (≤ commons balance).
-    if (!member || !title.trim() || !Number.isFinite(requestedAmount) || requestedAmount <= 0) return null;
+    if (!member || !title.trim() || !isHundredths(requestedAmount) || requestedAmount <= 0) return null;
     // A project proposal creates an enterprise the proposer leads, so the enterprise-creation rules apply.
     if (member.status !== 'active') throw new Error(INACTIVE_MEMBER_CREATE_ERROR);
     // Checked before any write: a member whose operator switch an admin turned off must not get it back by proposing.
@@ -9687,7 +10408,7 @@ export function createProject(proposerPubkey: string, title: string, description
         title: title.trim().slice(0, 100),
         description: description.trim().slice(0, 500),
         proposerPubkey, proposerCallsign: member.callsign,
-        requestedAmount: Math.round(requestedAmount * 100) / 100,
+        requestedAmount_c: requestedAmount,
         status: 'proposed', createdAt: new Date().toISOString()
     };
     
@@ -9710,14 +10431,14 @@ export function createProject(proposerPubkey: string, title: string, description
             db.prepare(`
                 INSERT INTO members (
                     public_key, callsign, joined_at, status,
-                    is_treasury, earned_credit, earned_surplus,
-                    purpose, goal_amount, lifecycle, paused, updated_at
+                    is_treasury, earned_credit_c, earned_surplus_c,
+                    purpose, goal_amount_c, lifecycle, paused, updated_at
                 ) VALUES (?, ?, ?, 'proposed', 1, 0, 0, ?, ?, 'bounded', 0, ?)
             `).run(
                 project.id, callsign, now,
-                project.description || project.title, project.requestedAmount, now
+                project.description || project.title, project.requestedAmount_c, now
             );
-            db.prepare("INSERT OR IGNORE INTO accounts (public_key, balance, last_demurrage_epoch) VALUES (?, 0, 0)").run(project.id);
+            db.prepare("INSERT OR IGNORE INTO accounts (public_key, balance_c, last_demurrage_epoch) VALUES (?, 0, 0)").run(project.id);
             ledger.initializeGenesisAccount(project.id);
             ledger.setDecayExempt(project.id);
             if (proposerPubkey) {
@@ -9736,8 +10457,8 @@ export function createProject(proposerPubkey: string, title: string, description
     return project;
 }
 
-export function updateProject(proposerPubkey: string, projectId: string, title: string, description: string, requestedAmount: number): boolean {
-    if (!title.trim() || !Number.isFinite(requestedAmount) || requestedAmount <= 0) return false;
+export function updateProject(proposerPubkey: string, projectId: string, title: string, description: string, requestedAmount: unknown): boolean {
+    if (!title.trim() || !isHundredths(requestedAmount) || requestedAmount <= 0) return false;
     const row = db.prepare("SELECT value FROM node_config WHERE key='commons_projects'").get() as any;
     const projects: CommunityProject[] = row ? JSON.parse(row.value) : [];
     const index = projects.findIndex(p => p.id === projectId);
@@ -9747,7 +10468,7 @@ export function updateProject(proposerPubkey: string, projectId: string, title: 
 
     projects[index].title = title.trim().slice(0, 100);
     projects[index].description = description.trim().slice(0, 500);
-    projects[index].requestedAmount = Math.round(requestedAmount * 100) / 100;
+    projects[index].requestedAmount_c = requestedAmount;
     
     const now = new Date().toISOString();
     // The enterprise row's name, by the one name rule, as at the create (engine projectRowName): the title is kept as typed.
@@ -9757,12 +10478,12 @@ export function updateProject(proposerPubkey: string, projectId: string, title: 
         db.prepare(`UPDATE node_config SET value=? WHERE key='commons_projects'`).run(JSON.stringify(projects));
         db.prepare(`
             UPDATE members
-            SET callsign = ?, purpose = ?, goal_amount = ?, updated_at = ?
+            SET callsign = ?, purpose = ?, goal_amount_c = ?, updated_at = ?
             WHERE public_key = ?
         `).run(
             rowName,
             projects[index].description || projects[index].title,
-            projects[index].requestedAmount,
+            projects[index].requestedAmount_c,
             now,
             projectId
         );
@@ -9781,12 +10502,12 @@ export function deleteProject(proposerPubkey: string, projectId: string): boolea
     if (projects[index].proposerPubkey !== proposerPubkey) return false;
     if (projects[index].status !== 'proposed') return false;
 
-    const acc = db.prepare('SELECT balance FROM accounts WHERE public_key = ?').get(projectId) as { balance: number } | undefined;
-    if (acc && Math.abs(acc.balance) > 1e-9) {
-        throw new Error(tr('Cannot delete enterprise account with non-zero balance ({balance} Beans). Sweep or refund funds first.', { balance: acc.balance }));
+    const acc = db.prepare('SELECT balance_c FROM accounts WHERE public_key = ?').get(projectId) as { balance_c: number } | undefined;
+    if (acc && acc.balance_c !== 0) {
+        throw new Error(tr('Cannot delete enterprise account with non-zero balance ({balance} Beans). Sweep or refund funds first.', { balance: formatHundredths(acc.balance_c, 'en') }));
     }
     const acct = ledger.getAccount(projectId);
-    if (acct && Math.abs(acct.balance) > 0.0001) {
+    if (acct && acct.balance_c !== 0) {
         throw new Error(word('Cannot delete project with non-zero balance: would violate ledger conservation'));
     }
 
@@ -9794,7 +10515,7 @@ export function deleteProject(proposerPubkey: string, projectId: string): boolea
     db.transaction(() => {
         db.prepare(`UPDATE node_config SET value=? WHERE key='commons_projects'`).run(JSON.stringify(projects));
         if (db.prepare(`DELETE FROM treasury_operators WHERE treasury_pubkey = ?`).run(projectId).changes > 0) engine.keepersChanged(db, projectId);
-        db.prepare(`DELETE FROM accounts WHERE public_key = ? AND ABS(balance) < 0.0001`).run(projectId);
+        db.prepare(`DELETE FROM accounts WHERE public_key = ? AND balance_c = 0`).run(projectId);
         db.prepare(`UPDATE members SET status = 'pruned', updated_at = strftime('%Y-%m-%dT%H:%M:%fZ','now') WHERE public_key = ?`).run(projectId);
         writeTombstone('projects', projectId);
         writeTombstone('members', projectId);
@@ -9833,7 +10554,7 @@ export function getAllProjects(): CommunityProject[] {
     // Unify with bounded enterprises from members table (docs/the-commons.md §2.1, Slice 3)
     try {
         const enterprises = db.prepare(`
-            SELECT m.public_key, m.callsign, m.bio, m.purpose, m.goal_amount, m.status, m.joined_at,
+            SELECT m.public_key, m.callsign, m.bio, m.purpose, m.goal_amount_c, m.status, m.joined_at,
                    (SELECT member_pubkey FROM treasury_operators WHERE treasury_pubkey = m.public_key AND role = 'lead' LIMIT 1) as lead_keeper,
                    (SELECT member_pubkey FROM treasury_operators WHERE treasury_pubkey = m.public_key LIMIT 1) as any_keeper
             FROM members m
@@ -9851,7 +10572,7 @@ export function getAllProjects(): CommunityProject[] {
                 // Keep live values from members table so blob doesn't shadow SQL
                 existing.title = e.callsign || existing.title;
                 existing.description = e.purpose || e.bio || existing.description;
-                if (e.goal_amount != null) existing.requestedAmount = Number(e.goal_amount);
+                if (e.goal_amount_c != null) existing.requestedAmount_c = Number(e.goal_amount_c);
                 if (e.status) existing.status = e.status.toLowerCase() as any;
             } else {
                 blobProjects.push({
@@ -9860,7 +10581,7 @@ export function getAllProjects(): CommunityProject[] {
                     description: e.purpose || e.bio || '',
                     proposerPubkey: lead,
                     proposerCallsign: leadMember?.callsign || e.callsign,
-                    requestedAmount: Number(e.goal_amount || 0),
+                    requestedAmount_c: Number(e.goal_amount_c || 0),
                     status: (e.status || 'proposed').toLowerCase() as any,
                     createdAt: e.joined_at || new Date().toISOString(),
                 });
@@ -9875,16 +10596,12 @@ export function getAllProjects(): CommunityProject[] {
     return blobProjects.filter(p => !prunedIds.has(p.id) && (p.status as string) !== 'pruned' && (p.status as string) !== 'deleted');
 }
 
+/** The Commons pot, whole hundredths (exact: there is nothing to round). */
 export function getCommonsBalance(): number {
-    return Math.round(COMMONS_BALANCE * 100) / 100;
+    return COMMONS_BALANCE;
 }
 
-/**
- * The Commons pot UNROUNDED. For snapshot/restore, not for display.
- *
- * `getCommonsBalance()` rounds to 2dp for presentation, so restoring a snapshot taken through it would
- * itself lose up to half a cent — the pot must be put back exactly as it was found.
- */
+/** The Commons pot, whole hundredths, for snapshot and restore: the same figure as getCommonsBalance. */
 export function getCommonsBalanceExact(): number {
     return COMMONS_BALANCE;
 }
@@ -9947,12 +10664,12 @@ export function runLedgerAudit(): { sumBalances: number; baseline: number; drift
 }
 
 /** Null where Beans are off: the audit does not run there (engine/audit.ts). */
-export function runWashSybilMetricsAudit(): { totalNegative: number; accountsNearFloor: number; delinquentCount: number; cohortAnomalies: number } | null {
+export function runWashSybilMetricsAudit(): engine.WashSybilMetrics | null {
     return runWashSybilMetricsEngine();
 }
 
 /** runWashSybilMetricsAudit a slice at a time, as the node's timers run it (engine/audit.ts). */
-export function runWashSybilMetricsAuditSliced(opts: { sliceMs?: number; onYield?: () => void } = {}): Promise<{ totalNegative: number; accountsNearFloor: number; delinquentCount: number; cohortAnomalies: number } | null> {
+export function runWashSybilMetricsAuditSliced(opts: { sliceMs?: number; onYield?: () => void } = {}): Promise<engine.WashSybilMetrics | null> {
     return runWashSybilMetricsAuditInSlices(opts);
 }
 
@@ -9997,12 +10714,12 @@ export function promotionSanityCheck(): { sumBalances: number; baseline: number;
 // signal) on the admin dashboard. Each entry's address is kept 7 days, then
 // null ("address no longer kept"): services/address-retention.ts.
 
-export interface ReplicationAccessEvent { at: number; ip: string | null; auth: 'token' | 'admin-pw' | 'rejected'; reason?: string; }
+export interface ReplicationAccessEvent { at: number; ip: string | null; auth: 'token' | 'rejected'; reason?: string; }
 export interface ReplicationAccessLog {
     totalPulls: number;
     lastPullAt: number | null;
     lastPullIp: string | null;
-    lastPullAuth: 'token' | 'admin-pw' | null;
+    lastPullAuth: 'token' | null;
     totalRejected: number;
     lastRejectedAt: number | null;
     lastRejectedIp: string | null;
@@ -10127,8 +10844,17 @@ export function registerPushToken(
 
 export type PushRegistration = 'registered' | 'left' | 'key_rate_limited' | 'rate_limited' | 'busy' | 'failed';
 
-function hasMembersRow(publicKey: string): boolean {
+/** Whether this key has a row here, a member's or a visitor's (a key with none is a stranger: STRANGER_PUSH_RULES). */
+export function hasMembersRow(publicKey: string): boolean {
     return !!db.prepare('SELECT 1 FROM members WHERE public_key = ?').get(publicKey);
+}
+
+/**
+ * Whether this key already holds a row for this phone's token (a registration again adds none, and is never refused:
+ * routes/community.ts POST /api/push-tokens). Throws without this server's key ({@link registerPushToken} then fails too).
+ */
+export function holdsPushToken(publicKey: string, token: string): boolean {
+    return !!db.prepare('SELECT 1 FROM push_tokens WHERE public_key = ? AND token_id = ?').get(publicKey, pushTokenId(token));
 }
 
 /**
@@ -10182,9 +10908,12 @@ function dropStalestTokens(publicKey: string, kept: string): void {
 
 /**
  * What a key with no row here (neither a member's nor a visitor's) may store of push tokens (registerPushToken). Such a
- * key registers before its account here exists (a knock waiting for its answer, a join under way). Nothing is sent to
- * it until it has a row, and then none of this applies. Refused, the app tries again within a minute, then less often,
- * and lands once its row is made (apps/native utils/push-registrations.ts).
+ * key registers while it waits for the answer to its request to join here: the route takes a new token of one only with a
+ * request members can still answer (routes/community.ts POST /api/push-tokens; web push W4), and what it sends such a key
+ * is that answer, `join.answered`, and nothing else (engine/knocks.ts tellAskerAnswered). Its rows go when the request is
+ * cancelled, declined or lapses (engine/knocks.ts dropAskerPhonesOf, tidyKnocks); once the key joins, none of this
+ * applies. A key joining by an invite has its row by then. Refused, the app tries again within a minute, then less often
+ * (apps/native utils/push-registrations.ts).
  */
 export const STRANGER_PUSH_RULES = {
     /**
@@ -10342,7 +11071,7 @@ export function getMemberPreference(publicKey: string, prefKey: string): string 
  * setHolidayMode alone switches it, after its open-trades check. A visitor's row sets these too (visitor-allowlist.ts). The
  * only other preferences a member sets are their Home's (HOME_PREFERENCE_KEYS, engine/home-preferences.ts), a member's alone.
  */
-export const PUSH_PREFERENCE_KEYS: readonly string[] = ['notify_chat', 'notify_marketplace', 'notify_escrow', 'notify_recovery', 'notify_knocks', 'eventReminderOffsets'];
+export const PUSH_PREFERENCE_KEYS: readonly string[] = ['notify_chat', 'notify_marketplace', 'notify_escrow', 'notify_recovery', 'notify_knocks', ASKED_PUSH_PREF, FORUM_PUSH_PREF, NEW_EVENT_PUSH_PREF, 'eventReminderOffsets'];
 
 /**
  * "Show me as a connection in common" (docs/trust-profile-and-trade-safety.md §2), on unless the member turns it off: off,
@@ -10388,6 +11117,12 @@ export function getMemberPreferences(publicKey: string, reader?: string): Record
         notify_escrow: 'true',
         notify_recovery: 'true',
         notify_knocks: 'false',
+        // "When a neighbour asks for something I'm into" (engine/asked-push.ts): on until the member turns it off.
+        [ASKED_PUSH_PREF]: 'true',
+        // The Forum switch (engine/forum-notices.ts, slice F5): its four kinds, on until the member turns it off.
+        [FORUM_PUSH_PREF]: 'true',
+        // "When someone posts a new event" (engine/event-new-push.ts, slice NEa): on until the member turns it off.
+        [NEW_EVENT_PUSH_PREF]: 'true',
     };
     for (const r of rows) {
         // The stored reminders key (EVENT_REMINDER_PREF_KEY) isn't one of these either: it is served as eventReminderOffsets below.
@@ -10477,9 +11212,12 @@ export function isOnHoliday(publicKey: string): boolean {
 // Holiday mode may only be switched ON when this is zero: going away mid-deal would strand a
 // counterparty's escrow or an open request.
 export function countOpenTrades(publicKey: string): number {
+    // A standing deal's period where this member is the payee doesn't count (DESIGN-standing-deals-fable §2.5): a payee may
+    // go on holiday while their standing deals run. The payer is held back by setHolidayMode's own standing-deal check.
     const row = db.prepare(
-        `SELECT COUNT(*) as n FROM marketplace_transactions WHERE (buyer_pubkey = ? OR seller_pubkey = ?) AND status IN ('requested','pending')`
-    ).get(publicKey, publicKey) as any;
+        `SELECT COUNT(*) as n FROM marketplace_transactions WHERE (buyer_pubkey = ? OR seller_pubkey = ?) AND status IN ('requested','pending')
+           AND NOT (standing_id IS NOT NULL AND seller_pubkey = ?)`
+    ).get(publicKey, publicKey, publicKey) as any;
     return row?.n || 0;
 }
 
@@ -10499,6 +11237,14 @@ export function assertNotOnHoliday(publicKey: string): void {
  */
 export function setHolidayMode(publicKey: string, enabled: boolean): { ok: true; openTrades: number } {
     if (!getActingMember(publicKey)) throw new Error(word('Member not found'));
+    // A payer with a standing deal still running (between its periods too) stops it first (DESIGN-standing-deals-fable §2.5).
+    const standingTitle = enabled ? standingDealBlockingHoliday(publicKey) : null;
+    if (standingTitle !== null) {
+        const err: any = new Error(standingLines.holidayPayer(standingTitle));
+        err.openTrades = Math.max(1, countOpenTrades(publicKey));
+        err.code = 'standing_deal_running';
+        throw err;
+    }
     const open = countOpenTrades(publicKey);
     if (enabled && open > 0) {
         const err: any = new Error(trn(open, 'You have {n} active trade in progress. Complete or cancel it before switching on holiday mode.',
@@ -10524,8 +11270,11 @@ export function setHolidayMode(publicKey: string, enabled: boolean): { ok: true;
 
 // ===================== GENERIC PUSH DISPATCHER =====================
 
-/** A push's category: the member's preference that gates it (`notify_<category>`), and its Android channel. */
-export type PushCategory = 'chat' | 'marketplace' | 'escrow' | 'recovery' | 'knocks';
+/**
+ * A push's category: the member's preference that gates it (`notify_<category>`), and its Android channel. `forum`: the
+ * forum's four kinds (engine/forum-notices.ts), on the phone's own BeanPool channel, which every phone already has.
+ */
+export type PushCategory = 'chat' | 'marketplace' | 'escrow' | 'recovery' | 'knocks' | 'forum';
 
 /**
  * Notices to a node's owners about the server itself (services/alerts.ts, services/standby-health.ts): sent whatever the
@@ -10534,8 +11283,11 @@ export type PushCategory = 'chat' | 'marketplace' | 'escrow' | 'recovery' | 'kno
  */
 const OWNER_SERVER_KINDS: ReadonlySet<PushNoticeKind> = new Set<PushNoticeKind>(['owner.alert', 'owner.standby']);
 
-/** The kinds of push that carry a member's own line, which nobody who has blocked them gets (dispatchPushNotification). */
-const BLOCKED_AUTHORS_LINE_KINDS: ReadonlySet<PushNoticeKind> = new Set<PushNoticeKind>(['chat.group', 'chat.mention']);
+/**
+ * The kinds of push that carry a member's own line, which nobody who has blocked them gets (dispatchPushNotification). The
+ * forum's reply and mention too: engine/forum-notices.ts leaves those members out already, and this holds it here as well.
+ */
+const BLOCKED_AUTHORS_LINE_KINDS: ReadonlySet<PushNoticeKind> = new Set<PushNoticeKind>(['chat.group', 'chat.mention', 'forum.reply', 'forum.mention']);
 
 /**
  * Generic push notification dispatcher with category-based preference gating,
@@ -10553,8 +11305,26 @@ const BLOCKED_AUTHORS_LINE_KINDS: ReadonlySet<PushNoticeKind> = new Set<PushNoti
  * the time, the community, the signature), and nothing else. `title`, `body` and `data` are what the sender wrote (who,
  * which listing, how many beans, where a tap lands): they stay on this server as the notice's details, which only the
  * recipient reads (engine/push-notices.ts, GET /api/notices/push/:id), and none of them reaches Expo, Apple or Google.
+ *
+ * Browsers too (services/web-push.ts, DESIGN-web-notifications-fable.md §2.2), after Expo's part, with the same words and
+ * notice, encrypted to the browser (engine/web-push-subscriptions.ts webPushTargetOpener): every kind to a member's own
+ * browsers (W2), under the same switch as their phones, and `join.answered` to the browser an applicant asked to be told
+ * on (W1), for `options.ttlSeconds`. Each kind's TTL, urgency and topic are webPushDelivery's (a chat's topic is its kind,
+ * so a browser away for a while gets one message of it, not every one).
+ *
+ * Answers how many messages went to the push services (a phone's to Expo, a browser's by web push). {@link deliverPushNotices}
+ * also says how many members were told: a notice kept for them is on their bell (web notifications W0), a phone or not.
  */
-export function dispatchPushNotification(
+export function dispatchPushNotification(...args: Parameters<typeof deliverPushNotices>): number {
+    return deliverPushNotices(...args).sent;
+}
+
+/**
+ * {@link dispatchPushNotification}, answering both counts: `sent`, the messages handed to Expo and to web push, and `told`,
+ * the members a notice was kept for (each one's bell lists it, whether a phone of theirs is registered here or not). A
+ * sender that tells one member instead of another asks `told`: a member with only the web app is told by their bell.
+ */
+export function deliverPushNotices(
     targetPubkeys: string[],
     actorPubkey: string,
     title: string,
@@ -10568,8 +11338,16 @@ export function dispatchPushNotification(
      * request can't tell the two apart (#1403 re-review).
      */
     rehearsal = false,
-): number {
-    if (getNodeRole() === 'backup') return 0;
+    /**
+     * `ttlSeconds`: how long a browser's push may wait (web push W1). `detailsFor`: what one recipient's details carry beside
+     * `data` (their kept copy, `noticeId`: kept-notices.ts keptNoticeDetails), never in the push. `bellOnly`: the notices are
+     * kept and each member's open apps hear of theirs, under the same switch, but nothing goes to Expo or a browser (a forum
+     * mention from someone who was pushed about within the hour, engine/forum-notices.ts).
+     */
+    options: { ttlSeconds?: number; detailsFor?: PushDetailsFor; bellOnly?: boolean } = {},
+): { sent: number; told: number } {
+    const none = { sent: 0, told: 0 };
+    if (getNodeRole() === 'backup') return none;
     // Filter out the actor and SYSTEM from targets. A push that carries the blocked member's own line never reaches
     // someone who has blocked them (engine/member-blocks.ts): a line or an @mention in a group's chat, which is shared and
     // shows them the line, comes with no push. Only those kinds: a direct line from them is withheld before any push
@@ -10578,7 +11356,7 @@ export function dispatchPushNotification(
     // every other notice still go, whoever caused them (#1403 review).
     const blockers = BLOCKED_AUTHORS_LINE_KINDS.has(kind) ? blockersOf(actorPubkey) : null;
     const recipients = targetPubkeys.filter(pk => pk !== actorPubkey && pk !== 'SYSTEM' && !blockers?.has(pk));
-    if (recipients.length === 0) return 0;
+    if (recipients.length === 0) return none;
 
     const prefKey = `notify_${categoryId}`;
     
@@ -10589,6 +11367,7 @@ export function dispatchPushNotification(
         escrow: 'escrow',
         recovery: 'recovery',
         knocks: 'knocks',
+        forum: 'default',
     };
 
     // Map categoryId to notification sound
@@ -10598,6 +11377,7 @@ export function dispatchPushNotification(
         escrow: 'default',
         recovery: 'default',
         knocks: 'default',
+        forum: 'default',
     };
 
     // The kind's words in each phone's language (its registration's `lang`; English without one), once per language a send.
@@ -10613,30 +11393,43 @@ export function dispatchPushNotification(
     // is here only for the ticket's check, in memory, while this send lasts.
     const phones: { publicKey: string; tokenId: string; token: string }[] = [];
     const notices: PushNoticeRow[] = [];
-    // The key read once for the whole send (an announcement reaches every member's phones).
+    const webSends: WebPushSend[] = [];
+    // The key read once for the whole send (an announcement reaches every member's phones and browsers).
     const open = pushTokenOpener();
+    const browsersOf = webPushTargetOpener();
 
     for (const pk of recipients) {
         // Check user's notification preference for this category
         // Owners and admins are always told someone asked to join (front doors S1, design §5.2): their switch isn't read
         // for it. The role is looked up for that kind only.
-        const alwaysTold = OWNER_SERVER_KINDS.has(kind)
-            || (kind === 'community.knock' && ['owner', 'admin'].includes(nodeRoleOf(pk) ?? ''));
+        // The applicant who tapped "Tell me when they answer" asked for exactly this one (web push W1), and has no switches.
+        const alwaysTold = OWNER_SERVER_KINDS.has(kind) || kind === 'join.answered'
+            || ((kind === 'community.knock' || kind === 'community.knock-shared') && ['owner', 'admin'].includes(nodeRoleOf(pk) ?? ''));
         const pref = alwaysTold ? null : getMemberPreference(pk, prefKey);
         if (pref === 'false') {
             console.log(`[Push] Skipped ${pk.slice(0, 8)} — ${prefKey} disabled`);
             continue;
         }
 
-        const tokens = getPushTokens(pk, open);
-        if (tokens.length === 0) continue;
+        // The bell (DESIGN-web-notifications-fable.md §2.1): the notice is kept for every member here it is for, a phone
+        // or not, so the web app, and a phone with no push, list what the phone is buzzed with. Not for a key that can't
+        // read it here (no member, a visitor's row, a closed account) unless a phone of theirs is registered, as before;
+        // a key with no row at all is a phone waiting for the answer to its request to join (web push W4), and is told
+        // that answer and nothing else, as its browser is (engine/web-push-subscriptions.ts webPushTargetOpener). The row
+        // is looked up only for a key with a phone here.
+        const held = getPushTokens(pk, open);
+        const tokens = held.length === 0 || kind === 'join.answered' || hasMembersRow(pk) ? held : [];
+        const browsers = browsersOf(pk, kind);
+        if (tokens.length === 0 && browsers.length === 0 && !passesReadGate(pk)) continue;
+
+        // One notice per recipient, the same on each of their phones and browsers.
+        const notice = newPushNotice(kind, pk, sentAt);
+        const extra = options.detailsFor?.(pk);
+        notices.push({ id: notice.id, recipient: pk, kind, title, body, data: extra ? { ...data, ...extra } : data, sentAt });
+        if (tokens.length === 0 && browsers.length === 0) continue;
 
         // The badge sets the app icon: the unread lines in the chats the member's list shows, and no others.
         const totalUnread = getListedUnreadTotal(pk);
-
-        // One notice per recipient, the same on each of their phones.
-        const notice = newPushNotice(kind, pk, sentAt);
-        notices.push({ id: notice.id, recipient: pk, kind, title, body, data, sentAt });
 
         for (const { tokenId, token, platform, lang } of tokens) {
             const words = phoneWords(lang);
@@ -10650,8 +11443,9 @@ export function dispatchPushNotification(
                 categoryId,
             };
 
-            // iOS: a chat's notice wakes the app, as it did when a conversation id in the data decided it
-            if (platform === 'ios' && PUSH_NOTICE_KINDS[kind].tab === 'chats') {
+            // iOS: a chat's notice wakes the app, as it did when a conversation id in the data decided it. The forum's sit in the
+            // Chat tab too, but the app has nothing to fetch in the background for them.
+            if (platform === 'ios' && PUSH_NOTICE_KINDS[kind].tab === 'chats' && !kind.startsWith('forum.')) {
                 msg._contentAvailable = true;
             }
 
@@ -10663,11 +11457,22 @@ export function dispatchPushNotification(
             allMessages.push(msg);
             phones.push({ publicKey: pk, tokenId, token });
         }
+
+        for (const { subId, lang, target } of browsers) {
+            const words = phoneWords(lang);
+            webSends.push({
+                publicKey: pk, subId, target, ...webPushDelivery(kind, options.ttlSeconds),
+                payload: { title: words.title, body: words.body, data: notice.data, tab: PUSH_NOTICE_KINDS[kind].tab },
+            });
+        }
     }
 
-    if (allMessages.length === 0) return 0;
-    if (rehearsal) return 0;
+    if (rehearsal || notices.length === 0) return none;
     keepPushNotices(notices);
+    // Each member's open apps hear of their own at once (the bell's count): the id and kind, never the words.
+    for (const n of notices) tellBell(n.recipient, { type: 'push_notice', id: n.id, kind: n.kind });
+    const told = notices.length;
+    if (options.bellOnly || (allMessages.length === 0 && webSends.length === 0)) return { sent: 0, told };
 
     // Batch send to Expo (max 100 per request)
     for (let i = 0; i < allMessages.length; i += 100) {
@@ -10686,7 +11491,8 @@ export function dispatchPushNotification(
             console.warn('[Push] Failed to send push notification:', sanitizeMessage(String(err?.message ?? err)));
         });
     }
-    return allMessages.length;
+    sendWebPushes(webSends);
+    return { sent: allMessages.length + webSends.length, told };
 }
 
 /**
@@ -10782,12 +11588,12 @@ export function sendPushNotification(postId: string, type: SystemMessageType, me
         },
         [SystemMessageType.ESCROW_FUNDED]: {
             title: '🔒 Credits Locked in Escrow',
-            body: `${meta.amount} Beans placed in escrow for "${postTitle}"`,
+            body: `${formatHundredths(meta.amount_c, 'en')} Beans placed in escrow for "${postTitle}"`,
             data: { screen: 'post', postId }
         },
         [SystemMessageType.ESCROW_RELEASED]: {
             title: '✅ Credits Released!',
-            body: `Payment of ${meta.amount} Beans released for "${postTitle}"`,
+            body: `Payment of ${formatHundredths(meta.amount_c, 'en')} Beans released for "${postTitle}"`,
             data: { screen: 'post', postId }
         },
         [SystemMessageType.ESCROW_CANCELLED]: {
@@ -10837,6 +11643,16 @@ export function bumpGroupsVersion(): void { _groupsVersion++; }
 function getGroupActiveMemberRecipients(groupId: string, extraPubkeys: string[] = []): string[] {
     const rows = db.prepare("SELECT member_pubkey FROM group_members WHERE group_id = ? AND status = 'active'").all(groupId) as any[];
     return Array.from(new Set([...rows.map(r => r.member_pubkey), ...extraPubkeys.filter(Boolean)]));
+}
+
+/**
+ * Who hears that an invitation to a group was made, declined or withdrawn: the group's active convenors, the person invited
+ * and the member who made it. Never the group at large: who is invited is for the people who may read it
+ * (GET /api/groups/:id/invitations, engine/group-invitations.ts).
+ */
+function invitationAudience(groupId: string, ...extraPubkeys: Array<string | null | undefined>): string[] {
+    const convenors = db.prepare("SELECT member_pubkey FROM group_members WHERE group_id = ? AND role = 'convenor' AND status = 'active'").all(groupId) as any[];
+    return Array.from(new Set([...convenors.map(r => r.member_pubkey as string), ...extraPubkeys.filter((k): k is string => !!k)]));
 }
 
 /**
@@ -10990,6 +11806,8 @@ const ROLE_WORDS: Record<GroupRole, string> = { convenor: 'a convenor', member: 
  * nothing — they are not in the group yet.
  */
 function afterGroupMembershipChange(groupId: string, targetPubkey: string, wasActive: boolean, meta: Record<string, unknown> = {}): void {
+    // Invited again, joined or admitted: an earlier "Declined" is no longer how things stand (engine/group-invitations.ts).
+    clearInviteDecline(groupId, targetPubkey);
     try {
         syncGroupThreadMembership(groupId, targetPubkey);
         const nowActive = isGroupMemberEngine(db, groupId, targetPubkey);
@@ -11090,6 +11908,8 @@ export function closeGroupByVote(groupId: string, decisionId: string): ReturnTyp
     const cancelled = cancelClosedGroupPosts(groupId);
     db.prepare('UPDATE groups SET updated_at = ? WHERE id = ?').run(now, groupId);
     afterClosingCircle(groupId);
+    // Its guests from other communities are removed and their homes told (engine/group-guests.ts closeGroupGuests).
+    closeGroupGuests(groupId);
     return cancelled;
 }
 
@@ -11189,10 +12009,19 @@ export function removeGroupMember(groupId: string, actorPubkey: string, targetPu
     if (actorPubkey !== targetPubkey) assertGroupActorIsMember(actorPubkey);
     assertNotOpenLeadCandidate(groupId, actorPubkey, targetPubkey);
     const wasActive = isGroupMemberEngine(db, groupId, targetPubkey);
+    const before = getGroupMemberEngine(db, groupId, targetPubkey);
     // A removal is the rotation (§2.4): the convenor's epoch, wrapped to everyone but the removed member, in the same
     // transaction. Leaving carries none (the leaver would know the key): the current epoch goes stale instead.
-    const res = withMembershipEpoch(groupId, actorPubkey, epoch, () => removeGroupMemberEngine(db, groupId, actorPubkey, targetPubkey),
-        { allowed: ['remove'], subject: targetPubkey });
+    const res = withMembershipEpoch(groupId, actorPubkey, epoch, () => {
+        const removed = removeGroupMemberEngine(db, groupId, actorPubkey, targetPubkey);
+        if (removed && actorPubkey === targetPubkey) {
+            // Their own leaving ends any earlier "Declined"; declining an open invitation is the one leaving that leaves one,
+            // for the member who made the invitation to read and nobody else (engine/group-invitations.ts).
+            clearInviteDecline(groupId, targetPubkey);
+            if (before?.status === 'invited') recordInviteDecline(groupId, targetPubkey, before.invitedBy, before.joinedAt, new Date().toISOString());
+        }
+        return removed;
+    }, { allowed: ['remove'], subject: targetPubkey });
     if (res) {
         afterLeavingCircle(groupId, targetPubkey);
         // Leaving drops their vote on the group's open votes; a removal by a convenor keeps it (§2.6).
@@ -11211,10 +12040,29 @@ export function removeGroupMember(groupId: string, actorPubkey: string, targetPu
             }
         } catch (e) { console.warn('[Groups] Could not update the group chat after a removal:', e); }
         bumpGroupsVersion();
-        const recipients = getGroupActiveMemberRecipients(groupId, [targetPubkey]);
+        // An invitation declined or withdrawn is not the group's business: only the convenors, the person invited and the
+        // member who made it hear of it. Everyone else hears of a member leaving or being removed.
+        const recipients = before?.status === 'invited'
+            ? invitationAudience(groupId, targetPubkey, before.invitedBy)
+            : getGroupActiveMemberRecipients(groupId, [targetPubkey]);
         broadcast({ type: 'group_member_removed', groupId, memberPubkey: targetPubkey }, recipients);
     }
     return res;
+}
+
+/**
+ * "Withdraw" on a group's invitations list (DELETE /api/groups/:id/invitations/:pubkey): takes back an invitation ONLY
+ * while it is still open. The engine refuses, inside the transaction that would delete it, a person who has accepted
+ * since the list was read (INVITATION_ALREADY_JOINED): the list may be minutes old, and removeGroupMember would remove
+ * the member who just joined. Nobody invited is in the chat, so no key changes and no line is written; it is not the
+ * group's business, so only the convenors, the person invited and the member who made it hear of it.
+ */
+export function withdrawGroupInvitation(groupId: string, actorPubkey: string, targetPubkey: string): boolean {
+    assertGroupActorIsMember(actorPubkey);
+    const before = withdrawGroupInvitationEngine(db, groupId, actorPubkey, targetPubkey);
+    bumpGroupsVersion();
+    broadcast({ type: 'group_member_removed', groupId, memberPubkey: targetPubkey }, invitationAudience(groupId, targetPubkey, before.invitedBy));
+    return true;
 }
 
 export function updateGroupPolicy(groupId: string, convenorPubkey: string, joinPolicy: JoinPolicy): Group {
@@ -11335,9 +12183,7 @@ export function inviteGroupMember(groupId: string, convenorPubkey: string, targe
     // Inviting someone who had asked to join admits them at once.
     afterGroupMembershipChange(groupId, targetPubkey, wasActive, { approvedBy: convenorPubkey });
     bumpGroupsVersion();
-    const convenors = db.prepare("SELECT member_pubkey FROM group_members WHERE group_id = ? AND role = 'convenor' AND status = 'active'").all(groupId) as any[];
-    const recipients = Array.from(new Set([...convenors.map(r => r.member_pubkey), targetPubkey]));
-    broadcast({ type: 'group_member_invited', groupId, member: res }, recipients);
+    broadcast({ type: 'group_member_invited', groupId, member: res }, invitationAudience(groupId, convenorPubkey, targetPubkey));
     // Only an invitation this call made: one already open, or someone who had asked and is now admitted, is no new
     // invitation. After the answer, never inside it: the push is skipped for a member who has blocked the convenor, and
     // its work in the answer would tell the convenor so by how fast the answer came (#1403 review).
@@ -11359,6 +12205,12 @@ export function getGroupThread(groupId: string, viewerPubkey: string | undefined
 export function postGroupThreadMessage(groupId: string, authorPubkey: string, line: GroupLineIn, clientId?: string): EventThreadMessage {
     assertGroupNotClosed(groupId);
     return postGroupThreadMessageEngine(getMessagingCb(), groupId, authorPubkey, line, clientId);
+}
+
+/** A guest's line from another community (engine/group-guests.ts takeGuestItem, which checked they are in): as a member's. */
+export function postGuestGroupLine(groupId: string, guestKey: string, line: GroupLineIn, clientId?: string): EventThreadMessage {
+    assertGroupNotClosed(groupId);
+    return postGroupThreadMessageEngine(getMessagingCb(), groupId, guestKey, line, clientId, { guest: true });
 }
 
 export function removeGroupThreadMessage(groupId: string, messageId: string, actorPubkey: string): EventThreadMessage {

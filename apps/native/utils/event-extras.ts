@@ -92,6 +92,11 @@ export function formatReminderChoice(offsets: number[] | null, fallback: number[
     return formatReminderOffsets(offsets);
 }
 
+// ===================== WHAT THE NODE WILL STILL SEND (slices N2b, N5b) =====================
+// The event page's named line and the reminder box's true line say only what this reads as coming, so the page never promises
+// what the node won't do. One rule for both apps, in @beanpool/core (event-notices.ts), since the web app draws the same lines.
+export { eventNoticesComing, eventStillOn, remindersToCome, type EventNoticesComing, type EventReminderChoiceRead } from '@beanpool/core';
+
 // ===================== THE EVENT'S LINK, AND SHARING IT =====================
 
 /**

@@ -10,12 +10,14 @@
  */
 
 import { LanguageSwitch } from '../components/LanguageSwitch';
+import { StepAction } from '../components/StepAction';
+import { NodeApkLink } from '../components/NodeApkLink';
 import { BoldWords } from '../components/BoldWords';
 import { Sentence } from '../components/Sentence';
 import { isAppsGlobal, phoneLaterLines } from '../lib/global-entry';
 import { webAppAddress, webAppHost } from '../lib/former-address';
 import { useLanguage } from '../lib/useLanguage';
-import React, { useState, useRef, useEffect, useId } from 'react';
+import React, { useState, useRef, useEffect, useId, useMemo } from 'react';
 import {
     checkIdentitySave, clearUnsentPendingJoin, completeInviteSent, createIdentityFromMnemonic, generateIdentity, identityFromMnemonic,
     importIdentity, loadInviteSent, markInviteSent, releaseInviteSent, settleRefusedInviteSend, updateCallsign, getMnemonic, hasMnemonic,
@@ -25,22 +27,28 @@ import {
 import { validateMnemonic } from '../lib/mnemonic';
 
 import {
-    redeemInvite, redeemOfflineTicket, registerMember, updateMemberProfile,
+    checkInvite, redeemInvite, redeemOfflineTicket, registerMember, updateMemberProfile,
     recordOnboardingEvent, initPairingApi, pollPairingApi, confirmPairingApi, cancelPairingApi, getNodeApiUrl,
-    getCommunityCard, getCommunityInfo, isRouteMissing, signedFetchWithKey, type CommunityInfo,
+    getCommunityCard, getCommunityInfo, signedFetchWithKey, nodeAddress, nodeHasNoOwner, type CommunityInfo,
 } from '../lib/api';
-import { CommunityCardPanel } from '../components/CommunityCardPanel';
-import { takeWelcomeDoor } from '../lib/community-card';
+import { keepWordsOnAccount } from '../lib/words-kept';
+import { NoOwnerCard } from '../components/NoOwnerCard';
+import { askDoor, lookAroundUrl, onAndroid, takeWelcomeDoor } from '../lib/community-card';
+import { ownCommunityAddress } from '../lib/join-names';
 import { WebJoin, type JoinedResult } from '../components/WebJoin';
 import { keyLineWords } from '../components/key-lines';
-import { fetchConsentTerms, type ConsentTerms } from '../lib/known-consent';
-import { ConsentText } from '../components/ConsentText';
-import { LookAroundGlobal } from '../components/MembersOnlyListings';
+import { fetchKnownRule } from '../lib/known-rule';
+import { GLOBAL_COMMUNITY_URL } from '../components/MembersOnlyListings';
+import { FrontDoor, type MoreWay } from '../components/FrontDoor';
+import { StepDots } from '../components/StepDots';
+import { AskHere } from '../components/AskHere';
 import { WebRestore } from '../components/WebRestore';
 import { WebRekey } from '../components/WebRekey';
 import { rekeyCodeFromSearch } from '../lib/web-rekey';
 import { RecoveryKitButton } from '../components/RecoveryKitButton';
-import { AddSignIn } from '../components/OneWayBack';
+import { AddSignIn, startWayBackShown } from '../components/OneWayBack';
+import { NotifyAsk } from '../components/NotifyAsk';
+import { laterFromAsk, notifyJoinDueHere, notifyPrompterHere, turnOnAsk, type WebPushFailure } from '../lib/web-push';
 import { askPersistentStorage, captureAuthReturn, checkMembershipWithKey, MAX_JOIN_CALLSIGN, PRIVATE_PREVIEW_MESSAGE, probeMembership, providerLabel, suggestCallsigns } from '../lib/web-join';
 import { privatePreviewOn } from '../lib/visitor-lobby';
 import { nodeNameFor, withNodeName } from '../lib/member-name';
@@ -48,11 +56,15 @@ import { MEMBER_TICKET_REFUSED_TEXT } from '../lib/node-invites';
 import { resolveAvatarUrl } from '../lib/avatar';
 import { MemberAvatar } from '../components/MemberAvatar';
 import { QRCodeSVG } from 'qrcode.react';
-import { AVATAR_PICTURE, createPairingSession, currentLanguage, decryptPairingPayload, lowercaseRecoveryWords, nodeOrigin, photoStepNote, t, word, type CommunityCard } from '@beanpool/core';
+import { AVATAR_PICTURE, COMMUNITY_CARD_WORDS, NOTIFY_CHOICE, NOTIFY_SHOWN, communityCardName, createPairingSession, currentLanguage, notifyBrowserOutcome, notifyJoinChoice, notifyJoinWords, type NotifyJoinPath, decryptPairingPayload, inviteForInviteBox, joinRuleLines, joinStepList, lowercaseRecoveryWords, nodeOrigin, notANameLine, postRulesFor, t, word, type CommunityCard, type KnownRule } from '@beanpool/core';
 import { usePictureCrop } from '../components/PictureCropDialog';
 import { AreaStep } from '../components/AreaStep';
 import { nearbyListingsOn, rememberAreaPlace, senderForKey } from '../lib/member-area';
-import { formatInviteCode, normaliseInviteCode } from '../lib/invite-code';
+import { formatInviteCode, inviteNamesAnotherCommunity, normaliseInviteCode } from '../lib/invite-code';
+import { forgetKnockMark, isEstablishedKey, isKnockKey, knockWaitingKey, waitWithRestoredKey } from '../lib/knock-key';
+import { handoffJoined } from '../lib/handoff';
+import { readKnockStatus } from '../lib/knock';
+import { thisCommunityOrigin } from '../components/AskHere';
 import { sha256 } from '@noble/hashes/sha2.js';
 import { bytesToHex, utf8ToBytes } from '@noble/hashes/utils.js';
 
@@ -69,6 +81,18 @@ interface Props {
     onBack?: () => void;
     /** `/api/community/info` as the lobby already read it, so the page doesn't ask again. */
     initialInfo?: CommunityInfo;
+    /**
+     * Ask to join this community from here (DESIGN-shared-listing-door-fable.md §2.1): the card's form sent the request,
+     * and this browser now holds the key it asked with and waits (App's waiting page). Without it the card has no form.
+     */
+    onAsked?: (identity: BeanPoolIdentity) => void;
+    /**
+     * A member said yes to this browser's request: the invite, redeemed with the key the request was signed with (the
+     * invite is bound to it), then the wizard as after any invite, with the 12 words shown for the first time.
+     */
+    knockYes?: { invite: string; name: string };
+    /** Back to the waiting page, from a yes that couldn't be joined, or from the invite form, while a request waits. */
+    onBackToRequest?: () => void;
 }
 
 /** What an invite-sent record keeps of the code or ticket a key went with: its SHA-256, never the code itself. */
@@ -85,41 +109,16 @@ function inviteHash(code: string): string {
 function keptAnotherName(asked: string, kept: string, earlier = false): string | null {
     const sent = asked.trim();
     if (!sent || kept === sent) return null;
-    if (earlier) return t('You joined as {name} on an earlier try. Tap ← Back to change it.', { name: kept });
+    if (earlier) return t('You joined as {name} on an earlier try. Tap ‹ to change it.', { name: kept });
     return sent.length > MAX_JOIN_CALLSIGN
-        ? t("You're {name} here: a name here keeps {max} characters. Tap ← Back to change it.", { name: kept, max: MAX_JOIN_CALLSIGN })
-        : t("You're {name} here: {asked} was taken. Tap ← Back to change it.", { name: kept, asked: sent });
+        ? t("You're {name} here: a name here keeps {max} characters. Tap ‹ to change it.", { name: kept, max: MAX_JOIN_CALLSIGN })
+        : t("You're {name} here: {asked} was taken. Tap ‹ to change it.", { name: kept, asked: sent });
 }
 
 /** A rename the node took, whose copy in this browser could not be written (handleRename). Read when it is shown, in the language then. */
 const RENAME_NOT_KEPT = () => t("Your new name is saved on the community, but this browser couldn't keep it. Try again.");
 
-// ===================== FAQ DATA =====================
-
-const FAQ_ITEMS = [
-    {
-        q: word('What is BeanPool?'),
-        a: word('BeanPool is a mutual credit marketplace for local communities. Members can post offers and needs, trade using community credits, and build local economic resilience — all without banks or corporations.'),
-    },
-    {
-        q: word('How do I get an invite?'),
-        a: word('Ask an existing community member to generate an invite code for you. They can share it as a link, QR code, or text. Each invite code works once.'),
-    },
-    {
-        q: word('Is my data private?'),
-        a: word("Your identity is an Ed25519 key made on your device. Your posts are shared within your community. Your balance and trades are not: a trade shows only its two people. Your key leaves your device only as a locked copy, if you join with a sign-in or link one, or when you copy your account to another device of yours. The locked copy is so that sign-in can bring your account back. The people who run your community's server can open that copy. Your 12 words are the way back that needs nobody."),
-    },
-    {
-        q: word('What are community credits?'),
-        a: word('Credits are a mutual credit currency. When you trade, credits transfer between members. Every member starts at zero. The system is designed to encourage reciprocity and keep value circulating locally.'),
-    },
-    {
-        q: word('Can I use this on my phone?'),
-        a: word('Yes! On a phone, get the app from Google Play, the App Store, or beanpool.org/android. On a computer, open the app link in Chrome or Edge and choose Install in the address bar or the menu; in Safari on a Mac, choose File, then Add to Dock.'),
-    },
-];
-
-// ===================== BUNDLED AVATARS & STEPPER =====================
+// ===================== BUNDLED AVATARS =====================
 
 const BUNDLED_AVATARS = [
     { id: 'bean-green',   label: word('Green Bean') },
@@ -133,102 +132,6 @@ const BUNDLED_AVATARS = [
     { id: 'fire',         label: word('Fire') },
     { id: 'crystal',      label: word('Crystal') },
 ];
-
-/**
- * Four equal columns that may shrink, with labels that wrap. The old row gave each step a fixed
- * 4.5rem with unwrappable labels — 18rem plus connectors, which at 1.3x text pushed the first
- * screen a new member sees out to 376px on a 320px phone.
- *
- * Five on a community that syncs listings by area (`area`, the node's `features.nearbyListings`): Your Area after Your
- * Photo. `step` names the same step either way (3 is Safety Backup, 4 How it Works), and `'area'` is the new one.
- *
- * Below 360px the columns are too narrow for whole words: at 320px and 130% text, inside this page's two 2rem paddings,
- * five columns are 29px and four 36px, which broke "Phot/o" and "Back/up" (deciding review of #1766, N5). There each
- * column keeps only its dot, and the current step is named whole under them.
- */
-export function OnboardingStepper({ step, firstLabel, area = false }: { step: 1 | 2 | 3 | 4 | 'area'; firstLabel?: string; area?: boolean }) {
-    const first = firstLabel ?? t('Your Name');
-    const steps = area
-        ? [first, t('Your Photo'), t('Your Area'), t('Safety Backup'), t('How it Works')]
-        : [first, t('Your Photo'), t('Safety Backup'), t('How it Works')];
-    const position = step === 'area' ? 3 : area && step >= 3 ? step + 1 : step;
-    return (
-        <div style={{ marginBottom: '1.5rem', width: '100%' }}>
-        <div data-testid="onboarding-stepper" style={{
-            display: 'grid',
-            gridTemplateColumns: `repeat(${steps.length}, minmax(0, 1fr))`,
-            columnGap: '2px',
-            width: '100%',
-        }}>
-            {steps.map((label, i) => {
-                const stepNum = i + 1;
-                const isActive = stepNum === position;
-                const isCompleted = stepNum < position;
-                return (
-                    <div key={i} style={{
-                        display: 'flex',
-                        flexDirection: 'column',
-                        alignItems: 'center',
-                        position: 'relative',
-                        minWidth: 0,
-                    }}>
-                        {i > 0 && (
-                            // Connector from the previous step's dot to this one's, 4px clear of each.
-                            <div aria-hidden="true" style={{
-                                position: 'absolute',
-                                top: '5px',
-                                right: 'calc(50% + 10px)',
-                                width: 'calc(100% - 18px)',
-                                height: '2px',
-                                backgroundColor: isCompleted || isActive ? '#22c55e' : '#e5e7eb',
-                            }} />
-                        )}
-                        <div style={{
-                            width: '12px',
-                            height: '12px',
-                            borderRadius: '6px',
-                            backgroundColor: isCompleted ? '#22c55e' : isActive ? 'var(--bp-ink-info)' : '#d1d5db',
-                            marginBottom: '6px',
-                            display: 'flex',
-                            alignItems: 'center',
-                            justifyContent: 'center',
-                            transition: 'all 0.3s',
-                        }}>
-                            {isCompleted && (
-                                <span style={{ color: '#fff', fontSize: '8px', fontWeight: '800' }}>✓</span>
-                            )}
-                        </div>
-                        <span className="max-[359px]:hidden" style={{
-                            fontSize: '10px',
-                            lineHeight: 1.2,
-                            color: isActive ? 'var(--text-primary)' : '#6b7280',
-                            fontWeight: isActive ? '700' : '500',
-                            transition: 'color 0.3s',
-                            whiteSpace: 'normal',
-                            overflowWrap: 'anywhere',
-                            textAlign: 'center',
-                            maxWidth: '100%',
-                        }}>
-                            {label}
-                        </span>
-                    </div>
-                );
-            })}
-        </div>
-        <p data-testid="onboarding-stepper-current" className="hidden max-[359px]:block" style={{
-            margin: '6px 0 0',
-            fontSize: '12px',
-            lineHeight: 1.3,
-            fontWeight: 700,
-            textAlign: 'center',
-            color: 'var(--text-primary)',
-        }}>
-            {/* The space stays outside the span: a line too narrow for both breaks before the dot, never inside the count (review N10). */}
-            {steps[position - 1]}{' '}<span style={{ fontWeight: 500, color: 'var(--text-muted)', whiteSpace: 'nowrap' }}>{t('· Step {step} of {total}', { step: position, total: steps.length })}</span>
-        </p>
-        </div>
-    );
-}
 
 /** Over the global lobby (G9b), on the screens a node with its door shut shows: back to the listings. */
 function BackToListings({ onBack }: { onBack: () => void }) {
@@ -262,47 +165,6 @@ function doorOf(info: CommunityInfo | null | undefined): Door {
 const LEAVE_WAIT_MS = 5_000;
 
 /**
- * How it works where the node has Beans off (`features.beans` false: the worldwide community). Rehearsal 14 Oct 2026,
- * B3: the step sold a credit line to -2000 Beans, the Commons fee, the Trust Wallet and Ledger sends, none of which exist
- * there, in a 350 px scroll box about 140 px wide at 320 px with 130 % text. This says what is on, in a few short lines
- * that fit the step without a box of their own. Marked with word() and translated by t() where shown: the worldwide
- * community is where strangers land (#1947 confirmation N-A). A title keeps its full stop, so a language picks its own.
- */
-export const HOW_IT_WORKS_WITHOUT_BEANS = {
-    intro: word('Here is what you can do here.'),
-    things: [
-        { icon: '📦', title: word('Offers and needs.'), line: word('List what you can give, ask for what you need, and find people near you. You agree the details between you.') },
-        { icon: '📅', title: word('Events.'), line: word("See what's on near you, and say you're going.") },
-        { icon: '👥', title: word('Groups.'), line: word('Find people around a place or an interest, and talk together.') },
-        { icon: '💬', title: word('Messages.'), line: word('Tap Message on any post to talk with the person who posted it.') },
-    ],
-    local: word('A local community adds its own Beans and a shared Commons. You will see those marked 🏘️ Local community.'),
-    words: word('Your 12 words are always in Settings → Recovery Phrase.'),
-} as const;
-
-function HowItWorksWithoutBeans() {
-    const copy = HOW_IT_WORKS_WITHOUT_BEANS;
-    return (
-        <div data-testid="how-it-works-no-beans" className="text-left mb-6 space-y-3">
-            <ul className="m-0 p-0 list-none space-y-3">
-                {copy.things.map((thing) => (
-                    <li key={thing.title} className="flex gap-2 items-start">
-                        <span aria-hidden="true" className="shrink-0 text-lg leading-6">{thing.icon}</span>
-                        <p className="m-0 min-w-0 break-words text-sm leading-relaxed text-nature-900 dark:text-nature-100">
-                            <strong className="text-nature-950 dark:text-oat-50">{t(thing.title)}</strong> {t(thing.line)}
-                        </p>
-                    </li>
-                ))}
-            </ul>
-            <p className="m-0 pt-3 border-t border-nature-200 dark:border-nature-700 break-words text-sm leading-relaxed text-nature-800 dark:text-nature-200">
-                {t(copy.local)}
-            </p>
-            <p className="m-0 break-words text-sm leading-relaxed text-nature-800 dark:text-nature-200">📝 <>{t(copy.words)}</></p>
-        </div>
-    );
-}
-
-/**
  * The 12 words stay English in every language: the account key is derived from those exact words (design amendment 1;
  * #1947 review N1), so a member reading another language is told to write and type them as shown. Not shown in English,
  * where it says nothing new.
@@ -316,7 +178,7 @@ function WordsAreEnglish() {
     );
 }
 
-export function WelcomePage({ onComplete, start, onBack, initialInfo }: Props) {
+export function WelcomePage({ onComplete, start, onBack, initialInfo, onAsked, knockYes, onBackToRequest }: Props) {
     // Its words change the moment the language does, also where it is shown on its own (lib/language.ts).
     useLanguage();
     // A sign-in coming back to this page: read and taken out of the address bar before anything else runs.
@@ -356,7 +218,7 @@ export function WelcomePage({ onComplete, start, onBack, initialInfo }: Props) {
         setDoor('checking');
         getCommunityInfo()
             .then((info) => { if (!cancelled) { setDoor(doorOf(info)); setLocalCommunity(info?.profile !== 'global'); setBeansOff(info?.features?.beans === false); setWordsDoor(info?.features?.wordsDoor === true); setPrivatePreview(privatePreviewOn(info)); setNearbyLimits(nearbyListingsOn(info) ? info.features!.nearbyListings! : null); setAppsGlobal(isAppsGlobal(info, webAppHost())); setKeepsNoCopies(info?.recoveryCopies === 'none'); } })
-            .catch((e) => { if (!cancelled) { setDoor(isRouteMissing(e) ? 'invite' : 'unreachable'); setLocalCommunity(isRouteMissing(e)); } });
+            .catch(() => { if (!cancelled) setDoor('unreachable'); });
         return () => { cancelled = true; };
     }, [doorCheck]);
     // A local community's public card (front doors S15), drawn above the invite form: what a stranger may read about it,
@@ -364,17 +226,38 @@ export function WelcomePage({ onComplete, start, onBack, initialInfo }: Props) {
     // when the page draws neither the card nor the old "No invite?" box, whose Look around links BeanPool's global
     // community, which a node that names none (GLOBAL_COMMUNITY_URL=off) must never show.
     const [communityCard, setCommunityCard] = useState<CommunityCard | null | 'loading'>('loading');
+    // Read for a local community (drawn above the form) and, once the node has said what it is, for a self-hoster's open
+    // community too (global profile, not the app's global): there it only gives the first screen its name (join names N1).
+    // The app's own global needs no card to say "Join the global community".
+    const readCard = localCommunity || (!appsGlobal && door !== 'checking');
     useEffect(() => {
-        if (!localCommunity) return;
+        if (!readCard) return;
         let cancelled = false;
         getCommunityCard()
             .then((card) => { if (!cancelled) setCommunityCard(card); })
             .catch(() => { if (!cancelled) setCommunityCard(null); });
         return () => { cancelled = true; };
-    }, [localCommunity]);
+    }, [readCard]);
+    // A server nobody has claimed yet (DESIGN-new-operator-path-fable.md S4): its card's Ask to join has nobody to answer
+    // it, so the phone's no-owner card stands in its place, with Claim (components/NoOwnerCard.tsx). Asked once, beside
+    // the card; any answer but `unclaimed: true` leaves the page as it was.
+    const [noOwner, setNoOwner] = useState(false);
+    useEffect(() => {
+        if (!readCard) return;
+        let cancelled = false;
+        void nodeHasNoOwner().then((yes) => { if (!cancelled) setNoOwner(yes); });
+        return () => { cancelled = true; };
+    }, [readCard]);
     // Joined through the open door: the member exists on the node, so the steps after it have nothing to redeem, and
     // there is no going back to a name screen.
     const [joinedByDoor, setJoinedByDoor] = useState(false);
+    // The join's last screen, notifications (slice N5a): up once the join's own work is done, where this browser can be asked.
+    const [notifyUp, setNotifyUp] = useState(false);
+    const [notifyBusy, setNotifyBusy] = useState(false);
+    const [notifyFailed, setNotifyFailed] = useState<WebPushFailure | null>(null);
+    // Which way this join came in by, for core's rule and the screen's words: an open door (the global community's, or a
+    // local community's own), else an invite.
+    const notifyPath: NotifyJoinPath = joinedByDoor ? (localCommunity ? 'door' : 'global') : 'invite';
     const [joinedAsNote, setJoinedAsNote] = useState<string | null>(null);
     // The sign-in the door join also enrolled as this account's way back (G11-c), when the node stored the copy.
     const [signInRecovery, setSignInRecovery] = useState<JoinProvider | null>(null);
@@ -383,10 +266,10 @@ export function WelcomePage({ onComplete, start, onBack, initialInfo }: Props) {
     const [copyNotSaid, setCopyNotSaid] = useState(false);
     // Joined with 12 words alone: the account has one way back, and the Safety Backup step says so (two-doors §2.5).
     const [joinedByWords, setJoinedByWords] = useState(false);
-    // That member chose "Add a sign-in as a second way back" at Safety Backup: offered at the end of the tour, and the page
+    // That member chose "Add a sign-in as a second way back" at Safety Backup: its providers open right there, and the page
     // leaves for the provider only once the steps every new member has are finished (the photo on the node, the browser
     // asked to keep the key), because the page does not come back to them (App opens the member's app on the return).
-    const [addSignInAfterTour, setAddSignInAfterTour] = useState(false);
+    const [addingSignIn, setAddingSignIn] = useState(false);
     // The end of onboarding ran (finishOnboarding): a second run, after a sign-in that didn't start, does not repeat it.
     const onboardingFinished = useRef(false);
     // A key restored here (phone or 12 words) that is not a member of this open community yet: it joins as it is. Also
@@ -477,6 +360,9 @@ export function WelcomePage({ onComplete, start, onBack, initialInfo }: Props) {
     const [heldSentKey, setHeldSentKey] = useState<{ identity: BeanPoolIdentity; joined: boolean } | null>(null);
     const [showHeldWords, setShowHeldWords] = useState(false);
     const heldWordsId = useId();
+
+    // The held key is the one a request to join made here, still waiting (lib/knock-key.ts): read as the screen draws.
+    const heldIsRequest = isKnockKey(heldIdentity);
 
     function showHeld(held: BeanPoolIdentity, sent: { identity: BeanPoolIdentity; joined: boolean } | null) {
         setHeldSentKey(sent);
@@ -606,6 +492,26 @@ export function WelcomePage({ onComplete, start, onBack, initialInfo }: Props) {
         stuckOnSentInvite('unreachable', kept.callsign);
     }
 
+    // A yes to this browser's request: joined as the page opens, once nothing else from here waits to be settled first.
+    const knockJoinStarted = useRef(false);
+    // The yes was refused (handleCreate): the screen offers Back to my request, not a Try again that is refused the same way.
+    const [knockRefused, setKnockRefused] = useState(false);
+    // The key waiting here has no name: an account restored with its 12 words (slice Y0), which the words don't name. The
+    // yes asks for one before it joins, since a join needs a name.
+    const [knockNeedsName, setKnockNeedsName] = useState(false);
+    useEffect(() => {
+        if (!knockYes || knockJoinStarted.current) return;
+        if (door === 'checking' || sentJoin !== 'none' || sentInvite !== 'none') return;
+        knockJoinStarted.current = true;
+        void knockWaitingKey().catch(() => null).then((held) => {
+            if (held && !held.callsign.trim()) setKnockNeedsName(true);
+            else void handleCreate(knockYes.invite);
+        });
+        // handleCreate reads refs and state setters only.
+    }, [knockYes, door, sentJoin, sentInvite]);
+    // The account this join is for was restored here, so its 12 words are not new (slice Y0): no Safety Backup step.
+    const [wordsKnown, setWordsKnown] = useState(false);
+
     function retrySentInvite() {
         if (typeof sentInvite !== 'object' || sentInvite.busy) return;
         if (door === 'unreachable') setDoorCheck((n) => n + 1);
@@ -619,6 +525,19 @@ export function WelcomePage({ onComplete, start, onBack, initialInfo }: Props) {
      */
     function enterAsInvited(member: BeanPoolIdentity, asked: string, earlier = false) {
         inviteKey.current = null;
+        // An account restored here that joined after a yes (slice Y0): its words are the ones it came back with, so the
+        // Safety Backup step is left out, and Settings doesn't ask for them as unsaved.
+        const known = isEstablishedKey(member.publicKey);
+        setWordsKnown(known);
+        if (known) {
+            try { localStorage.setItem(seedViewedKey(member.publicKey), 'true'); } catch { /* storage off: Settings asks once */ }
+        }
+        // A key a request to join made is a member now: never read as waiting again (lib/knock-key.ts).
+        forgetKnockMark(member.publicKey);
+        // Handed over by the page that holds it in this browser (lib/handoff.ts, slice Y1): that page hears it joined, and
+        // the photo ticked at Join, if any, is the photo step's first pick (nothing copies across unasked).
+        const handedPhoto = handoffJoined(member.publicKey);
+        if (handedPhoto) setPendingAvatar(handedPhoto);
         setPendingIdentity(member);
         // Redeemed already, so the final step has nothing left to redeem.
         setInviteRedeemed(true);
@@ -648,18 +567,44 @@ export function WelcomePage({ onComplete, start, onBack, initialInfo }: Props) {
     // a reload loses pendingIdentity, and the root then routes on the stored identity rather
     // than re-entering the wizard. If a resume path is ever added, this needs persisting too.
     const [inviteRedeemed, setInviteRedeemed] = useState(false);
-    const [showOnboardingGuide, setShowOnboardingGuide] = useState(false);
     // From the lobby's "Already have BeanPool?" on a node whose door is shut: the ways back, not the invite form.
     /**
      * "An admin gave me a re-key code" (components/WebRekey.tsx, #1768): open with the code a dashboard's QR put in the
      * address (`/?rekey=RK-…`), or '' from the restore options. Null: closed.
      */
     const [rekeyCode, setRekeyCode] = useState<string | null>(() => (typeof window !== 'undefined' ? rekeyCodeFromSearch(window.location.search) : null));
-    const [showNewUser, setShowNewUser] = useState(() => start !== 'restore' && welcomeDoor !== 'signin');
+    /**
+     * The join's first screens (design §5, slice W1), as the phone's: the front door; Your invite (only when the address
+     * brought none: a plain box and Next); Your name, greeted by the invite. An invite in the address (`?invite=`) opens
+     * on Your name; the card's `?door=invite` on Your invite.
+     */
+    const [joinScreen, setJoinScreen] = useState<'door' | 'invite' | 'name'>(() => (inviteCode ? 'name' : welcomeDoor === 'invite' || onBackToRequest ? 'invite' : 'door'));
     const [showMemberOptions, setShowMemberOptions] = useState(() => start === 'restore' || welcomeDoor === 'signin');
-    const [openFaq, setOpenFaq] = useState<number | null>(null);
+    // More ways in › Ask a community to join: this community's request form (components/AskHere.tsx), open from the start
+    // at the card's own `?door=ask`.
+    const [asking, setAsking] = useState(() => welcomeDoor === 'ask');
+    // Your name's greeting band, from the invite check the join makes (core's words, the phone's band): who invited, to
+    // which community, for the code it was asked about. Not heard yet, no answer, or a code this community does not take:
+    // "You're invited". The check always carries this community's name, whatever the code (routes/community.ts
+    // /api/invite/check), and on the web it goes to the page's own community, not the one the invite names (the phone asks
+    // that one), so only a valid answer names it: another community's invite pasted here is never greeted with this
+    // community's name (deciding review on #3333, 7c25e192).
+    const [greeting, setGreeting] = useState<{ code: string; community: string | null; inviter: string | null } | null>(null);
+    useEffect(() => {
+        const code = normaliseInviteCode(inviteCode);
+        if (joinScreen !== 'name' || !code) return;
+        let cancelled = false;
+        void checkInvite(code).then((check) => {
+            if (!cancelled && check) setGreeting(check.valid
+                ? { code, community: check.communityName || null, inviter: check.inviterCallsign || null }
+                : { code, community: null, inviter: null });
+        });
+        return () => { cancelled = true; };
+    }, [joinScreen, inviteCode]);
 
     const [showAvatarSetup, setShowAvatarSetup] = useState(false);
+    // Your photo's Choose a picture: the camera, the gallery and the avatars, open (Marty's walk, 21 Nov: photo or avatar).
+    const [choosingPicture, setChoosingPicture] = useState(false);
     // Back from the photo step to the name, on the account the invite made (backFromPhotoStep), and the names offered
     // there for one another member has.
     const [renaming, setRenaming] = useState(false);
@@ -841,11 +786,11 @@ export function WelcomePage({ onComplete, start, onBack, initialInfo }: Props) {
     // showed those states is gone with it — so it was recording one constant forever.
     const protectionShownRef = useRef(false);
     useEffect(() => {
-        const onBackupStep = hasMnemonic(pendingIdentity) && !showAvatarSetup && !showAreaStep && !showOnboardingGuide;
+        const onBackupStep = hasMnemonic(pendingIdentity) && !showAvatarSetup && !showAreaStep;
         if (!onBackupStep || protectionShownRef.current) return;
         protectionShownRef.current = true;
         recordOnboardingEvent('protection_shown');
-    }, [pendingIdentity, showAvatarSetup, showAreaStep, showOnboardingGuide]);
+    }, [pendingIdentity, showAvatarSetup, showAreaStep]);
     const [pendingAvatar, setPendingAvatar] = useState<string | null>(null);
     const avatarCropper = usePictureCrop();
 
@@ -867,28 +812,66 @@ export function WelcomePage({ onComplete, start, onBack, initialInfo }: Props) {
     }, []);
 
 
-    // A known community's consent text, shown on the join step before joining (community modes slice 6), and the
-    // version of it the member ticked. Never required: unticked, the join goes on and the admins never see the balance.
-    const [joinTerms, setJoinTerms] = useState<ConsentTerms | null>(null);
-    const [joinTickedVersion, setJoinTickedVersion] = useState<string | null>(null);
-    const joinConsentTicked = !!joinTerms && joinTickedVersion === joinTerms.version;
+    // A known community's rule, stated on the join step in its own numbers. Nothing to tick, and no answer draws nothing.
+    const [joinRule, setJoinRule] = useState<KnownRule | null>(null);
     useEffect(() => {
         let cancelled = false;
-        void fetchConsentTerms().then((terms) => { if (!cancelled) setJoinTerms(terms); });
+        void fetchKnownRule().then((rule) => { if (!cancelled) setJoinRule(rule); });
         return () => { cancelled = true; };
     }, []);
 
-    async function handleCreate() {
-        const trimmedCallsign = callsign.trim();
-        const trimmedCode = normaliseInviteCode(inviteCode);
+    /** The invite field's latest input when it named a community (a link, or the message's address line), else null. */
+    const invitePasted = useRef<string | null>(null);
+
+    /**
+     * `knockInvite`: the invite a member's yes to this browser's request made (`knockYes`). It is redeemed with the key the
+     * request was signed with, under the name that request gave, with nothing typed.
+     */
+    /**
+     * The name box given an invite (Marty, 14 Nov 2026, card callsign-link-guard: a member's invite link pasted there became
+     * her name): the invite is used as if it came in Your invite's box (its code, and the community it names; the greeting
+     * band changes to it), the name box is left empty, and the one line says why. The name screen has no invite box (W1, as
+     * the phone's since #3317), so the line is the phone's own. Read from a paste before the box's 20 characters cut it.
+     * False when `text` holds no invite.
+     */
+    function inviteFromNameBox(text: string): boolean {
+        const moved = inviteForInviteBox(text);
+        if (!moved) return false;
+        invitePasted.current = inviteNamesAnotherCommunity(moved, '') !== null ? moved : null;
+        setInviteCode(formatInviteCode(moved));
+        setCallsign('');
+        setError(t("That's an invite, not a name: it's your invite now."));
+        return true;
+    }
+
+    /** Your invite's Next: the name screen, once the box holds a code. */
+    function inviteNext() {
+        if (!normaliseInviteCode(inviteCode)) {
+            setError(t('An invite code is required to join this node.'));
+            return;
+        }
+        setError(null);
+        setJoinScreen('name');
+    }
+
+    async function handleCreate(knockInvite?: string) {
+        if (knockInvite === undefined && inviteFromNameBox(callsign)) return;
+        let trimmedCallsign = callsign.trim();
+        const trimmedCode = normaliseInviteCode(knockInvite ?? inviteCode);
 
         if (!trimmedCode) {
             setError(t('An invite code is required to join this node.'));
             return;
         }
 
-        if (trimmedCallsign.length < 2) {
+        if (knockInvite === undefined && trimmedCallsign.length < 2) {
             setError(t('Callsign must be at least 2 characters.'));
+            return;
+        }
+        // A web address, or an invite in the name a yes joins under: no name, refused before anything is sent.
+        const notAName = notANameLine(trimmedCallsign);
+        if (notAName) {
+            setError(notAName);
             return;
         }
 
@@ -907,24 +890,48 @@ export function WelcomePage({ onComplete, start, onBack, initialInfo }: Props) {
                 checkSentInviteAgain();
                 return;
             }
+            // A browser waiting on its request to join holds the key that request was signed with (lib/knock-key.ts):
+            // any invite here joins with that key, never a second one (one key per browser), and a yes's invite is bound
+            // to it. The yes goes in under the name the request gave.
+            const held = inviteKey.current ? null : await knockWaitingKey();
+            // On a Try again the key is this page's already (inviteKey), and so is the name it went with: nothing is typed
+            // on the yes screen, so the empty field never names it (review 4508428682).
+            if (knockInvite !== undefined) trimmedCallsign = (inviteKey.current ?? held)?.callsign.trim() || trimmedCallsign;
+            // A restored account with no name (slice Y0) joins under the name typed on the yes screen.
+            if (knockInvite !== undefined && trimmedCallsign.length < 2) {
+                setKnockNeedsName(true);
+                setError(t('Callsign must be at least 2 characters.'));
+                setLoading(false);
+                return;
+            }
+            // Named now: the form goes, so a refusal below shows Back to my request, never a Join refused the same way.
+            if (knockInvite !== undefined) setKnockNeedsName(false);
 
             // Pre-flight the invite BEFORE creating an identity — a dud code
             // should fail here, not after the seed ceremony. A null result
             // (older node) fails open; redeem stays the definitive check.
-            const { checkInvite } = await import('../lib/api');
             const check = await checkInvite(trimmedCode);
             // "Used" on a retry may mean used by the key an earlier try sent: the node took it and the answer was lost.
             // The redeem answers a member's key before it looks at the code as used, so that retry goes on to it and
             // the key is saved (review 4111871900). Used by another key, the redeem refuses it and nothing is saved.
             const usedMaybeByThisKey = check?.reason === 'used' && inviteKey.current !== null;
             if (check && !check.valid && !usedMaybeByThisKey) {
-                setError(check.reason === 'used'
+                // A code this community doesn't know (or, invites off here, can't take) that the paste says is another
+                // community's: that community is named, with where to go, never "not recognised" (9 Nov, Byron's invites).
+                const elsewhere = check.reason === 'invalid' || check.reason === 'invites_off'
+                    ? inviteNamesAnotherCommunity(invitePasted.current ?? inviteCode, nodeOrigin(getNodeApiUrl() || window.location.origin))
+                    : null;
+                setError(elsewhere
+                    ? t('This invite is for {address}. Open the invite link you were sent, or go to {address} and join there.', { address: elsewhere })
+                    : check.reason === 'used'
                     ? t('This invite has already been used — each one works exactly once. Ask whoever invited you for a fresh one.')
                     : check.reason === 'expired'
                         ? t('This invite has expired — invites last 30 days. Ask whoever invited you for a fresh one.')
                         : check.reason === 'admins_only'
                             ? MEMBER_TICKET_REFUSED_TEXT
-                            : t("That invite wasn't recognised. Double-check the code, or ask whoever invited you for a fresh one."));
+                            : check.reason === 'invites_off'
+                                ? t('This community doesn’t use invites, so this code isn’t for it. Open the invite link you were sent, or go to the community address in your invite message.')
+                                : t("That invite wasn't recognised. Double-check the code, or ask whoever invited you for a fresh one."));
                 setLoading(false);
                 return;
             }
@@ -935,7 +942,9 @@ export function WelcomePage({ onComplete, start, onBack, initialInfo }: Props) {
             // "already a member", and the key is saved then.
             const identity = inviteKey.current
                 ? { ...inviteKey.current, callsign: trimmedCallsign }
-                : await generateIdentity(trimmedCallsign);
+                : held
+                    ? { ...held, callsign: trimmedCallsign }
+                    : await generateIdentity(trimmedCallsign);
             inviteKey.current = identity;
             // Nothing is spent on a key this browser couldn't keep: another account saved here, or a join that went out
             // from this browser and waits to be settled (asked about first). The save below decides it again.
@@ -984,6 +993,17 @@ export function WelcomePage({ onComplete, start, onBack, initialInfo }: Props) {
                                 });
                             if (left === null) setSentInvite('none');
                         }
+                        if (knockInvite !== undefined) {
+                            // A yes is answered in our own words, never the node's sentence. A refusal would say the same
+                            // again, so it goes back to the request (no Try again); anything else may get through on one.
+                            const refused = typeof status === 'number' && status < 500 && status !== 429;
+                            setKnockRefused(refused);
+                            setError(refused
+                                ? t("This yes from {name} couldn't be used. Go back to your request to see where it stands.", { name: knockYes?.name ?? '' })
+                                : t("Can't reach the community right now. Try again in a minute."));
+                            setLoading(false);
+                            return;
+                        }
                         setError(typeof status === 'number' && status < 500 && redeemErr.message
                             ? redeemErr.message
                             : t("Can't reach the community right now. Try again in a minute."));
@@ -997,12 +1017,6 @@ export function WelcomePage({ onComplete, start, onBack, initialInfo }: Props) {
             // goes in the same transaction.
             await completeInviteSent(joined, sentJoinGuard());
             setSentInvite('none');
-            // The consent ticked on this step, recorded now the key is a member, signed by it. Never in the way: a refusal
-            // (the lines changed meanwhile) or no answer leaves Settings to offer it.
-            if (joinTerms && joinConsentTicked) {
-                await signedFetchWithKey('POST', '/api/names/consent', { version: joinTerms.version }, joined.privateKey, joined.publicKey)
-                    .catch(() => null);
-            }
             setPendingInviteCode(trimmedCode);
             enterAsInvited(joined, trimmedCallsign, joinedEarlier);
             setLoading(false);
@@ -1084,6 +1098,11 @@ export function WelcomePage({ onComplete, start, onBack, initialInfo }: Props) {
         const name = callsign.trim();
         if (name.length < 2) {
             setError(t('Callsign must be at least 2 characters.'));
+            return;
+        }
+        const notAName = notANameLine(name);
+        if (notAName) {
+            setError(notAName);
             return;
         }
         if (name.length > MAX_JOIN_CALLSIGN) {
@@ -1178,9 +1197,105 @@ export function WelcomePage({ onComplete, start, onBack, initialInfo }: Props) {
             .catch(() => setError(t('Failed to load image.')));
     };
 
-    async function handleSeedConfirmed() {
+    // protection_choice went out from this step: counted once (lib/api.ts holds it to once per person per node only after
+    // its answer, so two leaves close together could both send it).
+    const wordsChoiceCounted = useRef(false);
+
+    /**
+     * The member's answer at Safety Backup, kept as they leave the step, with the tick as it stands then: by Next, or by a
+     * provider chosen under "Add a sign-in", which opens beside the tick box and leaves the page (deciding review on
+     * #3333, 7c25e192: a tick made after the providers opened was lost, and the choice was counted stale or twice).
+     * A member who ticked "I've written them down" has done the thing Settings' banner nags about: without this,
+     * finishing onboarding correctly still greets them with "you haven't saved your recovery phrase yet", a warning that
+     * is not true, which is how warnings stop being read. Only on the tick: skipping leaves it showing. And on the
+     * account (it exists by this step): the phone and the web agree that the words are kept, and Home reminds them of
+     * nothing (§2.5). Left with no tick, the web's "Later": Home's "Your way back in" is up from the first landing, as after
+     * the phone's Later (components/OneWayBack.tsx startWayBackShown, slice B2).
+     */
+    function keepWordsChoice() {
         if (!pendingIdentity) return;
-        if (await finishOnboarding()) onComplete(pendingIdentity);
+        if (!wordsChoiceCounted.current) {
+            wordsChoiceCounted.current = true;
+            recordOnboardingEvent('protection_choice', seedConfirmed ? 'words' : 'skip');
+        }
+        if (!seedConfirmed) {
+            startWayBackShown(pendingIdentity.publicKey);
+            return;
+        }
+        try { localStorage.setItem(seedViewedKey(pendingIdentity.publicKey), 'true'); } catch { /* storage off: Settings asks once */ }
+        keepWordsOnAccount(pendingIdentity.publicKey, 'Welcome');
+    }
+
+    /**
+     * The join's end, from its last step's button: the way back's Next, or for an account that came back with its 12 words
+     * (no way back to keep) the photo's or Your area's. How it Works left the join (design §3.1). The join's own work is
+     * finished first (finishOnboarding: the registration, the photo, the guide counted), so the notifications screen is the
+     * last thing answered and its Turn on reaches a community that holds the member. Then that screen where this browser can
+     * be asked (slice N5a; core's notifyJoinStep: web push reaches it, it can still ask, this account's notifications are
+     * not on here), else Home.
+     */
+    async function finishJoin() {
+        if (!pendingIdentity || !(await finishOnboarding())) return;
+        if (notifyJoinDueHere(notifyPath, pendingIdentity.publicKey)) {
+            // Counted once (N1c), never waited on. Kept on this browser's record as met (the day's ask, `joinAt`) only with
+            // its answer (lib/web-push.ts turnOnFromAsk, laterFromAsk): this join can't come back to the screen after a
+            // reload or a closed tab, so one left unanswered leaves Home's once card to ask, as the phone's join resumes on it.
+            void recordOnboardingEvent(NOTIFY_SHOWN);
+            setNotifyFailed(null);
+            setNotifyUp(true);
+            return;
+        }
+        onComplete(pendingIdentity);
+    }
+
+    /**
+     * Off the notifications screen to Home, whatever the answer, with the answer counted once (N1c: on, later, no), unawaited.
+     * Once only: Later while Turn on's subscription is still out leaves at once, and that subscription's answer, when it
+     * comes, leaves nothing a second time.
+     */
+    const notifyLeft = useRef(false);
+    function leaveNotify(choice: 'on' | 'later' | 'no') {
+        if (notifyLeft.current) return;
+        notifyLeft.current = true;
+        void recordOnboardingEvent(NOTIFY_CHOICE, choice);
+        if (pendingIdentity) onComplete(pendingIdentity);
+    }
+
+    /**
+     * Turn on notifications: the browser's own prompt, only inside this tap (lib/web-push.ts turnOnFromAsk), then Home with
+     * whatever it answered. A prompt closed with no answer is a Later, never a no. Only a subscription the community did not
+     * take keeps the screen, saying so, with both buttons still there: Later is still the way on, and never waits on a slow
+     * community (the subscription's post has no time limit of its own).
+     */
+    function notifyTurnOn() {
+        if (!pendingIdentity || notifyBusy) return;
+        setNotifyBusy(true);
+        setNotifyFailed(null);
+        void turnOnAsk(pendingIdentity, currentLanguage(), 'join').then((r) => {
+            if (notifyLeft.current) return;
+            setNotifyBusy(false);
+            if (r.result === 'failed') {
+                setNotifyFailed(r.failure);
+                return;
+            }
+            const outcome = notifyBrowserOutcome(r.result);
+            if (outcome) leaveNotify(notifyJoinChoice(outcome));
+            else setNotifyFailed({ reason: 'refused', status: 0, code: null });
+        });
+    }
+
+    /** Later: dated, never a no, and not final; then Home. */
+    function notifyLater() {
+        if (!pendingIdentity) return;
+        laterFromAsk(pendingIdentity.publicKey, 'join');
+        leaveNotify('later');
+    }
+
+    /** Your area saved or skipped: the way back, or the join's end where there is none. */
+    function afterArea() {
+        setError(null);
+        if (wordsKnown) void finishJoin();
+        else setShowAreaStep(false);
     }
 
     /**
@@ -1347,9 +1462,45 @@ export function WelcomePage({ onComplete, start, onBack, initialInfo }: Props) {
             onComplete(member);
             return true;
         }
+        // No member here, but it asked this community from another one (global's Find card) and that request is open or
+        // answered yes: the waiting page, with this key (slice Y0). Nothing open: the door, as before.
+        if (await restoredKeyAsked(identity)) return waitHereWithRestoredKey(identity);
         setShowQrPairing(false);
         setShowRecovery(false);
         setRestoredForDoor(identity);
+        return true;
+    }
+
+    /**
+     * Whether a key restored here that is no member has a request to join open here, or a yes (DESIGN-global-yes-join-
+     * fable.md §3, slice Y0): read from this community's own knock route, signed by that key, which answers only for it.
+     * No answer, or one this page can't read, is "no": the restore goes on as it did before.
+     */
+    async function restoredKeyAsked(identity: BeanPoolIdentity): Promise<boolean> {
+        const status = await readKnockStatus(thisCommunityOrigin(), identity).catch(() => null);
+        return !!status?.ok && (status.value.status === 'approved' || status.value.status === 'pending');
+    }
+
+    /**
+     * That key, kept as this browser's waiting key (lib/knock-key.ts waitWithRestoredKey): the root opens the waiting page,
+     * whose yes is "Join {name}" with this same key, the invite a member's yes made being bound to it. Saved through the
+     * guarded write, which refuses what every save here refuses.
+     */
+    async function waitHereWithRestoredKey(identity: BeanPoolIdentity): Promise<boolean> {
+        setShowQrPairing(false);
+        setShowRecovery(false);
+        try {
+            await waitWithRestoredKey(identity, sentJoinGuard());
+        } catch (e) {
+            if (e instanceof SentJoinWaitingError) {
+                settleSentJoinFirst();
+                return true;
+            }
+            if (!(e instanceof IdentityHeldError)) throw e;
+            setHeldIdentity(e.held);
+            return true;
+        }
+        onComplete(identity);
         return true;
     }
 
@@ -1396,6 +1547,14 @@ export function WelcomePage({ onComplete, start, onBack, initialInfo }: Props) {
             return;
         }
         try {
+            // A key this community has as no member, that asked it from another community (slice Y0): the waiting page,
+            // where a yes is Join. Asked only when the node answers that it is no member; no answer goes on as before.
+            const restored = await identityFromMnemonic(words, '');
+            const membership = await checkMembershipWithKey(restored).catch(() => null);
+            if (membership && !membership.isMember && await restoredKeyAsked(restored)) {
+                await waitHereWithRestoredKey(restored);
+                return;
+            }
             // The 12 words ARE the identity. The callsign and avatar are just
             // node-held profile data that travel with the key, so we pull the
             // callsign down rather than asking for it (the avatar is read live
@@ -1445,6 +1604,52 @@ export function WelcomePage({ onComplete, start, onBack, initialInfo }: Props) {
     // in full on the open door, that join's resend would be refused because of the kept key, and never hand back.
     const joinSettleOnly = !webJoinForDoor || sentInvite !== 'none';
     const waitMinutes = Math.round(INVITE_SEND_CAN_LAND_MS / 60_000);
+    // The dots this join shows (core join-steps.ts, the phone's rule): Your area only where the community syncs by area, the
+    // way back not for an account that came back with its 12 words. The front door and Your invite have none.
+    // The notifications screen last, only where this browser will be asked (slice N5a: read, never asking, for its dot).
+    const notifyDot = useMemo(() => notifyUp || notifyJoinDueHere(notifyPath, pendingIdentity?.publicKey ?? null), [notifyUp, notifyPath, pendingIdentity]);
+    const joinSteps = joinStepList({ area: byArea, wayBack: !wordsKnown, notify: notifyDot });
+    // The front door's "No invite? Look around": the lobby's listings where the page opened over them, else the global
+    // community this community names on its card (none where it names none), else, at a node too old to send a card, the
+    // global community as its old "No invite?" box linked it. Nothing while the card is on its way.
+    const card = communityCard && communityCard !== 'loading' ? communityCard : null;
+    const globalFromCard = card ? lookAroundUrl(card) : null;
+    const lookAround = onBack ? { onClick: onBack }
+        : globalFromCard ? { href: globalFromCard }
+        : localCommunity && communityCard === null ? { href: GLOBAL_COMMUNITY_URL }
+        : null;
+    // More ways in ›: this community's Ask to join, where it takes requests and the page can wait on one (App's `onAsked`);
+    // never at a server nobody has claimed, where nobody could answer it (its no-owner card stands there instead).
+    const askName = card && card.joining === 'requests' && onAsked && !noOwner ? communityCardName(card, { t }) : null;
+    // On an Android phone's browser, Ask to join goes to the app first, where the member's account may already be: its
+    // card screen, falling back to this community's own ask door, which opens the form here (askDoor,
+    // DESIGN-shared-listing-door-fable.md §2.3, as the card this page drew before W1 did and PeekPage's still does). The
+    // form here is second, in the card's words: "or ask here in your browser" (deciding review on #3333, 7c25e192).
+    const askApp = askName && card ? askDoor(card, onAndroid())?.href ?? null : null;
+    const askHere = () => { setError(null); setAsking(true); };
+    const moreWays: MoreWay[] = !askName ? []
+        : askApp ? [
+            { label: t('Ask a community to join'), testId: 'welcome-ask-to-join-app', href: askApp },
+            { label: t(COMMUNITY_CARD_WORDS.askInBrowser), testId: 'welcome-ask-to-join', onClick: askHere },
+        ]
+        : [{ label: t('Ask a community to join'), testId: 'welcome-ask-to-join', onClick: askHere }];
+    // Your name's band names the community only for the code its check was asked about.
+    const greet = greeting && greeting.community && greeting.code === normaliseInviteCode(inviteCode) ? greeting : null;
+    // The notifications screen's words (core's, the phone's): the community and inviter an invite's check named, the open
+    // door's own community, or the global community's line; the line under the button is the browser's, or none where it
+    // already allows this site.
+    const notifyWords = notifyUp ? notifyJoinWords({
+        kind: notifyPath === 'global' ? 'global' : 'community',
+        community: notifyPath === 'invite' ? greet?.community : notifyPath === 'door' && card ? communityCardName(card, { t }) : null,
+        inviter: notifyPath === 'invite' ? greet?.inviter : null,
+        prompter: notifyPrompterHere(pendingIdentity?.publicKey ?? null),
+    }) : null;
+    const backToRequest = onBackToRequest ? (
+        <button type="button" data-testid="welcome-back-to-request" onClick={onBackToRequest}
+            className="block w-full min-h-[48px] px-4 py-3 mb-4 rounded-xl text-base font-bold bg-transparent border border-bp-ink-info text-bp-ink-info cursor-pointer">
+            {t('← Back to my request')}
+        </button>
+    ) : null;
 
     return (
         // 2rem around the page and inside the card, 1rem each below 360 px: at 320 px with 130 % text the two 2rem paddings
@@ -1470,6 +1675,8 @@ export function WelcomePage({ onComplete, start, onBack, initialInfo }: Props) {
                 <p style={{ color: 'var(--text-muted)', marginBottom: '2rem', lineHeight: 1.6 }}>
                     {t('Your identity is yours. It lives on this device, backed by cryptography — no passwords, no central accounts.')}
                 </p>
+                {/* The Android APK from this community's server: only a phone on its local network sees it (lights-out H3). */}
+                <NodeApkLink />
 
                 <div data-testid="welcome-card" className="bg-white dark:bg-nature-900 border border-nature-200 dark:border-nature-800 shadow-sm p-8 max-[359px]:px-4" style={{
                     borderRadius: '16px',
@@ -1485,13 +1692,19 @@ export function WelcomePage({ onComplete, start, onBack, initialInfo }: Props) {
                     )}
                     {/* ===== SEED PHRASE DISPLAY (after create, before confirm) ===== */}
                     {heldIdentity ? (
-                        /* ===== ANOTHER TAB SAVED AN ACCOUNT HERE: never replaced (review 4106962020) ===== */
+                        /* ===== ANOTHER TAB SAVED AN ACCOUNT HERE: never replaced (review 4106962020) =====
+                           Or the key a request to join made here, which no community has let in (lib/knock-key.ts): that
+                           one is the waiting page's, and its button goes back there, never into the app (4508428601). */
                         <>
                             <h3 style={{ fontSize: '1.1rem', fontWeight: 700, marginBottom: '0.5rem' }}>
                                 {t('This browser already has an account')}
                             </h3>
                             <p role="alert" data-testid="welcome-held" style={{ fontSize: '0.85rem', lineHeight: 1.5, marginBottom: '0.75rem', overflowWrap: 'anywhere' }}>
-                                {heldIdentity.callsign.trim()
+                                {heldIsRequest
+                                    ? (heldIdentity.callsign.trim()
+                                        ? t('Your request to join as {name} is waiting in this browser, so nothing here replaced it. A browser holds one account.', { name: heldIdentity.callsign.trim() })
+                                        : t('Your request to join is waiting in this browser, so nothing here replaced it. A browser holds one account.'))
+                                    : heldIdentity.callsign.trim()
                                     ? t('{name} was saved in this browser from another tab or window, so nothing here replaced it. A browser holds one account.', { name: heldIdentity.callsign.trim() })
                                     : t('An account was saved in this browser from another tab or window, so nothing here replaced it. A browser holds one account.')}
                             </p>
@@ -1560,10 +1773,13 @@ export function WelcomePage({ onComplete, start, onBack, initialInfo }: Props) {
                                     </>
                                 );
                             })() : (
-                                <p style={{ color: 'var(--text-muted)', fontSize: '0.8rem', lineHeight: 1.5, marginBottom: '1.25rem', overflowWrap: 'anywhere' }}>
-                                    {t('To use a different account here, sign out of this one in Settings, then restore the other one.')}
+                                <p data-testid="welcome-held-hint" style={{ color: 'var(--text-muted)', fontSize: '0.8rem', lineHeight: 1.5, marginBottom: '1.25rem', overflowWrap: 'anywhere' }}>
+                                    {heldIsRequest
+                                        ? t('To use another account here, go back to your request and choose “Already a member”. That forgets the request first.')
+                                        : t('To use a different account here, sign out of this one in Settings, then restore the other one.')}
                                 </p>
                             )}
+                            {/* The root opens a request's key on the waiting page only (App.tsx signedInHere). */}
                             <button
                                 type="button"
                                 onClick={() => onComplete(heldIdentity)}
@@ -1573,15 +1789,24 @@ export function WelcomePage({ onComplete, start, onBack, initialInfo }: Props) {
                                     cursor: 'pointer', fontFamily: 'inherit', overflowWrap: 'anywhere',
                                 }}
                             >
-                                {heldIdentity.callsign.trim() ? t('Open {name}', { name: heldIdentity.callsign.trim() }) : t('Open it')}
+                                {heldIsRequest
+                                    ? t('← Back to my request')
+                                    : heldIdentity.callsign.trim() ? t('Open {name}', { name: heldIdentity.callsign.trim() }) : t('Open it')}
                             </button>
+                        </>
+                    ) : hasMnemonic(pendingIdentity) && notifyUp && notifyWords ? (
+                        /* ===== THE JOIN'S LAST SCREEN: HEAR FROM YOUR COMMUNITY (slice N5a, the phone's N1j) =====
+                           ‹ goes back to the step before, whose button brings this screen again. */
+                        <>
+                            <StepDots steps={joinSteps} step="notify" busy={notifyBusy} onBack={() => { setNotifyUp(false); setNotifyFailed(null); }} />
+                            <NotifyAsk form="step" words={notifyWords} busy={notifyBusy} failed={notifyFailed} onTurnOn={notifyTurnOn} onLater={notifyLater} />
                         </>
                     ) : hasMnemonic(pendingIdentity) && renaming ? (
                         /* ===== STEP 1 AGAIN: THE NAME, ON THE ACCOUNT THE INVITE MADE (card invite-back-step) =====
                            The name alone: the invite is spent, and no way off leads to another account from here. Next
                            goes back to the photo, with the same name or a new one. */
                         <>
-                            <OnboardingStepper area={byArea} step={1} />
+                            <StepDots steps={joinSteps} step="name" />
                             <h3 style={{ fontSize: '1.05rem', fontWeight: 700, marginBottom: '0.35rem' }}>
                                 {t('✏️ Your name')}
                             </h3>
@@ -1594,7 +1819,7 @@ export function WelcomePage({ onComplete, start, onBack, initialInfo }: Props) {
                                 fontSize: '0.85rem', fontWeight: 600,
                                 color: 'var(--text-secondary)', marginBottom: '0.5rem',
                             }}>
-                                {t('Your Callsign (Name)')}
+                                {t('What should we call you?')}
                             </label>
                             <input
                                 id="callsign"
@@ -1638,445 +1863,146 @@ export function WelcomePage({ onComplete, start, onBack, initialInfo }: Props) {
                                 </div>
                             )}
 
-                            <button
-                                type="button"
-                                onClick={handleRename}
-                                disabled={loading}
-                                style={{
-                                    width: '100%', padding: '0.85rem', borderRadius: '10px',
-                                    border: 'none',
-                                    background: loading ? 'var(--bp-neutral-fill)' : 'var(--bp-info-fill)',
-                                    color: 'var(--bp-info-on)', fontSize: '1rem',
-                                    fontWeight: 700, cursor: loading ? 'not-allowed' : 'pointer',
-                                    fontFamily: 'inherit', transition: 'background 0.2s',
-                                }}
-                            >
-                                {/* After RENAME_NOT_KEPT, with the node's name still in the field: write it here again. */}
-                                {loading ? t('Saving…') : renameUnsaved !== null && callsign.trim() === renameUnsaved ? t('Try again') : t('Next →')}
-                            </button>
+                            <StepAction>
+                                <button
+                                    type="button"
+                                    onClick={handleRename}
+                                    disabled={loading}
+                                    style={{
+                                        width: '100%', padding: '0.85rem', borderRadius: '10px',
+                                        border: 'none',
+                                        background: loading ? 'var(--bp-neutral-fill)' : 'var(--bp-info-fill)',
+                                        color: 'var(--bp-info-on)', fontSize: '1rem',
+                                        fontWeight: 700, cursor: loading ? 'not-allowed' : 'pointer',
+                                        fontFamily: 'inherit', transition: 'background 0.2s',
+                                    }}
+                                >
+                                    {/* After RENAME_NOT_KEPT, with the node's name still in the field: write it here again. */}
+                                    {loading ? t('Saving…') : renameUnsaved !== null && callsign.trim() === renameUnsaved ? t('Try again') : t('Next →')}
+                                </button>
+                            </StepAction>
                         </>
                     ) : hasMnemonic(pendingIdentity) && showAvatarSetup ? (
-                        /* ===== STEP 2: CHOOSE YOUR LOOK ===== */
+                        /* ===== YOUR PHOTO (onboarding S3 on the web, W1): Choose your look, one Choose a picture that holds a
+                           photo or an avatar (Marty's walk, 21 Nov), Skip for now until one is chosen. ===== */
                         <>
-                            <OnboardingStepper area={byArea} step={2} firstLabel={joinedByDoor && !joinedByWords ? t('Sign in', undefined, 'onboarding step name') : undefined} />
-                            <h3 style={{ fontSize: '1.2rem', fontWeight: 700, marginBottom: '0.5rem' }}>
-                                {t('📸 Choose your look')}
+                            {/* ‹ after an invite: back to the name, on the same account (backFromPhotoStep). Not after the open
+                                door, whose name is settled with its sign-in: that step has no going back to. */}
+                            <StepDots steps={joinSteps} step="photo" busy={loading} onBack={joinedByDoor ? undefined : backFromPhotoStep} />
+                            <h3 style={{ fontSize: '1.2rem', fontWeight: 700, marginBottom: '1rem' }}>
+                                {t('Choose your look')}
                             </h3>
-                            <p style={{ color: 'var(--text-muted)', fontSize: '0.8rem', marginBottom: '1.5rem', lineHeight: 1.5 }}>
-                                {t('Pick a profile picture so your community knows you.')}
-                            </p>
                             {joinedAsNote && (
                                 <p role="status" data-testid="joined-as-note" style={{ fontSize: '0.8rem', marginBottom: '1rem', lineHeight: 1.5 }}>
                                     {joinedAsNote}
                                 </p>
                             )}
 
-                            {/* Circular Preview */}
-                            <div style={{
-                                display: 'flex',
-                                flexDirection: 'column',
-                                alignItems: 'center',
-                                marginBottom: '1.5rem',
-                            }}>
+                            <div className="flex flex-col items-center mb-5">
                                 {pendingAvatar ? (
-                                    <img
-                                        src={resolveAvatarUrl(pendingAvatar) || ''}
-                                        alt={t('Avatar Preview')}
-                                        style={{
-                                            width: '96px',
-                                            height: '96px',
-                                            borderRadius: '48px',
-                                            border: '3px solid var(--bp-ink-info)',
-                                            objectFit: 'cover',
-                                        }}
-                                    />
+                                    <img src={resolveAvatarUrl(pendingAvatar) || ''} alt={t('Avatar Preview')}
+                                        className="w-24 h-24 rounded-full object-cover border-[3px] border-solid border-bp-ink-brand" />
                                 ) : (
                                     <MemberAvatar avatarUrl={null} pubkey={pendingIdentity.publicKey} callsign={pendingIdentity.callsign} size={96} alt="" />
                                 )}
-                                <span style={{ fontSize: '1rem', fontWeight: 700, marginTop: '0.5rem' }}>
-                                    {pendingIdentity.callsign}
-                                </span>
+                                <span dir="auto" className="mt-2 text-base font-bold break-words">{pendingIdentity.callsign}</span>
                             </div>
 
-                            {/* Camera and Gallery Buttons */}
-                            <div style={{
-                                display: 'flex',
-                                gap: '0.75rem',
-                                marginBottom: '1.5rem',
-                            }}>
-                                <button
-                                    onClick={() => cameraInputRef.current?.click()}
-                                    disabled={loading}
-                                    style={{
-                                        flex: 1,
-                                        padding: '0.75rem',
-                                        borderRadius: '12px',
-                                        border: '1px solid var(--border-primary, #334155)',
-                                        background: 'var(--bg-secondary, #1e293b)',
-                                        color: 'var(--text-primary)',
-                                        fontSize: '0.9rem',
-                                        fontWeight: 600,
-                                        cursor: 'pointer',
-                                        display: 'flex',
-                                        flexDirection: 'column',
-                                        alignItems: 'center',
-                                        gap: '0.25rem',
-                                    }}
-                                >
-                                    <span style={{ fontSize: '1.5rem' }}>📸</span>
-                                    {t('Camera')}
-                                </button>
-                                <button
-                                    onClick={() => fileInputRef.current?.click()}
-                                    disabled={loading}
-                                    style={{
-                                        flex: 1,
-                                        padding: '0.75rem',
-                                        borderRadius: '12px',
-                                        border: '1px solid var(--border-primary, #334155)',
-                                        background: 'var(--bg-secondary, #1e293b)',
-                                        color: 'var(--text-primary)',
-                                        fontSize: '0.9rem',
-                                        fontWeight: 600,
-                                        cursor: 'pointer',
-                                        display: 'flex',
-                                        flexDirection: 'column',
-                                        alignItems: 'center',
-                                        gap: '0.25rem',
-                                    }}
-                                >
-                                    <span style={{ fontSize: '1.5rem' }}>🖼️</span>
-                                    {t('Gallery')}
-                                </button>
-                            </div>
-
-                            {/* Hidden inputs */}
-                            <input
-                                type="file"
-                                accept="image/*"
-                                capture="user"
-                                ref={cameraInputRef}
-                                style={{ display: 'none' }}
-                                onChange={handleAvatarFileChange}
-                            />
-                            <input
-                                type="file"
-                                accept="image/*"
-                                ref={fileInputRef}
-                                style={{ display: 'none' }}
-                                onChange={handleAvatarFileChange}
-                            />
-                            {avatarCropper.dialog}
-
-                            <h4 style={{
-                                fontSize: '0.85rem',
-                                fontWeight: 600,
-                                color: 'var(--text-secondary)',
-                                textAlign: 'left',
-                                marginBottom: '0.75rem',
-                            }}>
-                                {t('Or choose an avatar:')}
-                            </h4>
-
-                            {/* Horizontal scroll grid of BUNDLED_AVATARS */}
-                            <div style={{
-                                display: 'flex',
-                                gap: '0.75rem',
-                                overflowX: 'auto',
-                                padding: '0.5rem 0.25rem',
-                                marginBottom: '1.5rem',
-                                backgroundColor: 'var(--bg-secondary, #1e293b)',
-                                borderRadius: '12px',
-                                border: '1px solid var(--border-primary, #334155)',
-                            }} className="custom-scrollbar">
-                                {BUNDLED_AVATARS.map((avatar) => {
-                                    const isSelected = pendingAvatar === `bundled://${avatar.id}`;
-                                    const resolvedUrl = resolveAvatarUrl(`bundled://${avatar.id}`) || '';
-                                    const label = t(avatar.label);
-                                    return (
-                                        <button
-                                            key={avatar.id}
-                                            onClick={() => { avatarCropper.cancel(); setPendingAvatar(`bundled://${avatar.id}`); }}
-                                            style={{
-                                                flexShrink: 0,
-                                                width: '56px',
-                                                height: '56px',
-                                                borderRadius: '28px',
-                                                border: isSelected ? '3px solid var(--bp-ink-info)' : '2px solid transparent',
-                                                padding: 0,
-                                                overflow: 'hidden',
-                                                cursor: 'pointer',
-                                                background: 'none',
-                                                transition: 'all 0.2s',
-                                                transform: isSelected ? 'scale(1.05)' : 'none',
-                                            }}
-                                            title={label}
-                                        >
-                                            <img
-                                                src={resolvedUrl}
-                                                alt={label}
-                                                style={{
-                                                    width: '100%',
-                                                    height: '100%',
-                                                    objectFit: 'cover',
-                                                }}
-                                            />
+                            <button type="button" data-testid="photo-step-choose" onClick={() => setChoosingPicture((open) => !open)} aria-expanded={choosingPicture} disabled={loading}
+                                className="block w-full min-h-[48px] px-4 py-3 mb-4 rounded-xl border border-border-primary bg-transparent text-text-primary text-base font-bold break-words cursor-pointer disabled:opacity-60">
+                                {t('Choose a picture')}
+                            </button>
+                            {choosingPicture && (
+                                <div data-testid="photo-step-picker" className="mb-4">
+                                    <div className="flex gap-3 mb-4">
+                                        <button type="button" onClick={() => cameraInputRef.current?.click()} disabled={loading}
+                                            className="flex-1 min-h-[48px] p-3 rounded-xl border border-border-primary bg-bg-card text-text-primary text-sm font-semibold break-words cursor-pointer">
+                                            <span aria-hidden="true" className="block text-2xl">📸</span>{t('Camera')}
                                         </button>
-                                    );
-                                })}
-                            </div>
+                                        <button type="button" onClick={() => fileInputRef.current?.click()} disabled={loading}
+                                            className="flex-1 min-h-[48px] p-3 rounded-xl border border-border-primary bg-bg-card text-text-primary text-sm font-semibold break-words cursor-pointer">
+                                            <span aria-hidden="true" className="block text-2xl">🖼️</span>{t('Gallery')}
+                                        </button>
+                                    </div>
+                                    <h4 className="m-0 mb-2 text-sm font-semibold text-left text-text-secondary">{t('Or choose an avatar:')}</h4>
+                                    <div className="flex gap-3 overflow-x-auto p-2 rounded-xl border border-border-primary bg-bg-card custom-scrollbar">
+                                        {BUNDLED_AVATARS.map((avatar) => {
+                                            const isSelected = pendingAvatar === `bundled://${avatar.id}`;
+                                            const label = t(avatar.label);
+                                            return (
+                                                <button key={avatar.id} type="button" title={label} aria-pressed={isSelected}
+                                                    onClick={() => { avatarCropper.cancel(); setPendingAvatar(`bundled://${avatar.id}`); }}
+                                                    className={`shrink-0 w-14 h-14 rounded-full p-0 overflow-hidden bg-transparent cursor-pointer border-solid ${isSelected ? 'border-[3px] border-bp-ink-brand' : 'border-2 border-transparent'}`}>
+                                                    <img src={resolveAvatarUrl(`bundled://${avatar.id}`) || ''} alt={label} className="w-full h-full object-cover" />
+                                                </button>
+                                            );
+                                        })}
+                                    </div>
+                                </div>
+                            )}
+                            <input type="file" accept="image/*" capture="user" ref={cameraInputRef} style={{ display: 'none' }} onChange={handleAvatarFileChange} />
+                            <input type="file" accept="image/*" ref={fileInputRef} style={{ display: 'none' }} onChange={handleAvatarFileChange} />
+                            {avatarCropper.dialog}
 
                             {loading && (
                                 <p style={{ color: 'var(--text-muted)', fontSize: '0.8rem', marginBottom: '1rem' }}>
                                     {t('Processing photo...')}
                                 </p>
                             )}
-
                             {error && (
                                 <p style={{ color: '#ef4444', fontSize: '0.85rem', marginBottom: '1rem' }}>
                                     {error}
                                 </p>
                             )}
 
-                            {/* No picture yet: Next still works (rehearsal 14 Oct S9, never a gate), and this says whether
-                                the node asks for one before a first post (core postRulesFor). */}
-                            {!pendingAvatar && (
-                                <p data-testid="photo-step-note" style={{ color: 'var(--text-muted)', fontSize: '0.8rem', marginBottom: '1rem', lineHeight: 1.5 }}>
-                                    {photoStepNote(!beansOff)}
+                            {/* Only where the community asks for a picture before a first post (core postRulesFor): elsewhere
+                                "Skip for now" says it is optional. Never a gate (rehearsal 14 Oct S9). */}
+                            {!pendingAvatar && postRulesFor(!beansOff).profilePhoto && (
+                                <p data-testid="photo-step-note" style={{ color: 'var(--text-muted)', fontSize: '0.85rem', marginBottom: '1rem', lineHeight: 1.5 }}>
+                                    {t('This community asks for a picture before you post.')}
                                 </p>
                             )}
 
-                            <button
-                                onClick={() => {
-                                    setShowAvatarSetup(false);
-                                    if (byArea) setShowAreaStep(true);
-                                    setError(null);
-                                }}
-                                disabled={loading}
-                                style={{
-                                    width: '100%',
-                                    padding: '0.85rem',
-                                    borderRadius: '10px',
-                                    border: 'none',
-                                    background: loading ? 'var(--bp-neutral-fill)' : 'var(--bp-info-fill)',
-                                    // White on the blue (and on the grey while it sends).
-                                    color: 'var(--bp-info-on)',
-                                    fontSize: '1rem',
-                                    fontWeight: 600,
-                                    cursor: loading ? 'not-allowed' : 'pointer',
-                                    fontFamily: 'inherit',
-                                    transition: 'background 0.2s',
-                                }}
-                            >
-                                {t('Next →')}
-                            </button>
-
-                            {/* After an invite: back to the name, on the same account (backFromPhotoStep). Not after the
-                                open door, whose name is settled with its sign-in: that step has no going back to. */}
-                            {!joinedByDoor && (
-                            <button
-                                onClick={backFromPhotoStep}
-                                disabled={loading}
-                                style={{
-                                    background: 'none',
-                                    border: 'none',
-                                    color: 'var(--text-muted)',
-                                    fontSize: '0.85rem',
-                                    cursor: 'pointer',
-                                    marginTop: '1rem',
-                                    fontFamily: 'inherit',
-                                }}
-                            >
-                                {t('← Back')}
-                            </button>
-                            )}
+                            <StepAction>
+                                <button
+                                    type="button"
+                                    data-testid="photo-step-next"
+                                    onClick={() => {
+                                        setError(null);
+                                        if (byArea) { setShowAvatarSetup(false); setShowAreaStep(true); }
+                                        // No way back to keep (an account that came back with its 12 words): the join ends here.
+                                        else if (wordsKnown) void finishJoin();
+                                        else setShowAvatarSetup(false);
+                                    }}
+                                    disabled={loading}
+                                    className="block w-full min-h-[48px] px-4 py-3 rounded-xl border-none bg-bp-commit-fill hover:bg-bp-commit-hover text-bp-commit-on text-base font-bold break-words cursor-pointer disabled:opacity-60 disabled:cursor-not-allowed"
+                                >
+                                    {pendingAvatar ? t('Next') : t('Skip for now')}
+                                </button>
+                            </StepAction>
                         </>
                     ) : hasMnemonic(pendingIdentity) && showAreaStep ? (
-                        /* ===== YOUR AREA (a community that syncs by area) ===== */
+                        /* ===== YOUR AREA (a community that syncs by area; the phone has no such step) ===== */
                         <>
-                            <OnboardingStepper step="area" area firstLabel={joinedByDoor && !joinedByWords ? t('Sign in', undefined, 'onboarding step name') : undefined} />
+                            <StepDots steps={joinSteps} step="area" busy={loading} onBack={() => { setShowAreaStep(false); setShowAvatarSetup(true); setError(null); }} />
                             <AreaStep
                                 send={senderForKey(pendingIdentity.privateKey, pendingIdentity.publicKey)}
                                 limits={nearbyLimits}
-                                onSaved={(_area, placeName) => { rememberAreaPlace(placeName); setShowAreaStep(false); setError(null); }}
-                                onSkip={() => { setShowAreaStep(false); setError(null); }}
+                                onSaved={(_area, placeName) => { rememberAreaPlace(placeName); afterArea(); }}
+                                onSkip={afterArea}
                             />
-                            <button
-                                type="button"
-                                onClick={() => { setShowAreaStep(false); setShowAvatarSetup(true); }}
-                                style={{ background: 'none', border: 'none', color: 'var(--text-muted)', fontSize: '0.85rem', cursor: 'pointer', marginTop: '0.5rem', minHeight: '44px', fontFamily: 'inherit' }}
-                            >
-                                {t('← Back')}
-                            </button>
-                        </>
-                    ) : hasMnemonic(pendingIdentity) && showOnboardingGuide ? (
-                        /* ===== ONBOARDING GUIDE (Step 4) ===== */
-                        <>
-                            <OnboardingStepper area={byArea} step={4} firstLabel={joinedByDoor && !joinedByWords ? t('Sign in', undefined, 'onboarding step name') : undefined} />
-                            <h3 className="text-xl font-bold mb-2 text-nature-950 dark:text-oat-50">{t('🫘 Welcome to BeanPool')}</h3>
-                            <p style={{ color: 'var(--text-muted)', fontSize: '0.85rem', marginBottom: beansOff ? '1rem' : '1.5rem', lineHeight: 1.5 }}>
-                                {beansOff ? t(HOW_IT_WORKS_WITHOUT_BEANS.intro) : t("Let's look at how this community economy works.")}
-                            </p>
-
-                            {beansOff ? <HowItWorksWithoutBeans /> : (
-                            <div className="text-left space-y-4 mb-6" style={{ maxHeight: '350px', overflowY: 'auto', paddingRight: '0.5rem', textAlign: 'left' }}>
-                                {/* Card 1: Energy Exchange */}
-                                {/* A whole sentence beside an emoji or a bold one sits in a fragment of its own: words:check reads a t() beside text as a fragment. */}
-                                <div className="p-4 rounded-xl border border-nature-200 dark:border-nature-800 bg-nature-50/50 dark:bg-nature-950/50">
-                                    <h4 className="font-bold text-sm mb-1 text-nature-950 dark:text-oat-50">{t('⚡ Energy Exchange Marketplace')}</h4>
-                                    <p className="text-xs text-nature-600 dark:text-nature-400 leading-relaxed">
-                                        {t('BeanPool runs on cooperation, not accumulation. The goal is to keep energy flowing.')}
-                                    </p>
-                                    <div className="mt-3 p-3 rounded-lg border border-emerald-200 dark:border-emerald-900/50 bg-emerald-50/50 dark:bg-emerald-950/20 text-emerald-800 dark:text-emerald-300 text-xs leading-normal">
-                                        🟢 <strong>{t('The best place to be is zero (0 Beans).')}</strong> <>{t('This means you have given as much value to your community as you have received from it.')}</>
-                                    </div>
-                                    <div className="mt-3 p-3 rounded-lg border border-amber-200 dark:border-amber-900/50 bg-amber-50/50 dark:bg-amber-950/20 text-amber-800 dark:text-amber-300 text-xs leading-normal">
-                                        🫘 <strong>{t('Contributions First.')}</strong> <>{t('In a community with Beans, to keep the credit pool healthy, you must list at least one Offer of what you can give back before you can post Needs or accept Offers from others.')}</>
-                                    </div>
-                                </div>
-
-                                {/* Card 2: The Ledger Rules */}
-                                <div className="p-4 rounded-xl border border-nature-200 dark:border-nature-800 bg-nature-50/50 dark:bg-nature-950/50 space-y-4">
-                                    <h4 className="font-bold text-sm text-nature-950 dark:text-oat-50">{t('🪙 The Mutual Credit Ledger')}</h4>
-
-                                    <div className="flex gap-3 items-start">
-                                        <span className="text-lg leading-none">🤝</span>
-                                        <div>
-                                            <h5 className="font-bold text-xs text-nature-900 dark:text-nature-300">{t('Trust-Backed Credit')}</h5>
-                                            <p className="text-[11px] text-nature-500 dark:text-nature-400 leading-relaxed">
-                                                {t('Everyone starts with a 0 Bean limit. Complete your first real marketplace trade and your community credit line opens — then it deepens steadily with the value you trade and the people you trade with, up to -2000 Beans. No interest, no bank fees.')}
-                                            </p>
-                                        </div>
-                                    </div>
-
-                                    <div className="flex gap-3 items-start border-t border-nature-100 dark:border-nature-900 pt-3">
-                                        <span className="text-lg leading-none">🌾</span>
-                                        <div>
-                                            <h5 className="font-bold text-xs text-nature-900 dark:text-nature-300">{t('Community Commons Pool')}</h5>
-                                            <p className="text-[11px] text-nature-500 dark:text-nature-400 leading-relaxed">
-                                                {t('Positive balances above 200 Beans contribute 1.0% to 2.5% monthly across progressive brackets (the first 200 is fee-free). This prevents hoarding and circulates surplus to fund the Community Commons.')}
-                                            </p>
-                                        </div>
-                                    </div>
-
-                                    <div className="flex gap-3 items-start border-t border-nature-100 dark:border-nature-900 pt-3">
-                                        <span className="text-lg leading-none">⏱️</span>
-                                        <div>
-                                            <h5 className="font-bold text-xs text-nature-900 dark:text-nature-300">{t('Reference Rate')}</h5>
-                                            <p className="text-[11px] text-nature-500 dark:text-nature-400 leading-relaxed">
-                                                {t('40 Beans represents roughly 1 hour of community service or time, helping you easily value what you offer or need.')}
-                                            </p>
-                                        </div>
-                                    </div>
-                                </div>
-
-                                {/* Card 3: Safe Handshake Held in Trust */}
-                                <div className="p-4 rounded-xl border border-nature-200 dark:border-nature-800 bg-nature-50/50 dark:bg-nature-950/50">
-                                    <h4 className="font-bold text-sm mb-1 text-nature-950 dark:text-oat-50">{t('🔒 Held in Trust')}</h4>
-                                    <p className="text-xs text-nature-600 dark:text-nature-400 leading-relaxed">
-                                        {t('To ensure fairness, when you accept an offer or request a job, your credits are safely held in a temporary Trust Wallet. They are only released to the provider once you confirm delivery.')}
-                                    </p>
-                                </div>
-
-                                {/*
-                                  Card 4: how you get back in.
-
-                                  The design doc's wording describes Phase B — an account
-                                  split into pieces held by your phone, your hub and whoever
-                                  invited you. None of that exists yet, and printing it now
-                                  would tell a brand new member they are protected by keepers
-                                  they do not have: exactly the false all-clear this redesign
-                                  is meant to remove. It says what is true today, and gets
-                                  the keeper wording in Phase B when the keepers are real.
-                                */}
-                                <div className="p-4 rounded-xl border border-amber-300 dark:border-amber-700 bg-amber-50/50 dark:bg-amber-950/30 space-y-2">
-                                    <h4 className="font-bold text-sm text-nature-950 dark:text-oat-50">{t('🔑 Your 12 Words Are Everything')}</h4>
-                                    <p className="text-xs text-nature-600 dark:text-nature-400 leading-relaxed">
-                                        {t('Your 12 words are your primary key to your account across devices.')}
-                                        {signInRecovery
-                                            ? <> {t('Signing in with {provider} also brings it back.', { provider: providerLabel(signInRecovery) })}</>
-                                            : <> <span>{t('Nobody can reset them: not us, not this community.')}</span></>}
-                                    </p>
-                                    <p className="text-xs text-nature-600 dark:text-nature-400 leading-relaxed">
-                                        ⚠️ <strong>{t('Browser storage can be wiped without warning.')}</strong> <>{t('Safari clears site data after 7 days of inactivity, so keeping your 12 words safe ensures seamless access.')}</>
-                                    </p>
-                                    <p className="text-xs text-nature-600 dark:text-nature-400 leading-relaxed">
-                                        📝 <BoldWords text={t('Find them any time under **Settings → Recovery Phrase**.')} /> <>{t("Write them down on paper — it's the only backup that can't be wiped.")}</>
-                                    </p>
-                                </div>
-
-                                {/* Card 5: Where to Start */}
-                                <div className="p-4 rounded-xl border border-nature-200 dark:border-nature-800 bg-nature-50/50 dark:bg-nature-950/50 space-y-2">
-                                    <h4 className="font-bold text-sm text-nature-950 dark:text-oat-50">{t('🚀 Where to Start?')}</h4>
-                                    <p className="text-xs text-nature-600 dark:text-nature-400 leading-relaxed">
-                                        📍 <BoldWords text={t('Explore the **Map** to find offers (green) and needs (orange) near you.')} />
-                                    </p>
-                                    <p className="text-xs text-nature-600 dark:text-nature-400 leading-relaxed">
-                                        💬 <BoldWords text={t('Tap **Message** on any post to chat securely (E2E encrypted) with neighbors.')} />
-                                    </p>
-                                    <p className="text-xs text-nature-600 dark:text-nature-400 leading-relaxed">
-                                        ➕ <BoldWords text={t('Click **Post** to list what you need or what you can offer to the community.')} />
-                                    </p>
-                                    <p className="text-xs text-nature-600 dark:text-nature-400 leading-relaxed">
-                                        💳 <BoldWords text={t('Use the **Ledger** tab to send credits to neighbors instantly.')} />
-                                    </p>
-                                </div>
-                            </div>
-                            )}
-
                             {error && (
-                                <p style={{ color: '#ef4444', fontSize: '0.85rem', marginBottom: '1rem' }}>
+                                <p role="alert" style={{ color: '#ef4444', fontSize: '0.85rem', margin: '1rem 0 0' }}>
                                     {error}
                                 </p>
                             )}
-
-                            <button
-                                onClick={handleSeedConfirmed}
-                                disabled={loading}
-                                style={{
-                                    width: '100%', padding: '0.85rem', borderRadius: '10px',
-                                    border: 'none',
-                                    background: loading ? 'var(--bp-neutral-fill)' : 'var(--bp-info-fill)',
-                                    color: 'var(--bp-info-on)', fontSize: '1rem',
-                                    fontWeight: 600, cursor: loading ? 'not-allowed' : 'pointer',
-                                    fontFamily: 'inherit', transition: 'background 0.2s',
-                                }}
-                            >
-                                {loading ? t('Entering...') : t("Let's Begin! 🚀")}
-                            </button>
-
-                            {/* Chosen at Safety Backup: the sign-in, now that nothing of onboarding is left to lose. The
-                                page leaves only once finishOnboarding has saved the photo and asked to keep the key. */}
-                            {addSignInAfterTour && joinedByWords && !signInRecovery && pendingIdentity && (
-                                <section data-testid="tour-add-sign-in" aria-labelledby="tour-add-sign-in-title" style={{ marginTop: '1rem', textAlign: 'left' }}>
-                                    <h4 id="tour-add-sign-in-title" style={{ fontSize: '0.95rem', fontWeight: 700, marginBottom: '0.5rem' }}>
-                                        {keepsNoCopies ? t('Add a sign-in') : t('Add a sign-in as a second way back')}
-                                    </h4>
-                                    <AddSignIn
-                                        identity={pendingIdentity}
-                                        label={keepsNoCopies ? t('Add a sign-in') : t('Add a sign-in as a second way back')}
-                                        autoStart
-                                        onLeaving={() => finishOnboarding({ leaving: true })}
-                                        keepsNoCopies={keepsNoCopies}
-                                    />
-                                </section>
-                            )}
-
-                            <button
-                                onClick={() => { setShowOnboardingGuide(false); setError(null); }}
-                                style={{
-                                    background: 'none', border: 'none',
-                                    color: 'var(--text-muted)', fontSize: '0.85rem',
-                                    cursor: 'pointer', marginTop: '1rem', fontFamily: 'inherit',
-                                }}
-                            >
-                                {t('← Back to Backup')}
-                            </button>
                         </>
                     ) : hasMnemonic(pendingIdentity) ? (
                         /* ===== SAFETY BACKUP (Step 3) ===== */
                         <>
-                            <OnboardingStepper area={byArea} step={3} firstLabel={joinedByDoor && !joinedByWords ? t('Sign in', undefined, 'onboarding step name') : undefined} />
+                            {/* ‹ to the step before: Your area where the community syncs by area, else the photo. */}
+                            <StepDots steps={joinSteps} step="wayBack" busy={loading}
+                                onBack={() => { setAddingSignIn(false); if (byArea) setShowAreaStep(true); else setShowAvatarSetup(true); setError(null); }} />
                             <h3 style={{ fontSize: '1.2rem', fontWeight: 700, marginBottom: '0.5rem' }}>{t('🔑 Your Safety Backup')}</h3>
                             {joinedByWords && !signInRecovery ? (
                                 /* Joined with 12 words alone (two-doors design §2.5): said first and plainly, never a gate.
@@ -2153,7 +2079,7 @@ export function WelcomePage({ onComplete, start, onBack, initialInfo }: Props) {
                                 }).map((line) => <p key={line} style={{ margin: '0 0 0.4rem' }}><BoldWords text={line} /></p>)}
                             </div>
 
-                            <RecoveryKitButton words={pendingWords} />
+                            <RecoveryKitButton words={pendingWords} onKept={() => { if (pendingIdentity) keepWordsOnAccount(pendingIdentity.publicKey, 'Welcome'); }} />
 
                             {/*
                               Says out loud that this is not the only chance. Removing the
@@ -2195,76 +2121,70 @@ export function WelcomePage({ onComplete, start, onBack, initialInfo }: Props) {
                               stranded anyone who could not write them down right then at a
                               dead end — with an account already created on the node.
                             */}
-                            <button
-                                onClick={() => {
-                                    setAddSignInAfterTour(false);
-                                    recordOnboardingEvent('protection_choice', seedConfirmed ? 'words' : 'skip');
-                                    // A member who ticked "I've written them down" has done the thing
-                                    // Settings' banner nags about. Without this, finishing onboarding
-                                    // correctly still greets them with "you haven't saved your recovery
-                                    // phrase yet" — a warning that is not true, which is how warnings
-                                    // stop being read. Only on confirm: skipping leaves it showing.
-                                    if (seedConfirmed && pendingIdentity) {
-                                        localStorage.setItem(seedViewedKey(pendingIdentity.publicKey), 'true');
-                                    }
-                                    setShowOnboardingGuide(true);
-                                    setError(null);
-                                }}
-                                disabled={loading}
-                                style={{
-                                    width: '100%', padding: '0.85rem', borderRadius: '10px',
-                                    border: 'none',
-                                    background: loading ? 'var(--bp-neutral-fill)' : 'var(--bp-info-fill)',
-                                    color: 'var(--bp-info-on)', fontSize: '1rem',
-                                    fontWeight: 600, cursor: loading ? 'not-allowed' : 'pointer',
-                                    fontFamily: 'inherit', transition: 'background 0.2s',
-                                }}
-                            >
-                                {t('Next →')}
-                            </button>
+                            <StepAction>
+                                <button
+                                    data-testid="backup-next"
+                                    onClick={() => {
+                                        setAddingSignIn(false);
+                                        keepWordsChoice();
+                                        setError(null);
+                                        // The last step: How it Works left the join (design §3.1), so this goes in.
+                                        void finishJoin();
+                                    }}
+                                    disabled={loading}
+                                    style={{
+                                        width: '100%', padding: '0.85rem', borderRadius: '10px',
+                                        border: 'none',
+                                        background: loading ? 'var(--bp-neutral-fill)' : 'var(--bp-info-fill)',
+                                        color: 'var(--bp-info-on)', fontSize: '1rem',
+                                        fontWeight: 600, cursor: loading ? 'not-allowed' : 'pointer',
+                                        fontFamily: 'inherit', transition: 'background 0.2s',
+                                    }}
+                                >
+                                    {loading ? t('Entering...') : t('Next →')}
+                                </button>
+                            </StepAction>
 
                             {/* One secondary action for an account with one way back (two-doors design §2.5): a sign-in
-                                as a second. Chosen here, it is offered at the end of the tour, and the page leaves for the
-                                provider only after the steps every new member has are finished: the photo is on the node
-                                and the browser asked to keep the key before the page goes (it does not come back here;
-                                App.tsx finishes the link on the return and opens Settings with the result). Skipping it
-                                changes nothing. */}
+                                as a second. Chosen here, its providers open right here, and the page leaves for the provider
+                                only after the steps every new member has are finished: the photo is on the node and the
+                                browser asked to keep the key before the page goes (it does not come back here; App.tsx
+                                finishes the link on the return and opens Settings with the result). Skipping it changes
+                                nothing. The web's way back (slice B2) redraws this step. */}
                             {joinedByWords && !signInRecovery && pendingIdentity && (
                                 <div data-testid="backup-add-sign-in" style={{ marginTop: '0.75rem', textAlign: 'left' }}>
-                                    <button
-                                        type="button"
-                                        disabled={loading}
-                                        onClick={() => {
-                                            recordOnboardingEvent('protection_choice', seedConfirmed ? 'words' : 'skip');
-                                            if (seedConfirmed) localStorage.setItem(seedViewedKey(pendingIdentity.publicKey), 'true');
-                                            setAddSignInAfterTour(true);
-                                            setShowOnboardingGuide(true);
-                                            setError(null);
-                                        }}
-                                        className="w-full min-h-[44px] px-4 py-2.5 rounded-xl text-sm font-bold bg-transparent text-nature-900 dark:text-white border border-nature-300 dark:border-nature-700 cursor-pointer break-words focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500"
-                                    >
-                                        {keepsNoCopies ? t('Add a sign-in') : t('Add a sign-in as a second way back')}
-                                    </button>
-                                    <p className="text-xs text-nature-600 dark:text-nature-300 mt-2 mb-0 leading-relaxed break-words">
-                                        {t("You'll choose it after a quick look at how things work here.")}
-                                    </p>
+                                    {addingSignIn ? (
+                                        <section data-testid="tour-add-sign-in" aria-labelledby="backup-add-sign-in-title">
+                                            <h4 id="backup-add-sign-in-title" style={{ fontSize: '0.95rem', fontWeight: 700, marginBottom: '0.5rem' }}>
+                                                {keepsNoCopies ? t('Add a sign-in') : t('Add a sign-in as a second way back')}
+                                            </h4>
+                                            <AddSignIn
+                                                identity={pendingIdentity}
+                                                label={keepsNoCopies ? t('Add a sign-in') : t('Add a sign-in as a second way back')}
+                                                autoStart
+                                                // The tick box stays live beside the providers: the choice is the one
+                                                // the member leaves with (deciding review on #3333, 7c25e192).
+                                                onLeaving={() => { keepWordsChoice(); return finishOnboarding({ leaving: true }); }}
+                                                keepsNoCopies={keepsNoCopies}
+                                            />
+                                        </section>
+                                    ) : (
+                                        <button
+                                            type="button"
+                                            disabled={loading}
+                                            onClick={() => {
+                                                // Only opens the providers: the words choice is kept as the member leaves
+                                                // the step (keepWordsChoice), by Next or by a provider.
+                                                setAddingSignIn(true);
+                                                setError(null);
+                                            }}
+                                            className="w-full min-h-[44px] px-4 py-2.5 rounded-xl text-sm font-bold bg-transparent text-nature-900 dark:text-white border border-nature-300 dark:border-nature-700 cursor-pointer break-words focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500"
+                                        >
+                                            {keepsNoCopies ? t('Add a sign-in') : t('Add a sign-in as a second way back')}
+                                        </button>
+                                    )}
                                 </div>
                             )}
-
-                            <button
-                                onClick={() => {
-                                    setShowAvatarSetup(true);
-                                    setError(null);
-                                }}
-                                disabled={loading}
-                                style={{
-                                    background: 'none', border: 'none',
-                                    color: 'var(--text-muted)', fontSize: '0.85rem',
-                                    cursor: 'pointer', marginTop: '1rem', fontFamily: 'inherit',
-                                }}
-                            >
-                                {t('← Back to Photo')}
-                            </button>
                         </>
                     ) : showRecovery ? (
                         /* ===== RECOVERY FROM 12 WORDS ===== */
@@ -2597,6 +2517,9 @@ export function WelcomePage({ onComplete, start, onBack, initialInfo }: Props) {
                     ) : signInRestore || restoreReturn === 'restore' ? (
                         /* ===== AN ACCOUNT BACK WITH ITS SIGN-IN (G11-d) ===== */
                         <WebRestore
+                            // Where the find looks: this page's own community (the app's global, else its card's name or address).
+                            community={appsGlobal ? t('Global community')
+                                : communityCard && communityCard !== 'loading' ? communityCardName(communityCard, { t }) : ownCommunityAddress()}
                             provider={signInRestore?.provider ?? null}
                             // Only a return this page matched to a restore; any other went to WebJoin.
                             authReturn={restoreReturn === 'restore' ? authReturn : null}
@@ -2640,6 +2563,8 @@ export function WelcomePage({ onComplete, start, onBack, initialInfo }: Props) {
                                 onJoined={handleJoined}
                                 wordsDoor={wordsDoor}
                                 keepsNoCopies={keepsNoCopies}
+                                appsGlobal={appsGlobal}
+                                communityName={communityCard && communityCard !== 'loading' ? communityCardName(communityCard, { t }) : null}
                                 onRestore={(how, provider) => {
                                     setError(null);
                                     setRestoredForDoor(null);
@@ -2700,345 +2625,277 @@ export function WelcomePage({ onComplete, start, onBack, initialInfo }: Props) {
                         </>
                     ) : door === 'checking' || sentJoin === 'checking' || sentInvite === 'checking' || sentInvite === 'kept' ? (
                         <p role="status" style={{ color: 'var(--text-muted)', fontSize: '0.9rem' }}>{t('One moment…')}</p>
-                    ) : showNewUser ? (
-                        /* ===== NEW USER SIGNUP + FAQs ===== */
+                    ) : knockYes ? (
+                        /* ===== A YES TO THIS BROWSER'S REQUEST: joined with the key it asked with (shared-listing door A1) ===== */
+                        <div data-testid="knock-join" style={{ textAlign: 'left' }}>
+                            <h3 dir="auto" style={{ fontSize: '1.2rem', fontWeight: 700, marginBottom: '0.75rem', overflowWrap: 'anywhere' }}>
+                                {t('Join {name}', { name: knockYes.name })}
+                            </h3>
+                            {knockNeedsName && !loading ? (
+                                /* An account restored with its 12 words carries no name (slice Y0): asked once, here. */
+                                <form data-testid="knock-join-name" onSubmit={(e) => { e.preventDefault(); setError(null); void handleCreate(knockYes.invite); }}>
+                                    <label htmlFor="knock-join-callsign" className="block mb-1 text-sm font-semibold break-words">{t('Your name here')}</label>
+                                    <input id="knock-join-callsign" type="text" value={callsign} maxLength={MAX_JOIN_CALLSIGN} autoComplete="nickname"
+                                        onChange={(e) => setCallsign(e.target.value)} style={inputStyle} />
+                                    {error && <p role="alert" data-testid="knock-join-error" style={{ fontSize: '0.9rem', lineHeight: 1.5, marginBottom: '1rem', overflowWrap: 'anywhere' }}>{error}</p>}
+                                    <button type="submit" data-testid="knock-join-name-go"
+                                        className="block w-full min-h-[48px] px-4 py-3 mb-3 rounded-xl text-base font-bold border-none bg-bp-commit-fill hover:bg-bp-commit-hover text-bp-commit-on cursor-pointer break-words">
+                                        {t('Join {name}', { name: knockYes.name })}
+                                    </button>
+                                </form>
+                            ) : error && !loading ? (
+                                <>
+                                    <p role="alert" data-testid="knock-join-error" style={{ fontSize: '0.9rem', lineHeight: 1.5, marginBottom: '1rem', overflowWrap: 'anywhere' }}>{error}</p>
+                                    {!knockRefused && (
+                                        <button type="button" data-testid="knock-join-retry" onClick={() => { setError(null); void handleCreate(knockYes.invite); }}
+                                            className="block w-full min-h-[48px] px-4 py-3 mb-3 rounded-xl text-base font-bold border-none bg-bp-commit-fill hover:bg-bp-commit-hover text-bp-commit-on cursor-pointer">
+                                            {t('Try again')}
+                                        </button>
+                                    )}
+                                </>
+                            ) : (
+                                <p role="status" style={{ fontSize: '0.95rem', marginBottom: '1rem' }}>{t('Joining…')}</p>
+                            )}
+                            {onBackToRequest && (
+                                <button type="button" data-testid="knock-join-back" onClick={onBackToRequest} disabled={loading}
+                                    className="block w-full min-h-[48px] px-4 py-3 rounded-xl text-base font-bold bg-transparent border border-bp-ink-info text-bp-ink-info cursor-pointer disabled:opacity-60">
+                                    {t('← Back to my request')}
+                                </button>
+                            )}
+                        </div>
+                    ) : !showMemberOptions && asking && askName && onAsked ? (
+                        /* ===== MORE WAYS IN › ASK A COMMUNITY TO JOIN: this community's own request form ===== */
                         <>
-                            {localCommunity && communityCard && communityCard !== 'loading' && (
-                                <CommunityCardPanel
-                                    card={communityCard}
-                                    compact={welcomeDoor === 'invite'}
-                                    onSignIn={() => { setShowNewUser(false); setShowMemberOptions(true); setError(null); }}
+                            <AskHere name={askName} onAsked={onAsked} onClose={() => setAsking(false)} testId="welcome-ask" />
+                            {onBack && <BackToListings onBack={onBack} />}
+                        </>
+                    ) : !showMemberOptions && joinScreen === 'door' ? (
+                        /* ===== THE FRONT DOOR (design §5, slice W1): the phone's first screen, in its words and order ===== */
+                        <>
+                            {backToRequest}
+                            {noOwner && (
+                                <NoOwnerCard
+                                    name={communityCard && communityCard !== 'loading' ? communityCardName(communityCard, { t }) : ownCommunityAddress()}
+                                    origin={nodeAddress()}
                                 />
                             )}
-                            <OnboardingStepper area={byArea} step={1} />
-                            <h3 style={{ fontSize: '1.05rem', fontWeight: 700, marginBottom: '0.35rem' }}>
-                                {t('🎟️ Join with Invite Code')}
-                            </h3>
-                            <p style={{ color: 'var(--text-muted)', fontSize: '0.8rem', marginBottom: '1.25rem', lineHeight: 1.5 }}>
-                                {t('Got an invite code or scanned a QR? Enter it below with your chosen callsign to join.')}
-                            </p>
-                            {privatePreview && (
-                                <p role="note" data-testid="welcome-private-preview" style={{
-                                    color: 'var(--text-secondary)', fontSize: '0.85rem', lineHeight: 1.5, margin: '-0.5rem 0 1.25rem',
-                                    padding: '0.75rem', borderRadius: '10px', background: 'rgba(37, 99, 235, 0.08)',
-                                    border: '1px solid rgba(37, 99, 235, 0.25)', overflowWrap: 'anywhere',
-                                }}>
-                                    {keyLineWords(PRIVATE_PREVIEW_MESSAGE)}
-                                </p>
-                            )}
-
-                            <label htmlFor="inviteCode" style={{
-                                display: 'block', textAlign: 'left',
-                                fontSize: '0.85rem', fontWeight: 600,
-                                color: 'var(--text-secondary)', marginBottom: '0.5rem',
-                            }}>
-                                {t('Invite Code')}
+                            <FrontDoor
+                                onInvite={() => { setError(null); setJoinScreen('invite'); }}
+                                lookAround={lookAround}
+                                onUsedBefore={() => { setError(null); setShowMemberOptions(true); }}
+                                more={moreWays}
+                            >
+                                {privatePreview && (
+                                    <p role="note" data-testid="welcome-private-preview" className="m-0 mb-3 p-3 rounded-xl text-sm leading-normal text-left break-words text-text-secondary border border-border-primary bg-bg-card">
+                                        {keyLineWords(PRIVATE_PREVIEW_MESSAGE)}
+                                    </p>
+                                )}
+                            </FrontDoor>
+                            {/* Over the lobby, No invite? Look around is the way back to its listings. */}
+                        </>
+                    ) : !showMemberOptions && joinScreen === 'invite' ? (
+                        /* ===== YOUR INVITE: only when the address brought none (design §5: a plain box and Next, no paste
+                           button: a page reading the clipboard raises the browser's prompt, and its own paste works here) ===== */
+                        <form data-testid="your-invite" className="text-left" onSubmit={(e) => { e.preventDefault(); inviteNext(); }}>
+                            {backToRequest}
+                            <h3 className="m-0 mb-4 text-xl font-bold text-text-primary break-words">{t('Your invite')}</h3>
+                            <label htmlFor="inviteCode" className="block mb-2 text-sm font-semibold text-text-secondary break-words">
+                                {t('Invite link or code')}
                             </label>
                             <input
                                 id="inviteCode"
                                 type="text"
                                 value={inviteCode}
-                                onChange={(e) => setInviteCode(formatInviteCode(e.target.value))}
+                                onChange={(e) => {
+                                    // The field keeps the code alone; what a paste said about its community is kept beside it,
+                                    // for the answer when this community refuses the code (handleCreate), only while that paste
+                                    // is the latest input: any edit after it (select all and type) is a code the paste never spoke for.
+                                    invitePasted.current = inviteNamesAnotherCommunity(e.target.value, '') !== null ? e.target.value : null;
+                                    setInviteCode(formatInviteCode(e.target.value));
+                                    if (error) setError(null);
+                                }}
                                 placeholder={t('e.g. BP-7K3X-9M2W')}
                                 maxLength={800}
-                                disabled={loading}
-                                autoFocus={welcomeDoor === 'invite'}
-                                style={{
-                                    ...inputStyle,
-                                    fontFamily: 'monospace',
-                                    letterSpacing: '1px',
-                                    textAlign: 'center',
-                                    fontSize: '1.1rem',
-                                }}
+                                autoFocus
+                                autoComplete="off"
+                                style={{ ...inputStyle, fontFamily: 'monospace', letterSpacing: '1px', textAlign: 'center', fontSize: '1.1rem' }}
                             />
+                            {error && <p role="alert" data-testid="your-invite-note" style={{ color: '#ef4444', fontSize: '0.85rem', marginBottom: '1rem', overflowWrap: 'anywhere' }}>{error}</p>}
+                            <p className="m-0 mb-4 text-sm text-text-secondary break-words">{t('Have the link? Tap it again.')}</p>
+                            <StepAction>
+                                <button type="submit" data-testid="your-invite-next"
+                                    className="block w-full min-h-[48px] px-4 py-3 rounded-xl border-none bg-bp-commit-fill hover:bg-bp-commit-hover text-bp-commit-on text-base font-bold break-words cursor-pointer">
+                                    {t('Next →')}
+                                </button>
+                            </StepAction>
+                            <button type="button" onClick={() => { setError(null); setJoinScreen('door'); }}
+                                className="block mx-auto mt-3 min-h-[48px] px-3 bg-transparent border-none text-sm text-text-secondary cursor-pointer">
+                                {t('← Back')}
+                            </button>
+                        </form>
+                    ) : !showMemberOptions ? (
+                        /* ===== YOUR NAME (design §3.1 C on the web): greeted by the invite, a name, Join ===== */
+                        <div data-testid="name-step" className="text-left">
+                            {backToRequest}
+                            {/* ‹ is the front door. It waits while Join is out: its answer decides where the member goes. */}
+                            <StepDots steps={joinSteps} step="name" busy={loading} onBack={() => { setError(null); setJoinScreen('door'); }} />
+                            <div data-testid="invite-greeting" className="flex items-center gap-2 mb-4 py-3.5 pl-4 pr-1 rounded-2xl bg-bp-commit-fill text-bp-commit-on">
+                                <h3 dir="auto" className="flex-1 min-w-0 m-0 text-[17px] leading-normal font-semibold break-words">
+                                    {greet?.inviter
+                                        ? <Sentence text={t('{inviter} invited you to {community}')} parts={{ inviter: <span>{greet.inviter}</span>, community: <strong className="text-[22px] font-extrabold">{greet.community}</strong> }} />
+                                        : greet
+                                            ? <Sentence text={t("You're invited to {community}")} parts={{ community: <strong className="text-[22px] font-extrabold">{greet.community}</strong> }} />
+                                            : t("You're invited")}
+                                </h3>
+                                {/* The pencil: Your invite, to change it. Never while Join is out. */}
+                                <button type="button" onClick={() => { setError(null); setJoinScreen('invite'); }} disabled={loading}
+                                    aria-label={t('Change the invite')} data-testid="invite-greeting-change"
+                                    className="w-12 h-12 shrink-0 flex items-center justify-center rounded-full bg-transparent border-none text-bp-commit-on text-xl cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed">
+                                    <span aria-hidden="true">✎</span>
+                                </button>
+                            </div>
 
-                            <label htmlFor="callsign" style={{
-                                display: 'block', textAlign: 'left',
-                                fontSize: '0.85rem', fontWeight: 600,
-                                color: 'var(--text-secondary)', marginBottom: '0.5rem',
-                            }}>
-                                {t('Your Callsign (Name)')}
+                            <label htmlFor="callsign" className="block mb-2 text-base font-semibold text-text-primary break-words">
+                                {t('What should we call you?')}
                             </label>
                             <input
                                 id="callsign"
                                 type="text"
                                 value={callsign}
-                                onChange={(e) => setCallsign(e.target.value)}
-                                placeholder={t('e.g. Alice')}
+                                onChange={(e) => { if (!inviteFromNameBox(e.target.value)) setCallsign(e.target.value); }}
+                                onPaste={(e) => { if (inviteFromNameBox(e.clipboardData.getData('text'))) e.preventDefault(); }}
+                                placeholder={t('Your name or nickname')}
                                 maxLength={MAX_JOIN_CALLSIGN}
                                 disabled={loading}
+                                autoFocus
+                                autoComplete="nickname"
                                 onKeyDown={(e) => e.key === 'Enter' && handleCreate()}
-                                style={inputStyle}
+                                style={{ ...inputStyle, marginBottom: '0.35rem' }}
                             />
+                            <p className="m-0 mb-4 text-sm text-text-secondary break-words">{t('You can change it later.')}</p>
 
-                            {joinTerms && (
-                                <div data-testid="join-consent" style={{ textAlign: 'left', marginBottom: '1rem', overflowWrap: 'anywhere' }}>
+                            {joinRule && (
+                                <div data-testid="join-rule" style={{ textAlign: 'left', marginBottom: '1rem', overflowWrap: 'anywhere' }}>
                                     <p style={{ fontSize: '0.85rem', fontWeight: 600, color: 'var(--text-secondary)', margin: '0 0 0.35rem' }}>
                                         {t("What this community's admins can see")}
                                     </p>
-                                    <ConsentText text={joinTerms.text} fontSize="0.85rem" />
-                                    <label htmlFor="joinConsent" style={{
-                                        display: 'flex', alignItems: 'center', gap: '0.5rem', minHeight: 48,
-                                        fontSize: '0.9rem', fontWeight: 600, cursor: 'pointer',
-                                    }}>
-                                        <input
-                                            id="joinConsent"
-                                            type="checkbox"
-                                            checked={joinConsentTicked}
-                                            onChange={(e) => setJoinTickedVersion(e.target.checked ? joinTerms.version : null)}
-                                            disabled={loading}
-                                            style={{ accentColor: 'var(--bp-ink-info)', width: 20, height: 20 }}
-                                        />
-                                        {t('I agree')}
-                                    </label>
-                                    <p style={{ fontSize: '0.8rem', lineHeight: 1.4, color: 'var(--text-muted)', margin: 0 }}>
-                                        {t("Up to you: you join either way. If you don't agree, the admins never see your balance. You can agree later in Settings.")}
-                                    </p>
+                                    {joinRuleLines(joinRule).map((line) => (
+                                        <p key={line} style={{ fontSize: '0.85rem', lineHeight: 1.45, margin: '0 0 0.5rem' }}><BoldWords text={line} /></p>
+                                    ))}
                                 </div>
                             )}
 
                             {error && (
-                                <p style={{ color: '#ef4444', fontSize: '0.85rem', marginBottom: '1rem' }}>
+                                <p role="alert" style={{ color: '#ef4444', fontSize: '0.85rem', marginBottom: '1rem', overflowWrap: 'anywhere' }}>
                                     {error}
                                 </p>
                             )}
 
-                            <button
-                                onClick={handleCreate}
-                                disabled={loading}
-                                style={{
-                                    width: '100%', padding: '0.85rem', borderRadius: '10px',
-                                    border: 'none',
-                                    background: loading ? 'var(--bp-neutral-fill)' : 'var(--bp-commit-fill)',
-                                    color: 'var(--bp-commit-on)', fontSize: '1rem',
-                                    fontWeight: 700, cursor: loading ? 'not-allowed' : 'pointer',
-                                    fontFamily: 'inherit', transition: 'background 0.2s',
-                                    marginBottom: '1rem',
-                                }}
-                            >
-                                {loading ? t('Creating...') : t('Create Identity & Join →')}
-                            </button>
+                            <StepAction>
+                                <button type="button" onClick={() => void handleCreate()} disabled={loading} data-testid="name-step-join"
+                                    className="block w-full min-h-[48px] px-4 py-3 rounded-xl border-none bg-bp-commit-fill hover:bg-bp-commit-hover text-bp-commit-on text-base font-bold break-words cursor-pointer disabled:opacity-60 disabled:cursor-not-allowed">
+                                    {loading ? t('Joining…') : t('Join')}
+                                </button>
+                            </StepAction>
+                        </div>
+                    ) : (
+                        /* ===== THE WAYS BACK: the front door's I've used BeanPool before ===== */
+                        <>
+                            <h3 style={{ fontSize: '1.05rem', fontWeight: 700, marginBottom: '0.35rem' }}>
+                                {t('Sign in to your account')}
+                            </h3>
+                            <p style={{ color: 'var(--text-muted)', fontSize: '0.8rem', marginBottom: '1.25rem', lineHeight: 1.5 }}>
+                                {t('Choose how to restore your identity on this device:')}
+                            </p>
+                            {/* A global member whose request here was answered yes (slice Y1): their account is at global's
+                                address, which this page can't read. The Join on global's yes brings it here. A page that
+                                asked global's page itself was judged unsafe: see DESIGN-global-yes-join-fable.md, Y1's PR. */}
+                            {localCommunity && (
+                                <p data-testid="member-asked-from-global" className="m-0 mb-4 text-sm text-text-primary break-words" style={{ lineHeight: 1.5 }}>
+                                    {t('Already asked from global? Go back there and tap Join.')}
+                                </p>
+                            )}
 
-                            {/* ===== NO INVITE: a local community's listings are its members' (2026-09-28). Its card above
-                                says the same with its own doors (front doors S15); this is for a node too old to send one. ===== */}
-                            {localCommunity && communityCard === null && (
-                                <div data-testid="welcome-no-invite" style={{
-                                    marginTop: '0.5rem', padding: '1rem', borderRadius: '12px', textAlign: 'center',
-                                    background: 'rgba(16, 185, 129, 0.08)', border: '1px solid rgba(16, 185, 129, 0.25)',
-                                }}>
-                                    <p style={{ color: 'var(--text-secondary)', fontSize: '0.85rem', margin: '0 0 0.65rem', lineHeight: 1.5, overflowWrap: 'anywhere' }}>
-                                        {t("No invite? This community's listings are for its members. Look around the global community, where anyone can join, and ask a community near you to let you in from there.")}
-                                    </p>
-                                    <LookAroundGlobal compact />
+                            {error && (
+                                <div
+                                    role="alert"
+                                    aria-live="assertive"
+                                    className="bg-red-50 dark:bg-red-950/40 border border-red-300 dark:border-red-700 text-red-800 dark:text-red-300 p-2.5 rounded-xl text-xs mb-4 text-center leading-relaxed font-medium"
+                                >
+                                    <span aria-hidden="true">⚠️ </span>{error}
                                 </div>
                             )}
 
-                            {/* ===== FAQs ===== */}
-                            <div style={{ marginTop: '2rem', borderTop: '1px solid var(--border-primary, #333)', paddingTop: '1.25rem' }}>
-                                <h4 style={{ fontSize: '0.9rem', fontWeight: 700, marginBottom: '0.75rem', color: 'var(--text-secondary)' }}>
-                                    {t('❓ Frequently Asked Questions')}
-                                </h4>
-                                {FAQ_ITEMS.map((faq, i) => (
-                                    <div
-                                        key={i}
-                                        style={{
-                                            borderTop: i > 0 ? '1px solid var(--border-primary, #222)' : 'none',
-                                            padding: '0.65rem 0',
-                                        }}
-                                    >
-                                        <div
-                                            role="button"
-                                            tabIndex={0}
-                                            aria-expanded={openFaq === i}
-                                            onClick={() => setOpenFaq(openFaq === i ? null : i)}
-                                            onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); setOpenFaq(openFaq === i ? null : i); } }}
-                                            className="rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-nature-500"
-                                            style={{
-                                                display: 'flex', justifyContent: 'space-between', alignItems: 'center',
-                                                cursor: 'pointer', fontSize: '0.85rem', fontWeight: 600,
-                                                color: 'var(--text-primary)',
-                                                textAlign: 'left',
-                                            }}
-                                        >
-                                            {t(faq.q)}
-                                            <span style={{
-                                                fontSize: '0.7rem', color: 'var(--text-muted)',
-                                                transition: 'transform 0.2s',
-                                                transform: openFaq === i ? 'rotate(90deg)' : 'none',
-                                                flexShrink: 0, marginLeft: '0.5rem',
-                                            }}>▶</span>
-                                        </div>
-                                        {openFaq === i && (
-                                            <p style={{
-                                                fontSize: '0.78rem', color: 'var(--text-muted)',
-                                                lineHeight: 1.5, marginTop: '0.4rem', textAlign: 'left',
-                                            }}>
-                                                {t(faq.a)}
-                                            </p>
-                                        )}
-                                    </div>
-                                ))}
-                            </div>
+                            <button
+                                onClick={handleStartQrPairing}
+                                disabled={loading}
+                                className="w-full rounded-2xl border border-emerald-500/40 bg-emerald-50/90 hover:bg-emerald-100/90 active:scale-[0.98] dark:bg-emerald-950/40 dark:hover:bg-emerald-900/50 text-emerald-800 dark:text-emerald-300 font-bold text-base transition-all duration-150 flex items-center justify-center gap-2 mb-3 py-3.5 px-4 shadow-sm cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500 focus-visible:ring-offset-2"
+                            >
+                                <span aria-hidden="true">📲</span> {t('Link with Mobile App (Scan QR)')}
+                                <span className="text-[10px] font-extrabold bg-bp-commit-fill text-bp-commit-on px-2 py-0.5 rounded-full ml-1 uppercase tracking-wider">
+                                    {t('FASTEST')}
+                                </span>
+                            </button>
 
-                            {/* ===== RESTORE IDENTITY ACTION FOR RETURNING USERS (#98) ===== */}
-                            <div style={{
-                                marginTop: '1.25rem',
-                                padding: '1rem',
-                                borderRadius: '12px',
-                                background: 'rgba(59, 130, 246, 0.08)',
-                                border: '1px solid rgba(59, 130, 246, 0.25)',
-                                textAlign: 'center',
-                            }}>
-                                <p style={{
-                                    color: 'var(--text-secondary)',
-                                    fontSize: '0.85rem',
-                                    margin: '0 0 0.65rem',
-                                    fontWeight: 500,
-                                }}>
-                                    {t('Already a member or switching devices?')}
+                            {/* The sign-in restore at a community with an invite door too (recovery S1): the community finds the
+                                account from the sign-in, so it needs no open door, as the phone's "Recover with Social Sign-In".
+                                Not where the community keeps no copies of accounts: a sign-in there could bring nothing back. */}
+                            {!keepsNoCopies && (
+                                <button
+                                    data-testid="member-restore-signin"
+                                    onClick={() => { setSignInRestore({ provider: null }); setError(null); }}
+                                    disabled={loading}
+                                    style={{ borderColor: 'var(--border-primary)', background: 'var(--bg-secondary)', color: 'var(--text-primary)' }}
+                                    className="w-full rounded-2xl border active:scale-[0.98] font-bold text-base transition-all duration-150 flex items-center justify-center gap-2 mb-3 py-3.5 px-4 shadow-sm cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2"
+                                >
+                                    <span aria-hidden="true">🌐</span> {t('Recover with Social Sign-In')}
+                                </button>
+                            )}
+
+                            <button
+                                onClick={() => { setShowRecovery(true); setError(null); }}
+                                disabled={loading}
+                                className="w-full rounded-2xl border border-amber-500/40 bg-amber-50/90 hover:bg-amber-100/90 active:scale-[0.98] dark:bg-amber-950/40 dark:hover:bg-amber-900/50 text-amber-900 dark:text-amber-300 font-bold text-base transition-all duration-150 flex items-center justify-center gap-2 mb-3 py-3.5 px-4 shadow-sm cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-500 focus-visible:ring-offset-2"
+                            >
+                                <span aria-hidden="true">🔑</span> {t('Recover with 12 Words')}
+                            </button>
+
+                            <button
+                                onClick={() => { setRekeyCode(''); setError(null); }}
+                                disabled={loading}
+                                className="w-full rounded-2xl border border-sky-500/40 bg-sky-50/90 hover:bg-sky-100/90 active:scale-[0.98] dark:bg-sky-950/40 dark:hover:bg-sky-900/50 text-sky-900 dark:text-sky-300 font-bold text-base transition-all duration-150 flex items-center justify-center gap-2 mb-3 py-3.5 px-4 shadow-sm cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-500 focus-visible:ring-offset-2"
+                            >
+                                <span aria-hidden="true">🪪</span> {t('An admin gave me a re-key code')}
+                            </button>
+
+                            {/* Never a dead end: a person who can't get back in may start new, told plainly that it makes a new
+                                account. The tap only opens the new-member page; a join there makes it (as the phone's). */}
+                            <div data-testid="start-new-instead" className="mt-4 p-3.5 rounded-2xl text-center" style={{ background: 'rgba(59, 130, 246, 0.08)', border: '1px solid rgba(59, 130, 246, 0.25)' }}>
+                                <p className="m-0 mb-2 text-sm text-text-primary break-words" style={{ lineHeight: 1.5 }}>
+                                    {t("Can't bring your account back? You can start again, but that makes a new account. Your old account stays as it is, and the two can never be joined into one.")}
                                 </p>
                                 <button
-                                    onClick={() => {
-                                        setShowNewUser(false);
-                                        setShowMemberOptions(true);
-                                        setError(null);
-                                    }}
-                                    aria-label={t('Restore existing identity')}
-                                    style={{
-                                        width: '100%',
-                                        padding: '0.75rem 1rem',
-                                        borderRadius: '10px',
-                                        border: '1px solid var(--bp-ink-info)',
-                                        background: 'transparent',
-                                        color: 'var(--bp-ink-info)',
-                                        fontSize: '0.9rem',
-                                        fontWeight: 700,
-                                        cursor: 'pointer',
-                                        fontFamily: 'inherit',
-                                        transition: 'background 0.2s, transform 0.15s',
-                                    }}
-                                    onMouseDown={(e) => (e.currentTarget.style.transform = 'scale(0.98)')}
-                                    onMouseUp={(e) => (e.currentTarget.style.transform = 'scale(1)')}
-                                    onMouseLeave={(e) => (e.currentTarget.style.transform = 'scale(1)')}
+                                    type="button"
+                                    data-testid="start-new-instead-button"
+                                    onClick={() => { setShowMemberOptions(false); setJoinScreen('invite'); setError(null); }}
+                                    disabled={loading}
+                                    aria-label={t('Start a new account instead')}
+                                    className="w-full min-h-[44px] px-4 py-2.5 rounded-xl border border-bp-ink-info bg-transparent text-bp-ink-info font-bold text-sm cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed"
                                 >
-                                    {t('🔑 Restore Existing Identity →')}
+                                    {t('Start a new account instead →')}
                                 </button>
                             </div>
 
                             <button
-                                onClick={() => { setShowNewUser(false); setShowMemberOptions(false); setError(null); }}
+                                onClick={() => { setShowMemberOptions(false); setJoinScreen('door'); setError(null); }}
                                 style={{
                                     background: 'none', border: 'none',
-                                    color: 'var(--text-muted)', fontSize: '0.8rem',
+                                    color: 'var(--text-muted)', fontSize: '0.85rem',
                                     cursor: 'pointer', marginTop: '1rem', fontFamily: 'inherit',
                                 }}
                             >
-                                {t('← Back to Home')}
+                                {t('← Back')}
                             </button>
-                            {onBack && <BackToListings onBack={onBack} />}
-                        </>
-                    ) : (
-                        /* ===== MAIN WELCOME — two simple choices ===== */
-                        <>
-                            {!showMemberOptions ? (
-                                /* DEFAULT: Two clear choices */
-                                <>
-                                    <button
-                                        onClick={() => setShowMemberOptions(true)}
-                                        style={{
-                                            width: '100%', padding: '1.1rem 1rem', borderRadius: '14px',
-                                            border: 'none',
-                                            background: 'linear-gradient(135deg, var(--bp-info-fill), var(--bp-info-hover))',
-                                            color: 'var(--bp-info-on)', fontSize: '1.1rem', fontWeight: 700,
-                                            cursor: 'pointer', fontFamily: 'inherit',
-                                            display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '0.5rem',
-                                            marginBottom: '1rem',
-                                            boxShadow: '0 4px 14px rgba(37,99,235,0.35)',
-                                            transition: 'transform 0.15s',
-                                        }}
-                                        onMouseDown={(e) => (e.currentTarget.style.transform = 'scale(0.98)')}
-                                        onMouseUp={(e) => (e.currentTarget.style.transform = 'scale(1)')}
-                                        onMouseLeave={(e) => (e.currentTarget.style.transform = 'scale(1)')}
-                                    >
-                                        {t("I'm Already a Member →")}
-                                    </button>
-
-                                    <button
-                                        onClick={() => setShowNewUser(true)}
-                                        style={{
-                                            width: '100%', padding: '0.9rem 1rem', borderRadius: '14px',
-                                            border: '1px solid var(--border-primary, #333)',
-                                            background: 'transparent',
-                                            color: 'var(--text-muted)', fontSize: '0.95rem', fontWeight: 500,
-                                            cursor: 'pointer', fontFamily: 'inherit',
-                                            transition: 'transform 0.15s',
-                                        }}
-                                        onMouseDown={(e) => (e.currentTarget.style.transform = 'scale(0.98)')}
-                                        onMouseUp={(e) => (e.currentTarget.style.transform = 'scale(1)')}
-                                        onMouseLeave={(e) => (e.currentTarget.style.transform = 'scale(1)')}
-                                    >
-                                        {t("I'm New Here")}
-                                    </button>
-                                </>
-                            ) : (
-                                /* MEMBER SUB-OPTIONS */
-                                <>
-                                    <h3 style={{ fontSize: '1.05rem', fontWeight: 700, marginBottom: '0.35rem' }}>
-                                        {t('Sign in to your account')}
-                                    </h3>
-                                    <p style={{ color: 'var(--text-muted)', fontSize: '0.8rem', marginBottom: '1.25rem', lineHeight: 1.5 }}>
-                                        {t('Choose how to restore your identity on this device:')}
-                                    </p>
-
-                                    {error && (
-                                        <div
-                                            role="alert"
-                                            aria-live="assertive"
-                                            className="bg-red-50 dark:bg-red-950/40 border border-red-300 dark:border-red-700 text-red-800 dark:text-red-300 p-2.5 rounded-xl text-xs mb-4 text-center leading-relaxed font-medium"
-                                        >
-                                            <span aria-hidden="true">⚠️ </span>{error}
-                                        </div>
-                                    )}
-
-                                    <button
-                                        onClick={handleStartQrPairing}
-                                        disabled={loading}
-                                        className="w-full rounded-2xl border border-emerald-500/40 bg-emerald-50/90 hover:bg-emerald-100/90 active:scale-[0.98] dark:bg-emerald-950/40 dark:hover:bg-emerald-900/50 text-emerald-800 dark:text-emerald-300 font-bold text-base transition-all duration-150 flex items-center justify-center gap-2 mb-3 py-3.5 px-4 shadow-sm cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500 focus-visible:ring-offset-2"
-                                    >
-                                        <span aria-hidden="true">📲</span> {t('Link with Mobile App (Scan QR)')}
-                                        <span className="text-[10px] font-extrabold bg-bp-commit-fill text-bp-commit-on px-2 py-0.5 rounded-full ml-1 uppercase tracking-wider">
-                                            {t('FASTEST')}
-                                        </span>
-                                    </button>
-
-                                    <button
-                                        onClick={() => { setShowRecovery(true); setError(null); }}
-                                        disabled={loading}
-                                        className="w-full rounded-2xl border border-amber-500/40 bg-amber-50/90 hover:bg-amber-100/90 active:scale-[0.98] dark:bg-amber-950/40 dark:hover:bg-amber-900/50 text-amber-900 dark:text-amber-300 font-bold text-base transition-all duration-150 flex items-center justify-center gap-2 mb-3 py-3.5 px-4 shadow-sm cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-500 focus-visible:ring-offset-2"
-                                    >
-                                        <span aria-hidden="true">🔑</span> {t('Recover with 12 Words')}
-                                    </button>
-
-                                    <button
-                                        onClick={() => { setRekeyCode(''); setError(null); }}
-                                        disabled={loading}
-                                        className="w-full rounded-2xl border border-sky-500/40 bg-sky-50/90 hover:bg-sky-100/90 active:scale-[0.98] dark:bg-sky-950/40 dark:hover:bg-sky-900/50 text-sky-900 dark:text-sky-300 font-bold text-base transition-all duration-150 flex items-center justify-center gap-2 mb-3 py-3.5 px-4 shadow-sm cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-500 focus-visible:ring-offset-2"
-                                    >
-                                        <span aria-hidden="true">🪪</span> {t('An admin gave me a re-key code')}
-                                    </button>
-
-                                    <button
-                                        onClick={() => setShowMemberOptions(false)}
-                                        style={{
-                                            background: 'none', border: 'none',
-                                            color: 'var(--text-muted)', fontSize: '0.85rem',
-                                            cursor: 'pointer', marginTop: '1rem', fontFamily: 'inherit',
-                                        }}
-                                    >
-                                        {t('← Back')}
-                                    </button>
-                                </>
-                            )}
                             {onBack && <BackToListings onBack={onBack} />}
                         </>
                     )}

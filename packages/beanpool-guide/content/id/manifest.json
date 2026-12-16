@@ -46,8 +46,8 @@
         "sourceHash": "460b3a7da007b7af"
       },
       "summary": {
-        "text": "Pesan, grup dan obrolannya, orang dan teman, obrolan acara, membisukan, sebutan, dan kunci yang berubah.",
-        "sourceHash": "e680a96492c72e47"
+        "text": "Pesan, pesan suara, forum, grup dan obrolannya, orang dan teman, kontak pribadimu, orang dari komunitas lain, obrolan acara, membisukan, sebutan, dan kunci yang berubah.",
+        "sourceHash": "b65b2bfc90637c9f"
       }
     },
     "pulse": {
@@ -56,8 +56,8 @@
         "sourceHash": "f7a403c6cdf31e72"
       },
       "summary": {
-        "text": "Apa yang dibagikan tetangga, video Belajar, dan menambahkan saluranmu sendiri.",
-        "sourceHash": "9ab06ad52ef86462"
+        "text": "Apa yang dibagikan tetangga, video Cara kerja, dan menambahkan saluranmu sendiri.",
+        "sourceHash": "29429fdc78b1185c"
       }
     },
     "commons": {
@@ -66,8 +66,8 @@
         "sourceHash": "6aa9f1a43424d37b"
       },
       "summary": {
-        "text": "Keputusan dan pemungutan suara, kacang bersama, grupmu, usaha dan pengurus. Jajak pendapat dan acara juga ada di sini; kamu menemukannya di Pasar.",
-        "sourceHash": "bd9454f4374e35ae"
+        "text": "Keputusan dan pemungutan suara, kacang bersama, grupmu, usaha dan pengurus, dan Pengetahuan lokal di Belajar. Jajak pendapat dan acara juga ada di sini; kamu menemukannya di Pasar.",
+        "sourceHash": "a3c8efef442da129"
       }
     },
     "ledger": {
@@ -358,7 +358,7 @@
         "sourceHash": "04d7b48339271ea6"
       },
       "summary": {
-        "text": "Mulai obrolan, kirim foto, balas, beri reaksi, edit, hapus, bisukan, dan apa saja yang bersifat pribadi.",
+        "text": "Mulai obrolan, kirim pesan dan foto, balas, beri reaksi, edit, hapus, bisukan, dan apa saja yang bersifat pribadi.",
         "sourceHash": "d97a6ef5d498fdde"
       },
       "help": {
@@ -430,8 +430,8 @@
         "sourceHash": "79c7dc48aa148094"
       },
       "summary": {
-        "text": "Mengapa obrolan berhenti mengirim pesan, cara memeriksa kode kunci dengan orang tersebut, dan kapan harus melanjutkan.",
-        "sourceHash": "c7a3e58ca019f963"
+        "text": "Arti baris abu-abu tentang kunci yang berubah, cara memeriksa kode kunci dengan orang tersebut, dan apa fungsi Tandai terverifikasi.",
+        "sourceHash": "d59b33d9c938fae5"
       }
     },
     "the-pulse": {
@@ -450,8 +450,8 @@
     },
     "learn": {
       "title": {
-        "text": "Ruang Belajar",
-        "sourceHash": "498e66e5947ca0c3"
+        "text": "Video cara kerja",
+        "sourceHash": "1f36f957425f7090"
       },
       "summary": {
         "text": "Video pendek tentang BeanPool, dan halaman panduan yang sesuai.",
@@ -674,8 +674,8 @@
         "sourceHash": "59274c49ac87bb2f"
       },
       "summary": {
-        "text": "Beri tahu moderator komunitas tentang kiriman, acara, kiriman Kabar, proyek, atau usaha.",
-        "sourceHash": "4b773ef8eef237fa"
+        "text": "Beri tahu moderator komunitasmu tentang kiriman, acara, kiriman Kabar, proyek, usaha, pesan di obrolan, atau kiriman di forum.",
+        "sourceHash": "776b105137480ade"
       }
     },
     "notifications": {
@@ -684,8 +684,8 @@
         "sourceHash": "788011833a5a0f22"
       },
       "summary": {
-        "text": "Pilih pemberitahuan apa saja yang masuk ke ponselmu, dan kapan acara mengingatkanmu.",
-        "sourceHash": "70c8aa586befc843"
+        "text": "Pilih pemberitahuan apa saja yang masuk ke ponselmu atau browser-mu, dan kapan acara mengingatkanmu.",
+        "sourceHash": "c5a783869bd5981b"
       },
       "help": {
         "text": "Pilih pemberitahuan yang kamu terima, dan kapan acara mengingatkanmu.",
@@ -762,6 +762,82 @@
       "help": {
         "text": "Penawaranmu dalam satu nama. Beri nama, tentukan jenisnya, tutup untuk sementara, atau tutup sepenuhnya.",
         "sourceHash": "129a28e32f7e3d56"
+      }
+    },
+    "forum": {
+      "title": {
+        "text": "Forum",
+        "sourceHash": "b82e3eeaaa246390"
+      },
+      "summary": {
+        "text": "Topik dengan judul dan balasan di bawahnya, dalam bagian-bagian, untuk anggota komunitasmu. Di mana letaknya, cara memposting, topik pertama orang baru di komunitas global, mengikuti topik, dan siapa yang bisa membacanya.",
+        "sourceHash": "584d9e9d8e32ba45"
+      },
+      "help": {
+        "text": "Topik dan balasan untuk komunitasmu. Ketuk Forum di bagian atas Obrolan. Server-nya menyimpan tulisannya: forum tidak terkunci seperti obrolan pribadi.",
+        "sourceHash": "4c2967ddbdd326d2"
+      }
+    },
+    "voice-messages": {
+      "title": {
+        "text": "Pesan suara",
+        "sourceHash": "45a7e7b9cb445ce8"
+      },
+      "summary": {
+        "text": "Rekam pesan alih-alih mengetiknya, di obrolan dengan satu orang atau obrolan grup yang terkunci. Di mana kamu bisa mengirimnya, mendengarkan, berapa lama server menyimpannya, dan apa yang tetap pribadi.",
+        "sourceHash": "1d56fd61c4d9e5e8"
+      },
+      "help": {
+        "text": "Tahan mikrofon untuk merekam dan lepas untuk mengirim. Geser ke kiri untuk membatalkan, ke atas untuk mengunci. Hingga 3 menit. Server menyimpannya 30 hari.",
+        "sourceHash": "a4c99f83c66ae115"
+      }
+    },
+    "contacts": {
+      "title": {
+        "text": "Kontak pribadimu",
+        "sourceHash": "8187a0790a1ec762"
+      },
+      "summary": {
+        "text": "Daftar kontak yang hanya bisa kamu buka, di ponsel atau browser mana pun dan di setiap komunitas yang kamu ikuti. Cara memasukkan orang, mengundang mereka, dan apa yang bisa serta tidak bisa dilihat server komunitasmu.",
+        "sourceHash": "d6797ae4be69456a"
+      },
+      "help": {
+        "text": "Kontak pribadimu. Hanya kamu yang bisa membuka daftarnya. Bawa orang dari ponsel atau file kontak, tambahkan seseorang secara manual, atau undang mereka.",
+        "sourceHash": "783e4da3badc2f05"
+      }
+    },
+    "other-communities": {
+      "title": {
+        "text": "Orang dari komunitas lain",
+        "sourceHash": "c533e8a22b0abbe0"
+      },
+      "summary": {
+        "text": "Kirim pesan ke seseorang yang menjadi anggota komunitas lain. Kartu alamatmu, sakelar yang membuat orang bisa menghubungimu, menemukan seseorang lewat nama persisnya, dan apa yang disimpan tiap komunitas.",
+        "sourceHash": "24c9f4e6e21e24a2"
+      },
+      "help": {
+        "text": "Tunjukkan kartu alamatmu, atau cari orang lewat nama persisnya jika mereka setuju. Pesan pertamanya berupa permintaan: kamu memilih menerimanya atau tidak.",
+        "sourceHash": "bd5e7fc4314d034a"
+      }
+    },
+    "bills": {
+      "title": {
+        "text": "Tagihan",
+        "sourceHash": "245ad028f7d23252"
+      },
+      "summary": {
+        "text": "Meminta seseorang membayarmu dengan kacang untuk sesuatu. Tagihan tidak pernah membayar dirinya sendiri; orang itu yang memilih apakah akan membayar. Untuk saat ini, tagihan bisa disertakan pada undangan.",
+        "sourceHash": "18291f51ed018672"
+      }
+    },
+    "local-knowledge": {
+      "title": {
+        "text": "Pengetahuan lokal",
+        "sourceHash": "6157fb64436aa56a"
+      },
+      "summary": {
+        "text": "Belajar, rak komunitasmu berisi hal-hal yang layak diketahui: menemukan halaman, mengusulkannya, menjaganya tetap benar, dan cara pemilik atau admin memeriksa tiap halaman.",
+        "sourceHash": "dac9ca5ca0ffb474"
       }
     }
   }

@@ -6,11 +6,13 @@
  * so saving the avatar never wipes them.
  */
 import { useState, useEffect, useRef } from 'react';
-import { AVATAR_PICTURE, t } from '@beanpool/core';
-import { updateMemberProfile, getMemberProfile, registerMember } from '../lib/api';
+import { AVATAR_PICTURE, notANameLine, postRulesFor, t } from '@beanpool/core';
+import { updateMemberProfile, getMemberProfile, registerMember, nodeAddress } from '../lib/api';
 import { updateCallsign, type BeanPoolIdentity } from '../lib/identity';
 import { adoptNodeName, nodeNameFor } from '../lib/member-name';
 import { resolveAvatarUrl } from '../lib/avatar';
+import { lastPhotoToOffer, lastPhotoFrom } from '../lib/last-photo';
+import { communityInfoOnce } from '../lib/visitor-lobby-gate';
 import { AvatarPresetPicker } from './AvatarPresetPicker';
 import { OnboardingGuide } from './OnboardingGuide';
 import { usePictureCrop } from './PictureCropDialog';
@@ -30,6 +32,9 @@ export function ProfileSetup({ identity, onDone, onIdentityUpdated }: Props) {
     const [step, setStep] = useState<Step>('name');
     const [callsign, setCallsign] = useState(identity.callsign ?? '');
     const [avatar, setAvatar] = useState<string | null>(null);
+    // The photo the member used last, in another community, offered while this one holds none for them (Profile S3,
+    // lib/last-photo.ts). A tickbox that starts OFF: ticking it makes it the pick, and only then is it shown as the photo or sent (left off, the offer row shows it small).
+    const [photoOffer, setPhotoOffer] = useState<{ avatar: string; from: string | null } | null>(null);
     // Preserved so saving the avatar doesn't blank an existing bio/contact.
     const [bio, setBio] = useState('');
     const [contact, setContact] = useState<Contact>(null);
@@ -38,11 +43,26 @@ export function ProfileSetup({ identity, onDone, onIdentityUpdated }: Props) {
     const [error, setError] = useState<string | null>(null);
     const fileInputRef = useRef<HTMLInputElement>(null);
     const cameraInputRef = useRef<HTMLInputElement>(null);
+    // Whether this community asks for a photo before a post (core postRulesFor), from the node's Beans switch in the page's
+    // shared read, as the post gate reads it (pages/MapPage.tsx tryOpenComposer). A read that fails keeps the local rule (it
+    // asks), and so does the wizard until the read answers. The accept gate asks wherever deals are on, which is only where
+    // Beans are on (the server switches escrow off with Beans).
+    const [photoAsked, setPhotoAsked] = useState(true);
+
+    useEffect(() => {
+        let cancelled = false;
+        Promise.resolve().then(() => communityInfoOnce()).catch(() => null).then((info) => {
+            if (!cancelled) setPhotoAsked(postRulesFor((info?.features as { beans?: unknown } | undefined)?.beans !== false).profilePhoto);
+        });
+        return () => { cancelled = true; };
+    }, []);
 
     useEffect(() => {
         (async () => {
             try {
                 const p = await getMemberProfile(identity.publicKey, identity.publicKey);
+                // Only once this community has said what it holds: an answer that never came offers nothing.
+                setPhotoOffer(lastPhotoToOffer(nodeAddress(), p?.avatar ?? null));
                 if (!p) return;
 
                 setAvatar(p.avatar);
@@ -61,6 +81,16 @@ export function ProfileSetup({ identity, onDone, onIdentityUpdated }: Props) {
 
     const nameOk = callsign.trim().length >= 2;
     const avatarOk = !!resolveAvatarUrl(avatar);
+    // The wizard never says Done while the app still counts the profile unfinished here. Where this community asks for a
+    // photo, the photo step's Next waits for one the member picks (or the one it holds already): the default picture the
+    // step shows is no photo to the post and accept gates (lib/profile-status.ts), and a Done that went on with it sent the
+    // member from the gate's "Set up profile" back to the same gate. Elsewhere Next goes on with the default.
+    const photoWaits = photoAsked && !avatarOk;
+    // Ticked exactly while the offered photo is the pick: choosing another photo un-ticks it, and un-ticking takes it back
+    // out (this community held none when it was offered, so none comes back).
+    const offerTicked = photoOffer !== null && avatar === photoOffer.avatar;
+    const offerFrom = photoOffer ? lastPhotoFrom(photoOffer) : null;
+    const offerLabel = offerFrom ? t('Use the photo from {community}?', { community: offerFrom }) : t('Use the photo you chose last?');
     const idx = ORDER.indexOf(step);
 
     // A photo opens the crop dialog: the part the member chooses in the circle is their avatar, 512 px
@@ -90,6 +120,8 @@ export function ProfileSetup({ identity, onDone, onIdentityUpdated }: Props) {
     async function handleFinish() {
         if (!navigator.onLine) { setError(t('You need to be online to save your profile.')); return; }
         if (!nameOk) return;
+        // Not reached from the photo step while it waits (photoWaits); from a later step, back there, where the step says why.
+        if (photoWaits) { setError(null); setStep('avatar'); return; }
         setSaving(true);
         setError(null);
         try {
@@ -146,7 +178,12 @@ export function ProfileSetup({ identity, onDone, onIdentityUpdated }: Props) {
                         />
                         {error && <p className="text-red-500 dark:text-red-300 text-sm mt-3">{error}</p>}
                         <button
-                            onClick={() => { setError(null); setStep('avatar'); }}
+                            onClick={() => {
+                                // An invite or a web address is no name (core name-box.ts); the name already held is kept as it is.
+                                const notAName = callsign.trim() !== identity.callsign ? notANameLine(callsign) : null;
+                                setError(notAName);
+                                if (!notAName) setStep('avatar');
+                            }}
                             disabled={!nameOk}
                             className={`w-full mt-6 py-3.5 rounded-xl font-bold text-[15px] transition-all shadow-md ${nameOk ? 'bg-nature-900 dark:bg-white text-white dark:text-nature-900 hover:opacity-90 cursor-pointer' : 'bg-nature-300 dark:bg-nature-700 text-white/70 cursor-not-allowed'}`}
                         >
@@ -170,9 +207,26 @@ export function ProfileSetup({ identity, onDone, onIdentityUpdated }: Props) {
                                 style={{ background: `url("${resolvedAvatar || resolveAvatarUrl(null, identity.publicKey) || '/avatars/avatar_bean_green.webp'}") center/cover` }}
                             >
                             </div>
+                            {photoOffer && (
+                                <label className="flex items-center gap-3 text-left mt-4 p-3 rounded-xl border border-nature-300 dark:border-nature-600 bg-nature-50 dark:bg-nature-800 cursor-pointer">
+                                    <input
+                                        type="checkbox"
+                                        data-testid="last-photo-offer"
+                                        checked={offerTicked}
+                                        onChange={() => { cropper.cancel(); setAvatar(offerTicked ? null : photoOffer.avatar); }}
+                                        className="w-5 h-5 shrink-0 cursor-pointer accent-nature-900 dark:accent-white"
+                                    />
+                                    <span
+                                        aria-hidden="true"
+                                        className="w-10 h-10 rounded-full shrink-0 overflow-hidden bg-oat-100 dark:bg-nature-700"
+                                        style={{ background: `url("${resolveAvatarUrl(photoOffer.avatar) || ''}") center/cover` }}
+                                    />
+                                    <span className="flex-1 min-w-0 break-words text-sm font-semibold text-nature-800 dark:text-nature-100">{offerLabel}</span>
+                                </label>
+                            )}
                             <input ref={fileInputRef} type="file" accept="image/*" onChange={handleAvatarUpload} className="hidden" />
                             <input ref={cameraInputRef} type="file" accept="image/*" capture="environment" onChange={handleAvatarUpload} className="hidden" />
-                            <div className="flex justify-center gap-3 mt-4">
+                            <div className="flex flex-wrap justify-center gap-3 mt-4">
                                 <button onClick={() => cameraInputRef.current?.click()} className="bg-white dark:bg-nature-800 border border-nature-200 dark:border-nature-700 rounded-xl px-4 py-2 text-nature-700 dark:text-nature-200 text-xs font-bold cursor-pointer hover:bg-nature-50 dark:hover:bg-nature-700 shadow-sm transition-all">
                                     {t('📸 Camera')}
                                 </button>
@@ -187,9 +241,16 @@ export function ProfileSetup({ identity, onDone, onIdentityUpdated }: Props) {
                             {cropper.dialog}
                         </div>
                         {error && <p className="text-red-500 dark:text-red-300 text-sm mt-3">{error}</p>}
+                        {/* Why Next waits: only while it does. */}
+                        {photoWaits && (
+                            <p data-testid="photo-step-wait" aria-live="polite" className="text-sm text-center font-semibold text-nature-700 dark:text-nature-200 mb-3 leading-relaxed">
+                                {t('Posting here needs a photo you choose.')}
+                            </p>
+                        )}
                         <button
                             onClick={() => { setError(null); setStep('guide'); }}
-                            className="w-full py-3.5 rounded-xl font-bold text-[15px] transition-all shadow-md bg-nature-900 dark:bg-white text-white dark:text-nature-900 hover:opacity-90 cursor-pointer"
+                            disabled={photoWaits}
+                            className={`w-full py-3.5 rounded-xl font-bold text-[15px] transition-all shadow-md ${photoWaits ? 'bg-nature-300 dark:bg-nature-700 text-white/70 cursor-not-allowed' : 'bg-nature-900 dark:bg-white text-white dark:text-nature-900 hover:opacity-90 cursor-pointer'}`}
                         >
                             {t('Next →')}
                         </button>

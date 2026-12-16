@@ -37,11 +37,13 @@ import { consumeHandshakeToken, mintHandshakeToken } from './admin-key-auth.js';
 import { startP2P } from './p2p.js';
 import { pinMainServerForTests } from './standby-pin-test-helper.js';
 import { setMemberPhoto } from '@beanpool/engine';
-import { dmLineDisclosureFor, dmPublicKeyOf, newDmMessageId, sealDmLine, signDmLine } from '@beanpool/core';
+import { dmLineDisclosureFor, dmPublicKeyOf, newDmMessageId, sealDmLine, requestsLimitedWords, requestsClearedNotice, requestsClearedTitle, REQUESTS_CLEARED_KIND, setLanguage } from '@beanpool/core';
+import { REQUESTS_CLEARED_TITLE, requestsClearedBody, notifyRequestsCleared } from './engine/moderation-notices.js';
 import { REQUEST_LIMIT, requestLimitOf, requestReportsReach, wordingOf } from './engine/request-limits.js';
 import { independentCircles } from './engine/auto-moderation.js';
 import { standbyRefuses } from './routes/standby-ledger-gate.js';
 import { wrapCreatePost, TEST_PHOTOS } from './post-test-helper.js';
+import { signRequest, SIGNED_FOR_HEADER, signedForHost } from './signed-request-test-helper.js';
 
 const createPost = wrapCreatePost(rawCreatePost);
 let run = 0, passed = 0;
@@ -75,7 +77,7 @@ function member(name: string, opts: { invitedBy?: Id; daysAgo?: number; settled?
     db.prepare(`INSERT INTO members (public_key, callsign, joined_at, invited_by, invite_code, status)
                 VALUES (?, ?, ?, ?, 'TEST', 'active')`).run(id.pk, id.name, ago((opts.daysAgo ?? 60) * DAY), (opts.invitedBy ?? owner).pk);
     setMemberPhoto(db, id.pk, `https://example.org/${id.name}.jpg`);
-    db.prepare('INSERT OR IGNORE INTO accounts (public_key, balance, last_demurrage_epoch) VALUES (?, 0, 0)').run(id.pk);
+    db.prepare('INSERT OR IGNORE INTO accounts (public_key, balance_c, last_demurrage_epoch) VALUES (?, 0, 0)').run(id.pk);
     if (opts.settled !== false) for (let i = 0; i < 3; i++) createPost('offer', 'other', `${id.name} kept ${i}`, 'An old offer', 0, 'fixed', id.pk);
     return id;
 }
@@ -90,7 +92,8 @@ async function call(method: 'GET' | 'POST', signer: Id | null, p: string, body?:
         const ts = Date.now();
         const nonce = crypto.randomBytes(16).toString('hex');
         headers['X-Public-Key'] = signer.pk;
-        headers['X-Signature'] = crypto.sign(null, Buffer.from(`${method}\n${p.split('?')[0]}\n${ts}\n${nonce}\n${raw}`), signer.priv).toString('base64');
+        headers['X-Signature'] = signRequest(signer.priv, { method, path: p.split('?')[0], timestamp: ts, nonce, body: raw });
+        headers[SIGNED_FOR_HEADER] = signedForHost();
         headers['X-Timestamp'] = String(ts);
         headers['X-Nonce'] = nonce;
     }
@@ -109,11 +112,11 @@ async function open(a: Id, b: Id): Promise<string> {
     return r.body.conversation.id;
 }
 interface Line { id: string; conversationId: string; ciphertext: string; nonce: string; metadata: string | undefined; text: string }
+/** A line as an app sends one: sealed and signed by its sender, the signature in its column (core sealDmLine, format 4). */
 function sealed(from: Id, to: Id, conversationId: string, text: string): Line {
     const id = newDmMessageId();
     const seal = sealDmLine(text, { myEdPrivHex: from.seedHex, peerEdPubHex: to.pk, conversationId }, { senderPubHex: from.pk, messageId: id });
-    const lineSig = signDmLine(seal, from.seedHex, { conversationId, senderPubHex: from.pk, recipientPubHex: to.pk, messageId: id, at: new Date().toISOString() });
-    return { id, conversationId, ...seal, metadata: JSON.stringify({ lineSig }), text };
+    return { id, conversationId, ...seal, metadata: undefined, text };
 }
 const sent = (from: Id, line: Line) => call('POST', from, '/api/messages/send', { id: line.id, conversationId: line.conversationId, authorPubkey: from.pk, ciphertext: line.ciphertext, nonce: line.nonce, metadata: line.metadata });
 /** `from` writes a request to `to`: their line, signed. */
@@ -124,7 +127,7 @@ async function request(from: Id, to: Id, text: string): Promise<Line> {
     return line;
 }
 const report = (who: Id, l: Line) => call('POST', who, '/api/messages/report', {
-    messageId: l.id, reason: 'Spam', disclosure: dmLineDisclosureFor({ ciphertext: l.ciphertext, nonce: l.nonce, conversationId: l.conversationId, metadata: l.metadata }, l.text),
+    messageId: l.id, reason: 'Spam', disclosure: dmLineDisclosureFor({ ciphertext: l.ciphertext, nonce: l.nonce, conversationId: l.conversationId }, l.text),
 });
 const waitingFor = async (id: Id): Promise<string[]> => ((await call('GET', id, `/api/messages/conversations/${id.pk}`)).body?.requests?.conversations ?? []).map((c: any) => c.id);
 const limited = (id: Id) => requestLimitOf(id.pk) !== null;
@@ -283,7 +286,7 @@ async function main(): Promise<void> {
         assert((await sent(sam, sealed(sam, accepted, acceptedLine.conversationId, 'Great, see you at nine'))).status === 200, 'and go on in an accepted chat');
         const toFriend = await opened(sam, friend);
         assert(toFriend.status === 200 && (await sent(sam, sealed(sam, friend, toFriend.body.conversation.id, 'Thanks for adding me'))).status === 200, 'and write to someone who added them');
-        const posted = await call('POST', sam, '/api/marketplace/posts', { type: 'offer', category: 'other', title: 'A limited member\'s offer', description: 'Still allowed', credits: 0, authorPublicKey: sam.pk, photos: TEST_PHOTOS });
+        const posted = await call('POST', sam, '/api/marketplace/posts', { type: 'offer', category: 'other', title: 'A limited member\'s offer', description: 'Still allowed', price_c: 0, authorPublicKey: sam.pk, photos: TEST_PHOTOS });
         assert(posted.status === 200, `and post (${show(posted)})`);
     }
 
@@ -442,6 +445,27 @@ async function main(): Promise<void> {
         assert(!!marked, 'and so does a report\'s mark, with its wording\'s hash');
         assert(standbyRefuses(`/api/local/admin/members/${owner.pk}/request-limit/undo`, 'POST') && !standbyRefuses('/api/local/admin/members/request-limits', 'GET'),
             'a standby refuses the undo, as it writes no plain table, and still answers the list');
+    }
+
+    console.log('\n── 12. the apps word the sentence (core requests-cleared-words.ts) ──');
+    {
+        // The apps find the server's English by its pattern, and the notice by its kind and date: a reworded server sentence
+        // or a renamed kind must fail here, not quietly show English in every other language.
+        const until = '2026-11-08T09:00:00.000Z';
+        const english = requestsClearedBody(until);
+        setLanguage('fr', [{ [english.replace('2026-11-08', '{date}')]: 'FR {date}', '\u{1F6E1}\uFE0F Your message requests were cleared': 'FR titre' } as any]);
+        try {
+            assert(requestsLimitedWords(english) === 'FR 2026-11-08', `the app's pattern finds the server's refusal sentence (${requestsLimitedWords(english)})`);
+            const sent: any[] = [];
+            notifyRequestsCleared({ broadcast: (e: any) => { sent.push(e); }, dispatchPushNotification: () => {} } as any, owner.pk, until);
+            const kinds = sent.map((e) => ({ kind: e.kind, until: e.until }));
+            assert(kinds.length === 1 && kinds[0].kind === REQUESTS_CLEARED_KIND && kinds[0].until === until, `the live notice names its kind and date (${JSON.stringify(kinds)})`);
+            const own = requestsClearedNotice(sent[0]);
+            assert(own?.body === 'FR 2026-11-08' && own.title === 'FR titre', `and the app words it from those (${JSON.stringify(own)})`);
+        } finally {
+            setLanguage('en');
+        }
+        assert(requestsClearedTitle() === REQUESTS_CLEARED_TITLE, 'the English title is the server\'s own');
     }
 
     console.log(`\n${passed}/${run} passed`);

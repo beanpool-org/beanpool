@@ -5,21 +5,22 @@
  * (apps/native utils/__tests__/home-cards.test.ts), held to the same rules here.
  */
 import { describe, expect, it } from 'vitest';
-import { HOME_FRAME_LIMITS, starterCards, translateV1 } from '@beanpool/core';
+import { HOME_DEFAULT_LIST, HOME_FRAME_LIMITS, starterCards, translateV1 } from '@beanpool/core';
 /** The starter set as a saved Home (DESIGN-getting-started-fable.md §1): the list a newcomer's Home was before Getting started, and what Skip or Done leaves. */
 const starterLayout = () => ({ v: 2 as const, cards: starterCards(), dismissed: {}, updatedAt: null as string | null });
 import {
-    FIND_PINNED_DAYS, HOME_COLUMN_GAP, HOME_COLUMN_MIN, HOME_PACK_FLIP_MS, HOME_PACK_MAX_FLIPS, HOME_PACK_ROW_GAP, HOME_PACK_ROW_HEIGHT, MARK_SENT_MAX, SEARCH_OFFLINE_LINE, addCard, addedLine, askPinned, cardLabelName, cardOrder, cardRowName, cardsToAsk, changeCardSettings,
-    columnsFor, fewerCardsNews, gridWidth, layoutPrint, layoutV1Of,
-    moveCard, moveCardTo, ownMarkedSave, packHome, pickLayout, pickerGroups, pinnedCards, readLayout, readMarkSent, rememberMarkSent, removeCard, removedLine,
+    FIND_PINNED_DAYS, HOME_COLUMN_GAP, HOME_COLUMN_MIN, HOME_PACK_FLIP_MS, HOME_PACK_MAX_FLIPS, HOME_PACK_ROW_GAP, HOME_PACK_ROW_HEIGHT, SEARCH_OFFLINE_LINE, addCard, addedLine, askPinned, cardLabelName, cardOrder, cardRowName, cardsToAsk, changeCardSettings,
+    columnsFor, gridWidth, layoutPrint,
+    moveCard, moveCardTo, packHome, pickLayout, pickerGroups, pinnedCards, placeLifted, placedBoxes, readLayout, removeCard, removedLine,
     resetLayout, sameList, searchEmptyLine, searchFirstLine, settleHeights, type HomeLayoutV2, type PackHeight, type PackableCard,
 } from './home-layout';
-import { arrangeCards, cardLine, reorderAmong } from './home-layout';
+import { arrangeCards, cardLine, reorderAmong, reorderIds } from './home-layout';
 
 const NOW = Date.UTC(2026, 9, 2, 4, 0, 0);
 const H = 3_600_000;
 const iso = (at: number) => new Date(at).toISOString();
-const LOCAL = { profile: 'local', features: { beans: true, escrow: true, enterprises: true, invites: true, decisions: true } };
+// Every switch on, Learn's too (slice K7).
+const LOCAL = { profile: 'local', features: { beans: true, escrow: true, enterprises: true, invites: true, decisions: true, knowledge: true } };
 const GLOBAL = { profile: 'global', features: { beans: false, escrow: false, enterprises: false, invites: false, decisions: false } };
 const ids = (l: { cards: { id: string }[] } | null) => l?.cards.map(c => c.id);
 const NEWER = { id: 'sky-aaaa', type: 'skyline', settings: { place: { lat: -28.5, lng: 153.5 }, odd: [1, 'two'] } };
@@ -32,13 +33,22 @@ describe('the picker (§1.2)', () => {
         expect(groups.map(g => g.name)).toEqual(['For you', 'Around you', 'Getting started']);
         const rows = groups.flatMap(g => g.rows);
         expect(rows.find(r => r.type === 'market')).toMatchObject({ state: 'on-home', count: null });
-        expect(rows.find(r => r.type === 'beans')).toMatchObject({ name: 'Your Beans', state: 'add' });
+        // The Pulse is in the default list since DESIGN-pulse-home-fable.md §3.5; Your enterprise is one it leaves out (§2.2).
+        expect(rows.find(r => r.type === 'pulse')).toMatchObject({ name: 'The Pulse', state: 'on-home' });
+        expect(rows.find(r => r.type === 'enterprise')).toMatchObject({ name: 'Your enterprise', state: 'add' });
+        expect(rows.find(r => r.type === 'beans')).toMatchObject({ name: 'Your Beans', state: 'on-home' });
         expect(rows.find(r => r.type === 'search')).toMatchObject({ state: 'add', count: '2 of 5 on Home', hasSettings: true });
         // Never the fixed two, never Find your community on a local node.
         expect(rows.map(r => r.type)).not.toContain('needs');
         expect(rows.map(r => r.type)).not.toContain('community');
         expect(rows.map(r => r.type)).not.toContain('find');
-        for (const r of rows) expect(`${r.name} ${r.line}`).not.toMatch(/lock|earn|tier|Ʀ/i);
+        // No "earn" language on Home: `\bearn`, since "Learn something local" (slice K7, the design's name) holds those letters
+        // without saying earn (core home-frame.test.ts made the same narrowing in #3143). Earn, earned and earning still match.
+        const refused = /lock|\bearn|tier|Ʀ/i;
+        expect('You earn Beans').toMatch(refused);
+        expect('Earned it').toMatch(refused);
+        expect(rows.map(r => r.type)).toContain('learn');
+        for (const r of rows) expect(`${r.name} ${r.line}`).not.toMatch(refused);
     });
 
     it('the worldwide community lists no Beans, deals, enterprise, Decide or Grow your community; "Near you" for the Market; a plain member where only admins invite gets no invite row', () => {
@@ -48,6 +58,18 @@ describe('the picker (§1.2)', () => {
         const adminsOnly = { ...LOCAL, features: { ...LOCAL.features, door: 'admins' } };
         expect(pickerGroups(adminsOnly, null, null).groups.flatMap(g => g.rows.map(r => r.type))).not.toContain('invite');
         expect(pickerGroups(adminsOnly, null, 'owner').groups.flatMap(g => g.rows.map(r => r.type))).toContain('invite');
+    });
+
+    it("an invite-only local node (wordsDoor false): Add a card offers Your way back in to a member whose 12 words are the only way back, and to nobody else (review of #3114, finding 1)", () => {
+        const inviteOnly = { ...LOCAL, features: { ...LOCAL.features, wordsDoor: false } };
+        const offered = (me: { joinedAt: string | null; wayBack?: string } | undefined) =>
+            pickerGroups({ ...inviteOnly, me }, { ...starterLayout(), cards: [] }, null).groups.flatMap(g => g.rows.map(r => r.type));
+        expect(offered({ joinedAt: iso(NOW), wayBack: 'words' })).toContain('safety');
+        expect(offered({ joinedAt: iso(NOW), wayBack: 'covered' })).not.toContain('safety');
+        expect(offered(undefined)).not.toContain('safety');
+        // And it is asked of the node with the rest, the answer in hand.
+        expect(cardsToAsk(null, [], { ...inviteOnly, me: { joinedAt: iso(NOW), wayBack: 'words' } })).toContain('safety');
+        expect(cardsToAsk(null, [], { ...inviteOnly, me: { joinedAt: iso(NOW), wayBack: 'covered' } })).not.toContain('safety');
     });
 
     it('a full Home (24 cards): every Add goes; five saved searches: that row is full', () => {
@@ -63,15 +85,18 @@ describe('the picker (§1.2)', () => {
 
 describe('adding, removing, moving, resetting (§1.3)', () => {
     it('Add puts the card first, under a pinned Find your community; a saved search keeps its settings; a sixth is refused', () => {
-        const added = addCard(null, 'beans', NOW);
-        expect(added.ok && added.layout.cards[0]).toEqual({ id: 'beans', type: 'beans' });
+        // A card the default list leaves out (DESIGN-home-default-fable.md §2.2): Your Beans and the Pulse are in it now.
+        const added = addCard(null, 'enterprise', NOW);
+        expect(added.ok && added.layout.cards[0]).toEqual({ id: 'enterprise', type: 'enterprise' });
         expect(added.ok && added.layout.updatedAt).toBe(iso(NOW));
         const pinnedFirst: HomeLayoutV2 = { ...starterLayout(), cards: [{ id: 'find', type: 'find' }, ...starterCards()] };
-        const under = addCard(pinnedFirst, 'pulse', NOW, { pinned: ['find'] });
-        expect(under.ok && ids(under.layout)!.slice(0, 2)).toEqual(['find', 'pulse']);
+        const under = addCard(pinnedFirst, 'enterprise', NOW, { pinned: ['find'] });
+        expect(under.ok && ids(under.layout)!.slice(0, 2)).toEqual(['find', 'enterprise']);
         const search = addCard(null, 'search', NOW, { settings: { q: '  eggs  ', km: 5 }, random: () => 0 });
         expect(search.ok && search.layout.cards[0]).toEqual({ id: 'search-aaaa', type: 'search', settings: { q: 'eggs', kind: 'any', km: 5 } });
-        expect(addCard(added.ok ? added.layout : null, 'beans', NOW)).toEqual({ ok: false, refused: 'on-home' });
+        expect(addCard(added.ok ? added.layout : null, 'enterprise', NOW)).toEqual({ ok: false, refused: 'on-home' });
+        expect(addCard(null, 'pulse', NOW)).toEqual({ ok: false, refused: 'on-home' });
+        expect(addCard(null, 'beans', NOW)).toEqual({ ok: false, refused: 'on-home' });
         let l: HomeLayoutV2 | null = null;
         for (let i = 0; i < 5; i++) { const r = addCard(l, 'search', NOW, { settings: { q: `w${i}` } }); if (r.ok) l = r.layout; }
         expect(addCard(l, 'search', NOW)).toEqual({ ok: false, refused: 'type-full' });
@@ -81,7 +106,7 @@ describe('adding, removing, moving, resetting (§1.3)', () => {
 
     it('an edit\'s date is after its base, even on a browser whose clock runs slow', () => {
         const base: HomeLayoutV2 = { ...starterLayout(), updatedAt: iso(NOW + H) };
-        const r = addCard(base, 'beans', NOW);
+        const r = addCard(base, 'enterprise', NOW);
         expect(r.ok && Date.parse(r.layout.updatedAt!)).toBe(NOW + H + 1);
         expect(removeCard(base, 'tips', NOW)!.updatedAt).toBe(iso(NOW + H + 1));
     });
@@ -99,8 +124,10 @@ describe('adding, removing, moving, resetting (§1.3)', () => {
 
     it('move up and down past the card next to it on screen, keeping every other card\'s place', () => {
         const l: HomeLayoutV2 = { ...starterLayout(), cards: ['steps', 'tips', 'market', 'events', 'notices'].map(id => ({ id, type: id })) };
-        // On screen: tips isn't drawn (no tip to show), so market moves up past steps.
-        const shown = cardOrder(l).filter(c => c.id !== 'tips');
+        // On screen: tips isn't drawn (no tip to show), so market moves up past steps. Learn something local arrives on this
+        // list (slice K7) and has nothing to show here either, so notices is the last card on screen; a move past an arriving
+        // card that is drawn: 'Arrange with a card that arrives among the moving ones' below.
+        const shown = cardOrder(l).filter(c => c.id !== 'tips' && c.id !== 'learn');
         expect(ids(moveCard(l, 'market', 'up', shown, NOW))).toEqual(['market', 'tips', 'steps', 'events', 'notices']);
         expect(ids(moveCard(l, 'events', 'down', shown, NOW))).toEqual(['steps', 'tips', 'market', 'notices', 'events']);
         expect(moveCard(l, 'steps', 'up', shown, NOW)).toBeNull();
@@ -134,6 +161,24 @@ describe('adding, removing, moving, resetting (§1.3)', () => {
         expect(live('community', 0)).toEqual(cards.map(c => c.id));
     });
 
+    it('reorderIds (Arrange in place, A1): the preview moves among exactly the cards named, and reorderAmong is that with the types that can move', () => {
+        const cards = [{ id: 'needs', type: 'needs' }, { id: 'a', type: 'market' }, { id: 'idle', type: 'decide' }, { id: 'b', type: 'events' }, { id: 'c', type: 'notices' }, { id: 'community', type: 'community' }];
+        // `idle` is on the list but not drawn, so it is no slot of the drag: `to` counts among a, b and c, and its place never changes.
+        const among = ['a', 'b', 'c'];
+        const live = (id: string, to: number) => reorderIds(cards, among, id, to).map(c => c.id);
+        expect(live('c', 0)).toEqual(['needs', 'c', 'idle', 'a', 'b', 'community']);
+        expect(live('a', 2)).toEqual(['needs', 'b', 'idle', 'c', 'a', 'community']);
+        // A card that is not among them (the one with nothing to show, a fixed card) is no card to lift.
+        expect(live('idle', 0)).toEqual(cards.map(c => c.id));
+        expect(live('needs', 1)).toEqual(cards.map(c => c.id));
+        // Every card the types allow to move is the same call: what reorderAmong has always done.
+        for (const id of ['a', 'idle', 'b', 'c']) {
+            for (const to of [0, 1, 2, 3]) {
+                expect(reorderAmong(cards, id, to).map(c => c.id), `${id} to ${to}`).toEqual(reorderIds(cards, ['a', 'idle', 'b', 'c'], id, to).map(c => c.id));
+            }
+        }
+    });
+
     it('reset: the newcomer\'s list; a schedule\'s dismissal and a newer app\'s card are kept', () => {
         const l: HomeLayoutV2 = { v: 2, cards: [{ id: 'beans', type: 'beans' }, NEWER], dismissed: { safety: iso(NOW - H) }, updatedAt: iso(NOW - H) };
         const r = resetLayout(l, NOW);
@@ -160,7 +205,8 @@ describe('adding, removing, moving, resetting (§1.3)', () => {
         expect(l.view).toEqual(view);
         const reset = resetLayout(l, NOW + 1);
         expect(JSON.stringify(reset.view)).toBe(JSON.stringify(view));
-        expect(reset.cards).toEqual([...starterCards(), NEWER]);
+        // Reset keeps the member's own cards, the saved search and the newer app's, after the defaults (DESIGN-home-default-fable.md §3).
+        expect(reset.cards).toEqual([...starterCards(), l.cards.find(c => c.id === 'search-aaaa'), NEWER]);
         expect(resetLayout({ ...starterLayout(), cards: [] }, NOW)).not.toHaveProperty('view');
     });
 
@@ -190,17 +236,29 @@ describe('adding, removing, moving, resetting (§1.3)', () => {
         expect(saved.cards.find(c => c.id === 'search-aaaa')!.settings).toEqual({ q: 'jam', kind: 'offer' });
         expect(changeCardSettings(saved, 'tips', { q: 'x' }, NOW)).toBeNull();
     });
+
+    it('a chat card picked again for another chat takes a new id in the same place (the phone\'s rule); the same chat keeps its id', () => {
+        const added = addCard(null, 'chat', NOW, { settings: { conversationId: 'conv-1', kind: 'dm', name: 'Ben' }, random: () => 0 });
+        if (!added.ok) throw new Error('the chat card was refused');
+        const before = ids(added.layout) ?? [];
+        const at = before.indexOf('chat-aaaa');
+        const renamed = changeCardSettings(added.layout, 'chat-aaaa', { conversationId: 'conv-1', kind: 'dm', name: 'Benjamin' }, NOW)!;
+        expect(ids(renamed)).toEqual(before);
+        const repicked = changeCardSettings(added.layout, 'chat-aaaa', { conversationId: 'g-7', kind: 'group', name: 'Garden crew' }, NOW)!;
+        const after = ids(repicked) ?? [];
+        expect(after[at]).toMatch(/^chat-[a-z2-7]{4}$/);
+        expect(after[at]).not.toBe('chat-aaaa');
+        expect(after.filter((_, i) => i !== at)).toEqual(before.filter((_, i) => i !== at));
+        expect(repicked.cards[at].settings).toEqual({ conversationId: 'g-7', kind: 'group', name: 'Garden crew' });
+    });
 });
 
 describe('which copy wins, and the members who were here before (§2.6)', () => {
-    it('a member who edited with a version-1 app: their order, hidden cards left out (translateV1); a v1 mark says whether it named anything', () => {
+    it('a member who edited with a version-1 app: their order, hidden cards left out (core\'s translateV1, still read, never written)', () => {
         const v1 = { v: 1, order: ['beans', 'market'], hidden: ['pulse'], dismissed: {}, updatedAt: iso(NOW - H) };
         expect(readLayout(v1)).toEqual(translateV1(v1));
         expect(ids(readLayout(v1))!.slice(0, 3)).toEqual(['beans', 'market', 'safety']);
         expect(ids(readLayout(v1))).not.toContain('pulse');
-        expect(layoutV1Of(v1)).toEqual({ empty: false });
-        expect(layoutV1Of({ v: 1, order: [], hidden: [], updatedAt: null })).toEqual({ empty: true });
-        expect(layoutV1Of({ v: 2, cards: [] })).toBeUndefined();
     });
 
     it('the newer copy wins by updatedAt; this browser\'s newer copy is sent', () => {
@@ -210,42 +268,10 @@ describe('which copy wins, and the members who were here before (§2.6)', () => 
         expect(pickLayout(b, a)).toEqual({ layout: b, push: false });
         expect(pickLayout(null, a)).toEqual({ layout: a, push: true });
         expect(pickLayout(a, null)).toEqual({ layout: a, push: false });
+        // A tie: the account's stands, and nothing is sent.
+        expect(pickLayout(a, { ...a })).toEqual({ layout: a, push: false });
     });
 
-    it('a not-yet-updated standby answers a v2 row as an empty v1 layout dated like it: this browser\'s v2 copy wins, on a tie and after (review of #1697, note b)', () => {
-        const local: HomeLayoutV2 = { v: 2, cards: [{ id: 'search-k7mq', type: 'search', settings: { q: 'eggs', kind: 'any' } }, ...starterCards()], dismissed: {}, updatedAt: iso(NOW) };
-        const emptyV1 = { v: 1, order: [], hidden: [], updatedAt: iso(NOW) };
-        expect(pickLayout(readLayout(emptyV1), local, layoutV1Of(emptyV1))).toEqual({ layout: local, push: false });
-        const later = { ...emptyV1, updatedAt: iso(NOW + H) };
-        expect(pickLayout(readLayout(later), local, layoutV1Of(later))).toEqual({ layout: local, push: false });
-        const edited = { v: 1, order: ['beans'], hidden: ['pulse'], updatedAt: iso(NOW + H) };
-        expect(pickLayout(readLayout(edited), local, layoutV1Of(edited)).layout).toEqual(readLayout(edited));
-        const tie = { ...edited, updatedAt: iso(NOW) };
-        expect(pickLayout(readLayout(tie), local, layoutV1Of(tie))).toEqual({ layout: local, push: false });
-    });
-
-    it('no copy here and an empty v1 account list: unknown, so the newcomer\'s list; an edit made then loses to the account\'s real list dated at or after it (review of #1699, finding 2)', () => {
-        const at = iso(NOW - 2 * H);
-        const standby = { v: 1, order: [], hidden: [], dismissed: { safety: at }, updatedAt: at };
-        expect(pickLayout(readLayout(standby), null, layoutV1Of(standby))).toEqual({ layout: { ...starterLayout(), dismissed: { safety: at } }, push: false });
-        const edit: HomeLayoutV2 = { v: 2, cards: starterCards().filter(c => c.type !== 'events'), dismissed: {}, updatedAt: iso(NOW) };
-        expect(pickLayout(readLayout(standby), edit, layoutV1Of(standby), at)).toEqual({ layout: edit, push: true });
-        const real: HomeLayoutV2 = { v: 2, cards: [{ id: 'pulse', type: 'pulse' }, { id: 'market', type: 'market' }], dismissed: {}, updatedAt: at };
-        // The real list returns: it wins and the placeholder edit is never sent.
-        expect(pickLayout(real, edit, undefined, at)).toEqual({ layout: real, push: false });
-        expect(pickLayout(real, edit)).toEqual({ layout: edit, push: true });
-        expect(pickLayout({ ...real, updatedAt: iso(NOW - 3 * H) }, edit, undefined, at)).toEqual({ layout: edit, push: true });
-        expect(pickLayout(real, edit, undefined, '')).toEqual({ layout: real, push: false });
-    });
-
-    it('the one-time "fewer cards" line: a member who never edited and joined over a week ago; never a newcomer, never one who edited', () => {
-        const old = { joinedAt: iso(NOW - 30 * 24 * H) };
-        expect(fewerCardsNews(null, null, old, NOW)).toBe(true);
-        expect(fewerCardsNews(null, null, { joinedAt: iso(NOW - 2 * 24 * H) }, NOW)).toBe(false);
-        expect(fewerCardsNews(starterLayout(), null, old, NOW)).toBe(false);
-        expect(fewerCardsNews(null, starterLayout(), old, NOW)).toBe(false);
-        expect(fewerCardsNews(null, null, null, NOW)).toBe(false);
-    });
 });
 
 describe('what is drawn and asked', () => {
@@ -255,15 +281,16 @@ describe('what is drawn and asked', () => {
         const searches = Array.from({ length: 7 }, (_, i) => ({ id: `search-${i}aaa`, type: 'search', settings: { q: `w${i}` } }));
         expect(cardOrder({ ...starterLayout(), cards: searches }).filter(c => c.type === 'search')).toHaveLength(5);
         const fixed = [{ id: 'community', type: 'community' }, { id: 'needs', type: 'needs' }, { id: 'market', type: 'market' }];
-        expect(cardOrder({ ...starterLayout(), cards: fixed }).map(c => c.id)).toEqual(['needs', 'market', 'community']);
+        // The fixed two never from the list; Learn something local arrives after the list's own cards (slice K7).
+        expect(cardOrder({ ...starterLayout(), cards: fixed }).map(c => c.id)).toEqual(['needs', 'market', 'learn', 'community']);
     });
 
     it('a pinned Find your community stands under Needs you, and under "Your way back in" while that one leads', () => {
         const answer = { profile: 'global', me: { joinedAt: iso(NOW - 2 * 24 * H) } };
         expect(pinnedCards(answer, NOW)).toEqual(['find']);
         expect(cardOrder(starterLayout(), ['find']).map(c => c.id).slice(0, 3)).toEqual(['needs', 'safety', 'find']);
-        // A newcomer's Home (Getting started alone): the pin under Needs you, then the card.
-        expect(cardOrder(null, ['find']).map(c => c.id)).toEqual(['needs', 'find', 'start', 'community']);
+        // A newcomer's Home (the default list, Welcome first; DESIGN-home-default-fable.md §2.9): the pin under Needs you, then the list.
+        expect(cardOrder(null, ['find']).map(c => c.id)).toEqual(['needs', 'find', ...HOME_DEFAULT_LIST, 'community']);
         expect(pinnedCards({ profile: 'local', me: null }, NOW)).toEqual([]);
     });
 
@@ -305,7 +332,8 @@ describe('what is drawn and asked', () => {
     it('cards= is catalogue order then id, the same after a move; with an answer in hand the global node is asked no Beans, deals, enterprise or Decide (review of #1699, finding 5)', () => {
         const l: HomeLayoutV2 = { ...starterLayout(), cards: ['beans', 'deals', 'decide', 'enterprise', 'market', 'tips'].map(id => ({ id, type: id })) };
         const asked = cardsToAsk(l);
-        expect(asked).toEqual(['needs', 'deals', 'enterprise', 'market', 'decide', 'beans', 'community']);
+        // Learn something local arrives on this list saved before it (slice K7), so it is asked in its catalogue place.
+        expect(asked).toEqual(['needs', 'deals', 'enterprise', 'market', 'learn', 'decide', 'beans', 'community']);
         expect(cardsToAsk(moveCard(l, 'market', 'up', cardOrder(l), NOW))).toEqual(asked);
         expect(cardsToAsk(l, ['find'], GLOBAL)).toEqual(['needs', 'find', 'market', 'community']);
         expect(cardsToAsk(l, [], LOCAL)).toEqual(asked);
@@ -344,38 +372,6 @@ describe('this browser\'s own marked save, read back (review of #1701 confirmati
         expect(layoutPrint({ ...sent, view: { columns: 5 } } as never)).toBe(layoutPrint({ ...sent, view: { columns: 'auto' } }));
     });
 
-    it('the same list dated as sent or earlier is this browser\'s; dated later, another list, or a version-1 answer is not', () => {
-        const marks = rememberMarkSent([], sent);
-        expect(marks).toEqual([{ at: iso(NOW), print: layoutPrint(sent) }]);
-        expect(ownMarkedSave(answered(NOW), undefined, marks)).toBe(true);
-        expect(ownMarkedSave(answered(NOW - 200), undefined, marks)).toBe(true);
-        expect(ownMarkedSave(answered(NOW - H), undefined, marks)).toBe(true);
-        expect(ownMarkedSave(answered(NOW + 1), undefined, marks)).toBe(false);
-        expect(ownMarkedSave({ ...answered(NOW - 200), dismissed: {} }, undefined, marks)).toBe(false);
-        expect(ownMarkedSave(answered(NOW - 200), { empty: false }, marks)).toBe(false);
-        expect(ownMarkedSave(answered(NOW - 200), undefined, [])).toBe(false);
-    });
-
-    it('an entry an older build kept (a date alone) still loads and matches by its date only', () => {
-        const old = readMarkSent([iso(NOW), 7, 'x'.repeat(41), { at: iso(NOW - H), print: 'not-a-print' }, null]);
-        expect(old).toEqual([{ at: iso(NOW) }, { at: iso(NOW - H) }]);
-        expect(ownMarkedSave(answered(NOW), undefined, old)).toBe(true);
-        expect(ownMarkedSave(answered(NOW - 200), undefined, old)).toBe(false);
-        const kept = readMarkSent(JSON.parse(JSON.stringify(rememberMarkSent(old, sent))));
-        expect(ownMarkedSave(answered(NOW - 200), undefined, kept)).toBe(true);
-        expect(readMarkSent('nope')).toEqual([]);
-    });
-
-    it('at most the latest eight, and a date sent again keeps its latest list', () => {
-        let marks = rememberMarkSent([], sent);
-        for (let i = 1; i <= 10; i++) marks = rememberMarkSent(marks, { ...sent, updatedAt: iso(NOW + i) });
-        expect(marks).toHaveLength(MARK_SENT_MAX);
-        expect(marks[0].at).toBe(iso(NOW + 3));
-        const again = rememberMarkSent(marks, { ...sent, cards: [sent.cards[0]], updatedAt: iso(NOW + 10) });
-        expect(again).toHaveLength(MARK_SENT_MAX);
-        expect(again.at(-1)).toEqual({ at: iso(NOW + 10), print: layoutPrint({ ...sent, cards: [sent.cards[0]] }) });
-        expect(rememberMarkSent(marks, { ...sent, updatedAt: null })).toEqual(marks);
-    });
 });
 
 describe("a saved search's words on its card and in Arrange (CARD-FRAME §4, §5.2 item 20; slice F4)", () => {
@@ -411,11 +407,14 @@ describe("a saved search's words on its card and in Arrange (CARD-FRAME §4, §5
 
 describe('sun and moon in the picker and the list (CARD-FRAME §4, slice F5)', () => {
     it('is offered under Around you on a local community and the worldwide one, with settings, one of a kind', () => {
+        const none: HomeLayoutV2 = { ...starterLayout(), cards: [] };
         for (const node of [LOCAL, GLOBAL]) {
-            const around = pickerGroups(node, null, null).groups.find(g => g.id === 'around')!;
+            const around = pickerGroups(node, none, null).groups.find(g => g.id === 'around')!;
             expect(around.rows.find(r => r.type === 'sky'), node.profile).toMatchObject({ name: 'Sun and moon', line: 'Sunrise, sunset and the moon tonight.', state: 'add', hasSettings: true });
+            // In the default list (DESIGN-home-default-fable.md §2.2): on a newcomer's Home already.
+            expect(pickerGroups(node, null, null).groups.find(g => g.id === 'around')!.rows.find(r => r.type === 'sky')!.state, node.profile).toBe('on-home');
         }
-        const added = addCard(null, 'sky', NOW, { settings: { place: 'me' } });
+        const added = addCard(none, 'sky', NOW, { settings: { place: 'me' } });
         expect(added.ok && added.layout.cards[0]).toEqual({ id: 'sky', type: 'sky', settings: { place: 'me' } });
         expect(added.ok && pickerGroups(LOCAL, added.layout, null).groups.flatMap(g => g.rows).find(r => r.type === 'sky')!.state).toBe('on-home');
         expect(added.ok && cardsToAsk(added.layout, [], LOCAL)).not.toContain('sky');
@@ -555,6 +554,143 @@ describe('packing by height on a wide screen (DESIGN-home-layout-fable.md §3.1,
     });
 });
 
+describe('where a held card lands: placeLifted (DESIGN-home-arrange-in-place-fable.md §2.3, slice A2)', () => {
+    type Item = PackableCard & { movable?: boolean };
+    const stack = (...hs: number[]): Item[] => hs.map((height, i) => ({ id: String.fromCharCode(97 + i), height, movable: true }));
+    /** The lifted card's box with it at place `to`. */
+    const boxAt = (items: Item[], id: string, to: number, cols: number, colWidth: number, gap: number) =>
+        placedBoxes(reorderIds(items, items.filter(i => i.movable).map(i => i.id), id, to), cols, colWidth, gap).get(id)!;
+    const inside = (p: { x: number; y: number }, b: { x: number; y: number; width: number; height: number }) => p.x >= b.x && p.x <= b.x + b.width && p.y >= b.y && p.y <= b.y + b.height;
+    const away = (p: { x: number; y: number }, b: { x: number; y: number; width: number; height: number }) =>
+        Math.hypot(Math.max(b.x - p.x, 0, p.x - b.x - b.width), Math.max(b.y - p.y, 0, p.y - b.y - b.height));
+
+    it('one column: the place whose box holds the pointer, the card under the finger moving down', () => {
+        // a b c d, 100 px each with 16 px between: a 0–100, b 116–216, c 232–332, d 348–448.
+        const items = stack(100, 100, 100, 100);
+        expect(placeLifted(items, 'd', { x: 50, y: 40 }, 1, 300, 16, 3)).toBe(0);
+        expect(placeLifted(items, 'd', { x: 50, y: 150 }, 1, 300, 16, 3)).toBe(1);
+        expect(placeLifted(items, 'd', { x: 50, y: 300 }, 1, 300, 16, 3)).toBe(2);
+        expect(placeLifted(items, 'a', { x: 50, y: 440 }, 1, 300, 16, 0)).toBe(3);
+        // Past the last card, or above the first: the nearest place.
+        expect(placeLifted(items, 'a', { x: 50, y: 900 }, 1, 300, 16, 0)).toBe(3);
+        expect(placeLifted(items, 'd', { x: 50, y: -60 }, 1, 300, 16, 3)).toBe(0);
+        // The cards that can't move keep their slots: Needs you on top stays first whatever the pointer says.
+        const fixed: Item[] = [{ id: 'needs', height: 80, fullRow: true }, ...stack(100, 100, 100)];
+        expect(placeLifted(fixed, 'c', { x: 50, y: 10 }, 1, 300, 16, 2)).toBe(0);
+        expect(placeLifted(fixed, 'needs', { x: 50, y: 300 }, 1, 300, 16, 0)).toBe(0);
+    });
+
+    it('one column: a lifted card taller than the one under the pointer goes before it, wherever on that card the pointer is', () => {
+        // a b c at 100 px, the lifted d at 300 px, last. On Home: a 0–100, b 116–216, c 232–332.
+        const items = stack(100, 100, 100, 300);
+        for (const y of [120, 160, 210]) expect(placeLifted(items, 'd', { x: 50, y }, 1, 300, 16, 3), `pointer at ${y} on b`).toBe(1);
+        for (const y of [240, 330]) expect(placeLifted(items, 'd', { x: 50, y }, 1, 300, 16, 3), `pointer at ${y} on c`).toBe(2);
+        // To go after c, point below it.
+        expect(placeLifted(items, 'd', { x: 50, y: 420 }, 1, 300, 16, 3)).toBe(3);
+    });
+
+    // A busy Home at 1280 px (three columns of 320 px): Needs you, the six Marty has (Sun and moon, Your beans, Your groups,
+    // Tips, New in the market, Coming up), First steps, the strip and the tile, and the community card last.
+    const BUSY: Item[] = [
+        { id: 'needs', height: 84, fullRow: true },
+        { id: 'sky', height: 86, movable: true }, { id: 'beans', height: 94, movable: true }, { id: 'groups', height: 172, movable: true },
+        { id: 'tips', height: 168, movable: true }, { id: 'market', height: 176, movable: true }, { id: 'events', height: 236, movable: true },
+        { id: 'steps', height: 120, movable: true },
+        { id: 'arrange-strip', height: 220, fullRow: true }, { id: 'arrange-add', height: 48, fullRow: true },
+        { id: 'community', height: 120, fullRow: true },
+    ];
+    const MOVABLE = BUSY.filter(i => i.movable).map(i => i.id);
+    const COL = 320;
+    const GAP = HOME_COLUMN_GAP;
+
+    it('three columns: wherever some place puts the card under the pointer, the card goes to one of those places; elsewhere, to the nearest', () => {
+        const home = placedBoxes(BUSY, 3, COL, GAP);
+        const column = (x: number) => Math.floor(x / (COL + GAP));
+        let overCards = 0;
+        let hops = 0;
+        for (const id of MOVABLE) {
+            for (let col = 0; col < 3; col++) {
+                for (let y = 0; y <= 700; y += 10) {
+                    const p = { x: col * (COL + GAP) + COL / 2, y };
+                    const current = MOVABLE.indexOf(id);
+                    const to = placeLifted(BUSY, id, p, 3, COL, GAP, current);
+                    const boxes = MOVABLE.map((_, k) => boxAt(BUSY, id, k, 3, COL, GAP));
+                    const can = boxes.map((b, k) => (inside(p, b) ? k : -1)).filter(k => k >= 0);
+                    if (can.length) expect(can, `${id} at column ${col + 1}, ${y} px`).toContain(to);
+                    else expect(away(p, boxes[to]), `${id} at column ${col + 1}, ${y} px: the nearest`).toBeCloseTo(Math.min(...boxes.map(b => away(p, b))), 6);
+                    // Pointed at another card where Home draws it: does the held card land in the pointer's column?
+                    if (MOVABLE.some(o => o !== id && inside(p, home.get(o)!))) {
+                        overCards++;
+                        if (column(boxes[to].x) !== col) hops++;
+                    }
+                }
+            }
+        }
+        // Pointed at another card, the held card lands in the pointer's column (design §5's stop: more than 2 drops in 20 a column
+        // over). Measured on this fixture: 0 of 642 points; the rest of "as near as the columns allow" is up or down.
+        expect(overCards).toBeGreaterThan(200);
+        expect(hops / overCards).toBeLessThanOrEqual(0.1);
+    });
+
+    it('three columns: a pointer in column 3 puts the card in column 3 when a place lands there, and where none can (under the columns) the nearest box wins', () => {
+        // Tips held over column 3, just under Your groups: the place before Coming up lands it there.
+        const groups = boxAt(BUSY, 'groups', MOVABLE.indexOf('groups'), 3, COL, GAP);
+        expect(groups.x).toBe(2 * (COL + GAP));
+        const p = { x: 2 * (COL + GAP) + 40, y: groups.y + groups.height + 30 };
+        const to = placeLifted(BUSY, 'tips', p, 3, COL, GAP, MOVABLE.indexOf('tips'));
+        expect(boxAt(BUSY, 'tips', to, 3, COL, GAP).x).toBe(2 * (COL + GAP));
+        expect(inside(p, boxAt(BUSY, 'tips', to, 3, COL, GAP))).toBe(true);
+        // Far under every column, past the community card: nothing lands there, so the place whose box is nearest.
+        const deep = { x: 2 * (COL + GAP) + 40, y: 5000 };
+        const toDeep = placeLifted(BUSY, 'tips', deep, 3, COL, GAP, MOVABLE.indexOf('tips'));
+        const all = MOVABLE.map((_, k) => away(deep, boxAt(BUSY, 'tips', k, 3, COL, GAP)));
+        expect(all[toDeep]).toBe(Math.min(...all));
+        expect(all.some(d => d === 0)).toBe(false);
+    });
+
+    it('the same point twice gives the same place, and a still pointer never flips it back and forth', () => {
+        for (const id of MOVABLE) {
+            for (const p of [{ x: 100, y: 200 }, { x: 500, y: 260 }, { x: 900, y: 330 }, { x: 500, y: 90 }]) {
+                const first = placeLifted(BUSY, id, p, 3, COL, GAP, MOVABLE.indexOf(id));
+                const again = placeLifted(BUSY, id, p, 3, COL, GAP, first);
+                expect(again, `${id} at ${p.x}, ${p.y}`).toBe(first);
+                expect(placeLifted(BUSY, id, p, 3, COL, GAP, again)).toBe(first);
+            }
+        }
+    });
+
+    it('a tie goes to the place nearest the current one, then the smaller', () => {
+        // One column, the lifted d 300 px tall: at y 250 its box holds the pointer at places 0, 1 and 2 (0–300, 116–416, 232–532).
+        const items = stack(100, 100, 100, 300);
+        const p = { x: 50, y: 250 };
+        expect([0, 1, 2].every(k => inside(p, boxAt(items, 'd', k, 1, 300, 16)))).toBe(true);
+        expect(placeLifted(items, 'd', p, 1, 300, 16, 3)).toBe(2);
+        expect(placeLifted(items, 'd', p, 1, 300, 16, 1)).toBe(1);
+        expect(placeLifted(items, 'd', p, 1, 300, 16, 0)).toBe(0);
+        // Equally near the current place on either side (two zero-height cards make three places one box): the smaller.
+        const flat = stack(0, 0, 0, 100);
+        expect(placeLifted(flat, 'd', { x: 50, y: 50 }, 1, 300, 0, 1)).toBe(1);
+        expect(placeLifted(flat, 'd', { x: 50, y: 50 }, 1, 300, 0, 1.5)).toBe(1);
+    });
+
+    it('a card that is not one that moves, or not there, keeps its place', () => {
+        expect(placeLifted(BUSY, 'needs', { x: 10, y: 600 }, 3, COL, GAP, 4)).toBe(4);
+        expect(placeLifted(BUSY, 'nobody', { x: 10, y: 600 }, 3, COL, GAP, 2)).toBe(2);
+    });
+
+    it('placedBoxes: packed cells in px from the first column and the grid top; one column a plain stack', () => {
+        const items: Item[] = [{ id: 'n', height: 80, fullRow: true }, { id: 'x', height: 100 }, { id: 'y', height: 40 }];
+        const packed = placedBoxes(items, 2, 300, 16);
+        expect(packed.get('n')).toEqual({ x: 0, y: 0, width: 616, height: 80 });
+        // Needs you spans ceil((80 + 16) / 4) = 24 rows: the next cards start at row 25, 96 px down.
+        expect(packed.get('x')).toEqual({ x: 0, y: 96, width: 300, height: 100 });
+        expect(packed.get('y')).toEqual({ x: 316, y: 96, width: 300, height: 40 });
+        const plain = placedBoxes(items, 1, 300, 12);
+        expect(plain.get('x')).toEqual({ x: 0, y: 92, width: 300, height: 100 });
+        expect(plain.get('y')).toEqual({ x: 0, y: 204, width: 300, height: 40 });
+    });
+});
+
 describe('settleHeights: a height that keeps turning back stops moving the cards (PR #2748)', () => {
     const report = (was: Readonly<Record<string, PackHeight>>, height: number, now: number) => settleHeights(was, { tips: height }, now);
 
@@ -663,5 +799,81 @@ describe('the cards Arrange folds (DESIGN-home-layout-fable.md §3.2)', () => {
     it("a folded card's line is the catalogue's; a type nobody knows has none", () => {
         expect(cardLine('events')).toBe('Events coming up soon.');
         expect(cardLine('future-card')).toBe('');
+    });
+});
+
+describe('Arrange with a card that arrives among the moving ones (slice K7, review of #3154)', () => {
+    // A Home arranged before Learn something local: Learn arrives after the member's own cards, and Arrange moves it with them.
+    const arranged = (): HomeLayoutV2 => ({ v: 2, cards: ['market', 'beans', 'groups'].map(id => ({ id, type: id })), dismissed: {}, updatedAt: iso(NOW - H) });
+    const among = (l: HomeLayoutV2) => cardOrder(l).filter(c => c.type !== 'needs' && c.type !== 'community');
+    const STAMP = 'new:learn';
+
+    it('↓ on the card above it goes under it: Learn is kept first (on the list, stamped), then the two swap, as drawn', () => {
+        const home = arranged();
+        expect(among(home).map(c => c.id)).toEqual(['market', 'beans', 'groups', 'learn']);
+        const down = moveCard(home, 'groups', 'down', among(home), NOW)!;
+        expect(down).not.toBeNull();
+        expect(ids(down)).toEqual(['market', 'beans', 'learn', 'groups']);
+        expect(Object.keys(down.dismissed)).toEqual([STAMP]);
+        expect(cardOrder(down).map(c => c.id)).toEqual(['needs', 'market', 'beans', 'learn', 'groups', 'community']);
+        // ↑ on Learn from there moves it as any card on the list.
+        expect(ids(moveCard(down, 'learn', 'up', among(down), NOW + 1))).toEqual(['market', 'learn', 'beans', 'groups']);
+    });
+
+    it('a drop into its place lands there, where the preview showed it: Learn kept first and moved up one', () => {
+        const home = arranged();
+        const preview = reorderAmong(among(home), 'market', 3).map(c => c.id);
+        expect(preview).toEqual(['beans', 'groups', 'learn', 'market']);
+        const dropped = moveCardTo(home, 'market', 3, among(home), NOW)!;
+        expect(dropped).not.toBeNull();
+        expect(ids(dropped)).toEqual(preview);
+        expect(Object.keys(dropped.dismissed)).toEqual([STAMP]);
+        expect(cardOrder(dropped).map(c => c.id)).toEqual(['needs', ...preview, 'community']);
+    });
+
+    it("a move that doesn't reach it leaves it arriving, unstamped, after the member's cards", () => {
+        const home = arranged();
+        const up = moveCard(home, 'groups', 'up', among(home), NOW)!;
+        expect(ids(up)).toEqual(['market', 'groups', 'beans']);
+        expect(up.dismissed).toEqual({});
+        expect(cardOrder(up).map(c => c.id)).toEqual(['needs', 'market', 'groups', 'beans', 'learn', 'community']);
+        const dropped = moveCardTo(home, 'market', 2, among(home), NOW)!;
+        expect(ids(dropped)).toEqual(['beans', 'groups', 'market']);
+        expect(dropped.dismissed).toEqual({});
+    });
+
+    it('moves of Learn itself keep it first, as before: ↑, a drag to the top, and ↓ or a drop from where it stands', () => {
+        const home = arranged();
+        const up = moveCard(home, 'learn', 'up', among(home), NOW)!;
+        expect(ids(up)).toEqual(['market', 'beans', 'learn', 'groups']);
+        expect(Object.keys(up.dismissed)).toEqual([STAMP]);
+        expect(ids(moveCardTo(home, 'learn', 0, among(home), NOW))).toEqual(['learn', 'market', 'beans', 'groups']);
+        expect(ids(moveCard(home, 'learn', 'down', among(home), NOW))).toEqual(['market', 'beans', 'groups', 'learn']);
+        expect(ids(moveCardTo(home, 'learn', 3, among(home), NOW))).toEqual(['market', 'beans', 'groups', 'learn']);
+    });
+
+    it('an arriving card Home does not draw (nothing to show) is never kept by a move past its place', () => {
+        const home = arranged();
+        const drawn = among(home).filter(c => c.id !== 'learn');
+        expect(moveCard(home, 'groups', 'down', drawn, NOW)).toBeNull();
+        const dropped = moveCardTo(home, 'market', 2, drawn, NOW)!;
+        expect(ids(dropped)).toEqual(['beans', 'groups', 'market']);
+        expect(dropped.dismissed).toEqual({});
+    });
+});
+
+describe('the gift card\'s Not now and thank-you, kept on the account (credit unlock §2.5)', () => {
+    it('stamps the key with when it was pressed, never earlier than the layout\'s last edit, and keeps the rest', async () => {
+        const { dismissGift } = await import('./home-layout');
+        const before = { v: 2 as const, cards: [], dismissed: { safety: '2026-12-01T00:00:00.000Z' }, updatedAt: '2026-12-04T00:00:00.000Z' };
+        const now = Date.parse('2026-12-05T10:00:00.000Z');
+        const after = dismissGift(before, 'gift-not-now', now);
+        expect(after.dismissed).toEqual({ safety: '2026-12-01T00:00:00.000Z', 'gift-not-now': '2026-12-05T10:00:00.000Z' });
+        expect(after.updatedAt).toBe('2026-12-05T10:00:00.000Z');
+        // A thank-you closed over another screen keeps its own moment; an older one never replaces a newer stamp.
+        const away = dismissGift(after, 'gift-thanked', now + 1000, '2026-12-05T09:00:00.000Z');
+        expect(away.dismissed['gift-thanked']).toBe('2026-12-05T09:00:00.000Z');
+        expect(dismissGift(away, 'gift-thanked', now + 2000, '2026-12-01T00:00:00.000Z').dismissed['gift-thanked']).toBe('2026-12-05T09:00:00.000Z');
+        expect(dismissGift(null, 'gift-not-now', now).dismissed['gift-not-now']).toBe('2026-12-05T10:00:00.000Z');
     });
 });

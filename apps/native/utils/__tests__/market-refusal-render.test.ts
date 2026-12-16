@@ -7,6 +7,7 @@
  * what they are given are stand-ins; the screen and its hooks are real.
  */
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+vi.mock('react-native-keyboard-controller', () => ({ KeyboardAwareScrollView: ({ children }: any) => children, KeyboardAvoidingView: ({ children }: any) => children, KeyboardStickyView: ({ children }: any) => children })); // the real one needs the keyboard library's native side
 import Module from 'node:module';
 import { act, createElement, Fragment } from 'react';
 import { createRoot, type Root } from 'react-dom/client';
@@ -124,6 +125,7 @@ vi.mock('react-native', () => {
         Alert: { alert() {} },
         Linking: { openURL: async (url: string) => { visits.browser.push(url); } },
         DeviceEventEmitter: emitter,
+        AppState: { addEventListener: () => ({ remove() {} }) },
         Keyboard: { addListener: listener, dismiss() {} },
         LayoutAnimation: { configureNext() {}, create: () => ({}), Presets: { easeInEaseOut: {} } },
         useWindowDimensions: () => ({ width: 320, height: 569, scale: 1.5, fontScale: 1.3 }),
@@ -158,6 +160,7 @@ vi.mock('../../services/pillar-sync', () => ({
     syncLandedOnThisCopy: async () => sync.landed,
     PILLAR_SYNC_ENDED: 'pillar_sync_ended',
 }));
+vi.mock('react-native-safe-area-context', () => ({ useSafeAreaInsets: () => ({ top: 24, bottom: 48, left: 0, right: 0 }) }));
 vi.mock('../../app/ThemeContext', async () => {
     const { lightColors } = await import('../../constants/colors');
     return {

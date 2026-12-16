@@ -1,6 +1,6 @@
 import { describe, it, expect } from 'vitest';
 import {
-    fitNeedsYou, needsYouRowOrder, isOwnInviteChange,
+    fitNeedsYou, needsYouRowOrder, needsYouCounts, isOwnInviteChange,
     NEEDS_YOU_PRIORITY, NEEDS_YOU_SLOT, type NeedsYouKind,
 } from '../needs-you';
 
@@ -13,7 +13,8 @@ describe('needs-you core helpers', () => {
     ];
 
     it('NEEDS_YOU_PRIORITY is ordered highest first', () => {
-        expect(NEEDS_YOU_PRIORITY).toEqual(['admin', 'knock', 'deal', 'vote', 'invite', 'message', 'group']);
+        // Local knowledge to check sits after a member's ask; a bill waiting on its payer is beside a deal's.
+        expect(NEEDS_YOU_PRIORITY).toEqual(['admin', 'knock', 'ask', 'learn', 'deal', 'bill', 'vote', 'invite', 'message', 'group']);
         expect(NEEDS_YOU_SLOT).toBe(48);
     });
 
@@ -39,5 +40,20 @@ describe('needs-you core helpers', () => {
         expect(isOwnInviteChange({ type: 'group_member_removed', memberPubkey: 'other' }, ME)).toBe(false);
         expect(isOwnInviteChange(null, ME)).toBe(false);
         expect(isOwnInviteChange({}, null)).toBe(false);
+    });
+});
+
+describe('needsYouCounts: what the bell counts (DESIGN-standing-deals-upfront-amend-fable §2)', () => {
+    it("every line but the payee's live line of a short standing deal, the one deal line that is not amber", () => {
+        expect(needsYouCounts({ kind: 'deal', accent: true })).toBe(true);
+        expect(needsYouCounts({ kind: 'deal', accent: false })).toBe(false);
+        for (const kind of ['message', 'group', 'invite', 'vote'] as NeedsYouKind[]) expect(needsYouCounts({ kind, accent: false })).toBe(true);
+    });
+});
+
+describe('needsYouCounts: a bill (DESIGN-getting-paid-fable §4.4)', () => {
+    it("a bill from someone the payer knows is amber and counted; a stranger's is listed, calm, never counted", () => {
+        expect(needsYouCounts({ kind: 'bill', accent: true })).toBe(true);
+        expect(needsYouCounts({ kind: 'bill', accent: false })).toBe(false);
     });
 });

@@ -1,15 +1,20 @@
 import React, { useState } from 'react';
-import { tierForCredit } from '@beanpool/core';
+import { KNOWLEDGE_TYPE, tierForCredit, isNotifyReach, notifyReachLines } from '@beanpool/core';
 import { ThreatReviewModal, type ThreatItem } from './ThreatReviewModal';
+import { t, tn } from '../../lib/fresh-proof';
+import { FLAG_WORDS as FW, flagHeading } from '../../lib/flag-words';
 import { MemberDetailModal, type MemberNodeRole } from './MemberDetailModal';
 import type { RolesViewer } from './NodeRolesPanel';
 import type { NodeProfile } from '../../lib/profiles';
 import { resolveAvatarUrl } from '../../lib/avatar';
 import { Avatar } from '../common/Avatar';
-import { fetchNodeTreasuries, createNodeTreasury, seedTreasuryOffer, dismissNodeReport, reportSubject, type NodeTreasury, fetchKnownFloorMarks } from '../../lib/node-client';
+import { fetchNodeTreasuries, createNodeTreasury, seedTreasuryOffer, dismissNodeReport, reportSubject, type NodeTreasury, fetchKnownFloorMarks, fetchMemberStanding } from '../../lib/node-client';
 import { FreshProofRequiredError } from '../../lib/fresh-proof';
 import type { KnownFloorException } from './MemberKnownFloorPanel';
 import { ModalBackdrop } from '../common/ModalBackdrop';
+import { LoadMoreRow } from '../../lib/node-data-pages';
+import type { NodeDataCounts } from '../../lib/node-client';
+import { beansFigure, parseBeans, beansRefusalText } from '../../lib/beans';
 import { OfferPhotoPicker } from '../common/OfferPhotoPicker';
 
 export interface MemberItem {
@@ -25,10 +30,10 @@ export interface MemberItem {
     standing?: string;
     role?: string;
     nodeRole?: MemberNodeRole | null;
+    /** The member's granted credit, whole hundredths of a Bean under its old name (server engine members.ts: earned_credit_c). */
     earnedCredit?: number;
-    earned_credit?: number;
-    canVouch?: boolean;
-    isVoucher?: boolean;
+    /** The badge an owner or admin gave them (server engine/badges.ts), or null: recognition only, no credit. */
+    badge?: 'Resident' | 'Steward' | 'Elder' | null;
     canOperate?: boolean;
     can_operate?: boolean;
     isOperator?: boolean;
@@ -85,6 +90,10 @@ export interface NodeDataPayload {
         walSizeBytes?: number;
         [key: string]: unknown;
     };
+    /** The node's counts; `members` and `posts` hold only the pages read so far (lib/node-client fetchNodeData). */
+    counts?: NodeDataCounts;
+    membersNext?: string | null;
+    postsNext?: string | null;
     [key: string]: unknown;
 }
 
@@ -92,15 +101,13 @@ interface MembersModuleProps {
     nodeData: NodeDataPayload | null;
     nodeDataLoading: boolean;
     activeNodeUrl?: string;
-    adminPassword?: string;
-    tfaToken?: string;
+    credential?: string;
     onRefresh: () => void;
     onFreezeUser?: (pubkey: string, freeze: boolean) => Promise<void>;
     /** `code`: an owner's fresh proof, when removing an owner asks it (server ownerRemovalProof). */
     onPruneUser?: (pubkey: string, code?: string) => Promise<void>;
     onPruneBranch?: (pubkey: string, code?: string) => Promise<void>;
     onUpdateTier?: (pubkey: string, tier: 'Newcomer' | 'Resident' | 'Steward' | 'Elder') => Promise<void>;
-    onToggleVoucher?: (pubkey: string, canVouch: boolean) => Promise<void>;
     onToggleOperator?: (pubkey: string, canOperate: boolean) => Promise<void>;
     onGrantNodeRole?: (pubkey: string, role: MemberNodeRole, code?: string) => Promise<void>;
     onRevokeNodeRole?: (pubkey: string, role: MemberNodeRole, code?: string) => Promise<void>;
@@ -206,11 +213,10 @@ export function getMemberTier(m: MemberItem | null | undefined): string {
     if (m.standing && m.standing !== 'Citizen' && m.standing !== 'FROZEN') return m.standing;
     if (m.role && m.role !== 'Citizen') return m.role;
 
-    const earned = typeof m.earnedCredit === 'number' ? m.earnedCredit : (typeof m.earned_credit === 'number' ? m.earned_credit : 0);
+    // Whole hundredths, as the node sends it and as core's thresholds count (TIER_LEVELS: 1,400 Beans is 140000).
+    const earned = typeof m.earnedCredit === 'number' ? m.earnedCredit : 0;
     const byCredit = tierForCredit(earned).name;   // the node's own thresholds (@beanpool/core)
     if (byCredit !== 'Newcomer') return byCredit;
-
-    if (m.canVouch || m.isVoucher) return 'Elder';
 
     return 'Citizen';
 }
@@ -219,14 +225,12 @@ export function MembersModule({
     nodeData,
     nodeDataLoading,
     activeNodeUrl,
-    adminPassword,
-    tfaToken,
+    credential,
     onRefresh,
     onFreezeUser,
     onPruneUser,
     onPruneBranch,
     onUpdateTier,
-    onToggleVoucher,
     onToggleOperator,
     onGrantNodeRole,
     onRevokeNodeRole,
@@ -244,7 +248,6 @@ export function MembersModule({
     const [selectedTierValue, setSelectedTierValue] = useState<'Newcomer' | 'Resident' | 'Steward' | 'Elder'>('Resident');
     const [isUpdatingTier, setIsUpdatingTier] = useState(false);
     const [frozenPubkeys, setFrozenPubkeys] = useState<Set<string>>(new Set());
-    const [customVouchers, setCustomVouchers] = useState<Set<string>>(new Set());
     const [customOperators, setCustomOperators] = useState<Set<string>>(new Set());
 
     const [treasuries, setTreasuries] = useState<NodeTreasury[]>([]);
@@ -269,9 +272,9 @@ export function MembersModule({
         let mounted = true;
         setKnownFloorMarks({});
         if (!activeNodeUrl) return;
-        void fetchKnownFloorMarks(activeNodeUrl, adminPassword, tfaToken).then((marks) => { if (mounted) setKnownFloorMarks(marks); });
+        void fetchKnownFloorMarks(activeNodeUrl, credential).then((marks) => { if (mounted) setKnownFloorMarks(marks); });
         return () => { mounted = false; };
-    }, [activeNodeUrl, adminPassword, tfaToken]);
+    }, [activeNodeUrl, credential]);
     const onKnownFloorChanged = React.useCallback((pk: string, exception: KnownFloorException | null) => {
         setKnownFloorMarks((prev) => {
             const next = { ...prev };
@@ -283,10 +286,10 @@ export function MembersModule({
     const reloadTreasuries = React.useCallback(async () => {
         if (!activeNodeUrl) return;
         try {
-            const list = await fetchNodeTreasuries(activeNodeUrl, adminPassword, tfaToken);
+            const list = await fetchNodeTreasuries(activeNodeUrl, credential);
             setTreasuries(list);
         } catch {}
-    }, [activeNodeUrl, adminPassword, tfaToken]);
+    }, [activeNodeUrl, credential]);
 
     React.useEffect(() => {
         reloadTreasuries();
@@ -295,7 +298,7 @@ export function MembersModule({
     const handlePruneMember = async (pubkey: string, code?: string) => {
         if (!onPruneUser) return;
         try {
-            await onPruneUser(pubkey, ...(code ? [code] : []));
+            await onPruneUser(pubkey, code);
             onRefresh();
             setSelectedMember(null);
         } catch (e: unknown) {
@@ -318,7 +321,7 @@ export function MembersModule({
             onRefresh();
         } catch (e: unknown) {
             const msg = e instanceof Error ? e.message : String(e);
-            alert(msg || 'Failed to update member tier');
+            alert(msg || 'The badge was not saved.');
         } finally {
             setIsUpdatingTier(false);
         }
@@ -334,14 +337,6 @@ export function MembersModule({
             );
             setFrozenPubkeys(serverFrozen);
 
-            const serverVouchers = new Set<string>(
-                nodeData.members
-                    .filter((m: MemberItem) => m.canVouch || m.isVoucher)
-                    .map((m: MemberItem) => m.publicKey || m.pubkey)
-                    .filter((pk): pk is string => Boolean(pk))
-            );
-            setCustomVouchers(serverVouchers);
-
             const serverOperators = new Set<string>(
                 nodeData.members
                     .filter((m: MemberItem) => m.canOperate || m.isOperator || m.can_operate)
@@ -352,69 +347,46 @@ export function MembersModule({
         }
     }, [nodeData]);
 
+    // Each member the window sends, one at a time; only those the node froze show as frozen. A refusal (the node's own
+    // words: your own account, an owner, the phone's unlock again) is thrown back to the window, which shows it and stays
+    // open, after the rest have been tried (Marty, 14 Nov 2026).
     const handleFreezePubkeys = async (pubkeys: string[]) => {
-        setFrozenPubkeys((prev) => {
-            const next = new Set(prev);
-            pubkeys.forEach((p) => next.add(p));
-            return next;
-        });
-        if (onFreezeUser) {
-            for (const p of pubkeys) {
-                try {
-                    await onFreezeUser(p, true);
-                } catch {}
-            }
-            onRefresh();
+        if (!onFreezeUser) {
+            setFrozenPubkeys((prev) => new Set([...prev, ...pubkeys]));
+            return;
         }
+        const froze: string[] = [];
+        let refused: unknown = null;
+        for (const p of pubkeys) {
+            try {
+                await onFreezeUser(p, true);
+                froze.push(p);
+            } catch (e) {
+                refused = refused ?? e;
+            }
+        }
+        setFrozenPubkeys((prev) => new Set([...prev, ...froze]));
+        onRefresh();
+        if (refused) throw refused;
     };
 
-    const handleToggleFreezeMember = async (pubkey: string) => {
-        const isCurrentlyFrozen = Array.from(frozenPubkeys).some(
-            (f) => f === pubkey || (pubkey && f && (pubkey.startsWith(f) || f.startsWith(pubkey)))
-        );
+    // The member panel's Freeze / Unfreeze: asks the node, then reads the member's freeze back from it and shows that, never
+    // a guess (Marty, 14 Nov 2026: four presses each froze on the node while the panel showed none). A refusal (the node's
+    // own words: your own account, an owner, the phone's unlock again) is thrown to the panel, which shows it, and nothing
+    // here changes (the deciding review of #3121: a refused freeze showed as "Frozen"). Answers the freeze the node holds
+    // now, or null when it could not be read back (the refresh then shows it).
+    const handleToggleFreezeMember = async (pubkey: string, freeze: boolean): Promise<boolean | null> => {
+        if (!onFreezeUser) throw new Error('Freeze is not available here.');
+        await onFreezeUser(pubkey, freeze);
+        const standing = activeNodeUrl ? await fetchMemberStanding(activeNodeUrl, pubkey, credential).catch(() => null) : null;
+        onRefresh();
+        if (!standing) return null;
         setFrozenPubkeys((prev) => {
-            const next = new Set(prev);
-            const matches = Array.from(next).filter(
-                (f) => f === pubkey || (pubkey && f && (pubkey.startsWith(f) || f.startsWith(pubkey)))
-            );
-            if (matches.length > 0) {
-                matches.forEach((m) => next.delete(m));
-            } else {
-                next.add(pubkey);
-            }
+            const next = new Set(Array.from(prev).filter((f) => f !== pubkey));
+            if (standing.creditFrozen) next.add(pubkey);
             return next;
         });
-        if (onFreezeUser) {
-            try {
-                await onFreezeUser(pubkey, !isCurrentlyFrozen);
-                onRefresh();
-            } catch {}
-        }
-    };
-
-    const handleToggleVouchMember = async (pubkey: string, isCurrentlyVoucher: boolean) => {
-        const nextState = !isCurrentlyVoucher;
-        setCustomVouchers((prev) => {
-            const next = new Set(prev);
-            const matches = Array.from(next).filter(
-                (v) => v === pubkey || (pubkey && v && (pubkey.startsWith(v) || v.startsWith(pubkey)))
-            );
-            if (nextState) {
-                next.add(pubkey);
-            } else {
-                matches.forEach((m) => next.delete(m));
-            }
-            return next;
-        });
-        if (onToggleVoucher) {
-            try {
-                await onToggleVoucher(pubkey, nextState);
-                onRefresh();
-            } catch (e: unknown) {
-                const msg = e instanceof Error ? e.message : String(e);
-                alert(msg || 'Failed to update voucher status on server');
-            }
-        }
+        return standing.creditFrozen;
     };
 
     const handleToggleOperatorMember = async (pubkey: string, isCurrentlyOperator: boolean) => {
@@ -451,7 +423,10 @@ export function MembersModule({
                 : 'data:image/svg+xml,' + encodeURIComponent(
                     `<svg xmlns="http://www.w3.org/2000/svg" width="80" height="80"><rect width="80" height="80" rx="40" fill="#fbbf24"/><text x="40" y="54" font-size="42" text-anchor="middle">${newTreasuryAvatar || '🏛️'}</text></svg>`
                 );
-            await createNodeTreasury(activeNodeUrl, { name: newTreasuryName.trim(), avatar: avatarSvg, creditLine: Number(newTreasuryCredit) || 0 }, adminPassword, tfaToken);
+            // The credit line as typed, in Beans, to whole hundredths: the node takes `creditLine_c` (none typed: 0).
+            const line = newTreasuryCredit.trim() ? parseBeans(newTreasuryCredit) : { ok: true as const, value: 0 };
+            if (!line.ok) throw new Error(`Deficit credit line: ${beansRefusalText(line.refusal)}`);
+            await createNodeTreasury(activeNodeUrl, { name: newTreasuryName.trim(), avatar: avatarSvg, creditLine_c: line.value }, credential);
             setShowCreateTreasuryModal(false);
             setNewTreasuryName('');
             reloadTreasuries();
@@ -469,14 +444,17 @@ export function MembersModule({
         if (offerPhotos.length === 0) return;
         setSeedingOffer(true);
         try {
+            // The price as typed, in Beans, to whole hundredths: the node takes `price_c` (12 Beans is 1200).
+            const price = parseBeans(offerCredits);
+            if (!price.ok) throw new Error(`Price: ${beansRefusalText(price.refusal)}`);
             await seedTreasuryOffer(activeNodeUrl, offerTreasury.publicKey, {
                 title: offerTitle.trim(),
                 category: offerCategory,
-                credits: Number(offerCredits) || 0,
+                price_c: price.value,
                 photos: offerPhotos,
                 description: offerDescription.trim(),
                 repeatable: true
-            }, adminPassword, tfaToken);
+            }, credential);
             setOfferTreasury(null);
             setOfferTitle('');
             setOfferDescription('');
@@ -515,9 +493,12 @@ export function MembersModule({
     };
 
     const members = nodeData?.members || [];
+    // Every owner on the node, not only those on the pages read so far: removing the last one is refused by this count.
+    const countedOwners = nodeData?.counts?.owners;
     const ownerCount = React.useMemo(() => {
+        if (typeof countedOwners === 'number') return countedOwners;
         return members.filter((m) => (m.nodeRole || (m as any).role) === 'owner').length;
-    }, [members]);
+    }, [members, countedOwners]);
     const profiles = nodeData?.profiles || [];
     const posts = nodeData?.posts || [];
 
@@ -552,7 +533,9 @@ export function MembersModule({
         return name.includes(term) || pub.includes(term);
     });
 
+    const countedPlatforms = nodeData?.counts?.platforms;
     const platformTallies = React.useMemo(() => {
+        if (countedPlatforms) return { ios: countedPlatforms.ios, android: countedPlatforms.android, pwa: countedPlatforms.web, unknown: countedPlatforms.unknown };
         let ios = 0;
         let android = 0;
         let pwa = 0;
@@ -567,7 +550,13 @@ export function MembersModule({
         });
 
         return { ios, android, pwa, unknown };
-    }, [members]);
+    }, [members, countedPlatforms]);
+
+    // The owner's count (notifications N6): members a phone can notify, of how many, as the node counted them (core's
+    // notifyReachCount). A count only, never a list of names. A node from before it sends none, and then nothing shows:
+    // the pages read so far are not every member, so the screen never counts it itself.
+    const countedNotify = nodeData?.counts?.notify;
+    const notifyLines = isNotifyReach(countedNotify) ? notifyReachLines(countedNotify, { t, tn }) : null;
 
     return (
         <div className="bg-nature-900/80 border border-nature-800 rounded-2xl p-6 space-y-6 shadow-xl font-sans animate-fade-in">
@@ -630,7 +619,7 @@ export function MembersModule({
                                     <div className="min-w-0">
                                         <div className="font-bold text-white text-xs truncate">{t.name}</div>
                                         <div className="text-[11px] text-nature-400 font-mono">
-                                            {t.balance} 🫘 · Limit: {t.creditLine} 🫘 · {t.liveOffers} offer(s)
+                                            {beansFigure(t.balance_c)} 🫘 · Limit: {beansFigure(t.creditLine_c)} 🫘 · {t.liveOffers} offer(s)
                                         </div>
                                     </div>
                                 </div>
@@ -666,15 +655,15 @@ export function MembersModule({
 
                     <div className="space-y-2 text-xs">
                         {flags.map((flag: SecurityFlagItem, idx: number) => (
-                            <div key={idx} className="p-3 bg-nature-950/80 border border-red-900/60 rounded-xl flex items-start justify-between gap-3">
-                                <div className="space-y-1 min-w-0 break-words">
-                                    <div className="flex items-center gap-2">
+                            <div key={idx} className="p-3 bg-nature-950/80 border border-red-900/60 rounded-xl flex flex-wrap items-start justify-between gap-3">
+                                <div className="space-y-1 min-w-0 break-words flex-1 basis-40">
+                                    <div className="flex flex-wrap items-center gap-2">
                                         <span className={`px-1.5 py-0.5 rounded text-[9px] font-bold uppercase font-mono ${
                                             flag.severity === 'critical' ? 'bg-bp-danger-fill text-bp-danger-on' : 'bg-bp-gold-fill text-bp-gold-on'
                                         }`}>
                                             {flag.severity || 'ALERT'}
                                         </span>
-                                        <span className="font-mono font-bold text-red-300 uppercase">{flag.type}</span>
+                                        <span className="font-bold text-red-300">{flagHeading(flag)}</span>
                                     </div>
                                     <p className="text-nature-200 m-0">{flag.description}</p>
                                 </div>
@@ -682,7 +671,7 @@ export function MembersModule({
                                     onClick={() => setActiveThreat(flag)}
                                     className="px-3 py-1 rounded-lg bg-bp-chip-danger-tint hover:opacity-90 text-bp-chip-danger-ink text-[11px] font-bold transition-all border border-red-800 shrink-0"
                                 >
-                                    Review Threat
+                                    {t(FW.reviewButton)}
                                 </button>
                             </div>
                         ))}
@@ -719,10 +708,10 @@ export function MembersModule({
             {nodeData ? (
                 <div className="space-y-6">
                     {/* Stat Badges */}
-                    <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3.5 text-xs">
+                    <div className="grid grid-cols-2 lg:grid-cols-4 gap-3.5 text-xs">
                         <div className="bg-nature-950/60 border border-nature-800/80 p-4 rounded-xl space-y-1">
                             <span className="text-nature-400 block font-extrabold uppercase text-[10px] tracking-wider">Total Members</span>
-                            <span className="text-2xl font-black text-white font-mono">{members.length}</span>
+                            <span className="text-2xl font-black text-white font-mono">{nodeData?.counts?.members ?? members.length}</span>
                         </div>
                         <div className="bg-nature-950/60 border border-nature-800/80 p-4 rounded-xl space-y-1">
                             <span className="text-nature-400 block font-extrabold uppercase text-[10px] tracking-wider">Device Platforms</span>
@@ -739,19 +728,9 @@ export function MembersModule({
                             </div>
                         </div>
                         <div className="bg-nature-950/60 border border-nature-800/80 p-4 rounded-xl space-y-1">
-                            <span className="text-nature-400 block font-extrabold uppercase text-[10px] tracking-wider">Active Vouchers</span>
-                            <span className="text-2xl font-black text-emerald-400 font-mono">
-                                {members.filter((m: MemberItem) => {
-                                    const pk = m.publicKey || m.pubkey || '';
-                                    const frozen = Array.from(frozenPubkeys).some(f => pk === f || (pk && f && (pk.startsWith(f) || f.startsWith(pk))));
-                                    if (frozen) return false;
-                                    return m.canVouch || Array.from(customVouchers).some(v => pk === v || (pk && v && (pk.startsWith(v) || v.startsWith(pk))));
-                                }).length}
-                            </span>
-                        </div>
-                        <div className="bg-nature-950/60 border border-nature-800/80 p-4 rounded-xl space-y-1">
                             <span className="text-nature-400 block font-extrabold uppercase text-[10px] tracking-wider">Active Listings</span>
-                            <span className="text-2xl font-black text-sky-400 font-mono">{posts.length}</span>
+                            {/* Pages of Local knowledge are in the posts list (Learn K9) but are never listings. */}
+                            <span className="text-2xl font-black text-sky-400 font-mono">{posts.filter((p) => (p as { type?: unknown } | null)?.type !== KNOWLEDGE_TYPE).length}{nodeData?.postsNext ? '+' : ''}</span>
                         </div>
                         <div className="bg-nature-950/60 border border-nature-800/80 p-4 rounded-xl space-y-1">
                             <span className="text-nature-400 block font-extrabold uppercase text-[10px] tracking-wider">Community Standing</span>
@@ -760,6 +739,14 @@ export function MembersModule({
                             </span>
                         </div>
                     </div>
+
+                    {/* The owner's count, beside the totals: information only, no warning and no action. */}
+                    {notifyLines && (
+                        <div data-testid="notify-reach" className="bg-nature-950/60 border border-nature-800/80 p-4 rounded-xl space-y-1 text-xs">
+                            <p className="m-0 font-bold text-white">{notifyLines.headline}</p>
+                            {notifyLines.others && <p className="m-0 text-nature-300 leading-relaxed">{notifyLines.others}</p>}
+                        </div>
+                    )}
 
                     {/* Member Roster Table */}
                     <div className="space-y-3">
@@ -776,13 +763,13 @@ export function MembersModule({
                             />
                         </div>
 
+                        <LoadMoreRow kind="members" searching={!!searchTerm.trim()} />
                         {filteredMembers.length > 0 ? (
                             <div className="bg-nature-950/80 border border-nature-800 rounded-xl overflow-hidden text-xs">
                                 <div className="hidden md:grid grid-cols-12 bg-nature-900/90 p-3 text-nature-400 font-bold border-b border-nature-800">
-                                    <div className="col-span-4">Member Identity</div>
+                                    <div className="col-span-5">Member Identity</div>
                                     <div className="col-span-3">Standing / Tier</div>
-                                    <div className="col-span-2">Can Vouch</div>
-                                    <div className="col-span-1">Operator</div>
+                                    <div className="col-span-2">Operator</div>
                                     <div className="col-span-2 text-right">Actions</div>
                                 </div>
                                 <div className="divide-y divide-nature-800/60">
@@ -816,7 +803,7 @@ export function MembersModule({
                                                         : 'hover:bg-nature-900/60'
                                                 }`}
                                             >
-                                                <div className="w-full md:w-auto min-w-0 col-span-4 flex items-center gap-2.5">
+                                                <div className="w-full md:w-auto min-w-0 col-span-5 flex items-center gap-2.5">
                                                     <Avatar
                                                         src={getMemberRawAvatar(m, profilesMap)}
                                                         alt={displayName}
@@ -830,13 +817,21 @@ export function MembersModule({
                                                     <div className="min-w-0">
                                                         <div className="font-bold text-white truncate flex items-center gap-1.5 group-hover:text-bp-ink-terra transition-colors">
                                                             <span>{displayName}</span>
+                                                            {m.status === 'disabled' && (
+                                                                <span
+                                                                    data-testid="member-paused-mark"
+                                                                    className="px-1.5 py-0.5 rounded text-[9px] font-bold border shrink-0 bg-nature-900 text-nature-300 border-nature-700"
+                                                                >
+                                                                    {typeof m.retiredAt === 'string' ? 'Retired (empty duplicate)' : 'Suspended'}
+                                                                </span>
+                                                            )}
                                                             {knownFloorMarks[pubkey] && (
                                                                 <span
                                                                     data-testid="known-floor-mark"
                                                                     className="px-1.5 py-0.5 rounded text-[9px] font-bold border shrink-0 bg-amber-950/80 text-amber-200 border-amber-800/80"
                                                                     title="An admin changed this member's known floor"
                                                                 >
-                                                                    {knownFloorMarks[pubkey].frozen ? 'Known floor frozen' : `Known floor ${(knownFloorMarks[pubkey].amount ?? 0).toLocaleString('en')}`}
+                                                                    {knownFloorMarks[pubkey].frozen ? 'Known floor frozen' : `Known floor ${beansFigure(knownFloorMarks[pubkey].amount_c)}`}
                                                                 </span>
                                                             )}
                                                             {m.platform && m.platform !== 'unknown' && (
@@ -886,51 +881,18 @@ export function MembersModule({
                                                             onClick={(e) => {
                                                                 e.stopPropagation();
                                                                 setTierEditMember(m);
-                                                                const currentTier = getMemberTier(m);
-                                                                const valid = (['Newcomer', 'Resident', 'Steward', 'Elder'] as const).find(
-                                                                    (t) => t.toLowerCase() === currentTier.toLowerCase()
-                                                                );
-                                                                setSelectedTierValue(valid || 'Elder');
+                                                                // The badge they hold now; Newcomer for none.
+                                                                setSelectedTierValue(m.badge ?? 'Newcomer');
                                                             }}
-                                                            title="Click to upgrade or edit member standing tier"
+                                                            title="Give or take back a badge (recognition only: no credit)"
                                                             className="px-2.5 py-1 rounded bg-nature-900 hover:bg-nature-800 text-amber-400 hover:text-amber-300 font-bold text-xs border border-nature-800 transition-all hover:scale-105 flex items-center gap-1.5 cursor-pointer shadow-sm"
                                                         >
                                                             <span>{getMemberTier(m)}</span>
-                                                            <span className="text-[10px] text-nature-400 hover:text-white">✏️ Upgrade</span>
+                                                            <span className="text-[10px] text-nature-400 hover:text-white">✏️ Badge</span>
                                                         </button>
                                                     )}
                                                 </div>
-                                                <div className="col-span-2">
-                                                    {isMemberFrozen ? (
-                                                        <span className="px-2 py-0.5 rounded-md bg-red-950 text-red-400 text-[10px] font-bold border border-red-900">
-                                                            REVOKED
-                                                        </span>
-                                                    ) : (m.canVouch || Array.from(customVouchers).some(v => pubkey === v || (pubkey && v && (pubkey.startsWith(v) || v.startsWith(pubkey))))) ? (
-                                                        <button
-                                                            onClick={(e) => {
-                                                                e.stopPropagation();
-                                                                handleToggleVouchMember(pubkey, true);
-                                                            }}
-                                                            title="Click to toggle voucher authority"
-                                                            className="px-2 py-0.5 rounded-md bg-bp-chip-ok-tint hover:opacity-90 text-bp-chip-ok-ink text-[10px] font-bold border border-emerald-800/60 transition-all hover:scale-105"
-                                                        >
-                                                            🛡️ VOUCHER
-                                                        </button>
-                                                    ) : (
-                                                        <button
-                                                            onClick={(e) => {
-                                                                e.stopPropagation();
-                                                                handleToggleVouchMember(pubkey, false);
-                                                            }}
-                                                            title="Click to nominate / grant voucher authority"
-                                                            className="px-2 py-0.5 rounded-md bg-nature-900 hover:bg-nature-800 text-nature-400 hover:text-emerald-300 text-[10px] font-semibold border border-nature-800 transition-all hover:scale-105 flex items-center gap-1"
-                                                        >
-                                                            <span>STANDARD</span>
-                                                            <span className="text-[9px] opacity-60">+ Nominate</span>
-                                                        </button>
-                                                    )}
-                                                </div>
-                                                <div className="col-span-1 flex items-center">
+                                                <div className="col-span-2 flex items-center">
                                                     {isMemberOperator ? (
                                                         <button
                                                             onClick={(e) => {
@@ -960,7 +922,8 @@ export function MembersModule({
                                                         <button
                                                             onClick={(e) => {
                                                                 e.stopPropagation();
-                                                                handleToggleFreezeMember(pubkey);
+                                                                // The node's words when it refuses; the row then shows what the node holds.
+                                                                handleToggleFreezeMember(pubkey, false).catch((err: unknown) => alert(err instanceof Error ? err.message : String(err)));
                                                             }}
                                                             className="px-2.5 py-1 rounded bg-bp-commit-fill hover:bg-bp-commit-hover text-bp-commit-on text-[10px] font-sans font-bold transition-all border border-bp-commit-fill shrink-0"
                                                         >
@@ -1006,7 +969,7 @@ export function MembersModule({
                 <div className="p-12 text-center text-nature-400 text-xs">
                     {nodeDataLoading
                         ? 'Fetching node member roster from target API...'
-                        : 'Authenticate with Admin Password to view node member standing and trust calculations.'}
+                        : 'Sign in to view node member standing and trust calculations.'}
                 </div>
             )}
 
@@ -1019,11 +982,12 @@ export function MembersModule({
                     onClose={() => setActiveThreat(null)}
                     onDismiss={handleDismissThreat}
                     onDismissReport={activeNodeUrl ? async (threat) => {
-                        await dismissNodeReport(activeNodeUrl, String(threat.id), adminPassword, tfaToken);
+                        await dismissNodeReport(activeNodeUrl, String(threat.id), credential);
                         onRefresh();
                     } : undefined}
                     onFreezePubkeys={handleFreezePubkeys}
                     onInspectMember={(m) => setSelectedMember(m as MemberItem)}
+                    viewer={rolesViewer}
                 />
             )}
 
@@ -1040,13 +1004,6 @@ export function MembersModule({
                         selectedMember.standing === 'FROZEN' ||
                         (selectedMember.publicKey || selectedMember.pubkey || '').startsWith('frozen-')
                     }
-                    isVoucher={
-                        selectedMember.canVouch ||
-                        Array.from(customVouchers).some((v) => {
-                            const pk = selectedMember.publicKey || selectedMember.pubkey || '';
-                            return pk === v || (pk && v && (pk.startsWith(v) || v.startsWith(pk)));
-                        })
-                    }
                     isOperator={
                         selectedMember.canOperate ||
                         selectedMember.can_operate ||
@@ -1057,7 +1014,6 @@ export function MembersModule({
                         })
                     }
                     onToggleFreeze={handleToggleFreezeMember}
-                    onToggleVouch={(pk, isV) => handleToggleVouchMember(pk, isV)}
                     onToggleOperator={(pk, isOp) => handleToggleOperatorMember(pk, isOp)}
                     onGrantNodeRole={onGrantNodeRole}
                     onRevokeNodeRole={onRevokeNodeRole}
@@ -1065,10 +1021,8 @@ export function MembersModule({
                     viewerRole={effectiveViewerRole}
                     ownerCount={ownerCount}
                     members={members}
-                    accounts={nodeData?.accounts}
                     nodeUrl={activeNodeUrl}
-                    adminPassword={adminPassword}
-                    tfaToken={tfaToken}
+                    credential={credential}
                     onRekeySuccess={() => {
                         // Refresh data in background without unmounting modal while user reviews confirmation
                         onRefresh?.();
@@ -1091,9 +1045,9 @@ export function MembersModule({
                     <div className="m-auto bg-nature-900 border border-nature-800 rounded-3xl p-6 max-w-md w-full space-y-5 text-left shadow-2xl">
                         <div className="flex items-center justify-between gap-3 lg:gap-0 border-b border-nature-800 pb-3">
                             <div className="min-w-0 flex-1">
-                                <h3 className="text-base font-bold text-white m-0">🌟 Upgrade Member Standing Tier</h3>
+                                <h3 className="text-base font-bold text-white m-0">🌟 Give a badge</h3>
                                 <p className="text-xs text-nature-400 m-0 mt-0.5">
-                                    Assign tier badge & granted credit floor for <code className="text-bp-ink-terra font-bold break-all">{getMemberDisplayName(tierEditMember, profilesMap)}</code>
+                                    A badge for <code className="text-bp-ink-terra font-bold break-all">{getMemberDisplayName(tierEditMember, profilesMap)}</code>. Recognition only: a badge gives no credit. They are told.
                                 </p>
                             </div>
                             <button
@@ -1107,13 +1061,13 @@ export function MembersModule({
 
                         <div className="space-y-3 text-xs">
                             <div>
-                                <label className="block text-nature-300 font-semibold mb-2">Select Standing / Tier Badge:</label>
+                                <label className="block text-nature-300 font-semibold mb-2">Badge:</label>
                                 <div className="space-y-2">
                                     {[
-                                        { id: 'Newcomer', name: '🌱 NEWCOMER', desc: 'Entry floor (0 granted credit limit)' },
-                                        { id: 'Resident', name: '🏠 RESIDENT', desc: '-200 granted credit floor (verified community member)' },
-                                        { id: 'Steward', name: '🏛️ STEWARD', desc: '-600 granted credit floor (active steward & voucher)' },
-                                        { id: 'Elder', name: '⛰️ ELDER', desc: '-1400 granted credit floor (founding governance tier)' },
+                                        { id: 'Newcomer', name: '🌱 NEWCOMER', desc: 'No badge: they show the level their own trades give them' },
+                                        { id: 'Resident', name: '🏠 RESIDENT', desc: 'Recognition only: no credit' },
+                                        { id: 'Steward', name: '🏛️ STEWARD', desc: 'Recognition only: no credit' },
+                                        { id: 'Elder', name: '⛰️ ELDER', desc: 'Recognition only: no credit' },
                                     ].map((t) => (
                                         <label
                                             key={t.id}
@@ -1154,7 +1108,7 @@ export function MembersModule({
                                 className="px-5 py-2 rounded-xl bg-bp-cta-fill hover:bg-bp-cta-hover disabled:opacity-50 font-bold text-bp-cta-on text-xs transition-all shadow-md flex items-center gap-2"
                             >
                                 {isUpdatingTier && <span className="animate-spin">🔄</span>}
-                                <span>{isUpdatingTier ? 'Applying Upgrade...' : 'Apply Tier Upgrade'}</span>
+                                <span>{isUpdatingTier ? 'Saving…' : 'Save badge'}</span>
                             </button>
                         </div>
                     </div>
@@ -1195,6 +1149,7 @@ export function MembersModule({
                                 <label className="block text-nature-300 font-semibold mb-1">Deficit Credit Line (Beans):</label>
                                 <input
                                     type="number"
+                                    step="0.01"
                                     placeholder="200"
                                     value={newTreasuryCredit}
                                     onChange={(e) => setNewTreasuryCredit(e.target.value)}
@@ -1256,6 +1211,7 @@ export function MembersModule({
                                 <label className="block text-nature-300 font-semibold mb-1">Price (Beans):</label>
                                 <input
                                     type="number"
+                                    step="0.01"
                                     placeholder="12"
                                     value={offerCredits}
                                     onChange={(e) => setOfferCredits(e.target.value)}

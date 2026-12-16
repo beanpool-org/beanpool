@@ -26,7 +26,7 @@
  *   workingOff {key, beans, owed}  a member holding `beans`, confirmed by an admin to work off an `owed`-Bean debt left on
  *                               their names-list entry (fixture rows, as test-names-debts-http's); answers the debt's id
  *   receive {key, beans}        a direct payment to the member (transfer()), whose after-commit hook runs the repayment sweep
- *   debt {key, debtId}          the member's balance and the debt record (repaid, status, how it was settled)
+ *   debt {key, debtId}          the member's balance_c and the debt record (repaid_c, status, how it was settled), in hundredths
  *   members {members}           member rows (each {key, callsign}, joined 30 days ago), as workingOff writes one: for the
  *                               phone's group chat e2e (utils/__tests__/group-chat-e2e.test.ts)
  *   groupRows {groupId, keys}   active group_members rows written straight in, with no epoch: members a node let in
@@ -49,6 +49,11 @@
  *   directory {url, name}       one community in the mirrored directory (engine/directory-cache.ts), as a mirror run writes it
  *   requests                    every request this node has received, `METHOD /path?query`, in order: what a test holds
  *                               against the requests the phone made, so a call from another node would show
+ * For apps/native/utils/__tests__/outside-chat-e2e.test.ts (messages across communities X3), two of these, each a community
+ * with its own names (BEANPOOL_ADDRESSES) and, with PHONE_DOOR_NODE_KEY=1, its own node key, written before it starts:
+ *   peer {home, port}           the community at `home` answers on this machine's `port`: its key document and its mailbox
+ *                               are reached there, through the server suites' own hooks (BEANPOOL_SSRF_TEST_HOOK=1, which
+ *                               nothing in production sets), as test-relay-mail reaches its other community
  *   quit                        exit
  */
 
@@ -107,6 +112,24 @@ async function main(): Promise<void> {
         if (event === 'request') requests.push(`${String(args[0]?.method)} ${String(args[0]?.url)}`);
         return (emit as (...sent: unknown[]) => boolean).call(this, event, ...args);
     } as typeof emit;
+
+    // A node key of its own (data/libp2p_key, which the libp2p node would make at a real start): the key it signs its
+    // requests to other communities with (engine/node-key.ts).
+    if (process.env.PHONE_DOOR_NODE_KEY === '1') {
+        const fs = await import('node:fs');
+        const path = await import('node:path');
+        const { generateKeyPair, privateKeyToProtobuf } = await import('@libp2p/crypto/keys');
+        const file = path.join(process.env.BEANPOOL_DATA_DIR || path.join(process.cwd(), 'data'), 'libp2p_key');
+        if (!fs.existsSync(file)) fs.writeFileSync(file, privateKeyToProtobuf(await generateKeyPair('Ed25519')));
+    }
+    // Other communities on this machine, by home: what `peer` names. Their key documents and mailboxes are reached at their port.
+    const peers = new Map<string, number>();
+    const onPeer = (url: string): string => {
+        const u = new URL(url);
+        const port = peers.get(u.host);
+        if (!port) throw new Error(`phone-door-test-harness: no community ${u.host} on this machine`);
+        return `https://127.0.0.1:${port}${u.pathname}${u.search}`;
+    };
 
     await initTls();
     initStateEngine();
@@ -171,13 +194,13 @@ async function main(): Promise<void> {
             const hex = (n: number) => crypto.randomBytes(n).toString('hex');
             db.prepare(`INSERT INTO members (public_key, callsign, joined_at, invited_by, invite_code, status) VALUES (?, ?, ?, 'genesis', 'TEST', 'active')`)
                 .run(pk, `Working ${pk.slice(0, 4)}`, new Date(Date.now() - 30 * 86_400_000).toISOString());
-            db.prepare('INSERT OR IGNORE INTO accounts (public_key, balance, last_demurrage_epoch) VALUES (?, 0, 0)').run(pk);
+            db.prepare('INSERT OR IGNORE INTO accounts (public_key, balance_c, last_demurrage_epoch) VALUES (?, 0, 0)').run(pk);
             if (Number(beans) > 0) transfer('genesis', pk, Number(beans), 'seed', 'direct', true);
             const entry = hex(16);
             const debtId = hex(16);
             db.prepare('INSERT INTO names_entries (id, ciphertext, key_id, created_by) VALUES (?, ?, ?, ?)').run(entry, 'sealed:' + hex(24), hex(32), 'fixture');
             db.prepare('INSERT INTO confirmations (id, member_pubkey, entry_id, confirmed_by, needs_second) VALUES (?, ?, ?, ?, 0)').run(hex(16), pk, entry, 'fixture');
-            db.prepare(`INSERT INTO names_debts (id, entry_id, amount, reason, removed_at, repaying_pubkey) VALUES (?, ?, ?, 'account_deleted', ?, ?)`)
+            db.prepare(`INSERT INTO names_debts (id, entry_id, amount_c, reason, removed_at, repaying_pubkey) VALUES (?, ?, ?, 'account_deleted', ?, ?)`)
                 .run(debtId, entry, Number(owed), new Date().toISOString(), pk);
             return debtId;
         },
@@ -186,8 +209,8 @@ async function main(): Promise<void> {
             return true;
         },
         debt: ({ key, debtId }: { key?: string; debtId?: string }) => ({
-            balance: getBalance(String(key)).balance,
-            record: db.prepare('SELECT amount, repaid, status, settled_how FROM names_debts WHERE id = ?').get(String(debtId)) ?? null,
+            balance_c: getBalance(String(key)).balance_c,
+            record: db.prepare('SELECT amount_c, repaid_c, status, settled_how FROM names_debts WHERE id = ?').get(String(debtId)) ?? null,
             links: (db.prepare('SELECT COUNT(*) n FROM names_debt_payments WHERE debt_id = ?').get(String(debtId)) as { n: number }).n,
         }),
         members: ({ members }: { members?: { key: string; callsign: string }[] }) => {
@@ -195,7 +218,7 @@ async function main(): Promise<void> {
             for (const m of members ?? []) {
                 db.prepare(`INSERT OR IGNORE INTO members (public_key, callsign, joined_at, invited_by, invite_code, status) VALUES (?, ?, ?, 'genesis', 'TEST', 'active')`)
                     .run(String(m.key), String(m.callsign), joined);
-                db.prepare('INSERT OR IGNORE INTO accounts (public_key, balance, last_demurrage_epoch) VALUES (?, 0, 0)').run(String(m.key));
+                db.prepare('INSERT OR IGNORE INTO accounts (public_key, balance_c, last_demurrage_epoch) VALUES (?, 0, 0)').run(String(m.key));
             }
             return (members ?? []).length;
         },
@@ -222,13 +245,13 @@ async function main(): Promise<void> {
             const pk = String(key);
             db.prepare(`INSERT INTO members (public_key, callsign, joined_at, invited_by, invite_code, status) VALUES (?, ?, ?, 'genesis', 'TEST', 'active')`)
                 .run(pk, String(callsign ?? `Member ${pk.slice(0, 4)}`), new Date(Date.now() - 30 * 86_400_000).toISOString());
-            db.prepare('INSERT OR IGNORE INTO accounts (public_key, balance, last_demurrage_epoch) VALUES (?, 0, 0)').run(pk);
+            db.prepare('INSERT OR IGNORE INTO accounts (public_key, balance_c, last_demurrage_epoch) VALUES (?, 0, 0)').run(pk);
             return area ? setMemberArea(pk, area) : null;
         },
         area: ({ key, area }: { key?: string; area?: { lat: number; lng: number } | null }) => setMemberArea(String(key), area ?? null),
         listings: ({ rows }: { rows?: Array<{ id: string; author: string; lat: number | null; lng: number | null; type?: string; at?: string }> }) => {
             const now = new Date().toISOString();
-            const insert = db.prepare(`INSERT INTO posts (id, type, category, title, description, credits, author_pubkey, status, active,
+            const insert = db.prepare(`INSERT INTO posts (id, type, category, title, description, price_c, author_pubkey, status, active,
                                        created_at, updated_at, lat, lng) VALUES (?, ?, 'food', ?, '', 5, ?, 'active', 1, ?, ?, ?, ?)`);
             db.transaction(() => {
                 for (const r of rows ?? []) insert.run(r.id, r.type ?? 'offer', `Listing ${r.id}`, r.author, r.at ?? now, r.at ?? now, r.lat, r.lng);
@@ -245,7 +268,7 @@ async function main(): Promise<void> {
             return true;
         },
         deal: ({ post, buyer, seller, status, at }: { post?: string; buyer?: string; seller?: string; status?: string; at?: string }) => {
-            db.prepare(`INSERT INTO marketplace_transactions (id, post_id, buyer_pubkey, seller_pubkey, credits, status, created_at)
+            db.prepare(`INSERT INTO marketplace_transactions (id, post_id, buyer_pubkey, seller_pubkey, amount_c, status, created_at)
                         VALUES (?, ?, ?, ?, 5, ?, ?)`).run(`deal-${String(post)}`, String(post), String(buyer), String(seller), String(status), at ?? new Date().toISOString());
             bumpPostsVersion();
             return true;
@@ -277,6 +300,19 @@ async function main(): Promise<void> {
             return writeDirectoryRows(row ? [row] : [], new Date().toISOString()) && true;
         },
         requests: () => requests,
+        peer: async ({ home, port }: { home?: string; port?: number }) => {
+            const { __useNodeKeyFetchForTests } = await import('./engine/node-signature.js');
+            const { __useRelayTransportForTests } = await import('./engine/relay-outbox.js');
+            peers.set(String(home), Number(port));
+            __useNodeKeyFetchForTests(async (url) => (await fetch(onPeer(url))).json());
+            __useRelayTransportForTests(async (url, init) => {
+                const res = await fetch(onPeer(url), { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json', ...init.headers }, body: init.body });
+                let body: unknown;
+                try { body = await res.json(); } catch { body = undefined; }
+                return { status: res.status, body };
+            });
+            return true;
+        },
         quit: () => process.exit(0),
     };
 
@@ -288,7 +324,15 @@ async function main(): Promise<void> {
             id = msg.id ?? null;
             const run = commands[String(msg.cmd)];
             if (!run) throw new Error(`no command ${String(msg.cmd)}`);
-            console.log(`PHONE-DOOR-NODE-REPLY ${JSON.stringify({ id, result: run(msg) })}`);
+            const result = run(msg);
+            if (result instanceof Promise) {
+                result.then(
+                    (r) => console.log(`PHONE-DOOR-NODE-REPLY ${JSON.stringify({ id, result: r })}`),
+                    (e) => console.log(`PHONE-DOOR-NODE-REPLY ${JSON.stringify({ id, error: (e as Error)?.message ?? String(e) })}`),
+                );
+                return;
+            }
+            console.log(`PHONE-DOOR-NODE-REPLY ${JSON.stringify({ id, result })}`);
         } catch (e) {
             console.log(`PHONE-DOOR-NODE-REPLY ${JSON.stringify({ id, error: (e as Error)?.message ?? String(e) })}`);
         }

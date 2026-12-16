@@ -1,8 +1,10 @@
 import React, { useState, useMemo } from 'react';
-import { TIER_LEVELS, tierForCredit, tierIndexForName } from '@beanpool/core';
+import { TIER_LEVELS, isHundredths, tierForCredit, tierIndexForName } from '@beanpool/core';
+import { beansFigure } from '../../lib/beans';
 import type { NodeProfile } from '../../lib/profiles';
-import { pruneInviteBranch, getTfaSessionToken, reportSubject, type NodeDataPayload, type NodeHealthFlag, type MemberItem } from '../../lib/node-client';
+import { pruneInviteBranch, fetchBranchPruneFigures, reportSubject, type NodeDataPayload, type NodeHealthFlag, type MemberItem } from '../../lib/node-client';
 import { PruneBranchModal } from './PruneBranchModal';
+import { LoadMoreRow } from '../../lib/node-data-pages';
 import { nodeCredential } from '../../lib/profiles';
 
 export interface AncestryTreePanelProps {
@@ -29,7 +31,7 @@ export function AncestryTreePanel({
     onSelectMember,
 }: AncestryTreePanelProps) {
     const [searchQuery, setSearchQuery] = useState('');
-    const [activeFilter, setActiveFilter] = useState<'all' | 'voucher' | 'threats' | 'reported' | 'frozen'>('all');
+    const [activeFilter, setActiveFilter] = useState<'all' | 'threats' | 'reported' | 'frozen'>('all');
     const [expandedStats, setExpandedStats] = useState<Record<string, boolean>>({});
     const [expandedBranches, setExpandedBranches] = useState<Record<string, boolean>>({});
     const [pruneTarget, setPruneTarget] = useState<{ pubkey: string; callsign?: string } | null>(null);
@@ -38,9 +40,6 @@ export function AncestryTreePanel({
         return Array.isArray(nodeData?.members) ? (nodeData!.members as MemberItem[]) : [];
     }, [nodeData?.members]);
 
-    const accounts = useMemo(() => {
-        return Array.isArray(nodeData?.accounts) ? (nodeData!.accounts as Record<string, unknown>[]) : [];
-    }, [nodeData?.accounts]);
 
     const profiles = useMemo(() => {
         return Array.isArray(nodeData?.profiles) ? (nodeData!.profiles as Array<{ publicKey?: string; pubkey?: string; status?: string; [key: string]: unknown }>) : [];
@@ -61,10 +60,11 @@ export function AncestryTreePanel({
             : {};
     }, [nodeData?.memberStats]);
 
-    // Of trades, only the community's totals: the node sends no member's deals, volume or cancelled (queue item 29).
+    // Of trades, only the community's totals: the node sends no member's deals, volume or cancelled (queue item 29). The
+    // volume is whole hundredths of a Bean (state-engine getTradeTotals sums amount_c).
     const tradeTotals = useMemo(() => {
         const t = (nodeData as NodeDataPayload | null)?.tradeTotals;
-        return t && typeof t.deals === 'number' && typeof t.volume === 'number' && typeof t.cancelled === 'number' ? t : null;
+        return t && typeof t.deals === 'number' && isHundredths(t.volume) && typeof t.cancelled === 'number' ? t : null;
     }, [nodeData?.tradeTotals]);
 
     // Lookup maps
@@ -250,7 +250,6 @@ export function AncestryTreePanel({
 
         // Filter match
         if (activeFilter === 'all') return true;
-        if (activeFilter === 'voucher') return Boolean(m.canVouch);
         if (activeFilter === 'threats') {
             const flags = branchFlagsMap[pk] || [];
             return flags.length > 0;
@@ -313,7 +312,6 @@ export function AncestryTreePanel({
                 activeNode.url,
                 pubkey,
                 nodeCredential(activeNode),
-                getTfaSessionToken(activeNode.id),
                 ...proof
             );
             onRefresh?.();
@@ -348,13 +346,13 @@ export function AncestryTreePanel({
         const isActive = !isPruned && !isFrozen;
 
         // Tier badge — the node's own tier (admin data carries it). Only when a node sends none, fall back to
-        // the core table on earnedCredit, which on the admin feed is the granted lane alone.
+        // the core table on earnedCredit, which on the admin feed is the granted lane alone: whole hundredths, as the
+        // table's thresholds are (TIER_LEVELS: 1,400 Beans is 140000).
         const nodeTierIdx = tierIndexForName(typeof m?.tier === 'string' ? m.tier : undefined);
         const earnedCredit = typeof m?.earnedCredit === 'number' ? m.earnedCredit : 0;
         const tier = nodeTierIdx >= 0 ? TIER_LEVELS[nodeTierIdx] : tierForCredit(earnedCredit);
 
         // Badges
-        const canVouch = Boolean(m?.canVouch);
         const memberReportCount = reportsByMember[pk] || 0;
         const bFlags = branchFlagsMap[pk] || [];
         const hasFlags = bFlags.length > 0;
@@ -421,13 +419,6 @@ export function AncestryTreePanel({
                                 {tier.emoji} {tier.name}
                             </span>
 
-                            {/* Voucher Pill */}
-                            {canVouch && (
-                                <span className="px-1.5 py-0.5 rounded text-[10px] font-bold bg-bp-chip-ok-tint text-bp-chip-ok-ink border border-emerald-500/30">
-                                    🤝 Voucher
-                                </span>
-                            )}
-
                             {/* Health Flag Pill */}
                             {hasFlags && (
                                 <span
@@ -470,13 +461,6 @@ export function AncestryTreePanel({
                             <span className="px-1.5 py-0.5 rounded text-[10px] font-bold bg-nature-800 text-nature-300 border border-nature-700">
                                 {tier.emoji} {tier.name}
                             </span>
-
-                            {/* Voucher Pill */}
-                            {canVouch && (
-                                <span className="px-1.5 py-0.5 rounded text-[10px] font-bold bg-bp-chip-ok-tint text-bp-chip-ok-ink border border-emerald-500/30">
-                                    🤝 Voucher
-                                </span>
-                            )}
 
                             {/* Health Flag Pill */}
                             {hasFlags && (
@@ -605,7 +589,7 @@ export function AncestryTreePanel({
                 <div id="community-trade-totals" className="p-3 rounded-xl bg-nature-950 border border-nature-800 text-xs text-nature-300 space-y-1">
                     <div className="flex flex-wrap gap-x-4 gap-y-1 font-mono">
                         <span>🤝 Deals: <strong className="text-white">{tradeTotals.deals}</strong></span>
-                        <span>💰 Volume: <strong className="text-white">{tradeTotals.volume} Beans</strong></span>
+                        <span>💰 Volume: <strong className="text-white">{beansFigure(tradeTotals.volume)} Beans</strong></span>
                         <span>🚫 Cancelled: <strong className="text-white">{tradeTotals.cancelled}</strong></span>
                     </div>
                     <p className="m-0 text-nature-400">The whole community's trades. No member's trades are shown here.</p>
@@ -643,6 +627,9 @@ export function AncestryTreePanel({
                         Showing {matchCount} of {members.length} members
                     </span>
                 </div>
+                {/* The node's members come a page at a time, oldest joined first, so an inviter is always drawn before the
+                    members they brought in; the tree grows at its leaves as more pages come (capacity fix 3). */}
+                <LoadMoreRow kind="members" searching={!!searchQuery.trim()} />
 
                 {/* Filter buttons */}
                 <div id="audit-filter-bar" className="flex items-center gap-1.5 flex-wrap pt-1">
@@ -657,18 +644,6 @@ export function AncestryTreePanel({
                         }`}
                     >
                         All
-                    </button>
-                    <button
-                        type="button"
-                        data-filter="voucher"
-                        onClick={() => setActiveFilter('voucher')}
-                        className={`audit-filter-btn min-h-[36px] px-3 py-1.5 rounded-lg text-xs font-semibold border transition-all ${
-                            activeFilter === 'voucher'
-                                ? 'bg-emerald-950 text-emerald-300 border-emerald-500'
-                                : 'bg-nature-950 text-nature-400 hover:text-emerald-300 border-nature-800'
-                        }`}
-                    >
-                        🤝 Vouchers
                     </button>
                     <button
                         type="button"
@@ -740,8 +715,7 @@ export function AncestryTreePanel({
                         pubkey: pruneTarget.pubkey,
                         callsign: pruneTarget.callsign,
                     }}
-                    members={members}
-                    accounts={accounts}
+                    loadFigures={(pk) => fetchBranchPruneFigures(activeNode.url, pk, nodeCredential(activeNode))}
                     onClose={() => setPruneTarget(null)}
                     onConfirm={handleExecutePrune}
                 />

@@ -1,6 +1,7 @@
 import { describe, it, expect, vi } from 'vitest';
-import { readDmPeerPins, writeDmPeerPins, applyDmListings, pinAtFirstSight, dmPinFor, dmSightFor, judgeFirstSight, applySightVerdict, settleFirstSight, dmOpenPeers, acceptOffer, createDmPinBook, DmPinStoreError, DM_PIN_STORE_UNREAD_TEXT, markHeldLost, noRoomForFirstSight, rekeyDateOf, DmPinsFullError, DM_PINS_MAX_BYTES, FORMER_MAX, salvagePinIds, type DmPeerPins, type DmPeerPin } from '../dm-peer-pins';
+import { readDmPeerPins, writeDmPeerPins, applyDmListings, pinAtFirstSight, dmPinFor, dmSightFor, judgeFirstSight, applySightVerdict, settleFirstSight, dmOpenPeers, acceptOffer, createDmPinBook, DmPinStoreError, DM_PIN_STORE_UNREAD_TEXT, markHeldLost, noRoomForFirstSight, rekeyDateOf, DmPinsFullError, DM_PINS_MAX_BYTES, FORMER_MAX, salvagePinIds, restDmEntry, type DmPeerPins, type DmPeerPin } from '../dm-peer-pins';
 import { dmPeerPinsStoreKey, dmPeerPinsSetAsideStoreKey } from '../storage-keys';
+import { dmVerifiedKeysOf } from '../dm-verified-keys';
 
 // The pin store itself (utils/dm-peer-pins.ts): what a listing may do to a pin, and what an unreadable store does. The
 // phone's real sync and send over it are in dm-line-binding.test.ts.
@@ -16,6 +17,9 @@ const NOW = '2026-10-14T00:00:00.000Z';
 const record = (pins: Record<string, unknown>) => JSON.stringify({ pins });
 const FA = 'community_a.db';
 const FB = 'community_b.db';
+/** The member's list of verified keys (utils/dm-verified-keys.ts, S7c): nobody, or Ben. */
+const NONE = dmVerifiedKeysOf([]);
+const VB = dmVerifiedKeysOf([BEN]);
 
 function memory(seed: Record<string, string> = {}) {
     const data = new Map(Object.entries(seed));
@@ -63,111 +67,111 @@ describe('readDmPeerPins', () => {
     });
 });
 
-describe('applyDmListings: a listing offers, never moves', () => {
+// Signal's model (DESIGN-dm-key-signal-model §2.3, 16 Nov): only a pin the member marked verified waits when the listing
+// changes; one not marked follows the listing (utils/__tests__/dm-key-signal-model.test.ts holds the whole table). These
+// keep the verified half: the port rule (§6) marks the pin before the listing changes (S7c: Ben's key on the member's list, VB).
+describe('applyDmListings: a listing only offers on a pin the member marked verified, never moves it', () => {
     const pinned = (): DmPeerPins => ({ [D0]: { peer: BEN, since: NOW, by: 'first-seen' } });
 
     it('no pin: one other key in every listing pins it at first sight; disagreeing listings, several others or none pin nothing', () => {
         let p: DmPeerPins = {};
-        expect(applyDmListings(p, D0.toUpperCase(), [[BEN]], NOW)).toBe(true);
+        expect(applyDmListings(p, D0.toUpperCase(), [[BEN]], NOW, NONE)).toBe(true);
         expect(p).toEqual({ [D0]: { peer: BEN, since: NOW, by: 'first-seen' } });
         for (const listings of [[[BEN], [PUPPET]], [[BEN, PUPPET]], [[]], []]) {
             p = {};
-            expect(applyDmListings(p, D0, listings, NOW)).toBe(false);
+            expect(applyDmListings(p, D0, listings, NOW, NONE)).toBe(false);
             expect(p).toEqual({});
         }
     });
 
     it('a listing without the pinned key offers the other key and leaves the pin; one with it as well as others changes nothing', () => {
         const p = pinned();
-        expect(applyDmListings(p, D0, [[BEN, PUPPET]], NOW)).toBe(false);
+        expect(applyDmListings(p, D0, [[BEN, PUPPET]], NOW, VB)).toBe(false);
         expect((p[D0] as DmPeerPin).offered).toBeUndefined();
-        expect(applyDmListings(p, D0, [[PUPPET]], NOW)).toBe(true);
+        expect(applyDmListings(p, D0, [[PUPPET]], NOW, VB)).toBe(true);
         expect(p[D0]).toEqual({ peer: BEN, since: NOW, by: 'first-seen', offered: { peer: PUPPET, at: NOW } });
-        expect(applyDmListings(p, D0, [[PUPPET]], '2026-10-15T00:00:00.000Z')).toBe(false);   // the same offer keeps its time
+        expect(applyDmListings(p, D0, [[PUPPET]], '2026-10-15T00:00:00.000Z', VB)).toBe(false);   // the same offer keeps its time
         expect((p[D0] as DmPeerPin).offered?.at).toBe(NOW);
     });
 
-    it('a twin listed beside the DM (the same id in capitals) offers its key; the offer clears only once every listing names the pinned key', () => {
+    it('a twin listed beside the DM (the same id in capitals) that disagrees offers no single key (§2.3: the listings disagree); the offer clears only once every listing names the pinned key', () => {
         const p = pinned();
-        expect(applyDmListings(p, D0, [[BEN], [PUPPET]], NOW)).toBe(true);
-        expect((p[D0] as DmPeerPin).offered).toEqual({ peer: PUPPET, at: NOW });
-        expect(applyDmListings(p, D0, [[BEN], []], NOW)).toBe(false);
+        expect(applyDmListings(p, D0, [[BEN], [PUPPET]], NOW, VB)).toBe(true);
+        expect((p[D0] as DmPeerPin).offered).toEqual({ peer: null, at: NOW });
+        expect(applyDmListings(p, D0, [[BEN], []], NOW, VB)).toBe(false);
         expect((p[D0] as DmPeerPin).offered).toBeDefined();
-        expect(applyDmListings(p, D0, [[BEN]], NOW)).toBe(true);
+        expect(applyDmListings(p, D0, [[BEN]], NOW, VB)).toBe(true);
         expect(p[D0]).toEqual({ peer: BEN, since: NOW, by: 'first-seen' });
+        // Not verified, the same disagreement moves nothing either: there is no one key to follow.
+        const q: DmPeerPins = { [D0]: { peer: BEN, since: NOW, by: 'first-seen' } };
+        expect(applyDmListings(q, D0, [[BEN], [PUPPET]], NOW, NONE)).toBe(true);
+        expect(q[D0]).toEqual({ peer: BEN, since: NOW, by: 'first-seen', offered: { peer: null, at: NOW } });
     });
 
     it('several other keys and not the pinned one: sends stop, with no key offered', () => {
         const p = pinned();
-        expect(applyDmListings(p, D0, [[PUPPET, OTHER]], NOW)).toBe(true);
+        expect(applyDmListings(p, D0, [[PUPPET, OTHER]], NOW, VB)).toBe(true);
         expect((p[D0] as DmPeerPin).offered).toEqual({ peer: null, at: NOW });
         expect((p[D0] as DmPeerPin).peer).toBe(BEN);
     });
 
-    it('a pause the member\'s reset made stays one when a later listing offers a third key (§3.4 amendment 7 §1; #1872/#1873 confirmation 6, finding 4)', () => {
+    it('a stored pause the member\'s reset made, on a pin not marked verified, follows the next one-key listing — Signal\'s model (16 Nov): its flags are no longer read (§2.6)', () => {
         const LATER = '2026-10-15T00:00:00.000Z';
-        const p: DmPeerPins = { [D0]: { peer: BEN, since: NOW, by: 'first-seen', offered: { peer: PUPPET, at: NOW, firstSight: true, afterReset: true } } };
-        expect(applyDmListings(p, D0, [[OTHER]], LATER)).toBe(true);
-        expect((p[D0] as DmPeerPin).offered).toEqual({ peer: OTHER, at: LATER, firstSight: true, afterReset: true });
+        const p: DmPeerPins = { [D0]: { peer: BEN, since: NOW, by: 'first-seen', offered: { peer: PUPPET, at: NOW, firstSight: true } } };
+        expect(applyDmListings(p, D0, [[OTHER]], LATER, NONE)).toBe(true);
+        expect(p[D0]).toEqual({ peer: OTHER, since: LATER, by: 'listing', checked: true, former: [BEN], changedAt: [LATER] });
     });
 
-    it('a first-sight pause ends only on the member\'s tap: no listing lifts it, and a third key in between keeps it a first-sight pause (§3.4 amendment 2, option H)', () => {
+    it('a stored first-sight pause is no longer the member\'s alone — Signal\'s model (16 Nov): a listing naming the pin clears it, one naming another key moves the pin (§2.6, option H retired)', () => {
         const LATER = '2026-10-15T00:00:00.000Z';
         const p: DmPeerPins = { [D0]: { peer: PUPPET, since: NOW, by: 'first-seen', checked: true, offered: { peer: BEN, at: NOW, firstSight: true } } };
-        expect(applyDmListings(p, D0, [[PUPPET]], LATER)).toBe(false);   // the node names the pin: still paused
-        expect((p[D0] as DmPeerPin).offered).toEqual({ peer: BEN, at: NOW, firstSight: true });
-        expect(applyDmListings(p, D0, [[OTHER]], LATER)).toBe(true);     // a detour through a third key
-        expect((p[D0] as DmPeerPin).offered).toEqual({ peer: OTHER, at: LATER, firstSight: true });
-        expect(applyDmListings(p, D0, [[PUPPET, OTHER]], LATER)).toBe(false);
-        expect(applyDmListings(p, D0, [[OTHER, BEN]], LATER)).toBe(true);
-        expect((p[D0] as DmPeerPin).offered).toEqual({ peer: null, at: LATER, firstSight: true });
-        expect(applyDmListings(p, D0, [[PUPPET]], LATER)).toBe(false);
-        expect(dmPinFor(p, D0)).toMatchObject({ peer: PUPPET, offered: { firstSight: true } });
-        // An existing phone's offer (no firstSight) still clears when the listing names the pin again, and never becomes one.
+        expect(applyDmListings(p, D0, [[PUPPET]], LATER, NONE)).toBe(true);    // the node names the pin: the pause ends
+        expect(p[D0]).toEqual({ peer: PUPPET, since: NOW, by: 'first-seen', checked: true });
+        expect(applyDmListings(p, D0, [[OTHER, BEN]], LATER, NONE)).toBe(true); // several keys, none the pin: nobody to seal to
+        expect((p[D0] as DmPeerPin).offered).toEqual({ peer: null, at: LATER });
+        expect(applyDmListings(p, D0, [[OTHER]], LATER, NONE)).toBe(true);     // one key: the pin follows it
+        expect(p[D0]).toEqual({ peer: OTHER, since: LATER, by: 'listing', checked: true, former: [PUPPET], changedAt: [LATER] });
+        // A verified pin's offer (the existing phone's) still clears when the listing names the pin again, and never moves it.
         const q = pinned();
-        applyDmListings(q, D0, [[PUPPET]], NOW);
-        applyDmListings(q, D0, [[OTHER]], NOW);
+        applyDmListings(q, D0, [[PUPPET]], NOW, VB);
+        applyDmListings(q, D0, [[OTHER]], NOW, VB);
         expect((q[D0] as DmPeerPin).offered).toEqual({ peer: OTHER, at: NOW });
-        expect(applyDmListings(q, D0, [[BEN]], NOW)).toBe(true);
+        expect(applyDmListings(q, D0, [[BEN]], NOW, VB)).toBe(true);
         expect((q[D0] as DmPeerPin).offered).toBeUndefined();
+        expect(q[D0]).toMatchObject({ peer: BEN });
     });
 
-    it('N1 (15 Oct words design): a first-sight pause born with no key to offer clears when every listing names the pinned key alone, as rule 2 would have pinned it', () => {
+    it('N1 under Signal\'s model (16 Nov): a first-sight pause born with no key to offer clears when every listing names the pinned key, extras or not (§2.3 row 1), never on a listing naming nobody', () => {
         const LATER = '2026-10-15T00:00:00.000Z';
         const p: DmPeerPins = {};
-        expect(applySightVerdict(p, D0, judgeFirstSight([BEN, BEN], null), null, undefined, NOW)).toBe(true);
+        expect(applySightVerdict(p, D0, judgeFirstSight([BEN, BEN], null), null, undefined, NOW, NONE)).toBe(true);
         expect((p[D0] as DmPeerPin).offered).toEqual({ peer: null, at: NOW, firstSight: true, keyless: true });
-        expect(applyDmListings(p, D0, [[BEN, OTHER]], LATER)).toBe(false); // still several: nothing to decide, still paused
-        expect(applyDmListings(p, D0, [[BEN], [BEN, OTHER]], LATER)).toBe(false); // not every listing names Ben alone
-        expect(applyDmListings(p, D0, [[]], LATER)).toBe(false);
+        expect(applyDmListings(p, D0, [[]], LATER, NONE)).toBe(false);
+        expect(applyDmListings(p, D0, [[BEN], []], LATER, NONE)).toBe(false);   // one listing names nobody: not every listing names Ben
         expect((p[D0] as DmPeerPin).offered).toMatchObject({ peer: null, keyless: true });
-        expect(applyDmListings(p, D0, [[BEN]], LATER)).toBe(true);
+        expect(applyDmListings(p, D0, [[BEN], [BEN, OTHER]], LATER, NONE)).toBe(true); // Ben in every listing, an extra in one: sealed to Ben
         expect(dmPinFor(p, D0)).toEqual({ peer: BEN, since: NOW, by: 'first-seen', checked: true });
         // Kept through the store's read.
         const kept: DmPeerPins = {};
-        applySightVerdict(kept, D0, judgeFirstSight([BEN], null), null, undefined, NOW);
+        applySightVerdict(kept, D0, judgeFirstSight([BEN], null), null, undefined, NOW, NONE);
         expect(JSON.parse(JSON.stringify(kept))[D0.toLowerCase()].offered.keyless).toBe(true);
     });
 
-    it('N1 never clears a pause that offered a key (the B-detour through several keys), nor one stored without the mark', () => {
+    it('a keyless first-sight pause on a pin not marked verified follows one listed key, and rules 3-4 against one listed key pin it — Signal\'s model (16 Nov): no pause to detour through', () => {
         const LATER = '2026-10-15T00:00:00.000Z';
-        // Born keyless, then a key offered: the mark goes for good, and the pause is the member's again (option H).
+        // Born keyless (rule 3 with several listed), then one key listed: the pin follows it, PUPPET kept as former, one notice.
         const p: DmPeerPins = {};
-        applySightVerdict(p, D0, judgeFirstSight([PUPPET], null), null, undefined, NOW);
-        expect(applyDmListings(p, D0, [[BEN]], LATER)).toBe(true);
-        expect((p[D0] as DmPeerPin).offered).toEqual({ peer: BEN, at: LATER, firstSight: true });
-        expect(applyDmListings(p, D0, [[BEN, OTHER]], LATER)).toBe(true);
-        expect((p[D0] as DmPeerPin).offered).toEqual({ peer: null, at: LATER, firstSight: true });
-        expect(applyDmListings(p, D0, [[PUPPET]], LATER)).toBe(false);
-        expect(dmPinFor(p, D0)).toMatchObject({ peer: PUPPET, offered: { peer: null, firstSight: true } });
-        // Born with a key (rules 3-4 against one listed key): never marked.
+        applySightVerdict(p, D0, judgeFirstSight([PUPPET], null), null, undefined, NOW, NONE);
+        expect(applyDmListings(p, D0, [[BEN]], LATER, NONE)).toBe(true);
+        expect(p[D0]).toEqual({ peer: BEN, since: LATER, by: 'listing', checked: true, former: [PUPPET], changedAt: [LATER] });
+        // Rules 3-4 against one listed key: the listed key, the lines' key kept as former, one notice.
         const q: DmPeerPins = {};
-        applySightVerdict(q, D0, judgeFirstSight([PUPPET], BEN), BEN, undefined, NOW);
-        expect((q[D0] as DmPeerPin).offered).toEqual({ peer: BEN, at: NOW, firstSight: true });
-        // A null first-sight pause with no mark (an older build's): stays as it was.
+        applySightVerdict(q, D0, judgeFirstSight([PUPPET], BEN), BEN, undefined, NOW, NONE);
+        expect(q[D0]).toEqual({ peer: BEN, since: NOW, by: 'listing', checked: true, former: [PUPPET], changedAt: [NOW] });
+        // A null first-sight pause with no mark (an older build's): a listing naming the pin clears it (§2.3 row 1).
         const r: DmPeerPins = { [D0]: { peer: PUPPET, since: NOW, by: 'first-seen', checked: true, offered: { peer: null, at: NOW, firstSight: true } } };
-        expect(applyDmListings(r, D0, [[PUPPET]], LATER)).toBe(false);
-        expect(dmPinFor(r, D0)?.offered).toEqual({ peer: null, at: NOW, firstSight: true });
+        expect(applyDmListings(r, D0, [[PUPPET]], LATER, NONE)).toBe(true);
+        expect(dmPinFor(r, D0)?.offered).toBeUndefined();
     });
 });
 
@@ -189,10 +193,14 @@ describe('acceptOffer: the member\'s "Continue with the new key" (slice 2)', () 
     const LATER = '2026-10-15T00:00:00.000Z';
     const D1 = '1b9d6bcd-bbfd-4b2d-9b5d-ab8dfbbd4bed';
     const D2 = '6ec0bd7f-11c0-43da-975e-2a8ad9ebae0b';
-    it('moves the pin to the key on offer, by the member, the old key first in former (pick 3), the offer gone', () => {
+    it('moves the pin to the key on offer, by the member, the old key first in former (pick 3), the offer gone, one notice date; the pin only (S7c: the new key goes on the member\'s list in db.ts acceptOfferedPeer)', () => {
         const pins: DmPeerPins = { [D0]: { peer: BEN, since: NOW, by: 'first-seen', former: [OTHER], offered: { peer: PUPPET, at: NOW } } };
         expect(acceptOffer(pins, D0.toUpperCase(), PUPPET.toUpperCase(), LATER)).toBe(true);
-        expect(pins[D0]).toEqual({ peer: PUPPET, since: LATER, by: 'member', former: [BEN, OTHER] });
+        expect(pins[D0]).toEqual({ peer: PUPPET, since: LATER, by: 'member', former: [BEN, OTHER], changedAt: [LATER] });
+        expect(pins[D0]).not.toHaveProperty('verified');
+        const plain: DmPeerPins = { [D0]: { peer: BEN, since: NOW, by: 'first-seen', offered: { peer: PUPPET, at: NOW } } };
+        expect(acceptOffer(plain, D0, PUPPET, LATER)).toBe(true);
+        expect(plain[D0]).toEqual({ peer: PUPPET, since: LATER, by: 'member', former: [BEN], changedAt: [LATER] });
     });
     it('never to a key that isn\'t on offer, nor when several keys are listed (peer null), nor with no pin', () => {
         const pins: DmPeerPins = { [D0]: { peer: BEN, since: NOW, by: 'first-seen', offered: { peer: PUPPET, at: NOW } } };
@@ -217,36 +225,31 @@ describe('acceptOffer: the member\'s "Continue with the new key" (slice 2)', () 
         }
         expect(JSON.stringify(pins)).toBe(before);
     });
-    it('a rule-5 record (heldLost too) continues to the one key its listing names, by the member, with nothing as former; any other key, or no single key listed: nothing changes (15 Oct words design, D1)', () => {
+    // S2 (DESIGN-dm-key-signal-model §7): Continue no longer has a rule-5 branch. A record whose listing names one key becomes
+    // a pin on it by itself (restDmEntry, §2.3 row 5), so it is never a card with a key; one with no single key offers nothing.
+    it('a rule-5 record (heldLost too) is never continued from: its listing\'s one key makes it a pin by itself, and Continue changes nothing (S2)', () => {
         const pins: DmPeerPins = {
             [D0]: { unplaced: true, since: NOW, listed: PUPPET },
             [D1]: { unplaced: true, since: NOW, listed: BEN, heldLost: true, stale: true },
             [D2]: { unplaced: true, since: NOW, listed: null },
         };
         const before = JSON.stringify(pins);
-        expect(acceptOffer(pins, D0, BEN, LATER)).toBe(false);
-        expect(acceptOffer(pins, D0, OTHER, LATER)).toBe(false);
-        expect(acceptOffer(pins, D0, 'not a key', LATER)).toBe(false);
-        expect(acceptOffer(pins, D1, PUPPET, LATER)).toBe(false);
-        for (const k of [BEN, PUPPET, OTHER]) expect(acceptOffer(pins, D2, k, LATER)).toBe(false);
+        for (const id of [D0, D1, D2]) for (const k of [BEN, PUPPET, PUPPET.toUpperCase(), OTHER, 'not a key']) expect(acceptOffer(pins, id, k, LATER)).toBe(false);
         expect(JSON.stringify(pins)).toBe(before);
-        expect(dmPinFor(pins, D0)).toBeNull();
-        expect(acceptOffer(pins, D0, PUPPET.toUpperCase(), LATER)).toBe(true);
-        expect(pins[D0]).toEqual({ peer: PUPPET, since: LATER, by: 'member' });
-        expect(acceptOffer(pins, D1, BEN, LATER)).toBe(true);
-        expect(pins[D1]).toEqual({ peer: BEN, since: LATER, by: 'member' });
+        // What takes the listed key instead: the resting rule, with no former and no notice (no key was ever placed).
+        expect(restDmEntry(pins, D0, LATER, NONE)).toBe(true);
+        expect(pins[D0]).toEqual({ peer: PUPPET, since: LATER, by: 'listing', checked: true });
+        expect(restDmEntry(pins, D1, LATER, NONE)).toBe(true);
+        expect(pins[D1]).toEqual({ peer: BEN, since: LATER, by: 'listing', checked: true });
         expect(dmOpenPeers(dmPinFor(pins, D1)!)).toEqual([BEN]);
-        // Once continued, it is a member's pin: a listing only offers, first sight never judges it again.
-        expect(applySightVerdict(pins, D0, { rule: 5 }, OTHER, undefined, LATER)).toBe(false);
-        expect(applyDmListings(pins, D0, [[OTHER]], LATER)).toBe(true);
-        expect(dmPinFor(pins, D0)).toMatchObject({ peer: PUPPET, by: 'member', offered: { peer: OTHER } });
+        expect(restDmEntry(pins, D2, LATER, NONE)).toBe(false);
         expect(pins[D2]).toEqual({ unplaced: true, since: NOW, listed: null });
     });
     it('a first-sight pause (rules 3-4) continues to the key on offer only; the verdict, the offer and what was heard go', () => {
         const pins: DmPeerPins = { [D0]: { peer: BEN, since: NOW, by: 'first-seen', checked: true, heard: { tryKeys: [BEN], rekeyedAt: NOW }, offered: { peer: PUPPET, at: NOW, firstSight: true, nodeSays: { rekeyedAt: NOW } } } };
         expect(acceptOffer(pins, D0, BEN, LATER)).toBe(false);
         expect(acceptOffer(pins, D0, PUPPET, LATER)).toBe(true);
-        expect(pins[D0]).toEqual({ peer: PUPPET, since: LATER, by: 'member', former: [BEN] });
+        expect(pins[D0]).toEqual({ peer: PUPPET, since: LATER, by: 'member', former: [BEN], changedAt: [LATER] });
         expect(acceptOffer(pins, D0, PUPPET, LATER)).toBe(false);   // a member's pin with no offer: nothing to continue with
     });
     it('an id the node chose ("__proto__") is an entry like any other: never a pin through the prototype', () => {
@@ -271,7 +274,8 @@ describe('acceptOffer: the member\'s "Continue with the new key" (slice 2)', () 
             expect(acceptOffer(pins, D0, keys[i], LATER)).toBe(true);
         }
         expect(FORMER_MAX).toBe(4);
-        expect(dmPinFor(pins, D0)).toEqual({ peer: keys[5], since: LATER, by: 'member', former: [keys[4], keys[3], keys[2], keys[1]] });
+        // changedAt holds one date per Continue, deduplicated (all five at LATER here): see dm-key-signal-model.test.ts T15.
+        expect(dmPinFor(pins, D0)).toEqual({ peer: keys[5], since: LATER, by: 'member', former: [keys[4], keys[3], keys[2], keys[1]], changedAt: [LATER] });
     });
 });
 
@@ -421,42 +425,47 @@ describe('first sight judged on the thread (§3.4 amendment): judgeFirstSight, a
         expect(judgeFirstSight([BEN, L], null)).toEqual({ rule: 5 });
     });
 
-    it('rule 5 keeps no pin, only a record; neither the listing nor rule 1 or 2 ever pins over it; rule 3 or 4 replaces it with a pause', () => {
+    it('rule 5 keeps no pin, only a record, while no single key is listed; neither rule 1 nor 2 pins over it — Signal\'s model (16 Nov): one listed key makes it a pin on that key, with no former and no notice (§2.3 row 5, §2.4)', () => {
         const p: DmPeerPins = {};
-        expect(applySightVerdict(p, D0, { rule: 5 }, L, undefined, NOW)).toBe(true);
+        expect(applySightVerdict(p, D0, { rule: 5 }, null, undefined, NOW, NONE)).toBe(true);
         expect(dmPinFor(p, D0)).toBeNull();
-        expect(dmSightFor(p, D0)).toEqual({ unplaced: true, since: NOW, listed: L });
+        expect(dmSightFor(p, D0)).toEqual({ unplaced: true, since: NOW, listed: null });
         expect(pinAtFirstSight(p, D0, L, NOW)).toBe(false);
-        expect(applyDmListings(p, D0, [[L]], NOW)).toBe(false);
-        expect(applySightVerdict(p, D0, { rule: 1 }, L, undefined, NOW)).toBe(false);
-        expect(applySightVerdict(p, D0, { rule: 2, pin: L, offer: false }, L, undefined, NOW)).toBe(false);
+        expect(applySightVerdict(p, D0, { rule: 1 }, null, undefined, NOW, NONE)).toBe(false);
         expect(dmPinFor(p, D0)).toBeNull();
-        // The listing names other keys to try: the record is judged again, and only a pause can come of it.
-        expect(applyDmListings(p, D0, [[L]], NOW, { tryKeys: [BEN] })).toBe(true);
-        expect(dmSightFor(p, D0)).toMatchObject({ unplaced: true, stale: true, heard: { tryKeys: [BEN] } });
-        expect(applySightVerdict(p, D0, { rule: 2, pin: L, offer: false }, L, { tryKeys: [BEN] }, NOW)).toBe(true);
+        // Several keys listed: the record only hears it, for the next judgement.
+        expect(applyDmListings(p, D0, [[L, OTHER]], NOW, NONE, { tryKeys: [BEN] })).toBe(true);
+        expect(dmSightFor(p, D0)).toMatchObject({ unplaced: true, stale: true, listed: null });
+        expect(applySightVerdict(p, D0, { rule: 2, pin: L, offer: false }, null, undefined, NOW, NONE)).toBe(true);
         expect(dmPinFor(p, D0)).toBeNull();
         expect(dmSightFor(p, D0)).not.toHaveProperty('stale');
-        applyDmListings(p, D0, [[L]], NOW, { tryKeys: [BEN], rekeyedAt: NOW });
-        expect(applySightVerdict(p, D0, { rule: 4, pin: BEN, offer: true }, L, { tryKeys: [BEN], rekeyedAt: NOW }, NOW)).toBe(true);
-        expect(dmPinFor(p, D0)).toEqual({ peer: BEN, since: NOW, by: 'first-seen', checked: true, offered: { peer: L, at: NOW, firstSight: true, nodeSays: { rekeyedAt: NOW } } });
+        // One key listed: the record becomes a pin on it, checked, no former, no notice.
+        expect(applyDmListings(p, D0, [[L]], NOW, NONE)).toBe(true);
+        expect(dmPinFor(p, D0)).toEqual({ peer: L, since: NOW, by: 'listing', checked: true });
+        // First sight's rule 5 with one listed key pins it the same way; rule 4 pins it with the older key as former and one notice.
+        const q: DmPeerPins = {};
+        expect(applySightVerdict(q, D0, { rule: 5 }, L, undefined, NOW, NONE)).toBe(true);
+        expect(dmPinFor(q, D0)).toEqual({ peer: L, since: NOW, by: 'listing', checked: true });
+        const r: DmPeerPins = {};
+        expect(applySightVerdict(r, D0, { rule: 4, pin: BEN, offer: true }, L, { tryKeys: [BEN], rekeyedAt: NOW }, NOW, NONE)).toBe(true);
+        expect(dmPinFor(r, D0)).toEqual({ peer: L, since: NOW, by: 'listing', checked: true, former: [BEN], changedAt: [NOW] });
     });
 
     it('a checked pin or one the member chose is never judged again; an unchecked one is, and a send settles it', () => {
         const p: DmPeerPins = {};
         pinAtFirstSight(p, D0, L, NOW);
         expect(dmPinFor(p, D0)?.checked).toBeUndefined();
-        expect(applySightVerdict(p, D0, { rule: 1 }, L, undefined, NOW)).toBe(false);
+        expect(applySightVerdict(p, D0, { rule: 1 }, L, undefined, NOW, NONE)).toBe(false);
         expect(settleFirstSight(p, D0)).toBe(true);
         expect(dmPinFor(p, D0)?.checked).toBe(true);
-        expect(applySightVerdict(p, D0, { rule: 3, pin: BEN, offer: true }, L, undefined, NOW)).toBe(false);
+        expect(applySightVerdict(p, D0, { rule: 3, pin: BEN, offer: true }, L, undefined, NOW, NONE)).toBe(false);
         expect(dmPinFor(p, D0)?.peer).toBe(L);
         const q: DmPeerPins = { [D0]: { peer: BEN, since: NOW, by: 'member' } };
-        expect(applySightVerdict(q, D0, { rule: 3, pin: OTHER, offer: true }, L, undefined, NOW)).toBe(false);
+        expect(applySightVerdict(q, D0, { rule: 3, pin: OTHER, offer: true }, L, undefined, NOW, NONE)).toBe(false);
         // An offer stops a settle: nothing is sealed while one waits.
         const r: DmPeerPins = {};
         pinAtFirstSight(r, D0, BEN, NOW);
-        applyDmListings(r, D0, [[L]], NOW);
+        applyDmListings(r, D0, [[L]], NOW, NONE);
         expect(settleFirstSight(r, D0)).toBe(false);
     });
 
@@ -464,11 +473,11 @@ describe('first sight judged on the thread (§3.4 amendment): judgeFirstSight, a
         const s = memory();
         const p: DmPeerPins = {};
         pinAtFirstSight(p, D0, BEN, NOW, { tryKeys: [OTHER], rekeyedAt: NOW }, true);
-        applySightVerdict(p, D1, { rule: 5 }, L, { tryKeys: [BEN] }, NOW);
+        applySightVerdict(p, D1, { rule: 5 }, null, { tryKeys: [BEN] }, NOW, NONE);
         await writeDmPeerPins(s, ME, FA, p);
         const back = await readDmPeerPins(s, ME, FA);
         expect(dmSightFor(back, D0)).toEqual({ peer: BEN, since: NOW, by: 'first-seen', checked: true, heard: { tryKeys: [OTHER], rekeyedAt: NOW } });
-        expect(dmSightFor(back, D1)).toEqual({ unplaced: true, since: NOW, listed: L, heard: { tryKeys: [BEN] } });
+        expect(dmSightFor(back, D1)).toEqual({ unplaced: true, since: NOW, listed: null, heard: { tryKeys: [BEN] } });
     });
 });
 
@@ -480,9 +489,9 @@ describe('the caps: a node can\'t make the phone keep unbounded pins (§3.4 amen
         const p: DmPeerPins = {};
         const long = 'a'.repeat(65);
         expect(pinAtFirstSight(p, long, BEN, NOW)).toBe(false);
-        expect(applyDmListings(p, long, [[BEN]], NOW)).toBe(false);
-        expect(applySightVerdict(p, long, { rule: 2, pin: BEN, offer: false }, BEN, undefined, NOW)).toBe(false);
-        expect(applySightVerdict(p, long, { rule: 5 }, BEN, undefined, NOW)).toBe(false);
+        expect(applyDmListings(p, long, [[BEN]], NOW, NONE)).toBe(false);
+        expect(applySightVerdict(p, long, { rule: 2, pin: BEN, offer: false }, BEN, undefined, NOW, NONE)).toBe(false);
+        expect(applySightVerdict(p, long, { rule: 5 }, BEN, undefined, NOW, NONE)).toBe(false);
         expect(markHeldLost(p, [long, long.toUpperCase()], NOW)).toBe(false);
         expect(Object.keys(p)).toEqual([]);
         const ok = 'B'.repeat(64);
@@ -502,6 +511,8 @@ describe('the caps: a node can\'t make the phone keep unbounded pins (§3.4 amen
     });
 
     it('in a book: a new first-sight pin is added only while the value stays within the cap, a change to a kept pin always applies, and a write still over the cap is refused (DmPinsFullError): the copy dropped and read again', async () => {
+        // Ben marked verified (his key on the member's list, VB), so a changed listing is offered on his pin (Signal's model: an
+        // unmarked pin would follow it).
         const frame = JSON.stringify({ pins: { [D0]: { peer: BEN, since: '', by: 'first-seen' } } }).length;
         const s = memory({ [dmPeerPinsStoreKey(ME, FA)]: record({ [D0]: { peer: BEN, since: 'a'.repeat(DM_PINS_MAX_BYTES - 150 - frame), by: 'first-seen' } }) });
         const writes: string[] = [];
@@ -510,14 +521,14 @@ describe('the caps: a node can\'t make the phone keep unbounded pins (§3.4 amen
         // A first-sight pin under a UUID takes 168 bytes with its comma: no room. Refused, nothing written.
         expect(noRoomForFirstSight(await book.read(ME, FA), D1)).toBe(true);
         expect(await book.update(ME, FA, (p) => pinAtFirstSight(p, D1, PUPPET, NOW))).toBe(false);
-        expect(await book.update(ME, FA, (p) => applyDmListings(p, D1, [[PUPPET]], NOW))).toBe(false);
-        expect(await book.update(ME, FA, (p) => applySightVerdict(p, D1, { rule: 1 }, PUPPET, undefined, NOW))).toBe(false);
+        expect(await book.update(ME, FA, (p) => applyDmListings(p, D1, [[PUPPET]], NOW, VB))).toBe(false);
+        expect(await book.update(ME, FA, (p) => applySightVerdict(p, D1, { rule: 1 }, PUPPET, undefined, NOW, VB))).toBe(false);
         expect(writes).toEqual([]);
         // An offer on the kept pin (118 bytes) always applies.
-        expect(await book.update(ME, FA, (p) => applyDmListings(p, D0, [[PUPPET]], NOW))).toBe(true);
+        expect(await book.update(ME, FA, (p) => applyDmListings(p, D0, [[PUPPET]], NOW, VB))).toBe(true);
         expect(Buffer.byteLength(writes[0])).toBe(DM_PINS_MAX_BYTES - 32);
         // A judgement on a DM with nothing kept is a replacement too: it applies, and the write is over: refused whole.
-        await expect(book.update(ME, FA, (p) => applySightVerdict(p, D2, { rule: 3, pin: BEN, offer: true }, PUPPET, undefined, NOW))).rejects.toBeInstanceOf(DmPinsFullError);
+        await expect(book.update(ME, FA, (p) => applySightVerdict(p, D2, { rule: 3, pin: BEN, offer: true }, PUPPET, undefined, NOW, VB))).rejects.toBeInstanceOf(DmPinsFullError);
         expect(writes).toHaveLength(1);
         const again = await book.read(ME, FA);
         expect(dmSightFor(again, D2)).toBeNull();
@@ -631,7 +642,7 @@ describe('salvagePinIds and the reset\'s ids for the guard list (#1938 case 14 Q
     const [I1, I2, I3] = ['6F9619FF-8B86-D011-B42D-00C04FC964FF', '7c9e6679-7425-40de-944b-e07fc1f90ae7', '1b9d6bcd-bbfd-4b2d-9b5d-ab8dfbbd4bed'];
     /** Every shape the format writes: a checked pin with an offer and what the listing said, a member's pin, a first sight's record. */
     const honest = () => record({
-        [I1]: { peer: BEN, since: NOW, by: 'first-seen', checked: true, former: [OTHER], offered: { peer: PUPPET, at: NOW, nodeSays: { rekeyedAt: NOW }, firstSight: true, afterReset: true }, heard: { tryKeys: [PUPPET], rekeyedAt: NOW } },
+        [I1]: { peer: BEN, since: NOW, by: 'first-seen', checked: true, former: [OTHER], offered: { peer: PUPPET, at: NOW, nodeSays: { rekeyedAt: NOW }, firstSight: true }, heard: { tryKeys: [PUPPET], rekeyedAt: NOW } },
         [I2]: { peer: BEN, since: NOW, by: 'member' },
         [I3]: { unplaced: true, since: NOW, listed: PUPPET, heard: { tryKeys: [BEN] }, stale: true, heldLost: true },
     });

@@ -58,13 +58,16 @@ vi.mock('../global-requests', () => ({ noteQuestionsOpened: calls.noted }));
 vi.mock('react-native-safe-area-context', () => ({ useSafeAreaInsets: () => ({ top: 0, bottom: 0, left: 0, right: 0 }) }));
 vi.mock('react-native-keyboard-controller', () => ({
     KeyboardAvoidingView: ({ children, behavior }: { children?: unknown; behavior?: string }) => createElement('div', { 'data-kav': behavior }, children as any),
+    KeyboardAwareScrollView: ({ children, keyboardShouldPersistTaps }: { children?: unknown; keyboardShouldPersistTaps?: string }) => createElement('div', { 'data-kav': 'scroll', 'data-taps': keyboardShouldPersistTaps }, children as any),
 }));
 vi.mock('../../components/PhotoCarousel', () => ({ PhotoCarousel: () => null }));
 vi.mock('../../components/PostTagChips', () => ({ PostTagChips: () => null }));
 vi.mock('../../components/ReportReasonBox', () => ({ ReportReasonBox: () => null }));
 vi.mock('../show-on-global', () => ({ copyResultLine: () => null, pairOf: calls.pair, showOnGlobal: calls.show, stopShowing: calls.stop, stopLaterLine: () => 'It comes down later', takeQuestions: calls.take, questionsLaterLine: () => 'It stops later' }));
 
-import { listingCopyHint } from '@beanpool/core';
+import { listingCopyHint, setLanguage } from '@beanpool/core';
+import { readFileSync } from 'node:fs';
+import path from 'node:path';
 import { EventCopyDoor } from '../../components/EventCopyDoor';
 import { ListingCopyDetail } from '../../components/ListingCopy';
 import { ListingCopyLine } from '../../components/ListingCopyLine';
@@ -246,7 +249,8 @@ describe.each([['light', lightColors], ['dark', darkColors]] as const)('at 320 d
         expect(button.height).toBeGreaterThanOrEqual(48);
         expect(byId('event-copy-door')!.textContent).toContain(`To go, ask to join ${LONG_NAME}`);
         await press('event-copy-ask');
-        expect(world.pushed).toEqual([`/community-card?node=${encodeURIComponent(FROM.url)}`]);
+        // With the listing at home the copy stands for, so a request sent from the card lands the member on it (slice G4).
+        expect(world.pushed).toEqual([`/community-card?node=${encodeURIComponent(FROM.url)}&listing=${encodeURIComponent(FROM.postId!)}`]);
     });
 });
 
@@ -273,7 +277,8 @@ describe('Stop showing, on the host\'s page', () => {
         calls.stop.mockImplementation(async () => { calls.pair.mockImplementation(async () => null); return false; });
         await shownRow();
         await press('show-on-global-act');
-        expect((globalThis as any).__alerts).toEqual([['Also show this on the global community', 'It comes down later']]);
+        // A short title (the row's 38-character label was cut at two lines as one); the words in the message.
+        expect((globalThis as any).__alerts).toEqual([['Global community', 'It comes down later']]);
         expect(host.textContent).not.toContain('Stop showing');
     });
 
@@ -334,13 +339,13 @@ describe('the door', () => {
 });
 
 describe('a copy of an Offer or a Need', () => {
-    const POST = { id: 'c1', type: 'offer', title: 'Sourdough loaves', description: 'Fresh', author_pubkey: 'hidden', photos: '[]', tags: '', shownCopy: true, shownFrom: FROM, shownPrice: '20 fixed' };
+    const POST = { id: 'c1', type: 'offer', title: 'Sourdough loaves', description: 'Fresh', author_pubkey: 'hidden', photos: '[]', tags: '', shownCopy: true, shownFrom: FROM, shownPrice: '2000 fixed' };
     const LINE = `20 Beans in ${LONG_NAME} · You can't buy or take this until ${LONG_NAME} welcomes you.`;
 
     it.each([['light', lightColors], ['dark', darkColors]])('the card\'s line stays inside 320 dp at 1.3× text, %s', async (scheme, colors) => {
         theme.scheme = scheme;
         theme.colors = colors;
-        await draw(createElement(ListingCopyLine, { copy: { from: FROM, price: { beans: 20, per: 'fixed' } } }));
+        await draw(createElement(ListingCopyLine, { copy: { from: FROM, price: { price_c: 2000, per: 'fixed' } } }));
         const line = byId('listing-copy-line')!;
         expect(line.textContent).toBe(LINE);
         const box = layOut(byId('floor')!, { width: WIDTH, height: 568 }, { fontScale: 1.3 }).box(line);
@@ -352,11 +357,13 @@ describe('a copy of an Offer or a Need', () => {
         await draw(createElement(ListingCopyDetail, { post: POST }));
         const page = byId('listing-copy')!;
         expect(byId('event-copy-door')!.textContent).toContain(LINE);
+        // The home price in whole hundredths (2000): 20 Beans, never a hundredth read as a Bean ("0.20 Beans" holds LINE too).
+        expect(byId('event-copy-door')!.textContent).not.toContain('0.20 Beans');
         expect(byId('event-copy-ask')!.textContent).toContain(`Ask to join ${LONG_NAME}`);
         await press('event-copy-ask');
         expect(world.pushed).toHaveLength(1);
         expect(world.pushed[0]).toContain('community-card');
-        expect(page.textContent).not.toMatch(/Accept|Message|Offer to Fulfill|Ask to borrow|POSTED BY|ASKING PRICE|hidden/);
+        expect(page.textContent).not.toMatch(/Accept|Message|I can do this|Ask to borrow|POSTED BY|ASKING PRICE|hidden/);
         expect(byId('listing-copy-report')).not.toBeNull();
     });
 
@@ -370,10 +377,10 @@ describe('a copy of an Offer or a Need', () => {
         await draw(createElement(ListingCopyDetail, { post: POST }));
         const kav = host.querySelector('[data-kav]')!;
         expect(kav).not.toBeNull();
-        expect(kav.getAttribute('data-kav')).toBe('padding');
+        // The scroll view itself (the library's KeyboardAwareScrollView) scrolls the words box above the keyboard.
+        expect(kav.getAttribute('data-kav')).toBe('scroll');
         expect(kav.contains(byId('listing-copy-report'))).toBe(true);
-        expect(kav.querySelector('[data-taps]')?.getAttribute('data-taps')).toBe('handled');
-        expect(kav.querySelector('[data-taps]')?.contains(byId('listing-copy-report'))).toBe(true);
+        expect(kav.getAttribute('data-taps')).toBe('handled');
     });
 
     it('by invite: the line, the door\'s words, and no button that goes nowhere', async () => {
@@ -458,15 +465,15 @@ describe('a copy of an Offer or a Need', () => {
     });
 
     it('the row the phone holds reads as show-on-global reads a listing', () => {
-        expect(listingForCopy({ id: 'h', type: 'need', category: 'food', title: 'T', description: 'D', credits: 5, price_type: 'hourly', author_pubkey: 'k', lat: 1, lng: 2, tags: 'food.eggs', free_tags: '', status: 'paused' }, ['/p/0']))
-            .toMatchObject({ id: 'h', type: 'need', credits: 5, priceType: 'hourly', authorPublicKey: 'k', audienceScope: 'public', lat: 1, lng: 2, photos: ['/p/0'], tags: ['food.eggs'], status: 'paused' });
+        expect(listingForCopy({ id: 'h', type: 'need', category: 'food', title: 'T', description: 'D', price_c: 500, price_type: 'hourly', author_pubkey: 'k', lat: 1, lng: 2, tags: 'food.eggs', free_tags: '', status: 'paused' }, ['/p/0']))
+            .toMatchObject({ id: 'h', type: 'need', price_c: 500, priceType: 'hourly', authorPublicKey: 'k', audienceScope: 'public', lat: 1, lng: 2, photos: ['/p/0'], tags: ['food.eggs'], status: 'paused' });
     });
 });
 
 describe('the door on a copy (slice GD)', () => {
     const KEY = 'ef'.repeat(32);
     const LABEL = 'Take questions about this on the global community';
-    const OPEN = { id: 'c1', type: 'offer', title: 'Sourdough loaves', description: 'Fresh', author_pubkey: KEY, author_callsign: 'Robin Sellerton of the Valley', photos: '[]', tags: '', shownCopy: true, shownFrom: FROM, shownPrice: '20 fixed', takesQuestions: true };
+    const OPEN = { id: 'c1', type: 'offer', title: 'Sourdough loaves', description: 'Fresh', author_pubkey: KEY, author_callsign: 'Robin Sellerton of the Valley', photos: '[]', tags: '', shownCopy: true, shownFrom: FROM, shownPrice: '2000 fixed', takesQuestions: true };
     const SHUT = { ...OPEN, author_pubkey: 'hidden', author_callsign: '', takesQuestions: undefined };
     const EVENT = { id: 'home-1', title: 'Loaves', authorPublicKey: world.identity.publicKey };
 
@@ -514,7 +521,8 @@ describe('the door on a copy (slice GD)', () => {
             await press('take-questions-tick');
             expect(calls.take).toHaveBeenCalledWith('home-1', false, world.identity);
             expect(calls.noted).not.toHaveBeenCalled();
-            expect((globalThis as any).__alerts).toEqual([[LABEL, 'It stops later']]);
+            // A short title (the tick's own label is 49 characters, cut at two lines on a small phone); the words in the message.
+            expect((globalThis as any).__alerts).toEqual([['Global community', 'It stops later']]);
             expect(byId('take-questions-tick')!.getAttribute('aria-checked')).toBe('false');
         });
 
@@ -523,7 +531,7 @@ describe('the door on a copy (slice GD)', () => {
             calls.take.mockImplementation(async () => ({ refused: 'Not while muted.' }));
             await draw(createElement(ShowOnGlobalHostRow, { event: EVENT as any, enabled: true, listing: true }));
             await press('take-questions-tick');
-            expect((globalThis as any).__alerts).toEqual([[LABEL, 'Not while muted.']]);
+            expect((globalThis as any).__alerts).toEqual([['Global community', 'Not while muted.']]);
         });
 
         it('the composer\'s tick goes with the listing, and a plain one sends none and marks nothing', async () => {
@@ -572,6 +580,18 @@ describe('the door on a copy (slice GD)', () => {
             await press('listing-copy-ask-button');
             expect(calls.openChat).toHaveBeenCalledWith('dm', [KEY, world.identity.publicKey], world.identity.publicKey);
             expect(world.pushed).toEqual(['/chat/conv-1']);
+        });
+
+        it('the chat refused because reports cleared their message requests (R1): said in the member\'s language, dated, not in the node\'s English', async () => {
+            const LIMITED = "People you wrote to reported your message requests, so they were cleared and you can't send new ones until 2026-11-08. You can still answer people who wrote to you, and post.";
+            const es = JSON.parse(readFileSync(path.resolve(__dirname, '../../../../packages/beanpool-core/words/es.json'), 'utf8'));
+            calls.openChat.mockImplementation(async () => { throw Object.assign(new Error(LIMITED), { code: 'dm_requests_limited' }); });
+            await draw(createElement(ListingCopyDetail, { post: OPEN }));
+            setLanguage('es', [es]);
+            try {
+                await press('listing-copy-ask-button');
+                expect((globalThis as any).__alerts.at(-1)?.[1]).toBe('Personas a las que escribiste denunciaron tus solicitudes de mensaje, así que se borraron y no puedes enviar nuevas hasta el 2026-11-08. Todavía puedes responder a quienes te escribieron y publicar.');
+            } finally { setLanguage('en'); }
         });
 
         it('its author has no ask, and can stop from here: a new phone holds no pair to untick', async () => {

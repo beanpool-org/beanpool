@@ -1,10 +1,11 @@
 import { useState, useEffect, useRef, useCallback, useMemo } from 'react';
-import { View, Text, TextInput, Pressable, StyleSheet, SafeAreaView, ScrollView, ActivityIndicator, Alert } from 'react-native';
-import { KeyboardAvoidingView } from 'react-native-keyboard-controller';
+import { View, Text, TextInput, Pressable, StyleSheet, SafeAreaView, ActivityIndicator } from 'react-native';
+import { Alert } from '../utils/keyboard-alert';
+import { KeyboardAwareScrollView } from 'react-native-keyboard-controller';
 import { StatusBar } from 'expo-status-bar';
 import { useRouter, ErrorBoundary } from 'expo-router';
 import * as Clipboard from 'expo-clipboard';
-import { t, tn } from '@beanpool/core';
+import { t, tn, ACCOUNT_RETIRED_WORDS } from '@beanpool/core';
 
 export { ErrorBoundary };
 import { useIdentity } from './IdentityContext';
@@ -35,12 +36,14 @@ import { globalEntryLine } from '../utils/global-entry-line';
 import { askCommunityName, communityName } from '../utils/community-name';
 import { doorNodeAt, openDoorHrefForTap } from '../utils/open-door';
 import { joinAnotherCommunity, joinedNudge, PROTECT_REDIRECT, HOME_REDIRECT } from '../utils/join-another-community';
+import { joinedNudgeWords } from '../utils/joined-nudge-words';
 import { copiesAtFor } from '../utils/copies-rule';
 import { NoWordsNotice } from '../components/NoWordsNotice';
 import { NoScreenCapture, NoScreenLockNote } from '../components/WordsOnScreen';
 import { noWordsBeforeWipe } from '../utils/no-words-copy';
 import { palette, type AppColors } from '../constants/colors';
 import { useOnboardingColors } from './ThemeContext';
+import { twoParagraphs } from '../utils/alert-words';
 
 /**
  * Shown when the active community is reachable but definitively does NOT recognise this identity as a member, or has
@@ -61,7 +64,7 @@ export default function NodeMismatchScreen() {
     const styles = useMemo(() => makeStyles(colors, dark), [colors, dark]);
     const router = useRouter();
     const { identity, setIdentity } = useIdentity();
-    const { nodeUrl, recognition, recheck } = useNodeStatus();
+    const { nodeUrl, recognition, retired: retiredHere, recheck } = useNodeStatus();
     const [input, setInput] = useState(nodeUrl || '');
     const [loading, setLoading] = useState(false);
     // The delete asks each community to stop the push alerts first, which can take a few seconds (UNREGISTER_TIMEOUT_MS):
@@ -115,7 +118,7 @@ export default function NodeMismatchScreen() {
 
     // The community the page is about: the one in use, or one that a Reconnect (or a saved pick) asked and that said no.
     // The phone is still on the one in use then: nothing was written.
-    const [asked, setAsked] = useState<{ url: string; answer: 'stranger' | 'closed'; profile: NodeProfile | null; reachable: boolean } | null>(null);
+    const [asked, setAsked] = useState<{ url: string; answer: 'stranger' | 'closed'; retired?: boolean; profile: NodeProfile | null; reachable: boolean } | null>(null);
     const pageUrl = asked?.url ?? nodeUrl;
     const pageIsGlobal = isGlobalCommunity(pageUrl);
     const plan = mismatchPlan({
@@ -188,7 +191,7 @@ export default function NodeMismatchScreen() {
                 setAsked(null);
                 setHere({ profile: answer.profile, reachable: answer.reachable });
             } else {
-                setAsked({ url, answer: answer.kind, profile: answer.profile, reachable: answer.reachable });
+                setAsked({ url, answer: answer.kind, retired: answer.kind === 'closed' && answer.retired === true, profile: answer.profile, reachable: answer.reachable });
                 setAddressUnfolded(false);
             }
         } catch (e: any) {
@@ -229,7 +232,8 @@ export default function NodeMismatchScreen() {
             });
             await recheck().catch(() => 'unknown');
             setInviteText('');
-            const nudge = joinedNudge(joined.name, await copiesAtFor(joined.url));
+            // In the member's language, as every screen that joins another community (utils/joined-nudge-words).
+            const nudge = joinedNudgeWords(joinedNudge(joined.name, await copiesAtFor(joined.url)), joined.name);
             Alert.alert(nudge.title, nudge.body, [
                 { text: nudge.later, onPress: () => router.replace({ pathname: '/profile-setup', params: { redirect: HOME_REDIRECT } }) },
                 // Only where each community keeps its own sign-in copy (a build without a key vault).
@@ -287,10 +291,10 @@ export default function NodeMismatchScreen() {
     function handleConfirmWipe() {
         const hasWords = hasMnemonic(identity);
         Alert.alert(
-            t('Delete this account from this phone?'),
-            hasWords
+            t('Delete'),
+            twoParagraphs(t('Delete this account from this phone?'), hasWords
                 ? t('Only do this if you have written your 12 words down. They are the only way back in, apart from a sign-in account linked on a community that holds a recovery piece for you.\n\n{line}', { line: keyLineWords(NO_OTHER_COMMUNITY_LINE) })
-                : t('{noWords}\n\n{line}\n\nSwitching communities is almost certainly what you want instead.', { noWords: settingsLineWords(noWordsBeforeWipe()), line: keyLineWords(NO_OTHER_COMMUNITY_LINE) }),
+                : t('{noWords}\n\n{line}\n\nSwitching communities is almost certainly what you want instead.', { noWords: settingsLineWords(noWordsBeforeWipe()), line: keyLineWords(NO_OTHER_COMMUNITY_LINE) })),
             [
                 { text: t('Cancel'), style: 'cancel' },
                 {
@@ -313,12 +317,18 @@ export default function NodeMismatchScreen() {
         );
     }
 
+    // The closed page is about an account an owner retired as an empty duplicate (403 `account_retired`), not one the
+    // community removed or its owner deleted: its own title and one line saying what to do (core ACCOUNT_RETIRED_WORDS, the
+    // web app's words too). Everything else on the page, Delete my account included, is the closed page's.
+    const retiredPage = plan.page === 'closed' && (asked ? asked.retired === true : retiredHere === true);
     // The page's words (§E). A page about a community the phone isn't on says so: nothing was changed.
     const title = plan.page === 'open' ? t("You're not a member here yet")
+        : retiredPage ? t('Your account in {name} was retired', { name: pageName })
         : plan.page === 'closed' ? t('Your account in {name} was closed', { name: pageName })
         : t("This community doesn't recognise you");
     const body = plan.page === 'open'
         ? t('{name} lets anyone join. Your account is fine: join with it, or go back to one of your communities.', { name: pageIsGlobal ? t('The global community') : nameOf(pageUrl) })
+        : retiredPage ? t(ACCOUNT_RETIRED_WORDS.line)
         : plan.page === 'closed' ? t('You deleted it, or the community removed it. Your other communities are not affected.')
         : plan.page === 'preview' ? t('This community is in a private preview. Ask its owner for an invite.')
         : asked ? t("Your account is fine, but that community doesn't have you as a member. This usually means the address is wrong, or you haven't joined it yet.")
@@ -337,8 +347,8 @@ export default function NodeMismatchScreen() {
     return (
         <SafeAreaView style={styles.container}>
             <StatusBar style={dark ? 'light' : 'dark'} />
-            <KeyboardAvoidingView behavior="padding" style={{ flex: 1 }}>
-                <ScrollView contentContainerStyle={styles.scroll}>
+            {/* The scroll view scrolls the field being typed in above the keyboard (it replaced a KeyboardAvoidingView around a plain ScrollView, which shrank the page but never scrolled to the field). */}
+            <KeyboardAwareScrollView contentContainerStyle={styles.scroll} keyboardShouldPersistTaps="handled" bottomOffset={24}>
                     <View style={styles.card}>
                         <Text style={styles.emoji}>{emoji}</Text>
                         <Text style={styles.title} accessibilityRole="header">{title}</Text>
@@ -470,9 +480,13 @@ export default function NodeMismatchScreen() {
                             community the phone is on, so not for one a Reconnect asked). */}
                         {plan.page === 'closed' && !asked && (
                             <View style={styles.closedDeleteBox}>
-                                <Text style={styles.hint}>
-                                    {t('If {name} removed you, it still keeps your profile, so a vote could bring you back. Deleting your account there erases it.', { name: pageName })}
-                                </Text>
+                                {/* A retired account was not removed, and no vote brings it back (an owner's Bring back
+                                    does): this hint is a removed account's. */}
+                                {!retiredPage && (
+                                    <Text style={styles.hint}>
+                                        {t('If {name} removed you, it still keeps your profile, so a vote could bring you back. Deleting your account there erases it.', { name: pageName })}
+                                    </Text>
+                                )}
                                 <Pressable
                                     style={styles.outlineBtn}
                                     onPress={() => router.push(CLOSED_ACCOUNT_DELETE)}
@@ -546,8 +560,7 @@ export default function NodeMismatchScreen() {
                             </View>
                         )}
                     </View>
-                </ScrollView>
-            </KeyboardAvoidingView>
+            </KeyboardAwareScrollView>
         </SafeAreaView>
     );
 }

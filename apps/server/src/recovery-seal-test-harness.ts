@@ -24,6 +24,7 @@ import { fileURLToPath } from 'node:url';
 import Database from 'better-sqlite3';
 import { sealSeedToSso, openSeedFromSso } from '@beanpool/core';
 import { pinMainServerForTests } from './standby-pin-test-helper.js';
+import { signRequest, SIGNED_FOR_HEADER, signedForHost } from './signed-request-test-helper.js';
 
 /** The seal's own command line (the rollback command, run as a command in 7 and 21). */
 export const SEAL_CLI = path.join(path.dirname(fileURLToPath(import.meta.url)), 'services', 'recovery-seal-key.ts');
@@ -776,7 +777,8 @@ export async function bootParent() {
             headers: {
                 'Content-Type': 'application/json',
                 'X-Public-Key': id.pk,
-                'X-Signature': crypto.sign(null, Buffer.from(`POST\n${p}\n${ts}\n${nonce}\n${bodyString}`), id.priv).toString('base64'),
+                'X-Signature': signRequest(id.priv, { method: 'POST', path: p, timestamp: ts, nonce, body: bodyString }),
+                [SIGNED_FOR_HEADER]: signedForHost(),
                 'X-Timestamp': String(ts),
                 'X-Nonce': nonce,
             },
@@ -806,17 +808,21 @@ export async function bootParent() {
         };
     }
 
-    /** Open a collection for `callsign` and release its Google copy with `sub`. */
+    /**
+     * Restore the account called `callsign` with its Google copy and `sub`, as both apps do since S2: a find with the
+     * sign-in, then the collect of that account's key by the find's hold, which opens the session and releases the copy in
+     * one request. The device sends that member's key whether or not the find named it, so a refusal is the server's own.
+     * `released` is that collect's answer as the release's was before S3: the session's progress, or the refusal.
+     */
     async function collectGoogle(callsign: string, sub: string) {
         const eph = newId();
-        const opened = await call(eph, '/api/recovery/collect', { callsign });
-        const collectionId = opened.body?.collectionId;
-        const n = (await call(eph, '/api/recovery/collect/sso-nonce', { collectionId })).body?.nonce;
+        const n = (await call(eph, '/api/recovery/find-nonce', {})).body?.nonce;
         const token = googleToken(sub, n);
-        const released = await call(eph, '/api/recovery/collect/sso', {
-            collectionId, provider: 'google', idToken: token, nonce: n,
-        });
-        return { eph, opened, collectionId, released, nonce: n, token };
+        const found = await call(eph, '/api/recovery/find', { provider: 'google', idToken: token, nonce: n });
+        const pk = (db.prepare('SELECT public_key FROM members WHERE callsign = ?').get(callsign) as { public_key: string } | undefined)?.public_key ?? '';
+        const collected = await call(eph, '/api/recovery/collect', { candidatePublicKey: pk });
+        const released = { status: collected.status, body: collected.status === 200 ? collected.body?.progress : collected.body };
+        return { eph, pk, found, collectionId: collected.body?.collectionId as string | undefined, released, nonce: n, token };
     }
 
     /** The database as files on disk: state.db and whatever WAL sits beside it. */

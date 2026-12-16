@@ -14,7 +14,10 @@
  * phone is a member there (utils/knock-address.ts `knockFromNode`); otherwise it is left out, and the members' list
  * says the request came from the BeanPool app.
  *
- *   POST <community>/api/join/knock          { message, callsign, avatar?, fromNode?, toNode }  → 201 { knock: { status: 'pending' } }
+ *   POST <community>/api/join/knock          { message, callsign, avatar?, fromNode?, toNode, forumPosts?, forumSecret? }
+ *                                            → 201 { knock: { status: 'pending' } }
+ *   (`forumPosts` and `forumSecret`: up to three of the asker's own posts on the worldwide forum, picked on the form, forums
+ *   F11b: utils/forum-ask-picks.ts and core forumAskSend.)
  *   GET  <community>/api/join/knock/status   → { status: 'none' | 'pending' } | { status: 'approved', invite, expiresAt }
  *
  * ## What the member is told
@@ -33,7 +36,7 @@
  */
 
 import AsyncStorage from '@react-native-async-storage/async-storage';
-import { KNOCK_ANSWERABLE_DAYS, knockStillAnswerable, t, word } from '@beanpool/core';
+import { KNOCK_ANSWERABLE_DAYS, KNOCK_MESSAGE_MIN_CHARS, isPeekTicket, knockMessageChars, knockStillAnswerable, notANameIn, notANameWords, t, word, retryAfterSecondsOf, type ForumAskSend } from '@beanpool/core';
 import { signedGet, signedPost } from './node-post';
 import { communityOrigin } from './community-directory';
 import { GLOBAL_NODE_URL } from './node-profile';
@@ -51,7 +54,11 @@ export const KNOCK_CANCEL_BLOCK_HOURS = 24;
  * keep their import.
  */
 export { KNOCK_ANSWERABLE_DAYS, knockStillAnswerable };
-/** The node's limits (engine/knocks.ts KNOCK_RULES): what the form holds the member to before sending. */
+/**
+ * The node's limits (engine/knocks.ts KNOCK_RULES): what the form holds the member to before sending. The fewest characters
+ * a message may have is core's KNOCK_MESSAGE_MIN_CHARS (knock-message.ts), the node's and the web app's too; re-exported.
+ */
+export { KNOCK_MESSAGE_MIN_CHARS };
 export const KNOCK_MESSAGE_CHARS = 280;
 export const KNOCK_CALLSIGN_CHARS = 20;
 const KNOCK_AVATAR_CHARS = 150_000;
@@ -73,6 +80,8 @@ export const KNOCK_MESSAGES = {
     none: word('This request is no longer open. You can ask again.'),
     cancelled: word('You cancelled your request. You can ask again after 24 hours.'),
     invited: word('A member invited you. Join now to become a member.'),
+    /** The yes has been used: this key is a member there now (`member: true` beside the yes, global yes Y1). */
+    member: word('You are already a member of this community.'),
 } as const;
 
 export type KnockSendResult =
@@ -90,11 +99,13 @@ export type KnockSendResult =
 export type KnockStatus =
     | { status: 'none' }
     | { status: 'pending' }
-    | { status: 'approved'; invite: string; expiresAt: string | null };
+    /** `member`: the yes has been used, and the key is a member there now (the node says so beside the yes, global yes Y1). */
+    | { status: 'approved'; invite: string; expiresAt: string | null; member?: true };
 
 export type KnockStatusResult =
     | { ok: true; value: KnockStatus }
-    | { ok: false; kind: 'refused'; status: number; code: string | null; message: string }
+    /** `retryAfterSeconds`: a 429's Retry-After, when it named a wait (the screen waits that long before asking again). */
+    | { ok: false; kind: 'refused'; status: number; code: string | null; message: string; retryAfterSeconds?: number }
     | { ok: false; kind: 'no_address' | 'unreachable'; message: string };
 
 export interface KnockRequest {
@@ -102,6 +113,17 @@ export interface KnockRequest {
     callsign: string;
     /** A photo as a data URL, or a shipped `bundled://` picture. Left out when it isn't one of those. */
     avatar?: string | null;
+    /**
+     * The ticket of the link shared outside that the request comes after (shared-listing door A3): the community names
+     * the listing and the member who shared it to whoever answers. Left out unless it has a ticket's shape; the
+     * community never refuses a request for one that opens nothing.
+     */
+    peek?: string | null;
+    /**
+     * Up to three of the asker's own posts on the worldwide forum and their secret there, as core's forumAskSend makes them
+     * from the picker (forums F11b, utils/forum-ask-picks.ts). Left out when null: the request goes plain.
+     */
+    forum?: ForumAskSend | null;
 }
 
 // ── The form ────────────────────────────────────────────────────────────────────────────────────────────────
@@ -112,10 +134,17 @@ const chars = (s: string) => Array.from(s).length;
 export function knockFormProblem(req: KnockRequest): string | null {
     const name = req.callsign.replace(/\s+/g, ' ').trim();
     if (chars(name) < 2) return 'Please give a name of at least 2 characters.';
+    // An invite or a web address is no name (core name-box.ts; card callsign-link-guard): a yes joins under it, and the
+    // node refuses it. In English, as the lines here are (components/find-community-lines.ts says it). Before the length,
+    // as a pasted link is longer than a name.
+    const notAName = notANameIn(req.callsign);
+    if (notAName) return notANameWords(notAName);
     if (chars(name) > KNOCK_CALLSIGN_CHARS) return `Please keep your name to ${KNOCK_CALLSIGN_CHARS} characters.`;
-    const message = req.message.trim();
-    if (!message) return 'Please say a few words about yourself.';
-    if (chars(message) > KNOCK_MESSAGE_CHARS) return `Please keep your message to ${KNOCK_MESSAGE_CHARS} characters.`;
+    // Counted as the node counts it (core knock-message.ts): control characters out, the ends trimmed, in characters.
+    const length = knockMessageChars(req.message);
+    if (length === 0) return 'Please say a few words about yourself.';
+    if (length < KNOCK_MESSAGE_MIN_CHARS) return `Please say a little more about yourself: at least ${KNOCK_MESSAGE_MIN_CHARS} characters.`;
+    if (length > KNOCK_MESSAGE_CHARS) return `Please keep your message to ${KNOCK_MESSAGE_CHARS} characters.`;
     return null;
 }
 
@@ -137,7 +166,7 @@ export function knockAvatar(value: string | null | undefined): string | undefine
  */
 export function knockBody(
     req: KnockRequest, toNode?: string, fromNode: string | null = KNOCK_FROM_NODE,
-): { message: string; callsign: string; fromNode?: string; toNode?: string; avatar?: string } {
+): { message: string; callsign: string; fromNode?: string; toNode?: string; avatar?: string; peek?: string } & Partial<ForumAskSend> {
     const avatar = knockAvatar(req.avatar);
     return {
         message: req.message.trim(),
@@ -145,6 +174,8 @@ export function knockBody(
         ...(fromNode ? { fromNode } : {}),
         ...(toNode ? { toNode } : {}),
         ...(avatar ? { avatar } : {}),
+        ...(isPeekTicket(req.peek) ? { peek: req.peek } : {}),
+        ...(req.forum ? { forumPosts: req.forum.forumPosts, forumSecret: req.forum.forumSecret } : {}),
     };
 }
 
@@ -204,7 +235,8 @@ export async function readKnockStatus(communityUrl: string | null, identity: Bea
     }
     if (!res.ok) {
         const { message, code } = await readError(res);
-        return { ok: false, kind: 'refused', status: res.status, code, message: message ?? KNOCK_MESSAGES.unreadable };
+        const wait = retryAfterSecondsOf(res.headers?.get?.('Retry-After'));
+        return { ok: false, kind: 'refused', status: res.status, code, message: message ?? KNOCK_MESSAGES.unreadable, ...(wait !== null ? { retryAfterSeconds: wait } : {}) };
     }
     const body = await res.json().catch(() => null) as Record<string, unknown> | null;
     const status = readStatus(body);
@@ -246,7 +278,10 @@ export function readStatus(body: unknown): KnockStatus | null {
     if (typeof b.status !== 'string') return null;
     if (b.status === 'none') return { status: 'none' };
     if (b.status === 'approved' && typeof b.invite === 'string' && b.invite.trim()) {
-        return { status: 'approved', invite: b.invite.trim(), expiresAt: typeof b.expiresAt === 'string' ? b.expiresAt : null };
+        return {
+            status: 'approved', invite: b.invite.trim(), expiresAt: typeof b.expiresAt === 'string' ? b.expiresAt : null,
+            ...(b.member === true ? { member: true as const } : {}),
+        };
     }
     return { status: 'pending' };
 }
@@ -381,7 +416,10 @@ export function knockCardState(
     }
     switch (status.value.status) {
         case 'pending': return { kind: 'waiting', note: KNOCK_MESSAGES.waiting };
-        case 'approved': return { kind: 'invited', invite: status.value.invite, note: KNOCK_MESSAGES.invited };
+        // A yes already used (the key joined, on this phone or another device): a member, never Join again.
+        case 'approved': return status.value.member
+            ? { kind: 'member', note: KNOCK_MESSAGES.member }
+            : { kind: 'invited', invite: status.value.invite, note: KNOCK_MESSAGES.invited };
         default: return { kind: 'ask', note: KNOCK_MESSAGES.none };
     }
 }
@@ -399,6 +437,8 @@ export function cardKnockLines(
         const s = statuses[k.url];
         if (!s || !s.ok) continue;
         const name = k.name ?? k.url.replace(/^https:\/\//, '');
+        // A yes already used is no news: the key is a member there (global yes Y1).
+        if (s.value.status === 'approved' && s.value.member) continue;
         if (s.value.status === 'approved') lines.push({ url: k.url, text: t('{name} said yes. Join now.', { name }), invited: true });
         else if (s.value.status === 'pending') lines.push({ url: k.url, text: t('Waiting for {name}: usually a few days.', { name }), invited: false });
     }

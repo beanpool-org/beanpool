@@ -194,3 +194,226 @@ export function messageBackstopDue(lastReadAt: number, now: number, alive: boole
     if (!alive) return true;
     return now - lastReadAt >= MESSAGE_BACKSTOP_ALIVE_MS - MESSAGE_BACKSTOP_TICK_MS / 2;
 }
+
+// ===================== WIDE DOORBELLS =====================
+
+/**
+ * The events a node sends to every member socket (or to many) that change something only a few screens show: an open
+ * group made or changed, a member's card (an owner's action, a vouch, a badge, a holiday), a removed account, an
+ * announcement. Every phone answered each with its whole catch-up sync at once, the area's listings included, so one
+ * open-group create on the global node sent p95 to 9.3 s at 100 open phones and to 30 s timeouts at 200
+ * (scratch/capacity-1104/REPORT.md, bottleneck 2). The apps now show what the event carries at once (the announcement;
+ * the screens that show groups, a card or Home read that one thing again), and any whole sync the event still needs
+ * waits a random 0–5 minutes, one for a burst (createDeferredSync), and is dropped when a sync starts meanwhile.
+ *
+ * `profile_updated` or `user_pruned` naming the member themself is not wide: that change is theirs (their standing,
+ * their listings paused), and one phone syncing at once is no crowd.
+ */
+export const WIDE_DOORBELL_TYPES: ReadonlySet<string> = new Set([
+    'group_created', 'group_updated', 'profile_updated', 'user_pruned', 'system_announcement',
+]);
+
+/** The deferred sync waits a uniformly random 0–5 minutes: the apps' own periodic sync's period. */
+export const WIDE_SYNC_SPREAD_MS = 300_000;
+
+/** The random wait before the sync a wide doorbell still needs. */
+export function wideSyncDelayMs(random: () => number = Math.random): number {
+    return Math.floor(random() * WIDE_SYNC_SPREAD_MS);
+}
+
+/**
+ * Whether a live-feed event is a wide doorbell for the member whose socket it came on (`selfKey`, null when the socket
+ * is not signed by one). A card change or removal naming that member is theirs, not wide; one naming nobody (the bare
+ * doorbell a visitor's or a suspended member's socket gets) is wide, since it names no one in particular.
+ *
+ * A group made or changed is wide only when the group it carries is open: an open group's is the one the node sends to
+ * every socket (state-engine.ts createGroup, updateGroup, updateGroupPolicy). A private group's goes to its own members
+ * alone (its rename, photo or policy, its closing by vote, someone seated in a place circle, which stays invite-only),
+ * so it is no crowd and its refresh stays immediate. Every group event the node sends carries its group (groupAsListed);
+ * one that carried none would name no group in particular, so it is wide, as a bare card doorbell is.
+ */
+export function isWideDoorbell(event: unknown, selfKey: string | null | undefined): boolean {
+    if (!isObject(event) || typeof event.type !== 'string' || !WIDE_DOORBELL_TYPES.has(event.type)) return false;
+    if ((event.type === 'group_created' || event.type === 'group_updated') && isObject(event.group)) {
+        return event.group.joinPolicy === 'open';
+    }
+    if (event.type === 'profile_updated' || event.type === 'user_pruned') {
+        const named = typeof event.publicKey === 'string' && event.publicKey ? event.publicKey : null;
+        if (named !== null && !!selfKey && named === selfKey) return false;
+    }
+    return true;
+}
+
+export interface DeferredSyncDeps {
+    /** Starts the app's catch-up sync (its own queue coalesces it with any already running). */
+    run: () => void;
+    /** When the app's last catch-up sync started, in ms (0 when none has): one that started after a doorbell read its change. */
+    lastSyncStartedAt: () => number;
+    now?: () => number;
+    random?: () => number;
+    setTimer?: (fn: () => void, ms: number) => unknown;
+    clearTimer?: (handle: unknown) => void;
+}
+
+export interface DeferredSync {
+    /** A wide doorbell rang that still needs a sync: one is set for a random 0–5 minutes on, unless one is set already. */
+    ask(): void;
+    /** The socket closed: its reopening runs a catch-up sync of its own, which covers what was asked. */
+    cancel(): void;
+    isPending(): boolean;
+}
+
+/**
+ * The one deferred sync for a burst of wide doorbells. However many ring, at most one timer is set; when it fires it
+ * syncs only if no sync has started since the last doorbell (that sync read everything changed before it), so a
+ * periodic or foreground sync in between takes its place. A doorbell after that sync started is still owed one.
+ */
+export function createDeferredSync(deps: DeferredSyncDeps): DeferredSync {
+    // Read when used, not when made: a fake clock or random installed after this was made still counts.
+    const now = deps.now ?? (() => Date.now());
+    const random = deps.random ?? (() => Math.random());
+    const setTimer = deps.setTimer ?? ((fn: () => void, ms: number) => setTimeout(fn, ms));
+    const clearTimer = deps.clearTimer ?? ((h: unknown) => clearTimeout(h as ReturnType<typeof setTimeout>));
+    let timer: unknown = null;
+    let lastAskAt = 0;
+    const fire = () => {
+        timer = null;
+        if (deps.lastSyncStartedAt() > lastAskAt) return;
+        deps.run();
+    };
+    return {
+        ask() {
+            lastAskAt = now();
+            if (timer !== null) return;
+            timer = setTimer(fire, wideSyncDelayMs(random));
+        },
+        cancel() {
+            if (timer !== null) clearTimer(timer);
+            timer = null;
+        },
+        isPending() {
+            return timer !== null;
+        },
+    };
+}
+
+// ===================== LISTING DOORBELLS AND HOME'S TURN =====================
+
+/**
+ * A new listing by someone else that the node sent to every phone near it: public (said by the payload itself, as
+ * `livePostChange` has it, since "unknown" must not read as "public"), `new_post`, and neither written by this member nor
+ * taken by them. An offer or need of this kind the apps write into what they hold (`livePostChange`) and ring nothing;
+ * the rest (an event, a poll, any other kind) still rings, and every open phone near it then read its chats and its
+ * groups as well as the listings, in the same few seconds (scratch/global-node/REPORT-global-load-rehearsal-2026-11-07.md
+ * §5, §8 fix 2).
+ *
+ * Nothing in the chats list, the unread count or "your groups" is changed by such a listing: those come from messages,
+ * memberships and the member's own RSVPs, hosting and keeping, and the member does none of that by someone else's new
+ * public post appearing. (An event an enterprise they keep puts up, and the chat it makes, are the one thing that
+ * reaches them: their next read, the 120 s backstop or opening Chats, brings it.) The listing's own readers (Home, the
+ * market, the map) still ring. False when the member's key is not known: the listing might be theirs.
+ */
+export function isOthersListingDoorbell(event: unknown, selfKey: string | null | undefined): boolean {
+    if (!selfKey || !isObject(event) || event.type !== 'new_post' || !isObject(event.post)) return false;
+    const post = event.post;
+    if (post.audienceScope !== 'public') return false;
+    if (typeof post.authorPublicKey !== 'string' || !post.authorPublicKey || post.authorPublicKey === selfKey) return false;
+    return post.acceptedBy !== selfKey;
+}
+
+/**
+ * Whether a live-feed event reached a crowd of open phones at the same moment, for the screen that re-reads on it: a
+ * listing by someone else (isOthersListingDoorbell), a vote cast on a decision (sent to every socket), or a wide
+ * doorbell (isWideDoorbell). A change of the member's own, or one only a few people get (a deal's step, an invitation, a
+ * private group), is no crowd and is read as soon as before. An announcement is no crowd for Home either: it is a notice
+ * the member is shown at once, and the Notices card on Home follows it, 3 s on, as it always has.
+ */
+export function isCrowdDoorbell(event: unknown, selfKey: string | null | undefined): boolean {
+    if (isOthersListingDoorbell(event, selfKey)) return true;
+    if (!isObject(event) || event.type === 'system_announcement') return false;
+    return event.type === 'decision_vote_cast' || isWideDoorbell(event, selfKey);
+}
+
+/** Home reads this long after the last bell about the member themself, and at the soonest after a crowd's. */
+export const HOME_BELL_SETTLE_MS = 3_000;
+/** A crowd's bell is read at the latest this long after it rang (crowdBellDelayMs). */
+export const HOME_BELL_CROWD_MAX_MS = 15_000;
+
+/**
+ * Home's wait after a crowd's doorbell: a uniformly random HOME_BELL_SETTLE_MS to HOME_BELL_CROWD_MAX_MS, drawn by each
+ * device for itself. Every nearby phone read Home exactly 3 s after the same listing, so the node built about a hundred
+ * Homes back to back and held its loop for that long (scratch/global-node/REPORT-global-load-rehearsal-2026-11-07.md §5).
+ * The reads and their answers are the same; only the moment differs.
+ */
+export function crowdBellDelayMs(random: () => number = Math.random): number {
+    const r = random();
+    const unit = Number.isFinite(r) ? Math.min(1, Math.max(0, r)) : 0;
+    return Math.min(HOME_BELL_CROWD_MAX_MS, HOME_BELL_SETTLE_MS + Math.floor(unit * (HOME_BELL_CROWD_MAX_MS - HOME_BELL_SETTLE_MS + 1)));
+}
+
+/** How long Home waits after this event: a crowd's random turn (crowdBellDelayMs), or HOME_BELL_SETTLE_MS for the rest. */
+export function homeBellDelayMs(event: unknown, selfKey: string | null | undefined, random: () => number = Math.random): number {
+    return isCrowdDoorbell(event, selfKey) ? crowdBellDelayMs(random) : HOME_BELL_SETTLE_MS;
+}
+
+export interface HomeBellTimers {
+    set: (fn: () => void, ms: number) => unknown;
+    clear: (handle: unknown) => void;
+}
+
+export interface HomeBellSettleDeps {
+    /** The read Home owes after a bell. */
+    run: () => void;
+    /** The wait after a bell about the member themself, pushed back by each one that follows: HOME_BELL_SETTLE_MS. */
+    settleMs?: number;
+    /** This device's wait after a crowd's bell: crowdBellDelayMs. */
+    crowdDelayMs?: () => number;
+    /** Looked up when used, so a fake clock installed after this was made still counts. */
+    timers?: HomeBellTimers;
+}
+
+export interface HomeBellSettle {
+    /** A bell Home cares about rang; `crowd` says it reached every phone near it at once (isCrowdDoorbell). */
+    ring(crowd: boolean): void;
+    cancel(): void;
+    isPending(): boolean;
+}
+
+/**
+ * How Home waits after its doorbells, for the phone and the web app alike. A bell about the member themself is read
+ * `settleMs` after the last one (each pushes it back, so a burst is one read). A bell that reached a crowd sets one
+ * random turn, from the first of a burst, of crowdBellDelayMs, and later bells leave it where it is, so a run of them
+ * cannot hold the read off: it comes at the latest 15 s after the first. Whichever is read first covers the other.
+ */
+export function createHomeBellSettle(deps: HomeBellSettleDeps): HomeBellSettle {
+    const settleMs = deps.settleMs ?? HOME_BELL_SETTLE_MS;
+    const crowdDelay = deps.crowdDelayMs ?? (() => crowdBellDelayMs());
+    const timers: HomeBellTimers = deps.timers ?? {
+        set: (fn, ms) => setTimeout(fn, ms),
+        clear: (h) => clearTimeout(h as ReturnType<typeof setTimeout>),
+    };
+    let near: unknown = null;
+    let crowd: unknown = null;
+    const clearBoth = () => {
+        if (near !== null) timers.clear(near);
+        if (crowd !== null) timers.clear(crowd);
+        near = null;
+        crowd = null;
+    };
+    const read = () => {
+        clearBoth();
+        deps.run();
+    };
+    return {
+        ring(isCrowd) {
+            if (isCrowd) {
+                if (crowd === null) crowd = timers.set(read, crowdDelay());
+                return;
+            }
+            if (near !== null) timers.clear(near);
+            near = timers.set(read, settleMs);
+        },
+        cancel: clearBoth,
+        isPending: () => near !== null || crowd !== null,
+    };
+}

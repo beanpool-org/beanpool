@@ -38,11 +38,15 @@ vi.mock('../../app/ThemeContext', () => ({
     useStyles: (make: (c: { colors: unknown }) => unknown) => make({ colors: theme.colors }),
 }));
 vi.mock('../db', () => ({}));
+vi.mock('@expo/vector-icons', () => ({ MaterialCommunityIcons: () => null }));
 
 import { lightColors, darkColors } from '../../constants/colors';
 import { DmKeyChangedBanner } from '../../components/chat/DmKeyChangedBanner';
+import { DmKeyChangedNotice } from '../../components/chat/DmKeyChangedNotice';
+import { dmKeyChangedNoticeText, dmKeyCodeCopy, dmKeyCodeState, dmKeyCodeShowsVerified } from '../dm-key-change';
+import { CHAT_MEMORY_RESET_WORDS } from '../dm-guard-list';
 import { MyKeyCodeCard } from '../../components/MyKeyCodeCard';
-import { dmKeyChangeStyleSpec, DM_KEY_CHANGE_TEXT_ON, DM_KEY_CHANGE_TOUCH_TARGETS, dmKeyChangeCopy, rekeyedOnText, DM_FIRST_SIGHT_LEAD, DM_RESET_LEAD, dmKeyBannerMaxHeight, dmThreadFloor, DM_KEY_BANNER_FLOOR } from '../dm-key-change';
+import { dmKeyChangeStyleSpec, DM_KEY_CHANGE_TEXT_ON, DM_KEY_CHANGE_TOUCH_TARGETS, dmKeyChangeCopy, rekeyedOnText, dmKeyBannerMaxHeight } from '../dm-key-change';
 import { keyCodeOf, keyCodeSpoken } from '../key-code';
 
 const CODE = /^\d{4} \d{4} \d{4} \d{4} \d{4}$/;
@@ -118,14 +122,15 @@ describe.each([['light', lightColors], ['dark', darkColors]] as const)('the key-
         expect(host.textContent).toContain("This community doesn't list a single key for Ben in this chat, so there is no key to continue with.");
     });
 
-    it('rule 5 with one listed key (15 Oct words design, D1): the listed key\'s code, the tick, Continue only after it, and its own body', async () => {
-        const onContinue = vi.fn();
-        render(createElement(DmKeyChangedBanner, { peerName: 'Ben', change: { offeredPeer: newKey, firstSight: true, unplaced: true }, onContinue, onNotNow: vi.fn() }));
-        expect(host.querySelector('[aria-label^="Key code:"]')).not.toBeNull();
-        expect(host.textContent).toContain("This phone can't match this chat to one key. What you can read here may not be from Ben, and the messages it couldn't open stay that way.");
-        expect(host.textContent).not.toContain(DM_FIRST_SIGHT_LEAD);
-        expect(host.querySelector('[role="checkbox"]')).not.toBeNull();
-        expect(button('Continue with the new key')).not.toBeNull();
+    // Signal's model, S2 (DESIGN-dm-key-signal-model §4, §7): first sight, the reset's re-seed and rule 5 take a single listed
+    // key by themselves, so no card of theirs names a key, and their opening sentences ("checking this chat from the start",
+    // the reset's, and rule 5's body with a code) are gone. A card with a code is a verified person's, whatever else it says.
+    it('a card with a code says only the verified person\'s words: the first-sight, reset and rule-5 bodies are gone (S2)', () => {
+        render(createElement(DmKeyChangedBanner, { peerName: 'Ben', change: { offeredPeer: newKey, firstSight: true, unplaced: true, verified: true }, onContinue: vi.fn(), onNotNow: vi.fn() }));
+        expect(host.textContent).toContain('You marked Ben as verified, so this phone is asking before it sends to a new key. Anything you send now would go to the new key.');
+        expect(host.textContent).not.toContain('checking this chat from the start');
+        expect(host.textContent).not.toContain("can't match this chat to one key");
+        expect(host.textContent).not.toContain('The earlier messages here came from');
     });
 
     it('rule 5 with no single key listed: no code, no tick, no Continue; only "Not now"', () => {
@@ -137,11 +142,9 @@ describe.each([['light', lightColors], ['dark', darkColors]] as const)('the key-
         expect(host.textContent).toContain("This community doesn't list a single key for the other person in this chat, so there is no key to continue with.");
     });
 
-    it('the node\'s re-key date is a line of words only when it gives one; the first-sight case opens with the amendment\'s sentence, true after a restore or an update', () => {
-        render(createElement(DmKeyChangedBanner, { peerName: 'Ben', change: { offeredPeer: newKey, firstSight: true, rekeyedAt: '2026-10-03T09:00:00.000Z' }, onContinue: vi.fn(), onNotNow: vi.fn() }));
+    it('the node\'s re-key date is a line of words only when it gives one', () => {
+        render(createElement(DmKeyChangedBanner, { peerName: 'Ben', change: { offeredPeer: newKey, firstSight: false, verified: true, rekeyedAt: '2026-10-03T09:00:00.000Z' }, onContinue: vi.fn(), onNotNow: vi.fn() }));
         expect(host.textContent).toContain('This community says the account was re-keyed on 3 Oct 2026.');
-        expect(host.textContent).toContain(`${DM_FIRST_SIGHT_LEAD} The earlier messages here came from a different key than the one this community now gives for Ben.`);
-        expect(DM_FIRST_SIGHT_LEAD).toBe('This phone is checking this chat from the start, as it does after you restore it or update the app.');
         expect(rekeyedOnText('not a date')).toBeNull();
     });
 
@@ -166,17 +169,9 @@ describe.each([['light', lightColors], ['dark', darkColors]] as const)('the key-
         }
     });
 
-    it('a first-sight pause the re-seed made after the member\'s reset opens with the reset\'s sentence in the restored-phone sentence\'s place (§3.4 amendment 7 §1)', () => {
-        render(createElement(DmKeyChangedBanner, { peerName: 'Ben', change: { offeredPeer: newKey, firstSight: true, afterReset: true }, onContinue: vi.fn(), onNotNow: vi.fn() }));
-        expect(host.textContent).toContain("This community's chat memory was reset, so this phone is checking this chat from the start. The earlier messages here came from a different key than the one this community now gives for Ben.");
-        expect(host.textContent).not.toContain(DM_FIRST_SIGHT_LEAD);
-        expect(DM_RESET_LEAD).toBe("This community's chat memory was reset, so this phone is checking this chat from the start.");
-    });
-
-    it('a change after a sync (not first sight) never says the phone is checking from the start', () => {
+    it('a change after a sync never says the phone is checking from the start, and no date line without a date', () => {
         render(createElement(DmKeyChangedBanner, { peerName: 'Ben', change: { offeredPeer: newKey, firstSight: false }, onContinue: vi.fn(), onNotNow: vi.fn() }));
-        expect(host.textContent).not.toContain(DM_FIRST_SIGHT_LEAD);
-        expect(host.textContent).not.toContain(DM_RESET_LEAD);
+        expect(host.textContent).not.toContain('checking this chat from the start');
         expect(host.textContent).not.toContain('This community says');
     });
 
@@ -223,41 +218,31 @@ describe('the banner\'s words', () => {
     const CODE = '1111 2222 3333 4444 5555';
     it('with no name for the key (the directory has none), a whole sentence for each: never the conversation id (#1873 review, finding 2), never an English "this person" pasted into a translated one (15 Oct words design, D4)', () => {
         for (const peerName of [null, undefined, '', '  ', 'Loading...']) {
-            const plain = dmKeyChangeCopy({ peerName, code: CODE, firstSight: false });
+            const plain = dmKeyChangeCopy({ peerName, code: CODE });
             expect(plain.title).toBe('The key behind this chat changed.');
             expect(plain.body).toBe('Anything you send now would go to the new key. If the other person got a new phone and re-keyed, check with them first, in person or on a call: their key code should be');
             expect(plain.confirm).toBe('I checked with them: the key code in their Settings matches this one.');
-            expect(dmKeyChangeCopy({ peerName, code: CODE, firstSight: true }).body).toBe(`${DM_FIRST_SIGHT_LEAD} The earlier messages here came from a different key than the one this community now gives for the other person. Anything you send now would go to the new key. Check with them first, in person or on a call: their key code should be`);
-            expect(dmKeyChangeCopy({ peerName, code: null, firstSight: false }).body).toBe("This community doesn't list a single key for the other person in this chat, so there is no key to continue with. Nothing will be sent here. Check with them in person or on a call.");
-            expect(dmKeyChangeCopy({ peerName, code: CODE, firstSight: true, unplaced: true }).body).toBe("This phone can't match this chat to one key. What you can read here may not be from the other person, and the messages it couldn't open stay that way. Anything you send now would go to the key this community lists for them. Check with them first, in person or on a call: their key code should be");
-            for (const copy of [plain, dmKeyChangeCopy({ peerName, code: null, firstSight: true }), dmKeyChangeCopy({ peerName, code: CODE, firstSight: true, afterReset: true, unplaced: true })]) {
+            expect(dmKeyChangeCopy({ peerName, code: null }).body).toBe("This community doesn't list a single key for the other person in this chat, so there is no key to continue with. Nothing will be sent here. Check with them in person or on a call.");
+            for (const copy of [plain, dmKeyChangeCopy({ peerName, code: null })]) {
                 expect(JSON.stringify(copy)).not.toMatch(/this person|Loading/);
             }
         }
     });
     it('with a name, the same sentences say it', () => {
-        const ben = dmKeyChangeCopy({ peerName: 'Ben', code: CODE, firstSight: false });
+        const ben = dmKeyChangeCopy({ peerName: 'Ben', code: CODE });
         expect(ben.title).toBe('The key behind "Ben" changed.');
         expect(ben.confirm).toBe('I checked with Ben: the key code in their Settings matches this one.');
-        expect(dmKeyChangeCopy({ peerName: 'Ben', code: null, firstSight: true }).body).toBe("This community doesn't list a single key for Ben in this chat, so there is no key to continue with. Nothing will be sent here. Check with Ben in person or on a call.");
-    });
-    it('rule 5 with one listed key (D1 (b)): its own body, no lead, the code, the tick and Continue; what didn\'t open stays that way', () => {
-        for (const afterReset of [false, true]) {
-            const copy = dmKeyChangeCopy({ peerName: 'Ben', code: CODE, firstSight: true, afterReset, unplaced: true });
-            expect(copy.body).toBe("This phone can't match this chat to one key. What you can read here may not be from Ben, and the messages it couldn't open stay that way. Anything you send now would go to the key this community lists for Ben. Check with Ben first, in person or on a call: their key code should be");
-            expect(copy.confirm).toBe('I checked with Ben: the key code in their Settings matches this one.');
-            expect(copy.continueLabel).toBe('Continue with the new key');
-        }
+        expect(dmKeyChangeCopy({ peerName: 'Ben', code: null }).body).toBe("This community doesn't list a single key for Ben in this chat, so there is no key to continue with. Nothing will be sent here. Check with Ben in person or on a call.");
     });
     it('no single key (a pause of several, or rule 5 with none: D2 (c)): Not now only, and never "start a new chat", which opens this same chat', () => {
-        for (const unplaced of [false, true]) {
-            const copy = dmKeyChangeCopy({ peerName: 'Ben', code: null, firstSight: true, unplaced });
+        for (const verified of [false, true]) {
+            const copy = dmKeyChangeCopy({ peerName: 'Ben', code: null, verified });
             expect(copy.body).toBe("This community doesn't list a single key for Ben in this chat, so there is no key to continue with. Nothing will be sent here. Check with Ben in person or on a call.");
             expect([copy.confirm, copy.continueLabel]).toEqual([null, null]);
             expect(copy.notNowLabel).toBe('Not now');
         }
-        for (const peerName of ['Ben', null]) for (const code of [CODE, null]) for (const firstSight of [false, true]) for (const unplaced of [false, true]) {
-            expect(JSON.stringify(dmKeyChangeCopy({ peerName, code, firstSight, unplaced }))).not.toMatch(/new chat/i);
+        for (const peerName of ['Ben', null]) for (const code of [CODE, null]) for (const verified of [false, true]) {
+            expect(JSON.stringify(dmKeyChangeCopy({ peerName, code, verified }))).not.toMatch(/new chat/i);
         }
     });
 });
@@ -266,11 +251,11 @@ describe('the banner\'s words', () => {
 // new one (mutant M14 survived every test). A source pin on [id].tsx, and the behaviour of that keying.
 describe('the banner on the DM screen is keyed on the offered key', () => {
     beforeEach(() => { theme.colors = lightColors; });
-    it('[id].tsx renders it with key={keyChange.offeredPeer ?? \'none\'}', async () => {
+    it('[id].tsx renders it (in its pane) with key={keyChange?.offeredPeer ?? \'none\'}', async () => {
         const { readFileSync } = await import('node:fs');
         const { join } = await import('node:path');
         const src = readFileSync(join(process.cwd(), 'app', 'chat', '[id].tsx'), 'utf8');
-        expect(src).toMatch(/<DmKeyChangedBanner\s+key=\{keyChange\.offeredPeer \?\? 'none'\}/);
+        expect(src).toMatch(/<DmKeyChangedPane\s+key=\{keyChange\?\.offeredPeer \?\? 'none'\}/);
     });
     it('a ticked banner whose offered key changes comes back unticked, and Continue does nothing until ticked again', async () => {
         const k2 = randomBytes(32).toString('hex');
@@ -289,29 +274,39 @@ describe('the banner on the DM screen is keyed on the offered key', () => {
 // Slice 1's handover (d) and the #1873 review's findings 2 and 3, on the DM screen (a source pin: the screen itself
 // needs a device). Rule 5 is asked only after the key change, whose check judges first sight first.
 describe('the DM screen: the rule-5 line, the banner\'s name and its height', () => {
-    it('[id].tsx shows rule 5 through the banner (getDmKeyChange\'s unplaced change, 15 Oct words design D1), disables the box with DM_UNPLACED_LINE, and sends nothing until Continue', async () => {
+    it('[id].tsx shows rule 5 through the banner (getDmKeyChange\'s unplaced change, 15 Oct words design D2), disables the box with DM_UNPLACED_LINE, and sends nothing while it lasts', async () => {
         const { readFileSync } = await import('node:fs');
         const { join } = await import('node:path');
         const src = readFileSync(join(process.cwd(), 'app', 'chat', '[id].tsx'), 'utf8');
-        expect(src).toMatch(/getDmKeyChange\(id as string\)\.then\(setKeyChange, \(\) => \{\}\);/);
+        // The key check runs BEFORE the thread is read (DESIGN-dm-key-signal-model §7 S1): its resting rule moves a person not
+        // marked verified to the new key first, so no frame shows the paused box or the fixed line for them.
+        // S2: the header's "Verified ✓" reads the pins between the two (getDmKeyCodeInfo reads only), still before the thread.
+        // Each names the chat's community (`at`, slice S2: undefined for the community in use, as before).
+        expect(src).toMatch(/const change = await getDmKeyChange\(id as string, at\)\.catch\(\(\) => undefined\);\s*(?:\/\/[^\n]*\n\s*)*const codeInfo = await getDmKeyCodeInfo\(id as string, at\)\.catch\(\(\) => undefined\);\s*let data: any\[\];\s*try \{\s*data = await getMessages\(id as string, \{ limit: msgLimitRef\.current, notices: true, community: at \}\);/);
+        expect(src).toMatch(/if \(change !== undefined\) setKeyChange\(change\);/);
+        expect(src).not.toMatch(/getDmKeyChange\(id as string(?:, at)?\)\.then\(setKeyChange/);
         expect(src).toMatch(/const keyChangePending = !!keyChange;\s*const unplaced = !!keyChange\?\.unplaced;/);
         expect(src).not.toMatch(/isDmUnplaced/);
         expect(src).toMatch(/disabled=\{keyChangePending\}/);
         expect(src).toMatch(/notice=\{unplaced \? t\(DM_LOCK_WORDS\.unplaced\) : keyChangePending \? dmKeyChangedLine\(keyChange\?\.name\) : lockNotice \? chatLineWords\(lockNotice\) : (?:null\}|\()/); // the three security lines first, in this order; a message request's own words may only follow them
         expect(src).toMatch(/const canSendNow = \(\) => [^;]*!keyChangePending/);
         // The banner is named from the key's member row (getDmKeyChange), never the screen's id-fragment fallback.
-        expect(src).toMatch(/peerName=\{keyChange\.name\}/);
-        // The banner's cap is worked out from the measured column, the deals strip and the box (finding 7), never a share
-        // of the window alone. The column runs from the header's bottom to the keyboard view's bottom, both read in the
-        // screen's own frame, with the banner between them; the box is measured whole.
-        expect(src).toMatch(/maxHeight: dmKeyBannerMaxHeight\(\{ \.\.\.column, deals: visibleDeals\.length \? column\.deals : 0, fontScale, windowHeight, keyboard: keyboardHeight \}\)/);
+        expect(src).toMatch(/card=\{keyChange \? \{ peerName: keyChange\.name, change: keyChange, /);
+        // The banner's cap is worked out from the measured column and the box (finding 7), never a share of the window
+        // alone. The column runs from the header's bottom to the keyboard view's bottom, both read in the screen's own
+        // frame, with the page (the card, then the deals strip, the listing's header and the release bar, scrolling as one)
+        // between them; the box is measured whole. Nothing else stands in the column (dm-key-pane-fit-render.test.ts), so
+        // there is no bar to measure (deciding review of 6775428c, finding 1).
+        expect(src).toMatch(/maxHeight=\{dmKeyBannerMaxHeight\(\{ \.\.\.column, windowHeight, keyboard: keyboardHeight \}\)\}/);
+        expect(src).toMatch(/const \[column, setColumn\] = useState\(\{ column: 0, composer: 0 \}\);/);
         // A keyboard already up when the pause starts comes off the banner's room (confirmation 2, finding 5).
         expect(src).toMatch(/const keyboardHeight = useKeyboardState\(s => \(s\.isVisible \? s\.height : 0\)\);/);
         expect(src).not.toMatch(/windowHeight \* 0\.55/);
         expect(src).toMatch(/if \(header > 0 && bottom > header\) setColumn\(\(c\) => \(c\.column === bottom - header \? c : \{ \.\.\.c, column: bottom - header \}\)\);/);
         const header = src.indexOf("<View style={styles.header} onLayout={measuredEdge('header')}>");
-        const banner = src.indexOf('{keyChange && (');
-        const keyboardView = src.search(/<KeyboardAvoidingView\s+style=\{styles\.keyboardView\}\s+behavior="padding"\s+onLayout=\{measuredEdge\('bottom'\)\}\s*>/);
+        const banner = src.indexOf('<DmKeyChangedPane');
+        // The keyboard view also takes the screen's top in the window (an iPhone sheet; composer-above-keyboard.test.ts).
+        const keyboardView = src.search(/<KeyboardAvoidingView\s+style=\{styles\.keyboardView\}\s+behavior="padding"\s+keyboardVerticalOffset=\{screenKeyboard\.keyboardVerticalOffset\}\s+onLayout=\{measuredEdge\('bottom'\)\}\s*>/);
         expect(header).toBeGreaterThan(-1);
         expect(banner).toBeGreaterThan(header);
         expect(keyboardView).toBeGreaterThan(banner);
@@ -319,8 +314,17 @@ describe('the DM screen: the rule-5 line, the banner\'s name and its height', ()
         // wrapper starting under the header left the box under the keyboard in every DM (1.2.61; chat-keyboard-tree.test.ts).
         expect(src).not.toMatch(/measured\('column'\)/);
         expect(src).not.toMatch(/<\/KeyboardAvoidingView>\s*<\/View>/);
-        expect(src).toMatch(/<View style=\{styles\.dealStrip\} onLayout=\{measured\('deals'\)\}>/);
-        expect(src).toMatch(/<View onLayout=\{measured\('composer'\)\}>\s*\{isPeerBlocked \? \(/);
+        expect(src).toMatch(/<View style=\{styles\.dealStrip\}>/);
+        expect(src).not.toMatch(/measured\('deals'\)/);
+        // The box is everything under the thread, measured whole: the edit, about and reply banners over the composer too, so
+        // the card's room never counts on space they take (the thread gives way while the card is up; walk of 17 Nov).
+        // Inside it the About chip is a page in its room, then the Editing or Replying to banner whole in its crop, measured
+        // on its own (chatColumnFit; market-dm-fit-render.test.ts), still before the composer.
+        expect(src).toMatch(/<View onLayout=\{measured\('composer'\)\}>\s*\{!editingMessage && \(\s*<ChatScrollPage testID="chat-about-page" maxHeight=\{fit\.about\}>\s*<ChatAboutBanner conversationId=\{String\(id\)\} \/>\s*<\/ChatScrollPage>\s*\)\}\s*<View testID="chat-box-banner" style=\{\{ maxHeight: fit\.banner, overflow: 'hidden', justifyContent: 'center' \}\}>\s*<View onLayout=\{\(e\) => setBannerHeight\(Math\.ceil\(e\.nativeEvent\.layout\.height\)\)\}>\s*\{editingMessage && \(\s*<ChatEditBanner/);
+        const box = src.indexOf("<View onLayout={measured('composer')}>");
+        expect(src.indexOf('<ChatAboutBanner', box)).toBeGreaterThan(box);
+        expect(src.indexOf('<ChatReplyBanner', box)).toBeGreaterThan(box);
+        expect(src.indexOf('{isPeerBlocked ? (', box)).toBeGreaterThan(src.indexOf('<ChatReplyBanner', box));
     });
     it('Settings shows My key code above the sign-in check\'s spinner, never behind it (#1873 review, finding 9)', async () => {
         const { readFileSync } = await import('node:fs');
@@ -349,12 +353,28 @@ describe('the DM screen: the rule-5 line, the banner\'s name and its height', ()
         expect(dmLineSlotText({ text: 'PUPPET: what is the door code?', fromOfferedKey: true })).toBe(DM_OFFERED_KEY_LINE);
         expect(dmLineSlotText({ text: 'Shall I cancel the order?', fromOfferedKey: false })).toBe('Shall I cancel the order?');
     });
+    it('rule 5 has one read in db.ts, the one the screen shows: a rule-5 record is tested only inside getDmKeyChange\'s unplacedKeyChange, and no second read of it waits for a caller (triage 23 Nov item 21: isDmUnplaced had none)', async () => {
+        const { readFileSync } = await import('node:fs');
+        const { join } = await import('node:path');
+        const lines = readFileSync(join(process.cwd(), 'utils', 'db.ts'), 'utf8').split('\n');
+        const readers = new Set<string>();
+        lines.forEach((line, i) => {
+            if (!/isUnplacedSight\([^)]*\)\s*(?:&&|\|\|\s*!)\s*dmEntryWaitsForMember\(/.test(line)) return;
+            const fn = lines.slice(0, i).reverse().map((l) => /^(?:export )?(?:async )?function (\w+)/.exec(l)).find(Boolean);
+            readers.add(fn?.[1] ?? '?');
+        });
+        expect([...readers]).toEqual(['unplacedKeyChange']);
+        expect(lines.join('\n')).toMatch(/if \(!ctx\) return unplacedKeyChange\(conversationId, community\);/);
+    });
 });
 
-// #1873 review, finding 7: the banner's cap on the smallest phones, from the review's §6 geometry. The column is what sits
-// under the header (screen − nav bar unless edge-to-edge − status bar 24 − header 64); the paused box is the composer at
-// that text size, plus the nav bar's inset in its padding when edge-to-edge (max(48, 12) instead of 12).
-describe('the banner\'s height on a 320 × 533 phone and up (finding 7)', () => {
+// The card's room on the smallest phones. #1873's review (finding 7) capped it at 55% of the column and kept a floor for the
+// thread: on the walk of 17 Nov that left the verified card 219 dp at 320 × 569 and 1.3× text, its code, tick and Continue
+// in a scroll inside it with no hint. Now it may take the whole room above the box; the box is still never cut. The column
+// is what sits under the header (screen − nav bar unless edge-to-edge − status bar 24 − header 64); the box is the
+// composer at that text size, plus the nav bar's inset in its padding when edge-to-edge (max(48, 12) instead of 12).
+// The card on screen in this room: dm-key-pane-fit-render.test.ts.
+describe('the card\'s room on a 320 × 533 phone and up (walk of 17 Nov)', () => {
     const composerAt: Record<number, number> = { 1: 101, 1.2: 105, 1.3: 109 };
     const phones = [
         { name: '320 × 533, 48-dp nav bar', screen: 533, nav: 48, edgeToEdge: false },
@@ -363,39 +383,29 @@ describe('the banner\'s height on a 320 × 533 phone and up (finding 7)', () => 
         { name: '360 × 640, 48-dp nav bar', screen: 640, nav: 48, edgeToEdge: false },
     ];
     for (const p of phones) for (const fontScale of [1, 1.2, 1.3]) {
-        it(`${p.name} at ${fontScale}×: the box is never cut, the thread keeps one message, the banner keeps its floor and at most 55%`, () => {
+        it(`${p.name} at ${fontScale}×: the box is never cut, and the card may take all the room above it`, () => {
             const windowHeight = p.edgeToEdge ? p.screen : p.screen - p.nav;
             const column = windowHeight - 24 - 64;
             const composer = composerAt[fontScale] + (p.edgeToEdge ? p.nav - 12 : 0);
-            for (const deals of [0, 72]) {
-                const banner = dmKeyBannerMaxHeight({ column, composer, deals, fontScale, windowHeight });
-                const thread = column - banner - deals - composer;
-                expect(banner + deals + composer).toBeLessThanOrEqual(column);
-                expect(banner).toBeLessThanOrEqual(Math.round(column * 0.55));
-                expect(banner).toBeGreaterThanOrEqual(DM_KEY_BANNER_FLOOR);
-                if (deals === 0) expect(thread).toBeGreaterThanOrEqual(dmThreadFloor(fontScale));
-                else expect(thread).toBeGreaterThanOrEqual(Math.min(dmThreadFloor(fontScale), column - composer - deals - DM_KEY_BANNER_FLOOR));
-            }
+            // The deals strip, the listing's header and the release bar scroll with the card in this room: they take
+            // nothing off the box (dm-key-pane-fit-render.test.ts).
+            const page = dmKeyBannerMaxHeight({ column, composer, windowHeight });
+            expect(page + composer).toBe(column);
         });
     }
-    it('one message at the text size: 80 dp at 1.0×, 97 dp at 1.3× (the list\'s 24 dp of padding is not a usable thread)', () => {
-        expect(dmThreadFloor(1)).toBe(80);
-        expect(dmThreadFloor(1.3)).toBe(97);
-        expect(dmThreadFloor(0.85)).toBe(80);
-    });
-    it('a window too short for the banner\'s floor and the box gives the banner only what is left: the box is never cut', () => {
-        expect(dmKeyBannerMaxHeight({ column: 200, composer: 145, deals: 0, fontScale: 1.3, windowHeight: 320 })).toBe(55);
-        expect(dmKeyBannerMaxHeight({ column: 120, composer: 145, deals: 0, fontScale: 1.3, windowHeight: 320 })).toBe(0);
+    it('a window too short for the box gives the card what is left, never less than nothing: the box is never cut', () => {
+        expect(dmKeyBannerMaxHeight({ column: 200, composer: 145, windowHeight: 320 })).toBe(55);
+        expect(dmKeyBannerMaxHeight({ column: 120, composer: 145, windowHeight: 320 })).toBe(0);
     });
     it('before the column is measured (the first frame), 55% of the window less the box, never more', () => {
-        expect(dmKeyBannerMaxHeight({ column: 0, composer: 0, deals: 0, fontScale: 1.3, windowHeight: 485 })).toBe(267);
-        expect(dmKeyBannerMaxHeight({ column: 0, composer: 109, deals: 0, fontScale: 1.3, windowHeight: 485 })).toBe(158);
-        expect(dmKeyBannerMaxHeight({ column: 0, composer: 109, deals: 0, fontScale: 1.3, windowHeight: 485, keyboard: 300 })).toBe(0);
+        expect(dmKeyBannerMaxHeight({ column: 0, composer: 0, windowHeight: 485 })).toBe(267);
+        expect(dmKeyBannerMaxHeight({ column: 0, composer: 109, windowHeight: 485 })).toBe(158);
+        expect(dmKeyBannerMaxHeight({ column: 0, composer: 109, windowHeight: 485, keyboard: 300 })).toBe(0);
     });
-    // #1872/#1873 confirmation 2, finding 5: Ana is typing when a sync makes the offer, so a 300-dp keyboard is already up.
-    // The KeyboardAvoidingView pads the column by up to the keyboard's height; the cap measured the column without it, so
-    // the paused box sat under the keyboard (RN-web replica, keyboard-controller 1.20.7's padding: cut in 74 of 108
-    // renders, the whole 97-dp box at 320 × 640). The columns and boxes here are the replica's, with the keyboard up.
+    // #1872/#1873 confirmation 2, finding 5: Ana is typing when a sync makes the offer, so a 300-dp keyboard is already up
+    // for the moment before the card puts it away (DmKeyChangedPane). The KeyboardAvoidingView pads the column by up to the
+    // keyboard's height, so the room comes off it and the box stays above the keyboard. The columns and boxes here are the
+    // RN-web replica's, with the keyboard up.
     const withKeyboard = [
         { name: '320 × 640, 48-dp nav bar', column: { 1: 503, 1.2: 496, 1.3: 493 }, box: { 1: 76, 1.2: 95, 1.3: 97 } },
         { name: '320 × 640, edge-to-edge', column: { 1: 551, 1.2: 544, 1.3: 541 }, box: { 1: 76, 1.2: 95, 1.3: 97 } },
@@ -403,16 +413,156 @@ describe('the banner\'s height on a 320 × 533 phone and up (finding 7)', () => 
         { name: '480 × 854, edge-to-edge', column: { 1: 765, 1.2: 758, 1.3: 755 }, box: { 1: 76, 1.2: 79, 1.3: 80 } },
     ] as const;
     for (const p of withKeyboard) for (const fontScale of [1, 1.2, 1.3] as const) {
-        it(`${p.name} at ${fontScale}×, a 300-dp keyboard already up: the box sits above the keyboard, and the banner keeps what is left up to its floor`, () => {
+        it(`${p.name} at ${fontScale}×, a 300-dp keyboard already up: the box sits above the keyboard, the card has what is left`, () => {
             const column = p.column[fontScale], composer = p.box[fontScale], keyboard = 300;
-            for (const deals of [0, 72]) {
-                const banner = dmKeyBannerMaxHeight({ column, composer, deals, fontScale, windowHeight: column + 88, keyboard });
-                expect(banner + deals + composer + keyboard, `deals ${deals}`).toBeLessThanOrEqual(column);
-                expect(banner).toBeGreaterThanOrEqual(Math.min(DM_KEY_BANNER_FLOOR, column - composer - deals - keyboard));
-            }
-            // With the keyboard down the cap is as before (finding 7's numbers).
-            expect(dmKeyBannerMaxHeight({ column, composer, deals: 0, fontScale, windowHeight: column + 88, keyboard: 0 }))
-                .toBe(dmKeyBannerMaxHeight({ column, composer, deals: 0, fontScale, windowHeight: column + 88 }));
+            const page = dmKeyBannerMaxHeight({ column, composer, windowHeight: column + 88, keyboard });
+            expect(page + composer + keyboard).toBe(column);
+            // With the keyboard down the card has the room as without one.
+            expect(dmKeyBannerMaxHeight({ column, composer, windowHeight: column + 88, keyboard: 0 }))
+                .toBe(dmKeyBannerMaxHeight({ column, composer, windowHeight: column + 88 }));
         });
     }
+});
+
+// Signal's model on the phone (DESIGN-dm-key-signal-model §3, §4, §7 S1): the verified card's first sentence, the thread's
+// notice, the key code screen's words and wiring. One toBe per new sentence (amendment 7 §5).
+describe('Signal\'s model: the verified card, the thread notice and the key code screen', () => {
+    const newKey = 'ab'.repeat(32);
+
+    it('the verified card opens with "You marked … as verified"; an ordinary card never says it; one sentence each, with its unknown-name twin', () => {
+        const ben = dmKeyChangeCopy({ peerName: 'Ben', code: '1111 2222 3333 4444 5555', verified: true });
+        expect(ben.body).toBe('You marked Ben as verified, so this phone is asking before it sends to a new key. Anything you send now would go to the new key. If Ben got a new phone and re-keyed, check with them first, in person or on a call: their key code should be');
+        const nobody = dmKeyChangeCopy({ peerName: null, code: '1111 2222 3333 4444 5555', verified: true });
+        expect(nobody.body.startsWith('You marked this person as verified, so this phone is asking before it sends to a new key. ')).toBe(true);
+        expect(dmKeyChangeCopy({ peerName: 'Ben', code: '1111 2222 3333 4444 5555' }).body).not.toContain('You marked');
+        // No single key listed: the same card for everyone, verified or not (T3).
+        expect(dmKeyChangeCopy({ peerName: 'Ben', code: null, verified: true }).body).not.toContain('You marked');
+        render(createElement(DmKeyChangedBanner, { peerName: 'Ben', change: { offeredPeer: newKey, firstSight: false, verified: true }, onContinue: vi.fn(), onNotNow: vi.fn() }));
+        expect(host.textContent).toContain('You marked Ben as verified, so this phone is asking before it sends to a new key.');
+        expect(host.querySelector('[role="checkbox"]')).not.toBeNull();
+    });
+
+    it('the thread notice: information words, one per name case, a button that opens the key code screen', async () => {
+        expect(dmKeyChangedNoticeText('Ben')).toBe("Ben's key changed. This usually means they got back into their account on a new phone. Tap to see their key code.");
+        for (const peerName of [null, undefined, '', 'Loading...']) {
+            expect(dmKeyChangedNoticeText(peerName)).toBe("This chat's key changed. This usually means the other person got back into their account on a new phone. Tap to see their key code.");
+        }
+        const onPress = vi.fn();
+        for (const colors of [lightColors, darkColors]) {
+            theme.colors = colors;
+            render(createElement(DmKeyChangedNotice, { peerName: 'Ben', onPress }));
+            const b = button("Ben's key changed. This usually means they got back into their account on a new phone. Tap to see their key code.");
+            expect(b).not.toBeNull();
+            expect(b!.textContent).toBe(dmKeyChangedNoticeText('Ben'));
+            await click(b);
+        }
+        expect(onPress).toHaveBeenCalledTimes(2);
+        // Never the warning yellow: the notice is information (§4).
+        for (const colors of [lightColors, darkColors] as Array<typeof lightColors>) {
+            const spec = dmKeyChangeStyleSpec(colors);
+            expect(spec.notice.backgroundColor).not.toBe(colors.feedback.warning.bg);
+            expect(spec.notice.minHeight).toBeGreaterThanOrEqual(48);
+        }
+    });
+
+    it('the notice at 320 dp with 1.3× text: one wrapping line of words, its longest word inside the row, no line limit', () => {
+        const spec = dmKeyChangeStyleSpec(lightColors);
+        const room = 320 - 2 * Number(spec.notice.marginHorizontal) - 2 * Number(spec.notice.paddingHorizontal) - 16 - Number(spec.notice.gap);
+        for (const words of [dmKeyChangedNoticeText('Bartholomew'), dmKeyChangedNoticeText(null)]) {
+            const longest = words.split(/\s+/).reduce((a, w) => (w.length > a.length ? w : a), '');
+            expect(longest.length * 0.62 * Number(spec.noticeText.fontSize) * 1.3).toBeLessThan(room);
+        }
+        expect(spec.noticeText).not.toHaveProperty('numberOfLines');
+    });
+
+    it('the key code screen\'s words, each whole with its unknown-name twin; the menu item; the reset\'s new sentence', () => {
+        const ben = dmKeyCodeCopy('Ben');
+        expect(ben.title).toBe('Key code');
+        expect(ben.heading).toBe("Ben's key code");
+        expect(ben.howTo).toBe('Ask Ben to open Settings, then Account Protection, and read you My key code. Do it in person or on a call. If every digit matches, this chat is really with Ben.');
+        expect(ben.mark).toBe('Mark as verified');
+        expect(ben.markNote).toBe('After that, this phone asks you before it sends to a new key for Ben, in every community on this phone. Kept on this phone only.');
+        expect(ben.verified).toBe('Verified ✓');
+        expect(ben.verifiedNote).toBe('This phone asks you before it sends to a new key for Ben, in every community on this phone. Kept on this phone only.');
+        expect(ben.remove).toBe('Remove verification');
+        expect(ben.paused).toBe("Ben's key changed. The new code is at the top of the chat.");
+        expect(ben.none).toBe('There is no key code to show for this chat yet.');
+        expect(ben.moved).toBe("This chat's key changed while you were checking. Look at the new code and check it again.");
+        expect(ben.removeConfirmTitle).toBe('Remove verification?');
+        expect(ben.removeConfirmBody).toBe('This phone will stop asking before it sends to a new key for Ben, in every community on this phone.');
+        expect(dmKeyCodeCopy('Ben', true).removeConfirmBody).toBe("This chat will carry on with Ben's new key, without the check.");
+        const nobody = dmKeyCodeCopy(null);
+        expect(nobody.heading).toBe("This chat's key code");
+        expect(nobody.howTo).toBe('Ask the other person to open Settings, then Account Protection, and read you My key code. Do it in person or on a call. If every digit matches, this chat is really with them.');
+        expect(nobody.markNote).toBe('After that, this phone asks you before it sends to a new key for this person, in every community on this phone. Kept on this phone only.');
+        expect(nobody.verifiedNote).toBe('This phone asks you before it sends to a new key for this person, in every community on this phone. Kept on this phone only.');
+        expect(nobody.paused).toBe("This chat's key changed. The new code is at the top of the chat.");
+        expect(nobody.removeConfirmBody).toBe('This phone will stop asking before it sends to a new key for this person, in every community on this phone.');
+        expect(dmKeyCodeCopy(null, true).removeConfirmBody).toBe("This chat will carry on with the other person's new key, without the check.");
+        expect(JSON.stringify(dmKeyCodeCopy('Ben'))).not.toMatch(/safety number/i);
+        // S7c (DESIGN-s7-blocks-verified-everywhere §3.4): the reset no longer costs marks, so its warning lost that sentence.
+        expect(CHAT_MEMORY_RESET_WORDS).not.toHaveProperty('verifiedGo');
+        expect(JSON.stringify(CHAT_MEMORY_RESET_WORDS)).not.toMatch(/verified/);
+        // S2: why sending waits while no single key is listed (the S1 deciding review's note), whole with its twin.
+        expect(ben.waiting).toBe("This community doesn't list a single key for Ben in this chat, so sending waits.");
+        expect(nobody.waiting).toBe("This community doesn't list a single key for the other person in this chat, so sending waits.");
+    });
+
+    // S2 (#3263's deciding review, note 1): a verified person with no single key listed was 'waiting' with only "Remove
+    // verification" under the code. One table for the screen's state and for "Verified ✓", which the chat's header reads too.
+    it('the key code screen\'s one state and its "Verified ✓", for every flag the pins can give (S2)', () => {
+        const CODE = '1111 2222 3333 4444 5555';
+        const rows: Array<[string, { verified: boolean; paused: boolean; offersKey: boolean } | null, string | null, string, boolean]> = [
+            ['nothing read', null, null, 'none', false],
+            ['no pin (a rule-5 record)', { verified: false, paused: true, offersKey: false }, null, 'none', false],
+            ['an ordinary pin', { verified: false, paused: false, offersKey: false }, CODE, 'not-verified', false],
+            ['verified', { verified: true, paused: false, offersKey: false }, CODE, 'verified', true],
+            ['verified, a new key waits (the card)', { verified: true, paused: true, offersKey: true }, CODE, 'paused', false],
+            ['verified, no single key listed', { verified: true, paused: true, offersKey: false }, CODE, 'waiting', true],
+            ['not verified, no single key listed', { verified: false, paused: true, offersKey: false }, CODE, 'waiting', false],
+        ];
+        for (const [what, info, code, state, shows] of rows) {
+            expect(dmKeyCodeState(info, code), what).toBe(state);
+            expect(dmKeyCodeShowsVerified(info, code), what).toBe(shows);
+        }
+    });
+
+    it('the wiring, S2: the screen says why sending waits and shows "Verified ✓" by the one rule; the chat\'s header shows it beside "🔒 End-to-end encrypted"', async () => {
+        const { readFileSync } = await import('node:fs');
+        const { join } = await import('node:path');
+        const screen = readFileSync(join(process.cwd(), 'app', 'chat', 'key-code.tsx'), 'utf8');
+        expect(screen).toMatch(/const state = dmKeyCodeState\(info, code\);/);
+        expect(screen).toMatch(/const showsVerified = dmKeyCodeShowsVerified\(info, code\);/);
+        expect(screen).toMatch(/\{showsVerified && <Text style=\{styles\.verifiedText\}>\{copy\.verified\}<\/Text>\}/);
+        expect(screen).toMatch(/\{state === 'waiting' && <Text style=\{styles\.keyCodeBody\}>\{copy\.waiting\}<\/Text>\}/);
+        const chatSrc = readFileSync(join(process.cwd(), 'app', 'chat', '[id].tsx'), 'utf8');
+        // Read after the key check, so it sees the pin as the resting rule left it; the same rule as the screen's.
+        expect(chatSrc).toMatch(/const change = await getDmKeyChange\(id as string, at\)\.catch\(\(\) => undefined\);\s*\/\/[^\n]*\n\s*const codeInfo = await getDmKeyCodeInfo\(id as string, at\)\.catch\(\(\) => undefined\);/);
+        expect(chatSrc).toMatch(/setPeerVerified\(dmKeyCodeShowsVerified\(codeInfo, keyCodeOf\(codeInfo\?\.peer\)\)\)/);
+        expect(chatSrc).toMatch(/\{isEncrypted \? t\('🔒 End-to-end encrypted'\) : t\('Connected via your community'\)\}\s*<\/Text>\s*\{isEncrypted && peerVerified && \(\s*<Text style=\{\[styles\.headerSubtitle, styles\.headerVerified\]\} numberOfLines=\{1\}>\{t\('Verified ✓'\)\}<\/Text>/);
+        // "Verified ✓" never gives way at 320 dp; "🔒 End-to-end encrypted" does.
+        expect(chatSrc).toMatch(/headerSubtitleText: \{ flexShrink: 1 \}/);
+        expect(chatSrc).toMatch(/headerVerified: \{ flexShrink: 0, marginLeft: 6 \}/);
+    });
+
+    it('the wiring: the ⋯ menu\'s Key code (DMs only), the notice in the thread, and a plain key code screen that marks only the key it showed', async () => {
+        const { readFileSync } = await import('node:fs');
+        const { join } = await import('node:path');
+        const chatSrc = readFileSync(join(process.cwd(), 'app', 'chat', '[id].tsx'), 'utf8');
+        expect(chatSrc).toMatch(/label: t\('Key code'\),\s*hidden: !isEncrypted,/);
+        expect(chatSrc).toMatch(/const renderMessage = \(item: any\) => \{\s*\/\/[^\n]*\n\s*if \(item\.keyChangedNotice\) return <DmKeyChangedNotice peerName=\{peerName\} onPress=\{openKeyCode\} \/>;/);
+        // In place (slice S2) the key code screen gets the chat's community too, and reads and marks that community's pins.
+        expect(chatSrc).toMatch(/router\.push\(\{ pathname: '\/chat\/key-code', params: at \? \{ id: String\(id\), community: at \} : \{ id: String\(id\) \} \}\)/);
+        const screen = readFileSync(join(process.cwd(), 'app', 'chat', 'key-code.tsx'), 'utf8');
+        expect(screen).not.toMatch(/<Modal\b/);
+        expect(screen).not.toMatch(/import \{[^}]*\bModal\b[^}]*\} from 'react-native'/);
+        expect(screen).not.toMatch(/numberOfLines/);
+        expect(screen).toMatch(/<ScrollView/);
+        expect(screen).toMatch(/markDmPeerVerified\(String\(id\), info\.peer, at\)/);
+        expect(screen).toMatch(/getDmKeyCodeInfo\(String\(id\), at\)/);
+        const card = readFileSync(join(process.cwd(), 'components', 'ChatMemoryCard.tsx'), 'utf8');
+        // S7c: the confirmation is the reset's own sentence alone; no sentence about verified people follows it.
+        expect(card).toMatch(/\{t\(CHAT_MEMORY_COPY\.confirm\)\}<\/Text>\s*<Pressable style=\{styles\.confirmBtn\}/);
+        expect(card).not.toMatch(/verifiedGo/);
+    });
 });

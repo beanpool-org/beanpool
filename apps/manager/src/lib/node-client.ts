@@ -2,7 +2,7 @@
  * Typed Node Client — Communicates with sovereign node REST and WebSocket APIs
  */
 
-import { audienceOf, type AddressReach } from '@beanpool/core';
+import { audienceOf, isHundredths, type AddressReach, type NotifyReach } from '@beanpool/core';
 import { downloadNotice, type DownloadNotice } from './backup-shortfall';
 import { freshProofRefusal, proofField, proofHeader, statusSentence, t, throwIfFreshProof, type FreshProofRefusal } from './fresh-proof';
 
@@ -142,6 +142,12 @@ export interface DiagnosticsResponse {
      * read its alert book. Settings' Home lists these as they are, never working them out again.
      */
     serverAlerts?: { count: number; items: ServerAlert[] } | null;
+    /**
+     * The Android app this node carries for its local network (the apk-on-node lane, lights-out H3): its version at least.
+     * Absent until that lane lands; "Ready for the hall" then says the APK is not on this node yet (lib/hall-ready.ts
+     * readApkState reads it leniently and shows nothing ticked for anything it cannot read).
+     */
+    apk?: { version: string; versionCode?: number; size?: number } | null;
 }
 
 /** One of the server's own alerts, as the node says it. `priority`: 5 urgent, 4 high, 3 warning, 2 low, 1 info. */
@@ -156,21 +162,24 @@ export interface ServerAlert {
 /** When the standby needs its owners: an incident, in the node's words, and each standby it watches. */
 export interface StandbyHealthBanner {
     incident: { id: string; startedAt: number; pushed: boolean; lines: string[]; whatToDo: string[] } | null;
-    standbys: { id: string; label: string; lastPullAt: number; lastCopyAt: number | null; lastExactAt: number | null; healthy: boolean }[];
+    standbys: {
+        id: string; label: string; lastPullAt: number; lastCopyAt: number | null; lastExactAt: number | null; healthy: boolean;
+        /** Whether the standby says it is paired with this server (services/standby-health.ts `Paired`); absent from a node before it. */
+        paired?: 'this' | 'other' | 'none' | 'unknown';
+    }[];
 }
 
 /** An owner's "this standby is gone for good": the node stops watching it until it reports again. */
 export async function forgetStandby(
     nodeUrl: string,
     id: string,
-    adminPassword?: string,
-    tfaToken?: string
+    credential?: string,
 ): Promise<{ success: boolean } & StandbyHealthBanner> {
     const endpoint = resolveNodeApiUrl(nodeUrl, '/api/local/admin/standby-health/forget');
     const res = await fetch(endpoint, {
         method: 'POST',
-        headers: buildAdminHeaders(adminPassword, tfaToken),
-        body: JSON.stringify({ ...passwordField(adminPassword), id }),
+        headers: buildAdminHeaders(credential),
+        body: JSON.stringify({ id }),
     });
     if (!res.ok) {
         throw new Error(`HTTP ${res.status}: ${res.statusText}`);
@@ -221,6 +230,13 @@ export interface NodeReport {
     /** The reported post's author's key, read by the node from the post (null when no post is reported). */
     postAuthorPubkey?: string | null;
     postRemoved?: boolean | null;
+    /** The reported post is an assistant's takedown on hold: dismissing the report doesn't keep it. */
+    postOnHold?: boolean | null;
+    /**
+     * Whether this person's restore of the reported post (a listing's or a forum post's) would work, as the node decides it for both
+     * restore routes: a post on hold is an owner's or an admin's to put back, never a moderator's. A card draws Restore only on this.
+     */
+    restorable?: boolean;
     /** The reported post was made by an owner's AI assistant (the server's posts.created_via). */
     postMadeByAssistant?: boolean | null;
     targetPulseItemId?: string;
@@ -232,7 +248,41 @@ export interface NodeReport {
     groupMessage?: { groupId: string | null; groupName: string | null; photo: boolean; removed: boolean } | null;
     /** The same for one direct message line, which names no chat (open it with fetchReportedDirectMessage). */
     directMessage?: { photo: boolean; removed: boolean } | null;
+    /** A report of one forum post (the server's engine/forum-moderation.ts): its id. */
+    targetForumPostId?: string;
+    /** That forum post: its topic's title, its words (the first 500), its writer, hidden while moderators look, or already down. */
+    forumPost?: ReportedForumPost | null;
+    /** A report of a line from another community (the server's engine/relay-complaint.ts): that community, `host[:port]`. */
+    targetHome?: string | null;
+    /** A complaint from another community about a member here: which community, never who reported (open it with fetchReportedComplaint). */
+    fromAnotherCommunity?: { from: string } | null;
     [key: string]: unknown;
+}
+
+export interface ReportedForumPost {
+    id: string;
+    topicId: string;
+    topicTitle: string;
+    /** 1 is the topic's opening post, 2 on its replies. */
+    number: number;
+    words: string;
+    writerName: string | null;
+    hidden: boolean;
+    removed: boolean;
+    /** An assistant's takedown on hold (slice F2b): a dismissal doesn't bring it back. An older server sends none. */
+    onHold?: boolean;
+}
+
+/**
+ * Restores a forum post hidden while the moderators look (POST /api/local/admin/forum/posts/:id/restore): everyone reads it
+ * again, and every open report on it is dismissed. Owners, admins and moderators; not a moderator's own.
+ */
+export async function restoreForumPost(nodeUrl: string, postId: string, credential?: string): Promise<{ success: boolean; error?: string }> {
+    const endpoint = resolveNodeApiUrl(nodeUrl, `/api/local/admin/forum/posts/${encodeURIComponent(postId)}/restore`);
+    const res = await fetch(endpoint, { method: 'POST', headers: buildAdminHeaders(credential), credentials: 'same-origin', body: '{}' });
+    const data = await res.json().catch(() => ({}));
+    if (!res.ok) throw new Error(data?.error || `HTTP ${res.status}: ${res.statusText}`);
+    return data;
 }
 
 export type MemberNodeRole = 'owner' | 'admin' | 'moderator';
@@ -244,7 +294,6 @@ export interface MemberItem {
     callsign?: string;
     tier?: string;
     standing?: string;
-    canVouch?: boolean;
     canOperate?: boolean;
     creditFrozen?: boolean;
     isFrozen?: boolean;
@@ -267,15 +316,40 @@ export interface NodeDataPayload {
     escrowDisputesCount?: number;
     /** Requests to join waiting for an answer (front doors S1); absent from a server from before them. */
     knockCount?: number;
+    /** Local knowledge suggestions waiting for an owner or admin to check (engine/knowledge-drafts.ts). */
+    knowledgeDraftCount?: number;
     /** Each member's posts and messages counts; no member's trades (queue item 29). */
     memberStats?: Record<string, unknown>;
-    /** Of trades, only the community's totals: completed deals, their volume in Beans, cancelled. */
+    /**
+     * Of trades, only the community's totals: completed deals, their volume, cancelled. `volume` is whole hundredths of a
+     * Bean (server state-engine getTradeTotals sums marketplace_transactions.amount_c).
+     */
     tradeTotals?: { deals: number; volume: number; cancelled: number };
-    tradeVolume?: number;
-    circulation?: number;
+    /** The Commons pot, whole hundredths of a Bean under its old name (server routes/admin.ts /admin/data getCommonsBalance). */
     commonsBalance?: number;
     enterprises?: unknown[];
+    /** What the screens count: the node's `counts`. */
+    counts?: NodeDataCounts;
+    /** The cursor of the next members page, or null when every member is held. */
+    membersNext?: string | null;
+    /** How many members the pages hold in all, as the last page read said. */
+    membersTotal?: number;
+    /** The cursor of the next posts page, or null when every post is held. */
+    postsNext?: string | null;
     [key: string]: unknown;
+}
+
+/** The node's counts of what its lists held (POST /api/local/admin/data `counts`). */
+export interface NodeDataCounts {
+    /** Members not pruned, the community's own accounts (treasuries) among them. */
+    members: number;
+    treasuries: number;
+    /** Those who came in through the open door. */
+    doorMembers: number;
+    owners: number;
+    platforms: { ios: number; android: number; web: number; unknown: number };
+    /** The owner's count (notifications N6): members a phone can notify, of how many. None from a node before it. */
+    notify?: NotifyReach;
 }
 
 export function normalizeNodeUrl(rawUrl: string): string {
@@ -334,56 +408,16 @@ export function resolveNodeApiUrl(nodeUrl: string, apiPath: string, searchParams
     return targetUrl;
 }
 
-// Admin credentials travel in the X-Admin-Password header only, never as a query
-// parameter. checkAdminAuth reads the header (https-server.ts) ahead of ?password= in its
-// fallback chain, so the header alone is sufficient — and a credential in a URL ends up in
-// reverse-proxy access logs, browser history and Referer headers. The node's own logger
-// does redact `password=...`, but only at 12+ characters and only for logs it writes
-// itself, neither of which helps once the URL has left the browser.
-//
-// The server still accepts all four transports, so this is a client-side hardening: no
-// node needs redeploying for it, and nothing breaks if one is on an older build.
-
-// ======================== 2FA / TOTP HELPERS ========================
+// A node has no admin password. A request carries an owner's automation token as a bearer in the Authorization header,
+// never in a query parameter or a body: a credential in a URL ends up in reverse-proxy access logs, browser history and
+// Referer headers. On the node's own Settings there is no credential here at all: the key session's httpOnly cookie
+// rides along by itself, with the CSRF token below.
 
 /**
- * Authenticate to a node with password + TOTP code via /api/admin/login.
- * Returns the 2FA session token on success, which should be stored and sent
- * as X-Admin-2FA-Session on subsequent requests to skip TOTP re-entry.
- *
- * Also injected into responses from any endpoint that calls checkAdminAuth
- * with a valid TOTP code — so even direct API calls (e.g. fetchDiagnostics
- * with X-Admin-Password + X-Admin-TOTP headers) will return a tfaSessionToken
- * in the response body.
- */
-export interface LoginResponse {
-    success: boolean;
-    tfaSessionToken?: string;
-}
-
-export async function loginToNode(
-    nodeUrl: string,
-    adminPassword: string,
-    totpCode: string,
-): Promise<LoginResponse> {
-    const endpoint = resolveNodeApiUrl(nodeUrl, '/api/admin/login');
-    const res = await fetch(endpoint, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ ...passwordField(adminPassword), totpCode }),
-    });
-    const body = await res.json();
-    if (!res.ok) {
-        throw new Error(body?.error || `HTTP ${res.status}`);
-    }
-    return body;
-}
-
-/**
- * CSRF token for the session cookie (lib/key-session.ts): a key sign-in's, or the password sign-in's. The session
- * rides in an httpOnly cookie that the browser attaches by itself, so the node refuses cookie-authenticated changes
- * without this header, and takes it only from the session it was issued to. Held in memory only; a reload fetches a
- * new one. Null in fleet mode, whose profiles send their password in a header instead.
+ * CSRF token for the session cookie (lib/key-session.ts), issued with a key sign-in. The session rides in an httpOnly
+ * cookie that the browser attaches by itself, so the node refuses cookie-authenticated changes without this header, and
+ * takes it only from the session it was issued to. Held in memory only; a reload fetches a new one. Null in fleet mode,
+ * whose profiles send an automation token instead.
  */
 let keySessionCsrfToken: string | null = null;
 
@@ -395,68 +429,23 @@ export function setKeySessionCsrfToken(token: string | null): void {
 const AUTOMATION_TOKEN_SHAPE = /^bp_[0-9a-f]{12}_[0-9a-f]{64}$/;
 
 /**
- * Whether a profile's credential (profiles.ts nodeCredential) is an automation token rather than a password. Decided by
- * the token's exact shape: the server takes any bearer starting bp_ as a token, and a token is never sent as a password.
+ * Whether a profile's credential (profiles.ts nodeCredential) is an automation token. Decided by the token's exact
+ * shape: the server takes any bearer starting bp_ as a token.
  */
 export function isAutomationToken(credential: string | undefined | null): credential is string {
     return typeof credential === 'string' && AUTOMATION_TOKEN_SHAPE.test(credential);
 }
 
 /**
- * The body's `password` for a request: the password itself, or nothing when the credential is a token (it travels only
- * in the Authorization header, buildAdminHeaders). Every request body that used to say `...passwordField(adminPassword)`
- * spreads this instead, so a token never lands in a body.
+ * Build headers for node API calls from a profile's credential (profiles.ts nodeCredential). An automation token goes as
+ * `Authorization: Bearer`; anything else is never sent. Every fetch helper below uses this.
  */
-export function passwordField(credential: string | undefined): { password?: string } {
-    return isAutomationToken(credential) ? {} : { password: credential };
-}
-
-/**
- * Build headers for node API calls from a profile's credential (profiles.ts nodeCredential) and optional 2FA session
- * token. A password goes in X-Admin-Password (with the 2FA session, so TOTP-enabled nodes work transparently); an
- * automation token goes as `Authorization: Bearer` alone: it asks for no 2FA, and the password header is never sent
- * with it. Every fetch helper below uses this.
- */
-export function buildAdminHeaders(adminPassword?: string, tfaSessionToken?: string): Record<string, string> {
+export function buildAdminHeaders(token?: string): Record<string, string> {
     const headers: Record<string, string> = { 'Content-Type': 'application/json' };
-    if (isAutomationToken(adminPassword)) {
-        headers['Authorization'] = `Bearer ${adminPassword}`;
-        if (keySessionCsrfToken) headers['X-CSRF-Token'] = keySessionCsrfToken;
-        return headers;
-    }
-    if (adminPassword) headers['X-Admin-Password'] = adminPassword;
-    if (tfaSessionToken) headers['X-Admin-2FA-Session'] = tfaSessionToken;
+    if (isAutomationToken(token)) headers['Authorization'] = `Bearer ${token}`;
     if (keySessionCsrfToken) headers['X-CSRF-Token'] = keySessionCsrfToken;
     return headers;
 }
-
-/** Check if a response body indicates TOTP is required. */
-export function isTotpRequired(responseBody: unknown): boolean {
-    return typeof responseBody === 'object' && responseBody !== null && (responseBody as Record<string, unknown>).totpRequired === true;
-}
-
-/**
- * 2FA session tokens of the fleet manager's password profiles, held in this page's memory only. They used to be in
- * sessionStorage, which on a node is the members' web app's origin too: a script there could take one with the
- * password and skip 2FA (Fable's web review, M1). A reload asks for a code again. Single-node Settings needs none:
- * its session is the node's httpOnly cookie, which a code opened once.
- */
-const tfaSessionTokens = new Map<string, string>();
-
-export function getTfaSessionToken(profileId: string): string | undefined {
-    return tfaSessionTokens.get(profileId);
-}
-
-export function setTfaSessionToken(profileId: string, token: string | undefined): void {
-    if (token) tfaSessionTokens.set(profileId, token);
-    else tfaSessionTokens.delete(profileId);
-}
-
-export function clearAllTfaSessionTokens(): void {
-    tfaSessionTokens.clear();
-}
-
-// ======================== END 2FA HELPERS ========================
 
 /**
  * Download an admin-gated file without putting the credential in a URL.
@@ -503,13 +492,12 @@ function serverFilename(res: Response): string | null {
 export async function downloadAdminFile(
     endpointPath: string,
     params: Record<string, string>,
-    adminPassword: string | undefined,
+    credential: string | undefined,
     filename: string,
-    tfaToken?: string,
 ): Promise<DownloadNotice> {
     // The dashboard's own /api/manager routes are not a node: they get no credential (see isManagerApi).
     const managerApi = isManagerApi(endpointPath);
-    const headers = managerApi ? {} : buildAdminHeaders(adminPassword, tfaToken);
+    const headers = managerApi ? {} : buildAdminHeaders(credential);
     const url = new URL(endpointPath, window.location.origin);
     for (const [k, v] of Object.entries(params)) {
         url.searchParams.set(k, v);
@@ -518,7 +506,7 @@ export async function downloadAdminFile(
     const res = await fetch(url.toString(), { headers, cache: 'no-store' });
     if (!res.ok) {
         // The endpoints answer 404 with a JSON reason worth surfacing — "no backup yet for
-        // this node" is a different problem from "wrong password", and a bare HTTP code
+        // this node" is a different problem from "wrong token", and a bare HTTP code
         // would leave the operator guessing which.
         let detail = `HTTP ${res.status}`;
         try {
@@ -576,46 +564,21 @@ export async function downloadAdminFile(
 }
 
 /**
- * Sign-in step 7c: a node with two-factor sign-in off refuses the admin password sent with a request, 403
- * password_needs_2fa. A profile with only a password then needs one of these, said after the node's own words.
- */
-export const PASSWORD_NEEDS_2FA_HINT = 'This profile signs in with the admin password; an owner\'s token works without it';
-
-/** Sign-in step 10: the node answered 403 password_retired. A profile with only a password needs a token from now on. */
-export const PASSWORD_RETIRED_HINT = "This node's password is retired: use a token";
-
-/** The error for a request refused that way: the node's words plus the hint. Null for any other answer; the body is left unread. */
-export async function passwordNeeds2faError(res: Response): Promise<Error | null> {
-    if (res.status !== 403) return null;
-    // A copy, so the caller can still read the body; a stand-in Response without clone() is read as it is.
-    const copy = typeof res.clone === 'function' ? res.clone() : res;
-    const body = await Promise.resolve().then(() => copy.json()).catch(() => null) as { error?: unknown; code?: unknown } | null;
-    if (body?.code === 'password_retired') {
-        return new Error(`${PASSWORD_RETIRED_HINT} (an owner makes one in Settings, Access & Security, Automation tokens).`);
-    }
-    if (body?.code !== 'password_needs_2fa') return null;
-    const words = typeof body.error === 'string' && body.error.trim() ? body.error.trim() : 'This node needs two-factor sign-in for the admin password';
-    return new Error(`${words}${/[.!?]$/.test(words) ? '' : '.'} ${PASSWORD_NEEDS_2FA_HINT}.`);
-}
-
-/**
  * Does this error mean "the credential was refused" rather than "node unreachable"?
  *
  * `fetchDiagnostics` throws `HTTP 401: Unauthorized`; the friendlier per-endpoint
  * messages say the same thing in words. Both are matched, because retrying is futile
- * either way — no amount of waiting turns a rejected password into an accepted one.
- * A password refused because the node's two-factor sign-in is off (passwordNeeds2faError) is one too.
+ * either way — no amount of waiting turns a rejected token into an accepted one.
  */
 export function isAuthFailure(message: string): boolean {
-    return /\b401\b/.test(message) || /unauthor/i.test(message) || /admin password/i.test(message)
-        || message.includes(PASSWORD_NEEDS_2FA_HINT) || message.includes(PASSWORD_RETIRED_HINT);
+    return /\b401\b/.test(message) || /unauthor/i.test(message) || /wrong or missing token/i.test(message);
 }
 
 /**
  * Time limits for one read from a node: its answer (status and headers) within `answerMs` of the request, and its body
  * within `allMs` of it. Each rejects in words and stops the request; a fetch that ignored the abort still ends here. Each
  * limit's timer stops when its own work settles: the answer's, left running, aborted a body still arriving after it
- * (review r4309522009). `answer` starts the clock again, so a second request (a retry after the 2FA code) has its own.
+ * (review r4309522009). `answer` starts the clock again, so a second request (a retry) has its own.
  */
 export function nodeReadLimits(answerMs: number, allMs: number, words: { answer: string; all: string }) {
     const ctl = new AbortController();
@@ -651,30 +614,29 @@ export const diagnosticsReadLimits = () => nodeReadLimits(NODE_DIAG_ANSWER_MS, N
     all: "The node's diagnostics didn't all arrive within a minute",
 });
 
-export async function fetchDiagnostics(nodeUrl: string, adminPassword?: string, tfaToken?: string): Promise<DiagnosticsResponse> {
+export async function fetchDiagnostics(nodeUrl: string, credential?: string): Promise<DiagnosticsResponse> {
     const endpoint = resolveNodeApiUrl(nodeUrl, '/api/local/admin/diagnostics');
     const limits = diagnosticsReadLimits();
     const res = await limits.answer(fetch(endpoint, {
-        headers: buildAdminHeaders(adminPassword, tfaToken),
+        headers: buildAdminHeaders(credential),
         cache: 'no-store',
         signal: limits.signal,
     }));
     if (!res.ok) {
-        throw (await limits.body(passwordNeeds2faError(res))) ?? new Error(`HTTP ${res.status}: ${res.statusText}`);
+        throw new Error(`HTTP ${res.status}: ${res.statusText}`);
     }
     return limits.body(res.json());
 }
 
 export async function acknowledgeShutdownStatus(
     nodeUrl: string,
-    adminPassword?: string,
-    tfaToken?: string
+    credential?: string,
 ): Promise<{ success: boolean; shutdownStatus: ShutdownStatus }> {
     const endpoint = resolveNodeApiUrl(nodeUrl, '/api/local/admin/shutdown-status/acknowledge');
     const res = await fetch(endpoint, {
         method: 'POST',
-        headers: buildAdminHeaders(adminPassword, tfaToken),
-        body: JSON.stringify({ ...passwordField(adminPassword) }),
+        headers: buildAdminHeaders(credential),
+        body: JSON.stringify({}),
     });
     if (!res.ok) {
         throw new Error(`HTTP ${res.status}: ${res.statusText}`);
@@ -684,12 +646,11 @@ export async function acknowledgeShutdownStatus(
 
 export async function fetchDiskHealth(
     nodeUrl: string,
-    adminPassword?: string,
-    tfaToken?: string
+    credential?: string,
 ): Promise<{ success: boolean; diskHealth: DiskHealth }> {
     const endpoint = resolveNodeApiUrl(nodeUrl, '/api/local/admin/storage/disk-health');
     const res = await fetch(endpoint, {
-        headers: buildAdminHeaders(adminPassword, tfaToken),
+        headers: buildAdminHeaders(credential),
         cache: 'no-store',
     });
     if (!res.ok) {
@@ -700,12 +661,11 @@ export async function fetchDiskHealth(
 
 export async function fetchStorageCleanPreview(
     nodeUrl: string,
-    adminPassword?: string,
-    tfaToken?: string
+    credential?: string,
 ): Promise<{ success: boolean; preview: StorageCleanPreview }> {
     const endpoint = resolveNodeApiUrl(nodeUrl, '/api/local/admin/storage/clean-preview');
     const res = await fetch(endpoint, {
-        headers: buildAdminHeaders(adminPassword, tfaToken),
+        headers: buildAdminHeaders(credential),
         cache: 'no-store',
     });
     if (!res.ok) {
@@ -716,14 +676,13 @@ export async function fetchStorageCleanPreview(
 
 export async function cleanStorageAndCompressLogs(
     nodeUrl: string,
-    adminPassword?: string,
-    tfaToken?: string
+    credential?: string,
 ): Promise<StorageCleanResult> {
     const endpoint = resolveNodeApiUrl(nodeUrl, '/api/local/admin/storage/clean');
     const res = await fetch(endpoint, {
         method: 'POST',
-        headers: buildAdminHeaders(adminPassword, tfaToken),
-        body: JSON.stringify({ ...passwordField(adminPassword) }),
+        headers: buildAdminHeaders(credential),
+        body: JSON.stringify({}),
     });
     if (!res.ok) {
         throw new Error(`HTTP ${res.status}: ${res.statusText}`);
@@ -753,24 +712,17 @@ export interface OnboardingFunnelResponse {
  */
 export async function fetchOnboardingFunnel(
     nodeUrl: string,
-    adminPassword?: string,
+    credential?: string,
     days = 30,
-    tfaToken?: string,
 ): Promise<OnboardingFunnelResponse> {
     const endpoint = resolveNodeApiUrl(nodeUrl, '/api/local/admin/onboarding-funnel', { days: String(days) });
     const res = await fetch(endpoint, {
-        headers: buildAdminHeaders(adminPassword, tfaToken),
+        headers: buildAdminHeaders(credential),
         cache: 'no-store',
     });
     if (!res.ok) {
-        // 401 and 404 need telling apart, because the fix is in a different place for
-        // each and the status code alone sent someone hunting the wrong one: 401 is this
-        // node's stored admin password, 404 is a node that predates the endpoint.
         if (res.status === 401) {
-            throw new Error("Wrong or missing admin password for this node — check it under the node's settings.");
-        }
-        if (res.status === 404) {
-            throw new Error('This node is running a build without the funnel endpoint. Redeploy it.');
+            throw new Error("Wrong or missing token for this node — check it under the node's settings.");
         }
         throw new Error(`HTTP ${res.status}: ${res.statusText}`);
     }
@@ -794,21 +746,17 @@ export interface WebVisitsResponse {
 /** The node's own count of web app visits a day (no cookies, nobody identified): the manager's Home card. */
 export async function fetchWebVisits(
     nodeUrl: string,
-    adminPassword?: string,
+    credential?: string,
     days = 30,
-    tfaToken?: string,
 ): Promise<WebVisitsResponse> {
     const endpoint = resolveNodeApiUrl(nodeUrl, '/api/local/admin/web-visits', { days: String(days) });
     const res = await fetch(endpoint, {
-        headers: buildAdminHeaders(adminPassword, tfaToken),
+        headers: buildAdminHeaders(credential),
         cache: 'no-store',
     });
     if (!res.ok) {
         if (res.status === 401) {
-            throw new Error("Wrong or missing admin password for this node — check it under the node's settings.");
-        }
-        if (res.status === 404) {
-            throw new Error("This node's build doesn't count web app visits yet. Update it to see them.");
+            throw new Error("Wrong or missing token for this node — check it under the node's settings.");
         }
         throw new Error(`HTTP ${res.status}: ${res.statusText}`);
     }
@@ -848,28 +796,25 @@ export interface AppVersionsResponse {
 }
 
 /** The phone app's floors and the versions members run, as counts (nobody named): the manager's Home card. */
-export async function fetchAppVersions(nodeUrl: string, adminPassword?: string, tfaToken?: string): Promise<AppVersionsResponse> {
+export async function fetchAppVersions(nodeUrl: string, credential?: string): Promise<AppVersionsResponse> {
     const endpoint = resolveNodeApiUrl(nodeUrl, '/api/local/admin/app-versions');
     const res = await fetch(endpoint, {
-        headers: buildAdminHeaders(adminPassword, tfaToken),
+        headers: buildAdminHeaders(credential),
         cache: 'no-store',
     });
     if (!res.ok) {
         if (res.status === 401) {
-            throw new Error("Wrong or missing admin password for this node — check it under the node's settings.");
-        }
-        if (res.status === 404) {
-            throw new Error("This node's build doesn't count app versions yet. Update it to see them.");
+            throw new Error("Wrong or missing token for this node — check it under the node's settings.");
         }
         throw new Error(`HTTP ${res.status}: ${res.statusText}`);
     }
     return res.json();
 }
 
-export async function fetchGatewayConfig(nodeUrl: string, adminPassword?: string, tfaToken?: string): Promise<GatewayConfig> {
+export async function fetchGatewayConfig(nodeUrl: string, credential?: string): Promise<GatewayConfig> {
     const endpoint = resolveNodeApiUrl(nodeUrl, '/api/local/admin/gateway');
     const res = await fetch(endpoint, {
-        headers: buildAdminHeaders(adminPassword, tfaToken),
+        headers: buildAdminHeaders(credential),
         cache: 'no-store',
     });
     if (!res.ok) {
@@ -886,15 +831,14 @@ export async function fetchGatewayConfig(nodeUrl: string, adminPassword?: string
 export async function updateGatewayConfig(
     nodeUrl: string,
     updates: Partial<GatewayConfig>,
-    adminPassword?: string,
-    tfaToken?: string,
+    credential?: string,
     code?: string
 ): Promise<GatewayConfig> {
     const endpoint = resolveNodeApiUrl(nodeUrl, '/api/local/admin/gateway');
     const res = await fetch(endpoint, {
         method: 'POST',
-        headers: buildAdminHeaders(adminPassword, tfaToken),
-        body: JSON.stringify({ ...updates, ...passwordField(adminPassword), ...proofField(code) }),
+        headers: buildAdminHeaders(credential),
+        body: JSON.stringify({ ...updates, ...proofField(code) }),
     });
     if (!res.ok) {
         const data = await res.json().catch(() => ({}));
@@ -956,7 +900,6 @@ export function normalizeNodeData(raw: unknown): NodeDataPayload {
                     callsign: rawCallsign,
                     tier: typeof m.tier === 'string' ? m.tier : (typeof m.standing === 'string' ? m.standing : 'Newcomer'),
                     standing: typeof m.standing === 'string' ? m.standing : (typeof m.tier === 'string' ? m.tier : 'Newcomer'),
-                    canVouch: Boolean(m.canVouch ?? m.isVoucher),
                     canOperate: Boolean(m.canOperate ?? m.isOperator ?? m.can_operate),
                     nodeRole: (m.nodeRole === 'owner' || m.nodeRole === 'admin' || m.nodeRole === 'moderator') ? m.nodeRole : null,
                 };
@@ -1036,6 +979,10 @@ export function normalizeNodeData(raw: unknown): NodeDataPayload {
         result.knockCount = data.knockCount;
     }
 
+    if (typeof data.knowledgeDraftCount === 'number') {
+        result.knowledgeDraftCount = data.knowledgeDraftCount;
+    }
+
     return result;
 }
 
@@ -1045,11 +992,11 @@ export function normalizeNodeData(raw: unknown): NodeDataPayload {
  * reason). The node logs nothing for it, so the background flag check reads this, never the full data (review
  * r4177560410), and a report's id is enough to light the ALERT dot and to keep a dismissed one dark (r4177719213).
  */
-export async function fetchAlertsSummary(nodeUrl: string, adminPassword?: string, tfaToken?: string): Promise<{ flags: NodeHealthFlag[]; reportCount: number; reportIds: string[] }> {
+export async function fetchAlertsSummary(nodeUrl: string, credential?: string): Promise<{ flags: NodeHealthFlag[]; reportCount: number; reportIds: string[] }> {
     const res = await fetch(resolveNodeApiUrl(nodeUrl, '/api/local/admin/alerts-summary'), {
         method: 'POST',
-        headers: buildAdminHeaders(adminPassword, tfaToken),
-        body: JSON.stringify({ ...passwordField(adminPassword) }),
+        headers: buildAdminHeaders(credential),
+        body: JSON.stringify({}),
     });
     if (!res.ok) throw new Error(`HTTP ${res.status}: ${res.statusText}`);
     const json = await res.json();
@@ -1063,28 +1010,120 @@ export async function fetchAlertsSummary(nodeUrl: string, adminPassword?: string
 /**
  * The data read fails rather than hang, so Home says it couldn't load, with a Retry, instead of "Loading…" for as long as
  * the browser keeps the socket open (review r4309394025). The node answers within 30 s or it hasn't answered; the rest
- * has 5 minutes, long on purpose: it is every member (~4 MB on a big node), over what can be a slow phone link.
+ * has 5 minutes, long on purpose: a big node's pages come over what can be a slow phone link.
  */
 export const NODE_DATA_ANSWER_MS = 30_000;
 export const NODE_DATA_ALL_MS = 5 * 60_000;
 
-export async function fetchNodeData(nodeUrl: string, adminPassword?: string, tfaToken?: string): Promise<NodeDataPayload> {
-    const endpoint = resolveNodeApiUrl(nodeUrl, '/api/local/admin/data');
+/** How many members and posts a page asks for: the first page of each comes with the data, the rest on Load more. */
+export const MEMBERS_PAGE_SIZE = 200;
+export const POSTS_PAGE_SIZE = 100;
+
+async function postNodeRead(nodeUrl: string, apiPath: string, body: Record<string, unknown>, credential?: string): Promise<unknown> {
     const limits = nodeReadLimits(NODE_DATA_ANSWER_MS, NODE_DATA_ALL_MS, {
         answer: "The node didn't answer within 30 seconds",
         all: "The node's data didn't all arrive within 5 minutes",
     });
-    const res = await limits.answer(fetch(endpoint, {
+    const res = await limits.answer(fetch(resolveNodeApiUrl(nodeUrl, apiPath), {
         method: 'POST',
-        headers: buildAdminHeaders(adminPassword, tfaToken),
-        body: JSON.stringify({ ...passwordField(adminPassword) }),
+        headers: buildAdminHeaders(credential),
+        body: JSON.stringify({ ...body }),
         signal: limits.signal,
     }));
     if (!res.ok) {
         throw new Error(`HTTP ${res.status}: ${res.statusText}`);
     }
-    const json = await limits.body(res.json());
-    return normalizeNodeData(json);
+    return limits.body(res.json());
+}
+
+/** One page of the admins' members (POST /api/local/admin/data/members): oldest joined first; `nextCursor` null on the last. */
+export interface MembersPage {
+    members: MemberItem[];
+    profiles: Record<string, unknown>[];
+    memberStats: Record<string, unknown>;
+    nextCursor: string | null;
+    total: number | null;
+}
+
+export async function fetchMembersPage(nodeUrl: string, credential?: string,
+    opts: { cursor?: string | null; q?: string; limit?: number } = {}): Promise<MembersPage> {
+    const json = await postNodeRead(nodeUrl, '/api/local/admin/data/members',
+        { limit: opts.limit ?? MEMBERS_PAGE_SIZE, cursor: opts.cursor ?? null, ...(opts.q ? { q: opts.q } : {}) }, credential) as Record<string, unknown> | null;
+    const rows = normalizeNodeData({ members: json?.members ?? [], profiles: json?.profiles ?? [] });
+    return {
+        members: rows.members ?? [],
+        profiles: rows.profiles ?? [],
+        memberStats: json?.memberStats && typeof json.memberStats === 'object' ? json.memberStats as Record<string, unknown> : {},
+        nextCursor: typeof json?.nextCursor === 'string' ? json.nextCursor : null,
+        total: typeof json?.total === 'number' ? json.total : null,
+    };
+}
+
+/** One page of the admins' posts (POST /api/local/admin/data/posts): newest changed first; `nextCursor` null on the last. */
+export interface PostsPage {
+    posts: unknown[];
+    nextCursor: string | null;
+}
+
+export async function fetchPostsPage(nodeUrl: string, credential?: string,
+    opts: { cursor?: string | null; limit?: number } = {}): Promise<PostsPage> {
+    const json = await postNodeRead(nodeUrl, '/api/local/admin/data/posts',
+        { limit: opts.limit ?? POSTS_PAGE_SIZE, cursor: opts.cursor ?? null }, credential) as Record<string, unknown> | null;
+    return {
+        posts: Array.isArray(json?.posts) ? json.posts : [],
+        nextCursor: typeof json?.nextCursor === 'string' ? json.nextCursor : null,
+    };
+}
+
+/** Every post the node holds, a page at a time from the first: for the one action that needs them all (Prune Stale Posts). */
+export async function fetchAllPosts(nodeUrl: string, credential?: string): Promise<unknown[]> {
+    const all: unknown[] = [];
+    let cursor: string | null = null;
+    for (let pages = 0; pages < 10_000; pages++) {
+        const page = await fetchPostsPage(nodeUrl, credential, { cursor });
+        all.push(...page.posts);
+        cursor = page.nextCursor;
+        if (!cursor) break;
+    }
+    return all;
+}
+
+/** A members page added below the ones held: a member already held (a page read twice) is kept once. */
+export function withMembersPage(data: NodeDataPayload, page: MembersPage): NodeDataPayload {
+    const held = new Set((data.members ?? []).map((m) => m.publicKey));
+    const heldProfiles = new Set((data.profiles ?? []).map((p) => p.publicKey));
+    return {
+        ...data,
+        members: [...(data.members ?? []), ...page.members.filter((m) => !held.has(m.publicKey))],
+        profiles: [...(data.profiles ?? []), ...page.profiles.filter((p) => !heldProfiles.has(p.publicKey))],
+        memberStats: { ...(data.memberStats ?? {}), ...page.memberStats },
+        membersNext: page.nextCursor,
+        membersTotal: page.total ?? data.membersTotal,
+    };
+}
+
+/** A posts page added below the ones held, each post once. */
+export function withPostsPage(data: NodeDataPayload, page: PostsPage): NodeDataPayload {
+    const held = new Set((data.posts ?? []).map((p) => (p as { id?: unknown })?.id));
+    return {
+        ...data,
+        posts: [...(data.posts ?? []), ...page.posts.filter((p) => !held.has((p as { id?: unknown })?.id))],
+        postsNext: page.nextCursor,
+    };
+}
+
+/**
+ * The node's data: its summary (`lists: 'none'`), with the first page of members and of posts, so every screen has the
+ * shape it always read, `counts` for what it counted, and `membersNext` / `postsNext` for Load more.
+ */
+export async function fetchNodeData(nodeUrl: string, credential?: string): Promise<NodeDataPayload> {
+    const json = await postNodeRead(nodeUrl, '/api/local/admin/data', { lists: 'none' }, credential);
+    const data = normalizeNodeData(json);
+    const [members, posts] = await Promise.all([
+        fetchMembersPage(nodeUrl, credential),
+        fetchPostsPage(nodeUrl, credential),
+    ]);
+    return withPostsPage(withMembersPage({ ...data, members: [], profiles: [], memberStats: {}, posts: [] }, members), posts);
 }
 
 export interface LogEntry {
@@ -1094,12 +1133,12 @@ export interface LogEntry {
     [key: string]: unknown;
 }
 
-export async function fetchNodeLogs(nodeUrl: string, adminPassword?: string, tfaToken?: string): Promise<LogEntry[]> {
+export async function fetchNodeLogs(nodeUrl: string, credential?: string): Promise<LogEntry[]> {
     const endpoint = resolveNodeApiUrl(nodeUrl, '/api/local/admin/logs');
     const res = await fetch(endpoint, {
         method: 'POST',
-        headers: buildAdminHeaders(adminPassword, tfaToken),
-        body: JSON.stringify({ ...passwordField(adminPassword), limit: 50 }),
+        headers: buildAdminHeaders(credential),
+        body: JSON.stringify({ limit: 50 }),
     });
     if (!res.ok) {
         throw new Error(`HTTP ${res.status}: ${res.statusText}`);
@@ -1108,23 +1147,51 @@ export async function fetchNodeLogs(nodeUrl: string, adminPassword?: string, tfa
     return data.logs || [];
 }
 
+/**
+ * Freeze or unfreeze a member's credit. A refusal throws the node's own words (yourself, an owner, a key session only)
+ * with its code (NodeRefusalError: own_account, owner_only, key_session_only); the phone's unlock again (step_up_required)
+ * throws FreshProofRequiredError, in the node's words too (the deciding review of #3121: it said "HTTP 403: Forbidden").
+ */
 export async function freezeNodeUser(
     nodeUrl: string,
     pubkey: string,
     freeze: boolean,
-    adminPassword?: string,
-    tfaToken?: string
+    credential?: string,
 ): Promise<{ success: boolean; frozen: boolean }> {
-    const endpoint = resolveNodeApiUrl(nodeUrl, `/api/local/admin/users/${encodeURIComponent(pubkey)}/freeze`);
-    const res = await fetch(endpoint, {
-        method: 'POST',
-        headers: buildAdminHeaders(adminPassword, tfaToken),
-        body: JSON.stringify({ freeze, ...passwordField(adminPassword) }),
-    });
-    if (!res.ok) {
-        throw new Error(`HTTP ${res.status}: ${res.statusText}`);
-    }
-    return res.json();
+    return postAdmin(nodeUrl, `/api/local/admin/users/${encodeURIComponent(pubkey)}/freeze`, { freeze }, credential);
+}
+
+/**
+ * One member's standing as the node holds it now, from the owners' member rows (POST /api/local/admin/data/members, found
+ * by key): whether their credit is frozen, their status, and whether they are a retired empty duplicate. Null when the
+ * node lists no such member. What a screen shows after a change, read back, never guessed.
+ */
+export async function fetchMemberStanding(nodeUrl: string, pubkey: string, credential?: string): Promise<{ creditFrozen: boolean; status: string; retiredAt: string | null } | null> {
+    const page = await fetchMembersPage(nodeUrl, credential, { q: pubkey, limit: 5 });
+    const m = page.members.find((row) => row.publicKey === pubkey) as (MemberItem & { retiredAt?: string | null }) | undefined;
+    if (!m) return null;
+    return { creditFrozen: m.creditFrozen === true, status: String(m.status ?? 'active'), retiredAt: typeof m.retiredAt === 'string' ? m.retiredAt : null };
+}
+
+/**
+ * Whether this owner may retire this member as an empty duplicate now (GET /api/local/admin/users/:pubkey/retire), and if
+ * not, why in the node's words. Not an owner's own key session (an admin, a token), or a node from before it: not allowed.
+ */
+export async function fetchRetireCheck(nodeUrl: string, pubkey: string, credential?: string): Promise<{ allowed: boolean; error?: string }> {
+    const res = await fetch(resolveNodeApiUrl(nodeUrl, `/api/local/admin/users/${encodeURIComponent(pubkey)}/retire`), { headers: buildAdminHeaders(credential) }).catch(() => null);
+    if (!res) return { allowed: false };
+    const data = await res.json().catch(() => null) as { allowed?: unknown; error?: unknown } | null;
+    return { allowed: res.ok && data?.allowed === true, ...(typeof data?.error === 'string' ? { error: data.error } : {}) };
+}
+
+/** Retire an empty duplicate (an owner, by their own key): no vote, nothing deleted. A refusal throws the node's words. */
+export async function retireEmptyDuplicate(nodeUrl: string, pubkey: string, credential?: string): Promise<{ success: boolean }> {
+    return postAdmin(nodeUrl, `/api/local/admin/users/${encodeURIComponent(pubkey)}/retire`, {}, credential);
+}
+
+/** Bring back a retired empty duplicate: active again. */
+export async function bringBackRetiredMember(nodeUrl: string, pubkey: string, credential?: string): Promise<{ success: boolean }> {
+    return postAdmin(nodeUrl, `/api/local/admin/users/${encodeURIComponent(pubkey)}/unretire`, {}, credential);
 }
 
 /**
@@ -1134,15 +1201,14 @@ export async function freezeNodeUser(
 export async function pruneNodeUser(
     nodeUrl: string,
     pubkey: string,
-    adminPassword?: string,
-    tfaToken?: string,
+    credential?: string,
     code?: string
 ): Promise<{ success: boolean }> {
     const endpoint = resolveNodeApiUrl(nodeUrl, `/api/local/admin/users/${encodeURIComponent(pubkey)}/prune`);
     const res = await fetch(endpoint, {
         method: 'POST',
-        headers: buildAdminHeaders(adminPassword, tfaToken),
-        body: JSON.stringify({ ...passwordField(adminPassword), ...proofField(code) }),
+        headers: buildAdminHeaders(credential),
+        body: JSON.stringify({ ...proofField(code) }),
     });
     if (!res.ok) {
         const data = await res.json().catch(() => ({}));
@@ -1152,12 +1218,57 @@ export async function pruneNodeUser(
     return res.json();
 }
 
+/**
+ * What pruning a branch would do, as the node works it out over the whole branch: the members it removes, the debts the
+ * Commons pays, the surpluses it takes back, and what the Commons gains or pays overall (net). Not the console's pages of
+ * members, which hold only those read so far (capacity fix 3).
+ */
+export interface BranchPruneFigures {
+    members: number;
+    /** The three money figures, whole hundredths of a Bean, in `*_c` fields (server state-engine branchPrunePreview). */
+    badDebt_c: number;
+    surplus_c: number;
+    net_c: number;
+}
+
+/**
+ * The node won't prune this branch, so it sends no figures for it: a 400 with its words and a code (`removal_is_the_vote`
+ * where the community votes and the branch is one member: only its vote removes them). Not a read that failed: asking
+ * again gets the same answer.
+ */
+export class BranchPruneRefusedError extends Error {
+    constructor(message: string, readonly code: string) {
+        super(message);
+        this.name = 'BranchPruneRefusedError';
+    }
+}
+
+/** The branch's figures for the prune's confirmation (GET /api/local/admin/branches/:pubkey/prune): owners only, as the prune. */
+export async function fetchBranchPruneFigures(
+    nodeUrl: string,
+    pubkey: string,
+    credential?: string,
+): Promise<BranchPruneFigures> {
+    const endpoint = resolveNodeApiUrl(nodeUrl, `/api/local/admin/branches/${encodeURIComponent(pubkey.trim())}/prune`);
+    const res = await fetch(endpoint, { headers: buildAdminHeaders(credential) });
+    const data = await res.json().catch(() => ({}));
+    if (res.status === 400 && typeof data?.code === 'string' && typeof data?.error === 'string' && data.error.trim()) {
+        throw new BranchPruneRefusedError(data.error, data.code);
+    }
+    if (!res.ok) throw new Error(data?.error || `HTTP ${res.status}: ${res.statusText}`);
+    const figures = { members: data?.members, badDebt_c: data?.badDebt_c, surplus_c: data?.surplus_c, net_c: data?.net_c };
+    // A count and three whole-hundredths figures: anything else (absent, or a float from a node before them) is no figure.
+    if (!Object.values(figures).every((n) => isHundredths(n))) {
+        throw new Error("The node's answer has no figures for this branch");
+    }
+    return figures as BranchPruneFigures;
+}
+
 /** Remove a member and everyone they invited. A branch with an owner in it asks the fresh proof, as pruneNodeUser. */
 export async function pruneInviteBranch(
     nodeUrl: string,
     pubkey: string,
-    adminPassword?: string,
-    tfaToken?: string,
+    credential?: string,
     code?: string
 ): Promise<{ success: boolean; error?: string }> {
     if (!pubkey || typeof pubkey !== 'string' || !pubkey.trim()) {
@@ -1166,8 +1277,8 @@ export async function pruneInviteBranch(
     const endpoint = resolveNodeApiUrl(nodeUrl, `/api/local/admin/branches/${encodeURIComponent(pubkey.trim())}/prune`);
     const res = await fetch(endpoint, {
         method: 'POST',
-        headers: buildAdminHeaders(adminPassword, tfaToken),
-        body: JSON.stringify({ ...passwordField(adminPassword), ...proofField(code) }),
+        headers: buildAdminHeaders(credential),
+        body: JSON.stringify({ ...proofField(code) }),
     });
     if (!res.ok) {
         const data = await res.json().catch(() => ({}));
@@ -1180,8 +1291,7 @@ export async function pruneInviteBranch(
 export async function deleteNodePost(
     nodeUrl: string,
     postId: string,
-    adminPassword?: string,
-    tfaToken?: string
+    credential?: string,
 ): Promise<{ success: boolean; error?: string }> {
     if (!postId || typeof postId !== 'string' || !postId.trim()) {
         throw new Error('Valid post ID is required to delete a post');
@@ -1189,9 +1299,9 @@ export async function deleteNodePost(
     const endpoint = resolveNodeApiUrl(nodeUrl, `/api/local/admin/posts/${encodeURIComponent(postId.trim())}/delete`);
     const res = await fetch(endpoint, {
         method: 'POST',
-        headers: buildAdminHeaders(adminPassword, tfaToken),
+        headers: buildAdminHeaders(credential),
         credentials: 'same-origin',
-        body: JSON.stringify({ ...passwordField(adminPassword) }),
+        body: JSON.stringify({}),
     });
     if (!res.ok) {
         const data = await res.json().catch(() => ({}));
@@ -1207,8 +1317,7 @@ export async function deleteNodePost(
 export async function removeReportedPulseItem(
     nodeUrl: string,
     reportId: string,
-    adminPassword?: string,
-    tfaToken?: string
+    credential?: string,
 ): Promise<{ success: boolean; error?: string }> {
     if (!reportId || typeof reportId !== 'string' || !reportId.trim()) {
         throw new Error('Valid report ID is required to remove a Pulse item');
@@ -1216,9 +1325,9 @@ export async function removeReportedPulseItem(
     const endpoint = resolveNodeApiUrl(nodeUrl, `/api/local/admin/reports/${encodeURIComponent(reportId.trim())}/action`);
     const res = await fetch(endpoint, {
         method: 'POST',
-        headers: buildAdminHeaders(adminPassword, tfaToken),
+        headers: buildAdminHeaders(credential),
         credentials: 'same-origin',
-        body: JSON.stringify({ removePulseItem: true, ...passwordField(adminPassword) }),
+        body: JSON.stringify({ removePulseItem: true }),
     });
     if (!res.ok) {
         const data = await res.json().catch(() => ({}));
@@ -1234,8 +1343,7 @@ export async function removeReportedPulseItem(
 export async function dismissNodeReport(
     nodeUrl: string,
     reportId: string,
-    adminPassword?: string,
-    tfaToken?: string
+    credential?: string,
 ): Promise<{ success: boolean; error?: string }> {
     if (!reportId || typeof reportId !== 'string' || !reportId.trim()) {
         throw new Error('Valid report ID is required to dismiss a report');
@@ -1243,9 +1351,9 @@ export async function dismissNodeReport(
     const endpoint = resolveNodeApiUrl(nodeUrl, `/api/local/admin/reports/${encodeURIComponent(reportId.trim())}/dismiss`);
     const res = await fetch(endpoint, {
         method: 'POST',
-        headers: buildAdminHeaders(adminPassword, tfaToken),
+        headers: buildAdminHeaders(credential),
         credentials: 'same-origin',
-        body: JSON.stringify({ ...passwordField(adminPassword) }),
+        body: JSON.stringify({}),
     });
     if (!res.ok) {
         const data = await res.json().catch(() => ({}));
@@ -1295,8 +1403,7 @@ export async function fetchReports(
     status: ReportStatusFilter = 'open',
     limit = 50,
     offset = 0,
-    adminPassword?: string,
-    tfaToken?: string
+    credential?: string,
 ): Promise<ReportsResponse> {
     const endpoint = resolveNodeApiUrl(nodeUrl, '/api/local/admin/reports', {
         status,
@@ -1304,7 +1411,7 @@ export async function fetchReports(
         offset: String(offset),
     });
     const res = await fetch(endpoint, {
-        headers: buildAdminHeaders(adminPassword, tfaToken),
+        headers: buildAdminHeaders(credential),
         credentials: 'same-origin',
     });
     const json = await res.json().catch(() => ({}));
@@ -1351,8 +1458,8 @@ export async function fetchReports(
 /**
  * The one group chat message a report names, as the key its reporter handed over opens it (server:
  * engine/group-chat-report.ts). Each part is 'verified' against the key that signed it, or 'unverified' ("could not be
- * verified"); the words are 'gone' once deleted or removed, and a photo 'unavailable' where the server holds none (after a
- * standby took over: chat photos are not copied to a standby).
+ * verified"); the words are 'gone' once deleted or removed, and a photo 'unavailable' where the server holds none (a standby
+ * that took over before it had copied it, or a photo lost from the server's storage).
  */
 export interface ReportedMessage {
     id: string;
@@ -1377,12 +1484,11 @@ const REPORTED_PHOTO = /^data:image\/[a-z0-9.+-]+;base64,[A-Za-z0-9+/=]+$/i;
 export async function fetchReportedMessage(
     nodeUrl: string,
     reportId: string,
-    adminPassword?: string,
-    tfaToken?: string,
+    credential?: string,
 ): Promise<ReportedMessage> {
     if (!reportId || typeof reportId !== 'string' || !reportId.trim()) throw new Error('Valid report ID is required');
     const endpoint = resolveNodeApiUrl(nodeUrl, `/api/local/admin/reports/${encodeURIComponent(reportId.trim())}/message`);
-    const res = await fetch(endpoint, { headers: buildAdminHeaders(adminPassword, tfaToken), credentials: 'same-origin' });
+    const res = await fetch(endpoint, { headers: buildAdminHeaders(credential), credentials: 'same-origin' });
     const json = await res.json().catch(() => ({}));
     if (!res.ok) throw new Error(json?.error || `HTTP ${res.status}: ${res.statusText}`);
     const m = json?.message ?? {};
@@ -1417,6 +1523,34 @@ export interface ReportedDirectLine {
     words: { state: 'reported'; text: string };
     photo: boolean;
     line: 'same' | 'changed' | 'gone';
+    /** A line from another community: that community, and whether it has the complaint ('queued' still trying, 'sent', 'failed'). */
+    from?: string | null;
+    told?: 'queued' | 'sent' | 'failed' | null;
+    /** A line from another community: whether the member who reported it has its sender blocked now. */
+    blocked?: boolean;
+}
+
+/** A complaint from another community, opened (the server's engine/relay-complaint.ts openReportedComplaint). */
+export interface ReportedComplaint {
+    from: string;
+    authorCallsign: string | null;
+    signedAt: string | null;
+    words: string;
+}
+
+/** Opens a complaint from another community (GET /api/local/admin/reports/:id/message): where from, and its reporter's word. */
+export async function fetchReportedComplaint(nodeUrl: string, reportId: string, credential?: string): Promise<ReportedComplaint> {
+    if (!reportId || typeof reportId !== 'string' || !reportId.trim()) throw new Error('Valid report ID is required');
+    const endpoint = resolveNodeApiUrl(nodeUrl, `/api/local/admin/reports/${encodeURIComponent(reportId.trim())}/message`);
+    const res = await fetch(endpoint, { headers: buildAdminHeaders(credential), credentials: 'same-origin' });
+    const json = await res.json().catch(() => ({}));
+    if (!res.ok) throw new Error(json?.error || `HTTP ${res.status}: ${res.statusText}`);
+    const m = json?.message ?? {};
+    if (m.kind !== 'complaint' || typeof m.from !== 'string') throw new Error('This report is not a complaint from another community');
+    return {
+        from: m.from, authorCallsign: typeof m.authorCallsign === 'string' && m.authorCallsign ? m.authorCallsign : null,
+        signedAt: typeof m.signedAt === 'string' ? m.signedAt : null, words: typeof m.words?.text === 'string' ? m.words.text : '',
+    };
 }
 
 /**
@@ -1426,12 +1560,11 @@ export interface ReportedDirectLine {
 export async function fetchReportedDirectMessage(
     nodeUrl: string,
     reportId: string,
-    adminPassword?: string,
-    tfaToken?: string,
+    credential?: string,
 ): Promise<ReportedDirectLine> {
     if (!reportId || typeof reportId !== 'string' || !reportId.trim()) throw new Error('Valid report ID is required');
     const endpoint = resolveNodeApiUrl(nodeUrl, `/api/local/admin/reports/${encodeURIComponent(reportId.trim())}/message`);
-    const res = await fetch(endpoint, { headers: buildAdminHeaders(adminPassword, tfaToken), credentials: 'same-origin' });
+    const res = await fetch(endpoint, { headers: buildAdminHeaders(credential), credentials: 'same-origin' });
     const json = await res.json().catch(() => ({}));
     if (!res.ok) throw new Error(json?.error || `HTTP ${res.status}: ${res.statusText}`);
     const m = json?.message ?? {};
@@ -1443,6 +1576,7 @@ export async function fetchReportedDirectMessage(
         authorPubkey: str(m.authorPubkey), authorCallsign: str(m.authorCallsign), signer: signature === 'verified' ? signer : null, signature,
         words: { state: 'reported', text: typeof m.words?.text === 'string' ? m.words.text : '' }, photo: m.photo === true,
         line: m.line === 'changed' || m.line === 'gone' ? m.line : 'same',
+        from: str(m.from), told: m.told === 'queued' || m.told === 'sent' || m.told === 'failed' ? m.told : null, blocked: m.blocked === true,
     };
 }
 
@@ -1454,8 +1588,7 @@ export async function actionNodeReport(
     nodeUrl: string,
     reportId: string,
     action: { deletePost?: boolean; removePulseItem?: boolean; reasonCategory?: string },
-    adminPassword?: string,
-    tfaToken?: string,
+    credential?: string,
 ): Promise<{ success: boolean; error?: string }> {
     if (!reportId || typeof reportId !== 'string' || !reportId.trim()) {
         throw new Error('Valid report ID is required');
@@ -1463,13 +1596,13 @@ export async function actionNodeReport(
     const endpoint = resolveNodeApiUrl(nodeUrl, `/api/local/admin/reports/${encodeURIComponent(reportId.trim())}/action`);
     const res = await fetch(endpoint, {
         method: 'POST',
-        headers: buildAdminHeaders(adminPassword, tfaToken),
+        headers: buildAdminHeaders(credential),
         credentials: 'same-origin',
         body: JSON.stringify({
             deletePost: !!action.deletePost,
             removePulseItem: !!action.removePulseItem,
             ...(action.reasonCategory ? { reasonCategory: action.reasonCategory } : {}),
-            ...(adminPassword ? { ...passwordField(adminPassword) } : {}),
+            ...(credential ? {} : {}),
         }),
     });
     const data = await res.json().catch(() => ({}));
@@ -1544,10 +1677,10 @@ export class BurstRequestError extends Error {
     }
 }
 
-async function burstRequest<T>(nodeUrl: string, path: string, method: 'GET' | 'POST', body: unknown, adminPassword?: string, tfaToken?: string): Promise<T> {
+async function burstRequest<T>(nodeUrl: string, path: string, method: 'GET' | 'POST', body: unknown, credential?: string): Promise<T> {
     const res = await fetch(resolveNodeApiUrl(nodeUrl, path), {
         method,
-        headers: buildAdminHeaders(adminPassword, tfaToken),
+        headers: buildAdminHeaders(credential),
         credentials: 'same-origin',
         ...(method === 'POST' ? { body: JSON.stringify(body ?? {}) } : {}),
     });
@@ -1563,9 +1696,9 @@ async function burstRequest<T>(nodeUrl: string, path: string, method: 'GET' | 'P
  * The digest: recent bursts and the actions taken. Null where there are none to have: a node whose door labels no joins
  * (every local community, 404), or one from before this (404 or 403).
  */
-export async function fetchBurstDigest(nodeUrl: string, adminPassword?: string, tfaToken?: string): Promise<BurstDigest | null> {
+export async function fetchBurstDigest(nodeUrl: string, credential?: string): Promise<BurstDigest | null> {
     try {
-        const d = await burstRequest<Partial<BurstDigest>>(nodeUrl, '/api/local/admin/bursts', 'GET', undefined, adminPassword, tfaToken);
+        const d = await burstRequest<Partial<BurstDigest>>(nodeUrl, '/api/local/admin/bursts', 'GET', undefined, credential);
         return {
             bursts: Array.isArray(d.bursts) ? d.bursts : [],
             actions: Array.isArray(d.actions) ? d.actions : [],
@@ -1604,8 +1737,8 @@ export function reportSubject(report: {
 }
 
 /** One account's burst: the account, and the others still here, oldest join first. */
-export async function fetchBurst(nodeUrl: string, pubkey: string, adminPassword?: string, tfaToken?: string): Promise<Burst> {
-    return burstRequest<Burst>(nodeUrl, `/api/local/admin/members/${encodeURIComponent(pubkey)}/burst`, 'GET', undefined, adminPassword, tfaToken);
+export async function fetchBurst(nodeUrl: string, pubkey: string, credential?: string): Promise<Burst> {
+    return burstRequest<Burst>(nodeUrl, `/api/local/admin/members/${encodeURIComponent(pubkey)}/burst`, 'GET', undefined, credential);
 }
 
 /** Exactly these accounts, and how many, as the node's guard asks. `includeEstablished` only once the screen has said so. */
@@ -1614,20 +1747,20 @@ function selection(members: string[], includeEstablished: boolean) {
 }
 
 export async function hideBurstPosts(
-    nodeUrl: string, anchor: string, members: string[], includeEstablished: boolean, adminPassword?: string, tfaToken?: string,
+    nodeUrl: string, anchor: string, members: string[], includeEstablished: boolean, credential?: string,
 ): Promise<{ action: { id: string; kind: 'hide'; accounts: number; posts: number } }> {
-    return burstRequest(nodeUrl, `/api/local/admin/members/${encodeURIComponent(anchor)}/burst/hide`, 'POST', selection(members, includeEstablished), adminPassword, tfaToken);
+    return burstRequest(nodeUrl, `/api/local/admin/members/${encodeURIComponent(anchor)}/burst/hide`, 'POST', selection(members, includeEstablished), credential);
 }
 
 /** Owners and admins only: the node refuses a moderator. */
 export async function removeBurstAccounts(
-    nodeUrl: string, anchor: string, members: string[], includeEstablished: boolean, adminPassword?: string, tfaToken?: string,
+    nodeUrl: string, anchor: string, members: string[], includeEstablished: boolean, credential?: string,
 ): Promise<{ removed: number; failed: { publicKey: string; error: string }[] }> {
-    return burstRequest(nodeUrl, `/api/local/admin/members/${encodeURIComponent(anchor)}/burst/remove`, 'POST', selection(members, includeEstablished), adminPassword, tfaToken);
+    return burstRequest(nodeUrl, `/api/local/admin/members/${encodeURIComponent(anchor)}/burst/remove`, 'POST', selection(members, includeEstablished), credential);
 }
 
-export async function undoBurstHide(nodeUrl: string, actionId: string, adminPassword?: string, tfaToken?: string): Promise<{ restored: number; keptHidden: number }> {
-    return burstRequest(nodeUrl, `/api/local/admin/bursts/${encodeURIComponent(actionId)}/undo`, 'POST', {}, adminPassword, tfaToken);
+export async function undoBurstHide(nodeUrl: string, actionId: string, credential?: string): Promise<{ restored: number; keptHidden: number }> {
+    return burstRequest(nodeUrl, `/api/local/admin/bursts/${encodeURIComponent(actionId)}/undo`, 'POST', {}, credential);
 }
 
 /** Which way reports reached a limit on sending message requests (the server's engine/request-limits.ts). */
@@ -1643,9 +1776,9 @@ export interface RequestLimitRow {
 }
 
 /** Who can't send message requests for now, because reports cleared theirs. None on a node from before this (404 or 403). */
-export async function fetchRequestLimits(nodeUrl: string, adminPassword?: string, tfaToken?: string): Promise<RequestLimitRow[]> {
+export async function fetchRequestLimits(nodeUrl: string, credential?: string): Promise<RequestLimitRow[]> {
     try {
-        const d = await burstRequest<{ limits?: RequestLimitRow[] }>(nodeUrl, '/api/local/admin/members/request-limits', 'GET', undefined, adminPassword, tfaToken);
+        const d = await burstRequest<{ limits?: RequestLimitRow[] }>(nodeUrl, '/api/local/admin/members/request-limits', 'GET', undefined, credential);
         return Array.isArray(d.limits) ? d.limits : [];
     } catch (e: unknown) {
         if (e instanceof BurstRequestError && (e.status === 404 || e.status === 403)) return [];
@@ -1654,24 +1787,63 @@ export async function fetchRequestLimits(nodeUrl: string, adminPassword?: string
 }
 
 /** Undo one: their requests come back, and they can send new ones. */
-export async function undoRequestLimit(nodeUrl: string, pubkey: string, adminPassword?: string, tfaToken?: string): Promise<void> {
-    await burstRequest(nodeUrl, `/api/local/admin/members/${encodeURIComponent(pubkey)}/request-limit/undo`, 'POST', {}, adminPassword, tfaToken);
+export async function undoRequestLimit(nodeUrl: string, pubkey: string, credential?: string): Promise<void> {
+    await burstRequest(nodeUrl, `/api/local/admin/members/${encodeURIComponent(pubkey)}/request-limit/undo`, 'POST', {}, credential);
 }
 
+/**
+ * The signed-in admin's vouching (GET /api/local/admin/vouchers/me, server engine/vouchers.ts myVouching). Every figure keeps
+ * its name and is whole hundredths of a Bean: the budget's left, level, held and vouched, the presets (2500 is 25 Beans),
+ * vouchMax and budgetMax.
+ */
+export interface MyVouchingResponse {
+    voucher: boolean;
+    budget?: {
+        left: number;
+        level: number;
+        held: number;
+        vouched: number;
+    };
+    source?: string;
+    presets: number[];
+    vouchMax: number;
+    budgetMax: number;
+}
+
+export async function fetchMyVouching(
+    nodeUrl: string,
+    credential?: string,
+): Promise<MyVouchingResponse | null> {
+    const endpoint = resolveNodeApiUrl(nodeUrl, '/api/local/admin/vouchers/me');
+    const res = await fetch(endpoint, {
+        headers: buildAdminHeaders(credential),
+    }).catch(() => null);
+    if (!res || !res.ok) return null;
+    return res.json().catch(() => null);
+}
+
+/**
+ * An invite from the node (POST /api/admin/seed-invite, server routes/community.ts). `vouchAmount` keeps its name and is whole
+ * hundredths of a Bean, a vouch preset (2500 is 25 Beans), in the body and in the answer (engine/invites.ts adminGenerateInvite).
+ */
 export async function generateNodeInvite(
     nodeUrl: string,
-    adminPassword?: string,
+    credential?: string,
     type: 'standard' | 'trusted' | 'ambassador' | 'elder' = 'standard',
-    tfaToken?: string
-): Promise<{ success: boolean; code: string; type: string }> {
+    vouchAmount?: number | null
+): Promise<{ success: boolean; code: string; type: string; vouchAmount?: number }> {
     const endpoint = resolveNodeApiUrl(nodeUrl, '/api/admin/seed-invite');
     const res = await fetch(endpoint, {
         method: 'POST',
-        headers: buildAdminHeaders(adminPassword, tfaToken),
-        body: JSON.stringify({ ...passwordField(adminPassword), type }),
+        headers: buildAdminHeaders(credential),
+        body: JSON.stringify({
+            
+            type,
+            ...(isHundredths(vouchAmount) && vouchAmount > 0 ? { vouchAmount } : {}),
+        }),
     });
     if (!res.ok) {
-        // The node's own words (e.g. 'Invalid password', 'Only an owner or admin of this node can issue invites').
+        // The node's own words (e.g. 'Only an owner or admin of this node can issue invites').
         const data = await res.json().catch(() => ({}));
         throw new Error(data?.error || `HTTP ${res.status}: ${res.statusText}`);
     }
@@ -1687,36 +1859,18 @@ export async function updateNodeUserTier(
     nodeUrl: string,
     pubkey: string,
     tier: 'Newcomer' | 'Resident' | 'Steward' | 'Elder',
-    adminPassword?: string,
-    tfaToken?: string
+    credential?: string,
 ): Promise<{ success: boolean; tier: string }> {
     const endpoint = resolveNodeApiUrl(nodeUrl, `/api/local/admin/users/${encodeURIComponent(pubkey)}/tier`);
     const res = await fetch(endpoint, {
         method: 'POST',
-        headers: buildAdminHeaders(adminPassword, tfaToken),
-        body: JSON.stringify({ tier, ...passwordField(adminPassword) }),
+        headers: buildAdminHeaders(credential),
+        body: JSON.stringify({ tier }),
     });
     if (!res.ok) {
-        throw new Error(`HTTP ${res.status}: ${res.statusText}`);
-    }
-    return res.json();
-}
-
-export async function updateNodeUserVoucher(
-    nodeUrl: string,
-    pubkey: string,
-    canVouch: boolean,
-    adminPassword?: string,
-    tfaToken?: string
-): Promise<{ success: boolean; granted: boolean }> {
-    const endpoint = resolveNodeApiUrl(nodeUrl, `/api/local/admin/users/${encodeURIComponent(pubkey)}/voucher`);
-    const res = await fetch(endpoint, {
-        method: 'POST',
-        headers: buildAdminHeaders(adminPassword, tfaToken),
-        body: JSON.stringify({ grant: canVouch, ...passwordField(adminPassword) }),
-    });
-    if (!res.ok) {
-        throw new Error(`HTTP ${res.status}: ${res.statusText}`);
+        // The node's own words for a refusal (your own badge, a key session only), else the status.
+        const refusal = await res.json().catch(() => null) as { error?: unknown } | null;
+        throw new Error(typeof refusal?.error === 'string' && refusal.error ? refusal.error : `HTTP ${res.status}: ${res.statusText}`);
     }
     return res.json();
 }
@@ -1725,14 +1879,13 @@ export async function updateNodeUserOperator(
     nodeUrl: string,
     pubkey: string,
     granted: boolean,
-    adminPassword?: string,
-    tfaToken?: string
+    credential?: string,
 ): Promise<{ success: boolean }> {
     const endpoint = resolveNodeApiUrl(nodeUrl, `/api/local/admin/users/${encodeURIComponent(pubkey)}/operator`);
     const res = await fetch(endpoint, {
         method: 'POST',
-        headers: buildAdminHeaders(adminPassword, tfaToken),
-        body: JSON.stringify({ granted, ...passwordField(adminPassword) }),
+        headers: buildAdminHeaders(credential),
+        body: JSON.stringify({ granted }),
     });
     if (!res.ok) {
         throw new Error(`HTTP ${res.status}: ${res.statusText}`);
@@ -1750,18 +1903,17 @@ export interface NodeRoleRecord {
     has_break_glass?: boolean;
     /** When their code was last made (null: no code, or made before nodes recorded it; absent from an older node). */
     break_glass_made_at?: string | null;
-    /** From which kind of session: 'key-session' | 'app' | 'password' | 'break-glass' | 'recover'. */
+    /** From which kind of session: 'key-session' | 'app' | 'break-glass' | 'recover'. */
     break_glass_made_by?: string | null;
 }
 
 export async function fetchNodeRoles(
     nodeUrl: string,
-    adminPassword?: string,
-    tfaToken?: string
+    credential?: string,
 ): Promise<NodeRoleRecord[]> {
     const url = resolveNodeApiUrl(nodeUrl, '/api/local/admin/node-roles');
     const res = await fetch(url, {
-        headers: buildAdminHeaders(adminPassword, tfaToken),
+        headers: buildAdminHeaders(credential),
     });
     if (!res.ok) {
         // Pass the node's own words through (e.g. break-glass mode, an expired key session).
@@ -1780,14 +1932,13 @@ export async function grantNodeRoleApi(
     nodeUrl: string,
     pubkey: string,
     role: 'owner' | 'admin' | 'moderator',
-    adminPassword?: string,
-    tfaToken?: string,
+    credential?: string,
     code?: string
 ): Promise<{ success: boolean; message?: string }> {
     const url = resolveNodeApiUrl(nodeUrl, '/api/local/admin/node-roles');
     const res = await fetch(url, {
         method: 'POST',
-        headers: buildAdminHeaders(adminPassword, tfaToken),
+        headers: buildAdminHeaders(credential),
         body: JSON.stringify({ pubkey, role, ...proofField(code) }),
     });
     const data = await res.json().catch(() => ({}));
@@ -1803,14 +1954,13 @@ export async function revokeNodeRoleApi(
     nodeUrl: string,
     pubkey: string,
     role: 'owner' | 'admin' | 'moderator',
-    adminPassword?: string,
-    tfaToken?: string,
+    credential?: string,
     code?: string
 ): Promise<{ success: boolean; message?: string }> {
     const url = resolveNodeApiUrl(nodeUrl, `/api/local/admin/node-roles/${encodeURIComponent(pubkey)}/${encodeURIComponent(role)}`);
     const res = await fetch(url, {
         method: 'DELETE',
-        headers: { ...buildAdminHeaders(adminPassword, tfaToken), ...proofHeader(code) },
+        headers: { ...buildAdminHeaders(credential), ...proofHeader(code) },
     });
     const data = await res.json().catch(() => ({}));
     if (!res.ok) {
@@ -1823,12 +1973,11 @@ export async function revokeNodeRoleApi(
 export async function fetchTreasuryKeepers(
     nodeUrl: string,
     treasuryPubkey: string,
-    adminPassword?: string,
-    tfaToken?: string
+    credential?: string,
 ): Promise<any[]> {
     const url = resolveNodeApiUrl(nodeUrl, `/api/local/admin/treasury/${encodeURIComponent(treasuryPubkey)}/operators`);
     const res = await fetch(url, {
-        headers: buildAdminHeaders(adminPassword, tfaToken),
+        headers: buildAdminHeaders(credential),
     });
     if (!res.ok) {
         throw new Error('Failed to fetch keepers');
@@ -1841,13 +1990,12 @@ export async function assignTreasuryKeeper(
     nodeUrl: string,
     treasuryPubkey: string,
     memberPubkey: string,
-    adminPassword?: string,
-    tfaToken?: string
+    credential?: string,
 ): Promise<any[]> {
     const url = resolveNodeApiUrl(nodeUrl, `/api/local/admin/treasury/${encodeURIComponent(treasuryPubkey)}/operators`);
     const res = await fetch(url, {
         method: 'POST',
-        headers: buildAdminHeaders(adminPassword, tfaToken),
+        headers: buildAdminHeaders(credential),
         body: JSON.stringify({ pubkey: memberPubkey }),
     });
     const data = await res.json().catch(() => ({}));
@@ -1861,13 +2009,12 @@ export async function revokeTreasuryKeeper(
     nodeUrl: string,
     treasuryPubkey: string,
     memberPubkey: string,
-    adminPassword?: string,
-    tfaToken?: string
+    credential?: string,
 ): Promise<any[]> {
     const url = resolveNodeApiUrl(nodeUrl, `/api/local/admin/treasury/${encodeURIComponent(treasuryPubkey)}/operators/${encodeURIComponent(memberPubkey)}`);
     const res = await fetch(url, {
         method: 'DELETE',
-        headers: buildAdminHeaders(adminPassword, tfaToken),
+        headers: buildAdminHeaders(credential),
     });
     const data = await res.json().catch(() => ({}));
     if (!res.ok) {
@@ -1876,15 +2023,20 @@ export async function revokeTreasuryKeeper(
     return Array.isArray(data.keepers) ? data.keepers : [];
 }
 
+/**
+ * One enterprise as GET /api/local/admin/treasury lists it (server routes/treasury.ts listTreasuries). Its money is whole
+ * hundredths of a Bean, in `*_c` fields: `balance_c`, `creditLine_c` (getBalance's earnedCredit_c), and the working-capital
+ * ceiling, null for none.
+ */
 export interface NodeTreasury {
     publicKey: string;
     name: string;
     avatar?: string;
     avatarUrl?: string;
-    balance: number;
-    creditLine: number;
+    balance_c: number;
+    creditLine_c: number;
     liveOffers: number;
-    workingCapitalCeiling?: number | null;
+    workingCapitalCeiling_c?: number | null;
     purpose?: string | null;
     keepers?: any[];
     lat?: number | null;
@@ -1894,12 +2046,12 @@ export interface NodeTreasury {
 }
 
 /**
- * The node's enterprises, asked with the admin password (GET /api/local/admin/treasury): the public list is members'
+ * The node's enterprises, asked as an admin (GET /api/local/admin/treasury): the public list is members'
  * on every node now (the server's https-server.ts MEMBERS_ONLY_READS_PATTERNS), and Settings signs as no member.
  */
-export async function fetchNodeTreasuries(nodeUrl: string, adminPassword?: string, tfaToken?: string): Promise<NodeTreasury[]> {
+export async function fetchNodeTreasuries(nodeUrl: string, credential?: string): Promise<NodeTreasury[]> {
     const endpoint = resolveNodeApiUrl(nodeUrl, '/api/local/admin/treasury');
-    const res = await fetch(endpoint, { headers: buildAdminHeaders(adminPassword, tfaToken) });
+    const res = await fetch(endpoint, { headers: buildAdminHeaders(credential) });
     if (!res.ok) return [];
     const data = await res.json().catch(() => ({}));
     const rawList = Array.isArray(data.treasuries) ? data.treasuries : (Array.isArray(data) ? data : []);
@@ -1913,17 +2065,21 @@ export async function fetchNodeTreasuries(nodeUrl: string, adminPassword?: strin
     });
 }
 
+/**
+ * A new enterprise (POST /api/local/admin/treasury, server routes/treasury.ts). Its credit line and working-capital ceiling
+ * are whole hundredths of a Bean, `creditLine_c` and `workingCapitalCeiling_c` (null or absent: none); anything else for
+ * them is refused 400 amount_c_required (money-body.ts optionalHundredthsOf).
+ */
 export async function createNodeTreasury(
     nodeUrl: string,
-    data: { name: string; avatar: string; creditLine?: number; workingCapitalCeiling?: number | null; purpose?: string; lat?: number | null; lng?: number | null },
-    adminPassword?: string,
-    tfaToken?: string
+    data: { name: string; avatar: string; creditLine_c?: number; workingCapitalCeiling_c?: number | null; purpose?: string; lat?: number | null; lng?: number | null },
+    credential?: string,
 ): Promise<{ success: boolean; publicKey: string }> {
     const endpoint = resolveNodeApiUrl(nodeUrl, '/api/local/admin/treasury');
     const res = await fetch(endpoint, {
         method: 'POST',
-        headers: buildAdminHeaders(adminPassword, tfaToken),
-        body: JSON.stringify({ ...data, ...passwordField(adminPassword) }),
+        headers: buildAdminHeaders(credential),
+        body: JSON.stringify({ ...data }),
     });
     if (!res.ok) {
         const body = await res.json().catch(() => ({}));
@@ -1936,14 +2092,13 @@ export async function updateEnterpriseLocation(
     nodeUrl: string,
     treasuryPubkey: string,
     location: { lat: number | null; lng: number | null } | null,
-    adminPassword?: string,
-    tfaToken?: string
+    credential?: string,
 ): Promise<{ success: boolean; lat: number | null; lng: number | null; locationAuthSigner?: string | null; locationUpdatedAt?: string | null }> {
     const endpoint = resolveNodeApiUrl(nodeUrl, `/api/local/admin/treasury/${encodeURIComponent(treasuryPubkey)}/location`);
     const res = await fetch(endpoint, {
         method: 'POST',
-        headers: buildAdminHeaders(adminPassword, tfaToken),
-        body: JSON.stringify({ ...(location || {}), ...passwordField(adminPassword) }),
+        headers: buildAdminHeaders(credential),
+        body: JSON.stringify({ ...(location || {}) }),
     });
     if (!res.ok) {
         const data = await res.json().catch(() => ({}));
@@ -1955,14 +2110,13 @@ export async function updateEnterpriseLocation(
 export async function clearEnterpriseLocation(
     nodeUrl: string,
     treasuryPubkey: string,
-    adminPassword?: string,
-    tfaToken?: string
+    credential?: string,
 ): Promise<{ success: boolean; lat: null; lng: null; locationAuthSigner?: string | null; locationUpdatedAt?: string | null }> {
     const endpoint = resolveNodeApiUrl(nodeUrl, `/api/local/admin/treasury/${encodeURIComponent(treasuryPubkey)}/location`);
     const res = await fetch(endpoint, {
         method: 'DELETE',
-        headers: buildAdminHeaders(adminPassword, tfaToken),
-        body: JSON.stringify({ ...passwordField(adminPassword) }),
+        headers: buildAdminHeaders(credential),
+        body: JSON.stringify({}),
     });
     if (!res.ok) {
         const data = await res.json().catch(() => ({}));
@@ -1973,18 +2127,19 @@ export async function clearEnterpriseLocation(
 
 // `photos` is not optional: the node refuses a new Offer with none ("Add a photo first"), this admin route included.
 // Each one a JPEG/PNG/WebP data URL, at most 800 px (lib/photo-resize.ts); the node keeps five.
+// The price is `price_c`, whole hundredths of a Bean (1500 is 15 Beans; 0 is Free): the route refuses a body that carries the
+// old `credits` (400 amount_c_required, server routes/treasury.ts), and createPost checks price_c (engine/post-fields.ts).
 export async function seedTreasuryOffer(
     nodeUrl: string,
     treasuryPubkey: string,
-    offer: { title: string; category: string; credits: number; photos: string[]; description?: string; priceType?: string; repeatable?: boolean },
-    adminPassword?: string,
-    tfaToken?: string
+    offer: { title: string; category: string; price_c: number; photos: string[]; description?: string; priceType?: string; repeatable?: boolean },
+    credential?: string,
 ): Promise<{ success: boolean; post: Record<string, unknown> }> {
     const endpoint = resolveNodeApiUrl(nodeUrl, `/api/local/admin/treasury/${encodeURIComponent(treasuryPubkey)}/offer`);
     const res = await fetch(endpoint, {
         method: 'POST',
-        headers: buildAdminHeaders(adminPassword, tfaToken),
-        body: JSON.stringify({ ...offer, ...passwordField(adminPassword) }),
+        headers: buildAdminHeaders(credential),
+        body: JSON.stringify({ ...offer }),
     });
     if (!res.ok) {
         const body = await res.json().catch(() => ({}));
@@ -2004,8 +2159,9 @@ export interface HarvesterNodeState {
     status: 'idle' | 'harvesting' | 'ok' | 'error';
     error: string | null;
     dbSizeBytes: number;
-    memberCount: number;
-    postCount: number;
+    /** Null when the node shares no counts (its owners turned "Share Member Count" off). */
+    memberCount: number | null;
+    postCount: number | null;
     identityStatus: 'secured' | 'partial' | 'missing';
     /** Why the keys are not secured, in words (e.g. a token-only node: database only). */
     identityNote?: string | null;
@@ -2014,14 +2170,14 @@ export interface HarvesterNodeState {
 }
 
 export interface HarvesterStatusResponse {
-    // Mirrors the sanitised shape the server sends. adminPassword and replicationToken are
+    // Mirrors the sanitised shape the server sends. credential and replicationToken are
     // deliberately absent — the dashboard has never needed either.
     nodes: Array<{ id: string; name: string; url: string; isPrimary?: boolean }>;
     harvestState: Record<string, HarvesterNodeState>;
 }
 
 // The harvester helpers below talk to /api/manager/* on the SAME ORIGIN: the server behind this dashboard, not the
-// node being inspected. No credential goes there, token or password (node sign-in step 7b-1). A profile's credential
+// node being inspected. No credential goes there (node sign-in step 7b-1). A profile's credential
 // belongs to its own node only, and no server route handles /api/manager today (the fleet manager's nightly backup
 // pull was retired), so a credential sent there could only reach a server that isn't its node.
 export const HARVESTER_UNAVAILABLE = 'No harvested backups here: the server behind this dashboard keeps none';
@@ -2068,24 +2224,24 @@ export interface SnapshotItem {
     createdAt: string;
 }
 
-export async function fetchNodeSnapshots(nodeUrl: string, adminPassword?: string, tfaToken?: string): Promise<SnapshotItem[]> {
+export async function fetchNodeSnapshots(nodeUrl: string, credential?: string): Promise<SnapshotItem[]> {
     const endpoint = resolveNodeApiUrl(nodeUrl, '/api/local/admin/snapshots/list');
     const res = await fetch(endpoint, {
         method: 'POST',
-        headers: buildAdminHeaders(adminPassword, tfaToken),
-        body: JSON.stringify({ ...passwordField(adminPassword) }),
+        headers: buildAdminHeaders(credential),
+        body: JSON.stringify({}),
     });
     if (!res.ok) return [];
     const data = await res.json();
     return data.snapshots || [];
 }
 
-export async function createNodeSnapshot(nodeUrl: string, adminPassword?: string, tfaToken?: string): Promise<SnapshotItem> {
+export async function createNodeSnapshot(nodeUrl: string, credential?: string): Promise<SnapshotItem> {
     const endpoint = resolveNodeApiUrl(nodeUrl, '/api/local/admin/snapshots/create');
     const res = await fetch(endpoint, {
         method: 'POST',
-        headers: buildAdminHeaders(adminPassword, tfaToken),
-        body: JSON.stringify({ ...passwordField(adminPassword) }),
+        headers: buildAdminHeaders(credential),
+        body: JSON.stringify({}),
     });
     if (!res.ok) {
         throw new Error(`HTTP ${res.status}: ${res.statusText}`);
@@ -2107,12 +2263,17 @@ export interface BackupVerificationResult {
     result?: unknown[];
 }
 
-export async function fetchNodeSnapshotSchedule(nodeUrl: string, adminPassword?: string, tfaToken?: string): Promise<SnapshotScheduleConfig> {
-    const endpoint = resolveNodeApiUrl(nodeUrl, '/api/local/admin/snapshots/config');
+/**
+ * The node's snapshot schedule, read from snapshots/list (which answers it as `config`), never from snapshots/config:
+ * that route both reads and saves, so the node's lights-out count (server services/lights-out.ts NOT_HALL_WRITES) can't
+ * tell a read there from a change, and an owner who only opened Settings in the hall would lose the stand-down offer.
+ */
+export async function fetchNodeSnapshotSchedule(nodeUrl: string, credential?: string): Promise<SnapshotScheduleConfig> {
+    const endpoint = resolveNodeApiUrl(nodeUrl, '/api/local/admin/snapshots/list');
     const res = await fetch(endpoint, {
         method: 'POST',
-        headers: buildAdminHeaders(adminPassword, tfaToken),
-        body: JSON.stringify({ ...passwordField(adminPassword) }),
+        headers: buildAdminHeaders(credential),
+        body: JSON.stringify({}),
     });
     // The node's real schedule or an error: never a made-up default shown as if it were the node's. The error in words,
     // never a bare HTTP status (opus-1984 N4).
@@ -2134,15 +2295,14 @@ export async function fetchNodeSnapshotSchedule(nodeUrl: string, adminPassword?:
 export async function updateNodeSnapshotSchedule(
     nodeUrl: string,
     config: Partial<SnapshotScheduleConfig>,
-    adminPassword?: string,
-    tfaToken?: string,
+    credential?: string,
     code?: string
 ): Promise<SnapshotScheduleConfig> {
     const endpoint = resolveNodeApiUrl(nodeUrl, '/api/local/admin/snapshots/config');
     const res = await fetch(endpoint, {
         method: 'POST',
-        headers: buildAdminHeaders(adminPassword, tfaToken),
-        body: JSON.stringify({ ...config, ...passwordField(adminPassword), ...proofField(code) }),
+        headers: buildAdminHeaders(credential),
+        body: JSON.stringify({ ...config, ...proofField(code) }),
     });
     if (!res.ok) {
         const data = await res.json().catch(() => ({}));
@@ -2156,14 +2316,13 @@ export async function updateNodeSnapshotSchedule(
 export async function verifyNodeBackup(
     nodeUrl: string,
     snapshotName?: string,
-    adminPassword?: string,
-    tfaToken?: string
+    credential?: string,
 ): Promise<BackupVerificationResult> {
     const endpoint = resolveNodeApiUrl(nodeUrl, '/api/local/admin/backup/verify');
     const res = await fetch(endpoint, {
         method: 'POST',
-        headers: buildAdminHeaders(adminPassword, tfaToken),
-        body: JSON.stringify({ name: snapshotName, ...passwordField(adminPassword) }),
+        headers: buildAdminHeaders(credential),
+        body: JSON.stringify({ name: snapshotName }),
     });
     if (!res.ok) {
         throw new Error(`HTTP ${res.status}: ${res.statusText}`);
@@ -2175,14 +2334,13 @@ export async function updateNodeReplicationCadence(
     nodeUrl: string,
     pullSeconds: number,
     reconcileMinutes: number,
-    adminPassword?: string,
-    tfaToken?: string
+    credential?: string,
 ): Promise<void> {
     const endpoint = resolveNodeApiUrl(nodeUrl, '/api/local/admin/backup-config');
     const res = await fetch(endpoint, {
         method: 'POST',
-        headers: buildAdminHeaders(adminPassword, tfaToken),
-        body: JSON.stringify({ pullSeconds, reconcileMinutes, ...passwordField(adminPassword) }),
+        headers: buildAdminHeaders(credential),
+        body: JSON.stringify({ pullSeconds, reconcileMinutes }),
     });
     if (!res.ok) {
         throw new Error(`HTTP ${res.status}: ${res.statusText}`);
@@ -2190,12 +2348,12 @@ export async function updateNodeReplicationCadence(
 }
 
 /** Start a standby's copy over. A refusal says what happened in words, never a bare HTTP status (opus-1984 N4). */
-export async function forceNodeResync(nodeUrl: string, adminPassword?: string, tfaToken?: string): Promise<void> {
+export async function forceNodeResync(nodeUrl: string, credential?: string): Promise<void> {
     const endpoint = resolveNodeApiUrl(nodeUrl, '/api/local/admin/replication-resync');
     const res = await fetch(endpoint, {
         method: 'POST',
-        headers: buildAdminHeaders(adminPassword, tfaToken),
-        body: JSON.stringify({ ...passwordField(adminPassword) }),
+        headers: buildAdminHeaders(credential),
+        body: JSON.stringify({}),
     });
     if (!res.ok) {
         const data = await res.json().catch(() => ({}));
@@ -2231,13 +2389,9 @@ export interface RegistrarPendingResponse {
 
 export async function getRegistrarPending(
     nodeUrl?: string,
-    adminPassword?: string,
-    tfaToken?: string
+    credential?: string,
 ): Promise<RegistrarAllocation[]> {
-    const headers = buildAdminHeaders(adminPassword, tfaToken);
-    if (adminPassword && !isAutomationToken(adminPassword)) {
-        headers['x-admin-secret'] = adminPassword;
-    }
+    const headers = buildAdminHeaders(credential);
     const endpoint = nodeUrl
         ? resolveNodeApiUrl(nodeUrl, '/api/local/admin/registrar/pending')
         : '/api/local/admin/registrar/pending';
@@ -2256,24 +2410,20 @@ export const getRegistralPending = getRegistrarPending;
 
 export async function approveRegistrarClaim(
     nodeUrlOrName: string,
-    nameOrPassword?: string,
-    adminPassword?: string,
-    tfaToken?: string
+    nameOrCredential?: string,
+    credential?: string,
 ): Promise<{ status: string; name: string }> {
     let nodeUrl = nodeUrlOrName;
-    let name = nameOrPassword;
-    let pwd = adminPassword;
+    let name = nameOrCredential;
+    let token = credential;
 
-    if (!nameOrPassword) {
+    if (!nameOrCredential) {
         name = nodeUrlOrName;
         nodeUrl = '';
-        pwd = undefined;
+        token = undefined;
     }
 
-    const headers = buildAdminHeaders(pwd, tfaToken);
-    if (pwd && !isAutomationToken(pwd)) {
-        headers['x-admin-secret'] = pwd;
-    }
+    const headers = buildAdminHeaders(token);
     const endpoint = nodeUrl
         ? resolveNodeApiUrl(nodeUrl, `/api/local/admin/registrar/${encodeURIComponent(name || '')}/approve`)
         : `/api/local/admin/registrar/${encodeURIComponent(name || '')}/approve`;
@@ -2281,7 +2431,7 @@ export async function approveRegistrarClaim(
     const res = await fetch(endpoint, {
         method: 'POST',
         headers,
-        body: JSON.stringify({ ...passwordField(pwd) }),
+        body: JSON.stringify({}),
     });
     if (!res.ok) {
         throw new Error(`HTTP ${res.status}: ${res.statusText}`);
@@ -2291,24 +2441,20 @@ export async function approveRegistrarClaim(
 
 export async function revokeRegistrarClaim(
     nodeUrlOrName: string,
-    nameOrPassword?: string,
-    adminPassword?: string,
-    tfaToken?: string
+    nameOrCredential?: string,
+    credential?: string,
 ): Promise<{ status: string; name: string }> {
     let nodeUrl = nodeUrlOrName;
-    let name = nameOrPassword;
-    let pwd = adminPassword;
+    let name = nameOrCredential;
+    let token = credential;
 
-    if (!nameOrPassword) {
+    if (!nameOrCredential) {
         name = nodeUrlOrName;
         nodeUrl = '';
-        pwd = undefined;
+        token = undefined;
     }
 
-    const headers = buildAdminHeaders(pwd, tfaToken);
-    if (pwd && !isAutomationToken(pwd)) {
-        headers['x-admin-secret'] = pwd;
-    }
+    const headers = buildAdminHeaders(token);
     const endpoint = nodeUrl
         ? resolveNodeApiUrl(nodeUrl, `/api/local/admin/registrar/${encodeURIComponent(name || '')}/revoke`)
         : `/api/local/admin/registrar/${encodeURIComponent(name || '')}/revoke`;
@@ -2316,7 +2462,7 @@ export async function revokeRegistrarClaim(
     const res = await fetch(endpoint, {
         method: 'POST',
         headers,
-        body: JSON.stringify({ ...passwordField(pwd) }),
+        body: JSON.stringify({}),
     });
     if (!res.ok) {
         throw new Error(`HTTP ${res.status}: ${res.statusText}`);
@@ -2337,7 +2483,6 @@ export interface ReplicationAccessEvent {
 
 export interface ReplicationAccessData {
     hasToken?: boolean;
-    tokenOnly?: boolean;
     totalPulls?: number;
     lastPullAt?: string | number | null;
     lastPullIp?: string | null;
@@ -2351,20 +2496,18 @@ export interface ReplicationAccessData {
 
 export interface ReplicationTokenStatus {
     hasToken: boolean;
-    tokenOnly: boolean;
     createdAt?: string | null;
 }
 
 export async function getReplicationTokenStatus(
     nodeUrl: string,
-    adminPassword?: string,
-    tfaToken?: string
+    credential?: string,
 ): Promise<ReplicationTokenStatus> {
     const endpoint = resolveNodeApiUrl(nodeUrl, '/api/local/admin/replication-token/status');
     const res = await fetch(endpoint, {
         method: 'POST',
-        headers: buildAdminHeaders(adminPassword, tfaToken),
-        body: JSON.stringify({ ...passwordField(adminPassword) }),
+        headers: buildAdminHeaders(credential),
+        body: JSON.stringify({}),
     });
     if (!res.ok) {
         throw new Error(`HTTP ${res.status}: ${res.statusText}`);
@@ -2374,33 +2517,13 @@ export async function getReplicationTokenStatus(
 
 export async function generateReplicationToken(
     nodeUrl: string,
-    adminPassword?: string,
-    tfaToken?: string
+    credential?: string,
 ): Promise<{ success: boolean; token: string }> {
     const endpoint = resolveNodeApiUrl(nodeUrl, '/api/local/admin/replication-token/generate');
     const res = await fetch(endpoint, {
         method: 'POST',
-        headers: buildAdminHeaders(adminPassword, tfaToken),
-        body: JSON.stringify({ ...passwordField(adminPassword) }),
-    });
-    if (!res.ok) {
-        const body = await res.json().catch(() => ({}));
-        throw new Error(body.error || `HTTP ${res.status}: ${res.statusText}`);
-    }
-    return res.json();
-}
-
-export async function setReplicationTokenMode(
-    nodeUrl: string,
-    tokenOnly: boolean,
-    adminPassword?: string,
-    tfaToken?: string
-): Promise<{ success: boolean; tokenOnly: boolean }> {
-    const endpoint = resolveNodeApiUrl(nodeUrl, '/api/local/admin/replication-token/mode');
-    const res = await fetch(endpoint, {
-        method: 'POST',
-        headers: buildAdminHeaders(adminPassword, tfaToken),
-        body: JSON.stringify({ tokenOnly, ...passwordField(adminPassword) }),
+        headers: buildAdminHeaders(credential),
+        body: JSON.stringify({}),
     });
     if (!res.ok) {
         const body = await res.json().catch(() => ({}));
@@ -2411,14 +2534,13 @@ export async function setReplicationTokenMode(
 
 export async function clearReplicationToken(
     nodeUrl: string,
-    adminPassword?: string,
-    tfaToken?: string
+    credential?: string,
 ): Promise<{ success: boolean }> {
     const endpoint = resolveNodeApiUrl(nodeUrl, '/api/local/admin/replication-token/clear');
     const res = await fetch(endpoint, {
         method: 'POST',
-        headers: buildAdminHeaders(adminPassword, tfaToken),
-        body: JSON.stringify({ ...passwordField(adminPassword) }),
+        headers: buildAdminHeaders(credential),
+        body: JSON.stringify({}),
     });
     if (!res.ok) {
         const body = await res.json().catch(() => ({}));
@@ -2445,14 +2567,13 @@ export interface OwnerWordsCheck {
 
 export async function getOwnerWordsChecks(
     nodeUrl: string,
-    adminPassword?: string,
-    tfaToken?: string
+    credential?: string,
 ): Promise<{ owners: OwnerWordsCheck[]; lock?: { envelopeId: string | null; sealedAt: string | null } }> {
     const endpoint = resolveNodeApiUrl(nodeUrl, '/api/local/admin/takeover/words-checks');
     const res = await fetch(endpoint, {
         method: 'POST',
-        headers: buildAdminHeaders(adminPassword, tfaToken),
-        body: JSON.stringify({ ...passwordField(adminPassword) }),
+        headers: buildAdminHeaders(credential),
+        body: JSON.stringify({}),
     });
     if (!res.ok) {
         const body = await res.json().catch(() => ({}));
@@ -2479,6 +2600,8 @@ export interface TakeoverStatus {
     /** Owners the lock could not include, and why. */
     skippedOwners: (TakeoverOwner & { why: string })[];
     recoveryCode: { codeId: number; createdAt: string } | null;
+    /** Current live registrar name, if any (Fable §1.3). */
+    liveRegistrarName?: string | null;
     /** After a take-over by code: that code is spent until a new one is made (sealed keys slice 5). */
     codeUsed?: { codeId: number; at: string; message: string } | null;
     /** Whether the envelope carries the key that opens members' sign-in recovery copies, in the node's words (recovery
@@ -2508,26 +2631,41 @@ export class TakeoverRequestError extends Error {
     }
 }
 
-async function takeoverPost(nodeUrl: string, apiPath: string, body: Record<string, unknown>, adminPassword?: string, tfaToken?: string): Promise<Record<string, unknown>> {
-    const res = await fetch(resolveNodeApiUrl(nodeUrl, apiPath), {
+async function takeoverPost(nodeUrl: string, apiPath: string, body: Record<string, unknown>, credential?: string,
+    limits?: ReturnType<typeof nodeReadLimits>): Promise<Record<string, unknown>> {
+    const request = fetch(resolveNodeApiUrl(nodeUrl, apiPath), {
         method: 'POST',
-        headers: buildAdminHeaders(adminPassword, tfaToken),
-        body: JSON.stringify({ ...body, ...passwordField(adminPassword) }),
+        headers: buildAdminHeaders(credential),
+        body: JSON.stringify({ ...body }),
+        ...(limits ? { signal: limits.signal } : {}),
     });
-    const json = await res.json().catch(() => ({})) as Record<string, unknown>;
+    const res = await (limits ? limits.answer(request) : request);
+    const read = res.json().catch(() => ({}));
+    const json = await (limits ? limits.body(read) : read) as Record<string, unknown>;
     if (!res.ok) {
         throw new TakeoverRequestError(typeof json.error === 'string' && json.error ? json.error : `HTTP ${res.status}`, res.status, json);
     }
     return json;
 }
 
-export async function fetchTakeoverStatus(nodeUrl: string, adminPassword?: string, tfaToken?: string): Promise<TakeoverStatus> {
-    return await takeoverPost(nodeUrl, '/api/local/admin/takeover/status', {}, adminPassword, tfaToken) as unknown as TakeoverStatus;
+/**
+ * The take-over status read fails rather than hang, as the diagnostics read does: Home holds the recovery code and the
+ * second owner as "Checking …" until it answers, so a stalled read ends in "Couldn't check" with a Retry (#3155).
+ */
+export const NODE_TAKEOVER_ANSWER_MS = 30_000;
+export const NODE_TAKEOVER_ALL_MS = 60_000;
+
+export async function fetchTakeoverStatus(nodeUrl: string, credential?: string): Promise<TakeoverStatus> {
+    const limits = nodeReadLimits(NODE_TAKEOVER_ANSWER_MS, NODE_TAKEOVER_ALL_MS, {
+        answer: "The node didn't answer within 30 seconds",
+        all: "The take-over status didn't all arrive within a minute",
+    });
+    return await takeoverPost(nodeUrl, '/api/local/admin/takeover/status', {}, credential, limits) as unknown as TakeoverStatus;
 }
 
-/** Null when the node is too old to say (before #968). */
-export async function fetchBackupLock(nodeUrl: string, adminPassword?: string, tfaToken?: string): Promise<BackupLockStatus | null> {
-    const json = await takeoverPost(nodeUrl, '/api/local/admin/backup-status', {}, adminPassword, tfaToken);
+/** Null when the answer carries no backup lock status. */
+export async function fetchBackupLock(nodeUrl: string, credential?: string): Promise<BackupLockStatus | null> {
+    const json = await takeoverPost(nodeUrl, '/api/local/admin/backup-status', {}, credential);
     const lock = json.backupLock as BackupLockStatus | undefined;
     return lock && typeof lock.locked === 'boolean' && typeof lock.message === 'string' ? lock : null;
 }
@@ -2536,10 +2674,10 @@ export async function fetchBackupLock(nodeUrl: string, adminPassword?: string, t
  * Make the recovery code, or with `replace` a new one in place of the current one. Owners only. Replacing asks an owner's
  * fresh proof (server A11): `proof` carries it; a refusal that asks for it throws FreshProofRequiredError.
  */
-export async function makeRecoveryCode(nodeUrl: string, replace: boolean, adminPassword?: string, tfaToken?: string, proof?: string): Promise<MadeRecoveryCode> {
+export async function makeRecoveryCode(nodeUrl: string, replace: boolean, credential?: string, proof?: string): Promise<MadeRecoveryCode> {
     let json: Record<string, unknown>;
     try {
-        json = await takeoverPost(nodeUrl, '/api/local/admin/takeover/recovery-code', { replace, ...proofField(proof) }, adminPassword, tfaToken);
+        json = await takeoverPost(nodeUrl, '/api/local/admin/takeover/recovery-code', { replace, ...proofField(proof) }, credential);
     } catch (e) {
         if (e instanceof TakeoverRequestError) throwIfFreshProof(e.status, e.body);
         throw e;
@@ -2553,10 +2691,10 @@ export async function makeRecoveryCode(nodeUrl: string, replace: boolean, adminP
  * mistyped (the node answers that before any guess is counted).
  */
 export async function checkRecoveryCodeApi(
-    nodeUrl: string, code: string, adminPassword?: string, tfaToken?: string,
+    nodeUrl: string, code: string, credential?: string,
 ): Promise<{ matches: boolean; codeId: number | null; typo?: boolean; message?: string }> {
     try {
-        const json = await takeoverPost(nodeUrl, '/api/local/admin/takeover/recovery-code/check', { code }, adminPassword, tfaToken);
+        const json = await takeoverPost(nodeUrl, '/api/local/admin/takeover/recovery-code/check', { code }, credential);
         return { matches: json.matches === true, codeId: typeof json.codeId === 'number' ? json.codeId : null };
     } catch (e) {
         if (e instanceof TakeoverRequestError && e.status === 400 && e.body.typo) {
@@ -2568,14 +2706,13 @@ export async function checkRecoveryCodeApi(
 
 export async function getReplicationAccess(
     nodeUrl: string,
-    adminPassword?: string,
-    tfaToken?: string
+    credential?: string,
 ): Promise<ReplicationAccessData> {
     const endpoint = resolveNodeApiUrl(nodeUrl, '/api/local/admin/replication-access');
     const res = await fetch(endpoint, {
         method: 'POST',
-        headers: buildAdminHeaders(adminPassword, tfaToken),
-        body: JSON.stringify({ ...passwordField(adminPassword) }),
+        headers: buildAdminHeaders(credential),
+        body: JSON.stringify({}),
     });
     if (!res.ok) {
         throw new Error(`HTTP ${res.status}: ${res.statusText}`);
@@ -2658,11 +2795,11 @@ export interface OffboxListedBackup {
 }
 
 /** POST to an off-box route; a refusal comes back as an Error carrying the node's own sentence. */
-async function offboxPost<T>(nodeUrl: string, apiPath: string, body: object, adminPassword?: string, tfaToken?: string): Promise<T> {
+async function offboxPost<T>(nodeUrl: string, apiPath: string, body: object, credential?: string): Promise<T> {
     const res = await fetch(resolveNodeApiUrl(nodeUrl, apiPath), {
         method: 'POST',
-        headers: buildAdminHeaders(adminPassword, tfaToken),
-        body: JSON.stringify({ ...passwordField(adminPassword), ...body }),
+        headers: buildAdminHeaders(credential),
+        body: JSON.stringify({ ...body }),
     });
     if (!res.ok) {
         const err = await res.json().catch(() => null) as { error?: string } | null;
@@ -2692,30 +2829,30 @@ export interface AlertsStatus {
     recent?: Array<{ key: string; title: string; at: number; priority: number; detail: string; count?: number }>;
     acknowledge?: boolean;
     /** AI assistants today (admin MCP §8), counts only; absent on a server older than them. */
-    assistants?: { calls: number; connected: number };
+    assistants?: { calls: number; connected: number; takedowns?: number };
 }
 
-export function getAlertsStatus(nodeUrl: string, adminPassword?: string, tfaToken?: string): Promise<AlertsStatus> {
-    return offboxPost(nodeUrl, '/api/local/admin/alerts/status', {}, adminPassword, tfaToken);
+export function getAlertsStatus(nodeUrl: string, credential?: string): Promise<AlertsStatus> {
+    return offboxPost(nodeUrl, '/api/local/admin/alerts/status', {}, credential);
 }
 
 export function saveAlertsChannel(
-    nodeUrl: string, update: { url?: string; format?: 'ntfy' | 'json'; token?: string; remove?: boolean }, adminPassword?: string, tfaToken?: string,
+    nodeUrl: string, update: { url?: string; format?: 'ntfy' | 'json'; token?: string; remove?: boolean }, credential?: string,
 ): Promise<{ success: boolean; status: AlertsStatus }> {
-    return offboxPost(nodeUrl, '/api/local/admin/alerts/settings', update, adminPassword, tfaToken);
+    return offboxPost(nodeUrl, '/api/local/admin/alerts/settings', update, credential);
 }
 
 /** "Seen": the security events so far leave the banner, and a replaced server's urgent alert ends. */
-export function acknowledgeAlerts(nodeUrl: string, adminPassword?: string, tfaToken?: string): Promise<{ success: boolean; status: AlertsStatus }> {
-    return offboxPost(nodeUrl, '/api/local/admin/alerts/acknowledge', {}, adminPassword, tfaToken);
+export function acknowledgeAlerts(nodeUrl: string, credential?: string): Promise<{ success: boolean; status: AlertsStatus }> {
+    return offboxPost(nodeUrl, '/api/local/admin/alerts/acknowledge', {}, credential);
 }
 
-export function sendTestAlert(nodeUrl: string, adminPassword?: string, tfaToken?: string): Promise<{ ok: boolean; status: AlertsStatus; error?: string }> {
-    return offboxPost(nodeUrl, '/api/local/admin/alerts/test', {}, adminPassword, tfaToken);
+export function sendTestAlert(nodeUrl: string, credential?: string): Promise<{ ok: boolean; status: AlertsStatus; error?: string }> {
+    return offboxPost(nodeUrl, '/api/local/admin/alerts/test', {}, credential);
 }
 
-export function getOffboxStatus(nodeUrl: string, adminPassword?: string, tfaToken?: string): Promise<OffboxStatus> {
-    return offboxPost(nodeUrl, '/api/local/admin/offbox-backups/status', {}, adminPassword, tfaToken);
+export function getOffboxStatus(nodeUrl: string, credential?: string): Promise<OffboxStatus> {
+    return offboxPost(nodeUrl, '/api/local/admin/offbox-backups/status', {}, credential);
 }
 
 /**
@@ -2724,37 +2861,40 @@ export function getOffboxStatus(nodeUrl: string, adminPassword?: string, tfaToke
  * asked (a refusal that asks throws FreshProofRequiredError).
  */
 export function saveOffboxSettings(
-    nodeUrl: string, update: OffboxSettingsUpdate, adminPassword?: string, tfaToken?: string, code?: string,
+    nodeUrl: string, update: OffboxSettingsUpdate, credential?: string, code?: string,
 ): Promise<{ success: boolean; status: OffboxStatus }> {
-    return offboxPost(nodeUrl, '/api/local/admin/offbox-backups/settings', { ...update, ...proofField(code) }, adminPassword, tfaToken);
+    return offboxPost(nodeUrl, '/api/local/admin/offbox-backups/settings', { ...update, ...proofField(code) }, credential);
 }
 
 /** Send one now to every destination. Answers at once; `status.running` says when it is done. */
-export function runOffboxBackupNow(nodeUrl: string, adminPassword?: string, tfaToken?: string): Promise<{ started: boolean; status: OffboxStatus }> {
-    return offboxPost(nodeUrl, '/api/local/admin/offbox-backups/run', {}, adminPassword, tfaToken);
+export function runOffboxBackupNow(nodeUrl: string, credential?: string): Promise<{ started: boolean; status: OffboxStatus }> {
+    return offboxPost(nodeUrl, '/api/local/admin/offbox-backups/run', {}, credential);
 }
 
 export function listOffboxBackups(
-    nodeUrl: string, destination: string, adminPassword?: string, tfaToken?: string,
+    nodeUrl: string, destination: string, credential?: string,
 ): Promise<{ destination: string; backups: OffboxListedBackup[] }> {
-    return offboxPost(nodeUrl, '/api/local/admin/offbox-backups/list', { destination }, adminPassword, tfaToken);
+    return offboxPost(nodeUrl, '/api/local/admin/offbox-backups/list', { destination }, credential);
 }
 
 /** Save one off-box backup, to restore with the Restore wizard. */
 export function downloadOffboxBackup(
-    nodeUrl: string, destination: string, backup: OffboxListedBackup, adminPassword?: string, tfaToken?: string,
+    nodeUrl: string, destination: string, backup: OffboxListedBackup, credential?: string,
 ): Promise<DownloadNotice> {
     return downloadAdminFile(
         resolveNodeApiUrl(nodeUrl, '/api/local/admin/offbox-backups/download'),
         { destination, key: backup.key },
-        adminPassword,
+        credential,
         backup.file,
-        tfaToken,
     );
 }
 
 // ======================== ESCROW DISPUTES ========================
 
+/**
+ * One deal in escrow as GET /api/local/admin/disputes lists it (server state-engine mapDisputeRow). Its money is whole
+ * hundredths of a Bean: `amount_c`, what the escrow holds, and the listing's `price_c`.
+ */
 export interface EscrowDisputeItem {
     id: string;
     postId: string;
@@ -2764,7 +2904,7 @@ export interface EscrowDisputeItem {
     buyerName?: string;
     sellerCallsign?: string;
     sellerName?: string;
-    credits: number;
+    amount_c: number;
     status: string;
     createdAt: number;
     daysStuck: number;
@@ -2775,8 +2915,8 @@ export interface EscrowDisputeItem {
         authorPubkey: string;
         authorName?: string;
         authorCallsign?: string;
-        priceCredits: number;
-        unitPrice: number;
+        price_c: number;
+        priceType?: string;
         category: string;
         imageUrl?: string;
     } | null;
@@ -2830,8 +2970,7 @@ export interface EscrowDisputesOptions {
 export async function fetchEscrowDisputes(
     nodeUrl: string,
     minDays = 7,
-    adminPassword?: string,
-    tfaToken?: string,
+    credential?: string,
     options?: EscrowDisputesOptions
 ): Promise<EscrowDisputesResponse> {
     const params: Record<string, string> = { minDays: String(minDays) };
@@ -2840,7 +2979,7 @@ export async function fetchEscrowDisputes(
     if (options?.status !== undefined) params.status = options.status;
     const endpoint = resolveNodeApiUrl(nodeUrl, '/api/local/admin/disputes', params);
     const res = await fetch(endpoint, {
-        headers: buildAdminHeaders(adminPassword, tfaToken),
+        headers: buildAdminHeaders(credential),
     });
     if (!res.ok) {
         throw new Error(`HTTP ${res.status}: ${res.statusText}`);
@@ -2861,13 +3000,12 @@ export async function resolveEscrowDisputeApi(
     disputeId: string,
     action: 'release_to_seller' | 'refund_to_buyer' | 'split',
     reason?: string,
-    adminPassword?: string,
-    tfaToken?: string
+    credential?: string,
 ): Promise<ResolveEscrowDisputeResponse> {
     const endpoint = resolveNodeApiUrl(nodeUrl, `/api/local/admin/disputes/${encodeURIComponent(disputeId)}/resolve`);
     const res = await fetch(endpoint, {
         method: 'POST',
-        headers: buildAdminHeaders(adminPassword, tfaToken),
+        headers: buildAdminHeaders(credential),
         body: JSON.stringify({ action, reason }),
     });
     if (!res.ok) {
@@ -2879,28 +3017,32 @@ export async function resolveEscrowDisputeApi(
 
 // ===================== STRANDED ESCROW WRITE-OFF =====================
 
+/**
+ * One escrow left below zero, as GET /api/local/admin/stranded-escrows lists it (server engine/escrow-write-off.ts
+ * listStrandedEscrows). Every money figure is whole hundredths of a Bean, in a `*_c` field.
+ */
 export interface StrandedEscrowItem {
     escrowId: string;
-    balance: number;
+    balance_c: number;
     tradeId: string;
-    trade: { status: string; credits: number; postId: string; createdAt: string | null; completedAt: string | null } | null;
+    trade: { status: string; amount_c: number; postId: string; createdAt: string | null; completedAt: string | null } | null;
     transactionCount: number;
-    lastTransaction: { memo: string; amount: number; timestamp: string } | null;
-    writeOff: { eligible: boolean; refusal: string | null; commonsAfter: number | null; wouldDeficit: boolean };
+    lastTransaction: { memo: string; amount_c: number; timestamp: string } | null;
+    writeOff: { eligible: boolean; refusal: string | null; commonsAfter_c: number | null; wouldDeficit: boolean };
 }
 
 export interface StrandedEscrowsResponse {
     success: boolean;
-    commonsBalance: number;
+    commonsBalance_c: number;
     escrows: StrandedEscrowItem[];
-    commonsAfterAll: number;
+    commonsAfterAll_c: number;
     eligibleCount: number;
 }
 
-export async function fetchStrandedEscrows(nodeUrl: string, adminPassword?: string, tfaToken?: string): Promise<StrandedEscrowsResponse> {
+export async function fetchStrandedEscrows(nodeUrl: string, credential?: string): Promise<StrandedEscrowsResponse> {
     const endpoint = resolveNodeApiUrl(nodeUrl, '/api/local/admin/stranded-escrows');
     const res = await fetch(endpoint, {
-        headers: buildAdminHeaders(adminPassword, tfaToken),
+        headers: buildAdminHeaders(credential),
         cache: 'no-store',
     });
     if (!res.ok) {
@@ -2910,24 +3052,29 @@ export async function fetchStrandedEscrows(nodeUrl: string, adminPassword?: stri
     return res.json();
 }
 
+/** A write-off the node made (POST …/write-off): every figure whole hundredths of a Bean, in a `*_c` field. */
 export interface StrandedEscrowWriteOffResponse {
     success: true;
     escrowId: string;
     tradeId: string;
-    amount: number;
+    amount_c: number;
     transactionId: string;
     memo: string;
-    commonsBefore: number;
-    commonsAfter: number;
+    commonsBefore_c: number;
+    commonsAfter_c: number;
+    escrowBalanceAfter_c?: number;
 }
 
-/** A refused write-off. `code` says why; a deficit refusal also carries the Commons now and after. */
+/**
+ * A refused write-off. `code` says why; a deficit refusal also carries the Commons now and after, whole hundredths of a Bean
+ * (the answer's `commonsBalance_c` and `commonsAfter_c`).
+ */
 export class StrandedEscrowWriteOffError extends Error {
     constructor(
         message: string,
         readonly code: string | undefined,
-        readonly commonsBalance?: number,
-        readonly commonsAfter?: number,
+        readonly commonsBalance_c?: number,
+        readonly commonsAfter_c?: number,
     ) {
         super(message);
         this.name = 'StrandedEscrowWriteOffError';
@@ -2939,18 +3086,17 @@ export async function writeOffStrandedEscrow(
     escrowId: string,
     reason: string,
     confirmDeficit: boolean,
-    adminPassword?: string,
-    tfaToken?: string,
+    credential?: string,
 ): Promise<StrandedEscrowWriteOffResponse> {
     const endpoint = resolveNodeApiUrl(nodeUrl, `/api/local/admin/stranded-escrows/${encodeURIComponent(escrowId)}/write-off`);
     const res = await fetch(endpoint, {
         method: 'POST',
-        headers: buildAdminHeaders(adminPassword, tfaToken),
+        headers: buildAdminHeaders(credential),
         body: JSON.stringify({ reason, confirmDeficit }),
     });
     const body = await res.json().catch(() => ({}));
     if (!res.ok) {
-        throw new StrandedEscrowWriteOffError(body.error || `HTTP ${res.status}: ${res.statusText}`, body.code, body.commonsBalance, body.commonsAfter);
+        throw new StrandedEscrowWriteOffError(body.error || `HTTP ${res.status}: ${res.statusText}`, body.code, body.commonsBalance_c, body.commonsAfter_c);
     }
     return body;
 }
@@ -3007,44 +3153,72 @@ export interface AdminDecisionItem {
         minYes?: number;
         /** A pause's own vote fewer than 3 members could vote on: an owner may decide it (ownerDecideRemoval). */
         tooFewToVote?: boolean;
+        /**
+         * A vote a drawn jury decides (removal jury): how many jurors voted, how many sit, how many must vote. While it is
+         * open the node sends this and none of the split (yesWeight, noWeight and supportRatio are absent then).
+         */
+        decider?: 'jury';
+        turnout?: { voted: number; size: number; mustVote: number };
     };
 }
 
-async function postAdmin<T>(nodeUrl: string, path: string, body: Record<string, unknown>, adminPassword?: string, tfaToken?: string): Promise<T> {
+/**
+ * An admin's line for a Decision's numbers (DecisionsAdminPanel): a jury's open vote counts jurors, never a split the node
+ * didn't send; any other vote, and a closed jury's, its turnout and totals.
+ */
+export function adminTallyLine(tally: AdminDecisionItem['tally'], status: string): string {
+    const turnout = tally.turnout;
+    if (turnout && (status === 'open' || typeof tally.yesWeight !== 'number')) {
+        return `${turnout.voted} of ${turnout.size} jurors have voted · ${turnout.mustVote} must vote · how they voted stays hidden until it closes`;
+    }
+    return `${tally.totalVoters} of ${tally.quorumRequired} votes needed · Yes ${tally.yesWeight} · No ${tally.noWeight}`;
+}
+
+/** A refusal from the node: its own words as the message, with its HTTP status and its short code when it gave one. */
+export class NodeRefusalError extends Error {
+    constructor(message: string, readonly status: number, readonly code?: string) {
+        super(message);
+        this.name = 'NodeRefusalError';
+    }
+}
+
+async function postAdmin<T>(nodeUrl: string, path: string, body: Record<string, unknown>, credential?: string): Promise<T> {
     const res = await fetch(resolveNodeApiUrl(nodeUrl, path), {
         method: 'POST',
-        headers: buildAdminHeaders(adminPassword, tfaToken),
-        body: JSON.stringify({ ...body, ...passwordField(adminPassword) }),
+        headers: buildAdminHeaders(credential),
+        body: JSON.stringify({ ...body }),
     });
     const data = await res.json().catch(() => ({}));
     if (!res.ok) {
         // A refusal asking an owner's fresh proof keeps its sentence as the message, so a screen without the box is unchanged.
         throwIfFreshProof(res.status, data);
-        throw new Error(data?.error || `HTTP ${res.status}: ${res.statusText}`);
+        throw new NodeRefusalError(data?.error || `HTTP ${res.status}: ${res.statusText}`, res.status, typeof data?.code === 'string' ? data.code : undefined);
     }
     return data as T;
 }
 
 /**
  * The members an admin lowered or froze the known floor of (GET /api/local/admin/known-floor's exceptions), for the
- * members list's mark. Empty with the dial off, on a node older than the known floor, or when it can't be read.
+ * members list's mark. Empty with the dial off, on a node older than the known floor, or when it can't be read. Each
+ * exception's amount is `amount_c`, whole hundredths of a Bean, or null for none kept (server config/known-floor.ts
+ * knownFloorExceptions).
  */
-export async function fetchKnownFloorMarks(nodeUrl: string, adminPassword?: string, tfaToken?: string): Promise<Record<string, { amount: number | null; frozen: boolean }>> {
-    const res = await fetch(resolveNodeApiUrl(nodeUrl, '/api/local/admin/known-floor'), { headers: buildAdminHeaders(adminPassword, tfaToken) }).catch(() => null);
+export async function fetchKnownFloorMarks(nodeUrl: string, credential?: string): Promise<Record<string, { amount_c: number | null; frozen: boolean }>> {
+    const res = await fetch(resolveNodeApiUrl(nodeUrl, '/api/local/admin/known-floor'), { headers: buildAdminHeaders(credential) }).catch(() => null);
     if (!res || !res.ok) return {};
     const data = await res.json().catch(() => null) as { confirmation?: unknown; exceptions?: unknown } | null;
     if (!data || data.confirmation !== true || !Array.isArray(data.exceptions)) return {};
-    const marks: Record<string, { amount: number | null; frozen: boolean }> = {};
+    const marks: Record<string, { amount_c: number | null; frozen: boolean }> = {};
     for (const e of data.exceptions as Array<Record<string, unknown>>) {
         if (!e || typeof e.memberPubkey !== 'string') continue;
-        marks[e.memberPubkey] = { amount: Number.isInteger(e.amount) ? e.amount as number : null, frozen: e.frozen === true };
+        marks[e.memberPubkey] = { amount_c: isHundredths(e.amount_c) ? e.amount_c : null, frozen: e.frozen === true };
     }
     return marks;
 }
 
 /** Open Decisions and removals in their grace window: the ones an admin can still halt. */
-export async function fetchAdminDecisions(nodeUrl: string, adminPassword?: string, tfaToken?: string): Promise<AdminDecisionItem[]> {
-    const data = await postAdmin<{ decisions?: AdminDecisionItem[] }>(nodeUrl, '/api/local/admin/decisions', {}, adminPassword, tfaToken);
+export async function fetchAdminDecisions(nodeUrl: string, credential?: string): Promise<AdminDecisionItem[]> {
+    const data = await postAdmin<{ decisions?: AdminDecisionItem[] }>(nodeUrl, '/api/local/admin/decisions', {}, credential);
     return Array.isArray(data?.decisions) ? data.decisions : [];
 }
 
@@ -3053,8 +3227,8 @@ export async function fetchAdminDecisions(nodeUrl: string, adminPassword?: strin
  * Amendment A point 4): an admin can still hide the case of one, which is most often shown false after its vote. None from
  * a node from before.
  */
-export async function fetchPastRemovalVotes(nodeUrl: string, adminPassword?: string, tfaToken?: string): Promise<AdminDecisionItem[]> {
-    const data = await postAdmin<{ pastRemovals?: AdminDecisionItem[] }>(nodeUrl, '/api/local/admin/decisions', {}, adminPassword, tfaToken);
+export async function fetchPastRemovalVotes(nodeUrl: string, credential?: string): Promise<AdminDecisionItem[]> {
+    const data = await postAdmin<{ pastRemovals?: AdminDecisionItem[] }>(nodeUrl, '/api/local/admin/decisions', {}, credential);
     return Array.isArray(data?.pastRemovals) ? data.pastRemovals : [];
 }
 
@@ -3062,8 +3236,8 @@ export async function fetchPastRemovalVotes(nodeUrl: string, adminPassword?: str
  * Hide the case of a vote on removing a member, as one shown to be false (Amendment A point 4): members read the reason
  * (10+ characters) in its place. The vote itself is unchanged; halting it is the brake.
  */
-export async function hideDecisionCase(nodeUrl: string, decisionId: string, reason: string, adminPassword?: string, tfaToken?: string): Promise<{ success: boolean }> {
-    return postAdmin(nodeUrl, `/api/local/admin/decisions/${encodeURIComponent(decisionId)}/hide-case`, { reason }, adminPassword, tfaToken);
+export async function hideDecisionCase(nodeUrl: string, decisionId: string, reason: string, credential?: string): Promise<{ success: boolean }> {
+    return postAdmin(nodeUrl, `/api/local/admin/decisions/${encodeURIComponent(decisionId)}/hide-case`, { reason }, credential);
 }
 
 /**
@@ -3071,8 +3245,8 @@ export async function hideDecisionCase(nodeUrl: string, decisionId: string, reas
  * deleted, members read the reason (10+ characters) in its place, and the member is told and can't write another on that
  * vote. The vote itself is unchanged.
  */
-export async function takeDownDecisionReply(nodeUrl: string, decisionId: string, reason: string, adminPassword?: string, tfaToken?: string): Promise<{ success: boolean }> {
-    return postAdmin(nodeUrl, `/api/local/admin/decisions/${encodeURIComponent(decisionId)}/hide-reply`, { reason }, adminPassword, tfaToken);
+export async function takeDownDecisionReply(nodeUrl: string, decisionId: string, reason: string, credential?: string): Promise<{ success: boolean }> {
+    return postAdmin(nodeUrl, `/api/local/admin/decisions/${encodeURIComponent(decisionId)}/hide-reply`, { reason }, credential);
 }
 
 /**
@@ -3115,14 +3289,14 @@ export async function fetchNodePrivatePreview(nodeUrl: string): Promise<boolean 
  * FreshProofRequiredError.
  */
 export async function ownerDecideRemoval(
-    nodeUrl: string, decisionId: string, reason: string, adminPassword?: string, tfaToken?: string, code?: string,
+    nodeUrl: string, decisionId: string, reason: string, credential?: string, code?: string,
 ): Promise<{ success: boolean }> {
-    return postAdmin(nodeUrl, `/api/local/admin/decisions/${encodeURIComponent(decisionId)}/owner-decision`, { reason, ...proofField(code) }, adminPassword, tfaToken);
+    return postAdmin(nodeUrl, `/api/local/admin/decisions/${encodeURIComponent(decisionId)}/owner-decision`, { reason, ...proofField(code) }, credential);
 }
 
 /** The admin brake. The written reason (10+ characters) is public on the Decision. */
-export async function haltDecision(nodeUrl: string, decisionId: string, reason: string, adminPassword?: string, tfaToken?: string): Promise<{ success: boolean }> {
-    return postAdmin(nodeUrl, `/api/local/admin/decisions/${encodeURIComponent(decisionId)}/halt`, { reason }, adminPassword, tfaToken);
+export async function haltDecision(nodeUrl: string, decisionId: string, reason: string, credential?: string): Promise<{ success: boolean }> {
+    return postAdmin(nodeUrl, `/api/local/admin/decisions/${encodeURIComponent(decisionId)}/halt`, { reason }, credential);
 }
 
 /**
@@ -3135,16 +3309,15 @@ export async function emergencySuspendMember(
     nodeUrl: string,
     pubkey: string,
     reason: string,
-    adminPassword?: string,
-    tfaToken?: string,
+    credential?: string,
     code?: string
 ): Promise<{ success: boolean; decision?: { id: string; closesAt: string; effect?: string; params?: { noVote?: boolean; serverRole?: 'owner' | 'admin' } } }> {
-    return postAdmin(nodeUrl, `/api/local/admin/users/${encodeURIComponent(pubkey)}/suspend`, { reason, ...proofField(code) }, adminPassword, tfaToken);
+    return postAdmin(nodeUrl, `/api/local/admin/users/${encodeURIComponent(pubkey)}/suspend`, { reason, ...proofField(code) }, credential);
 }
 
 /** Lift a suspension by hand; the open vote it opened (on removing them, or "Keep this suspension?") closes with it. */
-export async function liftMemberSuspension(nodeUrl: string, pubkey: string, adminPassword?: string, tfaToken?: string): Promise<{ success: boolean }> {
-    return postAdmin(nodeUrl, `/api/local/admin/users/${encodeURIComponent(pubkey)}/status`, { status: 'active' }, adminPassword, tfaToken);
+export async function liftMemberSuspension(nodeUrl: string, pubkey: string, credential?: string): Promise<{ success: boolean }> {
+    return postAdmin(nodeUrl, `/api/local/admin/users/${encodeURIComponent(pubkey)}/status`, { status: 'active' }, credential);
 }
 
 // ===================== MEMBER WIZARDS (docs/settings-ia.md §5 items 1 & 4, Item 9b) =====================
@@ -3257,6 +3430,10 @@ export class RekeyBindError extends Error {
     }
 }
 
+/**
+ * What offboarding a member would do (GET …/offboard/preview, server engine/member-wizards.ts getOffboardPreview). Every
+ * figure is whole hundredths of a Bean, in a `*_c` field.
+ */
 export interface OffboardPreviewResponse {
     member: {
         publicKey: string;
@@ -3264,10 +3441,10 @@ export interface OffboardPreviewResponse {
         status: string;
         joinedAt: string;
     };
-    balance: number;
-    commonsBalance: number;
-    costToCommunity: number;
-    projectedCommonsBalance: number;
+    balance_c: number;
+    commonsBalance_c: number;
+    costToCommunity_c: number;
+    projectedCommonsBalance_c: number;
     pendingEscrowsCount: number;
     isSoleOwner: boolean;
     activeMembers: Array<{
@@ -3287,17 +3464,17 @@ export interface OffboardResponse {
     memberPubkey: string;
     callsign: string;
     resolution: string;
+    /** Keeps its name, and is whole hundredths of a Bean (server engine/member-wizards.ts offboardMember). */
     balanceSettled: number;
 }
 
 export async function fetchRekeyStatusApi(
     nodeUrl: string,
     pubkey: string,
-    adminPassword?: string,
-    tfaToken?: string
+    credential?: string,
 ): Promise<RekeyStatusResponse> {
     const endpoint = resolveNodeApiUrl(nodeUrl, `/api/local/admin/members/${encodeURIComponent(pubkey)}/rekey/status`);
-    const res = await fetch(endpoint, { headers: buildAdminHeaders(adminPassword, tfaToken) });
+    const res = await fetch(endpoint, { headers: buildAdminHeaders(credential) });
     if (!res.ok) {
         throw new Error(`HTTP ${res.status}: ${res.statusText}`);
     }
@@ -3311,14 +3488,13 @@ export async function fetchRekeyStatusApi(
 export async function issueRekeyCodeApi(
     nodeUrl: string,
     pubkey: string,
-    adminPassword?: string,
-    tfaToken?: string,
+    credential?: string,
     code?: string
 ): Promise<IssueRekeyCodeResponse> {
     const endpoint = resolveNodeApiUrl(nodeUrl, `/api/local/admin/members/${encodeURIComponent(pubkey)}/rekey/issue-code`);
     const res = await fetch(endpoint, {
         method: 'POST',
-        headers: buildAdminHeaders(adminPassword, tfaToken),
+        headers: buildAdminHeaders(credential),
         body: JSON.stringify(proofField(code)),
     });
     if (!res.ok) {
@@ -3336,14 +3512,13 @@ export async function issueRekeyCodeApi(
 export async function issueBringBackCodeApi(
     nodeUrl: string,
     pubkey: string,
-    adminPassword?: string,
-    tfaToken?: string,
+    credential?: string,
     code?: string
 ): Promise<IssueRekeyCodeResponse> {
     const endpoint = resolveNodeApiUrl(nodeUrl, `/api/local/admin/members/${encodeURIComponent(pubkey)}/rekey/issue-code`);
     const res = await fetch(endpoint, {
         method: 'POST',
-        headers: buildAdminHeaders(adminPassword, tfaToken),
+        headers: buildAdminHeaders(credential),
         body: JSON.stringify({ ...proofField(code), kind: 'bring_back' }),
     });
     if (!res.ok) {
@@ -3358,18 +3533,16 @@ export async function issueBringBackCodeApi(
 export async function cancelRekeyCodeApi(
     nodeUrl: string,
     pubkey: string,
-    adminPassword?: string,
-    tfaToken?: string
+    credential?: string,
 ): Promise<CancelRekeyCodeResponse> {
     const endpoint = resolveNodeApiUrl(nodeUrl, `/api/local/admin/members/${encodeURIComponent(pubkey)}/rekey/cancel`);
     const res = await fetch(endpoint, {
         method: 'POST',
-        headers: buildAdminHeaders(adminPassword, tfaToken),
+        headers: buildAdminHeaders(credential),
     });
     if (!res.ok) {
         const body = await res.json().catch(() => ({}));
-        // A node before the cancel answers 404 with no message.
-        throw new Error(body.error || (res.status === 404 ? 'This node can’t cancel a re-key code yet: update it first.' : `HTTP ${res.status}: ${res.statusText}`));
+        throw new Error(body.error || `HTTP ${res.status}: ${res.statusText}`);
     }
     return res.json();
 }
@@ -3379,11 +3552,10 @@ export async function declineRekeyProposalApi(
     nodeUrl: string,
     pubkey: string,
     newPubkey: string,
-    adminPassword?: string,
-    tfaToken?: string
+    credential?: string,
 ): Promise<{ success: boolean; declined: boolean; declines: number }> {
     const endpoint = resolveNodeApiUrl(nodeUrl, `/api/local/admin/members/${encodeURIComponent(pubkey)}/rekey/proposals/${encodeURIComponent(newPubkey)}/decline`);
-    const res = await fetch(endpoint, { method: 'POST', headers: buildAdminHeaders(adminPassword, tfaToken), body: JSON.stringify({}) });
+    const res = await fetch(endpoint, { method: 'POST', headers: buildAdminHeaders(credential), body: JSON.stringify({}) });
     if (!res.ok) {
         const body = await res.json().catch(() => ({}));
         throw new Error(body.error || `HTTP ${res.status}: ${res.statusText}`);
@@ -3403,14 +3575,13 @@ export async function bindRekeyByMatchApi(
     pubkey: string,
     code: string,
     match: string,
-    adminPassword?: string,
-    tfaToken?: string,
+    credential?: string,
     proof?: string
 ): Promise<CompleteRekeyResponse> {
     const endpoint = resolveNodeApiUrl(nodeUrl, `/api/local/admin/members/${encodeURIComponent(pubkey)}/rekey/complete`);
     const res = await fetch(endpoint, {
         method: 'POST',
-        headers: { ...buildAdminHeaders(adminPassword, tfaToken), ...proofHeader(proof) },
+        headers: { ...buildAdminHeaders(credential), ...proofHeader(proof) },
         body: JSON.stringify({ code, match }),
     });
     if (!res.ok) {
@@ -3427,14 +3598,13 @@ export async function completeRekeyApi(
     pubkey: string,
     code: string,
     newPubkey: string,
-    adminPassword?: string,
-    tfaToken?: string,
+    credential?: string,
     proof?: string
 ): Promise<CompleteRekeyResponse> {
     const endpoint = resolveNodeApiUrl(nodeUrl, `/api/local/admin/members/${encodeURIComponent(pubkey)}/rekey/complete`);
     const res = await fetch(endpoint, {
         method: 'POST',
-        headers: { ...buildAdminHeaders(adminPassword, tfaToken), ...proofHeader(proof) },
+        headers: { ...buildAdminHeaders(credential), ...proofHeader(proof) },
         body: JSON.stringify({ code, newPubkey }),
     });
     if (!res.ok) {
@@ -3448,11 +3618,10 @@ export async function completeRekeyApi(
 export async function fetchOffboardPreviewApi(
     nodeUrl: string,
     pubkey: string,
-    adminPassword?: string,
-    tfaToken?: string
+    credential?: string,
 ): Promise<OffboardPreviewResponse> {
     const endpoint = resolveNodeApiUrl(nodeUrl, `/api/local/admin/members/${encodeURIComponent(pubkey)}/offboard/preview`);
-    const res = await fetch(endpoint, { headers: buildAdminHeaders(adminPassword, tfaToken) });
+    const res = await fetch(endpoint, { headers: buildAdminHeaders(credential) });
     if (!res.ok) {
         const body = await res.json().catch(() => ({}));
         throw new Error(body.error || `HTTP ${res.status}: ${res.statusText}`);
@@ -3468,14 +3637,13 @@ export async function executeOffboardApi(
         resolution: 'donate_to_commons' | 'gift_to_member' | 'write_off_commons' | 'prune_zero_balance';
         giftRecipientPubkey?: string;
     },
-    adminPassword?: string,
-    tfaToken?: string,
+    credential?: string,
     code?: string
 ): Promise<OffboardResponse> {
     const endpoint = resolveNodeApiUrl(nodeUrl, `/api/local/admin/members/${encodeURIComponent(pubkey)}/offboard`);
     const res = await fetch(endpoint, {
         method: 'POST',
-        headers: buildAdminHeaders(adminPassword, tfaToken),
+        headers: buildAdminHeaders(credential),
         body: JSON.stringify({ ...payload, ...proofField(code) }),
     });
     if (!res.ok) {
@@ -3492,7 +3660,7 @@ export async function executeOffboardApi(
 // ======================== ADDRESSES MEMBERS' APPS USE (request binding) ========================
 // A member's app signs each request for the address it reaches the community at, and the node accepts only its own
 // addresses (apps/server engine/own-addresses.ts). Settings lists them, offers to confirm one the node doesn't know,
-// and says how many apps are too old to name a community (engine/member-signature.ts).
+// and says that apps too old to name a community are refused (engine/member-signature.ts, CUT4).
 
 export interface AppAddress {
     address: string;
@@ -3517,6 +3685,12 @@ export interface AppAddress {
     standing?: NameStanding;
     /** What a node found when it checked this address from outside. */
     reach?: AddressReach;
+    /**
+     * Why the server would refuse to make this address the main one, in its own words (apps/server engine/own-addresses.ts
+     * mainAddressRefusal: a former or lost name, a name with no route yet, a number beside a name, a home-network address
+     * beside one the Internet reaches); absent when it can be main. Make main is offered only where it is absent.
+     */
+    mainRefusal?: string;
 }
 
 /** apps/server services/registrar-name-watch.ts NameStanding. */
@@ -3575,9 +3749,11 @@ export interface AppAddressesReport {
     unconfirmed: AddressSighting[];
     /** Addresses apps reached it at that are not offered with one tap, and why. Absent from a server before the guard. */
     heldBack?: HeldBackAddress[];
-    /** Apps that signed in the old format, bound to no community. */
-    oldApps: { today: number; busiestDay: number };
-    /** The day (UTC) old apps stop working here, or null when they already don't. */
+    /**
+     * The day (UTC) until which a node that knows none of its names accepts any address (apps/server
+     * engine/member-signature.ts UNCONFIGURED_HOSTS_UNTIL), or null once it has passed. Apps too old to name a community are
+     * refused on every day since the cutover (1.4.0), so nothing here counts them.
+     */
     unboundSignaturesUntil: string | null;
     unboundSignaturesAccepted: boolean;
     /**
@@ -3590,6 +3766,14 @@ export interface AppAddressesReport {
      * members still to move. Absent from a server before 2026-09-28.
      */
     formerApps?: { today: number; busiestDay: number };
+    /**
+     * What the server's signed address list says now (apps/server engine/own-addresses.ts addressListContent, signed at
+     * /api/node/addresses): the addresses members' phones follow and the main one, each in its one spelling; null when it
+     * lists nothing (a server that knows none of its names, or whose names all wait for a route).
+     */
+    list?: { main: string; addresses: string[]; spares?: string[] } | null;
+    /** The owner's spares (several-addresses §6, S8): standbys' addresses, published in the list apart from its addresses. */
+    spares?: string[];
 }
 
 /**
@@ -3604,20 +3788,20 @@ async function appAddressesCall(nodeUrl: string, path: string, init: RequestInit
     return body as AppAddressesReport;
 }
 
-export function getAppAddresses(nodeUrl: string, adminPassword?: string, tfaToken?: string): Promise<AppAddressesReport> {
-    return appAddressesCall(nodeUrl, '/api/local/admin/app-addresses', { headers: buildAdminHeaders(adminPassword, tfaToken) });
+export function getAppAddresses(nodeUrl: string, credential?: string): Promise<AppAddressesReport> {
+    return appAddressesCall(nodeUrl, '/api/local/admin/app-addresses', { headers: buildAdminHeaders(credential) });
 }
 
-export function confirmAppAddress(nodeUrl: string, address: string, adminPassword?: string, tfaToken?: string): Promise<AppAddressesReport> {
+export function confirmAppAddress(nodeUrl: string, address: string, credential?: string): Promise<AppAddressesReport> {
     return appAddressesCall(nodeUrl, '/api/local/admin/app-addresses/confirm', {
-        method: 'POST', headers: buildAdminHeaders(adminPassword, tfaToken), body: JSON.stringify({ address }),
+        method: 'POST', headers: buildAdminHeaders(credential), body: JSON.stringify({ address }),
     });
 }
 
 /** Check all configured addresses from outside right now. */
-export function checkAppAddresses(nodeUrl: string, adminPassword?: string, tfaToken?: string): Promise<AppAddressesReport & { checking?: boolean }> {
+export function checkAppAddresses(nodeUrl: string, credential?: string): Promise<AppAddressesReport & { checking?: boolean }> {
     return appAddressesCall(nodeUrl, '/api/local/admin/app-addresses/check', {
-        method: 'POST', headers: buildAdminHeaders(adminPassword, tfaToken),
+        method: 'POST', headers: buildAdminHeaders(credential),
     }) as Promise<AppAddressesReport & { checking?: boolean }>;
 }
 
@@ -3625,15 +3809,51 @@ export function checkAppAddresses(nodeUrl: string, adminPassword?: string, tfaTo
  * Remove an owner-confirmed address. Members' apps that sign for it are refused after it, so it asks an owner's fresh
  * proof (server requireFreshProof): `code` carries it; a refusal that asks for it throws FreshProofRequiredError.
  */
-export async function removeAppAddress(nodeUrl: string, address: string, adminPassword?: string, tfaToken?: string, code?: string): Promise<AppAddressesReport> {
+export async function removeAppAddress(nodeUrl: string, address: string, credential?: string, code?: string): Promise<AppAddressesReport> {
     const host = audienceOf(nodeUrl);
     const res = await fetch(resolveNodeApiUrl(nodeUrl, '/api/local/admin/app-addresses/remove', host ? { host } : undefined), {
-        method: 'POST', headers: buildAdminHeaders(adminPassword, tfaToken), body: JSON.stringify({ address, ...proofField(code) }),
+        method: 'POST', headers: buildAdminHeaders(credential), body: JSON.stringify({ address, ...proofField(code) }),
     });
     const body = await res.json().catch(() => ({}));
     if (!res.ok) {
         throwIfFreshProof(res.status, body);
         throw new Error(body?.error || `HTTP ${res.status}: ${res.statusText}`);
+    }
+    return body as AppAddressesReport;
+}
+
+/**
+ * Make main (design several-addresses §2.1): `address`, one of the community's listed addresses of any kind, becomes the main
+ * one. The one action that moves the main: adding an address never does. An owner's, with the owner's fresh proof (server
+ * requireFreshProof): a refusal that asks for it throws FreshProofRequiredError; any other refusal throws the server's words.
+ */
+export async function makeMainAddress(nodeUrl: string, address: string, credential?: string, code?: string): Promise<AppAddressesReport> {
+    const host = audienceOf(nodeUrl);
+    const res = await fetch(resolveNodeApiUrl(nodeUrl, '/api/local/admin/app-addresses/main', host ? { host } : undefined), {
+        method: 'POST', headers: buildAdminHeaders(credential), body: JSON.stringify({ address, ...proofField(code) }),
+    });
+    const body = await res.json().catch(() => ({}));
+    if (!res.ok) {
+        throwIfFreshProof(res.status, body);
+        throw new Error(statusSentence(res.status, body, `HTTP ${res.status}: ${res.statusText}`));
+    }
+    return body as AppAddressesReport;
+}
+
+/**
+ * A spare added or removed (design several-addresses §6, S8): a standby's own address, published in the signed list apart
+ * from the addresses. An owner's, with the owner's fresh proof (server requireFreshProof): a refusal that asks for it throws
+ * FreshProofRequiredError; any other refusal throws the server's words.
+ */
+export async function setAddressSpare(nodeUrl: string, action: 'add' | 'remove', address: string, credential?: string, code?: string): Promise<AppAddressesReport> {
+    const host = audienceOf(nodeUrl);
+    const res = await fetch(resolveNodeApiUrl(nodeUrl, '/api/local/admin/app-addresses/spares', host ? { host } : undefined), {
+        method: 'POST', headers: buildAdminHeaders(credential), body: JSON.stringify({ action, address, ...proofField(code) }),
+    });
+    const body = await res.json().catch(() => ({}));
+    if (!res.ok) {
+        throwIfFreshProof(res.status, body);
+        throw new Error(statusSentence(res.status, body, `HTTP ${res.status}: ${res.statusText}`));
     }
     return body as AppAddressesReport;
 }
@@ -3693,10 +3913,10 @@ function asTlsStatus(body: unknown): TlsStatus | null {
  * 429, an ended sign-in, no connection) throws with a sentence: the card keeps what it last read and says it could not
  * refresh, rather than vanishing after a change that went through.
  */
-export async function getTlsStatus(nodeUrl: string, adminPassword?: string, tfaToken?: string): Promise<TlsStatus | null> {
+export async function getTlsStatus(nodeUrl: string, credential?: string): Promise<TlsStatus | null> {
     let res: Response;
     try {
-        res = await fetch(resolveNodeApiUrl(nodeUrl, '/api/local/admin/tls/status'), { headers: buildAdminHeaders(adminPassword, tfaToken) });
+        res = await fetch(resolveNodeApiUrl(nodeUrl, '/api/local/admin/tls/status'), { headers: buildAdminHeaders(credential) });
     } catch {
         throw new Error(t('Could not reach the server.'));
     }
@@ -3728,11 +3948,11 @@ export interface OwnAddressResult {
  * asks an owner's fresh proof: `code` carries it; a refusal that asks for it throws FreshProofRequiredError. Any other
  * refusal throws with the node's sentence (a home-network IP, a beanpool.org name, a standby).
  */
-export async function setOwnAddress(nodeUrl: string, input: OwnAddressInput, adminPassword?: string, tfaToken?: string, code?: string): Promise<OwnAddressResult> {
+export async function setOwnAddress(nodeUrl: string, input: OwnAddressInput, credential?: string, code?: string): Promise<OwnAddressResult> {
     const res = await fetch(resolveNodeApiUrl(nodeUrl, '/api/local/admin/public-address/own'), {
         method: 'POST',
-        headers: buildAdminHeaders(adminPassword, tfaToken),
-        body: JSON.stringify({ ...input, ...passwordField(adminPassword), ...proofField(code) }),
+        headers: buildAdminHeaders(credential),
+        body: JSON.stringify({ ...input, ...proofField(code) }),
     });
     const body = await res.json().catch(() => ({}));
     if (!res.ok || body?.success !== true) {

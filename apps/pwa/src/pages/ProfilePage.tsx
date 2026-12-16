@@ -12,8 +12,9 @@ import { resolveAvatarUrl } from '../lib/avatar';
 import { AvatarPresetPicker } from '../components/AvatarPresetPicker';
 import { ArchetypeQuizModal } from '../components/ArchetypeQuizModal';
 import { usePictureCrop } from '../components/PictureCropDialog';
-import { parseArchetype, newestArchetype, ARCHETYPES, AVATAR_PICTURE, CONTACT_VALUE_LIMIT, t, word, type QuizResult } from '@beanpool/core';
-import { adoptWorkingStyle, keepQuizResult, publishQuizResult, readWorkingStyle, workingStyleToCarry } from '../lib/working-style';
+import { parseArchetype, ARCHETYPES, AVATAR_PICTURE, CONTACT_VALUE_LIMIT, notANameLine, t, word, type QuizResult } from '@beanpool/core';
+import { adoptWorkingStyle, keepQuizResult, publishQuizResult, shownWorkingStyle, workingStyleToCarry } from '../lib/working-style';
+import { RemoveWorkingStyleButton } from '../components/RemoveWorkingStyleButton';
 
 /** Who can see the contact details: the phone's Settings → Profile options and words (word() keys, shown through t()). */
 const CONTACT_VISIBILITY = [
@@ -32,6 +33,8 @@ interface Props {
 export function ProfilePage({ identity, onBack, onIdentityUpdated }: Props) {
     const [avatar, setAvatar] = useState<string | null>(null);
     const [callsign, setCallsign] = useState(identity.callsign);
+    /** The one line when the name box holds an invite or a web address (handleSave), shown under the box. */
+    const [nameRefusal, setNameRefusal] = useState<string | null>(null);
     const [bio, setBio] = useState('');
     const [contactValue, setContactValue] = useState('');
     const [contactVisibility, setContactVisibility] = useState<'hidden' | 'trade_partners' | 'community' | 'friends'>('hidden');
@@ -79,6 +82,11 @@ export function ProfilePage({ identity, onBack, onIdentityUpdated }: Props) {
             alert(t('You must be online to update your profile.'));
             return;
         }
+        // An invite or a web address is no name (core name-box.ts): said under the box, nothing sent. The name already held
+        // is sent back as it is, whatever it is (no conversion code).
+        const notAName = callsign.trim() !== identity.callsign ? notANameLine(callsign) : null;
+        setNameRefusal(notAName);
+        if (notAName) return;
         setSaving(true);
         setSaved(false);
         try {
@@ -189,7 +197,7 @@ export function ProfilePage({ identity, onBack, onIdentityUpdated }: Props) {
                     onChange={handleAvatarUpload}
                     className="hidden"
                 />
-                <div className="flex justify-center gap-3 mt-4">
+                <div className="flex flex-wrap justify-center gap-3 mt-4">
                     <button
                         onClick={() => cameraInputRef.current?.click()}
                         className="bg-white dark:bg-nature-800 border border-nature-200 dark:border-nature-700 rounded-xl px-4 py-2 text-nature-700 dark:text-nature-200 text-xs font-bold cursor-pointer hover:bg-nature-50 dark:hover:bg-nature-700 shadow-sm transition-all"
@@ -228,10 +236,14 @@ export function ProfilePage({ identity, onBack, onIdentityUpdated }: Props) {
                     id="profile-callsign"
                     type="text"
                     value={callsign}
-                    onChange={(e) => setCallsign(e.target.value)}
+                    onChange={(e) => { setCallsign(e.target.value); setNameRefusal(null); }}
                     maxLength={20}
+                    aria-describedby={nameRefusal ? 'profile-callsign-refused' : undefined}
                     className="w-full py-3 px-4 rounded-xl border border-terra-400 dark:border-terra-600 bg-terra-50/40 dark:bg-terra-950/30 text-nature-900 dark:text-white text-base focus:outline-none focus:ring-2 focus:ring-terra-300 font-semibold transition-all"
                 />
+                {nameRefusal && (
+                    <p id="profile-callsign-refused" role="alert" className="text-red-600 dark:text-red-300 text-sm mt-2 font-semibold break-words">{nameRefusal}</p>
+                )}
                 <p className="text-nature-500 dark:text-nature-400 text-xs mt-2 font-medium">
                     {t('Changing your callsign updates your display name everywhere')}
                 </p>
@@ -301,7 +313,7 @@ export function ProfilePage({ identity, onBack, onIdentityUpdated }: Props) {
 
             {/* Working style (self) */}
             {(() => {
-                const mine = parseArchetype(unsentArchetype ?? newestArchetype(archetype, readWorkingStyle(identity.publicKey)));
+                const mine = parseArchetype(unsentArchetype ?? shownWorkingStyle(identity.publicKey, archetype));
                 const primary = mine ? ARCHETYPES[mine.primary] : null;
                 const secondary = mine ? ARCHETYPES[mine.secondary] : null;
 
@@ -371,6 +383,7 @@ export function ProfilePage({ identity, onBack, onIdentityUpdated }: Props) {
                                     {t('🔄 Retake')}
                                 </button>
                             </div>
+                            <RemoveWorkingStyleButton publicKey={identity.publicKey} onRemoved={() => { setArchetype(null); setUnsentArchetype(null); }} />
                         </div>
                     );
                 }

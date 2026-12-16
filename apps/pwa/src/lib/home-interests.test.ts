@@ -7,6 +7,7 @@ import { beforeEach, describe, expect, it, vi } from 'vitest';
 vi.mock('./api', () => ({ saveHomePreferences: vi.fn(async () => ({ success: true })) }));
 
 import * as api from './api';
+import { INTEREST_IDS } from '@beanpool/core';
 import { FAV_CATEGORIES_KEY, interestsUnsaved, readBrowserInterests, settleInterests, shareInterests } from './home-interests';
 import { resetAccountEpochForTest } from './account-epoch';
 import { signOutInAnotherTab } from './another-tab';
@@ -49,6 +50,17 @@ describe('interests, one truth', () => {
         expect(settleInterests(PK, [])).toEqual({ interests: [], movedUp: false });
         expect(browser()).toEqual([]);
         expect(api.saveHomePreferences).not.toHaveBeenCalled();
+    });
+
+    it("every id core's list names can be starred here and sent, the five themes too; anything else is dropped (#3408 I3)", async () => {
+        // Core's one list (interests.ts INTEREST_IDS): the Market's 17 categories and the themes matched by tags.
+        expect(INTEREST_IDS).toHaveLength(22);
+        const saved = shareInterests(PK, [...INTEREST_IDS, 'bogus', 'music', 'Food & Produce', 'arts.music']);
+        expect(browser()).toEqual([...INTEREST_IDS]);
+        expect(await saved).toBe(true);
+        expect(api.saveHomePreferences).toHaveBeenCalledWith(PK, { interests: [...INTEREST_IDS] });
+        expect(settleInterests(PK, ['music', 'sport', 'clothing', 'fun', 'culture', 'tag-top'])).toEqual({ interests: ['music', 'sport', 'clothing', 'fun', 'culture'], movedUp: false });
+        expect(readBrowserInterests()).toEqual(['music', 'sport', 'clothing', 'fun', 'culture']);
     });
 
     it('a change here is kept in this browser at once, and on the account in the background', async () => {

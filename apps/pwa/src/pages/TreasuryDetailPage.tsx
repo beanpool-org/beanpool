@@ -24,17 +24,22 @@ import {
 import { type BeanPoolIdentity } from '../lib/identity';
 import { MemberAvatar } from '../components/MemberAvatar';
 import { blankedWithAccount } from '../lib/chat-tombstone';
+import { chatLineWords } from '../lib/chat-line-words';
 import { MARKETPLACE_CATEGORIES } from '../lib/marketplace';
 import { pledgeClosedLine, pledgeReturnLine } from '../lib/enterprise-pledge';
 import {
-    deadlineDaysRemaining, formatDate, formatNumber, groupKindLine, isSampleId, isWholeCents, keeperWords, t, tn, word, amountRefusalWords, ANY_DECIMALS,
-    isAmbiguousAmount, parseAmount, type WordKey, BANNER_PICTURE,
+    deadlineDaysRemaining, formatDate, formatHundredths, formatNumber, groupKindLine, isSampleId, keeperWords, parseHundredths, t, tn, word, amountRefusalWords, ANY_DECIMALS,
+    isAmbiguousAmount, parseAmount, type PriceUnit, type WordKey, BANNER_PICTURE, releaseAsksHours,
+    carryTotalToEach, perItemCreateFields, perItemLines, priceUnitsOffered, upperCase, type PerItemField, enterpriseSendOffered,
 } from '@beanpool/core';
 import { usePictureCrop } from '../components/PictureCropDialog';
 import { ReportModal } from '../components/ReportModal';
 import { PostPhotoPicker, MAX_POST_PHOTOS } from '../components/PostPhotoPicker';
+import { PerItemFields } from '../components/PerItemFields';
+import { useCommunityInfo } from '../lib/features';
 import { TagPicker } from '../components/TagPicker';
 import { isUserBlocked, blockUser, unblockUser, onBlocklistUpdated } from '../lib/blocklist';
+import { afterBlockWords } from '../lib/blocked-here';
 import { EnterpriseDecisions } from '../components/EnterpriseDecisions';
 const EnterpriseLocationPicker = lazy(() => import('../components/EnterpriseLocationPicker').then(m => ({ default: m.EnterpriseLocationPicker })));
 import { Sentence } from '../components/Sentence';
@@ -44,11 +49,13 @@ import {
     ShopfrontVisitorNote,
 } from '../components/Shopfront';
 import { EnterpriseFace, EnterpriseFeatured } from '../components/EnterpriseManage';
+import { BeansSignButtons } from '../components/BeansSignButtons';
 import {
     categorySinceLine, featuredOf, hasShopfront, leadKeeperOf, listingsFromDetailPosts, messageLabel, moneyLine, readKeepers, readOwnerListings,
     readsAsMember, shopCategoryOf, shopPhotoOf, shopSectionsOf, sinceLine, type ShopfrontListing,
 } from '../lib/shopfront';
 import { LocalCommunityStrip, LocalCommunityAction, LocalCommunityLine, type LocalCommunityWays } from '../components/LocalCommunityMark';
+import { enterpriseReleaseCopy } from '../lib/price-unit-words';
 
 /*
  * The page's words (words sweep W2): a project says leader / collaborators and an enterprise lead keeper / keepers
@@ -62,6 +69,17 @@ import { LocalCommunityStrip, LocalCommunityAction, LocalCommunityLine, type Loc
 function removedLine(project: boolean): string {
     return project ? t('removed by a collaborator') : t('removed by a keeper');
 }
+
+/** Enterprise listing price units (every listing unit except `each`): marked here, translated where shown. */
+const ENTERPRISE_PRICE_TYPE_LABEL: Record<Exclude<PriceUnit, 'each'>, WordKey> = {
+    fixed: word('Fixed Total'),
+    hourly: word('Hourly (/hr)'),
+    daily: word('Daily (/day)'),
+    weekly: word('Weekly (/wk)'),
+    monthly: word('Monthly (/mo)'),
+    yearly: word('Yearly (/yr)'),
+    per_kg: word('Per kilo (/kg)'),
+};
 
 /** The P&L's periods (the phone's LEDGER_PERIODS labels): marked here, translated where shown. */
 const LEDGER_PERIOD_WORDS: Readonly<Record<'all' | '30d' | '90d' | '365d', WordKey>> = {
@@ -113,6 +131,12 @@ interface Props extends LocalCommunityWays {
     /** Opens a direct message with a member: Message the lead keeper (round 3 §0 row 10). Without it, no Message button. */
     onMessage?: (pubkey: string) => void;
     /**
+     * Opens the member's existing Send with this enterprise as the recipient (stall slice 3; Marty, 26 Nov 2026: "A plain
+     * 'Send Beans' button on every enterprise's page, and nothing more"). Given only where Beans are live for this reader;
+     * without it, no Send Beans button. Who else sees it: core enterpriseSendOffered.
+     */
+    onSendBeans?: (enterpriseKey: string) => void;
+    /**
      * Enterprises are a preview here for this reader (the worldwide community): no real one exists, so a real key (a
      * stale link, a notice) is not asked for and the page says why.
      */
@@ -121,7 +145,7 @@ interface Props extends LocalCommunityWays {
     initialTab?: 'page' | 'manage';
 }
 
-export function TreasuryDetailPage({ identity, pubkey, onBack, onNavigatePost, isMember, onOpenProfile, onMessage, enterprisesPreview, initialTab, ...ways }: Props) {
+export function TreasuryDetailPage({ identity, pubkey, onBack, onNavigatePost, isMember, onOpenProfile, onMessage, onSendBeans, enterprisesPreview, initialTab, ...ways }: Props) {
     // Example Valley's enterprise or project (a sample id: the Commons preview's cards): drawn from the sample, every
     // control a marker, nothing asked of the node. Only a sample id: any other key is a real one.
     const isEffectivePreview = isSampleId(pubkey);
@@ -297,6 +321,17 @@ export function TreasuryDetailPage({ identity, pubkey, onBack, onNavigatePost, i
     const [postCategory, setPostCategory] = useState('food');
     const [postCredits, setPostCredits] = useState('');
     const [postPriceType, setPostPriceType] = useState('fixed');
+    // Price units (stall slice 5 + yearly/per_kg), as the member's own create form has them (pages/MapPage.tsx): Each on an
+    // Offer only, yearly/per_kg where the node offers them (core priceUnitsOffered); info is read only while a real keeper has the modal open (never on preview or guest view).
+    const postInfo = useCommunityInfo(postModalMode !== null && !isEffectivePreview && !elsewhere);
+    const offeredPostUnits: readonly PriceUnit[] = priceUnitsOffered(postInfo?.features, postModalMode ?? 'offer');
+    /** The unit in force: only one core's list offers (a Need, or a node that doesn't say so, falls back to Total). */
+    const postUnit: PriceUnit = (offeredPostUnits as readonly string[]).includes(postPriceType) ? (postPriceType as PriceUnit) : 'fixed';
+    const eachChosen = postUnit === 'each';
+    const [postItemCount, setPostItemCount] = useState('');
+    const [postItemLot, setPostItemLot] = useState('');
+    const [postItemRefusal, setPostItemRefusal] = useState<{ field: PerItemField; text: string } | null>(null);
+    const postPriceRef = useRef<HTMLInputElement>(null);
     const [postDescription, setPostDescription] = useState('');
     const [postRepeatable, setPostRepeatable] = useState(true);
     const [postTags, setPostTags] = useState<string[]>([]);
@@ -329,8 +364,8 @@ export function TreasuryDetailPage({ identity, pubkey, onBack, onNavigatePost, i
         try {
             setSubmittingJoinRequest(true);
             setActionFeedback(null);
-            await requestToJoinEnterprise(pubkey, Number(joinBackingPledge));
-            const amount = formatNumber(joinBackingPledge);
+            await requestToJoinEnterprise(pubkey, joinBackingPledge);
+            const amount = formatHundredths(joinBackingPledge);
             setActionFeedback({
                 at: 'join',
                 type: 'success',
@@ -356,7 +391,7 @@ export function TreasuryDetailPage({ identity, pubkey, onBack, onNavigatePost, i
             setRequestProcessingId(requestId);
             setActionFeedback(null);
             const res = await approveKeeperRequest(pubkey, requestId);
-            const amount = formatNumber(res.backing ?? 0);
+            const amount = formatHundredths(res.backing_c ?? 0);
             setActionFeedback({
                 type: 'success',
                 message: res.applied === false
@@ -531,9 +566,9 @@ export function TreasuryDetailPage({ identity, pubkey, onBack, onNavigatePost, i
     const handlePledge = async (e: React.FormEvent) => {
         e.preventDefault();
         if (pledging) return;
-        // The language's decimal mark (core parseAmount): fr "12,5" is 12.5; "1.000", which could be a thousand, is refused
-        // in words that say so. The cents guard below decides the decimals, as before.
-        const read = parseAmount(pledgeAmount, undefined, ANY_DECIMALS);
+        // The language's decimal mark, to whole hundredths (core parseHundredths): fr "12,5" is 1,250; "1.000", which could be a
+        // thousand, and a third decimal are refused in words that say so.
+        const read = parseHundredths(pledgeAmount);
         if (!read.ok && isAmbiguousAmount(read.refusal)) {
             setActionFeedback({ at: 'pledge', type: 'error', message: amountRefusalWords(read.refusal) });
             return;
@@ -543,18 +578,13 @@ export function TreasuryDetailPage({ identity, pubkey, onBack, onNavigatePost, i
             setActionFeedback({ at: 'pledge', type: 'error', message: t('Please enter a positive amount of Beans to pledge.') });
             return;
         }
-        // To the cent, as the node takes it (core isWholeCents).
-        if (!isWholeCents(amt)) {
-            setActionFeedback({ at: 'pledge', type: 'error', message: t('The amount is a number of Beans above 0, to the cent.') });
-            return;
-        }
         try {
             setPledging(true);
             setActionFeedback(null);
             await treasuryPledge(pubkey, amt, pledgeMemo.trim() || undefined);
             setPledgeAmount('');
             setPledgeMemo('');
-            const amount = formatNumber(amt);
+            const amount = formatHundredths(amt);
             setActionFeedback({
                 at: 'pledge',
                 type: 'success',
@@ -720,7 +750,8 @@ export function TreasuryDetailPage({ identity, pubkey, onBack, onNavigatePost, i
                 await loadThread();
             }
         } catch (e: any) {
-            setThreadError(e?.message || t('Could not post message'));
+            // Not sent: the words stay in the box. Why can be this browser's own sentence (lib/group-hold.ts readableLineTo).
+            setThreadError(e?.message ? chatLineWords(e.message) : t('Could not post message'));
         } finally {
             setThreadPosting(false);
         }
@@ -820,7 +851,7 @@ export function TreasuryDetailPage({ identity, pubkey, onBack, onNavigatePost, i
             setActionFeedback(null);
             const res = await finaliseWindUp(pubkey);
             setConfirmingFinaliseWindUp(false);
-            const amount = formatNumber(res.sweptAmount ?? 0);
+            const amount = formatHundredths(res.sweptAmount ?? 0);
             setActionFeedback({
                 type: 'success',
                 message: project
@@ -854,20 +885,20 @@ export function TreasuryDetailPage({ identity, pubkey, onBack, onNavigatePost, i
 
     const handleSweep = async (e: React.FormEvent) => {
         e.preventDefault();
-        // The language's decimal mark (core parseAmount), as the pledge reads it; the node's cents rule decides the decimals.
-        const read = parseAmount(sweepAmount, undefined, ANY_DECIMALS);
+        // To whole hundredths in the language's decimal mark (core parseHundredths), as the pledge reads it.
+        const read = parseHundredths(sweepAmount);
         if (!read.ok && isAmbiguousAmount(read.refusal)) {
             setActionFeedback({ type: 'error', message: amountRefusalWords(read.refusal) });
             return;
         }
         const amt = read.ok ? read.value : NaN;
-        const bal = detail?.balance ?? 0;
+        const bal = detail?.balance_c ?? 0;
         if (isNaN(amt) || amt <= 0) {
             setActionFeedback({ type: 'error', message: t('Please enter a positive amount of Beans to sweep.') });
             return;
         }
         if (amt > bal) {
-            setActionFeedback({ type: 'error', message: t('Cannot sweep more than current surplus ({amount} 🫘).', { amount: formatNumber(bal) }) });
+            setActionFeedback({ type: 'error', message: t('Cannot sweep more than current surplus ({amount} 🫘).', { amount: formatHundredths(bal) }) });
             return;
         }
 
@@ -876,7 +907,7 @@ export function TreasuryDetailPage({ identity, pubkey, onBack, onNavigatePost, i
             setActionFeedback(null);
             await treasurySweep(pubkey, amt);
             setSweepAmount('');
-            setActionFeedback({ type: 'success', message: t('Successfully swept {amount} 🫘 to the shared Commons pool.', { amount: formatNumber(amt) }) });
+            setActionFeedback({ type: 'success', message: t('Successfully swept {amount} 🫘 to the shared Commons pool.', { amount: formatHundredths(amt) }) });
             await load(true);
         } catch (e: any) {
             setActionFeedback({ type: 'error', message: e.message || t('Failed to sweep surplus to the Commons.') });
@@ -917,10 +948,12 @@ export function TreasuryDetailPage({ identity, pubkey, onBack, onNavigatePost, i
 
     const handleCompleteDeal = async (txId: string, postTitle?: string, credits?: number, priceType?: string, initialHours?: number) => {
         let finalHours: number | undefined;
-        if (priceType && priceType !== 'fixed') {
-            // The hours as typed, in the language's decimal mark (core parseAmount): fr "2,5" is 2.5, any decimals, as before.
-            const question = postTitle ? t('Enter hours worked for "{title}":', { title: postTitle }) : t('Enter hours worked for "deal":');
-            const input = window.prompt(question, initialHours ? formatNumber(initialHours) : '1');
+        // Quantity prompt only for a deal whose unit takes a quantity (core releaseAsksHours -> priceUnitTakesQuantity): a deal on an Offer priced for
+        // each one (a take-up for the enterprise left held, stall slice 2) is for a number of items, and pays what is held.
+        if (releaseAsksHours(priceType)) {
+            // The quantity as typed, in the language's decimal mark (core parseAmount): fr "2,5" is 2.5, any decimals, as before.
+            const copy = enterpriseReleaseCopy(priceType, postTitle);
+            const input = window.prompt(copy.question, initialHours ? formatNumber(initialHours) : '1');
             if (input === null) return;
             const read = parseAmount(input, undefined, ANY_DECIMALS);
             if (!read.ok && isAmbiguousAmount(read.refusal)) {
@@ -929,12 +962,12 @@ export function TreasuryDetailPage({ identity, pubkey, onBack, onNavigatePost, i
             }
             const parsed = read.ok ? read.value : NaN;
             if (isNaN(parsed) || parsed <= 0) {
-                alert(t('Please enter a valid positive number of hours.'));
+                alert(copy.invalid);
                 return;
             }
             finalHours = parsed;
         } else {
-            const amount = credits != null ? formatNumber(credits) : '';
+            const amount = credits != null ? formatHundredths(credits) : '';
             const confirmed = window.confirm(postTitle
                 ? t('Release payment of {amount} 🫘 for "{title}"? This action cannot be reversed.', { amount, title: postTitle })
                 : t('Release payment of {amount} 🫘 for "deal"? This action cannot be reversed.', { amount }));
@@ -974,8 +1007,8 @@ export function TreasuryDetailPage({ identity, pubkey, onBack, onNavigatePost, i
 
     const handleCreatePost = async (e: React.FormEvent) => {
         e.preventDefault();
-        // The price in the language's decimal mark (core parseAmount): fr "12,5" is 12.5, any decimals, as before.
-        const creditsRead = parseAmount(postCredits, undefined, ANY_DECIMALS);
+        // The price in the language's decimal mark, to whole hundredths (core parseHundredths): fr "12,5" is 1,250.
+        const creditsRead = parseHundredths(postCredits);
         const creditsNum = creditsRead.ok ? creditsRead.value : NaN;
         if (!postTitle.trim()) {
             setPostError(t('Title is required'));
@@ -987,6 +1020,13 @@ export function TreasuryDetailPage({ identity, pubkey, onBack, onNavigatePost, i
         }
         if (isNaN(creditsNum) || creditsNum <= 0) {
             setPostError(t('Please enter a valid credit amount'));
+            return;
+        }
+        // Each: how many, and the optional price for all of them, held to the node's own rules (core per-item-form).
+        const item = eachChosen ? perItemCreateFields({ price: postCredits, count: postItemCount, lot: postItemLot }) : null;
+        setPostItemRefusal(item && !item.ok ? { field: item.refusal.field, text: item.refusal.text } : null);
+        if (item && !item.ok) {
+            setPostError(item.refusal.text);
             return;
         }
         if (postPhotos.length === 0) {
@@ -1001,10 +1041,13 @@ export function TreasuryDetailPage({ identity, pubkey, onBack, onNavigatePost, i
                 await treasuryPostOffer(pubkey, {
                     title: postTitle.trim(),
                     category: postCategory,
-                    credits: creditsNum,
-                    priceType: postPriceType,
+                    // On Each, the price for one.
+                    price_c: creditsNum,
+                    priceType: postUnit,
                     description: postDescription.trim() || undefined,
-                    repeatable: postRepeatable,
+                    // Each has no Recurring: the count takes its place (the node makes it so whatever is sent).
+                    repeatable: postRepeatable && !eachChosen,
+                    ...(item && item.ok ? { unitsLeft: item.fields.unitsLeft, ...(item.fields.lot ? { lot: item.fields.lot } : {}) } : {}),
                     ...(postPhotos.length > 0 ? { photos: postPhotos } : {}),
                     ...(postTags.length > 0 ? { tags: postTags } : {}),
                     ...(postFreeTags.length > 0 ? { freeTags: postFreeTags } : {}),
@@ -1013,8 +1056,8 @@ export function TreasuryDetailPage({ identity, pubkey, onBack, onNavigatePost, i
                 await treasuryPostNeed(pubkey, {
                     title: postTitle.trim(),
                     category: postCategory,
-                    credits: creditsNum,
-                    priceType: postPriceType,
+                    price_c: creditsNum,
+                    priceType: postUnit,
                     description: postDescription.trim() || undefined,
                     ...(postPhotos.length > 0 ? { photos: postPhotos } : {}),
                     ...(postTags.length > 0 ? { tags: postTags } : {}),
@@ -1025,6 +1068,10 @@ export function TreasuryDetailPage({ identity, pubkey, onBack, onNavigatePost, i
             setPostTitle('');
             setPostDescription('');
             setPostCredits('');
+            setPostPriceType('fixed');
+            setPostItemCount('');
+            setPostItemLot('');
+            setPostItemRefusal(null);
             setPostPhotos([]);
             setPostTags([]);
             setPostFreeTags([]);
@@ -1055,7 +1102,7 @@ export function TreasuryDetailPage({ identity, pubkey, onBack, onNavigatePost, i
         }
     };
 
-    const balance = detail?.balance ?? 0;
+    const balance = detail?.balance_c ?? 0;
     const name = detail?.name || t('Community Enterprise');
 
     const mayBlock = !isEffectivePreview && viewerIsMember && !isKeeperOfThis;
@@ -1068,7 +1115,8 @@ export function TreasuryDetailPage({ identity, pubkey, onBack, onNavigatePost, i
             await blockUser(pubkey, identity.publicKey, 'Blocked from the enterprise page');
             setIsBlocked(true);
             setShowMoreMenu(false);
-            alert(t('{name} has been blocked and removed from your feed.', { name }));
+            // Where this block holds, and how to hold it everywhere (slice S7b, lib/blocked-here.ts).
+            alert(await afterBlockWords(t('{name} has been blocked and removed from your feed.', { name })));
         } catch (e: any) {
             alert(e?.message || t('Failed to block user. Please try again.'));
         } finally {
@@ -1091,8 +1139,9 @@ export function TreasuryDetailPage({ identity, pubkey, onBack, onNavigatePost, i
         }
     };
     // What the node's P&L summary counts as "came in" is gross; net change is net of the community fee.
+    // Every figure in the summary is whole hundredths of a Bean (state-engine.ts getEnterpriseLedger), so the fees are exact.
     const ledgerFees = ledgerData?.summary
-        ? Math.round((ledgerData.summary.totalIncome - ledgerData.summary.totalSpend - ledgerData.summary.netChange) * 100) / 100
+        ? ledgerData.summary.totalIncome - ledgerData.summary.totalSpend - ledgerData.summary.netChange
         : 0;
     const pendingBids: any[] = detail?.pendingBids || [];
     const activeDeals: any[] = detail?.activeDeals || [];
@@ -1100,9 +1149,10 @@ export function TreasuryDetailPage({ identity, pubkey, onBack, onNavigatePost, i
     const keepers: any[] = detail?.keepers || [];
     const deferredClaims: any[] = detail?.deferredClaims || [];
     const pendingClaims = deferredClaims.filter((c: any) => c.status === 'pending');
-    const pendingClaimsTotal = pendingClaims.reduce((sum: number, c: any) => sum + (Number(c.amount) || 0), 0);
+    // Each claim's amount_c, whole hundredths (routes/treasury.ts deferredClaims).
+    const pendingClaimsTotal = pendingClaims.reduce((sum: number, c: any) => sum + (Number.isSafeInteger(c.amount_c) ? c.amount_c : 0), 0);
 
-    const heldCredit = Math.abs(detail?.pausedFloorSnapshot ?? detail?.usableFloor ?? detail?.floor ?? detail?.creditLine ?? 0);
+    const heldCredit = Math.abs(detail?.pausedFloorSnapshot_c ?? detail?.usableFloor_c ?? detail?.floor_c ?? detail?.creditLine_c ?? 0);
     const pauseExpiresAt = detail?.pauseExpiresAt || (detail?.pausedAt ? new Date(new Date(detail.pausedAt).getTime() + 90 * 24 * 60 * 60 * 1000).toISOString() : null);
     const pauseDateFormatted = formatPauseDate(pauseExpiresAt);
 
@@ -1121,7 +1171,7 @@ export function TreasuryDetailPage({ identity, pubkey, onBack, onNavigatePost, i
             : tn(windUpDaysLeft, 'Winding up ({n} day left · started by a keeper)', 'Winding up ({n} days left · started by a keeper)');
     const keeperCount = detail?.keepers?.length || 1;
 
-    const availableToBack = detail?.availableToBack ?? 0;
+    const availableToBack = detail?.availableToBack_c ?? 0; // whole hundredths
     const isLeadOrSoleKeeperOrAdmin = !!detail?.isLeadOrSoleKeeperOrAdmin;
     const keeperRequests: KeeperRequestItem[] = detail?.keeperRequests || [];
     const myPendingRequest: KeeperRequestItem | null = detail?.myPendingRequest || null;
@@ -1311,7 +1361,7 @@ export function TreasuryDetailPage({ identity, pubkey, onBack, onNavigatePost, i
                                                                 {req.callsign || `${req.memberPubkey.slice(0, 8)}…`}
                                                             </div>
                                                             <div className="text-[11px] text-nature-500 dark:text-nature-400">
-                                                                <Sentence text={t('Backing pledge: {amount}')} parts={{ amount: <span className="font-bold text-emerald-600 dark:text-emerald-400">{formatNumber(req.pledgedBacking)} 🫘</span> }} />
+                                                                <Sentence text={t('Backing pledge: {amount}')} parts={{ amount: <span className="font-bold text-emerald-600 dark:text-emerald-400">{formatHundredths(req.pledgedBacking)} 🫘</span> }} />
                                                             </div>
                                                             {applicantBackingText(req.canBackPledge) && (
                                                                 <div className={req.canBackPledge === false
@@ -1411,6 +1461,7 @@ export function TreasuryDetailPage({ identity, pubkey, onBack, onNavigatePost, i
                                                             // Its new Offer starts in its shop's category (Marty, 25 Oct 2026); the keeper can change it.
                                                             const shopCategory = shopCategoryOf(detail?.shop);
                                                             if (shopCategory) setPostCategory(shopCategory);
+                                                            setPostPriceType('fixed');
                                                             setPostRepeatable(true);
                                                             setPostError(null);
                                                         }}
@@ -1423,6 +1474,7 @@ export function TreasuryDetailPage({ identity, pubkey, onBack, onNavigatePost, i
                                                         disabled={detail.paused || detail.status === 'winding_up' || detail.status === 'completed'}
                                                         onClick={() => {
                                                             setPostModalMode('need');
+                                                            setPostPriceType('fixed');
                                                             setPostRepeatable(false);
                                                             setPostError(null);
                                                         }}
@@ -1533,7 +1585,7 @@ export function TreasuryDetailPage({ identity, pubkey, onBack, onNavigatePost, i
                                                                     {b.post_title}
                                                                 </div>
                                                                 <span className="text-emerald-600 dark:text-emerald-400 font-black text-sm shrink-0">
-                                                                    {formatNumber(b.credits)} 🫘
+                                                                    {formatHundredths(b.amount_c)} 🫘
                                                                 </span>
                                                             </div>
                                                             <div className="text-xs text-nature-500 dark:text-nature-400">
@@ -1546,7 +1598,7 @@ export function TreasuryDetailPage({ identity, pubkey, onBack, onNavigatePost, i
                                                                     onClick={() => handleApproveBid(b.id)}
                                                                     className="flex-1 min-h-[44px] py-2 px-3 rounded-lg bg-bp-commit-fill hover:bg-bp-commit-hover text-bp-commit-on font-bold text-xs shadow-sm transition-all disabled:opacity-50 flex items-center justify-center"
                                                                 >
-                                                                    {actionState?.id === b.id && actionState?.type === 'approve' ? t('Approving…') : t('Approve Bid ({amount} 🫘)', { amount: formatNumber(b.credits) })}
+                                                                    {actionState?.id === b.id && actionState?.type === 'approve' ? t('Approving…') : t('Approve Bid ({amount} 🫘)', { amount: formatHundredths(b.amount_c) })}
                                                                 </button>
                                                                 <button
                                                                     type="button"
@@ -1584,7 +1636,7 @@ export function TreasuryDetailPage({ identity, pubkey, onBack, onNavigatePost, i
                                                                     {d.post_title}
                                                                 </div>
                                                                 <span className="text-emerald-600 dark:text-emerald-400 font-black text-sm shrink-0">
-                                                                    {t('{amount} 🫘 held in trust', { amount: formatNumber(d.credits) })}
+                                                                    {t('{amount} 🫘 held in trust', { amount: formatHundredths(d.amount_c) })}
                                                                 </span>
                                                             </div>
                                                             <div className="text-xs text-nature-500 dark:text-nature-400">
@@ -1607,10 +1659,10 @@ export function TreasuryDetailPage({ identity, pubkey, onBack, onNavigatePost, i
                                                                     <button
                                                                         type="button"
                                                                         disabled={actionState?.id === d.id}
-                                                                        onClick={() => handleCompleteDeal(d.id, d.post_title, d.credits, d.price_type, d.hours)}
+                                                                        onClick={() => handleCompleteDeal(d.id, d.post_title, d.amount_c, d.price_type, d.hours)}
                                                                         className="w-full min-h-[44px] py-2.5 px-4 rounded-lg bg-bp-commit-fill hover:bg-bp-commit-hover text-bp-commit-on font-extrabold text-xs shadow-sm transition-all disabled:opacity-50 flex items-center justify-center"
                                                                     >
-                                                                        {actionState?.id === d.id && actionState?.type === 'complete' ? t('Releasing…') : t('Release Payment ({amount} 🫘)', { amount: formatNumber(d.credits) })}
+                                                                        {actionState?.id === d.id && actionState?.type === 'complete' ? t('Releasing…') : t('Release Payment ({amount} 🫘)', { amount: formatHundredths(d.amount_c) })}
                                                                     </button>
                                                                 )}
                                                             </div>
@@ -1645,11 +1697,11 @@ export function TreasuryDetailPage({ identity, pubkey, onBack, onNavigatePost, i
                                                                 <p className="text-xs text-amber-900 dark:text-amber-200 leading-relaxed font-medium">
                                                                     {project
                                                                         ? (pauseDateFormatted
-                                                                            ? tn(heldCredit, 'Pausing for the season holds your credit floor at {n} beans until {date} and pauses active listings so members cannot buy. Any collaborator can resume at any time.', 'Pausing for the season holds your credit floor at {n} beans until {date} and pauses active listings so members cannot buy. Any collaborator can resume at any time.', { date: pauseDateFormatted })
-                                                                            : tn(heldCredit, 'Pausing for the season holds your credit floor at {n} beans for up to 90 days and pauses active listings so members cannot buy. Any collaborator can resume at any time.', 'Pausing for the season holds your credit floor at {n} beans for up to 90 days and pauses active listings so members cannot buy. Any collaborator can resume at any time.'))
+                                                                            ? tn(heldCredit / 100, 'Pausing for the season holds your credit line at {n} beans until {date} and pauses active listings so members cannot buy. Any collaborator can resume at any time.', 'Pausing for the season holds your credit line at {n} beans until {date} and pauses active listings so members cannot buy. Any collaborator can resume at any time.', { n: formatHundredths(heldCredit), date: pauseDateFormatted })
+                                                                            : tn(heldCredit / 100, 'Pausing for the season holds your credit line at {n} beans for up to 90 days and pauses active listings so members cannot buy. Any collaborator can resume at any time.', 'Pausing for the season holds your credit line at {n} beans for up to 90 days and pauses active listings so members cannot buy. Any collaborator can resume at any time.', { n: formatHundredths(heldCredit) }))
                                                                         : (pauseDateFormatted
-                                                                            ? tn(heldCredit, 'Pausing for the season holds your credit floor at {n} beans until {date} and pauses active listings so members cannot buy. Any keeper can resume at any time.', 'Pausing for the season holds your credit floor at {n} beans until {date} and pauses active listings so members cannot buy. Any keeper can resume at any time.', { date: pauseDateFormatted })
-                                                                            : tn(heldCredit, 'Pausing for the season holds your credit floor at {n} beans for up to 90 days and pauses active listings so members cannot buy. Any keeper can resume at any time.', 'Pausing for the season holds your credit floor at {n} beans for up to 90 days and pauses active listings so members cannot buy. Any keeper can resume at any time.'))}
+                                                                            ? tn(heldCredit / 100, 'Pausing for the season holds your credit line at {n} beans until {date} and pauses active listings so members cannot buy. Any keeper can resume at any time.', 'Pausing for the season holds your credit line at {n} beans until {date} and pauses active listings so members cannot buy. Any keeper can resume at any time.', { n: formatHundredths(heldCredit), date: pauseDateFormatted })
+                                                                            : tn(heldCredit / 100, 'Pausing for the season holds your credit line at {n} beans for up to 90 days and pauses active listings so members cannot buy. Any keeper can resume at any time.', 'Pausing for the season holds your credit line at {n} beans for up to 90 days and pauses active listings so members cannot buy. Any keeper can resume at any time.', { n: formatHundredths(heldCredit) }))}
                                                                 </p>
                                                                 <div className="flex gap-2 pt-1">
                                                                     <button
@@ -1679,7 +1731,7 @@ export function TreasuryDetailPage({ identity, pubkey, onBack, onNavigatePost, i
                                                                     <span>{project ? t('Confirm Resume Project') : t('Confirm Resume Enterprise')}</span>
                                                                 </div>
                                                                 <p className="text-xs text-emerald-900 dark:text-emerald-200 leading-relaxed font-medium">
-                                                                    {t('Resuming reactivates all listings and restores the credit floor to normal daily calculation.')}
+                                                                    {t('Resuming reactivates all listings and restores the credit line to normal daily calculation.')}
                                                                 </p>
                                                                 <div className="flex gap-2 pt-1">
                                                                     <button
@@ -1710,15 +1762,15 @@ export function TreasuryDetailPage({ identity, pubkey, onBack, onNavigatePost, i
                                                                 </div>
                                                                 <p className="text-xs text-red-900 dark:text-red-200 leading-relaxed font-semibold">
                                                                     {project
-                                                                        ? tn(keeperCount, 'Winding up returns {amount} beans to the Commons, releases {n} collaborator, and closes {name} for good. Any collaborator can stop this for the next 7 days.', 'Winding up returns {amount} beans to the Commons, releases {n} collaborators, and closes {name} for good. Any collaborator can stop this for the next 7 days.', { amount: formatNumber(Math.max(0, balance), 2), name })
-                                                                        : tn(keeperCount, 'Winding up returns {amount} beans to the Commons, releases {n} keeper, and closes {name} for good. Any keeper can stop this for the next 7 days.', 'Winding up returns {amount} beans to the Commons, releases {n} keepers, and closes {name} for good. Any keeper can stop this for the next 7 days.', { amount: formatNumber(Math.max(0, balance), 2), name })}
+                                                                        ? tn(keeperCount, 'Winding up returns {amount} beans to the Commons, releases {n} collaborator, and closes {name} for good. Any collaborator can stop this for the next 7 days.', 'Winding up returns {amount} beans to the Commons, releases {n} collaborators, and closes {name} for good. Any collaborator can stop this for the next 7 days.', { amount: formatHundredths(Math.max(0, balance)), name })
+                                                                        : tn(keeperCount, 'Winding up returns {amount} beans to the Commons, releases {n} keeper, and closes {name} for good. Any keeper can stop this for the next 7 days.', 'Winding up returns {amount} beans to the Commons, releases {n} keepers, and closes {name} for good. Any keeper can stop this for the next 7 days.', { amount: formatHundredths(Math.max(0, balance)), name })}
                                                                 </p>
                                                                 {balance < 0 && (
                                                                     <p className="text-xs text-amber-700 dark:text-amber-400 font-bold">
                                                                         <span aria-hidden="true">⚠️ </span>
                                                                         {project
-                                                                            ? t('Cannot wind up a project in deficit ({amount} 🫘). Debt must be resolved or written off first.', { amount: formatNumber(balance) })
-                                                                            : t('Cannot wind up an enterprise in deficit ({amount} 🫘). Debt must be resolved or written off first.', { amount: formatNumber(balance) })}
+                                                                            ? t('Cannot wind up a project in deficit ({amount} 🫘). Debt must be resolved or written off first.', { amount: formatHundredths(balance) })
+                                                                            : t('Cannot wind up an enterprise in deficit ({amount} 🫘). Debt must be resolved or written off first.', { amount: formatHundredths(balance) })}
                                                                     </p>
                                                                 )}
                                                                 <div className="flex gap-2 pt-1">
@@ -1781,10 +1833,10 @@ export function TreasuryDetailPage({ identity, pubkey, onBack, onNavigatePost, i
                                                                     <span>{project ? t('Finalise Project Wind-Up') : t('Finalise Enterprise Wind-Up')}</span>
                                                                 </div>
                                                                 <p className="text-xs text-red-900 dark:text-red-200 leading-relaxed font-semibold">
-                                                                    {/* {n} is the amount, to the cent as before ("12.50"); the count only picks the form. */}
+                                                                    {/* {n} is the amount from whole hundredths ("12.50"); the count, in Beans, only picks the form. */}
                                                                     {project
-                                                                        ? tn(Math.max(0, balance), 'The 7-day grace period has elapsed. Finalising sweeps {n} beans to the Commons, releases all collaborators, and closes {name} for good.', 'The 7-day grace period has elapsed. Finalising sweeps {n} beans to the Commons, releases all collaborators, and closes {name} for good.', { n: formatNumber(Math.max(0, balance), 2), name })
-                                                                        : tn(Math.max(0, balance), 'The 7-day grace period has elapsed. Finalising sweeps {n} beans to the Commons, releases all keepers, and closes {name} for good.', 'The 7-day grace period has elapsed. Finalising sweeps {n} beans to the Commons, releases all keepers, and closes {name} for good.', { n: formatNumber(Math.max(0, balance), 2), name })}
+                                                                        ? tn(Math.max(0, balance) / 100, 'The 7-day grace period has elapsed. Finalising sweeps {n} beans to the Commons, releases all collaborators, and closes {name} for good.', 'The 7-day grace period has elapsed. Finalising sweeps {n} beans to the Commons, releases all collaborators, and closes {name} for good.', { n: formatHundredths(Math.max(0, balance)), name })
+                                                                        : tn(Math.max(0, balance) / 100, 'The 7-day grace period has elapsed. Finalising sweeps {n} beans to the Commons, releases all keepers, and closes {name} for good.', 'The 7-day grace period has elapsed. Finalising sweeps {n} beans to the Commons, releases all keepers, and closes {name} for good.', { n: formatHundredths(Math.max(0, balance)), name })}
                                                                 </p>
                                                                 <div className="flex gap-2 pt-1">
                                                                     <button
@@ -1873,7 +1925,7 @@ export function TreasuryDetailPage({ identity, pubkey, onBack, onNavigatePost, i
                                 {/* The keepers' votes (DESIGN-group-decisions S2): drawn only for those the node answers */}
                                 {!isEffectivePreview && isKeeperOfThis && (
                                     <EnterpriseDecisions treasuryKey={pubkey} myPubkey={myPubkey} keepers={keeperList} balance={balance}
-                                        earnedSurplus={typeof detail?.earnedSurplus === 'number' ? detail.earnedSurplus : null} lifecycle={detail?.lifecycle} />
+                                        earnedSurplus={typeof detail?.earnedSurplus_c === 'number' ? detail.earnedSurplus_c : null} lifecycle={detail?.lifecycle} />
                                 )}
 
                                 {/* Lead Succession Panel (when lead has no activity for 30+ days) */}
@@ -2063,6 +2115,12 @@ export function TreasuryDetailPage({ identity, pubkey, onBack, onNavigatePost, i
                                     <EnterpriseFeatured treasury={pubkey} shopId={typeof detail?.shop?.id === 'string' ? detail.shop.id : null} listings={ownListings}
                                         onShopOpened={() => load(true)} onReadAgain={readListings} onFeatured={featuredHere} />
                                 )}
+                                {/* The "Beans accepted here" signs for its window or stall: its keepers' (components/BeansSignButtons.tsx). */}
+                                {!isEffectivePreview && faceOpen && isKeeperOfThis && (
+                                    <div className="bg-white dark:bg-nature-900 border border-nature-200 dark:border-nature-800 rounded-2xl p-5 shadow-sm">
+                                        <BeansSignButtons />
+                                    </div>
+                                )}
                             </div>
                         ) : (
                             <div {...(canManage ? { role: 'tabpanel', id: 'enterprise-panel-page', 'aria-labelledby': 'enterprise-tab-page' } : {})} className="space-y-6">
@@ -2125,8 +2183,8 @@ export function TreasuryDetailPage({ identity, pubkey, onBack, onNavigatePost, i
                                         </div>
                                         <p className="text-sm sm:text-base font-bold text-amber-900 dark:text-amber-100 leading-snug">
                                             {pauseDateFormatted
-                                                ? tn(heldCredit, 'Paused for the season. Credit held at {n} beans until {date}.', 'Paused for the season. Credit held at {n} beans until {date}.', { date: pauseDateFormatted })
-                                                : tn(heldCredit, 'Paused for the season. Credit held at {n} beans.', 'Paused for the season. Credit held at {n} beans.')}
+                                                ? tn(heldCredit / 100, 'Paused for the season. Credit held at {n} beans until {date}.', 'Paused for the season. Credit held at {n} beans until {date}.', { n: formatHundredths(heldCredit), date: pauseDateFormatted })
+                                                : tn(heldCredit / 100, 'Paused for the season. Credit held at {n} beans.', 'Paused for the season. Credit held at {n} beans.', { n: formatHundredths(heldCredit) })}
                                         </p>
                                         <p className="text-xs text-amber-800 dark:text-amber-300">
                                             {t('Listings are paused and cannot be bought right now.')}
@@ -2136,8 +2194,8 @@ export function TreasuryDetailPage({ identity, pubkey, onBack, onNavigatePost, i
                                                 <span aria-hidden="true">⚠️</span>
                                                 {/* The node's own warning is shown as it sent it (slice S4). */}
                                                 <span>{detail.pauseWarning || (detail.pauseDaysRemaining === 0
-                                                    ? t('Pause credit floor snapshot has expired')
-                                                    : tn(detail.pauseDaysRemaining, 'Pause credit floor snapshot expires in {n} day', 'Pause credit floor snapshot expires in {n} days'))}</span>
+                                                    ? t('The credit line held for the pause has ended')
+                                                    : tn(detail.pauseDaysRemaining, 'The credit line held for the pause ends in {n} day', 'The credit line held for the pause ends in {n} days'))}</span>
                                             </div>
                                         )}
                                     </div>
@@ -2201,16 +2259,16 @@ export function TreasuryDetailPage({ identity, pubkey, onBack, onNavigatePost, i
                                 <ShopfrontKeepers keepers={shopfrontKeepers} project={project} onOpen={!isEffectivePreview && onOpenProfile ? onOpenProfile : undefined} />
 
                                 {/* Funding Progress (for Bounded Enterprises with a goal) */}
-                                {detail.goalAmount != null && detail.goalAmount > 0 && (() => {
-                                    const current = detail.currentAmount != null ? detail.currentAmount : Math.max(0, balance);
-                                    const goal = detail.goalAmount;
+                                {detail.goalAmount_c != null && detail.goalAmount_c > 0 && (() => {
+                                    const current = detail.currentAmount_c != null ? detail.currentAmount_c : Math.max(0, balance);
+                                    const goal = detail.goalAmount_c;
                                     const progress = Math.min(100, (current / goal) * 100);
                                     const isFunded = current >= goal || detail.status === 'funded' || detail.status === 'completed';
                                     const daysRemaining = getDaysRemaining(detail.deadlineAt);
                                     // The node takes a pledge only while the enterprise is active: otherwise a sentence, not a box.
                                     const pledgesClosed = pledgeClosedLine(detail.status, detail.lifecycle, detail.deadlineAt);
                                     // What happens to the backers' Beans if the goal isn't reached, and once they have gone back, that they did.
-                                    const returnLine = pledgeReturnLine({ ...detail, currentAmount: current });
+                                    const returnLine = pledgeReturnLine({ ...detail, currentAmount_c: current });
                                     const wentBack = !!returnLine && !!detail.pledgesReturnedAt;
 
                                     return (
@@ -2224,8 +2282,8 @@ export function TreasuryDetailPage({ identity, pubkey, onBack, onNavigatePost, i
                                                         <Sentence
                                                             text={t('{amount} 🫘 {raised}')}
                                                             parts={{
-                                                                amount: formatNumber(current),
-                                                                raised: <span className="text-xs font-semibold text-nature-500 dark:text-nature-400">{t('raised of {goal} 🫘 goal', { goal: formatNumber(goal) })}</span>,
+                                                                amount: formatHundredths(current),
+                                                                raised: <span className="text-xs font-semibold text-nature-500 dark:text-nature-400">{t('raised of {goal} 🫘 goal', { goal: formatHundredths(goal) })}</span>,
                                                             }}
                                                         />
                                                     </div>
@@ -2352,6 +2410,21 @@ export function TreasuryDetailPage({ identity, pubkey, onBack, onNavigatePost, i
                                     <ShopfrontMessage label={messageLabel(leadKeeper.callsign, project ? 'project' : 'enterprise')} onClick={() => onMessage(leadKeeper.publicKey)} />
                                 )}
 
+                                {/* Send Beans (stall slice 3): the member's own Send, this enterprise already chosen. A keeper of it too. */}
+                                {!!onSendBeans && enterpriseSendOffered({
+                                    signedIn: !!identity, memberView: viewerIsMember && readsAsMember(detail), beansLive: true,
+                                    sample: isEffectivePreview, enterprise: detail, me: myPubkey,
+                                }) && (
+                                    <button
+                                        type="button"
+                                        data-testid="enterprise-send-beans"
+                                        onClick={() => onSendBeans(pubkey)}
+                                        className="w-full min-h-[48px] px-4 py-2.5 rounded-xl bg-white dark:bg-nature-900 border-2 border-bp-commit-fill text-nature-900 dark:text-white font-extrabold text-base shadow-sm transition-colors break-words cursor-pointer hover:bg-nature-50 dark:hover:bg-nature-800"
+                                    >
+                                        {t('Send Beans')}
+                                    </button>
+                                )}
+
                                 {feedbackAt('join') && feedbackAlert}
 
                                 {/* Ask to Join as a Keeper (for non-keepers when enterprise is not completed) */}
@@ -2364,8 +2437,8 @@ export function TreasuryDetailPage({ identity, pubkey, onBack, onNavigatePost, i
                                             </div>
                                             <p className="text-xs text-nature-600 dark:text-nature-400 mt-1 leading-relaxed">
                                                 {project
-                                                    ? t('Help run this project. You can back it with your earned trading standing to expand its credit floor.')
-                                                    : t('Help run this enterprise. You can back it with your earned trading standing to expand its credit floor.')}
+                                                    ? t('Help run this project. You can back it with your earned trading standing to expand its credit line.')
+                                                    : t('Help run this enterprise. You can back it with your earned trading standing to expand its credit line.')}
                                             </p>
                                         </div>
                                         <LocalCommunityAction feature="enterprises" label={project ? t('Join as collaborator') : t('Join as keeper')} className="w-full" {...ways} />
@@ -2383,7 +2456,7 @@ export function TreasuryDetailPage({ identity, pubkey, onBack, onNavigatePost, i
                                                         text={project
                                                             ? t('You asked to join this project with {amount} of backing standing. Waiting for the leader.')
                                                             : t('You asked to join this enterprise with {amount} of backing standing. Waiting for the lead keeper.')}
-                                                        parts={{ amount: <strong className="font-bold text-emerald-700 dark:text-emerald-300">{formatNumber(myPendingRequest.pledgedBacking)} 🫘</strong> }}
+                                                        parts={{ amount: <strong className="font-bold text-emerald-700 dark:text-emerald-300">{formatHundredths(myPendingRequest.pledgedBacking)} 🫘</strong> }}
                                                     />
                                                 )}
                                             </p>
@@ -2397,8 +2470,8 @@ export function TreasuryDetailPage({ identity, pubkey, onBack, onNavigatePost, i
                                                 </div>
                                                 <p className="text-xs text-nature-600 dark:text-nature-400 mt-1 leading-relaxed">
                                                     {project
-                                                        ? t('Help run this project. You can back it with your earned trading standing to expand its credit floor.')
-                                                        : t('Help run this enterprise. You can back it with your earned trading standing to expand its credit floor.')}
+                                                        ? t('Help run this project. You can back it with your earned trading standing to expand its credit line.')
+                                                        : t('Help run this enterprise. You can back it with your earned trading standing to expand its credit line.')}
                                                 </p>
                                             </div>
 
@@ -2406,20 +2479,21 @@ export function TreasuryDetailPage({ identity, pubkey, onBack, onNavigatePost, i
                                                 <div className="space-y-2">
                                                     <label htmlFor="join-backing-input" className="block text-xs font-bold text-nature-800 dark:text-nature-200">
                                                         {project
-                                                            ? t('Back this project with your standing: 0 … {n}', { n: availableToBack })
-                                                            : t('Back this enterprise with your standing: 0 … {n}', { n: availableToBack })}
+                                                            ? t('Back this project with your standing: 0 … {n}', { n: formatHundredths(availableToBack) })
+                                                            : t('Back this enterprise with your standing: 0 … {n}', { n: formatHundredths(availableToBack) })}
                                                     </label>
                                                     <div className="flex items-center gap-3">
+                                                        {/* Typed in whole Beans; the pledge is kept, shown and sent as whole hundredths (pledgedBacking_c). */}
                                                         <input
                                                             id="join-backing-input"
                                                             type="number"
                                                             min={0}
-                                                            max={availableToBack}
+                                                            max={Math.floor(availableToBack / 100)}
                                                             step={1}
-                                                            value={joinBackingPledge}
+                                                            value={joinBackingPledge / 100}
                                                             onChange={(e) => {
-                                                                const raw = Math.floor(Number(e.target.value) || 0);
-                                                                const val = Math.max(0, Math.min(availableToBack, raw));
+                                                                const beans = Math.floor(Number(e.target.value) || 0);
+                                                                const val = Math.max(0, Math.min(availableToBack, beans * 100));
                                                                 setJoinBackingPledge(val);
                                                             }}
                                                             className="w-24 bg-nature-50 dark:bg-nature-800 border border-nature-300 dark:border-nature-700 rounded-xl px-3 py-2 text-sm font-bold text-nature-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-emerald-500"
@@ -2427,18 +2501,18 @@ export function TreasuryDetailPage({ identity, pubkey, onBack, onNavigatePost, i
                                                         <input
                                                             type="range"
                                                             aria-label={project
-                                                                ? t('Back this project with your standing: 0 to {n}', { n: availableToBack })
-                                                                : t('Back this enterprise with your standing: 0 to {n}', { n: availableToBack })}
+                                                                ? t('Back this project with your standing: 0 to {n}', { n: formatHundredths(availableToBack) })
+                                                                : t('Back this enterprise with your standing: 0 to {n}', { n: formatHundredths(availableToBack) })}
                                                             min={0}
                                                             max={availableToBack}
-                                                            step={1}
+                                                            step={100}
                                                             value={joinBackingPledge}
                                                             onChange={(e) => setJoinBackingPledge(Number(e.target.value))}
                                                             disabled={availableToBack === 0}
                                                             className="flex-1 accent-emerald-600 disabled:opacity-40"
                                                         />
                                                         <span className="text-xs font-extrabold text-nature-700 dark:text-nature-300 w-16 text-right">
-                                                            {formatNumber(joinBackingPledge)} 🫘
+                                                            {formatHundredths(joinBackingPledge)} 🫘
                                                         </span>
                                                     </div>
                                                     <p className="text-[11px] text-nature-500 dark:text-nature-400">
@@ -2464,14 +2538,14 @@ export function TreasuryDetailPage({ identity, pubkey, onBack, onNavigatePost, i
 
                                 {/* The money in one line, and today's figures, the keepers' backing and its ledger behind "Money and backing" (round 3
                                     §0 row 9): public to every member as the Commons design says. Open from the start in a preview, which shows everything. */}
-                                <ShopfrontMoney line={moneyLine(balance, Number(detail.creditLine ?? 0))} initiallyOpen={isEffectivePreview}>
+                                <ShopfrontMoney line={moneyLine(balance, Number(detail.creditLine_c ?? 0))} initiallyOpen={isEffectivePreview}>
                                     {/* Balance Card */}
                                     <div className="bg-white dark:bg-nature-900 border border-nature-200 dark:border-nature-800 rounded-2xl p-6 shadow-sm">
                                         <div className="text-xs font-bold uppercase tracking-wider text-nature-500 dark:text-nature-400">
                                             {project ? t('Project Balance') : t('Enterprise Balance')}
                                         </div>
                                         <div className={`text-4xl font-black mt-2 ${balance < 0 ? 'text-amber-500 dark:text-amber-400' : 'text-emerald-600 dark:text-emerald-400'}`}>
-                                            {formatNumber(balance)} 🫘
+                                            {formatHundredths(balance)} 🫘
                                         </div>
 
                                         {balance < 0 && (
@@ -2481,8 +2555,8 @@ export function TreasuryDetailPage({ identity, pubkey, onBack, onNavigatePost, i
                                                 className="mt-3 p-3 rounded-xl bg-amber-50 dark:bg-amber-950/30 border border-amber-300 dark:border-amber-800 text-amber-800 dark:text-amber-300 text-xs font-semibold leading-relaxed"
                                             >
                                                 {project
-                                                    ? t('⚠️ In Deficit: This project is currently in deficit ({amount} 🫘). Credit buys inputs and supplies, but collaborators can only be paid from profit. Collaborators cannot be paid while the project is in deficit.', { amount: formatNumber(balance) })
-                                                    : t('⚠️ In Deficit: This enterprise is currently in deficit ({amount} 🫘). Credit buys inputs and supplies, but keepers can only be paid from profit. Keepers cannot be paid while the enterprise is in deficit.', { amount: formatNumber(balance) })}
+                                                    ? t('⚠️ In Deficit: This project is currently in deficit ({amount} 🫘). Credit buys inputs and supplies, but collaborators can only be paid from profit. Collaborators cannot be paid while the project is in deficit.', { amount: formatHundredths(balance) })
+                                                    : t('⚠️ In Deficit: This enterprise is currently in deficit ({amount} 🫘). Credit buys inputs and supplies, but keepers can only be paid from profit. Keepers cannot be paid while the enterprise is in deficit.', { amount: formatHundredths(balance) })}
                                             </div>
                                         )}
 
@@ -2494,7 +2568,7 @@ export function TreasuryDetailPage({ identity, pubkey, onBack, onNavigatePost, i
                                                     {t('Credit Line')}
                                                 </div>
                                                 <div className="text-lg font-extrabold text-nature-900 dark:text-white mt-1">
-                                                    {formatNumber(detail.creditLine ?? 0)} 🫘
+                                                    {formatHundredths(detail.creditLine_c ?? 0)} 🫘
                                                 </div>
                                             </div>
                                             <div className="bg-nature-50 dark:bg-nature-800/50 rounded-xl p-3 border border-nature-200/60 dark:border-nature-700/50">
@@ -2510,7 +2584,7 @@ export function TreasuryDetailPage({ identity, pubkey, onBack, onNavigatePost, i
                                                     {t('Earned Surplus')}
                                                 </div>
                                                 <div className="text-lg font-extrabold text-nature-900 dark:text-white mt-1">
-                                                    {formatNumber(detail.earnedSurplus ?? 0)} 🫘
+                                                    {formatHundredths(detail.earnedSurplus_c ?? 0)} 🫘
                                                 </div>
                                             </div>
                                             <div className="bg-nature-50 dark:bg-nature-800/50 rounded-xl p-3 border border-nature-200/60 dark:border-nature-700/50">
@@ -2518,7 +2592,7 @@ export function TreasuryDetailPage({ identity, pubkey, onBack, onNavigatePost, i
                                                     {t('Capital Ceiling')}
                                                 </div>
                                                 <div className="text-lg font-extrabold text-nature-900 dark:text-white mt-1">
-                                                    {detail.workingCapitalCeiling != null ? `${formatNumber(detail.workingCapitalCeiling)} 🫘` : t('Uncapped')}
+                                                    {detail.workingCapitalCeiling_c != null ? `${formatHundredths(detail.workingCapitalCeiling_c)} 🫘` : t('Uncapped')}
                                                 </div>
                                             </div>
                                         </div>
@@ -2530,7 +2604,7 @@ export function TreasuryDetailPage({ identity, pubkey, onBack, onNavigatePost, i
                                                         {t('Pending Wage Claims ({n})', { n: pendingClaims.length })}
                                                     </span>
                                                     <span className="font-black text-amber-500 dark:text-amber-400 text-sm">
-                                                        {formatNumber(pendingClaimsTotal)} 🫘
+                                                        {formatHundredths(pendingClaimsTotal)} 🫘
                                                     </span>
                                                 </div>
                                                 <p className="text-xs text-nature-500 dark:text-nature-300 mt-1 leading-relaxed">
@@ -2550,7 +2624,7 @@ export function TreasuryDetailPage({ identity, pubkey, onBack, onNavigatePost, i
                                             </h3>
                                             {shopfrontKeepers.filter((k) => k.backing > 0).map((k) => (
                                                 <p key={k.publicKey} className="m-0 text-sm text-nature-800 dark:text-nature-200 break-words">
-                                                    {t('{name} · {amount} 🫘', { name: k.callsign, amount: formatNumber(k.backing) }, "a keeper's backing")}
+                                                    {t('{name} · {amount} 🫘', { name: k.callsign, amount: formatHundredths(k.backing) }, "a keeper's backing")}
                                                 </p>
                                             ))}
                                         </div>
@@ -2595,7 +2669,7 @@ export function TreasuryDetailPage({ identity, pubkey, onBack, onNavigatePost, i
                                                     {t('Came in')}
                                                 </div>
                                                 <div className="text-lg font-black text-emerald-700 dark:text-emerald-400 mt-1">
-                                                    +{formatNumber(ledgerData?.summary?.totalIncome ?? 0, 2)} 🫘
+                                                    +{formatHundredths(ledgerData?.summary?.totalIncome ?? 0)} 🫘
                                                 </div>
                                             </div>
                                             <div className="bg-amber-50/70 dark:bg-amber-950/30 rounded-xl p-3 border border-amber-200/60 dark:border-amber-800/40">
@@ -2603,7 +2677,7 @@ export function TreasuryDetailPage({ identity, pubkey, onBack, onNavigatePost, i
                                                     {t('Went out')}
                                                 </div>
                                                 <div className="text-lg font-black text-amber-700 dark:text-amber-400 mt-1">
-                                                    {ledgerData?.summary?.totalSpend ? `-${formatNumber(ledgerData.summary.totalSpend, 2)}` : formatNumber(0, 2)} 🫘
+                                                    {ledgerData?.summary?.totalSpend ? `−${formatHundredths(ledgerData.summary.totalSpend)}` : formatHundredths(0)} 🫘
                                                 </div>
                                             </div>
                                             <div className="col-span-2 sm:col-span-1 bg-nature-50 dark:bg-nature-800/50 rounded-xl p-3 border border-nature-200/60 dark:border-nature-700/50">
@@ -2616,7 +2690,7 @@ export function TreasuryDetailPage({ identity, pubkey, onBack, onNavigatePost, i
                                                         : 'text-amber-600 dark:text-amber-400'
                                                 }`}>
                                                     {(ledgerData?.summary?.netChange ?? 0) >= 0 ? '+' : ''}
-                                                    {formatNumber(ledgerData?.summary?.netChange ?? 0, 2)} 🫘
+                                                    {formatHundredths(ledgerData?.summary?.netChange ?? 0)} 🫘
                                                 </div>
                                             </div>
                                         </div>
@@ -2624,7 +2698,7 @@ export function TreasuryDetailPage({ identity, pubkey, onBack, onNavigatePost, i
                                             // The node counts "came in" before the community fee, while net change is what the
                                             // balance actually moved, so without this the three numbers do not add up.
                                             <p className="text-[11px] text-nature-500 dark:text-nature-400 -mt-1" data-testid="ledger-fee-note">
-                                                {t('Came in is before fees: {amount} 🫘 in fees came off it.', { amount: formatNumber(ledgerFees, 2) })}
+                                                {t('Came in is before fees: {amount} 🫘 in fees came off it.', { amount: formatHundredths(ledgerFees) })}
                                             </p>
                                         )}
 
@@ -2681,13 +2755,13 @@ export function TreasuryDetailPage({ identity, pubkey, onBack, onNavigatePost, i
                                                                         {entry.counterpartyName || t('Member')}
                                                                     </td>
                                                                     <td className={`${entry.direction === 'income' ? 'order-2' : 'hidden'} sm:order-none sm:table-cell sm:py-2.5 sm:px-3 text-right font-bold text-emerald-600 dark:text-emerald-400 whitespace-nowrap`}>
-                                                                        {entry.direction === 'income' ? `+${formatNumber(entry.amount, 2)} 🫘` : <span className="text-nature-300 dark:text-nature-300 font-normal">—</span>}
+                                                                        {entry.direction === 'income' ? `+${formatHundredths(entry.amount_c)} 🫘` : <span className="text-nature-300 dark:text-nature-300 font-normal">—</span>}
                                                                     </td>
                                                                     <td className={`${entry.direction === 'spend' ? 'order-2' : 'hidden'} sm:order-none sm:table-cell sm:py-2.5 sm:px-3 text-right font-bold text-amber-600 dark:text-amber-400 whitespace-nowrap`}>
-                                                                        {entry.direction === 'spend' ? `-${formatNumber(entry.amount, 2)} 🫘` : <span className="text-nature-300 dark:text-nature-300 font-normal">—</span>}
+                                                                        {entry.direction === 'spend' ? `−${formatHundredths(entry.amount_c)} 🫘` : <span className="text-nature-300 dark:text-nature-300 font-normal">—</span>}
                                                                     </td>
                                                                     <td className="order-4 text-[11px] sm:text-xs sm:order-none sm:py-2.5 sm:pl-3 text-right font-extrabold text-nature-900 dark:text-white whitespace-nowrap">
-                                                                        <span className="sm:hidden font-semibold text-nature-500 dark:text-nature-300">{t('bal', undefined, 'running balance, short')} </span>{formatNumber(entry.runningBalance, 2)} 🫘
+                                                                        <span className="sm:hidden font-semibold text-nature-500 dark:text-nature-300">{t('bal', undefined, 'running balance, short')} </span>{formatHundredths(entry.runningBalance)} 🫘
                                                                     </td>
                                                                 </tr>
                                                             ))}
@@ -2695,8 +2769,8 @@ export function TreasuryDetailPage({ identity, pubkey, onBack, onNavigatePost, i
                                                     </table>
                                                 </div>
                                                 <div className="pt-2 border-t border-nature-100 dark:border-nature-800 flex flex-wrap items-center justify-between gap-x-3 text-[11px] text-nature-500 dark:text-nature-400">
-                                                    <span><Sentence text={t('Starting balance: {amount}')} parts={{ amount: <strong className="text-nature-700 dark:text-nature-300">{formatNumber(ledgerData.summary.startingBalance, 2)} 🫘</strong> }} /></span>
-                                                    <span><Sentence text={t('Ending balance: {amount}')} parts={{ amount: <strong className="text-nature-700 dark:text-nature-300">{formatNumber(ledgerData.summary.endingBalance, 2)} 🫘</strong> }} /></span>
+                                                    <span><Sentence text={t('Starting balance: {amount}')} parts={{ amount: <strong className="text-nature-700 dark:text-nature-300">{formatHundredths(ledgerData.summary.startingBalance)} 🫘</strong> }} /></span>
+                                                    <span><Sentence text={t('Ending balance: {amount}')} parts={{ amount: <strong className="text-nature-700 dark:text-nature-300">{formatHundredths(ledgerData.summary.endingBalance)} 🫘</strong> }} /></span>
                                                 </div>
                                             </div>
                                         )}
@@ -2707,7 +2781,7 @@ export function TreasuryDetailPage({ identity, pubkey, onBack, onNavigatePost, i
                                 {/* The keepers' votes (DESIGN-group-decisions S2): drawn only for those the node answers */}
                                 {!isEffectivePreview && !canManage && (
                                     <EnterpriseDecisions treasuryKey={pubkey} myPubkey={myPubkey} keepers={keeperList} balance={balance}
-                                        earnedSurplus={typeof detail?.earnedSurplus === 'number' ? detail.earnedSurplus : null} lifecycle={detail?.lifecycle} />
+                                        earnedSurplus={typeof detail?.earnedSurplus_c === 'number' ? detail.earnedSurplus_c : null} lifecycle={detail?.lifecycle} />
                                 )}
 
                                 {/* Recent Activity Flow */}
@@ -2732,7 +2806,7 @@ export function TreasuryDetailPage({ identity, pubkey, onBack, onNavigatePost, i
                                                             </div>
                                                         </div>
                                                         <div className={`font-black text-sm shrink-0 ${isOut ? 'text-amber-500' : 'text-emerald-500 dark:text-emerald-400'}`}>
-                                                            {isOut ? '-' : '+'}{formatNumber(Number(tx.amount))} 🫘
+                                                            {isOut ? '−' : '+'}{formatHundredths(tx.amount_c)} 🫘
                                                         </div>
                                                     </div>
                                                 );
@@ -2913,7 +2987,7 @@ export function TreasuryDetailPage({ identity, pubkey, onBack, onNavigatePost, i
                         aria-modal="true"
                         aria-labelledby="post-modal-title"
                         onClick={(e) => e.stopPropagation()}
-                        className="bg-white dark:bg-nature-900 border border-nature-200 dark:border-nature-800 rounded-2xl p-6 w-full max-w-md shadow-xl space-y-4 animate-in zoom-in-95 duration-200"
+                        className="bg-white dark:bg-nature-900 border border-nature-200 dark:border-nature-800 rounded-2xl p-6 w-full max-w-md max-h-[90vh] overflow-y-auto shadow-xl space-y-4 animate-in zoom-in-95 duration-200"
                     >
                         <div className="flex justify-between items-center">
                             <h2 id="post-modal-title" className="text-lg font-black text-nature-900 dark:text-white">
@@ -2974,12 +3048,27 @@ export function TreasuryDetailPage({ identity, pubkey, onBack, onNavigatePost, i
                                         {t('Price Type')}
                                     </label>
                                     <select
-                                        value={postPriceType}
-                                        onChange={(e) => setPostPriceType(e.target.value)}
+                                        value={postUnit}
+                                        onChange={(e) => {
+                                            const next = e.target.value;
+                                            // Total -> Each, as on the member's form: the figure typed as the Total moves to "Or all of them for",
+                                            // and the price for one is emptied and focused (core carryTotalToEach).
+                                            if (next === 'each' && postUnit === 'fixed') {
+                                                const moved = carryTotalToEach({ price: postCredits, count: postItemCount, lot: postItemLot });
+                                                if (moved.price !== postCredits) {
+                                                    setPostCredits(moved.price);
+                                                    setPostItemLot(moved.lot);
+                                                    setTimeout(() => postPriceRef.current?.focus(), 0);
+                                                }
+                                            }
+                                            setPostItemRefusal(null);
+                                            setPostPriceType(next);
+                                        }}
                                         className="w-full bg-nature-50 dark:bg-nature-800 border border-nature-200 dark:border-nature-700 rounded-xl px-3 py-2 text-sm text-nature-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-emerald-500"
                                     >
-                                        <option value="fixed">{t('Fixed Total')}</option>
-                                        <option value="hourly">{t('Hourly (/hr)')}</option>
+                                        {offeredPostUnits.map((unit) => (
+                                            <option key={unit} value={unit}>{unit === 'each' ? perItemLines.unitEach() : t(ENTERPRISE_PRICE_TYPE_LABEL[unit])}</option>
+                                        ))}
                                     </select>
                                 </div>
                             </div>
@@ -2998,11 +3087,13 @@ export function TreasuryDetailPage({ identity, pubkey, onBack, onNavigatePost, i
                             </div>
 
                             <div>
-                                <label className="block text-xs font-bold text-nature-600 dark:text-nature-400 uppercase tracking-wider mb-1">
-                                    {t('Credits (🫘 Beans)')}
+                                <label htmlFor="treasury-post-price" className="block text-xs font-bold text-nature-600 dark:text-nature-400 uppercase tracking-wider mb-1">
+                                    {eachChosen ? upperCase(perItemLines.priceForOne()) : t('Credits (🫘 Beans)')}
                                 </label>
                                 {/* Text, not type="number": a number box reads "12,5" by the browser's language, not the member's (#2202). */}
                                 <input
+                                    id="treasury-post-price"
+                                    ref={postPriceRef}
                                     type="text"
                                     inputMode="decimal"
                                     required
@@ -3011,6 +3102,15 @@ export function TreasuryDetailPage({ identity, pubkey, onBack, onNavigatePost, i
                                     onChange={(e) => setPostCredits(e.target.value)}
                                     className="w-full bg-nature-50 dark:bg-nature-800 border border-nature-200 dark:border-nature-700 rounded-xl px-3 py-2 text-sm text-nature-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-emerald-500"
                                 />
+                                {/* Each: how many, and the optional price for all of them, with their live line (core per-item-form) */}
+                                {eachChosen && (
+                                    <PerItemFields
+                                        text={{ price: postCredits, count: postItemCount, lot: postItemLot }}
+                                        onCount={(v) => { setPostItemCount(v); setPostItemRefusal(null); }}
+                                        onLot={(v) => { setPostItemLot(v); setPostItemRefusal(null); }}
+                                        refusal={postItemRefusal}
+                                    />
+                                )}
                             </div>
 
                             <div>
@@ -3029,7 +3129,8 @@ export function TreasuryDetailPage({ identity, pubkey, onBack, onNavigatePost, i
                             <PostPhotoPicker photos={postPhotos} onChange={setPostPhotos}
                                 label={t('Photos ({n}/{max})', { n: postPhotos.length, max: MAX_POST_PHOTOS })} />
 
-                            {postModalMode === 'offer' && (
+                            {/* Recurring: not on Each, where the count takes its place. */}
+                            {postModalMode === 'offer' && !eachChosen && (
                                 <label className="flex items-center gap-2 cursor-pointer pt-1">
                                     <input
                                         type="checkbox"

@@ -23,15 +23,13 @@
  * theirs is left alone for {@link NOT_THEIRS_WAIT_MS}. Each request is signed by the member's key for that community's own
  * host, carries nothing of any other community, and no community is told of another.
  *
- * A community its saved row records as from before bound signatures is not asked: it has no such route, and a signature in
- * the old format names no host, so a hostile node could replay it elsewhere (request-signing-version.ts). That goes by the
- * saved row alone. A saved community with no format on record, whose info can't be read, can answer a round
- * 403 `Invalid cryptographic signature` and get one old-format signature back (node-request-signing.ts
- * `signedAgainForOldNode`), as from any signed request to a community the phone keeps. It happens at most once for a host:
- * the old format then stands on its saved row, and the rounds stop asking it.
+ * A community whose server is older than this app talks to is not asked: the phone sends it nothing but its health read
+ * (utils/node-version-gate.ts), so its round is refused before it leaves the phone and counts as no answer.
  *
  * **What the phone does with an answer.** Its `unread` is that community's number on the BeanPool sheet (notice-counts.ts).
- * `requests` is not looked at: a message request makes no badge and no alert until it is accepted (Marty, 1 Nov).
+ * `requests` is kept beside it (notice-counts.ts `readNoticeRequests`) for Chat's Message requests row alone, its count and
+ * an "In {community}" card in its list (Marty, 19 Nov 2026; utils/requests-elsewhere.ts): it is in no number, no badge and
+ * no notice, as a message request makes no alert until it is accepted (Marty, 1 Nov).
  *
  * **Its own notice, where no push can have said it** (R5). A rise in `alerts` posts one notice, written down before it is
  * posted so it is never posted twice: "You have new messages in {community}", in the phone's own words, with the name the
@@ -53,7 +51,7 @@
  * its push's badge, and asks nothing, unless no push of its community can reach it: then, with the app closed, a round is all
  * that tells it.
  */
-import { PUSH_NOTICE_TITLE, REQUEST_SIGNING_VERSION, t, type UnreadAnswer } from '@beanpool/core';
+import { PUSH_NOTICE_TITLE, t, type UnreadAnswer } from '@beanpool/core';
 import { communityName } from './community-name';
 import type { BeanPoolIdentity } from './identity';
 import { dropCounts, noteServerUnread, noticeCountsSum } from './notice-counts';
@@ -102,6 +100,11 @@ export interface RoundDeps {
     timeoutMs?: number;
     /** A deadline shared with others (sync-notices.ts `postAllNoticesFromSync`). */
     signal?: AbortSignal;
+    /**
+     * Each answer a community gave in full (its body), as it lands: the private contacts sync reads the number of the
+     * member's copy kept there from it (contacts-sync.ts `contactsHeard`), with no request of its own. Never awaited.
+     */
+    heard?: (community: string, body: unknown) => void;
 }
 
 interface RoundState {
@@ -155,7 +158,7 @@ function oneOfEach(communities: readonly string[]): string[] {
 }
 
 /** The phone's saved list as far as a round reads it, by address. */
-function savedRows(raw: string | null): { url?: unknown; alias?: unknown; requestSigning?: unknown }[] {
+function savedRows(raw: string | null): { url?: unknown; alias?: unknown }[] {
     try {
         const saved = JSON.parse(raw ?? '[]');
         return Array.isArray(saved) ? saved.filter((n) => n && typeof n === 'object') : [];
@@ -172,7 +175,7 @@ function savedName(saved: ReturnType<typeof savedRows>, community: string): stri
 }
 
 /** A count as a community's answer gave it, or null for anything that isn't a count. */
-function countIn(body: unknown, field: 'unread' | 'alerts'): number | null {
+function countIn(body: unknown, field: 'unread' | 'alerts' | 'requests'): number | null {
     const count = body && typeof body === 'object' ? (body as Partial<UnreadAnswer>)[field] : undefined;
     return typeof count === 'number' && Number.isSafeInteger(count) && count >= 0 ? count : null;
 }
@@ -186,12 +189,15 @@ function saysNotTheirs(answer: { status: number; body: unknown }): boolean {
  * What `community` says waits, with `alerts` standing at `unread` where a node too old to send it says nothing of them;
  * `'not-theirs'` where it says the account isn't theirs; null for no answer, or anything that isn't a count. Never throws.
  */
-async function countAt(community: string, account: Account, deps: RoundDeps, signal: AbortSignal): Promise<{ unread: number; alerts: number } | 'not-theirs' | null> {
+async function countAt(community: string, account: Account, deps: RoundDeps, signal: AbortSignal): Promise<{ unread: number; alerts: number; requests: number } | 'not-theirs' | null> {
     const answer = await signedAnswer(`${community}${UNREAD_PATH}`, account, deps.timeoutMs ?? SYNC_NOTICES_TIMEOUT_MS, signal);
     if (!answer) return null;
     if (saysNotTheirs(answer)) return 'not-theirs';
+    if (answer.ok && deps.heard) {
+        try { deps.heard(community, answer.body); } catch (e) { console.warn('[Notices] A round\'s answer was not passed on', e); }
+    }
     const unread = answer.ok ? countIn(answer.body, 'unread') : null;
-    return unread === null ? null : { unread, alerts: countIn(answer.body, 'alerts') ?? unread };
+    return unread === null ? null : { unread, alerts: countIn(answer.body, 'alerts') ?? unread, requests: countIn(answer.body, 'requests') ?? 0 };
 }
 
 /** The phone's own notice for a rise, unless it may not notify or that community's own push said so. True if one went out. */
@@ -232,7 +238,7 @@ async function askOne(community: string, account: Account, deps: RoundDeps, sign
         return false;
     }
     if (!count || !await stillForAlerts(deps.storage, community)) return false;
-    if (!await noteServerUnread(deps.storage, community, count.unread, count.alerts)) return false;
+    if (!await noteServerUnread(deps.storage, community, count.unread, count.alerts, count.requests)) return false;
     // Again before the notice: the switch can go off between the number and the telling.
     return await stillForAlerts(deps.storage, community) && tell(community, name, account, deps);
 }
@@ -299,21 +305,17 @@ async function round(deps: RoundDeps): Promise<number> {
     if (now >= state.at && now - state.at < UNREAD_ROUND_GAP_MS) return 0;
 
     const saved = savedRows(await storage.getItem(SAVED_NODES_STORE_KEY));
-    const oldSigning = (c: string) => {
-        const said = saved.find((n) => sameCommunity(n.url, c))?.requestSigning;
-        return typeof said === 'number' && said < REQUEST_SIGNING_VERSION;
-    };
     const forAlerts = await communitiesForAlerts(storage);
     const inUse = deps.closed ? anchor : null;
     // Whether the community in use has a part in the badge at all: alerts off there, or an account it says isn't theirs, is
-    // none. One with a part that is on old signing can't be asked: no number, and the badge stays as it was.
+    // none.
     const inBadge = inUse !== null && forAlerts.includes(inUse) && !(inUse in state.notTheirs);
-    const asksInUse = inBadge && !oldSigning(inUse) && (others.length > 0 || !await pushLandedAt(storage, inUse, account.publicKey));
+    const asksInUse = inBadge && (others.length > 0 || !await pushLandedAt(storage, inUse, account.publicKey));
     if (others.length === 0 && !asksInUse) return 0;
 
     await dropCounts(storage, others.filter((c) => !forAlerts.includes(c)));
     const turns = nextTurns(
-        oneOfEach(forAlerts.filter((c) => !sameCommunity(c, anchor) && !oldSigning(c) && !(c in state.notTheirs))),
+        oneOfEach(forAlerts.filter((c) => !sameCommunity(c, anchor) && !(c in state.notTheirs))),
         state.after,
         asksInUse ? UNREAD_ROUND_SIZE - 1 : UNREAD_ROUND_SIZE,
     );
@@ -387,10 +389,10 @@ export interface PhoneNotices {
  * A round while the app is open. A closed round still going finishes first: what it writes of the community in use must not
  * land after this forgets it. Throws only what `phone.mayNotify` throws.
  */
-export async function roundWhileOpen(storage: Storage, account: Account | null, phone: PhoneNotices): Promise<number> {
+export async function roundWhileOpen(storage: Storage, account: Account | null, phone: PhoneNotices, heard?: RoundDeps['heard']): Promise<number> {
     const post = (await phone.mayNotify()) ? phone.post : null;
     await running;
-    return askOtherCommunities({ storage, account, post, setBadge: phone.setBadge });
+    return askOtherCommunities({ storage, account, post, setBadge: phone.setBadge, heard });
 }
 
 /**

@@ -6,35 +6,46 @@
  * Tapping a post opens a full detail view.
  */
 
-import { useState, useEffect, useLayoutEffect, useCallback, useMemo, useRef } from 'react';
-import { MARKETPLACE_CATEGORIES, MARKETPLACE_CATEGORIES_BY_ID, POST_TYPE_COLORS, formatNodeName, type PostType } from '../lib/marketplace';
-import { MemberAvatar } from '../components/MemberAvatar';
+import { Fragment, useState, useEffect, useLayoutEffect, useCallback, useMemo, useRef } from 'react';
+import { MARKETPLACE_CATEGORIES, MARKETPLACE_CATEGORIES_BY_ID, openListingLabel, typeWords, type PostType } from '../lib/marketplace';
+import { AuthorCard } from '../components/AuthorCard';
 import { useCoversScreen } from '../lib/screen-cover';
+import { nodeRefusal } from '../lib/node-refusal';
+import { giftSheetFor } from '../lib/gift-moment';
 import { MarketplaceCard } from '../components/MarketplaceCard';
+import { BOX_LABEL, GRID, PAGE_BOX, PAGE_BUTTON, PAGE_INK, PAGE_TYPE, chip } from '../components/market-card-shell';
 import { MembersOnlyListings, isMembersOnlyRefusal } from '../components/MembersOnlyListings';
 import { PollCard } from '../components/PollCard';
+import { PollGridTile } from '../components/PollGridTile';
 import { EventCard, EventDetail } from '../components/EventCard';
 import { PostTagChips } from '../components/PostTagChips';
 import { SharePostButtons } from '../components/SharePost';
 import { ShowOnGlobalHostRow } from '../components/ShowOnGlobalRow';
 import { YourEvents } from '../components/YourEvents';
-import { CLIENT_POST_TYPES, EVENT_WINDOWS, eventsFeedFilter, formatDistance, isEventOpen, type EventWindow, movedCopyContext } from '../lib/events';
+import { CLIENT_POST_TYPES, EVENT_WINDOWS, eventsFeedFilter, formatDistance, hostLetsInDefault, isEventOpen, type EventWindow, movedCopyContext } from '../lib/events';
 import { CategoryPickerModal } from '../components/CategoryPickerModal';
-import { MyDealsModal } from '../components/MyDealsModal';
+import { MyDealsModal, type DealsTab } from '../components/MyDealsModal';
+import { BILL_DOOR } from '../lib/bill-door';
+import { actualWorkedLabel, estimatedLabel, estimateLength, priceUnitSuffix, requestQuantityWords } from '../lib/price-unit-words';
+import { StandingPanel, StandingTakeUp, type StandingChoice, type StandingLowerStep } from '../components/StandingDeal';
 import { LocalCommunityAction, LocalCommunityLine } from '../components/LocalCommunityMark';
 import { MarketCircleLine } from '../components/MarketCircleLine';
 import {
     LOCAL_COMMUNITY_EMOJI, LOCAL_COMMUNITY_LINES, placeShownRoughly, PLACE_WORDS, formatDate, formatNumber, t, tn, word, type WordKey,
-    amountRefusalWords, ANY_DECIMALS, isAmbiguousAmount, parseAmount, dealQuantityUnit, type DealQuantityUnit,
-    dealsNeedingMe, dealMoves, listingDeals, listingDealLines, listingChips, listingChipWords, releaseLine, type DealMoves,
-    FILL_BELOW, FILL_MAX, READ_TIMEOUT_MS, elsewhereFill, isNodePulsePost, wantsFill,
+    amountRefusalWords, ANY_DECIMALS, isAmbiguousAmount, parseAmount, dealQuantityUnit,
+    dealsNeedingMe, dealMoves, listingDeals, listingDealLines, listingChips, listingChipWords, releaseLine, standingRoomOf, type DealMoves,
+    FILL_BELOW, FILL_MAX, READ_TIMEOUT_MS, elsewhereFill, wantsFill, marketOrder, daySections,
     editedTagsOver, FREE_TAGS_MAX, freeTagsOf, normalizeCategory, postTagsOf, searchTagsFor, storedFreeTags, storedPostTags,
-    tagIndex, freshBanner, recordFreshBannerDismissal, PINS_MAX, pinLive,
+    tagIndex, freshBanner, recordFreshBannerDismissal, PINS_MAX, pinLive, upperCase,
+    MARKET_SEEN_KEY, NEW_SINCE_LINE, newestListed, newSinceIndex, parseSeenListed, NEED_ANSWER_WORDS, needAnswerLine, freePriceWords, freePriceLabel,
+    standingFieldsFor, standingUnitForListing, weightTakeUpLine,
 } from '@beanpool/core';
 import type { ComposerDraft } from '../tools/builder';
 import { TagPicker } from '../components/TagPicker';
 import { Sentence } from '../components/Sentence';
-import { marked, readsOwn, treasuriesFallback, useCommunityInfo, useFeatureMode, useReadsOwn } from '../lib/features';
+import { marked, readsOwn, useCommunityInfo, useFeatureMode, useReadsOwn } from '../lib/features';
+import { getLearnPost, showsLearn, useLearn } from '../lib/learn';
+import { LearnSearchLine } from '../components/LearnSearchLine';
 import { ProfileGateModal } from '../components/ProfileGateModal';
 import { PricingGuideModal } from '../components/PricingGuideModal';
 import { ActivityWaterfall } from '../components/ActivityWaterfall';
@@ -57,7 +68,31 @@ import {
     onLivePostChange, registerLivePostTie, heldPostTie, applyLivePostChange, liveChangeMark, replayLiveChanges, postFitsList,
     type ListFilter,
 } from '../lib/live-posts';
-import { TRANSACTION_FEE_RATE, eventCopyOf } from '@beanpool/core';
+import { dealAmountFor, eventCopyOf, aboutOfPost, chatAboutDrafts, feeOf, formatHundredths, isHundredths, parseHundredths } from '@beanpool/core';
+// A price for each one: the price box's lines (slice P2; its own lines so a parallel slice's edits to the import above do not meet these).
+import { forumOn, perItemCard } from '@beanpool/core';
+// For You: what a member can star here and the one rule a listing is matched by (core interests.ts, #3408).
+import { INTERESTS, INTERESTS_WORDS, interestsShown, isStarred } from '@beanpool/core';
+import { PhotoFocusDialog } from '../components/PhotoFocusDialog';
+import { usePhotoFocusByPhoto } from '../lib/photo-focus';
+import { LISTING_AFTER_JOIN_WORDS } from '@beanpool/core';
+import { BeansText } from '../components/BeansText';
+import {
+    carryTotalToEach, itemsHeldIn, perItemAfterUnitsChanged, perItemEditFields, perItemEditStart, perItemFeeLine, perItemHeldNote, perItemLines,
+    perItemLotForOtherLine, perItemRefusalText, priceUnitTakesQuantity, priceUnitsOffered, type ItemLot, type PerItemField, type PriceUnit,
+} from '@beanpool/core';
+import { PerItemFields } from '../components/PerItemFields';
+import { CashAlsoNeededField, EDIT_LOCK_LINES, ListingReachField, RepeatableField } from '../components/ListingFormFields';
+import { ListingLocationField } from '../components/ListingLocationField';
+// The buyer's "How many would you like?" and both sides' deal lines (slice P3).
+import {
+    ITEM_BOX_START, itemDealRow, itemDealTakenLine, itemSellerStock, itemTakeUpBox, itemTakeUpRefusalIn, type ItemBoxState,
+} from '@beanpool/core';
+import { PerItemTakeUp } from '../components/PerItemTakeUp';
+// "Buy for {enterprise}": a keeper takes up a member's Offer priced for each one for the enterprise (stall slice 2).
+import { PAY_NOW_WORDS, payNowShown, takeUpButtons, type TakeUpAnswer, type TakeUpButton } from '@beanpool/core';
+import { EnterpriseTakeUp } from '../components/EnterpriseTakeUp';
+import { PayNow } from '../components/PayNow';
 import {
     getMarketplacePosts, removeMarketplacePost, updateMarketplacePost, pauseMarketplacePost, resumeMarketplacePost,
     myNodeRoleOnce,
@@ -68,9 +103,10 @@ import {
     cancelMarketplaceTransaction, getMyMarketplaceTransactions, getNodeConfig,
     requestMarketplacePost, approveMarketplaceRequest, rejectMarketplaceRequest, cancelMarketplaceRequest, openDealIn,
     treasuryApprove, treasuryReject, treasuryComplete,
-    getMembers, getTreasury, getEnterpriseStatuses,
+    signStandingStart, stopStandingDeal, lowerStandingPeriod, answerStandingAsk, withdrawStandingAsk,
+    getMembers, getTreasury, getEnterpriseStatuses, treasuryTakeUp, payNowMarketplacePost, type EnterpriseStatus,
     getCommissionCapacity, commissionListing, getCommunityMe,
-    getGroups, deleteGroupPost, type Group,
+    getGroups, deleteGroupPost, getReachablePeers, type Group, type PostReach, type ReachablePeer,
     type MarketplacePost, type MemberProfile, type NodeInfo, type MarketplaceTransaction, type NodeConfig,
     type CommissionCapacity,
 } from '../lib/api';
@@ -84,11 +120,26 @@ import { getProfileStatus, type ProfileStatus } from '../lib/profile-status';
 import { getBlockedUsers, onBlocklistUpdated } from '../lib/blocklist';
 import { VisitorCard, VisitorPostDetail } from '../components/VisitorListing';
 import { ListingCopyFooter } from '../components/ListingCopyFooter';
-import { shareInterests } from '../lib/home-interests';
+import { ForumLinkedTopics, LINK_WORDS } from '../components/forum/ForumLinks';
+import { readBrowserInterests, shareInterests } from '../lib/home-interests';
 import { accountEpochHolds } from '../lib/account-epoch';
 import { REPORT_REASONS, REPORT_WORDS } from '../lib/reportReasons';
 import { ShopToggle, type ShopToggleState } from '../components/shop/ShopToggle';
+import { PhotosLeftOut, pickedPostPhotos, usePhotosLeftOut } from '../components/PostPhotoPicker';
 import { readListingShopId, readMyShop, shopIdForEdit, shopToggleState } from '../lib/shop';
+
+/**
+ * core's dealAmountFor for a figure drawn while the member types: null where core refuses one (a price that isn't whole
+ * hundredths, from a peer's listing made before them; a quantity whose total passes what a deal can hold), so a render
+ * never throws. The Accept press computes it again inside its own try and says why.
+ */
+function dealAmountOrNull(perUnit: unknown, quantity: number): number | null {
+    try {
+        return dealAmountFor(perUnit as number, quantity);
+    } catch {
+        return null;
+    }
+}
 
 /**
  * The Market as a visitor to the global lobby sees it (design G9a §7, G9b): no identity at all, the node's guest view
@@ -112,9 +163,10 @@ interface Props {
     /**
      * A member's own tap named `openPostId` (a chat's View Post, a Home card, a map pin): if it can't be opened, say so in
      * one sentence. Off (the default) for a link the app arrived on — a shared `/?post=`, the lobby's kept listing — where
-     * a listing that has gone lands quietly on the Market (GuestLobby.test "a listing that has gone").
+     * a listing that has gone lands quietly on the Market (GuestLobby.test "a listing that has gone"). 'came-for': the listing
+     * a member came for from a copy on the global community (slice G4), which says so in its own words when it has gone.
      */
-    sayWhenPostUnopened?: boolean;
+    sayWhenPostUnopened?: boolean | 'came-for';
     /** A finished trade to rate (a chat's "Rate your partner"): its rating form opens here; taken once, then `onReviewOpened`. */
     openReviewTxId?: string | null;
     /** The deal `openPostId` was opened for (Home, the header's needs-you icons): the listing opens at that deal (deals S4). */
@@ -158,34 +210,10 @@ function explainTradeError(err: unknown): string {
     if (raw.startsWith('COVENANT_REQUIRED')) {
         return t('🎣 Post an Offer first — to spend on community credit (take your balance negative) you need at least one active Offer posted, so others can trade with you in return.');
     }
-    if (raw.startsWith('CONTRIBUTION_REQUIRED')) {
-        return t('List at least one Offer of your own before you can request or accept from others.');
-    }
     if (raw.startsWith('HOLIDAY_MODE')) {
         return t('🌴 Holiday mode is on — turn it off in Settings before trading.');
     }
     return raw.replace(/^[A-Z_]+:\s*/, '');
-}
-
-/**
- * A listing tile's screen-reader name: "Open listing: <title>", with " (from byron)" for a listing pulled from another
- * community (#143 step 4).
- *
- * The community is needed because the tile's `aria-label` REPLACES its children for a screen reader, so the 🌐 badge
- * inside `MarketplaceCard` is announced to nobody (review finding). Which community a listing comes from is not
- * decoration here — it decides who the buyer's beans are owed to.
- *
- * Same trimming as the visible badge, and one definition would be better than two; the badge's copy lives
- * inside `MarketplaceCard` and hoisting it is a wider change than this PR should make.
- */
-function openListingLabel(post: any): string {
-    const title = post?.title ?? '';
-    const remote = post?._remoteNode ?? post?.originNode;
-    const name = formatNodeName(remote, post?._remoteCallsign);
-    if (!name) return t('Open listing: {title}', { title });
-    return name.startsWith('peer (')
-        ? t('Open listing: {title} from {community}', { title, community: name })
-        : t('Open listing: {title} (from {community})', { title, community: name });
 }
 
 /** How long ago a listing was posted (the phone's post/[id].tsx getTimeAgo, the same words). */
@@ -200,54 +228,9 @@ function getTimeAgo(date: Date): string {
     return t('{n}d ago', { n: days });
 }
 
-/** A listing's price unit after its amount ("/Hr"), as the phone's Market writes it; nothing for a fixed price. */
-function priceUnit(priceType: string | undefined): string {
-    if (priceType === 'hourly') return t('/Hr', undefined, 'price per hour');
-    if (priceType === 'daily') return t('/Dy', undefined, 'price per day');
-    if (priceType === 'weekly') return t('/Wk', undefined, 'price per week');
-    if (priceType === 'monthly') return t('/Mo', undefined, 'price per month');
-    return '';
-}
-
-/** The label over the hours a payer confirms when releasing a deal priced by the hour, day, week or month. */
-function actualWorkedLabel(priceType: string | undefined): string {
-    if (priceType === 'hourly') return t('ACTUAL HOURS WORKED');
-    if (priceType === 'daily') return t('ACTUAL DAYS WORKED');
-    if (priceType === 'weekly') return t('ACTUAL WEEKS WORKED');
-    if (priceType === 'monthly') return t('ACTUAL MONTHS WORKED');
-    return t('ACTUAL UNITS WORKED');
-}
-
-/** The label over the estimate a member gives when accepting a listing priced by the hour, day, week or month. */
-function estimatedLabel(priceType: string | undefined): string {
-    if (priceType === 'hourly') return t('ESTIMATED HOURS');
-    if (priceType === 'daily') return t('ESTIMATED DAYS');
-    if (priceType === 'weekly') return t('ESTIMATED WEEKS');
-    if (priceType === 'monthly') return t('ESTIMATED MONTHS');
-    return t('ESTIMATED UNITS');
-}
-
-/** An estimate's length in the commitment sentence ("3 hr"); null for a fixed price. */
-function estimateLength(priceType: string | undefined, n: number): string | null {
-    if (priceType === 'hourly') return t('{n} hr', { n }, 'a number of hours');
-    if (priceType === 'daily') return t('{n} d', { n }, 'a number of days');
-    if (priceType === 'weekly') return t('{n} w', { n }, 'a number of weeks');
-    if (priceType === 'monthly') return t('{n} m', { n }, 'a number of months');
-    return null;
-}
-
-/** A request's estimated length, in the listing price's own unit ("for {n} days" or "for {n} weeks" for a loan). */
-function requestQuantityWords(unit: DealQuantityUnit | null, isLoan: boolean, n: number): string {
-    if (isLoan) {
-        if (unit === 'week') return tn(n, 'for {n} week', 'for {n} weeks');
-        return tn(n, 'for {n} day', 'for {n} days');
-    }
-    if (unit === 'day') return tn(n, '{n} day', '{n} days');
-    if (unit === 'week') return tn(n, '{n} week', '{n} weeks');
-    if (unit === 'month') return tn(n, '{n} month', '{n} months');
-    if (unit === 'hour') return tn(n, '{n} hours estimated', '{n} hours estimated');
-    return '';
-}
+/** A photo on the listing's page: a button that shows it whole in the lightbox, the frame's corners and size the caller's. */
+const PHOTO_BUTTON = 'overflow-hidden border-0 p-0 bg-nature-100 dark:bg-nature-900 cursor-zoom-in focus-visible:outline-none '
+    + 'focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-nature-600 dark:focus-visible:ring-nature-300';
 
 /** Why the profile gate stops an accept: the whole sentence for what is missing (lib/profile-status describeMissing). */
 function profileGateSentence(status: ProfileStatus): string {
@@ -282,7 +265,7 @@ const FEED_SECTION_WORDS = {
     forYou: word('★ Starred For You'),
     today: word('Today'),
     yesterday: word('Yesterday'),
-    thisWeek: word('This Week'),
+    thisweek: word('This Week'),
     older: word('Older Listings'),
 } as const;
 
@@ -314,8 +297,21 @@ export { READ_TIMEOUT_MS };
  * language as the button's screen-reader name (saveSearchLabel), and a voice-control member can say what they see.
  */
 const SAVE_SEARCH_LINES = { button: SAVE_SEARCH_BUTTON };
+/** The "New since you last looked" line's words (core's key, shown through t()). */
+const NEW_SINCE_WORDS = { line: NEW_SINCE_LINE };
 /** A deal still open: held in trust, or asked for and not yet answered. */
 const OPEN_DEAL_STATUSES = ['pending', 'requested'] as const;
+/**
+ * The page's column by view (style box V1, DESIGN-card-style-box-fable.md §4): the grid uses the width (2 to 5 columns); the
+ * list and the compact view are a phone-width column, 672 px at most, centred beside the sidebar, so a card never stretches
+ * across a wide window. The search row, the filters, the headings and the cards all sit in this one column. Tailwind reads
+ * these as literal classes. The detail pages keep their own `max-w-3xl` column.
+ */
+const VIEW_COLUMN: Record<'grid' | 'list' | 'compact', string> = {
+    grid: 'max-w-7xl',
+    list: 'max-w-2xl',
+    compact: 'max-w-2xl',
+};
 
 export function MarketplacePage({ identity, marketClickCount = 0, openPostId, onPostOpened, sayWhenPostUnopened = false, openReviewTxId, openTxId, onReviewOpened, openSearch, onSearchOpened, onSaveSearch, onNavigate, onComposer, onOpenProfile, transactions: externalTransactions, onRefreshTransactions, isMember, visitor, openFilter, onFilterOpened }: Props) {
     // Asks the node nothing about people: no authors' ratings, faces, profiles or enterprises, and no member-only read.
@@ -336,6 +332,29 @@ export function MarketplacePage({ identity, marketClickCount = 0, openPostId, on
             return null;
         }
     });
+    // "New since you last looked" (DESIGN-market-order-fable.md §2.9): this browser's one stamp, beside the banner's: the newest
+    // listed time that was on screen, under no search or filter, when the Market was last left. Read as the page opens (a visit
+    // is a mount), written as it closes, so the line is where the member stopped whatever came in since (parity with the phone).
+    const [seenListed] = useState<number | null>(() => {
+        try {
+            return parseSeenListed(localStorage.getItem(MARKET_SEEN_KEY));
+        } catch {
+            return null;
+        }
+    });
+    const newestOnScreen = useRef<number | null>(null);
+    useEffect(() => {
+        const save = () => {
+            const newest = newestOnScreen.current;
+            if (newest === null) return;
+            try { localStorage.setItem(MARKET_SEEN_KEY, String(newest)); } catch { /* storage full or off: no line next time */ }
+        };
+        // A tab or an installed app that is sent to the background and then killed often never fires `pagehide`: write on hidden too.
+        const onVisibility = () => { if (document.visibilityState === 'hidden') save(); };
+        window.addEventListener('pagehide', save);
+        document.addEventListener('visibilitychange', onVisibility);
+        return () => { window.removeEventListener('pagehide', save); document.removeEventListener('visibilitychange', onVisibility); save(); };
+    }, []);
     const [foundingOnlyPicked, setFoundingOnly] = useState(false); // show only newcomers needing a founding trade
     const [categoryFilter, setCategoryFilter] = useState<string | 'all'>('all');
     const [selectedTag, setSelectedTag] = useState<string | null>(null);
@@ -357,24 +376,10 @@ export function MarketplacePage({ identity, marketClickCount = 0, openPostId, on
     const [userGroups, setUserGroups] = useState<Group[]>([]);
     const [loading, setLoading] = useState(true);
 
-    const [favCategories, setFavCategories] = useState<string[]>(() => {
-        try {
-            const val = localStorage.getItem('bp_fav_categories');
-            return val ? JSON.parse(val) : [];
-        } catch {
-            return [];
-        }
-    });
+    // The member's stars as this browser keeps them (lib/home-interests.ts): ids core knows only, each once.
+    const [favCategories, setFavCategories] = useState<string[]>(() => readBrowserInterests());
 
-    const [isCustomizerExpanded, setIsCustomizerExpanded] = useState<boolean>(() => {
-        try {
-            const val = localStorage.getItem('bp_fav_categories');
-            const parsed = val ? JSON.parse(val) : [];
-            return parsed.length === 0;
-        } catch {
-            return true;
-        }
-    });
+    const [isCustomizerExpanded, setIsCustomizerExpanded] = useState<boolean>(() => readBrowserInterests().length === 0);
 
     const toggleFavCategory = (catId: string) => {
         const updated = favCategories.includes(catId)
@@ -396,6 +401,9 @@ export function MarketplacePage({ identity, marketClickCount = 0, openPostId, on
     const [deleting, setDeleting] = useState<string | null>(null);
     const [toggling, setToggling] = useState(false);
     const [error, setError] = useState<string | null>(null);
+    // A refusal from a control below the photo (Message, the convenor's Delete) shows beside that control, not on the
+    // action's line above the photo, which a phone-width page has scrolled away by then (DW3 review, #2924).
+    const [bodyError, setBodyError] = useState<{ at: 'message' | 'convenor'; words: string } | null>(null);
     // The node refused its listings: this reader is no member of this local community (MembersOnlyListings).
     const [membersOnly, setMembersOnly] = useState(false);
     const [searchQuery, setSearchQuery] = useState('');
@@ -435,7 +443,11 @@ export function MarketplacePage({ identity, marketClickCount = 0, openPostId, on
     }, []);
 
     const communityInfo = useCommunityInfo();
+    // "Talked about in the forum" (forum slice F9): the topics that link the listing open, for a member where the forum is on.
+    const forumHere = forumOn(communityInfo?.features) && !visitor && !!onNavigate;
     const featuresPins = (communityInfo?.features as { pins?: boolean } | undefined)?.pins === true;
+    // Bills (DESIGN-getting-paid-fable §4): only where the node says they are on; a node that says nothing has none.
+    const billsOn = (communityInfo?.features as { bills?: boolean } | undefined)?.bills === true;
     const [myNodeRole, setMyNodeRole] = useState<string | null>(null);
     useEffect(() => {
         let alive = true;
@@ -443,7 +455,8 @@ export function MarketplacePage({ identity, marketClickCount = 0, openPostId, on
             setMyNodeRole(null);
             return;
         }
-        myNodeRoleOnce().then(r => { if (alive) setMyNodeRole(r); }).catch(() => {});
+        // No answer from the node (undefined) is no role here, as it always was for this page.
+        myNodeRoleOnce().then(r => { if (alive) setMyNodeRole(r ?? null); }).catch(() => {});
         return () => { alive = false; };
     }, [identity?.publicKey]);
     const isOwnerOrAdmin = Boolean(identity?.publicKey) && (myNodeRole === 'owner' || myNodeRole === 'admin');
@@ -523,10 +536,13 @@ export function MarketplacePage({ identity, marketClickCount = 0, openPostId, on
     // Distance chip is off screen there, so nothing on that screen could undo the cut.
     const near = useMemo(
         () => nearKnown && typeFilter !== 'event'
-            ? nearRead({ nearbyListings, setting: radiusSettings, area: memberArea, visitor: isVisitor, everywhere })
+            ? nearRead({ nearbyListings, setting: radiusSettings, area: memberArea, visitor: isVisitor, everywhere, order: 'recent' })
             : null,
         [nearKnown, typeFilter, nearbyListings, radiusSettings, memberArea, isVisitor, everywhere],
     );
+    // A search keeps the node's ranking for the words, and the node ranks a search near a point by distance: the same circle,
+    // asked nearest first (core market-order: searchResults keep the node's order).
+    const nearForSearch = useMemo(() => near ? { ...near, sort: 'distance' as const } : null, [near]);
     // How far a listing is: the node's word when it measured from the member's area, else from the picked centre in the
     // browser (exact: the node was sent it rounded, lib/listings-near).
     const measureFrom = near ? near.circle : radiusSettings;
@@ -545,12 +561,19 @@ export function MarketplacePage({ identity, marketClickCount = 0, openPostId, on
         } catch {}
         return 'grid';
     });
+    // The view whose column the page draws in. A visitor's feed is always the grid (1, 2 or 3 columns), whatever view this browser
+    // stored, so a stored `list` must not squeeze it into the phone-width column (review note on #2866). `narrowColumn`: the
+    // column is 672 px at most, so what lays out by the WINDOW (the example cards' four columns) is told to follow the column.
+    const columnMode: 'grid' | 'list' | 'compact' = isVisitor ? 'grid' : viewMode;
+    const narrowColumn = columnMode !== 'grid';
     const [showFilters, setShowFilters] = useState(false);
     const [showCategoryPicker, setShowCategoryPicker] = useState(false);
     const [showPricingGuide, setShowPricingGuide] = useState(false);
     const [showDealsModal, setShowDealsModal] = useState(false);
     // Deals off here and the node shows previews: Your deals opens Example Valley's two deals (DESIGN-global-showcase-fable.md §1 row 5).
     const dealsMode = useFeatureMode('escrow');
+    // Whether Learn shows here (local knowledge, slice K2): read once for the visit, so the first key typed is already counting.
+    const learnMode = useLearn().mode;
     // Beans and deals that live in a local community (preview or read-only): the price slot and the deal action carry the
     // 🏘️ marker instead of a price and a Request that would move Beans (design §1 rows 2 and 4). Live and hidden: as before.
     const priceMarked = marked(useFeatureMode('beans'));
@@ -560,17 +583,29 @@ export function MarketplacePage({ identity, marketClickCount = 0, openPostId, on
     // "New members" picks authors with no trade yet: where Beans are marked (global) that is everyone, so no chip and no filter.
     const foundingOnly = foundingOnlyPicked && !priceMarked;
     const dealMarked = marked(dealsMode);
+    // Deals off here and not previewed (core's featureModeFor says `hidden`: an owner turned them off): an open listing
+    // offers no take-up at all, as the phone's (post/[id].tsx escrowOn), so no Accept leads to a gate that waits for a photo
+    // the profile wizard rightly doesn't ask for there. Only once the node's info has said so: before it arrives, or where it
+    // can't be read, deals count as on, as the phone counts an unknown switch.
+    const dealsOff = dealsMode === 'hidden' && communityInfo != null;
     const markWays = {
         onNearYou: onNavigate ? () => { setSelectedPost(null); onNavigate('home'); } : undefined,
         onGuide: onNavigate ? (slug: string) => { setSelectedPost(null); onNavigate('guide', slug); } : undefined,
     };
-    const [dealsInitialTab, setDealsInitialTab] = useState<'active' | 'pending' | 'history'>('pending');
+    const [dealsInitialTab, setDealsInitialTab] = useState<DealsTab>('pending');
+    // The bill a door named, opened on Your deals → Bills once (components/Bills.tsx says so if it is no longer waiting).
+    const [openBillId, setOpenBillId] = useState<string | null>(null);
+    const clearOpenBill = useCallback(() => setOpenBillId(null), []);
+    // Your deals closed: a door's Bills tab is not where it opens next time (the Market's own button opens it as before).
+    const closeDeals = () => { setShowDealsModal(false); setDealsInitialTab((tab) => (tab === 'bills' ? 'pending' : tab)); };
 
     // Detail view
     const [selectedPost, setSelectedPost] = useState<MarketplacePost | null>(null);
     const selectedPostRef = useRef<MarketplacePost | null>(null);
     selectedPostRef.current = selectedPost;
     const [inactiveEnterprises, setInactiveEnterprises] = useState<Map<string, { paused: boolean; status: string; name: string }>>(new Map());
+    // Every enterprise by name and state (the feed's statuses read), for "Buy for {enterprise}" on a listing (stall slice 2).
+    const [enterpriseNames, setEnterpriseNames] = useState<EnterpriseStatus[]>([]);
     const [selectedPostEnterprise, setSelectedPostEnterprise] = useState<{ paused: boolean; status: string; name: string } | null>(null);
     const [lightboxState, setLightboxState] = useState<{
         isOpen: boolean;
@@ -605,7 +640,7 @@ export function MarketplacePage({ identity, marketClickCount = 0, openPostId, on
     // NOT folded into the capacity refresh, as suggested: that would refetch the allowance on every card a
     // member opens, and the allowance only moves when a commission or a settlement lands — both of which
     // already refresh it explicitly.
-    useEffect(() => { setCommissionResult(null); }, [selectedPost?.id]);
+    useEffect(() => { setCommissionResult(null); setBodyError(null); }, [selectedPost?.id]);
 
     const [selectedTxId, setSelectedTxId] = useState<string | null>(null);
 
@@ -667,9 +702,9 @@ export function MarketplacePage({ identity, marketClickCount = 0, openPostId, on
             out = true;
             const liveMark = liveChangeMark();
             try {
-                const results = await readNearestInCircle(near, 50, page => getMarketplacePosts({
+                const results = await readNearestInCircle(nearForSearch, 50, page => getMarketplacePosts({
                     ...filter,
-                    ...nearParams(near),
+                    ...nearParams(nearForSearch),
                     ...(terms ? { q: terms } : {}),
                     ...(searchTagIds.length > 0 ? { tags: searchTagIds } : {}),
                     ...(selectedFree ? { free: [selectedFree] } : {}),
@@ -697,7 +732,7 @@ export function MarketplacePage({ identity, marketClickCount = 0, openPostId, on
             offView();
             if (searchTimerRef.current) clearTimeout(searchTimerRef.current);
         };
-    }, [searchQuery, selectedTag, selectedFree, typeFilter, categoryFilter, beansOnly, groupFilter, near, fitsNear]);
+    }, [searchQuery, selectedTag, selectedFree, typeFilter, categoryFilter, beansOnly, groupFilter, nearForSearch, fitsNear]);
     useEffect(() => { searchAgainRef.current?.(); }, [listReads]);
 
     // Handle filter opening from doors (e.g. Home's "All events ›")
@@ -716,10 +751,19 @@ export function MarketplacePage({ identity, marketClickCount = 0, openPostId, on
              setShowDealsModal(true);
              setDealsInitialTab('pending');
              onPostOpened?.();
+        } else if (openPostId?.startsWith(BILL_DOOR)) {
+            // A bill's bell row, push or notice (DESIGN-getting-paid-fable §4.3): Your deals → Bills, with that bill's sheet.
+            setOpenBillId(openPostId.slice(BILL_DOOR.length) || null);
+            setDealsInitialTab('bills');
+            setShowDealsModal(true);
+            onPostOpened?.();
         } else if (openPostId === 'new-poll' || openPostId === 'new-event') {
              onPostOpened?.();
              onNavigate?.(openPostId === 'new-poll' ? 'map-post-poll' : 'map-post-event');
         } else if (openPostId && !loading) {
+            // A listing named by id is shown with nothing over it, as every door out of Your deals does (closeDeals): the
+            // thank-you's "See my Offer" comes right after a Post opened Your deals (round 2 of #3431, finding 2).
+            closeDeals();
             // Once the first read has settled, not once it holds something: where the node reads by area the list
             // can be empty (nothing near), and the link must still open its listing (DESIGN-global-sync-by-area §5).
             const found = posts.find(p => p.id === openPostId);
@@ -736,11 +780,23 @@ export function MarketplacePage({ identity, marketClickCount = 0, openPostId, on
                 deepLinkFetched.current = id;
                 // The node's own read rules decide: a listing taken down, or one this member may not read, comes back empty.
                 const notReadable = () => {
-                    if (sayWhenPostUnopened) setPostLinkNotice(t('That listing can no longer be opened. It may have been taken down.'));
+                    if (sayWhenPostUnopened) setPostLinkNotice(sayWhenPostUnopened === 'came-for' ? t(LISTING_AFTER_JOIN_WORDS.gone) : t('That listing can no longer be opened. It may have been taken down.'));
                     onPostOpened?.();
                 };
+                // Not a listing at all: a link to a page of Local knowledge (the Market never reads one) lands in Learn.
+                // Its read is returned, so a Learn read that fails (not one that comes back empty) lands in the catch below with the
+                // Market's own: a dead connection is not "taken down".
+                const inLearnOr = (): Promise<void> => {
+                    if (!onNavigate) { notReadable(); return Promise.resolve(); }
+                    return getLearnPost(id).then(page => {
+                        if (page) { setPostLinkNotice(null); onPostOpened?.(); onNavigate('learn-page', id); } else notReadable();
+                    });
+                };
                 getMarketplacePosts({ id, types: CLIENT_POST_TYPES })
-                    .then(rows => { if (rows[0]) { setPostLinkNotice(null); setSelectedPost(rows[0]); if (openTxId) setSelectedTxId(openTxId); onPostOpened?.(); } else notReadable(); })
+                    .then(rows => {
+                        if (rows[0]) { setPostLinkNotice(null); setSelectedPost(rows[0]); if (openTxId) setSelectedTxId(openTxId); onPostOpened?.(); return; }
+                        return inLearnOr();
+                    })
                     // A failed read is not an answer: say so, and let the next View Post ask again (review #1980 N1).
                     .catch(() => {
                         deepLinkFetched.current = null;
@@ -754,6 +810,19 @@ export function MarketplacePage({ identity, marketClickCount = 0, openPostId, on
     // A Live Pulse chip names a listing that the browse list need not be holding — an older post, or one
     // the current filters hide. Same two steps as the deep-link above: open what we already have, else
     // ask the node once, which applies the same visibility rules it applies to every other card.
+    // A listing Your deals names by id (a deal's row, a bill's "About: … ›"), as the phone opens /post/<id>: the one in the
+    // feed, else the node's read of it by id (a filter, a search or a read by area need not hold it). One gone says so, and so
+    // does a read that failed, on the Market, never a bare page.
+    const openListingById = (postId: string, txId?: string) => {
+        const opened = (p: MarketplacePost) => { setPostLinkNotice(null); setSelectedPost(p); if (txId) setSelectedTxId(txId); };
+        const found = posts.find(p => p.id === postId);
+        if (found) { opened(found); return; }
+        const notOpened = (words: string) => { setSelectedPost(null); setPostLinkNotice(words); };
+        getMarketplacePosts({ id: postId, types: CLIENT_POST_TYPES })
+            .then(rows => { if (rows[0]) opened(rows[0]); else notOpened(t('That listing can no longer be opened. It may have been taken down.')); })
+            .catch(() => notOpened(t("That listing couldn't be loaded. Check your connection and try again.")));
+    };
+
     const openPostFromActivity = useCallback((postId: string) => {
         const found = posts.find(p => p.id === postId);
         if (found) {
@@ -819,9 +888,31 @@ export function MarketplacePage({ identity, marketClickCount = 0, openPostId, on
     const [editTitle, setEditTitle] = useState('');
     const [editDescription, setEditDescription] = useState('');
     const [editCredits, setEditCredits] = useState('');
-    const [editPriceType, setEditPriceType] = useState<'fixed' | 'hourly' | 'daily' | 'weekly' | 'monthly'>('fixed');
+    const [editPriceType, setEditPriceType] = useState<PriceUnit>('fixed');
     const [editRepeatable, setEditRepeatable] = useState(false);
+    const [editCashAlsoNeeded, setEditCashAlsoNeeded] = useState(false);
+    const [editLat, setEditLat] = useState<number | null>(null);
+    const [editLng, setEditLng] = useState<number | null>(null);
+    const [editReach, setEditReach] = useState<PostReach>('local');
+    const [editReachPeers, setEditReachPeers] = useState<string[]>([]);
+    const editReachTouchedRef = useRef(false);
+    const [reachablePeerList, setReachablePeerList] = useState<ReachablePeer[]>([]);
+    // A listing priced for each one (DESIGN-per-item-price-fable.md §2.5): the two boxes, the count and price for all of them the
+    // node held when the form opened (what the count is saved against), whether the seller touched the price-for-all box, and
+    // whether the count is still being read.
+    const [editItemCount, setEditItemCount] = useState('');
+    const [editItemLot, setEditItemLot] = useState('');
+    const [editLotTouched, setEditLotTouched] = useState(false);
+    const [editItemRefusal, setEditItemRefusal] = useState<{ field: PerItemField; text: string } | null>(null);
+    const [editItemStored, setEditItemStored] = useState<{ unitsLeft: number | null; lot: ItemLot | null } | null>(null);
+    const [editItemLoading, setEditItemLoading] = useState(false);
+    const editPriceRef = useRef<HTMLInputElement>(null);
     const [editPhotos, setEditPhotos] = useState<string[]>([]);
+    // Each photo's focus, the part its card keeps (core photo-focus.ts): held by the photo itself, so it goes wherever that photo
+    // goes in editPhotos (taken off, several picked at once), and the Adjust dialog opens on the photo, not its place. Sent only
+    // when the member changed a focus or took a photo off (`touched`), so an untouched edit leaves the node to keep each photo's.
+    const editFocus = usePhotoFocusByPhoto();
+    const [editPhotosLeftOut, noteEditPhotosLeftOut] = usePhotosLeftOut(editPhotos.length);
     const [editShop, setEditShop] = useState<ShopToggleState>({ kind: 'hidden' });
     const [editInShop, setEditInShop] = useState<boolean>(false);
     const [saving, setSaving] = useState(false);
@@ -834,10 +925,12 @@ export function MarketplacePage({ identity, marketClickCount = 0, openPostId, on
 
     // Accept & Complete Inline Forms
     const [showAcceptConfirm, setShowAcceptConfirm] = useState(false);
-    // Contribution-first gate: accepting an Offer requires having listed one.
-    const [blockedFromTrading, setBlockedFromTrading] = useState(false);
+    // The per-item box's choice (core ItemBoxState), and the node's refusal of its last Confirm, said until the count changes.
+    const [eachState, setEachState] = useState<ItemBoxState>(ITEM_BOX_START);
+    const [eachRefusal, setEachRefusal] = useState<string | null>(null);
+    // The request on a standing Need whose author is agreeing to pay for it (DESIGN-standing-deals-fable §4): its payer screen shows.
+    const [approvingStanding, setApprovingStanding] = useState<string | null>(null);
     const [keeperOf, setKeeperOf] = useState<string[]>([]);
-    const [showContributionRequired, setShowContributionRequired] = useState(false);
     const [profileGateMsg, setProfileGateMsg] = useState<string | null>(null);
     const [acceptHours, setAcceptHours] = useState('1');
     const [showCompleteConfirm, setShowCompleteConfirm] = useState(false);
@@ -955,22 +1048,23 @@ export function MarketplacePage({ identity, marketClickCount = 0, openPostId, on
                 // Always fetch home node listings, the viewer's OWN posts, and lightweight enterprise statuses
                 // (to filter out paused or wound-up enterprises from the feed and search without heavy getTreasuries overhead).
                 // A visitor has no enterprises to hide: on the global node they are off, and their reads are members' only.
-                let statusesError: unknown = null;
-                const statusesPromise = isVisitor ? Promise.resolve(null) : getEnterpriseStatuses().catch((e) => { statusesError = e; return null; });
+                const statusesPromise = isVisitor ? Promise.resolve(null) : getEnterpriseStatuses().catch(() => null);
                 // Online events have no place, so a read by radius never meets them: read beside it where the feed asks for
                 // events (DESIGN-event-times §9).
                 const wantsEvents = filter.type === 'event' || (filter.types ?? '').split(',').includes('event');
-                const [homeData, myOwnPosts, statusesData, fallbackTreasuries, onlineEvents] = await Promise.all([
-                    // Nearest first within the radius where the node reads by area (lib/listings-near); the viewer's own
-                    // listings wherever they are. Read from the distance setting: cut to the exact circle and nearest
-                    // first from its centre, as many as the node's page without a limit.
+                const [homeData, myOwnPosts, statusesData, onlineEvents, localEvents] = await Promise.all([
+                    // The newest within the radius where the node reads by area (lib/listings-near, sort=recent); the viewer's
+                    // own listings wherever they are. Read from the distance setting: cut to the exact circle, the newest
+                    // created first, as many as the node's page without a limit.
                     readNearestInCircle(near, NODE_PAGE_DEFAULT, page => getMarketplacePosts({ ...filter, ...nearParams(near), ...page })),
                     identity ? getMarketplacePosts({ ...filter, author: identity.publicKey }).catch(() => []) : Promise.resolve([]),
                     statusesPromise,
-                    // Fallback to getTreasuries only if lightweight endpoint is unavailable (e.g. older node or unit test mock),
-                    // and never where enterprises are a preview or off (lib/features treasuriesFallback).
-                    isVisitor ? Promise.resolve(null) : statusesPromise.then(res => res ? null : treasuriesFallback(statusesError)),
                     near && wantsEvents ? getMarketplacePosts({ ...filter, online: true }).catch(() => []) : Promise.resolve([]),
+                    // On a local community the page is the newest CHANGED 50, so an event posted weeks ago is not in it, and
+                    // the day before it starts it comes back among that day's posts (core market-order): the events are read
+                    // beside the listings, and merged by id below. Not under Events, whose read is the events themselves, and
+                    // not for a visitor, whose list is the lobby's. A node that reads by area has its own (above).
+                    !nearbyListings && !isVisitor && wantsEvents && filter.type !== 'event' ? getMarketplacePosts({ ...filter, types: undefined, type: 'event' }).catch(() => []) : Promise.resolve([]),
                 ]);
 
                 const inactiveMap = new Map<string, { paused: boolean; status: string; name: string }>();
@@ -980,19 +1074,15 @@ export function MarketplacePage({ identity, marketClickCount = 0, openPostId, on
                             inactiveMap.set(t.publicKey, { paused: !!t.paused, status: t.status || 'active', name: t.name });
                         }
                     }
-                } else if (fallbackTreasuries?.treasuries) {
-                    for (const t of fallbackTreasuries.treasuries) {
-                        if (t.paused || t.status === 'winding_up' || t.status === 'completed') {
-                            inactiveMap.set(t.publicKey, { paused: !!t.paused, status: t.status || 'active', name: t.name });
-                        }
-                    }
                 }
                 setInactiveEnterprises(inactiveMap);
+                if (statusesData?.enterprises) setEnterpriseNames(statusesData.enterprises);
 
                 // Merge own posts (dedupe by id; own wins — it carries the paused status the feed omits).
                 const byId = new Map<string, MarketplacePost>();
                 for (const p of homeData) byId.set(p.id, p);
                 for (const p of (onlineEvents as MarketplacePost[])) if (!byId.has(p.id)) byId.set(p.id, p);
+                for (const p of (localEvents as MarketplacePost[])) if (!byId.has(p.id)) byId.set(p.id, p);
                 for (const p of (myOwnPosts as MarketplacePost[])) byId.set(p.id, p);
                 let allPosts: MarketplacePost[] = Array.from(byId.values());
 
@@ -1034,7 +1124,7 @@ export function MarketplacePage({ identity, marketClickCount = 0, openPostId, on
         })();
         refreshPromiseRef.current = p;
         return p;
-    }, [typeFilter, categoryFilter, groupFilter, beansOnly, enabledPeers, identity, isVisitor, nearKnown, near, fitsNear]);
+    }, [typeFilter, categoryFilter, groupFilter, beansOnly, enabledPeers, identity, isVisitor, nearKnown, nearbyListings, near, fitsNear]);
 
     // Fetch peer nodes on mount
     useEffect(() => {
@@ -1046,22 +1136,24 @@ export function MarketplacePage({ identity, marketClickCount = 0, openPostId, on
         }).catch(() => {});
     }, [isVisitor]);
 
-    // Track whether the viewer still needs to list an Offer (Gate 1). A guest has no balance on the node, so
-    // it is only asked once App knows the viewer is a member.
+    // The viewer's balance, for what a standing take-up can pay. A guest has no balance on the node, so it is only asked once
+    // App knows the viewer is a member.
     const canLoadBalance = !!identity && isMember !== false && isMember !== null;
-    // Gate 1 is a Beans rule (the server holds it only where they are on): in preview the balance is never asked.
+    // A Beans read: in preview the balance is never asked.
     const readsBalance = useReadsOwn('beans', canLoadBalance);
+    const [spendRoom, setSpendRoom] = useState<number | null>(null);
     // The enterprises this member keeps (the balance's keeperOf), for Edit on their listings, as on the phone: an enterprises
     // rule, so read where those are the reader's own as well (app/post/[id].tsx).
     const readsKeepers = useReadsOwn('enterprises', canLoadBalance);
     useEffect(() => {
         // Signed out, or no longer reading them: the enterprises a member kept go with them.
-        if (!identity || !canLoadBalance || !(readsBalance || readsKeepers)) { setKeeperOf([]); return; }
+        if (!identity || !canLoadBalance || !(readsBalance || readsKeepers)) { setKeeperOf([]); setSpendRoom(null); return; }
         let cancelled = false;
         getBalance(identity.publicKey)
             .then(b => {
                 if (cancelled) return;
-                if (readsBalance) setBlockedFromTrading(!!b.isBlockedFromTrading);
+                // What a standing take-up can pay now (core standingRoomOf): Agree is disabled with a plain line below it.
+                setSpendRoom(readsBalance ? standingRoomOf(b) : null);
                 setKeeperOf(readsKeepers && Array.isArray(b.keeperOf) ? b.keeperOf : []);
             })
             .catch(() => {});
@@ -1307,13 +1399,12 @@ export function MarketplacePage({ identity, marketClickCount = 0, openPostId, on
             const remoteNode = (selectedPost as any)._remoteNode;
             if (remoteNode) {
                 // #109: this used to call sendFederationMessage(), which posted to
-                // /api/federation/relay-message — a route the server keeps commented out, so
-                // it could only fail. Creating a local conversation instead would be worse:
-                // the remote author is registered as a visitor without a home_node_url, so
-                // the server-side relay can't resolve their node and the message would sit
-                // here undelivered while looking sent. Say so plainly until cross-community
-                // messaging is real.
-                setError(t("This post is hosted by another community. Messaging across communities isn't available yet."));
+                // /api/federation/relay-message — a route the server never served (deleted in X7),
+                // so it could only fail. Creating a local conversation instead would be worse:
+                // nothing carries a line from this community's chat to theirs, so the message
+                // would sit here undelivered while looking sent. Say so plainly until this button
+                // opens an outside chat (lib/outside-mail.ts) with the post's author.
+                setBodyError({ at: 'message', words: t("This post is hosted by another community. Messaging across communities isn't available yet.") });
                 return;
             } else {
                 // Local post — existing flow
@@ -1324,10 +1415,12 @@ export function MarketplacePage({ identity, marketClickCount = 0, openPostId, on
                     undefined,
                     selectedPost.id
                 );
+                // The chat opens with this listing above the composer; the next message carries it (core chat-about.ts).
+                chatAboutDrafts.set(result.conversation.id, aboutOfPost(selectedPost));
                 if (onNavigate) onNavigate('messages', result.conversation.id);
             }
         } catch (e: any) {
-            setError(e.message || t('Failed to start conversation'));
+            setBodyError({ at: 'message', words: nodeRefusal(e)?.message ?? (e.message || t('Failed to start conversation')) });
         } finally {
             setMessaging(false);
         }
@@ -1391,9 +1484,11 @@ export function MarketplacePage({ identity, marketClickCount = 0, openPostId, on
             });
         }
 
-        // Local "★ For You" category filter (exclude polls)
+        // Local "★ For You" filter (exclude polls and events): a listing in a starred category (older category words too), or
+        // with a tag at or under a starred theme's root. Core's one rule (interests.ts isStarred), the one Home orders by.
         if (typeFilter === 'for-you') {
-            filtered = filtered.filter(p => p.type !== 'poll' && p.type !== 'event' && favCategories.includes(p.category));
+            const stars = new Set(favCategories);
+            filtered = filtered.filter(p => p.type !== 'poll' && p.type !== 'event' && isStarred(stars, p.category, p.tags));
         }
 
         // Beans-only filter (exclude polls and events). Off screen under Events.
@@ -1425,7 +1520,7 @@ export function MarketplacePage({ identity, marketClickCount = 0, openPostId, on
     // across all listings is "Show everywhere"), and not when the member picked a distance: that is the circle they
     // asked for, and the filter above would cut the fill to it anyway.
     const fillOn = !!near && !isVisitor && !membersOnly && typeFilter !== 'event' && !radiusSettings && !searchQuery.trim();
-    const fillWanted = fillOn && !loading && wantsFill(clientFilter(posts).filter(p => !isNodePulsePost(p)).length);
+    const fillWanted = fillOn && !loading && wantsFill(clientFilter(posts).length);
     const fillFilter = feedListFilter(typeFilter, categoryFilter, beansOnly, groupFilter);
     const fillKey = JSON.stringify(fillFilter);
     const [elsewhere, setElsewhere] = useState<{ key: string; posts: MarketplacePost[] | null } | null>(null);
@@ -1555,27 +1650,50 @@ export function MarketplacePage({ identity, marketClickCount = 0, openPostId, on
             visible={showDealsModal}
             preview={dealsMode === 'preview'}
             identity={identity}
-            onClose={() => setShowDealsModal(false)}
+            onClose={closeDeals}
             posts={posts}
             transactions={myTransactions}
             initialTab={dealsInitialTab}
-            onNearYou={onNavigate ? () => { setShowDealsModal(false); onNavigate('home'); } : undefined}
-            onGuide={onNavigate ? (slug) => { setShowDealsModal(false); onNavigate('guide', slug); } : undefined}
-            onNavigateToPost={async (postId, txId) => {
-                setShowDealsModal(false);
-                const found = posts.find(p => p.id === postId);
-                if (found) {
-                    setSelectedPost(found);
-                    if (txId) setSelectedTxId(txId);
+            bills={billsOn}
+            openBillId={openBillId}
+            onBillOpened={clearOpenBill}
+            onMessage={identity && onNavigate ? async (peer) => {
+                try {
+                    const result = await createConversationApi('dm', [identity.publicKey, peer], identity.publicKey);
+                    closeDeals();
+                    onNavigate('messages', result.conversation.id);
+                } catch (e: any) {
+                    window.alert(nodeRefusal(e)?.message ?? (e?.message || t('Failed to start conversation')));
                 }
+            } : undefined}
+            onPostOffer={onNavigate ? () => { closeDeals(); onNavigate('map-post-offer'); } : undefined}
+            onNearYou={onNavigate ? () => { closeDeals(); onNavigate('home'); } : undefined}
+            onGuide={onNavigate ? (slug) => { closeDeals(); onNavigate('guide', slug); } : undefined}
+            onNavigateToPost={(postId, txId) => {
+                closeDeals();
+                openListingById(postId, txId);
             }}
             onPromptReview={(review) => {
-                setShowDealsModal(false);
+                closeDeals();
                 setReviewStars(5);
                 setReviewComment('');
                 setPromptReviewForTx(review);
             }}
         />
+    );
+    // The two gates the take-up's Accept opens (a name and a photo first; an Offer listed first), drawn by the list AND the
+    // listing page, as the deals sheet is: Accept is tapped on an open listing, and a gate drawn only by the list said nothing there.
+    const acceptGates = (
+        <>
+            {profileGateMsg && (
+                <ProfileGateModal
+                    message={profileGateMsg}
+                    onSetup={() => { setProfileGateMsg(null); onNavigate?.('profile-setup'); }}
+                    onClose={() => setProfileGateMsg(null)}
+                />
+            )}
+
+        </>
     );
     if (selectedPost) {
         if (selectedPost.type === 'event') {
@@ -1614,6 +1732,7 @@ export function MarketplacePage({ identity, marketClickCount = 0, openPostId, on
                         onChange={(p) => { setSelectedPost(p); setYourEventsKey(k => k + 1); refresh().catch(() => {}); }}
                         onCancelled={(p) => { if (p) setSelectedPost(p); setYourEventsKey(k => k + 1); refresh().catch(() => {}); }}
                     />
+                    {forumHere && <div className="mt-4"><ForumLinkedTopics kind="event" id={selectedPost.id} heading={t(LINK_WORDS.talkedAbout)} onOpenTopic={(id) => onNavigate?.('forum-topic', id)} /></div>}
                 </div>
             );
         }
@@ -1651,7 +1770,6 @@ export function MarketplacePage({ identity, marketClickCount = 0, openPostId, on
             );
         }
         const cat = MARKETPLACE_CATEGORIES_BY_ID.get(selectedPost.category);
-        const typeColor = POST_TYPE_COLORS[selectedPost.type];
         const postedDate = new Date(selectedPost.createdAt);
         const ago = getTimeAgo(postedDate);
         const isOwnPost = identity?.publicKey === selectedPost.authorPublicKey;
@@ -1665,10 +1783,14 @@ export function MarketplacePage({ identity, marketClickCount = 0, openPostId, on
         // stayed enabled and called the ordinary accept on it — which the server now refuses, but a member
         // meeting that as a raw error alert is a worse version of the same bug.
         const isRemotePost = !!((selectedPost as any)._remoteNode ?? (selectedPost as any).originNode);
-        const isPulsePost = (selectedPost.authorCallsign || (selectedPost as any).author_callsign) === 'Daily Pulse';
         // A keeper of the enterprise that listed it may edit or pause/resume it, as on the phone (app/post/[id].tsx isOperatorOfAuthor):
         // the node takes the mutation signed with the keeper's own key (apps/server engine/posts.ts updatePost, pausePost, resumePost),
         // for a listing here for everyone. Deleting it stays the author's alone on this page.
+        // "Buy for {enterprise}" (stall slice 2): one per enterprise the reader keeps, by core's one rule (the phone's too), which
+        // also keeps it off another community's listing (`_remoteNode`, `originNode`): the door takes up a listing here only.
+        const takeUps = takeUpButtons({ features: communityInfo?.features, listing: selectedPost, me: identity?.publicKey, keeperOf, enterprises: enterpriseNames });
+        // "Pay now" (stall slice 6): beside the member's own take-up, drawn only where that is, by core's one rule (the phone's too).
+        const payNowHere = payNowShown({ features: communityInfo?.features, listing: selectedPost, me: identity?.publicKey, member: !isVisitor && isMember !== false && isMember !== null });
         const keepsAuthor = !!identity && !isOwnPost && !isRemotePost && keeperOf.includes(selectedPost.authorPublicKey)
             && (selectedPost.audienceScope ?? 'public') === 'public' && !selectedPost.targetGroupId && !selectedPost.targetPubkey;
 
@@ -1680,9 +1802,10 @@ export function MarketplacePage({ identity, marketClickCount = 0, openPostId, on
             : undefined;
         // What the commission costs including the cross-node fee, which is inside the allowance — the server
         // checks `amount + fee`, so a button quoting the bare price would offer a number the route refuses.
-        // TRANSACTION_FEE_RATE lives in @beanpool/core; hardcoding the arithmetic here would be a second
-        // definition of the fee, so it is imported.
-        const commissionNeeded = Math.round(selectedPost.credits * (1 + TRANSACTION_FEE_RATE) * 100) / 100;
+        // The fee is core's feeOf (whole hundredths, truncated once); hardcoding the arithmetic here would be a second
+        // definition of it. A listing without whole hundredths for a price (a peer's from before them, or its kept copy) has no
+        // figure: NaN, so nothing is offered for it, rather than feeOf throwing mid-render.
+        const commissionNeeded = isHundredths(selectedPost.price_c) && selectedPost.price_c >= 0 ? selectedPost.price_c + feeOf(selectedPost.price_c) : NaN;
 
         // A pinned deal (Your deals' View deal, a deal_open refusal) counts only on ITS listing: carried to the next listing
         // opened, it hid Accept there and could put Release (of this deal) on someone else's held listing.
@@ -1692,8 +1815,9 @@ export function MarketplacePage({ identity, marketClickCount = 0, openPostId, on
         const pinnedTx = selectedTxId ? myTransactions.find(t => t.id === selectedTxId && t.postId === selectedPost.id
             && t.status === 'pending') : undefined;
         // A finished one: the page says what became of it, as the phone does for an alert's deal (listingDealLines.finished).
+        // A short standing deal's row is the period last settled, but the deal runs on: core says nothing of it (its panel does).
         const pinnedDone = !pinnedTx && selectedTxId ? myTransactions.find(t => t.id === selectedTxId && t.postId === selectedPost.id) : undefined;
-        const pinnedOver = pinnedDone ? listingDealLines.finished(pinnedDone.status) : null;
+        const pinnedOver = pinnedDone ? listingDealLines.finished(pinnedDone) : null;
         const activeTx = pinnedTx
             ?? myTransactions.find(t => t.postId === selectedPost.id && t.status === 'pending' && (!isOwnPost ? (t.buyerPublicKey === identity?.publicKey || t.sellerPublicKey === identity?.publicKey) : true));
             
@@ -1720,6 +1844,32 @@ export function MarketplacePage({ identity, marketClickCount = 0, openPostId, on
         const deals = listingDeals(keptDeals.length > 0 ? [...myTransactions, ...keptDeals] : myTransactions,
             { id: selectedPost.id, authorPublicKey: selectedPost.authorPublicKey, type: selectedPost.type, status: selectedPost.status }, me, keeperOf);
         const ownRows = deals.own ? [...deals.held].sort((a, b) => Number(b.tx.id === selectedTxId) - Number(a.tx.id === selectedTxId)) : [];
+        // Units priced by quantity (`hourly`, `daily`, `weekly`, `monthly`, `yearly`, and `per_kg`, whose quantity is the weight in
+        // kilos) ask for one; `fixed` and `each` pay what is held.
+        const asksTime = priceUnitTakesQuantity(selectedPost.priceType);
+        // The buyer's "How many would you like?" (DESIGN-per-item-price-fable.md §2.2, slice P3): core's box, the phone's too; null for
+        // any listing not priced each, which keeps its own confirm. Its Confirm sends exactly the total it shows.
+        const eachTakeUp = selectedPost.type === 'offer' && !selectedPost.lendable ? itemTakeUpBox(selectedPost, eachState, selectedPost.authorCallsign) : null;
+        // The price box's stock line: its own people also read how many the deals under way hold, "17 left · 3 held for buyers" (§2.3).
+        const eachStock = deals.own ? itemSellerStock(selectedPost, ownRows.map((m) => m.tx)) : null;
+        // The edit's units: Each (right after Total) on an Offer once the node says it takes them up, and for a listing already
+        // priced each, so an edit never takes its unit away. Lendable offers keep lendable units only (fixed, daily, weekly).
+        const isEditLendable = Boolean(selectedPost.lendable);
+        const baseEditUnits = priceUnitsOffered(communityInfo?.features, editType, selectedPost.priceType);
+        const editUnits = isEditLendable ? baseEditUnits.filter((u) => u === 'fixed' || u === 'daily' || u === 'weekly') : baseEditUnits;
+        const editUnit: typeof editPriceType = editUnits.includes(editPriceType) ? editPriceType : 'fixed';
+        const editEach = !priceMarked && editUnit === 'each';
+        // The node freezes price & unit while any non-standing deal on the listing is requested or held (engine/posts.ts assertPriceNotFrozen).
+        const hasOpenNonStandingDeal = ownRows.some((m) => !m.tx.standingId)
+            || requests.some((r) => (r.status === 'requested' || r.status === 'pending') && !r.standingId);
+        const editOpenMembership = hostLetsInDefault(communityInfo?.features as { openMembership?: boolean } | undefined);
+        const editScope = (selectedPost as any).audience_scope ?? selectedPost.audienceScope ?? 'public';
+        const isEditGroupPost = editScope === 'group' || Boolean((selectedPost as any).target_group_id ?? selectedPost.targetGroupId);
+        const isEditPublicLocal = editScope === 'public' && !isRemotePost && !isEditGroupPost && !((selectedPost as any).target_pubkey ?? (selectedPost as any).targetPubkey);
+        /** What the node held of this listing when the form opened: the count the save is made against, and a stored price for all. */
+        const editStoredItems = selectedPost.priceType === 'each' && editItemStored
+            ? { wasEach: true, unitsLeft: editItemStored.unitsLeft, lot: editItemStored.lot }
+            : { wasEach: false, unitsLeft: null, lot: null };
         // The reader's own request, by core's one rule (dealMoves), as on the phone: theirs to withdraw, a keeper's too (the node
         // lets a keeper ask for their enterprise's lendable Offer or offer to help with its Need), and never on its own people's
         // list to approve or deny as the enterprise. Every other request stays on that list.
@@ -1740,7 +1890,7 @@ export function MarketplacePage({ identity, marketClickCount = 0, openPostId, on
         // Release where the reader pays, as themselves or, a keeper, at the enterprise's own door (routes/treasury.ts).
         const releaseRow = async (m: DealMoves<MarketplaceTransaction>) => {
             if (!identity) return;
-            const finalHours = selectedPost.priceType !== 'fixed' ? completeHoursValue : undefined;
+            const finalHours = asksTime ? completeHoursValue : undefined;
             setAccepting(true);
             try {
                 if (m.asKeeper) await treasuryComplete(m.actingAs, m.tx.id, finalHours);
@@ -1755,7 +1905,7 @@ export function MarketplacePage({ identity, marketClickCount = 0, openPostId, on
                     setPromptReviewForTx(reviewTargetOf(m.tx, me));
                 }
             } catch (e: any) {
-                setError(e.message || t('Failed to complete transaction'));
+                if (!giftSheetFor(e)) setError(e.message || t('Failed to complete transaction'));
             } finally {
                 setAccepting(false);
             }
@@ -1778,12 +1928,136 @@ export function MarketplacePage({ identity, marketClickCount = 0, openPostId, on
             setMessaging(true);
             try {
                 const result = await createConversationApi('dm', [identity.publicKey, peer], identity.publicKey, undefined, selectedPost.id);
+                chatAboutDrafts.set(result.conversation.id, aboutOfPost(selectedPost));
                 if (onNavigate) onNavigate('messages', result.conversation.id);
             } catch (e: any) {
-                setError(e.message || t('Failed to start conversation'));
+                setError(nodeRefusal(e)?.message ?? (e.message || t('Failed to start conversation')));
             } finally {
                 setMessaging(false);
             }
+        };
+        // A standing deal (DESIGN-standing-deals-fable §2.2, §4; Marty, 9 Nov: the price unit decides it): a listing priced per
+        // week or per month is taken up as one, the payer signing its authorisation. Hourly, daily and fixed stay one-off, and so
+        // does a free one (0 Beans: nothing to hold each period), by core's one rule, as on the phone.
+        const standingUnit = standingUnitForListing(selectedPost.priceType, selectedPost.price_c);
+        const standingOffer = !!standingUnit && selectedPost.type === 'offer' && !selectedPost.lendable;
+        const standingNeed = !!standingUnit && selectedPost.type === 'need';
+        // A standing deal running on it shows its panel: nothing of it is held, so it is never a deal to release.
+        const standingRunning = deals.standing.length > 0;
+        const standingStep = async (step: () => Promise<unknown>) => {
+            setAccepting(true);
+            try {
+                await step();
+                afterDealStep();
+            } catch (e: any) {
+                setError(nodeRefusal(e)?.message ?? (e.message || t('Try again')));
+            } finally {
+                setAccepting(false);
+            }
+        };
+        // A short week (DESIGN-getting-paid-fable §3.1): the panel's lowering, ask, answer or take-back, as on the phone. A
+        // refusal goes back to the panel in words, which shows it on its sheet and changes nothing; a yes reads the deal again.
+        const lowerStep = async (step: StandingLowerStep) => {
+            try {
+                if (step.move === 'lower') await lowerStandingPeriod(step.standingId, step.changeId, step.periodNo, step.beans_c);
+                else if (step.move === 'answer') await answerStandingAsk(step.standingId, step.changeId, step.yes);
+                else await withdrawStandingAsk(step.standingId, step.changeId);
+            } catch (e: any) {
+                throw new Error(nodeRefusal(e)?.message ?? (e?.message || t('Try again')));
+            }
+            afterDealStep();
+        };
+        // Agree (§2.2, §6): the payer's app signs the authorisation (core builds the text and its bytes) and sends it with the
+        // accept (an Offer) or the approval (a Need's author, paying the helper the request names).
+        const takeUpStanding = async (choice: StandingChoice, payee: string, approveTxId?: string) => {
+            if (!identity || !standingUnit) return;
+            setAccepting(true);
+            try {
+                const standing = await signStandingStart(standingFieldsFor({
+                    listingId: selectedPost.id, payee, beansPerPeriod_c: selectedPost.price_c, unit: standingUnit,
+                    maxPeriods: choice.periods, startsAt: choice.startsAt,
+                }));
+                if (approveTxId) await approveMarketplaceRequest(approveTxId, identity.publicKey, standing);
+                else await acceptMarketplacePost(selectedPost.id, identity.publicKey, undefined, standing);
+                setShowAcceptConfirm(false);
+                setApprovingStanding(null);
+                if (approveTxId) setRequests(prev => prev.filter(r => r.id !== approveTxId));
+                else handleMessageAuthor();
+                afterDealStep();
+            } catch (err) {
+                const open = openDealIn(err);
+                if (open) {
+                    alert(t('You already have a deal under way on this. Finish or cancel it first.'));
+                    setShowAcceptConfirm(false);
+                    if (open.transactionId) setSelectedTxId(open.transactionId);
+                    afterDealStep();
+                } else {
+                    if (!giftSheetFor(err)) alert(explainTradeError(err));
+                }
+            } finally {
+                setAccepting(false);
+            }
+        };
+        // Confirm in the per-item box (§2.2): exactly the number, the way and the total it showed (core itemTakeUpBox's send). When
+        // the listing has moved on since (a count, the price for all, a price), the node holds nothing and says why: the sentence
+        // goes in the box and the listing is read again, so the member chooses on it as it is now. Never a different amount.
+        const takeUpEach = async (send: { hours: number; itemOption: 'each' | 'lot'; expect_c: number } | null) => {
+            if (!identity || !send || accepting || authorEnterpriseInactive) return;
+            setAccepting(true);
+            setEachRefusal(null);
+            try {
+                await acceptMarketplacePost(selectedPost.id, identity.publicKey, send.hours, undefined, { itemOption: send.itemOption, expect_c: send.expect_c });
+                setShowAcceptConfirm(false);
+                handleMessageAuthor();
+                afterDealStep();
+            } catch (err) {
+                const refused = itemTakeUpRefusalIn(err);
+                const open = refused ? null : openDealIn(err);
+                if (refused) {
+                    setEachRefusal(refused.text);
+                    const id = selectedPost.id;
+                    await getMarketplacePosts({ id })
+                        .then(rows => { if (rows[0]) setSelectedPost(prev => (prev?.id === id ? rows[0] : prev)); })
+                        .catch(() => {});
+                    refresh();
+                } else if (open) {
+                    alert(t('You already have a deal under way on this. Finish or cancel it first.'));
+                    setShowAcceptConfirm(false);
+                    if (open.transactionId) setSelectedTxId(open.transactionId);
+                    afterDealStep();
+                } else {
+                    if (!giftSheetFor(err)) alert(explainTradeError(err));
+                }
+            } finally {
+                setAccepting(false);
+            }
+        };
+        // A take-up for an enterprise refused because the listing moved on: read it again, so the keeper chooses on it as it is now.
+        const readListingAgain = () => {
+            const id = selectedPost.id;
+            getMarketplacePosts({ id })
+                .then(rows => { if (rows[0]) setSelectedPost(prev => (prev?.id === id ? rows[0] : prev)); })
+                .catch(() => {});
+            refresh();
+        };
+        // Pay now asks what the member's own take-up asks before its box opens: a name and a photo.
+        const payNowGate = async () => {
+            const status = await getProfileStatus(identity);
+            if (!status.complete) { setProfileGateMsg(profileGateSentence(status)); return false; }
+            return true;
+        };
+        // The node answered a Pay now: paid, or held with the node's words saying where (Your deals; the listing shows it too).
+        const afterPayNow = (answer: TakeUpAnswer) => {
+            afterDealStep();
+            if (answer.released) { alert(t('Payment released successfully!')); return; }
+            alert(answer.held ?? t(PAY_NOW_WORDS.held));
+        };
+        // The node answered a take-up for an enterprise: paid, or held with where to find it (the enterprise's page, its deals).
+        const afterTakeUp = (b: TakeUpButton, answer: TakeUpAnswer) => {
+            readListingAgain();
+            if (answer.released) { alert(t('Payment released successfully!')); return; }
+            alert(answer.held ?? '');
+            onNavigate?.('enterprise', b.enterprise);
         };
         const renderOwnDeal = (m: DealMoves<MarketplaceTransaction>) => {
             const tx = m.tx;
@@ -1798,7 +2072,9 @@ export function MarketplacePage({ identity, marketClickCount = 0, openPostId, on
                     className={`bg-white dark:bg-nature-900 border rounded-lg p-3 shadow-sm flex flex-col gap-2 ${tx.id === selectedTxId ? 'border-emerald-400 dark:border-emerald-600' : 'border-nature-200 dark:border-nature-800'}`}
                 >
                     <p className="text-sm font-bold text-nature-900 dark:text-white break-words">
-                        {listingDealLines.heldRow(otherName, tx.credits, formatDate(new Date(tx.createdAt), 'day-month'))}
+                        {/* A per-item deal says how many (§2.3): "Dana · 3 for 900 Beans held · since 11 Nov". */}
+                        {itemDealRow(tx, otherName, formatDate(new Date(tx.createdAt), 'day-month'))
+                            ?? listingDealLines.heldRow(otherName, tx.amount_c, formatDate(new Date(tx.createdAt), 'day-month'))}
                     </p>
                     {!m.release && (
                         <p className="text-xs font-semibold text-amber-700 dark:text-amber-400">
@@ -1807,7 +2083,7 @@ export function MarketplacePage({ identity, marketClickCount = 0, openPostId, on
                     )}
                     {m.release && (confirming ? (
                         <div className="bg-emerald-50 dark:bg-emerald-950/30 border border-emerald-200 dark:border-emerald-800 rounded-lg p-3">
-                            {selectedPost.priceType !== 'fixed' && (
+                            {asksTime && (
                                 <label className="block text-xs font-bold text-emerald-700 dark:text-emerald-500 mb-2 uppercase tracking-wider">
                                     {actualWorkedLabel(selectedPost.priceType)}
                                     <input
@@ -1821,7 +2097,7 @@ export function MarketplacePage({ identity, marketClickCount = 0, openPostId, on
                             )}
                             {/* What Release moves on this deal, at its own rate for the time typed, and to whom (the panel's line). */}
                             <p data-testid={`release-line-${tx.id}`} className="text-center mb-2 text-xs font-bold text-emerald-800 dark:text-emerald-300 bg-white dark:bg-nature-900 py-2 rounded-lg border border-emerald-100 dark:border-emerald-900 break-words">
-                                {releaseLine(tx, selectedPost, selectedPost.priceType !== 'fixed' ? completeHoursRead : null, otherName)}
+                                {releaseLine(tx, selectedPost, asksTime ? completeHoursRead : null, otherName)}
                             </p>
                             <div className="flex gap-2">
                                 <button
@@ -1835,10 +2111,10 @@ export function MarketplacePage({ identity, marketClickCount = 0, openPostId, on
                                 <button
                                     type="button"
                                     onClick={() => releaseRow(m)}
-                                    disabled={accepting || (selectedPost.priceType !== 'fixed' && !(completeHoursValue > 0))}
+                                    disabled={accepting || (asksTime && !(completeHoursValue > 0))}
                                     className="flex-1 py-2 rounded-lg font-bold text-bp-commit-on text-sm bg-bp-commit-fill hover:bg-bp-commit-hover disabled:opacity-60"
                                 >
-                                    {accepting ? t('Processing...') : t('Release Credits')}
+                                    {accepting ? t('Processing...') : t('Release Beans')}
                                 </button>
                             </div>
                         </div>
@@ -1848,12 +2124,12 @@ export function MarketplacePage({ identity, marketClickCount = 0, openPostId, on
                             onClick={() => {
                                 setReleaseRowId(tx.id);
                                 setShowCompleteConfirm(true);
-                                if (selectedPost.priceType !== 'fixed') setCompleteHours(tx.hours ? formatNumber(tx.hours) : '1');
+                                if (asksTime) setCompleteHours(tx.hours ? formatNumber(tx.hours) : '1');
                             }}
                             disabled={accepting}
                             className="w-full py-2.5 rounded-lg font-bold text-bp-commit-on text-sm bg-bp-commit-fill hover:bg-bp-commit-hover disabled:opacity-60"
                         >
-                            {t('✅ Release Credits')}
+                            {t('✅ Release Beans')}
                         </button>
                     ))}
                     {m.cancelHold && (
@@ -1880,8 +2156,24 @@ export function MarketplacePage({ identity, marketClickCount = 0, openPostId, on
             );
         };
 
-        const hasPhotosColumn = !!selectedPost.photos && selectedPost.photos.length > 0;
+        // The photos with something in them; the lightbox opens each whole (the same 800 px photo, nothing stored).
+        const photos = (selectedPost.photos ?? []).filter(photo => typeof photo === 'string' && photo.trim() !== '');
+        const hasPhoto = photos.length > 0;
+        const isPinned = pinLive(selectedPost as any);
+        const openPhoto = (i: number, trigger: HTMLElement) =>
+            setLightboxState({ isOpen: true, photos, initialIndex: i, title: selectedPost.title, triggerElement: trigger });
+        const photoLabel = (i: number) => t('View enlarged photo {n} of {total}: {title}', { n: i + 1, total: photos.length, title: selectedPost.title });
 
+        // The listing's page on the event page's frame (DESIGN-detail-pages-fable.md §2.1, as DESIGN-detail-pages-frame-fable.md
+        // §1.7 and §3 amend it; slice DW3): no outer card, the column is the page, and its boxes are the card family's
+        // (components/market-card-shell.ts). Top to bottom, as the phone's page: the chips and how long ago, the notices, the
+        // title, the terms box, the action (the whole deal area as one block: what became of a named deal, a deal under way, the
+        // requests, the take-up, the rating, the author's own tools), the photo (4:3; the category's tile without one), the quiet
+        // row (Message, Share), the description and the tags, Posted by, the author's show-on-global row, a convenor's box, and
+        // Report. The take-up comes before the photo, so it is on the first screen at 320 px and 130% text.
+        // DOM order is the phone's: words, price, action, photos. No order-*, so focus follows the screen there. Wide screens place
+        // the columns (from 768 px, the event page's layout): the photos left, spanning the three rows, and the head, the action
+        // and the rest right, one row each, so Tab reads the right column's chips, title, terms and take-up before the photos.
         return (
             <div className="p-4 sm:p-6 w-full max-w-3xl mx-auto pb-24" style={{ paddingBottom: 'calc(var(--bottom-nav-offset) + 4rem)' }}>
                 {/* Back Button */}
@@ -1892,45 +2184,45 @@ export function MarketplacePage({ identity, marketClickCount = 0, openPostId, on
                         setEditMode(false);
                         setEditPhotos([]);
                     }}
-                    className="mb-4 flex items-center gap-2 text-nature-500 hover:text-nature-700 dark:hover:text-nature-400 font-bold transition-colors"
+                    className="mb-4 min-h-[48px] flex items-center gap-2 text-nature-500 hover:text-nature-700 dark:hover:text-nature-400 font-bold transition-colors cursor-pointer"
                 >
                     <span className="text-xl leading-none">←</span> {t('Back to Market')}
                 </button>
-                
-                {/* Post card */}
-                <div className="bg-white dark:bg-nature-950 rounded-2xl border border-nature-200 dark:border-nature-800 shadow-soft overflow-hidden mb-4">
-                    {/* Type + category header */}
-                    <div 
-                        className="flex justify-between items-center px-4 py-3 border-b"
-                        style={{ backgroundColor: `${typeColor}15`, borderBottomColor: `${typeColor}30` }}
-                    >
-                        <div className="flex items-center gap-2">
-                            <span className="text-2xl">{isPulsePost ? '🗞️' : (cat?.emoji ?? '🌐')}</span>
-                            <span 
-                                className="text-xs font-black uppercase tracking-wider"
-                                style={{ color: isPulsePost ? '#d97706' : typeColor }}
-                            >
-                                {isPulsePost ? t('🗞️ DAILY PULSE') : t('{type} · {category}', { type: selectedPost.type === 'offer' ? t('🟢 Offer') : t('🟠 Need'), category: cat ? t(cat.label) : selectedPost.category })}
-                            </span>
-                        </div>
-                        <span className="text-xs font-semibold text-nature-500 dark:text-nature-400">{ago}</span>
-                    </div>
+                <PostPinDetail
+                    post={selectedPost}
+                    identity={identity}
+                    isOwnerOrAdmin={isOwnerOrAdmin}
+                    featuresPins={featuresPins}
+                    onPostUpdated={(p) => { setSelectedPost(p); refresh().catch(() => {}); }}
+                />
 
-                    {/* Content */}
-                    <div className="p-5 md:p-6">
-                        <PostPinDetail
-                            post={selectedPost}
-                            identity={identity}
-                            isOwnerOrAdmin={isOwnerOrAdmin}
-                            featuresPins={featuresPins}
-                            onPostUpdated={(p) => { setSelectedPost(p); refresh().catch(() => {}); }}
-                        />
+                <div
+                    data-testid="listing-detail"
+                    className={`w-full min-w-0 flex flex-col gap-3 ${hasPhoto ? 'md:grid md:grid-cols-2 md:grid-rows-[auto_auto_1fr] md:gap-x-6 md:gap-y-3 md:items-start' : ''}`}
+                >
+                    {/* 1 to 6: the chips and how long ago, the notices, the title, the terms. */}
+                    <div data-testid="listing-head" className={`flex flex-col gap-2 min-w-0 ${hasPhoto ? 'md:col-start-2 md:row-start-1' : ''}`}>
+                        {/* The list card's chips, in its order (type · PINNED · category · RECURRING · CASH TOO · PAUSED), and "3d ago" at the row's end. */}
+                        <div data-testid="listing-chips" className="flex flex-wrap items-center gap-1 min-w-0">
+                            <span data-testid="listing-type-chip" className={chip(selectedPost.type === 'offer' ? 'offer' : 'need')}>{upperCase(typeWords(selectedPost.type))}</span>
+                            {isPinned && <span data-testid="listing-pinned-chip" className={chip('pinned')}>{t('📌 PINNED')}</span>}
+                            {cat && (
+                                <span data-testid="listing-category-chip" className={chip('quiet')}>{cat.emoji} <span>{t(cat.label)}</span></span>
+                            )}
+                            {selectedPost.repeatable && <span data-testid="listing-recurring-chip" className={chip('quiet')}>{t('↻ RECURRING')}</span>}
+                            {selectedPost.cashAlsoNeeded && (
+                                <span className={chip('warn')} title={selectedPost.type === 'need' ? t('Cash offered too for fuel or materials — agreed in chat') : t('Cash also needed for fuel or materials — agreed in chat')}>{t('💸 CASH TOO')}</span>
+                            )}
+                            {selectedPost.status === 'paused' && <span data-testid="listing-paused-chip" className={chip('warn')}>{upperCase(t('⏸ Paused'))}</span>}
+                            <span data-testid="listing-ago" className={`ms-auto shrink-0 ${PAGE_TYPE.note} font-semibold ${PAGE_INK.secondary}`}>{ago}</span>
+                        </div>
+
                         {/* Enterprise Season State Banners */}
                         {authorEnterpriseInactive?.paused && authorEnterpriseInactive?.status !== 'winding_up' && authorEnterpriseInactive?.status !== 'completed' && (
                             <div
                                 role="alert"
                                 aria-live="polite"
-                                className="mb-4 p-4 rounded-xl bg-amber-50 dark:bg-amber-950/40 border-2 border-amber-400 dark:border-amber-600 text-amber-950 dark:text-amber-100 text-xs font-semibold flex items-center gap-3 shadow-xs"
+                                className="p-4 rounded-xl bg-amber-50 dark:bg-amber-950/40 border-2 border-amber-400 dark:border-amber-600 text-amber-950 dark:text-amber-100 text-xs font-semibold flex items-center gap-3 shadow-xs"
                             >
                                 <span className="text-2xl" aria-hidden="true">⏸️</span>
                                 <div>
@@ -1945,7 +2237,7 @@ export function MarketplacePage({ identity, marketClickCount = 0, openPostId, on
                             <div
                                 role="alert"
                                 aria-live="polite"
-                                className="mb-4 p-4 rounded-xl bg-rose-50 dark:bg-rose-950/40 border-2 border-rose-400 dark:border-rose-600 text-rose-950 dark:text-rose-100 text-xs font-semibold flex items-center gap-3 shadow-xs"
+                                className="p-4 rounded-xl bg-rose-50 dark:bg-rose-950/40 border-2 border-rose-400 dark:border-rose-600 text-rose-950 dark:text-rose-100 text-xs font-semibold flex items-center gap-3 shadow-xs"
                             >
                                 <span className="text-2xl" aria-hidden="true">⏳</span>
                                 <div>
@@ -1960,7 +2252,7 @@ export function MarketplacePage({ identity, marketClickCount = 0, openPostId, on
                             <div
                                 role="alert"
                                 aria-live="polite"
-                                className="mb-4 p-4 rounded-xl bg-stone-100 dark:bg-stone-900 border-2 border-stone-300 dark:border-stone-700 text-stone-900 dark:text-stone-100 text-xs font-semibold flex items-center gap-3 shadow-xs"
+                                className="p-4 rounded-xl bg-stone-100 dark:bg-stone-900 border-2 border-stone-300 dark:border-stone-700 text-stone-900 dark:text-stone-100 text-xs font-semibold flex items-center gap-3 shadow-xs"
                             >
                                 <span className="text-2xl" aria-hidden="true">🏁</span>
                                 <div>
@@ -1972,198 +2264,76 @@ export function MarketplacePage({ identity, marketClickCount = 0, openPostId, on
                             </div>
                         )}
 
-                        {(!selectedPost.photos || selectedPost.photos.length === 0) && (
-                            <div className="w-full aspect-[3/1] rounded-xl overflow-hidden mb-3">
-                                <CategoryTile
-                                    category={selectedPost.category}
-                                    kind={isPulsePost ? 'pulse' : ((selectedPost.type as string) === 'event' ? 'event' : 'listing')}
-                                    size="banner"
-                                />
+                        {/* Who can see it: with the notices, before the title, where the phone's page draws its group banner. */}
+                        {(selectedPost.audienceScope === 'group' || !!selectedPost.targetGroupId) && (
+                            <div className="p-3 rounded-xl bg-emerald-50 dark:bg-emerald-950/40 border-2 border-emerald-500 flex items-center gap-2.5 text-xs text-emerald-900 dark:text-emerald-200 font-bold">
+                                <span className="text-base">🔒</span>
+                                <span>{selectedPost.targetGroupName ? t('Only {group} can see this', { group: selectedPost.targetGroupName }) : t('Only group members can see this')}</span>
                             </div>
                         )}
 
-                        {/* DOM order is the phone's: words, photos, price. No order-*, so focus follows the screen there. Wide screens place the columns: photos left, the rest right, so Tab reads the right column's chips before the left column's photos. */}
-                        <div className={hasPhotosColumn ? "flex flex-col md:grid md:grid-cols-2 md:grid-rows-[auto_1fr] md:gap-x-6 md:items-start" : ""}>
-                            <div className={`${hasPhotosColumn ? "md:col-start-2 md:row-start-1" : ""} flex flex-col`}>
-                                <h2 className="text-xl font-bold text-nature-950 dark:text-white mb-3 leading-tight">
-                                    {selectedPost.status === 'paused' && (
-                                        <span className="inline-block align-middle mr-2 px-2 py-0.5 rounded-full text-[11px] font-extrabold uppercase tracking-wide bg-bp-chip-warn-tint text-bp-chip-warn-ink">{t('⏸ Paused')}</span>
-                                    )}
-                                    {selectedPost.title}
-                                </h2>
-                                {selectedPost.status === 'completed' && (
-                                    <p className="text-sm font-semibold text-nature-600 dark:text-nature-300 mb-3">
-                                        {selectedPost.type === 'need' ? t('This need has been met.') : t('This offer is finished.')}
-                                    </p>
-                                )}
+                        <h2 dir="auto" className={`m-0 ${PAGE_TYPE.listingTitle} text-nature-950 dark:text-white break-words`}>
+                            {selectedPost.title}
+                        </h2>
+                        {selectedPost.status === 'completed' && (
+                            <p className={`m-0 text-sm font-semibold ${PAGE_INK.secondary}`}>
+                                {selectedPost.type === 'need' ? t('This need has been met.') : t('This offer is finished.')}
+                            </p>
+                        )}
 
-                                {(selectedPost.audienceScope === 'group' || !!selectedPost.targetGroupId) && (
-                                    <div className="p-3 mb-4 rounded-xl bg-emerald-50 dark:bg-emerald-950/40 border-2 border-emerald-500 flex items-center gap-2.5 text-xs text-emerald-900 dark:text-emerald-200 font-bold">
-                                        <span className="text-base">🔒</span>
-                                        <span>{selectedPost.targetGroupName ? t('Only {group} can see this', { group: selectedPost.targetGroupName }) : t('Only group members can see this')}</span>
-                                    </div>
-                                )}
-
-                                {selectedPost.description && (
-                                    <p dir="auto" className="text-base text-nature-600 dark:text-nature-300 leading-relaxed mb-5 whitespace-pre-wrap">
-                                        {selectedPost.description}
-                                    </p>
-                                )}
-
-                                <PostTagChips tags={selectedPost.tags} freeTags={selectedPost.freeTags} onPick={openTag} onPickFree={openFree} className="mb-5" />
+                        {/* 6. The terms box, on the shell: the label in small capitals, then the value, left-aligned, in the page's own
+                            font. Where Beans live in a local community: what it asks in return, and the line that says where. */}
+                        {priceMarked && (
+                            <div className={`mt-1 ${PAGE_BOX}`} data-testid="listing-in-return">
+                                <p className={BOX_LABEL.muted}>{t('In return')}</p>
+                                {/* lib/visitor-lobby.ts NO_BEANS_TERMS_TEXT's words, and the phone's key (utils/market-global.ts). */}
+                                <p className={`m-0 mb-2 ${PAGE_TYPE.termsValue} text-nature-950 dark:text-white break-words`}>{t('Free, a swap, or ask')}</p>
+                                <LocalCommunityLine feature="beans" text={t(LOCAL_COMMUNITY_LINES.price)} {...markWays} />
                             </div>
-
-                            {/* Photos */}
-                            {selectedPost.photos && selectedPost.photos.length > 0 && (
-                                <div className="flex md:flex-col gap-2 overflow-x-auto md:overflow-visible mb-5 md:mb-0 pb-2 snap-x md:col-start-1 md:row-start-1 md:row-span-2">
-                                    {selectedPost.photos.map((photo, i) => (
-                                        <button
-                                            key={i}
-                                            type="button"
-                                            onClick={(e) =>
-                                                setLightboxState({
-                                                    isOpen: true,
-                                                    photos: selectedPost.photos!,
-                                                    initialIndex: i,
-                                                    title: selectedPost.title,
-                                                    triggerElement: e.currentTarget,
-                                                })
-                                            }
-                                            aria-label={t('View enlarged photo {n} of {total}: {title}', { n: i + 1, total: selectedPost.photos!.length, title: selectedPost.title })}
-                                            className="h-40 sm:h-64 md:h-72 w-auto md:w-full rounded-xl overflow-hidden border border-nature-200 dark:border-nature-800 shrink-0 snap-start shadow-sm cursor-zoom-in focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-nature-500 transition-transform active:scale-[0.98]"
-                                        >
-                                            <img
-                                                src={photo}
-                                                alt={t('photo {n}', { n: i + 1 })}
-                                                className="h-40 sm:h-64 md:h-72 w-auto md:w-full object-cover"
-                                            />
-                                        </button>
-                                    ))}
-                                </div>
-                            )}
-
-                            <div className={`${hasPhotosColumn ? "md:col-start-2 md:row-start-2" : ""} flex flex-col`}>
-                                {/* Credits; where Beans live in a local community, what the description asks in return and the line */}
-                                {!isPulsePost && priceMarked && (
-                                    <div className="bg-oat-50 dark:bg-nature-900 rounded-xl p-4 border border-nature-100 dark:border-nature-800 shadow-inner" data-testid="listing-in-return">
-                                        <span className="text-xs font-bold text-nature-500 dark:text-nature-400 uppercase tracking-widest block mb-1">{t('In return')}</span>
-                                        {/* lib/visitor-lobby.ts NO_BEANS_TERMS_TEXT's words, and the phone's key (utils/market-global.ts). */}
-                                        <p className="font-bold text-nature-900 dark:text-white mb-2">{t('Free, a swap, or ask')}</p>
-                                        <LocalCommunityLine feature="beans" text={t(LOCAL_COMMUNITY_LINES.price)} {...markWays} />
-                                    </div>
-                                )}
-                                {!isPulsePost && !priceMarked && (
-                                    <div className="bg-oat-50 dark:bg-nature-900 rounded-xl p-4 text-center border border-nature-100 dark:border-nature-800 shadow-inner block">
-                                        <span className="text-xs font-bold text-nature-500 dark:text-nature-400 uppercase tracking-widest block mb-1">
-                                            {selectedPost.type === 'offer' ? t('Asking Price') : t('Willing to Pay')}
+                        )}
+                        {!priceMarked && (
+                            <div className={`mt-1 ${PAGE_BOX}`} data-testid="listing-price">
+                                {/* A listing priced at 0 reads Free (core listing-price.ts, as on every card): a Need says "Free help wanted", and
+                                    its label is "Price", not "Willing to pay" over a figure that pays nothing. The words are the figure: no Beans
+                                    sign, no unit, and a screen reader reads "Free", not "0 B". */}
+                                <p className={BOX_LABEL.muted}>
+                                    {freePriceLabel(selectedPost.price_c, selectedPost.type) ?? (selectedPost.type === 'offer' ? t('Asking Price') : t('Willing to Pay'))}
+                                </p>
+                                <div className={`flex flex-row flex-wrap items-center gap-x-1 min-w-0 ${PAGE_TYPE.price} text-nature-950 dark:text-white`}>
+                                    {freePriceWords(selectedPost.price_c, selectedPost.type, 'box') ?? (perItemCard(selectedPost) ? <BeansText text={perItemCard(selectedPost)!.price!} px={20} /> : (<>
+                                        <span>{formatHundredths(selectedPost.price_c)}</span>
+                                        <span className={`inline-flex items-center shrink-0 ${PAGE_TYPE.priceUnit} ${PAGE_INK.secondary}`}>
+                                            <img src="/assets/bean.png" style={{ width: '20px', height: '20px', marginRight: '2px', flexShrink: 0 }} alt={t('B', undefined, 'the Beans sign')} />
+                                            {priceUnitSuffix(selectedPost.priceType)}
                                         </span>
-                                        <div className="text-3xl font-bold text-nature-900 dark:text-white font-mono tracking-tight" style={{ display: 'flex', flexDirection: 'row', alignItems: 'center', flexWrap: 'nowrap' }}>
-                                            <span>{formatNumber(selectedPost.credits)}</span>
-                                            <span className="text-xl text-nature-400 font-sans font-medium flex items-center" style={{ flexShrink: 0 }}>
-                                                <img src="/assets/bean.png" style={{ width: '20px', height: '20px', marginLeft: '4px', marginRight: '2px', flexShrink: 0 }} alt={t('B', undefined, 'the Beans sign')} />
-                                                {priceUnit(selectedPost.priceType)}
-                                            </span>
-                                        </div>
-                                        {selectedPost.credits > 0 && (
-                                            <p className="text-nature-400 text-xs mt-1 font-mono">
-                                                {t('≈ {n} hrs', { n: formatNumber(selectedPost.credits / 40, 1) })}
-                                            </p>
+                                    </>))}
+                                </div>
+                                {/* An Offer priced for each one (DESIGN-per-item-price-fable.md §2.2): how many are left, then the price
+                                    for all of them while it is on offer. The hours it comes to is for a price of a person's time, so an item
+                                    price does not carry it. */}
+                                {perItemCard(selectedPost) && (
+                                    <>
+                                        <p data-testid="listing-each-stock" className={`m-0 mt-1 ${PAGE_TYPE.note} ${PAGE_INK.secondary}`}>{eachStock ?? perItemCard(selectedPost)!.stock}</p>
+                                        {perItemCard(selectedPost)!.boxLot && (
+                                            <p data-testid="listing-each-lot" className={`m-0 mt-0.5 ${PAGE_TYPE.note} ${PAGE_INK.secondary}`}>{perItemCard(selectedPost)!.boxLot}</p>
                                         )}
-                                    </div>
+                                    </>
+                                )}
+                                {selectedPost.price_c > 0 && !perItemCard(selectedPost) && (
+                                    <p className={`m-0 mt-1 ${PAGE_TYPE.note} ${PAGE_INK.secondary}`}>
+                                        {t('≈ {n} hrs', { n: formatNumber(selectedPost.price_c / 4000, 1) })}
+                                    </p>
                                 )}
                             </div>
-                        </div>
-                    </div>
-                </div>
-
-                {/* Author section */}
-                <div className="bg-white dark:bg-nature-950 rounded-2xl border border-nature-200 dark:border-nature-800 p-4 shadow-sm mb-4">
-                    <p className="text-[0.65rem] text-nature-400 dark:text-nature-400 font-bold uppercase tracking-widest mb-3">
-                        {t('Posted by')}
-                    </p>
-                    <button 
-                        onClick={() => { if (onOpenProfile) onOpenProfile(selectedPost.authorPublicKey); }}
-                        className="flex items-start gap-4 text-left w-full hover:bg-oat-50/50 dark:hover:bg-black/20 p-2 -ml-2 rounded-xl transition-colors"
-                    >
-                        {/* Avatar */}
-                        {loadingProfile ? (
-                            <div className="w-14 h-14 rounded-full bg-nature-100 dark:bg-nature-800 animate-pulse shrink-0" />
-                        ) : (
-                            <MemberAvatar avatarUrl={authorProfile?.avatar} pubkey={selectedPost.authorPublicKey} callsign={selectedPost.authorCallsign} size={56} className="border-2 border-white shadow-sm" />
                         )}
-                        <div className="flex-1 min-w-0">
-                            <p className="font-bold text-lg text-nature-950 dark:text-white mb-0.5 truncate flex items-center gap-1.5">
-                                <span className="text-base text-amber-600">🤝</span> {selectedPost.authorCallsign}
-                            </p>
-                            {/* Star rating */}
-                            <p className="text-amber-500 text-sm mb-1.5 flex items-center flex-wrap gap-1">
-                                {'★'.repeat(Math.round(authorAvgRating.average))}{'☆'.repeat(5 - Math.round(authorAvgRating.average))}
-                                <span className="text-nature-500 text-xs ml-1 font-medium">
-                                    {authorAvgRating.count > 0 ? (
-                                        <>
-                                            {t('{average} ({n})', { average: formatNumber(authorAvgRating.average, 1), n: authorAvgRating.count })}
-                                            {authorAvgRating.asProvider && authorAvgRating.asProvider.count > 0 && (
-                                                <span className="ml-2 text-[0.65rem] bg-amber-50 dark:bg-amber-950/40 px-1.5 py-0.5 rounded text-amber-700 dark:text-amber-300">
-                                                    📤 {formatNumber(authorAvgRating.asProvider.average, 1)}
-                                                </span>
-                                            )}
-                                            {authorAvgRating.asReceiver && authorAvgRating.asReceiver.count > 0 && (
-                                                <span className="ml-1 text-[0.65rem] bg-indigo-50 px-1.5 py-0.5 rounded text-indigo-700">
-                                                    📥 {formatNumber(authorAvgRating.asReceiver.average, 1)}
-                                                </span>
-                                            )}
-                                        </>
-                                    ) : t('No ratings yet')}
-                                </span>
-                            </p>
-                            {authorProfile?.bio && (
-                                <p dir="auto" className="text-sm text-nature-600 dark:text-nature-400 leading-snug mb-0">
-                                    {authorProfile.bio}
-                                </p>
-                            )}
-                            {authorProfile?.contact && authorProfile.contact.visibility !== 'hidden' && (
-                                <p className="text-xs text-nature-500 dark:text-nature-300 mt-2 font-medium bg-oat-50 dark:bg-nature-900 px-2 py-1 rounded-lg inline-block border border-nature-100 dark:border-nature-800">
-                                    📧 {authorProfile.contact.value}
-                                </p>
-                            )}
-                        </div>
-                    </button>
-                    {selectedPost.shopId && (
-                        <div className="mt-2 pt-2 border-t border-nature-100 dark:border-nature-800">
-                            <button
-                                type="button"
-                                onClick={() => onNavigate?.('shop', selectedPost.shopId!)}
-                                data-testid="post-shop-link"
-                                className="flex items-center gap-2 text-sm font-semibold text-bp-ink-brand hover:underline bg-transparent border-0 p-0 cursor-pointer"
-                            >
-                                <span aria-hidden="true">🏪</span>
-                                <span>{t('View shop')}</span>
-                            </button>
-                        </div>
-                    )}
-                    {/* Where anyone can join, another member reads this place to about 1 km (DESIGN-global-member-privacy-fable.md
-                        §4): said here, so a pin on the map is never taken for the door. */}
-                    {placeShownRoughly(selectedPost, identity?.publicKey, openMembership) && (
-                        <p data-testid="rough-place-line" className="m-0 mt-2 text-sm text-nature-600 dark:text-nature-300 leading-snug break-words">
-                            {t(PLACE_WORDS.roughPlace, { name: selectedPost.authorCallsign })}
-                        </p>
-                    )}
-                </div>
+                    </div>
 
-                 {/* Share with members, and outside the community where it allows it (front doors S6). */}
-                 <SharePostButtons post={selectedPost} />
-
-                 {!!identity && selectedPost.authorPublicKey === identity.publicKey && (
-                     <ShowOnGlobalHostRow
-                         post={selectedPost}
-                         identity={identity}
-                         enabled={(selectedPost.audienceScope ?? 'public') === 'public' && !selectedPost.originNode && !selectedPost.shownCopy
-                             && typeof selectedPost.lat === 'number' && typeof selectedPost.lng === 'number' && ['active', 'paused', 'pending'].includes(selectedPost.status)}
-                         listing
-                     />
-                 )}
-
-                 {/* Action buttons */}
+                    {/*
+                      * 7. The action: the deal area as one block, moved whole from the foot of the page (nothing in it added or
+                      * taken away; its blocks keep their own lines). Before the photo, its own row in the grid; its first block's
+                      * own top margin gives way to the 12 above it, and its 4 below makes 16 to the photo on a phone.
+                      */}
+                    <div data-testid="listing-action" className={`flex flex-col min-w-0 mb-1 [&>*:first-child]:mt-0 ${hasPhoto ? 'md:col-start-2 md:row-start-2' : ''}`}>
 
                  {/* The deal a door named, when it is over by now: what became of it, above the listing as it stands for the reader.
                      Not once the reader has taken the listing up again (a deal of their own held or asked for: no take-up left,
@@ -2172,19 +2342,34 @@ export function MarketplacePage({ identity, marketClickCount = 0, openPostId, on
                      <p data-testid="pinned-deal-over" className="mt-4 text-sm font-semibold text-center text-nature-600 dark:text-nature-400">{pinnedOver}</p>
                  )}
 
+                 {/* A standing deal running on it, one panel for each the reader stands on (design §3): Stop and Message. */}
+                 {deals.standing.map(m => {
+                     const other = m.tx.buyerPublicKey === m.actingAs ? m.tx.sellerPublicKey : m.tx.buyerPublicKey;
+                     const otherName = (m.tx.buyerPublicKey === m.actingAs ? m.tx.sellerCallsign : m.tx.buyerCallsign) || t('Peer');
+                     return (
+                         <StandingPanel key={m.tx.id} tx={m.tx} actingAs={m.actingAs} busy={accepting}
+                             onStop={() => standingStep(() => stopStandingDeal(m.tx.standingId!))}
+                             onLower={lowerStep}
+                             onMessage={m.asKeeper ? undefined : () => messageRow(other)}
+                             messageLabel={t('Message {name}', { name: otherName })} />
+                     );
+                 })}
+
                  {/* 1. Pending Trust Hold State (Applies to both Payer and Payee) */}
-                 {ownRows.length === 0 && (selectedPost.status === 'pending' || activeTx?.status === 'pending') && (isPayer || isPayee) && (
+                 {ownRows.length === 0 && !standingRunning && (selectedPost.status === 'pending' || activeTx?.status === 'pending') && (isPayer || isPayee) && (
                      <div className="flex flex-col gap-2 mt-4">
                          {isPayer ? (
                              <>
                                  {/* The taker's line (design §3.2): never the author's (on a Need the author pays), and only with the
                                      deal's own date, never the post's while the deals are still loading. */}
                                  {!isOwnPost && activeTx?.createdAt && (
-                                     <p className="text-emerald-600 dark:text-emerald-400 text-sm font-bold text-center mb-1">
-                                         {t('✅ You took this up on {date} · {n} Beans held in trust', {
-                                             date: formatDate(new Date(activeTx.createdAt), 'day-month'),
-                                             n: formatNumber(activeTx.credits ?? selectedPost.credits),
-                                         })}
+                                     <p data-testid="taker-line" className="text-emerald-600 dark:text-emerald-400 text-sm font-bold text-center mb-1">
+                                         {/* A per-item deal says how many it is for (§2.3): "✅ You took up 3 on 11 Nov · 900 Beans held in trust". */}
+                                         {itemDealTakenLine(activeTx, formatDate(new Date(activeTx.createdAt), 'day-month'))
+                                             ?? t('✅ You took this up on {date} · {n} Beans held in trust', {
+                                                 date: formatDate(new Date(activeTx.createdAt), 'day-month'),
+                                                 n: formatHundredths(activeTx.amount_c ?? selectedPost.price_c),
+                                             })}
                                      </p>
                                  )}
                                  <p className="text-xs text-nature-500 text-center mb-2 px-4 shadow-sm">
@@ -2202,7 +2387,7 @@ export function MarketplacePage({ identity, marketClickCount = 0, openPostId, on
                                              {t('Finalize Transaction')}
                                          </p>
 
-                                         {selectedPost.priceType !== 'fixed' && (
+                                         {asksTime && (
                                              <div className="mb-3">
                                                  <label className="block text-xs font-bold text-emerald-700 dark:text-emerald-500 mb-1 uppercase tracking-wider">
                                                      {actualWorkedLabel(selectedPost.priceType)}
@@ -2221,8 +2406,8 @@ export function MarketplacePage({ identity, marketClickCount = 0, openPostId, on
                                          
                                          <div className="text-center mb-4 text-xs font-bold text-emerald-800 dark:text-emerald-300 bg-white dark:bg-nature-900 py-2.5 rounded-lg border border-emerald-100 dark:border-emerald-900 shadow-sm">
                                              {/* The deal's own rate, as each row's confirm and the node work it out; the listing's price while it loads. */}
-                                             {releaseLine(activeTx ?? { credits: selectedPost.credits, hours: 1 }, selectedPost,
-                                                 selectedPost.priceType !== 'fixed' ? completeHoursRead : null, targetPeerCallsign)}
+                                             {releaseLine(activeTx ?? { amount_c: selectedPost.price_c, hours: 1 }, selectedPost,
+                                                 asksTime ? completeHoursRead : null, targetPeerCallsign)}
                                          </div>
                                          
                                          <div className="flex gap-2">
@@ -2239,7 +2424,7 @@ export function MarketplacePage({ identity, marketClickCount = 0, openPostId, on
                                                      if (!identity || !txToComplete) return;
                                                      setAccepting(true);
                                                      try {
-                                                         const isVariable = selectedPost.priceType !== 'fixed';
+                                                         const isVariable = asksTime;
                                                          const finalHours = isVariable ? completeHoursValue : undefined;
                                                          const txId = txToComplete;
                                                          const targetPubkey = isPayer ? (activeTx?.sellerPublicKey || (selectedPost as any).acceptedBy!) : (activeTx?.buyerPublicKey || selectedPost.authorPublicKey);
@@ -2262,19 +2447,19 @@ export function MarketplacePage({ identity, marketClickCount = 0, openPostId, on
                                                          setPromptReviewForTx({ txId, targetPubkey, targetCallsign, targetRole });
 
                                                      } catch (e: any) {
-                                                         setError(e.message || t('Failed to complete transaction'));
+                                                         if (!giftSheetFor(e)) setError(e.message || t('Failed to complete transaction'));
                                                      } finally {
                                                          setAccepting(false);
                                                      }
                                                  }}
-                                                 disabled={accepting || (selectedPost.priceType !== 'fixed' && (!completeHours || !(completeHoursValue > 0)))}
+                                                 disabled={accepting || (asksTime && (!completeHours || !(completeHoursValue > 0)))}
                                                  className={`flex-1 py-2.5 rounded-lg font-bold text-bp-commit-on text-sm transition-all shadow-sm ${
                                                      accepting 
                                                          ? 'bg-bp-commit-fill cursor-not-allowed opacity-60' 
                                                          : 'bg-bp-commit-fill hover:bg-bp-commit-hover'
                                                  }`}
                                              >
-                                                 {accepting ? t('Processing...') : t('Release Credits')}
+                                                 {accepting ? t('Processing...') : t('Release Beans')}
                                              </button>
                                          </div>
                                      </div>
@@ -2283,7 +2468,7 @@ export function MarketplacePage({ identity, marketClickCount = 0, openPostId, on
                                          onClick={() => {
                                              setShowCompleteConfirm(true);
                                              // The time the deal was struck for, as each row and the phone open it.
-                                             if (selectedPost.priceType !== 'fixed' && !completeHours) {
+                                             if (asksTime && !completeHours) {
                                                  setCompleteHours(activeTx?.hours ? formatNumber(activeTx.hours) : '1');
                                              }
                                          }}
@@ -2292,7 +2477,7 @@ export function MarketplacePage({ identity, marketClickCount = 0, openPostId, on
                                              accepting ? 'bg-bp-commit-fill cursor-not-allowed opacity-60' : 'bg-bp-commit-fill hover:bg-bp-commit-hover'
                                          }`}
                                      >
-                                         {accepting ? t('Processing...') : t('✅ Release Credits')}
+                                         {accepting ? t('Processing...') : t('✅ Release Beans')}
                                      </button>
                                  )}
                              </>
@@ -2301,7 +2486,7 @@ export function MarketplacePage({ identity, marketClickCount = 0, openPostId, on
                                  {/* The helper's line (design §3.2): the Beans are held for them, with the deal's own amount (none on a free Need). */}
                                  {!isOwnPost && activeTx && (
                                      <p className="text-emerald-700 dark:text-emerald-400 text-sm font-bold text-center mt-2">
-                                         {listingDealLines.helping(activeTx.credits)}
+                                         {listingDealLines.helping(activeTx.amount_c)}
                                      </p>
                                  )}
                                  <p className="text-amber-700 dark:text-amber-400 text-sm font-semibold text-center mt-2 mb-2">
@@ -2435,6 +2620,8 @@ export function MarketplacePage({ identity, marketClickCount = 0, openPostId, on
                                         <button
                                             onClick={async () => {
                                                 if (!identity) return;
+                                                // A standing Need: its author pays, and agrees to the run on the payer's screen first (§4).
+                                                if (standingNeed && !keptAuthor) { setApprovingStanding(req.id); return; }
                                                 setAccepting(true);
                                                 try {
                                                     if (keptAuthor) await treasuryApprove(keptAuthor, req.id);
@@ -2445,7 +2632,7 @@ export function MarketplacePage({ identity, marketClickCount = 0, openPostId, on
                                                     refresh();
                                                     onRefreshTransactions?.();
                                                 } catch (e: any) {
-                                                    setError(e.message || t('Failed to approve offer. Check your balance.'));
+                                                    if (!giftSheetFor(e)) setError(e.message || t('Failed to approve offer. Check your balance.'));
                                                 } finally {
                                                     setAccepting(false);
                                                 }
@@ -2456,6 +2643,12 @@ export function MarketplacePage({ identity, marketClickCount = 0, openPostId, on
                                             {t('Approve & Hold in Trust')}
                                         </button>
                                     </div>
+                                    {approvingStanding === req.id && standingUnit && (
+                                        <StandingTakeUp unit={standingUnit} beans={selectedPost.price_c} title={selectedPost.title} payeeName={requesterCallsign}
+                                            room={selectedPost.authorPublicKey === identity?.publicKey ? spendRoom : null}
+                                            busy={accepting} onCancel={() => setApprovingStanding(null)}
+                                            onAgree={(choice) => takeUpStanding(choice, req.sellerPublicKey, req.id)} />
+                                    )}
                                 </div>
                                 );
                             })}
@@ -2484,32 +2677,9 @@ export function MarketplacePage({ identity, marketClickCount = 0, openPostId, on
                     </div>
                 )}
 
-                {/* 2. Unaccepted Posts Displayed to Browsers */}
-                {isPulsePost ? (
-                    <div className="bg-amber-50 dark:bg-amber-950/40 border border-amber-300 dark:border-amber-700/60 rounded-2xl p-5 text-center my-4 shadow-sm">
-                        <span className="text-3xl mb-2 block" aria-hidden="true">🗞️</span>
-                        <h4 className="font-bold text-amber-950 dark:text-amber-100 text-base mb-1">{t('Feeling Inspired?')}</h4>
-                        <p className="text-sm text-amber-900/90 dark:text-amber-200/90 mb-4 leading-relaxed max-w-md mx-auto">
-                            {t('The best way to participate in BeanPool is by offering your skills, surplus produce, or lending tools to your neighbors.')}
-                        </p>
-                        <button
-                            onClick={() => {
-                                setSelectedPost(null);
-                                onNavigate?.('map-post');
-                            }}
-                            className="px-6 py-2.5 bg-bp-gold-fill hover:bg-bp-gold-hover text-bp-gold-on font-bold rounded-xl text-sm transition-colors shadow-md inline-flex items-center gap-2"
-                        >
-                            <span aria-hidden="true">💡</span> {t('Post Your Own Offer →')}
-                        </button>
-                        <p className="text-[11px] text-amber-700/80 dark:text-amber-400/80 mt-3 font-medium">
-                            <span aria-hidden="true">🗞️ </span>{t('Daily Pulse — a daily thought for the post-extraction economy')}
-                        </p>
-                    </div>
-                ) : (myRequest || deals.canTakeUp) && selectedPost.status === 'active' && !isAcceptedByMe && (
-                    <div style={{
-                        display: 'flex', flexDirection: 'column', gap: '0.5rem',
-                        marginTop: '0.75rem',
-                    }}>
+                {/* 2. Unaccepted Posts Displayed to Browsers: none where deals are off here (dealsOff, as the phone's escrowOn). */}
+                {!dealsOff && (myRequest || deals.canTakeUp) && selectedPost.status === 'active' && !isAcceptedByMe && (
+                    <div className="flex flex-col gap-2 mt-3">
                         {(() => {
                             // A lendable Offer is asked for, never taken in one step: the lender says yes first (the node refuses a
                             // one-step accept).
@@ -2526,9 +2696,19 @@ export function MarketplacePage({ identity, marketClickCount = 0, openPostId, on
                                         <p className="text-sm font-semibold text-nature-800 dark:text-nature-200 mb-1">
                                             {isLoan ? listingDealLines.askedToBorrow(selectedPost.authorCallsign) : listingDealLines.offeredToHelp(selectedPost.authorCallsign)}
                                         </p>
-                                        <p className="text-xs text-nature-600 dark:text-nature-400 mb-4">
+                                        <p className={`text-xs text-nature-600 dark:text-nature-400 ${!isLoan && myRequest.amount_c > 0 ? 'mb-1' : 'mb-4'}`}>
                                             {isLoan ? t('Nothing is held until the lender says yes.') : t('The author is reviewing your offer to fulfill this need.')}
                                         </p>
+                                        {/* The 1.5% fee, now that "I can do this" says the plain thing: it is stated here on the deal, as the phone's request
+                                            card says it, and again on the Payee's line once the deal is agreed (cold start N4). */}
+                                        {!isLoan && myRequest.amount_c > 0 && (
+                                            <p className="text-xs text-nature-600 dark:text-nature-400 mb-4">
+                                                <Sentence
+                                                    text={t('You have requested to earn {credits} credits ({net} net after 1.5% transaction fee) {owned} for fulfilling this need.', { credits: formatHundredths(myRequest.amount_c), net: formatHundredths(myRequest.amount_c - feeOf(myRequest.amount_c)) })}
+                                                    parts={{ owned: <span className="text-emerald-600 dark:text-emerald-400 font-bold">{t('(100% community owned)')}</span> }}
+                                                />
+                                            </p>
+                                        )}
                                         <button
                                             onClick={async () => {
                                                 if (!identity) return;
@@ -2558,13 +2738,38 @@ export function MarketplacePage({ identity, marketClickCount = 0, openPostId, on
                                 // carries the 🏘️ (as the phone's post/[id].tsx).
                                 return <LocalCommunityAction feature="escrow" label={t(LOCAL_COMMUNITY_LINES.dealAction).replace(LOCAL_COMMUNITY_EMOJI, '').trim()} className="w-full py-3.5 text-[15px]" {...markWays} />;
                             }
-                            return showAcceptConfirm ? (
+                            // A listing priced per week or per month (§2.2): the take-up screen, signed, in place of the hours.
+                            return showAcceptConfirm && standingOffer && standingUnit ? (
+                                <StandingTakeUp unit={standingUnit} beans={selectedPost.price_c} title={selectedPost.title} payeeName={selectedPost.authorCallsign}
+                                    room={spendRoom}
+                                    busy={accepting || isRemotePost || !!authorEnterpriseInactive} onCancel={() => setShowAcceptConfirm(false)}
+                                    onAgree={(choice) => takeUpStanding(choice, selectedPost.authorPublicKey)} />
+                            ) : showAcceptConfirm && eachTakeUp ? (
+                            // An Offer priced for each one (§2.2): how many, or all of them, in the confirm box; Confirm sends its total.
+                            <div data-testid="each-confirm" className="bg-oat-50 dark:bg-nature-950 border border-nature-200 dark:border-nature-800 rounded-xl p-4 shadow-inner mt-2">
+                                <p className="font-bold text-nature-900 dark:text-white mb-2 text-center text-sm">{eachTakeUp.title}</p>
+                                <PerItemTakeUp listing={selectedPost} box={eachTakeUp} state={eachState} nodeRefusal={eachRefusal} disabled={accepting}
+                                    onState={(next) => { setEachState(next); setEachRefusal(null); }} />
+                                <div className="flex gap-2">
+                                    <button type="button" onClick={() => { setShowAcceptConfirm(false); setEachRefusal(null); }} disabled={accepting}
+                                        className="flex-1 min-h-[48px] py-2.5 rounded-lg border border-nature-200 dark:border-nature-700 text-nature-600 dark:text-nature-300 font-bold hover:bg-nature-100 dark:hover:bg-nature-800 transition-colors text-sm">
+                                        {t('Cancel')}
+                                    </button>
+                                    <button type="button" data-testid="each-confirm-btn" onClick={() => takeUpEach(eachTakeUp.send)}
+                                        disabled={accepting || !eachTakeUp.send || isRemotePost || !!authorEnterpriseInactive}
+                                        className="flex-1 min-h-[48px] py-2.5 rounded-lg font-bold text-bp-commit-on text-sm transition-all shadow-sm bg-bp-commit-fill hover:bg-bp-commit-hover disabled:cursor-not-allowed disabled:opacity-60">
+                                        {accepting ? t('Processing...') : t('Confirm')}
+                                    </button>
+                                </div>
+                            </div>
+                            ) : showAcceptConfirm ? (
                             <div className="bg-oat-50 dark:bg-nature-950 border border-nature-200 dark:border-nature-800 rounded-xl p-4 shadow-inner mt-2">
                                 <p className="font-bold text-nature-900 dark:text-white mb-2 text-center text-sm">
-                                    {isLoan ? t('Ask to borrow this?') : selectedPost.type === 'offer' ? t('Accept this Offer?') : t('Offer to Fulfill this Need?')}
+                                    {isLoan ? t('Ask to borrow this?') : selectedPost.type === 'offer' ? t('Accept this Offer?') : t(NEED_ANSWER_WORDS.title)}
                                 </p>
 
-                                {selectedPost.priceType !== 'fixed' && (
+                                {/* A standing Need asks for no time: the helper offers one period, and its author agrees to the run (§4). */}
+                                {asksTime && !standingNeed && (
                                     <div className="mb-3">
                                         <label className="block text-xs font-bold text-nature-600 dark:text-nature-400 mb-1 uppercase tracking-wider">
                                             {estimatedLabel(selectedPost.priceType)}
@@ -2580,20 +2785,40 @@ export function MarketplacePage({ identity, marketClickCount = 0, openPostId, on
                                         <p className="text-[10px] text-nature-500 mt-1 text-center">
                                             {t('Credits will be reserved based on this estimate.')}
                                         </p>
+                                        {/* Per kilo: the kilos and what they come to, as the node will hold it (core weightTakeUpLine), as on the phone. */}
+                                        {selectedPost.priceType === 'per_kg' && (() => {
+                                            const line = weightTakeUpLine(selectedPost.price_c, acceptHoursRead);
+                                            return line ? <p data-testid="weight-take-up-line" className="text-xs font-bold text-nature-800 dark:text-nature-200 mt-2 text-center">{line}</p> : null;
+                                        })()}
                                     </div>
                                 )}
 
+                                {/* A Need with no usable quantity yet has no sentence: no empty box either (as the phone). An ambiguous
+                                    quantity still shows its refusal words in the box. */}
+                                {!(selectedPost.type === 'need' && asksTime && !standingNeed && !(acceptHoursValue > 0)
+                                    && (acceptHoursRead.ok || !isAmbiguousAmount(acceptHoursRead.refusal))) && (
                                 <div className="text-center mb-4 text-xs font-medium text-nature-700 dark:text-nature-300 bg-white dark:bg-nature-900 py-3 px-2 rounded-lg border border-nature-100 dark:border-nature-800">
                                     {(() => {
-                                        if (selectedPost.priceType !== 'fixed' && !acceptHoursRead.ok && isAmbiguousAmount(acceptHoursRead.refusal)) return amountRefusalWords(acceptHoursRead.refusal);
-                                        const hrs = acceptHoursValue || 0;
-                                        const tot = selectedPost.priceType !== 'fixed' ? selectedPost.credits * hrs : selectedPost.credits;
+                                        if (asksTime && !standingNeed && !acceptHoursRead.ok && isAmbiguousAmount(acceptHoursRead.refusal)) return amountRefusalWords(acceptHoursRead.refusal);
+                                        const hrs = standingNeed ? 1 : (acceptHoursValue || 0);
+                                        // The node's own figure (core dealAmountFor: whole hundredths, truncated once).
+                                        const tot = asksTime ? (hrs > 0 ? dealAmountOrNull(selectedPost.price_c, hrs) : 0) : selectedPost.price_c;
+                                        // A figure core can't make (a price that isn't whole hundredths, a quantity past what a deal can
+                                        // hold) is no sentence, never a throw mid-render: the Accept press says why (its own try).
+                                        if (!isHundredths(tot)) return null;
                                         // A loan is free by its price, not by the days typed so far: a fee per day with no days yet is
                                         // not free (as the phone's post/[id].tsx).
-                                        if (isLoan && !selectedPost.credits) return t('Free to borrow. Nothing is held: the lender says yes first.');
+                                        if (isLoan && !selectedPost.price_c) return t('Free to borrow. Nothing is held: the lender says yes first.');
+                                        // A Need says the plain thing (cold start N4): what they'd be paid and who has to agree, with the deal's own
+                                        // total and the name the Need shows. No usable quantity yet: no sentence, and never an amount that isn't one.
+                                        // The 1.5% fee is on the deal itself (the request card and the Payee's line), not here.
+                                        if (selectedPost.type === 'need') {
+                                            if (asksTime && !standingNeed && !(acceptHoursValue > 0)) return null;
+                                            return needAnswerLine(tot, selectedPost.authorCallsign);
+                                        }
                                         if (!isLoan && tot === 0) return t('This is a free listing (0 B). No credits transferred.');
 
-                                        const duration = selectedPost.priceType !== 'fixed' ? estimateLength(selectedPost.priceType, hrs) : null;
+                                        const duration = asksTime ? estimateLength(selectedPost.priceType, hrs) : null;
                                         const owned = <span className="text-emerald-600 dark:text-emerald-400 font-bold">{t('(100% community owned)')}</span>;
 
                                         if (isLoan) {
@@ -2608,42 +2833,32 @@ export function MarketplacePage({ identity, marketClickCount = 0, openPostId, on
                                                     </span>
                                                 );
                                             }
-                                            const net = Math.round(tot * 0.985 * 100) / 100;
+                                            const net = tot - feeOf(tot);
                                             return (
                                                 <span>
                                                     <Sentence
-                                                        text={t('Nothing is held until the lender says yes. Then {total} B go into a Trust Wallet, and once it is back the lender receives {net} B (net of 1.5% transaction fee {owned} to fund the Commons Pool).', { total: tot, net: formatNumber(net, 2) })}
+                                                        text={t('Nothing is held until the lender says yes. Then {total} B go into a Trust Wallet, and once it is back the lender receives {net} B (net of 1.5% transaction fee {owned} to fund the Commons Pool).', { total: formatHundredths(tot), net: formatHundredths(net) })}
                                                         parts={{ owned }}
                                                     />
                                                 </span>
                                             );
                                         }
-                                        if (selectedPost.type === 'offer') {
-                                            const net = Math.round(tot * 0.985 * 100) / 100;
-                                            return (
-                                                <span>
-                                                    <Sentence
-                                                        text={duration
-                                                            ? t('By proceeding, you commit {total} B ({duration}) to a Trust Wallet. When finalized, the provider will receive {net} B (net of 1.5% transaction fee {owned} to fund the Commons Pool).', { total: tot, duration, net: formatNumber(net, 2) })
-                                                            : t('By proceeding, you commit {total} B to a Trust Wallet. When finalized, the provider will receive {net} B (net of 1.5% transaction fee {owned} to fund the Commons Pool).', { total: tot, net: formatNumber(net, 2) })}
-                                                        parts={{ owned }}
-                                                    />
-                                                </span>
-                                            );
-                                        } else {
-                                            const net = Math.round(tot * 0.985 * 100) / 100;
-                                            return (
-                                                <span>
-                                                    <Sentence
-                                                        text={t('You will receive {net} B (after 1.5% transaction fee {owned} is deducted to fund the Commons Pool) when the job is completed.', { net: formatNumber(net, 2) })}
-                                                        parts={{ owned }}
-                                                    />
-                                                </span>
-                                            );
-                                        }
+                                        // An Offer (a loan and a Need returned above).
+                                        const net = tot - feeOf(tot);
+                                        return (
+                                            <span>
+                                                <Sentence
+                                                    text={duration
+                                                        ? t('By proceeding, you commit {total} B ({duration}) to a Trust Wallet. When finalized, the provider will receive {net} B (net of 1.5% transaction fee {owned} to fund the Commons Pool).', { total: formatHundredths(tot), duration, net: formatHundredths(net) })
+                                                        : t('By proceeding, you commit {total} B to a Trust Wallet. When finalized, the provider will receive {net} B (net of 1.5% transaction fee {owned} to fund the Commons Pool).', { total: formatHundredths(tot), net: formatHundredths(net) })}
+                                                    parts={{ owned }}
+                                                />
+                                            </span>
+                                        );
                                     })()}
                                 </div>
-                                
+                                )}
+
                                 <div className="flex gap-2">
                                     <button
                                         onClick={() => setShowAcceptConfirm(false)}
@@ -2657,9 +2872,9 @@ export function MarketplacePage({ identity, marketClickCount = 0, openPostId, on
                                             if (!identity || !selectedPost || authorEnterpriseInactive) return;
                                             setAccepting(true);
                                             try {
-                                                const isVariable = selectedPost.priceType !== 'fixed';
-                                                const estimatedHours = isVariable ? acceptHoursValue : undefined;
-                                                const totalCredits = isVariable ? selectedPost.credits * (estimatedHours || 0) : selectedPost.credits;
+                                                const isVariable = asksTime;
+                                                const estimatedHours = isVariable ? (standingNeed ? 1 : acceptHoursValue) : undefined;
+                                                const totalCredits = isVariable ? ((estimatedHours ?? 0) > 0 ? dealAmountFor(selectedPost.price_c, estimatedHours!) : 0) : selectedPost.price_c;
 
                                                 const remoteNode = (selectedPost as any)._remoteNode;
                                                 if (remoteNode) {
@@ -2700,13 +2915,13 @@ export function MarketplacePage({ identity, marketClickCount = 0, openPostId, on
                                                     refresh();
                                                     onRefreshTransactions?.();
                                                 } else {
-                                                    alert(explainTradeError(err));
+                                                    if (!giftSheetFor(err)) alert(explainTradeError(err));
                                                 }
                                             } finally {
                                                 setAccepting(false);
                                             }
                                         }}
-                                        disabled={accepting || isRemotePost || !!authorEnterpriseInactive || (selectedPost.priceType !== 'fixed' && (!acceptHours || !(acceptHoursValue > 0)))}
+                                        disabled={accepting || isRemotePost || !!authorEnterpriseInactive || (asksTime && !standingNeed && (!acceptHours || !(acceptHoursValue > 0)))}
                                         className={`flex-1 py-2.5 rounded-lg font-bold text-bp-commit-on text-sm transition-all shadow-sm ${
                                             accepting || isRemotePost || !!authorEnterpriseInactive
                                                 ? 'bg-bp-commit-fill cursor-not-allowed opacity-60'
@@ -2754,9 +2969,9 @@ export function MarketplacePage({ identity, marketClickCount = 0, openPostId, on
                                         <p className="text-[13px] leading-snug text-nature-700 dark:text-nature-400 mb-2">
                                             {/* The English has always said "beans" whatever the count: both forms keep it. */}
                                             {commissionLink.redeemable > 0
-                                                ? tn(commissionLink.redeemable, '{community} owes this community {n} beans of work. Commissioning this listing calls some of that in — the beans come from the Commons pot, and the tab comes down.', '{community} owes this community {n} beans of work. Commissioning this listing calls some of that in — the beans come from the Commons pot, and the tab comes down.', { community: commissionLink.name.replace(/ Link$/, '') })
+                                                ? tn(commissionLink.redeemable / 100, '{community} owes this community {n} beans of work. Commissioning this listing calls some of that in — the beans come from the Commons pot, and the tab comes down.', '{community} owes this community {n} beans of work. Commissioning this listing calls some of that in — the beans come from the Commons pot, and the tab comes down.', { community: commissionLink.name.replace(/ Link$/, ''), n: formatHundredths(commissionLink.redeemable) })
                                                 : commissionLink.ceiling > 0
-                                                    ? tn(commissionLink.ceiling, 'Nothing is owed either way right now, so this would open a new tab of up to {n} beans — within the ceiling set for this link.', 'Nothing is owed either way right now, so this would open a new tab of up to {n} beans — within the ceiling set for this link.')
+                                                    ? tn(commissionLink.ceiling / 100, 'Nothing is owed either way right now, so this would open a new tab of up to {n} beans — within the ceiling set for this link.', 'Nothing is owed either way right now, so this would open a new tab of up to {n} beans — within the ceiling set for this link.', { n: formatHundredths(commissionLink.ceiling) })
                                                     : t('Nothing is owed either way right now, so this would open a new tab of beans — within the ceiling set for this link.')}
                                         </p>
                                         {/* CONTRAST, measured rather than eyeballed. This panel sits on
@@ -2772,13 +2987,13 @@ export function MarketplacePage({ identity, marketClickCount = 0, openPostId, on
 
                                             ⚠️ is aria-hidden: a screen reader saying "warning sign" before the
                                             sentence adds nothing the words do not. */}
-                                        {commissionNeeded > commissionLink.allowance ? (
+                                        {!isHundredths(commissionNeeded) ? null : commissionNeeded > commissionLink.allowance ? (
                                             <p className="text-[13px] leading-snug text-amber-700 dark:text-amber-400 font-medium">
-                                                <span aria-hidden="true">⚠️ </span>{t('This listing needs {needed} 🫘 with the fee, which is more than the {allowance} available. An operator can raise the ceiling in Settings.', { needed: commissionNeeded, allowance: commissionLink.allowance })}
+                                                <span aria-hidden="true">⚠️ </span>{t('This listing needs {needed} 🫘 with the fee, which is more than the {allowance} available. An operator can raise the ceiling in Settings.', { needed: formatHundredths(commissionNeeded), allowance: formatHundredths(commissionLink.allowance) })}
                                             </p>
                                         ) : commissionNeeded > commissionLink.commonsBalance ? (
                                             <p className="text-[13px] leading-snug text-amber-700 dark:text-amber-400 font-medium">
-                                                <span aria-hidden="true">⚠️ </span>{t('The Commons pot holds {pot} 🫘, less than the {needed} this needs. The pot fills from fees and demurrage.', { pot: commissionLink.commonsBalance, needed: commissionNeeded })}
+                                                <span aria-hidden="true">⚠️ </span>{t('The Commons pot holds {pot} 🫘, less than the {needed} this needs. The pot fills from fees and demurrage.', { pot: formatHundredths(commissionLink.commonsBalance), needed: formatHundredths(commissionNeeded) })}
                                             </p>
                                         ) : (
                                             <button
@@ -2807,7 +3022,7 @@ export function MarketplacePage({ identity, marketClickCount = 0, openPostId, on
                                                         // says: the confirmation should agree with what was pressed.
                                                         setCommissionResult(
                                                             r.status === 'settled'
-                                                                ? t('Commissioned. {amount} 🫘 to {community}, {drawn} of it drawn from the Commons.', { amount: r.amount, community, drawn: r.drawnFromCommons })
+                                                                ? t('Commissioned. {amount} 🫘 to {community}, {drawn} of it drawn from the Commons.', { amount: formatHundredths(r.amount_c), community, drawn: formatHundredths(r.drawnFromCommons) })
                                                                 : r.status === 'pending'
                                                                     ? t('Sent — still completing. It will finish on its own, or the beans come back.')
                                                                     : t('That did not go through, and nothing was spent.')
@@ -2827,7 +3042,7 @@ export function MarketplacePage({ identity, marketClickCount = 0, openPostId, on
                                             >
                                                 {commissioning
                                                     ? t('Commissioning…')
-                                                    : t('Commission for the community — {n} 🫘', { n: commissionNeeded })}
+                                                    : t('Commission for the community — {n} 🫘', { n: formatHundredths(commissionNeeded) })}
                                             </button>
                                         )}
                                         {/* aria-live alongside role="status", which already implies polite — so
@@ -2870,7 +3085,11 @@ export function MarketplacePage({ identity, marketClickCount = 0, openPostId, on
                                                 : ''}
                                 </p>
                             </div>
+                        ) : eachTakeUp && perItemCard(selectedPost)?.stockOut ? (
+                            // None can be taken just now (all held in deals under way): the listing says so, and there is nothing to accept.
+                            <p data-testid="each-all-taken" className="text-sm text-center text-nature-600 dark:text-nature-400">{perItemCard(selectedPost)!.stock}</p>
                         ) : (
+                            <>
                             <button
                                 onClick={async () => {
                                     // A name AND a photo are required before you can accept or fulfil.
@@ -2879,12 +3098,11 @@ export function MarketplacePage({ identity, marketClickCount = 0, openPostId, on
                                         setProfileGateMsg(profileGateSentence(status));
                                         return;
                                     }
-                                    // Accepting an Offer extracts value → gated. Fulfilling a Need is a contribution → always allowed.
-                                    if (selectedPost.type === 'offer' && blockedFromTrading) {
-                                        setShowContributionRequired(true);
-                                    } else {
-                                        setShowAcceptConfirm(true);
-                                    }
+                                    // A gift waiting for a first Offer is the node's to say, at the take-up (the spending sheet).
+                                    // A per-item box opens at one, with no refusal left from before.
+                                    setEachState(ITEM_BOX_START);
+                                    setEachRefusal(null);
+                                    setShowAcceptConfirm(true);
                                 }}
                                 disabled={accepting}
                                 className={`w-full py-3.5 rounded-xl font-bold text-[15px] transition-all shadow-md ${
@@ -2893,32 +3111,30 @@ export function MarketplacePage({ identity, marketClickCount = 0, openPostId, on
                                         : selectedPost.type === 'offer' ? 'bg-bp-commit-fill hover:bg-bp-commit-hover text-bp-commit-on' : 'bg-bp-cta-fill hover:bg-bp-cta-hover text-bp-cta-on'
                                 }`}
                             >
-                                 {accepting ? t('Processing...') : (isLoan ? t('📦 Ask to borrow') : selectedPost.type === 'offer' ? t('🤝 Accept Offer') : t('✋ Offer to Fulfill'))}
+                                 {accepting ? t('Processing...') : (isLoan ? t('📦 Ask to borrow') : selectedPost.type === 'offer' ? t('🤝 Accept Offer') : t(NEED_ANSWER_WORDS.button))}
                             </button>
+                            {/* "Pay now" (stall slice 6): beside the take-up, only where it is drawn; the take-up stays as it is. */}
+                            {payNowHere && identity && (
+                                <PayNow listing={selectedPost} postId={selectedPost.id} me={identity.publicKey} sellerName={selectedPost.authorCallsign}
+                                    disabled={accepting} beforeOpen={payNowGate} send={payNowMarketplacePost} onListingMoved={readListingAgain} onDone={afterPayNow} />
+                            )}
+                            </>
                         );
                         })()}
                         
                     </div>
                 )}
-                
-                {/* 3. Global Message Button (Visible to Non-Authors) */}
-                {!isOwnPost && !isPulsePost && (
-                    <div className="mt-2">
-                        <button
-                            onClick={handleMessageAuthor}
-                            disabled={messaging || isRemotePost}
-                            className={`w-full py-3.5 mt-1 rounded-xl font-bold text-white text-[15px] transition-all shadow-md ${
-                                messaging || isRemotePost ? 'bg-nature-500 cursor-not-allowed opacity-60' : 'bg-nature-800 hover:bg-nature-900'
-                            }`}
-                        >
-                            {messaging ? t('Opening chat...') : t('💬 Message')}
-                        </button>
-                        {isRemotePost && (
-                            <p className="mt-1.5 text-xs text-nature-600 dark:text-nature-400 text-center">
-                                {t("This post is from another community — messaging across communities isn't available yet.")}
-                            </p>
-                        )}
 
+                {/* "Buy for {enterprise}" (stall slice 2): a keeper takes this Offer up for the enterprise they keep, which pays the
+                    seller at once. Only where the node has the door and core's takeUpButtons says, as on the phone. */}
+                {takeUps.length > 0 && (
+                    <EnterpriseTakeUp listing={selectedPost} postId={selectedPost.id} title={selectedPost.title} sellerName={selectedPost.authorCallsign}
+                        buttons={takeUps} disabled={accepting} send={treasuryTakeUp} onListingMoved={readListingAgain} onDone={afterTakeUp} />
+                )}
+                
+                {/* 3. The rating, once a deal here is finished, for its two people (Message is in the quiet row, Report at the foot). */}
+                {!isOwnPost && (
+                    <>
                         {/* Transaction-gated rating — only show on completed posts where user was a participant */}
                         {identity && selectedPost.status === 'completed' && selectedPost.pendingTransactionId && (
                             identity.publicKey === selectedPost.authorPublicKey || 
@@ -3024,62 +3240,7 @@ export function MarketplacePage({ identity, marketClickCount = 0, openPostId, on
                                 </>
                             );
                         })()}
-
-                        <button
-                            onClick={() => { setShowReportForm(!showReportForm); setReportNote(null); }}
-                            className="w-full py-2.5 mt-3 rounded-xl border border-nature-200 bg-transparent text-nature-500 font-semibold text-sm hover:bg-red-50 hover:text-red-600 dark:hover:bg-red-950/30 dark:hover:text-red-300 hover:border-red-200 transition-colors"
-                        >
-                            {t('🚩 Report')}
-                        </button>
-
-                        {showReportForm && (
-                            <div className="bg-red-50 dark:bg-red-950/40 border border-red-100 dark:border-red-900 rounded-xl p-4 mt-2 shadow-inner">
-                                <select
-                                    value={reportReason}
-                                    onChange={(e) => setReportReason(e.target.value)}
-                                    className="w-full p-2.5 rounded-lg bg-white border border-red-200 text-nature-900 text-sm dark:bg-bg-input dark:text-text-primary dark:border-red-700 focus:outline-none focus:ring-2 focus:ring-red-300 cursor-pointer mb-2"
-                                >
-                                    <option value="">{t('Select a reason...')}</option>
-                                    {/* The one shared list (lib/reportReasons.ts), as in ReportModal: "Child safety" is told at once.
-                                        Each sends its English (the node reads it); its label is shown in the member's language. */}
-                                    {REPORT_REASONS.map((r, i) => <option key={r} value={r}>{t(REPORT_REASONS[i])}</option>)}
-                                </select>
-                                <p className="text-xs text-nature-800 dark:text-nature-200 mb-2">
-                                    <Sentence text={t('{reason}: {hint}', { hint: t(REPORT_WORDS.childSafetyHint) })} parts={{ reason: <span className="font-bold">{t(REPORT_WORDS.childSafety)}</span> }} />
-                                </p>
-                                <button
-                                    onClick={async () => {
-                                        if (!identity || !selectedPost || !reportReason) return;
-                                        setSubmittingReport(true);
-                                        setReportNote(null);
-                                        try {
-                                            await reportAbuse(identity.publicKey, selectedPost.authorPublicKey, reportReason, selectedPost.id);
-                                            setReportNote({ sent: true, text: t(REPORT_WORDS.sent) });
-                                            setShowReportForm(false);
-                                            setReportReason('');
-                                        } catch (e: any) {
-                                            // The reason stays picked, so a second tap sends it again.
-                                            setReportNote({ sent: false, text: e?.message || t('Failed to submit report. Please try again.') });
-                                        } finally {
-                                            setSubmittingReport(false);
-                                        }
-                                    }}
-                                    disabled={!reportReason || submittingReport}
-                                    className={`w-full py-2.5 rounded-lg font-bold text-sm transition-colors ${
-                                        reportReason ? 'bg-bp-danger-fill hover:bg-bp-danger-hover text-bp-danger-on shadow-sm' : 'bg-nature-300 text-white cursor-not-allowed'
-                                    }`}
-                                >
-                                    {submittingReport ? t('Sending...') : t('Submit Report')}
-                                </button>
-                            </div>
-                        )}
-                        {reportNote && (
-                            <p data-testid="report-note" role={reportNote.sent ? 'status' : 'alert'}
-                                className={`m-0 mt-2 text-sm font-semibold ${reportNote.sent ? 'text-bp-ink-success' : 'text-bp-ink-danger'}`}>
-                                {reportNote.text}
-                            </p>
-                        )}
-                    </div>
+                    </>
                 )}
 
                 {(isOwnPost || keepsAuthor) && selectedPost.status !== 'pending' && (
@@ -3124,10 +3285,38 @@ export function MarketplacePage({ identity, marketClickCount = 0, openPostId, on
                                         setEditTitle(selectedPost.title);
                                         setEditDescription(selectedPost.description);
                                         // In the language's way ("12,5"), so it reads back as the same price.
-                                        setEditCredits(formatNumber(selectedPost.credits));
+                                        // Plain decimal text the price box parses back (parseHundredths refuses a grouped figure).
+                                        setEditCredits(selectedPost.price_c ? formatHundredths(selectedPost.price_c).replace(/,(?=\d{3})/g, '') : '');
                                         setEditPriceType(selectedPost.priceType || 'fixed');
-                                        setEditRepeatable(!!selectedPost.repeatable);
+                                        setEditRepeatable(Boolean(selectedPost.repeatable || selectedPost.lendable));
+                                        setEditCashAlsoNeeded(Boolean(selectedPost.cashAlsoNeeded));
+                                        setEditLat(typeof selectedPost.lat === 'number' ? selectedPost.lat : null);
+                                        setEditLng(typeof selectedPost.lng === 'number' ? selectedPost.lng : null);
+                                        setEditReach(selectedPost.reach === 'peers' || selectedPost.reach === 'everywhere' ? selectedPost.reach : 'local');
+                                        setEditReachPeers(Array.isArray(selectedPost.reachPeers) ? selectedPost.reachPeers : []);
+                                        editReachTouchedRef.current = false;
+                                        // Priced for each one: its count and price for all of them are read from the node now, and the count
+                                        // read is the one the save is made against (a list read a while ago may have been sold from since).
+                                        setEditItemCount(''); setEditItemLot(''); setEditLotTouched(false); setEditItemRefusal(null); setEditItemStored(null);
+                                        setEditItemLoading(selectedPost.priceType === 'each');
+                                        if (selectedPost.priceType === 'each') {
+                                            const listingId = selectedPost.id;
+                                            void getMarketplacePosts({ id: listingId }).then((found) => {
+                                                const now = found.find((p) => p.id === listingId);
+                                                if (!now || typeof now.unitsLeft !== 'number') throw new Error('no count');
+                                                const start = perItemEditStart({ wasEach: true, unitsLeft: now.unitsLeft, lot: now.lot ?? null });
+                                                setEditItemStored({ unitsLeft: now.unitsLeft, lot: now.lot ?? null });
+                                                setEditItemCount(start.count);
+                                                setEditItemLot(start.lot);
+                                            }).catch(() => {
+                                                // Not opened on a count it never saw: the node couldn't be read, so the form closes and says so.
+                                                setEditMode(false);
+                                                setError(t("Your community couldn't be reached. Try again."));
+                                            }).finally(() => setEditItemLoading(false));
+                                        }
                                         setEditPhotos(selectedPost.photos || []);
+                                        noteEditPhotosLeftOut(0, 0); // a list put in whole is no pick (review of #3391)
+                                        editFocus.resetFrom(selectedPost.photos || [], selectedPost.photoFocus); // with each photo's own focus
                                         editTagsFrom.current = postTagsOf(selectedPost.tags);
                                         setEditTags(editTagsFrom.current);
                                         editFreeTagsFrom.current = freeTagsOf(selectedPost.freeTags);
@@ -3160,6 +3349,30 @@ export function MarketplacePage({ identity, marketClickCount = 0, openPostId, on
                                                 }
                                             })();
                                         }
+                                        if (scope === 'public' && !originNode && !targetGroupId && !targetPubkey) {
+                                            const targetPostId = post.id;
+                                            void getReachablePeers()
+                                                .then((r) => {
+                                                    if (selectedPostRef.current?.id === targetPostId) {
+                                                        setReachablePeerList(Array.isArray(r?.peers) ? r.peers : []);
+                                                    }
+                                                })
+                                                .catch(() => {
+                                                    if (selectedPostRef.current?.id === targetPostId) setReachablePeerList([]);
+                                                });
+                                            if (post.reach === 'peers' && !Array.isArray(post.reachPeers)) {
+                                                void getMarketplacePosts({ id: targetPostId })
+                                                    .then((found) => {
+                                                        const fresh = found.find((p) => p.id === targetPostId);
+                                                        if (selectedPostRef.current?.id === targetPostId && !editReachTouchedRef.current && Array.isArray(fresh?.reachPeers)) {
+                                                            setEditReachPeers(fresh.reachPeers);
+                                                        }
+                                                    })
+                                                    .catch(() => {});
+                                            }
+                                        } else {
+                                            setReachablePeerList([]);
+                                        }
                                         setEditMode(true);
                                     }}
                                     className="w-full py-3.5 rounded-xl bg-bp-cta-fill hover:bg-bp-cta-hover font-bold text-bp-cta-on text-[15px] transition-all shadow-md"
@@ -3172,7 +3385,7 @@ export function MarketplacePage({ identity, marketClickCount = 0, openPostId, on
                                         if (!confirm(t('Delete this post?'))) return;
                                         setDeleting(selectedPost.id);
                                         try {
-                                            await removeMarketplacePost(selectedPost.id, identity.publicKey);
+                                            await removeMarketplacePost(selectedPost.id, identity.publicKey, selectedPost);
                                             setSelectedPost(null);
                                             setSelectedTxId(null);
                                             refresh();
@@ -3194,25 +3407,22 @@ export function MarketplacePage({ identity, marketClickCount = 0, openPostId, on
                             <div className="bg-white dark:bg-nature-950 border border-nature-200 dark:border-nature-800 rounded-2xl p-5 shadow-sm">
                                 <h3 className="font-bold text-lg text-nature-950 dark:text-white mb-4 tracking-tight">{t('✏️ Edit Post')}</h3>
 
-                                {/* Type */}
-                                <div className="flex gap-2 mb-4">
-                                    {(['offer', 'need'] as const).map(t => (
-                                        <button
-                                            key={t}
-                                            onClick={() => setEditType(t)}
-                                            className={`flex-1 py-2.5 rounded-xl border text-sm font-bold capitalize transition-colors ${
-                                                editType === t
-                                                    ? (t === 'offer' ? 'bg-bp-commit-fill border-bp-commit-fill text-bp-commit-on shadow-sm' : 'bg-bp-action-fill border-bp-action-fill text-bp-action-on shadow-sm')
-                                                    : 'bg-white dark:bg-nature-900 border-nature-200 dark:border-nature-800 text-nature-500 dark:text-nature-400 hover:bg-oat-50 dark:hover:bg-nature-800 dark:hover:text-nature-300'
-                                            }`}
-                                        >
-                                            {editTypeLabel[t]}
-                                        </button>
-                                    ))}
+                                {/* Type — read-only because the node keeps Offer vs Need fixed after posting */}
+                                <div data-testid="edit-type-readonly" className="mb-3 p-3 rounded-xl border border-nature-200 dark:border-nature-800 bg-nature-50 dark:bg-nature-900/50">
+                                    <p className="m-0 text-sm font-bold text-nature-900 dark:text-white">{editTypeLabel[editType]}</p>
+                                    <p className="m-0 mt-1 text-xs text-nature-600 dark:text-nature-400 leading-snug break-words">{t(EDIT_LOCK_LINES.typeFixed)}</p>
                                 </div>
+
+                                {/* Audience Scope — read-only (the node keeps public vs group fixed after posting) */}
+                                <p data-testid="edit-audience-readonly" className="m-0 mb-3 p-3 rounded-xl bg-nature-50 dark:bg-nature-900/50 border border-nature-200 dark:border-nature-800 text-xs text-nature-700 dark:text-nature-300 leading-snug break-words">
+                                    {isEditGroupPost
+                                        ? t('For {group} only. Who can see it stays as it is.', { group: selectedPost.targetGroupName || t('the group') })
+                                        : t(EDIT_LOCK_LINES.audiencePublicFixed)}
+                                </p>
 
                                 {/* Category */}
                                 <select
+                                    aria-label={t('Category')}
                                     value={editCategory}
                                     onChange={(e) => setEditCategory(e.target.value)}
                                     className="w-full mb-3 py-3 px-4 rounded-xl border border-nature-200 bg-white text-nature-900 text-[15px] dark:bg-bg-input dark:text-text-primary dark:border-nature-500 focus:outline-none focus:ring-2 focus:ring-terra-300 shadow-sm appearance-auto cursor-pointer"
@@ -3236,8 +3446,18 @@ export function MarketplacePage({ identity, marketClickCount = 0, openPostId, on
                                     />
                                 </div>
 
+                                {/* Location — My location + Drop a pin map + Approximate (~100m) when openMembership */}
+                                <ListingLocationField
+                                    lat={editLat}
+                                    lng={editLng}
+                                    onChange={(nextLat, nextLng) => { setEditLat(nextLat); setEditLng(nextLng); }}
+                                    openMembership={editOpenMembership}
+                                    testId="edit-location"
+                                />
+
                                 {/* Title */}
                                 <input
+                                    aria-label={t('Title')}
                                     value={editTitle}
                                     onChange={(e) => setEditTitle(e.target.value)}
                                     placeholder={t('Title')}
@@ -3245,61 +3465,159 @@ export function MarketplacePage({ identity, marketClickCount = 0, openPostId, on
                                     style={inputStyle}
                                 />
 
+                                {/* Price + Unit; hidden when Beans are off (priceMarked), read-only when a non-standing deal is open */}
+                                {priceMarked ? (
+                                    <div className="mb-3" data-testid="edit-price-marked">
+                                        <LocalCommunityLine feature="beans" text={t(LOCAL_COMMUNITY_LINES.price)} {...markWays} />
+                                    </div>
+                                ) : (<>
+                                {editEach && (
+                                    <p className="text-xs font-bold text-nature-500 dark:text-nature-300 uppercase tracking-widest mb-1">
+                                        {upperCase(perItemLines.priceForOne())} <span className="text-bp-ink-danger">*</span>
+                                    </p>
+                                )}
+                                <div className={`flex flex-wrap gap-2 ${editEach ? 'mb-2' : 'mb-2'}`}>
+                                    {/* Text, not type="number": a number box reads "2,5" by the browser's language, not the member's (#2202). */}
+                                    <input
+                                        ref={editPriceRef}
+                                        type="text"
+                                        inputMode="decimal"
+                                        aria-label={editEach ? perItemLines.priceForOne() : t('Price')}
+                                        disabled={hasOpenNonStandingDeal}
+                                        value={editCredits}
+                                        onChange={(e) => setEditCredits(e.target.value)}
+                                        placeholder="0"
+                                        className="flex-1 py-3 px-4 rounded-xl border border-nature-200 bg-white text-nature-900 text-[15px] dark:bg-bg-input dark:text-text-primary dark:border-nature-500 focus:outline-none focus:ring-2 focus:ring-terra-300 shadow-sm min-w-[6rem] disabled:opacity-60 disabled:cursor-not-allowed"
+                                        style={{...inputStyle, marginBottom: 0, width: undefined}}
+                                    />
+                                    <select
+                                        aria-label={t('Price unit')}
+                                        disabled={hasOpenNonStandingDeal}
+                                        value={editUnit}
+                                        onChange={(e) => {
+                                            const next = e.target.value as typeof editPriceType;
+                                            if (next === 'each') {
+                                                // Total -> Each (§2.4): the figure typed as the Total moves to "Or all of them for", and the price for
+                                                // one is emptied and focused. Each has no Repeatable.
+                                                if (editUnit === 'fixed') {
+                                                    const moved = carryTotalToEach({ price: editCredits, count: editItemCount, lot: editItemLot });
+                                                    if (moved.price !== editCredits) {
+                                                        setEditCredits(moved.price);
+                                                        setEditItemLot(moved.lot);
+                                                        setTimeout(() => editPriceRef.current?.focus(), 0);
+                                                    }
+                                                }
+                                                setEditRepeatable(false);
+                                            }
+                                            setEditItemRefusal(null);
+                                            setEditPriceType(next);
+                                        }}
+                                        className="w-28 shrink-0 py-3 px-3 rounded-xl border border-nature-200 bg-white text-nature-900 text-[15px] dark:bg-bg-input dark:text-text-primary dark:border-nature-500 focus:outline-none focus:ring-2 focus:ring-terra-300 shadow-sm appearance-auto cursor-pointer disabled:opacity-60 disabled:cursor-not-allowed"
+                                        style={{...inputStyle, marginBottom: 0, width: undefined}}
+                                    >
+                                        <option value="fixed">{t('Total', undefined, 'a price for the whole job')}</option>
+                                        {editUnits.includes('each') && <option value="each">{perItemLines.unitEach()}</option>}
+                                        {editUnits.includes('hourly') && <option value="hourly">{t('/ Hr', undefined, 'price per hour')}</option>}
+                                        {editUnits.includes('daily') && <option value="daily">{t('/ Dy', undefined, 'price per day')}</option>}
+                                        {editUnits.includes('weekly') && <option value="weekly">{t('/ Wk', undefined, 'price per week')}</option>}
+                                        {editUnits.includes('monthly') && <option value="monthly">{t('/ Mo', undefined, 'price per month')}</option>}
+                                        {editUnits.includes('yearly') && <option value="yearly">{t('/ Yr', undefined, 'price per year')}</option>}
+                                        {editUnits.includes('per_kg') && <option value="per_kg">{t('/ kg', undefined, 'price per kilo')}</option>}
+                                    </select>
+                                </div>
+                                {hasOpenNonStandingDeal && (
+                                    <p data-testid="edit-price-frozen-reason" className="m-0 mb-2 text-xs font-medium text-amber-800 dark:text-amber-300 leading-snug break-words">
+                                        {t(EDIT_LOCK_LINES.priceFrozen)}
+                                    </p>
+                                )}
+
+                                {/* Each: how many are left, and the price for all of them, with their live line (core per-item-form) */}
+                                {editEach && (editItemLoading ? (
+                                    <p className="text-sm text-nature-500 dark:text-nature-300 mb-4" data-testid="per-item-loading">{t('Loading...')}</p>
+                                ) : (
+                                    <PerItemFields
+                                        edit
+                                        variant="edit"
+                                        inputStyle={{ ...inputStyle, marginBottom: 0, width: undefined }}
+                                        text={{ price: editCredits, count: editItemCount, lot: editItemLot }}
+                                        onCount={(v) => { setEditItemCount(v); setEditItemRefusal(null); }}
+                                        onLot={(v) => { setEditItemLot(v); setEditLotTouched(true); setEditItemRefusal(null); }}
+                                        refusal={editItemRefusal}
+                                        heldNote={perItemHeldNote(itemsHeldIn(ownRows.map((m) => m.tx)))}
+                                        lotForOtherLine={editItemStored?.lot && editItemStored.unitsLeft !== null && editItemStored.lot.units !== editItemStored.unitsLeft ? perItemLotForOtherLine(editItemStored.lot, editItemStored.unitsLeft) : null}
+                                    />
+                                ))}
+
+                                {/* 1.5% fee line */}
+                                <p className="text-[13px] text-nature-600 dark:text-nature-300 mt-0 mb-3 leading-snug break-words">
+                                    {(() => {
+                                        const eachFee = editEach ? perItemFeeLine({ price: editCredits, count: editItemCount, lot: editItemLot }) : null;
+                                        if (eachFee) return eachFee;
+                                        const read = parseHundredths(editCredits);
+                                        if (read.ok && read.value > 0) {
+                                            const net = read.value - feeOf(read.value);
+                                            return editType === 'offer'
+                                                ? t('1.5% fee: You will receive {amount} Beans.', { amount: formatHundredths(net) })
+                                                : t('1.5% fee: Helper receives {amount} Beans.', { amount: formatHundredths(net) });
+                                        }
+                                        return t('1.5% transaction fee funds community projects & solvency.');
+                                    })()}
+                                </p>
+                                </>)}
+
+                                {/* Repeatable Toggle (shared with create form): not on Each; locked on while lendable */}
+                                {!editEach && (
+                                    <RepeatableField
+                                        checked={editRepeatable}
+                                        onChange={setEditRepeatable}
+                                        disabled={isEditLendable}
+                                        lockNote={isEditLendable ? t(EDIT_LOCK_LINES.lendableRepeatable) : undefined}
+                                        testId="edit-repeatable"
+                                    />
+                                )}
+
+                                {/* #108 Cash-also-needed toggle (shared with create form) */}
+                                <CashAlsoNeededField
+                                    checked={editCashAlsoNeeded}
+                                    onChange={setEditCashAlsoNeeded}
+                                    type={editType}
+                                    testId="edit-cash-also-needed"
+                                />
+
+                                {/* Shop toggle (author's own public local Offer) */}
+                                {editType === 'offer' && editShop.kind !== 'hidden' && (
+                                    <div className="mb-3">
+                                        <ShopToggle
+                                            state={editShop}
+                                            on={editInShop}
+                                            onChange={setEditInShop}
+                                            testId="edit-post-shop"
+                                        />
+                                    </div>
+                                )}
+
+                                {/* #143 step 4 — Where does this travel? (shared with create form; public local listings only) */}
+                                {isEditPublicLocal && (
+                                    <ListingReachField
+                                        reach={editReach}
+                                        onReachChange={(next) => { editReachTouchedRef.current = true; setEditReach(next); }}
+                                        reachPeers={editReachPeers}
+                                        onReachPeersChange={(next) => { editReachTouchedRef.current = true; setEditReachPeers(next); }}
+                                        peerList={reachablePeerList}
+                                        labelId="edit-reach-chooser-label"
+                                        testId="edit-reach"
+                                    />
+                                )}
+
                                 {/* Description */}
                                 <textarea
+                                    aria-label={t('Description')}
                                     value={editDescription}
                                     onChange={(e) => setEditDescription(e.target.value)}
                                     placeholder={t('Description')}
                                     className="w-full mb-3 py-3 px-4 rounded-xl border border-nature-200 bg-white text-nature-900 text-[15px] dark:bg-bg-input dark:text-text-primary dark:border-nature-500 focus:outline-none focus:ring-2 focus:ring-terra-300 shadow-sm min-h-[100px] resize-y"
                                     style={{ ...inputStyle, minHeight: '100px' }}
                                 />
-
-                                {/* Credits + Unit */}
-                                <div className="flex gap-2 mb-4">
-                                    {/* Text, not type="number": a number box reads "2,5" by the browser's language, not the member's (#2202). */}
-                                    <input
-                                        type="text"
-                                        inputMode="decimal"
-                                        value={editCredits}
-                                        onChange={(e) => setEditCredits(e.target.value)}
-                                        placeholder={t('Credits (B)')}
-                                        className="flex-1 py-3 px-4 rounded-xl border border-nature-200 bg-white text-nature-900 text-[15px] dark:bg-bg-input dark:text-text-primary dark:border-nature-500 focus:outline-none focus:ring-2 focus:ring-terra-300 shadow-sm min-w-0"
-                                        style={{...inputStyle, marginBottom: 0, width: undefined}}
-                                    />
-                                    <select
-                                        value={editPriceType}
-                                        onChange={(e) => setEditPriceType(e.target.value as any)}
-                                        className="w-28 shrink-0 py-3 px-4 rounded-xl border border-nature-200 bg-white text-nature-900 text-[15px] dark:bg-bg-input dark:text-text-primary dark:border-nature-500 focus:outline-none focus:ring-2 focus:ring-terra-300 shadow-sm appearance-auto cursor-pointer"
-                                        style={{...inputStyle, marginBottom: 0, width: undefined}}
-                                    >
-                                        <option value="fixed">{t('Total', undefined, 'a price for the whole job')}</option>
-                                        <option value="hourly">{t('/ Hr', undefined, 'price per hour')}</option>
-                                        <option value="daily">{t('/ Dy', undefined, 'price per day')}</option>
-                                        <option value="weekly">{t('/ Wk', undefined, 'price per week')}</option>
-                                        <option value="monthly">{t('/ Mo', undefined, 'price per month')}</option>
-                                    </select>
-                                </div>
-
-                                {/* Repeatable Toggle */}
-                                <div className="mb-4">
-                                    <label className="flex items-center gap-3 p-3 rounded-xl border border-nature-200 dark:border-nature-800 bg-nature-50 dark:bg-nature-900/50 cursor-pointer hover:bg-white dark:hover:bg-nature-900 transition-colors cursor-pointer group">
-                                        <div className="relative flex items-center justify-center w-6 h-6 shrink-0">
-                                            <input 
-                                                type="checkbox" 
-                                                checked={editRepeatable} 
-                                                onChange={e => setEditRepeatable(e.target.checked)}
-                                                className="peer appearance-none w-5 h-5 border-2 border-nature-300 dark:border-nature-700 rounded bg-white dark:bg-nature-900 checked:bg-terra-500 checked:border-terra-500 transition-colors cursor-pointer"
-                                            />
-                                            <svg className="absolute w-3 h-3 text-white pointer-events-none opacity-0 peer-checked:opacity-100 peer-checked:scale-110 transition-all drop-shadow-sm" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={3}>
-                                                <path strokeLinecap="round" strokeLinejoin="round" d="M5 13l4 4L19 7" />
-                                            </svg>
-                                        </div>
-                                        <div className="flex flex-col">
-                                            <span className="text-[14px] font-bold text-nature-900 dark:text-white group-hover:text-terra-600 dark:group-hover:text-terra-400 transition-colors">{t('Recurring Need / Offer')}</span>
-                                            <span className="text-[11px] text-nature-500 dark:text-nature-400 font-medium">{t('Post remains active after completion for repeat business.')}</span>
-                                        </div>
-                                    </label>
-                                </div>
 
                                 {/* Photos */}
                                 <div className="mb-5">
@@ -3310,9 +3628,17 @@ export function MarketplacePage({ identity, marketClickCount = 0, openPostId, on
                                     <div className="flex gap-2 flex-wrap">
                                         {editPhotos.map((photo, i) => (
                                             <div key={i} className="relative">
-                                                <img src={photo} alt={t('photo {n}', { n: i + 1 })} className="w-16 h-16 object-cover rounded-xl border border-nature-200 shadow-sm" />
                                                 <button
-                                                    onClick={() => setEditPhotos(editPhotos.filter((_, j) => j !== i))}
+                                                    type="button"
+                                                    data-testid={`photo-adjust-${i}`}
+                                                    onClick={() => editFocus.open(photo)}
+                                                    aria-label={t('Choose what the card shows')}
+                                                    className="block p-0 border-0 bg-transparent rounded-xl cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500"
+                                                >
+                                                    <img src={photo} alt={t('photo {n}', { n: i + 1 })} className="w-16 h-16 object-cover rounded-xl border border-nature-200 shadow-sm" />
+                                                </button>
+                                                <button
+                                                    onClick={() => { setEditPhotos(prev => prev.filter((_, j) => j !== i)); editFocus.removed(); }}
                                                     aria-label={t('Remove photo')}
                                                     className="absolute -top-1.5 -right-1.5 w-5 h-5 rounded-full bg-bp-danger-fill hover:bg-bp-danger-hover border-none text-bp-danger-on text-[10px] flex items-center justify-center cursor-pointer shadow-sm transition-colors focus-visible:ring-2 focus-visible:ring-red-500"
                                                 >
@@ -3326,46 +3652,40 @@ export function MarketplacePage({ identity, marketClickCount = 0, openPostId, on
                                                 <input
                                                     type="file"
                                                     accept="image/*"
+                                                    multiple
                                                     className="hidden"
                                                     onChange={(e) => {
-                                                        const file = e.target.files?.[0];
-                                                        if (!file) return;
-                                                        const reader = new FileReader();
-                                                        reader.onload = () => {
-                                                            const img = new Image();
-                                                            img.onload = () => {
-                                                                const canvas = document.createElement('canvas');
-                                                                const max = 800;
-                                                                let w = img.width, h = img.height;
-                                                                if (w > max || h > max) {
-                                                                    if (w > h) { h = Math.round(h * max / w); w = max; }
-                                                                    else { w = Math.round(w * max / h); h = max; }
-                                                                }
-                                                                canvas.width = w; canvas.height = h;
-                                                                canvas.getContext('2d')!.drawImage(img, 0, 0, w, h);
-                                                                setEditPhotos([...editPhotos, canvas.toDataURL('image/jpeg', 0.7)]);
-                                                            };
-                                                            img.src = reader.result as string;
-                                                        };
-                                                        reader.readAsDataURL(file);
+                                                        // Several in one go, up to the room left, each through the same 800 px redraw, in the order picked.
+                                                        const files = Array.from(e.target.files ?? []);
                                                         e.target.value = '';
+                                                        if (files.length === 0) return;
+                                                        const before = editPhotos.length;
+                                                        void pickedPostPhotos(files, 5 - before).then((picked) => {
+                                                            if (picked.photos.length > 0) setEditPhotos(prev => [...prev, ...picked.photos].slice(0, 5));
+                                                            // The photos this pick added open Adjust by themselves (Marty, 28 Nov 2026); the post's own never do.
+                                                            editFocus.added(picked.photos);
+                                                            noteEditPhotosLeftOut(picked.leftOut, Math.min(5, before + picked.photos.length));
+                                                        });
                                                     }}
                                                 />
                                             </label>
                                         )}
                                     </div>
-                                </div>
-
-                                {editType === 'offer' && editShop.kind !== 'hidden' && (
-                                    <div className="mb-4">
-                                        <ShopToggle
-                                            state={editShop}
-                                            on={editInShop}
-                                            onChange={setEditInShop}
-                                            testId="edit-post-shop"
+                                    <PhotosLeftOut leftOut={editPhotosLeftOut} />
+                                    {editPhotos.length > 0 && (
+                                        <p className="m-0 mt-1 text-sm text-nature-600 dark:text-nature-300">{t('Tap a photo to choose what its card shows.')}</p>
+                                    )}
+                                    {editFocus.adjusting !== null && editPhotos.includes(editFocus.adjusting) && (
+                                        <PhotoFocusDialog
+                                            src={editFocus.adjusting}
+                                            focus={editFocus.at(editFocus.adjusting)}
+                                            step={editFocus.step}
+                                            onCancel={editFocus.close}
+                                            onDone={editFocus.done}
+                                            onSkip={editFocus.skip}
                                         />
-                                    </div>
-                                )}
+                                    )}
+                                </div>
 
                                 {/* Save/Cancel */}
                                 <div className="flex gap-2">
@@ -3382,25 +3702,47 @@ export function MarketplacePage({ identity, marketClickCount = 0, openPostId, on
                                                 setError(t('Add a photo first'));
                                                 return;
                                             }
-                                            // The price in the language's decimal mark (core parseAmount): fr "12,5" is 12.5, never
-                                            // saved as 0. Any decimals, as before; an empty box is 0, as before.
-                                            const price = parseAmount(editCredits, undefined, ANY_DECIMALS);
-                                            if (!price.ok && price.refusal !== 'empty') { setError(amountRefusalWords(price.refusal)); return; }
+                                            // The price in the language's decimal mark, to whole hundredths (core parseHundredths): fr "12,5"
+                                            // is 1,250, never saved as 0; a third decimal is refused in words. An empty box is 0, as before.
+                                            const price = priceMarked ? null : parseHundredths(editCredits);
+                                            if (price && !price.ok && price.refusal !== 'empty') { setError(amountRefusalWords(price.refusal)); return; }
+                                            // Priced for each one: how many, and the price for all of them, held to the node's own rules (core
+                                            // per-item-form). An empty price box is 0 here, as it is for every unit, so a Free listing is checked as one.
+                                            if (editEach && editItemLoading) return;
+                                            const itemSave = editEach
+                                                ? perItemEditFields({ price: editCredits.trim() === '' ? '0' : editCredits, count: editItemCount, lot: editItemLot }, editStoredItems, editLotTouched)
+                                                : null;
+                                            if (itemSave && !itemSave.ok) {
+                                                setEditItemRefusal({ field: itemSave.refusal.field, text: itemSave.refusal.text });
+                                                setError(itemSave.refusal.text);
+                                                return;
+                                            }
+                                            setEditItemRefusal(null);
                                             setSaving(true);
                                             try {
                                                 const startedIn = (editShop.kind === 'open' || editShop.kind === 'paused') && editShop.inShop;
                                                 const shopId = await shopIdForEdit(editShop, startedIn, editType === 'offer' && editInShop);
                                                 const tagsChanged = storedPostTags(editTags) !== storedPostTags(editTagsFrom.current);
                                                 const freeTagsChanged = storedFreeTags(editFreeTags) !== storedFreeTags(editFreeTagsFrom.current);
+                                                const effectiveReach: PostReach = (editReach === 'peers' && editReachPeers.length === 0) ? 'local' : editReach;
                                                 const result = await updateMarketplacePost(selectedPost.id, identity.publicKey, {
-                                                    type: editType,
+                                                    type: selectedPost.type as 'offer' | 'need',
                                                     category: editCategory,
                                                     title: editTitle.trim(),
                                                     description: editDescription.trim(),
-                                                    credits: price.ok ? price.value : 0,
-                                                    priceType: editPriceType,
-                                                    repeatable: editRepeatable,
+                                                    price_c: price?.ok ? price.value : 0,
+                                                    priceType: priceMarked ? 'fixed' : (editEach ? 'each' : editUnit),
+                                                    ...(itemSave && itemSave.ok ? itemSave.fields : {}),
+                                                    repeatable: editEach ? false : (isEditLendable ? true : editRepeatable),
+                                                    cashAlsoNeeded: editCashAlsoNeeded,
+                                                    ...(editLat != null && editLng != null ? { lat: editLat, lng: editLng } : {}),
+                                                    ...(isEditPublicLocal && reachablePeerList.length > 0 && editReachTouchedRef.current ? {
+                                                        reach: effectiveReach,
+                                                        ...(effectiveReach === 'peers' ? { reachPeers: editReachPeers } : {}),
+                                                    } : {}),
                                                     photos: editPhotos,
+                                                    // Each photo's focus, only when the member changed one here (null clears it).
+                                                    ...(editFocus.touched ? { photoFocus: editFocus.forPhotos(editPhotos) } : {}),
                                                     ...(tagsChanged ? { tags: editTags } : {}),
                                                     ...(freeTagsChanged ? { freeTags: editFreeTags } : {}),
                                                     ...(shopId !== undefined ? { shopId } : {}),
@@ -3409,14 +3751,28 @@ export function MarketplacePage({ identity, marketClickCount = 0, openPostId, on
                                                 setEditMode(false);
                                                 refresh();
                                             } catch (e: any) {
-                                                setError(e.message || t('Failed to save'));
+                                                if (e?.code === 'units_changed' && typeof e.unitsLeft === 'number') {
+                                                    // A take-up landed while the seller edited (§2.5): the count box now shows what is left, the save is
+                                                    // made against it, and the seller is told to check the number and save again. Nothing of this save was written.
+                                                    // The price-for-all box is read again for that count (core): one the seller did not touch showed the stored
+                                                    // price because it was for the old count, and sent back unchanged the node would keep it for that number.
+                                                    const text = perItemRefusalText({ code: 'units_changed', count: e.unitsLeft });
+                                                    const after = perItemAfterUnitsChanged(editItemStored?.lot ?? null, e.unitsLeft, editItemLot, editLotTouched);
+                                                    setEditItemStored(after.stored);
+                                                    setEditItemCount(after.count);
+                                                    setEditItemLot(after.lot);
+                                                    setEditItemRefusal({ field: 'count', text });
+                                                    setError(text);
+                                                } else {
+                                                    setError(e.message || t('Failed to save'));
+                                                }
                                             } finally {
                                                 setSaving(false);
                                             }
                                         }}
-                                        disabled={saving || !editTitle.trim() || Boolean(selectedPost.photos && selectedPost.photos.length > 0 && editPhotos.length === 0)}
+                                        disabled={saving || editItemLoading || !editTitle.trim() || Boolean(selectedPost.photos && selectedPost.photos.length > 0 && editPhotos.length === 0)}
                                         className={`flex-1 py-3 rounded-xl font-bold text-[15px] transition-colors shadow-sm ${
-                                            saving || !editTitle.trim() || Boolean(selectedPost.photos && selectedPost.photos.length > 0 && editPhotos.length === 0) ? 'bg-nature-300 text-white cursor-not-allowed' : 'bg-bp-cta-fill hover:bg-bp-cta-hover text-bp-cta-on'
+                                            saving || editItemLoading || !editTitle.trim() || Boolean(selectedPost.photos && selectedPost.photos.length > 0 && editPhotos.length === 0) ? 'bg-nature-300 text-white cursor-not-allowed' : 'bg-bp-cta-fill hover:bg-bp-cta-hover text-bp-cta-on'
                                         }`}
                                     >
                                         {saving ? t('Saving...') : t('💾 Save')}
@@ -3427,45 +3783,254 @@ export function MarketplacePage({ identity, marketClickCount = 0, openPostId, on
                     </div>
                 )}
 
-                {/* Convenor Post Moderation (Item 10) */}
-                {!isOwnPost && Boolean(selectedPost.targetGroupId && userGroups.some(g => g.id === selectedPost.targetGroupId && (g.viewerRole === 'convenor' || (g as any).isConvenor))) && (
-                    <div className="mt-4 p-4 rounded-2xl border border-emerald-300 dark:border-emerald-800/60 bg-emerald-50/50 dark:bg-emerald-950/20 space-y-2">
-                        <p className="text-xs font-bold text-emerald-800 dark:text-emerald-300">
-                            {t('🛡️ Convenor Moderation ({group})', { group: selectedPost.targetGroupName || t('Group') })}
-                        </p>
-                        <button
-                            onClick={async () => {
-                                const question = selectedPost.targetGroupName
-                                    ? t('Delete this post as Convenor of {group}? This action cannot be undone.', { group: selectedPost.targetGroupName })
-                                    : t('Delete this post as Convenor of the group? This action cannot be undone.');
-                                if (!confirm(question)) return;
-                                setDeleting(selectedPost.id);
-                                try {
-                                    await deleteGroupPost(selectedPost.targetGroupId!, selectedPost.id);
-                                    setSelectedPost(null);
-                                    setSelectedTxId(null);
-                                    refresh();
-                                } catch (e: any) {
-                                    setError(e.message || t('Failed to delete post as convenor'));
-                                } finally {
-                                    setDeleting(null);
-                                }
-                            }}
-                            disabled={deleting === selectedPost.id}
-                            className={`w-full py-3 rounded-xl border border-red-300 dark:border-red-800 text-red-600 dark:text-red-400 font-bold text-sm hover:bg-red-50 dark:hover:bg-red-950/20 transition-colors ${
-                                deleting === selectedPost.id ? 'opacity-50 cursor-not-allowed' : ''
-                            }`}
-                        >
-                            {deleting === selectedPost.id ? t('Deleting...') : t('🗑️ Delete Group Post (Convenor)')}
-                        </button>
-                    </div>
-                )}
-
+                {/* What went wrong with a step above, under the action it came from rather than at the foot of the page. */}
                 {error && (
                     <div className="bg-red-50 dark:bg-red-950/40 border border-red-200 dark:border-red-900 rounded-xl p-3 mt-4 text-red-600 dark:text-red-300 text-sm text-center shadow-sm">
                         {error}
                     </div>
                 )}
+                    </div>
+
+                    {/*
+                      * 8. The photos, under the action: the first 4:3 at the column's width under the shell's corners, any others
+                      * small under it; a click shows each whole in the lightbox, as before. No photo: the category's tile, 3:1,
+                      * inside the column. Its 4 below makes 16 to the quiet row on a phone; from 768 px the photos take the left
+                      * column, spanning the three rows.
+                      */}
+                    {hasPhoto ? (
+                        <div data-testid="listing-photos" className="flex flex-col gap-2 min-w-0 mb-1 md:mb-0 md:col-start-1 md:row-start-1 md:row-span-3">
+                            <button
+                                type="button"
+                                data-testid="listing-photo-open"
+                                onClick={(e) => openPhoto(0, e.currentTarget)}
+                                aria-label={photoLabel(0)}
+                                className={`block w-full aspect-[4/3] rounded-[14px] ${PHOTO_BUTTON}`}
+                            >
+                                <img src={photos[0]} alt={t('photo {n}', { n: 1 })} className="block w-full h-full object-cover" />
+                            </button>
+                            {photos.length > 1 && (
+                                <div data-testid="listing-photos-more" className="flex flex-wrap gap-2 min-w-0">
+                                    {photos.slice(1).map((photo, j) => (
+                                        <button
+                                            key={j + 1}
+                                            type="button"
+                                            onClick={(e) => openPhoto(j + 1, e.currentTarget)}
+                                            aria-label={photoLabel(j + 1)}
+                                            className={`block w-20 aspect-[4/3] shrink-0 rounded-lg ${PHOTO_BUTTON}`}
+                                        >
+                                            <img src={photo} alt={t('photo {n}', { n: j + 2 })} className="block w-full h-full object-cover" />
+                                        </button>
+                                    ))}
+                                </div>
+                            )}
+                        </div>
+                    ) : (
+                        <div data-testid="listing-tile-banner" className="w-full aspect-[3/1] mb-1 rounded-[14px] overflow-hidden">
+                            <CategoryTile
+                                category={selectedPost.category}
+                                kind={(selectedPost.type as string) === 'event' ? 'event' : 'listing'}
+                                size="banner"
+                            />
+                        </div>
+                    )}
+
+                    <div data-testid="listing-body" className={`flex flex-col gap-4 min-w-0 ${hasPhoto ? 'md:col-start-2 md:row-start-3' : ''}`}>
+                        {/*
+                          * 9. The quiet row: Message (for anyone but its author) and Share with its menu of the
+                          * ways (front doors S6, DW2), in the neutral outline, as the event page's chat, Share and Add to calendar.
+                          */}
+                        <div className="flex flex-col gap-1.5 min-w-0">
+                            <SharePostButtons
+                                post={selectedPost}
+                                isMember={isMember}
+                                lead={!isOwnPost ? (
+                                    <button
+                                        type="button"
+                                        data-testid="listing-message"
+                                        onClick={handleMessageAuthor}
+                                        disabled={messaging || isRemotePost}
+                                        className={`grow basis-auto break-words ${PAGE_BUTTON.quiet}`}
+                                    >
+                                        {messaging ? t('Opening chat...') : t('💬 Message')}
+                                    </button>
+                                ) : undefined}
+                            />
+                            {!isOwnPost && isRemotePost && (
+                                <p className={`m-0 ${PAGE_TYPE.note} ${PAGE_INK.secondary}`}>
+                                    {t("This post is from another community — messaging across communities isn't available yet.")}
+                                </p>
+                            )}
+                            {bodyError?.at === 'message' && (
+                                <p data-testid="listing-message-error" role="alert" className="m-0 bg-red-50 dark:bg-red-950/40 border border-red-200 dark:border-red-900 rounded-xl p-3 text-red-600 dark:text-red-300 text-sm text-center">{bodyError.words}</p>
+                            )}
+                        </div>
+
+                        {/* 10. The description and the tags: reading comes after the action (Marty's pick 1). */}
+                        {selectedPost.description && (
+                            <p dir="auto" data-testid="listing-description" className={`m-0 ${PAGE_TYPE.description} ${PAGE_INK.body} whitespace-pre-wrap break-words`}>
+                                {selectedPost.description}
+                            </p>
+                        )}
+                        <PostTagChips tags={selectedPost.tags} freeTags={selectedPost.freeTags} onPick={openTag} onPickFree={openFree} />
+                        {forumHere && <ForumLinkedTopics kind="listing" id={selectedPost.id} heading={t(LINK_WORDS.talkedAbout)} onOpenTopic={(id) => onNavigate?.('forum-topic', id)} />}
+
+                        {/* 11. Posted by: components/AuthorCard.tsx, the one box an event's "Hosted by" is too, with the listing's bio,
+                            contact line and shop inside it. */}
+                        <AuthorCard
+                            label={t('Posted by')}
+                            pubkey={selectedPost.authorPublicKey}
+                            callsign={selectedPost.authorCallsign}
+                            avatarUrl={authorProfile?.avatar}
+                            loadingAvatar={loadingProfile}
+                            ratings={authorAvgRating}
+                            onOpen={() => { if (onOpenProfile) onOpenProfile(selectedPost.authorPublicKey); }}
+                            details={<>
+                                {authorProfile?.bio && (
+                                    <p dir="auto" className="text-sm text-nature-600 dark:text-nature-400 leading-snug mb-0">
+                                        {authorProfile.bio}
+                                    </p>
+                                )}
+                                {authorProfile?.contact && authorProfile.contact.visibility !== 'hidden' && (
+                                    <p className="text-xs text-nature-700 dark:text-nature-300 mt-2 font-medium bg-oat-50 dark:bg-nature-900 px-2 py-1 rounded-lg inline-block max-w-full [overflow-wrap:anywhere] border border-nature-100 dark:border-nature-800">
+                                        📧 {authorProfile.contact.value}
+                                    </p>
+                                )}
+                            </>}
+                        >
+                            {selectedPost.shopId && (
+                                <div className="mt-2 pt-2 border-t border-nature-100 dark:border-nature-800">
+                                    <button
+                                        type="button"
+                                        onClick={() => onNavigate?.('shop', selectedPost.shopId!)}
+                                        data-testid="post-shop-link"
+                                        className="flex items-center gap-2 text-sm font-semibold text-bp-ink-brand hover:underline bg-transparent border-0 p-0 cursor-pointer"
+                                    >
+                                        <span aria-hidden="true">🏪</span>
+                                        <span>{t('View shop')}</span>
+                                    </button>
+                                </div>
+                            )}
+                            {/* Where anyone can join, another member reads this place to about 1 km (DESIGN-global-member-privacy-fable.md
+                                §4): said here, so a pin on the map is never taken for the door. */}
+                            {placeShownRoughly(selectedPost, identity?.publicKey, openMembership) && (
+                                <p data-testid="rough-place-line" className="m-0 mt-2 text-sm text-nature-600 dark:text-nature-300 leading-snug break-words">
+                                    {t(PLACE_WORDS.roughPlace, { name: selectedPost.authorCallsign })}
+                                </p>
+                            )}
+                        </AuthorCard>
+
+                        {/* 12. The rest: the author's show-on-global row, and a convenor's box. */}
+                        {!!identity && selectedPost.authorPublicKey === identity.publicKey && (
+                            <ShowOnGlobalHostRow
+                                post={selectedPost}
+                                identity={identity}
+                                enabled={(selectedPost.audienceScope ?? 'public') === 'public' && !selectedPost.originNode && !selectedPost.shownCopy
+                                    && typeof selectedPost.lat === 'number' && typeof selectedPost.lng === 'number' && ['active', 'paused', 'pending'].includes(selectedPost.status)}
+                                listing
+                            />
+                        )}
+
+                        {/* Convenor Post Moderation (Item 10) */}
+                        {!isOwnPost && Boolean(selectedPost.targetGroupId && userGroups.some(g => g.id === selectedPost.targetGroupId && (g.viewerRole === 'convenor' || (g as any).isConvenor))) && (
+                            <div className="p-4 rounded-2xl border border-emerald-300 dark:border-emerald-800/60 bg-emerald-50/50 dark:bg-emerald-950/20 space-y-2">
+                                <p className="text-xs font-bold text-emerald-800 dark:text-emerald-300">
+                                    {t('🛡️ Convenor Moderation ({group})', { group: selectedPost.targetGroupName || t('Group') })}
+                                </p>
+                                <button
+                                    onClick={async () => {
+                                        const question = selectedPost.targetGroupName
+                                            ? t('Delete this post as Convenor of {group}? This action cannot be undone.', { group: selectedPost.targetGroupName })
+                                            : t('Delete this post as Convenor of the group? This action cannot be undone.');
+                                        if (!confirm(question)) return;
+                                        setDeleting(selectedPost.id);
+                                        try {
+                                            await deleteGroupPost(selectedPost.targetGroupId!, selectedPost.id);
+                                            setSelectedPost(null);
+                                            setSelectedTxId(null);
+                                            refresh();
+                                        } catch (e: any) {
+                                            setBodyError({ at: 'convenor', words: e.message || t('Failed to delete post as convenor') });
+                                        } finally {
+                                            setDeleting(null);
+                                        }
+                                    }}
+                                    disabled={deleting === selectedPost.id}
+                                    className={`w-full py-3 rounded-xl border border-red-300 dark:border-red-800 text-red-600 dark:text-red-400 font-bold text-sm hover:bg-red-50 dark:hover:bg-red-950/20 transition-colors ${
+                                        deleting === selectedPost.id ? 'opacity-50 cursor-not-allowed' : ''
+                                    }`}
+                                >
+                                    {deleting === selectedPost.id ? t('Deleting...') : t('🗑️ Delete Group Post (Convenor)')}
+                                </button>
+                                {bodyError?.at === 'convenor' && (
+                                    <p data-testid="listing-convenor-error" role="alert" className="m-0 bg-red-50 dark:bg-red-950/40 border border-red-200 dark:border-red-900 rounded-xl p-3 text-red-600 dark:text-red-300 text-sm text-center">{bodyError.words}</p>
+                                )}
+                            </div>
+                        )}
+
+                        {/* 13. Report, last and small, as the event page has it: for anyone but its author. */}
+                        {!isOwnPost && (
+                            <div className="flex flex-col gap-2 min-w-0">
+                                <button
+                                    type="button"
+                                    data-testid="listing-report"
+                                    onClick={() => { setShowReportForm(!showReportForm); setReportNote(null); }}
+                                    aria-expanded={showReportForm}
+                                    className={`self-start inline-flex items-center min-h-[48px] px-0 bg-transparent border-0 cursor-pointer hover:underline ${PAGE_TYPE.report} ${PAGE_INK.danger} focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-red-500 rounded`}
+                                >
+                                    {t('🚩 Report')}
+                                </button>
+
+                                {showReportForm && (
+                                    <div className="bg-red-50 dark:bg-red-950/40 border border-red-100 dark:border-red-900 rounded-xl p-4 shadow-inner">
+                                        <select
+                                            value={reportReason}
+                                            onChange={(e) => setReportReason(e.target.value)}
+                                            className="w-full p-2.5 rounded-lg bg-white border border-red-200 text-nature-900 text-sm dark:bg-bg-input dark:text-text-primary dark:border-red-700 focus:outline-none focus:ring-2 focus:ring-red-300 cursor-pointer mb-2"
+                                        >
+                                            <option value="">{t('Select a reason...')}</option>
+                                            {/* The one shared list (lib/reportReasons.ts), as in ReportModal: "Child safety" is told at once.
+                                                Each sends its English (the node reads it); its label is shown in the member's language. */}
+                                            {REPORT_REASONS.map((r, i) => <option key={r} value={r}>{t(REPORT_REASONS[i])}</option>)}
+                                        </select>
+                                        <p className="text-xs text-nature-800 dark:text-nature-200 mb-2">
+                                            <Sentence text={t('{reason}: {hint}', { hint: t(REPORT_WORDS.childSafetyHint) })} parts={{ reason: <span className="font-bold">{t(REPORT_WORDS.childSafety)}</span> }} />
+                                        </p>
+                                        <button
+                                            onClick={async () => {
+                                                if (!identity || !selectedPost || !reportReason) return;
+                                                setSubmittingReport(true);
+                                                setReportNote(null);
+                                                try {
+                                                    await reportAbuse(identity.publicKey, selectedPost.authorPublicKey, reportReason, selectedPost.id);
+                                                    setReportNote({ sent: true, text: t(REPORT_WORDS.sent) });
+                                                    setShowReportForm(false);
+                                                    setReportReason('');
+                                                } catch (e: any) {
+                                                    // The reason stays picked, so a second tap sends it again.
+                                                    setReportNote({ sent: false, text: e?.message || t('Failed to submit report. Please try again.') });
+                                                } finally {
+                                                    setSubmittingReport(false);
+                                                }
+                                            }}
+                                            disabled={!reportReason || submittingReport}
+                                            className={`w-full py-2.5 rounded-lg font-bold text-sm transition-colors ${
+                                                reportReason ? 'bg-bp-danger-fill hover:bg-bp-danger-hover text-bp-danger-on shadow-sm' : 'bg-nature-300 text-white cursor-not-allowed'
+                                            }`}
+                                        >
+                                            {submittingReport ? t('Sending...') : t('Submit report')}
+                                        </button>
+                                    </div>
+                                )}
+                                {reportNote && (
+                                    <p data-testid="report-note" role={reportNote.sent ? 'status' : 'alert'}
+                                        className={`m-0 text-sm font-semibold ${reportNote.sent ? 'text-bp-ink-success' : 'text-bp-ink-danger'}`}>
+                                        {reportNote.text}
+                                    </p>
+                                )}
+                            </div>
+                        )}
+                    </div>
+                </div>
 
                 {lightboxState?.isOpen && (
                     <ImageLightbox
@@ -3478,6 +4043,7 @@ export function MarketplacePage({ identity, marketClickCount = 0, openPostId, on
                     />
                 )}
                 {dealsModal}
+                {acceptGates}
             </div>
         );
     }
@@ -3490,7 +4056,7 @@ export function MarketplacePage({ identity, marketClickCount = 0, openPostId, on
 
     // =================== LIST VIEW ===================
     return (
-        <div className="px-3 md:px-6 pt-4 pb-24 max-w-7xl mx-auto w-full">
+        <div data-testid="market-view-column" className={`px-3 md:px-6 pt-4 pb-24 ${VIEW_COLUMN[columnMode]} mx-auto w-full`}>
             {/* Radius Picker Full Screen */}
             {showRadiusPicker && (
                 <Suspense fallback={<div className="flex-1 flex items-center justify-center">{t('Loading Location Services...')}</div>}>
@@ -3584,7 +4150,7 @@ export function MarketplacePage({ identity, marketClickCount = 0, openPostId, on
                         data-testid="market-save-search"
                         aria-label={saveSearchLabel(toSave.q)}
                         onClick={() => onSaveSearch!(toSave)}
-                        className="mt-1.5 w-full min-h-[44px] px-3 py-2 rounded-xl border border-border-primary bg-bg-card text-text-primary text-sm font-bold flex items-center gap-2 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+                        className="mt-1.5 w-full min-h-[44px] px-3 py-2 rounded-xl border border-border-primary bg-bg-card text-text-primary text-sm font-bold flex items-center gap-2 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-bp-accent-fill"
                     >
                         <span aria-hidden="true" className="text-text-primary text-base leading-none">＋</span>
                         <span className="min-w-0 flex-1 text-left break-words">{t(SAVE_SEARCH_LINES.button)}</span>
@@ -3625,6 +4191,21 @@ export function MarketplacePage({ identity, marketClickCount = 0, openPostId, on
                 {/* Row 2.5: Secondary Action & Filter Chips. Under Events only the group choice stays: beans only,
                     new members and the pricing guide are about listings. */}
                 <div className="flex flex-wrap items-center gap-2 my-1.5">
+                    {/* The Pulse's door, first in this row under every pill (DESIGN-pulse-home-fable.md §3.1, P3; Marty's
+                        pick 1 of 14 Nov 2026): the phone's is in its title row, which the web's Market has none of. Blue,
+                        the Pulse card's band on Home; it asks the node for nothing until tapped. Members only, as reading is. */}
+                    {!isVisitor && (
+                        <button
+                            type="button"
+                            data-testid="market-pulse-door"
+                            aria-label={t('Open the Pulse')}
+                            onClick={() => onNavigate?.('pulse')}
+                            className="min-h-[44px] px-3.5 rounded-full text-xs font-black cursor-pointer border-0 shadow-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-bp-accent-fill"
+                            style={{ backgroundColor: 'var(--bp-card-blue-tint)', color: 'var(--bp-card-blue-ink)' }}
+                        >
+                            {t('📡 Pulse ›')}
+                        </button>
+                    )}
                     {typeFilter !== 'event' && !isVisitor && (<>
                     {!priceMarked && (
                     <button
@@ -3843,35 +4424,16 @@ export function MarketplacePage({ identity, marketClickCount = 0, openPostId, on
             )}
 
 
+            {/* One line about Learn while words are typed and it has a match; never a page among the listings (slice K2). */}
+            {!isVisitor && isMember !== false && !membersOnly && showsLearn(learnMode) && searchQuery.trim() && (
+                <LearnSearchLine words={searchQuery} mode={learnMode} onOpen={(words) => onNavigate?.('learn-search', words)} />
+            )}
+
             {/* Posts */}
             {loading ? (
                 <p className="text-nature-500 text-center py-8">{t('Loading...')}</p>
             ) : membersOnly ? null : (() => {
                 let filtered = clientFilter(searchResults !== null ? searchRows(searchResults, posts, searchQuery) : posts);
-
-                // Maintainer rule: Daily Pulse appears ONLY where marketplace has fewer than 2 listings (< 2).
-                const realMemberListingsCount = posts.filter(p => {
-                    return !isNodePulsePost(p) && p.type !== 'poll' && p.type !== 'event' && p.status === 'active';
-                }).length;
-                if (realMemberListingsCount >= 2) {
-                    filtered = filtered.filter(p => !isNodePulsePost(p));
-                }
-
-                // Pin Daily Pulse post to the top of the feed (local only).
-                // Sort rows newest created first, as the phone does (apps/native/utils/db.ts:967),
-                // except where the node answered nearest first (byDistance on distanceSortDefault,
-                // which the page knows by `near` being set), or under Events (eventStartAt ASC),
-                // or under active search results (server ranking).
-                filtered.sort((a, b) => {
-                    const isPulseA = isNodePulsePost(a);
-                    const isPulseB = isNodePulsePost(b);
-                    if (isPulseA && !isPulseB) return -1;
-                    if (!isPulseA && isPulseB) return 1;
-                    if (!near && typeFilter !== 'event' && searchResults === null) {
-                        return (Date.parse(b.createdAt) || 0) - (Date.parse(a.createdAt) || 0);
-                    }
-                    return 0;
-                });
 
                 // Pinned block (scratch/fable-design/DESIGN-pinning-fable.md §0.2, §2.4, §2.9):
                 // A pin rises within what the member asked to see (clientFilter already applied).
@@ -3888,12 +4450,24 @@ export function MarketplacePage({ identity, marketClickCount = 0, openPostId, on
                 });
                 const pinnedPosts = livePins.slice(0, PINS_MAX);
                 const pinnedIds = new Set(pinnedPosts.map(p => p.id));
-                const unpinnedFiltered = pinnedPosts.length > 0 ? filtered.filter(p => !pinnedIds.has(p.id)) : filtered;
 
-                // The fill beneath a short nearby list (see clientFilter): none of them already shown, and not the node's own
-                // Daily Pulse, which is not from elsewhere. Pending while the read is out; nothing if it failed or came back empty.
+                // The Market's order, one rule on both apps (core market-order, DESIGN-market-order-fable.md): the newest listed
+                // first, an event or an open poll listed again the day before its moment, no author past two places in a day
+                // until the others have had theirs. Pinned posts are out of the stream, so they never count towards that.
+                // Where the node's order stands, it is kept: under Events (soonest first, the date chips) and under a search or a
+                // tag (its ranking). The pinned posts follow in `filtered`, for what counts or fills, and are left out of what the
+                // list draws (`unpinnedFiltered`).
+                // A visitor's list draws no pinned block (it is the one list below), so for them pins stay in the stream.
+                const orderNow = Date.now();
+                const outOfStream = visitor ? new Set<string>() : pinnedIds;
+                const rest = filtered.filter(p => !outOfStream.has(p.id));
+                const unpinnedFiltered = typeFilter === 'event' || searchResults !== null ? rest : marketOrder(rest, orderNow);
+                filtered = [...unpinnedFiltered, ...(visitor ? [] : pinnedPosts)];
+
+                // The fill beneath a short nearby list (see clientFilter): none of them already shown. Pending while the read is
+                // out; nothing if it failed or came back empty.
                 const fillRead = fillWanted && elsewhere?.key === fillKey ? elsewhere.posts : undefined;
-                const fillRows = fillRead ? elsewhereFill(filtered, clientFilter(fillRead).filter(p => !isNodePulsePost(p))) : [];
+                const fillRows = fillRead ? elsewhereFill(filtered, clientFilter(fillRead)) : [];
                 const fillPending = fillWanted && elsewhere?.key !== fillKey;
 
                 // Distance on a card: the node's, where it read from a point, else from the centre the viewer picked for
@@ -3927,12 +4501,12 @@ export function MarketplacePage({ identity, marketClickCount = 0, openPostId, on
                     <p data-testid="market-near-line" className="m-0 mb-2 px-1 text-sm text-nature-600 dark:text-nature-300 flex flex-wrap items-center gap-x-2 gap-y-1">
                         {near?.from === 'area' ? (
                             <>
-                                <span>{t('Nearest to your area first, within {distance}.', { distance: formatDistance(near.circle.radiusKm) })}</span>
+                                <span>{t('Newest within {distance} of your area.', { distance: formatDistance(near.circle.radiusKm) })}</span>
                                 <button type="button" onClick={() => setEverywhere(true)} className="min-h-[44px] px-2 font-bold underline text-nature-800 dark:text-nature-100 cursor-pointer">{t('Show everywhere')}</button>
                             </>
                         ) : near ? (
                             // Not the setting's label: the picker sets it to "<n>km radius", never a place's name.
-                            <span>{t('Nearest first, within {distance} of the place you picked.', { distance: formatDistance(near.circle.radiusKm) })}</span>
+                            <span>{t('Newest within {distance} of the place you picked.', { distance: formatDistance(near.circle.radiusKm) })}</span>
                         ) : areaStanding ? (
                             <span>{areaStanding}</span>
                         ) : areaFailed && !everywhere ? (
@@ -3956,8 +4530,11 @@ export function MarketplacePage({ identity, marketClickCount = 0, openPostId, on
 
                 const narrowed = !!searchQuery.trim() || !!selectedTag || !!selectedFree || !!radiusSettings || categoryFilter !== 'all' || typeFilter !== 'all'
                     || groupFilter !== 'all' || beansOnly || foundingOnly;
+                // The whole Market, under no search, filter or picked distance: where the stamp is taken and the line may show.
+                const seenEligible = !visitor && !narrowed && searchResults === null && near?.from !== 'setting';
+                if (seenEligible) newestOnScreen.current = newestListed(unpinnedFiltered, orderNow) ?? newestOnScreen.current;
                 const examples = showExampleListings({ on: examplesOn, narrowed, failed: !!error, realInView: fillPending ? FILL_BELOW : filtered.length + fillRows.length })
-                    ? <ExampleListings />
+                    ? <ExampleListings narrow={narrowColumn} />
                     : null;
 
                 if (visitor) {
@@ -4015,38 +4592,58 @@ export function MarketplacePage({ identity, marketClickCount = 0, openPostId, on
 
                 // The cards of a list, in the member's view mode: the nearby listings, and the fill beneath them (`fillHeading`
                 // given: one section under that heading, not the day groups, and no distance, as "Show everywhere" shows them).
-                const renderCards = (filtered: MarketplacePost[], fillHeading?: string) => {
+                const renderCards = (filtered: MarketplacePost[], fillHeading?: string, pins: MarketplacePost[] = []) => {
+                    // "New since you last looked": one line in the heading's style above the first post listed at or before this
+                    // browser's stamp (core newSinceIndex). Only the main list: not the pinned block, not the fill.
+                    const newSinceLine = (className: string) => (
+                        <div key="new-since" data-testid="market-new-since" className={`flex items-center gap-3 ${className}`}>
+                            <span className="text-xs font-black uppercase tracking-widest text-nature-700 dark:text-nature-400 whitespace-nowrap">
+                                {t(NEW_SINCE_WORDS.line)}
+                            </span>
+                            <div className="h-[1px] w-full bg-nature-200 dark:bg-nature-800" />
+                        </div>
+                    );
                     if (viewMode === 'grid') {
+                        // The grid has no headings: the line spans the row it starts, and the tiles carry on beneath it.
+                        // The pins (`pins`, the grid only: DESIGN-market-grid-sizes-fable.md §2.1) are its first cells, with no
+                        // heading over them: their pill and their place say it, and the stream carries on in the same row, so a
+                        // pin never leaves a cell empty. The line's index counts the stream only (`filtered`), and it is drawn
+                        // after the first group, which holds the pins, so a pin is never below it.
+                        const gridLineAt = fillHeading || !seenEligible ? -1 : newSinceIndex(filtered, seenListed, orderNow);
                         return (
-                            // `grid-flow-row-dense`: the poll below takes two columns from `md` up, and a
+                            // `grid-flow-row-dense`: the poll below takes two columns at every count, and a
                             // plain auto-placed grid cannot put it in the last column of a row — it moves to
                             // the next row and leaves that cell empty, a hole that walks about as the feed
                             // and the window change. Dense lets the tiles after it back-fill the cell.
                             // It only ever moves a tile forward past the poll, and only into a cell that
-                            // would otherwise be blank; with no item wider than one column there is nothing
-                            // to back-fill, so below `md` this changes nothing.
+                            // would otherwise be blank. At two columns the poll is the whole row, so a tile
+                            // waiting for its partner takes the next one first, as the phone's rows do.
                             <>
                             {fillHeading && (
                                 <div className="flex items-center gap-3 mt-2 mb-2">
-                                    <span
-                                        data-testid={fillHeading === t('Pinned') ? 'market-pinned-heading' : undefined}
-                                        className="text-xs font-black uppercase tracking-widest text-nature-700 dark:text-nature-400 whitespace-nowrap"
-                                    >
+                                    <span className="text-xs font-black uppercase tracking-widest text-nature-700 dark:text-nature-400 whitespace-nowrap">
                                         {fillHeading}
                                     </span>
                                     <div className="h-[1px] w-full bg-nature-200 dark:bg-nature-800" />
                                 </div>
                             )}
-                            <div className="grid grid-flow-row-dense grid-cols-2 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-3.5">
-                                {filtered.map((post) => {
+                            {/* The line is NOT an item of the dense grid: dense placement goes back to the start for every item, so
+                                the first seen tiles would fill the empty cells beside the last new tile, above the line (review on
+                                #2811, measured in Chromium). With a line the grid is two grids, the tiles before it and the tiles
+                                after, each keeping its own back-fill for the poll. */}
+                            {(() => {
+                            // The lattice (components/market-card-shell.ts GRID, DESIGN-market-grid-sizes-fable.md §2.2): every
+                            // tile fills its cell and is the photo over a fixed four-row block, so a row's tiles are one height.
+                            const gridClass = GRID;
+                            const drawTile = (post: MarketplacePost, pinned: boolean) => {
                                     if (post.type === 'event') {
                                         return (
-                                            <div key={post.id} className="h-full">
+                                            <div key={post.id} data-testid={pinned ? 'market-pinned-tile' : undefined} className="h-full">
                                                 <EventCard
                                                     post={post}
                                                     identity={identity}
                                                     viewMode={viewMode}
-                                                    distanceKm={fillHeading && fillHeading !== t('Pinned') ? null : eventDistance(post)}
+                                                    distanceKm={fillHeading ? null : eventDistance(post)}
                                                     onOpen={() => setSelectedPost(post)}
                                                     onRsvpChange={() => { refresh().catch(() => {}); }}
                                                 />
@@ -4054,42 +4651,40 @@ export function MarketplacePage({ identity, marketClickCount = 0, openPostId, on
                                         );
                                     }
                                     if (post.type === 'poll') {
+                                        // Two cells wide and one tile row tall at every column count, a summary that fills
+                                        // its box (Marty, 5 Nov 2026: "yes two wide it is but make sure it filled correctly");
+                                        // voted in place when the whole poll is in front of a member, else a click anywhere
+                                        // opens the poll's page (Marty and Damo, 6 Nov 2026).
                                         return (
-                                            // A poll is the tallest thing in the grid: four answers, the open-ballot
-                                            // note and the turnout row. One column of the grid is too narrow for its
-                                            // answers ("It's Am…", and at 320 px with 1.3x text "Other"), so it takes two
-                                            // at every width: the whole row on a phone.
-                                            <div key={post.id} className="h-full col-span-2">
-                                                <PollCard
-                                                    post={post}
-                                                    identity={identity}
-                                                    viewMode={viewMode}
-                                                    onVoteSuccess={() => refresh()}
-                                                    onOpenProfile={onOpenProfile}
-                                                    informal={informalPolls} localWays={markWays}
-                                                />
-                                            </div>
+                                            <PollGridTile
+                                                key={post.id}
+                                                post={post}
+                                                testId={pinned ? 'market-pinned-tile' : undefined}
+                                                onOpen={() => setSelectedPost(post)}
+                                                informal={informalPolls}
+                                                // Voted in the tile when the whole poll is in front of a member (6 Nov 2026).
+                                                identity={identity}
+                                                member={!isVisitor && isMember !== false && isMember !== null}
+                                                onVoteSuccess={() => { refresh().catch(() => {}); }}
+                                            />
                                         );
                                     }
-                                    const isPulse = (post as any).author_callsign === 'Daily Pulse' || post.authorCallsign === 'Daily Pulse';
                                     return (
                                     <div
                                         key={post.id}
-                                        onClick={isPulse ? undefined : () => setSelectedPost(post)}
-                                        onKeyDown={isPulse ? undefined : (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); setSelectedPost(post); } }}
-                                        role={isPulse ? undefined : "button"}
-                                        tabIndex={isPulse ? undefined : 0}
-                                        aria-label={isPulse ? t('Daily Pulse: {title}', { title: post.title }) : openListingLabel(post)}
-                                        // No `h-full`: the tile keeps its own height rather than stretching to
-                                        // whatever shares its row (see MarketplaceCard's grid return).
-                                        // `self-start` is the other half of that: this div is the grid
-                                        // ITEM, and a grid with no `items-*` stretches its items to the
-                                        // row. Dropping `h-full` stops the tile filling the cell but
-                                        // leaves the cell row-tall, and the cell is what carries the
-                                        // click and the focus ring — so in the poll's row the ring drew
-                                        // around blank space below the card and a click there opened the
-                                        // listing (review on #1092).
-                                        className={`self-start rounded-xl ${isPulse ? '' : 'cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-nature-500'}`}
+                                        data-testid={pinned ? 'market-pinned-tile' : undefined}
+                                        onClick={() => setSelectedPost(post)}
+                                        onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); setSelectedPost(post); } }}
+                                        role="button"
+                                        tabIndex={0}
+                                        aria-label={openListingLabel(post)}
+                                        // The cell IS the card (G2, DESIGN-market-grid-sizes-fable.md §0.3): the grid
+                                        // stretches this item to its row, and the tile inside is `h-full`, so every
+                                        // tile in a row is one height and there is no blank cell space around a card
+                                        // for the click and the focus ring to cover (#1092's objection to stretching
+                                        // was a cell taller than its card; here the card fills the cell). No
+                                        // `self-start`: that kept each tile at its own height, the gaps Marty saw.
+                                        className="h-full rounded-[14px] cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-nature-500"
                                     >
                                         <MarketplaceCard
                                             post={post as any}
@@ -4103,51 +4698,37 @@ export function MarketplacePage({ identity, marketClickCount = 0, openPostId, on
                                             viewMode={viewMode}
                                             isOwnPost={!!(identity?.publicKey && post.authorPublicKey === identity.publicKey)}
                                             dealChip={dealChips.get(post.id) ?? null}
-                                            distanceKm={near && (fillHeading ? fillHeading === t('Pinned') : true) ? distanceOf(post) : null}
+                                            distanceKm={near && !fillHeading ? distanceOf(post) : null}
                                             beansMarked={priceMarked}
-                                            onPhotoClick={(photos, idx, e) => {
-                                                setLightboxState({
-                                                    isOpen: true,
-                                                    photos,
-                                                    initialIndex: idx,
-                                                    title: post.title,
-                                                    triggerElement: (e?.currentTarget as HTMLElement) || null,
-                                                });
-                                            }}
                                         />
                                     </div>
                                     );
-                                })}
-                            </div>
+                            };
+                            // The pins first (newest pin first, as `pins` comes), then the stream. A pin is not in the stream
+                            // (`unpinnedFiltered` leaves it out), so no post is drawn twice.
+                            const pinTiles = pins.map((post) => drawTile(post, true));
+                            const tiles = filtered.map((post) => drawTile(post, false));
+                            return gridLineAt > 0 ? (
+                                <>
+                                    <div className={gridClass}>{[...pinTiles, ...tiles.slice(0, gridLineAt)]}</div>
+                                    {newSinceLine('my-4')}
+                                    <div className={gridClass}>{tiles.slice(gridLineAt)}</div>
+                                </>
+                            ) : <div className={gridClass}>{[...pinTiles, ...tiles]}</div>;
+                            })()}
                             </>
                         );
                     }
 
-                    // Group chronologically for List & Compact modes
-                    const today: MarketplacePost[] = [];
-                    const yesterday: MarketplacePost[] = [];
-                    const thisWeek: MarketplacePost[] = [];
-                    const older: MarketplacePost[] = [];
-
-                    const now = Date.now();
-                    filtered.forEach(p => {
-                        const postTime = new Date(p.createdAt).getTime();
-                        const diffDays = Math.floor((now - postTime) / (24 * 60 * 60 * 1000));
-                        if (diffDays === 0) {
-                            today.push(p);
-                        } else if (diffDays === 1) {
-                            yesterday.push(p);
-                        } else if (diffDays < 7) {
-                            thisWeek.push(p);
-                        } else {
-                            older.push(p);
-                        }
-                    });
+                    // The day headings of List & Compact modes: the local calendar day each post was LISTED, as the phone does
+                    // (core daySections). Under a search the node's order stands and the headings are over it, by the same day.
+                    const sections = daySections(filtered, orderNow);
 
                     const renderSection = (title: string, items: MarketplacePost[]) => {
                         if (items.length === 0) return null;
                         return (
                             <div key={title} className="flex flex-col gap-1.5 mb-2">
+                                {title && (
                                 <div className="flex items-center gap-3 mt-2 mb-1">
                                     <span
                                         data-testid={title === t('Pinned') ? 'market-pinned-heading' : undefined}
@@ -4157,11 +4738,15 @@ export function MarketplacePage({ identity, marketClickCount = 0, openPostId, on
                                     </span>
                                     <div className="h-[1px] w-full bg-nature-200 dark:bg-nature-800" />
                                 </div>
+                                )}
                                 <div className="flex flex-col gap-1.5">
                                     {items.map(post => {
+                                        // In the compact view an event and a poll are rows like a listing's (slice C1), so they keep the
+                                        // listings' rhythm: no margin of their own, as a listing's row has none (the column's gap only).
+                                        const rowWrap = viewMode === 'compact' ? 'w-full' : 'w-full my-1';
                                         if (post.type === 'event') {
                                             return (
-                                                <div key={post.id} className="w-full my-1">
+                                                <div key={post.id} className={rowWrap}>
                                                     <EventCard
                                                         post={post}
                                                         identity={identity}
@@ -4175,28 +4760,28 @@ export function MarketplacePage({ identity, marketClickCount = 0, openPostId, on
                                         }
                                         if (post.type === 'poll') {
                                             return (
-                                                <div key={post.id} className="w-full my-1">
+                                                <div key={post.id} className={rowWrap}>
                                                     <PollCard
                                                         post={post}
                                                         identity={identity}
                                                         viewMode={viewMode}
+                                                        // The compact row opens the poll's page, as a listing's row opens its own.
+                                                        onOpen={() => setSelectedPost(post)}
                                                         onVoteSuccess={() => refresh()}
-                                                        onOpenProfile={onOpenProfile}
                                                         informal={informalPolls} localWays={markWays}
                                                     />
                                                 </div>
                                             );
                                         }
-                                        const isPulse = (post as any).author_callsign === 'Daily Pulse' || post.authorCallsign === 'Daily Pulse';
                                         return (
                                         <div
                                             key={post.id}
-                                            onClick={isPulse ? undefined : () => setSelectedPost(post)}
-                                            onKeyDown={isPulse ? undefined : (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); setSelectedPost(post); } }}
-                                            role={isPulse ? undefined : "button"}
-                                            tabIndex={isPulse ? undefined : 0}
-                                            aria-label={isPulse ? t('Daily Pulse: {title}', { title: post.title }) : openListingLabel(post)}
-                                            className={`rounded-xl ${isPulse ? '' : 'cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-nature-500'}`}
+                                            onClick={() => setSelectedPost(post)}
+                                            onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); setSelectedPost(post); } }}
+                                            role="button"
+                                            tabIndex={0}
+                                            aria-label={openListingLabel(post)}
+                                            className="rounded-xl cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-nature-500"
                                         >
                                             <MarketplaceCard
                                                 post={post as any}
@@ -4212,15 +4797,6 @@ export function MarketplacePage({ identity, marketClickCount = 0, openPostId, on
                                             dealChip={dealChips.get(post.id) ?? null}
                                             distanceKm={near && (fillHeading ? fillHeading === t('Pinned') : true) ? distanceOf(post) : null}
                                             beansMarked={priceMarked}
-                                            onPhotoClick={(photos, idx, e) => {
-                                                setLightboxState({
-                                                    isOpen: true,
-                                                    photos,
-                                                    initialIndex: idx,
-                                                    title: post.title,
-                                                    triggerElement: (e?.currentTarget as HTMLElement) || null,
-                                                });
-                                            }}
                                         />
                                         </div>
                                         );
@@ -4236,22 +4812,39 @@ export function MarketplacePage({ identity, marketClickCount = 0, openPostId, on
                         return renderSection(t(FEED_SECTION_WORDS.forYou), filtered);
                     }
 
+                    // The Events pill is a date list, as on the phone: soonest first, under no heading.
+                    if (typeFilter === 'event') return renderSection('', filtered);
+
+                    // "New since you last looked": one line in the heading's style above the first post listed at or before this
+                    // browser's stamp; above the heading where that post starts a day.
+                    const lineAt = seenEligible ? newSinceIndex(sections.flatMap(s => s.posts), seenListed, orderNow) : -1;
+                    let seen = 0;
                     return (
                         <>
-                            {renderSection(t(FEED_SECTION_WORDS.today), today)}
-                            {renderSection(t(FEED_SECTION_WORDS.yesterday), yesterday)}
-                            {renderSection(t(FEED_SECTION_WORDS.thisWeek), thisWeek)}
-                            {renderSection(t(FEED_SECTION_WORDS.older), older)}
+                            {sections.map(s => {
+                                const title = t(FEED_SECTION_WORDS[s.id]);
+                                const start = seen;
+                                seen += s.posts.length;
+                                if (lineAt === start) return <Fragment key={s.id}>{newSinceLine('mt-2 mb-1')}{renderSection(title, s.posts)}</Fragment>;
+                                if (lineAt > start && lineAt < seen) {
+                                    const k = lineAt - start;
+                                    return <Fragment key={s.id}>{renderSection(title, s.posts.slice(0, k))}{newSinceLine('mt-2 mb-1')}{renderSection('', s.posts.slice(k))}</Fragment>;
+                                }
+                                return renderSection(title, s.posts);
+                            })}
                         </>
                     );
                 };
 
-                const pinnedSection = pinnedPosts.length > 0 ? (
+                // List and compact keep the Pinned heading and block; the grid has neither: its pins are its first cells
+                // (`gridPins`, drawn by renderCards).
+                const pinnedSection = pinnedPosts.length > 0 && viewMode !== 'grid' ? (
                     <div data-testid="market-pinned-block" className="mb-4">
                         {renderCards(pinnedPosts, t('Pinned'))}
                     </div>
                 ) : null;
 
+                const gridPins = viewMode === 'grid' ? pinnedPosts : [];
                 const fillSection = fillRows.length > 0 ? (
                     <div data-testid="market-fill" className="mt-4">
                         {renderCards(fillRows, t('Newest from elsewhere'))}
@@ -4270,14 +4863,17 @@ export function MarketplacePage({ identity, marketClickCount = 0, openPostId, on
                                     >
                                         {t('✕ HIDE')}
                                     </button>
-                                    <h4 className="text-xs font-black text-violet-800 dark:text-violet-400 uppercase tracking-widest mb-1.5 flex items-center gap-1.5">
+                                    {/* Clear of ✕ HIDE (absolute, top right): at 320 px and 1.3x text the heading wraps instead of running under it. */}
+                                    <h4 data-testid="for-you-panel-heading" className="text-xs font-black text-violet-800 dark:text-violet-400 uppercase tracking-widest mb-1.5 pr-16 flex items-center gap-1.5">
                                         <span>★</span> {t('Customize Interests')}
                                     </h4>
-                                    <p className="text-nature-500 dark:text-nature-400 text-xs mb-3">
-                                        {t('Select categories to prioritize in your personalized "★ For You" feed.')}
+                                    {/* Core's one line for starring, Home's card's and the phone's panel's too: five of the chips are themes, not categories. */}
+                                    <p data-testid="for-you-panel-line" className="text-nature-500 dark:text-nature-400 text-xs mb-3">
+                                        {t(INTERESTS_WORDS.line)}
                                     </p>
+                                    {/* The node's list in the picker's order, the same chips and short words as Home's (core interestsShown). */}
                                     <div className="flex flex-wrap gap-1.5">
-                                        {MARKETPLACE_CATEGORIES.map(cat => {
+                                        {interestsShown(communityInfo?.features?.interestIds).map(cat => {
                                             const isFav = favCategories.includes(cat.id);
                                             return (
                                                 <button
@@ -4290,7 +4886,7 @@ export function MarketplacePage({ identity, marketClickCount = 0, openPostId, on
                                                     }`}
                                                 >
                                                     <span>{cat.emoji}</span>
-                                                    <span>{t(cat.label)}</span>
+                                                    <span>{t(cat.short)}</span>
                                                     {isFav && <span className="text-[9px]">★</span>}
                                                 </button>
                                             );
@@ -4306,7 +4902,7 @@ export function MarketplacePage({ identity, marketClickCount = 0, openPostId, on
                                         <span className="text-violet-600 dark:text-violet-400 font-bold">★</span>
                                         <span className="truncate">
                                             {favCategories.length > 0
-                                                ? t('Prioritizing: {emojis}', { emojis: favCategories.map(id => MARKETPLACE_CATEGORIES_BY_ID.get(id)?.emoji || '').join(' ') })
+                                                ? t('Prioritizing: {emojis}', { emojis: favCategories.map(id => INTERESTS.find(i => i.id === id)?.emoji || '').join(' ') })
                                                 : t('Prioritizing: None selected yet')}
                                         </span>
                                     </div>
@@ -4442,7 +5038,7 @@ export function MarketplacePage({ identity, marketClickCount = 0, openPostId, on
                         ) : (
                             <>
                                 {pinnedSection}
-                                {unpinnedFiltered.length > 0 && renderCards(unpinnedFiltered)}
+                                {(unpinnedFiltered.length > 0 || gridPins.length > 0) && renderCards(unpinnedFiltered, undefined, gridPins)}
                             </>
                         )}
                         {filtered.length > 0 && fillSection}
@@ -4578,38 +5174,7 @@ export function MarketplacePage({ identity, marketClickCount = 0, openPostId, on
                 }}
             />
 
-            {profileGateMsg && (
-                <ProfileGateModal
-                    message={profileGateMsg}
-                    onSetup={() => { setProfileGateMsg(null); onNavigate?.('profile-setup'); }}
-                    onClose={() => setProfileGateMsg(null)}
-                />
-            )}
-
-            {/* Contribution-first gate: blocks accepting an Offer until the member lists one. */}
-            {showContributionRequired && (
-                <div className="fixed inset-0 z-[60] flex items-center justify-center bg-black/50 p-4" onClick={() => setShowContributionRequired(false)}>
-                    <div className="bg-white dark:bg-nature-900 rounded-2xl p-6 max-w-sm w-full shadow-xl" onClick={e => e.stopPropagation()}>
-                        <div className="text-center text-3xl mb-2">🔒</div>
-                        <h3 className="text-center font-extrabold text-nature-900 dark:text-white text-lg mb-2">{t('Contribution Required')}</h3>
-                        <p className="text-sm text-nature-600 dark:text-nature-300 text-center leading-snug mb-5">
-                            {t('To accept Offers or post Needs, first list at least one Offer detailing what you can contribute to the community. (Or ask an Elder to vouch for you.)')}
-                        </p>
-                        <button
-                            onClick={() => { setShowContributionRequired(false); onNavigate?.('map-post'); }}
-                            className="w-full py-3 rounded-xl bg-bp-commit-fill hover:bg-bp-commit-hover text-bp-commit-on font-bold transition-colors mb-2"
-                        >
-                            {t('➕ Create an Offer')}
-                        </button>
-                        <button
-                            onClick={() => setShowContributionRequired(false)}
-                            className="w-full py-2.5 rounded-xl border border-nature-200 dark:border-nature-700 text-nature-600 dark:text-nature-300 font-bold hover:bg-nature-100 dark:hover:bg-nature-800 transition-colors text-sm"
-                        >
-                            {t('Not now')}
-                        </button>
-                    </div>
-                </div>
-            )}
+            {acceptGates}
 
             {lightboxState?.isOpen && (
                 <ImageLightbox

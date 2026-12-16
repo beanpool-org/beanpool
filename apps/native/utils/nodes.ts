@@ -1,14 +1,11 @@
 import AsyncStorage from '@react-native-async-storage/async-storage';
-import { audienceOf } from '@beanpool/core';
 import { sha256 } from '@noble/hashes/sha2.js';
 import { bytesToHex, utf8ToBytes } from '@noble/hashes/utils.js';
 import { SAVED_NODES_STORE_KEY } from './storage-keys';
 import { assertPlainNodeAddress, isPlainNodeAddress, plainOriginOf } from './node-url';
 import { clearPendingProfileChange } from './pending-profile-sync';
-import {
-    hydrateRequestSigning, knownRequestSigning, ratchetedRequestSigning, rememberRequestSigning, requestSigningOf,
-    setRequestSigningKeeper,
-} from './request-signing-version';
+import { communityKeyOf, communityRecordOf, recordHolds } from './community-index';
+import { forgetCommunityRecord, keepCommunityRecord } from './community-record';
 
 export interface SavedNode {
     url: string;
@@ -16,12 +13,6 @@ export interface SavedNode {
     lastConnected?: string;
     currencyType?: 'text' | 'image';
     currencyValue?: string;
-    /**
-     * What the node's /api/community/info said about request signing (request-signing-version.ts): 2 or more for
-     * a server that reads format 2, 1 when it answered without saying. Never lowered once 2: a later answer without it
-     * changes nothing (one way only). Absent: not asked yet (format 2 is used).
-     */
-    requestSigning?: number;
 }
 
 export async function getSavedNodes(): Promise<SavedNode[]> {
@@ -52,11 +43,7 @@ export async function addSavedNode(url: string, alias?: string, currencyType?: '
     const nodes = await getSavedNodes();
     const existing = nodes.find(n => n.url === url);
     if (!existing) {
-        const requestSigning = knownRequestSigning(url);
-        nodes.push({
-            url, alias, lastConnected: new Date().toISOString(), currencyType, currencyValue,
-            ...(requestSigning !== undefined ? { requestSigning } : {}),
-        });
+        nodes.push({ url, alias, lastConnected: new Date().toISOString(), currencyType, currencyValue });
     } else {
         existing.lastConnected = new Date().toISOString();
         if (alias) existing.alias = alias;
@@ -64,59 +51,94 @@ export async function addSavedNode(url: string, alias?: string, currencyType?: '
         if (currencyValue) existing.currencyValue = currencyValue;
     }
     await AsyncStorage.setItem(SAVED_NODES_STORE_KEY, JSON.stringify(nodes));
+    // The first contact makes the community's record (community-record.ts), as an app start does for a saved one.
+    await keepCommunityRecord(url);
+}
+
+/** What the saved list is read and written through: the phone's storage, or a caller's (delete-here.ts takes one). */
+export interface SavedListStorage {
+    getItem(key: string): Promise<string | null>;
+    setItem(key: string, value: string): Promise<void>;
 }
 
 /**
- * Record what `url`'s `GET /api/community/info` answered about request signing: for this run at once, and on every
- * saved node with the same host for the next. Never below what the host said before (request-signing-version.ts, one
- * way only): a community that has said 2 keeps 2 whatever it answers later. `infoBody` is the parsed answer; anything
- * that isn't an info answer records nothing. Never throws.
+ * The one way a community comes off the phone's saved list: the rows `isGone` picks by their address go, and the record
+ * (community-record.ts) of each goes with it, and the record of `address` itself, so a record never stays on the phone
+ * after its row. By default the rows saved at exactly `address` go; Delete here and the update block's Leave pick by
+ * their own spelling rule. Nothing else writes the list to take a row off (utils/__tests__/saved-list-writes.test.ts);
+ * the whole list goes only as an account leaves the phone, with every record (account-leaves-phone.ts forgetCommunities).
+ *
+ * A list that can't be read is left as it is, and `address`'s record still goes (a row still saved gets a record again at
+ * the next app start, as any saved row without one does: community-record.ts). Throws when the list can't be written;
+ * the records go all the same.
  */
-export async function recordRequestSigning(url: string, infoBody: unknown): Promise<void> {
-    const version = requestSigningOf(infoBody);
-    if (version === null) return;
-    await keepRequestSigning(url, version);
-}
-
-/** `recordRequestSigning` for a version already read: what request-signing-version.ts learns on its own goes here. */
-async function keepRequestSigning(url: string, version: number): Promise<void> {
-    const host = rememberRequestSigning(url, version);
-    if (!host) return;
+export async function takeOffSavedList(
+    address: string,
+    isGone: (url: unknown) => boolean = (url) => url === address,
+    storage: SavedListStorage = AsyncStorage,
+): Promise<void> {
+    const gone = new Set<string>([address]);
     try {
-        const nodes = await getSavedNodes();
-        let changed = false;
-        for (const n of nodes) {
-            if (!isPlainNodeAddress(n.url) || audienceOf(n.url) !== host) continue;
-            const next = ratchetedRequestSigning(n.requestSigning, version);
-            if (n.requestSigning !== next) {
-                n.requestSigning = next;
-                changed = true;
-            }
+        let rows: unknown;
+        try {
+            const raw = await storage.getItem(SAVED_NODES_STORE_KEY);
+            rows = raw ? JSON.parse(raw) : [];
+        } catch (e) {
+            console.warn('[nodes] The saved list could not be read; it is left as it is', e);
+            return;
         }
-        if (changed) await AsyncStorage.setItem(SAVED_NODES_STORE_KEY, JSON.stringify(nodes));
-    } catch {
-        // Kept in memory for this run; asked again on the next.
+        if (!Array.isArray(rows)) return;
+        const kept = rows.filter((row) => {
+            const url: unknown = row && typeof row === 'object' ? (row as { url?: unknown }).url : undefined;
+            if (!isGone(url)) return true;
+            if (typeof url === 'string') gone.add(url);
+            return false;
+        });
+        if (kept.length !== rows.length) await storage.setItem(SAVED_NODES_STORE_KEY, JSON.stringify(kept));
+    } finally {
+        for (const url of gone) await forgetCommunityRecord(url, storage);
     }
 }
 
-setRequestSigningKeeper(keepRequestSigning);
-
-/** Load each saved node's recorded request-signing answer into memory (app start, utils/node-request-signing.ts). */
-export function loadSavedRequestSigning(): Promise<void> {
-    return hydrateRequestSigning(getSavedNodes);
+/**
+ * Take `url` off the phone's list of communities, with its record ({@link takeOffSavedList}). A profile change still
+ * waiting to reach it goes with it (pending-profile-sync.ts): it is no longer the phone's to send. A community followed
+ * to its new address carried its change there first (address-follow.ts). A community that goes for good is told to drop
+ * this phone's push token first: call this from inside account-leaves-phone.ts `forgetCommunityPush`.
+ */
+export async function removeSavedNode(url: string) {
+    // The change waiting is kept under the community's record: cleared while the record still keys it, the row last.
+    await clearPendingProfileChange(url);
+    await takeOffSavedList(url);
 }
 
 /**
- * Take `url` off the phone's list of communities. A profile change still waiting to reach it goes with it
- * (pending-profile-sync.ts): it is no longer the phone's to send. A community followed to its new address carried
- * its change there first (address-follow.ts). A community that goes for good is told to drop this phone's push token
- * first: call this from inside account-leaves-phone.ts `forgetCommunityPush`.
+ * The saved rows of the community `using` belongs to (its record: community-index.ts recordHolds) become one row at
+ * `using`, with the first such row's name and currency (utils/address-verify.ts, after the phone followed the community to
+ * another of its addresses, slice S4). The community stays: no record goes and no other community's row is touched. Writes
+ * only when something changes; a list that can't be read is left as it is.
  */
-export async function removeSavedNode(url: string) {
-    let nodes = await getSavedNodes();
-    nodes = nodes.filter(n => n.url !== url);
-    await AsyncStorage.setItem(SAVED_NODES_STORE_KEY, JSON.stringify(nodes));
-    await clearPendingProfileChange(url);
+export async function followSavedRow(using: string): Promise<void> {
+    const record = communityRecordOf(using);
+    if (!record) return;
+    let rows: unknown;
+    try {
+        const raw = await AsyncStorage.getItem(SAVED_NODES_STORE_KEY);
+        rows = raw ? JSON.parse(raw) : [];
+    } catch {
+        return;
+    }
+    if (!Array.isArray(rows)) return;
+    const mine = (rows as SavedNode[]).filter((n) => n && typeof n.url === 'string' && recordHolds(record, n.url));
+    if (mine.length === 0 || (mine.length === 1 && mine[0].url === using)) return;
+    const named = mine.find((n) => n.alias) ?? mine[0];
+    const one: SavedNode = { ...mine[0], url: using, ...(named.alias ? { alias: named.alias } : {}) };
+    const next: SavedNode[] = [];
+    for (const n of rows as SavedNode[]) {
+        if (!mine.includes(n)) next.push(n);
+        else if (n === mine[0]) next.push(one);
+    }
+    await AsyncStorage.setItem(SAVED_NODES_STORE_KEY, JSON.stringify(next));
 }
 
 /** The file a phone with no community open uses (no anchor yet). The same before and after the rename below. */
@@ -135,10 +157,14 @@ const NO_COMMUNITY_DATABASE = 'beanpool.db';
  * is which. An address that isn't plain (it is never a community's) is hashed as written, apart from every origin.
  *
  * A phone's files under the old names move to these once, before any is opened (utils/cache-file-migration.ts).
- * e.g. "https://mullum.beanpool.org" -> "community_mullum.beanpool.org_<32 hex>.db"
+ * e.g. "https://riverside.example" -> "community_riverside.example_<32 hex>.db"
+ *
+ * The file goes through the community's record (utils/community-index.ts `communityKeyOf`): it is named from the address
+ * the record was made at, so an address the record proved as another of its own (slice S4) opens the same file.
  */
-export function getDatabaseFilenameForNode(url: string | null): string {
-    if (!url) return NO_COMMUNITY_DATABASE;
+export function getDatabaseFilenameForNode(address: string | null): string {
+    if (!address) return NO_COMMUNITY_DATABASE;
+    const url = communityKeyOf(address);
     const origin = plainOriginOf(url);
     const host = origin ? origin.replace(/^[a-z]+:\/\//, '').replace(/:\d+$/, '') : 'unplain';
     const readable = host.replace(/[^a-z0-9.-]/g, '_').slice(0, 40);
@@ -221,4 +247,15 @@ export async function clearGuestNodes(): Promise<void> {
 export async function isGuestNode(url: string): Promise<boolean> {
     if (!url) return false;
     return (await readGuestNodes()).includes(url);
+}
+
+/**
+ * True when a guest mark names `address`'s community however either is spelled: compared by the copy's file, as the
+ * phone keeps one copy per community (slice S2, #3305 review F2: a chat in place is never opened on a guest's look by a
+ * link spelling the address in capitals or with a trailing path).
+ */
+export async function isGuestCopy(address: string): Promise<boolean> {
+    if (!address) return false;
+    const file = getDatabaseFilenameForNode(address);
+    return (await readGuestNodes()).some((u) => getDatabaseFilenameForNode(u) === file);
 }

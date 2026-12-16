@@ -11,6 +11,7 @@
 import crypto from 'node:crypto';
 import { sealSeedToSso, openSeedFromSso } from '@beanpool/core';
 import { localFetch } from './keepalive-test-fetch.js';
+import { signRequest, SIGNED_FOR_HEADER, signedForHost } from './signed-request-test-helper.js';
 
 const GOOGLE_KID = 'test-recovery-seal-s2-google-kid';
 const GOOGLE_AUD = '653933790375-vkedasi9cs2aeoo2968ttmscqno484jd.apps.googleusercontent.com';
@@ -40,9 +41,12 @@ export interface RecoveryHttps {
     /** Add a member with this seed (its public key) and callsign, then deposit their sign-in copy over HTTPS. */
     deposit(args: { seedHex: string; words: string[]; callsign: string; addMember: boolean }):
         Promise<{ status: number; body: any; pk: string; sealed: { encryptedShare: string; shareIv: string; shareTag: string; kdfParams: string } }>;
-    /** A new device with only the sign-in: open a collection for the callsign, release the Google copy, fetch it, open it. */
+    /**
+     * A new device with only the sign-in: find with it, collect the account called `callsign` by the find's hold (which
+     * opens the session and releases the Google copy), fetch the copy, open it. `found` is the find's status.
+     */
     recover(args: { callsign: string; sub?: string }): Promise<{
-        opened: number; released: { status: number; body: any }; fragments: { status: number; body: any };
+        found: number; opened: number; released: { status: number; body: any }; fragments: { status: number; body: any };
         seedHex: string | null; words: string[] | null; error: string | null;
     }>;
 }
@@ -90,12 +94,17 @@ export async function startRecoveryHttps(): Promise<RecoveryHttps> {
         const bodyString = JSON.stringify(body ?? {});
         const ts = Date.now();
         const nonce = crypto.randomBytes(16).toString('hex');
+        // The node of a take-over suite takes a name mid-run (and a standby takes its primary's at the take-over): a client
+        // reaching it signs for that name, so this does too, and for the machine's own name while it has none.
+        const { publishedAddresses } = await import('./engine/own-addresses.js');
+        const host = publishedAddresses()[0] ?? signedForHost();
         const res = await localFetch(`${base}${p}`, {
             method: 'POST',
             headers: {
                 'Content-Type': 'application/json',
                 'X-Public-Key': id.pk,
-                'X-Signature': crypto.sign(null, Buffer.from(`POST\n${p}\n${ts}\n${nonce}\n${bodyString}`), id.priv).toString('base64'),
+                'X-Signature': signRequest(id.priv, { method: 'POST', path: p, timestamp: ts, nonce, body: bodyString }, host),
+                [SIGNED_FOR_HEADER]: host,
                 'X-Timestamp': String(ts),
                 'X-Nonce': nonce,
             },
@@ -114,7 +123,7 @@ export async function startRecoveryHttps(): Promise<RecoveryHttps> {
             if (addMember) {
                 db.prepare(`INSERT OR IGNORE INTO members (public_key, callsign, status, joined_at, invited_by, invite_code)
                             VALUES (?, ?, 'active', strftime('%Y-%m-%dT%H:%M:%fZ','now'), 'recovery-seal-test', 'TEST')`).run(id.pk, callsign);
-                db.prepare('INSERT OR IGNORE INTO accounts (public_key, balance, last_demurrage_epoch) VALUES (?, 0, 0)').run(id.pk);
+                db.prepare('INSERT OR IGNORE INTO accounts (public_key, balance_c, last_demurrage_epoch) VALUES (?, 0, 0)').run(id.pk);
             }
             const sealed = await sealSeedToSso(new Uint8Array(seed), 'google', GOOGLE_SUB, { words }) as
                 { encryptedShare: string; shareIv: string; shareTag: string; kdfParams: string };
@@ -126,11 +135,21 @@ export async function startRecoveryHttps(): Promise<RecoveryHttps> {
             return { ...res, pk: id.pk, sealed };
         },
         async recover({ callsign, sub = GOOGLE_SUB }) {
+            // As both apps restore since S2, with no name sent: a find with the sign-in, then the collect of the account's key
+            // by the find's hold, which opens the session and releases the copy in one request. The device sends the key of
+            // the member called `callsign` (a live one first) whether or not the find named it, and any key when nobody is
+            // called that, so every refusal is the server's own: a key no find named opens nothing.
             const eph = idFromSeed(crypto.randomBytes(32));
-            const opened = await call(eph, '/api/recovery/collect', { callsign });
-            const collectionId = opened.body?.collectionId;
-            const n = (await call(eph, '/api/recovery/collect/sso-nonce', { collectionId })).body?.nonce;
-            const released = await call(eph, '/api/recovery/collect/sso', { collectionId, provider: 'google', idToken: googleToken(sub, n), nonce: n });
+            const n = (await call(eph, '/api/recovery/find-nonce', {})).body?.nonce;
+            const found = await call(eph, '/api/recovery/find', { provider: 'google', idToken: googleToken(sub, n), nonce: n });
+            const row = db.prepare(`SELECT public_key FROM members WHERE callsign = ?
+                                    ORDER BY status IN ('migrated', 'pruned'), rowid LIMIT 1`).get(callsign) as { public_key: string } | undefined;
+            const collected = await call(eph, '/api/recovery/collect', { candidatePublicKey: row?.public_key ?? crypto.randomBytes(32).toString('hex') });
+            const collectionId = collected.body?.collectionId;
+            // `opened` is whether a session opened, which since S3 only a release opens; `released` the collect's answer as the
+            // release's was before: the session's progress, or the refusal.
+            const opened = collected.status;
+            const released = { status: collected.status, body: collected.status === 200 ? collected.body?.progress : collected.body };
             const fragments = await call(eph, '/api/recovery/collect/fragments', { collectionId });
             const f = fragments.body?.fragments?.[0];
             let seedHex: string | null = null, words: string[] | null = null, error: string | null = null;
@@ -143,7 +162,7 @@ export async function startRecoveryHttps(): Promise<RecoveryHttps> {
             } else {
                 error = 'no fragment came back';
             }
-            return { opened: opened.status, released, fragments, seedHex, words, error };
+            return { found: found.status, opened, released, fragments, seedHex, words, error };
         },
     };
     return started;

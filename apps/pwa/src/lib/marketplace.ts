@@ -5,8 +5,8 @@
  * Each category's name is a word() key, shown through t(cat.label) where a member reads it (the phone's
  * constants/categories.ts keys where the words are the same: 'Services', 'Tools', …). The id is what the node stores.
  */
-import type { ShownFromLine } from '@beanpool/core';
-import { word } from '@beanpool/core';
+import type { PhotoFocus, ShownFromLine } from '@beanpool/core';
+import { t, word } from '@beanpool/core';
 
 export const MARKETPLACE_CATEGORIES = [
     { id: 'food', emoji: '🥕', label: word('Food & Produce') },
@@ -34,6 +34,14 @@ export const MARKETPLACE_CATEGORIES_BY_ID = new Map(
 );
 
 export type PostType = 'offer' | 'need' | 'poll' | 'event';
+
+/**
+ * A listing's type on its chip, the list card's and the listing page's (the chip's caller puts it in capitals); a type this
+ * build doesn't know, as written.
+ */
+export function typeWords(type: string): string {
+    return type === 'offer' ? t('offer', undefined, 'post type') : type === 'need' ? t('need', undefined, 'post type') : String(type ?? '');
+}
 
 export const POST_TYPE_COLORS = {
     offer: '#10b981',  // Sage Green (Emerald-500)
@@ -71,13 +79,19 @@ export interface MarketplacePost {
     category: string;
     title: string;
     description: string;
-    credits: number;
-    priceType: 'fixed' | 'hourly' | 'daily' | 'weekly' | 'monthly';
+    /** The price, whole hundredths of a Bean. */
+    price_c: number;
+    priceType: 'fixed' | 'each' | 'hourly' | 'daily' | 'weekly' | 'monthly' | 'yearly' | 'per_kg';
+    /** An Offer priced for each one (the node sends priceType 'each'; the union above is widened by the slice that offers it, P4): how many can be taken now, and the price for all of them as stored (core per-item.ts). */
+    unitsLeft?: number;
+    lot?: { units: number; price_c: number } | null;
     authorCallsign: string;
     authorPublicKey: string;
     location: { lat: number; lng: number } | null;
     createdAt: string;
     photos?: string[];
+    /** Each photo's focus, the part a card's crop keeps, beside `photos` (@beanpool/core photo-focus.ts). Only on a post with one. */
+    photoFocus?: Array<PhotoFocus | null>;
     status?: 'active' | 'pending' | 'paused' | 'completed' | 'cancelled';
     pinnedUntil?: string | null;
     pinnedAt?: string | null;
@@ -128,4 +142,26 @@ export function formatNodeName(origin?: string | null, knownName?: string | null
         return `peer (${name})`;
     }
     return name;
+}
+
+/**
+ * A listing tile's screen-reader name: "Open listing: <title>", with " (from byron)" for a listing pulled from another
+ * community (#143 step 4).
+ *
+ * The community is needed because the tile's `aria-label` REPLACES its children for a screen reader, so the 🌐 badge
+ * inside `MarketplaceCard` is announced to nobody (review finding). Which community a listing comes from is not
+ * decoration here — it decides who the buyer's beans are owed to.
+ *
+ * Same trimming as the visible badge, and one definition would be better than two; the badge's copy lives
+ * inside `MarketplaceCard` and hoisting it is a wider change than this PR should make. The Market's tiles and the map's
+ * pop-up (MapPage) both name their card with it.
+ */
+export function openListingLabel(post: any): string {
+    const title = post?.title ?? '';
+    const remote = post?._remoteNode ?? post?.originNode;
+    const name = formatNodeName(remote, post?._remoteCallsign);
+    if (!name) return t('Open listing: {title}', { title });
+    return name.startsWith('peer (')
+        ? t('Open listing: {title} from {community}', { title, community: name })
+        : t('Open listing: {title} (from {community})', { title, community: name });
 }

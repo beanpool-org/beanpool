@@ -4,9 +4,10 @@
  * (`toNode`), and the community's refusals carried in its own words. Fails before S2: lib/knock.ts had no sendKnock.
  */
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { t } from '@beanpool/core';
+import { KNOCK_MESSAGE_MIN_CHARS as CORE_MIN, setLanguage, t } from '@beanpool/core';
 import * as knockLib from './knock';
 import type { BeanPoolIdentity } from './identity';
+import { hearNodeVersionForTests, resetNodeVersionGateForTests } from './node-version-gate';
 
 const PUB = 'a'.repeat(64);
 const IDENTITY: BeanPoolIdentity = { publicKey: PUB, privateKey: '00'.repeat(32), callsign: 'Ana', createdAt: '2026-01-01T00:00:00.000Z' } as BeanPoolIdentity;
@@ -15,7 +16,12 @@ const REQ = { callsign: 'Ana', message: '  I grow tomatoes by the river.  ' };
 const json = (status: number, body: unknown) => new Response(JSON.stringify(body), { status, headers: { 'Content-Type': 'application/json' } });
 
 describe('sendKnock: a signed POST to the community it asks', () => {
-    beforeEach(() => { localStorage.clear(); localStorage.setItem('bp_node_url', 'https://global.example.org'); });
+    beforeEach(() => {
+        localStorage.clear(); localStorage.setItem('bp_node_url', 'https://global.example.org');
+        // These tests read every fetch: the communities are heard new enough, so the version gate's own read is not among them.
+        resetNodeVersionGateForTests();
+        for (const community of ['https://riverside.example.org', 'https://byron.beanpool.org']) hearNodeVersionForTests(community);
+    });
     afterEach(() => { vi.restoreAllMocks(); localStorage.clear(); });
 
     it('goes to that community\'s own knock path, signed for its host, with the phone\'s body', async () => {
@@ -37,6 +43,15 @@ describe('sendKnock: a signed POST to the community it asks', () => {
         expect(body).toEqual({ message: 'I grow tomatoes by the river.', callsign: 'Ana', fromNode: 'global.example.org', toNode: 'riverside.example.org' });
         expect(body).not.toHaveProperty('from');
         expect(body).not.toHaveProperty('pubkey');
+    });
+
+    it("from global's web app (the CJ case, DESIGN-global-yes-join-fable.md, slice Y0): fromNode names global, as the phone's knock does", async () => {
+        localStorage.setItem('bp_node_url', 'https://global.beanpool.org');
+        const fetchSpy = vi.spyOn(globalThis, 'fetch').mockResolvedValueOnce(json(201, { knock: { status: 'pending' } }));
+        await knockLib.sendKnock('https://byron.beanpool.org', IDENTITY, REQ);
+        const body = JSON.parse(String(fetchSpy.mock.calls[0][1]?.body));
+        expect(body.fromNode).toBe('global.beanpool.org');
+        expect(body.toNode).toBe('byron.beanpool.org');
     });
 
     it('a web app served same-origin says its own host, never a fixed name of ours', () => {
@@ -85,12 +100,44 @@ describe('sendKnock: a signed POST to the community it asks', () => {
 });
 
 describe('the form holds the member to the node\'s limits, as the phone does', () => {
-    it('a name of 2 to 20 characters and a message of 1 to 280', () => {
+    it('a name of 2 to 20 characters and a message of 20 to 280', () => {
         expect(knockLib.knockFormProblem({ callsign: 'A', message: 'hi' })).toBe('Please give a name of at least 2 characters.');
         expect(knockLib.knockFormProblem({ callsign: 'x'.repeat(21), message: 'hi' })).toBe('Please keep your name to 20 characters.');
         expect(knockLib.knockFormProblem({ callsign: 'Ana', message: '   ' })).toBe('Please say a few words about yourself.');
         expect(knockLib.knockFormProblem({ callsign: 'Ana', message: 'x'.repeat(281) })).toBe('Please keep your message to 280 characters.');
         expect(knockLib.knockFormProblem({ callsign: '  Ana  ', message: 'x'.repeat(280) })).toBeNull();
+    });
+
+    // Marty, 27 Nov 2026: at least 20 characters, core's one constant (the node's and the phone's too), counted as the most
+    // is: in characters, so an emoji or an accented letter is one; spaces at the ends and control characters are not.
+    const SHORT = 'Please say a little more about yourself: at least 20 characters.';
+    const TABLE: Array<[what: string, message: string, problem: string | null]> = [
+        ...['x', 'é', '🌱', '鸡'].flatMap((u): Array<[string, string, string | null]> => [
+            [`${u} × 0`, u.repeat(0), 'Please say a few words about yourself.'],
+            [`${u} × 1`, u.repeat(1), SHORT],
+            [`${u} × 19`, u.repeat(19), SHORT],
+            [`${u} × 20`, u.repeat(20), null],
+            [`${u} × 280`, u.repeat(280), null],
+            [`${u} × 281`, u.repeat(281), 'Please keep your message to 280 characters.'],
+        ]),
+        ['19 with spaces round them', `   ${'a'.repeat(19)}   `, SHORT],
+        ['19 with control characters', `${'a'.repeat(19)}\u0000\u0007`, SHORT],
+        ['nothing but control characters', '\u0000\u0001', 'Please say a few words about yourself.'],
+        ['"pls"', 'pls', SHORT],
+        ['"hello community"', 'hello community', SHORT],
+    ];
+    it.each(TABLE)('a message of %s', (_what, message, problem) => {
+        expect(knockLib.KNOCK_MESSAGE_MIN_CHARS).toBe(CORE_MIN);
+        expect(knockLib.knockFormProblem({ callsign: 'Ana', message })).toBe(problem);
+    });
+
+    it('says the fewest in the member\'s language, with its number', () => {
+        setLanguage('xx');
+        try {
+            expect(knockLib.knockFormProblem({ callsign: 'Ana', message: 'pls' })).toMatch(/^\[[\s\S]*20[\s\S]*\]$/);
+        } finally {
+            setLanguage('en');
+        }
     });
 
     it('an avatar only as the node takes it', () => {

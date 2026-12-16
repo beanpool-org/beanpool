@@ -8,11 +8,18 @@ import { t } from '@beanpool/core';
 import { SyncStatus } from './SyncStatus';
 import { HeaderControls, HeaderTitle, SidebarControls, useDotOnlyChip } from './HeaderControls';
 import { NeedsYouIcons } from './NeedsYouIcons';
+import { useWideScreen } from '../lib/useWideScreen';
 
 /**
- * The header under 768 px (md:hidden): the sync chip, the tab's name with the needs-you icons beside it (HeaderTitle and
- * its `end`), and the pill. On the map (`title` null) the community's logo is drawn over the middle, and the icons stop
- * short of it. One NeedsYouIcons for every tab, so a change of tab never takes down what measures their room.
+ * The header's row: the sync chip, the tab's name with the bell beside it (HeaderTitle and its `end`), and the pill. On the
+ * map (`title` null) the community's logo is drawn over the middle, and the bell stops short of it. One NeedsYouIcons for
+ * every tab, so a change of tab never takes down what measures their room.
+ *
+ * One set of controls per width (Marty, 9 Nov 2026: "I don't think we need the duplication"): from 768 px the side bar has
+ * the "?", Invite, Settings and the bell beside the profile button, and the row draws neither the pill nor the bell's slot
+ * (md:hidden on the slot); below it there is no side bar and the pill is the set, as on the phone. The row itself still shows
+ * beside the side bar for its chip and the tab's name (its own `md:hidden` loses to its inline display), so the pill is left
+ * out there, not hidden by a rule that can lose.
  */
 export function MobileHeader({
     activeTab, showSettings, title, isGuest, identityPubkey, displayVersion, communityStatus, onTitleClick,
@@ -37,6 +44,8 @@ export function MobileHeader({
 }) {
     // The sync chip as its dot alone where the title wouldn't fit beside the chip's words.
     const [headerRef, chipDotOnly] = useDotOnlyChip(title);
+    // The side bar's controls are the set from 768 px; the pill is drawn only where there is no side bar.
+    const sideBarShows = useWideScreen();
     const overMap = activeTab === 'map' && !showSettings;
     return (
         <header ref={headerRef} className="relative shadow-md md:hidden" style={{
@@ -50,7 +59,7 @@ export function MobileHeader({
             left: 0,
             right: 0,
             zIndex: 100,
-            backgroundImage: "url('/assets/neon-vines-banner.png')",
+            backgroundImage: 'var(--banner-image)',
             backgroundSize: '150% auto',
             backgroundPosition: 'center',
         }}>
@@ -87,20 +96,25 @@ export function MobileHeader({
                 </div>
             )}
 
-            <HeaderControls
-                showSettings={settingsSeen}
-                setShowSettings={setShowSettings}
-                identityPubkey={identityPubkey}
-                onOpenProfile={onOpenProfile}
-            />
+            {!sideBarShows && (
+                <HeaderControls
+                    showSettings={settingsSeen}
+                    setShowSettings={setShowSettings}
+                    identityPubkey={identityPubkey}
+                    onOpenProfile={onOpenProfile}
+                    onNavigate={onNavigate}
+                    isMember={!isGuest}
+                />
+            )}
         </header>
     );
 }
 
 /**
- * The side bar's status (768 px and up): the needs-you icons on a row of their own, then the connection status with the
- * "?" and Settings. The side bar is 256 px: its row holds the status and those two, and a row of icons beside them pushed
- * Settings off it, so they don't share it.
+ * The side bar's status (768 px and up): the needs-you icons on a row of their own, then the connection status on a line
+ * of its own so its time text is never cut, then the "?", Invite friends and Settings under it. The chip comes first: the
+ * node's sentence (a private preview, a closed account) opens below the chip, and with the buttons above it the note
+ * covered them (#2909 review, measured with elementFromPoint at 1280 px).
  */
 export function SidebarStatus({ isGuest, identityPubkey, activeTab, onNavigate, settingsSeen, setShowSettings }: {
     isGuest: boolean | null;
@@ -113,9 +127,16 @@ export function SidebarStatus({ isGuest, identityPubkey, activeTab, onNavigate, 
     return (
         <>
             <NeedsYouIcons identityPubkey={identityPubkey} onNavigate={onNavigate} activeTab={activeTab} variant="sidebar" />
-            <div className="flex items-center justify-between px-2 py-1">
-                <SyncStatus isMember={!isGuest} />
-                <SidebarControls showSettings={settingsSeen} setShowSettings={setShowSettings} />
+            <div className="flex flex-wrap items-center justify-end gap-y-1.5 px-2 py-1">
+                <div className="w-full flex items-center pb-0.5">
+                    <SyncStatus isMember={!isGuest} />
+                </div>
+                <SidebarControls
+                    showSettings={settingsSeen}
+                    setShowSettings={setShowSettings}
+                    onNavigate={onNavigate}
+                    isMember={!isGuest}
+                />
             </div>
         </>
     );

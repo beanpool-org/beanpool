@@ -1,12 +1,12 @@
 import React from 'react';
 import { View, Text, Pressable } from 'react-native';
-import { Image } from 'expo-image';
 import { router } from 'expo-router';
 import type { AppColors } from '../../constants/colors';
-import { POST_CATEGORIES, categoryEmoji, categoryLabel } from '../../constants/categories';
+import { categoryEmoji, categoryLabel } from '../../constants/categories';
 import { MemberAvatar } from '../MemberAvatar';
 import { ExampleListings } from '../ExampleListings';
 import { CategoryTile, type CategoryTileKind } from '../CategoryTile';
+import { ListPhoto } from '../ListPhoto';
 import { resolvePulseThumbnailUrl } from '../../utils/pulse';
 import { eventHomeWhen, formatDistance } from '../../utils/events';
 import { closesInWords, type NeedsYouEntry } from '../../utils/needs-you';
@@ -14,13 +14,17 @@ import {
     SEARCH_OFFLINE_LINE, searchEmptyLine, searchFirstLine,
     RSVP_SAID, RSVP_WORDS, beansAmount, beansLines, communityLines, dealsLine, decideLines, enterpriseLine, eventLine,
     groupLine, joinedLine, joinedNames, needsLineA11y, pulseTitle, sentence, DECIDE_HREF, formatBeans,
-    communitiesListed, decideOnNode, timeAgoInWords,
-    type HomeAnswer, type HomeCards, type HomeMarketItem, type HomeSearchCard, type StepLine,
+    askedFacts, communitiesListed, decideOnNode, interestChips, timeAgoInWords, withPin,
+    type HomeAnswer, type HomeCards, type HomeMarketItem, type HomeNeedItem, type HomeSearchCard, type StepLine,
 } from '../../utils/home-cards';
-import { ARRANGE_WORDS, HOME_DECIDE_ROWS_MAX, TIPS_DONT_SHOW, TIPS_DONT_SHOW_LABEL, copyFromLine, copyPriceLine, eventCopyOf, formatCount, listPhotoUrl, readSearchSettings, t, tipsNextLabel, tn, communityShapeSummary, type CommunityShapeFeatures, type SkyToday, type TipsView } from '@beanpool/core';
+import { LEARN_HOME_WORDS, learnFigureCount } from '@beanpool/core';
+import { ARRANGE_WORDS, ASKED_PUSH_WORDS, HOME_DECIDE_ROWS_MAX, TIPS_DONT_SHOW, TIPS_DONT_SHOW_LABEL, copyFromLine, eventCopyOf, formatCount, inviteAskNoticeHere, isHundredths, notifyInterestsPromise, readSearchSettings, t, tipText, tipsNextLabel, tn, communityShapeSummary, type CommunityShapeFeatures, type Interest, type NotifyPhone, type SkyToday, type TipsView } from '@beanpool/core';
+import { useNotifyLine } from '../NotifyLine';
 import { TIER_WORDS } from '../../utils/trust-tier';
 import { getBundledGuide } from '../../utils/guide';
-import { FabAware, HOME_TARGET_DP, HomeButton, HomeLink, HomeRow, communityLinksStyle, homeStyles } from './HomeParts';
+import { FabAware, HOME_TARGET_DP, HomeButton, HomeLink, HomeRow, communityLinksStyle, homeStyles, onNode } from './HomeParts';
+import { MarketTiles, marketItemWords } from './MarketTiles';
+import { ProgressRing } from './WelcomeTile';
 
 /**
  * What each Home card says (design §3.1, §9), from the answer the screen holds. Every line is one target into a screen
@@ -29,14 +33,6 @@ import { FabAware, HOME_TARGET_DP, HomeButton, HomeLink, HomeRow, communityLinks
 
 /** Lines kept as word() in utils/home-cards.ts and core, shown here in the member's language. */
 const LINES = { searchOffline: SEARCH_OFFLINE_LINE, tipsDontShow: TIPS_DONT_SHOW, tipsDontShowLabel: TIPS_DONT_SHOW_LABEL };
-
-/** A path from the node ("/api/…") made an address on it; a full address as it is. */
-export function onNode(nodeUrl: string | null, path: string | null | undefined): string | null {
-    if (!path) return null;
-    if (/^https?:\/\//i.test(path)) return path;
-    if (!nodeUrl || !path.startsWith('/')) return null;
-    return `${nodeUrl.replace(/\/+$/, '')}${path}`;
-}
 
 export function NeedsBody({ entries, colors, onOpen }: { entries: NeedsYouEntry[]; colors: AppColors; onOpen: (e: NeedsYouEntry) => void }) {
     const s = homeStyles(colors);
@@ -59,17 +55,44 @@ export function NeedsBody({ entries, colors, onOpen }: { entries: NeedsYouEntry[
     );
 }
 
-export function StepsBody({ lines, note, colors, onStep }: {
+/**
+ * First steps as a tick list (scratch/fable-design/DESIGN-onboarding-home-landing-fable.md §4.1 item 4, slice S5): a progress
+ * ring beside "1 of 4 done" on top, then one round tick per line, each an action a few words long. A line left opens its
+ * action; a line done is ticked and opens nothing. The card still leaves when no line is left or its days are up.
+ */
+export function StepsBody({ lines, left, count, note, colors, onStep }: {
+    /** Every line, done or not, in their order: the done ones ticked. */
     lines: StepLine[];
+    /** The lines left: each opens its action. */
+    left: StepLine[];
+    /** "2 of 5 done" (core `firstStepsCount`), beside the ring. */
+    count: string;
     /** The global node's new-account limits in a sentence (utils/home-cards.ts `probationSentence`), under the lines. */
     note?: string | null;
     colors: AppColors;
     onStep: (id: StepLine['id']) => void;
 }) {
     const s = homeStyles(colors);
-    const offerUndone = lines.some(l => l.id === 'offer' && !l.done);
+    const offerUndone = left.some(l => l.id === 'offer');
+    const done = lines.filter(l => l.done).length;
+    const tick = (on: boolean) => (
+        <View
+            style={{ width: 24, height: 24, borderRadius: 12, borderWidth: 2, borderColor: on ? colors.brand.primary : colors.text.secondary, backgroundColor: on ? colors.brand.primary : 'transparent', alignItems: 'center', justifyContent: 'center', marginRight: 10 }}
+            importantForAccessibility="no-hide-descendants"
+            testID={on ? 'home-steps-tick-on' : 'home-steps-tick-off'}
+        >
+            {on && <Text style={{ fontSize: 14, lineHeight: 16, fontWeight: '900', color: colors.surface.card }}>✓</Text>}
+        </View>
+    );
     return (
         <>
+            {/* Its colours inline, where the contrast check reads them (s.* from homeStyles is a table it cannot follow). */}
+            {!!count && (
+                <View style={{ flexDirection: 'row', alignItems: 'center', columnGap: 12, marginBottom: 6 }}>
+                    <ProgressRing done={done} of={lines.length} ink={colors.brand.primary} track={colors.border.strong} hole={colors.surface.card} />
+                    <Text style={{ flex: 1, fontSize: 18, lineHeight: 24, fontWeight: '800', color: colors.text.heading }} testID="home-steps-count">{count}</Text>
+                </View>
+            )}
             {lines.map(l => (
                 <HomeRow
                     key={l.id}
@@ -79,7 +102,8 @@ export function StepsBody({ lines, note, colors, onStep }: {
                     onPress={l.done ? undefined : () => onStep(l.id)}
                     testID={`home-step-${l.id}`}
                     lines={4}
-                    left={<Text style={[s.trailing, { fontSize: 18, color: l.done ? colors.brand.primary : colors.text.secondary }]} importantForAccessibility="no">{l.done ? '☑' : '☐'}</Text>}
+                    left={tick(l.done)}
+                    right={l.done ? undefined : <Text style={[s.trailing, { fontSize: 18, color: colors.text.secondary }]} importantForAccessibility="no">›</Text>}
                 />
             ))}
             {!!note && <Text style={[s.note, { marginTop: 4 }]} testID="home-steps-limits">{note}</Text>}
@@ -92,19 +116,45 @@ export function StepsBody({ lines, note, colors, onStep }: {
     );
 }
 
-export function InterestsBody({ interests, colors, onToggle }: { interests: readonly string[]; colors: AppColors; onToggle: (id: string) => void }) {
+/** The phone's answer once a Tell me on this card was allowed (the note's promise is true from that moment). */
+const ALLOWED_HERE: NotifyPhone = { available: true, granted: true, canAskAgain: true };
+
+/** The chips a community that names no list keeps (a server from before #3408 I2): the Market's 17 categories, as before. */
+const OLDER_SERVER_CHIPS = interestChips(null);
+
+/**
+ * What are you into? `chips`: the interests this community keeps, in the picker's order (utils/home-cards.ts interestChips,
+ * from the answer's `features.interestIds`; #3408 slice I4), each drawn in core's short word so it fits the card whole at
+ * 320dp and 1.3x. A star the community doesn't name is kept as it is, never drawn and never dropped by a tap on another.
+ * `askedPush`: the community tells a member when a neighbour asks for something they starred (core
+ * askedPushOn, cold start N3). The note says so only there, and only while this phone allows notifications (`phone`, the
+ * phone's own answer; core notifyInterestsPromise, slice N2b's true line): off, or not read yet, it promises nothing.
+ * Where the community sends that push, a star brings one named line under the chips, "Hear when a neighbour asks for one of
+ * these." [Tell me], by core's rule (once on a phone, one soft ask a day, never after the phone's no); `showing` is whether
+ * Home is the screen in front, as leaving is the line's no.
+ */
+export function InterestsBody({ interests, chips = OLDER_SERVER_CHIPS, colors, onToggle, askedPush = false, phone = null, showing = true }: {
+    interests: readonly string[]; chips?: readonly Interest[]; colors: AppColors; onToggle: (id: string) => void; askedPush?: boolean; phone?: NotifyPhone | null; showing?: boolean;
+}) {
     const s = homeStyles(colors);
+    const notify = useNotifyLine(null, showing);
+    const promise = notifyInterestsPromise(askedPush, notify.line?.state === 'done' ? ALLOWED_HERE : phone);
+    const toggle = (id: string) => {
+        const starring = !interests.includes(id);
+        onToggle(id);
+        if (starring && askedPush) void notify.offer({ kind: 'star' });
+    };
     return (
         <>
-            <Text style={s.note}>{t('Tap a few. What you star comes first here and in the Market.')}</Text>
+            <Text style={s.note} testID="home-interests-note">{promise ? t(ASKED_PUSH_WORDS.interestsNote) : t('Tap a few. What you star comes first here and in the Market.')}</Text>
             <FabAware id="interests:chips" style={s.chips}>
-                {POST_CATEGORIES.map(c => {
+                {chips.map(c => {
                     const on = interests.includes(c.id);
-                    const label = categoryLabel(c.id);
+                    const label = t(c.short);
                     return (
                         <Pressable
                             key={c.id}
-                            onPress={() => onToggle(c.id)}
+                            onPress={() => toggle(c.id)}
                             style={({ pressed }) => [s.chip, on && s.chipOn, pressed && !on && s.pressed]}
                             accessibilityRole="button"
                             accessibilityState={{ selected: on }}
@@ -116,6 +166,7 @@ export function InterestsBody({ interests, colors, onToggle }: { interests: read
                     );
                 })}
             </FabAware>
+            {notify.view}
         </>
     );
 }
@@ -178,9 +229,10 @@ export function EnterpriseBody({ card, colors }: { card: NonNullable<HomeCards['
     if (typeof card.keepers === 'number') {
         const lifecycleWord = card.lifecycle === 'bounded' ? t('project') : t('enterprise');
         const nameLine = t('{name} · {lifecycle}', { name: card.name, lifecycle: lifecycleWord });
-        const balanceLine = typeof card.balance === 'number'
+        // Every figure on the card is whole hundredths of a Bean (`*_c`); one that isn't draws no line (isHundredths).
+        const balanceLine = isHundredths(card.balance_c)
             ? t('Balance {balance} · {keepers}', {
-                balance: beansAmount(card.balance),
+                balance: beansAmount(card.balance_c),
                 keepers: tn(card.keepers, '{n} keeper', '{n} keepers', { n: card.keepers }),
             })
             : tn(card.keepers, '{n} keeper', '{n} keepers', { n: card.keepers });
@@ -190,21 +242,21 @@ export function EnterpriseBody({ card, colors }: { card: NonNullable<HomeCards['
         if (card.month) {
             monthLine = t('This month: {trades} · +{in} in · −{out} out', {
                 trades: tn(card.month.trades, '{n} trade', '{n} trades', { n: formatCount(card.month.trades) }),
-                in: formatBeans(card.month.in),
-                out: formatBeans(card.month.out),
+                in: formatBeans(card.month.in_c),
+                out: formatBeans(card.month.out_c),
             });
         }
 
         let latestLine: string | null = null;
-        if (card.latest) {
-            const sign = card.latest.amount > 0 ? '+' : '';
-            const amountStr = `${sign}${beansAmount(card.latest.amount)}`;
+        if (card.latest && isHundredths(card.latest.amount_c)) {
+            const sign = card.latest.amount_c > 0 ? '+' : '';
+            const amountStr = `${sign}${beansAmount(card.latest.amount_c)}`;
             const when = timeAgoInWords(card.latest.at);
             const who = card.latest.who
                 ?? (card.latest.kind === 'commons' ? t('the Commons')
                     : card.latest.kind === 'deal' ? t('a deal')
                     : null);
-            if (card.latest.amount < 0) {
+            if (card.latest.amount_c < 0) {
                 if (who && when) {
                     latestLine = t('Latest: {amount} to {who} · {when}', { amount: amountStr, who, when });
                 } else if (who) {
@@ -243,7 +295,7 @@ export function EnterpriseBody({ card, colors }: { card: NonNullable<HomeCards['
                 <HomeRow
                     colors={colors}
                     text={balanceLine}
-                    a11y={typeof card.balance === 'number'
+                    a11y={isHundredths(card.balance_c)
                         ? t('{line}. Opens the enterprise ledger.', { line: balanceLine })
                         : (card.lifecycle === 'bounded'
                             ? t('{line}. Opens the project.', { line: balanceLine })
@@ -351,12 +403,19 @@ export function EventsBody({ card, colors }: { card: NonNullable<HomeCards['even
  */
 function Thumb({ uri, category, kind, colors }: { uri: string | null; category?: string | null; kind?: CategoryTileKind; colors: AppColors }) {
     const s = homeStyles(colors);
-    const [failed, setFailed] = React.useState<string | null>(null);
-    if (uri && uri !== failed) return <Image source={{ uri }} style={s.thumb} contentFit="cover" accessibilityIgnoresInvertColors onError={() => setFailed(uri)} />;
+    // The picture's own URL: ListPhoto asks the node for the small copy, then steps down to this, then to the tile.
     return (
-        <View style={[s.thumb, { overflow: 'hidden' }]}>
-            <CategoryTile category={category} kind={kind} size="thumb" />
-        </View>
+        <ListPhoto
+            photo={uri}
+            style={s.thumb}
+            contentFit="cover"
+            accessibilityIgnoresInvertColors
+            fallback={(
+                <View style={[s.thumb, { overflow: 'hidden' }]}>
+                    <CategoryTile category={category} kind={kind} size="thumb" />
+                </View>
+            )}
+        />
     );
 }
 
@@ -370,7 +429,8 @@ export function MarketBody({ items, examples, nodeUrl, showsBeans, colors, onSee
 }) {
     return (
         <>
-            {items.map(p => <MarketRow key={p.id} p={p} nodeUrl={nodeUrl} showsBeans={showsBeans} colors={colors} testID={`home-market-${p.id}`} />)}
+            {/* Picture tiles, two a row (slice S8, MarketTiles.tsx); a saved search's card keeps the rows (MarketRow). */}
+            <MarketTiles items={items} nodeUrl={nodeUrl} showsBeans={showsBeans} colors={colors} />
             {items.length === 0 && (
                 <View testID="home-market-empty-tiles" style={{ flexDirection: 'row', justifyContent: 'center', alignItems: 'center', gap: 10, paddingVertical: 12 }}>
                     {(['food', 'services', 'tools', 'garden'] as const).map(cat => (
@@ -387,20 +447,54 @@ export function MarketBody({ items, examples, nodeUrl, showsBeans, colors, onSee
     );
 }
 
-/** One listing as the Market card draws it: photo, title, price or distance, Offer or Need; opens the listing. */
+/** One listing as a saved search's card draws it: photo, title, price or distance, Offer or Need; opens the listing. */
 function MarketRow({ p, nodeUrl, showsBeans, colors, testID }: { p: HomeMarketItem; nodeUrl: string | null; showsBeans: boolean; colors: AppColors; testID: string }) {
     const s = homeStyles(colors);
     const type = p.type === 'need' ? colors.market.need : colors.market.offer;
     const word = p.type === 'need' ? t('NEED') : t('OFFER');
-    const price = showsBeans && typeof p.credits === 'number' && p.credits > 0 ? beansAmount(p.credits) : null;
-    const far = formatDistance(p.distanceKm);
-    const copy = eventCopyOf(p);
-    const facts = [copy ? copyPriceLine(copy) : price, far].filter(Boolean).join(' · ');
+    // The facts line and the screen reader's sentence are the Market card's tile's own (MarketTiles.tsx marketItemWords).
+    const { facts, a11y, category } = marketItemWords(p, showsBeans);
+    return (
+        <HomeRow
+            colors={colors}
+            text={withPin(p.title, p)}
+            sub={facts || category}
+            a11y={a11y}
+            onPress={() => router.push({ pathname: '/post/[id]', params: { id: p.id } })}
+            left={<Thumb uri={onNode(nodeUrl, p.photoUrl || p.bannerUrl)} category={p.category} kind="listing" colors={colors} />}
+            subBadge={<View style={[s.badge, { backgroundColor: type.bg }]}><Text style={[s.badgeText, { color: type.fg }]} maxFontSizeMultiplier={1.2}>{word}</Text></View>}
+            testID={testID}
+        />
+    );
+}
+
+/**
+ * "Asked near you" (cold-start N2): the open Needs of neighbours, one row each (the Market row's photo or category tile, the
+ * title, and "20 Beans · 2h ago"); the whole row opens the Need. The node sends only real, open Needs and none of the
+ * reader's own, so there is nothing to draw an empty box for: the screen draws the card only while there is a row.
+ */
+export function AskedBody({ items, nodeUrl, showsBeans, colors, now, onSeeAll }: {
+    items: HomeNeedItem[];
+    nodeUrl: string | null;
+    showsBeans: boolean;
+    colors: AppColors;
+    now: number;
+    onSeeAll: () => void;
+}) {
+    return (
+        <>
+            {items.map(p => <AskedRow key={p.id} p={p} nodeUrl={nodeUrl} showsBeans={showsBeans} colors={colors} now={now} />)}
+            <HomeLink id="asked:all" colors={colors} text={t('See all Needs')} a11y={t('See all Needs, in the Market')} onPress={onSeeAll} testID="home-asked-all" />
+        </>
+    );
+}
+
+function AskedRow({ p, nodeUrl, showsBeans, colors, now }: { p: HomeNeedItem; nodeUrl: string | null; showsBeans: boolean; colors: AppColors; now: number }) {
+    const facts = askedFacts(p, showsBeans, now);
     const category = categoryLabel(p.category);
     const values = { title: sentence(p.title), facts, category };
-    const a11y = p.type === 'need'
-        ? (facts ? t('Need: {title} {facts}. {category}. Opens the listing.', values) : t('Need: {title} {category}. Opens the listing.', values))
-        : (facts ? t('Offer: {title} {facts}. {category}. Opens the listing.', values) : t('Offer: {title} {category}. Opens the listing.', values));
+    // The Market row's own sentence for a Need, so a screen reader hears the same thing on both.
+    const a11y = facts ? t('Need: {title} {facts}. {category}. Opens the listing.', values) : t('Need: {title} {category}. Opens the listing.', values);
     return (
         <HomeRow
             colors={colors}
@@ -408,9 +502,8 @@ function MarketRow({ p, nodeUrl, showsBeans, colors, testID }: { p: HomeMarketIt
             sub={facts || category}
             a11y={a11y}
             onPress={() => router.push({ pathname: '/post/[id]', params: { id: p.id } })}
-            left={<Thumb uri={listPhotoUrl(onNode(nodeUrl, p.photoUrl || p.bannerUrl))} category={p.category} kind="listing" colors={colors} />}
-            subBadge={<View style={[s.badge, { backgroundColor: type.bg }]}><Text style={[s.badgeText, { color: type.fg }]} maxFontSizeMultiplier={1.2}>{word}</Text></View>}
-            testID={testID}
+            left={<Thumb uri={onNode(nodeUrl, p.photoUrl)} category={p.category} kind="listing" colors={colors} />}
+            testID={`home-asked-${p.id}`}
         />
     );
 }
@@ -448,7 +541,7 @@ export function DecideBody({ card, features, colors, now }: { card: NonNullable<
                 {card.poll && (
                     <HomeRow
                         colors={colors}
-                        text={t('Poll: {title}', { title: card.poll.title })}
+                        text={withPin(t('Poll: {title}', { title: card.poll.title }), card.poll)}
                         sub={closesInWords(card.poll.closesAt, now)}
                         a11y={t('Poll: {title} {closes} Opens the poll.', {
                             title: sentence(card.poll.title),
@@ -589,13 +682,13 @@ export function BeansBody({ card, colors }: { card: NonNullable<HomeCards['beans
         const monthText = card.month.more
             ? t('This month (partial): {trades} · +{in} in · −{out} out', {
                 trades: tn(card.month.trades, '{n} trade', '{n} trades', { n: formatCount(card.month.trades) }),
-                in: formatBeans(card.month.in),
-                out: formatBeans(card.month.out),
+                in: formatBeans(card.month.in_c),
+                out: formatBeans(card.month.out_c),
             })
             : t('This month: {trades} · +{in} in · −{out} out', {
                 trades: tn(card.month.trades, '{n} trade', '{n} trades', { n: formatCount(card.month.trades) }),
-                in: formatBeans(card.month.in),
-                out: formatBeans(card.month.out),
+                in: formatBeans(card.month.in_c),
+                out: formatBeans(card.month.out_c),
             });
         const tier = card.tier && Object.prototype.hasOwnProperty.call(TIER_WORDS, card.tier) ? t(TIER_WORDS[card.tier as keyof typeof TIER_WORDS]) : card.tier || null;
         const tierKey = card.tier ? card.tier.toLowerCase() : undefined;
@@ -642,9 +735,10 @@ export function BeansBody({ card, colors }: { card: NonNullable<HomeCards['beans
 
 export function NoticesBody({ card, colors, onOpen }: { card: NonNullable<HomeCards['notices']>; colors: AppColors; onOpen: (id: string) => void }) {
     const more = card.unseen - 1;
-    const values = { title: sentence(card.first.title), line: sentence(card.first.line) };
+    const [title, line] = [inviteAskNoticeHere(card.first.title), inviteAskNoticeHere(card.first.line)];
+    const values = { title: sentence(title), line: sentence(line) };
     return (
-        <HomeRow colors={colors} text={card.first.title} sub={more > 0 ? tn(more, '{line} · {n} more', '{line} · {n} more', { line: card.first.line }) : card.first.line} strong
+        <HomeRow colors={colors} text={title} sub={more > 0 ? tn(more, '{line} · {n} more', '{line} · {n} more', { line }) : line} strong
             a11y={more > 0 ? tn(more, '{title} {line} {n} more unread. Opens it.', '{title} {line} {n} more unread. Opens it.', values) : t('{title} {line} Opens it.', values)}
             onPress={() => onOpen(card.first.id)} testID="home-notice-line" />
     );
@@ -660,10 +754,21 @@ export function InviteBody({ colors }: { colors: AppColors }) {
 }
 
 /**
+ * "{n} things worth knowing ›" on the community card (DESIGN-local-knowledge-amend-fable.md §3.6, slice K7): the pages Learn
+ * shows, from 1, and only where Learn is on (the node sends the count only then); the card's one figure that opens a place.
+ */
+function LearnFigure({ n, colors, onLearn }: { n: unknown; colors: AppColors; onLearn?: () => void }) {
+    const count = learnFigureCount(n);
+    if (count === null || !onLearn) return null;
+    const text = tn(count, LEARN_HOME_WORDS.figure.one, LEARN_HOME_WORDS.figure.other, { n: formatCount(count) });
+    return <HomeRow colors={colors} text={`${text} ›`} a11y={text} lines={2} onPress={onLearn} testID="home-community-learn" />;
+}
+
+/**
  * The community's card, last on Home, with the frame's two ways in (CARD-FRAME §1.1): "Add a card ›" and "Arrange ›",
  * each its own 48 dp target in a row that wraps (at 320 dp with text at 1.3× they stand on two rows, right-aligned).
  */
-export function CommunityBody({ card, profile, invitesOn, features, colors, onOpenShape, onAdd, onArrange, arrangeRef }: {
+export function CommunityBody({ card, profile, invitesOn, features, colors, onOpenShape, onAdd, onArrange, arrangeRef, onLearn, welcomeAgain }: {
     card: HomeCards['community'] | undefined;
     profile: string;
     invitesOn: boolean;
@@ -675,10 +780,17 @@ export function CommunityBody({ card, profile, invitesOn, features, colors, onOp
     onArrange?: () => void;
     /** Arrange ›, where Done gives focus back. */
     arrangeRef?: React.RefObject<View | null>;
+    /** Opens Learn, from the "{n} things worth knowing" figure (slice K7). */
+    onLearn?: () => void;
+    /**
+     * "Riverside's welcome ›" (DESIGN-onboarding-home-landing-fable.md §4.2 "Day 30", slice S7): the owners' words again once
+     * the community's welcome card has gone (CommunityWelcomeCard.tsx CommunityWelcomeAgain); absent where there are none.
+     */
+    welcomeAgain?: React.ReactNode;
 }) {
     const shapeSummary = communityShapeSummary(features);
     const isFirstMember = profile !== 'global' && (card?.members ?? 0) <= 1;
-    const hasNarrowSlice = !isFirstMember && card && (card.joined7d !== undefined || card.commonsPot !== undefined || card.eventsSoon !== undefined || (profile === 'global' && card.listings !== undefined));
+    const hasNarrowSlice = !isFirstMember && card && (card.joined7d !== undefined || card.commonsPot_c !== undefined || card.eventsSoon !== undefined || (profile === 'global' && card.listings !== undefined));
     if (hasNarrowSlice) {
         const membersStr = tn(card.members, '{n} member', '{n} members', { n: formatCount(card.members) });
         const joinedStr = typeof card.joined7d === 'number'
@@ -689,8 +801,8 @@ export function CommunityBody({ card, profile, invitesOn, features, colors, onOp
         const tradesStr = typeof card.tradesThisMonth === 'number'
             ? tn(card.tradesThisMonth, '{n} trade this month', '{n} trades this month', { n: formatCount(card.tradesThisMonth) })
             : null;
-        const potStr = typeof card.commonsPot === 'number'
-            ? t('Commons pot {amount}', { amount: beansAmount(card.commonsPot) })
+        const potStr = isHundredths(card.commonsPot_c)
+            ? t('Commons pot {amount}', { amount: beansAmount(card.commonsPot_c) })
             : null;
         const communitiesStr = typeof card.communities === 'number'
             ? communitiesListed(card.communities)
@@ -716,6 +828,8 @@ export function CommunityBody({ card, profile, invitesOn, features, colors, onOp
                 <HomeRow colors={colors} text={row1Text} a11y={row1Text} lines={2} testID="home-community-row-members" />
                 {row2Text && <HomeRow colors={colors} text={row2Text} a11y={row2Text} lines={2} testID="home-community-row-trades" />}
                 {row3Text && <HomeRow colors={colors} text={row3Text} a11y={row3Text} lines={2} testID="home-community-row-listings" />}
+                {welcomeAgain}
+                <LearnFigure n={card.knowledge} colors={colors} onLearn={onLearn} />
                 {shapeSummary && <HomeRow colors={colors} text={`${shapeSummary} ›`} a11y={shapeSummary} lines={4} onPress={onOpenShape} testID="home-community-shape-summary" />}
                 {(onAdd || onArrange) && (
                     <View style={communityLinksStyle}>
@@ -730,6 +844,8 @@ export function CommunityBody({ card, profile, invitesOn, features, colors, onOp
     return (
         <>
             {!!line && <HomeRow colors={colors} text={line} a11y={line} lines={3} testID="home-community-line" />}
+            {welcomeAgain}
+            <LearnFigure n={card?.knowledge} colors={colors} onLearn={onLearn} />
             {shapeSummary && <HomeRow colors={colors} text={`${shapeSummary} ›`} a11y={shapeSummary} lines={4} onPress={onOpenShape} testID="home-community-shape-summary" />}
             {(onAdd || onArrange) && (
                 <View style={communityLinksStyle}>
@@ -758,7 +874,7 @@ export function TipsBody({ view, colors, onNext, onReadMore, onDontShow }: {
     const page = slug ? getBundledGuide().guides.find(g => g.slug === slug) : undefined;
     return (
         <>
-            <Text style={{ fontSize: 15, lineHeight: 21, color: colors.text.body }} testID="home-tip-text">{t(view.tip.text)}</Text>
+            <Text style={{ fontSize: 15, lineHeight: 21, color: colors.text.body }} testID="home-tip-text">{tipText(view.tip, true)}</Text>
             <FabAware id="tips:buttons" style={s.buttonRow}>
                 <HomeButton primary colors={colors} text={view.last ? t('Done') : t('Next')} a11y={tipsNextLabel(view)} onPress={onNext} testID="home-tip-next" />
                 {page && slug && (
@@ -824,37 +940,5 @@ export function SearchBody({ settings, card, nodeUrl, showsBeans, colors, onMore
                     a11y={q ? t('See more listings for {words} in the Market', { words: q }) : t('See more listings for this search in the Market')} onPress={() => onMore(q)} testID="home-search-more" />
             )}
         </>
-    );
-}
-
-/**
- * Getting started (scratch/global-node/DESIGN-getting-started-fable.md §1): a newcomer's Home until the tour ends. Its
- * words, Look around › (or "Pick up the tour at step 3 ›" while one is part way) and Skip. It blocks nothing: every tab,
- * Add a card and Arrange work with it sitting there. No "…": Skip is its remove.
- */
-export function StartBody({ words, button, colors, onLookAround, onSkip }: {
-    words: string;
-    button: string;
-    colors: AppColors;
-    onLookAround: () => void;
-    onSkip: () => void;
-}) {
-    const s = homeStyles(colors);
-    return (
-        <View>
-            <Text style={{ fontSize: 15, lineHeight: 21, color: colors.text.body }} testID="home-start-words">{words}</Text>
-            <View style={[s.buttonRow, { flexWrap: 'wrap', alignItems: 'center' }]}>
-                <HomeButton colors={colors} primary text={button} onPress={onLookAround} testID="home-start-look" />
-                <Pressable
-                    onPress={onSkip}
-                    style={{ minHeight: HOME_TARGET_DP, minWidth: HOME_TARGET_DP, paddingHorizontal: 12, justifyContent: 'center' }}
-                    accessibilityRole="button"
-                    accessibilityLabel={t('Skip the tour')}
-                    testID="home-start-skip"
-                >
-                    <Text style={{ fontSize: 15, fontWeight: '700', color: colors.text.link }}>{t('Skip')}</Text>
-                </Pressable>
-            </View>
-        </View>
     );
 }

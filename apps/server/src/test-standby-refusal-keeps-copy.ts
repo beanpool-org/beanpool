@@ -65,6 +65,7 @@ import Database from 'better-sqlite3';
 import { spawnNode, runNodeChild, serveCommands, type NodeProc } from './takeover-test-harness.js';
 import { lockedDm } from './dm-test-payload.js';
 import { pinMainServerForTests } from './standby-pin-test-helper.js';
+import { signRequest, SIGNED_FOR_HEADER, signedForHost } from './signed-request-test-helper.js';
 
 delete process.env.CF_RECORD_NAME;
 delete process.env.NODE_PROFILE;
@@ -76,8 +77,15 @@ const PW_STANDBY = 'Refusal-Keeps-Standby-Pw-9082!';
 /** S's row cap, scaled down from 250,000 as test-dos-caps scales it. */
 const CAP = 150;
 const FLOOD = 160;
-/** The wait after a refused force-resync or first copy (BACKUP_RESYNC_RETRY_MS), scaled down from an hour. */
-const RETRY_MS = 3000;
+/**
+ * The wait after a refused force-resync or first copy (BACKUP_RESYNC_RETRY_MS, an hour in production): a day, so the
+ * steps that must come inside it (§6's next pull, §7's next pull, §11's two deltas) do however slow the runner is. A
+ * fixed few seconds was a race each time (3 s, then 8 s: §11's second delta once fell due as another re-seed). The puller
+ * works the wait's end out at each read, so the steps that wait it out set it to RETRY_SHORT_MS for themselves alone
+ * (afterRetryTime).
+ */
+const RETRY_MS = 86_400_000;
+const RETRY_SHORT_MS = 1000;
 /** The tables hashed on S, row for row, to show a refused copy changed nothing. */
 const HASHED = [
     'members', 'member_preferences', 'accounts', 'transactions', 'marketplace_transactions', 'posts', 'post_photos', 'projects',
@@ -131,6 +139,8 @@ async function child(): Promise<void> {
         },
         /** The routine whole copy's interval, live (services/backup-puller.ts reads it at every pull). */
         'set-reconcile-ms': async (a: { ms: number }) => { process.env.BACKUP_RECONCILE_EVERY_MS = String(a.ms); return true; },
+        /** The wait after a refused force-resync or first copy, live, the one under way included (backup-puller.ts resyncRetryAt). */
+        'set-retry-ms': async (a: { ms: number }) => { process.env.BACKUP_RESYNC_RETRY_MS = String(a.ms); return true; },
         /** One pull of the kind the loop makes next; `whole` asks the routine whole copy. */
         pull: async (a: { whole?: boolean }) => {
             const { pullNow, getBackupStatus } = await import('./services/backup-puller.js');
@@ -184,7 +194,7 @@ async function child(): Promise<void> {
                 tables, format: cfg('replica_format'), held: cfg('replica_held_sum'), savedCursor: cursor,
                 triggers: { count: triggers.length, hash: crypto.createHash('sha256').update(JSON.stringify(triggers)).digest('hex').slice(0, 16) },
                 cursor: (getBackupStatus() as any).cursor ?? null,
-                ledgerSum: (db.prepare('SELECT COALESCE(SUM(balance), 0) AS s FROM accounts').get() as { s: number }).s,
+                ledgerSum: (db.prepare('SELECT COALESCE(SUM(balance_c), 0) AS s FROM accounts').get() as { s: number }).s,
             };
         },
         /** This standby's record of its copies, and the report its next pull sends (services/standby-copy-record.ts). */
@@ -216,7 +226,7 @@ async function child(): Promise<void> {
                         db.prepare(`INSERT INTO messages (id, conversation_id, author_pubkey, ciphertext, nonce, type, timestamp, updated_at) VALUES (?, ?, ?, ?, ?, 'text', ?, ?)`)
                             .run(id, a.conversationId, a.author, words.toString('base64'), crypto.randomBytes(24).toString('base64'), now(), now());
                     } else if (a.kind === 'posts') {
-                        db.prepare(`INSERT INTO posts (id, type, category, title, description, credits, author_pubkey, created_at, updated_at) VALUES (?, 'offer', 'food', ?, 'a flood', 1, ?, ?, ?)`)
+                        db.prepare(`INSERT INTO posts (id, type, category, title, description, price_c, author_pubkey, created_at, updated_at) VALUES (?, 'offer', 'food', ?, 'a flood', 100, ?, ?, ?)`)
                             .run(id, `Flood ${i}`, a.author, now(), now());
                     } else if (a.kind === 'invites') {
                         db.prepare(`INSERT INTO invite_codes (code, created_by, created_at, updated_at) VALUES (?, ?, ?, ?)`).run(id, a.author, now(), now());
@@ -225,7 +235,7 @@ async function child(): Promise<void> {
                         db.prepare(`INSERT INTO members (public_key, callsign, joined_at, status, is_visitor, updated_at) VALUES (?, ?, ?, 'active', 1, ?)`)
                             .run(id, `v-${id.slice(6, 22)}`, now(), now());
                     } else if (a.kind === 'wages') {
-                        db.prepare(`INSERT INTO deferred_wage_claims (id, enterprise_pubkey, keeper_pubkey, amount, status, created_at, updated_at) VALUES (?, ?, ?, 1, 'pending', ?, ?)`)
+                        db.prepare(`INSERT INTO deferred_wage_claims (id, enterprise_pubkey, keeper_pubkey, amount_c, status, created_at, updated_at) VALUES (?, ?, ?, 100, 'pending', ?, ?)`)
                             .run(id, a.author, a.author, now(), now());
                     } else {
                         db.prepare(`INSERT INTO tombstones (table_name, row_key, deleted_at) VALUES ('messages', ?, ?)`).run(id, now());
@@ -347,7 +357,8 @@ async function api(base: string, method: 'GET' | 'POST', route: string, opts: { 
         const ts = Date.now();
         const nonce = crypto.randomBytes(16).toString('hex');
         headers['X-Public-Key'] = opts.as.pk;
-        headers['X-Signature'] = crypto.sign(null, Buffer.from(`${method}\n${route.split('?')[0]}\n${ts}\n${nonce}\n${raw}`), opts.as.priv).toString('base64');
+        headers['X-Signature'] = signRequest(opts.as.priv, { method, path: route.split('?')[0], timestamp: ts, nonce, body: raw });
+        headers[SIGNED_FOR_HEADER] = signedForHost();
         headers['X-Timestamp'] = String(ts);
         headers['X-Nonce'] = nonce;
     }
@@ -401,7 +412,7 @@ async function main(): Promise<void> {
     const started = Date.now();
     const replicationToken = crypto.randomBytes(32).toString('hex');
     const env = (pw: string, role: string) => ({
-        ADMIN_PASSWORD: pw, NODE_ROLE: role, NODE_ENV: 'test', BACKUP_RECONCILE_EVERY_MS: '86400000',
+        NODE_ROLE: role, NODE_ENV: 'test', BACKUP_RECONCILE_EVERY_MS: '86400000',
         ...(role === 'backup' ? { MAX_IMPORT_ROWS_PER_CATEGORY: String(CAP), BACKUP_RESYNC_RETRY_MS: String(RETRY_MS) } : {}),
     });
     const gwen = newId('Gwen');
@@ -424,11 +435,12 @@ async function main(): Promise<void> {
         };
         built('Gwen sets a profile photo', await As(gwen, '/api/profile/update', { avatar: TINY_PNG }));
         for (const who of [ann, bo, cy, dee]) await join(who);
-        const offer = async (who: Id, title: string, credits: number) => built(`${who.name} offers ${title}`, await As(who, '/api/marketplace/posts', {
-            type: 'offer', category: 'food', title, description: `${title}, from ${who.name}`, credits, priceType: 'fixed', authorPublicKey: who.pk,
+        // `beans`: the price in Beans, sent as whole hundredths (`price_c`).
+        const offer = async (who: Id, title: string, beans: number) => built(`${who.name} offers ${title}`, await As(who, '/api/marketplace/posts', {
+            type: 'offer', category: 'food', title, description: `${title}, from ${who.name}`, price_c: Math.round(beans * 100), priceType: 'fixed', authorPublicKey: who.pk,
             photos: [TINY_PNG],
         })).post;
-        built('the admin makes Gwen an Elder (a credit line to buy with)', await api(m, 'POST', `/api/local/admin/users/${gwen.pk}/elder`, { admin: await main.send('owner-session'), body: { grant: true } }));
+        built('Gwen is given a 1,400-Bean line to buy with (a tier gives none)', await main.send('grant-line', { pk: gwen.pk, amount_c: 140000 }));
         await offer(gwen, 'Sourdough', 4); // a buyer lists an offer first (the offer covenant)
         await offer(cy, 'Bike repair', 6);
         const honey = await offer(ann, 'Honey', 20);
@@ -442,7 +454,7 @@ async function main(): Promise<void> {
         const groupId: string = group.id ?? group.group?.id;
         require_(typeof groupId === 'string', `M: the group has an id (${JSON.stringify(group)?.slice(0, 120)})`);
         built('Ann lists a swarm for the group alone', await As(ann, '/api/marketplace/posts', {
-            type: 'offer', category: 'food', title: 'Swarm', description: 'A swarm, for the group', credits: 3, priceType: 'fixed',
+            type: 'offer', category: 'food', title: 'Swarm', description: 'A swarm, for the group', price_c: 300, priceType: 'fixed',
             authorPublicKey: ann.pk, audienceScope: 'group', targetGroupId: groupId,
             photos: [TINY_PNG],
         }));
@@ -481,6 +493,20 @@ async function main(): Promise<void> {
                 await standby.send('boot-puller');
             }
             return p;
+        };
+        /**
+         * `step` once the retry wait `on` is in has passed. The wait is a day (RETRY_MS), so every step inside it stays
+         * inside; for this step alone it is RETRY_SHORT_MS, which has gone by since the refusal that began it once
+         * RETRY_SHORT_MS + 300 ms have, however fast or slow the runner; then a day again. Each step it runs here either
+         * restarts the standby (a whole copy swapped in) or is refused anew and begins a new wait, so a day again never
+         * reopens a wait that had ended.
+         */
+        const afterRetryTime = async <T>(on: NodeProc, step: () => Promise<T>): Promise<T> => {
+            await on.send('set-retry-ms', { ms: RETRY_SHORT_MS });
+            await sleep(RETRY_SHORT_MS + 300);
+            const out = await step();
+            await on.send('set-retry-ms', { ms: RETRY_MS });
+            return out;
         };
         // A key no replication manifest entry classifies, planted on S: the stager refuses every whole copy over it (it can't
         // tell whether S keeps it of its own), and no delta reads it. Before P2 a flood of members past the row cap refused
@@ -560,6 +586,8 @@ async function main(): Promise<void> {
         assert(delta4.ok === true && delta4.mode === 'delta' && s4.tables.members.hash === m4.tables.members.hash && r4.lastWhy === null,
             `S's delta lands with every member (${JSON.stringify(delta4)}; ${counts(s4, 'members')}; before: refused, why 'oversized')`);
         // Five pulls inside one reconcile interval: the first is the routine whole copy, due, and lands; then deltas.
+        // Once it has landed the interval goes back to a day, so the four after it stay inside it however slow the
+        // runner is (a 4 s window once let a slow CI runner's fifth pull fall due: full, delta, delta, delta, full).
         await standby.send('set-reconcile-ms', { ms: 4000 });
         await sleep(4200);
         const t4 = Date.now();
@@ -567,9 +595,9 @@ async function main(): Promise<void> {
         for (let i = 0; i < 5; i++) {
             const p = await standby.send('pull', {});
             modes4.push(`${p.mode}:${p.ok ? 'ok' : 'refused'}`);
+            if (i === 0) await standby.send('set-reconcile-ms', { ms: 86400000 });
             await sleep(400);
         }
-        await standby.send('set-reconcile-ms', { ms: 86400000 });
         const served4 = await main.send('whole-copies', { since: t4 });
         assert(served4 === 1 && modes4[0] === 'full:ok' && modes4.slice(1).every((x) => x === 'delta:ok'),
             `five pulls inside one reconcile interval ask M for one whole copy, which lands, then deltas (${served4} served; ${modes4.join(', ')})`);
@@ -599,8 +627,9 @@ async function main(): Promise<void> {
         console.log('\n— 5. the held force-resync (not a seed), refused: S\'s ledger as it was, and nothing held —');
         const resumed5 = await restart();
         assert(resumed5 === s4a.savedCursor && !!resumed5, `S restarts, and its puller resumes from the cursor it saved (${resumed5})`);
-        await standby.send('sql', { sql: 'UPDATE accounts SET balance = balance + 4 WHERE public_key = ?', args: [ann.pk] });
-        await standby.send('sql', { sql: 'UPDATE accounts SET balance = balance - 4 WHERE public_key = ?', args: [bo.pk] });
+        // 4 Beans, as the ledger holds them: whole hundredths.
+        await standby.send('sql', { sql: 'UPDATE accounts SET balance_c = balance_c + 400 WHERE public_key = ?', args: [ann.pk] });
+        await standby.send('sql', { sql: 'UPDATE accounts SET balance_c = balance_c - 400 WHERE public_key = ?', args: [bo.pk] });
         await plantUnclassified(standby);
         const s5a: Snap = await standby.send('snapshot', { tables: HASHED });
         const check5 = await standby.send('check-copy');
@@ -611,7 +640,7 @@ async function main(): Promise<void> {
         const s5: Snap = await standby.send('snapshot', { tables: HASHED });
         assert(held5.mode === 'resync' && held5.ok === false && new RegExp(UNCLASSIFIED).test(held5.error ?? ''),
             `that force-resync is refused at the stager's closing check (${JSON.stringify(held5)})`);
-        assert(snapDiff(s5a, s5).length === 0 && s5.held === null && s5.tables.members.count > 0 && Math.abs(s5.ledgerSum - s5a.ledgerSum) < 1e-9,
+        assert(snapDiff(s5a, s5).length === 0 && s5.held === null && s5.tables.members.count > 0 && s5.ledgerSum === s5a.ledgerSum,
             `S's ledger is as it was, the plant included, its rows and cursor too, and nothing is held (differences ${first(snapDiff(s5a, s5))}; held ${s5.held}; ${counts(s5, 'members', 'accounts')}; before: S cleared, and its next copies held to replica_held_sum)`);
 
         // ── 6. An operator's force-resync ──
@@ -634,9 +663,8 @@ async function main(): Promise<void> {
         const servedF = await main.send('whole-copies', { since: tf });
         assert(f1.ok === false && f1.mode === 'resync' && f2.ok === false && servedF === 0,
             `a new standby's first copy is refused, and its next pull waits instead of asking M for another (${JSON.stringify({ first: f1, next: f2, served: servedF })}; before: a whole copy every pull)`);
-        await sleep(RETRY_MS + 300);
         const tf3 = Date.now();
-        const f3 = await fresh.send('pull', {});
+        const f3 = await afterRetryTime(fresh, () => fresh.send('pull', {}));
         const servedF3 = await main.send('whole-copies', { since: tf3 });
         assert(f3.mode === 'resync' && servedF3 === 1, `after the retry time it asks again (${JSON.stringify({ pull: f3, served: servedF3 })})`);
         refused.push(...(await fresh.send('fetches')).blocked);
@@ -655,16 +683,14 @@ async function main(): Promise<void> {
             `S keeps everything, its old format record and its cursor (differences ${first(snapDiff(s7a, s7))}; format ${s7.format}; before: every row cleared, no format, cursor '')`);
         const next7 = await standby.send('pull', {});
         assert(next7.mode === 'delta', `the next pull is a delta from the cursor it kept, not another re-seed (${JSON.stringify(next7)})`);
-        await sleep(RETRY_MS + 300);
-        const again7 = await standby.send('pull', {});
+        const again7 = await afterRetryTime(standby, () => standby.send('pull', {}));
         assert(again7.mode === 'resync' && again7.ok === false, `after the retry time the re-seed is asked for again (${JSON.stringify(again7)})`);
 
         // ── 8. The key gone ──
         console.log('\n— 8. the key gone: the re-seed lands, exact —');
         await unplantUnclassified(standby);
         await main.send('unflood');
-        await sleep(RETRY_MS + 300);
-        const land8 = await pullAndSwap({});
+        const land8 = await afterRetryTime(standby, () => pullAndSwap({}));
         const s8: Snap = await standby.send('snapshot', { tables: HASHED });
         const m8: Snap = await main.send('snapshot', { tables: HASHED });
         const r8 = await standby.send('record');
@@ -755,16 +781,16 @@ async function main(): Promise<void> {
         const s11c: Snap = await standby.send('snapshot', { tables: HASHED });
         assert(jam11.ok === true && jam11.mode === 'delta' && s11c.tables.posts.count === s11b.tables.posts.count + 1,
             `its deltas carry on meanwhile: a listing Gwen made reaches S (${JSON.stringify(jam11)}; ${counts(s11c, 'posts')})`);
-        await main.send('sql', { sql: 'UPDATE accounts SET balance = balance + 7 WHERE public_key = ?', args: [ann.pk] });
+        // 7 Beans, as the ledger holds them: whole hundredths.
+        await main.send('sql', { sql: 'UPDATE accounts SET balance_c = balance_c + 700 WHERE public_key = ?', args: [ann.pk] });
         const mint11 = await standby.send('pull', {});
         const s11d: Snap = await standby.send('snapshot', { tables: HASHED });
         assert(mint11.ok === false && mint11.mode === 'delta' && /conservation/i.test(mint11.error ?? '') && s11d.tables.accounts.hash === s11c.tables.accounts.hash
-            && Math.abs(s11d.ledgerSum - s11c.ledgerSum) < 1e-9,
+            && s11d.ledgerSum === s11c.ledgerSum,
             `7 Beans planted on M's ledger come in a delta, which the ledger check refuses: S's total stays ${s11c.ledgerSum} (${JSON.stringify(mint11)}; total ${s11d.ledgerSum}; before: taken as a seed, unchecked, and S's total went up 7)`);
-        await main.send('sql', { sql: 'UPDATE accounts SET balance = balance - 7 WHERE public_key = ?', args: [ann.pk] });
+        await main.send('sql', { sql: 'UPDATE accounts SET balance_c = balance_c - 700 WHERE public_key = ?', args: [ann.pk] });
         await unplantUnclassified(standby);
-        await sleep(RETRY_MS + 300);
-        const land11 = await pullAndSwap({});
+        const land11 = await afterRetryTime(standby, () => pullAndSwap({}));
         const s11e: Snap = await standby.send('snapshot', { tables: HASHED });
         // A main persist between the standby's landing and M's snapshot advances COMMONS_POOL's
         // last_updated_at; the copies still match because the refusal suite compares the Commons
@@ -796,12 +822,14 @@ async function main(): Promise<void> {
         await standby.send('set-reconcile-ms', { ms: HOLD_MS });
         await sleep(HOLD_MS + 200);
         const routine12 = await standby.send('pull', {});
+        // The routine copy has landed: back to a day, so the next two pulls can't fall due on a slow runner (only the
+        // canary may ask the mend's whole copy).
+        await standby.send('set-reconcile-ms', { ms: 86400000 });
         await standby.send('sql', { sql: 'DELETE FROM posts WHERE id = ?', args: [jam.id] });
         const drift12 = await standby.send('pull', {});
         const mend12 = await standby.send('pull', {});
         const s12: Snap = await standby.send('snapshot', { tables: HASHED });
         const m12: Snap = await main.send('snapshot', { tables: HASHED });
-        await standby.send('set-reconcile-ms', { ms: 86400000 });
         assert(routine12.ok === true && routine12.mode === 'full' && drift12.ok === true && drift12.mode === 'delta'
             && mend12.ok === true && mend12.mode === 'full' && s12.tables.posts.hash === m12.tables.posts.hash,
             `the routine whole copy lands whole; the drift the next delta's canary finds is mended by a whole copy at the next pull (${JSON.stringify({ routine: [routine12.mode, routine12.ok], then: [drift12.mode, mend12.mode] })}; ${counts(s12, 'posts')}; M ${counts(m12, 'posts')}; before: held back until the next routine time)`);
@@ -829,6 +857,8 @@ async function main(): Promise<void> {
         });
         await standby.send('set-reconcile-ms', { ms: HOLD_MS });
         const whole13 = await standby.send('pull', {});
+        // As in 12: the routine copy has landed, so the drift and mend pulls below can't fall due on a slow runner.
+        await standby.send('set-reconcile-ms', { ms: 86400000 });
         const r13a = await standby.send('record');
         assert(whole13.ok === true && whole13.mode === 'full' && r13a.lastLeftOut === null && r13a.lastLacking === null && r13a.lastWhole?.exact === true,
             `the restart's routine whole copy lands, exact, carrying every listing (${JSON.stringify({ pull: whole13, leftOut: r13a.lastLeftOut, lacking: r13a.lastLacking, whole: r13a.lastWhole })}; before: listings left out)`);
@@ -844,7 +874,6 @@ async function main(): Promise<void> {
             && s13b.tables.group_members.hash === m13b.tables.group_members.hash,
             `the next delta's canary finds the drift, and one whole copy brings the membership back (${JSON.stringify({ drift: drift13.mode, mend: mend13.mode, served: served13 })}; ${counts(s13b, 'group_members')}; M ${counts(m13b, 'group_members')})`);
         await main.send('unflood');
-        await standby.send('set-reconcile-ms', { ms: 86400000 });
         await pullAndSwap({}, 'resync');
 
         // ── 14. A record an older version wrote ──

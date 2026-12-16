@@ -1,8 +1,10 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { View, Text, StyleSheet, Pressable, TextInput, ActivityIndicator, Alert, Linking } from 'react-native';
+import { View, Text, StyleSheet, Pressable, TextInput, ActivityIndicator, Linking } from 'react-native';
+import { Alert } from '../utils/keyboard-alert';
 import { SafeAreaView, useSafeAreaInsets } from 'react-native-safe-area-context';
 import { KeyboardAwareScrollView } from 'react-native-keyboard-controller';
-import { router, ErrorBoundary, useLocalSearchParams } from 'expo-router';
+import { router, ErrorBoundary, useFocusEffect, useLocalSearchParams } from 'expo-router';
+import { leaveScreen } from '../utils/leave-screen';
 import { MaterialCommunityIcons } from '@expo/vector-icons';
 import { StatusBar } from 'expo-status-bar';
 import AsyncStorage from '@react-native-async-storage/async-storage';
@@ -11,7 +13,7 @@ import { useTheme, useStyles } from './ThemeContext';
 import { useIdentity } from './IdentityContext';
 import type { BeanPoolIdentity } from '../utils/identity';
 import {
-    fetchCommunities, fetchGlobalHome, watchPlace, unwatchPlace, communityLabel, communityFacts, notAnsweringLine,
+    fetchCommunities, fetchGlobalHome, watchPlace, unwatchPlace, communityLabel, communityFacts, notAnsweringLine, promiseLine,
     type DirectoryCommunity, type PlaceWatch, type Point,
 } from '../utils/community-directory';
 import {
@@ -19,20 +21,31 @@ import {
     KNOCK_MESSAGES, KNOCK_MESSAGE_CHARS, KNOCK_CALLSIGN_CHARS, type KnockStatusResult, type RememberedKnock, type KnockCardState,
 } from '../utils/knock';
 import { joinAnotherCommunity, joinedNudge, PROTECT_REDIRECT, HOME_REDIRECT } from '../utils/join-another-community';
+import { joinedForListing } from '../utils/listing-after-join';
 import { knockAddressFrom, knockFromNode, knockScanTarget } from '../utils/knock-address';
 import { handScannedInvite, scannedInviteGoesToRoot } from '../utils/scanned-invite';
 import type { JoinKey } from '../utils/door-key';
-import { claimProbeOrigin, claimRouteFor } from '../utils/claim-link';
+import { claimProbeOrigin } from '../utils/claim-link';
 import { readClaimStatus } from '../utils/node-claim';
-import { FIND_COMMUNITY_WORDS, NOT_HERE_TYPE_YOUR_TOWN, TYPE_YOUR_TOWN, findCommunityState, t, type AddressResult, PLACE_CIRCLE_WORDS } from '@beanpool/core';
+import { FIND_COMMUNITY_WORDS, NOT_HERE_TYPE_YOUR_TOWN, TYPE_YOUR_TOWN, combineKnockTicks, findCommunityState, knockTickOf, t, type AddressResult, type KnockWatchTick, PLACE_CIRCLE_WORDS } from '@beanpool/core';
+import { useKnockStatusWatch } from '../utils/use-knock-status-watch';
+import { useForumAskPicks } from '../utils/forum-ask-picks';
+import { KnockForumPicker } from '../components/KnockForumPicker';
 import { AddressSearch } from '../components/AddressSearch';
 import { SetUpServerRow } from '../components/SetUpServerRow';
+import { NoOwnerCard, type OwnerlessServer } from '../components/NoOwnerCard';
 import { readTypedPlace, saveTypedPlace, forgetTypedPlace, LOCATION_NOTES, type TypedPlace } from '../utils/typed-place';
 import { joinedNudgeWords } from '../utils/joined-nudge-words';
 import { copiesAtFor } from '../utils/copies-rule';
 import { findLineWords, findTownSearchWords, nearWords } from '../components/find-community-lines';
 import { welcomeLineWords } from '../components/welcome/welcome-lines';
-import { askNotificationPermissionOnAction } from '../utils/notification-permission';
+import { useNotifyLine, useScreenShowing } from '../components/NotifyLine';
+import { DoorRuleLine } from '../components/DoorRuleLine';
+import { communityRecordByKey, directoryRowCommunity, recordAddresses } from '../utils/community-index';
+import { askMemberHere, directoryRowDoor } from '../utils/member-here';
+import { communityRecordsReady } from '../utils/community-record';
+import { twoParagraphs } from '../utils/alert-words';
+import { readPhoneOwnPosition } from '../utils/device-position';
 
 export { ErrorBoundary };
 
@@ -156,8 +169,17 @@ export default function FindCommunityScreen() {
                 setTownOpen(true);
                 return;
             }
-            const here = await Location.getCurrentPositionAsync({ accuracy: Location.Accuracy.Balanced });
-            setPoint({ lat: here.coords.latitude, lng: here.coords.longitude });
+            let point: { lat: number; lng: number } | null = null;
+            try {
+                const here = await Location.getCurrentPositionAsync({ accuracy: Location.Accuracy.Balanced });
+                point = { lat: here.coords.latitude, lng: here.coords.longitude };
+            } catch {
+                // None, as on a phone without Google Play services: the phone's own providers (utils/device-position.ts).
+                const plain = await readPhoneOwnPosition();
+                point = plain ? { lat: plain.latitude, lng: plain.longitude } : null;
+            }
+            if (!point) throw new Error('no position');
+            setPoint(point);
             setTyped(null);
             setTownOpen(false);
             void forgetTypedPlace();
@@ -199,7 +221,7 @@ export default function FindCommunityScreen() {
     // Asked only for an address, never a name, and offered only while that server answers that it has no owner: a
     // community with an owner never shows it.
     // The name is the server's, cleaned (node-claim.ts cleanClaimName), or the address's host when it gave none.
-    const [claimable, setClaimable] = useState<{ origin: string; name: string; codeId: string } | null>(null);
+    const [claimable, setClaimable] = useState<OwnerlessServer | null>(null);
     useEffect(() => {
         const origin = claimProbeOrigin(query);
         setClaimable(null);
@@ -218,6 +240,71 @@ export default function FindCommunityScreen() {
     const [members, setMembers] = useState<Record<string, string>>({});
     // Requests this key cancelled within the day (utils/knock.ts cancelledKnocks): said so, and not asked again yet.
     const [cancelled, setCancelled] = useState<Record<string, number>>({});
+    // The community just asked here: once its request reads as waiting, the named line "Hear when Riverside answers." under
+    // it (slice N2a; core's rule says whether), in place of the old pop-up before the request went.
+    const [justAsked, setJustAsked] = useState<{ url: string; name: string } | null>(null);
+    // One visit: a screen opened over this one (a community's card) and back, and the line is gone.
+    const inFront = useScreenShowing();
+    const notify = useNotifyLine(pubkey, inFront);
+    // The community in front, once the records are read: a row whose key is one of the phone's communities opens it
+    // (addresses S5, §3.6; community-index.ts directoryRowCommunity), whatever address the row carries.
+    const [anchorNow, setAnchorNow] = useState<string | null | undefined>(undefined);
+    useEffect(() => {
+        let alive = true;
+        Promise.all([AsyncStorage.getItem('beanpool_anchor_url'), communityRecordsReady()])
+            .then(([anchor]) => { if (alive) setAnchorNow(anchor); })
+            .catch(() => { if (alive) setAnchorNow(null); });
+        return () => { alive = false; };
+    }, []);
+    // Whether this phone is a member of each row's community that is one of its own (utils/member-here.ts): asked of the
+    // community once per row key while the screen is open, never by a record alone. Until it answers, the row knocks.
+    const [memberAt, setMemberAt] = useState<Record<string, boolean>>({});
+    const memberAsked = useRef(new Set<string>());
+    // Which account the asks are for: an answer is kept while the phone shows the account it was asked for, whatever list
+    // run asked it (a search, the place arriving or Try again reloads the list while an ask is out: #3251 review, its key
+    // stayed asked and the member's own row knocked for the rest of the visit). Another account: every row is asked again,
+    // and an earlier account's answer never lands.
+    const memberAccount = useRef(0);
+    useEffect(() => { memberAccount.current += 1; memberAsked.current.clear(); setMemberAt({}); }, [pubkey]);
+    useEffect(() => () => { memberAccount.current += 1; }, []);
+    useEffect(() => {
+        if (anchorNow === undefined || !communities) return;
+        const account = memberAccount.current;
+        for (const c of communities) {
+            const record = communityRecordByKey(c.key);
+            if (!record || memberAsked.current.has(c.key)) continue;
+            memberAsked.current.add(c.key);
+            void askMemberHere({ using: record.using, addresses: recordAddresses(record) }, identity)
+                .then((member) => { if (account === memberAccount.current) setMemberAt((m) => ({ ...m, [c.key]: member })); });
+        }
+    }, [communities, anchorNow, identity]);
+    const [opening, setOpening] = useState<string | null>(null);
+    /** Open a community the phone is a member of from its row: the one switch to the address it uses, then the newest list asked. */
+    const openMine = async (mine: { using: string; askList: boolean }) => {
+        // Loaded at the tap: the switch and the check bring the whole sync with them, which this screen needs only then.
+        const [{ communitySwitchUnderWay, switchCommunity }, { askNewestListOnce }] = await Promise.all([
+            import('../utils/use-communities'), import('../utils/address-verify'),
+        ]);
+        if (opening || communitySwitchUnderWay()) return;
+        setOpening(mine.using);
+        try {
+            await switchCommunity(mine.using);
+        } catch (e) {
+            console.warn('[Find] Could not open a community this phone has', e);
+        } finally {
+            setOpening(null);
+        }
+        // The row named an address the kept list lacks: the community's own address is asked for the newest list, once.
+        if (mine.askList) askNewestListOnce(mine.using).catch(() => {});
+    };
+    // The community in front listed at an address its kept list lacks: its own address is asked for the newest list, once per
+    // community in front per app open (address-verify.ts askNewestListOnce), however many searches reload the rows.
+    useEffect(() => {
+        if (!anchorNow || !communities) return;
+        if (communities.some((c) => { const m = directoryRowCommunity(c, anchorNow); return !!m && m.inFront && m.askList; })) {
+            import('../utils/address-verify').then((m) => m.askNewestListOnce(anchorNow)).catch(() => {});
+        }
+    }, [communities, anchorNow]);
 
     const readStatus = useCallback(async (url: string, signer?: BeanPoolIdentity) => {
         const key = signer ?? identity;
@@ -230,15 +317,40 @@ export default function FindCommunityScreen() {
     useEffect(() => {
         if (!pubkey) return;
         let alive = true;
-        rememberedKnocks(pubkey).then(list => {
-            if (!alive) return;
-            setAsked(list);
-            // Only the communities this key asked: a signed read shows a community who is asking.
-            list.forEach(k => { readStatus(k.url); });
-        });
+        rememberedKnocks(pubkey).then(list => { if (alive) setAsked(list); });
         cancelledKnocks(pubkey).then(c => { if (alive) setCancelled(c); });
         return () => { alive = false; };
-    }, [pubkey, readStatus]);
+    }, [pubkey]);
+
+    // Only the communities this key asked (a signed read shows a community who is asking): each when the list is here, then by
+    // itself while this screen is in front (Damo, 9 Nov 2026: the yes showed only after a manual refresh), on
+    // utils/use-knock-status-watch.ts's schedule. One that has its answer is not asked again; Check again still reads one.
+    const [shown, setShown] = useState(true);
+    useFocusEffect(useCallback(() => {
+        setShown(true);
+        return () => setShown(false);
+    }, []));
+    const statusesRef = useRef(statuses);
+    statusesRef.current = statuses;
+    const askedRef = useRef(asked);
+    askedRef.current = asked;
+    const identityRef = useRef(identity);
+    identityRef.current = identity;
+    const readRound = async (): Promise<KnockWatchTick> => {
+        const me = identityRef.current;
+        if (!me) return { kind: 'settled' };
+        const ticks = await Promise.all(askedRef.current.map(async (k): Promise<KnockWatchTick> => {
+            const held = statusesRef.current[k.url];
+            if (held && knockTickOf(held).kind === 'settled') return { kind: 'settled' };
+            const r = await readKnockStatus(k.url, me);
+            setStatuses(s => ({ ...s, [k.url]: r }));
+            return knockTickOf(r);
+        }));
+        return combineKnockTicks(ticks);
+    };
+    // Keyed on each request (its address and when it was sent), not on the addresses: Ask to join again to a community whose
+    // earlier request has its answer is a new request there, and the watcher begins again for it (round 2 of #3009).
+    useKnockStatusWatch(readRound, !!pubkey && asked.length > 0, `${pubkey ?? ''}|${asked.map(a => `${a.url} ${a.sentAt}`).join(' ')}`, shown);
 
     // ── Watches ─────────────────────────────────────────────────────────────────────────────────────────
     const [watches, setWatches] = useState<PlaceWatch[] | null>(null);
@@ -339,6 +451,8 @@ export default function FindCommunityScreen() {
      * written to the phone only at Send. With an account, the account's key, and nothing is drafted.
      */
     const [heldKey, setHeldKey] = useState<JoinKey | null>(null);
+    // Up to three of the asker's own worldwide forum posts, for a phone that is a member there (forums F11b).
+    const forumPicks = useForumAskPicks(openForm, identity ?? null);
 
     useEffect(() => { if (identity?.callsign && !callsign) setCallsign(identity.callsign.slice(0, KNOCK_CALLSIGN_CHARS)); }, [identity?.callsign]);
 
@@ -369,7 +483,6 @@ export default function FindCommunityScreen() {
             return;
         }
         if (!identity) setIdentity(signer);
-        await askNotificationPermissionOnAction('knock', signer.publicKey);
         setSending(true);
         setFormError(null);
         // Profile S2-W: knocks do not leak another community's photo
@@ -377,13 +490,21 @@ export default function FindCommunityScreen() {
         // From the global community only for a member there; otherwise the knock names no community it came from.
         const anchor = identity ? await AsyncStorage.getItem('beanpool_anchor_url').catch(() => null) : null;
         const guest = anchor ? await import('../utils/nodes').then(m => m.isGuestNode(anchor)).catch(() => true) : false;
-        const r = await sendKnock(c.url, signer, { callsign, message, avatar }, knockFromNode(anchor, guest));
+        // Up to three of the asker's own worldwide forum posts, only when picked (F11b): otherwise the same request as before.
+        const forum = forumPicks.sendFor(signer.publicKey);
+        const r = await sendKnock(c.url, signer, { callsign, message, avatar, ...(forum ? { forum } : {}) }, knockFromNode(anchor, guest));
         setSending(false);
         switch (r.kind) {
             case 'waiting':
             case 'invited': {
                 await rememberKnock(signer.publicKey, c);
+                // A phone that allows notifications and is waiting to be let in sends its token to the community it just asked, so
+                // the yes buzzes it, again where an earlier request there ended (web push W4; utils/push-registrations.ts
+                // registerAfterKnock). Never asks for permission.
+                const justAsked = c.url;
+                void import('../services/push-notifications').then((m) => m.registerAfterKnock(justAsked)).catch(() => {});
                 setAsked(await rememberedKnocks(signer.publicKey));
+                setJustAsked({ url: c.url, name: c.name || c.url.replace(/^https:\/\//, '') });
                 setOpenForm(null);
                 setMessage('');
                 readStatus(c.url, signer);
@@ -413,6 +534,8 @@ export default function FindCommunityScreen() {
         try {
             const joined = await joinAnotherCommunity({ targetUrl: url, code: invite, identity, returnUrl, knownName: name });
             await forgetKnock(identity.publicKey, url);
+            // A request sent from a copy's door (list on global G4): its listing opens once Home has nothing else to show.
+            await joinedForListing(url).catch(() => {});
             // Where a copy made there goes, by the new community's rule (vault rethink VR2, utils/copies-rule.ts).
             const nudge = joinedNudgeWords(joinedNudge(joined.name, await copiesAtFor(joined.url)), joined.name);
             Alert.alert(nudge.title, nudge.body, [
@@ -436,7 +559,8 @@ export default function FindCommunityScreen() {
     const [cancelNotes, setCancelNotes] = useState<Record<string, string>>({});
     const cancel = (url: string, name: string | null) => {
         if (!identity) return;
-        Alert.alert(t('Cancel your request to join {name}?', { name: name ?? url.replace(/^https:\/\//, '') }), t('You can ask again after 24 hours.'), [
+        // The name in the message: a community's address can be longer than a title's two lines.
+        Alert.alert(t('Cancel request'), twoParagraphs(t('Cancel your request to join {name}?', { name: name ?? url.replace(/^https:\/\//, '') }), t('You can ask again after 24 hours.')), [
             { text: t('Keep it'), style: 'cancel' },
             {
                 text: t('Cancel my request'), style: 'destructive', onPress: async () => {
@@ -460,6 +584,10 @@ export default function FindCommunityScreen() {
     const stateFor = (url: string | null): KnockCardState => url && cancelled[url] && !askedUrls.has(url)
         ? { kind: 'cancelled', note: KNOCK_MESSAGES.cancelled }
         : knockCardState(!!url, !!url && askedUrls.has(url), url && askedUrls.has(url) ? statuses[url] : undefined, url ? members[url] : null);
+    const justAskedWaits = !!justAsked && stateFor(justAsked.url).kind === 'waiting';
+    useEffect(() => {
+        if (justAskedWaits && justAsked) void notify.offer({ kind: 'join', name: justAsked.name, anchor: justAsked.url });
+    }, [justAskedWaits]);
 
     // ── Drawing ─────────────────────────────────────────────────────────────────────────────────────────
     // A plain function, not a component: a component made inside render is a new type on every render, and its
@@ -470,7 +598,9 @@ export default function FindCommunityScreen() {
             const label = name ?? url.replace(/^https:\/\//, '');
             return (
                 <View>
-                    <Text style={styles.note}>{findLineWords(state.note)}</Text>
+                    {/* Polite: the yes that replaces this line is read out (the same Text, its words changed). */}
+                    <Text style={styles.note} accessibilityLiveRegion="polite">{findLineWords(state.note)}</Text>
+                    {notify.line?.anchor === url && notify.view}
                     {!!cancelNotes[url] && <Text style={styles.refusal}>{findLineWords(cancelNotes[url])}</Text>}
                     <View style={styles.actions}>
                         <Pressable
@@ -508,7 +638,9 @@ export default function FindCommunityScreen() {
         if (state.kind === 'invited') {
             return (
                 <View>
-                    <Text style={styles.note}>{findLineWords(state.note)}</Text>
+                    <Text style={styles.note} accessibilityLiveRegion="polite">{findLineWords(state.note)}</Text>
+                    {/* The rule, where this community confirms its members: the sentence its join screen says (Marty, 3 Nov). */}
+                    <DoorRuleLine url={url} testID="find-join-rule" />
                     <View style={styles.actions}>
                         <Pressable
                             style={[styles.primary, joining === url && { opacity: 0.6 }]}
@@ -566,6 +698,7 @@ export default function FindCommunityScreen() {
                     accessibilityLabel={t('A few words about yourself')}
                 />
                 <Text style={styles.counter}>{Array.from(message).length}/{KNOCK_MESSAGE_CHARS}</Text>
+                <KnockForumPicker picks={forumPicks} testID={`find-forum-picker-${community.key}`} />
                 {!!formError && <Text style={styles.formError} accessibilityLiveRegion="polite">{findLineWords(formError)}</Text>}
                 <View style={styles.actions}>
                     <Pressable
@@ -580,6 +713,35 @@ export default function FindCommunityScreen() {
                         <Text style={styles.secondaryText}>{t('Cancel')}</Text>
                     </Pressable>
                 </View>
+            </View>
+        );
+    };
+
+    /**
+     * A row of a community this phone is a MEMBER of (its own key, asked of the community: utils/member-here.ts): said so,
+     * and opened from here. Any other row knocks as before, a guest's, a visitor's or a removed account's included: Ask to
+     * join, the waiting request, Join.
+     */
+    const renderMineOrKnock = (c: DirectoryCommunity) => {
+        const door = directoryRowDoor(anchorNow === undefined ? null : directoryRowCommunity(c, anchorNow), memberAt[c.key]);
+        if (door.kind === 'knock') return renderKnock(c.url, c.name, c);
+        const name = communityLabel(c);
+        return (
+            <View testID={`find-mine-${c.key}`}>
+                <Text style={styles.note}>{findLineWords(KNOCK_MESSAGES.member)}</Text>
+                {door.kind === 'open' && (
+                    <View style={styles.actions}>
+                        <Pressable
+                            style={[styles.primary, opening === door.using && { opacity: 0.6 }]}
+                            onPress={() => { void openMine(door); }}
+                            disabled={!!opening}
+                            accessibilityRole="button"
+                            accessibilityLabel={t('Open {name}', { name })}
+                        >
+                            <Text style={styles.primaryText}>{t('Open {name}', { name })}</Text>
+                        </Pressable>
+                    </View>
+                )}
             </View>
         );
     };
@@ -604,7 +766,7 @@ export default function FindCommunityScreen() {
         <SafeAreaView style={styles.container} edges={['top', 'left', 'right']}>
             <StatusBar style="light" />
             <View style={styles.header}>
-                <Pressable onPress={() => router.back()} style={styles.backButton} accessibilityRole="button" accessibilityLabel={t('Back')}>
+                <Pressable onPress={() => leaveScreen(router, 'find-community')} style={styles.backButton} accessibilityRole="button" accessibilityLabel={t('Back')}>
                     <MaterialCommunityIcons name="arrow-left" size={26} color={colors.text.inverse} />
                 </Pressable>
                 <Text style={styles.headerTitle} numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.7} accessibilityRole="header">{t('FIND A COMMUNITY')}</Text>
@@ -688,7 +850,7 @@ export default function FindCommunityScreen() {
                         style={styles.searchInput}
                         value={query}
                         onChangeText={setQuery}
-                        placeholder={pubkey ? t('Community name') : t('Its address, like riverside.example.org')}
+                        placeholder={pubkey ? t('Community name or address') : t('Its address, like riverside.example.org')}
                         placeholderTextColor={colors.text.muted}
                         returnKeyType={pubkey ? 'search' : 'done'}
                         autoCorrect={false}
@@ -708,22 +870,7 @@ export default function FindCommunityScreen() {
                         {renderKnock(typedCommunity.url, typedCommunity.name, typedCommunity)}
                     </View>
                 )}
-                {claimable && (
-                    <View style={[styles.card, { marginTop: 10 }]}>
-                        <Text style={styles.name}>{t('{name} has no owner yet', { name: claimable.name })}</Text>
-                        <Text style={styles.facts} selectable>{claimable.origin}</Text>
-                        <Text style={styles.note}>{t('If you installed it, claim it with the one-time code on the server.')}</Text>
-                        <View style={styles.actions}>
-                            <Pressable
-                                style={styles.primary}
-                                onPress={() => router.push(claimRouteFor({ node: claimable.origin, nodeRefused: false, codeId: claimable.codeId, code: null }) as any)}
-                                accessibilityRole="button"
-                            >
-                                <Text style={styles.primaryText}>{t('Claim {name}', { name: claimable.name })}</Text>
-                            </Pressable>
-                        </View>
-                    </View>
-                )}
+                {claimable && <NoOwnerCard server={claimable} style={{ marginTop: 10 }} testID="find-no-owner" />}
 
                 {!!pubkey && <View style={{ marginTop: 12 }}>
                     {loading && communities === null ? (
@@ -746,12 +893,13 @@ export default function FindCommunityScreen() {
                             <Text style={styles.name} numberOfLines={2}>{communityLabel(c)}</Text>
                             {!!notAnsweringLine(c) && <Text style={[styles.facts, styles.quiet]} testID={`find-not-answering-${c.key}`}>{notAnsweringLine(c)}</Text>}
                             {!!communityFacts(c) && <Text style={styles.facts}>{communityFacts(c)}</Text>}
+                            {!!promiseLine(c) && <Text style={styles.facts} testID={`find-promise-${c.key}`}>{promiseLine(c)}</Text>}
                             {!!c.contactEmail && (
                                 <Text style={styles.contact} onPress={() => Linking.openURL(`mailto:${c.contactEmail}`).catch(() => {})} accessibilityRole="link">
                                     {c.contactEmail}
                                 </Text>
                             )}
-                            {renderKnock(c.url, c.name, c)}
+                            {renderMineOrKnock(c)}
                         </View>
                     )),
                     ]}

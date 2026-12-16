@@ -72,7 +72,7 @@ describe('the preview sources', () => {
     it("the member's own Ledger in preview: every path to a node or a transfer returns first, and Send and Export are the marker", () => {
         const ledger = read('app/(tabs)/ledger.tsx');
         // Each of these reads the node or moves Beans; in preview each one's first line returns (or opens the sheet).
-        for (const fn of ['loadMembers = () =>', 'handleSend = async () =>', 'handleExport = async () =>', 'openSend = async () =>']) {
+        for (const fn of ['loadMembers = () =>', 'handleSend = async () =>', 'handleGift = async () =>', 'handleExport = async () =>', 'openSend = async () =>']) {
             const at = ledger.indexOf(fn);
             expect(at, fn).toBeGreaterThan(-1);
             expect(ledger.slice(at, at + 140), fn).toMatch(/\{\s*if \(preview( \|\| beansMode === undefined)?\) (return;|\{ setSheetOpen\(true\); return; \})/);
@@ -109,12 +109,14 @@ describe('the preview sources', () => {
     it('the lines and the deal action sit where design §1 rows 2, 4, 7, 8 and 9 put them, each only in preview', () => {
         const post = read('app/post/[id].tsx');
         // The lines in the member's language since words S3b: the same lines, through t().
-        expect(post).toMatch(/\{beansPreview && <View style=\{\{ paddingHorizontal: 16 \}\}><LocalCommunityMark variant="line" feature="beans" text=\{t\(LOCAL_COMMUNITY_LINES\.price\)\} \/><\/View>\}/);
-        expect(post).toMatch(/\{beansPreview && <LocalCommunityMark variant="line" feature="beans" text=\{t\(LOCAL_COMMUNITY_LINES\.price\)\} \/>\}/);
-        // The price card's words are one element to a screen reader, and the line is outside that group, so VoiceOver
+        // The terms box's line and the edit form's: the same line, each only in preview (the box is left-aligned on the style
+        // box since DP3, so its line needs no inset of its own).
+        expect(post.match(/\{beansPreview && <LocalCommunityMark variant="line" feature="beans" text=\{t\(LOCAL_COMMUNITY_LINES\.price\)\} \/>\}/g)).toHaveLength(2);
+        // The terms box's words are one element to a screen reader, and the line is outside that group, so VoiceOver
         // reads it and reaches it as a button (review of #1852, finding 8); the note says "in a local community" only in
-        // preview (finding 7).
-        expect(post).toMatch(/<View style=\{styles\.priceCard\} testID="no-beans-terms">\s*<View [^>]*accessible accessibilityLabel=\{t\('\{terms\}\. \{note\}', \{ terms: t\(NO_BEANS_TERMS\.value\), note: noBeansTermsNote\(beansPreview\) \}\)\}>(?:(?!<View)[\s\S])*?<\/View>\s*\{beansPreview && <View style=\{\{ paddingHorizontal: 16 \}\}><LocalCommunityMark variant="line"/);
+        // preview (finding 7). Between the two, only the note's "More" (DP3: the note clamps to three lines), itself outside the
+        // group so it can be reached.
+        expect(post).toMatch(/<View style=\{\[shell\.pageBox, styles\.termsBox\]\} testID="no-beans-terms">\s*<View [^>]*accessible accessibilityLabel=\{t\('\{terms\}\. \{note\}', \{ terms: t\(NO_BEANS_TERMS\.value\), note: noBeansTermsNote\(beansPreview\) \}\)\}>(?:(?!<View)[\s\S])*?<\/View>\s*(?:\{\/\*[^*]*\*\/\}\s*\{termsNoteClamped && \(\s*<Pressable (?:(?!<View)[\s\S])*?testID="no-beans-terms-more">(?:(?!<View)[\s\S])*?<\/Pressable>\s*\)\}\s*)?\{beansPreview && <LocalCommunityMark variant="line"/);
         expect(post).not.toMatch(/\{NO_BEANS_TERMS\.note\}/);
         expect(post).toMatch(/escrowPreview && \(\s*<View style=\{styles\.otherPostActions\}>\s*<LocalCommunityMark variant="action" feature="escrow" label=\{t\(LOCAL_COMMUNITY_LINES\.dealAction\)/);
         // The line in the member's language since words S3b: the same line, through t().

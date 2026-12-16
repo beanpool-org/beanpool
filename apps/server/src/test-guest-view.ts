@@ -105,6 +105,7 @@ import { spawn, type ChildProcess } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import WebSocket from 'ws';
 import { haversineKm } from '@beanpool/engine';
+import { signRequest, signSocket, socketBinding, SIGNED_FOR_HEADER, signedForHost, offlineTicket } from './signed-request-test-helper.js';
 
 const MODE = `[${COMBO}]`;
 let run = 0, passed = 0;
@@ -212,7 +213,8 @@ async function call(method: Method, id: Id | null, urlPath: string, body?: unkno
         const ts = Date.now();
         const nonce = crypto.randomBytes(16).toString('hex');
         headers['X-Public-Key'] = id.pk;
-        headers['X-Signature'] = crypto.sign(null, Buffer.from(`${method}\n${urlPath.split('?')[0]}\n${ts}\n${nonce}\n${raw}`), id.priv).toString('base64');
+        headers['X-Signature'] = signRequest(id.priv, { method, path: urlPath.split('?')[0], timestamp: ts, nonce, body: raw });
+        headers[SIGNED_FOR_HEADER] = signedForHost();
         headers['X-Timestamp'] = String(ts);
         headers['X-Nonce'] = nonce;
     }
@@ -227,8 +229,8 @@ async function call(method: Method, id: Id | null, urlPath: string, body?: unkno
 function signedWsQuery(id: Id): string {
     const ts = Date.now();
     const nonce = crypto.randomBytes(16).toString('hex');
-    const sig = crypto.sign(null, Buffer.from(`WS\n/ws\n${ts}\n${nonce}\n`), id.priv).toString('base64');
-    return `pubkey=${id.pk}&ts=${ts}&nonce=${nonce}&sig=${encodeURIComponent(sig)}`;
+    const sig = signSocket(id.priv, ts, nonce);
+    return `pubkey=${id.pk}&ts=${ts}&nonce=${nonce}&sig=${encodeURIComponent(sig)}&${socketBinding()}`;
 }
 function openSocket(url: string): Promise<{ ws: WebSocket; raw: string[] }> {
     return new Promise((resolve, reject) => {
@@ -309,6 +311,9 @@ async function main(): Promise<void> {
 
     await initTls();
     initStateEngine();
+    // The AI-assistant door is OFF unless an owner turns it on (risk 3, 18 Nov): the sweep opens it, so its routes are swept
+    // as a guest finds them on a node whose owners allowed assistants (the larger surface).
+    (await import('./config/local-config.js')).updateLocalConfig({ aiAssistantsAllowed: true });
     const port = await https.startHttpsServer(0);
     BASE = `https://localhost:${port}`;
     // This suite reads the whole directory as a member, to compare what a member and a guest get of the people. Where `openMembership` is on (the global node's default) those reads are refused, which
@@ -322,7 +327,7 @@ async function main(): Promise<void> {
                     VALUES (?, ?, ?, ?, 'seed', ?)`)
             .run(id.pk, callsign, status, new Date(Date.now() - 60 * 86_400_000).toISOString(), `INV-${callsign.toUpperCase()}`);
         setMemberPhoto(db, id.pk, TINY_PNG);
-        db.prepare('INSERT OR IGNORE INTO accounts (public_key, balance, last_demurrage_epoch) VALUES (?, 0, 0)').run(id.pk);
+        db.prepare('INSERT OR IGNORE INTO accounts (public_key, balance_c, last_demurrage_epoch) VALUES (?, 0, 0)').run(id.pk);
         return id;
     };
     const alice = member('SentinelAlice');
@@ -390,10 +395,11 @@ async function main(): Promise<void> {
     db.prepare('UPDATE members SET paused_by = ?, wind_up_initiated_by = ? WHERE public_key = ?').run(alice.pk, bob.pk, enterprise);
     // Bob backs it. A pledge is ledger history, which keeps the money switches on (node-profile lockToLedger), so only
     // where they are on already: the global node as it ships stays as it ships.
-    if (MONEY_ON) db.prepare("INSERT INTO enterprise_pledges (id, keeper, enterprise, amount) VALUES ('pledge-sentinel', ?, ?, 5)").run(bob.pk, enterprise);
+    // Every figure whole hundredths (a pledge of 5 Beans, a goal of 100, a project asking 50).
+    if (MONEY_ON) db.prepare("INSERT INTO enterprise_pledges (id, keeper, enterprise, amount_c) VALUES ('pledge-sentinel', ?, ?, 500)").run(bob.pk, enterprise);
     const crowdfund = newId().pk;
-    createCrowdfundProject(crowdfund, bob.pk, 'Sentinel roof fund', 'Sentinel roof for the hall', [TINY_PNG], 100, null);
-    const commonsProject = se.createProject(alice.pk, 'Sentinel community garden', 'Sentinel beds by the hall', 50)!;
+    createCrowdfundProject(crowdfund, bob.pk, 'Sentinel roof fund', 'Sentinel roof for the hall', [TINY_PNG], 10000, null);
+    const commonsProject = se.createProject(alice.pk, 'Sentinel community garden', 'Sentinel beds by the hall', 5000)!;
 
     // Posts spread over the world for the precision checks (§7): the antimeridian and both poles among them, and a
     // few sharing one area. Each with a place worked out to 7 decimals.
@@ -419,7 +425,7 @@ async function main(): Promise<void> {
     for (const p of [bobOffer, hiddenPost]) inShop.run(bobShop, p.id);
     db.prepare("UPDATE posts SET shop_id = ? WHERE author_pubkey = ? AND category = 'grid' AND rowid % 2 = 0").run(gridShop, grid.pk);
     writeDirectoryRows(COMMUNITIES.map(c => ({ key: c.key, name: c.name, url: `https://${c.key}.example`, lat: c.lat, lng: c.lng, radiusKm: c.radiusKm,
-        memberCount: 5, contactEmail: null, contactPhone: null, registryUpdatedAt: now, promise: null, acceptingKnocks: null, closingOn: null })), now);
+        memberCount: 5, contactEmail: null, contactPhone: null, registryUpdatedAt: now, promise: null, acceptingKnocks: null, closingOn: null, listingsFromHere: true })), now);
 
     /** Every post's place, from the database itself. */
     const truth = new Map((db.prepare('SELECT id, lat, lng FROM posts').all() as Array<{ id: string; lat: number | null; lng: number | null }>)
@@ -482,9 +488,6 @@ async function main(): Promise<void> {
         { path: `/api/treasury/${enterprise}` },
         { path: `/api/enterprise/${enterprise}` },
         { path: '/api/commons/decisions/dec-sentinel' },
-        { path: '/api/recovery/lookup/sentinel' },
-        // The exact name: the lookup names who was asked for, by the name typed and the key recovery may need.
-        { path: '/api/recovery/lookup/SentinelAlice', echoes: ['SentinelAlice', alice.pk] },
         { path: `/api/marketplace/posts/${offer.id}/photos/0` },
         { path: '/api/messages/msg-sentinel/attachment' },
         { path: '/api/pulse/items/item_sentinel/thumbnail' },
@@ -495,6 +498,10 @@ async function main(): Promise<void> {
         { path: `/api/shops/${aliceShop}` },
         // A shop's banner, without the key only a member's shop read hands out: 404 to anyone (routes/shops.ts).
         { path: `/api/shops/${aliceShop}/photo` },
+        // The public forum (slice F7): a section, a topic and a post's photo by id; none here is public, so each is 404.
+        { path: '/api/forum/public/sections/fs-sentinel' },
+        { path: '/api/forum/public/topics/ft-sentinel' },
+        { path: '/api/forum/photos/fp-sentinel/0' },
     ];
     for (const re of PATTERNS ?? []) {
         assert(patternExamples.some(e => re.test(e.path.split('?')[0])),
@@ -525,8 +532,7 @@ async function main(): Promise<void> {
         // tree's branch is a fixed placeholder (state-engine getCommunityHealth), never a member.
         (route === '/api/node/info' && /^\$\.peerNodes\[\d+\]\.callsign$/.test(p))
         || (route.startsWith('/api/members/callsign-available/') && p === '$.callsign')
-        || (route === '/api/community/health' && p === '$.tree.widestBranch.callsign')
-        || (route === '/api/recovery/lookup/SentinelAlice' && /^\$\[0\]\.(publicKey|callsign)$/.test(p));
+        || (route === '/api/community/health' && p === '$.tree.widestBranch.callsign');
     for (const [who, id] of guests) {
         const failures: string[] = [];
         const persons: string[] = [];
@@ -717,7 +723,7 @@ async function main(): Promise<void> {
         const probe = await call('GET', id, `/api/community/membership/${alice.pk}`);
         assert(probe.status === (id ? 403 : 401) && !('isMember' in (probe.body ?? {})) && !probe.text.includes('SentinelAlice'),
             `${who}: the membership probe is refused, and says nothing of Alice's key (got ${probe.status} ${JSON.stringify(probe.body)})`);
-        for (const p of ['/api/commons/decisions', '/api/commons/decisions/dec-sentinel', '/api/commons/balance', '/api/pulse/feed', '/api/pulse/daily']) {
+        for (const p of ['/api/commons/decisions', '/api/commons/decisions/dec-sentinel', '/api/commons/balance', '/api/pulse/feed']) {
             const gated = await call('GET', id, p);
             assert(gated.status === (id ? 403 : 401), `${who}: ${p} is for members only (got ${gated.status})`);
             // The router answers a path with one trailing slash as the path itself, so the gate must hold there too.
@@ -727,7 +733,7 @@ async function main(): Promise<void> {
     }
     await prunedRefused('the listings in every shape, the membership probe and the members-only reads', [
         `${POSTS}?${ALL_TYPES}`, `${POSTS}?${ALL_TYPES}&sync=true`, `${POSTS}?author=${alice.pk}`, `/api/community/membership/${alice.pk}`,
-        `/api/community/membership/${pruned.pk}`, '/api/commons/decisions', '/api/commons/balance', '/api/pulse/feed', '/api/pulse/daily',
+        `/api/community/membership/${pruned.pk}`, '/api/commons/decisions', '/api/commons/balance', '/api/pulse/feed',
     ]);
     {
         const own = await call('GET', alice, `/api/community/membership/${alice.pk}`);
@@ -735,7 +741,7 @@ async function main(): Promise<void> {
         const other = await call('GET', bob, `/api/community/membership/${alice.pk}`);
         assert(other.status === 403 && !('isMember' in (other.body ?? {})) && !other.text.includes('SentinelAlice'),
             `signed by another member, it is refused and names nobody either (got ${other.status} ${other.text.slice(0, 80)})`);
-        for (const p of ['/api/commons/decisions', '/api/commons/decisions/dec-sentinel', '/api/commons/balance', '/api/pulse/feed', '/api/pulse/daily']) {
+        for (const p of ['/api/commons/decisions', '/api/commons/decisions/dec-sentinel', '/api/commons/balance', '/api/pulse/feed']) {
             const r = await call('GET', bob, p);
             assert(r.status === 200, `a member reads ${p} (got ${r.status})`);
             const slashed = await call('GET', bob, `${p}/`);
@@ -995,15 +1001,12 @@ async function main(): Promise<void> {
         const guestPosts = await call('GET', null, `${POSTS}?${ALL_TYPES}`);
         assert((guestPosts.body as any[]).every(p => p.authorAvatarUrl === null) && !guestPosts.text.includes('k='),
             "a guest's carry no face at all");
-        // The recovery lookup: a stranger there can't list members by typing a letter, or see their faces.
-        for (const [q, want] of [['sentinel', 0], ['S', 0], ['SentinelAl', 0], ['SentinelAlice', 1], ['sentinelalice', 1], [' SENTINELALICE ', 1]] as const) {
+        // The recovery lookup by name is gone (S3: a restore finds its account from a verified sign-in): a stranger typing a
+        // letter, a prefix or the whole name there gets 404 and its sentence, and no name, key or face.
+        for (const q of ['sentinel', 'S', 'SentinelAl', 'SentinelAlice', 'sentinelalice', ' SENTINELALICE ']) {
             const r = await call('GET', null, `/api/recovery/lookup/${encodeURIComponent(q)}`);
-            const found = Array.isArray(r.body) ? r.body : [];
-            assert(r.status === 200 && found.length === want, `the recovery lookup for "${q}" finds ${want} (got ${r.status} ${found.length})`);
-            if (want) {
-                assert(found[0].publicKey === alice.pk && found[0].callsign === 'SentinelAlice' && found[0].avatarUrl === null && found[0].joinedAt === null
-                    && found[0].canRecoverBySso === true, `the exact match names her by the name typed and her key, with no photo or join date (${JSON.stringify(found[0])})`);
-            }
+            assert(r.status === 404 && r.body?.code === 'no_restore_by_name' && leaks(r.text).length === 0 && !r.text.includes('/api/avatar/'),
+                `the deleted recovery lookup for "${q}" answers 404 and names nobody (got ${r.status} ${r.text.slice(0, 90)})`);
         }
     }
 
@@ -1066,8 +1069,8 @@ async function main(): Promise<void> {
             return realSetTimeout(fn, tarpit ? 0 : ms, ...args);
         }) as unknown as typeof setTimeout;
         try {
-        // Bob brought Alice in and vouches for her as an elder, and they are friends: her trust profile names him, with his face.
-        db.prepare('UPDATE members SET invited_by = ?, elder_vouched_by = ? WHERE public_key = ?').run(bob.pk, bob.pk, alice.pk);
+        // Bob brought Alice in, and they are friends: her trust profile names him, with his face.
+        db.prepare('UPDATE members SET invited_by = ? WHERE public_key = ?').run(bob.pk, alice.pk);
         db.prepare('INSERT OR IGNORE INTO friends (owner_pubkey, friend_pubkey) VALUES (?, ?), (?, ?)').run(alice.pk, bob.pk, bob.pk, alice.pk);
         // What a pruned account still holds, since pruning leaves its rows: it convenes a group Alice is in, and it is in a
         // DM with Alice, who reacted to its messages and wrote one of her own there.
@@ -1098,8 +1101,8 @@ async function main(): Promise<void> {
             ['mt-pruned-pending', bobOffer.id, pruned.pk, bob.pk, 'pending'],     // it is buying from Bob
             ['mt-pruned-done', trade.id, pruned.pk, alice.pk, 'completed'],       // it bought from Alice
         ]) {
-            db.prepare(`INSERT INTO marketplace_transactions (id, post_id, buyer_pubkey, seller_pubkey, credits, status, created_at)
-                        VALUES (?, ?, ?, ?, 1, ?, ?)`).run(id, postId, buyer, seller, status, new Date().toISOString());
+            db.prepare(`INSERT INTO marketplace_transactions (id, post_id, buyer_pubkey, seller_pubkey, amount_c, status, created_at)
+                        VALUES (?, ?, ?, ?, 100, ?, ?)`).run(id, postId, buyer, seller, status, new Date().toISOString());
         }
         const tradeStatuses = () => (db.prepare("SELECT id, status FROM marketplace_transactions WHERE id LIKE 'mt-pruned-%' ORDER BY id").all() as { id: string; status: string }[])
             .map(r => `${r.id}=${r.status}`).join(' ');
@@ -1112,15 +1115,13 @@ async function main(): Promise<void> {
         const invitesForTheCard = process.env.NODE_PROFILE === 'global';
         if (invitesForTheCard) db.prepare('INSERT OR REPLACE INTO node_config (key, value) VALUES (?, ?)').run('nodeProfile.invites', 'true');
         const code = se.generateInvite(bob.pk)!.code;
-        const ticketPayload = JSON.stringify({ i: bob.pk, t: Date.now() });
-        const ticketB64 = Buffer.from(JSON.stringify({ p: ticketPayload, s: crypto.sign(null, Buffer.from(ticketPayload), bob.priv).toString('base64') })).toString('base64');
+        const ticketB64 = offlineTicket(bob.priv, bob.pk);
         const noPerson = (r: Res, sent: string[] = []) => !leaks(r.text, sent).length && !r.text.includes('/api/avatar/') && !KEYED_FACE.test(r.text);
 
-        // 11a. The review's walk: a name typed at the recovery lookup gives a key, as designed; that key opens nothing more.
+        // 11a. The review's walk: a member's key, however a stranger came by it (the recovery lookup by name gave one out for a
+        // typed name until S3 deleted it), opens nothing more.
         {
-            const typed = await call('GET', null, '/api/recovery/lookup/SentinelAlice');
-            const key = typed.body?.[0]?.publicKey as string | undefined;
-            assert(typed.status === 200 && key === alice.pk, `the exact recovery lookup gives Alice's key, as designed (${typed.status})`);
+            const key = alice.pk;
             assert((await call('GET', null, `/api/avatar/${key}?size=thumb`)).status === 404, 'her face by that key alone is 404');
             const walk: Array<[string, Id | null, number]> = [['unsigned', null, 401], ['a non-member signer', newId(), 403], ['a pruned account', pruned, 403]];
             for (const [who, id, want] of walk) {
@@ -1132,7 +1133,7 @@ async function main(): Promise<void> {
             }
             const m = await call('POST', grid, '/api/trust/profile', { targetPubkey: alice.pk });
             const face = m.body?.vouchedInBy?.avatarUrl as string | undefined;
-            assert(m.status === 200 && m.body?.callsign === 'SentinelAlice' && m.body?.vouchedInBy?.publicKey === bob.pk && m.body?.elderVouch?.publicKey === bob.pk
+            assert(m.status === 200 && m.body?.callsign === 'SentinelAlice' && m.body?.vouchedInBy?.publicKey === bob.pk
                 && !!face && KEYED_FACE.test(face) && (await call('GET', null, face)).status === 200,
                 `a member reads it as before: her name, and Bob who brought her in, with a face that opens (${m.status})`);
         }
@@ -1185,11 +1186,17 @@ async function main(): Promise<void> {
         const BAIT: Record<string, unknown> = {
             targetPubkey: alice.pk, friendPubkey: alice.pk, memberPubkey: alice.pk, toPubkey: alice.pk, to: alice.pk, candidate: alice.pk,
             id: offer.id, postId: offer.id, groupId: club.id, conversationId: 'conv-sentinel', messageId: 'msg-sentinel', decisionId: 'dec-sentinel',
-            projectId: crowdfund, treasury: enterprise, channelId: 'chan-sentinel', itemId: 'item_sentinel', amount: 1,
+            // A money figure as every money route takes one: whole hundredths, `amount_c` (1 Bean), so a write gets past the
+            // body check to the data it could hand back.
+            projectId: crowdfund, treasury: enterprise, channelId: 'chan-sentinel', itemId: 'item_sentinel', amount_c: 100,
         };
         /** A write's own body, in place of BAIT, where BAIT won't reach the part of it that could hand back a person. */
         const BODIES: Record<string, Record<string, unknown>> = {
             'POST /api/trust/profile': { targetPubkey: alice.pk },
+            // A member's own switch: past the body check to the member check.
+            'PUT /api/profile/privacy': { inviterShown: false },
+            // A find with a provider it verifies: past the provider check to the sign-in, which names the accounts it protects.
+            'POST /api/recovery/find': { provider: 'google', idToken: 'sentinel', nonce: 'sentinel' },
             // An assistant's call for the reports, which name members, and the owner switch turned off.
             'POST /mcp': { jsonrpc: '2.0', id: 1, method: 'tools/call', params: { name: 'reports_list', arguments: {} } },
             'POST /api/local/admin/agent/switch': { allowed: false },
@@ -1209,7 +1216,7 @@ async function main(): Promise<void> {
                 disclosure: { epoch: 1, mk: Buffer.alloc(32, 7).toString('base64') } },
             // A line of the pruned account's DM, reported with a disclosure of the right shape: past the body checks to who may read it.
             'POST /api/messages/report': { messageId: '6f1c2d3e-4b5a-4c6d-8e7f-0a1b2c3d4e5f', reason: 'Sentinel check',
-                disclosure: { v: 1, ciphertext: 'c2VudGluZWw=', nonce: 'x25519-xc20p-v2:AAAA', conversationId: 'sentinel', lineSig: null, words: 'Sentinel' } },
+                disclosure: { v: 1, ciphertext: 'c2VudGluZWw=', nonce: 'x25519-xc20p-v2:AAAA', conversationId: 'sentinel', words: 'Sentinel' } },
             // The pruned convenor: inviting Grid, changing Alice's role, renaming the group.
             'POST /api/groups/:id/members': { targetPubkey: grid.pk },
             'PATCH /api/groups/:id/members/:pubkey': { role: 'member' },
@@ -1236,6 +1243,11 @@ async function main(): Promise<void> {
             // Asking to join (G6), past the body checks to the knock itself, where knocks are on: its answer is the signer's own.
             'POST /api/join/knock': { callsign: 'Sentinel knocker', message: 'Sentinel knock, asking to join' },
             'POST /api/join/knock/cancel': {},
+            // "Tell me when they answer" (web push W1), past the shape checks to who may subscribe: a browser's real keys.
+            'POST /api/web-push': { subscription: { endpoint: 'https://fcm.googleapis.com/fcm/send/sentinel',
+                keys: { p256dh: (() => { const e = crypto.createECDH('prime256v1'); e.generateKeys(); return e.getPublicKey().toString('base64url'); })(),
+                    auth: crypto.randomBytes(16).toString('base64url') } } },
+            'DELETE /api/web-push': { subId: '0'.repeat(64) },
             // Claiming the node for Alice's key with a wrong code and no signature of hers: past the shape checks.
             'POST /api/local/claim': { publicKey: alice.pk, callsign: 'Sentinel claimer', code: 'claim-0000-0000-0000-0000', codeId: '00000000',
                 signedFor: 'localhost', signature: 'AAAA' },
@@ -1243,29 +1255,33 @@ async function main(): Promise<void> {
             'POST /api/local/admin/auth/pairing/:id/confirm': { code: '00' },
             // The known floor: raising Alice's own to the cap, and turning the dial on with the cap at its most under How this
             // community works (the exception an owner's or an admin's, the dial an owner's).
-            'POST /api/local/admin/known-floor/exception': { memberPubkey: alice.pk, amount: 5000 },
-            'POST /api/local/admin/community-shape': { changes: { knownFloor: { on: true, floor: 5000, cap: 5000 }, join: 'members' } },
+            'POST /api/local/admin/known-floor/exception': { memberPubkey: alice.pk, amount_c: 500000 },
+            'POST /api/local/admin/community-shape': { changes: { knownFloor: { on: true, floor_c: 500000, cap_c: 500000 }, join: 'members' } },
+            // Advice to the owners about a Core setting (an owner's or an admin's): past the shape checks, it would leave a log line.
+            'POST /api/local/admin/community-shape/advice': { setting: 'beans', advice: 'Sentinel advice' },
             // Debts and a second chance: paying the Commons Beans it holds, and an admin's settle and work-off (admins only).
-            'POST /api/commons/pay': { amount: 1 },
+            'POST /api/commons/pay': { amount_c: 100 },
             'POST /api/names/debts/:id/settle': { transactionId: 'sentinel-payment' },
             'POST /api/names/debts/:id/work-off': { memberPubkey: alice.pk },
             // The Community health panel: the owner's two lines.
             'POST /api/names/health/settings': { debtLinePct: 90, quietDays: 30 },
             'POST /api/local/admin/community-health': { debtLinePct: 90 },
             'POST /api/local/admin/start-community-url': { url: 'https://start.example.org/how' },
+            // The welcome for new members (owner only): past the body checks to the write.
+            'POST /api/local/admin/community-welcome': { welcome: 'Sentinel welcome for new members' },
             // The listing promise's ticks and closing day (owner only): past the body checks to the write.
             'POST /api/local/admin/directory/promise': { reports: true, notice: true, closingOn: null },
             // An enterprise's keepers' vote: paying Alice out of the enterprise, and a yes on a vote.
             'POST /api/enterprise/:treasury/decisions': { title: 'Sentinel pay-out', description: 'A sentinel pay-out to Alice.', effect: 'pay_out',
-                params: { to: alice.pk, amount: 1 } },
+                params: { to: alice.pk, amount_c: 100 } },
             'POST /api/enterprise/:treasury/decisions/:id/vote': { support: true },
+            // A removal juror's answer to their seat (slice J2b): past the body check to who may answer.
+            'POST /api/commons/decisions/:id/jury/answer': { answer: 'step_aside' },
             // A chat group's vote: removing Alice from the group, and a yes on a vote.
             'POST /api/groups/:id/decisions': { title: 'Sentinel removal', description: 'A sentinel removal of Alice.', effect: 'remove_group_member',
                 subject: alice.pk },
             'POST /api/groups/:id/decisions/:decisionId/vote': { support: true },
         };
-        /** What a read answers by design with more than was asked: the exact recovery match names its key (section 9). */
-        const ECHOES: Record<string, string[]> = { 'GET /api/recovery/lookup/:callsign': [alice.pk] };
         /** A read's query, for every GET: each parameter a read names someone by, naming Alice. */
         const BAIT_QUERY = `member=${alice.pk}&publicKey=${alice.pk}&pubkey=${alice.pk}&targetPubkey=${alice.pk}`;
         /** Every route this node serves. A route not listed here fails below: list it, with a body in BODIES if BAIT won't reach its data. */
@@ -1281,6 +1297,7 @@ async function main(): Promise<void> {
             'GET /api/blocks', 'POST /api/blocks', 'POST /api/blocks/clear', 'POST /api/blocks/remove',
             'POST /api/channels/mine', 'GET /api/channels/options',
             'GET /api/commons/balance', 'GET /api/commons/decisions', 'POST /api/commons/decisions', 'GET /api/commons/decisions/:id',
+            'GET /api/commons/decisions/:id/jury', 'POST /api/commons/decisions/:id/jury/answer',
             'POST /api/commons/decisions/:id/vote', 'POST /api/commons/decisions/:id/reply', 'POST /api/commons/decisions/:id/report',
             'GET /api/commons/projects', 'POST /api/commons/projects', 'POST /api/commons/projects/delete',
             'POST /api/commons/projects/update', 'POST /api/commons/pay', 'GET /api/commons/repayment',
@@ -1325,37 +1342,73 @@ async function main(): Promise<void> {
             'POST /api/groups/:id/chat/message', 'POST /api/groups/:id/chat/remove', 'POST /api/groups/:id/chat/report', 'POST /api/groups/:id/join',
             'GET /api/groups/:id/keys', 'GET /api/groups/:id/keys/:epoch/wraps', 'GET /api/groups/:id/keys/former', 'GET /api/groups/:id/keys/missing', 'POST /api/groups/:id/keys/epoch',
             'POST /api/groups/:id/keys/:epoch/reject', 'POST /api/groups/:id/keys/wrap', 'POST /api/groups/:id/lead',
-            'GET /api/groups/:id/members', 'POST /api/groups/:id/members', 'DELETE /api/groups/:id/members/:pubkey',
+            'GET /api/groups/:id/members', 'GET /api/groups/:id/invitations', 'DELETE /api/groups/:id/invitations/:pubkey', 'POST /api/groups/:id/members', 'DELETE /api/groups/:id/members/:pubkey',
             'PATCH /api/groups/:id/members/:pubkey', 'GET /api/groups/:id/picture', 'DELETE /api/groups/:id/posts/:postId', 'GET /api/groups/:id/succession',
+            // Guests from other communities in a group's chat (engine/group-guests.ts, G1): its active members only.
+            'GET /api/groups/:id/guests', 'POST /api/groups/:id/guests', 'DELETE /api/groups/:id/guests/:key',
             'POST /api/groups/:id/succession/:proposalId/vote', 'POST /api/groups/:id/succession/propose',
             // A chat group's votes (routes/group-decisions.ts): its members see them, everyone else 404.
             'GET /api/groups/:id/decisions', 'POST /api/groups/:id/decisions', 'GET /api/groups/:id/decisions/:decisionId',
             'POST /api/groups/:id/decisions/:decisionId/vote',
             'GET /api/home',
-            'GET /api/invite/check', 'POST /api/invite/generate', 'GET /api/invite/mine/:publicKey', 'POST /api/invite/redeem',
+            'GET /api/invite/check', 'POST /api/invite/generate', 'GET /api/invite/mine/:publicKey', 'DELETE /api/invite/:code', 'POST /api/invite/redeem',
             'POST /api/invite/redeem-offline', 'GET /api/invite/tree',
             'POST /api/join', 'POST /api/join/knock', 'POST /api/join/knock/cancel',
             'GET /api/join/knock/status', 'GET /api/join/knocks', 'POST /api/join/knocks/:id/approve', 'POST /api/join/knocks/:id/decline',
+            'GET /api/web-push/key', 'POST /api/web-push', 'DELETE /api/web-push',
+            'POST /api/invite/asks', 'GET /api/invite/asks', 'GET /api/invite/asks/mine', 'POST /api/invite/asks/:id/withdraw', 'POST /api/invite/asks/:id/send', 'POST /api/invite/asks/:id/no',
+            // Local knowledge, read in Learn (routes/knowledge.ts): a member's reads, an owner's or admin's writes, all signed.
+            'GET /api/knowledge/front', 'POST /api/knowledge/posts', 'POST /api/knowledge/posts/:id/edit', 'POST /api/knowledge/posts/:id/checked',
+            'POST /api/knowledge/posts/:id/outdated', 'POST /api/knowledge/posts/:id/outdated/clear', 'POST /api/knowledge/posts/:id/take-down',
+            // Its waiting list (slice K3): a member's suggestion, their own, taking one back; an owner's or admin's To check.
+            'POST /api/knowledge/drafts', 'GET /api/knowledge/drafts/mine', 'POST /api/knowledge/drafts/:id/withdraw', 'GET /api/knowledge/drafts',
+            'GET /api/knowledge/drafts/:id', 'POST /api/knowledge/drafts/:id/approve', 'POST /api/knowledge/drafts/:id/no',
+            // "This helped" (slice K5): a member's tap on a page, signed.
+            'POST /api/knowledge/posts/:id/helped',
+            // The forum (routes/forum.ts, slice F1): members' reads and writes, all signed; the public pages are slice F7's.
+            'GET /api/free-tags',
+            'GET /api/forum', 'GET /api/forum/topics', 'GET /api/forum/topics/:id', 'GET /api/forum/posts/:id/photos/:n', 'POST /api/forum/told',
+            'POST /api/forum/topics', 'POST /api/forum/topics/:id/replies', 'POST /api/forum/topics/:id/close', 'POST /api/forum/topics/:id/pin',
+            'POST /api/forum/topics/:id/move', 'POST /api/forum/posts/:id/edit', 'POST /api/forum/posts/:id/remove', 'POST /api/forum/sections',
+            'POST /api/forum/sections/:id/edit',
+            // First looks (slice F2): the moderators' list, the writer's own, a waiting topic's photo, OK, No, withdraw; all signed.
+            'GET /api/forum/first-looks', 'GET /api/forum/first-looks/mine', 'GET /api/forum/first-looks/:id/photos/:n',
+            'POST /api/forum/first-looks/:id/ok', 'POST /api/forum/first-looks/:id/no', 'POST /api/forum/first-looks/:id/withdraw',
+            // Notices (slice F5): a topic's bell (follow, mute, neither) and how far its reader read; both signed.
+            'POST /api/forum/topics/:id/follow', 'POST /api/forum/topics/:id/read',
+            // Search (slice F6): a member's, signed, counted against their day's searches.
+            'GET /api/forum/search',
+            // A poll in a topic and the Decision chip (slice F8).
+            'POST /api/forum/topics/:id/poll', 'POST /api/forum/topics/:id/decision',
+            // Links (slice F9): a topic's writer links a group, a listing, an event or a Learn page; the topics that link one thing.
+            'POST /api/forum/topics/:id/links', 'GET /api/forum/linked', 'POST /api/forum/posts/:id/learn-ask',
+            // The community label (slice F10, routes/membership-note.ts): a member's note from their own community, and what they
+            // show on a public forum; all signed, the member the signer.
+            'GET /api/membership/note', 'GET /api/forum/label', 'POST /api/forum/label',
+            // Forum posts on an Ask to join (slice F11, routes/forum-ask-posts.ts): a member's own public posts and their secret,
+            // signed, the member the signer; 404 wherever the forum is not public.
+            'GET /api/forum/ask-posts',
+            // The worldwide forum for anyone on the web (slice F7, routes/forum-public.ts): its public JSON, a public post's photo,
+            // the plain pages, the sitemap and robots.txt; 404 wherever the forum is not public.
+            'GET /api/forum/public', 'GET /api/forum/public/sections/:id', 'GET /api/forum/public/topics/:id', 'GET /api/forum/photos/:postId/:n',
+            'GET /forum', 'GET /forum/s/:id', 'GET /forum/t/:id', 'GET /forum/sitemap.xml', 'GET /robots.txt',
             'POST /api/join/link', 'POST /api/join/link/sso-nonce', 'POST /api/join/sso-nonce', 'POST /api/join/work',
             'GET /api/ledger/balance/:publicKey', 'GET /api/ledger/export', 'GET /api/ledger/transactions', 'POST /api/ledger/transfer',
             'GET /api/local/claim', 'POST /api/local/claim',
-            'POST /api/local/admin/2fa/backup-codes', 'POST /api/local/admin/2fa/disable', 'POST /api/local/admin/2fa/setup', 'GET /api/local/admin/2fa/status',
-            'POST /api/local/admin/2fa/verify', 'POST /api/local/admin/announcements',
-            'GET /api/local/admin/app-addresses', 'POST /api/local/admin/app-addresses/check', 'POST /api/local/admin/app-addresses/confirm', 'POST /api/local/admin/app-addresses/remove',
+            'POST /api/local/admin/announcements',
+            'GET /api/local/admin/app-addresses', 'POST /api/local/admin/app-addresses/check', 'POST /api/local/admin/app-addresses/confirm', 'POST /api/local/admin/app-addresses/remove', 'POST /api/local/admin/app-addresses/main', 'POST /api/local/admin/app-addresses/spares',
             'GET /api/local/admin/app-versions',
-            'POST /api/local/admin/auth/break-glass-mode',
-            'GET /api/local/admin/auth/break-glass-status', 'POST /api/local/admin/auth/break-glass/enrol', 'POST /api/local/admin/auth/break-glass/issue',
-            'GET /api/local/admin/auth/break-glass/status', 'POST /api/local/admin/auth/challenge', 'GET /api/local/admin/auth/challenge/:challengeId',
+            'POST /api/local/admin/auth/break-glass/enrol', 'POST /api/local/admin/auth/break-glass/issue',
+            'POST /api/local/admin/auth/challenge', 'GET /api/local/admin/auth/challenge/:challengeId',
             'POST /api/local/admin/auth/enrol', 'POST /api/local/admin/auth/exchange', 'POST /api/local/admin/auth/logout',
             'POST /api/local/admin/auth/pairing', 'GET /api/local/admin/auth/pairing/:id', 'POST /api/local/admin/auth/pairing/:id/approve',
-            'POST /api/local/admin/auth/pairing/:id/confirm', 'POST /api/local/admin/auth/pairing/:id/decline', 'POST /api/local/admin/auth/pairing/:id/wait', 'POST /api/local/admin/auth/password',
-            'GET /api/local/admin/auth/password-retirement', 'POST /api/local/admin/auth/retire-password',
+            'POST /api/local/admin/auth/pairing/:id/confirm', 'POST /api/local/admin/auth/pairing/:id/decline', 'POST /api/local/admin/auth/pairing/:id/wait',
             'POST /api/local/admin/auth/revoke-all',
             'GET /api/local/admin/auth/session', 'POST /api/local/admin/auth/verify-challenge', 'POST /api/local/admin/backup',
             'POST /api/local/admin/backup-config', 'GET /api/local/admin/backup-enroll', 'POST /api/local/admin/backup-status',
-            'POST /api/local/admin/backup/verify', 'POST /api/local/admin/branches/:pubkey/prune', 'GET /api/local/admin/bursts',
+            'POST /api/local/admin/backup/verify', 'GET /api/local/admin/branches/:pubkey/pause', 'POST /api/local/admin/branches/:pubkey/pause', 'GET /api/local/admin/branches/:pubkey/prune', 'POST /api/local/admin/branches/:pubkey/prune', 'GET /api/local/admin/bursts',
             'POST /api/local/admin/bursts/:id/undo', 'POST /api/local/admin/commons/projects',
-            'POST /api/local/admin/commons/reject', 'POST /api/local/admin/csrf-token', 'POST /api/local/admin/data', 'POST /api/local/admin/decisions',
+            'POST /api/local/admin/commons/reject', 'POST /api/local/admin/csrf-token', 'POST /api/local/admin/data', 'POST /api/local/admin/data/members', 'POST /api/local/admin/data/posts', 'POST /api/local/admin/decisions',
             'POST /api/local/admin/decisions/:id/accelerate', 'POST /api/local/admin/decisions/:id/halt', 'POST /api/local/admin/decisions/:id/hide-case',
             'POST /api/local/admin/decisions/:id/hide-reply', 'POST /api/local/admin/decisions/:id/owner-decision', 'GET /api/local/admin/diagnostics',
             'POST /api/local/admin/diagnostics', 'POST /api/local/admin/directory/push', 'GET /api/local/admin/directory/promise',
@@ -1364,8 +1417,15 @@ async function main(): Promise<void> {
             'POST /api/local/admin/alerts-summary', 'POST /api/local/admin/gateway', 'POST /api/local/admin/health', 'POST /api/local/admin/inbox', 'POST /api/local/admin/inbox/send',
             'GET /api/local/admin/knocks', 'GET /api/local/admin/known-floor', 'POST /api/local/admin/known-floor/exception',
             'GET /api/local/admin/known-floor/member/:pubkey',
-            'GET /api/local/admin/community-health', 'POST /api/local/admin/community-health', 'GET /api/local/admin/community-shape', 'POST /api/local/admin/community-shape',
+            'GET /api/local/admin/known-floor/vouchers/member/:pubkey',
+            'GET /api/local/admin/vouchers/me',
+            'GET /api/local/admin/community-health', 'POST /api/local/admin/community-health',
+            // The owners' reminder about credit waiting on a first Offer (credit unlock FO5): an owner's own key session only; no body.
+            'POST /api/local/admin/community-health/remind',
+            'GET /api/local/admin/community-shape', 'POST /api/local/admin/community-shape', 'POST /api/local/admin/community-shape/advice',
             'POST /api/local/admin/start-community-url',
+            // The welcome for new members (onboarding slice S6): an owner's or admin's read, an owner's change.
+            'GET /api/local/admin/community-welcome', 'POST /api/local/admin/community-welcome',
             'POST /api/local/admin/ledger-audit', 'POST /api/local/admin/ledger-rebaseline', 'POST /api/local/admin/logs',
             'GET /api/local/admin/members/:pubkey/burst', 'POST /api/local/admin/members/:pubkey/burst/hide',
             'POST /api/local/admin/members/:pubkey/burst/remove',
@@ -1379,13 +1439,14 @@ async function main(): Promise<void> {
             'POST /api/local/admin/alerts/acknowledge', 'POST /api/local/admin/alerts/settings', 'POST /api/local/admin/alerts/status', 'POST /api/local/admin/alerts/test',
             'GET /api/local/admin/onboarding-funnel', 'POST /api/local/admin/onboarding-funnel',
             'POST /api/local/admin/posts/:id/delete', 'POST /api/local/admin/posts/:id/restore', 'POST /api/local/admin/posts/bulk-delete',
+            'POST /api/local/admin/forum/posts/:id/restore',
             'POST /api/local/admin/public-address/claim', 'GET /api/local/admin/public-address/extra-names', 'GET /api/local/admin/public-address/logs',
             'GET /api/local/admin/public-address/notices',
             'POST /api/local/admin/public-address/offline', 'POST /api/local/admin/public-address/own', 'POST /api/local/admin/public-address/release-name', 'POST /api/local/admin/public-address/restart-tunnel', 'POST /api/local/admin/public-address/rotate', 'GET /api/local/admin/public-address/status',
             'POST /api/local/admin/public-address/update', 'GET /api/local/admin/pulse/channels', 'POST /api/local/admin/pulse/channels',
             'POST /api/local/admin/pulse/channels/remove', 'POST /api/local/admin/replication-access', 'POST /api/local/admin/replication-config/get',
             'POST /api/local/admin/replication-config/save', 'POST /api/local/admin/replication-resync', 'POST /api/local/admin/replication-token/clear',
-            'POST /api/local/admin/replication-token/generate', 'POST /api/local/admin/replication-token/mode',
+            'POST /api/local/admin/replication-token/generate',
             'POST /api/local/admin/replication-token/status', 'GET /api/local/admin/reports', 'POST /api/local/admin/reports/:id/action', 'GET /api/local/admin/reports/:id/message',
             'POST /api/local/admin/reports/:id/dismiss', 'POST /api/local/admin/restore', 'POST /api/local/admin/restore/phone/wait',
             'GET /api/local/admin/restore-points', 'POST /api/local/admin/restore-points/roll-back',
@@ -1408,27 +1469,32 @@ async function main(): Promise<void> {
             'POST /api/local/admin/treasury/:treasury/offer', 'GET /api/local/admin/treasury/:treasury/operators',
             'POST /api/local/admin/treasury/:treasury/operators', 'DELETE /api/local/admin/treasury/:treasury/operators/:pubkey',
             'GET /api/local/admin/unlock/:sessionId', 'POST /api/local/admin/unlock/:sessionId', 'POST /api/local/admin/unlock/cancel',
-            'POST /api/local/admin/users/:pubkey/elder', 'POST /api/local/admin/users/:pubkey/freeze', 'POST /api/local/admin/users/:pubkey/operator',
-            'POST /api/local/admin/users/:pubkey/prune', 'POST /api/local/admin/users/:pubkey/status', 'POST /api/local/admin/users/:pubkey/suspend',
-            'POST /api/local/admin/users/:pubkey/tier', 'POST /api/local/admin/users/:pubkey/voucher', 'GET /api/local/admin/web-visits',
+            'POST /api/local/admin/users/:pubkey/freeze', 'POST /api/local/admin/users/:pubkey/operator',
+            'POST /api/local/admin/users/:pubkey/prune', 'GET /api/local/admin/users/:pubkey/retire', 'POST /api/local/admin/users/:pubkey/retire',
+            'POST /api/local/admin/users/:pubkey/status', 'POST /api/local/admin/users/:pubkey/suspend',
+            'GET /api/local/admin/free-tags', 'POST /api/local/admin/free-tags/:key/:action',
+            'POST /api/local/admin/users/:pubkey/tier', 'POST /api/local/admin/users/:pubkey/unretire', 'GET /api/local/admin/web-visits',
             'POST /api/local/admin/ws-connections', 'POST /api/local/admin/ws-ticket',
-            'POST /api/local/change-password', 'GET /api/local/community-info', 'GET /api/local/connectors', 'POST /api/local/connectors',
+            'GET /api/local/community-info', 'GET /api/local/connectors', 'POST /api/local/connectors',
             'POST /api/local/connectors/connect', 'POST /api/local/connectors/credit-cap', 'POST /api/local/connectors/disconnect',
             'POST /api/local/connectors/remove', 'GET /api/local/dashboard', 'POST /api/local/federation/links/ceiling',
-            'GET /api/local/status', 'POST /api/local/update-identity', 'POST /api/local/verify-password',
+            'GET /api/local/status', 'POST /api/local/update-identity',
             'GET /api/map/enterprises',
-            'POST /api/marketplace/polls/close', 'POST /api/marketplace/polls/vote', 'GET /api/marketplace/posts', 'POST /api/marketplace/posts',
+            'POST /api/marketplace/polls/close', 'GET /api/marketplace/polls/next-start', 'POST /api/marketplace/polls/vote', 'GET /api/marketplace/posts', 'POST /api/marketplace/posts',
             // A post shared outside (front doors S6, routes/peek.ts): the read opens only with a ticket (test-peek-ticket).
             'GET /api/marketplace/posts/:id',
             'GET /api/marketplace/posts/:id/chat', 'POST /api/marketplace/posts/:id/chat/message', 'POST /api/marketplace/posts/:id/chat/remove',
             'POST /api/marketplace/posts/:id/close', 'GET /api/marketplace/posts/:id/other-answers', 'POST /api/marketplace/posts/:id/other-answers/:answerId/report', 'POST /api/marketplace/posts/:id/other-answers/:answerId/remove', 'GET /api/marketplace/posts/:id/photos/:orderNum', 'POST /api/marketplace/posts/:id/rsvp',
             'POST /api/marketplace/posts/:id/let-in',
             'POST /api/marketplace/posts/:id/pin', 'POST /api/marketplace/posts/:id/unpin',
-            'POST /api/marketplace/posts/:id/vote', 'POST /api/marketplace/posts/accept', 'POST /api/marketplace/posts/pause',
+            'POST /api/marketplace/posts/:id/vote', 'POST /api/marketplace/posts/accept', 'POST /api/marketplace/posts/pay-now', 'POST /api/marketplace/posts/copies/confirm', 'POST /api/marketplace/posts/pause',
             'POST /api/marketplace/posts/remove', 'POST /api/marketplace/posts/request', 'POST /api/marketplace/posts/resume', 'POST /api/marketplace/posts/takes-questions',
             'POST /api/marketplace/posts/update', 'GET /api/marketplace/transactions', 'POST /api/marketplace/transactions/approve',
             'POST /api/marketplace/transactions/cancel', 'POST /api/marketplace/transactions/cancel-request',
             'POST /api/marketplace/transactions/complete', 'POST /api/marketplace/transactions/reject',
+            'POST /api/marketplace/standing/:id/stop', 'POST /api/marketplace/standing/:id/extend',
+            'POST /api/marketplace/standing/:id/lower', 'POST /api/marketplace/standing/:id/lower/:changeId/answer',
+            'POST /api/marketplace/standing/:id/lower/:changeId/withdraw',
             'POST /api/member/channels', 'POST /api/member/channels/:id', 'POST /api/member/channels/:id/delete',
             'POST /api/member/channels/:id/disconnect-oauth', 'POST /api/member/channels/:id/verify-oauth',
             'POST /api/member/pulse/channels/:id/dismiss-nudge', 'POST /api/member/pulse/items/:id/delete', 'POST /api/member/pulse/items/:id/mute',
@@ -1440,35 +1506,62 @@ async function main(): Promise<void> {
             'GET /api/messages/conversations/:publicKey', 'POST /api/messages/delete', 'POST /api/messages/edit', 'POST /api/messages/mark-read',
             'POST /api/messages/mute', 'POST /api/messages/react', 'POST /api/messages/report', 'POST /api/messages/request', 'POST /api/messages/request/ignore-all',
             'POST /api/messages/send',
+            // A member's locked contacts list (routes/contacts.ts): the signer's own copy only.
+            'GET /api/contacts/copy', 'PUT /api/contacts/copy', 'DELETE /api/contacts/copy',
+            // A re-keyed member's old contacts list (routes/contacts.ts, contacts C6): the signer's own only.
+            'GET /api/contacts/former', 'DELETE /api/contacts/former',
             'GET /api/names/copy', 'PUT /api/names/copy', 'POST /api/names/confirmations', 'POST /api/names/confirmations/:id/revoke', 'POST /api/names/confirmations/:id/second',
             'GET /api/names/entries', 'POST /api/names/entries', 'DELETE /api/names/entries/:id', 'PUT /api/names/entries/:id',
-            'POST /api/names/entries/:id/invite', 'GET /api/names/invites',
+            'POST /api/names/entries/:id/invite', 'DELETE /api/names/entries/:id/invite', 'GET /api/names/invites',
             'POST /api/names/generations', 'GET /api/names/log', 'POST /api/names/settings', 'POST /api/names/shares', 'GET /api/names/state',
             'GET /api/names/debts', 'POST /api/names/debts/:id/settle', 'POST /api/names/debts/:id/work-off',
             'GET /api/names/health', 'GET /api/names/health/exceptions', 'GET /api/names/health/log', 'POST /api/names/health/settings',
             'POST /api/names/step-back',
+            'GET /api/names/vouchers', 'POST /api/names/vouchers', 'POST /api/names/vouchers/settings', 'GET /api/names/vouchers/:member',
+            'DELETE /api/names/vouchers/:member', 'POST /api/names/vouchers/:member/budget', 'POST /api/names/committee',
+            'POST /api/vouch', 'GET /api/vouchers/me', 'GET /api/credit/gift', 'POST /api/credit/gift',
+            'GET /api/credit/people', 'GET /api/credit/people/:member', 'GET /api/credit/looks', 'GET /api/credit/me', 'POST /api/credit/known-floor',
+            'POST /api/vouchers/ask',
             'POST /api/node-admin/break-glass', 'GET /api/node-admin/me', 'GET /api/node-admin/queue',
-            'GET /api/node/config', 'GET /api/node/identity-epoch', 'GET /api/node/info', 'POST /api/node/owner/lock-open-check',
+            'POST /api/node/check', 'GET /api/node/config', 'GET /api/node/identity-epoch', 'GET /api/node/info', 'GET /api/node/key',
+            // The community's signed address list and an address's proof (several addresses S2, routes/address-list.ts): public, nobody named.
+            'GET /api/node/addresses', 'GET /api/node/proof',
+            // The mailbox between communities (routes/relay.ts): another server's signed request, and a member's own mail.
+            'POST /api/relay/mail', 'POST /api/mail/send', 'GET /api/mail', 'GET /api/mail/blob/:itemId', 'POST /api/mail/confirm',
+            'POST /api/mail/device/forget', 'POST /api/mail/report', 'POST /api/relay/complaint',
+            // The across mute (slice S4): a member's own "no push for this key".
+            'POST /api/mail/quiet',
+            // Group guests at the guest's own community (engine/group-guest-home.ts, G1b): the host's signed notice, a member's own.
+            'POST /api/relay/group', 'GET /api/mail/group', 'POST /api/mail/group/confirm',
+            // Finding someone in another community by name (routes/find-by-name.ts, N1): a member's own, and another server's signed look-up.
+            'GET /api/find/me', 'POST /api/find/me', 'POST /api/find/name', 'POST /api/relay/find',
+            'POST /api/node/owner/lock-open-check',
             'GET /api/node/owner/words-check', 'POST /api/node/owner/words-check', 'GET /api/node/takeover-envelope/header',
-            'GET /api/me/unread', 'GET /api/notices', 'GET /api/notices/push/:id', 'POST /api/notices/seen',
-            'POST /api/pair/cancel', 'POST /api/pair/confirm', 'POST /api/pair/init', 'GET /api/pair/poll', 'POST /api/pair/transfer',
+            'POST /api/node/owner/lights-out', 'GET /api/local/admin/lights-out', 'POST /api/local/admin/lights-out',
+            'GET /api/me/unread', 'GET /api/notices', 'GET /api/notices/push', 'GET /api/notices/push/:id', 'POST /api/notices/push/seen', 'POST /api/notices/seen',
+            'POST /api/pair/cancel', 'POST /api/pair/collect', 'POST /api/pair/confirm', 'POST /api/pair/init', 'POST /api/pair/offer', 'GET /api/pair/poll',
+            'POST /api/pair/saved', 'POST /api/pair/send', 'POST /api/pair/transfer',
             'POST /api/peek', 'GET /api/peek/mine', 'POST /api/peek/stop',
             'GET /api/pricing-guide', 'POST /api/pricing-guide/admin/aggregate', 'POST /api/pricing-guide/admin/config',
             'POST /api/pricing-guide/admin/item', 'DELETE /api/pricing-guide/admin/item/:id', 'POST /api/pricing-guide/admin/pin',
             'POST /api/pricing-guide/admin/reset', 'POST /api/pricing-guide/report', 'GET /api/pricing-guide/reports',
             'POST /api/pricing-guide/reports/:id/status',
-            'GET /api/profile/:publicKey', 'POST /api/profile/unvouch', 'POST /api/profile/update', 'POST /api/profile/vouch',
-            'GET /api/pulse/daily', 'GET /api/pulse/feed', 'GET /api/pulse/items/:id/thumbnail', 'GET /api/pulse/oauth/config',
+            'GET /api/profile/:publicKey', 'POST /api/profile/update', 'GET /api/profile/privacy', 'PUT /api/profile/privacy',
+            'GET /api/pulse/feed', 'GET /api/pulse/items/:id/thumbnail', 'GET /api/pulse/oauth/config',
             'DELETE /api/push-tokens', 'POST /api/push-tokens', 'POST /api/push-tokens/leave/:publicKey',
             'POST /api/ratings', 'GET /api/ratings/:publicKey',
             'POST /api/recovery/collect', 'POST /api/recovery/collect/cancel', 'POST /api/recovery/collect/fragments',
             'POST /api/recovery/collect/hub',
             'POST /api/recovery/community-copy', 'POST /api/recovery/community-copy/half', 'POST /api/recovery/community-copy/status', 'DELETE /api/recovery/community-copy',
-            'POST /api/recovery/collect/mine', 'POST /api/recovery/collect/sso', 'POST /api/recovery/collect/sso-nonce',
-            'POST /api/recovery/collect/status', 'GET /api/recovery/lookup/:callsign', 'DELETE /api/recovery/shares',
+            'POST /api/recovery/collect/mine',
+            'POST /api/recovery/collect/status', 'DELETE /api/recovery/shares',
             'POST /api/recovery/shares/hub-fragment', 'POST /api/recovery/shares/sso', 'DELETE /api/recovery/shares/sso/:provider',
             'POST /api/recovery/shares/status', 'POST /api/recovery/sso-nonce',
+            // A restore that finds the account from the sign-in alone (routes/recovery-collect.ts, design S0).
+            'POST /api/recovery/find-nonce', 'POST /api/recovery/find',
             'POST /api/reports',
+            // Bills (routes/bills.ts): the signer's own, sent or to pay; send, pay, decline, withdraw.
+            'GET /api/bills', 'POST /api/bills', 'POST /api/bills/:id/pay', 'POST /api/bills/:id/decline', 'POST /api/bills/:id/withdraw',
             // A tool's private copy of its owner's document (routes/tools.ts): the signer's own, or a keeper's for the enterprise.
             'GET /api/tools/:tool', 'PUT /api/tools/:tool', 'DELETE /api/tools/:tool',
             // Shops (routes/shops.ts): near a place, one, its banner, the signer's own and its changes, and an enterprise's by a keeper.
@@ -1479,7 +1572,7 @@ async function main(): Promise<void> {
             'GET /api/treasuries', 'GET /api/treasuries/map', 'GET /api/treasuries/statuses',
             'POST /api/treasury', 'GET /api/treasury/:treasury', 'POST /api/treasury/:treasury/approve', 'DELETE /api/treasury/:treasury/backing',
             'GET /api/treasury/:treasury/backing', 'POST /api/treasury/:treasury/backing', 'POST /api/treasury/:treasury/backing/release',
-            'POST /api/treasury/:treasury/complete', 'POST /api/treasury/:treasury/event', 'POST /api/treasury/:treasury/keepers/:pubkey/remove',
+            'POST /api/treasury/:treasury/complete', 'POST /api/treasury/:treasury/take-up', 'POST /api/treasury/:treasury/event', 'POST /api/treasury/:treasury/keepers/:pubkey/remove',
             'POST /api/treasury/:treasury/keepers/changes/:changeId/object', 'POST /api/treasury/:treasury/keepers/request',
             'GET /api/treasury/:treasury/keepers/requests', 'POST /api/treasury/:treasury/keepers/requests/:requestId/approve',
             'POST /api/treasury/:treasury/keepers/requests/:requestId/decline', 'POST /api/treasury/:treasury/keepers/step-down',
@@ -1514,10 +1607,12 @@ async function main(): Promise<void> {
             'POST /api/local/admin/agent/preview',
             // An assistant's suggestions (agent/suggestions-route.ts): a person's own session only; approve is the existing route.
             'GET /api/local/admin/agent/suggestions', 'POST /api/local/admin/agent/suggestions/:id/decline',
-            // The OAuth door (agent/oauth-route.ts): metadata, registration, the consent page and its two calls, token, revoke.
+            // What an owner's assistant took down (agent/takedowns-route.ts): a person's own session only.
+            'GET /api/local/admin/agent/takedowns', 'POST /api/local/admin/agent/takedowns/put-back', 'POST /api/local/admin/agent/takedowns/:id/remove-now',
+            // The OAuth door (agent/oauth-route.ts): metadata, registration, the consent page and its three calls, token, revoke.
             'GET /.well-known/oauth-protected-resource', 'GET /.well-known/oauth-protected-resource/mcp', 'GET /.well-known/oauth-authorization-server',
             'POST /oauth/register', 'GET /oauth/authorize', 'POST /oauth/authorize/:id/wait', 'POST /oauth/authorize/:id/confirm',
-            'POST /oauth/token', 'POST /oauth/revoke',
+            'POST /oauth/authorize/:id/asks', 'POST /oauth/token', 'POST /oauth/revoke',
         ]);
         const ID_BY_PREFIX: Array<[RegExp, string]> = [
             [/^\/api\/shops\//, aliceShop],
@@ -1562,7 +1657,7 @@ async function main(): Promise<void> {
                 if (r.status >= 500) serverErrors.add(`${route} ${r.status}`);
                 // What the request itself sent may come back (a key or a name it asked about), and so may the caller's own.
                 const sent = [...url.split('?')[0].split('/'), ...(url.match(/[0-9a-f]{64}/g) ?? []),
-                    ...Object.values(body ?? {}).filter((v): v is string => typeof v === 'string'), ...(ECHOES[route] ?? [])];
+                    ...Object.values(body ?? {}).filter((v): v is string => typeof v === 'string')];
                 const own = id ? [id.pk, ...memberRows.filter(m => m.public_key === id.pk).map(m => m.callsign)] : [];
                 const found = leaks(r.text, [...sent, ...own]);
                 if (found.length) failures.push(`${route} → ${r.status}: ${found.slice(0, 3).map(f => f.slice(0, 16)).join(', ')}`);
@@ -1878,14 +1973,14 @@ async function main(): Promise<void> {
                     `${who}: ${p} is for members, refused members_only naming the global community (${r.status} ${r.text.slice(0, 80)})`);
             }
             const pot = await call('GET', id, '/api/commons/balance');
-            assert(pot.status === 200 && typeof pot.body?.balance === 'number', `${who}: the Commons pot, a total, stays public (${pot.status})`);
+            assert(pot.status === 200 && Number.isSafeInteger(pot.body?.balance_c), `${who}: the Commons pot, a total, stays public (${pot.status})`);
             const face = await call('GET', id, `/api/avatar/${alice.pk}?size=thumb`);
             assert(face.status === 404 && face.headers.get('content-type') !== 'image/png', `${who}: a face asked by a member's key alone is refused, 404 (${face.status})`);
-            const lookup = await call('GET', id, '/api/recovery/lookup/sentinel');
-            assert(Array.isArray(lookup.body) && lookup.body.length === 0, `${who}: the recovery lookup finds nobody by a prefix (${lookup.text.slice(0, 80)})`);
-            const exact = await call('GET', id, '/api/recovery/lookup/sentinelalice');
-            assert(Array.isArray(exact.body) && exact.body.length === 1 && exact.body[0].publicKey === alice.pk && exact.body[0].avatarUrl === null && exact.body[0].joinedAt === null,
-                `${who}: the whole name, case forgiven, finds her, with no photo or join date (${exact.text.slice(0, 120)})`);
+            for (const typed of ['sentinel', 'sentinelalice']) {
+                const lookup = await call('GET', id, `/api/recovery/lookup/${typed}`);
+                assert(lookup.status === 404 && lookup.body?.code === 'no_restore_by_name' && leaks(lookup.text).length === 0,
+                    `${who}: the deleted recovery lookup for "${typed}" answers 404 and names nobody (${lookup.status} ${lookup.text.slice(0, 80)})`);
+            }
         }
         for (const p of ['/api/commons/decisions', '/api/pulse/feed', `/api/enterprise/${enterprise}`]) {
             const r = await call('GET', bob, p);
@@ -1910,7 +2005,7 @@ async function main(): Promise<void> {
         // (2026-10-01), so a code's holder who names someone else's key is refused and gets no card; only that member's own
         // signed redeem gets it. A pruned account is refused every read it signs, here as on every node (#1177 settles
         // #1156's call: it passed the gated reads here until then). A HEAD to a gated read is refused as its GET is on every node.
-        db.prepare('UPDATE members SET invited_by = ?, elder_vouched_by = ? WHERE public_key = ?').run(bob.pk, bob.pk, alice.pk);
+        db.prepare('UPDATE members SET invited_by = ? WHERE public_key = ?').run(bob.pk, alice.pk);
         const tp = await call('POST', outsider, '/api/trust/profile', { targetPubkey: alice.pk });
         assert(tp.status === 403 && tp.body?.code === 'members_only' && leaks(tp.text).length === 0,
             `a non-member signer is refused Alice's trust profile, naming nobody (${tp.status} ${tp.text.slice(0, 80)})`);

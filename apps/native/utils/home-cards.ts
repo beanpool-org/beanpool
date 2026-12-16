@@ -11,7 +11,8 @@
  *   version 2) with a copy on the phone; the newer wins by `updatedAt`. A member adds (the picker), removes, moves and
  *   resets cards; nothing is dragged. `needs` stays at the top and `community` at the bottom (it carries Add a card and
  *   Arrange): neither is in the list. A card of a type this build doesn't know is kept through every save, never drawn.
- * - **Interests reorder, they never filter** (§4.3): starred categories first, the rest after, each part in its order.
+ * - **Interests reorder, they never filter** (§4.3): what the member starred first (a category, or a theme by the listing's
+ *   tags: core interests.ts, #3408), the rest after, each part in its order.
  * - **Needs you** is the header's own list (utils/needs-you.ts): the phone's own deals and unread messages from its
  *   database (fresher, no request), the node's admin work, votes and group lines from the answer.
  *
@@ -25,15 +26,21 @@ import {
     HOME_CARD_GROUPS, HOME_CARD_TYPES, HOME_FRAME_LIMITS, addCard as frameAddCard, cardsToAsk as frameCardsToAsk, defaultHomeLayout,
     homeCardType, readHomeLayout as frameReadHomeLayout, readSearchSettings, readSkySettings, removeCard as frameRemoveCard, skyPlaceFor,
     skyToday, formatDate, type HomeAddRefusal, type HomeCardGroup, type HomeCardInstance, type HomeLayoutV2, type HomeSearchKind, type SkySettings,
-    type SkyToday, featureModeFor, isNearKm, readTourRecord, starterCards, t, tourEnded, type TourRecord, repeatCaption, type RepeatPattern,
-    currentLanguage, formatCount, formatNumber, tn, word, type TierName, type WordKey,
-    knockStillAnswerable,
-    copyFromLine, eventCopyOf, type ShownFromLine,
+    type SkyToday, featureModeFor, isNearKm, readTourRecord, resetHomeLayout, starterCards, t, tourEnded, type TourRecord, repeatCaption, type RepeatPattern,
+    currentLanguage, formatCount, formatHundredths, isHundredths, tn, word, type TierName, type WordKey,
+    knockStillAnswerable, capitalFirst, inviteAskNeedsLine, freePriceWords, FORUM_VISITOR_WORDS, forumPublicOn,
+    copyFromLine, eventCopyOf, type ShownFromLine, reorderIds, newInstanceId, readChatSettings, homeChatPicked,
+    HOME_BELL_SETTLE_MS, crowdBellDelayMs, createHomeBellSettle, isCrowdDoorbell, type HomeBellTimers,
+    FIRST_STEPS_WORDS, firstStepsCount, firstStepsLeft, firstStepsOver, welcomeShape, type WelcomeShape, welcomeFacts as coreWelcomeFacts, type WelcomeFacts,
+    readerMayInvite, arrivingCards, keepArrivedCard, knowledgeToCheckLine, learnHomeLines, type HomeLearnCard, type LearnHomeOpens,
+    COMMUNITY_WELCOME_DISMISSED_KEY, isPriceUnit,
+    interestsShown, starredFirst as coreStarredFirst, type Interest,
 } from '@beanpool/core';
 import { communityOrigin } from './community-origin';
 import { TIER_WORDS } from './trust-tier';
 import { toolHomeCardIds } from '../tools/index';
 import type { ShopHomeCard } from './shop';
+import type { PhotoFocus } from '@beanpool/core';
 import { eventHomeWhen } from './events';
 import {
     NEEDS_YOU_PRIORITY, buildNeedsYou, closesInWords, isOwnInviteChange,
@@ -60,10 +67,17 @@ const FIXED: ReadonlySet<HomeCardId> = new Set([FIXED_FIRST, FIXED_LAST]);
  * for every tool this build has with a Home card (tools/index.ts toolHomeCardIds), drawn by Home's `default:` branch.
  */
 export const HOME_DRAWN: ReadonlySet<HomeCardId> = new Set([
-    'needs', 'safety', 'find', 'start', 'steps', 'tips', 'interests', 'deals', 'enterprise', 'shop', 'events', 'market', 'search', 'decide', 'groups',
-    'joined', 'pulse', 'sky', 'beans', 'notices', 'invite', 'tools', 'community',
+    'needs', 'safety', 'find', 'start', 'steps', 'tips', 'interests', 'deals', 'enterprise', 'shop', 'events', 'market', 'asked', 'learn', 'search', 'decide', 'groups',
+    'chat', 'joined', 'pulse', 'sky', 'beans', 'notices', 'invite', 'tools', 'community', 'forum',
     ...toolHomeCardIds(),
 ]);
+/**
+ * The doors the Learn card may open beyond a page and Learn (core learnHomeLines): To check (app/learn/check.tsx), so an
+ * owner's or admin's "N to check ›" is drawn, and the form (app/learn/new.tsx), so "Add the first thing…" is drawn. Home
+ * sends `lands=learn`, matching the web app.
+ */
+export const LEARN_OPENS: LearnHomeOpens = { toCheck: true, addFirst: true };
+
 /** A tool's card this build draws: worked out on the phone from the tool's document, so the node sends nothing for it. */
 export const isToolHomeCard = (type: HomeCardId): boolean => type.startsWith('tool-') && HOME_DRAWN.has(type);
 
@@ -76,8 +90,13 @@ export const FIND_PINNED_DAYS = 30;
 export const STEPS_NEW_DAYS = 14;
 const DAY_MS = 86_400_000;
 
-/** A type's name: its caption, its row in the picker and its band in Arrange, and the screen reader's words for its menu. */
+/**
+ * A type's name: its caption, its row in the picker and its band in Arrange, and the screen reader's words for its menu.
+ * The `start` card is "Welcome" on the phone (DESIGN-home-default-fable.md §2.3, §5.1); "Getting started" stays the picker
+ * group's name.
+ */
 export function cardName(type: HomeCardId, profile?: string): string {
+    if (type === 'start') return t('Welcome');
     const entry = homeCardType(type);
     if (!entry) return type;
     return profile === 'global' && entry.globalName ? t(entry.globalName) : t(entry.name);
@@ -93,6 +112,8 @@ export const CARD_WORDS_MAX = 24;
  * type's name. Never the caption: a caption is fixed words, never a member's.
  */
 export function cardLabelName(c: Pick<HomeCardInstance, 'type' | 'settings'>, profile?: string): string {
+    const chat = chatName(c);
+    if (chat) return t('"{words}"', { words: chat });
     const words = searchWords(c);
     if (!words) return cardName(c.type, profile);
     const kind = searchKindWord(c);
@@ -106,6 +127,18 @@ function searchWords(c: Pick<HomeCardInstance, 'type' | 'settings'>): string | n
     return q ? (q.length > CARD_WORDS_MAX ? `${q.slice(0, CARD_WORDS_MAX).trimEnd()}…` : q) : null;
 }
 
+/**
+ * A chat card's chat, by the name kept when it was picked (DESIGN-home-chosen-chat-fable.md §2), bounded as a search's
+ * words are: so the "…", Arrange and the screen reader tell three chat cards apart. Never its caption (fixed words). Null
+ * for any other card, or one with no chat picked (named "A chat").
+ */
+function chatName(c: Pick<HomeCardInstance, 'type' | 'settings'>): string | null {
+    if (c.type !== 'chat') return null;
+    const s = readChatSettings(c.settings);
+    const name = homeChatPicked(s) ? s.name.trim().replace(/\s+/g, ' ') : '';
+    return name ? (name.length > CARD_WORDS_MAX ? `${name.slice(0, CARD_WORDS_MAX).trimEnd()}…` : name) : null;
+}
+
 /** A saved search's kind as its names say it: "Offers" or "Needs" (the sheet's chips), nothing for Both. */
 function searchKindWord(c: Pick<HomeCardInstance, 'type' | 'settings'>): string | null {
     const kind = readSearchSettings(c.settings).kind;
@@ -117,6 +150,8 @@ function searchKindWord(c: Pick<HomeCardInstance, 'type' | 'settings'>): string 
  * so two searches are two rows even with the same words; else its name.
  */
 export function cardRowName(c: Pick<HomeCardInstance, 'type' | 'settings'>, profile?: string): string {
+    const chat = chatName(c);
+    if (chat) return chat;
     const words = searchWords(c);
     if (!words) return cardName(c.type, profile);
     const kind = searchKindWord(c);
@@ -129,10 +164,25 @@ export function cardRowName(c: Pick<HomeCardInstance, 'type' | 'settings'>, prof
 export interface HomeNeedsItem extends NeedsYouEntry { closesAt?: string }
 
 export interface HomeMarketItem {
-    id: string; type: 'offer' | 'need'; title: string; category: string; credits?: number; photoUrl: string | null; distanceKm?: number | null; bannerUrl?: string | null;
+    /** `price_c`: the price, whole hundredths of a Bean, only where Beans are on. */
+    id: string; type: 'offer' | 'need'; title: string; category: string; price_c?: number; photoUrl: string | null; distanceKm?: number | null; bannerUrl?: string | null;
+    /** The focus of its photo, the part the tile keeps (core photo-focus.ts): only on a row whose photo has one. */
+    photoFocus?: PhotoFocus | null;
     /** A member's copy on the global community (@beanpool/core eventCopyOf): where it is from, and its price there in words. */
     shownCopy?: boolean | null; shownFrom?: ShownFromLine | null; shownPrice?: string | null;
+    /** An Offer priced for each one (core per-item.ts): only on such a row, so every other row and an older node's read as they did. */
+    priceType?: string | null; unitsLeft?: number | null; lot?: { units: number; price_c: number } | null;
+    /** An owner's or admin's live pin (DESIGN-pinning-fable.md §2.2): the row leads its card with 📌. Absent from an older node. */
+    pinned?: boolean | null;
+    /** The listing's tag ids, which a theme star is matched by (core interests.ts, #3408 I2): only where it has some; absent from an older node. */
+    tags?: string[];
 }
+/**
+ * One row of "Asked near you" (apps/server routes/home-answer.ts NeedItem): a neighbour's open Need, with the Market card's
+ * own fields for the row. `price_c` (whole hundredths of a Bean) only where Beans are on; `priceType` only when the post has one;
+ * `tags` (its tag ids, for a theme star) only where it has some, and never from a node before #3408 I2.
+ */
+export interface HomeNeedItem { id: string; title: string; category: string; price_c?: number; priceType?: string; createdAt: string; photoUrl: string | null; tags?: string[] }
 export interface HomeEventItem {
     id: string; title: string; startsAt: string; endsAt: string | null; place: string | null; rsvp: 'going' | 'interested' | null; distanceKm?: number | null;
     /** The host's clock, its zone and online (DESIGN-event-times §4), when the node's Home answer carries them. */
@@ -141,18 +191,22 @@ export interface HomeEventItem {
     repeat?: RepeatPattern | null; repeatUntil?: string | null;
     /** A member's copy on the global community (@beanpool/core eventCopyOf): where it is from stands for its place. */
     shownCopy?: boolean | null; shownFrom?: ShownFromLine | null;
+    /** A live pin (HomeMarketItem.pinned): the event leads Coming up, whatever its date. */
+    pinned?: boolean | null;
 }
 export interface HomePulseItem { id: string; title: string | null; thumbnailUrl: string | null; platform: string; callsign: string; category: string; url: string | null; publishedAt?: string | null }
 
 export interface HomeDealItem { txId: string; postId: string; title: string; with: string | null; waitsOnMe: boolean; at: string | null }
 
-export interface HomeMonthFigures { trades: number; in: number; out: number }
+/** A month's lines and the Beans in and out, whole hundredths of a Bean (`*_c`, routes/home-answer.ts MonthFigures). */
+export interface HomeMonthFigures { trades: number; in_c: number; out_c: number }
 
-export interface HomeEnterpriseLine { amount: number; at: string; kind: 'member' | 'deal' | 'commons' | 'other'; who: string | null }
+/** An enterprise's latest line this month: the Beans in (+) or out (−), whole hundredths of a Bean. */
+export interface HomeEnterpriseLine { amount_c: number; at: string; kind: 'member' | 'deal' | 'commons' | 'other'; who: string | null }
 
 export interface HomeDecideItem { id: string; title: string; closesAt: string; voted: boolean }
 
-export interface HomeDecidePoll { id: string; title: string; closesAt: string }
+export interface HomeDecidePoll { id: string; title: string; closesAt: string; pinned?: boolean | null }
 
 export interface HomeGroupLastLine { who: string | null; at: string; text: string; locked?: { ciphertext: string; nonce: string; metadata: string | null } }
 
@@ -184,19 +238,33 @@ export interface HomeCards {
     safety?: { words: true; signInLinked: false };
     find?: HomeFind;
     steps?: {
-        joinedAt: string | null; firstOffer: boolean; firstPost: boolean; photo: boolean; interests: boolean;
+        joinedAt: string | null; firstOffer: boolean;
+        /** Whether the member has posted a Need here (cold-start N1); absent from a node before it: that node has no such line. */
+        firstNeed?: boolean;
+        firstPost: boolean; photo: boolean; interests: boolean;
         invited: boolean | null; area: boolean; knocked: null; saidHello?: boolean; watch?: boolean; sawLedger?: boolean;
+        /**
+         * "Keep your 12 words safe" (DESIGN-home-default-fable.md §2.4, the node's D1): null when a sign-in's copy is linked
+         * there (no such line), false while the words are the only way back, true once the member said they still have them
+         * (on the card, or Yes after the recovery kit), on any device. Absent from a node before D1: no such line.
+         */
+        words?: boolean | null;
     };
     deals?: { open: number; waiting: number; waitingOnMe: { txId: string; postId: string; title: string } | null; items?: HomeDealItem[] };
     /** `lifecycle` 'bounded': the one kept is a project (§3.1); absent from an older node. */
     enterprise?: {
         id: string; name: string; requests: number; others: number; lifecycle?: 'ongoing' | 'bounded'; keepers?: number;
-        balance?: number; month?: HomeMonthFigures; latest?: HomeEnterpriseLine | null;
+        /** Whole hundredths of a Bean, only where Beans are on. */
+        balance_c?: number; month?: HomeMonthFigures; latest?: HomeEnterpriseLine | null;
     };
     /** "Your shop and tools" (slice S4′): the member's own shop, or none yet (components/shop/ShopHomeBody.tsx). */
     shop?: ShopHomeCard;
     events?: { items: HomeEventItem[]; radiusKm: number | null };
     market?: { items: HomeMarketItem[]; total14d: number; more: boolean; examples?: true };
+    /** "Asked near you" (cold-start N1): the open Needs of neighbours, the member's stars first; absent while there is none to show. */
+    asked?: { items: HomeNeedItem[] };
+    /** "Learn something local" (slice K7, @beanpool/core HomeLearnCard): where Learn is on, to a member with something to show. */
+    learn?: HomeLearnCard;
     decide?: {
         open: number; soonestClosesAt: string | null; polls: number; pollsMore: boolean;
         items?: HomeDecideItem[]; poll?: HomeDecidePoll | null;
@@ -204,12 +272,24 @@ export interface HomeCards {
     groups?: { items: { id: string; kind: 'group' | 'enterprise' | 'event'; name: string; unread: number; muted: boolean; last?: HomeGroupLastLine | null }[]; total: number };
     joined?: { count7d: number; radiusKm: number | null; names?: { callsign: string; avatarUrl: string | null }[] };
     pulse?: { items: HomePulseItem[] };
-    beans?: { balance: number; room: number; tier: string; activated: boolean; frozen: boolean; month?: HomeMonthFigures & { fees: number; more: boolean } };
+    /** Every figure whole hundredths of a Bean (`*_c`), as the node sends them. */
+    beans?: { balance_c: number; room_c: number; tier: string; activated: boolean; frozen: boolean; month?: HomeMonthFigures & { fees_c: number; more: boolean } };
     notices?: { unseen: number; first: { id: string; title: string; line: string } };
     /** `place`: the community's own, to two decimals (a member's answer on a local community that has one). */
     community?: {
         name: string | null; members: number; listings?: number; tradesThisMonth?: number; communities?: number; place?: { lat: number; lng: number };
-        joined7d?: number; eventsSoon?: number; commonsPot?: number;
+        /**
+         * `commonsPot_c`: the pot, whole hundredths of a Bean that are always whole Beans (the node drops its hundredths).
+         * Each of the three is null when it is zero: there, so the card keeps its rows, and not written (§2.7).
+         */
+        joined7d?: number | null; eventsSoon?: number | null; commonsPot_c?: number | null;
+        /** The pages Learn shows this member, from 1 (slice K7): absent at 0, where Learn is off, and from an older node. */
+        knowledge?: number;
+        /**
+         * The owners' welcome for new members (onboarding S6, drawn by S7's card, core `communityWelcomeCard`), as they wrote
+         * it: to a member only, null where they wrote none, absent from a server from before it. Never translated.
+         */
+        welcome?: string | null;
     };
 }
 
@@ -221,8 +301,29 @@ export interface HomeMe {
     area: { lat: number; lng: number } | null;
     firstOffer: boolean;
     standing: 'member' | 'suspended';
-    /** The account's tour record (DESIGN-getting-started-fable.md §2): Getting started is drawn only while it hasn't ended. */
+    /** The account's tour record (DESIGN-getting-started-fable.md §2): Welcome is drawn only while it hasn't ended. */
     tour?: TourRecord | null;
+    /**
+     * Whose invite they used, for Welcome's "Ana invited you. Say hello ›" (DESIGN-home-default-fable.md §2.3, the node's
+     * D1): the reader's own fact; null when no active member there invited them. Absent from a node before D1.
+     */
+    invitedBy?: { key: string; name: string | null } | null;
+    /**
+     * `covered` when a sign-in's copy of the account is linked there, else `words`: the 12 words are the only way back the
+     * node can see (§2.5). What the 12-words reminder goes by, never how they joined. Absent from a node before D1.
+     */
+    wayBack?: 'words' | 'covered';
+    /**
+     * They said "I still have my 12 words" (on the card, or Yes after the kit; the account's `words_kept`, one way), on any
+     * device. Sent on every answer of their own, so it outlives First steps' `steps.words`, which goes with that card's
+     * days or its last line (review of #3114, round 2). Only `true` is a say-so. Absent from a node before it.
+     */
+    wordsKept?: boolean;
+    /**
+     * Credit someone gave them and whether a first Offer has opened it (DESIGN-credit-unlock-offer-fable.md §2.11): read only
+     * through core giftCard. Absent with no gift, a frozen line, or an opening more than 7 days old, and from a node before it.
+     */
+    gift?: unknown;
 }
 
 /**
@@ -237,6 +338,8 @@ export interface HomeAnswer {
     generatedAt: string;
     profile: string;
     features: { beans?: boolean; escrow?: boolean; enterprises?: boolean; invites?: boolean; exampleListings?: boolean; decisions?: boolean; wordsDoor?: boolean; [k: string]: unknown };
+    /** Who decides a removal, to a member only, beside `features` (apps/server config/features-for.ts): read through core shapeFeaturesOf. */
+    removalDecider?: 'automatic' | 'everyone' | 'jury';
     welcome?: true;
     me: HomeMe | null;
     layout: HomeLayout | null;
@@ -278,6 +381,8 @@ export function readHomeAnswer(raw: unknown): HomeAnswer | null {
         generatedAt: typeof raw.generatedAt === 'string' ? raw.generatedAt : '',
         profile: raw.profile,
         features: isObj(raw.features) ? raw.features as HomeAnswer['features'] : {},
+        // Who decides a removal, which a member's Home says beside its features (removal jury J3): one of the three rules, or none.
+        ...(raw.removalDecider === 'automatic' || raw.removalDecider === 'everyone' || raw.removalDecider === 'jury' ? { removalDecider: raw.removalDecider } : {}),
         ...(raw.welcome === true ? { welcome: true as const } : {}),
         me: me ? {
             ...me,
@@ -439,6 +544,14 @@ export function pinnedCards(
 export const listOf = (layout: HomeLayout | null): HomeCardInstance[] => layout?.cards ?? defaultHomeLayout().cards;
 
 /**
+ * The cards that arrive on this Home (core `arrivingCards`, DESIGN-local-knowledge-amend-fable.md §3.6, slice K7) that this
+ * build draws: drawn once, after the member's own cards, until Keep on Home, Remove or a move writes their stamp.
+ */
+export const arrivingOn = (layout: HomeLayout | null): HomeCardInstance[] => arrivingCards(layout).filter(c => HOME_DRAWN.has(c.type));
+/** Whether this card is drawn as arriving: on Home, not yet on the member's list. */
+export const isArrivingCard = (layout: HomeLayout | null, id: string): boolean => arrivingOn(layout).some(c => c.id === id);
+
+/**
  * The cards in the member's order, drawn defensively (review of #1697, note c: only core's `addCard` keeps the limits, so
  * a stored list may hold anything): `needs` first, the list's cards of a type this build draws (a one-of-a-kind type
  * once, an instance type up to its limit, the fixed two never from the list), `community` last. A pinned `find` stands
@@ -448,7 +561,7 @@ export const listOf = (layout: HomeLayout | null): HomeCardInstance[] => layout?
 export function cardOrder(layout: HomeLayout | null, pinned: readonly HomeCardId[] = []): HomeCardInstance[] {
     const count = new Map<string, number>();
     const placed: HomeCardInstance[] = [];
-    for (const c of listOf(layout)) {
+    for (const c of [...listOf(layout), ...arrivingOn(layout)]) {
         const t = homeCardType(c.type);
         if (!t || t.fixed || !HOME_DRAWN.has(c.type) || pinned.includes(c.type)) continue;
         const n = count.get(c.type) ?? 0;
@@ -456,6 +569,10 @@ export function cardOrder(layout: HomeLayout | null, pinned: readonly HomeCardId
         count.set(c.type, n + 1);
         placed.push(c);
     }
+    // The welcome tile is not arrangeable (DESIGN-onboarding-home-landing-fable.md §4.1, slice S5): it stands at the top of the
+    // list wherever a saved Home has it, under Needs you (and under a pinned Find your community), and leaves by its own buttons.
+    const welcome = placed.findIndex(c => c.type === 'start');
+    if (welcome > 0) placed.unshift(...placed.splice(welcome, 1));
     const order: HomeCardInstance[] = [{ id: FIXED_FIRST, type: FIXED_FIRST }, ...placed, { id: FIXED_LAST, type: FIXED_LAST }];
     if (!pinned.includes('find')) return order;
     const at = order[1]?.type === 'safety' ? 2 : 1;
@@ -464,8 +581,11 @@ export function cardOrder(layout: HomeLayout | null, pinned: readonly HomeCardId
 
 /** Whether a card can be removed: everything but `needs`, `community` and a pinned card (§1.3). */
 export const canRemoveCard = (type: HomeCardId, pinned: readonly HomeCardId[] = []): boolean => !FIXED.has(type) && !pinned.includes(type);
-/** Whether a card can be moved: the same cards; `needs` stays first, a pinned card under it, and `community` last. */
-export const canMoveCard = (type: HomeCardId, pinned: readonly HomeCardId[] = []): boolean => !FIXED.has(type) && !pinned.includes(type);
+/**
+ * Whether a card can be moved: the same cards; `needs` stays first, a pinned card under it, and `community` last. Welcome
+ * stays at the top too (S5, {@link cardOrder}).
+ */
+export const canMoveCard = (type: HomeCardId, pinned: readonly HomeCardId[] = []): boolean => !FIXED.has(type) && !pinned.includes(type) && type !== 'start';
 
 /**
  * The cards Arrange folds, in `order` (DESIGN-home-layout-fable.md §3.2): whatever is drawn now, and every other card on
@@ -496,11 +616,39 @@ export function addCard(
     return frameAddCard(layout ?? defaultHomeLayout(), type, { settings: opts.settings, pinned: opts.pinned, now, random: opts.random });
 }
 
-/** A card taken off Home: the instance goes, its settings and any dismissal with it (§1.3). Null when it can't be. */
+/**
+ * A card taken off Home: the instance goes, its settings and any dismissal with it (§1.3). A card drawn as arriving leaves
+ * only its stamp (core `removeCard`), so it never arrives again. Null when it can't be.
+ */
 export function removeCard(layout: HomeLayout | null, id: string, now: number, pinned: readonly HomeCardId[] = []): HomeLayout | null {
-    const card = listOf(layout).find(c => c.id === id);
+    const card = listOf(layout).find(c => c.id === id) ?? arrivingOn(layout).find(c => c.id === id);
     if (!card || !canRemoveCard(card.type, pinned)) return null;
-    return frameRemoveCard(layout ?? defaultHomeLayout(), id, now);
+    return frameRemoveCard(layout, id, now);
+}
+
+/** "Keep on Home" on a card drawn as arriving: last on the list, its stamp written, in one save. Null when it isn't arriving. */
+export function keepCard(layout: HomeLayout | null, id: string, now: number): HomeLayout | null {
+    return isArrivingCard(layout, id) ? keepArrivedCard(layout, id, now) : null;
+}
+
+/** The cards Arrange moves: those of `among` that move and stand on the list, and those drawn as arriving (slice K7). */
+const movableOf = (layout: HomeLayout | null, among: readonly HomeCardInstance[], pinned: readonly HomeCardId[]): HomeCardInstance[] => {
+    const list = listOf(layout);
+    return among.filter(c => canMoveCard(c.type, pinned) && (list.some(l => l.id === c.id) || isArrivingCard(layout, c.id)));
+};
+
+/**
+ * A move that reaches a card drawn as arriving keeps it first (core `keepArrivedCard`: on the list, its stamp written), so the
+ * move has a place on the list for it and writes its stamp, as core's own move does (review of #3154). `reached` is the card
+ * moved and every card whose place the move changes; each arriving one among them is kept, with any drawn before it, in the
+ * order Home draws them, so the list holds them in the order shown. Null when the move reaches none. The web's is the same.
+ */
+function keepReached(layout: HomeLayout | null, id: string, movable: readonly HomeCardInstance[], reached: readonly string[], now: number): HomeLayout | null {
+    const drawn = arrivingOn(layout).filter(c => c.id === id || movable.some(m => m.id === c.id));
+    const last = drawn.reduce((upTo, c, k) => (reached.includes(c.id) ? k : upTo), -1);
+    let kept: HomeLayout | null = null;
+    for (const c of drawn.slice(0, last + 1)) kept = keepArrivedCard(kept ?? layout, c.id, now);
+    return kept;
 }
 
 /** A card's settings changed in place (Settings… → Save): it keeps its place. Null when it isn't there. */
@@ -510,40 +658,68 @@ export function changeCardSettings(layout: HomeLayout | null, id: string, settin
     const reader = i < 0 ? undefined : homeCardType(list[i].type)?.readSettings;
     if (!reader) return null;
     const cards = [...list];
-    cards[i] = { ...cards[i], settings: reader(settings) };
+    const next = reader(settings);
+    // A chat card picked again for another chat takes a new id in the same place (DESIGN-home-chosen-chat-fable.md §2): the
+    // node's body is keyed by the id, so the kept answer's lines of the chat it held are never drawn under the new one.
+    const repicked = list[i].type === 'chat' && readChatSettings(list[i].settings).conversationId !== (next as { conversationId?: unknown }).conversationId;
+    const newId = repicked ? newInstanceId('chat', new Set(list.map(c => c.id))) : list[i].id;
+    cards[i] = { ...cards[i], id: newId, settings: next };
     return { ...(layout ?? defaultHomeLayout()), cards, updatedAt: at(now) };
 }
 
 /**
- * Up or down past the card next to it in `among` (every card Arrange folds), so a move always shows. Every other card keeps its place in the list. Null when it can't move that way.
+ * Up or down past the card next to it in `among` (every card Arrange folds), so a move always shows. Every other card keeps its place in the list. Null when it can't move that way;
+ * a card drawn as arriving is kept first (on the list, stamped), whether it is the one moved or the one passed, so even a move
+ * of it that can't go further saves that.
  */
 export function moveCard(
     layout: HomeLayout | null, id: string, dir: 'up' | 'down', among: readonly HomeCardInstance[], now: number, pinned: readonly HomeCardId[] = [],
 ): HomeLayout | null {
-    const list = listOf(layout);
-    const movable = among.filter(c => canMoveCard(c.type, pinned) && list.some(l => l.id === c.id));
+    const movable = movableOf(layout, among, pinned);
     const from = movable.findIndex(c => c.id === id);
     const other = from < 0 ? undefined : movable[dir === 'up' ? from - 1 : from + 1];
-    if (!other) return null;
-    const cards = [...list];
+    const kept = keepReached(layout, id, movable, other ? [id, other.id] : [id], now);
+    const base = kept ?? layout;
+    const cards = [...listOf(base)];
     const i = cards.findIndex(c => c.id === id);
-    const j = cards.findIndex(c => c.id === other.id);
+    const j = other ? cards.findIndex(c => c.id === other.id) : -1;
+    if (i < 0 || j < 0) return kept;
     [cards[i], cards[j]] = [cards[j], cards[i]];
-    return { ...(layout ?? defaultHomeLayout()), cards, updatedAt: at(now) };
+    return { ...(base ?? defaultHomeLayout()), cards, updatedAt: at(now) };
 }
 
 /**
- * Reset to defaults: the starter set (§1.3; DESIGN-getting-started-fable.md §1: Getting started is a newcomer's, never a
- * reset's — a Home reset after the tour would otherwise be empty). A schedule's dismissal (the `safety` card) is not a layout choice: kept.
- * A card of a type this build doesn't know (a newer app's) is kept too, at the end: Reset is this app's defaults, not a
- * licence to throw away what it can't see. So are the columns chosen on the web (W0): the phone carries them, never reads them.
+ * A drag's drop in Arrange (DESIGN-home-arrange-in-place-fable.md §2.3, slice A4): the card to place `to` among the cards of
+ * `among` that move and stand on the list or are drawn as arriving (the place `placeLifted` counts in), saved as the same
+ * list an arrow makes, in the slots those cards already hold. Every other card keeps its place; each arriving card the drop
+ * moves is kept first (on the list, stamped). Null when it would not move.
  */
-export function resetLayout(layout: HomeLayout | null, now: number): HomeLayout {
-    const unknown = listOf(layout).filter(c => !homeCardType(c.type));
-    const cards = [...starterCards(), ...unknown].slice(0, HOME_FRAME_LIMITS.cards);
-    const view = layout?.view ? { view: layout.view } : {};
-    return { v: 2, cards, dismissed: { ...(layout?.dismissed ?? {}) }, updatedAt: at(now), ...view };
+export function moveCardTo(
+    layout: HomeLayout | null, id: string, to: number, among: readonly HomeCardInstance[], now: number, pinned: readonly HomeCardId[] = [],
+): HomeLayout | null {
+    const movable = movableOf(layout, among, pinned);
+    if (!movable.some(c => c.id === id) || to < 0 || to >= movable.length) return keepReached(layout, id, movable, [id], now);
+    const placed = reorderIds(movable, movable.map(c => c.id), id, to);
+    const kept = keepReached(layout, id, movable, [id, ...movable.filter((c, k) => placed[k].id !== c.id).map(c => c.id)], now);
+    if (placed.every((c, k) => c.id === movable[k].id)) return kept;
+    const base = kept ?? layout;
+    const list = listOf(base);
+    // The cards now on the list, before and after: an arriving card the drop doesn't reach stays drawn after them, unmoved.
+    const onList = (c: HomeCardInstance) => list.some(l => l.id === c.id);
+    const from = movable.filter(onList);
+    const order = placed.filter(onList);
+    const slots = from.map(c => list.findIndex(l => l.id === c.id)).sort((x, y) => x - y);
+    const cards = [...list];
+    slots.forEach((slot, k) => { cards[slot] = list.find(l => l.id === order[k].id)!; });
+    return { ...(base ?? defaultHomeLayout()), cards, updatedAt: at(now) };
 }
+
+/**
+ * Reset to defaults (core `resetHomeLayout`, DESIGN-home-default-fable.md §3): the default list less Welcome, then the
+ * cards the member made (saved searches, chats, Your tools, tool cards, and a newer app's types) in their order. A
+ * schedule's dismissal (the `safety` card) and the columns chosen on the web (W0) are kept: neither is a card.
+ */
+export const resetLayout = (layout: HomeLayout | null, now: number): HomeLayout => resetHomeLayout(layout, now);
 
 /** The `safety` card was put away: when, on the account too (§3.1 "dismissal in home.layout"). */
 export function dismissSafety(layout: HomeLayout | null, now: number): HomeLayout {
@@ -552,20 +728,27 @@ export function dismissSafety(layout: HomeLayout | null, now: number): HomeLayou
 }
 
 /**
- * Whether a member who never edited sees the one-time line "Home now starts with fewer cards. Add a card brings the rest
- * back." (§2.6): neither the account nor the phone holds a layout, and they joined more than a week ago (a newcomer never
- * saw the longer Home, so has nothing to miss).
+ * The community's welcome was put away by its × (DESIGN-onboarding-home-landing-fable.md §4.3, slice S7): when, in the same
+ * `dismissed` map, under core's {@link COMMUNITY_WELCOME_DISMISSED_KEY}, so every device of the account follows. A Home never
+ * saved keeps the default list it was drawing (Welcome included): nothing else on it changes.
  */
-export function fewerCardsNews(account: HomeLayout | null, phone: HomeLayout | null, me: Pick<HomeMe, 'joinedAt'> | null | undefined, now: number): boolean {
-    if (account || phone || !me) return false;
-    const joined = me.joinedAt ? Date.parse(me.joinedAt) : NaN;
-    return Number.isFinite(joined) && now - joined > 7 * DAY_MS;
+export function dismissCommunityWelcome(layout: HomeLayout | null, now: number): HomeLayout {
+    return stampDismissed(layout, COMMUNITY_WELCOME_DISMISSED_KEY, now);
+}
+
+/**
+ * A put-away kept in the Home layout's own `dismissed` map, stamped with its moment, as the community welcome's × is: the
+ * gift card's "Not now" and its thank-you's Done (core gift-card.ts GIFT_NOT_NOW_KEY, GIFT_THANKED_KEY), so the phone and the
+ * web agree. Nothing else on Home changes.
+ */
+export function stampDismissed(layout: HomeLayout | null, key: string, now: number): HomeLayout {
+    const l = layout ?? defaultHomeLayout();
+    return { ...l, dismissed: { ...l.dismissed, [key]: at(now) }, updatedAt: at(now) };
 }
 
 // Lines kept here and shown through t() where they are drawn (app/(tabs)/index.tsx, components/home).
-export const FEWER_CARDS_LINE = word('Home now starts with fewer cards. Add a card brings the rest back.');
 /** The one-time hint (§1.3). */
-export const HOME_HINT_LINE = word('This is your Home. Add a card at the bottom, or hold a card to arrange.');
+export const HOME_HINT_LINE = word('This is your Home. Add a card at the bottom. Hold a card to drag it, or use the arrows.');
 /** A saved search's kinds, as its settings sheet offers them (CARD-FRAME §4). */
 export const SEARCH_KIND_CHIPS: ReadonlyArray<{ kind: HomeSearchKind; label: WordKey }> = [
     { kind: 'any', label: word('Both') }, { kind: 'offer', label: word('Offers') }, { kind: 'need', label: word('Needs') },
@@ -653,14 +836,16 @@ export interface PickerGroup { id: HomeCardGroup; name: string; rows: PickerRow[
  * and not listed. `full`: Home holds 24 cards, so every Add goes.
  */
 export function pickerGroups(
-    answer: Pick<HomeAnswer, 'profile' | 'features'> & { cards?: HomeCards }, layout: HomeLayout | null, role: HomeRole,
+    answer: Pick<HomeAnswer, 'profile' | 'features'> & { cards?: HomeCards; me?: HomeMe | null }, layout: HomeLayout | null, role: HomeRole,
     pinned: readonly HomeCardId[] = [], status: Partial<Record<HomeCardId, WordKey>> = {},
+    /** Types not offered here: Welcome once it would not be drawn ({@link welcomeUp}), so nothing added sits unseen. */
+    skip: readonly HomeCardId[] = [],
 ): { groups: PickerGroup[]; full: boolean } {
     const list = listOf(layout);
     const full = list.length >= HOME_FRAME_LIMITS.cards;
     const groups = HOME_CARD_GROUPS.map(g => ({ id: g.id, name: t(g.name), rows: [] as PickerRow[] }));
     for (const entry of HOME_CARD_TYPES) {
-        if (entry.fixed || !HOME_DRAWN.has(entry.id) || pinned.includes(entry.id) || !cardOnNode(entry.id, answer, role)) continue;
+        if (entry.fixed || !HOME_DRAWN.has(entry.id) || pinned.includes(entry.id) || skip.includes(entry.id) || !cardOnNode(entry.id, answer, role)) continue;
         const n = list.filter(c => c.type === entry.id).length;
         const max = entry.multiple?.max ?? 1;
         const state: PickerRow['state'] = !entry.multiple && n > 0 ? 'on-home' : n >= max ? 'full' : 'add';
@@ -686,13 +871,21 @@ export const removedLine = (name: string) => t('{card} removed. Add a card bring
 /**
  * Whether a node of this kind can show the card to this reader: core's one rule (home-frame.ts `onNode`, per type: no
  * Beans, deals, enterprise, Decide or invites on the worldwide community; Grow your community only where the reader can
- * invite; Find your community only on the global node; "Your way back in" only where the 12-words door is open or the node
- * sent one), and only for a type this build draws. Home draws only these whatever an answer holds, the picker lists only
- * these, and Arrange's "Nothing to show now" is said of a card that could show, never of one that can't.
+ * invite; Find your community only on the global node; "Your way back in" where the 12-words door is open, where the node
+ * sent one, or for a member whose 12 words are their only way back, `me.wayBack` 'words', an invite-only community's
+ * included), and only for a type this build draws. The answer's `me` goes to core with it (review of #3114, round 2), so
+ * the picker, Arrange, what is asked and what is drawn all read the one rule. Home draws only these whatever an answer
+ * holds, the picker lists only these, and Arrange's "Nothing to show now" is said of a card that could show, never of one
+ * that can't.
  */
-export function cardOnNode(type: HomeCardId, answer: Pick<HomeAnswer, 'profile' | 'features'> & { cards?: HomeCards }, role?: HomeRole): boolean {
+export function cardOnNode(type: HomeCardId, answer: Pick<HomeAnswer, 'profile' | 'features'> & { cards?: HomeCards; me?: HomeMe | null }, role?: HomeRole): boolean {
+    // A member with a sign-in's copy linked here (`covered`) is still asked for it: the phone's card is mounted from the
+    // list (index.tsx), and only Home's word ("covered": words false) marks its record linked and puts it away
+    // (OneWayBackCard, utils/one-way-back.ts `oneWayBackFromNode`), a record started while the words were the only way back
+    // included. Core's catalogue has no such rule: the web reads `me.wayBack` from any answer.
+    if (type === 'safety' && answer.me?.wayBack === 'covered') return true;
     const t = homeCardType(type);
-    return !!t && HOME_DRAWN.has(type) && t.onNode({ profile: answer.profile, features: answer.features, cards: answer.cards as Record<string, unknown> | undefined }, role);
+    return !!t && HOME_DRAWN.has(type) && t.onNode({ profile: answer.profile, features: answer.features, cards: answer.cards as Record<string, unknown> | undefined, me: answer.me }, role);
 }
 
 /** The reader's role on this node as the node said it (GET /api/node-admin/me, utils/node-admin.ts): null for none, undefined not heard. */
@@ -703,12 +896,11 @@ export type HomeRole = 'owner' | 'admin' | 'moderator' | null | undefined;
  * admins invite (`features.door === 'admins'`, utils/invite-entries.ts `onlyAdminsInvite`) the node has said they are an
  * owner or admin. People → Invites' own rule for a role the node has said (invite-entries.ts `mayInviteHere`, said again
  * here so this file stays pure; a test holds the two together). A role not heard yet counts as no here: Home never asks
- * a member for something they may not be able to do, nor keeps First steps open on it (design §6.3).
+ * a member for something they may not be able to do, nor keeps First steps open on it (design §6.3). Core's
+ * `readerMayInvite`, the one rule the web's Welcome reads too.
  */
 export function invitesForReader(features: HomeAnswer['features'], role: HomeRole): boolean {
-    if (features.invites !== true) return false;
-    if (features.door !== 'admins') return true;
-    return role === 'owner' || role === 'admin';
+    return readerMayInvite(features, role);
 }
 
 /**
@@ -728,17 +920,18 @@ export const canTailor = (answer: Pick<HomeAnswer, 'me'> | null | undefined): bo
  * draws (review of #1699, finding 5). With none yet, every type in the list is asked, and the answer says which stay.
  * Find your community is asked as before (by its pin, and wherever the list names it): the node builds it only where
  * its directory is, and keeping it keeps a local member's address what their first read's was, so a return is a 304.
+ * Where "Your way back in" is asked, Your Beans and Your deals are too, on the list or not (core `WAY_BACK_ASKS`): its
+ * schedule goes by the balance and an open deal, so it keeps the web's days whatever the member keeps on Home (review of
+ * #3341). Home draws only the list.
  */
 export function cardsToAsk(
-    layout: HomeLayout | null, pinned: readonly HomeCardId[] = [], answer?: Pick<HomeAnswer, 'profile' | 'features'> & { cards?: HomeCards } | null,
+    layout: HomeLayout | null, pinned: readonly HomeCardId[] = [], answer?: Pick<HomeAnswer, 'profile' | 'features'> & { cards?: HomeCards; me?: HomeMe | null } | null,
 ): string[] {
-    // A Home never saved is Getting started, and the starter set at Skip or Done: their bodies are asked for already, so
-    // the five are drawn the moment the tour ends, with no second read (DESIGN-getting-started-fable.md §1).
-    const base = layout ?? { ...defaultHomeLayout(), cards: [...defaultHomeLayout().cards, ...starterCards()] };
-    return frameCardsToAsk(base, pinned).filter(id => {
-        const type = base.cards.find(l => l.id === id)?.type ?? id;
-        return HOME_DRAWN.has(type) && (!answer || type === 'find' || cardOnNode(type, answer));
-    });
+    // A Home never saved is the default list (DESIGN-home-default-fable.md §2.2), asked in the one first read. Before the node
+    // has answered, the caller passes the global node's profile when the phone's copy says it is that one (index.tsx
+    // `globalAsk`, §2.9); with nothing known, the node builds none it doesn't show (routes/home-answer.ts `shownHere`), and
+    // once an answer is in hand only those it shows are asked (review of #1699, finding 5).
+    return frameCardsToAsk(layout ?? defaultHomeLayout(), pinned, type => HOME_DRAWN.has(type) && (!answer || type === 'find' || cardOnNode(type, answer)));
 }
 
 /**
@@ -759,12 +952,26 @@ export function effectiveInterests(accountInterests: readonly string[] | null | 
     return [...new Set(pick.filter((c): c is string => typeof c === 'string' && c.length > 0))];
 }
 
-/** Starred categories first, the rest after, each part in the order it came (§4.3). `normalise` maps an old word to its id. */
-export function starredFirst<T>(items: readonly T[], categoryOf: (t: T) => string, interests: readonly string[], normalise: (c: string) => string = c => c): T[] {
-    if (!interests.length) return [...items];
-    const starred = new Set(interests);
-    const isStarred = (t: T) => starred.has(normalise(categoryOf(t) ?? ''));
-    return [...items.filter(isStarred), ...items.filter(t => !isStarred(t))];
+/** What an item is starred by: its category alone (the Pulse's items have no tags), or its category and its tag ids. */
+export type StarredBy = string | { category?: string | null; tags?: readonly string[] | string | null };
+
+/**
+ * Starred first, the rest after, each part in the order it came (§4.3), by core's one rule (@beanpool/core interests.ts,
+ * #3408): a category star by the item's category, an older word counting as its id; a theme star (Music, Sport...) by a tag
+ * at or under one of its roots, wherever the listing is filed. Stars that are category ids only order exactly as before.
+ */
+export function starredFirst<T>(items: readonly T[], of: (t: T) => StarredBy, interests: readonly string[]): T[] {
+    return coreStarredFirst(items, t => { const by = of(t); return typeof by === 'object' && by !== null ? by : { category: by }; }, interests);
+}
+
+/**
+ * The chips "What are you into?" and the Market's For You panel draw (#3408 slice I4): the interests this community keeps
+ * (`features.interestIds`, sent by a server from slice I2), in the picker's order, by core interestsShown. A server from
+ * before it names none, and the Market's 17 categories are drawn, as before: a chip is never drawn whose star it would drop.
+ */
+export function interestChips(features: object | null | undefined): readonly Interest[] {
+    const ids = (features as { interestIds?: unknown } | null | undefined)?.interestIds;
+    return interestsShown(Array.isArray(ids) ? ids.filter((id): id is string => typeof id === 'string') : null);
 }
 
 /** What the phone knows beside the answer, for the shown-when rules that are the phone's. */
@@ -795,6 +1002,17 @@ export interface HomeDrawContext {
     place?: { lat: number; lng: number } | null;
     /** The tour ended on this phone (Done or Skip) before the account's answer says so; absent: the answer's word. */
     tourOver?: boolean;
+    /** The tour was started again on this phone (Take the tour again) before the account's answer says "open". */
+    tourOpen?: boolean;
+    /** BeanPool's part of the welcome was drawn first for another community on this phone (utils/welcome-part.ts): no tile here. */
+    welcomeElsewhere?: boolean;
+    /** First steps' "Hear when someone answers you" (utils/notification-permission.ts `notifyStep`); absent or null: no such line. */
+    notify?: boolean | null;
+    /**
+     * The card for credit someone gave them is on Home (its full card or its band: components/home/GiftHomeCard.tsx): First
+     * steps drops its "Post your first Offer" line meanwhile, so Home asks once (DESIGN-credit-unlock-offer-fable.md §2.5).
+     */
+    giftUp?: boolean;
 }
 
 /** The starter set as a Home never saved (DESIGN-getting-started-fable.md §1). */
@@ -814,6 +1032,29 @@ export const tourOverFor = (answer: Pick<HomeAnswer, 'me'>, ctx: Pick<HomeDrawCo
     !!ctx.tourOver || tourEnded(answer.me?.tour);
 
 /**
+ * How the welcome tile is drawn for this reader (DESIGN-onboarding-home-landing-fable.md §4.2-§4.3, core `welcomeShape`): a
+ * member's, full for seven days after joining, then one band, until the tour ends or Got it (on the account, or on this phone
+ * just now). Never where BeanPool's part was drawn first for another community on this phone (`welcomeElsewhere`,
+ * utils/welcome-part.ts). A join date not heard keeps it full.
+ */
+export const welcomeShapeFor = (answer: Pick<HomeAnswer, 'me'>, ctx: Pick<HomeDrawContext, 'tourOver' | 'tourOpen' | 'now' | 'welcomeElsewhere'> = {}): WelcomeShape =>
+    !answer.me || ctx.welcomeElsewhere ? null : welcomeShape(!ctx.tourOpen && tourOverFor(answer, ctx), answer.me.joinedAt, ctx.now ?? Date.now());
+
+/** Whether the welcome tile is drawn at all, full or as its band ({@link welcomeShapeFor}). */
+export const welcomeUp = (answer: Pick<HomeAnswer, 'me'>, ctx: Pick<HomeDrawContext, 'tourOver' | 'tourOpen' | 'now' | 'welcomeElsewhere'> = {}): boolean =>
+    welcomeShapeFor(answer, ctx) !== null;
+
+/**
+ * Welcome's lines (§2.3), from the one Home answer, by core's one rule for both apps (`welcomeFacts`, home-welcome.ts):
+ * "You're in {community}." (none when the name isn't known; the global community's own sentence there), whose invite
+ * brought the reader (`me.invitedBy`, with a name to say), and whether they are the first one here (an owner alone on a new
+ * local community that nobody invited: "You're the first one here.", in place of the inviter's line).
+ */
+export function welcomeFacts(answer: Pick<HomeAnswer, 'me' | 'profile' | 'cards'>): WelcomeFacts {
+    return coreWelcomeFacts({ profile: String(answer.profile), me: answer.me, cards: answer.cards });
+}
+
+/**
  * A link to the tabs' first screen that means the Market's deals (`/` or `/(tabs)` with `tab=deals` or `dealsTab`, as
  * the map's "My deals" sends: app/(tabs)/map.tsx is not changed here): Home passes it on to the Market. Null otherwise.
  */
@@ -829,22 +1070,43 @@ export function marketForward(params: { tab?: string | string[]; dealsTab?: stri
  * A First steps line (§3.1), with what is done. `suggestion`: a line that never holds the card open (the phone can't
  * tick it: a knock is kept on the community knocked on, not here); it goes once the phone remembers a knock.
  */
-export interface StepLine { id: 'offer' | 'photo' | 'interests' | 'invite' | 'post' | 'ask' | 'name' | 'area' | 'sawLedger' | 'saidHello' | 'watch'; text: string; done: boolean; suggestion?: true }
+export interface StepLine {
+    id: 'offer' | 'photo' | 'interests' | 'need' | 'invite' | 'post' | 'ask' | 'name' | 'area' | 'sawLedger' | 'saidHello' | 'watch' | 'words' | 'notify';
+    text: string; done: boolean; suggestion?: true;
+}
+
+/**
+ * The two lines First steps ends with on both nodes (DESIGN-home-default-fable.md §2.4, §2.9), each only where it applies:
+ * "Keep your 12 words safe" while the node says the words are the only way back (`steps.words` false, or true once kept),
+ * and "Hear when someone answers you" on a phone that has to ask (`notify`, utils/notification-permission.ts
+ * `notifyStep`: null on Android 8 to 12, after the phone's no, or where notifications can't load; it stays through a Later).
+ */
+function lastLines(steps: NonNullable<HomeCards['steps']>, notify: boolean | null | undefined): StepLine[] {
+    const lines: StepLine[] = [];
+    if (typeof steps.words === 'boolean') lines.push({ id: 'words', text: t(FIRST_STEPS_WORDS.words), done: steps.words });
+    if (typeof notify === 'boolean') lines.push({ id: 'notify', text: t(FIRST_STEPS_WORDS.notify), done: notify });
+    return lines;
+}
 
 /**
  * `canInvite`: whether the reader can invite here ({@link invitesForReader}). The node sends `invited: false` wherever
  * invites are on, whatever its door (routes/home-answer.ts), so where only admins invite a plain member gets no invite
  * line: First steps finishes on the lines they can do.
  */
-export function stepLines(steps: NonNullable<HomeCards['steps']>, interestsSet: boolean, canInvite: boolean = true): StepLine[] {
+export function stepLines(steps: NonNullable<HomeCards['steps']>, interestsSet: boolean, canInvite: boolean = true, notify?: boolean | null): StepLine[] {
     const lines: StepLine[] = [
         { id: 'offer', text: t('Post your first Offer'), done: steps.firstOffer },
         { id: 'photo', text: t('Add a photo to your profile'), done: steps.photo },
         { id: 'interests', text: t('Pick a few things you like'), done: steps.interests || interestsSet },
     ];
+    // After the first Offer (a Need needs one where Beans are on): asking for one thing a neighbour could do (cold-start N2). A node
+    // from before the fact (`firstNeed` absent) has no such line and keeps the card up for nothing else, so none is drawn for it.
+    if (steps.firstOffer && typeof steps.firstNeed === 'boolean') {
+        lines.push({ id: 'need', text: t("Ask for one thing you'd pay a neighbour for"), done: steps.firstNeed });
+    }
     // After the first Offer, where invites are on (null: no such step here) and the reader can make one.
     if (steps.invited !== null && steps.firstOffer && canInvite) lines.push({ id: 'invite', text: t('Invite someone'), done: steps.invited });
-    return lines;
+    return [...lines, ...lastLines(steps, notify)];
 }
 
 /** Whether the answer carries a Find your community body the screen can read (its rows are checked as they are drawn). */
@@ -871,7 +1133,7 @@ function communityToAsk(find: HomeFind | undefined): boolean {
  * The first-week card replaces First steps for a global member (§3.2, §6): the seven real steps, ticked by the node's
  * facts; a done step never un-ticks; the card ends after 14 days or all done.
  */
-export function globalStepLines(steps: NonNullable<HomeCards['steps']>, _find?: HomeFind | undefined, _knocked?: boolean): StepLine[] {
+export function globalStepLines(steps: NonNullable<HomeCards['steps']>, _find?: HomeFind | undefined, _knocked?: boolean, notify?: boolean | null): StepLine[] {
     return [
         { id: 'name', text: t('Choose a name'), done: true },
         { id: 'area', text: t('Say roughly where you are'), done: !!steps.area },
@@ -880,6 +1142,8 @@ export function globalStepLines(steps: NonNullable<HomeCards['steps']>, _find?: 
         { id: 'post', text: t('Post something free or for swap'), done: !!steps.firstPost },
         { id: 'saidHello', text: t('Say hello to someone near you'), done: !!steps.saidHello },
         { id: 'watch', text: t("Tell me when a community starts here, or say you'd help start one"), done: !!steps.watch },
+        // The same two last lines as a local community's (§2.9).
+        ...lastLines(steps, notify),
     ];
 }
 
@@ -912,40 +1176,99 @@ export function probationSentence(p: HomeProbation | null | undefined): string |
 }
 
 /**
- * First steps as this node says it: a local community's lines (H2's, unchanged), or the global node's lines and the
- * new-account limits. `show`: a line it can tick is undone, or (global) the member is in their first 14 days or the
- * limits still apply (the node's rule and the web app's, #1517). The join date is the account's (`me.joinedAt`, as the
- * 30-day pin reads it; the node fills it and `steps.joinedAt` from the same row); none is not new.
+ * First steps as this node says it: a local community's lines, or the global node's lines and the new-account limits,
+ * each ending with the two lines of DESIGN-home-default-fable.md §2.4 where they apply. Only what is left is drawn
+ * (`left`), with one quiet line of progress (`count`, "2 of 5 done"). `show`: a line is left and the card's days aren't
+ * up: 30 after joining on a local community (core `firstStepsOver`, the node's own rule), the global node's first 14
+ * days (its `young` rule, unchanged: a join date not heard is not new there). The join date is the account's
+ * (`me.joinedAt`, as the 30-day pin reads it; the node fills it and `steps.joinedAt` from the same row).
  */
 export function firstSteps(
-    answer: HomeAnswer, ctx: Pick<HomeDrawContext, 'interests' | 'role' | 'knocked' | 'now'>,
-): { lines: StepLine[]; note: string | null; show: boolean } {
-    const s = answer.cards.steps;
-    if (!s) return { lines: [], note: null, show: false };
+    answer: HomeAnswer, ctx: Pick<HomeDrawContext, 'interests' | 'role' | 'knocked' | 'now' | 'notify' | 'giftUp'>,
+): { lines: StepLine[]; left: StepLine[]; count: string; note: string | null; show: boolean } {
+    const sent = answer.cards.steps;
+    if (!sent) return { lines: [], left: [], count: '', note: null, show: false };
+    // "Keep your 12 words safe" is ticked by the account's say-so as the card is ({@link wordsKeptOn}); a sign-in's copy
+    // linked here (`words` null) stays no line.
+    const s = sent.words === false && wordsKeptOn(answer) ? { ...sent, words: true } : sent;
     const global = answer.profile === 'global';
-    const lines = global
-        ? globalStepLines(s, answer.cards.find, !!ctx.knocked)
-        : stepLines(s, ctx.interests.length > 0, invitesForReader(answer.features, ctx.role));
+    const all = global
+        ? globalStepLines(s, answer.cards.find, !!ctx.knocked, ctx.notify)
+        : stepLines(s, ctx.interests.length > 0, invitesForReader(answer.features, ctx.role), ctx.notify);
+    // The gift's card asks for the first Offer while it is on Home: one ask, not two.
+    const lines = ctx.giftUp ? all.filter((line) => line.id !== 'offer') : all;
+    const left = firstStepsLeft(lines);
+    const count = firstStepsCount(lines);
     const note = global ? probationSentence(answer.me?.probation) : null;
-    const joined = Date.parse(answer.me?.joinedAt ?? s.joinedAt ?? '');
-    const young = Number.isFinite(joined) && (ctx.now ?? Date.now()) - joined < STEPS_NEW_DAYS * DAY_MS;
+    const joinedAt = answer.me?.joinedAt ?? s.joinedAt ?? null;
+    const now = ctx.now ?? Date.now();
     if (global) {
+        const joined = Date.parse(joinedAt ?? '');
+        const young = Number.isFinite(joined) && now - joined < STEPS_NEW_DAYS * DAY_MS;
         // §3.2, §6: the card ends after 14 days or all done
-        return { lines, note, show: young && lines.some(l => !l.done) };
+        return { lines, left, count, note, show: young && left.length > 0 };
     }
-    return { lines, note: null, show: lines.some(l => !l.done) };
+    return { lines, left, count, note: null, show: left.length > 0 && !firstStepsOver(joinedAt, now, 'local') };
 }
 
 /**
  * "Near you" (§3.1): on the global node the nearest first, those with no distance after in the order they came; then
- * starred categories first, each part keeping that order (interests reorder, never filter). Elsewhere what's new, starred
+ * what the member starred first, each part keeping that order (interests reorder, never filter). Elsewhere what's new, starred
  * first, as H2 drew it. The node orders it so too, but the phone's stars can be newer than its answer.
  */
-export function marketInOrder<T extends { category: string; distanceKm?: number | null }>(
-    items: readonly T[], interests: readonly string[], profile: string, normalise: (c: string) => string = c => c,
+export function marketInOrder<T extends { category: string; tags?: readonly string[] | string | null; distanceKm?: number | null; pinned?: boolean | null }>(
+    items: readonly T[], interests: readonly string[], profile: string,
 ): T[] {
     const near = profile === 'global' ? nearestFirst(items) : [...items];
-    return starredFirst(near, i => i.category, interests, normalise);
+    const ordered = starredFirst(near, i => ({ category: i.category, tags: i.tags }), interests);
+    // A live pin leads whatever the stars and the distance say (the node put it first; the phone's reordering keeps it there).
+    return [...ordered.filter(i => i.pinned), ...ordered.filter(i => !i.pinned)];
+}
+
+/**
+ * The unit after a Need's price, in the words the Market's list card writes it with (market.tsx `priceUnit`, so no new words):
+ * per hour, day, week or month; none for a fixed price (a total) or a kind this build does not know.
+ */
+export function askedUnit(priceType: string | null | undefined): string {
+    if (!isPriceUnit(priceType)) return '';
+    switch (priceType) {
+        case 'hourly': return t('/Hr', undefined, 'price per hour');
+        case 'daily': return t('/Dy', undefined, 'price per day');
+        case 'weekly': return t('/Wk', undefined, 'price per week');
+        case 'monthly': return t('/Mo', undefined, 'price per month');
+        case 'yearly': return t('/Yr', undefined, 'price per year');
+        case 'per_kg': return t('/kg', undefined, 'price per kilo');
+        case 'fixed':
+        case 'each':
+            return '';
+        default: {
+            const _exhaustive: never = priceType;
+            return _exhaustive;
+        }
+    }
+}
+
+/**
+ * The second line of an "Asked near you" row ("20 Beans · 2h ago", "20 Beans /Hr · 2h ago", "Free · 3d ago"): what the Need pays,
+ * with its unit when it is priced by the hour, day, week or month (the Need it opens says the same), where Beans show, then how
+ * long ago it was asked. A Need that asks nothing says Free, with no unit; a node that sent no figure, or one without Beans, says
+ * no price. Never a price the node did not send.
+ */
+export function askedFacts(p: Pick<HomeNeedItem, 'price_c' | 'priceType' | 'createdAt'>, showsBeans: boolean, nowMs: number = Date.now()): string {
+    // Whole hundredths only (isHundredths): a figure that isn't one says no price, never a number.
+    const price = showsBeans && isHundredths(p.price_c)
+        ? (freePriceWords(p.price_c, 'need') ?? [beansAmount(p.price_c), askedUnit(p.priceType)].filter(Boolean).join(' '))
+        : null;
+    return [price, timeAgoInWords(p.createdAt, nowMs)].filter(Boolean).join(' · ');
+}
+
+/** The 📌 a pinned Home row draws before its title (DESIGN-pinning-fable.md §2.2): nothing on any other row. */
+export function pinMark(row: { pinned?: boolean | null }): string {
+    return row.pinned ? '📌 ' : '';
+}
+/** A pinned Home row's text with its 📌 before it (see pinMark). */
+export function withPin(text: string, row: { pinned?: boolean | null }): string {
+    return `${pinMark(row)}${text}`;
 }
 
 function nearestFirst<T extends { distanceKm?: number | null }>(items: readonly T[]): T[] {
@@ -971,43 +1294,83 @@ export function cardsToDraw(answer: HomeAnswer, layout: HomeLayout | null, ctx: 
             case 'find': return isFindCard(c.find);
             case 'steps': return firstSteps(answer, ctx).show;
             case 'interests': return !!answer.me && (ctx.interests.length === 0 || ctx.tuneOpen);
-            // A member's only, never a visitor's. On a saved list it is drawn whenever it is there: Done or Skip takes it
-            // off (endTourLayout), and a member who puts it back from Add a card gets it (the picker offers it to
-            // whoever wants it, design §1). A Home never saved shows it until the tour ends (shownLayout).
-            case 'start': return !!answer.me;
+            // The welcome tile (DESIGN-onboarding-home-landing-fable.md §4.1-§4.3): a member's only, never a visitor's, until the
+            // tour is done or Got it; full for seven days, a band after (core `welcomeShape`). The picker offers it only then.
+            case 'start': return welcomeUp(answer, ctx);
             // A member's only, never a visitor's; a suspended member still learns the app.
             case 'tips': return !!answer.me && !!ctx.tipsUp;
             case 'invite': return !global && canInvite && !!answer.me?.firstOffer;
             case 'market': return !!c.market && (c.market.items.length > 0 || !!c.market.examples);
+            // Real open Needs only: drawn while the node sent a row, never an empty box (cold-start N2).
+            case 'asked': return !!c.asked && Array.isArray(c.asked.items) && c.asked.items.length > 0;
+            // Learn something local (slice K7): while it has a row this app can draw (core learnHomeLines); a member with
+            // nothing to show gets no card, and an arriving card is drawn by the same rule.
+            case 'learn': return learnHomeLines(c.learn, LEARN_OPENS) !== null;
             case 'decide': return !!c.decide && decideLines(c.decide, answer.features, 0).length > 0;
             // Drawn with no body too (SEARCH_OFFLINE_LINE), so a member on 2G knows the add took; a search that finds
             // nothing says so (searchEmptyLine).
             case 'search': return true;
+            // A member's chat (DESIGN-home-chosen-chat-fable.md §2): drawn with no body too ("Pick a chat", the name before
+            // the node answers, "You're no longer in this chat." with Remove): the frame never drops it by itself.
+            case 'chat': return !!answer.me;
             // Worked out on the phone; drawn only where a place is known (CARD-FRAME §4).
             case 'sky': return skyOf(answer, { settings }, ctx.place) !== null;
             case 'community': return true;
+            // The forum's newest topics (slice F3 part 2): worked out on the phone from the forum's list, a member's (drawn with no
+            // body yet too, so it never jumps in when the list comes), and a visitor's where anyone may read the forum ("From the
+            // forum", slice F7: its body draws the frame only around something).
+            case 'forum': return !!answer.me || forumPublicOn(answer.features);
             // A Your tools card (home-tools-card) or a tool's card: worked out on the phone (asks: 'none').
             case 'tools': return !!answer.me;
             default: return isToolHomeCard(type) ? !!answer.me : c[id] !== undefined;
         }
     };
-    // No saved layout: Getting started until the tour ends, then the starter set (a Done whose write is still out).
-    const base = shownLayout(answer, layout, ctx);
-    const out = cardOrder(base, pinned).filter(shows);
-    // A Home never saved folds its cards behind Getting started while it is up (§1): Skip or Done brings them.
-    if (!base?.updatedAt && out.some(c => c.type === 'start')) return out.filter(c => c.type === 'start' || FIXED.has(c.type) || pinned.includes(c.id));
-    return out;
+    // No saved layout: the default list, Welcome on top, until the tour ends, then the same less Welcome (a Done whose
+    // write is still out). Nothing folds behind Welcome: the cards are there from the first second (DESIGN-home-default §2.2).
+    const base = withVisitorForum(shownLayout(answer, layout, ctx), answer);
+    return cardOrder(base, pinned).filter(shows);
+}
+
+/** "From the forum" (slice F7) on a visitor's Home where anyone may read the forum: after the Market card, beside "Near you". */
+function withVisitorForum(layout: HomeLayout | null, answer: HomeAnswer): HomeLayout | null {
+    if (answer.me || !layout || !forumPublicOn(answer.features) || layout.cards.some(c => c.type === 'forum')) return layout;
+    const cards = layout.cards.slice();
+    cards.splice(cards.findIndex(c => c.type === 'market') + 1, 0, { id: 'forum', type: 'forum' });
+    return { ...layout, cards };
 }
 
 /**
  * The community's word on the account's way back, from an answer that asked for `safety` and was answered as the
- * account's own (a `me`): `cards.safety` present is a 12-words member with no sign-in, absent is not. Null when the answer
- * can't say (not asked, or a visitor's answer), and the "one way back" card asks for itself as before.
+ * account's own (a `me`). Null when the answer can't say (not asked, or a visitor's answer), and the "one way back" card
+ * asks for itself as before.
+ *
+ * - `me.wayBack` (DESIGN-home-default-fable.md §2.5, the node's D1) decides who it is for: `covered` (a sign-in's copy is
+ *   linked there) is no reminder; `words` is a reminder for every member whose words are the only way back, however they
+ *   joined.
+ * - `door`: whether the node takes a sign-in from them, which is `cards.safety` (the 12-words door's rule, the only one
+ *   routes/open-join.ts `linkState` accepts): the card offers "Add a sign-in" only then (review of #3110, round 2).
+ * - `kept`: the member said they still have their words (on the card, or Yes after the kit), anywhere ({@link wordsKeptOn}):
+ *   the account's `me.wordsKept`, so it holds once First steps has gone (day 15 on global, day 30 on a local community,
+ *   or every line done: the node then sends no `steps`).
+ * - A node from before D1 sends no `wayBack`: `cards.safety` alone, as before.
  */
-export function safetyWord(answer: HomeAnswer, asked: readonly string[]): { words: boolean; joinedAt: number | null } | null {
+export function safetyWord(answer: HomeAnswer, asked: readonly string[]): { words: boolean; joinedAt: number | null; door?: boolean; kept?: boolean } | null {
     if (!answer.me || !asked.includes('safety')) return null;
     const joined = answer.me.joinedAt ? Date.parse(answer.me.joinedAt) : NaN;
-    return { words: !!answer.cards.safety, joinedAt: Number.isFinite(joined) ? joined : null };
+    const joinedAt = Number.isFinite(joined) ? joined : null;
+    const door = !!answer.cards.safety;
+    const way = answer.me.wayBack;
+    if (way !== 'words' && way !== 'covered') return { words: door, joinedAt };
+    if (way === 'covered') return { words: false, joinedAt };
+    return { words: true, joinedAt, door, kept: wordsKeptOn(answer) };
+}
+
+/**
+ * Whether the account says the member still has their 12 words: `me.wordsKept`, on every answer of their own (review of
+ * #3114, round 2), or First steps' `steps.words` true (a node from before `wordsKept`). One way: only `true` counts.
+ */
+export function wordsKeptOn(answer: Pick<HomeAnswer, 'me' | 'cards'>): boolean {
+    return answer.me?.wordsKept === true || answer.cards.steps?.words === true;
 }
 
 // ── Needs you: the phone's own lines, and the node's ──────────────────────────────────────────────────────────────
@@ -1048,16 +1411,27 @@ const sameDeal = (a: NeedsYouTarget, b: NeedsYouTarget) => a.to === 'deal' && b.
 export function mergeNeeds(
     node: readonly HomeNeedsItem[] | null | undefined, local: LocalNeeds | null, now: number, features?: HomeAnswer['features'] | null,
 ): NeedsYouEntry[] {
+    // A short standing deal's live line (needs-you.ts standingEntries) is no "deal waiting": the phone holding one still
+    // shows the node's deal line when it has none of its own, less the node's copy of that same standing deal (by txId).
     const phoneHas = (kind: NeedsYouKind) => kind === 'message'
         ? !!local?.kinds.has('message')
-        : kind === 'deal' && !!local?.entries.some(e => e.kind === 'deal');
+        : kind === 'deal' && !!local?.entries.some(e => e.kind === 'deal' && !e.standingId);
+    const phoneStanding = new Set((local?.entries ?? []).flatMap(e => (e.standingId && e.target.to === 'deal' ? [e.target.txId] : [])));
+    const sameStanding = (i: HomeNeedsItem) => i.kind === 'deal' && i.target.to === 'deal' && phoneStanding.has(i.target.txId);
     // A vote lands on Commons → Decide: never on a node without it (the node sends none there; this keeps it so).
     const lands = (i: HomeNeedsItem) => i.target.to !== 'decide' || !features || decideOnNode(features);
-    const fromNode = (node ?? []).filter(i => !phoneHas(i.kind) && lands(i))
-        .map((i): NeedsYouEntry => ({ kind: i.kind, count: i.count, accent: i.accent, label: voteLabelHere(i, now), target: i.target }));
+    const fromNode = (node ?? []).filter(i => !phoneHas(i.kind) && !sameStanding(i) && lands(i))
+        .map((i): NeedsYouEntry => ({
+            kind: i.kind,
+            count: i.count,
+            accent: i.accent,
+            label: i.kind === 'ask' ? capitalFirst(inviteAskNeedsLine(i.count)) : i.kind === 'learn' ? knowledgeToCheckLine(i.count) : voteLabelHere(i, now),
+            target: i.target,
+        }));
     const fromPhone = (local?.entries ?? []).map(e => {
         // One deal the node names too: its words carry the listing's title.
-        const named = e.kind === 'deal' ? (node ?? []).find(i => i.kind === 'deal' && sameDeal(i.target, e.target)) : undefined;
+        // A standing deal's live line keeps the phone's own words (translated, the day count from this clock).
+        const named = e.kind === 'deal' && !e.standingId ? (node ?? []).find(i => i.kind === 'deal' && sameDeal(i.target, e.target)) : undefined;
         return named ? { ...e, label: named.label } : e;
     });
     const rank = (k: NeedsYouKind) => NEEDS_YOU_PRIORITY.indexOf(k);
@@ -1084,33 +1458,31 @@ export function needsLineA11y(e: NeedsYouEntry): string {
 export const groupThousands = (n: number) => String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g, ',');
 
 /**
- * −35, 12, 12.5: a true minus sign, at most two decimals, none when whole; thousands grouped in English as always, the
- * decimal separator the language's (core's formatCount and formatNumber).
+ * A figure in whole hundredths of a Bean, in words: −3500 → "−35", 1200 → "12", 1250 → "12.50", 123400 → "1,234" (core
+ * formatHundredths: a true minus sign, two decimals unless whole, thousands grouped in English, the language's decimal
+ * mark). Anything that isn't whole hundredths is "—", never a number.
  */
-export function formatBeans(n: number): string {
-    const r = Math.round(n * 100) / 100;
-    const abs = Math.abs(r);
-    const text = Number.isInteger(abs) ? formatCount(abs) : formatNumber(abs);
-    return r < 0 ? `−${text}` : text;
+export function formatBeans(c: number): string {
+    return formatHundredths(c);
 }
 
-/** "12 Beans", "1 Bean", "−35 Beans": an amount of Beans in words (the word is translated: design M2). */
-export function beansAmount(n: number): string {
-    return tn(n, '{n} Bean', '{n} Beans', { n: formatBeans(n) });
+/** "12 Beans", "1 Bean", "−35 Beans" from whole hundredths (1200, 100, −3500): the word translated (design M2), its plural form read from the Beans. */
+export function beansAmount(c: number): string {
+    return tn(isHundredths(c) ? c / 100 : 0, '{n} Bean', '{n} Beans', { n: formatHundredths(c) });
 }
 
 /** Your Beans (§3.1): own balance only. Tiers are merit badges: the word, nothing about what it opens. */
 export function beansLines(b: NonNullable<HomeCards['beans']>): { main: string; sub: string | null } {
-    if (!b.activated && b.balance === 0) {
+    if (!b.activated && b.balance_c === 0) {
         return { main: t('0 Beans · nothing to repay'), sub: t('Your credit opens with a first trade.') };
     }
     if (b.frozen) {
-        return { main: beansAmount(b.balance), sub: t('Spending is paused for now. You can still receive and sell.') };
+        return { main: beansAmount(b.balance_c), sub: t('Spending is paused for now. You can still receive and sell.') };
     }
-    if (!b.activated) return { main: beansAmount(b.balance), sub: t('Your credit opens with a first trade.') };
+    if (!b.activated) return { main: beansAmount(b.balance_c), sub: t('Your credit opens with a first trade.') };
     // The node names the tier by its English id: shown as the tier's word (utils/trust-tier.ts), one it doesn't know as it came.
     const tier = b.tier && Object.prototype.hasOwnProperty.call(TIER_WORDS, b.tier) ? t(TIER_WORDS[b.tier as TierName]) : b.tier || null;
-    return { main: t('{amount} · room to spend {room}', { amount: beansAmount(b.balance), room: formatBeans(b.room) }), sub: tier };
+    return { main: t('{amount} · room to spend {room}', { amount: beansAmount(b.balance_c), room: formatBeans(b.room_c) }), sub: tier };
 }
 
 /** The community's card (§3.1): its name and totals, public by rule. */
@@ -1258,7 +1630,7 @@ export function eventLine(e: HomeEventItem): string {
     const place = e.online ? t('Online') : copy ? (copy.from ? copyFromLine(copy.from) : null) : e.place;
     // A repeating event's rule rides after its next date: "Fri 16 Oct · ↻ Every Friday · Working bee, The hall".
     const repeats = repeatCaption(e.repeat ?? null, e.repeatUntil ?? null);
-    return `${eventHomeWhen(e)}${repeats ? ` · ↻ ${repeats}` : ''} · ${e.title}${place ? `, ${place}` : ''}`;
+    return `${eventHomeWhen(e)}${repeats ? ` · ↻ ${repeats}` : ''} · ${pinMark(e)}${e.title}${place ? `, ${place}` : ''}`;
 }
 
 /** An event's answer, beside it on Home; and as the screen reader says it. Shown through t(). */
@@ -1275,8 +1647,10 @@ export function marketCaption(profile: string): string {
 }
 
 /** A card's caption: its type's name (fixed words, never member text); the Market's and the community's depend on the node. */
-export function cardCaption(type: HomeCardId, answer: Pick<HomeAnswer, 'profile' | 'cards'>): string {
+export function cardCaption(type: HomeCardId, answer: Pick<HomeAnswer, 'profile' | 'cards'> & Partial<Pick<HomeAnswer, 'me'>>): string {
     if (type === 'community') return communityLines(answer.cards.community, answer.profile, false).title;
+    // A visitor's forum card (slice F7): "From the forum", beside "Near you".
+    if (type === 'forum' && answer.me === null) return t(FORUM_VISITOR_WORDS.card);
     // The one you keep is a project: "Your project" (group decisions §3.1). A node too old to say: "Your enterprise".
     if (type === 'enterprise' && answer.cards.enterprise?.lifecycle === 'bounded') return t('Your project');
     return cardName(type, answer.profile);
@@ -1288,8 +1662,11 @@ export function cardCaption(type: HomeCardId, answer: Pick<HomeAnswer, 'profile'
 export const HOME_DOORBELLS: ReadonlySet<string> = new Set([
     'new_post', 'transaction_completed', 'decision_vote_cast', 'group_updated', 'profile_updated', 'system_announcement',
 ]);
-/** One read after a burst of doorbells (§5.2: debounced 3 s), never one per bell. */
-export const HOME_DOORBELL_SETTLE_MS = 3_000;
+/**
+ * One read after a burst of doorbells (§5.2: debounced 3 s), never one per bell. This is the wait after a bell about the
+ * member themself; a bell that reached a crowd of phones at once waits a random 3 to 15 s instead (createDoorbellDebounce).
+ */
+export const HOME_DOORBELL_SETTLE_MS = HOME_BELL_SETTLE_MS;
 /** The backstop, as the header's (NeedsYouIcons SAFETY_POLL_MS), while Home is in front. Never a per-card timer. */
 export const HOME_SAFETY_POLL_MS = 120_000;
 /** How long the header draws from Home's answer instead of its own reads (§5.2 "fresher than 120 s"). */
@@ -1310,26 +1687,44 @@ export function isHomeDoorbellFor(data: unknown, me: string | null | undefined):
 /**
  * A debouncer for the doorbell: each bell pushes the read back to `settleMs` after the last one, so a burst costs one
  * read. Pure over its timer functions, for the tests.
+ *
+ * With `crowd`, a bell it names (one that reached every phone near a listing at once: @beanpool/core isCrowdDoorbell) is
+ * read after `crowd.delayMs()` instead (a random 3 to 15 s, each device its own), set by the first of a burst and never
+ * pushed back, so it is read at the latest that long after it rang and a run of bells cannot hold the read off. Bells
+ * about the member themself still wait `settleMs` after the last, as before. Whichever is read first covers the other
+ * (@beanpool/core createHomeBellSettle, which the web app's Home uses too).
  */
 export function createDoorbellDebounce(
     run: () => void,
     settleMs: number = HOME_DOORBELL_SETTLE_MS,
-    timers: { set: (fn: () => void, ms: number) => unknown; clear: (t: unknown) => void } = {
-        set: (fn, ms) => setTimeout(fn, ms), clear: t => clearTimeout(t as ReturnType<typeof setTimeout>),
-    },
+    timers?: HomeBellTimers,
     /** Which bells count: {@link isHomeDoorbell}, or Home's {@link isHomeDoorbellFor} its member. */
     wanted: (data: unknown) => boolean = isHomeDoorbell,
+    /** Which counted bells reached a crowd, and how long this device waits for one. */
+    crowd?: { is: (data: unknown) => boolean; delayMs: () => number },
 ): { ring: (data: unknown) => void; cancel: () => void } {
-    let timer: unknown = null;
+    const settle = createHomeBellSettle({ run, settleMs, crowdDelayMs: crowd?.delayMs, timers });
     return {
         ring(data) {
-            if (!wanted(data)) return;
-            if (timer !== null) timers.clear(timer);
-            timer = timers.set(() => { timer = null; run(); }, settleMs);
+            if (wanted(data)) settle.ring(!!crowd?.is(data));
         },
         cancel() {
-            if (timer !== null) timers.clear(timer);
-            timer = null;
+            settle.cancel();
         },
     };
+}
+
+/** Home's crowd rule for this member (index.tsx): who counts as a crowd's bell, and this device's own random wait. */
+export function homeCrowdFor(me: () => string | null | undefined): { is: (data: unknown) => boolean; delayMs: () => number } {
+    return { is: data => isCrowdDoorbell(data, me()), delayMs: () => crowdBellDelayMs() };
+}
+
+/**
+ * What Home's answer says is live for the notifications card (slice N3, core `notifyLive`): the open deals (Your deals'
+ * `open`, asked with "Your way back in" whether or not the card is on Home) and the events with the member's own answer
+ * (Coming up's rows, where that card is asked). The member's listings and waiting lines are read from the phone itself
+ * (utils/db.ts getMyPosts, getMyLinesWaiting). Nothing new is asked of the node.
+ */
+export function homeNotifyLive(answer: { cards?: Pick<HomeCards, 'deals' | 'events'> } | null | undefined): { deals: number | null; events: HomeEventItem[] | null } {
+    return { deals: answer?.cards?.deals?.open ?? null, events: answer?.cards?.events?.items ?? null };
 }

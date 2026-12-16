@@ -5,12 +5,20 @@ import {
 import { KeyboardAvoidingView, KeyboardController } from 'react-native-keyboard-controller';
 import { MaterialCommunityIcons } from '@expo/vector-icons';
 import {
-    FREE_TAGS_MAX, FREE_TAG_TOO_SHORT, POST_TAGS_MAX, TAG_COMMA, TOO_MANY_TAGS, TYPED_TAG_WORDS,
-    enterTypedTags, exactLibraryTag, lastTagOff, suggestTags, tagChildren, tagIndex, t, typedTag, type RefusedTag,
+    FREE_TAGS_MAX, FREE_TAG_TOO_SHORT, LIBRARY_ASK_MS, POST_TAGS_MAX, TAG_COMMA, TOO_MANY_TAGS, TYPED_TAG_WORDS, communityTagsFor,
+    didYouMeanTag, enterTypedTags, exactLibraryTag, lastTagOff, mergedInto, suggestTags, tagChildren, tagIndex, t, tn, typedTag,
+    isLang, type CommunityTag, type LibraryElsewhere, type LibraryLabel, type RefusedTag,
 } from '@beanpool/core';
+import { loadCommunityTags, loadLibraryTagFor } from '../utils/community-tags';
 import { useTheme, useStyles } from '../app/ThemeContext';
 import { hapticTick, hapticWarning } from '../utils/haptics';
 import { dismissKeyboardWithin } from '../utils/keyboard-dismiss';
+import { LANGUAGE_NAMES } from '../utils/language-choice';
+
+/** A language as the language list names it, in itself ("Deutsch"); a code this app has no name for, as the code. */
+function languageName(lang: string): string {
+    return isLang(lang) ? LANGUAGE_NAMES[lang] : lang;
+}
 
 /**
  * How long the field has been still when a Backspace is a fresh press. React Native's key press has no repeat flag, and a
@@ -31,7 +39,23 @@ export interface TagPickerProps {
     title?: string;
     description?: string;
     testID?: string;
+    /** Where this community's typed tags come from (GET /api/free-tags); read once each time the sheet opens. */
+    communityTags?: () => Promise<CommunityTag[]>;
+    /** The library tag a word is the label of in another language, and that language (GET /api/free-tags?q=, slice F5), or
+     *  null; rejects when it can't be had, and the picker then asks again later. */
+    libraryTagFor?: (text: string) => Promise<LibraryLabel | null>;
+    /**
+     * The member's own tags alone, never the library's (a page of Local knowledge carries no library ids): no suggestions,
+     * categories, library matches or "Did you mean", and a library label typed is the member's own word (core typed-tags.ts
+     * `freeOnly`). Takes `onFreeTagsChange`; `value` and `onChange` are not read. The web's picker does the same.
+     */
+    freeOnly?: boolean;
+    /** The lines under the field in place of the Market's two, in the member's language (the caller's t()). */
+    hints?: readonly string[];
 }
+
+/** No library tags: a free-only picker's (one list, so a render never makes a new one). */
+const NO_LIBRARY_TAGS: string[] = [];
 
 export function TagPicker({
     value,
@@ -43,8 +67,12 @@ export function TagPicker({
     title = '',
     description = '',
     testID = 'tag-picker',
+    communityTags = loadCommunityTags,
+    libraryTagFor = loadLibraryTagFor,
+    freeOnly = false,
+    hints,
 }: TagPickerProps) {
-    const selectedTags = value ?? tags ?? [];
+    const selectedTags = freeOnly ? NO_LIBRARY_TAGS : value ?? tags ?? [];
     const { colors } = useTheme();
     const [sheetVisible, setSheetVisible] = useState(false);
     const [searchQuery, setSearchQuery] = useState('');
@@ -258,6 +286,21 @@ export function TagPicker({
             marginTop: 10,
             marginBottom: 8,
         },
+        // This community's typed tags, under the library's matches (slice F3): a two-line chip, the tag and its count.
+        usedHere: {
+            marginTop: 8,
+        },
+        usedChip: {
+            flexDirection: 'column',
+            alignItems: 'flex-start',
+            borderRadius: 16,
+            gap: 0,
+        },
+        usedCount: {
+            fontSize: 12,
+            color: colors.text.secondary,
+            flexShrink: 1,
+        },
         sectionWrap: {
             marginBottom: 16,
         },
@@ -290,6 +333,19 @@ export function TagPicker({
 
     const index = useMemo(() => tagIndex(), [sheetVisible]);
 
+    // This community's typed tags (slice F3): read when the sheet opens, none until they come or when they can't.
+    const canType = !!onFreeTagsChange;
+    const [community, setCommunity] = useState<CommunityTag[]>([]);
+    useEffect(() => {
+        // Where only the member's own are taken, this community's listing tags are not offered (Learn's are not among them).
+        if (!sheetVisible || !canType || freeOnly) return;
+        let live = true;
+        communityTags().then((list) => { if (live) setCommunity(list); }, () => {});
+        return () => { live = false; };
+    }, [sheetVisible, canType, freeOnly, communityTags]);
+    // A word an owner merged into a library tag commits as that tag (core community-tags.ts).
+    const merged = useMemo(() => mergedInto(community, index), [community, index]);
+
     const toggleTag = (id: string) => {
         if (selectedTags.includes(id)) {
             hapticTick();
@@ -314,7 +370,6 @@ export function TagPicker({
         onFreeTagsChange?.(freeTags.filter((other) => other !== tag));
     };
 
-    const canType = !!onFreeTagsChange;
     const held = { tags: selectedTags, freeTags };
 
     // The typed word has found its tag. Left in the field, Done would put back one just taken off.
@@ -325,7 +380,7 @@ export function TagPicker({
 
     /** Commits what is typed (core typed-tags.ts); false when a piece was refused and stays in the field with its words. */
     const enter = (text: string, done: boolean): boolean => {
-        const entry = enterTypedTags(text, held, done, index);
+        const entry = enterTypedTags(text, held, done, index, merged, freeOnly);
         const added = entry.tags.length !== selectedTags.length || entry.freeTags.length !== freeTags.length;
         if (entry.tags.length !== selectedTags.length) onChange(entry.tags);
         if (entry.freeTags.length !== freeTags.length) onFreeTagsChange?.(entry.freeTags);
@@ -382,29 +437,52 @@ export function TagPicker({
 
     // Up to 8 suggestions from title, description and category
     const suggestions = useMemo(() => {
-        return suggestTags(title, description, { category, limit: 8, index });
-    }, [title, description, category, index]);
+        return freeOnly ? [] : suggestTags(title, description, { category, limit: 8, index });
+    }, [title, description, category, index, freeOnly]);
 
     // Search results (from 2 chars)
     const searchResults = useMemo(() => {
         const q = searchQuery.trim();
-        if (q.length < 2) return [];
+        if (q.length < 2 || freeOnly) return [];
         const found = index.search(q, 12);
         // A plural ("lemons") is no prefix of its label, and Enter picks that label: it has a row like any other.
         const exact = canType ? exactLibraryTag(q, index) : null;
         return exact && !found.includes(exact) ? [exact, ...found] : found;
-    }, [searchQuery, index, canType]);
+    }, [searchQuery, index, canType, freeOnly]);
 
     // What Enter would do with the field now. A word still being typed is not yet too short.
-    const typed = canType ? typedTag(searchQuery, held, index) : null;
+    const typed = canType ? typedTag(searchQuery, held, index, merged, freeOnly) : null;
+    // Under the library's matches: this community's tags the typing reaches, never one with a library label's letters.
+    const usedHere = canType ? communityTagsFor(searchQuery, community, held, { shadowed: (tag) => exactLibraryTag(tag, index) !== null }) : [];
     const addable = typed?.kind === 'free' && !freeTags.includes(typed.tag) ? typed.tag : null;
+    // A word "Add" would make that is a library tag's label in another language (slice F5): the node is asked once the field
+    // is still, once per word, and the field offers that tag above the "Add" row, naming the language. Never while the
+    // library rows list anything for the word (core didYouMeanTag), and then not asked at all. Only an answer is kept: a
+    // failed ask is asked again. Return still adds the member's own word. The web's picker does the same.
+    const [elsewhere, setElsewhere] = useState<LibraryElsewhere | null>(null);
+    const askedNode = useRef(new Map<string, LibraryLabel | null>());
+    const listed = searchResults.length > 0;
+    useEffect(() => {
+        if (!sheetVisible || !addable || listed || freeOnly) return;
+        const known = askedNode.current.get(addable);
+        if (known !== undefined) { setElsewhere({ tag: addable, found: known }); return; }
+        let live = true;
+        const timer = setTimeout(() => {
+            libraryTagFor(addable).then((found) => {
+                askedNode.current.set(addable, found);
+                if (live) setElsewhere({ tag: addable, found });
+            }, () => {});
+        }, LIBRARY_ASK_MS);
+        return () => { live = false; clearTimeout(timer); };
+    }, [sheetVisible, addable, listed, freeOnly, libraryTagFor]);
+    const meant = freeOnly ? null : didYouMeanTag(addable, elsewhere, held, searchResults, index);
     const shownRefusal = refused ?? (typed?.kind === 'refused' && typed.why !== FREE_TAG_TOO_SHORT ? typed : null);
 
     // Groups for the selected category
     const groups = useMemo(() => {
-        if (!category) return [];
+        if (!category || freeOnly) return [];
         return tagChildren(category);
-    }, [category]);
+    }, [category, freeOnly]);
 
     const chosenChips = (
         <>
@@ -448,7 +526,7 @@ export function TagPicker({
             <View style={styles.chipsRow}>
                 {chosenChips}
 
-                {(selectedTags.length < POST_TAGS_MAX || (canType && freeTags.length < FREE_TAGS_MAX)) && (
+                {((!freeOnly && selectedTags.length < POST_TAGS_MAX) || (canType && freeTags.length < FREE_TAGS_MAX)) && (
                     <Pressable
                         style={styles.addBtn}
                         onPress={openSheet}
@@ -487,7 +565,7 @@ export function TagPicker({
                             <MaterialCommunityIcons name="magnify" size={20} color={colors.text.muted} style={{ marginRight: 8 }} />
                             <TextInput
                                 style={styles.searchInput}
-                                placeholder={t('Search tags...')}
+                                placeholder={freeOnly ? t(TYPED_TAG_WORDS.typeOne) : t('Search tags...')}
                                 placeholderTextColor={colors.text.muted}
                                 value={searchQuery}
                                 onChangeText={typeInField}
@@ -496,7 +574,7 @@ export function TagPicker({
                                 {...(canType ? { onSubmitEditing: () => { enter(searchQuery, true); }, submitBehavior: 'submit' as const, returnKeyType: 'done' as const } : {})}
                                 autoCapitalize="none"
                                 autoCorrect={false}
-                                accessibilityLabel={t('Search tags')}
+                                accessibilityLabel={freeOnly ? t(TYPED_TAG_WORDS.typeOne) : t('Search tags')}
                             />
                             {searchQuery.length > 0 && (
                                 <Pressable
@@ -549,13 +627,33 @@ export function TagPicker({
                                             })}
                                         </View>
                                     )}
+                                    {usedHere.length > 0 && (
+                                        <View style={styles.usedHere} testID="tag-picker-used-here">
+                                            <Text style={styles.sectionTitle}>{t('Tags used here')}</Text>
+                                            <View style={styles.chipsRow}>
+                                                {usedHere.map((c) => (
+                                                    <Pressable
+                                                        key={`#${c.tag}`}
+                                                        style={[styles.chip, styles.usedChip]}
+                                                        onPress={() => (c.mergeInto ? pickFound(c.mergeInto) : enter(c.tag, true))}
+                                                        accessibilityRole="button"
+                                                    >
+                                                        <Text style={styles.chipText}>{c.mergeInto ? index.label(c.mergeInto) : `#${c.tag}`}</Text>
+                                                        <Text style={styles.usedCount}>
+                                                            {[c.mergeInto ? `#${c.tag}` : '', c.listings > 0 ? tn(c.listings, 'Used on {n} listing', 'Used on {n} listings') : '']
+                                                                .filter(Boolean).join(' · ')}
+                                                        </Text>
+                                                    </Pressable>
+                                                ))}
+                                            </View>
+                                        </View>
+                                    )}
                                 </View>
                             ) : (
                                 <>
                                     {canType && (
                                         <View style={styles.sectionWrap}>
-                                            <Text style={styles.hint}>{t(TYPED_TAG_WORDS.arePublic)}</Text>
-                                            <Text style={styles.hint}>{t(TYPED_TAG_WORDS.yourWords)}</Text>
+                                            {(hints ?? [t(TYPED_TAG_WORDS.arePublic), t(TYPED_TAG_WORDS.yourWords)]).map((line) => <Text key={line} style={styles.hint}>{line}</Text>)}
                                         </View>
                                     )}
                                     {suggestions.length > 0 && (
@@ -661,6 +759,13 @@ export function TagPicker({
                             )}
                         </ScrollView>
 
+                        {/* The library tag the typed word names in another language, just above the row that adds the word itself. */}
+                        {meant && (
+                            <Pressable style={styles.addTypedRow} onPress={() => pickFound(meant.id)} accessibilityRole="button" testID="tag-picker-did-you-mean">
+                                <MaterialCommunityIcons name="tag-outline" size={18} color={colors.brand.primary} />
+                                <Text style={styles.addTypedText}>{t(TYPED_TAG_WORDS.didYouMean, { tag: index.label(meant.id), language: languageName(meant.lang) })}</Text>
+                            </Pressable>
+                        )}
                         {/* The last row, and held below the list: on a short sheet twelve results would push it under the keyboard. */}
                         {addable && (
                             <Pressable style={styles.addTypedRow} onPress={() => enter(searchQuery, true)} accessibilityRole="button" testID="tag-picker-add-typed">

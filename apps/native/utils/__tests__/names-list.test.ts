@@ -36,20 +36,21 @@ vi.mock('expo-secure-store', () => ({
 vi.mock('react-native', () => ({ Platform: { OS: 'android' } }));
 /** On: the phone's copy of its pin is over the 1 MiB cap (makeNamesCopy throws, as core does for a pin that big). */
 const copyTooBig = vi.hoisted(() => ({ on: false }));
-vi.mock('@beanpool/core', async (importOriginal) => {
+vi.mock('../../../../packages/beanpool-core/dist/names-list-trust.js', async (importOriginal) => {
     const core = await importOriginal<typeof import('@beanpool/core')>();
     return { ...core, makeNamesCopy: (...a: Parameters<typeof core.makeNamesCopy>) => { if (copyTooBig.on) throw new Error('too big'); return core.makeNamesCopy(...a); } };
 });
 
 import { getPublicKey } from '@noble/ed25519';
 import {
-    newNamesListKey, sealNamesEntry, openNamesEntry, newNamesEntryId, makeNamesGeneration, makeNamesShare, readNamesGeneration,
+    newNamesListKey, openNamesEntry, newNamesEntryId, makeNamesGeneration, makeNamesShare, readNamesGeneration,
     readNamesShare, namesKeyQr, namesKeyCode, namesListKeyCode, namesBoxDigest, emptyNamesPin, namesShareHeader, sealNamesRing, NAMES_REFUSAL_REASONS, toEd25519Pkcs8,
-    readNamesCopy, makeNamesCopy, namesPinForNextCopy,
+    readNamesCopy, makeNamesCopy, namesPinForNextCopy, syncNames,
     type NamesGeneration, type NamesShare,
 } from '@beanpool/core';
 import { bytesToHex } from '../crypto';
 import { boundSignatureValid } from './server-signature-check';
+import { CID, FakeNode, type Admin, type Sent } from './names-fake-node';
 import { lightColors, darkColors } from '../../constants/colors';
 import {
     writeNamesPinTo, offersNamesList, openNamesList, checkEachOther, removeOldKey, removeOldKeyAndOpen, unkeptRemovalsOf, putHistoryBack, makeKeyOnThisPhone, followServerHistory, sendKeysAgain,
@@ -62,8 +63,12 @@ import { NAMES_TEXT_ON, NAMES_TOUCH_TARGETS, namesListStyleSpec } from '../names
 import { exceptionsFailureText, HEALTH_COPY } from '../community-health';
 import type { BeanPoolIdentity } from '../identity';
 
+/** The names list's own code since S1 (#2936): the phone's adapter and the flows it moved into core, so a source check guards both. */
+const namesListSource = () => [path.join(__dirname, '../names-list.ts'),
+    ...['flows', 'debts', 'health', 'invite'].map((m) => path.join(__dirname, `../../../../packages/beanpool-core/src/names-list-${m}.ts`))]
+    .map((f) => fs.readFileSync(f, 'utf8')).join('\n');
+
 const COMMUNITY = 'https://mullum.beanpool.org';
-const CID = 'a1b2c3d4e5f60718';
 const PLANTED = ['Zebedee Quillfeather', 'Lives by the old cannery', 'Ottoline Brackenbury'];
 
 async function admin(callsign: string, pkcs8 = false): Promise<BeanPoolIdentity> {
@@ -72,7 +77,6 @@ async function admin(callsign: string, pkcs8 = false): Promise<BeanPoolIdentity>
     return { publicKey: pub, privateKey: bytesToHex(pkcs8 ? toEd25519Pkcs8(seed) : seed), callsign } as BeanPoolIdentity;
 }
 
-interface Sent { url: string; method: string; headers: Record<string, string>; body: string }
 let sent: Sent[] = [];
 let answer: (req: Sent) => { status: number; body?: unknown } = () => ({ status: 500 });
 /** Set to make the next matching request fail as a dropped connection, before (`lost: false`) or after the node acts. */
@@ -114,187 +118,6 @@ const nothingReadable = (s: Sent) => PLANTED.every((p) => !s.body.toLowerCase().
 const sentAs = (method: string, p: string) => sent.filter((s) => s.method === method && new URL(s.url).pathname === p);
 /** "Nothing read or written": the only request was the state, and no request carried a sealed entry. */
 const onlyStateRead = () => sent.every((s) => s.method === 'GET' && new URL(s.url).pathname === '/api/names/state');
-
-type Admin = { pubkey: string; callsign: string; role: 'owner' | 'admin' };
-/** What the node shows one phone instead; `quiet` hides that a holder of the current key was marked as no admin. */
-type View = Partial<{ admins: Admin[]; hide: string[]; current: string | null; communityId: string; extraShares: NamesShare[]; quiet: boolean }>;
-
-/**
- * A community's node as the phones see it: the key history, the shares, the entries, the admins, by the same rules as
- * apps/server engine/names-list.ts. `views` shows a phone something else.
- */
-class FakeNode {
-    gens = new Map<string, NamesGeneration>();
-    shares = new Map<string, NamesShare>();
-    entries: SealedEntryRow[] = [];
-    admins: Admin[] = [];
-    marks = new Set<string>();
-    log: { actor: string; action: string; subject: string | null }[] = [];
-    views = new Map<string, View>();
-    /** The names keys went by before a re-key (the server follows rekey_audit_log to the member's callsign). */
-    former: Record<string, string> = {};
-    /** The locked copies (design §4), by owner; null: a node from before them (no `myCopy`, no route). */
-    copies: Map<string, { header: string; signature: string; box: unknown; seq: number; headN: number; headId: string | null; savedAt: string; digest: string }> | null = null;
-    /** Called before each request is answered: lets a test make something land first. */
-    onRequest: ((req: Sent) => void) | null = null;
-    /** Set when the node makes one branch of a fork its current (then each statement it takes moves it on). */
-    head: string | null = null;
-    current(): NamesGeneration | null {
-        if (this.head) return this.gens.get(this.head) ?? null;
-        return [...this.gens.values()].sort((a, b) => b.n - a.n)[0] ?? null;
-    }
-    /** `mayHold` (design Addendum 4): maker, and both ends of every share naming the id; for the freeze and `no_key`. */
-    holdersOf(id: string): Set<string> {
-        const out = new Set<string>();
-        const g = this.gens.get(id);
-        if (g) out.add(g.maker);
-        for (const s of this.shares.values()) if (s.keyIds.includes(id)) { out.add(s.from); out.add(s.to); }
-        for (const m of this.marks) if (m.endsWith(`|${id}`)) out.delete(m.split('|')[0]);
-        return out;
-    }
-    /** `holds`: on the holder's own word (maker, or its own share header lists the id); for keyIds, holders and ask_for_share. */
-    holds(id: string): Set<string> {
-        const out = new Set<string>();
-        const g = this.gens.get(id);
-        if (g) out.add(g.maker);
-        for (const s of this.shares.values()) if (s.keyIds.includes(id)) out.add(s.from);
-        for (const m of this.marks) if (m.endsWith(`|${id}`)) out.delete(m.split('|')[0]);
-        return out;
-    }
-    keyIdsOf(pk: string): string[] {
-        return [...this.gens.keys()].filter((id) => this.holds(id).has(pk)).sort();
-    }
-    /** Ids an admin deleted, newest last (the log's `delete` lines). */
-    deleted: string[] = [];
-    reconcile(): void {
-        const cur = this.current();
-        if (!cur) return;
-        const admins = new Set(this.admins.map((a) => a.pubkey));
-        for (const h of this.holdersOf(cur.id)) {
-            if (!admins.has(h) && !this.marks.has(`${h}|${cur.id}`)) {
-                this.marks.add(`${h}|${cur.id}`);
-                this.log.push({ actor: 'node', action: 'holder_dropped', subject: h });
-            }
-        }
-    }
-    isAdmin(pk: string) { return this.admins.some((a) => a.pubkey === pk); }
-    stateFor(me: string): NamesState {
-        const v = this.views.get(me) ?? {};
-        const admins = v.admins ?? this.admins;
-        const gens = [...this.gens.values()].filter((g) => !(v.hide ?? []).includes(g.id)).sort((a, b) => a.n - b.n);
-        const cur = v.current !== undefined ? (v.current ? this.gens.get(v.current) ?? null : null) : this.current();
-        const holders = cur ? this.holds(cur.id) : new Set<string>();
-        const holdersOfCurrent = admins.map((a) => a.pubkey).filter((k) => holders.has(k));
-        const byKey: Record<string, number> = {};
-        for (const e of this.entries) byKey[e.keyId] = (byKey[e.keyId] ?? 0) + 1;
-        const meRow = admins.find((a) => a.pubkey === me);
-        return {
-            communityId: v.communityId ?? CID,
-            current: cur ? { id: cur.id, n: cur.n } : null,
-            generations: gens.map((g) => ({ statement: g.statement, signature: g.signature, id: g.id, n: g.n, parentId: g.parentId, maker: g.maker, drops: g.drops })),
-            shares: [...this.shares.values(), ...(v.extraShares ?? [])].map((s) => ({ header: s.header, signature: s.signature, from: s.from, to: s.to, headId: s.headId, keyIds: s.keyIds, trusts: s.trusts, ...(s.to === me && s.box ? { box: s.box } : {}) })),
-            admins: admins.map((a) => ({ ...a, keyIds: this.keyIdsOf(a.pubkey), holdsCurrent: holders.has(a.pubkey) })),
-            holdersOfCurrent,
-            droppedHolders: cur && !v.quiet ? [...this.marks].filter((m) => m.endsWith(`|${cur.id}`)).map((m) => m.split('|')[0]) : [],
-            nobodyHoldsKey: !!cur && holdersOfCurrent.length === 0,
-            newKeyNeeded: !!cur && !v.quiet && [...this.marks].some((m) => m.endsWith(`|${cur.id}`)),
-            callsigns: { ...this.former, ...Object.fromEntries(this.admins.map((a) => [a.pubkey, a.callsign])) },
-            settings: { twoAdminsToConfirm: false, namesShownToMembers: false },
-            counts: { entries: this.entries.length, confirmed: 0, awaitingSecond: 0, byKey, locked: 0 },
-            me: { pubkey: me, role: meRow?.role ?? null, owner: meRow?.role === 'owner' },
-            ...(this.copies ? { myCopy: ((c) => (c ? { seq: c.seq, headN: c.headN, headId: c.headId, savedAt: c.savedAt, digest: c.digest } : null))(this.copies.get(me)) } : {}),
-        };
-    }
-    put(g: NamesGeneration): void { this.gens.set(g.id, g); }
-    add(key: Uint8Array, keyId: string, name: string, by = 'x'): string {
-        const id = newNamesEntryId();
-        this.entries.push({ id, ciphertext: sealNamesEntry(key, id, keyId, { name, note: '' }), keyId, createdBy: by, createdAt: '2026-10-01', updatedBy: null, updatedAt: '' });
-        return id;
-    }
-    answer(req: Sent): { status: number; body?: unknown } {
-        const who = req.headers['X-Public-Key'];
-        if (!who || !boundSignatureValid(req, who)) return { status: 401, body: { error: 'unsigned', code: 'unsigned' } };
-        if (!this.isAdmin(who)) return { status: 403, body: { error: 'Only the community’s owners and admins can open the names list.', code: 'admins_only' } };
-        this.onRequest?.(req);
-        this.reconcile();
-        const { pathname } = new URL(req.url);
-        const body = req.body ? JSON.parse(req.body) : {};
-        const err = (status: number, code: string) => ({ status, body: { error: code, code } });
-        if (req.method === 'GET' && pathname === '/api/names/state') return { status: 200, body: this.stateFor(who) };
-        if (req.method === 'GET' && pathname === '/api/names/entries') return { status: 200, body: { current: this.current()?.id ?? null, entries: this.entries, confirmations: [], deleted: [...this.deleted].reverse() } };
-        if (req.method === 'DELETE' && pathname.startsWith('/api/names/entries/')) {
-            const id = pathname.split('/').pop()!;
-            if (!this.entries.some((e) => e.id === id)) return err(404, 'no_entry');
-            this.entries = this.entries.filter((e) => e.id !== id);
-            this.deleted.push(id);
-            this.log.push({ actor: who, action: 'delete', subject: null });
-            return { status: 200, body: { id } };
-        }
-        if (req.method === 'GET' && pathname === '/api/names/log') return { status: 200, body: { log: [], total: 0 } };
-        if (req.method === 'POST' && pathname === '/api/names/generations') {
-            const g = readNamesGeneration(body, CID);
-            if (!g) return err(400, 'bad_signature');
-            if (this.gens.has(g.id)) return { status: 200, body: { id: g.id, n: g.n, code: 'exists' } };
-            const cur = this.current();
-            if ((g.parentId ?? null) !== (cur?.id ?? null) || g.n !== (cur ? cur.n + 1 : 1)) return err(409, 'stale');
-            if (g.maker === who && body.replay !== true && cur) {
-                const holders = [...this.holds(cur.id)].filter((k) => this.isAdmin(k));
-                if (holders.length && !holders.includes(who)) return err(409, 'ask_for_share');
-            }
-            this.gens.set(g.id, g);
-            if (this.head) this.head = g.id;
-            this.log.push({ actor: who, action: cur ? 'key_changed' : 'key_made', subject: null });
-            return { status: 201, body: { id: g.id, n: g.n } };
-        }
-        if (req.method === 'POST' && pathname === '/api/names/shares') {
-            const s = readNamesShare(body, CID);
-            if (!s || s.from !== who) return err(400, 'bad_signature');
-            if (!s.box) return err(400, 'bad_box');
-            if (!this.isAdmin(s.to)) return err(400, 'not_admin');
-            if (!this.gens.has(s.headId) || s.keyIds.some((id) => !this.gens.has(id))) return err(400, 'unknown_key');
-            this.shares.set(`${s.from}|${s.to}`, s);
-            this.log.push({ actor: who, action: 'key_shared', subject: s.to });
-            return { status: 200, body: { to: s.to } };
-        }
-        if ((req.method === 'POST' && pathname === '/api/names/entries') || (req.method === 'PUT' && pathname.startsWith('/api/names/entries/'))) {
-            const cur = this.current();
-            if (!cur) return err(409, 'no_list_key');
-            if ([...this.marks].some((m) => m.endsWith(`|${cur.id}`))) return err(409, 'new_key_first');
-            if (body.keyId !== cur.id) return err(409, 'stale_key');
-            if (!this.holdersOf(cur.id).has(who)) return err(403, 'no_key');
-            const id = req.method === 'POST' ? body.id : pathname.split('/').pop()!;
-            const row = this.entries.find((e) => e.id === id);
-            if (req.method === 'POST') {
-                if (row) return err(409, 'entry_exists');
-                this.entries.push({ id, ciphertext: body.ciphertext, keyId: body.keyId, createdBy: who, createdAt: new Date().toISOString(), updatedBy: who, updatedAt: '' });
-                return { status: 201, body: { id } };
-            }
-            if (!row) return err(404, 'no_entry');
-            row.ciphertext = body.ciphertext;
-            row.keyId = body.keyId;
-            return { status: 200, body: { id } };
-        }
-        if (this.copies && req.method === 'PUT' && pathname === '/api/names/copy') {
-            // As apps/server engine/names-list.ts saveNamesCopy: read, owner, exists, stale, upsert; no log line.
-            const r = readNamesCopy(body);
-            if (!r.ok) return err(400, 'bad_copy');
-            const c = r.copy;
-            if (c.owner !== who) return err(403, 'not_yours');
-            const old = this.copies.get(who);
-            if (old && old.header === c.header) return { status: 200, body: { seq: c.seq, code: 'exists' } };
-            if (old && c.seq <= old.seq) return { status: 409, body: { error: 'stale_copy', code: 'stale_copy', seq: old.seq } };
-            this.copies.set(who, { header: c.header, signature: c.signature, box: c.box, seq: c.seq, headN: c.headN, headId: c.headId, savedAt: c.savedAt, digest: c.boxDigest });
-            return { status: 200, body: { seq: c.seq } };
-        }
-        if (this.copies && req.method === 'GET' && pathname === '/api/names/copy') {
-            const c = this.copies.get(who);
-            if (!c) return err(404, 'no_copy');
-            this.log.push({ actor: who, action: 'copy_restored', subject: null });
-            return { status: 200, body: { header: c.header, signature: c.signature, box: c.box } };
-        }
-        return err(404, 'not_found');
-    }
-}
 
 /** What a phone holds, read back from its sealed pin. */
 const pinOf = (me: BeanPoolIdentity) => readNamesPinFrom(STORE, me.publicKey, COMMUNITY);
@@ -1031,7 +854,7 @@ describe('D. Lost phones, re-keys, dead ends', () => {
 
     it('D8 the refusals are exactly five; no "old key" state is left in the app', () => {
         expect([...NAMES_REFUSAL_REASONS]).toEqual(['other_community', 'untrusted_maker', 'missing_record', 'different_history', 'rolled_back']);
-        const src = fs.readFileSync(path.join(__dirname, '../names-list.ts'), 'utf8') + fs.readFileSync(path.join(__dirname, '../../app/names-list.tsx'), 'utf8');
+        const src = namesListSource() + fs.readFileSync(path.join(__dirname, '../../app/names-list.tsx'), 'utf8');
         for (const gone of ['old_key', 'firstTrust', 'keyChanged', 'salvage', 'reEncrypt', 'makeNewKeyOnThisPhone', 're-encrypt', 'waitingAdmins']) expect(src).not.toContain(gone);
     });
 });
@@ -1228,7 +1051,7 @@ describe('H. Re-admission by id, abandoned keys, the removal check (design Adden
         expect(f.ok && f.value.plan.kind).toBe('ready');
         const three = node.current()!;
         expect(three).toMatchObject({ maker: bea.publicKey, drops: [abe.publicKey, zed.publicKey].sort() });
-        expect(f.ok && f.value.notices.some((w) => w.startsWith('The list has a new key without') && w.includes('@Abe') && w.includes('@Zed') && w.includes('on a key history it has since left'))).toBe(true);
+        expect(f.ok && f.value.notices.some((w) => w.startsWith('The list has a new key without') && w.includes('@Abe') && w.includes('@Zed') && w.includes('on a key history this device isn’t on'))).toBe(true);
         expect(f.ok && f.value.pin.trusted).not.toContain(abe.publicKey);
         // Nothing from Bea to Abe after the tap; his lost phone holds neither key.
         expect(sent.slice(tap).filter((x) => x.method === 'POST' && new URL(x.url).pathname === '/api/names/shares'
@@ -2565,7 +2388,7 @@ describe('F6 the words are the design\'s (§9), and the old ones are gone', () =
         // Round 7: when the new key is this phone's own drop, the holder only sends the key; this phone makes the new one.
         expect(plain(NAMES_COPY.waitOwnKey(['A'], ['X']))).toBe("The list needs a new key without @X before anything more is written. This phone makes it once it holds the list's current key: @A will send that the next time they open the names list.");
         // Round 14 (the re-review's :1078): true when the followed history removed them too, in another statement.
-        expect(plain(NAMES_COPY.newKeyCarried(['X']))).toBe("The list has a new key without @X: this phone had removed their key on a key history it has since left.");
+        expect(plain(NAMES_COPY.newKeyCarried(['X']))).toBe("The list has a new key without @X: their key had been removed on a key history this device isn't on.");
         expect(plain(NAMES_COPY.checkAgain('X', 4))).toBe("Key 4 removed @X's key. If @X is an admin again, check each other's phones again: a check made before this phone took key 4 doesn't count past it.");
         expect(plain(`${NAMES_COPY.newKeyMade(['X'])} ${NAMES_COPY.newKeySent(['A'], [])}`)).toBe('The list has a new key because @X is no longer an admin. Nothing this phone writes from now on can be read with the keys @X had. This phone has sent the new key to the admins it trusts.');
         expect(plain(NAMES_COPY.newKeyRemoved(['X']))).toBe("The list has a new key that @X's old phone can't read. If @X gets a new phone, check its code and this phone will send the keys.");
@@ -2644,7 +2467,8 @@ describe('reads and refusals', () => {
         const exp = screen.slice(screen.indexOf('const exportPdf'), screen.indexOf('const setTwoAdmins'));
         expect(exp.indexOf('Alert.alert(COPY.exportTitle')).toBeLessThan(exp.indexOf('fetchNamesList(anchor, identity, true)'));
         expect(exp.indexOf('fetchNamesList(anchor, identity, true)')).toBeLessThan(exp.indexOf('printToFileAsync'));
-        expect(exp).toContain('openEntries(fresh.value, opened)');
+        // V2: the PDF carries each entry's voucher mark, so the export opens the entries with the vouchers list too.
+        expect(exp).toContain('openEntries(fresh.value, opened, vouchers)');
         expect(exp).toContain('deleteAsync(uri');
     });
 
@@ -2819,7 +2643,8 @@ describe.each([['light', lightColors], ['dark', darkColors]] as const)('F8 the n
         expect(drawn).toBeLessThanOrEqual(room);
         expect(spec.qrBox.backgroundColor).toBe('#ffffff');
         expect(spec.camera.aspectRatio).toBe(1);
-        const modal = screen.slice(screen.indexOf('<Modal'), screen.indexOf('</Modal>'));
+        // The scanner is a LightBarModal (light status-bar icons over its black, components/LightBarModal.tsx).
+        const modal = screen.slice(screen.indexOf('<LightBarModal'), screen.indexOf('</LightBarModal>'));
         expect(modal).toContain('<CameraView');
         expect(modal).not.toMatch(/TextInput|KeyboardAwareScrollView|KeyboardProvider/);
         expect(spec.scanner.flex).toBe(1);
@@ -3329,15 +3154,80 @@ describe('§8 21. Two phones, one key: the higher-seq copy is merged, never roll
         expect(after.chain.map((l) => l.id)).toEqual(phoneB.chain.map((l) => l.id));
         expect(Object.keys(after.ring)).toEqual(expect.arrayContaining([k1, k2]));
         expect(sentAs('GET', '/api/names/copy').length).toBe(1);
-        expect(a.notices).toContain(NAMES_COPY.copyNewer);
-        expect((await open(ada)).notices).not.toContain(NAMES_COPY.copyNewer);
+        expect(a.notices).toContain(NAMES_COPY.secondDevice);
+        expect((await open(ada)).notices).not.toContain(NAMES_COPY.secondDevice);
         // The merge itself: the further chain kept whichever side holds it, never a lower number, no key of either lost.
-        const ab = mergeNamesPins(was, phoneB);
-        const ba = mergeNamesPins(phoneB, was);
+        const ab = mergeNamesPins(was, phoneB).pin;
+        const ba = mergeNamesPins(phoneB, was).pin;
         for (const m of [ab, ba]) {
             expect(m.chain.map((l) => l.id)).toEqual(phoneB.chain.map((l) => l.id));
             expect(m.copy.seq).toBe(Math.max(was.copy.seq, phoneB.copy.seq));
             expect(Object.keys(m.ring).sort()).toEqual([...new Set([...Object.keys(was.ring), ...Object.keys(phoneB.ring)])].sort());
+        }
+    });
+
+    it('M10 (ruling DESIGN-names-list-merge-rule-fable.md §3, §4): a merge that carries a drop from a fork says secondDevice once, checkAgainOtherDevice once, and the new key it makes says newKeyCarried; nothing reaches the removed admin', async () => {
+        const { node, phones: [owen, ada, bea, cy, dan] } = await community(['Owen', 'Ada', 'Bea', 'Cy', 'Dan'], true);
+        const standby = { gens: new Map(node.gens), shares: new Map(node.shares) };
+        const phoneA = takePhone(ada);
+        const keptA = (await pinOf(ada))!;
+        // Device B (Ada's other device), on the main server: Bea is no longer an admin, Owen's key 2 (X) drops her, B takes it.
+        node.admins = [role(owen, 'owner'), role(ada), role(cy), role(dan)];
+        for (let i = 0; i < 2; i++) { await open(owen); await open(ada); }
+        const X = node.current()!;
+        expect(X).toMatchObject({ maker: owen.publicKey, drops: [bea.publicKey] });
+        expect((await pinOf(ada))!.dropped[bea.publicKey]).toBe(X.id);
+        expect(nodeCopy(node, ada)!.seq).toBeGreaterThan(keptA.copy.seq);
+        // A standby takes over from the older copy (Bea an admin there, Dan not): Cy's phone makes key 2 (W) dropping Dan.
+        node.gens = new Map(standby.gens); node.shares = new Map(standby.shares);
+        node.admins = [role(owen, 'owner'), role(ada), role(bea), role(cy)];
+        for (let i = 0; i < 2; i++) await open(cy);
+        const W = node.current()!;
+        expect(W).toMatchObject({ maker: cy.publicKey, drops: [dan.publicKey] });
+        // Device A never saw X: it took W (and W's key from Cy's box) before B's copy reached it.
+        putPhone(ada, phoneA);
+        const tookW = syncNames({ pin: keptA, state: node.stateFor(ada.publicKey), me: ada }).pin;
+        expect(tookW.chain.map((l) => l.id)).toEqual([keptA.chain[0].id, W.id]);
+        expect(tookW.ring[W.id]).toBeDefined();
+        expect(tookW.trusted).toContain(bea.publicKey);
+        expect(await writeNamesPinTo(STORE, ada.publicKey, COMMUNITY, tookW)).toBe(true);
+        // A opens: B's newer copy is a fork; A's record is kept, X joins abandoned, the drop of Bea carries.
+        sent = [];
+        const tap = sent.length;
+        const a = await open(ada);
+        const made = node.current()!;
+        expect(made).toMatchObject({ maker: ada.publicKey, parentId: W.id, drops: [bea.publicKey] });
+        expect(a.pin.abandoned).toContain(X.id);
+        expect(a.pin.trusted).not.toContain(bea.publicKey);
+        expect(a.notices).toContain(NAMES_COPY.secondDevice);
+        expect(a.notices).toContain(NAMES_COPY.checkAgainOtherDevice('Bea'));
+        expect(a.notices).toContain(NAMES_COPY.newKeyCarried(['Bea']));
+        for (const w of a.notices) {
+            expect(w).not.toMatch(/Use one phone|this one removed|another device checked|this phone had removed their key on a key history it has since left/);
+        }
+        // Said once.
+        const again = await open(ada);
+        expect(again.notices).not.toContain(NAMES_COPY.secondDevice);
+        expect(again.notices).not.toContain(NAMES_COPY.checkAgainOtherDevice('Bea'));
+        // Nothing from this key to Bea, and no header vouching for her.
+        const shares = sent.slice(tap).filter((x) => x.method === 'POST' && new URL(x.url).pathname === '/api/names/shares').map((x) => readNamesShare(JSON.parse(x.body), CID)!);
+        expect(shares.filter((x) => x.to === bea.publicKey)).toEqual([]);
+        for (const x of shares) expect(x.trusts).not.toContain(bea.publicKey);
+    });
+
+    it('M10 F6: the old two-device words are gone, and the new ones are the ruling\'s §4 sentences', () => {
+        const plain = (w: string) => w.replace(/’/g, "'");
+        expect('copyNewer' in NAMES_COPY).toBe(false);
+        expect(plain(NAMES_COPY.secondDevice)).toBe('Your account opened the names list on another device since this one last did. This device has taken what that one saved: its checks, its removals and its keys.');
+        expect(plain(NAMES_COPY.checkAgainOtherDevice('X'))).toBe("@X's key was removed on one of your devices and checked on another, and this device can't tell which came last, so the removal stands here. If @X is an admin, check their code here once.");
+        const call = (f: (...a: unknown[]) => unknown) => { try { return String(f('X', 'X', 'X')); } catch { return String(f(['X'], ['X'], ['X'])); } };
+        const said = Object.values(NAMES_COPY).flatMap((v) => (typeof v === 'string' ? [v] : typeof v === 'function' ? [call(v as (...a: unknown[]) => unknown)] : []));
+        for (const w of said) expect(w).not.toMatch(/Use one phone|this one removed|another device checked|has since left/);
+        for (const file of ['../../packages/beanpool-core/src/names-list-flows.ts', 'components/key-lines.ts', 'app/names-list.tsx']) {
+            expect(fs.readFileSync(path.join(__dirname, '../..', file), 'utf8')).not.toMatch(/Use one phone|on a key history it has since left/);
+        }
+        for (const file of fs.readdirSync(path.join(__dirname, '../../words'))) {
+            expect(fs.readFileSync(path.join(__dirname, '../../words', file), 'utf8'), file).not.toMatch(/Use one phone/);
         }
     });
 });
@@ -3351,7 +3241,7 @@ describe('§5 merging keeps this phone\'s pending key (review 4171117464)', () =
     it('the other pin\'s chain holds the pending statement: its key goes into the ring under that id', () => {
         const local = { ...emptyNamesPin(CID, me), chain: [link(K1, 1)], ring: { [K1]: 'k1-key' }, pending: { ...link(G, 2), key: 'g-key' }, copy: { seq: 5 } };
         const other = { ...emptyNamesPin(CID, me), chain: [link(K1, 1), link(G, 2)], ring: { [K1]: 'k1-key' }, copy: { seq: 6 } };
-        const m = mergeNamesPins(local, other);
+        const m = mergeNamesPins(local, other).pin;
         expect(m.chain.map((l) => l.id)).toEqual([K1, G]);
         expect(m.ring).toEqual({ [K1]: 'k1-key', [G]: 'g-key' });
         expect(m.copy.seq).toBe(6);
@@ -3361,7 +3251,7 @@ describe('§5 merging keeps this phone\'s pending key (review 4171117464)', () =
         const pending = { ...link(G, 2), key: 'g-key' };
         const local = { ...emptyNamesPin(CID, me), chain: [link(K1, 1)], ring: { [K1]: 'k1-key' }, pending, copy: { seq: 5 } };
         const other = { ...emptyNamesPin(CID, me), chain: [link(K1, 1)], ring: { [K1]: 'k1-key' }, copy: { seq: 6 } };
-        const m = mergeNamesPins(local, other);
+        const m = mergeNamesPins(local, other).pin;
         expect(m.pending).toEqual(pending);
         expect(m.ring).toEqual({ [K1]: 'k1-key' });
     });
@@ -3370,7 +3260,7 @@ describe('§5 merging keeps this phone\'s pending key (review 4171117464)', () =
         const X = '33'.repeat(32);
         const local = { ...emptyNamesPin(CID, me), chain: [link(K1, 1)], abandoned: [X], ring: { [K1]: 'k1-key', [X]: 'x-key' }, copy: { seq: 5 } };
         const other = { ...emptyNamesPin(CID, me), chain: [link(K1, 1), link(G, 2)], ring: { [K1]: 'k1-key', [G]: 'g-key' }, copy: { seq: 6 } };
-        const m = mergeNamesPins(local, other);
+        const m = mergeNamesPins(local, other).pin;
         expect(m.abandoned).toEqual([X]);
         expect(m.ring).toEqual({ [K1]: 'k1-key', [G]: 'g-key', [X]: 'x-key' });
     });
@@ -3452,22 +3342,109 @@ describe('§5 a copy the node didn\'t take: what the phone says, and nothing is 
         } finally { copyTooBig.on = false; }
     });
 
-    it('copy_other_address: refused with the address in the §5 words, nothing kept; Start afresh still works', async () => {
+    // §5.6 (b) of DESIGN-names-list-web-fable.md (slice S0b): the copy belongs to the community, not to an address. Byron
+    // answers to mullum and byron for good; an admin's phone that moves from one to the other keeps its own record.
+    const BYRON = 'https://byron.beanpool.org';
+    const copyNames = (node: FakeNode, me: BeanPoolIdentity) => node.copies!.get(ownerKey(node, me))!.header.split('\n')[2];
+    const putNames = () => sentAs('PUT', '/api/names/copy').map((x) => JSON.parse(x.body).header.split('\n')[2]);
+
+    it('M5: a copy saved under mullum restores under byron, with the words, and the next save names byron', async () => {
         const { node, phones: [, ada] } = await community(['Owen', 'Ada'], true);
-        const pin = namesPinForNextCopy((await pinOf(ada))!);
-        const c = makeNamesCopy({ pin, address: 'https://elsewhere.example.org', me: ada });
-        node.copies!.set(ownerKey(node, ada), { header: c.header, signature: c.signature, box: c.box, seq: c.seq, headN: c.headN, headId: c.headId, savedAt: c.savedAt, digest: c.boxDigest });
+        expect(copyNames(node, ada)).toBe(COMMUNITY);
+        // Ada's phone now uses the byron name: it keeps no record for that address, so it restores from the node's copy.
+        expect(await readNamesPinFrom(STORE, ada.publicKey, BYRON)).toBeNull();
+        const r = await openNamesList(BYRON, ada, STORE);
+        expect(r.ok ? 'ok' : `${r.code}: ${r.message}`).toBe('ok');
+        if (!r.ok) return;
+        expect(r.value.plan.kind).toBe('ready');
+        expect(named(r.value)).toEqual([PLANTED[0], PLANTED[1]].sort());
+        expect(r.value.notices).toContain(NAMES_COPY.copyOtherAddress(COMMUNITY, BYRON));
+        expect(NAMES_COPY.copyOtherAddress(COMMUNITY, BYRON)).toBe(
+            `Your names-list record was saved from ${COMMUNITY}. This device uses ${BYRON} for the same community, so it has taken the record as it is.`);
+        expect(r.value.notices.filter((w) => w.startsWith('Restored your names-list record from the server')).length).toBe(1);
+        expect(node.log.filter((l) => l.action === 'copy_restored').map((l) => l.actor)).toEqual([ada.publicKey]);
+        // Said once: the next open on byron doesn't say it again.
+        const second = await openNamesList(BYRON, ada, STORE);
+        expect(second.ok ? 'ok' : second.code).toBe('ok');
+        expect(second.ok && second.value.notices.includes(NAMES_COPY.copyOtherAddress(COMMUNITY, BYRON))).toBe(false);
+        // The next save, on byron: Bea joins, Ada checks her and sends her the keys; the copy goes first and names byron.
+        const bea = await admin('Bea');
+        node.admins.push(role(bea));
+        expect((await checkEachOther(STORE, ada, BYRON, node.stateFor(ada.publicKey), namesKeyQr(bea.publicKey))).ok).toBe(true);
+        expect((await checkEachOther(STORE, bea, COMMUNITY, node.stateFor(bea.publicKey), namesKeyQr(ada.publicKey))).ok).toBe(true);
+        sent = [];
+        const s = await sendKeysAgain(BYRON, ada, STORE, bea.publicKey);
+        expect(s.ok ? 'ok' : s.code).toBe('ok');
+        expect(putNames()).toEqual([BYRON]);
+        expect(copyNames(node, ada)).toBe(BYRON);
+        expect(sentAs('POST', '/api/names/shares').length).toBeGreaterThan(0);
+        // A wiped phone on byron restores it with nothing to say about addresses; one still on mullum is told byron saved it.
         wipe(ada);
-        const r = await openNamesList(COMMUNITY, ada, STORE);
-        expect(r.ok).toBe(false);
-        if (r.ok) return;
-        expect(r.code).toBe('copy_other_address');
-        expect(r.message).toBe(NAMES_COPY.copyOtherAddress('https://elsewhere.example.org'));
-        expect(COPY_REFUSED_CODES).toContain(r.code);
-        expect(await pinOf(ada)).toBeNull();
+        const onByron = await openNamesList(BYRON, ada, STORE);
+        expect(onByron.ok ? 'ok' : onByron.code).toBe('ok');
+        expect(onByron.ok && onByron.value.notices.some((w) => w.startsWith('Your names-list record was saved from'))).toBe(false);
+        expect((await readNamesPinFrom(STORE, ada.publicKey, BYRON))!.trusted).toContain(bea.publicKey);
+        wipe(ada);
+        expect((await open(ada)).notices).toContain(NAMES_COPY.copyOtherAddress(BYRON, COMMUNITY));
+    });
+
+    it('M5: a newer copy another device of this account saved under mullum is merged on byron, said with the address, never refused', async () => {
+        const { node, phones: [, ada] } = await community(['Owen', 'Ada'], true);
+        // Two devices of Ada's: one on mullum, one on byron holding the same record.
+        expect(await writeNamesPinTo(STORE, ada.publicKey, BYRON, (await pinOf(ada))!)).toBe(true);
+        // On mullum, Ada checks Bea and sends her the keys: the node's copy is newer, and names mullum.
+        const bea = await admin('Bea');
+        node.admins.push(role(bea));
+        await meet(node, ada, bea);
+        expect((await sendKeysAgain(COMMUNITY, ada, STORE, bea.publicKey)).ok).toBe(true);
+        const newer = node.copies!.get(ownerKey(node, ada))!;
+        expect(copyNames(node, ada)).toBe(COMMUNITY);
+        expect((await readNamesPinFrom(STORE, ada.publicKey, BYRON))!.copy.seq).toBeLessThan(newer.seq);
+        sent = [];
+        const r = await openNamesList(BYRON, ada, STORE);
+        expect(r.ok ? 'ok' : `${r.code}: ${r.message}`).toBe('ok');
+        if (!r.ok) return;
+        const merged = (await readNamesPinFrom(STORE, ada.publicKey, BYRON))!;
+        expect(merged.trusted).toContain(bea.publicKey);
+        expect(merged.copy.seq).toBeGreaterThanOrEqual(newer.seq);
+        // The merge says it as the S0 ruling words it (copyNewer is gone: DESIGN-names-list-merge-rule-fable.md §4).
+        expect(r.value.notices).toContain(NAMES_COPY.secondDevice);
+        expect(r.value.notices).toContain(NAMES_COPY.copyOtherAddress(COMMUNITY, BYRON));
+        expect(r.value.notices).not.toContain(NAMES_COPY.copyNotSaved);
+        // The byron device then saves past it, under its own address.
+        expect(putNames()).toEqual([BYRON]);
+        expect(node.copies!.get(ownerKey(node, ada))!.seq).toBeGreaterThan(newer.seq);
+    });
+
+    it('M6: a copy of another community id is still refused, under this address or another; nothing kept; Start afresh offered', async () => {
+        const { node, phones: [, ada] } = await community(['Owen', 'Ada'], true);
+        for (const address of [COMMUNITY, BYRON]) {
+            const c = makeNamesCopy({ pin: namesPinForNextCopy(emptyNamesPin('ffffffffffffffff', ada.publicKey)), address, me: ada });
+            node.copies!.set(ownerKey(node, ada), { header: c.header, signature: c.signature, box: c.box, seq: c.seq, headN: c.headN, headId: c.headId, savedAt: c.savedAt, digest: c.boxDigest });
+            wipe(ada);
+            const r = await openNamesList(COMMUNITY, ada, STORE);
+            expect(r.ok).toBe(false);
+            if (r.ok) return;
+            expect(r.code).toBe('copy_bad');
+            expect(r.message).toBe(NAMES_COPY.copyBad);
+            expect(COPY_REFUSED_CODES).toContain(r.code);
+            expect(await pinOf(ada)).toBeNull();
+            expect(sentAs('PUT', '/api/names/copy')).toEqual([]);
+        }
         const fresh = await startAfreshOnThisPhone(COMMUNITY, ada, STORE);
         expect(fresh.ok).toBe(true);
-        expect(node.copies!.get(ownerKey(node, ada))!.seq).toBeGreaterThan(c.seq);
+    });
+
+    it('Start afresh is not offered for a copy saved under another address: it is no refusal', () => {
+        expect(COPY_REFUSED_CODES).not.toContain('copy_other_address');
+        expect([...COPY_REFUSED_CODES].sort()).toEqual(['copy_bad', 'copy_stale']);
+        // The screen offers it only on a refused copy's code.
+        const screen = fs.readFileSync(path.join(__dirname, '../../app/names-list.tsx'), 'utf8');
+        expect(screen).toContain("setCopyRefused(COPY_REFUSED_CODES.includes(result.code ?? ''));");
+        expect(screen.match(/btn\(COPY\.startAfresh, startAfresh, 'danger'\)/g)).toHaveLength(1);
+        expect(screen).toContain("{copyRefused ? <View style={styles.buttonRow}>{btn(COPY.startAfresh, startAfresh, 'danger')}</View> : null}");
+        expect(screen).not.toContain('copy_other_address');
+        expect(namesListSource()).not.toContain('copy_other_address');
     });
 
     it('Send the keys again after a check: the copy is saved before the share, so the node\'s copy covers it and a wiped phone restores', async () => {
@@ -3500,6 +3477,8 @@ describe('§5 a copy the node didn\'t take: what the phone says, and nothing is 
             if (!r.ok) return;
             expect(r.value.plan.kind).toBe('ready');
             expect(node.log.filter((l) => l.action === 'copy_restored').map((l) => l.actor)).toEqual([ada.publicKey]);
+            // One address typed two ways is one address: nothing is said about another (§5.6 (b)).
+            expect(r.value.notices.some((w) => w.startsWith('Your names-list record was saved from'))).toBe(false);
         });
     }
 
@@ -3516,12 +3495,21 @@ describe('§5 a copy the node didn\'t take: what the phone says, and nothing is 
             expect(now.copy.seq).toBe(was.copy.seq);
             expect(now.chain.map((l) => l.id)).toEqual(was.chain.map((l) => l.id));
             expect(Object.keys(now.ring).sort()).toEqual(Object.keys(was.ring).sort());
-            expect(o.notices).toContain(NAMES_COPY.copyNewer);
+            expect(o.notices).toContain(NAMES_COPY.copyNotSaved);
             expect(sentAs('GET', '/api/names/copy').length).toBe(1);
             expect(sentAs('PUT', '/api/names/copy')).toEqual([]);
             expect(sentAs('POST', '/api/names/shares')).toEqual([]);
             expect(o.plan.kind).toBe('ready');
             expect(named(o)).toEqual([PLANTED[0], PLANTED[1]].sort());
         }
+    });
+});
+
+describe('the Vouchers filter: an owner role row has no budget figure (Marty, 9 Nov; review of 94c4e904)', () => {
+    it("an owner's role row says No limit, as the VOUCHERS section and the entry tag do", () => {
+        const screen = fs.readFileSync(path.join(__dirname, '../../app/names-list.tsx'), 'utf8');
+        const block = screen.slice(screen.indexOf("filter === 'vouchers' && filteredRoleVouchers.map("), screen.indexOf("filter === 'vouchers' && filteredRoleVouchers.map(") + 1200);
+        expect(block).toMatch(/rv\.noLimit\s*\n?\s*(\/\/[^\n]*\n\s*)?\?\s*t\('No limit · \{vouched\} vouched'/);
+        expect(block).toMatch(/:\s*t\('\{left\} of \{level\} left · \{vouched\} vouched'/);
     });
 });

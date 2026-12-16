@@ -1,16 +1,14 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
-import { View, Text, TextInput, Pressable, StyleSheet, SafeAreaView, ScrollView, ActivityIndicator } from 'react-native';
+import { View, Text, TextInput, Pressable, StyleSheet, SafeAreaView, ActivityIndicator } from 'react-native';
 import { StatusBar } from 'expo-status-bar';
+import { KeyboardAwareScrollView } from 'react-native-keyboard-controller';
 import { router, useLocalSearchParams, ErrorBoundary } from 'expo-router';
 
 export { ErrorBoundary };
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { useIdentity } from './IdentityContext';
 import { AvatarPickerSheet } from '../components/AvatarPickerSheet';
-import { OnboardingGuide } from '../components/OnboardingGuide';
 import { useNodeProfile } from '../utils/use-node-profile';
-import { beansOn } from '../utils/node-profile';
-import { howItWorksSubtitle } from '../utils/beans-off';
 import { updateCallsign } from '../utils/identity';
 import { updateMemberProfile, getMemberProfile } from '../utils/db';
 import { explicitEditAvatar, resolveProfilePublishAvatar, retireParkedPickAfterPublish, type ProfilePublishAvatar } from '../utils/avatar-value';
@@ -19,11 +17,14 @@ import { buildSignedHeaders } from '../utils/crypto';
 import { MemberAvatar } from '../components/MemberAvatar';
 import { checkCallsignAvailable, suggestCallsigns, type CallsignStatus } from '../utils/callsign-suggest';
 import { ownRowOf } from '../utils/own-profile-anchor';
+import { loadLastPhotoOffer, type PhotoOffer } from '../utils/last-photo-offer';
 import { palette, type AppColors } from '../constants/colors';
 import { useOnboardingColors } from './ThemeContext';
 import { AreaPicker } from '../components/AreaPicker';
 import { profileSteps, rememberAreaPlace, type ProfileStep } from '../utils/member-area';
-import { t } from '@beanpool/core';
+import { composerNeedsProfilePhoto } from '../utils/market-global';
+import { getCachedNodeProfile } from '../utils/node-profile';
+import { NAME_BOX_WORDS, notANameIn, t } from '@beanpool/core';
 
 type Step = ProfileStep;
 
@@ -53,11 +54,22 @@ export default function ProfileSetupScreen() {
     };
 
     const [step, setStep] = useState<Step>('name');
-    // The guide step: on a community with Beans off (the worldwide one) it says so, in place of the cards about Beans.
     const nodeProfile = useNodeProfile();
     // On a community that syncs listings by area (the worldwide one), "Roughly where are you?" comes after the photo
-    // (utils/member-area.ts); a local community's wizard is unchanged.
+    // (utils/member-area.ts); a local community's wizard is unchanged. The last step's button is Done: How it Works left
+    // the join on the phone (DESIGN-onboarding-home-landing-fable.md §3.1, slice S5b; Home's welcome tile says it now).
     const stepOrder = profileSteps(nodeProfile?.features);
+    // Whether this community asks for a photo before a post: the same test the post gate makes (new-listing.tsx openComposer,
+    // utils/market-global.ts composerNeedsProfilePhoto), from the screen's copy of the node's profile, else the phone's saved
+    // one. Until it answers, the local rule (it asks). The accept gate asks wherever deals are on, which is only where Beans
+    // are on, so where the post gate holds (server config/node-profile.ts: Beans off switches escrow off).
+    const [photoAsked, setPhotoAsked] = useState(true);
+    useEffect(() => {
+        let cancelled = false;
+        void composerNeedsProfilePhoto(nodeProfile?.features, async () => getCachedNodeProfile(await AsyncStorage.getItem('beanpool_anchor_url')))
+            .then(asked => { if (!cancelled) setPhotoAsked(asked); });
+        return () => { cancelled = true; };
+    }, [nodeProfile?.features]);
     const [anchorUrl, setAnchorUrl] = useState<string | null>(null);
     useEffect(() => {
         AsyncStorage.getItem('beanpool_anchor_url').then(setAnchorUrl).catch(() => setAnchorUrl(null));
@@ -74,11 +86,16 @@ export default function ProfileSetupScreen() {
     //  - `nodeAvatar`     what this community holds for us, read from the synced `members` row (since
     //                     #725 that is the node's own `/api/avatar/<pk>?size=thumb` URL, and
     //                     null when the node has no photo).
-    // The phone's copy of the last photo chosen in ANY community is neither shown nor sent here (Profile S2):
+    // The phone's copy of the last photo chosen in ANY community is neither shown nor sent here unasked (Profile S2):
     // it was previewed as if it were this community's and then published, so a picture chosen in one community
-    // became the picture in the next. A fresh community shows no photo until one is chosen, and the wizard asks.
+    // became the picture in the next. A fresh community shows no photo until one is chosen, and the wizard asks;
+    // the last photo is only OFFERED, as a tickbox that starts off (`photoOffer`, below, Profile S3).
     const [pendingAvatar, setPendingAvatar] = useState<string | null>(null);
     const [nodeAvatar, setNodeAvatar] = useState<string | null>(null);
+    // The photo the member used last, in another community, offered while this one holds none for them (Profile S3,
+    // utils/last-photo-offer.ts). It is a tickbox that starts OFF: ticking makes it this session's pick, which is what
+    // gets shown and sent; left off, it shows only as the offer's small thumbnail and nothing of it is sent.
+    const [photoOffer, setPhotoOffer] = useState<PhotoOffer | null>(null);
     const [showAvatarPicker, setShowAvatarPicker] = useState(false);
     const [loading, setLoading] = useState(false);
     const [error, setError] = useState<string | null>(null);
@@ -103,6 +120,7 @@ export default function ProfileSetupScreen() {
             const row: string | null = member?.avatar_url ?? null;
             setNodeAvatar(row && row !== 'null' && row !== 'undefined' && row.trim() !== '' ? row : null);
             const haveAvatar = Boolean(row);
+            void loadLastPhotoOffer(row).then(offer => { if (!cancelled) setPhotoOffer(offer); });
             // The name this community holds for the member; only where it holds none yet (no row, or one without a name)
             // does the phone's pre-fill stand in, as it does on the join form.
             const communityName = ownRowOf(member)?.callsign?.trim() ?? '';
@@ -120,12 +138,35 @@ export default function ProfileSetupScreen() {
 
     const nameOk = callsign.trim().length >= 2;
     const stepIndex = stepOrder.indexOf(step);
-    const nextStep = () => { setError(null); setStep(stepOrder[stepIndex + 1] ?? 'guide'); };
+    const lastStep = stepIndex === stepOrder.length - 1;
+    const finishing = useRef(false);
+    // The next step, or, from the last one, Done: the profile is published and the wizard left (handleFinish).
+    const nextStep = () => {
+        setError(null);
+        const next = stepOrder[stepIndex + 1];
+        if (next) setStep(next);
+        else void handleFinish();
+    };
 
-    // What the wizard SHOWS: this session's pick, else this community's current photo. It is also what
-    // "do you have an avatar yet?" means for the Next button, so someone whose photo is already on the
-    // node is not forced to re-pick one to get through a step they only opened to change their name.
+    // What the wizard SHOWS: this session's pick, else this community's current photo, else (null) the default picture
+    // MemberAvatar draws for this member.
     const displayAvatar = pendingAvatar ?? nodeAvatar;
+    // The wizard never says Done while the app still counts the profile unfinished here. Where this community asks for a
+    // photo, the photo step's Next and Done wait for one the member picks (or the one it holds already): the default picture
+    // the step shows is no photo to the post and accept gates (utils/profile-status.ts hasUsableAvatar), and a Done that went
+    // on with it sent the member from the gate's "Set up profile" back to the same gate. Elsewhere they go on with the default.
+    const photoWaits = photoAsked && !displayAvatar;
+
+    // The box is ticked exactly while the photo it offers is this session's pick: picking another photo un-ticks it,
+    // un-ticking it takes the offered photo back out, and nothing is ticked by itself.
+    const offerTicked = photoOffer !== null && pendingAvatar === photoOffer.avatar;
+    const toggleOffer = () => {
+        if (!photoOffer) return;
+        setPendingAvatar(offerTicked ? null : photoOffer.avatar);
+    };
+    const offerLabel = photoOffer
+        ? (photoOffer.from ? t('Use the photo from {community}?', { community: photoOffer.from }) : t('Use the photo you chose last?'))
+        : '';
 
     // Live per-node availability check while editing the name (debounced). Runs only
     // on the name step. 'unknown' (node unreachable) never blocks — the server still
@@ -154,7 +195,10 @@ export default function ProfileSetupScreen() {
 
     // Block "Next" on a taken/too-short/checking name; allow 'available' and also
     // 'unknown' (offline) so an unreachable node never traps the user.
-    const canProceedName = nameOk && (nameStatus === 'available' || nameStatus === 'unknown');
+    // An invite or a web address is no name (core name-box.ts; card callsign-link-guard): said on the step, and Next waits.
+    // The name the wizard started with is left as it is, whatever it is (no conversion code).
+    const notAName = callsign.trim() !== (nameStartedWith.current ?? joinedAs ?? '') ? notANameIn(callsign) : null;
+    const canProceedName = nameOk && !notAName && (nameStatus === 'available' || nameStatus === 'unknown');
 
     const goBackStep = () => {
         if (stepIndex <= 0) { router.back(); return; }
@@ -163,7 +207,13 @@ export default function ProfileSetupScreen() {
     };
 
     async function handleFinish() {
-        if (!identity || !nameOk || !displayAvatar) return;
+        // One Done at a time: the last step's button, or the area step's save or skip, while a publish is still out.
+        // With no photo picked where none is asked, the member keeps the picture the step shows (MemberAvatar's default) and
+        // no avatar is sent. Where one is asked and none is picked, Done is not reached from the photo step (photoWaits);
+        // from a later step it goes back there, where the step says why.
+        if (!identity || !nameOk || finishing.current) return;
+        if (photoWaits) { setStep('avatar'); return; }
+        finishing.current = true;
         setLoading(true);
         setError(null);
         const finalCallsign = callsign.trim();
@@ -211,14 +261,19 @@ export default function ProfileSetupScreen() {
                     });
                     const headers = await buildSignedHeaders('POST', `${url}/api/profile/update`, bodyString, identity.privateKey, identity.publicKey);
                     const res = await fetch(`${url}/api/profile/update`, { method: 'POST', headers, body: bodyString });
-                    if (res.status === 409) {
-                        const answer = await res.json().catch(() => null);
+                    // A 409, or a 400 that refuses the name for good (too short, or an invite or a web address, such as a
+                    // link name copied here from another community), sends the member back to the name step in the
+                    // community's words. Any other answer is no refusal of the name: kept, as offline, for the retry.
+                    const answer = res.ok ? null : await res.json().catch(() => null);
+                    if (res.status === 409 || (res.status === 400 && nameRefusedForGood(res.status, answer?.error))) {
                         const serverMsg = answer?.message;
                         if (pending && sentName !== undefined && sentName === pending.callsign && nameRefusedForGood(res.status, answer?.error)) {
                             await pendingNameRefused(url, pending, sentName);
                         }
                         setStep('name');
-                        setError(serverMsg || t('That name was just taken — please pick another.'));
+                        setError(serverMsg || (res.status === 409
+                            ? t('That name was just taken — please pick another.')
+                            : t('The community node rejected this profile update. Please try again.')));
                         return; // finally clears loading; name-step effect refreshes suggestions
                     }
                     published = res.ok;
@@ -266,6 +321,7 @@ export default function ProfileSetupScreen() {
         } catch (err: any) {
             setError(err?.message || t('Could not save your profile. Try again.'));
         } finally {
+            finishing.current = false;
             setLoading(false);
         }
     }
@@ -273,7 +329,7 @@ export default function ProfileSetupScreen() {
     return (
         <SafeAreaView style={styles.container}>
             <StatusBar style={dark ? 'light' : 'dark'} />
-            <ScrollView contentContainerStyle={styles.scroll}>
+            <KeyboardAwareScrollView contentContainerStyle={styles.scroll} bottomOffset={24}>
                 {/* Step indicator */}
                 <View style={styles.steps}>
                     {stepOrder.map((s, i) => (
@@ -302,7 +358,10 @@ export default function ProfileSetupScreen() {
                             {nameOk && nameStatus === 'checking' && (
                                 <Text style={styles.hintMuted}>{t('Checking availability…')}</Text>
                             )}
-                            {nameOk && nameStatus === 'available' && (
+                            {notAName && (
+                                <Text style={styles.hintTaken} accessibilityLiveRegion="polite">{t(NAME_BOX_WORDS[notAName])}</Text>
+                            )}
+                            {nameOk && !notAName && nameStatus === 'available' && (
                                 <Text style={styles.hintOk}>{t('✓ Available on this community')}</Text>
                             )}
                             {nameOk && nameStatus === 'unknown' && (
@@ -364,21 +423,57 @@ export default function ProfileSetupScreen() {
                                 />
                                 <Text style={styles.previewCallsign}>{callsign.trim()}</Text>
                             </View>
+                            {photoOffer && (
+                                <Pressable
+                                    style={styles.offerRow}
+                                    onPress={toggleOffer}
+                                    accessibilityRole="checkbox"
+                                    accessibilityState={{ checked: offerTicked }}
+                                    accessibilityLabel={offerLabel}
+                                    testID="last-photo-offer"
+                                >
+                                    <View style={[styles.offerBox, offerTicked && styles.offerBoxOn]}>
+                                        {offerTicked && <Text style={styles.offerTick}>✓</Text>}
+                                    </View>
+                                    <View style={styles.offerThumb}>
+                                        <MemberAvatar avatarUrl={photoOffer.avatar} pubkey={identity?.publicKey ?? ''} callsign={callsign.trim()} size={40} />
+                                    </View>
+                                    <Text style={styles.offerText}>{offerLabel}</Text>
+                                </Pressable>
+                            )}
                             <Pressable style={styles.secondaryBtn} onPress={() => setShowAvatarPicker(true)} accessibilityRole="button">
                                 <Text style={styles.secondaryBtnText}>
                                     {displayAvatar ? t('Change Photo or Avatar') : t('Choose Photo or Avatar')}
                                 </Text>
                             </Pressable>
                             {error && <Text style={styles.error}>{error}</Text>}
-                            <Pressable
-                                style={[styles.primaryBtn, !displayAvatar && styles.disabledBtn]}
-                                disabled={!displayAvatar}
-                                onPress={nextStep}
-                                accessibilityRole="button"
-                            >
-                                <Text style={styles.primaryBtnText}>{t('Next →')}</Text>
-                            </Pressable>
-                            <Pressable style={styles.backBtn} onPress={goBackStep} accessibilityRole="button" accessibilityLabel={t('Back')}>
+                            {/* Why Done (or Next) waits: only while it does. */}
+                            {photoWaits && (
+                                <Text style={styles.photoWait} testID="photo-step-wait" accessibilityLiveRegion="polite">{t('Posting here needs a photo you choose.')}</Text>
+                            )}
+                            {lastStep ? (
+                                <Pressable
+                                    style={[styles.primaryBtn, (photoWaits || loading) && styles.disabledBtn]}
+                                    disabled={photoWaits || loading}
+                                    onPress={handleFinish}
+                                    accessibilityRole="button"
+                                    accessibilityLabel={loading ? t('Saving profile...') : t('Done')}
+                                    accessibilityState={{ disabled: photoWaits || loading, busy: loading }}
+                                >
+                                    {loading ? <ActivityIndicator color={colors.text.inverse} /> : <Text style={styles.primaryBtnText}>{t('Done ✓')}</Text>}
+                                </Pressable>
+                            ) : (
+                                <Pressable
+                                    style={[styles.primaryBtn, photoWaits && styles.disabledBtn]}
+                                    disabled={photoWaits}
+                                    onPress={nextStep}
+                                    accessibilityRole="button"
+                                    accessibilityState={{ disabled: photoWaits }}
+                                >
+                                    <Text style={styles.primaryBtnText}>{t('Next →')}</Text>
+                                </Pressable>
+                            )}
+                            <Pressable style={styles.backBtn} onPress={goBackStep} disabled={loading} accessibilityRole="button" accessibilityLabel={t('Back')}>
                                 <Text style={styles.backBtnText}>{t('← Back')}</Text>
                             </Pressable>
                         </>
@@ -396,35 +491,16 @@ export default function ProfileSetupScreen() {
                                 }}
                                 onSkip={nextStep}
                             />
-                            <Pressable style={styles.backBtn} onPress={goBackStep} accessibilityRole="button" accessibilityLabel={t('Back')}>
-                                <Text style={styles.backBtnText}>{t('← Back')}</Text>
-                            </Pressable>
-                        </>
-                    )}
-
-                    {step === 'guide' && (
-                        <>
-                            <Text style={styles.title}>{t('🫘 How BeanPool works')}</Text>
-                            <Text style={styles.subtitle}>{howItWorksSubtitle(nodeProfile?.features)}</Text>
-                            <OnboardingGuide beansOn={beansOn(nodeProfile?.features)} />
+                            {loading && <ActivityIndicator style={{ marginTop: 12 }} color={colors.text.secondary} accessibilityLabel={t('Saving profile...')} />}
                             {error && <Text style={styles.error}>{error}</Text>}
-                            <Pressable
-                                style={[styles.primaryBtn, loading && styles.disabledBtn]}
-                                disabled={loading}
-                                onPress={handleFinish}
-                                accessibilityRole="button"
-                                accessibilityLabel={loading ? t('Saving profile...') : t('Done')}
-                                accessibilityState={{ disabled: loading, busy: loading }}
-                            >
-                                {loading ? <ActivityIndicator color={colors.text.inverse} /> : <Text style={styles.primaryBtnText}>{t('Done ✓')}</Text>}
-                            </Pressable>
                             <Pressable style={styles.backBtn} onPress={goBackStep} disabled={loading} accessibilityRole="button" accessibilityLabel={t('Back')}>
                                 <Text style={styles.backBtnText}>{t('← Back')}</Text>
                             </Pressable>
                         </>
                     )}
+
                 </View>
-            </ScrollView>
+            </KeyboardAwareScrollView>
 
             <AvatarPickerSheet
                 visible={showAvatarPicker}
@@ -462,9 +538,26 @@ return StyleSheet.create({
         marginBottom: 12, borderWidth: 1, borderColor: colors.border.strong,
     },
     secondaryBtnText: { color: colors.text.body, fontSize: 15, fontWeight: '600' },
+    // The offer of the last photo (Profile S3). The words take the room left and wrap, so a long community name and a
+    // bigger system font stay inside a 320 dp card; the box and the picture keep their size.
+    offerRow: {
+        flexDirection: 'row', alignItems: 'center', minHeight: 56, paddingVertical: 8, paddingHorizontal: 12,
+        marginBottom: 12, borderRadius: 12, borderWidth: 1, borderColor: colors.border.strong, backgroundColor: colors.surface.subtle,
+    },
+    offerBox: {
+        width: 24, height: 24, borderRadius: 6, borderWidth: 2, borderColor: colors.text.secondary, marginRight: 12,
+        alignItems: 'center', justifyContent: 'center', flexShrink: 0,
+    },
+    // Filled blue with a white tick. The outline is the lighter blue in dark: the fill alone reads 2.9:1 on the dark row, under the 3:1 a control needs.
+    offerBoxOn: { backgroundColor: palette.blue600, borderColor: dark ? palette.blue400 : palette.blue600 },
+    offerTick: { color: colors.text.inverse, fontSize: 15, fontWeight: '800' },
+    offerThumb: { marginRight: 12, flexShrink: 0 },
+    offerText: { flex: 1, flexShrink: 1, color: colors.text.body, fontSize: 14, lineHeight: 20, fontWeight: '600' },
     backBtn: { padding: 12, alignItems: 'center', marginTop: 4 },
     backBtnText: { color: colors.text.secondary, fontSize: 14, fontWeight: '600' },
     error: { color: colors.feedback.danger.fg, fontSize: 13, marginBottom: 12, textAlign: 'center' },
+    // The photo step's one line while Done waits for a photo: the subtitle's ink, centred over the button it explains.
+    photoWait: { color: colors.text.secondary, fontSize: 14, lineHeight: 20, marginBottom: 12, textAlign: 'center' },
     // Name-step availability hints
     hintMuted: { color: colors.text.secondary, fontSize: 13, marginTop: -8, marginBottom: 12 },
     hintOk: { color: dark ? palette.emerald400 : (palette.green700 || '#15803d'), fontSize: 13, fontWeight: '600', marginTop: -8, marginBottom: 12 },

@@ -194,9 +194,10 @@ vi.mock('../canonical-profile', () => ({ getCanonicalProfile: vi.fn(async () => 
 // Every DM start asks about notifications first (createConversationApi, front doors S3; its own suite is
 // notification-permissions-s3): answered at once here, so a DM started from a search doesn't wait on loading the real
 // expo-notifications, which outlasted this suite's presses and left the spinner turning (#2524's full run).
+// No named line on these screens here (slice N2a draws it in its own suites): the rule answers no.
 vi.mock('../notification-permission', async (importOriginal) => ({
     ...(await importOriginal<typeof import('../notification-permission')>()),
-    askNotificationPermissionOnAction: vi.fn(async () => 'unanswered' as const),
+    offerNamedLine: vi.fn(async () => false),
 }));
 // One object, as the provider holds one: a fresh identity each render would re-run every screen's focus effect forever.
 const who = vi.hoisted(() => ({ value: { identity: { publicKey: 'e'.repeat(64), callsign: 'Me' } } }));
@@ -204,10 +205,13 @@ vi.mock('../../app/IdentityContext', () => ({ useIdentity: () => who.value }));
 const theme = vi.hoisted(() => ({ dark: false }));
 vi.mock('../../app/ThemeContext', async () => {
     const { lightColors, darkColors } = await import('../../constants/colors');
+    const { useMemo } = await import('react');
     const colors = () => (theme.dark ? darkColors : lightColors);
     return {
         useTheme: () => ({ theme: theme.dark ? 'dark' : 'light', colors: colors(), isDark: theme.dark }),
-        useStyles: (make: (t: { theme: string; colors: unknown }) => unknown) => make({ theme: theme.dark ? 'dark' : 'light', colors: colors() }),
+        // Made once per theme, as the real hook keeps them (ThemeContext.tsx useStyles): a table made afresh each render would
+        // hide a memo that forgot a dependency (New message's contacts row, PR #3157).
+        useStyles: (make: (t: { theme: string; colors: unknown }) => unknown) => useMemo(() => make({ theme: theme.dark ? 'dark' : 'light', colors: colors() }), [theme.dark]),
     };
 });
 // Which community the phone is on: one that says `membersOnDemand` (the worldwide one) unless a test says otherwise.
@@ -268,9 +272,9 @@ vi.mock('../channels', () => ({ fetchPublicChannels: vi.fn(async () => []) }));
 
 // The node: the three small forms of /api/members (M1), and nothing else this test needs. Every request is recorded.
 const NODE_URL = 'https://global.example';
-type NodeMember = { publicKey: string; callsign: string; joinedAt: string; avatarUrl: null; profileUpdatedAt: string; earnedCredit: number; nodeRole: null; elderVouchedBy: null; archetype: null; distanceKm?: number };
+type NodeMember = { publicKey: string; callsign: string; joinedAt: string; avatarUrl: null; profileUpdatedAt: string; earnedCredit: number; nodeRole: null; archetype: null; distanceKm?: number };
 const nodeMember = (publicKey: string, callsign: string, distanceKm?: number): NodeMember => ({
-    publicKey, callsign, joinedAt: '2026-03-01T00:00:00.000Z', avatarUrl: null, profileUpdatedAt: '2026-09-01T00:00:00.000Z', earnedCredit: 0, nodeRole: null, elderVouchedBy: null, archetype: null, ...(distanceKm !== undefined ? { distanceKm } : {}),
+    publicKey, callsign, joinedAt: '2026-03-01T00:00:00.000Z', avatarUrl: null, profileUpdatedAt: '2026-09-01T00:00:00.000Z', earnedCredit: 0, nodeRole: null, archetype: null, ...(distanceKm !== undefined ? { distanceKm } : {}),
 });
 const RIVER = '1'.repeat(64);
 const ROSA = '2'.repeat(64);
@@ -285,13 +289,13 @@ const node = {
 /** Another member's trust profile as the worldwide node answers it (measured on it, 16 Oct audit): Newcomer, nothing earned. */
 const NEWCOMER_TRUST = {
     tier: { name: 'Newcomer', emoji: '🌱' }, earnedCredit: 0, stats: { tradeCount: 0, uniquePartners: 0 }, completionRate: null,
-    risk: { band: 'red', headline: 'New & unvouched — take normal precautions', reasons: ['New member with no completed trades yet.'], tips: ['Meet somewhere public the first time.'] },
-    vouchedInBy: { kind: 'admin', publicKey: null, callsign: null, avatarUrl: null, tier: null },
+    risk: { band: 'red', headline: 'New here — take normal precautions', reasons: ['New member with no completed trades yet.'], tips: ['Meet somewhere public the first time.'] },
+    vouchedInBy: { kind: 'card', publicKey: null, callsign: null, avatarUrl: null, tier: null, role: null },
     mutualCount: 1, mutualConnections: [{ publicKey: ROSA, callsign: 'Rosa', avatarUrl: null }],
-    joinedAt: '2026-10-01T00:00:00.000Z', lastActiveAt: null, elderVouch: null,
+    joinedAt: '2026-10-01T00:00:00.000Z', lastActiveAt: null,
 };
 /** Words only the Beans half of the Trust & safety panel draws. */
-const TRUST_PANEL_WORDS = ['Trust Points', 'Newcomer', 'New Member:', 'take normal precautions', 'Invited directly by the system admin', 'Completion', 'Vouch for Member', 'Calculating trust signals'];
+const TRUST_PANEL_WORDS = ['Trust Points', 'Newcomer', 'New Member:', 'take normal precautions', 'Invited with an owner’s invite card', 'Completion', 'Calculating trust signals'];
 /** The plain meeting advice another member's profile carries where Beans are off (director's call, 16 Oct 11:07). */
 const MEETING_TIPS = ['Meet somewhere public the first time.', "Don't share your home address until you've met.", "Tell a friend where and when you're meeting."];
 async function nodeFetch(input: unknown): Promise<Response> {
@@ -313,6 +317,8 @@ async function nodeFetch(input: unknown): Promise<Response> {
 
 import { darkColors, lightColors, type AppColors } from '../../constants/colors';
 import * as db from '../db';
+// People asks where the member is to end a Show credit visit (utils/people-visit.ts; its own test and people-show-credit-visit-render.test.ts): nothing here leaves the tab.
+vi.mock('../people-visit', () => ({ usePeopleVisitEnds: () => 0 }));
 import PeopleScreen from '../../app/(tabs)/people';
 import NewMessageScreen from '../../app/new-message';
 import ChatsScreen from '../../app/(tabs)/chats';
@@ -323,6 +329,7 @@ import { InvitePeopleSheet } from '../../components/InvitePeopleSheet';
 import { splitRosterKeys } from '../../components/GroupChatView';
 import { LOCAL_COMMUNITY_LINES } from '@beanpool/core';
 import { forgetRecentLookups } from '../members-lookup';
+import { contactsRecordChanged, contactsSyncStoreKey, emptySyncState } from '../contacts-store';
 
 const realLoad = (Module as any)._load;
 beforeAll(() => {
@@ -691,6 +698,34 @@ for (const scheme of ['light', 'dark'] as const) {
                 await fits([OWN, ROSA]);
             });
 
+            // The contacts row (private contacts C3, PR #3157's deciding review): it follows the record beside the list
+            // (use-contacts.ts useContactsRecord), read after the first render. Turns red when `hasContacts` leaves the
+            // ListHeader memo's dependencies: the row keeps the words and the route of the first render.
+            const contactsRow = () => host.querySelector('[data-testid="new-message-contacts"]')!;
+            it('the contacts row says Import contacts until there is a list, and Your contacts once an import made one while New message stayed open', async () => {
+                await render(createElement(NewMessageScreen));
+                expect(contactsRow().textContent).toContain('Import contacts');
+                await press(contactsRow());
+                expect(nav.pushed).toEqual(['/contacts?start=import']);
+                // The import, from the Contacts screen on top: the record is written and the screens are told, nothing else changes here.
+                mem.store.set(contactsSyncStoreKey(OWN), JSON.stringify({ ...emptySyncState(), fileSeq: 1 }));
+                await act(async () => { contactsRecordChanged(OWN); });
+                await settle();
+                expect(contactsRow().textContent).toContain('Your contacts');
+                expect(contactsRow().textContent).not.toContain('Import contacts');
+                nav.pushed.length = 0;
+                await press(contactsRow());
+                expect(nav.pushed).toEqual(['/contacts']);
+            });
+
+            it('a member who has a list sees Your contacts on opening New message, however the first render fell', async () => {
+                mem.store.set(contactsSyncStoreKey(OWN), JSON.stringify({ ...emptySyncState(), fileSeq: 4 }));
+                await render(createElement(NewMessageScreen));
+                expect(contactsRow().textContent).toContain('Your contacts');
+                await press(contactsRow());
+                expect(nav.pushed).toEqual(['/contacts']);
+            });
+
             it('offline: the held cards answer the search, and the empty line says to connect', async () => {
                 await holdCard(KOFI, 'Kofi');
                 node.online = false;
@@ -822,7 +857,7 @@ for (const scheme of ['light', 'dark'] as const) {
         describe('Your deals', () => {
             async function holdDeal(partner: string) {
                 await (await db.getDb()).runAsync(
-                    "INSERT INTO marketplace_transactions (id, post_id, buyer_pubkey, seller_pubkey, credits, status, created_at, completed_at, post_title) VALUES ('tx-1', 'post-1', ?, ?, 12, 'completed', ?, ?, 'Sourdough loaf')",
+                    "INSERT INTO marketplace_transactions (id, post_id, buyer_pubkey, seller_pubkey, amount_c, status, created_at, completed_at, post_title) VALUES ('tx-1', 'post-1', ?, ?, 1200, 'completed', ?, ?, 'Sourdough loaf')",
                     [OWN, partner, '2026-10-01T00:00:00.000Z', '2026-10-01T00:00:00.000Z']);
             }
 
@@ -970,7 +1005,7 @@ for (const scheme of ['light', 'dark'] as const) {
                 nav.params = { publicKey: KOFI, callsign: "Kofi" };
                 await render(createElement(PublicProfileScreen));
                 await settle(50);
-                for (const w of ["Newcomer", "0 Trust Points", "New Member:", "take normal precautions", "Invited directly by the system admin", "Completion"]) expect(text(), w).toContain(w);
+                for (const w of ["Newcomer", "0 Trust Points", "New Member:", "take normal precautions", "Invited with an owner’s invite card", "Completion"]) expect(text(), w).toContain(w);
                 expect(host.querySelector("[data-testid=\"trust-track-record\"]")).not.toBeNull();
                 expect(text()).not.toContain(LOCAL_COMMUNITY_LINES.profile);
                 expect(text()).toContain("Collaboration Chemistry");

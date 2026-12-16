@@ -10,7 +10,7 @@
  * A group, event or enterprise chat is node-readable by design (the node moderates and pushes it, and the chat says
  * so): its lines stay `plaintext-v1`.
  */
-import { encodePlaintext, sealDmLine, signDmLine, type DMKeyContext, type DmLineSig, type DmPart } from './e2e-crypto';
+import { encodePlaintext, sealDmLine, type DMKeyContext, type DmPart } from './e2e-crypto';
 
 /** Chats the node has to read. Everything else a member writes in is a direct message. */
 const NODE_READABLE_CHATS = new Set(['group_thread', 'event_thread', 'enterprise_thread']);
@@ -39,18 +39,28 @@ export function dmNotLockedLine(peerName?: string | null): string {
     return `This message couldn't be locked for ${peerName?.trim() || 'the other person'} yet, so it wasn't sent. Try again in a moment.`;
 }
 
+/**
+ * The one other key a two-person DM's listing names, or null when it names none or several (or it isn't a DM). This is the
+ * key every line leaves sealed to, and the key whose code the chat's "Key code" shows (DESIGN-dm-key-signal-model §5).
+ */
+export function dmListedPeer(conv: ChatLike | null | undefined, myPublicKey: string | null | undefined): string | null {
+    if (!conv || conv.type !== 'dm') return null;
+    const others = Array.from(new Set((conv.participants || []).filter((p): p is string => !!p && p !== myPublicKey)));
+    return others.length === 1 ? others[0] : null;
+}
+
 /** The key context of a two-person DM, or null when the other person isn't known yet (or it isn't a DM). */
 export function dmKeyContext(conv: ChatLike | null | undefined, me: Me): DMKeyContext | null {
     if (!conv || conv.type !== 'dm' || !me?.privateKey) return null;
-    const others = Array.from(new Set((conv.participants || []).filter((p): p is string => !!p && p !== me.publicKey)));
-    if (others.length !== 1) return null;
-    return { myEdPrivHex: me.privateKey, peerEdPubHex: others[0], conversationId: conv.id };
+    const peer = dmListedPeer(conv, me.publicKey);
+    if (!peer) return null;
+    return { myEdPrivHex: me.privateKey, peerEdPubHex: peer, conversationId: conv.id };
 }
 
 /**
- * What a DM line is sealed to besides its conversation and its sender (e2e-crypto, format 3): the id the node will store
- * the message under (sent with it), which part of the message it is, the line it was written after (an edit keeps its
- * line's own), and for a reply the message it answers.
+ * What a DM line is sealed and signed to besides its conversation and its sender (e2e-crypto, format 4): the id the node
+ * will store the message under (sent with it), which part of the message it is, the line it was written after (an edit
+ * keeps its line's own), and for a reply the message it answers.
  */
 export interface DmLineSeal {
     messageId: string;
@@ -60,37 +70,31 @@ export interface DmLineSeal {
     replyToId?: string | null;
 }
 
-/** A line as it goes to the node; a DM line's words carry their sender's signature. */
+/** A line as it goes to the node; a DM line's ciphertext carries its sender's signature beside the sealed bytes. */
 export interface LockedLine {
     ciphertext: string;
     nonce: string;
-    lineSig?: DmLineSig;
 }
 
 /**
  * Lock `text` (a message, an edit, or a photo's caption or picture) for this DM, sealed to me as its sender and to
- * `line`. Throws DmNotLockedError when the other person's key can't be found or the encryption throws: never a readable
- * fallback. A line's words (not its photo) come with my signature over them (core dm-line-report.ts), which goes in its
- * metadata and is what a report of the line stands on.
+ * `line`, and signed by me (format 4: every part, the photo too, so the other person can't put one in my name; the
+ * signature in the line's own ciphertext is what a report of it stands on, core dm-line-report.ts). Throws
+ * DmNotLockedError when the other person's key can't be found or the encryption throws: never a readable fallback.
  */
 export function lockForDm(text: string, conv: ChatLike | null | undefined, me: Me, line: DmLineSeal): LockedLine {
     const ctx = dmKeyContext(conv, me);
     if (!ctx) throw new DmNotLockedError();
     try {
-        const sealed = sealDmLine(text, ctx, { senderPubHex: me.publicKey, messageId: line.messageId, part: line.part, after: line.after, replyToId: line.replyToId });
-        if (line.part === 'attachment') return sealed;
-        return { ...sealed, lineSig: signDmLine(sealed, ctx.myEdPrivHex, {
-            conversationId: ctx.conversationId, senderPubHex: me.publicKey, recipientPubHex: ctx.peerEdPubHex, messageId: line.messageId, at: new Date().toISOString(),
-        }) };
+        return sealDmLine(text, ctx, { senderPubHex: me.publicKey, messageId: line.messageId, part: line.part, after: line.after, replyToId: line.replyToId });
     } catch {
         throw new DmNotLockedError();
     }
 }
 
-/** A DM line's metadata: the message it answers and its signature, or nothing when it has neither. */
-export function lineMetadata(replyToId: string | null | undefined, lineSig: DmLineSig | undefined): string | undefined {
-    if (!replyToId && !lineSig) return undefined;
-    return JSON.stringify({ ...(replyToId ? { replyToId } : {}), ...(lineSig ? { lineSig } : {}) });
+/** A DM line's metadata: the message it answers, or nothing when it answers none. */
+export function lineMetadata(replyToId: string | null | undefined): string | undefined {
+    return replyToId ? JSON.stringify({ replyToId }) : undefined;
 }
 
 /** A line for `conv` as it goes to the node: readable in a node-readable chat, locked everywhere else. */

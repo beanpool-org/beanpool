@@ -1,7 +1,7 @@
 /**
  * Take over as the main server, on a standby, with the printed recovery code (sealed-keys.md §5.3, §5.4, §5.5;
  * slice 5) or an owner's phone (§5.2; slice 6, services/owner-unlock.ts). The standby keeps the community's identity: the same node key (so the same PeerId), its owners and
- * admins, its links with other communities, its admin password and two-factor sign-in, and its web address.
+ * admins, its links with other communities, its recovery code record, and its web address.
  *
  * ## Two steps, then a journal
  *
@@ -86,7 +86,7 @@ import path from 'node:path';
 import crypto from 'node:crypto';
 import net from 'node:net';
 import {
-    audienceOf, wordsFor, parseRecoveryCode, checkRecoveryCode, openEnvelope, RecoveryCodeError,
+    audienceOf, wordsFor, parseRecoveryCode, checkRecoveryCode, openEnvelope, RecoveryCodeError, formatHundredths, isHundredths,
     type CodeStanza, type OwnerStanza, type SealedEnvelopeHeader, type SealedEnvelopeKey,
 } from '@beanpool/core';
 import { db, MEMBERS_SCHEMA_RULES } from '../db/db.js';
@@ -98,8 +98,9 @@ import {
 } from '../state-engine.js';
 import { listHeldEnvelopes, readHeldEnvelope, checkEnvelopeFromMainServer, HELD_ENVELOPES_DIR } from './standby-envelopes.js';
 import { retireStandbyMain, STANDBY_MAIN_FILE } from './standby-main.js';
+import { VAPID_KEY_FILE } from './web-push.js';
 import {
-    BUNDLED_FILES, BUNDLED_LOCAL_CONFIG_FIELDS, bundledLocalConfigUpdates, ensureTakeoverEnvelope, nodeIdentityOfKeyFile, type TakeoverBundle,
+    BUNDLED_FILES, ensureTakeoverEnvelope, nodeIdentityOfKeyFile, type TakeoverBundle,
 } from './takeover-envelope.js';
 import { checkBundle } from './sealed-backup.js';
 import { ledgerAgainstLastCopy } from '../engine/audit.js';
@@ -112,7 +113,11 @@ import { deletePreviousDatabase, previousDatabaseThere } from '../db/swap-at-boo
 import { copyCheckForPreview } from './standby-copy-record.js';
 import { startTunnelForTakeover } from './tunnel-connector.js';
 import { parseRegistrarNames } from '../engine/registrar-names.js';
-import { BEANPOOL_ZONE, isLoopbackHost } from '../engine/own-addresses.js';
+import { addressListAfterTakeover, readAddressListRecord } from './address-list.js';
+import {
+    BEANPOOL_ZONE, forgetOwnAddresses, isLoopbackHost, ownAddressSpellings, ownerAddressEntries, withOwnerAddresses,
+} from '../engine/own-addresses.js';
+import { addressOf } from '@beanpool/core';
 import {
     getReplacedInfo, forgetSyncEpochHeaderValue, newerTakeoverAnswering, type NewerTakeover, type ReplacedInfo,
 } from './identity-epoch.js';
@@ -165,11 +170,10 @@ function writeAtomic(file: string, data: string | Buffer, mode: number): void {
  * (design G2); so are Decisions and their votes, keepers' wages owed, keeper and succession votes, invites, re-key codes,
  * recovery releases and links with other communities (G3); and the phones members get notifications on, muted chats,
  * enterprise thread read marks, event reminders already sent, the activity list and the pricing guide with its members'
- * reports (G4). A price report without a member's key stays on the main server (engine/replication-manifest.ts
+ * reports, and the photos sent in chats, DM and group alike (G4). A price report without a member's key stays on the main server (engine/replication-manifest.ts
  * MEMBERS_REPORTS, #1295 review 4126894855). The last line is the one thing a fresher copy changes.
  */
 export const WHAT_WILL_BE_MISSING: readonly string[] = [
-    'photos sent in chats',
     'Commons project proposals still waiting for a decision',
     "price reports sent without signing in, or by someone who hadn't joined",
     "the admin IP allowlist, if the community had one: it names addresses on the old server's network, so this server keeps its own",
@@ -178,7 +182,7 @@ export const WHAT_WILL_BE_MISSING: readonly string[] = [
 
 /** What the people running the community do afterwards. Shown with the result. */
 export const AFTER_A_TAKEOVER: readonly string[] = [
-    "Sign in to this server's Settings with the community's admin password or an owner's key. This standby's own admin password no longer works.",
+    "Sign in to this server's Settings with an owner's phone (Sign in with your phone). There is no admin password.",
     'Make a new recovery code: the one you typed is now spent.',
     "If the community's Settings answered only certain internet addresses (the admin IP allowlist, under Gateway & Peers), set it again here: a take-over keeps this server's own allowlist, not the main server's.",
     "Don't start the old main server again. It has the same identity as this one and would compete with it.",
@@ -192,7 +196,7 @@ export const TAKEOVER_STEPS = [
     ['opened', 'Opened the locked keys'],
     ['undo-copy', "Kept a copy of this standby's own keys and settings"],
     ['identity-files', "Wrote the community's node key, genesis and links with other communities"],
-    ['admin-settings', "Installed the community's admin password and two-factor sign-in"],
+    ['admin-settings', "Installed the community's recovery code record"],
     ['roles', "Brought back the community's owners and admins"],
     ['public-address', "Brought back the community's web address"],
     ['profile', "Kept the community's node profile and its switches"],
@@ -886,7 +890,56 @@ function bundleEpoch(bundle: TakeoverBundle): number {
 // kept here too, byte for byte (and beside the carried one, installCarried…Key), so undoing puts back exactly what was there.
 // No tunnel-token: the tunnel runs from publicAddress in node_config (services/tunnel-connector.ts), which is kept below.
 // standby-main.json: the standby's pin (services/standby-main.ts), retired by `pull-config` and put back by a roll-back.
-const UNDO_FILES = ['libp2p_key', 'community.key', 'genesis.json', 'connectors.json', 'local-config.json', RECOVERY_SEAL_KEY_FILE, OPEN_JOIN_KEY_FILE, STANDBY_MAIN_FILE];
+// vapid.key: the web push key (services/web-push.ts), written by `identity-files` from the bundle; a roll-back puts back
+// what was here (a standby makes none, so usually: it goes).
+const UNDO_FILES = ['libp2p_key', 'community.key', 'genesis.json', 'connectors.json', 'local-config.json', RECOVERY_SEAL_KEY_FILE, OPEN_JOIN_KEY_FILE, STANDBY_MAIN_FILE, VAPID_KEY_FILE];
+
+/**
+ * The `public-address` step's writes to node_config: the web address to install (`pa`) and every address the keys carry,
+ * so the promoted server goes by the main server's addresses. Returns the step's line after the web address. Exported for
+ * test-address-spelling, whose table runs it on a real envelope (the bundle the main server seals) for each address kind.
+ *
+ * - The app addresses an owner confirmed there (engine/own-addresses.ts) come too, so members' apps that reach the
+ *   community at one of them keep working. A bundle sealed before they travelled keeps this standby's own.
+ * - So do the registrar names the main server's key held (engine/registrar-names.ts), former ones included: members' apps
+ *   that still use one are accepted here as they were there. Read (and bounded) as any stored record is. A bundle sealed
+ *   before they travelled keeps this standby's own, and the stored address's name.
+ * - The owner's main address and the number of the last address list signed (several addresses S2, design §6): the
+ *   promoted server names the same main while it leads here (chosenMainAddress checks its own list), and numbers its first
+ *   list after the carried one, one take-over past both its epoch and the keys' (addressListAfterTakeover: never a tie with
+ *   the server it replaces, #3232 round 2). Each only when the keys carry it.
+ * - The owner's spares (several addresses S8, design §6): a spare that is this standby's own address, in the one spelling
+ *   (core addressOf, port included) this server went by before this step (ownAddressSpellings), is now where the community
+ *   lives: it joins the confirmed addresses EXACTLY as the owner named it, port included (withOwnerAddresses), so the
+ *   signed list names it in that spelling and a phone holding the old list's spare finds it there (core takeSpare). A
+ *   spare naming this server's host at another port is not where this server answers, and stays a spare. The rest stay
+ *   spares. Computed from the bundle and this server's own addresses, so running the step again writes the same.
+ */
+export function takeOverAddresses(bundle: TakeoverBundle, pa: unknown): string {
+    const owned = Array.isArray(bundle.ownerAddresses) ? bundle.ownerAddresses.filter((a): a is string => typeof a === 'string') : null;
+    const names = Array.isArray(bundle.registrarNames) ? parseRegistrarNames(bundle.registrarNames) : null;
+    const main = 'mainAddress' in bundle ? (typeof bundle.mainAddress === 'string' ? bundle.mainAddress : null) : undefined;
+    const carried = 'addressList' in bundle ? readAddressListRecord(bundle.addressList) : null;
+    const list = carried ? addressListAfterTakeover(carried, bundleEpoch(bundle)) : null;
+    const carriedSpares = Array.isArray(bundle.addressSpares) ? bundle.addressSpares.filter((a): a is string => typeof a === 'string') : null;
+    const ownBefore = new Set(ownAddressSpellings());
+    const ownSpares = (carriedSpares ?? []).filter((s) => {
+        const a = addressOf(s);
+        return a !== null && ownBefore.has(a);
+    });
+    const promoted = ownSpares.map((s) => addressOf(s)!);
+    const ownedNow = owned || promoted.length ? withOwnerAddresses(owned ?? ownerAddressEntries(), promoted) : null;
+    updateNodeConfig({
+        publicAddress: (pa ?? null) as any, ...(ownedNow ? { ownerAddresses: ownedNow } : {}), ...(names ? { registrarNames: names } : {}),
+        ...(main !== undefined ? { mainAddress: main } : {}), ...(list ? { addressList: list } : {}),
+        ...(carriedSpares ? { addressSpares: carriedSpares.filter((s) => !ownSpares.includes(s)) } : {}),
+    } as any);
+    forgetOwnAddresses();
+    return (owned && owned.length ? `; confirmed app address(es) ${owned.join(', ')}` : '')
+        + (names && names.length ? `; registrar name(s) ${names.map((n) => n.role === 'former' ? `${n.address} (former)` : n.address).join(', ')}` : '')
+        + (main ? `; main address ${main}` : '') + (carried && list ? `; address list number ${carried.epoch}.${carried.seq}, going on at epoch ${list.epoch}` : '')
+        + (promoted.length ? `; this server's own spare(s) ${promoted.join(', ')} now listed as address(es)` : '');
+}
 
 function runStep(j: Journal, plan: Plan, step: TakeoverStep): string | undefined {
     const bundle = plan.bundle;
@@ -926,9 +979,9 @@ function runStep(j: Journal, plan: Plan, step: TakeoverStep): string | undefined
         }
         case 'admin-settings': {
             const config = getLocalConfig();
-            // The password's retirement is sticky (bundledLocalConfigUpdates): an envelope sealed before it never brings
-            // the password back.
-            const updates = bundledLocalConfigUpdates(bundle.localConfig as Record<string, unknown>, config as any);
+            // The community's recovery code record. A bundle from an older server may still carry the admin password's
+            // hash, its 2FA or break-glass mode in `localConfig`: nothing reads them (the node has no admin password).
+            const updates: Record<string, unknown> = {};
             if (bundle.recoveryCode) {
                 updates.recoveryCode = bundle.recoveryCode;
                 updates.recoveryCodeLastId = Math.max(Number(config.recoveryCodeLastId) || 0, bundle.recoveryCode.codeId);
@@ -937,7 +990,7 @@ function runStep(j: Journal, plan: Plan, step: TakeoverStep): string | undefined
             // nothing: their key is still theirs, and the new server locks to them again.
             if (j.authorisedBy.type === 'code') updates.recoveryCodeUsed = { codeId: j.authorisedBy.codeId, at: j.startedAt };
             updateLocalConfig(updates as any);
-            return 'admin password, two-factor sign-in and the recovery code record';
+            return 'the recovery code record';
         }
         case 'roles': {
             const owners: string[] = [];
@@ -964,19 +1017,9 @@ function runStep(j: Journal, plan: Plan, step: TakeoverStep): string | undefined
         }
         case 'public-address': {
             const pa: any = plan.publicAddress;
-            // The app addresses an owner confirmed there (engine/own-addresses.ts) come too, so members' apps that
-            // reach the community at one of them keep working. A bundle sealed before they travelled keeps this
-            // standby's own.
-            const owned = Array.isArray(bundle.ownerAddresses) ? bundle.ownerAddresses.filter((a) => typeof a === 'string') : null;
-            // So do the registrar names the main server's key held (engine/registrar-names.ts), former ones included:
-            // members' apps that still use one are accepted here as they were there. Read (and bounded) as any stored
-            // record is. A bundle sealed before they travelled keeps this standby's own, and the stored address's name.
-            const names = Array.isArray(bundle.registrarNames) ? parseRegistrarNames(bundle.registrarNames) : null;
-            updateNodeConfig({ publicAddress: pa ?? null, ...(owned ? { ownerAddresses: owned } : {}), ...(names ? { registrarNames: names } : {}) } as any);
+            const extra = takeOverAddresses(bundle, pa ?? null);
             j.result.publicAddress = pa ? (pa.hostname || pa.name || null) : null;
             j.result.tunnel = plan.tunnel;
-            const extra = (owned && owned.length ? `; confirmed app address(es) ${owned.join(', ')}` : '')
-                + (names && names.length ? `; registrar name(s) ${names.map((n) => n.role === 'former' ? `${n.address} (former)` : n.address).join(', ')}` : '');
             return (pa ? `${pa.hostname || pa.name}; ${plan.tunnel.message}` : 'no web address from the registrar') + extra;
         }
         case 'profile': {
@@ -1030,7 +1073,7 @@ function runStep(j: Journal, plan: Plan, step: TakeoverStep): string | undefined
         }
         case 'pull-config': {
             stopBackupPuller();
-            updateLocalConfig({ backupPrimaryUrl: null, backupReplicationToken: null, backupAdminPassword: null });
+            updateLocalConfig({ backupPrimaryUrl: null, backupReplicationToken: null });
             // And where its copies had reached: no pull follows that cursor (design §6.3 T6).
             forgetPullCursor();
             // And which server it copied (case 19 D1): this server imports from nobody now. The undo copy holds the pin.
@@ -1144,12 +1187,12 @@ const UNDO_ROW_KEYS: readonly string[] = [
 /** The profile's switch overrides (config/node-profile.ts): rows named `nodeProfile.<switch>`. */
 const PROFILE_OVERRIDE_PREFIX = `${NODE_PROFILE_KEY}.`;
 /** Fields of the `node_config` row the steps write: the web address and its names, and the community's directory choices. */
-const UNDO_NODE_CONFIG_FIELDS: readonly string[] = ['publicAddress', 'ownerAddresses', 'registrarNames', ...COMMUNITY_DIRECTORY_FIELDS];
+const UNDO_NODE_CONFIG_FIELDS: readonly string[] = ['publicAddress', 'ownerAddresses', 'registrarNames', 'mainAddress', 'addressList', 'addressSpares', ...COMMUNITY_DIRECTORY_FIELDS];
 /** local-config.json fields the steps write, through `role` and `pull-config`. Nothing else in the file is touched. */
 const UNDO_LOCAL_CONFIG_FIELDS: readonly string[] = [
-    ...BUNDLED_LOCAL_CONFIG_FIELDS, 'recoveryCode', 'recoveryCodeLastId', 'recoveryCodeUsed', ...COMMUNITY_LOCAL_CONFIG_FIELDS,
+    'recoveryCode', 'recoveryCodeLastId', 'recoveryCodeUsed', ...COMMUNITY_LOCAL_CONFIG_FIELDS,
     'nodeRole', 'promotionAuditPending', 'identityEpoch', 'identityEpochSince', 'identityReplaced',
-    'backupPrimaryUrl', 'backupReplicationToken', 'backupAdminPassword',
+    'backupPrimaryUrl', 'backupReplicationToken',
 ];
 /** The files put back: each one the undo copy holds is copied back; one it does not hold was not here, and goes. */
 const RESTORED_FILES = UNDO_FILES.filter((f) => f !== 'local-config.json');
@@ -1688,7 +1731,7 @@ function runPendingPromotionAudit(j: Journal | null): boolean {
         };
         const troubles = [
             ...(error ? [`the ledger audit could not run (${error}), so it can't say the ledger adds up`]
-                : adds ? [] : [`the ledger does NOT add up (drift ${auditFigure(drift, 4)}, ${howMany(stranded)} stranded escrow(s)`
+                : adds ? [] : [`the ledger does NOT add up (drift ${auditFigure(drift)}, ${howMany(stranded)} stranded escrow(s)`
                 + `${badBalances !== 0 ? `, ${howMany(badBalances)} balance(s) that are not a finite number` : ''})`]),
             ...(recorded.copy && !recorded.copy.match ? [ledgerCopyTrouble(recorded.copy)] : []),
         ];
@@ -1705,14 +1748,16 @@ function finiteOrNull(v: unknown): number | null {
 }
 
 /** A figure for the audit's words: to `digits` places, or "not a number". Never throws. */
-function auditFigure(v: unknown, digits: number): string {
-    return typeof v === 'number' && Number.isFinite(v) ? v.toFixed(digits) : 'not a number';
+/** A ledger figure in an operator's words: whole hundredths in Beans ("1,234.56", "−9.82"); any other number as it is. */
+function auditFigure(v: unknown): string {
+    if (isHundredths(v)) return formatHundredths(v, 'en');
+    return typeof v === 'number' && Number.isFinite(v) ? String(v) : 'not a number';
 }
 
 /** What a take-over's audit says when the ledger isn't the main server's as this server last copied it. */
 function ledgerCopyTrouble(copy: NonNullable<NonNullable<ReturnType<typeof getLocalConfig>['lastPromotionAudit']>['copy']>): string {
     if (!copy.lastCopy) return "this server has no record of the main server's ledger, so it can't say the ledger is the main server's";
-    const held = (s: { accounts: number; holdings: number }) => `${s.accounts} account(s) holding ${auditFigure(s.holdings, 2)} Beans`;
+    const held = (s: { accounts: number; holdings: number }) => `${s.accounts} account(s) holding ${auditFigure(s.holdings)} Beans`;
     return `the ledger is NOT the main server's as this server last copied it (here ${held(copy.here)}; `
         + `the main server's ${held(copy.lastCopy)}${copy.lastCopy.generatedAt ? `, as of ${copy.lastCopy.generatedAt}` : ''})`;
 }

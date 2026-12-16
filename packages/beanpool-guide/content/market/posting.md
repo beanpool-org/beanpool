@@ -1,13 +1,13 @@
 ---
 slug: posting
 title: Posting an Offer or a Need
-summary: Put up something you can do or give, or something you are looking for.
-related: a-deal-step-by-step, my-deals, map-pins, credit-line
+summary: Put up something you'll give or do for others, or something you are looking for.
+related: a-deal-step-by-step, my-deals, standing-deals, selling-more-than-one, map-pins, credit-line
 ---
 
-## Offer first
+## Your first Offer
 
-In a community with Beans, you must have posted at least one **Offer** before you can post a **Need** or take up someone's Offer. Everyone brings something. How many Offers you have up also decides how far below zero you can go. See "Your credit line".
+In a community with Beans, the Beans you hold are yours to spend: you can take up someone's Offer with them, and post a **Need** they cover. A Need they don't cover waits until you have shared your first **Offer**. Everyone brings something. If someone gave you credit, your first Offer opens it too: see "Credit someone gave you". How many Offers you have up decides how much of the credit you earned by trading you can use. See "Your credit line".
 
 Where there are no Beans, as on the global community, your first post can be a Need.
 
@@ -18,13 +18,13 @@ In a community with Beans you need a name and a profile photo. Where there are n
 ## Posting
 
 - Tap **+ ADD POST** on the Market tab or the Map.
-- Choose **Offer** or **Need**. The form opens on the Map.
+- Choose **Offer** (something you'll give or do for others) or **Need** (something you're looking for). The line under each choice says the same. The form opens on the Map.
 - **Title:** a few words, up to 50 characters on the phone. "Sourdough loaf", "Lift to town on Fridays".
 - **Category:** pick the closest one.
 - **Description:** what, when, where, anything people should know.
 - **Photos:** at least one, up to five. Tap **Camera**, **Gallery** (which opens on **Albums**), or **Browse files** (to choose from any folder on the device). Every Offer and Need needs at least one photo.
 - **Location:** tap **My location**, or **Drop a pin** and tap the map, then **Confirm Pin**. Every member of your community can see the pin, so drop it near you rather than on your front door if you prefer. See "Where your pin goes".
-- **Price:** a number of beans. Tap the unit button to choose **Total** or **/ Hr**. Tap **FREE** to give it away. The button also offers **/ Dy**, **/ Wk** and **/ Mo**, but a new post does not keep them yet: it is saved as a total price. Choose **Total** and say the period in the description.
+- **Price:** a number of beans. Tap the unit button to choose **Total**, **/ Hr**, **/ Dy**, **/ Wk** or **/ Mo**. Tap **FREE** to give it away. A listing priced at 0 reads **Free** wherever its price is shown, with no Beans sign, and a Need at 0 reads **Free help wanted** on its own page. A post priced above 0 **/ Wk** or **/ Mo** makes a standing deal when someone takes it up: each week or month is paid when it starts. A free post, or a thing you lend with a weekly fee, does not. See "Standing deals". On an Offer of several of the same thing, choose **Each**: you set a price for one, say how many you have, and can add a price for all of them. See "Selling more than one".
 - Tap **Post Offer** or **Post Need**.
 
 Until everything needed is filled in, the button tells you what is missing, like **Add a photo** or **Set a price**.
@@ -33,7 +33,7 @@ In the web app the steps are a little different:
 
 - Tap the **+** button on the Map (named **New Post**), or **+ ADD POST** on the Market.
 - To place your pin, tap **My location**, or tap **Drop a pin** and then tap the map. There is no **Confirm Pin**.
-- The price is a number box and a unit list. There is no **FREE** button: type 0 to give it away.
+- The price is a number box and a unit list (**Total**, **/ Hr**, **/ Dy**, **/ Wk**, **/ Mo**). There is no **FREE** button: type 0 to give it away.
 - The title has no 50-character limit.
 - The button says **Map location required** or **Fill required fields** while something is missing. It also stays grey until you have added at least one photo.
 - The form keeps no draft.
@@ -52,7 +52,7 @@ Your phone or your web browser posts a copy there with your own key. Your commun
 
 Nobody can buy it, take it up or start a deal on it there, and the global community has no Beans. Someone who wants it asks to join your community, and it is yours to deal with once they are welcomed. If your community isn't in the directory, the copy shows with no community's name and no way to ask.
 
-Edit the listing here and the copy follows. Pause it, or have it in a deal, out on loan or hidden by reports, and the copy comes down, then goes back up as a new copy when it is back on the board. Remove it, or finish its deal, and the copy goes for good. **Stop showing** on the listing's page takes it down at any time. All of this runs on the phone or in the browser where you ticked it: it catches up when that app next opens, and a change made in the other one reaches the copy then too. Tick it on both and there is still one copy. Copies count as posts on the global community, with its daily limits for a new account.
+Edit the listing here and the copy follows. Pause it, or have it in a deal, out on loan or hidden by reports, and the copy comes down, then goes back up as a new copy when it is back on the board. Remove it, or finish its deal, and the copy goes for good. **Stop showing** on the listing's page takes it down at any time. All of this runs on your phone or in your browser, never on your community's server: it catches up when the app next opens, and a change made in the other one reaches the copy then too. Tick it on both and there is still one copy. Removing the listing takes the copy down from any phone or browser with your account, even one where you never ticked it. A phone where you are in the global community finds your copies too, within a day of opening your own community there, and looks after them, so after a restore from your 12 words they are looked after again once the global community is back on that phone; a browser does the same once you have used the tick there. If none of your phones or browsers has looked after a copy for 14 days (say you lost your phone), it comes off the global community's Market until one does. Copies count as posts on the global community, with its daily limits for a new account.
 
 **Take questions about this on the global community** sits under that tick, in the form and on the listing's page. It is off until you tick it, one listing at a time. While it is off, nobody on the global community can see who posted the copy or write to you from it. Tick it and members of the global community see your name there and can send you one message. It waits under **Message requests** at the top of Chat, with no alert, until you accept it, and accepting makes nobody a friend. If your phone or browser is on your own community, the same row says how many wait on the global community and takes you there, but only on the phone or browser where you ticked it. On any other, or after you sign out and back in, that row stays away until you tick it there, so a message can wait unseen. To see what waits, go to the global community and open **Message requests** in Chat. Visitors still see no name, and nothing can be bought or paid for on a copy either way.
 
@@ -70,6 +70,7 @@ Tags help people find your post. They are optional, and they are public with you
 
 - Tap **+ Add** under **Tags**, on the phone and the web app. Start typing and the app offers tags from its library.
 - If none fits, type your own. Tap **Add “#…”**, press Enter, type a comma, or tap **Done**. A word that is already in the library picks that library tag.
+- Under the library's tags, **Tags used here** shows tags other members of your community already typed, with how many posts use each. A tag shows there once two members use it, or one member has for a week with nobody reporting it. Your community's owners and admins can hide a tag from this list, or turn it into a library tag.
 - A post can have five tags from the library and five of your own.
 - A tag you type is 2 to 30 characters and four words at most. It can't be an email, a phone number, a web address or an @name. The app says why before anything is sent.
 - A tag you type stays in your own words. Nobody translates it, so people find it by those words. A library tag is found in every language.
@@ -77,8 +78,8 @@ Tags help people find your post. They are optional, and they are public with you
 
 ## Extra choices
 
-- **Repeatable:** the post stays up after each deal, and several people can take it at once. Good for a weekly lift or bread every Saturday.
-- **Cash also needed:** tick this if you also need some cash, for fuel or materials. The app never handles cash; you sort that out between you.
+- **Repeatable:** the post stays up after each deal, and several people can take it at once. Good for a weekly lift or bread every Saturday. An Offer priced **Each** does not have it: its count of how many are left takes its place.
+- **Cash also needed:** on an Offer, tick this if you also need some cash, for fuel or materials. On a Need the same box reads **I'll pay cash too**: tick it if you will pay for the fuel or materials the helper buys, at cost. The app never handles cash; you sort that out between you.
 - **Where does this travel?** Only if your community trades with other communities: keep the post here, or share it further.
 
 On the phone, the app keeps a draft as you type. If you leave and come back, it asks whether to **Continue** or **Start fresh**.
@@ -97,7 +98,7 @@ Open your post. If no deal is under way on it:
 
 If you keep an enterprise, you can change its Offers and Needs the same way, or pause and resume an Offer (**Edit Post**, **Pause Offer**, **Activate Offer**). It stays the enterprise's. See "Projects and enterprises".
 
-While someone is asking for your post, you can still change its words and photos, but not its price: the app says so. While beans are held on a post, you cannot edit it at all. The exception is a Repeatable post (it can have several deals at once): you can still change its words and photos, but not its price. To change the price, decline or cancel that deal first.
+While someone is asking for your post, you can still change its words and photos, but not its price: the app says so. While beans are held on a post, you cannot edit it at all. The exception is a Repeatable post (it can have several deals at once): you can still change its words and photos, but not its price. To change the price, decline or cancel that deal first. An Offer priced **Each** is the same, and you can also change how many are left and its price for all of them. See "Selling more than one".
 
 In a local community, posts do not expire. Delete them when they are done.
 

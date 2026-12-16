@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<!-- Generated from packages/beanpool-guide/content/ta by packages/beanpool-guide/scripts/build.mjs. Do not edit by hand. -->
+<html lang="ta">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>பில்கள் — BeanPool members' guide</title>
+    <meta name="description" content="எதற்காவது உங்களுக்குப் பயறுகளைச் செலுத்தும்படி ஒருவரிடம் கேட்பது. பில் தானாகச் செலுத்தப்படாது; செலுத்துவதா என்பதை அவர்களே தீர்மானிக்கிறார்கள். இப்போதைக்கு, ஒரு பில் அழைப்புடன் செல்லலாம்.">
+    <link rel="canonical" href="https://beanpool.org/guide/ta/bills">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="BeanPool">
+    <meta property="og:title" content="பில்கள் — BeanPool members' guide">
+    <meta property="og:description" content="எதற்காவது உங்களுக்குப் பயறுகளைச் செலுத்தும்படி ஒருவரிடம் கேட்பது. பில் தானாகச் செலுத்தப்படாது; செலுத்துவதா என்பதை அவர்களே தீர்மானிக்கிறார்கள். இப்போதைக்கு, ஒரு பில் அழைப்புடன் செல்லலாம்.">
+    <meta property="og:url" content="https://beanpool.org/guide/ta/bills">
+    <meta property="og:image" content="https://beanpool.org/og-image.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="The BeanPool bean logo beside the words BeanPool and Exchange for Communities, Not Commercial Banks">
+    <meta property="og:locale" content="ta_IN">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="icon" type="image/png" href="../../favicon.png">
+    <link rel="stylesheet" href="../../fonts/fonts.css">
+    <link rel="stylesheet" href="../../style.css?v=2.5">
+    <style>
+        /* Width only: .legal-content's top margin is what clears the fixed navbar. */
+        .guide { max-width: 760px; }
+        .guide .kicker { color: var(--text-muted); font-size: 0.85rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 0.4rem; }
+        .guide .lede { font-size: 1.1rem; color: var(--text-secondary); margin-bottom: 1.5rem; }
+        .guide h3 { font-family: var(--font-header); color: var(--text-primary); font-size: 1.1rem; margin: 1.4rem 0 0.5rem; }
+        .guide strong { color: var(--text-primary); }
+        .guide .guide-list { list-style: none; padding: 0; margin: 1.5rem 0 0; }
+        .guide .guide-list li { margin: 0 0 0.75rem; }
+        .guide .guide-list a { display: block; padding: 1rem 1.15rem; border: 1px solid var(--border); border-radius: 12px; text-decoration: none; }
+        .guide .guide-list a span { display: block; color: var(--text-secondary); font-size: 0.95rem; margin-top: 0.2rem; }
+        .guide .guide-toc { border: 1px solid var(--border); border-radius: 12px; padding: 0.9rem 1.15rem; margin: 1rem 0 0.5rem; }
+        .guide .guide-toc h2 { margin: 0 0 0.4rem; font-size: 1rem; }
+        .guide .guide-toc ul { margin: 0; padding-left: 1.1rem; }
+        .guide .guide-toc a { display: inline-block; padding: 0.7rem 0; min-height: 48px; box-sizing: border-box; }
+        .guide h2[id], .guide h3[id] { scroll-margin-top: 110px; }
+        .guide .guide-manual, .guide .guide-related { margin-top: 2.5rem; }
+        .guide .guide-foot { margin-top: 2.5rem; padding-top: 1.25rem; border-top: 1px solid var(--border); color: var(--text-muted); font-size: 0.95rem; }
+        .guide-nav .nav-links { gap: 1.25rem; }
+        /* The site hides nav links on phones (the home page has a menu instead); these stay, as 48px targets. */
+        @media (max-width: 768px) { .guide-nav .nav-links a { display: inline-flex !important; align-items: center; min-height: 48px; } }
+        @media (max-width: 480px) {
+            .guide { margin-left: 16px; margin-right: 16px; padding: 1.5rem 1.1rem; }
+            .guide-nav .logo span { display: none; }
+            /* Three links don't fit beside the logo at 320px with large text; the bean logo already goes home. */
+            .guide-nav .nav-inner { padding-left: 16px; padding-right: 16px; }
+            .guide-nav .nav-links a.guide-nav-home { display: none !important; }
+        }
+    </style>
+</head>
+<body>
+    <nav id="navbar" class="guide-nav">
+        <div class="nav-inner">
+            <a href="../../index.html" class="logo"><img src="../../bean.png" alt="BeanPool" style="width: 44px; height: 44px; object-fit: contain; vertical-align: middle; margin-right: 0.2rem;" /> <span>BeanPool</span></a>
+            <div class="nav-links">
+                <a href="../index.html">Members' guide</a>
+                <a href="../../help.html">Help</a>
+                <a href="../../index.html" class="guide-nav-home">Home</a>
+            </div>
+        </div>
+    </nav>
+
+    <main class="legal-content glass-panel guide">
+        <p class="kicker"><a href="../index.html">Members' guide</a> · <a href="../index.html#market">சந்தை</a></p>
+        <h1>பில்கள்</h1>
+        <p class="lede">எதற்காவது உங்களுக்குப் பயறுகளைச் செலுத்தும்படி ஒருவரிடம் கேட்பது. பில் தானாகச் செலுத்தப்படாது; செலுத்துவதா என்பதை அவர்களே தீர்மானிக்கிறார்கள். இப்போதைக்கு, ஒரு பில் அழைப்புடன் செல்லலாம்.</p>
+        <h2>பில் என்றால் என்ன</h2>
+        <p>பில் என்பது ஓர் உறுப்பினரிடம் உங்களுக்குச் சில பயறுகளைச் செலுத்தும்படி கேட்பது. அது யாரிடமிருந்து வருகிறது, எதற்காக, எத்தனை பயறுகள் என்பதைச் சொல்கிறது. <strong>பில் தானாகச் செலுத்தப்படாது. எதுவும் தானாக எடுக்கப்படாது.</strong> அது யாருக்குச் செல்கிறதோ அவர் செலுத்துவதா என்பதைத் தீர்மானிக்கலாம், மறுக்கவும் செய்யலாம்.</p>
+        <ul>
+            <li><strong>எதற்காக:</strong> 3 முதல் 80 எழுத்துகள், உங்கள் சொந்த வார்த்தைகளில்.</li>
+            <li><strong>எத்தனை பயறுகள்:</strong> 0-க்கு மேல், அதிகபட்சம் 2,000.</li>
+            <li>இது ஒப்பந்தம் அல்ல. எதுவும் நம்பக வைப்பில் வைக்கப்படுவதில்லை, மதிப்பாய்வு இல்லை, செலுத்தப்பட்ட பில் யாருடைய கடன் வரம்பையும் உயர்த்தாது. நம்பிக்கையும் கடனும் சந்தையில், ஒப்பந்தங்களில் ஈட்டப்படுகின்றன.</li>
+        </ul>
+        <p>BeanPool-உம் உங்கள் சமூகமும் ஒருபோதும் பில்களை அனுப்புவதில்லை. ஒரு பில் எப்போதும் அதை அனுப்பிய உறுப்பினரின் பெயரைக் கொண்டிருக்கும்.</p>
+        <h2>இன்று செயலியில் பில்கள்</h2>
+        <p>இப்போதைக்கு, பில் அனுப்ப ஒரே இடம் ஓர் அழைப்புதான்: நீங்கள் அழைக்கும் நபருக்காக ஒரு பில்லைச் சேர்க்கலாம் (கீழே). இணைபவரால் செயலியில் இன்னும் அந்த பில்லைப் பார்க்க முடியாது, எனவே அதை இன்னும் செலுத்தவும் முடியாது. அது அவர்களுக்காகக் காத்திருக்கும். இந்தப் பக்கத்தின் இறுதியில் உள்ள &quot;விரைவில் வருகிறது&quot; பகுதியைப் பார்க்கவும்.</p>
+        <h2>அழைப்புடன் பில்லைச் சேர்த்தல்</h2>
+        <ul>
+            <li><strong>அழைப்புகள்</strong> பகுதியைத் திறக்கவும்: மொபைலில், மேல் வலதுபுறத்தில் கூட்டல் குறியுடன் உள்ள நபர் படம்; இணையச் செயலியில், <strong>நபர்கள்</strong>, பின்னர் <strong>அழைப்புகள்</strong>. &quot;BeanPool-ல் இணைதல்&quot; பார்க்கவும்.</li>
+            <li>குறிப்புக்குக் கீழே (நீங்கள் உறுதியளிப்பவராக இருந்தால் <strong>அவர்களுக்கு உறுதியளிக்கவும்</strong> என்பதன் கீழே), <strong>அவர்களுக்கு ஒரு கட்டணக் கோரிக்கையைச் சேர் (விருப்பத்தேர்வு)</strong> என்பதைத் தட்டவும். இரண்டு பெட்டிகள் திறக்கும்: <strong>இது எதற்காக?</strong> மற்றும் <strong>எத்தனை பயறுகள்?</strong></li>
+            <li>அவற்றின் கீழே நீங்கள் எவ்வளவு பெறுவீர்கள் என்பது காட்டப்படும், எடுத்துக்காட்டாக <strong>60 பயறுகளில் 59.10 பெறுவீர்கள்: 1.5% சமூகத்துக்குச் செல்கிறது.</strong>, மேலும் <strong>அவர்கள் இணைந்த பிறகு செலுத்துவதா என்பதை அவர்கள் தீர்மானிப்பார்கள். எதுவும் தானாக எடுக்கப்படாது.</strong></li>
+            <li><strong>டிக்கெட்டை உருவாக்கு</strong> என்பதைத் தட்டவும் (இணையச் செயலியில், <strong>புதிய அழைப்பை உருவாக்குங்கள்</strong>). அந்தப் பகுதி திறந்திருக்கும்போது மட்டுமே பில் அழைப்புடன் செல்லும்: அதை மூடினால் அழைப்பு பில் இல்லாமல் செல்லும். நீங்கள் எழுதியது அப்படியே இருக்கும், மீண்டும் திறந்தால் பயன்படுத்தலாம்.</li>
+            <li>ஓர் அழைப்புக்கு ஒரே ஒரு பில். இணைப்பு இல்லாமல் உருவாக்கிய டிக்கெட்டில் பில்லைச் சேர்க்க முடியாது. பதில் எதுவும் வராவிட்டால், செயலி அழைப்பு உருவாக்கப்பட்டதா என்பது தெரியவில்லை என்று சொல்லும், மேலும் <strong>இணையத்தில் இருக்கும்போது அதே பில்லை மீண்டும் முயற்சிக்கவும்: அது உருவாக்கப்பட்டிருந்தால், இரண்டாவது அழைப்பு அல்ல, அதே அழைப்பே கிடைக்கும்.</strong></li>
+            <li>மொபைலில், பெயர்ப் பட்டியலில் உள்ள ஒரு பெயருக்கான அழைப்பில் பில் பகுதி இல்லை.</li>
+        </ul>
+        <p><strong>அவர்கள் காண்பது.</strong> நீங்கள் அழைப்பைப் பகிரும்போது, செய்தி <strong>நீங்கள் உள்ளே வந்ததும் செலுத்த Rob உங்களுக்கு ஒரு பில்லையும் அனுப்பியுள்ளார்.</strong> என்று சொல்லும். எவ்வளவு என்பதை அது ஒருபோதும் சொல்வதில்லை. இணைதல் பில்லை ஒருபோதும் காட்டாது, அதற்காகக் காத்திருக்கவும் செய்யாது: இணைதலில் எதுவும் அதைப் பற்றிக் கேட்பதில்லை.</p>
+        <p><strong>அழைப்பை இன்னும் யாரும் பயன்படுத்தாத வரை.</strong> <strong>நிலுவையில் உள்ளது</strong> என்பதன் கீழ் அழைப்பு <strong>கட்டணக் கோரிக்கை 60 பயறு</strong> என்று காட்டும். அதைத் திரும்பப் பெற்றால், செயலி <strong>இணைப்பு வைத்திருப்பவர் அதைப் பயன்படுத்த முடியாது, அதனுடன் சென்ற கட்டணக் கோரிக்கை திரும்பப் பெறப்பட்டது.</strong> என்று சொல்லும். 30 நாட்களில் யாரும் பயன்படுத்தாத அழைப்பு முடிவடையும், அதன் பில்லும் அதனுடன் முடிவடையும்.</p>
+        <p><strong>அவர்கள் இணைந்ததும்.</strong> அந்த அழைப்பின் மூலம் இணைந்த நொடியிலிருந்து பில் அவர்களுடையது ஆகிறது, அன்றிலிருந்து 30 நாட்கள் காத்திருக்கும். அதே அழைப்பில் ஓர் உறுதிமொழி அவர்களுக்குக் கடன் தரும், ஆனால் அது உங்கள் பில்லைச் செலுத்த உதவாது: உங்களிடமிருந்து வரும் முதல் பில்லை, இருவரும் ஓர் ஒப்பந்தத்தை முடிக்கும் வரை, அவர்கள் கையில் வைத்திருக்கும் பயறுகளால் மட்டுமே செலுத்த முடியும் (கீழே பார்க்கவும்).</p>
+        <h2>பில்லைச் செலுத்துதல்</h2>
+        <p>ஒவ்வொரு பில்லுக்கும் உங்கள் சமூகத்தின் சேவையகம் கடைப்பிடிக்கும் விதிகள் இவை.</p>
+        <ul>
+            <li>செலுத்தினால் பயறுகள் உடனே, நிரந்தரமாக நகரும். அதைத் திரும்பப் பெற முடியாது.</li>
+            <li>எந்த ஒப்பந்தத்திலும் போலவே, 1.5% சமூகக் கட்டணம் அனுப்பியவர் பெறும் தொகையிலிருந்து கழிக்கப்படும். 60 பயறுகள் பில் அனுப்பியவருக்கு 59.10 தருகிறது, 0.90 உங்கள் சமூகத்தின் பொது நிதிக்குச் செல்கிறது.</li>
+            <li><strong>முதல் பில் நீங்கள் வைத்திருக்கும் பயறுகளைப் பயன்படுத்தும்.</strong> நீங்களும் அனுப்பியவரும் ஒரு பதிவில் ஒப்பந்தத்தை முடித்திருந்தால் (யார் செலுத்தினாலும்), அல்லது ஒரு தொடர் ஒப்பந்தம் நடந்துகொண்டிருந்தால், உங்கள் நேரடி சலுகைகள் திறக்கும் அளவுக்கு, உங்கள் கடன் வரம்பிலிருந்து அவர்களின் பில்லைச் செலுத்தலாம் (&quot;உங்கள் கடன் வரம்பு&quot; பார்க்கவும்). இல்லையெனில், அவர்களிடமிருந்து வரும் பில்லை நீங்கள் வைத்திருக்கும் பயறுகளால் மட்டுமே செலுத்த முடியும்: அது உங்களைப் பூஜ்ஜியத்திற்குக் கீழே ஒருபோதும் கொண்டு செல்லாது.</li>
+            <li>மறுப்பது அமைதியானது. அனுப்பியவருக்குச் சொல்லப்படாது: அவர்களின் பில் காலாவதியாகும் வரை &quot;செலுத்தப்படவில்லை&quot; என்றே இருக்கும்.</li>
+            <li>பில் உங்களை அடைந்த நாளிலிருந்து 30 நாட்கள் காத்திருந்து, பின்னர் காலாவதியாகும். செலுத்தப்படும் வரை, அனுப்பியவர் அதைத் திரும்பப் பெறலாம்.</li>
+            <li>பில் குறித்துச் செயலி உங்களுக்கு ஒருபோதும் நினைவூட்டாது. நீங்கள் ஒருபோதும் சேர்க்காத, எழுதாத அல்லது வர்த்தகம் செய்யாத ஒருவரிடமிருந்து வரும் பில் எந்த எச்சரிக்கையையும் தராது, எந்த எண்ணிக்கையிலும் எதையும் சேர்க்காது.</li>
+            <li>நீங்கள் முடக்கிய ஒருவரிடமிருந்து வரும் பில் உங்களுக்கு ஒருபோதும் காட்டப்படாது, அதைச் செலுத்தவும் முடியாது.</li>
+            <li>உங்களில் ஒருவர் கணக்கை நீக்கினால், அல்லது சமூகத்திலிருந்து நீக்கப்பட்டால், உங்களுக்கிடையிலான பில்கள் முடிவடையும், எதுவும் செலுத்தப்படாது.</li>
+        </ul>
+        <h2>வரம்புகள்</h2>
+        <p>யாரும் மக்களை பில்களால் நிரப்பிவிடாமல் இருக்க, எந்த 24 மணி நேரத்திலும் ஓர் உறுப்பினர் அனுப்பக்கூடியவை:</p>
+        <ul>
+            <li>10 பில்கள்;</li>
+            <li>அவற்றில், இதுவரை ஒப்பந்தத்தை முடிக்காதவர்களுக்கு 3. அழைப்பில் உள்ள பில் இந்த 3-இல் ஒன்றாகும்.</li>
+        </ul>
+        <p>மேலும் எந்த நேரத்திலும்:</p>
+        <ul>
+            <li>செலுத்தப்படாத, ஒரே நபருக்கு 30 நாட்களில் 3 பில்கள். அவர்கள் மறுத்த ஒன்றும் கணக்கில் வரும், திரும்பப் பெற்ற ஒன்றும் வரும், எனவே ஒரு பில் மறுக்கப்பட்டது என்பதை வரம்பு ஒருபோதும் சொல்லாது.</li>
+            <li>செலுத்தப்படாத 20 பில்கள் வெளியே இருக்கலாம்.</li>
+        </ul>
+        <p>வரம்பைத் தாண்டினால், எப்போது மேலும் அனுப்பலாம் என்பதைச் சேவையகம் சொல்லும், எடுத்துக்காட்டாக <strong>இன்று 10 பில்கள் அனுப்பிவிட்டீர்கள். 16 Nov, 14:30 UTC முதல் மேலும் அனுப்பலாம்.</strong> ஒரு கூட்டு முயற்சியின் வரம்புகள் ஓர் உறுப்பினரின் வரம்புகளைப் போல பத்து மடங்கு.</p>
+        <p>7 நாட்களுக்குள் மூன்று வெவ்வேறு உறுப்பினர்கள் ஒருவரின் பில்களைப் பற்றிப் புகாரளித்தால், அந்த நபரின் பில்கள் நிறுத்தி வைக்கப்படும்: அவர்களால் ஒன்றையும் அனுப்ப முடியாது, உரிமையாளர்களோ நிர்வாகிகளோ புகார்களைப் பார்க்கும் வரை அவர்களுடைய எதையும் செலுத்தவும் முடியாது. உரிமையாளர்களுக்குத் தெரிவிக்கப்படும்.</p>
+        <h2>தெரிந்துகொள்ள வேண்டியவை</h2>
+        <ul>
+            <li><strong>கூட்டு முயற்சிகள்.</strong> ஒரு கூட்டு முயற்சியால் இன்னும் பில்களைச் செலுத்த முடியாது, எனவே யாரும் அதற்கு பில் அனுப்ப முடியாது.</li>
+            <li><strong>பில்கள் உள்ள இடங்கள்.</strong> பில்களுக்குப் பயறுகள் தேவை. உலகளாவிய சமூகத்திலும் பயறுகள் இல்லாத சமூகத்திலும் பில்கள் இல்லை, <strong>அவர்களுக்கு ஒரு கட்டணக் கோரிக்கையைச் சேர்</strong> என்பதும் அங்கு இருக்காது.</li>
+        </ul>
+        <h2>விரைவில் வருகிறது</h2>
+        <ul>
+            <li>எந்த உறுப்பினருக்கும், அவர்களின் சுயவிவரத்திலிருந்து அல்லது தொடர் ஒப்பந்தத்தில் உங்கள் பக்கத்திலிருந்து, பில் அனுப்புதல்.</li>
+            <li>உங்களுக்கு அனுப்பப்பட்ட பில்களையும் நீங்கள் அனுப்பிய பில்களையும் <strong>உங்கள் ஒப்பந்தங்கள்</strong> பகுதியில் பார்த்தல்.</li>
+            <li>பில்லைச் செலுத்துதல், மறுத்தல், அனுப்பியவரை முடக்குதல் அல்லது புகாரளித்தல், செலுத்திய பிறகு உங்கள் இருப்பு எங்கே இருக்கும் என்பதைச் சொல்லும் ஒரு வரியுடன்.</li>
+            <li>உங்களுக்காகக் காத்திருக்கும் பில்லுக்கு <strong>உங்கள் கவனம் தேவை</strong> என்பதன் கீழ் ஒரு வரி.</li>
+        </ul>
+        <h2 class="guide-related">Related</h2>
+        <ul class="guide-list">
+            <li><a href="joining.html"><strong>BeanPool-ல் இணைதல்</strong><span>இணைய இரு வழிகள்: ஓர் உறுப்பினரின் அழைப்புடன் கூடிய சமூகம், அல்லது 12 ரகசியச் சொற்கள் அல்லது உள்நுழைவு மூலம் உலகளாவிய சமூகம். சமூகத்தில் இணையக் கோருதல் மற்றும் பிறரை அழைப்பது எப்படி.</span></a></li>
+            <li><a href="../standing-deals.html"><strong>Standing deals</strong><span>Paying for something by the week or the month. Each week or month is paid when it starts, nothing is held, and either of you can stop it.</span></a></li>
+            <li><a href="credit-line.html"><strong>உங்கள் கடன் வரம்பு</strong><span>பூஜ்ஜியத்திற்குக் கீழே நீங்கள் எவ்வளவு செல்லலாம் மற்றும் அது எவ்வாறு வளர்கிறது என்பது.</span></a></li>
+            <li><a href="a-deal-step-by-step.html"><strong>பரிமாற்றம் படிநிலைகள்</strong><span>கேட்பது முதல் பணம் பெறுவது வரை, உதவி மற்றும் தேவைக்கான நடைமுறைகள், மற்றும் மதிப்பாய்வு இடுதல்.</span></a></li>
+            <li><a href="blocking.html"><strong>ஒருவரை முடக்குதல்</strong><span>ஒருவரின் பதிவுகளையும் செய்திகளையும் உங்களிடமிருந்து மறைத்து, பின்னர் மாற்றியமைக்கவும்.</span></a></li>
+            <li><a href="reporting.html"><strong>சிக்கலைப் புகாரளித்தல்</strong><span>ஒரு பதிவு, நிகழ்வு, துடிப்புப் பதிவு, திட்டம் அல்லது கூட்டு முயற்சி குறித்து நடுவர்களிடம் தெரிவிக்கவும்.</span></a></li>
+        </ul>
+        <p class="guide-foot">The same guide is in the BeanPool app, and works there without a connection: open Settings, then "Help &amp; how it works" under BeanPool. Every other rule, guide and manual is in the <a href="../../help.html">Help Centre</a>. Guide version 9.</p>
+    </main>
+</body>
+</html>

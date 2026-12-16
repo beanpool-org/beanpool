@@ -9,7 +9,7 @@ import type { TakeoverStatus } from '../../lib/node-client';
 const FAKE_CODE = 'BPRC-3  FAKE-C0DE-0000-1111-2222-3333-4444';
 const FAKE_GROUP = 'C0DE';
 
-const node: NodeProfile = { id: 'n1', name: 'Riverbend node', url: 'https://riverbend.example.org', adminPassword: 'pw-fixture' };
+const node: NodeProfile = { id: 'n1', name: 'Riverbend node', url: 'https://riverbend.example.org', automationToken: 'pw-fixture' };
 
 const SEALED: TakeoverStatus = {
     state: 'sealed',
@@ -153,7 +153,7 @@ describe('TakeoverLockPanel — the status', () => {
         expect(screen.getByTestId('takeover-state')).not.toHaveTextContent('Locked.');
     });
 
-    it('the node cannot be read: says so; an old node says it is too old', async () => {
+    it('the node cannot be read: says so, and a 404 is read the same way', async () => {
         mockNode({ [statusRoute]: { status: 500, json: { error: 'boom' } }, [backupRoute]: { status: 500, json: {} } });
         const { unmount } = render(<TakeoverLockPanel activeNode={node} />);
         await waitFor(() => expect(screen.getByTestId('takeover-state')).toHaveTextContent('Could not read who can unlock this community: boom.'));
@@ -162,7 +162,7 @@ describe('TakeoverLockPanel — the status', () => {
         unmount();
         mockNode({ [backupRoute]: { json: {} } }); // no status route at all
         render(<TakeoverLockPanel activeNode={node} />);
-        await waitFor(() => expect(screen.getByTestId('takeover-state')).toHaveTextContent('too old'));
+        await waitFor(() => expect(screen.getByTestId('takeover-state')).toHaveTextContent('Could not read who can unlock this community: Not found.'));
     });
 
     it('standby: says to make the code on the main server, and shows no code actions', async () => {
@@ -205,13 +205,13 @@ describe('TakeoverLockPanel — who sees the code actions', () => {
         expect(screen.queryByRole('button', { name: 'Make a recovery code' })).toBeNull();
     });
 
-    it('an owner (key sign-in) and the admin password see them', async () => {
+    it('an owner (key sign-in) and an owner-token viewer see them', async () => {
         mockNode({ [statusRoute]: { json: SEALED }, [backupRoute]: { json: { backupLock: LOCKED } } });
         const { unmount } = render(<TakeoverLockPanel activeNode={node} viewer={{ kind: 'key', memberPubkey: 'a'.repeat(64), role: 'owner' }} />);
         expect(await screen.findByRole('button', { name: 'Replace it' })).toBeInTheDocument();
         expect(screen.getByRole('button', { name: 'Check a code' })).toBeInTheDocument();
         unmount();
-        render(<TakeoverLockPanel activeNode={node} viewer={{ kind: 'password' }} />);
+        render(<TakeoverLockPanel activeNode={node} viewer={{ kind: 'token' }} />);
         expect(await screen.findByRole('button', { name: 'Replace it' })).toBeInTheDocument();
     });
 });
@@ -296,7 +296,7 @@ describe('TakeoverLockPanel — the code, once', () => {
         const { rerender } = render(<TakeoverLockPanel activeNode={node} communityName="Riverbend Commons" />);
         fireEvent.click(await screen.findByRole('button', { name: 'Make a recovery code' }));
         await waitFor(() => expect(fetchMock.mock.calls.some(([u]) => String(u).endsWith(makeRoute))).toBe(true));
-        const other: NodeProfile = { id: 'n2', name: 'Hilltop node', url: 'https://hilltop.example.org', adminPassword: 'pw-fixture-2' };
+        const other: NodeProfile = { id: 'n2', name: 'Hilltop node', url: 'https://hilltop.example.org', automationToken: 'pw-fixture-2' };
         rerender(<TakeoverLockPanel activeNode={other} communityName="Hilltop" />);
         release();
         await waitFor(() => expect(screen.getByRole('button', { name: 'Make a recovery code' })).toBeEnabled());
@@ -424,5 +424,31 @@ describe('TakeoverLockPanel — an owner\'s way back is the community\'s (vault 
         expect(line).toHaveTextContent("Each owner's own key opens it, so an owner's way back is also the community's.");
         expect(line).toHaveTextContent('Settings → Account Protection → Where your account can be brought back from');
         expect(line).toHaveTextContent('Only an owner can bring an owner back.');
+    });
+});
+
+describe('TakeoverLockPanel — live registrar name recovery warning (Fable §1.3 Place 2)', () => {
+    it('shows amber recovery warning when a registrar name is live and no recovery code exists', async () => {
+        const statusWithLiveName: TakeoverStatus = {
+            ...NO_CODE,
+            liveRegistrarName: 'riverbend.beanpool.org',
+        };
+        mockNode({ [statusRoute]: { json: statusWithLiveName }, [backupRoute]: { json: { role: 'primary', backupLock: NOT_LOCKED } } });
+        render(<TakeoverLockPanel activeNode={node} />);
+        const warning = await screen.findByTestId('takeover-live-name-recovery-warning');
+        expect(warning).toHaveTextContent("This community's address, riverbend.beanpool.org, belongs to this server's key.");
+        expect(warning).toHaveTextContent("Without a locked backup a lost server loses the key, and only the BeanPool project can give the name back, by hand.");
+        expect(warning).toHaveTextContent("Make a recovery code: then every backup carries the key.");
+    });
+
+    it('does not show amber recovery warning when a recovery code exists', async () => {
+        const statusWithCode: TakeoverStatus = {
+            ...SEALED,
+            liveRegistrarName: 'riverbend.beanpool.org',
+        };
+        mockNode({ [statusRoute]: { json: statusWithCode }, [backupRoute]: { json: { role: 'primary', backupLock: LOCKED } } });
+        render(<TakeoverLockPanel activeNode={node} />);
+        await screen.findByTestId('takeover-state');
+        expect(screen.queryByTestId('takeover-live-name-recovery-warning')).toBeNull();
     });
 });

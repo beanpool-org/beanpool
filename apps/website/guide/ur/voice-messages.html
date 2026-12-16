@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<!-- Generated from packages/beanpool-guide/content/ur by packages/beanpool-guide/scripts/build.mjs. Do not edit by hand. -->
+<html lang="ur">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>صوتی پیغامات — BeanPool members' guide</title>
+    <meta name="description" content="پیغام ٹائپ کرنے کی بجائے ریکارڈ کریں، ایک شخص کے ساتھ چیٹ میں یا گروپ کی مقفل چیٹ میں۔ کہاں بھیج سکتے ہیں، سننا، سرور اسے کتنا رکھتا ہے، اور کیا نجی رہتا ہے۔">
+    <link rel="canonical" href="https://beanpool.org/guide/ur/voice-messages">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="BeanPool">
+    <meta property="og:title" content="صوتی پیغامات — BeanPool members' guide">
+    <meta property="og:description" content="پیغام ٹائپ کرنے کی بجائے ریکارڈ کریں، ایک شخص کے ساتھ چیٹ میں یا گروپ کی مقفل چیٹ میں۔ کہاں بھیج سکتے ہیں، سننا، سرور اسے کتنا رکھتا ہے، اور کیا نجی رہتا ہے۔">
+    <meta property="og:url" content="https://beanpool.org/guide/ur/voice-messages">
+    <meta property="og:image" content="https://beanpool.org/og-image.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="The BeanPool bean logo beside the words BeanPool and Exchange for Communities, Not Commercial Banks">
+    <meta property="og:locale" content="ur_PK">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="icon" type="image/png" href="../../favicon.png">
+    <link rel="stylesheet" href="../../fonts/fonts.css">
+    <link rel="stylesheet" href="../../style.css?v=2.5">
+    <style>
+        /* Width only: .legal-content's top margin is what clears the fixed navbar. */
+        .guide { max-width: 760px; }
+        .guide .kicker { color: var(--text-muted); font-size: 0.85rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 0.4rem; }
+        .guide .lede { font-size: 1.1rem; color: var(--text-secondary); margin-bottom: 1.5rem; }
+        .guide h3 { font-family: var(--font-header); color: var(--text-primary); font-size: 1.1rem; margin: 1.4rem 0 0.5rem; }
+        .guide strong { color: var(--text-primary); }
+        .guide .guide-list { list-style: none; padding: 0; margin: 1.5rem 0 0; }
+        .guide .guide-list li { margin: 0 0 0.75rem; }
+        .guide .guide-list a { display: block; padding: 1rem 1.15rem; border: 1px solid var(--border); border-radius: 12px; text-decoration: none; }
+        .guide .guide-list a span { display: block; color: var(--text-secondary); font-size: 0.95rem; margin-top: 0.2rem; }
+        .guide .guide-toc { border: 1px solid var(--border); border-radius: 12px; padding: 0.9rem 1.15rem; margin: 1rem 0 0.5rem; }
+        .guide .guide-toc h2 { margin: 0 0 0.4rem; font-size: 1rem; }
+        .guide .guide-toc ul { margin: 0; padding-left: 1.1rem; }
+        .guide .guide-toc a { display: inline-block; padding: 0.7rem 0; min-height: 48px; box-sizing: border-box; }
+        .guide h2[id], .guide h3[id] { scroll-margin-top: 110px; }
+        .guide .guide-manual, .guide .guide-related { margin-top: 2.5rem; }
+        .guide .guide-foot { margin-top: 2.5rem; padding-top: 1.25rem; border-top: 1px solid var(--border); color: var(--text-muted); font-size: 0.95rem; }
+        .guide-nav .nav-links { gap: 1.25rem; }
+        /* The site hides nav links on phones (the home page has a menu instead); these stay, as 48px targets. */
+        @media (max-width: 768px) { .guide-nav .nav-links a { display: inline-flex !important; align-items: center; min-height: 48px; } }
+        @media (max-width: 480px) {
+            .guide { margin-left: 16px; margin-right: 16px; padding: 1.5rem 1.1rem; }
+            .guide-nav .logo span { display: none; }
+            /* Three links don't fit beside the logo at 320px with large text; the bean logo already goes home. */
+            .guide-nav .nav-inner { padding-left: 16px; padding-right: 16px; }
+            .guide-nav .nav-links a.guide-nav-home { display: none !important; }
+        }
+    </style>
+</head>
+<body>
+    <nav id="navbar" class="guide-nav">
+        <div class="nav-inner">
+            <a href="../../index.html" class="logo"><img src="../../bean.png" alt="BeanPool" style="width: 44px; height: 44px; object-fit: contain; vertical-align: middle; margin-right: 0.2rem;" /> <span>BeanPool</span></a>
+            <div class="nav-links">
+                <a href="../index.html">Members' guide</a>
+                <a href="../../help.html">Help</a>
+                <a href="../../index.html" class="guide-nav-home">Home</a>
+            </div>
+        </div>
+    </nav>
+
+    <main class="legal-content glass-panel guide">
+        <p class="kicker"><a href="../index.html">Members' guide</a> · <a href="../index.html#talk">چیٹ</a></p>
+        <h1>صوتی پیغامات</h1>
+        <p class="lede">پیغام ٹائپ کرنے کی بجائے ریکارڈ کریں، ایک شخص کے ساتھ چیٹ میں یا گروپ کی مقفل چیٹ میں۔ کہاں بھیج سکتے ہیں، سننا، سرور اسے کتنا رکھتا ہے، اور کیا نجی رہتا ہے۔</p>
+        <p class="guide-stale-note">This page is newer in English.</p>
+        <h2>کہاں بھیج سکتے ہیں</h2>
+        <ul>
+            <li><strong>ایک شخص کے ساتھ چیٹ میں</strong>، جب وہ عام چیٹ ہو: اس وقت نہیں جب آپ کا پہلا پیغام ابھی پیغام کی درخواست ہو۔</li>
+            <li><strong>گروپ کی چیٹ میں</strong>، جہاں وہ اینڈ ٹو اینڈ مقفل ہوتی ہے۔</li>
+            <li>فون پر، اور ویب ایپ میں Chrome، Edge اور Safari میں۔</li>
+        </ul>
+        <p>صوتی پیغامات تقریب یا انٹرپرائز کی چیٹس میں نہیں بھیجے جا سکتے (کمیونٹی کا سرور انہیں پڑھ سکتا ہے)، نہ پیغام کی درخواست میں، نہ فورم میں، اور نہ کسی دوسری کمیونٹی کے شخص کے ساتھ چیٹ میں۔ مائیکروفون صرف وہاں دکھائی دیتا ہے جہاں آپ کی کمیونٹی کا سرور صوتی پیغامات قبول کرتا ہے: پرانا سرور نہیں کرتا، اور تب مائیکروفون نہیں ہوتا۔ اگر ریکارڈ کرتے وقت یہ بدل جائے تو ریکارڈنگ محفوظ رہتی ہے اور باکس کہتا ہے &quot;یہ کمیونٹی ابھی صوتی پیغام قبول نہیں کرتی۔ کچھ نہیں بھیجا گیا۔&quot;</p>
+        <p>جو صوتی پیغام کوئی آپ کو پیغام کی درخواست میں بھیجے وہ یوں دکھائی دیتا ہے: &quot;🎤 صوتی پیغام: آپ کے قبول کرنے پر دکھایا جاتا ہے&quot;۔ جب تک آپ قبول نہ کریں یہ حاصل نہیں کیا جاتا۔</p>
+        <h2>فون پر ریکارڈ کرنا</h2>
+        <p>جب باکس خالی ہو تو بھیجنے کا بٹن مائیکروفون ہوتا ہے۔</p>
+        <ul>
+            <li><strong>ریکارڈ کرنے کے لیے اسے دبائے رکھیں، اور بھیجنے کے لیے چھوڑ دیں۔</strong> ریکارڈ کرتے وقت مائیکروفون سرخ ہو جاتا ہے اور گھڑی چلتی ہے۔</li>
+            <li><strong>منسوخ کرنے کے لیے بائیں سلائیڈ کریں</strong> (&quot;منسوخ کرنے کے لیے سلائیڈ کریں&quot;)۔ کچھ نہیں بھیجا جاتا۔</li>
+            <li><strong>لاک کرنے کے لیے اوپر سلائیڈ کریں</strong>، اور آپ چھوڑ سکتے ہیں۔ اسٹاپ پر ٹیپ کریں، پھر اسے سنیں، کوڑے دان سے حذف کریں، یا بھیج دیں۔</li>
+            <li>ایک سیکنڈ سے چھوٹی ریکارڈنگ کچھ نہیں بھیجتی، اور باکس کے اوپر &quot;ریکارڈ کرنے کے لیے دبائے رکھیں&quot; دکھائی دیتا ہے۔</li>
+            <li>ریکارڈنگ 3 منٹ تک ہو سکتی ہے۔ 3:00 پر یہ خود رک جاتی ہے اور آپ کے بھیجنے کا انتظار کرتی ہے۔</li>
+            <li>اسکرین ریڈر آن ہو، یا متن 1.5 گنا یا اس سے بڑا ہو تو دبائے رکھنے کو کچھ نہیں: شروع کرنے کے لیے ٹیپ کریں (<strong>صوتی پیغام ریکارڈ کریں</strong>)، پھر اسٹاپ پر ٹیپ کریں۔</li>
+        </ul>
+        <p>پہلی بار، مائیکروفون کو دبائے رکھنا صرف فون سے کہتا ہے کہ BeanPool کو اسے استعمال کرنے دے۔ اس سے پہلے یہ کبھی نہیں پوچھتا۔ اگر BeanPool کے لیے مائیکروفون بند ہو تو ایپ کہتی ہے &quot;BeanPool کے لیے مائیکروفون بند ہے&quot; اور <strong>سیٹنگز کھولیں</strong> دکھاتی ہے۔</p>
+        <p>کسی اور ایپ میں جانے سے ریکارڈنگ رک جاتی ہے اور آپ کے بھیجنے یا حذف کرنے کے لیے محفوظ رہتی ہے: یہ کبھی خود نہیں بھیجی جاتی۔ چیٹ چھوڑنے سے وہ ریکارڈنگ ضائع ہو جاتی ہے جو آپ نے نہیں بھیجی۔ اگر صوتی پیغام نہ بھیجا جا سکے تو ایپ کہتی ہے &quot;صوتی پیغام نہیں بھیجا گیا&quot; اور ریکارڈنگ رکھ لیتی ہے، تاکہ آپ دوبارہ کوشش کر سکیں۔</p>
+        <h2>ویب ایپ میں ریکارڈ کرنا</h2>
+        <p>شروع کرنے کے لیے مائیکروفون پر کلک کریں، اور ختم ہو جائے تو روک دیں۔ پھر اسے سنیں، حذف کریں، یا بھیج دیں۔ پہلا کلک آپ کے براؤزر سے کہتا ہے کہ سائٹ کو مائیکروفون استعمال کرنے دے۔ اگر براؤزر انکار کرے تو ویب ایپ کہتی ہے &quot;اس سائٹ کے لیے مائیکروفون بند ہے۔ براؤزر کی سائٹ سیٹنگز میں اجازت دیں، پھر دوبارہ کوشش کریں۔&quot; ایک سیکنڈ سے چھوٹی ریکارڈنگ کچھ نہیں بھیجتی: &quot;بھیجنے کے لیے بہت چھوٹا ہے۔ کم از کم ایک سیکنڈ ریکارڈ کریں۔&quot;</p>
+        <ul>
+            <li><strong>Firefox</strong> صوتی پیغامات چلا سکتا ہے لیکن ریکارڈ نہیں کر سکتا۔ اس کی جگہ ویب ایپ کہتی ہے &quot;یہ براؤزر صوتی پیغام ریکارڈ نہیں کر سکتا۔ Chrome، Edge، Safari اور فون ایپ کر سکتی ہیں۔&quot;</li>
+            <li><strong>سادہ http پر کھلا ہوا کمیونٹی کا صفحہ</strong>، جیسے گھر کے نیٹ ورک پر، وہ بھی ریکارڈ نہیں کر سکتا: &quot;اس ایڈریس پر صوتی پیغام ریکارڈ نہیں ہو سکتے۔ فون ایپ پر ہو سکتے ہیں۔&quot;</li>
+        </ul>
+        <h2>سننا</h2>
+        <ul>
+            <li>پلے پر ٹیپ کریں۔ اس میں آگے پیچھے جانے کے لیے لہر پر انگلی گھسیٹیں۔</li>
+            <li>رفتار کا بٹن 1×، 1.5×، 2× پر جاتا ہے، اور آپ کا انتخاب یاد رکھتا ہے۔</li>
+            <li>جب ایک ختم ہو تو چیٹ میں بالکل اگلا صوتی پیغام خود چلتا ہے، اگر وہ آپ کا نہ ہو اور آپ نے اسے نہ چلایا ہو۔ ایک وقت میں صرف ایک چلتا ہے۔</li>
+            <li>فون پر یہ اسپیکر سے چلتا ہے، چاہے فون خاموش پر ہو۔ چیٹ چھوڑنے یا کسی اور ایپ میں جانے پر رک جاتا ہے۔ ویب ایپ میں چیٹ چھوڑنے پر رک جاتا ہے۔</li>
+            <li>کسی کو نہیں بتایا جاتا کہ آپ نے سنا۔ دو نیلے ٹک اب بھی بتاتے ہیں کہ پیغام پڑھا گیا۔</li>
+        </ul>
+        <p>فون پر آپ کی چیٹس کی فہرست &quot;🎤 صوتی پیغام&quot; دکھاتی ہے؛ دونوں ایپس میں ہوم پر چیٹ کارڈ اور حوالہ دیا گیا جواب بھی یہی دکھاتے ہیں۔ الرٹ صرف کہتا ہے &quot;آپ کے لیے نیا پیغام ہے۔&quot; (گروپ میں، &quot;آپ کے کسی گروپ میں نیا پیغام۔&quot;)۔</p>
+        <p>صوتی پیغامات میں ترمیم نہیں ہو سکتی۔ آپ اپنا کوئی صوتی پیغام کسی بھی پیغام کی طرح حذف کر سکتے ہیں: &quot;پیغامات&quot; دیکھیں۔</p>
+        <p>اگر صوتی پیغام نہ چلے تو یہ وجہ بتاتا ہے: &quot;یہ صوتی پیغام چلایا نہیں جا سکتا۔&quot; (ویب ایپ میں، &quot;یہ صوتی پیغام اس براؤزر میں چلایا نہیں جا سکتا۔&quot; جہاں براؤزر آواز نہ چلا سکے)، یا &quot;صوتی پیغام دستیاب نہیں۔ دوبارہ کوشش کے لیے تھپتھپائیں۔&quot;</p>
+        <h2>یہ کتنا رکھا جاتا ہے</h2>
+        <p>آپ کی کمیونٹی کا سرور صوتی پیغام 30 دن رکھتا ہے، پھر آواز حذف کر دیتا ہے۔ پیغام چیٹ میں رہتا ہے۔</p>
+        <ul>
+            <li><strong>فون پر</strong>، آپ کی بھیجی یا چلائی ہوئی آوازیں فون پر رکھی جاتی ہیں، 200 MB تک، سب سے پرانی پہلے جاتی ہیں۔ جو صوتی پیغام آپ نے وہاں چلایا ہو وہ 30 دن کے بعد بھی چلتا ہے۔</li>
+            <li><strong>ویب ایپ میں</strong>، براؤزر میں کچھ نہیں رکھا جاتا۔ 30 دن کے بعد، اور ایسے فون پر جس نے اسے کبھی نہیں چلایا، پیغام کہتا ہے &quot;یہ صوتی پیغام اب سرور پر نہیں ہے۔&quot;</li>
+            <li>گروپ کی چیٹ میں رپورٹ کیا گیا صوتی پیغام ماڈریٹرز کے لیے رکھا جاتا ہے جب تک رپورٹ انتظار میں ہو۔</li>
+        </ul>
+        <p>صوتی پیغامات ان تصاویر میں شمار ہوتے ہیں جو آپ ایک دن میں بھیج سکتے ہیں (روزانہ 100 MB، جب تک آپ کی کمیونٹی کوئی اور مقدار طے نہ کرے)۔ اس کے بعد ایپ کہتی ہے: &quot;آپ نے آج بہت سی تصاویر شیئر کی ہیں۔ کل دوبارہ کوشش کریں۔&quot;</p>
+        <h2>کیا نجی ہے</h2>
+        <p>صوتی پیغام بھیجنے سے پہلے آپ کے فون یا براؤزر میں مقفل ہو جاتا ہے، اسی چیٹ میں تصویر کی انہی کلیدوں کے ساتھ، اور آپ کے دستخط کے ساتھ۔ آپ کی کمیونٹی کا سرور اسے سن نہیں سکتا۔ وہ جانتا ہے کہ یہ کتنا بڑا ہے، جس سے تقریباً اس کی لمبائی کا پتا چلتا ہے، اور یہ کہ کس نے کسے بھیجا، اور کب۔ اس کی لمبائی اور اس کی لہر قفل کے اندر ہیں۔</p>
+        <p>آپ صوتی پیغام کی رپورٹ کسی بھی پیغام کی طرح کر سکتے ہیں (&quot;مسئلہ رپورٹ کرنا&quot; دیکھیں)۔ آپ کی کمیونٹی کے ماڈریٹرز ابھی سیٹنگز میں رپورٹ کیا گیا صوتی پیغام نہیں چلا سکتے: وہ دیکھتے ہیں کہ اس کی رپورٹ ہوئی، کس نے بھیجا اور آپ کی وجہ۔</p>
+        <p>آپ کا اکاؤنٹ حذف کرنے سے آپ کے بھیجے ہوئے ہر صوتی پیغام کو آپ کی کمیونٹی کے سرور سے حذف کر دیا جاتا ہے۔ &quot;اکاؤنٹ چھوڑنا یا حذف کرنا&quot; دیکھیں۔</p>
+        <h2 class="guide-related">Related</h2>
+        <ul class="guide-list">
+            <li><a href="messages.html"><strong>پیغامات</strong><span>چیٹ شروع کریں، تصاویر بھیجیں، جواب دیں، ردعمل دیں، ترمیم، حذف، میوٹ، اور رازداری۔</span></a></li>
+            <li><a href="groups.html"><strong>گروپس</strong><span>آپ کے گروپس اور ان کی چیٹس، ان میں بات چیت، گروپ شروع کرنا، لوگوں کو مدعو کرنا، دعوت سے شامل ہونا، اور گروپ کے اپنے ووٹ۔</span></a></li>
+            <li><a href="reporting.html"><strong>مسئلہ رپورٹ کرنا</strong><span>کسی پوسٹ، تقریب، نبض پوسٹ، پروجیکٹ یا انٹرپرائز کے بارے میں کمیونٹی ماڈریٹرز کو بتائیں۔</span></a></li>
+            <li><a href="notifications.html"><strong>اطلاعات</strong><span>منتخب کریں کہ کون سے الرٹس آپ کے فون تک پہنچیں، اور تقریبات کب یاد دلائیں۔</span></a></li>
+            <li><a href="privacy.html"><strong>آپ کی پرائیویسی</strong><span>دوسرے آپ کے بارے میں کیا دیکھ سکتے ہیں، اور وہ ترتیبات جو اسے کنٹرول کرتی ہیں۔</span></a></li>
+            <li><a href="forum.html"><strong>فورم</strong><span>عنوان والے موضوعات اور ان کے نیچے جوابات، سیکشنز میں، آپ کی کمیونٹی کے ارکان کے لیے۔ یہ کہاں ہے، پوسٹ کرنا، عالمی کمیونٹی میں نئے شخص کا پہلا موضوع، موضوع فالو کرنا، اور اسے کون پڑھ سکتا ہے۔</span></a></li>
+        </ul>
+        <p class="guide-foot">The same guide is in the BeanPool app, and works there without a connection: open Settings, then "Help &amp; how it works" under BeanPool. Every other rule, guide and manual is in the <a href="../../help.html">Help Centre</a>. Guide version 9.</p>
+    </main>
+</body>
+</html>

@@ -189,12 +189,12 @@ const KOFI = '3'.repeat(64);
 const memberTrust = (publicKey: string, callsign: string) => ({
     publicKey, callsign,
     tier: { name: 'Newcomer', emoji: '🌱' }, earnedCredit: 0, stats: { tradeCount: 0, uniquePartners: 0 }, completionRate: null,
-    risk: { band: 'red', headline: 'New & unvouched — take normal precautions', reasons: ['New member with no completed trades yet.'], tips: ['Meet somewhere public the first time.'] },
-    vouchedInBy: { kind: 'admin', publicKey: null, callsign: null, avatarUrl: null, tier: null },
-    mutualCount: 0, mutualConnections: [], joinedAt: '2026-09-01T00:00:00.000Z', lastActiveAt: null, elderVouch: null,
+    risk: { band: 'red', headline: 'New here — take normal precautions', reasons: ['New member with no completed trades yet.'], tips: ['Meet somewhere public the first time.'] },
+    vouchedInBy: { kind: 'card', publicKey: null, callsign: null, avatarUrl: null, tier: null, role: null },
+    mutualCount: 0, mutualConnections: [], joinedAt: '2026-09-01T00:00:00.000Z', lastActiveAt: null,
 });
 /** What the node answers for an enterprise's key since slice E0: the same shape, saying what the key is. */
-const ENTERPRISE_TRUST = { ...memberTrust(ENTERPRISE, ENTERPRISE_NAME), isTreasury: true, elderVouch: { publicKey: OWN, callsign: 'Damo', avatarUrl: null } };
+const ENTERPRISE_TRUST = { ...memberTrust(ENTERPRISE, ENTERPRISE_NAME), isTreasury: true };
 const node = {
     online: true,
     requests: [] as string[],
@@ -286,7 +286,7 @@ const holdCard = async (publicKey: string, callsign: string) => {
 };
 
 /** Words only the member Trust Profile draws: none of them may show for an enterprise's key, at any moment. */
-const TRUST_PROFILE_WORDS = ['Trust Profile', 'Reciprocity Health', 'Vouched by', 'Vouch for', 'Trust Points', 'Collaboration Chemistry', 'Joined', 'Block'];
+const TRUST_PROFILE_WORDS = ['Trust Profile', 'Reciprocity Health', 'Invited with an owner’s invite card', 'Trust Points', 'Collaboration Chemistry', 'Joined', 'Block'];
 const expectNoTrustProfile = (when: string) => {
     for (const w of TRUST_PROFILE_WORDS) expect(text(), `${w} (${when})`).not.toContain(w);
     expect(host.querySelector('[data-testid="trust-track-record"]'), when).toBeNull();
@@ -377,7 +377,7 @@ for (const dark of [false, true]) {
             expect(nav.replaced).toEqual([]);
         });
 
-        // The screen can be handed a new key in place (a voucher or mutual link on a profile opens another): what it holds
+        // The screen can be handed a new key in place (an inviter or mutual link on a profile opens another): what it holds
         // for the last key never stands for the new one (review of #2367).
         it("a key changed in place from a member's held card to an enterprise's: the member's card is not drawn for it while the node is asked", async () => {
             await holdCard(KOFI, 'Kofi');
@@ -477,8 +477,10 @@ describe('Every door lands on the enterprise page', () => {
         return nav.replaced;
     }
 
-    it("a post's author (PostAuthorTrust, the Market's cards and the post screen)", async () => {
-        await render(createElement(PostAuthorTrust, { pubkey: ENTERPRISE, callsign: ENTERPRISE_NAME, mode: 'full' }));
+    // A chip on a small card is display only now (Marty, 4 Nov: a tap anywhere on a small card opens the item, never its owner), so
+    // the Market's and the shop's cards pass `navigable={false}` and PostAuthorTrust is a door only where it is asked to be one.
+    it("a post's author (PostAuthorTrust, where it is navigable)", async () => {
+        await render(createElement(PostAuthorTrust, { pubkey: ENTERPRISE, callsign: ENTERPRISE_NAME, mode: 'full', navigable: true }));
         await press(host.querySelector(`[aria-label="View ${ENTERPRISE_NAME}'s profile"]`)!);
         expect(nav.pushed).toHaveLength(1);
         expect(await follow(nav.pushed[0])).toEqual([{ pathname: '/treasury-detail', params: { publicKey: ENTERPRISE, name: ENTERPRISE_NAME } }]);
@@ -503,7 +505,7 @@ describe('Every door lands on the enterprise page', () => {
         expect(await follow(nav.pushed[0])).toEqual([{ pathname: '/treasury-detail', params: { publicKey: ENTERPRISE, name: ENTERPRISE_NAME } }]);
     });
 
-    // The doors inside whole screens (post/[id], chat/[id], People, the protected map) are read from their source: each
+    // The doors inside whole screens (post/[id], chat/[id], People, an event's own screen) are read from their source: each
     // opens someone by key only through this one screen, so the redirect above is theirs too. A door that opened the
     // Trust Profile any other way, or a new door, fails here until it is looked at.
     it('every door in the app opens someone by key through /public-profile with their publicKey, and nothing else draws a Trust Profile', () => {
@@ -531,16 +533,26 @@ describe('Every door lands on the enterprise page', () => {
             // Nothing but the profile screen draws "Trust Profile".
             if (rel !== path.join('app', 'public-profile.tsx')) expect(src, rel).not.toMatch(/t\('Trust Profile'\)/);
         }
-        // §1.1's doors, and the member's own profile (the Ledger tab, the header, a voucher or mutual link on a profile).
+        // §1.1's doors, and the member's own profile (the Ledger tab, the header, an inviter or mutual link on a profile).
         expect(doors).toEqual({
-            [path.join('app', 'post', '[id].tsx')]: 3,
+            // The deal's other person, a listing's POSTED BY, a request's asker, and a poll's author (C1: a poll has a page now).
+            [path.join('app', 'post', '[id].tsx')]: 4,
             [path.join('app', 'chat', '[id].tsx')]: 2,
-            [path.join('app', '(tabs)', 'map.tsx')]: 1,
+            // The map's small cards open the item and never its owner (4 Nov), so the map is no longer a door. An event's own screen
+            // is: the host's box ("HOSTED BY", components/AuthorCard.tsx) opens the host, as a listing's "POSTED BY" does.
+            [path.join('components', 'EventDetail.tsx')]: 1,
+            // A page of Local knowledge (Learn, K2): the writer's box ("WRITTEN BY", components/AuthorCard.tsx) opens the writer, as
+            // a listing's "POSTED BY" and an event's host do. A page gathered with the assistant draws no box, so no door.
+            [path.join('components', 'learn', 'KnowledgeDetail.tsx')]: 1,
             // The full Community Pulse list: a row about a member opens them.
             [path.join('app', '(tabs)', 'market.tsx')]: 1,
-            [path.join('app', '(tabs)', 'people.tsx')]: 2,
+            // Community's rows and the Friends' rows, and (slice C4) a row of the credit list: a person the node lists for someone who gives credit, never an enterprise.
+            [path.join('app', '(tabs)', 'people.tsx')]: 3,
             [path.join('app', '(tabs)', 'ledger.tsx')]: 1,
-            [path.join('app', 'public-profile.tsx')]: 2,
+            // A connection in common on a profile. The inviter link moved into InvitedByCard (I3).
+            [path.join('app', 'public-profile.tsx')]: 1,
+            // A profile's inviter, and each person in its "Brought in n people" list (I3): a member, opened by their key.
+            [path.join('components', 'InvitedByCard.tsx')]: 2,
             [path.join('components', 'PostAuthorTrust.tsx')]: 1,
             [path.join('components', 'PulseFeedCard.tsx')]: 1,
             [path.join('components', 'AddedYouLines.tsx')]: 1,
@@ -548,6 +560,12 @@ describe('Every door lands on the enterprise page', () => {
             // The shopfront's keeper rows and a shop's owner line (S5): a member, opened by their key.
             [path.join('components', 'shopfront', 'Shopfront.tsx')]: 1,
             [path.join('app', 'shop', '[id].tsx')]: 1,
+            // The forum (slice F3): a writer's name on a post in a topic opens them by key, as the web's ForumTopicView does (F4,
+            // #3169). A topic's row in the Forum list opens the topic, never its writer (the small-cards rule), so it is no door.
+            [path.join('app', 'forum', '[id].tsx')]: 1,
         });
+        // The forum's one door opens the post's writer: their key, and the name the post carries for the screen to show at once.
+        const forumDoor = fs.readFileSync(path.join(appRoot, 'app', 'forum', '[id].tsx'), 'utf8').match(/pathname:\s*'\/public-profile',\s*params:\s*\{([^}]*)\}/);
+        expect(forumDoor?.[1].trim(), "the forum's door").toBe('publicKey: post.writer.publicKey, callsign: post.writer.name');
     });
 });

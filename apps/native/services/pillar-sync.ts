@@ -13,11 +13,11 @@
 
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import Constants from 'expo-constants';
-import { BeanPoolMerkleTree, LIVE_POST_TYPES, t, type LivePostChange } from '@beanpool/core';
+import { BeanPoolMerkleTree, LIVE_POST_TYPES, isHundredths, t, type LivePostChange } from '@beanpool/core';
 import { applyDelta, communityCachesRenamed, copyForRead, copyGenerationNow, fetchFriendsFromServer, getDb, localPostTies, newCopyGeneration, readMembersOnDemandWorld, readNearbyHeld, readNearbyTag } from '../utils/db';
 import { absentAfter, cardsToDrop, isMembersOnDemandRefusal, membersKeysPath, planMembersCycle, readAbsent, recheckCursor } from '../utils/members-on-demand';
 import { getDatabaseFilenameForNode } from '../utils/nodes';
-import { EVENT_TYPES_QUERY } from '../utils/events';
+import { EVENT_TYPES_QUERY, SYNC_TYPES_QUERY } from '../utils/events';
 import { shouldBlockCleartextNodeUrl, isPlainNodeAddress } from '../utils/node-url';
 import { postsViewRefusal } from '../utils/posts-view';
 import { isMembersOnlyAnswer, noteAfterPreview, noteRefusal, refusalOf, type Refusal } from '../utils/members-only-listings';
@@ -26,6 +26,7 @@ import { fetchNodeProfile, getCachedNodeProfile, membersByKey, nodeProfileIsFres
 import { readerFeaturesHeld, readerFeaturesKey, readsOwnWith } from '../utils/reads-own';
 import { nearbyIdReads, nearbyLastSet, nearbyPageOf, type NearbyPage } from '../utils/posts-nearby';
 import { nearbySetHash } from '../utils/nearby-hash';
+import { moveCommunityAddress } from '../utils/community-move-lock';
 import {
     nextNearbyAreaCopy, readNearbyAreaCopy, sameArea, storeNearbyAreaCopy, NEARBY_AREA_RECHECK_MS, type NearbyArea, type NearbyAreaCopy,
 } from '../utils/nearby-area';
@@ -153,6 +154,15 @@ export function syncCursorKeysOf(dbFilename: string): string[] {
         .map(id => `pillar_sync_${dbFilename}_${id}`);
 }
 
+/**
+ * The key of one community copy's main cursor (one of syncCursorKeysOf): kept once a sync of that copy has run, and gone with
+ * a wipe, a reset or a clear of it. A held copy's chats show only while it is there (utils/db.ts getHeldConversations): an
+ * emptied copy reads as no chats at all.
+ */
+export function syncedCursorKeyOf(dbFilename: string): string {
+    return `pillar_sync_${dbFilename}_${StorageKeysConfig.LAST_SYNC}`;
+}
+
 /** Forget the sync cursors of the community the phone is on (syncCursorKeysOf): for a wipe of its copy. */
 export async function forgetSyncCursors(): Promise<void> {
     await communityCachesRenamed();
@@ -256,7 +266,7 @@ async function discoverAnchor(): Promise<string | null> {
 
         // Any 200 OK response from /api/community/health means the node is BeanPool aware.
         // Cache the successful URL
-        await AsyncStorage.setItem('beanpool_anchor_url', winningUrl);
+        await moveCommunityAddress(winningUrl);
         return winningUrl;
     } catch (e) {
         // Promise.any rejects with AggregateError when all candidates fail
@@ -355,6 +365,8 @@ async function nearbyAreaForSync(
  *     about: one person, not a crowd, and their deals, chats and offer gate need the sync, not just the row;
  *   - a removal of a cached event or poll, whose removal means more than a cancelled row (an event's chat
  *     goes read-only; the rule for pushes is offers and needs only).
+ * A removal of a page of Local knowledge is written here: the page is not in `posts`, so no tie above holds it, and the write
+ * takes it out of Learn's copy at once (utils/db.ts applyLivePostRow).
  * Throws only if the write itself fails; the caller then rings the doorbell instead.
  */
 export async function applyLivePostChange(
@@ -444,6 +456,12 @@ export function forceResyncNotice(result: Pick<SyncResult, 'success' | 'errorMes
     return { title: t('Local copy cleared'), message };
 }
 
+/** When the last cycle started (0 before any): a wide doorbell's deferred sync is dropped when one started after it (ws-client.ts). */
+let lastCycleStartedAt = 0;
+export function lastPillarSyncStartedAt(): number {
+    return lastCycleStartedAt;
+}
+
 /**
  * True while a sync is queued (debounce window, or a trailing sync's cooldown) or running. The market uses it so a sync
  * that is still downloading on a slow connection is not reported as "trouble connecting".
@@ -486,6 +504,7 @@ export async function performSync(onProgress?: (step: number, total: number, sta
     let endCycle = () => {};
     cycleEnd = new Promise<void>(resolve => { endCycle = resolve; });
     const startTime = Date.now();
+    lastCycleStartedAt = startTime;
     // Pushed listing changes applied after this point are replayed over this cycle's writes (liveChangesSince).
     const liveMark = liveSeq;
 
@@ -562,8 +581,8 @@ export async function performSync(onProgress?: (step: number, total: number, sta
                     } catch (healErr) {
                         console.warn('[Pillar Sync] Profile heal attempt failed (will retry next sync):', healErr);
                     }
-                } else if (await waiting.waitingArchetype(anchorUrl, pubKey)) {
-                    // A quiz taken in another community: this one's turn, and only the result goes (utils/working-style.ts).
+                } else if ((await waiting.waitingArchetype(anchorUrl, pubKey)) || (await waiting.waitingRemoval(anchorUrl, pubKey))) {
+                    // A quiz taken in another community, or a removal: this one's turn, and only the result (or the null) goes (utils/working-style.ts).
                     const { pushWaitingArchetype } = await import('../utils/db');
                     await pushWaitingArchetype({ community: anchorUrl }).catch((healErr: unknown) => {
                         console.warn('[Pillar Sync] Working style heal failed (will retry next sync):', healErr);
@@ -802,7 +821,8 @@ export async function performSync(onProgress?: (step: number, total: number, sta
         };
         try {
             // `types=` opts in to events (docs/events-on-the-map.md §2.6). Without it the node leaves them out, which
-            // is what keeps builds that predate events from ever caching one.
+            // is what keeps builds that predate events from ever caching one. This read names Local knowledge too
+            // (SYNC_TYPES_QUERY): its pages are kept in their own table, never in `posts` (utils/db.ts writeKnowledgePost).
             // `paged=1` asks for the read paged by key (POSTS_NEXT_HEADER), `pageAfter` for the page below a key. By area,
             // `setOnce=1`: the node names the member's set on the read's last page only (utils/posts-nearby.ts nearbyPageOf),
             // and with `setHash` not at all while the set this phone holds is still the set; with `setDiff=1` beside it, as what
@@ -810,7 +830,7 @@ export async function performSync(onProgress?: (step: number, total: number, sta
             const nearbyQuery = () => `limit=200&sync=true&nearby=1&setOnce=1${nearbyHeld ? `&setHash=${encodeURIComponent(nearbyHeld.hash)}&setDiff=1` : ''}`;
             // `tag`: this phone's own If-None-Match (a by-area delta's first page), where the platform cache knows no URL it
             // never asked; the platform passes its 304 through as one.
-            const pullPosts = (cursor: string, after: string | null = null, tag: string | null = null) => fetch(`${anchorUrl}/api/marketplace/posts?${nearbyLimits ? nearbyQuery() : 'limit=1000&sync=true'}&${EVENT_TYPES_QUERY}${cursor}&${after ? `pageAfter=${encodeURIComponent(after)}` : 'paged=1'}`, {
+            const pullPosts = (cursor: string, after: string | null = null, tag: string | null = null) => fetch(`${anchorUrl}/api/marketplace/posts?${nearbyLimits ? nearbyQuery() : 'limit=1000&sync=true'}&${SYNC_TYPES_QUERY}${cursor}&${after ? `pageAfter=${encodeURIComponent(after)}` : 'paged=1'}`, {
                 method: 'GET',
                 headers: { 'Accept': 'application/json', ...(tag ? { 'If-None-Match': tag } : {}) },
                 signal: timeouts.signal(30000)
@@ -1160,11 +1180,15 @@ export async function performSync(onProgress?: (step: number, total: number, sta
                 });
                 if (balanceRes.ok) {
                     const balData = await balanceRes.json();
-                    delta.accounts.push({
-                        public_key: pubKey,
-                        balance: balData.balance || 0,
-                        last_demurrage_epoch: balData.last_demurrage_epoch || 0
-                    });
+                    // The node's balance is whole hundredths of a Bean (`balance_c`); an answer without one keeps the copy's
+                    // last figure rather than writing a guessed 0 over it.
+                    if (isHundredths(balData?.balance_c)) {
+                        delta.accounts.push({
+                            public_key: pubKey,
+                            balance_c: balData.balance_c,
+                            last_demurrage_epoch: balData.last_demurrage_epoch || 0
+                        });
+                    }
                 }
             } catch (e) {
                 console.warn('[Pillar Sync] Balance fetch failed:', e);

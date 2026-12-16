@@ -9,12 +9,13 @@
  * for an observer, who watches, or in a group its members closed.
  */
 import React, { useCallback, useEffect, useMemo, useState } from 'react';
-import { View, Text, Pressable, TextInput, Modal, ScrollView, ActivityIndicator, Alert, StyleSheet } from 'react-native';
+import { View, Text, Pressable, TextInput, Modal, ScrollView, ActivityIndicator, StyleSheet } from 'react-native';
+import { Alert } from '../utils/keyboard-alert';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import {
     GROUP_DECISIONS_NOTE, GROUP_SOMEONE, groupChoiceLabel, groupChoicePeople, groupChoicesFor, groupChoiceWhoWords, groupProposal, joinPolicyChoices,
     joinPolicyLabel, type GroupChoice, type GroupJoinPolicy, type GroupPerson,
-    beansHeld, checkPayOutAmount, payOutFeeWords, rollChoices, scopedClosesWords, scopedEffectLabel, scopedEffectsFor, scopedEffectWords,
+    beansHeld, checkPayOutAmount, isHundredths, payOutFeeWords, rollChoices, scopedClosesWords, scopedEffectLabel, scopedEffectsFor, scopedEffectWords,
     scopedOutcomeWords, scopedTallyWords, SMALL_ROLL_BALLOT_NOTE, votesOnlyWords, wageNoteWords,
     type RollPerson, type ScopedDecisionCard, type ScopedDecisionList, type ScopedEffect,
     t, tn,
@@ -24,6 +25,7 @@ import {
 } from '../utils/db';
 import { useTheme } from '../app/ThemeContext';
 import { useModalKeyboardLift } from './useModalKeyboardLift';
+import { useScrollFieldIntoView } from './useScrollFieldIntoView';
 import { signedRequestWords } from './signed-request-lines';
 
 /** Sentences marked in core (scoped-decision.ts), translated here where they are shown. */
@@ -34,9 +36,9 @@ export interface EnterpriseDecisionsProps {
     myPubkey: string | null;
     /** The enterprise's keepers as its detail lists them; suspended ones are off the roll. */
     keepers: Array<{ publicKey: string; callsign?: string; role?: string; suspended?: boolean }>;
-    /** What it holds now, in Beans. */
+    /** What it holds now, whole hundredths of a Bean (the detail's balance_c). */
     balance: number;
-    /** What it has earned above its costs (the detail's earnedSurplus): the most it can pay a keeper. Null when not known. */
+    /** What it has earned above its costs, whole hundredths (the detail's earnedSurplus_c): the most it can pay a keeper. Null when not known. */
     earnedSurplus?: number | null;
     lifecycle?: string | null;
     /** Bumped by the screen on focus or a pull, to read again. */
@@ -207,6 +209,7 @@ function ProposeScopedDecision({ treasuryKey, me, roll, balance, earnedSurplus, 
     // Lifted by the keyboard's height, never a KeyboardAvoidingView inside this Modal: see components/useModalKeyboardLift.
     const insets = useSafeAreaInsets();
     const lift = useModalKeyboardLift(insets.top + 8, 0.92);
+    const fieldScroll = useScrollFieldIntoView();
     const effects = scopedEffectsFor(lifecycle);
     const [effect, setEffect] = useState<ScopedEffect>('pay_out');
     const [who, setWho] = useState<string | null>(null);
@@ -219,7 +222,8 @@ function ProposeScopedDecision({ treasuryKey, me, roll, balance, earnedSurplus, 
     const choices = rollChoices(effect, roll, me);
     const person = choices.find(p => p.pubkey === who) ?? null;
     // Everyone the form offers is a keeper on the roll, so every pay-out is a wage: capped at the earned surplus too.
-    const wageSurplus = typeof earnedSurplus === 'number' && Number.isFinite(earnedSurplus) ? earnedSurplus : null;
+    // Whole hundredths, as core's pay-out checks read them; a surplus that isn't one is left to the node.
+    const wageSurplus = isHundredths(earnedSurplus) ? earnedSurplus : null;
     const amount = effect === 'pay_out' ? checkPayOutAmount(amountText, balance, wageSurplus) : null;
     const amountError = amount && 'error' in amount && amountText.trim() ? amount.error : null;
     const ready = !!person && title.trim().length > 0 && why.trim().length >= 10 && (effect !== 'pay_out' || (!!amount && 'amount' in amount));
@@ -230,7 +234,8 @@ function ProposeScopedDecision({ treasuryKey, me, roll, balance, earnedSurplus, 
         setError(null);
         try {
             await proposeEnterpriseDecision(treasuryKey, effect === 'pay_out' && amount && 'amount' in amount
-                ? { title: title.trim(), description: why.trim(), effect, params: { to: person.pubkey, amount: amount.amount } }
+                // The node takes a pay-out's figure as params.amount_c, whole hundredths (decisions-engine.ts): the old `amount` refused.
+                ? { title: title.trim(), description: why.trim(), effect, params: { to: person.pubkey, amount_c: amount.amount } }
                 : { title: title.trim(), description: why.trim(), effect, subject: person.pubkey });
             onDone();
         } catch (e: any) {
@@ -244,7 +249,7 @@ function ProposeScopedDecision({ treasuryKey, me, roll, balance, earnedSurplus, 
         <Modal visible transparent animationType="slide" onRequestClose={onClose}>
             <View style={[s.backdrop, { paddingTop: insets.top + 8 }]}>
                 <View style={[s.sheet, { maxHeight: lift.maxHeight, marginBottom: lift.lift }]} testID="propose-scoped-sheet">
-                    <ScrollView keyboardShouldPersistTaps="handled" contentContainerStyle={{ paddingBottom: 12 }}>
+                    <ScrollView {...fieldScroll.scrollProps} keyboardShouldPersistTaps="handled" contentContainerStyle={{ paddingBottom: 12 }}>
                         <Text style={s.sheetTitle} accessibilityRole="header">{t('Propose a vote')}</Text>
                         <Text style={s.note}>{t("Everyone on the roll votes. It runs 7 days, or ends sooner once the answer can't change.")}</Text>
                         <Text style={s.fieldLabel}>{t('What should happen?')}</Text>
@@ -273,20 +278,21 @@ function ProposeScopedDecision({ treasuryKey, me, roll, balance, earnedSurplus, 
                             <>
                                 <Text style={s.fieldLabel}>{t('How many Beans?')}</Text>
                                 <TextInput
+                                    {...fieldScroll.inputProps}
                                     value={amountText} onChangeText={setAmountText} keyboardType="decimal-pad" placeholder="40"
                                     placeholderTextColor={colors.text.muted} style={s.input} accessibilityLabel={t('Amount in Beans')}
                                 />
-                                <Text style={s.note}>{tn(Number(beansHeld(balance)), 'It holds {n} Beans now.', 'It holds {n} Beans now.')}</Text>
+                                <Text style={s.note}>{tn(Math.max(0, balance) / 100, 'It holds {n} Beans now.', 'It holds {n} Beans now.', { n: beansHeld(balance) })}</Text>
                                 {amountError && <Text style={s.error}>{amountError}</Text>}
                                 {amount && 'amount' in amount && person && <Text style={s.fee}>{payOutFeeWords(amount.amount, person.name)}</Text>}
                                 <Text style={s.note}>{wageNoteWords(wageSurplus, lifecycle)}</Text>
                             </>
                         )}
                         <Text style={s.fieldLabel}>{t('Title')}</Text>
-                        <TextInput value={title} onChangeText={setTitle} style={s.input} maxLength={120} placeholder={t('Pay Ali for the stall repairs')}
+                        <TextInput {...fieldScroll.inputProps} value={title} onChangeText={setTitle} style={s.input} maxLength={120} placeholder={t('Pay Ali for the stall repairs')}
                             placeholderTextColor={colors.text.muted} accessibilityLabel={t('Title')} />
                         <Text style={s.fieldLabel}>{t('Why?')}</Text>
-                        <TextInput value={why} onChangeText={setWhy} style={[s.input, { minHeight: 72, textAlignVertical: 'top' }]} multiline
+                        <TextInput {...fieldScroll.inputProps} value={why} onChangeText={setWhy} style={[s.input, { minHeight: 72, textAlignVertical: 'top' }]} multiline
                             placeholder={t('Say why, in a sentence or two.')} placeholderTextColor={colors.text.muted} accessibilityLabel={t('Why')} />
                         {error && <Text style={s.error}>{error}</Text>}
                         <OpenTheVoteButtons ready={ready} busy={busy} onSend={send} onClose={onClose} />
@@ -334,6 +340,7 @@ function ProposeGroupDecision({ groupId, me, people, joinPolicy, onClose, onDone
     // Lifted by the keyboard's height, never a KeyboardAvoidingView inside this Modal: see components/useModalKeyboardLift.
     const insets = useSafeAreaInsets();
     const lift = useModalKeyboardLift(insets.top + 8, 0.92);
+    const fieldScroll = useScrollFieldIntoView();
     const choicesOffered = groupChoicesFor(people, me);
     const [choice, setChoice] = useState<GroupChoice>(choicesOffered[0] ?? 'close');
     const [who, setWho] = useState<string | null>(null);
@@ -366,7 +373,7 @@ function ProposeGroupDecision({ groupId, me, people, joinPolicy, onClose, onDone
         <Modal visible transparent animationType="slide" onRequestClose={onClose}>
             <View style={[s.backdrop, { paddingTop: insets.top + 8 }]}>
                 <View style={[s.sheet, { maxHeight: lift.maxHeight, marginBottom: lift.lift }]} testID="propose-group-sheet">
-                    <ScrollView keyboardShouldPersistTaps="handled" contentContainerStyle={{ paddingBottom: 12 }}>
+                    <ScrollView {...fieldScroll.scrollProps} keyboardShouldPersistTaps="handled" contentContainerStyle={{ paddingBottom: 12 }}>
                         <Text style={s.sheetTitle} accessibilityRole="header">{t('Propose a vote')}</Text>
                         <Text style={s.note}>{t("The group's members and convenors vote. It runs 7 days, or ends sooner once the answer can't change.")}</Text>
                         <Text style={s.fieldLabel}>{t('What should happen?')}</Text>
@@ -408,10 +415,10 @@ function ProposeGroupDecision({ groupId, me, people, joinPolicy, onClose, onDone
                             <Text style={s.fee}>{t('If it passes, the group takes no new messages, posts or members, and its other open votes end. Its chat stays to read.')}</Text>
                         )}
                         <Text style={s.fieldLabel}>{t('Title')}</Text>
-                        <TextInput value={title} onChangeText={setTitle} style={s.input} maxLength={120} placeholder={t('Ada leads the guild')}
+                        <TextInput {...fieldScroll.inputProps} value={title} onChangeText={setTitle} style={s.input} maxLength={120} placeholder={t('Ada leads the guild')}
                             placeholderTextColor={colors.text.muted} accessibilityLabel={t('Title')} />
                         <Text style={s.fieldLabel}>{t('Why?')}</Text>
-                        <TextInput value={why} onChangeText={setWhy} style={[s.input, { minHeight: 72, textAlignVertical: 'top' }]} multiline
+                        <TextInput {...fieldScroll.inputProps} value={why} onChangeText={setWhy} style={[s.input, { minHeight: 72, textAlignVertical: 'top' }]} multiline
                             placeholder={t('Say why, in a sentence or two.')} placeholderTextColor={colors.text.muted} accessibilityLabel={t('Why')} />
                         {error && <Text style={s.error}>{error}</Text>}
                         <OpenTheVoteButtons ready={ready} busy={busy} onSend={send} onClose={onClose} />

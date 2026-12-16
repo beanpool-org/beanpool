@@ -3,7 +3,8 @@ import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
 import { App } from '../../App';
 import { ModeratorView } from './ModeratorView';
 import { sectionTargetFor } from '../../lib/key-session';
-import { setKeySessionCsrfToken } from '../../lib/node-client';
+import { setKeySessionCsrfToken, type ListedReport } from '../../lib/node-client';
+import { POST_ON_HOLD_WORDS } from '../../lib/post-on-hold-words';
 
 /**
  * A moderator's Settings: Reports and nothing else (Marty's decision, 2026-09-19).
@@ -14,7 +15,7 @@ import { setKeySessionCsrfToken } from '../../lib/node-client';
 const MOD = 'cd'.repeat(32);
 const TOKEN = 'a'.repeat(64);
 
-const REPORTS = [
+const REPORTS: ListedReport[] = [
     {
         id: 'r-post', reason: 'Selling something dodgy', createdAt: '2026-09-19T10:00:00Z', outcome: 'open',
         reporterCallsign: 'Rita', postId: 'p1', postTitle: 'Cheap phones', postDescription: 'No questions asked',
@@ -55,6 +56,8 @@ function mockNode(opts: { role?: 'moderator' | 'admin' } = {}) {
             return reply(200, { success: true, reports: list, total: list.length, pendingCount: REPORTS.length });
         }
         if (/\/api\/local\/admin\/reports\/[^/]+\/(action|dismiss)/.test(url)) return reply(200, { success: true });
+        // A forum post hidden while moderators look: a moderator's route (server: admin-auth.ts MODERATOR_ROUTES).
+        if (/\/api\/local\/admin\/forum\/posts\/[^/]+\/restore/.test(url)) return reply(200, { success: true });
         // Anything else a moderator's screen asked for would be refused by the node.
         return reply(403, { error: 'Moderators can review reports and remove reported posts only', moderator: true });
     }));
@@ -207,6 +210,114 @@ describe('ModeratorView report actions', () => {
         expect(posted('/reports/r-post/dismiss')).toHaveLength(1);
     });
 
+    it('says a post on hold is on its way out, and offers no "keep the post"', async () => {
+        const held = {
+            id: 'r-held', reason: 'Child safety: a false alarm', createdAt: '2026-11-02T09:00:00Z', outcome: 'open', reporterCallsign: 'Rita',
+            postId: 'p-held', postTitle: 'On hold', postDescription: 'Taken down by an assistant', postAuthorCallsign: 'Oscar',
+            postRemoved: false, postOnHold: true, pulseItem: null,
+        };
+        const closed = { ...held, id: 'r-held-closed', outcome: 'dismissed' };
+        REPORTS.push(held as typeof REPORTS[number], closed as typeof REPORTS[number]);
+        try {
+            mockNode();
+            await act(async () => {
+                render(<ModeratorView nodeUrl="https://mullum.example" communityName="Mullum" onLogout={() => {}} />);
+            });
+            await waitFor(() => expect(screen.getAllByTestId('moderator-report')).toHaveLength(5));
+            const cards = screen.getAllByTestId('moderator-report');
+            const [postCard, heldCard, closedCard] = [cards[0], cards[3], cards[4]];
+            expect(within(heldCard).getByText(/Post by Oscar · on hold/)).toBeInTheDocument();
+            expect(within(heldCard).getByTestId('post-on-hold').textContent).toMatch(/^On hold: .*Dismissing this report doesn't bring it back or stop its removal: only an owner or admin can put it back\.$/);
+            // A moderator can still act on what they read: removing it stays open to them.
+            expect(within(heldCard).getByRole('button', { name: 'Remove the post' })).toBeInTheDocument();
+            expect(within(heldCard).queryByRole('button', { name: /keep the post/ })).toBeNull();
+            await act(async () => { fireEvent.click(within(heldCard).getByRole('button', { name: 'Dismiss' })); });
+            expect(posted('/reports/r-held/dismiss')).toHaveLength(1);
+            // A report already closed offers nothing, so it needs no warning; a post that is up is as it was.
+            expect(within(closedCard).queryByTestId('post-on-hold')).toBeNull();
+            expect(within(postCard).queryByTestId('post-on-hold')).toBeNull();
+            expect(within(postCard).getByRole('button', { name: 'Dismiss (keep the post)' })).toBeInTheDocument();
+        } finally {
+            REPORTS.splice(-2, 2);
+        }
+    });
+
+    it('names a reported forum post by its topic, removes it with a reason, and restores it while hidden (the forum\'s slice F2)', async () => {
+        const forum: ListedReport = {
+            id: 'r-forum', reason: 'Spam or a scam', createdAt: '2026-11-14T09:00:00Z', outcome: 'open', reporterCallsign: 'Rita',
+            postId: null, pulseItem: null, targetForumPostId: 'fp-1', restorable: true,
+            forumPost: { id: 'fp-1', topicId: 'ft-1', topicTitle: 'Seed swap ideas', number: 2, words: 'Buy my seeds at a link', writerName: 'Oscar', hidden: true, removed: false },
+        };
+        REPORTS.push(forum);
+        try {
+            mockNode();
+            await act(async () => {
+                render(<ModeratorView nodeUrl="https://riverside.example.org" communityName="Riverside" onLogout={() => {}} />);
+            });
+            await waitFor(() => expect(screen.getAllByTestId('moderator-report')).toHaveLength(4));
+            const card = screen.getAllByTestId('moderator-report')[3];
+            expect(within(card).getByText(/Forum reply by Oscar · hidden while moderators look/)).toBeInTheDocument();
+            expect(within(card).getByText('Seed swap ideas')).toBeInTheDocument();
+            expect(within(card).getByText('Buy my seeds at a link')).toBeInTheDocument();
+            await act(async () => { fireEvent.click(within(card).getByRole('button', { name: 'Restore (show it again)' })); });
+            expect(posted('/forum/posts/fp-1/restore')).toHaveLength(1);
+            fireEvent.click(within(screen.getAllByTestId('moderator-report')[3]).getByRole('button', { name: 'Remove the post' }));
+            const again = screen.getAllByTestId('moderator-report')[3];
+            fireEvent.change(within(again).getByRole('combobox'), { target: { value: 'spam' } });
+            await act(async () => { fireEvent.click(within(again).getByRole('button', { name: 'Remove it' })); });
+            expect(posted('/reports/r-forum/action')[0].body).toMatchObject({ deletePost: true, reasonCategory: 'spam' });
+        } finally {
+            REPORTS.splice(-1, 1);
+        }
+    });
+
+    it('says a forum post on hold is on hold, not hidden while moderators look, and that dismissing does not bring it back', async () => {
+        const held: ListedReport = {
+            id: 'r-forum-held', reason: 'Child safety', createdAt: '2026-11-14T09:00:00Z', outcome: 'open', reporterCallsign: 'Rita',
+            postId: null, pulseItem: null, targetForumPostId: 'fp-2', postOnHold: true, restorable: false,
+            forumPost: { id: 'fp-2', topicId: 'ft-2', topicTitle: 'Taken down by an assistant', number: 1, words: 'Words', writerName: 'Oscar', hidden: true, removed: false, onHold: true },
+        };
+        REPORTS.push(held);
+        try {
+            mockNode();
+            await act(async () => {
+                render(<ModeratorView nodeUrl="https://riverside.example.org" communityName="Riverside" onLogout={() => {}} />);
+            });
+            await waitFor(() => expect(screen.getAllByTestId('moderator-report')).toHaveLength(4));
+            const card = screen.getAllByTestId('moderator-report')[3];
+            expect(within(card).getByText(/Forum topic by Oscar · on hold/)).toBeInTheDocument();
+            expect(within(card).queryByText(/hidden while moderators look/)).toBeNull();
+            expect(within(card).getByTestId('post-on-hold')).toHaveTextContent(POST_ON_HOLD_WORDS);
+            expect(within(card).queryByRole('button', { name: /keep the post/ })).toBeNull();
+            // "Only an owner or admin can put it back" is true here: the node refuses a moderator's restore (restorable false), so no Restore.
+            expect(within(card).queryByRole('button', { name: /Restore/ })).toBeNull();
+        } finally {
+            REPORTS.splice(-1, 1);
+        }
+    });
+
+    it('draws Restore exactly when the node says this moderator may restore the post, whatever else the post says (#3239 round 3)', async () => {
+        // The node decides who may restore once (server: routes/admin.ts restoreAnswer, its table in test-mcp-takedown.ts); the card only follows it.
+        const cell = (id: string, number: number, restorable: boolean | undefined, onHold: boolean): ListedReport => ({
+            id: `r-${id}`, reason: 'Spam or a scam', createdAt: '2026-11-16T09:00:00Z', outcome: 'open', reporterCallsign: 'Rita',
+            postId: null, pulseItem: null, targetForumPostId: id, postOnHold: onHold, ...(restorable === undefined ? {} : { restorable }),
+            forumPost: { id, topicId: `t-${id}`, topicTitle: `Topic ${id}`, number, words: 'Words', writerName: 'Oscar', hidden: true, removed: false, onHold },
+        });
+        const cells = [cell('fp-a', 1, true, false), cell('fp-b', 2, true, false), cell('fp-c', 1, false, true), cell('fp-d', 2, false, true), cell('fp-e', 2, undefined, false)];
+        REPORTS.push(...cells);
+        try {
+            mockNode();
+            await act(async () => {
+                render(<ModeratorView nodeUrl="https://riverside.example.org" communityName="Riverside" onLogout={() => {}} />);
+            });
+            await waitFor(() => expect(screen.getAllByTestId('moderator-report')).toHaveLength(3 + cells.length));
+            const shown = screen.getAllByTestId('moderator-report').slice(3).map((c) => !!within(c).queryByRole('button', { name: 'Restore (show it again)' }));
+            expect(shown).toEqual(cells.map((c) => c.restorable === true));
+        } finally {
+            REPORTS.splice(-cells.length, cells.length);
+        }
+    });
+
     it('opens a group chat message reported with its key, verified, and offers handled or dismiss only', async () => {
         const message = {
             id: 'r-message', reason: 'Offensive content', createdAt: '2026-10-25T09:00:00Z', outcome: 'open', reporterCallsign: 'Rita',
@@ -243,6 +354,41 @@ describe('ModeratorView report actions', () => {
             const asked = calls.filter(c => c.url.includes('/message')).map(c => c.url);
             expect(asked).toHaveLength(1);
             expect(asked[0]).toMatch(/\/api\/local\/admin\/reports\/r-message\/message$/);
+        } finally {
+            REPORTS.pop();
+        }
+    });
+
+    it('shows a complaint from another community by its community, never its reporter, and opens its words (X5)', async () => {
+        const complaint = {
+            id: 'r-complaint', reason: 'offensive content', createdAt: '2026-11-15T09:00:00Z', outcome: 'open', reporterCallsign: 'riverside.example',
+            targetCallsign: 'Oscar', postId: null, pulseItem: null, targetMessageId: '6f1c2a3b-4d5e-4f60-8a7b-9c0d1e2f3a4b',
+            groupMessage: null, directMessage: null, fromAnotherCommunity: { from: 'riverside.example' },
+        };
+        REPORTS.push(complaint as typeof REPORTS[number]);
+        try {
+            mockNode();
+            const answer = vi.fn(async (input: string, init?: RequestInit) => {
+                calls.push({ url: String(input), method: (init?.method || 'GET').toUpperCase(), body: undefined });
+                return reply(200, { success: true, message: {
+                    kind: 'complaint', id: complaint.targetMessageId, from: 'riverside.example', authorPubkey: 'ab'.repeat(32), authorCallsign: 'Oscar',
+                    signedAt: '2026-11-15T08:00:00Z', words: { state: 'reported', text: 'You lot are useless' },
+                } });
+            });
+            const nodeFetch = (globalThis.fetch as unknown as (u: string, i?: RequestInit) => Promise<Response>);
+            vi.stubGlobal('fetch', vi.fn((input: string, init?: RequestInit) => (/\/reports\/r-complaint\/message$/.test(String(input)) ? answer(input, init) : nodeFetch(input, init))));
+            await act(async () => {
+                render(<ModeratorView nodeUrl="https://riverside.example" communityName="Riverside" onLogout={() => {}} />);
+            });
+            await waitFor(() => expect(screen.getAllByTestId('moderator-report')).toHaveLength(4));
+            const card = screen.getAllByTestId('moderator-report')[3];
+            expect(within(card).getByText(/From another community, riverside\.example/)).toBeInTheDocument();
+            expect(await within(card).findByText('You lot are useless')).toBeInTheDocument();
+            expect(within(card).getByText(/A message Oscar sent to riverside\.example/)).toBeInTheDocument();
+            expect(within(card).getByText(/Who reported it isn't shown/)).toBeInTheDocument();
+            expect(within(card).queryByText(/Reported by/)).toBeNull();
+            expect(within(card).queryByTestId('reported-group-message')).toBeNull();
+            expect(calls.filter(c => c.url.includes('/message')).map(c => c.url)).toEqual([expect.stringMatching(/\/reports\/r-complaint\/message$/)]);
         } finally {
             REPORTS.pop();
         }

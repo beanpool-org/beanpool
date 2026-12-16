@@ -7,15 +7,18 @@ import { BurstDigestCard, BurstPanel } from './BurstCleanup';
 import { RequestLimitsCard } from './RequestLimitsCard';
 import { ReportedGroupMessage } from './ReportedGroupMessage';
 import { ReportedDirectMessage } from './ReportedDirectMessage';
+import { ReportedComplaint } from './ReportedComplaint';
 import {
     REMOVAL_REASONS,
     actionNodeReport,
     dismissNodeReport,
     fetchReports,
     reportSubject,
+    restoreForumPost,
     type ListedReport,
     type ReportStatusFilter,
 } from '../../lib/node-client';
+import { POST_ON_HOLD_WORDS } from '../../lib/post-on-hold-words';
 
 /**
  * Settings for a moderator: Reports, and nothing else (Marty's decision, 2026-09-19: "real, narrow: reports and
@@ -213,7 +216,11 @@ function ReportCard({ report, nodeUrl, onDone, onShowBurst }: {
     const isOpen = report.outcome === 'open';
     const hasPost = !!report.postId;
     const pulse = report.pulseItem ?? null;
-    const canRemovePost = isOpen && hasPost && !report.postRemoved;
+    // A forum post's report (the forum's slice F2): removed through the report as a listing is, restored on its own. Restore is
+    // drawn from the node's answer for this moderator (`restorable`): never on a post on hold, which only an owner or admin puts back.
+    const forum = report.forumPost ?? null;
+    const canRemovePost = isOpen && ((hasPost && !report.postRemoved) || (!!forum && !forum.removed));
+    const canRestoreForum = !!forum && report.restorable === true;
     const canRemovePulse = isOpen && !!pulse && !pulse.removed;
 
     const run = async (label: string, fn: () => Promise<unknown>) => {
@@ -248,23 +255,39 @@ function ReportCard({ report, nodeUrl, onDone, onShowBurst }: {
                     </span>
                 )}
                 <span className="text-nature-400">
-                    Reported by {report.reporterCallsign || 'a member'}{report.createdAt ? ` · ${when(report.createdAt)}` : ''}
+                    {/* A complaint from another community names that community, never who reported (server: engine/relay-complaint.ts). */}
+                    {report.fromAnotherCommunity ? `From another community, ${report.fromAnotherCommunity.from}` : `Reported by ${report.reporterCallsign || 'a member'}`}
+                    {report.createdAt ? ` · ${when(report.createdAt)}` : ''}
                 </span>
             </div>
 
-            {report.directMessage ? (
-                // One direct message line: its sender's signature checked, its words the reporter's.
+            {report.fromAnotherCommunity ? (
+                // A complaint another community's server sent about a member here: never who reported.
+                <ReportedComplaint nodeUrl={nodeUrl} reportId={report.id} />
+            ) : report.directMessage ? (
+                // One direct message line: its sender's signature checked, its words the reporter's. A line from another community
+                // opens the same way, from what its reporter handed over, and says whether their community was told.
                 <ReportedDirectMessage nodeUrl={nodeUrl} reportId={report.id} />
             ) : report.targetMessageId ? (
                 // A locked group chat's message, reported with its key: opened here, verified, and nothing else of the chat.
                 <ReportedGroupMessage nodeUrl={nodeUrl} reportId={report.id} groupName={report.groupMessage?.groupName} />
+            ) : forum ? (
+                <div className="space-y-1" data-testid="reported-forum-post">
+                    <p className="text-xs font-bold uppercase tracking-wider text-nature-500 m-0">
+                        {forum.number === 1 ? 'Forum topic' : 'Forum reply'}{forum.writerName ? ` by ${forum.writerName}` : ''}{forum.onHold ? ' · on hold' : forum.hidden ? ' · hidden while moderators look' : ''}{forum.removed ? ' · already down' : ''}
+                    </p>
+                    <p className="text-base font-bold text-white m-0">{forum.topicTitle || 'A removed topic'}</p>
+                    {forum.words && <p className="text-sm text-nature-200 m-0 whitespace-pre-line">{forum.words}</p>}
+                    {isOpen && forum.onHold && <p className="text-sm font-semibold text-nature-100 m-0" data-testid="post-on-hold">{POST_ON_HOLD_WORDS}</p>}
+                </div>
             ) : hasPost ? (
                 <div className="space-y-1">
                     <p className="text-xs font-bold uppercase tracking-wider text-nature-500 m-0">
-                        Post{report.postAuthorCallsign ? ` by ${report.postAuthorCallsign}` : ''}{report.postMadeByAssistant ? ' · made by an assistant' : ''}{report.postRemoved ? ' · already down' : ''}
+                        Post{report.postAuthorCallsign ? ` by ${report.postAuthorCallsign}` : ''}{report.postMadeByAssistant ? ' · made by an assistant' : ''}{report.postRemoved ? ' · already down' : ''}{report.postOnHold ? ' · on hold' : ''}
                     </p>
                     <p className="text-base font-bold text-white m-0">{report.postTitle || 'Untitled post'}</p>
                     {report.postDescription && <p className="text-sm text-nature-200 m-0 whitespace-pre-line">{report.postDescription}</p>}
+                    {isOpen && report.postOnHold && <p className="text-sm font-semibold text-nature-100 m-0" data-testid="post-on-hold">{POST_ON_HOLD_WORDS}</p>}
                 </div>
             ) : pulse ? (
                 <div className="space-y-1">
@@ -305,6 +328,13 @@ function ReportCard({ report, nodeUrl, onDone, onShowBurst }: {
                             Remove the post
                         </button>
                     )}
+                    {canRestoreForum && forum && (
+                        <button type="button" disabled={!!busy}
+                            onClick={() => void run('restore', () => restoreForumPost(nodeUrl, forum.id))}
+                            className={`${btn} bg-nature-800 hover:bg-nature-700 border border-nature-600 text-white`}>
+                            {busy === 'restore' ? 'Restoring…' : 'Restore (show it again)'}
+                        </button>
+                    )}
                     {canRemovePulse && (
                         <button type="button" disabled={!!busy}
                             onClick={() => void run('pulse', () => actionNodeReport(nodeUrl, report.id, { removePulseItem: true }))}
@@ -328,7 +358,7 @@ function ReportCard({ report, nodeUrl, onDone, onShowBurst }: {
                     <button type="button" disabled={!!busy}
                         onClick={() => void run('dismiss', () => dismissNodeReport(nodeUrl, report.id))}
                         className={`${btn} bg-nature-900 hover:bg-nature-800 border border-nature-700 text-nature-100`}>
-                        {busy === 'dismiss' ? 'Dismissing…' : hasPost && !report.postRemoved ? 'Dismiss (keep the post)' : 'Dismiss'}
+                        {busy === 'dismiss' ? 'Dismissing…' : hasPost && !report.postRemoved && !report.postOnHold ? 'Dismiss (keep the post)' : 'Dismiss'}
                     </button>
                 </div>
             )}

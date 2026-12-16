@@ -29,7 +29,6 @@ vi.mock('../lib/blocklist', () => ({
     unblockUser: vi.fn(),
     getBlockedUsers: vi.fn(() => []),
     onBlocklistUpdated: vi.fn(() => () => {}),
-    getBlocklistFullNote: vi.fn(() => null),
 }));
 
 vi.mock('../lib/archetypes', () => ({
@@ -62,7 +61,7 @@ vi.mock('../lib/e2e-crypto', () => ({
     decodePlaintext: vi.fn((c: string) => c),
     encodePlaintext: vi.fn((text: string) => ({ ciphertext: text, nonce: '00000' })),
     sealDmLine: vi.fn((text: string) => ({ ciphertext: text, nonce: '00000' })),
-    openDmLine: vi.fn((p: { ciphertext: string }) => ({ text: p.ciphertext, format: 3, after: null, conversationId: '', moved: false })),
+    openDmLine: vi.fn((p: { ciphertext: string }) => ({ text: p.ciphertext, format: 4, after: null, conversationId: '', moved: false })),
     checkDmThread: vi.fn(() => new Map()),
     dmAfterReference: vi.fn(() => null),
     dmLineMarkText: vi.fn(() => null),
@@ -192,8 +191,8 @@ vi.mock('../lib/api', () => ({
     getRatingsGiven: vi.fn(async () => ({ ratings: [] })),
     getFriends: vi.fn(async () => []),
     getPublicChannels: vi.fn(async () => ({ channels: [] })),
-    vouchMemberApi: vi.fn(async () => ({ success: true })),
     groupKeysNet: { get: vi.fn(), post: vi.fn() },
+    getMyVouching: vi.fn(async () => null),
 }));
 
 describe('web DM chat header', () => {
@@ -215,7 +214,7 @@ describe('web DM chat header', () => {
             />
         );
 
-        await screen.findByRole('button', { name: 'Back to messages' });
+        await screen.findByRole('button', { name: 'Back to chats' });
 
         const headerBtn = screen.getByRole('button', { name: "Kofi, see Kofi's profile" });
         expect(headerBtn).toBeInTheDocument();
@@ -253,7 +252,7 @@ describe('web DM chat header', () => {
             />
         );
 
-        await screen.findByRole('button', { name: 'Back to messages' });
+        await screen.findByRole('button', { name: 'Back to chats' });
 
         const headerBtn = screen.getByRole('button', { name: "Damo's Enterprise, see Damo's Enterprise's profile" });
         expect(headerBtn).toBeInTheDocument();
@@ -289,7 +288,7 @@ describe('web DM chat header', () => {
             />
         );
 
-        await screen.findByRole('button', { name: 'Back to messages' });
+        await screen.findByRole('button', { name: 'Back to chats' });
         const headerBtn = screen.getByRole('button', { name: "Kofi, see Kofi's profile" });
 
         expect(headerBtn.tagName).toBe('BUTTON');
@@ -310,7 +309,7 @@ describe('web DM chat header', () => {
             />
         );
 
-        await screen.findByRole('button', { name: 'Back to messages' });
+        await screen.findByRole('button', { name: 'Back to chats' });
 
         const header = screen.getByRole('button', { name: 'Garden crew, group info' });
         expect(header).toHaveAttribute('data-testid', 'chat-owner-header');
@@ -330,7 +329,7 @@ describe('web DM chat header', () => {
             />
         );
 
-        await screen.findByRole('button', { name: 'Back to messages' });
+        await screen.findByRole('button', { name: 'Back to chats' });
 
         expect(screen.queryByRole('button', { name: /profile/i })).toBeNull();
         expect(screen.queryByTestId('dm-header-profile')).toBeNull();

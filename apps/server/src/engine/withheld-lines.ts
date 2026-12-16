@@ -25,8 +25,9 @@
  *   vanish on their next read (#1403 review); the line itself, which the other person sees, never changes.
  *
  * A promoted standby has none of these: the sender's own copies of lines nobody else ever saw are what a take-over
- * loses. A line's photo is kept in the image store as a chat photo is, its key in the row (a chat photo isn't copied
- * either; replication-manifest message_attachments), and its object goes with the line.
+ * loses. A line's photo is kept in the image store as a chat photo is, its key in the row (a chat photo is copied to
+ * a standby, replication-manifest message_attachments, but a withheld line's photo is not: the line never is), and its object
+ * goes with the line.
  * Gone with their sender on a prune or a self-deletion (dropWithheldOf); a re-key moves them (engine/key-move.ts).
  */
 import { avatarUrlOf } from '@beanpool/core';
@@ -331,6 +332,7 @@ export function pageWithOwnWithheld(conversationId: string, viewer: string | und
 interface ListedConversation {
     id: string;
     createdAt?: string;
+    lastMessageAt?: string | null;
     lastMsgType?: string | null;
     lastSysType?: string | null;
 }
@@ -360,11 +362,18 @@ export function listWithOwnWithheld<T extends ListedConversation>(viewer: string
             peerLastReadAt: null, myLastReadAt: c.owner_last_read_at ?? null,
         } as unknown as T;
     });
-    const lastLine = db.prepare('SELECT MAX(timestamp) AS at FROM messages WHERE conversation_id = ?');
-    const entries = [...listed, ...added].map((c, place) => {
-        const real = (lastLine.get(c.id) as { at: string | null }).at;
+    const allConvs = [...listed, ...added];
+    // Bolt: Batch latest message timestamps across listed conversations to avoid N+1 queries.
+    const realLastLines = new Map<string, string | null>(
+        (db.prepare(`SELECT conversation_id, MAX(timestamp) AS at FROM messages WHERE conversation_id IN (SELECT value FROM json_each(?)) GROUP BY conversation_id`)
+            .all(JSON.stringify(allConvs.map(c => c.id))) as { conversation_id: string; at: string | null }[])
+            .map(r => [r.conversation_id, r.at])
+    );
+    const entries = allConvs.map((c, place) => {
+        const real = realLastLines.get(c.id) ?? null;
         const own = lastOwn.get(c.id);
-        if (own && (!real || own.at > real)) return { c: { ...c, lastMsgType: own.type, lastSysType: null } as T, at: own.at as string | null, place };
+        // The time the apps order the list by (lastMessageAt) is the line this order counts: their own withheld one when newer.
+        if (own && (!real || own.at > real)) return { c: { ...c, lastMsgType: own.type, lastSysType: null, lastMessageAt: own.at } as T, at: own.at as string | null, place };
         return { c, at: real, place };
     });
     // As the engine orders them: by the last line, newest first, then those with none, newest first; ties keep their place.

@@ -14,6 +14,7 @@
  * the section is simply not shown.
  */
 
+import { readKnockForum, readKnockVia, type KnockForum, type KnockVia } from '@beanpool/core';
 import { buildSignedHeaders } from './crypto';
 import { signedPost } from './node-post';
 import type { BeanPoolIdentity } from './identity';
@@ -31,6 +32,10 @@ export interface JoinRequest {
     /** Where their app says it came from (`global.beanpool.org`); not checked by anyone. */
     fromNode: string | null;
     createdAt: string;
+    /** The listing shared outside it came after and who shared it (shared-listing door A3), or null. */
+    via: KnockVia | null;
+    /** Up to three of their posts on the worldwide forum, each with its proof (forums F11), or null. */
+    forum: KnockForum | null;
 }
 
 export type InboxResult =
@@ -60,6 +65,8 @@ function readRequest(raw: unknown): JoinRequest | null {
         avatar: typeof k.avatar === 'string' && k.avatar ? k.avatar : null,
         fromNode: typeof k.fromNode === 'string' && k.fromNode ? k.fromNode : null,
         createdAt: typeof k.createdAt === 'string' ? k.createdAt : '',
+        via: readKnockVia(k.via),
+        forum: readKnockForum(k.forum),
     };
 }
 
@@ -95,12 +102,12 @@ export async function fetchJoinRequests(
     }
 }
 
-async function answer(anchorUrl: string, identity: BeanPoolIdentity, id: string, verb: 'approve' | 'decline'): Promise<AnswerResult> {
+async function answer(anchorUrl: string, identity: BeanPoolIdentity, id: string, verb: 'approve' | 'decline', body: Record<string, unknown> = {}): Promise<AnswerResult> {
     try {
-        const res = await signedPost(anchorUrl, `${KNOCKS_PATH}/${encodeURIComponent(id)}/${verb}`, {}, identity);
+        const res = await signedPost(anchorUrl, `${KNOCKS_PATH}/${encodeURIComponent(id)}/${verb}`, body, identity);
         if (!res.ok) return { ok: false, message: (await errorText(res)) ?? UNREACHABLE };
-        const body = await res.json().catch(() => null) as { knock?: { status?: unknown } } | null;
-        const status = body?.knock?.status;
+        const data = await res.json().catch(() => null) as { knock?: { status?: unknown } } | null;
+        const status = data?.knock?.status;
         return status === 'approved' || status === 'declined' ? { ok: true, status } : { ok: true, status: verb === 'approve' ? 'approved' : 'declined' };
     } catch {
         return { ok: false, message: UNREACHABLE };
@@ -108,8 +115,8 @@ async function answer(anchorUrl: string, identity: BeanPoolIdentity, id: string,
 }
 
 /** "Invite": the node makes an invite for the applicant's key, from this member. */
-export function approveJoinRequest(anchorUrl: string, identity: BeanPoolIdentity, id: string): Promise<AnswerResult> {
-    return answer(anchorUrl, identity, id, 'approve');
+export function approveJoinRequest(anchorUrl: string, identity: BeanPoolIdentity, id: string, vouchAmount?: number): Promise<AnswerResult> {
+    return answer(anchorUrl, identity, id, 'approve', typeof vouchAmount === 'number' ? { vouchAmount } : {});
 }
 
 /** "Not now": the applicant keeps hearing "no answer yet". */

@@ -3,8 +3,9 @@
  * A cancelled event: a member who is Going says "Not going", answered with post:null
  * (the event is no longer theirs to see, PR #2078).
  *
- * Proves that both the phone's EventCard and EventDetail show not going at once
- * and update the counts (dropping the member from the count they were in).
+ * Proves that EventDetail shows not going at once and updates the counts (dropping the member from the count they
+ * were in), and that the Market's EventCard, which no longer answers (the mark on the card, the buttons on the page),
+ * follows the post it is handed: the member's mark while they are going, the honest counts once they are not.
  */
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { act, createElement } from 'react';
@@ -38,6 +39,7 @@ vi.mock('react-native', () => {
 });
 vi.mock('react-native-keyboard-controller', () => ({
     KeyboardAvoidingView: ({ children }: { children?: unknown }) => createElement('div', { 'data-kav': 'padding' }, children as any),
+    KeyboardAwareScrollView: ({ children, keyboardShouldPersistTaps }: { children?: unknown; keyboardShouldPersistTaps?: string }) => createElement('div', { 'data-kav': 'scroll', 'data-taps': keyboardShouldPersistTaps }, children as any),
 }));
 vi.mock('expo-image', () => ({ Image: () => null }));
 vi.mock('expo-router', () => ({ router: { canGoBack: () => false, back: vi.fn(), replace: vi.fn(), push: vi.fn() } }));
@@ -57,8 +59,12 @@ vi.mock('../db', () => ({
 }));
 vi.mock('../haptics', () => ({ hapticTick: () => {} }));
 vi.mock('../../components/PhotoCarousel', () => ({ PhotoCarousel: () => null }));
+// The page draws the photo viewer (a Modal with a close icon) only while a photo is open; the icon library cannot load outside a device.
+vi.mock('@expo/vector-icons', () => ({ MaterialCommunityIcons: () => null }));
+vi.mock('../../components/MemberAvatar', () => ({ MemberAvatar: () => createElement('span', { 'data-avatar': 'true' }) }));
 vi.mock('../../components/NewEventModal', () => ({ NewEventModal: () => null }));
-vi.mock('../../components/EventExtras', () => ({ EventReminder: () => null, EventShareAndCalendar: () => null }));
+// The quiet row's Share, as a button where the page draws it (the real one is EventExtras', with its sheet): the page's order is what is read.
+vi.mock('../../components/EventExtras', () => ({ useEventReminderChoice: () => ({ supported: true, offsets: null, defaults: [1440], marketplaceOn: true, known: false, setOffsets: () => {}, setUnsupported: () => {} }), EventReminder: () => null, EventShareAndCalendar: () => createElement('div', { role: 'button', 'aria-label': 'Share this event' }, '🔗 Share') }));
 
 import { EventCard } from '../../components/EventCard';
 import { EventDetail } from '../../components/EventDetail';
@@ -108,42 +114,33 @@ const cancelledEvent: any = {
 };
 
 describe('cancelled event RSVP withdrawal on native (PR #2078 gap)', () => {
-    it('a cancelled event, the member Going, "Not going" answered with post:null → the card shows not going and the right counts', async () => {
-        vi.mocked(db.rsvpEvent).mockResolvedValueOnce({ success: true, post: null } as any);
-        const onRsvpChanged = vi.fn();
+    // The card no longer answers (Marty, 4 Nov: Going / Interested on the event's page, the mark on the card): it follows the
+    // post it is handed. The page withdraws; the Market's next read hands the card the post as the node now holds it.
+    it('a cancelled event, the member Going, then "Not going" on the page → the card follows the post: the mark, then the right counts', async () => {
+        const draw = async (post: any) => {
+            await act(async () => {
+                root.render(createElement(EventCard, {
+                    post,
+                    currentPubkey: 'me'.repeat(32),
+                }) as unknown as Parameters<Root['render']>[0]);
+                await new Promise((r) => setTimeout(r, 0));
+            });
+        };
+        await draw(cancelledEvent);
 
-        await act(async () => {
-            root.render(createElement(EventCard, {
-                post: cancelledEvent,
-                currentPubkey: 'me'.repeat(32),
-                onRsvpChanged,
-            }) as unknown as Parameters<Root['render']>[0]);
-            await new Promise((r) => setTimeout(r, 0));
-        });
-
-        // Initially shows 7 going · 3 interested, with Going button selected
-        expect(host.textContent).toContain('7 going · 3 interested');
-        const goingBtn = button('Going, selected. Tap to clear');
-        expect(goingBtn).toBeTruthy();
-        expect(goingBtn?.getAttribute('aria-disabled')).toBeNull();
-
-        // Interested button is disabled because joining a cancelled event is blocked
-        const interestedBtn = button('Interested');
-        expect(interestedBtn?.getAttribute('aria-disabled')).toBe('true');
-
-        // Tap Going to withdraw ("Not going")
-        await click(goingBtn);
-        expect(db.rsvpEvent).toHaveBeenCalledWith('ev-cancelled-1', null);
-
-        // Shows not going and honest counts: 6 going · 3 interested
-        expect(host.textContent).toContain('6 going · 3 interested');
+        // Going: the card shows the member's mark, and has no button but itself
+        expect(host.textContent).toContain('Going ✓');
+        expect(buttons()).toHaveLength(1);
         expect(button('Going, selected. Tap to clear')).toBeUndefined();
-        const goingAfter = button('Going');
-        expect(goingAfter).toBeTruthy();
-        // Once not going, both buttons are disabled on the cancelled event
-        expect(goingAfter?.getAttribute('aria-disabled')).toBe('true');
-        expect(interestedBtn?.getAttribute('aria-disabled')).toBe('true');
-        expect(onRsvpChanged).toHaveBeenCalled();
+        expect(button('Interested')).toBeUndefined();
+
+        // The member said "Not going" on the page; the post comes back without them: 6 going · 3 interested, no mark
+        await draw({ ...cancelledEvent, myRsvp: null, goingCount: 6 });
+        expect(host.textContent).not.toContain('Going ✓');
+        expect(host.textContent).toContain('6 going · 3 interested');
+        expect(buttons()).toHaveLength(1);
+        // The card never sent an answer of its own
+        expect(db.rsvpEvent).not.toHaveBeenCalled();
     });
 
     it('EventDetail: a cancelled event, the member Going, "Not going" answered with post:null → shows not going and the right counts', async () => {
@@ -173,5 +170,36 @@ describe('cancelled event RSVP withdrawal on native (PR #2078 gap)', () => {
         expect(goingAfter?.getAttribute('aria-disabled')).toBe('true');
         // The note for people who are going goes with the member's place.
         expect(host.textContent).not.toContain('Meet at the back gate');
+    });
+});
+
+// The page half of DP1 (DESIGN-detail-pages-fable.md §3): the answer comes before Share, and the counts show only once someone has answered.
+describe("the event's page: the answer first, the counts only above zero (DP1)", () => {
+    const drawPage = async (post: any) => {
+        await act(async () => {
+            root.render(createElement(EventDetail, { post }) as unknown as Parameters<Root['render']>[0]);
+            await new Promise((r) => setTimeout(r, 0));
+        });
+    };
+    const open = { ...cancelledEvent, id: 'ev-open-1', eventState: undefined, myRsvp: null };
+
+    it('Going comes before Share in the page\'s order', async () => {
+        await drawPage({ ...open, goingCount: 0, interestedCount: 0 });
+        const going = button('Going');
+        const share = button('Share this event');
+        expect(going).toBeTruthy();
+        expect(share).toBeTruthy();
+        expect(going!.compareDocumentPosition(share!) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+    });
+
+    it('nobody has answered: no counts at all (never "0 going · 0 interested")', async () => {
+        await drawPage({ ...open, goingCount: 0, interestedCount: 0 });
+        expect(host.textContent).not.toContain('going ·');
+        expect(host.textContent).not.toContain('0 going');
+    });
+
+    it('three going and one interested: "3 going · 1 interested"', async () => {
+        await drawPage({ ...open, goingCount: 3, interestedCount: 1 });
+        expect(host.textContent).toContain('3 going · 1 interested');
     });
 });

@@ -22,10 +22,22 @@
 
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import {
-    View, Text, StyleSheet, Modal, TextInput, Pressable, ScrollView, Alert, ActivityIndicator, Platform,
-    Linking, Keyboard,
+    View,
+    Text,
+    StyleSheet,
+    Modal,
+    TextInput,
+    Pressable,
+    ScrollView,
+    ActivityIndicator,
+    Platform,
+    Linking,
+    Keyboard,
 } from 'react-native';
+import { Alert } from '../utils/keyboard-alert';
 import { KeyboardAvoidingView } from 'react-native-keyboard-controller';
+import { useKeepCaretVisible } from './useKeepCaretVisible';
+import { useScreenKeyboardOffset } from './useScreenKeyboardOffset';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import DateTimePicker, { DateTimePickerEvent } from '@react-native-community/datetimepicker';
 import MapView, { Marker, PROVIDER_DEFAULT } from 'react-native-maps';
@@ -59,6 +71,7 @@ import { EventRepeatFields } from './EventRepeatFields';
 import { onlineEventsOn } from '../utils/node-profile';
 import { readsOwn } from '../utils/reads-own';
 import { eventLineWords } from './event-lines';
+import { readDevicePosition } from '../utils/device-position';
 
 /** Marked in utils/events.ts, translated here where they are shown. */
 const LINES = { pinWarning: EVENT_PIN_WARNING, pinHint: EVENT_PIN_HINT };
@@ -99,9 +112,11 @@ interface NewEventModalProps {
     editOf?: { id: string; values: EventEditValues; audienceLabel: string } | null;
     /** After a save, with the event as the node now has it. */
     onSaved?: (post: any) => void;
+    /** The Modal has actually been shown (utils/screen-presented.ts: a refused one never fires it). */
+    onShow?: () => void;
 }
 
-export function NewEventModal({ visible, onClose, onSuccess, prefill, initialPin, editOf, onSaved }: NewEventModalProps) {
+export function NewEventModal({ visible, onClose, onSuccess, prefill, initialPin, editOf, onSaved, onShow }: NewEventModalProps) {
     const { colors, theme } = useTheme();
     const styles = useStyles(makeStyles);
     const { identity } = useIdentity();
@@ -118,7 +133,10 @@ export function NewEventModal({ visible, onClose, onSuccess, prefill, initialPin
     const [pin, setPin] = useState<{ lat: number; lng: number } | null>(null);
     const [approximate, setApproximate] = useState(false);
     const mapRef = useRef<MapView | null>(null);
-    const scrollRef = useRef<ScrollView | null>(null);
+    const { scrollRef, scrollProps: keepCaretVisible } = useKeepCaretVisible();
+    // A page sheet starts below the window's top, so the keyboard view needs that much offset to lift the form clear of
+    // the keyboard (and the caret-follow above needs that lift: it keeps the field inside the visible part of the form).
+    const screenKeyboard = useScreenKeyboardOffset();
     // Where the address box sits in the scroll content, for bringing it (and the map under it) into view.
     const addressY = useRef(0);
     // The spot a new pin was placed at, kept while the pin shows Approximate, so the host can still choose it.
@@ -447,9 +465,11 @@ export function NewEventModal({ visible, onClose, onSuccess, prefill, initialPin
                 return;
             }
             if (status !== 'granted') return;
-            const loc = await Location.getCurrentPositionAsync({});
-            placePin(loc.coords.latitude, loc.coords.longitude);
-            centreMap(loc.coords.latitude, loc.coords.longitude);
+            // Also on a phone without Google Play services (utils/device-position.ts); none found is the same "unavailable".
+            const here = await readDevicePosition(Location);
+            if (!here) throw new Error('no position');
+            placePin(here.latitude, here.longitude);
+            centreMap(here.latitude, here.longitude);
         } catch {
             Alert.alert(t('Location unavailable'), t('Tap the map to place the pin instead.'));
         }
@@ -653,8 +673,8 @@ export function NewEventModal({ visible, onClose, onSuccess, prefill, initialPin
     const submitDisabled = submitting || photoMissing;
 
     return (
-        <Modal visible={visible} animationType="slide" presentationStyle="pageSheet" onRequestClose={onClose}>
-            <KeyboardAvoidingView style={{ flex: 1 }} behavior="padding">
+        <Modal visible={visible} animationType="slide" presentationStyle="pageSheet" onRequestClose={onClose} onShow={onShow}>
+            <KeyboardAvoidingView style={{ flex: 1 }} behavior="padding" keyboardVerticalOffset={screenKeyboard.keyboardVerticalOffset} onLayout={screenKeyboard.onScreenLayout}>
                 <View style={styles.container}>
                     <View style={[styles.header, { paddingTop: HEADER_PAD_TOP + topInset }]}>
                         <Pressable onPress={onClose} hitSlop={12} style={styles.headerBtn} accessibilityRole="button" accessibilityLabel={t('Cancel')}>
@@ -674,7 +694,7 @@ export function NewEventModal({ visible, onClose, onSuccess, prefill, initialPin
                         </Pressable>
                     </View>
 
-                    <ScrollView ref={scrollRef} style={styles.body} contentContainerStyle={{ paddingBottom: 48 }} keyboardShouldPersistTaps="handled">
+                    <ScrollView ref={scrollRef} {...keepCaretVisible} style={styles.body} contentContainerStyle={{ paddingBottom: 48 }} keyboardShouldPersistTaps="handled">
                         <View style={styles.field}>
                             <Text style={styles.label}>{t('TITLE *')}</Text>
                             <TextInput

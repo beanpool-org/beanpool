@@ -5,7 +5,7 @@
  * Stores latest state in localStorage for offline read-only access.
  */
 
-import { livePostChange, reconnectDelayMs, reconnectSyncDelayMs, socketAlive, wsNoRoomRetrySec, wsNoRoomDelayMs } from '@beanpool/core';
+import { BELL_EVENTS, BELL_PAGE_EVENT, createDeferredSync, isOthersListingDoorbell, isWideDoorbell, livePostChange, reconnectDelayMs, reconnectSyncDelayMs, socketAlive, wsNoRoomRetrySec, wsNoRoomDelayMs } from '@beanpool/core';
 import { loadIdentity } from './identity';
 import { buildSignedWsParams, getNodeWsUrl } from './api';
 import { routeLivePostChange } from './live-posts';
@@ -20,6 +20,9 @@ import {
     clearSyncCursor,
     computeUpdatedAfter,
     SYNC_CURSOR_KEY,
+    lastSyncStartedAt,
+    type SyncActivityCallback,
+    type SyncListenerOptions,
 } from './sync-coordinator';
 
 export {
@@ -68,6 +71,14 @@ let visitorSocket = false;
 /** Whether the socket being opened carries the member's signature: only such a socket gets `new_message`. */
 let signedSocket = false;
 const visitorDoorbells = createVisitorDoorbells({ read: () => requestSync() });
+/**
+ * The one refresh a burst of wide doorbells owes (@beanpool/core createDeferredSync): a random 0–5 minutes on, dropped
+ * when a refresh starts meanwhile, and when the socket is replaced (its opening refreshes).
+ */
+const deferredSync = createDeferredSync({
+    run: () => { requestSync().catch(err => console.warn('[WS Sync] Deferred sync error:', err)); },
+    lastSyncStartedAt,
+});
 let isConnecting = false;
 /** Bumped by reconnectToAnchor: a connect still reading the identity from before it opens nothing. */
 let connectGeneration = 0;
@@ -277,6 +288,14 @@ function establishConnection(wsUrl: string, originalUrl: string): void {
                 return;
             }
 
+            // The bell (components/NeedsYouIcons.tsx): a notice kept for this member, or some marked seen on another tab or
+            // device. Handed to the page as BELL_PAGE_EVENT; only the bell reads again. Never a doorbell for the rest: the
+            // thing a notice is about rings its own.
+            if (data.type === BELL_EVENTS.kept || data.type === BELL_EVENTS.seen) {
+                try { window.dispatchEvent(new CustomEvent(BELL_PAGE_EVENT, { detail: data })); } catch { /* no window */ }
+                return;
+            }
+
             currentState = {
                 connected: true,
                 lastSyncTime: Date.now(),
@@ -312,6 +331,22 @@ function establishConnection(wsUrl: string, originalUrl: string): void {
                 if (change && routeLivePostChange(change, memberPubkey)) return;
                 if (visitorSocket) {
                     visitorDoorbells.ring();
+                    return;
+                }
+                // An open group made or changed, someone else's card, a removed account: sent to every open tab at once
+                // (@beanpool/core isWideDoorbell). Each tab's refresh of every open view waits its random turn, one for a
+                // burst, as the phone's sync does. (An announcement never got here: it is shown above.)
+                if (isWideDoorbell(data, memberPubkey)) {
+                    deferredSync.ask();
+                    return;
+                }
+                // A new listing by someone else (an event, a poll: an offer or need is written ahead above) changes no
+                // chat, unread count or group, so the run it asks for leaves the views that read those out
+                // (@beanpool/core isOthersListingDoorbell; `onSyncActivity`'s `chats`). Anything else is read in full.
+                if (isOthersListingDoorbell(data, memberPubkey)) {
+                    requestSync('listings').catch(err => {
+                        console.warn('[WS Sync] Listing sync error:', err);
+                    });
                     return;
                 }
                 requestSync().catch(err => {
@@ -386,6 +421,9 @@ export function connectToAnchor(url?: string): void {
             if (generation !== connectGeneration) return;
             // Says this build reads the node's "no room" close (4429); one that doesn't is refused the old way.
             params.push('nr=1');
+            // And the bell's events (@beanpool/core BELL_EVENTS): a build from before them took any unknown event for a
+            // doorbell, so the node sends them only to a socket that says it reads them.
+            params.push('bell=1');
             const wsUrl = params.length ? `${baseWsUrl}?${params.join('&')}` : baseWsUrl;
             establishConnection(wsUrl, baseWsUrl);
         })
@@ -428,6 +466,8 @@ export function reconnectToAnchor(): void {
     }
     // The member's socket opens with a sync of its own: nothing the lobby held back is read on its behalf later.
     visitorDoorbells.reset();
+    // Nor what a wide doorbell was still owed.
+    deferredSync.cancel();
     connectGeneration++;
     isConnecting = false;
     reconnectAttempt = 0;
@@ -515,10 +555,13 @@ export function getSyncState(): SyncState {
 /**
  * Subscribe to WebSocket "activity" — routed through the sync coordinator.
  * Fires during coordinated sync runs (e.g. on reconnect and on non-chat broadcasts)
- * to let open views refresh in a debounced, single-flight manner.
+ * to let open views refresh in a debounced, single-flight manner. The callback is told which
+ * run it is in (`scope`). A view that reads the member's chats, their unread count or their
+ * groups says so with `{ chats: true }` and sits out a run asked for only by new listings by
+ * someone else, which changes none of those.
  */
-export function onSyncActivity(cb: () => void | Promise<void>): () => void {
-    return registerSyncActivityListener(cb);
+export function onSyncActivity(cb: SyncActivityCallback, options?: SyncListenerOptions): () => void {
+    return registerSyncActivityListener(cb, options);
 }
 
 /**
@@ -580,6 +623,7 @@ export function resetSyncForTest(): void {
     visitorSocket = false;
     signedSocket = false;
     visitorDoorbells.reset();
+    deferredSync.cancel();
     isConnecting = false;
     currentUrl = null;
     listeners = [];
@@ -590,6 +634,10 @@ export function resetSyncForTest(): void {
 
 export function getWatchdogArmedForTest(): boolean {
     return watchdogArmed;
+}
+
+export function deferredSyncPendingForTest(): boolean {
+    return deferredSync.isPending();
 }
 
 export function getLastPongAtForTest(): number | null {

@@ -1,50 +1,54 @@
 /**
- * Small icons showing what needs you right now: parity with the phone's apps/native/components/NeedsYouIcons.tsx. One
- * icon per kind, only while something of that kind does; the highest-priority icon sits nearest the "?" and Settings,
- * and the lowest fold first into "•••", which opens the "Needs you" sheet (@beanpool/core needs-you.ts, as the phone's).
- * Members only.
+ * The bell in the top bar (scratch/fable-design/DESIGN-web-notifications-fable.md §2.1, slice W0; Marty, 9 Nov 2026: the
+ * bell takes the needs-you row): parity with the phone's apps/native/components/NeedsYouIcons.tsx. One control: a red count
+ * of the notices not yet opened (@beanpool/core notice-bell.ts), an amber dot when nothing is new but something needs the
+ * member, and a sheet with what needs them now at the top ("Needs you", the open things, as the icons were) and what
+ * happened under it, newest first, with the real words. A tap on a notice reads it in full (Marty, 12 Nov 2026: it used to
+ * open its page and take it off the bell, and the row cuts its words, so a long one could not be read): the whole title and
+ * body, its time, and Open (only where it has somewhere to go: it goes there and THEN is marked), Clear (marked, opens
+ * nothing) and Back (leaves it as it was). A row leaves when Open or Clear is pressed there, when its ✕ is pressed (marked,
+ * opens nothing), when "Clear all" is pressed (every notice, one request), or when its thing is opened (a chat read: the
+ * node marks it and tells the sockets); reading and opening the sheet mark nothing. "Needs you"
+ * is none of those: its rows are the open things, and leave when they are done (Marty, 10 Nov 2026). Members only.
  *
- * Where they are drawn (AppHeader.tsx):
+ * Where it is drawn (AppHeader.tsx):
  * - The mobile header (under 768 px): beside the tab's name, in the room between the sync chip and the pill
- *   (HeaderTitle's `end`). The row's CSS gives the name its words first and this slot what is left, up to a slot per kind,
- *   so nothing measured here can cut the name. The slot measures its own width, as the phone's row does (onLayout), and
- *   draws what fits in it; what it draws never changes that width, and it stays mounted on every tab, so every change of
- *   tab, needs or width is measured. On the map the logo is drawn over that room: the slot stops 4 px short of it (at
- *   320–430 px there is no room at all). Between 28 and 44 px, a count chip in place of the icons.
- * - The side bar (768 px and up): a row of their own above the connection status, the "?" and Settings, wrapping rather
- *   than pushing them (five kinds fit in its 232 px). The header row still shows beside the side bar there (its md:hidden
- *   loses to its inline display), and its slot draws nothing.
+ *   (HeaderTitle's `end`). The row's CSS gives the name its words first and this slot what is left, up to the bell's 44 px,
+ *   so nothing measured here can cut the name. The slot measures its own width (onLayout, as the phone's), and stays
+ *   mounted on every tab. On the map the logo is drawn over that room: the slot stops 4 px short of it. Between 28 and
+ *   44 px, a 28 px bell.
+ * - The side bar (768 px and up): a row of its own above the connection status, the "?" and Settings. The header row still
+ *   shows beside the side bar there (its md:hidden loses to its inline display), and its slot draws nothing.
  */
 
 import { useCallback, useEffect, useLayoutEffect, useRef, useState, type ReactNode } from 'react';
-import { createRefreshGate, fitNeedsYou, isOwnInviteChange, needsYouRowOrder, NEEDS_YOU_PRIORITY, type NeedsYouKind } from '@beanpool/core';
-import { t, tn } from '@beanpool/core';
+import {
+    BELL_EVENTS, BELL_PAGE_EVENT, bellBadge, bellClearWords, bellLabel, bellReadWords, capitalFirst, createRefreshGate, inviteAskNeedsLine, isOwnInviteChange,
+    isPushNoticeKind, knowledgeToCheckLine, NEEDS_YOU_PRIORITY, needsYouCounts, PUSH_NOTICE_KINDS, timeAgo, withoutBellNotices, type BellNotice, type NeedsYouKind,
+} from '@beanpool/core';
+import { t } from '@beanpool/core';
 import type { NeedsItem, NeedsTarget } from '../lib/home-cards';
 import { freshHomeForHeader, homeForHeader, onHomeRead, HOME_HEADER_WAIT_MS, forgetHomeForHeader } from '../lib/home-store';
 import { onConversationRead } from '../lib/conversation-read';
 import { onSyncActivity } from '../lib/sync';
 import { useDialogFocus } from './dialog-focus';
+import { billDoor } from '../lib/bill-door';
 import * as api from '../lib/api';
+import { markYesSeen, yesMark } from '../lib/knock';
+import { YES_BELL_EVENT, landOnKnockRow, unseenYeses, type YesRow } from '../lib/yes-bell';
 
 const NODE_MIN_GAP_MS = 15_000;
 const SAFETY_POLL_MS = 120_000;
 const WS_SETTLE_MS = 3_000;
-/** On the map: the room kept between the logo's right edge and the first icon. */
+/** On the map: the room kept between the logo's right edge and the bell. */
 const LOGO_CLEAR_PX = 4;
-/** The count chip, where the slot has room for it but not for one icon. */
-const COUNT_CHIP_PX = 28;
-
-export function moreLabel(hidden: number): string {
-    return tn(hidden, '{n} more thing needs you', '{n} more things need you');
-}
-
-/** The name of a control that stands for every need at once (the count chip, or "•••" with no icon beside it). */
-export function allNeedsLabel(kinds: number): string {
-    return tn(kinds, '{n} thing needs you', '{n} things need you');
-}
+/** The small bell, where the slot has room for it but not for the full one. */
+const SMALL_BELL_PX = 28;
+/** A notice kept: the list is read again this long after, so a burst is one read. */
+const BELL_SETTLE_MS = 300;
 
 /** Where a tap on a need lands in the web app. Parity with HomePage.tsx:1802-1820. */
-export function goToWebNeedsTarget(target: NeedsTarget, onNavigate?: (tab: string, ctxId?: string, txId?: string) => void): void {
+export function goToWebNeedsTarget(target: NeedsTarget, onNavigate?: (tab: string, ctxId?: string, txId?: string) => void, kind?: NeedsItem['kind']): void {
     if (!onNavigate) return;
     switch (target.to) {
         // On the deal itself, not only its listing: a recurring listing's author lands on this one (deals S4).
@@ -57,16 +61,94 @@ export function goToWebNeedsTarget(target: NeedsTarget, onNavigate?: (tab: strin
         case 'group': return onNavigate('group', target.id);
         case 'invite': return onNavigate('group', target.id);
         case 'invites': return onNavigate('projects');
-        case 'people': return onNavigate('people-invites');
+        // The line "N people asked to join" (not "N asked for an invite", which lands here too) is a notice: 'asked' tells Invites
+        // so, and it says so if they are answered by now instead of showing nothing (WantsToJoin).
+        case 'people': return kind === 'knock' ? onNavigate('people-invites', 'asked') : onNavigate('people-invites');
+        // "Local knowledge to check: 3" (slice K4): To check in Learn, sent only because this app asks with lands=learn.
+        case 'learn-check': return onNavigate('learn-check');
+        // A bill waiting on the member (sent only because this app asks with lands=bills): its sheet in Your deals → Bills.
+        case 'bill': return onNavigate('marketplace', billDoor(target.id));
         default: return undefined;
     }
 }
 
-/** Slot width in pixels for each header alert icon. 44 px matches tour-check and pill height. */
+/**
+ * The forum's kinds (core push-notice.ts, slice F5) and the places their details name (server engine/forum-notices.ts,
+ * forum-first-look.ts): a topic, and the first topics waiting for a moderator's look. The web has no page for either yet
+ * (slice F4), so every one lands on the Chat tab's Forum side, as on the phone.
+ */
+const FORUM_NOTICE_KINDS: ReadonlySet<string> = new Set(['forum.reply', 'forum.mention', 'forum.first-look', 'forum.first-look-answer', 'forum.learn-ask']);
+
+/**
+ * Where a tap on a notice lands in the web app: parity with the phone's push tap (apps/native utils/push-notice-check.ts
+ * noticeRoute). A post, a chat, an enterprise, a group or an invitation when the notice names one; the Forum side for the
+ * forum's; else its kind's tab.
+ */
+export function goToNoticeTarget(kind: string, data: Record<string, unknown>, onNavigate?: (tab: string, ctxId?: string, txId?: string) => void): void {
+    if (!onNavigate) return;
+    const id = (v: unknown) => (typeof v === 'string' && v.length > 0 && v.length <= 200 ? v : undefined);
+    switch (data.screen) {
+        case 'requests': return onNavigate('messages');
+        case 'post': if (id(data.postId)) return onNavigate('marketplace', id(data.postId), id(data.txId)); break;
+        case 'chat': if (id(data.conversationId)) return onNavigate('messages', id(data.conversationId)); break;
+        case 'enterprise': if (id(data.publicKey)) return onNavigate('enterprise', id(data.publicKey)); break;
+        case 'group': case 'invite': if (id(data.groupId)) return onNavigate('group', id(data.groupId)); break;
+        case 'decide': return onNavigate('projects');
+        case 'settings': return onNavigate('settings');
+        // Local knowledge (slice K4): a member's suggestion to check lands on To check; the answer to one's own, on My suggestions.
+        case 'learn-check': return onNavigate('learn-check');
+        case 'learn-mine': return onNavigate('learn-mine');
+        // A bill (engine/bills.ts `{ screen: 'bill', billId }`): its sheet in Your deals → Bills, as on the phone.
+        case 'bill': if (id(data.billId)) return onNavigate('marketplace', billDoor(id(data.billId)!)); break;
+        case 'forum_topic': case 'forum_first_looks': return onNavigate('messages-forum');
+        // A voucher's Ask for more (credit on the People list C3): People → Community, Show credit on, the Vouchers chip and that
+        // voucher's row. A build without this screen lands on the kind's tab (People) through the default below.
+        case 'credit': return onNavigate('people-credit', typeof data.by === 'string' && /^[0-9a-f]{64}$/.test(data.by) ? `vouchers:${data.by}` : 'vouchers');
+        default: break;
+    }
+    // The forum's, with no details or none in their shape: the Forum side, never the bare tab (which shows Chats).
+    if (FORUM_NOTICE_KINDS.has(kind)) return onNavigate('messages-forum');
+    const tab = isPushNoticeKind(kind) ? PUSH_NOTICE_KINDS[kind].tab : 'home';
+    // A request to join lands on Invites as a notice's visit, as the phone's `from=notice` and the "N people asked to join"
+    // line: if every request is answered by now, Invites says so instead of showing nothing (WantsToJoin, #3003).
+    if (kind === 'community.knock') return onNavigate('people-invites', 'asked');
+    const web: Record<string, string> = { home: 'home', market: 'marketplace', chats: 'messages', settings: 'settings', people: 'people-invites' };
+    return onNavigate(web[tab] ?? 'home');
+}
+
+/**
+ * Whether {@link goToNoticeTarget} lands this notice somewhere of its own (the bell's "Open" is offered only then; Marty, 12 Nov
+ * 2026): parity with the phone's noticeHasDestination (apps/native utils/push-notice-check.ts). A kind's tab or a place the
+ * details name is somewhere. Home is not: it is where a notice with nothing named falls (a credit notice, a word from the
+ * community, a kind this build does not know), so opening it would only leave the member on Home with the notice gone. Such a
+ * notice is read in the bell and cleared there.
+ */
+export function noticeHasDestination(kind: string, data: Record<string, unknown>): boolean {
+    let landed: string | undefined;
+    goToNoticeTarget(kind, data, tab => { landed = tab; });
+    return landed !== undefined && landed !== 'home';
+}
+
+/** The bell's size: 44 px matches tour-check and pill height. */
 export const HEADER_ALERT_SLOT_PX = 44;
 
+function BellSvg({ shadow = false, small = false }: { shadow?: boolean; small?: boolean }) {
+    const size = small ? 'w-[18px] h-[18px]' : 'w-[22px] h-[22px]';
+    return (
+        <svg className={`${size} shrink-0${shadow ? ' drop-shadow-[0_1px_4px_rgba(0,0,0,0.75)]' : ''}`} fill="none" viewBox="0 0 24 24" strokeWidth={1.75} stroke="currentColor" aria-hidden="true" data-kind="bell">
+            <path strokeLinecap="round" strokeLinejoin="round" d="M14.857 17.082a23.848 23.848 0 0 0 5.454-1.31A8.967 8.967 0 0 1 18 9.75V9A6 6 0 0 0 6 9v.75a8.967 8.967 0 0 1-2.312 6.022c1.733.64 3.56 1.085 5.455 1.31m5.714 0a24.255 24.255 0 0 1-5.714 0m5.714 0a3 3 0 1 1-5.714 0" />
+        </svg>
+    );
+}
+
 /** `shadow`: on the header's photo, the phone's icon shadow (black at 75%, 1 px down, 4 px soft), so the icon reads on the vines. */
-function NeedSvg({ kind, shadow = false }: { kind: NeedsYouKind | 'more'; shadow?: boolean }) {
+/**
+ * The kinds of line this app draws: core's one priority list, including Learn's To check (slice K4).
+ */
+export type WebNeedsKind = NeedsYouKind;
+export const WEB_NEEDS_PRIORITY: readonly WebNeedsKind[] = NEEDS_YOU_PRIORITY;
+
+function NeedSvg({ kind, shadow = false }: { kind: WebNeedsKind; shadow?: boolean }) {
     const cls = `w-[20px] h-[20px] shrink-0${shadow ? ' drop-shadow-[0_1px_4px_rgba(0,0,0,0.75)]' : ''}`;
     switch (kind) {
         case 'invite':
@@ -99,10 +181,24 @@ function NeedSvg({ kind, shadow = false }: { kind: NeedsYouKind | 'more'; shadow
                     <path strokeLinecap="round" strokeLinejoin="round" d="M18 18.72a9.094 9.094 0 0 0 3.741-.479 3 3 0 0 0-4.682-2.72m.94 3.198.001.031c0 .225-.012.447-.037.666A11.944 11.944 0 0 1 12 21c-2.17 0-4.207-.576-5.963-1.584A6.062 6.062 0 0 1 6 18.719m12 0a5.971 5.971 0 0 0-.941-3.197m0 0A5.995 5.995 0 0 0 12 12.75a5.995 5.995 0 0 0-5.058 2.772m0 0a3 3 0 0 0-4.681 2.72 8.986 8.986 0 0 0 3.74.477m.94-3.197a5.971 5.971 0 0 0-.94 3.197M15 6.75a3 3 0 1 1-6 0 3 3 0 0 1 6 0Zm6 3a2.25 2.25 0 1 1-4.5 0 2.25 2.25 0 0 1 4.5 0Zm-13.5 0a2.25 2.25 0 1 1-4.5 0 2.25 2.25 0 0 1 4.5 0Z" />
                 </svg>
             );
-        case 'more':
+        case 'ask':
             return (
-                <svg className={cls} fill="none" viewBox="0 0 24 24" strokeWidth={1.75} stroke="currentColor" aria-hidden="true" data-kind="more">
-                    <path strokeLinecap="round" strokeLinejoin="round" d="M6.75 12a.75.75 0 1 1-1.5 0 .75.75 0 0 1 1.5 0ZM12.75 12a.75.75 0 1 1-1.5 0 .75.75 0 0 1 1.5 0ZM18.75 12a.75.75 0 1 1-1.5 0 .75.75 0 0 1 1.5 0Z" />
+                <svg className={cls} fill="none" viewBox="0 0 24 24" strokeWidth={1.75} stroke="currentColor" aria-hidden="true" data-kind="ask">
+                    <path strokeLinecap="round" strokeLinejoin="round" d="M18 7.5v3m0 0v3m0-3h3m-3 0h-3m-2.25-4.125a3.375 3.375 0 1 1-6.75 0 3.375 3.375 0 0 1 6.75 0ZM3 19.235v-.11a6.375 6.375 0 0 1 12.75 0v.109A12.318 12.318 0 0 1 9.374 21c-2.331 0-4.512-.645-6.374-1.766Z" />
+                </svg>
+            );
+        case 'learn':
+            // An open book: Local knowledge waiting to be checked (slice K4).
+            return (
+                <svg className={cls} fill="none" viewBox="0 0 24 24" strokeWidth={1.75} stroke="currentColor" aria-hidden="true" data-kind="learn">
+                    <path strokeLinecap="round" strokeLinejoin="round" d="M12 6.042A8.967 8.967 0 0 0 6 3.75c-1.052 0-2.062.18-3 .512v14.25A8.987 8.987 0 0 1 6 18c2.305 0 4.408.867 6 2.292m0-14.25a8.966 8.966 0 0 1 6-2.292c1.052 0 2.062.18 3 .512v14.25A8.987 8.987 0 0 0 18 18a8.967 8.967 0 0 0-6 2.292m0-14.25v14.25" />
+                </svg>
+            );
+        case 'bill':
+            // A receipt: a bill waiting on the member (DESIGN-getting-paid-fable §4.4), as the phone's receipt-text icon.
+            return (
+                <svg className={cls} fill="none" viewBox="0 0 24 24" strokeWidth={1.75} stroke="currentColor" aria-hidden="true" data-kind="bill">
+                    <path strokeLinecap="round" strokeLinejoin="round" d="M9 8h6m-6 4h6m-6 4h3M6 3h12v18l-2-1.5-2 1.5-2-1.5-2 1.5-2-1.5L6 21V3Z" />
                 </svg>
             );
         default:
@@ -142,6 +238,9 @@ export function NeedsYouIcons({
     variant?: 'header' | 'sidebar';
 }) {
     const [entries, setEntries] = useState<NeedsItem[]>([]);
+    const [notices, setNotices] = useState<BellNotice[]>([]);
+    // A yes from a community this member asked from here (global yes Y3, lib/yes-bell.ts): made by this app, never the node's.
+    const [yeses, setYeses] = useState<YesRow[]>([]);
     const [sheet, setSheet] = useState(false);
     // The header's slot: the element (a callback ref, so the effects below measure whichever is mounted), its width as laid
     // out (null until measured: with no ResizeObserver, as in jsdom, everything is drawn), and on the map how far it may
@@ -164,8 +263,11 @@ export function NeedsYouIcons({
 
     // Filter out 'admin' (which requires phone unlock and has no web equivalent)
     const filterAndSort = useCallback((items: NeedsItem[]) => {
-        const supported = items.filter(i => (i.kind as string) !== 'admin');
-        const rank = (k: NeedsYouKind) => NEEDS_YOU_PRIORITY.indexOf(k);
+        // The node writes a line in English; the two this app can say itself are said in the member's language.
+        const supported = items.filter(i => (i.kind as string) !== 'admin')
+            .map(i => (i.kind === 'ask' ? { ...i, label: capitalFirst(inviteAskNeedsLine(i.count)) }
+                : i.kind === 'learn' ? { ...i, label: knowledgeToCheckLine(i.count) } : i));
+        const rank = (k: WebNeedsKind) => WEB_NEEDS_PRIORITY.indexOf(k);
         return [...supported].sort((a, b) => rank(a.kind) - rank(b.kind));
     }, []);
 
@@ -205,6 +307,58 @@ export function NeedsYouIcons({
         }
     }, [filterAndSort, isHidden]);
 
+    // The bell's list: read when the app opens, when a notice is kept or a chat is read, with the needs' own gated reads
+    // (a reconnect's sync among them), on the way back to the tab, and on the safety poll. A read under way is the read;
+    // never on the copy that is not on screen.
+    const bellBusy = useRef(false);
+    const refreshBell = useCallback(async () => {
+        const pk = identityRef.current;
+        if (!pk || bellBusy.current || isHidden()) return;
+        bellBusy.current = true;
+        try {
+            const list = await api.getBellNotices();
+            if (identityRef.current === pk) setNotices(list);
+        } catch {
+            // A node from before the bell answers 404, a dropped network nothing: keep what was drawn
+        } finally {
+            bellBusy.current = false;
+        }
+    }, [isHidden]);
+
+    useEffect(() => {
+        if (!identityPubkey) {
+            setNotices([]);
+            return;
+        }
+        // The first read is the gate's first (below), with the needs'.
+        let settle: ReturnType<typeof setTimeout> | null = null;
+        const onBell = (e: Event) => {
+            const event = (e as CustomEvent<{ type?: unknown; ids?: unknown }>).detail ?? {};
+            if (event.type === BELL_EVENTS.seen && Array.isArray(event.ids)) {
+                setNotices(list => withoutBellNotices(list, event.ids as unknown[]));
+                return;
+            }
+            if (settle) clearTimeout(settle);
+            settle = setTimeout(refreshBell, BELL_SETTLE_MS);
+        };
+        if (typeof window !== 'undefined') window.addEventListener(BELL_PAGE_EVENT, onBell);
+        const unsubRead = onConversationRead(() => { refreshBell(); });
+        const visible = () => typeof document === 'undefined' || document.visibilityState === 'visible';
+        const poll = setInterval(() => { if (visible()) refreshBell(); }, SAFETY_POLL_MS);
+        const onBack = () => { if (visible()) refreshBell(); };
+        if (typeof document !== 'undefined') document.addEventListener('visibilitychange', onBack);
+        const wide = typeof window !== 'undefined' ? window.matchMedia?.('(min-width: 768px)') : undefined;
+        wide?.addEventListener?.('change', onBack);
+        return () => {
+            if (settle) clearTimeout(settle);
+            if (typeof window !== 'undefined') window.removeEventListener(BELL_PAGE_EVENT, onBell);
+            unsubRead();
+            clearInterval(poll);
+            if (typeof document !== 'undefined') document.removeEventListener('visibilitychange', onBack);
+            wide?.removeEventListener?.('change', onBack);
+        };
+    }, [identityPubkey, refreshBell]);
+
     // Load initial data and subscribe to Home reads and refresh gate
     useEffect(() => {
         if (!identityPubkey) {
@@ -221,6 +375,7 @@ export function NeedsYouIcons({
 
         const g = createRefreshGate(NODE_MIN_GAP_MS, () => {
             refresh();
+            refreshBell();
         });
         gate.current = g;
 
@@ -240,7 +395,7 @@ export function NeedsYouIcons({
             if (gate.current === g) gate.current = null;
             unsubscribe();
         };
-    }, [identityPubkey, filterAndSort, refresh]);
+    }, [identityPubkey, filterAndSort, refresh, refreshBell]);
 
     // Each tab change requests a refresh through the gate (copying phone's refresh rule)
     useEffect(() => {
@@ -285,13 +440,15 @@ export function NeedsYouIcons({
         const wide = typeof window !== 'undefined' ? window.matchMedia?.('(min-width: 768px)') : undefined;
         wide?.addEventListener?.('change', poke);
 
+        // `chats`: a run asked for only by new listings by someone else leaves this out (lib/sync-coordinator SyncScope). Nothing
+        // in "your groups" or this row changes with one, and Home's own read of it is what the row draws from while fresh.
         const unsubSync = onSyncActivity((data?: unknown) => {
             if (isOwnInviteChange(data, identityPubkey)) {
                 forgetHomeForHeader();
             }
             if (settleTimer) clearTimeout(settleTimer);
             settleTimer = setTimeout(poke, WS_SETTLE_MS);
-        });
+        }, { chats: true });
 
         const unsubRead = onConversationRead(() => {
             forgetHomeForHeader();
@@ -362,133 +519,123 @@ export function NeedsYouIcons({
         };
     }, [slot, besideLogo]);
 
+    // The yeses this app made rows for (global yes Y3): read again whenever one is kept or seen.
+    useEffect(() => {
+        const read = () => setYeses(identityPubkey ? unseenYeses(identityPubkey) : []);
+        read();
+        window.addEventListener(YES_BELL_EVENT, read);
+        return () => window.removeEventListener(YES_BELL_EVENT, read);
+    }, [identityPubkey]);
     if (!identityPubkey) return null;
 
     const isSidebar = variant === 'sidebar';
     // A tap on a need: that need is about to change, so Home's copy of it no longer stands in.
-    const go = (target: NeedsTarget) => {
+    const go = (target: NeedsTarget, kind?: NeedsItem['kind']) => {
         forgetHomeForHeader();
-        goToWebNeedsTarget(target, onNavigate);
+        goToWebNeedsTarget(target, onNavigate, kind);
     };
+    // "Open" on a notice read in full: to its thing first, and then off the bell (and on the node, which tells the member's
+    // other apps).
+    const openNotice = (n: BellNotice) => {
+        goToNoticeTarget(n.kind, n.data, onNavigate);
+        setNotices(list => withoutBellNotices(list, [n.id]));
+        api.markBellNoticesSeen([n.id]).catch(() => { refreshBell(); });
+    };
+    // A notice's ✕, and "Clear" in the full view: the same mark, and it opens nothing. A failed mark reads the list again, so
+    // the row comes back.
+    const clearNotice = (n: BellNotice) => {
+        setNotices(list => withoutBellNotices(list, [n.id]));
+        api.markBellNoticesSeen([n.id]).catch(() => { refreshBell(); });
+    };
+    // "Clear all": every notice (never "Needs you": those are the `entries`, which leave when they are done), in one request.
+    const clearAll = () => {
+        yeses.forEach(seeYes);
+        // Only the app's own yes rows: nothing for the node to clear.
+        if (notices.length === 0) return;
+        setNotices([]);
+        api.clearAllBellNotices().catch(() => { refreshBell(); });
+    };
+    // A yes's row tapped (Home, on its row) or cleared: seen, as the banner's Join marks it.
+    const seeYes = (y: YesRow) => { if (identityPubkey) markYesSeen(identityPubkey, yesMark(y.url, y.invite)); };
+    const unseen = notices.length + yeses.length;
+    // The payee's line of a short standing deal is listed, not counted (core needsYouCounts).
+    const counted = entries.filter((e) => e.kind === 'learn' || needsYouCounts(e as { kind: NeedsYouKind; accent: boolean })).length;
+    const label = bellLabel(unseen, counted);
+    const bell = (small: boolean) => (
+        <button
+            type="button"
+            onClick={() => setSheet(true)}
+            aria-label={label}
+            title={label}
+            aria-haspopup="dialog"
+            data-testid={isSidebar ? 'sidebar-bell' : 'header-bell'}
+            data-unseen={unseen}
+            className={`relative flex items-center justify-center p-0 border-0 bg-transparent cursor-pointer transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-bp-gold-fill shrink-0 h-[44px] min-h-[44px] ${
+                isSidebar
+                    ? 'rounded-lg text-text-secondary hover:bg-nature-200/60 dark:hover:bg-nature-800/60'
+                    : 'rounded-full focus-visible:ring-inset text-white hover:bg-white/15'
+            }`}
+            style={{ width: `${small ? SMALL_BELL_PX : HEADER_ALERT_SLOT_PX}px`, height: '44px' }}
+        >
+            <BellSvg shadow={!isSidebar} small={small} />
+            {unseen > 0 ? (
+                <span
+                    data-testid="bell-count"
+                    className={`absolute ${small ? 'top-1 right-0' : 'top-1.5 right-0.5'} min-w-[18px] h-[18px] px-1 rounded-full text-[10px] font-black flex items-center justify-center leading-none pointer-events-none bg-bp-danger-fill text-bp-danger-on`}
+                >
+                    {bellBadge(unseen)}
+                </span>
+            ) : counted > 0 ? (
+                <span
+                    data-testid="bell-dot"
+                    className={`absolute top-2.5 ${small ? 'right-0' : 'right-2'} w-[9px] h-[9px] rounded-full pointer-events-none ${isSidebar ? 'bg-bp-gold-fill' : 'bg-amber-300'}`}
+                />
+            ) : null}
+        </button>
+    );
     const sheetEl = sheet && (
         <NeedsSheet
+            yeses={yeses}
+            onPickYes={(y) => { seeYes(y); landOnKnockRow(y.url); }}
+            onClearYes={seeYes}
             entries={entries}
+            notices={notices}
             onClose={() => setSheet(false)}
             onPick={go}
+            canOpenNotices={!!onNavigate}
+            onOpenNotice={openNotice}
+            onClearNotice={clearNotice}
+            onClearAll={clearAll}
         />
     );
 
-    const needButton = (entry: NeedsItem) => {
-        const k = entry.kind;
-        const isAccent = entry.accent;
-        const iconColor = isSidebar
-            ? (isAccent ? 'text-bp-ink-warning' : 'text-text-secondary')
-            : (isAccent ? 'text-amber-300' : 'text-white');
-        return (
-            <button
-                key={k}
-                onClick={() => go(entry.target)}
-                aria-label={entry.label}
-                title={entry.label}
-                data-testid={`header-needs-${k}`}
-                data-kind={k}
-                className={`relative flex items-center justify-center p-0 border-0 bg-transparent cursor-pointer transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-bp-gold-fill shrink-0 h-[44px] min-h-[44px] ${iconColor} ${
-                    isSidebar
-                        ? 'rounded-lg hover:bg-nature-200/60 dark:hover:bg-nature-800/60'
-                        : 'rounded-full focus-visible:ring-inset hover:bg-white/15'
-                }`}
-                style={{ width: `${HEADER_ALERT_SLOT_PX}px`, height: '44px' }}
-            >
-                <NeedSvg kind={k} shadow={!isSidebar} />
-                {entry.count > 1 && (
-                    <span
-                        className={`absolute top-2 right-1.5 min-w-[15px] h-[15px] px-1 rounded-full text-[9px] font-black flex items-center justify-center leading-none pointer-events-none ${
-                            // The side bar is light in light mode: its badge takes the gold role tokens (as the header pill), never white.
-                            isSidebar ? 'bg-bp-gold-fill text-bp-gold-on' : isAccent ? 'bg-amber-300 text-stone-900' : 'bg-white/90 text-stone-900'
-                        }`}
-                    >
-                        {entry.count > 9 ? '9+' : entry.count}
-                    </span>
-                )}
-            </button>
-        );
-    };
-
     if (isSidebar) {
-        if (entries.length === 0) return null;
         return (
-            <div data-testid="sidebar-needs-row" className="flex flex-wrap items-center justify-end">
-                {needsYouRowOrder({ shown: entries, hidden: 0 }).map(k => {
-                    const entry = entries.find(e => e.kind === k);
-                    return entry ? needButton(entry) : null;
-                })}
-            </div>
+            <>
+                <div data-testid="sidebar-needs-row" className="flex flex-wrap items-center justify-end">
+                    {bell(false)}
+                </div>
+                {sheetEl}
+            </>
         );
     }
 
     const room = slotWidth ?? Infinity;
-    const fit = fitNeedsYou(entries, room, HEADER_ALERT_SLOT_PX);
-    const byKind = new Map(fit.shown.map(e => [e.kind, e]));
-    const countChip = entries.length > 0 && fit.shown.length === 0 && fit.hidden === 0 && room >= COUNT_CHIP_PX;
-    const hasAccent = entries.some(e => e.accent);
-
-    let drawn: ReactNode = null;
-    if (countChip) {
-        const label = allNeedsLabel(entries.length);
-        drawn = (
-            <button
-                onClick={() => setSheet(true)}
-                aria-label={label}
-                title={label}
-                data-testid="header-needs-chip"
-                className="relative flex items-center justify-center p-0 border-0 bg-transparent cursor-pointer rounded-full transition-colors hover:bg-white/15 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-bp-gold-fill shrink-0 h-[44px] min-h-[44px]"
-                style={{ width: `${COUNT_CHIP_PX}px`, height: '44px' }}
-            >
-                <span
-                    className={`min-w-[20px] h-[20px] px-1 rounded-full text-[11px] font-black flex items-center justify-center leading-none ${
-                        hasAccent ? 'bg-amber-300 text-stone-900' : 'bg-white/90 text-stone-900'
-                    }`}
-                >
-                    {entries.length > 9 ? '9+' : entries.length}
-                </span>
-            </button>
-        );
-    } else if (fit.shown.length > 0 || fit.hidden > 0) {
-        drawn = needsYouRowOrder(fit).map(k => {
-            if (k === 'more') {
-                // With icons beside it, "•••" is the rest; alone, it is all of them.
-                const label = fit.shown.length > 0 ? moreLabel(fit.hidden) : allNeedsLabel(entries.length);
-                return (
-                    <button
-                        key="more"
-                        onClick={() => setSheet(true)}
-                        aria-label={label}
-                        title={label}
-                        data-testid="header-needs-more"
-                        className="relative flex items-center justify-center p-0 border-0 bg-transparent cursor-pointer transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-bp-gold-fill shrink-0 h-[44px] min-h-[44px] rounded-full text-white hover:bg-white/15"
-                        style={{ width: `${HEADER_ALERT_SLOT_PX}px`, height: '44px' }}
-                    >
-                        <NeedSvg kind="more" shadow />
-                    </button>
-                );
-            }
-            const entry = byKind.get(k);
-            return entry ? needButton(entry) : null;
-        });
-    }
+    // Half a pixel either way: the row lays out in fractions (a 43.8 px slot has room for the 44 px bell's drawing).
+    const drawn = room >= HEADER_ALERT_SLOT_PX - 0.5 ? bell(false) : room >= SMALL_BELL_PX - 0.5 ? bell(true) : null;
 
     return (
         <>
-            {/* The slot: a slot per kind wide at most, shrinking to nothing before the title gives way (HeaderTitle), and on
-                the map no further than the logo. 44 px tall for the targets, 38 px in the row (as the pill's). From 768 px
-                none: the side bar has the icons there (SidebarStatus), and the header row, though its md:hidden loses to
-                its own inline display and it still shows beside the side bar, mustn't draw them a second time. */}
+            {/* The slot: the bell's 44 px at most, shrinking to nothing before the title gives way (HeaderTitle), and on the
+                map no further than the logo. 44 px tall for the target, 38 px in the row (as the pill's). From 768 px none:
+                the side bar has the bell there (SidebarStatus), and the header row, though its md:hidden loses to its own
+                inline display and it still shows beside the side bar, mustn't draw it a second time. */}
             <div
                 ref={setSlot}
                 data-needs-slot
                 className="flex items-center justify-end md:hidden"
                 style={{
-                    flex: `0 1 ${entries.length * HEADER_ALERT_SLOT_PX}px`,
+                    flex: `0 1 ${HEADER_ALERT_SLOT_PX}px`,
                     minWidth: 0,
                     maxWidth: logoRoom !== undefined ? `${logoRoom}px` : undefined,
                     height: '44px',
@@ -509,15 +656,60 @@ export function NeedsYouIcons({
 
 function NeedsSheet({
     entries,
+    notices,
     onClose,
     onPick,
+    canOpenNotices,
+    onOpenNotice,
+    onClearNotice,
+    onClearAll,
+    yeses = [],
+    onPickYes,
+    onClearYes,
 }: {
+    /** The yeses this app made rows for (global yes Y3): a tap lands on Home's row; ✕ marks it seen. */
+    yeses?: YesRow[];
+    onPickYes?: (yes: YesRow) => void;
+    onClearYes?: (yes: YesRow) => void;
     entries: NeedsItem[];
+    notices: BellNotice[];
     onClose: () => void;
-    onPick: (target: NeedsTarget) => void;
+    onPick: (target: NeedsTarget, kind: NeedsItem['kind']) => void;
+    /** Whether the page can take a notice to its thing (an `onNavigate` was given): "Open" is offered only then. */
+    canOpenNotices: boolean;
+    onOpenNotice: (notice: BellNotice) => void;
+    onClearNotice: (notice: BellNotice) => void;
+    onClearAll: () => void;
 }) {
     const dialogRef = useRef<HTMLDivElement | null>(null);
-    useDialogFocus(dialogRef, onClose);
+    // The notice being read in full (its id): reading marks nothing, and the sheet always opens on the list. Marked elsewhere
+    // meanwhile (the node's word), it is no longer in `notices` and the sheet is the list again.
+    const [readingId, setReadingId] = useState<string | null>(null);
+    const reading = readingId ? notices.find(n => n.id === readingId) ?? null : null;
+    // Gone from the list (marked elsewhere): forget it, so a later read of the list that returns it shows the row, not its full view.
+    useEffect(() => { if (readingId && !reading) setReadingId(null); }, [readingId, reading]);
+    // Escape in the full view is Back; on the list it closes the sheet.
+    useDialogFocus(dialogRef, () => { if (reading) setReadingId(null); else onClose(); });
+    const readTitleRef = useRef<HTMLHeadingElement | null>(null);
+    const lastRead = useRef<string | null>(null);
+    // Focus follows the view: into the notice's title on the way in, back to its row (or the sheet's title) on the way out.
+    useEffect(() => {
+        if (reading) {
+            lastRead.current = reading.id;
+            readTitleRef.current?.focus();
+            return;
+        }
+        const id = lastRead.current;
+        lastRead.current = null;
+        if (!id) return;
+        const row = Array.from(dialogRef.current?.querySelectorAll<HTMLElement>('[data-testid="bell-notice"]') ?? []).find(el => el.dataset.noticeId === id);
+        (row ?? dialogRef.current?.querySelector<HTMLElement>('#needs-sheet-title'))?.focus();
+    }, [reading?.id]);
+    const now = Date.now();
+    const clearWords = bellClearWords();
+    const readWords = bellReadWords();
+    // A cleared row takes the button with it: keep the keyboard inside the sheet, on its title.
+    const focusSheetTitle = () => { dialogRef.current?.querySelector<HTMLElement>('#needs-sheet-title')?.focus(); };
 
     return (
         <div
@@ -530,7 +722,7 @@ function NeedsSheet({
                 role="dialog"
                 aria-modal="true"
                 aria-labelledby="needs-sheet-title"
-                className="w-full max-w-sm bg-surface-card rounded-2xl shadow-xl overflow-hidden border border-border-secondary p-3 animate-fade-in"
+                className="w-full max-w-sm bg-bg-card rounded-2xl shadow-xl overflow-hidden border border-border-secondary p-3 animate-fade-in"
                 onClick={e => e.stopPropagation()}
                 data-testid="needs-sheet"
             >
@@ -540,7 +732,7 @@ function NeedsSheet({
                         tabIndex={-1}
                         className="text-xs font-bold uppercase tracking-wider text-text-secondary outline-none"
                     >
-                        {t('Needs you')}
+                        {t('Notifications')}
                     </h2>
                     <button
                         type="button"
@@ -553,30 +745,188 @@ function NeedsSheet({
                         </svg>
                     </button>
                 </div>
-                <div className="py-1 max-h-[60vh] overflow-y-auto">
-                    {entries.map((e) => (
+                {reading ? (
+                    <div data-testid="bell-read" className="py-1">
                         <button
-                            key={e.kind}
                             type="button"
-                            onClick={() => {
-                                onClose();
-                                onPick(e.target);
-                            }}
-                            aria-label={e.label}
-                            className="w-full flex items-center gap-3 py-2.5 px-2 rounded-lg hover:bg-surface-subtle text-left transition-colors cursor-pointer min-h-[44px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-bp-gold-fill"
+                            onClick={() => setReadingId(null)}
+                            data-testid="bell-read-back"
+                            className="flex items-center gap-1 min-h-[44px] pl-1 pr-3 rounded-lg text-sm font-semibold text-bp-ink-accent dark:text-bp-chip-quiet-ink hover:bg-bg-hover transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-bp-gold-fill"
                         >
-                            <span className={e.accent ? 'text-bp-ink-warning' : 'text-text-secondary'}>
-                                <NeedSvg kind={e.kind} />
-                            </span>
-                            <span className={`flex-1 text-sm text-text-heading ${e.accent ? 'font-bold' : 'font-medium'} line-clamp-2`}>
-                                {e.label}
-                            </span>
-                            <svg className="w-4 h-4 text-text-muted shrink-0" fill="none" viewBox="0 0 24 24" strokeWidth={2} stroke="currentColor">
-                                <path strokeLinecap="round" strokeLinejoin="round" d="m8.25 4.5 7.5 7.5-7.5 7.5" />
+                            <svg className="w-5 h-5 shrink-0" fill="none" viewBox="0 0 24 24" strokeWidth={2} stroke="currentColor" aria-hidden="true">
+                                <path strokeLinecap="round" strokeLinejoin="round" d="M15.75 19.5 8.25 12l7.5-7.5" />
                             </svg>
+                            {readWords.back}
                         </button>
+                        {/* The whole notice: nothing is cut to a number of lines, and a long one scrolls here while the buttons stay in view. */}
+                        <div className="max-h-[45vh] overflow-y-auto px-2 py-1">
+                            <h3
+                                ref={readTitleRef}
+                                tabIndex={-1}
+                                data-testid="bell-read-title"
+                                className="text-base font-bold text-text-primary break-words whitespace-pre-wrap outline-none"
+                            >
+                                {reading.title || reading.body}
+                            </h3>
+                            {reading.title && reading.body && (
+                                <p data-testid="bell-read-body" className="mt-2 text-sm text-text-primary break-words whitespace-pre-wrap">{reading.body}</p>
+                            )}
+                            <p className="mt-2 text-xs text-text-secondary">{timeAgo(Math.max(0, now - reading.sentAt * 1000))}</p>
+                        </div>
+                        <div className="flex flex-wrap justify-end gap-2 px-2 pt-2">
+                            <button
+                                type="button"
+                                onClick={() => {
+                                    onClearNotice(reading);
+                                    focusSheetTitle();
+                                }}
+                                aria-label={clearWords.one}
+                                data-testid="bell-read-clear"
+                                className="min-h-[44px] px-5 rounded-xl border border-border-secondary bg-transparent text-sm font-bold text-text-primary hover:bg-bg-hover transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-bp-gold-fill"
+                            >
+                                {readWords.clear}
+                            </button>
+                            {canOpenNotices && noticeHasDestination(reading.kind, reading.data) && (
+                                <button
+                                    type="button"
+                                    onClick={() => {
+                                        onClose();
+                                        onOpenNotice(reading);
+                                    }}
+                                    data-testid="bell-read-open"
+                                    className="min-h-[44px] px-5 rounded-xl border-0 bg-bp-commit-fill hover:bg-bp-commit-hover text-bp-commit-on text-sm font-bold cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-bp-gold-fill"
+                                >
+                                    {readWords.open}
+                                </button>
+                            )}
+                        </div>
+                    </div>
+                ) : (
+                <div className="py-1 max-h-[65vh] overflow-y-auto">
+                    {entries.length > 0 && (
+                        <div data-testid="needs-sheet-needs" className="pb-1 mb-1 border-b border-border-secondary">
+                            <h3 className="px-2 pt-2 pb-1 text-[11px] font-bold uppercase tracking-wider text-text-muted">{t('Needs you')}</h3>
+                            {entries.map((e) => (
+                                <button
+                                    key={e.kind}
+                                    type="button"
+                                    onClick={() => {
+                                        onClose();
+                                        onPick(e.target, e.kind);
+                                    }}
+                                    aria-label={e.label}
+                                    data-testid={`header-needs-${e.kind}`}
+                                    data-kind={e.kind}
+                                    className="w-full flex items-center gap-3 py-2.5 px-2 rounded-lg hover:bg-bg-hover text-left transition-colors cursor-pointer min-h-[44px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-bp-gold-fill"
+                                >
+                                    <span className={e.accent ? 'text-bp-ink-warning' : 'text-text-secondary'}>
+                                        <NeedSvg kind={e.kind} />
+                                    </span>
+                                    <span className={`flex-1 min-w-0 text-sm text-text-primary ${e.accent ? 'font-bold' : 'font-medium'} line-clamp-2`}>
+                                        {e.label}
+                                    </span>
+                                    {e.count > 1 && (
+                                        <span className="shrink-0 min-w-[20px] h-[20px] px-1 rounded-full text-[11px] font-black flex items-center justify-center leading-none bg-bp-gold-fill text-bp-gold-on">
+                                            {e.count > 9 ? '9+' : e.count}
+                                        </span>
+                                    )}
+                                    <svg className="w-4 h-4 text-text-muted shrink-0" fill="none" viewBox="0 0 24 24" strokeWidth={2} stroke="currentColor">
+                                        <path strokeLinecap="round" strokeLinejoin="round" d="m8.25 4.5 7.5 7.5-7.5 7.5" />
+                                    </svg>
+                                </button>
+                            ))}
+                        </div>
+                    )}
+                    {notices.length === 0 && entries.length === 0 && yeses.length === 0 && (
+                        <p data-testid="needs-sheet-empty" className="px-2 py-4 text-sm text-text-secondary text-center">{t('Nothing new.')}</p>
+                    )}
+                    {(notices.length > 0 || yeses.length > 0) && (
+                        <div className="flex justify-end">
+                            <button
+                                type="button"
+                                onClick={() => {
+                                    onClearAll();
+                                    focusSheetTitle();
+                                }}
+                                data-testid="bell-clear-all"
+                                className="min-h-[44px] px-3 rounded-lg text-sm font-semibold text-bp-ink-accent dark:text-bp-chip-quiet-ink hover:bg-bg-hover transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-bp-gold-fill"
+                            >
+                                {clearWords.all}
+                            </button>
+                        </div>
+                    )}
+                    {yeses.map((y) => (
+                        <div key={`${y.url} ${y.invite}`} data-testid="bell-yes-row" className="flex items-start gap-1">
+                            <button
+                                type="button"
+                                onClick={() => {
+                                    onClose();
+                                    onPickYes?.(y);
+                                }}
+                                data-testid="bell-yes"
+                                data-url={y.url}
+                                className="flex-1 min-w-0 flex items-start gap-3 py-2.5 px-2 rounded-lg hover:bg-bg-hover text-left transition-colors cursor-pointer min-h-[48px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-bp-gold-fill"
+                            >
+                                <span className="mt-1.5 w-2 h-2 rounded-full shrink-0 bg-bp-danger-fill" aria-hidden="true" />
+                                <span className="flex-1 min-w-0">
+                                    <span dir="auto" className="block text-sm font-bold text-text-primary line-clamp-2 break-words">{t('🎉 {name} said yes.', { name: y.name })}</span>
+                                    <span className="block text-xs text-text-secondary">{timeAgo(Math.max(0, now - y.at))}</span>
+                                </span>
+                            </button>
+                            <button
+                                type="button"
+                                onClick={() => {
+                                    onClearYes?.(y);
+                                    focusSheetTitle();
+                                }}
+                                aria-label={clearWords.one}
+                                title={clearWords.one}
+                                data-testid="bell-yes-clear"
+                                className="shrink-0 w-11 h-11 min-w-[44px] min-h-[44px] flex items-center justify-center rounded-full text-text-muted hover:text-text-primary hover:bg-bg-hover cursor-pointer transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-bp-gold-fill"
+                            >
+                                <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" strokeWidth={2} stroke="currentColor" aria-hidden="true">
+                                    <path strokeLinecap="round" strokeLinejoin="round" d="M6 18 18 6M6 6l12 12" />
+                                </svg>
+                            </button>
+                        </div>
                     ))}
+                    {notices.map((n) => (
+                        <div key={n.id} data-testid="bell-notice-row" className="flex items-start gap-1">
+                            <button
+                                type="button"
+                                onClick={() => setReadingId(n.id)}
+                                data-testid="bell-notice"
+                                data-notice-id={n.id}
+                                className="flex-1 min-w-0 flex items-start gap-3 py-2.5 px-2 rounded-lg hover:bg-bg-hover text-left transition-colors cursor-pointer min-h-[48px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-bp-gold-fill"
+                            >
+                                <span className="mt-1.5 w-2 h-2 rounded-full shrink-0 bg-bp-danger-fill" aria-hidden="true" />
+                                <span className="flex-1 min-w-0">
+                                    <span className="block text-sm font-bold text-text-primary line-clamp-2 break-words">{n.title || n.body}</span>
+                                    {n.title && n.body && <span className="block text-sm text-text-primary line-clamp-3 break-words">{n.body}</span>}
+                                    <span className="block text-xs text-text-secondary">{timeAgo(Math.max(0, now - n.sentAt * 1000))}</span>
+                                </span>
+                            </button>
+                            <button
+                                type="button"
+                                onClick={() => {
+                                    onClearNotice(n);
+                                    focusSheetTitle();
+                                }}
+                                aria-label={clearWords.one}
+                                title={clearWords.one}
+                                data-testid="bell-notice-clear"
+                                data-notice-id={n.id}
+                                className="shrink-0 w-11 h-11 min-w-[44px] min-h-[44px] flex items-center justify-center rounded-full text-text-muted hover:text-text-primary hover:bg-bg-hover cursor-pointer transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-bp-gold-fill"
+                            >
+                                <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" strokeWidth={2} stroke="currentColor" aria-hidden="true">
+                                    <path strokeLinecap="round" strokeLinejoin="round" d="M6 18 18 6M6 6l12 12" />
+                                </svg>
+                            </button>
+                        </div>
+                    ))}
+                    <p data-testid="needs-sheet-lifetime" className="px-2 pt-2 pb-1 text-xs text-text-muted text-center">{t('Older notices are gone after 7 days.')}</p>
                 </div>
+                )}
             </div>
         </div>
     );

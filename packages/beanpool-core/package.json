@@ -1,6 +1,6 @@
 {
   "name": "@beanpool/core",
-  "version": "1.2.32",
+  "version": "1.4.9",
   "type": "module",
   "main": "dist/index.js",
   "types": "dist/index.d.ts",
@@ -14,6 +14,11 @@
       "types": "./dist/brand-colours.d.ts",
       "import": "./dist/brand-colours.js",
       "default": "./dist/brand-colours.js"
+    },
+    "./qr-matrix": {
+      "types": "./dist/qr-matrix.d.ts",
+      "import": "./dist/qr-matrix.js",
+      "default": "./dist/qr-matrix.js"
     },
     "./ed25519-key": {
       "types": "./dist/ed25519-key.d.ts",
@@ -40,6 +45,16 @@
       "import": "./dist/dm-line-vectors.js",
       "default": "./dist/dm-line-vectors.js"
     },
+    "./contacts-vectors": {
+      "types": "./dist/contacts-vectors.d.ts",
+      "import": "./dist/contacts-vectors.js",
+      "default": "./dist/contacts-vectors.js"
+    },
+    "./photo-focus-vectors": {
+      "types": "./dist/photo-focus-vectors.d.ts",
+      "import": "./dist/photo-focus-vectors.js",
+      "default": "./dist/photo-focus-vectors.js"
+    },
     "./door-work": {
       "types": "./dist/door-work.d.ts",
       "import": "./dist/door-work.js",
@@ -54,6 +69,16 @@
       "types": "./dist/group-line-vectors.d.ts",
       "import": "./dist/group-line-vectors.js",
       "default": "./dist/group-line-vectors.js"
+    },
+    "./voice-vectors": {
+      "types": "./dist/voice-vectors.d.ts",
+      "import": "./dist/voice-vectors.js",
+      "default": "./dist/voice-vectors.js"
+    },
+    "./forum-vectors": {
+      "types": "./dist/forum-vectors.d.ts",
+      "import": "./dist/forum-vectors.js",
+      "default": "./dist/forum-vectors.js"
     },
     "./words-check": {
       "types": "./dist/words-check.d.ts",
@@ -70,7 +95,8 @@
       "import": "./dist/words-dates/*.js",
       "default": "./dist/words-dates/*.js"
     },
-    "./words/*.json": "./words/*.json"
+    "./words/*.json": "./words/*.json",
+    "./vectors/*.json": "./vectors/*.json"
   },
   "scripts": {
     "build": "tsc",
@@ -92,6 +118,7 @@
     "@noble/hashes": "^2.0.1",
     "buffer": "^6.0.3",
     "crypto-js": "^4.2.0",
+    "qrcode": "1.5.4",
     "shamir-secret-sharing": "^0.0.4",
     "uint8arrays": "^5.1.0"
   }

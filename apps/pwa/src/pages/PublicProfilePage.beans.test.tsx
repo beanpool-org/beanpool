@@ -3,7 +3,7 @@
  * show no price. Before, every row read "OFFER 0 🫘" under the line that says Beans are earned in a local community
  * (global previews audit, item 1, B10-profile-other-320.png). On a local node the price stays.
  */
-import { render, screen, waitFor } from '@testing-library/react';
+import { cleanup, render, screen, waitFor } from '@testing-library/react';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import type { FeatureMode } from '@beanpool/core';
 import { PublicProfilePage } from './PublicProfilePage';
@@ -17,7 +17,7 @@ vi.mock('../lib/features', async (importOriginal) => ({
     useFeatureMode: vi.fn(() => beansMode),
 }));
 // The node's /api/community/info, read once per page load: a local node unless a test says otherwise.
-const LOCAL_INFO = { memberCount: 3, postCount: 0, transactionCount: 0, commonsBalance: 0, profile: 'local', features: {} };
+const LOCAL_INFO = { memberCount: 3, postCount: 0, transactionCount: 0, commonsBalance_c: 0, profile: 'local', features: {} };
 vi.mock('../lib/visitor-lobby-gate', () => ({ communityInfoOnce: vi.fn(async () => LOCAL_INFO) }));
 vi.mock('../lib/avatar', () => ({ resolveAvatarUrl: vi.fn((url) => url) }));
 vi.mock('../components/ImageLightbox', () => ({ ImageLightbox: () => null }));
@@ -26,18 +26,18 @@ vi.mock('../components/ArchetypeQuizModal', () => ({ ArchetypeQuizModal: () => n
 vi.mock('../components/ChannelChips', () => ({ ChannelChips: () => null }));
 vi.mock('../lib/blocklist', () => ({
     isUserBlocked: vi.fn(() => false), blockUser: vi.fn(), unblockUser: vi.fn(),
-    onBlocklistUpdated: vi.fn(() => () => {}), getBlocklistFullNote: vi.fn(() => null),
+    onBlocklistUpdated: vi.fn(() => () => {}),
 }));
 
 const listing = {
-    id: 'p1', type: 'offer', category: 'food', title: 'Pottery lessons on Sundays', description: '', credits: 20,
+    id: 'p1', type: 'offer', category: 'food', title: 'Pottery lessons on Sundays', description: '', price_c: 2000,
     priceType: 'fixed', authorPublicKey: 'kofi-pubkey', authorCallsign: 'Kofi', active: true, status: 'active',
     createdAt: '2026-10-01T00:00:00.000Z',
 };
 vi.mock('../lib/api', () => ({
     getMemberProfile: vi.fn(async () => ({
-        publicKey: 'kofi-pubkey', callsign: 'Kofi', avatar: null, bio: '', role: 'member', elderVouchedBy: null,
-        stats: { totalVouchesGiven: 0, ratingsReceivedCount: 0, averageRating: 0, vouchesReceivedCount: 0 },
+        publicKey: 'kofi-pubkey', callsign: 'Kofi', avatar: null, bio: '', role: 'member',
+        stats: { ratingsReceivedCount: 0, averageRating: 0 },
     })),
     updateMemberProfile: vi.fn(),
     getMemberRatings: vi.fn(async () => []),
@@ -46,8 +46,10 @@ vi.mock('../lib/api', () => ({
     getRatingsGiven: vi.fn(async () => ({ ratings: [] })),
     getFriends: vi.fn(async () => []),
     submitRating: vi.fn(),
-    vouchMemberApi: vi.fn(),
     getPublicChannels: vi.fn(async () => ({ channels: [] })),
+    getMyVouching: vi.fn(async () => null),
+    // The profile's inviter card (I3) reads the trust profile; none here, so no card.
+    getTrustProfile: vi.fn(async () => null),
 }));
 
 const me: BeanPoolIdentity = { publicKey: 'my-pubkey', privateKey: 'k', callsign: 'Alice', createdAt: '2026-01-01T00:00:00.000Z' };
@@ -108,7 +110,7 @@ describe('a profile reads nothing of the reader\'s where Beans are in preview (g
         expect(getBalance).not.toHaveBeenCalled();
     });
 
-    it('global (previews), another member\'s profile: my balance (the vouch button\'s) is never asked', async () => {
+    it('global (previews), another member\'s profile: my balance is never asked', async () => {
         beansMode = 'preview';
         vi.mocked(communityInfoOnce).mockImplementation(async () => GLOBAL_INFO as never);
         renderKofi();
@@ -117,12 +119,16 @@ describe('a profile reads nothing of the reader\'s where Beans are in preview (g
         expect(getBalance).not.toHaveBeenCalled();
     });
 
-    it('local (live): my own balance is asked on my profile, and on another\'s, as before', async () => {
+    it('local (live): my own balance is asked on my profile; on another\'s none is (mine only drove the vouch button, gone with R0)', async () => {
         renderMine();
         await waitFor(() => expect(getBalance).toHaveBeenCalledWith(me.publicKey));
+        cleanup();
         vi.mocked(getBalance).mockClear();
+        vi.mocked(getMarketplacePosts).mockClear();
         renderKofi();
-        await waitFor(() => expect(getBalance).toHaveBeenCalledWith(me.publicKey));
-        expect(getBalance).not.toHaveBeenCalledWith('kofi-pubkey');
+        expect(await screen.findByText('Pottery lessons on Sundays')).toBeInTheDocument();
+        await waitFor(() => expect(getMarketplacePosts).toHaveBeenCalled());
+        await new Promise(r => setTimeout(r, 0));
+        expect(getBalance).not.toHaveBeenCalled();
     });
 });

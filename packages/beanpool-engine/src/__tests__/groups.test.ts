@@ -15,6 +15,9 @@ import {
     isGroupMember,
     setMemberRole,
     removeGroupMember,
+    withdrawGroupInvitation,
+    INVITATION_ALREADY_JOINED,
+    INVITATION_NOT_OPEN,
     updateGroupPolicy,
     updateGroup,
     approveGroupMember,
@@ -43,7 +46,7 @@ describe('Groups Engine & Convenor Moderation (§9)', () => {
                 callsign TEXT NOT NULL,
                 avatar_ref TEXT,
                 status TEXT DEFAULT 'active',
-                earned_credit REAL DEFAULT 0,
+                earned_credit_c REAL DEFAULT 0,
                 paused INTEGER DEFAULT 0,
                 joined_at DATETIME DEFAULT CURRENT_TIMESTAMP,
                 is_visitor INTEGER NOT NULL DEFAULT 0,
@@ -89,7 +92,7 @@ describe('Groups Engine & Convenor Moderation (§9)', () => {
                 category TEXT NOT NULL,
                 title TEXT NOT NULL,
                 description TEXT NOT NULL,
-                credits REAL NOT NULL,
+                price_c INTEGER NOT NULL DEFAULT 0,
                 price_type TEXT DEFAULT 'fixed',
                 author_pubkey TEXT NOT NULL REFERENCES members(public_key),
                 created_at DATETIME NOT NULL,
@@ -155,7 +158,7 @@ describe('Groups Engine & Convenor Moderation (§9)', () => {
                 id TEXT PRIMARY KEY,
                 from_pubkey TEXT,
                 to_pubkey TEXT,
-                amount REAL
+                amount_c REAL
             );
 
             CREATE TABLE member_preferences (
@@ -435,6 +438,116 @@ describe('Groups Engine & Convenor Moderation (§9)', () => {
         const accepted = joinGroup(db, group.id, 'bob_pub');
         assert.strictEqual(accepted.status, 'active');
         assert.ok(isGroupMember(db, group.id, 'bob_pub'));
+    });
+
+    it('the member who made an invitation may withdraw it; no other member may, and a member who did not make it cannot', () => {
+        const group = createGroup(db, { name: 'Secret Circle', joinPolicy: 'invite_only', createdBy: 'alice_pub' });
+        // Bob is made a convenor, invites Carol, and is made a member again: the invitation he made stands.
+        inviteGroupMember(db, group.id, 'alice_pub', 'bob_pub', 'convenor');
+        joinGroup(db, group.id, 'bob_pub');
+        inviteGroupMember(db, group.id, 'bob_pub', 'carol_pub', 'member');
+        inviteGroupMember(db, group.id, 'alice_pub', 'dave_pub', 'member');
+        setMemberRole(db, group.id, 'alice_pub', 'bob_pub', 'member');
+        assert.ok(!isGroupConvenor(db, group.id, 'bob_pub'));
+        assert.strictEqual(getGroupMember(db, group.id, 'carol_pub')?.invitedBy, 'bob_pub');
+
+        // A member who did not make Dave's invitation cannot withdraw it (and Bob cannot withdraw Alice's).
+        assert.throws(() => removeGroupMember(db, group.id, 'bob_pub', 'dave_pub'), /Only a group convenor can remove members/);
+        assert.strictEqual(getGroupMember(db, group.id, 'dave_pub')?.status, 'invited');
+        // Nor does making an invitation let a member remove anyone who has joined.
+        assert.throws(() => removeGroupMember(db, group.id, 'bob_pub', 'alice_pub'), /Only a group convenor can remove members/);
+
+        // He can withdraw his own: the row goes, as a convenor's withdrawal does.
+        assert.strictEqual(removeGroupMember(db, group.id, 'bob_pub', 'carol_pub'), true);
+        assert.strictEqual(getGroupMember(db, group.id, 'carol_pub'), null);
+        // A convenor still withdraws anyone's.
+        assert.strictEqual(removeGroupMember(db, group.id, 'alice_pub', 'dave_pub'), true);
+        assert.strictEqual(getGroupMember(db, group.id, 'dave_pub'), null);
+        // Once Carol has joined it is no longer an invitation: its maker cannot remove her.
+        inviteGroupMember(db, group.id, 'alice_pub', 'carol_pub', 'member');
+        setMemberRole(db, group.id, 'alice_pub', 'bob_pub', 'convenor');
+        inviteGroupMember(db, group.id, 'bob_pub', 'dave_pub', 'member');
+        setMemberRole(db, group.id, 'alice_pub', 'bob_pub', 'member');
+        joinGroup(db, group.id, 'dave_pub');
+        assert.throws(() => removeGroupMember(db, group.id, 'bob_pub', 'dave_pub'), /Only a group convenor can remove members/);
+        assert.ok(isGroupMember(db, group.id, 'dave_pub'));
+    });
+
+    it('Withdraw takes back only an invitation still open: once the person has joined it is refused and they stay a member (review of #3061)', () => {
+        db.prepare("INSERT INTO members (public_key, callsign) VALUES ('erin_pub', 'Erin')").run();
+        const group = createGroup(db, { name: 'Secret Circle', joinPolicy: 'invite_only', createdBy: 'alice_pub' });
+        inviteGroupMember(db, group.id, 'alice_pub', 'carol_pub', 'member');
+        // Carol accepts while Alice's page still shows her as invited; Alice then taps Withdraw.
+        joinGroup(db, group.id, 'carol_pub');
+        assert.throws(() => withdrawGroupInvitation(db, group.id, 'alice_pub', 'carol_pub'), (e: Error) => e.message === INVITATION_ALREADY_JOINED);
+        const carol = getGroupMember(db, group.id, 'carol_pub');
+        assert.strictEqual(carol?.status, 'active', 'Carol is still a member, not removed');
+        assert.ok(isGroupMember(db, group.id, 'carol_pub'));
+
+        // Still open: a convenor withdraws it, and the row goes (with a tombstone for backups), as removeGroupMember's does.
+        inviteGroupMember(db, group.id, 'alice_pub', 'dave_pub', 'member');
+        const was = withdrawGroupInvitation(db, group.id, 'alice_pub', 'dave_pub');
+        assert.strictEqual(was.status, 'invited');
+        assert.strictEqual(was.invitedBy, 'alice_pub');
+        assert.strictEqual(getGroupMember(db, group.id, 'dave_pub'), null);
+        assert.ok(db.prepare("SELECT 1 FROM tombstones WHERE table_name = 'group_members' AND row_key = ?").get(`${group.id}|dave_pub`));
+        // Withdrawn already (or declined): nothing open, and it says so.
+        assert.throws(() => withdrawGroupInvitation(db, group.id, 'alice_pub', 'dave_pub'), (e: Error) => e.message === INVITATION_NOT_OPEN);
+        // Never a member, never invited: the same.
+        assert.throws(() => withdrawGroupInvitation(db, group.id, 'alice_pub', 'erin_pub'), (e: Error) => e.message === INVITATION_NOT_OPEN);
+        // Someone who asked to join is no invitation: a convenor declines a request through removeGroupMember, not here.
+        updateGroupPolicy(db, group.id, 'alice_pub', 'request_to_join');
+        joinGroup(db, group.id, 'erin_pub');
+        assert.strictEqual(getGroupMember(db, group.id, 'erin_pub')?.status, 'pending_approval');
+        assert.throws(() => withdrawGroupInvitation(db, group.id, 'alice_pub', 'erin_pub'), (e: Error) => e.message === INVITATION_NOT_OPEN);
+        assert.strictEqual(getGroupMember(db, group.id, 'erin_pub')?.status, 'pending_approval');
+    });
+
+    it('Withdraw: the member who made the invitation, or a convenor whose powers are not resting; nobody else, and a removed member stays removed', () => {
+        db.prepare("INSERT INTO members (public_key, callsign) VALUES ('erin_pub', 'Erin')").run();
+        const group = createGroup(db, { name: 'Secret Circle', joinPolicy: 'invite_only', createdBy: 'alice_pub' });
+        // Bob is made a convenor, invites Carol, and is made a member again: the invitation he made stands, and is his to take back.
+        inviteGroupMember(db, group.id, 'alice_pub', 'bob_pub', 'convenor');
+        joinGroup(db, group.id, 'bob_pub');
+        inviteGroupMember(db, group.id, 'bob_pub', 'carol_pub', 'member');
+        inviteGroupMember(db, group.id, 'alice_pub', 'dave_pub', 'member');
+        setMemberRole(db, group.id, 'alice_pub', 'bob_pub', 'member');
+
+        // Bob did not make Dave's: refused, and it stands. Dave cannot "withdraw" his own (declining is leaving, elsewhere).
+        assert.throws(() => withdrawGroupInvitation(db, group.id, 'bob_pub', 'dave_pub'), /UNAUTHORIZED: Only a group convenor, or the member who sent it/);
+        assert.throws(() => withdrawGroupInvitation(db, group.id, 'dave_pub', 'dave_pub'), /UNAUTHORIZED:/);
+        assert.strictEqual(getGroupMember(db, group.id, 'dave_pub')?.status, 'invited');
+        // Nor can Bob take anyone who is in the group out through it.
+        assert.throws(() => withdrawGroupInvitation(db, group.id, 'bob_pub', 'alice_pub'), /UNAUTHORIZED:/);
+        assert.ok(isGroupMember(db, group.id, 'alice_pub'));
+
+        // His own: yes.
+        withdrawGroupInvitation(db, group.id, 'bob_pub', 'carol_pub');
+        assert.strictEqual(getGroupMember(db, group.id, 'carol_pub'), null);
+        // His own, after the person joined: told they joined (it was his), and they stay.
+        setMemberRole(db, group.id, 'alice_pub', 'bob_pub', 'convenor');
+        inviteGroupMember(db, group.id, 'bob_pub', 'carol_pub', 'member');
+        setMemberRole(db, group.id, 'alice_pub', 'bob_pub', 'member');
+        joinGroup(db, group.id, 'carol_pub');
+        assert.throws(() => withdrawGroupInvitation(db, group.id, 'bob_pub', 'carol_pub'), (e: Error) => e.message === INVITATION_ALREADY_JOINED);
+        assert.ok(isGroupMember(db, group.id, 'carol_pub'));
+
+        // A suspended convenor's powers rest: Alice cannot withdraw Bob's invitation to Erin, yet may still take back her own, Dave's.
+        setMemberRole(db, group.id, 'alice_pub', 'bob_pub', 'convenor');
+        inviteGroupMember(db, group.id, 'bob_pub', 'erin_pub', 'member');
+        setMemberRole(db, group.id, 'alice_pub', 'bob_pub', 'member');
+        db.prepare("UPDATE members SET status = 'disabled' WHERE public_key = 'alice_pub'").run();
+        assert.throws(() => withdrawGroupInvitation(db, group.id, 'alice_pub', 'erin_pub'), /UNAUTHORIZED: .*suspended/);
+        assert.strictEqual(getGroupMember(db, group.id, 'erin_pub')?.status, 'invited');
+        withdrawGroupInvitation(db, group.id, 'alice_pub', 'dave_pub');
+        assert.strictEqual(getGroupMember(db, group.id, 'dave_pub'), null);
+        db.prepare("UPDATE members SET status = 'active' WHERE public_key = 'alice_pub'").run();
+
+        // A removed member is not an invitation: Withdraw does not erase the removal (and reopen the door).
+        removeGroupMember(db, group.id, 'alice_pub', 'carol_pub');
+        assert.strictEqual(getGroupMember(db, group.id, 'carol_pub')?.status, 'removed');
+        assert.throws(() => withdrawGroupInvitation(db, group.id, 'alice_pub', 'carol_pub'), (e: Error) => e.message === INVITATION_NOT_OPEN);
+        assert.strictEqual(getGroupMember(db, group.id, 'carol_pub')?.status, 'removed');
     });
 
     it('does not advertise invite_only groups to people outside them', () => {
@@ -786,7 +899,7 @@ describe('Groups Engine & Convenor Moderation (§9)', () => {
         // Insert post in group
         const now = new Date().toISOString();
         db.prepare(`
-            INSERT INTO posts (id, type, category, title, description, credits, author_pubkey, created_at, updated_at, audience_scope, target_group_id)
+            INSERT INTO posts (id, type, category, title, description, price_c, author_pubkey, created_at, updated_at, audience_scope, target_group_id)
             VALUES ('post_g1', 'offer', 'tools', 'Shovel', 'Sturdy shovel', 5, 'bob_pub', ?, ?, 'group', ?)
         `).run(now, now, group.id);
 
@@ -805,7 +918,7 @@ describe('Groups Engine & Convenor Moderation (§9)', () => {
 
         // Residual non-group post with target_group_id cannot be deleted by convenor
         db.prepare(`
-            INSERT INTO posts (id, type, category, title, description, credits, author_pubkey, created_at, updated_at, audience_scope, target_group_id)
+            INSERT INTO posts (id, type, category, title, description, price_c, author_pubkey, created_at, updated_at, audience_scope, target_group_id)
             VALUES ('post_public_with_group', 'offer', 'tools', 'Public Ladder', 'Open ladder', 5, 'bob_pub', ?, ?, 'public', ?)
         `).run(now, now, group.id);
 
@@ -821,19 +934,19 @@ describe('Groups Engine & Convenor Moderation (§9)', () => {
         const now = new Date().toISOString();
         // 1. Public post
         db.prepare(`
-            INSERT INTO posts (id, type, category, title, description, credits, author_pubkey, created_at, updated_at, audience_scope)
+            INSERT INTO posts (id, type, category, title, description, price_c, author_pubkey, created_at, updated_at, audience_scope)
             VALUES ('p_pub', 'offer', 'food', 'Apples', 'Fresh apples', 2, 'carol_pub', ?, ?, 'public')
         `).run(now, now);
 
         // 2. Group post in Makers
         db.prepare(`
-            INSERT INTO posts (id, type, category, title, description, credits, author_pubkey, created_at, updated_at, audience_scope, target_group_id)
+            INSERT INTO posts (id, type, category, title, description, price_c, author_pubkey, created_at, updated_at, audience_scope, target_group_id)
             VALUES ('p_grp', 'offer', 'tools', 'Laser cutter access', 'In maker shed', 10, 'alice_pub', ?, ?, 'group', ?)
         `).run(now, now, group.id);
 
         // 3. Direct post from Carol to Dave
         db.prepare(`
-            INSERT INTO posts (id, type, category, title, description, credits, author_pubkey, created_at, updated_at, audience_scope, target_pubkey)
+            INSERT INTO posts (id, type, category, title, description, price_c, author_pubkey, created_at, updated_at, audience_scope, target_pubkey)
             VALUES ('p_dir', 'need', 'help', 'Private task', 'Confidential', 20, 'carol_pub', ?, ?, 'direct', 'dave_pub')
         `).run(now, now);
 

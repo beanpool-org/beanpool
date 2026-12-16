@@ -33,20 +33,22 @@ vi.mock('../lib/blocklist', () => ({
     blockUser: vi.fn(async () => true),
     unblockUser: vi.fn(async () => true),
     onBlocklistUpdated: vi.fn(() => () => {}),
-    getBlocklistFullNote: vi.fn(() => null),
 }));
+// Where a web block holds (slice S7b): its own words and the community's name are lib/blocked-here.test.ts's.
+const BLOCKED_HERE = vi.hoisted(() => 'Blocked in Riverside. To block them in all your communities, block them in the phone app.');
+vi.mock('../lib/blocked-here', () => ({ afterBlockWords: vi.fn(async (confirmation: string) => `${confirmation}\n\n${BLOCKED_HERE}`) }));
 
 const ME = { publicKey: 'member-ana', privateKey: 'k', callsign: 'Ana', createdAt: '2026-01-01T00:00:00.000Z' } as any;
 const ENT = 'enterprise-damo';
 const NAME = "Damo's Enterprise";
 const KOFI = 'member-kofi';
 
-const ENTERPRISE_PROFILE = { publicKey: ENT, callsign: NAME, avatar: null, bio: '', contact: null, joinedAt: '2026-09-01T00:00:00.000Z', status: 'active', elderVouchedBy: 'member-damo', elderVouchedByCallsign: 'Damo', archetype: null, isTreasury: true };
-const KOFI_PROFILE = { publicKey: KOFI, callsign: 'Kofi', avatar: null, bio: 'I fix bikes', contact: null, joinedAt: '2026-03-01T00:00:00.000Z', status: 'active', elderVouchedBy: null, elderVouchedByCallsign: null, archetype: null };
+const ENTERPRISE_PROFILE = { publicKey: ENT, callsign: NAME, avatar: null, bio: '', contact: null, joinedAt: '2026-09-01T00:00:00.000Z', status: 'active', archetype: null, isTreasury: true };
+const KOFI_PROFILE = { publicKey: KOFI, callsign: 'Kofi', avatar: null, bio: 'I fix bikes', contact: null, joinedAt: '2026-03-01T00:00:00.000Z', status: 'active', archetype: null };
 // The node's own BeanPool account: a treasury row that is no enterprise, so its profile says no isTreasury (server, review
 // of #2367). It owns the curated learn channel, so it is the author of every curated Pulse card.
 const BEANPOOL = 'node-beanpool';
-const BEANPOOL_PROFILE = { publicKey: BEANPOOL, callsign: 'BeanPool', avatar: 'bundled://sprout', bio: '', contact: null, joinedAt: '2026-08-01T00:00:00.000Z', status: 'active', elderVouchedBy: null, elderVouchedByCallsign: null, archetype: null };
+const BEANPOOL_PROFILE = { publicKey: BEANPOOL, callsign: 'BeanPool', avatar: 'bundled://sprout', bio: '', contact: null, joinedAt: '2026-08-01T00:00:00.000Z', status: 'active', archetype: null };
 const BEANPOOL_LEARN = { id: 'chan_beanpool_learn', platform: 'youtube', url: 'https://www.youtube.com/channel/UC-b27mPemXxYje4VkKF7hgw', handle: '@BeanPool', category: 'learn', isPrimaryVideo: true, supportsAutolist: true, isVerified: false };
 /** A curated Pulse card, as GET /api/pulse/feed hands it out. */
 const pulseCard = (ownerPubkey: string, callsign: string) => ({
@@ -80,7 +82,6 @@ function profileReads(hold = false) {
     vi.spyOn(api, 'getRatingsGiven').mockResolvedValue({ ratings: [] } as any);
     vi.spyOn(api, 'getFriends').mockResolvedValue([]);
     vi.spyOn(api, 'getPublicChannels').mockImplementation(async (key: string) => ({ channels: key === BEANPOOL ? [BEANPOOL_LEARN] : [] }) as any);
-    vi.spyOn(api, 'vouchMemberApi').mockResolvedValue({ success: true } as any);
 }
 
 beforeEach(() => {
@@ -105,7 +106,6 @@ describe('PublicProfilePage: an enterprise key opens the enterprise page', () =>
         await waitFor(() => expect(onOpenTreasury).toHaveBeenCalledWith(ENT));
         expect(onOpenTreasury).toHaveBeenCalledTimes(1);
         expectNoTrustProfile('after the profile read answered');
-        expect(api.vouchMemberApi).not.toHaveBeenCalled();
     });
 
     it('a member: the Trust Profile as before, and never onOpenTreasury', async () => {
@@ -198,27 +198,64 @@ describe('every door on the web lands on the enterprise page', () => {
             // No other screen renders the profile page itself: App.tsx's one overlay is the only way in.
             if (rel !== 'App.tsx' && !rel.endsWith('PublicProfilePage.tsx')) expect(s, rel).not.toMatch(/<PublicProfilePage\b/);
         }
-        // §1.1's eleven web components (the header's own-profile button included), and a message request's sender on its
+        // §1.1's web components (the header's own-profile button included), and a message request's sender on its
         // card and in the chat's header (message requests S3): each opens someone by key through onOpenProfile, which
         // App.tsx (above) sends to the one profile overlay. App's mobile header row (AppHeader.tsx, out of App.tsx for
-        // PR #2478) hands App's onOpenProfile to that own-profile button, as App.tsx did.
+        // PR #2478) hands App's onOpenProfile to that own-profile button, as App.tsx did. The Market's listing card is NOT
+        // one (Marty, 4 Nov 2026): a tap anywhere on a small card opens its listing, never its owner's profile.
+        // A profile's inviter and the people in its Brought in list (slice I3, as the phone's InvitedByCard): InvitedByCard
+        // opens them by key through onOpenProfile, and PublicProfilePage only hands it App's onOpenProfile (checked below),
+        // so the tap lands in the same one overlay.
+        // The credit list (credit on the People list C5): a row's name and lines open that person's profile by key, through the
+        // onOpenProfile PeoplePage hands CreditPeoplePanel (App.tsx's `(pubkey) => setOpenProfilePubkey(pubkey)`, checked above),
+        // so the tap lands in the same one overlay. It draws no Trust Profile and no PublicProfilePage (checked in the loop).
+        // Learn's page (slice K2): the writer's name on a page of Local knowledge opens their profile by key. LearnPage only
+        // takes onOpenProfile as a prop and calls it from that one button; App.tsx hands it `(pubkey) => setOpenProfilePubkey(pubkey)`
+        // (checked above), so it is the same one overlay, and LearnPage draws no Trust Profile and no PublicProfilePage (checked in the loop).
+        // The forum (slice F4): a writer's name in a topic opens their profile by key. ChatTabPage hands the onOpenProfile App.tsx
+        // gives it (`(pubkey) => setOpenProfilePubkey(pubkey)`, checked above) to ForumPage, which hands it to ForumTopicView, whose
+        // one call is that name's button (ForumPage.test.tsx "a writer's name opens their profile by key"). None of the three
+        // draws a Trust Profile or a PublicProfilePage (checked in the loop), and a topic's row in the list opens the topic, never
+        // its writer (the small-cards rule).
         expect(doors.sort()).toEqual([
             path.join('components', 'ActivityWaterfall.tsx'),
             path.join('components', 'AppHeader.tsx'),
+            path.join('components', 'CreditPeoplePanel.tsx'),
             path.join('components', 'EventCard.tsx'),
             path.join('components', 'HeaderControls.tsx'),
-            path.join('components', 'MarketplaceCard.tsx'),
+            path.join('components', 'InvitedByCard.tsx'),
             path.join('components', 'MessageRequests.tsx'),
             path.join('components', 'PollCard.tsx'),
             path.join('components', 'PostAuthorTrust.tsx'),
             path.join('components', 'PulseFeedCard.tsx'),
+            path.join('components', 'forum', 'ForumTopicView.tsx'),
+            path.join('pages', 'ChatTabPage.tsx'),
+            path.join('pages', 'ForumPage.tsx'),
+            path.join('pages', 'LearnPage.tsx'),
             path.join('pages', 'MarketplacePage.tsx'),
             path.join('pages', 'MessagesPage.tsx'),
             path.join('pages', 'PeoplePage.tsx'),
+            path.join('pages', 'PublicProfilePage.tsx'),
             path.join('pages', 'PulsePage.tsx'),
             path.join('pages', 'ShopDetailPage.tsx'),
             path.join('pages', 'TreasuryDetailPage.tsx'),
         ].sort());
+        // The forum's three follow the rule as said above: ChatTabPage and ForumPage only hand App's onOpenProfile on, unchanged,
+        // and ForumTopicView calls it once, with a post's writer's key.
+        const calls = (rel: string) => [...fs.readFileSync(path.join(root, rel), 'utf8').matchAll(/onOpenProfile(?:\?\.)?\(([^)]*)\)/g)].map((m) => m[1]);
+        expect(calls(path.join('pages', 'ChatTabPage.tsx'))).toEqual([]);
+        expect(calls(path.join('pages', 'ForumPage.tsx'))).toEqual([]);
+        expect(calls(path.join('components', 'forum', 'ForumTopicView.tsx'))).toEqual(['post.writer.publicKey']);
+        expect(src(path.join('pages', 'ChatTabPage.tsx'))).toMatch(/<ForumPage\b[^>]*\bonOpenProfile=\{props\.onOpenProfile\}/);
+        expect(src(path.join('pages', 'ForumPage.tsx'))).toMatch(/<ForumTopicView\b[^>]*\bonOpenProfile=\{onOpenProfile\}/);
+        // The profile opens no one by key itself: past its props, its one onOpenProfile is the one it hands InvitedByCard.
+        const profile = fs.readFileSync(path.join(root, 'pages', 'PublicProfilePage.tsx'), 'utf8');
+        const uses = [...profile.matchAll(/[^\n]*\bonOpenProfile\b[^\n]*/g)].map((m) => m[0].trim());
+        const handed = uses.filter((u) => /onOpenProfile=\{onOpenProfile\}/.test(u));
+        expect(handed.length).toBe(1);
+        expect(handed[0]).toMatch(/^<InvitedByCard\b/);
+        const rest = uses.filter((u) => !handed.includes(u));
+        for (const u of rest) expect(u, u).toMatch(/^(onOpenProfile\?: \(pubkey: string\) => void;|export function PublicProfilePage\(\{[^}]*\bonOpenProfile \}: Props\) \{)$/);
     });
 });
 
@@ -285,7 +322,7 @@ describe('TreasuryDetailPage: Block under the "…" menu at the foot', () => {
         expect(blocklist.blockUser).toHaveBeenCalledTimes(1);
         expect(vi.mocked(blocklist.blockUser).mock.calls[0][0]).toBe(ENT);
         expect(vi.mocked(blocklist.blockUser).mock.calls[0][1]).toBe(ME.publicKey);
-        expect(alert).toHaveBeenCalledWith(`${NAME} has been blocked and removed from your feed.`);
+        expect(alert).toHaveBeenCalledWith(`${NAME} has been blocked and removed from your feed.\n\n${BLOCKED_HERE}`);
     });
 
     it('declining the question blocks nothing', async () => {

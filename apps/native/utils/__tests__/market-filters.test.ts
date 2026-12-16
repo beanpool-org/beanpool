@@ -6,9 +6,9 @@
 import { describe, it, expect } from 'vitest';
 import * as fs from 'node:fs';
 import * as path from 'node:path';
-import { word } from '@beanpool/core';
+import { INTEREST_IDS, isStarred, postTagsOf, word } from '@beanpool/core';
 import {
-    MARKET_TYPE_PILLS, marketSecondRow, feedPostVisible, marketFiltersActive, marketFeedQuery, DEFAULT_MARKET_FILTERS,
+    MARKET_TYPE_PILLS, marketSecondRow, feedPostVisible, forYouEmojis, forYouKeeps, marketFiltersActive, marketFeedQuery, DEFAULT_MARKET_FILTERS,
     distanceChipLabel, trustChipLabel, beansChipLabel,
     type MarketFilterState,
     marketSearchFromLink, marketSearchQuery, marketAnswerStands, marketSearchMatches, marketSearchToSave, saveSearchParam, readSaveSearchParam,
@@ -36,7 +36,8 @@ const FEED = [
     post('honey', 'offer', 'food'),
     post('beans', 'need', 'food'),
     post('lift', 'offer', 'transport', { cash_also_needed: 1 }),
-    post('fence', 'need', 'labour', { author_energy_cycled: 600 }),
+    // A Steward's least credit, 600 Beans, in whole hundredths as the node sends it.
+    post('fence', 'need', 'labour', { author_energy_cycled: 60000 }),
     post('ute', 'offer', 'Transport'),
     post('vote', 'poll', 'governance'),
     event('market-today', WED + 2 * HOUR),
@@ -134,6 +135,9 @@ describe("the feed's own filters still work", () => {
     it('Trust keeps authors at or past the level', () => {
         expect(shown(state({ type: 'needs', trust: 'steward' }))).toEqual(['fence']);
         expect(shown(state({ type: 'needs', trust: 'new' }))).toEqual(['beans']);
+        // Exact in hundredths: one hundredth short of a Steward's 600 Beans is not one.
+        const edge = [post('at', 'need', 'labour', { author_energy_cycled: 60000 }), post('short', 'need', 'labour', { author_energy_cycled: 59999 })];
+        expect(shown(state({ type: 'needs', trust: 'steward' }), edge)).toEqual(['at']);
     });
 
     it('Distance drops located posts outside the radius and keeps posts with no location', () => {
@@ -146,6 +150,58 @@ describe("the feed's own filters still work", () => {
 
     it('For You keeps starred categories and never polls or events', () => {
         expect(shown(state({ type: 'for-you' }))).toEqual(['beans', 'honey']);
+    });
+
+    // #3408 slice I4: For You's line is core's one rule (interests.ts), the server's own for Home and the notice (I2).
+    describe('For You by a theme star: a listing\'s tags, wherever it is filed (#3408 I4)', () => {
+        const forYou = (stars: string[], posts: Record<string, unknown>[]) =>
+            posts.filter(p => feedPostVisible(p, state({ type: 'for-you' }), { ...ctx, favCategories: stars })).map(p => p.id).sort();
+        // The phone's own copy keeps tags as the node stores them (utils/db.ts posts.tags: ids, space-separated); a server's
+        // search answer sends a list. Both read the same.
+        const LISTINGS = [
+            post('guitar', 'offer', 'education', { tags: 'education.lessons.lessons arts.music.guitar' }),
+            post('band', 'need', 'general', { tags: ['arts.music.band'] }),
+            post('yoga', 'offer', 'health', { tags: 'health.fitness.yoga' }),
+            post('pottery', 'offer', 'arts', { tags: 'arts.crafts.pottery' }),
+            post('hire-x', 'offer', 'general', { tags: 'general.hire-x' }),
+            post('mend', 'offer', 'services', { tags: 'services.sewing.clothes-mending' }),
+            post('old-word', 'offer', 'food_produce'),
+            post('wisdom', 'offer', 'mindset'),
+            post('untagged', 'offer', 'education'),
+            post('vote', 'poll', 'general', { tags: 'arts.music' }),
+            event('gig', WED + 2 * HOUR, { tags: 'arts.music.band' }),
+        ];
+
+        it('Music keeps the guitar lesson filed under Education and the band Need, as text or as a list; never the poll or the event', () => {
+            expect(forYou(['music'], LISTINGS)).toEqual(['band', 'guitar']);
+        });
+        it('Sport the yoga class; Clothing the mending; Fun & Games never the dot trap (general.hire-x is not under general.hire)', () => {
+            expect(forYou(['sport'], LISTINGS)).toEqual(['yoga']);
+            expect(forYou(['clothing'], LISTINGS)).toEqual(['mend']);
+            expect(forYou(['fun'], LISTINGS)).toEqual([]);
+        });
+        it('category stars keep what they kept: an older category word is its id\'s, Mindset is a star of its own, and an untagged listing its category\'s', () => {
+            expect(forYou(['food'], LISTINGS)).toEqual(['old-word']);
+            expect(forYou(['mindset'], LISTINGS)).toEqual(['wisdom']);
+            expect(forYou(['education'], LISTINGS)).toEqual(['guitar', 'untagged']);
+            expect(forYou(['general'], LISTINGS)).toEqual(['band', 'hire-x']);
+        });
+        it('no star keeps nothing; a theme and a category together keep each listing once', () => {
+            expect(forYou([], LISTINGS)).toEqual([]);
+            expect(forYou(['music', 'arts'], LISTINGS)).toEqual(['band', 'guitar', 'pottery']);
+        });
+        it('the same answer as core for every listing and every one of the 22', () => {
+            for (const p of LISTINGS.filter(l => l.type !== 'poll' && l.type !== 'event')) {
+                for (const id of INTEREST_IDS) {
+                    expect(forYouKeeps(p, [id]), `${p.id} / ${id}`).toBe(isStarred(new Set([id]), p.category, postTagsOf((p as { tags?: unknown }).tags)));
+                }
+            }
+        });
+        it('the folded panel\'s "Prioritizing:" names each star it can, themes too, in the order starred', () => {
+            expect(forYouEmojis(['music', 'food', 'mindset', 'culture'])).toBe('🎵 🥕 📜 🗣️');
+            expect(forYouEmojis(['transport', 'a-newer-theme'])).toBe('🚗');
+            expect(forYouEmojis([])).toBe('');
+        });
     });
 
     it('a group chip keeps only that group', () => {

@@ -13,7 +13,8 @@ import React, { useEffect, useState } from 'react';
 import { View, Text, Pressable, StyleSheet, ActivityIndicator } from 'react-native';
 import { Image } from 'expo-image';
 import { router } from 'expo-router';
-import { formatCount, listPhotoUrl, t, type ShopCategory } from '@beanpool/core';
+import { formatCount, t, type ShopCategory } from '@beanpool/core';
+import { ListPhoto } from '../ListPhoto';
 import { useStyles, useTheme } from '../../app/ThemeContext';
 import type { AppColors } from '../../constants/colors';
 import { MemberAvatar } from '../MemberAvatar';
@@ -92,6 +93,9 @@ const makeStyles = ({ colors }: { colors: AppColors }) => StyleSheet.create({
 
     button: { minHeight: TARGET_DP, borderRadius: 12, paddingHorizontal: 16, paddingVertical: 10, alignItems: 'center', justifyContent: 'center', backgroundColor: colors.brand.fill },
     buttonText: { fontSize: 15, fontWeight: '800', color: colors.text.onBrand, textAlign: 'center' },
+    // Send Beans (stall slice 3): beside Message, outlined so the page keeps one filled action.
+    sendButton: { minHeight: TARGET_DP, borderRadius: 12, paddingHorizontal: 16, paddingVertical: 10, alignItems: 'center', justifyContent: 'center', backgroundColor: colors.surface.card, borderWidth: 2, borderColor: colors.brand.fill },
+    sendButtonText: { fontSize: 15, fontWeight: '800', color: colors.text.heading, textAlign: 'center' },
 
     money: { backgroundColor: colors.surface.card, borderRadius: 16, padding: 14, borderWidth: 1, borderColor: colors.border.default },
     moneyLine: { fontSize: 16, lineHeight: 22, fontWeight: '800', color: colors.text.heading },
@@ -237,11 +241,15 @@ export function openListing(id: string): void {
 function ListingPicture({ l, style, size = 'thumb' }: { l: ShopfrontListing; style: object; emojiStyle?: object; size?: 'grid' | 'thumb' }) {
     return (
         <View style={[style, { overflow: 'hidden' }]}>
-            {l.photo ? (
-                <Image source={{ uri: listPhotoUrl(l.photo) }} style={{ width: '100%', height: '100%' }} contentFit="cover" contentPosition={{ top: '33%', left: '50%' }} cachePolicy="memory-disk" accessibilityIgnoresInvertColors />
-            ) : (
-                <CategoryTile category={l.category} size={size} />
-            )}
+            <ListPhoto
+                photo={l.photo}
+                style={{ width: '100%', height: '100%' }}
+                contentFit="cover"
+                contentPosition={{ top: '33%', left: '50%' }}
+                cachePolicy="memory-disk"
+                accessibilityIgnoresInvertColors
+                fallback={<CategoryTile category={l.category} size={size} />}
+            />
         </View>
     );
 }
@@ -402,6 +410,22 @@ export function ShopfrontMessage({ label, busy, onPress }: { label: string; busy
                 testID="shopfront-message"
             >
                 {busy ? <ActivityIndicator color={colors.text.onBrand} /> : <Text style={s.buttonText}>{label}</Text>}
+            </Pressable>
+        </View>
+    );
+}
+
+/**
+ * "Send Beans" (stall slice 3; Marty, 26 Nov 2026: "A plain 'Send Beans' button on every enterprise's page, and nothing more"):
+ * opens the member's existing Send with the enterprise as the recipient. Who sees it is core enterpriseSendOffered's to say.
+ */
+export function ShopfrontSendBeans({ onPress }: { onPress: () => void }) {
+    const s = useStyles(makeStyles);
+    const label = t('Send Beans');
+    return (
+        <View style={s.block}>
+            <Pressable style={s.sendButton} onPress={onPress} accessibilityRole="button" accessibilityLabel={label} testID="enterprise-send-beans">
+                <Text style={s.sendButtonText}>{label}</Text>
             </Pressable>
         </View>
     );

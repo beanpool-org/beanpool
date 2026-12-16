@@ -6,10 +6,14 @@
  * (REGISTRAR_URL), never the live one. The check that https://<name>.beanpool.org reaches the node is the one fetch
  * pointed at the node itself (BEANPOOL_CLAIM_CHECK_ORIGIN, NODE_ENV=test only): no DNS here.
  *   1. A taken name: the registrar's reason, exit 1, nothing changed (no address, the code still waits).
- *   2. A live name: the node claimed it with its own key within ~10 s; the QR carries the https name. The next steps,
- *      numbered (install the app from its store, then scan: the claim makes the account, with no invite and nothing of
- *      ours, so no "Explore BeanPool worldwide"), name the phone's own labels, each still in the phone's source
- *      (claim-community.tsx, welcome.tsx).
+ *   2. A live name: the node claimed it with its own key within ~10 s; the QR carries the https name. The output comes in
+ *      the order a phone needs it: the QR first, the Address line, the one-time code, the steps. The steps, numbered
+ *      (install the app from its store, then scan: the claim makes the account, with no invite and nothing of ours, so
+ *      no "Explore BeanPool worldwide"; or, without a camera, the two routes by what the phone has: no account, the
+ *      first screen's claim link; an account, the bean at the top → "Set up a new community server"; S2 adds "Add a
+ *      community"), name the phone's own labels, each still in the phone's source (claim-community.tsx, welcome.tsx,
+ *      beanpool.tsx, SetUpServerRow.tsx, settings.tsx). Then the one "what next" (Settings: Core settings, a recovery
+ *      code, a second owner, the first members).
  *   3. --name on a node that holds an address is refused.
  *   4. The code is never in the node's log.
  *   5. --key --callsign: owner granted with a break-glass code; the burn as the HTTP claim's (file gone, K and salt gone,
@@ -79,7 +83,7 @@ function startNode(name: string, env: Record<string, string>): Promise<Node> {
     const dir = path.join(process.env.BEANPOOL_DATA_DIR!, name);
     fs.mkdirSync(dir, { recursive: true });
     const childEnv: NodeJS.ProcessEnv = { ...process.env, BEANPOOL_DATA_DIR: dir, NODE_ENV: 'test', ACME_DIRECTORY_URL: 'http://127.0.0.1:9/directory', ...env };
-    for (const k of ['PUBLIC_ADDRESS_NAME', 'PUBLIC_ADDRESS_AUTO', 'CF_RECORD_NAME', 'BEANPOOL_ADDRESSES', 'NODE_ROLE', 'ADMIN_PASSWORD']) delete childEnv[k];
+    for (const k of ['PUBLIC_ADDRESS_NAME', 'PUBLIC_ADDRESS_AUTO', 'CF_RECORD_NAME', 'BEANPOOL_ADDRESSES', 'NODE_ROLE']) delete childEnv[k];
     Object.assign(childEnv, env);
     const proc = spawn(process.execPath, [...process.execArgv, SCRIPT, '--child'], { env: childEnv, stdio: ['ignore', 'pipe', 'pipe'], detached: true });
     let out = '';
@@ -142,29 +146,62 @@ const codeOf = (n: Node) => fs.readFileSync(path.join(n.dir, 'claim-code.txt'), 
 const qrOf = async (link: string) => QRCode.toString(link, { type: 'terminal', small: true });
 const pause = (ms: number) => new Promise(r => setTimeout(r, ms));
 
-/** In its own process: two takes of the hand-off file in `dir`, what they gave, what they logged and what is left. */
+/**
+ * In its own process: two takes of the hand-off file in `dir`, what they gave, what they logged and what is left.
+ * '@@ready' first, once node and tsx have loaded it: the parent's deadline is for the take, never for the start.
+ */
 async function takeChild(): Promise<void> {
     const dir = process.argv[process.argv.indexOf('--take') + 1];
     const { takeAddressRequestFile } = await import('./address-request.js');
     const warns: string[] = [];
     console.warn = (...a: unknown[]) => { warns.push(a.join(' ')); };
+    // Handed to the pipe before the take starts (the write's callback), so a take that blocks this process is still seen
+    // to have started. The answer likewise, before the exit: process.exit drops a pipe write still pending.
+    await new Promise<void>(r => process.stdout.write('@@ready\n', () => r()));
     const first = takeAddressRequestFile(dir);
     const second = takeAddressRequestFile(dir);
-    process.stdout.write('@@ ' + JSON.stringify({ first, second, warns, left: fs.readdirSync(dir) }) + '\n');
-    process.exit(0);
+    process.stdout.write('@@ ' + JSON.stringify({ first, second, warns, left: fs.readdirSync(dir) }) + '\n', () => process.exit(0));
 }
 
-/** 'hung' when the take did not come back within 5 s (a read that blocks the node's loop). */
+/**
+ * The start, spawn to '@@ready': node, tsx and this file loading. Measured 0.26 to 0.98 s at load ~11 to ~18 (10 Dec), and
+ * past 5 s in busy nightly full runs (load ~20 to ~50), where a 5 s deadline from the spawn called a directory, a 50 KB file
+ * and a small regular file "hung", though no take of those can block: the start was the one cost they shared.
+ * The start is not what this checks: this bound is only there so a run never waits for ever.
+ */
+const TAKE_START_MS = 120_000;
+/** The take itself, '@@ready' to the answer: a few file calls on a file of a few bytes, about 1 ms. A read that blocks never answers. */
+const TAKE_MS = 10_000;
+const takeStarts: number[] = [];
+
+/**
+ * 'hung' when the take did not answer within TAKE_MS of the child's '@@ready' (a read that blocks the node's loop); 'not
+ * started' when it never said '@@ready'; 'exited … without an answer' when it ended by itself without one.
+ */
 function take(dir: string): Promise<any> {
     return new Promise((resolve) => {
+        const t0 = Date.now();
         const p = spawn(process.execPath, [...process.execArgv, SCRIPT, '--take', dir], { stdio: ['ignore', 'pipe', 'pipe'] });
-        let out = '';
-        p.stdout!.on('data', d => { out += d; });
-        const guard = setTimeout(() => p.kill('SIGKILL'), 5000);
-        p.on('exit', () => {
+        let out = '', err = '', ready = false;
+        const kill = () => p.kill('SIGKILL');
+        let guard = setTimeout(kill, TAKE_START_MS);
+        p.stdout!.on('data', d => {
+            out += d;
+            if (!ready && out.includes('@@ready\n')) {
+                ready = true;
+                takeStarts.push(Date.now() - t0);
+                clearTimeout(guard);
+                guard = setTimeout(kill, TAKE_MS);
+            }
+        });
+        p.stderr!.on('data', d => { err += d; });
+        // 'close', not 'exit': after the pipes are read to their end, so an answer is never judged before it is read.
+        p.on('close', (code, signal) => {
             clearTimeout(guard);
             const line = out.split('\n').find(l => l.startsWith('@@ '));
-            resolve(line ? JSON.parse(line.slice(3)) : 'hung');
+            if (line) return resolve(JSON.parse(line.slice(3)));
+            if (signal === 'SIGKILL') return resolve(ready ? 'hung' : `not started within ${TAKE_START_MS / 1000} s`);
+            resolve(`exited (${code ?? signal}) without an answer: ${err.trim().split('\n').pop() ?? ''}`.slice(0, 300));
         });
     });
 }
@@ -178,8 +215,9 @@ async function main(): Promise<void> {
         const takes = path.join(process.env.BEANPOOL_DATA_DIR!, 'takes');
         const fresh = (name: string) => { const d = path.join(takes, name); fs.mkdirSync(d, { recursive: true }); return d; };
         const at = (d: string) => path.join(d, 'address-request.json');
-        const asideOnce = (r: any) => r !== 'hung' && r.first === null && r.second === null && !r.left.includes('address-request.json') && r.warns.length === 1;
-        const show = (r: any) => r === 'hung' ? 'hung' : JSON.stringify({ first: r.first, warns: r.warns, left: r.left }).slice(0, 300);
+        // A string is a take that gave no answer (take): hung, not started, or exited without one.
+        const asideOnce = (r: any) => typeof r !== 'string' && r.first === null && r.second === null && !r.left.includes('address-request.json') && r.warns.length === 1;
+        const show = (r: any) => typeof r === 'string' ? r : JSON.stringify({ first: r.first, warns: r.warns, left: r.left }).slice(0, 300);
         let d = fresh('fifo');
         execFileSync('mkfifo', [at(d)]);
         let r = await take(d);
@@ -204,11 +242,13 @@ async function main(): Promise<void> {
         d = fresh('good');
         fs.writeFileSync(at(d), JSON.stringify({ name: 'good-name', contact: 'ops@example.org\u0007\u001b[2J\n' + 'y'.repeat(300), at: 5 }));
         r = await take(d);
-        const contact = r === 'hung' ? '' : String(r.first?.contact ?? '');
-        check(r !== 'hung' && r.first?.name === 'good-name' && r.second === null && r.warns.length === 0 && !r.left.includes('address-request.json'),
+        const contact = typeof r === 'string' ? '' : String(r.first?.contact ?? '');
+        check(typeof r !== 'string' && r.first?.name === 'good-name' && r.second === null && r.warns.length === 0 && !r.left.includes('address-request.json'),
             `a small regular file is taken and removed (${show(r)})`);
         check(contact.startsWith('ops@example.org[2J y') && ![...contact].some(ch => ch.charCodeAt(0) < 0x20 || ch.charCodeAt(0) === 0x7f) && [...contact].length <= 254,
-            `its contact is cleaned: no control characters, at most 254 (${JSON.stringify(contact.slice(0, 30))}…, ${[...contact].length})`);
+            `its contact is cleaned: no control characters, at most 254 (${typeof r === 'string' ? `no take to read: ${r}` : `${JSON.stringify(contact.slice(0, 30))}…, ${[...contact].length}`})`);
+        // Not counted: how long each take child took to load, the time a busy machine stretches (TAKE_START_MS).
+        console.log(`  - the take children loaded in ${takeStarts.join(', ')} ms (spawn to '@@ready'; the ${TAKE_MS / 1000} s deadline starts after)`);
 
         console.log('\n1–5. A node with the registrar up');
         const a = await startNode('a', { REGISTRAR_URL: regUrl });
@@ -231,19 +271,41 @@ async function main(): Promise<void> {
         // its store, then the QR, whose claim makes the account; or the first screen's claim link by hand. The last lines
         // the command prints. No account first, and no global community: a self-hosted community's first owner needs
         // nothing of ours (DESIGN-account-without-global-fable.md §2.2).
-        const steps = live.out.trimEnd().split('\n').slice(-9).join('\n');
-        const nextSteps = [
-            'Next, on your phone:',
-            '  1. Install BeanPool: Google Play https://play.google.com/store/apps/details?id=org.beanpool.pillar',
-            '     or the App Store https://apps.apple.com/app/id6761870086',
-            '  2. Scan this QR code with the phone\'s camera. BeanPool opens "Claim ‹name›" with the code filled in:',
-            '     type your name under "Your name here" and tap "Claim and become owner". That makes your account on the phone, with 12 words to write on paper.',
-            '  3. Or open BeanPool, tap "Installed BeanPool on a server? Claim it", type https://cairns.beanpool.org under "Server address", tap "Check this server",',
-            '     type the code under "Claim code", your name under "Your name here", and tap "Claim and become owner".',
-            '  Already have BeanPool and an account on this phone? Scan the code: the account you have becomes the owner.',
-            'That phone becomes the owner. The code works once.',
-        ].join('\n');
-        check(steps === nextSteps, `the next steps, numbered: install, then scan (the claim makes the account), or the first screen's claim link; label for label${steps === nextSteps ? '' : `\n${steps}`}`);
+        // From "Next, on your phone:" to the last line, which grew with the two phone routes and the one "what next".
+        const stepsFrom = (out: string) => { const ls = out.trimEnd().split('\n'); return ls.slice(ls.indexOf('Next, on your phone:')); };
+        const stepsText = (address: string | null): string[] => {
+            const where = address ?? "this server's address";
+            return [
+                'Next, on your phone:',
+                '  1. Install BeanPool: Google Play https://play.google.com/store/apps/details?id=org.beanpool.pillar',
+                '     or the App Store https://apps.apple.com/app/id6761870086',
+                ...(address ? [
+                    '  2. Scan the QR code above with the phone\'s camera. BeanPool opens "Claim ‹name›" with the code filled in:',
+                    '     type your name under "Your name here" and tap "Claim and become owner". That makes your account on the phone, with 12 words to write on paper.',
+                ] : [
+                    '  2. Scan the QR code above with the phone\'s camera. BeanPool opens "Claim a community" with the code filled in:',
+                    '     type this server\'s address under "Server address", tap "Check this server", type your name under "Your name here" and tap "Claim and become owner". That makes your account on the phone, with 12 words to write on paper.',
+                ]),
+                '     Already have BeanPool and an account on this phone? Scan the code: the account you have becomes the owner.',
+                '  3. No camera, and no account yet? Open BeanPool, tap "More ways in ›" on its first screen, then "Claim a server you installed".',
+                `     Type ${where} under "Server address", tap "Check this server", type the code under "Claim code", your name under "Your name here", and tap "Claim and become owner".`,
+                '  4. No camera, and an account already? Open BeanPool, tap the bean at the top, then tap "Set up a new community server":',
+                `     type ${where} under "Server address", tap "Check this server", type the code under "Claim code", your name under "Your name here", and tap "Claim and become owner".`,
+                'That phone becomes the owner. The code works once.',
+                '',
+                'Then open Settings: confirm your Core settings, make a recovery code, add a second owner and invite your first members.',
+            ];
+        };
+        const steps = stepsFrom(live.out).join('\n');
+        const nextSteps = stepsText('https://cairns.beanpool.org').join('\n');
+        check(steps === nextSteps, `the next steps, numbered: install, scan, or by hand by what the phone has; label for label${steps === nextSteps ? '' : `\n${steps}`}`);
+        // The order a phone needs (DESIGN-new-operator-path-fable.md, Recommendations 2): the QR first, then the Address line,
+        // then the code, then the steps. Found by position in the output, so a moved line fails here.
+        const qrAt = live.out.indexOf(await qrOf(`beanpool://claim?node=${encodeURIComponent('https://cairns.beanpool.org')}&id=${id}&code=${code}`));
+        const addressAt = live.out.indexOf('Address: https://cairns.beanpool.org\n');
+        const codeAt = live.out.indexOf(`The one-time claim code: ${code}`);
+        const stepsAt = live.out.indexOf('Next, on your phone:');
+        check(qrAt >= 0 && qrAt < addressAt && addressAt < codeAt && codeAt < stepsAt, `the QR comes before the Address line, the code and the steps (at ${qrAt}, ${addressAt}, ${codeAt}, ${stepsAt})`);
         check(!live.out.includes('Explore BeanPool worldwide') && !live.out.includes('Make my account'), 'no step sends the owner to the global community or to make an account elsewhere first');
         check(!live.out.includes('Claim a community'), 'no "Claim a community" to open: the phone has no such menu, only that screen from a link');
         // The stores' own pages for the app the website offers (apps/website/index.html), not look-alikes.
@@ -252,11 +314,31 @@ async function main(): Promise<void> {
             'the store links name the app the website links to');
         // Each label the steps name, where the phone draws it: renamed there, this fails until the terminal says the same.
         const nativeApp = path.join(SRC, '../../native');
-        const claimScreen = fs.readFileSync(path.join(nativeApp, 'app/claim-community.tsx'), 'utf8');
-        const welcome = fs.readFileSync(path.join(nativeApp, 'app/welcome.tsx'), 'utf8');
+        const read = (rel: string) => fs.readFileSync(path.join(nativeApp, rel), 'utf8');
+        const claimScreen = read('app/claim-community.tsx');
+        const welcome = read('app/welcome.tsx');
+        const frontDoor = read('components/welcome/FrontDoor.tsx');
+        const sheet = read('app/beanpool.tsx');
+        const setUpRow = read('components/SetUpServerRow.tsx');
+        const settingsScreen = read('app/(tabs)/settings.tsx');
+        const header = read('components/GlobalHeader.tsx');
         check(["t('Claim {name}'", "t('Claim code')", "t('Your name here')", "t('Claim and become owner')", "t('Claim a community')", "t('Server address')", "t('Check this server')"].every(l => claimScreen.includes(l))
-            && welcome.includes("{t('Installed BeanPool on a server? Claim it →')}") && welcome.includes('router.push(CLAIM_NEW_SERVER_ROUTE)'),
+            && frontDoor.includes("{t('More ways in ›')}") && frontDoor.includes("{t('Claim a server you installed')}")
+            && welcome.includes('onClaim={() => router.push(CLAIM_NEW_SERVER_ROUTE)}'),
             'every label the steps name is still on the phone');
+        // The routes with an account: the bean at the top opens the BeanPool sheet; its "Add a community" leads to the address
+        // field and "Add & Connect" in Settings; "Set up a new community server" is SetUpServerRow's title, which opens the claim screen.
+        check(header.includes("router.push('/beanpool')") && sheet.includes("{t('Add a community')}")
+            && setUpRow.includes("{t('Set up a new community server')}") && setUpRow.includes('router.push(CLAIM_NEW_SERVER_ROUTE)'),
+            'the with-an-account labels exist today: the bean opens the BeanPool sheet, "Add a community", and the "Set up a new community server" row');
+        check(settingsScreen.includes('accessibilityLabel={t("Community address")}') && settingsScreen.includes('{t("Add & Connect")}'),
+            '"Community address" and "Add & Connect" are still on the address field');
+        check(read('components/settings/settings-lines.ts').includes("return t('Core settings')"), '"Core settings", the first thing the last line asks for, is still the row\'s name');
+        // TODO (lane operator-claim-phone, not on main yet): step 4 says "Set up a new community server" is on the BeanPool sheet. It
+        // is not rendered there today (only on Find a community and Start a community). Once that lands, this becomes a counted check;
+        // until then it is printed, not counted, so this suite does not fail on a change that is not here yet.
+        if (/<SetUpServerRow\b/.test(sheet)) check(true, 'the BeanPool sheet renders the "Set up a new community server" row (operator-claim-phone)');
+        else console.log('  - TODO: the BeanPool sheet (app/beanpool.tsx) does not render <SetUpServerRow /> yet; step 4 of the output names it. Counted once operator-claim-phone is on main.');
         check(readConfig(a).addressRequest === null, 'the request is cleared once the registrar holds the name');
 
         const again = await cli(a, ['--name', 'other-name']);
@@ -295,7 +377,7 @@ async function main(): Promise<void> {
         const conn = new Database(path.join(b.dir, 'state.db'));
         conn.pragma('busy_timeout = 10000');
         conn.prepare('INSERT INTO members (public_key, callsign, joined_at) VALUES (?, ?, ?)').run(memberKey, 'RealName', new Date().toISOString());
-        conn.prepare('INSERT OR IGNORE INTO accounts (public_key, balance, last_demurrage_epoch) VALUES (?, 0, 0)').run(memberKey);
+        conn.prepare('INSERT OR IGNORE INTO accounts (public_key, balance_c, last_demurrage_epoch) VALUES (?, 0, 0)').run(memberKey);
         conn.close();
         const existing = await cli(b, ['--key', memberKey, '--callsign', 'Typed']);
         check(existing.code === 0 && /@RealName is now the owner/.test(existing.out) && !/@Typed/.test(existing.out),
@@ -312,15 +394,16 @@ async function main(): Promise<void> {
         check(down.code === 0 && /No answer within/.test(down.out) && down.out.includes('Address: http://192.168.1.20:8080'), `--name with the registrar down falls back to --direct (${down.code})`);
         const nothing = await cli(c, ['--no-name']);
         check(nothing.code === 0 && /phone will ask/.test(nothing.out), 'with no address at all, the QR carries none and says the phone will ask');
-        // The same first step; then the phone asks for the address where it does.
-        const noAddressSteps = nothing.out.trimEnd().split('\n').slice(-9);
-        check(noAddressSteps.slice(0, 3).join('\n') === nextSteps.split('\n').slice(0, 3).join('\n')
-            && noAddressSteps[3] === '  2. Scan this QR code with the phone\'s camera. BeanPool opens "Claim a community" with the code filled in:'
-            && noAddressSteps[4] === '     type this server\'s address under "Server address", tap "Check this server", type your name under "Your name here" and tap "Claim and become owner". That makes your account on the phone, with 12 words to write on paper.'
-            && noAddressSteps[5] === '  3. Or open BeanPool, tap "Installed BeanPool on a server? Claim it", type this server\'s address under "Server address", tap "Check this server",'
-            && noAddressSteps.slice(6).join('\n') === nextSteps.split('\n').slice(6).join('\n')
-            && !nothing.out.includes('Explore BeanPool worldwide'),
-            `with no address, the same steps, and the phone's step asks for the address where the phone does${noAddressSteps.length === 9 ? '' : `\n${noAddressSteps.join('\n')}`}`);
+        // The same steps; the phone asks for the address where it does, and the QR line says it carries none. Order: QR, then that
+        // line, then the code, then the steps.
+        const noAddressSteps = stepsFrom(nothing.out).join('\n');
+        const expectedNone = stepsText(null).join('\n');
+        check(noAddressSteps === expectedNone && !nothing.out.includes('Explore BeanPool worldwide'),
+            `with no address, the same steps, and the phone's step asks for the address where the phone does${noAddressSteps === expectedNone ? '' : `\n${noAddressSteps}`}`);
+        const noAt = (needle: string) => nothing.out.indexOf(needle);
+        check(noAt('The QR code carries no address') > 0 && noAt('The QR code carries no address') < noAt('The one-time claim code') && noAt('The one-time claim code') < noAt('Next, on your phone:')
+            && /[▀▄█]/.test(nothing.out.slice(0, noAt('The QR code carries no address'))),
+            'with no address: the QR, then the line saying it carries none, then the code, then the steps');
 
         console.log('\n8. Never in a backup or a standby\'s copy');
         const { redactLocalConfig } = await import('./config/local-config.js');

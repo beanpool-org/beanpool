@@ -14,6 +14,12 @@ GitHub's merge queue is the only gate to `main` (Marty, 1 Nov 2026: "drop the Ma
 
 `scripts/check-ci-shards.test.mjs` fails on any edit that undoes the trigger or the ruleset.
 
+## Drafts: a fast check, then the full run
+
+A **draft** pull request gets only the fast check (Marty, 17 Nov 2026): `Draft check types`, `Draft check guards` and `Draft check tests`, three jobs planned from the PR's diff by `scripts/lanes/preflight-plan.mjs --draft` (turbo build, lint and typecheck of the packages the diff reaches; the "checks" shard's guards and words; the tests the changed files call for). Its run is titled `Draft check: <PR title>`. A draft check is never red for time alone: no part plans past 300 s (`DRAFT_PART_SECS`, a quarter of the job's 1200 s limit), and the tests part keeps to 200 s, taking the server suites the diff changes shortest first and naming the rest in its log as left to the full run (#3280's review: #3054's diff planned 4850 s of suites, so the draft was red on every push). The full run starts when the PR is **marked ready** (`ready_for_review`) and on every push after that; the merge queue's run is the full run, as before.
+
+A draft can never satisfy the required check. On a draft the shards and the aggregate are skipped, and GitHub reports a job skipped by its `if:` as a check a required check accepts as passing, so the aggregate's name is an expression that gives **Run BeanPool Test-All Pipeline** only when the job runs. GitHub lists a skipped job under its name's expression text, unevaluated (measured on #3280: `(github.event_name != 'pull_request' || ...) && 'Run BeanPool Test-All Pipeline' || 'Full run waits for ready (draft)'`), and required checks match the exact name, so no check named **Run BeanPool Test-All Pipeline** exists on a draft's run. After `gh pr ready` the PR has no required check until the full run's aggregate reports, so it cannot be queued. The lane tools read it the same way: `ci-wait.sh` calls a draft green on its fast check and a ready PR green only on the required check; `pr-state.mjs` marks a ready PR's `Draft check` rows superseded; `lib.sh` skips a draft's run when it looks for the newest full run.
+
 ## The numbers
 
 | Setting | Value | Why |
@@ -54,7 +60,7 @@ It checks what the Mac queue checked: tier-A labels and the money list (`MONEY_P
 
 It reads a PR's changes from GitHub's files API, because `gh pr diff` is refused over 300 files, and most guide publishes are. Every PR rides alone either way, so the money list only sets the order.
 
-A conflict with main leaves the PR out with a line. `scripts/words-merge-3way.mjs` still merges word catalogs by key, by hand, on the branch: the queue cannot.
+A conflict with main leaves the PR out with a line. When the conflict is only in word catalogs, `scripts/sync-pr.sh <PR>` merges main into the branch with the catalogs merged per key (the `beanpool-words` merge driver, `.gitattributes`), runs the words check and pushes; it stops, pushing nothing, on any other conflict. The queue cannot do this itself: GitHub's merges never run a custom merge driver.
 
 A queue entry's guide and words checks compare with its first parent, what it lands on, not with main under every entry. A guide publish behind a page edit is stale, so the queue takes it out, and `pnpm guide:publish --merge` closes it and publishes again from the new main. If the publish stops for any other reason, run it again: that replaces the PR and branch it left.
 
@@ -112,3 +118,5 @@ It closes what it opened and ends `PROVED` or `NOT PROVED`. The test step that g
 ## The Mac
 
 `scripts/test-all.sh` still runs on a Mac, for a lane or by hand, and decides nothing. `scripts/merge-queue/tripwire.sh` runs it on main once a day at 05:00: macOS, Node 26, unsharded, which GitHub is not. A red is a journal line and a fix PR. It never holds a merge. `scripts/test-all-train.sh --no-merge` still tests PRs together; without `--no-merge` its `--admin` is refused.
+
+The same run then opens every screen of the web app in the pseudo-locale (`pnpm --filter @beanpool/pwa words-screens-all`: the five checks in `apps/pwa/e2e/words-*check.mjs`, at 320 px with 1.3× text) and fails on a page that scrolls sideways, words past an edge or words cut by their own box. It runs whatever the full run said, and has its own journal line (`TRIPWIRE words-screens green` or `red`), so neither hides the other. The red line names the checks that failed, the runner's last line (`TRIPWIRE words-screens red sha=…: FAILED screens, w1, w2, w3 (passed w4); read the run`), so a check that turns red while others still are shows as a changed line; a red with no such line means the run stopped before the checks finished. No pull-request run carries these checks (translation tooling design §2.5, slice T4); a new `words-*check.mjs` must be added to `apps/pwa/e2e/words-screens-all.mjs`, which `scripts/words/pseudo.test.mjs` enforces.

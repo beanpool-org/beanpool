@@ -86,6 +86,34 @@ export function chosenRestoreChoice(typed: string, choices: readonly RestoreChoi
 }
 
 /**
+ * The community a restore's field holds, by the name its chip shows (Global community, a saved community's name), or
+ * else the typed address's host: what the sign-in restore's sentences call it ("No account at Riverside uses this Google
+ * account…", recovery S2). The web names its page's community the same way (WelcomePage's `community` for WebRestore).
+ */
+export function restoreCommunityName(typed: string, choices: readonly RestoreChoice[]): string {
+    const chosen = chosenRestoreChoice(typed, choices);
+    if (chosen && chosen !== 'another') return chosen.kind === 'global' ? t('Global community') : chosen.name;
+    const address = normalizeNodeUrl(typed.trim());
+    try { return new URL(address).host || typed.trim(); } catch { return typed.trim(); }
+}
+
+/**
+ * Whether the address field is drawn on a screen where it comes and goes (Recover with Social): from what the member did,
+ * never from what the text spells. `another` (they tapped "another address", or typed in the field) keeps it, so a bare
+ * `global` or `mullum`, which reads back as a chip's address, does not unmount the field mid-word and close the keyboard;
+ * `chip` hides it, as the chip already is an address; before either (null) the text decides, so a field filled in for them
+ * (the copy's first community) stays hidden and an empty one is drawn.
+ */
+export function addressFieldShown(
+    pick: 'chip' | 'another' | null, typed: string, choices: readonly RestoreChoice[],
+): boolean {
+    if (pick === 'another') return true;
+    if (pick === 'chip') return false;
+    const chosen = chosenRestoreChoice(typed, choices);
+    return chosen === null || chosen === 'another';
+}
+
+/**
  * What the sign-in restore's "Which community?" field holds, for the lines that say so (vault rethink VR5; #2660 review
  * finding 3): the global community it starts with, the copy's first community it was filled with (by the copy's name for
  * it), or something else the member typed or picked. Never "the global community" for a field that holds another.
@@ -112,17 +140,17 @@ export function releaseFieldHints(
     if (holds.kind === 'copy') {
         return {
             hint: t('{community}, from your copy, is filled in. To open your account in another community, pick it above or type its name or address. Your name and picture come back from it.', { community: holds.name }),
-            a11y: t("{community}, from your copy, is filled in. Enter your community's name, like mullum, or its full address", { community: holds.name }),
+            a11y: t("{community}, from your copy, is filled in. Enter your community's name, like riverside, or its full address", { community: holds.name }),
         };
     }
     if (holds.kind === 'global') {
         return {
             hint: t('The global community is filled in. If you belong to a local community, type its name or address. Your name and picture come back from it.'),
-            a11y: t("The global community is filled in. Enter your community's name, like mullum, or its full address"),
+            a11y: t("The global community is filled in. Enter your community's name, like riverside, or its full address"),
         };
     }
     return {
         hint: t("Type your community's name or address, or pick one above. Your name and picture come back from it."),
-        a11y: t("Enter your community's name, like mullum, or its full address"),
+        a11y: t("Enter your community's name, like riverside, or its full address"),
     };
 }

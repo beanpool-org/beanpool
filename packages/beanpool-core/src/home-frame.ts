@@ -19,12 +19,16 @@
  *
  * Pure: no I/O and no Node built-ins (the barrel is bundled for the phone, barrel-is-universal.test.ts).
  */
-import { PRICING_CATEGORIES } from './pricing-catalog.js';
+import { PRICING_CATEGORIES, type PricingCategory } from './pricing-catalog.js';
 import { readSkySettings } from './sky.js';
 import { isTagId } from './tags/index.js';
 import { POST_TAGS_MAX } from './tags/post-tags.js';
 import { toolHomeCardTypes } from './tools/index.js';
+import { KNOWLEDGE_PLACE_LINE, LEARN_HOME_WORDS, knowledgeFeatureMode } from './knowledge.js';
+import { FORUM_HOME_WORDS, forumOn } from './forum.js';
 import { t, word, type WordKey } from './words.js';
+import { FIRST_STEPS_DAYS } from './first-steps.js';
+import { INTERESTS_WORDS } from './interests.js';
 import type { CardHue } from './brand-colours.js';
 
 // ── The shape ─────────────────────────────────────────────────────────────────────────────────────────────────────
@@ -110,6 +114,13 @@ export interface HomeNodeFacts {
     };
     /** The answer's card bodies, by instance id: a `safety` card the node sent is shown where the door has shut since. */
     cards?: Record<string, unknown>;
+    /**
+     * What the answer says of the reader (routes/home-answer.ts `me`), as far as which cards it can show goes: `wayBack`
+     * `words` when the 12 words are the only way back this server can see (DESIGN-home-default-fable.md §2.5, slice D1), so
+     * "Your way back in" is in the catalogue for them however they joined, on a node whose 12-words door is shut too.
+     * Absent (a node before D1, or the node's own build, which has no reader here): the door's rule alone.
+     */
+    me?: { wayBack?: string | null } | null;
 }
 /** The reader's role on this node as the node said it: null for none, undefined not heard. */
 export type HomeReaderRole = 'owner' | 'admin' | 'moderator' | null | undefined;
@@ -151,6 +162,14 @@ export interface HomeCardType {
      * the node to build. A chat card with no chat picked is drawn as "Pick a chat" and never asked. Absent: always.
      */
     asksWith?(settings: Record<string, unknown>): boolean;
+    /**
+     * A card that arrives on a Home its member already arranged (DESIGN-local-knowledge-amend-fable.md §3.6, Marty's pick 2,
+     * 11 Nov 2026): drawn once, after the member's own cards, while their saved list neither holds it nor carries the stamp
+     * `new:<id>` in `dismissed`; Remove, a move or "Keep on Home" writes the stamp in the member's own next save, and nothing
+     * is written by itself. The rule: {@link arrivingCards}, {@link keepArrivedCard}, and the stamp {@link removeCard},
+     * {@link moveCard} and {@link addCard} write (slice K7, with the `learn` card, the one type that has it).
+     */
+    arrives?: true;
 }
 
 /** The distances a saved search can be bounded to, in km. */
@@ -253,7 +272,15 @@ export type HomeChatGone = 'left' | 'hidden' | 'request';
  * unread count, whether they muted it, and its last lines), or `gone` alone.
  */
 export type HomeChatCard =
-    | { kind: HomeChatKind; name: string | null; unread: number; muted: boolean; lines: HomeChatLine[] }
+    | {
+        kind: HomeChatKind; name: string | null; unread: number; muted: boolean; lines: HomeChatLine[];
+        /**
+         * A direct chat's other person, by their key (slice C3): what the web, which keeps no list of conversations, builds
+         * the chat's key context from, so the member's own lines open too when the other person wrote none of the last
+         * three. The node tells a participant this already (the conversations list). Absent on a group's, from an older node.
+         */
+        peer?: string;
+    }
     | { gone: HomeChatGone };
 
 /**
@@ -313,15 +340,18 @@ const everywhere = () => true;
 const notGlobal = (a: HomeNodeFacts) => a.profile !== 'global';
 
 /**
- * Arrange's words, one set for both apps (DESIGN-home-layout-fable.md §3.2, §3.7), shown through t(). The bar says arrows
- * only: holding a band to drag is slices L3 and L4, and it says so when they land.
+ * Arrange's words, one set for both apps (DESIGN-home-layout-fable.md §3.2, §3.7), shown through t(). Both apps say
+ * `barDrag` and `openedDrag`, which promise the hold-and-drag they have (DESIGN-home-arrange-in-place-fable.md §2.9; the
+ * phone's drag is slice A4). `bar` and `opened`, the arrows-only lines from before the drag, are drawn by neither now.
  */
 export const ARRANGE_WORDS = {
     name: word('Arrange'),
     more: word('Arrange ›'),
     link: word('Arrange: move the cards on Home'),
     bar: word("Arrange Home: use the arrows. Done when you're happy."),
+    barDrag: word("Arrange Home: hold a card to drag it, or use the arrows. Done when you're happy."),
     opened: word('Arrange Home. Use the arrows on each card.'),
+    openedDrag: word('Arrange Home. Hold a card to drag it, or use the arrows on each card.'),
     stays: word('Stays here'),
     done: word('Done arranging Home'),
 } as const;
@@ -337,14 +367,18 @@ export const HOME_CARD_TYPES: readonly HomeCardType[] = [
     { id: 'needs', hue: 'sage', name: word('Needs you'), line: word('Things waiting on you, first.'), group: 'you', fixed: true, asks: 'node', onNode: everywhere },
     {
         id: 'safety', hue: 'sage', name: word('Your way back in'), line: word('A reminder to keep your 12 words safe.'), group: 'start', asks: 'node',
-        onNode: (a) => a.features.wordsDoor !== false || !!a.cards?.safety,
+        // Where the 12-words door is open, where the node sent the 12-words door's own card, and for every member whose 12
+        // words are the only way back (`me.wayBack`, §2.5): an invited member on an invite-only local community among them
+        // (review of #3114, finding 1: `wordsDoor: false` kept the card out for all of them).
+        onNode: (a) => a.features.wordsDoor !== false || !!a.cards?.safety || a.me?.wayBack === 'words',
     },
     { id: 'find', hue: 'sage', name: word('Find your community'), line: word('Communities near you, to join.'), group: 'start', asks: 'node', onNode: (a) => a.profile === 'global' },
-    // A newcomer's Home until the tour ends (tour.ts): drawn by the apps while the account's `tour` says neither done nor skipped.
+    // Welcome (DESIGN-home-default-fable.md §2.3), first in the default list: drawn by the apps while `welcomeDrawn` says.
+    // It hides nothing. Its caption becomes "Welcome" with its body (slice D2) and the words' drafts (D4).
     { id: 'start', hue: 'sky', name: word('Getting started'), line: word('A one-minute look at the other tabs.'), group: 'start', asks: 'none', onNode: everywhere },
     { id: 'steps', hue: 'sky', name: word('First steps'), globalName: word('Your first week'), line: word('Things to do in your first weeks.'), group: 'start', asks: 'node', onNode: everywhere },
     { id: 'tips', hue: 'indigo', name: word('Tips'), line: word('One tip at a time on how things work.'), group: 'start', asks: 'none', onNode: everywhere },
-    { id: 'interests', hue: 'pink', name: word('What are you into?'), line: word('Star what you like to see it first.'), group: 'start', asks: 'none', onNode: everywhere },
+    { id: 'interests', hue: 'pink', name: word('What are you into?'), line: INTERESTS_WORDS.line, group: 'start', asks: 'none', onNode: everywhere },
     { id: 'deals', hue: 'teal', name: word('Your deals'), line: word('Open deals and ones waiting on you.'), group: 'you', asks: 'node', onNode: (a) => notGlobal(a) && a.features.escrow !== false },
     {
         id: 'enterprise', hue: 'clay', name: word('Your enterprise'), line: word('Requests for the enterprise you keep.'), group: 'you', asks: 'node',
@@ -355,6 +389,21 @@ export const HOME_CARD_TYPES: readonly HomeCardType[] = [
     { id: 'shop', hue: 'clay', name: word('Your shop and tools'), line: word('Your shop, and things you can do on your own.'), group: 'you', asks: 'node', onNode: everywhere },
     { id: 'events', hue: 'violet', name: word('Coming up'), line: word('Events coming up soon.'), group: 'around', asks: 'node', onNode: everywhere },
     { id: 'market', hue: 'orange', name: word('New in the Market'), globalName: word('Near you'), line: word('The newest listings near you.'), group: 'around', asks: 'node', onNode: everywhere },
+    // What neighbours are asking for, the Needs a member can answer with nothing (DESIGN-cold-start-trades-fable.md §2.4, slice
+    // N1): real open Needs only, the member's stars first, and no body while there are none. On every node, since the worldwide
+    // community has Needs too (it gets the card, not the push).
+    { id: 'asked', hue: 'orange', name: word('Asked near you'), line: word('Things neighbours are asking for, what you star first.'), group: 'around', asks: 'node', onNode: everywhere },
+    // Learn something local (DESIGN-local-knowledge-amend-fable.md §3.6, slice K7): up to three pages of Local knowledge, the
+    // newest of the last 14 days and the day's pick, built by the node where Learn is on (`features.knowledge`); where it is
+    // off and the node shows previews (`showcase`, the global community) the apps draw Example Valley's samples (§2.9). It
+    // arrives once on a Home its member already arranged (`arrives`), since a saved list never gains a type by itself. An app
+    // asks for it and draws it only once it has its body (each app's HOME_DRAWN), as for every type.
+    { id: 'learn', hue: 'sage', name: LEARN_HOME_WORDS.name, line: KNOWLEDGE_PLACE_LINE, group: 'around', asks: 'node', onNode: (a) => knowledgeFeatureMode(a.features) !== 'hidden', arrives: true },
+    // The forum's three newest topics (DESIGN-forums-fable.md §14, slice F3): where the forum is on, read by the app itself from
+    // the forum's own list (its kept copy with no connection), so the node builds nothing for it. An app draws it only once it
+    // has its body (each app's HOME_DRAWN): the phone from F3; the web's card is its own slice. Not in the default list yet:
+    // the design puts it in the worldwide community's starter set, and today both apps' defaults are one list for every kind.
+    { id: 'forum', hue: 'blue', name: FORUM_HOME_WORDS.name, line: FORUM_HOME_WORDS.line, group: 'around', asks: 'none', onNode: (a) => forumOn({ forum: a.features.forum }) },
     {
         id: 'search', hue: 'orange', name: word('A saved search'), line: word('Listings that match words you choose, near you.'), group: 'around',
         multiple: { max: 5 }, asks: 'node', onNode: everywhere, readSettings: readSearchSettings,
@@ -395,16 +444,42 @@ export const HOME_CARD_TYPES: readonly HomeCardType[] = [
 
 const TYPES: ReadonlyMap<string, HomeCardType> = new Map(HOME_CARD_TYPES.map((t) => [t.id, t]));
 const RANK: ReadonlyMap<string, number> = new Map(HOME_CARD_TYPES.map((t, i) => [t.id, i]));
+/** Each tool's card type (tools/index.ts): a member's own choice, kept by Reset. */
+const TOOL_CARD_TYPES: ReadonlySet<string> = new Set(toolHomeCardTypes().map((t) => t.id));
 
 /** The registry's entry for a type, or undefined for one this build doesn't know (kept, not drawn, not built). */
 export const homeCardType = (type: string): HomeCardType | undefined => TYPES.get(type);
 
 /**
- * A card's hue (S1): the type's hue from the catalogue.
+ * The hue a saved search takes from its category (DESIGN-home-look-fable.md §2.2, slice 2): each category's tile colour
+ * (brand-colours `tile`), as the nearest card hue. Labour is yellow, not amber: amber on Home means "waiting on you" and is
+ * never a default. Typed on the category ids, so a category added to the catalogue without a hue here fails the compiler.
+ */
+export const HOME_CATEGORY_HUES: Readonly<Record<PricingCategory, CardHue>> = {
+    food: 'orange', services: 'blue', labour: 'yellow', tools: 'sand', goods: 'sand', garden: 'lime', housing: 'clay',
+    transport: 'sky', education: 'indigo', arts: 'pink', health: 'teal', care: 'rose', animals: 'green', tech: 'sky',
+    energy: 'yellow', mindset: 'plum', general: 'sage',
+};
+
+/** The hue a chat card takes from the kind of chat it shows: a direct chat sage, a group rose, an event's violet, an enterprise's clay. */
+export const HOME_CHAT_KIND_HUES: Readonly<Record<HomeChatKind, CardHue>> = { dm: 'sage', group: 'rose', event: 'violet', enterprise: 'clay' };
+
+/**
+ * A card's hue: the type's hue from the catalogue (S1); a saved search with a category takes the category's, and a chat card
+ * with a chat picked takes its kind's (S2). A search with no category keeps orange, a chat with none picked keeps sage.
  * Sage for an unknown type or instance.
  */
-export const homeCardHue = (instance?: Pick<HomeCardInstance, 'type'> | null): CardHue =>
-    (instance?.type ? TYPES.get(instance.type)?.hue : undefined) ?? 'sage';
+export const homeCardHue = (instance?: Pick<HomeCardInstance, 'type'> & { settings?: unknown } | null): CardHue => {
+    if (!instance?.type) return 'sage';
+    if (instance.type === 'search') {
+        const category = readSearchSettings(instance.settings).category;
+        if (category) return HOME_CATEGORY_HUES[category as PricingCategory];
+    } else if (instance.type === 'chat') {
+        const chat = readChatSettings(instance.settings);
+        if ('kind' in chat) return HOME_CHAT_KIND_HUES[chat.kind];
+    }
+    return TYPES.get(instance.type)?.hue ?? 'sage';
+};
 
 /** The types always drawn and never in a member's list. */
 export const HOME_FIXED_TYPES: readonly string[] = HOME_CARD_TYPES.filter((t) => t.fixed).map((t) => t.id);
@@ -415,29 +490,123 @@ export const HOME_V1_CARD_IDS: readonly string[] = [
     'joined', 'pulse', 'beans', 'notices', 'invite', 'community',
 ];
 
-/** The usual five (§3): the same on a local community and on the worldwide one. */
-export const HOME_NEWCOMER_FIVE: readonly string[] = ['steps', 'tips', 'market', 'events', 'notices'];
-/** Cards that ride along in the starter set without counting: each shows only while its own rule says. */
-const NEWCOMER_RIDERS: readonly string[] = ['safety', 'interests'];
-
 /**
- * The starter set (DESIGN-getting-started-fable.md §1): the usual five, with "Your way back in" (shown only on its
- * schedule) first and "What are you into?" (shown while nothing is starred) after Tips. What Home holds after the tour is
- * skipped, or done with no card picked: Home is never left empty.
+ * The default list (scratch/fable-design/DESIGN-home-default-fable.md §2.2, Marty's picks of 13 Nov 2026): a newcomer's
+ * Home from the first second, the community first and the chores second, in the phone's order (the web packs the same
+ * order into its columns). Seventeen of the 24, which leaves seven for the member's own: the Pulse came back after Coming
+ * up on Marty's pick of 14 Nov 2026 (scratch/fable-design/DESIGN-pulse-home-fable.md §3.5, slice P0), so a new member
+ * finds it on the screen the app opens on, and Learn something local follows Asked near you (DESIGN-local-knowledge-amend-
+ * fable.md §3.6 "Starter set", slice K7), with the slice that draws it on both apps (each app holds that it draws every card
+ * of this list). Each is drawn only while it has
+ * something to say, by the rule it already follows (§2.1 rule 3), so a newcomer sees about six to ten on day one and the
+ * rest arrive in their places as they have something:
+ *
+ * | Card | Drawn when |
+ * |---|---|
+ * | `start` (Welcome) | A newcomer's, until the tour is taken or Got it (1.4.7's Not now): full for seven days, one band to day 30, then never ({@link welcomeShape}) |
+ * | `safety` (Your way back in) | On its schedule only, for an account with no second way back (the node's `me.wayBack`), on any node, its 12-words door shut or not (the web since D3, the phone since D2 and D2b, both reading core's gate with `me`) |
+ * | `steps` (First steps) | A line is left, in the first 30 days (first-steps.ts `FIRST_STEPS_DAYS`) |
+ * | `market` (New in the Market) | A listing exists, or the community's examples |
+ * | `interests` (What are you into?) | Until the first star |
+ * | `events` (Coming up) | An event is coming |
+ * | `pulse` (The Pulse) | A neighbour shared something in the last seven days (routes/home-answer.ts `PULSE_DAYS`) |
+ * | `beans` (Your Beans) | Beans are on here |
+ * | `asked` (Asked near you) | A neighbour has an open Need |
+ * | `learn` (Learn something local) | Learn is on and shows a page; an owner or admin also while it shows none, or pages wait to be checked |
+ * | `deals` (Your deals) | An open deal |
+ * | `groups` (Your groups) | In a group |
+ * | `decide` (Decide) | A Decision or poll is open |
+ * | `notices` (From your community) | An unseen notice |
+ * | `joined` (Who joined) | Someone joined this week |
+ * | `tips` (Tips) | One a day until all are seen |
+ * | `sky` (Sun and moon) | The community has a place |
+ *
+ * First steps stands above the Market (scratch/fable-design/DESIGN-onboarding-home-landing-fable.md §4.1 item 6, Marty's
+ * pick of 21 Nov 2026, slice S5): on a Home never arranged only, since no saved Home is touched.
+ *
+ * Needs you stays fixed first and the community card fixed last; on the worldwide community Find your community stays
+ * pinned under Needs you, and the cards it has no feature for (Your Beans, Your deals, Decide) are never asked for.
  */
-export const HOME_STARTER_SET: readonly string[] = [
-    NEWCOMER_RIDERS[0], HOME_NEWCOMER_FIVE[0], HOME_NEWCOMER_FIVE[1], NEWCOMER_RIDERS[1], ...HOME_NEWCOMER_FIVE.slice(2),
+export const HOME_DEFAULT_LIST: readonly string[] = [
+    'start', 'safety', 'steps', 'market', 'interests', 'events', 'pulse', 'beans', 'asked', 'learn', 'deals', 'groups', 'decide', 'notices',
+    'joined', 'tips', 'sky',
 ];
 
-/** The starter set as card instances. */
+/**
+ * The default list less Welcome (§3 "Restore default?"): what Reset to defaults puts back, and what a Home with no saved
+ * layout holds once the tour has ended. Welcome is a newcomer's, never a reset's.
+ */
+export const HOME_STARTER_SET: readonly string[] = HOME_DEFAULT_LIST.filter((id) => id !== 'start');
+
+/** The default list less Welcome, as card instances. */
 export const starterCards = (): HomeCardInstance[] => HOME_STARTER_SET.map((id) => ({ id, type: id }));
 
 /**
- * A newcomer's Home (§1): Getting started alone, between the fixed Needs you and Your community (and under a pinned Find
- * your community on global). The starter set arrives when the tour ends ({@link endTourLayout}).
+ * A newcomer's Home (§2.2): the default list, Welcome on top, between the fixed Needs you and Your community (and under a
+ * pinned Find your community on global). Nothing waits behind the tour: every card is there from the first second.
  */
 export function defaultCards(_profile: 'local' | 'global' | string = 'local'): HomeCardInstance[] {
-    return [{ id: 'start', type: 'start' }];
+    return HOME_DEFAULT_LIST.map((id) => ({ id, type: id }));
+}
+
+/** How long Welcome stays full, in days after joining; a band after (DESIGN-onboarding-home-landing-fable.md §4.2). */
+export const WELCOME_DAYS = 7;
+
+/** How Welcome is drawn: full, one band, or not at all ({@link welcomeShape}). */
+export type WelcomeShape = 'full' | 'band' | null;
+
+/**
+ * How long Welcome is drawn at all, in days after joining: the newcomer's window, the same 30 days First steps keeps
+ * (first-steps.ts `FIRST_STEPS_DAYS`). After it the member is no newcomer, and their Home is unchanged by the welcome
+ * (DESIGN-onboarding-home-landing-fable.md §3.3 "A returning member", §4.2 "Day 30": no band).
+ */
+export const WELCOME_BAND_DAYS = FIRST_STEPS_DAYS;
+
+/**
+ * How Welcome is drawn (DESIGN-onboarding-home-landing-fable.md §3.3, §4.2-§4.3, slice S5): `full` for seven days after
+ * joining, then `band`, one line with its ×, up to day 30 ({@link WELCOME_BAND_DAYS}), then `null`: a newcomer's only, so a
+ * member who joined months ago and never ended the tour meets no welcome on a new app. Inside those days, `null` once the
+ * tour is done or Got it (a skip, the record 1.4.7's Not now writes too); it never leaves without the member's tap, and
+ * never stays a screen tall for a month. `tourOver` is the account's record saying done or skipped (tour.ts `tourEnded`);
+ * a join date the node didn't send or can't be read keeps it full, never hides it.
+ */
+export function welcomeShape(tourOver: boolean, joinedAt: string | null | undefined, now: number = Date.now()): WelcomeShape {
+    if (tourOver) return null;
+    const joined = typeof joinedAt === 'string' ? Date.parse(joinedAt) : NaN;
+    if (!Number.isFinite(joined)) return 'full';
+    const age = now - joined;
+    if (age < WELCOME_DAYS * 86_400_000) return 'full';
+    return age < WELCOME_BAND_DAYS * 86_400_000 ? 'band' : null;
+}
+
+/**
+ * Whether Welcome is drawn full ({@link welcomeShape} `full`): the web's Welcome card, which has no band yet (slice W2), and
+ * "Take the tour again", which puts the card back on a Home only inside the first seven days.
+ */
+export function welcomeDrawn(tourOver: boolean, joinedAt: string | null | undefined, now: number = Date.now()): boolean {
+    return welcomeShape(tourOver, joinedAt, now) === 'full';
+}
+
+/**
+ * A card the member made rather than took from the catalogue (§3 "Restore default?"): a saved search, a chat, Your tools,
+ * a tool's card, or a type this build doesn't know (a newer app's, kept whatever it is). Reset keeps these, after the defaults.
+ */
+export function isOwnCard(card: Pick<HomeCardInstance, 'type'>): boolean {
+    const t = TYPES.get(card.type);
+    return !t || !!t.multiple || card.type === 'tools' || TOOL_CARD_TYPES.has(card.type);
+}
+
+/**
+ * Reset to defaults (§3): the default list less Welcome, then the cards the member made ({@link isOwnCard}) in their order,
+ * at most 24. The schedule's dismissals (Your way back in) and the view are kept: neither is a card. `now` stamps `updatedAt`.
+ */
+export function resetHomeLayout(layout: HomeLayoutV2 | null, now: number = Date.now()): HomeLayoutV2 {
+    const defaults = starterCards();
+    const have = new Set(defaults.map((c) => c.id));
+    const own = (layout?.cards ?? []).filter((c) => isOwnCard(c) && !have.has(c.id));
+    const cards = [...defaults, ...own].slice(0, HOME_FRAME_LIMITS.cards);
+    const view = layout?.view ? { view: layout.view } : {};
+    return { v: 2, cards, dismissed: { ...(layout?.dismissed ?? {}) }, updatedAt: new Date(now).toISOString(), ...view };
 }
 
 /** A newcomer's whole layout, never edited (`updatedAt` null). */
@@ -634,7 +803,8 @@ export function newInstanceId(type: string, taken: ReadonlySet<string>, random: 
 /**
  * A card added to Home (§1.3): first, after any leading cards in `pinned` (a pinned Find your community stays on top).
  * A one-of-a-kind type already there, an instance type at its limit, a Home at 24, a fixed or unknown type: refused,
- * the layout unchanged. `settings` go through the type's reader. `now` stamps `updatedAt`.
+ * the layout unchanged. `settings` go through the type's reader. `now` stamps `updatedAt`, and an arriving type's stamp
+ * (`new:<type>`): the member chose it, so taking it off later never brings it back as arriving.
  */
 export function addCard(
     layout: HomeLayoutV2 | null,
@@ -655,20 +825,33 @@ export function addCard(
     let at = 0;
     while (at < base.cards.length && pinned.has(base.cards[at].id)) at++;
     const cards = [...base.cards.slice(0, at), card, ...base.cards.slice(at)];
-    return { ok: true, id, layout: { ...base, cards, updatedAt: new Date(opts.now ?? Date.now()).toISOString() } };
+    const stamp = new Date(opts.now ?? Date.now()).toISOString();
+    return { ok: true, id, layout: { ...base, cards, dismissed: stampedIfArrives(base.dismissed, type, stamp), updatedAt: stamp } };
 }
 
-/** A card taken off Home: the instance goes, its settings and any dismissal with it. Unchanged when it isn't there. */
+/**
+ * A card taken off Home: the instance goes, its settings and any dismissal with it. A card of an arriving type leaves its
+ * stamp (`new:<type>`), so it never arrives again; one drawn as arriving and not in the list leaves the stamp alone, the
+ * list as it was. Unchanged when it is neither.
+ */
 export function removeCard(layout: HomeLayoutV2 | null, id: string, now: number = Date.now()): HomeLayoutV2 {
     const base = layout ?? defaultHomeLayout();
-    if (!base.cards.some((c) => c.id === id)) return base;
+    const at = new Date(now).toISOString();
+    const card = base.cards.find((c) => c.id === id);
+    if (!card) {
+        return isArriving(layout, id) ? { ...base, dismissed: { ...base.dismissed, [arrivedStamp(id)]: at }, updatedAt: at } : base;
+    }
     const { [id]: _gone, ...dismissed } = base.dismissed;
-    return { ...base, cards: base.cards.filter((c) => c.id !== id), dismissed, updatedAt: new Date(now).toISOString() };
+    return { ...base, cards: base.cards.filter((c) => c.id !== id), dismissed: stampedIfArrives(dismissed, card.type, at), updatedAt: at };
 }
 
-/** A card moved one place up (-1) or down (+1) in the list. Unchanged at an end or when it isn't there. */
+/**
+ * A card moved one place up (-1) or down (+1) in the list. A card drawn as arriving is kept first ({@link keepArrivedCard}:
+ * last in the list, stamped), then moved, so a move always writes its stamp. Unchanged at an end or when it isn't there.
+ */
 export function moveCard(layout: HomeLayoutV2 | null, id: string, delta: -1 | 1, now: number = Date.now()): HomeLayoutV2 {
-    const base = layout ?? defaultHomeLayout();
+    const kept = isArriving(layout, id) ? keepArrivedCard(layout, id, now) : null;
+    const base = kept ?? layout ?? defaultHomeLayout();
     const from = base.cards.findIndex((c) => c.id === id);
     const to = from + delta;
     if (from < 0 || to < 0 || to >= base.cards.length) return base;
@@ -678,20 +861,14 @@ export function moveCard(layout: HomeLayoutV2 | null, id: string, delta: -1 | 1,
 }
 
 /**
- * Home as the tour leaves it (§3), in one layout write: Getting started goes; when nothing else is left on Home but a
- * pinned card (the member skipped, or tapped Done with no card picked), the starter set is added after the pinned ones.
- * A member who put Getting started on a Home they had already set up keeps that Home as it was, less the card.
+ * Home as the tour leaves it (DESIGN-home-default-fable.md §2.3), in one layout write: Welcome goes and nothing is added,
+ * since the cards are already there. A Home never saved is the default list less Welcome; a Home the member arranged is
+ * kept as it was, less the card.
  */
-export function endTourLayout(layout: HomeLayoutV2 | null, opts: { pinned?: readonly string[]; now?: number } = {}): HomeLayoutV2 {
+export function endTourLayout(layout: HomeLayoutV2 | null, opts: { now?: number } = {}): HomeLayoutV2 {
     const base = layout ?? defaultHomeLayout();
-    const now = new Date(opts.now ?? Date.now()).toISOString();
     const { start: _gone, ...dismissed } = base.dismissed;
-    const kept = base.cards.filter((c) => c.type !== 'start');
-    const pinned = new Set(opts.pinned ?? []);
-    if (kept.some((c) => !pinned.has(c.id))) return { ...base, cards: kept, dismissed, updatedAt: now };
-    const have = new Set(kept.map((c) => c.id));
-    const cards = [...kept, ...starterCards().filter((c) => !have.has(c.id))].slice(0, HOME_FRAME_LIMITS.cards);
-    return { ...base, cards, dismissed, updatedAt: now };
+    return { ...base, cards: base.cards.filter((c) => c.type !== 'start'), dismissed, updatedAt: new Date(opts.now ?? Date.now()).toISOString() };
 }
 
 /**
@@ -710,6 +887,52 @@ export function cardSettings(card: HomeCardInstance): Record<string, unknown> | 
     return reader ? reader(card.settings) : undefined;
 }
 
+// ── A card that arrives (DESIGN-local-knowledge-amend-fable.md §3.6, Marty and Damo's pick 2 of 11 Nov 2026; slice K7) ──
+
+/**
+ * The stamp an arriving type leaves in `dismissed` once its member has acted on it (Keep on Home, Remove, a move, or Add a
+ * card): `new:<type>`. `dismissed` keeps any id of up to 32 characters with a date ({@link checkHomeLayout}), the apps read
+ * only `safety` from it, and Remove, Reset and the tour's end each keep every other key, so the stamp outlives the card.
+ */
+export const arrivedStamp = (type: string): string => `new:${type}`;
+
+const stampedIfArrives = (dismissed: Record<string, string>, type: string, at: string): Record<string, string> =>
+    TYPES.get(type)?.arrives ? { ...dismissed, [arrivedStamp(type)]: at } : dismissed;
+
+/**
+ * The cards that arrive on this Home, in the catalogue's order: each one-of-a-kind type marked `arrives` that the member's
+ * list (the default list, for a Home never saved) neither holds nor carries the stamp of, while the list has room for it
+ * (Keep on Home must be able to keep it). The apps draw them after the member's own cards, by the type's own rules (on this
+ * node, something to show), until the member acts on one; nothing is written by itself. A type the default list holds
+ * never arrives on a Home never saved.
+ */
+export function arrivingCards(layout: HomeLayoutV2 | null): HomeCardInstance[] {
+    const cards = layout?.cards ?? defaultCards();
+    const dismissed = layout?.dismissed ?? {};
+    if (cards.length >= HOME_FRAME_LIMITS.cards) return [];
+    return HOME_CARD_TYPES
+        .filter((t) => t.arrives && !t.fixed && !t.multiple && !cards.some((c) => c.type === t.id) && !(arrivedStamp(t.id) in dismissed))
+        .map((t) => ({ id: t.id, type: t.id }));
+}
+
+const isArriving = (layout: HomeLayoutV2 | null, id: string): boolean => arrivingCards(layout).some((c) => c.id === id);
+
+/** The list the apps draw from: the member's cards, then the cards that arrive ({@link arrivingCards}). */
+export const homeCardsWithArrivals = (layout: HomeLayoutV2 | null): HomeCardInstance[] =>
+    [...(layout?.cards ?? defaultCards()), ...arrivingCards(layout)];
+
+/**
+ * "Keep on Home" on a card drawn as arriving: it joins the member's list where it was drawn (last) and its stamp is written,
+ * in this one save. Unchanged when the card isn't arriving.
+ */
+export function keepArrivedCard(layout: HomeLayoutV2 | null, id: string, now: number = Date.now()): HomeLayoutV2 {
+    const base = layout ?? defaultHomeLayout();
+    const card = arrivingCards(layout).find((c) => c.id === id);
+    if (!card) return base;
+    const at = new Date(now).toISOString();
+    return { ...base, cards: [...base.cards, card], dismissed: { ...base.dismissed, [arrivedStamp(card.type)]: at }, updatedAt: at };
+}
+
 // ── Asking ────────────────────────────────────────────────────────────────────────────────────────────────────────
 
 /** Catalogue order, then id: a move in the list never changes it. Unknown types last (never asked anyway). */
@@ -721,23 +944,37 @@ export function compareForAsk(a: Pick<HomeCardInstance, 'id' | 'type'>, b: Pick<
 }
 
 /**
+ * What "Your way back in" goes by besides its own word (way-back-schedule.ts): the balance, from Your Beans, and an open
+ * deal, from Your deals. Both can be taken off Home, so they are asked with it whether the list holds them or not (review
+ * of #3341): the node builds a card asked by its type's id whatever the saved list says (apps/server routes/home-answer.ts
+ * `BUILT_WHEN_ASKED`), and the apps draw only the list, so the card comes back on the same days on the phone and the web
+ * whatever the member keeps on Home.
+ */
+export const WAY_BACK_ASKS: readonly string[] = ['beans', 'deals'];
+
+/**
  * The instance ids to ask the node for (`cards=`), in catalogue order then id, so the same set is the same address
  * whatever the member's order and a repeat read can be a 304: the fixed two, every instance in the list whose type this
  * build knows and the node builds (`asks: 'node'`) and whose settings give it something to build (`asksWith`: a chat
  * card with no chat picked is not), and any `pinned` type (asked for whatever the list says). An unknown type is never
- * asked: this build couldn't draw its body.
+ * asked: this build couldn't draw its body. A card that arrives ({@link arrivingCards}) is asked as one in the list is.
+ * Where "Your way back in" is asked, so are the cards it goes by ({@link WAY_BACK_ASKS}), on the list or not.
+ *
+ * `shows`: whether the app asks a type at all (one it draws, on a node that shows it); a type it says no to is never asked,
+ * and "Your way back in" left out that way brings nothing with it.
  */
-export function cardsToAsk(layout: HomeLayoutV2 | null, pinned: readonly string[] = []): string[] {
-    const cards = layout?.cards ?? defaultCards();
+export function cardsToAsk(layout: HomeLayoutV2 | null, pinned: readonly string[] = [], shows: (type: string) => boolean = () => true): string[] {
+    const cards = homeCardsWithArrivals(layout);
     const want = new Map<string, Pick<HomeCardInstance, 'id' | 'type'>>();
     const add = (c: Pick<HomeCardInstance, 'id' | 'type' | 'settings'>) => {
         const t = TYPES.get(c.type);
-        if (t?.asks !== 'node' || want.has(c.id)) return;
+        if (t?.asks !== 'node' || want.has(c.id) || !shows(c.type)) return;
         if (t.asksWith && !t.asksWith(t.readSettings ? t.readSettings(c.settings) : {})) return;
         want.set(c.id, c);
     };
     for (const id of HOME_FIXED_TYPES) add({ id, type: id });
     for (const id of pinned) add({ id, type: id });
     for (const c of cards) add(c);
+    if ([...want.values()].some((c) => c.type === 'safety')) for (const id of WAY_BACK_ASKS) add({ id, type: id });
     return [...want.values()].sort(compareForAsk).map((c) => c.id);
 }

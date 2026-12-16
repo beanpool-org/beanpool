@@ -83,8 +83,9 @@ async function openScenario(browser, origin, view, { join, nonce: nonceAnswer } 
     const seen = {
         nonces: [], joins: [], providerVisits: [], violations: [], unexpectedHosts: new Set(), members: new Set(), membershipDown: false,
         doorShut: false, probes: [], enrolled: new Map(),
-        // G11-d: key → the sign-in copy its join carried, with the sign-in's own sub; the recovery sessions and calls.
-        copies: new Map(), collections: new Map(), restoreNonces: [], restoreCalls: [],
+        // G11-d: key → the sign-in copy its join carried, with the sign-in's own sub; the recovery sessions and calls; and
+        // (recovery S1) each throwaway key's find held for its collect.
+        copies: new Map(), collections: new Map(), restoreNonces: [], restoreCalls: [], holds: new Map(),
         // The invite join: every redeem, each member's name, the key the one code went to, and whether the answer to
         // the redeem that takes it is lost (loseInviteAnswer) or something happens first (onInviteTaken). dropInvite:
         // the redeem never reaches the node (the connection drops on the way there).
@@ -162,7 +163,7 @@ async function openScenario(browser, origin, view, { join, nonce: nonceAnswer } 
         const reply = (status, body, headers = {}) => route.fulfill({ status, contentType: 'application/json', headers, body: JSON.stringify(body) });
         const p = url.pathname;
         if (p === '/api/community/info') {
-            return reply(200, { memberCount: 3, postCount: 4, transactionCount: 0, commonsBalance: 0, profile: 'global', features: { openJoin: !seen.doorShut, beans: false } });
+            return reply(200, { memberCount: 3, postCount: 4, transactionCount: 0, commonsBalance_c: 0, profile: 'global', features: { openJoin: !seen.doorShut, beans: false } });
         }
         // Free unless another member has it, case forgiven; `exclude` leaves a member's own name out (isCallsignAvailable).
         if (p.startsWith('/api/members/callsign-available/')) {
@@ -194,44 +195,43 @@ async function openScenario(browser, origin, view, { join, nonce: nonceAnswer } 
             const answer = nonceAnswer ? nonceAnswer(nonce) : null;
             return reply(200, answer ?? { nonce, expiresInSeconds: 600, providers: ['google', 'apple', 'facebook'], clientIds: CLIENT_IDS });
         }
-        // The node's recovery routes (routes/recovery-collect.ts), for G11-d: a session bound to the key that opened it.
-        // The lookup as the global node answers it (routes/community.ts, guestListingsOnly): the whole name, case forgiven.
-        if (p.startsWith('/api/recovery/lookup/')) {
-            const typed = decodeURIComponent(p.split('/').pop()).toLowerCase();
-            return reply(200, [...seen.copies.entries()]
-                .filter(([, c]) => c.callsign.toLowerCase() === typed)
-                .map(([publicKey, c]) => ({ publicKey, callsign: c.callsign, joinedAt: 1, avatarUrl: null, canRecoverByGuardians: false, canRecoverBySso: true })));
-        }
         // The member's own view of recoveries against their account (the app asks once it is in): not a restore's call.
         if (p === '/api/recovery/collect/mine') return reply(200, { collections: [] });
-        if (p.startsWith('/api/recovery/collect')) {
+        // The node's find and recovery routes (routes/recovery-collect.ts), for G11-d with nothing typed (recovery S1): a
+        // find nonce bound to the key that asked; the find naming every account the verified sign-in protects, held for
+        // that key; the collect by that hold, which opens the session and releases the copy in the same request.
+        if (p === '/api/recovery/find-nonce' || p === '/api/recovery/find' || p.startsWith('/api/recovery/collect')) {
             const body = JSON.parse(req.postData() || '{}');
             seen.restoreCalls.push({ path: p, key, body });
-            if (p === '/api/recovery/collect') {
-                const owner = [...seen.copies.entries()].find(([, c]) => c.callsign.toLowerCase() === String(body.callsign).toLowerCase());
-                if (!owner) return reply(400, { error: 'That account has no recovery fragments to collect.' });
-                const id = `col-${seen.collections.size + 1}`;
-                seen.collections.set(id, { owner: owner[0], eph: key, released: false });
-                return reply(200, { collectionId: id, generation: 1, expiresAt: Date.now() + 3_600_000, threshold: 1, progress: null });
-            }
-            const col = seen.collections.get(body.collectionId);
-            if (!col || col.eph !== key) return reply(404, { error: 'No recovery session for this device.' });
-            const copy = seen.copies.get(col.owner);
-            if (p === '/api/recovery/collect/sso-nonce') {
+            if (p === '/api/recovery/find-nonce') {
                 const nonce = `restore-nonce-${seen.restoreNonces.length + 1}-${'y'.repeat(24)}`;
                 seen.restoreNonces.push({ nonce, key });
                 return reply(200, { nonce, expiresInSeconds: 600, clientIds: CLIENT_IDS });
             }
-            if (p === '/api/recovery/collect/sso') {
+            if (p === '/api/recovery/find') {
                 const issued = seen.restoreNonces.find((n) => n.nonce === body.nonce && n.key === key);
                 const claims = JSON.parse(Buffer.from(String(body.idToken).split('.')[1] || '', 'base64url').toString() || '{}');
                 const sub = issued && claims.nonce === body.nonce ? claims.sub : null;
                 if (issued) seen.restoreNonces = seen.restoreNonces.filter((n) => n !== issued);
                 if (!sub) return reply(401, { error: 'That sign-in could not be matched to this request.', code: 'sign_in' });
-                if (!copy || copy.provider !== body.provider || copy.sub !== sub) return reply(400, { error: 'That sign-in account is not the keeper for this recovery.' });
-                col.released = true;
-                return reply(200, { collected: 1, threshold: 1, enough: true });
+                const accounts = [...seen.copies.entries()].filter(([, c]) => c.provider === body.provider && c.sub === sub)
+                    .map(([publicKey, c]) => ({ publicKey, callsign: c.callsign }));
+                // A find that names nobody holds nothing, and ends this key's older hold too.
+                if (accounts.length) seen.holds.set(key, { provider: body.provider, sub, accounts });
+                else seen.holds.delete(key);
+                return reply(200, { accounts });
             }
+            if (p === '/api/recovery/collect') {
+                const hold = seen.holds.get(key);
+                if (!hold || !hold.accounts.some((a) => a.publicKey === body.candidatePublicKey)) return reply(400, { error: "Sign in with your account's sign-in first." });
+                seen.holds.delete(key);
+                const id = `col-${seen.collections.size + 1}`;
+                seen.collections.set(id, { owner: body.candidatePublicKey, eph: key, released: true });
+                return reply(200, { collectionId: id, generation: 1, expiresAt: Date.now() + 3_600_000, threshold: 1, progress: { collected: 1, threshold: 1, enough: true } });
+            }
+            const col = seen.collections.get(body.collectionId);
+            if (!col || col.eph !== key) return reply(404, { error: 'No recovery session for this device.' });
+            const copy = seen.copies.get(col.owner);
             if (p === '/api/recovery/collect/fragments') {
                 const s = copy?.share;
                 return reply(200, {
@@ -357,10 +357,12 @@ async function inviteSentRecord(page) {
 /** The invite page on a node whose door is shut, a code and a name typed, and Create pressed. */
 async function sendInvite(page, origin, name) {
     await page.goto(`${origin}/app`, { waitUntil: 'load' });
-    await page.getByText('Join with Invite Code').waitFor({ timeout: 20_000 });
-    await page.getByLabel('Invite Code').fill('BP-7K3X-9M2W');
-    await page.getByLabel('Your Callsign (Name)').fill(name);
-    await page.getByRole('button', { name: 'Create Identity & Join →' }).click();
+    await page.getByTestId('front-door-invite').waitFor({ timeout: 20_000 });
+    await page.getByTestId('front-door-invite').click();
+    await page.getByLabel('Invite link or code').fill('BP-7K3X-9M2W');
+    await page.getByTestId('your-invite-next').click();
+    await page.getByLabel('What should we call you?').fill(name);
+    await page.getByTestId('name-step-join').click();
 }
 
 /** Twelve words from the BIP-39 list, for a key restored at the door. A fixture: no account anywhere holds them. */
@@ -488,7 +490,8 @@ async function restoreScreenIs(page, name, where, timeout = 20_000) {
 
 /**
  * The restore the stub node saw: every recovery call signed by one throwaway key that is not the account's, the
- * provider's nonce issued to that key and sent back in the release, and the copy released to it.
+ * provider's nonce issued to that key and sent back in the find, the collect naming the account by its key alone (no
+ * name, no name route), and the copy released to it.
  */
 function checkRestore(seen, provider, accountKey, where) {
     const calls = seen.restoreCalls;
@@ -497,15 +500,17 @@ function checkRestore(seen, provider, accountKey, where) {
     if (!eph || eph === accountKey) throw new Failure(`${where}: the recovery calls were signed by ${eph === accountKey ? 'the account itself' : 'nobody'}`);
     const stray = calls.filter((c) => c.key !== eph);
     if (stray.length) throw new Failure(`${where}: ${stray.length} recovery calls signed by another key`);
-    const release = calls.filter((c) => c.path === '/api/recovery/collect/sso').at(-1);
-    if (!release || release.body.provider !== provider) throw new Failure(`${where}: released with ${release?.body.provider}`);
+    const found = calls.filter((c) => c.path === '/api/recovery/find').at(-1);
+    if (!found || found.body.provider !== provider) throw new Failure(`${where}: found with ${found?.body.provider}`);
     const visit = seen.providerVisits.filter((v) => v.provider === provider).at(-1);
-    if (!visit || visit.state !== visit.nonce || release.body.nonce !== visit.nonce) throw new Failure(`${where}: the release's nonce is not the one sent to ${provider}`);
+    if (!visit || visit.state !== visit.nonce || found.body.nonce !== visit.nonce) throw new Failure(`${where}: the find's nonce is not the one sent to ${provider}`);
     if (!visit.nonce.startsWith('restore-nonce-')) throw new Failure(`${where}: went to ${provider} with a join's nonce`);
+    const collect = calls.filter((c) => c.path === '/api/recovery/collect').at(-1);
+    if (!collect || collect.body.candidatePublicKey !== accountKey || 'callsign' in collect.body) throw new Failure(`${where}: the collect sent ${JSON.stringify(collect?.body)}`);
     if (![...seen.collections.values()].some((c) => c.released && c.eph === eph && c.owner === accountKey)) throw new Failure(`${where}: no copy was released`);
 }
 
-/** A browser that joined, cleared, and back at the lobby asking for its account with a sign-in: the name, then the sign-ins. */
+/** A browser that joined, cleared, and back at the lobby asking for its account with a sign-in: this community and its sign-ins, nothing typed. */
 async function toRestoreSignIns(page, origin, view, { shots = false } = {}) {
     await clearBrowser(page, origin);
     await page.goto(`${origin}/app`, { waitUntil: 'load' });
@@ -516,20 +521,11 @@ async function toRestoreSignIns(page, origin, view, { shots = false } = {}) {
     await noSideScroll(page, 'restore choices');
     if (shots) await shot(page, view, 'restore-choices');
     await page.getByTestId('join-restore-signin').click();
-    await restoreScreenIs(page, 'name', 'Use my sign-in');
-    // Part of the name finds nothing on the global node, and the page says so without claiming no name starts so.
-    await page.getByTestId('restore-callsign').fill('Ali');
-    const none = page.getByTestId('restore-none');
-    await none.waitFor({ timeout: 10_000 });
-    if (!(await none.innerText()).includes("Check you've typed your whole name.")) throw new Failure(`a part-typed name said "${await none.innerText()}"`);
-    await noSideScroll(page, 'restore name, part-typed');
-    await page.getByTestId('restore-callsign').fill('alice');
-    await page.getByRole('button', { name: 'Alice', exact: true }).waitFor({ timeout: 10_000 });
-    await noSideScroll(page, 'restore name');
-    if (shots) await shot(page, view, 'restore-name');
-    await page.getByRole('button', { name: 'Alice', exact: true }).click();
-    await restoreScreenIs(page, 'providers', 'after picking Alice');
+    await restoreScreenIs(page, 'providers', 'Use my sign-in');
     await page.getByTestId('restore-provider-google').waitFor();
+    // Nothing to type (recovery S1): no field on the screen, and the community it looks in is named.
+    if (await page.locator('[data-testid="restore-screen-providers"] input').count()) throw new Failure('the restore asks for something to be typed');
+    if (!(await page.getByTestId('restore-community').innerText()).trim()) throw new Failure('the restore names no community');
     await noSideScroll(page, 'restore sign-ins');
     if (shots) await shot(page, view, 'restore-sign-ins');
 }
@@ -566,16 +562,18 @@ async function addressBarClean(page, origin, where) {
     if (url !== `${origin}/app`) throw new Failure(`${where}: the address bar still reads ${url}`);
 }
 
-/** Photo, 12 words, tour, and into the app. */
+/** Photo, 12 words, and into the app. */
 async function throughOnboarding(page, view, { shots = false, signIn = null } = {}) {
-    await page.getByTestId('onboarding-stepper').waitFor({ timeout: 20_000 });
-    // textContent, not innerText: under 360 px the bar draws marks only, its names hidden (the current one is said below it).
-    const bar = await page.getByTestId('onboarding-stepper').textContent();
-    if (!/Sign in/.test(bar)) throw new Failure(`the steps bar says "${bar.replace(/\s+/g, ' ')}", not "Sign in"`);
+    await page.getByTestId('step-dots').waitFor({ timeout: 20_000 });
+    // The dots (W1): the door's sign-in stands in for Your name, so the photo is the second of three; the words are a
+    // screen reader's only (textContent, not innerText).
+    const bar = await page.getByTestId('step-dots-steps').textContent();
+    if (bar !== 'Step 2 of 3') throw new Failure(`the step bar says "${bar}", not "Step 2 of 3"`);
     await noSideScroll(page, 'photo step');
     if (shots) await shot(page, view, 'photo');
+    await page.getByTestId('photo-step-choose').click();
     await page.getByTitle('Green Bean').click();
-    await page.getByRole('button', { name: 'Next →' }).click();
+    await page.getByTestId('photo-step-next').click();
     await page.getByText('Your Safety Backup').waitFor();
     if (signIn) {
         const line = await page.getByTestId('backup-signin-recovery').innerText();
@@ -584,11 +582,15 @@ async function throughOnboarding(page, view, { shots = false, signIn = null } = 
     }
     await noSideScroll(page, '12 words step');
     if (shots) await shot(page, view, 'words');
+    // The way back's Next goes in: How it Works left the join (W1).
     await page.getByRole('button', { name: 'Next →' }).click();
-    await page.getByRole('button', { name: "Let's Begin! 🚀" }).waitFor();
-    await noSideScroll(page, 'tour step');
-    await page.getByRole('button', { name: "Let's Begin! 🚀" }).click();
-    await page.getByText('Chainsaw, sharpened').first().waitFor({ timeout: 20_000 });
+    await intoMarket(page);
+}
+
+/** In the app: it opens on Home now, and the Market is one tap away (as app-csp-check.mjs reaches it), with its listings. */
+async function intoMarket(page, timeout = 20_000) {
+    await page.locator('button:visible').filter({ hasText: /^\S*Market$/ }).first().click({ timeout });
+    await page.getByText('Chainsaw, sharpened').first().waitFor({ timeout });
 }
 
 /** A yes, and, as the node does, the sign-in recovery copy the join carried stored and said so (G11-c). */
@@ -649,7 +651,7 @@ const SCENARIOS = [
             if ((await page.getByTestId('join-as').innerText()) !== 'Alice') throw new Failure('the name was lost on reload');
             if ((await pendingKey(page)) !== key) throw new Failure('a reload made a second key');
             await page.getByTestId('join-provider-google').click();
-            await page.getByTestId('onboarding-stepper').waitFor({ timeout: 20_000 });
+            await page.getByTestId('step-dots').waitFor({ timeout: 20_000 });
             await addressBarClean(page, origin, 'back from Google');
             checkJoin(seen, 'google', key, 'Google');
             const q = seen.providerVisits[0].query;
@@ -678,7 +680,7 @@ const SCENARIOS = [
             await addressBarClean(page, origin, 'back from Google');
             await page.reload({ waitUntil: 'load' });
             // The node had the member: the page asks, is told "already a member", and carries on.
-            await page.getByTestId('onboarding-stepper').waitFor({ timeout: 20_000 });
+            await page.getByTestId('step-dots').waitFor({ timeout: 20_000 });
             if ((await storedIdentityKey(page)) !== key) throw new Failure('after the reload the identity is not the one that joined');
             if (seen.joins.length !== 1) throw new Failure(`${seen.joins.length} joins were sent`);
         },
@@ -707,7 +709,7 @@ const SCENARIOS = [
             // The node answers again: a member, so the new member's steps follow.
             seen.membershipDown = false;
             await page.getByRole('button', { name: 'Try again' }).click();
-            await page.getByTestId('onboarding-stepper').waitFor({ timeout: 20_000 });
+            await page.getByTestId('step-dots').waitFor({ timeout: 20_000 });
             if ((await storedIdentityKey(page)) !== key) throw new Failure('the identity is not the key that joined');
             if ((await pendingKey(page)) !== null) throw new Failure('the pending join was left behind');
             if (seen.joins.length !== 1) throw new Failure(`${seen.joins.length} joins were sent`);
@@ -720,7 +722,7 @@ const SCENARIOS = [
             await toSignIn(page, origin, view, 'Alice');
             const key = await pendingKey(page);
             await page.getByTestId('join-provider-apple').click();
-            await page.getByTestId('onboarding-stepper').waitFor({ timeout: 20_000 });
+            await page.getByTestId('step-dots').waitFor({ timeout: 20_000 });
             await addressBarClean(page, origin, 'back from Apple');
             checkJoin(seen, 'apple', key, 'Apple');
             const q = seen.providerVisits[0].query;
@@ -734,7 +736,7 @@ const SCENARIOS = [
             await toSignIn(page, origin, view, 'Alice');
             const key = await pendingKey(page);
             await page.getByTestId('join-provider-facebook').click();
-            await page.getByTestId('onboarding-stepper').waitFor({ timeout: 20_000 });
+            await page.getByTestId('step-dots').waitFor({ timeout: 20_000 });
             await addressBarClean(page, origin, 'back from Facebook');
             checkJoin(seen, 'facebook', key, 'Facebook');
             const stored = await page.evaluate(() => JSON.stringify({ ls: { ...localStorage }, ss: { ...sessionStorage } }));
@@ -758,7 +760,7 @@ const SCENARIOS = [
             await shot(page, view, 'cannot-tell');
             seen.membershipDown = false;
             await page.getByRole('button', { name: 'Try again' }).click();
-            await page.getByTestId('onboarding-stepper').waitFor({ timeout: 20_000 });
+            await page.getByTestId('step-dots').waitFor({ timeout: 20_000 });
             if ((await storedIdentityKey(page)) !== key) throw new Failure('the identity is not the key that joined');
             if (seen.joins.length !== 1) throw new Failure(`${seen.joins.length} joins were sent`);
         },
@@ -832,7 +834,7 @@ const SCENARIOS = [
 
             await toRestoreSignIns(page, origin, view, { shots: true });
             await page.getByTestId('restore-provider-google').click();
-            await page.getByText('Chainsaw, sharpened').first().waitFor({ timeout: 30_000 });
+            await intoMarket(page, 30_000);
             if (page.url().includes('id_token')) throw new Failure(`the address bar still reads ${page.url()}`);
             const back = await storedIdentity(page);
             if (back?.publicKey !== key) throw new Failure(`restored ${back?.publicKey}, not the key the join made (${key})`);
@@ -855,7 +857,7 @@ const SCENARIOS = [
 
             await toRestoreSignIns(page, origin, view);
             await page.getByTestId('restore-provider-apple').click();
-            await page.getByText('Chainsaw, sharpened').first().waitFor({ timeout: 30_000 });
+            await intoMarket(page, 30_000);
             if (page.url().includes('id_token')) throw new Failure(`the address bar still reads ${page.url()}`);
             if ((await storedIdentityKey(page)) !== key) throw new Failure('restored another key than the join made');
             checkRestore(seen, 'apple', key, 'restore with Apple');
@@ -863,22 +865,50 @@ const SCENARIOS = [
         join: joinOk(),
     },
     {
-        name: "G11-d: a Google account that isn't the account's: said plainly, nothing saved",
+        name: "G11-d: a Google account that isn't the account's: no account here uses it, said plainly, nothing saved",
         async run(page, origin, view, seen) {
             await toSignIn(page, origin, view, 'Alice');
             await page.getByTestId('join-provider-apple').click();
             await throughOnboarding(page, view, { signIn: 'Apple' });
             await toRestoreSignIns(page, origin, view);
-            // Alice joined with Apple; Google is not her way back.
+            // Alice joined with Apple; Google is not her way back, so the community finds no account for it.
             await page.getByTestId('restore-provider-google').click();
-            const notice = page.getByTestId('join-notice');
-            await notice.waitFor({ timeout: 30_000 });
-            if (!(await notice.innerText()).includes("That Google account isn't a way back into Alice.")) throw new Failure(`the restore said "${await notice.innerText()}"`);
-            await restoreScreenIs(page, 'providers', 'refused sign-in');
+            await restoreScreenIs(page, 'none', 'a sign-in no account uses', 30_000);
+            const none = await page.getByTestId('restore-none').innerText();
+            if (!/^No account at .+ uses this Google account\. Try another community, or your 12 words\.$/.test(none.trim())) throw new Failure(`the restore said "${none}"`);
             await noSideScroll(page, 'refused sign-in');
             await shot(page, view, 'restore-refused');
             if ((await storedIdentityKey(page)) !== null) throw new Failure('an identity was saved');
+            if (seen.restoreCalls.some((c) => c.path === '/api/recovery/collect')) throw new Failure('a collect was sent');
             if ([...seen.collections.values()].some((c) => c.released)) throw new Failure('a copy was released');
+        },
+        join: joinOk(),
+    },
+    {
+        name: 'G11-d, recovery S1: a community with an invite door offers the sign-in restore too, and finds the account with nothing typed',
+        async run(page, origin, view, seen) {
+            // Alice joined with Google while the door was open; then the operator shut it (a local community's door).
+            await toSignIn(page, origin, view, 'Alice');
+            const key = await pendingKey(page);
+            await page.getByTestId('join-provider-google').click();
+            await throughOnboarding(page, view, { signIn: 'Google' });
+            seen.doorShut = true;
+            await clearBrowser(page, origin);
+            await page.goto(`${origin}/app`, { waitUntil: 'load' });
+            await page.getByTestId('front-door-used-before').click();
+            await page.getByTestId('member-restore-signin').waitFor({ timeout: 20_000 });
+            await noSideScroll(page, 'restore choices, invite door');
+            await shot(page, view, 'restore-choices-invite-door');
+            await page.getByTestId('member-restore-signin').click();
+            await restoreScreenIs(page, 'providers', 'Recover with Social Sign-In');
+            await page.getByTestId('restore-provider-google').waitFor();
+            if (await page.locator('[data-testid="restore-screen-providers"] input').count()) throw new Failure('the restore asks for something to be typed');
+            await noSideScroll(page, 'restore sign-ins, invite door');
+            await shot(page, view, 'restore-sign-ins-invite-door');
+            await page.getByTestId('restore-provider-google').click();
+            await intoMarket(page, 30_000);
+            if ((await storedIdentityKey(page)) !== key) throw new Failure('restored another key than the join made');
+            checkRestore(seen, 'google', key, 'restore at an invite door');
         },
         join: joinOk(),
     },
@@ -907,7 +937,7 @@ const SCENARIOS = [
             await toSignIn(page, origin, view, 'Alice');
             const key = await pendingKey(page);
             await page.getByTestId('join-provider-google').click();
-            await page.getByTestId('onboarding-stepper').waitFor({ timeout: 30_000 });
+            await page.getByTestId('step-dots').waitFor({ timeout: 30_000 });
             const google = seen.providerVisits.filter((v) => v.provider === 'google');
             if (google.length !== 2) throw new Failure(`went to Google ${google.length} times`);
             if (google[0].nonce === google[1].nonce) throw new Failure('the retry reused the spent nonce');
@@ -960,7 +990,7 @@ const SCENARIOS = [
             await toSignIn(tabA, origin, view, 'Alice');
             const key = await pendingKey(tabA);
             await tabA.getByTestId('join-provider-google').click();
-            await tabA.getByTestId('onboarding-stepper').waitFor({ timeout: 20_000 });
+            await tabA.getByTestId('step-dots').waitFor({ timeout: 20_000 });
             if ((await storedIdentityKey(page)) !== key) throw new Failure("tab A's account was not saved");
 
             await page.waitForFunction(() => !document.querySelector('[data-testid="join-start"]')?.hasAttribute('disabled'), null, { timeout: 10_000 });
@@ -1051,7 +1081,7 @@ const SCENARIOS = [
             await page.reload({ waitUntil: 'load' });
             await page.getByRole('heading', { name: 'Finish joining' }).waitFor({ timeout: 20_000 });
             if (await page.getByText(/already been used/).count()) throw new Failure('the browser\'s own key was called "already used"');
-            if (await page.getByText('Join with Invite Code').count()) throw new Failure('the invite form showed before the kept key was settled');
+            if (await page.getByTestId('front-door').count()) throw new Failure('the front door showed before the kept key was settled');
             await noSideScroll(page, 'finish joining');
             await shot(page, view, 'invite-finish-joining');
 
@@ -1061,8 +1091,9 @@ const SCENARIOS = [
             if ((await storedIdentityKey(page)) !== sent) throw new Failure('the kept key was not saved');
             if (await inviteSentRecord(page)) throw new Failure('the invite-sent record stayed after the save');
             if (seen.redeems.length !== 1) throw new Failure(`${seen.redeems.length} redeems were sent`);
+            await page.getByTestId('photo-step-choose').click();
             await page.getByTitle('Green Bean').click();
-            await page.getByRole('button', { name: 'Next →' }).click();
+            await page.getByTestId('photo-step-next').click();
             await page.getByText(/Your Safety Backup/).waitFor();
             const words = await page.getByTestId('backup-words').locator('strong').allInnerTexts();
             if (words.join(' ') !== (await storedIdentity(page)).mnemonic.join(' ')) throw new Failure("the 12 words shown are not the saved key's");
@@ -1081,11 +1112,11 @@ const SCENARIOS = [
             const key = await storedIdentityKey(page);
             if (!key || seen.redeems[0]?.body.publicKey !== key) throw new Failure('the key saved is not the one the node took');
 
-            await page.getByRole('button', { name: '← Back' }).click();
+            await page.getByTestId('step-dots-back').click();
             await page.getByRole('heading', { name: /Your name/ }).waitFor();
-            if (await page.getByLabel('Invite Code').count()) throw new Failure('the invite field came back after Back');
-            if (await page.getByRole('button', { name: 'Create Identity & Join →' }).count()) throw new Failure('the invite form came back after Back');
-            const field = page.getByLabel('Your Callsign (Name)');
+            if (await page.getByLabel('Invite link or code').count()) throw new Failure('the invite field came back after Back');
+            if (await page.getByTestId('name-step-join').count()) throw new Failure('the invite join came back after Back');
+            const field = page.getByLabel('What should we call you?');
             if ((await field.inputValue()) !== 'Rowan') throw new Failure(`the name step holds "${await field.inputValue()}"`);
             // The 20 characters a join keeps (MAX_JOIN_CALLSIGN): the app's register cuts a longer name on the node.
             if ((await field.getAttribute('maxlength')) !== '20') throw new Failure(`the name field takes ${await field.getAttribute('maxlength')} characters`);
@@ -1118,8 +1149,9 @@ const SCENARIOS = [
             if (saved?.publicKey !== key || saved?.callsign !== 'Robin') throw new Failure(`this browser holds ${saved?.callsign} (${saved?.publicKey})`);
             if (await inviteSentRecord(page)) throw new Failure('an invite-sent record was left');
 
+            await page.getByTestId('photo-step-choose').click();
             await page.getByTitle('Green Bean').click();
-            await page.getByRole('button', { name: 'Next →' }).click();
+            await page.getByTestId('photo-step-next').click();
             await page.getByText(/Your Safety Backup/).waitFor();
             const words = await page.getByTestId('backup-words').locator('strong').allInnerTexts();
             if (words.join(' ') !== saved.mnemonic.join(' ')) throw new Failure("the 12 words shown are not the saved key's");
@@ -1198,7 +1230,7 @@ const SCENARIOS = [
             const text = await page.getByTestId('join-held').innerText();
             if (!/may still go through/.test(text) || !/about \d+ minutes?/.test(text)) throw new Failure(`the held screen says "${text}"`);
             if (await page.getByRole('button', { name: /Finish joining/ }).count()) throw new Failure('the shut door offers to join again');
-            if (await page.getByText('Join with Invite Code').count()) throw new Failure('the invite page showed before the join was settled');
+            if (await page.getByTestId('front-door').count()) throw new Failure('the front door showed before the join was settled');
             if (!seen.probes.includes(key)) throw new Failure('the node was not asked about the sent join');
             await noSideScroll(page, 'held, door shut');
             await shot(page, view, 'held-door-shut');
@@ -1206,14 +1238,16 @@ const SCENARIOS = [
             // Half an hour on, that join can no longer land: the invite page, and the key kept as it was.
             await agePendingJoin(page, 30);
             await page.getByRole('button', { name: 'Check again' }).click();
-            await page.getByText('Join with Invite Code').waitFor({ timeout: 20_000 });
+            await page.getByTestId('front-door').waitFor({ timeout: 20_000 });
             if ((await pendingKey(page)) !== key) throw new Failure('the sent join was dropped');
 
             // Another tab saves an account; an invite here never replaces it.
             await saveIdentityElsewhere(page, OTHER_TAB_ACCOUNT);
-            await page.getByLabel('Invite Code').fill('BP-7K3X-9M2W');
-            await page.getByLabel('Your Callsign (Name)').fill('Rowan');
-            await page.getByRole('button', { name: 'Create Identity & Join →' }).click();
+            await page.getByTestId('front-door-invite').click();
+            await page.getByLabel('Invite link or code').fill('BP-7K3X-9M2W');
+            await page.getByTestId('your-invite-next').click();
+            await page.getByLabel('What should we call you?').fill('Rowan');
+            await page.getByTestId('name-step-join').click();
             await page.getByTestId('welcome-held').waitFor({ timeout: 20_000 });
             await noSideScroll(page, 'welcome: this browser already has an account');
             await shot(page, view, 'welcome-held');

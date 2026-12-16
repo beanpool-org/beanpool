@@ -8,8 +8,8 @@
  */
 
 import {
-    eventWhenParts, deviceLocalClock, zoneLabelFor, zonePlaceFor, utcOffsetName, offsetMinutesOf, localClockMs, CURRENT_ZONE_IDS,
-    LOCAL_CLOCK_RE, formatDate, formatNumber, t, tn, word, type EventWhenParts, type WordKey,
+    eventWhenParts, eventTileWhen, deviceLocalClock, zoneLabelFor, zonePlaceFor, utcOffsetName, offsetMinutesOf, localClockMs, CURRENT_ZONE_IDS,
+    LOCAL_CLOCK_RE, formatDate, formatNumber, t, tn, word, type EventWhenParts, type EventTileWhen, type WordKey,
     repeatCaption, repeatChoiceKeyOf, repeatChoicesFor, repeatLengthProblem, repeatPatternFor, repeatUntilProblem, type RepeatChoiceKey, type RepeatPattern,
     listingFreeTags, postTagsOf, storedFreeTags, copyFromLine, eventCopyOf, eventRepeatOf, isOnlineEvent, isLocalDate,
 } from '@beanpool/core';
@@ -24,6 +24,15 @@ export type EventState = 'scheduled' | 'updated' | 'cancelled';
  */
 export const POST_TYPES_WITH_EVENTS = 'offer,need,poll,event';
 export const EVENT_TYPES_QUERY = `types=${POST_TYPES_WITH_EVENTS}`;
+
+/**
+ * What the SYNC asks for: the Market's kinds and Local knowledge, which is opt-in the same way and stricter (the node leaves a
+ * page out of every read that doesn't name it, by id included: DESIGN-local-knowledge-fable.md §2.3). Only the sync names it.
+ * The Market's own reads stay on EVENT_TYPES_QUERY and never ask for a page: the pages go to `knowledge_posts` (utils/db.ts
+ * writeKnowledgePost), not to `posts`, which the Market and the map read. A node older than Learn drops a word it doesn't know;
+ * one with the switch off sends none.
+ */
+export const SYNC_TYPES_QUERY = `${EVENT_TYPES_QUERY},knowledge`;
 
 export const EVENT_DEFAULT_DURATION_MS = 2 * 60 * 60 * 1000;
 export const EVENT_TITLE_MAX = 140;
@@ -87,7 +96,8 @@ export interface EventPostDraft {
     category: 'community';
     title: string;
     description: string;
-    credits: 0;
+    /** An event is never priced: 0 hundredths of a Bean, as the node keeps it. */
+    price_c: 0;
     price_type: 'fixed';
     author_pubkey: string;
     lat?: number;
@@ -154,7 +164,7 @@ export function buildEventDraft(input: EventFormInput, now: Date = new Date()):
         category: 'community',
         title,
         description,
-        credits: 0,
+        price_c: 0,
         price_type: 'fixed',
         author_pubkey: input.authorPubkey,
         ...(online ? {} : { lat: input.lat!, lng: input.lng! }),
@@ -468,6 +478,18 @@ export function eventBadge(post: any): 'CANCELLED' | 'UPDATED' | null {
     return null;
 }
 
+/**
+ * The state chip a Market card wears (EventCard: the list card, the tile, the compact row), as the web's card has it
+ * (apps/pwa EventCard eventStateOf): CANCELLED first, then ENDED (over, and not cancelled), then UPDATED. The Market's feed
+ * leaves an ended event out (isEventInFeed), but a pin, a map pop-up or a list read before it ended can still hold one, and
+ * then the card says so rather than read as on. eventBadge stays as it is for the page and the map's pin line.
+ */
+export function eventCardState(post: any, nowMs: number = Date.now()): 'CANCELLED' | 'ENDED' | 'UPDATED' | null {
+    const badge = eventBadge(post);
+    if (badge === 'CANCELLED') return badge;
+    return isEventEnded(post, nowMs) ? 'ENDED' : badge;
+}
+
 export interface RsvpCounts {
     going: number;
     interested: number;
@@ -703,11 +725,18 @@ export function canOpenEventChat(post: any): boolean {
 }
 
 /**
- * The chat button's label. No number: "Open event chat (1)" showed the going count, which read as one unread
- * message in a chat that had none (events round 2, B3).
+ * The chat button's label (Marty, 16 Nov 2026: "it just doesn't seem to communicate the idea that you click there to chat"):
+ * a verb first, and who reads it, the host and the people going (the chat's own notice), as the web's lib/events.ts has it.
+ * No going count: "Open event chat (1)" showed it, which read as one unread message in a chat that had none (events round
+ * 2, B3); unread lines are eventChatNewLines.
  */
 export function eventChatEntryLabel(_post?: any): string {
-    return t('Open event chat');
+    return t('Chat with people going');
+}
+
+/** The chat button's count of lines the member hasn't read, from their "Your groups" list's unread count. */
+export function eventChatNewLines(n: number): string {
+    return tn(n, '{n} new', '{n} new');
 }
 
 /**
@@ -1037,15 +1066,34 @@ export function checkEventLink(raw: string): { ok: true; link: string | null } |
  * reader's own for an online one ("your time"). An event from a node before zones reads in device time, as before.
  */
 export function eventWhen(post: any): EventWhenParts | null {
+    const input = eventWhenInput(post);
+    return input ? eventWhenParts(input) : null;
+}
+
+/** The node's clocks for an event and this phone's rendering of its instant: what core's when functions read. */
+function eventWhenInput(post: any) {
     const f = eventTimeFields(post);
     const start = f.startAt ? new Date(f.startAt) : null;
     if (!start || isNaN(start.getTime())) return null;
     const end = f.endAt ? new Date(f.endAt) : defaultEventEnd(start);
-    return eventWhenParts({
+    return {
         startAt: f.startAt, endAt: f.endAt, startLocal: f.startLocal, endLocal: f.endLocal, tz: f.tz, online: f.online,
         deviceStart: deviceLocalClock(start),
         deviceEnd: isNaN(end.getTime()) ? null : deviceLocalClock(end),
-    });
+    };
+}
+
+/**
+ * The Market grid tile's date row and time row (core eventTileWhen), and the when its label speaks. When the rows are the
+ * reader's own clock (`yours`: in person, the reader's clock differs from the place's), the spoken when is the reader's
+ * whole line with "your time", built as the online line is; otherwise it is the card's line.
+ */
+export function eventTileWhenFor(post: any): (EventTileWhen & { spoken: string }) | null {
+    const input = eventWhenInput(post);
+    const rows = input ? eventTileWhen(input) : null;
+    if (!input || !rows) return null;
+    const own = rows.yours ? eventWhenParts({ ...input, online: true }) : null;
+    return { ...rows, spoken: own ? `${own.first}${own.sep}${own.second}` : formatEventWhenFor(post) };
 }
 
 /** The first line as one string, "SAT 17 OCT · 20:50–22:50"; '' when the event has no readable start. */

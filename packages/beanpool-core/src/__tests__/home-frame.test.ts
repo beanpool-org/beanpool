@@ -1,11 +1,13 @@
 import { describe, expect, it } from 'vitest';
 import {
-    HOME_CARD_TYPES, HOME_CHAT_ID_CHARS, HOME_CHAT_KINDS, HOME_CHAT_NAME_CHARS, HOME_COLUMN_CHOICES, HOME_DECIDE_CHOICES, HOME_DECIDE_ROWS,
-    HOME_DECIDE_ROWS_MAX, HOME_DECIDE_SHOWS, HOME_FRAME_LIMITS, HOME_FRAME_MESSAGES, HOME_NEWCOMER_FIVE, HOME_STARTER_SET, addCard, cardSettings,
+    HOME_CARD_TYPES, HOME_CATEGORY_HUES, HOME_CHAT_KIND_HUES, HOME_CHAT_ID_CHARS, HOME_CHAT_KINDS, HOME_CHAT_NAME_CHARS, HOME_COLUMN_CHOICES, HOME_DECIDE_CHOICES, HOME_DECIDE_ROWS,
+    HOME_DECIDE_ROWS_MAX, HOME_DECIDE_SHOWS, HOME_FRAME_LIMITS, HOME_FRAME_MESSAGES, HOME_DEFAULT_LIST, HOME_STARTER_SET, HOME_V1_CARD_IDS, addCard, cardSettings,
     cardsToAsk, checkHomeLayout, defaultCards, endTourLayout, homeCardHue, homeColumns, moveCard, readChatSettings, readDecideSettings, readHomeLayout,
-    readSearchSettings, readToolsSettings, removeCard, setHomeColumns, translateV1, type HomeLayoutV2, type HomeNodeFacts,
+    readSearchSettings, readToolsSettings, removeCard, setHomeColumns, translateV1, homeCardType, WAY_BACK_ASKS, type HomeLayoutV2, type HomeNodeFacts,
 } from '../home-frame.js';
 import { t } from '../words.js';
+import { BRAND_COLOURS } from '../brand-colours.js';
+import { PRICING_CATEGORIES } from '../pricing-catalog.js';
 import { toolHomeCardTypes } from '../tools/index.js';
 
 const AT = '2026-10-08T10:00:00.000Z';
@@ -222,7 +224,7 @@ describe('home frame W0: the columns a member chose, kept in the layout (DESIGN-
         expect(removeCard(l, 'tips', NOW).view).toEqual(view);
         expect(moveCard(l, 'tips', -1, NOW).view).toEqual(view);
         expect(endTourLayout(l, { now: NOW }).view).toEqual(view);
-        // A Home with only Getting started on it ends the tour on the starter set: the choice stays.
+        // A Home with only Welcome on it ends the tour with nothing added: the choice stays.
         expect(endTourLayout({ ...layout([one('start')]), view }, { now: NOW }).view).toEqual(view);
     });
 
@@ -245,16 +247,47 @@ describe('home frame §5.2 (3): cardsToAsk', () => {
     it('is the same for the same set whatever the order: catalogue order, then id', () => {
         const a = layout([{ id: 'search-zz11', type: 'search' }, one('market'), one('steps'), { id: 'search-aa22', type: 'search' }]);
         const b = layout([one('steps'), { id: 'search-aa22', type: 'search' }, one('market'), { id: 'search-zz11', type: 'search' }]);
-        expect(cardsToAsk(a)).toEqual(['needs', 'steps', 'market', 'search-aa22', 'search-zz11', 'community']);
+        // Learn something local arrives on a saved Home that never had it (slice K7), and is asked in its catalogue place.
+        expect(cardsToAsk(a)).toEqual(['needs', 'steps', 'market', 'learn', 'search-aa22', 'search-zz11', 'community']);
         expect(cardsToAsk(b).join(',')).toBe(cardsToAsk(a).join(','));
     });
 
     it("omits asks: 'none' types and never asks an unknown type; a pinned type is asked whatever the list says", () => {
         const l = layout([one('tips'), one('interests'), one('invite'), FUTURE, one('beans')]);
-        expect(cardsToAsk(l)).toEqual(['needs', 'beans', 'community']);
-        expect(cardsToAsk(l, ['find'])).toEqual(['needs', 'find', 'beans', 'community']);
-        // A newcomer's Home is Getting started alone (drawn from the device, never asked): only the fixed two are asked.
-        expect(cardsToAsk(null)).toEqual(['needs', 'community']);
+        expect(cardsToAsk(l)).toEqual(['needs', 'learn', 'beans', 'community']);
+        expect(cardsToAsk(l, ['find'])).toEqual(['needs', 'find', 'learn', 'beans', 'community']);
+        // Once the member acted on the arriving card (its stamp), it is asked no more.
+        expect(cardsToAsk({ ...l, dismissed: { 'new:learn': AT } })).toEqual(['needs', 'beans', 'community']);
+        // A newcomer's Home is the default list (DESIGN-home-default-fable.md §2.2): the fixed two and every default card the node builds.
+        // With Learn something local arriving after the list (slice K7), asked in its catalogue place until the list holds it.
+        expect(cardsToAsk(null)).toEqual(['needs', 'safety', 'steps', 'deals', 'events', 'market', 'asked', 'learn', 'decide', 'groups', 'joined', 'pulse', 'beans', 'notices', 'community']);
+    });
+
+    // Review of #3341: "Your way back in" comes back by the balance and an open deal (way-back-schedule.ts), so where it is
+    // asked Your Beans and Your deals are too, on the list or not; the node builds them, and the apps draw the list alone.
+    it('asks Your Beans and Your deals with "Your way back in", on the list or not; never without it; never a type the app says no to', () => {
+        const stamp = { 'new:learn': AT };
+        const table: Array<[string, string[], string[]]> = [
+            ['way back, neither on Home', ['safety', 'market'], ['needs', 'safety', 'deals', 'market', 'beans', 'community']],
+            ['way back, Your Beans on Home', ['safety', 'beans', 'market'], ['needs', 'safety', 'deals', 'market', 'beans', 'community']],
+            ['way back, Your deals on Home', ['deals', 'safety', 'market'], ['needs', 'safety', 'deals', 'market', 'beans', 'community']],
+            ['way back, both on Home', ['beans', 'market', 'deals', 'safety'], ['needs', 'safety', 'deals', 'market', 'beans', 'community']],
+            ['no way back, neither', ['market'], ['needs', 'market', 'community']],
+            ['no way back, Your Beans alone', ['market', 'beans'], ['needs', 'market', 'beans', 'community']],
+            ['no way back, Your deals alone', ['deals', 'market'], ['needs', 'deals', 'market', 'community']],
+        ];
+        for (const [name, types, asked] of table) expect([name, cardsToAsk(layout(types.map(one), stamp))]).toEqual([name, asked]);
+        expect(WAY_BACK_ASKS).toEqual(['beans', 'deals']);
+        // The address is the same whatever the order, and the same as when both cards are on Home: a return is still a 304.
+        expect(cardsToAsk(layout([one('market'), one('safety')], stamp))).toEqual(cardsToAsk(layout([one('safety'), one('deals'), one('beans'), one('market')], stamp)));
+        // The app says which types it asks (one it draws, on a node that shows it): Beans off, or the worldwide community with
+        // neither, asks neither; "Your way back in" left out that way brings nothing.
+        const l = layout([one('safety'), one('market')], stamp);
+        expect(cardsToAsk(l, [], (t) => t !== 'beans')).toEqual(['needs', 'safety', 'deals', 'market', 'community']);
+        expect(cardsToAsk(l, [], (t) => t !== 'beans' && t !== 'deals')).toEqual(['needs', 'safety', 'market', 'community']);
+        expect(cardsToAsk(l, [], (t) => t !== 'safety')).toEqual(['needs', 'market', 'community']);
+        // A pinned Find is still asked beside them.
+        expect(cardsToAsk(l, ['find'])).toEqual(['needs', 'safety', 'find', 'deals', 'market', 'beans', 'community']);
     });
 });
 
@@ -262,35 +295,88 @@ describe('home frame §5.2 (3): cardsToAsk', () => {
 const wordDp = (word: string) => word.length * 15 * 1.3 * 0.6;
 
 describe('home frame §5.2 (4): the default and the words', () => {
-    it("defaultCards is Getting started alone on both profiles; the starter set is the usual five with the two that manage themselves", () => {
-        expect(HOME_NEWCOMER_FIVE).toEqual(['steps', 'tips', 'market', 'events', 'notices']);
-        expect(HOME_STARTER_SET).toEqual(['safety', 'steps', 'tips', 'interests', 'market', 'events', 'notices']);
-        expect(HOME_STARTER_SET.filter(id => HOME_NEWCOMER_FIVE.includes(id))).toHaveLength(5);
-        for (const p of ['local', 'global'] as const) expect(defaultCards(p)).toEqual([{ id: 'start', type: 'start' }]);
+    it("defaultCards is the default list on both profiles, Welcome first; the starter set is the same list less Welcome", () => {
+        expect(HOME_STARTER_SET).toEqual(['safety', 'steps', 'market', 'interests', 'events', 'pulse', 'beans', 'asked', 'learn', 'deals', 'groups', 'decide', 'notices', 'joined', 'tips', 'sky']);
+        expect(HOME_DEFAULT_LIST).toEqual(['start', ...HOME_STARTER_SET]);
+        for (const p of ['local', 'global'] as const) expect(defaultCards(p)).toEqual(HOME_DEFAULT_LIST.map(id => ({ id, type: id })));
     });
 
     it('every name and line fits the 320 model, says nothing locked, earned or tiered, and says Beans never a symbol', () => {
         for (const t of HOME_CARD_TYPES) {
             for (const text of [t.name, t.globalName ?? '', t.line]) {
                 for (const word of text.split(/\s+/).filter(Boolean)) expect(wordDp(word), `${t.id}: ${word}`).toBeLessThanOrEqual(140);
-                expect(text).not.toMatch(/lock|earn|tier|level|Ʀ/i);
+                // "earn" as a word of its own (earn, earned, earning): "Learn", the place Local knowledge lives in
+                // (DESIGN-local-knowledge-amend-fable.md §2.1, Marty's pick 3 of 11 Nov 2026), holds the letters and says none of it.
+                expect(text).not.toMatch(/lock|\bearn|tier|level|Ʀ/i);
             }
         }
+        expect('You earn Beans').toMatch(/lock|\bearn|tier|level|Ʀ/i);
+        expect('Earned it').toMatch(/lock|\bearn|tier|level|Ʀ/i);
     });
 
     it('which node shows which type: no money, Decide or invites on the worldwide community', () => {
-        const local: HomeNodeFacts = { profile: 'local', features: { beans: true, escrow: true, enterprises: true, invites: true, decisions: true, wordsDoor: false } };
+        const local: HomeNodeFacts = { profile: 'local', features: { beans: true, escrow: true, enterprises: true, invites: true, decisions: true, wordsDoor: false, knowledge: true, forum: true } };
         const global: HomeNodeFacts = { profile: 'global', features: { beans: false, escrow: false, enterprises: false, invites: false, decisions: false, wordsDoor: true } };
         const on = (a: HomeNodeFacts, role?: 'admin' | null) => HOME_CARD_TYPES.filter(t => t.onNode(a, role)).map(t => t.id);
         // A tool's card (tools/index.ts) is wherever its tool is, by its own manifest: the built-in types are pinned here.
         const toolCards = new Set(toolHomeCardTypes().map(t => t.id));
-        expect(on(global).filter(id => !toolCards.has(id))).toEqual(['needs', 'safety', 'find', 'start', 'steps', 'tips', 'interests', 'shop', 'events', 'market', 'search', 'groups', 'chat', 'joined', 'pulse', 'sky', 'notices', 'tools', 'community']);
+        expect(on(global).filter(id => !toolCards.has(id))).toEqual(['needs', 'safety', 'find', 'start', 'steps', 'tips', 'interests', 'shop', 'events', 'market', 'asked', 'search', 'groups', 'chat', 'joined', 'pulse', 'sky', 'notices', 'tools', 'community']);
         expect(on(global).filter(id => toolCards.has(id))).toEqual(toolHomeCardTypes().filter(t => t.onNode(global)).map(t => t.id));
         expect(on(local)).toEqual(HOME_CARD_TYPES.map(t => t.id).filter(id => id !== 'safety' && id !== 'find'));
+        // The forum's card (slice F3) only where the forum is on (every kind reports it on from the start): the global fixture
+        // here has none; a node from before it, none.
+        expect(on(global)).not.toContain('forum');
+        expect(on({ ...global, features: { ...global.features, forum: true } })).toContain('forum');
+        expect(on({ ...local, features: { ...local.features, forum: undefined } })).not.toContain('forum');
         const adminsInvite = { ...local, features: { ...local.features, door: 'admins' } };
         expect(on(adminsInvite, null)).not.toContain('invite');
         expect(on(adminsInvite, 'admin')).toContain('invite');
         expect(HOME_FRAME_LIMITS.cards).toBe(24);
+    });
+
+    it("Your way back in is in the catalogue for a member whose 12 words are the only way back, on an invite-only local node too (review of #3114, finding 1)", () => {
+        const safety = HOME_CARD_TYPES.find(t => t.id === 'safety')!;
+        // As every invite-only local node answers: its 12-words door is shut (`wordsDoor: false`), and an invited member
+        // gets no `cards.safety` (that body is the 12-words door's own).
+        const local: HomeNodeFacts = { profile: 'local', features: { beans: true, escrow: true, enterprises: true, invites: true, decisions: true, wordsDoor: false, knowledge: true, forum: true } };
+        expect(safety.onNode({ ...local, me: { wayBack: 'words' } })).toBe(true);
+        // A sign-in's copy linked here is a second way back: the door's rule alone, so not on this node.
+        expect(safety.onNode({ ...local, me: { wayBack: 'covered' } })).toBe(false);
+        // A node before D1 (no `wayBack`), or no reader: the door's rule alone, as before.
+        expect(safety.onNode({ ...local, me: {} })).toBe(false);
+        expect(safety.onNode({ ...local, me: null })).toBe(false);
+        expect(safety.onNode(local)).toBe(false);
+        // The 12-words door's own card where the door has shut since, and an open door, whatever `wayBack` says.
+        expect(safety.onNode({ ...local, cards: { safety: { words: true, signInLinked: false } }, me: { wayBack: 'covered' } })).toBe(true);
+        expect(safety.onNode({ ...local, features: { ...local.features, wordsDoor: true }, me: { wayBack: 'covered' } })).toBe(true);
+        // The whole catalogue on that node for such a member: everything the node shows anyone, and Your way back in.
+        const on = (a: HomeNodeFacts) => HOME_CARD_TYPES.filter(t => t.onNode(a)).map(t => t.id);
+        expect(on({ ...local, me: { wayBack: 'words' } })).toEqual(HOME_CARD_TYPES.map(t => t.id).filter(id => id !== 'find'));
+        expect(on({ ...local, me: { wayBack: 'covered' } })).toEqual(HOME_CARD_TYPES.map(t => t.id).filter(id => id !== 'find' && id !== 'safety'));
+    });
+
+    it("Asked near you (cold-start N1): one of a kind, Around you, orange, asked of the node, on every node, just after the Market in the catalogue and after it in the default list; version 1's catalogue is unchanged", () => {
+        const asked = HOME_CARD_TYPES.find(t => t.id === 'asked')!;
+        expect(asked).toMatchObject({
+            id: 'asked', hue: 'orange', name: 'Asked near you', line: 'Things neighbours are asking for, what you star first.', group: 'around', asks: 'node',
+        });
+        expect(asked.multiple).toBeUndefined();
+        expect(asked.fixed).toBeUndefined();
+        expect(asked.globalName).toBeUndefined();
+        // On every node, whatever its features say: the card is drawn only while there is a Need to show.
+        const local: HomeNodeFacts = { profile: 'local', features: { beans: false, escrow: false, enterprises: false, invites: false, decisions: false, wordsDoor: false } };
+        const global: HomeNodeFacts = { ...local, profile: 'global' };
+        expect(asked.onNode(local)).toBe(true);
+        expect(asked.onNode(global)).toBe(true);
+        // Its place in the catalogue is just after the Market; a layout that names both asks for them in that order.
+        const ids = HOME_CARD_TYPES.map(t => t.id);
+        expect(ids.indexOf('asked')).toBe(ids.indexOf('market') + 1);
+        expect(cardsToAsk(layout([one('asked'), one('market')], { 'new:learn': AT }))).toEqual(['needs', 'market', 'asked', 'community']);
+        // In the default list it comes after the Market (DESIGN-home-default-fable.md §2.2: #8, after Your Beans).
+        expect(HOME_STARTER_SET.indexOf('asked')).toBeGreaterThan(HOME_STARTER_SET.indexOf('market'));
+        // The catalogue of version 1 never grows (its ids are what a version-1 app and the node's old layout read know).
+        expect(HOME_V1_CARD_IDS).not.toContain('asked');
+        expect(homeCardHue({ type: 'asked' })).toBe('orange');
     });
 
     it('sun and moon (F5): one of a kind, Around you, on every node, never asked of the node; its place setting read tolerantly', () => {
@@ -441,12 +527,12 @@ describe('a chosen chat (C0, scratch/fable-design/DESIGN-home-chosen-chat-fable.
         const none = chatCard('chat-cccc', {});
         const junk = chatCard('chat-dddd', { conversationId: 'x'.repeat(65), kind: 'dm' });
         const withChats = layout([one('beans'), a, none, one('groups'), junk, b, one('market')]);
-        expect(cardsToAsk(withChats)).toEqual(['needs', 'market', 'groups', 'chat-aaaa', 'chat-bbbb', 'beans', 'community']);
+        expect(cardsToAsk(withChats)).toEqual(['needs', 'market', 'learn', 'groups', 'chat-aaaa', 'chat-bbbb', 'beans', 'community']);
         // The same set in another order is the same ask.
         expect(cardsToAsk(layout([b, one('market'), junk, a, one('groups'), none, one('beans')]))).toEqual(cardsToAsk(withChats));
         // A Home without a chat card asks no chat, and asks what it asked before the type existed.
         const without = layout([one('beans'), one('groups'), one('market')]);
-        expect(cardsToAsk(without)).toEqual(['needs', 'market', 'groups', 'beans', 'community']);
+        expect(cardsToAsk(without)).toEqual(['needs', 'market', 'learn', 'groups', 'beans', 'community']);
         expect(cardsToAsk(without).some(id => id.startsWith('chat'))).toBe(false);
         // Another instance type is untouched by the rule: a saved search with no words is asked as before.
         expect(cardsToAsk(layout([{ id: 'search-k7mq', type: 'search', settings: {} }]))).toContain('search-k7mq');
@@ -479,5 +565,57 @@ describe('card hues (S1, scratch/fable-design/DESIGN-home-look-fable.md §2.2)',
         expect(homeCardHue(null)).toBe('sage');
         expect(homeCardHue({} as unknown as { type: string })).toBe('sage');
     });
+
+    it('a saved search with a category takes the category hue; with none (or an unknown one) it keeps orange', () => {
+        const search = (settings?: Record<string, unknown>) => ({ id: 'search-1', type: 'search', settings });
+        expect(homeCardHue(search({ q: 'eggs', kind: 'any' }))).toBe('orange');
+        expect(homeCardHue(search())).toBe('orange');
+        expect(homeCardHue(search({ q: 'eggs', category: 'not-a-category' }))).toBe('orange');
+        for (const c of PRICING_CATEGORIES) {
+            const hue = homeCardHue(search({ q: 'x', category: c.id }));
+            expect(hue, c.id).toBe(HOME_CATEGORY_HUES[c.id]);
+            expect(hue, `${c.id} is never amber`).not.toBe('amber');
+        }
+        expect(homeCardHue(search({ q: 'x', category: 'garden' }))).toBe('lime');
+        expect(homeCardHue(search({ q: 'x', category: 'housing' }))).toBe('clay');
+        expect(homeCardHue(search({ q: 'x', category: 'tech' }))).toBe('sky');
+        expect(homeCardHue(search({ q: 'x', category: 'labour' }))).toBe('yellow');
+    });
+
+    it('the category map names every category, and only hues the colour library has', () => {
+        expect(Object.keys(HOME_CATEGORY_HUES).sort()).toEqual(PRICING_CATEGORIES.map(c => c.id).sort());
+        for (const hue of Object.values(HOME_CATEGORY_HUES)) expect(Object.keys(BRAND_COLOURS.card)).toContain(hue);
+    });
+
+    it('a chat card takes its kind\'s hue; with no chat picked it keeps sage', () => {
+        const chat = (settings?: Record<string, unknown>) => ({ id: 'chat-1', type: 'chat', settings });
+        expect(homeCardHue(chat())).toBe('sage');
+        expect(homeCardHue(chat({}))).toBe('sage');
+        expect(homeCardHue(chat({ conversationId: 'c1', kind: 'dm', name: 'Sam' }))).toBe('sage');
+        expect(homeCardHue(chat({ conversationId: 'c2', kind: 'group', name: 'Gardeners' }))).toBe('rose');
+        expect(homeCardHue(chat({ conversationId: 'c3', kind: 'event', name: 'Fete' }))).toBe('violet');
+        expect(homeCardHue(chat({ conversationId: 'c4', kind: 'enterprise', name: 'Bakery' }))).toBe('clay');
+        expect(homeCardHue(chat({ conversationId: 'c5', kind: 'nonsense' }))).toBe('sage');
+        for (const kind of HOME_CHAT_KINDS) expect(Object.keys(BRAND_COLOURS.card)).toContain(HOME_CHAT_KIND_HUES[kind]);
+    });
+
+    it('the settings of one type never colour another', () => {
+        expect(homeCardHue({ type: 'market', settings: { category: 'garden' } })).toBe('orange');
+        expect(homeCardHue({ type: 'events', settings: { conversationId: 'c', kind: 'group' } })).toBe('violet');
+    });
 });
 
+describe('the Home card "Forum" (DESIGN-forums-fable.md §14, slice F3)', () => {
+    it('one of a kind, Around you, worked out by the app (never asked of the node), not in the default list, its words from core', () => {
+        const forum = homeCardType('forum')!;
+        expect(forum).toMatchObject({ id: 'forum', group: 'around', asks: 'none' });
+        expect(forum.multiple).toBeUndefined();
+        expect(forum.fixed).toBeFalsy();
+        expect(t(forum.name)).toBe('Forum');
+        expect(t(forum.line)).toBe('The newest topics in the forum.');
+        expect(HOME_DEFAULT_LIST).not.toContain('forum');
+        expect(HOME_V1_CARD_IDS).not.toContain('forum');
+        // Never asked of the node, wherever it is in a member's list.
+        expect(cardsToAsk({ v: 2, cards: [{ id: 'forum', type: 'forum' }, { id: 'market', type: 'market' }], dismissed: {}, updatedAt: null })).not.toContain('forum');
+    });
+});

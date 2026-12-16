@@ -20,6 +20,7 @@
  */
 import type { Context, Next } from 'koa';
 import { word } from '@beanpool/core';
+import { READER_CACHE_CONTROL } from '../guest-cache.js';
 
 export const PRIVATE_PREVIEW_ENV = 'PRIVATE_PREVIEW';
 export const PRIVATE_PREVIEW = 'private_preview';
@@ -68,6 +69,13 @@ export function privatePreviewRefusal(): { error: string; code: string } {
     return { error: PRIVATE_PREVIEW_MESSAGE, code: PRIVATE_PREVIEW };
 }
 
+/** The gates' refusal: 403 with the sentence, never kept by a shared cache (a preview's answer is no visitor's copy). */
+function refuse(ctx: Context): void {
+    ctx.set('Cache-Control', READER_CACHE_CONTROL);
+    ctx.status = 403;
+    ctx.body = privatePreviewRefusal();
+}
+
 /**
  * Joins refused outright, to anyone, member-signed or not: none of them is an owner's or admin's invite.
  * - The open door: its work, its sign-in nonce and the join itself (routes/open-join.ts). Not `/api/join/link*`,
@@ -95,7 +103,7 @@ export const VISITOR_OPEN_ROUTES: readonly { path: RegExp; why: string }[] = [
     { path: /^\/api\/federation\/verify-member\/?$/, why: 'federation handshake: a peer asks whether a key is a member here, signed by the peer' },
     { path: /^\/api\/invite\/(redeem|redeem-offline|check)\/?$/, why: 'redeeming an owner\'s or admin\'s invite (a member\'s is refused in the engine)' },
     { path: /^\/api\/member\/re-enroll(\/status)?\/?$/, why: 'a member moving to a new key asks, and polls, with the key it wants bound, not yet a member' },
-    { path: /^\/api\/recovery\/(sso-nonce|collect)(\/|$)/, why: 'recovery by a sign-in: the recovering device signs with a fresh key' },
+    { path: /^\/api\/recovery\/(sso-nonce|find-nonce|find|collect)(\/|$)/, why: 'recovery by a sign-in: the recovering device signs with a fresh key, finds the account and collects its copy' },
     { path: /^\/api\/pair\//, why: 'pairing a member\'s new device: its own one-time code' },
     { path: /^\/api\/(local|admin|node-admin)\//, why: 'the operator surface (Manager, claim code, break-glass): its own password, claim or node-role auth' },
     { path: /^\/api\/push-tokens\/leave\//, why: 'a leaving phone removes its own push token, signed inside the body' },
@@ -172,8 +180,7 @@ export function privatePreviewEarlyGate(isMember: (pubkey: string | undefined) =
         const claimed = ctx.get('X-Public-Key').trim().toLowerCase();
         if (isRefusedJoin(path) || (!isVisitorOpenRoute(path) && (!claimed || !isMember(claimed))
             && !opensKeyedImage(ctx.method, ctx.path, ctx.query.k, images))) {
-            ctx.status = 403;
-            ctx.body = privatePreviewRefusal();
+            refuse(ctx);
             return;
         }
         await next();
@@ -192,8 +199,7 @@ export function privatePreviewGate(isMember: (pubkey: string | undefined) => boo
         if (!path.startsWith('/api/')) return next();
         if (isRefusedJoin(path) || (!isMember(ctx.state.actor as string | undefined) && !isVisitorOpenRoute(path)
             && !opensKeyedImage(ctx.method, ctx.path, ctx.query.k, images))) {
-            ctx.status = 403;
-            ctx.body = privatePreviewRefusal();
+            refuse(ctx);
             return;
         }
         await next();

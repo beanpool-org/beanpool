@@ -76,7 +76,7 @@ describe('resuming a claim that made the account (DESIGN-account-without-global 
     });
 
     it('the claim in: the wizard\'s steps, words member, its key new, the community\'s name for the owner\'s card', () => {
-        for (const step of ['profileSetup', 'seedBackup', 'onboardingGuide', 'ownerCard'] as const) {
+        for (const step of ['profileSetup', 'seedBackup', 'ownerCard'] as const) {
             const record: PendingOnboarding = {
                 step, flow: 'claim', inviteCode: '', anchorUrl: ORIGIN, callsign: 'Ada', redeemed: true,
                 newKey: KEY, joinDoor: 'words', communityName: 'Bean\u202eTown',
@@ -173,7 +173,7 @@ describe("resuming a join at another community's open door (S2)", () => {
         expect(resumePlan({ ...globalAtDoor, anchorUrl: '' }, STORED)).toMatchObject({ action: 'resume', anchorUrl: '' });
         expect(doorResumeUrl(resumePlan({ ...globalAtDoor, anchorUrl: '' }, STORED))).toBeNull();
         // Past the door, every step is the welcome screen's, at that address.
-        for (const step of ['profileSetup', 'seedBackup', 'onboardingGuide'] as const) {
+        for (const step of ['profileSetup', 'seedBackup'] as const) {
             const later = resumePlan({ ...atSelf, step, freshKey: undefined, newKey: KEY, redeemed: true }, STORED);
             expect(later, step).toMatchObject({ action: 'resume', mode: step, flow: 'global', anchorUrl: SELF, newKey: true });
             expect(doorResumeUrl(later), step).toBeNull();
@@ -192,10 +192,23 @@ describe("resuming a join at another community's open door (S2)", () => {
         }
     });
 
-    it('its name, when the door knew it, comes back for How it Works, cleaned; the global community\'s never has one', () => {
-        const later = { ...atSelf, step: 'onboardingGuide' as const, communityName: 'Riverbend\u202e Open\n' };
+    it('its name, when the door knew it, comes back for Safety Backup\'s sentences, cleaned; the global community\'s never has one', () => {
+        const later = { ...atSelf, step: 'seedBackup' as const, communityName: 'Riverbend\u202e Open\n' };
         expect(resumePlan(later, STORED)).toMatchObject({ communityName: 'Riverbend Open' });
-        expect(resumePlan({ ...globalAtDoor, step: 'onboardingGuide', communityName: 'Riverbend' }, STORED)).toMatchObject({ communityName: null });
+        expect(resumePlan({ ...globalAtDoor, step: 'seedBackup', communityName: 'Riverbend' }, STORED)).toMatchObject({ communityName: null });
+    });
+
+    // Slice S5 (DESIGN-onboarding-home-landing-fable.md \u00a74.3): How it Works left the path. A join a 1.4.7 phone left there
+    // resumes on the way back, the step before it, for every door; the record is read as it is, never rewritten.
+    it('a 1.4.7 join left at How it Works resumes on the way back (Safety Backup), on every door', () => {
+        const at147 = [
+            { ...atSelf, step: 'onboardingGuide' as const, freshKey: undefined, newKey: KEY, redeemed: true },
+            { step: 'onboardingGuide' as const, flow: 'claim' as const, inviteCode: '', anchorUrl: 'https://beans.example.org', callsign: 'Ada', redeemed: true, newKey: KEY },
+            { step: 'onboardingGuide' as const, flow: 'invite' as const, inviteCode: 'BP-ABCD-1234', anchorUrl: 'https://riverside.example', callsign: 'Sam', redeemed: true },
+        ];
+        for (const record of at147) {
+            expect(resumePlan(record as PendingOnboarding, STORED), record.flow).toMatchObject({ action: 'resume', mode: 'seedBackup', flow: record.flow });
+        }
     });
 
     it('holds the root guard to the door screen only while that join is at the door (doorJoinOut, wizardHold)', () => {
@@ -239,13 +252,16 @@ describe('the welcome screen', () => {
 
     // One line in English at the floor's width, shrinking first; a second line for a longer language, which one line
     // can't hold even at 0.6 (21 of the 24 other languages: utils/__tests__/language-switch-render.test.ts).
-    it('offers the two doors as two full-width buttons of at most two lines, and no longer says BeanPool is invite-only', () => {
-        // The doors are drawn by components/WelcomeDoors.tsx (DESIGN-global-entry §B.3).
-        const s = src() + fs.readFileSync(path.resolve(__dirname, '../../components/WelcomeDoors.tsx'), 'utf-8');
-        expect(s).toMatch(/numberOfLines=\{2\} adjustsFontSizeToFit minimumFontScale=\{0\.6\}>\{t\('🎟️ Join with an invite'\)\}</);
-        expect(s).toMatch(/onPress=\{openGlobalDoor\}[^>]*>\s*<Text style=\{styles\.memberBtnText\} numberOfLines=\{2\} adjustsFontSizeToFit minimumFontScale=\{0\.6\}>\{t\('🌍 Explore BeanPool worldwide'\)\}</);
+    it('offers the front door\'s three buttons, whose words wrap, and no longer says BeanPool is invite-only', () => {
+        // The front door is drawn by components/welcome/FrontDoor.tsx (DESIGN-onboarding-home-landing-fable.md §3.1 A).
+        const door = fs.readFileSync(path.resolve(__dirname, '../../components/welcome/FrontDoor.tsx'), 'utf-8');
+        const s = src() + door;
+        expect(s).toMatch(/onPress=\{onInvite\}[^>]*>\s*<Text style=\{styles\.mainBtnText\}>\{t\('I have an invite'\)\}</);
+        expect(s).toMatch(/onPress=\{onLookAround\}[^>]*>\s*<Text style=\{styles\.quietBtnText\}>\{t\('No invite\? Look around'\)\}</);
+        expect(s).toMatch(/onPress=\{onUsedBefore\}[^>]*>\s*<Text style=\{styles\.quietBtnText\}>\{t\("I've used BeanPool before"\)\}</);
+        // Wrapped, never cut off or shrunk: no line limit on the front door's words.
+        expect(door).not.toMatch(/numberOfLines/);
         expect(s).not.toMatch(/BeanPool is invite-only/);
-        expect(s).toMatch(/No invite\? Explore BeanPool worldwide and find a community near you\./);
     });
 
     it('signs in at the door and joins through utils/global-join.ts, and never opens the enrolment sheet for it', () => {
@@ -286,5 +302,59 @@ describe('the welcome screen', () => {
     it('a shut door offers Try again wherever it is met, and the other refusals for good do not', () => {
         const after = src().slice(src().indexOf('async function afterDoorAnswer('), src().indexOf('async function finishGlobalJoin('));
         expect(after).toMatch(/setGlobalPhase\(next === 'restore' \? 'restore' : answer\.kind === 'door_closed' \? 'unavailable' : 'closed'\);/);
+    });
+});
+
+/**
+ * The join's last screen, the soft ask for notifications (slice N1j, DESIGN-notify-and-backup-asks-fable-amend2.md §4.2): a
+ * join stopped on it resumes on it, on every door, and keeps what the way back had kept as it handed over, so Home's card
+ * starts as the way back left it. A 1.4.7 record never holds the step (no conversion code: nothing stored is rewritten).
+ */
+describe('resuming on the notifications screen (N1j)', () => {
+    const records: PendingOnboarding[] = [
+        { step: 'notify', flow: 'invite', inviteCode: 'BP-ABCD-1234', anchorUrl: 'https://riverside.example', callsign: 'Sam', redeemed: true, newKey: KEY },
+        { step: 'notify', flow: 'global', inviteCode: '', anchorUrl: GLOBAL, callsign: 'Sam', redeemed: true, newKey: KEY },
+        { step: 'notify', flow: 'claim', inviteCode: '', anchorUrl: 'https://beans.example.org', callsign: 'Ada', redeemed: true, freshKey: KEY },
+    ];
+
+    for (const r of records) {
+        it(`${r.flow}: back on the notifications screen with the key it carries on with`, () => {
+            const plan = resumePlan(r, STORED);
+            expect(plan).toMatchObject({ action: 'resume', mode: 'notify', flow: r.flow, wayBackKept: false });
+            if (plan.action !== 'resume') throw new Error('expected resume');
+            expect(plan.identity).toBe(STORED);
+            expect(wizardHold(r)).toBe('wizard');
+        });
+    }
+
+    it('keeps what the way back had kept as it handed over, on the notifications screen and the owner\'s card only', () => {
+        expect(resumePlan({ ...records[0], wayBackKept: true }, STORED)).toMatchObject({ mode: 'notify', wayBackKept: true });
+        expect(resumePlan({ ...records[2], step: 'ownerCard', wayBackKept: true }, STORED)).toMatchObject({ mode: 'ownerCard', wayBackKept: true });
+        // On the way back itself the screen says again; a value that is not true is not kept.
+        expect(resumePlan({ ...records[0], step: 'seedBackup', wayBackKept: true }, STORED)).toMatchObject({ mode: 'seedBackup', wayBackKept: false });
+        expect(resumePlan({ ...records[0], wayBackKept: 'yes' as never }, STORED)).toMatchObject({ wayBackKept: false });
+    });
+
+    it('the welcome screen writes the step and the way back\'s answer as it hands over, and reads them back', () => {
+        const s = fs.readFileSync(path.resolve(__dirname, '../../app/welcome.tsx'), 'utf-8');
+        const hand = s.slice(s.indexOf('async function handOverFromWayBack('), s.indexOf('/** "Turn on notifications"'));
+        expect(hand).toContain("await updatePendingOnboarding({ step: 'notify', wayBackKept: wayBackIsKept })");
+        expect(hand).toContain("updatePendingOnboarding({ step: 'ownerCard', wayBackKept: wayBackIsKept })");
+        expect(s).toContain('setKeptAtHandover(plan.wayBackKept);');
+        expect(s).toContain('const wayBackIsKept = keptAtHandover || wayBackKept(');
+        // A join resumed there whose phone answered since goes straight on (never stranded), unless an answer was already
+        // tapped: that tap ends the join, once (review of #3335, finding 2).
+        expect(s).toMatch(/notifyShowing\.current = \(async \(\) => \{\s*const due = await notifyJoinDue\(notifyPath\);\s*if \(!live\) return;\s*if \(due\) await showNotifyJoin\(\);\s*else if \(!answering\.current\) afterTheAsk\(\);/);
+        // Each answer marks the tap before it waits, and a second tap while the first waits does nothing.
+        for (const fn of ['handleNotifyTurnOn', 'handleNotifyLater']) {
+            const body = s.slice(s.indexOf(`async function ${fn}(`), s.indexOf('await notifyShowing.current;', s.indexOf(`async function ${fn}(`)));
+            expect(body, fn).toMatch(/if \(answering\.current\) return;\s*answering\.current = true;/);
+        }
+        // Each answer waits for the showing's write, so a double tap's Later is never written over by it.
+        for (const fn of ['handleNotifyTurnOn', 'handleNotifyLater']) {
+            const body = s.slice(s.indexOf(`async function ${fn}(`), s.indexOf('afterTheAsk();', s.indexOf(`async function ${fn}(`)));
+            expect(body.indexOf('await notifyShowing.current;'), fn).toBeGreaterThan(-1);
+            expect(body.indexOf('await notifyShowing.current;'), fn).toBeLessThan(body.search(/await (turnOnFromJoin|laterFromJoin)\(/));
+        }
     });
 });

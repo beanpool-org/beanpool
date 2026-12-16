@@ -14,24 +14,35 @@ import { openWithNodeName } from './lib/member-name';
 import { connectToAnchor, onSyncActivity } from './lib/sync';
 import { registerLivePostTie, openDealTie } from './lib/live-posts';
 import { getMyUnread, getMyMarketplaceTransactions, getCommunityHealth, getNodeApiUrl, request, type CommunityInfo, type MarketplaceTransaction, type Group, type AppStoreVersions } from './lib/api';
+import { healthFigures } from './lib/shared-figure';
 import { GroupDetailModal } from './components/GroupDetailModal';
 import { GroupVotesSheet, landOnGroup, routeLanding } from './components/GroupVotesSheet';
 import { withJitter } from './lib/jitter';
 import { useTheme } from './lib/useTheme';
 import { useLanguage } from './lib/useLanguage';
+import { useWebPushMember } from './lib/use-web-push-member';
+import { knockLandingFor, takeKnockLanding } from './lib/knock-landing';
+import { KNOCK_ROW_EVENT } from './lib/yes-bell';
+import { goToNoticeTarget } from './components/NeedsYouIcons';
+import { TELL_ME_WORDS } from './lib/web-push';
+import { setTitleUnread } from './lib/page-words';
 import { useOwnAvatar } from './lib/useOwnAvatar';
 import { WelcomePage } from './pages/WelcomePage';
 import { GuestLobby } from './pages/GuestLobby';
 import { PeekPage } from './pages/PeekPage';
+import { KnockWaitingPage } from './pages/KnockWaitingPage';
+import { HandoffPage } from './pages/HandoffPage';
+import { handoffAtLoad, takeHandoffParams } from './lib/handoff';
+import { isKnockKey } from './lib/knock-key';
 import { communityInfoOnce, joinInFlight } from './lib/visitor-lobby-gate';
 import { forgetRecentLookups } from './lib/members-on-demand';
-import { visitorsSeeListings, takeKeptLinkedPost, takeAskParam, takeKeptAskedCommunity } from './lib/visitor-lobby';
+import { visitorsSeeListings, keepLinkedPost, takeKeptLinkedPost, takeAskParam, takeKeptAskedCommunity } from './lib/visitor-lobby';
 import { setAccountHint } from './lib/community-card';
 import { MarketplacePage } from './pages/MarketplacePage';
 import type { PostType } from './lib/marketplace';
-import { LedgerPage } from './pages/LedgerPage';
+import { LedgerPage, type LedgerSendStart } from './pages/LedgerPage';
 import { readsOwn, useCommunityInfo, useFeatureMode } from './lib/features';
-import { onlyAdminsInvite, readInviteRole, mayInviteHere, takesKnocks, type InviteRole } from './lib/node-invites';
+import { onlyAdminsInvite, readInviteRole, roleReadRefused, mayInviteHere, takesKnocks, type InviteRole } from './lib/node-invites';
 import { SettingsPage } from './pages/SettingsPage';
 import { lazy, Suspense } from 'react';
 import { webAppBehindServer } from './lib/app-version';
@@ -42,13 +53,18 @@ const ToolsPage = lazy(() => import('./pages/ToolsPage').then(m => ({ default: m
 import { parseToolTarget, type OpenTool } from './tools/route';
 import type { ComposerDraft } from './tools/builder';
 import { PeoplePage } from './pages/PeoplePage';
-import { MessagesPage } from './pages/MessagesPage';
+import type { CreditStart } from './components/CreditPeoplePanel';
+import type { CreditFilter } from './lib/credit-sight';
+import { ChatTabPage } from './pages/ChatTabPage';
 import { onConversationRead } from './lib/conversation-read';
 import { ProjectsPage } from './pages/ProjectsPage';
 import { PulsePage } from './pages/PulsePage';
+import { LearnPage, type LearnTarget } from './pages/LearnPage';
 import { HomePage } from './pages/HomePage';
 import { MobileHeader, SidebarStatus } from './components/AppHeader';
-import { dealsNeedingMe, helpSheetFor, t, tourStepForTab, tourSteps, webHelpKey, word, type Guide, type HomeSearchSettings, type WordKey } from '@beanpool/core';
+import { KNOWLEDGE_NAMES, dealsNeedingMe, forumDoorOfSearch, helpSheetFor, t, tourStepForTab, tourSteps, webHelpKey, word, type Guide, type HomeSearchSettings, type WordKey } from '@beanpool/core';
+import { takeKeptLinkedTopic } from './lib/forum-public';
+import type { ForumDoor } from './pages/ForumPage';
 import { TourBar } from './components/TourBar';
 import { HelpDialog } from './components/HelpDialog';
 import { OPEN_HELP_EVENT, askTourAgain, endTour, moveTour, useTour } from './lib/tour-store';
@@ -72,8 +88,10 @@ import { forgetKeptPeek, keepPeek, peekAtLoad, takePeekParam } from './lib/peek'
 import { YourShopPage } from './pages/YourShopPage';
 import { ShopDetailPage } from './pages/ShopDetailPage';
 import { takeShopParam } from './lib/shop';
+import { GiftMomentHost } from './components/GiftCard';
 
-type Tab = 'home' | 'map' | 'marketplace' | 'pulse' | 'messages' | 'people' | 'ledger' | 'projects';
+// `pulse` and `learn` are pages with no entry in the nav: a card on Home, a line in the Market and a door open them.
+type Tab = 'home' | 'map' | 'marketplace' | 'pulse' | 'learn' | 'messages' | 'people' | 'ledger' | 'projects';
 
 // Bottom nav sizing for a 320px phone at 1.3x text (docs: the audience runs old, small Androids).
 // Each tab's share of the row follows its label length, with a floor for the emoji above it.
@@ -150,11 +168,30 @@ export function App() {
     const fitNavLabels = useFitNavLabels(lang);
     const [identity, setIdentity] = useState<BeanPoolIdentity | null>(null);
     const [loading, setLoading] = useState(true);
+    /*
+     * Waiting to be let in (DESIGN-shared-listing-door-fable.md §2.1, slice A1): the key this browser made when it asked
+     * this community to let it in (lib/knock-key.ts), which no member has said yes to yet. It is never `identity`: every
+     * member effect below keys on that, and the first one registers a key that is no member (lib/member-name.ts
+     * openWithNodeName), which would let a stranger in without anyone's yes. The waiting page reads only the request's
+     * own status. `knockYes`: a member said yes, and the welcome page redeems it with this key; `waitingDoor`: the
+     * welcome page's invite form, which joins with this key too.
+     */
+    const [waitingKey, setWaitingKey] = useState<BeanPoolIdentity | null>(null);
+    const [knockYes, setKnockYes] = useState<{ invite: string; name: string } | null>(null);
+    const [waitingDoor, setWaitingDoor] = useState<'invite' | null>(null);
+    /*
+     * `/app?door=handoff&n=<nonce>&from=<origin>` (DESIGN-global-yes-join-fable.md §2.1, slice Y1): the page that holds a
+     * member's account in this browser opened this one to hand it over (pages/HandoffPage.tsx). Read once, at load, and taken
+     * out of the address at once, so a reload or a later door never reads it again.
+     */
+    const [handoff, setHandoff] = useState(() => (typeof window !== 'undefined' ? handoffAtLoad(window.location.search, window.location.origin) : null));
+    useEffect(() => { if (handoff) takeHandoffParams(); }, []); // once, at load
     // The hint the node reads at its bare address (front doors S15, lib/community-card.ts): with an account here `/`
     // opens this app as before; without one it shows a stranger the community's card. Said once the identity has loaded.
+    // A browser waiting to be let in keeps it too, so `/` opens the waiting page rather than the card again.
     useEffect(() => {
-        if (!loading) setAccountHint(!!identity);
-    }, [loading, identity]);
+        if (!loading) setAccountHint(!!identity || !!waitingKey);
+    }, [loading, identity, waitingKey]);
     /*
      * With no identity: the global lobby (G9b) when the node shows visitors its listings and nothing is part way through
      * a join in this browser; otherwise the welcome page, as always. Decided once, from the node's own word; a node
@@ -165,10 +202,12 @@ export function App() {
     useEffect(() => {
         if (loading || identity || visitorView.kind !== 'checking') return;
         let cancelled = false;
+        // `/app?door=ask` (a community's own Ask to join, A1) opens the welcome page's form, never the lobby.
+        const askDoor = new URLSearchParams(window.location.search).get('door') === 'ask';
         Promise.all([communityInfoOnce().catch(() => null), joinInFlight().catch(() => true)])
             .then(([info, inFlight]) => {
                 if (cancelled) return;
-                setVisitorView(info && visitorsSeeListings(info) && !inFlight ? { kind: 'lobby', info } : { kind: 'welcome', info });
+                setVisitorView(info && visitorsSeeListings(info) && !inFlight && !askDoor ? { kind: 'lobby', info } : { kind: 'welcome', info });
             });
         return () => { cancelled = true; };
     }, [loading, identity, visitorView.kind]);
@@ -187,15 +226,19 @@ export function App() {
         let alive = true;
         request<{ role?: unknown }>('GET', '/api/node-admin/me')
             .then((body) => { if (alive) setInviteRole(readInviteRole(body?.role)); })
-            .catch((e) => {
-                const status = (e as { status?: unknown } | null)?.status;
-                if (alive && typeof status === 'number' && status < 500) setInviteRole(null);
-            });
+            .catch((e) => { if (alive && roleReadRefused(e)) setInviteRole(null); });
         return () => { alive = false; };
     }, [doorAdmins, identity?.publicKey]);
     const canSeeKnocks = invitesMode !== 'preview' && takesKnocks(nodeInfo) && mayInviteHere(nodeInfo, inviteRole);
     const [projectsInitialStart, setProjectsInitialStart] = useState(false);
     const [peopleSubView, setPeopleSubView] = useState<'friends' | 'community' | 'invites'>('friends');
+    const [peopleNavNonce, setPeopleNavNonce] = useState(0);
+    // People → Community opened with Show credit on at a chip (the bell's ask, the Invites door): off again at the next visit.
+    const [peopleCredit, setPeopleCredit] = useState<CreditStart | null>(null);
+    useEffect(() => { if (activeTab !== 'people') setPeopleCredit(null); }, [activeTab]);
+    // People → Invites was opened from the line "N people asked to join" (the Needs-you icon, Home's line): WantsToJoin says
+    // so if they have all been answered by now, rather than showing nothing.
+    const [peopleFromNotice, setPeopleFromNotice] = useState(false);
     const [showSettings, setShowSettings] = useState(false);
     const [settingsInitialMode, setSettingsInitialMode] = useState<'menu' | 'profile' | 'seed' | 'guide' | 'area'>('menu');
     // The guide page Settings opens at (Home's Tips card, Read more); null: the guide's front page.
@@ -262,12 +305,37 @@ export function App() {
     }, [helpOpen, helpGuide]);
     const helpWords = helpSheetFor(helpGuide ? inShownLanguage(helpGuide) : null, webHelpKey({ tab: activeTab, settings: showSettings }));
     const [openConversationId, setOpenConversationId] = useState<string | null>(null);
+    // Each arrival at the Chat tab from elsewhere (a notice, the bell, Home, a profile's Message): the tab shows Chats, not the
+    // Forum side a member left it on (ChatTabPage). The tab's own button is not one of these.
+    const [chatNavNonce, setChatNavNonce] = useState(0);
+    // The tour's Chat step lands on Chats, as every arrival from elsewhere does, even when the member was already on the tab's
+    // Forum side (T0's note); its words name both sides (core TOUR_WORDS.chatForum), so a switch during the step stays true.
+    useEffect(() => { if (tourTab === 'messages') setChatNavNonce((n) => n + 1); }, [tourTab, tourIndex]);
+    // Chat chosen in the menu (the side bar, or the bottom bar at phone width) while Chat already shows: the chat list again, on
+    // the side the member picked, whatever was open over it (pages/ChatTabPage.tsx; Marty, 16 Nov). From another tab the page
+    // is drawn afresh, at its list, so only a choice made on the tab itself counts.
+    const [chatHomeNonce, setChatHomeNonce] = useState(0);
+    // The one arrival that shows the Forum side instead: a forum notice, from the bell or a web push (slice F5).
+    const [openChatForum, setOpenChatForum] = useState(false);
+    // And the topic it opens on: a door to one topic (`/app?forumTopic=<id>`, or the one a visitor kept at Join to reply; slice F7).
+    // Cleared with the flag once ChatTabPage takes them, so a later forum notice opens the Forum's list (#3228 review).
+    const [openForumTopic, setOpenForumTopic] = useState<string | null>(null);
+    // A door into the forum from elsewhere in the app (slice F9): a topic a listing, a group or a Learn page names, or the
+    // "Start a community near you" section searched for a town. A new object each time, so the same door opens twice; taken
+    // with the flag, as openForumTopic is (ChatTabPage keeps it only while that Forum stays picked).
+    const [forumDoor, setForumDoor] = useState<ForumDoor | null>(null);
+    useEffect(() => { if (activeTab !== 'messages') { setOpenChatForum(false); setOpenForumTopic(null); setForumDoor(null); } }, [activeTab]);
+    // Learn's "🫘 Thank {name}" (K8), and an enterprise's Send Beans (stall slice 3): the Ledger's Send form opens with the
+    // recipient and the note filled in, taken once.
+    const [ledgerSend, setLedgerSend] = useState<LedgerSendStart | null>(null);
+    const clearLedgerSend = useCallback(() => setLedgerSend(null), []);
     const [openMarketPostId, setOpenMarketPostId] = useState<string | null>(null);
     // The deal a door named with its listing (Home, the header's needs-you icons): the listing opens at that deal (deals S4).
     const [openMarketTxId, setOpenMarketTxId] = useState<string | null>(null);
     // Whether the Market says so when that post can't be opened: yes for a member's own tap (navigateToTab), no for a link
     // the app arrived on (a shared /?post=, the lobby's kept listing), which lands quietly on the Market as before.
-    const [openMarketPostSaysWhy, setOpenMarketPostSaysWhy] = useState(false);
+    // 'came-for': the listing a member came for from a copy on the global community (slice G4), whose line says so.
+    const [openMarketPostSaysWhy, setOpenMarketPostSaysWhy] = useState<boolean | 'came-for'>(false);
     const [openMarketReviewTxId, setOpenMarketReviewTxId] = useState<string | null>(null);
     // A saved search's See more on Home: the words the Market's search opens with.
     const [openMarketSearch, setOpenMarketSearch] = useState<string | null>(null);
@@ -281,6 +349,15 @@ export function App() {
         if (calendarReturnTab) setActiveTab(calendarReturnTab);
         setCalendarReturnTab(null);
     }, [calendarReturnTab]);
+    // Learn (local knowledge, slice K2): a page with no entry in the nav, as the Pulse is. A door names what to open (`learn`,
+    // `learn-topic` + topic, `learn-search` + words, `learn-page` + id); "‹ Back" returns the member to the tab they came from.
+    const [learnTarget, setLearnTarget] = useState<LearnTarget | null>(null);
+    const clearLearnTarget = useCallback(() => setLearnTarget(null), []);
+    const [learnReturnTab, setLearnReturnTab] = useState<Tab | null>(null);
+    const closeLearnBack = useCallback(() => {
+        setActiveTab(learnReturnTab ?? 'home');
+        setLearnReturnTab(null);
+    }, [learnReturnTab]);
     // Doors to the Market's filter (e.g. Home's "All events ›" opens the Events pill).
     const [openMarketFilter, setOpenMarketFilter] = useState<PostType | 'all' | 'for-you' | null>(null);
     const clearOpenMarketFilter = useCallback(() => setOpenMarketFilter(null), []);
@@ -289,8 +366,9 @@ export function App() {
     const clearSaveSearch = useCallback(() => setSaveSearchToHome(null), []);
     const [openNewPost, setOpenNewPost] = useState(false);
     const [openNewPostGroupId, setOpenNewPostGroupId] = useState<string | undefined>(undefined);
-    // Commons' Start something → Poll / Event: the composer opens on that kind ('map-post-poll' / 'map-post-event').
-    const [openNewPostType, setOpenNewPostType] = useState<'poll' | 'event' | undefined>(undefined);
+    // Commons' Start something → Poll / Event, and First steps' "Ask for one thing you'd pay a neighbour for": the composer opens on
+    // that kind ('map-post-poll' / 'map-post-event' / 'map-post-need').
+    const [openNewPostType, setOpenNewPostType] = useState<'poll' | 'event' | 'need' | 'offer' | undefined>(undefined);
     // An event's "Show on map" (docs/events-on-the-map.md §3): the map centres on it.
     const [focusMapPostId, setFocusMapPostId] = useState<string | null>(null);
     const clearFocusMapPost = useCallback(() => setFocusMapPostId(null), []);
@@ -415,6 +493,9 @@ export function App() {
     }, [identity?.publicKey]);
     const [showCommunityStatus, setShowCommunityStatus] = useState(false);
     const [communityHealth, setCommunityHealth] = useState<NodeHealthState | null>(null);
+    // Each read of the node's health is numbered, and only the latest one's answer is kept: a slow read made before a
+    // sign-in (no counts, where the node shares none) never lands on top of the member's read made after it.
+    const healthReads = useRef(0);
     // The node's own version, once health has answered; the baked-in bundle version until then.
     const displayVersion = communityHealth?.version?.trim() || __APP_VERSION__;
     // A page left open across this server's upgrade: a reload loads the new one (lib/app-version.ts webAppBehindServer). Not
@@ -433,10 +514,14 @@ export function App() {
         }
         // Never loaded, or loaded offline: re-check, so a cold start or a dropped
         // connection recovers on a tap instead of needing a page reload.
+        const read = ++healthReads.current;
         getCommunityHealth()
-            .then(h => { setCommunityHealth({ ...h, online: true }); setShowCommunityStatus(true); })
-            .catch(() => { setCommunityHealth(prev => ({ ...prev, online: false })); setShowCommunityStatus(true); });
+            .then(h => { if (read === healthReads.current) setCommunityHealth({ ...h, online: true }); setShowCommunityStatus(true); })
+            .catch(() => { if (read === healthReads.current) setCommunityHealth(prev => ({ ...prev, online: false })); setShowCommunityStatus(true); });
     };
+
+    // A member's web push (W2): kept at each open, and a click on a notification opened as the bell's tap, or refused once.
+    const webPush = useWebPushMember(identity, isGuest === false, lang, (kind, data) => goToNoticeTarget(kind, data, navigateToTab));
 
     function navigateToTab(tab: string, contextId?: string, txId?: string) {
         if (tab === 'profile-setup') {
@@ -449,11 +534,12 @@ export function App() {
             setOpenNewPostGroupId(contextId);
             return;
         }
-        if (tab === 'map-post-poll' || tab === 'map-post-event') {
+        // `map-post-offer`: a bill's "Post an Offer" (components/Bills.tsx), the composer on an Offer as the phone opens it.
+        if (tab === 'map-post-poll' || tab === 'map-post-event' || tab === 'map-post-need' || tab === 'map-post-offer') {
             setActiveTab('map');
             setOpenNewPost(true);
             setOpenNewPostGroupId(undefined);
-            setOpenNewPostType(tab === 'map-post-poll' ? 'poll' : 'event');
+            setOpenNewPostType(tab === 'map-post-poll' ? 'poll' : tab === 'map-post-need' ? 'need' : tab === 'map-post-offer' ? 'offer' : 'event');
             return;
         }
         if (tab === 'map-event') {
@@ -478,9 +564,32 @@ export function App() {
             setOpenMapCalendar(true);
             return;
         }
+        // Learn: the front, one topic, a search (the Market's "In Learn: 2 for …" line) or one page (a link, a bell line); and
+        // (slice K4) the form (the New Post panel's fifth button, Home's first row), My suggestions and To check (a bell line).
+        if (tab === 'learn' || tab === 'learn-topic' || tab === 'learn-search' || tab === 'learn-page'
+            || tab === 'learn-suggest' || tab === 'learn-mine' || tab === 'learn-check') {
+            setShowSettings(false);
+            setLearnTarget(tab === 'learn-topic' ? { kind: 'topic', topic: contextId ?? '' }
+                : tab === 'learn-search' ? { kind: 'search', q: contextId ?? '' }
+                : tab === 'learn-page' && contextId ? { kind: 'page', id: contextId }
+                : tab === 'learn-suggest' ? { kind: 'suggest' }
+                : tab === 'learn-mine' ? { kind: 'mine' }
+                : tab === 'learn-check' ? { kind: 'check' }
+                : { kind: 'front' });
+            // Asked for from another tab: Back returns there (from Learn itself, to where Learn was opened from).
+            if (activeTab !== 'learn') setLearnReturnTab(activeTab);
+            setActiveTab('learn');
+            return;
+        }
         if (tab === 'marketplace' && contextId === 'events') {
             setActiveTab('marketplace');
             setOpenMarketFilter('event');
+            return;
+        }
+        // Home's "Asked near you" → See all Needs: the Market on its Needs pill.
+        if (tab === 'marketplace' && contextId === 'needs') {
+            setActiveTab('marketplace');
+            setOpenMarketFilter('need');
             return;
         }
         if (tab === 'map') {
@@ -521,8 +630,23 @@ export function App() {
             return;
         }
         // From Home's cards: People's community list or its invites, and Settings at the profile.
+        // The bell's `credit` row and the Invites door: Community with Show credit on at that chip (contextId: the chip, and for
+        // a voucher's ask `vouchers:<their key>`). An unknown chip lands on All; a build without this screen lands on People.
+        if (tab === 'people-credit') {
+            const [chip, by] = (contextId ?? 'all').split(':');
+            const chips: CreditFilter[] = ['all', 'no_credit', 'has_offers', 'mine', 'vouchers'];
+            setPeopleCredit({ chip: chips.includes(chip as CreditFilter) ? (chip as CreditFilter) : 'all', by: by || undefined, nonce: Date.now() });
+            setPeopleSubView('community');
+            setPeopleFromNotice(false);
+            setPeopleNavNonce(n => n + 1);
+            setActiveTab('people');
+            return;
+        }
         if (tab === 'people-community' || tab === 'people-invites') {
+            setPeopleCredit(null);
             setPeopleSubView(tab === 'people-invites' ? 'invites' : 'community');
+            setPeopleFromNotice(tab === 'people-invites' && contextId === 'asked');
+            setPeopleNavNonce(n => n + 1);
             setActiveTab('people');
             return;
         }
@@ -555,7 +679,28 @@ export function App() {
             setShowSettings(true);
             return;
         }
+        // A forum door (slice F9): `forum-topic` + a topic's id ("Talked about in the forum", "Topics about this group", "From the
+        // forum"), `forum-section` + a section's id (a group's own Topics row), or `forum-start-community` + a town, maybe '' (a
+        // circle's card, the Find card): that section, searched for it.
+        if (tab === 'forum-topic' || tab === 'forum-section' || tab === 'forum-start-community') {
+            setOpenGroup(null);
+            closePagesOver();
+            setShowSettings(false);
+            setActiveTab('messages');
+            setChatNavNonce(n => n + 1);
+            setOpenChatForum(true);
+            setForumDoor(tab === 'forum-topic' ? { topic: contextId ?? null } : tab === 'forum-section' ? { section: contextId ?? '' } : { starter: 'start-community', q: contextId ?? '' });
+            return;
+        }
+        // A forum notice (components/NeedsYouIcons.tsx goToNoticeTarget): the Chat tab on its Forum side.
+        if (tab === 'messages-forum') {
+            setActiveTab('messages');
+            setChatNavNonce(n => n + 1);
+            setOpenChatForum(true);
+            return;
+        }
         setActiveTab(tab as Tab);
+        if (tab === 'messages') setChatNavNonce(n => n + 1);
         if (tab === 'messages' && contextId) setOpenConversationId(contextId);
         if (tab === 'marketplace' && contextId) { setOpenMarketPostSaysWhy(true); setOpenMarketPostId(contextId); setOpenMarketTxId(txId ?? null); }
         if (tab === 'projects' && contextId === 'start') setProjectsInitialStart(true);
@@ -590,6 +735,32 @@ export function App() {
     useEffect(() => { if (identity) forgetKeptPeek(); }, [identity]);
     const clearLinkedPost = useCallback(() => setLinkedPost(null), []);
 
+    // `/app?forumTopic=<id>` or `/app?forum=1`, the forum's public pages' Join to reply (slice F7; core forumDoorOfSearch): a
+    // visitor reads it in the lobby's Forum tab, a member in the Chat tab's Forum, as does a visitor who joined from the lobby's
+    // own Join to reply (the topic kept in this tab).
+    const [linkedForum, setLinkedForum] = useState<{ topic: string | null } | null>(() => (typeof window !== 'undefined' ? forumDoorOfSearch(window.location.search) : null));
+    useEffect(() => {
+        if (!linkedForum) return;
+        try {
+            const params = new URLSearchParams(window.location.search);
+            params.delete('forumTopic');
+            params.delete('forum');
+            const qs = params.toString();
+            window.history.replaceState(window.history.state, '', `${window.location.pathname}${qs ? `?${qs}` : ''}${window.location.hash || ''}`);
+        } catch { /* the topic still opens; the parameter stays in the address bar */ }
+    }, []); // once, at load
+    const clearLinkedForum = useCallback(() => setLinkedForum(null), []);
+    useEffect(() => {
+        if (!identity) return;
+        const kept = takeKeptLinkedTopic();
+        const door = linkedForum ?? (kept ? { topic: kept } : null);
+        if (!door) return;
+        setLinkedForum(null);
+        setActiveTab('messages');
+        setOpenChatForum(true);
+        setOpenForumTopic(door.topic);
+    }, [identity, linkedForum]);
+
     // `/?ask=<host>`, from a local community's card (front doors S15): the lobby keeps it in this tab for after the
     // join, as it keeps a shared listing; a member lands on Home with the Find card on that community (above the cards
     // where Home draws no Find card).
@@ -608,6 +779,37 @@ export function App() {
     }, [identity, askParam]);
     const clearAskedCommunity = useCallback(() => setAskedCommunity(null), []);
 
+    // `/app?knock=<host>#notice=…`, a click on a notice from a community this member asked from Home (global yes Y2,
+    // lib/knock-landing.ts): taken out of the address as the page opens, before the member's own notice check reads the
+    // fragment; then, at the first identity, Home with the Find card on that community's row, or for a forgery nothing
+    // opened and the warning once.
+    const [knockLanding] = useState(() => takeKnockLanding());
+    const [knockRow, setKnockRow] = useState<string | null>(null);
+    const [knockForged, setKnockForged] = useState(false);
+    const knockTaken = useRef(false);
+    useEffect(() => {
+        if (!identity || !knockLanding || knockTaken.current) return;
+        knockTaken.current = true;
+        if (knockLandingFor(knockLanding, identity.publicKey) === 'forged') {
+            setKnockForged(true);
+            return;
+        }
+        setActiveTab('home');
+        setKnockRow(knockLanding.origin);
+    }, [identity, knockLanding]);
+    const clearKnockRow = useCallback(() => setKnockRow(null), []);
+    // The bell's row for a yes (global yes Y3, lib/yes-bell.ts): the same landing, from a tap.
+    useEffect(() => {
+        const land = (e: Event) => {
+            const url = (e as CustomEvent<unknown>).detail;
+            if (typeof url !== 'string') return;
+            setActiveTab('home');
+            setKnockRow(url);
+        };
+        window.addEventListener(KNOCK_ROW_EVENT, land);
+        return () => window.removeEventListener(KNOCK_ROW_EVENT, land);
+    }, []);
+
     // `/?shop=<id>` — a shared shop link.
     const [linkedShop, setLinkedShop] = useState<string | null>(null);
     useEffect(() => { setLinkedShop(takeShopParam()); }, []);
@@ -623,12 +825,15 @@ export function App() {
     }, [linkedShop, identity]);
     // On the global lobby a visitor reads the shared listing first; the lobby keeps it in this tab (a join by sign-in
     // leaves the page), and it opens here once, when they have joined. Before the address's own, so that one wins.
+    // Or the listing a member came for from a copy on the global community (slice G4): the handoff's Join kept it for this
+    // community, and it opens once, with a line if it has gone. The lobby's own kept listing is only read when there is none.
     useEffect(() => {
         if (!identity) return;
-        const kept = takeKeptLinkedPost();
+        const cameFor = takeKeptLinkedPost(Date.now(), window.location.host);
+        const kept = cameFor ?? takeKeptLinkedPost();
         if (!kept) return;
         setActiveTab('marketplace');
-        setOpenMarketPostSaysWhy(false);
+        setOpenMarketPostSaysWhy(cameFor ? 'came-for' : false);
         setOpenMarketPostId(kept);
     }, [identity]);
     useEffect(() => {
@@ -644,12 +849,18 @@ export function App() {
         let mounted = true;
 
         loadIdentity()
-            .then(id => { if (mounted) setIdentity(id); })
+            .then(id => {
+                if (!mounted) return;
+                // The key a request to join made, not let in yet: the waiting page, never the member app.
+                if (id && isKnockKey(id)) setWaitingKey(id);
+                else setIdentity(id);
+            })
             .finally(() => { if (mounted) setLoading(false); });
 
+        const read = ++healthReads.current;
         getCommunityHealth()
-            .then(h => { if (mounted) setCommunityHealth({ ...h, online: true }); })
-            .catch(() => { if (mounted) setCommunityHealth(prev => ({ ...prev, online: false })); });
+            .then(h => { if (mounted && read === healthReads.current) setCommunityHealth({ ...h, online: true }); })
+            .catch(() => { if (mounted && read === healthReads.current) setCommunityHealth(prev => ({ ...prev, online: false })); });
 
         retryPendingReports().catch(() => {});
         const handleOnline = () => {
@@ -662,6 +873,25 @@ export function App() {
             window.removeEventListener('online', handleOnline);
         };
     }, []);
+
+    /*
+     * Health again whenever the key this page signs with changes without a reload: a join, a sign-in, a sign-out, a re-key.
+     * Where the owners share no counts (Share Member Count off), the node gives them only to a member's signed read, and the
+     * page-load read above went as whoever this browser held then. The first identity after the load is that read's own
+     * (lib/api.ts request() signs with the stored key), so it is not asked twice.
+     */
+    const healthReadAs = useRef<string | null | undefined>(undefined);
+    useEffect(() => {
+        if (loading) return;
+        const key = identity?.publicKey ?? null;
+        const before = healthReadAs.current;
+        healthReadAs.current = key;
+        if (before === undefined || before === key) return;
+        const read = ++healthReads.current;
+        getCommunityHealth()
+            .then(h => { if (read === healthReads.current) setCommunityHealth({ ...h, online: true }); })
+            .catch(() => { if (read === healthReads.current) setCommunityHealth(prev => ({ ...prev, online: false })); });
+    }, [identity?.publicKey, loading]);
 
     /*
      * A member back from a provider (two-doors design §2.5): a sign-in this browser left to add to an account made with
@@ -855,12 +1085,13 @@ export function App() {
         // completion makes that check meaningless and lets the cursor move past data that
         // never arrived.
         // Coalesces with visibilitychange / reconnect sync if already in-flight or polled within 2000ms.
+        // `chats`: a run asked for only by new listings by someone else leaves it out (lib/sync-coordinator SyncScope).
         const unsubscribe = onSyncActivity(() => {
             if (pollPromise) return pollPromise;
             if (document.hidden) return readCountHidden();
             if (Date.now() - lastPollTime < POLL_FLOOR_MS) return;
             return pollUnread();
-        });
+        }, { chats: true });
 
         // After a conversation's unread lines are marked read on the server:
         // App's count refreshes immediately. Must read after the mark has landed (the event only fires
@@ -903,8 +1134,9 @@ export function App() {
     }, [identity]);
 
     // The browser tab shows the Chat badge's number, so a tab in the background still says a message is waiting.
+    // The title is a words-layer sentence (lib/page-words.ts), so a language switch redraws it with the number still on it.
     useEffect(() => {
-        document.title = totalUnread > 0 ? `(${totalUnread > 99 ? '99+' : totalUnread}) BeanPool` : 'BeanPool';
+        setTitleUnread(totalUnread);
     }, [totalUnread]);
 
     // Home first; the Pulse is a card on Home with its page one tap away, so Home takes its slot (design §8, §13 Q1).
@@ -919,10 +1151,46 @@ export function App() {
         { id: 'ledger', label: word('Ledger', 'tab'), emoji: '📊' },
     ];
     const activeTabEntry = TABS.find(tb => tb.id === activeTab);
+    // The side menu has its own Pulse, right after the Market (Marty's pick 2 of 14 Nov 2026, DESIGN-pulse-home-fable.md
+    // question 2). The bottom bar keeps its seven: there the Pulse's door is the Market's, and the Market stays lit on it.
+    const SIDE_TABS: { id: Tab; label: WordKey; emoji: string }[] = TABS.flatMap(tb => (tb.id === 'marketplace'
+        ? [tb, { id: 'pulse' as Tab, label: word('Pulse', 'tab'), emoji: '📡' }]
+        : [tb]));
 
     // The mobile header's title (none on the map, which shows the community's name); MobileHeader sends the sync chip to its
     // dot alone where the title wouldn't fit beside the chip's words.
-    const headerTitle = activeTab !== 'map' || showSettings ? (activeTab === 'pulse' ? t('The Pulse') : activeTabEntry ? t(activeTabEntry.label) : '') : null;
+    const headerTitle = activeTab !== 'map' || showSettings ? (activeTab === 'pulse' ? t('The Pulse') : activeTab === 'learn' ? t(KNOWLEDGE_NAMES.place) : activeTabEntry ? t(activeTabEntry.label) : '') : null;
+
+    // The handoff's door, before anything else: it answers the page that opened it whether or not an account is held here.
+    if (handoff && !loading) {
+        return (
+            <div className="page-wallpaper" data-testid="welcome-wallpaper">
+                <HandoffPage
+                    handoff={handoff}
+                    onOpen={() => setHandoff(null)}
+                    onJoin={({ account, invite, name }) => {
+                        // The listing the member came for from a copy (slice G4), kept from this Join, never before it: it
+                        // opens once they are in (the identity effect above).
+                        if (handoff.listing) keepLinkedPost(handoff.listing, Date.now(), window.location.host);
+                        // Kept as the waiting key (established); the welcome page redeems the yes with it (WelcomePage handleCreate).
+                        setHandoff(null);
+                        setWaitingDoor(null);
+                        setKnockYes({ invite, name });
+                        setWaitingKey(account);
+                    }}
+                    onMember={(member) => {
+                        if (handoff.listing) keepLinkedPost(handoff.listing, Date.now(), window.location.host);
+                        setHandoff(null);
+                        beginAccountEpoch();
+                        setWaitingKey(null);
+                        setKnockYes(null);
+                        setWaitingDoor(null);
+                        setIdentity(member);
+                    }}
+                />
+            </div>
+        );
+    }
 
     if (loading || (!identity && visitorView.kind === 'checking')) {
         return (
@@ -944,11 +1212,56 @@ export function App() {
         // Signed in here, with no reload: the account is this page's own from now (lib/account-epoch.ts), whatever
         // sign-out in another tab this page heard while it held no account.
         const signedInHere = (signedIn: BeanPoolIdentity) => {
+            // The key a request to join made, which no community has let in: the waiting page, never the member app,
+            // whichever screen handed it back (the welcome page's "this browser holds an account" screen offers the key
+            // it holds; review 4508428601). Its mark goes only once a community has it as a member (enterAsInvited).
+            if (isKnockKey(signedIn)) {
+                setKnockYes(null);
+                setWaitingDoor(null);
+                setWaitingKey(signedIn);
+                return;
+            }
             beginAccountEpoch();
+            setWaitingKey(null);
+            setKnockYes(null);
+            setWaitingDoor(null);
             setIdentity(signedIn);
         };
+        // Sent from the shared post's page or the card's form: this browser now waits to be let in.
+        const askedHere = (asker: BeanPoolIdentity) => {
+            forgetKeptPeek();
+            setPeekParam(null);
+            setWaitingKey(asker);
+        };
+        const welcomeAt = (door: 'invite' | 'signin') => {
+            try { window.history.replaceState(window.history.state, '', `${window.location.pathname}?door=${door}`); } catch { /* the page opens at its start */ }
+        };
+        if (waitingKey && !knockYes && !waitingDoor) {
+            return (
+                <KnockWaitingPage
+                    identity={waitingKey}
+                    onJoin={setKnockYes}
+                    onInvite={() => { welcomeAt('invite'); setWaitingDoor('invite'); }}
+                    onSignIn={() => { welcomeAt('signin'); setWaitingKey(null); }}
+                    onForgotten={() => setWaitingKey(null)}
+                />
+            );
+        }
+        if (waitingKey) {
+            // A yes to redeem with this key, or the invite form, which joins with it too (WelcomePage handleCreate).
+            return (
+                <div className="page-wallpaper" data-testid="welcome-wallpaper">
+                    <WelcomePage
+                        onComplete={signedInHere}
+                        knockYes={knockYes ?? undefined}
+                        onBackToRequest={() => { setKnockYes(null); setWaitingDoor(null); }}
+                        initialInfo={visitorView.kind === 'welcome' ? visitorView.info ?? undefined : undefined}
+                    />
+                </div>
+            );
+        }
         if (visitorView.kind === 'lobby') {
-            return <GuestLobby info={visitorView.info} health={communityHealth} onComplete={signedInHere} linkedPostId={linkedPost} onLinkedPostTaken={clearLinkedPost} askedCommunity={askParam} />;
+            return <GuestLobby info={visitorView.info} health={communityHealth} onComplete={signedInHere} linkedPostId={linkedPost} onLinkedPostTaken={clearLinkedPost} askedCommunity={askParam} linkedForum={linkedForum} onLinkedForumTaken={clearLinkedForum} />;
         }
         // A stranger with a link a member shared outside: that one post first, then this community's doors. Its invite
         // form and its ways back are the welcome page's, which reads where to start from `?door=` (lib/community-card.ts).
@@ -958,18 +1271,19 @@ export function App() {
                 try { window.history.replaceState(window.history.state, '', `${window.location.pathname}?door=${door}`); } catch { /* the page opens at its start */ }
                 setPeekParam(null);
             };
-            return <PeekPage postId={peekParam.postId} ticket={peekParam.ticket} onWelcome={toWelcome} />;
+            return <PeekPage postId={peekParam.postId} ticket={peekParam.ticket} onWelcome={toWelcome} onAsked={askedHere} />;
         }
         // The node's answer, read once above, so the welcome page doesn't ask again; with none it asks, and says so.
         return (
             <div className="page-wallpaper" data-testid="welcome-wallpaper">
                 <FormerAddressBanner />
-                <WelcomePage onComplete={signedInHere} initialInfo={visitorView.kind === 'welcome' ? visitorView.info ?? undefined : undefined} />
+                <WelcomePage onComplete={signedInHere} onAsked={askedHere} initialInfo={visitorView.kind === 'welcome' ? visitorView.info ?? undefined : undefined} />
             </div>
         );
     }
 
     // The community's status, opened from the header's title (or, on the map, its name).
+    const statusFigures = healthFigures(communityHealth);
     const communityStatus = showCommunityStatus && communityHealth && (
         <div 
             className="absolute top-full mt-2 bg-white dark:bg-nature-900 border border-nature-200 dark:border-nature-700 rounded-xl shadow-xl p-4 min-w-[220px] z-50 pointer-events-auto"
@@ -986,14 +1300,19 @@ export function App() {
                     <span>{t('Node:')}</span>
                     <span className="font-mono font-semibold">{communityHealth.nodeName || communityHealth.callsign || t('Local')}</span>
                 </div>
-                <div className="flex justify-between">
-                    <span>{t('Members:')}</span>
-                    <span className="font-mono font-semibold">{communityHealth.memberCount ?? communityHealth.tree?.totalMembers ?? 0}</span>
-                </div>
-                <div className="flex justify-between">
-                    <span>{t('Active Posts:')}</span>
-                    <span className="font-mono font-semibold">{communityHealth.postCount ?? communityHealth.activity?.totalPosts ?? 0}</span>
-                </div>
+                {/* Each count only where the node gave it (lib/shared-figure.ts): a hidden one is left out, never shown as 0. */}
+                {statusFigures.members !== null && (
+                    <div className="flex justify-between" data-testid="community-status-members">
+                        <span>{t('Members:')}</span>
+                        <span className="font-mono font-semibold">{statusFigures.members}</span>
+                    </div>
+                )}
+                {statusFigures.posts !== null && (
+                    <div className="flex justify-between" data-testid="community-status-posts">
+                        <span>{t('Active Posts:')}</span>
+                        <span className="font-mono font-semibold">{statusFigures.posts}</span>
+                    </div>
+                )}
             </div>
             <button
                 onClick={() => setShowCommunityStatus(false)}
@@ -1040,14 +1359,16 @@ export function App() {
 
                 {/* Navigation Tab Links */}
                 <nav className="flex-1 p-3 space-y-1.5 overflow-y-auto">
-                    {TABS.map((tab) => {
+                    {SIDE_TABS.map((tab) => {
                         const isActive = activeTab === tab.id && !showSettings;
                         return (
                             <button
                                 key={tab.id}
+                                aria-current={isActive ? 'page' : undefined}
                                 onClick={() => {
                                     if (tab.id === 'marketplace') setMarketClickCount(c => c + 1);
-                                    if (tab.id === 'people' && activeTab !== 'people') setPeopleSubView('friends');
+                                    if (tab.id === 'people' && activeTab !== 'people') { setPeopleSubView('friends'); setPeopleFromNotice(false); }
+                                    if (tab.id === 'messages' && activeTab === 'messages') setChatHomeNonce(n => n + 1);
                                     setActiveTab(tab.id);
                                     setShowSettings(false);
                                     closePagesOver();
@@ -1086,7 +1407,10 @@ export function App() {
                         isGuest={isGuest}
                         identityPubkey={identity?.publicKey}
                         activeTab={activeTab}
-                        onNavigate={(tab, ctxId, txId) => navigateToTab(tab, ctxId, txId)}
+                        onNavigate={(tab, ctxId, txId) => {
+                            closePagesOver();
+                            navigateToTab(tab, ctxId, txId);
+                        }}
                         settingsSeen={settingsSeen}
                         setShowSettings={setSettingsFromCog}
                     />
@@ -1112,6 +1436,14 @@ export function App() {
 
             {/* Main Content Viewport */}
             <div className="flex-1 flex flex-col h-full overflow-hidden relative">
+                {/* A click on a notification this community did not sign for this account (web push W2): said once, nothing opened. */}
+                {(webPush.forged || knockForged) && (
+                    <div role="alert" data-testid="forged-notice" className="w-full bg-bp-gold-fill text-bp-gold-on px-3 sm:px-4 py-2.5 flex items-start justify-between gap-2 text-sm font-medium shrink-0 z-[120]">
+                        <span className="leading-snug min-w-0">{t(TELL_ME_WORDS.forged)}</span>
+                        <button type="button" onClick={() => { webPush.dismissForged(); setKnockForged(false); }} aria-label={t('Close')}
+                            className="min-w-[48px] min-h-[48px] -my-2 -mr-2 flex items-center justify-center bg-transparent border-none cursor-pointer text-bp-gold-on text-lg shrink-0">✕</button>
+                    </div>
+                )}
                 {/* This page is older than the server it came from: Refresh loads the server's own (non-dismissible) */}
                 {serverVersionAhead && (
                     <div
@@ -1154,7 +1486,10 @@ export function App() {
                     settingsSeen={settingsSeen}
                     setShowSettings={setSettingsFromCog}
                     onOpenProfile={(pubkey) => setOpenProfilePubkey(pubkey)}
-                    onNavigate={(tab, ctxId, txId) => navigateToTab(tab, ctxId, txId)}
+                    onNavigate={(tab, ctxId, txId) => {
+                        closePagesOver();
+                        navigateToTab(tab, ctxId, txId);
+                    }}
                 />
 
                 {/* Main Scrollable Canvas */}
@@ -1256,9 +1591,12 @@ export function App() {
                                     addCardType={addHomeCard}
                                     onAddCardTaken={clearAddHomeCard}
                                     onNavigate={(tab, ctxId, txId) => navigateToTab(tab, ctxId, txId)}
+                                    onComposer={openComposerFromTool}
                                     onSeeWords={() => { setSettingsInitialMode('seed'); setShowSettings(true); }}
                                     askedCommunity={askedCommunity}
                                     onAskedCommunitySeen={clearAskedCommunity}
+                                    knockRow={knockRow}
+                                    onKnockRowSeen={clearKnockRow}
                                 />
                             )}
                             {activeTab === 'marketplace' && (
@@ -1288,12 +1626,33 @@ export function App() {
                                 <PulsePage
                                     identity={identity}
                                     onOpenProfile={(pubkey) => setOpenProfilePubkey(pubkey)}
+                                    profile={nodeInfo?.profile}
+                                    onNavigate={(tab, ctxId) => navigateToTab(tab, ctxId)}
+                                />
+                            )}
+                            {activeTab === 'learn' && (
+                                <LearnPage
+                                    identity={identity}
+                                    target={learnTarget}
+                                    onTargetTaken={clearLearnTarget}
+                                    onBack={closeLearnBack}
+                                    onOpenProfile={(pubkey) => setOpenProfilePubkey(pubkey)}
+                                    onNavigate={(tab, ctxId) => navigateToTab(tab, ctxId)}
+                                    onNearYou={() => { closePagesOver(); setActiveTab('home'); }}
+                                    onThank={beansMode === 'live' ? (send) => { setLedgerSend(send); setActiveTab('ledger'); } : undefined}
                                 />
                             )}
                             {activeTab === 'messages' && (
-                                <MessagesPage
+                                <ChatTabPage
                                     identity={identity}
                                     openConversationId={openConversationId}
+                                    navNonce={chatNavNonce}
+                                    homeNonce={chatHomeNonce}
+                                    openForum={openChatForum}
+                                    openForumTopic={openForumTopic}
+                                    openForumDoor={forumDoor}
+                                    onComposer={openComposerFromTool}
+                                    onForumOpened={() => { setOpenChatForum(false); setOpenForumTopic(null); setForumDoor(null); }}
                                     onConversationOpened={() => setOpenConversationId(null)}
                                     onNavigate={(tab, ctxId, txId) => navigateToTab(tab, ctxId, txId)}
                                     onOpenProfile={(pubkey) => setOpenProfilePubkey(pubkey)}
@@ -1303,16 +1662,21 @@ export function App() {
                                 <PeoplePage
                                     identity={identity}
                                     initialView={peopleSubView}
+                                    navNonce={peopleNavNonce}
+                                    onViewChange={(v) => { setPeopleSubView(v); setPeopleFromNotice(false); }}
+                                    fromNotice={peopleFromNotice}
                                     onNavigate={(tab, ctxId) => navigateToTab(tab, ctxId)}
                                     onOpenProfile={(pubkey) => setOpenProfilePubkey(pubkey)}
                                     preview={invitesMode === 'preview'}
                                     canSeeKnocks={canSeeKnocks}
+                                    creditStart={peopleCredit}
                                     onNearYou={() => setActiveTab('home')}
                                     onGuide={(slug) => navigateToTab('guide', slug)}
                                 />
                             )}
                             {activeTab === 'ledger' && (
                                 <LedgerPage identity={identity} onNavigate={navigateToTab} isMember={!isGuest} preview={beansMode === 'preview'} deals={myTransactions}
+                                    sendStart={ledgerSend} onSendStartTaken={clearLedgerSend}
                                     onNearYou={() => setActiveTab('home')} onGuide={(slug) => navigateToTab('guide', slug)} />
                             )}
                             {activeTab === 'projects' && (
@@ -1338,6 +1702,7 @@ export function App() {
                             onClose={() => setOpenGroup(null)}
                             myPubkey={identity?.publicKey}
                             identity={identity}
+                            onNavigate={(tab, ctxId) => navigateToTab(tab, ctxId)}
                         />
                     )}
                     {openGroupVotes && (
@@ -1383,6 +1748,11 @@ export function App() {
                                 closePagesOver();
                                 navigateToTab('messages', pubkey);
                             }}
+                            onSendBeans={beansMode === 'live' ? (key) => {
+                                closePagesOver();
+                                setLedgerSend({ to: key, note: '', enterprise: true });
+                                setActiveTab('ledger');
+                            } : undefined}
                         />
                     )}
                     {/* Public Profile Overlay — after the enterprise page: both stack at z-[110], so document order puts a
@@ -1394,6 +1764,7 @@ export function App() {
                             identity={identity}
                             pubkey={openProfilePubkey}
                             onBack={() => setOpenProfilePubkey(null)}
+                            onOpenProfile={(pubkey) => setOpenProfilePubkey(pubkey)}
                             onOpenTreasury={(pubkey) => {
                                 setOpenProfilePubkey(null);
                                 setOpenTreasuryPubkey(pubkey);
@@ -1417,6 +1788,7 @@ export function App() {
                                 if (tab === 'guide') { navigateToTab('guide', subView); return; }
                                 if (tab === 'people' && subView) {
                                     setPeopleSubView(subView as any);
+                                    setPeopleFromNotice(false);
                                 }
                                 setActiveTab(tab as any);
                                 setShowSettings(false);
@@ -1503,7 +1875,7 @@ export function App() {
                     bottom: 0,
                     left: 0,
                     right: 0,
-                    backgroundImage: "url('/assets/neon-vines-banner.png')",
+                    backgroundImage: 'var(--banner-image)',
                     backgroundSize: '150% auto',
                     backgroundPosition: 'center',
                     borderTop: '1px solid #111',
@@ -1513,7 +1885,8 @@ export function App() {
                     <div className="absolute inset-0 bg-black/30 pointer-events-none" />
                     <div className="relative z-10 w-full flex gap-px sm:gap-1">
                     {TABS.map((tab) => {
-                        const isActive = activeTab === tab.id && !showSettings;
+                        // The Pulse opens from the Market's door: the Market stays lit while it is open.
+                        const isActive = (activeTab === tab.id || (tab.id === 'marketplace' && activeTab === 'pulse')) && !showSettings;
                         return (
                         <button
                             key={tab.id}
@@ -1523,7 +1896,9 @@ export function App() {
                                 }
                                 if (tab.id === 'people' && activeTab !== 'people') {
                                     setPeopleSubView('friends');
+                                    setPeopleFromNotice(false);
                                 }
+                                if (tab.id === 'messages' && activeTab === 'messages') setChatHomeNonce(n => n + 1);
                                 setActiveTab(tab.id);
                                 setShowSettings(false);
                                 closePagesOver();
@@ -1661,6 +2036,15 @@ export function App() {
                         askTourAgain(identity.publicKey);
                     }}
                 />
+            )}
+
+            {/* Credit someone gave them, over any screen (DESIGN-credit-unlock-offer-fable.md §2.6-§2.8): the spending sheet, the
+                ideas it opens, and the thank-you after the Post that opened it (lib/gift-moment.ts). `beans`: every one of those
+                moments comes from a node that runs Beans (a gift, a Need refused OFFER_FIRST, a bill's gift), so the ideas keep
+                their prices. */}
+            {identity && (
+                <GiftMomentHost community={communityHealth?.nodeName ?? ''} me={identity.callsign ?? ''} beans
+                    onComposer={openComposerFromTool} onNavigate={(tab, ctxId) => navigateToTab(tab, ctxId)} />
             )}
 
             {/* PWA Install Banner */}

@@ -99,9 +99,19 @@ LANE_CAPACITY_RE='No capacity available|UNAVAILABLE \(code 503\)'
 # A headless Claude run exits when the model stops replying. If its last words promise a later report, there is
 # no later — whatever it backgrounded is killed below and the gates judge what actually landed.
 LANE_PROMISE_RE="(I'll|I will|will) (send|post|report|update|share)|still running|when it finishes|once it finishes|in the background"
-# One push per fix round (Marty, 1 Nov 2026). ci.yml's concurrency group cancels a branch's run on every new push: 80 of 165 PR
-# runs were cancelled that way, and four runs at 14 jobs each want 56 against GitHub's 20. Every fix brief says this, in these words.
-LANE_ONE_PUSH="ONE PUSH THIS ROUND: commit locally as you go and push once, when this round's findings are done and the local checks pass, because each push cancels and restarts GitHub's run. A long first build may still push early so work is not lost, and a run about to end must push what it has."
+# CI first, at most 3 pushes for CI a round (Marty, 16 Nov 2026: "send more checks to GitHub CI; the Mac is overloaded"). 13 lanes
+# each ran whole-app type-checks at 1.5-3 GB and the Mac ran out of memory, so a stage runs only the one test file or suite it is
+# working on and GitHub runs the rest on the PR (a draft gets the fast check, the full run starts at ready: ci.yml, 17 Nov 2026). It replaces "push once" (Marty, 1 Nov 2026), and keeps its reason:
+# ci.yml's concurrency group cancels a branch's run on every new push (80 of 165 PR runs were cancelled that way), hence the cap.
+# A branch with no PR starts no run, so pushing before the PR costs nothing. Every CONTINUE, FIX and FIX-CI brief says this, in
+# these words. ci-wait.sh and tsc-slot.sh are named from THIS library's directory: a fix round on a branch cut before they existed
+# has neither in its own worktree. The wait ALWAYS names the sha just pushed (#3257 round 2): GitHub moves a PR's head a little after
+# a push, so ci-wait.sh <PR> alone can read the old head and hand back its verdict. \$(git rev-parse HEAD) stays literal here, for the
+# stage's own shell to expand. Every exit has a bound here as well as in ci-wait.sh (#3257 round 3): a PR that conflicts with its
+# base starts no run (pr_conflicting below), and "call it again" with no limit would let such a stage poll its whole 60 minutes
+# (the review reproduced it with the fake gh), so exit 4 gets one merge-and-wait, and repeated "no run is coming" or unreadable
+# answers end in a stop that the PR body names.
+LANE_ONE_PUSH="CI FIRST, AT MOST 3 PUSHES FOR CI THIS ROUND (Marty, 16 Nov 2026: whole-app checks go to GitHub CI, the Mac was overloaded; this takes precedence over any one-push line in the rules below). Locally run only the ONE test file or ONE suite you are working on, never a whole-app tsc --noEmit, a whole vitest or jest run, many server suites or scripts/test-all.sh: GitHub CI runs them on the PR: a draft gets a fast check (the packages and tests your diff reaches, about 3-5 minutes), and the full run starts when it is marked ready. A whole-app check you cannot avoid runs only through $LANE_DIR/tsc-slot.sh <command> (at most 3 at once on the machine). Commit locally as you go. When this round's work and its one local check are done, push; if the branch has no PR yet, open it as a DRAFT (gh pr create -R $LANE_GH_REPO --draft --base $LANE_BASE --head <branch>). Then wait for CI in the foreground, call by call, giving each call the Bash tool's full timeout of 600000 ms (the default 120000 ms kills it at 2 minutes): $LANE_DIR/ci-wait.sh <PR> \$(git rev-parse HEAD) (ALWAYS pass the sha you just pushed, exactly so: GitHub moves a PR's head a little after a push, and a call without it can hand back the previous push's verdict). About 9 minutes a call, and each exit's line says what it saw. 0 = green; 1 = red, with the failing lines; 2 = pending, call it again, but two in a row that say no checks yet, or that the PR doesn't show your sha, mean no run is coming: stop and say so in the PR; 3 = the head moved or the PR could not be read, call it again at most twice more, then stop and say so in the PR; 4 = CONFLICTING with $LANE_BASE: no pull_request run starts until the branch is synced, so git fetch origin && git merge origin/$LANE_BASE (fetch first: your copy of main is older than the conflict), push (one of the 3 pushes) and wait again with the new sha AT MOST ONCE; if it says 4 again, stop and say so in the PR. A red your change caused: fix it, run that one test locally, push, and wait again with the new sha. At most 3 pushes for CI in this round, because each push cancels and restarts GitHub's run. A red in a test your change cannot reach: name it in the PR body as 'red not caused here' and do not chase it. Once green, or only reds not caused here: run bash scripts/lanes/preflight.sh, then gh pr ready <PR> -R $LANE_GH_REPO if it is a draft, and end your turn: that starts the full run, and a red it finds that the fast check missed comes back as one fix round. Never mark it ready while a red you caused stands: a draft cannot board the merge queue. A branch with no PR starts no run, so a long first build may still push early so work is not lost, and a run about to end must push what it has."
 
 typeset -ga LANE_HELD_LOCKS
 typeset -gA LANE_SEEN_PIDS
@@ -218,7 +228,18 @@ lane_sweep_orphans(){ # [--kill] — test runners reparented to launchd (PPID 1)
   (( n )) || print "no orphaned test runners older than $((LANE_ORPHAN_MIN_SECS/60)) min"; }
 
 # ── Worktrees ────────────────────────────────────────────────────────────────────────────────────────────────
+# Word catalogs merge per key in every merge a lane makes (15 Nov: most sync rounds were catalog-only). .gitattributes
+# names the driver; this names its command (scripts/words-merge-3way.mjs, "AS GIT'S MERGE DRIVER"). The config is the
+# repository's, shared by every worktree, so it is written only when it differs. The path is relative: git runs a driver
+# from the top of the worktree doing the merge, so each worktree uses its own copy of the script.
+LANE_WORDS_DRIVER='node scripts/words-merge-3way.mjs --driver %O %A %B %P'
+lane_words_driver(){
+  [ "$(git -C "$LANE_REPO" config --get merge.beanpool-words.driver)" = "$LANE_WORDS_DRIVER" ] && return 0
+  git -C "$LANE_REPO" config merge.beanpool-words.name 'BeanPool word catalogs, per key' \
+    && git -C "$LANE_REPO" config merge.beanpool-words.driver "$LANE_WORDS_DRIVER" \
+    || { log "⚠ could not name the word-catalog merge driver: catalogs merge as text"; return 1; }; }
 lane_fresh(){ # put the lane worktree on current origin/<base> (creating it if needed)
+  lane_words_driver
   if [ ! -d "$LANE_WT" ]; then
     git -C "$LANE_REPO" fetch -q origin && git -C "$LANE_REPO" worktree add -q --detach "$LANE_WT" "origin/$LANE_BASE" \
       || { log "⚠ could not create the lane worktree $LANE_WT"; return 1; }
@@ -269,10 +290,10 @@ lane_model(){ # ROLE BACKEND → model id. Per-run env override first, then this
   v=${v//[[:space:]]/}
   if [ -z "$v" ]; then
     case "$be:$role" in
-      agy:build|agy:review) v=gemini-3.8-flash-high;;
+      agy:build|agy:review) v=gemini-4-hydrogen-high;;
       claude:build)         v=claude-opus-5;;
       claude:review)        v=claude-sonnet-5-5;;
-      claude:decide)        v=claude-fable-5-1;;
+      claude:decide)        v=claude-opus-5-5;;
       agy:decide) log "⚠ no deciding model for agy — set LANE_DECIDE_MODEL or $mf; refusing to guess" >&2; return 1;;
     esac
   fi
@@ -499,6 +520,10 @@ $(cat "$(lane_brief_path "$4")")" build
 sync_main(){ # BRANCH — merge origin/<base> into the branch so GitHub can build the merge ref and CI runs
   stage "SYNC-${1//\//-}" "$LANE_BUILD_TIMEOUT" "SYNC STAGE. Branch $1 (git fetch origin && git checkout $1 in the lane worktree). origin/$LANE_BASE has moved since this branch was created and GitHub cannot build the PR's merge ref, so CI has not run on it. MERGE origin/$LANE_BASE INTO the branch (git merge origin/$LANE_BASE — do NOT rebase; review comments reference these commits). Resolve every conflict so BOTH sides' intent survives: $LANE_BASE carries recent fixes and bot merges, the branch carries its feature — keep both. Then pnpm exec tsc --noEmit in apps/server, run the suites the branch touches, commit the merge, PUSH. Report each conflict and how you resolved it." build; }
 pr_head(){ gh_try gh pr view "$1" -R "$LANE_GH_REPO" --json headRefOid --jq .headRefOid; }   # PR → its head commit now
+pr_conflicting(){ # PR → 0 when GitHub says it conflicts with its base: no pull_request run starts until the branch is synced, so a
+  # wait for one only runs out its polls (#3201 sat 15 with no run). MERGEABLE, UNKNOWN (still being worked out after a push) or
+  # no answer are not a conflict.
+  [ "$(gh_try gh pr view "$1" -R "$LANE_GH_REPO" --json mergeable --jq .mergeable)" = CONFLICTING ]; }
 pr_only_md(){ # PR → 0 when ci.yml starts no run for it: every file is Markdown and none is a guide page, which still gets one
   local f
   f=$(gh_try gh api "repos/$LANE_GH_REPO/pulls/$1/files" --paginate --jq '.[].filename') || return 1
@@ -526,8 +551,12 @@ ci_head_state(){ # SHA → the required check on exactly that commit: green | re
     # 2026 had the run cancelled and the required check failure. Red is only a run that finished and failed.
     # The newest run only: a re-run stays one row, but a reopened PR or a workflow_dispatch adds a second run on the
     # commit, and lane_ci_word would read an old failure over the run still going.
-    out=$(gh_try gh run list -R "$LANE_GH_REPO" --commit "$1" --workflow "$LANE_CI_WORKFLOW" --limit 1 --json status,conclusion \
-          --jq 'map(if .status == "completed" then .conclusion else "pending" end) | "runs: " + join(" ")') || { print unknown; return; }
+    # The newest FULL run: a draft's run (ci.yml titles it "Draft check: ...", Marty 17 Nov 2026) has only the fast check and
+    # never the required one, and right after `gh pr ready` it is still the newest run until ready_for_review's run is listed.
+    # Its red or green is not the full run's: skipped here, so that moment reads as no run yet, a wait.
+    out=$(gh_try gh run list -R "$LANE_GH_REPO" --commit "$1" --workflow "$LANE_CI_WORKFLOW" --limit 10 --json status,conclusion,displayTitle \
+          --jq 'map(select((.displayTitle // "") | startswith("Draft check: ") | not)) | .[:1]
+                | map(if .status == "completed" then .conclusion else "pending" end) | "runs: " + join(" ")') || { print unknown; return; }
     r=$(lane_ci_word "$out")
     case "$s:$r" in
       none:green) s=pending;;
@@ -570,7 +599,7 @@ merge_if_clean(){ [ "$CLEAN" = 1 ] || { log "PR #$1 NOT clean — left open"; re
 deploy_main(){ # NODE SYMBOL [LABEL] — deploy origin/<base> to ONE explicitly numbered node, then verify it.
   # There is NO default node: plain `bash deploy.sh` deploys to every node in deploy-targets.conf.
   # SYMBOL is a string only the new code has; it must be found in the RUNNING container. Sets DEPLOY_OK.
-  local node=$1 symbol=$2 label=${3:-$LANE_NAME} wt=$LANE_DEPLOY_WT line num name ip dns user dir l full sha r n rc
+  local node=$1 symbol=$2 label=${3:-$LANE_NAME} wt=$LANE_DEPLOY_WT line num name ip dns user dir _rest l full sha r n rc
   local target proj cid rev state hits dlog
   local -a sshopts
   DEPLOY_OK=0
@@ -582,7 +611,9 @@ deploy_main(){ # NODE SYMBOL [LABEL] — deploy origin/<base> to ONE explicitly 
   # Deploy from a dedicated worktree: stashing the maintainer's deploy.sh edit once left their checkout conflicted.
   line=$(grep -E "^${node}:" "$wt/deploy-targets.conf" 2>/dev/null | head -1)
   [ -n "$line" ] || { log "node $node is not in $wt/deploy-targets.conf — refusing"; return 1; }
-  IFS=: read -r num name ip dns user dir <<< "$line"
+  # A line may end in more fields (a 7th, loopback, puts that node's ports on 127.0.0.1): _rest takes them, so dir stays
+  # the folder alone and the compose project below is the one deploy.sh starts.
+  IFS=: read -r num name ip dns user dir _rest <<< "$line"
   for l in ${=LANE_LIVE_NODES}; do
     if [ "$name" = "$l" ] && [ "$LANE_ALLOW_LIVE_DEPLOY" != "$name" ]; then
       log "node $node is $name, a LIVE community — lanes never deploy there (LANE_ALLOW_LIVE_DEPLOY=$name overrides); refusing"; return 1

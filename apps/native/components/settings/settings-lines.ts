@@ -14,9 +14,10 @@
  *
  * A community's or the vault's own words (a refusal's reason, a node's message) are shown exactly as they came.
  */
-import { t, tn, word, type WordKey } from '@beanpool/core';
+import { formatDate, t, tn, word, type WordKey } from '@beanpool/core';
 import type { DeleteOutcome, DeletePlan, KeptCommunity } from '../../utils/delete-here';
 import type { ManageRole } from '../../utils/node-role';
+import type { CoreSettingsState } from '../../utils/node-admin';
 
 /** Whole sentences, by their English. */
 const FIXED: Readonly<Record<string, WordKey>> = {
@@ -107,6 +108,12 @@ const FIXED: Readonly<Record<string, WordKey>> = {
 
 /** Sentences with a number in them, by their English pattern. */
 const FILLED: ReadonlyArray<{ pattern: RegExp; words: (m: RegExpMatchArray) => string }> = [
+    // utils/node-version-gate.ts NodeTooOldError: a request this phone did not send, because the community's server is older
+    // than this app talks to (a join, a Settings read): the server card's sentence, with its version and the minimum.
+    {
+        pattern: /^This community's server runs BeanPool (\S+)\. This app needs (\S+) or newer\. Its operator must update\.$/,
+        words: (m) => t("This community's server runs BeanPool {version}. This app needs {minimum} or newer. Its operator must update.", { version: m[1], minimum: m[2] }),
+    },
     // utils/names-list.ts NAMES_COPY.signOutOnlyCopy / signOutMaybeOnlyCopy: the names list's key by its number.
     {
         pattern: /^This phone holds the only copy of the names list’s key (\d+), and the server didn’t confirm its copy\. If you sign out now, the names written under it can’t be opened again\.$/,
@@ -185,21 +192,36 @@ export function keepsKeyWords(plan: Extract<DeletePlan, { kind: 'this-one' }>, h
     return unasked ? t('{sentence} {next}', { sentence: both, next: unasked }) : both;
 }
 
-/** delete-here.ts lastCommunityLine: the last community on the phone; `withVault` is the build's hasVault(). */
+/**
+ * delete-here.ts lastCommunityLine: the last community on the phone; `withVault` is the build's hasVault(). The vault's line
+ * is delete-here.ts vaultCopyGoesLine, by the plan's `vaultSignIn`: every copy goes, the admins' half too.
+ */
 export function lastCommunityWords(plan: Extract<DeletePlan, { kind: 'last' }>, hasWords: boolean, withVault: boolean): string {
     const line = hasWords
         ? t("{here} is the last community on this phone where you are a member, so this phone's key and 12 words go too. Only go ahead if you have written your 12 words down: they are the way back into any other community you belong to.", { here: plan.hereName })
         : t("{here} is the last community on this phone where you are a member, so this phone's key goes too.", { here: plan.hereName });
     if (!withVault) return line;
-    return t('{sentence} {next}', { sentence: line, next: t("If BeanPool's key vault keeps a locked copy of your key, from a sign-in you linked, it is removed first.") });
+    const vault = plan.vaultSignIn
+        ? t("If BeanPool's key vault keeps a locked copy of your key, from a sign-in you linked, it is removed first, and so is any half kept for your community's admins.")
+        : t("If BeanPool's key vault keeps half of a locked copy of your key for your community's admins, or a copy from a sign-in you linked, it is removed first.");
+    return t('{sentence} {next}', { sentence: line, next: vault });
 }
 
-/** delete-here.ts vaultCopyStaysLine: the account is deleted, the vault kept its copy, the key is still on the phone. */
+/**
+ * delete-here.ts vaultCopyStaysLine: the account is deleted, the vault kept its copy, the key is still on the phone. A
+ * sign-in's copy, known or not, is followed by the admins' half that may stay beside it (delete-here.ts ADMINS_HALF_STAYS_TOO).
+ * Every copy is removed at delete-here.ts VAULT_COPIES_REMOVE_PATH, each step in the screen's own words.
+ */
 export function vaultCopyStaysWords(hereName: string, outcome: Extract<DeleteOutcome, { kind: 'vault-copy-stays' }>): string {
     const values = { here: hereName, reason: settingsLineWords(outcome.reason) };
-    return outcome.copyKnown
-        ? t("Your account at {here} was deleted, but BeanPool's key vault still keeps a locked copy of your key, from a sign-in you linked: it couldn't be removed ({reason}). Only your key can remove it, and your key is still on this phone, so you can try again.\n\nDelete Anyway takes your key off this phone and leaves that copy at the vault, locked to your sign-in. To remove it later, you would need your key back (with your 12 words or that sign-in) and a community that has you, to reach Settings → Account Protection → Disconnect.", values)
-        : t("Your account at {here} was deleted, but BeanPool's key vault may keep a locked copy of your key, if you linked Google, Apple or Facebook: it couldn't be removed ({reason}). Only your key can remove it, and your key is still on this phone, so you can try again.\n\nDelete Anyway takes your key off this phone and leaves that copy at the vault, locked to your sign-in. To remove it later, you would need your key back (with your 12 words or that sign-in) and a community that has you, to reach Settings → Account Protection → Disconnect.", values);
+    if (outcome.copyKnown && outcome.communityOnly) {
+        return t("Your account at {here} was deleted, but BeanPool's key vault still keeps half of a locked copy of your key, the half for your community's admins: it couldn't be removed ({reason}). Only your key can remove it, and your key is still on this phone, so you can try again.\n\nDelete Anyway takes your key off this phone and leaves that half at the vault. To remove it later, you would need your key back and a community that has you, to reach Settings → Account Protection → Where your account can be brought back from → Remove.", values);
+    }
+    const signIn = outcome.copyKnown
+        ? t("Your account at {here} was deleted, but BeanPool's key vault still keeps a locked copy of your key, from a sign-in you linked: it couldn't be removed ({reason}). Only your key can remove it, and your key is still on this phone, so you can try again.\n\nDelete Anyway takes your key off this phone and leaves that copy at the vault, locked to your sign-in. To remove it later, you would need your key back (with your 12 words or that sign-in) and a community that has you, to reach Settings → Account Protection → Where your account can be brought back from → Remove.", values)
+        : t("Your account at {here} was deleted, but BeanPool's key vault may keep a locked copy of your key, if you linked Google, Apple or Facebook: it couldn't be removed ({reason}). Only your key can remove it, and your key is still on this phone, so you can try again.\n\nDelete Anyway takes your key off this phone and leaves that copy at the vault, locked to your sign-in. To remove it later, you would need your key back (with your 12 words or that sign-in) and a community that has you, to reach Settings → Account Protection → Where your account can be brought back from → Remove.", values);
+    const half = t("If the vault also keeps half of a locked copy of your key for your community's admins, that half stays too. It is removed on the same screen.");
+    return t('{sentence} {next}', { sentence: signIn, next: half });
 }
 
 /** delete-here.ts deletedButLine: the node deleted the account, the phone could not finish. */
@@ -266,6 +288,49 @@ export function howThisCommunityWorksLabelWords(): string {
 
 export function howThisCommunityWorksSubtitleWords(): string {
     return t('Who can join, Beans, decisions and safety rules for this community');
+}
+
+// ── Core settings (DESIGN-core-settings-fable.md §6.3, slice C3): an owner's and admin's row, its sheet and the claim card ──
+
+/** The owner's or admin's row in the Community admin group: the same facts as a member's "How this community works", under the owners' name. */
+export function coreSettingsLabelWords(): string {
+    return t('Core settings');
+}
+
+/**
+ * The row's second line: what the settings are, then whether the owners have confirmed and locked them. The node says it
+ * only to an owner or admin; a node that said nothing gets the plain list, never "Not confirmed yet".
+ */
+export function coreSettingsSubtitleWords(core?: CoreSettingsState | null): string {
+    if (!core) return t('Who can join, Beans, votes, sharing outside, where copies go');
+    if (!core.locked) return t('Who can join, Beans, votes, sharing outside, where copies go · Not confirmed yet');
+    const at = core.at ? Date.parse(core.at) : NaN;
+    return Number.isFinite(at)
+        ? t('Who can join, Beans, votes, sharing outside, where copies go · Locked since {date}', { date: formatDate(new Date(at), 'day-month') })
+        : t('Who can join, Beans, votes, sharing outside, where copies go · Locked');
+}
+
+/**
+ * The sheet's line about the lock, above the facts; null where the node did not say. It names the core settings it covers
+ * (the server asks an owner's fresh proof for these only, never for the everyday ones the sheet also lists).
+ */
+export function coreSettingsLockLineWords(core?: CoreSettingsState | null): string | null {
+    if (!core) return null;
+    if (!core.locked) return t('Core settings (who can join, Beans, votes, sharing outside, where copies go) are not confirmed yet. An owner confirms and locks them in Settings.');
+    const at = core.at ? Date.parse(core.at) : NaN;
+    return Number.isFinite(at)
+        ? t('🔒 Core settings (who can join, Beans, votes, sharing outside, where copies go) locked since {date}. An owner unlocks one to change it, and every owner is told.', { date: formatDate(new Date(at), 'day-month') })
+        : t('🔒 Core settings (who can join, Beans, votes, sharing outside, where copies go) locked. An owner unlocks one to change it, and every owner is told.');
+}
+
+/** The sheet's last line, for an owner or admin: the phone shows the facts, the controls are on the Settings page. */
+export function coreSettingsFooterWords(): string {
+    return t('Change them on a computer, or press Manage: Settings opens there.');
+}
+
+/** The owner's card after a claim (claim-community.tsx and welcome.tsx): the one next step, never a gate. */
+export function coreSettingsNextWords(): string {
+    return t("Next: confirm your community's core settings in Settings. About five minutes; your community runs meanwhile.");
 }
 
 // ── Event reminders: utils/event-extras.ts reminderOffsetLabel's offsets, as "… before" ─────────────────────────

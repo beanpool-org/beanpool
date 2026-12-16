@@ -25,6 +25,7 @@ import { db } from './db/db.js';
 import { updateGatewayConfig, DEFAULT_GATEWAY_CONFIG } from './config/local-config.js';
 import { resolveClientIp, isTrustedProxy, setTrustConfigForTests } from './client-ip.js';
 import { resetGatewayRateLimit, SIGNED_CEILING_FACTOR } from './gateway-rate-limit.js';
+import { signRequest, SIGNED_FOR_HEADER, signedForHost } from './signed-request-test-helper.js';
 
 let run = 0, passed = 0;
 function assert(cond: boolean, msg: string): void {
@@ -36,14 +37,14 @@ function makeMember(callsign: string) {
     const { publicKey, privateKey } = crypto.generateKeyPairSync('ed25519');
     const pubKeyHex = publicKey.export({ type: 'spki', format: 'der' }).subarray(-32).toString('hex');
     db.prepare(`INSERT OR IGNORE INTO members (public_key, callsign, joined_at) VALUES (?, ?, strftime('%Y-%m-%dT%H:%M:%fZ','now'))`).run(pubKeyHex, callsign);
-    db.prepare(`INSERT OR IGNORE INTO accounts (public_key, balance, last_demurrage_epoch) VALUES (?, 0, 0)`).run(pubKeyHex);
+    db.prepare(`INSERT OR IGNORE INTO accounts (public_key, balance_c, last_demurrage_epoch) VALUES (?, 0, 0)`).run(pubKeyHex);
     return { pubKeyHex, privateKey };
 }
 
 function signedHeaders(id: { pubKeyHex: string; privateKey: crypto.KeyObject }, method: string, path: string): Record<string, string> {
     const ts = String(Date.now()), nonce = crypto.randomBytes(16).toString('hex');
-    const sig = crypto.sign(null, Buffer.from(`${method}\n${path}\n${ts}\n${nonce}\n`), id.privateKey).toString('base64');
-    return { 'X-Public-Key': id.pubKeyHex, 'X-Signature': sig, 'X-Timestamp': ts, 'X-Nonce': nonce };
+    const sig = signRequest(id.privateKey, { method, path, timestamp: ts, nonce });
+    return { 'X-Public-Key': id.pubKeyHex, [SIGNED_FOR_HEADER]: signedForHost(), 'X-Signature': sig, 'X-Timestamp': ts, 'X-Nonce': nonce };
 }
 
 /** What cloudflared forwards for a member at `ip` (Cloudflare's edge sets both). */
@@ -85,20 +86,22 @@ function part1Resolver() {
     assert(resolveClientIp('162.158.1.1', { 'x-forwarded-for': '203.0.113.51' }) === '162.158.1.1',
         'a Cloudflare edge peer: X-Forwarded-For alone is NOT believed (Cloudflare passes client entries through)');
 
-    // The subnets of this machine's own private interfaces (in a container: the docker networks).
+    // The subnets of this machine's own private interfaces (in a container: the docker networks, the bridge gateway and
+    // every neighbour on beanpool-shared among them) are NOT proxies: Docker's port proxy hands an IPv6 visitor on from
+    // the gateway (security inventory 17 Nov 2026, risk 5). Until then this test said the opposite.
     const own = Object.values(os.networkInterfaces()).flat()
         .find(i => i && !i.internal && i.family === 'IPv4' && /^(10\.|192\.168\.|172\.(1[6-9]|2\d|3[01])\.)/.test(i.address));
     if (own) {
-        assert(isTrustedProxy(own.address), `a peer on this machine's own private subnet (${own.cidr}) is a trusted proxy`);
+        assert(!isTrustedProxy(own.address), `a peer on this machine's own private subnet (${own.cidr}) is not a trusted proxy`);
+        assert(resolveClientIp(own.address, spoof) === own.address, 'and its CF-Connecting-IP / X-Forwarded-For are ignored');
     } else {
         console.log('  (no private interface on this machine; own-subnet trust not exercised)');
     }
-    assert(!isTrustedProxy('10.255.255.254') || !!own?.cidr?.startsWith('10.'),
-        'a private address NOT on one of our subnets is not trusted');
+    assert(!isTrustedProxy('10.255.255.254'), 'a private address NOT on one of our subnets is not trusted');
 
     setTrustConfigForTests({ extra: ['198.51.100.0/24'] });
     assert(resolveClientIp('198.51.100.7', spoof) === '203.0.113.50', 'TRUSTED_PROXIES adds a proxy range');
-    setTrustConfigForTests({ loopback: false, localSubnets: false });
+    setTrustConfigForTests({ loopback: false });
     assert(resolveClientIp('127.0.0.1', spoof) === '127.0.0.1', 'with loopback untrusted, its headers are ignored');
     setTrustConfigForTests(undefined);
 }
@@ -116,7 +119,7 @@ async function part2Http() {
     const limited = { ...DEFAULT_GATEWAY_CONFIG, rateLimiting: { enabled: true, maxRequestsPerMinute: LIMIT } };
     const unlimited = { ...DEFAULT_GATEWAY_CONFIG, rateLimiting: { enabled: false, maxRequestsPerMinute: LIMIT } };
     const fresh = (trust?: Parameters<typeof setTrustConfigForTests>[0]) => { setTrustConfigForTests(trust); resetGatewayRateLimit(); };
-    const TRUST_NOBODY = { loopback: false, localSubnets: false, cloudflare: false };
+    const TRUST_NOBODY = { loopback: false, cloudflare: false };
     const PROBE = '/api/gateway-limit-probe';
 
     console.log('\n— gateway limiter, tunnel mode —');
@@ -228,9 +231,9 @@ async function part2Http() {
         updateGatewayConfig(unlimited);
     }
 
-    console.log('\n— auth-attempt limiter (recovery lookup, 15/min) —');
+    console.log('\n— auth-attempt limiter (the name check, 15/min) —');
     updateGatewayConfig(unlimited);
-    const LOOKUP = (i: number) => `/api/recovery/lookup/nobody${i}`;
+    const LOOKUP = (i: number) => `/api/members/callsign-available/nobody${i}`;
     fresh(TRUST_NOBODY);
     {
         const s = await burst(16, i => [LOOKUP(i), { 'x-forwarded-for': `203.0.113.${i + 1}` }]);
@@ -239,7 +242,7 @@ async function part2Http() {
     fresh();
     {
         const s = await burst(32, i => [LOOKUP(i), viaTunnel(`203.0.113.${(i % 4) + 1}`)]);
-        assert(!s.includes(429), `4 people doing recovery lookups through the tunnel don't share a bucket (429s: ${s.filter(x => x === 429).length}/32)`);
+        assert(!s.includes(429), `4 people checking names through the tunnel don't share a bucket (429s: ${s.filter(x => x === 429).length}/32)`);
     }
 
     console.log('\n— invite-check limiter (30/min) —');

@@ -54,9 +54,10 @@ export async function stopPeekShare(id: string): Promise<void> {
     await request('POST', '/api/peek/stop', { id });
 }
 
-const ANDROID_PACKAGE = 'org.beanpool.pillar';
-const PLAY_URL = `https://play.google.com/store/apps/details?id=${ANDROID_PACKAGE}`;
-const APP_STORE_URL = 'https://apps.apple.com/app/id6761870086';
+/** The app's public store listings (also the lobby's own-door app offer, lib/global-entry.ts openDoorAppDoors). */
+export const ANDROID_PACKAGE = 'org.beanpool.pillar';
+export const PLAY_URL = `https://play.google.com/store/apps/details?id=${ANDROID_PACKAGE}`;
+export const APP_STORE_URL = 'https://apps.apple.com/app/id6761870086';
 
 /**
  * The peek's phone doors, as the node's share page has them (apps/server routes/peek.ts peekPageLinks): on Android the
@@ -72,6 +73,21 @@ export function peekAppDoors(postId: string, ticket: string, origin: string, ua:
         return { app: `intent://peek?${appQuery}#Intent;scheme=beanpool;package=${ANDROID_PACKAGE};S.browser_fallback_url=${encodeURIComponent(store)};end`, store };
     }
     if (/\b(iPhone|iPad|iPod)\b/i.test(ua)) return { app: `beanpool://peek?${appQuery}`, store: APP_STORE_URL };
+    return null;
+}
+
+/**
+ * The app itself, from a phone's browser, with nothing for it to open (the Invite screen's "Open in the BeanPool app"):
+ * `beanpool://foreground`, the app's no-op link that only brings it to the front (apps/native/app/+native-intent.ts; the node's
+ * Settings return link is the same one). On Android by intent, with Google Play as its fallback when the app isn't there; on
+ * an iPhone by the scheme (a scheme link to no app opens nothing, so the App Store goes beside it); on a computer, none.
+ * It carries no key, node, ticket or invite: only the app and a public store listing.
+ */
+export function openAppDoors(ua: string = typeof navigator !== 'undefined' ? navigator.userAgent : ''): { app: string; store: string } | null {
+    if (/\bAndroid\b/i.test(ua)) {
+        return { app: `intent://foreground#Intent;scheme=beanpool;package=${ANDROID_PACKAGE};S.browser_fallback_url=${encodeURIComponent(PLAY_URL)};end`, store: PLAY_URL };
+    }
+    if (/\b(iPhone|iPad|iPod)\b/i.test(ua)) return { app: 'beanpool://foreground', store: APP_STORE_URL };
     return null;
 }
 

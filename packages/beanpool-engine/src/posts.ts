@@ -17,15 +17,17 @@ import {
     tagSearchWords,
     type PostReach,
     type AudienceScope,
+    type KnowledgeFields,
+    type KnowledgeSource,
     word
 } from '@beanpool/core';
 import { getMemberTrustProfile } from './trust.js';
 import { isVisitorKey, isSuspendedAccount } from './members.js';
 import { isGroupConvenor } from './groups.js';
-import { PINS_MAX, avatarUrlOf, lendBackAroundOf, pollIsSealed, shopPhotoUrlOf, tierForCredit, wordsFor } from '@beanpool/core';
+import { PINS_MAX, TIER_LEVELS, avatarUrlOf, lendBackAroundOf, photoFocusFromStored, pollIsSealed, shopPhotoUrlOf, tierIndexForName, wordsFor, type PhotoFocus } from '@beanpool/core';
 import { areaBox, boundingBox, roundToArea, placeForOthers, neighbourhoodBox } from './geo.js';
 import { onPublicBoard, postPhotoUrl } from './photo-url.js';
-import { prepared } from './statements.js';
+import { prepared, preparedShape } from './statements.js';
 import { readRepeatRule, readRepeatSkips, restorableBefore, upcoming, type EventRepeatRule } from './event-series.js';
 // A refusal with values in it, in English as a template literal wrote it, its sentence marked for the way out to find
 // again in the member's language (member-words.ts).
@@ -85,12 +87,14 @@ export interface EventNextDate {
 
 export interface MarketplacePost {
     id: string;
-    type: 'offer' | 'need' | 'poll' | 'event';
+    /** `knowledge`: Local knowledge (@beanpool/core knowledge.ts), read only by a filter that says `withKnowledge`. */
+    type: 'offer' | 'need' | 'poll' | 'event' | 'knowledge';
     category: string;
     title: string;
     description: string;
-    credits: number;
-    priceType?: 'fixed' | 'hourly' | 'daily' | 'weekly' | 'monthly' | string;
+    /** The price, whole hundredths of a Bean; 0 is Free. */
+    price_c: number;
+    priceType?: 'fixed' | 'each' | 'hourly' | 'daily' | 'weekly' | 'monthly' | 'yearly' | 'per_kg' | string;
     authorPublicKey: string;
     authorCallsign: string;
     createdAt: string;
@@ -113,6 +117,13 @@ export interface MarketplacePost {
     lendTerms?: string;
     /** What it would cost to replace, in the lender's own words and currency. Shown, never parsed: settled between the two. */
     replacementValue?: string;
+    /**
+     * An Offer priced for each one (`priceType` 'each'; DESIGN-per-item-price-fable.md §3, @beanpool/core per-item.ts): how
+     * many can be taken up now, and its price for all of them as stored, for the number it was set for (on offer only while
+     * that many are left, core lotOffered). Only on such a listing, so every other post reads byte for byte as before.
+     */
+    unitsLeft?: number;
+    lot?: { units: number; price_c: number };
     /** While it is out: when it is due back (the hand-over plus the loan's days, @beanpool/core lendBackAroundOf). Never a name. */
     lendBackAround?: string;
     /**
@@ -139,6 +150,8 @@ export interface MarketplacePost {
      * the enterprise that wrote it, getPosts); never to another reader, a visitor or a broadcast (publicBroadcastPost).
      */
     createdVia?: string;
+    /** A knowledge post's own fields (@beanpool/core KnowledgeFields; DESIGN-local-knowledge-fable.md §4.1). Absent on every other type. */
+    knowledge?: KnowledgeFields;
     acceptedBy?: string;
     acceptedByCallsign?: string;
     acceptedAt?: string;
@@ -147,6 +160,12 @@ export interface MarketplacePost {
     lat?: number;
     lng?: number;
     photos?: string[];
+    /**
+     * Each photo's focus, the part of it a card's crop keeps, beside `photos` in the same order (`null` for a photo with none;
+     * @beanpool/core photo-focus.ts, posts.photo_focus). Only on a post with one, so every other post reads byte for byte as
+     * before and an app from before focus points draws its own crop.
+     */
+    photoFocus?: Array<PhotoFocus | null>;
     originNode?: string;
     /**
      * A member's copy of an event, an Offer or a Need from their own community (DESIGN-list-on-global-fable.md §3; apps/server
@@ -157,7 +176,7 @@ export interface MarketplacePost {
     shownFromPostId?: string;
     /**
      * An Offer's or Need's price at home, as words for a reader to draw ('<beans> <unit>', @beanpool/core copyPriceOf). Never a
-     * price here: `credits` stays 0, and it can't be bought, taken or compared.
+     * price here: `price_c` stays 0, and it can't be bought, taken or compared.
      */
     shownPrice?: string;
     /**
@@ -169,13 +188,18 @@ export interface MarketplacePost {
     shownCopy?: boolean;
     /** Where it is from, drawn from the directory row global holds for it at each read, never from the phone's words. */
     shownFrom?: ShownFrom;
+    /**
+     * Its author's read only: the community it is from is listed, and keeps its name off its members' listings here (its
+     * directory push said `listingsFromHere: false`), so there is no `shownFrom`. The phone says why, once.
+     */
+    shownNameOff?: boolean;
     /** #143 step 4: how far this listing travels. Absent on a row written before the column existed → 'local'. */
     reach?: PostReach;
     /** Peer ids named when `reach === 'peers'`. Empty for every other reach. */
     reachPeers?: string[];
     /**
-     * The least credit of the author's tier (TIER_LEVELS minCredit: 0, 200, 600 or 1,400), from the credit that gives
-     * their tier (the profile's tierCredit: what they did, never the known grant): tierForCredit of it is their badge,
+     * The least credit of the author's tier (TIER_LEVELS minCredit: 0, 200, 600 or 1,400), the tier their profile shows
+     * (what they did, never the known grant, or a badge an owner or admin gave them where it is higher): tierForCredit of it is their badge,
      * and every member reads it, so it is never the figure itself. The name is historical: it is not beans sent.
      */
     authorEnergyCycled?: number;
@@ -276,6 +300,14 @@ export interface MarketplacePost {
     removedByModeratorAt?: string | null;
     /** The server's search words for it, synonyms included (generateSearchKeywords). Carried by the replication export only. */
     searchKeywords?: string;
+    /**
+     * A knowledge post's seven columns as stored (`sources` is the stored JSON), for a standby to write verbatim (apps/server
+     * engine/sync.ts postKnowledge). Carried by the replication export only; a reader gets `knowledge`.
+     */
+    knowledgeColumns?: {
+        sources: string | null; place: string | null; lang: string | null; checkedAt: string | null;
+        outdatedAt: string | null; outdatedNote: string | null; helped: number;
+    };
     /**
      * Its tags from the library in core (DESIGN-owner-seeding-tags-fable.md §4.5): ids such as `food.fruit.lemon`, at most
      * five. Public with the listing, as its category is. Absent when it has none, so an untagged listing reads as before.
@@ -378,6 +410,13 @@ export interface PostFilter {
      */
     excludeEvents?: boolean;
     /**
+     * Read Local knowledge too (`type = 'knowledge'`, @beanpool/core knowledge.ts). Without it every read leaves it out, by id
+     * and by sync included, so an app built before it never meets one (DESIGN-local-knowledge-fable.md §2.3): the list route
+     * sets it only for a member's read that names the type (`types=…,knowledge` or `type=knowledge`) where the node's
+     * `knowledge` switch is on, and the node's own knowledge code (apps/server engine/knowledge.ts) for its own reads.
+     */
+    withKnowledge?: boolean;
+    /**
      * Online events only (DESIGN-event-times §9): events with no pin, which a read near a point never meets. Home's "Coming
      * up" and a member's set on a node that syncs by area add them wherever the reader is (director amendment 2).
      */
@@ -438,6 +477,13 @@ export interface PostFilter {
      * Set only where every post read is then passed through guestPost.
      */
     guest?: boolean;
+    /**
+     * The caller never reads the author's badge, `authorEnergyCycled` (apps/server routes/home-answer.ts: no Home card
+     * carries it), so the author's trust profile is not worked out for this read and the badge is left 0, as a visitor's
+     * read leaves it. Which posts there are, their order and every other field are as without it. Set only where nothing
+     * the read returns is shown with a badge.
+     */
+    withoutTier?: boolean;
     /**
      * The most posts a read with a point measures in its one pass (postRowsNear), for a read a request from outside makes
      * (apps/server routes/marketplace.ts sets ONE_PASS_MAX_MEASURED). Without it the one pass (a filter circles don't
@@ -600,25 +646,31 @@ export function placeIsExact(places: ExactPlaces, row: { id: string; author_pubk
  * Who has a post's place exactly (exactPlacesFor, from the post's side): its author, the keepers of an enterprise
  * author, and for an event its convenor hosts and the people Going who may read its note. For a copy sent to many
  * (apps/server state-engine.ts broadcast), every other socket's copy carries the neighbourhood.
+ *
+ * Each query below is written `<small table> CROSS JOIN members`, the small table first, on purpose: SQLite keeps the
+ * written order of a CROSS JOIN. As a plain JOIN, and with no sqlite_stat1 (no node runs ANALYZE), it plans from members
+ * (idx_members_member_keys, is_visitor = 0) and probes the small table once per member: every account on the node, for
+ * each new or changed listing on a node where anyone can join (openMembership: state-engine.ts, its only caller outside tests), 0.35 s
+ * a call at 100,000 accounts (scratch/capacity-1104 finding 5). Same rows either way. The two queries that hold the member's own key (isEventHost, enterprisesKeptBy) plan from that key and stay JOIN.
  */
 export function exactPlaceReaders(db: Db, row: { id: string; author_pubkey: string; type?: string | null; audience_scope?: string | null; target_group_id?: string | null; event_host_lets_in?: number | null }): Set<string> {
     const readers = new Set<string>([row.author_pubkey]);
     for (const r of prepared(db, `
         SELECT o.member_pubkey FROM treasury_operators o
-        JOIN members m ON m.public_key = o.member_pubkey
+        CROSS JOIN members m ON m.public_key = o.member_pubkey
         WHERE o.treasury_pubkey = ? AND m.status = 'active' AND m.is_visitor = 0`).all(row.author_pubkey) as Array<{ member_pubkey: string }>) readers.add(r.member_pubkey);
     if (row.type !== 'event') return readers;
     if (row.audience_scope === 'group' && row.target_group_id) {
         for (const r of prepared(db, `
             SELECT gm.member_pubkey FROM group_members gm
-            JOIN members m ON m.public_key = gm.member_pubkey
+            CROSS JOIN members m ON m.public_key = gm.member_pubkey
             WHERE gm.group_id = ? AND gm.role = 'convenor' AND gm.status = 'active' AND m.status = 'active' AND m.is_visitor = 0`)
             .all(row.target_group_id) as Array<{ member_pubkey: string }>) readers.add(r.member_pubkey);
     }
     try {
         const letsIn = row.event_host_lets_in === 1;
         for (const r of prepared(db, `
-            SELECT r.member_pubkey FROM event_rsvps r JOIN members m ON m.public_key = r.member_pubkey
+            SELECT r.member_pubkey FROM event_rsvps r CROSS JOIN members m ON m.public_key = r.member_pubkey
             WHERE r.post_id = ? AND r.status = 'going' AND m.is_visitor = 0${letsIn ? " AND COALESCE(r.let_in_at, '') != ''" : ''}`)
             .all(row.id) as Array<{ member_pubkey: string }>) readers.add(r.member_pubkey);
     } catch {
@@ -655,7 +707,6 @@ export function convenorHostPaused(
 export const MAX_POST_PHOTOS = 5;
 export const MAX_PHOTO_BASE64_CHARS = 600_000;
 
-export const CONTRIBUTION_REQUIRED_ERROR = 'CONTRIBUTION_REQUIRED: list at least one Offer before you can post Needs or accept Offers.';
 export const COVENANT_REQUIRED_ERROR = 'COVENANT_REQUIRED: keep at least one active Offer posted to spend on community credit (a negative balance).';
 
 /**
@@ -716,7 +767,7 @@ function selectInChunks<T = any>(db: Db, ids: string[], queryBuilder: (placehold
     for (let i = 0; i < ids.length; i += chunkSize) {
         const chunk = ids.slice(i, i + chunkSize);
         const placeholders = chunk.map(() => '?').join(',');
-        const rows = db.prepare(queryBuilder(placeholders)).all(...chunk) as T[];
+        const rows = preparedShape(db, queryBuilder(placeholders)).all(...chunk) as T[];
         results.push(...rows);
     }
     return results;
@@ -808,13 +859,54 @@ export function generateSearchKeywords(title: string, description: string, categ
 }
 
 /**
+ * A stored list of sources (posts.knowledge_sources, JSON), read tolerantly: anything odd is no source. A credit row the node
+ * wrote for a picture from Wikimedia Commons keeps its mark, `photo` (core KnowledgeSource): an app that doesn't know it draws the
+ * row as a source, its label already the credit.
+ */
+function knowledgeSourcesOf(raw: unknown): KnowledgeSource[] {
+    if (typeof raw !== 'string' || raw === '') return [];
+    try {
+        const list = JSON.parse(raw);
+        return Array.isArray(list)
+            ? list.filter((x) => x && typeof x.url === 'string').map((x) => ({
+                url: x.url as string,
+                label: typeof x.label === 'string' ? x.label : '',
+                ...(Number.isInteger(x.photo) && x.photo >= 1 ? { photo: x.photo as number } : {}),
+            }))
+            : [];
+    } catch {
+        return [];
+    }
+}
+
+/**
+ * A knowledge post's own fields as the reader gets them (DESIGN-local-knowledge-fable.md §4.1). `gathered`: its row was made
+ * from an owner's or admin's assistant's draft (`created_via` 'assistant-draft:<grant id>'), which a reader sees as words
+ * only, never the grant. `checkedAt` falls back to when it was made.
+ */
+export function knowledgeFieldsOf(row: any): KnowledgeFields {
+    return {
+        sources: knowledgeSourcesOf(row.knowledge_sources),
+        place: row.knowledge_place || null,
+        lang: row.knowledge_lang || null,
+        checkedAt: row.knowledge_checked_at || row.created_at,
+        outdatedAt: row.knowledge_outdated_at || null,
+        outdatedNote: row.knowledge_outdated_at ? (row.knowledge_outdated_note || null) : null,
+        helped: Number(row.knowledge_helped) || 0,
+        gathered: typeof row.created_via === 'string' && row.created_via.startsWith('assistant-draft:'),
+    };
+}
+
+/**
  * A post row as the reader gets it. `forGuest`: a visitor's read (PostFilter.guest), whose copy guestPost makes with a
  * neutral value for the author's standing and face, so neither is worked out here: they stand as guestPost leaves them.
  * `tierByAuthor`: the badges already worked out in this read, by author, so an author's is worked out once a read.
+ * `withoutTier`: the caller never shows the badge (PostFilter.withoutTier), so it is not worked out and stands at 0.
  */
-export function rowToPost(db: Db, row: any, photosByPost: Map<string, any[]>, forGuest = false, tierByAuthor?: Map<string, number>): MarketplacePost {
+export function rowToPost(db: Db, row: any, photosByPost: Map<string, any[]>, forGuest = false, tierByAuthor?: Map<string, number>, withoutTier = false): MarketplacePost {
     const postPhotos = photosByPost.get(row.id) || [];
     const freeTags = freeTagsOf(row.free_tags);
+    const photoFocus = photoFocusFromStored(row.photo_focus);
     // The author's tier credit, from the same profile their own tier comes from. The earned lane alone
     // left out grants and vouches, so an admin-badged Elder showed as a Newcomer on their cards; the floor
     // dropped a frozen member to Newcomer on their cards alone, which gave the freeze away (r4178376532).
@@ -822,13 +914,15 @@ export function rowToPost(db: Db, row: any, photosByPost: Map<string, any[]>, fo
     // leaves out the known grant (the admins' confirmation stays private; Marty, 21 Oct). The apps only ever turn it into
     // the badge (tierForCredit), which the threshold gives exactly.
     let trustPoints = 0;
-    if (!forGuest) {
+    // `withoutTier` (PostFilter.withoutTier): a read whose caller never shows the badge leaves it 0, as a visitor's read does.
+    if (!forGuest && !withoutTier) {
         const known = tierByAuthor?.get(row.author_pubkey);
         if (known !== undefined) {
             trustPoints = known;
         } else {
             try {
-                trustPoints = tierForCredit(getMemberTrustProfile(db, row.author_pubkey).tierCredit).minCredit;
+                // The tier the profile shows: what they did, or a badge an owner or admin gave them where that is higher.
+                trustPoints = TIER_LEVELS[Math.max(0, tierIndexForName(getMemberTrustProfile(db, row.author_pubkey).tier.name))].minCredit;
             } catch (e) {
                 trustPoints = 0;
             }
@@ -842,7 +936,7 @@ export function rowToPost(db: Db, row: any, photosByPost: Map<string, any[]>, fo
         category: row.category,
         title: row.title,
         description: row.description,
-        credits: row.credits,
+        price_c: row.price_c,
         priceType: row.price_type || 'fixed',
         authorPublicKey: row.author_pubkey,
         authorCallsign: row.author_callsign,
@@ -853,6 +947,7 @@ export function rowToPost(db: Db, row: any, photosByPost: Map<string, any[]>, fo
         repeatable: Boolean(row.repeatable),
         cashAlsoNeeded: Boolean(row.cash_also_needed),
         ...lendFieldsOf(db, row),
+        ...itemFieldsOf(row),
         ...(typeof row.shop_id === 'string' && row.shop_id ? { shopId: row.shop_id } : {}),
         ...(typeof row.featured_at === 'string' && row.featured_at ? { featuredAt: row.featured_at } : {}),
         ...(typeof row.pinned_until === 'string' && row.pinned_until ? { pinnedUntil: row.pinned_until } : {}),
@@ -867,6 +962,7 @@ export function rowToPost(db: Db, row: any, photosByPost: Map<string, any[]>, fo
         lat: row.lat,
         lng: row.lng,
         photos: postPhotos.sort((a: any, b: any) => a.order_num - b.order_num).map((p: any) => postPhotoUrl(row.id, p.order_num, p.updated_at, row.audience_scope)),
+        ...(photoFocus ? { photoFocus } : {}),
         originNode: row.origin_node,
         ...(row.shown_from_host != null ? { shownFromHost: row.shown_from_host, ...(row.shown_from_post_id ? { shownFromPostId: row.shown_from_post_id } : {}), ...(row.shown_price ? { shownPrice: row.shown_price } : {}), ...(row.shown_takes_questions === 1 ? { takesQuestions: true } : {}) } : {}),
         // #143 step 4. `reach` falls back to 'local' rather than undefined so a client never has to decide
@@ -885,6 +981,7 @@ export function rowToPost(db: Db, row: any, photosByPost: Map<string, any[]>, fo
         pollOptions: row.poll_options ? (() => { try { return JSON.parse(row.poll_options); } catch { return undefined; } })() : undefined,
         pollClosesAt: row.poll_closes_at || undefined,
         ...(row.type === 'poll' ? { pollOpenVote: row.poll_open_vote === 1 } : {}),
+        ...(row.type === 'knowledge' ? { knowledge: knowledgeFieldsOf(row) } : {}),
         audienceScope: (row.audience_scope ?? 'public') as AudienceScope,
         targetGroupId: row.target_group_id || undefined,
         targetGroupName: row.target_group_name || undefined,
@@ -927,6 +1024,18 @@ export function lendFieldsOf(db: Db, row: any): Pick<MarketplacePost, 'lendable'
     };
 }
 
+/**
+ * An Offer priced for each one: its count and its price for all, from its row (posts.units_left, lot_price_c, lot_units);
+ * nothing for any other post. The standby's copy (sync.ts postOfRow) and a member's read alike.
+ */
+export function itemFieldsOf(row: any): Pick<MarketplacePost, 'unitsLeft' | 'lot'> {
+    if (row.price_type !== 'each' || !Number.isInteger(row.units_left)) return {};
+    return {
+        unitsLeft: row.units_left,
+        ...(Number.isInteger(row.lot_units) && Number.isInteger(row.lot_price_c) ? { lot: { units: row.lot_units, price_c: row.lot_price_c } } : {}),
+    };
+}
+
 /** A repeating event's rule, last date and cancelled dates from its row; nothing for a one-off. */
 export function seriesFieldsOf(row: any): Pick<MarketplacePost, 'eventRepeat' | 'eventRepeatUntil' | 'eventRepeatSkips'> {
     const rule = readRepeatRule(row.event_repeat);
@@ -959,7 +1068,7 @@ function hiddenAsRemoved(post: MarketplacePost): MarketplacePost {
         category: post.category,
         title: '',
         description: '',
-        credits: 0,
+        price_c: 0,
         priceType: post.priceType,
         // A copy names nobody, hidden or not: this shape has no shownFromHost, so readOfCopy can't mask it afterwards.
         authorPublicKey: post.shownFromHost === undefined ? post.authorPublicKey : HIDDEN_AUTHOR,
@@ -986,6 +1095,14 @@ function hiddenAsRemoved(post: MarketplacePost): MarketplacePost {
  * (apps/server schema.sql), which the delta reads.
  */
 export const ON_HOLIDAY_SQL = "SELECT public_key FROM member_preferences WHERE pref_key = 'holiday_mode' AND pref_value = 'true'";
+/**
+ * The holiday half of the board's rule on a listing `p`: its author is not on holiday. Holiday is a member's trade pause
+ * (apps/server setHolidayMode: their listings leave the Market while they are away), so it never takes a page of Local
+ * knowledge out: a page is no trade, and Learn, Emergencies first, keeps it while its writer is away (the review of
+ * #3063). The account half (ENTERPRISE_ON_BOARD_SQL) holds for a page as for any post. The Market never reads a page
+ * (PostFilter.withKnowledge), so its reads are as they were.
+ */
+const NOT_ON_HOLIDAY_SQL = `(p.type = 'knowledge' OR p.author_pubkey NOT IN (${ON_HOLIDAY_SQL}))`;
 /**
  * The half of the board's rule read off the author's own row, named for the enterprise it was first written for: an
  * enterprise's pause and wind-up, and an account that is 'disabled' (an admin's or a report's pause, a suspension the
@@ -1025,7 +1142,7 @@ const isUnnamedCopy = (r: { shown_from_host?: string | null; shown_takes_questio
  * @beanpool/core pinLive's rule on the row, plus the author's standing, which a phone reads as the status a sync gives such a
  * listing. Stricter than the listing's own rule: a post taken up, or a closed poll, stays on the board and holds no pin.
  */
-export const PIN_ON_BOARD_SQL = `p.active = 1 AND p.status = 'active'
+export const PIN_ON_BOARD_SQL = `p.active = 1 AND p.status = 'active' AND p.type != 'knowledge'
     AND (p.audience_scope IS NULL OR p.audience_scope = 'public')
     AND p.hidden_by_reports_at IS NULL AND p.removed_by_moderator_at IS NULL AND p.origin_node IS NULL
     AND NOT (p.type = 'event' AND (COALESCE(p.event_state, '') = 'cancelled' OR COALESCE(p.event_end_at, p.event_start_at, '~') <= ?))
@@ -1036,13 +1153,20 @@ const NOT_BLOCKED_SQL = ` AND (${UNNAMED_COPY_SQL} OR p.author_pubkey NOT IN (SE
 /** A row's author as a read may follow them: NULL for a copy (UNNAMED_COPY_SQL). */
 const NAMED_AUTHOR_SQL = `CASE WHEN ${UNNAMED_COPY_SQL} THEN NULL ELSE p.author_pubkey END`;
 
+/** Of these authors, those on holiday (ON_HOLIDAY_SQL) and those whose own row takes them off (ENTERPRISE_ON_BOARD_SQL). */
+function authorsOffBoardBy(db: Db, authors: string[]): { holiday: Set<string>; account: Set<string> } {
+    const holiday = new Set<string>();
+    const account = new Set<string>();
+    for (const r of selectInChunks<{ public_key: string }>(db, authors, ph => `${ON_HOLIDAY_SQL} AND public_key IN (${ph})`)) holiday.add(r.public_key);
+    for (const r of selectInChunks<{ public_key: string }>(db, authors, ph =>
+        `SELECT m.public_key FROM members m WHERE m.public_key IN (${ph}) AND NOT (${ENTERPRISE_ON_BOARD_SQL})`)) account.add(r.public_key);
+    return { holiday, account };
+}
+
 /** Of these authors, the ones whose listings the board leaves out (ON_HOLIDAY_SQL, ENTERPRISE_ON_BOARD_SQL). */
 function authorsOffBoard(db: Db, authors: string[]): Set<string> {
-    const off = new Set<string>();
-    for (const r of selectInChunks<{ public_key: string }>(db, authors, ph => `${ON_HOLIDAY_SQL} AND public_key IN (${ph})`)) off.add(r.public_key);
-    for (const r of selectInChunks<{ public_key: string }>(db, authors, ph =>
-        `SELECT m.public_key FROM members m WHERE m.public_key IN (${ph}) AND NOT (${ENTERPRISE_ON_BOARD_SQL})`)) off.add(r.public_key);
-    return off;
+    const { holiday, account } = authorsOffBoardBy(db, authors);
+    return new Set([...holiday, ...account]);
 }
 
 /** The posts this member has an open deal on, as buyer or seller: asked for, or accepted and not yet completed. */
@@ -1211,17 +1335,60 @@ export function postsResentTo(db: Db, viewer: string, cursor: string): string[] 
 }
 
 /**
- * An Offer of this member's, as the Offer-first gate and the offer covenant count one: never their copy of a listing from
- * home (apps/server engine/event-copy.ts). A copy is an `offer` row nobody can take (engine/escrow.ts assertNoDealOnCopy),
- * so it puts nothing on offer here: copies alone took a usable floor 0 → −1500 and passed the Need gate (review of #2718).
- * The column holds for every state of a copy: NULL on every other row, and a host or '' on a copy for good, so one whose
- * host has gone from the directory, or that kept nothing of where it came from (engine/post-scrub.ts), is still one.
+ * An Offer of this member's, as the offer covenant counts a LIVE one: never their copy of a listing from home (apps/server
+ * engine/event-copy.ts). A copy is an `offer` row nobody can take (engine/escrow.ts assertNoDealOnCopy), so it puts
+ * nothing on offer here: copies alone took a usable floor 0 → −1500 (review of #2718). The column holds for every state
+ * of a copy: NULL on every other row, and a host or '' on a copy for good, so one whose host has gone from the directory,
+ * or that kept nothing of where it came from (engine/post-scrub.ts), is still one. The live count stays on this, as it
+ * was (Marty, 5 Dec 2026, D7: credit earned by trading follows live Offers exactly as before).
  */
 const OWN_OFFER_WHERE = "author_pubkey = ? AND type = 'offer' AND shown_from_host IS NULL";
 
-export function hasListedOffer(db: Db, publicKey: string): boolean {
-    const row = db.prepare(`SELECT 1 FROM posts WHERE ${OWN_OFFER_WHERE} LIMIT 1`).get(publicKey);
-    return !!row;
+/**
+ * An Offer that counts as SHARED, the one base definition (DESIGN-credit-unlock-offer-fable.md §1.4, §1.5): an Offer made
+ * here (never a listing pulled from a linked community, `origin_node`), never a copy of one from another community
+ * (`shown_from_host`), and seen by more than one named person (never `audience_scope = 'direct'`). The schema says
+ * `NOT NULL DEFAULT 'public'`; older rows are guarded the way the rest of the node guards them.
+ */
+export const SHARED_OFFER_BASE = "type = 'offer' AND origin_node IS NULL AND shown_from_host IS NULL AND COALESCE(audience_scope, 'public') != 'direct'";
+
+/**
+ * Not taken away by a person: a person's "Remove now", or an owner's assistant's takedown gone final, sets the removal
+ * stamp AND takes the row off the board. A takedown still inside its 7 days is `active = 1` with both stamps
+ * (apps/server engine/agent-takedowns.ts), so it still counts (D6); a put-back clears the stamp. Never shorten this to
+ * `removed_by_moderator_at IS NULL`. A post its author took down first keeps counting after a moderator's removal: the
+ * stamp is only written on a post that was still up (accepted, §4 risk 2).
+ */
+const NOT_REMOVED_BY_A_PERSON = 'NOT (removed_by_moderator_at IS NOT NULL AND active = 0)';
+
+/**
+ * Whether this member has SHARED an Offer, ever, and when the earliest that counts was posted (Marty, 4 and 5 Dec 2026:
+ * gifted credit opens with a first Offer, for good). Their own Offer in any state (up, paused, out on loan, sold, taken
+ * down by them, hidden by reports, on hold) or an enterprise's Offer this keeper posted (`created_by`, D2), never one a
+ * person removed. Two lookups on their own indexes (idx_posts_author_created_local; idx_posts_created_by), not one OR.
+ * The keeper's half opens their gift only: it is never added to their live count (D7). No system-admin exemption here:
+ * that is the node's wrapper (apps/server state-engine.ts sharedOffer).
+ */
+export function sharedOffer(db: Db, publicKey: string): { shared: boolean; firstAt: string | null } {
+    const own = db.prepare(`SELECT MIN(created_at) AS at FROM posts WHERE author_pubkey = ? AND ${SHARED_OFFER_BASE} AND ${NOT_REMOVED_BY_A_PERSON}`)
+        .get(publicKey) as { at: string | null } | undefined;
+    const kept = db.prepare(`SELECT MIN(created_at) AS at FROM posts WHERE created_by = ? AND ${SHARED_OFFER_BASE} AND ${NOT_REMOVED_BY_A_PERSON}`)
+        .get(publicKey) as { at: string | null } | undefined;
+    const times = [own?.at, kept?.at].filter((t): t is string => typeof t === 'string' && t.length > 0).sort();
+    return { shared: times.length > 0, firstAt: times[0] ?? null };
+}
+
+/**
+ * Whether a person ever took away an Offer of this member's that would count (the base above; their own, or an
+ * enterprise's this keeper posted): a person's "Remove now", or a takedown gone final. What the node tells reads it
+ * (apps/server engine/credit-unlock-tell.ts): a gift waiting AGAIN after such a removal, and the giver's notice, which goes
+ * only when no Offer of theirs was ever removed, so it goes once per member with nothing stored (DESIGN §2.8). The same
+ * two indexed lookups as sharedOffer.
+ */
+export function offerRemovedByAPerson(db: Db, publicKey: string): boolean {
+    const removed = `${SHARED_OFFER_BASE} AND removed_by_moderator_at IS NOT NULL AND active = 0`;
+    return !!db.prepare(`SELECT 1 FROM posts WHERE author_pubkey = ? AND ${removed} LIMIT 1`).get(publicKey)
+        || !!db.prepare(`SELECT 1 FROM posts WHERE created_by = ? AND ${removed} LIMIT 1`).get(publicKey);
 }
 
 /**
@@ -1229,7 +1396,7 @@ export function hasListedOffer(db: Db, publicKey: string): boolean {
  * listed Offer and comes back to the board when the loan ends (apps/server engine/escrow.ts). A loan, which any member
  * can start with a one-step accept, never takes away the lender's credit line.
  */
-const LIVE_OFFER_WHERE = `${OWN_OFFER_WHERE} AND active = 1 AND (status = 'active' OR (status = 'pending' AND lendable = 1))`;
+export const LIVE_OFFER_WHERE = `${OWN_OFFER_WHERE} AND active = 1 AND (status = 'active' OR (status = 'pending' AND lendable = 1))`;
 
 export function hasLiveOffer(db: Db, publicKey: string): boolean {
     const row = db.prepare(`SELECT 1 FROM posts WHERE ${LIVE_OFFER_WHERE} LIMIT 1`).get(publicKey);
@@ -1245,7 +1412,7 @@ export function liveOfferCount(db: Db, publicKey: string): number {
 const POST_ROW_SELECT = `
         SELECT p.*, m.callsign as author_callsign, m.avatar_ref as author_avatar, a.callsign as accepted_callsign,
                g.name as target_group_name,
-               COALESCE(m.earned_credit, 0) as author_earned_credit,
+               COALESCE(m.earned_credit_c, 0) as author_earned_credit,
                (
                  COALESCE((SELECT COUNT(*) FROM transactions t
                       WHERE (t.from_pubkey = m.public_key OR t.to_pubkey = m.public_key)
@@ -1319,6 +1486,11 @@ const PAGE_BELOW = " AND (COALESCE(p.updated_at, '') < ? OR (COALESCE(p.updated_
 export interface SyncPage {
     after: string | null;
     next: string | null;
+    /**
+     * Read one row past the page, so `next` is set only when another row follows: a full last page hands out no key
+     * (the owner console's posts pages, /admin/data/posts). Unset, a full page always hands one out, as phones read it.
+     */
+    lookAhead?: boolean;
 }
 
 /** A page key: a row's time, its creation time and its id, as PAGE_ORDER reads them. Opaque to the phone. */
@@ -1342,12 +1514,20 @@ function postRowsForSyncPage(db: Db, where: string, whereParams: unknown[], page
         LEFT JOIN members m ON p.author_pubkey = m.public_key
         WHERE 1=1${where}${PAGE_ORDER}`;
     const params: unknown[] = [...whereParams];
+    const peek = !!(page.lookAhead && filter?.limit);
     if (filter?.limit) {
         sql += ' LIMIT ?';
-        params.push(filter.limit);
+        params.push(peek ? filter.limit + 1 : filter.limit);
     }
     const ranked = db.prepare(sql).all(...params) as Array<{ id: string; updated_at: string | null; created_at: string | null }>;
-    page.next = filter?.limit && ranked.length === filter.limit ? pageKeyOf(ranked[ranked.length - 1]) : null;
+    if (peek) {
+        // The row past the page only says whether another follows; it is not read.
+        const more = ranked.length > filter!.limit!;
+        if (more) ranked.length = filter!.limit!;
+        page.next = more ? pageKeyOf(ranked[ranked.length - 1]) : null;
+    } else {
+        page.next = filter?.limit && ranked.length === filter.limit ? pageKeyOf(ranked[ranked.length - 1]) : null;
+    }
     const full = selectInChunks(db, ranked.map(r => r.id), ph => `${postRowSelect(filter)}\n        WHERE p.id IN (${ph})`);
     const byId = new Map(full.map(row => [row.id as string, row]));
     return ranked.flatMap(r => byId.get(r.id) ?? []);
@@ -1429,6 +1609,8 @@ const CIRCLE_FIELDS: { readonly [K in keyof PostFilter]-?: ((filter: PostFilter)
     includeHidden: () => true,
     includeVoters: () => true,
     excludeEvents: () => true,
+    // Local knowledge has no place, so no circle meets it either way.
+    withKnowledge: () => true,
     type: f => f.type === 'all' || f.type === 'offer' || f.type === 'need',
     types: f => f.types!.includes('offer') || f.types!.includes('need'),
     category: f => f.category === 'all',
@@ -1438,6 +1620,7 @@ const CIRCLE_FIELDS: { readonly [K in keyof PostFilter]-?: ((filter: PostFilter)
     neighbourhood: () => true,
     // What is read of each post, not which posts.
     guest: () => true,
+    withoutTier: () => true,
     // Bounds the one pass only; a circle reads a box near the reader either way.
     measureAtMost: () => true,
     // The pins are read apart from the circles, wherever they are (postRowsWithPins); the rest of the page is any other's.
@@ -1542,7 +1725,7 @@ function postRowsNear(db: Db, near: NonNullable<PostFilter['near']>, where: stri
             sql += " LIMIT ? OFFSET ?";
             params.push(limit, skip);
         }
-        return db.prepare(sql).all(...params) as Array<{ id: string; distance_km: number | null }>;
+        return preparedShape(db, sql).all(...params) as Array<{ id: string; distance_km: number | null }>;
     };
 
     // The one pass with a bound (PostFilter.measureAtMost): the matching posts (in the radius's box, if it has one) are
@@ -1582,7 +1765,7 @@ function postRowsNear(db: Db, near: NonNullable<PostFilter['near']>, where: stri
             sql += " LIMIT ? OFFSET ?";
             params.push(limit, skip);
         }
-        return db.prepare(sql).all(...params) as Array<{ id: string; distance_km: number | null }>;
+        return preparedShape(db, sql).all(...params) as Array<{ id: string; distance_km: number | null }>;
     };
 
     let ranked: Array<{ id: string; distance_km: number | null }> | undefined;
@@ -2131,7 +2314,7 @@ export function getPostsRankedBy(db: Db, filter: PostFilter | undefined, rowsNea
         where += " AND NOT (p.type = 'event' AND p.event_end_at IS NOT NULL AND p.event_end_at <= ?)";
         params.push(new Date().toISOString());
         if (!filter?.authorPubkey) {
-            where += ` AND (${UNNAMED_COPY_SQL} OR (p.author_pubkey NOT IN (${ON_HOLIDAY_SQL}) AND ${ENTERPRISE_ON_BOARD_SQL}))`;
+            where += ` AND (${UNNAMED_COPY_SQL} OR (${NOT_ON_HOLIDAY_SQL} AND ${ENTERPRISE_ON_BOARD_SQL}))`;
         } else if (!selfView && !filter?.includeInactive) {
             where += ` AND ${ENTERPRISE_ON_BOARD_SQL}`;
         }
@@ -2141,7 +2324,15 @@ export function getPostsRankedBy(db: Db, filter: PostFilter | undefined, rowsNea
         // By id, a cancelled event stays readable (to its host and the people going, checked below) until the
         // 30-day scrub marks it completed: the host has to be able to open the page and see it CANCELLED,
         // not just its chat (events §1, "host and attendees can still see it for 30 days").
-        where += " AND (p.active = 1 OR (p.type = 'event' AND p.status = 'cancelled' AND p.event_state = 'cancelled'))";
+        // A closed poll taken off the board (a node with retention on archives a poll a week after it closed; apps/server
+        // engine/posts.ts archiveEndedPosts) stays readable by id to its author, with its result: the author keeps their own copy.
+        if (viewer) {
+            where += " AND (p.active = 1 OR (p.type = 'event' AND p.status = 'cancelled' AND p.event_state = 'cancelled')"
+                + " OR (p.type = 'poll' AND p.status = 'completed' AND p.author_pubkey = ?))";
+            params.push(viewer);
+        } else {
+            where += " AND (p.active = 1 OR (p.type = 'event' AND p.status = 'cancelled' AND p.event_state = 'cancelled'))";
+        }
     }
 
     if (filter?.id) { where += " AND p.id = ?"; params.push(filter.id); }
@@ -2152,6 +2343,9 @@ export function getPostsRankedBy(db: Db, filter: PostFilter | undefined, rowsNea
         params.push(...filter.types);
     }
     if (filter?.excludeEvents) { where += " AND p.type != 'event'"; }
+    // Outside the board's own block above, so a read by id, by ids, a sync, a delta, a member's set, a photo heal and the pins
+    // all leave it out too (PostFilter.withKnowledge).
+    if (!filter?.withKnowledge) { where += " AND p.type != 'knowledge'"; }
     if (filter?.eventOnline) { where += " AND p.type = 'event' AND p.event_online = 1"; }
     if (filter?.upcomingUntil) {
         // Not ended (an event with no end is over once it starts), starting by then, not cancelled (PostFilter.upcomingUntil).
@@ -2303,7 +2497,7 @@ export function getPostsRankedBy(db: Db, filter: PostFilter | undefined, rowsNea
     } else if (pins.length > 0) {
         rows = postRowsWithPins(pins, where, params, filter!, near
             ? (w, p, f, pinned) => rowsNear(db, pinned ? { lat: near.lat, lng: near.lng } : near, w, p, f)
-            : (w, p, f) => db.prepare(`${postRowSelect(f)}
+            : (w, p, f) => preparedShape(db, `${postRowSelect(f)}
         WHERE 1=1${w}${recentOrder(f)}${f.limit ? ' LIMIT ? OFFSET ?' : ''}`).all(...p, ...(f.limit ? [f.limit, f.offset || 0] : [])) as any[]);
     } else if (near) {
         rows = rowsNear(db, near, where, params, filter!);
@@ -2324,7 +2518,7 @@ export function getPostsRankedBy(db: Db, filter: PostFilter | undefined, rowsNea
                 query += " LIMIT ? OFFSET ?";
                 params.push(filter.limit, filter.offset || 0);
             }
-            rows = db.prepare(query).all(...params) as any[];
+            rows = preparedShape(db, query).all(...params) as any[];
         }
     }
     const postIds = rows.map(r => r.id);
@@ -2427,8 +2621,11 @@ export function getPostsRankedBy(db: Db, filter: PostFilter | undefined, rowsNea
     // phone drops them from its Market and map at the sync that brings them, and puts them back when the author's
     // standing next changes (the delta above). Not to the author, whose own listings the node shows them as they are,
     // nor to a keeper of the enterprise, whose phone counts its listings as their own (enterprisesKeptBy), nor to a
-    // member with an open deal on one, whose phone finds the deal by its listing.
-    const offBoard = syncRead ? authorsOffBoard(db, [...new Set(rows.map(r => r.author_pubkey as string))]) : new Set<string>();
+    // member with an open deal on one, whose phone finds the deal by its listing. A page of Local knowledge goes by the
+    // account half alone (NOT_ON_HOLIDAY_SQL): its writer's holiday never sends it as paused.
+    const offBy = syncRead ? authorsOffBoardBy(db, [...new Set(rows.map(r => r.author_pubkey as string))]) : null;
+    const offBoard = offBy ? new Set([...offBy.holiday, ...offBy.account]) : new Set<string>();
+    const authorOffFor = (r: { type: string; author_pubkey: string }): boolean => (r.type === 'knowledge' ? offBy?.account : offBoard)?.has(r.author_pubkey) ?? false;
     const viewerDeals = offBoard.size > 0 && viewer ? postsInOpenDealWith(db, viewer) : new Set<string>();
     const kept = offBoard.size > 0 ? viewerKeeps() : new Set<string>();
 
@@ -2439,7 +2636,7 @@ export function getPostsRankedBy(db: Db, filter: PostFilter | undefined, rowsNea
     // the node's CPU, the market and Home's market card). The read runs at one database state, so once an author is the same.
     const tierByAuthor = new Map<string, number>();
     for (const r of rows) {
-        const post = rowToPost(db, r, photosByPost, !!filter?.guest, tierByAuthor);
+        const post = rowToPost(db, r, photosByPost, !!filter?.guest, tierByAuthor, !!filter?.withoutTier);
         if (hiddenFromViewer && r.hidden_by_reports_at && r.author_pubkey !== viewer) {
             // Only a sync read gets this far with a hidden post it may not see (the SQL above left it out otherwise).
             // A removal says nothing of where the post was, so it carries no distance either.
@@ -2448,7 +2645,11 @@ export function getPostsRankedBy(db: Db, filter: PostFilter | undefined, rowsNea
             out.push(removal);
             continue;
         }
-        if (post.authorPublicKey !== viewer) delete post.reachPeers;
+        if (post.authorPublicKey !== viewer
+            && !(post.reach === 'peers' && Array.isArray(post.reachPeers) && post.reachPeers.length > 0
+                && viewer && !viewerIsVisitor && !filter?.guest && viewerKeeps().has(post.authorPublicKey))) {
+            delete post.reachPeers;
+        }
         // What made it (an owner's AI assistant, apps/server agent/owner-posts.ts), on its author's own read only, or a keeper's
         // of the enterprise that wrote it (design S2 §2.8: "via assistant" on their own listing): never to another reader.
         if (typeof r.created_via === 'string' && r.created_via && viewer && !viewerIsVisitor && !filter?.guest
@@ -2606,7 +2807,7 @@ export function getPostsRankedBy(db: Db, filter: PostFilter | undefined, rowsNea
             }
         }
 
-        if (!isUnnamedCopy(r) && offBoard.has(r.author_pubkey) && r.author_pubkey !== viewer && !kept.has(r.author_pubkey) && r.accepted_by !== viewer
+        if (!isUnnamedCopy(r) && authorOffFor(r) && r.author_pubkey !== viewer && !kept.has(r.author_pubkey) && r.accepted_by !== viewer
             && !viewerDeals.has(r.id) && onBoardByStatus(post)) {
             post.status = 'paused';
         }
@@ -2661,17 +2862,23 @@ type GuestRule<K extends keyof MarketplacePost> = 'keep' | 'drop' | ((post: Mark
  * (key, name, face, standing), who took it and when, who voted, who is going, who it was for, and where exactly.
  */
 const GUEST_FIELDS: { readonly [K in keyof MarketplacePost]-?: GuestRule<K> } = {
-    id: 'keep', type: 'keep', category: 'keep', title: 'keep', description: 'keep', credits: 'keep', priceType: 'keep',
+    id: 'keep', type: 'keep', category: 'keep', title: 'keep', description: 'keep', price_c: 'keep', priceType: 'keep',
     createdAt: 'keep', updatedAt: 'keep', active: 'keep',
     // 'pending' stays: "spoken for", without saying by whom.
     status: 'keep',
     repeatable: 'keep', cashAlsoNeeded: 'keep', photos: 'keep', originNode: 'keep', reach: 'keep', audienceScope: 'keep',
+    // Where each photo's crop sits on a card: part of the photo, as the photo is.
+    photoFocus: 'keep',
     // A copy says it is one, where from when the directory says so, and its price at home in words. The stored host is never a
     // reader's.
     shownCopy: 'keep', shownFrom: 'keep', shownPrice: 'keep', shownFromHost: 'drop', shownFromPostId: 'drop', takesQuestions: 'drop',
+    // Why its author's copy has no from-line: theirs, never a reader's (apps/server engine/event-copy.ts readOfCopy).
+    shownNameOff: 'drop',
     // A lendable Offer's own words, as its price and description are. When it is due back is dropped below, with when it
     // was taken.
     lendable: 'keep', lendMaxDays: 'keep', lendTerms: 'keep', replacementValue: 'keep',
+    // How many are left and the price for all of them, as its price is: what the listing offers, not who took any.
+    unitsLeft: 'keep', lot: 'keep',
     // The shop it is in: a visitor sees a shop's card, its kind and its counts, and never its name or owner
     // (DESIGN-shops-and-tools-fable.md §4, §9.4; apps/server routes/shops.ts). So the id links the listings its owner
     // put in the one front window, as the shop card does, and no others: their listings outside it stay apart.
@@ -2717,7 +2924,9 @@ const GUEST_FIELDS: { readonly [K in keyof MarketplacePost]-?: GuestRule<K> } = 
     // A member's own delta only: a visitor's read is for nobody in particular and never has it.
     resentAt: 'drop',
     // The replication export's only: no read sends it.
-    searchKeywords: 'drop',
+    searchKeywords: 'drop', knowledgeColumns: 'drop',
+    // Local knowledge never reaches a visitor in v1 (DESIGN-local-knowledge-fable.md §2.3); a read that met one sends none.
+    knowledge: 'drop',
 };
 
 /**
@@ -2752,7 +2961,8 @@ export function publicBroadcastPost(post: MarketplacePost): MarketplacePost {
 }
 
 export function getActivePostCount(db: Db): number {
-    const row = db.prepare("SELECT COUNT(*) as c FROM posts WHERE active = 1 AND status = 'active' AND (audience_scope IS NULL OR audience_scope = 'public') AND hidden_by_reports_at IS NULL").get() as any;
+    // Local knowledge is no listing (DESIGN-local-knowledge-fable.md §1 row 24): a community seeded with 100 pages has 12 Offers.
+    const row = db.prepare("SELECT COUNT(*) as c FROM posts WHERE active = 1 AND status = 'active' AND type != 'knowledge' AND (audience_scope IS NULL OR audience_scope = 'public') AND hidden_by_reports_at IS NULL").get() as any;
     return row?.c || 0;
 }
 

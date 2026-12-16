@@ -10,6 +10,7 @@ import { t } from '@beanpool/core';
 import { AskedCommunity } from './AskedCommunity';
 import { KNOCK_MESSAGES } from '../lib/knock';
 import type { BeanPoolIdentity } from '../lib/identity';
+import { hearNodeVersionForTests, resetNodeVersionGateForTests } from '../lib/node-version-gate';
 
 const ME: BeanPoolIdentity = { publicKey: 'a'.repeat(64), privateKey: '00'.repeat(32), callsign: 'Ana', createdAt: '2026-01-01T00:00:00.000Z' } as BeanPoolIdentity;
 const notAsked = () => false;
@@ -20,6 +21,9 @@ function json(status: number, body: unknown): Response {
 
 function stubList(communities: unknown[]) {
     const asked: string[] = [];
+    // The communities listed run 1.4.0 (lib/node-version-gate.ts): the list and the knock are all this stub answers.
+    resetNodeVersionGateForTests();
+    for (const c of communities) hearNodeVersionForTests((c as { url?: string }).url ?? '');
     vi.stubGlobal('fetch', vi.fn(async (input: RequestInfo | URL) => {
         asked.push(String(input));
         if (String(input).endsWith('/api/join/knock')) return json(201, { knock: { status: 'pending' } });
@@ -43,12 +47,29 @@ describe('the asked community on the Find card', () => {
         expect(screen.queryByText(/open Find a community in the BeanPool app/)).toBeNull();
     });
 
+    it('says what the community promised under its facts (Mothership A3): kept, taking requests, and a closing day', async () => {
+        const closingOn = new Date(Date.now() + 20 * 86_400_000).toISOString().slice(0, 10);
+        stubList([{
+            key: 'k1', name: 'Castlemaine BeanPool', url: 'https://castlemaine.beanpool.org', memberCount: 9,
+            promise: { v: 1, owners: 2, backups: true, reports: true, notice: true }, acceptingKnocks: true, closingOn,
+        }]);
+        render(<AskedCommunity host="castlemaine.beanpool.org" identity={ME} asked={notAsked} onClose={() => {}} />);
+        expect((await screen.findByTestId('home-find-asked-promise')).textContent).toMatch(/^Keeps the listing promise · Accepting members · Closing on /);
+    });
+
+    it('a list that sends none of the three (an older global node) draws no promise line', async () => {
+        stubList([{ key: 'k1', name: 'Castlemaine BeanPool', url: 'https://castlemaine.beanpool.org', memberCount: 9 }]);
+        render(<AskedCommunity host="castlemaine.beanpool.org" identity={ME} asked={notAsked} onClose={() => {}} />);
+        await screen.findByRole('button', { name: 'Ask to join Castlemaine BeanPool' });
+        expect(screen.queryByTestId('home-find-asked-promise')).toBeNull();
+    });
+
     it('Ask to join → the form → "You asked to join", sent to that community and nowhere else', async () => {
         const asked = stubList([{ key: 'k1', name: 'Castlemaine BeanPool', url: 'https://castlemaine.beanpool.org', memberCount: 9 }]);
         const onAsked = vi.fn();
         render(<AskedCommunity host="castlemaine.beanpool.org" identity={ME} asked={notAsked} onAsked={onAsked} onClose={() => {}} />);
         fireEvent.click(await screen.findByRole('button', { name: 'Ask to join Castlemaine BeanPool' }));
-        fireEvent.change(screen.getByLabelText('A few words about yourself'), { target: { value: 'I live in Chewton.' } });
+        fireEvent.change(screen.getByLabelText('A few words about yourself'), { target: { value: 'I live in Chewton and keep hens.' } });
         fireEvent.click(screen.getByRole('button', { name: 'Send' }));
         expect(await screen.findByRole('status')).toHaveTextContent(t(KNOCK_MESSAGES.waiting));
         expect(asked.filter(p => p.endsWith('/api/join/knock'))).toEqual(['https://castlemaine.beanpool.org/api/join/knock']);

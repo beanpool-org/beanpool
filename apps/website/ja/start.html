@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>コミュニティを始める — BeanPool</title>
-    <meta name="description" content="すべてのコミュニティは専用のノード（メンバー、投稿、台帳のデータを保持する小さなサーバー）上で動いています。地域の誰かがそれを運営しています。あなたの町や地域にまだないなら、あなたが立ち上げることもできます。">
+    <meta name="description" content="自宅の使っていないパソコンや小さなレンタルサーバーで BeanPool のコミュニティを始めましょう：必要なもの、アドレスの選び方、そしてインストールのために貼り付けるひとつのブロック。">
     <link rel="icon" type="image/png" href="../favicon.png">
     <link rel="stylesheet" href="../fonts/fonts.css">
     <link rel="stylesheet" href="../style.css?v=2.9">
@@ -19,6 +19,7 @@
         /* The button keeps its own colours: .legal-content a would write its words amber on the amber fill */
         .start-community a.btn-primary, .start-community a.btn-primary:hover { color: var(--on-accent); min-height: 48px; text-decoration: none; text-align: center; }
     </style>
+    <link rel="canonical" href="https://beanpool.org/ja/start">
     <link rel="alternate" hreflang="en" href="https://beanpool.org/start">
     <link rel="alternate" hreflang="es" href="https://beanpool.org/es/start">
     <link rel="alternate" hreflang="pt" href="https://beanpool.org/pt/start">
@@ -45,6 +46,17 @@
     <link rel="alternate" hreflang="ja" href="https://beanpool.org/ja/start">
     <link rel="alternate" hreflang="ko" href="https://beanpool.org/ko/start">
     <link rel="alternate" hreflang="x-default" href="https://beanpool.org/start">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="BeanPool">
+    <meta property="og:title" content="コミュニティを始める — BeanPool">
+    <meta property="og:description" content="自宅の使っていないパソコンや小さなレンタルサーバーで BeanPool のコミュニティを始めましょう：必要なもの、アドレスの選び方、そしてインストールのために貼り付けるひとつのブロック。">
+    <meta property="og:url" content="https://beanpool.org/ja/start">
+    <meta property="og:image" content="https://beanpool.org/og-image.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="The BeanPool bean logo beside the words BeanPool and Exchange for Communities, Not Commercial Banks">
+    <meta property="og:locale" content="ja_JP">
+    <meta name="twitter:card" content="summary_large_image">
 </head>
 <body>
     <!-- Navigation Bar -->
@@ -150,6 +162,7 @@
     </nav>
 
         <main class="legal-content start-community">
+    <div class="website-machine-banner"><p>機械翻訳です。 <a href="../start.html">英語の原文を読む →</a></p></div>
         <h1>コミュニティを始める</h1>
         <p class="lede">すべてのコミュニティは専用のノード（メンバー、投稿、台帳のデータを保持する小さなサーバー）上で動いています。地域の誰かがそれを運営しています。あなたの町や地域にまだないなら、あなたが立ち上げることもできます。</p>
 
@@ -219,10 +232,14 @@ docker compose exec beanpool-node beanpool claim</code>
             </div>
         </div>
 
+        <h3 class="run-node-sub" id="hostinger">または、レンタルサーバーなら：ワンクリック</h3>
+        <p>Hostinger がサーバーを用意してくれます。このボタンを押すと、BeanPool が選ばれた状態で Hostinger の Docker ホスティングのページが開きます。プランを選び、アカウントを作って支払ってください。最安の料金は 2 年分の前払いが条件です。サーバーが動き出したら、Hostinger のパネルでそのターミナルを開き、例のアドレスをサーバーの IP アドレスに置き換えて次を実行します： <code>docker exec -it beanpool-node beanpool claim --ip 203.0.113.7</code></p>
+        <p class="run-node-host"><a href="https://www.hostinger.com/docker-hosting?compose_url=https://raw.githubusercontent.com/beanpool-org/beanpool/main/install/docker-compose.yml" class="btn btn-primary" target="_blank" rel="noopener">Hostinger にデプロイ</a></p>
+
         <h3 class="run-node-sub">最後の行：beanpool claim</h3>
         <ol class="run-node-steps">
-            <li><strong>コードとQRコード。</strong> ワンタイム申請コードとQRコードが表示されます。スマートフォンのカメラでQRコードをスキャンするか、BeanPoolを開いて<strong>コミュニティを探す</strong>の下にサーバーのアドレスを入力し、<strong>申請</strong>をタップします。そのスマートフォンがオーナーになります。</li>
-            <li><strong>設定。</strong> あなたのアドレス（またはサーバーのアドレス）の末尾に<strong>/settings</strong>を付けてブラウザで開きます。セットアップウィザードに従ってコミュニティの名前を決め、2人目のオーナーを追加し、3つの設立メンバー用招待状を作成します。「ノードの識別情報」で地図上の位置を設定すると、近くの人があなたを見つけられるようになります。</li>
+            <li><strong>コードとQRコード。</strong> ワンタイム申請コード、QRコード、そして次にすることが番号付きで表示されます。まず、コミュニティのオーナーになるスマートフォンに、<a href="https://play.google.com/store/apps/details?id=org.beanpool.pillar&amp;hl=ja" target="_blank" rel="noopener">Google Play</a>または<a href="https://apps.apple.com/au/app/bean-pool/id6761870086" target="_blank" rel="noopener">App Store</a>からBeanPoolをインストールします。次に、スマートフォンのカメラでQRコードをスキャンするか、BeanPoolを開き、最初の画面で<strong>ほかの参加方法 ›</strong>をタップしてから、<strong>インストールしたサーバーを引き継ぐ</strong>をタップします（そのスマートフォンにすでにアカウントがある場合：上部の豆のマークをタップし、次に<strong>新しいコミュニティサーバーを立ち上げる</strong>をタップします）。所有権の取得はスマートフォンのアプリからのみ行えます。招待なしで、BeanPoolプロジェクトから何も受け取ることなく、そのスマートフォンにあなたのBeanPoolアカウントが作られます：名前を入力し、<strong>所有権を取得してオーナーになる</strong>をタップして、表示される12個の単語を書き留めてください。すでにアカウントがあるスマートフォンは、そのアカウントで所有権を取得します。そのスマートフォンがオーナーになります。</li>
+            <li><strong>設定。</strong> あなたのアドレス（またはサーバーのアドレス）の末尾に<strong>/settings</strong>を付けてブラウザで開き、コア設定（Core settings）を確認し、リカバリーコードを作成し、2人目のオーナーを追加して、最初のメンバーを招待します。最初の3つは、完了するまで設定のホーム画面（Home）の<strong>Action Required</strong>（対応が必要）に表示されます。Homeの Cold-Start ウィザードは任意です：最後のステップで、印刷できる設立メンバー用の招待状を3つ作成します。Node Identity で地図上の位置を設定すると、近くの人があなたを見つけられるようになります。</li>
         </ol>
         <p class="run-node-note">ブロックに<strong>No claim code after 5 minutes</strong>と表示されたり、<code>beanpool claim</code>に<strong>This community has no claim code waiting</strong>と表示されたりした場合、サーバーの起動がまだ完了していません。<code>docker compose logs beanpool-node</code>で進捗状況を確認できます。ログにコミュニティにまだオーナーがおらず申請コードが発行された旨が表示されたら、最後の行を再度実行してください。詳しい手順は運営者マニュアルの<a href="../guide/operators/first-time-setup.html">初回セットアップ</a>に記載されています。</p>
 

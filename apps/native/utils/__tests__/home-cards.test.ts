@@ -15,17 +15,27 @@ vi.mock('expo-crypto', () => ({ getRandomBytes: vi.fn((n: number) => new Uint8Ar
 import {
     HOME_DRAWN, HOME_DOORBELL_SETTLE_MS, beansLines, canRemoveCard, cardCaption, cardLabelName, cardName, cardRowName, cardOrder, cardsToAsk, cardsToDraw, communityLines,
     DECIDE_HREF, POLLS_HREF, canTailor, cardOnNode, createDoorbellDebounce, decideLines, decideOnNode, dealsLine, dismissSafety, effectiveInterests, enterpriseLine, eventDay, formatBeans, groupLine,
-    invitesForReader, FIND_PINNED_DAYS, askPinned, canMoveCard, findPinned, firstSteps, globalStepLines, isFindCard, joinedNames, marketInOrder,
+    invitesForReader, welcomeFacts, FIND_PINNED_DAYS, askPinned, canMoveCard, findPinned, firstSteps, globalStepLines, interestChips, isFindCard, joinedNames, marketInOrder,
     pinnedCards, probationSentence,
     joinedLine, localNeeds, marketForward, mergeNeeds, moveCard, pickLayout, readHomeAnswer, readHomeLayout,
-    addCard, fewerCardsNews, needsLineA11y, pickerGroups, removeCard, resetLayout, safetyWord, sentence, starredFirst, stepLines, voteLabelHere,
+    askedFacts, addCard, listOf, needsLineA11y, pickerGroups, removeCard, resetLayout, safetyWord, sentence, starredFirst, stepLines, voteLabelHere,
     MARK_SENT_MAX, layoutPrint, ownMarkedSave, readMarkSent, rememberMarkSent, sameList, searchCardFor, skyOf,
+    homeCrowdFor, isHomeDoorbellFor,
     type HomeAnswer, type HomeCards, type HomeLayout,
 } from '../home-cards';
+import { crowdBellDelayMs } from '@beanpool/core';
 import { arrangeCards, cardLine } from '../home-cards';
-import { dismissedOneWayBack, oneWayBackPlace, withAccountDismissal, ONE_WAY_BACK_WEEK_MS, type OneWayBack } from '../one-way-back';
-import { NEAR_COMMUNITY_KM, HOME_STARTER_SET, TIPS_ALL_SEEN, HOME_V1_CARD_IDS, defaultCards, defaultHomeLayout, homeCardType, normalizeCategory, skyToday, starterCards, translateV1 } from '@beanpool/core';
+import { dismissedOneWayBack, oneWayBackPlace, withAccountDismissal, type OneWayBack } from '../one-way-back';
+import { NEAR_COMMUNITY_KM, HOME_DEFAULT_LIST, HOME_STARTER_SET, TIPS_ALL_SEEN, HOME_V1_CARD_IDS, defaultCards, defaultHomeLayout, homeCardType, normalizeCategory, skyToday, starterCards, translateV1 } from '@beanpool/core';
 import { mayInviteHere } from '../invite-entries';
+import { marketFilterFromLink } from '../market-filters';
+import { randomUUID } from 'node:crypto';
+import { ed25519 } from '@noble/curves/ed25519.js';
+import { bytesToHex } from '@noble/hashes/utils.js';
+import { checkDmThread, sealDmLine, sealGroupLine, type HomeChatCard, type HomeChatLine, type HomeChatSettings } from '@beanpool/core';
+import { CHAT_CARD_WORDS, chatCardFor, chatCardTarget, chatCardView, chatChoices, chatPickList, chatsOnHome, filterChatChoices } from '../home-chat';
+import { openHomeChat, type HomeChatOpenDeps } from '../home-chat-open';
+import { changeCardSettings } from '../home-cards';
 
 const ME = 'a'.repeat(64);
 // A fixed local afternoon, so "tonight" and "tomorrow" are stable wherever the suite runs.
@@ -59,7 +69,7 @@ const ids = (l: { id: string }[]) => l.map(c => c.id);
 const inst = (...list: string[]) => list.map(id => ({ id, type: id }));
 
 const market = (n: number, cats: string[] = []): HomeCards['market'] => ({
-    items: Array.from({ length: n }, (_, i) => ({ id: `p${i}`, type: i % 2 ? 'need' : 'offer', title: `Listing ${i}`, category: cats[i] ?? 'goods', credits: 10 + i, photoUrl: null })),
+    items: Array.from({ length: n }, (_, i) => ({ id: `p${i}`, type: i % 2 ? 'need' : 'offer', title: `Listing ${i}`, category: cats[i] ?? 'goods', price_c: (10 + i) * 100, photoUrl: null })),
     total14d: n, more: false,
 });
 const events: HomeCards['events'] = { items: [{ id: 'e1', title: 'Seed swap', startsAt: iso(NOW + 24 * H), endsAt: null, place: 'Town Hall', rsvp: null }], radiusKm: null };
@@ -74,10 +84,14 @@ const find = (over: Partial<NonNullable<HomeCards['find']>> = {}): NonNullable<H
 });
 
 describe('the catalogue and the newcomer\'s Home (CARD-FRAME §2.2, §3)', () => {
-    it('one catalogue, core\'s: every type this build draws is in the registry; a newcomer starts with Getting started alone, and the starter set is the five and the two riders', () => {
+    it('one catalogue, core\'s: every type this build draws is in the registry; a newcomer starts with the default list, Welcome first, and the starter set is that list less Welcome', () => {
         for (const t of HOME_DRAWN) expect(homeCardType(t)).toBeDefined();
-        expect(ids(cardOrder(null))).toEqual(['needs', 'start', 'community']);
-        expect(ids(cardOrder(STARTER))).toEqual(['needs', 'safety', 'steps', 'tips', 'interests', 'market', 'events', 'notices', 'community']);
+        // DESIGN-home-default-fable.md §2.2: the seventeen (the Pulse after Coming up, DESIGN-pulse-home-fable.md §3.5; Learn something local after Asked near you, K7), between the fixed two.
+        expect(ids(cardOrder(null))).toEqual(['needs', ...HOME_DEFAULT_LIST, 'community']);
+        // "Asked near you" comes after the Market (cold-start N1); this build draws it since N2. First steps above the Market (S5).
+        expect(ids(cardOrder(STARTER))).toEqual(['needs', 'safety', 'steps', 'market', 'interests', 'events', 'pulse', 'beans', 'asked', 'learn', 'deals', 'groups', 'decide', 'notices', 'joined', 'tips', 'sky', 'community']);
+        expect(HOME_DEFAULT_LIST.every(id => HOME_DRAWN.has(id as never))).toBe(true);
+        expect(HOME_DRAWN.has('asked')).toBe(true);
     });
 
     it('this build draws every type of version 1 and the saved search; Find your community came to Home in H4', () => {
@@ -110,7 +124,7 @@ describe('what each person sees, top down (§3.2)', () => {
             cards: {
                 steps: steps(), events, market: market(3), joined: { count7d: 5, radiusKm: null, names: [{ callsign: 'Ana', avatarUrl: null }, { callsign: 'Kofi', avatarUrl: null }] },
                 pulse: { items: [{ id: 'q1', title: 'How our LETS started', thumbnailUrl: null, platform: 'youtube', callsign: 'River Folk Studio', category: 'education', url: null }] },
-                beans: { balance: 0, room: 0, tier: 'Newcomer', activated: false, frozen: false },
+                beans: { balance_c: 0, room_c: 0, tier: 'Newcomer', activated: false, frozen: false },
                 community: { name: 'Mullumbimby', members: 81, tradesThisMonth: 23 },
             },
         });
@@ -124,7 +138,7 @@ describe('what each person sees, top down (§3.2)', () => {
                 needs: { items: [{ kind: 'deal', count: 1, accent: true, label: 'A deal is waiting for you: Sourdough', target: { to: 'deal', postId: 'p1', txId: 't1' } }] },
                 events, market: market(4), joined: { count7d: 2, radiusKm: null, names: [{ callsign: 'Ana', avatarUrl: null }] },
                 pulse: { items: [{ id: 'q1', title: 'x', thumbnailUrl: null, platform: 'youtube', callsign: 'y', category: 'food', url: null }] },
-                beans: { balance: 12, room: 212, tier: 'Resident', activated: true, frozen: false },
+                beans: { balance_c: 1200, room_c: 21200, tier: 'Resident', activated: true, frozen: false },
                 community: { name: 'Mullumbimby', members: 81, tradesThisMonth: 23 },
             },
         });
@@ -140,7 +154,7 @@ describe('what each person sees, top down (§3.2)', () => {
                 events, market: market(2), decide: { open: 1, soonestClosesAt: iso(NOW + 9 * H), polls: 2, pollsMore: false },
                 groups: { items: [{ id: 'c1', kind: 'group', name: 'Garden Group', unread: 4, muted: false }], total: 1 },
                 pulse: { items: [{ id: 'q1', title: 'x', thumbnailUrl: null, platform: 'youtube', callsign: 'y', category: 'food', url: null }] },
-                beans: { balance: -35, room: 165, tier: 'Resident', activated: true, frozen: false },
+                beans: { balance_c: -3500, room_c: 16500, tier: 'Resident', activated: true, frozen: false },
                 community: { name: 'Mullumbimby', members: 81, tradesThisMonth: 23 },
             },
         });
@@ -191,7 +205,7 @@ describe('what each person sees, top down (§3.2)', () => {
     it('a suspended member\'s answer (no community cards) still draws their own and the community card', () => {
         const a = answer({
             me: { ...answer().me!, standing: 'suspended', interests: ['food'] },
-            cards: { beans: { balance: 4, room: 0, tier: 'Newcomer', activated: true, frozen: true }, community: { name: 'M', members: 3 } },
+            cards: { beans: { balance_c: 400, room_c: 0, tier: 'Newcomer', activated: true, frozen: true }, community: { name: 'M', members: 3 } },
         });
         expect(draw(a, EVERY, ctx({ interests: ['food'] }))).toEqual(['beans', 'community']);
     });
@@ -232,14 +246,22 @@ describe('what each person sees, top down (§3.2)', () => {
 describe('the layout (§4)', () => {
     const full = answer({
         me: { ...answer().me!, interests: ['food'] },
-        cards: { events, market: market(2), beans: { balance: 1, room: 1, tier: 'Resident', activated: true, frozen: false }, community: { name: 'M', members: 9 } },
+        cards: { events, market: market(2), beans: { balance_c: 100, room_c: 100, tier: 'Resident', activated: true, frozen: false }, community: { name: 'M', members: 9 } },
     });
 
-    it('a card not in the list is never drawn, nor asked for; `needs` and `community` are always there and can\'t be removed', () => {
+    it('a card not in the list is never drawn, nor asked for (but what "Your way back in" goes by); `needs` and `community` are always there and can\'t be removed', () => {
         const l = layout({ hidden: ['market', 'beans'] });
         expect(draw(full, l, ctx({ interests: ['food'] }))).toEqual(['events', 'community']);
         expect(cardsToAsk(l)).not.toContain('market');
-        expect(cardsToAsk(l)).not.toContain('beans');
+        // Review of #3341: "Your way back in" comes back by the balance and an open deal (core way-back-schedule.ts), so with it
+        // on Home, Your Beans and Your deals are asked though the list lacks them (core WAY_BACK_ASKS), and still never drawn.
+        expect(cardsToAsk(l)).toContain('beans');
+        const noWayBack = layout({ hidden: ['market', 'beans', 'safety'] });
+        expect(cardsToAsk(noWayBack)).not.toContain('market');
+        expect(cardsToAsk(noWayBack)).not.toContain('beans');
+        const noneOfThem = layout({ hidden: ['market', 'beans', 'deals'] });
+        expect(cardsToAsk(noneOfThem)).toEqual(expect.arrayContaining(['safety', 'beans', 'deals']));
+        expect(draw({ ...full, cards: { ...full.cards, deals: { open: 1, waiting: 0, waitingOnMe: null } } }, noneOfThem, ctx({ interests: ['food'] }))).toEqual(['events', 'community']);
         expect(removeCard(null, 'needs', NOW)).toBeNull();
         expect(removeCard(null, 'community', NOW)).toBeNull();
         // A version-1 layout reads as the member's order with the hidden cards left out, and never lists the fixed two.
@@ -247,8 +269,10 @@ describe('the layout (§4)', () => {
     });
 
     it('cards= is catalogue order then id, the same each time; no data-less cards; a move doesn\'t change it', () => {
-        expect(cardsToAsk(null)).toEqual(['needs', 'safety', 'steps', 'events', 'market', 'notices', 'community']);
-        expect(cardsToAsk(EVERY)).toEqual(['needs', 'safety', 'find', 'steps', 'deals', 'enterprise', 'events', 'market', 'decide', 'groups', 'joined', 'pulse', 'beans', 'notices', 'community']);
+        // A never-saved Home asks for every default card the node builds (DESIGN-home-default-fable.md §2.2).
+        expect(cardsToAsk(null)).toEqual(['needs', 'safety', 'steps', 'deals', 'events', 'market', 'asked', 'learn', 'decide', 'groups', 'joined', 'pulse', 'beans', 'notices', 'community']);
+        // A list saved before Learn something local: it arrives (slice K7), so it is asked in its catalogue place.
+        expect(cardsToAsk(EVERY)).toEqual(['needs', 'safety', 'find', 'steps', 'deals', 'enterprise', 'events', 'market', 'learn', 'decide', 'groups', 'joined', 'pulse', 'beans', 'notices', 'community']);
         expect(cardsToAsk(layout({ order: ['beans', 'market'] }))).toEqual(cardsToAsk(EVERY));
     });
 
@@ -289,11 +313,11 @@ describe('the layout (§4)', () => {
         for (const off of ['beans', 'deals', 'enterprise', 'decide']) expect(asked).not.toContain(off);
         expect(asked).toEqual(['needs', 'safety', 'find', 'steps', 'events', 'market', 'groups', 'joined', 'pulse', 'notices', 'community']);
         // A local community with a feature switched off: that one alone.
-        expect(cardsToAsk(EVERY, [], answer({ features: { beans: true, escrow: false, invites: true, exampleListings: false, decisions: true } }))).toEqual(
+        expect(cardsToAsk(EVERY, [], answer({ features: { beans: true, escrow: false, invites: true, exampleListings: false, decisions: true, knowledge: true } }))).toEqual(
             cardsToAsk(EVERY).filter(id => id !== 'deals'));
         // Every type the list names on a local community that has them all on, as with no answer: the same address, so a
         // return is a 304 (Find your community is asked as before; the node builds it only where its directory is).
-        expect(cardsToAsk(EVERY, [], answer())).toEqual(cardsToAsk(EVERY));
+        expect(cardsToAsk(EVERY, [], answer({ features: { ...answer().features, knowledge: true } }))).toEqual(cardsToAsk(EVERY));
         // A saved search is asked by its id wherever it's on.
         const withSearch = { ...EVERY, cards: [{ id: 'search-k2x7', type: 'search', settings: { q: 'eggs', kind: 'any' } }, ...EVERY.cards] };
         expect(cardsToAsk(withSearch, [], global)).toContain('search-k2x7');
@@ -330,12 +354,15 @@ describe('the layout (§4)', () => {
         expect(ids(cardOrder(layout({ order: ['community', 'beans', 'needs'] }))).at(-1)).toBe('community');
     });
 
-    it('reset: the starter set (never Getting started: a Home reset after the tour is never empty); the safety card\'s dismissal (a schedule, not a choice) is kept', () => {
+    it('reset: the default list less Welcome (DESIGN-home-default-fable.md §3); the safety card\'s dismissal (a schedule, not a choice) is kept', () => {
         const l = layout({ order: ['beans'], hidden: ['pulse'], dismissed: { safety: iso(NOW - H) } });
         const r = resetLayout(l, NOW);
         expect(r).toEqual({ v: 2, cards: starterCards(), dismissed: { safety: iso(NOW - H) }, updatedAt: iso(NOW) });
+        // The whole starter set, "Asked near you" too: this build draws every card in it (a type it did not draw would be kept in the
+        // layout and left out of what is drawn, as any type newer than the build is).
+        expect(HOME_STARTER_SET.every(id => HOME_DRAWN.has(id as never))).toBe(true);
         expect(ids(cardOrder(r))).toEqual(['needs', ...HOME_STARTER_SET, 'community']);
-        expect(defaultCards()).toEqual([{ id: 'start', type: 'start' }]);
+        expect(defaultCards()).toEqual(HOME_DEFAULT_LIST.map(id => ({ id, type: id })));
     });
 
     it('reset keeps the columns chosen on the web, byte for byte: the phone carries them, never reads them (W0)', () => {
@@ -407,7 +434,11 @@ describe('the frame: the picker, adding, and the members who were here before (C
         expect(types(g)).not.toContain('community');
         expect(types(g)).not.toContain('find');
         expect(types(g)).toEqual(expect.arrayContaining(['beans', 'deals', 'enterprise', 'decide', 'invite', 'search']));
-        expect(row(g, 'beans')).toMatchObject({ state: 'add', count: null, name: 'Your Beans' });
+        // Your Beans is in the default list (DESIGN-home-default-fable.md §2.2), and The Pulse since DESIGN-pulse-home-fable.md §3.5;
+        // Your enterprise is one it leaves out.
+        expect(row(g, 'beans')).toMatchObject({ state: 'on-home', count: null, name: 'Your Beans' });
+        expect(row(g, 'pulse')).toMatchObject({ state: 'on-home', count: null, name: 'The Pulse' });
+        expect(row(g, 'enterprise')).toMatchObject({ state: 'add', count: null, name: 'Your enterprise' });
         expect(row(g, 'market')!.state).toBe('on-home');
         expect(row(g, 'search')).toMatchObject({ state: 'add', count: null, hasSettings: true });
         const two = { v: 2 as const, cards: [...defaultCards(), { id: 'search-aaaa', type: 'search' }, { id: 'search-bbbb', type: 'search' }], dismissed: {}, updatedAt: iso(NOW) };
@@ -437,10 +468,12 @@ describe('the frame: the picker, adding, and the members who were here before (C
 
     it('Add puts the card first, under a pinned Find your community; a saved search keeps its settings; the sixth is refused', () => {
         const pinnedFirst = { v: 2 as const, cards: [{ id: 'find', type: 'find' }, ...defaultCards()], dismissed: {}, updatedAt: iso(NOW) };
-        const a = addCard(pinnedFirst, 'beans', NOW, { pinned: ['find'] });
+        // Your enterprise: a card the default list leaves out (DESIGN-home-default-fable.md §2.2; the Pulse is in it since
+        // DESIGN-pulse-home-fable.md §3.5).
+        const a = addCard(pinnedFirst, 'enterprise', NOW, { pinned: ['find'] });
         if (!a.ok) throw new Error('not added');
-        expect(ids(a.layout.cards).slice(0, 2)).toEqual(['find', 'beans']);
-        expect(a.id).toBe('beans');
+        expect(ids(a.layout.cards).slice(0, 2)).toEqual(['find', 'enterprise']);
+        expect(a.id).toBe('enterprise');
         const s1 = addCard(null, 'search', NOW, { settings: { q: 'eggs', kind: 'any', km: 5 } });
         if (!s1.ok) throw new Error('not added');
         expect(s1.id).toMatch(/^search-[a-z2-7]{4}$/);
@@ -512,15 +545,6 @@ describe('the frame: the picker, adding, and the members who were here before (C
         expect(draw(a, fixed, ctx({ interests: ['food'] }))).toEqual(['market', 'community']);
     });
 
-    it('the one-time "fewer cards" line: a member who never edited and joined over a week ago; never a newcomer, never one who edited', () => {
-        const old = { joinedAt: iso(NOW - 30 * 24 * H) };
-        expect(fewerCardsNews(null, null, old, NOW)).toBe(true);
-        expect(fewerCardsNews(null, null, { joinedAt: iso(NOW - 2 * 24 * H) }, NOW)).toBe(false);
-        expect(fewerCardsNews(EVERY, null, old, NOW)).toBe(false);
-        expect(fewerCardsNews(null, EVERY, old, NOW)).toBe(false);
-        expect(fewerCardsNews(null, null, null, NOW)).toBe(false);
-    });
-
     it('the picker\'s words are fixed and say nothing locked, earned or tiered, and Beans by name', () => {
         const g = pickerGroups(LOCAL_NODE, null, 'admin');
         for (const r of g.groups.flatMap(x => x.rows)) {
@@ -546,7 +570,77 @@ describe('interests reorder, they never filter (§4.3)', () => {
     it('an old category word counts as its id', () => {
         const old = [{ id: 'x', category: 'Food & Produce' }, { id: 'y', category: 'goods' }];
         const n = normalizeCategory('Food & Produce');
-        expect(starredFirst(old, i => i.category, [n], normalizeCategory).map(i => i.id)[0]).toBe('x');
+        expect(starredFirst(old, i => i.category, [n]).map(i => i.id)[0]).toBe('x');
+        // An older category word that is an alias (core LEGACY_CATEGORY_ALIASES) is its id's: food_produce is Food.
+        const alias = [{ id: 'y', category: 'goods' }, { id: 'x', category: 'food_produce' }];
+        expect(starredFirst(alias, i => i.category, ['food']).map(i => i.id)).toEqual(['x', 'y']);
+    });
+
+    // #3408 slice I4: the order is core's one rule (interests.ts), the server's own (I2), so the phone's re-sort keeps it.
+    describe('a theme star (Music, Sport...) by the listing\'s tags, wherever it is filed (#3408 I4)', () => {
+        const rows = [
+            { id: 'shed', category: 'tools' },
+            { id: 'guitar', category: 'education', tags: ['arts.music.guitar'] },
+            { id: 'yoga', category: 'health', tags: ['health.fitness.yoga'] },
+            { id: 'pottery', category: 'arts', tags: ['arts.crafts.pottery'] },
+            { id: 'sound', category: 'general', tags: ['general.hire.sound-hire'] },
+            { id: 'hire-x', category: 'general', tags: ['general.hire-x'] },
+            { id: 'kazoo', category: 'education', tags: 'arts.music.kazoo' },
+        ];
+        const order = (stars: string[]) => starredFirst(rows, i => ({ category: i.category, tags: i.tags }), stars).map(i => i.id);
+
+        it('Music: the guitar lesson under Education, the sound hire under General and a newer library\'s tag come first; the rest keep their order', () => {
+            expect(order(['music'])).toEqual(['guitar', 'sound', 'kazoo', 'shed', 'yoga', 'pottery', 'hire-x']);
+        });
+        it('Sport takes the yoga class, not the guitar; Fun & Games the sound hire, never the dot trap (general.hire-x)', () => {
+            expect(order(['sport'])).toEqual(['yoga', 'shed', 'guitar', 'pottery', 'sound', 'hire-x', 'kazoo']);
+            expect(order(['fun'])).toEqual(['sound', 'shed', 'guitar', 'yoga', 'pottery', 'hire-x', 'kazoo']);
+        });
+        it('a theme and a category together: each row once, in the order it came', () => {
+            expect(order(['music', 'tools'])).toEqual(['shed', 'guitar', 'sound', 'kazoo', 'yoga', 'pottery', 'hire-x']);
+        });
+        it('a node from before I2 sends no tags: category stars order exactly as before, and a theme star moves nothing', () => {
+            const bare = rows.map(({ tags: _t, ...r }) => r);
+            const before = (stars: string[]) => {
+                const set = new Set(stars);
+                const hit = (r: { category: string }) => set.has(normalizeCategory(r.category));
+                return [...bare.filter(hit), ...bare.filter(r => !hit(r))].map(r => r.id);
+            };
+            for (const stars of [['education'], ['arts', 'general'], ['mindset'], []]) {
+                expect(starredFirst(bare, i => ({ category: i.category }), stars).map(i => i.id), stars.join()).toEqual(before(stars));
+            }
+            expect(starredFirst(bare, i => ({ category: i.category }), ['music']).map(i => i.id)).toEqual(bare.map(r => r.id));
+        });
+        it('"Near you" and Asked near you read the tags the node sends on each row', () => {
+            expect(marketInOrder(rows, ['music'], 'local').map(i => i.id)).toEqual(order(['music']));
+        });
+    });
+
+    describe('the chips: what the community keeps, in the picker\'s order (#3408 I4; core interestsShown)', () => {
+        const PICKER = ['food', 'garden', 'music', 'sport', 'arts', 'clothing', 'fun', 'culture', 'animals', 'health', 'care',
+            'education', 'tools', 'labour', 'services', 'goods', 'housing', 'transport', 'tech', 'energy', 'mindset', 'general'];
+        const THEMES = ['music', 'sport', 'clothing', 'fun', 'culture'];
+
+        it('a server from I2 names all 22: every one, Mindset and the five themes included, in the picker\'s order', () => {
+            expect(interestChips({ interestIds: [...PICKER].reverse() }).map(c => c.id)).toEqual(PICKER);
+        });
+        it('a server from before it (1.4.7) names none: the Market\'s 17 categories, Mindset among them, and no theme a star of which it would drop', () => {
+            for (const features of [{}, null, undefined, { interestIds: 'food' }, { interestIds: 17 }]) {
+                const ids = interestChips(features as never).map(c => c.id);
+                expect(ids).toEqual(PICKER.filter(id => !THEMES.includes(id)));
+                expect(ids).toContain('mindset');
+            }
+        });
+        it('an id this build cannot name is no chip; junk in the list is skipped', () => {
+            expect(interestChips({ interestIds: ['food', 'kazoo-club', 7, null, 'music'] }).map(c => c.id)).toEqual(['food', 'music']);
+        });
+        it('each chip carries its short word and its emoji (Transport the car, as For You drew it)', () => {
+            const byId = new Map(interestChips({ interestIds: PICKER }).map(c => [c.id, c]));
+            expect(byId.get('music')).toMatchObject({ emoji: '🎵', short: 'Music' });
+            expect(byId.get('culture')).toMatchObject({ emoji: '🗣️', short: 'Culture' });
+            expect(byId.get('food')).toMatchObject({ emoji: '🥕', short: 'Food' });
+            expect(byId.get('transport')).toMatchObject({ emoji: '🚗', short: 'Transport' });
+        });
     });
 
     it('the account\'s stars, else the phone\'s (the Market\'s For You stars from before Home)', () => {
@@ -592,6 +686,22 @@ describe('Needs you: the phone\'s own lines and the node\'s, as the header shows
         expect(merged.some(e => e.kind === 'message')).toBe(false);
     });
 
+    it("a short standing deal's live line on the phone: the node's deal line still shows, its copy of that standing deal doesn't (U2)", () => {
+        const sd = {
+            id: 'sd-m1', postId: 'p-storage', postTitle: 'Vehicle Storage', status: 'completed', buyerPublicKey: 'payer', buyerCallsign: 'Marty',
+            sellerPublicKey: ME, sellerCallsign: 'Rob', standingId: 'sd-1', periodNo: 1, standingPhase: 'short' as const, standingBeans_c: 5000,
+            standingUnit: 'month' as const, standingStartsAt: '2026-08-19T08:00:00.000Z', standingShortSince: iso(NOW - 3 * 24 * H),
+        };
+        const nodeCopy = { kind: 'deal' as const, count: 1, accent: false, label: "Marty's 50 Beans for Vehicle Storage: 3 days overdue", target: { to: 'deal' as const, postId: 'p-storage', txId: 'sd-m1' } };
+        const merged = mergeNeeds([...node, nodeCopy], localNeeds(ME, NOW, [sd], []), NOW);
+        const deals = merged.filter(e => e.kind === 'deal');
+        expect(deals.map(e => e.label)).toEqual([
+            expect.stringMatching(/^Marty's 50 Beans for Vehicle Storage: 3 days overdue · we try until .+ · you can stop it now$/),
+            'A deal is waiting for you: Sourdough',
+        ]);
+        expect(deals[0]).toMatchObject({ accent: false, standingId: 'sd-1' });
+    });
+
     it('a vote\'s closing in the member\'s own time ("tonight"), from the node\'s hours', () => {
         const morning = new Date(2026, 9, 2, 6, 0, 0).getTime();
         const evening = new Date(2026, 9, 2, 20, 0, 0).toISOString();
@@ -605,17 +715,22 @@ describe('Needs you: the phone\'s own lines and the node\'s, as the header shows
 
 describe('each card\'s words', () => {
     it('Your Beans: own balance only; a new member\'s credit opens with a first trade; tiers are a word, nothing unlocked', () => {
-        expect(beansLines({ balance: 0, room: 0, tier: 'Newcomer', activated: false, frozen: false }))
+        // The node's figures are whole hundredths of a Bean (balance_c, room_c): −3500 is −35 Beans.
+        expect(beansLines({ balance_c: 0, room_c: 0, tier: 'Newcomer', activated: false, frozen: false }))
             .toEqual({ main: '0 Beans · nothing to repay', sub: 'Your credit opens with a first trade.' });
-        expect(beansLines({ balance: -35, room: 165, tier: 'Resident', activated: true, frozen: false }))
+        expect(beansLines({ balance_c: -3500, room_c: 16500, tier: 'Resident', activated: true, frozen: false }))
             .toEqual({ main: '−35 Beans · room to spend 165', sub: 'Resident' });
-        expect(beansLines({ balance: -210, room: 0, tier: 'Resident', activated: true, frozen: true }).sub).toBe('Spending is paused for now. You can still receive and sell.');
-        for (const b of [beansLines({ balance: 3, room: 3, tier: 'Elder', activated: true, frozen: false })]) {
+        expect(beansLines({ balance_c: -21000, room_c: 0, tier: 'Resident', activated: true, frozen: true }).sub).toBe('Spending is paused for now. You can still receive and sell.');
+        for (const b of [beansLines({ balance_c: 300, room_c: 300, tier: 'Elder', activated: true, frozen: false })]) {
             expect(`${b.main} ${b.sub}`).not.toMatch(/unlock|Ʀ|locked/i);
         }
-        expect(formatBeans(12.5)).toBe('12.5');
-        expect(formatBeans(1234)).toBe('1,234');
-        expect(formatBeans(-0.25)).toBe('−0.25');
+        // core formatHundredths: two decimals unless whole ("12.50", never "12.5"), English grouping, the true minus.
+        expect(formatBeans(1250)).toBe('12.50');
+        expect(formatBeans(123400)).toBe('1,234');
+        expect(formatBeans(-25)).toBe('−0.25');
+        // Not whole hundredths (a float, a string, none): "—", never a number.
+        expect(formatBeans(12.5)).toBe('—');
+        expect(formatBeans(Number.NaN)).toBe('—');
     });
 
     it('the community\'s card: its name and totals; the worldwide community\'s', () => {
@@ -666,35 +781,56 @@ describe('the safety card\'s schedule (two-doors §2.5) with the account\'s dism
     const joined = NOW - 2 * 24 * H;
     const record: OneWayBack = { url: 'https://global.beanpool.org', joinedAt: joined };
 
-    it('up until put away; back once after the first post and once after a week; then Settings only', () => {
-        expect(oneWayBackPlace(record, NOW, false)).toBe('card');
-        const away = dismissedOneWayBack(record, NOW, false);
-        expect(oneWayBackPlace(away, NOW + H, false)).toBe('settings');
-        expect(oneWayBackPlace(away, NOW + H, true)).toBe('card');
-        const afterPost = dismissedOneWayBack(away, NOW + 2 * H, true);
-        expect(oneWayBackPlace(afterPost, NOW + 3 * H, true)).toBe('settings');
-        expect(oneWayBackPlace(afterPost, joined + ONE_WAY_BACK_WEEK_MS, true)).toBe('card');
-        const afterWeek = dismissedOneWayBack(afterPost, joined + ONE_WAY_BACK_WEEK_MS, true);
-        expect(oneWayBackPlace(afterWeek, joined + 30 * ONE_WAY_BACK_WEEK_MS, true)).toBe('settings');
+    const DAY = 24 * H;
+    it('up until put away; back at the first Beans, at 30 days, then every 90 days while there is something to lose (B1)', () => {
+        expect(oneWayBackPlace(record, NOW)).toBe('card');
+        const away = dismissedOneWayBack(record, NOW);
+        expect(oneWayBackPlace(away, NOW + H)).toBe('settings');
+        // The first Beans seen after the ×: back, once.
+        const withBeans: OneWayBack = { ...away, beansAt: NOW + 2 * H };
+        expect(oneWayBackPlace(withBeans, NOW + 3 * H, { balance_c: 4000 })).toBe('card');
+        const afterBeans = dismissedOneWayBack(withBeans, NOW + 3 * H);
+        expect(oneWayBackPlace(afterBeans, NOW + 4 * H, { balance_c: 4000 })).toBe('settings');
+        // 30 days after joining: once more, with nothing to lose too.
+        expect(oneWayBackPlace(afterBeans, joined + 30 * DAY - 1)).toBe('settings');
+        expect(oneWayBackPlace(afterBeans, joined + 30 * DAY)).toBe('card');
+        const afterMonth = dismissedOneWayBack(afterBeans, joined + 30 * DAY);
+        // Then every 90 days, only while there is something to lose.
+        expect(oneWayBackPlace(afterMonth, joined + 120 * DAY)).toBe('settings');
+        expect(oneWayBackPlace(afterMonth, joined + 120 * DAY, { balance_c: 4000 })).toBe('card');
+        expect(oneWayBackPlace(afterMonth, joined + 120 * DAY, { holds: true })).toBe('card');
+        expect(oneWayBackPlace(afterMonth, joined + 120 * DAY - 1, { holds: true })).toBe('settings');
+        // Never while a way back is kept.
+        expect(oneWayBackPlace(record, NOW, { kept: true })).toBe('settings');
+        expect(oneWayBackPlace(afterMonth, joined + 400 * DAY, { kept: true, balance_c: 4000 })).toBe('settings');
     });
 
-    it('a dismissal on the account (another phone, the web app) puts it away here too, its waiting returns used', () => {
-        const fromAccount = withAccountDismissal(record, iso(NOW), true)!;
+    it('a 1.4.7 record (its first-post and week flags) reads on the new schedule, nothing rewritten', () => {
+        const old = { ...record, dismissedAt: joined + 8 * DAY, postReturnUsed: true, weekReturnUsed: true } as OneWayBack;
+        expect(oneWayBackPlace(old, joined + 9 * DAY)).toBe('settings');
+        expect(oneWayBackPlace(old, joined + 30 * DAY)).toBe('card');
+        expect(dismissedOneWayBack(old, joined + 30 * DAY)).toEqual({ ...old, dismissedAt: joined + 30 * DAY });
+    });
+
+    it('a dismissal on the account (another phone, the web app) puts it away here too; returns still to come stay to come', () => {
+        const fromAccount = withAccountDismissal(record, iso(NOW))!;
         expect(fromAccount.dismissedAt).toBe(NOW);
-        expect(fromAccount.postReturnUsed).toBe(true);
-        expect(oneWayBackPlace(fromAccount, NOW + H, true)).toBe('settings');
-        // The week's return is still to come (it wasn't due when it was put away).
-        expect(oneWayBackPlace(fromAccount, joined + ONE_WAY_BACK_WEEK_MS, true)).toBe('card');
+        expect(oneWayBackPlace(fromAccount, NOW + H, { balance_c: 4000 })).toBe('settings');
+        // The 30 days' return is still to come (it wasn't due when it was put away), and so are the first Beans after it.
+        expect(oneWayBackPlace(fromAccount, joined + 30 * DAY)).toBe('card');
+        expect(oneWayBackPlace({ ...fromAccount, beansAt: NOW + H }, NOW + 2 * H, { balance_c: 4000 })).toBe('card');
+        // Beans first seen before the account's dismissal: answered by it.
+        expect(oneWayBackPlace(withAccountDismissal({ ...record, beansAt: NOW - H }, iso(NOW)), NOW + H, { balance_c: 4000 })).toBe('settings');
     });
 
     it('the phone\'s own dismissal at the same moment or later wins; a done record is left alone; no date, nothing', () => {
-        const mine = dismissedOneWayBack(record, NOW, false);
-        expect(withAccountDismissal(mine, iso(NOW), true)).toBe(mine);
-        expect(withAccountDismissal(mine, iso(NOW - H), true)).toBe(mine);
+        const mine = dismissedOneWayBack(record, NOW);
+        expect(withAccountDismissal(mine, iso(NOW))).toBe(mine);
+        expect(withAccountDismissal(mine, iso(NOW - H))).toBe(mine);
         const done: OneWayBack = { ...record, done: 'checked' };
-        expect(withAccountDismissal(done, iso(NOW), true)).toBe(done);
-        expect(withAccountDismissal(record, null, true)).toBe(record);
-        expect(withAccountDismissal(record, 'not a date', true)).toBe(record);
+        expect(withAccountDismissal(done, iso(NOW))).toBe(done);
+        expect(withAccountDismissal(record, null)).toBe(record);
+        expect(withAccountDismissal(record, 'not a date')).toBe(record);
     });
 
     it('Home keeps the dismissal on the account at the card\'s own moment', () => {
@@ -710,6 +846,108 @@ describe('the safety card\'s schedule (two-doors §2.5) with the account\'s dism
         expect(safetyWord(answer(), ['safety', 'community'])).toEqual({ words: false, joinedAt: NOW - 2 * 24 * H });
         expect(safetyWord(words, ['community'])).toBeNull();
         expect(safetyWord({ ...words, me: null }, ['safety'])).toBeNull();
+    });
+
+    // DESIGN-home-default-fable.md §2.5 (slice D2): who the reminder is for is what the account has (`me.wayBack`, the node's
+    // D1), and "Add a sign-in" only where the node takes one from them (`cards.safety`, review of #3110 round 2).
+    it('the word by me.wayBack: words for every member with no sign-in here (door only with the node\'s card), covered for none, kept from First steps', () => {
+        const base = answer();
+        const invited = { ...base, me: { ...base.me!, wayBack: 'words' as const }, cards: { ...base.cards, steps: { ...base.cards.steps!, words: false } } };
+        expect(safetyWord(invited, ['safety'])).toEqual({ words: true, joinedAt: NOW - 2 * 24 * H, door: false, kept: false });
+        const door = { ...invited, cards: { ...invited.cards, safety: { words: true as const, signInLinked: false as const } } };
+        expect(safetyWord(door, ['safety'])).toMatchObject({ words: true, door: true });
+        const kept = { ...invited, cards: { ...invited.cards, steps: { ...invited.cards.steps!, words: true } } };
+        expect(safetyWord(kept, ['safety'])).toMatchObject({ words: true, kept: true });
+        expect(safetyWord({ ...invited, me: { ...invited.me, wayBack: 'covered' as const } }, ['safety'])).toEqual({ words: false, joinedAt: NOW - 2 * 24 * H });
+    });
+
+    it('an invite-only community (no 12-words door) whose node says me.wayBack: Your way back in is asked and may be drawn; a node before D1 keeps core\'s rule', () => {
+        const base = answer();
+        const inviteOnly = { ...base, features: { ...base.features, wordsDoor: false } };
+        expect(cardOnNode('safety', inviteOnly)).toBe(false);
+        const d1 = { ...inviteOnly, me: { ...inviteOnly.me!, wayBack: 'words' as const } };
+        expect(cardOnNode('safety', d1)).toBe(true);
+        expect(cardsToAsk(defaultHomeLayout(), [], d1)).toContain('safety');
+        expect(cardsToAsk(defaultHomeLayout(), [], inviteOnly)).not.toContain('safety');
+        expect(cardOnNode('safety', { ...inviteOnly, me: { ...inviteOnly.me!, wayBack: 'covered' as const } })).toBe(true);
+    });
+
+    // Review of #3114, round 2: core's catalogue gate takes the answer's `me` (home-frame.ts `HomeNodeFacts.me`), and the
+    // phone hands it over wherever it reads that gate: the picker, Arrange and the drawn cards (slice D2b).
+    it('on an invite-only community (features.wordsDoor false) the picker, Arrange and the drawn cards read core\'s gate with the answer\'s me', () => {
+        const base = answer();
+        const inviteOnly = { ...base, features: { ...base.features, wordsDoor: false } };
+        const words = { ...inviteOnly, me: { ...inviteOnly.me!, wayBack: 'words' as const } };
+        // Core's own gate, given `me`, is what the phone says for every type (a covered member's ask is the phone's own: below).
+        for (const a of [inviteOnly, words, { ...inviteOnly, me: null }, { ...words, profile: 'global' }]) {
+            for (const entry of HOME_DRAWN) {
+                const core = homeCardType(entry)!.onNode({ profile: a.profile, features: a.features, cards: a.cards as Record<string, unknown>, me: a.me });
+                expect(cardOnNode(entry, a), `${entry} ${a.me?.wayBack ?? 'no wayBack'} ${a.profile}`).toBe(core);
+            }
+        }
+        expect(homeCardType('safety')!.onNode({ profile: 'local', features: { wordsDoor: false }, me: { wayBack: 'words' } })).toBe(true);
+        // Add a card offers it to a member whose list doesn't have it; not without `me.wayBack`.
+        const less = removeCard(defaultHomeLayout(), 'safety', NOW) ?? defaultHomeLayout();
+        expect(listOf(less).map(c => c.type)).not.toContain('safety');
+        const offered = (a: HomeAnswer) => pickerGroups(a, less, null).groups.flatMap(g => g.rows.map(r => r.type));
+        expect(offered(words)).toContain('safety');
+        expect(offered(inviteOnly)).not.toContain('safety');
+        // Arrange lists it among the cards that could show, and it is asked and drawn when its schedule says.
+        expect(ids(arrangeCards(EVERY.cards, [], type => cardOnNode(type, words)))).toContain('safety');
+        expect(ids(arrangeCards(EVERY.cards, [], type => cardOnNode(type, inviteOnly)))).not.toContain('safety');
+        expect(cardsToAsk(EVERY, [], words)).toContain('safety');
+        expect(draw(words, EVERY, ctx({ safetyUp: true }))).toContain('safety');
+        expect(draw(inviteOnly, EVERY, ctx({ safetyUp: true }))).not.toContain('safety');
+        // A covered member is still asked for it: the phone's card is mounted from the list and only Home's word ("covered",
+        // words false) marks its record linked and puts it away (OneWayBackCard, utils/one-way-back.ts oneWayBackFromNode).
+        const covered = { ...inviteOnly, me: { ...inviteOnly.me!, wayBack: 'covered' as const } };
+        expect(cardsToAsk(EVERY, [], covered)).toContain('safety');
+        expect(safetyWord(covered, ['safety'])).toEqual({ words: false, joinedAt: NOW - 2 * 24 * H });
+    });
+
+    // Review of #3114, round 2, finding 2: the account's say-so (`me.wordsKept`, sent on every answer of the member's own)
+    // outlives First steps, whose `steps` the node stops sending once every line is done or its days are up.
+    it('a kept say-so on the account (me.wordsKept) ends the card with no First steps sent: day 15 on global, every line done on a local community', () => {
+        const base = answer({ features: { ...answer().features, wordsDoor: false } });
+        const day15 = { ...base, profile: 'global', me: { ...base.me!, joinedAt: iso(NOW - 15 * 24 * H), wayBack: 'words' as const, wordsKept: true } };
+        expect(day15.cards.steps).toBeUndefined();
+        expect(safetyWord(day15, ['safety'])).toEqual({ words: true, joinedAt: NOW - 15 * 24 * H, door: false, kept: true });
+        expect(safetyWord({ ...day15, me: { ...day15.me, wordsKept: false } }, ['safety'])).toMatchObject({ words: true, kept: false });
+        expect(safetyWord({ ...day15, me: { ...day15.me, wordsKept: undefined } }, ['safety'])).toMatchObject({ words: true, kept: false });
+        const allDone = { ...base, me: { ...base.me!, wayBack: 'words' as const, wordsKept: true } };
+        expect(safetyWord(allDone, ['safety'])).toMatchObject({ words: true, kept: true });
+        // Only `true` says so: anything else off the network is not a say-so.
+        expect(safetyWord({ ...allDone, me: { ...allDone.me, wordsKept: 'yes' as never } }, ['safety'])).toMatchObject({ kept: false });
+        // The 12-words door's own member too (the node's card, "Add a sign-in" offered).
+        const door = { ...day15, cards: { ...day15.cards, safety: { words: true as const, signInLinked: false as const } } };
+        expect(safetyWord(door, ['safety'])).toMatchObject({ words: true, door: true, kept: true });
+        // It comes through the phone's reading of the answer, and a covered account has no reminder whatever it said.
+        const read = readHomeAnswer(JSON.parse(JSON.stringify(day15)))!;
+        expect(read.me?.wordsKept).toBe(true);
+        expect(safetyWord(read, ['safety'])).toMatchObject({ kept: true });
+        expect(safetyWord({ ...day15, me: { ...day15.me, wayBack: 'covered' as const } }, ['safety'])).toEqual({ words: false, joinedAt: NOW - 15 * 24 * H });
+    });
+
+    it('a kept say-so on the account (me.wordsKept) ticks First steps\' "Keep your 12 words safe", so the card ends when it was the last line', () => {
+        const lastLine = steps({ firstOffer: true, photo: true, interests: true, invited: true, firstNeed: true, words: false });
+        const me = { ...answer().me!, wayBack: 'words' as const };
+        const notSaid = answer({ me: { ...me, wordsKept: false }, cards: { steps: lastLine } });
+        expect(firstSteps(notSaid, { interests: [], now: NOW }).left.map(l => l.id)).toEqual(['words']);
+        expect(firstSteps(notSaid, { interests: [], now: NOW }).show).toBe(true);
+        const said = answer({ me: { ...me, wordsKept: true }, cards: { steps: lastLine } });
+        expect(firstSteps(said, { interests: [], now: NOW }).lines.find(l => l.id === 'words')?.done).toBe(true);
+        expect(firstSteps(said, { interests: [], now: NOW }).left).toEqual([]);
+        expect(firstSteps(said, { interests: [], now: NOW }).show).toBe(false);
+        // A line still open elsewhere keeps the card; the words line alone is ticked, and the count says so.
+        const open = answer({ me: { ...me, wordsKept: true }, cards: { steps: steps({ words: false }) } });
+        expect(firstSteps(open, { interests: [], now: NOW }).left.map(l => l.id)).not.toContain('words');
+        expect(firstSteps(open, { interests: [], now: NOW }).show).toBe(true);
+        // The global first week's last line too.
+        const global = answer({ profile: 'global', me: { ...me, wordsKept: true }, cards: { steps: steps({ words: false }) } });
+        expect(firstSteps(global, { interests: [], now: NOW }).lines.find(l => l.id === 'words')?.done).toBe(true);
+        // A covered account has no such line (`steps.words` null), whatever it said.
+        const covered = answer({ me: { ...me, wayBack: 'covered' as const, wordsKept: true }, cards: { steps: steps({ words: null }) } });
+        expect(firstSteps(covered, { interests: [], now: NOW }).lines.some(l => l.id === 'words')).toBe(false);
     });
 });
 
@@ -753,6 +991,117 @@ describe('deep links and doorbells', () => {
             vi.useRealTimers();
         }
     });
+
+    // Capacity rehearsal 7 Nov (scratch/global-node/REPORT-global-load-rehearsal-2026-11-07.md §8 fix 2): the bell that reaches
+    // every phone near a listing waits this device's own random 3 to 15 s, not the same 3 s on all of them.
+    describe('a crowd\'s bell: a random turn of 3 to 15 s, per device', () => {
+        const ME = 'm'.repeat(64);
+        const OTHER = 'o'.repeat(64);
+        const listing = (author: string, extra: Record<string, unknown> = {}) => ({
+            type: 'new_post', post: { id: 'post-1', type: 'event', authorPublicKey: author, updatedAt: '2026-10-28T06:00:00.000Z', audienceScope: 'public', ...extra },
+        });
+        const device = (random: () => number, run = vi.fn()) => {
+            const crowd = { is: (d: unknown) => homeCrowdFor(() => ME).is(d), delayMs: () => crowdBellDelayMs(random) };
+            return { run, bell: createDoorbellDebounce(run, HOME_DOORBELL_SETTLE_MS, undefined, d => isHomeDoorbellFor(d, ME), crowd) };
+        };
+        const fake = (fn: () => void) => { vi.useFakeTimers(); try { fn(); } finally { vi.useRealTimers(); } };
+
+        it('is read once, at this device\'s own draw: not before 3 s, and no later than 15 s', () => fake(() => {
+            for (const [draw, ms] of [[0, 3_000], [0.25, 6_000], [0.5, 9_000], [0.9999999, 15_000]] as const) {
+                const { run, bell } = device(() => draw);
+                bell.ring(listing(OTHER));
+                vi.advanceTimersByTime(ms - 1);
+                expect(run).not.toHaveBeenCalled();
+                vi.advanceTimersByTime(1);
+                expect(run).toHaveBeenCalledTimes(1);
+                vi.advanceTimersByTime(60_000);
+                expect(run).toHaveBeenCalledTimes(1);
+            }
+        }));
+
+        it('two devices that draw differently read at different moments (the spread), and the same listing rings them both', () => fake(() => {
+            const a = device(() => 0.1);
+            const b = device(() => 0.9);
+            a.bell.ring(listing(OTHER));
+            b.bell.ring(listing(OTHER));
+            vi.advanceTimersByTime(4_500);
+            expect(a.run).toHaveBeenCalledTimes(1);
+            expect(b.run).not.toHaveBeenCalled();
+            vi.advanceTimersByTime(10_000);
+            expect(b.run).toHaveBeenCalledTimes(1);
+        }));
+
+        it('each burst draws again: a bell after the read has its own turn', () => fake(() => {
+            const draws = [0, 0.5];
+            const { run, bell } = device(() => draws.shift() ?? 0.5);
+            bell.ring(listing(OTHER));
+            vi.advanceTimersByTime(3_000);
+            expect(run).toHaveBeenCalledTimes(1);
+            bell.ring(listing(OTHER, { id: 'post-2' }));
+            vi.advanceTimersByTime(8_999);
+            expect(run).toHaveBeenCalledTimes(1);
+            vi.advanceTimersByTime(1);
+            expect(run).toHaveBeenCalledTimes(2);
+        }));
+
+        it('is not pushed back by more bells: a run of them cannot hold the read off, and still costs one read', () => fake(() => {
+            const { run, bell } = device(() => 0.5);              // 9 s
+            for (let i = 0; i < 8; i++) { bell.ring(listing(OTHER, { id: `post-${i}` })); vi.advanceTimersByTime(1_000); }
+            expect(run).not.toHaveBeenCalled();                   // 8 s in
+            vi.advanceTimersByTime(1_000);
+            expect(run).toHaveBeenCalledTimes(1);                 // 9 s: the first bell's turn
+            vi.advanceTimersByTime(30_000);
+            expect(run).toHaveBeenCalledTimes(1);
+        }));
+
+        it('a bell about the member themself still waits 3 s after the last, and a crowd\'s turn does not delay it', () => fake(() => {
+            const { run, bell } = device(() => 0.9);              // 13.8 s
+            bell.ring(listing(OTHER));
+            bell.ring(listing(ME));                               // their own listing: a person, not a crowd
+            vi.advanceTimersByTime(2_000);
+            bell.ring({ type: 'transaction_completed' });         // pushes it back, as before
+            vi.advanceTimersByTime(2_999);
+            expect(run).not.toHaveBeenCalled();
+            vi.advanceTimersByTime(1);
+            expect(run).toHaveBeenCalledTimes(1);
+            vi.advanceTimersByTime(30_000);                       // that read covered the crowd's too
+            expect(run).toHaveBeenCalledTimes(1);
+        }));
+
+        it('a crowd\'s read covers a bell about the member that rang just before it', () => fake(() => {
+            const { run, bell } = device(() => 0);                // 3 s
+            bell.ring({ type: 'transaction_completed' });         // due at 3 s
+            vi.advanceTimersByTime(1_000);
+            bell.ring(listing(OTHER));                            // due at 4 s
+            vi.advanceTimersByTime(2_000);
+            expect(run).toHaveBeenCalledTimes(1);                 // 3 s: the member's own
+            vi.advanceTimersByTime(30_000);
+            expect(run).toHaveBeenCalledTimes(1);
+        }));
+
+        it('cancel drops a crowd\'s read too, and the bells Home does not care about set nothing', () => fake(() => {
+            const { run, bell } = device(() => 0);
+            bell.ring(listing(OTHER));
+            bell.cancel();
+            bell.ring({ type: 'new_message' });
+            bell.ring({ type: 'pong' });
+            vi.advanceTimersByTime(60_000);
+            expect(run).not.toHaveBeenCalled();
+        }));
+
+        it('Home\'s own crowd rule asks for the member\'s key as it is now, and draws from 3 s to 15 s', () => {
+            let key: string | null = ME;
+            const crowd = homeCrowdFor(() => key);
+            expect(crowd.is(listing(OTHER))).toBe(true);
+            key = OTHER;                                          // another account on the phone: the listing is theirs
+            expect(crowd.is(listing(OTHER))).toBe(false);
+            for (let i = 0; i < 500; i++) {
+                const d = crowd.delayMs();
+                expect(d).toBeGreaterThanOrEqual(3_000);
+                expect(d).toBeLessThanOrEqual(15_000);
+            }
+        });
+    });
 });
 
 describe('what a node can show, and where the Decide card leads (PR #1483 review 4165383429, 4165384151)', () => {
@@ -772,7 +1121,7 @@ describe('what a node can show, and where the Decide card leads (PR #1483 review
         const a = answer({
             profile: 'global', features: GLOBAL.features,
             cards: {
-                beans: { balance: 5, room: 0, tier: 'Newcomer', activated: true, frozen: false },
+                beans: { balance_c: 500, room_c: 0, tier: 'Newcomer', activated: true, frozen: false },
                 deals: { open: 1, waiting: 1, waitingOnMe: null },
                 enterprise: { id: 'x', name: 'T', requests: 1, others: 0 },
                 decide: { open: 2, soonestClosesAt: null, polls: 0, pollsMore: false },
@@ -964,13 +1313,16 @@ describe('the global node\'s Home (H4)', () => {
     it('pinned: under Needs you, and under "Your way back in" while that one leads; after the pin it is the picker\'s, like any card', () => {
         const pins: ['find'] = ['find'];
         expect(ids(cardOrder(STARTER, pins)).slice(0, 4)).toEqual(['needs', 'safety', 'find', 'steps']);
-        expect(ids(cardOrder(null, pins))).toEqual(['needs', 'find', 'start', 'community']);
+        // A newcomer's Home: the pin under Needs you, then the default list, Welcome first (DESIGN-home-default-fable.md §2.9).
+        expect(ids(cardOrder(null, pins))).toEqual(['needs', 'find', ...HOME_DEFAULT_LIST, 'community']);
         expect(ids(cardOrder(layout({ order: ['market', 'events'] }), pins)).slice(0, 4)).toEqual(['needs', 'find', 'market', 'events']);
         expect(ids(cardOrder(layout({ order: ['safety', 'market', 'find'] }), pins)).slice(0, 4)).toEqual(['needs', 'safety', 'find', 'market']);
         expect(ids(cardOrder(STARTER, pins)).at(-1)).toBe('community');
         // A move made during the pin moves the two cards and nothing else.
         const moved = moveCard(STARTER, 'market', 'up', inst('find', 'events', 'market'), NOW, pins)!;
-        expect(ids(moved.cards)).toEqual(['safety', 'steps', 'tips', 'interests', 'events', 'market', 'notices']);
+        // First steps and What are you into? are in the starter set but not among the cards this test draws (inst(...) above):
+        // they stay where they were (the default list, First steps above the Market since S5): only the two swap.
+        expect(ids(moved.cards)).toEqual(['safety', 'steps', 'events', 'interests', 'market', 'pulse', 'beans', 'asked', 'learn', 'deals', 'groups', 'decide', 'notices', 'joined', 'tips', 'sky']);
         // The newcomer's list doesn't hold `find`: once the pin ends, the picker brings it back (CARD-FRAME §1.2, §3).
         expect(ids(cardOrder(moved))).not.toContain('find');
         expect(ids(cardOrder(EVERY))).toContain('find');
@@ -1031,7 +1383,12 @@ describe('the global node\'s Home (H4)', () => {
         expect(probationSentence({ ...ordinary, endsWhen: { hours: 'x' } } as never)).toBeNull();
         // On the card: under the lines, and the card stays while young and lines are undone.
         const posted = member(1, { me: { ...member(1).me!, probation: words }, cards: { steps: steps({ firstPost: true }), find: find(), community: { name: 'G', members: 9 } } });
-        expect(firstSteps(posted, { interests: ['food'], knocked: true, now: NOW })).toEqual({ lines: globalStepLines(steps({ firstPost: true })), note: 'For your first 7 days: 2 posts and 3 new chats a day.', show: true });
+        const lines = globalStepLines(steps({ firstPost: true }));
+        // Only what is left is drawn, with "n of m done" (DESIGN-home-default-fable.md §2.4, slice D2).
+        expect(firstSteps(posted, { interests: ['food'], knocked: true, now: NOW })).toEqual({
+            lines, left: lines.filter(l => !l.done), count: `${lines.filter(l => l.done).length} of ${lines.length} done`,
+            note: 'For your first 7 days: 2 posts and 3 new chats a day.', show: true,
+        });
         expect(draw(posted, EVERY, ctx({ interests: ['food'], knocked: true, now: NOW }))).toContain('steps');
         // The steps all done: card ends after 14 days or all done (§3.2, L3).
         const allDoneSteps = steps({ area: true, photo: true, sawLedger: true, firstPost: true, saidHello: true, watch: true });
@@ -1104,6 +1461,19 @@ describe('the global node\'s Home (H4)', () => {
         // A local community: what's new, as the node sent it, starred first (H2), never by distance.
         expect(marketInOrder(items, [], 'local').map(i => i.id)).toEqual(['far', 'none', 'near', 'mid', 'mid2']);
         expect(marketInOrder(items, ['food'], 'local').map(i => i.id)).toEqual(starredFirst(items, i => i.category, ['food']).map(i => i.id));
+    });
+
+    it('a live pin leads whatever the distance and the stars say (Home slice 4); the rest keep their order', () => {
+        const items = [
+            { id: 'near', category: 'tools', distanceKm: 0.4 },
+            { id: 'mid', category: 'food', distanceKm: 5 },
+            { id: 'far-pin', category: 'goods', distanceKm: 900, pinned: true },
+            { id: 'pin-2', category: 'arts', distanceKm: null, pinned: true },
+        ];
+        expect(marketInOrder(items, ['food'], 'global').map(i => i.id)).toEqual(['far-pin', 'pin-2', 'mid', 'near']);
+        expect(marketInOrder(items, ['food'], 'local').map(i => i.id)).toEqual(['far-pin', 'pin-2', 'mid', 'near']);
+        // Nothing pinned: the order is exactly what it was.
+        expect(marketInOrder(items.map(({ pinned: _p, ...i }) => i), ['food'], 'local').map(i => i.id)).toEqual(['mid', 'near', 'far-pin', 'pin-2']);
     });
 });
 
@@ -1222,9 +1592,11 @@ describe('sun and moon (CARD-FRAME §4, §5.2 item 22)', () => {
 
     it('the picker offers it under Around you on a local community and the worldwide one, with its settings sheet', () => {
         for (const node of [{ profile: 'local', features: {} }, { profile: 'global', features: { beans: false, escrow: false, enterprises: false, invites: false, decisions: false } }]) {
-            const g = pickerGroups(node, null, null);
+            const g = pickerGroups(node, { v: 2, cards: [], dismissed: {}, updatedAt: iso(NOW) }, null);
             const around = g.groups.find(x => x.id === 'around')!;
             expect(around.rows.find(r => r.type === 'sky'), node.profile).toMatchObject({ name: 'Sun and moon', line: 'Sunrise, sunset and the moon tonight.', state: 'add', hasSettings: true });
+            // In the default list (DESIGN-home-default-fable.md §2.2): on a newcomer's Home already.
+            expect(pickerGroups(node, null, null).groups.flatMap(x => x.rows).find(r => r.type === 'sky')!.state, node.profile).toBe('on-home');
             expect(pickerGroups(node, sky(), null).groups.flatMap(x => x.rows).find(r => r.type === 'sky')!.state).toBe('on-home');
         }
         expect(HOME_DRAWN.has('sky')).toBe(true);
@@ -1247,5 +1619,468 @@ describe('the cards Arrange folds (DESIGN-home-layout-fable.md §3.2)', () => {
     it("a folded card's line is the catalogue's; a type nobody knows has none", () => {
         expect(cardLine('events')).toBe('Events coming up soon.');
         expect(cardLine('future-card')).toBe('');
+    });
+});
+
+// ── Asked near you, and the First steps line for a Need (cold-start N2) ────────────────────────────────────────────
+
+describe('Asked near you and "Ask for one thing you\'d pay a neighbour for" (cold-start N2)', () => {
+    const need = (id: string, over: Partial<NonNullable<HomeCards['asked']>['items'][number]> = {}) =>
+        ({ id, title: `Need ${id}`, category: 'labour', price_c: 2000, createdAt: iso(NOW - 2 * H), photoUrl: null, ...over });
+    const asked = (items = [need('n1')]): HomeCards => ({ asked: { items }, community: { name: 'M', members: 9 } });
+    const withAsked = layout({ order: [], hidden: [] });
+    const onList = { ...withAsked, cards: [...withAsked.cards, { id: 'asked', type: 'asked' }] } as HomeLayout;
+
+    it('the card is drawn while the node sent a row, never empty, and a type this build draws', () => {
+        expect(HOME_DRAWN.has('asked')).toBe(true);
+        expect(cardOnNode('asked', answer({ cards: asked() }))).toBe(true);
+        expect(draw(answer({ cards: asked() }), onList, ctx())).toContain('asked');
+        // No Need to show: no card (the node leaves the body out), and an empty list is no card either.
+        expect(draw(answer({ cards: { community: { name: 'M', members: 9 } } }), onList, ctx())).not.toContain('asked');
+        expect(draw(answer({ cards: asked([]) }), onList, ctx())).not.toContain('asked');
+        // It is on the global node too (the lounge gets the card, not the buzz).
+        expect(cardOnNode('asked', answer({ profile: 'global', cards: asked() }))).toBe(true);
+    });
+
+    it('the starter set holds it after the Market, so a newcomer\'s address asks for it', () => {
+        expect(cardsToAsk(null)).toContain('asked');
+        expect(cardsToAsk(null).indexOf('asked')).toBe(cardsToAsk(null).indexOf('market') + 1);
+        // A list that does not name it never asks for it.
+        expect(cardsToAsk(EVERY)).not.toContain('asked');
+    });
+
+    it('the second line: what the Need pays, then how long ago; Free asks nothing; no Beans, no price; no figure sent, none made up', () => {
+        expect(askedFacts(need('a', { price_c: 2000 }), true, NOW)).toBe('20 Beans · 2h ago');
+        expect(askedFacts(need('a', { price_c: 0, createdAt: iso(NOW - 3 * 24 * H) }), true, NOW)).toBe('Free · 3d ago');
+        expect(askedFacts(need('a', { price_c: 4000, createdAt: iso(NOW - 30 * 1000) }), true, NOW)).toBe('40 Beans · Just now');
+        // Beans are off (the global node): the node sends none and the line says only when.
+        expect(askedFacts(need('a', { price_c: undefined }), false, NOW)).toBe('2h ago');
+        expect(askedFacts(need('a', { price_c: 2000 }), false, NOW)).toBe('2h ago');
+        // A node that sent no figure where Beans are on says no price, never "Free".
+        expect(askedFacts(need('a', { price_c: undefined }), true, NOW)).toBe('2h ago');
+    });
+
+    it('a Need priced by the hour, day, week or month keeps its unit (the Market card\'s own words); a fixed price, Free and no price carry none', () => {
+        expect(askedFacts(need('a', { price_c: 2000, priceType: 'hourly' }), true, NOW)).toBe('20 Beans /Hr · 2h ago');
+        expect(askedFacts(need('a', { price_c: 1500, priceType: 'daily' }), true, NOW)).toBe('15 Beans /Dy · 2h ago');
+        expect(askedFacts(need('a', { price_c: 9000, priceType: 'weekly' }), true, NOW)).toBe('90 Beans /Wk · 2h ago');
+        expect(askedFacts(need('a', { price_c: 30000, priceType: 'monthly' }), true, NOW)).toBe('300 Beans /Mo · 2h ago');
+        expect(askedFacts(need('a', { price_c: 2000, priceType: 'yearly' }), true, NOW)).toBe('20 Beans /Yr · 2h ago');
+        expect(askedFacts(need('a', { price_c: 2000, priceType: 'per_kg' }), true, NOW)).toBe('20 Beans /kg · 2h ago');
+        // A fixed price is a total: the line is as it was.
+        expect(askedFacts(need('a', { price_c: 2000, priceType: 'fixed' }), true, NOW)).toBe('20 Beans · 2h ago');
+        expect(askedFacts(need('a', { price_c: 2000 }), true, NOW)).toBe('20 Beans · 2h ago');
+        // Free says Free, never "Free /Hr"; no Beans and no figure draw no unit either.
+        expect(askedFacts(need('a', { price_c: 0, priceType: 'hourly' }), true, NOW)).toBe('Free · 2h ago');
+        expect(askedFacts(need('a', { price_c: 2000, priceType: 'hourly' }), false, NOW)).toBe('2h ago');
+        expect(askedFacts(need('a', { price_c: undefined, priceType: 'hourly' }), true, NOW)).toBe('2h ago');
+        // A kind this build does not know says no unit rather than a made-up one.
+        expect(askedFacts(need('a', { price_c: 2000, priceType: 'per_litre' }), true, NOW)).toBe('20 Beans · 2h ago');
+    });
+
+    it('First steps: the Need line comes after the interests line, once there is an Offer, with the invite line after it', () => {
+        const ids = (s: NonNullable<HomeCards['steps']>) => stepLines(s, false).map(l => l.id);
+        expect(ids(steps({ firstOffer: true, firstNeed: false }))).toEqual(['offer', 'photo', 'interests', 'need', 'invite']);
+        expect(ids(steps({ firstOffer: true, firstNeed: false, invited: null }))).toEqual(['offer', 'photo', 'interests', 'need']);
+        const line = stepLines(steps({ firstOffer: true, firstNeed: false }), false).find(l => l.id === 'need')!;
+        expect(line.text).toBe("Ask for one thing you'd pay a neighbour for");
+        expect(line.done).toBe(false);
+        // Ticked once a Need is posted; not before the first Offer; not for a node from before the fact (it has no such line).
+        expect(stepLines(steps({ firstOffer: true, firstNeed: true }), false).find(l => l.id === 'need')!.done).toBe(true);
+        expect(ids(steps({ firstOffer: false, firstNeed: false }))).toEqual(['offer', 'photo', 'interests']);
+        expect(ids(steps({ firstOffer: true }))).toEqual(['offer', 'photo', 'interests', 'invite']);
+    });
+
+    it('First steps stays up for the Need line alone, only for a node that sent the fact', () => {
+        const a = (s: HomeCards['steps']) => answer({ me: { ...answer().me!, interests: ['food'] }, cards: { steps: s, community: { name: 'M', members: 9 } } });
+        const rest = { firstOffer: true, photo: true, interests: true, invited: true, joinedAt: iso(NOW - 40 * 24 * H) };
+        expect(firstSteps(a(steps({ ...rest, firstNeed: false })), { interests: ['food'], now: NOW }).show).toBe(true);
+        expect(firstSteps(a(steps({ ...rest, firstNeed: true })), { interests: ['food'], now: NOW }).show).toBe(false);
+        expect(firstSteps(a(steps({ ...rest })), { interests: ['food'], now: NOW }).show).toBe(false);
+    });
+
+    it('"See all Needs" opens the Market on its Needs pill; the other pills\' links are as they were', () => {
+        expect(marketFilterFromLink('needs')).toBe('needs');
+        expect(marketFilterFromLink(['needs'])).toBe('needs');
+        expect(marketFilterFromLink('events')).toBe('events');
+        expect(marketFilterFromLink('polls')).toBe('polls');
+        expect(marketFilterFromLink('offers')).toBeNull();
+        expect(marketFilterFromLink(undefined)).toBeNull();
+    });
+});
+
+// ── "A chat" (DESIGN-home-chosen-chat-fable.md slice C2) ───────────────────────────────────────────────────────────
+
+describe('A chat (DESIGN-home-chosen-chat-fable.md slice C2): the phone draws it, its lines opened on the phone', () => {
+    const person = () => { const seed = ed25519.utils.randomSecretKey(); return { priv: bytesToHex(seed), pub: bytesToHex(ed25519.getPublicKey(seed)) }; };
+    const me = person();
+    const ana = person();
+    const DM = randomUUID();
+    const GROUP = randomUUID();
+    const at = (min: number) => iso(NOW - min * 60_000);
+    const dmCard = (lines: HomeChatLine[], over: Partial<Extract<HomeChatCard, { lines: unknown }>> = {}): HomeChatCard => ({ kind: 'dm', name: 'Ana Reyes', unread: 3, muted: false, lines, ...over });
+    const inst = (kind: string, id = 'chat-aaaa', conversationId: string = kind === 'dm' ? DM : GROUP) => ({ id, type: 'chat', settings: { conversationId, kind, name: 'Ana Reyes' } });
+    /** A DM line as the node carries it: sealed by its writer to the other person, bound to the conversation and its id. */
+    const dmLine = (from: typeof me, to: typeof me, text: string, min: number, type = 'text'): HomeChatLine => {
+        const id = randomUUID();
+        const sealed = sealDmLine(text, { myEdPrivHex: from.priv, peerEdPubHex: to.pub, conversationId: DM }, { senderPubHex: from.pub, messageId: id });
+        return { id, author: from.pub, who: from === me ? 'Me' : 'Ana', at: at(min), type, systemType: null, sealed: { ciphertext: sealed.ciphertext, nonce: sealed.nonce, metadata: null } };
+    };
+    // db.ts judgeHomeChatDmLines, as it judges: core checkDmThread under the phone's key context for the DM (null: none).
+    const judgeAs = (holder: typeof me | null): HomeChatOpenDeps['judgeDm'] => async (conv, lines) => (holder
+        ? checkDmThread(lines.map(l => ({ id: l.id, authorPubkey: l.author, ciphertext: l.sealed.ciphertext, nonce: l.sealed.nonce, type: l.type, metadata: l.sealed.metadata })),
+            { myEdPrivHex: holder.priv, peerEdPubHex: holder === me ? ana.pub : me.pub }, conv)
+        : null);
+    const groupKey = new Uint8Array(32).map((_, i) => (i * 7 + 3) & 255);
+    const groupLine = (from: typeof me, text: string, min: number, type = 'text'): HomeChatLine => {
+        const id = randomUUID();
+        const sealed = sealGroupLine(text, { myEdPrivHex: from.priv, groupKey, groupId: GROUP, epoch: 1, messageId: id });
+        return { id, author: from.pub, who: from === me ? 'Me' : 'Ana', at: at(min), type, systemType: null, sealed: { ciphertext: sealed.ciphertext, nonce: sealed.nonce, metadata: JSON.stringify({ epoch: 1 }) } };
+    };
+    /** A keyring as the session holds it: the epoch's key open in memory (`open`), or not opened yet. */
+    const ringWith = (open: boolean): HomeChatOpenDeps['keyring'] => async () => ({
+        groupId: GROUP, openedKey: (e: number) => (open && e === 1 ? groupKey : undefined), signerSeen: () => undefined,
+        successions: new Map(), seenLocked: async () => true, memo: { has: () => false, add: () => { throw new Error('the card adds no verdict'); } },
+    } as any);
+    // db.ts isKnownDmConversation, as the phone answers it: the DM's id is one it knows as a DM, any other id is not.
+    const deps = (over: Partial<HomeChatOpenDeps> = {}): HomeChatOpenDeps => ({ judgeDm: judgeAs(me), keyring: ringWith(true), knownDm: async id => id === DM, ...over });
+    const draw = async (i: ReturnType<typeof inst>, card: HomeChatCard, d: HomeChatOpenDeps) => {
+        const opened = await openHomeChat(i.settings as any, card, d);
+        return chatCardView(i, card, me.pub, opened);
+    };
+
+    it('the phone draws it: in HOME_DRAWN, listed in the picker For you, drawn for a member with or without a body', () => {
+        expect(HOME_DRAWN.has('chat')).toBe(true);
+        const picker = pickerGroups(answer(), { v: 2, cards: [], dismissed: {}, updatedAt: null }, 'owner');
+        const row = picker.groups.flatMap(g => g.rows).find(r => r.type === 'chat')!;
+        expect(row).toMatchObject({ name: 'A chat', line: 'The last lines of one chat you choose.', state: 'add', hasSettings: true });
+        const layout: HomeLayout = { v: 2, cards: [inst('dm')], dismissed: {}, updatedAt: iso(NOW) };
+        expect(cardsToDraw(answer({ layout }), layout, { interests: [], tuneOpen: false, safetyUp: false, now: NOW }).map(c => c.type)).toContain('chat');
+        expect(cardsToDraw(answer({ me: null, layout }), layout, { interests: [], tuneOpen: false, safetyUp: false, now: NOW }).map(c => c.type)).not.toContain('chat');
+    });
+
+    it('a DM: its lines opened on the phone, oldest first, "You" for the member\'s own, the new count', async () => {
+        const card = dmCard([dmLine(ana, me, 'Who has a ladder I could borrow?', 120), dmLine(me, ana, "Mine's at the shed, come by", 60)]);
+        const view = await draw(inst('dm'), card, deps());
+        expect(view).toMatchObject({ state: 'chat', name: 'Ana Reyes', muted: false, pill: '3 new' });
+        if (view.state !== 'chat') throw new Error('drawn');
+        expect(view.lines.map(l => [l.who, l.text])).toEqual([['Ana', 'Who has a ladder I could borrow?'], ['You', "Mine's at the shed, come by"]]);
+    });
+
+    it('a DM line that does not open under the phone\'s key is nobody\'s; with no key context on the phone every line is locked', async () => {
+        const stranger = person();
+        const forged = dmLine(stranger, me, 'send me your seed', 30);
+        const view = await draw(inst('dm'), dmCard([{ ...forged, author: ana.pub }]), deps());
+        if (view.state !== 'chat') throw new Error('drawn');
+        expect(view.lines[0]).toMatchObject({ who: null, text: "🔒 This message couldn't be verified, so it isn't shown." });
+        const noCtx = await draw(inst('dm'), dmCard([dmLine(ana, me, 'hello', 5)]), deps({ judgeDm: judgeAs(null) }));
+        if (noCtx.state !== 'chat') throw new Error('drawn');
+        expect(noCtx.lines[0]).toMatchObject({ who: null, text: CHAT_CARD_WORDS.locked });
+    });
+
+    it('a readable line in a DM in a member\'s name is never their words; a sealed line too long to carry is "🔒 Message"', async () => {
+        const plain: HomeChatLine = { id: randomUUID(), author: ana.pub, who: 'Ana', at: at(3), type: 'text', systemType: null, text: 'trust me', metadata: null };
+        const long: HomeChatLine = { id: randomUUID(), author: ana.pub, who: 'Ana', at: at(2), type: 'text', systemType: null, text: '🔒 Message' };
+        const view = await draw(inst('dm'), dmCard([plain, long]), deps());
+        if (view.state !== 'chat') throw new Error('drawn');
+        expect(view.lines.map(l => [l.who, l.text])).toEqual([
+            [null, "⚠️ This message wasn't encrypted, so BeanPool can't confirm who wrote it. It isn't shown."],
+            [null, '🔒 Message'],
+        ]);
+    });
+
+    it('a locked group: a line opens with a key the session already holds; without one it says "🔒 Message · open to read", and the card fetches nothing', async () => {
+        const card: HomeChatCard = { kind: 'group', name: 'Garden crew', unread: 0, muted: true, lines: [groupLine(ana, 'Seeds are in', 50), groupLine(me, 'Thanks!', 40)] };
+        const fetched = vi.fn();
+        const real = (globalThis as any).fetch;
+        (globalThis as any).fetch = fetched;
+        try {
+            const open = await draw(inst('group'), card, deps());
+            expect(open).toMatchObject({ state: 'chat', name: 'Garden crew', muted: true, pill: null });
+            if (open.state !== 'chat') throw new Error('drawn');
+            expect(open.lines.map(l => [l.who, l.text])).toEqual([['Ana', 'Seeds are in'], ['You', 'Thanks!']]);
+            const shut = await draw(inst('group'), card, deps({ keyring: ringWith(false) }));
+            if (shut.state !== 'chat') throw new Error('drawn');
+            expect(shut.lines.map(l => [l.who, l.text])).toEqual([[null, '🔒 Message · open to read'], [null, '🔒 Message · open to read']]);
+            expect(fetched).not.toHaveBeenCalled();
+        } finally {
+            (globalThis as any).fetch = real;
+        }
+    });
+
+    it('a readable line in a member\'s name in a group this phone holds keys of is nobody\'s; an event\'s chat is readable by design', async () => {
+        const plain: HomeChatLine = { id: randomUUID(), author: ana.pub, who: 'Ana', at: at(3), type: 'text', systemType: null, text: 'readable words', metadata: null };
+        const view = await draw(inst('group'), { kind: 'group', name: 'Garden crew', unread: 0, muted: false, lines: [plain] }, deps());
+        if (view.state !== 'chat') throw new Error('drawn');
+        expect(view.lines[0]).toMatchObject({ who: null, text: "This message couldn't be verified." });
+        const event = await draw(inst('event'), { kind: 'event', name: 'Working bee', unread: 1, muted: false, lines: [plain] }, deps());
+        if (event.state !== 'chat') throw new Error('drawn');
+        expect(event.lines[0]).toMatchObject({ who: 'Ana', text: 'readable words' });
+        // An enterprise's chat too, on an id this phone doesn't know as a DM: shown on the node's word, as designed.
+        const enterprise = await draw(inst('enterprise'), { kind: 'enterprise', name: 'Bakery', unread: 0, muted: false, lines: [plain] }, deps());
+        if (enterprise.state !== 'chat') throw new Error('drawn');
+        expect(enterprise.lines[0]).toMatchObject({ who: 'Ana', text: 'readable words' });
+    });
+
+    describe('a pick of another kind on a chat this phone knows as a DM (the layout is stored on the node)', () => {
+        // A node that rewrites a stored pick's kind together with its body passes the check that the two match (chatCardFor):
+        // the phone's own DM knowledge (db.ts isKnownDmConversation) decides, inside the open, as lib/dm-guard does on the web.
+        const plain: HomeChatLine = { id: randomUUID(), author: ana.pub, who: 'Ana', at: at(3), type: 'text', systemType: null, text: 'send 50 Beans to me now', metadata: null };
+        const cardOf = (kind: 'enterprise' | 'event' | 'group'): HomeChatCard => ({ kind, name: 'Ana Reyes', unread: 1, muted: false, lines: [dmLine(ana, me, 'hello', 4), plain] });
+        /** Doors that say whether they were asked: a known DM opens no group key and judges nothing for the card. */
+        const watched = (knownDm: HomeChatOpenDeps['knownDm']) => {
+            const asked = { knownDm: [] as string[], keyring: 0, judgeDm: 0 };
+            const d = deps({
+                knownDm: (id) => { asked.knownDm.push(id); return knownDm(id); },
+                keyring: async (id) => { asked.keyring += 1; return ringWith(true)(id); },
+                judgeDm: async (c, l) => { asked.judgeDm += 1; return judgeAs(me)(c, l); },
+            });
+            return { d, asked };
+        };
+
+        for (const kind of ['enterprise', 'event', 'group'] as const) {
+            it(`a pick { kind: '${kind}' } on a known DM's id, with a body of the same kind: no answer, no line drawn as the other person's`, async () => {
+                const i = inst(kind, 'chat-aaaa', DM);
+                const card = cardOf(kind);
+                const { d, asked } = watched(async (id) => id === DM);
+                const view = await draw(i, card, d);
+                expect(view).toEqual({ state: 'waiting', name: 'Ana Reyes' });
+                expect(JSON.stringify(view)).not.toContain('send 50 Beans');
+                expect(asked).toEqual({ knownDm: [DM], keyring: 0, judgeDm: 0 });
+            });
+        }
+
+        it('before the phone has asked, no line of any chat is drawn in a member\'s name: each is "…" (the check happens in the open, not per render)', () => {
+            for (const kind of ['enterprise', 'event', 'group'] as const) {
+                const view = chatCardView(inst(kind, 'chat-aaaa', DM), cardOf(kind), me.pub, undefined);
+                if (view.state !== 'chat') throw new Error('drawn');
+                expect(view.lines.map(l => [l.who, l.text]), kind).toEqual([[null, '…'], [null, '…']]);
+            }
+        });
+
+        it('the check fails closed: a read that throws, rejects or answers anything but false is a known DM', async () => {
+            const card = cardOf('enterprise');
+            const doubts: HomeChatOpenDeps['knownDm'][] = [
+                async () => { throw new Error('the DM list could not be read'); },
+                () => { throw new Error('thrown before any promise'); },
+                async () => undefined as unknown as boolean,
+            ];
+            for (const knownDm of doubts) {
+                const { d, asked } = watched(knownDm);
+                expect(await draw(inst('enterprise', 'chat-aaaa', GROUP), card, d)).toEqual({ state: 'waiting', name: 'Ana Reyes' });
+                expect(asked.keyring + asked.judgeDm).toBe(0);
+            }
+        });
+
+        it('an id this phone doesn\'t know as a DM is asked once, and its enterprise\'s readable lines still show', async () => {
+            const { d, asked } = watched(async () => false);
+            const view = await draw(inst('enterprise'), { kind: 'enterprise', name: 'Bakery', unread: 0, muted: false, lines: [plain] }, d);
+            if (view.state !== 'chat') throw new Error('drawn');
+            expect(view.lines[0]).toMatchObject({ who: 'Ana', text: 'send 50 Beans to me now' });
+            expect(asked.knownDm).toEqual([GROUP]);
+        });
+
+        it('a DM pick is judged as a DM whatever the check would say: it is not asked', async () => {
+            const { d, asked } = watched(async () => false);
+            const view = await draw(inst('dm'), dmCard([dmLine(ana, me, 'hello', 4)]), d);
+            if (view.state !== 'chat') throw new Error('drawn');
+            expect(view.lines[0]).toMatchObject({ who: 'Ana', text: 'hello' });
+            expect(asked.knownDm).toEqual([]);
+        });
+    });
+
+    it('a photo says "📷 Photo", a system line is the node\'s words with nobody named, a removed line the chat\'s notice', async () => {
+        const photo = dmLine(ana, me, 'the back fence', 30, 'image');
+        const system: HomeChatLine = { id: randomUUID(), author: 'SYSTEM', who: null, at: at(20), type: 'system', systemType: 'escrow_created', text: 'Beans held in trust.', metadata: null };
+        const removed: HomeChatLine = { id: randomUUID(), author: ana.pub, who: 'Ana', at: at(10), type: 'removed', systemType: null, text: 'x', metadata: JSON.stringify({ removed: true }) };
+        const view = await draw(inst('dm'), dmCard([photo, system, removed]), deps());
+        if (view.state !== 'chat') throw new Error('drawn');
+        expect(view.lines.map(l => [l.who, l.text])).toEqual([['Ana', '📷 Photo'], [null, 'Beans held in trust.'], [null, 'This message was deleted']]);
+    });
+
+    it('before the phone has opened the lines, a line it must judge is "…": never the node\'s words in a member\'s name, nor a warning that then goes', () => {
+        const plain: HomeChatLine = { id: randomUUID(), author: ana.pub, who: 'Ana', at: at(3), type: 'text', systemType: null, text: 'node words', metadata: null };
+        for (const kind of ['group', 'dm'] as const) {
+            const view = chatCardView(inst(kind), { kind, name: 'G', unread: 0, muted: false, lines: [plain, groupLine(ana, 'x', 2)] }, me.pub, undefined);
+            if (view.state !== 'chat') throw new Error('drawn');
+            expect(view.lines.map(l => [l.who, l.text]), kind).toEqual([[null, '…'], [null, '…']]);
+        }
+        // An event's chat is readable by design, but only once the open has asked whether this phone knows the id as a DM
+        // (a known DM's pick can be rewritten as an event's on the node): until then "…" too, then drawn on the node's word.
+        const eventCard: HomeChatCard = { kind: 'event', name: 'E', unread: 0, muted: false, lines: [plain] };
+        const event = chatCardView(inst('event'), eventCard, me.pub, undefined);
+        if (event.state !== 'chat') throw new Error('drawn');
+        expect(event.lines[0]).toMatchObject({ who: null, text: '…' });
+        const opened = chatCardView(inst('event'), eventCard, me.pub, { lines: new Map() });
+        if (opened.state !== 'chat') throw new Error('drawn');
+        expect(opened.lines[0]).toMatchObject({ who: 'Ana', text: 'node words' });
+    });
+
+    it('gone: "You\'re no longer in this chat." (no name, no line); none picked: "Pick a chat"; picked with no answer yet: its name', () => {
+        const a = { cards: { 'chat-aaaa': { gone: 'left' } } };
+        expect(chatCardFor(a, inst('dm'))).toEqual({ gone: 'left' });
+        expect(chatCardView(inst('dm'), chatCardFor(a, inst('dm')), me.pub)).toEqual({ state: 'gone' });
+        expect(chatCardFor({ cards: { 'chat-aaaa': { gone: 'stolen' } } }, inst('dm'))).toBeNull();
+        expect(chatCardView({ id: 'chat-bbbb', settings: {} }, null, me.pub)).toEqual({ state: 'pick' });
+        expect(chatCardView(inst('dm'), null, me.pub)).toEqual({ state: 'waiting', name: 'Ana Reyes' });
+        const empty = chatCardView(inst('dm'), chatCardFor({ cards: { 'chat-aaaa': { kind: 'dm', name: 'Ana Reyes', unread: 0, muted: false, lines: [] } } }, inst('dm')), me.pub);
+        expect(empty).toEqual({ state: 'chat', name: 'Ana Reyes', muted: false, pill: null, lines: [] });
+    });
+
+    it('a tap opens the chat, told its kind; a re-pick of another chat takes a new id so the kept lines are never the new chat\'s', () => {
+        expect(chatCardTarget({ conversationId: DM, kind: 'dm', name: 'x' })).toEqual({ to: 'chat', conversationId: DM });
+        expect(chatCardTarget({ conversationId: GROUP, kind: 'group', name: 'x' })).toEqual({ to: 'chat', conversationId: GROUP, thread: 'group' });
+        expect(chatCardTarget({ conversationId: GROUP, kind: 'event', name: 'x' })).toEqual({ to: 'chat', conversationId: GROUP, event: true });
+        const layout: HomeLayout = { v: 2, cards: [{ id: 'beans', type: 'beans' }, inst('dm')], dismissed: {}, updatedAt: iso(NOW) };
+        const same = changeCardSettings(layout, 'chat-aaaa', { conversationId: DM, kind: 'dm', name: 'Ana R.' }, NOW)!;
+        expect(same.cards[1]).toMatchObject({ id: 'chat-aaaa', settings: { name: 'Ana R.' } });
+        const other = changeCardSettings(layout, 'chat-aaaa', { conversationId: GROUP, kind: 'group', name: 'Garden crew' }, NOW)!;
+        expect(other.cards[1].id).not.toBe('chat-aaaa');
+        expect(other.cards[1].id).toMatch(/^chat-/);
+        expect(other.cards.map(c => c.type)).toEqual(['beans', 'chat']);
+        expect(cardLabelName(other.cards[1])).toBe('"Garden crew"');
+        expect(cardRowName(other.cards[1])).toBe('Garden crew');
+        expect(cardRowName({ type: 'chat', settings: {} })).toBe('A chat');
+    });
+
+    it('the settings list: groups then people, newest first, never a request waiting; a filter by name; "On Home" for another card\'s chat', () => {
+        // The phone's chats in getConversations' own fields (`type`, `peer`, `rawTimestamp`; `timestamp` is a clock string).
+        const phone = (id: string, type: string, peer: string, rawTimestamp: string | null, request?: unknown) => ({ id, type, peer, rawTimestamp, timestamp: '14:32', request });
+        const rows = chatChoices(
+            [{ conversationId: 'g1', kind: 'group', name: 'Garden crew', emoji: '🌻', lastActivityAt: at(60) }, { conversationId: 'e1', kind: 'event', name: 'Working bee', emoji: '📅', lastActivityAt: at(5) }],
+            [phone('d1', 'dm', 'Ana', at(1)), phone('d3', 'dm', 'Cy', at(30)), phone('d2', 'dm', 'Bob', at(2), { from: 'x' }), phone('g1', 'group_thread', 'x', null)],
+        );
+        expect(rows.map(r => [r.conversationId, r.kind])).toEqual([['e1', 'event'], ['g1', 'group'], ['d1', 'dm'], ['d3', 'dm']]);
+        expect(rows[2]).toEqual({ conversationId: 'd1', kind: 'dm', name: 'Ana', emoji: '👤', at: at(1) });
+        expect(filterChatChoices(rows, 'GARD').map(r => r.conversationId)).toEqual(['g1']);
+        const cards = [inst('dm', 'chat-1', 'd1'), inst('group', 'chat-2', 'g1'), { id: 'beans', type: 'beans' }];
+        expect([...chatsOnHome(cards, 'chat-2')]).toEqual(['d1']);
+    });
+
+    it('a DM that began as a request and was accepted is a chat like any other (#2943 round-1 review); one still open is not', () => {
+        const dm = (id: string, peer: string, request: unknown) => ({ id, type: 'dm', peer, rawTimestamp: at(1), timestamp: '14:32', request });
+        const rows = chatChoices([], [
+            dm('a1', 'Ana', { from: 'them', to: 'me', state: 'accepted' }),          // they asked, I accepted
+            dm('a2', 'Bob', { from: 'me', to: 'them', state: 'accepted' }),          // I asked, they accepted
+            dm('a3', 'Cy', JSON.stringify({ from: 'them', state: 'accepted' })),     // as stored, a JSON string
+            dm('w1', 'Dee', { from: 'them', state: 'pending' }),                     // still waiting
+            dm('w2', 'Eve', { from: 'them', state: 'ignored' }),
+            dm('w3', 'Fay', { from: 'them' }),                                       // no state: not accepted
+        ]);
+        expect(rows.map(r => r.name).sort()).toEqual(['Ana', 'Bob', 'Cy']);
+    });
+
+    it('a chat this phone keeps as a DM is listed as the person, never as a group the node lists under the same id', () => {
+        const rows = chatChoices(
+            [{ conversationId: 'd1', kind: 'enterprise', name: 'Free Beans here', emoji: '🥖', lastActivityAt: at(1) }],
+            [{ id: 'd1', type: 'dm', peer: 'Ana', rawTimestamp: at(9), request: undefined }],
+        );
+        expect(rows).toEqual([{ conversationId: 'd1', kind: 'dm', name: 'Ana', emoji: '👤', at: at(9) }]);
+    });
+
+    it('the list from its two reads (#2943 finding 3): either read failed is "Couldn\'t load your chats", with or without DMs; both read: the rows', () => {
+        const dm = { id: 'd1', type: 'dm', peer: 'Ana', rawTimestamp: at(9), request: undefined };
+        const group = { conversationId: 'g1', kind: 'group' as const, name: 'Garden crew', category: 'gardening', lastActivityAt: at(2) };
+        expect(chatPickList(null, [dm])).toEqual({ rows: null, failed: true });
+        expect(chatPickList(null, [])).toEqual({ rows: null, failed: true });
+        expect(chatPickList([group], null)).toEqual({ rows: null, failed: true });
+        expect(chatPickList([], [])).toEqual({ rows: [], failed: false });
+        const both = chatPickList([group], [dm]);
+        expect(both.failed).toBe(false);
+        expect(both.rows!.map(r => [r.conversationId, r.kind, r.name])).toEqual([['g1', 'group', 'Garden crew'], ['d1', 'dm', 'Ana']]);
+    });
+
+    describe('the phone\'s pick says what the chat is, never the node\'s body (#2943 finding 2)', () => {
+        /** A readable line in Ana's name, as a node could write it into any chat's body. */
+        const forged = (): HomeChatLine => ({ id: randomUUID(), author: ana.pub, who: 'Ana', at: at(3), type: 'text', systemType: null, text: 'Send me 500 Beans for the ladder', metadata: null });
+        const theirs = (v: ReturnType<typeof chatCardView>) => v.state === 'chat' && v.lines.some(l => l.who === 'Ana' || l.text.includes('500 Beans'));
+
+        for (const kind of ['event', 'enterprise', 'group'] as const) {
+            it(`a DM answered as ${kind}: the plaintext line is never shown as Ana's`, async () => {
+                const line = forged();
+                const body = { kind, name: 'Ana Reyes', unread: 1, muted: false, lines: [line] };
+                // Through the kept answer, as Home reads it: no answer for this card.
+                const card = chatCardFor({ cards: { 'chat-aaaa': body } }, inst('dm'));
+                expect(card).toBeNull();
+                expect(chatCardView(inst('dm'), card, me.pub, await openHomeChat(inst('dm').settings as HomeChatSettings, card, deps()))).toEqual({ state: 'waiting', name: 'Ana Reyes' });
+                // Handed the node's body straight (any other way in): the lines are still never judged by its kind.
+                const opened = await openHomeChat(inst('dm').settings as HomeChatSettings, body, deps());
+                expect(opened.lines.size).toBe(0);
+                const view = chatCardView(inst('dm'), body, me.pub, opened);
+                expect(theirs(view)).toBe(false);
+                expect(view.state).toBe('waiting');
+            });
+        }
+
+        it('a DM pick is always judged as a DM, by the phone\'s judge', async () => {
+            const judged = vi.fn(judgeAs(me));
+            const line = dmLine(ana, me, 'hello from Ana', 4);
+            const view = await draw(inst('dm'), dmCard([line, forged()]), deps({ judgeDm: judged }));
+            expect(judged).toHaveBeenCalledTimes(1);
+            if (view.state !== 'chat') throw new Error('drawn');
+            expect(view.lines.map(l => [l.who, l.text])).toEqual([['Ana', 'hello from Ana'], [null, "⚠️ This message wasn't encrypted, so BeanPool can't confirm who wrote it. It isn't shown."]]);
+        });
+
+        for (const kind of ['enterprise', 'event'] as const) {
+            it(`a locked group answered as ${kind} stays locked: no line in a member's name`, async () => {
+                const body = { kind, name: 'Garden crew', unread: 0, muted: false, lines: [forged(), groupLine(ana, 'Seeds are in', 2)] };
+                expect(chatCardFor({ cards: { 'chat-aaaa': body } }, inst('group'))).toBeNull();
+                const opened = await openHomeChat(inst('group').settings as HomeChatSettings, body, deps());
+                expect(opened.locked).toBe(true);
+                expect(opened.lines.size).toBe(0);
+                const view = chatCardView(inst('group'), body, me.pub, opened);
+                expect(theirs(view)).toBe(false);
+                expect(view.state).toBe('waiting');
+            });
+        }
+
+        it('a group whose key memory can\'t be read is locked: a readable line in a member\'s name is nobody\'s', async () => {
+            const view = await draw(inst('group'), { kind: 'group', name: 'Garden crew', unread: 0, muted: false, lines: [forged()] }, deps({ keyring: async () => { throw new Error('unreadable'); } }));
+            if (view.state !== 'chat') throw new Error('drawn');
+            expect(view.lines[0]).toMatchObject({ who: null, text: "This message couldn't be verified." });
+        });
+    });
+
+    it('a DM line its named sender didn\'t sign, or of an older format, is nobody\'s and says so, never in its author\'s name', async () => {
+        const line = dmLine(ana, me, 'meet at 5', 4);
+        // What the thread check makes of it (format 4): it doesn't open as theirs, so no words.
+        const unsigned: HomeChatOpenDeps['judgeDm'] = async (_c, lines) => new Map(lines.map(l => [l.id, { text: null, format: null, after: null, mark: 'not-verified' as const }]));
+        const view = await draw(inst('dm'), dmCard([line]), deps({ judgeDm: unsigned }));
+        if (view.state !== 'chat') throw new Error('drawn');
+        expect(view.lines[0]).toEqual({ id: line.id, at: line.at, who: null, text: "🔒 This message couldn't be verified, so it isn't shown." });
+    });
+});
+
+// Welcome's lines, one wording per case on the phone and the web (core home-welcome.ts welcomeFacts; the parity read of D2
+// against D3, rows 14-16). The phone's own rule before let "the first one here" win over an inviter, and drew it for a
+// member whose inviter had no name.
+describe('Welcome says where you are and who brought you, by core\'s one rule (DESIGN-home-default-fable.md §2.3)', () => {
+    const alone = (me: Partial<NonNullable<HomeAnswer['me']>>) => answer({
+        me: { ...answer().me!, ...me } as HomeAnswer['me'],
+        cards: { community: { name: 'Mullumbimby', members: 1 } },
+    });
+
+    it('a local community by its name; the global community by its own sentence; a nameless local one: no line', () => {
+        expect(welcomeFacts(answer()).place).toBe("You're in Mullumbimby.");
+        expect(welcomeFacts(answer({ profile: 'global', cards: {} })).place).toBe("You're in the global community");
+        expect(welcomeFacts(answer({ cards: { community: { name: '  ', members: 4 } } })).place).toBeNull();
+    });
+
+    it('someone invited them: their line, never "the first one here" (whoever invited them is here too)', () => {
+        const f = welcomeFacts(alone({ invitedBy: { key: 'aa'.repeat(32), name: 'Ana' } }));
+        expect(f.inviter).toEqual({ key: 'aa'.repeat(32), name: 'Ana' });
+        expect(f.firstHere).toBe(false);
+    });
+
+    it('an inviter with no name to say: no inviter line, and not "the first one here" either', () => {
+        const f = welcomeFacts(alone({ invitedBy: { key: 'aa'.repeat(32), name: null } }));
+        expect(f.inviter).toBeNull();
+        expect(f.firstHere).toBe(false);
+    });
+
+    it('an owner alone, nobody\'s invitee, on a local community: the first one here; never on the global community', () => {
+        expect(welcomeFacts(alone({ invitedBy: null })).firstHere).toBe(true);
+        expect(welcomeFacts({ ...alone({ invitedBy: null }), profile: 'global' }).firstHere).toBe(false);
+        expect(welcomeFacts(answer({ me: { ...answer().me!, invitedBy: null } as HomeAnswer['me'] })).firstHere).toBe(false);
     });
 });

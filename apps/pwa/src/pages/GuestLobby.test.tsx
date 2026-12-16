@@ -11,6 +11,7 @@ import { generateIdentity, loadIdentity, savePendingJoin, PENDING_JOIN_TTL_MS, t
 import { resetCapturedAuthReturn } from '../lib/web-join';
 import * as gate from '../lib/visitor-lobby-gate';
 import { resetCommunityInfoOnce } from '../lib/visitor-lobby-gate';
+import { resetOwnCommunityCardOnce } from '../lib/join-names';
 import { memoryIndexedDB } from '../lib/memory-indexeddb';
 import { saveRadiusSettings, clearRadiusSettings } from '../lib/geo';
 import * as sync from '../lib/sync';
@@ -81,6 +82,8 @@ const VISITOR_READS_EXACT = new Set([
     '/api/invite/check', '/api/attest', '/api/marketplace/posts', '/api/federation/reachable-peers', '/api/pricing-guide',
     '/api/pair/poll', '/api/channels/options', '/api/pulse/oauth/config', '/api/node/info',
     '/api/node/identity-epoch', '/api/global/communities', '/api/global/home', '/api/join/knock/status',
+    // A community's public card (front doors S15): its name, for the Join card's heading (join names N1).
+    '/api/community/card',
     // Home in one read: public only with the visitors' view on (HOME_READ_EXACT), as here.
     '/api/home',
 ]);
@@ -95,7 +98,7 @@ const VISITOR_READS_PATTERNS = [
 const visitorMayRead = (path: string) => VISITOR_READS_EXACT.has(path) || VISITOR_READS_PATTERNS.some(re => re.test(path));
 
 const GLOBAL = {
-    memberCount: 3, postCount: 4, transactionCount: 0, commonsBalance: 0, profile: 'global',
+    memberCount: 3, postCount: 4, transactionCount: 0, commonsBalance_c: 0, profile: 'global',
     features: { openJoin: true, guestListingsOnly: true, beans: false },
 };
 const LOCAL = { ...GLOBAL, profile: 'local', features: { openJoin: false, guestListingsOnly: false, beans: true } };
@@ -103,27 +106,31 @@ const LOCAL = { ...GLOBAL, profile: 'local', features: { openJoin: false, guestL
 // The posts as the global node sends them to a guest (G9a guestPost): the person neutralised, the place at the centre
 // of its 0.1° cell, no typed event place and no poll voters.
 const NOW = new Date().toISOString();
+// The Market lists the newest first and breaks a tie by id (core market-order, market order S2), so the four posts are created one
+// minute apart, in the order the lobby's tests read them (offer, need, event, poll); one shared time would put the poll first.
+const MINUTES_AGO = (n: number) => new Date(Date.now() - n * 60_000).toISOString();
 const IN_TWO_DAYS = new Date(Date.now() + 2 * 86_400_000).toISOString();
 const IN_TWO_DAYS_LATER = new Date(Date.now() + 2 * 86_400_000 + 7_200_000).toISOString();
 const person = { authorPublicKey: 'hidden', authorCallsign: '', authorAvatarUrl: null, authorEnergyCycled: 0, authorFoundingNeeded: false };
 const OFFER = {
     id: 'p-offer', type: 'offer', category: 'food', title: 'Sourdough loaves', description: 'Fresh on Saturdays. Happy to swap for eggs.',
-    credits: 0, priceType: 'fixed', status: 'active', active: true, repeatable: false, audienceScope: 'public',
+    price_c: 0, priceType: 'fixed', status: 'active', active: true, repeatable: false, audienceScope: 'public',
     photos: ['/api/marketplace/posts/p-offer/photos/0', '/api/marketplace/posts/p-offer/photos/1'],
     lat: -28.55, lng: 153.55, createdAt: NOW, updatedAt: NOW, ...person,
 };
 const NEED = {
     ...OFFER, id: 'p-need', type: 'need', category: 'tools', title: 'Borrow a ladder', description: 'Two days next week.', photos: [],
-    lat: -28.65, lng: 153.55,
+    lat: -28.65, lng: 153.55, createdAt: MINUTES_AGO(1), updatedAt: MINUTES_AGO(1),
 };
 const EVENT = {
     ...OFFER, id: 'p-event', type: 'event', category: 'events', title: 'Seed swap in the park', description: 'Bring seeds.', photos: [],
     eventStartAt: IN_TWO_DAYS, eventEndAt: IN_TWO_DAYS_LATER, eventState: 'scheduled', goingCount: 4, interestedCount: 2,
+    createdAt: MINUTES_AGO(2), updatedAt: MINUTES_AGO(2),
 };
 const POLL = {
     ...OFFER, id: 'p-poll', type: 'poll', category: 'general', title: 'Market on Sundays?', description: '', photos: [], lat: undefined, lng: undefined,
     pollOptions: [{ id: 'o1', text: 'Yes', votes: 3, percentage: 75 }, { id: 'o2', text: 'No', votes: 1, percentage: 25 }],
-    totalVotes: 4, pollClosesAt: IN_TWO_DAYS,
+    totalVotes: 4, pollClosesAt: IN_TWO_DAYS, createdAt: MINUTES_AGO(3), updatedAt: MINUTES_AGO(3),
 };
 const GUEST_POSTS = [OFFER, NEED, EVENT, POLL];
 
@@ -148,6 +155,10 @@ function homeBody(member: boolean, profile: 'global' | 'local' = 'global') {
     };
 }
 
+/** What the stubbed node answers to GET /api/community/card, and to global's list by host (GET /api/global/communities?host=). */
+let stubbedCard: unknown = {};
+let stubbedListed: unknown[] = [];
+
 function json(status: number, body: unknown): Response {
     return new Response(JSON.stringify(body), { status, headers: { 'Content-Type': 'application/json' } });
 }
@@ -170,6 +181,8 @@ function stubNode(info: unknown, members: Map<string, string> = new Map(), peerN
         try { body = typeof init.body === 'string' ? JSON.parse(init.body) as Sent : undefined; } catch { body = undefined; }
         calls.push({ path, headers: (init.headers ?? {}) as Record<string, string>, method: init.method ?? 'GET', body });
         if (path === '/api/community/info') return json(200, info);
+        if (path === '/api/community/card') return json(200, stubbedCard);
+        if (path === '/api/global/communities') return json(200, { communities: stubbedListed });
         if (path === '/api/community/health') return json(200, health);
         if (path === '/api/marketplace/posts') {
             const id = new URLSearchParams(url.split('?')[1] ?? '').get('id');
@@ -196,6 +209,9 @@ function stubNode(info: unknown, members: Map<string, string> = new Map(), peerN
 }
 
 beforeEach(() => {
+    stubbedCard = {};
+    stubbedListed = [];
+    resetOwnCommunityCardOnce();
     stubMatchMedia();
     vi.stubGlobal('indexedDB', memoryIndexedDB());
     resetCapturedAuthReturn();
@@ -412,7 +428,9 @@ describe('a visitor with no key on the global node', () => {
         expect(within(card).getByTestId('map-preview-title')).toHaveTextContent('Sourdough loaves');
         expect(within(card).getByTestId('map-preview-near')).toHaveTextContent('near here');
         expect(card).not.toHaveTextContent(/0B|Elder|hidden|Anonymous/);
-        fireEvent.click(within(card).getByRole('button', { name: 'View Details' }));
+        // The card is the one door (M1: no View button), named by the listing.
+        expect(within(card).queryByRole('button', { name: /View/ })).toBeNull();
+        fireEvent.click(within(card).getByRole('button', { name: 'Open listing: Sourdough loaves' }));
         expect(await screen.findByTestId('visitor-detail')).toHaveTextContent('Sourdough loaves');
     });
 
@@ -478,7 +496,8 @@ describe('a visitor with no key on the global node', () => {
     });
 
     it('the Join card says what the global community is, under its ways in: one among many, which your own community never needs (mothership design §2.5, pick 1)', async () => {
-        stubNode(GLOBAL);
+        // The app's global (the names its node publishes; the page's own host is jsdom's localhost).
+        stubNode({ ...GLOBAL, addresses: ['global.beanpool.org'], primaryAddress: 'global.beanpool.org' });
         await openLobby();
         const card = await screen.findByTestId('lobby-join-card');
         const about = within(card).getByTestId('lobby-one-among-many');
@@ -492,6 +511,24 @@ describe('a visitor with no key on the global node', () => {
         stubNode({ ...GLOBAL, profile: 'local' });
         await openLobby();
         expect(await screen.findByTestId('lobby-join-card')).not.toHaveTextContent(/one community among many/);
+    });
+
+    it("a self-hoster's open community (global profile, its own address) never calls itself the global community (issue #2563)", async () => {
+        // Same profile and open door as the global community, at a name that isn't the app's global (jsdom's localhost,
+        // and a node that publishes only its own names): the line is the global community's own and is not drawn here.
+        stubNode({ ...GLOBAL, addresses: ['hall.example.org'], primaryAddress: 'hall.example.org' });
+        await openLobby();
+        const card = await screen.findByTestId('lobby-join-card');
+        expect(within(card).queryByTestId('lobby-one-among-many')).toBeNull();
+        expect(card).not.toHaveTextContent(/one community among many/);
+        expect(card).not.toHaveTextContent(/global community/i);
+        cleanup();
+        resetCommunityInfoOnce();
+
+        // A node that publishes no names at all, opened at localhost: the same.
+        stubNode(GLOBAL);
+        await openLobby();
+        expect(within(await screen.findByTestId('lobby-join-card')).queryByTestId('lobby-one-among-many')).toBeNull();
     });
 
     it('Join in the header opens screen 1 over the lobby, and ← Back returns to the listings', async () => {
@@ -569,6 +606,14 @@ describe("the lobby's Join card on a phone's browser (W1)", () => {
         })) as unknown as typeof window.matchMedia;
     }
 
+    /** A computer: no query answers yes. */
+    function stubComputer() {
+        window.matchMedia = ((query: string) => ({
+            matches: false, media: query, onchange: null,
+            addListener: () => {}, removeListener: () => {}, addEventListener: () => {}, removeEventListener: () => {}, dispatchEvent: () => false,
+        })) as unknown as typeof window.matchMedia;
+    }
+
     /**
      * The card's ways in, in the order they are drawn (each link's and button's words), once the browser's key check
      * has answered: the browser join enabled, or the sentence that says this browser can't hold a key.
@@ -626,6 +671,78 @@ describe("the lobby's Join card on a phone's browser (W1)", () => {
         const { card, ways } = await cardWays();
         expect(ways).toEqual(['Join', 'Already have BeanPool?']);
         expect(card.querySelector('a[href*="beanpool.org"]')).toBeNull();
+    });
+
+    describe("at a self-hoster's open community (issue #2563): the app at its own address, and a store link; nothing signed, nothing of ours", () => {
+        const HALL = { ...GLOBAL, addresses: ['hall.example.org'], primaryAddress: 'hall.example.org' };
+        const ANDROID = 'Mozilla/5.0 (Linux; Android 13; Pixel 7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0 Mobile Safari/537.36';
+        const IPHONE = 'Mozilla/5.0 (iPhone; CPU iPhone OS 17_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.0 Mobile/15E148 Safari/604.1';
+        const PLAY = 'https://play.google.com/store/apps/details?id=org.beanpool.pillar';
+        const health = (ios: string) => ({ status: 'ok', version: '1.2.26', appVersions: { ios, android: '1.2.74' } });
+
+        it('an Android phone: Open in the BeanPool app (the door link for this page\'s own address), Get it on Google Play, then the browser join', async () => {
+            stubPhone();
+            vi.spyOn(navigator, 'userAgent', 'get').mockReturnValue(ANDROID);
+            stubNode(HALL);
+            const { card, ways } = await cardWays();
+            expect(ways).toEqual(['Open in the BeanPool app', 'Get it on Google Play', 'or join here in your browser', 'Already have BeanPool?']);
+            const href = within(card).getByTestId('lobby-open-app').getAttribute('href')!;
+            expect(href.startsWith(`intent://join-open-door?node=${encodeURIComponent(window.location.origin)}#Intent;scheme=beanpool;`)).toBe(true);
+            expect(href).toContain(`S.browser_fallback_url=${encodeURIComponent(PLAY)}`);
+            expect(within(card).getByTestId('lobby-get-app').getAttribute('href')).toBe(PLAY);
+            // Carries nothing of ours: no beanpool.org in any link of the card, and nothing but the page's own address and the store's.
+            expect(card.querySelector('a[href*="beanpool.org"]')).toBeNull();
+            expect(decodeURIComponent(href)).not.toMatch(/beanpool\.org/);
+            // And the global community's line is not said here.
+            expect(within(card).queryByTestId('lobby-one-among-many')).toBeNull();
+        });
+
+        it('an iPhone with the App Store at a build that has the account-less door: the scheme link and the App Store', async () => {
+            stubPhone();
+            vi.spyOn(navigator, 'userAgent', 'get').mockReturnValue(IPHONE);
+            stubNode(HALL, new Map(), [], [], health('1.2.84'));
+            const { card, ways } = await cardWays();
+            expect(ways).toEqual(['Open in the BeanPool app', 'Download on the App Store', 'or join here in your browser', 'Already have BeanPool?']);
+            expect(within(card).getByTestId('lobby-open-app').getAttribute('href')).toBe(`beanpool://join-open-door?node=${encodeURIComponent(window.location.origin)}`);
+            expect(within(card).getByTestId('lobby-get-app').getAttribute('href')).toBe('https://apps.apple.com/app/id6761870086');
+        });
+
+        it('an iPhone whose App Store build is older than the account-less door (the global door\'s version is not enough): the browser join only', async () => {
+            stubPhone();
+            vi.spyOn(navigator, 'userAgent', 'get').mockReturnValue(IPHONE);
+            stubNode(HALL, new Map(), [], [], health('1.2.56'));
+            const { card, ways } = await cardWays();
+            expect(ways).toEqual(['Join', 'Already have BeanPool?']);
+            expect(within(card).queryByTestId('lobby-open-app')).toBeNull();
+            expect(within(card).queryByTestId('lobby-get-app')).toBeNull();
+        });
+
+        it('a community that takes members by invite, or a computer: no app offer, as before', async () => {
+            stubPhone();
+            vi.spyOn(navigator, 'userAgent', 'get').mockReturnValue(ANDROID);
+            stubNode({ ...HALL, features: { ...HALL.features, openJoin: false } });
+            const invite = await cardWays();
+            expect(invite.ways).toEqual(['Join', 'Already have BeanPool?']);
+            expect(within(invite.card).queryByTestId('lobby-open-app')).toBeNull();
+            cleanup();
+            resetCommunityInfoOnce();
+
+            stubComputer();
+            stubNode(HALL);
+            const computer = await cardWays();
+            expect(computer.ways).toEqual(['Join', 'Already have BeanPool?']);
+            expect(within(computer.card).queryByTestId('lobby-open-app')).toBeNull();
+        });
+
+        it("at the app's global the smart link is unchanged and there is no second store link", async () => {
+            stubPhone();
+            vi.spyOn(navigator, 'userAgent', 'get').mockReturnValue(ANDROID);
+            stubNode(OURS);
+            const { card, ways } = await cardWays();
+            expect(ways).toEqual(['Open in the BeanPool app', 'or join here in your browser', 'Already have BeanPool?']);
+            expect(within(card).getByTestId('lobby-open-app').getAttribute('href')).toBe('https://beanpool.org/global');
+            expect(within(card).queryByTestId('lobby-get-app')).toBeNull();
+        });
     });
 
     it('on a phone whose browser is too old to hold a key: the app is still offered, and the browser join says why it cannot', async () => {
@@ -789,7 +906,7 @@ describe('where the lobby does not show', () => {
     it('a local node (the switch off): the welcome page, as today', async () => {
         const calls = stubNode(LOCAL);
         render(<App />);
-        await screen.findByText(/Join with Invite Code/);
+        await screen.findByTestId('front-door');
         expect(screen.queryByTestId('guest-lobby')).toBeNull();
         // Nothing of the Market is read for a visitor there.
         expect(calls.some(c => c.path === '/api/marketplace/posts')).toBe(false);
@@ -895,7 +1012,7 @@ describe("a sign-in in a page that heard another tab's sign-out: the account sig
         render(<App />);
         await act(async () => { await signOutInAnotherTab(); });
         const from = calls.length;
-        fireEvent.click(await screen.findByRole('button', { name: 'Restore existing identity' }));
+        fireEvent.click(await screen.findByTestId('front-door-used-before'));
         fireEvent.click(await screen.findByRole('button', { name: /Recover with 12 Words/ }));
         for (let i = 0; i < 12; i++) fireEvent.change(await screen.findByLabelText(`Recovery word ${i + 1}`), { target: { value: member.mnemonic![i] } });
         fireEvent.click(screen.getByRole('button', { name: 'Recover Identity' }));
@@ -914,7 +1031,7 @@ describe("a sign-in in a page that heard another tab's sign-out: the account sig
         fireEvent.click(within(await screen.findByTestId('mobile-bottom-nav')).getByText('Market'));
         await screen.findAllByText('Sourdough loaves');
         await act(async () => { screen.getByRole('button', { name: '★ For You' }).click(); });
-        await act(async () => { screen.getByRole('button', { name: /Food & Produce/ }).click(); });
+        await act(async () => { screen.getByRole('button', { name: /^🥕\s*Food/u }).click(); });
         await waitFor(() => expect(calls.some(c => c.path === '/api/members/preferences' && c.method === 'POST'
             && c.body?.publicKey === member.publicKey && JSON.stringify(c.body?.preferences?.interests) === '["food"]')).toBe(true));
         expect(JSON.parse(localStorage.getItem('bp_fav_categories') ?? '[]')).toEqual(['food']);
@@ -929,5 +1046,110 @@ describe("a sign-in in a page that heard another tab's sign-out: the account sig
         const from = calls.length;
         await lobbyRestore(member);
         await homeIsTheirs(calls, from, member);
+    });
+});
+
+/*
+ * Every join screen says which community (DESIGN-shared-listing-door-fable.md §2.5 and §2.4, slice N1). Damo, 9 Nov: "it's
+ * not intuitive for a new user WHAT NODE they are even joining". At the app's global: "Join the global community"; at a
+ * self-hoster's open community or a local one: "Join {its name}" (the card's name, else its address). And when the lobby
+ * was opened with ?ask=<host> (a community's card sent the visitor here), one line at the top says this is not that community.
+ */
+describe('the Join card says which community it joins (N1)', () => {
+    const OURS = { ...GLOBAL, addresses: ['global.beanpool.org'], primaryAddress: 'global.beanpool.org' };
+    const HALL = { ...GLOBAL, addresses: ['hall.example.org'], primaryAddress: 'hall.example.org' };
+    const heading = (card: HTMLElement) => card.querySelector('h2')!;
+    const CARD = (name: string | null, host: string) => ({ name, host, members: 12, area: null, joining: 'open', askUrl: null, globalUrl: null });
+
+    it('at the global community: "Join the global community", and it reads no card to find out', async () => {
+        const calls = stubNode(OURS);
+        await openLobby();
+        const card = await screen.findByTestId('lobby-join-card');
+        expect(heading(card)).toHaveTextContent('Join the global community');
+        expect(card).not.toHaveTextContent('Join BeanPool');
+        expect(calls.map(c => c.path)).not.toContain('/api/community/card');
+    });
+
+    it("at a self-hoster's open community: \"Join {its name}\", from its card", async () => {
+        stubbedCard = CARD('Hall Community', 'hall.example.org');
+        stubNode(HALL);
+        await openLobby();
+        const card = await screen.findByTestId('lobby-join-card');
+        await waitFor(() => expect(heading(card)).toHaveTextContent('Join Hall Community'));
+        expect(card).not.toHaveTextContent(/global community/i);
+        expect(card).not.toHaveTextContent('Join BeanPool');
+    });
+
+    it('at a local community that shows visitors its listings: "Join {its name}"', async () => {
+        stubbedCard = CARD('Mullum Community', 'mullum.example.org');
+        stubNode({ ...GLOBAL, profile: 'local' });
+        await openLobby();
+        const card = await screen.findByTestId('lobby-join-card');
+        await waitFor(() => expect(heading(card)).toHaveTextContent('Join Mullum Community'));
+    });
+
+    it('a community with no name of its own, or a card that does not answer: "Join {its address}", never "Join BeanPool"', async () => {
+        stubbedCard = CARD(null, 'hall.example.org');
+        stubNode(HALL);
+        await openLobby();
+        const card = await screen.findByTestId('lobby-join-card');
+        await waitFor(() => expect(heading(card)).toHaveTextContent('Join hall.example.org'));
+        cleanup();
+        resetCommunityInfoOnce();
+        resetOwnCommunityCardOnce();
+
+        stubbedCard = {};
+        stubNode(HALL);
+        await openLobby();
+        const bare = await screen.findByTestId('lobby-join-card');
+        expect(heading(bare)).toHaveTextContent(/^Join \S+$/);
+        expect(bare).not.toHaveTextContent('Join BeanPool');
+    });
+
+    describe('?ask=<host>: the line that says this is not that community (§2.4)', () => {
+        const BYRON = { key: 'k-byron', name: 'Byron Shire BeanPool', url: 'https://byron.beanpool.org', memberCount: 36, acceptingKnocks: true };
+
+        it('at the global community with ?ask=: one line at the top of the card, with the asked community\'s name from global\'s list', async () => {
+            window.history.replaceState(null, '', '/app?ask=byron.beanpool.org');
+            stubbedListed = [BYRON];
+            stubNode(OURS);
+            await openLobby();
+            const card = await screen.findByTestId('lobby-join-card');
+            const line = within(card).getByTestId('lobby-asked-elsewhere');
+            await waitFor(() => expect(line).toHaveTextContent(
+                'This is the global community, not Byron Shire BeanPool. Join here first, then find Byron Shire BeanPool under Find your community.'));
+            // At the top: before the heading. Nothing about where any button goes changes.
+            expect(card.firstElementChild).toBe(line);
+            expect(heading(card)).toHaveTextContent('Join the global community');
+            expect(within(card).queryByRole('link', { name: /ask .* directly/i })).toBeNull();
+        });
+
+        it('a community global does not list: the line names its host', async () => {
+            window.history.replaceState(null, '', '/app?ask=ghost.example.org');
+            stubbedListed = [];
+            stubNode(OURS);
+            await openLobby();
+            const line = within(await screen.findByTestId('lobby-join-card')).getByTestId('lobby-asked-elsewhere');
+            await waitFor(() => expect(line).toHaveTextContent(
+                'This is the global community, not ghost.example.org. Join here first, then find ghost.example.org under Find your community.'));
+        });
+
+        it('with no ?ask=: no line', async () => {
+            stubbedListed = [BYRON];
+            stubNode(OURS);
+            await openLobby();
+            const card = await screen.findByTestId('lobby-join-card');
+            expect(within(card).queryByTestId('lobby-asked-elsewhere')).toBeNull();
+        });
+
+        it("a self-hoster's community with ?ask= is not the global community, so it never says it is", async () => {
+            window.history.replaceState(null, '', '/app?ask=byron.beanpool.org');
+            stubbedCard = CARD('Hall Community', 'hall.example.org');
+            stubNode(HALL);
+            await openLobby();
+            const card = await screen.findByTestId('lobby-join-card');
+            await waitFor(() => expect(heading(card)).toHaveTextContent('Join Hall Community'));
+            expect(within(card).queryByTestId('lobby-asked-elsewhere')).toBeNull();
+        });
     });
 });

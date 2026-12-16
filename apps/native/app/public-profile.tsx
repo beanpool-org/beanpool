@@ -1,18 +1,20 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useMemo, useRef, useCallback } from 'react';
 import { View, Text, StyleSheet, Image, Pressable, ScrollView, ActivityIndicator, Alert, DeviceEventEmitter } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
-import { useLocalSearchParams, router, ErrorBoundary } from 'expo-router';
+import { useLocalSearchParams, router, ErrorBoundary, useFocusEffect } from 'expo-router';
 
 export { ErrorBoundary };
 import { MaterialCommunityIcons } from '@expo/vector-icons';
 import { MemberAvatar } from '../components/MemberAvatar';
-import { getMemberProfile, getMemberRatings, getMemberPosts, getBalance, getRatingsGiven, getFriendsLocal, isFriendLocal, addFriendLocal, removeFriendLocal, createConversationApi, getTrustProfile, vouchMember, updateMemberProfile } from '../utils/db';
+import { DOT } from '../components/DotMark';
+import { getMemberProfile, getMemberRatings, getMemberPosts, getBalance, getRatingsGiven, getFriendsLocal, isFriendLocal, addFriendLocal, removeFriendLocal, createConversationApi, getTrustProfile, updateMemberProfile, pushWaitingArchetype } from '../utils/db';
 import { blockUser, unblockUser, isUserBlocked, BLOCKLIST_UPDATED_EVENT } from '../utils/blocklist';
 import { useIdentity } from './IdentityContext';
 import { ReviewModal } from '../components/ReviewModal';
 import { ArchetypeQuizModal } from '../components/ArchetypeQuizModal';
-import { clearWaitingArchetype, keepQuizResult, keepWaitingArchetype, onGuestVisit } from '../utils/working-style';
-import { parseArchetype, calculateSynergy, newestArchetype, publicArchetype, ARCHETYPES, listPhotoUrl, type QuizResult, type PublicCreatorChannel } from '@beanpool/core';
+import { clearWaitingArchetype, keepQuizResult, keepWaitingArchetype, onGuestVisit, removeWorkingStyle } from '../utils/working-style';
+import { parseArchetype, calculateSynergy, newestArchetype, publicArchetype, ARCHETYPES, type QuizResult, type PublicCreatorChannel } from '@beanpool/core';
+import { ListPhoto } from '../components/ListPhoto';
 import { getCanonicalProfile } from '../utils/canonical-profile';
 import { ChannelChips } from '../components/ChannelChips';
 import { fetchPublicChannels } from '../utils/channels';
@@ -28,13 +30,19 @@ import { cardNeedsFetch, fetchCardByKey } from '../utils/members-lookup';
 import { useShowcaseMode } from '../utils/use-reader-features';
 import { readsOwn } from '../utils/reads-own';
 import { LocalCommunityMark } from '../components/showcase/LocalCommunityMark';
-import { LOCAL_COMMUNITY_LINES, formatDate, formatNumber, t, tn, type TierName } from '@beanpool/core';
+import { LOCAL_COMMUNITY_LINES, LOCAL_GUIDE_WORDS, formatDate, formatHundredths, formatNumber, freePriceWords, isHundredths, isLocalGuide, t, tn, type TierName, vouchMaxFor, vouchFor, raiseVouchFor } from '@beanpool/core';
 import { beansOn, membersByKey } from '../utils/node-profile';
 import { enterprisesOn } from '../utils/commons-sections';
 import { meetingTips } from '../utils/market-global';
 import { TIER_WORDS } from '../utils/trust-tier';
 import { Sentence } from '../components/Sentence';
 import { signedRequestWords } from '../components/signed-request-lines';
+import { askMyVouching, rereadMyVouching, vouchFromProfile, type MyVouching } from '../utils/vouchers';
+import { VouchPresetChoice } from '../components/VouchPresetChoice';
+import { InvitedByCard } from '../components/InvitedByCard';
+import { ProfileVoucherButton } from '../components/ProfileVoucherButton';
+import { CreditCard } from '../components/CreditCard';
+import { useCreditGiver } from '../utils/use-credit-giver';
 
 
 
@@ -73,10 +81,11 @@ export default function PublicProfileScreen() {
     const { publicKey, callsign } = useLocalSearchParams<{ publicKey?: string | string[]; callsign?: string | string[] }>();
     const { identity } = useIdentity();
     const { theme, colors } = useTheme();
+    // The band's mark is a dot in its own colour (components/DotMark.tsx): 🟢 and 🟡 are an empty box on Android 8.
     const RISK_BAND = React.useMemo<Record<string, { bg: string; border: string; text: string; emoji: string }>>(() => ({
-        green: { bg: colors.feedback.success.bg, border: colors.feedback.success.border, text: colors.feedback.success.fg, emoji: '🟢' },
-        yellow: { bg: colors.feedback.warning.bg, border: colors.feedback.warning.border, text: colors.feedback.warning.fg, emoji: '🟡' },
-        red: { bg: colors.feedback.danger.bg, border: colors.feedback.danger.border, text: colors.feedback.danger.fg, emoji: '🔴' },
+        green: { bg: colors.feedback.success.bg, border: colors.feedback.success.border, text: colors.feedback.success.fg, emoji: DOT },
+        yellow: { bg: colors.feedback.warning.bg, border: colors.feedback.warning.border, text: colors.feedback.warning.fg, emoji: DOT },
+        red: { bg: colors.feedback.danger.bg, border: colors.feedback.danger.border, text: colors.feedback.danger.fg, emoji: DOT },
     }), [colors]);
 
     const styles = useStyles(({ theme, colors }) => StyleSheet.create({
@@ -113,6 +122,7 @@ export default function PublicProfileScreen() {
         },
         bioText: { marginTop: 10, fontSize: 14, color: colors.text.secondary, fontStyle: 'italic', textAlign: 'center', lineHeight: 20 },
         joinedText: { fontSize: 12, color: colors.text.muted, fontWeight: '600', marginTop: 6 },
+        guideText: { fontSize: 13, color: colors.text.body, fontWeight: '800', marginTop: 6 },
         // The way on when no card is held offline: read at 4.5:1 in both schemes, unlike the muted lines around it.
         unreachableText: { fontSize: 13, color: colors.text.secondary, fontWeight: '600', marginTop: 6, textAlign: 'center' },
 
@@ -200,15 +210,6 @@ export default function PublicProfileScreen() {
         mutualName: { fontSize: 14, fontWeight: '700', color: colors.text.heading, flex: 1 },
         mutualAsk: { fontSize: 12, fontWeight: '700', color: colors.brand.primary, flexShrink: 0 },
 
-        vouchCard: {
-            backgroundColor: colors.surface.app, marginHorizontal: 16, marginTop: 12, padding: 14,
-            borderRadius: 14, borderWidth: 1, borderColor: colors.border.default, gap: 6,
-        },
-        vouchLine: { fontSize: 13, color: colors.text.body, fontWeight: '600', lineHeight: 19 },
-        vouchInviterRow: { flexDirection: 'row', alignItems: 'center', gap: 10 },
-        vouchInviterName: { fontSize: 14, fontWeight: '700', color: colors.text.heading },
-        vouchInviterSub: { fontSize: 12, color: colors.text.secondary, fontWeight: '600', marginTop: 1 },
-        systemBadge: { width: 32, height: 32, borderRadius: 16, backgroundColor: colors.brand.tint, alignItems: 'center', justifyContent: 'center' },
 
         // Synergy & Collaboration
         synergyCard: {
@@ -328,6 +329,21 @@ export default function PublicProfileScreen() {
             alignSelf: 'auto',
             alignItems: 'center',
             justifyContent: 'center',
+        },
+        // Remove my working style: a quiet line under the card's buttons, 44 dp tall, the muted ink of the card.
+        synergyRemoveBtn: {
+            minHeight: 44,
+            paddingHorizontal: 8,
+            marginTop: 4,
+            alignItems: 'center',
+            justifyContent: 'center',
+        },
+        synergyRemoveBtnText: {
+            color: colors.text.secondary,
+            fontSize: 13,
+            fontWeight: '600',
+            textDecorationLine: 'underline',
+            textAlign: 'center',
         },
         synergyRetakeBtnText: {
             color: colors.text.secondary,
@@ -457,6 +473,33 @@ export default function PublicProfileScreen() {
             fontSize: 11,
             fontWeight: '700',
         },
+        vouchCard: {
+            marginHorizontal: 16, marginTop: 16, padding: 16, borderRadius: 16,
+            backgroundColor: colors.surface.card, borderWidth: 1, borderColor: colors.border.default,
+        },
+        vouchTitle: {
+            fontSize: 16, fontWeight: '800', color: colors.text.heading, marginBottom: 4,
+        },
+        vouchSub: {
+            fontSize: 12, color: colors.text.secondary, marginBottom: 12, lineHeight: 16,
+        },
+        vouchRefusal: {
+            marginTop: 12, padding: 12, borderRadius: 12,
+            backgroundColor: colors.feedback.warning.bg, borderWidth: 1, borderColor: colors.feedback.warning.border,
+            fontSize: 12, fontWeight: '700', color: colors.feedback.warning.fg, lineHeight: 16,
+        },
+        vouchSuccess: {
+            marginTop: 12, padding: 12, borderRadius: 12,
+            backgroundColor: colors.feedback.success.bg, borderWidth: 1, borderColor: colors.feedback.success.border,
+            fontSize: 12, fontWeight: '700', color: colors.feedback.success.fg, lineHeight: 16,
+        },
+        vouchSubmit: {
+            marginTop: 12, minHeight: 44, paddingHorizontal: 16, paddingVertical: 12,
+            borderRadius: 12, backgroundColor: colors.brand.fill, alignItems: 'center', justifyContent: 'center',
+        },
+        vouchSubmitText: {
+            color: colors.text.inverse, fontSize: 14, fontWeight: '800',
+        },
     }));
 
     const [profile, setProfile] = useState<any>(null);
@@ -478,18 +521,67 @@ export default function PublicProfileScreen() {
     const [given, setGiven] = useState<any[]>([]);
     const [friendsCount, setFriendsCount] = useState(0);
     const [trust, setTrust] = useState<any>(null);
+    // Your own profile's inviter line and Brought in (I3), from the same trust profile read for yourself.
+    const [selfInvite, setSelfInvite] = useState<{ vouchedInBy: any; broughtIn?: number; badges?: unknown } | null>(null);
     /** The key whose trust profile the node has answered (or failed to): until then, what the key is isn't known. */
     const [trustFor, setTrustFor] = useState<string | null>(null);
-    const [viewerBalance, setViewerBalance] = useState<any>(null);
-    const [vouching, setVouching] = useState(false);
     const [editingReview, setEditingReview] = useState<any | null>(null);
     const [viewerProfile, setViewerProfile] = useState<any>(null);
     const [showQuizModal, setShowQuizModal] = useState(false);
     const [quizInitialMode, setQuizInitialMode] = useState<'quick' | 'deep'>('quick');
     const [channels, setChannels] = useState<PublicCreatorChannel[]>([]);
+    const [anchorUrl, setAnchorUrl] = useState<string | null>(null);
+    const [myVouching, setMyVouching] = useState<MyVouching | null>(null);
+    const [profileVouchPreset, setProfileVouchPreset] = useState<number | null>(null);
+    const [vouchBusy, setVouchBusy] = useState(false);
+    const [vouchRefusal, setVouchRefusal] = useState<string | null>(null);
+    const [vouchSuccess, setVouchSuccess] = useState<string | null>(null);
+
+    useEffect(() => {
+        AsyncStorage.getItem('beanpool_anchor_url').then(setAnchorUrl).catch(() => {});
+    }, []);
 
     const pubKeyStr = Array.isArray(publicKey) ? publicKey[0] : publicKey;
     const isSelf = !!identity?.publicKey && identity.publicKey === pubKeyStr;
+    // The credit card (slice C4): asked of the node each time a profile opens, for someone who gives credit there; a plain
+    // member's phone makes no credit request. The budget answer this screen already asks for is handed in, not asked twice.
+    const creditGiver = useCreditGiver(anchorUrl, identity, !isSelf && showsBeans && !!anchorUrl && !!pubKeyStr, pubKeyStr, myVouching);
+
+    useEffect(() => {
+        if (!anchorUrl || !identity || isSelf) {
+            setMyVouching(null);
+            return;
+        }
+        let alive = true;
+        askMyVouching(anchorUrl, identity).then(mv => {
+            if (alive) setMyVouching(mv);
+        }).catch(() => {
+            if (alive) setMyVouching(null);
+        });
+        return () => { alive = false; };
+    }, [anchorUrl, identity, isSelf]);
+
+    const [nodePriorVouch, setNodePriorVouch] = useState<number | null>(null);
+    // Counts the vouches that landed from the Vouch box on this screen: the credit card above it reads the person again on each.
+    const [vouchesLanded, setVouchesLanded] = useState(0);
+
+    // What you have vouched for this person, from your own budget's history: whole hundredths, summed exactly (a line whose
+    // figure isn't whole hundredths counts nothing).
+    const myPriorVouch = useMemo(() => {
+        if (!myVouching?.history || !pubKeyStr) return 0;
+        let sum = 0;
+        for (const h of myVouching.history) {
+            if (h.person?.memberPubkey === pubKeyStr && (h.for === 'profile' || h.outcome === 'vouched') && isHundredths(h.amount_c)) {
+                sum += Math.abs(h.amount_c);
+            }
+        }
+        return sum;
+    }, [myVouching, pubKeyStr]);
+    const effectivePriorVouch = nodePriorVouch ?? myPriorVouch;
+    const isRaise = effectivePriorVouch > 0;
+    // One voucher's vouches for one person: 100, or 500 for an owner (core vouchMaxFor; the node's noLimit, Marty 9 Nov).
+    const pairMax = vouchMaxFor(myVouching?.noLimit === true);
+    const atMax = effectivePriorVouch >= pairMax;
     // Your own name and picture are this community's row (utils/use-own-profile.ts), once read: never the name the door
     // passed, nor the phone-wide one, which can be another community's (DESIGN-per-community-profile-fable.md §2). For
     // your own key the door's name is ignored altogether (Profile S2), so a name passed from a screen that read it
@@ -588,6 +680,36 @@ export default function PublicProfileScreen() {
         if (landed) await clearWaitingArchetype(url, archetype);
     };
 
+    // One confirm, plain words: nothing about a test is lost that a retake doesn't bring back. The device copy and every
+    // community's row go now; each community is told at its own turn, the open one first (utils/working-style.ts).
+    const confirmRemoveWorkingStyle = () => {
+        Alert.alert(
+            t('Remove my working style'),
+            t('This takes your working style off this device and out of every community on it. A retake brings it back.'),
+            [
+                { text: t('Cancel'), style: 'cancel' },
+                {
+                    text: t('Remove'),
+                    style: 'destructive',
+                    onPress: async () => {
+                        if (!identity) return;
+                        try {
+                            await removeWorkingStyle(identity.publicKey);
+                        } catch (e) {
+                            console.warn('[Archetype] Remove failed:', e);
+                            Alert.alert(t('Error'), t('Please try again.'));
+                            return;
+                        }
+                        setViewerProfile((prev: any) => ({ ...(prev || {}), archetype: null }));
+                        setProfile((prev: any) => ({ ...(prev || {}), archetype: null }));
+                        const url = await AsyncStorage.getItem('beanpool_anchor_url');
+                        if (url) await pushWaitingArchetype({ community: url }).catch((e) => console.warn('[Archetype] Remove publish best effort:', e));
+                    },
+                },
+            ],
+        );
+    };
+
     useEffect(() => {
         let cancelled = false;
         // No key, or a visitors' view's `'hidden'` author (utils/posts-view.ts; the map's callout still links
@@ -656,20 +778,15 @@ export default function PublicProfileScreen() {
                     setTrustLoading(false);
                     setTrustFor(asked);
                 });
-
-            // The reader's own balance (the vouch button's): never asked where Beans are in preview (utils/reads-own.ts).
-            if (identity?.publicKey) {
-                const viewer = identity.publicKey;
-                readsOwn('beans', viewer)
-                    .then(reads => (reads ? getBalance(viewer) : null))
-                    .then(viewerBal => {
-                        if (viewerBal) setViewerBalance(viewerBal);
-                    })
-                    .catch(() => null);
-            }
         } else {
             setTrustLoading(false);
             setTrust(null);
+            // Your own profile reads only who invited you and whom you brought in from it (I3), never the trust panel.
+            const asked = pubKeyStr;
+            setSelfInvite(null);
+            getTrustProfile(asked)
+                .then(own => { if (!cancelled && own) setSelfInvite({ vouchedInBy: own.vouchedInBy ?? null, broughtIn: own.broughtIn, badges: own.badges }); })
+                .catch(() => null);
         }
 
         // 4. Load given ratings asynchronously in the background (if self)
@@ -687,6 +804,32 @@ export default function PublicProfileScreen() {
         }
         return () => { cancelled = true; };
     }, [pubKeyStr, isSelf, identity?.publicKey]);
+
+    // The owner's or admin's button (I4) follows the person's state, and this screen stays under the ones the button opens (the
+    // names list, the voucher's card): when it is in front again the node is asked again, so Add to the names list does not
+    // stay on screen after the person was added (a second tap would seal a duplicate entry) and Make a voucher does not stay
+    // after a voucher was made. Only where a button was shown (the node sends one to owners and admins alone), and only the
+    // button is taken from the answer; the first focus is the read above.
+    const voucherButtonNow = useRef<unknown>(undefined);
+    voucherButtonNow.current = trust?.voucherButton;
+    const profileKeyNow = useRef(pubKeyStr);
+    profileKeyNow.current = pubKeyStr;
+    const focusedBefore = useRef(false);
+    useFocusEffect(useCallback(() => {
+        if (!focusedBefore.current) { focusedBefore.current = true; return undefined; }
+        const asked = profileKeyNow.current;
+        if (!asked || voucherButtonNow.current === undefined) return undefined;
+        let stale = false;
+        getTrustProfile(asked)
+            .then((fresh: any) => {
+                if (stale || !fresh || profileKeyNow.current !== asked) return;
+                setTrust((prev: any) => (!prev || JSON.stringify(prev.voucherButton ?? null) === JSON.stringify(fresh.voucherButton ?? null)
+                    ? prev
+                    : { ...prev, voucherButton: fresh.voucherButton }));
+            })
+            .catch(() => null);
+        return () => { stale = true; };
+    }, []));
 
     // On a community that says `membersOnDemand`: the card by key when none is held or it is a day old. Its own effect:
     // the node profile (useNodeProfile) is known a moment after the screen mounts, and as a dependency of the reads above
@@ -712,44 +855,6 @@ export default function PublicProfileScreen() {
     const renderStars = (avg: number) => {
         const rounded = Math.round(avg || 0);
         return '★'.repeat(rounded) + '☆'.repeat(5 - rounded);
-    };
-
-    // Vouch: an appointed voucher (admin-granted can_vouch capability) can vouch for anyone.
-    // A vouch hands out the -20-style credit floor at the chosen level, lifting the newcomer's
-    // no-overdraft gate. Gated on the viewer's server-provided canVouch — NOT their tier.
-    const viewerCanVouch = !!(isSelf ? balanceInfo : viewerBalance)?.canVouch;
-    const canVouch = !isSelf && viewerCanVouch && !trust?.elderVouch;
-
-    const handleVouch = async (level: 1 | 2 | 3) => {
-        if (vouching || !pubKeyStr) return;
-        setVouching(true);
-        try {
-            await vouchMember(pubKeyStr, level);
-            const fresh = await getTrustProfile(pubKeyStr).catch(() => null);
-            if (fresh) setTrust(fresh);
-            // With no name of the voucher's own, the badge says "Vouched by a sponsor" (as it always has) in its own words.
-            else setTrust((cur: any) => cur ? { ...cur, elderVouch: identity?.callsign ? { callsign: identity.callsign } : { sponsor: true } } : cur);
-        } catch (e: any) {
-            // The node's own words as it sent them (slice S4); the phone's own (utils/db.ts _signedRequest) in the member's language.
-            Alert.alert(t('Could not vouch'), e?.message ? signedRequestWords(e.message) : t('Please try again.'));
-        } finally {
-            setVouching(false);
-        }
-    };
-
-    // Let the voucher choose how much of a credit line to extend (their call on confidence).
-    const chooseVouchLevel = () => {
-        if (vouching || !pubKeyStr) return;
-        Alert.alert(
-            profile?.callsign ? t('Vouch for {name}', { name: profile.callsign }) : t('Vouch for this member'),
-            t("Choose how deep a credit line to extend. This lets them trade on credit down to that floor — it reflects your confidence in them. No beans leave your wallet."),
-            [
-                { text: t('Light · −{n}', { n: 25 }), onPress: () => handleVouch(1) },
-                { text: t('Standard · −{n}', { n: 50 }), onPress: () => handleVouch(2) },
-                { text: t('Deep · −{n}', { n: 100 }), onPress: () => handleVouch(3) },
-                { text: t('Cancel'), style: 'cancel' },
-            ]
-        );
     };
 
     const [isBlocking, setIsBlocking] = useState(false);
@@ -846,7 +951,7 @@ export default function PublicProfileScreen() {
         // Whole sentences with the member's name or without it ("this user"), never a stand-in glued into a sentence.
         const name = callsignStr;
         Alert.alert(
-            name ? t('Block {name}?', { name }) : t('Block this user?'),
+            t('Block this user?'),
             name
                 ? t('This will instantly hide all posts, offers, and messages from {name}, and notify moderation.', { name })
                 : t('This will instantly hide all posts, offers, and messages from this user, and notify moderation.'),
@@ -996,6 +1101,10 @@ export default function PublicProfileScreen() {
                     {!!fmtDay(profile?.joined_at) && (
                         <Text style={styles.joinedText} numberOfLines={1}>{t('📅 Joined {date}', { date: fmtDay(profile.joined_at) })}</Text>
                     )}
+                    {/* The Local guide badge (Learn K8): the trust profile's `badges`, this key's own answer only. Gates nothing. */}
+                    {isLocalGuide(isSelf ? selfInvite?.badges : trustFor === pubKeyStr ? trust?.badges : undefined) && (
+                        <Text style={styles.guideText} testID="profile-local-guide">{t(LOCAL_GUIDE_WORDS.line)}</Text>
+                    )}
                     {/* Visual Reciprocity Health Ring / Badge (#4). The deal completion rate: Beans, gated like the trust
                         panel below. Where nobody makes a deal (the worldwide community) it read 100% for everyone. */}
                     {showsBeans && (
@@ -1067,8 +1176,14 @@ export default function PublicProfileScreen() {
                     )
                 )}
 
+                {/* Your own profile: who invited you ("You were invited by @x"), and whom you brought in (I3). Beans-gated as the
+                    same lines on anyone else's profile are. */}
+                {isSelf && showsBeans && selfInvite && (
+                    <InvitedByCard vouchedInBy={selfInvite.vouchedInBy} broughtIn={selfInvite.broughtIn} isSelf targetPubkey={pubKeyStr ?? ''} tierWords={tierWords} />
+                )}
+
                 {/* Trust & safety (other members only) — the "is this person safe to trade with?" panel. Its verdict, tier,
-                    Trust Points, track record, vouch and Vouch action are all Beans: gated like the own card (`showsBeans`).
+                    Trust Points, track record and who invited them are all Beans: gated like the own card (`showsBeans`).
                     On a community with Beans off (the worldwide one) every member reads "🌱 Newcomer · 0 Trust Points" and is
                     told to trade to build trust, which can't happen there (global previews audit, item 2); the line below
                     says where badges and Beans are earned. Collaboration Chemistry and connections in common are not Beans:
@@ -1089,7 +1204,7 @@ export default function PublicProfileScreen() {
                                     <View style={[styles.safetyBanner, { backgroundColor: band.bg, borderColor: band.border }]}>
                                         {/* The verdict, its reasons and its tips are the node's own words, shown as it sent them (slice S4). */}
                                         <View style={styles.safetyHeaderRow}>
-                                            <Text style={styles.safetyEmoji} allowFontScaling={false}>{band.emoji}</Text>
+                                            <Text style={[styles.safetyEmoji, { color: band.text }]} allowFontScaling={false}>{band.emoji}</Text>
                                             <Text style={[styles.safetyHeadline, { color: band.text }]}>{trust.risk?.headline}</Text>
                                         </View>
                                         {(trust.risk?.reasons || []).map((r: string, i: number) => (
@@ -1114,7 +1229,8 @@ export default function PublicProfileScreen() {
                                         <Text style={[styles.trustTierName, { flexShrink: 1 }]} numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.7}>{trust.tier?.name ? tierWords(trust.tier.name) : t('Member', undefined, 'trust tier')}</Text>
                                         <View style={{ backgroundColor: colors.brand.tint, paddingHorizontal: 10, paddingVertical: 4, borderRadius: 12, borderWidth: 1, borderColor: colors.brand.primary }}>
                                             <Text style={{ fontSize: 13, fontWeight: '900', color: colors.brand.primary }}>
-                                                {tn(Math.round(trust.earnedCredit || 0), '{n} Trust Points', '{n} Trust Points')}
+                                                {/* The trust profile's earnedCredit keeps its name and carries whole hundredths (M1). */}
+                                                {tn((isHundredths(trust.earnedCredit) ? trust.earnedCredit : 0) / 100, '{n} Trust Points', '{n} Trust Points', { n: formatHundredths(isHundredths(trust.earnedCredit) ? trust.earnedCredit : 0) })}
                                             </Text>
                                         </View>
                                     </View>
@@ -1342,66 +1458,118 @@ export default function PublicProfileScreen() {
                                 </View>
                             )}
 
-                            {showsBeans && (<>
-                            {/* Vouched in by */}
-                            {trust.vouchedInBy && (
-                                <View style={styles.vouchCard}>
-                                    {trust.vouchedInBy.kind === 'member' && (
+                            {/* Invited by, and Brought in n people (I3): the server says who reads which (InvitedByCard). */}
+                            {showsBeans && (
+                                <InvitedByCard vouchedInBy={trust.vouchedInBy} broughtIn={trust.broughtIn} isSelf={false} targetPubkey={pubKeyStr ?? ''} tierWords={tierWords} />
+                            )}
+
+                            {/* Credit (slice C4): above the names-list button and the Vouch box, for owners, admins and vouchers only. */}
+                            {!isSelf && showsBeans && creditGiver === 'giver' && identity && anchorUrl && pubKeyStr && (
+                                <CreditCard anchorUrl={anchorUrl} identity={identity} memberPubkey={pubKeyStr} reread={vouchesLanded} />
+                            )}
+
+                            {/* The names list first, the voucher second (I4): the node says which button, to owners and admins only, and
+                                says none where Beans are off (a voucher is a Beans budget). Gated here as the web is, and as the card above. */}
+                            {!isSelf && showsBeans && (
+                                <ProfileVoucherButton
+                                    button={trust.voucherButton}
+                                    memberPubkey={pubKeyStr ?? ''}
+                                    callsign={profile?.callsign || callsignStr || ''}
+                                    anchorUrl={anchorUrl ?? ''}
+                                    identity={identity}
+                                />
+                            )}
+
+                            {/* Vouch for @sam (V3 §9) */}
+                            {!isSelf && myVouching?.voucher && (!atMax || !!vouchSuccess || !!vouchRefusal) && (
+                                <View style={styles.vouchCard} testID="profile-vouch">
+                                    {!atMax && (
+                                        <>
+                                            <Text style={styles.vouchTitle}>
+                                                {isRaise
+                                                    ? raiseVouchFor(profile?.callsign || callsignStr || '')
+                                                    : vouchFor(profile?.callsign || callsignStr || '')}
+                                            </Text>
+                                            {isRaise && (
+                                                <Text style={styles.vouchSub}>
+                                                    {t('You already vouched {prior} Beans for @{name}. You can raise it up to {max} Beans.', {
+                                                        prior: formatHundredths(effectivePriorVouch),
+                                                        name: profile?.callsign || callsignStr || '',
+                                                        max: formatHundredths(pairMax),
+                                                    })}
+                                                </Text>
+                                            )}
+                                            <VouchPresetChoice
+                                                value={profileVouchPreset}
+                                                onChange={setProfileVouchPreset}
+                                                budgetLeft={myVouching.budget?.left ?? 0}
+                                                budgetTotal={myVouching.budget?.level ?? 0}
+                                                noLimit={myVouching.noLimit === true}
+                                                raiseFrom={isRaise ? effectivePriorVouch : undefined}
+                                            />
+                                        </>
+                                    )}
+                                    {!!vouchRefusal && (
+                                        <Text style={styles.vouchRefusal} accessibilityRole="alert" testID="profile-vouch-refusal">
+                                            {vouchRefusal}
+                                        </Text>
+                                    )}
+                                    {!!vouchSuccess && (
+                                        <Text style={styles.vouchSuccess} accessibilityLiveRegion="polite" testID="profile-vouch-success">
+                                            {vouchSuccess}
+                                        </Text>
+                                    )}
+                                    {!atMax && (
                                         <Pressable
                                             accessibilityRole="button"
-                                            style={styles.vouchInviterRow}
-                                            onPress={() => router.push({ pathname: '/public-profile', params: { publicKey: trust.vouchedInBy.publicKey, callsign: trust.vouchedInBy.callsign || '' } })}
+                                            accessibilityState={{ disabled: vouchBusy || !profileVouchPreset, busy: vouchBusy }}
+                                            disabled={vouchBusy || !profileVouchPreset}
+                                            style={[styles.vouchSubmit, (vouchBusy || !profileVouchPreset) && { opacity: 0.5 }]}
+                                            testID="profile-vouch-submit"
+                                            onPress={async () => {
+                                                if (!profileVouchPreset || !anchorUrl || !identity || !pubKeyStr) return;
+                                                setVouchBusy(true);
+                                                setVouchRefusal(null);
+                                                setVouchSuccess(null);
+                                                try {
+                                                    // A raise posts the total it ends at, a first vouch its amount; the node lands the difference.
+                                                    const res = await vouchFromProfile(anchorUrl, identity, isRaise
+                                                        ? { memberPubkey: pubKeyStr, raiseTo: profileVouchPreset }
+                                                        : { memberPubkey: pubKeyStr, vouchAmount: profileVouchPreset });
+                                                    // The node's figure for your earlier vouch, when it sent one (`already_vouched`, `raise_not_above`):
+                                                    // the card follows it, so a screen that took a raise for a first vouch becomes the raise card.
+                                                    // Without it nothing is guessed: the node's own sentence is shown.
+                                                    const prior = !res.ok && typeof res.prior === 'number' && res.prior > 0 ? res.prior : null;
+                                                    if (prior !== null) setNodePriorVouch(prior);
+                                                    if (res.ok) {
+                                                        // The node's new total: the heading and the raise choices follow it.
+                                                        if (res.total > 0) setNodePriorVouch(res.total);
+                                                        setVouchSuccess(isRaise
+                                                            ? t('Raised vouch for @{name} to {total} Beans.', { name: profile?.callsign || callsignStr || '', total: formatHundredths(res.total) })
+                                                            : t('Vouched {amount} Beans for @{name}.', { name: profile?.callsign || callsignStr || '', amount: formatHundredths(profileVouchPreset) }));
+                                                        setProfileVouchPreset(null);
+                                                        setVouchesLanded((n) => n + 1);
+                                                        // A failed re-read keeps the card, its figures and this banner.
+                                                        void rereadMyVouching(anchorUrl, identity, setMyVouching);
+                                                    } else {
+                                                        setProfileVouchPreset(null);
+                                                        setVouchRefusal(res.message);
+                                                    }
+                                                } catch (e: any) {
+                                                    setProfileVouchPreset(null);
+                                                    setVouchRefusal(e?.message ?? t('Could not vouch.'));
+                                                } finally {
+                                                    setVouchBusy(false);
+                                                }
+                                            }}
                                         >
-                                            <MemberAvatar avatarUrl={trust.vouchedInBy.avatarUrl} pubkey={trust.vouchedInBy.publicKey} callsign={trust.vouchedInBy.callsign || '?'} size={32} />
-                                            <View style={{ flex: 1, minWidth: 0 }}>
-                                                <Text style={styles.vouchInviterName} numberOfLines={1}>{t('🌱 Vouched in by {name}', { name: trust.vouchedInBy.callsign ?? '' })}</Text>
-                                                <Text style={styles.vouchInviterSub} numberOfLines={2}>{t('{tier} tier · tap to reach out', { tier: tierWords(trust.vouchedInBy.tier) })}</Text>
-                                            </View>
-                                            <MaterialCommunityIcons name="chevron-right" size={20} color={colors.text.secondary} />
+                                            <Text style={styles.vouchSubmitText}>
+                                                {vouchBusy ? t('Saving...') : isRaise ? raiseVouchFor(profile?.callsign || callsignStr || '') : vouchFor(profile?.callsign || callsignStr || '')}
+                                            </Text>
                                         </Pressable>
                                     )}
-                                    {trust.vouchedInBy.kind !== 'member' && (
-                                        <View style={styles.vouchInviterRow}>
-                                            <View style={styles.systemBadge}>
-                                                <MaterialCommunityIcons name="shield-check" size={20} color={colors.brand.primary} />
-                                            </View>
-                                            <View style={{ flex: 1, minWidth: 0 }}>
-                                                <Text style={styles.vouchInviterName} numberOfLines={2}>
-                                                    {trust.vouchedInBy.kind === 'founder' ? t('Founding member') : t('Invited directly by the system admin')}
-                                                </Text>
-                                                <Text style={styles.vouchInviterSub} numberOfLines={2}>
-                                                    {trust.vouchedInBy.kind === 'founder' ? t('Here since the community began') : t('Vetted by the admin at sign-up')}
-                                                </Text>
-                                            </View>
-                                        </View>
-                                    )}
                                 </View>
                             )}
-
-                            {/* Elder endorsement badge */}
-                            {trust.elderVouch && (
-                                <View style={[styles.vouchCard, { flexDirection: 'row', alignItems: 'center', gap: 8, borderColor: '#f59e0b' }]}>
-                                    <Text style={{ fontSize: 18 }} allowFontScaling={false}>⛰️</Text>
-                                    <Text style={[styles.vouchInviterName, { flexShrink: 1 }]} numberOfLines={2}>
-                                        {trust.elderVouch.callsign
-                                            ? t('Vouched by {name}', { name: trust.elderVouch.callsign })
-                                            : trust.elderVouch.sponsor ? t('Vouched by a sponsor') : t('Vouched by an Elder')}
-                                    </Text>
-                                </View>
-                            )}
-
-                            {/* Vouch action — extend a credit line to this member (voucher picks the level) */}
-                            {canVouch && (
-                                <Pressable
-                                    accessibilityRole="button"
-                                    disabled={vouching}
-                                    onPress={chooseVouchLevel}
-                                    style={{ marginTop: 8, flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 8, paddingVertical: 12, borderRadius: 12, backgroundColor: colors.feedback.warning.solid, opacity: vouching ? 0.6 : 1 }}
-                                    >
-                                    <Text style={{ color: colors.text.onGold, fontWeight: '800', fontSize: 15, flexShrink: 1, textAlign: 'center' }} allowFontScaling={false}>{vouching ? t('🤝 Vouching…') : t('🤝 Vouch for Member')}</Text>
-                                </Pressable>
-                            )}
-                            </>)}
                         </>
                     ) : null
                 )}
@@ -1432,12 +1600,13 @@ export default function PublicProfileScreen() {
                             <Text style={styles.trustEmoji} allowFontScaling={false}>{balanceInfo.tier?.emoji || '🌱'}</Text>
                             <View style={{ flexShrink: 1 }}>
                                 <Text style={styles.trustTierName} numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.7}>{balanceInfo.tier?.name ? tierWords(balanceInfo.tier.name) : t('Member', undefined, 'trust tier')}</Text>
-                                <Text style={styles.trustSub} numberOfLines={1}>{tn(Math.round(balanceInfo.earnedCredit || 0), '{n} trust points', '{n} trust points')}</Text>
+                                <Text style={styles.trustSub} numberOfLines={1}>{tn((balanceInfo.earnedCredit_c || 0) / 100, '{n} trust points', '{n} trust points', { n: formatHundredths(balanceInfo.earnedCredit_c || 0) })}</Text>
                             </View>
                         </View>
                         <View style={styles.trustRight}>
                             <View style={{ alignItems: 'flex-end' }}>
-                                <Text style={styles.trustBalance}>{balanceInfo.balance >= 0 ? '+' : ''}{formatNumber(balanceInfo.balance ?? 0, 1)}</Text>
+                                {/* Whole hundredths (getBalance's balance_c): a true minus below zero, a plus at and above it. */}
+                                <Text style={styles.trustBalance}>{(balanceInfo.balance_c ?? 0) >= 0 ? '+' : ''}{formatHundredths(balanceInfo.balance_c ?? 0)}</Text>
                                 <Text style={styles.trustSub}>{t('Beans')}</Text>
                             </View>
                             <MaterialCommunityIcons name="chevron-right" size={22} color={colors.text.secondary} />
@@ -1529,6 +1698,14 @@ export default function PublicProfileScreen() {
                                         <Text style={styles.synergyRetakeBtnText} numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.7}>{t('🔄 Retake')}</Text>
                                     </Pressable>
                                 </View>
+                                <Pressable
+                                    accessibilityRole="button"
+                                    accessibilityLabel={t('Remove my working style')}
+                                    style={styles.synergyRemoveBtn}
+                                    onPress={confirmRemoveWorkingStyle}
+                                >
+                                    <Text style={styles.synergyRemoveBtnText} numberOfLines={2}>{t('Remove my working style')}</Text>
+                                </Pressable>
                             </View>
                         );
                     }
@@ -1642,13 +1819,16 @@ export default function PublicProfileScreen() {
                                             <Pressable key={p.id || i} accessibilityRole="button" onPress={() => router.push(`/post/${p.id}`)}>
                                                 <View style={styles.dealCard}>
                                                     <View style={{ flexDirection: 'row', gap: 12 }}>
-                                                        {coverImage && typeof coverImage === 'string' && coverImage.trim() !== '' && coverImage !== 'null' && coverImage !== 'undefined' ? (
-                                                            <Image accessibilityLabel={t('Listing photo')} source={{ uri: listPhotoUrl(coverImage) }} style={styles.dealThumb} />
-                                                        ) : (
-                                                            <View style={[styles.dealThumb, styles.dealThumbFallback]}>
-                                                                <Text style={{ fontSize: 24, opacity: 0.4 }}>📦</Text>
-                                                            </View>
-                                                        )}
+                                                        <ListPhoto
+                                                            photo={coverImage && typeof coverImage === 'string' && coverImage.trim() !== '' && coverImage !== 'null' && coverImage !== 'undefined' ? coverImage : null}
+                                                            accessibilityLabel={t('Listing photo')}
+                                                            style={styles.dealThumb}
+                                                            fallback={(
+                                                                <View style={[styles.dealThumb, styles.dealThumbFallback]}>
+                                                                    <Text style={{ fontSize: 24, opacity: 0.4 }}>📦</Text>
+                                                                </View>
+                                                            )}
+                                                        />
                                                         <View style={{ flex: 1, justifyContent: 'center' }}>
                                                             <View style={{ flexDirection: 'row', justifyContent: 'space-between', marginBottom: 4 }}>
                                                                 <View style={[styles.typeBadge, p.type === 'offer' ? styles.badgeOffer : styles.badgeNeed]}>
@@ -1656,8 +1836,12 @@ export default function PublicProfileScreen() {
                                                                 </View>
                                                                 {showsBeans && (
                                                                 <View style={{ flexDirection: 'row', alignItems: 'center' }}>
-                                                                    <Text style={styles.creditAmount}>{p.credits ?? '?'}</Text>
+                                                                    {/* Priced at 0 it reads Free, with no Beans sign (core listing-price.ts, as on every card). The price is
+                                                                        whole hundredths (the copy's price_c): formatHundredths, "—" for one that isn't. */}
+                                                                    {freePriceWords(p.price_c, p.type) ? <Text style={styles.creditAmount}>{freePriceWords(p.price_c, p.type)}</Text> : <>
+                                                                    <Text style={styles.creditAmount}>{formatHundredths(p.price_c)}</Text>
                                                                     <Image accessibilityElementsHidden={true} importantForAccessibility="no-hide-descendants" source={require('../assets/images/bean.png')} style={styles.beanIcon} />
+                                                                    </>}
                                                                 </View>
                                                                 )}
                                                             </View>

@@ -38,8 +38,8 @@ vi.mock('react-native', () => {
         useWindowDimensions: () => ({ width: 320, height: 569, scale: 1.5, fontScale: 1.3 }),
     };
 });
-vi.mock('react-native-keyboard-controller', () => ({ KeyboardAvoidingView: ({ children }: { children?: unknown }) => createElement('div', null, children as any) }));
-vi.mock('react-native-safe-area-context', () => ({ SafeAreaView: ({ children }: { children?: unknown }) => createElement('div', null, children as any) }));
+vi.mock('react-native-keyboard-controller', () => ({ KeyboardAvoidingView: ({ children }: { children?: unknown }) => createElement('div', null, children as any), KeyboardAwareScrollView: ({ children }: { children?: unknown }) => createElement('div', null, children as any), KeyboardStickyView: ({ children }: { children?: unknown }) => createElement('div', null, children as any) }));
+vi.mock('react-native-safe-area-context', () => ({ SafeAreaView: ({ children }: { children?: unknown }) => createElement('div', null, children as any), useSafeAreaInsets: () => ({ top: 0, bottom: 34, left: 0, right: 0 }) }));
 vi.mock('expo-router', async () => {
     const { useEffect } = await import('react');
     return {
@@ -63,6 +63,10 @@ vi.mock('../db', () => ({ createPost: vi.fn(async () => ({})) }));
 vi.mock('../haptics', () => ({ hapticSuccess() {}, hapticWarning() {} }));
 vi.mock('../../app/IdentityContext', () => ({ useIdentity: () => ({ identity: { publicKey: 'me', callsign: 'Me' } }) }));
 vi.mock('../../components/CategoryPickerSheet', () => ({ CategoryPickerSheet: () => null }));
+// The gift's sheet at the Need door (group-post-gift-sheet.test.ts): shut here, the price is what this file reads.
+vi.mock('../../components/GiftSheets', () => ({
+    useCommunityHere: () => '', useGiftIdeas: () => ({ open() {}, sheet: null }), GiftSpendSheetView: () => null,
+}));
 const theme = vi.hoisted(() => ({ dark: false }));
 vi.mock('../../app/ThemeContext', async () => {
     const { lightColors: light, darkColors: dark } = await import('../../constants/colors');

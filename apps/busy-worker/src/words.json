@@ -1,0 +1,202 @@
+{
+  "_about": "The busy page's words (apps/busy-worker, README 'Words'). English is the source; every other language is a machine draft, shown with its 'machine' label until a person checks it. Keys: heading (also the tab title), body (says the visitor is being taken to beanpool.org), go (the link to beanpool.org's page in their language), retry (the smaller link that asks global again), apps (members' apps keep working), machine (the draft's label; absent in English). Plain, calm words; never the two words the project bans (scripts/words/GLOSSARY.csv).",
+  "en": {
+    "heading": "The global community is very busy right now.",
+    "body": "Taking you to beanpool.org, where you can read about BeanPool and get the app.",
+    "go": "Go now",
+    "retry": "Try global again",
+    "apps": "Already using the BeanPool app? It keeps working as usual."
+  },
+  "es": {
+    "heading": "La comunidad global está muy ocupada en este momento.",
+    "body": "Te llevamos a beanpool.org, donde puedes leer sobre BeanPool y obtener la app.",
+    "go": "Ir ahora",
+    "retry": "Volver a intentar con global",
+    "apps": "¿Ya usas la app de BeanPool? Sigue funcionando como siempre.",
+    "machine": "Traducción automática"
+  },
+  "pt": {
+    "heading": "A comunidade global está muito movimentada neste momento.",
+    "body": "Estamos levando você para beanpool.org, onde você pode ler sobre o BeanPool e baixar o app.",
+    "go": "Ir agora",
+    "retry": "Tentar o global novamente",
+    "apps": "Já usa o app BeanPool? Ele continua funcionando normalmente.",
+    "machine": "Tradução automática"
+  },
+  "hi": {
+    "heading": "ग्लोबल समुदाय पर अभी बहुत भीड़ है।",
+    "body": "हम आपको beanpool.org ले जा रहे हैं, जहाँ आप BeanPool के बारे में पढ़ सकते हैं और ऐप पा सकते हैं।",
+    "go": "अभी जाएँ",
+    "retry": "ग्लोबल को फिर से आज़माएँ",
+    "apps": "क्या आप पहले से BeanPool ऐप इस्तेमाल करते हैं? वह हमेशा की तरह काम करता रहेगा।",
+    "machine": "मशीन अनुवाद"
+  },
+  "bn": {
+    "heading": "গ্লোবাল কমিউনিটিতে এখন খুব ভিড়।",
+    "body": "আপনাকে beanpool.org-এ নিয়ে যাওয়া হচ্ছে, যেখানে আপনি BeanPool সম্পর্কে পড়তে এবং অ্যাপটি পেতে পারেন।",
+    "go": "এখনই যান",
+    "retry": "গ্লোবাল আবার চেষ্টা করুন",
+    "apps": "আগে থেকেই BeanPool অ্যাপ ব্যবহার করছেন? সেটি আগের মতোই কাজ করবে।",
+    "machine": "মেশিন অনুবাদ"
+  },
+  "fr": {
+    "heading": "La communauté mondiale est très sollicitée en ce moment.",
+    "body": "Nous vous redirigeons vers beanpool.org, où vous pouvez en savoir plus sur BeanPool et obtenir l'application.",
+    "go": "Y aller maintenant",
+    "retry": "Réessayer la communauté mondiale",
+    "apps": "Vous utilisez déjà l'application BeanPool ? Elle continue de fonctionner normalement.",
+    "machine": "Traduction automatique"
+  },
+  "ar": {
+    "heading": "المجتمع العالمي مزدحم جدًا الآن.",
+    "body": "ننقلك الآن إلى beanpool.org، حيث يمكنك القراءة عن BeanPool والحصول على التطبيق.",
+    "go": "اذهب الآن",
+    "retry": "أعد محاولة المجتمع العالمي",
+    "apps": "هل تستخدم تطبيق BeanPool بالفعل؟ سيواصل العمل كالمعتاد.",
+    "machine": "ترجمة آلية"
+  },
+  "id": {
+    "heading": "Komunitas global sedang sangat ramai saat ini.",
+    "body": "Kami mengarahkan Anda ke beanpool.org, tempat Anda bisa membaca tentang BeanPool dan mendapatkan aplikasinya.",
+    "go": "Pergi sekarang",
+    "retry": "Coba komunitas global lagi",
+    "apps": "Sudah memakai aplikasi BeanPool? Aplikasi tetap berjalan seperti biasa.",
+    "machine": "Terjemahan mesin"
+  },
+  "ru": {
+    "heading": "Глобальное сообщество сейчас очень загружено.",
+    "body": "Перенаправляем вас на beanpool.org, где можно прочитать о BeanPool и получить приложение.",
+    "go": "Перейти сейчас",
+    "retry": "Попробовать глобальное сообщество снова",
+    "apps": "Уже пользуетесь приложением BeanPool? Оно продолжает работать как обычно.",
+    "machine": "Машинный перевод"
+  },
+  "zh-Hans": {
+    "heading": "全球社区现在非常繁忙。",
+    "body": "正在带你前往 beanpool.org，你可以在那里了解 BeanPool 并获取应用。",
+    "go": "立即前往",
+    "retry": "再试一次全球社区",
+    "apps": "已经在用 BeanPool 应用？它会照常运行。",
+    "machine": "机器翻译"
+  },
+  "zh-Hant": {
+    "heading": "全球社群現在非常繁忙。",
+    "body": "正在帶你前往 beanpool.org，你可以在那裡了解 BeanPool 並取得應用程式。",
+    "go": "立即前往",
+    "retry": "再試一次全球社群",
+    "apps": "已經在用 BeanPool 應用程式？它會照常運作。",
+    "machine": "機器翻譯"
+  },
+  "it": {
+    "heading": "La comunità globale è molto affollata in questo momento.",
+    "body": "Ti stiamo portando su beanpool.org, dove puoi leggere di BeanPool e scaricare l'app.",
+    "go": "Vai ora",
+    "retry": "Riprova con la comunità globale",
+    "apps": "Usi già l'app BeanPool? Continua a funzionare come sempre.",
+    "machine": "Traduzione automatica"
+  },
+  "de": {
+    "heading": "Die globale Gemeinschaft ist gerade sehr ausgelastet.",
+    "body": "Wir bringen dich zu beanpool.org, wo du über BeanPool lesen und die App holen kannst.",
+    "go": "Jetzt hingehen",
+    "retry": "Globale Gemeinschaft erneut versuchen",
+    "apps": "Du nutzt schon die BeanPool-App? Sie funktioniert weiter wie gewohnt.",
+    "machine": "Maschinelle Übersetzung"
+  },
+  "tr": {
+    "heading": "Küresel topluluk şu anda çok yoğun.",
+    "body": "Sizi beanpool.org'a götürüyoruz; orada BeanPool hakkında okuyabilir ve uygulamayı edinebilirsiniz.",
+    "go": "Şimdi git",
+    "retry": "Küresel topluluğu yeniden dene",
+    "apps": "BeanPool uygulamasını zaten kullanıyor musunuz? Her zamanki gibi çalışmaya devam eder.",
+    "machine": "Makine çevirisi"
+  },
+  "sw": {
+    "heading": "Jumuiya ya kimataifa ina shughuli nyingi sana sasa hivi.",
+    "body": "Tunakupeleka kwenye beanpool.org, ambako unaweza kusoma kuhusu BeanPool na kupata programu.",
+    "go": "Nenda sasa",
+    "retry": "Jaribu jumuiya ya kimataifa tena",
+    "apps": "Tayari unatumia programu ya BeanPool? Inaendelea kufanya kazi kama kawaida.",
+    "machine": "Tafsiri ya mashine"
+  },
+  "ml": {
+    "heading": "ഗ്ലോബൽ കമ്മ്യൂണിറ്റിയിൽ ഇപ്പോൾ വലിയ തിരക്കാണ്.",
+    "body": "നിങ്ങളെ beanpool.org-ലേക്ക് കൊണ്ടുപോകുന്നു; അവിടെ BeanPool-നെക്കുറിച്ച് വായിക്കാനും ആപ്പ് നേടാനും കഴിയും.",
+    "go": "ഇപ്പോൾ പോകുക",
+    "retry": "ഗ്ലോബൽ വീണ്ടും ശ്രമിക്കുക",
+    "apps": "ഇതിനകം BeanPool ആപ്പ് ഉപയോഗിക്കുന്നുണ്ടോ? അത് പതിവുപോലെ പ്രവർത്തിക്കും.",
+    "machine": "മെഷീൻ വിവർത്തനം"
+  },
+  "ta": {
+    "heading": "உலகளாவிய சமூகம் இப்போது மிகவும் பரபரப்பாக உள்ளது.",
+    "body": "உங்களை beanpool.org தளத்திற்கு அழைத்துச் செல்கிறோம்; அங்கே BeanPool பற்றிப் படிக்கலாம், செயலியையும் பெறலாம்.",
+    "go": "இப்போதே செல்லுங்கள்",
+    "retry": "உலகளாவியதை மீண்டும் முயற்சிக்கவும்",
+    "apps": "ஏற்கனவே BeanPool செயலியைப் பயன்படுத்துகிறீர்களா? அது வழக்கம் போல் வேலை செய்யும்.",
+    "machine": "இயந்திர மொழிபெயர்ப்பு"
+  },
+  "uk": {
+    "heading": "Глобальна спільнота зараз дуже завантажена.",
+    "body": "Перенаправляємо вас на beanpool.org, де можна прочитати про BeanPool і отримати застосунок.",
+    "go": "Перейти зараз",
+    "retry": "Спробувати глобальну спільноту ще раз",
+    "apps": "Уже користуєтеся застосунком BeanPool? Він і далі працює як звичайно.",
+    "machine": "Машинний переклад"
+  },
+  "ur": {
+    "heading": "گلوبل کمیونٹی پر اس وقت بہت زیادہ رش ہے۔",
+    "body": "ہم آپ کو beanpool.org لے جا رہے ہیں، جہاں آپ BeanPool کے بارے میں پڑھ سکتے ہیں اور ایپ حاصل کر سکتے ہیں۔",
+    "go": "ابھی جائیں",
+    "retry": "گلوبل کو دوبارہ آزمائیں",
+    "apps": "کیا آپ پہلے سے BeanPool ایپ استعمال کر رہے ہیں؟ وہ معمول کے مطابق کام کرتی رہے گی۔",
+    "machine": "مشینی ترجمہ"
+  },
+  "fa": {
+    "heading": "جامعهٔ جهانی همین حالا بسیار شلوغ است.",
+    "body": "شما را به beanpool.org می‌بریم؛ آنجا می‌توانید دربارهٔ BeanPool بخوانید و برنامه را دریافت کنید.",
+    "go": "همین حالا بروید",
+    "retry": "دوباره جامعهٔ جهانی را امتحان کنید",
+    "apps": "از قبل از برنامهٔ BeanPool استفاده می‌کنید؟ مثل همیشه کار می‌کند.",
+    "machine": "ترجمهٔ ماشینی"
+  },
+  "vi": {
+    "heading": "Cộng đồng toàn cầu đang rất đông lúc này.",
+    "body": "Chúng tôi đang đưa bạn đến beanpool.org, nơi bạn có thể đọc về BeanPool và tải ứng dụng.",
+    "go": "Đi ngay",
+    "retry": "Thử lại cộng đồng toàn cầu",
+    "apps": "Bạn đã dùng ứng dụng BeanPool? Ứng dụng vẫn hoạt động bình thường.",
+    "machine": "Bản dịch máy"
+  },
+  "el": {
+    "heading": "Η παγκόσμια κοινότητα έχει πολύ μεγάλη κίνηση αυτή τη στιγμή.",
+    "body": "Σας μεταφέρουμε στο beanpool.org, όπου μπορείτε να διαβάσετε για το BeanPool και να αποκτήσετε την εφαρμογή.",
+    "go": "Μετάβαση τώρα",
+    "retry": "Δοκιμάστε ξανά την παγκόσμια κοινότητα",
+    "apps": "Χρησιμοποιείτε ήδη την εφαρμογή BeanPool; Συνεχίζει να λειτουργεί κανονικά.",
+    "machine": "Αυτόματη μετάφραση"
+  },
+  "fil": {
+    "heading": "Napakaabala ng pandaigdigang komunidad ngayon.",
+    "body": "Dinadala ka namin sa beanpool.org, kung saan mababasa mo ang tungkol sa BeanPool at makukuha ang app.",
+    "go": "Pumunta na ngayon",
+    "retry": "Subukang muli ang pandaigdigang komunidad",
+    "apps": "Gumagamit ka na ba ng BeanPool app? Patuloy itong gagana gaya ng dati.",
+    "machine": "Pagsasalin ng makina"
+  },
+  "ja": {
+    "heading": "グローバルコミュニティは現在とても混み合っています。",
+    "body": "beanpool.org に移動します。そこで BeanPool について読んだり、アプリを入手したりできます。",
+    "go": "今すぐ移動",
+    "retry": "グローバルをもう一度試す",
+    "apps": "すでに BeanPool アプリをお使いですか？ アプリはいつもどおり使えます。",
+    "machine": "機械翻訳"
+  },
+  "ko": {
+    "heading": "지금 글로벌 커뮤니티가 매우 붐비고 있습니다.",
+    "body": "beanpool.org로 이동합니다. 그곳에서 BeanPool에 대해 읽고 앱을 받을 수 있습니다.",
+    "go": "지금 이동",
+    "retry": "글로벌 다시 시도",
+    "apps": "이미 BeanPool 앱을 사용 중이신가요? 앱은 평소처럼 작동합니다.",
+    "machine": "기계 번역"
+  }
+}

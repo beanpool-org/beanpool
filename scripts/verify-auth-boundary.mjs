@@ -32,6 +32,7 @@ const PROTECTED_ROUTES = [
     '/api/marketplace/posts/remove',
     '/api/marketplace/posts/update',
     '/api/marketplace/posts/accept',
+    '/api/marketplace/posts/pay-now',
     '/api/marketplace/posts/request',
     '/api/marketplace/posts/pause',
     '/api/marketplace/posts/resume',

@@ -1,10 +1,13 @@
 import { render, screen, waitFor, act, fireEvent, within } from '@testing-library/react';
-import { describe, it, expect, vi, beforeEach } from 'vitest';
+import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
 import React from 'react';
+import { readFileSync } from 'node:fs';
+import path from 'node:path';
 import { MarketplacePage } from './MarketplacePage';
 import type { BeanPoolIdentity } from '../lib/identity';
 import * as api from '../lib/api';
-import { SAVE_SEARCH_BUTTON, livePostChange, setLanguage } from '@beanpool/core';
+import { SAVE_SEARCH_BUTTON, livePostChange, setLanguage, chatAboutDrafts, INTEREST_IDS, INTERESTS_WORDS, interestsShown } from '@beanpool/core';
+import { resetCommunityInfoOnce } from '../lib/visitor-lobby-gate';
 import { routeLivePostChange, resetLivePostsForTest } from '../lib/live-posts';
 import { ACCOUNT_EPOCH_KEY, resetAccountEpochForTest } from '../lib/account-epoch';
 import { epochEndsInAnotherTab } from '../lib/another-tab';
@@ -39,8 +42,10 @@ vi.mock('../lib/profile-status', () => ({
     describeMissing: vi.fn(() => ''),
 }));
 
+// The lightbox draws nothing here; what the page hands it is read from its props (DW3's several-photos case).
+const lightboxProps = vi.hoisted(() => ({ last: null as null | { photos: string[]; initialIndex?: number } }));
 vi.mock('../components/ImageLightbox', () => ({
-    ImageLightbox: () => null,
+    ImageLightbox: (props: { photos: string[]; initialIndex?: number }) => { lightboxProps.last = props; return null; },
 }));
 
 vi.mock('../components/ActivityWaterfall', () => ({
@@ -56,7 +61,7 @@ const identity: BeanPoolIdentity = {
 
 const posts = [{
     id: 'post-1', title: 'Bicycle Repair', description: 'Fix gears', type: 'offer', category: 'services',
-    credits: 20, status: 'active', authorPublicKey: 'member-david', authorCallsign: 'David',
+    price_c: 2000, status: 'active', authorPublicKey: 'member-david', authorCallsign: 'David',
     createdAt: '2026-09-15T00:00:00Z',
 }];
 
@@ -69,7 +74,7 @@ describe('MarketplacePage: the viewer balance is a member-only request', () => {
         vi.spyOn(api, 'getTreasuries').mockResolvedValue({ treasuries: [] });
         vi.spyOn(api, 'getMembers').mockResolvedValue([]);
         vi.spyOn(api, 'getNodeInfo').mockResolvedValue({ peerNodes: [] } as any);
-        vi.spyOn(api, 'getBalance').mockResolvedValue({ balance: 0, isBlockedFromTrading: false } as any);
+        vi.spyOn(api, 'getBalance').mockResolvedValue({ balance_c: 0, isBlockedFromTrading: false } as any);
     });
 
     it('never asks for the balance of a guest', async () => {
@@ -105,10 +110,18 @@ describe("MarketplacePage: a saved search's See more on Home fills the search (C
         vi.spyOn(api, 'getTreasuries').mockResolvedValue({ treasuries: [] });
         vi.spyOn(api, 'getMembers').mockResolvedValue([]);
         vi.spyOn(api, 'getNodeInfo').mockResolvedValue({ peerNodes: [] } as any);
-        vi.spyOn(api, 'getBalance').mockResolvedValue({ balance: 0, isBlockedFromTrading: false } as any);
+        vi.spyOn(api, 'getBalance').mockResolvedValue({ balance_c: 0, isBlockedFromTrading: false } as any);
     });
 
     it('opens with the words in the search box, once, and the list narrowed to them', async () => {
+        // The node narrows a search to its words, as the real one does. A node that answered every search with every listing
+        // would put Bicycle Repair back when the page's debounced read (300 ms after the words went in) landed, and "the list
+        // narrowed to them" would hold only until then: a runner that took longer than that to reach the check failed it.
+        const everything = [...posts, { ...posts[0], id: 'post-2', title: 'Fresh eggs', description: 'A dozen', category: 'food' }];
+        vi.spyOn(api, 'getMarketplacePosts').mockImplementation((async (filter: { q?: string }) => {
+            const words = (filter?.q ?? '').toLowerCase().split(/\s+/).filter(Boolean);
+            return everything.filter(p => words.length === 0 || words.some(w => `${p.title} ${p.description}`.toLowerCase().includes(w)));
+        }) as any);
         const onSearchOpened = vi.fn();
         render(<MarketplacePage identity={identity} openSearch="  eggs " onSearchOpened={onSearchOpened} />);
         await screen.findByText('Fresh eggs');
@@ -174,7 +187,7 @@ describe('MarketplacePage: events in the feed (docs/events-on-the-map.md §3, sl
     const HOUR = 60 * 60 * 1000;
     const inHours = (h: number) => new Date(Date.now() + h * HOUR).toISOString();
     const event = (id: string, title: string, extra: Record<string, unknown> = {}) => ({
-        id, type: 'event', category: 'community', title, description: 'Bring gloves', credits: 0, priceType: 'fixed',
+        id, type: 'event', category: 'community', title, description: 'Bring gloves', price_c: 0, priceType: 'fixed',
         status: 'active', active: true, authorPublicKey: 'host-pk', authorCallsign: 'Hazel', createdAt: new Date().toISOString(),
         lat: -28.55, lng: 153.5, eventStartAt: inHours(30), eventPlaceName: 'Bindarrabi Hall', eventState: 'scheduled',
         goingCount: 7, interestedCount: 3, myRsvp: null, ...extra,
@@ -191,7 +204,7 @@ describe('MarketplacePage: events in the feed (docs/events-on-the-map.md §3, sl
         vi.spyOn(api, 'getTreasuries').mockResolvedValue({ treasuries: [] });
         vi.spyOn(api, 'getMembers').mockResolvedValue([]);
         vi.spyOn(api, 'getNodeInfo').mockResolvedValue({ peerNodes: [] } as any);
-        vi.spyOn(api, 'getBalance').mockResolvedValue({ balance: 0, isBlockedFromTrading: false } as any);
+        vi.spyOn(api, 'getBalance').mockResolvedValue({ balance_c: 0, isBlockedFromTrading: false } as any);
     });
 
     it('asks the node for events, shows them as event cards, and leaves out ended ones', async () => {
@@ -282,18 +295,20 @@ describe('MarketplacePage: events in the feed (docs/events-on-the-map.md §3, sl
         expect(onPostOpened).toHaveBeenCalled();
     });
 
-    it('opens the event detail from the card, with the host line', async () => {
+    it("opens the event detail from the card, with the host's box", async () => {
         render(<MarketplacePage identity={identity} />);
-        const open = await screen.findByRole('button', { name: 'Open event: Working bee' });
+        const open = await screen.findByRole('button', { name: /^Open event: Working bee(,|$)/ });
         await act(async () => { open.click(); });
         const detail = await screen.findByTestId('event-detail');
-        expect(detail).toHaveTextContent('Hosted by Hazel');
+        // The host is the box a listing's "Posted by" is (components/AuthorCard.tsx): the label above the button that opens them.
+        expect(within(screen.getByTestId('event-host-open').parentElement!).getByText('Hosted by')).toBeInTheDocument();
+        expect(screen.getByTestId('event-host-open')).toHaveTextContent('Hazel');
         expect(detail).toHaveTextContent('Bindarrabi Hall');
     });
 
     it('item and event detail pages use full width on narrow screens and cap at readable max-w-3xl on wide screens', async () => {
         render(<MarketplacePage identity={identity} />);
-        const open = await screen.findByRole('button', { name: 'Open event: Working bee' });
+        const open = await screen.findByRole('button', { name: /^Open event: Working bee(,|$)/ });
         await act(async () => { open.click(); });
         const detail = await screen.findByTestId('event-detail');
         const container = detail.parentElement as HTMLElement;
@@ -347,7 +362,7 @@ describe('MarketplacePage: "Your events" under ★ For You', () => {
         vi.spyOn(api, 'getTreasuries').mockResolvedValue({ treasuries: [] });
         vi.spyOn(api, 'getMembers').mockResolvedValue([]);
         vi.spyOn(api, 'getNodeInfo').mockResolvedValue({ peerNodes: [] } as any);
-        vi.spyOn(api, 'getBalance').mockResolvedValue({ balance: 0, isBlockedFromTrading: false } as any);
+        vi.spyOn(api, 'getBalance').mockResolvedValue({ balance_c: 0, isBlockedFromTrading: false } as any);
         vi.spyOn(api, 'getMyEvents').mockResolvedValue([mine('ev-1', 'Working bee')] as any);
     });
 
@@ -395,7 +410,7 @@ describe('MarketplacePage: "Your events" under ★ For You', () => {
         localStorage.removeItem('bp_fav_categories');
         const save = vi.spyOn(api, 'saveHomePreferences').mockResolvedValue({ success: true });
         await openForYou();
-        await act(async () => { screen.getByRole('button', { name: /Food & Produce/ }).click(); });
+        await act(async () => { screen.getByRole('button', { name: /^🥕\s*Food/u }).click(); });
         expect(JSON.parse(localStorage.getItem('bp_fav_categories')!)).toEqual(['food']);
         await waitFor(() => expect(save).toHaveBeenCalledWith(identity.publicKey, { interests: ['food'] }));
         localStorage.removeItem('bp_fav_categories');
@@ -407,7 +422,7 @@ describe('MarketplacePage: "Your events" under ★ For You', () => {
         await openForYou();
         epochEndsInAnotherTab('signed-out');
         try {
-            await act(async () => { screen.getByRole('button', { name: /Food & Produce/ }).click(); });
+            await act(async () => { screen.getByRole('button', { name: /^🥕\s*Food/u }).click(); });
             expect(localStorage.getItem('bp_fav_categories')).toBeNull();
             expect(save).not.toHaveBeenCalled();
         } finally {
@@ -425,6 +440,99 @@ describe('MarketplacePage: "Your events" under ★ For You', () => {
     });
 });
 
+// #3408 slice I3: ★ For You is core's one rule (interests.ts isStarred), the one Home orders by. A theme star finds a listing by
+// a tag at or under the theme's root, wherever the listing is filed; a category star finds older category words too (the
+// phone's rule, design §1.6 item 3). The panel's chips are the node's list (features.interestIds), in the picker's order, with
+// the short chip words, the same as Home's.
+describe('MarketplacePage: ★ For You by stars over tags (#3408)', () => {
+    const at = '2026-09-15T00:00:00Z';
+    const listing = (id: string, title: string, category: string, tags?: string[], type = 'offer') => ({
+        id, title, description: '', type, category, price_c: 1000, status: 'active', authorPublicKey: 'member-david',
+        authorCallsign: 'David', createdAt: at, ...(tags ? { tags } : {}),
+    });
+    const listings = [
+        listing('p-bike', 'Bicycle Repair', 'services'),
+        listing('p-guitar', 'Guitar lessons', 'education', ['arts.music.guitar']),
+        listing('p-pa', 'PA speakers to borrow', 'general', ['general.hire.sound-hire']),
+        listing('p-mend', 'Jeans mended', 'services', ['services.sewing.clothes-mending']),
+        listing('p-jam', 'Plum jam', 'food_produce'),
+        listing('p-gig', 'Open mic night', 'arts', ['arts.music.singing'], 'event'),
+    ];
+
+    beforeEach(() => {
+        vi.restoreAllMocks();
+        localStorage.removeItem('bp_fav_categories');
+        resetCommunityInfoOnce();
+        vi.spyOn(api, 'getMarketplacePosts').mockResolvedValue(listings as any);
+        vi.spyOn(api, 'getTreasuries').mockResolvedValue({ treasuries: [] });
+        vi.spyOn(api, 'getMembers').mockResolvedValue([]);
+        vi.spyOn(api, 'getNodeInfo').mockResolvedValue({ peerNodes: [] } as any);
+        vi.spyOn(api, 'getBalance').mockResolvedValue({ balance_c: 0, isBlockedFromTrading: false } as any);
+        vi.spyOn(api, 'getMyEvents').mockResolvedValue([] as any);
+        vi.spyOn(api, 'saveHomePreferences').mockResolvedValue({ success: true });
+        vi.spyOn(api, 'getCommunityInfo').mockResolvedValue({ features: { interestIds: [...INTEREST_IDS] } } as any);
+    });
+    afterEach(() => {
+        localStorage.removeItem('bp_fav_categories');
+        resetCommunityInfoOnce();
+    });
+
+    const openForYou = async (stars: string[]) => {
+        localStorage.setItem('bp_fav_categories', JSON.stringify(stars));
+        render(<MarketplacePage identity={identity} />);
+        await screen.findByText('Bicycle Repair');
+        await act(async () => { screen.getByRole('button', { name: '★ For You' }).click(); });
+    };
+    const titlesShown = () => listings.map(l => l.title).filter(t => screen.queryAllByText(t).length > 0);
+
+    it.each([
+        [['music'], ['Guitar lessons', 'PA speakers to borrow']],
+        [['clothing'], ['Jeans mended']],
+        [['fun'], ['PA speakers to borrow']],
+        [['services'], ['Bicycle Repair', 'Jeans mended']],
+        [['food'], ['Plum jam']],
+        [['culture'], []],
+        [['music', 'services'], ['Bicycle Repair', 'Guitar lessons', 'PA speakers to borrow', 'Jeans mended']],
+    ])('stars %j show %j: by tag wherever filed, by category (older words too), never an event or a poll', async (stars, shown) => {
+        await openForYou(stars);
+        await waitFor(() => expect(titlesShown()).toEqual(shown));
+    });
+
+    it("the panel is the node's 22 in the picker's order with the short words; the collapsed line shows a theme's emoji", async () => {
+        await openForYou(['music']);
+        expect(await screen.findByText('Prioritizing: 🎵')).toBeInTheDocument();
+        await act(async () => { screen.getByText('Prioritizing: 🎵').click(); });
+        const music = await screen.findByRole('button', { name: /^🎵\s*Music\s*★$/u });
+        const panel = music.parentElement!;
+        const chips = within(panel).getAllByRole('button');
+        expect(chips).toHaveLength(INTEREST_IDS.length);
+        expect(chips.map(c => c.textContent!.replace('★', '').trim())).toEqual(interestsShown(INTEREST_IDS).map(i => `${i.emoji}${i.short}`));
+        expect(within(panel).queryByText('Food & Produce')).toBeNull();
+        // A star on a theme is kept on the account, as a category's is.
+        await act(async () => { within(panel).getByRole('button', { name: /^🏃\s*Sport$/u }).click(); });
+        expect(JSON.parse(localStorage.getItem('bp_fav_categories')!)).toEqual(['music', 'sport']);
+        await waitFor(() => expect(api.saveHomePreferences).toHaveBeenCalledWith(identity.publicKey, { interests: ['music', 'sport'] }));
+        await waitFor(() => expect(titlesShown()).toEqual(['Guitar lessons', 'PA speakers to borrow']));
+    });
+
+    it("the panel's line is core's one line for starring, as Home's card and the phone's panel say it: never \"categories\"", async () => {
+        await openForYou(['music']);
+        await act(async () => { (await screen.findByText('Prioritizing: 🎵')).click(); });
+        // The line under the heading, read by its place, so the words are what is judged.
+        const line = (await screen.findByTestId('for-you-panel-heading')).nextElementSibling!;
+        expect(line.textContent!.trim()).toBe(INTERESTS_WORDS.line);
+        expect(line.textContent).not.toMatch(/categor/i);
+    });
+
+    it('a node that names no list keeps the 17 categories and no theme chip', async () => {
+        vi.mocked(api.getCommunityInfo).mockResolvedValue({ features: {} } as any);
+        await openForYou([]);
+        const food = await screen.findByRole('button', { name: /^🥕\s*Food$/u });
+        expect(within(food.parentElement!).getAllByRole('button')).toHaveLength(17);
+        expect(screen.queryByRole('button', { name: /^🎵\s*Music/u })).toBeNull();
+    });
+});
+
 // Card View used to stretch every tile to the tallest cell in its row. A poll — four answers, the open-ballot
 // note, the turnout row — is much taller than a listing tile, so the tiles sharing its row grew a dead gap
 // between their description and VIEW (Marty, 2026-09-24). The grid still stretches cells; a tile no longer opts
@@ -432,7 +540,7 @@ describe('MarketplacePage: "Your events" under ★ For You', () => {
 describe('MarketplacePage: Card View gives tiles their own height', () => {
     const poll = {
         id: 'poll-1', type: 'poll', category: 'community', title: 'Where should the tool shed go?',
-        description: 'North gate or south barn?', credits: 0, priceType: 'fixed', status: 'active', active: true,
+        description: 'North gate or south barn?', price_c: 0, priceType: 'fixed', status: 'active', active: true,
         authorPublicKey: 'member-ada', authorCallsign: 'Ada', createdAt: '2026-09-16T00:00:00Z',
         pollOptions: [
             { id: 'o1', text: 'It is Amazing and we should start on it this weekend', votes: 2, percentage: 50 },
@@ -445,7 +553,7 @@ describe('MarketplacePage: Card View gives tiles their own height', () => {
     // One tile with a photo and a long description, one with neither: the two extremes of a tile's own height.
     const chainsaw = {
         id: 'post-2', title: 'Chainsaw', description: 'A very long description. '.repeat(20), type: 'offer',
-        category: 'tools', credits: 5, status: 'active', authorPublicKey: 'member-eve', authorCallsign: 'Eve',
+        category: 'tools', price_c: 500, status: 'active', authorPublicKey: 'member-eve', authorCallsign: 'Eve',
         createdAt: '2026-09-14T00:00:00Z', photos: ['/assets/bean.png'],
     };
 
@@ -455,7 +563,7 @@ describe('MarketplacePage: Card View gives tiles their own height', () => {
         vi.spyOn(api, 'getTreasuries').mockResolvedValue({ treasuries: [] });
         vi.spyOn(api, 'getMembers').mockResolvedValue([]);
         vi.spyOn(api, 'getNodeInfo').mockResolvedValue({ peerNodes: [] } as any);
-        vi.spyOn(api, 'getBalance').mockResolvedValue({ balance: 0, isBlockedFromTrading: false } as any);
+        vi.spyOn(api, 'getBalance').mockResolvedValue({ balance_c: 0, isBlockedFromTrading: false } as any);
     });
 
     /** The clickable grid cell around a listing, and the card inside it. */
@@ -469,18 +577,21 @@ describe('MarketplacePage: Card View gives tiles their own height', () => {
         await screen.findByText('Bicycle Repair');
     };
 
-    it('does not stretch a tile, or its cell, to the height of the row', async () => {
+    // G2 (DESIGN-market-grid-sizes-fable.md §0.3, §2.2) replaces #1092's rule. #1092 kept every tile at its own height and
+    // shrank its cell with `self-start`, so a click or the focus ring never covered blank cell space; the price was a grid of
+    // four tile sizes with blank under every short one (Marty, 4 Nov). Now the cell IS the card: the grid stretches the
+    // cell to its row and the tile fills the cell, so there is still no blank space around a card, and a row's tiles are one
+    // height. jsdom does no layout: the heights are measured in e2e/market-grid-shots.mjs, which fails on a `self-start`.
+    it('makes the cell the card: the cell stretches to its row and the tile fills the cell', async () => {
         await openGrid();
         for (const title of ['Bicycle Repair', 'Chainsaw']) {
             // Anchor: this really is the tile's own root, not some wrapper.
             expect(tileOf(title).className).toContain('flex flex-col');
-            expect(tileOf(title).className).not.toMatch(/(^|\s)h-full(\s|$)/);
-            expect(cellOf(title).className).not.toMatch(/(^|\s)h-full(\s|$)/);
-            // Dropping `h-full` is only half of it. The cell IS the grid item, and a grid with no `items-*`
-            // stretches its items to the row, so the cell stayed row-tall while the tile shrank — and the cell
-            // is what carries the click and the focus ring. `self-start` is what actually shrinks the cell.
-            // jsdom does no layout, so the height itself is measured in e2e/market-grid-shots.mjs.
-            expect(cellOf(title).className).toMatch(/(^|\s)self-start(\s|$)/);
+            expect(tileOf(title).className).toMatch(/(^|\s)h-full(\s|$)/);
+            expect(cellOf(title).className).toMatch(/(^|\s)h-full(\s|$)/);
+            expect(cellOf(title).className).not.toMatch(/(^|\s)self-(start|end|center)(\s|$)/);
+            // The cell's focus ring follows the card's corners.
+            expect(cellOf(title).className).toContain('rounded-[14px]');
         }
     });
 
@@ -502,11 +613,21 @@ describe('MarketplacePage: Card View gives tiles their own height', () => {
         }
     });
 
-    it('gives the poll two of the columns at every width, and lays its answers out in two from md up', async () => {
+    // Marty, 5 Nov 2026 (a desktop screenshot of the grid): the 2 x 2 square left half the poll empty beside the taller event
+    // tiles. "yes two wide it is but make sure it filled correctly. we dont want 2 wide with heaps of space." This replaces G2's
+    // whole row at two and three columns and 2 x 2 from four (DESIGN-market-grid-sizes-fable.md §2.3), for the grid only.
+    it('gives the poll two cells at every column count and one row, a summary with nothing to vote with that opens the poll', async () => {
         await openGrid();
-        // At 320 px with 1.3x text one column of two clipped "Other": the whole row on a phone, two columns from md up.
-        expect(pollCard().parentElement!.className.split(/\s+/)).toContain('col-span-2');
-        expect(pollOptions().className).toContain('md:grid-cols-2');
+        const cell = pollCard().parentElement!;
+        expect(cell.className.split(/\s+/).filter(c => /(col|row)-span-/.test(c))).toEqual(['col-span-2']);
+        // Nothing on the grid's poll votes: no answer is a button, and the tile is the one button, named as the poll.
+        expect(screen.getByText('Neither').closest('button')).toBeNull();
+        const tile = screen.getByRole('button', { name: /^Poll: Where should the tool shed go\?\. 4 answers, 4 votes\. Opens to vote$/ });
+        expect(within(tile).queryAllByRole('button')).toHaveLength(0);
+        fireEvent.click(within(tile).getByText('Neither'));
+        // The poll's page: the full card, where it is voted.
+        expect(await screen.findByRole('button', { name: /Back to Market/ })).toBeInTheDocument();
+        expect(screen.getByText('Neither').closest('button')).not.toBeNull();
     });
 
     // A two-column tile cannot start in the last column of a row: auto-placement moves it down and leaves that
@@ -521,11 +642,19 @@ describe('MarketplacePage: Card View gives tiles their own height', () => {
         expect(gridEl.className).toContain('grid-flow-row-dense');
     });
 
-    it('shows poll answers in full in the grid — a ballot option you cannot read is not a choice', async () => {
+    // The grid's tile is a summary (an answer one line, ending in "…"), never a ballot; the poll is voted on its page, and there
+    // every answer is shown in full — a ballot option you cannot read is not a choice.
+    it('shows poll answers in full on the poll\'s page, where the grid\'s tile opens it to be voted', async () => {
         await openGrid();
-        const label = screen.getByText('It is Amazing and we should start on it this weekend');
-        expect(label.className).toContain('break-words');
-        expect(label.className).not.toMatch(/(^|\s)truncate(\s|$)/);
+        const onTile = screen.getByText('It is Amazing and we should start on it this weekend');
+        expect(onTile.className).toMatch(/(^|\s)truncate(\s|$)/);
+        expect(onTile.closest('button')).toBeNull();
+        fireEvent.click(onTile);
+        await screen.findByRole('button', { name: /Back to Market/ });
+        const onPage = screen.getByText('It is Amazing and we should start on it this weekend');
+        expect(onPage.closest('button')).not.toBeNull();
+        expect(onPage.className).toContain('break-words');
+        expect(onPage.className).not.toMatch(/(^|\s)truncate(\s|$)/);
     });
 
     it('leaves List View exactly as it was', async () => {
@@ -545,7 +674,7 @@ describe('MarketplacePage: Card View gives tiles their own height', () => {
 // lib/sync.ts routes it.
 describe('MarketplacePage: a listing pushed over the live feed', () => {
     const pushed = (extra: Record<string, unknown> = {}) => ({
-        id: 'post-9', type: 'offer', category: 'food', title: 'Spare lemons', description: 'A bag of them', credits: 5,
+        id: 'post-9', type: 'offer', category: 'food', title: 'Spare lemons', description: 'A bag of them', price_c: 500,
         priceType: 'fixed', authorPublicKey: 'member-erin', authorCallsign: 'Erin', createdAt: '2026-09-24T01:00:00.000Z',
         updatedAt: '2026-09-24T01:00:00.000Z', active: true, status: 'active', audienceScope: 'public', repeatable: false,
         ...extra,
@@ -563,7 +692,7 @@ describe('MarketplacePage: a listing pushed over the live feed', () => {
         vi.spyOn(api, 'getTreasuries').mockResolvedValue({ treasuries: [] });
         vi.spyOn(api, 'getMembers').mockResolvedValue([]);
         vi.spyOn(api, 'getNodeInfo').mockResolvedValue({ peerNodes: [] } as any);
-        vi.spyOn(api, 'getBalance').mockResolvedValue({ balance: 0, isBlockedFromTrading: false } as any);
+        vi.spyOn(api, 'getBalance').mockResolvedValue({ balance_c: 0, isBlockedFromTrading: false } as any);
     });
 
     it('a new listing appears without asking the node for the list again', async () => {
@@ -609,15 +738,15 @@ describe('MarketplacePage: a listing pushed over the live feed', () => {
     });
 
     it('a listing pushed while the page was still loading survives the load', async () => {
-        // The feed read and the viewer's-own read are both held until the push has landed.
+        // The feed read, the viewer's-own read and the events read beside the feed (market order S2) are held until the push has landed.
         const pending: Array<(v: any) => void> = [];
         vi.mocked(api.getMarketplacePosts).mockImplementation(() => new Promise(r => { pending.push(r); }));
         render(<MarketplacePage identity={identity} />);
-        await waitFor(() => expect(pending.length).toBe(2));
+        await waitFor(() => expect(pending.length).toBe(3));
 
         // The list was read before this listing existed.
         await push({ type: 'new_post', post: pushed() });
-        await act(async () => { pending[0](posts); pending[1]([]); });
+        await act(async () => { pending[0](posts); pending[1]([]); pending[2]([]); });
 
         expect(await screen.findByText('Bicycle Repair')).toBeTruthy();
         expect(await screen.findByText('Spare lemons')).toBeTruthy();
@@ -655,7 +784,7 @@ describe('MarketplacePage: links in a post stay plain text (G11-e)', () => {
     const DESCRIPTION = 'Claim yours: https://phish.example/win or <a href="https://phish.example/x">here</a>';
     const linkPost = {
         id: 'post-link', title: TITLE, description: DESCRIPTION, type: 'offer', category: 'services',
-        credits: 5, status: 'active', active: true, authorPublicKey: 'member-eve', authorCallsign: 'Eve',
+        price_c: 500, status: 'active', active: true, authorPublicKey: 'member-eve', authorCallsign: 'Eve',
         createdAt: '2026-09-15T00:00:00Z',
     };
     const phishLinks = (root: ParentNode) =>
@@ -667,7 +796,7 @@ describe('MarketplacePage: links in a post stay plain text (G11-e)', () => {
         vi.spyOn(api, 'getTreasuries').mockResolvedValue({ treasuries: [] });
         vi.spyOn(api, 'getMembers').mockResolvedValue([]);
         vi.spyOn(api, 'getNodeInfo').mockResolvedValue({ peerNodes: [] } as any);
-        vi.spyOn(api, 'getBalance').mockResolvedValue({ balance: 0, isBlockedFromTrading: false } as any);
+        vi.spyOn(api, 'getBalance').mockResolvedValue({ balance_c: 0, isBlockedFromTrading: false } as any);
     });
 
     it('in every board view, a URL, a www. address and an <a> tag are text, never a link', async () => {
@@ -698,7 +827,7 @@ describe('MarketplacePage: a local community refuses its listings to a non-membe
         vi.spyOn(api, 'getTreasuries').mockResolvedValue({ treasuries: [] });
         vi.spyOn(api, 'getMembers').mockResolvedValue([]);
         vi.spyOn(api, 'getNodeInfo').mockResolvedValue({ peerNodes: [] } as any);
-        vi.spyOn(api, 'getBalance').mockResolvedValue({ balance: 0, isBlockedFromTrading: false } as any);
+        vi.spyOn(api, 'getBalance').mockResolvedValue({ balance_c: 0, isBlockedFromTrading: false } as any);
     });
 
     it('shows the members-only card with a link to the global community, and no error box', async () => {
@@ -717,7 +846,7 @@ describe('MarketplacePage (deals-s1): recurring Offer and deal visibility', () =
         description: 'Weekly advice and garden walkthrough',
         type: 'offer',
         category: 'services',
-        credits: 45,
+        price_c: 4500,
         priceType: 'fixed',
         status: 'active',
         repeatable: true,
@@ -732,7 +861,7 @@ describe('MarketplacePage (deals-s1): recurring Offer and deal visibility', () =
         description: 'Runs well',
         type: 'offer',
         category: 'goods',
-        credits: 30,
+        price_c: 3000,
         priceType: 'fixed',
         status: 'pending',
         repeatable: false,
@@ -748,7 +877,7 @@ describe('MarketplacePage (deals-s1): recurring Offer and deal visibility', () =
         description: 'Two panels down',
         type: 'need',
         category: 'services',
-        credits: 20,
+        price_c: 2000,
         priceType: 'fixed',
         status: 'pending',
         repeatable: false,
@@ -769,7 +898,7 @@ describe('MarketplacePage (deals-s1): recurring Offer and deal visibility', () =
         vi.spyOn(api, 'getTreasuries').mockResolvedValue({ treasuries: [] });
         vi.spyOn(api, 'getMembers').mockResolvedValue([]);
         vi.spyOn(api, 'getNodeInfo').mockResolvedValue({ peerNodes: [] } as any);
-        vi.spyOn(api, 'getBalance').mockResolvedValue({ balance: 100, isBlockedFromTrading: false } as any);
+        vi.spyOn(api, 'getBalance').mockResolvedValue({ balance_c: 10000, isBlockedFromTrading: false } as any);
     });
 
     it('recurring Offer + my pending tx shows the trust hold panel with Release, the new payer words, and hides Accept', async () => {
@@ -777,7 +906,7 @@ describe('MarketplacePage (deals-s1): recurring Offer and deal visibility', () =
             id: 'tx-damo',
             postId: 'post-rec',
             postTitle: 'Gardening Mentorship',
-            credits: 45,
+            amount_c: 4500,
             status: 'pending',
             buyerPublicKey: identity.publicKey,
             buyerCallsign: identity.callsign,
@@ -798,7 +927,7 @@ describe('MarketplacePage (deals-s1): recurring Offer and deal visibility', () =
         await screen.findByText('Gardening Mentorship');
 
         // Panel with Release button must be visible
-        expect(await screen.findByRole('button', { name: /Release Credits/i }, { timeout: 5000 })).toBeInTheDocument();
+        expect(await screen.findByRole('button', { name: /Release Beans/i }, { timeout: 5000 })).toBeInTheDocument();
 
         // The new payer words:
         expect(screen.getByText(/You took this up on.*45 Beans held in trust/)).toBeInTheDocument();
@@ -813,7 +942,7 @@ describe('MarketplacePage (deals-s1): recurring Offer and deal visibility', () =
     // Deciding review on 9bf7d11d, finding 1: the link opens the deals sheet from the listing page itself.
     it('"All your deals ›" on the listing page opens Your deals there', async () => {
         const myPendingTx: api.MarketplaceTransaction = {
-            id: 'tx-damo', postId: 'post-rec', postTitle: 'Gardening Mentorship', credits: 45, status: 'pending',
+            id: 'tx-damo', postId: 'post-rec', postTitle: 'Gardening Mentorship', amount_c: 4500, status: 'pending',
             buyerPublicKey: identity.publicKey, buyerCallsign: identity.callsign, sellerPublicKey: 'damo-pk', sellerCallsign: 'Damo',
             createdAt: '2026-10-24T10:00:00.000Z',
         };
@@ -827,13 +956,13 @@ describe('MarketplacePage (deals-s1): recurring Offer and deal visibility', () =
     // Finding 2: on a Need the author pays, and is never told they "took this up".
     it("a Need's author, who pays, sees Release but not \"You took this up\"", async () => {
         const needTx: api.MarketplaceTransaction = {
-            id: 'tx-myneed', postId: 'post-myneed', postTitle: 'Fix my fence', credits: 20, status: 'pending',
+            id: 'tx-myneed', postId: 'post-myneed', postTitle: 'Fix my fence', amount_c: 2000, status: 'pending',
             buyerPublicKey: identity.publicKey, buyerCallsign: identity.callsign, sellerPublicKey: 'helper-pk', sellerCallsign: 'Helper',
             createdAt: '2026-10-24T10:00:00.000Z',
         };
         render(<MarketplacePage identity={identity} openPostId="post-myneed" transactions={[needTx]} />);
         await screen.findByText('Fix my fence');
-        expect(await screen.findByRole('button', { name: /Release Credits/i }, { timeout: 5000 })).toBeInTheDocument();
+        expect(await screen.findByRole('button', { name: /Release Beans/i }, { timeout: 5000 })).toBeInTheDocument();
         expect(screen.queryByText(/You took this up on/)).not.toBeInTheDocument();
     });
 
@@ -841,7 +970,7 @@ describe('MarketplacePage (deals-s1): recurring Offer and deal visibility', () =
     it('with the deal not loaded, the payer line names no date', async () => {
         render(<MarketplacePage identity={identity} openPostId="post-myneed" transactions={[]} />);
         await screen.findByText('Fix my fence');
-        await screen.findByRole('button', { name: /Release Credits/i }, { timeout: 5000 });
+        await screen.findByRole('button', { name: /Release Beans/i }, { timeout: 5000 });
         expect(screen.queryByText(/You took this up on/)).not.toBeInTheDocument();
         expect(screen.queryByText(/3 Oct/)).not.toBeInTheDocument();
     });
@@ -851,7 +980,7 @@ describe('MarketplacePage (deals-s1): recurring Offer and deal visibility', () =
             id: 'tx-stranger',
             postId: 'post-rec',
             postTitle: 'Gardening Mentorship',
-            credits: 45,
+            amount_c: 4500,
             status: 'pending',
             buyerPublicKey: 'stranger-pk',
             buyerCallsign: 'Stranger',
@@ -872,7 +1001,7 @@ describe('MarketplacePage (deals-s1): recurring Offer and deal visibility', () =
         await screen.findByRole('button', { name: /Accept Offer/i }, { timeout: 5000 });
 
         // Panel with Release button must NOT be visible
-        expect(screen.queryByRole('button', { name: /Release Credits/i })).not.toBeInTheDocument();
+        expect(screen.queryByRole('button', { name: /Release Beans/i })).not.toBeInTheDocument();
 
         // My words must NOT be visible
         expect(screen.queryByText(/You took this up on/)).not.toBeInTheDocument();
@@ -887,7 +1016,7 @@ describe('MarketplacePage (deals-s1): recurring Offer and deal visibility', () =
             id: 'tx-oneoff',
             postId: 'post-oneoff',
             postTitle: 'Old Lawn Mower',
-            credits: 30,
+            amount_c: 3000,
             status: 'pending',
             buyerPublicKey: identity.publicKey,
             buyerCallsign: identity.callsign,
@@ -907,7 +1036,7 @@ describe('MarketplacePage (deals-s1): recurring Offer and deal visibility', () =
         await screen.findByText('Old Lawn Mower');
 
         // Panel with Release button is visible
-        expect(await screen.findByRole('button', { name: /Release Credits/i }, { timeout: 5000 })).toBeInTheDocument();
+        expect(await screen.findByRole('button', { name: /Release Beans/i }, { timeout: 5000 })).toBeInTheDocument();
 
         // Shows payer words
         expect(screen.getByText(/You took this up on.*30 Beans held in trust/)).toBeInTheDocument();
@@ -936,7 +1065,7 @@ describe('MarketplacePage: shop parity for editing offers', () => {
         description: 'Open to all',
         type: 'offer',
         category: 'goods',
-        credits: 10,
+        price_c: 1000,
         status: 'active',
         active: true,
         authorPublicKey: 'author-pubkey',
@@ -951,7 +1080,7 @@ describe('MarketplacePage: shop parity for editing offers', () => {
         description: 'For group only',
         type: 'offer',
         category: 'goods',
-        credits: 10,
+        price_c: 1000,
         status: 'active',
         active: true,
         authorPublicKey: 'author-pubkey',
@@ -967,7 +1096,7 @@ describe('MarketplacePage: shop parity for editing offers', () => {
         description: 'For one person',
         type: 'offer',
         category: 'goods',
-        credits: 10,
+        price_c: 1000,
         status: 'active',
         active: true,
         authorPublicKey: 'author-pubkey',
@@ -983,7 +1112,7 @@ describe('MarketplacePage: shop parity for editing offers', () => {
         vi.spyOn(api, 'getTreasuries').mockResolvedValue({ treasuries: [] });
         vi.spyOn(api, 'getMembers').mockResolvedValue([]);
         vi.spyOn(api, 'getNodeInfo').mockResolvedValue({ peerNodes: [] } as any);
-        vi.spyOn(api, 'getBalance').mockResolvedValue({ balance: 0, isBlockedFromTrading: false } as any);
+        vi.spyOn(api, 'getBalance').mockResolvedValue({ balance_c: 0, isBlockedFromTrading: false } as any);
         vi.stubGlobal('fetch', async (url: string) => {
             const path = url.replace(/^https?:\/\/[^/]+/, '');
             if (path === '/api/shops/mine') {
@@ -1060,8 +1189,15 @@ describe('MarketplacePage: shop parity for editing offers', () => {
         // Simulate save refusal by the node
         vi.spyOn(api, 'updateMarketplacePost').mockRejectedValue(new Error('shop_public_only'));
 
-        render(<MarketplacePage identity={authorIdentity} openPostId="post-public" />);
+        const view = render(<MarketplacePage identity={authorIdentity} openPostId="post-public" />);
         const editBtn = await screen.findByRole('button', { name: /Edit Post/i });
+        // findBy* returns on the commit that shows the button, before React has run that commit's passive effects. One of them
+        // (a listing's edit ends with it: MarketplacePage.tsx, keyed on selectedPost?.id) clears the form on the commit where
+        // the id first appears. A click in that gap sets the form's state first and the queued effect clears it after: the
+        // form never opens and the toggle never comes. React runs every pending effect before it renders again, so render once
+        // more and the gap is closed on whatever clock this machine keeps (act(async () => {}) closes only the last millisecond
+        // of it: RTL drains with a 0 ms timer, React flushes from setImmediate).
+        view.rerender(<MarketplacePage identity={authorIdentity} openPostId="post-public" />);
         fireEvent.click(editBtn);
 
         // Put this in your shop should be visible for public offer
@@ -1129,11 +1265,11 @@ describe('MarketplacePage (deals-s4): a listing shows your deal for who you are'
     const ENT = 'farm-co-pk';
     const at = '2026-10-24T10:00:00.000Z';
     const listing = (over: Record<string, unknown>) => ({
-        id: 'p', title: 'Listing', description: 'Words', type: 'offer', category: 'services', credits: 45, priceType: 'fixed',
+        id: 'p', title: 'Listing', description: 'Words', type: 'offer', category: 'services', price_c: 4500, priceType: 'fixed',
         status: 'active', repeatable: false, authorPublicKey: 'damo-pk', authorCallsign: 'Damo', createdAt: at, photos: ['/p.jpg'], ...over,
     });
     const deal = (over: Partial<api.MarketplaceTransaction>): api.MarketplaceTransaction => ({
-        id: 'tx', postId: 'p', postTitle: 'Listing', credits: 45, status: 'pending', buyerPublicKey: ME, buyerCallsign: 'Guest',
+        id: 'tx', postId: 'p', postTitle: 'Listing', amount_c: 4500, status: 'pending', buyerPublicKey: ME, buyerCallsign: 'Guest',
         sellerPublicKey: 'damo-pk', sellerCallsign: 'Damo', createdAt: at, ...over,
     });
     let feed: any[] = [];
@@ -1150,7 +1286,7 @@ describe('MarketplacePage (deals-s4): a listing shows your deal for who you are'
         vi.spyOn(api, 'getTreasury').mockResolvedValue(null);
         vi.spyOn(api, 'getMembers').mockResolvedValue([]);
         vi.spyOn(api, 'getNodeInfo').mockResolvedValue({ peerNodes: [] } as any);
-        vi.spyOn(api, 'getBalance').mockImplementation(async () => ({ balance: 100, isBlockedFromTrading: false, keeperOf }) as any);
+        vi.spyOn(api, 'getBalance').mockImplementation(async () => ({ balance_c: 10000, isBlockedFromTrading: false, keeperOf }) as any);
         vi.spyOn(api, 'getMemberRatings').mockResolvedValue({ ratings: [], average: 0, count: 0 } as any);
         // As the node answers (GET /api/marketplace/transactions): of one status when asked, its 50 newest.
         vi.spyOn(api, 'getMyMarketplaceTransactions').mockImplementation(async (pk: string, status?: string) => (pk === ENT
@@ -1168,14 +1304,14 @@ describe('MarketplacePage (deals-s4): a listing shows your deal for who you are'
     }
     const noTakeUp = () => {
         expect(screen.queryByRole('button', { name: /Accept Offer/ })).not.toBeInTheDocument();
-        expect(screen.queryByRole('button', { name: /Offer to Fulfill/ })).not.toBeInTheDocument();
+        expect(screen.queryByRole('button', { name: /I can do this/ })).not.toBeInTheDocument();
         expect(screen.queryByRole('button', { name: /Ask to borrow/ })).not.toBeInTheDocument();
     };
 
     // ── Not the author ─────────────────────────────────────────────────────────────────────────────────────────────
     it('one-off Offer, payer, held: Release and Cancel, no Accept', async () => {
         await open(listing({ title: 'Lawn mower', status: 'pending', pendingTransactionId: 'tx' }), [deal({})]);
-        expect(await screen.findByRole('button', { name: /Release Credits/ })).toBeInTheDocument();
+        expect(await screen.findByRole('button', { name: /Release Beans/ })).toBeInTheDocument();
         expect(screen.getByRole('button', { name: /Cancel Hold/ })).toBeInTheDocument();
         expect(screen.queryByTestId('taken-by-other')).not.toBeInTheDocument();
         noTakeUp();
@@ -1183,24 +1319,24 @@ describe('MarketplacePage (deals-s4): a listing shows your deal for who you are'
 
     it("one-off Need, payee (helping, approved): \"You're helping with this\", the payer named, Cancel, never Release", async () => {
         await open(listing({ title: 'Fix the fence', type: 'need', status: 'pending', authorCallsign: 'Kofi', authorPublicKey: 'kofi-pk', pendingTransactionId: 'tx' }),
-            [deal({ credits: 20, buyerPublicKey: 'kofi-pk', buyerCallsign: 'Kofi', sellerPublicKey: ME, sellerCallsign: 'Guest' })]);
+            [deal({ amount_c: 2000, buyerPublicKey: 'kofi-pk', buyerCallsign: 'Kofi', sellerPublicKey: ME, sellerCallsign: 'Guest' })]);
         expect(await screen.findByText("You're helping with this · 20 Beans held for you")).toBeInTheDocument();
         expect(screen.getByText('⏳ Pending Release by Kofi')).toBeInTheDocument();
         expect(screen.getByRole('button', { name: /Cancel Hold/ })).toBeInTheDocument();
-        expect(screen.queryByRole('button', { name: /Release Credits/ })).not.toBeInTheDocument();
+        expect(screen.queryByRole('button', { name: /Release Beans/ })).not.toBeInTheDocument();
         noTakeUp();
     });
 
     it('repeatable Need, payee: the same, and the listing stays on the board with nothing to take up again', async () => {
         await open(listing({ title: 'Stall help', type: 'need', repeatable: true, authorCallsign: 'Kofi', authorPublicKey: 'kofi-pk' }),
-            [deal({ credits: 20, buyerPublicKey: 'kofi-pk', buyerCallsign: 'Kofi', sellerPublicKey: ME, sellerCallsign: 'Guest' })]);
+            [deal({ amount_c: 2000, buyerPublicKey: 'kofi-pk', buyerCallsign: 'Kofi', sellerPublicKey: ME, sellerCallsign: 'Guest' })]);
         expect(await screen.findByText("You're helping with this · 20 Beans held for you")).toBeInTheDocument();
         noTakeUp();
     });
 
     it('free Need, payee (helping, approved): no Beans held, never "0 Beans held for you"', async () => {
-        await open(listing({ title: 'Carry chairs', type: 'need', credits: 0, status: 'pending', authorCallsign: 'Kofi', authorPublicKey: 'kofi-pk', pendingTransactionId: 'tx' }),
-            [deal({ credits: 0, buyerPublicKey: 'kofi-pk', buyerCallsign: 'Kofi', sellerPublicKey: ME, sellerCallsign: 'Guest' })]);
+        await open(listing({ title: 'Carry chairs', type: 'need', price_c: 0, status: 'pending', authorCallsign: 'Kofi', authorPublicKey: 'kofi-pk', pendingTransactionId: 'tx' }),
+            [deal({ amount_c: 0, buyerPublicKey: 'kofi-pk', buyerCallsign: 'Kofi', sellerPublicKey: ME, sellerCallsign: 'Guest' })]);
         expect(await screen.findByText("You're helping with this · no Beans held")).toBeInTheDocument();
         expect(screen.queryByText(/0 Beans held/)).not.toBeInTheDocument();
     });
@@ -1213,6 +1349,80 @@ describe('MarketplacePage (deals-s4): a listing shows your deal for who you are'
         noTakeUp();
     });
 
+    // Cold start N4: "I can do this" on a Need says the plain thing; the 1.5% fee is stated on the deal (the request card below, the Payee's line).
+    describe('"I can do this" on a Need (cold start N4)', () => {
+        const SAM = { authorPublicKey: 'sam-pk', authorCallsign: 'Sam' };
+        const tapIt = async () => { fireEvent.click(await screen.findByRole('button', { name: '✋ I can do this' })); return screen.findByText('I can do this'); };
+
+        it('a priced Need: the heading, the amount and the name, who agrees and when the Beans are yours, and no fee line', async () => {
+            await open(listing({ title: 'Dig a bed', type: 'need', price_c: 4000, ...SAM }), []);
+            expect(await tapIt()).toBeInTheDocument();
+            expect(screen.getByText("You'd do it for 40 Beans. Sam agrees, you do it, Sam confirms, and the Beans are yours.")).toBeInTheDocument();
+            expect(screen.queryByText(/Offer to Fulfill/)).not.toBeInTheDocument();
+            expect(screen.queryByText(/1\.5%|transaction fee|Commons Pool/)).not.toBeInTheDocument();
+            expect(screen.getByRole('button', { name: 'Confirm' })).toBeInTheDocument();
+        });
+
+        it('priced by the hour: the total follows the hours typed, and no usable hours means no sentence rather than a wrong amount', async () => {
+            await open(listing({ title: 'Dig a bed', type: 'need', price_c: 2000, priceType: 'hourly', ...SAM }), []);
+            await tapIt();
+            expect(screen.getByText("You'd do it for 20 Beans. Sam agrees, you do it, Sam confirms, and the Beans are yours.")).toBeInTheDocument();
+            const hours = screen.getByRole('textbox');
+            fireEvent.change(hours, { target: { value: '3' } });
+            expect(screen.getByText("You'd do it for 60 Beans. Sam agrees, you do it, Sam confirms, and the Beans are yours.")).toBeInTheDocument();
+            // The sentence's box goes with it: no empty bordered box where the sentence was (as the phone).
+            const sentenceBox = () => screen.queryByText(/You'd do it for/)?.closest('div.rounded-lg') ?? null;
+            const boxClass = sentenceBox()!.className;
+            const boxes = () => Array.from(document.querySelectorAll('div')).filter((d) => d.className === boxClass).length;
+            expect(boxes()).toBe(1);
+            for (const none of ['', '0']) {
+                fireEvent.change(hours, { target: { value: none } });
+                expect(screen.queryByText(/You'd do it for/)).not.toBeInTheDocument();
+                expect(boxes()).toBe(0);
+            }
+            // An ambiguous quantity keeps its box: the refusal words say how to type it, and no amount is said.
+            fireEvent.change(hours, { target: { value: '1.2.3' } });
+            expect(screen.getByText(/Type one decimal mark at most/)).toBeInTheDocument();
+            expect(boxes()).toBe(1);
+            expect(screen.queryByText(/You'd do it for/)).not.toBeInTheDocument();
+        });
+
+        it('a free Need says it is free, and never "0 Beans" or Beans that will not come', async () => {
+            await open(listing({ title: 'Carry chairs', type: 'need', price_c: 0, ...SAM }), []);
+            await tapIt();
+            expect(screen.getByText("You'd do it for free. Sam agrees, you do it, and Sam confirms.")).toBeInTheDocument();
+            expect(screen.queryByText(/0 Beans|0 B\b|free listing/)).not.toBeInTheDocument();
+        });
+
+        it('a Need with no name on it says the person who asked, not a made-up name', async () => {
+            await open(listing({ title: 'Dig a bed', type: 'need', price_c: 4000, authorPublicKey: 'sam-pk', authorCallsign: '' }), []);
+            await tapIt();
+            expect(screen.getByText("You'd do it for 40 Beans. The person who asked agrees, you do it, they confirm, and the Beans are yours.")).toBeInTheDocument();
+        });
+
+        it('an Offer keeps its own words', async () => {
+            await open(listing({ title: 'Lawn mower', price_c: 4500 }), []);
+            fireEvent.click(await screen.findByRole('button', { name: /Accept Offer/ }));
+            expect(await screen.findByText('Accept this Offer?')).toBeInTheDocument();
+            expect(screen.getByText(/By proceeding, you commit 45 B/)).toBeInTheDocument();
+            expect(screen.queryByText(/I can do this|You'd do it for/)).not.toBeInTheDocument();
+        });
+
+        it('the helper whose request is waiting reads the fee on the deal: the Beans, the 1.5% and what is theirs net', async () => {
+            await open(listing({ title: 'Dig a bed', type: 'need', repeatable: true, price_c: 2000, ...SAM }),
+                [deal({ status: 'requested', amount_c: 2000, buyerPublicKey: 'sam-pk', buyerCallsign: 'Sam', sellerPublicKey: ME })]);
+            const card = (await screen.findByText('Offer Pending Approval')).parentElement!;
+            expect(card).toHaveTextContent('You have requested to earn 20 credits (19.70 net after 1.5% transaction fee) (100% community owned) for fulfilling this need.');
+        });
+
+        it('a free request has no fee line to read', async () => {
+            await open(listing({ title: 'Carry chairs', type: 'need', repeatable: true, price_c: 0, ...SAM }),
+                [deal({ status: 'requested', amount_c: 0, buyerPublicKey: 'sam-pk', buyerCallsign: 'Sam', sellerPublicKey: ME })]);
+            const card = (await screen.findByText('Offer Pending Approval')).parentElement!;
+            expect(card).not.toHaveTextContent(/1\.5%|transaction fee/);
+        });
+    });
+
     it('lendable Offer, asked: "You asked to borrow it · nothing is held until Damo says yes" and Withdraw', async () => {
         await open(listing({ title: 'Ladder', lendable: true }), [deal({ status: 'requested' })]);
         expect(await screen.findByText('You asked to borrow it · nothing is held until Damo says yes')).toBeInTheDocument();
@@ -1222,7 +1432,7 @@ describe('MarketplacePage (deals-s4): a listing shows your deal for who you are'
 
     it('lendable Offer, borrowed (held): Release, never Ask again', async () => {
         await open(listing({ title: 'Ladder', lendable: true, status: 'pending', pendingTransactionId: 'tx' }), [deal({})]);
-        expect(await screen.findByRole('button', { name: /Release Credits/ })).toBeInTheDocument();
+        expect(await screen.findByRole('button', { name: /Release Beans/ })).toBeInTheDocument();
         noTakeUp();
     });
 
@@ -1239,7 +1449,7 @@ describe('MarketplacePage (deals-s4): a listing shows your deal for who you are'
     it('a one-off taken up by someone else, reached by a link: "Taken up by someone else for now.", nothing to take, nothing of theirs', async () => {
         await open(listing({ title: 'Lawn mower', status: 'pending', pendingTransactionId: 'tx-kofi' }), []);
         expect(await screen.findByText('Taken up by someone else for now.')).toBeInTheDocument();
-        expect(screen.queryByRole('button', { name: /Release Credits/ })).not.toBeInTheDocument();
+        expect(screen.queryByRole('button', { name: /Release Beans/ })).not.toBeInTheDocument();
         expect(screen.queryByRole('button', { name: /Cancel Hold/ })).not.toBeInTheDocument();
         noTakeUp();
     });
@@ -1256,7 +1466,7 @@ describe('MarketplacePage (deals-s4): a listing shows your deal for who you are'
     it('the author of a recurring Offer with two deals under way: one row each, the payer named, Cancel each, no Release', async () => {
         await open(listing({ title: 'Pottery course', repeatable: true, authorPublicKey: ME, authorCallsign: 'Guest' }), [
             deal({ id: 'tx-a', buyerPublicKey: 'marty-pk', buyerCallsign: 'Marty', sellerPublicKey: ME, createdAt: '2026-10-24T10:00:00.000Z' }),
-            deal({ id: 'tx-b', buyerPublicKey: 'kofi-pk', buyerCallsign: 'Kofi', sellerPublicKey: ME, credits: 30, createdAt: '2026-10-26T10:00:00.000Z' }),
+            deal({ id: 'tx-b', buyerPublicKey: 'kofi-pk', buyerCallsign: 'Kofi', sellerPublicKey: ME, amount_c: 3000, createdAt: '2026-10-26T10:00:00.000Z' }),
         ]);
         const rows = await screen.findByTestId('deals-under-way');
         expect(within(rows).getByText('Deals under way: 2')).toBeInTheDocument();
@@ -1264,7 +1474,7 @@ describe('MarketplacePage (deals-s4): a listing shows your deal for who you are'
         expect(within(screen.getByTestId('deal-row-tx-a')).getByText('⏳ Pending Release by Marty')).toBeInTheDocument();
         expect(within(screen.getByTestId('deal-row-tx-b')).getByText('Kofi · 30 Beans held · since 26 Oct')).toBeInTheDocument();
         expect(within(rows).getAllByRole('button', { name: /Cancel Hold/ })).toHaveLength(2);
-        expect(screen.queryByRole('button', { name: /Release Credits/ })).not.toBeInTheDocument();
+        expect(screen.queryByRole('button', { name: /Release Beans/ })).not.toBeInTheDocument();
         noTakeUp();
     });
 
@@ -1281,6 +1491,56 @@ describe('MarketplacePage (deals-s4): a listing shows your deal for who you are'
         fireEvent.click(within(screen.getByTestId('deal-row-tx-a')).getByRole('button', { name: 'Message Marty' }));
         await waitFor(() => expect(onNavigate).toHaveBeenCalledWith('messages', 'conv-1'));
         expect(chat).toHaveBeenCalledWith('dm', [ME, 'marty-pk'], ME, undefined, 'p');
+        // The chat opens with this listing above its composer (core chat-about.ts).
+        expect(chatAboutDrafts.get('conv-1')).toMatchObject({ postId: 'p', title: 'Pottery course', kind: 'offer' });
+    });
+
+    it("Message on a listing leaves its title and price in the chat's chip, for the next message", async () => {
+        chatAboutDrafts.clear();
+        vi.spyOn(api, 'createConversationApi').mockResolvedValue({ conversation: { id: 'conv-9' } } as any);
+        const onNavigate = vi.fn();
+        await open(listing({ title: 'Pottery course', price_c: 4500 }), [], { onNavigate });
+        fireEvent.click(await screen.findByRole('button', { name: /💬/ }));
+        await waitFor(() => expect(onNavigate).toHaveBeenCalledWith('messages', 'conv-9'));
+        expect(chatAboutDrafts.get('conv-9')).toMatchObject({ postId: 'p', title: 'Pottery course', kind: 'offer', price: '45 Beans' });
+        chatAboutDrafts.clear();
+    });
+
+    // R1 (engine/request-limits.ts): reports cleared the member's message requests; every screen that starts a chat words the refusal.
+    describe("403 dm_requests_limited on a Message button: the rule in the member's language, dated, not the node's English", () => {
+        const LIMITED = "People you wrote to reported your message requests, so they were cleared and you can't send new ones until 2026-11-08. You can still answer people who wrote to you, and post.";
+        const SPANISH = 'Personas a las que escribiste denunciaron tus solicitudes de mensaje, así que se borraron y no puedes enviar nuevas hasta el 2026-11-08. Todavía puedes responder a quienes te escribieron y publicar.';
+        const refused = () => Object.assign(new Error(LIMITED), { status: 403, code: 'dm_requests_limited' });
+        const inSpanish = () => {
+            const es = JSON.parse(readFileSync(path.resolve(__dirname, '../../../../packages/beanpool-core/words/es.json'), 'utf8'));
+            setLanguage('es', [es]);
+            return () => setLanguage('en');
+        };
+
+        it('Message on a listing', async () => {
+            const undo = inSpanish();
+            try {
+                vi.spyOn(api, 'createConversationApi').mockRejectedValue(refused());
+                await open(listing({ title: 'Pottery course' }), []);
+                fireEvent.click(await screen.findByRole('button', { name: /💬/ }));
+                expect(await screen.findByText(SPANISH)).toBeInTheDocument();
+                expect(screen.queryByText(LIMITED)).not.toBeInTheDocument();
+            } finally { undo(); }
+        });
+
+        it("Message on a deal's row (the author's)", async () => {
+            const undo = inSpanish();
+            try {
+                vi.spyOn(api, 'createConversationApi').mockRejectedValue(refused());
+                await open(listing({ title: 'Pottery course', repeatable: true, authorPublicKey: ME, authorCallsign: 'Guest' }), [
+                    deal({ id: 'tx-a', buyerPublicKey: 'marty-pk', buyerCallsign: 'Marty', sellerPublicKey: ME }),
+                ]);
+                const row = await screen.findByTestId('deal-row-tx-a');
+                fireEvent.click(within(row).getByRole('button', { name: /Marty/ }));
+                expect(await screen.findByText(SPANISH)).toBeInTheDocument();
+                expect(screen.queryByText(LIMITED)).not.toBeInTheDocument();
+            } finally { undo(); }
+        });
     });
 
     it('the author opened at one deal (Home, the header): that row comes first', async () => {
@@ -1295,20 +1555,20 @@ describe('MarketplacePage (deals-s4): a listing shows your deal for who you are'
     it("a Need's author, who pays: their row has Release and Cancel, and Release names the deal", async () => {
         const done = vi.spyOn(api, 'completeMarketplaceTransaction').mockResolvedValue({ success: true } as any);
         await open(listing({ title: 'Fix the fence', type: 'need', repeatable: true, authorPublicKey: ME, authorCallsign: 'Guest' }),
-            [deal({ id: 'tx-h', credits: 20, buyerPublicKey: ME, sellerPublicKey: 'helper-pk', sellerCallsign: 'Helper' })]);
+            [deal({ id: 'tx-h', amount_c: 2000, buyerPublicKey: ME, sellerPublicKey: 'helper-pk', sellerCallsign: 'Helper' })]);
         const row = await screen.findByTestId('deal-row-tx-h');
         expect(within(row).getByRole('button', { name: /Cancel Hold/ })).toBeInTheDocument();
-        fireEvent.click(within(row).getByRole('button', { name: /Release Credits/ }));
-        fireEvent.click(within(row).getByRole('button', { name: 'Release Credits' }));
+        fireEvent.click(within(row).getByRole('button', { name: /Release Beans/ }));
+        fireEvent.click(within(row).getByRole('button', { name: 'Release Beans' }));
         await waitFor(() => expect(done).toHaveBeenCalledWith('tx-h', ME, undefined));
     });
 
     it("a daily Need's author changing 3 days to 5 on their row: the 100 Beans that will go, not the 60 held, then released for 5", async () => {
         const done = vi.spyOn(api, 'completeMarketplaceTransaction').mockResolvedValue({ success: true } as any);
-        await open(listing({ title: 'Pick the olives', type: 'need', repeatable: true, priceType: 'daily', credits: 20, authorPublicKey: ME, authorCallsign: 'Guest' }),
-            [deal({ id: 'tx-d', credits: 60, hours: 3, buyerPublicKey: ME, sellerPublicKey: 'helper-pk', sellerCallsign: 'Helper' })]);
+        await open(listing({ title: 'Pick the olives', type: 'need', repeatable: true, priceType: 'daily', price_c: 2000, authorPublicKey: ME, authorCallsign: 'Guest' }),
+            [deal({ id: 'tx-d', amount_c: 6000, hours: 3, buyerPublicKey: ME, sellerPublicKey: 'helper-pk', sellerCallsign: 'Helper' })]);
         const row = await screen.findByTestId('deal-row-tx-d');
-        fireEvent.click(within(row).getByRole('button', { name: /Release Credits/ }));
+        fireEvent.click(within(row).getByRole('button', { name: /Release Beans/ }));
         const line = within(row).getByTestId('release-line-tx-d');
         expect(line).toHaveTextContent('Transferring 60 B to Helper');
         fireEvent.change(within(row).getByRole('textbox'), { target: { value: '5' } });
@@ -1317,14 +1577,14 @@ describe('MarketplacePage (deals-s4): a listing shows your deal for who you are'
         fireEvent.change(within(row).getByRole('textbox'), { target: { value: '1,000' } });
         expect(line).toHaveTextContent('Type the amount without thousands separators, like 1000.5.');
         fireEvent.change(within(row).getByRole('textbox'), { target: { value: '5' } });
-        fireEvent.click(within(row).getByRole('button', { name: 'Release Credits' }));
+        fireEvent.click(within(row).getByRole('button', { name: 'Release Beans' }));
         await waitFor(() => expect(done).toHaveBeenCalledWith('tx-d', ME, 5));
     });
 
     it("one who took up an hourly Offer: the panel's total is the deal's own rate for the hours typed", async () => {
-        await open(listing({ title: 'Garden help', priceType: 'hourly', credits: 15, status: 'pending', pendingTransactionId: 'tx-g' }),
-            [deal({ id: 'tx-g', credits: 30, hours: 2 })]);
-        fireEvent.click(await screen.findByRole('button', { name: /Release Credits/ }));
+        await open(listing({ title: 'Garden help', priceType: 'hourly', price_c: 1500, status: 'pending', pendingTransactionId: 'tx-g' }),
+            [deal({ id: 'tx-g', amount_c: 3000, hours: 2 })]);
+        fireEvent.click(await screen.findByRole('button', { name: /Release Beans/ }));
         // Opened at the 2 hours the deal was struck for, as each row and the phone open it (it opened at 1: 15 B).
         expect(screen.getByRole('textbox')).toHaveValue('2');
         expect(await screen.findByText('Transferring 30 B to Damo')).toBeInTheDocument();
@@ -1345,7 +1605,7 @@ describe('MarketplacePage (deals-s4): a listing shows your deal for who you are'
             deal({ id: 'tx-c', status: 'cancelled', createdAt: '2026-10-20T10:00:00.000Z' }),
             deal({ id: 'tx-n', status: 'pending', createdAt: '2026-10-27T10:00:00.000Z' }),
         ], { openTxId: 'tx-c' });
-        expect(await screen.findByRole('button', { name: /Release Credits/ })).toBeInTheDocument();
+        expect(await screen.findByRole('button', { name: /Release Beans/ })).toBeInTheDocument();
         expect(screen.getByRole('button', { name: /Cancel Hold/ })).toBeInTheDocument();
         expect(screen.queryByTestId('pinned-deal-over')).not.toBeInTheDocument();
         noTakeUp();
@@ -1402,8 +1662,8 @@ describe('MarketplacePage (deals-s4): a listing shows your deal for who you are'
             vi.spyOn(api, 'completeMarketplaceTransaction').mockResolvedValue({ success: true } as any);
             vi.spyOn(api, 'cancelMarketplaceTransaction').mockResolvedValue({ success: true } as any);
             vi.spyOn(window, 'confirm').mockReturnValue(true);
-            const fence = listing({ title: 'Fix the fence', type: 'need', status: 'pending', pendingTransactionId: 'tx-h', authorPublicKey: ME, authorCallsign: 'Guest', credits: 20 });
-            const held = deal({ id: 'tx-h', credits: 20, buyerPublicKey: ME, sellerPublicKey: 'helper-pk', sellerCallsign: 'Helper' });
+            const fence = listing({ title: 'Fix the fence', type: 'need', status: 'pending', pendingTransactionId: 'tx-h', authorPublicKey: ME, authorCallsign: 'Guest', price_c: 2000 });
+            const held = deal({ id: 'tx-h', amount_c: 2000, buyerPublicKey: ME, sellerPublicKey: 'helper-pk', sellerCallsign: 'Helper' });
             // Opened by its link, which the app then clears (App.tsx, onPostOpened): nothing re-selects the listing after.
             const view = await open(fence, [held]);
             view.rerender(<MarketplacePage identity={identity} isMember={true} transactions={[held]} />);
@@ -1411,8 +1671,8 @@ describe('MarketplacePage (deals-s4): a listing shows your deal for who you are'
             // The node, once the step is taken: the listing moved on, the deal over.
             feed = [{ ...fence, status: after }];
             if (step === 'Release') {
-                fireEvent.click(within(row).getByRole('button', { name: /Release Credits/ }));
-                fireEvent.click(within(row).getByRole('button', { name: 'Release Credits' }));
+                fireEvent.click(within(row).getByRole('button', { name: /Release Beans/ }));
+                fireEvent.click(within(row).getByRole('button', { name: 'Release Beans' }));
             } else {
                 fireEvent.click(within(row).getByRole('button', { name: /Cancel Hold/ }));
             }
@@ -1420,7 +1680,7 @@ describe('MarketplacePage (deals-s4): a listing shows your deal for who you are'
             view.rerender(<MarketplacePage identity={identity} isMember={true} transactions={[{ ...held, status: step === 'Release' ? 'completed' : 'cancelled' }]} />);
             await act(async () => { await new Promise(r => setTimeout(r, 30)); });
             expect(screen.queryByTestId('deals-under-way')).not.toBeInTheDocument();
-            expect(screen.queryByRole('button', { name: /Release Credits/ })).not.toBeInTheDocument();
+            expect(screen.queryByRole('button', { name: /Release Beans/ })).not.toBeInTheDocument();
             expect(screen.queryByRole('button', { name: /Cancel Hold/ })).not.toBeInTheDocument();
         });
     }
@@ -1434,20 +1694,20 @@ describe('MarketplacePage (deals-s4): a listing shows your deal for who you are'
     });
 
     it('a lender with a free loan out: the row says no Beans are held, never "0 Beans held"', async () => {
-        await open(listing({ title: 'Ladder', lendable: true, credits: 0, status: 'pending', authorPublicKey: ME, authorCallsign: 'Guest', pendingTransactionId: 'tx-l' }),
-            [deal({ id: 'tx-l', credits: 0, buyerPublicKey: 'mo-pk', buyerCallsign: 'Mo', sellerPublicKey: ME, sellerCallsign: 'Guest' })]);
+        await open(listing({ title: 'Ladder', lendable: true, price_c: 0, status: 'pending', authorPublicKey: ME, authorCallsign: 'Guest', pendingTransactionId: 'tx-l' }),
+            [deal({ id: 'tx-l', amount_c: 0, buyerPublicKey: 'mo-pk', buyerCallsign: 'Mo', sellerPublicKey: ME, sellerCallsign: 'Guest' })]);
         const row = await screen.findByTestId('deal-row-tx-l');
         expect(within(row).getByText('Mo · no Beans held · since 24 Oct')).toBeInTheDocument();
         expect(screen.queryByText(/0 Beans held/)).not.toBeInTheDocument();
     });
 
     // ── Keepers ──────────────────────────────────────────────────────────────────────────────────────────────────
-    const farmNeed = listing({ title: 'Mend the polytunnel', type: 'need', repeatable: true, authorPublicKey: ENT, authorCallsign: 'Farm Co-op', credits: 20 });
-    const farmOffer = listing({ title: 'Dozen eggs', repeatable: true, authorPublicKey: ENT, authorCallsign: 'Farm Co-op', credits: 6 });
+    const farmNeed = listing({ title: 'Mend the polytunnel', type: 'need', repeatable: true, authorPublicKey: ENT, authorCallsign: 'Farm Co-op', price_c: 2000 });
+    const farmOffer = listing({ title: 'Dozen eggs', repeatable: true, authorPublicKey: ENT, authorCallsign: 'Farm Co-op', price_c: 600 });
 
     it("a keeper of the enterprise on its Need: the enterprise's deal (read for it), Release at its door, no Cancel, no Offer to fulfil", async () => {
         keeperOf = [ENT];
-        entDeals = [deal({ id: 'tx-f', credits: 20, buyerPublicKey: ENT, buyerCallsign: 'Farm Co-op', sellerPublicKey: 'mo-pk', sellerCallsign: 'Mo' })];
+        entDeals = [deal({ id: 'tx-f', amount_c: 2000, buyerPublicKey: ENT, buyerCallsign: 'Farm Co-op', sellerPublicKey: 'mo-pk', sellerCallsign: 'Mo' })];
         const done = vi.spyOn(api, 'treasuryComplete').mockResolvedValue({ success: true });
         const ownDoor = vi.spyOn(api, 'completeMarketplaceTransaction');
         await open(farmNeed, []);
@@ -1461,50 +1721,50 @@ describe('MarketplacePage (deals-s4): a listing shows your deal for who you are'
         // The keeper messages Mo as themselves.
         expect(within(row).getByRole('button', { name: 'Message Mo' })).toBeInTheDocument();
         noTakeUp();
-        fireEvent.click(within(row).getByRole('button', { name: /Release Credits/ }));
-        fireEvent.click(within(row).getByRole('button', { name: 'Release Credits' }));
+        fireEvent.click(within(row).getByRole('button', { name: /Release Beans/ }));
+        fireEvent.click(within(row).getByRole('button', { name: 'Release Beans' }));
         await waitFor(() => expect(done).toHaveBeenCalledWith(ENT, 'tx-f', undefined));
         expect(ownDoor).not.toHaveBeenCalled();
     });
 
     it("a keeper sees the enterprise's held deal behind 50 newer finished ones, with its Release", async () => {
         keeperOf = [ENT];
-        const sold = Array.from({ length: 50 }, (_, i) => deal({ id: `tx-sold-${i}`, postId: 'other', status: 'completed', credits: 6,
+        const sold = Array.from({ length: 50 }, (_, i) => deal({ id: `tx-sold-${i}`, postId: 'other', status: 'completed', amount_c: 600,
             buyerPublicKey: `buyer-${i}`, sellerPublicKey: ENT, createdAt: new Date(Date.parse('2026-10-27T00:00:00.000Z') + i * 60_000).toISOString() }));
-        entDeals = [...sold, deal({ id: 'tx-old', credits: 20, buyerPublicKey: ENT, buyerCallsign: 'Farm Co-op', sellerPublicKey: 'mo-pk', sellerCallsign: 'Mo' })];
+        entDeals = [...sold, deal({ id: 'tx-old', amount_c: 2000, buyerPublicKey: ENT, buyerCallsign: 'Farm Co-op', sellerPublicKey: 'mo-pk', sellerCallsign: 'Mo' })];
         await open(farmNeed, []);
         const row = await screen.findByTestId('deal-row-tx-old');
-        expect(within(row).getByRole('button', { name: /Release Credits/ })).toBeInTheDocument();
+        expect(within(row).getByRole('button', { name: /Release Beans/ })).toBeInTheDocument();
     });
 
     it("a keeper paid by the enterprise's own Need: their pay is another keeper's to release; they cancel as themselves", async () => {
         keeperOf = [ENT];
-        entDeals = [deal({ id: 'tx-k', credits: 20, buyerPublicKey: ENT, buyerCallsign: 'Farm Co-op', sellerPublicKey: ME, sellerCallsign: 'Guest' })];
+        entDeals = [deal({ id: 'tx-k', amount_c: 2000, buyerPublicKey: ENT, buyerCallsign: 'Farm Co-op', sellerPublicKey: ME, sellerCallsign: 'Guest' })];
         await open(farmNeed, []);
         const row = await screen.findByTestId('deal-row-tx-k');
         expect(within(row).getByText('⏳ Pending Release by Farm Co-op')).toBeInTheDocument();
-        expect(within(row).queryByRole('button', { name: /Release Credits/ })).not.toBeInTheDocument();
+        expect(within(row).queryByRole('button', { name: /Release Beans/ })).not.toBeInTheDocument();
         expect(within(row).getByRole('button', { name: /Cancel Hold/ })).toBeInTheDocument();
     });
 
     it("a keeper on the enterprise's recurring Offer: each buyer's row, waiting on them to release; no Release, no Cancel, no Accept", async () => {
         keeperOf = [ENT];
         entDeals = [
-            deal({ id: 'tx-1', credits: 6, buyerPublicKey: 'mo-pk', buyerCallsign: 'Mo', sellerPublicKey: ENT, sellerCallsign: 'Farm Co-op' }),
-            deal({ id: 'tx-2', credits: 6, buyerPublicKey: 'ana-pk', buyerCallsign: 'Ana', sellerPublicKey: ENT, sellerCallsign: 'Farm Co-op', createdAt: '2026-10-25T10:00:00.000Z' }),
+            deal({ id: 'tx-1', amount_c: 600, buyerPublicKey: 'mo-pk', buyerCallsign: 'Mo', sellerPublicKey: ENT, sellerCallsign: 'Farm Co-op' }),
+            deal({ id: 'tx-2', amount_c: 600, buyerPublicKey: 'ana-pk', buyerCallsign: 'Ana', sellerPublicKey: ENT, sellerCallsign: 'Farm Co-op', createdAt: '2026-10-25T10:00:00.000Z' }),
         ];
         await open(farmOffer, []);
         const rows = await screen.findByTestId('deals-under-way');
         expect(within(rows).getByText('Deals under way: 2')).toBeInTheDocument();
         expect(within(rows).getByText('⏳ Pending Release by Mo')).toBeInTheDocument();
         expect(within(rows).getByText('⏳ Pending Release by Ana')).toBeInTheDocument();
-        expect(within(rows).queryByRole('button', { name: /Release Credits|Cancel Hold/ })).not.toBeInTheDocument();
+        expect(within(rows).queryByRole('button', { name: /Release Beans|Cancel Hold/ })).not.toBeInTheDocument();
         noTakeUp();
     });
 
     it("a keeper answers a request on the enterprise's Need at its door", async () => {
         keeperOf = [ENT];
-        entDeals = [deal({ id: 'tx-q', status: 'requested', credits: 20, buyerPublicKey: ENT, buyerCallsign: 'Farm Co-op', sellerPublicKey: 'mo-pk', sellerCallsign: 'Mo' })];
+        entDeals = [deal({ id: 'tx-q', status: 'requested', amount_c: 2000, buyerPublicKey: ENT, buyerCallsign: 'Farm Co-op', sellerPublicKey: 'mo-pk', sellerCallsign: 'Mo' })];
         const yes = vi.spyOn(api, 'treasuryApprove').mockResolvedValue({ success: true });
         const ownYes = vi.spyOn(api, 'approveMarketplaceRequest');
         await open(farmNeed, []);
@@ -1515,8 +1775,8 @@ describe('MarketplacePage (deals-s4): a listing shows your deal for who you are'
 
     it("a keeper's own offer to help on the enterprise's Need: theirs to withdraw, never on the farm's list to approve or deny", async () => {
         keeperOf = [ENT];
-        const mine = deal({ id: 'tx-mine', status: 'requested', credits: 20, buyerPublicKey: ENT, buyerCallsign: 'Farm Co-op', sellerPublicKey: ME, sellerCallsign: 'Guest' });
-        entDeals = [mine, deal({ id: 'tx-mo', status: 'requested', credits: 20, buyerPublicKey: ENT, buyerCallsign: 'Farm Co-op', sellerPublicKey: 'mo-pk', sellerCallsign: 'Mo', createdAt: '2026-10-25T10:00:00.000Z' })];
+        const mine = deal({ id: 'tx-mine', status: 'requested', amount_c: 2000, buyerPublicKey: ENT, buyerCallsign: 'Farm Co-op', sellerPublicKey: ME, sellerCallsign: 'Guest' });
+        entDeals = [mine, deal({ id: 'tx-mo', status: 'requested', amount_c: 2000, buyerPublicKey: ENT, buyerCallsign: 'Farm Co-op', sellerPublicKey: 'mo-pk', sellerCallsign: 'Mo', createdAt: '2026-10-25T10:00:00.000Z' })];
         const withdraw = vi.spyOn(api, 'cancelMarketplaceRequest').mockResolvedValue({ success: true } as any);
         const deny = vi.spyOn(api, 'treasuryReject');
         await open(farmNeed, [mine]);
@@ -1536,7 +1796,7 @@ describe('MarketplacePage (deals-s4): a listing shows your deal for who you are'
             entDeals = [deal({ id: 'tx-f', buyerPublicKey: ENT, sellerPublicKey: 'mo-pk', sellerCallsign: 'Mo' })];
             await open(farmNeed, []);
             expect(screen.queryByTestId('deals-under-way')).not.toBeInTheDocument();
-            expect(await screen.findByRole('button', { name: /Offer to Fulfill/ })).toBeInTheDocument();
+            expect(await screen.findByRole('button', { name: /I can do this/ })).toBeInTheDocument();
             expect(entReads()).toEqual([]);
         });
     }
@@ -1566,59 +1826,176 @@ describe('MarketplacePage (deals-s4): a listing shows your deal for who you are'
         expect(pairs.sort()).toEqual([['✋ ASKED', 'b'], ['🤝 IN TRUST', 'a']]);
     });
 
-    describe('the listing page keeps its phone order and only moves columns on wide screens (#2744)', () => {
-        const order = () => {
-            const title = screen.getByRole('heading', { name: 'Listing' });
-            const words = screen.getByText('Words');
-            const photo = screen.getByRole('button', { name: /View enlarged photo 1 of 1/ });
-            const price = screen.getByText('Asking Price');
-            return { title, words, photo, price };
-        };
+    // DW3 (DESIGN-detail-pages-fable.md §2.1, as DESIGN-detail-pages-frame-fable.md §1.7 and §3 amend it): the listing's page in
+    // the phone's order, which the DOM keeps (no order-*), so Tab follows what a phone shows: the chips, the title, the terms
+    // box, the take-up, the photo, the quiet row (Message, Share), the description, Posted by, Report. From md the event page's
+    // grid places the photo left, spanning three rows, and the head, the action and the rest right. No outer card.
+    describe('the listing page keeps the phone\'s order (the take-up before the photo) and only moves columns on wide screens (DW3)', () => {
         const after = (a: Element, b: Element) => !!(a.compareDocumentPosition(b) & Node.DOCUMENT_POSITION_FOLLOWING);
+        const cls = (el: Element) => el.className.split(/\s+/);
 
-        it('reads words, photos, price in the DOM, so Tab follows what a phone shows', async () => {
-            await open(listing({}), []);
-            const { title, words, photo, price } = order();
-            expect(after(title, words)).toBe(true);
-            expect(after(words, photo)).toBe(true);
-            expect(after(photo, price)).toBe(true);
-            expect(title.closest('.flex-col')?.parentElement?.innerHTML).not.toMatch(/\border-\d/);
+        it('at 320 px and 130% text, in the DOM: chips, title, terms, the take-up, the photo, Message and Share, the description, Posted by, Report', async () => {
+            const width = window.innerWidth;
+            Object.defineProperty(window, 'innerWidth', { value: 320, configurable: true, writable: true });
+            document.documentElement.style.fontSize = '130%';
+            try {
+                await open(listing({}), []);
+                const chips = screen.getByTestId('listing-chips');
+                const title = screen.getByRole('heading', { name: 'Listing' });
+                const price = screen.getByText('Asking Price');
+                const takeUp = screen.getByRole('button', { name: /Accept Offer/ });
+                const photo = screen.getByRole('button', { name: /View enlarged photo 1 of 1/ });
+                const message = screen.getByRole('button', { name: /Message/ });
+                const share = screen.getByTestId('share-button');
+                const words = screen.getByText('Words');
+                const postedBy = screen.getByText('Posted by');
+                const report = screen.getByRole('button', { name: '🚩 Report' });
+                const inOrder = [chips, title, price, takeUp, photo, message, share, words, postedBy, report];
+                for (let i = 1; i < inOrder.length; i++) expect(after(inOrder[i - 1], inOrder[i])).toBe(true);
+                // The take-up before Posted by and Share: the first screen's one commit.
+                expect(after(takeUp, postedBy)).toBe(true);
+                expect(after(takeUp, share)).toBe(true);
+                // Message and Share are one quiet row, in the page's neutral outline.
+                const row = screen.getByTestId('listing-quiet-row');
+                expect(row.contains(message) && row.contains(share)).toBe(true);
+                for (const b of [message, share]) expect(cls(b)).toEqual(expect.arrayContaining(['min-h-[48px]', 'grow', 'basis-auto', 'break-words', 'border-nature-300']));
+                // The chips are the list card's, one node each, and "how long ago" at the row's end.
+                expect(screen.getByTestId('listing-type-chip').textContent).toBe('OFFER');
+                expect(screen.getByTestId('listing-category-chip').textContent).toMatch(/Services$/);
+                expect(cls(screen.getByTestId('listing-ago'))).toContain('ms-auto');
+                // The terms box on the shell, left-aligned, in the page's own font (no centring, no mono).
+                const box = screen.getByTestId('listing-price');
+                expect(cls(box)).toEqual(expect.arrayContaining(['rounded-[14px]', 'border', 'p-3']));
+                expect(box.innerHTML).not.toMatch(/text-center|font-mono/);
+                // The photo is 4:3 at the column's width, and nothing in the column is fixed wider than the screen.
+                expect(cls(photo)).toEqual(expect.arrayContaining(['w-full', 'aspect-[4/3]']));
+                const detail = screen.getByTestId('listing-detail');
+                expect(detail.innerHTML).not.toMatch(/\b(w|min-w)-\[(3[3-9]\d|[4-9]\d\d)px\]/);
+                // No outer card (main's was `rounded-2xl … shadow-soft` round the strip and the words): the column is the page.
+                expect(detail.closest('.shadow-soft')).toBeNull();
+                expect(detail.parentElement!.querySelector('.shadow-soft')).toBeNull();
+                expect(detail.innerHTML).not.toMatch(/\border-\d/);
+            } finally {
+                document.documentElement.style.fontSize = '';
+                Object.defineProperty(window, 'innerWidth', { value: width, configurable: true, writable: true });
+            }
         });
 
-        it('places photos left and the rest right from md up, with the price under the words', async () => {
-            await open(listing({}), []);
-            const { title, photo, price } = order();
-            const photos = photo.parentElement as HTMLElement;
-            expect(photos.className.split(/\s+/)).toEqual(expect.arrayContaining(['md:col-start-1', 'md:row-start-1', 'md:row-span-2']));
-            // The placements do nothing unless the block around them is the grid.
-            expect(photos.parentElement!.className.split(/\s+/)).toEqual(expect.arrayContaining(['md:grid', 'md:grid-cols-2', 'md:grid-rows-[auto_1fr]', 'md:gap-x-6']));
-            expect(title.parentElement!.className.split(/\s+/)).toEqual(expect.arrayContaining(['md:col-start-2', 'md:row-start-1']));
-            const priceColumn = price.parentElement!.parentElement as HTMLElement;
-            expect(priceColumn.className.split(/\s+/)).toEqual(expect.arrayContaining(['md:col-start-2', 'md:row-start-2']));
+        it('a Need: I can do this comes before the photo, Posted by and Share too', async () => {
+            await open(listing({ type: 'need', title: 'Apples needed' }), []);
+            const takeUp = screen.getByRole('button', { name: /I can do this/ });
+            expect(after(takeUp, screen.getByRole('button', { name: /View enlarged photo 1 of 1/ }))).toBe(true);
+            expect(after(takeUp, screen.getByText('Posted by'))).toBe(true);
+            expect(after(takeUp, screen.getByTestId('share-button'))).toBe(true);
+            expect(screen.getByTestId('listing-type-chip').textContent).toBe('NEED');
         });
 
-        it('with no photos stays one column, with nothing placed', async () => {
+        // A listing priced at 0 reads Free (core listing-price.ts; Marty, 9 Nov: "WILLING TO PAY 0 ... is it free? its confusing?").
+        it('a Need at 0: "Free help wanted" under the label Price, never "Willing to Pay" over a 0, with no Beans sign', async () => {
+            await open(listing({ type: 'need', title: 'Invites to harvest any sort of spray free food', price_c: 0 }), []);
+            const box = screen.getByTestId('listing-price');
+            expect(box).toHaveTextContent(/^PriceFree help wanted$/i);
+            expect(screen.queryByText('Willing to Pay')).toBeNull();
+            // No Beans icon and no figure: a screen reader reads "Free help wanted", not "0 B".
+            expect(box.querySelector('img')).toBeNull();
+            expect(box.textContent).not.toMatch(/0|B\b|hrs/);
+        });
+
+        it('an Offer at 0 says Free, under the label it always had, with no Beans sign and no hours line', async () => {
+            await open(listing({ price_c: 0 }), []);
+            const box = screen.getByTestId('listing-price');
+            expect(box).toHaveTextContent(/^Asking PriceFree$/i);
+            expect(box.querySelector('img')).toBeNull();
+        });
+
+        it.each(['hourly', 'daily', 'weekly', 'monthly'])('a price %s at 0 is Free too, never "Free /hr"', async (priceType) => {
+            await open(listing({ price_c: 0, priceType }), []);
+            const box = screen.getByTestId('listing-price');
+            expect(box).toHaveTextContent(/^Asking PriceFree$/i);
+            expect(box.textContent).not.toMatch(/\/|Hr|Dy|Wk|Mo/);
+        });
+
+        it('a Need with a price keeps its label, its figure, its Beans sign and its unit', async () => {
+            await open(listing({ type: 'need', price_c: 2000, priceType: 'hourly' }), []);
+            const box = screen.getByTestId('listing-price');
+            expect(box).toHaveTextContent(/Willing to Pay/i);
+            expect(box).toHaveTextContent('20');
+            expect(box.querySelector('img')).not.toBeNull();
+            expect(box).toHaveTextContent('/Hr');
+            expect(box.textContent).not.toContain('Free');
+        });
+
+        // An Offer priced for each one (core per-item.ts; DESIGN-per-item-price-fable.md §2.2, slice P2): three lines in the one box.
+        it('an Offer priced for each one: 300 each, 20 left, or all 20 for 5,500 Beans, under the label it always had, with no hours line', async () => {
+            await open(listing({ price_c: 30000, priceType: 'each', unitsLeft: 20, lot: { units: 20, price_c: 550000 } }), []);
+            const box = screen.getByTestId('listing-price');
+            expect(box).toHaveTextContent(/^Asking Price300 each20 leftor all 20 for 5,500 Beans$/i);
+            expect(box.querySelector('img')).not.toBeNull();
+            expect(screen.getByTestId('listing-each-stock')).toHaveTextContent('20 left');
+            expect(screen.getByTestId('listing-each-lot')).toHaveTextContent('or all 20 for 5,500 Beans');
+            expect(box.textContent).not.toMatch(/hrs|\/Hr/);
+        });
+
+        it('one taken singly: 19 left and the price for all is off; all taken for now says so', async () => {
+            await open(listing({ price_c: 30000, priceType: 'each', unitsLeft: 19, lot: { units: 20, price_c: 550000 } }), []);
+            expect(screen.getByTestId('listing-price')).toHaveTextContent(/^Asking Price300 each19 left$/i);
+            expect(screen.queryByTestId('listing-each-lot')).toBeNull();
+        });
+
+        it('all taken for now: words in place of the count', async () => {
+            await open(listing({ price_c: 30000, priceType: 'each', unitsLeft: 0, lot: { units: 20, price_c: 550000 } }), []);
+            expect(screen.getByTestId('listing-price')).toHaveTextContent(/^Asking Price300 eachAll taken for now$/i);
+        });
+
+        it('a free one says Free with its count under it, and no Beans sign or price for all', async () => {
+            await open(listing({ price_c: 0, priceType: 'each', unitsLeft: 20, lot: null }), []);
+            const box = screen.getByTestId('listing-price');
+            expect(box).toHaveTextContent(/^Asking PriceFree20 left$/i);
+            expect(box.querySelector('img')).toBeNull();
+        });
+
+        it('a plain fixed price keeps its figure, its unit and its hours line (red if the box changes for every listing)', async () => {
+            await open(listing({ price_c: 2000, priceType: 'fixed' }), []);
+            const box = screen.getByTestId('listing-price');
+            expect(box).toHaveTextContent('20');
+            expect(box.textContent).toMatch(/hrs/);
+            expect(screen.queryByTestId('listing-each-stock')).toBeNull();
+        });
+
+        it('places the photo left from md up, spanning the three rows, and the head, the action and the rest right, by the grid', async () => {
+            await open(listing({}), []);
+            const detail = screen.getByTestId('listing-detail');
+            expect(cls(detail)).toEqual(expect.arrayContaining(['md:grid', 'md:grid-cols-2', 'md:grid-rows-[auto_auto_1fr]', 'md:gap-x-6']));
+            expect(cls(screen.getByTestId('listing-photos'))).toEqual(expect.arrayContaining(['md:col-start-1', 'md:row-start-1', 'md:row-span-3']));
+            expect(cls(screen.getByTestId('listing-head'))).toEqual(expect.arrayContaining(['md:col-start-2', 'md:row-start-1']));
+            expect(cls(screen.getByTestId('listing-action'))).toEqual(expect.arrayContaining(['md:col-start-2', 'md:row-start-2']));
+            expect(cls(screen.getByTestId('listing-body'))).toEqual(expect.arrayContaining(['md:col-start-2', 'md:row-start-3']));
+            // The grid's children are those four, in the phone's order.
+            expect(Array.from(detail.children).map(c => c.getAttribute('data-testid'))).toEqual(['listing-head', 'listing-action', 'listing-photos', 'listing-body']);
+            expect(screen.getByRole('button', { name: /Accept Offer/ }).closest('[data-testid="listing-action"]')).not.toBeNull();
+        });
+
+        it('with no photos stays one column, nothing placed, and the category\'s tile stands in the photo\'s place', async () => {
             await open(listing({ photos: [] }), []);
-            const title = screen.getByRole('heading', { name: 'Listing' });
-            expect(title.parentElement!.className).not.toMatch(/md:col-start/);
-            expect(title.parentElement!.parentElement!.className).not.toContain('md:grid');
-            const priceColumn = screen.getByText('Asking Price').parentElement!.parentElement as HTMLElement;
-            expect(priceColumn.className).not.toMatch(/md:col-start/);
+            const detail = screen.getByTestId('listing-detail');
+            expect(detail.className).not.toContain('md:grid');
+            expect(detail.innerHTML).not.toMatch(/md:col-start/);
+            expect(Array.from(detail.children).map(c => c.getAttribute('data-testid'))).toEqual(['listing-head', 'listing-action', 'listing-tile-banner', 'listing-body']);
+            expect(screen.queryByRole('button', { name: /View enlarged photo/ })).toBeNull();
         });
 
-        it("keeps the phone's photo size and lets a wide photo scroll, as on main", async () => {
-            await open(listing({}), []);
-            const button = order().photo;
-            expect(button.className.split(/\s+/)).toContain('h-40');
-            expect(button.className).not.toContain('max-w-[85%]');
-            expect(button.querySelector('img')!.className.split(/\s+/)).toContain('h-40');
-        });
-
-        it('leaves the photo column at its full height on wide screens, with no inner scroll', async () => {
-            await open(listing({}), []);
-            const classes = order().photo.parentElement!.className.split(/\s+/);
-            expect(classes).toContain('md:overflow-visible');
-            expect(classes).not.toContain('md:overflow-y-auto');
+        it('several photos: the first large, the others small under it, each opening the lightbox at its own place', async () => {
+            await open(listing({ photos: ['/a.jpg', '/b.jpg', '/c.jpg'] }), []);
+            const first = screen.getByRole('button', { name: /View enlarged photo 1 of 3/ });
+            expect(cls(first)).toEqual(expect.arrayContaining(['w-full', 'aspect-[4/3]']));
+            const third = screen.getByRole('button', { name: /View enlarged photo 3 of 3/ });
+            expect(cls(third)).toEqual(expect.arrayContaining(['w-20', 'aspect-[4/3]']));
+            expect(after(first, third)).toBe(true);
+            lightboxProps.last = null;
+            fireEvent.click(third);
+            await waitFor(() => expect(lightboxProps.last).not.toBeNull());
+            expect(lightboxProps.last!.photos).toEqual(['/a.jpg', '/b.jpg', '/c.jpg']);
+            expect(lightboxProps.last!.initialIndex).toBe(2);
         });
     });
 });

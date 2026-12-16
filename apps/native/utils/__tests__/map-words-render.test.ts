@@ -15,6 +15,7 @@
  * React Native's host components are profile-events-words-harness.ts's plain tags.
  */
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+vi.mock('../../components/useKeepCaretVisible', () => ({ useKeepCaretVisible: () => ({ scrollRef: { current: null }, scrollProps: {} }) })); // the real one needs the keyboard library's native side
 import Module from 'node:module';
 import * as fs from 'node:fs';
 import * as path from 'node:path';
@@ -41,9 +42,9 @@ const nav = vi.hoisted(() => ({ pushed: [] as unknown[], stack: null as null | R
 const SOLO_ROUTE = vi.hoisted(() => ({ key: 'solo-route', name: 'new-listing' }));
 vi.mock('expo-router', async () => {
     const { useEffect: effect, useContext } = await import('react');
-    const { RouteCtx } = await import('./stack-sim');
+    const { RouteCtx, addTransitionListener } = await import('./stack-sim');
     const solo = {
-        addListener: () => () => {}, isFocused: () => true, goBack: () => { nav.pushed.push('goBack'); },
+        addListener: addTransitionListener, isFocused: () => true, goBack: () => { nav.pushed.push('goBack'); },
         dispatch: () => { nav.pushed.push('goBack'); },
         getState: () => ({ key: 'solo', index: 0, routes: [SOLO_ROUTE] }),
     };
@@ -145,10 +146,17 @@ vi.mock('../../app/ThemeContext', async () => {
 const ME = { publicKey: 'me-key', callsign: 'Ana' };
 vi.mock('../../app/IdentityContext', () => ({ useIdentity: () => ({ identity: ME }) }));
 vi.mock('../../components/MemberAvatar', () => ({ MemberAvatar: () => createElement('span', { 'data-avatar': 'true' }) }));
-// Their own screens and sweeps (the poll and event composers, the pricing guide), closed until opened; none is opened here.
-vi.mock('../../components/NewPollModal', () => ({ NewPollModal: () => null }));
-// The event form says only whether it is open: the listing screen opens it for `?newPost=event`.
-vi.mock('../../components/NewEventModal', () => ({ NewEventModal: ({ visible }: { visible: boolean }) => (visible ? createElement('div', { 'data-testid': 'event-form' }) : null) }));
+// The poll and event composers are their own screens and sweeps. Each says only whether it is open, and goes through the Modal as
+// the real one does (its `onShow`, and iOS's refusals and dismissals: profile-events-words-harness.ts), so a form asked for at a
+// bad moment is not drawn here either. The listing screen opens them for `?newPost=poll|event` and for the chooser's pick.
+vi.mock('../../components/NewPollModal', async () => {
+    const { Modal } = await import('react-native');
+    return { NewPollModal: ({ visible, onShow }: { visible: boolean; onShow?: () => void }) => createElement(Modal as any, { visible, onShow }, createElement('div', { 'data-testid': 'poll-form' })) };
+});
+vi.mock('../../components/NewEventModal', async () => {
+    const { Modal } = await import('react-native');
+    return { NewEventModal: ({ visible, onShow }: { visible: boolean; onShow?: () => void }) => createElement(Modal as any, { visible, onShow }, createElement('div', { 'data-testid': 'event-form' })) };
+});
 vi.mock('../../components/info-content/PricingInfoModal', () => ({ PricingInfoModal: () => null }));
 vi.mock('../../components/PricingGuideModal', () => ({ PricingGuideModal: () => null }));
 vi.mock('../node-post', () => ({
@@ -162,12 +170,15 @@ vi.mock('../db', async () => (await import('./net-spy-db')).dbStandIn(net.calls,
 import { copyPriceLine, eventCopyOf, pseudoLocalise, setLanguage, upperCase, type UiLang } from '@beanpool/core';
 import { DrawnInLanguage, LanguageProvider } from '../../components/LanguageProvider';
 import { LanguageRow } from '../../components/LanguagePicker';
+import { DOT } from '../dot-mark';
 import { bracketed, bypassing as bypassingIn, unfit, widthOf, SCALE } from './profile-events-words-harness';
 import { categoryEmoji } from '../../constants/categories';
 import MapScreen from '../../app/(tabs)/map';
 import NewListingScreen from '../../app/new-listing';
 import { router } from 'expo-router';
-import { createStack } from './stack-sim';
+import { createStack, presentation } from './stack-sim';
+import { modalControl } from './profile-events-words-harness';
+import { AFTER_DISMISS_FALLBACK_MS, MODAL_SHOW_GUARD_MS, PRESENTED_FALLBACK_MS } from '../screen-presented';
 
 const NODE = 'https://mullum.example';
 const DAY = 24 * 60 * 60 * 1000;
@@ -175,16 +186,20 @@ const iso = (ms: number) => new Date(ms).toISOString();
 const now = Date.now();
 const xx = (s: string) => pseudoLocalise(s);
 
-/** A small community on the map: an Elder's offer with no photo, a need, an event the host has changed. */
+/**
+ * A small community on the map: an Elder's offer with no photo, a need, an event the host has changed. An author's
+ * author_energy_cycled is their tier's start in whole hundredths, as the node fills it (tierForCredit(…).minCredit):
+ * Kofi's 1200000 is an Elder's, Mia's 70000 a Steward's. A price is the copy's price_c, whole hundredths too.
+ */
 const POSTS = [
     {
         id: 'p-eggs', type: 'offer', status: 'active', title: 'Fresh duck eggs', description: 'A dozen a week', category: 'food',
-        author_pubkey: 'kofi-key', author_callsign: 'Kofi', author_energy_cycled: 12000, credits: 5, price_type: 'fixed',
+        author_pubkey: 'kofi-key', author_callsign: 'Kofi', author_energy_cycled: 1200000, price_c: 500, price_type: 'fixed',
         photos: [], lat: -28.65, lng: 153.6, created_at: iso(now - 60_000),
     },
     {
         id: 'p-ladder', type: 'need', status: 'active', title: 'Borrow a long ladder', description: 'For the gutters', category: 'tools',
-        author_pubkey: 'mia-key', author_callsign: 'Mia', author_energy_cycled: 700, credits: 3, price_type: 'daily',
+        author_pubkey: 'mia-key', author_callsign: 'Mia', author_energy_cycled: 70000, price_c: 300, price_type: 'daily',
         photos: [], lat: -28.66, lng: 153.61, created_at: iso(now - DAY),
     },
     {
@@ -198,7 +213,7 @@ const PEERS = [{ peerId: 'peer-byron-0001', callsign: 'Byron Bay' }, { peerId: '
 /** Everything members and communities wrote: shown as written, in every language. */
 const COPY = {
     id: 'p-copy', type: 'offer', status: 'active', title: 'Quince paste', description: 'A jar', category: 'food', author_pubkey: 'hidden',
-    credits: 0, price_type: 'fixed', photos: [], lat: -28.68, lng: 153.63, created_at: iso(now - DAY),
+    price_c: 0, price_type: 'fixed', photos: [], lat: -28.68, lng: 153.63, created_at: iso(now - DAY),
     shown_from: JSON.stringify({ host: 'byron.beanpool.org', name: 'Mullumbimby', url: 'https://byron.beanpool.org', door: 'ask', price: { amount: 20, unit: 'fixed' } }),
 };
 POSTS.push(COPY as any);
@@ -240,7 +255,7 @@ beforeEach(() => {
     store.map.set('beanpool_node_profiles', JSON.stringify({ [NODE]: { profile: 'local', features: LOCAL, checkedAt: new Date().toISOString() } }));
     globalThis.fetch = vi.fn(async () => new Response('{}', { status: 404 })) as typeof fetch;
 });
-afterEach(() => { vi.useRealTimers(); act(() => root.unmount()); host.remove(); setLanguage('en'); });
+afterEach(() => { vi.useRealTimers(); presentation.reset(); modalControl.reset(); act(() => root.unmount()); host.remove(); setLanguage('en'); });
 
 const settle = async (n = 8) => { for (let i = 0; i < n; i++) await act(async () => { await new Promise((r) => setTimeout(r, 0)); }); };
 async function renderIn(lang: UiLang, screen: unknown = createElement(MapScreen)) {
@@ -303,13 +318,17 @@ describe('the Map in the pseudo-locale: every word on it came through t() (words
         expect(bypassing(), 'events').toEqual([]);
     });
 
-    it('a listing\'s preview: its category in capitals, the Elder\'s name line, View Details, Close', async () => {
+    // The pin's card is the Market's list card (slice M1): the type chip, the category chip, the who-line with its tier; no
+    // View Details button (the whole card opens the listing).
+    it('a listing\'s preview: its OFFER and category chips, the Elder\'s tier on the who-line, Close; no View Details', async () => {
         await renderIn('xx');
         await click(marker(POSTS[0] as any), 'the eggs pin');
         expect(host.textContent).toContain('Fresh duck eggs');
-        expect(host.textContent).toContain(upperCase(xx('Food'), 'xx'));
-        expect(host.textContent).toContain(xx('{name} ✨ Elder').replace('{name}', 'Kofi'));
-        expect(byText(xx('View Details'))).not.toBeNull();
+        expect(host.querySelector('[data-testid="map-preview-type-chip"]')?.textContent).toBe(xx('OFFER'));
+        expect(host.querySelector('[data-testid="map-preview-category-chip"]')?.textContent).toContain(xx('Food'));
+        expect(host.querySelector('[data-testid="map-preview-author"] [data-testid="author-tier"]')?.textContent).toContain(xx('Elder'));
+        expect(host.querySelector('[data-testid="map-preview-author"]')?.textContent).toContain('Kofi');
+        expect(host.textContent).not.toContain(xx('View Details'));
         expect(byLabel(xx('Close preview'))).not.toBeNull();
         expect(byLabel(xx('Close'))).not.toBeNull();
         expect(bypassing()).toEqual([]);
@@ -325,13 +344,16 @@ describe('the Map in the pseudo-locale: every word on it came through t() (words
         expect(preview.replace(copyPriceLine(eventCopyOf(COPY as any)!), '')).not.toMatch(/\d/);
     });
 
-    it('an event\'s preview: its date, UPDATED, how many are going, View event', async () => {
+    // The Market's event card (EventCard): the EVENT and UPDATED chips, the counts once someone has answered; no View event.
+    it('an event\'s preview: its EVENT and UPDATED chips, its date, how many are going; no View event', async () => {
         await renderIn('xx');
         await click(marker(POSTS[2] as any), 'the event pin');
         expect(host.textContent).toContain('Repair café');
-        expect(host.textContent).toContain(xx('UPDATED'));
-        expect(host.textContent).toContain(xx('{n} going').replace('{n}', '2'));
-        expect(byText(xx('View event'))).not.toBeNull();
+        expect(host.querySelector('[data-testid="event-type-chip"]')?.textContent).toBe(upperCase(xx('EVENT'), 'xx'));
+        expect(host.querySelector('[data-testid="event-state-chip"]')?.textContent).toBe(xx('UPDATED'));
+        expect(host.querySelector('[data-testid="event-when"]')?.textContent).not.toBe('');
+        expect(host.querySelector('[data-testid="event-counts"]')?.textContent).toBe(`👥 ${xx('{going} going · {interested} interested').replace('{going}', '2').replace('{interested}', '0')}`);
+        expect(host.textContent).not.toContain(xx('View event'));
         expect(bypassing()).toEqual([]);
     });
 
@@ -368,7 +390,7 @@ describe('the Map in the pseudo-locale: every word on it came through t() (words
 
         // The price: a figure gives the fee line with the amount in it; the unit button steps through its words.
         await type(byLabel(xx('Price')), '10');
-        expect(host.textContent).toContain(xx('1.5% fee: You will receive {amount} B.').replace('{amount}', '9.85'));
+        expect(host.textContent).toContain(xx('1.5% fee: You will receive {amount} Beans.').replace('{amount}', '9.85'));
         await click(byText(xx('Total')), 'the unit button');
         expect(byText(xx('/ Hr'))).not.toBeNull();
         // Cash too, and the reach chooser's partners.
@@ -378,11 +400,17 @@ describe('the Map in the pseudo-locale: every word on it came through t() (words
         expect(byLabel(xx('Community {name}').replace('{name}', 'Byron Bay'))).not.toBeNull();
         expect(byLabel(xx('Community {name}').replace('{name}', xx('Peer {id}').replace('{id}', '99999999')))).not.toBeNull();
         expect(host.textContent).toContain(xx('Tap a community to include it'));
-        // A Need while the member must list an Offer first: the note and the button say so.
-        await click(byText(xx('🟠 Need')), 'Need');
-        expect(host.textContent).toContain(xx('💡 Contributions First'));
-        expect(byText(xx('🟢 List an Offer first to post Needs'))).not.toBeNull();
-        expect(host.textContent).toContain(xx('1.5% fee: Fulfiller receives {amount} B.').replace('{amount}', '9.85'));
+        // A Need from a member with no Offer yet: nothing on the form stops it (D1, Marty 5 Dec 2026). The node decides the Need,
+        // and its refusal is the gift's sheet (slice FO3), so neither the old note nor the old button is drawn.
+        await click(buttonHolding(`${DOT} ${xx('Need')}`), 'Need');
+        // On a Need the poster is the one who would pay (Marty, 14 Nov 2026): the same ticked box, its words the other way round.
+        expect(buttonHolding(xx("💸 I'll pay cash too — for fuel or materials")), 'the Need cash box').not.toBeNull();
+        expect(host.textContent).toContain(xx('Cash covers fuel or materials the helper buys — at cost, not their time or tools.'));
+        expect(host.textContent).not.toContain(xx('💸 Cash also needed — for fuel or materials'));
+        expect(host.textContent).not.toContain(xx('Cash is for fuel and consumables you paid for — not your time, not your tools. At cost, no markup. Agree the details in chat; the app never handles the money.'));
+        expect(host.textContent).not.toContain(xx('💡 Contributions First'));
+        expect(byText(xx('🟢 List an Offer first to post Needs'))).toBeNull();
+        expect(host.textContent).toContain(xx('1.5% fee: Fulfiller receives {amount} Beans.').replace('{amount}', '9.85'));
         expect(bypassing(), 'the form, filled').toEqual([]);
         // The category sheet.
         await click(buttonHolding(xx('Select a category...')), 'the category field');
@@ -414,7 +442,7 @@ describe('the Map in the pseudo-locale: every word on it came through t() (words
         await click(byLabel(xx('Add photo')), 'Add photo');
         expect(said()).toEqual([xx('Add Photo'), xx('Choose a source'), xx('Camera'), xx('Gallery'), xx('Browse files')]);
         await pressAlert(xx('Camera'));
-        expect(said().at(-1)).toBe(xx('Permission needed'));
+        expect(said().slice(-2)).toEqual([xx('Permission needed'), xx('Camera access is needed.')]);
         // My location, refused, then a phone that can't find itself.
         alerts.said.length = 0;
         await click(buttonHolding(xx('My location')), 'My location');
@@ -433,7 +461,7 @@ describe('the Map in the pseudo-locale: every word on it came through t() (words
         await click(byText(xx('Confirm Pin ✓')), 'Confirm Pin ✓');
         expect(host.textContent).toContain(xx('✓ Set'));
         // A Need with every field filled, which the node refuses without a reason.
-        await click(byText(xx('🟠 Need')), 'Need');
+        await click(buttonHolding(`${DOT} ${xx('Need')}`), 'Need');
         await type(host.querySelector(`input[placeholder="${xx('What do you need/offer?')}"]`), 'A ladder');
         await type(host.querySelector(`input[placeholder="${xx('Describe what you need/offer...')}"]`), 'Two days');
         await click(buttonHolding(xx('Select a category...')), 'the category field');
@@ -447,6 +475,12 @@ describe('the Map in the pseudo-locale: every word on it came through t() (words
         await click(byLabel(xx('Add photo')), 'Add photo');
         await pressAlert(xx('Gallery'));
         expect(host.textContent).toContain(upperCase(xx('{n}/5 photos').replace('{n}', '1'), 'xx'));
+        // The photo just added opens Choose what the card shows by itself (Marty, 28 Nov 2026), its words through t() too; Done.
+        await settle(2);
+        expect(host.textContent).toContain(xx('Choose what the card shows'));
+        expect(bypassing(), 'the Adjust screen over the form').toEqual([]);
+        await click(host.querySelector('[data-testid="photo-focus-done"]'), 'Done');
+        expect(host.textContent).not.toContain(xx('Choose what the card shows'));
         alerts.said.length = 0;
         await click(byText(xx('Post Need')), 'Post Need');
         expect(said()).toEqual([xx('Error'), xx('Could not publish post.')]);
@@ -506,14 +540,16 @@ describe('the Map in English: the words are as they were', () => {
         for (const pill of ['All', 'Offers', 'Needs', 'Events']) expect(byText(pill), pill).not.toBeNull();
         expect(buttonHolding('ADD POST')!.textContent).toBe('+ADD POST');
         await click(marker(POSTS[0] as any), 'the eggs pin');
-        expect(host.textContent).toContain('FOOD');
-        expect(host.textContent).toContain('Kofi ✨ Elder');
-        expect(byText('View Details')).not.toBeNull();
+        expect(host.querySelector('[data-testid="map-preview-type-chip"]')?.textContent).toBe('OFFER');
+        expect(host.querySelector('[data-testid="map-preview-category-chip"]')?.textContent).toContain('Food');
+        expect(host.querySelector('[data-testid="map-preview-author"]')?.textContent).toContain('Kofi');
+        expect(host.querySelector('[data-testid="map-preview-author"] [data-testid="author-tier"]')?.textContent).toContain('Elder');
+        expect(host.textContent).not.toContain('View Details');
         await click(byLabel('Close'), 'Close');
         await click(marker(POSTS[2] as any), 'the event pin');
-        expect(host.textContent).toContain('UPDATED');
-        expect(host.textContent).toContain('👥 2 going');
-        expect(byText('View event')).not.toBeNull();
+        expect(host.querySelector('[data-testid="event-state-chip"]')?.textContent).toBe('UPDATED');
+        expect(host.querySelector('[data-testid="event-counts"]')?.textContent).toBe('👥 2 going · 0 interested');
+        expect(host.textContent).not.toContain('View event');
     });
 
     it('the form: the labels in capitals as the style drew them, the fee line whole, Confirm Pin', async () => {
@@ -527,7 +563,7 @@ describe('the Map in English: the words are as they were', () => {
         const fee = () => Array.from(host.querySelectorAll('span')).find((s) => s.textContent?.startsWith('1.5% '))!.textContent;
         expect(fee()).toBe('1.5% transaction fee funds community projects & solvency. Learn more ⓘ (100% community owned)');
         await type(byLabel('Price'), '10');
-        expect(fee()).toBe('1.5% fee: You will receive 9.85 B. Learn more ⓘ (100% community owned)');
+        expect(fee()).toBe('1.5% fee: You will receive 9.85 Beans. Learn more ⓘ (100% community owned)');
         expect(byText('Total')).not.toBeNull();
         expect(byText('FREE')).not.toBeNull();
         await click(byText('🤝 Chosen'), 'Chosen');
@@ -550,7 +586,7 @@ describe('the listing screen (app/new-listing.tsx): the form out of the map, ope
         expect(title(), 'the form').not.toBeNull();
         expect(host.textContent).not.toContain('Contributions First');
         await type(byLabel('Price'), '10');
-        expect(host.textContent).toContain('1.5% fee: Fulfiller receives 9.85 B.');
+        expect(host.textContent).toContain('1.5% fee: Fulfiller receives 9.85 Beans.');
         // Photos are asked for, as every Offer and Need asks.
         expect(Array.from(host.querySelectorAll('span')).some((x) => x.textContent === 'PHOTOS * (min 1)')).toBe(true);
     });
@@ -599,6 +635,203 @@ describe('the listing screen (app/new-listing.tsx): the form out of the map, ope
         expect(said()[0]).toBe('Unfinished post');
         await pressAlert('Cancel');
         expect(nav.pushed).toEqual(['back']);
+    });
+});
+
+/**
+ * The Market that froze on iOS (Rob, 9 Nov: "the market is not scrollable or clickable"). The listing screen is a full-window
+ * transparentModal that draws nothing until its chooser or form opens. Opened with `newPost=true` it made the chooser (an RN
+ * Modal) visible on its first render, while the screen was still being presented; iOS refuses that and React Native never
+ * asks again, so no chooser appeared and the empty screen took every tap and scroll. Two rules, both asserted here: nothing
+ * is asked for until the stack says the screen is up, and a Modal that never reports it is up sends the member back.
+ * `presentation.held` is the fade not finished (stack-sim.ts); `modalControl.refuse` is iOS refusing the Modal.
+ */
+describe('the listing screen is never left empty on top (iOS Market freeze, 9 Nov)', () => {
+    const choosers = () => Array.from(host.querySelectorAll('[data-modal]')).filter((m) => m.textContent?.includes('Create New Post'));
+    const wait = async (ms: number) => { await act(async () => { await new Promise((r) => setTimeout(r, ms)); }); };
+    const finishPresenting = async () => { await act(async () => { presentation.finish(); }); await settle(); };
+
+    it('the chooser is not made visible before the screen is presented, and opens when it is', async () => {
+        presentation.held = true;
+        params.now = { newPost: 'true' };
+        await renderIn('en', listing());
+        expect(choosers(), 'no Modal while the screen is still being presented').toHaveLength(0);
+        expect(host.querySelector('[data-modal]')).toBeNull();
+        await finishPresenting();
+        expect(choosers()).toHaveLength(1);
+        expect(nav.pushed).toEqual([]);
+    });
+
+    it('a link with no newPost value is the same chooser, and waits the same way', async () => {
+        presentation.held = true;
+        params.now = {};
+        await renderIn('en', listing());
+        expect(choosers()).toHaveLength(0);
+        await finishPresenting();
+        expect(choosers()).toHaveLength(1);
+    });
+
+    it('the event and poll links wait too: their Modals are asked for only once the screen is presented', async () => {
+        presentation.held = true;
+        params.now = { newPost: 'event' };
+        await renderIn('en', listing());
+        expect(host.querySelector('[data-testid="event-form"]'), 'the event form').toBeNull();
+        await finishPresenting();
+        expect(host.querySelector('[data-testid="event-form"]')).not.toBeNull();
+    });
+
+    it('the form link waits as well: no question is asked, and no form drawn, before the screen is up', async () => {
+        net.answer = community({ getMemberProfile: {} });
+        presentation.held = true;
+        params.now = { newPost: 'offer' };
+        await renderIn('en', listing());
+        expect(said(), 'an alert is a window of its own: it waits too').toEqual([]);
+        await finishPresenting();
+        expect(said()[0]).toBe('Finish your profile first');
+    });
+
+    it('a second tap\'s copy still goes at once, before its screen is presented', async () => {
+        const Other = () => createElement('div', { 'data-testid': 'other' });
+        nav.stack = createStack();
+        await renderIn('en', nav.stack.host({ index: MapScreen, 'new-listing': NewListingScreen, other: Other }));
+        presentation.held = true;
+        await act(async () => { for (let i = 0; i < 2; i++) router.push({ pathname: '/new-listing', params: { newPost: 'true' } }); });
+        await settle(10);
+        expect(nav.stack.names()).toEqual(['index', 'new-listing']);
+        await finishPresenting();
+        expect(choosers()).toHaveLength(1);
+    });
+
+    it('a stack that never says the screen is up does not hold the chooser shut for ever', async () => {
+        presentation.held = true;
+        params.now = { newPost: 'true' };
+        await renderIn('en', listing());
+        expect(choosers()).toHaveLength(0);
+        await wait(PRESENTED_FALLBACK_MS + 150);
+        expect(choosers()).toHaveLength(1);
+    });
+
+    it('a Modal the platform refuses (no onShow) sends the member back within the guard: the screen never stays empty', async () => {
+        modalControl.refuse = true;
+        params.now = { newPost: 'true' };
+        await renderIn('en', listing());
+        expect(host.querySelector('[data-modal]'), 'iOS drew nothing').toBeNull();
+        await wait(MODAL_SHOW_GUARD_MS / 2);
+        expect(nav.pushed, 'not yet').toEqual([]);
+        await wait(MODAL_SHOW_GUARD_MS / 2 + 200);
+        expect(nav.pushed).toEqual(['back']);
+    });
+
+    it('a refused event Modal does the same', async () => {
+        modalControl.refuse = true;
+        params.now = { newPost: 'event' };
+        await renderIn('en', listing());
+        await wait(MODAL_SHOW_GUARD_MS + 200);
+        expect(nav.pushed).toEqual(['back']);
+    });
+
+    it('a Modal that does show is left alone past the guard (Android and web are not sent back)', async () => {
+        params.now = { newPost: 'true' };
+        await renderIn('en', listing());
+        expect(choosers()).toHaveLength(1);
+        await wait(MODAL_SHOW_GUARD_MS + 300);
+        expect(choosers()).toHaveLength(1);
+        expect(nav.pushed).toEqual([]);
+    });
+
+    it('closing the chooser before the guard runs out leaves once, not twice', async () => {
+        params.now = { newPost: 'true' };
+        await renderIn('en', listing());
+        await click(host.querySelector('[data-modal] [aria-label="Cancel"]'), 'Cancel');
+        await wait(MODAL_SHOW_GUARD_MS + 300);
+        expect(nav.pushed).toEqual(['back']);
+    });
+});
+
+/**
+ * Round 2 of #2984. The chooser on the listing screen calls onClose and then onSelect in one press, so a Poll or Event Modal was
+ * asked for in the same commit that began closing the chooser. iOS cannot present while another controller is still being
+ * dismissed (React Native never retries), so the form was refused and the guard above sent the member back to the Map after a
+ * second: the pick silently failed. On iOS the pick now waits for the chooser's `onDismiss` (NewPostTypeSheet, useAfterDismiss).
+ * `modalControl.ios` is iOS's dismissal (profile-events-words-harness.ts): a Modal asked for while one is closing is refused
+ * for good, and `finishClosing()` is the dismissal ending. Android's Dialogs stack, so nothing waits there.
+ */
+describe('a Poll or Event picked in the listing screen\'s chooser opens on iOS too (round 2)', () => {
+    const choosers = () => Array.from(host.querySelectorAll('[data-modal]')).filter((m) => m.textContent?.includes('Create New Post'));
+    const forms = { poll: () => host.querySelector('[data-testid="poll-form"]'), event: () => host.querySelector('[data-testid="event-form"]') };
+    const wait = async (ms: number) => { await act(async () => { await new Promise((r) => setTimeout(r, ms)); }); };
+    const pick = (label: string) => click(host.querySelector(`[data-modal] [aria-label^="${label}:"]`), `${label} in the chooser`);
+    const dismissalEnds = async () => { await act(async () => { modalControl.finishClosing(); }); await settle(); };
+
+    for (const [type, label] of [['poll', 'Community Poll'], ['event', 'Event']] as const) {
+        it(`iOS: ${label} waits for the chooser to finish closing, then opens; the member is not sent back`, async () => {
+            modalControl.ios = true;
+            params.now = {};
+            await renderIn('en', listing());
+            expect(choosers(), 'the chooser is up').toHaveLength(1);
+            await pick(label);
+            expect(choosers(), 'the chooser is going').toHaveLength(0);
+            expect(forms[type](), 'not asked for while the chooser is still closing').toBeNull();
+            await dismissalEnds();
+            expect(forms[type](), `the ${type} form is up`).not.toBeNull();
+            await wait(MODAL_SHOW_GUARD_MS + 300);
+            expect(forms[type](), 'and stays up').not.toBeNull();
+            expect(nav.pushed, 'nothing sent the member back').toEqual([]);
+        });
+
+        it(`Android: ${label} opens at once (a Dialog stacks); nothing waits`, async () => {
+            params.now = {};
+            await renderIn('en', listing());
+            await pick(label);
+            expect(forms[type]()).not.toBeNull();
+            expect(nav.pushed).toEqual([]);
+        });
+    }
+
+    it('iOS: the Map\'s ADD POST → chooser → Community Poll opens the poll form on the listing screen, with the Map under it', async () => {
+        modalControl.ios = true;
+        nav.stack = createStack();
+        await renderIn('en', nav.stack.host({ index: MapScreen, 'new-listing': NewListingScreen, other: () => null }));
+        await click(buttonHolding('ADD POST'), 'ADD POST');
+        expect(nav.stack.names()).toEqual(['index', 'new-listing']);
+        await pick('Community Poll');
+        await dismissalEnds();
+        expect(forms.poll()).not.toBeNull();
+        await wait(MODAL_SHOW_GUARD_MS + 300);
+        expect(forms.poll(), 'still up past the guard').not.toBeNull();
+        expect(nav.stack.names(), 'the listing screen was not left').toEqual(['index', 'new-listing']);
+    });
+
+    it('iOS: an Offer is not held (a view in the screen, not a Modal): the form is up before the chooser has finished closing', async () => {
+        modalControl.ios = true;
+        params.now = {};
+        await renderIn('en', listing());
+        await pick('Offer');
+        expect(host.querySelector('input[placeholder]'), 'the Offer form, with the chooser still closing').not.toBeNull();
+        expect(nav.pushed).toEqual([]);
+    });
+
+    it('iOS: a chooser that never says it has gone (the event lost) does not drop the pick: it opens after the floor', async () => {
+        modalControl.ios = true;
+        params.now = {};
+        await renderIn('en', listing());
+        await pick('Community Poll');
+        modalControl.closing.clear(); // gone, but no `onDismiss` ever came
+        await wait(AFTER_DISMISS_FALLBACK_MS / 2);
+        expect(forms.poll(), 'still waiting for the dismissal').toBeNull();
+        await wait(AFTER_DISMISS_FALLBACK_MS / 2 + 300);
+        expect(forms.poll()).not.toBeNull();
+        expect(nav.pushed).toEqual([]);
+    });
+
+    it('iOS: Cancel still takes the member back (a cancel is not a pick)', async () => {
+        modalControl.ios = true;
+        params.now = {};
+        await renderIn('en', listing());
+        await click(host.querySelector('[data-modal] [aria-label="Cancel"]'), 'Cancel');
+        await wait(50);
+        expect(nav.pushed).toEqual(['back']);
+        expect(forms.poll()).toBeNull();
     });
 });
 
@@ -752,6 +985,16 @@ describe('the Map at 320 dp with 1.3× text, in the pseudo-locale', () => {
         // The sheet's title shares its row (space-between) with the 32 dp ✕ only, and fits beside it (18 dp, 0.5 letter-spacing).
         const title = xx('New Post');
         expect(widthOf(title, 18 * SCALE) + Array.from(title).length * 0.5 * SCALE + 32).toBeLessThanOrEqual(320 - 2 * 14);
+    });
+
+    it("a Need's cash box and its note (Marty, 14 Nov 2026): no word wider than the sheet, nothing new stuck in a row", async () => {
+        await openForm('xx');
+        await click(buttonHolding(`${DOT} ${xx('Need')}`), 'Need');
+        await click(buttonHolding(xx("💸 I'll pay cash too — for fuel or materials")), "I'll pay cash too");
+        expect(host.textContent).toContain(xx('Cash covers fuel or materials the helper buys — at cost, not their time or tools.'));
+        const found = unfit(host, 320 - 2 * 14, WRITTEN);
+        const KNOWN = [`stuck in a row: ${xx('My location')}`, `stuck in a row: ${xx('Drop a pin')}`, `stuck in a row: ${xx('New Post')}`];
+        expect(found.filter((line) => !KNOWN.includes(line))).toEqual([]);
     });
 
     it('ADD POST in xx clears the left pill on a 320 dp phone', async () => {

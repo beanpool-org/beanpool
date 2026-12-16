@@ -26,15 +26,15 @@ vi.mock('@noble/ed25519', async (orig) => {
 import * as LocalAuthentication from 'expo-local-authentication';
 import { sign as memberKeySign } from '@noble/ed25519';
 import { ed25519 } from '@noble/curves/ed25519.js';
-import { buildSettingsSigninQr, settingsSigninText, signedRequestBytes, utf8Bytes } from '@beanpool/core';
+import { assistantConsentText, buildSettingsSigninQr, settingsSigninText, signedRequestBytes, utf8Bytes } from '@beanpool/core';
 import {
-    readSigninScan, scanProblemMessage, lookupPairing, buildSigninRequest, signinMessage,
+    readSigninScan, scanProblemMessage, lookupPairing, buildSigninRequest,
     approveComputerSignin, declineComputerSignin, formatShortCode,
     SIGNIN_QUESTION, SIGNIN_WARNING, computerLines, formatTimeLeft, confirmDigitsLine,
-    AGENT_QUESTION, AGENT_WARNING, agentLines,
+    AGENT_QUESTION, AGENT_WARNING, agentLines, asksLines, formatDigits, OTHER_NETWORK_WARNING,
     DIGITS_PRIVATE, DIGITS_SHOWN_MS, digitsDone,
 } from '../settings-signin';
-import { rememberRequestSigning, resetRequestSigningForTests } from '../request-signing-version';
+import type { CommunityRecord } from '../community-index';
 
 // The phone's since-boot clock (modules/boot-clock), as every phone build has it: a door acts only on a pass it can time
 // (LocalAuth.timeDoorPrompt, doors-held-pass.test.ts), so with no clock it would act on none.
@@ -90,7 +90,7 @@ describe('reading the scanned code', () => {
     });
 
     it('garbage, other QR codes and damaged sign-in codes are refused', () => {
-        for (const junk of [undefined, null, 42, '', 'hello', 'https://mullum.beanpool.org/?invite=ABC', 'beanpool://pair?x=1', '{"sessionId":"x"}']) {
+        for (const junk of [undefined, null, 42, '', 'hello', 'https://mullum.beanpool.org/?invite=ABC', '{"sessionId":"x"}']) {
             expect(readSigninScan(junk, APP_NODE).kind).toBe('not-signin');
         }
         const damaged = [
@@ -102,6 +102,25 @@ describe('reading the scanned code', () => {
             'beanpool-settings-signin:v1?' + 'x'.repeat(500),
         ];
         for (const d of damaged) expect(readSigninScan(d, APP_NODE).kind).toBe('malformed');
+    });
+
+    it("the web app's Link with Mobile App code is Link a device's, readable or not: the scanner says so and names it (Marty, 24 Nov)", () => {
+        // Before: "Not a sign-in code", and nothing said where the code belongs.
+        const web = `beanpool://pair?session=${'ab'.repeat(16)}&pub=${'cd'.repeat(32)}&node=${encodeURIComponent('https://riverside.example')}`;
+        for (const code of [web, `  ${web}  `, 'beanpool://pair?x=1', 'BEANPOOL://PAIR?session=1']) {
+            expect(readSigninScan(code, APP_NODE).kind, code).toBe('device-link');
+            expect(readSigninScan(code, null).kind, `${code}, no node`).toBe('device-link');
+        }
+        // The web's Bring to phone code shares the prefix but is not a device-link code (#3384 review).
+        for (const code of ['beanpool://pair-in?session=s&pub=p&node=n', 'BEANPOOL://PAIR-IN?session=1', 'beanpool://pairing?x=1']) {
+            expect(readSigninScan(code, APP_NODE).kind, code).not.toBe('device-link');
+        }
+        const m = scanProblemMessage({ kind: 'device-link' });
+        expect(m.title).toBe('A code to link a device');
+        expect(m.message).toContain('Settings → Link a device');
+        // A sign-in code is still a sign-in code, and anything else still isn't one.
+        expect(readSigninScan(qrText(), APP_NODE).kind).toBe('ok');
+        expect(readSigninScan('https://riverside.example/pair?session=1', APP_NODE).kind).toBe('not-signin');
     });
 
     it('with no node set up, says so rather than approving anywhere', () => {
@@ -120,7 +139,7 @@ describe('asking the node about the pairing', () => {
         const calls = mockFetch([{ status: 200, body: { shortCode: 'K7F3QX', browser: 'Firefox on Windows', expiresAt: 5 } }]);
         expect(await lookupPairing(qr)).toEqual({
             kind: 'ok', browser: 'Firefox on Windows', expiresAt: 5,
-            expiresInSeconds: null, askedSecondsAgo: null, fromAddress: null, sameNetwork: false, agent: null,
+            expiresInSeconds: null, askedSecondsAgo: null, fromAddress: null, sameNetwork: false, otherNetwork: false, agent: null,
         });
         expect(calls[0].url).toBe(`https://mullum.beanpool.org/api/local/admin/auth/pairing/${ID}`);
     });
@@ -132,14 +151,14 @@ describe('asking the node about the pairing', () => {
         } }]);
         expect(await lookupPairing(qr)).toEqual({
             kind: 'ok', browser: 'Chrome on macOS', expiresAt: 5,
-            expiresInSeconds: 95, askedSecondsAgo: 25, fromAddress: '203.0.113.9', sameNetwork: true, agent: null,
+            expiresInSeconds: 95, askedSecondsAgo: 25, fromAddress: '203.0.113.9', sameNetwork: true, otherNetwork: false, agent: null,
         });
     });
 
     it("reads an AI assistant's consent: its own name and the host its answers go to; a host that isn't one is dropped", async () => {
         mockFetch([{ status: 200, body: { shortCode: 'K7F3QX', browser: 'Chrome on macOS', expiresAt: 5, agent: { name: 'Claude\u202E', sendsTo: 'Claude.AI' } } }]);
         const look = await lookupPairing(qr);
-        expect(look.kind === 'ok' && look.agent).toEqual({ name: 'Claude', sendsTo: 'claude.ai' });
+        expect(look.kind === 'ok' && look.agent).toEqual({ name: 'Claude', sendsTo: 'claude.ai', asks: { canPost: false, canModerate: false } });
         mockFetch([{ status: 200, body: { shortCode: 'K7F3QX', browser: 'Chrome on macOS', expiresAt: 5, agent: { name: 'Claude', sendsTo: 'evil.example/claude.ai path' } } }]);
         const bad = await lookupPairing(qr);
         expect(bad.kind === 'ok' && bad.agent).toBeNull();
@@ -174,27 +193,16 @@ describe('asking the node about the pairing', () => {
 describe('the approval request', () => {
     const qr = { nodeUrl: 'https://mullum.beanpool.org', pairingId: ID, shortCode: 'K7F3QX' };
 
-    beforeEach(() => resetRequestSigningForTests());
-
     it('signs 0xFF ‖ beanpool-settings-signin/2 for the host it is sent to, and says which host (signedFor)', async () => {
         const { url, init } = await buildSigninRequest('approve', qr, identity);
         expect(url).toBe(`https://mullum.beanpool.org/api/local/admin/auth/pairing/${ID}/approve`);
         expect(init.method).toBe('POST');
         expect((init.headers as Record<string, string>)['Content-Type']).toBe('application/json');
         const body = JSON.parse(init.body as string);
-        expect(body).toEqual({ memberPubkey: identity.publicKey, signature: expect.any(String), signedFor: 'mullum.beanpool.org', confirm: true });
+        expect(body).toEqual({ memberPubkey: identity.publicKey, signature: expect.any(String), signedFor: 'mullum.beanpool.org', confirm: 'six-digits' });
         expect(signedBy(body.signature, signedRequestBytes(settingsSigninText('mullum.beanpool.org', 'approve', ID, 'K7F3QX')))).toBe(true);
-        // Not the old unbound text, which any community could relay.
-        expect(signedBy(body.signature, utf8Bytes(signinMessage('approve', qr)))).toBe(false);
-    });
-
-    it('signs exactly beanpool-settings-signin:v1:approve:<id>:<code> with the member key for a node older than request binding', async () => {
-        rememberRequestSigning('https://mullum.beanpool.org', 1);
-        const { init } = await buildSigninRequest('approve', qr, identity);
-        const body = JSON.parse(init.body as string);
-        expect(body).toEqual({ memberPubkey: identity.publicKey, signature: expect.any(String), confirm: true });
-        expect(signinMessage('approve', qr)).toBe(`beanpool-settings-signin:v1:approve:${ID}:K7F3QX`);
-        expect(signedBy(body.signature, utf8Bytes(`beanpool-settings-signin:v1:approve:${ID}:K7F3QX`))).toBe(true);
+        // Not the old unbound text (before request binding), which any community could relay: no build signs it now.
+        expect(signedBy(body.signature, utf8Bytes(`beanpool-settings-signin:v1:approve:${ID}:K7F3QX`))).toBe(false);
     });
 
     it('carries the 2FA code on an approval only, trimmed', async () => {
@@ -209,7 +217,7 @@ describe('the approval request', () => {
 
     it("says the screen showed an AI assistant (agentShown) on an approval only when it did, never on a decline", async () => {
         const shown = JSON.parse((await buildSigninRequest('approve', qr, identity, undefined, true)).init.body as string);
-        expect(shown).toEqual({ memberPubkey: identity.publicKey, signature: expect.any(String), signedFor: 'mullum.beanpool.org', confirm: true, agentShown: true });
+        expect(shown).toEqual({ memberPubkey: identity.publicKey, signature: expect.any(String), signedFor: 'mullum.beanpool.org', confirm: 'six-digits', agentShown: true });
         expect(JSON.parse((await buildSigninRequest('approve', qr, identity)).init.body as string).agentShown).toBeUndefined();
         expect(JSON.parse((await buildSigninRequest('decline', qr, identity, undefined, true)).init.body as string).agentShown).toBeUndefined();
     });
@@ -239,11 +247,13 @@ describe('the "Sign in" press', () => {
         expect(calls).toHaveLength(0);
     });
 
-    it('a node that asks for number matching hands back two digits for the computer', async () => {
-        mockFetch([{ status: 200, body: { success: true, role: 'owner', confirmCode: '47', confirmExpiresAt: 9 } }]);
-        expect(await approveComputerSignin(opts)).toEqual({ kind: 'approved', confirmCode: '47' });
-        mockFetch([{ status: 200, body: { success: true, role: 'owner', confirmCode: '4x7' } }]);
-        expect(await approveComputerSignin(opts)).toEqual({ kind: 'approved' });
+    it('a node that asks for number matching hands back six digits for the computer (risk 2: six, one try)', async () => {
+        mockFetch([{ status: 200, body: { success: true, role: 'owner', confirmCode: '047193', confirmExpiresAt: 9 } }]);
+        expect(await approveComputerSignin(opts)).toEqual({ kind: 'approved', confirmCode: '047193' });
+        for (const odd of ['4x7193', '47', '0471930']) {
+            mockFetch([{ status: 200, body: { success: true, role: 'owner', confirmCode: odd } }]);
+            expect(await approveComputerSignin(opts)).toEqual({ kind: 'approved' });
+        }
     });
 
     it('approves after the unlock', async () => {
@@ -290,7 +300,7 @@ describe('what the approval screen says', () => {
     });
 
     it('says how long ago the computer asked, from which address, and "same network" only when it is', () => {
-        const base = { kind: 'ok' as const, browser: 'Firefox on Windows', expiresAt: 0, expiresInSeconds: 100, agent: null };
+        const base = { kind: 'ok' as const, browser: 'Firefox on Windows', expiresAt: 0, expiresInSeconds: 100, agent: null, otherNetwork: false };
         expect(computerLines({ ...base, askedSecondsAgo: 40, fromAddress: '203.0.113.9', sameNetwork: true }, 0)).toEqual([
             'Computer: Firefox on Windows',
             'Asked 40 seconds ago',
@@ -307,8 +317,22 @@ describe('what the approval screen says', () => {
         expect(computerLines({ ...base, askedSecondsAgo: null, fromAddress: null, sameNetwork: false, expiresInSeconds: null }, 0)).toEqual(['Computer: Firefox on Windows']);
     });
 
-    it('tells the owner which two digits to type on the computer', () => {
-        expect(confirmDigitsLine('47')).toBe('On the computer, type 47');
+    it('tells the owner which six digits to type on the computer, in two groups', () => {
+        expect(confirmDigitsLine(formatDigits('047193'))).toBe('On the computer, type 047 193');
+        expect(formatDigits('047193')).toBe('047 193');
+    });
+
+    it('reads "other network" from the node only when both addresses could be compared and differ (the loud line)', async () => {
+        const qr = { nodeUrl: 'https://riverside.example', pairingId: ID, shortCode: 'K7F3QX' };
+        const reply = (over: Record<string, unknown>) => mockFetch([{ status: 200, body: { shortCode: 'K7F3QX', browser: 'Chrome on macOS', expiresAt: 5, ...over } }]);
+        reply({ fromAddress: '198.51.100.4', sameNetwork: false, otherNetwork: true });
+        expect(await lookupPairing(qr)).toMatchObject({ kind: 'ok', otherNetwork: true });
+        reply({ fromAddress: '198.51.100.4', sameNetwork: false });
+        expect(await lookupPairing(qr)).toMatchObject({ otherNetwork: false });
+        reply({ fromAddress: '198.51.100.4', sameNetwork: true, otherNetwork: true });
+        expect(await lookupPairing(qr)).toMatchObject({ otherNetwork: false });
+        expect(OTHER_NETWORK_WARNING).toMatch(/different network/);
+        expect(OTHER_NETWORK_WARNING).toMatch(/tap No\.$/);
     });
 
     it('says never to read the digits to anyone: only type them yourself, on the computer you just opened (4171995285)', () => {
@@ -328,16 +352,16 @@ describe('what the approval screen says', () => {
 
 describe("an AI assistant's consent (admin MCP S2)", () => {
     it("never shows the assistant's name without the host its answers go to, and asks the assistant question", () => {
-        const lines = agentLines({ name: 'Claude', sendsTo: 'claude.ai' });
+        const lines = agentLines({ name: 'Claude', sendsTo: 'claude.ai', asks: { canPost: false, canModerate: false } });
         expect(lines[0]).toBe('Assistant: “Claude” (the name it gave itself)');
         expect(lines[1]).toBe('Sends what it reads to: claude.ai');
-        expect(agentLines({ name: '', sendsTo: 'chatgpt.com' })).toContain('Sends what it reads to: chatgpt.com');
+        expect(agentLines({ name: '', sendsTo: 'chatgpt.com', asks: { canPost: false, canModerate: false } })).toContain('Sends what it reads to: chatgpt.com');
         expect(AGENT_QUESTION).toBe('Did you just add this community to an AI assistant?');
         expect(AGENT_WARNING).toMatch(/sent you this code/);
     });
 
     it("tells an owner who approves that their assistant posts at once, with no approval (MCP-OWNER-POSTS), never that it can only suggest", () => {
-        const line = agentLines({ name: 'Claude', sendsTo: 'claude.ai' })[2];
+        const line = agentLines({ name: 'Claude', sendsTo: 'claude.ai', asks: { canPost: false, canModerate: false } })[2];
         expect(line).toMatch(/If you are an owner, it can also take a backup and post Offers, Needs, events and polls for you, at once, with no approval\./);
         expect(line).toMatch(/Anything else it can only suggest, and nothing changes until you approve\.$/);
         expect(line).not.toMatch(/can only suggest changes/);
@@ -345,15 +369,66 @@ describe("an AI assistant's consent (admin MCP S2)", () => {
 
     it('the Connect press sends agentShown after the unlock', async () => {
         const qr = { nodeUrl: 'https://mullum.beanpool.org', pairingId: ID, shortCode: 'K7F3QX' };
-        const calls = mockFetch([{ status: 200, body: { success: true, role: 'admin', confirmCode: '42' } }]);
+        const calls = mockFetch([{ status: 200, body: { success: true, role: 'admin', confirmCode: '420042' } }]);
         const out = await approveComputerSignin({ qr, identity, communityName: 'Mullum', agentShown: true });
-        expect(out).toEqual({ kind: 'approved', confirmCode: '42' });
+        expect(out).toEqual({ kind: 'approved', confirmCode: '420042' });
         expect(JSON.parse(calls[0].init?.body as string).agentShown).toBe(true);
+    });
+
+    it('shows what the computer ticked, and says when nothing is (risk 3)', () => {
+        const a = { name: 'Claude', sendsTo: 'api.example.com' };
+        expect(agentLines({ ...a, asks: { canPost: false, canModerate: false } }).slice(3)).toEqual(['Nothing ticked on the computer: it posts nothing and takes nothing down.']);
+        expect(asksLines({ canPost: true, canModerate: true })).toEqual([
+            "Ticked on the computer: May post for me. An owner's assistant posts Offers, Needs, events and polls as you, at once.",
+            'Ticked on the computer: May take down posts for me, at once.',
+        ]);
+    });
+
+    it('the Connect press signs the ticks it showed and sends them; the node grants only those (risk 3)', async () => {
+        const qr = { nodeUrl: 'https://riverside.example', pairingId: ID, shortCode: 'K7F3QX' };
+        const ticks = { canPost: true, canModerate: false };
+        const calls = mockFetch([{ status: 200, body: { success: true, role: 'owner', confirmCode: '123456' } }]);
+        expect(await approveComputerSignin({ qr, identity, communityName: 'Riverside', agentShown: true, ticks })).toEqual({ kind: 'approved', confirmCode: '123456' });
+        const body = JSON.parse(calls[0].init?.body as string);
+        expect(body).toMatchObject({ confirm: 'six-digits', agentShown: true, ticks, signedFor: 'riverside.example' });
+        expect(signedBy(body.signature, signedRequestBytes(assistantConsentText('riverside.example', ID, 'K7F3QX', ticks)))).toBe(true);
+        // Not the Settings sign-in text, and not other ticks: the node checks the signature over exactly what it was shown.
+        expect(signedBy(body.signature, signedRequestBytes(settingsSigninText('riverside.example', 'approve', ID, 'K7F3QX')))).toBe(false);
+        expect(signedBy(body.signature, signedRequestBytes(assistantConsentText('riverside.example', ID, 'K7F3QX', { canPost: true, canModerate: true })))).toBe(false);
     });
 
     it("an older node's 426 (or an owner-or-admin refusal) is shown as the node words it", async () => {
         const qr = { nodeUrl: 'https://mullum.beanpool.org', pairingId: ID, shortCode: 'K7F3QX' };
         mockFetch([{ status: 426, body: { error: 'Update the BeanPool app to connect an AI assistant', code: 'agent_app_too_old' } }]);
         expect(await approveComputerSignin({ qr, identity, communityName: 'Mullum' })).toEqual({ kind: 'refused', message: 'Update the BeanPool app to connect an AI assistant' });
+    });
+});
+
+describe('S5: a sign-in code at another address of the community this app is on (addresses §3.6)', () => {
+    const USING = 'https://riverside.example';
+    const list = (peerId: string, addresses: string[]) => ({ list: { v: 1, peerId, communityId: 'c1', epoch: 2, seq: 3, main: addresses[0], addresses, spares: [] }, sig: 'x' }) as unknown as CommunityRecord['list'];
+    const here: CommunityRecord = { v: 1, id: USING, using: USING, peerId: 'peer-r', epoch: 2, proved: {}, refused: {}, list: list('peer-r', ['riverside.example', 'coop.example.org']) };
+    const elsewhere: CommunityRecord = { v: 1, id: 'https://hilltop.example', using: 'https://hilltop.example', peerId: 'peer-h', epoch: 1, proved: {}, refused: {}, list: list('peer-h', ['hilltop.example', 'hill.example.org']) };
+    const recordOf = (address: string) => [here, elsewhere].find((r) => r.id === address.replace(/\/$/, '').toLowerCase()) ?? null;
+
+    it('another address its own list names: accepted, sent to the list\'s spelling of it, with the key to prove at the scan', () => {
+        expect(readSigninScan(qrText('https://coop.example.org'), USING, recordOf)).toEqual({
+            kind: 'ok', qr: { nodeUrl: 'https://coop.example.org', pairingId: ID, shortCode: 'K7F3QX' }, prove: { peerId: 'peer-r', epoch: 2 },
+        });
+    });
+
+    it('its own address with the key known: accepted as before, and proved at the scan too', () => {
+        expect(readSigninScan(qrText(USING), USING, recordOf)).toEqual({
+            kind: 'ok', qr: { nodeUrl: USING, pairingId: ID, shortCode: 'K7F3QX' }, prove: { peerId: 'peer-r', epoch: 2 },
+        });
+    });
+
+    it('an address another community lists, or none lists: a different community, as before (sign-in is the app\'s community only)', () => {
+        expect(readSigninScan(qrText('https://hill.example.org'), USING, recordOf).kind).toBe('wrong-node');
+        expect(readSigninScan(qrText('https://stranger.example'), USING, recordOf).kind).toBe('wrong-node');
+        // A community whose server can't say who it is (no key): today's rule, its own address only.
+        const keyless = (): CommunityRecord => ({ ...here, peerId: undefined, list: undefined });
+        expect(readSigninScan(qrText('https://coop.example.org'), USING, keyless).kind).toBe('wrong-node');
+        expect(readSigninScan(qrText(USING), USING, keyless)).toEqual({ kind: 'ok', qr: { nodeUrl: USING, pairingId: ID, shortCode: 'K7F3QX' } });
     });
 });

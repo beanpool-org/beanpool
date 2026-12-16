@@ -68,7 +68,8 @@
  *   can use in future to get DIRECT market feedback from new users"): create_poll runs what POST /api/marketplace/posts runs for
  *   type poll, as the owner only: no route posts a poll as an enterprise, and closePoll takes only its author. It takes what the
  *   apps' forms take (no photo, price, place or tag: no form has one, and the engine would drop all but the tags without a word,
- *   and no card shows those) and the engine holds it to 2 to 4 answers, 3, 7 or 14 days and the open-poll limits. update_post
+ *   and no card shows those) and the engine holds it to 2 to 4 answers, 3, 7 or 14 days (30 or 90 too while the owner is an owner or an admin now, which the engine
+ *   reads at the create: @beanpool/core poll-length) and the open-poll limits. update_post
  *   takes what the engine stores on a poll (neither app has an edit screen for one: the route's updatePost is the person's path):
  *   the question, the answers and open_vote until the first vote, the description always. close_poll is the card's Close Poll
  *   (closePoll). poll_results reads counts through the engine's own read, which is asked for no voters, so it answers the
@@ -79,15 +80,16 @@
  *   its welcome), an event's start and end as its members see them, and the day's count: no key, no token, nothing about
  *   another member. An event's times must carry their offset: one without would be read in this server's own zone.
  */
+import { assistantBeansOf, hundredthsFromAssistantBeans } from '../money-body.js';
 import crypto from 'node:crypto';
 import {
     approximateLocation, FREE_TAG_MAX_CHARS, FREE_TAG_MAX_WORDS, FREE_TAG_MIN_CHARS, FREE_TAGS_MAX, freeTagsOf, isTagId, LEGACY_CATEGORY_ALIASES, LISTING_DESCRIPTION_LIMIT, placelessListingNote, plainWords,
     POST_TAGS_MAX, postTagsOf, PRICING_CATEGORIES, singulars, TAG_LIBRARY, tagIndex,
-    POLL_OTHER_WORDS_MAX,
+    POLL_OTHER_WORDS_MAX, pollDayChoices,
 } from '@beanpool/core';
 import { EVENT_REPEAT_WEEKDAYS, readRepeatRule } from '@beanpool/engine';
 import { db } from '../db/db.js';
-import { featureOffMessage, getProfileSwitches } from '../config/node-profile.js';
+import { featureOffMessage, getProfileSwitches, PRICE_UNITS_KG_YEAR_BUILT } from '../config/node-profile.js';
 import { featureOffFor } from '../routes/profile-feature-gate.js';
 import { PollOtherError, readPollOtherAnswers } from '../engine/poll-other.js';
 import { canOperateTreasury, closePoll, createPost, getPosts, MAX_PHOTO_BASE64_CHARS, removePost, updatePost } from '../state-engine.js';
@@ -96,6 +98,11 @@ import { createEventFromBody } from '../routes/event-post.js';
 import { EVENT_PRIVATE_NOTE_MAX, type EventTimeOut } from '../engine/posts.js';
 import { copyUpdates } from '../engine/event-copy.js';
 import { assertFreeTags, POST_PRICE_TYPES } from '../engine/post-fields.js';
+/** Price units an owner's assistant may set on create or edit: every offered listing unit except `each` (which requires a count).
+ *  Holds `yearly` and `per_kg` off while PRICE_UNITS_KG_YEAR_BUILT is false, matching features.priceUnitsKgYear. */
+export const AGENT_PRICE_TYPES = POST_PRICE_TYPES.filter(
+    (p) => p !== 'each' && (PRICE_UNITS_KG_YEAR_BUILT || (p !== 'yearly' && p !== 'per_kg')),
+);
 import { assertMayAddPhotos, assertMayEditPhotos, assertMayPost } from '../engine/probation.js';
 import { enterprisePostLimit } from '../engine/writer-bounds.js';
 import { assertNotMuted } from '../engine/auto-moderation.js';
@@ -104,7 +111,6 @@ import { memberPhotoRoom, PhotoBudgetExceededError } from '../engine/photo-uploa
 import { photoRefusalText, routePhotosRefusal, sniffRasterImageType } from '../engine/avatar.js';
 import { imageSize } from '../storage/image-metadata.js';
 import { loadSharp, PHOTO_MAX_SIDE, resizeToStoredPhoto } from '../storage/photo-thumbnails.js';
-import { syncPulseMarketplaceGate } from '../daily-pulse.js';
 import { getReplacedInfo } from '../services/identity-epoch.js';
 import { memberErrorText } from '../routes/member-error-text.js';
 import { cleanMemberText, fence, MEMBER_TEXT_NOTICE, type Fenced } from './fence.js';
@@ -146,10 +152,10 @@ export function enterpriseRef(enterpriseKey: string): string {
 export const AGENT_POST_CATEGORIES: readonly string[] = PRICING_CATEGORIES.map((c) => c.id);
 
 /**
- * A stored category that is the node's own word: the Market's, one it had before, what an event or a listing with none is
- * given, or the Daily Pulse's `skills`, the one word its entries use that the Market doesn't list (daily-pulse-entries.ts).
+ * A stored category that is the node's own word: the Market's, one it had before, or what an event or a listing with none
+ * is given.
  */
-const OWN_CATEGORIES: ReadonlySet<string> = new Set([...AGENT_POST_CATEGORIES, ...Object.keys(LEGACY_CATEGORY_ALIASES), 'community', 'other', 'skills']);
+const OWN_CATEGORIES: ReadonlySet<string> = new Set([...AGENT_POST_CATEGORIES, ...Object.keys(LEGACY_CATEGORY_ALIASES), 'community', 'other']);
 
 /**
  * A post's category as an assistant reads it. Stored, it is any text of up to 50 characters (engine/post-fields.ts), and it
@@ -222,7 +228,7 @@ export const AGENT_TITLE_MAX = { listing: 50, event: 140, poll: 140 } as const;
 export const POLL_OPTIONS_MIN = 2;
 export const POLL_OPTIONS_MAX = 4;
 export const POLL_OPTION_MAX_CHARS = 80;
-export const POLL_DAYS: readonly number[] = [3, 7, 14];
+export const POLL_DAYS: readonly number[] = pollDayChoices(true);
 /** A poll's description at most, as the phone's form takes it (NewPollModal): the stricter of the two composers (design §2.1 rule 3). */
 export const POLL_DESCRIPTION_MAX = 400;
 
@@ -323,7 +329,7 @@ function lettersApart(a: string, b: string): number {
 
 /** The longest an id or a free tag is read and said back in a refusal. */
 const REFUSED_ID_CHARS = 80;
-const REFUSED_TAG_CHARS = 40;
+export const REFUSED_TAG_CHARS = 40;
 
 /**
  * The three tags nearest an id the library does not have: those its last part names (the most specific: `food.fruit.lemons`,
@@ -363,7 +369,7 @@ function refusedBy(check: () => unknown): string | null {
  * posts or edits), or why not in the tool's words: createPost and updatePost hold them again, as any post's. `stored` is the
  * listing an edit changes, whose own tags pass as the engine passes them; on an edit null is refused, as it is for a title.
  */
-function heldTags(args: Record<string, unknown>, stored?: { tags?: string; free_tags?: string }): HeldTags {
+export function heldTags(args: Record<string, unknown>, stored?: { tags?: string; free_tags?: string }): HeldTags {
     const fields: TagFields = {};
     const refuse = (error: string): HeldTags => ({ ok: false, error });
     for (const [field, max, what] of [['tags', POST_TAGS_MAX, 'library ids from tags_search'], ['free_tags', FREE_TAGS_MAX, 'tags, each one text']] as const) {
@@ -392,8 +398,8 @@ function heldTags(args: Record<string, unknown>, stored?: { tags?: string; free_
     return { ok: true, fields };
 }
 
-const BLOCKED = new Set(['disabled', 'suspended', 'pruned']);
-const statusOf = (pk: string): string | undefined =>
+export const BLOCKED = new Set(['disabled', 'suspended', 'pruned']);
+export const statusOf = (pk: string): string | undefined =>
     (db.prepare('SELECT status FROM members WHERE public_key = ?').get(pk) as { status?: string } | undefined)?.status;
 
 /**
@@ -401,7 +407,7 @@ const statusOf = (pk: string): string | undefined =>
  * feature_off while the enterprises or treasuries switch is off (routes/profile-feature-gate.ts, before any handler, and
  * Beans off turns both off): a gate /mcp never meets, so the tools ask it themselves.
  */
-function enterprisesOff(): string | null {
+export function enterprisesOff(): string | null {
     const off = featureOffFor('/api/treasury', undefined, 'POST');
     return off ? featureOffMessage(off) : null;
 }
@@ -420,7 +426,7 @@ function keptEnterprises(member: string): Array<{ key: string; name: string }> {
 type Author = { ok: true; author: string; enterprise: boolean } | { ok: false; error: string };
 
 /** Who the post is by: the owner, or the enterprise `ref` names among the ones they keep now. */
-function authorFor(grant: AgentGrant, ref: unknown, required: boolean): Author {
+export function authorFor(grant: AgentGrant, ref: unknown, required: boolean): Author {
     if (ref === undefined || ref === null || ref === '') {
         return required
             ? { ok: false, error: 'Name the enterprise with as_enterprise: my_enterprises lists the ones you may post as.' }
@@ -527,17 +533,23 @@ export function sourceImageWords(which: string, from: 'address' | 'upload'): Ima
  * held for this post until `settle`; the addresses are fetched last, each counted against the grant's photos for the day,
  * all refused before any is fetched when the day has no room for them.
  */
-async function photosFrom(grant: AgentGrant, args: Record<string, unknown>): Promise<Photos> {
+/** How many photos a kind takes, and the words for too few or too many (a group's picture: 0 or 1; an enterprise's: 1). */
+export interface PhotoRule { min: number; max: number; none: string; tooMany: string }
+const POST_PHOTO_RULE: PhotoRule = {
+    min: AGENT_POST_PHOTOS_MIN, max: AGENT_POST_PHOTOS_MAX,
+    none: `Add a photo first: every Offer, Need and event needs 1 to ${AGENT_POST_PHOTOS_MAX} photos, from photo_urls, photo_ids or photos.`,
+    tooMany: `At most ${AGENT_POST_PHOTOS_MAX} photos a post, photos, photo_urls and photo_ids together.`,
+};
+
+export async function photosFrom(grant: AgentGrant, args: Record<string, unknown>, rule: PhotoRule = POST_PHOTO_RULE): Promise<Photos> {
     for (const k of PHOTO_FIELDS) {
         if (args[k] !== undefined && args[k] !== null && !Array.isArray(args[k])) return { ok: false, error: `${k} is a list.` };
     }
     const list = (k: (typeof PHOTO_FIELDS)[number]): unknown[] => (Array.isArray(args[k]) ? args[k] as unknown[] : []);
     const inline = list('photos'), urls = list('photo_urls'), ids = list('photo_ids');
     const total = inline.length + urls.length + ids.length;
-    if (total < AGENT_POST_PHOTOS_MIN) {
-        return { ok: false, error: `Add a photo first: every Offer, Need and event needs 1 to ${AGENT_POST_PHOTOS_MAX} photos, from photo_urls, photo_ids or photos.` };
-    }
-    if (total > AGENT_POST_PHOTOS_MAX) return { ok: false, error: `At most ${AGENT_POST_PHOTOS_MAX} photos a post, photos, photo_urls and photo_ids together.` };
+    if (total < rule.min) return { ok: false, error: rule.none };
+    if (total > rule.max) return { ok: false, error: rule.tooMany };
     if (urls.length && agentPhotosToday(grant.id) + urls.length > agentPhotosPerDay()) return { ok: false, error: photoDayFull(grant.id) };
     const uploads = claimUploadedPhotos(grant.id, ids);
     if (!uploads.ok) return uploads;
@@ -569,18 +581,18 @@ async function photosFrom(grant: AgentGrant, args: Record<string, unknown>): Pro
     }
 }
 
-function str(v: unknown, max: number): string | undefined {
+export function str(v: unknown, max: number): string | undefined {
     return typeof v === 'string' ? v.slice(0, max) : undefined;
 }
 
-function num(v: unknown): number | undefined {
+export function num(v: unknown): number | undefined {
     if (typeof v === 'number' && Number.isFinite(v)) return v;
     if (typeof v === 'string' && v.trim() && Number.isFinite(Number(v))) return Number(v);
     return undefined;
 }
 
 /** The refusals before anything else: an owner's grant, a server still this community's, and the day's count left. */
-function gate(grant: AgentGrant): string | null {
+export function gate(grant: AgentGrant): string | null {
     if (grant.role !== 'owner') return "Only an owner's assistant can post: an admin's cannot.";
     if (!grant.canPost) return NOT_TICKED;
     const replaced = getReplacedInfo();
@@ -589,7 +601,7 @@ function gate(grant: AgentGrant): string | null {
     return null;
 }
 
-const NOT_TICKED = 'This assistant was connected without "May post for me", so it cannot post. The owner can connect it again with that ticked.';
+export const NOT_TICKED = 'This assistant was connected without "May post for me", so it cannot post. The owner can connect it again with that ticked.';
 
 /** Why this grant can't upload a photo, for a grant that does not post: both upload doors' words, and photo_upload_link's. */
 export function noUploadWords(grant: AgentGrant): string {
@@ -603,8 +615,11 @@ const utcMidnight = (now: number): string => `${new Date(now).toISOString().slic
 
 /** The posts this grant made today (UTC), read from their rows (created_via), which a restart keeps. */
 function madeToday(grant: AgentGrant, now = Date.now()): number {
-    return (db.prepare(`SELECT COUNT(*) AS c FROM posts WHERE (author_pubkey = ? OR created_by = ?) AND created_via = ?
+    const posts = (db.prepare(`SELECT COUNT(*) AS c FROM posts WHERE (author_pubkey = ? OR created_by = ?) AND created_via = ?
         AND origin_node IS NULL AND created_at >= ?`).get(grant.member, grant.member, createdViaOf(grant), utcMidnight(now)) as { c: number }).c;
+    // And the groups and enterprises it made today (agent/owner-seeds.ts agent_made): one day's count across every kind.
+    const others = (db.prepare('SELECT COUNT(*) AS c FROM agent_made WHERE created_via = ? AND made_at >= ?').get(createdViaOf(grant), utcMidnight(now)) as { c: number }).c;
+    return posts + others;
 }
 
 /** The posts this grant made today: the count kept as each is admitted, or its rows when a restart emptied that count. */
@@ -616,12 +631,12 @@ export function assistantPostsToday(grant: AgentGrant): number {
  * The owners' "Assistant posts a day", just before the row is written (createPost's beforeWrite, once every other refusal
  * has passed), from the rows: what holds an assistant's posts as the owner, in place of the member's own 100.
  */
-function assertAssistantDay(grant: AgentGrant): void {
+export function assertAssistantDay(grant: AgentGrant): void {
     if (madeToday(grant) >= agentPostsPerDay()) throw new Error(dayFull(grant));
 }
 
 /** Today's count, which may be past the number after an owner lowers it, and the number: then the photo room left. */
-function dayFull(grant: AgentGrant): string {
+export function dayFull(grant: AgentGrant): string {
     return `This assistant has made ${assistantPostsToday(grant).toLocaleString('en')} posts today, and this community's owners allow `
         + `${agentPostsPerDay().toLocaleString('en')} a day: try again tomorrow (UTC). ${photoRoomWords(grant.member)}`;
 }
@@ -644,7 +659,7 @@ export function photoRoomWords(member: string): string {
 }
 
 /** A refusal's words for the assistant: the photo budget's also says how much room is left. */
-function refusalText(e: unknown, grant: AgentGrant, fallback: string): string {
+export function refusalText(e: unknown, grant: AgentGrant, fallback: string): string {
     const text = memberErrorText(e, fallback);
     return e instanceof PhotoBudgetExceededError ? `${text} ${photoRoomWords(grant.member)}` : text;
 }
@@ -699,7 +714,9 @@ async function createListing(grant: AgentGrant, { kind, args, enterprise: asEnte
     if (!AGENT_POST_CATEGORIES.includes(category)) {
         return { ok: false, error: `category must be one of ${AGENT_POST_CATEGORIES.join(', ')}, as the apps offer.` };
     }
-    const credits = num(args.beans) ?? 0;
+    // The assistant gives Beans; the node keeps whole hundredths (money-body.ts): a figure finer than a cent is refused.
+    const credits = args.beans === undefined ? 0 : hundredthsFromAssistantBeans(args.beans);
+    if (credits === null) return { ok: false, error: 'beans is the price in Beans: a number, 0 or more, to the cent.' };
     // Both apps' enterprise forms ask a price of more than 0 (treasury-post.tsx, TreasuryDetailPage), where the node has
     // Beans; a member's own may be 0. Where it has none, none is asked (enterpriseListingRequired).
     if (who.enterprise && getProfileSwitches().beans && credits <= 0) {
@@ -718,7 +735,12 @@ async function createListing(grant: AgentGrant, { kind, args, enterprise: asEnte
         const owner = grant.member;
         // The area rounded as the apps round a pin (@beanpool/core approximateLocation).
         const { lat, lng } = area ? approximateLocation(area.lat, area.lng) : roundedPin(args);
-        const priceType = args.price_type === 'hourly' ? 'hourly' : 'fixed';
+        const rawPriceType = args.price_type === undefined ? 'fixed' : args.price_type;
+        if (typeof rawPriceType !== 'string' || !(AGENT_PRICE_TYPES as readonly string[]).includes(rawPriceType)) {
+            returnAgentCreate(grant.id);
+            return { ok: false, error: `price_type must be one of ${AGENT_PRICE_TYPES.join(', ')}` };
+        }
+        const priceType = rawPriceType;
         try {
             let post;
             if (who.enterprise) {
@@ -740,7 +762,6 @@ async function createListing(grant: AgentGrant, { kind, args, enterprise: asEnte
                 post = createPost(kind, category, title, description, credits, priceType, owner, lat, lng,
                     photos.photos, args.repeatable === true, undefined, args.cash_also_needed === true,
                     { beforeWrite: () => assertAssistantDay(grant), createdVia: createdViaOf(grant), ...tagged.fields });
-                if (post) syncPulseMarketplaceGate();
             }
             if (!post) {
                 returnAgentCreate(grant.id);
@@ -761,7 +782,7 @@ const STOPPED_MEANWHILE = 'This assistant was disconnected, or may no longer pos
  * "May post for me", and the owners' switch "Allow AI assistants" still on. Read again after any wait (photo fetches, uploads).
  */
 export function grantMayStillPost(grant: AgentGrant, now = Date.now()): boolean {
-    if (getLocalConfig().aiAssistantsAllowed === false) return false;
+    if (getLocalConfig().aiAssistantsAllowed !== true) return false; // off unless an owner turned it on (risk 3)
     const live = grantStillLive(grant.id, now);
     if (!live || live.role !== 'owner' || live.member !== grant.member) return false;
     const oauth = listOAuthGrants(now).find((g) => g.id === grant.id);
@@ -773,7 +794,7 @@ export function grantMayStillPost(grant: AgentGrant, now = Date.now()): boolean 
  * Make a post (or an edit) with its photos, then settle them: an uploaded photo is used up only by a post that was made, and
  * can be sent again after a refusal.
  */
-function withPhotos(grant: AgentGrant, photos: Extract<Photos, { ok: true }>, make: () => ToolResult): ToolResult {
+export function withPhotos(grant: AgentGrant, photos: Extract<Photos, { ok: true }>, make: () => ToolResult): ToolResult {
     let out: ToolResult | undefined;
     try {
         // Fetching photo_urls takes seconds; the grant was checked before it. Disconnecting the assistant, untick "May post for me",
@@ -831,7 +852,6 @@ async function createEvent(grant: AgentGrant, args: Record<string, unknown>): Pr
                 assertNotMuted(owner);
                 assertMayPost(owner, Math.min(photos.photos.length, 5));
                 post = createEventFromBody(body, owner, undefined, () => assertAssistantDay(grant), timeOut, createdViaOf(grant));
-                if (post) syncPulseMarketplaceGate();
             }
             if (!post) {
                 returnAgentCreate(grant.id);
@@ -912,7 +932,6 @@ function createPoll(grant: AgentGrant, args: Record<string, unknown>): ToolResul
             returnAgentCreate(grant.id);
             return { ok: false, error: 'The poll could not be made.' };
         }
-        syncPulseMarketplaceGate();
         const shownTo = pollShownTo(owner);
         return answer(grant, 'poll', post.id, false, { closesAt: post.pollClosesAt as string, openVote: post.pollOpenVote === true, ...(shownTo ? { shownTo } : {}) });
     } catch (e) {
@@ -921,9 +940,14 @@ function createPoll(grant: AgentGrant, args: Record<string, unknown>): ToolResul
     }
 }
 
-/** The photo rule every create states, since its schema cannot require "one of three" (schemaRequired). */
+/**
+ * The photo rule every create states, since its schema cannot require "one of three" (schemaRequired). Whose a photo must be:
+ * "Only pictures the member took, owns or may use." (DESIGN-learn-web-pictures-fable.md Question 4, slice 1; Marty, 22 Nov 2026,
+ * "All six of Fable's picks"): the Market keeps taking photo_urls as it does, with this one sentence. It stays after the first
+ * sentence, which owner-seeds.ts ONE_PICTURE cuts for a group's or an enterprise's one picture.
+ */
 const PHOTOS_RULE = `1 to ${AGENT_POST_PHOTOS_MAX} photos are required, from photo_urls, photo_ids and photos together; the server makes each `
-    + `${PHOTO_MAX_SIDE} px with no metadata, as the apps do. Never a photo of people you were not given to post`;
+    + `${PHOTO_MAX_SIDE} px with no metadata, as the apps do. Only pictures the member took, owns or may use. Never a photo of people you were not given to post`;
 const PHOTOS_SCHEMA = {
     type: 'array', maxItems: AGENT_POST_PHOTOS_MAX,
     items: { type: 'string', description: 'a JPEG or WebP image as base64 (data:image/jpeg;base64,… or the bare base64)' },
@@ -945,7 +969,7 @@ const PHOTO_IDS_SCHEMA = {
         + `photoId it answers goes here. Each is used once, by this assistant, within ${PHOTO_UPLOAD_KEEP_MS / 3_600_000} hours. ${PHOTOS_RULE}.`,
 };
 /** The three photo fields, on every tool that takes photos. */
-const PHOTO_PROPS = { photo_urls: PHOTO_URLS_SCHEMA, photo_ids: PHOTO_IDS_SCHEMA, photos: PHOTOS_SCHEMA };
+export const PHOTO_PROPS = { photo_urls: PHOTO_URLS_SCHEMA, photo_ids: PHOTO_IDS_SCHEMA, photos: PHOTOS_SCHEMA };
 const TAGS_SCHEMA = {
     type: 'array', maxItems: POST_TAGS_MAX,
     items: { type: 'string', description: 'a tag id from tags_search, e.g. food.fruit.lemon' },
@@ -960,15 +984,15 @@ const FREE_TAGS_SCHEMA = {
         + 'never translated, found only by its own letters. One tag per item: a comma parts two',
 };
 /** Both tag fields, on every create. */
-const TAG_PROPS = { tags: TAGS_SCHEMA, free_tags: FREE_TAGS_SCHEMA };
+export const TAG_PROPS = { tags: TAGS_SCHEMA, free_tags: FREE_TAGS_SCHEMA };
 /** What a description field says: assistants used to write "Tags: music, live, gig" into it. */
-const NO_TAGS_HERE = 'never a list of tags: those go in tags and free_tags';
+export const NO_TAGS_HERE = 'never a list of tags: those go in tags and free_tags';
 const LISTING_PROPS = {
     title: { type: 'string', maxLength: AGENT_TITLE_MAX.listing, description: `what it is, in a few words: at most ${AGENT_TITLE_MAX.listing} characters` },
     description: { type: 'string', description: `the details a member reads; ${NO_TAGS_HERE}` },
     category: { type: 'string', enum: AGENT_POST_CATEGORIES, description: 'the Market category, as the apps offer them' },
     beans: { type: 'number', minimum: 0, description: 'the price in Beans (0 is free); required where this community has Beans, none where it has not' },
-    price_type: { type: 'string', enum: ['fixed', 'hourly'], description: 'fixed (default) or hourly' },
+    price_type: { type: 'string', enum: AGENT_PRICE_TYPES, description: `how the price is counted: ${AGENT_PRICE_TYPES.join(', ')} (default fixed)` },
     repeatable: { type: 'boolean', description: 'stays up after each trade' },
     lat: { type: 'number', description: 'latitude of the place on the map, rounded to about 100 m as the apps do; required unless use_my_area' },
     lng: { type: 'number', description: 'longitude of the place on the map, rounded the same; required unless use_my_area' },
@@ -1009,7 +1033,7 @@ function enterpriseListingSchema(): Record<string, unknown> {
         additionalProperties: false,
     };
 }
-const POST_OUT = {
+export const POST_OUT = {
     type: 'object',
     properties: {
         postId: { type: 'string' }, kind: { type: 'string' }, asEnterprise: { type: 'boolean' }, link: { type: 'string' },
@@ -1024,11 +1048,11 @@ const POST_OUT = {
     required: ['postId', 'kind', 'asEnterprise', 'link', 'postsToday', 'postsPerDay'],
 };
 /** Every create's and update_post's description says it, for an assistant that reads no field's. */
-const TAGS_WORDS = 'tag it from the library first (tags, ids from tags_search), use free_tags only for what the library lacks, and never list tags in its description';
-const DAY_WORDS = "at most the posts a day this community's owners set (connection_info's posts.perDay), which never use up the member's own "
+export const TAGS_WORDS = 'tag it from the library first (tags, ids from tags_search), use free_tags only for what the library lacks, and never list tags in its description';
+export const DAY_WORDS = "at most the posts a day this community's owners set (connection_info's posts.perDay), which never use up the member's own "
     + 'posts a day from the apps';
-const OWNERS_POST_WORDS = "the post is the owner's, deleted as any post is, and moderators see it was made by an assistant";
-const LIMITS_WORDS = `${DAY_WORDS}; its photos count against the member's photo room (connection_info's posts.photoRoom); ${OWNERS_POST_WORDS}`;
+export const OWNERS_POST_WORDS = "the post is the owner's, deleted as any post is, and moderators see it was made by an assistant";
+export const LIMITS_WORDS = `${DAY_WORDS}; its photos count against the member's photo room (connection_info's posts.photoRoom); ${OWNERS_POST_WORDS}`;
 
 /** The rows agent/tools.ts adds to its table: owner-only, all of them. */
 export const OWNER_POST_TOOLS: AgentTool[] = [
@@ -1066,6 +1090,8 @@ export const OWNER_POST_TOOLS: AgentTool[] = [
         ownerOnly: true,
         posts: true,
         write: true,
+        // photo_urls: this server fetches any public address it is given.
+        openWorld: true,
         // Read each time the tools are listed (agent/mcp-route.ts): whether a price is required follows the Beans switch.
         get inputSchema() { return ownerListingSchema(); },
         outputSchema: POST_OUT,
@@ -1080,6 +1106,8 @@ export const OWNER_POST_TOOLS: AgentTool[] = [
         ownerOnly: true,
         posts: true,
         write: true,
+        // photo_urls: this server fetches any public address it is given.
+        openWorld: true,
         get inputSchema() { return ownerListingSchema(); },
         outputSchema: POST_OUT,
         // As the owner only: an enterprise's Need is create_enterprise_listing's.
@@ -1094,6 +1122,8 @@ export const OWNER_POST_TOOLS: AgentTool[] = [
         ownerOnly: true,
         posts: true,
         write: true,
+        // photo_urls: this server fetches any public address it is given.
+        openWorld: true,
         inputSchema: {
             type: 'object',
             properties: {
@@ -1140,7 +1170,7 @@ export const OWNER_POST_TOOLS: AgentTool[] = [
                     items: { type: 'string', maxLength: POLL_OPTION_MAX_CHARS },
                     description: `the ${POLL_OPTIONS_MIN} to ${POLL_OPTIONS_MAX} answers, each different and at most ${POLL_OPTION_MAX_CHARS} characters`,
                 },
-                days: { type: 'integer', enum: [...POLL_DAYS], description: `how long it runs: ${POLL_DAYS.join(', ')} days. It can't be changed afterwards` },
+                days: { type: 'integer', enum: [...POLL_DAYS], description: `how long it runs: ${POLL_DAYS.join(', ')} days. 30 and 90 are for an owner or an admin, which this assistant acts as. It can't be changed afterwards` },
                 description: { type: 'string', maxLength: POLL_DESCRIPTION_MAX, description: `context or notes for members, optional: at most ${POLL_DESCRIPTION_MAX} characters` },
                 open_vote: { type: 'boolean', description: 'false (the default): anonymous, members see only the counts. true: an open vote, every member sees who chose what' },
                 other: { type: 'boolean', description: `true offers Other after the answers, where a member types their own, at most ${POLL_OTHER_WORDS_MAX} characters. Off by default: set it only when the owner asks. On an anonymous poll each answer is then final. Don't list Other in options` },
@@ -1160,6 +1190,8 @@ export const OWNER_POST_TOOLS: AgentTool[] = [
         ownerOnly: true,
         posts: true,
         write: true,
+        // photo_urls: this server fetches any public address it is given.
+        openWorld: true,
         // Read each time the tools are listed, as create_offer's: whether a price is required follows the Beans switch.
         get inputSchema() { return enterpriseListingSchema(); },
         outputSchema: POST_OUT,
@@ -1205,7 +1237,7 @@ export const OWNER_POST_TOOLS: AgentTool[] = [
 interface MadeRow {
     id: string; type: string; status: string; active: number; title: string; author_pubkey: string; created_by: string | null; created_at: string;
     tags: string; free_tags: string; shown_from_host: string | null;
-    description: string; category: string; credits: number; price_type: string | null; repeatable: number | null; cash_also_needed: number | null;
+    description: string; category: string; price_c: number; price_type: string | null; repeatable: number | null; cash_also_needed: number | null;
     lat: number | null; lng: number | null; shop_id: string | null; photo_count: number;
     lendable: number; lend_max_days: number | null; lend_terms: string | null; replacement_value: string | null;
     event_start_at: string | null; event_end_at: string | null; event_start_local: string | null; event_end_local: string | null; event_tz: string | null; event_place_name: string | null;
@@ -1216,7 +1248,7 @@ interface MadeRow {
 
 /** What update_post can change and my_posts reads back, and what either has to know first. */
 const MADE_COLUMNS = `id, type, status, active, title, author_pubkey, created_by, created_at, tags, free_tags, shown_from_host,
-    description, category, credits, price_type, repeatable, cash_also_needed, lat, lng, shop_id,
+    description, category, price_c, price_type, repeatable, cash_also_needed, lat, lng, shop_id,
     (SELECT COUNT(*) FROM post_photos WHERE post_id = posts.id) AS photo_count,
     lendable, lend_max_days, lend_terms, replacement_value,
     event_start_at, event_end_at, event_start_local, event_end_local, event_tz, event_place_name, event_private_note, event_online, event_link, event_host_lets_in,
@@ -1314,7 +1346,7 @@ function put(updates: Updates, fields: Updates): void {
 const isBlank = (v: unknown): boolean => typeof v === 'string' && !v.trim();
 
 /** The first of `fields` sent that is not true or false, in words: the engine reads any text as true. */
-function notAFlag(args: Record<string, unknown>, fields: readonly string[]): string | null {
+export function notAFlag(args: Record<string, unknown>, fields: readonly string[]): string | null {
     const field = fields.find((k) => args[k] !== undefined && typeof args[k] !== 'boolean');
     return field ? `${field} is true or false.` : null;
 }
@@ -1346,13 +1378,13 @@ function listingEdit(row: MadeRow, grant: AgentGrant, args: Record<string, unkno
         updates.category = category;
     }
     if (args.beans !== undefined) {
-        const beans = num(args.beans);
-        if (beans === undefined || beans < 0) return 'beans is the price in Beans: a number, 0 or more.';
+        const beans = hundredthsFromAssistantBeans(args.beans);
+        if (beans === null) return 'beans is the price in Beans: a number, 0 or more, to the cent.';
         // An enterprise's listing keeps a price of more than 0 where the node has Beans, as its form asks (create_enterprise_listing).
         if (row.author_pubkey !== grant.member && getProfileSwitches().beans && beans <= 0) {
             return "beans must be more than 0: an enterprise's listing has a price, as its form asks.";
         }
-        updates.credits = beans;
+        updates.price_c = beans;
     }
     const flag = notAFlag(args, ['repeatable', 'cash_also_needed', 'lendable']);
     if (flag) return flag;
@@ -1362,7 +1394,12 @@ function listingEdit(row: MadeRow, grant: AgentGrant, args: Record<string, unkno
     // The engine stores no term on an Offer that isn't lent, and keeps a lent one repeatable, whatever the edit says.
     if (term && !lent) return `${term}: this Offer is not lent. Send lendable: true with it.`;
     if (lent && args.repeatable === false) return 'A lent Offer is always repeatable: it goes back on the board after each loan. Send lendable: false to stop lending it.';
-    // Held to the engine's rules by updatePost: a price type it does not take, a lending term past its limit, a shop not the author's.
+    if (args.price_type !== undefined) {
+        if (typeof args.price_type !== 'string' || !(AGENT_PRICE_TYPES as readonly string[]).includes(args.price_type)) {
+            return `The price type must be one of ${AGENT_PRICE_TYPES.join(', ')}`;
+        }
+    }
+    // price_type is held to AGENT_PRICE_TYPES above; the rest to the engine's rules by updatePost: a lending term past its limit, a shop not the author's.
     put(updates, {
         priceType: args.price_type, repeatable: args.repeatable, cashAlsoNeeded: args.cash_also_needed, lendable: args.lendable,
         lendMaxDays: args.lend_max_days === 0 ? null : args.lend_max_days, lendTerms: args.lend_terms, replacementValue: args.replacement_value,
@@ -1576,8 +1613,10 @@ function pollResults(grant: AgentGrant, args: Record<string, unknown>, boundary:
     const made = madePoll(grant, args.post_id);
     if (!made.ok) return made;
     const { row } = made;
-    if (!isLive(row)) return { ok: false, error: 'That poll is removed, so it has no results to read.' };
-    const post = getPosts({ id: row.id, includeAllScopes: true })[0];
+    // A closed poll a node with retention on took off the board a week after it closed (engine/posts.ts archiveEndedPosts) keeps
+    // its counts for its author: only one taken down is gone.
+    if (!isLive(row) && row.status !== 'completed') return { ok: false, error: 'That poll is removed, so it has no results to read.' };
+    const post = getPosts({ id: row.id, includeAllScopes: true, includeInactive: true })[0];
     if (!post) return { ok: false, error: 'That poll cannot be read now: try again later.' };
     return {
         ok: true, rows: 1,
@@ -1614,7 +1653,6 @@ function typedAnswersFor(postId: string, grant: AgentGrant, boundary: string): R
 function removeOne(postId: string, member: string): { ok: true } | { ok: false; error: string } {
     try {
         if (!removePost(postId, member)) return { ok: false, error: 'It could not be removed here: its author or keeper removes it in the app.' };
-        syncPulseMarketplaceGate();
         return { ok: true };
     } catch (e) {
         return { ok: false, error: memberErrorText(e, 'It could not be removed now: try again later.') };
@@ -1638,6 +1676,33 @@ function removeMade(grant: AgentGrant, args: Record<string, unknown>): ToolResul
     return { ok: true, rows: 1, result: { removed: [made.row.id], kept: [] } };
 }
 
+/** What else an assistant may make, as schema.sql agent_made names it. */
+export type MadeKind = 'group' | 'enterprise';
+
+/** Records what `grant` made, as posts.created_via records a post. */
+export function recordMade(grant: AgentGrant, kind: MadeKind, ref: string): void {
+    db.prepare('INSERT OR IGNORE INTO agent_made (kind, ref, created_via, made_at) VALUES (?, ?, ?, ?)').run(kind, ref, createdViaOf(grant), new Date().toISOString());
+}
+
+/** The groups and enterprises the assistant `grantId` made, still standing, oldest first. */
+export function madeBesidesPosts(grantId: string): Array<{ kind: MadeKind; ref: string }> {
+    return db.prepare(`SELECT a.kind, a.ref FROM agent_made a WHERE a.created_via = ? AND (
+            (a.kind = 'group' AND EXISTS (SELECT 1 FROM groups g WHERE g.id = a.ref) AND NOT EXISTS (SELECT 1 FROM group_closures c WHERE c.group_id = a.ref))
+         OR (a.kind = 'enterprise' AND EXISTS (SELECT 1 FROM members m WHERE m.public_key = a.ref AND m.is_treasury = 1 AND m.wind_up_finalised_at IS NULL)))
+        ORDER BY a.made_at`).all(`assistant:${grantId}`) as Array<{ kind: MadeKind; ref: string }>;
+}
+
+/** What remove_all_i_made and Settings say of each: never removed there, wound up by a person in the app. */
+export const LEFT_STANDING_WHY: Record<MadeKind, string> = {
+    group: 'A group is not removed by an assistant: its convenors close it in the app (Group, then Close the group), by its members\' vote.',
+    enterprise: 'An enterprise is not removed by an assistant: its keepers wind it up in the app (the enterprise\'s page, then Wind up).',
+};
+
+/** The groups and enterprises listed back, each with why it stays. Enterprises by their ref, never their key. */
+export function leftStandingBy(grantId: string): Array<{ kind: MadeKind; id: string; why: string }> {
+    return madeBesidesPosts(grantId).map((m) => ({ kind: m.kind, id: m.kind === 'enterprise' ? enterpriseRef(m.ref) : m.ref, why: LEFT_STANDING_WHY[m.kind] }));
+}
+
 /** The confirmation remove_all_i_made asks, said out loud (design §2.3). */
 export const REMOVE_ALL_CONFIRM = 'remove everything this assistant made';
 
@@ -1645,6 +1710,8 @@ export interface RemovedMade {
     removed: string[];
     /** Posts still up (a deal in escrow, an enterprise its maker no longer keeps), each with why, in words. */
     kept: Array<{ postId: string; why: string }>;
+    /** The groups and enterprises it made, still standing: no assistant removes one (leftStandingBy). */
+    leftStanding: Array<{ kind: MadeKind; id: string; why: string }>;
 }
 
 /**
@@ -1655,7 +1722,7 @@ export interface RemovedMade {
 export function removeAllMadeBy(grantId: string, via: 'assistant' | 'settings', by: string): RemovedMade {
     const rows = db.prepare(`SELECT id, author_pubkey, created_by FROM posts WHERE created_via = ? AND origin_node IS NULL
         AND active = 1 AND status != 'cancelled' ORDER BY created_at`).all(`assistant:${grantId}`) as Array<{ id: string; author_pubkey: string; created_by: string | null }>;
-    const result: RemovedMade = { removed: [], kept: [] };
+    const result: RemovedMade = { removed: [], kept: [], leftStanding: leftStandingBy(grantId) };
     for (const row of rows) {
         const out = removeOne(row.id, row.created_by ?? row.author_pubkey);
         if (out.ok) result.removed.push(row.id);
@@ -1680,7 +1747,7 @@ export function grantIdsWithMadePosts(): string[] {
 /** What update_post can change on an Offer or a Need, for an assistant to read first; words typed are fenced. */
 function listingFieldsOf(r: MadeRow, boundary: string): Record<string, unknown> {
     return {
-        category: categoryRead(r.category, boundary, `post ${r.id}, category`), beans: r.credits, priceType: r.price_type ?? 'fixed', repeatable: r.repeatable === 1, cashAlsoNeeded: r.cash_also_needed === 1,
+        category: categoryRead(r.category, boundary, `post ${r.id}, category`), beans: assistantBeansOf(r.price_c), priceType: r.price_type ?? 'fixed', repeatable: r.repeatable === 1, cashAlsoNeeded: r.cash_also_needed === 1,
         shopId: r.shop_id, lendable: r.lendable === 1, lendMaxDays: r.lend_max_days,
         lendTerms: fence(boundary, `post ${r.id}, lending terms`, r.lend_terms), replacementValue: fence(boundary, `post ${r.id}, replacement value`, r.replacement_value),
     };
@@ -1761,6 +1828,11 @@ const REMOVED_OUT = {
     properties: { removed: { type: 'array', items: { type: 'string' } }, kept: { type: 'array' } },
     required: ['removed', 'kept'],
 };
+const REMOVED_ALL_OUT = {
+    ...REMOVED_OUT,
+    properties: { ...REMOVED_OUT.properties, leftStanding: { type: 'array', description: 'the groups and enterprises it made, still standing, each with how a person winds it up' } },
+    required: [...REMOVED_OUT.required, 'leftStanding'],
+};
 
 /** Slice S2's rows (design §2.3, §2.7): the undo list, and tending what this assistant made, nothing else. */
 export const OWNER_TEND_TOOLS: AgentTool[] = [
@@ -1810,6 +1882,8 @@ export const OWNER_TEND_TOOLS: AgentTool[] = [
         ownerOnly: true,
         posts: true,
         write: true,
+        // photo_urls: this server fetches any public address it is given.
+        openWorld: true,
         inputSchema: {
             type: 'object',
             properties: {
@@ -1825,7 +1899,9 @@ export const OWNER_TEND_TOOLS: AgentTool[] = [
                 open_vote: { type: 'boolean', description: "a poll's ballot, until its first vote: false, anonymous; true, every member sees who chose what" },
                 category: { type: 'string', enum: AGENT_POST_CATEGORIES, description: "an Offer's or a Need's new Market category" },
                 beans: { type: 'number', minimum: 0, description: "an Offer's or a Need's new price in Beans (an enterprise's more than 0)" },
-                price_type: { type: 'string', enum: [...POST_PRICE_TYPES], description: "an Offer's or a Need's: how the price is counted; a lent Offer's is fixed, daily or weekly" },
+                // Not `each` (a price for each one, with a count): the assistant can't send a count, so it does not make one (§7 of
+                // DESIGN-per-item-price-fable.md leaves that for later).
+                price_type: { type: 'string', enum: AGENT_PRICE_TYPES, description: "an Offer's or a Need's: how the price is counted; a lent Offer's is fixed, daily or weekly" },
                 lat: { type: 'number', description: 'the new latitude, with lng, rounded to about 100 m as the apps do; not on an online event' },
                 lng: { type: 'number', description: 'the new longitude, with lat, rounded the same' },
                 use_my_area: { type: 'boolean', description: "an Offer's or a Need's as you: true puts it at your own area, in place of lat and lng" },
@@ -1941,9 +2017,10 @@ export const OWNER_TEND_TOOLS: AgentTool[] = [
     {
         name: 'remove_all_i_made',
         title: 'Remove everything this assistant made',
-        reads: `nothing: it takes down every live post THIS assistant made, once a day, when confirm is "${REMOVE_ALL_CONFIRM}"; `
-            + 'one with a deal in escrow stays up and is listed back with why',
-        never: "a post made in the app or by another assistant, or another member's data; it never moves Beans",
+        reads: `nothing: it takes down every live post THIS assistant made, group posts included, once a day, when confirm is "${REMOVE_ALL_CONFIRM}"; `
+            + 'one with a deal in escrow stays up and is listed back with why. The groups and enterprises it made are not removed: they are listed back '
+            + '(leftStanding), each with how its convenors or keepers wind it up in the app',
+        never: "a post made in the app or by another assistant, an enterprise's key, or another member's data; it never moves Beans",
         ownerOnly: true,
         posts: true,
         write: true,
@@ -1954,7 +2031,7 @@ export const OWNER_TEND_TOOLS: AgentTool[] = [
             required: ['confirm'],
             additionalProperties: false,
         },
-        outputSchema: REMOVED_OUT,
+        outputSchema: REMOVED_ALL_OUT,
         run: (grant, args) => {
             const refused = tendGate(grant);
             if (refused) return { ok: false, error: refused };
@@ -1963,7 +2040,7 @@ export const OWNER_TEND_TOOLS: AgentTool[] = [
                 return { ok: false, error: 'This assistant has removed everything it made once today, the most a day allows: try again tomorrow (UTC), or the owner presses "Remove its posts" in Settings.' };
             }
             const out = removeAllMadeBy(grant.id, 'assistant', grant.member);
-            return { ok: true, rows: out.removed.length, result: { removed: out.removed, kept: out.kept } };
+            return { ok: true, rows: out.removed.length, result: { removed: out.removed, kept: out.kept, leftStanding: out.leftStanding } };
         },
     },
 ];

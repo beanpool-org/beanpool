@@ -12,9 +12,8 @@
  *  2. One per source, called as the server calls them: a grant by the admin password, by break-glass enrolment, a
  *     grant inside a transaction that rolled back (nothing told), the community claimed from the server, wrong claim
  *     proofs past the minute's budget, one address backing off wrong passwords and then many addresses (raised, then
- *     raised again as high; ended after an hour quiet), a break-glass code made, an owner signed out everywhere, new 2FA
- *     backup codes (through the real route), the admin password retired (through the real route), the address naming
- *     another community's key and its own again.
+ *     raised again as high; ended after an hour quiet), a break-glass code made, an owner signed out everywhere, the
+ *     address naming another community's key and its own again.
  *  3. Replaced: this server replaced by another with the same keys is urgent, told again a day later, and counted in
  *     the banner until an owner acknowledges it (through the real route); then resolved once, after the hold.
  *  4. Nothing per member in any payload: no callsign and no key (nor its first 12 characters) in any message the
@@ -115,22 +114,21 @@ async function main(): Promise<void> {
     const { db } = await import('./db/db.js');
     const { ensureGenesis } = await import('./genesis.js');
     const { generateKeyPair, privateKeyToProtobuf } = await import('@libp2p/crypto/keys');
-    const { hashPassword, updateLocalConfig, getLocalConfig } = await import('./config/local-config.js');
+    const { updateLocalConfig, getLocalConfig } = await import('./config/local-config.js');
     const { setSwitchOverride } = await import('./config/node-profile.js');
     const { resetAdminAuthTarpit } = await import('./admin-auth.js');
-    const { turnOn2faForTests } = await import('./admin-auth-test-harness.js');
     const { mintHandshakeToken, consumeHandshakeToken, enrolAdminOwnerKey, issueBreakGlassCode, retireBreakGlassCode, PHONE_HANDOFF_IDLE_TTL_MS } = await import('./admin-key-auth.js');
     const { putPushTokenRow } = await import('./services/push-token-seal.js');
     const { getAdminQueue } = await import('./engine/admin-queue.js');
     const { burnClaimFromShell, claimLogAdmit, resetClaimBrake, CLAIM_LOG_BUDGET } = await import('./claim-code.js');
     const brake = await import('./password-brake.js');
-    const { generateTotpSecret, generateTotpCode } = await import('./totp.js');
     const { readNodeIdentity } = await import('./services/takeover-envelope.js');
     const { noteNameStandingForTests } = await import('./services/registrar-name-watch.js');
     const { recordRegistrarAnswer } = await import('./engine/registrar-names.js');
     const { deliverRecoverNotices } = await import('./recover-command.js');
     const { setSimulatedDiskUsageForTesting } = await import('./engine/storage-health.js');
     const alerts = await import('./services/alerts.js');
+    const { actingAs } = await import('./services/security-signal.js');
     const { initTls } = await import('./services/tls.js');
     const https = await import('./https-server.js');
 
@@ -139,9 +137,7 @@ async function main(): Promise<void> {
     // This machine's own disk may be full enough to alert: the rows here are the security ones.
     setSimulatedDiskUsageForTesting(10);
     fs.writeFileSync(path.join(dataDir!, 'libp2p_key'), privateKeyToProtobuf(await generateKeyPair('Ed25519')));
-    const PW = 'Alerts-Sec-Pw-5512!';
-    const { hash, salt } = hashPassword(PW);
-    updateLocalConfig({ adminHash: hash, salt, totpEnabled: false, totpSecret: null, communityName: 'Security Test Commons' });
+    updateLocalConfig({ communityName: 'Security Test Commons' });
 
     const pubkey = () => crypto.randomBytes(32).toString('hex');
     const owner = pubkey();
@@ -155,7 +151,7 @@ async function main(): Promise<void> {
     for (const [pk, callsign] of [[admin, CALLSIGNS[1]], [moderator, CALLSIGNS[2]], [member, CALLSIGNS[3]], [helper, CALLSIGNS[4]]]) {
         db.prepare(`INSERT INTO members (public_key, callsign, joined_at, invited_by, invite_code) VALUES (?, ?, ?, ?, ?)`)
             .run(pk, callsign, new Date().toISOString(), owner, 'TEST');
-        db.prepare(`INSERT INTO accounts (public_key, balance, last_demurrage_epoch) VALUES (?, 0, 0)`).run(pk);
+        db.prepare(`INSERT INTO accounts (public_key, balance_c, last_demurrage_epoch) VALUES (?, 0, 0)`).run(pk);
     }
     grantNodeRole(admin, 'admin', owner);
     grantNodeRole(moderator, 'moderator', owner);
@@ -169,8 +165,8 @@ async function main(): Promise<void> {
         return ex.sessionId!;
     };
     const asOwner = { 'x-admin-session': session(owner, 'owner') };
-    // Granting or taking admin, and retiring the password, ask the owner's fresh proof (design case 18, C4, C8): Manage on
-    // the phone, pressed just now, a new hand-off session for each.
+    // Granting or taking admin asks the owner's fresh proof (design case 18, C4, C8): Manage on the phone, pressed just
+    // now, a new hand-off session for each.
     const asOwnerPhone = () => ({ 'x-admin-session': session(owner, 'owner', true) });
 
     await initTls();
@@ -309,7 +305,8 @@ async function main(): Promise<void> {
     for (let i = 0; i <= brake.SOURCE_FREE_FAILURES; i++) brake.notePasswordFailure('203.0.113.7');
     await settle();
     let pw = alerts.getAlertsStatus().active.find((a) => a.key === 'sec.password-burst');
-    assert(!!pw && pw.priority === 3 && /6 wrong admin passwords came from one address/.test(pw.detail), `2. one address backing off: raised, default (${pw?.priority} ${pw?.detail})`);
+    assert(!!pw && pw.priority === 3 && /6 wrong sign-in codes came from one address/.test(pw.detail), `2. one address backing off: raised, default (${pw?.priority} ${pw?.detail})`);
+    assert(pw?.title === 'wrong sign-in codes', `2. alert title says wrong sign-in codes (${pw?.title})`);
     assert(!pw!.detail.includes('203.0.113'), '2. never the address');
     const pwEvents = historyOf('sec.password-burst').length;
     brake.notePasswordFailure('203.0.113.7');
@@ -335,6 +332,7 @@ async function main(): Promise<void> {
     advance(16 * MIN);
     await tick();
     assert(lastHistory('sec.password-burst')?.kind === 'cleared', `2. an hour without another, then the hold: resolved (${lastHistory('sec.password-burst')?.kind})`);
+    const clearedBurstDetail = lastHistory('sec.password-burst')?.detail ?? '';
     brake.resetPasswordBrake();
 
     issueBreakGlassCode(owner, 'a test', 'app');
@@ -343,14 +341,6 @@ async function main(): Promise<void> {
     retireBreakGlassCode(owner);
     await settle();
     assert(/An owner signed out everywhere/.test(lastHistory('sec.keys')?.detail ?? ''), '2. an owner signed out everywhere');
-
-    const secret = generateTotpSecret();
-    updateLocalConfig({ totpEnabled: true, totpSecret: secret });
-    const codes = await call('POST', '/api/local/admin/2fa/backup-codes', { code: generateTotpCode(secret) }, asOwner);
-    await settle();
-    assert(codes.status === 200 && /New 2FA backup codes for the admin password were made, by an owner/.test(lastHistory('sec.keys')?.detail ?? ''),
-        `2. new 2FA backup codes through the real route (${codes.status} ${codes.json?.error ?? ''})`);
-    updateLocalConfig({ totpEnabled: false, totpSecret: null, totpBackupCodesHashes: [] });
 
     // Two registrar names on the record, as Settings' claims write them: the alert reads which are lost from it.
     for (const name of ['first', 'second']) recordRegistrarAnswer({ status: 'live', name, hostname: `${name}.beanpool.org` }, 'claim');
@@ -415,21 +405,13 @@ async function main(): Promise<void> {
         `3. the history keeps who marked it seen (${lastHistory('sec.seen')?.detail})`);
     grantNodeRole(helper, 'moderator', 'owner:password');
     await settle();
-    const tfa = turnOn2faForTests(PW);
-    const ackPw = await call('POST', '/api/local/admin/alerts/acknowledge', {}, tfa.headers());
-    updateLocalConfig({ totpEnabled: false, totpSecret: null, totpBackupCodesHashes: [] });
+    // The owner's phone (its Manage hand-off) may acknowledge too.
+    const ackPhone = await call('POST', '/api/local/admin/alerts/acknowledge', {}, asOwnerPhone());
     const hist3 = alerts.getAlertsStatus().history;
-    assert(ackPw.status === 200 && banner('owner') === 0, `3. the admin password may acknowledge (${ackPw.status} ${ackPw.json?.error ?? ''})`);
-    assert(/^Marked as seen with the admin password: 1 security event/.test(hist3[0]?.detail ?? '') && hist3[0].at > 0
+    assert(ackPhone.status === 200 && banner('owner') === 0, `3. the owner's phone may acknowledge (${ackPhone.status} ${ackPhone.json?.error ?? ''})`);
+    assert(/^Marked as seen by an owner: 1 security event/.test(hist3[0]?.detail ?? '') && hist3[0].at > 0
         && hist3.some((e) => /An admin was made a moderator, by the admin password\./.test(e.detail)),
-        `3. but deletes nothing: the history keeps the event, and that the password marked it seen, with the time (${hist3[0]?.detail})`);
-
-    // The admin password retired, through the real route (last: it ends password sign-in).
-    issueBreakGlassCode(owner, 'a test', 'app');
-    const retire = await call('POST', '/api/local/admin/auth/retire-password', { acceptOneOwner: true }, asOwnerPhone());
-    await settle();
-    assert(retire.status === 200 && /The admin password was retired for good, by an owner/.test(lastHistory('sec.keys')?.detail ?? ''),
-        `2. the admin password retired through the real route (${retire.status} ${retire.json?.error ?? ''})`);
+        `3. but deletes nothing: the history keeps the event, and that an owner marked it seen, with the time (${hist3[0]?.detail})`);
 
     // ── 4. Nothing per member ───────────────────────────────────────────────────────────────────────────────────────
     await settle(300);
@@ -458,7 +440,7 @@ async function main(): Promise<void> {
     for (const [pk, callsign] of [[flipped, 'FlipFloS'], [xav, 'XavNewOwnerS']]) {
         db.prepare(`INSERT INTO members (public_key, callsign, joined_at, invited_by, invite_code) VALUES (?, ?, ?, ?, ?)`)
             .run(pk, callsign, new Date().toISOString(), owner, 'TEST');
-        db.prepare(`INSERT INTO accounts (public_key, balance, last_demurrage_epoch) VALUES (?, 0, 0)`).run(pk);
+        db.prepare(`INSERT INTO accounts (public_key, balance_c, last_demurrage_epoch) VALUES (?, 0, 0)`).run(pk);
     }
     putPushTokenRow(xav, 'ExponentPushToken[xav-new-owner]', 'android');
     const asAdmin = { 'x-admin-session': session(admin, 'admin') };
@@ -531,7 +513,7 @@ async function main(): Promise<void> {
     for (const [pk, callsign] of [[yan, 'YanNewOwnerS'], [una, 'UnaNewAdminS']]) {
         db.prepare(`INSERT INTO members (public_key, callsign, joined_at, invited_by, invite_code) VALUES (?, ?, ?, ?, ?)`)
             .run(pk, callsign, new Date().toISOString(), owner, 'TEST');
-        db.prepare(`INSERT INTO accounts (public_key, balance, last_demurrage_epoch) VALUES (?, 0, 0)`).run(pk);
+        db.prepare(`INSERT INTO accounts (public_key, balance_c, last_demurrage_epoch) VALUES (?, 0, 0)`).run(pk);
     }
     alerts.resetAlertsForTests();
     advance(2 * HOUR);
@@ -570,7 +552,7 @@ async function main(): Promise<void> {
     for (const [i, pk] of [sue, pru, rpt, del, mia, moe, dee, eve].entries()) {
         db.prepare(`INSERT INTO members (public_key, callsign, joined_at, invited_by, invite_code) VALUES (?, ?, ?, ?, ?)`)
             .run(pk, C5[i], new Date().toISOString(), owner, 'TEST');
-        db.prepare(`INSERT INTO accounts (public_key, balance, last_demurrage_epoch) VALUES (?, 0, 0)`).run(pk);
+        db.prepare(`INSERT INTO accounts (public_key, balance_c, last_demurrage_epoch) VALUES (?, 0, 0)`).run(pk);
     }
     for (const pk of [sue, pru, del, eve]) grantNodeRole(pk, 'admin', owner);
     for (const pk of [rpt, mia, moe, dee]) grantNodeRole(pk, 'moderator', owner);
@@ -739,7 +721,7 @@ async function main(): Promise<void> {
     for (const [i, pk] of [rey, mac, pia, mol].entries()) {
         db.prepare(`INSERT INTO members (public_key, callsign, joined_at, invited_by, invite_code) VALUES (?, ?, ?, ?, ?)`)
             .run(pk, C5E[i], new Date().toISOString(), owner, 'TEST');
-        db.prepare(`INSERT INTO accounts (public_key, balance, last_demurrage_epoch) VALUES (?, 0, 0)`).run(pk);
+        db.prepare(`INSERT INTO accounts (public_key, balance_c, last_demurrage_epoch) VALUES (?, 0, 0)`).run(pk);
     }
     // By the password, so the owner's own hour of pushes is untouched: a re-key counted twice would be told, and seen.
     for (const [pk, role] of [[rey, 'admin'], [mac, 'moderator'], [mol, 'moderator']] as const) grantNodeRole(pk, role, 'owner:password');
@@ -839,6 +821,68 @@ async function main(): Promise<void> {
     grantNodeRole(flipped, 'owner', 'claim:claim-test-id');
     await settle();
     assert(historyOf('sec.role').length === roles6, `6. the claim's own owner grant is no second alert (${historyOf('sec.role').length - roles6})`);
+
+    // ── 7. Exhaustive table over every alert/brake word: plain "wrong sign-in codes", no "admin password" left ──
+    const mockRefuse = (reason: 'source' | 'node', kind: 'signin' | 'recovery' = 'signin') => {
+        const ctx: any = { status: 0, body: null, headers: {} as Record<string, string>, set(k: string, v: string) { this.headers[k] = v; } };
+        brake.refuseBraked(ctx, { retryAfter: 17, reason }, kind);
+        return String(ctx.body?.error ?? '');
+    };
+    const repoRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../../..');
+    const readGuideLine = (rel: string, needle: string) =>
+        fs.readFileSync(path.join(repoRoot, rel), 'utf8').split('\n').find((l) => l.includes(needle)) ?? '';
+    const brakeWordsTable: Array<[string, string]> = [
+        ['alerts.PASSWORD_BURST_ALERT_WORDS.title', alerts.PASSWORD_BURST_ALERT_WORDS.title],
+        ['alerts.PASSWORD_BURST_ALERT_WORDS.cleared', alerts.PASSWORD_BURST_ALERT_WORDS.cleared],
+        ['live cleared sec.password-burst history detail', clearedBurstDetail],
+        ['SIGNIN_CODE_BRAKE_WORDS.nodeCapLog', brake.SIGNIN_CODE_BRAKE_WORDS.nodeCapLog(brake.NODE_CHECKS_PER_MIN)],
+        ['SIGNIN_CODE_BRAKE_WORDS.nodeCapAlert', brake.SIGNIN_CODE_BRAKE_WORDS.nodeCapAlert(brake.NODE_CHECKS_PER_MIN)],
+        ['SIGNIN_CODE_BRAKE_WORDS.sourceBackoffLog', brake.SIGNIN_CODE_BRAKE_WORDS.sourceBackoffLog(6, 'ip#test1234', 60)],
+        ['SIGNIN_CODE_BRAKE_WORDS.sourceBackoffAlert', brake.SIGNIN_CODE_BRAKE_WORDS.sourceBackoffAlert(6)],
+        ['SIGNIN_CODE_BRAKE_WORDS.sharedProxyLog', brake.SIGNIN_CODE_BRAKE_WORDS.sharedProxyLog('ip#proxy123', 10)],
+        ['SIGNIN_CODE_BRAKE_WORDS.refuseSource', brake.SIGNIN_CODE_BRAKE_WORDS.refuseSource(17)],
+        ['SIGNIN_CODE_BRAKE_WORDS.refuseNode', brake.SIGNIN_CODE_BRAKE_WORDS.refuseNode(17)],
+        ['live refuseBraked(source)', mockRefuse('source')],
+        ['live refuseBraked(node)', mockRefuse('node')],
+        ['operators/server/updates-and-health.md alert line', readGuideLine('packages/beanpool-guide/operators/server/updates-and-health.md', 'titled "wrong sign-in codes"')],
+        ['operators/server/rate-limits.md brake message line', readGuideLine('packages/beanpool-guide/operators/server/rate-limits.md', 'Too many wrong sign-in codes from your network')],
+        ['operators/help/troubleshooting.md brake line', readGuideLine('packages/beanpool-guide/operators/help/troubleshooting.md', 'Too many wrong sign-in codes')],
+    ];
+    for (const [label, text] of brakeWordsTable) {
+        assert(
+            text.length > 0 && /wrong sign-in codes?/i.test(text) && !/admin password/i.test(text) && !/wrong[^.\n]*password/i.test(text),
+            `7. ${label}: says wrong sign-in code(s), no stale admin password (${JSON.stringify(text)})`,
+        );
+    }
+    const nonKeyActor = actingAs(undefined);
+    assert(
+        nonKeyActor.actorRole === 'sign-in code' && !/admin password/i.test(nonKeyActor.actorRole),
+        `7. actingAs(undefined) labels non-key-session actor as "sign-in code", not "admin password" (${JSON.stringify(nonKeyActor)})`,
+    );
+    const keyActor = actingAs({ isKeySession: true, actor: owner }, 'admin');
+    assert(
+        keyActor.actor === owner && keyActor.actorRole === 'admin',
+        `7. actingAs(key session) keeps member actor and role (${JSON.stringify(keyActor)})`,
+    );
+    for (const [label, text] of [
+        ['live refuseBraked(source, recovery)', mockRefuse('source', 'recovery')],
+        ['live refuseBraked(node, recovery)', mockRefuse('node', 'recovery')],
+    ] as const) {
+        assert(
+            text.length > 0 && /wrong recovery codes/i.test(text) && !/sign-in|sign in with your key|password/i.test(text),
+            `7. ${label}: says wrong recovery codes, never sign-in or password (${JSON.stringify(text)})`,
+        );
+    }
+    for (const [label, rel, needle] of [
+        ['operators/server/rate-limits.md brake message line', 'packages/beanpool-guide/operators/server/rate-limits.md', 'Too many wrong sign-in codes from your network'],
+        ['operators/help/troubleshooting.md brake line', 'packages/beanpool-guide/operators/help/troubleshooting.md', 'Too many wrong sign-in codes'],
+    ] as const) {
+        const text = readGuideLine(rel, needle);
+        assert(
+            /wrong recovery codes/i.test(text),
+            `7. ${label}: also documents wrong recovery codes (${JSON.stringify(text)})`,
+        );
+    }
 
     await ntfy.close();
     console.log(`\n${testsPassed}/${testsRun} passed`);

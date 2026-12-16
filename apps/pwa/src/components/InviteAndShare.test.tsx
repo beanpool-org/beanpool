@@ -3,9 +3,9 @@ import { render, screen, fireEvent, waitFor, cleanup } from '@testing-library/re
 
 /**
  * "Invite and share" on a listing, on the web (components/InviteAndShare.tsx): who is offered the button, what a tap makes
- * (the node's invite, with the Vouch for them choice for someone who can vouch), what is handed to the share sheet (the
- * listing's title and `{community}/?invite={code}&post={id}`), and what it never makes (an offline ticket). Fake node: the
- * api is stubbed and nothing leaves the test.
+ * (the node's invite, and nothing on it about vouching: the reset, R0), what is handed to the share sheet (the listing's
+ * title and `{community}/?invite={code}&post={id}`), and what it never makes (an offline ticket). Fake node: the api is
+ * stubbed and nothing leaves the test.
  */
 
 const { generateInvite, getBalance, request, communityInfoOnce, loadIdentity } = vi.hoisted(() => ({
@@ -25,18 +25,36 @@ vi.mock('../lib/identity', async (importOriginal) => {
     return { ...actual, loadIdentity };
 });
 
-import { InviteAndShareButton } from './InviteAndShare';
+import { useInviteAndShare } from './InviteAndShare';
+
+/**
+ * The Invite and share part on its own, as the Share menu draws it (components/SharePost.tsx useShare): its choice and
+ * the sentence under it, then what it leaves under the row. It is offered here as core's shareSays offers it, so what
+ * is proved is the part's OWN gate (the community's invites, the door, the member's key and role). The menu around it,
+ * and shareSays' rows, are proved in SharePost.test.tsx and ShareMenu.test.tsx.
+ */
+function InviteOnly({ post }: { post: { id: string; title: string } }) {
+    const part = useInviteAndShare(post, true);
+    if (!part) return null;
+    const c = part.choice;
+    return (
+        <>
+            <button type="button" data-testid={c.testId} aria-expanded={c.expanded} onClick={c.onSelect}>{c.label}</button>
+            <span data-testid={c.lineTestId}>{c.line}</span>
+            {part.after}
+        </>
+    );
+}
 
 const POST = { id: '3f2b8c1e-5d4a-4e7b-9a10-0c6d2e8f1a34', title: 'Ladder for borrowing' };
 const IDENTITY = { publicKey: 'pk-me', privateKey: 'sk', callsign: 'Ana', createdAt: '2026-09-27T00:00:00.000Z' };
 const ORIGIN = window.location.origin;
 const shares: Array<{ title?: string; text?: string; url?: string }> = [];
 
-async function open(info: unknown = { features: { invites: true, door: 'members' } }, opts: { canVouch?: boolean; role?: string | null } = {}) {
+async function open(info: unknown = { features: { invites: true, door: 'members' } }, opts: { role?: string | null } = {}) {
     communityInfoOnce.mockResolvedValue(info);
-    getBalance.mockResolvedValue({ canVouch: opts.canVouch === true });
     request.mockResolvedValue({ role: opts.role ?? null });
-    render(<InviteAndShareButton post={POST} />);
+    render(<InviteOnly post={POST} />);
     await waitFor(() => expect(communityInfoOnce).toHaveBeenCalled());
 }
 const tap = (id: string) => fireEvent.click(screen.getByTestId(id));
@@ -60,19 +78,19 @@ describe('who is offered the button', () => {
     it('no button where the community takes no invites, or with no key', async () => {
         await open({ features: { invites: false } });
         await new Promise((r) => setTimeout(r, 20));
-        expect(screen.queryByTestId('invite-and-share')).toBeNull();
+        expect(screen.queryByTestId('invite-and-share-button')).toBeNull();
         cleanup();
         loadIdentity.mockResolvedValue(null);
         await open();
         await new Promise((r) => setTimeout(r, 20));
-        expect(screen.queryByTestId('invite-and-share')).toBeNull();
+        expect(screen.queryByTestId('invite-and-share-button')).toBeNull();
     });
 
     it('where only admins invite: a plain member has none (and asked for their role), an admin has it', async () => {
         await open({ features: { invites: true, door: 'admins' } }, { role: null });
         await waitFor(() => expect(request).toHaveBeenCalledWith('GET', '/api/node-admin/me'));
         await new Promise((r) => setTimeout(r, 20));
-        expect(screen.queryByTestId('invite-and-share')).toBeNull();
+        expect(screen.queryByTestId('invite-and-share-button')).toBeNull();
         cleanup();
         await open({ features: { invites: true, door: 'admins' } }, { role: 'admin' });
         await waitFor(() => expect(screen.getByTestId('invite-and-share-button')).toBeTruthy());
@@ -90,31 +108,24 @@ describe('what a tap makes and hands over', () => {
         expect(generateInvite).not.toHaveBeenCalled();
         tap('invite-and-share-make');
         await waitFor(() => expect(shares).toHaveLength(1));
-        expect(generateInvite).toHaveBeenCalledWith('pk-me', undefined, undefined);
+        expect(generateInvite).toHaveBeenCalledWith('pk-me');
         expect(shares[0]).toEqual({ title: POST.title, text: POST.title, url: `${ORIGIN}/?invite=INV-AB12-CD34&post=${POST.id}` });
         expect(screen.queryByTestId('invite-and-share-panel')).toBeNull();
     });
 
-    it('someone who can vouch chooses, None unless they do', async () => {
+    it('nothing on it says vouch (the reset, R0): on a community with Beans the panel has no choice, the invite carries only the key, and no balance is asked', async () => {
         generateInvite.mockResolvedValue({ success: true, invite: { code: 'INV-AB12-CD34' } });
-        await open({ features: { invites: true, inviteVouch: true, door: 'members' } }, { canVouch: true });
+        await open({ features: { invites: true, beans: true, door: 'members' } });
         await waitFor(() => screen.getByTestId('invite-and-share-button'));
         tap('invite-and-share-button');
-        await waitFor(() => expect(screen.getByTestId('invite-vouch')).toBeTruthy());
-        expect((screen.getByRole('radio', { name: 'None' }) as HTMLInputElement).checked).toBe(true);
-        fireEvent.click(screen.getByRole('radio', { name: '50 Beans' }));
+        expect(screen.getByTestId('invite-and-share-panel')).toBeTruthy();
+        expect(screen.queryByRole('radio')).toBeNull();
+        expect(document.body.textContent).not.toMatch(/vouch/i);
         tap('invite-and-share-make');
-        await waitFor(() => expect(generateInvite).toHaveBeenCalledWith('pk-me', undefined, 2));
-    });
-
-    it('someone who cannot vouch sees no choice and sends no level', async () => {
-        generateInvite.mockResolvedValue({ success: true, invite: { code: 'INV-AB12-CD34' } });
-        await open({ features: { invites: true, inviteVouch: true, door: 'members' } }, { canVouch: false });
-        await waitFor(() => screen.getByTestId('invite-and-share-button'));
-        tap('invite-and-share-button');
-        expect(screen.queryByTestId('invite-vouch')).toBeNull();
-        tap('invite-and-share-make');
-        await waitFor(() => expect(generateInvite).toHaveBeenCalledWith('pk-me', undefined, undefined));
+        await waitFor(() => expect(shares).toHaveLength(1));
+        expect(generateInvite).toHaveBeenCalledWith('pk-me');
+        expect(getBalance).not.toHaveBeenCalled();
+        expect(document.body.textContent).not.toMatch(/vouch/i);
     });
 });
 

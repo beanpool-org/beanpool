@@ -22,7 +22,7 @@ import crypto from 'node:crypto';
 import { db } from '../db/db.js';
 import { truncateWalAfterDelete } from '../db/wal-truncate.js';
 import { getMember, getConversation, isVisitorKey, assertConvenorPowersActive, type Conversation, type Message } from '@beanpool/engine';
-import { detectMentions, groupPictureUrlOf, isGroupEncryptedPayload, isLockedAwayLine, GROUP_NONCE_PREFIX, type GroupRole, type GroupMemberStatus, word, wordsFor } from '@beanpool/core';
+import { clipName, detectMentions, groupPictureUrlOf, guestNameLine, isGroupEncryptedPayload, isLockedAwayLine, GROUP_NONCE_PREFIX, nameLine, NAME_LINE_CHARS, type GroupRole, type GroupMemberStatus, word, wordsFor } from '@beanpool/core';
 import { assertThreadMemberCanPost } from './enterprise-thread.js';
 import { participantWriteAt, toThreadMessage, type EventThreadMessage } from './event-thread.js';
 import { getChatMute, unmutedRecipients, type ChatMute } from './chat-mutes.js';
@@ -31,17 +31,52 @@ import type { MessagingCallbacks } from './messaging.js';
 import {
     assertLineEpochIsCurrent, filterDeclaredMentions, fromEpochOf, fromEpochsOf, groupChatEncryption, GroupKeyError, GROUP_CHAT_UPDATE_APP,
 } from './group-keys.js';
-import { assertMayStorePhotoBytes, incomingPhotoBytes, recordStoredPhotoBytes } from './photo-upload-budget.js';
+import { assertMayStorePhotoBytes, incomingPhotoBytes, recordStoredPhotoBytes, assertDiskFloorSpace } from './photo-upload-budget.js';
+import { VOICE_LINE_TYPE, voiceLineRefusal } from './voice-lines.js';
 import { withheldLine } from './withheld-lines.js';
 import { attachmentKey, getImageStore } from '../storage/image-store.js';
 import { storeAttachmentColumns, type AttachmentColumns } from '../storage/image-columns.js';
 import { GROUP_PHOTO_MAX_BYTES } from '../config/writer-limits.js';
+import { fanOutGroupLine, fanOutGroupLineChange } from './group-guests.js';
 // A refusal with values in it, in English as a template literal wrote it, its sentence marked for the way out to find
 // again in the member's language (member-words.ts).
 const { t: tr } = wordsFor('en');
 
 // Moved to core (group-crypto.ts): the sending app detects mentions and declares them (§9). Still exported from here.
 export { detectMentions };
+
+/**
+ * How a guest from another community is named in what a line of theirs makes for members here (its push, the bell): the
+ * name their card gave, their community (their home, which the envelope proved) and "guest", in core's one name line
+ * (joint design §2.6: as a guest the community always shows), "Dax · riverside.example · guest". Never the card's name
+ * alone, which a guest chooses and nothing checks: a guest whose card says a member's name never passes as that member.
+ * Core's guestNameLine makes it under NAME_LINE_CHARS: the card's name read clean (padding and spoofing out) and cut so the
+ * line fits, " · <home> · guest" never cut. The places that pass it on cap it with core's servedName, which cuts nothing it
+ * made (#3275 round 3: Home cut a 60-character card name's line at 60, so " · a.example · guest" went and a guest read as
+ * a bare name).
+ */
+export function guestLineName(groupId: string, key: string): string | null {
+    const g = db.prepare('SELECT name, home FROM group_guests WHERE group_id = ? AND guest_key = ?').get(groupId, key) as { name: string; home: string } | undefined;
+    return g ? guestNameLine(g.name, g.home, NAME_LINE_CHARS) : null;
+}
+
+/**
+ * The name a line in a group's chat is served under: a member here by their name; else a guest of this group (invited, in,
+ * left or removed: their line stays) by core's guest line (guestLineName); else none, and the reader shows a short key.
+ * Every place that serves a group line names its author here: the chat's read, a new line, a retried line, a changed line,
+ * the chats list's last line (your-groups.ts, and Home's Groups card from it), a new line's push and the bell's notice of it,
+ * a reported line as the moderators open it (group-chat-report.ts) and the moderators' report queue (state-engine.ts
+ * getReports, which the owner's assistant reads too). test-group-guests 14c is the table: every author x every one of these.
+ * WALK 3 phone (17 Nov 2026): a guest's line was served under "2b3be71a",
+ * so the members' Groups list read "2b3be71a: 🔒 Message", and once the guest left, the chat named their lines
+ * "2b3be71a · no longer in this group" (the phone names a signer outside its roster by the name the node serves).
+ */
+export function groupLineAuthorName(groupId: string, authorPubkey: string, memberCallsign: string | null | undefined): string | null {
+    // A member's name by the rule a guest's card name goes by (core clipName): read clean, cut at NAME_LINE_CHARS.
+    if (memberCallsign) return clipName(memberCallsign) || null;
+    if (!authorPubkey || authorPubkey === 'SYSTEM') return null;
+    return guestLineName(groupId, authorPubkey);
+}
 
 export const GROUP_THREAD_TYPE = 'group_thread';
 /** What a live chat update is about, beside a plain new message (chat parity, 2026-09-23). */
@@ -353,7 +388,10 @@ export function getGroupThreadMessages(groupId: string, viewer: string, limit = 
         ORDER BY m.timestamp DESC, m.rowid DESC
         LIMIT ? OFFSET ?
     `).all(groupId, fromEpoch, fromEpoch, limit, offset) as any[];
-    return rows.reverse().map(r => ({ ...toThreadMessage(r, groupId, removedMarkerFor(r)), systemType: r.system_type || undefined }) as any);
+    return rows.reverse().map(r => ({
+        ...toThreadMessage({ ...r, author_callsign: groupLineAuthorName(groupId, r.author_pubkey, r.author_callsign) }, groupId, removedMarkerFor(r)),
+        systemType: r.system_type || undefined,
+    }) as any);
 }
 
 /** The chat as one member sees it. Anyone who is not an active member of the group is refused. */
@@ -389,14 +427,17 @@ export interface GroupLineIn {
     metadata?: unknown;
     /** The id the line was sealed under, if not passed beside it. */
     clientId?: string;
-    /** 'image' for a photo line, 'text' (or nothing) for words: the node checks it against `attachment`. */
+    /** 'image' for a photo line, 'voice' for a voice line, 'text' (or nothing) for words: the node checks it against `attachment`. */
     type?: unknown;
     /** A photo line's photo, { data, nonce, mime? }: the JPEG data URI sealed as part 'attachment' (DESIGN-group-chat-photos-fable.md §2.2). */
     attachment?: unknown;
 }
 
-/** A photo line's photo as the node keeps it: never opened, only checked for its sealed form and its size. */
-interface GroupPhotoIn { data: string; nonce: string; mime: string }
+/**
+ * A photo line's photo, or a voice line's part (`voice`), as the node keeps it: never opened, only checked for its sealed
+ * form and its size.
+ */
+interface GroupPhotoIn { data: string; nonce: string; mime: string; voice?: boolean }
 
 export const GROUP_PHOTO_TOO_LARGE = word('This photo is too large to send. Try another one.');
 export const GROUP_PHOTO_LINE_FORM = "A photo line is sent as type 'image' with its sealed photo, and a text line with none.";
@@ -441,6 +482,15 @@ export function assertSealedGroupLine(groupId: string, ciphertext: unknown, nonc
  */
 function sealedGroupPhotoOf(line: GroupLineIn): GroupPhotoIn | null {
     const has = line.attachment !== undefined && line.attachment !== null;
+    // A voice line (engine/voice-lines.ts): type 'voice', its part marked audio/mp4 within the voice cap; and no photo is
+    // marked audio/mp4. Then its part is sealed as a photo is, under the line's own message key.
+    const voiceRefused = voiceLineRefusal(line.type, line.attachment);
+    if (voiceRefused) throw new GroupKeyError(400, voiceRefused.code, voiceRefused.message);
+    if (line.type === VOICE_LINE_TYPE) {
+        const v = line.attachment as { data: string; nonce: string; mime: string };
+        if (!isGroupEncryptedPayload({ ciphertext: v.data, nonce: v.nonce })) throw new GroupKeyError(400, 'not_encrypted', GROUP_CHAT_UPDATE_APP);
+        return { data: v.data, nonce: v.nonce, mime: v.mime, voice: true };
+    }
     if ((line.type ?? (has ? 'image' : 'text')) !== (has ? 'image' : 'text')) throw new GroupKeyError(400, 'photo_line_form', GROUP_PHOTO_LINE_FORM);
     if (!has) return null;
     const a = line.attachment as { data?: unknown; nonce?: unknown; mime?: unknown };
@@ -478,9 +528,12 @@ export function postGroupThreadMessage(
     authorPubkey: string,
     line: GroupLineIn,
     clientId?: string,
+    opts: { guest?: true } = {},
 ): EventThreadMessage {
     const group = loadGroupForThread(groupId);
-    assertCanWriteInGroupChat(groupId, authorPubkey);
+    // A guest from another community (engine/group-guests.ts) is no member here: the caller checked they are in this group's
+    // chat, and their photos and voice count against the guests' own day (GUEST_MEDIA_BYTES_DAY), not a member's budget.
+    if (!opts.guest) assertCanWriteInGroupChat(groupId, authorPubkey);
 
     const declared = metadataObject(line?.metadata);
     assertSealedGroupLineForm(line?.ciphertext, line?.nonce);
@@ -502,24 +555,26 @@ export function postGroupThreadMessage(
         if (existing) {
             if (existing.author_pubkey === authorPubkey && existing.conversation_id === groupId) {
                 const sender = getMember(db, authorPubkey) as any;
-                return toThreadMessage({ ...existing, author_callsign: sender?.callsign, author_avatar: sender?.avatar_url }, groupId, GROUP_THREAD_REMOVED_TEXT);
+                return toThreadMessage({ ...existing, author_callsign: groupLineAuthorName(groupId, authorPubkey, sender?.callsign), author_avatar: sender?.avatar_url }, groupId, GROUP_THREAD_REMOVED_TEXT);
             }
             throw Object.assign(new Error('Message id already exists'), { code: 'ID_CONFLICT' });
         }
     }
     // The day's photo budget and the storage floor: after every refusal of who may write here and the idempotent retry
     // above, before anything is written (as a DM photo, engine/messaging.ts sendMessage).
-    const photoBytes = photo ? incomingPhotoBytes(photo.data) : 0;
-    if (photo) assertMayStorePhotoBytes(authorPubkey, photoBytes);
+    const photoBytes = photo && !opts.guest ? incomingPhotoBytes(photo.data) : 0;
+    if (photo && !opts.guest) assertMayStorePhotoBytes(authorPubkey, photoBytes);
+    // A guest's photo or voice keeps the free-disk floor every photo keeps; their day's bytes are the guests' cap.
+    if (photo && opts.guest) assertDiskFloorSpace();
 
     ensureGroupThread(groupId);
-    addParticipant(groupId, authorPubkey, new Date().toISOString());
+    if (!opts.guest) addParticipant(groupId, authorPubkey, new Date().toISOString());
 
     const mentions = filterDeclaredMentions(groupId, authorPubkey, declared.mentions);
     const msgId = clientId;
     const ciphertext = line.ciphertext;
     const nonce = line.nonce;
-    const type = photo ? 'image' : 'text';
+    const type = photo ? (photo.voice ? VOICE_LINE_TYPE : 'image') : 'text';
     const timestamp = new Date().toISOString();
     // `replyToId` is stored exactly as a DM stores it, so one component draws a quoted reply in either chat.
     const meta: Record<string, unknown> = { epoch, sender: authorPubkey };
@@ -537,15 +592,15 @@ export function postGroupThreadMessage(
             VALUES (?, ?, ?, ?, ?, ?, ?, ?)
         `).run(msgId, groupId, authorPubkey, ciphertext, nonce, type, metadata, timestamp);
         if (photo && cols) {
-            db.prepare('INSERT INTO message_attachments (message_id, data, nonce, mime, storage_key) VALUES (?, ?, ?, ?, ?)')
-                .run(msgId, cols.data, photo.nonce, photo.mime, cols.storage_key);
+            db.prepare('INSERT INTO message_attachments (message_id, data, nonce, mime, storage_key, sha256, bytes) VALUES (?, ?, ?, ?, ?, ?, ?)')
+                .run(msgId, cols.data, photo.nonce, photo.mime, cols.storage_key, cols.sha256, cols.bytes);
         }
     })();
     if (photoBytes > 0) recordStoredPhotoBytes(authorPubkey, photoBytes);
 
     const sender = getMember(db, authorPubkey) as any;
     const msg = toThreadMessage({
-        id: msgId, author_pubkey: authorPubkey, author_callsign: sender?.callsign, author_avatar: sender?.avatar_url,
+        id: msgId, author_pubkey: authorPubkey, author_callsign: groupLineAuthorName(groupId, authorPubkey, sender?.callsign), author_avatar: sender?.avatar_url,
         ciphertext, nonce, type, metadata: metadata ?? undefined, timestamp,
     }, groupId, GROUP_THREAD_REMOVED_TEXT);
 
@@ -553,10 +608,16 @@ export function postGroupThreadMessage(
     // After the answer, never inside it: the push skips anyone who has blocked the author (state-engine.ts
     // dispatchPushNotification), and their badge count's work in the answer would make a line's answer faster when
     // someone in the group has blocked its author, which would tell them (#1403 review).
-    const senderName = sender?.callsign || 'A member';
+    // Named as the line itself is served (groupLineAuthorName): a guest by core's guest line, never by the name on their
+    // card alone. With no name, a guest's push still says "guest", and a member's "A member".
+    const senderName = groupLineAuthorName(groupId, authorPubkey, sender?.callsign)
+        ?? (opts.guest ? nameLine({ kind: 'guest', name: authorPubkey.slice(0, 8) }) : 'A member');
     setImmediate(() => {
         try { pushGroupMessage(cb, group, authorPubkey, senderName, mentions); }
         catch (e: any) { console.warn('[Push] A group line push failed:', e?.message ?? e); }
+        // To each community with guests in this chat, one request each (engine/group-guests.ts).
+        try { fanOutGroupLine(groupId, msgId, authorPubkey); }
+        catch (e: any) { console.warn('[Guests] A group line could not be sent to its guests:', e?.message ?? e); }
     });
     return msg;
 }
@@ -667,7 +728,7 @@ export function removedMarkerFor(row: { author_pubkey?: string | null; metadata?
 export function groupChatMessageOf(row: any, groupId: string): EventThreadMessage {
     const author = getMember(db, row.author_pubkey) as any;
     return toThreadMessage(
-        { ...row, author_callsign: author?.callsign, author_avatar: author?.avatar_url },
+        { ...row, author_callsign: groupLineAuthorName(groupId, row.author_pubkey, author?.callsign), author_avatar: author?.avatar_url },
         groupId,
         removedMarkerFor(row),
     );
@@ -682,6 +743,9 @@ export function broadcastGroupChatUpdate(cb: MessagingCallbacks, groupId: string
     if (!row) return null;
     const msg = groupChatMessageOf(row, groupId);
     broadcastToChat(cb, groupId, msg, action);
+    // To each community with guests in this chat, as members hear it (engine/group-guests.ts): one request each.
+    try { fanOutGroupLineChange(groupId, messageId); }
+    catch (e: any) { console.warn('[Guests] A changed group line could not be sent to its guests:', e?.message ?? e); }
     return msg;
 }
 

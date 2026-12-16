@@ -2,12 +2,8 @@ import { describe, expect, it } from 'vitest';
 import {
     FRESH_PROOF_WORDS,
     FreshProofRequiredError,
-    SECOND_FACTOR_ASK,
-    SecondFactorRequiredError,
     freshProofRefusal,
     freshProofRefusalOf,
-    isSecondFactorAsk,
-    isSecondFactorAskOf,
     proofField,
     proofHeader,
     refusalOf,
@@ -23,34 +19,15 @@ describe('fresh-proof lib module', () => {
             expect(freshProofRefusal(200, { ok: true })).toBeNull();
         });
 
-        it('returns null when 401 is checkAdminAuth second-factor ask', () => {
-            expect(
-                freshProofRefusal(401, {
-                    totpRequired: true,
-                    error: SECOND_FACTOR_ASK,
-                })
-            ).toBeNull();
+        it('reads no typed-code ask: the server never sends totpRequired, so a 401 that carries it is no refusal', () => {
+            expect(freshProofRefusal(401, { totpRequired: true, error: 'Invalid authenticator code' })).toBeNull();
+            expect(freshProofRefusal(401, { totpRequired: true })).toBeNull();
+            expect(freshProofRefusal(403, { totpRequired: true, error: 'Owners only' })).toBeNull();
         });
 
-        it('returns code refusal for 401 totpRequired with standard error message', () => {
-            const refusal = freshProofRefusal(401, {
-                totpRequired: true,
-                error: 'Invalid authenticator code',
-            });
-            expect(refusal).toEqual({
-                kind: 'code',
-                error: 'Invalid authenticator code',
-            });
-        });
-
-        it('returns code refusal with empty string when error is not a string', () => {
-            const refusal = freshProofRefusal(401, {
-                totpRequired: true,
-            });
-            expect(refusal).toEqual({
-                kind: 'code',
-                error: '',
-            });
+        it('keeps the error as an empty string when the answer carries none', () => {
+            expect(freshProofRefusal(403, { code: 'step_up_required' })).toEqual({ kind: 'step-up', error: '' });
+            expect(freshProofRefusal(403, { code: 'phone_required' })).toEqual({ kind: 'phone', error: '' });
         });
 
         it('returns phone refusal for 403 phone_required or phoneRequired flag', () => {
@@ -87,16 +64,14 @@ describe('fresh-proof lib module', () => {
             });
         });
 
-        it('returns needs-2fa refusal for 403 fresh_proof_needs_2fa', () => {
+        it('no longer knows the needs-2fa refusal: the server has no 2FA to turn on', () => {
             expect(
                 freshProofRefusal(403, {
                     code: 'fresh_proof_needs_2fa',
                     error: 'Enable 2FA first',
                 })
-            ).toEqual({
-                kind: 'needs-2fa',
-                error: 'Enable 2FA first',
-            });
+            ).toBeNull();
+            expect('needs2fa' in FRESH_PROOF_WORDS).toBe(false);
         });
     });
 
@@ -111,60 +86,29 @@ describe('fresh-proof lib module', () => {
             expect(await freshProofRefusalOf(res)).toBeNull();
         });
 
-        it('returns refusal for 401 refusal response', async () => {
+        it('returns the refusal in a 403 response', async () => {
+            const res = new Response(
+                JSON.stringify({ code: 'step_up_required', error: 'Press Manage on your phone again' }),
+                { status: 403 }
+            );
+            expect(await freshProofRefusalOf(res)).toEqual({
+                kind: 'step-up',
+                error: 'Press Manage on your phone again',
+            });
+            // Read from a clone: the caller can still read the body.
+            expect(await res.json()).toMatchObject({ code: 'step_up_required' });
+        });
+
+        it('returns null for a 401 that carries the old totpRequired: it is no refusal any more', async () => {
             const res = new Response(
                 JSON.stringify({ totpRequired: true, error: 'Code needed' }),
                 { status: 401 }
             );
-            expect(await freshProofRefusalOf(res)).toEqual({
-                kind: 'code',
-                error: 'Code needed',
-            });
-        });
-    });
-
-    describe('isSecondFactorAskOf and isSecondFactorAsk', () => {
-        it('isSecondFactorAskOf identifies 401 second-factor response', async () => {
-            const match = new Response(
-                JSON.stringify({ totpRequired: true, error: SECOND_FACTOR_ASK }),
-                { status: 401 }
-            );
-            const nonMatch = new Response(
-                JSON.stringify({ totpRequired: true, error: 'Other code error' }),
-                { status: 401 }
-            );
-            const badStatus = new Response(
-                JSON.stringify({ totpRequired: true, error: SECOND_FACTOR_ASK }),
-                { status: 403 }
-            );
-
-            expect(await isSecondFactorAskOf(match)).toBe(true);
-            expect(await isSecondFactorAskOf(nonMatch)).toBe(false);
-            expect(await isSecondFactorAskOf(badStatus)).toBe(false);
-        });
-
-        it('isSecondFactorAskOf returns false when response JSON parsing fails', async () => {
-            const badJson = new Response('not-json', { status: 401 });
-            expect(await isSecondFactorAskOf(badJson)).toBe(false);
-        });
-
-        it('isSecondFactorAsk identifies SecondFactorRequiredError instances', () => {
-            expect(isSecondFactorAsk(new SecondFactorRequiredError())).toBe(true);
-            expect(isSecondFactorAsk(new Error('Other'))).toBe(false);
-            expect(isSecondFactorAsk(null)).toBe(false);
+            expect(await freshProofRefusalOf(res)).toBeNull();
         });
     });
 
     describe('throwIfFreshProof', () => {
-        it('throws SecondFactorRequiredError when second factor ask is present', () => {
-            expect(() =>
-                throwIfFreshProof(401, {
-                    totpRequired: true,
-                    error: SECOND_FACTOR_ASK,
-                })
-            ).toThrow(SecondFactorRequiredError);
-        });
-
         it('throws FreshProofRequiredError with refusal when fresh proof is required', () => {
             try {
                 throwIfFreshProof(403, {
@@ -186,6 +130,8 @@ describe('fresh-proof lib module', () => {
 
         it('does not throw when response body is not a fresh proof refusal', () => {
             expect(() => throwIfFreshProof(200, { ok: true })).not.toThrow();
+            // The needs-2fa refusal is gone with the server's 2FA: it is an ordinary answer now.
+            expect(() => throwIfFreshProof(403, { code: 'fresh_proof_needs_2fa', error: 'Enable 2FA first' })).not.toThrow();
         });
     });
 
@@ -204,13 +150,13 @@ describe('fresh-proof lib module', () => {
         it('extracts refusal from custom object carrying refusal property', () => {
             const customErr = {
                 refusal: {
-                    kind: 'code',
-                    error: 'Code required',
+                    kind: 'phone',
+                    error: 'Use your phone',
                 },
             };
             expect(refusalOf(customErr)).toEqual({
-                kind: 'code',
-                error: 'Code required',
+                kind: 'phone',
+                error: 'Use your phone',
             });
         });
 
@@ -222,6 +168,9 @@ describe('fresh-proof lib module', () => {
                     refusal: { kind: 'unknown-kind', error: 'Test' },
                 })
             ).toBeNull();
+            // The needs-2fa kind was removed with the server's 2FA, and the typed-code kind with the code box.
+            expect(refusalOf({ refusal: { kind: 'needs-2fa', error: 'Test' } })).toBeNull();
+            expect(refusalOf({ refusal: { kind: 'code', error: 'Code required' } })).toBeNull();
         });
     });
 
@@ -264,9 +213,14 @@ describe('fresh-proof lib module', () => {
 
     describe('FRESH_PROOF_WORDS', () => {
         it('contains expected word keys', () => {
-            expect(FRESH_PROOF_WORDS.codeLabel).toBe('Current code');
-            expect(FRESH_PROOF_WORDS.confirm).toBe('Confirm');
             expect(FRESH_PROOF_WORDS.cancel).toBe('Cancel');
+            expect(FRESH_PROOF_WORDS.stepUp).toBe('Press Manage on your phone again, then make this change within 90 seconds.');
+            expect(FRESH_PROOF_WORDS.phone).toBe('Do this from your phone: open BeanPool, press Manage, then make this change there.');
+        });
+
+        it('has no word for a typed code: no authenticator app, no current code, no Confirm', () => {
+            expect(Object.keys(FRESH_PROOF_WORDS).sort()).toEqual(['cancel', 'phone', 'stepUp']);
+            expect(JSON.stringify(Object.values(FRESH_PROOF_WORDS))).not.toMatch(/authenticator|current code|backup code/i);
         });
     });
 });

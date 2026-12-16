@@ -11,6 +11,8 @@ vi.mock('../../lib/node-client', async (importOriginal) => {
     return {
         ...actual,
         pruneInviteBranch: vi.fn().mockResolvedValue({ ok: true }),
+        // The prune's figures come from the node, for the whole branch (PruneBranchModal); answered in beforeEach.
+        fetchBranchPruneFigures: vi.fn(),
     };
 });
 
@@ -19,11 +21,13 @@ describe('AncestryTreePanel Component (Bucket 2 Item 7)', () => {
         id: 'test-node-id',
         name: 'Test Node',
         url: 'https://test-node.local',
-        adminPassword: 'test-admin-secret',
+        automationToken: 'test-admin-secret',
     };
 
     beforeEach(() => {
         vi.restoreAllMocks();
+        // The prune dialog reads the branch's figures from the node before Confirm opens (PruneBranchModal).
+        vi.mocked(nodeClient.fetchBranchPruneFigures).mockResolvedValue({ members: 3, badDebt_c: 0, surplus_c: 0, net_c: 0 });
     });
 
     const realPayload = {
@@ -32,24 +36,22 @@ describe('AncestryTreePanel Component (Bucket 2 Item 7)', () => {
                 publicKey: 'pk_alice_genesis_0000000000',
                 callsign: 'Alice',
                 invitedBy: 'genesis',
-                earnedCredit: 1400,
-                canVouch: true,
+                // Whole hundredths of a Bean, as the node sends earnedCredit (engine members.ts earned_credit_c).
+                earnedCredit: 140000,
                 standing: 'GOOD',
             },
             {
                 publicKey: 'pk_bob_level1_000000000000',
                 callsign: 'Bob',
                 invitedBy: 'pk_alice_genesis_0000000000',
-                earnedCredit: 600,
-                canVouch: false,
+                earnedCredit: 60000,
                 standing: 'GOOD',
             },
             {
                 publicKey: 'pk_charlie_level2_0000000000',
                 callsign: 'Charlie',
                 invitedBy: 'pk_bob_level1_000000000000',
-                earnedCredit: 200,
-                canVouch: false,
+                earnedCredit: 20000,
                 standing: 'FROZEN',
             },
         ],
@@ -82,7 +84,7 @@ describe('AncestryTreePanel Component (Bucket 2 Item 7)', () => {
             pk_bob_level1_000000000000: { posts: 2, messages: 4 },
             pk_charlie_level2_0000000000: { posts: 1, messages: 1 },
         },
-        tradeTotals: { deals: 4, volume: 200, cancelled: 1 },
+        tradeTotals: { deals: 4, volume: 20050, cancelled: 1 },
         accounts: [
             { publicKey: 'pk_alice_genesis_0000000000', balance: 100 },
             { publicKey: 'pk_bob_level1_000000000000', balance: 50 },
@@ -118,7 +120,8 @@ describe('AncestryTreePanel Component (Bucket 2 Item 7)', () => {
         expect(screen.getByText(/⛰️ Elder/i)).toBeInTheDocument();
         expect(screen.getByText(/🏛️ Steward/i)).toBeInTheDocument();
         expect(screen.getByText(/🏠 Resident/i)).toBeInTheDocument();
-        expect(screen.getByText('🤝 Voucher')).toBeInTheDocument();
+        // The reset (R0): no voucher mark and no voucher filter; vouchers come back from the names list (V5).
+        expect(screen.queryByText(/voucher/i)).toBeNull();
         expect(screen.getByText(/🚩 1/i)).toBeInTheDocument(); // Charlie report
 
         // Toggle Stats on Bob
@@ -141,12 +144,13 @@ describe('AncestryTreePanel Component (Bucket 2 Item 7)', () => {
         // The community's trade totals, once
         const totals = document.getElementById('community-trade-totals')!;
         expect(totals).toHaveTextContent('Deals: 4');
-        expect(totals).toHaveTextContent('Volume: 200 Beans');
+        // The volume is whole hundredths (getTradeTotals sums amount_c): 20050 is 200.50 Beans.
+        expect(totals).toHaveTextContent('Volume: 200.50 Beans');
         expect(totals).toHaveTextContent('Cancelled: 1');
 
-        // Test Filter: 🤝 Vouchers
-        const voucherFilterBtn = screen.getByRole('button', { name: /🤝 Vouchers/i });
-        await userEvent.click(voucherFilterBtn);
+        // Test Filter: ⏸️ Frozen (Charlie)
+        const frozenFilterBtn = screen.getByRole('button', { name: /⏸️ Frozen/i });
+        await userEvent.click(frozenFilterBtn);
         expect(screen.getByText(/Showing 1 of 3 members/i)).toBeInTheDocument();
 
         // Reset Filter: All
@@ -225,7 +229,6 @@ describe('AncestryTreePanel Component (Bucket 2 Item 7)', () => {
                     callsign: null,
                     invitedBy: { nested: 'obj' },
                     earnedCredit: 'thousand',
-                    canVouch: 'sure',
                 },
                 null,
                 'invalid-member-entry',
@@ -413,8 +416,7 @@ describe('AncestryTreePanel Component (Bucket 2 Item 7)', () => {
             expect(nodeClient.pruneInviteBranch).toHaveBeenCalledWith(
                 mockNode.url,
                 'pk_alice_genesis_0000000000',
-                mockNode.adminPassword,
-                undefined
+                mockNode.automationToken
             );
         });
 
@@ -431,9 +433,9 @@ describe('AncestryTreePanel Component (Bucket 2 Item 7)', () => {
             />
         );
 
-        // Turn on a filter
-        const voucherFilterBtn = screen.getByRole('button', { name: /🤝 Vouchers/i });
-        await userEvent.click(voucherFilterBtn);
+        // Turn on a filter: Frozen matches Charlie, so Alice's branch shows as the way to him
+        const frozenFilterBtn = screen.getByRole('button', { name: /⏸️ Frozen/i });
+        await userEvent.click(frozenFilterBtn);
 
         // Find disclosure button for Alice (has children)
         const aliceBtn = screen.getByRole('button', { name: /Collapse Alice branch/i });

@@ -19,7 +19,9 @@
  * is at least 48dp tall and every row wraps at 320dp and 1.3× text.
  */
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { View, Text, StyleSheet, TextInput, Pressable, ActivityIndicator, Alert, Switch, Modal, Share, ScrollView } from 'react-native';
+import { View, Text, StyleSheet, TextInput, Pressable, ActivityIndicator, Switch, Modal, Share, ScrollView } from 'react-native';
+import { LightBarModal } from '../components/LightBarModal';
+import { Alert } from '../utils/keyboard-alert';
 import { KeyboardAwareScrollView } from 'react-native-keyboard-controller';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { router, useFocusEffect, useLocalSearchParams, ErrorBoundary } from 'expo-router';
@@ -33,23 +35,28 @@ import { anchorUrl as getAnchorUrl } from '../utils/node-post';
 import { getAllCommunityMembers, createDecision } from '../utils/db';
 import { namesListStyleSpec } from '../utils/names-list-style';
 import {
-    exceptionRows, departedRows, healthLogSections, readHealthTotals, totalsRows, notOnThisNode, exceptionsFailureText, HEALTH_COPY, type HealthExceptionsBody, type HealthLogSection, type HealthTotals,
+    exceptionRows, departedRows, healthLogSections, readHealthTotals, readWaitingLines, totalsRows, notOnThisNode, exceptionsFailureText, HEALTH_COPY, type HealthExceptionsBody, type HealthLogSection, type HealthTotals,
 } from '../utils/community-health';
 import {
     NAMES_COPY as COPY, DEVICE_NAMES_STORE as STORE, openNamesList, fetchNamesList, fetchNamesLog, fetchHealthExceptions, fetchHealthLog, fetchHealthSummary, checkEachOther, removeOldKeyAndOpen, unkeptRemovalsOf,
     putHistoryBack, makeKeyOnThisPhone, followServerHistory, startAfreshOnThisPhone, COPY_REFUSED_CODES, sendKeysAgain, myKeyCheck, openEntries, filterEntries, saveNamesEntry,
     deleteNamesEntry, confirmableMembers, confirmationLimit, confirmMember, secondConfirmation, revokeConfirmation, confirmationLine, confirmationActions,
     logLineText, namesListHtml, setNamesSettings, planWords, newEntryId, listKeyOf, pendingRemovals, followRemovesAny,
-    inviteForNamesEntry, readBoundInvites, firstSentence,
-    type NamesOpened, type OpenedEntry, type NamesLogLine, type CommunityMember, type NamesAdminRow,
+    inviteForNamesEntry, revokeEntryInvite, readBoundInvites, firstSentence, makeNamesVoucher, fetchVouchers,
+    type NamesOpened, type OpenedEntry, type NamesLogLine, type CommunityMember, type NamesAdminRow, type VouchersBlockBody,
 } from '../utils/names-list';
-import { inviteThisPerson, invitesForEntry, boundInviteLine, inviteLink, type BoundInvite } from '../utils/names-invite';
+import { VoucherCard } from '../components/VoucherCard';
+import {
+    canMakeVoucher, ownerOnlyVoucherTargets, voucherCallsignFor, roleVouchersWithoutEntry, filterRoleVouchers, nearestBudgetLevel, budgetLevelUp, budgetLevelDown,
+    passedOnAmountOf,
+} from '../utils/voucher-rules';
+import { inviteThisPerson, invitesForEntry, boundInviteLine, inviteLink, showsBoundInviteLine, type BoundInvite } from '../utils/names-invite';
 import { makeOfflineTicket } from '../utils/member-statements';
 import {
-    DEBT_COPY, fetchNamesDebts, workOffDebt, settleDebt, debtsOfEntry, openDebtOf, debtLine, openDebtForName, leftOf, beans, type NamesDebt,
+    DEBT_COPY, fetchNamesDebts, workOffDebt, settleDebt, debtsOfEntry, openDebtOf, debtLine, openDebtForName, leftOf, debtBeans, type NamesDebt,
 } from '../utils/names-debts';
 import { keyLineWords } from '../components/key-lines';
-import { formatNumber, t, tn } from '@beanpool/core';
+import { beans, formatHundredths, formatNumber, inviteOutLine, inviteRevokeAsk, inviteRevokeWords, ownerMakesAdminVoucherWords, ruleStartsLine, t, tn, waitingLineSentences, type WaitingLines } from '@beanpool/core';
 import { signedRequestWords } from '../components/signed-request-lines';
 
 /**
@@ -61,11 +68,12 @@ function say(text: string): string {
     return text.split('\n\n').map(keyLineWords).join('\n\n');
 }
 
-/** names-debts.ts beans() in the member's language: "12 Beans", "12.50 Beans" (one English form, as beans() writes it). */
-function beansWords(n: number): string {
-    const cents = Math.round(n * 100);
-    const amount = cents % 100 === 0 ? formatNumber(cents / 100) : formatNumber(cents / 100, 2);
-    return tn(cents / 100, '{n} Beans', '{n} Beans', { n: amount });
+/**
+ * names-debts.ts debtBeans() in the member's language: "12 Beans", "12.50 Beans", from whole hundredths of a Bean
+ * (formatHundredths; one English form, as debtBeans() writes it). Anything but whole hundredths reads "—".
+ */
+function beansWords(c: number): string {
+    return tn(c / 100, '{n} Beans', '{n} Beans', { n: formatHundredths(c) });
 }
 
 export { ErrorBoundary };
@@ -73,20 +81,23 @@ export { ErrorBoundary };
 /** The admin picked to check, or null for "check an admin" with nobody picked (a reinstalled phone, say). */
 type Picked = { pubkey: string; callsign: string } | null;
 /** `addId`: a new entry's id, chosen when its form opens and kept until the add is confirmed (a Save after a lost answer is the same add). */
+/** `confirmFor`: the one-step add-and-confirm from a member's profile (invites-vouching I4): the entry is added, then this member is confirmed against it. */
 /** `workOff`: the pick confirms the member to work this open debt off (POST /api/names/debts/:id/work-off). */
-type Mode = { kind: 'list' } | { kind: 'edit'; entry: OpenedEntry | null; addId?: string } | { kind: 'pick'; entry: OpenedEntry; workOff?: NamesDebt } | { kind: 'check'; picked: Picked }
+type Mode = { kind: 'list' } | { kind: 'edit'; entry: OpenedEntry | null; addId?: string; confirmFor?: { publicKey: string; callsign: string } } | { kind: 'pick'; entry: OpenedEntry; workOff?: NamesDebt } | { kind: 'check'; picked: Picked }
     // Settling an entry's open debt with the payment the member made for it (#1597): its reference, typed or pasted.
     | { kind: 'settle'; entry: OpenedEntry; debt: NamesDebt }
     // Community health's exceptions (slice 6): opened by a tap, each opening logged; names overlaid from this list.
     // The totals (any community) and the two access-log lists: looks at a balance, looks at trades and alerts (#1608).
     // `totalsMissing`: why there are no totals (a node from before #1599 needs an update; otherwise "just now").
-    | { kind: 'health'; body: HealthExceptionsBody | null; totals: HealthTotals | null; totalsMissing: string; logs: { balance: HealthLogSection; trades: HealthLogSection }; refused: string | null };
+    | { kind: 'health'; body: HealthExceptionsBody | null; waiting: WaitingLines | null; totals: HealthTotals | null; totalsMissing: string; logs: { balance: HealthLogSection; trades: HealthLogSection }; refused: string | null }
+    // Making a confirmed entry a voucher (§10): budget from 100 to 2,000, prefilled with community setting (1,000).
+    | { kind: 'make_voucher'; entry: OpenedEntry; memberPubkey: string; callsign: string };
 
 export default function NamesListScreen() {
     const { theme, colors } = useTheme();
     const styles = useStyles(({ colors }) => StyleSheet.create(namesListStyleSpec(colors)));
     const { identity } = useIdentity();
-    const params = useLocalSearchParams<{ community?: string }>();
+    const params = useLocalSearchParams<{ community?: string; act?: string; forMember?: string; forCallsign?: string }>();
     const communityName = typeof params.community === 'string' && params.community.trim() ? params.community.trim() : 'This community';
 
     const [anchor, setAnchor] = useState<string | null>(null);
@@ -108,6 +119,13 @@ export default function NamesListScreen() {
     const [copyRefused, setCopyRefused] = useState(false);
     const [notice, setNotice] = useState<string | null>(null);
     const [mode, setMode] = useState<Mode>({ kind: 'list' });
+    const [filter, setFilter] = useState<'all' | 'vouchers'>('all');
+    const [selectedVoucherPubkey, setSelectedVoucherPubkey] = useState<string | null>(null);
+    const [makeVoucherAmount, setMakeVoucherAmount] = useState(() => nearestBudgetLevel(null));
+    // The vouchers block, as the node answers GET /api/names/vouchers: it answers only owners and credit-committee admins,
+    // so having it IS being on the committee (null: refused, or not asked yet). Kept apart from `opened`, which the list's
+    // own actions replace, so a save never drops it.
+    const [voucherBlock, setVoucherBlock] = useState<VouchersBlockBody | null>(null);
     const [query, setQuery] = useState('');
     const [memberQuery, setMemberQuery] = useState('');
     const [name, setName] = useState('');
@@ -118,6 +136,8 @@ export default function NamesListScreen() {
     const [scanning, setScanning] = useState(false);
     // Invites bound to entries (community modes slice 3): the node's list, and the one just made, shown as a QR code.
     const [boundInvites, setBoundInvites] = useState<BoundInvite[]>([]);
+    /** This admin's own unused codes by entry id (GET /api/invite/mine, theirs alone), for Share again on an entry's line (I2). */
+    const [myEntryCodes, setMyEntryCodes] = useState<ReadonlyMap<string, string>>(new Map());
     const [invited, setInvited] = useState<{ name: string; code: string; offline: boolean } | null>(null);
     const [showMyKey, setShowMyKey] = useState(false);
     /** The opening paragraph: its first sentence, the rest behind More (the rehearsal's 320dp finding). */
@@ -174,7 +194,9 @@ export default function NamesListScreen() {
             const url = await getAnchorUrl();
             if (!url) { setError(t('This phone isn’t connected to a community.')); return; }
             setAnchor(url);
-            await take(url, await openNamesList(url, identity, STORE));
+            const [result, block] = await Promise.all([openNamesList(url, identity, STORE), fetchVouchers(url, identity)]);
+            setVoucherBlock(block.ok ? block.value : null);
+            await take(url, result);
         } finally {
             loadingRef.current = false;
             setLoading(false);
@@ -187,8 +209,20 @@ export default function NamesListScreen() {
     const state = opened?.state ?? null;
     const plan = opened?.plan ?? null;
     const list = opened?.list ?? null;
-    const entries = useMemo(() => (opened?.list ? openEntries(opened.list, opened) : []), [opened]);
+    const vouchers = voucherBlock?.vouchers ?? null;
+    const entries = useMemo(() => (opened?.list ? openEntries(opened.list, opened, vouchers) : []), [opened, vouchers]);
     const shown = useMemo(() => filterEntries(entries, query), [entries, query]);
+    const isCommittee = voucherBlock !== null;
+    const amOwner = !!state?.admins.some((a) => a.pubkey === identity?.publicKey && a.role === 'owner');
+    // Only an owner makes an admin a voucher (I5): to anyone else no admin's entry offers Make a voucher, as the profile's button doesn't.
+    const ownerOnlyTargets = useMemo(() => ownerOnlyVoucherTargets(state?.admins, amOwner), [state, amOwner]);
+    const filteredRoleVouchers = useMemo(() => filterRoleVouchers(roleVouchersWithoutEntry(vouchers, entries), query), [vouchers, entries, query]);
+    const filteredShown = useMemo(() => {
+        if (filter === 'vouchers') {
+            return shown.filter((e) => !!e.voucher);
+        }
+        return shown;
+    }, [shown, filter]);
     const callsignOf = useMemo(() => {
         const m = new Map<string, string>();
         for (const x of members) m.set(x.publicKey, x.callsign);
@@ -212,8 +246,12 @@ export default function NamesListScreen() {
 
     // ── the key: each of these asks first ──────────────────────────────────────────────────────
 
-    const ask = (title: string, message: string, confirm: string, onConfirm: () => void, destructive = true) => {
-        Alert.alert(say(title), say(message), [
+    const ask = (title: string, message: string, confirm: string, onConfirm: () => void, destructive = true) =>
+        askUnder(say(title), message, confirm, onConfirm, destructive);
+
+    /** ask(), under a title already in the member's language. */
+    const askUnder = (title: string, message: string, confirm: string, onConfirm: () => void, destructive = true) => {
+        Alert.alert(title, say(message), [
             { text: t('Cancel'), style: 'cancel' },
             { text: say(confirm), style: destructive ? 'destructive' : 'default', onPress: onConfirm },
         ]);
@@ -235,7 +273,9 @@ export default function NamesListScreen() {
     /** A Remove that couldn't be kept stops with its words, and isn't opened as if it had been (round 16, :186). */
     const removeKey = (admin: Pick<NamesAdminRow, 'pubkey' | 'callsign'>) => {
         if (!identity || !anchor) return;
-        ask(COPY.removeKeyTitle(admin.callsign), COPY.removeKey(admin.callsign), COPY.removeKeyButton(admin.callsign), () => {
+        // The title names no one: Android cuts a title at two lines, and a callsign can be any length (#3284,
+        // utils/__tests__/alert-words-in-message.test.ts). The message opens with the same question, name and all.
+        askUnder(t('Remove'), COPY.removeKey(admin.callsign), COPY.removeKeyButton(admin.callsign), () => {
             void run((url) => removeOldKeyAndOpen(url, identity, STORE, admin));
         });
     };
@@ -318,6 +358,49 @@ export default function NamesListScreen() {
         setMode({ kind: 'edit', entry, addId: entry ? undefined : newEntryId() });
     };
 
+    // Arriving from a member's profile (invites-vouching I4, DESIGN §3 ask 2): `act=add` opens the one-step add-and-confirm form
+    // with the name prefilled with their callsign; `act=make` opens Make a voucher for their confirmed entry. Once, when the
+    // list is open: a phone that can't open it (no key yet) shows the list's own guidance, as always.
+    const arrived = useRef('');
+    useEffect(() => {
+        const member = typeof params.forMember === 'string' ? params.forMember : '';
+        // Once per arrival: the same screen opened again for another member (or another act) is a new arrival.
+        const arrival = `${params.act}:${member}`;
+        if (arrived.current === arrival || !opened || !list || loading) return;
+        if ((params.act !== 'add' && params.act !== 'make') || !/^[0-9a-f]{64}$/.test(member)) return;
+        arrived.current = arrival;
+        const forCallsign = typeof params.forCallsign === 'string' ? params.forCallsign : '';
+        // The profile's button can be a step behind (the node's state moved on: this phone just added them, or another admin did).
+        // A member already holding a live confirmation is never added a second time (the node refuses the second confirmation,
+        // 409 already_confirmed, and the entry sealed for it would stay behind), and a Make that cannot open says why.
+        const mine = entries.find((x) => x.confirmation?.memberPubkey === member);
+        if (params.act === 'add' && mine?.confirmation) {
+            const who = mine.confirmation.callsign || forCallsign;
+            setNotice(mine.text?.name ? t('@{member} is confirmed against {name}.', { member: who, name: mine.text.name })
+                : t('@{member} is confirmed against the entry.', { member: who }));
+            return;
+        }
+        if (params.act === 'add') {
+            setName(forCallsign);
+            setNote('');
+            setFormError(null);
+            setMode({ kind: 'edit', entry: null, addId: newEntryId(), confirmFor: { publicKey: member, callsign: forCallsign } });
+            return;
+        }
+        if (mine?.confirmation && canMakeVoucher(mine, isCommittee, identity?.publicKey, ownerOnlyTargets)) {
+            setMakeVoucherAmount(nearestBudgetLevel(voucherBlock?.settings?.voucherBudget));
+            setMode({ kind: 'make_voucher', entry: mine, memberPubkey: member, callsign: voucherCallsignFor(mine, callsignOf) || forCallsign });
+        } else if (mine?.voucher) {
+            setNotice(t('@{member} is a voucher already.', { member: forCallsign || mine.confirmation?.callsign || '' }));
+        } else if (!isCommittee) {
+            setError(t('Only an owner or an admin on the credit committee makes vouchers and sets their budgets.'));
+        } else if (mine?.confirmation && ownerOnlyTargets.has(mine.confirmation.memberPubkey)) {
+            setNotice(ownerMakesAdminVoucherWords());
+        } else {
+            setNotice(t('@{member} isn’t confirmed on this list yet, so there is no voucher to make.', { member: forCallsign }));
+        }
+    }, [opened, list, loading, entries, isCommittee, identity?.publicKey, ownerOnlyTargets, voucherBlock, callsignOf, params.act, params.forMember, params.forCallsign]);
+
     /** The matching-name warning (#1597): a name typed here that is on another entry with an open debt is said first. */
     const saveChecked = () => {
         if (mode.kind !== 'edit') return;
@@ -359,7 +442,23 @@ export default function NamesListScreen() {
                 }],
             },
         });
+        const confirmFor = mode.confirmFor;
         setMode({ kind: 'list' });
+        // The one-step add-and-confirm (I4): the entry is on the list; now confirm this member against it. A refusal leaves the
+        // entry added and says why, so nothing is half-done in silence.
+        if (confirmFor) await confirmNewEntry(sent.value.id, confirmFor, name);
+    };
+
+    const confirmNewEntry = async (entryId: string, who: { publicKey: string; callsign: string }, typedName: string) => {
+        if (!anchor || !identity) return;
+        if (!begin()) return;
+        const done = await confirmMember(anchor, identity, who.publicKey, entryId);
+        if (done.ok) await afterConfirmation();
+        finish();
+        if (!done.ok) { setError(done.message); return; }
+        setNotice(done.value.status === 'awaiting_second'
+            ? t('@{member} is confirmed by you and waits for a second admin.', { member: who.callsign })
+            : t('@{member} is confirmed against {name}.', { member: who.callsign, name: typedName.trim() }));
     };
 
     const remove = (entry: OpenedEntry) => {
@@ -407,6 +506,16 @@ export default function NamesListScreen() {
         if (!anchor || !identity) return;
         const r = await readBoundInvites(anchor, identity);
         if (r.ok) setBoundInvites(r.value.invites);
+        // The bound invites name no code, not even to their maker; the maker's own list does (Share again, I2).
+        try {
+            const res = await fetch(`${anchor}/api/invite/mine/${identity.publicKey}`);
+            const body = res.ok ? await res.json() : null;
+            const mine = new Map<string, string>();
+            for (const i of (body?.invites ?? []) as { code: string; usedBy?: string | null; namesEntryId?: string | null }[]) {
+                if (i.namesEntryId && !i.usedBy) mine.set(i.namesEntryId, i.code);
+            }
+            setMyEntryCodes(mine);
+        } catch { /* Share again waits for the next read */ }
     }, [anchor, identity]);
     useEffect(() => { if (opened) refreshBoundInvites(); }, [opened, refreshBoundInvites]);
 
@@ -457,8 +566,8 @@ export default function NamesListScreen() {
             try {
                 await createDecision({
                     authorPubkey: identity.publicKey, touches: 'pool', effect: 'forgive_debt', subject: debt.id,
-                    title: `Forgive a debt of ${beans(leftOf(debt))}`,
-                    description: `A member who left owed the Commons ${beans(debt.amount)}${debt.repaid > 0 ? `, and ${beans(debt.repaid)} of it was repaid` : ''}. `
+                    title: `Forgive a debt of ${debtBeans(leftOf(debt))}`,
+                    description: `A member who left owed the Commons ${debtBeans(debt.amount_c)}${debt.repaid_c > 0 ? `, and ${debtBeans(debt.repaid_c)} of it was repaid` : ''}. `
                         + 'Forgiving it moves no Beans: the Commons took the debt when they left. The record stays, marked forgiven.',
                 });
                 setNotice(t('The Decision is open: the community votes on forgiving the debt.'));
@@ -484,6 +593,24 @@ export default function NamesListScreen() {
         if (!made.ok) { setError(made.message); return; }
         setInvited({ name: entry.text?.name ?? 'this person', code: made.code, offline: made.offline });
         if (!made.offline) refreshBoundInvites();
+    };
+
+    /** Revoke the invite out for this entry (I2): its maker or an owner, asked first with the design's words. */
+    const revokeOut = (entry: OpenedEntry) => {
+        if (!anchor || !identity) return;
+        const words = inviteRevokeAsk({ namesEntryId: entry.id }, entry.text?.name);
+        Alert.alert(words.title, words.body, [
+            { text: inviteRevokeWords.cancel(), style: 'cancel' },
+            {
+                text: inviteRevokeWords.revoke(), style: 'destructive', onPress: async () => {
+                    if (!begin()) return;
+                    const done = await revokeEntryInvite(anchor, identity, entry.id);
+                    finish();
+                    if (!done.ok) { setError(done.message); return; }
+                    await refreshBoundInvites();
+                },
+            },
+        ]);
     };
 
     const second = async (entry: OpenedEntry) => {
@@ -525,7 +652,7 @@ export default function NamesListScreen() {
                         // Fetched for the export, so the node logs it as one: the PDF is made from this answer.
                         const fresh = await fetchNamesList(anchor, identity, true);
                         if (!fresh.ok) { setError(fresh.message); return; }
-                        const html = namesListHtml({ communityName, exportedBy: `@${identity.callsign}`, at: new Date(), entries: openEntries(fresh.value, opened) });
+                        const html = namesListHtml({ communityName, exportedBy: `@${identity.callsign}`, at: new Date(), entries: openEntries(fresh.value, opened, vouchers) });
                         // Required here, not at the top: a phone built before expo-print fails this export alone, and says so below.
                         const Print = require('expo-print') as typeof import('expo-print');
                         const Sharing = require('expo-sharing') as typeof import('expo-sharing');
@@ -560,6 +687,7 @@ export default function NamesListScreen() {
         setMode({
             kind: 'health',
             body: ex.ok ? ex.value : null,
+            waiting: summary.ok ? readWaitingLines(summary.value) : null,
             totals: summary.ok ? readHealthTotals(summary.value) : null,
             totalsMissing: notOnThisNode(summary) ? HEALTH_COPY.totalsNotOnThisNode : HEALTH_COPY.totalsMissing,
             // A log the phone couldn't read says so in both lists, never "nobody has looked".
@@ -592,6 +720,7 @@ export default function NamesListScreen() {
                 {mode.kind === 'edit' ? (mode.entry ? t('Change an entry') : t('Add a name')) : mode.kind === 'pick' ? (mode.workOff ? t('Work off a debt') : t('Confirm a member'))
                     : mode.kind === 'settle' ? t('Settle a debt')
                     : mode.kind === 'health' ? t('Community health')
+                    : mode.kind === 'make_voucher' ? t('Make a voucher')
                     : say(mode.kind === 'check' ? COPY.checkEachOtherTitle : COPY.title)}
             </Text>
         </View>
@@ -664,6 +793,7 @@ export default function NamesListScreen() {
                         <Text style={styles.warnText}>{say(COPY.lockedEntry(entry.key?.n ?? null, callsignOf(entry.key?.maker ?? ''), entry.holders, entry.notTrusting, entry.checkedHere))}</Text>
                     </View>
                 ) : null}
+                {mode.confirmFor ? <Text style={styles.hint} testID="names-add-confirm-hint">{t('Confirm only someone you know is them.')}</Text> : null}
                 <Text style={styles.label}>{t('NAME')}</Text>
                 <TextInput
                     style={styles.input} value={name} onChangeText={setName} placeholder={t('Their real name')}
@@ -679,7 +809,7 @@ export default function NamesListScreen() {
                 <Text style={styles.hint}>{t('A name and a short note only: no address, date of birth or ID number. Sealed on this phone before it’s sent.')}</Text>
                 {formError ? <View style={styles.error}><Text style={styles.errorText}>{say(formError)}</Text></View> : null}
                 <View style={styles.buttonRow}>
-                    {btn(t('Save'), saveChecked, 'primary')}
+                    {mode.confirmFor ? btn(t('Add and confirm @{member}', { member: mode.confirmFor.callsign }), saveChecked, 'primary') : btn(t('Save'), saveChecked, 'primary')}
                     {btn(t('Cancel'), () => setMode({ kind: 'list' }), 'secondary')}
                 </View>
                 {entry ? <View style={styles.buttonRow}>{btn(t('Delete this entry'), () => remove(entry), 'danger')}</View> : null}
@@ -772,10 +902,13 @@ export default function NamesListScreen() {
                     <>
                         <Text style={styles.body}>
                             {tn(mode.body.settings.quietDays,
-                                'Only members who agreed to what the admins can see, past {pct}% of their floor or in debit with no sale for {n} days. Their trades are never shown.',
-                                'Only members who agreed to what the admins can see, past {pct}% of their floor or in debit with no sale for {n} days. Their trades are never shown.',
+                                'Only confirmed members, past {pct}% of their floor or in debit with no sale for {n} days. Their trades are never shown.',
+                                'Only confirmed members, past {pct}% of their floor or in debit with no sale for {n} days. Their trades are never shown.',
                                 { pct: mode.body.settings.debtLinePct })}
                         </Text>
+                        {[ruleStartsLine(mode.body.rule), ...waitingLineSentences(mode.waiting)].filter((line): line is string => !!line).map((line) => (
+                            <Text key={line} style={styles.body} testID="health-rule-date">{line}</Text>
+                        ))}
                         <Text style={styles.label}>{t('PAST A LINE')}</Text>
                         {rows.length === 0 ? <Text style={styles.hint}>{t('Nobody is past a line.')}</Text> : null}
                         {rows.map((r) => (
@@ -792,11 +925,110 @@ export default function NamesListScreen() {
                                 <Text style={styles.entryNote}>{r.detail}</Text>
                             </View>
                         ))}
+                        {vouchers && (
+                            <>
+                                <Text style={styles.label} accessibilityRole="header">{t('VOUCHERS')}</Text>
+                                <Text style={styles.hint}>{t('Members who vouch for new joiners, and how much of their vouched credit was written off.')}</Text>
+                                {vouchers.length === 0 ? <Text style={styles.hint}>{t('Nobody has a voucher budget.')}</Text> : null}
+                                {[...vouchers].sort((a, b) => (b.writtenOff || 0) - (a.writtenOff || 0)).map((v) => (
+                                    <View key={v.memberPubkey} style={styles.entry}>
+                                        <Text style={styles.entryName}>{(callsignOf(v.memberPubkey) || v.callsign) ? `@${callsignOf(v.memberPubkey) || v.callsign}` : t('a voucher')}</Text>
+                                        <Text style={styles.entryNote}>
+                                            {v.noLimit
+                                                // An owner vouches with no limit (Marty, 9 Nov): no budget figure.
+                                                // Every budget figure is whole hundredths (formatHundredths); belowZero is a count of people.
+                                                ? t('No limit · {vouched} vouched · {belowZero} below zero · {writtenOff} written off · {passedOn} passed on', {
+                                                    vouched: formatHundredths(v.vouched),
+                                                    belowZero: v.belowZero,
+                                                    writtenOff: formatHundredths(v.writtenOff),
+                                                    passedOn: formatHundredths(passedOnAmountOf(v.passedOn) ?? 0),
+                                                })
+                                                : t('{left} of {level} left · {vouched} vouched · {belowZero} below zero · {writtenOff} written off · {passedOn} passed on', {
+                                                left: formatHundredths(v.left),
+                                                level: formatHundredths(v.level),
+                                                vouched: formatHundredths(v.vouched),
+                                                belowZero: v.belowZero,
+                                                writtenOff: formatHundredths(v.writtenOff),
+                                                passedOn: formatHundredths(passedOnAmountOf(v.passedOn) ?? 0),
+                                            })}
+                                        </Text>
+                                    </View>
+                                ))}
+                            </>
+                        )}
                     </>
                 ) : null}
                 {logList(mode.logs.balance)}
                 {logList(mode.logs.trades)}
                 <View style={styles.buttonRow}>{btn(t('Back to the list'), () => setMode({ kind: 'list' }), 'secondary')}</View>
+            </>
+        );
+    } else if (mode.kind === 'make_voucher') {
+        // 500 to 2,000 Beans, in whole hundredths as every budget figure is (core beans()).
+        const QUICK_BUDGETS = [beans(500), beans(1000), beans(1500), beans(2000)];
+        body = (
+            <>
+                <Text style={styles.body}>
+                    {t('Make @{callsign} a voucher?', { callsign: mode.callsign })}
+                </Text>
+                <Text style={styles.hint}>
+                    {t('They get a budget of {amount} Beans to vouch for the people they invite, up to 100 each. Every owner and admin can see this in the known floor’s log.', { amount: formatHundredths(makeVoucherAmount) })}
+                </Text>
+
+                <Text style={styles.label}>{t('BUDGET AMOUNT')}</Text>
+                <View style={styles.chipRow}>
+                    {QUICK_BUDGETS.map((amt) => (
+                        <Pressable
+                            key={amt}
+                            style={[styles.chip, makeVoucherAmount === amt && styles.chipActive, off && styles.disabled]}
+                            onPress={() => setMakeVoucherAmount(amt)}
+                            disabled={off}
+                            accessibilityRole="button"
+                            accessibilityLabel={formatHundredths(amt)}
+                        >
+                            <Text style={[styles.chipText, makeVoucherAmount === amt && styles.chipTextActive]}>
+                                {formatHundredths(amt)}
+                            </Text>
+                        </Pressable>
+                    ))}
+                </View>
+
+                <View style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 16, marginVertical: 16 }}>
+                    <Pressable
+                        style={[styles.smallBtn, (budgetLevelDown(makeVoucherAmount) === null || off) && styles.disabled]}
+                        onPress={() => setMakeVoucherAmount((a) => budgetLevelDown(a) ?? a)}
+                        disabled={budgetLevelDown(makeVoucherAmount) === null || off}
+                        accessibilityRole="button"
+                        accessibilityLabel={t('Decrease budget by 100')}
+                    >
+                        <Text style={styles.smallBtnText}>−</Text>
+                    </Pressable>
+                    <Text style={{ fontSize: 18, fontWeight: '700', color: colors.text.heading }}>
+                        {t('{amount} Beans', { amount: formatHundredths(makeVoucherAmount) })}
+                    </Text>
+                    <Pressable
+                        style={[styles.smallBtn, (budgetLevelUp(makeVoucherAmount) === null || off) && styles.disabled]}
+                        onPress={() => setMakeVoucherAmount((a) => budgetLevelUp(a) ?? a)}
+                        disabled={budgetLevelUp(makeVoucherAmount) === null || off}
+                        accessibilityRole="button"
+                        accessibilityLabel={t('Increase budget by 100')}
+                    >
+                        <Text style={styles.smallBtnText}>+</Text>
+                    </Pressable>
+                </View>
+
+                <View style={styles.buttonRow}>
+                    {btn(t('Make a voucher'), async () => {
+                        if (!anchor || !identity || !begin()) return;
+                        const done = await makeNamesVoucher(anchor, identity, mode.entry.id, makeVoucherAmount);
+                        finish();
+                        if (!done.ok) { setError(done.message); return; }
+                        setNotice(t('Made @{callsign} a voucher with a budget of {amount} Beans.', { callsign: mode.callsign, amount: formatHundredths(makeVoucherAmount) }));
+                        setMode({ kind: 'list' });
+                        void load();
+                    }, 'primary')}
+                    {btn(t('Cancel'), () => setMode({ kind: 'list' }), 'secondary')}
+                </View>
             </>
         );
     } else if (mode.kind === 'check') {
@@ -893,6 +1125,26 @@ export default function NamesListScreen() {
                     {btn(t('Export as PDF'), exportPdf, 'secondary', t('Makes a PDF of the list on this phone, to keep with your paper copy'))}
                     {btn(t('Community health'), () => { void openHealth(); }, 'secondary', t('Opens who is past a debt line (every opening is logged for all admins)'))}
                 </View>
+                {isCommittee && (
+                    <View style={styles.chipRow}>
+                        <Pressable
+                            style={[styles.chip, filter === 'all' && styles.chipActive]}
+                            onPress={() => setFilter('all')}
+                            accessibilityRole="button"
+                            accessibilityLabel={t('All')}
+                        >
+                            <Text style={[styles.chipText, filter === 'all' && styles.chipTextActive]}>{t('All')}</Text>
+                        </Pressable>
+                        <Pressable
+                            style={[styles.chip, filter === 'vouchers' && styles.chipActive]}
+                            onPress={() => setFilter('vouchers')}
+                            accessibilityRole="button"
+                            accessibilityLabel={t('Vouchers')}
+                        >
+                            <Text style={[styles.chipText, filter === 'vouchers' && styles.chipTextActive]}>{t('Vouchers')}</Text>
+                        </Pressable>
+                    </View>
+                )}
                 <TextInput
                     style={styles.search} value={query} onChangeText={setQuery} placeholder={t('Search names and notes')}
                     placeholderTextColor={colors.text.muted} autoCorrect={false} accessibilityLabel={t('Search names and notes')}
@@ -904,12 +1156,21 @@ export default function NamesListScreen() {
                     <Text>{tn(state.counts.confirmed, '{n} confirmed', '{n} confirmed')}</Text>
                     {state.counts.awaitingSecond ? <Text>{' · '}</Text> : null}
                     {state.counts.awaitingSecond ? <Text>{tn(state.counts.awaitingSecond, '{n} waiting for a second admin', '{n} waiting for a second admin')}</Text> : null}
+                    {vouchers ? <Text>{' · '}</Text> : null}
+                    {vouchers ? <Text>{tn(vouchers.length, '{n} voucher', '{n} vouchers')}</Text> : null}
                 </Text>
-                {shown.map((e) => {
+                {filteredShown.map((e) => {
                     const acts = e.confirmation ? confirmationActions(e.confirmation, identity?.publicKey ?? '') : null;
                     // Its debt history (#1597): while one is open, nobody is confirmed against it; the way on is settling it.
                     const history = debtsOfEntry(debts, e.id);
                     const open = openDebtOf(debts, e.id);
+                    const invite = invitesForEntry(boundInvites, e.id)[0];
+                    // An invite out for this entry (I2): who made it and the days it has left; Share again for its maker, Revoke
+                    // for its maker or an owner, and no second Invite this person while it lives (the node refuses one).
+                    const out = invite ? inviteOutLine(invite, callsignOf(invite.createdBy), Date.now()) : null;
+                    const mineOut = !!out && invite?.createdBy === identity?.publicKey;
+                    const shareAgainCode = mineOut ? myEntryCodes.get(e.id) : undefined;
+                    const mayRevokeOut = !!out && (mineOut || amOwner);
                     return (
                         <View key={e.id} style={styles.entry}>
                             {e.text ? (
@@ -920,16 +1181,41 @@ export default function NamesListScreen() {
                             ) : (
                                 <Text style={styles.lockedText}>{say(COPY.lockedEntry(e.key?.n ?? null, callsignOf(e.key?.maker ?? ''), e.holders, e.notTrusting, e.checkedHere))}</Text>
                             )}
+                            {e.voucher ? (
+                                <View style={{ flexDirection: 'row', alignItems: 'center', gap: 8, marginTop: 4 }}>
+                                    <View style={styles.voucherTag}>
+                                        <Text style={styles.voucherTagText}>{t('Voucher')}</Text>
+                                    </View>
+                                    <Text style={styles.entryMeta}>
+                                        {e.voucher.noLimit
+                                            ? t('No limit')
+                                            : t('{left} of {level} left', { left: formatHundredths(e.voucher.left), level: formatHundredths(e.voucher.level) })}
+                                    </Text>
+                                </View>
+                            ) : null}
                             <Text style={styles.entryMeta}>{e.confirmation ? confirmationLine(e.confirmation, at) : t('No member confirmed against it')}</Text>
-                            {!e.confirmation && invitesForEntry(boundInvites, e.id)[0] ? (
-                                <Text style={styles.entryMeta}>{boundInviteLine(invitesForEntry(boundInvites, e.id)[0], (pk) => (callsignOf(pk) ? `@${callsignOf(pk)}` : 'Someone'))}</Text>
+                            {/* Its newest bound invite: on an unconfirmed entry, always; on a confirmed or waiting one, when the invite
+                                promised a voucher budget, so what became of it is seen (#2970's review, note 2). */}
+                            {out ? (
+                                <Text style={styles.entryMeta} testID="names-entry-invite-out">{out}</Text>
+                            ) : invite && showsBoundInviteLine(invite, !!e.confirmation) ? (
+                                <Text style={styles.entryMeta}>{boundInviteLine(invite, (pk) => (callsignOf(pk) ? `@${callsignOf(pk)}` : 'Someone'))}</Text>
                             ) : null}
                             {history.map((d) => (
                                 <Text key={d.id} style={[styles.entryMeta, d.status === 'open' && styles.lockedText]}>{debtLine(d, at)}</Text>
                             ))}
                             <View style={styles.buttonRow}>
+                                {e.voucher ? btn(t('See voucher card ›'), () => setSelectedVoucherPubkey(e.voucher!.memberPubkey), 'small') : null}
+                                {canMakeVoucher(e, isCommittee, identity?.publicKey, ownerOnlyTargets) && e.confirmation
+                                    ? btn(t('Make a voucher'), () => {
+                                        setMakeVoucherAmount(nearestBudgetLevel(voucherBlock?.settings?.voucherBudget));
+                                        setMode({ kind: 'make_voucher', entry: e, memberPubkey: e.confirmation!.memberPubkey, callsign: voucherCallsignFor(e, callsignOf) });
+                                    }, 'small')
+                                    : null}
                                 {btn(e.text ? t('Change') : t('Type it again'), () => openForm(e), 'small')}
-                                {!e.confirmation && e.text && !open ? btn(t('Invite this person'), () => inviteEntry(e), 'small') : null}
+                                {shareAgainCode && e.text ? btn(t('Share again'), () => setInvited({ name: e.text!.name, code: shareAgainCode, offline: false }), 'small') : null}
+                                {mayRevokeOut ? btn(inviteRevokeWords.revoke(), () => revokeOut(e), 'small') : null}
+                                {!e.confirmation && e.text && !open && !out ? btn(t('Invite this person'), () => inviteEntry(e), 'small') : null}
                                 {!e.confirmation && e.text && !open ? btn(t('Confirm a member'), () => { setMemberQuery(''); setMode({ kind: 'pick', entry: e }); }, 'small') : null}
                                 {!e.confirmation && e.text && open && !open.repaying_pubkey
                                     ? btn(t('Work it off'), () => { setMemberQuery(''); setMode({ kind: 'pick', entry: e, workOff: open }); }, 'small') : null}
@@ -942,6 +1228,37 @@ export default function NamesListScreen() {
                         </View>
                     );
                 })}
+                {filter === 'vouchers' && filteredRoleVouchers.map((rv) => (
+                    <View key={rv.memberPubkey} style={styles.entry}>
+                        <Text style={styles.entryName}>@{rv.callsign}</Text>
+                        <View style={{ flexDirection: 'row', alignItems: 'center', gap: 8, marginTop: 4 }}>
+                            <View style={styles.voucherTag}>
+                                <Text style={styles.voucherTagText}>{t('Voucher')}</Text>
+                            </View>
+                            <Text style={styles.entryMeta}>
+                                {rv.noLimit
+                                    // An owner vouches with no limit (Marty, 9 Nov): no budget figure, as the VOUCHERS section.
+                                    ? t('No limit · {vouched} vouched', { vouched: formatNumber(rv.peopleVouched) })
+                                    : t('{left} of {level} left · {vouched} vouched', {
+                                        left: formatHundredths(rv.left),
+                                        level: formatHundredths(rv.level),
+                                        vouched: formatNumber(rv.peopleVouched),
+                                    })}
+                            </Text>
+                        </View>
+                        <View style={styles.buttonRow}>
+                            {btn(t('See voucher card ›'), () => setSelectedVoucherPubkey(rv.memberPubkey), 'small')}
+                            {btn(t('Add their name'), () => openForm(null), 'small')}
+                        </View>
+                    </View>
+                ))}
+                {filter === 'vouchers' && filteredShown.length === 0 && filteredRoleVouchers.length === 0 ? (
+                    <Text style={styles.hint}>
+                        {query.trim()
+                            ? t('No vouchers match your search.')
+                            : t('No vouchers yet. Vouchers get a budget to vouch for new members they invite.')}
+                    </Text>
+                ) : null}
                 {state.me.owner ? (
                     <>
                         <Text style={styles.label}>{t('SETTINGS (OWNERS)')}</Text>
@@ -1010,7 +1327,7 @@ export default function NamesListScreen() {
                 ) : null}
             </KeyboardAwareScrollView>
             {/* The scanner: full screen, a camera and one button, no text field (so no keyboard provider in a Modal). */}
-            <Modal visible={scanning && !!permission?.granted} animationType="slide" onRequestClose={() => setScanning(false)}>
+            <LightBarModal visible={scanning && !!permission?.granted} animationType="slide" onRequestClose={() => setScanning(false)}>
                 <SafeAreaView style={styles.scanner} edges={['top', 'left', 'right', 'bottom']}>
                     <Text style={styles.scannerText}>{say(COPY.checkIntro(mode.kind === 'check' ? mode.picked?.callsign ?? '' : ''))}</Text>
                     <View style={styles.camera}>
@@ -1018,7 +1335,7 @@ export default function NamesListScreen() {
                     </View>
                     <View style={styles.buttonRow}>{btn(COPY.stopScan, () => setScanning(false), 'secondary')}</View>
                 </SafeAreaView>
-            </Modal>
+            </LightBarModal>
             <Modal visible={!!invited} animationType="slide" onRequestClose={() => setInvited(null)}>
                 <SafeAreaView style={styles.screen} edges={['top', 'left', 'right', 'bottom']}>
                     <ScrollView contentContainerStyle={styles.scroll}>
@@ -1043,6 +1360,21 @@ export default function NamesListScreen() {
                             {btn(t('Done'), () => setInvited(null))}
                         </View>
                     </ScrollView>
+                </SafeAreaView>
+            </Modal>
+            <Modal visible={!!selectedVoucherPubkey} animationType="slide" onRequestClose={() => setSelectedVoucherPubkey(null)}>
+                <SafeAreaView style={styles.screen} edges={['top', 'left', 'right', 'bottom']}>
+                    {anchor && identity && selectedVoucherPubkey && (
+                        <VoucherCard
+                            anchorUrl={anchor}
+                            identity={identity}
+                            memberPubkey={selectedVoucherPubkey}
+                            entry={entries.find((e) => e.voucher?.memberPubkey === selectedVoucherPubkey || e.confirmation?.memberPubkey === selectedVoucherPubkey) ?? null}
+                            nameOf={callsignOf}
+                            onClose={() => setSelectedVoucherPubkey(null)}
+                            onVoucherUpdated={() => { void load(); }}
+                        />
+                    )}
                 </SafeAreaView>
             </Modal>
         </SafeAreaView>

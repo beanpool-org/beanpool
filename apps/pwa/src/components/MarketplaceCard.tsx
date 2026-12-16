@@ -9,31 +9,44 @@
  *  - Elder treatment (gold border/shadow) for high-energy users
  */
 
-import { useState } from 'react';
-import { MARKETPLACE_CATEGORIES_BY_ID, POST_TYPE_COLORS, formatNodeName, type MarketplacePost } from '../lib/marketplace';
+import { type CSSProperties, type ReactNode } from 'react';
+import { MARKETPLACE_CATEGORIES_BY_ID, POST_TYPE_COLORS, formatNodeName, typeWords, type MarketplacePost } from '../lib/marketplace';
 import { PostAuthorTrust, isElder } from './PostAuthorTrust';
-import { copyPriceLine, eventCopyOf, formatNumber, listPhotoUrl, listingChipWords, pinLive, t, type ListingChip } from '@beanpool/core';
+import { copyPriceLine, eventCopyOf, formatNumber, freePriceWords, isPriceUnit, listingChipWords, perItemCard, pinLive, t, upperCase, type ListingChip, formatHundredths } from '@beanpool/core';
 import { Sentence } from './Sentence';
+import { BeansText } from './BeansText';
 import { CategoryTile } from './CategoryTile';
+import { styleUntilDrawn, useListPhotoSteps } from '../lib/use-list-photo-steps';
+import { cardObjectPosition } from '../lib/photo-focus';
+import { CARD_INK, COMPACT_END, COMPACT_LEAD, COMPACT_PICTURE, COMPACT_ROW, COMPACT_TEXT, COMPACT_TITLE, GRID_PHOTO, GRID_ROW, GRID_SCRIM_PILL, GRID_TEXT, GRID_TITLE, LIST_BEAN_PX, LIST_PHOTO, LIST_PHOTO_FILL, LIST_TEXT, LIST_TYPE, POP_UP_CLOSE_ROOM, chip, gridChip, gridTile, listCard } from './market-card-shell';
 
-/** A listing's type on its badge (the badge's `uppercase` class puts it in capitals); a type this build doesn't know, as written. */
-function typeWords(type: string): string {
-    return type === 'offer' ? t('offer', undefined, 'post type') : type === 'need' ? t('need', undefined, 'post type') : String(type ?? '');
-}
+/** The grid's 4:3 frame anchors upright photos towards the top third (market-card-43). */
+const GRID_CROP: CSSProperties = { objectPosition: '50% 33%' };
 
 /** The unit after a price ("/hr"), as the web card always wrote it; nothing for a fixed price. */
 function priceUnit(priceType: string | undefined): string {
-    if (priceType === 'hourly') return t('/hr', undefined, 'price per hour');
-    if (priceType === 'daily') return t('/day', undefined, 'price per day');
-    if (priceType === 'weekly') return t('/wk', undefined, 'price per week');
-    if (priceType === 'monthly') return t('/mo', undefined, 'price per month');
-    return '';
+    if (!isPriceUnit(priceType)) return '';
+    switch (priceType) {
+        case 'hourly': return t('/hr', undefined, 'price per hour');
+        case 'daily': return t('/day', undefined, 'price per day');
+        case 'weekly': return t('/wk', undefined, 'price per week');
+        case 'monthly': return t('/mo', undefined, 'price per month');
+        case 'yearly': return t('/yr', undefined, 'price per year');
+        case 'per_kg': return t('/kg', undefined, 'price per kilo');
+        case 'fixed':
+        case 'each':
+            return '';
+        default: {
+            const _exhaustive: never = priceType;
+            return _exhaustive;
+        }
+    }
 }
 
 /** The price on a card: the language's decimal mark, English as before; "?" when the listing has none. */
-function priceAmount(credits: number | null | undefined): string {
-    if (credits === undefined) return '?';
-    return typeof credits === 'number' ? formatNumber(credits) : String(credits ?? '');
+function priceAmount(price_c: number | null | undefined): string {
+    if (price_c === undefined) return '?';
+    return typeof price_c === 'number' ? formatHundredths(price_c) : String(price_c ?? '');
 }
 
 /**
@@ -54,9 +67,7 @@ interface Props {
     remoteNode?: string;
     onTrade?: (post: MarketplacePost) => void;
     viewMode?: 'grid' | 'list' | 'compact';
-    onOpenProfile?: (pubkey: string) => void;
     isOwnPost?: boolean;
-    onPhotoClick?: (photos: string[], initialIndex: number, e: React.MouseEvent) => void;
     /** How far the listing is (km), as the node measured it from the point the Market read from; none, no distance. */
     distanceKm?: number | null;
     /**
@@ -70,12 +81,16 @@ interface Props {
      * people the deal belongs to, never a stranger, so a card never says who traded (DESIGN-deals-fable §3.3).
      */
     dealChip?: ListingChip | null;
+    /**
+     * The map's pop-up (DESIGN-card-style-box-fable.md §2, slice M1): the list card with the pop-up's ✕ in its top end
+     * corner, which the map draws beside the card's tap target. The first row keeps room for it, and the community a
+     * listing comes from is a chip in that row instead of a badge in the corner the ✕ takes. List view only.
+     */
+    popUp?: boolean;
 }
 
-export function MarketplaceCard({ post, authorRating, authorEnergy = 0, authorAvatarUrl, remoteNode, viewMode = 'grid', onOpenProfile, isOwnPost, onPhotoClick, distanceKm, beansMarked = false, dealChip = null }: Props) {
+export function MarketplaceCard({ post, authorRating, authorEnergy = 0, authorAvatarUrl, remoteNode, viewMode = 'grid', isOwnPost, distanceKm, beansMarked = false, dealChip = null, popUp = false }: Props) {
     const categoryConfig = MARKETPLACE_CATEGORIES_BY_ID.get(post.category);
-    const isPulse = post.authorCallsign === 'Daily Pulse' || (post as any).author_callsign === 'Daily Pulse';
-    const emoji = isPulse ? '🗞️' : (categoryConfig?.emoji ?? '📦');
 
     const nodeBadge = formatNodeName(
         remoteNode || (post as any)?._remoteNode || (post as any)?.originNode,
@@ -84,19 +99,50 @@ export function MarketplaceCard({ post, authorRating, authorEnergy = 0, authorAv
 
     const firstPhoto = post.photos && post.photos.length > 0 ? post.photos[0] : null;
     const bannerUrl = post.authorBannerUrl || (post as any)?.author_banner_url || null;
-    // A banner that will not load (a weak connection, or a URL from before the enterprise changed it) gives way to the
-    // tile, never an empty box (review of #2565, finding 8). The URL that failed is kept, not a flag, so a new one is tried.
-    const [failedBanner, setFailedBanner] = useState<string | null>(null);
-    const banner = bannerUrl && bannerUrl !== failedBanner ? bannerUrl : null;
-    const displayImage = firstPhoto || banner;
-    const onPictureError = firstPhoto ? undefined : () => setFailedBanner(bannerUrl);
-    // Only actual listing photos should open the zoom lightbox; shop banner is card branding fallback
-    const photosToZoom = firstPhoto ? post.photos! : [];
+    // A picture that will not load steps down, each step once, and never leaves a broken image or an empty box (review of
+    // #2565, finding 8; card-photo-retry, Marty 4 Nov 2026: a card on global missed its photo in the list and showed it when
+    // opened): a listing photo's small copy gives way to the photo's own URL, and that to the tile (@beanpool/core
+    // nextListPhotoUrl). A banner has no small copy, so it goes straight to the tile: a weak connection, or a URL from before
+    // the enterprise changed it. The URL that failed is kept beside its step, not a flag, so a new URL a later read brings
+    // starts again from its small copy.
+    // card-photo-blank (Marty, 4 Nov 2026): the small copy is asked once more past every cache before the photo's own URL,
+    // the tile holds the slot until the picture has fired load, and one that neither loads nor fails in time counts as
+    // failed (lib/use-list-photo-steps.ts), so no state leaves an empty box.
+    const pictureUrl: string | null = firstPhoto || bannerUrl || null;
+    // Where the card crops it: the listing's own photo at the focus its author picked; none, or a banner, the card's own crop.
+    const focusCrop = cardObjectPosition(post, pictureUrl);
+    const pictureSteps = useListPhotoSteps(pictureUrl);
+    // What is drawn now: null is the tile.
+    const displayImage = pictureSteps.shown;
+    /** The picture in its box: the tile until it has drawn, the photo after. */
+    const cardPicture = (tile: ReactNode, imgStyle?: CSSProperties, imgClass = 'w-full h-full object-cover') => (
+        <>
+            {pictureSteps.drawn ? null : tile}
+            <img
+                src={displayImage ?? undefined}
+                alt={post.title}
+                aria-hidden={pictureSteps.drawn ? undefined : true}
+                className={imgClass}
+                style={styleUntilDrawn(imgStyle, pictureSteps.drawn)}
+                onLoad={pictureSteps.onLoad}
+                onError={pictureSteps.onError}
+            />
+        </>
+    );
+    // The photo is part of the card: a tap on it opens the listing, as on the phone (Marty's standing rule, small-cards-open-the-item).
+    // The enlarge lives on the listing's own page, never on a card (no button, so the card stays one element).
     // A member's copy on the global community: where it is from and its price there, in words, where its author would be.
     const copy = eventCopyOf(post);
     // The price and the founding-trade chip are Beans: neither shows where Beans are marked (`beansMarked`). A copy's `credits`
     // is 0 and no price: its line says what it is at home.
-    const showPrice = !isPulse && !beansMarked && !copy;
+    const showPrice = !beansMarked && !copy;
+    // A listing priced at 0 reads "Free" (core listing-price.ts, the one rule both apps read), in the price's own place: no Beans
+    // sign and no unit, and a screen reader reads "Free", not "0 B".
+    const freePrice = showPrice ? freePriceWords(post.price_c, post.type) : null;
+    // An Offer priced for each one (core per-item.ts, DESIGN-per-item-price-fable.md §2.1): "300 🫘 each" in the price's place and
+    // how many are left (and the price for all of them while it is on offer) as its own phrases. Where the price is not shown (a
+    // copy, Beans off) there is no count either. Any other listing reads as it always did.
+    const each = showPrice ? perItemCard(post) : null;
     const foundingChip = !!post.authorFoundingNeeded && !beansMarked;
 
     // On the photo: at most ONE status chip, by precedence PENDING > YOU.
@@ -129,12 +175,6 @@ export function MarketplaceCard({ post, authorRating, authorEnergy = 0, authorAv
     // Paused Offers show only to their author (server viewer-aware) — mark them so they're
     // distinguishable in "My Posts" from live listings.
     const isPaused = post.status === 'paused';
-    const pausedPill = isPaused ? (
-        <span className="text-[9px] font-black uppercase tracking-wider px-2 py-0.5 rounded-md bg-bp-chip-warn-tint text-bp-chip-warn-ink border border-transparent">{t('⏸ Paused')}</span>
-    ) : null;
-    const youPill = isOwnPost ? (
-        <span className="text-[9px] font-black uppercase tracking-wider px-2 py-0.5 rounded-md bg-blue-100 text-blue-800 dark:bg-blue-900/40 dark:text-blue-300 border border-blue-300/50">{t('👤 You')}</span>
-    ) : null;
     const dealPill = dealChip ? (
         <span
             data-testid="card-deal-chip"
@@ -142,9 +182,6 @@ export function MarketplaceCard({ post, authorRating, authorEnergy = 0, authorAv
         >
             {listingChipWords(dealChip)}
         </span>
-    ) : null;
-    const pulsePill = isPulse ? (
-        <span className="text-[9px] font-black uppercase tracking-wider px-2 py-0.5 rounded-md bg-bp-chip-warn-tint text-bp-chip-warn-ink border border-transparent shadow-sm">{t('🗞️ Daily Pulse')}</span>
     ) : null;
     const isPinned = pinLive(post as any);
     const pinnedChip = isPinned ? (
@@ -163,32 +200,29 @@ export function MarketplaceCard({ post, authorRating, authorEnergy = 0, authorAv
     const groupScopeBadge = isGroupScope ? t('🔒 Only {group} can see this', { group: targetGroupName }) : null;
     const authorName = post.authorCallsign || t('Anonymous');
     const copyLine = copy && <p data-testid="listing-copy-line" className="m-0 mt-0.5 text-xs font-semibold text-nature-700 dark:text-nature-300 break-words">{copyPriceLine(copy)}</p>;
-    const elderStyleGrid = isPulse
-        ? 'border-2 border-amber-400/80 dark:border-amber-500/70 shadow-[0_4px_20px_rgba(245,158,11,0.18)] bg-gradient-to-b from-amber-50/30 to-transparent dark:from-amber-950/20'
-        : elderCard ? 'border-l-4 border-l-amber-400 shadow-[0_4px_15px_rgba(251,191,36,0.15)]' : '';
-    const elderStyleList = isPulse
-        ? 'border-2 border-amber-400/80 dark:border-amber-500/70 shadow-[0_4px_20px_rgba(245,158,11,0.15)] bg-amber-50/20 dark:bg-amber-950/20'
-        : elderCard ? 'border-l-4 border-l-amber-400 shadow-[0_4px_15px_rgba(251,191,36,0.1)]' : '';
+    const elderStyleList = elderCard ? 'border-l-4 border-l-amber-400 shadow-[0_4px_15px_rgba(251,191,36,0.1)]' : '';
 
     if (viewMode === 'compact') {
-        // Super Condensed row layout (doubles listings shown)
+        // The compact row, on the Market's style box (components/market-card-shell.ts COMPACT_*, slice C1): the same row an
+        // event's and a poll's are, as it was, with the box's one chip at its end (10/800, from the 8 px pill).
         return (
             <div
-                className={`bg-white dark:bg-nature-950 border border-nature-200 dark:border-nature-800 rounded-xl px-4 py-2.5 shadow-sm cursor-pointer transition-all duration-300 hover:shadow-md flex flex-row items-center justify-between w-full relative overflow-hidden ${elderStyleList}`}
+                data-testid="listing-compact-row"
+                className={`${COMPACT_ROW} ${elderStyleList}`}
             >
-                <div className="flex items-center gap-3 min-w-0 flex-1">
+                <div className={COMPACT_LEAD}>
                     {/* Compact Category Picture / Tile */}
-                    <div className="w-8 h-8 rounded-lg overflow-hidden shrink-0">
+                    <div className={COMPACT_PICTURE}>
                         {displayImage ? (
-                            <img src={listPhotoUrl(displayImage)} alt={post.title} className="w-full h-full object-cover" onError={onPictureError} />
+                            cardPicture(<CategoryTile category={post.category} kind={post.type === 'event' ? 'event' : 'listing'} size="thumb" />)
                         ) : (
-                            <CategoryTile category={post.category} kind={isPulse ? 'pulse' : (post.type === 'event' ? 'event' : 'listing')} size="thumb" />
+                            <CategoryTile category={post.category} kind={post.type === 'event' ? 'event' : 'listing'} size="thumb" />
                         )}
                     </div>
 
                     {/* Title and Author */}
-                    <div className="flex-1 min-w-0">
-                        <h3 dir="auto" className="font-extrabold text-sm text-nature-950 dark:text-white truncate">
+                    <div className={COMPACT_TEXT}>
+                        <h3 dir="auto" className={COMPACT_TITLE}>
                             {post.title}
                         </h3>
                         <span className="text-[10px] text-nature-500 flex items-center gap-1 flex-wrap min-w-0 break-words">
@@ -206,6 +240,7 @@ export function MarketplaceCard({ post, authorRating, authorEnergy = 0, authorAv
                             {pinnedChip}
                             {dealPill}
                             {distanceTag}
+                            {each && <span data-testid="card-stock" className="font-semibold text-nature-600 dark:text-nature-300">{each.stock}</span>}
                             {foundingChip && (
                                 <span data-testid="author-founding" className="text-[8px] font-black tracking-wider px-1.5 py-0.5 rounded bg-bp-chip-ok-tint text-bp-chip-ok-ink border border-transparent min-w-0 max-w-full whitespace-normal break-words">
                                     {t('🔑 FOUNDING')}
@@ -222,138 +257,114 @@ export function MarketplaceCard({ post, authorRating, authorEnergy = 0, authorAv
 
                 {/* The price and the type pill: side by side while there is room; on a narrow screen (320 px, 1.3x text) or
                     in a longer language the pill drops under the price, so the title keeps its width. */}
-                <div className="flex flex-wrap items-center justify-end gap-x-2 gap-y-1 ml-3 max-w-[45%]">
+                <div className={COMPACT_END}>
                     {/* Compact Price */}
                     {showPrice && (
-                        <span className="font-black text-sm text-nature-950 dark:text-white flex items-center">
-                            {priceAmount(post.credits)}
-                            <img src="/assets/bean.png" className="mx-0.5" style={{ width: '12px', height: '12px', flexShrink: 0 }} alt={t('B', undefined, 'the Beans sign')} />
-                            <span className="text-[9px] text-nature-500 font-normal">
-                                {priceUnit(post.priceType)}
-                            </span>
+                        <span data-testid={each ? 'compact-each-price' : undefined} className={`font-black text-sm text-nature-950 dark:text-white flex ${each ? 'flex-col items-end' : 'items-center'}`}>
+                            {freePrice ?? (each ? (<>
+                                <BeansText text={each.price!} />
+                                {each.allShort && (
+                                    <span data-testid="compact-each-all" className="text-[10px] font-medium text-nature-600 dark:text-nature-300"><BeansText text={each.allShort} px={10} /></span>
+                                )}
+                            </>) : (<>
+                                {priceAmount(post.price_c)}
+                                <img src="/assets/bean.png" className="mx-0.5" style={{ width: '12px', height: '12px', flexShrink: 0 }} alt={t('B', undefined, 'the Beans sign')} />
+                                <span className="text-[9px] text-nature-500 font-normal">
+                                    {priceUnit(post.priceType)}
+                                </span>
+                            </>))}
                         </span>
                     )}
 
-                    {/* Daily Pulse or Needs/Offers pill */}
-                    {isPulse ? (
-                        <span className="text-[8px] font-black uppercase tracking-wider px-2 py-0.5 rounded bg-bp-chip-warn-tint text-bp-chip-warn-ink border border-transparent shadow-sm">
-                            {t('PULSE')}
-                        </span>
-                    ) : (
-                        <span className={`text-[8px] font-black uppercase tracking-wider px-2 py-0.5 rounded ${
-                            post.type === 'offer' ? 'bg-bp-chip-ok-tint text-bp-chip-ok-ink'
-                            : 'bg-bp-chip-need-tint text-bp-chip-need-ink'
-                        }`}>
-                            {typeWords(post.type)}
-                        </span>
-                    )}
+                    {/* Needs/Offers: the box's one chip (10/800), its capitals from the words */}
+                    <span data-testid="compact-type-chip" className={chip(post.type === 'offer' ? 'offer' : 'need')}>
+                        {upperCase(typeWords(post.type))}
+                    </span>
                 </div>
             </div>
         );
     }
 
     if (!isGrid) {
-        // Horizontal List View
+        // The list card, on the Market's style box (components/market-card-shell.ts, DESIGN-card-style-box-fable.md §1, W2):
+        // the photo flush under the card's left corners and the card's full height, the text beside it with 12 of padding,
+        // the chips the one chip in the box's order (type · PINNED · YOU · category · RECURRING · CASH TOO · PAUSED · group ·
+        // deal) with the price at the row's end, the title, who, and how far. The card takes the height its lines need.
+        const tileKind = post.type === 'event' ? 'event' : 'listing';
         return (
-            <div 
-                className={`bg-white dark:bg-nature-900 border border-nature-200 dark:border-nature-800 rounded-xl p-4 shadow-sm cursor-pointer transition-all duration-300 hover:shadow-md flex flex-row gap-4 h-full w-full relative overflow-hidden ${elderStyleList}`}
+            <div
+                data-testid="listing-list-card"
+                className={`${listCard({ elder: elderCard })} cursor-pointer transition-shadow duration-300 hover:shadow-md`}
             >
-                {/* Left Thumbnail (80px) */}
-                <div className="w-20 h-20 rounded-xl overflow-hidden shadow-inner flex-shrink-0 relative">
-                    {photosToZoom.length > 0 ? (
-                        <button
-                            type="button"
-                            onClick={(e) => {
-                                if (onPhotoClick) {
-                                    e.stopPropagation();
-                                    onPhotoClick(photosToZoom, 0, e);
-                                }
-                            }}
-                            onKeyDown={(e) => {
-                                if (onPhotoClick && (e.key === 'Enter' || e.key === ' ')) {
-                                    e.stopPropagation();
-                                    e.preventDefault();
-                                    onPhotoClick(photosToZoom, 0, e as any);
-                                }
-                            }}
-                            aria-label={t('View enlarged photo: {title}', { title: post.title })}
-                            className={`w-full h-full block rounded-xl overflow-hidden ${
-                                onPhotoClick ? 'cursor-zoom-in focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-nature-500' : ''
-                            }`}
-                        >
-                            <img src={listPhotoUrl(displayImage)} alt={post.title} className="w-full h-full object-cover" />
-                        </button>
-                    ) : displayImage ? (
-                        <img src={listPhotoUrl(displayImage)} alt={post.title} className="w-full h-full object-cover" onError={onPictureError} />
+                {/* The picture: the first thing in the card, so the card's own corners round it. */}
+                <div data-testid="listing-list-photo" className={LIST_PHOTO}>
+                    {displayImage ? (
+                        cardPicture(<div className={LIST_PHOTO_FILL}><CategoryTile category={post.category} kind={tileKind} size="thumb" /></div>, focusCrop, `${LIST_PHOTO_FILL} object-cover`)
                     ) : (
-                        <CategoryTile category={post.category} kind={isPulse ? 'pulse' : (post.type === 'event' ? 'event' : 'listing')} size="thumb" />
+                        <div className={LIST_PHOTO_FILL}><CategoryTile category={post.category} kind={tileKind} size="thumb" /></div>
                     )}
                 </div>
-                
-                {/* Right Content */}
-                <div className="flex-1 flex flex-col justify-center min-w-0">
-                    <div className="flex justify-between items-center mb-1">
-                        {/* Wraps, so at 320 px / 130% the distance tag drops to a second line rather than past the card edge. */}
-                        <div className="flex flex-wrap gap-x-2 gap-y-1 items-center min-w-0">
-                            {pinnedChip}
-                            {!isPulse && (
-                                <span className={`text-[9px] font-black uppercase tracking-wider px-2 py-0.5 rounded-md ${
-                                    post.type === 'offer' ? 'bg-bp-chip-ok-tint text-bp-chip-ok-ink'
-                                    : 'bg-bp-chip-need-tint text-bp-chip-need-ink'
-                                }`}>
-                                    {typeWords(post.type)}
-                                </span>
+
+                <div className={LIST_TEXT}>
+                    {/* The chips (the one chip, in the box's order) with the price at the row's far end (§1.2). The price
+                        floats, so the chips' first line runs beside it and every line under it has the text's whole width: a
+                        chip with no room beside the price moves under it whole ("ANGEBOT" beside "25 /Std." at 320 x 1.3)
+                        rather than shrinking, and only a chip wider than the whole width ends in an ellipsis (#2873). The chips
+                        and the price keep 4 below them (`mb-1`), which the head's `-mb-1` takes back: rows 4 apart, as before. */}
+                    <div data-testid="listing-list-head" className={`flow-root min-w-0 leading-none -mb-1${popUp ? ` ${POP_UP_CLOSE_ROOM}` : ''}`}>
+                        {showPrice && (
+                            <span data-testid="listing-list-price" className={`float-right rtl:float-left ms-2 mb-1 flex flex-row items-center flex-nowrap ${LIST_TYPE.price} ${CARD_INK.title}`}>
+                                {freePrice ?? (each ? <BeansText text={each.price!} px={LIST_BEAN_PX} /> : (<>
+                                    {priceAmount(post.price_c)}
+                                    <img src="/assets/bean.png" className="mx-0.5" style={{ width: `${LIST_BEAN_PX}px`, height: `${LIST_BEAN_PX}px`, flexShrink: 0 }} alt={t('B', undefined, 'the Beans sign')} />
+                                    <span className={`${LIST_TYPE.priceUnit} ${CARD_INK.secondary}`}>
+                                        {priceUnit(post.priceType)}
+                                    </span>
+                                </>))}
+                            </span>
+                        )}
+                        <span data-testid="listing-list-chips" className="[&>span]:me-1 [&>span]:mb-1 [&>span]:align-top">
+                            <span className={chip(post.type === 'offer' ? 'offer' : 'need')}>{upperCase(typeWords(post.type))}</span>
+                            {isPinned && (
+                                <span data-testid="card-pinned-chip" className={chip('pinned')}>{t('📌 PINNED')}</span>
                             )}
-                            {pulsePill}
-                            {youPill}
-                            {dealPill}
-                            {pausedPill}
+                            {isOwnPost && <span className={chip('info')}>{upperCase(t('👤 You'))}</span>}
                             {categoryConfig && (
-                                <span className="text-[10px] font-black text-nature-500 dark:text-nature-400 flex items-center gap-1">
-                                    <span>{categoryConfig.emoji}</span>
-                                    <span>{t(categoryConfig.label)}</span>
-                                </span>
+                                <span className={chip('quiet')}>{categoryConfig.emoji} <span>{t(categoryConfig.label)}</span></span>
                             )}
-                            {distanceTag}
-                            {post.repeatable && (
-                                <span className={`text-[9px] font-black tracking-wider px-2 py-0.5 rounded-md bg-bp-chip-warn-tint text-bp-chip-warn-ink`}>
-                                    {t('↻ RECURRING')}
-                                </span>
-                            )}
+                            {post.repeatable && <span className={chip('quiet')}>{t('↻ RECURRING')}</span>}
                             {/* #108: on the card, not just the detail view — the point of the flag is
-                                that nobody discovers a cash requirement in paragraph three. */}
+                                that nobody discovers a cash requirement in paragraph three. On a Need the
+                                poster is the one who pays (Marty, 14 Nov 2026). */}
                             {post.cashAlsoNeeded && (
-                                <span
-                                    className="text-[9px] font-black tracking-wider px-2 py-0.5 rounded-md bg-bp-chip-need-tint text-bp-chip-need-ink"
-                                    title={t('Cash also needed for fuel or materials — agreed in chat')}
-                                >
+                                <span className={chip('warn')} title={post.type === 'need' ? t('Cash offered too for fuel or materials — agreed in chat') : t('Cash also needed for fuel or materials — agreed in chat')}>
                                     {t('💸 CASH TOO')}
                                 </span>
                             )}
-                            {groupScopeBadge && (
-                                <span className="text-[9px] font-black tracking-wider px-2 py-0.5 rounded-md bg-bp-chip-ok-tint text-bp-chip-ok-ink border border-transparent">
-                                    {groupScopeBadge}
+                            {isPaused && <span className={chip('warn')}>{upperCase(t('⏸ Paused'))}</span>}
+                            {groupScopeBadge && <span className={chip('quiet', true)}>{groupScopeBadge}</span>}
+                            {dealChip && (
+                                <span data-testid="card-deal-chip" className={chip(dealChip === 'in-trust' ? 'ok' : 'warn')}>
+                                    {upperCase(listingChipWords(dealChip))}
                                 </span>
                             )}
-                        </div>
-                        
-                        {/* Compact Price Header */}
-                        {showPrice && (
-                            <div className="flex items-center">
-                                <span className="font-bold text-base text-nature-950 dark:text-white" style={{ display: 'flex', flexDirection: 'row', alignItems: 'center', flexWrap: 'nowrap' }}>
-                                    {priceAmount(post.credits)}
-                                    <img src="/assets/bean.png" className="mx-0.5" style={{ width: '14px', height: '14px', flexShrink: 0 }} alt={t('B', undefined, 'the Beans sign')} />
-                                    <span className="text-[10px] text-nature-500 dark:text-nature-400 ml-0.5">
-                                        {priceUnit(post.priceType)}
-                                    </span>
-                                </span>
-                            </div>
-                        )}
+                            {popUp && nodeBadge && <span data-testid="card-node-chip" className={chip('quiet')}>🌐 {nodeBadge}</span>}
+                        </span>
                     </div>
 
-                    <h3 dir="auto" className="font-bold text-md text-nature-950 dark:text-white truncate mb-1">
+                    {/* Two lines at most, as the event's when (DESIGN-card-style-box-fable.md §1.3): one line made "A dozen eg…" at 320 x 1.3. */}
+                    <h3 dir="auto" data-testid="listing-list-title" className={`m-0 break-words line-clamp-2 ${LIST_TYPE.loud} ${CARD_INK.title}`}>
                         {post.title}
                     </h3>
+
+                    {/* How many are left, and the price for all of them while it is on offer (DESIGN-per-item-price-fable.md §2.1):
+                        one line of whole phrases, each kept whole when it wraps, never cut. */}
+                    {each && (
+                        <p data-testid="listing-list-each-line" className={`m-0 ${LIST_TYPE.distance} ${CARD_INK.secondary}`}>
+                            <span className="inline-block whitespace-nowrap">{each.stock}</span>
+                            {each.orAll && <> · <span className="inline-block whitespace-nowrap"><BeansText text={each.orAll} /></span></>}
+                        </p>
+                    )}
 
                     {copyLine || <PostAuthorTrust
                         callsign={authorName}
@@ -364,12 +375,19 @@ export function MarketplaceCard({ post, authorRating, authorEnergy = 0, authorAv
                         mode="full"
                         showTier={!beansMarked}
                         isFounding={!beansMarked && !!post.authorFoundingNeeded}
-                        onOpenProfile={onOpenProfile}
                     />}
+
+                    {/* How far, as the node measured it (S5): its own line under who, as on the phone; nothing without a number. */}
+                    {typeof distanceKm === 'number' && Number.isFinite(distanceKm) && (
+                        <span data-testid="card-distance" className={`flex items-center gap-1 min-w-0 truncate ${LIST_TYPE.distance} ${CARD_INK.secondary}`}>
+                            <span aria-hidden="true">📍</span>
+                            <span className="truncate">{distanceWords(distanceKm)}</span>
+                        </span>
+                    )}
                 </div>
-                
-                {/* Node Overlays - Top Right floating if remote */}
-                {nodeBadge && (
+
+                {/* Node Overlays - Top Right floating if remote (in the pop-up, a chip: the ✕ has this corner) */}
+                {nodeBadge && !popUp && (
                     <div className="absolute top-2 right-2 font-bold bg-indigo-500/90 text-white backdrop-blur-sm rounded-lg shadow-sm text-[0.6rem] px-1.5 py-0.5">
                         🌐 {nodeBadge}
                     </div>
@@ -378,62 +396,42 @@ export function MarketplaceCard({ post, authorRating, authorEnergy = 0, authorAv
         );
     }
 
-    // Grid View Return (Condensed tiles)
-    // Rebuilt on the phone's layout (market.tsx grid card):
-    // Photo (or CategoryTile) 4:3 landscape and edge-to-edge at card top, radius 14, no inner padding frame;
-    // Type pill top-leading, price pill bottom-trailing; title under the photo (clamped to two lines).
-    // No description line and no VIEW button on non-Pulse cards.
+    // The grid tile, on the Market's style box (components/market-card-shell.ts; DESIGN-market-grid-sizes-fable.md §2.2, G2).
+    // A lattice: the photo 4:3 flush at the top, then a text block of exactly four rows, and the tile fills its cell, so every
+    // tile in a row is the same height whatever it holds. On the photo: the type chip top-left, and at its foot the status
+    // chip, 📌 PINNED and the price (the phone's foot row). Under it: the title (rows 1 and 2, two reserved), who (row 3), and
+    // row 4, one line: how far, then at most one chip by deal › paused › group lock › RECURRING. Nothing is cut from what a
+    // member reads: the page a tap opens says it all.
+    const tileKind = post.type === 'event' ? 'event' : 'listing';
+    const rowChip = (() => {
+        if (dealChip) {
+            return <span data-testid="card-deal-chip" className={gridChip(dealChip === 'in-trust' ? 'ok' : 'warn')}>{upperCase(listingChipWords(dealChip))}</span>;
+        }
+        if (isPaused) return <span className={gridChip('warn')}>{upperCase(t('⏸ Paused'))}</span>;
+        if (groupScopeBadge) return <span className={gridChip('quiet')}>{groupScopeBadge}</span>;
+        // How many are left (an Offer priced for each one, which is never Repeatable), in RECURRING's place: "20 LEFT", or "ALL TAKEN
+        // FOR NOW" / "SOLD OUT" (DESIGN-per-item-price-fable.md §2.1).
+        if (each) return <span data-testid="card-stock-chip" className={gridChip(each.stockOut ? 'warn' : 'quiet')}>{each.chip}</span>;
+        // RECURRING by the photo's precedence, PENDING > YOU > RECURRING: an own or pending listing's chip says more.
+        if (post.repeatable && !isOwnPost && post.status !== 'pending') return <span className={gridChip('quiet')}>{t('↻ RECURRING')}</span>;
+        return null;
+    })();
     return (
-        <div
-            className={`bg-white dark:bg-nature-950 overflow-hidden cursor-pointer transition-all duration-300 shadow-sm hover:shadow-md border border-nature-200 dark:border-nature-800 flex flex-col rounded-[14px] ${elderStyleGrid}`}
-        >
+        <div data-testid="listing-grid-tile" className={`${gridTile({ elder: elderCard })} cursor-pointer transition-shadow duration-300 hover:shadow-md`}>
             {/* 4:3 Media Box at Card Top (edge to edge, radius 14) */}
-            <div className="relative w-full aspect-[4/3] overflow-hidden">
-                {photosToZoom.length > 0 ? (
-                    <button
-                        type="button"
-                        onClick={(e) => {
-                            if (onPhotoClick) {
-                                e.stopPropagation();
-                                onPhotoClick(photosToZoom, 0, e);
-                            }
-                        }}
-                        onKeyDown={(e) => {
-                            if (onPhotoClick && (e.key === 'Enter' || e.key === ' ')) {
-                                e.stopPropagation();
-                                e.preventDefault();
-                                onPhotoClick(photosToZoom, 0, e as any);
-                            }
-                        }}
-                        aria-label={t('View enlarged photo: {title}', { title: post.title })}
-                        className={`w-full h-full block overflow-hidden ${
-                            onPhotoClick ? 'cursor-zoom-in focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-nature-500' : ''
-                        }`}
-                    >
-                        <img src={listPhotoUrl(displayImage)} alt={post.title} className="w-full h-full object-cover" style={{ objectPosition: '50% 33%' }} />
-                    </button>
-                ) : displayImage ? (
-                    <img src={listPhotoUrl(displayImage)} alt={post.title} className="w-full h-full object-cover" style={{ objectPosition: '50% 33%' }} onError={onPictureError} />
+            <div className={GRID_PHOTO}>
+                {displayImage ? (
+                    cardPicture(<CategoryTile category={post.category} kind={tileKind} size="grid" />, focusCrop ?? GRID_CROP)
                 ) : (
-                    <CategoryTile
-                        category={post.category}
-                        kind={isPulse ? 'pulse' : (post.type === 'event' ? 'event' : 'listing')}
-                        size="grid"
-                    />
+                    <CategoryTile category={post.category} kind={tileKind} size="grid" />
                 )}
 
-                {/* Top-leading: Type pill (unless pulse) */}
-                {!isPulse && (
-                    <div className="absolute top-2 left-2">
-                        <span className={`text-[10px] font-black uppercase tracking-wider px-2 py-0.5 rounded-lg ${
-                            post.type === 'offer'
-                                ? 'bg-bp-chip-ok-tint text-bp-chip-ok-ink'
-                                : 'bg-bp-chip-need-tint text-bp-chip-need-ink'
-                        }`}>
-                            {typeWords(post.type)}
-                        </span>
-                    </div>
-                )}
+                {/* Top-leading: the type chip */}
+                <div className="absolute top-2 left-2">
+                    <span className={chip(post.type === 'offer' ? 'offer' : 'need')}>
+                        {upperCase(typeWords(post.type))}
+                    </span>
+                </div>
 
                 {/* Top-trailing: Remote node badge if any */}
                 {nodeBadge && (
@@ -442,96 +440,76 @@ export function MarketplaceCard({ post, authorRating, authorEnergy = 0, authorAv
                     </div>
                 )}
 
-                {/* Foot of photo: status chip on left, price pill bottom-trailing on right */}
-                <div data-testid="grid-badge-row" className="absolute left-2 right-2 bottom-2 flex flex-wrap items-end justify-between gap-1 pointer-events-none">
+                {/* The foot row: the status chip and 📌 PINNED at the start, the price at the end; it wraps upward when a
+                    long language needs it. */}
+                <div data-testid="grid-badge-row" className="absolute left-2 right-2 bottom-2 flex flex-wrap items-end gap-1 pointer-events-none">
                     {/* Status chip: at most ONE by precedence PENDING > YOU */}
-                    {statusChip ? (
+                    {statusChip && (
                         <div className={`font-bold rounded-lg shadow-sm text-[0.6rem] px-2 py-1 pointer-events-auto ${statusChip.className}`}>
                             {statusChip.text}
                         </div>
-                    ) : <div />}
+                    )}
+
+                    {isPinned && (
+                        <span data-testid="card-pinned-chip" className={GRID_SCRIM_PILL}>{t('📌 PINNED')}</span>
+                    )}
 
                     {/* Price pill bottom-trailing */}
                     {showPrice && (
-                        <div className="ml-auto bg-nature-900/90 backdrop-blur-md text-white font-bold tracking-tight shadow-md bottom-2 px-2.5 py-1 rounded-lg text-sm pointer-events-auto">
-                            <span style={{ display: 'flex', flexDirection: 'row', alignItems: 'center', flexWrap: 'nowrap' }}>
-                                <span>{priceAmount(post.credits)}</span>
-                                <span className="text-[10px] font-normal opacity-80 pl-0.5 flex items-center" style={{ flexShrink: 0 }}>
-                                    <img src="/assets/bean.png" style={{ width: '12px', height: '12px', marginLeft: '2px', marginRight: '2px', flexShrink: 0 }} alt={t('B', undefined, 'the Beans sign')} />
-                                    {priceUnit(post.priceType)}
+                        <div className={`ml-auto bg-nature-900/90 backdrop-blur-md text-white font-bold tracking-tight shadow-md bottom-2 ${each && !freePrice ? 'px-2' : 'px-2.5'} py-1 rounded-lg text-sm pointer-events-auto`}>
+                            {each && !freePrice ? (
+                                <span data-testid="grid-each-price" style={{ display: 'flex', flexDirection: 'column', alignItems: 'flex-end' }}>
+                                    <BeansText text={each.price!} className="whitespace-nowrap" />
+                                    {each.allShort && <BeansText text={each.allShort} px={10} className="text-[10px] font-normal opacity-80 whitespace-nowrap leading-none" />}
                                 </span>
+                            ) : (
+                            <span style={{ display: 'flex', flexDirection: 'row', alignItems: 'center', flexWrap: 'nowrap' }}>
+                                {freePrice ? <span>{freePrice}</span> : (<>
+                                    <span>{priceAmount(post.price_c)}</span>
+                                    <span className="text-[10px] font-normal opacity-80 pl-0.5 flex items-center" style={{ flexShrink: 0 }}>
+                                        <img src="/assets/bean.png" style={{ width: '12px', height: '12px', marginLeft: '2px', marginRight: '2px', flexShrink: 0 }} alt={t('B', undefined, 'the Beans sign')} />
+                                        {priceUnit(post.priceType)}
+                                    </span>
+                                </>)}
                             </span>
+                            )}
                         </div>
                     )}
                 </div>
             </div>
 
-            {/* Content under the photo */}
-            <div className="p-3 flex flex-col gap-1 min-w-0 flex-1">
-                {/* Two-line title */}
-                <h3 dir="auto" className="font-bold text-sm text-nature-950 dark:text-white line-clamp-2 leading-snug">
+            {/* The four rows under the photo: a fixed block, the same at every width. */}
+            <div data-testid="grid-text-block" className={GRID_TEXT}>
+                {/* Rows 1 and 2: the title */}
+                <h3 dir="auto" className={`${GRID_TITLE} ${CARD_INK.title}`}>
                     {post.cashAlsoNeeded && <span className="mr-0.5">💸</span>}
                     {post.title}
                 </h3>
 
-                {/* Author line with PostAuthorTrust */}
-                {copyLine || <PostAuthorTrust
-                    callsign={authorName}
-                    energyCycled={authorEnergy}
-                    rating={authorRating}
-                    avatarUrl={authorAvatarUrl}
-                    publicKey={post.authorPublicKey}
-                    mode="compact"
-                    showTier={!beansMarked}
-                    isFounding={!beansMarked && !!post.authorFoundingNeeded}
-                    onOpenProfile={onOpenProfile}
-                />}
+                {/* Row 3: who (or, for a member's copy on the global community, its price at home) */}
+                <div className={GRID_ROW}>
+                    {copy ? (
+                        <p data-testid="listing-copy-line" className="m-0 min-w-0 truncate text-xs font-semibold text-nature-700 dark:text-nature-300">{copyPriceLine(copy)}</p>
+                    ) : (
+                        <PostAuthorTrust
+                            callsign={authorName}
+                            energyCycled={authorEnergy}
+                            rating={authorRating}
+                            avatarUrl={authorAvatarUrl}
+                            publicKey={post.authorPublicKey}
+                            mode="compact"
+                            showTier={!beansMarked}
+                            isFounding={!beansMarked && !!post.authorFoundingNeeded}
+                            className="min-w-0 flex-1"
+                        />
+                    )}
+                </div>
 
-                {pinnedChip && (
-                    <div className="mt-0.5">
-                        {pinnedChip}
-                    </div>
-                )}
-
-                {/* Recurring pill under the photo (market-card-43) */}
-                {post.repeatable && !isOwnPost && post.status !== 'pending' && (
-                    <div className="mt-0.5">
-                        <span className="text-[9px] font-black tracking-wider px-2 py-0.5 rounded-md bg-bp-chip-warn-tint text-bp-chip-warn-ink inline-block">
-                            {t('↻ RECURRING')}
-                        </span>
-                    </div>
-                )}
-
-                {/* Group lock line stays under the author */}
-                {groupScopeBadge && (
-                    <div className="mt-1">
-                        <span className="text-[9px] font-black tracking-wider px-1.5 py-0.5 rounded bg-bp-chip-ok-tint text-bp-chip-ok-ink border border-transparent block break-words">
-                            {groupScopeBadge}
-                        </span>
-                    </div>
-                )}
-
-                {/* Distance tag */}
-                {distanceTag && <div className="mt-0.5">{distanceTag}</div>}
-
-                {/* The reader's own deal on it (S4), and the paused pill */}
-                {dealPill && <div className="mt-1">{dealPill}</div>}
-                {pausedPill && <div className="mt-1">{pausedPill}</div>}
-
-                {/* Daily Pulse keeps its description and button */}
-                {isPulse && (
-                    <>
-                        {pulsePill && <div className="mt-1">{pulsePill}</div>}
-                        {post.description && (
-                            <p dir="auto" className="text-nature-600 dark:text-nature-400 leading-relaxed text-[11px] line-clamp-1 mt-2 mb-2">
-                                {post.description}
-                            </p>
-                        )}
-                        <div className="w-full rounded-full font-bold tracking-widest text-center transition-colors shadow-sm py-2 text-[10px] mt-auto bg-amber-100 text-amber-900 dark:bg-amber-900/60 dark:text-amber-300 border border-amber-400/60 cursor-default">
-                            {t('DAILY PULSE')}
-                        </div>
-                    </>
-                )}
+                {/* Row 4: how far, then at most one chip; blank when there is nothing to say */}
+                <div data-testid="grid-row-4" className={GRID_ROW}>
+                    {distanceTag}
+                    {rowChip}
+                </div>
             </div>
         </div>
     );

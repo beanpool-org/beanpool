@@ -15,6 +15,8 @@ const TWO_SEARCHES = {
     ...defaultHomeLayout(),
     cards: [...starterCards(), { id: 'search-aaaa', type: 'search', settings: { q: 'eggs' } }, { id: 'search-bbbb', type: 'search', settings: { q: 'jam' } }],
 };
+/** A Home with nothing on it, so every type's Add is offered (a newcomer's holds the default list, DESIGN-home-default-fable.md §2.2). */
+const EMPTY = { ...defaultHomeLayout(), cards: [] };
 
 describe('AddCardDialog', () => {
     it('three groups, this node\'s types only, "On Home" for one already there, "2 of 5 on Home", nothing locked', () => {
@@ -28,11 +30,38 @@ describe('AddCardDialog', () => {
         expect(screen.getByText('New in the Market is already on Home')).toHaveClass('sr-only');
         expect(within(screen.getByTestId('home-add-on-market')).getByText('On Home')).toHaveAttribute('aria-hidden', 'true');
         expect(screen.getByTestId('home-add-count-search')).toHaveTextContent('2 of 5 on Home');
-        expect(screen.getByRole('button', { name: 'Add Your Beans to Home' })).toBeInTheDocument();
+        // Your Beans and The Pulse are in the default list (DESIGN-home-default-fable.md §2.2; DESIGN-pulse-home-fable.md §3.5);
+        // Your enterprise is one it leaves out.
+        expect(screen.getByRole('button', { name: 'Add Your enterprise to Home' })).toBeInTheDocument();
+        expect(screen.getByTestId('home-add-on-pulse')).toHaveTextContent('On Home');
+        expect(screen.getByTestId('home-add-on-beans')).toHaveTextContent('On Home');
         expect(screen.queryByTestId('home-add-row-community')).toBeNull();
         expect(screen.queryByTestId('home-add-row-needs')).toBeNull();
         expect(dialog.textContent).not.toMatch(/lock|earn|tier|Ʀ/i);
         for (const b of within(dialog).getAllByRole('button')) expect(b.className).toContain('min-h-[44px]');
+    });
+
+    it('each row has a 10px dot in its card\'s hue before the name: decoration, no label, hidden from a screen reader, never shrunk (S2)', () => {
+        const { groups, full } = pickerGroups(LOCAL, null, 'admin');
+        render(<AddCardDialog groups={groups} full={full} onAdd={vi.fn()} onClose={vi.fn()} />);
+        const dot = (type: string) => screen.getByTestId(`home-add-dot-${type}`);
+        expect(dot('events').style.backgroundColor).toBe('var(--bp-card-violet-ink)');
+        expect(dot('market').style.backgroundColor).toBe('var(--bp-card-orange-ink)');
+        expect(dot('groups').style.backgroundColor).toBe('var(--bp-card-rose-ink)');
+        expect(dot('search').style.backgroundColor).toBe('var(--bp-card-orange-ink)');
+        for (const row of screen.getAllByTestId(/^home-add-row-/)) {
+            const d = row.querySelector('[data-testid^="home-add-dot-"]') as HTMLElement;
+            expect(d, row.getAttribute('data-testid') ?? '').not.toBeNull();
+            expect(d).toHaveAttribute('aria-hidden', 'true');
+            expect(d).not.toHaveAttribute('aria-label');
+            expect(d.textContent).toBe('');
+            expect(d.style.width).toBe('10px');
+            expect(d.style.height).toBe('10px');
+            expect(d.className).toContain('shrink-0');
+            // The name beside it can shrink and wrap; the gap is 6 CSS px whatever the text size (not rem), so the dot costs 16px.
+            expect(d.parentElement!.style.gap).toBe('6px');
+            expect(d.nextElementSibling!.className).toContain('min-w-0');
+        }
     });
 
     it('the worldwide community\'s picker has no Beans, deals, enterprise, Decide or Grow your community', () => {
@@ -44,7 +73,7 @@ describe('AddCardDialog', () => {
 
     it('Add on a type without settings adds it at once; a saved search asks its words first, then "Add to Home"', () => {
         const onAdd = vi.fn();
-        const { groups, full } = pickerGroups(LOCAL, null, 'admin');
+        const { groups, full } = pickerGroups(LOCAL, EMPTY, 'admin');
         render(<AddCardDialog groups={groups} full={full} onAdd={onAdd} onClose={vi.fn()} />);
         fireEvent.click(screen.getByRole('button', { name: 'Add Your Beans to Home' }));
         expect(onAdd).toHaveBeenCalledWith('beans', undefined);
@@ -198,7 +227,7 @@ describe('the Decide settings (My votes)', () => {
 
     it("the picker's Add on Decide opens the settings first, since Decide has one", () => {
         const onAdd = vi.fn();
-        const { groups, full } = pickerGroups(LOCAL, null, 'admin');
+        const { groups, full } = pickerGroups(LOCAL, EMPTY, 'admin');
         render(<AddCardDialog groups={groups} full={full} onAdd={onAdd} onClose={vi.fn()} />);
         fireEvent.click(screen.getByRole('button', { name: 'Add Decide to Home' }));
         expect(onAdd).not.toHaveBeenCalled();

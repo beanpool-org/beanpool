@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import type { NodeProfile } from '../../lib/profiles';
-import { fetchAppVersions, getTfaSessionToken, type AppPlatformVersions, type AppVersionsResponse } from '../../lib/node-client';
+import { fetchAppVersions, type AppPlatformVersions, type AppVersionsResponse } from '../../lib/node-client';
 import { nodeCredential } from '../../lib/profiles';
 
 /**
@@ -106,13 +106,13 @@ export function AppVersionsCard({ node }: { node: NodeProfile }) {
         // Cleared first, so one node's numbers never show under another's name while the next loads.
         setData(null);
         setError(null);
-        fetchAppVersions(node.url, nodeCredential(node), getTfaSessionToken(node.id))
+        fetchAppVersions(node.url, nodeCredential(node))
             .then((res) => {
                 if (cancelled) return;
                 // Anything but the shape this card reads (a proxy's page, a build that answers something else) is said in
                 // words, never read: a missing field here took the whole Home section down.
                 if (!res || typeof res !== 'object' || !res.platforms || typeof res.platforms !== 'object') {
-                    setError("This node's build doesn't count app versions yet. Update it to see them.");
+                    setError("This node's answer was not a count of app versions.");
                     return;
                 }
                 setData(res);

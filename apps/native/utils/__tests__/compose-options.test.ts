@@ -8,8 +8,10 @@ import { describe, it, expect } from 'vitest';
 import * as fs from 'node:fs';
 import * as path from 'node:path';
 import {
+    KNOWLEDGE_COMPOSE_OPTION,
     NEW_POST_TYPES,
     TOOL_DRAFT_FRESH_MS,
+    composeOptions,
     clearDraftToolMarker,
     composeCarriesPin,
     composeOptionA11yLabel,
@@ -26,11 +28,11 @@ describe('the compose chooser', () => {
         expect(NEW_POST_TYPES.map(o => o.id)).toEqual(['offer', 'need', 'poll', 'event']);
     });
 
-    it('words each one the way the Market tab always has', () => {
+    it('says plainly what each kind is: an Offer is what you give or do, a Need is what you look for (Marty, 9 Nov)', () => {
         expect(NEW_POST_TYPES.map(o => o.title)).toEqual(['Offer', 'Need', 'Community Poll', 'Event']);
         expect(NEW_POST_TYPES.map(o => o.description)).toEqual([
-            'List goods, skills, food, or tools on the map',
-            'Ask your neighbours for something you need',
+            "Something you'll give or do for others",
+            "Something you're looking for",
             'Ask a question with 2–4 options in the feed',
             'A gathering with a time and a place',
         ]);
@@ -45,6 +47,28 @@ describe('the compose chooser', () => {
 
     it('lists each type exactly once', () => {
         expect(new Set(NEW_POST_TYPES.map(o => o.id)).size).toBe(NEW_POST_TYPES.length);
+    });
+});
+
+describe('the fifth row: Local knowledge (slice K4)', () => {
+    it("is offered after the four only where Learn is live, in the design's words", () => {
+        expect(composeOptions({ learn: true }).map(o => o.id)).toEqual(['offer', 'need', 'poll', 'event', 'knowledge']);
+        expect(composeOptions({ learn: false }).map(o => o.id)).toEqual(['offer', 'need', 'poll', 'event']);
+        expect(KNOWLEDGE_COMPOSE_OPTION).toEqual({ id: 'knowledge', emoji: '📖', title: 'Local knowledge', description: 'Something worth knowing about this place' });
+        expect(composeOptionA11yLabel(KNOWLEDGE_COMPOSE_OPTION)).toBe('Local knowledge: Something worth knowing about this place');
+    });
+
+    it("opens Learn's form, a screen of its own, and never carries a map pin", () => {
+        expect(composeTargetFor('knowledge')).toBe('knowledge-screen');
+        expect(composeCarriesPin('knowledge')).toBe(false);
+    });
+
+    it('each host opens that screen for it, so no choice is dropped (Home, the Market, the listing screen the map forwards to)', () => {
+        const root = path.resolve(__dirname, '../..');
+        for (const rel of ['app/(tabs)/index.tsx', 'app/(tabs)/market.tsx', 'app/new-listing.tsx']) {
+            const src = fs.readFileSync(path.join(root, rel), 'utf8');
+            expect(src, rel).toMatch(/'knowledge-screen'\) \{ router\.(push|replace)\('\/learn\/new'\)/);
+        }
     });
 });
 
@@ -127,6 +151,8 @@ describe('saved draft decisions for openComposer (tool-draft-composer)', () => {
         postDescription: 'Available all weekend, sharp blade.',
         postCredits: '5',
         postPriceType: 'daily',
+        postItemCount: '',
+        postItemLot: '',
         postRepeatable: false,
         postCashAlsoNeeded: false,
         postPhotos: ['data:image/jpeg;base64,abc'],
@@ -149,6 +175,8 @@ describe('saved draft decisions for openComposer (tool-draft-composer)', () => {
         postDescription: 'For mulch this Saturday',
         postCredits: '',
         postPriceType: 'fixed',
+        postItemCount: '',
+        postItemLot: '',
         postRepeatable: false,
         postCashAlsoNeeded: false,
         postPhotos: [],
@@ -182,8 +210,12 @@ describe('saved draft decisions for openComposer (tool-draft-composer)', () => {
         expect(decideDraftOpen(JSON.parse(stored), ANCHOR, toolDraft.savedAt + 2_000)).toBe('open-tool');
         expect(restoredByMap(stored)).toEqual({
             PostType: 'offer', PostCategory: 'tools', PostTags: [], PostFreeTags: [], PostTitle: 'Lawnmower for loan', PostDescription: 'Available all weekend, sharp blade.',
-            PostCredits: '5', PostPriceType: 'daily', PostRepeatable: false, PostCashAlsoNeeded: false, PostPhotos: ['data:image/jpeg;base64,abc'],
+            // The unit the draft names goes to the composer's PICKED unit (the one in force is derived from it, and is Total again
+            // where the node does not take Each); the count and the price for all of them go with it, empty for a door's draft.
+            PostCredits: '5', PickedPriceType: 'daily', PostItemCount: '', PostItemLot: '', PostRepeatable: false, PostCashAlsoNeeded: false, PostPhotos: ['data:image/jpeg;base64,abc'],
             PostLat: null, PostLng: null, PostReach: 'local', PostReachPeers: [],
+            // The photo box's helping line (D5, DESIGN-credit-unlock-offer-fable.md §2.6): only an idea's draft carries one.
+            PhotoHint: '',
         });
     });
 

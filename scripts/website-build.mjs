@@ -13,11 +13,15 @@
  * - Language row in the footer with all 25 languages in their own native names.
  * - RTL direction (`dir="rtl"` on <body>) for Arabic, Persian and Urdu.
  * - Outdated translation detection ("This page is newer in English." banner linking to English).
+ * - A "Machine translation. Read the English original →" line on every translated page (MACHINE_WORDS), above the stale banner.
  * - Legal pages banner mechanism ("This is a translation to help you read it. The English version, dated <date>, is the one that applies.")
  *   with no legal translations shipped in this slice.
  * - Relative link rewrites: links to translated pages remain in <lang>/, links to untranslated pages (like legal) link to English.
- * - Asset path rewrites: relative paths (style.css, bean.png, fonts/, main.js) adjust for <lang>/ subdirectories.
+ * - Asset path rewrites: relative paths (style.css, bean.png, fonts/, main.js, assets/ in src and in every srcset candidate) adjust for <lang>/ subdirectories.
  * - The Android download (beanpool.org/android): version, address, size and digest from apps/website-src/android-apk.json.
+ * - The sign-in return pages (apps/website/auth/*.html and apps/pwa/public/auth/facebook.html): generated from
+ *   apps/website-src/auth/bounce.html, packages/beanpool-core/src/auth-bounce-words.ts and core's catalogs; each page picks its
+ *   language when it opens (see "Sign-in return pages" below).
  *
  * Modes:
  *   node scripts/website-build.mjs            Builds all pages from apps/website-src/content/ into apps/website/<lang>/
@@ -78,6 +82,36 @@ export const LEGAL_PAGES = Object.freeze([
 
 export const ALL_PAGES = Object.freeze([...TRANSLATED_PAGES, ...LEGAL_PAGES]);
 
+/**
+ * Device detection snippet shared between global.html, index.html and 404.html (global-direct).
+ * Identifies iOS (including iPadOS reporting as Mac with touch) and Android.
+ */
+export const DEVICE_DETECTION_CODE = [
+    "var ua = navigator.userAgent || '';",
+    "var isIOS = /iphone|ipad|ipod/i.test(ua) || (/Macintosh/.test(ua) && 'ontouchend' in document);",
+    "var isAndroid = !isIOS && /android/i.test(ua);"
+].join('\n');
+
+/**
+ * Inline script for index.html and 404.html: on a computer, sends Door 1 straight to global.beanpool.org with the page's lang
+ * and hides the browser line under it. Phones keep relative /global.
+ */
+export const GLOBAL_DIRECT_SCRIPT = `                    <script>
+                    // On a computer, the yellow button goes straight to the global community and the browser line is hidden.
+                    (function () {
+                        var ua = navigator.userAgent || '';
+                        var isIOS = /iphone|ipad|ipod/i.test(ua) || (/Macintosh/.test(ua) && 'ontouchend' in document);
+                        var isAndroid = !isIOS && /android/i.test(ua);
+                        if (!isIOS && !isAndroid) {
+                            var btn = document.querySelector('.hero-door a.btn-primary');
+                            var browserLine = document.querySelector('.hero-door .door-browser');
+                            var lang = (document.documentElement && document.documentElement.lang) || 'en';
+                            if (btn) btn.href = lang === 'en' ? 'https://global.beanpool.org' : 'https://global.beanpool.org/?lang=' + encodeURIComponent(lang);
+                            if (browserLine) browserLine.hidden = true;
+                        }
+                    })();
+                    </script>`;
+
 /** Accessible name words for the top menu language selector per language. */
 export const CHOOSE_LANGUAGE_WORDS = Object.freeze({
     en: 'Choose language',
@@ -134,6 +168,40 @@ export const STALE_WORDS = Object.freeze({
     fil: { note: 'Mas bago ang pahinang ito sa Ingles.', link: 'Basahin ang kasalukuyang bersyon sa Ingles →' },
     ja: { note: 'このページは英語版の方が新しいです。', link: '現在の英語版を読む →' },
     ko: { note: '이 페이지는 영어로 된 최신 버전이 있습니다.', link: '현재 영어 버전 읽기 →' },
+});
+
+/**
+ * The label every translated page carries (house rule: a machine translation says so; cold review d5, 7 Nov 2026).
+ * English: "Machine translation. Read the English original →". These 24 lines are themselves MACHINE DRAFTS, not yet read by a
+ * speaker of each language; a volunteer or a funded pass replaces them. Right-to-left languages (ar, fa, ur) end the link with ←,
+ * as the stale-page words above do.
+ */
+export const MACHINE_WORDS = Object.freeze({
+    en: { note: 'Machine translation.', link: 'Read the English original →' },
+    es: { note: 'Traducción automática.', link: 'Leer el original en inglés →' },
+    pt: { note: 'Tradução automática.', link: 'Ler o original em inglês →' },
+    hi: { note: 'मशीनी अनुवाद।', link: 'अंग्रेज़ी मूल पढ़ें →' },
+    bn: { note: 'যান্ত্রিক অনুবাদ।', link: 'ইংরেজি মূল পড়ুন →' },
+    fr: { note: 'Traduction automatique.', link: "Lire l'original en anglais →" },
+    ar: { note: 'ترجمة آلية.', link: 'اقرأ الأصل الإنجليزي ←' },
+    id: { note: 'Terjemahan mesin.', link: 'Baca aslinya dalam bahasa Inggris →' },
+    ru: { note: 'Машинный перевод.', link: 'Читать оригинал на английском →' },
+    'zh-Hans': { note: '机器翻译。', link: '阅读英文原文 →' },
+    'zh-Hant': { note: '機器翻譯。', link: '閱讀英文原文 →' },
+    it: { note: 'Traduzione automatica.', link: "Leggi l'originale in inglese →" },
+    de: { note: 'Maschinelle Übersetzung.', link: 'Englisches Original lesen →' },
+    tr: { note: 'Makine çevirisi.', link: 'İngilizce aslını okuyun →' },
+    sw: { note: 'Tafsiri ya mashine.', link: 'Soma asili la Kiingereza →' },
+    ml: { note: 'മെഷീൻ വിവർത്തനം.', link: 'ഇംഗ്ലീഷ് മൂലം വായിക്കുക →' },
+    ta: { note: 'இயந்திர மொழிபெயர்ப்பு.', link: 'ஆங்கில மூலத்தைப் படிக்கவும் →' },
+    uk: { note: 'Машинний переклад.', link: 'Читати оригінал англійською →' },
+    ur: { note: 'مشینی ترجمہ۔', link: 'انگریزی اصل پڑھیں ←' },
+    fa: { note: 'ترجمهٔ ماشینی.', link: 'اصل انگلیسی را بخوانید ←' },
+    vi: { note: 'Bản dịch máy.', link: 'Đọc bản gốc tiếng Anh →' },
+    el: { note: 'Αυτόματη μετάφραση.', link: 'Διαβάστε το αγγλικό πρωτότυπο →' },
+    fil: { note: 'Salin ng makina.', link: 'Basahin ang orihinal sa Ingles →' },
+    ja: { note: '機械翻訳です。', link: '英語の原文を読む →' },
+    ko: { note: '기계 번역입니다.', link: '영어 원문 읽기 →' },
 });
 
 /** Legal banner words per language: "This is a translation to help you read it. The English version, dated <date>, is the one that applies." */
@@ -215,12 +283,14 @@ const NO_APK_RELEASE = Object.freeze({ url: '', version: '', mb: '', file: '', s
 
 /**
  * Computes canonical content hash of English HTML (sha256, first 16 hex digits).
- * Ignores dynamic frame elements (hreflang alternate tags, footer languages row, comments, whitespace) and the Android
- * download's per-release values.
+ * Ignores dynamic frame elements (hreflang alternate tags, link-preview <meta> tags, structured data, footer languages row,
+ * comments, whitespace) and the Android download's per-release values.
  */
 export function pageContentHash(html) {
     const canonical = applyApkRelease(html, NO_APK_RELEASE)
         .replace(/<link\b[^>]*\/?>/gi, '')
+        .replace(SOCIAL_META_RE, '')
+        .replace(JSON_LD_RE, '')
         .replace(/<script\b[^>]*\bsrc=[^>]*\s*(?:\/>|>[\s\S]*?<\/script>)/gi, '')
         .replace(/<div\s+class="footer-languages"[\s\S]*?<\/div>/gi, '')
         .replace(/<details\s+class="lang-menu[^"]*"[\s\S]*?<\/details>/gi, '')
@@ -266,6 +336,206 @@ export function buildHreflangTags(page) {
     lines.push(`    <link rel="alternate" hreflang="x-default" href="${defaultHref}">`);
 
     return lines.join('\n');
+}
+
+/** The page's own address on beanpool.org in one language: extensionless, like the hreflang tags. */
+export function pageUrl(page, lang) {
+    const slug = page === 'index.html' ? '' : page.replace(/\.html$/, '');
+    return lang === 'en' ? `https://beanpool.org/${slug}` : `https://beanpool.org/${lang}/${slug}`;
+}
+
+/**
+ * The canonical tag: tells search engines this address is the page, not the copy at beanpool-org.pages.dev or a ?query variant.
+ * The 404 page has none: it is served at every unknown address.
+ */
+export function buildCanonicalTag(page, lang) {
+    if (page === '404.html') return '';
+    return `    <link rel="canonical" href="${pageUrl(page, lang)}">`;
+}
+
+/** The link-preview image every page shares (scripts/website-og-image.mjs draws it). */
+export const OG_IMAGE_URL = 'https://beanpool.org/og-image.jpg';
+export const OG_IMAGE_ALT = 'The BeanPool bean logo beside the words BeanPool and Exchange for Communities, Not Commercial Banks';
+
+/** Facebook's own locale codes (ll_CC): og:locale takes these, not the BCP 47 tags the pages use. */
+export const OG_LOCALES = Object.freeze({
+    en: 'en_AU', es: 'es_ES', pt: 'pt_BR', hi: 'hi_IN', bn: 'bn_BD', fr: 'fr_FR', ar: 'ar_AR', id: 'id_ID', ru: 'ru_RU',
+    'zh-Hans': 'zh_CN', 'zh-Hant': 'zh_TW', it: 'it_IT', de: 'de_DE', tr: 'tr_TR', sw: 'sw_KE', ml: 'ml_IN', ta: 'ta_IN',
+    uk: 'uk_UA', ur: 'ur_PK', fa: 'fa_IR', vi: 'vi_VN', el: 'el_GR', fil: 'fil_PH', ja: 'ja_JP', ko: 'ko_KR'
+});
+
+/** The Open Graph and Twitter card <meta> tags, one per line with the head's indent; the builder owns them. */
+const SOCIAL_META_RE = /[ \t]*<meta\s+(?:property="og:|name="twitter:)[^>]*>[ \t]*\n?/gi;
+/** The structured-data script the builder writes (the only ld+json on the pages). */
+const JSON_LD_RE = /[ \t]*<script\s+type="application\/ld\+json">[\s\S]*?<\/script>[ \t]*\n?/gi;
+
+const NAMED_ENTITIES = { amp: '&', lt: '<', gt: '>', quot: '"', apos: "'", nbsp: '\u00a0' };
+
+/** Text as written in the HTML source to the characters it stands for. */
+function decodeEntities(s) {
+    return s.replace(/&(?:#(\d+)|#x([0-9a-f]+)|([a-z]+));/gi, (m, dec, hex, name) => {
+        if (dec) return String.fromCodePoint(Number(dec));
+        if (hex) return String.fromCodePoint(parseInt(hex, 16));
+        return name.toLowerCase() in NAMED_ENTITIES ? NAMED_ENTITIES[name.toLowerCase()] : m;
+    });
+}
+
+const escapeAttr = (s) => s.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+
+/** The page's own <title> and meta description as plain text (entities decoded); null for one the page does not have. */
+export function readPageSummary(html) {
+    const title = html.match(/<title>([\s\S]*?)<\/title>/i)?.[1];
+    const description = html.match(/<meta\s+name="description"\s+content="([^"]*)"/i)?.[1];
+    return {
+        title: title === undefined ? null : decodeEntities(title.trim()),
+        description: description === undefined ? null : decodeEntities(description.trim())
+    };
+}
+
+/**
+ * Open Graph + Twitter card tags: a shared link shows the page's own title and description with the share image, in the page's
+ * language. The 404 page has none: it is served at every unknown address.
+ */
+export function buildSocialTags(html, page, lang) {
+    if (page === '404.html') return '';
+    const { title, description } = readPageSummary(html);
+    const tag = (key, value, attr = 'property') => `    <meta ${attr}="${key}" content="${escapeAttr(value)}">`;
+    return [
+        tag('og:type', 'website'),
+        tag('og:site_name', 'BeanPool'),
+        ...(title ? [tag('og:title', title)] : []),
+        ...(description ? [tag('og:description', description)] : []),
+        tag('og:url', pageUrl(page, lang)),
+        tag('og:image', OG_IMAGE_URL),
+        tag('og:image:width', '1200'),
+        tag('og:image:height', '630'),
+        tag('og:image:alt', OG_IMAGE_ALT),
+        tag('og:locale', OG_LOCALES[lang]),
+        tag('twitter:card', 'summary_large_image', 'name')
+    ].join('\n');
+}
+
+const PLAY_STORE_URL = /https:\/\/play\.google\.com\/store\/apps\/details\?id=[A-Za-z0-9._]+/;
+const APP_STORE_URL = /https:\/\/apps\.apple\.com\/[a-z]{2}\/app\/[a-z0-9-]+\/id\d+/;
+
+/**
+ * Structured data for the home page: who runs BeanPool, the site, and the app. Only what the page already says; the two store
+ * addresses are read from the page's own badges (the Play one without the page's &hl= language), so they cannot drift.
+ * applicationCategory is LifestyleApplication: BeanPool is a community's way of trading help and goods, and FinanceApplication would
+ * present it as banking, which the site says it is not.
+ */
+export function buildJsonLd(html, lang) {
+    const play = html.match(PLAY_STORE_URL);
+    const apple = html.match(APP_STORE_URL);
+    if (!play || !apple) throw new Error('index.html: the Google Play and App Store links are needed for the structured data');
+    const url = pageUrl('index.html', lang);
+    const graph = {
+        '@context': 'https://schema.org',
+        '@graph': [
+            {
+                '@type': 'Organization',
+                '@id': 'https://beanpool.org/#organization',
+                name: 'The BeanPool Project',
+                url: 'https://beanpool.org/',
+                logo: 'https://beanpool.org/bean.png',
+                sameAs: ['https://github.com/beanpool-org/beanpool']
+            },
+            {
+                '@type': 'WebSite',
+                '@id': `${url}#website`,
+                name: 'BeanPool',
+                url,
+                inLanguage: lang,
+                publisher: { '@id': 'https://beanpool.org/#organization' }
+            },
+            {
+                '@type': 'SoftwareApplication',
+                '@id': 'https://beanpool.org/#app',
+                name: 'BeanPool',
+                url: 'https://beanpool.org/',
+                applicationCategory: 'LifestyleApplication',
+                operatingSystem: 'Android, iOS, Web',
+                offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
+                installUrl: [play[0], apple[0]],
+                publisher: { '@id': 'https://beanpool.org/#organization' }
+            }
+        ]
+    };
+    const json = JSON.stringify(graph, null, 2).replace(/</g, '\\u003c').split('\n').map((l) => `    ${l}`).join('\n');
+    return `    <script type="application/ld+json">\n${json}\n    </script>`;
+}
+
+function injectHeadLinks(out, page, lang) {
+    out = out.replace(/\s*<link\s+rel="canonical"\s+href="[^"]*"\s*\/?>/gi, '');
+    out = out.replace(/(\s*<link\s+rel="alternate"\s+hreflang="[^"]*"\s+href="[^"]*"\s*\/?>)+/gi, '');
+    out = out.replace(SOCIAL_META_RE, '').replace(JSON_LD_RE, '');
+    const blocks = [buildCanonicalTag(page, lang), buildHreflangTags(page), buildSocialTags(out, page, lang)];
+    if (page === 'index.html') blocks.push(buildJsonLd(out, lang));
+    return out.replace(/<\/head>/i, `${blocks.filter(Boolean).join('\n')}\n</head>`);
+}
+
+export const SITEMAP_FILE = path.join(WEBSITE_DIR, 'sitemap.xml');
+
+/**
+ * sitemap.xml: every page in every language it is published in (the 404 page left out), each with its language alternates,
+ * so search engines find all 25 languages. Built from the same page lists as the hreflang tags; --check keeps it in step.
+ */
+export function buildSitemap(websiteDir = WEBSITE_DIR) {
+    const published = (page, lang) => fs.existsSync(lang === 'en' ? path.join(websiteDir, page) : path.join(websiteDir, lang, page));
+    const lines = [
+        '<?xml version="1.0" encoding="UTF-8"?>',
+        '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">'
+    ];
+    for (const page of ALL_PAGES) {
+        if (page === '404.html') continue;
+        const langs = LANGS.filter((lang) => published(page, lang));
+        for (const lang of langs) {
+            lines.push('  <url>', `    <loc>${pageUrl(page, lang)}</loc>`);
+            if (langs.length > 1) {
+                for (const alt of langs) {
+                    lines.push(`    <xhtml:link rel="alternate" hreflang="${alt}" href="${pageUrl(page, alt)}"/>`);
+                }
+                lines.push(`    <xhtml:link rel="alternate" hreflang="x-default" href="${pageUrl(page, 'en')}"/>`);
+            }
+            lines.push('  </url>');
+        }
+    }
+    lines.push('</urlset>', '');
+    return lines.join('\n');
+}
+
+export const OG_IMAGE_FILE = path.join(WEBSITE_DIR, 'og-image.jpg');
+
+/** A JPEG's width and height, from its first start-of-frame marker; null if it is not a JPEG. */
+function jpegSize(buf) {
+    if (buf.length < 4 || buf[0] !== 0xff || buf[1] !== 0xd8) return null;
+    let i = 2;
+    while (i + 9 < buf.length) {
+        if (buf[i] !== 0xff) return null;
+        const marker = buf[i + 1];
+        const len = buf.readUInt16BE(i + 2);
+        if (marker >= 0xc0 && marker <= 0xcf && ![0xc4, 0xc8, 0xcc].includes(marker)) {
+            return { height: buf.readUInt16BE(i + 5), width: buf.readUInt16BE(i + 7) };
+        }
+        i += 2 + len;
+    }
+    return null;
+}
+
+/**
+ * What `--check` says about the share image every page's og:image points at: present, a 1200 x 630 JPEG (the doodle and the
+ * rainbow band as a palette PNG), light enough for a chat preview.
+ */
+export function checkOgImage(file = OG_IMAGE_FILE) {
+    const name = `apps/website/${path.basename(file)}`;
+    if (!fs.existsSync(file)) return [`${name} is missing; run 'node scripts/website-og-image.mjs'`];
+    const buf = fs.readFileSync(file);
+    const size = jpegSize(buf);
+    if (!size) return [`${name} is not a JPEG`];
+    const errors = [];
+    if (size.width !== 1200 || size.height !== 630) errors.push(`${name} is ${size.width}x${size.height}; the og:image tags say 1200x630`);
+    if (buf.length > 200 * 1024) errors.push(`${name} is ${Math.round(buf.length / 1024)} KB; keep it under 200 KB`);
+    return errors;
 }
 
 /**
@@ -408,10 +678,8 @@ export function formatEnglishPage(page, html) {
     // 1. Ensure <html lang="en">
     out = out.replace(/<html(?:\s+lang="[^"]*")?/i, '<html lang="en"');
 
-    // 2. Insert or replace hreflang tags inside <head>
-    const hreflangBlock = buildHreflangTags(page);
-    out = out.replace(/(\s*<link\s+rel="alternate"\s+hreflang="[^"]*"\s+href="[^"]*"\s*\/?>)+/gi, '');
-    out = out.replace(/<\/head>/i, `${hreflangBlock}\n</head>`);
+    // 2. Insert or replace the canonical and hreflang tags inside <head>
+    out = injectHeadLinks(out, page, 'en');
 
     // 3. Insert or replace footer languages row inside <footer>
     if (out.includes('<footer>')) {
@@ -480,6 +748,8 @@ export function renderTranslatedPage(lang, page, sourceContent, englishHtml) {
     out = out.replace(/\bhref="fonts\//g, 'href="../fonts/');
     out = out.replace(/\bsrc="main\.js(\?v=[^"]*)?"/g, 'src="../main.js$1"');
     out = out.replace(/\bsrc="assets\//g, 'src="../assets/');
+    // srcset="assets/a.webp 1x, assets/b.webp 2x" (on <img> and on <picture>'s <source>): every candidate in the list moves, not only the first
+    out = out.replace(/\bsrcset="([^"]*)"/g, (match, list) => `srcset="${list.replace(/(^\s*|,\s*)assets\//g, '$1../assets/')}"`);
     out = out.replace(/\bhref="(?:(?:\.\.\/)+)?guide\/([^"#?]+)(#[^"]*)?"/g, (match, slug, anchor) => {
         const langGuideFile = path.join(WEBSITE_DIR, 'guide', lang, slug);
         const hashPart = anchor || '';
@@ -516,10 +786,8 @@ export function renderTranslatedPage(lang, page, sourceContent, englishHtml) {
         return `href="https://play.google.com/store/apps/details?${cleanQuery}&amp;hl=${lang}"`;
     });
 
-    // 5. Insert hreflang tags
-    const hreflangBlock = buildHreflangTags(page);
-    out = out.replace(/(\s*<link\s+rel="alternate"\s+hreflang="[^"]*"\s+href="[^"]*"\s*\/?>)+/gi, '');
-    out = out.replace(/<\/head>/i, `${hreflangBlock}\n</head>`);
+    // 5. Insert the canonical and hreflang tags
+    out = injectHeadLinks(out, page, lang);
 
     // 6. Insert footer language row
     if (out.includes('<footer>')) {
@@ -534,6 +802,7 @@ export function renderTranslatedPage(lang, page, sourceContent, englishHtml) {
     // 7. Inject banner if stale ("newer in English") or if legal page
     out = out.replace(/\s*<div\s+class="website-stale-banner"[\s\S]*?<\/div>/gi, '');
     out = out.replace(/\s*<div\s+class="website-legal-banner"[\s\S]*?<\/div>/gi, '');
+    out = out.replace(/\s*<div\s+class="website-machine-banner"[\s\S]*?<\/div>/gi, '');
 
     const enHref = `../${page}`;
 
@@ -548,6 +817,11 @@ export function renderTranslatedPage(lang, page, sourceContent, englishHtml) {
         const banner = `    <div class="website-legal-banner"><p>${bannerText} <a href="${enHref}">English (${date})</a></p></div>`;
         out = injectBanner(out, banner);
     }
+
+    // 7b. Every translated page says it is a machine translation and links to its English original. Injected last, so it
+    // sits above the stale or legal banner.
+    const machine = MACHINE_WORDS[lang] || MACHINE_WORDS.en;
+    out = injectBanner(out, `    <div class="website-machine-banner"><p>${machine.note} <a href="${enHref}">${machine.link}</a></p></div>`);
 
     // 8. Ensure main.js is loaded on pages with navigation (except global.html and status.html)
     if (PAGES_WITH_MAIN_JS.includes(page) && !out.includes('main.js')) {
@@ -587,6 +861,124 @@ export function draftLanguage(lang) {
     }
 }
 
+// ── Sign-in return pages ─────────────────────────────────────────────────────────────────────────────────────────
+//
+// A provider (Google, Facebook, Instagram, TikTok) sends the member back to one FIXED address (https://beanpool.org/auth/<provider>,
+// registered with the provider), so the page cannot be a per-language copy at a per-language address the way the 11 translated pages
+// are. Instead each page carries a table of the languages that have a translation of its few sentences and picks one when it opens:
+// the member's own choice (the web app's `beanpool-language`; beanpool.org's `beanpool_lang`), else the browser's, else English.
+// The pages are generated, so the five stay the same page: apps/website-src/auth/bounce.html (the template and the picker), the
+// English and its ids from packages/beanpool-core/src/auth-bounce-words.ts, the translations from core's catalogs
+// (packages/beanpool-core/words/<lang>.json, keyed by the English: the same words the translation pass already fills in). A language
+// with no translation of a sentence shows the English; a missing translation is never a failure.
+
+const AUTH_TEMPLATE = path.join(REPO_ROOT, 'apps', 'website-src', 'auth', 'bounce.html');
+const AUTH_WORDS_SOURCE = path.join(REPO_ROOT, 'packages', 'beanpool-core', 'src', 'auth-bounce-words.ts');
+const CORE_WORDS_DIR = path.join(REPO_ROOT, 'packages', 'beanpool-core', 'words');
+
+/** The five pages: beanpool.org's four, and the web app's own Facebook return (served by every node at /auth/facebook.html). */
+export const AUTH_PAGES = Object.freeze([
+    { provider: 'Google', id: 'google', message: 'signIn', out: 'apps/website/auth/google.html' },
+    { provider: 'Facebook', id: 'facebook', message: 'authentication', out: 'apps/website/auth/facebook.html' },
+    { provider: 'Instagram', id: 'instagram', message: 'authentication', out: 'apps/website/auth/instagram.html' },
+    { provider: 'TikTok', id: 'tiktok', message: 'authentication', out: 'apps/website/auth/tiktok.html' },
+    { provider: 'Facebook', id: 'facebook', message: 'authentication', out: 'apps/pwa/public/auth/facebook.html' },
+]);
+
+/** The ids and English of auth-bounce-words.ts (`id: word('…')` lines), read as text so this script needs no TypeScript. */
+export function readAuthWords(file = AUTH_WORDS_SOURCE) {
+    const words = {};
+    for (const line of fs.readFileSync(file, 'utf8').split('\n')) {
+        const m = /^\s*(\w+):\s*word\((["'])(.+)\2\),?\s*$/.exec(line);
+        if (m) words[m[1]] = m[3];
+    }
+    if (Object.keys(words).length === 0) throw new Error(`no word('…') lines found in ${path.relative(REPO_ROOT, file)}`);
+    return words;
+}
+
+/** Core's catalogs for the 24 languages that have files (a language with no file yet is simply untranslated). */
+export function readCoreCatalogs(dir = CORE_WORDS_DIR) {
+    const catalogs = {};
+    for (const lang of GUIDE_LANGS) {
+        const file = path.join(dir, `${lang}.json`);
+        if (fs.existsSync(file)) catalogs[lang] = JSON.parse(fs.readFileSync(file, 'utf8'));
+    }
+    return catalogs;
+}
+
+/** { lang: { id: translated } } for the languages that have at least one of the sentences; a sentence with no translation is left out. */
+export function authTables(words, catalogs) {
+    const tables = {};
+    for (const lang of GUIDE_LANGS) {
+        const table = {};
+        for (const [id, english] of Object.entries(words)) {
+            const said = catalogs?.[lang]?.[english];
+            if (typeof said === 'string' && said.trim()) table[id] = said;
+        }
+        if (Object.keys(table).length > 0) tables[lang] = table;
+    }
+    return tables;
+}
+
+const escapeText = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+/** JSON for a <script>: never a closing tag or comment opener, never a line separator that old engines refuse. */
+const LINE_SEPARATORS = new RegExp(`[${String.fromCharCode(0x2028)}${String.fromCharCode(0x2029)}]`, 'g');
+const scriptJson = (value) => JSON.stringify(value).replace(/</g, '\\u003c').replace(LINE_SEPARATORS, (c) => `\\u${c.charCodeAt(0).toString(16)}`);
+
+/** One return page, as the build writes it. `words` and `catalogs` are the English and the translations (tests pass their own). */
+export function renderAuthPage(page, { words = readAuthWords(), catalogs = readCoreCatalogs() } = {}) {
+    for (const id of ['title', 'heading', page.message, 'open']) {
+        if (typeof words[id] !== 'string') throw new Error(`auth-bounce-words.ts has no "${id}" sentence`);
+    }
+    const english = (id) => escapeText(words[id].split('{provider}').join(page.provider));
+    const fills = {
+        TITLE: english('title'),
+        HEADING: english('heading'),
+        MESSAGE_ID: page.message,
+        MESSAGE: english(page.message),
+        OPEN: english('open'),
+        WORDS: scriptJson(authTables(words, catalogs)),
+        LANGS: scriptJson(LANGS),
+        PROVIDER_JSON: scriptJson(page.provider),
+        PROVIDER_ID: page.id,
+    };
+    // One pass over the template: what a placeholder is replaced with is never read for placeholders again (a translation
+    // that contains "{{PROVIDER_ID}}" stays as written).
+    return fs.readFileSync(AUTH_TEMPLATE, 'utf8').replace(/\r\n/g, '\n').replace(/\{\{([A-Z_]+)\}\}/g, (whole, name) => {
+        if (!Object.hasOwn(fills, name)) throw new Error(`apps/website-src/auth/bounce.html has a placeholder this build does not know: ${whole}`);
+        return fills[name];
+    });
+}
+
+/** Writes the five pages (only the ones that changed). Returns the paths it wrote. */
+export function buildAuthPages(options) {
+    const wrote = [];
+    for (const page of AUTH_PAGES) {
+        const file = path.join(REPO_ROOT, page.out);
+        const html = renderAuthPage(page, options);
+        if (!fs.existsSync(file) || fs.readFileSync(file, 'utf8') !== html) {
+            fs.mkdirSync(path.dirname(file), { recursive: true });
+            fs.writeFileSync(file, html, 'utf8');
+            wrote.push(page.out);
+        }
+    }
+    return wrote;
+}
+
+/** What `--check` says about the five pages: each exists and is exactly what the build writes now. */
+export function checkAuthPages(options) {
+    const errors = [];
+    for (const page of AUTH_PAGES) {
+        const file = path.join(REPO_ROOT, page.out);
+        if (!fs.existsSync(file)) {
+            errors.push(`missing sign-in return page: ${page.out}; run 'node scripts/website-build.mjs'`);
+        } else if (fs.readFileSync(file, 'utf8') !== renderAuthPage(page, options)) {
+            errors.push(`${page.out} is out of sync with apps/website-src/auth/bounce.html, packages/beanpool-core/src/auth-bounce-words.ts and core's words; run 'node scripts/website-build.mjs'`);
+        }
+    }
+    return errors;
+}
+
 /** Builds all website pages from English sources and content/ per-language files. */
 export function buildAll() {
     // 1. Update English pages
@@ -621,6 +1013,12 @@ export function buildAll() {
             fs.writeFileSync(targetPath, rendered, 'utf8');
         }
     }
+
+    // 3. The sign-in return pages (beanpool.org's four and the web app's own)
+    buildAuthPages();
+
+    // 4. sitemap.xml, from the pages now on disk
+    fs.writeFileSync(SITEMAP_FILE, buildSitemap(), 'utf8');
 }
 
 /**
@@ -655,6 +1053,13 @@ export function checkWebsite() {
         }
         if (current.includes('class="nav-menu"') && !current.includes('phone-lang-menu')) {
             errors.push(`apps/website/${page} missing phone language button in top menu`);
+        }
+
+        // website-global-direct: index.html and 404.html carry the global-direct inline script
+        if (page === 'index.html' || page === '404.html') {
+            if (!/var\s+isIOS\s*=\s*\/iphone\|ipad\|ipod\/i\.test\(ua\)/.test(current)) {
+                errors.push(`apps/website/${page} missing global-direct inline script`);
+            }
         }
     }
 
@@ -700,6 +1105,11 @@ export function checkWebsite() {
 
             if (actualHtml !== expectedHtml) {
                 errors.push(`apps/website/${lang}/${page} is out of sync with content/; run 'node scripts/website-build.mjs'`);
+            }
+
+            // Every translated page carries the machine-translation label, linking to its English original
+            if (!actualHtml.includes(`<div class="website-machine-banner"><p>${(MACHINE_WORDS[lang] || MACHINE_WORDS.en).note} <a href="../${page}">`)) {
+                errors.push(`apps/website/${lang}/${page} is missing the machine-translation label linking to ../${page}`);
             }
 
             // Verify <html lang="...">
@@ -767,6 +1177,13 @@ export function checkWebsite() {
                 }
             }
 
+            // website-global-direct: index.html and 404.html carry the global-direct inline script
+            if (page === 'index.html' || page === '404.html') {
+                if (!/var\s+isIOS\s*=\s*\/iphone\|ipad\|ipod\/i\.test\(ua\)/.test(actualHtml) || !actualHtml.includes('.door-browser')) {
+                    errors.push(`apps/website/${lang}/${page} missing global-direct inline script`);
+                }
+            }
+
             // Verify translated pages link to the guide page in their language when guide/<lang>/<slug> exists
             const guideLinks = actualHtml.matchAll(/href=["'](?:\.\.\/)+guide\/([^"'\s#?]+)[^"']*["']/gi);
             for (const gMatch of guideLinks) {
@@ -786,6 +1203,13 @@ export function checkWebsite() {
                 errors.push(`generated legal translation apps/website/${lang}/${legalPage} must NOT exist in slice S6`);
             }
         }
+    }
+
+    errors.push(...checkAuthPages());
+    errors.push(...checkOgImage());
+
+    if (!fs.existsSync(SITEMAP_FILE) || fs.readFileSync(SITEMAP_FILE, 'utf8') !== buildSitemap()) {
+        errors.push("apps/website/sitemap.xml is out of date; run 'node scripts/website-build.mjs'");
     }
 
     return errors;

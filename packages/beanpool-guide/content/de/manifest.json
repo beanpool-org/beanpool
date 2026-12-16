@@ -46,8 +46,8 @@
         "sourceHash": "460b3a7da007b7af"
       },
       "summary": {
-        "text": "Nachrichten, Gruppen und deren Chats, Leute und Freunde, Event-Chats, Stummschalten, Erwähnungen und geänderte Schlüssel.",
-        "sourceHash": "e680a96492c72e47"
+        "text": "Nachrichten, Sprachnachrichten, das Forum, Gruppen und deren Chats, Leute und Freunde, deine privaten Kontakte, Menschen aus anderen Communities, Event-Chats, Stummschalten, Erwähnungen und geänderte Schlüssel.",
+        "sourceHash": "b65b2bfc90637c9f"
       }
     },
     "pulse": {
@@ -56,8 +56,8 @@
         "sourceHash": "f7a403c6cdf31e72"
       },
       "summary": {
-        "text": "Was deine Nachbarn teilen, die Lern-Videos und das Hinzufügen eigener Kanäle.",
-        "sourceHash": "9ab06ad52ef86462"
+        "text": "Was deine Nachbarn teilen, die Videos „So funktioniert's“ und das Hinzufügen eigener Kanäle.",
+        "sourceHash": "29429fdc78b1185c"
       }
     },
     "commons": {
@@ -66,8 +66,8 @@
         "sourceHash": "6aa9f1a43424d37b"
       },
       "summary": {
-        "text": "Entscheidungen und Abstimmungen, die gemeinsamen Bohnen, Gruppen, Betriebe und Verwalter. Umfragen und Veranstaltungen findest du im Markt.",
-        "sourceHash": "bd9454f4374e35ae"
+        "text": "Entscheidungen und Abstimmungen, die gemeinsamen Bohnen, deine Gruppen, Betriebe und Verwalter, und Ortswissen in Lernen. Umfragen und Veranstaltungen sind auch hier; du findest sie im Markt.",
+        "sourceHash": "a3c8efef442da129"
       }
     },
     "ledger": {
@@ -430,8 +430,8 @@
         "sourceHash": "79c7dc48aa148094"
       },
       "summary": {
-        "text": "Warum ein Chat den Versand stoppt, wie du den Schlüsselcode prüfst und wann du fortfahren kannst.",
-        "sourceHash": "c7a3e58ca019f963"
+        "text": "Was die graue Zeile über einen geänderten Schlüssel bedeutet, wie du einen Schlüsselcode mit der Person abgleichst und was „Als verifiziert markieren“ bewirkt.",
+        "sourceHash": "d59b33d9c938fae5"
       }
     },
     "the-pulse": {
@@ -450,8 +450,8 @@
     },
     "learn": {
       "title": {
-        "text": "Die Lernspur",
-        "sourceHash": "498e66e5947ca0c3"
+        "text": "So funktioniert's: Videos",
+        "sourceHash": "1f36f957425f7090"
       },
       "summary": {
         "text": "Kurze Videos über BeanPool und die passenden Seiten aus dem Guide.",
@@ -674,8 +674,8 @@
         "sourceHash": "59274c49ac87bb2f"
       },
       "summary": {
-        "text": "Den Moderatoren deiner Community einen Beitrag, ein Event, einen Puls-Beitrag, ein Projekt oder einen Betrieb melden.",
-        "sourceHash": "4b773ef8eef237fa"
+        "text": "Den Moderatoren deiner Community einen Beitrag, ein Event, einen Puls-Beitrag, ein Projekt, einen Betrieb, eine Nachricht in einem Chat oder einen Beitrag im Forum melden.",
+        "sourceHash": "776b105137480ade"
       }
     },
     "notifications": {
@@ -684,8 +684,8 @@
         "sourceHash": "788011833a5a0f22"
       },
       "summary": {
-        "text": "Wähle aus, welche Hinweise dein Handy erreichen und wann Events dich erinnern.",
-        "sourceHash": "70c8aa586befc843"
+        "text": "Wähle aus, welche Hinweise dein Handy oder deinen Browser erreichen und wann Events dich erinnern.",
+        "sourceHash": "c5a783869bd5981b"
       },
       "help": {
         "text": "Wähle aus, welche Hinweise dich erreichen und wann Events dich erinnern.",
@@ -762,6 +762,82 @@
       "help": {
         "text": "Deine Angebote unter einem Namen. Gib ihm einen Namen, sag, was für ein Shop er ist, schließe ihn vorübergehend oder ganz.",
         "sourceHash": "129a28e32f7e3d56"
+      }
+    },
+    "forum": {
+      "title": {
+        "text": "Das Forum",
+        "sourceHash": "b82e3eeaaa246390"
+      },
+      "summary": {
+        "text": "Themen mit Titel und Antworten darunter, in Bereichen, für die Mitglieder deiner Community. Wo du es findest, Beiträge schreiben, das erste Thema einer neuen Person in der globalen Community, einem Thema folgen und wer es lesen kann.",
+        "sourceHash": "584d9e9d8e32ba45"
+      },
+      "help": {
+        "text": "Themen und Antworten für deine Community. Tippe oben im Chat auf Forum. Der Server hält die Worte: Es ist nicht verschlüsselt wie ein Chat mit einer Person.",
+        "sourceHash": "4c2967ddbdd326d2"
+      }
+    },
+    "voice-messages": {
+      "title": {
+        "text": "Sprachnachrichten",
+        "sourceHash": "45a7e7b9cb445ce8"
+      },
+      "summary": {
+        "text": "Nimm eine Nachricht auf, statt sie zu tippen, in einem Chat mit einer Person oder im verschlüsselten Chat einer Gruppe. Wo du eine senden kannst, Zuhören, wie lange der Server sie aufbewahrt und was privat bleibt.",
+        "sourceHash": "1d56fd61c4d9e5e8"
+      },
+      "help": {
+        "text": "Halte das Mikrofon zum Aufnehmen und lass zum Senden los. Nach links wischen bricht ab, nach oben sperrt. Bis zu 3 Minuten. Der Server behält sie 30 Tage.",
+        "sourceHash": "a4c99f83c66ae115"
+      }
+    },
+    "contacts": {
+      "title": {
+        "text": "Deine privaten Kontakte",
+        "sourceHash": "8187a0790a1ec762"
+      },
+      "summary": {
+        "text": "Eine Kontaktliste, die nur du öffnen kannst, auf jedem Telefon oder Browser und in jeder Community, der du angehörst. Leute herholen, sie einladen und was der Server deiner Community sehen kann und was nicht.",
+        "sourceHash": "d6797ae4be69456a"
+      },
+      "help": {
+        "text": "Deine privaten Kontakte. Nur du kannst die Liste öffnen. Hole Leute vom Telefon oder aus einer Kontaktdatei, füge jemanden von Hand hinzu oder lade ihn ein.",
+        "sourceHash": "783e4da3badc2f05"
+      }
+    },
+    "other-communities": {
+      "title": {
+        "text": "Menschen aus anderen Communities",
+        "sourceHash": "c533e8a22b0abbe0"
+      },
+      "summary": {
+        "text": "Jemandem schreiben, der zu einer anderen Community gehört. Deine Adresskarte, die Schalter, über die man dich erreichen kann, jemanden über den genauen Namen finden und was jede Community aufbewahrt.",
+        "sourceHash": "24c9f4e6e21e24a2"
+      },
+      "help": {
+        "text": "Zeige deine Adresskarte oder finde jemanden über den genauen Namen, wenn er Ja gesagt hat. Seine erste Nachricht ist eine Anfrage: Du wählst, ob du annimmst.",
+        "sourceHash": "bd5e7fc4314d034a"
+      }
+    },
+    "bills": {
+      "title": {
+        "text": "Rechnungen",
+        "sourceHash": "245ad028f7d23252"
+      },
+      "summary": {
+        "text": "Jemanden bitten, dir für etwas Bohnen zu zahlen. Eine Rechnung bezahlt sich nie von selbst: Die andere Person entscheidet, ob sie zahlt. Vorerst kann eine Rechnung zu einer Einladung gehören.",
+        "sourceHash": "18291f51ed018672"
+      }
+    },
+    "local-knowledge": {
+      "title": {
+        "text": "Ortswissen",
+        "sourceHash": "6157fb64436aa56a"
+      },
+      "summary": {
+        "text": "Lernen, das Regal deiner Community mit Wissenswertem: eine Seite finden, eine vorschlagen, sie aktuell halten und wie ein Eigentümer oder Admin jede einzelne prüft.",
+        "sourceHash": "dac9ca5ca0ffb474"
       }
     }
   }

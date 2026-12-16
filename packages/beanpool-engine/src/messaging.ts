@@ -5,6 +5,7 @@
 import type Database from 'better-sqlite3';
 import { avatarUrlOf, groupPictureUrlOf } from '@beanpool/core';
 import { authorsOnly, postPhotoUrl, type OffListingPhotoShown } from './photo-url.js';
+import { preparedShape } from './statements.js';
 
 type Db = Database.Database;
 
@@ -18,13 +19,18 @@ export enum SystemMessageType {
     COMMONS_GRANT = 'COMMONS_GRANT',
     VOUCH_GRANTED = 'VOUCH_GRANTED',
     VOUCH_REVOKED = 'VOUCH_REVOKED',
-    ESCROW_DISPUTE_RESOLVED = 'ESCROW_DISPUTE_RESOLVED'
+    ESCROW_DISPUTE_RESOLVED = 'ESCROW_DISPUTE_RESOLVED',
+    /** A standing deal's record in its chat (apps/server engine/standing-deals.ts): the node's own words, in `text`. */
+    STANDING_DEAL = 'STANDING_DEAL',
+    /** A bill that reached someone, in the direct chat the two already share (apps/server engine/bills.ts): its words, in `text`. */
+    BILL = 'BILL'
 }
 
 export type SystemMessageTypeVal = SystemMessageType | string;
 
 export interface TypedMessagePayload {
-    amount?: number;
+    /** Whole hundredths of a Bean. */
+    amount_c?: number;
     postId?: string;
     actorPubkey?: string;
     buyerPubkey?: string;
@@ -32,7 +38,6 @@ export interface TypedMessagePayload {
     txHash?: string;
     voucherPubkey?: string;
     targetPubkey?: string;
-    vouchLevel?: number;
     creditFloor?: number;
     resolution?: string;
     authSigner?: string;
@@ -40,6 +45,15 @@ export interface TypedMessagePayload {
     resolvedByName?: string;
     reason?: string;
     transactionId?: string;
+    /** A standing deal's record line (STANDING_DEAL) or a bill's (BILL): what it says, as the node wrote it. */
+    text?: string;
+    /**
+     * A per-item deal's trust line (ESCROW_FUNDED; DESIGN-per-item-price-fable.md §2.3): which way it was taken up, 'each' (a
+     * number of them) or 'lot' (all of them), and how many, so the line says "3 for 900 Beans" as the push does. Only on such a
+     * deal's line.
+     */
+    itemOption?: 'each' | 'lot';
+    count?: number;
 }
 
 export interface Message {
@@ -72,6 +86,11 @@ export interface Conversation {
     name?: string | null;
     createdBy: string;
     createdAt: string;
+    /**
+     * When the chat's newest line was written, null while it has none: what both apps order the chat list by, newest first
+     * (core chat-list-order.ts; Marty, 16 Nov 2026). Set by the list (getConversationsByMember) only.
+     */
+    lastMessageAt?: string | null;
     participants: string[];
     peerCallsign?: string;
     peerAvatar?: string | null;
@@ -94,14 +113,14 @@ function selectInChunks<T = any>(db: Db, ids: string[], queryBuilder: (placehold
     for (let i = 0; i < ids.length; i += chunkSize) {
         const chunk = ids.slice(i, i + chunkSize);
         const placeholders = chunk.map(() => '?').join(',');
-        const rows = db.prepare(queryBuilder(placeholders)).all(...chunk) as T[];
+        const rows = preparedShape(db, queryBuilder(placeholders)).all(...chunk) as T[];
         results.push(...rows);
     }
     return results;
 }
 
 export function getConversationsByMember(db: Db, pubkey: string, offPhotoShown: OffListingPhotoShown = authorsOnly(pubkey)): Conversation[] {
-    const rows = db.prepare(`
+    const rows = preparedShape(db, `
         SELECT c.*,
         CASE WHEN c.post_id IS NOT NULL AND p.id IS NULL THEN '(deleted post)' ELSE p.title END as post_title,
         COALESCE(
@@ -212,6 +231,7 @@ export function getConversationsByMember(db: Db, pubkey: string, offPhotoShown: 
             name: r.name,
             createdBy: r.created_by,
             createdAt: r.created_at,
+            lastMessageAt: r.last_msg_time ?? null,
             participants: parts,
             peerCallsign,
             peerAvatar,

@@ -17,6 +17,7 @@ import * as path from 'node:path';
 vi.mock('react-native', () => ({ Platform: { OS: 'android' }, DeviceEventEmitter: { emit: vi.fn() } }));
 vi.mock('expo-web-browser', () => ({ dismissBrowser: vi.fn(async () => undefined), maybeCompleteAuthSession: vi.fn() }));
 
+import { buildSettingsSigninQr } from '@beanpool/core';
 import { isPairLink, pairLinkFromRoute, pairLinkFromSystemPath, pairRouteFromSystemPath } from '../pair-link';
 import { afterJoinRedirect, parsePairingQr, readPairingCode, refusalJoin, transferTarget } from '../pair-device-target';
 import { redirectSystemPath as routeSystemPath } from '../../app/+native-intent';
@@ -172,6 +173,16 @@ describe('on the screen, a link gets the same checks as a scan', () => {
         expect(readPairingCode('https://example.com', 'camera')).toEqual({ kind: 'ignore' });
         expect(readPairingCode('https://example.com', 'link')).toEqual({ kind: 'unreadable' });
         expect(readPairingCode(undefined, 'link')).toEqual({ kind: 'unreadable' });
+    });
+
+    it("a node's Settings sign-in code in the camera, readable or not, is Manage this community from a computer's; never from a link", () => {
+        const signin = buildSettingsSigninQr({ nodeUrl: 'https://riverside.example', pairingId: 'ab'.repeat(32), shortCode: 'K7F3QX' });
+        for (const code of [signin, `  ${signin}  `, 'beanpool-settings-signin:v1?node=x', 'BEANPOOL-SETTINGS-SIGNIN:v1?p=1']) {
+            expect(readPairingCode(code, 'camera'), code).toEqual({ kind: 'settings-signin' });
+            // A link is only ever `beanpool://pair` (utils/pair-link.ts): anything else from one is refused aloud, as before.
+            expect(readPairingCode(code, 'link'), code).toEqual({ kind: 'unreadable' });
+        }
+        expect(readPairingCode('beanpool-settings-signin:v2?node=x', 'camera')).toEqual({ kind: 'ignore' });
     });
 });
 
@@ -335,15 +346,20 @@ describe('a refused server: join it on this phone first, through its own door, t
         expect(people).not.toContain('pair-device-target');
         expect(people).not.toContain('params.server');
         expect(people).not.toContain('params.then');
-        expect(people).toContain("const params = useLocalSearchParams<{ view?: string }>();");
+        // Its route carries the pill (`view`), since the notice "someone asked to join" `from=notice`, and since Show credit (slice C4)
+        // the bell's "A voucher asks for more": `credit` (a chip name, checked against CREDIT_FILTERS) and `voucher` (the key that chip
+        // highlights). None of them is a server, a code or a way back to pairing: still nothing to pair with. A further param is a
+        // decision made here on purpose, with the three guards above.
+        expect(people).toContain("const params = useLocalSearchParams<{ view?: string; from?: string; credit?: string; voucher?: string }>();");
     });
 
     it('the refusal words: the way through at the phone\'s own server; "join" only for global; never "join {host}" or the 12 words', () => {
         const refusal = slice(pair(), 'function targetRefusal(', '\n    }\n');
         expect(refusal).toContain('const global = refusalJoin(target) !== null;');
-        // With a community of its own on the phone.
-        expect(refusal).toContain("? t('This code is from {host}, a server your phone doesn\\'t use: it uses {own}. Nothing was sent. Open BeanPool at {own} on the other device and scan the code there, or join the global community on this phone first, then scan again.', { host: target.scannedHost, own: target.appHost })");
-        expect(refusal).toContain(": t('This code is from {host}, a server your phone doesn\\'t use: it uses {own}. Nothing was sent. Open BeanPool at {own} on the other device and scan the code there.', { host: target.scannedHost, own: target.appHost });");
+        // With a community of its own on the phone: the design's words, the same for global's code and any other (global's also has
+        // the "Join the global community" button below, from refusalJoin).
+        expect(refusal).toContain("return t(\"This code is for {codeHost}. Your phone uses {currentHost}. Open Settings at {currentHost} and scan again, or move your phone first.\", { codeHost: target.scannedHost, currentHost: target.appHost });");
+        expect(refusal).not.toContain('Open BeanPool at {own}');
         // Without one.
         expect(refusal).toContain("? t('This code is from {host}, a server your phone doesn\\'t use. Nothing was sent. Join the global community on this phone first, then scan again.', { host: target.scannedHost })");
         expect(refusal).toContain(": t('This code is from {host}, a server your phone doesn\\'t use. Nothing was sent.', { host: target.scannedHost });");

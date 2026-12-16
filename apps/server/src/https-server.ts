@@ -25,12 +25,11 @@ import Router from '@koa/router';
 import serve from 'koa-static';
 import { attachTlsListener, getCaCertPem, httpsCertOptions, servesCaCertificateFor } from './services/tls.js';
 import {
-    getLocalConfig, saveLocalConfig, hashPassword, verifyPassword, verifyPasswordAsync,
+    getLocalConfig, saveLocalConfig,
     getThresholds, updateThresholds, DEFAULT_THRESHOLDS,
     updateBackupCadence,
-    validatePasswordStrength,
     generateReplicationToken, setReplicationToken, clearReplicationToken, hasReplicationToken, verifyReplicationToken,
-    getGatewayConfig, isBreakGlassMode,
+    getGatewayConfig,
 } from './config/local-config.js';
 import {
     getConnectors, addConnector, removeConnector,
@@ -40,7 +39,7 @@ import {
     type TrustLevel,
 } from './connector-manager.js';
 import { federationCors, mountFederationRoutes } from './federation-api.js';
-import { federatedRelayMessage, federatedVerifyMember } from './federation-protocol.js';
+import { federatedVerifyMember } from './federation-protocol.js';
 import { getP2PNode } from './p2p.js';
 import { WebSocket, WebSocketServer } from 'ws';
 import type { IncomingMessage } from 'node:http';
@@ -60,7 +59,7 @@ import {
     getCommunityInfo, addWsClient, removeWsClient, broadcast,
     generateInvite, redeemInvite, redeemOfflineTicket, checkInvite, getInviteTree, getInvitesByMember,
     adminGenerateInvite, getMemberTrustProfile, getTrustProfileForViewer,
-    vouchMember, unvouchMember, canVouch, hasListedOffer, hasLiveOffer,
+    hasLiveOffer,
     updateProfile, getProfile, getAllProfiles,
     createConversation, sendMessage, editMessage, getConversationsByMember, toggleMessageReaction,
     getConversationMessages,
@@ -69,7 +68,7 @@ import {
     addRating, getRatings, getAverageRating, getRatingsGiven,
     submitReport, getReports, dismissReport, actionReport, getReportCount,
     getFriends, addFriend, removeFriend,
-    adminSetUserStatus, adminSetCreditFrozen, adminSetElder, adminSetVoucher, adminSetTier, adminDeletePost, adminPruneUser, adminBulkDeletePosts,
+    adminSetUserStatus, adminSetCreditFrozen, adminDeletePost, adminPruneUser, adminBulkDeletePosts,
     adminPruneBranch, adminBroadcastAnnouncement, adminSendMessage,
     recordActivity,
     markConversationRead, getUnreadCounts,
@@ -82,7 +81,7 @@ import {
     registerPushToken, removePushToken,
     getMemberPreferences, setMemberPreferences, setHolidayMode,
     getMemberStats,
-    dispatchPushNotification
+    dispatchPushNotification, moderationNoticesCb
 } from './state-engine.js';
 import { getCrowdfundProjects, getCrowdfundProject, createCrowdfundProject, updateCrowdfundProject, pledgeToProject, deleteCrowdfundProject, db, getDbDataVersion } from './db/db.js';
 import { initDirectoryPublisher, pushDirectoryNow } from './services/directory-publisher.js';
@@ -110,11 +109,14 @@ import { createAutomationTokenRoutes } from './routes/automation-tokens.js';
 import { createMcpRoutes, mcpBodyLimit, MCP_BODY_MAX } from './agent/mcp-route.js';
 import { createPhotoUploadRoutes } from './agent/photo-upload-route.js';
 import { createAgentGrantRoutes } from './agent/grants-route.js';
+import { createTakedownRoutes } from './agent/takedowns-route.js';
 import { createOAuthRoutes, oauthDoorOff } from './agent/oauth-route.js';
 import { createAgentSuggestionRoutes } from './agent/suggestions-route.js';
 import { createTakeoverEnvelopeRoutes } from './routes/takeover-envelope.js';
 import { identityReadOnlyGuard } from './services/identity-epoch.js';
 import { createOwnerWordsCheckRoutes } from './routes/owner-words-check.js';
+import { createLightsOutRoutes } from './routes/lights-out.js';
+import { lightsOutGuard } from './services/lights-out.js';
 import { createAppAddressesRoutes } from './routes/app-addresses.js';
 import { createCommunityCardRoutes } from './routes/community-card.js';
 import { createOwnerUnlockRoutes } from './routes/owner-unlock.js';
@@ -136,6 +138,7 @@ import { LISTINGS_MEMBERS_ONLY } from './listings-members-only.js';
 import { peekTicketOpens } from './engine/peek-tickets.js';
 import { createPeekRoutes } from './routes/peek.js';
 import { createCheckPageRoutes } from './routes/check-page.js';
+import { androidOnTheLocalNetwork } from './routes/android.js';
 import { standbyLedgerGate } from './routes/standby-ledger-gate.js';
 import { moneyLimitsGate, enterpriseActingFor } from './routes/money-limits-gate.js';
 import { getProfileSwitches } from './config/node-profile.js';
@@ -153,19 +156,46 @@ import { createKeeperRoutes } from './routes/keepers.js';
 import { createOpenJoinRoutes } from './routes/open-join.js';
 import { createGlobalDirectoryRoutes } from './routes/global-directory.js';
 import { createKnockRoutes } from './routes/knocks.js';
+import { createWebPushRoutes, logWebPushPreAuthRefusal } from './routes/web-push.js';
+import { createNodeKeyRoutes } from './routes/node-key.js';
+import { createAddressListRoutes } from './routes/address-list.js';
+import { createRelayRoutes } from './routes/relay.js';
+import { createFindByNameRoutes } from './routes/find-by-name.js';
+import { sweepRelayMail } from './engine/relay-mail.js';
+import { retryRelayOutbox, sweepRelayOutbox } from './engine/relay-outbox.js';
+import { closeGuestsIfSwitchedOff, flushGuestOutbox } from './engine/group-guests.js';
+import { retryGroupSent, sweepGroupGuestMail } from './engine/group-guest-home.js';
+import { retryComplaints } from './engine/relay-complaint.js';
+import { isNodeSignedPath, pruneNodeRequestNonces, requireNodeSignature } from './engine/node-signature.js';
+import { createInviteAskRoutes } from './routes/invite-asks.js';
+import { createKnowledgeRoutes } from './routes/knowledge.js';
+import { createForumRoutes } from './routes/forum.js';
+import { createMembershipNoteRoutes } from './routes/membership-note.js';
+import { createForumPublicRoutes } from './routes/forum-public.js';
+import { createForumAskPostsRoutes } from './routes/forum-ask-posts.js';
+import { startStampingForumPublicFrom } from './engine/forum-public.js';
+import { createFreeTagRoutes } from './routes/free-tags.js';
 import { createNoticeRoutes } from './routes/notices.js';
 import { createBlockRoutes } from './routes/blocks.js';
 import { createToolRoutes } from './routes/tools.js';
 import { createShopRoutes } from './routes/shops.js';
+import { createBillRoutes } from './routes/bills.js';
 import { startTidyingKnocks } from './engine/knocks.js';
+import { startTidyingInviteAsks } from './engine/invite-asks.js';
+import { startTidyingKnowledgeDrafts } from './engine/knowledge-drafts.js';
+import { startTidyingForumEdits } from './engine/forum.js';
+import { startTidyingFirstLooks } from './engine/forum-first-look.js';
+import { startForgettingFormerCopies } from './engine/contact-copies.js';
 import { startForgettingJoinAddresses } from './engine/open-join.js';
 import { startForgettingOldAddresses } from './services/address-retention.js';
 import { createChannelRoutes } from './routes/channels.js';
 import { createNodeAdminRoutes } from './routes/node-admin.js';
 import { createNamesListRoutes } from './routes/names-list.js';
+import { createContactsRoutes } from './routes/contacts.js';
+import { createCreditSightRoutes } from './routes/credit-sight.js';
 import { createSettingsSigninRoutes } from './routes/settings-signin.js';
 import { createNodeClaimRoutes } from './routes/node-claim.js';
-import { createRecoveryCollectRoutes } from './routes/recovery-collect.js';
+import { createRecoveryCollectRoutes, nameRoutesGone } from './routes/recovery-collect.js';
 import { createPairingRoutes } from './routes/pairing.js';
 import { createPricingGuideRoutes } from './routes/pricing-guide.js';
 import { createActivityRouter } from './routes/activity.js';
@@ -179,9 +209,10 @@ import type { RouteDeps } from './routes/types.js';
 import { authRateLimit as rateLimit, pruneAuthAttempts } from './auth-rate-limit.js';
 import { pruneChatLines } from './chat-rate-limit.js';
 import { clientIp, clientLimiterKey, limiterKeyForIp, resolveClientIp } from './client-ip.js';
+import { useOwnHostAndScheme } from './forwarded-host.js';
 import { adminIpAllowed } from './config/gateway.js';
 import { countWebAppPageLoad } from './engine/web-visits.js';
-import { acquirePasswordAttempt, settlePasswordAttempt, twoFactorOn } from './password-brake.js';
+import { isWebAppPageFile, serveWebAppPage, WEB_APP_NOINDEX } from './web-app-robots.js';
 import {
     gatewayAdmit, gatewayAdmitMember, gatewayAdmitDayBudget, gatewaySettle, pruneGatewayBuckets, gatewayClaimVerified,
     gatewayAdmitPeerRead, gatewayAdmitUpgrade, gatewaySettleUpgrade, gatewayNoRoomUpgrade, gatewayChargeLargeClaim, CLAIM_SMALL_BODY_BYTES,
@@ -193,10 +224,12 @@ import { applyServerLimits, serverTimeoutOptions } from './server-limits.js';
 import { visitorWriteRefused, visitorsOwnRead, routedPath } from './visitor-allowlist.js';
 import { NOT_A_MEMBER_ERROR, NOT_A_MEMBER_CODE } from './engine/members.js';
 import { provenKeySpelling, BAD_KEY_CODE, BAD_KEY_ERROR, BAD_SIGNER_KEY_ERROR } from './engine/member-key.js';
-import { requestNonces, STORE_FULL_CODE, STORE_FULL_RETRY_AFTER_SEC, verifyMemberSignature } from './engine/member-signature.js';
+import { APP_TOO_OLD_CODE, APP_TOO_OLD_ERROR, requestNonces, STORE_FULL_CODE, STORE_FULL_RETRY_AFTER_SEC, verifyMemberSignature } from './engine/member-signature.js';
 import { checkEnvAddresses } from './engine/own-addresses.js';
-import { REQUEST_SIGNING_VERSION, SIGNED_FOR_HEADER, WS_NO_ROOM_CLOSE_CODE, WS_NO_ROOM_RETRY_SEC, wsNoRoomReason, word } from '@beanpool/core';
-import { APP_VERSION_HEADER, noteAppVersion } from './app-version-counts.js';
+import { DEFAULT_GLOBAL_COMMUNITY_URL, REQUEST_SIGNING_VERSION, SIGNED_FOR_HEADER, WS_NO_ROOM_CLOSE_CODE, WS_NO_ROOM_RETRY_SEC, wsNoRoomReason, word } from '@beanpool/core';
+import { isRetiredKey, RETIRE_WORDS } from './engine/retire-duplicate.js';
+import { APP_VERSION_HEADER, noteAppVersion, parseAppVersionHeader } from './app-version-counts.js';
+import { floorLetsThrough, floorRefusing } from './app-store-versions.js';
 import { sharedCachesKeepOnlyAnonymousReads } from './guest-cache.js';
 import { bodyCarriesSampleId, SAMPLE_ID_MESSAGE, SAMPLE_ID_REFUSAL, urlCarriesSampleId } from './sample-id-guard.js';
 
@@ -205,7 +238,7 @@ import { bodyCarriesSampleId, SAMPLE_ID_MESSAGE, SAMPLE_ID_REFUSAL, urlCarriesSa
 // timestamp, and each nonce may be used once within that window (engine/member-signature.ts `requestNonces`, spent only
 // once everything else about the request has checked out). A request also names the community it was signed for
 // (request binding): verifyMemberSignature refuses one signed for another community's host (421), and one in the old
-// format, bound to none, once the switch has passed (426).
+// format, bound to none, as too old (426, unchecked: CUT4).
 
 // SRV-2 / SRV-4: read (GET) authorization.
 //
@@ -266,7 +299,7 @@ type WsConnectResult =
  * SRV-4: verify the signed connect token on a /ws upgrade. The client signs the replay-proof scheme with method=WS and
  * an empty body, and passes pubkey/ts/nonce/sig as query params; a current app also passes `for=<host>&v=2` and signs
  * format 2 (@beanpool/core request-signing.ts). `unsigned` when none of them is present, and for a token signed for
- * another community or, after the switch, one in the old format (engine/member-signature.ts): no member feed, public
+ * another community or one in the old format, without `for=` (engine/member-signature.ts, CUT4): no member feed, public
  * doorbells in the default mode and 401 under ENFORCE_WS_AUTH=true, and the app still opens. `invalid` for a partial,
  * stale, replayed or forged token; `busy` for a good one from a key with a row (an established member's or a newcomer's)
  * with a new nonce its region of the nonce store has no room for (a stranger's reads as `unsigned`, as one for another
@@ -364,7 +397,6 @@ export const PUBLIC_READ_EXACT: ReadonlySet<string> = new Set<string>([
     '/api/member/re-enroll/status',  // a replacement phone's poll of its re-key ask: signed by a key that is no member yet, the route asks for the signature (routes/community.ts)
     '/api/channels/options',         // the platform/category vocabulary the channel form renders
     '/api/pulse/feed',               // members only (MEMBERS_ONLY_READS_EXACT)
-    '/api/pulse/daily',              // members only (MEMBERS_ONLY_READS_EXACT)
     '/api/pulse/oauth/config',       // public platform OAuth availability configuration (The Pulse, Phase 5)
     '/api/node/info',                // federation discovery: name + counts + peer URLs, read cross-origin by peers' PWAs, which cannot sign there
     '/api/federation/links',         // members only (MEMBERS_ONLY_READS_EXACT): link cards carry each link's Beans balance (FED-10)
@@ -373,7 +405,16 @@ export const PUBLIC_READ_EXACT: ReadonlySet<string> = new Set<string>([
     '/api/global/home',              // global node (G5): the landing card; a signed read adds the caller's own watches
     '/api/global/demand',            // global node (Lounge L2): how many are waiting around a point, a fixed tile, nothing below 3
     '/api/join/knock/status',        // ask to join (G6): the applicant, not a member here, reads their own knock; answers only a signed request, for the signer
+    '/api/web-push/key',             // web push (W1): the node's public web push key, which a browser subscribes with (routes/web-push.ts)
+    '/api/node/key',                 // the server's key document, which another community's server checks this one's requests with (routes/node-key.ts)
+    // One community, several addresses (S2, routes/address-list.ts): the community's addresses signed with the server key, and
+    // the proof that an address answers as that key right now. A phone asks both before it has an account; nothing about anyone.
+    '/api/node/addresses',
+    '/api/node/proof',
     '/api/home',                     // Home in one read: public only with the visitors' view on, and then the visitors' subset (HOME_READ_EXACT)
+    // The worldwide community's forum for anyone on the web (slice F7, routes/forum-public.ts): sections and the newest topics,
+    // only posts whose writer is known, a name and words. Anywhere the forum is not public, 404 feature_off (profile-feature-gate.ts).
+    '/api/forum/public',
 ]);
 /**
  * The peer protocol's own paths, which the gateway's usual buckets leave alone: the public reads another community's
@@ -407,13 +448,15 @@ export const PUBLIC_READ_PATTERNS: readonly RegExp[] = [
     /^\/api\/treasury\/[^/]+$/,                             // members only; here for its 404 when switched off
     /^\/api\/enterprise\/[^/]+$/,                           // members only; here for its 404 when switched off
     /^\/api\/commons\/decisions\/[^/]+$/,                   // members only (MEMBERS_ONLY_READS_PATTERNS)
-    /^\/api\/recovery\/lookup\/[^/]+$/,                     // pre-membership: the exact callsign's SSO recovery candidate, no photo (rate-limited)
     /^\/api\/marketplace\/posts\/[^/]+\/photos\/[^/]+$/,    // <img> binary (cannot send signature headers); keyed for every listing where the listings are members', and for a listing off the board where they are a public read (engine/photo-keys.ts)
     /^\/api\/pulse\/items\/[^/]+\/thumbnail$/,              // <img> Pulse feed item thumbnail proxy binary
     /^\/api\/avatar\/[^/]+$/,                               // <img> member avatar binary
     /^\/api\/groups\/[^/]+\/picture$/,                      // <img> a group's own picture binary; served only to a URL carrying its key, which only a group read hands out (engine/avatar-keys.ts)
     /^\/api\/shops\/(?!mine$)[^/]+$/,                      // one shop: public only with the visitors' view on, category and counts (PUBLIC_ONLY_ON_GUEST_LISTINGS_PATTERNS)
     /^\/api\/shops\/[^/]+\/photo$/,                         // <img> a shop's banner binary; served only to a URL carrying its key, which only a member's shop read hands out (engine/avatar-keys.ts)
+    /^\/api\/forum\/public\/sections\/[^/]+$/,              // the public forum (slice F7): one section's public topics, where the forum is public
+    /^\/api\/forum\/public\/topics\/[^/]+$/,                // the public forum: one topic's public posts, where the forum is public
+    /^\/api\/forum\/photos\/[^/]+\/[^/]+$/,                 // <img> a public forum post's photo binary, only a public post's (engine/forum-public.ts)
 ];
 
 // Reads on the allowlist that name members, and so are members' reads on every node: off the allowlist, the ordinary
@@ -426,7 +469,6 @@ export const PUBLIC_READ_PATTERNS: readonly RegExp[] = [
 export const MEMBERS_ONLY_READS_EXACT: ReadonlySet<string> = new Set<string>([
     '/api/commons/decisions',
     '/api/pulse/feed',
-    '/api/pulse/daily',
     // The link cards (#143): each link enterprise's Beans balance with a peer community. Public by design until the
     // 2026-09-28 decision that balances are members' business (FED-10); no app reads it, and a member still does.
     '/api/federation/links',
@@ -492,11 +534,12 @@ export const HOME_READ_EXACT: ReadonlySet<string> = new Set<string>([
  * (apps/pwa/src/lib/language.ts languageHeaders, as an older node's preflight would refuse it), so a web app on another
  * origin still reads refusals in English until that changes.
  */
-const ALLOWED_REQUEST_HEADERS = 'Content-Type, Authorization, X-Requested-With, X-Admin-Password, x-admin-password, X-CSRF-Token, x-csrf-token, x-signature, x-public-key, x-timestamp, x-nonce, x-signed-for, x-language';
+const ALLOWED_REQUEST_HEADERS = 'Content-Type, Authorization, X-Requested-With, X-CSRF-Token, x-csrf-token, x-signature, x-public-key, x-timestamp, x-nonce, x-signed-for, x-language';
 
 /**
- * The three calls an applicant's web app makes to a community it asks to join: the knock itself (front doors S2), how the
- * request fares, and "Cancel my request" (Lounge L1). The web app runs on its own node, never the community's, so each is
+ * The calls an applicant's web app makes to a community it asks to join: the knock itself (front doors S2), how the
+ * request fares, "Cancel my request" (Lounge L1), and being told of the answer (global yes Y2: the web push key and
+ * subscription). The web app runs on its own node, never the community's, so each is
  * cross-origin; none carries a cookie or a credential (the signature is in the headers, bound to this host, and the node
  * answers only for the signer), so any origin may make them, as any app with a key already can. Each is open for its own
  * method and the signature's headers alone: nothing else under /api/join is (the members' list and its answers stay closed).
@@ -505,8 +548,43 @@ const SIGNED_KNOCK_CORS: ReadonlyMap<string, string> = new Map([
     ['/api/join/knock', 'POST, OPTIONS'],
     ['/api/join/knock/status', 'GET, OPTIONS'],
     ['/api/join/knock/cancel', 'POST, OPTIONS'],
+    // "Tell me when they answer" from the web app the asker holds their account on (DESIGN-global-yes-join-fable.md §2.4,
+    // slice Y2): that page's worker subscribes with this node's web push key, read here, and gives this node the browser's
+    // subscription, signed by the asking key (routes/web-push.ts: a member or a key with an open request; anyone else 403),
+    // and takes it back. The same rule as the three above: the signature, no cookie, the node answers only for the signer.
+    ['/api/web-push', 'POST, DELETE, OPTIONS'],
+    ['/api/web-push/key', 'GET, OPTIONS'],
+    // "Show my community on global" from the web app (forums F10, routes/membership-note.ts): the worldwide community's page
+    // asks the member's own community for its note, signed by the member's key. The same rule: the signature, no cookie, the
+    // node answers only for the signer (a member here, or no note).
+    ['/api/membership/note', 'GET, OPTIONS'],
 ]);
 const SIGNED_KNOCK_HEADERS = 'Content-Type, x-signature, x-public-key, x-timestamp, x-nonce, x-signed-for, x-language';
+
+/**
+ * The health read, readable from any origin (cutover W, 1.4.0): a web app asks another community's server for its version here
+ * before it calls it, and calls nothing on a server it can't read (apps/pwa/src/lib/node-version-gate.ts). The answer is public
+ * (PUBLIC_READ_EXACT; it names nobody) and is read with a plain GET that carries no credential, so it is opened for GET and HEAD
+ * alone: `*`, never credentials, no request header. Nothing else on the node is opened by this.
+ */
+export const HEALTH_CORS_PATH = '/api/community/health';
+const HEALTH_CORS_METHODS = 'GET, HEAD';
+/**
+ * The reads opened as the health read is: GET and HEAD alone, `*`, no credential, no request header. The health read, and the
+ * community's signed address list and its proof (several addresses S2, design §4: the web app at one of the community's
+ * addresses checks the main one before it shows the line that names it). Each is public and names nobody.
+ */
+export const PUBLIC_CORS_READS: ReadonlySet<string> = new Set([HEALTH_CORS_PATH, '/api/node/addresses', '/api/node/proof']);
+/**
+ * And one public topic of the worldwide forum, as JSON (forums F11, routes/forum-public.ts): an admin's web app on their own
+ * community reads the post a request to join names, and its proof, from here (@beanpool/core checkKnockForumPost). The same
+ * body anyone on the web reads, unsigned; a read with another website's Origin is never kept by a shared cache (guest-cache.ts).
+ */
+export const PUBLIC_CORS_READ_PATTERNS: readonly RegExp[] = Object.freeze([/^\/api\/forum\/public\/topics\/[A-Za-z0-9_-]{1,64}$/]);
+function isHealthCorsRead(ctx: { method: string; path: string }): boolean {
+    const listed = PUBLIC_CORS_READS.has(ctx.path) || PUBLIC_CORS_READ_PATTERNS.some((re) => re.test(ctx.path));
+    return listed && (ctx.method === 'GET' || ctx.method === 'HEAD' || ctx.method === 'OPTIONS');
+}
 
 /** The refusal of a local community's listings to anyone but its members, which the apps turn into their sign-in page. */
 export { LISTINGS_MEMBERS_ONLY };
@@ -519,7 +597,7 @@ export { LISTINGS_MEMBERS_ONLY };
 export const COMMUNITY_MEMBERS_ONLY = {
     error: word("This is for this community's members. Join with an invite from a member, or look around the global community at global.beanpool.org."),
     code: 'members_only',
-    global: 'https://global.beanpool.org',
+    global: DEFAULT_GLOBAL_COMMUNITY_URL,
 } as const;
 
 /**
@@ -884,7 +962,7 @@ function isApiOrWsPath(requestPath: string): boolean {
 }
 
 /**
- * The admin surface: the Settings pages and every route the admin password or an admin session opens. The admin IP
+ * The admin surface: the Settings pages and every route an admin session or an owner's token opens. The admin IP
  * allowlist guards exactly these, and a listed CORS origin gets no credentials on them (Fable's web review, L6).
  * Matched ignoring case and after normalising, so no spelling of a path is treated more loosely than another.
  */
@@ -904,10 +982,8 @@ export function isAdminSurfacePath(requestPath: string): boolean {
         p.startsWith('/.well-known/oauth-') ||
         p === '/api/admin' ||
         p.startsWith('/api/admin/') ||
-        p === '/api/local/verify-password' ||
         p === '/api/local/dashboard' ||
         p === '/api/local/update-identity' ||
-        p === '/api/local/change-password' ||
         p === '/api/local/reset' ||
         p === '/api/local/connectors' ||
         p.startsWith('/api/local/connectors/') ||
@@ -1094,6 +1170,11 @@ function createUpgradeHandler(wss: WebSocketServer, logsWss: WebSocketServer): U
                 ws._memberFeed = connect.kind === 'member' && connect.feed;
                 ws._pendingMemberPubkey = connect.kind === 'non_member' ? connect.pubkey : null;
                 ws._openFeed = WS_AUTH_MODE === 'open';
+                // The app reads the bell's events (`bell=1`, state-engine.ts tellBell): an older one took them for
+                // a doorbell, and an old phone ran a full sync for each.
+                ws._bell = parsedUrl.searchParams.get('bell') === '1';
+                // And the forum's doorbells (`forum=1`, state-engine.ts tellForumSockets), for the same reason.
+                ws._forum = parsedUrl.searchParams.get('forum') === '1';
 
                 addWsClient(ws);
                 trackConnection(ws, 'sync', req);
@@ -1171,7 +1252,10 @@ function isSignatureBypassed(p: string): boolean {
         p === '/api/invite/redeem' ||
         p === '/api/invite/redeem-offline' ||
         // A leave statement carries the leaving key's own signature (routes/community.ts); it is presented unsigned.
-        p.startsWith('/api/push-tokens/leave/');
+        p.startsWith('/api/push-tokens/leave/') ||
+        // Another community's server's requests, which the node signature door checks instead (engine/node-signature.ts),
+        // matched as it matches them: every spelling it protects, and nothing else.
+        isNodeSignedPath(p);
 }
 
 /**
@@ -1274,11 +1358,14 @@ export function getUpgradeHandler(): UpgradeHandler | null { return _upgradeHand
 export async function startHttpsServer(port: number): Promise<number> {
     checkEnvAddresses();
     const app = new Koa();
-    app.proxy = true;
+    // Koa's ctx.host, ctx.protocol and all that reads them (origin, href, URL, secure, the cookies' Secure flag) by one rule:
+    // the Host header the request carried, and the scheme the socket had or what a sender maySayScheme allows says
+    // (forwarded-host.ts). Koa's own app.proxy believed X-Forwarded-Host and X-Forwarded-Proto from any peer.
+    useOwnHostAndScheme(app);
     _koaApp = app;
     const router = new Router();
 
-    // With app.proxy on, Koa's ctx.ip is the leftmost X-Forwarded-For from ANY peer — the client's own claim.
+    // Koa's ctx.ip would be the socket's peer (with app.proxy on, it was the leftmost X-Forwarded-For from ANY peer).
     // Replace it with the real client (forwarding headers believed only from our own tunnel/proxy, see
     // client-ip.ts) before anything reads it.
     app.use(async (ctx, next) => {
@@ -1380,6 +1467,21 @@ export async function startHttpsServer(port: number): Promise<number> {
     // OPTIONS 204 or a router answers 405 (agent/oauth-route.ts).
     app.use(oauthDoorOff());
 
+    // Log refusals of POST /api/web-push that stop in upstream middleware (rate limit, body limit, signature/spoof
+    // check, identity read-only, private preview) before route-level standing authorization runs, budgeted per minute.
+    // Always write to stdout only so unauthenticated, self-minted keypair, rate-limited, revoked, and sample-id
+    // rejections never mutate SQLite (system_logs) or consume the verified refusal budget.
+    app.use(async (ctx, next) => {
+        const isWebPushPost = ctx.method === 'POST' && routedPath(ctx.path) === '/api/web-push';
+        await next();
+        if (isWebPushPost && ctx.status >= 400 && !ctx.state?.webPushRefusalLogged) {
+            const rawCode = typeof (ctx.body as any)?.code === 'string' ? (ctx.body as any).code : null;
+            if (rawCode === SAMPLE_ID_REFUSAL) return;
+            const code = rawCode && /^[a-z0-9_]{1,40}$/.test(rawCode) ? rawCode : `http_${ctx.status}`;
+            logWebPushPreAuthRefusal(code);
+        }
+    });
+
     // Gateway Configuration Middlewares (CORS Allowed Origins, Admin IP Allowlist, federation's routes and the headless switch, Rate Limiting)
 
     app.use(async (ctx, next) => {
@@ -1430,6 +1532,9 @@ export async function startHttpsServer(port: number): Promise<number> {
                 ctx.set('Access-Control-Allow-Origin', '*');
                 ctx.set('Access-Control-Allow-Headers', SIGNED_KNOCK_HEADERS);
                 ctx.set('Access-Control-Allow-Methods', SIGNED_KNOCK_CORS.get(ctx.path)!);
+            } else if (isHealthCorsRead(ctx)) {
+                ctx.set('Access-Control-Allow-Origin', '*');
+                ctx.set('Access-Control-Allow-Methods', HEALTH_CORS_METHODS);
             } else {
                 // The web app's tick on the global community (copy-cors.ts). The Origin decides nothing here and is kept nowhere.
                 const copyMethods = copyCorsMethods(ctx);
@@ -1551,6 +1656,18 @@ export async function startHttpsServer(port: number): Promise<number> {
         pruneAuthAttempts(now);
         pruneChatLines(now);
         requestNonces.prune(now);
+        pruneNodeRequestNonces(now);
+        // The mailbox between communities: due forwards tried again, old mail, ids and outbox rows settled or gone.
+        try { sweepRelayMail(now); sweepRelayOutbox(now); } catch (e: any) { console.warn('[Mail] The mailbox sweep failed:', e?.message || e); }
+        retryRelayOutbox(now).catch((e: any) => console.warn('[Mail] Forwarding the waiting mail failed:', e?.message || e));
+        // Group guests (engine/group-guests.ts): switched off, every guest goes and their home is told; what waits for a
+        // guest's home is tried again.
+        try { closeGuestsIfSwitchedOff(); } catch (e: any) { console.warn('[Guests] Closing guests after the switch went off failed:', e?.message || e); }
+        flushGuestOutbox(now).catch((e: any) => console.warn('[Guests] Sending to guests\' homes failed:', e?.message || e));
+        // Members here who are guests in groups elsewhere (engine/group-guest-home.ts): old notices go, waiting items are sent again.
+        try { sweepGroupGuestMail(now); } catch (e: any) { console.warn('[Guests] The group notices sweep failed:', e?.message || e); }
+        retryGroupSent(now).catch((e: any) => console.warn('[Guests] Sending to groups\' hosts failed:', e?.message || e));
+        retryComplaints(now).catch((e: any) => console.warn('[Mail] Telling other communities of reports failed:', e?.message || e));
     }, 60 * 1000);
     if (rateLimitCleaner.unref) rateLimitCleaner.unref();
     // The open door's sign-up limiter keeps hashed addresses in the database, not in memory: they are cleared once
@@ -1566,10 +1683,25 @@ export async function startHttpsServer(port: number): Promise<number> {
     // Requests to join (G6): on the main server, what no member will read again is cleared from them, and a row past
     // its windows is deleted, on the same kind of timer (engine/knocks.ts, "What is kept").
     startTidyingKnocks();
+    startTidyingInviteAsks();
+    // Local knowledge's answered and taken-back suggestions, 30 days after (engine/knowledge-drafts.ts).
+    startTidyingKnowledgeDrafts();
+    // The forum's wording before an edit, 30 days after (engine/forum.ts).
+    startTidyingForumEdits();
+    // First topics nobody looked at in 30 days go back to their writers; answered ones go 30 days after (engine/forum-first-look.ts).
+    startTidyingFirstLooks(moderationNoticesCb());
+    // On a public forum, posts whose writers became known since they wrote (new-account days over, a role given) go public
+    // (engine/forum-public.ts; a known writer's own posts are stamped as they post).
+    startStampingForumPublicFrom();
+    // A re-keyed member's old locked contacts list, a year after the re-key, on the main server (engine/contact-copies.ts).
+    startForgettingFormerCopies();
 
     // The split-brain guard (services/identity-epoch.ts): once this server has seen that another took over its
     // identity, members' writes are refused here, before a body is read. The admin control plane stays open.
     app.use(identityReadOnlyGuard);
+    // Lights-out (services/lights-out.ts, design §2.7): while the hall is open, address changes are refused, and the first
+    // write that changes the record (a member's, an owner's or an admin's) is noted for the stand-down offer.
+    app.use(lightsOutGuard);
 
     // JSON body parser middleware
     app.use(async (ctx, next) => {
@@ -1661,6 +1793,25 @@ export async function startHttpsServer(port: number): Promise<number> {
         // A peek ticket's read of the post it opens (peekReadAllowed) is let through by the ticket, as a public read is.
         const isGatedRead = ENFORCE_READ_AUTH && (ctx.method === 'GET' || ctx.method === 'HEAD') && isApiPath && !isPublicRead(ctx.path)
             && !peekReadAllowed(ctx as unknown as { method: string; path: string; query: Record<string, unknown> });
+        // The phone floor (cutover 1.4.0, design §1): an app whose X-BeanPool-App names a version below its platform's
+        // floor, once that floor's update block applies (app-store-versions.ts floorRefusing: never before its store has
+        // the build), is refused every write and gated read, 426 app_too_old with the floor. An app from 1.4.0 on puts up
+        // its full-screen "Update required" at once on that answer (apps/native utils/node-request-signing.ts); an older
+        // one doesn't read it, so what it tries fails until its next safe moment, a start or a return after 5 minutes
+        // away, puts the screen up (utils/force-update.ts). The screen's ways out are let through (floorLetsThrough: the
+        // push token's DELETE and a leave statement), so a phone that leaves stops getting alerts. Public reads still
+        // answer, /api/community/health among them. Only the phone app sends the header: the web app (this server's own
+        // copy), the manager and scripts never do.
+        if ((isMutatingApi || isGatedRead) && !floorLetsThrough(ctx.method, ctx.path)) {
+            const app = parseAppVersionHeader(ctx.get(APP_VERSION_HEADER));
+            const floor = app ? floorRefusing(app.platform, app.version) : null;
+            if (floor) {
+                ctx.status = 426;
+                ctx.set('Cache-Control', 'no-store');
+                ctx.body = { error: APP_TOO_OLD_ERROR, code: APP_TOO_OLD_CODE, minAppVersion: floor };
+                return;
+            }
+        }
         if (isSignatureBypassed(ctx.path)) {
             return await next();
         }
@@ -1713,12 +1864,11 @@ export async function startHttpsServer(port: number): Promise<number> {
             return;
         }
 
-        // Request binding (engine/member-signature.ts): freshness, then the signature over the bytes the request's
-        // format names (format 2 when it carries X-Signed-For, the old bytes when not), then the community it was
-        // signed for (421 wrong_community for another's host; 426 app_too_old for the old format after the
-        // switch), and only then the nonce is spent: a forged request can't burn a real one, and a request refused
-        // for naming another community leaves its nonce unspent. Outside the try below, so the route that runs after
-        // an answer-as-unsigned is never inside it.
+        // Request binding (engine/member-signature.ts): a request without X-Signed-For is the old format, 426
+        // app_too_old, unchecked (CUT4); else freshness, then the signature over the format-2 bytes, then the community
+        // it was signed for (421 wrong_community for another's host), and only then the nonce is spent: a forged request
+        // can't burn a real one, and a request refused for naming another community leaves its nonce unspent. Outside the
+        // try below, so the route that runs after an answer-as-unsigned is never inside it.
         const signedForHeader = ctx.headers[SIGNED_FOR_HEADER.toLowerCase()];
         const signedFor = typeof signedForHeader === 'string' ? signedForHeader : Array.isArray(signedForHeader) ? signedForHeader.join(',') : null;
         const verdict = verifyMemberSignature({
@@ -1742,7 +1892,7 @@ export async function startHttpsServer(port: number): Promise<number> {
         const roomRefused = !verdict.ok && verdict.code === STORE_FULL_CODE;
         const actsHere = roomRefused && !!verdict.scope && verdict.scope !== 'stranger';
         if (roomRefused && !gatewayRefusedForRoom(ctx, verdict.signer, actsHere, ctx.state.gatewayPerMinute ?? 120)) return;
-        // An old app's signature on a PUBLIC read after the switch is answered as that read unsigned, which anyone
+        // An old app's signature on a PUBLIC read is answered as that read unsigned, which anyone
         // may send: every app before binding signs its GETs to its node (native node-request-signing.ts), and it
         // reads its "update BeanPool" banner's minimum version from /api/community/health. A 426 there would hide
         // the one message that tells the member what to do. Its gated reads and writes are refused (426) below.
@@ -1754,6 +1904,9 @@ export async function startHttpsServer(port: number): Promise<number> {
         if (!verdict.ok) {
             ctx.status = verdict.status;
             if (verdict.retryAfterSec) ctx.set('Retry-After', String(verdict.retryAfterSec));
+            // The old shape's 426 (CUT4) is what an app reads to say "Update required": never cached, as the floor's 426. It
+            // answers here for every route, break-glass and the lights-out switch among them, which set no-store themselves.
+            if (verdict.status === 426) ctx.set('Cache-Control', 'no-store');
             ctx.body = verdict.code ? { error: verdict.error, code: verdict.code } : { error: verdict.error };
             return;
         }
@@ -1781,6 +1934,13 @@ export async function startHttpsServer(port: number): Promise<number> {
                 ctx.body = { error: CLOSED_ACCOUNT_REFUSAL, code: 'account_closed' };
                 return;
             }
+            // Nor does a retired empty duplicate's (engine/retire-duplicate.ts): it signs in to nothing until an owner brings it
+            // back, with the same one exception, deleting its own account.
+            if (!closedAccount && isRetiredKey(signerKey) && !isOwnDeleteAccount(ctx.method, ctx.path)) {
+                ctx.status = 403;
+                ctx.body = { error: RETIRE_WORDS.signedOut, code: 'account_retired' };
+                return;
+            }
             // Nor does a visitor's row write anything the rule doesn't give it (visitor-allowlist.ts VISITOR_WRITES): its own
             // direct conversations, its phone's pushes, Beans it holds, taking its own listing down, deleting its own row and
             // the join doors. One place, as for a closed account:
@@ -1799,11 +1959,9 @@ export async function startHttpsServer(port: number): Promise<number> {
             // SRV-20: stash the verified signing material so a route that creates a
             // transaction can persist it on the row (auth_signer/signature/payload),
             // making the transaction's authorship re-verifiable by any importing node.
-            // `payload` is the text signed; in format 2 the signed bytes are 0xFF then that text (engine/sync.ts
-            // verifyTransactionAuthorship puts it back); @beanpool/core parseSignedText reads either format.
-            // `format`: 1 for the old text bound to no community, 2 for one bound to this host (a route that hands back a
-            // credential refuses 1: routes/node-admin.ts break-glass).
-            ctx.state.authSig = { signer: signerKey, signature: signatureBase64, payload: signedMessage, format: verdict.format };
+            // `payload` is the text signed, always format 2 (bound to this host): the signed bytes are 0xFF then that text
+            // (engine/sync.ts verifyTransactionAuthorship puts it back).
+            ctx.state.authSig = { signer: signerKey, signature: signatureBase64, payload: signedMessage };
 
             // SRV-2/SRV-4: a valid signature only proves possession of *some*
             // keypair — an attacker can mint one. For gated reads, require the
@@ -1891,13 +2049,21 @@ export async function startHttpsServer(port: number): Promise<number> {
         groupPicture: groupPictureKeyMatches,
         shopPhoto: shopPhotoKeyMatches,
     };
+    // The name routes S3 deleted (routes/recovery-collect.ts): an app from before S2 asking one hears 404 and the sentence,
+    // before the gates below could answer it as an unsigned read or a visitor.
+    app.use(nameRoutesGone());
     app.use(privatePreviewEarlyGate(isNodeMember, previewImages));
+    // Another community's server, on the few paths only a server may call (engine/node-signature.ts NODE_SIGNED_PATHS): its
+    // node signature over the exact body, its destination, its key and its nonce, before anything acts on it. The member
+    // middleware never sees those paths (isSignatureBypassed).
+    app.use(requireNodeSignature);
     app.use(requireSignature);
     app.use(copyOnlyFromOtherSites);
 
     // The app's version (X-BeanPool-App), counted for the verified signer only, a member or a visitor's row, for the
-    // manager's counts of who runs what (app-version-counts.ts): in memory, never refusing or slowing anything. An app below
-    // the community's floor keeps working with the server; only the app itself stops, at a safe moment.
+    // manager's counts of who runs what (app-version-counts.ts): in memory, never refusing or slowing anything here. An
+    // app below the community's floor was refused before this, once the floor's block applies (requireSignature), on
+    // everything but its ways out (floorLetsThrough), which are counted as any answered request is.
     app.use(async (ctx, next) => {
         const actor = ctx.state.actor as string | undefined;
         if (actor) noteAppVersion(actor, ctx.get(APP_VERSION_HEADER), k => isNodeMember(k) || isLiveVisitor(k));
@@ -1976,10 +2142,12 @@ export async function startHttpsServer(port: number): Promise<number> {
         createMcpRoutes(deps),
         createPhotoUploadRoutes(),
         createAgentGrantRoutes(deps),
+        createTakedownRoutes(deps),
         createOAuthRoutes(deps),
         createAgentSuggestionRoutes(deps),
         createTakeoverEnvelopeRoutes(deps),
         createOwnerWordsCheckRoutes(deps),
+        createLightsOutRoutes(deps),
         createOwnerUnlockRoutes(deps),
         createMarketplaceRoutes(deps),
         createEventsRoutes(deps),
@@ -1997,14 +2165,37 @@ export async function startHttpsServer(port: number): Promise<number> {
         createOpenJoinRoutes(deps),
         createGlobalDirectoryRoutes(deps),
         createKnockRoutes(deps),
+        createWebPushRoutes(deps),
+        createInviteAskRoutes(deps),
+        createKnowledgeRoutes(deps),
+        createForumRoutes(deps),
+        // The worldwide community's forum for anyone on the web (slice F7): its public JSON, pages, sitemap and robots.txt.
+        createForumPublicRoutes(deps),
+        // The note a member carries to the worldwide forum, and what it shows there (slice F10, routes/membership-note.ts).
+        createMembershipNoteRoutes(),
+        // A member's own public posts and their secret, to add to an Ask to join (slice F11, routes/forum-ask-posts.ts).
+        createForumAskPostsRoutes(),
+        createFreeTagRoutes(deps),
         createNoticeRoutes(deps),
         createBlockRoutes(deps),
         createToolRoutes(deps),
         createShopRoutes(deps),
+        createBillRoutes(deps),
         createAppleReturnRoutes(),
+        // This server's key, and the check another community's server can make of its signed requests (routes/node-key.ts).
+        createNodeKeyRoutes(),
+        // The community's signed address list and the proof for one address (several addresses S2, routes/address-list.ts).
+        createAddressListRoutes(),
+        createRelayRoutes(),
+        // Finding someone in another community by their exact name, when they said yes (N1, routes/find-by-name.ts).
+        createFindByNameRoutes(),
         createChannelRoutes(deps),
         createNodeAdminRoutes(deps),
         createNamesListRoutes(deps),
+        // A member's locked contacts list (engine/contact-copies.ts).
+        createContactsRoutes(),
+        // The giver's sight: credit on the People list, and who looked (engine/credit-sight.ts, engine/credit-looks.ts).
+        createCreditSightRoutes(deps),
         createSettingsSigninRoutes(deps),
         createNodeClaimRoutes(deps),
         createRecoveryCollectRoutes(deps),
@@ -2041,17 +2232,9 @@ export async function startHttpsServer(port: number): Promise<number> {
     // Mount federation routes
     mountFederationRoutes(router);
 
-    // 2FA session token injection middleware
-    // When checkAdminAuth validates a TOTP code, it issues a session token on
-    // ctx.state.tfaSessionToken. This middleware picks it up and delivers it
-    // via an X-Admin-2FA-Session response header, keeping the JSON body clean
-    // and avoiding accidental persistence into client state/configs.
-    app.use(async (ctx, next) => {
-        await next();
-        if (ctx.state?.tfaSessionToken) {
-            ctx.set('X-Admin-2FA-Session', ctx.state.tfaSessionToken);
-        }
-    });
+    // The Android APK, its page and the web app's link to it, only to a request straight off the local network; anyone else
+    // goes on as for a path that isn't there (routes/android.ts says why this is not a route of the router).
+    app.use(androidOnTheLocalNetwork());
 
     app.use(router.routes());
     app.use(router.allowedMethods());
@@ -2063,8 +2246,11 @@ export async function startHttpsServer(port: number): Promise<number> {
         gzip: true,
         setHeaders: (res, filePath) => {
             const headers = { set: (f: string, v: string) => res.setHeader(f, v), remove: (f: string) => res.removeHeader(f) };
-            if (isDocumentPolicyFile(path.relative(PUBLIC_DIR, filePath))) useDocumentPolicy(headers);
+            const file = path.relative(PUBLIC_DIR, filePath);
+            if (isDocumentPolicyFile(file)) useDocumentPolicy(headers);
             else useAppDocumentPolicy(headers);
+            // The web app's page asked for by name (/index.html): noindex, as every path of it but /app (web-app-robots.ts).
+            if (isWebAppPageFile(file)) headers.set('X-Robots-Tag', WEB_APP_NOINDEX);
         },
     });
     app.use(async (ctx, next) => (isApiOrWsPath(ctx.path) ? next() : servePublic(ctx, next)));
@@ -2106,9 +2292,9 @@ export async function startHttpsServer(port: number): Promise<number> {
                     ctx.set('Cache-Control', 'no-cache, no-store, must-revalidate');
                     ctx.set('Pragma', 'no-cache');
                     ctx.set('Expires', '0');
-                    ctx.type = 'html';
-                    ctx.body = fs.createReadStream(indexPath);
-                    return;
+                    // A member's page (/app/…): noindex, by header and in the page; /app itself, should it ever reach this
+                    // line, names its canonical as the route does (web-app-robots.ts).
+                    if (await serveWebAppPage(ctx, indexPath)) return;
                 }
             }
         }
@@ -2194,8 +2380,18 @@ const ROUTE_BODY_LIMITS: Array<[RegExp, number]> = [
     // A knock (G6) is a 280-character message, a name, and at most a 150,000-character avatar; its answers carry nothing.
     [/^\/api\/join\/knock$/, 192 * 1024],
     [/^\/api\/join\/knocks\//, 4 * 1024],
+    // Another community's server's check (routes/node-key.ts): at most 16 relay items; the mailbox's own limits come with it (X2).
+    [/^\/api\/node\/check\/?$/, 256 * 1024],
+    // The mailbox (routes/relay.ts): another server's items and a member's send carry at most one blob of 1,200,000
+    // characters (engine/relay-mail.ts RELAY_BLOB_MAX_CHARS) and take the global cap; a confirm is at most 50 ids.
+    [/^\/api\/mail\/confirm\/?$/, 16 * 1024],
+    // A browser's push subscription (routes/web-push.ts): an endpoint of at most 1,000 characters and two short keys.
+    [/^\/api\/web-push$/, 4 * 1024],
     // An admin's locked copy of their names-list record: at most 1 MiB of ciphertext, base64 (engine/names-list.ts).
     [/^\/api\/names\/copy$/, 1.5 * 1024 * 1024],
+    // A member's locked contacts list: at most 512 KiB padded and its tag, base64 (about 700 KB), and a short header
+    // (engine/contact-copies.ts), so a body past 1 MiB is no copy and is refused unread.
+    [/^\/api\/contacts\/copy$/, 1024 * 1024],
     // A claim is a key, a callsign, a code id, a host, a proof and a signature: under 1 KiB. No limiter runs before it
     // (isClaimRoute), so it reads no more than this.
     [/^\/api\/local\/claim$/, 4 * 1024],

@@ -10,7 +10,7 @@ import type { CommunityCard } from '@beanpool/core';
 
 const CARD: CommunityCard = {
     name: 'Castlemaine BeanPool', host: 'castlemaine.beanpool.org', members: 9, area: null, joining: 'requests',
-    askUrl: 'https://global.beanpool.org/?ask=castlemaine.beanpool.org', globalUrl: 'https://global.beanpool.org',
+    askUrl: 'https://castlemaine.beanpool.org/app?door=ask', globalUrl: 'https://global.beanpool.org',
 };
 const T = 'AbCdEfGhIjKlMnOpQrSt_-';
 const POST_ID = 'p-ladder';
@@ -49,7 +49,7 @@ afterEach(() => { vi.unstubAllGlobals(); vi.restoreAllMocks(); });
 describe('the one-post peek in the browser', () => {
     it('reads the post unsigned with the ticket, and shows it under "A member of … shared this with you"', async () => {
         vi.spyOn(navigator, 'userAgent', 'get').mockReturnValue(DESKTOP);
-        render(<PeekPage postId={POST_ID} ticket={T} onWelcome={() => {}} />);
+        render(<PeekPage postId={POST_ID} ticket={T} onWelcome={() => {}} onAsked={() => {}} />);
         await screen.findByTestId('peek-page');
         const [url, init] = fetchMock.mock.calls.find(([u]) => String(u).includes('/api/marketplace/posts/'))!;
         expect(url).toBe(`/api/marketplace/posts/${POST_ID}?peek=${T}`);
@@ -60,13 +60,21 @@ describe('the one-post peek in the browser', () => {
         expect(screen.getByTestId('peek-names-note').textContent).toBe('Names and faces appear when you join Castlemaine BeanPool.');
     });
 
-    it('its doors: the community\'s card (Ask to join, Already a member, Look around), I have an invite; no phone doors on a computer', async () => {
+    it('its doors on a computer (§2.3): Ask to join {name} · I have an invite · Already a member · 🌍 … first; no phone doors', async () => {
         vi.spyOn(navigator, 'userAgent', 'get').mockReturnValue(DESKTOP);
         const onWelcome = vi.fn();
-        render(<PeekPage postId={POST_ID} ticket={T} onWelcome={onWelcome} />);
+        render(<PeekPage postId={POST_ID} ticket={T} onWelcome={onWelcome} onAsked={() => {}} />);
         await screen.findByTestId('peek-page');
         await screen.findByTestId('community-card');
-        expect(screen.getByTestId('community-card-ask').getAttribute('href')).toBe(CARD.askUrl);
+        const ask = screen.getByTestId('community-card-ask');
+        expect(ask.tagName).toBe('BUTTON');
+        expect(ask.textContent).toBe('Ask to join Castlemaine BeanPool');
+        expect(screen.getByTestId('community-card-ask-note').textContent).toBe('Makes your account here and sends your request to Castlemaine BeanPool. Its members decide. No invite needed.');
+        const global = screen.getByTestId('community-card-global');
+        expect(global.textContent).toBe('🌍 Look around the global community first');
+        expect(global.getAttribute('href')).toBe('https://global.beanpool.org/?ask=castlemaine.beanpool.org');
+        const order = ['community-card-ask', 'peek-invite', 'community-card-signin', 'community-card-global'].map(id => screen.getByTestId(id));
+        for (let i = 1; i < order.length; i++) expect(order[i - 1].compareDocumentPosition(order[i]) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
         expect(screen.queryByTestId('peek-open-app')).toBeNull();
         expect(screen.queryByTestId('peek-get-app')).toBeNull();
         fireEvent.click(screen.getByTestId('peek-invite'));
@@ -75,20 +83,36 @@ describe('the one-post peek in the browser', () => {
         expect(onWelcome).toHaveBeenCalledWith('signin');
     });
 
-    it('on an Android phone: Open in the BeanPool app (falling back to Google Play with the peek in the referrer) and Get the app', async () => {
+    it('on an Android phone (§2.3): Open in the BeanPool app (falling back to Google Play with the peek in the referrer) · or ask here in your browser · I have an invite · Already a member · 🌍', async () => {
         vi.spyOn(navigator, 'userAgent', 'get').mockReturnValue(ANDROID);
-        render(<PeekPage postId={POST_ID} ticket={T} onWelcome={() => {}} />);
+        render(<PeekPage postId={POST_ID} ticket={T} onWelcome={() => {}} onAsked={() => {}} />);
         await screen.findByTestId('peek-page');
+        await screen.findByTestId('community-card');
         const app = screen.getByTestId('peek-open-app').getAttribute('href')!;
         expect(app.startsWith('intent://peek?')).toBe(true);
         expect(app).toContain(`post=${POST_ID}&peek=${T}`);
         expect(app).toContain('scheme=beanpool;package=org.beanpool.pillar;');
-        const store = screen.getByTestId('peek-get-app').getAttribute('href')!;
+        const store = decodeURIComponent(/S\.browser_fallback_url=([^;]+);/.exec(app)![1]);
         expect(new URL(store).searchParams.get('referrer')).toBe(`peek=${T}&post=${POST_ID}&server=${window.location.origin}`);
+        // The intent falls back to the store by itself: no second store door on Android.
+        expect(screen.queryByTestId('peek-get-app')).toBeNull();
+        expect(screen.queryByTestId('community-card-ask-app')).toBeNull();
+        expect(screen.getByTestId('community-card-ask').textContent).toBe('or ask here in your browser');
+        expect(screen.getByTestId('community-card-global').textContent).toBe('🌍 Look around the global community');
+        const order = ['peek-open-app', 'community-card-ask', 'peek-invite', 'community-card-signin', 'community-card-global'].map(id => screen.getByTestId(id));
+        for (let i = 1; i < order.length; i++) expect(order[i - 1].compareDocumentPosition(order[i]) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+    });
+
+    it('on an iPhone: the app link has no fallback, so Get the app stays under it', async () => {
+        vi.spyOn(navigator, 'userAgent', 'get').mockReturnValue('Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.0 Mobile/15E148 Safari/604.1');
+        render(<PeekPage postId={POST_ID} ticket={T} onWelcome={() => {}} onAsked={() => {}} />);
+        await screen.findByTestId('peek-page');
+        expect(screen.getByTestId('peek-open-app').getAttribute('href')!.startsWith('beanpool://peek?')).toBe(true);
+        expect(screen.getByTestId('peek-get-app')).toBeTruthy();
     });
 
     it('a link that opens nothing says so, with the same doors, and shows nothing of a post', async () => {
-        render(<PeekPage postId="p-other" ticket={T} onWelcome={() => {}} />);
+        render(<PeekPage postId="p-other" ticket={T} onWelcome={() => {}} onAsked={() => {}} />);
         await screen.findByTestId('peek-stopped');
         expect(screen.getByText('This link has stopped working. Ask the member who sent it for a new one.')).toBeTruthy();
         expect(screen.queryByText('Ladder to lend')).toBeNull();
@@ -116,7 +140,7 @@ describe('the one-post peek in the browser', () => {
     it('a community that couldn\'t be reached is never called a stopped link: it says so, with Try again and the doors', async () => {
         vi.spyOn(navigator, 'userAgent', 'get').mockReturnValue(DESKTOP);
         fetchMock.mockRejectedValueOnce(new TypeError('Failed to fetch'));
-        render(<PeekPage postId={POST_ID} ticket={T} onWelcome={() => {}} />);
+        render(<PeekPage postId={POST_ID} ticket={T} onWelcome={() => {}} onAsked={() => {}} />);
         await screen.findByTestId('peek-unreachable');
         expect(screen.getByText("Can't reach that community right now. Check your connection and try again.")).toBeTruthy();
         expect(screen.queryByText('This link has stopped working. Ask the member who sent it for a new one.')).toBeNull();
@@ -129,7 +153,7 @@ describe('the one-post peek in the browser', () => {
     it('a 429 or a server error is the same: not a stopped link', async () => {
         for (const status of [429, 503]) {
             fetchMock.mockResolvedValueOnce(new Response('', { status }));
-            const { unmount } = render(<PeekPage postId={POST_ID} ticket={T} onWelcome={() => {}} />);
+            const { unmount } = render(<PeekPage postId={POST_ID} ticket={T} onWelcome={() => {}} onAsked={() => {}} />);
             await screen.findByTestId('peek-unreachable');
             expect(screen.queryByTestId('peek-stopped')).toBeNull();
             unmount();
@@ -187,9 +211,25 @@ describe('the address', () => {
     });
 });
 
+/**
+ * Share outside the community is an item of the Share menu (DESIGN-detail-pages-fable.md §2.5, slice DW2): the item, found
+ * with the menu opened if it is shut. What it leaves (the note, the link to copy by hand, Try again) shows under the row, so
+ * it is still there when the menu has closed; and the kept link is the part's, not the menu's.
+ */
+async function shareOutsideItem(): Promise<HTMLElement> {
+    const trigger = await screen.findByTestId('share-button');
+    if (trigger.getAttribute('aria-expanded') !== 'true') fireEvent.click(trigger);
+    return screen.findByTestId('share-outside-button');
+}
+/** The Share button is busy while the node makes a link, then it is not. */
+const shareSettled = async () => {
+    const trigger = await screen.findByTestId('share-button');
+    await waitFor(() => expect(trigger.getAttribute('aria-busy')).toBeNull());
+};
+
 describe('sharing outside, and the member\'s list', () => {
     it('Share outside the community: the node makes the link, which is copied where there is no share sheet; a refusal is said', async () => {
-        const { ShareOutsideButton } = await import('../components/SharePost');
+        const { SharePostButtons } = await import('../components/SharePost');
         const writeText = vi.fn(async () => {});
         vi.stubGlobal('navigator', { ...navigator, clipboard: { writeText }, userAgent: DESKTOP, share: undefined });
         apiMocks.request.mockImplementation(async (method: string, path: string) => {
@@ -197,23 +237,26 @@ describe('sharing outside, and the member\'s list', () => {
             if (method === 'POST' && path === '/api/peek') return { ticket: T, postId: POST_ID, expiresAt: '2026-11-05T00:00:00Z' };
             throw new Error('unexpected');
         });
-        render(<ShareOutsideButton post={GUEST_POST as any} />);
-        fireEvent.click(await screen.findByTestId('share-outside-button'));
+        render(<SharePostButtons post={GUEST_POST as any} />);
+        fireEvent.click(await shareOutsideItem());
         await waitFor(() => expect(writeText).toHaveBeenCalledWith(`${window.location.origin}/?post=${POST_ID}&peek=${T}`));
         expect(screen.getByTestId('share-outside-note').textContent).toBe('Link copied.');
+        // The tap closed the menu; the note stands under the row.
+        expect(screen.queryByRole('menu')).toBeNull();
 
         apiMocks.request.mockImplementation(async (method: string) => {
             if (method === 'GET') return { features: { shareOutside: true } };
             throw new Error('This community has turned sharing outside off.');
         });
         writeText.mockClear();
-        fireEvent.click(screen.getByTestId('share-outside-button'));
+        await shareSettled();
+        fireEvent.click(await shareOutsideItem());
         await waitFor(() => expect(screen.getByTestId('share-outside-note').textContent).toBe('This community has turned sharing outside off.'));
         expect(writeText).not.toHaveBeenCalled();
     });
 
     it('a hand-over that fails keeps the link the node made: shown to copy by hand, and Try again copies that one, never a second', async () => {
-        const { ShareOutsideButton } = await import('../components/SharePost');
+        const { SharePostButtons } = await import('../components/SharePost');
         const writeText = vi.fn(async (): Promise<void> => { throw Object.assign(new Error('not allowed'), { name: 'NotAllowedError' }); });
         vi.stubGlobal('navigator', { ...navigator, clipboard: { writeText }, userAgent: DESKTOP, share: undefined });
         apiMocks.request.mockImplementation(async (method: string, path: string) => {
@@ -222,8 +265,8 @@ describe('sharing outside, and the member\'s list', () => {
             throw new Error('unexpected');
         });
         const link = `${window.location.origin}/?post=${POST_ID}&peek=${T}`;
-        render(<ShareOutsideButton post={GUEST_POST as any} />);
-        fireEvent.click(await screen.findByTestId('share-outside-button'));
+        render(<SharePostButtons post={GUEST_POST as any} />);
+        fireEvent.click(await shareOutsideItem());
         await waitFor(() => expect(screen.getByTestId('share-outside-note').textContent).toBe('Could not copy the link.'));
         const field = screen.getByTestId('share-outside-link') as HTMLInputElement;
         expect(field.value).toBe(link);
@@ -238,7 +281,7 @@ describe('sharing outside, and the member\'s list', () => {
     });
 
     it('a share sheet refused once the tap has waited on the node (Safari): the next tap hands the kept link over inside itself', async () => {
-        const { ShareOutsideButton } = await import('../components/SharePost');
+        const { SharePostButtons } = await import('../components/SharePost');
         const share = vi.fn(async (): Promise<void> => { throw Object.assign(new Error('not allowed'), { name: 'NotAllowedError' }); });
         const writeText = vi.fn(async (): Promise<void> => { throw Object.assign(new Error('not allowed'), { name: 'NotAllowedError' }); });
         vi.stubGlobal('navigator', { ...navigator, clipboard: { writeText }, userAgent: DESKTOP, share });
@@ -247,13 +290,15 @@ describe('sharing outside, and the member\'s list', () => {
             if (method === 'POST' && path === '/api/peek') return { ticket: T, postId: POST_ID, expiresAt: '2026-11-05T00:00:00Z' };
             throw new Error('unexpected');
         });
-        render(<ShareOutsideButton post={GUEST_POST as any} />);
-        fireEvent.click(await screen.findByTestId('share-outside-button'));
+        render(<SharePostButtons post={GUEST_POST as any} />);
+        fireEvent.click(await shareOutsideItem());
         await screen.findByTestId('share-outside-link');
         expect(share).toHaveBeenCalledTimes(1);
 
         share.mockImplementation(async () => {});
-        fireEvent.click(screen.getByTestId('share-outside-button'));
+        // The kept link survived the menu closing: the menu opens again, and the item is the next tap.
+        const item = await shareOutsideItem();
+        fireEvent.click(item);
         // Called during the click itself, before anything is awaited: the browser still counts it as the member's tap.
         expect(share).toHaveBeenCalledTimes(2);
         expect(share).toHaveBeenLastCalledWith({ title: GUEST_POST.title, text: GUEST_POST.title, url: `${window.location.origin}/?post=${POST_ID}&peek=${T}` });
@@ -262,7 +307,7 @@ describe('sharing outside, and the member\'s list', () => {
     });
 
     it('a share sheet the member closed keeps the link, unshown: the next tap hands that one over inside itself, never a second', async () => {
-        const { ShareOutsideButton } = await import('../components/SharePost');
+        const { SharePostButtons } = await import('../components/SharePost');
         const share = vi.fn(async (_data: ShareData): Promise<void> => { throw Object.assign(new Error('Share canceled'), { name: 'AbortError' }); });
         const writeText = vi.fn(async () => {});
         vi.stubGlobal('navigator', { ...navigator, clipboard: { writeText }, userAgent: DESKTOP, share });
@@ -273,31 +318,31 @@ describe('sharing outside, and the member\'s list', () => {
         });
         const link = `${window.location.origin}/?post=${POST_ID}&peek=${T}`;
         const made = () => apiMocks.request.mock.calls.filter(([m, p]) => m === 'POST' && p === '/api/peek');
-        render(<ShareOutsideButton post={GUEST_POST as any} />);
-        const button = await screen.findByTestId('share-outside-button');
-        fireEvent.click(button);
+        render(<SharePostButtons post={GUEST_POST as any} />);
+        fireEvent.click(await shareOutsideItem());
         await waitFor(() => expect(share).toHaveBeenCalledTimes(1));
-        await waitFor(() => expect((button as HTMLButtonElement).disabled).toBe(false));
+        await shareSettled();
         // Closing the sheet is no failure: nothing said, no field, nothing copied behind the member's back.
         expect(screen.queryByTestId('share-outside-note')).toBeNull();
         expect(screen.queryByTestId('share-outside-link')).toBeNull();
         expect(writeText).not.toHaveBeenCalled();
 
-        // Closed again: still the one link.
-        fireEvent.click(button);
+        // Closed again: still the one link. (The menu closed with each tap; the kept link is the part's, so it was not lost.)
+        fireEvent.click(await shareOutsideItem());
         expect(share).toHaveBeenCalledTimes(2);
-        await waitFor(() => expect((button as HTMLButtonElement).disabled).toBe(false));
+        await shareSettled();
 
         share.mockImplementation(async () => {});
-        fireEvent.click(button);
+        const third = await shareOutsideItem();
+        fireEvent.click(third);
         // Called during the click itself, before anything is awaited, with the link the first tap made.
         expect(share).toHaveBeenCalledTimes(3);
         expect(share.mock.calls.map(([data]) => data.url)).toEqual([link, link, link]);
-        await waitFor(() => expect((button as HTMLButtonElement).disabled).toBe(false));
+        await shareSettled();
         expect(made()).toHaveLength(1);
 
         // Handed over: the next tap is a new share, and makes a new link.
-        fireEvent.click(button);
+        fireEvent.click(await shareOutsideItem());
         await waitFor(() => expect(made()).toHaveLength(2));
     });
 

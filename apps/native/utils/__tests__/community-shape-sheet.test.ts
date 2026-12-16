@@ -67,6 +67,8 @@ vi.mock('expo-router', () => ({
     },
 }));
 
+vi.mock('../node-post', async (importOriginal) => ({ ...(await importOriginal<object>()), anchorUrl: async () => 'https://node.example' }));
+
 const theme = vi.hoisted(() => ({ dark: false }));
 vi.mock('../../app/ThemeContext', async () => {
     const { lightColors: light, darkColors: dark } = await import('../../constants/colors');
@@ -104,7 +106,8 @@ describe('CommunityShapeSheet and Home summary (S5)', () => {
         knocks: true,
         privatePreview: true,
         beans: true,
-        knownFloor: 1000,
+        // The node kept the name and sends the floor in whole hundredths of a Bean: 100000 is a floor of 1,000 Beans.
+        knownFloor: 100000,
         dmRequests: true,
         decisions: true,
         probation: true,
@@ -144,6 +147,52 @@ describe('CommunityShapeSheet and Home summary (S5)', () => {
         expect(routes.pushed).toEqual([{ pathname: '/guide/[slug]', params: { slug: 'how-your-community-works' } }]);
     });
 
+    describe('for an owner or admin: the members\' sheet with a lock line and a footer (core settings C3)', () => {
+        const sheetText = () => host.querySelector('[data-testid="community-shape-sheet"]')?.textContent ?? '';
+        const FOOTER = 'Change them on a computer, or press Manage: Settings opens there.';
+
+        const CORE = 'Core settings (who can join, Beans, votes, sharing outside, where copies go)';
+
+        it.each([[false], [true]])('locked: the members\' title, the lock line naming the core settings with its date, the same facts, the footer last (dark: %s)', async (dark) => {
+            theme.dark = dark;
+            await render(createElement(CommunityShapeSheet, { features: FULL_FEATURES, visible: true, onClose: vi.fn(), forOwners: { core: { locked: true, at: '2026-11-03T10:00:00.000Z' } } }));
+            // The sheet lists everyday settings too, so it is not itself called "Core settings"; only the lock line is, and it says what it covers.
+            expect(host.querySelector('[data-testid="community-shape-sheet"] [role="heading"]')?.textContent).toBe('🧭 How this community works');
+            expect(host.querySelector('[data-testid="community-shape-lock-line"]')?.textContent).toBe(`🔒 ${CORE} locked since 3 Nov. An owner unlocks one to change it, and every owner is told.`);
+            expect(sheetText()).toContain('any member can invite someone');
+            expect(sheetText()).toContain('Beans: on');
+            expect(sheetText()).toContain('Read more in the guide');
+            expect(host.querySelector('[data-testid="community-shape-footer"]')?.textContent).toBe(FOOTER);
+            // The footer is the sheet's last line, after the guide button.
+            expect(sheetText().endsWith(FOOTER)).toBe(true);
+        });
+
+        it('not confirmed yet: says so', async () => {
+            await render(createElement(CommunityShapeSheet, { features: FULL_FEATURES, visible: true, onClose: vi.fn(), forOwners: { core: { locked: false } } }));
+            expect(host.querySelector('[data-testid="community-shape-lock-line"]')?.textContent).toBe(`${CORE} are not confirmed yet. An owner confirms and locks them in Settings.`);
+        });
+
+        it('locked with no date: the same line, naming the core settings, without a date', async () => {
+            await render(createElement(CommunityShapeSheet, { features: FULL_FEATURES, visible: true, onClose: vi.fn(), forOwners: { core: { locked: true } } }));
+            expect(host.querySelector('[data-testid="community-shape-lock-line"]')?.textContent).toBe(`🔒 ${CORE} locked. An owner unlocks one to change it, and every owner is told.`);
+        });
+
+        it('the node said nothing of the lock: no lock line, but still the footer', async () => {
+            await render(createElement(CommunityShapeSheet, { features: FULL_FEATURES, visible: true, onClose: vi.fn(), forOwners: { core: null } }));
+            expect(host.querySelector('[data-testid="community-shape-lock-line"]')).toBeNull();
+            expect(sheetText()).toContain('🧭 How this community works');
+            expect(sheetText()).toContain(FOOTER);
+        });
+
+        it('a member\'s sheet is as it was: its name, no lock line, no footer', async () => {
+            await render(createElement(CommunityShapeSheet, { features: FULL_FEATURES, visible: true, onClose: vi.fn() }));
+            expect(sheetText()).toContain('How this community works');
+            expect(sheetText()).not.toContain('Core settings');
+            expect(host.querySelector('[data-testid="community-shape-lock-line"]')).toBeNull();
+            expect(host.querySelector('[data-testid="community-shape-footer"]')).toBeNull();
+        });
+    });
+
     it('renders in dark theme cleanly without error', async () => {
         theme.dark = true;
         const onClose = vi.fn();
@@ -154,6 +203,44 @@ describe('CommunityShapeSheet and Home summary (S5)', () => {
         }));
         const sheet = host.querySelector('[data-testid="community-shape-sheet"]');
         expect(sheet).not.toBeNull();
+    });
+
+    describe('the rule, on "How this community works"', () => {
+        // Beans on: who sees each balance, then the admins' list (credit sight C1, core knownRuleLine).
+        const SOURCE = "People who give credit here (the owners, admins and vouchers) can see your balance and your credit line, and each look is recorded. The admins also keep a list of confirmed members who owe more than half their credit line, or are in debit and haven't made a sale for 60 days.";
+        const stubRule = (rule: unknown) => vi.stubGlobal('fetch', vi.fn(async () => new Response(JSON.stringify(rule), { status: rule ? 200 : 404 })));
+        afterEach(() => vi.unstubAllGlobals());
+        const sheetText = () => host.querySelector('[data-testid="community-shape-sheet"]')?.textContent ?? '';
+
+        it('states it right after the floor, in the numbers features carries, with nothing to tap', async () => {
+            stubRule({ known: true, knownFloor: 100000, debtLinePct: 50, quietDays: 60, debtLineFrom: null, quietDaysFrom: null });
+            await render(createElement(CommunityShapeSheet, { features: { ...FULL_FEATURES, debtLinePct: 50, quietDays: 60 }, visible: true, onClose: vi.fn() }));
+            expect(sheetText()).toContain(`(the known floor)${SOURCE}`);
+            // The sheet's own two, and the backdrop that puts it away.
+            expect(Array.from(host.querySelectorAll('button')).map(b => b.getAttribute('data-testid'))).toEqual([null, 'community-shape-close', 'community-shape-read-more']);
+        });
+
+        it('a tightened line says when it applies, from the public route', async () => {
+            stubRule({ known: true, knownFloor: 100000, debtLinePct: 30, quietDays: 60, debtLineFrom: '2026-11-16T04:00:00.000Z', quietDaysFrom: null });
+            await render(createElement(CommunityShapeSheet, { features: { ...FULL_FEATURES, debtLinePct: 30, quietDays: 60 }, visible: true, onClose: vi.fn() }));
+            await vi.waitFor(() => expect(sheetText()).toContain('The line of 30% applies from 16 November.'));
+            expect(fetch).toHaveBeenCalledWith('https://node.example/api/community/known-rule', expect.anything());
+        });
+
+        it('an older node with the floor and no lines: the floor line alone, and a 404 changes nothing', async () => {
+            stubRule(null);
+            await render(createElement(CommunityShapeSheet, { features: FULL_FEATURES, visible: true, onClose: vi.fn() }));
+            await act(async () => { await new Promise(r => setTimeout(r, 0)); });
+            expect(sheetText()).toContain('(the known floor)');
+            expect(sheetText()).not.toContain('admins can see');
+        });
+
+        it('a community with no floor asks nothing', async () => {
+            stubRule(null);
+            await render(createElement(CommunityShapeSheet, { features: { door: 'members', beans: true }, visible: true, onClose: vi.fn() }));
+            await act(async () => { await new Promise(r => setTimeout(r, 0)); });
+            expect(fetch).not.toHaveBeenCalled();
+        });
     });
 
     it('handles an old node that says nothing (produces empty facts list)', async () => {
@@ -178,7 +265,7 @@ describe('CommunityShapeSheet and Home summary (S5)', () => {
                 members: 15,
                 joined7d: 2,
                 tradesThisMonth: 5,
-                commonsPot: 500,
+                commonsPot_c: 50000,
                 listings: 10,
                 eventsSoon: 1,
             },
@@ -205,6 +292,50 @@ describe('CommunityShapeSheet and Home summary (S5)', () => {
         expect(onOpenShape).toHaveBeenCalled();
     });
 
+    // A quiet week (review of #3110; DESIGN-home-default-fable.md §2.7): nobody joined, no event coming up, a pot under a
+    // Bean. The node sends those three as null (routes/home-answer.ts communityCard): there, because this card picks its
+    // rows by whether any of them is present (in every installed build), and not written, because it writes each only
+    // when it is a number. Left out instead, the card fell back to one line and the listings count went with it.
+    describe("CommunityBody on a quiet week, as the node sends it: its rows, the listings, and no zero", () => {
+        const rows = () => Array.from(host.querySelectorAll('[data-testid^="home-community-row-"]')).map(r => r.textContent);
+        const fallback = () => host.querySelector('[data-testid="home-community-line"]')?.textContent ?? null;
+        const local = (card: Record<string, unknown>) => render(createElement(CommunityBody, {
+            card: { name: 'Riverside Commons', members: 15, listings: 12, ...card } as never,
+            profile: 'local', invitesOn: true, features: {}, colors: lightColors,
+        }));
+
+        it('trades this month, nothing else: members, trades, listings, and not one 0', async () => {
+            await local({ tradesThisMonth: 3, joined7d: null, eventsSoon: null, commonsPot_c: null });
+            expect(rows()).toEqual(['15 members', '3 trades this month', '12 listings']);
+            expect(fallback()).toBeNull();
+            expect(host.textContent).not.toMatch(/\b0\b/);
+        });
+
+        it('no trades either (left out): members and listings, and not one 0', async () => {
+            await local({ joined7d: null, eventsSoon: null, commonsPot_c: null });
+            expect(rows()).toEqual(['15 members', '12 listings']);
+            expect(host.textContent).not.toMatch(/\b0\b/);
+        });
+
+        it('Beans off (no pot at all): the same', async () => {
+            await local({ tradesThisMonth: 3, joined7d: null, eventsSoon: null });
+            expect(rows()).toEqual(['15 members', '3 trades this month', '12 listings']);
+        });
+
+        it('a figure above zero beside the empty ones is written as before', async () => {
+            await local({ tradesThisMonth: 3, joined7d: 2, eventsSoon: null, commonsPot_c: 31000 });
+            expect(rows()).toEqual(['15 members · 2 joined this week', '3 trades this month · Commons pot 310 Beans', '12 listings']);
+        });
+
+        // Why null and not left out: the shape round 1 sent. This card is in phones already installed, so it can't change.
+        it('the three left out instead: one line, and "12 listings" is gone', async () => {
+            await local({ tradesThisMonth: 3 });
+            expect(rows()).toEqual([]);
+            expect(fallback()).toBe('15 members · 3 trades this month.');
+            expect(host.textContent).not.toContain('12 listings');
+        });
+    });
+
     it('CommunityBody does NOT render summary row for an old node that says nothing', async () => {
         await render(createElement(CommunityBody, {
             card: {
@@ -212,7 +343,7 @@ describe('CommunityShapeSheet and Home summary (S5)', () => {
                 members: 15,
                 joined7d: 2,
                 tradesThisMonth: 5,
-                commonsPot: 500,
+                commonsPot_c: 50000,
                 listings: 10,
                 eventsSoon: 1,
             },

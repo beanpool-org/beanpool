@@ -143,6 +143,210 @@ first_password_notice() {
   echo "   It sets the community's address, then shows the claim code and a QR code: scan it with your phone, or open BeanPool, then Find a community, type the address and tap Claim ‹name›."
 }
 
+# PORTS ON 127.0.0.1 (Marty, 30 Nov 2026; scratch/fable-design/DESIGN-proxy-trust-safe-default-fable.md section 10). A server
+# reached through a tunnel on its own host (cloudflared dialling 127.0.0.1:<port>) sees that tunnel arrive from Docker's
+# gateway, and so does anyone who reaches a port published on every address (over IPv6, or from another container). A target
+# line in deploy-targets.conf that ends in a 7th field, `loopback`, says that server is reached only through its host's own
+# tunnel: deploy.sh then puts every published port on 127.0.0.1 and, only once the file it is about to start says so for
+# every port, tells the server in docker-compose.override.yml (BEANPOOL_PORTS_ON_LOOPBACK=yes). It never creates or edits a
+# .env for this, so a server with no .env needs none. Without the field, deploy.sh does what it always did, byte for byte.
+# scripts/test-deploy-loopback-ports.sh holds deploy.sh to that, branch by branch.
+
+# target_loopback_field <target line>
+# The line's 7th field: prints `loopback` or nothing. Anything else there, or an 8th field, returns 1, so a typo stops the
+# deploy before any server is contacted instead of leaving the ports open on a server its operator thinks is closed.
+target_loopback_field() {
+  local field rest
+  field=$(printf '%s\n' "$1" | cut -d: -f7 | tr -d '[:space:]')
+  rest=$(printf '%s\n' "$1" | cut -d: -f8-)
+  [ -z "$rest" ] || return 1
+  case "$field" in
+    ''|loopback) printf '%s' "$field" ;;
+    *) return 1 ;;
+  esac
+}
+
+# The awk below runs on the servers (mawk on Ubuntu) as well as here, so it keeps to POSIX awk: [ \t] for blanks, no {n}.
+# A port line is a list item under a `ports:` key; its value is what follows the dash, without quotes or a trailing comment.
+# The list may be indented under the key or sit at the key's own indent (YAML's compact form, `ports:` then `- "80:8080"`
+# straight below it), so a line at the key's indent that starts with a dash is still in the list. The list ends only at a
+# line indented less than the key, or at the key's indent with no dash. Both awks use that same rule, word for word, so the
+# rewrite reaches every line the check reads.
+
+# ports_on_loopback <compose file>
+# Every published port pair without an address ("8082:8080", '8082:8080' or 8082:8080, with /tcp or /udp, ranges too) gains
+# 127.0.0.1: in place, under every ports: key in the file; every other byte stays as it was. A port that already names an
+# address keeps it. Then the file is checked (compose_ports_all_loopback): returns 0 only if every port it publishes is on
+# 127.0.0.1, and otherwise prints why and returns 1.
+ports_on_loopback() {
+  local file=$1 tmp
+  [ -f "$file" ] || { echo "   $file is not there."; return 1; }
+  tmp="$file.loopback-tmp"
+  if ! cp -p "$file" "$tmp" || ! awk '
+      function code_of(s) { sub(/^[ \t]*#.*/, "", s); sub(/[ \t]+#.*$/, "", s); return s }
+      function indent_of(s) { match(s, /^[ \t]*/); return RLENGTH }
+      {
+        line = $0; code = code_of(line)
+        if (inports && code !~ /^[ \t]*$/ && (indent_of(code) < portsind || (indent_of(code) == portsind && code !~ /^[ \t]*-/))) inports = 0
+        if (inports && code ~ /^[ \t]*-[ \t]+/) {
+          val = code; sub(/^[ \t]*-[ \t]+/, "", val); sub(/[ \t]+$/, "", val)
+          q = substr(val, 1, 1)
+          if ((q == "\"" || q == "'\''") && length(val) >= 2 && substr(val, length(val), 1) == q) val = substr(val, 2, length(val) - 2)
+          else q = ""
+          if (val ~ /^[0-9]+(-[0-9]+)?:[0-9]+(-[0-9]+)?(\/(tcp|udp|sctp))?$/) {
+            match(line, /^[ \t]*-[ \t]+/); at = RLENGTH + length(q)
+            line = substr(line, 1, at) "127.0.0.1:" substr(line, at + 1)
+          }
+        }
+        if (code ~ /^[ \t]*["'\'']?ports["'\'']?[ \t]*:/) { inports = 1; portsind = indent_of(code) }
+        print line
+      }' "$file" > "$tmp" || ! mv -f "$tmp" "$file"; then
+    rm -f "$tmp"
+    echo "   Could not rewrite the ports in $file."
+    return 1
+  fi
+  compose_ports_all_loopback "$file"
+}
+
+# compose_ports_all_loopback <compose file>
+# Only reads. Returns 0 when every port the file publishes is on 127.0.0.1 (no port at all counts: then nothing reaches the
+# server through Docker's gateway but its own host). It reads only the block-style shapes the repo's docker-compose.yml is
+# made of, so it fails closed on every line it does not positively recognise, and prints it with its line number:
+#   - a comment or a blank line;
+#   - a key (plain, quoted, or the merge key <<), then nothing, an anchor, an alias or one scalar (plain with no blank,
+#     or quoted as a whole);
+#   - a list item holding one scalar, or under environment: a NAME=... item, which runs to the end of its line.
+# Not read, so refused: any flow collection ({ } or [ ], but for `ports: []`), a variable anywhere but in image: and an
+# environment item (elsewhere one can name the host's own network), a value on the line after its key, an explicit ? key,
+# block scalars, tags, a tab, a carriage return or a byte outside plain ASCII, and any escape in a double-quoted name or
+# value (an escape can spell any word this check looks for). Among the shapes it reads it also refuses a port on another
+# address or none, a port in a form it does not know (long syntax, a variable, an alias, a tag), network_mode or the host's
+# own network (host networking publishes everything), and extends or include (ports from another file).
+# The comment cut is sound because flow style is refused: in block style a ' #' ends a plain scalar where YAML ends it, and
+# one inside a quoted value leaves that quote open, which no shape here reads.
+compose_ports_all_loopback() {
+  local file=$1
+  [ -f "$file" ] || { echo "   $file is not there."; return 1; }
+  LC_ALL=C awk '
+    function code_of(s) { sub(/^[ \t]*#.*/, "", s); sub(/[ \t]+#.*$/, "", s); return s }
+    function indent_of(s) { match(s, /^[ \t]*/); return RLENGTH }
+    function bad(why) { printf "   line %d: %s: %s\n", NR, why, $0; failed = 1 }
+    # One scalar as the repo writes them: plain (no blank, nothing YAML reads as an indicator first, no colon last), or
+    # quoted as a whole.
+    function scalar(v) {
+      return v ~ /^[A-Za-z0-9_.\/]([A-Za-z0-9_.\/@+=:-]*[A-Za-z0-9_.\/@+=-])?$/ || v ~ /^"[^"]*"$/ || v ~ /^'\''([^'\'']|'\'''\'')*'\''$/
+    }
+    # A line with each variable (${...}, $NAME, $$) made a plain letter: what is left is what YAML reads around them.
+    function novars(s) { gsub(/[$][$]/, "v", s); gsub(/[$][A-Za-z_][A-Za-z0-9_]*/, "v", s); while (sub(/[$][{][^${}]*[}]/, "v", s)) ; return s }
+    {
+      code = code_of($0)
+      if (code ~ /^[ \t]*$/) next
+      if (code ~ /[^ -~]/) { bad("a tab, a carriage return or a byte outside plain ASCII, which this check does not read"); next }
+      if (code ~ /"[^"]*\\/) { bad("an escape in quotes, which can spell a word this check looks for"); next }
+      if (inports && (indent_of(code) < portsind || (indent_of(code) == portsind && code !~ /^[ \t]*-/))) inports = 0
+      if (inenv && (indent_of(code) < envind || (indent_of(code) == envind && code !~ /^[ \t]*-/))) inenv = 0
+      if (inports) {
+        if (code !~ /^[ \t]*-[ \t]+/) { bad("not a port this check can read"); next }
+        val = code; sub(/^[ \t]*-[ \t]+/, "", val); sub(/[ \t]+$/, "", val)
+        q = substr(val, 1, 1)
+        if ((q == "\"" || q == "'\''") && length(val) >= 2 && substr(val, length(val), 1) == q) val = substr(val, 2, length(val) - 2)
+        if (val !~ /^127\.0\.0\.1:[0-9]+(-[0-9]+)?:[0-9]+(-[0-9]+)?(\/(tcp|udp|sctp))?$/) bad("a port not on 127.0.0.1")
+        next
+      }
+      if (code ~ /^[ \t]*["'\'']?ports["'\'']?[ \t]*:/) {
+        rest = code; sub(/^[ \t]*["'\'']?ports["'\'']?[ \t]*:[ \t]*/, "", rest)
+        if (rest != "" && rest != "[]") bad("ports given in a form this check can read only as a list")
+        inports = 1; portsind = indent_of(code); next
+      }
+      if (code ~ /(^|[^A-Za-z0-9_])ports([^A-Za-z0-9_]|$)/) { bad("ports named where this check cannot read them"); next }
+      if (code ~ /(^|[^A-Za-z0-9_])(network_mode|extends|include)([^A-Za-z0-9_]|$)/) { bad("this can publish ports this file does not list"); next }
+      # `network: host` is only the network of the build (compose refuses `network` on a service). Any other host is the
+      # network or a namespace of the host itself, which a service can join through networks: as well as network_mode.
+      if (code ~ /^[ \t]*["'\'']?network["'\'']?[ \t]*:[ \t]*["'\'']?host["'\'']?[ \t]*$/) next
+      if (code ~ /(^|[^A-Za-z0-9_.-])host([^A-Za-z0-9_.-]|$)/) { bad("the network of the host itself, where no port is held to 127.0.0.1"); next }
+      # A variable only where the repo has them: image: and an environment item. Anywhere else one can name anything, the
+      # host'\''s own network included, and YAML hides it however the line is spelled.
+      isimage = (code ~ /^[ \t]*("image"|'\''image'\''|image):[ \t]/)
+      isenv = (inenv && code ~ /^[ \t]*-[ \t]+[A-Za-z_][A-Za-z0-9_]*=/)
+      t = code
+      if (t ~ /[$]/) {
+        if (!isimage && !isenv) { bad("a variable outside image: and environment items, where it can name the host'\''s own network"); next }
+        t = novars(t)
+        if (t ~ /[$]/) { bad("a variable this check does not read"); next }
+      }
+      if (t ~ /[{}]/ || index(t, "[") || index(t, "]")) { bad("a flow collection ({ } or [ ]), which this check does not read"); next }
+      # From here, only the block-style shapes the repo'\''s docker-compose.yml is made of.
+      if (match(t, /^[ \t]*(<<|[A-Za-z0-9_][A-Za-z0-9_.-]*|"[A-Za-z0-9_][A-Za-z0-9_.-]*"|'\''[A-Za-z0-9_][A-Za-z0-9_.-]*'\''):([ \t]|$)/)) {
+        key = t; sub(/^[ \t]*/, "", key); sub(/:.*$/, "", key); gsub(/["'\'']/, "", key)
+        val = substr(t, RSTART + RLENGTH); sub(/^[ \t]+/, "", val); sub(/[ \t]+$/, "", val)
+        # A colon and a blank inside a variable on the image: line: YAML reads its own way there, so it is not read.
+        raw = code; sub(/^[^:]*:/, "", raw)
+        if (t != code && raw ~ /:([ \t]|$)/) { bad("a variable this check does not read"); next }
+        if (val != "" && val !~ /^[&*][A-Za-z0-9_.-]+$/ && !scalar(val)) { bad("a value this check does not read"); next }
+        if (key == "environment" && val == "") { inenv = 1; envind = indent_of(code) }
+        next
+      }
+      if (t ~ /^[ \t]*-[ \t]+/) {
+        val = t; sub(/^[ \t]*-[ \t]+/, "", val); sub(/[ \t]+$/, "", val)
+        if (isenv) {
+          raw = code; sub(/^[ \t]*-[ \t]+/, "", raw)
+          if (raw ~ /:([ \t]|$)/) bad("an environment item YAML reads as a key")
+          next
+        }
+        if (!scalar(val)) bad("a list item this check does not read")
+        next
+      }
+      bad("a line this check does not read")
+    }
+    END { exit failed ? 1 : 0 }' "$file"
+}
+
+# write_loopback_override <project dir>
+# Writes <project dir>/docker-compose.override.yml, which docker compose reads beside docker-compose.yml, holding only
+# BEANPOOL_PORTS_ON_LOOPBACK=yes for beanpool-node. deploy.sh calls it only after ports_on_loopback passed on the file it is
+# about to start. It never replaces an override that is already there (the repo tracks none; one that came with the code
+# would need this step to add to it instead): it says so and returns 1, and the server is told nothing.
+# The same when docker compose might start from another file than the one that was checked: another compose file in the
+# folder (compose.yaml wins over docker-compose.yml, and the first override found is the one read), or a .env that names
+# COMPOSE_FILE (or that it cannot read), as compose takes COMPOSE_FILE from the folder's .env, or a COMPOSE_FILE in this
+# shell's own environment (deploy.sh starts compose with sudo -E, which keeps it).
+write_loopback_override() {
+  local f="$1/docker-compose.override.yml" tmp other
+  if [ -n "${COMPOSE_FILE:-}" ]; then
+    echo "   COMPOSE_FILE is set where docker compose starts: it could start from other files than the one that was checked."
+    return 1
+  fi
+  for other in compose.yaml compose.yml docker-compose.yaml compose.override.yml compose.override.yaml docker-compose.override.yaml; do
+    if [ -e "$1/$other" ] || [ -L "$1/$other" ]; then
+      echo "   $1/$other is there too: docker compose could start from it instead of the file that was checked."
+      return 1
+    fi
+  done
+  if [ -e "$1/.env" ] || [ -L "$1/.env" ]; then
+    sudo grep -q COMPOSE_FILE "$1/.env"
+    case $? in
+      1) ;;
+      0) echo "   $1/.env names COMPOSE_FILE: docker compose could start from other files than the one that was checked."; return 1 ;;
+      *) echo "   Could not read $1/.env to see whether it names COMPOSE_FILE."; return 1 ;;
+    esac
+  fi
+  if [ -e "$f" ] || [ -L "$f" ]; then
+    echo "   $f is already there: deploy.sh neither replaces it nor adds to it."
+    return 1
+  fi
+  tmp="$1/.docker-compose.override.yml.loopback-tmp"
+  if ! printf '%s\n' \
+      '# Written by deploy.sh at this deploy, after it put every port in docker-compose.yml on 127.0.0.1 and checked it.' \
+      'services:' \
+      '  beanpool-node:' \
+      '    environment:' \
+      '      - BEANPOOL_PORTS_ON_LOOPBACK=yes' > "$tmp" || ! mv -f "$tmp" "$f"; then
+    rm -f "$tmp"
+    echo "   Could not write $f."
+    return 1
+  fi
+}
+
 # COPIES OF A NODE'S DATA. deploy.sh parks data/ at <home>/beanpool-data-backup-<DIR> and .env at
 # <home>/beanpool-env-backup-<DIR> while it replaces the project dir, and moves both back before the node starts. On
 # 2026-09-28 two deploys of test ran at once: the first parked data/; the second took the parked copy for a leftover, set it

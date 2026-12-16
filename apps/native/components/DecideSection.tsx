@@ -18,7 +18,7 @@ import {
 } from '../utils/db';
 import { beansOn, type NodeFeatures } from '../utils/node-profile';
 import { ownVoteSummary, startingVoteCount, voteButtonStates } from '../utils/decision-own-vote';
-import { LOCAL_COMMUNITY_STRIP, formatDate, formatNumber, inCapitalsOf, t, tn, word, type WordKey } from '@beanpool/core';
+import { LOCAL_COMMUNITY_STRIP, formatDate, formatHundredths, formatNumber, inCapitalsOf, isHundredths, isJuryVote, juryTurnoutLine, juryTurnoutOf, t, tn, word, type WordKey } from '@beanpool/core';
 import {
     DECISION_CARD_WORDS, NO_TRADE_POOL_VOTE_MESSAGE, caseHiddenLine, electorateLine, isOwnRemoval, isPauseVote, keepSuspensionHeadline, minYesLine,
     notExecutedLine, ownerDecisionLine, pauseVoteBody, pauseVoteHeadline, poolVoteBlocker, proposedByLine, replyHeading, replyTakenDownLine, secondPauseLine, turnoutLine,
@@ -28,6 +28,7 @@ import { LocalCommunityMark, ExampleHeader } from './showcase/LocalCommunityMark
 import { samplePoolVoting } from './showcase/sample-screens';
 import { signedRequestWords } from './signed-request-lines';
 import { RemovalReplySheet } from './RemovalReplySheet';
+import { JuryPanel, JuryTurnoutBox } from './JuryPanel';
 
 /**
  * The question Decide's button and the Commons "+" ask before a Decision can be proposed, whole, in the member's language.
@@ -55,7 +56,7 @@ export function proposeRefusal(canPropose: boolean, hasOpenDecision: boolean, be
  */
 const EFFECT_WORDS: Readonly<Record<string, WordKey>> = {
     suspend_member: word('Suspend Member'), unsuspend_member: word('Unsuspend Member'), freeze_credit: word('Freeze Credit'),
-    unfreeze_credit: word('Unfreeze Credit'), grant_voucher: word('Grant Voucher'), revoke_voucher: word('Revoke Voucher'),
+    unfreeze_credit: word('Unfreeze Credit'),
     remove_lead_keeper: word('Remove Lead Keeper'), reinstate_member: word('Reinstate Member'), keep_suspension: word('Keep Suspension?'),
     remove_member: word('Remove Member'), grant_enterprise: word('Grant Enterprise'), grant_hardship: word('Grant Hardship'),
     write_off_deficit: word('Write Off Deficit'), forgive_debt: word('Forgive Debt'),
@@ -76,7 +77,8 @@ interface Props {
     /** The signer's voice credits for money votes; null for a guest or before it loads. */
     myPoolVoting?: MyPoolVoting | null;
     identity: any;
-    balanceState: { earnedCredit: number; commons: number };
+    /** db.ts getBalance's answer, its figures whole hundredths of a Bean (`*_c`). */
+    balanceState: { earnedCredit_c: number; commons_c: number };
     onRefresh: () => Promise<void>;
     onOpenPropose: () => void;
     canPropose: boolean;
@@ -915,20 +917,68 @@ export function DecideSection({
                             const creditsLine = isQuadratic ? voiceCreditsLine(myPoolVoting) : null;
                             const yesDisabled = votingId === item.id || buttons.yes.disabled || !!blocker;
                             const noDisabled = votingId === item.id || buttons.no.disabled || !!blocker;
+                            // A vote a drawn jury decides (removal jury J3): the node sends no split while it is open, and only a
+                            // seated juror votes (JuryPanel asks the node for the reader's seat).
+                            const jury = isJuryVote(item);
+                            const voteButtons = (
+                                <View style={styles.voteButtonsRow}>
+                                    <Pressable
+                                        accessibilityRole="button"
+                                        accessibilityLabel={buttons.yes.label}
+                                        accessibilityState={{ disabled: yesDisabled }}
+                                        style={[styles.voteBtn, styles.voteBtnYes, (buttons.yes.disabled || !!blocker) && styles.voteBtnCurrent]}
+                                        disabled={yesDisabled}
+                                        onPress={() => handleVote(item, true)}
+                                    >
+                                        {votingId === item.id ? (
+                                            <ActivityIndicator color="#fff" size="small" />
+                                        ) : (
+                                            <>
+                                                <MaterialCommunityIcons name="thumb-up" size={16} color="#fff" />
+                                                <Text style={styles.voteBtnText}>{buttons.yes.label}</Text>
+                                            </>
+                                        )}
+                                    </Pressable>
+
+                                    <Pressable
+                                        accessibilityRole="button"
+                                        accessibilityLabel={buttons.no.label}
+                                        accessibilityState={{ disabled: noDisabled }}
+                                        style={[styles.voteBtn, styles.voteBtnNo, (buttons.no.disabled || !!blocker) && styles.voteBtnCurrent]}
+                                        disabled={noDisabled}
+                                        onPress={() => handleVote(item, false)}
+                                    >
+                                        {votingId === item.id ? (
+                                            <ActivityIndicator color="#fff" size="small" />
+                                        ) : (
+                                            <>
+                                                <MaterialCommunityIcons name="thumb-down" size={16} color="#fff" />
+                                                <Text style={styles.voteBtnText}>{buttons.no.label}</Text>
+                                            </>
+                                        )}
+                                    </Pressable>
+                                </View>
+                            );
 
                             // §3.8 Removal ballot text
                             const targetName = item.params?.memberName || item.subject?.slice(0, 8) || t('Member');
                             // The node sends the member's balance and debt only to those who can vote in it (and to the member):
                             // balances are private (2026-09-28). Anyone else is told so, never shown a made-up 0.
-                            const knowsDebt = typeof item.params?.debt === 'number' || typeof item.params?.balance === 'number';
-                            const debtAmount = typeof item.params?.debt === 'number' ? Math.abs(item.params.debt) : (typeof item.params?.balance === 'number' ? Math.abs(Math.min(0, item.params.balance)) : 0);
-                            const poolAmount = Math.round(item.params?.commonsPool ?? balanceState.commons ?? 0);
+                            // The node's removal params are whole hundredths: debt_c, balance_c, commonsPool_c (decisions-engine.ts
+                            // removalBalanceParams); a figure that isn't one is not known, never a made-up 0.
+                            const debt_c = isHundredths(item.params?.debt_c) ? item.params.debt_c : null;
+                            const balance_c = isHundredths(item.params?.balance_c) ? item.params.balance_c : null;
+                            const knowsDebt = debt_c !== null || balance_c !== null;
+                            const debtAmount = debt_c !== null ? Math.abs(debt_c) : (balance_c !== null ? Math.abs(Math.min(0, balance_c)) : 0);
+                            const poolAmount = isHundredths(item.params?.commonsPool_c) ? item.params.commonsPool_c
+                                : (isHundredths(balanceState.commons_c) ? balanceState.commons_c : 0);
                             // Whole sentences; English writes "beans" for one and many, as it always has.
                             const debtWriteOffLine = !knowsDebt
-                                ? tn(poolAmount, "Balances are private: only the members who can vote in this see {name}'s balance and any debt. The Commons pool holds {n} beans.", "Balances are private: only the members who can vote in this see {name}'s balance and any debt. The Commons pool holds {n} beans.", { name: targetName })
+                                // Each figure from whole hundredths (formatHundredths); the count, in Beans, only picks the form.
+                                ? tn(poolAmount / 100, "Balances are private: only the members who can vote in this see {name}'s balance and any debt. The Commons pool holds {n} beans.", "Balances are private: only the members who can vote in this see {name}'s balance and any debt. The Commons pool holds {n} beans.", { name: targetName, n: formatHundredths(poolAmount) })
                                 : debtAmount > 0
-                                    ? tn(debtAmount, "{name}'s balance is \u2212{n} beans. Removing them charges that {n} to the Commons pool, which currently holds {pool}.", "{name}'s balance is \u2212{n} beans. Removing them charges that {n} to the Commons pool, which currently holds {pool}.", { name: targetName, pool: poolAmount })
-                                    : t('{name} has no debt. Removing them charges nothing to the Commons pool, which currently holds {pool}.', { name: targetName, pool: poolAmount });
+                                    ? tn(debtAmount / 100, "{name}'s balance is \u2212{n} beans. Removing them charges that {n} to the Commons pool, which currently holds {pool}.", "{name}'s balance is \u2212{n} beans. Removing them charges that {n} to the Commons pool, which currently holds {pool}.", { name: targetName, n: formatHundredths(debtAmount), pool: formatHundredths(poolAmount) })
+                                    : t('{name} has no debt. Removing them charges nothing to the Commons pool, which currently holds {pool}.', { name: targetName, pool: formatHundredths(poolAmount) });
 
                             return (
                                 <View key={item.id} style={styles.card} testID={preview ? 'sample-decision' : undefined}>
@@ -1007,7 +1057,12 @@ export function DecideSection({
                                         </View>
                                     )}
 
-                                    {/* Metrics: Quorum Progress & Tally */}
+                                    {/* Metrics: Quorum Progress & Tally; a jury's count of jurors, never a split */}
+                                    {jury ? (
+                                        <View style={styles.metricsContainer}>
+                                            <JuryTurnoutBox decision={item} name={targetName} />
+                                        </View>
+                                    ) : (
                                     <View style={styles.metricsContainer}>
                                         {/* Quorum */}
                                         <View>
@@ -1061,6 +1116,7 @@ export function DecideSection({
                                             {minYesLine(tally) && <Text style={styles.electorateText} testID="min-yes-line">{minYesLine(tally)}</Text>}
                                         </View>
                                     </View>
+                                    )}
 
                                     {/* Voting Action Section */}
                                     <View style={styles.voteSection}>
@@ -1123,45 +1179,14 @@ export function DecideSection({
                                                 <LocalCommunityMark variant="action" feature="decisions" label={t('👎 Vote NO')} />
                                             </View>
                                         ) : isOwnRemoval(item, identity?.publicKey) ? (
-                                            <Text style={styles.blockerText} testID="own-removal-note">{t("This vote is about you, so you can't vote on it.")}</Text>
+                                            <>
+                                                <Text style={styles.blockerText} testID="own-removal-note">{t("This vote is about you, so you can't vote on it.")}</Text>
+                                                {jury && <JuryPanel decision={item} open me={identity?.publicKey} name={targetName} onRefresh={onRefresh} />}
+                                            </>
+                                        ) : jury ? (
+                                            <JuryPanel decision={item} open me={identity?.publicKey} name={targetName} voteButtons={voteButtons} onRefresh={onRefresh} />
                                         ) : (
-                                            <View style={styles.voteButtonsRow}>
-                                                <Pressable
-                                                    accessibilityRole="button"
-                                                    accessibilityLabel={buttons.yes.label}
-                                                    accessibilityState={{ disabled: yesDisabled }}
-                                                    style={[styles.voteBtn, styles.voteBtnYes, (buttons.yes.disabled || !!blocker) && styles.voteBtnCurrent]}
-                                                    disabled={yesDisabled}
-                                                    onPress={() => handleVote(item, true)}
-                                                >
-                                                    {votingId === item.id ? (
-                                                        <ActivityIndicator color="#fff" size="small" />
-                                                    ) : (
-                                                        <>
-                                                            <MaterialCommunityIcons name="thumb-up" size={16} color="#fff" />
-                                                            <Text style={styles.voteBtnText}>{buttons.yes.label}</Text>
-                                                        </>
-                                                    )}
-                                                </Pressable>
-
-                                                <Pressable
-                                                    accessibilityRole="button"
-                                                    accessibilityLabel={buttons.no.label}
-                                                    accessibilityState={{ disabled: noDisabled }}
-                                                    style={[styles.voteBtn, styles.voteBtnNo, (buttons.no.disabled || !!blocker) && styles.voteBtnCurrent]}
-                                                    disabled={noDisabled}
-                                                    onPress={() => handleVote(item, false)}
-                                                >
-                                                    {votingId === item.id ? (
-                                                        <ActivityIndicator color="#fff" size="small" />
-                                                    ) : (
-                                                        <>
-                                                            <MaterialCommunityIcons name="thumb-down" size={16} color="#fff" />
-                                                            <Text style={styles.voteBtnText}>{buttons.no.label}</Text>
-                                                        </>
-                                                    )}
-                                                </Pressable>
-                                            </View>
+                                            voteButtons
                                         )}
                                         <Text style={styles.secretNote} testID="secret-ballot-note">
                                             {preview ? t('Secret ballot: members see the totals, never who voted how.') : t('🔒 Secret ballot: members see the totals, never who voted how.')}
@@ -1205,6 +1230,9 @@ export function DecideSection({
                         filteredPastDecisions.map(item => {
                             const { tally } = item;
                             const supportPct = Math.round(tally.supportRatio * 100);
+                            // A closed jury vote counts its jurors (removal jury J3), and its panel says how it ended.
+                            const juryTurnout = isJuryVote(item) ? juryTurnoutOf(tally) : null;
+                            const turnoutWords = juryTurnout ? juryTurnoutLine(juryTurnout) : turnoutLine(tally);
 
                             let badgeStyle: any = styles.statusFailed;
                             let textStyle: any = styles.statusTextFailed;
@@ -1246,13 +1274,23 @@ export function DecideSection({
                                     <View style={styles.metricsContainer}>
                                         <View style={styles.metricRow}>
                                             <Text style={styles.metricLabel}>
-                                                {tally.quorumMet ? t('Turnout: {line} (Met)', { line: turnoutLine(tally) }) : t('Turnout: {line} (Unmet)', { line: turnoutLine(tally) })}
+                                                {tally.quorumMet ? t('Turnout: {line} (Met)', { line: turnoutWords }) : t('Turnout: {line} (Unmet)', { line: turnoutWords })}
                                             </Text>
                                             <Text style={styles.metricValue}>
                                                 {t('Yes: {yes} ({pct}%) · No: {no}', { yes: tally.yesWeight, pct: supportPct, no: tally.noWeight })}
                                             </Text>
                                         </View>
                                     </View>
+
+                                    {isJuryVote(item) && (
+                                        <JuryPanel
+                                            decision={item}
+                                            open={false}
+                                            me={identity?.publicKey}
+                                            name={item.params?.memberName || item.subject?.slice(0, 8) || t('Member')}
+                                            onRefresh={onRefresh}
+                                        />
+                                    )}
 
                                     {/* Who Authorised Each Executed Effect (§3.7, §3.8) */}
                                     <View style={styles.historyProvenanceBox}>

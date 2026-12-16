@@ -1,8 +1,9 @@
 /**
- * Community, Auth, Members, Invites, Profiles, Ledger, Trust, Vouch,
+ * Community, Auth, Members, Invites, Profiles, Ledger, Trust,
  * Friends, Recovery, Push Notifications, Preferences, Ratings routes.
  */
 
+import { publicLightsOut } from '../services/lights-out.js';
 import crypto from 'node:crypto';
 import Router from '@koa/router';
 import {
@@ -12,19 +13,19 @@ import {
     getCommunityInfo, getPublicCommunityInfo,
     generateInvite, redeemInvite, redeemOfflineTicket, checkInvite, getInviteTree, getInvitesByMember,
     adminGenerateInvite, getMemberTrustProfile, getTrustProfileForViewer,
-    vouchMember, unvouchMember, canVouch, readInviteVouch, hasListedOffer, hasLiveOffer, nodeRoleOf, listNodeRoles,
-    updateProfile, getProfile, getAllProfiles, isCallsignAvailable, findRecoveryCandidates,
-    getPublicCommunityHealth,
+    hasLiveOffer, nodeRoleOf, listNodeRoles,
+    updateProfile, getProfile, getAllProfiles, isCallsignAvailable,
+    getPublicCommunityHealthFor, publicFiguresShownTo, communityInfoShown,
     seedGenesisMember,
     addRating, getRatings, getAverageRating, getRatingsGiven,
     submitReport, getReports, getReportCount, getReportablePulseItemOwner, getReportablePostAuthor, findPendingReport, updatePendingReportReason, isReportRateLimited,
     getFriends, addFriend, removeFriend,
     recordActivity,
     markConversationRead, getUnreadCounts,
-    registerPushToken, removePushToken, applyPushLeave,
+    registerPushToken, removePushToken, applyPushLeave, hasMembersRow, holdsPushToken,
     getMemberPreferences, setMemberPreferences, setHolidayMode, homePreferencesNamed,
     getMemberStats,
-    dispatchPushNotification,
+    dispatchPushNotification, broadcast,
     exportLedgerFor, canOperateTreasury,
     getNodeRole, exportSyncState, getNodeConfig,
     createTreasury,
@@ -33,10 +34,17 @@ import {
     lastActiveForViewer,
     contactVisibleTo, contactViewer, readsAsMember, passesReadGate, isVisitorKey, publicMemberCard,
     isLiveVisitor, getActingMember, mayBringSomeoneIn, alreadyJoined,
+    inviterShownOf, setInviterShown, inviterVisibilityFor, INVITER_SHOWN_MEMBERS_ONLY_MESSAGE, isNodeMember, noteBillReported,
 } from '../state-engine.js';
-import { NOT_A_MEMBER_CODE, NOT_A_MEMBER_ERROR } from '../engine/members.js';
+import { BillRefusal, reportableBill, type BillRow } from '../engine/bills.js';
+import { respondBillRefusal } from './bills.js';
+import { reportableForumPostWriter } from '../engine/forum-moderation.js';
+import { CallsignNotANameError, NOT_A_MEMBER_CODE, NOT_A_MEMBER_ERROR } from '../engine/members.js';
+import { VoucherError, vouchFromProfile, myVouching, tellVoucherNotice } from '../engine/vouchers.js';
+import { CreditGiftError, creditGiftOffer, giveCreditLine } from '../engine/credit-gift.js';
 import { isMemberKeySpelling, isNameableAccount, provenKeySpelling, BAD_KEY_CODE, BAD_KEY_ERROR } from '../engine/member-key.js';
 import { pushKeyHex } from '../engine/push-notices.js';
+import { askerStanding } from '../engine/knocks.js';
 import { reEnrollText, verifyMemberSignature, verifyStatementSignature } from '../engine/member-signature.js';
 import { cleanRekeyCode, proposeRekey, rekeyRedeemStatus, RekeyRedeemRefusal } from '../engine/rekey-redeem.js';
 import { NodeKeyNotReady, withVoucher } from '../services/node-voucher.js';
@@ -44,11 +52,8 @@ import { recordKeySuccession, rekeyedFromOf } from '../engine/key-succession.js'
 import { REQUEST_SIGNING_VERSION, SIGNED_FOR_HEADER, isPushLeaveStamp, isPushLeaveToken, pushLeaveText, normaliseLang } from '@beanpool/core';
 import { formerAddresses, primaryAddress, publishedAddresses } from '../engine/own-addresses.js';
 import {
-    getLocalConfig, saveLocalConfig, updateLocalConfig, hashPassword, hasAdminPassword,
-    validatePasswordStrength, removeFirstPasswordFile, type LocalConfig,
-    isPasswordRetired,
+    getLocalConfig, saveLocalConfig, updateLocalConfig, type LocalConfig,
 } from '../config/local-config.js';
-import { useTotpCode, verifyAndFindBackupCodeHash, TOTP_CODE_REUSED } from '../totp.js';
 import {
     getConnectors, addConnector, removeConnector,
     connectToAddress, disconnectFromAddress,
@@ -61,7 +66,7 @@ import {
 import { reachablePeers } from '../federation-listings.js';
 import { blockCrossNodeSettlement } from '../federation-settlement.js';
 import { getProfileSwitches, getNodeProfile, assertFeatureOn, BEANS_OFF_MESSAGE, PROFILE_NO_BEANS } from '../config/node-profile.js';
-import { featuresFor } from '../config/features-for.js';
+import { featuresFor, removalDeciderFor } from '../config/features-for.js';
 import { confirmationOf } from '../engine/community-health.js';
 import { getStartCommunityUrl } from '../config/start-community.js';
 import { recoveryCopies } from '../config/recovery-copies.js';
@@ -75,12 +80,13 @@ import { FriendRefusal } from '../engine/social.js';
 import { getAddedYou } from '../engine/friends-added-you.js';
 import { isPoint, nearestPeople, readMemberArea, setMemberArea, withAreaDistances } from '../engine/member-area.js';
 import { parsePoint, type Point } from './distance-query.js';
-import { isSyntheticAccount, CONTACT_VALUE_LIMIT, textTooLongMessage } from '@beanpool/core';
+import { isSyntheticAccount, CONTACT_VALUE_LIMIT, textTooLongMessage, clientFunnelReport } from '@beanpool/core';
 import { HIDDEN_AUTHOR, ratingsForReader } from '@beanpool/engine';
 import { getP2PNode } from '../p2p.js';
 import { logger } from '../logger.js';
 import { inviteLogTag } from '../sanitize-message.js';
-import { db, memberPhotoNotMovedYet, MEMBER_PHOTO_INLINE_REF, isWholeCents, WHOLE_CENTS_ERROR } from '../db/db.js';
+import { db } from '../db/db.js';
+import { requirePositiveHundredths } from '../money-body.js';
 import { hasNoAvatarYet, recordFunnelEvent } from '../engine/funnel.js';
 import { AVATAR_FORMAT_ERROR, PhotoTooBigError, routePhotoValueRefusal, tooManyPixelsText } from '../engine/avatar.js';
 import { avatarKeysRequired, faceUrlsChangedAfter } from '../engine/avatar-keys.js';
@@ -89,12 +95,11 @@ import { READER_CACHE_CONTROL } from '../guest-cache.js';
 import type { RouteDeps } from './types.js';
 import { clientLimiterKey } from '../client-ip.js';
 import { doorRateLimit, rekeyStatusRateLimit } from '../auth-rate-limit.js';
-import { checkAdminPassword, notePasswordFailure, notePasswordSuccess } from '../password-brake.js';
 import { noteSecurityEvent, OWNER_ALERT_WORDS } from '../services/security-signal.js';
-import { issue2faSessionToken, requireAdminRole, refusePasswordRetired, type AdminRole } from '../admin-auth.js';
-import { restampPasswordSession } from '../admin-key-auth.js';
-import { avatarUrlOf, postRulesFor, word } from '@beanpool/core';
-import { isPausedMember } from '../engine/invites.js';
+import { requireAdminRole, type AdminRole } from '../admin-auth.js';
+import { avatarUrlOf, word, CALLSIGN_LINK_CODE, notANameIn, notANameWords, enterpriseSendRefusal, type EnterpriseSendRefusal } from '@beanpool/core';
+import { giftOf } from '../engine/credit-unlock.js';
+import { isPausedMember, revokeInvite, InviteRevokeError } from '../engine/invites.js';
 import { tellOwedWatcher } from '../services/directory-mirror.js';
 import { communityNameSaved } from '../services/directory-publisher.js';
 import { noteNewReport, reportKind } from '../services/alerts.js';
@@ -139,90 +144,21 @@ router.get('/api/local/status', async (ctx) => {
     // sister-node map, is gone, and with it any web page could read this from a visitor's browser. An origin the operator
     // lists in corsAllowedOrigins still gets it through the gateway's CORS layer, as every other route does.
     ctx.body = {
-        // Has an admin password: the hash (hasAdminPassword), never the lock alone. A take-over or a restore writes a hash
-        // unlocked, and one from a community with no password leaves an older server's lock with no hash behind it.
-        isLocked: hasAdminPassword(config),
         callsign: config.callsign || null,
         // As anyone else gets it (config/community-place.ts): rounded to two decimals (~1 km) with "Share Location & Radius"
         // on, null with it off. This route answers anyone, from anywhere, and isn't signature-checked, so it can't tell a
         // member; an operator may have set a home address. Its one reader was the sister map in the legacy settings page.
         location: placeAs(config.location, placeShownTo({ ownerOrAdmin: false })),
-        // Design step 10: an owner retired the admin password, so sign-in screens show no password field and the fleet
-        // manager knows to use a token. Absent on a node from before.
-        passwordRetired: !!config.passwordRetired,
     };
 });
 
-// ===================== AUTH API =====================
-
-router.post('/api/local/verify-password', async (ctx) => {
-    if (!rateLimit(ctx)) return;
-    if (isPasswordRetired()) { refusePasswordRetired(ctx); return; }
-    const body = (ctx as any).requestBody || {};
-    const password = body.password;
-    const headerPass = ctx.request?.headers?.['x-admin-password'] || (ctx as any).headers?.['x-admin-password'];
-
-    if (!password && !headerPass) {
-        ctx.status = 400;
-        ctx.body = { error: 'Password required' };
-        return;
-    }
-
-    const pw = password || headerPass;
-    // Under 2FA a right password alone clears nothing: the brake lets go only once the code is right too
-    // (checkAdminPassword and notePasswordSuccess below).
-    const pwCheck = await checkAdminPassword(ctx, pw);
-    if (pwCheck === 'braked') return;
-    if (pwCheck !== 'ok') {
-        logger.security('AUTH', 'Failed administrative login attempt.');
-        ctx.status = 401;
-        ctx.body = { error: 'Invalid password' };
-        return;
-    }
-
-    // #135: Check TOTP 2FA if enabled. Read after the password check's wait, and nothing below waits: another request
-    // may have spent a backup code or replaced the authenticator meanwhile, and writing back a list read before the
-    // wait would bring those codes back.
-    const config = getLocalConfig();
-    if (config.totpEnabled && config.totpSecret) {
-        const totpCode = body.totpCode || ctx.request?.headers?.['x-admin-totp'] || (ctx as any).headers?.['x-admin-totp'] || '';
-        if (!totpCode) {
-            ctx.status = 401;
-            ctx.body = { error: '2FA code required', totpRequired: true };
-            return;
-        }
-        const cleanCode = String(totpCode).trim();
-        // Once only: a code this server already accepted signs nobody in again (totp.ts useTotpCode).
-        const totpUse = useTotpCode(cleanCode, config.totpSecret);
-        let totpValid = totpUse === 'ok';
-
-        // Check backup codes if TOTP didn't match
-        const backupHashes = config.totpBackupCodesHashes || [];
-        if (!totpValid && backupHashes.length > 0) {
-            const codeIndex = verifyAndFindBackupCodeHash(cleanCode, backupHashes);
-            if (codeIndex !== -1) {
-                totpValid = true;
-                const updatedHashes = [...backupHashes];
-                updatedHashes.splice(codeIndex, 1);
-                updateLocalConfig({ totpBackupCodesHashes: updatedHashes });
-            }
-        }
-
-        if (!totpValid) {
-            notePasswordFailure(clientLimiterKey(ctx));
-            ctx.status = 401;
-            ctx.body = { error: totpUse === 'reused' ? TOTP_CODE_REUSED : 'Invalid 2FA code', totpRequired: true };
-            return;
-        }
-        notePasswordSuccess(clientLimiterKey(ctx));
-    }
-
-    // Issue 2FA session token so subsequent API calls can skip TOTP re-entry
-    const tfaSession = config.totpEnabled ? issue2faSessionToken() : undefined;
-
-    logger.security('AUTH', 'Successful administrative login.');
-    ctx.body = { success: true, ...(tfaSession ? { tfaSessionToken: tfaSession } : {}) };
-});
+/** A voucher's refusal (engine/vouchers.ts), in its own status, code and sentence. */
+function respondVoucherRefusal(ctx: any, e: unknown): boolean {
+    if (!(e instanceof VoucherError)) return false;
+    ctx.status = e.status;
+    ctx.body = { error: e.message, code: e.code, ...(e.extra || {}) };
+    return true;
+}
 
 // Admin: Generate invite codes — supports tiered genesis invites.
 // Same auth as every other admin route (checkAdminAuth): the node password, or a key-signed session of a member
@@ -231,7 +167,7 @@ router.post('/api/local/verify-password', async (ctx) => {
 // as well as owner.
 router.post('/api/admin/seed-invite', async (ctx) => {
     if (!rateLimit(ctx)) return;
-    const { type: inviteType } = (ctx as any).requestBody || {};
+    const { type: inviteType, vouchAmount } = (ctx as any).requestBody || {};
 
     if (!(await checkAdminAuth(ctx as any))) {
         logger.security('AUTH', 'Unauthorized attempt to generate invite code.');
@@ -261,7 +197,12 @@ router.post('/api/admin/seed-invite', async (ctx) => {
         // code hung off a pruned or re-keyed member, or off a row an old door stored under another spelling of a key,
         // never redeems (engine/invites.ts), so past one the fallbacks below pick another.
         const members = getAllMembers().filter(m => mayBringSomeoneIn(m.publicKey));
-        let genesisMember = members.find(m => m.invitedBy === 'genesis');
+        // Made under an owner's or admin's key, the code hangs off that person, so whoever joins with it reads "Invited by"
+        // them (state-engine.ts resolveVouchedInBy, DESIGN-invites-vouching-review-fable.md slice I3). Under the node
+        // password no person is known: it hangs off the genesis member as before, and reads as an owner's invite card.
+        // Codes made before this hang where they were made (nothing is rewritten).
+        let genesisMember = issuedBy !== 'owner:password' ? members.find(m => m.publicKey === issuedBy) : undefined;
+        if (!genesisMember) genesisMember = members.find(m => m.invitedBy === 'genesis');
         if (!genesisMember) {
             // Restored DB fallback: find the 'Admin' or first non-system member to act as genesis
             genesisMember = members.find(m => m.callsign === 'Admin')
@@ -269,11 +210,24 @@ router.post('/api/admin/seed-invite', async (ctx) => {
                 || members[0];
         }
         if (genesisMember) {
-            const invite = adminGenerateInvite(genesisMember.publicKey, genesisType, undefined, issuedBy);
+            let invite: ReturnType<typeof adminGenerateInvite>;
+            try {
+                invite = adminGenerateInvite(genesisMember.publicKey, genesisType, undefined, issuedBy, vouchAmount);
+            } catch (e) {
+                if (respondVoucherRefusal(ctx, e) || respondProfileRefusal(ctx, e)) return;
+                throw e;
+            }
             if (invite) {
                 logger.security('ADMIN', `Seed invite generated: ${inviteLogTag(invite.code)} [${genesisType}] issued by ${issuedBy}`, { issuedBy, inviteTag: inviteLogTag(invite.code), type: genesisType, authRole: role });
                 const tierLabels: Record<string, string> = { standard: '🥚 Newcomer', trusted: '🏠 Resident', ambassador: '🏛️ Steward', elder: '⛰️ Elder' };
-                ctx.body = { success: true, code: invite.code, type: genesisType, tierLabel: tierLabels[genesisType], message: `${tierLabels[genesisType]} invite generated` };
+                ctx.body = {
+                    success: true,
+                    code: invite.code,
+                    type: genesisType,
+                    tierLabel: tierLabels[genesisType],
+                    message: `${tierLabels[genesisType]} invite generated`,
+                    ...(invite.vouchAmount ? { vouchAmount: invite.vouchAmount } : {}),
+                };
                 return;
             }
         }
@@ -293,7 +247,13 @@ router.post('/api/admin/seed-invite', async (ctx) => {
     const pubKeyHex = pubKeyDer.subarray(-32).toString('hex');
 
     seedGenesisMember(pubKeyHex, 'Admin');
-    const invite = adminGenerateInvite(pubKeyHex, genesisType, undefined, issuedBy);
+    let invite: ReturnType<typeof adminGenerateInvite>;
+    try {
+        invite = adminGenerateInvite(pubKeyHex, genesisType, undefined, issuedBy, vouchAmount);
+    } catch (e) {
+        if (respondVoucherRefusal(ctx, e) || respondProfileRefusal(ctx, e)) return;
+        throw e;
+    }
     if (!invite) {
         ctx.status = 500;
         ctx.body = { error: 'Failed to generate seed invite' };
@@ -301,7 +261,13 @@ router.post('/api/admin/seed-invite', async (ctx) => {
     }
 
     logger.security('ADMIN', `Seed invite generated: ${inviteLogTag(invite.code)} [${genesisType}] issued by ${issuedBy}`, { issuedBy, inviteTag: inviteLogTag(invite.code), type: genesisType, authRole: role });
-    ctx.body = { success: true, code: invite.code, type: genesisType, message: 'Genesis member created + seed invite generated' };
+    ctx.body = {
+        success: true,
+        code: invite.code,
+        type: genesisType,
+        message: 'Genesis member created + seed invite generated',
+        ...(invite.vouchAmount ? { vouchAmount: invite.vouchAmount } : {}),
+    };
 });
 
 
@@ -318,6 +284,14 @@ router.post('/api/local/update-identity', async (ctx) => {
     // another request wrote meanwhile (two-factor setup, a password change).
     const updates: Partial<LocalConfig> = {};
     if (callsign !== undefined) updates.callsign = (callsign || '').slice(0, 20);
+    // The node's own name is a name too (core name-box.ts): a new one that is an invite or a web address is refused,
+    // read whole, before anything is written. The one already stored is never refused for being one.
+    const nameNotAName = typeof callsign === 'string' && callsign !== (getLocalConfig().callsign ?? '') ? notANameIn(callsign) : null;
+    if (nameNotAName) {
+        ctx.status = 400;
+        ctx.body = { error: notANameWords(nameNotAName), code: CALLSIGN_LINK_CODE };
+        return;
+    }
     if (lat !== undefined && lng !== undefined && lat !== null && lng !== null) {
         const parsedLat = parseFloat(lat);
         const parsedLng = parseFloat(lng);
@@ -365,118 +339,43 @@ router.get('/api/local/community-info', async (ctx) => {
 /**
  * Record one onboarding step the server cannot see for itself.
  *
- * Steps 3 and 4 happen entirely on the device — a screen drawn, a choice made, a guide
- * finished — and leave no row behind. If they are not counted as they happen they are gone,
- * which is why they are the only client-reported events in the funnel.
+ * Steps 3 and 4, and the join's notifications screen after them, happen entirely on the
+ * device — a screen drawn, a choice made, a way back kept — and leave no row behind. If they
+ * are not counted as they happen they are gone, which is why they are the only
+ * client-reported events in the funnel.
  *
  * NOT under `/api/local/`, and that placement is the authentication. Everything below
  * `/api/local/` is bypassed by the global requireSignature middleware; a POST to
  * `/api/funnel-event` is not, so it arrives with an Ed25519 signature over
- * method+path+timestamp+nonce+body, checked for freshness and single-use nonce. Only
- * somebody holding a real member's private key can move these numbers, and they cannot
- * replay a request to move them twice. An open endpoint here would let anyone on the
- * internet invent a node's onboarding history, which is worse than having no numbers.
+ * method+path+timestamp+nonce+body, checked for freshness and single-use nonce, so a
+ * request cannot be replayed to move them twice. It asks for a key, not a membership: the
+ * count keeps no key (M2) and only the phone knows a step was its first, so a key with no
+ * row here may count a step too, one of the five allowlisted in @beanpool/core
+ * (CLIENT_FUNNEL_EVENTS), and nothing else (test-strangers-cant-write lists it as a write a
+ * stranger may make, with that reason).
  *
  * The caller's public key is checked by that middleware and then deliberately dropped: the
  * counter table has no column for it (M2). Knowing four people abandoned the protection
  * screen is the point; knowing which four is not.
  */
-const CLIENT_FUNNEL_EVENTS = ['protection_shown', 'protection_choice', 'guide_complete'] as const;
-
 router.post('/api/funnel-event', async (ctx) => {
     if (!rateLimit(ctx, 'funnel-event')) return;
     const { event, variant } = (ctx as any).requestBody || {};
 
-    // Allowlisted rather than passed through. The counted events include the invite
-    // outcomes, which the server records itself from what actually happened — accepting
-    // those from a client would let a member post their own "invite_failed" and quietly
-    // rewrite this node's rejection rate.
-    if (!CLIENT_FUNNEL_EVENTS.includes(event)) {
+    // Allowlisted rather than passed through (core's clientFunnelReport). The counted events
+    // include the invite outcomes, which the server records itself from what actually happened —
+    // accepting those from a client would let a member post their own "invite_failed" and quietly
+    // rewrite this node's rejection rate. The variant is bounded because it becomes part of a
+    // primary key, and the notification steps take only their per-person forms (once, once:on,
+    // once:later, once:no), so every row they make is one of the owner's four numbers.
+    const report = clientFunnelReport(event, variant);
+    if (!report) {
         ctx.status = 400;
         ctx.body = { error: 'Unknown onboarding event' };
         return;
     }
 
-    // Bounded because it becomes part of a primary key, and an unbounded string there is an
-    // unbounded number of rows.
-    const safeVariant = typeof variant === 'string' ? variant.slice(0, 16) : '';
-    recordFunnelEvent(event, safeVariant);
-    ctx.body = { success: true };
-});
-
-router.post('/api/local/change-password', async (ctx) => {
-    if (!rateLimit(ctx)) return;
-    // Retired for good: no route sets a password again, a key session's included.
-    if (isPasswordRetired()) { refusePasswordRetired(ctx); return; }
-    // The password this request replaces, read before any wait. It must still be the one on disk when the new one is
-    // written (below).
-    const replacing = getLocalConfig();
-    const body = (ctx as any).requestBody || {};
-    const { currentPassword, newPassword } = body;
-
-    // Clients that send only { currentPassword, newPassword } sign in with that same password: it still has to
-    // pass checkAdminAuth, 2FA included.
-    const headerPass = (typeof (ctx as any).get === 'function' ? (ctx as any).get('x-admin-password') : null)
-        || ctx.request?.headers?.['x-admin-password'];
-    if (!body.password && !headerPass && currentPassword) body.password = currentPassword;
-
-    if (!(await checkAdminAuth(ctx as any))) return;
-    if (!requireAdminRole(ctx, OWNER_ONLY, 'Only an owner of this node can change its password')) return;
-
-    // The current password is asked for even under a key session. A key session proves who you are, not that you
-    // know the password; without this, a phone left signed in could set a password its holder has never known, and
-    // with it sign in anywhere the password works.
-    // When checkAdminAuth has just verified this very string as the node password (a password caller, or a body-only
-    // client whose currentPassword was its sign-in), that is the proof: checking it again would only run scrypt and
-    // take the brake a second time. Anything else (a key session, a different string) is checked.
-    const proven = typeof ctx.state?.verifiedAdminPassword === 'string' ? Buffer.from(ctx.state.verifiedAdminPassword) : null;
-    const given = typeof currentPassword === 'string' ? Buffer.from(currentPassword) : null;
-    const alreadyProven = !!proven && !!given && proven.length === given.length && crypto.timingSafeEqual(proven, given);
-    const pwCheck = alreadyProven ? 'ok' : await checkAdminPassword(ctx, currentPassword);
-    if (pwCheck === 'braked') return;
-    if (pwCheck !== 'ok') {
-        ctx.status = 401;
-        ctx.body = { error: 'Invalid current password' };
-        return;
-    }
-
-    const validation = validatePasswordStrength(newPassword || '');
-    if (!validation.valid) {
-        ctx.status = 400;
-        ctx.body = { error: validation.error };
-        return;
-    }
-
-    const { hash, salt } = hashPassword(newPassword);
-    // The checks above waited (scrypt runs off the event loop), and any other request may have written the settings
-    // file meanwhile: two-factor setup, a gateway setting, the replication token. From here to the answer nothing
-    // waits: read the file as it is now, and write only the password into it (updateLocalConfig), so none of that
-    // is lost.
-    const current = getLocalConfig();
-    if (current.adminHash !== replacing.adminHash || current.salt !== replacing.salt) {
-        // Another owner changed it while this one was being checked: the current password this request proved is
-        // not the one it would replace.
-        ctx.status = 409;
-        ctx.body = { error: 'The admin password was changed while this was being checked. Sign in with the new one and try again.' };
-        return;
-    }
-    updateLocalConfig({ adminHash: hash, salt });
-    // saveLocalConfig reports a failed write in the log only: success only once the new hash is read back from disk.
-    const saved = getLocalConfig();
-    if (saved.adminHash !== hash || saved.salt !== salt) {
-        ctx.status = 500;
-        ctx.body = {
-            error: saved.adminHash === replacing.adminHash && saved.salt === replacing.salt
-                ? 'The new password could not be saved: check the data folder is writable and has free space. The current password still works.'
-                : 'The new password could not be saved, and the settings file could not be read back. Check the server log.',
-        };
-        return;
-    }
-    // The first boot's made-up password, if it was never changed before, no longer works. Only now the new one is on
-    // disk: until then the file holds the password that works.
-    removeFirstPasswordFile('The admin password was changed');
-    // Every Settings sign-in made with the old password ends on its next request; the one that changed it carries on.
-    restampPasswordSession(ctx);
+    recordFunnelEvent(report.event, report.variant);
     ctx.body = { success: true };
 });
 
@@ -569,7 +468,7 @@ router.post('/api/local/connectors', async (ctx) => {
             parsed = new URL(publicUrl.trim());
         } catch {
             ctx.status = 400;
-            ctx.body = { error: 'publicUrl must be a valid URL, e.g. https://eastgippy.beanpool.org:8450' };
+            ctx.body = { error: 'publicUrl must be a valid URL, e.g. https://riverside.example.org:8450' };
             return;
         }
         if (parsed.protocol !== 'https:' && parsed.protocol !== 'http:') {
@@ -831,7 +730,9 @@ router.get('/api/community/info', async (ctx) => {
     // read), and ran three full-table counts on every hit (DoS review F4).
     const actor = ctx.state.actor as string | undefined;
     const body = {
-        ...getPublicCommunityInfo(actor),
+        // The counts (members, listings, trades) to a reader who reads as a member, and to anyone else only with "Share
+        // Member Count" on (state-engine publicFiguresShownTo, risk 10). The ETag below is of the reader and this answer.
+        ...communityInfoShown(getPublicCommunityInfo(actor), publicFiguresShownTo(actor)),
         // Request binding (@beanpool/core request-signing.ts): this server verifies format 2, so an app signs its
         // requests here for the host it connects to. A server that doesn't say gets the old format. `addresses`: this
         // community's own names (engine/own-addresses.ts), public by nature; empty on a node that knows none.
@@ -839,11 +740,15 @@ router.get('/api/community/info', async (ctx) => {
         pollOther: true,
         requestSigning: REQUEST_SIGNING_VERSION,
         addresses: publishedAddresses(),
-        // Lost-name L4: where the community lives now (one of `addresses`, or null), and the BeanPool names it had
-        // before, still accepted but never an address to send an app to. The web app opened at one of those says the
-        // community has moved, with a plain link to `primaryAddress`.
+        // Lost-name L4: where the community lives now (one of `addresses`, or null: it can send nothing to another
+        // community then), and the BeanPool names it had before, still accepted (so never a lost one) but never an
+        // address to send an app to. The web app opened at one of those says the community has moved, with a plain link
+        // to `primaryAddress`.
         primaryAddress: primaryAddress(),
         formerAddresses: formerAddresses(),
+        // Said so an app can tell this answer from an older server's, which lists a lost name among its former ones: without
+        // it an app takes no name that is only a former one as this community's (@beanpool/core community-homes.ts).
+        formerExcludesLost: true,
         // Where the 🏘️ Local community sheet's Start a community leads (config/start-community.ts): beanpool.org's page
         // unless an owner named their own.
         startCommunityUrl: getStartCommunityUrl(),
@@ -853,6 +758,10 @@ router.get('/api/community/info', async (ctx) => {
         // Where members' copies go (config/recovery-copies.ts, vault rethink VR2): `vault`, `server` or `none`. The apps
         // read it where a copy is made; an app from before it ignores it.
         recoveryCopies: recoveryCopies(),
+        // Lights-out (services/lights-out.ts publicLightsOut, design §2.1 item 2): whether the hall is open here, at what
+        // address, how old the record is, and where phones go home to (`{ on: false, home }` while off). Always present on a
+        // node that knows lights-out, so the phone tells it from an older one (absent).
+        lightsOut: publicLightsOut(),
     };
     // A tag of the reader and the answer, so an app asking again for what it holds gets a 304 (slice L0). Never shared:
     // a signer's answer carries their own count, and nobody's needs an edge (the counts are cached here already). The JSON
@@ -892,9 +801,12 @@ router.get('/api/community/me', async (ctx) => {
     }
     ctx.set('Cache-Control', 'private, no-store');
     // `features`: the reader's own effective set (config/features-for.ts), today the node's, as /api/community/info says.
+    // Beside it, never in it, who decides a removal, to a reader who reads as a member (removalDeciderFor, slice J3).
+    const removalRule = removalDeciderFor(actor);
     ctx.body = {
         publicKey: actor, profile: getNodeProfile(), probation: probationSummary(actor), mute: muteOf(actor), area: readMemberArea(actor),
         features: featuresFor(actor),
+        ...(removalRule ? { removalDecider: removalRule } : {}),
         // Whether the rule on what the admins can see applies to them, and since when: a new `confirmedAt` is a new
         // confirmation, so the app shows its card again (engine/community-health.ts confirmationOf).
         ...confirmationOf(actor),
@@ -1021,7 +933,15 @@ router.get('/api/community/health', async (ctx) => {
     // update. Anything else (an older app, the web app, a monitor) can't say which kind of phone it is on, and gets the
     // lower of the two platforms' floors (getUnnamedAppFloor): MIN_APP_VERSION, as always, unless both platforms have
     // been raised past it.
-    const health = getPublicCommunityHealth();
+    // `lightsOut`: as /api/community/info carries it (services/lights-out.ts publicLightsOut): the phone's health ping is how
+    // it learns the hall opened, or closed and where home is (design §2.5).
+    //
+    // The member, listing and trade totals, the activity and the watchdog's report as the reader may read them
+    // (state-engine getPublicCommunityHealthFor, risk 10): whole to a member; to anyone else only as the owners' "Share
+    // Member Count" and "Share Node Health & Version" allow. Not kept by any shared cache, as it differs by reader.
+    const actor = ctx.state.actor as string | undefined;
+    const health = { ...getPublicCommunityHealthFor(actor), lightsOut: publicLightsOut() };
+    ctx.set('Cache-Control', 'private, no-store');
     const app = parseAppVersionHeader(ctx.get(APP_VERSION_HEADER));
     ctx.vary(APP_VERSION_HEADER);
     ctx.body = app ? { ...health, minAppVersion: getPlatformFloor(app.platform) } : health;
@@ -1035,6 +955,12 @@ const MEMBERSHIP_PROBE_NOT_YOURS = 'A community tells only the key itself whethe
 // A visitor's row (isVisitorKey: a key someone sent a message or Beans to, or a member of another community) is no
 // member: the apps read `isMember: false` as "join here", and joining with an invite or through the open door makes
 // that same row a member's (engine/members.ts registerMemberInternal).
+//
+// `standing`, to a member: 'suspended' while their account is suspended or disabled, else 'member', by the test POST
+// /api/mail/send takes a line across by (readsAsMember), and in Home's own words for it (routes/home-answer.ts). A suspended
+// member is still a member (`isMember`: the apps read false as "join here", and it keeps its Beans, deals and chats), but no
+// member for writing: it answers in the direct chats it has, and its server refuses a line across and a new chat. Message
+// reads it (the apps' message-anyone.ts), so it never opens a chat that can't be written in.
 //
 // Answered only to a request signed by the key it asks about, on every node, the global one included (multi-community
 // review F3, 2026-10-01). One key is a person's on every community, and members see each other's keys: answered to
@@ -1060,7 +986,7 @@ router.get('/api/community/membership/:publicKey', async (ctx) => {
     if (member && !isVisitorKey(member.publicKey)) {
         // The key's own signer: its name too (the web app adopting its own, lib/member-name.ts; the phone's restore,
         // native db.ts fetchNodeCallsign).
-        ctx.body = { isMember: true, callsign: member.callsign };
+        ctx.body = { isMember: true, callsign: member.callsign, standing: readsAsMember(actor) ? 'member' : 'suspended' };
     } else {
         ctx.body = {
             isMember: false,
@@ -1136,7 +1062,6 @@ router.get('/api/community/members', async (ctx) => {
                     status: m.status,
                     lastActiveAt: lastActiveForViewer(m.lastActiveAt, m.publicKey),
                     earnedCredit: m.earnedCredit,
-                    elderVouchedBy: m.elderVouchedBy,
                     archetype: m.archetype,
                     nodeRole: rolesByPubkey.get(m.publicKey) ?? null,
                 };
@@ -1149,6 +1074,20 @@ router.get('/api/community/members', async (ctx) => {
         ctx.body = bodyStr;
     });
 });
+
+/**
+ * A new name refused as an invite or a web address (engine/members.ts CallsignNotANameError): 400 `callsign_link`, in the
+ * words for what the member sent whole. These routes cut a name to 20 first, and a cut invite link ("https://riverside.ex")
+ * no longer says it was an invite. True when it answered.
+ */
+function respondNotAName(ctx: any, e: unknown, sent: unknown): boolean {
+    if (!(e instanceof CallsignNotANameError)) return false;
+    const kind = typeof sent === 'string' ? notANameIn(sent) : null;
+    const message = kind ? notANameWords(kind) : e.message;
+    ctx.status = e.status;
+    ctx.body = { error: message, message, code: e.code };
+    return true;
+}
 
 router.post('/api/community/register', async (ctx) => {
     const { publicKey, callsign } = (ctx as any).requestBody || {};
@@ -1166,7 +1105,9 @@ router.post('/api/community/register', async (ctx) => {
         }
         ctx.body = { success: true, member };
     } catch (e: any) {
-        // registerMember turns every refusal into null (above); anything it throws is a server fault, so 500.
+        // An invite or a link as a new name (CallsignNotANameError) is the one refusal it throws: 400 `callsign_link`.
+        if (respondNotAName(ctx, e, callsign)) return;
+        // registerMember turns every other refusal into null (above); anything else it throws is a server fault, so 500.
         console.error('❌ Server Error registering member:', e);
         ctx.status = 500;
         ctx.body = { error: memberErrorText(e, SERVER_FAULT_TEXT) };
@@ -1176,18 +1117,20 @@ router.post('/api/community/register', async (ctx) => {
 // ===================== INVITE API (PUBLIC) =====================
 
 router.post('/api/invite/generate', async (ctx) => {
-    const { publicKey, intendedFor, vouchLevel } = (ctx as any).requestBody || {};
+    // `vouchAmount`: a vouch the invite carries, a voucher's preset from their budget (engine/vouchers.ts); refused with
+    // its sentence from anyone else, for any other amount, or for more than is left, before anything is written.
+    // `bill`: a bill the invite carries, `{ id?, whatFor, amount_c }` (engine/bills.ts WITH AN INVITE, slice B3): refused in
+    // the bills' own status, code and words (a limit's with resetsAt), before anything is written. Whoever joins with the code
+    // is its payer. Only on a request the maker signed: it asks someone for Beans in their name.
+    const { publicKey, intendedFor, vouchAmount, bill } = (ctx as any).requestBody || {};
     if (!publicKey) {
         ctx.status = 400;
         ctx.body = { error: 'publicKey is required' };
         return;
     }
-    // A vouch this invite carries (the node decides, never the app): a level from anyone who can't vouch is refused, and
-    // no code is made. `publicKey` is the signer (the middleware's spoof check). An invite with none is as it always was.
-    const vouch = readInviteVouch(publicKey, vouchLevel);
-    if (vouch.refusal) {
-        ctx.status = vouch.refusal.status;
-        ctx.body = { error: vouch.refusal.error, code: vouch.refusal.code };
+    if (bill !== undefined && bill !== null && (ctx.state as any).authSig?.signer !== publicKey) {
+        ctx.status = 401;
+        ctx.body = { error: 'A signed request is required' };
         return;
     }
     // 20 made a day and 50 unused at once, per member, an owner's or admin's the owners' setting (W-main,
@@ -1195,7 +1138,11 @@ router.post('/api/invite/generate', async (ctx) => {
     // comes first), before anything is written. Where only admins
     // invite (config/door.ts), a member who is no owner or admin is answered 403 `admins_only` before the limit.
     let invite: ReturnType<typeof generateInvite>;
-    try { invite = generateInvite(publicKey, intendedFor, () => assertMayMakeInvite(publicKey), undefined, vouch.level); } catch (e) { if (respondProfileRefusal(ctx, e)) return; throw e; }
+    try { invite = generateInvite(publicKey, intendedFor, () => assertMayMakeInvite(publicKey), undefined, vouchAmount, undefined, undefined, bill); } catch (e) {
+        if (e instanceof BillRefusal) return respondBillRefusal(ctx, e);
+        if (respondVoucherRefusal(ctx, e) || respondProfileRefusal(ctx, e)) return;
+        throw e;
+    }
     if (!invite) {
         ctx.status = 403;
         // A member whose account is paused brings nobody in while it lasts (removal by vote S1), and is told so.
@@ -1205,6 +1152,76 @@ router.post('/api/invite/generate', async (ctx) => {
         return;
     }
     ctx.body = { success: true, invite };
+});
+
+// A vouch from a member's profile (engine/vouchers.ts vouchFromProfile; DESIGN-invites-and-names-list-amend2-fable.md §4 Q1,
+// Marty's §9): `{ memberPubkey, vouchAmount }` for a first vouch or `{ memberPubkey, raiseTo }` for a raise (the total it ends
+// at; DESIGN-invites-vouching-review-fable.md §4, I6), from the signer's own budget, landing at once. The signer is the
+// voucher; the body names only the person vouched for. Every rule is checked in the vouch's own transaction.
+router.post('/api/vouch', async (ctx) => {
+    const actor = ctx.state.actor as string | undefined;
+    if (!actor) {
+        ctx.status = 401;
+        ctx.body = { error: 'A signed request is required' };
+        return;
+    }
+    ctx.set('Cache-Control', 'no-store');
+    try {
+        // The member vouched for is told, once the vouch has committed (engine/credit-unlock-tell.ts gaveYouNotice).
+        ctx.body = vouchFromProfile(actor, (ctx as any).requestBody || {}, (notice) => tellVoucherNotice(notice, { broadcast, dispatchPushNotification }));
+    } catch (e) {
+        if (respondVoucherRefusal(ctx, e) || respondProfileRefusal(ctx, e)) return;
+        throw e;
+    }
+});
+
+// The signer's own vouching (any member): whether they are a voucher now, what is left and held, their budget's history,
+// the presets, and who vouched for them. Whether the vouch control shows comes from here each time, never a phone's copy.
+router.get('/api/vouchers/me', async (ctx) => {
+    const actor = ctx.state.actor as string | undefined;
+    if (!actor) {
+        ctx.status = 401;
+        ctx.body = { error: 'A signed request is required' };
+        return;
+    }
+    ctx.set('Cache-Control', 'private, no-store');
+    ctx.body = myVouching(actor);
+});
+
+// A member gives part of their credit line (engine/credit-gift.ts; DESIGN-invites-and-names-list-amend2-fable.md §6, slice
+// G1): the Credit line tab beside Beans on Send. GET is what the signer may give now (their own numbers only); POST
+// `{ memberPubkey, amount }` gives it, from the room someone gave them. The signer gives, signed with their own key and
+// nothing else (the send route's rule); the body names only who receives it. Every rule is checked in the gift's own
+// transaction before its first write, and each refusal answers in its own status, code and sentence.
+router.get('/api/credit/gift', async (ctx) => {
+    const actor = ctx.state.actor as string | undefined;
+    if (!actor) {
+        ctx.status = 401;
+        ctx.body = { error: 'A signed request is required' };
+        return;
+    }
+    ctx.set('Cache-Control', 'private, no-store');
+    ctx.body = creditGiftOffer(actor);
+});
+router.post('/api/credit/gift', async (ctx) => {
+    const actor = ctx.state.actor as string | undefined;
+    if (!actor || (ctx.state as any).authSig?.signer !== actor) {
+        ctx.status = 401;
+        ctx.body = { error: 'A signed request is required' };
+        return;
+    }
+    ctx.set('Cache-Control', 'no-store');
+    try {
+        ctx.body = giveCreditLine(actor, (ctx as any).requestBody || {}, (notice) => tellVoucherNotice(notice, { broadcast, dispatchPushNotification }));
+    } catch (e) {
+        if (e instanceof CreditGiftError) {
+            ctx.status = e.status;
+            ctx.body = { error: e.message, code: e.code };
+            return;
+        }
+        if (respondProfileRefusal(ctx, e)) return;
+        throw e;
+    }
 });
 
 /**
@@ -1217,12 +1234,7 @@ router.post('/api/invite/generate', async (ctx) => {
 function redeemedCard(ctx: any, result: { member?: Parameters<typeof publicMemberCard>[0]; alreadyMember?: boolean }, publicKey: string) {
     if (!result.member) return undefined;
     if (result.alreadyMember && !signedByKey(ctx, publicKey)) return undefined;
-    const card = publicMemberCard(result.member);
-    // A photo still inline while the move out of the rows is stopped part way (db.ts memberPhotoNotMovedYet, #1482):
-    // getMember reads member_photos only, so without it the phone reads "no photo" and publishes its own copy, an older
-    // one, say, over the member's newer photo for good (native utils/db.ts redeemInvite nodeHasPhoto).
-    if (!card.avatarUrl) card.avatarUrl = memberPhotoNotMovedYet(result.member.publicKey);
-    return card;
+    return publicMemberCard(result.member);
 }
 
 /**
@@ -1240,7 +1252,7 @@ function redeemSignature(ctx: any, publicKey: string): ReturnType<typeof verifyM
     const nonce = ctx.get('X-Nonce');
     if (!signer || !signature || !timestamp || !nonce || typeof publicKey !== 'string' || signer.toLowerCase() !== publicKey.toLowerCase()) return null;
     // The one verifier (engine/member-signature.ts), in the middleware's window: signed for this community (a redeem
-    // signed at another is refused 421 here), or in the old format until the switch (426 after it).
+    // signed at another is refused 421 here); one in the old format, bound to none, is refused 426 unchecked (CUT4).
     const signedForHeader = ctx.headers?.[SIGNED_FOR_HEADER.toLowerCase()];
     return verifyMemberSignature({
         pubKeyHex: signer, signature, timestamp, nonce, method: ctx.method, path: ctx.path, body: ctx.rawBody ?? '',
@@ -1262,7 +1274,7 @@ const REDEEM_UNSIGNED_ERROR = word('This join must be signed by the key it regis
  * have signed their redeems since the first public release (native utils/db.ts redeemInvite; the web join passes its new
  * key), so no app in the stores sends one unsigned. Answered before the code or ticket is looked at, so it stays unused.
  * Not signed by that key at all: 401 `redeem_unsigned`. Signed by it and refused: the verifier's own answer, as for any
- * signed request (a stale clock, a bad signature, 421 for another community, 426 for the old format after the switch).
+ * signed request (a stale clock, a bad signature, 421 for another community, 426 for the old format: CUT4).
  * Returns false, with the answer set, when refused.
  */
 function requireRedeemSignature(ctx: any, joiner: string): boolean {
@@ -1313,15 +1325,16 @@ router.post('/api/invite/redeem', async (ctx) => {
 
     // Invites off (the global node): 404 feature_off, from the feature gate before this route, and from the engine.
     let result: ReturnType<typeof redeemInvite>;
-    try { result = redeemInvite(code, joiner, callsign.slice(0, 20), true); } catch (e) { if (respondProfileRefusal(ctx, e)) return; throw e; }
+    try { result = redeemInvite(code, joiner, callsign.slice(0, 20), true); } catch (e) { if (respondNotAName(ctx, e, callsign) || respondProfileRefusal(ctx, e)) return; throw e; }
     if (!result.success) {
         ctx.status = 400;
         ctx.body = result.code ? { error: result.error, code: result.code } : { error: result.error };
         return;
     }
     // For a publicKey that is already a member this answers before the code is checked as used. The public card only:
-    // the whole row carried that member's contact details whatever they chose. The apps read avatarUrl.
-    ctx.body = { success: true, member: redeemedCard(ctx, result, joiner), alreadyMember: result.alreadyMember };
+    // the whole row carried that member's contact details whatever they chose. The apps read avatarUrl. `vouch`: the
+    // credit line the invite's vouch gave them (`landed`), or the sentence saying it ended before they joined (`ended`).
+    ctx.body = { success: true, member: redeemedCard(ctx, result, joiner), alreadyMember: result.alreadyMember, ...(result.vouch ? { vouch: result.vouch } : {}) };
 });
 
 router.post('/api/invite/redeem-offline', async (ctx) => {
@@ -1337,7 +1350,7 @@ router.post('/api/invite/redeem-offline', async (ctx) => {
     if (!joiner) return badRedeemKey(ctx);
     if (!requireRedeemSignature(ctx, joiner)) return;
     let result: ReturnType<typeof redeemOfflineTicket>;
-    try { result = redeemOfflineTicket(ticketB64, joiner, callsign.slice(0, 20), true); } catch (e) { if (respondProfileRefusal(ctx, e)) return; throw e; }
+    try { result = redeemOfflineTicket(ticketB64, joiner, callsign.slice(0, 20), true); } catch (e) { if (respondNotAName(ctx, e, callsign) || respondProfileRefusal(ctx, e)) return; throw e; }
     if (!result.success) {
         ctx.status = 400;
         ctx.body = result.code ? { error: result.error, code: result.code } : { error: result.error };
@@ -1391,14 +1404,80 @@ router.get('/api/invite/tree', async (ctx) => {
     // their own branch only: the people they brought in are theirs to know, as /api/invite/mine says.
     if ((typeof root !== 'string' || root !== ctx.state.actor)
         && refusedWholeDirectory(ctx, word('On this community you see the people you invited, not everyone: ask with root set to your own key'))) return;
-    ctx.body = getInviteTree(root);
+    ctx.body = treeForViewer(getInviteTree(root), ctx.state.actor as string | undefined, !root);
+});
+
+/**
+ * The invite tree as `viewer` may read it (I3): a member who switched "Show who invited me to other members" off is never
+ * shown under their inviter to a plain member (state-engine.ts viewerSeesInviterOf: the member themself, an owner or
+ * admin and the inviter still see it). In the whole tree they stand as a root of their own, their own branch with them;
+ * in someone's branch they and their branch are left out; and no node they are carries their inviter's key (`invitedBy`
+ * reads '' for that viewer, as for a member nobody invited). Nothing else changes.
+ */
+type TreeNode = ReturnType<typeof getInviteTree>[number];
+function treeForViewer(nodes: TreeNode[], viewer: string | undefined, wholeTree: boolean): TreeNode[] {
+    const sees = inviterVisibilityFor(viewer);
+    const detached: TreeNode[] = [];
+    const walk = (node: TreeNode): TreeNode => ({
+        ...node,
+        invitedBy: node.invitedBy && !sees(node.publicKey, node.invitedBy) ? '' : node.invitedBy,
+        children: node.children.filter((child) => {
+            if (sees(child.publicKey, node.publicKey)) return true;
+            if (wholeTree) detached.push(child);
+            return false;
+        }).map(walk),
+    });
+    const kept = nodes.map(walk);
+    // A detached member's own branch is walked as any other, which may detach more.
+    for (let i = 0; i < detached.length; i++) detached[i] = walk(detached[i]);
+    return wholeTree ? [...kept, ...detached].sort((a, b) => a.callsign.localeCompare(b.callsign)) : kept;
+}
+
+// A member's "Show who invited me to other members" (Settings → Privacy, I3): theirs to read and set, a member's alone.
+router.get('/api/profile/privacy', async (ctx) => {
+    const actor = ctx.state.actor as string | undefined;
+    if (!actor) {
+        ctx.status = 401;
+        ctx.body = { error: 'A signed request is required' };
+        return;
+    }
+    if (!isNodeMember(actor)) {
+        ctx.status = 403;
+        ctx.body = { error: INVITER_SHOWN_MEMBERS_ONLY_MESSAGE };
+        return;
+    }
+    ctx.set('Cache-Control', 'private, no-store');
+    ctx.body = { inviterShown: inviterShownOf(actor) };
+});
+
+router.put('/api/profile/privacy', async (ctx) => {
+    const actor = ctx.state.actor as string | undefined;
+    if (!actor) {
+        ctx.status = 401;
+        ctx.body = { error: 'A signed request is required' };
+        return;
+    }
+    const { inviterShown } = (ctx as any).requestBody || {};
+    if (typeof inviterShown !== 'boolean') {
+        ctx.status = 400;
+        ctx.body = { error: word('Send inviterShown as true or false.') };
+        return;
+    }
+    if (!isNodeMember(actor)) {
+        ctx.status = 403;
+        ctx.body = { error: INVITER_SHOWN_MEMBERS_ONLY_MESSAGE };
+        return;
+    }
+    setInviterShown(actor, inviterShown);
+    ctx.body = { success: true, inviterShown: inviterShownOf(actor) };
 });
 
 // A member's own invites, to that member alone, whatever ENFORCE_READ_AUTH says, as /api/community/me is: an unused code is
 // a key to join the node, and a used one says who joined through whom and when. With read auth opted out this list went to
 // anyone, unsigned too, unused codes and all. Every reader but the maker gets the same refusal, before any lookup, so it
 // says nothing about the key asked about. An invite bound to a names-list entry is among them, so it too reaches its maker
-// alone (engine/names-list.ts readBoundInvites).
+// alone (engine/names-list.ts readBoundInvites), and says which entry only while the maker may read the names list
+// (state-engine.ts getInvitesByMember).
 router.get('/api/invite/mine/:publicKey', async (ctx) => {
     const { publicKey } = ctx.params;
     const actor = ctx.state.actor as string | undefined;
@@ -1414,6 +1493,30 @@ router.get('/api/invite/mine/:publicKey', async (ctx) => {
     }
     ctx.set('Cache-Control', 'private, no-store');
     ctx.body = { invites: getInvitesByMember(publicKey) };
+});
+
+// Revoke an unused invite (invites-vouching I2; Marty, 10 Nov): its maker, or an owner for anyone's, signed. One transaction:
+// the vouch its code holds back in the budget, a promised voucher budget ended, the row gone (engine/invites.ts revokeInvite).
+// A used code is 409 `invite_used` and nothing moves; anyone else, about a code that exists or not, 404 `no_invite`.
+router.delete('/api/invite/:code', async (ctx) => {
+    const actor = ctx.state.actor as string | undefined;
+    if (!actor || (ctx.state as any).authSig?.signer !== actor) {
+        ctx.status = 401;
+        ctx.body = { error: 'A signed request is required' };
+        return;
+    }
+    ctx.set('Cache-Control', 'no-store');
+    try {
+        ctx.body = { success: true, ...revokeInvite(actor, ctx.params.code) };
+    } catch (e) {
+        if (e instanceof InviteRevokeError) {
+            ctx.status = e.status;
+            ctx.body = { error: e.message, code: e.code };
+            return;
+        }
+        if (respondProfileRefusal(ctx, e)) return;
+        throw e;
+    }
 });
 
 // ===================== PROFILE API (PUBLIC) =====================
@@ -1447,6 +1550,14 @@ router.post('/api/profile/update', async (ctx) => {
     try {
         profile = updateProfile(activeKey, { avatar, bio, contact, callsign, archetype });
     } catch (e: any) {
+        // An invite or a web address as the new name: as this route's other name refusals answer, the code in `error` and
+        // the line in `message`. The phone reads `error` to drop a waiting name for good (apps/native/utils/
+        // pending-profile-sync.ts nameRefusedForGood), or a name copied from another community is resent at every sync.
+        if (e instanceof CallsignNotANameError) {
+            ctx.status = e.status;
+            ctx.body = { error: e.code, message: e.message, code: e.code };
+            return;
+        }
         if (respondProfileRefusal(ctx, e)) return;
         if (e?.message === 'CALLSIGN_TAKEN') {
             ctx.status = 409;
@@ -1552,7 +1663,6 @@ router.post('/api/member/re-enroll', async (ctx) => {
         pubKeyHex: cleanNew,
         boundText: (host) => reEnrollText(host, cleanCode),
         signedFor: body.signedFor,
-        oldTexts: [],
     });
     if (!proof.ok) {
         const bound = proof.status === 421 || proof.status === 426;
@@ -1639,6 +1749,28 @@ const OWN_LEDGER_CODE = 'own_only';
 const isTreasuryAccount = (pk: string): boolean =>
     !!(db.prepare("SELECT is_treasury FROM members WHERE public_key = ? AND is_treasury = 1").get(pk) as { is_treasury: number } | undefined);
 
+// A member's own send to an enterprise: only one open for trade (Marty, 3 Dec 2026: "active enterprises only"), by the rule
+// both apps offer "Send Beans" by (core enterpriseSendRefusal), so the node never takes what the button would not offer.
+const ENTERPRISE_SEND_NOT_OPEN_TEXT = word("This enterprise isn't open for trade, so it can't be sent Beans.");
+const ENTERPRISE_SEND_PROJECT_TEXT = word('A project takes Beans as pledges: use Pledge on its page.');
+
+/**
+ * Why `to` takes no member's send, as the apps read it: null for a key that is no enterprise (a member's send, unchanged)
+ * and for an enterprise open for trade. Its row read as GET /api/treasury/:t gives it (routes/treasury.ts), so the page and
+ * this route see the same read; a status that page never shows (pruned, deleted, none) is not open.
+ */
+function enterpriseSendRefusalFor(to: string): EnterpriseSendRefusal | null {
+    const row = db.prepare('SELECT status, paused, lifecycle, goal_amount_c FROM members WHERE public_key = ? AND is_treasury = 1')
+        .get(to) as { status: string | null; paused: number | null; lifecycle: string | null; goal_amount_c: number | null } | undefined;
+    if (!row) return null;
+    return enterpriseSendRefusal({
+        status: row.status,
+        paused: !!row.paused,
+        lifecycle: row.lifecycle ?? 'ongoing',
+        goalAmount_c: row.goal_amount_c != null ? Number(row.goal_amount_c) : null,
+    });
+}
+
 /** The verified reader of a ledger read, or undefined once it has answered 401. */
 function ledgerReader(ctx: any): string | undefined {
     const actor = ctx.state.actor as string | undefined;
@@ -1672,23 +1804,24 @@ router.get('/api/ledger/balance/:publicKey', async (ctx) => {
         return;
     }
     const trust = getMemberTrustProfile(publicKey);
-    const listedOffer = hasListedOffer(publicKey);
-    // Gate 1 holds only where Beans are on (engine/posts.ts createPost): a node without them blocks no Need.
-    const { offerFirst } = postRulesFor(getProfileSwitches().beans);
+    const balance = getBalance(publicKey);
+    const gift = giftOf(publicKey, balance);
     ctx.body = {
-        ...getBalance(publicKey),
+        ...balance,
         callsign: member.callsign,
         trustStats: trust.stats, // tradeCount, uniquePartners, ageDays
-        grantedCredit: trust.grantedCredit,   // vouch/genesis/admin grants (separate lane, no vote weight)
+        grantedCredit: trust.grantedCredit,   // genesis/admin grants (separate lane, no vote weight)
         qualifiedValue: trust.qualifiedValue, // diversity-capped trade value behind the earned score
         avgRating: trust.avgRating,           // reputation multiplier inputs
         reviewCount: trust.reviewCount,
-        elderVouchedBy: member.elderVouchedBy || null,
-        hasListedOffer: listedOffer,
-        // Gate 1: blocked from posting Needs / accepting Offers until an Offer is listed.
-        isBlockedFromTrading: offerFirst && !listedOffer,
-        // Gate 2 (offer covenant): must keep a LIVE Offer to spend into a negative balance.
+        // Credit someone gave them, and whether it is open (engine/credit-unlock.ts: one Offer shared, ever). No
+        // hasListedOffer or isBlockedFromTrading: the old "Offer first" block went (Marty, 5 Dec 2026, D1); an app in the
+        // stores reads a missing isBlockedFromTrading as "not blocked" and lets the node decide.
+        gift: { held_c: gift.held_c, open: gift.open },
+        // Earned credit (offer covenant): a LIVE Offer opens it, by the bands (D7).
         hasLiveOffer: hasLiveOffer(publicKey),
+        // Who vouched for them and how much (engine/vouchers.ts; amend2 §6 `vouchedBy`): their own Ledger only, never a profile.
+        vouchedBy: myVouching(publicKey).vouchedBy,
     };
 });
 
@@ -1723,59 +1856,6 @@ router.post('/api/trust/profile', async (ctx) => {
     ctx.body = profile;
 });
 
-// Vouch: the (signed) viewer vouches for targetPubkey, handing them the -20 credit floor.
-// Server-authoritative — vouchMember() verifies the actor holds the vouch capability
-// (members.can_vouch, admin-granted) and rejects self-vouch. This lifts the target's
-// no-overdraft activation gate, unlocking the welcome voucher + any earned trust banked.
-router.post('/api/profile/vouch', async (ctx) => {
-    const voucher = ctx.state.actor as string | undefined;
-    const { targetPubkey, level } = (ctx as any).requestBody || {};
-    if (!voucher) {
-        ctx.status = 401;
-        ctx.body = { error: 'A signed request is required' };
-        return;
-    }
-    if (!targetPubkey) {
-        ctx.status = 400;
-        ctx.body = { error: 'targetPubkey is required' };
-        return;
-    }
-    try {
-        // Level 1 = -25, 2 = -50, 3 = -100 credit floor. Default to 1 if omitted/invalid.
-        const lvl = level === 2 || level === 3 ? level : 1;
-        vouchMember(voucher, targetPubkey, lvl);
-        ctx.body = { success: true, level: lvl };
-    } catch (e: any) {
-        ctx.status = 400;
-        ctx.body = { error: memberErrorText(e, word('Vouch failed')) };
-    }
-});
-
-// Withdraw a vouch. The original voucher may withdraw their own; the admin may force-revoke.
-// unvouchMember() blocks a non-admin withdrawal while the target is still carrying a negative
-// balance (they'd be stranded below the new floor of 0).
-router.post('/api/profile/unvouch', async (ctx) => {
-    const actor = ctx.state.actor as string | undefined;
-    const { targetPubkey } = (ctx as any).requestBody || {};
-    if (!actor) {
-        ctx.status = 401;
-        ctx.body = { error: 'A signed request is required' };
-        return;
-    }
-    if (!targetPubkey) {
-        ctx.status = 400;
-        ctx.body = { error: 'targetPubkey is required' };
-        return;
-    }
-    try {
-        unvouchMember(actor, targetPubkey);
-        ctx.body = { success: true };
-    } catch (e: any) {
-        ctx.status = 400;
-        ctx.body = { error: memberErrorText(e, word('Withdraw failed')) };
-    }
-});
-
 router.post('/api/ledger/transfer', async (ctx) => {
     // Before every other check: on a node whose `beans` switch is off (config/node-profile.ts) there is no send to
     // make, and the answer says so plainly rather than as a failed send. transfer() refuses again underneath.
@@ -1784,7 +1864,7 @@ router.post('/api/ledger/transfer', async (ctx) => {
         ctx.body = { error: BEANS_OFF_MESSAGE, code: PROFILE_NO_BEANS };
         return;
     }
-    const { to, amount, memo, from: bodyFrom } = (ctx as any).requestBody || {};
+    const { to, memo, from: bodyFrom } = (ctx as any).requestBody || {};
     // The sender is the authenticated signer, and only that. The signature middleware sets both the actor
     // and authSig; requiring them to agree here keeps this route fail-closed on its own, rather than
     // trusting that every path to it was authenticated. transfer() cannot carry this check itself: its
@@ -1804,25 +1884,29 @@ router.post('/api/ledger/transfer', async (ctx) => {
     }
     // A key with no row here holds nothing to send: refused as a visitor's refused write is (403 not_a_member), where
     // transfer()'s assertMemberActive would throw and answer 500. A visitor's row sends what it holds, below.
-    if (!getMember(from)) {
+    const sender = getMember(from);
+    if (!sender) {
         ctx.status = 403;
         ctx.body = { error: NOT_A_MEMBER_ERROR, code: NOT_A_MEMBER_CODE };
         return;
     }
-    const parsedAmount = Number(amount);
-    // SECURITY (SRV-8): require a positive, finite amount at the route. Don't
-    // rely solely on transfer()'s internal guard / the transactions CHECK.
-    if (!to || !Number.isFinite(parsedAmount) || parsedAmount <= 0) {
+    // A paused or suspended member keeps their Beans and sends none (transfer()'s assertMemberActive): refused here, 403
+    // in words, where that refusal thrown out of transfer() answered 500, a server fault an app tries again.
+    if (sender.status === 'disabled' || sender.status === 'suspended') {
+        ctx.status = 403;
+        ctx.body = { error: word('Account is suspended or disabled') };
+        return;
+    }
+    // SECURITY (SRV-8): whole hundredths above 0 at the route (money-body.ts: 400 amount_c_required for the old `amount`,
+    // a float, a string, 0 or a negative). The signature covers this integer exactly (core request-signing.ts), and a
+    // standby re-verifies it against the row (engine/sync.ts verifyTransactionAuthorship).
+    if (!to) {
         ctx.status = 400;
         ctx.body = { error: 'to and a positive amount are required' };
         return;
     }
-    // To the cent, as a pledge and a payment to the Commons are (LED-05).
-    if (!isWholeCents(parsedAmount)) {
-        ctx.status = 400;
-        ctx.body = { error: WHOLE_CENTS_ERROR };
-        return;
-    }
+    const parsedAmount = requirePositiveHundredths(ctx, (ctx as any).requestBody);
+    if (parsedAmount === null) return;
 
     // A2-18: this public route is member→member only. Reject SYNTHETIC recipients
     // (escrow_/project_/COMMONS_POOL/SYSTEM/genesis). Sending to an escrow_* key
@@ -1843,6 +1927,17 @@ router.post('/api/ledger/transfer', async (ctx) => {
     if (!isNameableAccount(to)) {
         ctx.status = 400;
         ctx.body = { error: BAD_KEY_ERROR, code: BAD_KEY_CODE };
+        return;
+    }
+    // An enterprise takes a member's send only while it is open for trade (Marty, 3 Dec 2026: "active enterprises only"):
+    // never paused, winding up, wound up, proposed, suspended, or a project (Pledge is how a member gives to one). This
+    // route only: transfer()'s other callers (escrow, settlements, take-up, pledges, payouts, sweeps) are the node's own moves.
+    const enterpriseRefusal = enterpriseSendRefusalFor(to);
+    if (enterpriseRefusal) {
+        ctx.status = 403;
+        ctx.body = enterpriseRefusal === 'project'
+            ? { error: ENTERPRISE_SEND_PROJECT_TEXT, code: 'enterprise_project' }
+            : { error: ENTERPRISE_SEND_NOT_OPEN_TEXT, code: 'enterprise_not_open' };
         return;
     }
     // G3: the note rides to the recipient with the Beans (their history and live feed), so it is a message. A
@@ -1939,6 +2034,24 @@ router.post('/api/push-tokens', async (ctx) => {
         ctx.body = { error: 'A signed request is required' };
         return;
     }
+    // A key with no row here (neither a member's nor a visitor's) keeps a new phone only while it waits for the answer to
+    // its request to join here (web push W4, DESIGN-web-notifications-fable.md §3, Marty's Decision 4): the phone in
+    // waiting mode is told the yes, `join.answered`, and nothing else. Anyone else: 403, nothing kept. A declined key in
+    // its block is answered as an open one and nothing is kept (a no is never a message; routes/web-push.ts does the same
+    // for a browser). The same phone again is never refused: it adds no row.
+    if (!hasMembersRow(activeKey) && !heldAlready(activeKey, token)) {
+        const standing = askerStanding(activeKey);
+        if (standing === 'none') {
+            ctx.status = 403;
+            ctx.body = { error: 'Only a member, or someone waiting for an answer to their request to join, can register a phone here.', code: 'no_open_request' };
+            return;
+        }
+        if (standing === 'held') {
+            const pushKey = pushKeyHex();
+            ctx.body = pushKey ? { success: true, pushKey } : { success: true };
+            return;
+        }
+    }
     // The language the phone writes in, so its pushes are in it (Marty's M6). One BeanPool writes, else none (English): a
     // tag from a newer app this server doesn't know never refuses the phone.
     const pushLang = typeof lang === 'string' ? normaliseLang(lang) : null;
@@ -1971,6 +2084,15 @@ router.post('/api/push-tokens', async (ctx) => {
     const pushKey = success ? pushKeyHex() : null;
     ctx.body = pushKey ? { success, pushKey } : { success };
 });
+
+/** Whether this key holds this phone's row already; false without this server's key, where the registration fails anyway. */
+function heldAlready(publicKey: string, token: string): boolean {
+    try {
+        return holdsPushToken(publicKey, token);
+    } catch {
+        return false;
+    }
+}
 
 /**
  * A push registration or leave refused for a day cap (state-engine.ts KEY_PUSH_RULES, STRANGER_PUSH_RULES,
@@ -2056,7 +2178,6 @@ router.post('/api/push-tokens/leave/:publicKey', async (ctx) => {
         pubKeyHex: key,
         boundText: (host) => pushLeaveText(host, key, token, leftAt),
         signedFor,
-        oldTexts: [],
     });
     if (!proof.ok) {
         // Another community's statement (421) may still be this one's under a name it doesn't know yet: kept by the phone.
@@ -2104,6 +2225,14 @@ router.post('/api/members/preferences', async (ctx) => {
     if (!activeKey) {
         ctx.status = 401;
         ctx.body = { error: 'A signed request is required' };
+        return;
+    }
+    // A key with no row here keeps no switches: each would be a member_preferences row for anyone with a fresh key, without
+    // limit, carried to a standby (test-strangers-cant-write). A visitor's row keeps its push switches (its guest chats push
+    // it), and a key waiting on its request to join has no Settings to save them from (the web app shows it the waiting page).
+    if (!getMember(activeKey)) {
+        ctx.status = 403;
+        ctx.body = { error: NOT_A_MEMBER_ERROR, code: NOT_A_MEMBER_CODE };
         return;
     }
     // setMemberPreferences THROWS on a body it refuses (a key that isn't a push setting, holiday mode
@@ -2159,6 +2288,14 @@ router.post('/api/ratings', async (ctx) => {
     if (raterPubkey && raterPubkey !== activeActor) {
         ctx.status = 403;
         ctx.body = { error: 'raterPubkey must match authenticated signer' };
+        return;
+    }
+    // A key that is no member here rates nobody: refused as a visitor's refused write is (403 not_a_member), where a key
+    // with no row made addRating's assertMemberActive throw "Member not found" and answer 500 (test-strangers-cant-write).
+    // Pruned, replaced, retired and visitors' keys never get this far: the signature middleware refuses them first.
+    if (!isNodeMember(activeActor)) {
+        ctx.status = 403;
+        ctx.body = { error: NOT_A_MEMBER_ERROR, code: NOT_A_MEMBER_CODE };
         return;
     }
     // A rating's comment is on the other member's profile for everyone: a muted member (G3) writes none.
@@ -2221,7 +2358,7 @@ function reportAsReporterSees<T extends { targetPubkey?: string }>(report: T, po
 }
 
 router.post('/api/reports', async (ctx) => {
-    const { reporterPubkey, reason, targetPostId, targetPulseItemId } = (ctx as any).requestBody || {};
+    const { reporterPubkey, reason, targetPostId, targetPulseItemId, targetBillId, targetForumPostId } = (ctx as any).requestBody || {};
     let { targetPubkey } = (ctx as any).requestBody || {};
     const activeReporter = ctx.state.actor as string | undefined;
     if (!activeReporter) {
@@ -2232,7 +2369,51 @@ router.post('/api/reports', async (ctx) => {
     // A Pulse item's report answers with its owner's key, and submitReport asks only for a member row, which a pruned
     // account keeps.
     if (!membersOnlyHere(ctx)) return;
-    if (targetPulseItemId !== undefined && targetPulseItemId !== null) {
+    // A bill's report (engine/bills.ts; DESIGN-getting-paid-fable §4.3): its payer's alone, about its sender whoever the client
+    // named. It declines the bill, three members' within 7 days hold the sender's bills, and the queue reads what the bill
+    // was for and how much beside it (getReports): the report keeps its reporter's reason alone, below.
+    let bill: BillRow | null = null;
+    const forumPostId = targetForumPostId !== undefined && targetForumPostId !== null && targetForumPostId !== '' ? targetForumPostId : undefined;
+    if (forumPostId !== undefined) {
+        // A forum post's report (slice F2, engine/forum-moderation.ts): about its writer, whoever the client named, and nothing
+        // else: one that also named a post, a Pulse item or a bill would be read as a report on that too.
+        if ((targetPostId !== undefined && targetPostId !== null && targetPostId !== '') || (targetPulseItemId !== undefined && targetPulseItemId !== null)
+            || (targetBillId !== undefined && targetBillId !== null && targetBillId !== '')) {
+            ctx.status = 400;
+            ctx.body = { error: 'forum_report_names_more', message: 'A report on a forum post names nothing else.' };
+            return;
+        }
+        if (typeof forumPostId !== 'string') {
+            ctx.status = 400;
+            ctx.body = { error: 'targetForumPostId must be a string' };
+            return;
+        }
+        const writer = reportableForumPostWriter(activeReporter, forumPostId);
+        if (!writer) {
+            ctx.status = 404;
+            ctx.body = { error: 'not_found', message: word('That forum post is not here any more.') };
+            return;
+        }
+        if (writer === activeReporter) {
+            ctx.status = 400;
+            ctx.body = { error: 'own_post', message: word('You cannot report your own post.') };
+            return;
+        }
+        targetPubkey = writer;
+    } else if (targetBillId !== undefined && targetBillId !== null && targetBillId !== '') {
+        if ((targetPostId !== undefined && targetPostId !== null && targetPostId !== '') || (targetPulseItemId !== undefined && targetPulseItemId !== null)) {
+            ctx.status = 400;
+            ctx.body = { error: 'bill_report_names_more', message: 'A report on a bill names no post or Pulse item.' };
+            return;
+        }
+        bill = reportableBill(activeReporter, targetBillId);
+        if (!bill) {
+            ctx.status = 404;
+            ctx.body = { error: 'not_found', message: word('That bill is not here.') };
+            return;
+        }
+        targetPubkey = bill.biller_pubkey;
+    } else if (targetPulseItemId !== undefined && targetPulseItemId !== null) {
         // A Pulse item report names the item; the reported member is always its owner, whatever
         // targetPubkey the client sent.
         if (typeof targetPulseItemId !== 'string' || !targetPulseItemId.trim()) {
@@ -2291,9 +2472,11 @@ router.post('/api/reports', async (ctx) => {
     // Repeating a still-pending report succeeds without a new row, even at the limit: the member's
     // report is already on file.
     // Every alert judges the 500 characters the queue keeps (submitReport), so a child-safety alert always points at a
-    // report the queue marks and lists first (the review of #1912, finding 6: words past them were told, then lost).
+    // report the queue marks and lists first (the review of #1912, finding 6: words past them were told, then lost). On a
+    // bill too it is the reporter's reason alone: what the bill was for is its sender's words, and they never make a report
+    // child safety (the deciding review of #3066, finding 2).
     const kept = reason.slice(0, 500);
-    const pending = findPendingReport(activeReporter, targetPubkey, targetPostId, targetPulseItemId || undefined);
+    const pending = findPendingReport(activeReporter, targetPubkey, targetPostId, targetPulseItemId || undefined, forumPostId);
     if (pending) {
         // Reported again with "Child safety" after another reason (the review of #1895, finding 3): the report on file
         // becomes child safety and is told as a new one would be. Once: it is child safety from then on, and a member's
@@ -2303,10 +2486,12 @@ router.post('/api/reports', async (ctx) => {
             const changed = updatePendingReportReason(pending.id, reason);
             if (changed) {
                 noteNewReport(kept, activeReporter).catch((e) => logger.warn('SYS', `[Alerts] A report changed to child safety could not be told: ${e instanceof Error ? e.message : String(e)}`));
+                if (bill) noteBillReported(bill, changed.id);
                 ctx.body = { success: true, report: reportAsReporterSees(changed, targetPostId), duplicate: true };
                 return;
             }
         }
+        if (bill) noteBillReported(bill, pending.id);
         ctx.body = { success: true, report: reportAsReporterSees(pending, targetPostId), duplicate: true };
         return;
     }
@@ -2315,12 +2500,13 @@ router.post('/api/reports', async (ctx) => {
         ctx.body = { error: 'rate_limited', message: 'You have sent a lot of reports recently. Please try again in an hour.' };
         return;
     }
-    const report = submitReport(activeReporter, targetPubkey, reason, targetPostId, targetPulseItemId || undefined);
+    const report = submitReport(activeReporter, targetPubkey, reason, targetPostId, targetPulseItemId || undefined, forumPostId);
     if (!report) {
         ctx.status = 400;
         ctx.body = { error: word('Failed — must be a registered member, cannot report yourself') };
         return;
     }
+    if (bill) noteBillReported(bill, report.id);
     // The owners and admins hear of it (by kind and count, never who or what): not awaited, so a slow alert channel
     // never holds the reporter's answer.
     noteNewReport(kept, activeReporter).catch((e) => logger.warn('SYS', `[Alerts] A new report could not be told: ${e instanceof Error ? e.message : String(e)}`));
@@ -2422,34 +2608,13 @@ router.post('/api/friends/remove', async (ctx) => {
     ctx.body = { success: true };
 });
 
-// ======================== SSO RECOVERY LOOKUP ========================
-
-// 1. Lookup identities by callsign (Public, but we rate limit it in practice, handled loosely here)
-router.get('/api/recovery/lookup/:callsign', async (ctx) => {
-    if (!rateLimit(ctx, 'names')) return; // SRV-4: throttle callsign enumeration
-    const callsign = ctx.params.callsign.trim(); // folded by the one name rule (engine names.ts), not lower-cased first
-    if (!callsign) { ctx.status = 400; ctx.body = { error: 'Missing callsign' }; return; }
-
-    // The query lives in engine/members.ts, beside isCallsignAvailable, so the two callsign
-    // predicates cannot drift apart — see the note there for why that matters on a public
-    // endpoint.
-    ctx.status = 200;
-    // Whoever asks is a stranger until they are recovered, on every node (G9a-2 on the global node; a local community
-    // since 2026-10-01, where a prefix listed every member with a sign-in copy, their photo and join date, in 26
-    // requests): the name they typed, exactly (case forgiven), and no photo or join date to recognise anyone by. What
-    // the restore needs stays: the name, the key (the web app's restore saves only the account the lookup named, lib/
-    // web-restore.ts) and whether a sign-in can bring it back. On every node the key alone opens no face
-    // (engine/avatar-keys.ts, SEC-PUB-02).
-    ctx.body = findRecoveryCandidates(callsign, { exact: true }).map(c => ({ ...c, joinedAt: null, avatarUrl: null }));
-});
-
 // Callsign availability — powers the wizard's live "✓ available / ✗ taken" hint and
 // validates the fun-name suggestions before they're offered. Case-insensitive,
 // per-node. The caller's own current name is never taken for a rename: the key is the request's verified signer, never a
 // query parameter. `?exclude=<key>` answered "available" exactly when that key held that name, which told a stranger the
 // name behind any key (public-routes audit NEW-2); it is ignored, and an older app that still sends it signs the check.
 router.get('/api/members/callsign-available/:callsign', async (ctx) => {
-    // Throttle enumeration, in the bucket it shares with the recovery lookup (pairing never spends it). A key
+    // Throttle enumeration, in its own bucket, `names` (pairing never spends it). A key
     // joining through the open door, signing its own name check, counts against the door's limiter instead
     // (auth-rate-limit.ts doorRateLimit): a hall on one Wi-Fi would spend the auth limiter's 15 a minute per address on
     // names alone.
@@ -2485,10 +2650,9 @@ function directoryMembers(rows: ReturnType<typeof getMemberDirectoryRows>) {
         callsign: r.callsign,
         joinedAt: r.joined_at,
         nodeRole: rolesByPubkey.get(r.public_key) ?? null,
-        avatarUrl: avatarUrlOf(r.public_key, r.avatar_ref ?? (r.photo_inline ? MEMBER_PHOTO_INLINE_REF : null)),
+        avatarUrl: avatarUrlOf(r.public_key, r.avatar_ref),
         profileUpdatedAt: r.profile_updated_at || null,
-        earnedCredit: r.earned_credit ?? 0,
-        elderVouchedBy: r.elder_vouched_by || null,
+        earnedCredit: r.earned_credit_c ?? 0,
         archetype: r.archetype || null,
     }));
 }
@@ -2651,10 +2815,7 @@ router.get('/api/members', async (ctx) => {
     // getMemberDirectoryRows): reading every member's whole row for every request cost ~76 ms of CPU for a 513-byte
     // delta, and ~100 MB of heap for the full directory, at 26,000 members (the global node's load rehearsal). No photo
     // is read: each URL is made from the row's avatar_ref (@beanpool/core avatarUrlOf). Reading each photo to version
-    // its URL ran a 256 MB heap out of memory with one full list at ~6,400 members with photos. A photo still inline
-    // while a move out of the rows is stopped part way (#1482) gets a URL too, from photo_inline, a 0/1 SQLite works out
-    // (db.ts MEMBER_PHOTO_INLINE_REF): a null there told the member's phone "no photo", and its offline-edit retry
-    // published its own older copy over the newer one.
+    // its URL ran a 256 MB heap out of memory with one full list at ~6,400 members with photos.
     const build = (): string => {
         const members = directoryMembers(directoryPeople(getMemberDirectoryRows(facesHeal ? undefined : ctx.query.updatedAfter || undefined)));
 

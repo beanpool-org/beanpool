@@ -4,8 +4,8 @@
  * nothing here calls a model.
  *
  * The boundary is this server, never the assistant's process. In order, every request to /mcp:
- *   1. the owner switch "Allow AI assistants" (local config `aiAssistantsAllowed`, on unless an owner turned it off): off → 404;
- *   2. `Origin` absent or this node's own public address, else 403 (a web page cannot drive it from a browser);
+ *   1. the owner switch "Allow AI assistants" (local config `aiAssistantsAllowed`, OFF unless an owner turned it on): off → 404;
+ *   2. `Origin` absent or one of this community's own addresses (isOwnOrigin), else 403 (a web page cannot drive it from a browser);
  *   3. POST only: GET (no server push in v1) and DELETE (no session to end) → 405; no other method is a route here, so the
  *      router answers PUT and PATCH 405 itself and the CORS layer answers OPTIONS 204, switch on or off, before any of this;
  *   4. a bearer that is an automation token of the `agent` scope or an OAuth access token this node issued (agent/oauth.ts,
@@ -30,27 +30,28 @@ import { looksLikeAutomationToken, noteAutomationTokenUse, verifyAutomationToken
 import { looksLikeOAuthAccessToken, noteOAuthGrantUse, verifyAccessToken } from './oauth.js';
 import { getLocalConfig, updateLocalConfig } from '../config/local-config.js';
 import { nodeRoleOf } from '../engine/node-roles.js';
-import { directoryName, getMember, resolvePublicNodeUrl } from '../state-engine.js';
+import { directoryName, getMember } from '../state-engine.js';
+import { listedUrls, mainPublicUrl, normalizeAddress, publishedAddresses } from '../engine/own-addresses.js';
 import { getVersion } from '../version.js';
 import { logger } from '../logger.js';
 import { noteSecurityEvent } from '../services/security-signal.js';
 import { logAddressTag } from '../log-address.js';
-import { clientLimiterKey, isTrustedProxy } from '../client-ip.js';
+import { clientLimiterKey } from '../client-ip.js';
 import { cleanMemberText, newBoundary } from './fence.js';
 import { admitAgentCall } from './limits.js';
-import { grantPosts, offersSuggestions, toolDescription, toolsFor, type AgentGrant } from './tools.js';
+import { grantDraftsKnowledge, grantModerates, grantPosts, offersSuggestions, toolDescription, toolsFor, unlistedToolWords, type AgentGrant } from './tools.js';
 import { AGENT_CREATE_BODY_MAX } from './owner-posts.js';
 import { dropEveryPhotoLink } from './owner-photos.js';
-import { PROMPTS, promptText, welcomeInstructions, type WelcomeFacts } from './welcome.js';
+import { promptsFor, promptText, welcomeInstructions, type WelcomeFacts } from './welcome.js';
 
 export const MCP_PATH = '/mcp';
 export const AGENT_SWITCH_PATH = '/api/local/admin/agent/switch';
 /** An MCP message's body: a method, an id and a few arguments (https-server.ts reads no more before the route runs). */
 export const MCP_BODY_MAX = 64 * 1024;
 
-/** The owner switch: on unless an owner turned it off. */
+/** The owner switch: OFF unless an owner turned it on (security inventory risk 3, 18 Nov). Left out of the config = off. */
 export function aiAssistantsAllowed(): boolean {
-    return getLocalConfig().aiAssistantsAllowed !== false;
+    return getLocalConfig().aiAssistantsAllowed === true;
 }
 
 const UNAUTHORISED = "Connect this assistant by adding this address as a connector in Claude or ChatGPT and approving on your phone, or send an owner's assistant token as `Authorization: Bearer bp_…` (an owner makes one in Settings → Connected assistants)";
@@ -61,27 +62,60 @@ function jsonRpcError(ctx: any, status: number, message: string, code = -32000):
     ctx.body = { jsonrpc: '2.0', error: { code, message }, id: null };
 }
 
-/** This node's own origin (its public address), or null when it has none: then only a request with no Origin passes. */
+/** This node's own origin (its main address), or null when it has none: then only a request with no Origin passes. */
 export function ownOrigin(): string | null {
-    const url = resolvePublicNodeUrl();
+    const url = mainPublicUrl();
     if (!url) return null;
     try { return new URL(url).origin; } catch { return null; }
 }
 
 /**
- * The address the welcome names, and the OAuth issuer: the public one, else the host the assistant reached (a LAN or
- * bare-IP node can name itself no other way). X-Forwarded-Host is believed only from our own proxy (client-ip.ts
- * isTrustedProxy: loopback, this machine's private subnets, TRUSTED_PROXIES), as X-Forwarded-For is; Koa's ctx.host
- * under app.proxy would take it from anyone (#1881 review, finding 6).
+ * Whether a request's Origin is this community's own: its main address's, or, once it has one, any other address on its
+ * list (own-addresses.ts listedUrls), so a change of main never refuses a page at an address that still works (design
+ * several-addresses §2.1). A node with no public address takes none (ownOrigin).
+ */
+export function isOwnOrigin(origin: string): boolean {
+    const own = ownOrigin();
+    if (!own) return false;
+    return origin === own || listedUrls().some((u) => { try { return new URL(u).origin === origin; } catch { return false; } });
+}
+
+/** The host[:port] a request reached: Koa's ctx.host, the Host header it carried, never X-Forwarded-Host (forwarded-host.ts). */
+function reachedHost(ctx: any): string {
+    return String(ctx.host || '');
+}
+const HOST_SHAPE = /^[a-z0-9.\-:[\]]{1,255}$/i;
+
+/**
+ * The address the welcome names, and Settings' connector address: the main one, else the host the assistant reached (a LAN or
+ * bare-IP node can name itself no other way). X-Forwarded-Host is believed from no one, our own tunnel included: Cloudflare
+ * passes a visitor's on untouched (forwarded-host.ts). #1881's review (finding 6) had it believed from our own proxy only.
  */
 export function nodeUrlFor(ctx: any): string {
-    const pub = resolvePublicNodeUrl();
+    const pub = mainPublicUrl();
     if (pub) return pub.replace(/\/+$/, '');
-    const socket = ctx.req?.socket;
-    const host = socket && !isTrustedProxy(socket.remoteAddress)
-        ? String(ctx.req.headers?.[':authority'] || ctx.req.headers?.host || '').split(',')[0].trim()
-        : String(ctx.host || '');
-    return /^[a-z0-9.\-:[\]]{1,255}$/i.test(host) ? `https://${host}` : 'this server';
+    const host = reachedHost(ctx);
+    return HOST_SHAPE.test(host) ? `https://${host}` : 'this server';
+}
+
+/**
+ * The OAuth issuer and resource (agent/oauth-route.ts), and where /mcp's 401 sends a client to sign in: the address the
+ * request reached when it is one of this community's listed addresses (publishedAddresses: the Host header is checked
+ * against the list, never trusted alone), else nodeUrlFor. So the metadata at each listed address names that address
+ * (RFC 8414 §3.3, RFC 9728 §3.3), and an assistant connected while another address was main keeps working there: a change
+ * of main never forces a reconnect (several-addresses S1, review 4580901344). The main reached keeps the main's own URL,
+ * its port as the resolver gave it.
+ */
+export function servedUrlFor(ctx: any): string {
+    const main = nodeUrlFor(ctx);
+    const pub = mainPublicUrl();
+    const reached = reachedHost(ctx);
+    if (!pub || !HOST_SHAPE.test(reached)) return main;
+    let at: URL, mainUrl: URL;
+    try { at = new URL(`https://${reached}`); mainUrl = new URL(pub); } catch { return main; }
+    const host = normalizeAddress(at.hostname);
+    if (!host || !publishedAddresses().includes(host) || host === normalizeAddress(mainUrl.hostname)) return main;
+    return `https://${at.host}`;
 }
 
 // ── A refused request's line ──
@@ -161,7 +195,8 @@ export function agentGrantFrom(ctx: any): GrantCheck {
         if (r !== 'owner' && r !== 'admin') return { ok: false, status: 401, error: 'Invalid, revoked or expired token', grantId: g.id };
         return {
             ok: true,
-            grant: { id: g.id, name: g.clientName || 'AI assistant', member: g.member, role: r, via: 'oauth', createdAt: g.createdAt, expiresAt: null, canPost: g.canPost === true },
+            // The consent page's ticks are the grant's; the role is the member's now, read here on every request (MCP-MODERATION S3).
+            grant: { id: g.id, name: g.clientName || 'AI assistant', member: g.member, role: r, via: 'oauth', createdAt: g.createdAt, expiresAt: null, canPost: g.canPost === true, canModerate: g.canModerate === true },
         };
     }
     if (!m || !looksLikeAutomationToken(m[1])) return { ok: false, status: 401, error: UNAUTHORISED };
@@ -179,7 +214,7 @@ export function agentGrantFrom(ctx: any): GrantCheck {
         ok: true,
         grant: {
             id: record.id, name: record.name, member: record.createdBy, role, via: 'token',
-            createdAt: record.createdAt, expiresAt: record.expiresAt, canPost: record.canPost === true,
+            createdAt: record.createdAt, expiresAt: record.expiresAt, canPost: record.canPost === true, canModerate: record.canModerate === true,
         },
     };
 }
@@ -204,6 +239,8 @@ function welcomeFacts(ctx: any, grant: AgentGrant): WelcomeFacts {
         canBackup: grant.role === 'owner',
         canSuggest: offersSuggestions(),
         canPost: grantPosts(grant),
+        canModerate: grantModerates(grant),
+        canDraftKnowledge: grantDraftsKnowledge(grant),
     };
 }
 
@@ -224,7 +261,7 @@ export function buildAgentServer(grant: AgentGrant, facts: WelcomeFacts): Server
             inputSchema: t.inputSchema as any,
             outputSchema: t.outputSchema as any,
             annotations: t.write
-                ? { title: t.title, readOnlyHint: false, idempotentHint: t.name === 'take_backup', destructiveHint: t.destructive === true, openWorldHint: false }
+                ? { title: t.title, readOnlyHint: false, idempotentHint: t.name === 'take_backup', destructiveHint: t.destructive === true, openWorldHint: t.openWorld === true }
                 : { title: t.title, readOnlyHint: true, openWorldHint: false },
         })),
     }));
@@ -238,7 +275,8 @@ export function buildAgentServer(grant: AgentGrant, facts: WelcomeFacts): Server
         const argNames = Object.keys(args).slice(0, 10).map((k) => k.slice(0, 40));
         if (!tool) {
             logger.info('AGENT', 'Assistant asked for a tool it does not have', { ...logBase, tool: String(name).slice(0, 60), args: argNames });
-            return { content: [{ type: 'text' as const, text: `There is no tool "${String(name).slice(0, 60)}" for this assistant.` }], isError: true };
+            // A tools list read before its member's role changed still names a tool: a few say in words why it is not this grant's now.
+            return { content: [{ type: 'text' as const, text: unlistedToolWords(String(name), grant) }], isError: true };
         }
         let out;
         try {
@@ -253,17 +291,19 @@ export function buildAgentServer(grant: AgentGrant, facts: WelcomeFacts): Server
             ...(out.ok && typeof out.result.postId === 'string' ? { post: out.result.postId } : {}),
             // The posts it removed (remove_post, remove_all_i_made): the audit names each.
             ...(out.ok && Array.isArray(out.result.removed) ? { removed: (out.result.removed as string[]).slice(0, 200) } : {}),
+            // A draft of Local knowledge it filed (agent/knowledge.ts): the audit names it, never its words.
+            ...(out.ok && typeof out.result.draftId === 'string' ? { draft: out.result.draftId } : {}),
         });
         if (!out.ok) return { content: [{ type: 'text' as const, text: out.error }], isError: true };
         return { content: [{ type: 'text' as const, text: JSON.stringify(out.result) }], structuredContent: out.result };
     });
 
     server.setRequestHandler(ListPromptsRequestSchema, async () => ({
-        prompts: PROMPTS.map((p) => ({ name: p.name, description: p.description, arguments: p.arguments })),
+        prompts: promptsFor(facts).map((p) => ({ name: p.name, description: p.description, arguments: p.arguments })),
     }));
 
     server.setRequestHandler(GetPromptRequestSchema, async (req) => {
-        const p = PROMPTS.find((x) => x.name === req.params.name);
+        const p = promptsFor(facts).find((x) => x.name === req.params.name);
         if (!p) throw new McpError(ErrorCode.InvalidParams, `There is no prompt "${String(req.params.name).slice(0, 60)}"`);
         const args: Record<string, string> = {};
         for (const [k, v] of Object.entries(req.params.arguments ?? {})) if (typeof v === 'string') args[k] = v;
@@ -289,7 +329,7 @@ export function createMcpRoutes(deps: RouteDeps): Router {
         }
         // 2. A browser page from anywhere else never drives it (DNS rebinding, a malicious site).
         const origin = ctx.get('origin');
-        if (origin && origin !== ownOrigin()) {
+        if (origin && !isOwnOrigin(origin)) {
             jsonRpcError(ctx, 403, 'This endpoint does not answer web pages from other sites');
             return;
         }
@@ -304,7 +344,7 @@ export function createMcpRoutes(deps: RouteDeps): Router {
         if (!check.ok) {
             if (check.status === 401) {
                 // Where an OAuth client learns to sign in (RFC 9728 §5.1); a token client reads only the error.
-                const metadata = `${nodeUrlFor(ctx)}/.well-known/oauth-protected-resource${MCP_PATH}`;
+                const metadata = `${servedUrlFor(ctx)}/.well-known/oauth-protected-resource${MCP_PATH}`;
                 ctx.set('WWW-Authenticate', `Bearer realm="beanpool", error="invalid_token", resource_metadata="${metadata}", scope="agent"`);
             }
             const from = logAddressTag(clientLimiterKey(ctx));

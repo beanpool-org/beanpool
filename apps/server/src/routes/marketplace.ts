@@ -7,7 +7,7 @@ import crypto from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
 import {
-    createPost, getPosts, removePost, setCopyQuestions, updatePost,
+    confirmCopies, createPost, getPosts, removePost, setCopyQuestions, updatePost,
     acceptPost, completePostTransaction, cancelPostTransaction,
     pausePost, resumePost, getMarketplaceTransactions,
     requestPost, approvePostRequest, rejectPostRequest, cancelPostRequest,
@@ -16,8 +16,12 @@ import {
     closePoll, votePoll, rsvpEvent, letInEvent, isReportRateLimited,
     getEventThread, postEventThreadMessage, removeEventThreadMessage,
     nodeRoleOf, getPostsForPhotoHeal, offListingPhotoShownTo,
+    stopStandingDeal, extendStandingDeal, lowerStandingPeriod, answerStandingAsk, withdrawStandingAsk,
 } from '../state-engine.js';
+import { STANDING_AUTH_CODE, type StandingStart } from '../engine/standing-deals.js';
 import { assertMayPost, assertMayEditPhotos } from '../engine/probation.js';
+import { withHelpedByMe } from '../engine/knowledge.js';
+import { withWriterLocalGuide } from '../engine/local-guide.js';
 import { assertMayPostToday } from '../engine/writer-bounds.js';
 import { assertNotMuted } from '../engine/auto-moderation.js';
 import { faceUrlsChangedAfter } from '../engine/avatar-keys.js';
@@ -29,20 +33,28 @@ import {
     MissingObjectError, attachmentDataOfAsync, openPhotoOf, type AttachmentRow, type PostPhotoRow,
 } from '../storage/image-columns.js';
 import { getPeerOrigins } from '../connector-manager.js';
-import { respondSettlementAware } from '../federation-settlement.js';
-import { syncPulseMarketplaceGate } from '../daily-pulse.js';
+import { creditRefusalFields, respondSettlementAware } from '../federation-settlement.js';
 import { chatRateLimit } from '../chat-rate-limit.js';
 import { createEventFromBody, eventTimeAnswer } from './event-post.js';
 import { copyBody, copyUpdates, copyOfRequest, readOfCopy, EVENT_COPY_CODE } from '../engine/event-copy.js';
+import { COPY_CONFIRM_MOST } from '../engine/copy-lease.js';
+import { standbyWritesNothing } from '../config/node-role.js';
+import { respondItemRefusal } from './item-refusal.js';
+import { respondCopyNoDeal, respondDealOpen, respondItemTakeUpRefusal } from './deal-refusals.js';
+import { takeUpAndRelease } from './take-up-and-release.js';
+import { moneyRequestOf } from '../engine/money-requests.js';
 import { directoryStamp } from '../engine/directory-cache.js';
 import type { EventTimeOut } from '../engine/posts.js';
+import type { OfferOpened } from '../engine/credit-unlock-tell.js';
 import { EVENT_CHAT_HIDDEN, EVENT_CHAT_WAITING, EVENT_CHAT_WAITING_CODE } from '../engine/event-thread.js';
 import { postOutOfSight } from '../engine/post-sight.js';
 import { PollOtherError, readPollOtherAnswers, removePollOtherAnswer, reportPollOtherAnswer } from '../engine/poll-other.js';
+import { memberNextPollStartAt } from '../engine/poll-week.js';
+import { ownerAdminLimit } from '../engine/owner-admin-limit.js';
 import { noteNewReport } from '../services/alerts.js';
 import { logger } from '../logger.js';
-import { DEAL_OPEN_CODE, LEND_ASK_FIRST_CODE, LISTING_COPY_CODE, POST_GONE_CODE, TRANSACTION_GONE_CODE } from '../engine/escrow.js';
-import { dealQuantityFromBody } from '../engine/post-fields.js';
+import { LEND_ASK_FIRST_CODE, POST_GONE_CODE, TRANSACTION_GONE_CODE } from '../engine/escrow.js';
+import { dealQuantityFromBody, parsePostFlag } from '../engine/post-fields.js';
 import { NOT_A_MEMBER_ERROR, NOT_A_MEMBER_CODE } from '../engine/members.js';
 import { CONVENOR_PAUSED_CODE, ENTERPRISE_CLOSED_CODE, LET_IN_ONLY_HOST, POST_PHOTO_FORMAT_ERROR } from '../engine/posts.js';
 import { routePhotosRefusal, photoRefusalText } from '../engine/avatar.js';
@@ -55,15 +67,24 @@ import { nearbySetHash, nearbySetMemory } from '../engine/nearby-set-memory.js';
 import { readMemberArea } from '../engine/member-area.js';
 import { viewerTier, VIEW_HEADER, membersOnlyHere } from './viewer.js';
 import { EPOCH_HEADER, syncEpochHeaderValue } from '../services/identity-epoch.js';
-import { ownWithheldLine, withheldAttachmentFor } from '../engine/withheld-lines.js';
+import { ownWithheldLine, withheldAttachmentFor, withheldLine } from '../engine/withheld-lines.js';
+import { VOICE_EXPIRED_CODE, VOICE_EXPIRED_ERROR, voicePartGone } from '../engine/voice-lines.js';
 import { GROUP_THREAD_TYPE, groupChatRole, groupLineForReader } from '../engine/group-thread.js';
 import { fromEpochOf } from '../engine/group-keys.js';
 import { newListingCategory } from '../engine/shops.js';
 import { guestPost, isTradeParty, withoutTradeParty, parsePageKey, getNearbySet, livePinIds, authorsBlockedBy, postsResentTo, exactPlacesFor, readsAsAuthor, ONE_PASS_MAX_MEASURED, type MarketplacePost, type SyncPage, type NearbySet } from '@beanpool/engine';
 import type { RouteDeps } from './types.js';
 import { memberErrorText } from './member-error-text.js';
+import { AMOUNT_C_REQUIRED, AMOUNT_C_REQUIRED_TEXT } from '../money-body.js';
 import { setReadCaching, PHOTO_EDGE_MAX_S } from '../guest-cache.js';
 import { FREE_TAGS_MAX, POST_ID_TAKEN_CODE, SEARCH_TAGS_MAX, TAG_ID_PATTERN, freeTagRefusal, freeTagStored, word } from '@beanpool/core';
+
+/** A member's Pay now at the table (POST /api/marketplace/posts/pay-now): the route its request ids are kept under. */
+export const PAY_NOW_ROUTE = 'POST /api/marketplace/posts/pay-now';
+/** Pay now on anything but an Offer priced for each one, refused before the engine is called. */
+export const PAY_NOW_EACH_ONLY_CODE = 'pay_now_each_only';
+/** A retry of Pay now whose deal its seller has since cancelled: nothing more moves on that request id. */
+export const PAY_NOW_CANCELLED_CODE = 'pay_now_cancelled';
 
 export function createMarketplaceRoutes(deps: RouteDeps): Router {
     const router = new Router();
@@ -158,7 +179,8 @@ router.get('/api/marketplace/posts/:id/photos/:orderNum', async (ctx) => {
         }
     }
 
-    // The small copy for the lists (`size=thumb2` or legacy `size=thumb`, storage/photo-thumbnails.ts): asked only here,
+    // The small copy for the lists (`size=thumb2`, storage/photo-thumbnails.ts; the `size=thumb` of phones before 1 Nov is
+    // not read: cutover N2, audit E14): asked only here,
     // after every gate above, so it goes to exactly whoever the photo goes to, under the same cache header. A photo with none (one kept in its
     // row, one it can't read) is answered with the photo itself, as is one whose small copy the store can't give now:
     // the photo's own path below says what a missing or unreachable photo means. That photo is cached for 5 minutes, not
@@ -166,7 +188,7 @@ router.get('/api/marketplace/posts/:id/photos/:orderNum', async (ctx) => {
     // list's URL, on the phone and for a public listing in a shared cache, until the photo changed (review opus-1742 #5).
     let served: Awaited<ReturnType<typeof openPhotoOf>> = null;
     let thumbNotServed = false;
-    if (ctx.query.size === 'thumb' || ctx.query.size === 'thumb2') {
+    if (ctx.query.size === 'thumb2') {
         try {
             served = await openThumbnailOf(getImageStore(), photo.photo_data ? null : photo.storage_key);
         } catch (e) {
@@ -251,6 +273,16 @@ function mayReadAttachmentOf(id: string, viewer: string): boolean {
     return !!db.prepare('SELECT 1 FROM conversation_participants WHERE conversation_id = ? AND public_key = ?').get(line.conv, viewer);
 }
 
+/** Storage keys whose missing object has been logged already (bounded: emptied when it grows past a few hundred). */
+const missingAttachmentLogged = new Set<string>();
+function noteMissingAttachmentOnce(key: string | null | undefined): boolean {
+    const k = key || '';
+    if (missingAttachmentLogged.has(k)) return false;
+    if (missingAttachmentLogged.size >= 500) missingAttachmentLogged.clear();
+    missingAttachmentLogged.add(k);
+    return true;
+}
+
 // Lazy-load an encrypted message attachment (image). Returns ciphertext only —
 // the node can't read it; the recipient decrypts with the DM key + nonce, or a group line's photo with its epoch's key.
 // Only to the people in its conversation, as its words go (GET /api/messages/:conversationId), and a withheld line's
@@ -262,6 +294,16 @@ router.get('/api/messages/:id/attachment', async (ctx) => {
     // The row first, for the same reason as the photo route above.
     const inIt = !!viewer && mayReadAttachmentOf(id, viewer);
     const row = inIt ? db.prepare(`SELECT data, nonce, mime, storage_key FROM message_attachments WHERE message_id = ?`).get(id) as AttachmentRow | undefined : undefined;
+    // A voice line past the days the server keeps its part (engine/voice-lines.ts voicePartGone): 410 to whoever may read
+    // the line, by its time alone, and to its own sender for a withheld line alike, so the answer says nothing a stored
+    // line's wouldn't. Anyone else gets the 404 for an id with no attachment, below.
+    const asRead = inIt ? db.prepare('SELECT type, timestamp FROM messages WHERE id = ?').get(id) as { type: string; timestamp: string } | undefined
+        : ownWithheldLine(id, viewer) ? withheldLine(id) : undefined;
+    if (voicePartGone(asRead, inIt ? !!row : !!withheldAttachmentFor(id))) {
+        ctx.status = 410;
+        ctx.body = { error: VOICE_EXPIRED_ERROR, code: VOICE_EXPIRED_CODE };
+        return;
+    }
     if (!row) {
         // The photo of a line kept for its sender alone (engine/withheld-lines.ts): served by its id as a stored one is, from
         // the row or the image store as a chat photo is.
@@ -308,7 +350,9 @@ router.get('/api/messages/:id/attachment', async (ctx) => {
                 return;
             }
         }
-        console.error(`[Attachments] ${id}:`, e);
+        // A chat photo whose object never arrived on a server that took over (gap G4) is opened by its members again and
+        // again: it is logged once per object, not on every open. Any other failure is logged each time.
+        if (!(e instanceof MissingObjectError) || noteMissingAttachmentOnce(row.storage_key)) console.error(`[Attachments] ${id}:`, e);
         ctx.status = 503;
         ctx.body = { error: word('This attachment is temporarily unavailable') };
         return;
@@ -323,7 +367,16 @@ router.get('/api/messages/:id/attachment', async (ctx) => {
     ctx.body = { data, nonce: row.nonce, mime: row.mime || 'image/jpeg' };
 });
 
-const KNOWN_POST_TYPES = ['offer', 'need', 'poll', 'event'] as const;
+const KNOWN_POST_TYPES = ['offer', 'need', 'poll', 'event', 'knowledge'] as const;
+
+/**
+ * The kinds of post this route makes (DESIGN-local-knowledge-fable.md §1 row 4). Any other word is a 400: a made-up type
+ * made a post every app drew as a Need, outside the "Offer first" rule. Local knowledge is made only through Learn
+ * (routes/knowledge.ts, engine/knowledge.ts publishKnowledge).
+ */
+const CREATABLE_POST_TYPES = ['offer', 'need', 'poll', 'event'] as const;
+const isCreatablePostType = (t: unknown): t is (typeof CREATABLE_POST_TYPES)[number] =>
+    typeof t === 'string' && (CREATABLE_POST_TYPES as readonly string[]).includes(t);
 
 /**
  * On a sync read paged by key (`paged=1`, then `pageAfter=<key>`), the key the next page starts below, while this one
@@ -544,6 +597,12 @@ router.get('/api/marketplace/posts', async (ctx) => {
     // no group or direct ones.
     const reader = guestView ? undefined : viewerPubkey;
     const includeHidden = !!reader && !!nodeRoleOf(reader);
+    // Local knowledge is OPT-IN as events are, and stricter (DESIGN-local-knowledge-fable.md §2.3): every read leaves it out,
+    // by id and by ids included, unless it names the type (`types=…,knowledge` or `type=knowledge`), and then only for a
+    // member of this node where the `knowledge` switch is on. A visitor's read gets none in v1; neither does the global
+    // community, which has none. An app built before it asks for none, so it never meets one (engine PostFilter.withKnowledge).
+    const asksKnowledge = type === 'knowledge' || !!types?.includes('knowledge');
+    const withKnowledge = asksKnowledge && switches.knowledge && includeVoters && !!reader;
     // Where anyone can join in a minute (`openMembership`, the global node), a member is someone who spent a minute, so
     // each listing's place reaches them to its neighbourhood (about 1.1 km across both ways) inside the query, distance and order
     // too, all but their own and the events they may read in full (engine PostFilter.neighbourhood, exactPlacesFor;
@@ -606,7 +665,9 @@ router.get('/api/marketplace/posts', async (ctx) => {
         && !assignedTo && nodesOwnRadius && (audienceScope === undefined || audienceScope === 'public') && ctx.query.online === undefined;
     const pinsNow = pinsFirst ? livePinIds(db) : [];
     const pinsPart = pinsNow.length > 0 ? `:pins-${pinsNow.join(',')}` : '';
-    const queryPart = `${ctx.querystring || ''}:${viewerPubkey || ''}:${beansOnly}:${includeVoters ? 'member' : guestView ? 'guest' : 'reader'}${point ? `:${byDistance ? 'nearest' : 'recent'}` : ''}${heal ? `:${heal.tag}` : ''}${blocksPart}${keeperPart}${exactPart}${directoryPart}${pinsPart}`;
+    // A read that asks for Local knowledge says whether it got it: the owners' switch changes the answer and no post.
+    const knowledgePart = asksKnowledge ? `:know-${withKnowledge ? 1 : 0}` : '';
+    const queryPart = `${ctx.querystring || ''}:${viewerPubkey || ''}:${beansOnly}:${includeVoters ? 'member' : guestView ? 'guest' : 'reader'}${point ? `:${byDistance ? 'nearest' : 'recent'}` : ''}${heal ? `:${heal.tag}` : ''}${blocksPart}${keeperPart}${exactPart}${directoryPart}${pinsPart}${knowledgePart}`;
     const queryHash = crypto.createHash('sha256').update(queryPart).digest('hex').slice(0, 8);
     const etag = nearbySet ? nearbyEtag : `W/"posts-${getPostsVersion()}-${queryHash}"`;
 
@@ -670,6 +731,7 @@ router.get('/api/marketplace/posts', async (ctx) => {
         id, ids, type, types, excludeEvents, category, query: q, tags, free, authorPubkey: author, viewerPubkey: reader, beansOnly, audienceScope,
         targetGroupId, assignedTo, includeHidden, includeVoters, coarse: guestView || undefined, guest: guestView || undefined, eventOnline,
         neighbourhood: neighbourhood || undefined, lendable: lendableOnly || undefined, shopId, asKeeper: asKeeper || undefined,
+        withKnowledge: withKnowledge || undefined,
     };
     // On a node with members on demand and no by-area listings, a member's plain delta sends again each listing whose
     // author changed their card since, as a set's delta does: the phone holds no card for most of its listings' authors,
@@ -736,6 +798,10 @@ router.get('/api/marketplace/posts', async (ctx) => {
             return p;
         });
     }
+    // "This helped" (slice K5): a member's signed read of pages by id says whether they tapped each; a list, a sync and a
+    // copy never carry one member's taps. A signed read by id is never answered 304 (notesTheRead above), so it is fresh.
+    // The Local guide badge on the writer's line (slice K8) rides the same read alone, worked out now, so no copy keeps one.
+    if (withKnowledge && reader && (id || ids) && !sync && !updatedAfter) shown = withWriterLocalGuide(withHelpedByMe(shown, reader));
     // A member's set answers its rows and the set's ids (DESIGN-global-sync-by-area §2.3): the phone drops what it holds
     // outside them and fetches what it lacks by `ids=`. `tied`, the ids of the set that are theirs or tied to them, which
     // the phone keeps past its cap whatever it holds of the deal or the chat. Every other read keeps the bare list. The
@@ -770,11 +836,22 @@ router.post('/api/marketplace/posts', async (ctx) => {
     // A member's copy holds only what a copy may (engine/event-copy.ts); every other post is the body as it came.
     const requestBody = copyBody((ctx as any).requestBody || {});
     // The event fields are not read here: an event is built by `createEventFromBody` from the whole body.
-    const { id, type, category, title, description, credits, priceType, authorPublicKey, lat, lng, photos, repeatable, cashAlsoNeeded, reach, reachPeers, pollOptions, durationDays, pollOpenVote, pollOther, audienceScope, targetGroupId, targetPubkey, assignedTo,
-        lendable, lendMaxDays, lendTerms, replacementValue, shopId, tags, freeTags, shownFrom } = requestBody;
+    const { id, type, category, title, description, price_c, priceType, authorPublicKey, lat, lng, photos, repeatable, cashAlsoNeeded, reach, reachPeers, pollOptions, durationDays, pollOpenVote, pollOther, audienceScope, targetGroupId, targetPubkey, assignedTo,
+        lendable, lendMaxDays, lendTerms, replacementValue, shopId, tags, freeTags, shownFrom, unitsLeft, lot, photoFocus } = requestBody;
+    // The price is whole hundredths, `price_c` (money-body.ts): a body with the old `credits` is an app from before them.
+    if ((ctx as any).requestBody && 'credits' in (ctx as any).requestBody) {
+        ctx.status = 400;
+        ctx.body = { error: AMOUNT_C_REQUIRED_TEXT, code: AMOUNT_C_REQUIRED };
+        return;
+    }
     if (!type || !title || !authorPublicKey) {
         ctx.status = 400;
         ctx.body = { error: 'type, title, and authorPublicKey are required' };
+        return;
+    }
+    if (!isCreatablePostType(type)) {
+        ctx.status = 400;
+        ctx.body = { error: 'type is offer, need, poll or event. Local knowledge is added in Learn (POST /api/knowledge/posts).', code: 'unknown_type' };
         return;
     }
     if (!assertActorEntitled(ctx, authorPublicKey)) return;
@@ -826,6 +903,8 @@ router.post('/api/marketplace/posts', async (ctx) => {
         // Events go through the shared builder, so this route and the enterprise's own cannot drift on
         // what an event is (routes/event-post.ts).
         const timeOut: EventTimeOut = {};
+        // A gift this Offer opened (engine/credit-unlock-tell.ts offerOpened), for the answer's `giftOpened`.
+        const opened: OfferOpened = { notices: [] };
         // A member's copy from their own community (engine/event-copy.ts); null for every other post.
         const copy = copyOfRequest(shownFrom, requestBody);
         const post = type === 'event'
@@ -833,16 +912,17 @@ router.post('/api/marketplace/posts', async (ctx) => {
             : createPost(
             // A listing put in a shop with no category of its own starts in the shop's (engine/shops.ts newListingCategory).
             type, category || newListingCategory(shopId) || 'other', title, description || '',
-            // A loan's fee may be per day or per week too (S3), and is passed as sent, so one priced by the hour or the month
-            // is refused in the engine's words rather than made one fee. Any other listing is one fee or by the hour, as before.
-            Number(credits) || 0, lendable === true ? (priceType ?? 'fixed') : priceType === 'hourly' ? 'hourly' : 'fixed', authorPublicKey,
+            // How the price is counted is passed as sent (one fee when none is named): the engine checks it against
+            // POST_PRICE_TYPES (assertPostFields), and a loan's against the lendable ones, so a wrong one is refused in the engine's
+            // words rather than made one fee. A weekly or monthly Offer must stay weekly or monthly: that is what makes a standing deal.
+            price_c ?? 0, priceType ?? 'fixed', authorPublicKey,
             // With no place, on a node that syncs by area, the engine gives the listing its author's area (Q4).
             lat != null ? Number(lat) : undefined,
             lng != null ? Number(lng) : undefined,
             photos,
-            repeatable === true || repeatable === 'true',
+            repeatable !== undefined ? parsePostFlag(repeatable, 'repeatable') : false,
             id,
-            cashAlsoNeeded === true || cashAlsoNeeded === 'true',
+            cashAlsoNeeded !== undefined ? parsePostFlag(cashAlsoNeeded, 'cashAlsoNeeded') : false,
             // #143 step 4. Passed through RAW — `normaliseReach` in the engine is the single place that
             // decides what an unrecognised reach means, and it fail-closes to 'local'. Validating here as
             // well would put two answers in the codebase for "what if this is nonsense".
@@ -850,6 +930,8 @@ router.post('/api/marketplace/posts', async (ctx) => {
                 reach, reachPeers, pollOptions, durationDays, pollOpenVote, pollOther, audienceScope, targetGroupId, targetPubkey, assignedTo, beforeWrite: underDailyPosts,
                 // A lendable Offer and its terms, raw: the engine checks each (engine/post-fields.ts assertLendFields).
                 lendable, lendMaxDays, lendTerms, replacementValue,
+                // A price for each one: how many, and a price for all, raw: the engine holds them to the rules (engine/per-item.ts).
+                unitsLeft, lot,
                 // The shop to put it in, raw: the engine checks it is the author's own (engine/shops.ts assertShopForPost).
                 shopId,
                 // Its tags, raw: the engine holds them to the library (engine/post-fields.ts assertPostTags). An app that
@@ -857,7 +939,10 @@ router.post('/api/marketplace/posts', async (ctx) => {
                 tags,
                 // The tags its author typed, raw: the engine holds them to the rule (engine/post-fields.ts assertFreeTags).
                 freeTags,
+                // Each photo's focus, raw: held to two numbers 0 to 1 by the engine (@beanpool/core photoFocusList).
+                photoFocus,
                 shownCopy: copy,
+                opened,
             }
         );
         if (!post) {
@@ -865,17 +950,24 @@ router.post('/api/marketplace/posts', async (ctx) => {
             ctx.body = { error: word('Failed — author must be a registered member') };
             return;
         }
+        // A copy's create is its device's first word that it is in step (engine/copy-lease.ts).
+        if (copy) leaseFrom(post.id, actor);
 
-        // Synchronize Daily Pulse marketplace gate (< 2 threshold)
-        syncPulseMarketplaceGate();
-
-        ctx.body = { success: true, post: readOfCopy(post, actor), ...eventTimeAnswer(timeOut) };
+        // `giftOpened`: the Post that opened the credit someone gave them (DESIGN-credit-unlock-offer-fable.md §2.8, §2.11), in
+        // their own answer only, for the thank-you.
+        ctx.body = { success: true, post: readOfCopy(post, actor), ...eventTimeAnswer(timeOut), ...(opened.giftOpened ? { giftOpened: opened.giftOpened } : {}) };
     } catch (e: any) {
         // A Beans price on a node with Beans off: 403 profile_no_beans, with the plain message (state-engine).
         if (respondProfileRefusal(ctx, e)) return;
         if (respondShopRefusal(ctx, e)) return;
+        if (respondItemRefusal(ctx, e, word('Failed to create post'))) return;
         ctx.status = 400;
-        ctx.body = { error: memberErrorText(e, word('Failed to create post')), ...(e?.code === POST_ID_TAKEN_CODE ? { code: POST_ID_TAKEN_CODE } : {}) };
+        ctx.body = {
+            error: memberErrorText(e, word('Failed to create post')),
+            ...(e?.code === POST_ID_TAKEN_CODE ? { code: POST_ID_TAKEN_CODE } : {}),
+            // The Need door's refusal (engine/credit-unlock.ts assertNeedAllowed): its code and the member's own gift beside it.
+            ...(e?.code === 'GIFT_WAITING' || e?.code === 'OFFER_FIRST' ? { code: e.code, gift: e.gift } : {}),
+        };
     }
 });
 
@@ -933,14 +1025,46 @@ router.post('/api/marketplace/posts/remove', async (ctx) => {
         }
 
         const removed = removePost(id, actor);
-        if (removed) {
-            syncPulseMarketplaceGate();
-        }
         ctx.body = { success: removed };
     } catch (e: any) {
         // A convenor whose account is suspended (engine/posts.ts removePost) is refused as a non-member is: 403.
         ctx.status = e?.code === NOT_A_MEMBER_CODE || e?.code === CONVENOR_PAUSED_CODE ? 403 : 400;
         ctx.body = { error: memberErrorText(e, word('Failed to remove post')) };
+    }
+});
+
+/** A copy's lease from its own author's write (engine/copy-lease.ts). Never in the write's way: it is the write that counts. */
+function leaseFrom(id: string, actor: string | undefined): void {
+    if (!actor || standbyWritesNothing()) return;
+    try {
+        confirmCopies([id], actor);
+    } catch (e) {
+        console.warn(`[Copies] lease not stamped for ${id.slice(0, 8)}:`, e);
+    }
+}
+
+// A device's word that the copies it tends are still in step at home (engine/copy-lease.ts; @beanpool/core show-on-global.ts):
+// each of the signer's own is kept on the board for another 14 days, and one the lease took off goes back on. What isn't the
+// signer's copy is passed over and named in nothing: the count is of their own.
+router.post('/api/marketplace/posts/copies/confirm', async (ctx) => {
+    const { ids } = (ctx as any).requestBody || {};
+    const actor = ctx.state?.actor as string | undefined;
+    if (!actor) {
+        ctx.status = 401;
+        ctx.body = { error: word('Authentication required') };
+        return;
+    }
+    if (!Array.isArray(ids) || ids.length === 0 || ids.length > COPY_CONFIRM_MOST || ids.some((x) => typeof x !== 'string' || x.length === 0 || x.length > 200)) {
+        ctx.status = 400;
+        ctx.body = { error: `ids is 1 to ${COPY_CONFIRM_MOST} copy ids` };
+        return;
+    }
+    if (!membersOnlyHere(ctx)) return;
+    try {
+        ctx.body = { success: true, confirmed: confirmCopies(ids, actor).length };
+    } catch (e: any) {
+        ctx.status = 400;
+        ctx.body = { error: memberErrorText(e, word('Failed to update post')) };
     }
 });
 
@@ -978,6 +1102,12 @@ router.post('/api/marketplace/posts/takes-questions', async (ctx) => {
 router.post('/api/marketplace/posts/update', async (ctx) => {
     try {
         const { id, authorPublicKey, ...updates } = (ctx as any).requestBody || {};
+        // The price is whole hundredths, `price_c` (money-body.ts): an edit with the old `credits` is refused, never ignored.
+        if ('credits' in updates) {
+            ctx.status = 400;
+            ctx.body = { error: AMOUNT_C_REQUIRED_TEXT, code: AMOUNT_C_REQUIRED };
+            return;
+        }
         if (!id || !authorPublicKey) {
             ctx.status = 400;
             ctx.body = { error: 'id and authorPublicKey are required' };
@@ -1004,7 +1134,8 @@ router.post('/api/marketplace/posts/update', async (ctx) => {
             assertMayEditPhotos(actor, String(id), Math.min(updates.photos.length, 5), fresh);
         }
         // A member's copy keeps to what a copy holds (engine/event-copy.ts). A home price is a copy's alone (engine updatePost).
-        if ((db.prepare('SELECT shown_from_host FROM posts WHERE id = ?').get(id) as { shown_from_host: string | null } | undefined)?.shown_from_host != null) copyUpdates(updates);
+        const isCopy = (db.prepare('SELECT shown_from_host FROM posts WHERE id = ?').get(id) as { shown_from_host: string | null } | undefined)?.shown_from_host != null;
+        if (isCopy) copyUpdates(updates);
         const timeOut: EventTimeOut = {};
         const post = updatePost(id, authorPublicKey, updates, ctx.state?.actor, timeOut);
         if (!post) {
@@ -1012,10 +1143,13 @@ router.post('/api/marketplace/posts/update', async (ctx) => {
             ctx.body = { error: word('Post not found or not owned by you') };
             return;
         }
+        // An edit of a copy is its device's word that it is in step, a 1.4.6 phone's 30-day resend included (engine/copy-lease.ts).
+        if (isCopy) leaseFrom(String(id), actor);
         ctx.body = { success: true, post: readOfCopy(post, actor), ...eventTimeAnswer(timeOut) };
     } catch (e: any) {
         if (respondProfileRefusal(ctx, e)) return;
         if (respondShopRefusal(ctx, e)) return;
+        if (respondItemRefusal(ctx, e, word('Failed to update post'))) return;
         // A convenor whose account is suspended, editing their group's event, or a keeper of a closed enterprise
         // (engine/posts.ts updatePost): 403.
         ctx.status = e?.code === NOT_A_MEMBER_CODE || e?.code === CONVENOR_PAUSED_CODE || e?.code === ENTERPRISE_CLOSED_CODE ? 403 : 400;
@@ -1113,6 +1247,23 @@ router.post('/api/marketplace/posts/:id/other-answers/:answerId/remove', async (
     } catch (e: any) {
         pollOtherRefused(ctx, e, word('Failed to remove the typed answer'));
     }
+});
+
+/**
+ * When the signer may next start a poll for the whole community (engine/poll-week.ts), asked by both apps before they open the
+ * poll form so a member who may not yet is told the date before typing a word: `{ nextAt }`, an ISO time, or null when they
+ * may now. A poll for a group or for one person is not counted, so it does not move this. Null for an owner or admin too, whose
+ * limit is the Settings one. The signer's own answer, never another member's, so never cached.
+ */
+router.get('/api/marketplace/polls/next-start', async (ctx) => {
+    const actor = ctx.state?.actor as string | undefined;
+    if (!actor) {
+        ctx.status = 401;
+        ctx.body = { error: word('Authentication required') };
+        return;
+    }
+    ctx.set('Cache-Control', 'no-store');
+    ctx.body = { nextAt: memberNextPollStartAt(actor, ownerAdminLimit(actor)) };
 });
 
 router.post('/api/marketplace/polls/vote', async (ctx) => {
@@ -1444,27 +1595,39 @@ router.post('/api/marketplace/posts/:id/chat/remove', async (ctx) => {
 
 // ===================== MARKETPLACE TRANSACTIONS =====================
 
-function respondCopyNoDeal(ctx: any, err: any): boolean {
-    if (err?.code !== LISTING_COPY_CODE) return false;
-    ctx.status = 409;
-    ctx.body = { error: err.message, code: LISTING_COPY_CODE };
-    return true;
+/**
+ * A standing deal's `standing` from a body (DESIGN-standing-deals-fable §2.3), with the host this request came to: never the
+ * body's own, and only the fields the engine reads. Undefined when the body has none (today's one-off deal).
+ */
+function standingFromBody(ctx: any, standing: any): StandingStart | undefined {
+    if (standing === undefined || standing === null) return undefined;
+    const s = typeof standing === 'object' ? standing : {};
+    return {
+        authorisation: { payload: s.authorisation?.payload, signature: s.authorisation?.signature },
+        untilStopped: s.untilStopped === true ? true : undefined,
+        periods: typeof s.periods === 'number' ? s.periods : undefined,
+        startsAt: typeof s.startsAt === 'string' ? s.startsAt : undefined,
+        requestHost: typeof ctx.request?.host === 'string' ? ctx.request.host : undefined,
+    };
 }
 
-/**
- * The member already has a deal under way on this listing (engine/escrow.ts DEAL_OPEN_CODE): 409, its code, and the deal's id,
- * so an app says so and opens that deal. The deal is the caller's own (the buyer or requester this route was entitled to).
- */
-function respondDealOpen(ctx: any, err: any): boolean {
-    if (err?.code !== DEAL_OPEN_CODE) return false;
-    ctx.status = 409;
-    ctx.body = { error: err.message, code: DEAL_OPEN_CODE, transactionId: err.transactionId };
+/** A standing deal's own refusals: their status and code with their words (engine/standing-deals.ts, engine/escrow.ts). */
+const STANDING_CODES = new Set([
+    STANDING_AUTH_CODE, 'standing_keeper', 'standing_gone', 'standing_payer_only',
+    // A short week's refusals (DESIGN-getting-paid-fable §3.1): each says why in the member's words.
+    'standing_payee_only', 'standing_change_body', 'standing_change_taken', 'standing_lower_moved', 'standing_lower_amount', 'standing_ask_open',
+    'standing_ask_limit', 'standing_ask_gone',
+]);
+function respondStandingRefusal(ctx: any, err: any): boolean {
+    if (!STANDING_CODES.has(err?.code)) return false;
+    ctx.status = typeof err.status === 'number' ? err.status : 400;
+    ctx.body = { error: err.message, code: err.code };
     return true;
 }
 
 router.post('/api/marketplace/posts/accept', async (ctx) => {
     try {
-        const { postId, buyerPublicKey, hours } = (ctx as any).requestBody || {};
+        const { postId, buyerPublicKey, hours, standing, itemOption, expect_c } = (ctx as any).requestBody || {};
         if (!postId || !buyerPublicKey) {
             ctx.status = 400;
             ctx.body = { error: 'postId and buyerPublicKey are required' };
@@ -1472,10 +1635,11 @@ router.post('/api/marketplace/posts/accept', async (ctx) => {
         }
         if (!assertActorEntitled(ctx, buyerPublicKey)) return;
         const actor = ctx.state?.actor as string | undefined;
-        const tx = acceptPost(postId, buyerPublicKey, dealQuantityFromBody(hours), actor ? { authSigner: actor } : undefined);
-        if (tx) {
-            syncPulseMarketplaceGate();
-        }
+        const standingStart = standingFromBody(ctx, standing);
+        // A listing priced for each one is taken up for a number or all (DESIGN-per-item-price-fable.md §3): the count goes
+        // to the engine as the body holds it, unread, so a count that isn't a whole number is refused there, never rounded.
+        const tx = acceptPost(postId, buyerPublicKey, standingStart ? undefined : dealQuantityFromBody(hours),
+            { authSigner: actor, standing: standingStart, item: { n: hours, option: itemOption, expect_c } });
         ctx.body = { success: true, transaction: tx };
     } catch (err: any) {
         // A lendable Offer is asked for, never taken in one step (engine/escrow.ts acceptPost): its code goes with its words,
@@ -1486,6 +1650,8 @@ router.post('/api/marketplace/posts/accept', async (ctx) => {
             return;
         }
         if (respondCopyNoDeal(ctx, err)) return;
+        if (respondStandingRefusal(ctx, err)) return;
+        if (respondItemTakeUpRefusal(ctx, err, word('Failed to accept post'))) return;
         // A post taken or changed since the app showed it: the 400 it always was, with its code (engine/escrow.ts).
         if (err?.code === POST_GONE_CODE) {
             ctx.status = 400;
@@ -1496,6 +1662,36 @@ router.post('/api/marketplace/posts/accept', async (ctx) => {
         // #102: the escrow engine refuses a visitor's draw — surface it as 503 + code, not a 400.
         respondSettlementAware(ctx, err, 'Failed to accept post');
     }
+});
+
+// Pay now at the table: a member standing at a stall with the goods in hand takes up an Offer priced for each one and
+// releases it in one tap (DESIGN-stall-consignment-fable.md §5.2 row a, §6 slice 6; Marty, 26 Nov 2026, question 7). The
+// accept above and the complete below, in one request, with every check of both kept: buyer the member, seller the
+// Offer's author, one fee at the release. Cash never enters BeanPool, so nothing here speaks of it.
+//
+// The body is the accept route's own: `postId`, `hours` how many, `itemOption` 'each' or 'lot', `expect_c` the total the
+// buyer's screen showed, each passed to the engine unread; and an optional `requestId` (engine/money-requests.ts). It
+// names no key: the buyer is the signer, so the signature middleware refuses a body naming anyone else before this runs.
+// Only an Offer priced for each one (a stall's goods are): a one-off deal keeps its hold so the buyer can check before
+// releasing. The flow is one copy with an enterprise's take-up (routes/take-up-and-release.ts).
+router.post('/api/marketplace/posts/pay-now', async (ctx) => {
+    const actor = ctx.state?.actor as string | undefined;
+    if (!actor) { ctx.status = 401; ctx.body = { error: word('Authentication required') }; return; }
+    const raw = (ctx as any).requestBody;
+    const b = raw !== null && typeof raw === 'object' && !Array.isArray(raw) ? raw : {};
+    // One sale, paid and released now; never a standing deal, which pays its periods later with no further tap.
+    if ('standing' in b) { ctx.status = 400; ctx.body = { error: word('Pay now pays for one sale; it can’t start a standing deal.') }; return; }
+    const { postId, hours, itemOption, expect_c, requestId } = b;
+    if (typeof postId !== 'string' || postId === '') { ctx.status = 400; ctx.body = { error: word('Say which Offer to pay for (postId, as text).') }; return; }
+    takeUpAndRelease(ctx, {
+        payer: actor, signer: actor, postId, hours, itemOption, expect_c,
+        requestOf: () => moneyRequestOf(actor, PAY_NOW_ROUTE, requestId, { postId, hours, itemOption, expect_c }),
+        eachOnly: { error: word('Pay now is only for an Offer priced for each one. Take this one up and release it once you have what you paid for.'), code: PAY_NOW_EACH_ONLY_CODE },
+        cancelled: { error: word('That sale was cancelled, so nothing more was paid.'), code: PAY_NOW_CANCELLED_CODE },
+        heldText: word('Your Beans are held for this, but they aren’t released yet. Release them from Your deals.'),
+        refusedText: word('Failed to accept post'),
+        logTag: 'Pay now',
+    });
 });
 
 router.post('/api/marketplace/posts/request', async (ctx) => {
@@ -1512,6 +1708,7 @@ router.post('/api/marketplace/posts/request', async (ctx) => {
         ctx.body = { success: true, transaction: tx };
     } catch (err: any) {
         if (respondCopyNoDeal(ctx, err)) return;
+        if (respondItemTakeUpRefusal(ctx, err, word('Failed to request post'))) return;
         // As accept: a post gone or changed since the app showed it, the 400 it always was, with its code.
         if (err?.code === POST_GONE_CODE) {
             ctx.status = 400;
@@ -1525,7 +1722,7 @@ router.post('/api/marketplace/posts/request', async (ctx) => {
 
 router.post('/api/marketplace/transactions/approve', async (ctx) => {
     try {
-        const { transactionId, authorPublicKey } = (ctx as any).requestBody || {};
+        const { transactionId, authorPublicKey, standing } = (ctx as any).requestBody || {};
         if (!transactionId || !authorPublicKey) {
             ctx.status = 400;
             ctx.body = { error: 'transactionId and authorPublicKey are required' };
@@ -1533,7 +1730,7 @@ router.post('/api/marketplace/transactions/approve', async (ctx) => {
         }
         if (!assertActorEntitled(ctx, authorPublicKey)) return;
         const actor = ctx.state?.actor as string;
-        const tx = approvePostRequest(transactionId, authorPublicKey, { authSigner: actor });
+        const tx = approvePostRequest(transactionId, authorPublicKey, { authSigner: actor, standing: standingFromBody(ctx, standing) });
         if (!tx) {
             ctx.status = 400;
             ctx.body = { error: word('Cannot approve — request not found or unauthorized') };
@@ -1542,6 +1739,8 @@ router.post('/api/marketplace/transactions/approve', async (ctx) => {
         ctx.body = { success: true, transaction: tx };
     } catch (err: any) {
         if (respondCopyNoDeal(ctx, err)) return;
+        if (respondStandingRefusal(ctx, err)) return;
+        if (respondItemTakeUpRefusal(ctx, err, word('Failed to approve request'))) return;
         respondSettlementAware(ctx, err, 'Failed to approve request');
     }
 });
@@ -1609,17 +1808,51 @@ router.post('/api/marketplace/transactions/complete', async (ctx) => {
             ctx.body = { error: word('Cannot complete — transaction not found or not authorized') };
             return;
         }
-        syncPulseMarketplaceGate();
         ctx.body = { success: true, transaction: tx, alreadyCompleted: !!(tx as any).alreadyCompleted };
     } catch (e: any) {
+        // A per-item deal released for another number than its own (engine/escrow.ts, design D5): 400 with its code.
+        if (respondItemTakeUpRefusal(ctx, e, word('Escrow release failed'))) return;
         const rawCode = e?.status ?? e?.statusCode;
         const statusCode = typeof rawCode === 'number' && Number.isInteger(rawCode) && rawCode >= 400 && rawCode <= 599
             ? rawCode
             : 400;
         ctx.status = statusCode;
-        ctx.body = { error: memberErrorText(e, word('Escrow release failed')) };
+        // The top-up at the end of an hourly deal is a spending door: the credit rule's code beside its sentence, and the gift
+        // with GIFT_WAITING, which only the payer is ever thrown (federation-settlement.ts creditRefusalFields).
+        ctx.body = { error: memberErrorText(e, word('Escrow release failed')), ...creditRefusalFields(e) };
     }
 });
+
+// A standing deal's Stop (either side: after the period paid, or at once in the grace) and Extend (the payer, a new signed
+// authorisation): signed requests, the signer named by the middleware; a keeper acts for an enterprise side
+// (engine/standing-deals.ts).
+async function standingStep(ctx: any, step: (id: string, actor: string, body: any) => Record<string, unknown>): Promise<void> {
+    const actor = ctx.state?.actor as string | undefined;
+    if (!actor) {
+        ctx.status = 401;
+        ctx.body = { error: word('Authentication required') };
+        return;
+    }
+    if (!membersOnlyHere(ctx)) return;
+    try {
+        ctx.body = { success: true, standing: step(String(ctx.params.id), actor, (ctx as any).requestBody || {}) };
+    } catch (err: any) {
+        if (respondStandingRefusal(ctx, err)) return;
+        respondSettlementAware(ctx, err, 'Failed to change the standing deal');
+    }
+}
+
+router.post('/api/marketplace/standing/:id/stop', (ctx) => standingStep(ctx, (id, actor) => stopStandingDeal(id, actor)));
+router.post('/api/marketplace/standing/:id/extend', (ctx) => standingStep(ctx, (id, actor, body) =>
+    extendStandingDeal(id, actor, standingFromBody(ctx, body.standing ?? body) ?? { authorisation: { payload: '', signature: '' } })));
+// A short week (DESIGN-getting-paid-fable §3.1): the payee lowers one period alone, or the payer asks to pay less (the side
+// is the signer's); the payee answers an ask, yes or no; the payer takes it back. The change's id is the app's UUID.
+router.post('/api/marketplace/standing/:id/lower', (ctx) => standingStep(ctx, (id, actor, body) =>
+    lowerStandingPeriod(id, actor, { id: body.id, periodNo: body.periodNo, beans_c: body.beans_c })));
+router.post('/api/marketplace/standing/:id/lower/:changeId/answer', (ctx) => standingStep(ctx, (id, actor, body) =>
+    answerStandingAsk(id, String(ctx.params.changeId), actor, body.yes)));
+router.post('/api/marketplace/standing/:id/lower/:changeId/withdraw', (ctx) => standingStep(ctx, (id, actor) =>
+    withdrawStandingAsk(id, String(ctx.params.changeId), actor)));
 
 router.post('/api/marketplace/transactions/cancel', async (ctx) => {
     try {
@@ -1637,7 +1870,6 @@ router.post('/api/marketplace/transactions/cancel', async (ctx) => {
             ctx.body = { error: word('Cannot cancel — transaction not found or not authorized'), code: TRANSACTION_GONE_CODE };
             return;
         }
-        syncPulseMarketplaceGate();
         ctx.body = { success: true, transaction: tx };
     } catch (err: any) {
         respondSettlementAware(ctx, err, 'Failed to cancel transaction');
@@ -1656,7 +1888,6 @@ router.post('/api/marketplace/posts/pause', async (ctx) => {
         const actor = ctx.state?.actor as string | undefined;
         const success = pausePost(postId, authorPublicKey, actor);
         if (success) {
-            syncPulseMarketplaceGate();
             ctx.body = { success: true };
             return;
         }
@@ -1684,7 +1915,6 @@ router.post('/api/marketplace/posts/resume', async (ctx) => {
         const actor = ctx.state?.actor as string | undefined;
         const success = resumePost(postId, authorPublicKey, actor);
         if (success) {
-            syncPulseMarketplaceGate();
             ctx.body = { success: true };
             return;
         }

@@ -145,8 +145,8 @@ describe('one signed read for the whole screen, and the 304', () => {
         expect(read.kind).toBe('answer');
         expect(homeReads()).toHaveLength(1);
         const [r] = homeReads();
-        // A newcomer's Home (CARD-FRAME §3): the fixed two and the five's node-built cards, in catalogue order.
-        expect(r.url).toBe(`${NODE}/api/home?cards=needs,safety,steps,events,market,notices,community&lands=enterprise,group,invite,people`);
+        // A newcomer's Home (DESIGN-home-default-fable.md §2.2): the fixed two and the default list's node-built cards, in catalogue order.
+        expect(r.url).toBe(`${NODE}/api/home?cards=needs,safety,steps,deals,events,market,asked,learn,decide,groups,joined,pulse,beans,notices,community&lands=enterprise,group,invite,people,asks,first-need,words,bills,learn`);
         expect(r.headers['If-None-Match']).toBeUndefined();
         expect(boundSignatureValid(r, me.publicKey)).toBe(true);
         const kept = await readStoredHome(me.publicKey, NODE);
@@ -155,12 +155,12 @@ describe('one signed read for the whole screen, and the 304', () => {
     });
 
     it('a point (the global node, H4): two decimals in the address, outside the signature, and the kept tag still sent', async () => {
-        expect(homePath(['market'], { lat: -28.548_31, lng: 153.499_97 })).toBe('/api/home?cards=market&lands=enterprise,group,invite,people&lat=-28.55&lng=153.50');
+        expect(homePath(['market'], { lat: -28.548_31, lng: 153.499_97 })).toBe('/api/home?cards=market&lands=enterprise,group,invite,people,asks,first-need,words,bills,learn&lat=-28.55&lng=153.50');
         expect(coarseHomePoint({ lat: -28.548_31, lng: 153.499_97 })).toEqual({ lat: -28.55, lng: 153.5 });
         // No point, or one that isn't a place: the address is H2's.
-        expect(homePath(['market'])).toBe('/api/home?cards=market&lands=enterprise,group,invite,people');
-        expect(homePath(['market'], { lat: NaN, lng: 1 })).toBe('/api/home?cards=market&lands=enterprise,group,invite,people');
-        expect(homePath(['market'], { lat: 91, lng: 1 })).toBe('/api/home?cards=market&lands=enterprise,group,invite,people');
+        expect(homePath(['market'])).toBe('/api/home?cards=market&lands=enterprise,group,invite,people,asks,first-need,words,bills,learn');
+        expect(homePath(['market'], { lat: NaN, lng: 1 })).toBe('/api/home?cards=market&lands=enterprise,group,invite,people,asks,first-need,words,bills,learn');
+        expect(homePath(['market'], { lat: 91, lng: 1 })).toBe('/api/home?cards=market&lands=enterprise,group,invite,people,asks,first-need,words,bills,learn');
         // A street's move is the same address, so a repeat read is still a 304.
         expect(homePath(['market'], { lat: -28.5481, lng: 153.4999 })).toBe(homePath(['market'], { lat: -28.5517, lng: 153.4962 }));
         const first = await readHomeFromNode(NODE, me, asked, null, { point: { lat: -28.548_31, lng: 153.499_97 } });
@@ -192,11 +192,11 @@ describe('one signed read for the whole screen, and the 304', () => {
     it('a change on the node: a new answer (200), and the new tag kept', async () => {
         const first = await readHomeFromNode(NODE, me, asked, null);
         if (first.kind !== 'answer') throw new Error('no answer');
-        node.answer = answer({ cards: { ...node.answer!.cards, beans: { balance: 5, room: 5, tier: 'Resident', activated: true, frozen: false } } });
+        node.answer = answer({ cards: { ...node.answer!.cards, beans: { balance_c: 500, room_c: 500, tier: 'Resident', activated: true, frozen: false } } });
         const again = await readHomeFromNode(NODE, me, asked, first.stored);
         expect(again).toMatchObject({ kind: 'answer', confirmed: false });
         expect(homeReads().map(r => r.status)).toEqual([200, 200]);
-        expect((await readStoredHome(me.publicKey, NODE))?.answer.cards.beans?.balance).toBe(5);
+        expect((await readStoredHome(me.publicKey, NODE))?.answer.cards.beans?.balance_c).toBe(500);
     });
 
     it('a copy for another list of cards is no copy: no tag sent', async () => {

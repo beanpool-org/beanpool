@@ -16,6 +16,7 @@
  * The listing page's harness is post-deal-open-render.test.ts's.
  */
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+vi.mock('../../components/useKeepCaretVisible', () => ({ useKeepCaretVisible: () => ({ scrollRef: { current: null }, scrollProps: {} }) })); // the real one needs the keyboard library's native side
 import Module from 'node:module';
 import { act, createElement, useEffect } from 'react';
 import { createRoot, type Root } from 'react-dom/client';
@@ -48,7 +49,9 @@ vi.mock('react-native', () => {
     const absolute = { position: 'absolute', top: 0, left: 0, right: 0, bottom: 0 };
     return {
         Platform: { OS: 'android', select: (o: Record<string, unknown>) => o.android ?? o.default },
-        Image: el('img'),
+        // getSize: the Adjust screen reads the photo's shape (components/PhotoFocusAdjust.tsx), opened by itself on a photo added.
+        Image: Object.assign(el('img'), { getSize: (_uri: string, ok: (w: number, h: number) => void) => ok(600, 800) }),
+        StatusBar: { pushStackEntry: () => ({}), popStackEntry: () => {} },
         Dimensions: { get: () => ({ width: 320, height: 569, scale: 1.5, fontScale: 1.3 }) },
         View: el('div'), Text: el('span'), Pressable: el('button'), ScrollView: el('div'), TextInput: el('input'), TouchableOpacity: el('button'),
         ActivityIndicator: () => createElement('span', { 'data-spinner': 'true' }),
@@ -163,7 +166,7 @@ const NEW_PHOTO = 'data:image/jpeg;base64,SEVOUw==';
 /** The enterprise's Offer: written by the enterprise, listed by a keeper, with one photo already. */
 const EGGS = {
     id: 'p-eggs', type: 'offer', status: 'active', title: 'Dozen eggs', description: 'Laid this week', category: 'food',
-    author_pubkey: ENT, author_callsign: 'Mullum Eggs', credits: 6, price_type: 'fixed', photos: JSON.stringify([OWN_PHOTO]), repeatable: 1,
+    author_pubkey: ENT, author_callsign: 'Mullum Eggs', price_c: 600, price_type: 'fixed', photos: JSON.stringify([OWN_PHOTO]), repeatable: 1,
     audience_scope: 'public', created_at: new Date(Date.now() - 3 * 60 * 60_000).toISOString(),
 };
 
@@ -250,12 +253,17 @@ describe("a keeper editing their enterprise's Offer", () => {
         await settle(4);
         // The system's photo picker: no permission asked for.
         expect(device.asked).toEqual(['picker']);
+        // The photo just added opens Choose what the card shows by itself (Marty, 28 Nov 2026); Done with nothing moved keeps
+        // the edit untouched, so it sends no focus list (the node keeps each photo's focus).
+        expect(host.textContent).toContain('Choose what the card shows');
+        await click(host.querySelector('[data-testid="photo-focus-done"]'), 'Done');
+        expect(host.textContent).not.toContain('Choose what the card shows');
 
         await click(button('💾 Save'), 'Save');
         expect(net.calls).toContain('db.updatePost');
         expect(net.args.get('updatePost')).toEqual(['p-eggs', {
-            type: 'offer', category: 'food', title: 'Dozen free-range eggs', description: 'Laid this week', credits: 6, price_type: 'fixed',
-            repeatable: true, photos: JSON.stringify([OWN_PHOTO, NEW_PHOTO]),
+            type: 'offer', category: 'food', title: 'Dozen free-range eggs', description: 'Laid this week', price_c: 600, price_type: 'fixed',
+            repeatable: true, cash_also_needed: 0, photos: JSON.stringify([OWN_PHOTO, NEW_PHOTO]),
         }]);
         // Saved: out of the form, the Offer as the node now has it.
         expect(alerts.said).not.toContain('Error');

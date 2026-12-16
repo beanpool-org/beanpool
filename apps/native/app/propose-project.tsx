@@ -1,6 +1,7 @@
 import React, { useState, useRef, useEffect } from 'react';
-import { View, Text, StyleSheet, TextInput, Pressable, ScrollView, Alert, ActivityIndicator } from 'react-native';
-import { KeyboardAvoidingView, KeyboardController, useKeyboardState } from 'react-native-keyboard-controller';
+import { View, Text, StyleSheet, TextInput, Pressable, ActivityIndicator } from 'react-native';
+import { Alert } from '../utils/keyboard-alert';
+import { KeyboardAwareScrollView, KeyboardController, useKeyboardState } from 'react-native-keyboard-controller';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { router, useLocalSearchParams, ErrorBoundary } from 'expo-router';
 import { MaterialCommunityIcons } from '@expo/vector-icons';
@@ -15,7 +16,7 @@ import AsyncStorage from '@react-native-async-storage/async-storage';
 import { CurrencyDisplay } from '../components/CurrencyDisplay';
 import { palette } from '../constants/colors';
 import { useTheme, useStyles } from './ThemeContext';
-import { amountRefusalWords, ANY_DECIMALS, formatDate, formatNumber, inCapitalsOf, isAmbiguousAmount, parseAmount, t } from '@beanpool/core';
+import { amountRefusalWords, formatDate, formatNumber, inCapitalsOf, isAmbiguousAmount, isHundredths, parseHundredths, t } from '@beanpool/core';
 import { Sentence } from '../components/Sentence';
 import { signedRequestWords } from '../components/signed-request-lines';
 
@@ -95,12 +96,12 @@ export default function ProposeProjectModal() {
         if (!lifecycle) errors.add('lifecycle');
         if (!title.trim() || title.trim().length < 2) errors.add('title');
         if (!description.trim()) errors.add('description');
-        // The goal in the language's decimal mark (core parseAmount): fr "12,5" is read, not refused; "1.000", which could be
-        // a thousand, is refused in words that say so. Whole Beans are sent, as parseInt sent them.
-        const goal = parseAmount(goalAmount, undefined, ANY_DECIMALS);
+        // The goal in the language's decimal mark, to whole hundredths (core parseHundredths, never a float times 100): fr
+        // "12,5" is 1,250, not refused; "1.000", which could be a thousand, and a third decimal are refused in words that say so.
+        const goal = parseHundredths(goalAmount);
         const goalValue = goal.ok ? goal.value : NaN;
         if (lifecycle === 'bounded') {
-            if (!goalAmount.trim() || isNaN(goalValue) || goalValue <= 0) errors.add('goalAmount');
+            if (!goalAmount.trim() || !isHundredths(goalValue) || goalValue <= 0) errors.add('goalAmount');
         }
         setValidationErrors(errors);
         if (errors.size > 0) {
@@ -109,7 +110,7 @@ export default function ProposeProjectModal() {
                 setTimeout(() => setValidationToast(''), 3000);
                 return;
             }
-            const goalWhy = lifecycle === 'bounded' && !goal.ok && isAmbiguousAmount(goal.refusal) ? amountRefusalWords(goal.refusal) : null;
+            const goalWhy = lifecycle === 'bounded' && !goal.ok && (isAmbiguousAmount(goal.refusal) || goal.refusal === 'too-many-decimals') ? amountRefusalWords(goal.refusal) : null;
             setValidationToast(goalWhy ?? t('⚠️ Please complete all required fields'));
             setTimeout(() => setValidationToast(''), 3000);
             return;
@@ -128,7 +129,8 @@ export default function ProposeProjectModal() {
                 purpose: description.trim(),
                 description: description.trim(),
                 lifecycle: lifecycle!,
-                goalAmount: lifecycle === 'bounded' ? (Math.trunc(goalValue) || 0) : null,
+                // Whole hundredths of a Bean, as the node takes a project's goal (goalAmount_c).
+                goalAmount_c: lifecycle === 'bounded' ? goalValue : null,
                 deadlineAt: parsedDeadline,
                 photos,
                 avatar: photos.length > 0 ? photos[0] : undefined,
@@ -166,15 +168,12 @@ export default function ProposeProjectModal() {
                 <View style={{ width: 40 }} />
             </View>
 
-            {/* No keyboardVerticalOffset: this KeyboardAvoidingView measures its own frame against the
-                window, so the header above it is already accounted for. The old offset of 64 added 64dp of
-                dead padding above the keyboard. With the footer also showing, a 320dp phone at 1.2x font was
-                left with a ~25dp strip of form and the name field out of sight. */}
-            <KeyboardAvoidingView
-                behavior="padding"
-                style={{ flex: 1 }}
-            >
-                <ScrollView contentContainerStyle={styles.scroll}>
+            {/* The scroll view owns keyboard avoidance (as treasury-post does): it scrolls the field being typed in, and the
+                caret of a growing multiline one, above the keyboard. The Start button is hidden while the keyboard is up
+                (below), so the form gets the whole space and the bottom offset is only a margin. This replaced a
+                KeyboardAvoidingView around a plain ScrollView, which shrank the form but never scrolled to the field. */}
+            <View style={{ flex: 1 }}>
+                <KeyboardAwareScrollView contentContainerStyle={styles.scroll} bottomOffset={24}>
                     <View style={styles.infoBox}>
                         <MaterialCommunityIcons name="information" size={20} color={colors.brand.primary} style={{ marginRight: 8 }} />
                         <Text style={styles.infoText}>
@@ -361,7 +360,7 @@ export default function ProposeProjectModal() {
                         />
                     </View>
 
-                </ScrollView>
+                </KeyboardAwareScrollView>
 
                 {validationToast ? (
                     <View style={styles.toast}>
@@ -404,7 +403,7 @@ export default function ProposeProjectModal() {
                         </Pressable>
                     </View>
                 )}
-            </KeyboardAvoidingView>
+            </View>
         </SafeAreaView>
     );
 }

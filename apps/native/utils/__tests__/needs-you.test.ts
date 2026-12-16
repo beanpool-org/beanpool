@@ -39,8 +39,8 @@ describe('What needs you: which kinds show', () => {
         expect(buildNeedsYou(quiet())).toEqual([]);
     });
 
-    it('orders by priority, highest first: admin, deal, vote, invite, message, group', () => {
-        expect(NEEDS_YOU_PRIORITY).toEqual(['admin', 'knock', 'deal', 'vote', 'invite', 'message', 'group']);
+    it('orders by priority, highest first: admin, knock, ask, learn, deal, bill, vote, invite, message, group', () => {
+        expect(NEEDS_YOU_PRIORITY).toEqual(['admin', 'knock', 'ask', 'learn', 'deal', 'bill', 'vote', 'invite', 'message', 'group']);
         expect(allFour().map(e => e.kind)).toEqual(['deal', 'vote', 'message', 'group']);
     });
 
@@ -244,6 +244,33 @@ describe('What needs you: fitting the slot (48dp each) and the row order', () =>
     });
 });
 
+describe('What needs you: Local knowledge to check (owners and admins only)', () => {
+    type Item = { kind: string; count: number; label: string; section: 'home'; settingsPath: string };
+    const drafts = (n: number): Item => ({ kind: 'knowledge_drafts', count: n, label: 'Local knowledge to check', section: 'home', settingsPath: '/settings#section=home' });
+    const queue = (...items: Item[]) => ({ total: items.reduce((n, i) => n + i.count, 0), items });
+    const as = (role: unknown, q: ReturnType<typeof queue> | null) => buildNeedsYou(quiet({ admin: { role, queue: q } }));
+
+    it('a node answering 9 drafts to check shows "Local knowledge to check: 9" for an owner and an admin, opening Learn → To check', () => {
+        for (const role of ['owner', 'admin']) {
+            const lines = as(role, queue(drafts(9)));
+            expect(lines).toHaveLength(1);
+            expect(lines[0]).toMatchObject({ kind: 'learn', count: 9, accent: true, label: 'Local knowledge to check: 9', target: { to: 'learn-check' } });
+            expect(needsTargetHref(lines[0].target as never)).toEqual({ pathname: '/learn/check' });
+        }
+    });
+
+    it('a moderator, a member and an unread role show none, and a queue of 0 shows none', () => {
+        for (const role of ['moderator', 'member', null, undefined]) expect(as(role, queue(drafts(9)))).toEqual([]);
+        expect(as('owner', queue(drafts(0)))).toEqual([]);
+        expect(as('owner', null)).toEqual([]);
+    });
+
+    it('stays its own line beside the shield: the admin count leaves the drafts out, and the line sits after a member\'s ask', () => {
+        const mixed = as('owner', queue(drafts(9), { kind: 'reports', count: 2, label: 'reports', section: 'home', settingsPath: '/settings#section=home' }));
+        expect(mixed.map(e => [e.kind, e.count])).toEqual([['admin', 2], ['learn', 9]]);
+    });
+});
+
 describe('What needs you: 🛡️ admin work (owners and admins only)', () => {
     type Item = { kind: string; count: number; label: string; section: 'home' | 'moderation' | 'disputes' | 'decisions'; settingsPath: string };
     const item = (kind: string, count: number, section: Item['section'], label = kind): Item =>
@@ -408,5 +435,45 @@ describe('What needs you: 🛡️ admin work (owners and admins only)', () => {
                 expect(entry(d)).toMatchObject({ kind: 'admin', count: 1, accent: true, target: { to: 'admin', section: 'decisions' } });
             }
         });
+    });
+});
+
+// DESIGN-standing-deals-upfront-amend-fable §2: one live line per short standing deal, per side, from the row on every draw.
+// Month 2 of Vehicle Storage (9 Nov – 9 Dec, a 30-day month: the grace ends 24 Nov 08:00 UTC, the same day everywhere).
+describe('What needs you: a short standing deal (U2)', () => {
+    const PAYEE = 'rob-pubkey';
+    const standing = (over: Partial<NeedsYouTransaction> = {}): NeedsYouTransaction => ({
+        id: 'sd-m1', postId: 'post-storage', postTitle: 'Vehicle Storage', status: 'completed', buyerPublicKey: ME, buyerCallsign: 'Marty',
+        sellerPublicKey: PAYEE, sellerCallsign: 'Rob', standingId: 'sd-1', periodNo: 1, standingPhase: 'short', standingBeans_c: 5000, standingUnit: 'month',
+        standingStartsAt: '2026-10-09T08:00:00.000Z', standingShortSince: '2026-11-09T08:00:00.000Z', standingStopped: false, ...over,
+    });
+    const at = (s: string) => Date.parse(s);
+
+    it("the payer's line: amber, counted, the days overdue and the grace's last day; it opens the deal", () => {
+        const [e] = buildNeedsYou(quiet({ now: at('2026-11-12T10:00:00.000Z'), transactions: [standing()] }));
+        expect(e).toEqual({
+            kind: 'deal', count: 1, accent: true, standingId: 'sd-1',
+            label: 'Vehicle Storage: 50 Beans 3 days overdue · until 24 Nov',
+            target: { to: 'deal', postId: 'post-storage', txId: 'sd-m1' },
+        });
+    });
+
+    it("the payee's line: calm, never the payer's balance; written fresh as the clock moves (due today, 1 day)", () => {
+        const line = (now: string) => buildNeedsYou(quiet({ me: PAYEE, now: at(now), transactions: [standing()] }));
+        expect(line('2026-11-09T20:00:00.000Z')).toEqual([{
+            kind: 'deal', count: 1, accent: false, standingId: 'sd-1',
+            label: "Marty's 50 Beans for Vehicle Storage: due today · we try until 24 Nov · you can stop it now",
+            target: { to: 'deal', postId: 'post-storage', txId: 'sd-m1' },
+        }]);
+        expect(line('2026-11-10T09:00:00.000Z')[0].label).toBe("Marty's 50 Beans for Vehicle Storage: 1 day overdue · we try until 24 Nov · you can stop it now");
+        expect(line('2026-11-10T09:00:00.000Z')[0].label).not.toMatch(/short|balance|have/i);
+    });
+
+    it('paid or ended: no line; the generic "deal waiting" never counts a standing deal', () => {
+        for (const phase of ['paid', 'ended'] as const) {
+            expect(buildNeedsYou(quiet({ now: at('2026-11-12T10:00:00.000Z'), transactions: [standing({ standingPhase: phase })] }))).toEqual([]);
+        }
+        const both = buildNeedsYou(quiet({ now: at('2026-11-12T10:00:00.000Z'), transactions: [standing(), tx('a', 'requested')] }));
+        expect(both.map(e => [e.label, e.count])).toEqual([['A deal is waiting for you', 1], ['Vehicle Storage: 50 Beans 3 days overdue · until 24 Nov', 1]]);
     });
 });

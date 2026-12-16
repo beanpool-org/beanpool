@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<!-- Generated from packages/beanpool-guide/content/it by packages/beanpool-guide/scripts/build.mjs. Do not edit by hand. -->
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fatture — BeanPool members' guide</title>
+    <meta name="description" content="Chiedere a qualcuno di pagarti dei fagioli per qualcosa. Una fattura non si paga mai da sola: l'altra persona sceglie se pagare. Per ora, una fattura può accompagnare un invito.">
+    <link rel="canonical" href="https://beanpool.org/guide/it/bills">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="BeanPool">
+    <meta property="og:title" content="Fatture — BeanPool members' guide">
+    <meta property="og:description" content="Chiedere a qualcuno di pagarti dei fagioli per qualcosa. Una fattura non si paga mai da sola: l'altra persona sceglie se pagare. Per ora, una fattura può accompagnare un invito.">
+    <meta property="og:url" content="https://beanpool.org/guide/it/bills">
+    <meta property="og:image" content="https://beanpool.org/og-image.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="The BeanPool bean logo beside the words BeanPool and Exchange for Communities, Not Commercial Banks">
+    <meta property="og:locale" content="it_IT">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="icon" type="image/png" href="../../favicon.png">
+    <link rel="stylesheet" href="../../fonts/fonts.css">
+    <link rel="stylesheet" href="../../style.css?v=2.5">
+    <style>
+        /* Width only: .legal-content's top margin is what clears the fixed navbar. */
+        .guide { max-width: 760px; }
+        .guide .kicker { color: var(--text-muted); font-size: 0.85rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 0.4rem; }
+        .guide .lede { font-size: 1.1rem; color: var(--text-secondary); margin-bottom: 1.5rem; }
+        .guide h3 { font-family: var(--font-header); color: var(--text-primary); font-size: 1.1rem; margin: 1.4rem 0 0.5rem; }
+        .guide strong { color: var(--text-primary); }
+        .guide .guide-list { list-style: none; padding: 0; margin: 1.5rem 0 0; }
+        .guide .guide-list li { margin: 0 0 0.75rem; }
+        .guide .guide-list a { display: block; padding: 1rem 1.15rem; border: 1px solid var(--border); border-radius: 12px; text-decoration: none; }
+        .guide .guide-list a span { display: block; color: var(--text-secondary); font-size: 0.95rem; margin-top: 0.2rem; }
+        .guide .guide-toc { border: 1px solid var(--border); border-radius: 12px; padding: 0.9rem 1.15rem; margin: 1rem 0 0.5rem; }
+        .guide .guide-toc h2 { margin: 0 0 0.4rem; font-size: 1rem; }
+        .guide .guide-toc ul { margin: 0; padding-left: 1.1rem; }
+        .guide .guide-toc a { display: inline-block; padding: 0.7rem 0; min-height: 48px; box-sizing: border-box; }
+        .guide h2[id], .guide h3[id] { scroll-margin-top: 110px; }
+        .guide .guide-manual, .guide .guide-related { margin-top: 2.5rem; }
+        .guide .guide-foot { margin-top: 2.5rem; padding-top: 1.25rem; border-top: 1px solid var(--border); color: var(--text-muted); font-size: 0.95rem; }
+        .guide-nav .nav-links { gap: 1.25rem; }
+        /* The site hides nav links on phones (the home page has a menu instead); these stay, as 48px targets. */
+        @media (max-width: 768px) { .guide-nav .nav-links a { display: inline-flex !important; align-items: center; min-height: 48px; } }
+        @media (max-width: 480px) {
+            .guide { margin-left: 16px; margin-right: 16px; padding: 1.5rem 1.1rem; }
+            .guide-nav .logo span { display: none; }
+            /* Three links don't fit beside the logo at 320px with large text; the bean logo already goes home. */
+            .guide-nav .nav-inner { padding-left: 16px; padding-right: 16px; }
+            .guide-nav .nav-links a.guide-nav-home { display: none !important; }
+        }
+    </style>
+</head>
+<body>
+    <nav id="navbar" class="guide-nav">
+        <div class="nav-inner">
+            <a href="../../index.html" class="logo"><img src="../../bean.png" alt="BeanPool" style="width: 44px; height: 44px; object-fit: contain; vertical-align: middle; margin-right: 0.2rem;" /> <span>BeanPool</span></a>
+            <div class="nav-links">
+                <a href="../index.html">Members' guide</a>
+                <a href="../../help.html">Help</a>
+                <a href="../../index.html" class="guide-nav-home">Home</a>
+            </div>
+        </div>
+    </nav>
+
+    <main class="legal-content glass-panel guide">
+        <p class="kicker"><a href="../index.html">Members' guide</a> · <a href="../index.html#market">Mercato</a></p>
+        <h1>Fatture</h1>
+        <p class="lede">Chiedere a qualcuno di pagarti dei fagioli per qualcosa. Una fattura non si paga mai da sola: l'altra persona sceglie se pagare. Per ora, una fattura può accompagnare un invito.</p>
+        <h2>Che cos'è una fattura</h2>
+        <p>Una fattura chiede a un membro di pagarti dei fagioli. Dice da chi arriva, a cosa serve e quanti fagioli. <strong>Una fattura non si paga mai da sola. Non viene mai preso nulla da solo.</strong> La persona a cui arriva sceglie se pagarla e può dire no.</p>
+        <ul>
+            <li><strong>A cosa serve:</strong> da 3 a 80 caratteri, con parole tue.</li>
+            <li><strong>Quanti fagioli:</strong> più di 0, e al massimo 2.000.</li>
+            <li>Non è un accordo. Nulla viene tenuto in custodia, non c'è nessuna recensione, e una fattura pagata non fa crescere la linea di credito di nessuno. Fiducia e credito si guadagnano sul Mercato, con gli accordi.</li>
+        </ul>
+        <p>BeanPool e la tua comunità non inviano mai fatture. Una fattura riporta sempre il nome del membro che l'ha inviata.</p>
+        <h2>Le fatture nell'app oggi</h2>
+        <p>Per ora, l'unico posto da cui inviare una fattura è un invito: puoi aggiungere una fattura per la persona che inviti (sotto). Chi entra non può ancora vedere la fattura nell'app, quindi non può ancora nemmeno pagarla. La fattura resta in attesa. Vedi &quot;Prossimamente&quot; in fondo a questa pagina.</p>
+        <h2>Aggiungere una fattura a un invito</h2>
+        <ul>
+            <li>Apri <strong>Inviti</strong>: sul telefono, la persona con un più in alto a destra; nella web app, <strong>Persone</strong>, poi <strong>Inviti</strong>. Vedi &quot;Entrare in BeanPool&quot;.</li>
+            <li>Sotto la nota (e sotto <strong>Garantisci</strong>, se garantisci per le persone), tocca <strong>Aggiungi una richiesta di pagamento per questa persona (facoltativa)</strong>. Si aprono due caselle: <strong>A cosa serve?</strong> e <strong>Quanti fagioli?</strong></li>
+            <li>Sotto c'è scritto quanto riceveresti, ad esempio <strong>Ricevi 59,10 di 60 fagioli: l'1,5% va alla comunità.</strong>, e <strong>La persona sceglie se pagare, una volta entrata. Non viene preso nulla da solo.</strong></li>
+            <li>Tocca <strong>Genera biglietto</strong> (nella web app, <strong>Genera nuovo invito</strong>). La fattura accompagna l'invito solo finché la sezione a comparsa è aperta: chiudila e l'invito parte senza fattura. Quello che hai scritto resta, nel caso la riaprissi.</li>
+            <li>Una fattura per invito. Una fattura non può andare su un biglietto creato senza connessione. Se non torna nessuna risposta, l'app dice che non si sa se l'invito sia stato creato, e <strong>Riprova con la stessa fattura quando sei online: se è stato creato, riceverai quell'invito, non un secondo.</strong></li>
+            <li>Sul telefono, un invito per un nome dell'elenco dei nomi non ha la sezione fattura.</li>
+        </ul>
+        <p><strong>Cosa vede la persona.</strong> Quando condividi l'invito, il messaggio dice <strong>Rob ti ha mandato anche una fattura da pagare in fagioli una volta dentro.</strong> Non dice mai quanto. Entrare non mostra mai la fattura e non la aspetta mai: nulla nell'ingresso la chiede.</p>
+        <p><strong>Finché nessuno ha usato l'invito.</strong> In <strong>In attesa</strong>, l'invito dice <strong>richiesta di 60 fagioli</strong>. Se lo revochi, l'app dice <strong>Chi ha il link non potrà usarlo, e la richiesta di pagamento che lo accompagnava viene ritirata.</strong> Un invito che nessuno usa nei suoi 30 giorni scade, e la sua fattura scade con lui.</p>
+        <p><strong>Quando la persona entra.</strong> La fattura diventa sua dal momento in cui entra con quell'invito, e aspetta 30 giorni da quel giorno. Una garanzia sullo stesso invito le dà credito, ma non può pagare la tua fattura: una prima fattura tua può essere pagata solo con fagioli che la persona possiede, finché voi due non avete concluso un accordo (vedi sotto).</p>
+        <h2>Pagare una fattura</h2>
+        <p>Queste sono le regole che il server della tua comunità applica a ogni fattura.</p>
+        <ul>
+            <li>Pagare sposta i fagioli subito e per sempre. Non si può annullare.</li>
+            <li>La commissione comunitaria dell'1,5% viene tolta da ciò che riceve chi ha inviato, come in qualsiasi accordo. Una fattura da 60 fagioli ne dà 59,10 a chi l'ha inviata, e 0,90 vanno ai Beni comuni della tua comunità.</li>
+            <li><strong>Una prima fattura usa fagioli che possiedi.</strong> Se tu e chi l'ha inviata avete concluso un accordo su un annuncio (pagando l'uno o l'altra), oppure avete un accordo permanente in corso, puoi pagare la sua fattura con la tua linea di credito, fin dove la aprono le tue Offerte attive (vedi &quot;Linea di credito&quot;). Altrimenti, una fattura di quella persona può essere pagata solo con fagioli che possiedi: non può mai portarti sotto zero.</li>
+            <li>Dire no è silenzioso. Chi ha inviato non viene avvisato: la sua fattura risulta &quot;non pagata&quot; finché non scade.</li>
+            <li>Una fattura aspetta 30 giorni da quando ti arriva, poi scade. Finché non è pagata, chi l'ha inviata può ritirarla.</li>
+            <li>L'app non ti ricorda mai una fattura. Una fattura di qualcuno che non hai mai aggiunto, a cui non hai mai scritto e con cui non hai mai scambiato non genera nessun avviso e non aumenta nessun conteggio.</li>
+            <li>Una fattura di qualcuno che hai bloccato non ti viene mai mostrata e non può essere pagata.</li>
+            <li>Se uno dei due account viene eliminato, o rimosso dalla comunità, le fatture tra voi terminano e nulla viene pagato.</li>
+        </ul>
+        <h2>Limiti</h2>
+        <p>Perché nessuno sommerga le persone di fatture, in qualsiasi arco di 24 ore un membro può inviarne:</p>
+        <ul>
+            <li>10;</li>
+            <li>di queste, 3 a persone con cui non ha mai concluso un accordo. Una fattura su un invito è una di queste 3.</li>
+        </ul>
+        <p>E in qualsiasi momento:</p>
+        <ul>
+            <li>3 fatture a una stessa persona in 30 giorni che non siano pagate. Conta anche una a cui è stato detto no, e anche una ritirata, così il limite non ti dice mai che una fattura è stata rifiutata.</li>
+            <li>20 fatture inviate che non siano pagate.</li>
+        </ul>
+        <p>Oltre un limite, il server dice quando potrai inviarne altre, ad esempio <strong>Hai inviato 10 fatture oggi. Altre dal 16 nov, 14:30 UTC.</strong> I limiti di un'impresa sono dieci volte quelli di un membro.</p>
+        <p>Se tre membri diversi segnalano le fatture di una persona entro 7 giorni, le sue fatture vengono messe in attesa: non può inviarne, e nessuna delle sue può essere pagata, finché i proprietari o gli amministratori non hanno esaminato le segnalazioni. I proprietari vengono avvisati.</p>
+        <h2>Da sapere</h2>
+        <ul>
+            <li><strong>Imprese.</strong> Un'impresa non può ancora pagare fatture, quindi nessuno può inviargliene una.</li>
+            <li><strong>Dove ci sono le fatture.</strong> Le fatture hanno bisogno dei fagioli. La comunità globale e una comunità senza fagioli non hanno fatture, e <strong>Aggiungi una richiesta di pagamento per questa persona</strong> non compare.</li>
+        </ul>
+        <h2>Prossimamente</h2>
+        <ul>
+            <li>Inviare una fattura a qualsiasi membro, dal suo profilo o dal tuo lato di un accordo permanente.</li>
+            <li>Vedere le fatture che ti sono state inviate e quelle che hai inviato, in <strong>I tuoi accordi</strong>.</li>
+            <li>Pagare una fattura, dirle no, bloccare chi l'ha inviata o segnalarla, con una riga che dice dove sarebbe il tuo saldo dopo il pagamento.</li>
+            <li>Una riga sotto <strong>Richiede il tuo intervento</strong> per una fattura che ti aspetta.</li>
+        </ul>
+        <h2 class="guide-related">Related</h2>
+        <ul class="guide-list">
+            <li><a href="joining.html"><strong>Entrare in BeanPool</strong><span>Due modi per entrare: una comunità, con l'invito di un membro, o la comunità globale se aperta, con 12 parole segrete o un accesso. Chiedere di entrare e invitare altri.</span></a></li>
+            <li><a href="../standing-deals.html"><strong>Standing deals</strong><span>Paying for something by the week or the month. Each week or month is paid when it starts, nothing is held, and either of you can stop it.</span></a></li>
+            <li><a href="credit-line.html"><strong>Linea di credito</strong><span>Quanto puoi andare sotto zero e come aumenta questa disponibilità.</span></a></li>
+            <li><a href="a-deal-step-by-step.html"><strong>Accordo passo dopo passo</strong><span>Dalla richiesta al pagamento, sia per un'Offerta che per una Richiesta, fino alla recensione.</span></a></li>
+            <li><a href="blocking.html"><strong>Bloccare qualcuno</strong><span>Nascondi i post e i messaggi di qualcuno e ripristinali in seguito se lo desideri.</span></a></li>
+            <li><a href="reporting.html"><strong>Segnalare un problema</strong><span>Segnala ai moderatori della comunità un post, un evento, un post su Polso, un progetto o un'impresa.</span></a></li>
+        </ul>
+        <p class="guide-foot">The same guide is in the BeanPool app, and works there without a connection: open Settings, then "Help &amp; how it works" under BeanPool. Every other rule, guide and manual is in the <a href="../../help.html">Help Centre</a>. Guide version 9.</p>
+    </main>
+</body>
+</html>

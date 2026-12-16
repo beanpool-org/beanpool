@@ -12,7 +12,7 @@ interface GatewayModuleProps {
     onChangeGateway: (updated: GatewayConfig) => void;
     /** Rejects with FreshProofRequiredError when the node asks an owner's fresh proof (the box opens here). */
     onSaveGateway: (code?: string) => void | Promise<void>;
-    onAuthenticate?: (password: string) => void;
+    onAuthenticate?: (token: string) => void;
 }
 
 export function GatewayModule({
@@ -29,7 +29,7 @@ export function GatewayModule({
     const proof = useFreshProof();
     const save = async (code?: string) => {
         try {
-            await onSaveGateway(...(code ? [code] : []));
+            await onSaveGateway(code);
             proof.close();
         } catch (e) {
             // Anything but the proof was already said by the caller.
@@ -68,9 +68,9 @@ export function GatewayModule({
                         🔑
                     </div>
                     <div>
-                        <h3 className="text-base font-bold text-white m-0">Node Admin Authentication Required</h3>
+                        <h3 className="text-base font-bold text-white m-0">Node Access Required</h3>
                         <p className="text-nature-400 text-xs m-0 mt-0.5">
-                            Enter target node Admin Password to unlock Gateway Self-Protection settings.
+                            Enter an owner's automation token for this node to unlock Gateway Self-Protection settings.
                         </p>
                     </div>
                 </div>
@@ -88,14 +88,15 @@ export function GatewayModule({
                         className="space-y-4"
                     >
                         <div>
-                            <label className="block text-nature-300 font-semibold mb-1.5">Node Admin Password</label>
+                            <label htmlFor="gateway-owner-token" className="block text-nature-300 font-semibold mb-1.5">Owner automation token</label>
                             <div className="relative">
                                 <input
+                                    id="gateway-owner-token"
                                     type={showAdminInput ? 'text' : 'password'}
                                     autoComplete="off"
                                     value={adminInput}
                                     onChange={(e) => setAdminInput(e.target.value)}
-                                    placeholder="Enter node admin password (e.g. admin)"
+                                    placeholder="bp_…"
                                     required
                                     className="w-full bg-nature-950 border border-nature-800 pl-3.5 pr-10 py-2.5 rounded-xl text-white font-mono focus:outline-none focus:border-terra-500 shadow-inner"
                                 />
@@ -103,7 +104,7 @@ export function GatewayModule({
                                     type="button"
                                     onClick={() => setShowAdminInput(!showAdminInput)}
                                     className="absolute right-3 top-1/2 -translate-y-1/2 text-nature-400 hover:text-white transition-colors text-sm"
-                                    title={showAdminInput ? 'Hide password' : 'Show password'}
+                                    title={showAdminInput ? 'Hide token' : 'Show token'}
                                 >
                                     {showAdminInput ? '🙈' : '👁️'}
                                 </button>
@@ -224,7 +225,7 @@ export function GatewayModule({
 
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                 {/* The web app: on, or a headless node. Who can join, chat, the Market and federation have no switch here
-                    (How this community works S3): the server refuses a save that names one. */}
+                    (Core settings S3): the server refuses a save that names one. */}
                 <div className="space-y-3">
                     <h4 className="text-xs font-extrabold text-nature-300 uppercase tracking-wider">Web App</h4>
                     <div className="space-y-3 bg-nature-950/60 p-4 rounded-xl border border-nature-800/80 text-xs">
@@ -243,7 +244,7 @@ export function GatewayModule({
                             />
                         </label>
                         <p className="text-[11px] text-nature-400 leading-normal m-0 break-words">
-                            Off, this node serves the API and Settings but not the web app. Who can join is set under How this community works, and connections to other communities on the server (ENABLE_PEER_CONNECTORS).
+                            Off, this node serves the API and Settings but not the web app. Who can join is set under Core settings, and connections to other communities on the server (ENABLE_PEER_CONNECTORS).
                         </p>
                     </div>
                 </div>
@@ -489,7 +490,7 @@ export function GatewayModule({
                                 onClick={() =>
                                     onChangeGateway({
                                         ...gateway,
-                                        corsAllowedOrigins: ['https://app.beanpool.org', 'https://test.beanpool.org', 'http://localhost:3001', 'http://localhost:3000'],
+                                        corsAllowedOrigins: ['https://app.beanpool.org', 'http://localhost:3001', 'http://localhost:3000'],
                                     })
                                 }
                                 className="px-2.5 py-1 rounded bg-nature-800 hover:bg-nature-700 text-nature-200 hover:text-white text-[10px] font-semibold border border-nature-700 transition-all"

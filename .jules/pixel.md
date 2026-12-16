@@ -221,3 +221,34 @@ Format: `## YYYY-MM-DD - [Title]\n**Learning:** [UX/a11y insight specific to thi
 ## 2027-02-06 - Add busy state to cancel initiative button in treasury manage
 **Learning:** In treasury management, the cancel initiative action button renders an `ActivityIndicator` when `cancelling` is true, but lacked `accessibilityState={{ disabled: cancelling, busy: cancelling }}`, leaving screen reader users without feedback during async cancellation.
 **Action:** Supply `accessibilityState={{ disabled: cancelling, busy: cancelling }}` on initiative cancellation action buttons rendering an `ActivityIndicator` when busy.
+
+## 2027-02-13 - Add busy and disabled state to join request button in treasury detail
+**Learning:** In community enterprise detail views, the join request button conditionally replaces its text with an ActivityIndicator during submission and disables interaction when busy or when backing pledge exceeds available standing, but lacked `accessibilityState={{ disabled: submittingJoin || Number(joinBackingPledge) > availableToBack, busy: submittingJoin }}`, leaving screen readers without state feedback.
+**Action:** Supply `accessibilityState={{ disabled: submittingJoin || Number(joinBackingPledge) > availableToBack, busy: submittingJoin }}` on join request action buttons rendering an ActivityIndicator when busy.
+
+## 2027-02-20 - Add accessibilityState to voucher card actions and toggles
+**Learning:** In voucher detail cards, interactive action buttons (such as setting budget and stopping vouching) that disable while busy or unavailable lacked `accessibilityState={{ disabled, busy }}` feedback for screen readers, and collapsible section toggles ('See who they brought in' and 'Budget history') lacked `accessibilityState={{ expanded }}` to announce accordion state.
+**Action:** Always provide `accessibilityState={{ disabled, busy }}` on async action buttons and `accessibilityState={{ expanded }}` on disclosure toggles in detail cards.
+
+## 2027-02-20 - Add accessibilityLabel and busy state to remove everything button in WaysBackList
+**Learning:** In account protection ways back, the "Remove everything" action button conditionally replaces its text with an ActivityIndicator during removal and disables interaction when busy, but lacked an explicit `accessibilityLabel={t(WAYS_BACK_LINES.removeEverything)}` and `accessibilityState={{ disabled: busy, busy }}`, leaving screen readers without an accessible name or state feedback during async operations.
+**Action:** Always provide explicit `accessibilityLabel` and `accessibilityState={{ disabled: busy, busy }}` on action buttons whose visible text is conditionally replaced by an ActivityIndicator when busy.
+
+## 2027-02-27 - Add accessibilityState to PinSheet action buttons
+**Learning:** In `PinSheet.tsx`, interactive buttons (the backdrop dismiss button, pin option choice rows, and cancel button) become disabled while `submitting` is true or during active pin operations, but lacked `accessibilityState={{ disabled: submitting }}`, leaving screen readers without disabled state announcements.
+**Action:** Always provide explicit `accessibilityState={{ disabled: submitting }}` on action buttons and option rows that disable during asynchronous form submissions.
+
+## 2027-03-06 - Add accessibilityState busy to treasury-post submit button
+**Learning:** In `apps/native/app/treasury-post.tsx`, the post submit button rendered an `ActivityIndicator` during async operations and had `disabled: submitting || photos.length === 0`, but lacked `busy: submitting` in its `accessibilityState`.
+**Action:** Supply `accessibilityState={{ disabled: submitting || photos.length === 0, busy: submitting }}` on action buttons that render an `ActivityIndicator` when busy.
+
+## 2027-03-13 - Add accessibilityState to join-open-door primary button
+**Learning:** In `apps/native/app/join-open-door.tsx`, the primary join action button conditionally rendered an `ActivityIndicator` and had `disabled={loading}`, but lacked `accessibilityState={{ disabled: loading, busy: loading }}`, leaving screen readers without state feedback during async door joins.
+**Action:** Supply `accessibilityState={{ disabled: loading, busy: loading }}` on open-door join action buttons that render an `ActivityIndicator` when busy.
+## 2027-03-13 - Add accessibilityState busy and disabled to stop sharing button in SharedOutsideScreen
+**Learning:** In `apps/native/app/shared-outside.tsx`, the "Stop sharing" action button disables during async link revocation (`disabled={stopping === s.id}`), but lacked an `accessibilityState={{ disabled: stopping === s.id, busy: stopping === s.id }}`, leaving screen readers without feedback that an async operation is in progress on that item.
+**Action:** Supply `accessibilityState={{ disabled: stopping === s.id, busy: stopping === s.id }}` on action buttons that disable during asynchronous list item actions.
+
+## 2027-03-20 - Add accessibilityState to sweep button in treasury-manage
+**Learning:** In `apps/native/app/treasury-manage.tsx`, the sweep surplus button (`sweepBtn`) conditionally rendered an `ActivityIndicator` during async operations and had `disabled={sweeping || balance <= 0}`, but lacked `accessibilityState={{ disabled: sweeping || balance <= 0, busy: sweeping }}`, leaving screen readers without state and busy feedback during surplus sweeps.
+**Action:** Supply `accessibilityState={{ disabled: sweeping || balance <= 0, busy: sweeping }}` on action buttons that render an `ActivityIndicator` when busy and disable based on condition.

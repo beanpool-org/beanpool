@@ -63,6 +63,8 @@ if [ -n "${CF_TUNNEL_TOKEN:-}" ]; then
 fi
 
 # Load targets from local configuration file if it exists, otherwise fall back to example target
+# A line is number:name:ip:dns:user:folder, and may end in a 7th field, loopback: that server is reached only through its
+# host's own tunnel, so its ports go on 127.0.0.1 and it is told so (PORTS ON 127.0.0.1 in scripts/deploy-lib.sh).
 if [ -f "$SCRIPT_DIR/deploy-targets.conf" ]; then
   NODES=()
   while IFS= read -r line || [ -n "$line" ]; do
@@ -106,7 +108,12 @@ for NODE in "${TARGETS[@]}"; do
   NAME=$(echo "$NODE" | cut -d: -f2)
   IP=$(echo "$NODE" | cut -d: -f3)
   DNS=$(echo "$NODE" | cut -d: -f4)
-  echo "   $NAME ($IP) → $DNS"
+  if ! LOOPBACK=$(target_loopback_field "$NODE"); then
+    echo "🛑 FATAL: the line for $NAME in deploy-targets.conf has a 7th field deploy.sh does not know: only loopback, or nothing."
+    echo "   Nothing was packaged and no server was contacted."
+    exit 1
+  fi
+  echo "   $NAME ($IP) → $DNS${LOOPBACK:+ (ports on 127.0.0.1)}"
 done
 echo ""
 
@@ -118,7 +125,7 @@ else
   for NODE in "${TARGETS[@]}"; do
     NODE_NAME=$(echo "$NODE" | cut -d: -f2)
     case "$NODE_NAME" in
-      test|review|mullum1|melb|castlemaine|bris|mullum|gippsland|eastgippy|bindarrabi|yarravalley) ;;
+      test|review|mullum1|melb|castlemaine|bris|mullum|gippsland|eastgippy|bindarrabi) ;;
       *) NEEDS_REGISTRY_IMAGE=1 ;;
     esac
   done
@@ -192,7 +199,7 @@ tar -tzf "$PKG_PATH" | sed 's#/.*#/#' | sort | uniq -c \
 # A pull-mode node takes the GHCR image; a build-mode node builds from the tarball on its host.
 is_build_node() {
   case "$1" in
-    test|review|mullum1|melb|castlemaine|bris|mullum|gippsland|eastgippy|bindarrabi|yarravalley) return 0 ;;
+    test|review|mullum1|melb|castlemaine|bris|mullum|gippsland|eastgippy|bindarrabi) return 0 ;;
     *) return 1 ;;
   esac
 }
@@ -217,6 +224,7 @@ for NODE in "${TARGETS[@]}"; do
   DNS=$(echo "$NODE" | cut -d: -f4)
   USER=$(echo "$NODE" | cut -d: -f5)
   DIR=$(echo "$NODE" | cut -d: -f6)
+  LOOPBACK=$(target_loopback_field "$NODE") || LOOPBACK=""   # checked above, before anything was contacted
   if [ -z "$DIR" ]; then DIR="BeanPool"; fi
   if [ "$USER" = "root" ]; then
     HOME_DIR="/root"
@@ -267,7 +275,7 @@ for NODE in "${TARGETS[@]}"; do
   # stopped; 6 = the same, but something still runs with data/ mounted and writes into the parked copy.
   REMOTE_RC=0
   ssh $SSH_OPTS $USER@$IP "/bin/bash" << EOF || REMOTE_RC=$?
-    $(declare -f docker_free_kb disk_preflight fleet_secret_names sha256_hex strip_fleet_secrets_env remove_fleet_tunnel_token first_password_notice check_data_copies describe_data_copy data_copy_file_line containers_using)
+    $(declare -f docker_free_kb disk_preflight fleet_secret_names sha256_hex strip_fleet_secrets_env remove_fleet_tunnel_token first_password_notice check_data_copies describe_data_copy data_copy_file_line containers_using ports_on_loopback compose_ports_all_loopback write_loopback_override)
     trap 'rm -f "$REMOTE_PKG"' EXIT
     # One deploy at a time for this node on this server. On 2026-09-28 two deploys of test ran at once, the second set aside
     # the data the first had parked, and the node started a new, empty community. The lock is held until this shell ends,
@@ -484,7 +492,8 @@ for NODE in "${TARGETS[@]}"; do
       sed -i 's/"443:8443"/"8451:8443"/g' docker-compose.yml
       sed -i '/"8080:8080"/d' docker-compose.yml
       sed -i '/"8443:8443"/d' docker-compose.yml
-    elif [ "$DIR" = "BeanPool-YarraValley" ]; then
+    elif [ "$DIR" = "BeanPool-ApolloBay" ]; then
+      # Apollo Bay node (VIC host tunnel), in the ports Yarra Valley had (removed 9 Nov 2026): HTTP 8087, HTTPS 8452. Pull mode: never built on the 1.3 GB VIC box.
       sed -i 's/"80:8080"/"8087:8080"/g' docker-compose.yml
       sed -i 's/"443:8443"/"8452:8443"/g' docker-compose.yml
       sed -i '/"8080:8080"/d' docker-compose.yml
@@ -495,6 +504,15 @@ for NODE in "${TARGETS[@]}"; do
       sed -i '/"443:8443"/d' docker-compose.yml
       sed -i '/"8080:8080"/d' docker-compose.yml
       sed -i '/"8443:8443"/d' docker-compose.yml
+    fi
+    if [ "$LOOPBACK" = "loopback" ]; then
+      # Reached only through this host's own tunnel (the 7th field in deploy-targets.conf): every port goes on 127.0.0.1, and
+      # the server is told so only once the file it starts from says so for every port (PORTS ON 127.0.0.1 in deploy-lib.sh).
+      if ports_on_loopback "$PROJECT_DIR/docker-compose.yml" && write_loopback_override "$PROJECT_DIR"; then
+        echo "🔒 Ports on 127.0.0.1 only, and the server is told so in docker-compose.override.yml (BEANPOOL_PORTS_ON_LOOPBACK=yes)."
+      else
+        echo "🛑 $NAME: NOT TOLD ITS PORTS ARE ON 127.0.0.1 (see above). It starts anyway; a server that believes its tunnel only when told so then puts everyone who comes through it on one set of limits."
+      fi
     fi
     echo "Public IP: \$PUBLIC_IP"
     echo "DNS Record: $CF_RECORD_NAME"
@@ -536,7 +554,7 @@ for NODE in "${TARGETS[@]}"; do
         exit 1
       }
       sudo -E docker compose -p $PROJ_NAME up -d
-    elif [ "$NAME" = "test" ] || [ "$NAME" = "review" ] || [ "$NAME" = "mullum1" ] || [ "$NAME" = "melb" ] || [ "$NAME" = "castlemaine" ] || [ "$NAME" = "bris" ] || [ "$NAME" = "mullum" ] || [ "$NAME" = "gippsland" ] || [ "$NAME" = "eastgippy" ] || [ "$NAME" = "bindarrabi" ] || [ "$NAME" = "yarravalley" ]; then
+    elif [ "$NAME" = "test" ] || [ "$NAME" = "review" ] || [ "$NAME" = "mullum1" ] || [ "$NAME" = "melb" ] || [ "$NAME" = "castlemaine" ] || [ "$NAME" = "bris" ] || [ "$NAME" = "mullum" ] || [ "$NAME" = "gippsland" ] || [ "$NAME" = "eastgippy" ] || [ "$NAME" = "bindarrabi" ]; then
       echo "🔨 Local build enabled for target: $NAME"
       sudo -E docker compose -p $PROJ_NAME up -d --build
     else

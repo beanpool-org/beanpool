@@ -1,12 +1,15 @@
 import React, { useMemo, useState } from 'react';
-import { View, Text, StyleSheet, Pressable, ScrollView, Share, TextInput, Platform, DeviceEventEmitter, Modal, Switch } from 'react-native';
+import { View, Text, StyleSheet, Pressable, Share, TextInput, Platform, DeviceEventEmitter, Modal, Switch } from 'react-native';
 import AsyncStorage from '@react-native-async-storage/async-storage';
+import { KeyboardAwareScrollView } from 'react-native-keyboard-controller';
 import { SafeAreaView, useSafeAreaInsets } from 'react-native-safe-area-context';
 import { router, ErrorBoundary } from 'expo-router';
+import { leaveScreen } from '../utils/leave-screen';
 import { MaterialCommunityIcons } from '@expo/vector-icons';
 import { StatusBar } from 'expo-status-bar';
 import { useTheme, useStyles } from './ThemeContext';
 import { useGuide } from '../utils/use-guide';
+import { useWords } from '../components/LanguageProvider';
 import {
     findGuidePage, manualSections, searchGuide, beanPoolSheetEntries, GUIDE_SLUGS, BEANPOOL_WEBSITE_URL,
     type GuidePage,
@@ -24,6 +27,7 @@ import { GLOBAL_NODE_URL } from '../utils/global-node-url';
 import { globalEntryLine } from '../utils/global-entry-line';
 import { useGlobalGuestVisit } from '../utils/use-global-guest-visit';
 import { useIdentity } from './IdentityContext';
+import { SetUpServerRow } from '../components/SetUpServerRow';
 import appConfig from '../app.json';
 import { FEEDBACK_LIVE, t, tn, word, type WordKey } from '@beanpool/core';
 
@@ -85,13 +89,15 @@ export default function BeanPoolSheet() {
     const { theme, colors } = useTheme();
     const insets = useSafeAreaInsets();
     const { guide, source } = useGuide();
+    // The guide is searched in the language it is shown in (and English): search drops that language's little words only.
+    const { lang } = useWords();
     const communities = useCommunities();
     // The notices each other community sent since it was last open, counted on this phone (utils/notice-counts.ts).
     const noticeCounts = useNoticeCounts();
     const status: CommunityStatus | 'none' = communities.active === null ? 'none'
         : communities.current?.status ?? 'checking';
     const [query, setQuery] = useState('');
-    const results = useMemo(() => searchGuide(guide, query), [guide, query]);
+    const results = useMemo(() => searchGuide(guide, query, 20, lang), [guide, query, lang]);
     const searching = query.trim().length >= 2;
 
     const styles = useStyles(({ theme, colors }) => StyleSheet.create({
@@ -111,6 +117,8 @@ export default function BeanPoolSheet() {
         rowTitle: { fontSize: 16, fontWeight: '600', color: colors.text.heading },
         rowSub: { fontSize: 13, color: colors.text.secondary, marginTop: 2, lineHeight: 18 },
         chevron: { flexShrink: 0 },
+        // components/SetUpServerRow.tsx in this list: the side padding and height of the rows above it.
+        setUpServer: { paddingHorizontal: 14, paddingVertical: 12 },
         statusRow: { flexDirection: 'row', alignItems: 'center', gap: 6, marginTop: 3 },
         dot: { width: 10, height: 10, borderRadius: 5, flexShrink: 0 },
         // Capped, its word shrinking to fit, so a longer language's "Share" leaves the website's line room at 320 dp.
@@ -355,17 +363,19 @@ export default function BeanPoolSheet() {
             <StatusBar style={theme === 'dark' ? 'light' : 'dark'} />
             <View style={styles.header}>
                 {/* The global community's link opens this sheet for a member (utils/global-link.ts), on a cold start too. */}
-                <Pressable onPress={() => (router.canGoBack() ? router.back() : router.replace('/(tabs)'))} style={styles.backButton} accessibilityRole="button" accessibilityLabel={t('Back')}>
+                <Pressable onPress={() => leaveScreen(router, 'beanpool')} style={styles.backButton} accessibilityRole="button" accessibilityLabel={t('Back')}>
                     <MaterialCommunityIcons name="arrow-left" size={26} color={colors.text.inverse} />
                 </Pressable>
                 <Text style={styles.headerTitle} numberOfLines={1} accessibilityRole="header">{BEANPOOL_NAME}</Text>
                 <View style={{ width: 48 }} />
             </View>
 
-            <ScrollView
+            {/* The guide search sits mid-page: the scroll view keeps it above the keyboard. */}
+            <KeyboardAwareScrollView
                 contentContainerStyle={[styles.scroll, { paddingBottom: Math.max(insets.bottom, 16) + 16 }]}
                 keyboardShouldPersistTaps="handled"
                 keyboardDismissMode="on-drag"
+                bottomOffset={24}
             >
                 {/* The community in use: its name heads the sheet (the header row no longer shows it). */}
                 <View style={styles.community}>
@@ -441,6 +451,9 @@ export default function BeanPoolSheet() {
                         </View>
                         <MaterialCommunityIcons name="chevron-right" size={22} color={colors.text.muted} style={styles.chevron} />
                     </Pressable>
+                    {/* The claim screen for someone who has just installed BeanPool on a server, on every phone, always
+                        (DESIGN-new-operator-path-fable.md, decision 2): from a local community it was the camera or nothing. */}
+                    <SetUpServerRow divider style={styles.setUpServer} />
                 </View>
 
                 <View style={[styles.searchBox, { marginTop: 20 }]}>
@@ -546,7 +559,7 @@ export default function BeanPoolSheet() {
                         </Text>
                     </>
                 )}
-            </ScrollView>
+            </KeyboardAwareScrollView>
 
             {optionsCommunity && (
                 <Modal

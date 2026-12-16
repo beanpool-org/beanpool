@@ -38,6 +38,7 @@
  */
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import * as SecureStore from 'expo-secure-store';
+import { whileAccountLeaves } from './account-leaving';
 import { communitySwitched } from './community-switch';
 import { buildSignedHeaders } from './crypto';
 import { wipeIdentity, type BeanPoolIdentity } from './identity';
@@ -45,6 +46,8 @@ import { namesPinAddresses, saveNamesCopiesBeforeLeaving, type NamesCopyUnconfir
 import { confirmLeave, leaveStatementsSettled, leaveWrittenDown, pendingLeaveStatements, recordLeave } from './push-leave';
 import { markAlertsOff, markAlertsOn } from './push-alerts-off';
 import { dropCounts } from './notice-counts';
+import { forgetEveryCommunityRecord } from './community-record';
+import { forgetThisPhoneForMail } from './outside-mail';
 import { sameCommunity } from './push-pins';
 import {
     communitiesForAlerts, communityAddress, dropFromRecord, forgetPushRegistrations, leaveNoLongerOwed, leavesOwed, oweLeave,
@@ -366,6 +369,7 @@ export async function stopPushAlerts(account: LeavingAccount | null, storage: St
 export async function forgetCommunities(communities: readonly string[], storage: Storage = AsyncStorage, opts: LeaveOptions = {}): Promise<void> {
     await removeEveryCommunityCopy(communities, opts.keepDmMemoryOf);
     await storage.removeItem(SAVED_NODES_STORE_KEY);
+    await forgetEveryCommunityRecord(storage);
 }
 
 /**
@@ -438,6 +442,22 @@ export async function namesCopiesBeforeSignOut(
 }
 
 /**
+ * Mail from other communities (X2b): the open community's store, from the database module Sign Out already holds, and the
+ * leaving account's key, to outside-mail.ts forgetThisPhoneForMail. Nothing is loaded on the way, so the rest of the leave
+ * (the push unregisters' 4 s) starts at once. No community, no key here, or anything that fails: nothing to wait for.
+ */
+async function forgetThisPhoneForMailBeforeLeaving(account: LeavingAccount | null, db: Pick<typeof import('./db'), 'outsideStore'>): Promise<{ done: Promise<void> }> {
+    try {
+        const anchor = await AsyncStorage.getItem(ANCHOR_STORE_KEY);
+        if (!anchor || !account?.publicKey || !account.privateKey) return { done: Promise.resolve() };
+        return await forgetThisPhoneForMail({ nodeUrl: anchor.replace(/\/+$/, ''), identity: account, store: db.outsideStore(anchor) });
+    } catch (e) {
+        console.warn('[Account] This phone\'s mail from other communities was not forgotten; it lapses after 7 days', e instanceof Error ? e.message : e);
+        return { done: Promise.resolve() };
+    }
+}
+
+/**
  * "Sign Out (Device Only)", and the phone's half of the self-delete purge at the member's last community on the phone
  * once the node has answered (settings.tsx, delete-here.ts `planDelete`):
  * the open community's tables are dropped, the account is released ({@link releaseAccountFromPhone}), then its key and
@@ -458,14 +478,23 @@ export async function signOutOfThisPhone(account: LeavingAccount | null, opts: {
             console.warn('[Account] The open community\'s DM memory could not be kept', e);
         }
     }
+    // Mail from other communities (X2b): this phone's mail id is read before its tables go, and the open community is asked
+    // to forget it, signed with the key held in memory, while the rest of the leave runs: its 4 s at most overlap the push
+    // unregisters' 4 s. Never a reason Sign Out stops.
+    const forgetting = await forgetThisPhoneForMailBeforeLeaving(account, db);
     const { clearDB } = db;
-    // The identity leaves this phone: what it knew of its groups' keys goes with it (utils/db.ts clearDB).
-    await clearDB({ identityLeaves: true });
-    await releaseAccountFromPhone(account, AsyncStorage, { keepDmMemoryOf });
-    await wipeIdentity();
-    // No community and no account on the phone now: the update screen's block, if one was up, comes down
-    // (utils/community-switch.ts).
-    communitySwitched();
+    // The identity leaves this phone: what it knew of its groups' keys goes with it (utils/db.ts clearDB), and none of it is
+    // written again until the key has gone (account-leaving.ts).
+    await whileAccountLeaves(async () => {
+        await clearDB({ identityLeaves: true });
+        await releaseAccountFromPhone(account, AsyncStorage, { keepDmMemoryOf });
+        await wipeIdentity();
+        // No community and no account on the phone now: the update screen's block, if one was up, comes down
+        // (utils/community-switch.ts).
+        communitySwitched();
+    });
+    // Sign Out ends once the forget has settled too: begun before the tables went, it is done or given up by now, or soon.
+    await forgetting.done;
 }
 
 /**
@@ -478,8 +507,10 @@ export async function signOutOfThisPhone(account: LeavingAccount | null, opts: {
 export async function deleteAccountFromThisPhone(account: LeavingAccount | null): Promise<void> {
     await stopPushAlerts(account);
     const { clearDB } = await import('./db');
-    await clearDB({ identityLeaves: true });
-    await removeEveryCommunityCopy(await communitiesOnThisPhone());
-    await wipeIdentity();
-    communitySwitched();
+    await whileAccountLeaves(async () => {
+        await clearDB({ identityLeaves: true });
+        await removeEveryCommunityCopy(await communitiesOnThisPhone());
+        await wipeIdentity();
+        communitySwitched();
+    });
 }

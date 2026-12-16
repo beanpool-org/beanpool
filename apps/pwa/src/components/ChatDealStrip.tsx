@@ -14,7 +14,7 @@
  * says which deal it acts on; colours are the shared library's roles (light and dark come with them).
  */
 
-import { dealMoves, dealStateWords, dealStep, t, tn } from '@beanpool/core';
+import { dealMoves, dealStateWords, dealStep, itemDealTitle, t, tn, formatHundredths } from '@beanpool/core';
 import type { MarketplaceTransaction } from '../lib/api';
 
 interface Props {
@@ -42,8 +42,8 @@ const buttonBase = {
 /** A card's second line: the amount and where it stands, as the phone writes it ("5 Beans · held in trust"). */
 function metaWords(tx: MarketplaceTransaction, me: string, peerName: string | null, showsBeans: boolean): string {
     // A request holds nothing yet: never "held in trust", whatever Beans it names.
-    if (tx.status !== 'requested' && showsBeans && tx.credits > 0) {
-        const amount = tn(tx.credits, '{n} Beans', '{n} Beans');
+    if (tx.status !== 'requested' && showsBeans && tx.amount_c > 0) {
+        const amount = tn(tx.amount_c / 100, '{n} Beans', '{n} Beans', { n: formatHundredths(tx.amount_c) });
         return tx.status === 'completed' ? t('{amount} · completed', { amount }) : t('{amount} · held in trust', { amount });
     }
     // Nothing to count: whose step it is, in core's words for a deal.
@@ -61,7 +61,8 @@ export function ChatDealStrip({ deals, me, peerName, showsBeans, busy, onOpen, o
                     const releasable = !!moves && moves.release;
                     const awaiting = tx.status === 'pending' && !releasable;
                     const reviewable = tx.status === 'completed';
-                    const title = tx.postTitle || t('Deal');
+                    // A per-item deal says how many, as Your deals does: "3 × Solar Panels".
+                    const title = tx.postTitle ? itemDealTitle(tx, tx.postTitle) : t('Deal');
                     return (
                         <div
                             key={tx.id}
@@ -95,7 +96,7 @@ export function ChatDealStrip({ deals, me, peerName, showsBeans, busy, onOpen, o
                                                 type="button"
                                                 disabled={busy}
                                                 onClick={() => onRelease(tx)}
-                                                aria-label={tx.postTitle ? t('Release credits for {title}', { title: tx.postTitle }) : t('Release credits for deal')}
+                                                aria-label={tx.postTitle ? t('Release Beans for {title}', { title: tx.postTitle }) : t('Release Beans for deal')}
                                                 style={{ ...buttonBase, flex: 1, border: 'none', background: 'var(--bp-commit-fill)', color: 'var(--bp-commit-on)' }}
                                             >
                                                 {busy ? '…' : t('Release')}

@@ -2037,7 +2037,7 @@
         // tier instead of leaving it showing an unapplied choice.
         async function setMemberTier(pubkey, tier) {
             const labels = { Newcomer: '🥚 Newcomer', Resident: '🏠 Resident', Steward: '🏛️ Steward', Elder: '⛰️ Elder' };
-            if (!confirm(`Set tier badge to ${labels[tier] || tier}?\n\nThis adjusts the member's credit floor only — their balance is never touched.`)) {
+            if (!confirm(`Give the ${labels[tier] || tier} badge?\n\nRecognition only: a badge gives no credit. The member is told.`)) {
                 renderAdminMembers();
                 return;
             }
@@ -2168,7 +2168,7 @@
                 el.innerHTML = '<div style="text-align:center;padding:0.75rem;"><div style="font-size:1rem;">✅</div><div style="color:#22c55e;font-size:0.8rem;">No health alerts</div></div>';
                 return;
             }
-            const icons = { wash_trading: '🔄', inactive_member: '💤', isolated_branch: '🏝️', invite_spam: '⚠️', sybil_funnel: '🕵️' };
+            const icons = { wash_trading: '🔄', isolated_branch: '🏝️', invite_spam: '⚠️', sybil_funnel: '🕵️' };
             el.innerHTML = flags.map(f => `
                 <div style="padding:0.5rem 0.75rem;border-bottom:1px solid #1e293b;display:flex;gap:0.5rem;align-items:flex-start;">
                     <span style="font-size:1rem;">${icons[f.type] || '⚠️'}</span>
@@ -2486,19 +2486,10 @@
                 const memberReportCount = reportsByMember[pubkey] || 0;
                 
                 const isSystemAccount = pubkey === 'SYSTEM' || member.callsign === 'Admin' || member.callsign === 'System';
-                // Tier badge lives in the granted-credit lane (earned_credit column) at fixed grant
-                // values (Resident 200, Steward 600, Elder 1400; Newcomer clears it — protocol.ts).
-                // Derive the current badge here so the tier picker and the Elder pill agree on one
-                // source of truth. adminSetTier is the single lever behind both.
-                const earnedGrant = member.earnedCredit || 0;
-                const badgeTier = earnedGrant >= 1320 ? 'Elder'
-                    : earnedGrant >= 600 ? 'Steward'
-                    : earnedGrant >= 200 ? 'Resident'
-                    : 'Newcomer';
-                const isElderGranted = badgeTier === 'Elder';
-                // Appointed-voucher capability (members.can_vouch) — surfaced by the admin /data
-                // endpoint. Distinct from tier: it's the explicit power to hand out the welcome floor.
-                const canV = !!member.canVouch;
+                // The badge an owner or admin gave (the node's `badge`, engine/badges.ts): recognition only, no credit.
+                // The picker shows it (Newcomer: none); the Elder pill shows the tier the member shows, badge or not.
+                const badgeTier = ['Resident', 'Steward', 'Elder'].includes(member.badge) ? member.badge : 'Newcomer';
+                const isElderGranted = member.tier === 'Elder';
 
                 const bFlags = getBranchFlags(pubkey);
                 const hasFlags = bFlags.length > 0;
@@ -2514,11 +2505,7 @@
                 }
                 let elderPill = '';
                 if (isElderGranted) {
-                    elderPill = `<span style="background:#f59e0b;color:#fff;font-size:0.65rem;padding:0.1rem 0.4rem;border-radius:12px;margin-left:0.3rem;font-weight:700;" title="Elder tier badge — floor −1400">⛰️ Elder</span>`;
-                }
-                let voucherPill = '';
-                if (canV) {
-                    voucherPill = `<span style="background:#10b981;color:#fff;font-size:0.65rem;padding:0.1rem 0.4rem;border-radius:12px;margin-left:0.3rem;font-weight:700;" title="Appointed voucher — can verify (vouch for) newcomers, handing them the welcome floor">🤝 Voucher</span>`;
+                    elderPill = `<span style="background:#f59e0b;color:#fff;font-size:0.65rem;padding:0.1rem 0.4rem;border-radius:12px;margin-left:0.3rem;font-weight:700;" title="Elder: recognition only, a badge gives no credit">⛰️ Elder</span>`;
                 }
 
                 // Personal stat chips (compact inline indicators)
@@ -2555,7 +2542,6 @@
                 const directFlags = nodeFlags[member.callsign] || nodeFlags[pubkey] || [];
                 const matchesType = auditFilter === 'all' ? true
                     : auditFilter === 'reported' ? memberReportCount > 0
-                    : auditFilter === 'voucher' ? canV
                     : directFlags.some(f => f.type === auditFilter);
                 const q = memberSearch.trim().toLowerCase();
                 const matchesSearch = !q
@@ -2583,22 +2569,19 @@
                                 <div class="member-body">
                                     <div class="member-head">
                                         <strong style="color:${isPruned ? '#64748b' : isActive ? '#f8fafc' : '#f59e0b'}">${isPruned ? '🗑️ ' : !isActive ? '⏸️ ' : ''}${esc(member.callsign)} <span class="member-id">(${pubkey.substring(0,8)})</span></strong>
-                                        ${flagPill}${reportPill}${elderPill}${voucherPill}${chipHtml}
+                                        ${flagPill}${reportPill}${elderPill}${chipHtml}
                                     </div>
                                     <div class="member-active">Active: ${member.lastActiveAt ? new Date(member.lastActiveAt).toLocaleDateString(undefined, { timeZone: 'UTC' }) : 'Never'}</div>
                                     <div class="member-actions">
                                         ${statsBtn}
                                         <button class="btn btn-sm btn-outline" onclick="event.preventDefault(); viewMemberPosts('${pubkey}')" title="View posts by this member">📦 Posts</button>
                                         ${!isGenesis && !isPruned ? `<button class="btn btn-sm ${isActive?'btn-outline':'btn-primary'}" onclick="event.preventDefault(); ${isActive ? `suspendMember('${pubkey}')` : `adminAction('/users/${pubkey}/status', {status:'active'})`}">${isActive?'Suspend':'Lift suspension'}</button>` : ''}
-                                        ${!isSystemAccount && !isPruned ? `<select class="tier-select" onclick="event.stopPropagation();" onchange="setMemberTier('${pubkey}', this.value)" title="Tier badge — sets this member's credit floor (Resident −200, Steward −600, Elder −1400; Newcomer clears the grant). This widens/narrows their credit limit only — their balance is never touched.">
+                                        ${!isSystemAccount && !isPruned ? `<select class="tier-select" onclick="event.stopPropagation();" onchange="setMemberTier('${pubkey}', this.value)" title="Badge: recognition only, it gives no credit. Newcomer takes back a badge you gave.">
                                             <option value="Newcomer" ${badgeTier==='Newcomer'?'selected':''}>🥚 Newcomer</option>
                                             <option value="Resident" ${badgeTier==='Resident'?'selected':''}>🏠 Resident</option>
                                             <option value="Steward" ${badgeTier==='Steward'?'selected':''}>🏛️ Steward</option>
                                             <option value="Elder" ${badgeTier==='Elder'?'selected':''}>⛰️ Elder</option>
                                         </select>` : ''}
-                                        ${!isSystemAccount && !isPruned ? (canV
-                                            ? `<button class="btn btn-sm" style="background:#10b981;color:#fff;border-color:#10b981;" onclick="event.preventDefault(); adminAction('/users/${pubkey}/voucher', {grant:false})" title="Revoke the vouch capability — this member can no longer hand the welcome floor to newcomers. Mints/moves no beans.">🤝 Voucher ✓</button>`
-                                            : `<button class="btn btn-sm btn-outline" style="border-color:#10b981;color:#34d399;" onclick="event.preventDefault(); adminAction('/users/${pubkey}/voucher', {grant:true})" title="Grant the vouch capability so this trusted member can verify (vouch for) newcomers, handing them the welcome floor. Mints/moves no beans.">🤝 Grant vouch</button>`) : ''}
                                         ${!isSystemAccount && !isPruned ? `<button class="btn btn-sm btn-danger" onclick="event.preventDefault(); adminAction('/users/${pubkey}/prune')">Prune User</button>` : ''}
                                         ${!isSystemAccount && children.length > 0 ? `<button class="btn btn-sm btn-danger" onclick="event.preventDefault(); adminAction('/branches/${pubkey}/prune')">Prune Branch</button>` : ''}
                                         ${!isPruned ? `<button class="btn btn-sm btn-primary" style="background:#2563eb;color:#fff;border-color:#2563eb;" onclick="event.preventDefault(); promptWarning('${pubkey}')">✉️ Message</button>` : ''}
@@ -2648,8 +2631,6 @@
                 const type = el.dataset.count;
                 const count = type === 'reported'
                     ? Object.keys(reportsByMember).length
-                    : type === 'voucher'
-                    ? members.filter(m => m.canVouch).length
                     : membersByFlag[type]?.size || 0;
                 el.textContent = count > 0 ? count : '';
             });
@@ -4462,7 +4443,7 @@
                     let unclaimed = false;
                     try { unclaimed = (await (await fetch(`${API}/claim`)).json()).unclaimed === true; } catch { /* asked again on reload */ }
                     showStatus('login-status', unclaimed
-                        ? 'This community has no owner yet, and this server has no admin password. Claim it with its one-time claim code: run "beanpool claim" on the server, then scan its QR code with your phone, or in the BeanPool app open Find a community, type the address of this server in the search box and tap Claim ‹name›.'
+                        ? 'This community has no owner yet, and this server has no admin password. Claim it with its one-time claim code: run "beanpool claim" on the server, then scan its QR code with your phone, or open BeanPool on your phone, tap "More ways in ›" on its first screen, then "Claim a server you installed" (with an account already on the phone: the bean at the top, then "Set up a new community server").'
                         : 'This server has no admin password. Owners and admins sign in with the BeanPool app.', 'warning');
                 }
             } catch (err) {

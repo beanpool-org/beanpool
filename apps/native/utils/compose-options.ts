@@ -7,17 +7,20 @@
  * here, free of React Native imports, so vitest can hold both screens to the same four options.
  */
 
-import { t, word, type WordKey } from '@beanpool/core';
+import { KNOWLEDGE_EMOJI, KNOWLEDGE_NAMES, POST_TYPE_LINES, t, word, type WordKey } from '@beanpool/core';
 
-export type ComposePostType = 'offer' | 'need' | 'poll' | 'event';
+/** `knowledge`: Local knowledge (slice K4), offered only where Learn is on ({@link composeOptions}). */
+export type ComposePostType = 'offer' | 'need' | 'poll' | 'event' | 'knowledge';
 
 /**
  * Which form a choice opens:
  * - `offer-need-form` — the New Post sheet (app/new-listing.tsx), with the type preselected
  * - `poll-modal` — NewPollModal
  * - `event-modal` — NewEventModal
+ * - `knowledge-screen` — Learn's form, a stack screen (app/learn/new.tsx), so each host pushes it in one line and the map's +
+ *   needs no edit (DESIGN-local-knowledge-amend-fable.md §3.3, row 39)
  */
-export type ComposeTarget = 'offer-need-form' | 'poll-modal' | 'event-modal';
+export type ComposeTarget = 'offer-need-form' | 'poll-modal' | 'event-modal' | 'knowledge-screen';
 
 /** The words are word() keys: the chooser shows them through t(), in the member's language. */
 export interface ComposeOption {
@@ -28,38 +31,54 @@ export interface ComposeOption {
 }
 
 /**
- * All four choices, in the order they are shown. The wording is the Market tab's, kept verbatim so the two
- * entry points read identically — a member who learns the list on one tab recognises it on the other.
+ * All four choices, in the order they are shown. The line under each is core's (POST_TYPE_LINES), the same one the web's
+ * and the new-listing form's toggles show, so every place a member picks a kind says the same thing.
  */
 export const NEW_POST_TYPES: readonly ComposeOption[] = [
     {
         id: 'offer',
         emoji: '📦',
         title: word('Offer'),
-        description: word('List goods, skills, food, or tools on the map'),
+        description: POST_TYPE_LINES.offer,
     },
     {
         id: 'need',
         emoji: '❤️',
         title: word('Need'),
-        description: word('Ask your neighbours for something you need'),
+        description: POST_TYPE_LINES.need,
     },
     {
         id: 'poll',
         emoji: '🗳️',
         title: word('Community Poll'),
-        description: word('Ask a question with 2–4 options in the feed'),
+        description: POST_TYPE_LINES.poll,
     },
     {
         id: 'event',
         // Not 📅: Android draws that emoji with a date printed on it ("JUL 17"), which reads as the event's.
         emoji: '👥',
         title: word('Event'),
-        description: word('A gathering with a time and a place'),
+        description: POST_TYPE_LINES.event,
     },
 ] as const;
 
-/** "Offer: List goods, skills, food, or tools on the map" — the row's screen-reader label. */
+/**
+ * The chooser's fifth row, 📖 Local knowledge (DESIGN-local-knowledge-fable.md §3.3, unchanged words): only where Learn is on
+ * for this reader, never on a community without it, so a choice never opens a form the node refuses.
+ */
+export const KNOWLEDGE_COMPOSE_OPTION: ComposeOption = {
+    id: 'knowledge',
+    emoji: KNOWLEDGE_EMOJI,
+    title: KNOWLEDGE_NAMES.kind,
+    description: POST_TYPE_LINES.knowledge,
+};
+
+/** What the chooser offers: the four kinds, and Local knowledge after them where Learn is live here. */
+export function composeOptions(opts: { learn: boolean }): readonly ComposeOption[] {
+    return opts.learn ? [...NEW_POST_TYPES, KNOWLEDGE_COMPOSE_OPTION] : NEW_POST_TYPES;
+}
+
+/** "Offer: Something you'll give or do for others" — the row's screen-reader label. */
 export function composeOptionA11yLabel(option: ComposeOption): string {
     return t('{title}: {description}', { title: t(option.title), description: t(option.description) });
 }
@@ -67,6 +86,7 @@ export function composeOptionA11yLabel(option: ComposeOption): string {
 export function composeTargetFor(type: ComposePostType): ComposeTarget {
     if (type === 'poll') return 'poll-modal';
     if (type === 'event') return 'event-modal';
+    if (type === 'knowledge') return 'knowledge-screen';
     return 'offer-need-form';
 }
 
@@ -76,7 +96,8 @@ export function composeTargetFor(type: ComposePostType): ComposeTarget {
  * decision, 2026-09-18), so it is offered on the map too but never inherits one.
  */
 export function composeCarriesPin(type: ComposePostType): boolean {
-    return type !== 'poll';
+    // Local knowledge has no place on the map, ever: a place is written in words (§2.6).
+    return type !== 'poll' && type !== 'knowledge';
 }
 
 /**

@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<!-- Generated from packages/beanpool-guide/content by packages/beanpool-guide/scripts/build.mjs. Do not edit by hand. -->
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Selling more than one — BeanPool members' guide</title>
+    <meta name="description" content="Price an Offer for each one, say how many you have, and add a price for all of them. How a buyer chooses a number, and how the count moves as deals start, finish and are cancelled.">
+    <link rel="canonical" href="https://beanpool.org/guide/selling-more-than-one">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="BeanPool">
+    <meta property="og:title" content="Selling more than one — BeanPool members' guide">
+    <meta property="og:description" content="Price an Offer for each one, say how many you have, and add a price for all of them. How a buyer chooses a number, and how the count moves as deals start, finish and are cancelled.">
+    <meta property="og:url" content="https://beanpool.org/guide/selling-more-than-one">
+    <meta property="og:image" content="https://beanpool.org/og-image.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="The BeanPool bean logo beside the words BeanPool and Exchange for Communities, Not Commercial Banks">
+    <meta property="og:locale" content="en_AU">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="icon" type="image/png" href="../favicon.png">
+    <link rel="stylesheet" href="../fonts/fonts.css">
+    <link rel="stylesheet" href="../style.css?v=2.5">
+    <style>
+        /* Width only: .legal-content's top margin is what clears the fixed navbar. */
+        .guide { max-width: 760px; }
+        .guide .kicker { color: var(--text-muted); font-size: 0.85rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 0.4rem; }
+        .guide .lede { font-size: 1.1rem; color: var(--text-secondary); margin-bottom: 1.5rem; }
+        .guide h3 { font-family: var(--font-header); color: var(--text-primary); font-size: 1.1rem; margin: 1.4rem 0 0.5rem; }
+        .guide strong { color: var(--text-primary); }
+        .guide .guide-list { list-style: none; padding: 0; margin: 1.5rem 0 0; }
+        .guide .guide-list li { margin: 0 0 0.75rem; }
+        .guide .guide-list a { display: block; padding: 1rem 1.15rem; border: 1px solid var(--border); border-radius: 12px; text-decoration: none; }
+        .guide .guide-list a span { display: block; color: var(--text-secondary); font-size: 0.95rem; margin-top: 0.2rem; }
+        .guide .guide-toc { border: 1px solid var(--border); border-radius: 12px; padding: 0.9rem 1.15rem; margin: 1rem 0 0.5rem; }
+        .guide .guide-toc h2 { margin: 0 0 0.4rem; font-size: 1rem; }
+        .guide .guide-toc ul { margin: 0; padding-left: 1.1rem; }
+        .guide .guide-toc a { display: inline-block; padding: 0.7rem 0; min-height: 48px; box-sizing: border-box; }
+        .guide h2[id], .guide h3[id] { scroll-margin-top: 110px; }
+        .guide .guide-manual, .guide .guide-related { margin-top: 2.5rem; }
+        .guide .guide-foot { margin-top: 2.5rem; padding-top: 1.25rem; border-top: 1px solid var(--border); color: var(--text-muted); font-size: 0.95rem; }
+        .guide-nav .nav-links { gap: 1.25rem; }
+        /* The site hides nav links on phones (the home page has a menu instead); these stay, as 48px targets. */
+        @media (max-width: 768px) { .guide-nav .nav-links a { display: inline-flex !important; align-items: center; min-height: 48px; } }
+        @media (max-width: 480px) {
+            .guide { margin-left: 16px; margin-right: 16px; padding: 1.5rem 1.1rem; }
+            .guide-nav .logo span { display: none; }
+            /* Three links don't fit beside the logo at 320px with large text; the bean logo already goes home. */
+            .guide-nav .nav-inner { padding-left: 16px; padding-right: 16px; }
+            .guide-nav .nav-links a.guide-nav-home { display: none !important; }
+        }
+    </style>
+</head>
+<body>
+    <nav id="navbar" class="guide-nav">
+        <div class="nav-inner">
+            <a href="../index.html" class="logo"><img src="../bean.png" alt="BeanPool" style="width: 44px; height: 44px; object-fit: contain; vertical-align: middle; margin-right: 0.2rem;" /> <span>BeanPool</span></a>
+            <div class="nav-links">
+                <a href="index.html">Members' guide</a>
+                <a href="../help.html">Help</a>
+                <a href="../index.html" class="guide-nav-home">Home</a>
+            </div>
+        </div>
+    </nav>
+
+    <main class="legal-content glass-panel guide">
+        <p class="kicker"><a href="index.html">Members' guide</a> · <a href="index.html#market">Market</a></p>
+        <h1>Selling more than one</h1>
+        <p class="lede">Price an Offer for each one, say how many you have, and add a price for all of them. How a buyer chooses a number, and how the count moves as deals start, finish and are cancelled.</p>
+        <h2>When to use it</h2>
+        <p>A post has one price for one deal. For a batch of the same thing, such as 20 solar panels, jars of honey or tomato seedlings, price the Offer <strong>Each</strong>. It holds three things:</p>
+        <ul>
+            <li>the <strong>price for one</strong>,</li>
+            <li><strong>how many you have</strong>, and</li>
+            <li>if you want, a <strong>price for all of them</strong>.</li>
+        </ul>
+        <p>The examples on this page are a seller, Rob, with 20 solar panels at 300 Beans each, or all 20 for 5,500 Beans.</p>
+        <p>A buyer then chooses how many to take up. A post with one price works exactly as before. <strong>Each</strong> is for Offers only: a Need, a thing you lend, and a weekly or monthly post cannot be priced <strong>Each</strong>.</p>
+        <h2>Posting it</h2>
+        <p>Start a post as usual (see &quot;Posting an Offer or a Need&quot;), choose <strong>Offer</strong>, and choose <strong>Each</strong> as the unit, right after <strong>Total</strong>. Three boxes appear:</p>
+        <ul>
+            <li><strong>PRICE FOR ONE:</strong> what one costs. Tap <strong>FREE</strong> (in the web app, type 0) to give them away.</li>
+            <li><strong>HOW MANY DO YOU HAVE?</strong> A whole number from 1 to 9,999.</li>
+            <li><strong>OR ALL OF THEM FOR (OPTIONAL):</strong> one price for every item together. Leave it empty to sell them one by one only.</li>
+        </ul>
+        <p>A line under the last box tells you where you stand:</p>
+        <ul>
+            <li>Empty: <strong>Leave this empty to sell them one by one only.</strong></li>
+            <li>A good price, less than one by one or the same: <strong>All 20 for 5,500 Beans. One by one they come to 6,000.</strong></li>
+            <li>More than buying them one by one: <strong>One by one, 20 come to 6,000 Beans. A price for all of them can't be more than that.</strong> The post is refused until you lower it.</li>
+        </ul>
+        <p>Under the price, the app shows what you receive after the 1.5% market fee, for one and for all: <strong>1.5% goes to the community. You receive 295.50 Beans for each one, or 5,417.50 Beans for all of them.</strong> A free post has no price for all of them, and a price for all of them is for 2 or more items.</p>
+        <p>If you had already typed the whole price as the <strong>Total</strong> and then choose <strong>Each</strong>, that figure moves to the box for all of them, and the box for one is left empty for you to fill in.</p>
+        <p>The rest of the form is as for any Offer: at least one photo, tags, a place and who can see it. <strong>Repeatable</strong> is not offered on an Offer priced <strong>Each</strong>: the count takes its place, and the post closes when everything is sold.</p>
+        <h2>What buyers see</h2>
+        <p>On a card, the line reads <strong>300 Beans each · 20 left · or all for 5,500</strong>. On a small card, the price sits at the end of the row as <strong>300 🫘 each</strong>, with <strong>20 left · or all for 5,500 🫘</strong> under the title, and a tile shows <strong>20 LEFT</strong>. A free one reads <strong>Free</strong> with <strong>20 left</strong> under it. On the post itself, the price box shows the price for one, how many are left, and <strong>or all 20 for 5,500 Beans</strong>.</p>
+        <p>The price for all of them is for exactly that many. It shows only while every one is still there:</p>
+        <ul>
+            <li>The moment someone takes one on its own, it stops showing, and the post reads <strong>19 left</strong>. A price for all 20 does not fit 19.</li>
+            <li>If that deal is cancelled, the 20 are back and the price for all of them shows again.</li>
+            <li>If some are sold for good, open <strong>Edit Post</strong> and set a new price for what is left.</li>
+        </ul>
+        <p>When none are left but a deal is still under way, the post says <strong>All taken for now</strong>. If that deal is cancelled, they come back. When none are left and every deal is finished, the post closes as <strong>Sold out</strong>, like any Offer that sells.</p>
+        <h2>Taking some up</h2>
+        <p>Open the Offer and tap <strong>🤝 Accept Offer</strong>. A box asks <strong>How many would you like?</strong></p>
+        <ul>
+            <li><strong>Choose how many:</strong> use <strong>−</strong> and <strong>+</strong>, or type the number. It is a whole number from 1 to what is left, and the box shows the price for one and how many are left.</li>
+            <li><strong>All 20 for 5,500 Beans:</strong> shown only while the price for all of them is on offer, with how much less it is than one by one (nothing more when it is the same price). Stepping up to all 20 picks this choice for you, so nobody pays 6,000 where 5,500 is offered.</li>
+        </ul>
+        <p>Under the choices, the box shows what you will pay and what happens to it: <strong>3 × 300 = 900 Beans</strong>, then <strong>900 Beans go into trust now. Rob receives 886.50 when you release them (1.5% goes to the community).</strong> For all of them: <strong>All 20 for 5,500 Beans</strong>, and <strong>5,500 Beans go into trust now. Rob receives 5,417.50 when you release them (1.5% goes to the community).</strong></p>
+        <p>Tap <strong>Confirm</strong>. Exactly the Beans shown are held in trust, and in the same step those items leave the count, so nobody else can take them. There is no waiting for the seller to say yes, and no way to ask first and agree later. As with any Offer, you can have one deal at a time on the same post.</p>
+        <p>If something changed while you were looking, the box says so and shows the post as it is now. Nothing is ever held at an amount you did not see. You may read:</p>
+        <ul>
+            <li><strong>Only 2 left now. Choose 2 or fewer.</strong></li>
+            <li><strong>They have all been taken up.</strong></li>
+            <li><strong>One has just been taken, so the price for all of them is off. You can still take what is left one by one.</strong></li>
+            <li><strong>The price changed while you were looking. Check it and try again.</strong></li>
+            <li><strong>Choose a whole number, 1 or more.</strong></li>
+        </ul>
+        <h2>The deal, on both sides</h2>
+        <p>The buyer's post reads <strong>✅ You took up 3 on 11 Nov · 900 Beans held in trust</strong> (for all of them, <strong>✅ You took up all 20 on 11 Nov · 5,500 Beans held in trust</strong>). The seller is told: <strong>Dana took 3 of &quot;Solar Panels&quot;. 900 Beans are held in trust.</strong></p>
+        <p>The seller's post reads <strong>17 left · 3 held for buyers</strong>, and under <strong>Deals under way</strong> each deal is a row: <strong>Dana · 3 for 900 Beans held · since 11 Nov</strong>, or <strong>Dana · all 20 for 5,500 Beans held · since 11 Nov</strong>. In <strong>Your deals</strong> and in the chat, the deal's title is <strong>3 × Solar Panels</strong>, or <strong>All 20 × Solar Panels</strong>.</p>
+        <p>The rest is as in &quot;A deal, step by step&quot;. Do the job or hand over the thing, and the buyer taps <strong>Release Beans</strong> when it is done. A deal for a number of items pays what was held: there is no box for how many you got. If fewer changed hands, either of you cancels the deal and the buyer takes up the right number again. The 1.5% market fee is taken once, from the whole deal, and goes to your community's Commons.</p>
+        <h2>How the count moves</h2>
+        <p>The count is never money, and never changes a balance. It moves with the deals:</p>
+        <ul>
+            <li><strong>A buyer's Beans go into trust:</strong> the count drops by what they took.</li>
+            <li><strong>A deal is cancelled, by either of you:</strong> those items come back. A post that was paused stays paused.</li>
+            <li><strong>A deal is released:</strong> they are sold, and stay out of the count.</li>
+            <li><strong>An admin settles a deal that went wrong</strong> (see &quot;When a deal goes wrong&quot;): a refund puts the items back; a release, or a split, counts them as sold.</li>
+        </ul>
+        <h2>Changing it</h2>
+        <p>Open your post and tap <strong>Edit Post</strong>. You see the same boxes, and the count reads <strong>HOW MANY DO YOU HAVE LEFT?</strong> When buyers are holding some, a line says so: <strong>3 are held for buyers now. They are not counted here.</strong> Type how many you have left apart from those.</p>
+        <ul>
+            <li>You can change the count and the price for all of them while deals are under way. They are your stock, and each deal keeps the figures it was made at.</li>
+            <li>You cannot change the price for one while a deal is under way, as for any Offer. Decline or cancel the deal first.</li>
+            <li>A price for all of them is for one number, the count you saved it with. If buyers have taken some since, so it no longer fits, its box opens empty with a line such as <strong>Your price for all of them was for 20. There are 17 left, so it is not showing. Set a price for the 17 left, or leave this empty.</strong> Leave it empty and it comes back by itself if those deals are cancelled. A price you set now is for the count you save with it.</li>
+            <li>If a buyer takes some while you are editing, saving stops with <strong>Someone took some while you were editing. There are 17 left now. Check the number and save again.</strong> Nothing of that save was kept.</li>
+            <li>A count of 0 is refused: <strong>To stop selling, pause or remove the listing.</strong> You can use <strong>Pause Offer</strong> as for any Offer.</li>
+            <li>You cannot delete a post while one of its deals is held. The app says so; complete or cancel the deal first.</li>
+        </ul>
+        <h2>On the global community</h2>
+        <p>A copy of an Each post on the global community shows the price for one only, such as <strong>300 Beans each in Byron</strong>. It shows no count and no price for all of them, because those change by the hour at home. Nobody can take it up there, as with any copy. To buy, someone asks to join your community.</p>
+        <h2 class="guide-related">Related</h2>
+        <ul class="guide-list">
+            <li><a href="posting.html"><strong>Posting an Offer or a Need</strong><span>Put up something you'll give or do for others, or something you are looking for.</span></a></li>
+            <li><a href="a-deal-step-by-step.html"><strong>A deal, step by step</strong><span>From asking to getting paid, for an Offer and for a Need, and leaving a review.</span></a></li>
+            <li><a href="my-deals.html"><strong>Your deals</strong><span>One place for every trade you are in, every post you have up, and your past trades.</span></a></li>
+            <li><a href="when-a-deal-goes-wrong.html"><strong>When a deal goes wrong</strong><span>Cancelling a deal, and what happens when you cannot agree.</span></a></li>
+            <li><a href="browsing-the-market.html"><strong>Browsing the market</strong><span>Find Offers and Needs with search, filters and distance.</span></a></li>
+        </ul>
+        <p class="guide-foot">The same guide is in the BeanPool app, and works there without a connection: open Settings, then "Help &amp; how it works" under BeanPool. Every other rule, guide and manual is in the <a href="../help.html">Help Centre</a>. Guide version 168.</p>
+    </main>
+</body>
+</html>

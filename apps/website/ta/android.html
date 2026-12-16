@@ -23,6 +23,7 @@
         /* The key, the command and the file's digest: wrapped anywhere at 320 px, and left to right on every page */
         .rules-content .apk-code { display: block; padding: 0.75rem 1rem; border-radius: var(--radius-sm); background: var(--code-bg); border: 1px solid var(--border); font-family: 'SF Mono', 'Fira Code', 'Courier New', monospace; font-size: 0.88rem; line-height: 1.6; color: var(--accent-ink); overflow-wrap: anywhere; text-align: left; }
     </style>
+    <link rel="canonical" href="https://beanpool.org/ta/android">
     <link rel="alternate" hreflang="en" href="https://beanpool.org/android">
     <link rel="alternate" hreflang="es" href="https://beanpool.org/es/android">
     <link rel="alternate" hreflang="pt" href="https://beanpool.org/pt/android">
@@ -49,6 +50,17 @@
     <link rel="alternate" hreflang="ja" href="https://beanpool.org/ja/android">
     <link rel="alternate" hreflang="ko" href="https://beanpool.org/ko/android">
     <link rel="alternate" hreflang="x-default" href="https://beanpool.org/android">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="BeanPool">
+    <meta property="og:title" content="Android-க்கான BeanPool — நேரடிப் பதிவிறக்கம்">
+    <meta property="og:description" content="Google Play இல்லாமல் Android-க்கான BeanPool-ஐப் பதிவிறக்குங்கள்: அதே செயலி, அதே சாவியால் கையொப்பமிடப்பட்டது. தற்போதைய பதிப்பு, அதை எப்படி நிறுவுவது, அது எங்களுடையது என்று எப்படிச் சரிபார்ப்பது.">
+    <meta property="og:url" content="https://beanpool.org/ta/android">
+    <meta property="og:image" content="https://beanpool.org/og-image.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="The BeanPool bean logo beside the words BeanPool and Exchange for Communities, Not Commercial Banks">
+    <meta property="og:locale" content="ta_IN">
+    <meta name="twitter:card" content="summary_large_image">
 </head>
 <body>
     <!-- Navigation Bar -->
@@ -153,13 +165,14 @@
     </nav>
 
     <section class="legal-content glass-panel rules-content">
+    <div class="website-machine-banner"><p>இயந்திர மொழிபெயர்ப்பு. <a href="../android.html">ஆங்கில மூலத்தைப் படிக்கவும் →</a></p></div>
         <h1>Android-க்கான BeanPool, பதிவிறக்கமாக</h1>
         <p class="lede">Google Play இல்லாத Android தொலைபேசிகளுக்கு, அல்லது Google Play-ஐ அடைவது கடினமான இடங்களுக்கு. பெரும்பாலானோர் <a href="https://play.google.com/store/apps/details?id=org.beanpool.pillar&amp;hl=ta" target="_blank" rel="noopener">Google Play</a>-ஐப் பயன்படுத்த வேண்டும்.</p>
         <p class="callout"><strong>இது Google Play-இல் உள்ள அதே செயலி, அதே சாவியால் கையொப்பமிடப்பட்டது.</strong> உங்கள் தொலைபேசியில் ஏற்கனவே உள்ள BeanPool மேல் இது நிறுவப்படும், அது Google Play-இலிருந்து வந்தாலும் இங்கிருந்து வந்தாலும், உங்கள் கணக்கு அப்படியே இருக்கும்.</p>
 
         <h2 id="download">பதிவிறக்கம்</h2>
-        <p class="apk-download"><a class="btn btn-primary" id="apk-download" data-apk="url" href="https://github.com/beanpool-org/beanpool/releases/download/android-v1.2.84/BeanPool-1.2.84-306.apk"><span class="apk-label">BeanPool <span data-apk="version">1.2.84</span> APK பதிவிறக்கு</span></a></p>
-        <p>பதிப்பு <span data-apk="version">1.2.84</span>, <span data-apk="mb">160</span> MB APK கோப்பு: முடிந்தால் Wi-Fi பயன்படுத்துங்கள். இது <a href="https://github.com/beanpool-org/beanpool/releases" target="_blank" rel="noopener">GitHub</a>-இல் உள்ள BeanPool வெளியீடுகளிலிருந்து வருகிறது.</p>
+        <p class="apk-download"><a class="btn btn-primary" id="apk-download" data-apk="url" href="https://github.com/beanpool-org/beanpool/releases/download/android-v1.3.3/BeanPool-1.3.3-327.apk"><span class="apk-label">BeanPool <span data-apk="version">1.3.3</span> APK பதிவிறக்கு</span></a></p>
+        <p>பதிப்பு <span data-apk="version">1.3.3</span>, <span data-apk="mb">166</span> MB APK கோப்பு: முடிந்தால் Wi-Fi பயன்படுத்துங்கள். இது <a href="https://github.com/beanpool-org/beanpool/releases" target="_blank" rel="noopener">GitHub</a>-இல் உள்ள BeanPool வெளியீடுகளிலிருந்து வருகிறது.</p>
 
         <h2 id="install">நிறுவுதல்</h2>
         <ol>
@@ -167,7 +180,7 @@
             <li>முதல் முறை, உங்கள் உலாவி செயலிகளை நிறுவ அனுமதிக்கும்படி Android கேட்கும். திறக்கும் அமைப்புகளில் அனுமதித்து, பின்னர் திரும்புங்கள்.</li>
             <li>நிறுவலை உறுதிசெய்யுங்கள். BeanPool ஏற்கனவே உங்கள் தொலைபேசியில் இருந்தால், Android அதைப் புதுப்பிப்பு என்று அழைக்கும். பிறகு BeanPool-ஐத் திறங்கள்.</li>
         </ol>
-        <p id="not-installed">உங்கள் தொலைபேசியில் உள்ள செயலியுடன் முரண்படுவதால் செயலி நிறுவப்படவில்லை என்று Android சொன்னால், உங்கள் BeanPool-இன் பதிப்பைப் பாருங்கள்: தொலைபேசியின் அமைப்புகளில், ஆப்ஸ் என்பதில், பிறகு BeanPool. பதிப்பு <span data-apk="version">1.2.84</span> அல்லது அதைவிடப் புதியதுக்கு இங்கிருந்து எதுவும் தேவையில்லை: அதையே வைத்திருங்கள். அதைவிடப் பழையது வேறொரு சாவியால் கையொப்பமிடப்பட்டது, உதாரணமாக ஒரு சோதனைப் பிரதி. அப்படியானால், உங்கள் 12 சொற்களை எழுதி வையுங்கள் (<a href="#words">கீழே</a> பாருங்கள்), BeanPool-ஐ நீக்குங்கள், இந்தக் கோப்பை நிறுவுங்கள். BeanPool-ஐத் திறந்து, <strong>ஏற்கெனவே உறுப்பினரா? கணக்கை மீட்டெடுங்கள்</strong> என்பதையும், பிறகு <strong>12 சொற்கள் மூலம் மீட்டெடு</strong> என்பதையும் தட்டுங்கள்.</p>
+        <p id="not-installed">உங்கள் தொலைபேசியில் உள்ள செயலியுடன் முரண்படுவதால் செயலி நிறுவப்படவில்லை என்று Android சொன்னால், உங்கள் BeanPool-இன் பதிப்பைப் பாருங்கள்: தொலைபேசியின் அமைப்புகளில், ஆப்ஸ் என்பதில், பிறகு BeanPool. பதிப்பு <span data-apk="version">1.3.3</span> அல்லது அதைவிடப் புதியதுக்கு இங்கிருந்து எதுவும் தேவையில்லை: அதையே வைத்திருங்கள். அதைவிடப் பழையது வேறொரு சாவியால் கையொப்பமிடப்பட்டது, உதாரணமாக ஒரு சோதனைப் பிரதி. அப்படியானால், உங்கள் 12 சொற்களை எழுதி வையுங்கள் (<a href="#words">கீழே</a> பாருங்கள்), BeanPool-ஐ நீக்குங்கள், இந்தக் கோப்பை நிறுவுங்கள். BeanPool-ஐத் திறந்து, <strong>நான் முன்பு BeanPool பயன்படுத்தியிருக்கிறேன்</strong> என்பதையும், பிறகு <strong>12 சொற்கள் மூலம் மீட்டெடு</strong> என்பதையும் தட்டுங்கள்.</p>
 
         <h2 id="updates">புதுப்பிப்புகள்</h2>
         <p>இங்கிருந்து பதிவிறக்கிய செயலி தானாகப் புதுப்பிக்காது. புதிய பதிப்பு வந்ததும் BeanPool உங்களுக்குச் சொல்லும்: இந்தப் பக்கத்துக்குத் திரும்பி வந்து, அதைப் பதிவிறக்கி, உங்களிடம் உள்ளதன் மேல் நிறுவுங்கள். உங்கள் கணக்கும் செயலியில் உள்ள அனைத்தும் அப்படியே இருக்கும்.</p>
@@ -179,12 +192,12 @@
         <p>இந்தக் கோப்பு Google Play-இல் உள்ள BeanPool-இன் அதே சாவியால் கையொப்பமிடப்பட்டது. அதன் சான்றிதழின் SHA-256 கைரேகை:</p>
         <p><code class="apk-code" id="apk-key" dir="ltr">46:<wbr>AA:<wbr>D0:<wbr>CB:<wbr>A8:<wbr>9D:<wbr>1F:<wbr>E7:<wbr>EF:<wbr>F0:<wbr>60:<wbr>99:<wbr>77:<wbr>CE:<wbr>06:<wbr>5D:<wbr>85:<wbr>DD:<wbr>7E:<wbr>AC:<wbr>13:<wbr>57:<wbr>D4:<wbr>48:<wbr>97:<wbr>EC:<wbr>70:<wbr>AF:<wbr>B2:<wbr>02:<wbr>6C:<wbr>81</code></p>
         <p>Android-இன் build கருவிகள் உள்ள கணினியில் இதை இயக்குங்கள்:</p>
-        <p><code class="apk-code" id="apk-command" dir="ltr">apksigner verify --print-certs <span data-apk="file">BeanPool-1.2.84-306.apk</span></code></p>
+        <p><code class="apk-code" id="apk-command" dir="ltr">apksigner verify --print-certs <span data-apk="file">BeanPool-1.3.3-327.apk</span></code></p>
         <p>apksigner எழுதும் விதத்தில், அதே கைரேகையை இது காட்ட வேண்டும்:</p>
         <p><code class="apk-code" id="apk-digest" dir="ltr">Signer #1 certificate SHA-256 digest: 46aad0cba89d1fe7eff0609977ce065d85dd7eac1357d44897ec70afb2026c81</code></p>
         <p>அதே சாவியால் கையொப்பமிடப்பட்ட புதுப்பிப்பை மட்டுமே Android நிறுவும், எனவே வேறு எந்தச் சாவியால் கையொப்பமிட்ட கோப்பும் உங்கள் BeanPool-ஐ மாற்ற முடியாது.</p>
         <p>கோப்பின் சொந்த SHA-256:</p>
-        <p><code class="apk-code" id="apk-file-sha256" dir="ltr" data-apk="sha256">76dc8a47e74fc8e0f531d678a35a5b94da5c73ec6e3325c0ce395a614fea9f72</code></p>
+        <p><code class="apk-code" id="apk-file-sha256" dir="ltr" data-apk="sha256">4485abe6c5eafcc67050023be5551b17d28ad8aacabb70bbce663ec18dbd051c</code></p>
 
         <h2 id="other-ways">BeanPool-ஐப் பெற மற்ற வழிகள்</h2>
         <ul>

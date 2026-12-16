@@ -46,8 +46,8 @@
         "sourceHash": "460b3a7da007b7af"
       },
       "summary": {
-        "text": "Messages, groupes et leurs discussions, contacts et amis, échanges d'événements, mise en sourdine, mentions et changement de clé.",
-        "sourceHash": "e680a96492c72e47"
+        "text": "Messages, messages vocaux, le forum, groupes et leurs discussions, contacts et amis, vos contacts privés, personnes d'autres communautés, échanges d'événements, mise en sourdine, mentions et changement de clé.",
+        "sourceHash": "b65b2bfc90637c9f"
       }
     },
     "pulse": {
@@ -56,8 +56,8 @@
         "sourceHash": "f7a403c6cdf31e72"
       },
       "summary": {
-        "text": "Ce que partagent vos voisins, les vidéos Découvrir et l'ajout de vos propres canaux.",
-        "sourceHash": "9ab06ad52ef86462"
+        "text": "Ce que partagent vos voisins, les vidéos Comment ça marche et l'ajout de vos propres canaux.",
+        "sourceHash": "29429fdc78b1185c"
       }
     },
     "commons": {
@@ -66,8 +66,8 @@
         "sourceHash": "6aa9f1a43424d37b"
       },
       "summary": {
-        "text": "Décisions et votes, les haricots partagés, vos groupes, entreprises et gestionnaires. Les sondages et événements sont ici aussi ; retrouvez-les sur le Marché.",
-        "sourceHash": "bd9454f4374e35ae"
+        "text": "Décisions et votes, les haricots partagés, vos groupes, entreprises et gestionnaires, et les Savoirs locaux dans Découvrir. Les sondages et événements sont ici aussi ; retrouvez-les sur le Marché.",
+        "sourceHash": "a3c8efef442da129"
       }
     },
     "ledger": {
@@ -430,8 +430,8 @@
         "sourceHash": "79c7dc48aa148094"
       },
       "summary": {
-        "text": "Pourquoi les messages cessent d'arriver, comment vérifier le code de clé avec la personne et quand reprendre.",
-        "sourceHash": "c7a3e58ca019f963"
+        "text": "Ce que signifie la ligne grise sur une clé modifiée, comment vérifier un code de clé avec la personne et à quoi sert Marquer comme vérifié.",
+        "sourceHash": "d59b33d9c938fae5"
       }
     },
     "the-pulse": {
@@ -450,8 +450,8 @@
     },
     "learn": {
       "title": {
-        "text": "L'espace Découvrir",
-        "sourceHash": "498e66e5947ca0c3"
+        "text": "Vidéos Comment ça marche",
+        "sourceHash": "1f36f957425f7090"
       },
       "summary": {
         "text": "Courtes vidéos sur BeanPool et pages du guide correspondantes.",
@@ -674,8 +674,8 @@
         "sourceHash": "59274c49ac87bb2f"
       },
       "summary": {
-        "text": "Alerter les modérateurs de votre communauté à propos d'une annonce, d'un événement, d'une publication du Pouls, d'un projet ou d'une entreprise.",
-        "sourceHash": "4b773ef8eef237fa"
+        "text": "Alerter les modérateurs de votre communauté à propos d'une annonce, d'un événement, d'une publication du Pouls, d'un projet, d'une entreprise, d'un message dans une discussion ou d'une publication du forum.",
+        "sourceHash": "776b105137480ade"
       }
     },
     "notifications": {
@@ -684,8 +684,8 @@
         "sourceHash": "788011833a5a0f22"
       },
       "summary": {
-        "text": "Choisir les alertes reçues sur votre téléphone et le moment où les événements vous sont rappelés.",
-        "sourceHash": "70c8aa586befc843"
+        "text": "Choisir les alertes reçues sur votre téléphone ou votre navigateur et le moment où les événements vous sont rappelés.",
+        "sourceHash": "c5a783869bd5981b"
       },
       "help": {
         "text": "Choisissez les alertes que vous recevez et le moment où les événements vous sont rappelés.",
@@ -762,6 +762,82 @@
       "help": {
         "text": "Vos Offres sous un seul nom. Nommez-la, dites de quel type elle est, fermez-la pour le moment, ou fermez-la définitivement.",
         "sourceHash": "129a28e32f7e3d56"
+      }
+    },
+    "forum": {
+      "title": {
+        "text": "Le forum",
+        "sourceHash": "b82e3eeaaa246390"
+      },
+      "summary": {
+        "text": "Des sujets avec un titre et des réponses en dessous, rangés en rubriques, pour les membres de votre communauté. Où le trouver, publier, le premier sujet d'une personne nouvelle sur la communauté mondiale, suivre un sujet et qui peut le lire.",
+        "sourceHash": "584d9e9d8e32ba45"
+      },
+      "help": {
+        "text": "Sujets et réponses de votre communauté. Touchez Forum en haut de Chat. Son serveur garde les mots : pas de verrou comme dans une discussion à deux.",
+        "sourceHash": "4c2967ddbdd326d2"
+      }
+    },
+    "voice-messages": {
+      "title": {
+        "text": "Messages vocaux",
+        "sourceHash": "45a7e7b9cb445ce8"
+      },
+      "summary": {
+        "text": "Enregistrez un message au lieu de l'écrire, dans une discussion avec une personne ou dans la discussion verrouillée d'un groupe. Où l'envoyer, l'écouter, combien de temps le serveur le garde et ce qui reste privé.",
+        "sourceHash": "1d56fd61c4d9e5e8"
+      },
+      "help": {
+        "text": "Maintenez le micro pour enregistrer, relâchez pour envoyer. Glissez à gauche pour annuler, vers le haut pour verrouiller. Jusqu'à 3 minutes. Gardé 30 jours.",
+        "sourceHash": "a4c99f83c66ae115"
+      }
+    },
+    "contacts": {
+      "title": {
+        "text": "Vos contacts privés",
+        "sourceHash": "8187a0790a1ec762"
+      },
+      "summary": {
+        "text": "Une liste de contacts que vous seul·e pouvez ouvrir, sur n'importe quel téléphone ou navigateur et dans toutes les communautés dont vous faites partie. Faire venir des personnes, les inviter, et ce que le serveur de votre communauté peut voir ou non.",
+        "sourceHash": "d6797ae4be69456a"
+      },
+      "help": {
+        "text": "Vos contacts privés. Vous seul·e ouvrez la liste. Importez depuis votre téléphone ou un fichier de contacts, ajoutez quelqu'un à la main ou invitez-le.",
+        "sourceHash": "783e4da3badc2f05"
+      }
+    },
+    "other-communities": {
+      "title": {
+        "text": "Personnes d'autres communautés",
+        "sourceHash": "c533e8a22b0abbe0"
+      },
+      "summary": {
+        "text": "Écrire à quelqu'un qui appartient à une autre communauté. Votre carte d'adresse, les interrupteurs qui permettent de vous joindre, trouver quelqu'un par son nom exact, et ce que garde chaque communauté.",
+        "sourceHash": "24c9f4e6e21e24a2"
+      },
+      "help": {
+        "text": "Montrez votre carte d'adresse, ou trouvez quelqu'un par son nom exact s'il a dit oui. Son premier message est une demande : à vous de l'accepter ou non.",
+        "sourceHash": "bd5e7fc4314d034a"
+      }
+    },
+    "bills": {
+      "title": {
+        "text": "Factures",
+        "sourceHash": "245ad028f7d23252"
+      },
+      "summary": {
+        "text": "Demander à quelqu'un de vous payer des haricots pour quelque chose. Une facture ne se paie jamais d'elle-même : l'autre personne choisit de payer ou non. Pour l'instant, une facture peut accompagner une invitation.",
+        "sourceHash": "18291f51ed018672"
+      }
+    },
+    "local-knowledge": {
+      "title": {
+        "text": "Savoirs locaux",
+        "sourceHash": "6157fb64436aa56a"
+      },
+      "summary": {
+        "text": "Découvrir, l'étagère de votre communauté pour ce qui mérite d'être su : trouver une page, en suggérer une, la garder juste et comment un propriétaire ou un administrateur vérifie chacune.",
+        "sourceHash": "dac9ca5ca0ffb474"
       }
     }
   }

@@ -57,13 +57,14 @@ if (fs.existsSync(envPath)) {
 scrubReportEnvironment();
 
 import { ensureGenesis } from './genesis.js';
-import { initAdminPassword, localConfigRestoredNotice } from './config/local-config.js';
+import { localConfigRestoredNotice } from './config/local-config.js';
 import { burnClaimFromShell, initClaimCode } from './claim-code.js';
 import { initTls } from './services/tls.js';
 import { startAcmeScheduler } from './services/acme/schedule.js';
 import { startDnsShim } from './dns-shim.js';
 import { startHttpServer } from './http-server.js';
 import { startHttpsServer } from './https-server.js';
+import { trustInWords } from './client-ip.js';
 import { startP2P } from './p2p.js';
 import { initConnectorManager, connectAll } from './connector-manager.js';
 import { registerHandshakeHandler } from './handshake.js';
@@ -71,9 +72,11 @@ import { registerFederationHandler, federatedReceiptStatus } from './federation-
 import { startListingPull } from './federation-listings.js';
 import { reconcileFederationLinks } from './federation-link.js';
 import { recoverSettlements } from './federation-settlement-exchange.js';
-import { initStateEngine, migrateAdminConversations, getNodeRole, createTreasury, adminBroadcastAnnouncement, startWashTradingRefreshAtBoot } from './state-engine.js';
-import { startRecoverNoticeWatch } from './recover-command.js';
+import { initStateEngine, getNodeRole, createTreasury, adminBroadcastAnnouncement, startWashTradingRefreshAtBoot } from './state-engine.js';
+import { refuseUnopenableDatabase } from './db/db.js';
+import { startRecoverNoticeWatch, RECOVER_ACTOR } from './recover-command.js';
 import { startRestoreNoticeWatch } from './services/restore-points.js';
+import { heldLinesAfterSwap } from './engine/group-guest-home.js';
 import { logger } from './logger.js';
 import { bumpMembersVersion } from './engine/versions.js';
 import { noteTakeoverInputsChanged } from './services/takeover-signal.js';
@@ -85,26 +88,32 @@ import { initBackupPuller, registerSwapRestart } from './services/backup-puller.
 import { startStandbyHealthWatch } from './services/standby-health.js';
 import { recordBoot, startServerAlerts } from './services/alerts.js';
 import { migrateStandbyMainAtBoot, startPairRequestWatch } from './services/standby-main.js';
+import { noteRestoredCopy, startLightsOutRequestWatch } from './services/lights-out.js';
 import { initSnapshotScheduler } from './services/snapshot-scheduler.js';
 import { initOffboxBackups } from './services/offbox-backups.js';
 import { startTakeoverEnvelopeService } from './services/takeover-envelope.js';
 import { resumeTakeoverAtBoot, finishTakeoverAfterBoot, settleTakeoverBeforeDatabaseBoot } from './services/takeover.js';
 import { installRecoverySealAtBoot } from './services/recovery-seal-key.js';
+import { noteUnfindableSignInCopiesAtBoot } from './engine/recovery-find.js';
 import { installPushTokenSealAtBoot } from './services/push-token-seal.js';
 import { installOpenJoinKeyAtBoot } from './services/open-join-key.js';
 import { announceVaultTicketKeysAtBoot } from './services/vault-ticket-keys.js';
 import { removeGithubSignInsAtBoot } from './engine/github-sign-in-removal.js';
 import { startIdentityEpochWatch } from './services/identity-epoch.js';
+import { renumberAddressListAfterSwap, startAddressListWatch } from './services/address-list.js';
 import { startRegistrarNameWatch } from './services/registrar-name-watch.js';
 import { startAddressCheck } from './services/address-check.js';
-import { scheduleDailyPulse } from './daily-pulse.js';
+import { removeDailyPulse } from './engine/daily-pulse-cleanup.js';
 import { initHarvester } from './services/harvester.js';
 import { startImageEvacuation } from './services/image-evacuation.js';
+import { startVoiceExpiry } from './engine/voice-lines.js';
 import { checkImageStoreAtBoot } from './storage/image-store.js';
 import { startOrphanObjectSweep } from './engine/storage-health.js';
 import { initAppStoreVersionChecks } from './app-store-versions.js';
+import { startApkMirror } from './services/apk-mirror.js';
 import { initShutdownRecovery, startFollowedUncleanStop } from './engine/shutdown-recovery.js';
 import { secureDataDirAtBoot } from './boot-file-safety.js';
+import { vouchingAfterRoleChange } from './engine/vouchers.js';
 
 const PORT_HTTP = Number(process.env.PORT_HTTP ?? 8080);
 const PORT_HTTPS = Number(process.env.PORT_HTTPS ?? 8443);
@@ -116,6 +125,10 @@ const PORT_P2P_WS = process.env.PORT_P2P_WS?.trim()
 async function main() {
     console.log('\n🫘  BeanPool Node starting...\n');
 
+    // Step 0.4: the database's gate (db/schema-gate.ts), before any step below can write to it (the logger writes its lines
+    // to system_logs): a file this release may not open is refused in one line, as it was.
+    refuseUnopenableDatabase();
+
     // Step 0.5: the data dir's files before anything reads them: a crash's temp files removed, key files made 0600,
     // local-config.json's last good copy written when it has none (boot-file-safety.ts).
     secureDataDirAtBoot(process.env.BEANPOOL_DATA_DIR || path.join(process.cwd(), 'data'));
@@ -124,9 +137,6 @@ async function main() {
     const genesis = await ensureGenesis();
     console.log(`✅ Community: ${genesis.communityId}`);
     console.log(`   Genesis hash: ${genesis.genesisHash}\n`);
-
-    // Step 2: Admin password (an existing node keeps its own or takes a rotated one; a new install makes none)
-    initAdminPassword();
 
     // Step 2.1: Unclean shutdown detection & SQLite PRAGMA integrity_check
     const shutdownRecovery = initShutdownRecovery();
@@ -156,12 +166,13 @@ async function main() {
     if (restored) {
         logger.security('SYS', `local-config.json was unreadable (${restored.why}): this server started from its last good copy, local-config.json.bak. Check the address and settings.` + (restored.brokenCopy ? ` The broken file is kept as ${restored.brokenCopy}.` : ''));
     }
-    migrateAdminConversations();
     // Step 2.505: which server a standby copies (services/standby-main.ts): a standby from before the pin takes its main
     // server's key from its own record, once, before connectors.json loses its `mirror` links (connector-manager.ts) and
     // before a take-over step reads it. Unpaired otherwise, and loud (standby.unpaired). And `beanpool pair`'s pickup.
     await migrateStandbyMainAtBoot();
     startPairRequestWatch();
+    // `beanpool lights-out on|off|status` on the laptop's shell (services/lights-out.ts): the same 2 s look, every role.
+    startLightsOutRequestWatch();
 
     // Step 2.51: `beanpool recover`, run in this container, leaves a notice in the data dir for each owner it adds: the
     // community is told and the log keeps it, at boot and within 5 s while running (recover-command.ts). Never blocks the boot.
@@ -170,15 +181,24 @@ async function main() {
         log: message => logger.security('AUTH', message),
         changed: () => { bumpMembersVersion(); noteTakeoverInputsChanged('beanpool recover added an owner'); },
         burnClaim: burnClaimFromShell,
+        roleChanged: (pubkey) => vouchingAfterRoleChange(pubkey, RECOVER_ACTOR),
     });
     // Step 2.52: a restore or a roll-back replaced the database before this start, and left a notice: everyone is told,
     // on the database now in place, and the log keeps it (services/restore-points.ts). Never blocks the boot.
     startRestoreNoticeWatch({
         announce: adminBroadcastAnnouncement,
         log: message => logger.security('ADMIN', message),
+        // Lights-out reads it later: this record came from a backup, made then (services/lights-out.ts, §2.1 item 3, §3.5).
+        remember: noteRestoredCopy,
+        // The signed address list's number goes past every one signed before the swap, an address changed or not
+        // (services/address-list.ts, #3232 round 2). Before anything is signed: the list's watch starts at step 7.35.
+        renumber: renumberAddressListAfterSwap,
+        // The lines held for members' devices from groups at other communities came back from the backup's day: they go, as
+        // the hosts' takedowns since then went to the database it replaced (engine/group-guest-home.ts heldLinesAfterSwap, G2).
+        swapped: heldLinesAfterSwap,
     });
     // Step 2.55: a node with no owner gets a one-time claim code in data/claim-code.txt (claim-code.ts). After the database
-    // (it asks whether there is an owner). Never throws: the admin password works as before either way.
+    // (it asks whether there is an owner). Never throws: without a code, `beanpool recover` on the server still adds an owner.
     initClaimCode();
 
     // Step 2.6: Take-over (sealed-keys.md §5.4). BEFORE the node key is loaded (step 7) and before anything else
@@ -201,6 +221,9 @@ async function main() {
     // take-over finished at this boot (2.6) makes this the main server, which needs its key before anything serves.
     // Does nothing when the role did not change; never throws (services/recovery-seal-key.ts).
     installRecoverySealAtBoot({ standby: getNodeRole() === 'backup' });
+    // And the count of sign-in copies not yet findable by sign-in, for a server that became the main one at this boot
+    // (engine/recovery-find.ts). Does nothing when the role did not change.
+    noteUnfindableSignInCopiesAtBoot({ standby: getNodeRole() === 'backup' });
     // And members' push tokens, locked with a key from the same file (services/push-token-seal.ts): the server that took
     // over opens the rows it copied with the key the take-over brought, and removes, with one line, any it can't open.
     // Does nothing when the role did not change.
@@ -212,6 +235,11 @@ async function main() {
     // And GitHub's rows for that role (engine/github-sign-in-removal.ts): a standby that became the main server at this
     // boot removes the GitHub copies it inherited before anything serves. Does nothing when the role did not change.
     removeGithubSignInsAtBoot({ standby: getNodeRole() === 'backup' });
+    // CONVERSION CODE CC-daily-pulse-cleanup (expires: remove in the first node release after 1.4.3). The Daily Pulse is gone;
+    // what it left (its Pulse items, its channel, its live 0-Bean offer) goes here, before anything serves, so no one sees or
+    // asks for that offer at this start. On the main server only, once the role is settled: a standby takes it by the normal
+    // path (engine/daily-pulse-cleanup.ts). A start that finds nothing writes nothing.
+    if (getNodeRole() === 'primary') removeDailyPulse();
 
     // Step 2.7: The image store (storage design §7). IMAGE_STORE=s3 with a setting missing, a bucket these
     // credentials cannot reach or cannot write to (proved with a test object, written, read back and deleted),
@@ -231,9 +259,15 @@ async function main() {
 
     // Step 6: HTTPS server (PWA + Settings API)
     await startHttpsServer(PORT_HTTPS);
+    // Who this server believes about a visitor's address, and the https rule (client-ip.ts trustInWords): once, at start,
+    // so an owner behind a tunnel or web server of their own can read it before any visitor comes.
+    console.log(`🔎 ${trustInWords()}`);
     // Step 6.1: the wash analysis's first refresh, in the background, now the server listens (state-engine.ts
     // startWashTradingRefreshAtBoot): the first floor read finds it landed. Not awaited.
     void startWashTradingRefreshAtBoot();
+    // Step 6.2: the Android APK served on the local network (lights-out H3): which one is held, and the daily check for a
+    // newer one, 10 to 40 minutes from now (DISABLE_APK_UPDATE_CHECK=true leaves it out). Never blocks the start.
+    void startApkMirror();
 
     // Step 7: libp2p (persistent identity, no auto-discovery)
     const p2pNode = await startP2P(PORT_P2P, PORT_P2P_WS);
@@ -251,6 +285,10 @@ async function main() {
     // hourly, whether another server has taken over its identity; if so it refuses members' writes. Not awaited:
     // the boot never waits on the network, and an unreachable address changes nothing.
     void startIdentityEpochWatch();
+
+    // Step 7.35: the signed address list's number (services/address-list.ts, several addresses S2): a change of the community's
+    // addresses gets its number now and every 10 minutes, even with no phone asking. After libp2p, which makes the node key.
+    startAddressListWatch();
 
     // Step 7.4: the registrar name watch (services/registrar-name-watch.ts, lost-name L3). A registrar name another
     // community holds and answers at stops counting here; this server's own key answering there brings it back. Set
@@ -363,8 +401,9 @@ async function main() {
     // indefinitely. Same pair of calls the button makes, same one-hour grace period, snapshots out of reach.
     startOrphanObjectSweep();
 
-    // Step 8.7: Daily Pulse scheduler (auto-rotates daily 0-Bean inspirational offer at 5 AM)
-    scheduleDailyPulse();
+    // Step 8.67: Delete voice messages' sealed parts past 30 days on the main server (engine/voice-lines.ts): the line stays,
+    // and a standby follows the tombstones. Every six hours, the first ten minutes after boot.
+    startVoiceExpiry();
 
     // Step 8.8: App-store version lookup. The node checks the stores twice a day and
     // serves the answer in /api/community/health, so phones stop downloading the Play

@@ -63,7 +63,7 @@ describe('every sentence the key and line code writes is in the table', () => {
 
     it('core dm-crypto.ts: the stand-ins for a DM line, the marks under one, and who a quote is from', () => {
         for (const s of [DM_LINE_NOT_VERIFIED_TEXT, DM_LINE_NOT_ENCRYPTED_TEXT, DM_LINE_DELETED_TEXT]) expect(known(s), s).toBe(true);
-        for (const mark of ['old-app', 'out-of-order', 'moved', 'from-admins'] as const) expect(known(dmLineMarkText(mark)!), mark).toBe(true);
+        for (const mark of ['out-of-order', 'moved', 'from-admins'] as const) expect(known(dmLineMarkText(mark)!), mark).toBe(true);
         for (const from of ['admins', 'notice', 'nobody'] as const) expect(known(dmQuoteLabel(from)), from).toBe(true);
     });
 
@@ -102,9 +102,25 @@ describe('every sentence the key and line code writes is in the table', () => {
         expect(db).toContain(`const PHOTOS_NOT_IN_THIS_CHAT_TEXT = "${noPhotos}";`);
         expect(chatLineWords(noPhotos)).toBe(noPhotos);
         expect(known(noPhotos)).toBe(true);
+        // A voice message where none goes, one core refused to seal, and the send's own failure (slice V3).
+        const noVoice = "Voice messages can't be sent in this chat.";
+        const cantSend = "This voice message can't be sent. Record it again.";
+        expect(db).toContain(`const VOICE_NOT_IN_THIS_CHAT_TEXT = "${noVoice}";`);
+        expect(db).toContain(`const VOICE_CANT_SEND_TEXT = "${cantSend}";`);
+        expect(db).toContain(`'Failed to send the voice message.'`);
+        expect(db).toContain(`displayMsg = '🎤 Voice message';`);
+        for (const s of [noVoice, cantSend, 'Failed to send the voice message.', '🎤 Voice message']) {
+            expect(chatLineWords(s), s).toBe(s);
+            expect(known(s), s).toBe(true);
+        }
         // signedRequestWithMethod's refusal with no words of the node's, by its status.
         expect(db).toContain('`Request failed: ${res.status}`');
         expect(known('Request failed: 502')).toBe(true);
+        // A read its deadline ended (readWithDeadline, #3376 max review N4): the words for no answer, never a raw "timed out".
+        expect(db).toContain("const READ_GAVE_UP_TEXT = 'Could not reach the node.';");
+        expect(db).toContain('return new Error(READ_GAVE_UP_TEXT);');
+        expect(chatLineWords('Could not reach the node.')).toBe('Could not reach the node.');
+        expect(known('Could not reach the node.')).toBe(true);
         setLanguage('pt', [{ 'You are off-grid. Please connect to a BeanPool Node to send messages.': 'Está sem ligação. Ligue-se a um nó BeanPool para enviar mensagens.' }]);
         expect(chatLineWords('You are off-grid. Please connect to a BeanPool Node to send messages.')).toBe('Está sem ligação. Ligue-se a um nó BeanPool para enviar mensagens.');
     });
@@ -126,7 +142,9 @@ describe('what it gives back', () => {
 
     it('in another language, the parts of a sentence it fills in keep what they hold', () => {
         setLanguage('xx');
-        expect(chatLineWords('Payment of 12.5 Beans released to you.')).toBe(pseudoLocalise('Payment of {n} Beans released to you.').replace('{n}', '12.5'));
+        // db.ts writes the figure as whole hundredths in plain ASCII (core hundredthsAsDecimalText: 1250 is "12.50"); the line
+        // keeps it, written as core formatHundredths writes it.
+        expect(chatLineWords('Payment of 12.50 Beans released to you.')).toBe(pseudoLocalise('Payment of {n} Beans released to you.').replace('{n}', '12.50'));
         expect(chatLineWords(earlierKeyDetails('Ana', '2026-10-03T00:00:00Z'))).toContain('Ana');
         // A notice holding a stand-in: both in the member's language.
         expect(chatLineWords('Notice: 🔒 Encrypted message')).toBe(pseudoLocalise('Notice: {text}').replace('{text}', pseudoLocalise('🔒 Encrypted message')));

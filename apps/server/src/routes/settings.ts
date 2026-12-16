@@ -10,38 +10,40 @@ import path from 'node:path';
 import { fileURLToPath } from 'url';
 import {
     getNodeConfig, updateNodeConfig, getDirectoryInfo, exportLedgerAudit,
-    getNodeRole, getMemberStats, isNodeMember, type NodeConfig,
+    getNodeRole, getMemberStats, isNodeMember, broadcast, dispatchPushNotification, type NodeConfig,
 } from '../state-engine.js';
 import { isPrivatePreview } from '../config/private-preview.js';
 import { placeAs, placeShownTo, type PlaceShown } from '../config/community-place.js';
 import {
-    getLocalConfig, saveLocalConfig, updateLocalConfig,
+    saveLocalConfig,
     getThresholds, updateThresholds, DEFAULT_THRESHOLDS, thresholdProblem,
-    getGatewayConfig, isBreakGlassMode, isPasswordRetired,
+    getGatewayConfig,
 } from '../config/local-config.js';
-import { consumeHandshakeToken, PHONE_HANDOFF_IDLE_TTL_MS, validateAdminSession, setAdminSessionCookie, restampPasswordSession, revokeAdminSession, ADMIN_SESSION_COOKIE } from '../admin-key-auth.js';
-import { generateTotpSecret, generateTotpCode, verifyTotpCode, useTotpCode, generateBackupCodes, generateOtpauthUri, hashBackupCode } from '../totp.js';
-import { issue2faSessionToken, requireAdminRole, requireCurrentSecondFactor, PASSWORD_RETIRED_CODE, type AdminRole } from '../admin-auth.js';
-import { logger } from '../logger.js';
-import { noteSecurityEvent, actingAs } from '../services/security-signal.js';
-import qrcode from 'qrcode';
+import { requireAdminRole, requireFreshProof, holdsOwnerOrAdminSession, TOKEN_REFUSED_CODE, type AdminRole } from '../admin-auth.js';
+import { actingAs } from '../services/security-signal.js';
 import { initDirectoryPublisher, pushDirectoryNow, NOT_LISTED_MESSAGE, directoryPromiseStatus, directoryPromiseSaved } from '../services/directory-publisher.js';
 import { listingFields, publicListingFields, setPromiseTicks } from '../engine/directory-promise.js';
 import { getConfiguredSwitches } from '../config/node-profile.js';
 import { getDoor } from '../config/door.js';
 import { HealthError, healthSummary, readHealthAccessLog, setHealthSettings } from '../engine/community-health.js';
+import { GiftReminderError, remindGiftWaiting } from '../engine/gift-reminder.js';
+import { StandbyLedgerError } from '../config/node-role.js';
 import { KnownFloorError, knownFloorSettings, knownFloorExceptions, readKnownFloorLog, setKnownFloorException, knownFloorForMember } from '../config/known-floor.js';
 import { isDirectoryPushInterval, MAX_DIRECTORY_PUSH_INTERVAL_HOURS } from '../config/community-settings.js';
 import { readShape } from '../config/community-shape.js';
-import { applyShapeChanges, ShapeChangeError, SHAPE_OWNER_ONLY } from '../config/community-shape-write.js';
+import { applyShapeChanges, shapeChangeAsksFreshProof, ShapeChangeError, SHAPE_OWNER_ONLY, CORE_PROOF_ACTION } from '../config/community-shape-write.js';
+import { adviseTheOwners, ADVICE_ROLE_ONLY, ADVICE_TOKEN_REFUSED } from '../config/core-advice.js';
 import { renderInviteTrampoline } from './invite-trampoline.js';
 import { useAppDocumentPolicy, useDocumentPolicy } from '../app-document-csp.js';
 import { countWebAppPageLoad } from '../engine/web-visits.js';
+import { serveWebAppPage } from '../web-app-robots.js';
 import type { RouteDeps } from './types.js';
-import { PROTOCOL_CONSTANTS, word } from '@beanpool/core';
+import { PROTOCOL_CONSTANTS, word, VOUCH_PRESETS, VOUCH_MAX, VOUCHER_BUDGET_MAX } from '@beanpool/core';
+import { myVouching, readVoucherCard, VoucherError, tellVoucherNotice } from '../engine/vouchers.js';
 import { setStartCommunityUrl, START_COMMUNITY_URL_MAX } from '../config/start-community.js';
+import { readCommunityWelcome, setCommunityWelcome } from '../config/community-welcome.js';
 import { cleanLabel, AREA_NAME_MAX } from '../config/clean-label.js';
-import { serveCommunityCard } from './community-card.js';
+import { cardLanguage, serveCommunityCard } from './community-card.js';
 import { servePeekPage } from './peek.js';
 
 const __filename = fileURLToPath(import.meta.url);
@@ -85,11 +87,9 @@ const handleAppleAppSiteAssociation = async (ctx: any) => {
                             "/": "/",
                             "?": { "invite": "*" },
                             "comment": "Match invite links with query parameters"
-                        },
-                        {
-                            "/": "/app*",
-                            "comment": "Match legacy app paths"
                         }
+                        // No "/app*": every link the phone opens is on "/" (app/+native-intent.ts), and /app is the
+                        // web app's, which a browser keeps (cutover N2, audit E5).
                     ]
                 }
             ]
@@ -140,50 +140,9 @@ router.get(['/settings', '/settings/(.*)'], async (ctx, next) => {
     // build is there, keeps the older one.
     useAppDocumentPolicy(ctx);
 
-    // 1. Deep-link Handshake Token Exchange (an older phone app's Manage button): a page in the phone's in-app
-    //    browser, so the phone hand-off's short idle limit (admin-key-auth.ts PHONE_HANDOFF_IDLE_TTL_MS).
-    const token = ctx.query.token as string | undefined;
-    if (token) {
-        const exchangeRes = consumeHandshakeToken(token, Date.now(), { idleTtlMs: PHONE_HANDOFF_IDLE_TTL_MS });
-        if (exchangeRes.ok && exchangeRes.sessionId) {
-            // The session this browser held is ended, as a password sign-in ends it (AUTH-06): replaced here, it would otherwise
-            // stay valid until its idle limit.
-            const held = ctx.cookies.get(ADMIN_SESSION_COOKIE);
-            if (held) revokeAdminSession(held);
-            setAdminSessionCookie(ctx, exchangeRes.sessionId);
-            ctx.redirect('/settings');
-            return;
-        } else {
-            ctx.status = exchangeRes.replay ? 401 : (exchangeRes.expired ? 401 : 400);
-            ctx.type = 'text/html';
-            ctx.body = `<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Sign-In Failed — BeanPool</title></head><body style="background:#0f172a;color:#f8fafc;font-family:system-ui,sans-serif;padding:3rem;text-align:center;"><main role="alert"><h1 style="font-size:1.5rem;font-weight:600;margin-bottom:1rem;"><span aria-hidden="true">⚠️</span> Sign-In Failed</h1><p style="color:#94a3b8;max-width:480px;margin:0 auto 1.5rem;line-height:1.5;">${escapeHtml(exchangeRes.error || 'The authentication token is invalid or has expired.')}</p><a href="/settings" style="display:inline-block;background:#3b82f6;color:#ffffff;padding:0.6rem 1.2rem;border-radius:8px;text-decoration:none;font-weight:500;">Return to Settings</a></main></body></html>`;
-            return;
-        }
-    }
-
-    // 2. Break-glass mode enforcement: settings is restricted to enrolled key sessions
-    if (isBreakGlassMode()) {
-        const rawToken =
-            (ctx.cookies && typeof ctx.cookies.get === 'function' ? ctx.cookies.get('admin_session') : null) ||
-            (typeof ctx.get === 'function' ? ctx.get('x-admin-session') : null) ||
-            ctx.request?.headers?.['x-admin-session'] ||
-            ctx.headers?.['x-admin-session'];
-        const sessionToken = Array.isArray(rawToken) ? rawToken[0] : (rawToken ? String(rawToken) : null);
-
-        const sessionRes = sessionToken ? validateAdminSession(sessionToken) : null;
-        const hasValidSession = sessionRes?.valid;
-        if (!hasValidSession) {
-            ctx.status = 403;
-            ctx.type = 'text/html';
-            const isExpired = sessionRes?.expired || sessionRes?.idleTimeout || sessionRes?.hardLimit;
-            const heading = isExpired ? 'Admin Session Expired' : 'Break-Glass Mode Active';
-            const message = isExpired
-                ? escapeHtml(sessionRes?.error || 'Your admin session has expired. Please sign in again with your key.')
-                : 'Settings access is restricted to enrolled key sessions. Password access is disabled except for key enrolment.';
-            ctx.body = `<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>${heading} — BeanPool</title></head><body style="background:#0f172a;color:#f8fafc;font-family:system-ui,sans-serif;padding:3rem;text-align:center;"><main role="alert"><h1 style="font-size:1.5rem;font-weight:600;margin-bottom:1rem;"><span aria-hidden="true">${isExpired ? "⏱️" : "🔒"}</span> ${heading}</h1><p style="color:#94a3b8;max-width:480px;margin:0 auto 1.5rem;line-height:1.5;">${message}</p><a href="/settings" style="display:inline-block;background:#3b82f6;color:#ffffff;padding:0.6rem 1.2rem;border-radius:8px;text-decoration:none;font-weight:500;">Sign In with Key</a></main></body></html>`;
-            return;
-        }
-    }
+    // The phone's Manage button hands its sign-in over in the fragment (`/settings#handoff=…`), which the manager
+    // redeems with POST /api/local/admin/auth/exchange (routes/admin.ts). The query form `/settings?token=` of builds
+    // before 1.2.57 is gone (cutover N2, audit E4): a token in the query is never read here, so it signs nobody in.
 
     const managerPath = resolveServerPath('public/settings/index.html');
     const publicPath = resolveServerPath('public/settings.html');
@@ -224,7 +183,9 @@ router.get('/', async (ctx) => {
         useDocumentPolicy(ctx); // its install steps are an inline script
         ctx.type = 'html';
         ctx.set('Cache-Control', 'no-cache, no-store, must-revalidate');
-        ctx.body = renderInviteTrampoline({ webJoin });
+        // The store badges' alt text is in the visitor's language (?lang=, else Accept-Language), as the community card is.
+        ctx.vary('Accept-Language');
+        ctx.body = renderInviteTrampoline({ webJoin, lang: cardLanguage(ctx) });
         return;
     }
     // A post shared outside the community (`?post=<id>&peek=<ticket>`, front doors S6): its share page for a stranger, or
@@ -348,17 +309,50 @@ router.get('/api/local/admin/community-shape', async (ctx) => {
 // all or nothing. An owner only: an admin is refused (403), and so is every automation token and the phone's hand-off past
 // its step-up (requireAdminRole); a standby changes nothing (409). Each lock answers 409 with its own sentence and code,
 // a bad request 400, and nothing is written. Answers `{ shape, told: 'members' | 'nobody' }`.
+// Core settings (config/core-settings.ts, DESIGN-core-settings-fable.md §8.3, slice C1): `lock: true` confirms and locks
+// them (no fresh proof: nothing is undone). Once locked, a request that changes a Core setting is written only with the
+// owner's fresh proof (requireFreshProof: the phone's unlock within 90 s of Manage, or the password with a current code as
+// `code` or X-Fresh-Proof; never a token, a computer's session or a break-glass code), refused in its own words otherwise
+// and nothing written. The request is checked whole first, so one refused anyway never asks for, or spends, a code.
 router.post('/api/local/admin/community-shape', async (ctx) => {
     if (!(await checkAdminAuth(ctx as any))) return;
     if (!requireAdminRole(ctx, ['owner'], SHAPE_OWNER_ONLY)) return;
     ctx.set('Cache-Control', 'no-store');
+    const body = (ctx as any).requestBody || {};
     try {
-        const { shape, told } = applyShapeChanges(actingAs(ctx.state, 'owner'), (ctx as any).requestBody || {});
+        const asksProof = shapeChangeAsksFreshProof(body);
+        if (asksProof && !(await requireFreshProof(ctx, body.code ?? ctx.get('x-fresh-proof'), CORE_PROOF_ACTION))) return;
+        const { shape, told } = applyShapeChanges(actingAs(ctx.state, 'owner'), body, { freshProof: asksProof });
         ctx.body = { shape, told };
     } catch (e) {
         if (!(e instanceof ShapeChangeError)) throw e;
         ctx.status = e.status;
         ctx.body = { error: e.message, code: e.code, ...(e.setting ? { setting: e.setting } : {}), ...(e.unlock ? { unlock: e.unlock } : {}) };
+    }
+});
+
+// Advise the owners (config/core-advice.ts, DESIGN-core-settings-fable.md §5, slice C4): `{ setting, advice }`, up to 200
+// characters about one Core setting, from an admin (who reads every Core setting and changes none) or an owner. One log
+// line and one owner alert; it changes nothing, tells no member and asks no proof. A moderator never gets this far
+// (checkAdminAuth); an automation token of any scope is refused here, since requireAdminRole lets an admin-level token
+// through and a token acts as whoever issued it, not as a person with something to say. Answers `{ shape, told: 'owners' }`.
+router.post('/api/local/admin/community-shape/advice', async (ctx) => {
+    if (!(await checkAdminAuth(ctx as any))) return;
+    if ((ctx.state as any)?.automationTokenId) {
+        ctx.status = 403;
+        ctx.body = { error: ADVICE_TOKEN_REFUSED, code: TOKEN_REFUSED_CODE };
+        return;
+    }
+    if (!requireAdminRole(ctx, ['owner', 'admin'], ADVICE_ROLE_ONLY)) return;
+    ctx.set('Cache-Control', 'no-store');
+    const role = (ctx.state as any).adminRole === 'owner' ? 'owner' : 'admin';
+    try {
+        const { shape } = adviseTheOwners(actingAs(ctx.state, role), role, (ctx as any).requestBody || {});
+        ctx.body = { shape, told: 'owners' };
+    } catch (e) {
+        if (!(e instanceof ShapeChangeError)) throw e;
+        ctx.status = e.status;
+        ctx.body = { error: e.message, code: e.code, ...(e.setting ? { setting: e.setting } : {}) };
     }
 });
 
@@ -370,6 +364,32 @@ router.get('/api/local/admin/community-health', async (ctx) => {
     if (!requireAdminRole(ctx, ['owner', 'admin'], 'Only an owner or admin of this community can open Community health.')) return;
     ctx.set('Cache-Control', 'no-store');
     ctx.body = { ...healthSummary(), log: readHealthAccessLog(100, 'balance'), tradeLog: readHealthAccessLog(100, 'trades') };
+});
+
+// The owners' reminder about credit waiting on a first Offer (engine/gift-reminder.ts; credit unlock FO5, D4): one notice to
+// each member whose gift waits and wasn't given in the last 30 days, at most once in 30 days for the whole community. An
+// owner's own key session only: requireAdminRole(['owner']) refuses an admin, a moderator and every automation token (an AI
+// assistant's never reaches here), a phone hand-off asks its unlock again, and the engine refuses any key that is not an
+// owner's now. Counts only come back. Told live and as a push once its transaction has committed.
+router.post('/api/local/admin/community-health/remind', async (ctx) => {
+    if (!(await checkAdminAuth(ctx as any))) return;
+    if (!requireAdminRole(ctx, ['owner'], 'Only an owner of this community can send this reminder.')) return;
+    const actor = ownKeySessionActor(ctx);
+    if (!actor) {
+        ctx.status = 403;
+        ctx.body = { error: 'Sign in with your own key to send this reminder.', code: 'key_session_only' };
+        return;
+    }
+    ctx.set('Cache-Control', 'no-store');
+    try {
+        const { answer, notices } = remindGiftWaiting(actor);
+        for (const n of notices) tellVoucherNotice(n, { broadcast, dispatchPushNotification });
+        ctx.body = answer;
+    } catch (e) {
+        if (!(e instanceof GiftReminderError) && !(e instanceof StandbyLedgerError)) throw e;
+        ctx.status = e.status;
+        ctx.body = { error: e.message, code: e.code, ...(e instanceof GiftReminderError ? e.extra : {}) };
+    }
 });
 
 // Where the 🏘️ Local community sheet's Start a community leads (config/start-community.ts). Owner only: it is the
@@ -384,6 +404,30 @@ router.post('/api/local/admin/start-community-url', async (ctx) => {
         return;
     }
     ctx.body = { startCommunityUrl: set.startCommunityUrl };
+});
+
+// The welcome for new members (config/community-welcome.ts, onboarding slice S6): an owner's or an admin's to read in
+// Settings, an owner's only to change. `{ welcome }`: plain text, or null or empty to have none. A welcome core's rule
+// refuses is answered 400 in words with its `code`, and nothing is stored. The text is never logged: an owner's words
+// might name people.
+router.get('/api/local/admin/community-welcome', async (ctx) => {
+    if (!(await checkAdminAuth(ctx as any))) return;
+    if (!requireAdminRole(ctx, ['owner', 'admin'], 'Only an owner or admin of this community can read its welcome for new members.')) return;
+    ctx.set('Cache-Control', 'no-store');
+    ctx.body = { welcome: readCommunityWelcome() };
+});
+
+router.post('/api/local/admin/community-welcome', async (ctx) => {
+    if (!(await checkAdminAuth(ctx as any))) return;
+    if (!requireAdminRole(ctx, ['owner'], 'Only an owner of this community can change its welcome for new members.')) return;
+    const set = setCommunityWelcome(((ctx as any).requestBody || {}).welcome);
+    if (!set.ok) {
+        ctx.status = 400;
+        ctx.body = { error: set.error, code: set.problem };
+        return;
+    }
+    ctx.set('Cache-Control', 'no-store');
+    ctx.body = { welcome: set.welcome };
 });
 
 router.post('/api/local/admin/community-health', async (ctx) => {
@@ -409,6 +453,36 @@ router.get('/api/local/admin/known-floor/member/:pubkey', async (ctx) => {
     } catch (e) { knownFloorRefusal(ctx, e); }
 });
 
+// One member's voucher card for the Manager's member screen (owner or admin).
+router.get('/api/local/admin/known-floor/vouchers/member/:pubkey', async (ctx) => {
+    if (!(await checkAdminAuth(ctx as any))) return;
+    if (!requireAdminRole(ctx, ['owner', 'admin'], 'Only an owner or admin of this community can see a member\'s voucher card.')) return;
+    ctx.set('Cache-Control', 'no-store');
+    const actor = (ctx.state?.actor as string | undefined) || 'owner:password';
+    try {
+        ctx.body = readVoucherCard(actor, ctx.params.pubkey);
+    } catch (e) {
+        if (e instanceof VoucherError) {
+            ctx.status = e.status;
+            ctx.body = { error: e.message, code: e.code };
+            return;
+        }
+        throw e;
+    }
+});
+
+// The signed-in admin's own vouching status, budget, and presets for the Manager (Invites module).
+router.get('/api/local/admin/vouchers/me', async (ctx) => {
+    if (!(await checkAdminAuth(ctx as any))) return;
+    const actor = ctx.state?.actor as string | undefined;
+    if (!actor || actor === 'owner:password') {
+        ctx.body = { voucher: false, presets: [...VOUCH_PRESETS], vouchMax: VOUCH_MAX, budgetMax: VOUCHER_BUDGET_MAX };
+        return;
+    }
+    ctx.set('Cache-Control', 'private, no-store');
+    ctx.body = myVouching(actor);
+});
+
 router.post('/api/local/admin/known-floor/exception', async (ctx) => {
     if (!(await checkAdminAuth(ctx as any))) return;
     if (!requireAdminRole(ctx, ['owner', 'admin'], 'Only an owner or admin of this community can change a member\'s known floor.')) return;
@@ -421,7 +495,8 @@ router.post('/api/local/admin/known-floor/exception', async (ctx) => {
         return;
     }
     try {
-        ctx.body = setKnownFloorException(actor, (ctx as any).requestBody || {});
+        // A change that writes tells the member (a confirmed one, with the dial on: engine/credit-notices.ts).
+        ctx.body = setKnownFloorException(actor, (ctx as any).requestBody || {}, (notice) => tellVoucherNotice(notice, { broadcast, dispatchPushNotification }));
     } catch (e) { knownFloorRefusal(ctx, e); }
 });
 
@@ -557,12 +632,17 @@ if (process.env.DISABLE_UPDATE_CHECK !== 'true') {
     setInterval(() => backgroundUpdateCheck(), 6 * 60 * 60 * 1000).unref();
 }
 
+// The version is everyone's: the apps and the operators' monitors read it before anyone signs in. The commit and what
+// the update check found (whether a newer release is out, which, and when it looked) are an owner's or admin's, read by
+// Settings under its session (holdsOwnerOrAdminSession): to anyone else they said exactly which build runs here and
+// whether it is behind, a stranger's map of what to try (security inventory 17 Nov 2026, risk 10).
 router.get('/api/version', (ctx) => {
     ctx.set('Cache-Control', 'no-cache, no-store, must-revalidate');
-    const cachedUpdateInfo = cachedNodeUpdateInfo();
+    const ownerOrAdmin = holdsOwnerOrAdminSession(ctx);
+    const cachedUpdateInfo = ownerOrAdmin ? cachedNodeUpdateInfo() : null;
     ctx.body = {
         version: getVersion(),
-        commit: getCommit(),
+        ...(ownerOrAdmin ? { commit: getCommit() } : {}),
         buildTime: new Date().toISOString(),
         node: process.env.CF_RECORD_NAME || 'local',
         // Include cached update info if available
@@ -577,7 +657,7 @@ router.get('/api/version', (ctx) => {
 // ===================== THRESHOLDS API =====================
 
 router.post('/api/admin/thresholds', async (ctx) => {
-    const { password, totpCode, ...updates } = (ctx as any).requestBody || {};
+    const updates = (ctx as any).requestBody || {};
     if (!(await checkAdminAuth(ctx as any))) return;
     if (!requireAdminRole(ctx, OWNER_OR_ADMIN, 'Only an owner or admin of this node can change its thresholds')) return;
     // Only allow known threshold keys. A number out of its range (negative, Infinity, a fraction of a day) is refused
@@ -641,251 +721,13 @@ router.post('/api/admin/check-update', async (ctx) => {
     }
 });
 
-// ===================== TOTP 2FA ENDPOINTS (#135) =====================
-
-/**
- * Once an owner retired the admin password (admin.ts retire-password) the 2FA that guarded it was deleted with it, and
- * setup, verify and backup codes refuse: a 2FA turned on again would guard nothing but these routes, and a later
- * take-over or sealed restore would clear it without a word (takeover-envelope.ts bundledLocalConfigUpdates). Off
- * stays open, so a 2FA turned on before this check existed can still be turned off.
- */
-const NO_SERVER_2FA = "This server has no admin password, so it has no server 2FA: your phone's lock is your second factor";
-function refuse2faWhileRetired(ctx: any): boolean {
-    if (!isPasswordRetired()) return false;
-    ctx.status = 403;
-    ctx.body = { error: NO_SERVER_2FA, code: PASSWORD_RETIRED_CODE, passwordRetired: true };
-    return true;
-}
-
-/**
- * GET /api/local/admin/2fa/status — Returns current 2FA status (enabled/disabled).
- * Same auth as every admin route. This used to take the password alone, so the UI could learn whether 2FA was on
- * before it had a code; it no longer needs to: with 2FA on, the password alone gets 401 { totpRequired: true },
- * which says exactly that. The password alone also let a caller clear the password brake between wrong codes.
- */
-router.get('/api/local/admin/2fa/status', async (ctx) => {
-    if (!(await checkAdminAuth(ctx as any))) return;
-    if (!requireAdminRole(ctx, OWNER_OR_ADMIN, 'Only an owner or admin of this node can read its 2FA status')) return;
-    const config = getLocalConfig();
-    ctx.body = {
-        success: true,
-        totpEnabled: !!config.totpEnabled,
-        hasSecret: !!config.totpSecret,
-        pendingSetup: !!config.totpPendingSecret,
-        backupCodesRemaining: config.totpBackupCodesHashes ? config.totpBackupCodesHashes.length : 0,
-        // Settings draws one line instead of the 2FA card (refuse2faWhileRetired). Absent on a node from before.
-        passwordRetired: !!config.passwordRetired,
-    };
-});
-
-/**
- * POST /api/local/admin/2fa/setup — Generates a new secret + QR code + backup codes for setup.
- * Does NOT disarm existing active 2FA or overwrite totpSecret until verified via /2fa/verify.
- */
-router.post('/api/local/admin/2fa/setup', async (ctx) => {
-    // First, so a refusal is never cached either: the answer carries the new secret and backup codes (#1531).
-    ctx.set('Cache-Control', 'no-store');
-    if (!(await checkAdminAuth(ctx as any))) return;
-    if (refuse2faWhileRetired(ctx)) return;
-    if (!requireAdminRole(ctx, OWNER_ONLY, 'Only an owner of this node can set up 2FA')) return;
-    const config = getLocalConfig();
-    const secret = generateTotpSecret();
-    const backupCodes = generateBackupCodes(8);
-    const backupCodesHashes = backupCodes.map(hashBackupCode);
-    const label = config.communityName || config.callsign || 'Admin';
-    const otpauthUri = generateOtpauthUri(secret, label, 'BeanPool');
-
-    try {
-        const qrDataUrl = await qrcode.toDataURL(otpauthUri);
-        // #135 CR: Stash in totpPendingSecret and SHA-256 hashes so active 2FA is NOT disarmed during re-setup.
-        updateLocalConfig({
-            totpPendingSecret: secret,
-            totpPendingBackupCodesHashes: backupCodesHashes,
-        });
-
-        // #135 CR: Return formattedSecret (e.g. "ABCD EFGH IJKL MNOP") for manual entry legibility.
-        const formattedSecret = secret.match(/.{1,4}/g)?.join(' ') || secret;
-
-        ctx.body = {
-            success: true,
-            secret,
-            formattedSecret,
-            qrDataUrl,
-            otpauthUri,
-            backupCodes,
-        };
-    } catch (e: any) {
-        ctx.status = 500;
-        ctx.body = { success: false, error: e?.message || 'Failed to generate QR code' };
-    }
-});
-
-/**
- * POST /api/local/admin/2fa/verify — Verifies the setup code (`code` or `totpCode`, from the NEW authenticator) and
- * makes the secret from /2fa/setup the active one.
- *
- * While 2FA is already on this replaces the authenticator, so it asks for the same proof as turning 2FA off: a code
- * that is right now from the CURRENT authenticator, or a backup code, in `currentCode` or X-Admin-TOTP
- * (requireCurrentSecondFactor: a 2FA session or key session alone is not enough, and wrong codes are braked).
- * Otherwise anyone holding a stolen owner session could enrol their own authenticator, then use it to turn 2FA off.
- *
- * With 2FA on and no setup in progress, `code` is checked against the active authenticator, under the same brake,
- * and a right one only issues a 2FA session: nothing changes.
- */
-router.post('/api/local/admin/2fa/verify', async (ctx) => {
-    if (!rateLimit(ctx)) return;
-    if (!(await checkAdminAuth(ctx as any))) return;
-    if (refuse2faWhileRetired(ctx)) return;
-    if (!requireAdminRole(ctx, OWNER_ONLY, 'Only an owner of this node can turn 2FA on')) return;
-    const body = (ctx as any).requestBody || (ctx.request as any)?.body || {};
-    const code = body.code || body.totpCode;
-    if (!code) {
-        ctx.status = 400;
-        ctx.body = { success: false, error: 'code is required' };
-        return;
-    }
-
-    const config = getLocalConfig();
-    const alreadyOn = !!(config.totpEnabled && config.totpSecret);
-    if (!config.totpPendingSecret) {
-        if (!alreadyOn) {
-            ctx.status = 400;
-            ctx.body = { success: false, error: 'No 2FA setup in progress — call /2fa/setup first' };
-            return;
-        }
-        if (!(await requireCurrentSecondFactor(ctx, code, 'to confirm'))) return;
-        const tfaSessionToken = issue2faSessionToken();
-        ctx.set('X-Admin-2FA-Session', tfaSessionToken);
-        ctx.body = { success: true, message: '2FA is already on', totpEnabled: true, tfaSessionToken, sessionToken: tfaSessionToken };
-        return;
-    }
-    const secretToVerify = config.totpPendingSecret;
-
-    const valid = verifyTotpCode(String(code).trim(), secretToVerify);
-    if (!valid) {
-        ctx.status = 400;
-        ctx.body = { success: false, error: 'Invalid 6-digit 2FA code — check authenticator app time sync' };
-        return;
-    }
-
-    if (alreadyOn) {
-        const current = body.currentCode
-            || (typeof (ctx as any).get === 'function' ? (ctx as any).get('x-admin-totp') : null);
-        if (!(await requireCurrentSecondFactor(ctx, current, 'from the authenticator you are replacing, to replace it'))) return;
-        // The wait for the brake may have let a concurrent verify or disable through: promote only what this
-        // request checked.
-        if (getLocalConfig().totpPendingSecret !== secretToVerify) {
-            ctx.status = 409;
-            ctx.body = { success: false, error: '2FA setup changed while this was being checked — start again' };
-            return;
-        }
-    }
-
-    // The code that confirmed the new authenticator is spent like any accepted code (totp.ts useTotpCode): once this
-    // secret is the node's, it signs nobody in during the 90 seconds it stays right. Checked as right above.
-    useTotpCode(String(code).trim(), secretToVerify);
-
-    // Promote pending secret & backup code hashes to active configuration
-    // #135 CR2 fix: Check array length (Boolean([]) is truthy in JS, so [] would overwrite active hashes!)
-    const activeBackupHashes = (config.totpPendingBackupCodesHashes && config.totpPendingBackupCodesHashes.length > 0)
-        ? config.totpPendingBackupCodesHashes
-        : (config.totpBackupCodesHashes || []);
-
-    updateLocalConfig({
-        totpSecret: secretToVerify,
-        totpBackupCodesHashes: activeBackupHashes,
-        totpEnabled: true,
-        totpPendingSecret: null,
-        totpPendingBackupCodesHashes: [],
-    });
-    // Every password session opened without this authenticator ends; the one that turned it on carries on.
-    restampPasswordSession(ctx);
-    const tfaSessionToken = issue2faSessionToken();
-    ctx.set('X-Admin-2FA-Session', tfaSessionToken);
-    console.log(alreadyOn
-        ? '🔒 [AdminAuth] TOTP 2FA authenticator replaced (current code checked)'
-        : '🔒 [AdminAuth] TOTP 2FA successfully enabled for admin account');
-    ctx.body = {
-        success: true,
-        message: '2FA enabled successfully',
-        totpEnabled: true,
-        tfaSessionToken,
-        sessionToken: tfaSessionToken,
-    };
-});
-
-/**
- * POST /api/local/admin/2fa/disable — Disables 2FA. Owner only, and only with a code that is right NOW (from the
- * authenticator, or a backup code) in `code`, `totpCode` or X-Admin-TOTP: a 2FA session from earlier, or a key
- * session, is not enough (requireCurrentSecondFactor says why).
- */
-router.post('/api/local/admin/2fa/disable', async (ctx) => {
-    if (!rateLimit(ctx)) return;
-    if (!(await checkAdminAuth(ctx as any))) return;
-    if (!requireAdminRole(ctx, OWNER_ONLY, 'Only an owner of this node can turn 2FA off')) return;
-    const body = (ctx as any).requestBody || (ctx.request as any)?.body || {};
-    const code = body.code || body.totpCode
-        || (typeof (ctx as any).get === 'function' ? (ctx as any).get('x-admin-totp') : null);
-    if (!(await requireCurrentSecondFactor(ctx, code))) return;
-    updateLocalConfig({
-        totpEnabled: false,
-        totpSecret: null,
-        totpBackupCodesHashes: [],
-        totpPendingSecret: null,
-        totpPendingBackupCodesHashes: [],
-    });
-    restampPasswordSession(ctx);
-    console.log('🔓 [AdminAuth] TOTP 2FA disabled for admin account');
-    ctx.body = { success: true, message: '2FA disabled successfully', totpEnabled: false };
-});
-
-/**
- * POST /api/local/admin/2fa/backup-codes — eight new backup codes, shown once; the old ones stop working. Owner only,
- * and only with the 6-digit code the authenticator shows right now in `code` or `totpCode`: not a backup code (one of
- * those must never buy eight more), and not a code this request already spent signing in, so `secondFactorJustVerified`
- * is not taken here. Stored as SHA-256 hashes like every backup code; the log line never carries a code.
- */
-router.post('/api/local/admin/2fa/backup-codes', async (ctx) => {
-    // First, so a refusal is never cached either (#1531).
-    ctx.set('Cache-Control', 'no-store');
-    if (!rateLimit(ctx)) return;
-    if (!(await checkAdminAuth(ctx as any))) return;
-    if (refuse2faWhileRetired(ctx)) return;
-    if (!requireAdminRole(ctx, OWNER_ONLY, 'Only an owner of this node can see new 2FA backup codes')) return;
-    const config = getLocalConfig();
-    if (!config.totpEnabled || !config.totpSecret) {
-        ctx.status = 409;
-        ctx.body = { error: 'Two-factor sign-in is off, so there are no backup codes. Turn it on first.' };
-        return;
-    }
-    const body = (ctx as any).requestBody || (ctx.request as any)?.body || {};
-    const code = String(body.code ?? body.totpCode ?? '').trim();
-    if (!/^\d{6}$/.test(code)) {
-        ctx.status = 401;
-        ctx.body = { error: 'Enter the 6-digit code your authenticator app shows now to see new backup codes', totpRequired: true };
-        return;
-    }
-    (ctx.state as any).secondFactorJustVerified = false;
-    if (!(await requireCurrentSecondFactor(ctx, code, 'to see new backup codes'))) return;
-    const backupCodes = generateBackupCodes(8);
-    updateLocalConfig({ totpBackupCodesHashes: backupCodes.map(hashBackupCode) });
-    const by = (ctx.state as any).isKeySession ? `owner ${String((ctx.state as any).actor).slice(0, 12)}…` : 'the admin password';
-    logger.security('AUTH', `New 2FA backup codes were made by ${by}; the old ones no longer work`);
-    noteSecurityEvent({
-        key: 'sec.keys',
-        detail: `New 2FA backup codes for the admin password were made, ${(ctx.state as any).isKeySession ? 'by an owner' : 'with the admin password'}; the old ones no longer work.`,
-        actor: (ctx.state as any).isKeySession ? String((ctx.state as any).actor) : 'owner:password',
-        actorRole: (ctx.state as any).isKeySession ? 'owner' : 'admin password',
-    });
-    ctx.body = { success: true, backupCodes };
-});
-
 // NOTE: /api/admin/update (signal-file approach) has been removed.
 // Updates are notification-only — admin runs `docker compose pull && docker compose up -d` manually.
 
 // ===================== MIDDLEWARE =====================
 
-// Serve PWA at /app
+// Serve PWA at /app: the web app's front door, which names this community's address as its canonical for search engines
+// (web-app-robots.ts); /app/… is served by https-server.ts's SPA fallback, noindex.
 router.get('/app', async (ctx) => {
     const indexPath = path.join(PUBLIC_DIR, 'index.html');
     if (fs.existsSync(indexPath)) {
@@ -893,8 +735,7 @@ router.get('/app', async (ctx) => {
         // https-server.ts's SPA fallback.
         countWebAppPageLoad(ctx);
         useAppDocumentPolicy(ctx);
-        ctx.type = 'html';
-        ctx.body = fs.createReadStream(indexPath);
+        await serveWebAppPage(ctx, indexPath);
     }
 });
 

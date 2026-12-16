@@ -21,7 +21,6 @@ services:
       - "8443:8443" # Legacy HTTPS (fallback while Azure NSG is updated)
     environment:
       - PUBLIC_IP=${PUBLIC_IP:-}
-      - ADMIN_PASSWORD=${ADMIN_PASSWORD:-}
       - BEANPOOL_DATA_DIR=/data
       - CF_API_TOKEN=${CF_API_TOKEN:-}
       - CF_ZONE_ID=${CF_ZONE_ID:-}
@@ -41,10 +40,8 @@ services:
       # deploy.sh). See docs/SECURITY-CUTOVER-CHECKLIST.md.
       - NODE_ROLE=${NODE_ROLE:-}
       - BACKUP_PRIMARY_URL=${BACKUP_PRIMARY_URL:-}
-      # A standby copies with BACKUP_REPLICATION_TOKEN. BACKUP_ADMIN_PASSWORD is legacy: a standby
-      # that still has it swaps it for a token on start where it safely can, and warns otherwise.
+      # A standby copies with BACKUP_REPLICATION_TOKEN and nothing else.
       - BACKUP_REPLICATION_TOKEN=${BACKUP_REPLICATION_TOKEN:-}
-      - BACKUP_ADMIN_PASSWORD=${BACKUP_ADMIN_PASSWORD:-}
       - BACKUP_PULL_INTERVAL_MS=${BACKUP_PULL_INTERVAL_MS:-}
       - ENFORCE_READ_AUTH=${ENFORCE_READ_AUTH:-}
       - ENFORCE_WS_AUTH=${ENFORCE_WS_AUTH:-}
@@ -106,6 +103,19 @@ services:
       # asks: phones are told of no newer app, and an app below its floor (MIN_APP_VERSION) gets a banner only, never the
       # full-screen update. See apps/server/src/app-store-versions.ts appStoreCheckDisabled.
       - DISABLE_APP_STORE_CHECK=${DISABLE_APP_STORE_CHECK:-}
+      # FOR A TEST COMMUNITY ONLY: what a store has, in place of asking it, e.g. android=1.4.7,ios=1.4.7, so the floor
+      # stops older apps before the stores have the build ("Update required" tried out). A platform it names is never
+      # asked. EMPTY = both stores are asked, as always. On a real community it would stop members' older apps before
+      # they can get the new one. See apps/server/src/app-store-versions.ts storeVersionsSetting.
+      - APP_STORE_VERSIONS=${APP_STORE_VERSIONS:-}
+      # The Android APK this server hands out on its local network only (http://<its LAN address>/android; never to the
+      # internet or through the tunnel): the image carries the newest one there was when it was built, and the server asks
+      # GitHub (api.github.com) once a day for a newer one, downloading it (about 160 MB) into data/apk/ only when there is
+      # one. EMPTY = it does. `true` = it never asks; the image's APK is still served. See apps/server/src/services/apk-mirror.ts.
+      - DISABLE_APK_UPDATE_CHECK=${DISABLE_APK_UPDATE_CHECK:-}
+      # EMPTY = a phone on the local network sees "Get the Android app" on the web app's welcome screen. `true` = no link
+      # anywhere; the page and the APK are still there for whoever types the address on the local network.
+      - HIDE_APK_LINK=${HIDE_APK_LINK:-}
       # Where photos and attachments live. EMPTY = on this node's own disk under /data/images, which is every local
       # node. `s3` = an S3-compatible bucket (Cloudflare R2; the global node), and then all five IMAGE_S3_* must be
       # set or the node refuses to start. From .env only: never stored in node_config, never put in a backup.
@@ -193,10 +203,18 @@ services:
       # that one back off still finishes trades already in flight (federation-settlement.ts).
       - ENABLE_PEER_CONNECTORS=${ENABLE_PEER_CONNECTORS:-}
       - FEDERATION_SETTLEMENT=${FEDERATION_SETTLEMENT:-}
-      # Extra proxies whose forwarding headers (CF-Connecting-IP / X-Forwarded-For) name the real client, as
-      # comma-separated IPs or CIDRs. EMPTY is right for almost every node: loopback, the docker networks this
-      # container is on (where cloudflared connects from) and Cloudflare's edge are trusted already. Only for a
-      # reverse proxy on ANOTHER host. See apps/server/src/client-ip.ts.
+      # Proxies whose forwarding headers (CF-Connecting-IP / X-Forwarded-For) name the real client, as comma-separated
+      # IPs or CIDRs. EMPTY is right for a server reached through its own .beanpool.org name (the tunnel runs in this
+      # container, on loopback), straight over the internet, or through Cloudflare's proxy. Name a reverse proxy by an
+      # address only it can have, never a whole Docker network: a proxy in another container can get a different address each
+      # time it starts or is recreated, so pin one (ipv4_address on a network created with a fixed --subnet; beanpool-shared
+      # has none) or run it on the host's own network (the manual). A tunnel (cloudflared) or web server on this machine
+      # that dials 127.0.0.1:<port> needs nothing in .env: publish the ports on 127.0.0.1 in docker-compose.override.yml
+      # (`ports: !override`) and set BEANPOOL_PORTS_ON_LOOPBACK=yes under environment in that same file. It is deliberately
+      # NOT passed on from .env below: it says where the ports are, so it lives beside them and goes when they do, and
+      # with the ports open on every address anyone reaching one over IPv6 or from another container arrives from the
+      # same place as that tunnel. `docker-host` here says the same for ports put on 127.0.0.1 some other way, and stays
+      # when this file opens them again. The operator manual, Rate limits; apps/server/src/client-ip.ts.
       - TRUSTED_PROXIES=${TRUSTED_PROXIES:-}
       # The open door's busy day (apps/server/src/engine/door-signal.ts doorBusy): past this many open-door joins in 24 hours a
       # 12-words join asks at least work level 3. EMPTY = 300; 0 switches it off.
@@ -207,16 +225,13 @@ services:
       - TURNSTILE_SITE_KEY=${TURNSTILE_SITE_KEY:-}
       - TURNSTILE_SECRET_KEY=${TURNSTILE_SECRET_KEY:-}
       - TURNSTILE_PAGE_URL=${TURNSTILE_PAGE_URL:-}
-      # Request binding (apps/server/src/engine/own-addresses.ts, engine/member-signature.ts). Both EMPTY by default.
+      # Request binding (apps/server/src/engine/own-addresses.ts, engine/member-signature.ts). EMPTY by default.
       # BEANPOOL_ADDRESSES: extra names members' apps may sign for here, comma-separated (a domain of your own, a
       # proxy's name). EMPTY = the public address and the owner-confirmed ones only. A server WITH an address refuses
       # localhost: to open its web app through an SSH tunnel, list localhost here. A server with none accepts
-      # localhost already, and listing it doesn't give it an address.
-      # ACCEPT_UNBOUND_SIGNATURES_UNTIL: the day this node stops accepting old apps' signatures, or `never`.
-      # EMPTY = the release's date. Neither was passed through here before, so a node's .env could set them and the
-      # node never saw either.
+      # localhost already, and listing it doesn't give it an address. (ACCEPT_UNBOUND_SIGNATURES_UNTIL went in 1.4.0:
+      # old apps' signatures are refused outright.)
       - BEANPOOL_ADDRESSES=${BEANPOOL_ADDRESSES:-}
-      - ACCEPT_UNBOUND_SIGNATURES_UNTIL=${ACCEPT_UNBOUND_SIGNATURES_UNTIL:-}
       # The Pulse OAuth Credentials
       - TIKTOK_CLIENT_KEY=${TIKTOK_CLIENT_KEY:-}
       - TIKTOK_CLIENT_SECRET=${TIKTOK_CLIENT_SECRET:-}
@@ -229,7 +244,7 @@ services:
       # exception. No effect on normal operation. See ops/watchdog/.
       # --report-exclude-env keeps the environment OUT of every one of those
       # reports, because /data is what an owner copies and hands to a stranger
-      # for help and the variables below include ADMIN_PASSWORD and CF_API_TOKEN.
+      # for help and the variables below include CF_API_TOKEN and the replication token.
       # The server also sets this from code (apps/server/src/report-privacy.ts);
       # the flag is here because it is the only form that reaches a WORKER
       # thread's copy of the setting, and it is on from the first instruction
@@ -239,7 +254,7 @@ services:
       # lookup of each open connection's address while one is written (on a
       # direct-mode server those are members' addresses). The server takes the
       # addresses themselves out of each report (apps/server/src/process-handlers.ts).
-      - NODE_OPTIONS=--max-old-space-size=512 --report-on-signal --report-directory=/data --report-uncaught-exception --report-exclude-env --report-exclude-network
+      - NODE_OPTIONS=--max-old-space-size=${NODE_HEAP_MB:-512} --report-on-signal --report-directory=/data --report-uncaught-exception --report-exclude-env --report-exclude-network
     # No Docker socket, and no cloudflared service: the tunnel for a <name>.beanpool.org address runs INSIDE this container,
     # started and restarted by the server itself (apps/server/src/services/tunnel-connector.ts). Anything that can use
     # /var/run/docker.sock controls the whole machine, so it is never mounted here.

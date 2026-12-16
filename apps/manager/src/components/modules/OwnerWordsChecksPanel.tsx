@@ -16,7 +16,7 @@
  */
 import { useCallback, useEffect, useState } from 'react';
 import type { NodeProfile } from '../../lib/profiles';
-import { getOwnerWordsChecks, getTfaSessionToken, type OwnerWordsCheck } from '../../lib/node-client';
+import { getOwnerWordsChecks, type OwnerWordsCheck } from '../../lib/node-client';
 import { nodeCredential } from '../../lib/profiles';
 
 /** The owner's device's last silent open check, in words; null when the server does not say (before slice 6). */
@@ -44,8 +44,7 @@ export function OwnerWordsChecksPanel({ activeNode, now = Date.now() }: { active
 
     const load = useCallback(async () => {
         try {
-            const tfa = getTfaSessionToken(activeNode.id);
-            const res = await getOwnerWordsChecks(activeNode.url, nodeCredential(activeNode), tfa);
+            const res = await getOwnerWordsChecks(activeNode.url, nodeCredential(activeNode));
             setOwners(Array.isArray(res.owners) ? res.owners : []);
             setError(null);
         } catch (e) {
@@ -56,7 +55,7 @@ export function OwnerWordsChecksPanel({ activeNode, now = Date.now() }: { active
     useEffect(() => { void load(); }, [load]);
 
     if (error) {
-        // An older server without the route, or a moderator's session: say nothing rather than alarm.
+        // A moderator's session (the list is owners' only): say nothing rather than alarm.
         return null;
     }
     if (!owners) return null;

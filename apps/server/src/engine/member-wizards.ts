@@ -23,6 +23,7 @@
 
 import crypto from 'node:crypto';
 import { db, deletePlainRows, writeTombstone } from '../db/db.js';
+import { dropWebPushSubscriptionsOf } from './web-push-subscriptions.js';
 import { getNodeRole, assertPlainTablesWritable } from '../config/node-role.js';
 import {
     conservingTransaction,
@@ -43,6 +44,9 @@ import {
     removalInGraceOf,
     COMMUNITY_DECISION_ACTOR,
     REMOVAL_IS_THE_VOTE_CODE,
+    // Through state-engine, which imports group-keys: importing it from here starts group-keys before group-thread, which
+    // reads one of its words as it loads.
+    markGroupEpochsStaleFor,
 } from '../state-engine.js';
 import { getProfileSwitches } from '../config/node-profile.js';
 import { announceDecisionUpdated, closeRemovalSettledEarly } from '../decisions-engine.js';
@@ -58,7 +62,7 @@ import { moveKnocks } from './knocks.js';
 import { moveKeptNotices } from './kept-notices.js';
 import { moveBlocks } from './member-blocks.js';
 import { moveMemberKeyRows } from './key-move.js';
-import { roleKeyReplacedAlert, accountMovedAlert } from './node-roles.js';
+import { roleKeyReplacedAlert, accountMovedAlert, noteListedRoleStatus } from './node-roles.js';
 import { escapeLike } from '@beanpool/engine';
 
 // ===================== TYPES =====================
@@ -104,10 +108,11 @@ export interface OffboardPreview {
         status: string;
         joinedAt: string;
     };
-    balance: number;
-    commonsBalance: number;
-    costToCommunity: number;
-    projectedCommonsBalance: number;
+    /** Whole hundredths, as every money figure here (`*_c`). */
+    balance_c: number;
+    commonsBalance_c: number;
+    costToCommunity_c: number;
+    projectedCommonsBalance_c: number;
     pendingEscrowsCount: number;
     isSoleOwner: boolean;
     activeMembers: Array<{
@@ -270,11 +275,19 @@ export function issueRekeyCode(
             VALUES (?, 'rekey_pending', ?)
             ON CONFLICT(public_key) DO UPDATE SET reason = 'rekey_pending', invalidated_at = excluded.invalidated_at
         `).run(cleanOld, nowIso);
+        // The held key leaves each of their groups' chat roster (group-keys.ts groupKeyRoster reads isNodeMember): the
+        // chat's epoch goes stale and the roster goes to the guests' homes, as at any roster change. A key an earlier
+        // code still holds is out already: nothing changes.
+        if (!stillHeld) markGroupEpochsStaleFor(cleanOld);
 
         // Suspend member row so assertMemberActive rejects operations from old device. A member already
         // suspended by an admin or the community (status 'disabled') stays 'disabled': the invalidated key
         // already stops the old device, and overwriting it would let a rekey end the suspension.
+        const wasActive = (db.prepare('SELECT status FROM members WHERE public_key = ?').get(cleanOld) as { status: string | null } | undefined)?.status === 'active';
         db.prepare("UPDATE members SET status = 'suspended', updated_at = ? WHERE public_key = ? AND status != 'disabled'").run(nowIso, cleanOld);
+        // Out of 'active': a role holder's listed role goes while the code holds them (listNodeRoles), so the next members
+        // delta carries the card. Not from an earlier code's hold, which took it already.
+        if (wasActive) noteListedRoleStatus(cleanOld);
 
         // Insert new pending rekey request
         db.prepare(`
@@ -433,6 +446,15 @@ export function completeRekey(
         // 2. Enumerate and transfer ALL 32 consumers of members.public_key (engine/key-move.ts, which a standby's copy
         // follows with too), each row but a copy of an event stamped so the standby's next copy carries the move.
         moveMemberKeyRows(cleanOld, cleanNew, nowIso, { keepStamps: false });
+        // The member directory (GET /api/members) lists them under the new key now: a card that moved, so a phone's delta
+        // read (joined_at or profile_updated_at after its cursor) must carry the row, as a node role's change does
+        // (node-roles.ts noteRoleChanged). It didn't: a phone kept only the old key's card until its hourly full read, and a
+        // DM with the member, its "key changed" line included, named them by the conversation's id (walk of #3263).
+        // Here, never in moveMemberKeyRows: a standby's follow keeps the main server's stamps.
+        db.prepare('UPDATE members SET profile_updated_at = ? WHERE public_key = ?').run(nowIso, cleanNew);
+        // The new key joins each of their groups' chat roster: stale, and the roster to the guests' homes. Here, never in
+        // moveMemberKeyRows, which a standby's follow runs too, and a standby queues nothing (group-guests.ts queueToHome).
+        markGroupEpochsStaleFor(cleanNew);
         if (keepSuspended) db.prepare("UPDATE members SET status = 'suspended', updated_at = ? WHERE public_key = ?").run(nowIso, cleanNew);
 
         // What the main server moves by rules of its own, each stamped so the move replicates.
@@ -646,6 +668,8 @@ export function cancelRekeyCode(
         // A standby only adds replaced keys, so the hold's delete reaches it as a tombstone (engine/sync.ts
         // applyTombstoneLocally), and a server that takes over lets the key in, as this one now does.
         writeTombstone('invalidated_keys', cleanOld);
+        // The key is back in each of their groups' chat roster: stale, and the roster to the guests' homes.
+        markGroupEpochsStaleFor(cleanOld);
         // issueRekeyCode wrote 'suspended' unless the member was 'disabled'; only that 'suspended' is put back. A report's
         // suspension wrote the same 'suspended' before it was a pause, and recorded it on a waiting code's prior_status,
         // so the recorded status is the answer: a report's action that suspended nobody changes nothing. Any other
@@ -667,6 +691,8 @@ export function cancelRekeyCode(
             exactly(db.prepare('UPDATE members SET status = ?, updated_at = ? WHERE public_key = ? AND status = \'suspended\'').run(target, nowIso, cleanOld).changes,
                 'the member’s status changed meanwhile');
             restored = target;
+            // Back to 'active': a role holder's listed role shows again (listNodeRoles), and the next members delta carries it.
+            if (target === 'active') noteListedRoleStatus(cleanOld);
         }
         exactly(db.prepare(`
             INSERT INTO system_logs (timestamp, level, category, message, metadata)
@@ -852,7 +878,7 @@ export function getOffboardPreview(publicKey: string): OffboardPreview {
     const settles = removalToSettle(cleanPub);
 
     const balanceInfo = getBalance(cleanPub);
-    const balance = balanceInfo.balance;
+    const balance = balanceInfo.balance_c;
     const commonsBalance = getCommonsBalanceExact();
     const isOwner = isSoleOwner(cleanPub);
 
@@ -880,10 +906,10 @@ export function getOffboardPreview(publicKey: string): OffboardPreview {
             status: member.status || 'active',
             joinedAt: member.joinedAt || new Date().toISOString(),
         },
-        balance,
-        commonsBalance,
-        costToCommunity,
-        projectedCommonsBalance,
+        balance_c: balance,
+        commonsBalance_c: commonsBalance,
+        costToCommunity_c: costToCommunity,
+        projectedCommonsBalance_c: projectedCommonsBalance,
         pendingEscrowsCount: pendingEscrows,
         isSoleOwner: isOwner,
         activeMembers,
@@ -996,8 +1022,8 @@ export function executeOffboard(
         // prune_zero_balance. The two can only disagree about the sign when the shown figure is 0.00, i.e.
         // under half a cent either way, and that dust is left to `adminPruneUser`, which settles the exact
         // balance itself.
-        const shownBalance = getBalance(cleanPub).balance;
-        const balance = ledger.getAccount(cleanPub).balance;
+        const shownBalance = getBalance(cleanPub).balance_c;
+        const balance = ledger.getAccount(cleanPub).balance_c;
         balanceSettled = balance;
 
         if (shownBalance > 0) {
@@ -1080,6 +1106,12 @@ export function executeOffboard(
             deletePlainRows('push_tokens', 'public_key = ?', cleanPub);
         } catch {
             // Non-blocking
+        }
+        // And their browsers (engine/web-push-subscriptions.ts, this server's own: no tombstone).
+        try {
+            dropWebPushSubscriptionsOf(cleanPub);
+        } catch {
+            // Non-blocking: the tidy-up lets a removed member's browsers go too
         }
 
         // Full audit record in system_logs

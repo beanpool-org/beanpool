@@ -23,7 +23,10 @@ import AsyncStorage from '@react-native-async-storage/async-storage';
 import type { BeanPoolIdentity } from './identity';
 import { communityName } from './community-name';
 import { communitySwitched } from './community-switch';
+import { whileCommunityMoves, writeCommunityAddress } from './community-move-lock';
 import { assertPlainNodeAddress, plainOriginOf } from './node-url';
+import { takeOffSavedList } from './nodes';
+import { sameCommunityRecord } from './community-index';
 import { SAVED_NODES_STORE_KEY } from './storage-keys';
 import { clearPendingProfileChange } from './pending-profile-sync';
 
@@ -90,9 +93,12 @@ async function defaultSwitchDeps(): Promise<SwitchDeps> {
 export async function switchFromUpdateBlock(url: string, injected?: SwitchDeps): Promise<void> {
     assertPlainNodeAddress(url);
     const deps = injected ?? await defaultSwitchDeps();
-    await deps.closeDB();
-    await deps.storage.setItem(ANCHOR_STORE_KEY, url);
-    await deps.initDB();
+    // A member move (community-move-lock.ts): the copy closed, the address written and the next copy open, in one move.
+    await whileCommunityMoves(async (held) => {
+        await deps.closeDB();
+        await writeCommunityAddress(held, url, deps.storage);
+        await deps.initDB();
+    });
     communitySwitched();
 }
 
@@ -155,36 +161,43 @@ async function defaultLeaveDeps(): Promise<LeaveDeps> {
 
 /**
  * A phone with no account (a join never finished: the block can land on Welcome's invite join) and no other community:
- * `here` comes off it, its cached copy, its list entry, its guest marker and any profile change waiting to reach it
- * (pending-profile-sync.ts), and the phone is set to none. Then the
+ * `here` comes off it, its cached copy, its list entry with its record (nodes.ts takeOffSavedList), its guest marker and
+ * any profile change waiting to reach it (pending-profile-sync.ts), and the phone is set to none. Then the
  * update screen has nothing to hold, and Welcome takes another invite. Its own storage only.
  */
 async function forgetCommunity(here: string, storage: Pick<Storage, 'getItem' | 'setItem'> & { removeItem(key: string): Promise<void> } = AsyncStorage): Promise<void> {
-    try {
-        const { removeCommunityCaches } = await import('./community-cache');
-        await removeCommunityCaches([here]);
-    } catch (e) {
-        console.warn('[Update] The cached copy of the community left could not be removed', e);
-    }
-    await storage.removeItem(ANCHOR_STORE_KEY);
+    // A member move (community-move-lock.ts): the copy closed and gone, and the address taken off, in one move.
+    await whileCommunityMoves(async (held) => {
+        try {
+            const { removeCommunityCaches } = await import('./community-cache');
+            await removeCommunityCaches([here]);
+        } catch (e) {
+            console.warn('[Update] The cached copy of the community left could not be removed', e);
+        }
+        await writeCommunityAddress(held, null, storage);
+    });
     // No community on the phone: the update screen's block comes down (utils/community-switch.ts).
     communitySwitched();
     const hereAddress = plainOriginOf(here);
-    const isHere = (url: unknown) => plainOriginOf(url) === hereAddress;
-    for (const [key, entryUrl] of [[SAVED_NODES_STORE_KEY, (n: unknown) => (n && typeof n === 'object' ? (n as { url?: unknown }).url : n)], [GUEST_NODES_STORE_KEY, (n: unknown) => n]] as const) {
-        try {
-            const parsed: unknown = JSON.parse((await storage.getItem(key)) ?? '[]');
-            if (Array.isArray(parsed) && parsed.some((n) => isHere(entryUrl(n)))) {
-                await storage.setItem(key, JSON.stringify(parsed.filter((n) => !isHere(entryUrl(n)))));
-            }
-        } catch (e) {
-            console.warn('[Update] The community left could not be taken off a list', e);
+    const isHere = (url: unknown) => plainOriginOf(url) === hereAddress || sameCommunityRecord(url, here);
+    try {
+        const parsed: unknown = JSON.parse((await storage.getItem(GUEST_NODES_STORE_KEY)) ?? '[]');
+        if (Array.isArray(parsed) && parsed.some(isHere)) {
+            await storage.setItem(GUEST_NODES_STORE_KEY, JSON.stringify(parsed.filter((n) => !isHere(n))));
         }
+    } catch (e) {
+        console.warn('[Update] The community left could not be taken off the guest markers', e);
     }
     try {
         await clearPendingProfileChange(here, undefined, storage);
     } catch (e) {
         console.warn('[Update] The profile change waiting for the community left could not be removed', e);
+    }
+    try {
+        // Last, its record with its row (nodes.ts takeOffSavedList): the profile change above is kept under that record.
+        await takeOffSavedList(here, isHere, storage);
+    } catch (e) {
+        console.warn('[Update] The community left could not be taken off the saved list', e);
     }
 }
 

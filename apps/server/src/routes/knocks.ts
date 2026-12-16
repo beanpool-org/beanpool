@@ -4,15 +4,31 @@
  *
  * The applicant, signed with their own key (the same key on every node), not a member here (a key a re-key replaced
  * gets 403 `key_invalidated` from both):
- *   POST /api/join/knock          { message, callsign, avatar?, fromNode?, toNode? }  → 201 { knock: { status: 'pending' } }
- *                                   (400 `wrong_community` for a knock whose `toNode` names another community; see below)
- *   GET  /api/join/knock/status   → { status: 'none' | 'pending' } | { status: 'approved', invite, expiresAt }
+ *   POST /api/join/knock          { message, callsign, avatar?, fromNode?, toNode?, peek?, forumPosts?, forumSecret? }
+ *                                   → 201 { knock: { status: 'pending' } }
+ *                                   (`forumPosts`: up to three of the applicant's posts on the worldwide forum, each
+ *                                   { postId, topicId, number }, anything else sent with one dropped, with `forumSecret`,
+ *                                   their secret there (forums F11, engine/forum-ask-posts.ts): 400 `too_many_forum_posts`
+ *                                   for a fourth, 400 `bad_forum_posts`
+ *                                   for one that doesn't read or comes without a secret. The proof of each is made here with
+ *                                   the signing key; the secret is kept nowhere; no other server is asked anything, so the
+ *                                   request is taken whatever the worldwide community does)
+ *                                   (400 `wrong_community` for a knock whose `toNode` names another community; see below.
+ *                                   `peek`: the ticket of the link shared outside that the stranger read, engine/knocks.ts
+ *                                   "Where it came from": kept as its post and sharer when it opens its post now, and
+ *                                   otherwise left out; never a refusal, and the answer is the same either way)
+ *   GET  /api/join/knock/status   → { status: 'none' | 'pending' } | { status: 'approved', invite, expiresAt, member? }
  *   POST /api/join/knock/cancel   → 200 { knock: { status: 'cancelled' } } | 404 `not_found` ("Cancel my request"; the key
  *                                   may ask again after KNOCK_RULES.cancelBlockHours, 409 `knock_cancelled` before)
  * Any member (tiers gate nothing), signed; where only admins invite (the door, config/door.ts), only an owner or admin,
  * and anyone else is answered 403 `admins_only`:
- *   GET  /api/join/knocks?limit&offset          → { knocks: [{ id, pubkey, callsign, message, avatar, fromNode, createdAt }], total, limit, offset }
- *   POST /api/join/knocks/:id/approve           → { knock: { id, status: 'approved' }, invite: { code, expiresAt } }
+ *   GET  /api/join/knocks?limit&offset          → { knocks: [{ id, pubkey, callsign, message, avatar, fromNode, createdAt, via, forum }], total, limit, offset }
+ *                                               (`via`: { title, sharer } of the listing shared outside it came after, or null;
+ *                                               `forum`: { at, posts: [{ postId, topicId, number, proof }] }, the
+ *                                               applicant's forum posts on the worldwide community at `at`, or null)
+ *   POST /api/join/knocks/:id/approve           { vouchAmount?, namesEntry?, namesEntryId? }
+ *                                               → { knock: { id, status: 'approved' }, invite: { code, expiresAt, vouchAmount? } }
+ *                                               (a vouch from the answerer's own budget, engine/vouchers.ts: its refusals)
  *   POST /api/join/knocks/:id/decline           → { knock: { id, status: 'declined' } }   ("Not now")
  * The operator (the admin session or password, like the rest of Settings):
  *   GET  /api/local/admin/knocks                → { acceptKnocks, takingKnocks, open }
@@ -75,13 +91,16 @@ import {
     type KnockRefusal, type AnswerRefusal,
 } from '../engine/knocks.js';
 import { openJoinKeyInvalidated } from '../engine/open-join.js';
+import { noteAskedFrom, peekProvenance } from '../engine/peek-tickets.js';
+import { knockForumPosts } from '../engine/forum-ask-posts.js';
 import { mayInviteHere, ADMINS_ONLY, ADMINS_ONLY_ANSWER_MESSAGE } from '../config/door.js';
 import { NamesListError } from '../engine/names-list.js';
+import { VoucherError } from '../engine/vouchers.js';
 import { assertMayStorePhotoBytes, incomingPhotoBytes } from '../engine/photo-upload-budget.js';
 import { respondProfileRefusal } from './profile-feature-gate.js';
 import { audienceStanding, isLocalNetworkHost, normalizeAddress } from '../engine/own-addresses.js';
 import type { RouteDeps } from './types.js';
-import { word, wordsFor } from '@beanpool/core';
+import { word, wordsFor, CALLSIGN_LINK_CODE, KNOCK_MESSAGE_MIN_CHARS, notANameIn, notANameWords } from '@beanpool/core';
 // A refusal with values in it, in English as a template literal wrote it, its sentence marked for the way out to find
 // again in the member's language (member-words.ts).
 const { t: tr } = wordsFor('en');
@@ -153,6 +172,9 @@ function parseMessage(raw: unknown): Parsed<string> {
     if (typeof raw !== 'string') return { ok: false, error: "'message' is required: a few words about yourself." };
     const message = raw.replace(CONTROL, '').trim();
     if (!message) return { ok: false, error: word('Please say a few words about yourself.') };
+    // The fewest (Marty, 27 Nov 2026), counted as the most is: core's one constant, which both apps' forms hold to too, and
+    // core knock-message.ts counts as this does. An older app shows these words in its refusal line.
+    if (chars(message) < KNOCK_MESSAGE_MIN_CHARS) return { ok: false, error: tr('Please say a little more about yourself: at least {n} characters.', { n: KNOCK_MESSAGE_MIN_CHARS }) };
     if (chars(message) > KNOCK_RULES.messageChars) return { ok: false, error: tr('Please keep your message to {n} characters.', { n: KNOCK_RULES.messageChars }) };
     return { ok: true, value: message };
 }
@@ -176,7 +198,7 @@ function parseFromNode(raw: unknown): Parsed<string | null> {
     const host = raw.trim().toLowerCase().replace(/^https?:\/\//, '').replace(/\/.*$/, '');
     const label = '[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?';
     if (host.length > 253 || !new RegExp(`^${label}(?:\\.${label})*(?::\\d{1,5})?$`).test(host)) {
-        return { ok: false, error: "'fromNode' must be a node's address, like global.beanpool.org." };
+        return { ok: false, error: "'fromNode' must be a node's address, like riverside.example.org." };
     }
     return { ok: true, value: host };
 }
@@ -272,14 +294,26 @@ export function createKnockRoutes(deps: RouteDeps): Router {
         if (refusal) return refuseKnock(ctx, refusal);
 
         const body = (ctx as any).requestBody || {};
+        // The name a yes joins with (the app redeems its invite under it): an invite or a web address is no name, refused here
+        // as the redeem would refuse it (core name-box.ts), read whole before its length (a pasted link is longer than a name).
+        const notAName = typeof body.callsign === 'string' ? notANameIn(body.callsign) : null;
+        if (notAName) return answer(ctx, 400, notANameWords(notAName), CALLSIGN_LINK_CODE);
         const callsign = parseCallsign(body.callsign);
         if (!callsign.ok) return answer(ctx, 400, callsign.error, 'bad_request');
+        // And the name as it is kept: notANameIn reads only the first part of a long text (NAME_BOX_READ_CHARS), and this
+        // cleaning drops control characters and runs of spaces from inside a name, so a link padded with them past that
+        // part would come out of it whole ("A", 2,500 of them, "https://x.co" is kept as "Ahttps://x.co").
+        const keptNotAName = notANameIn(callsign.value);
+        if (keptNotAName) return answer(ctx, 400, notANameWords(keptNotAName), CALLSIGN_LINK_CODE);
         const message = parseMessage(body.message);
         if (!message.ok) return answer(ctx, 400, message.error, 'bad_request');
         const avatar = parseAvatar(body.avatar);
         if (!avatar.ok) return answer(ctx, 400, avatar.error, 'bad_request');
         const fromNode = parseFromNode(body.fromNode);
         if (!fromNode.ok) return answer(ctx, 400, fromNode.error, 'bad_request');
+        // Up to three forum posts, each kept with the proof the signing key and the secret make (never the secret itself).
+        const forum = knockForumPosts(body.forumPosts, body.forumSecret, applicant);
+        if (!forum.ok) return answer(ctx, 400, forum.error, forum.code);
 
         const incomingBytes = incomingPhotoBytes(avatar.value);
         if (incomingBytes > 0) {
@@ -291,6 +325,11 @@ export function createKnockRoutes(deps: RouteDeps): Router {
             }
         }
 
+        // The shared link it came with, if any, and only while its ticket opens its post: a ticket that opens nothing (or
+        // isn't one) leaves the knock plain, never refused, and the stranger is answered the same either way.
+        let via: ReturnType<typeof peekProvenance> = null;
+        try { via = peekProvenance(body.peek); } catch { via = null; }
+
         let outcome;
         try {
             outcome = submitKnock({
@@ -300,13 +339,18 @@ export function createKnockRoutes(deps: RouteDeps): Router {
                 avatar: avatar.value,
                 fromNode: fromNode.value,
                 address: clientLimiterKey(ctx),
+                via: via ? { postId: via.postId, sharer: via.sharer } : null,
+                forumPosts: forum.kept,
             });
         } catch (e) {
             if (respondProfileRefusal(ctx, e)) return;
             throw e;
         }
         if (!outcome.ok) return refuseKnock(ctx, outcome.reason);
-        notifyKnockReceived();
+        if (via) {
+            try { noteAskedFrom(via.ticketId); } catch { /* a count only: the knock is taken */ }
+        }
+        notifyKnockReceived(Date.now(), via?.sharer ?? null);
         ctx.status = 201;
         ctx.body = { knock: { status: 'pending' } };
     });
@@ -362,11 +406,15 @@ export function createKnockRoutes(deps: RouteDeps): Router {
         const names = body.namesEntry !== undefined || body.namesEntryId !== undefined
             ? { entry: body.namesEntry as { id?: unknown; ciphertext?: unknown; keyId?: unknown } | undefined, entryId: body.namesEntryId }
             : undefined;
+        // `vouchAmount`: a vouch the invite carries, from the answering member's own budget (engine/vouchers.ts).
         let outcome: ReturnType<typeof approveKnock>;
         try {
-            outcome = approveKnock(String(ctx.params.id), member, Date.now(), names);
+            outcome = approveKnock(String(ctx.params.id), member, Date.now(), names, body.vouchAmount);
         } catch (e) {
             if (e instanceof NamesListError) return answer(ctx, e.status, e.message, e.code);
+            // A vouch refused, or Beans off for one: its status, code and sentence; the request to join is still waiting.
+            if (e instanceof VoucherError) return answer(ctx, e.status, e.message, e.code);
+            if (respondProfileRefusal(ctx, e)) return;
             throw e;
         }
         if (!outcome.ok) return refuseAnswer(ctx, outcome.reason);

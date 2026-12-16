@@ -1,8 +1,10 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react';
-import { View, Text, StyleSheet, Pressable, TextInput, ActivityIndicator, Alert, BackHandler, Platform } from 'react-native';
+import { View, Text, StyleSheet, Pressable, TextInput, ActivityIndicator, BackHandler, Platform } from 'react-native';
+import { Alert } from '../utils/keyboard-alert';
 import { SafeAreaView, useSafeAreaInsets } from 'react-native-safe-area-context';
 import { KeyboardAwareScrollView } from 'react-native-keyboard-controller';
 import { router, ErrorBoundary, useFocusEffect, useLocalSearchParams } from 'expo-router';
+import { leaveScreen } from '../utils/leave-screen';
 import { MaterialCommunityIcons } from '@expo/vector-icons';
 import { StatusBar } from 'expo-status-bar';
 import { useTheme, useStyles } from './ThemeContext';
@@ -20,7 +22,7 @@ import { DOOR_WORK_MESSAGES, passDoorCheck, workPastCheck } from '../utils/door-
 import { useDoorCheck } from '../components/DoorCheckSheet';
 import { DoorChoices, DoorWorkProgress } from '../components/WordsDoor';
 import { startOneWayBack } from '../utils/one-way-back';
-import { vaultCopyKnown } from '../utils/vault';
+import { vaultSignInCopyKnown } from '../utils/vault';
 import { ACCOUNT_DOOR_MESSAGES, accountKeyForDoor, finishJoinFromAccount, rememberAccountClosed } from '../utils/global-join-existing';
 import { commitOpenDoorKey, finishOpenDoorJoin, openDoorKeyForThisPhone, openDoorKeyIsNew, releaseOpenDoorKey } from '../utils/open-door-key';
 import { doorJoinOut, getPendingOnboarding } from '../utils/onboarding-state';
@@ -33,13 +35,14 @@ import { SSO_PROVIDER_NAMES, type SsoProvider } from '../utils/sso-providers';
 import { FROM_LINK } from '../utils/global-link';
 import { doorNodeFromParam, restoreAtDoorHref, takeDoorTap, type DoorNode } from '../utils/open-door';
 import {
-    doorAnswerWords, doorKeeperWords, doorNameCheckWords, doorRefusalWords, doorScreenWords, globalPlace, joinedGlobalBodyWords, joinedTitle,
+    doorAnswerWords, doorKeeperWords, doorNameCheckWords, doorRefusalWords, doorScreenWords, globalPlace, joinedGlobalBodyWords, joinedPlaceWords,
     newPhoneDoorWords, phoneDoorLineWords, placeAt, type DoorPlace,
 } from '../utils/open-door-words';
+import { twoParagraphs } from '../utils/alert-words';
 import { askCommunityName } from '../utils/community-name';
 import { getSavedNodes } from '../utils/nodes';
 import { plainOriginOf } from '../utils/node-url';
-import { t, tn } from '@beanpool/core';
+import { NAME_BOX_WORDS, notANameIn, t, tn } from '@beanpool/core';
 
 export { ErrorBoundary };
 
@@ -114,14 +117,12 @@ function DoorHeader({ title, onBack, backEnabled }: { title: string; onBack: () 
 }
 
 function backOrHome() {
-    if (router.canGoBack()) router.back();
-    else router.replace('/(tabs)');
+    leaveScreen(router, 'join-open-door');
 }
 
 /** Out of the door with nowhere to go back to: home for an account, the first screen for a phone with none. */
 function backOrStart(kind: 'existing' | 'new' | null) {
-    if (router.canGoBack()) router.back();
-    else router.replace(kind === 'new' ? '/welcome' : '/(tabs)');
+    leaveScreen(router, 'join-open-door', kind === 'new' ? { fallback: '/welcome' } : {});
 }
 
 /**
@@ -434,6 +435,12 @@ function OpenDoor({ door, thenParam, fromParam: fromRoute }: { door: DoorNode; t
             setError(tn(2, 'Please choose a name of at least {n} characters.', 'Please choose a name of at least {n} characters.'));
             return;
         }
+        // An invite or a web address is no name (core name-box.ts; card callsign-link-guard): the door refuses it too.
+        const notAName = notANameIn(name);
+        if (notAName) {
+            setError(t(NAME_BOX_WORDS[notAName]));
+            return;
+        }
         setLoading(true);
         setError(null);
         nameCheckRef.current?.abort();
@@ -476,6 +483,12 @@ function OpenDoor({ door, thenParam, fromParam: fromRoute }: { door: DoorNode; t
         const typed = name.trim().slice(0, MAX_JOIN_NAME).trim();
         if (typed.length < 2) {
             setError(tn(2, 'Please choose a name of at least {n} characters.', 'Please choose a name of at least {n} characters.'));
+            return;
+        }
+        // An invite or a web address is no name (core name-box.ts; card callsign-link-guard): the door refuses it too.
+        const notAName = notANameIn(name);
+        if (notAName) {
+            setError(t(NAME_BOX_WORDS[notAName]));
             return;
         }
         setLoading(true);
@@ -550,9 +563,10 @@ function OpenDoor({ door, thenParam, fromParam: fromRoute }: { door: DoorNode; t
                     ...(door.global ? {} : { at: { url: doorUrl, name: knownName } }),
                 });
                 doorWork.stop();
-                // In by 12 words: unless the key vault already keeps a copy of this key (a way back in every community),
-                // the account has one way back here, and the card says so (utils/one-way-back.ts).
-                if (joined && joinedBy === 'words' && !(await vaultCopyKnown(account.identity.publicKey))) {
+                // In by 12 words: unless the key vault already keeps a sign-in's copy of this key (a way back in every
+                // community; a community's half there is not one), the account has one way back here, and the card says so
+                // (utils/one-way-back.ts).
+                if (joined && joinedBy === 'words' && !(await vaultSignInCopyKnown(account.identity.publicKey))) {
                     await startOneWayBack(account.identity.publicKey, doorUrl);
                 }
             } catch {
@@ -568,7 +582,8 @@ function OpenDoor({ door, thenParam, fromParam: fromRoute }: { door: DoorNode; t
             // of the community it left (a stranger, when the door was opened from the not-recognised screen) can't send the
             // member back there on the way to the profile step.
             await recheck().catch(() => 'unknown');
-            Alert.alert(joinedTitle(place, joined.title), joinedGlobalBodyWords(joined.body), [{
+            // Where they now are leads the message, under a short title (a community's name can be 120 characters).
+            Alert.alert(t('Welcome'), twoParagraphs(joinedPlaceWords(place, joined.title), joinedGlobalBodyWords(joined.body)), [{
                 text: t('Next'),
                 // As after any second community: the name and photo for this one, then home.
                 // Started from the pairing screen's refusal (`then=pair-device`): back there to scan again, after the profile.
@@ -777,7 +792,14 @@ function OpenDoor({ door, thenParam, fromParam: fromRoute }: { door: DoorNode; t
                             {error && <Text style={[styles.error, { marginTop: 12 }]} accessibilityLiveRegion="polite">{error}</Text>}
                             {way === 'words' && doorWork.busy && <Text style={styles.helper} accessibilityLiveRegion="polite">{doorWork.busy}</Text>}
                             {way === 'words' && workWaiting && <DoorWorkProgress state={doorWork.state('words')} colors={colors} />}
-                            <Pressable style={styles.primary} onPress={way === 'words' ? handleWordsJoin : handleJoin} disabled={loading} accessibilityRole="button" accessibilityLabel={t('Join')}>
+                            <Pressable
+                                style={styles.primary}
+                                onPress={way === 'words' ? handleWordsJoin : handleJoin}
+                                disabled={loading}
+                                accessibilityRole="button"
+                                accessibilityLabel={t('Join')}
+                                accessibilityState={{ disabled: loading, busy: loading }}
+                            >
                                 {loading ? <ActivityIndicator color={colors.text.inverse} /> : <Text style={styles.primaryText}>{t('Join →')}</Text>}
                             </Pressable>
                             <Pressable style={styles.secondary} onPress={signInAgain} disabled={!ways.otherSignIn} accessibilityRole="button">

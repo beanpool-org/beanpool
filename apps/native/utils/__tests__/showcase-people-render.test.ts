@@ -15,7 +15,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import Module from 'node:module';
 import { act, createElement, Fragment } from 'react';
 import { createRoot, type Root } from 'react-dom/client';
-import { LOCAL_COMMUNITY_LINES } from '@beanpool/core';
+import { LOCAL_COMMUNITY_LINES, inviteFolds } from '@beanpool/core';
 
 (Module as any)._extensions['.png'] = (m: { exports: unknown }) => { m.exports = 1; };
 (globalThis as any).__DEV__ = false;
@@ -26,9 +26,12 @@ const sent = vi.hoisted(() => ({ shares: [] as unknown[], clips: [] as unknown[]
 vi.mock('react-native', () => {
     const roles: Record<string, string> = { header: 'heading', button: 'button' };
     const el = (tag: string) => (props: Record<string, any>) => {
-        const { children, onPress, accessibilityLabel, accessibilityRole, testID } = props;
+        const { children, onPress, accessibilityLabel, accessibilityRole, testID, placeholder, value, onChangeText } = props;
         const attrs: Record<string, unknown> = {};
         if (testID) attrs['data-testid'] = testID;
+        if (placeholder) attrs.placeholder = placeholder;
+        // A field the member types in (People's invite box): what they type reaches the screen.
+        if (onChangeText) { attrs.onChange = (e: { target: { value: string } }) => onChangeText(e.target.value); attrs.value = value ?? ''; }
         if (onPress) attrs.onClick = (e: { stopPropagation(): void }) => { e.stopPropagation(); onPress({ stopPropagation() {} }); };
         if (accessibilityLabel) attrs['aria-label'] = accessibilityLabel;
         if (accessibilityRole && roles[accessibilityRole]) attrs.role = roles[accessibilityRole];
@@ -80,7 +83,16 @@ vi.mock('expo-clipboard', () => ({ setStringAsync: async (v: unknown) => { sent.
 vi.mock('react-native-keyboard-controller', () => ({
     KeyboardAvoidingView: ({ children }: { children?: unknown }) => createElement('div', null, children as any),
     KeyboardAwareScrollView: ({ children }: { children?: unknown }) => createElement('div', null, children as any),
+    // The ask sheet's lift (components/InviteAsks.tsx, useModalKeyboardLift): no keyboard here.
+    useKeyboardState: (pick: (s: { height: number; isVisible: boolean }) => unknown) => pick({ height: 0, isVisible: false }),
 }));
+vi.mock('react-native-safe-area-context', () => ({
+    useSafeAreaInsets: () => ({ top: 0, bottom: 0, left: 0, right: 0 }),
+    // The voucher card's modal (people.tsx, slice V2) sits in one.
+    SafeAreaView: ({ children }: { children?: unknown }) => createElement('div', null, children as any),
+}));
+// People reads the vouchers block through utils/names-list.ts, which keeps the names key in the secure store: nothing here.
+vi.mock('expo-secure-store', () => ({ WHEN_UNLOCKED_THIS_DEVICE_ONLY: 6, getItemAsync: async () => null, setItemAsync: async () => {}, deleteItemAsync: async () => {} }));
 vi.mock('../../app/ThemeContext', async () => {
     const { lightColors } = await import('../../constants/colors');
     return {
@@ -120,6 +132,8 @@ vi.mock('../../components/MyJoinRequests', () => ({ MyJoinRequests: () => null }
 vi.mock('../../components/MemberAvatar', () => ({ MemberAvatar: () => createElement('span', { 'data-avatar': 'true' }) }));
 vi.mock('../blocklist', () => ({ getBlockedUsers: async () => [], BLOCKLIST_UPDATED_EVENT: 'blocklist_updated' }));
 
+// People asks where the member is to end a Show credit visit (utils/people-visit.ts; its own test and people-show-credit-visit-render.test.ts): nothing here leaves the tab.
+vi.mock('../people-visit', () => ({ usePeopleVisitEnds: () => 0 }));
 import PeopleScreen from '../../app/(tabs)/people';
 
 const NODE = 'https://global.example';
@@ -144,6 +158,7 @@ function recordingFetch(holdProfile: boolean) {
 let host: HTMLDivElement;
 let root: Root;
 beforeEach(() => {
+    inviteFolds.clear();
     host = document.createElement('div');
     document.body.appendChild(host);
     root = createRoot(host);
@@ -181,6 +196,12 @@ describe("the control: a local community's Invites, the same screen", () => {
         rememberProfile('local', { invites: true, showcase: false });
         await render(createElement(PeopleScreen));
         await act(async () => { land(INVITES, { invites: [OWN_CODE, USED_CODE] }); });
+        await settle();
+        // Pending and Joined are folded until opened, with their counts in the row.
+        expect(text()).toContain('Pending (1)');
+        expect(text()).toContain('Joined (1)');
+        expect(text()).not.toContain('OWN-CODE-7731');
+        await act(async () => { (host.querySelector('[data-testid="invites-pending-fold"]') as HTMLElement).click(); });
         await settle();
         const t = text();
         const buttons = Array.from(host.querySelectorAll('button')).map(b => (b.getAttribute('aria-label') || b.textContent || '').trim());
@@ -287,5 +308,85 @@ describe("a phone that has never heard the worldwide community's profile", () =>
         await settle();
         expect(text()).not.toContain('OWN-CODE-7731');
         expect(text()).toContain(LOCAL_COMMUNITY_LINES.invites);
+    });
+});
+
+/**
+ * The rule on People's Join Another Community (Marty, board card balance-rule-other-doors, 3 Nov 2026: "Yes, show the
+ * sentence"): an invite typed for another community draws, above Join Community, the one sentence that community's join
+ * screen and rules page say, where it confirms its members, read from it once the typing stops. Nothing to tick or tap.
+ * Never for the member's own community, and nothing before a code is typed. Before this the form said nothing of the
+ * rule: the "rule on" test fails there.
+ */
+describe("the joined community's rule on People's Join Another Community", () => {
+    const OTHER = 'https://riverside.example';
+    const RULE = { known: true, knownFloor: 100, debtLinePct: 30, quietDays: 21, debtLineFrom: null, quietDaysFrom: null };
+    const SENTENCE = "The admins also keep a list of confirmed members who owe more than 30% of their credit line, or are in debit and haven't made a sale for 21 days.";
+    const rules = { by: new Map<string, unknown>() };
+    beforeEach(() => {
+        rules.by.clear();
+        rememberProfile('local', { invites: true, showcase: false });
+        const others = recordingFetch(false);
+        globalThis.fetch = vi.fn((url: unknown, init?: RequestInit) => {
+            const u = String(url);
+            if (u.endsWith('/api/community/known-rule')) {
+                net.calls.push(`fetch ${u}`);
+                const body = rules.by.get(u.replace('/api/community/known-rule', ''));
+                return Promise.resolve(body ? new Response(JSON.stringify(body), { status: 200 }) : new Response('{"error":"Not found"}', { status: 404 }));
+            }
+            return others(url as any, init);
+        }) as typeof fetch;
+    });
+    const typeInvite = async (v: string) => {
+        const box = host.querySelector('input[placeholder="Invite URL or token"]') as HTMLInputElement | null;
+        expect(box, "People's invite box").not.toBeNull();
+        const setValue = Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, 'value')!.set!;
+        await act(async () => { setValue.call(box, v); box!.dispatchEvent(new Event('input', { bubbles: true })); });
+        // The typing stops: the read waits 600 ms, as the join screen's does.
+        await act(async () => { await new Promise((r) => setTimeout(r, 700)); });
+        await settle();
+    };
+    const ruleLine = () => host.querySelector('[data-testid="people-join-rule"]')?.textContent ?? null;
+    const ruleReads = () => net.calls.filter((c) => c.endsWith('/api/community/known-rule'));
+
+    it('nothing typed: no sentence, and nothing read for it', async () => {
+        rules.by.set(NODE, RULE);
+        await render(createElement(PeopleScreen));
+        expect(host.querySelector('input[placeholder="Invite URL or token"]')).not.toBeNull();
+        expect(ruleLine()).toBeNull();
+        expect(ruleReads()).toEqual([]);
+    });
+
+    it("rule on: an invite link to another community draws that community's sentence, read from it", async () => {
+        rules.by.set(OTHER, RULE);
+        await render(createElement(PeopleScreen));
+        await typeInvite(`${OTHER}/?invite=INV-ABCD-EFGH`);
+        expect(ruleLine()).toBe(SENTENCE);
+        expect(ruleReads()).toEqual([`fetch ${OTHER}/api/community/known-rule`]);
+        expect(host.querySelector('input[type="checkbox"]')).toBeNull();
+    });
+
+    it('rule off there: no sentence', async () => {
+        rules.by.set(OTHER, { known: false });
+        await render(createElement(PeopleScreen));
+        await typeInvite(`${OTHER}/?invite=INV-ABCD-EFGH`);
+        expect(ruleReads()).toEqual([`fetch ${OTHER}/api/community/known-rule`]);
+        expect(ruleLine()).toBeNull();
+    });
+
+    it("a bare code joins nowhere new (the member's own community): no sentence, even where it has the rule", async () => {
+        rules.by.set(NODE, RULE);
+        await render(createElement(PeopleScreen));
+        await typeInvite('INV-ABCD-EFGH');
+        expect(ruleLine()).toBeNull();
+        expect(ruleReads()).toEqual([]);
+    });
+
+    it('an invite naming an address that is not plain: no sentence, and the screen still draws', async () => {
+        await render(createElement(PeopleScreen));
+        await typeInvite('https://user@riverside.example/?invite=INV-ABCD-EFGH');
+        expect(host.querySelector('input[placeholder="Invite URL or token"]')).not.toBeNull();
+        expect(ruleLine()).toBeNull();
+        expect(ruleReads()).toEqual([]);
     });
 });

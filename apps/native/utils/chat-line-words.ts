@@ -13,7 +13,7 @@
  *
  * Anything else, a member's words above all, is shown exactly as written.
  */
-import { t, tn, word, type WordKey, DM_LINE_DELETED_TEXT, DM_LINE_NOT_ENCRYPTED_TEXT, DM_LINE_NOT_VERIFIED_TEXT } from '@beanpool/core';
+import { t, tn, word, requestsLimitedWords, formatHundredths, parseHundredths, type WordKey, DM_LINE_DELETED_TEXT, DM_LINE_NOT_ENCRYPTED_TEXT, DM_LINE_NOT_VERIFIED_TEXT } from '@beanpool/core';
 
 /** utils/name-key-memory.ts markKeyChanged: the details line, alone or after a note the line already had. */
 const KEY_CHANGED_DETAILS = "This phone knew this name on another key, and the new key hasn't confirmed it was theirs.";
@@ -35,7 +35,6 @@ const FIXED: Readonly<Record<string, WordKey>> = {
     [DM_LINE_NOT_VERIFIED_TEXT]: word("🔒 This message couldn't be verified, so it isn't shown."),
     [DM_LINE_NOT_ENCRYPTED_TEXT]: word("⚠️ This message wasn't encrypted, so BeanPool can't confirm who wrote it. It isn't shown."),
     [DM_LINE_DELETED_TEXT]: word('This message was deleted'),
-    "Sent from an older version of the app: BeanPool can't confirm who wrote it.": word("Sent from an older version of the app: BeanPool can't confirm who wrote it."),
     'Shown out of the order it was written in.': word('Shown out of the order it was written in.'),
     'Moved here from another conversation.': word('Moved here from another conversation.'),
     "From your community's admins. Not a private message: the community's server can read it.": word("From your community's admins. Not a private message: the community's server can read it."),
@@ -45,7 +44,7 @@ const FIXED: Readonly<Record<string, WordKey>> = {
     // utils/group-chat-lines.ts: the notice above a group chat's box, and why a line wasn't sent or changed.
     "This community's node is older and can read this group's chat. It will be locked once the node is updated.": word("This community's node is older and can read this group's chat. It will be locked once the node is updated."),
     "End-to-end encrypted: only this group's members can read it. The node sees who wrote, when, mentions, what each line answers, and reactions.": word("End-to-end encrypted: only this group's members can read it. The node sees who wrote, when, mentions, what each line answers, and reactions."),
-    "This node now says this chat isn't locked. This phone has held its keys, so it still locks every message, and sends nothing it can't lock.": word("This node now says this chat isn't locked. This phone has held its keys, so it still locks every message, and sends nothing it can't lock."),
+    "This node now says this chat isn't locked. This phone has seen it locked, so it still locks every message, and sends nothing it can't lock.": word("This node now says this chat isn't locked. This phone has seen it locked, so it still locks every message, and sends nothing it can't lock."),
     'Only members of this group can open its chat': word('Only members of this group can open its chat'),
     "This phone knows this conversation as a direct message, not a group's chat. Nothing was sent.": word("This phone knows this conversation as a direct message, not a group's chat. Nothing was sent."),
     "This message's key isn't on this phone, so it can't be edited here.": word("This message's key isn't on this phone, so it can't be edited here."),
@@ -59,10 +58,20 @@ const FIXED: Readonly<Record<string, WordKey>> = {
     'Failed to deliver message.': word('Failed to deliver message.'),
     'Failed to send image.': word('Failed to send image.'),
     "Photos can't be sent in this chat.": word("Photos can't be sent in this chat."),
+    // utils/db.ts sendVoiceMessage, postGroupChatVoice (voice messages, slice V3).
+    "Voice messages can't be sent in this chat.": word("Voice messages can't be sent in this chat."),
+    // utils/db.ts getConversations: a voice line's preview in the chat list.
+    '🎤 Voice message': word('🎤 Voice message'),
+    "This voice message can't be sent. Record it again.": word("This voice message can't be sent. Record it again."),
+    'Failed to send the voice message.': word('Failed to send the voice message.'),
     'Could not open this group chat.': word('Could not open this group chat.'),
     'Could not open this enterprise chat.': word('Could not open this enterprise chat.'),
     'Could not open this event chat.': word('Could not open this event chat.'),
     'This phone has switched community since this chat was opened.': word('This phone has switched community since this chat was opened.'),
+    // utils/db.ts readWithDeadline (READ_GAVE_UP_TEXT): a read the node never finished answering in time.
+    'Could not reach the node.': word('Could not reach the node.'),
+    // utils/db.ts dealStep and _signedRequest: a deal's step begun for another account than the one on the phone now (slice S6c).
+    'The account on this phone has changed since this chat was opened. Nothing was sent.': word('The account on this phone has changed since this chat was opened. Nothing was sent.'),
     "It isn't sealed, so nothing shows who wrote it.": word("It isn't sealed, so nothing shows who wrote it."),
     // utils/group-line-display.ts: a sealed line that names nobody, or names someone no longer in the group.
     'Unverified': word('Unverified', 'chat line'),
@@ -103,12 +112,23 @@ const PREFIXED: ReadonlyArray<[string, (text: string) => string]> = [
 ];
 
 const NUMBER = String.raw`(\d+(?:\.\d+)?)`;
+/**
+ * A figure db.ts writes in plain ASCII (core hundredthsAsDecimalText: "5", "49.25"), read back as whole hundredths by string
+ * work (never a float), for tn: the plural form from its Beans, `{n}` as formatHundredths writes it in the member's language.
+ * Not a figure (more than two decimals): null, and the line is shown as written.
+ */
+function beansCounted(text: string, say: (n: number, values: { n: string }) => string): string | null {
+    const read = parseHundredths(text, 'en');
+    return read.ok ? say(read.value / 100, { n: formatHundredths(read.value) }) : null;
+}
+/** utils/db.ts formatSystemMessage: a trade's lines with their figure. */
+const BEANS_COUNTED: ReadonlyArray<[RegExp, (n: number, values: { n: string }) => string]> = [
+    [new RegExp(`^${NUMBER} Beans held in trust\\.$`), (n, v) => tn(n, '{n} Beans held in trust.', '{n} Beans held in trust.', v)],
+    [new RegExp(`^Payment of ${NUMBER} Beans released to you\\.$`), (n, v) => tn(n, 'Payment of {n} Beans released to you.', 'Payment of {n} Beans released to you.', v)],
+    [new RegExp(`^Payment of ${NUMBER} Beans released to the provider\\.$`), (n, v) => tn(n, 'Payment of {n} Beans released to the provider.', 'Payment of {n} Beans released to the provider.', v)],
+];
 /** Sentences with a number in them; English writes one form for both where it always has. */
 const COUNTED: ReadonlyArray<[RegExp, (n: number) => string]> = [
-    // utils/db.ts formatSystemMessage.
-    [new RegExp(`^${NUMBER} Beans held in trust\\.$`), (n) => tn(n, '{n} Beans held in trust.', '{n} Beans held in trust.')],
-    [new RegExp(`^Payment of ${NUMBER} Beans released to you\\.$`), (n) => tn(n, 'Payment of {n} Beans released to you.', 'Payment of {n} Beans released to you.')],
-    [new RegExp(`^Payment of ${NUMBER} Beans released to the provider\\.$`), (n) => tn(n, 'Payment of {n} Beans released to the provider.', 'Payment of {n} Beans released to the provider.')],
     // utils/group-history-unlock.ts lockedHistoryRowText.
     [new RegExp(`^🔒 ${NUMBER} messages? from before you changed phones\\. Unlock →$`), (n) => tn(n, '🔒 {n} message from before you changed phones. Unlock →', '🔒 {n} messages from before you changed phones. Unlock →')],
 ];
@@ -122,11 +142,18 @@ const FILLED: ReadonlyArray<[RegExp, (m: RegExpExecArray) => string]> = [
     [/^The node answered (\d+)\.$/, (m) => t('The node answered {status}.', { status: m[1] })],
     // utils/db.ts signedRequestWithMethod: the same, from a signed request.
     [/^Request failed: (\d+)$/, (m) => t('Request failed: {status}', { status: m[1] })],
+    // The node's refusal of a new message request after reports cleared theirs (403 `dm_requests_limited`): the app words it
+    // (core requests-cleared-words.ts); anything the node worded otherwise is shown as given.
+    [/^People you wrote to reported your message requests, so they were cleared and you can't send new ones until \d{4}-\d{2}-\d{2}\. You can still answer people who wrote to you, and post\.$/, (m) => requestsLimitedWords(m[0])],
 ];
 
 /** A whole line this table knows, in the member's language, or null. */
 function knownLine(text: string): string | null {
     if (Object.prototype.hasOwnProperty.call(FIXED, text)) return t(FIXED[text]);
+    for (const [pattern, say] of BEANS_COUNTED) {
+        const m = pattern.exec(text);
+        if (m) return beansCounted(m[1], say);
+    }
     for (const [pattern, say] of COUNTED) {
         const m = pattern.exec(text);
         if (m) return say(Number(m[1]));

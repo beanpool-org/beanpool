@@ -40,7 +40,7 @@ vi.mock('react-native-safe-area-context', async () => {
 vi.mock('react-native-keyboard-controller', async () => {
     const { createElement: h } = await import('react');
     const pass = ({ children }: { children?: unknown }) => h('div', null, children as any);
-    return { KeyboardAwareScrollView: pass, KeyboardAvoidingView: pass };
+    return { KeyboardAwareScrollView: pass, KeyboardAvoidingView: pass, useKeyboardState: (pick: (s: { height: number; isVisible: boolean }) => unknown) => pick({ height: 0, isVisible: false }) };
 });
 const nav = vi.hoisted(() => ({ params: {} as Record<string, string>, pushed: [] as unknown[] }));
 vi.mock('expo-router', async () => {
@@ -112,25 +112,27 @@ vi.mock('../one-way-back', async (importOriginal) => ({
     dismissOneWayBack: vi.fn(async () => {}),
     finishOneWayBack: vi.fn(async () => {}),
 }));
-vi.mock('../vault', () => ({ vaultCopyKnown: vi.fn(async () => oneWay.vault) }));
+vi.mock('../vault', () => ({ vaultSignInCopyKnown: vi.fn(async () => oneWay.vault) }));
 // The sign-in sheet is the key sweep's.
 vi.mock('../../components/LinkSignInSheet', () => ({ LinkSignInSheet: () => null }));
 vi.mock('../../services/pillar-sync', () => ({ getLastSyncTime: async () => Date.now() - 90_000 }));
 
-import { DEFAULT_PRICING_CATALOG, PRICING_CATEGORIES, pseudoLocalise, setLanguage, type UiLang } from '@beanpool/core';
+import { DEFAULT_PRICING_CATALOG, PRICING_CATEGORIES, WAY_BACK_WORDS, pseudoLocalise, setLanguage, type UiLang } from '@beanpool/core';
 import { LanguageProvider, DrawnInLanguage } from '../../components/LanguageProvider';
 import { LanguagePickerSheet } from '../../components/LanguagePicker';
 import { PricingGuideModal } from '../../components/PricingGuideModal';
 import { CreditBar } from '../../components/CreditBar';
 import { RepaymentCard } from '../../components/RepaymentCard';
+import { PayCommonsRow } from '../../components/PayCommonsRow';
 import PayCommonsScreen from '../../app/pay-commons';
 import GroupInviteLanding from '../../app/group/[id]';
 import { HelpSheet } from '../../components/HelpSheet';
 import { OneWayBackCard, ONE_WAY_BACK_LINES } from '../../components/OneWayBackCard';
+import { GLOBAL_NODE_URL } from '../global-node-url';
 import { SavedNodePicker } from '../../components/SavedNodePicker';
 import { SyncStatus } from '../../components/SyncStatus';
 import { beansWords, linkLeftWords, paidWords, payConfirmWords, repaymentBannerWords, repaymentLineWords, REPAYMENT_LINES } from '../../components/repayment-lines';
-import { DEBT_UNREACHABLE, PAY_REFUSED_UNSAID, PAY_UNANSWERED_RETRY, REPAYMENT_COPY, beans } from '../names-debts';
+import { DEBT_UNREACHABLE, PAY_REFUSED_UNSAID, PAY_UNANSWERED_RETRY, REPAYMENT_COPY, debtBeans } from '../names-debts';
 import { ONE_WAY_BACK_TEXT } from '../one-way-back';
 import { lightColors } from '../../constants/colors';
 import { bypassing, bracketed, unfit } from './profile-events-words-harness';
@@ -149,14 +151,15 @@ beforeEach(() => {
     store.map.clear();
     store.map.set('beanpool_anchor_url', 'https://mullum.example');
     debt.repayment = null;
-    debt.pay = { ok: true, value: { transactionId: 'tx-42', amount: 12.5 } };
+    debt.pay = { ok: true, value: { transactionId: 'tx-42', amount_c: 1250 } };
     grp.group = undefined;
     grp.members = [];
     grp.error = null;
     grp.joinError = null;
     grp.left = [];
     grp.leaveGate = null;
-    oneWay.record = { url: 'https://global.example', joinedAt: Date.now() - 86_400_000, done: null };
+    // The global community's 12-words door: the one place its card says "one way back" (DESIGN-home-default-fable.md §2.5).
+    oneWay.record = { url: GLOBAL_NODE_URL, joinedAt: Date.now() - 86_400_000, done: null };
     oneWay.vault = false;
     globalThis.fetch = vi.fn(async () => { throw new TypeError('offline'); }) as typeof fetch;
 });
@@ -222,27 +225,29 @@ describe('the Community Pricing Guide in the pseudo-locale', () => {
     });
 });
 
-describe('the credit bar in the pseudo-locale, and its offer ladder\'s English word for word', () => {
-    const bar = (props: Record<string, unknown>) => createElement(CreditBar, { colors: lightColors, ...props } as any);
+describe('the credit card in the pseudo-locale, and its English word for word (slice R1: the words are core\'s)', () => {
+    const bar = (answer: Record<string, unknown>) => createElement(CreditBar, { colors: lightColors, set: 'light', answer } as any);
 
-    it('its spoken line, the bubble, the anchors, the hints and the ladder', async () => {
-        await renderIn('xx', bar({ balance: 12.5, floor: -100, usableFloor: -25, liveOffers: 1, knownGrant: 0 }));
-        expect(host.querySelector('[aria-label]')!.getAttribute('aria-label')).toMatch(/^\[.*\]$/s);
-        expect(host.querySelector('[data-testid="credit-bar-label"]')!.textContent).toBe(xx('{balance} B').replace('{balance}', '+12.5'));
-        for (const english of ['your limit', 'sweet spot', 'fee-free', '← carry credit', 'hold credit →']) expect(host.textContent, english).toContain(xx(english));
+    it('the headline, the sentence, the label, the marks, the note and the parts line', async () => {
+        // Whole hundredths of a Bean, as the node sends them (balance_c …): 12.50 Beans held, a line of 100 of which one
+        // live Offer opens 25.
+        await renderIn('xx', bar({ balance_c: 1250, floor_c: -10000, usableFloor_c: -2500, liveOffers: 1, knownGrant_c: 0, earnedCredit_c: 10000 }));
+        expect(host.querySelector('[data-testid="credit-bar-label"]')!.textContent).toBe(xx('{amount} Beans').replace('{amount}', '+12.50'));
+        for (const english of ['your limit', 'balanced', 'monthly fee starts']) expect(host.textContent, english).toContain(xx(english));
+        for (const old of ['sweet spot', 'fee-free', '← carry credit', 'hold credit →']) expect(host.textContent, old).not.toContain(old);
         expect(bypassing(host)).toEqual([]);
     });
 
-    it('in English, as before: the ladder\'s two sentences with their bold parts and non-breaking spaces', async () => {
-        await renderIn('en', bar({ balance: -10, floor: -100, usableFloor: -25, liveOffers: 1, knownGrant: 0 }));
-        const ladder = Array.from(host.querySelectorAll('span')).find((s) => (s.textContent ?? '').startsWith('🎣'))!;
-        expect(ladder.textContent).toMatch(/^🎣 1 offer unlocks\u00A0−25( · 2 offers\u00A0→\u00A0−\d+)?$/);
+    it('in English: the sentences of core, the closed part and its note', async () => {
+        await renderIn('en', bar({ balance_c: -1000, floor_c: -10000, usableFloor_c: -2500, liveOffers: 1, knownGrant_c: 0, earnedCredit_c: 10000 }));
+        expect(host.querySelector('[data-testid="credit-headline"]')!.textContent).toBe('You owe 10 Beans');
+        expect(host.querySelector('[data-testid="credit-sentence"]')!.textContent).toBe('You can spend 15 more: your live Offer opens 25 of your 100 credit line.');
+        expect(host.querySelector('[data-testid="credit-note"]')!.textContent).toBe('🔒75 is closed for now. One more live Offer opens all of it.');
         act(() => root.unmount());
         root = createRoot(host);
-        await renderIn('en', bar({ balance: 0, floor: -100, usableFloor: 0, liveOffers: 0, knownGrant: 0 }));
-        const post = Array.from(host.querySelectorAll('span')).find((s) => (s.textContent ?? '').startsWith('🎣'))!;
-        expect(post.textContent).toMatch(/^🎣 Post an offer to open your credit line — \d+ offers? unlocks? your\u00A0full\u00A0−100\.$/);
-        expect(host.querySelector('[data-testid="credit-bar-label"]')!.textContent).toBe('+0 B');
+        await renderIn('en', bar({ balance_c: 0, floor_c: -10000, usableFloor_c: 0, liveOffers: 0, knownGrant_c: 0, earnedCredit_c: 10000 }));
+        expect(host.querySelector('[data-testid="credit-note"]')!.textContent).toBe('🔒Your 100 credit line is asleep. Post one Offer and all of it opens.');
+        expect(host.querySelector('[data-testid="credit-bar-label"]')!.textContent).toBe('0 Beans');
         expect(bracketed(host)).toBe(0);
     });
 });
@@ -293,32 +298,50 @@ describe('Pay the Commons and the repayment card in the pseudo-locale', () => {
     });
 
     it('the repayment card: what is left, and the way to pay', async () => {
-        debt.repayment = { amount: 200, repaid: 50, left: 150, debtId: 'a'.repeat(32) };
+        // The node's figures are whole hundredths: 200 Beans owed, 50 repaid, 150 left.
+        debt.repayment = { amount_c: 20000, repaid_c: 5000, left_c: 15000, debtId: 'a'.repeat(32) };
         await renderIn('xx', createElement(RepaymentCard));
-        expect(host.textContent).toContain(repaymentBannerWords({ amount: 200, left: 150 }));
+        expect(host.textContent).toContain(repaymentBannerWords({ amount_c: 20000, left_c: 15000 }));
+        expect(host.textContent).toContain(xx('{amount} Beans').replace('{amount}', '150'));
         expect(host.textContent).toMatch(/^\[/);
-        expect(host.querySelector(`[data-hint="${xx('Pay Beans you hold to the Commons, or pay back a debt')}"]`)).not.toBeNull();
+        // Credit bar R3: the notice holds one real button, Pay back now.
+        expect(buttonReading(xx(REPAYMENT_LINES.payBackNow))).not.toBeNull();
+        expect(buttonReading(xx(REPAYMENT_LINES.payTitle))).toBeNull();
+        expect(bypassing(host)).toEqual([]);
+    });
+
+    it('no debt: the card above the tabs draws nothing; the Wallet\'s row is Pay the Commons with its line', async () => {
+        debt.repayment = null;
+        await renderIn('xx', createElement(RepaymentCard));
+        expect(host.textContent).toBe('');
+        expect(host.querySelector('button')).toBeNull();
+        await renderIn('xx', createElement(PayCommonsRow));
+        expect(buttonReading(xx(REPAYMENT_LINES.payTitle))).not.toBeNull();
+        expect(host.textContent).toContain(xx(REPAYMENT_LINES.payRowLine));
+        expect(host.querySelector(`[data-hint="${xx(REPAYMENT_LINES.payRowLine)}"]`)).not.toBeNull();
         expect(bypassing(host)).toEqual([]);
     });
 
     it("the sentences are names-debts.ts's, word for word in English, for every variant", () => {
-        for (const n of [0.5, 1, 12, 12.5, 300]) expect(beansWords(n), String(n)).toBe(beans(n));
-        const r = { amount: 200, repaid: 0, left: 200, debtId: 'x' };
+        // Whole hundredths of a Bean (core debtBeans): 0.50, 1, 12, 12.50, 300 and 1,234.56 Beans, and one hundredth.
+        for (const n of [50, 100, 1200, 1250, 30000, 123456, 1]) expect(beansWords(n), String(n)).toBe(debtBeans(n));
+        expect([1, 4925, 50000].map(beansWords)).toEqual(['0.01 Beans', '49.25 Beans', '500 Beans']);
+        const r = { amount_c: 20000, repaid_c: 0, left_c: 20000, debtId: 'x' };
         expect(repaymentBannerWords(r)).toBe(REPAYMENT_COPY.banner(r));
-        expect(linkLeftWords(300)).toBe(REPAYMENT_COPY.linkLeft(300));
+        expect(linkLeftWords(30000)).toBe(REPAYMENT_COPY.linkLeft(30000));
         expect(String(REPAYMENT_LINES.payTitle)).toBe(REPAYMENT_COPY.payTitle);
         expect(String(REPAYMENT_LINES.payIntro)).toBe(REPAYMENT_COPY.payIntro);
         for (const forDebt of [false, true]) {
-            for (const sharedLeft of [null, 80]) {
+            for (const sharedLeft of [null, 8000]) {
                 for (const openDebt of [false, true]) {
-                    expect(payConfirmWords(200, forDebt, sharedLeft, openDebt), `${forDebt} ${sharedLeft} ${openDebt}`).toBe(REPAYMENT_COPY.payConfirm(200, forDebt, sharedLeft, openDebt));
+                    expect(payConfirmWords(20000, forDebt, sharedLeft, openDebt), `${forDebt} ${sharedLeft} ${openDebt}`).toBe(REPAYMENT_COPY.payConfirm(20000, forDebt, sharedLeft, openDebt));
                 }
             }
         }
         for (const forDebt of [false, true]) {
-            for (const answer of [{}, { settled: true }, { leftAfter: 40 }]) {
+            for (const answer of [{}, { settled: true }, { leftAfter_c: 4000 }]) {
                 for (const openDebt of [false, true]) {
-                    expect(paidWords(200, 'tx-9', forDebt, answer, openDebt), `${forDebt} ${JSON.stringify(answer)} ${openDebt}`).toBe(REPAYMENT_COPY.paid(200, 'tx-9', forDebt, answer, openDebt));
+                    expect(paidWords(20000, 'tx-9', forDebt, answer, openDebt), `${forDebt} ${JSON.stringify(answer)} ${openDebt}`).toBe(REPAYMENT_COPY.paid(20000, 'tx-9', forDebt, answer, openDebt));
                 }
             }
         }
@@ -491,7 +514,7 @@ describe('the small ones in the pseudo-locale', () => {
     it('"one way back", in Settings: the card and, after "I still have my 12 words", the quiet line', async () => {
         await renderIn('xx', createElement(OneWayBackCard, { place: 'settings', colors: lightColors }));
         expect(host.textContent).toContain(xx(ONE_WAY_BACK_LINES.body));
-        expect(byLabel(xx(ONE_WAY_BACK_LINES.title))).not.toBeNull();
+        expect(byLabel(xx(ONE_WAY_BACK_LINES.body))).not.toBeNull();
         expect(host.textContent).toContain(xx(ONE_WAY_BACK_LINES.addSignIn));
         expect(host.querySelector(`[data-hint="${xx('Says you checked you still have your 12 words written down')}"]`)).not.toBeNull();
         expect(bypassing(host)).toEqual([]);
@@ -500,6 +523,26 @@ describe('the small ones in the pseudo-locale', () => {
         oneWay.record = { ...oneWay.record, done: 'checked' };
         await renderIn('xx', createElement(OneWayBackCard, { place: 'settings', colors: lightColors }));
         expect(host.textContent).toContain(xx('A sign-in can be a second way back, and it lifts the limits on new 12-words accounts.'));
+        expect(bypassing(host)).toEqual([]);
+    });
+
+    it('a local community\'s 12-words door: the one sentence, its name for TalkBack the same, on Home with I still have my 12 words', async () => {
+        oneWay.record = { url: 'https://mullum.example', joinedAt: Date.now() - 86_400_000, done: null };
+        await renderIn('xx', createElement(OneWayBackCard, { place: 'landing', colors: lightColors }));
+        expect(host.textContent).toContain(xx(ONE_WAY_BACK_LINES.body));
+        expect(byLabel(xx(ONE_WAY_BACK_LINES.body))).not.toBeNull();
+        expect(host.textContent).toContain(xx(ONE_WAY_BACK_LINES.addSignIn));
+        expect(host.textContent).toContain(xx(ONE_WAY_BACK_LINES.checked));
+        expect(bypassing(host)).toEqual([]);
+    });
+
+    it('back at the first Beans (B1): the fact through t(), its amount in the Beans\' own words', async () => {
+        oneWay.record = { url: 'https://riverside.example', joinedAt: Date.now() - 5 * 86_400_000, dismissedAt: Date.now() - 4 * 86_400_000, beansAt: Date.now() - 60_000 };
+        await renderIn('xx', createElement(OneWayBackCard, { place: 'landing', colors: lightColors, toLose: { balance_c: 4000, holds: false } }));
+        const fact = xx(WAY_BACK_WORDS.beans).replace('{amount}', xx('{n} Beans').replace('{n}', '40'));
+        expect(host.textContent).toContain(fact);
+        expect(byLabel(fact)).not.toBeNull();
+        expect(host.textContent).not.toContain(xx(ONE_WAY_BACK_LINES.body));
         expect(bypassing(host)).toEqual([]);
     });
 

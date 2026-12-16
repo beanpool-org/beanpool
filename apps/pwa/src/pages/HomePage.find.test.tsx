@@ -27,6 +27,9 @@ vi.mock('../lib/api', () => ({
     getListedCommunityByHost: vi.fn(async () => null),
     // lib/knock's own calls (where a test doesn't stub them): no network here, as a browser offline would say.
     signedFetchAt: vi.fn(async () => { throw new TypeError('Failed to fetch'); }),
+    // Home's let-go of a done request (HomePage's "Told from here" effect, lib/web-push stopTellingMeAtHome): no network here.
+    // Without it, a late let-go hit the mock and failed the run (#3290: 'No "sendSignedAt" export is defined').
+    sendSignedAt: vi.fn(async () => { throw new TypeError('Failed to fetch'); }),
 }));
 vi.mock('../components/AddressSearch', () => ({
     AddressSearch: ({ onPick }: { onPick: (r: unknown) => void }) => (
@@ -49,6 +52,8 @@ import { HomePage, WATCH_WORDS } from './HomePage';
 import { rememberKnock } from '../lib/knock';
 import { circleIntents, setCircleIntent } from '../lib/circle-intent';
 import * as knockModule from '../lib/knock';
+import * as webPushModule from '../lib/web-push';
+import { unseenYeses } from '../lib/yes-bell';
 
 const { done: WATCH_DONE, joinFirst: WATCH_JOIN_FIRST, needsPlace: WATCH_NEEDS_PLACE } = WATCH_WORDS;
 import { resetHomeCacheForTest } from '../lib/home-cache';
@@ -333,6 +338,48 @@ describe('a community the member came to ask to join', () => {
         expect(screen.getAllByTestId('home-find-asked')).toHaveLength(1);
     });
 
+    // A1 review, 4 Nov: a card's body was one element on Home and another in Arrange, so Arrange and Done each unmounted and
+    // mounted it again: this box fetched again (and drew its shorter loading box, so cards packed after it could change cell),
+    // scrolled itself to the centre again, and Ask to join lost what had been typed. Measured: 1 → 2 → 3 mounts.
+    it('Find on Home: Arrange and Done leave the asked community as it was: not fetched again, not scrolled again, and what was typed stays', async () => {
+        const scrolled = vi.fn();
+        const original = Element.prototype.scrollIntoView;
+        Element.prototype.scrollIntoView = scrolled;
+        try {
+            vi.mocked(api.getHome).mockResolvedValue(fresh(longMember([{ id: 'find', type: 'find' }, { id: 'tips', type: 'tips' }])));
+            render(<HomePage identity={ME} onNavigate={vi.fn()} askedCommunity="riverside.example" />);
+            const find = await screen.findByTestId('home-card-find');
+            const asked = await within(find).findByTestId('home-find-asked');
+            fireEvent.click(await within(asked).findByTestId('home-find-asked-ask'));
+            const message = within(asked).getByTestId('home-find-asked-ask-message') as HTMLTextAreaElement;
+            fireEvent.change(message, { target: { value: 'I live down the road' } });
+            expect(api.getListedCommunityByHost).toHaveBeenCalledTimes(1);
+            // The box's own scroll to the centre (Home scrolls other things itself, at Done: this counts the box's alone).
+            const boxScrolls = () => scrolled.mock.contexts.filter(el => el === asked).length;
+            expect(boxScrolls()).toBe(1);
+
+            // Arrange from the Find card's own "…".
+            fireEvent.click(within(find).getByTestId('home-card-menu'));
+            fireEvent.click(within(find).getByTestId('home-menu-arrange'));
+            expect(screen.getByTestId('home-card-find')).toBe(find);
+            expect(within(find).getByTestId('card-body-find')).toContainElement(asked);
+            expect(within(find).getByTestId('home-find-asked')).toBe(asked);
+            expect(within(find).getByTestId('home-find-asked-ask-message')).toBe(message);
+            expect(message).toHaveValue('I live down the road');
+
+            fireEvent.click(screen.getByTestId('home-arrange-done'));
+            expect(screen.queryByTestId('card-body-find')).toBeNull();
+            expect(within(find).getByTestId('home-find-asked')).toBe(asked);
+            expect(within(find).getByTestId('home-find-asked-ask-message')).toBe(message);
+            expect(message).toHaveValue('I live down the road');
+            await act(async () => { await Promise.resolve(); });
+            expect(api.getListedCommunityByHost).toHaveBeenCalledTimes(1);
+            expect(boxScrolls()).toBe(1);
+        } finally {
+            Element.prototype.scrollIntoView = original;
+        }
+    });
+
     it('nothing asked: nothing drawn above the cards', async () => {
         vi.mocked(api.getHome).mockResolvedValue(fresh(longMember([])));
         render(<HomePage identity={ME} onNavigate={vi.fn()} />);
@@ -368,6 +415,34 @@ describe('a community gone quiet on the web find card (front doors S13)', () => 
     });
 });
 
+describe('what a community promised, on the web find card (Mothership A3)', () => {
+    const PROMISE = { v: 1, owners: 2, backups: true, reports: true, notice: true };
+    const inDays = (n: number) => new Date(Date.now() + n * 86_400_000).toISOString().slice(0, 10);
+
+    it('says "Keeps the listing promise", "Accepting members" and the closing day under a row; the row stays a link', async () => {
+        const rows = [
+            { key: 'k', name: 'Kept Creek', url: 'https://kept.example.org', memberCount: 6, distanceKm: 8, promise: PROMISE, acceptingKnocks: true, closingOn: inDays(30) },
+            { key: 'n', name: 'Newtown', url: 'https://newtown.example.org', memberCount: 3, distanceKm: 12, promise: null, acceptingKnocks: false, closingOn: null },
+            { key: 'o', name: 'Oldnode', url: 'https://old.example.org', memberCount: 10, distanceKm: 20 },
+        ];
+        vi.mocked(api.getHome).mockResolvedValue(fresh(globalAnswer({ communities: rows }, true)));
+        render(<HomePage identity={ME} onNavigate={vi.fn()} />);
+        expect((await screen.findByTestId('home-find-promise-k')).textContent).toMatch(/^Keeps the listing promise · Accepting members · Closing on .+\d{4}$/);
+        // A new listing says only that; nothing negative for the request it does not take.
+        expect(screen.getByTestId('home-find-promise-n')).toHaveTextContent(/^New listing$/);
+        // An older global node sends none of the three: no line, and never "New listing".
+        expect(screen.queryByTestId('home-find-promise-o')).toBeNull();
+        expect(screen.getByRole('link', { name: /Kept Creek/ })).toHaveAttribute('href', 'https://kept.example.org');
+    });
+
+    it('a forged promise, or a closing day gone by, is not said', async () => {
+        const rows = [{ key: 'f', name: 'Forge', url: 'https://forge.example.org', memberCount: 6, distanceKm: 8, promise: { ...PROMISE, names: ['Ana'] }, acceptingKnocks: true, closingOn: '2020-01-01' }];
+        vi.mocked(api.getHome).mockResolvedValue(fresh(globalAnswer({ communities: rows }, true)));
+        render(<HomePage identity={ME} onNavigate={vi.fn()} />);
+        expect(await screen.findByTestId('home-find-promise-f')).toHaveTextContent(/^Accepting members$/);
+    });
+});
+
 describe('Ask to join from the web find card (front doors S2)', () => {
     const SLEEPY = { key: 'q', name: 'Sleepy Hollow', url: 'https://sleepy.example.org', memberCount: 6, distanceKm: 8 };
     const NO_ADDRESS = { key: 'f', name: 'Riverbend', url: null, memberCount: 10, distanceKm: 20 };
@@ -384,10 +459,10 @@ describe('Ask to join from the web find card (front doors S2)', () => {
         expect(screen.getByRole('link', { name: /Sleepy Hollow/ })).toHaveAttribute('href', 'https://sleepy.example.org');
 
         fireEvent.click(ask);
-        fireEvent.change(screen.getByTestId('home-find-ask-q-message'), { target: { value: 'I fix bikes.' } });
+        fireEvent.change(screen.getByTestId('home-find-ask-q-message'), { target: { value: 'I fix bikes in my shed.' } });
         fireEvent.click(screen.getByTestId('home-find-ask-q-send'));
         expect(await screen.findByTestId('home-waiting-card-https://sleepy.example.org')).toBeTruthy();
-        expect(sendSpy).toHaveBeenCalledWith('https://sleepy.example.org', ME, { callsign: 'Ana', message: 'I fix bikes.' });
+        expect(sendSpy).toHaveBeenCalledWith('https://sleepy.example.org', ME, { callsign: 'Ana', message: 'I fix bikes in my shed.' });
         // Cancel comes with the card's status read (it says "Checking…" until then).
         expect(await screen.findByTestId('home-cancel-knock-https://sleepy.example.org')).toHaveTextContent('Cancel my request');
         // The card is the one place that says how it fares: the row has no line of its own beside it, which would outlive a
@@ -416,7 +491,10 @@ describe('Ask to join from the web find card (front doors S2)', () => {
         render(<HomePage identity={ME} onNavigate={vi.fn()} askedCommunity="riverside.example" />);
         const find = await screen.findByTestId('home-card-find');
         const asked = await within(find).findByTestId('home-find-asked');
-        expect(within(asked).getByText('Riverside')).toBeTruthy();
+        // The box is drawn with the address first and named a task later: its useEffect asks this community's list once the
+        // box is in, so the name comes in a later render. Wait for the name itself, not only the box: on a slow runner the
+        // test got here between the two, with "riverside.example" still showing. A box that never takes the name still fails.
+        expect(await within(asked).findByText('Riverside')).toBeTruthy();
         // It stands first in the card, above the listed rows.
         expect(asked.compareDocumentPosition(within(find).getByTestId('home-find-ask-q')) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
         fireEvent.click(await within(asked).findByRole('button', { name: 'Ask to join Riverside' }));
@@ -435,7 +513,7 @@ describe('Ask to join from the web find card (front doors S2)', () => {
     /** Ask Sleepy Hollow from its row; resolves with Home's waiting card for it. */
     async function askSleepy() {
         fireEvent.click(await screen.findByTestId('home-find-ask-q'));
-        fireEvent.change(screen.getByTestId('home-find-ask-q-message'), { target: { value: 'I fix bikes.' } });
+        fireEvent.change(screen.getByTestId('home-find-ask-q-message'), { target: { value: 'I fix bikes in my shed.' } });
         fireEvent.click(screen.getByTestId('home-find-ask-q-send'));
         return screen.findByTestId('home-waiting-card-https://sleepy.example.org');
     }
@@ -491,7 +569,19 @@ describe('Ask to join from the web find card (front doors S2)', () => {
     });
 });
 
+// The next two blocks remember requests sent on 25-27 Oct 2026, and the web forgets a request after KNOCK_ANSWERABLE_DAYS
+// (61): on the real clock their rows went red from 25 Dec 2026 (a date bomb). Their clock reads 21 Nov 2026 (Date only;
+// timers stay real).
+function pinClockAfterTheOctoberRequests() {
+    beforeEach(() => {
+        vi.useFakeTimers({ toFake: ['Date'] });
+        vi.setSystemTime(Date.parse('2026-11-21T00:00:00.000Z'));
+    });
+    afterEach(() => { vi.useRealTimers(); });
+}
+
 describe("I'd help on the waiting card (PR #2687 review: its answer was drawn only with no community near, so here, nowhere)", () => {
+    pinClockAfterTheOctoberRequests();
     const COMM = { key: 'byron', name: 'Byron Shire BeanPool', url: 'https://byron.example.org', memberCount: 40, distanceKm: 12 };
     const DEMAND = { waiting: 4, helping: null };
 
@@ -539,6 +629,7 @@ describe("I'd help on the waiting card (PR #2687 review: its answer was drawn on
 });
 
 describe('the honest waiting card on the web find card (Lounge L1)', () => {
+    pinClockAfterTheOctoberRequests();
     it('shows sent date, arrived status, and measured line for a waiting knock', async () => {
         const comm = {
             key: 'byron', name: 'Byron Shire BeanPool', url: 'https://byron.example.org',
@@ -753,6 +844,85 @@ describe('the web waiting card tells the truth about what the community now answ
         expect(cancelOf(BYRON.url)).toBeNull();
         expect(document.body.textContent).not.toContain('No answer came');
         expect(document.body.textContent).not.toContain('no open request');
+    });
+
+    it("a yes is a real Join (slice Y1), never a dead 'Join now'; when the tap can't open the page, slice Y0's routes: its page with the 12 words, or the phone app", async () => {
+        await askedOf(BYRON);
+        vi.spyOn(knockModule, 'readKnockStatus').mockResolvedValue({ ok: true, value: { status: 'approved', invite: 'ABCD-EFGH', expiresAt: null } });
+        // A pop-up blocker, or a Home Screen app: window.open gives nothing back.
+        const open = vi.spyOn(window, 'open').mockReturnValue(null);
+
+        render(<HomePage identity={ME} onNavigate={vi.fn()} />);
+        const card = await screen.findByTestId(`home-find-invited-${BYRON.url}`);
+        expect(card).toHaveTextContent('🎉 Byron Shire BeanPool said yes.');
+        expect(card).toHaveTextContent("Opens Byron Shire BeanPool's page in this browser and brings your account with you. Same 12 words.");
+        expect(card.textContent).not.toContain('Join now');
+        // The 12 words are the way when the tap can't work, not before it.
+        expect(card.textContent).not.toContain('restore with your 12 words');
+
+        fireEvent.click(within(card).getByTestId(`home-find-invited-join-${BYRON.url}`));
+        // Opened inside the tap, with no key in the address: the community's handoff door, a nonce and who asks.
+        expect(open).toHaveBeenCalledTimes(1);
+        const [url, target] = open.mock.calls[0];
+        expect(target).toBe('_blank');
+        expect(String(url)).toMatch(new RegExp(`^${BYRON.url}/app\\?door=handoff&n=[0-9a-f]{32}&from=`));
+        expect(String(url)).not.toContain(ME.privateKey);
+
+        const fallback = await within(card).findByTestId(`home-find-invited-fallback-${BYRON.url}`);
+        expect(fallback).toHaveTextContent("Couldn't open Byron Shire BeanPool's page here. Allow pop-ups for this site and try again.");
+        expect(fallback).toHaveTextContent('To join, open its page in this browser, tap Already a member and restore with your 12 words, then Join.');
+        expect(fallback).toHaveTextContent('Settings → Show my 12 words');
+        expect(fallback).toHaveTextContent('Or on your phone: open the BeanPool app, restore your account, then Find a community → Byron Shire BeanPool → Join.');
+        expect(card.textContent).not.toContain('Join now');
+        // The community's own page, at its ways back; a new tab, with nothing of this page sent.
+        const link = screen.getByTestId(`home-find-invited-open-${BYRON.url}`);
+        expect(link).toHaveTextContent('Open byron.example.org');
+        expect(link.getAttribute('href')).toBe(`${BYRON.url}/app?door=signin`);
+        expect(link.getAttribute('rel')).toBe('noopener noreferrer');
+        // Join stays, to try again once pop-ups are allowed.
+        expect(within(card).getByTestId(`home-find-invited-join-${BYRON.url}`)).toBeEnabled();
+    });
+
+    it('a yes the key has used (member: true) says "You joined", with its page and no Join, and the request is forgotten here (slice Y1)', async () => {
+        await askedOf(BYRON);
+        vi.spyOn(knockModule, 'readKnockStatus').mockResolvedValue({ ok: true, value: { status: 'approved', invite: 'ABCD-EFGH', expiresAt: null, member: true } });
+        render(<HomePage identity={ME} onNavigate={vi.fn()} />);
+        const joined = await screen.findByTestId(`home-find-joined-${BYRON.url}`);
+        expect(joined).toHaveTextContent('You joined Byron Shire BeanPool.');
+        expect(within(joined).getByRole('link').getAttribute('href')).toBe(`${BYRON.url}/app`);
+        expect(screen.queryByTestId(`home-find-invited-join-${BYRON.url}`)).toBeNull();
+        expect(screen.queryByTestId(`home-yes-banner-${BYRON.url}`)).toBeNull();
+        await waitFor(async () => expect(await knockModule.rememberedKnocks(ME.publicKey)).toEqual([]));
+    });
+
+    it('an unseen yes is a banner at the top of Home, with Join, until its Join is tapped; the Find card keeps the yes (Marty, 9 Nov)', async () => {
+        await askedOf(BYRON);
+        vi.spyOn(knockModule, 'readKnockStatus').mockResolvedValue({ ok: true, value: { status: 'approved', invite: 'ABCD-EFGH', expiresAt: null } });
+        vi.spyOn(window, 'open').mockReturnValue(null);
+        const first = render(<HomePage identity={ME} onNavigate={vi.fn()} />);
+        const banner = await screen.findByTestId(`home-yes-banner-${BYRON.url}`);
+        expect(banner).toHaveTextContent('🎉 Byron Shire BeanPool said yes.');
+        // Above everything else on Home: before the cards.
+        expect(banner.compareDocumentPosition(await screen.findByTestId('home-grid')) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+
+        fireEvent.click(within(banner).getByTestId(`home-yes-banner-join-${BYRON.url}`));
+        // It stays for this visit, with what the tap came to (here the fallback card).
+        expect(await within(banner).findByTestId(`home-yes-banner-fallback-${BYRON.url}`)).toBeInTheDocument();
+        first.unmount();
+
+        // The next visit: no banner; the Find card still has the yes and its Join.
+        render(<HomePage identity={ME} onNavigate={vi.fn()} />);
+        expect(await screen.findByTestId(`home-find-invited-join-${BYRON.url}`)).toBeInTheDocument();
+        expect(screen.queryByTestId(`home-yes-banner-${BYRON.url}`)).toBeNull();
+    });
+
+    it("a new yes (another invite) from the same community is a banner again; another account's taps don't count (slice Y1)", async () => {
+        knockModule.markYesSeen(ME.publicKey, knockModule.yesMark(BYRON.url, 'OLD-CODE'));
+        knockModule.markYesSeen('b'.repeat(64), knockModule.yesMark(BYRON.url, 'ABCD-EFGH'));
+        await askedOf(BYRON);
+        vi.spyOn(knockModule, 'readKnockStatus').mockResolvedValue({ ok: true, value: { status: 'approved', invite: 'ABCD-EFGH', expiresAt: null } });
+        render(<HomePage identity={ME} onNavigate={vi.fn()} />);
+        expect(await screen.findByTestId(`home-yes-banner-${BYRON.url}`)).toBeInTheDocument();
     });
 
     it('a cancel that gets a 404 whose re-read cannot be made says why, with no Cancel and never "No answer came"', async () => {
@@ -1017,5 +1187,251 @@ describe('Find your community stays on Home where the list does not hold it (Lou
         expect(within(screen.getByTestId('home-card-find')).queryByTestId('home-card-menu')).toBeNull();
 
         readSpy.mockRestore();
+    });
+});
+
+describe('a yes shows itself on the Find card (Damo, 9 Nov 2026: it only showed after a reload)', () => {
+    const SLEEPY = { key: 'q', name: 'Sleepy Hollow', url: 'https://sleepy.example.org', memberCount: 6, distanceKm: 8 };
+    const hideTab = (hidden: boolean) => {
+        Object.defineProperty(document, 'hidden', { configurable: true, get: () => hidden });
+        document.dispatchEvent(new Event('visibilitychange'));
+    };
+    afterEach(() => { hideTab(false); vi.restoreAllMocks(); });
+
+    it('the card shows "said yes" when the community answers while Home is open, with no reload, in a polite region (fails before: one read at open)', async () => {
+        await rememberKnock(ME.publicKey, SLEEPY, new Date());
+        vi.mocked(api.getHome).mockResolvedValue(fresh(globalAnswer({ communities: [SLEEPY] }, true)));
+        const readSpy = vi.spyOn(knockModule, 'readKnockStatus').mockResolvedValue({ ok: true, value: { status: 'pending' } });
+        render(<HomePage identity={ME} onNavigate={vi.fn()} />);
+        await screen.findByTestId('home-waiting-card-https://sleepy.example.org');
+        expect(readSpy).toHaveBeenCalledTimes(1);
+        const live = screen.getByTestId('home-find-yes-live');
+        expect(live).toHaveAttribute('aria-live', 'polite');
+        expect(live).toBeEmptyDOMElement();
+
+        // The member says yes. The tab goes away and comes back (or the window is focused): the card reads at once.
+        readSpy.mockResolvedValue({ ok: true, value: { status: 'approved', invite: 'BP-YES1', expiresAt: null } });
+        hideTab(true);
+        hideTab(false);
+        const yes = await screen.findByTestId('home-find-invited-https://sleepy.example.org');
+        // The yes is a real Join (slice Y1, #3011): it brings the account to the community's page in this browser.
+        expect(yes).toHaveTextContent('🎉 Sleepy Hollow said yes.');
+        const join = within(yes).getByTestId('home-find-invited-join-https://sleepy.example.org');
+        expect(join).toHaveTextContent('Join Sleepy Hollow');
+        expect(yes.textContent).not.toContain('Join now');
+        // The 12 words are the way when the tap can't work, not before it.
+        expect(yes.textContent).not.toContain('restore with your 12 words');
+        // Put into the region that was already there, so a screen reader hears it; the waiting card is gone.
+        expect(screen.getByTestId('home-find-yes-live')).toBe(live);
+        expect(live).toContainElement(yes);
+        expect(screen.queryByTestId('home-waiting-card-https://sleepy.example.org')).toBeNull();
+
+        // A tap the browser can't open (a pop-up blocker): how to use the yes from here, in the same region (slice Y0's two
+        // routes, merged in round 3, now Y1's fallback): its page with the 12 words, or the phone app.
+        vi.spyOn(window, 'open').mockReturnValue(null);
+        fireEvent.click(join);
+        const fallback = await within(yes).findByTestId('home-find-invited-fallback-https://sleepy.example.org');
+        expect(fallback).toHaveTextContent('To join, open its page in this browser, tap Already a member and restore with your 12 words, then Join.');
+        expect(fallback).toHaveTextContent('Or on your phone: open the BeanPool app, restore your account, then Find a community → Sleepy Hollow → Join.');
+        expect(yes.textContent).not.toContain('Join now');
+        expect(screen.getByTestId('home-find-invited-open-https://sleepy.example.org')).toHaveAttribute('href', 'https://sleepy.example.org/app?door=signin');
+        expect(screen.getByTestId('home-find-yes-live')).toBe(live);
+        expect(live).toContainElement(fallback);
+    });
+
+    it('a yes that comes in while Home is open brings its banner to the top too, and the Find card draws it once, in its region (Y1 merged with #3009)', async () => {
+        await rememberKnock(ME.publicKey, SLEEPY, new Date());
+        vi.mocked(api.getHome).mockResolvedValue(fresh(globalAnswer({ communities: [SLEEPY] }, true)));
+        const readSpy = vi.spyOn(knockModule, 'readKnockStatus').mockResolvedValue({ ok: true, value: { status: 'pending' } });
+        render(<HomePage identity={ME} onNavigate={vi.fn()} />);
+        await screen.findByTestId('home-waiting-card-https://sleepy.example.org');
+        expect(screen.queryByTestId('home-yes-banner-https://sleepy.example.org')).toBeNull();
+
+        readSpy.mockResolvedValue({ ok: true, value: { status: 'approved', invite: 'BP-YES1', expiresAt: null } });
+        hideTab(true);
+        hideTab(false);
+        const banner = await screen.findByTestId('home-yes-banner-https://sleepy.example.org');
+        expect(banner).toHaveTextContent('🎉 Sleepy Hollow said yes.');
+        expect(within(banner).getByTestId('home-yes-banner-join-https://sleepy.example.org')).toHaveTextContent('Join Sleepy Hollow');
+        // The Find card: the yes once, with one Join, in the region; no waiting card for it.
+        const live = screen.getByTestId('home-find-yes-live');
+        expect(screen.getAllByTestId('home-find-invited-https://sleepy.example.org')).toHaveLength(1);
+        expect(screen.getAllByTestId('home-find-invited-join-https://sleepy.example.org')).toHaveLength(1);
+        expect(live).toContainElement(screen.getByTestId('home-find-invited-join-https://sleepy.example.org'));
+        expect(screen.queryByTestId('home-waiting-card-https://sleepy.example.org')).toBeNull();
+    });
+
+    it('a yes already used (member: true) that comes in while Home is open says "You joined" in the same region, once: no Join, no banner, no waiting card', async () => {
+        await rememberKnock(ME.publicKey, SLEEPY, new Date());
+        vi.mocked(api.getHome).mockResolvedValue(fresh(globalAnswer({ communities: [SLEEPY] }, true)));
+        const readSpy = vi.spyOn(knockModule, 'readKnockStatus').mockResolvedValue({ ok: true, value: { status: 'pending' } });
+        render(<HomePage identity={ME} onNavigate={vi.fn()} />);
+        await screen.findByTestId('home-waiting-card-https://sleepy.example.org');
+        const live = screen.getByTestId('home-find-yes-live');
+
+        readSpy.mockResolvedValue({ ok: true, value: { status: 'approved', invite: 'BP-YES1', expiresAt: null, member: true } });
+        hideTab(true);
+        hideTab(false);
+        const joined = await screen.findByTestId('home-find-joined-https://sleepy.example.org');
+        expect(joined).toHaveTextContent('You joined Sleepy Hollow.');
+        expect(within(joined).getByRole('link')).toHaveAttribute('href', 'https://sleepy.example.org/app');
+        expect(screen.getByTestId('home-find-yes-live')).toBe(live);
+        expect(live).toContainElement(joined);
+        expect(screen.getAllByText('You joined Sleepy Hollow.')).toHaveLength(1);
+        expect(screen.queryByTestId('home-find-invited-https://sleepy.example.org')).toBeNull();
+        expect(screen.queryByTestId('home-find-invited-join-https://sleepy.example.org')).toBeNull();
+        expect(screen.queryByTestId('home-yes-banner-https://sleepy.example.org')).toBeNull();
+        expect(screen.queryByTestId('home-waiting-card-https://sleepy.example.org')).toBeNull();
+        expect(document.body.textContent).not.toContain('said yes');
+    });
+
+    it('a hidden tab asks nothing', async () => {
+        await rememberKnock(ME.publicKey, SLEEPY, new Date());
+        vi.mocked(api.getHome).mockResolvedValue(fresh(globalAnswer({ communities: [SLEEPY] }, true)));
+        const readSpy = vi.spyOn(knockModule, 'readKnockStatus').mockResolvedValue({ ok: true, value: { status: 'pending' } });
+        render(<HomePage identity={ME} onNavigate={vi.fn()} />);
+        await screen.findByTestId('home-waiting-card-https://sleepy.example.org');
+        readSpy.mockClear();
+        hideTab(true);
+        await act(async () => { await new Promise(r => setTimeout(r, 60)); });
+        expect(readSpy).not.toHaveBeenCalled();
+    });
+});
+
+describe('told from another origin on the waiting row (global yes Y2)', () => {
+    const RIVERSIDE = { key: 'riverside', name: 'Riverside Exchange', url: 'https://riverside.example.org', memberCount: 40, distanceKm: 12 };
+    const HILLSIDE = { key: 'hillside', name: 'Hillside Commons', url: 'https://hillside.example.org', memberCount: 30, distanceKm: 40 };
+    async function askedOf(...comms: Array<typeof RIVERSIDE>) {
+        for (const [i, c] of comms.entries()) await rememberKnock(ME.publicKey, c, new Date(Date.now() - (5 - i) * 3_600_000));
+        vi.mocked(api.getHome).mockResolvedValue(fresh(globalAnswer({ communities: comms }, true)));
+    }
+    afterEach(() => { vi.restoreAllMocks(); });
+
+    it('a waiting row has "Tell me when they answer", and its tap asks to be told by that community, with the key that asked (fails before: no card)', async () => {
+        await askedOf(RIVERSIDE);
+        vi.spyOn(knockModule, 'readKnockStatus').mockResolvedValue({ ok: true, value: { status: 'pending' } });
+        const tap = vi.spyOn(webPushModule, 'tellMeAtHome').mockResolvedValue({ ok: true, place: { kind: 'ok', device: 'computer', browser: 'Firefox' } });
+        render(<HomePage identity={ME} onNavigate={vi.fn()} />);
+        const card = await screen.findByTestId(`home-tell-me-${RIVERSIDE.url}-card`);
+        expect(within(screen.getByTestId(`home-waiting-card-${RIVERSIDE.url}`)).getByTestId(`home-tell-me-${RIVERSIDE.url}-card`)).toBe(card);
+        expect(card).toHaveTextContent('Tell me when they answer');
+        expect(card).toHaveTextContent("We'll tell you on this device when Riverside Exchange answers, even with this page closed. Nothing else.");
+        fireEvent.click(within(card).getByTestId(`home-tell-me-${RIVERSIDE.url}`));
+        expect(tap).toHaveBeenCalledTimes(1);
+        expect(tap.mock.calls[0][0]).toBe(RIVERSIDE.url);
+        expect(tap.mock.calls[0][1]).toBe(ME);
+        expect(await within(card).findByTestId(`home-tell-me-${RIVERSIDE.url}-on`)).toHaveTextContent("✓ We'll tell you here when Riverside Exchange answers.");
+        expect(card).toHaveTextContent("We'll tell you here while Firefox is running.");
+    });
+
+    it('a yes, a cancelled request or one that is closed has no Tell me', async () => {
+        await askedOf(RIVERSIDE, HILLSIDE);
+        vi.spyOn(knockModule, 'readKnockStatus').mockImplementation(async (url) => (url === RIVERSIDE.url
+            ? { ok: true, value: { status: 'approved', invite: 'ABCD-EFGH', expiresAt: null } }
+            : { ok: true, value: { status: 'none' } }));
+        render(<HomePage identity={ME} onNavigate={vi.fn()} />);
+        await screen.findByTestId(`home-find-invited-${RIVERSIDE.url}`);
+        await waitFor(() => expect(screen.getByTestId(`home-waiting-arrived-${HILLSIDE.url}`)).not.toHaveTextContent('Checking…'));
+        expect(screen.queryByTestId(`home-tell-me-${RIVERSIDE.url}-card`)).toBeNull();
+        expect(screen.queryByTestId(`home-tell-me-${HILLSIDE.url}-card`)).toBeNull();
+    });
+
+    it('a click on its notice lands on that row: into view, its Join in focus, then the landing is done (fails before: nothing)', async () => {
+        await askedOf(HILLSIDE, RIVERSIDE);
+        vi.spyOn(knockModule, 'readKnockStatus').mockImplementation(async (url) => (url === RIVERSIDE.url
+            ? { ok: true, value: { status: 'approved', invite: 'ABCD-EFGH', expiresAt: null } }
+            : { ok: true, value: { status: 'pending' } }));
+        const scrolled: string[] = [];
+        const was = Element.prototype.scrollIntoView;
+        Element.prototype.scrollIntoView = function (this: Element) { scrolled.push(this.getAttribute('data-testid') ?? ''); };
+        const seen = vi.fn();
+        try {
+            render(<HomePage identity={ME} onNavigate={vi.fn()} knockRow={RIVERSIDE.url} onKnockRowSeen={seen} />);
+            await waitFor(() => expect(seen).toHaveBeenCalledTimes(1));
+            expect(scrolled).toEqual([`home-find-invited-${RIVERSIDE.url}`]);
+            expect(document.activeElement).toBe(screen.getByTestId(`home-find-invited-join-${RIVERSIDE.url}`));
+        } finally {
+            Element.prototype.scrollIntoView = was;
+        }
+    });
+
+    it('a card drawn above the row after the landing (App\'s "Your account is new") can\'t leave it off the screen: it is brought back into view (walk of 16 Nov 2026; fails before: scrolled once)', async () => {
+        await askedOf(HILLSIDE, RIVERSIDE);
+        vi.spyOn(knockModule, 'readKnockStatus').mockImplementation(async (url) => (url === RIVERSIDE.url
+            ? { ok: true, value: { status: 'approved', invite: 'ABCD-EFGH', expiresAt: null } }
+            : { ok: true, value: { status: 'pending' } }));
+        const scrolled: string[] = [];
+        const ROW = `home-find-invited-${RIVERSIDE.url}`;
+        let rowTop = 900;
+        const was = Element.prototype.scrollIntoView;
+        const wasRect = Element.prototype.getBoundingClientRect;
+        Element.prototype.scrollIntoView = function (this: Element) { scrolled.push(this.getAttribute('data-testid') ?? ''); if (this.getAttribute('data-testid') === ROW) rowTop = 200; };
+        Element.prototype.getBoundingClientRect = function (this: Element) {
+            return this.getAttribute('data-testid') === ROW ? ({ top: rowTop, bottom: rowTop + 370, left: 0, right: 320, width: 320, height: 370, x: 0, y: rowTop, toJSON: () => ({}) } as DOMRect) : wasRect.call(this);
+        };
+        const seen = vi.fn();
+        try {
+            render(<HomePage identity={ME} onNavigate={vi.fn()} knockRow={RIVERSIDE.url} onKnockRowSeen={seen} />);
+            await waitFor(() => expect(seen).toHaveBeenCalledTimes(1));
+            expect(scrolled).toEqual([ROW]);
+            rowTop = 960; // the card above arrives: the row is pushed below a 320 px screen, Join still in focus
+            await waitFor(() => expect(scrolled).toEqual([ROW, ROW]));
+            await waitFor(() => expect(document.activeElement).toBe(screen.getByTestId(`home-find-invited-join-${RIVERSIDE.url}`)));
+        } finally {
+            Element.prototype.scrollIntoView = was;
+            Element.prototype.getBoundingClientRect = wasRect;
+        }
+    });
+
+    it('a landing for a community this browser never asked brings nothing into view and focuses nothing', async () => {
+        await askedOf(RIVERSIDE);
+        vi.spyOn(knockModule, 'readKnockStatus').mockResolvedValue({ ok: true, value: { status: 'approved', invite: 'ABCD-EFGH', expiresAt: null } });
+        const seen = vi.fn();
+        render(<HomePage identity={ME} onNavigate={vi.fn()} knockRow="https://elsewhere.example" onKnockRowSeen={seen} />);
+        await screen.findByTestId(`home-find-invited-${RIVERSIDE.url}`);
+        await act(async () => { await new Promise(r => setTimeout(r, 30)); });
+        expect(seen).not.toHaveBeenCalled();
+        expect(document.activeElement).toBe(document.body);
+    });
+
+    it("a yes Home reads is the bell's row (global yes Y3); a yes used there, or nothing open, is none", async () => {
+        await askedOf(RIVERSIDE, HILLSIDE);
+        vi.spyOn(knockModule, 'readKnockStatus').mockImplementation(async (url) => (url === RIVERSIDE.url
+            ? { ok: true, value: { status: 'approved', invite: 'ABCD-EFGH', expiresAt: null } }
+            : { ok: true, value: { status: 'approved', invite: 'USED-1234', expiresAt: null, member: true } }));
+        render(<HomePage identity={ME} onNavigate={vi.fn()} />);
+        await screen.findByTestId(`home-find-invited-${RIVERSIDE.url}`);
+        await waitFor(() => expect(unseenYeses(ME.publicKey).map(r => [r.url, r.name, r.invite])).toEqual([[RIVERSIDE.url, RIVERSIDE.name, 'ABCD-EFGH']]));
+    });
+
+    it('a request that is done lets go of the browser it asked to be told on: its yes used, or nothing open there any more; a waiting one does not', async () => {
+        const LAKESIDE = { key: 'lakeside', name: 'Lakeside Commons', url: 'https://lakeside.example.org', memberCount: 9, distanceKm: 70 };
+        await askedOf(RIVERSIDE, HILLSIDE, LAKESIDE);
+        localStorage.setItem('beanpool_web_push', JSON.stringify([RIVERSIDE.url, HILLSIDE.url, LAKESIDE.url].map(origin => ({ origin, publicKey: ME.publicKey, subId: 'e'.repeat(64), pushKey: 'd'.repeat(64), vapidKey: 'v', for: 'asker' }))));
+        vi.spyOn(knockModule, 'readKnockStatus').mockImplementation(async (url) => (url === RIVERSIDE.url
+            ? { ok: true, value: { status: 'approved', invite: 'ABCD-EFGH', expiresAt: null, member: true } }
+            : url === HILLSIDE.url ? { ok: true, value: { status: 'none' } } : { ok: true, value: { status: 'pending' } }));
+        const letGo = vi.spyOn(webPushModule, 'stopTellingMeAtHome').mockResolvedValue(undefined);
+        render(<HomePage identity={ME} onNavigate={vi.fn()} />);
+        await waitFor(() => expect(new Set(letGo.mock.calls.map(c => c[0]))).toEqual(new Set([RIVERSIDE.url, HILLSIDE.url])));
+        expect(letGo.mock.calls.every(c => c[1] === ME)).toBe(true);
+    });
+
+    // #3290's red ('No "sendSignedAt" export is defined on the "../lib/api" mock'): the test above stubs the let-go, and its
+    // afterEach puts the real one back while Home is still drawn, so a late effect reached lib/api's sendSignedAt, which this
+    // file's mock didn't have. Here the real let-go runs on purpose: the DELETE leaves for that community alone.
+    it('the real let-go of a done request: a signed DELETE for its pin goes to that community, and the pin goes; a waiting one keeps its pin', async () => {
+        vi.mocked(api.sendSignedAt).mockClear();
+        await askedOf(RIVERSIDE, HILLSIDE);
+        const pin = (origin: string) => ({ origin, publicKey: ME.publicKey, subId: (origin === RIVERSIDE.url ? 'e' : 'f').repeat(64), pushKey: 'd'.repeat(64), vapidKey: 'v', for: 'asker' });
+        localStorage.setItem('beanpool_web_push', JSON.stringify([pin(RIVERSIDE.url), pin(HILLSIDE.url)]));
+        vi.spyOn(knockModule, 'readKnockStatus').mockImplementation(async (url) => (url === RIVERSIDE.url
+            ? { ok: true, value: { status: 'approved', invite: 'ABCD-EFGH', expiresAt: null, member: true } }
+            : { ok: true, value: { status: 'pending' } }));
+        render(<HomePage identity={ME} onNavigate={vi.fn()} />);
+        await waitFor(() => expect(vi.mocked(api.sendSignedAt)).toHaveBeenCalledTimes(1));
+        expect(vi.mocked(api.sendSignedAt)).toHaveBeenCalledWith('DELETE', RIVERSIDE.url, webPushModule.WEB_PUSH_PATH, JSON.stringify({ subId: 'e'.repeat(64) }), ME);
+        await waitFor(() => expect(webPushModule.readWebPushPin(RIVERSIDE.url, ME.publicKey)).toBeNull());
+        expect(webPushModule.readWebPushPin(HILLSIDE.url, ME.publicKey)?.subId).toBe('f'.repeat(64));
     });
 });

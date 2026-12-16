@@ -4,7 +4,7 @@
       "id": "setup",
       "title": "Setting up",
       "summary": "The first start, signing in, finding your way around Settings, and keeping the admin door locked.",
-      "pages": ["first-time-setup", "install-with-ai", "signing-in", "the-settings-screens", "how-this-community-works", "settings-map", "access-and-security"]
+      "pages": ["first-time-setup", "install-with-ai", "signing-in", "the-settings-screens", "core-settings", "settings-map", "access-and-security"]
     },
     {
       "id": "people",
@@ -15,8 +15,8 @@
     {
       "id": "safety",
       "title": "Safety and moderation",
-      "summary": "Reports, taking posts down, announcements and the Pulse.",
-      "pages": ["reports-and-takedowns", "pulse-and-announcements"]
+      "summary": "Reports, taking posts down, the forum, checking local knowledge, announcements and the Pulse.",
+      "pages": ["reports-and-takedowns", "forum-moderation", "checking-local-knowledge", "pulse-and-announcements"]
     },
     {
       "id": "commons",
@@ -27,8 +27,8 @@
     {
       "id": "server",
       "title": "Running the server",
-      "summary": "Backups, updates and health, the app's floor, your address and peers, rate limits, showing what a local community does, a global community's limits, and AI assistants.",
-      "pages": ["backups-and-replicas", "updates-and-health", "app-floor", "address-and-peers", "rate-limits", "private-preview", "showcase", "global-limits", "ai-assistant"]
+      "summary": "Backups, the checklist and the steps for when the internet and the phone network go down, updates and health, the app's floor, your address and peers, rate limits, showing what a local community does, a global community's limits, and AI assistants.",
+      "pages": ["backups-and-replicas", "before-the-lights-go-out", "when-the-lights-go-out", "updates-and-health","app-floor", "address-and-peers", "rate-limits", "private-preview", "showcase", "global-limits", "ai-assistant"]
     },
     {
       "id": "privacy",

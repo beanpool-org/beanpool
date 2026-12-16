@@ -9,7 +9,7 @@
 import { describe, expect, it } from 'vitest';
 import { bytesToHex } from '@noble/hashes/utils.js';
 import { ed25519 } from '@noble/curves/ed25519.js';
-import { COPY_IDS_LOOKED_AT, copyIdOf, ed25519Signer, makeCopyKeeper, OFF_RETRY_FIRST_MS, OFF_RETRY_MOST_MS, owesOff, POST_ID_TAKEN_CODE, toEd25519Pkcs8, type CopyDeps, type CopyPair, type CopyStore, type HomeEvent } from '../index.js';
+import { COPY_ADOPT_EVERY_MS, COPY_CONFIRM_EVERY_MS, COPY_IDS_LOOKED_AT, copyIdOf, copyResultLine, ed25519Signer, makeCopyKeeper, OFF_RETRY_FIRST_MS, OFF_RETRY_MOST_MS, owesOff, POST_ID_TAKEN_CODE, toEd25519Pkcs8, type CopyDeps, type CopyPair, type CopyStore, type HomeEvent } from '../index.js';
 
 const seed = new Uint8Array(32).fill(7);
 const pkcs8 = toEd25519Pkcs8(seed);
@@ -20,13 +20,17 @@ const sign = ed25519Signer(seed);
 const GLOBAL = 'https://global.test';
 const HOME = 'https://home.test';
 
-interface Row { id: string; type: string; status: string; hiddenByReportsAt?: string; title: string; takesQuestions?: boolean }
+interface Row { id: string; type: string; status: string; hiddenByReportsAt?: string; title: string; takesQuestions?: boolean; eventRepeatSkips?: string[] }
 
 /** What a read by id shows of a row: `active = 1`, or a cancelled event. */
 const readable = (r: Row) => r.status === 'active' || (r.status === 'cancelled' && r.type === 'event');
 
-/** `noCode`: a global from before the id-taken refusal carried one. */
-function world({ noCode = false }: { noCode?: boolean } = {}) {
+/**
+ * `noCode`: a global from before the id-taken refusal carried one. `name`: what global says of the community's name on a new
+ * copy: its from-line (`shown`), none because the community isn't in its directory (`unlisted`), or none because the community
+ * keeps its name off its members' listings there (`kept-off`, list-on-global G5).
+ */
+function world({ noCode = false, name = 'shown' }: { noCode?: boolean; name?: 'shown' | 'unlisted' | 'kept-off' } = {}) {
     const rows = new Map<string, Row>();
     let creates = 0;
     let sends = 0;
@@ -45,8 +49,13 @@ function world({ noCode = false }: { noCode?: boolean } = {}) {
     const bodies: any[] = [];
     const reads: string[][] = [];
     const removes: string[] = [];
+    /** Each read of the key's own listings at their community. */
+    const authorReads: string[] = [];
+    /** The ids of each confirm sent to global's lease, in order. */
+    const confirms: string[][] = [];
+    let confirmAnswer: (() => Response | null) | null = null;
     const home: HomeEvent = {
-        id: 'home-1', type: 'offer', category: 'food', title: 'Tomatoes', credits: 20, priceType: 'fixed', authorPublicKey: publicKey, audienceScope: 'public',
+        id: 'home-1', type: 'offer', category: 'food', title: 'Tomatoes', price_c: 2000, priceType: 'fixed', authorPublicKey: publicKey, audienceScope: 'public',
         lat: -28.68731, lng: 153.52219, photos: [], status: 'active', active: true,
     };
     const json = (body: unknown, status = 200) => new Response(JSON.stringify(body), { status, headers: { 'content-type': 'application/json' } });
@@ -56,6 +65,7 @@ function world({ noCode = false }: { noCode?: boolean } = {}) {
             const q = new URL(`${url}${path}`).searchParams;
             if (url === HOME) {
                 asked.push('home');
+                if (q.get('author')) authorReads.push(HOME);
                 return homeAnswer?.(path) ?? (path.startsWith('/api/members/preferences') ? json({ holiday_mode: String(holiday) }) : json([home]));
             }
             const ids = q.get('ids')?.split(',') ?? [q.get('id') as string];
@@ -68,6 +78,10 @@ function world({ noCode = false }: { noCode?: boolean } = {}) {
         },
         async post(_url, path, body: any) {
             bodies.push(body);
+            if (path.endsWith('/copies/confirm')) {
+                confirms.push(body.ids);
+                return confirmAnswer?.() ?? json({ success: true, confirmed: body.ids.length });
+            }
             if (path.endsWith('/takes-questions')) {
                 doorSends.push(body);
                 asked.push('door');
@@ -88,7 +102,8 @@ function world({ noCode = false }: { noCode?: boolean } = {}) {
                 creates++;
                 const door = body.shownFrom?.takesQuestions === true;
                 rows.set(body.id, { id: body.id, type: body.type, status: 'active', title: body.title, ...(door ? { takesQuestions: true } : {}) });
-                return json({ success: true, post: { shownCopy: true, shownFrom: { host: 'home.test' }, ...(door ? { takesQuestions: true } : {}) } });
+                const from = name === 'shown' ? { shownFrom: { host: 'home.test' } } : name === 'kept-off' ? { shownNameOff: true } : {};
+                return json({ success: true, post: { shownCopy: true, ...from, ...(door ? { takesQuestions: true } : {}) } });
             }
             const row = rows.get(body.id);
             if (path.endsWith('/remove')) {
@@ -107,11 +122,15 @@ function world({ noCode = false }: { noCode?: boolean } = {}) {
         fetchPhoto: async () => { photoFetches++; return { failed: 'gone' as const }; },
         hostOf: () => 'home.test',
     };
-    const device = () => {
+    /** `homes`: the member's communities this device may look for its copies from (CopyKeeperSetup.homesOf); none, it looks nowhere. */
+    const device = ({ homes }: { homes?: string[] } = {}) => {
         let pairs: CopyPair[] = [];
         const store: CopyStore = { read: async () => pairs, change: async (edit) => { pairs = edit(pairs); } };
         return {
-            ...makeCopyKeeper({ store, deps, copyId: (homeId, generation) => copyIdOf(homeId, generation, sign), plainOrigin: (url) => url, isEventEnded: () => false }),
+            ...makeCopyKeeper({
+                store, deps, copyId: (homeId, generation) => copyIdOf(homeId, generation, sign), plainOrigin: (url) => url, isEventEnded: () => false,
+                ...(homes ? { homesOf: async () => homes } : {}),
+            }),
             pairs: () => pairs,
         };
     };
@@ -140,7 +159,9 @@ function world({ noCode = false }: { noCode?: boolean } = {}) {
         /** Which was asked in what order, a community's reads and global's door. */
         asked,
         /** The ids of each read of global, and of each remove, in order. */
-        reads, removes,
+        reads, removes, authorReads, confirms,
+        /** Global answers a confirm with this; null, it takes them all. */
+        confirmAnswers: (answer: (() => Response | null) | null) => { confirmAnswer = answer; },
         json,
         up: () => [...rows.values()].filter((r) => r.status === 'active'),
     };
@@ -187,6 +208,9 @@ describe('a phone and a browser on one account', () => {
         expect(w.creates()).toBe(1);
         expect(browser.pairs()[0].copyId).toBe(phone.pairs()[0].copyId);
         expect(browser.pairs()[0].sent).not.toBe('');
+        // The copy's price goes as words in whole hundredths (the node keeps it as '2000 fixed'), never as an old Beans figure.
+        expect(w.bodies.find((b) => b?.shownPrice)?.shownPrice).toEqual({ price_c: 2000, per: 'fixed' });
+        expect(JSON.stringify(w.bodies)).not.toMatch(/"credits"|"beans"/);
 
         w.home.title = 'Ripe tomatoes';
         await browser.tendCopies(identity);
@@ -469,6 +493,33 @@ describe('a new tick after a Stop', () => {
         expect(await phone.showOnGlobal(w.home, HOME, identity)).toEqual({ refused: 'A new post needs an id nothing else has.' });
         expect(w.sends()).toBe(2);
         expect(phone.pairs()).toEqual([]);
+    });
+});
+
+describe('what the member is told of the community\'s name, once (list-on-global G5)', () => {
+    it('global drew the from-line: nothing to say', async () => {
+        const w = world();
+        const result = await w.device().showOnGlobal(w.home, HOME, identity);
+        expect(result).toBe('shown');
+        expect(copyResultLine(result)).toBeNull();
+    });
+
+    it('the community isn\'t in global\'s directory: the copy is up, without its name, and that is why', async () => {
+        const w = world({ name: 'unlisted' });
+        const result = await w.device().showOnGlobal(w.home, HOME, identity);
+        expect(result).toBe('shown-no-name');
+        expect(copyResultLine(result)).toBe("Your community isn't in the directory, so this shows there without its name.");
+        expect(w.up()).toHaveLength(1);
+    });
+
+    it('the community keeps its name off its members\' listings there: the copy is up, and the member is told so, not that it is unlisted', async () => {
+        const w = world({ name: 'kept-off' });
+        const phone = w.device();
+        const result = await phone.showOnGlobal(w.home, HOME, identity);
+        expect(result).toBe('shown-name-off');
+        expect(copyResultLine(result)).toBe("Your community keeps its name off members' listings on the global community, so this shows there without it.");
+        expect(w.up()).toHaveLength(1);
+        expect(phone.pairs()).toHaveLength(1);
     });
 });
 
@@ -1281,7 +1332,7 @@ describe('what a Stop and a tend cost: the look is bounded, and only where somet
         expect(w.reads).toHaveLength(1);
     });
 
-    it('no pair on this device: a Stop or a removal at home asks global nothing', async () => {
+    it('no pair on this device, and not told what went: a Stop or a removal at home asks global nothing', async () => {
         const w = world();
         expect(await w.device().stopShowing('home-1', identity)).toBe(true);
         expect(w.reads).toEqual([]);
@@ -1990,5 +2041,301 @@ describe('the door on a copy', () => {
         const phone = w.device();
         expect(typeof await phone.takeQuestions('home-1', true, identity, w.deps)).toBe('object');
         expect(w.doorSends).toEqual([]);
+    });
+});
+
+/** The member's listing at home, as the device that deleted it last had it. */
+const goneOf = (w: ReturnType<typeof world>) => ({ ...w.home });
+
+describe('a delete on a device that holds no pair (Damo, 16 Nov: an offer deleted on test stayed on global)', () => {
+    it('takes the copy down: the listing\'s ids are the same on every device of the key', async () => {
+        const w = world();
+        await w.device().showOnGlobal(w.home, HOME, identity);
+        expect(w.up()).toHaveLength(1);
+        const other = w.device();
+        expect(await other.stopShowing('home-1', identity, undefined, goneOf(w))).toBe(true);
+        expect(w.up()).toEqual([]);
+        expect(other.pairs()).toEqual([]);
+    });
+
+    it('after a rest and a return, the copy is at a later id: that one comes down too', async () => {
+        const w = world();
+        const phone = w.device();
+        await phone.showOnGlobal(w.home, HOME, identity);
+        w.home.status = 'paused';
+        await phone.tendCopies(identity);
+        w.home.status = 'active';
+        await phone.tendCopies(identity);
+        expect(phone.pairs()[0].generation).toBe(1);
+        expect(w.up()).toHaveLength(1);
+        expect(await w.device().stopShowing('home-1', identity, undefined, goneOf(w))).toBe(true);
+        expect(w.up()).toEqual([]);
+    });
+
+    it('two copies of one listing up at once both come down, not only the newest', async () => {
+        const w = world();
+        for (const g of [0, 3]) {
+            const id = await copyIdOf('home-1', g, sign);
+            w.rows.set(id, { id, type: 'offer', status: 'active', title: 'Tomatoes' });
+        }
+        expect(await w.device().stopShowing('home-1', identity, undefined, goneOf(w))).toBe(true);
+        expect(w.up()).toEqual([]);
+    });
+
+    it('costs one read of COPY_IDS_LOOKED_AT ids and a remove for each found up: with nothing up, the read alone', async () => {
+        const w = world();
+        await w.device().showOnGlobal(w.home, HOME, identity);
+        w.reads.length = 0;
+        await w.device().stopShowing('home-1', identity, undefined, goneOf(w));
+        expect(w.reads.map((ids) => ids.length)).toEqual([COPY_IDS_LOOKED_AT]);
+        expect(w.reads[0][0]).toBe(await copyIdOf('home-1', 0, sign));
+        expect(w.removes).toEqual([await copyIdOf('home-1', 0, sign)]);
+        w.reads.length = 0;
+        w.removes.length = 0;
+        const never = w.device();
+        expect(await never.stopShowing('home-1', identity, undefined, goneOf(w))).toBe(true);
+        expect(w.reads).toHaveLength(1);
+        expect(w.removes).toEqual([]);
+        expect(never.pairs()).toEqual([]);
+    });
+
+    it('global not answering: it is kept on its way out, shows as not shown, and the next tend takes the copy down', async () => {
+        const w = world();
+        await w.device().showOnGlobal(w.home, HOME, identity);
+        const other = w.device();
+        w.removeAnswers(() => w.json({ error: 'Busy' }, 503));
+        expect(await other.stopShowing('home-1', identity, undefined, goneOf(w))).toBe(false);
+        expect(w.up()).toHaveLength(1);
+        expect(other.pairs()).toMatchObject([{ homeId: 'home-1', leaving: true }]);
+        expect(await other.pairOf('home-1', publicKey)).toBeNull();
+        w.removeAnswers(null);
+        await other.tendCopies(identity);
+        expect(w.up()).toEqual([]);
+        expect(other.pairs()).toEqual([]);
+    });
+
+    it('a listing that could have had no copy asks global nothing: a group\'s, someone else\'s, online, or with no place', async () => {
+        const w = world();
+        const nots = [
+            { ...goneOf(w), audienceScope: 'group' },
+            { ...goneOf(w), authorPublicKey: 'someone-else' },
+            { ...goneOf(w), lat: null },
+            { ...goneOf(w), type: 'event', eventOnline: true },
+        ];
+        for (const gone of nots) expect(await w.device().stopShowing('home-1', identity, undefined, gone)).toBe(true);
+        expect(w.reads).toEqual([]);
+        expect(w.removes).toEqual([]);
+    });
+
+    it('the listing it is told of must be the one named: another id asks nobody', async () => {
+        const w = world();
+        expect(await w.device().stopShowing('home-2', identity, undefined, goneOf(w))).toBe(true);
+        expect(w.reads).toEqual([]);
+    });
+
+    it('a device that holds the pair goes by its pair, as before', async () => {
+        const w = world();
+        const phone = w.device();
+        await phone.showOnGlobal(w.home, HOME, identity);
+        w.reads.length = 0;
+        w.removes.length = 0;
+        expect(await phone.stopShowing('home-1', identity, undefined, goneOf(w))).toBe(true);
+        expect(w.removes).toEqual([phone.pairs()[0]?.copyId ?? await copyIdOf('home-1', 0, sign)]);
+        expect(w.up()).toEqual([]);
+    });
+});
+
+describe('a device restored from 12 words finds its copies and tends them', () => {
+    it('takes up the copy its other device made, at its id, and the next edit at home reaches it', async () => {
+        const w = world();
+        const before = w.device();
+        await before.showOnGlobal(w.home, HOME, identity);
+        const id = before.pairs()[0].copyId;
+        const restored = w.device({ homes: [HOME] });
+        await restored.tendCopies(identity);
+        expect(restored.pairs()).toMatchObject([{ homeId: 'home-1', copyId: id, generation: 0, home: HOME }]);
+        expect(await restored.pairOf('home-1', publicKey)).not.toBeNull();
+        expect(w.creates()).toBe(1);
+        w.home.title = 'Ripe tomatoes';
+        await restored.tendCopies(identity);
+        expect(w.rows.get(id)?.title).toBe('Ripe tomatoes');
+    });
+
+    it('then its Stop showing takes the copy down', async () => {
+        const w = world();
+        await w.device().showOnGlobal(w.home, HOME, identity);
+        const restored = w.device({ homes: [HOME] });
+        await restored.tendCopies(identity);
+        expect(await restored.stopShowing('home-1', identity)).toBe(true);
+        expect(w.up()).toEqual([]);
+    });
+
+    it('takes up the newest id after a rest, and the door as global has it', async () => {
+        const w = world();
+        const phone = w.device();
+        await phone.showOnGlobal(w.home, HOME, identity, undefined, true);
+        w.home.status = 'paused';
+        await phone.tendCopies(identity);
+        w.home.status = 'active';
+        await phone.tendCopies(identity);
+        const restored = w.device({ homes: [HOME] });
+        await restored.tendCopies(identity);
+        expect(restored.pairs()).toMatchObject([{ copyId: phone.pairs()[0].copyId, generation: 1, questions: true }]);
+    });
+
+    it('takes up nothing that isn\'t one of its listing\'s ids, nor a copy that is down', async () => {
+        const w = world();
+        w.rows.set('not-one-of-ours', { id: 'not-one-of-ours', type: 'offer', status: 'active', title: 'Tomatoes' });
+        const down = await copyIdOf('home-1', 0, sign);
+        w.rows.set(down, { id: down, type: 'offer', status: 'cancelled', title: 'Tomatoes' });
+        const restored = w.device({ homes: [HOME] });
+        await restored.tendCopies(identity);
+        expect(restored.pairs()).toEqual([]);
+    });
+
+    it('asks global nothing where no listing of theirs could have a copy, and nothing where it holds every pair', async () => {
+        const w = world();
+        w.homeAnswers((path) => (path.includes('author=') ? w.json([{ ...w.home, audienceScope: 'group' }]) : null));
+        await w.device({ homes: [HOME] }).tendCopies(identity);
+        expect(w.authorReads).toEqual([HOME]);
+        expect(w.reads).toEqual([]);
+        w.homeAnswers(null);
+        w.authorReads.length = 0;
+        const phone = w.device({ homes: [HOME] });
+        await phone.showOnGlobal(w.home, HOME, identity);
+        w.reads.length = 0;
+        await phone.tendCopies(identity);
+        expect(w.authorReads).toEqual([HOME]);
+        expect(w.reads).toEqual([]);
+    });
+
+    it('asks by the listings\' ids alone, whole listings to a read and under global\'s 100: seven listings are two reads', async () => {
+        const w = world();
+        const seven = Array.from({ length: 7 }, (_, i) => ({ ...w.home, id: `home-${i + 1}` }));
+        w.homeAnswers((path) => (path.includes('author=') ? w.json(seven) : null));
+        await w.device({ homes: [HOME] }).tendCopies(identity);
+        expect(w.reads.map((ids) => ids.length)).toEqual([96, 16]);
+        const asked = new Set(w.reads.flat());
+        for (const listing of seven) expect(asked.has(await copyIdOf(listing.id, COPY_IDS_LOOKED_AT - 1, sign))).toBe(true);
+    });
+
+    it('looks at most once a day, and again the next day', async () => {
+        const w = world();
+        const restored = w.device({ homes: [HOME] });
+        const now = Date.now();
+        await restored.tendCopies(identity, undefined, now);
+        await restored.tendCopies(identity, undefined, now + 60 * 60 * 1000);
+        expect(w.authorReads).toEqual([HOME]);
+        expect(w.reads).toHaveLength(1);
+        await restored.tendCopies(identity, undefined, now + COPY_ADOPT_EVERY_MS);
+        expect(w.authorReads).toEqual([HOME, HOME]);
+        expect(w.reads).toHaveLength(2);
+    });
+
+    it('a community or global that didn\'t answer is asked again at the next tend', async () => {
+        const w = world();
+        await w.device().showOnGlobal(w.home, HOME, identity);
+        const restored = w.device({ homes: [HOME] });
+        w.silentOn((q) => q.has('ids'));
+        await restored.tendCopies(identity);
+        expect(restored.pairs()).toEqual([]);
+        w.silentOn(null);
+        await restored.tendCopies(identity);
+        expect(restored.pairs()).toHaveLength(1);
+    });
+
+    it('nowhere to look yet starts no day: the first tend with a community to look from looks at once', async () => {
+        const w = world();
+        await w.device().showOnGlobal(w.home, HOME, identity);
+        let homes: string[] = [];
+        let pairs: CopyPair[] = [];
+        const keeper = makeCopyKeeper({
+            store: { read: async () => pairs, change: async (edit) => { pairs = edit(pairs); } }, deps: w.deps,
+            copyId: (homeId, generation) => copyIdOf(homeId, generation, sign), plainOrigin: (url) => url, isEventEnded: () => false,
+            homesOf: async () => homes,
+        });
+        const now = Date.now();
+        await keeper.tendCopies(identity, undefined, now);
+        expect(w.authorReads).toEqual([]);
+        homes = [HOME];
+        await keeper.tendCopies(identity, undefined, now + 60_000);
+        expect(pairs).toHaveLength(1);
+    });
+
+    it('a device not told where to look (no homesOf) tends only its own pairs, and asks nobody for its posts', async () => {
+        const w = world();
+        await w.device().showOnGlobal(w.home, HOME, identity);
+        const plain = w.device();
+        await plain.tendCopies(identity);
+        expect(plain.pairs()).toEqual([]);
+        expect(w.authorReads).toEqual([]);
+    });
+});
+
+describe('global\'s lease: a device tells global, once a day, which copies it holds in step', () => {
+    const DAY = COPY_CONFIRM_EVERY_MS;
+
+    it('a send says it: a tend inside the day after one sends no confirm', async () => {
+        const w = world();
+        const phone = w.device();
+        await phone.showOnGlobal(w.home, HOME, identity);
+        await phone.tendCopies(identity, undefined, Date.now() + 60_000);
+        expect(w.confirms).toEqual([]);
+    });
+
+    it('a day on, the copies up and in step, in one confirm; then nothing until the next day', async () => {
+        const w = world();
+        const phone = w.device();
+        await phone.showOnGlobal(w.home, HOME, identity);
+        const second = { ...w.home, id: 'home-2', title: 'Beans' };
+        // Each listing read as itself: read as the first, the second is out of step, sent again, and has said it for the day.
+        w.homeAnswers((path) => (path.includes('id=home-2') ? w.json([second]) : null));
+        await phone.showOnGlobal(second, HOME, identity);
+        const now = Date.now() + DAY + 1000;
+        await phone.tendCopies(identity, undefined, now);
+        expect(w.confirms).toHaveLength(1);
+        expect([...w.confirms[0]].sort()).toEqual(phone.pairs().map((p) => p.copyId).sort());
+        await phone.tendCopies(identity, undefined, now + 60 * 60 * 1000);
+        expect(w.confirms).toHaveLength(1);
+        await phone.tendCopies(identity, undefined, now + DAY);
+        expect(w.confirms).toHaveLength(2);
+    });
+
+    it('nothing resting, on its way out or not yet landed is confirmed', async () => {
+        const w = world();
+        const phone = w.device();
+        await phone.showOnGlobal(w.home, HOME, identity);
+        w.home.status = 'paused';
+        await phone.tendCopies(identity);
+        expect(phone.pairs()[0].resting).toBe(true);
+        const waiting = await tickWaiting(world());
+        await phone.tendCopies(identity, undefined, Date.now() + DAY);
+        await waiting.tendCopies(identity, undefined, Date.now() + DAY);
+        expect(w.confirms).toEqual([]);
+    });
+
+    it('global not answering: asked again at the next tend; global refusing (one from before the lease): the day waits', async () => {
+        const w = world();
+        const phone = w.device();
+        await phone.showOnGlobal(w.home, HOME, identity);
+        const now = Date.now() + DAY;
+        w.confirmAnswers(() => w.json({ error: 'Busy' }, 503));
+        await phone.tendCopies(identity, undefined, now);
+        await phone.tendCopies(identity, undefined, now + 60_000);
+        expect(w.confirms).toHaveLength(2);
+        w.confirmAnswers(() => w.json({ error: 'Not found' }, 404));
+        await phone.tendCopies(identity, undefined, now + 120_000);
+        await phone.tendCopies(identity, undefined, now + 180_000);
+        expect(w.confirms).toHaveLength(3);
+    });
+
+    it('a copy taken up after a restore is confirmed by the device that took it up', async () => {
+        const w = world();
+        await w.device().showOnGlobal(w.home, HOME, identity);
+        const restored = w.device({ homes: [HOME] });
+        await restored.tendCopies(identity);
+        expect(restored.pairs()).toHaveLength(1);
+        await restored.tendCopies(identity, undefined, Date.now() + DAY);
+        expect(w.confirms).toEqual([[restored.pairs()[0].copyId]]);
     });
 });

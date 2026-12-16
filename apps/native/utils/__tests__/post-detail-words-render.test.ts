@@ -4,13 +4,14 @@
  * the real LanguageProvider, with its photo viewer and review sheet drawn for real, in every state a member meets: another
  * member's Offer to accept (the confirmation, by the job and by the hour), the report form and the block question; the
  * member's own Need with requests to approve or deny (and the decline note), its edit form, a paused offer; a deal held in
- * trust, as the one who pays and as the one paid; a finished deal to rate; the Daily Pulse; a community with Beans off.
+ * trust, as the one who pays and as the one paid; a finished deal to rate; a community with Beans off.
  *
  * In the pseudo-locale (`xx`) any text, screen-reader label, hint, placeholder, picker item, alert title, body or button
  * with letters outside a bracket bypassed t(), except what members wrote (titles, descriptions, names, a group's name) and
  * what the node said (an error's own sentence, slice S4). The market-words-render.test.ts harness.
  */
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+vi.mock('../../components/useKeepCaretVisible', () => ({ useKeepCaretVisible: () => ({ scrollRef: { current: null }, scrollProps: {} }) })); // the real one needs the keyboard library's native side
 import Module from 'node:module';
 import { act, createElement, Fragment, useEffect } from 'react';
 import { createRoot, type Root } from 'react-dom/client';
@@ -31,6 +32,7 @@ vi.mock('react-native', () => {
         if (onPress && !disabled) attrs.onClick = (e: { stopPropagation(): void }) => { e.stopPropagation(); onPress({ stopPropagation() {} }); };
         if (onChangeText) { attrs.onChange = (e: { target: { value: string } }) => onChangeText(e.target.value); attrs.value = value ?? ''; }
         if (accessibilityLabel) attrs['aria-label'] = accessibilityLabel;
+        if (props.source?.uri) attrs['data-src'] = props.source.uri; // an <Image>'s photo, so a test can say WHICH photo is drawn
         if (accessibilityHint) attrs['data-hint'] = accessibilityHint;
         if (accessibilityRole && roles[accessibilityRole]) attrs.role = roles[accessibilityRole];
         if (placeholder) attrs.placeholder = placeholder;
@@ -50,6 +52,8 @@ vi.mock('react-native', () => {
         View: el('div'), Text: el('span'), Pressable: el('button'), ScrollView: el('div'), TextInput: el('input'), TouchableOpacity: el('button'),
         ActivityIndicator: () => createElement('span', { 'data-spinner': 'true' }),
         Modal: ({ visible, children }: { visible: boolean; children?: unknown }) => (visible ? createElement('div', { 'data-modal': 'true' }, children as any) : null),
+        // React Native's status-bar stack, which components/LightBarModal.tsx (the photo viewer) pushes on.
+        StatusBar: { pushStackEntry: () => ({}), popStackEntry: () => {} },
         StyleSheet: { create: (s: unknown) => s, hairlineWidth: 1, absoluteFill: absolute, absoluteFillObject: absolute, flatten: (s: unknown) => flat(s) },
         Alert: {
             alert: (title: string, body?: string, buttons?: Array<{ text?: string }>) => {
@@ -87,7 +91,7 @@ vi.mock('@react-native-async-storage/async-storage', () => ({
     },
 }));
 vi.mock('@expo/vector-icons', () => ({ MaterialCommunityIcons: ({ name }: { name: string }) => createElement('i', { 'data-icon': name }) }));
-vi.mock('expo-image', () => ({ Image: (p: { accessibilityLabel?: string }) => createElement('img', p.accessibilityLabel ? { 'aria-label': p.accessibilityLabel } : null) }));
+vi.mock('expo-image', () => ({ Image: (p: { accessibilityLabel?: string; source?: { uri?: string } }) => createElement('img', { ...(p.accessibilityLabel ? { 'aria-label': p.accessibilityLabel } : {}), ...(p.source?.uri ? { 'data-src': p.source.uri } : {}) }) }));
 vi.mock('expo-secure-store', () => ({ getItemAsync: async () => null, setItemAsync: async () => {}, deleteItemAsync: async () => {}, WHEN_UNLOCKED_THIS_DEVICE_ONLY: 1, WHEN_UNLOCKED: 2, AFTER_FIRST_UNLOCK: 3 }));
 vi.mock('expo-crypto', async () => {
     const { randomBytes } = await import('node:crypto');
@@ -98,7 +102,7 @@ vi.mock('expo-local-authentication', () => ({ SecurityLevel: { NONE: 0 }, hasHar
 vi.mock('expo-image-picker', () => ({}));
 vi.mock('expo-image-manipulator', () => ({}));
 vi.mock('expo-location', () => ({ getForegroundPermissionsAsync: async () => ({ status: 'denied' }), getLastKnownPositionAsync: async () => null }));
-vi.mock('react-native-keyboard-controller', () => ({ KeyboardAvoidingView: ({ children }: { children?: unknown }) => createElement('div', null, children as any) }));
+vi.mock('react-native-keyboard-controller', () => ({ KeyboardAvoidingView: ({ children }: { children?: unknown }) => createElement('div', null, children as any), KeyboardAwareScrollView: ({ children }: { children?: unknown }) => createElement('div', null, children as any), KeyboardStickyView: ({ children }: { children?: unknown }) => createElement('div', null, children as any) }));
 vi.mock('react-native-safe-area-context', () => ({ useSafeAreaInsets: () => ({ top: 24, bottom: 0, left: 0, right: 0 }) }));
 // The category picker: each item's label drawn, so a category's name is checked too.
 vi.mock('@react-native-picker/picker', () => ({
@@ -126,7 +130,8 @@ vi.mock('../profile-status', async (importOriginal) => ({ ...(await importOrigin
 const net = vi.hoisted(() => ({ calls: [] as string[], answer: null as null | ((name: string, args: unknown[]) => Promise<unknown> | undefined) }));
 vi.mock('../db', async () => (await import('./net-spy-db')).dbStandIn(net.calls, (name, args) => net.answer?.(name, args)));
 
-import { pseudoLocalise, setLanguage, type UiLang } from '@beanpool/core';
+import { PRICE_UNITS, dealAmountFor, formatHundredths, needAnswerLine, pseudoLocalise, releaseAmount, setLanguage, type PriceUnit, type UiLang } from '@beanpool/core';
+import { confirmWorkedLabel, priceUnitWords, trustCommitmentCopy } from '../price-unit-words';
 import { LanguageProvider } from '../../components/LanguageProvider';
 import { ReviewModal } from '../../components/ReviewModal';
 import PostDetailScreen from '../../app/post/[id]';
@@ -139,7 +144,7 @@ const KOFI = { pubkey: 'kofi-key', callsign: 'Kofi' };
 /** Another member's Offer, with every badge: a photo pair, cash too, recurring, a group's own. */
 const OFFER = {
     id: 'p-offer', type: 'offer', status: 'active', title: 'Bike repairs at home', description: 'Flat tyres, brakes, gears',
-    category: 'transport', author_pubkey: KOFI.pubkey, author_callsign: KOFI.callsign, credits: 12, price_type: 'fixed',
+    category: 'transport', author_pubkey: KOFI.pubkey, author_callsign: KOFI.callsign, price_c: 1200, price_type: 'fixed',
     photos: JSON.stringify(['https://mullum.example/p/1.jpg', 'https://mullum.example/p/2.jpg']), repeatable: 1, cash_also_needed: 1,
     audience_scope: 'group', target_group_id: 'g1', target_group_name: 'Garden club', created_at: iso(now - 3 * 60 * 60_000),
 };
@@ -147,26 +152,24 @@ const HOURLY = { ...OFFER, id: 'p-hourly', price_type: 'hourly', target_group_id
 /** The member's own Need, with two requests waiting. */
 const NEED = {
     id: 'p-need', type: 'need', status: 'active', title: 'Help moving a sofa', description: 'Second floor, no lift', category: 'labour',
-    author_pubkey: ME.publicKey, author_callsign: ME.callsign, credits: 20, price_type: 'hourly', photos: '[]', created_at: iso(now - 26 * 60 * 60_000),
+    author_pubkey: ME.publicKey, author_callsign: ME.callsign, price_c: 2000, price_type: 'hourly', photos: '[]', created_at: iso(now - 26 * 60 * 60_000),
 };
 const REQUESTS = [
-    { id: 'tx-r1', post_id: 'p-need', status: 'requested', buyer_pubkey: ME.publicKey, seller_pubkey: KOFI.pubkey, seller_callsign: KOFI.callsign, credits: 40, hours: 2 },
-    { id: 'tx-r2', post_id: 'p-need', status: 'requested', buyer_pubkey: ME.publicKey, seller_pubkey: 'mia-key', seller_callsign: 'Mia', credits: 20, hours: null },
+    { id: 'tx-r1', post_id: 'p-need', status: 'requested', buyer_pubkey: ME.publicKey, seller_pubkey: KOFI.pubkey, seller_callsign: KOFI.callsign, amount_c: 4000, hours: 2 },
+    { id: 'tx-r2', post_id: 'p-need', status: 'requested', buyer_pubkey: ME.publicKey, seller_pubkey: 'mia-key', seller_callsign: 'Mia', amount_c: 2000, hours: null },
 ];
 /** A deal held in trust on Kofi's Offer: the member pays. */
 const HELD = { ...HOURLY, id: 'p-held', status: 'pending', pending_transaction_id: 'tx-held' };
-const HELD_TX = { id: 'tx-held', post_id: 'p-held', status: 'pending', buyer_pubkey: ME.publicKey, seller_pubkey: KOFI.pubkey, seller_callsign: KOFI.callsign, credits: 24, hours: 2, created_at: '2026-10-24T10:00:00.000Z' };
+const HELD_TX = { id: 'tx-held', post_id: 'p-held', status: 'pending', buyer_pubkey: ME.publicKey, seller_pubkey: KOFI.pubkey, seller_callsign: KOFI.callsign, amount_c: 2400, hours: 2, created_at: '2026-10-24T10:00:00.000Z' };
 /** The member's own Offer held in trust: the member is paid. */
 const MINE_HELD = { ...HOURLY, id: 'p-mine-held', status: 'pending', author_pubkey: ME.publicKey, author_callsign: ME.callsign, accepted_by: KOFI.pubkey, accepted_by_callsign: KOFI.callsign, pending_transaction_id: 'tx-mine' };
-const MINE_HELD_TX = { id: 'tx-mine', post_id: 'p-mine-held', status: 'pending', buyer_pubkey: KOFI.pubkey, buyer_callsign: KOFI.callsign, seller_pubkey: ME.publicKey, credits: 24, hours: 2 };
+const MINE_HELD_TX = { id: 'tx-mine', post_id: 'p-mine-held', status: 'pending', buyer_pubkey: KOFI.pubkey, buyer_callsign: KOFI.callsign, seller_pubkey: ME.publicKey, amount_c: 2400, hours: 2 };
 const DONE = { ...OFFER, id: 'p-done', status: 'completed', target_group_id: null, audience_scope: 'public', pending_transaction_id: 'tx-done', accepted_by: ME.publicKey };
 const PAUSED = { ...HOURLY, id: 'p-paused', status: 'paused', author_pubkey: ME.publicKey, author_callsign: ME.callsign };
-const PULSE = { id: 'p-pulse', type: 'offer', status: 'active', title: 'Gift economies grow trust', description: 'Today’s thought.', category: 'general', author_pubkey: 'pulse-key', author_callsign: 'Daily Pulse', credits: 0, price_type: 'fixed', photos: '[]', created_at: iso(now - 60_000) };
-
 /** What members and the node wrote: shown as written. */
 const OTHERS = [
-    ...[OFFER, NEED, PULSE].flatMap((p) => [p.title, p.description]),
-    KOFI.callsign, 'Mia', ME.callsign, 'Garden club', 'Daily Pulse',
+    ...[OFFER, NEED].flatMap((p) => [p.title, p.description]),
+    KOFI.callsign, 'Mia', ME.callsign, 'Garden club',
 ].sort((a, b) => b.length - a.length);
 
 function answers(post: Record<string, unknown>, db: { first?: (sql: string, params?: unknown[]) => unknown; all?: (sql: string) => unknown[] } = {}) {
@@ -242,6 +245,11 @@ function bypassing(): string[] {
     return [...out];
 }
 const bracketed = () => Array.from(host.querySelectorAll('span')).filter((s) => /^\[.*\]$/su.test(s.textContent ?? '')).length;
+/**
+ * The chip row's chips, each its own node, in order (DESIGN-detail-pages-fable.md §2.1 row 1, slice DP3): the list card's chips
+ * where the page had one coloured line, "● OFFER · TRANSPORT · RECURRING" (§2.8 retires its two keys).
+ */
+const chips = () => Array.from(host.querySelectorAll('[data-testid="post-chip-row"] > div > div')).map((c) => c.textContent);
 
 describe("a listing's page in the pseudo-locale: every word on it came through t() (words S3b)", () => {
     it("another member's Offer: the badges, the price, the poster, the photos; accepting it; the report form; blocking", async () => {
@@ -276,8 +284,21 @@ describe("a listing's page in the pseudo-locale: every word on it came through t
         expect(bypassing()).toEqual([]);
     });
 
+    it("another member's Need: \"I can do this\" and its sentence, the amount and the name through t(), the fee left to the deal (cold start N4)", async () => {
+        const ASKED = { ...NEED, id: 'p-need-asked', author_pubkey: KOFI.pubkey, author_callsign: KOFI.callsign, price_type: 'fixed', price_c: 2000 };
+        await open(ASKED);
+        expect(host.textContent).toContain(pseudoLocalise('✋ I can do this'));
+        await press('✋ I can do this');
+        expect(host.textContent).toContain(pseudoLocalise('I can do this'));
+        const line = host.querySelector('[data-testid="need-answer-line"]')?.textContent ?? '';
+        expect(line).toBe(pseudoLocalise("You'd do it for {price}. {name} agrees, you do it, {name} confirms, and the Beans are yours.")
+            .replace('{price}', pseudoLocalise('{n} Beans').replace('{n}', '20')).split('{name}').join(KOFI.callsign));
+        expect(host.textContent).not.toContain(pseudoLocalise('🔒 Trust Wallet Protocol'));
+        expect(bypassing(), 'the confirmation').toEqual([]);
+    });
+
     it('a lendable Offer is asked for, never taken in one step (Free and priced); then the borrower waits for the yes', async () => {
-        const LENT = { ...OFFER, id: 'p-lent', credits: 0, lendable: 1, audience_scope: 'public', target_group_id: null, cash_also_needed: 0 };
+        const LENT = { ...OFFER, id: 'p-lent', price_c: 0, lendable: 1, audience_scope: 'public', target_group_id: null, cash_also_needed: 0 };
         await open(LENT);
         expect(host.textContent).not.toContain(pseudoLocalise('🤝 Accept Offer'));
         await press('📦 Ask to borrow');
@@ -291,7 +312,7 @@ describe("a listing's page in the pseudo-locale: every word on it came through t
         act(() => root.unmount());
         root = createRoot(host);
         net.calls.length = 0;
-        await open({ ...LENT, id: 'p-lent-fee', credits: 8 });
+        await open({ ...LENT, id: 'p-lent-fee', price_c: 800 });
         await press('📦 Ask to borrow');
         expect(host.textContent).toContain(pseudoLocalise('Nothing is held until the lender says yes. Then the fee goes into a temporary Trust Wallet, and once it is back the lender receives it net of 1.5% transaction fee {owned} to fund the Commons Pool.').split('{owned}')[0]);
         expect(bypassing(), 'the priced ask').toEqual([]);
@@ -301,7 +322,7 @@ describe("a listing's page in the pseudo-locale: every word on it came through t
 
         act(() => root.unmount());
         root = createRoot(host);
-        const ASKED = [{ id: 'tx-ask', post_id: 'p-lent', status: 'requested', buyer_pubkey: ME.publicKey, seller_pubkey: KOFI.pubkey, seller_callsign: KOFI.callsign, credits: 0, hours: 3 }];
+        const ASKED = [{ id: 'tx-ask', post_id: 'p-lent', status: 'requested', buyer_pubkey: ME.publicKey, seller_pubkey: KOFI.pubkey, seller_callsign: KOFI.callsign, amount_c: 0, hours: 3 }];
         await open(LENT, 'xx', { all: (sql) => (sql.includes("status='requested'") ? ASKED : []) });
         expect(host.textContent).toContain(pseudoLocalise('Asked to borrow'));
         expect(host.textContent).toContain(pseudoLocalise('Nothing is held until the lender says yes.'));
@@ -310,7 +331,7 @@ describe("a listing's page in the pseudo-locale: every word on it came through t
     });
 
     it("the ask just made can be withdrawn at once: by the node's id for it, not one made up on the phone", async () => {
-        const LENT = { ...OFFER, id: 'p-lent', credits: 0, lendable: 1, audience_scope: 'public', target_group_id: null, cash_also_needed: 0 };
+        const LENT = { ...OFFER, id: 'p-lent', price_c: 0, lendable: 1, audience_scope: 'public', target_group_id: null, cash_also_needed: 0 };
         await open(LENT);
         const page = net.answer!;
         const withdrawn: unknown[][] = [];
@@ -358,7 +379,7 @@ describe("a listing's page in the pseudo-locale: every word on it came through t
         act(() => root.unmount());
         root = createRoot(host);
         const LENDABLE_OFFER = { ...OFFER, id: 'p-loan', author_pubkey: ME.publicKey, author_callsign: ME.callsign, price_type: 'fixed', lendable: 1 };
-        const LOAN_REQUESTS = [{ id: 'tx-loan', post_id: 'p-loan', status: 'requested', buyer_pubkey: KOFI.pubkey, buyer_callsign: KOFI.callsign, credits: 0, hours: 3 }];
+        const LOAN_REQUESTS = [{ id: 'tx-loan', post_id: 'p-loan', status: 'requested', buyer_pubkey: KOFI.pubkey, buyer_callsign: KOFI.callsign, amount_c: 0, hours: 3 }];
         await open(LENDABLE_OFFER, 'xx', { all: (sql) => (sql.includes("status='requested'") ? LOAN_REQUESTS : []) });
         expect(host.textContent).toContain(pseudoLocalise('for {n} days').replace('{n}', '3'));
         expect(bypassing(), 'loan requests').toEqual([]);
@@ -367,7 +388,7 @@ describe("a listing's page in the pseudo-locale: every word on it came through t
         act(() => root.unmount());
         root = createRoot(host);
         const WEEKLY_LENDABLE_OFFER = { ...OFFER, id: 'p-loan-wk', author_pubkey: ME.publicKey, author_callsign: ME.callsign, price_type: 'weekly', lendable: 1 };
-        const WEEKLY_LOAN_REQUESTS = [{ id: 'tx-loan-wk', post_id: 'p-loan-wk', status: 'requested', buyer_pubkey: KOFI.pubkey, buyer_callsign: KOFI.callsign, credits: 0, hours: 2 }];
+        const WEEKLY_LOAN_REQUESTS = [{ id: 'tx-loan-wk', post_id: 'p-loan-wk', status: 'requested', buyer_pubkey: KOFI.pubkey, buyer_callsign: KOFI.callsign, amount_c: 0, hours: 2 }];
         await open(WEEKLY_LENDABLE_OFFER, 'xx', { all: (sql) => (sql.includes("status='requested'") ? WEEKLY_LOAN_REQUESTS : []) });
         expect(host.textContent).toContain(pseudoLocalise('for {n} weeks').replace('{n}', '2'));
         expect(bypassing(), 'weekly loan requests').toEqual([]);
@@ -384,7 +405,7 @@ describe("a listing's page in the pseudo-locale: every word on it came through t
         act(() => root.unmount());
         root = createRoot(host);
         const OTHER_FIXED_NEED = { ...NEED, id: 'p-other-fixed-need', author_pubkey: KOFI.pubkey, author_callsign: KOFI.callsign, price_type: 'fixed' };
-        const MY_FIXED_NEED_REQUEST = [{ id: 'tx-req-fixed', post_id: 'p-other-fixed-need', status: 'requested', buyer_pubkey: KOFI.pubkey, seller_pubkey: ME.publicKey, seller_callsign: ME.callsign, credits: 20, hours: 2 }];
+        const MY_FIXED_NEED_REQUEST = [{ id: 'tx-req-fixed', post_id: 'p-other-fixed-need', status: 'requested', buyer_pubkey: KOFI.pubkey, seller_pubkey: ME.publicKey, seller_callsign: ME.callsign, amount_c: 2000, hours: 2 }];
         await open(OTHER_FIXED_NEED, 'xx', { all: (sql) => (sql.includes("status='requested'") ? MY_FIXED_NEED_REQUEST : []) });
         expect(host.textContent).toContain(pseudoLocalise('Deal Established'));
         expect(host.textContent).not.toContain(pseudoLocalise('{hours} hours').replace('{hours}', '2'));
@@ -425,7 +446,7 @@ describe("a listing's page in the pseudo-locale: every word on it came through t
         expect(host.textContent).toContain(pseudoLocalise("Release the Beans when it's done."));
         expect(host.textContent).toContain(pseudoLocalise('All your deals ›'));
         expect(bypassing(), 'held').toEqual([]);
-        await press('✅ Release Credits');
+        await press('✅ Release Beans');
         expect(host.textContent).toContain(pseudoLocalise('CONFIRM ACTUAL HOURS WORKED'));
         expect(bypassing(), 'release').toEqual([]);
         await press('❌ Cancel Trust Hold');
@@ -435,7 +456,7 @@ describe("a listing's page in the pseudo-locale: every word on it came through t
     // Deals S1 deciding review: on a Need the author pays, and is never told they "took this up".
     it("a deal held in trust on the member's own Need: Release, but not \"You took this up\"", async () => {
         const NEED_HELD = { ...NEED, id: 'p-need-held', status: 'pending', pending_transaction_id: 'tx-need' };
-        const NEED_TX = { id: 'tx-need', post_id: 'p-need-held', status: 'pending', buyer_pubkey: ME.publicKey, seller_pubkey: KOFI.pubkey, seller_callsign: KOFI.callsign, credits: 20, hours: 1, created_at: '2026-10-24T10:00:00.000Z' };
+        const NEED_TX = { id: 'tx-need', post_id: 'p-need-held', status: 'pending', buyer_pubkey: ME.publicKey, seller_pubkey: KOFI.pubkey, seller_callsign: KOFI.callsign, amount_c: 2000, hours: 1, created_at: '2026-10-24T10:00:00.000Z' };
         await open(NEED_HELD, 'xx', { first: (sql) => (sql.includes('marketplace_transactions') ? NEED_TX : null) }, 'tx-need');
         expect(host.textContent).toContain(pseudoLocalise("Release the Beans when it's done."));
         expect(host.textContent).not.toContain(pseudoLocalise('✅ You took this up on {date} · {n} Beans held in trust').split('{')[0]);
@@ -444,7 +465,7 @@ describe("a listing's page in the pseudo-locale: every word on it came through t
 
     it('a deal held in trust on a recurring Offer shows the recurring note', async () => {
         const RECURRING_HELD = { ...OFFER, id: 'p-rec-held', status: 'active', repeatable: 1, pending_transaction_id: 'tx-rec' };
-        const REC_TX = { id: 'tx-rec', post_id: 'p-rec-held', status: 'pending', buyer_pubkey: ME.publicKey, seller_pubkey: KOFI.pubkey, seller_callsign: KOFI.callsign, credits: 12, hours: null, created_at: iso(now - 2 * 3600_000) };
+        const REC_TX = { id: 'tx-rec', post_id: 'p-rec-held', status: 'pending', buyer_pubkey: ME.publicKey, seller_pubkey: KOFI.pubkey, seller_callsign: KOFI.callsign, amount_c: 1200, hours: null, created_at: iso(now - 2 * 3600_000) };
         await open(RECURRING_HELD, 'xx', { first: (sql) => (sql.includes('marketplace_transactions') ? REC_TX : null) }, 'tx-rec');
         expect(host.textContent).toContain(pseudoLocalise('You can take it up again once this one is done.'));
         expect(bypassing(), 'recurring held').toEqual([]);
@@ -461,7 +482,7 @@ describe("a listing's page in the pseudo-locale: every word on it came through t
             return HELD_TX;
         };
         await open(OTHER, 'xx', { first }, 'tx-held');
-        expect(host.textContent).not.toContain(pseudoLocalise('✅ Release Credits'));
+        expect(host.textContent).not.toContain(pseudoLocalise('✅ Release Beans'));
     });
 
     it('a deal held in trust: the one paid', async () => {
@@ -476,15 +497,10 @@ describe("a listing's page in the pseudo-locale: every word on it came through t
         expect(bypassing()).toEqual([]);
     });
 
-    it('a paused offer of the member\'s own; the Daily Pulse; a community with Beans off', async () => {
+    it('a paused offer of the member\'s own; a community with Beans off', async () => {
         await open(PAUSED);
         expect(host.textContent).toContain(pseudoLocalise('⏸️ Offer paused'));
         expect(bypassing(), 'paused').toEqual([]);
-        root.unmount();
-        root = createRoot(host);
-        await open(PULSE);
-        expect(host.textContent).toContain(pseudoLocalise('Feeling Inspired?'));
-        expect(bypassing(), 'the Pulse').toEqual([]);
         root.unmount();
         root = createRoot(host);
         rememberProfile({ ...LOCAL, beans: false, escrow: false });
@@ -496,12 +512,85 @@ describe("a listing's page in the pseudo-locale: every word on it came through t
     it('in English nothing is bracketed, and the words are as they were', async () => {
         await open(OFFER, 'en');
         expect(bracketed()).toBe(0);
-        expect(host.textContent).toContain('● OFFER · TRANSPORT · RECURRING');
+        expect(chips()).toEqual(['OFFER', '🚲 Transport', '↻ RECURRING', '💸 CASH TOO']);
         expect(host.textContent).toContain('Only Garden club can see this');
         expect(host.textContent).toContain('💸 Cash also needed for fuel or materials, at cost.');
         expect(host.textContent).toContain('(4.5) • 3 Reviews');
         expect(host.textContent).toContain('ASKING PRICE');
         expect(host.querySelector('img[aria-label="Photo 2 of 2"]')).not.toBeNull();
+    });
+
+    // Marty, 14 Nov 2026: on a Need the poster is the one who would pay, so the same flag's line says the cash is offered.
+    it("a Need with cash too says the cash is offered, in English and in the pseudo-locale; the chip is the Offer's", async () => {
+        const CASH_NEED = { ...NEED, id: 'p-need-cash', author_pubkey: KOFI.pubkey, author_callsign: KOFI.callsign, cash_also_needed: 1 };
+        await open(CASH_NEED, 'en');
+        expect(chips()).toContain('💸 CASH TOO');
+        expect(host.textContent).toContain('💸 Cash offered too for fuel or materials, at cost.');
+        expect(host.textContent).not.toContain('Cash also needed');
+        act(() => root.unmount());
+        root = createRoot(host);
+        await open(CASH_NEED);
+        expect(host.textContent).toContain(pseudoLocalise('Cash offered too'));
+        expect(host.textContent).not.toContain(pseudoLocalise('Cash also needed'));
+        expect(bypassing(), 'a Need with cash too').toEqual([]);
+    });
+});
+
+// The photo opens whole (DESIGN-detail-pages-fable.md §2.6, slice DP4; Marty, 7 Nov: "maybe we should? why not"): the page's 4:3
+// frame crops, so a tap shows the SAME photo the page already holds, whole, in the chat's full-screen viewer. No bigger copy
+// exists (memory photos-stay-800px): the viewer gets the photo's own URL, its keys and all.
+describe('the photo opens whole', () => {
+    const photoButton = (n: number, of: number) => host.querySelector<HTMLElement>(`button[aria-label="Photo ${n} of ${of}"]`);
+    const viewer = () => host.querySelector('[data-modal]');
+    // The photo on show: with several photos the viewer swipes through them all, one page each, and its count ("2 / 2") names
+    // the page in view; with one photo it is the only one.
+    const viewed = () => {
+        const v = viewer();
+        const count = v?.querySelector('[data-testid="photo-viewer-count"]')?.textContent?.match(/^(\d+) \/ \d+$/);
+        const page = count ? v?.querySelector(`[data-testid="photo-viewer-page-${Number(count[1]) - 1}"]`) : v;
+        return page?.querySelector('img[aria-label="Full-size photo"]')?.getAttribute('data-src') ?? null;
+    };
+    /** A button by its English label, exactly (`press` looks for the pseudo-locale's). */
+    const tap = async (label: string) => {
+        const el = host.querySelector<HTMLElement>(`button[aria-label="${label}"]`);
+        expect(el, label).toBeTruthy();
+        await act(async () => { el!.click(); });
+        await settle(4);
+    };
+
+    it("a press on the first photo opens the viewer with that photo's own URL; Close photo closes it", async () => {
+        await open(OFFER, 'en');
+        expect(viewer()).toBeNull();
+        expect(photoButton(1, 2)).not.toBeNull();
+        expect(photoButton(2, 2)).not.toBeNull();
+        await act(async () => { photoButton(1, 2)!.click(); });
+        expect(viewed()).toBe('https://mullum.example/p/1.jpg');
+        await tap('Close photo');
+        expect(viewer()).toBeNull();
+    });
+
+    it('each photo opens as itself, and a tap anywhere on the viewer closes it', async () => {
+        await open(OFFER, 'en');
+        await act(async () => { photoButton(2, 2)!.click(); });
+        expect(viewed()).toBe('https://mullum.example/p/2.jpg');
+        await tap('Dismiss full-size photo');
+        expect(viewer()).toBeNull();
+    });
+
+    it("the photo's keys go with it, and nothing is made smaller or bigger", async () => {
+        const KEYED = 'https://mullum.example/api/marketplace/posts/p1/photos/0?v=1791608803169&k=Yqpu8qmgAGQ';
+        await open({ ...OFFER, photos: JSON.stringify([KEYED]) }, 'en');
+        await act(async () => { photoButton(1, 1)!.click(); });
+        expect(viewed()).toBe(KEYED);
+    });
+
+    it("in the pseudo-locale the photo's button and the viewer's words all came through t()", async () => {
+        await open(OFFER);
+        const label = pseudoLocalise('Photo {n} of {count}').replace('{n}', '1').replace('{count}', '2');
+        await act(async () => { host.querySelector<HTMLElement>(`button[aria-label="${label}"]`)!.click(); });
+        expect(viewer()).not.toBeNull();
+        expect(host.querySelector(`[data-modal] button[aria-label="${pseudoLocalise('Close photo')}"]`)).not.toBeNull();
+        expect(bypassing(), 'the photo, open whole').toEqual([]);
     });
 });
 
@@ -510,7 +599,7 @@ describe('a listing an owner\'s AI assistant posted (MCP-OWNER-POSTS)', () => {
         // The node keeps who made it (posts.created_via) for moderators only; a copy that carried it anyway changes nothing here.
         await open({ ...OFFER, createdVia: 'assistant:0123456789ab' }, 'en');
         expect(host.textContent).toContain('Bike repairs at home');
-        expect(host.textContent).toContain('● OFFER · TRANSPORT · RECURRING');
+        expect(chips()).toEqual(['OFFER', '🚲 Transport', '↻ RECURRING', '💸 CASH TOO']);
         expect(host.textContent).toContain('ASKING PRICE');
         expect(host.querySelector('img[aria-label="Photo 2 of 2"]')).not.toBeNull();
         expect(host.textContent ?? '').not.toMatch(/assistant/i);
@@ -531,8 +620,11 @@ describe('the review sheet after a deal, in the pseudo-locale', () => {
     });
 });
 
-describe("the listing's type and category line in capitals, the language's way", () => {
-    it('Greek: the category drops its accents in capitals (never toUpperCase on a translated word)', async () => {
+// The page's chips are the list card's (DESIGN-detail-pages-fable.md §2.1 row 1, slice DP3): the type in the words' own capitals,
+// the category as the card writes it. The old line put the category in capitals by the language's rule; the chip has none to
+// apply, and a translated word is still never put through toUpperCase.
+describe("the listing's chips in Greek: the type in the words' capitals, the category as the card writes it", () => {
+    it('Greek: OFFER from the catalog, the category in its own case, never toUpperCase on a translated word', async () => {
         const { readFileSync } = await import('node:fs');
         const { resolve } = await import('node:path');
         const el = JSON.parse(readFileSync(resolve(__dirname, '../../words/el.json'), 'utf8')) as Record<string, string>;
@@ -540,7 +632,7 @@ describe("the listing's type and category line in capitals, the language's way",
         expect(transport.toUpperCase()).not.toBe(transport.toLocaleUpperCase('el'));
         await open(OFFER, 'el');
         expect(host.textContent).toContain('Bike repairs at home');
-        expect(host.textContent).toContain(`· ${transport.toLocaleUpperCase('el')}`);
+        expect(chips().slice(0, 2)).toEqual([el['OFFER'], `🚲 ${transport}`]);
         expect(host.textContent).not.toContain(transport.toUpperCase());
     });
 });
@@ -556,5 +648,154 @@ describe('the page at 320 dp with 1.3× text: the fixed-width words shrink to fi
             expect(label!.getAttribute('data-lines')).toBe('1');
             expect(Number(label!.getAttribute('data-min-scale'))).toBeLessThanOrEqual(0.7);
         }
+    });
+});
+
+// Every listing price unit, taken up on the phone (#3378): the listing's page in English, its node calls answered here, so
+// each row says what a member SEES (the box over the quantity, the line with the total) and what the page SENDS (`hours`,
+// the quantity on the wire). A per-kilo listing asks for the weight as an hourly one asks for hours (Marty, 25 Nov 2026):
+// any decimals, Confirm off for nothing, 0 or a negative; the node refuses a weight past what a deal can be for (its own
+// words, as for hours). The web's twin is apps/pwa/src/pages/MarketplacePage.price-units.test.tsx, the node's
+// apps/server/src/test-price-units.ts.
+describe('every price unit, taken up on the phone: the box, the total, and what is sent', () => {
+    const UNIT_PRICE = 750;
+    const sentBy = () => {
+        const sent: Array<{ name: string; args: unknown[] }> = [];
+        return { sent, answer: (post: Record<string, unknown>) => {
+            const base = answers(post);
+            return (name: string, args: unknown[]) => {
+                if (name === 'acceptMarketplacePost' || name === 'requestMarketplacePost') { sent.push({ name, args }); return Promise.resolve({ success: true, transaction: { id: 'tx-new' } }); }
+                return base(name);
+            };
+        } };
+    };
+    async function openEn(post: Record<string, unknown>, answer: (name: string, args: unknown[]) => Promise<unknown> | undefined) {
+        net.answer = answer;
+        params.now = { id: String(post.id) };
+        await act(async () => { root.render(createElement(LanguageProvider as any, { deviceTags: ['en-US'], initial: 'en' }, createElement(PostDetailScreen)) as any); });
+        await settle();
+    }
+    const pressEn = async (text: string) => {
+        const el = Array.from(host.querySelectorAll('button')).find((b) => b.textContent?.trim() === text || b.getAttribute('aria-label') === text);
+        expect(el, text).toBeTruthy();
+        await act(async () => { (el as HTMLElement).click(); });
+        await settle(4);
+    };
+    const confirmEl = () => Array.from(host.querySelectorAll('button')).find((b) => b.textContent?.trim() === 'Confirm') as HTMLButtonElement | undefined;
+    const type = async (input: HTMLInputElement, value: string) => {
+        await act(async () => {
+            Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, 'value')!.set!.call(input, value);
+            input.dispatchEvent(new Event('input', { bubbles: true }));
+        });
+        await settle(2);
+    };
+    /** The listing's take-up by the node's rules (core priceUnitDealKind, standingUnitForListing), as the web's table. */
+    const TAKE_UP: Record<PriceUnit, 'none' | 'each' | 'box' | 'standing'> = {
+        fixed: 'none', each: 'each', hourly: 'box', daily: 'box', weekly: 'standing', monthly: 'standing', yearly: 'box', per_kg: 'box',
+    };
+    const listingOf = (kind: 'offer' | 'need', unit: PriceUnit) => ({
+        id: `l-${kind}-${unit}`, type: kind, status: 'active', title: `Thing ${kind} ${unit}`, description: 'For the table test', category: 'food',
+        author_pubkey: KOFI.pubkey, author_callsign: KOFI.callsign, price_c: UNIT_PRICE, price_type: unit, photos: OFFER.photos,
+        audience_scope: 'public', created_at: iso(now - 60 * 60_000), ...(unit === 'each' ? { units_left: 9 } : {}),
+    });
+
+    it('the table covers every unit the node knows', () => {
+        expect(Object.keys(TAKE_UP)).toEqual([...PRICE_UNITS]);
+    });
+
+    for (const unit of PRICE_UNITS) {
+        for (const kind of ['offer', 'need'] as const) {
+            if (unit === 'each' && kind === 'need') continue; // the node refuses a Need priced each (test-price-units)
+            const how = TAKE_UP[unit];
+            it(`${kind} priced ${unit}: ${how}`, async () => {
+                const post = listingOf(kind, unit);
+                const spy = sentBy();
+                await openEn(post, spy.answer(post));
+                expect(host.textContent).toContain(post.title);
+                if (priceUnitWords(unit)) expect(host.textContent).toContain(priceUnitWords(unit));
+                await pressEn(kind === 'offer' ? '🤝 Accept Offer' : '✋ I can do this');
+                const copy = trustCommitmentCopy(unit);
+                const box = host.querySelector(`input[aria-label="${copy.accessibilityLabel}"]`) as HTMLInputElement | null;
+                const wantName = kind === 'offer' ? 'acceptMarketplacePost' : 'requestMarketplacePost';
+                if (how === 'box') {
+                    expect(host.textContent).toContain(copy.label);
+                    expect(box?.value).toBe('1');
+                    await type(box!, '2.5');
+                    const weight = host.querySelector('[data-testid="weight-take-up-line"]');
+                    if (unit === 'per_kg') expect(weight?.textContent).toBe('2.5 kilos at 7.50 Beans a kilo comes to 18.75 Beans.');
+                    else expect(weight).toBeNull();
+                    if (kind === 'need') expect(host.querySelector('[data-testid="need-answer-line"]')?.textContent).toBe(needAnswerLine(dealAmountFor(UNIT_PRICE, 2.5), KOFI.callsign));
+                    await act(async () => { confirmEl()!.click(); });
+                    await settle(4);
+                    expect(spy.sent.map((s) => [s.name, s.args[0], s.args[2]])).toEqual([[wantName, post.id, 2.5]]);
+                } else if (how === 'standing') {
+                    expect(box).toBeNull();
+                    if (kind === 'need') {
+                        await act(async () => { confirmEl()!.click(); });
+                        await settle(4);
+                        expect(spy.sent.map((s) => [s.name, s.args[2]])).toEqual([[wantName, 1]]);
+                    } else {
+                        expect(confirmEl()).toBeUndefined();
+                        expect(spy.sent).toEqual([]);
+                    }
+                } else if (how === 'each') {
+                    expect(box).toBeNull();
+                    expect(host.textContent).not.toContain('TRUST COMMITMENT');
+                } else {
+                    expect(box).toBeNull();
+                    expect(host.textContent).not.toContain('TRUST COMMITMENT');
+                    expect(host.textContent).not.toContain('WEIGHT (KILOS)');
+                    if (kind === 'need') expect(host.querySelector('[data-testid="need-answer-line"]')?.textContent).toBe(needAnswerLine(UNIT_PRICE, KOFI.callsign));
+                    await act(async () => { confirmEl()!.click(); });
+                    await settle(4);
+                    expect(spy.sent.map((s) => [s.name, s.args[0], s.args[2]])).toEqual([[wantName, post.id, undefined]]);
+                }
+            });
+        }
+    }
+
+    for (const kind of ['offer', 'need'] as const) {
+        it(`${kind} per kilo: nothing, 0 or a negative weight leaves Confirm off and sends nothing; 0.25 kg is taken`, async () => {
+            const post = listingOf(kind, 'per_kg');
+            const spy = sentBy();
+            await openEn(post, spy.answer(post));
+            await pressEn(kind === 'offer' ? '🤝 Accept Offer' : '✋ I can do this');
+            const box = host.querySelector('input[aria-label="Weight in kilos"]') as HTMLInputElement;
+            for (const typed of ['', '0', '-2']) {
+                await type(box, typed);
+                await act(async () => { confirmEl()!.click(); });
+                await settle(2);
+                expect(host.querySelector('[data-testid="weight-take-up-line"]'), `"${typed}"`).toBeNull();
+            }
+            expect(spy.sent).toEqual([]);
+            await type(box, '0.25');
+            expect(host.querySelector('[data-testid="weight-take-up-line"]')?.textContent).toBe('0.25 kilos at 7.50 Beans a kilo comes to 1.87 Beans.');
+            await act(async () => { confirmEl()!.click(); });
+            await settle(4);
+            expect(spy.sent.map((s) => s.args[2])).toEqual([0.25]);
+        });
+    }
+
+    it('a per-kilo deal held in trust: the payer confirms the weight, the line follows it, and Release sends it', async () => {
+        const post = { ...listingOf('offer', 'per_kg'), id: 'p-kg-held', status: 'pending', pending_transaction_id: 'tx-kg' };
+        const tx = { id: 'tx-kg', post_id: 'p-kg-held', status: 'pending', buyer_pubkey: ME.publicKey, seller_pubkey: KOFI.pubkey, seller_callsign: KOFI.callsign, amount_c: 1875, hours: 2.5, created_at: iso(now - 60_000) };
+        const released: unknown[][] = [];
+        const base = answers(post, { first: (sql) => (sql.includes('marketplace_transactions') ? tx : null), all: (sql) => (sql.includes('marketplace_transactions') ? [tx] : []) });
+        await openEn(post, (name, args) => {
+            if (name === 'completeMarketplaceTransaction') { released.push(args); return Promise.resolve({ success: true }); }
+            return base(name);
+        });
+        await pressEn('✅ Release Beans');
+        expect(host.textContent).toContain(confirmWorkedLabel('per_kg'));
+        expect(confirmWorkedLabel('per_kg')).toBe('CONFIRM ACTUAL WEIGHT (KILOS)');
+        const box = Array.from(host.querySelectorAll('input')).find((i) => i.value === '2.5') as HTMLInputElement;
+        expect(box).toBeTruthy();
+        expect(host.textContent).toContain('Transferring 18.75 B to Kofi');
+        await type(box, '3');
+        expect(host.textContent).toContain(`Transferring ${formatHundredths(releaseAmount({ amount_c: 1875, hours: 2.5 }, 3, { priceType: 'per_kg' }))} B to Kofi`);
+        const release = host.querySelector('[data-testid="release-confirm"]') as HTMLButtonElement;
+        await act(async () => { release.click(); });
+        await settle(4);
+        expect(released.map((a) => a[2])).toEqual([3]);
     });
 });

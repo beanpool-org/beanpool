@@ -148,6 +148,7 @@
     </nav>
 
     <main class="not-found-content glass-panel">
+    <div class="website-machine-banner"><p>機械翻訳です。 <a href="../404.html">英語の原文を読む →</a></p></div>
         <h1>ページが見つかりません</h1>
         <p class="lede">お探しのページは存在しないか、移動した可能性があります。BeanPoolへの3つの参加方法はこちらです：</p>
 
@@ -167,6 +168,21 @@
                         </div>
                     
         </div>
+        <script>
+        // On a computer, the yellow button goes straight to the global community and the browser line is hidden.
+        (function () {
+            var ua = navigator.userAgent || "";
+            var isIOS = /iphone|ipad|ipod/i.test(ua) || (/Macintosh/.test(ua) && "ontouchend" in document);
+            var isAndroid = !isIOS && /android/i.test(ua);
+            if (!isIOS && !isAndroid) {
+                var btn = document.querySelector(".hero-door a.btn-primary");
+                var browserLine = document.querySelector(".hero-door .door-browser");
+                var lang = (document.documentElement && document.documentElement.lang) || "en";
+                if (btn) btn.href = "https://global.beanpool.org/?lang=" + encodeURIComponent(lang);
+                if (browserLine) browserLine.hidden = true;
+            }
+        })();
+        </script>
     </main>
 
 <footer>

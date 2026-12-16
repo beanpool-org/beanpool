@@ -5,6 +5,7 @@
  *   1. Cap 500: repeat trade with one partner caps at 500.
  *   2. Wash trading pair (r < 0.15): mutual volume is excluded from trust.
  *   3. Sybil ring (size <= 12, insularity >= 0.8, >= 50% new members): internal trade volume is excluded from trust.
+ *      The flag names a ring of three or more only: a pair is never one (SYBIL_RING_MIN_MEMBERS).
  *   4. Hard credit freeze: admin can set credit_frozen to force floor to 0.
  *   5. Community health names flagged members by callsign but never reads the whole members table:
  *      nothing flagged reads no callsigns, something flagged reads only those keys (#673).
@@ -24,21 +25,25 @@ function assert(cond: boolean, msg: string): void {
     if (cond) { passed++; console.log(`✓ ${msg}`); } else console.error(`✗ ${msg}`);
 }
 
+/** The story's figures are Beans; the node's are whole hundredths of a Bean (the per-partner cap is 50000: 500 Beans). */
+const hc = (beans: number) => Math.round(beans * 100);
+
 let txc = 0;
 function seedMember(pk: string, joinedAtDaysAgo = 0) {
     const joinedAt = new Date(Date.now() - joinedAtDaysAgo * 24 * 60 * 60 * 1000).toISOString();
     db.prepare(`INSERT OR IGNORE INTO members (public_key, callsign, joined_at) VALUES (?, ?, ?)`).run(pk, pk.slice(0, 8), joinedAt);
-    db.prepare(`INSERT OR IGNORE INTO accounts (public_key, balance, last_demurrage_epoch) VALUES (?, 0, 0)`).run(pk);
+    db.prepare(`INSERT OR IGNORE INTO accounts (public_key, balance_c, last_demurrage_epoch) VALUES (?, 0, 0)`).run(pk);
 }
 
+/** A completed trade of `credits` Beans (whole hundredths in the rows). */
 function mtx(buyer: string, seller: string, credits: number, completedDaysAgo = 0) {
     const pid = 'wsp-' + (txc++);
-    db.prepare(`INSERT OR IGNORE INTO posts (id, type, category, title, description, credits, author_pubkey, status) VALUES (?, 'offer', 'misc', 'test', 'test', ?, ?, 'completed')`)
-        .run(pid, credits, seller);
+    db.prepare(`INSERT OR IGNORE INTO posts (id, type, category, title, description, price_c, author_pubkey, status) VALUES (?, 'offer', 'misc', 'test', 'test', ?, ?, 'completed')`)
+        .run(pid, hc(credits), seller);
 
     const completedAt = new Date(Date.now() - completedDaysAgo * 24 * 60 * 60 * 1000).toISOString();
-    db.prepare(`INSERT INTO marketplace_transactions (id, post_id, buyer_pubkey, seller_pubkey, credits, status, completed_at) VALUES (?,?,?,?,?, 'completed', ?)`)
-        .run('wmtx-' + (txc++), pid, buyer, seller, credits, completedAt);
+    db.prepare(`INSERT INTO marketplace_transactions (id, post_id, buyer_pubkey, seller_pubkey, amount_c, status, completed_at) VALUES (?,?,?,?,?, 'completed', ?)`)
+        .run('wmtx-' + (txc++), pid, buyer, seller, hc(credits), completedAt);
 }
 
 // Records every SQL string prepared while fn runs.
@@ -75,8 +80,8 @@ async function main() {
         // Cap is 500, so qualified trade value for userA and userB should be 500
         const profileA = getMemberTrustProfile(userA);
         const profileB = getMemberTrustProfile(userB);
-        assert(profileA.qualifiedValue === 500, `Unidirectional trade capped at 500 (got ${profileA.qualifiedValue})`);
-        assert(profileB.qualifiedValue === 500, `Seller also receives 500 qualified value (got ${profileB.qualifiedValue})`);
+        assert(profileA.qualifiedValue === hc(500), `Unidirectional trade capped at 500 Beans (got ${profileA.qualifiedValue})`);
+        assert(profileB.qualifiedValue === hc(500), `Seller also receives 500 Beans of qualified value (got ${profileB.qualifiedValue})`);
 
         // --- Test 2: Wash trading pair (r < 0.15) ---
         const wash1 = 'wash1-' + Date.now();
@@ -101,8 +106,10 @@ async function main() {
         const { result: health, sql: washSql } = preparedSql(() => getCommunityHealth());
         const washFlag = health.flags.find(f => f.type === 'wash_trading' && f.members.includes(wash1));
         assert(!!washFlag, 'Wash trading alert was raised in community health flags');
-        assert(/for pair (WashOne ↔ WashTwo|WashTwo ↔ WashOne) \(gross: 1200\.0\)$/.test(washFlag?.description ?? ''),
-            `Wash flag names the pair by callsign (got ${washFlag?.description})`);
+        // The gross in Beans, 1,200 (whole hundredths inside: 120000), however a figure is written ("1200.0", "1200", "1,200"),
+        // with or without the unit after it; never the hundredths (120000).
+        assert(/for pair (WashOne ↔ WashTwo|WashTwo ↔ WashOne) \(gross: (1200|1,200)(\.0+)?( Beans)?\)$/.test(washFlag?.description ?? ''),
+            `Wash flag names the pair by callsign, and its gross in Beans (got ${washFlag?.description})`);
         assert(!readsAllCallsigns(washSql), 'Wash pair flagged: health does not read the whole members table');
 
         // --- Test 3: Sybil Ring (size <= 12, insularity >= 0.8, >= 50% new members) ---
@@ -135,6 +142,25 @@ async function main() {
         assert(!!ringFlag && ringFlag.description.endsWith(`% new members (${expectedNames})`),
             `Ring flag names members by callsign in member order (got ${ringFlag?.description})`);
         assert(!readsAllCallsigns(ringSql), 'Ring flagged: health does not read the whole members table');
+
+        // --- Test 3b: a ring needs at least three members (Marty, 14 Nov 2026: the owner and one admin, two new accounts
+        // trading with each other, were named as "A tight ring of mostly new accounts") ---
+        const pair = [`pairA-${Date.now()}`, `pairB-${Date.now()}`];
+        for (const p of pair) seedMember(p, 2);
+        mtx(pair[0], pair[1], 600); // one way: no wash pair, just two new members who only trade with each other
+        const trio = Array.from({ length: 3 }, (_, i) => `trio${i}-${Date.now()}`);
+        for (const p of trio) seedMember(p, 2);
+        mtx(trio[0], trio[1], 600);
+        mtx(trio[1], trio[2], 600);
+        mtx(trio[2], trio[0], 600);
+        clearWashTradingCache();
+        const health3 = getCommunityHealth();
+        assert(!health3.flags.some(f => f.type === 'sybil_ring' && pair.some(p => f.members.includes(p))),
+            `two new members trading only with each other are never a ring (${JSON.stringify(health3.flags.filter(f => f.type === 'sybil_ring').map(f => f.members.length))})`);
+        assert(!health3.flags.some(f => f.type === 'wash_trading' && pair.some(p => f.members.includes(p))),
+            'nor a wash pair (one trade, one way): the pair is flagged by nothing');
+        assert(health3.flags.some(f => f.type === 'sybil_ring' && trio.every(p => f.members.includes(p)) && f.members.length === 3),
+            'three new members who meet the same rule are still a ring, and the flag names all three');
 
         // --- Test 4: Hard credit freeze ---
         const frozenUser = 'frozen-' + Date.now();

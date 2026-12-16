@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<!-- Generated from packages/beanpool-guide/content/bn by packages/beanpool-guide/scripts/build.mjs. Do not edit by hand. -->
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>স্থানীয় জ্ঞান — BeanPool members' guide</title>
+    <meta name="description" content="শেখা, আপনার কমিউনিটির জানার মতো বিষয়ের তাক: পৃষ্ঠা খোঁজা, প্রস্তাব করা, সেটি ঠিক রাখা, এবং মালিক বা অ্যাডমিন কীভাবে প্রতিটি যাচাই করেন।">
+    <link rel="canonical" href="https://beanpool.org/guide/bn/local-knowledge">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="BeanPool">
+    <meta property="og:title" content="স্থানীয় জ্ঞান — BeanPool members' guide">
+    <meta property="og:description" content="শেখা, আপনার কমিউনিটির জানার মতো বিষয়ের তাক: পৃষ্ঠা খোঁজা, প্রস্তাব করা, সেটি ঠিক রাখা, এবং মালিক বা অ্যাডমিন কীভাবে প্রতিটি যাচাই করেন।">
+    <meta property="og:url" content="https://beanpool.org/guide/bn/local-knowledge">
+    <meta property="og:image" content="https://beanpool.org/og-image.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="The BeanPool bean logo beside the words BeanPool and Exchange for Communities, Not Commercial Banks">
+    <meta property="og:locale" content="bn_BD">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="icon" type="image/png" href="../../favicon.png">
+    <link rel="stylesheet" href="../../fonts/fonts.css">
+    <link rel="stylesheet" href="../../style.css?v=2.5">
+    <style>
+        /* Width only: .legal-content's top margin is what clears the fixed navbar. */
+        .guide { max-width: 760px; }
+        .guide .kicker { color: var(--text-muted); font-size: 0.85rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 0.4rem; }
+        .guide .lede { font-size: 1.1rem; color: var(--text-secondary); margin-bottom: 1.5rem; }
+        .guide h3 { font-family: var(--font-header); color: var(--text-primary); font-size: 1.1rem; margin: 1.4rem 0 0.5rem; }
+        .guide strong { color: var(--text-primary); }
+        .guide .guide-list { list-style: none; padding: 0; margin: 1.5rem 0 0; }
+        .guide .guide-list li { margin: 0 0 0.75rem; }
+        .guide .guide-list a { display: block; padding: 1rem 1.15rem; border: 1px solid var(--border); border-radius: 12px; text-decoration: none; }
+        .guide .guide-list a span { display: block; color: var(--text-secondary); font-size: 0.95rem; margin-top: 0.2rem; }
+        .guide .guide-toc { border: 1px solid var(--border); border-radius: 12px; padding: 0.9rem 1.15rem; margin: 1rem 0 0.5rem; }
+        .guide .guide-toc h2 { margin: 0 0 0.4rem; font-size: 1rem; }
+        .guide .guide-toc ul { margin: 0; padding-left: 1.1rem; }
+        .guide .guide-toc a { display: inline-block; padding: 0.7rem 0; min-height: 48px; box-sizing: border-box; }
+        .guide h2[id], .guide h3[id] { scroll-margin-top: 110px; }
+        .guide .guide-manual, .guide .guide-related { margin-top: 2.5rem; }
+        .guide .guide-foot { margin-top: 2.5rem; padding-top: 1.25rem; border-top: 1px solid var(--border); color: var(--text-muted); font-size: 0.95rem; }
+        .guide-nav .nav-links { gap: 1.25rem; }
+        /* The site hides nav links on phones (the home page has a menu instead); these stay, as 48px targets. */
+        @media (max-width: 768px) { .guide-nav .nav-links a { display: inline-flex !important; align-items: center; min-height: 48px; } }
+        @media (max-width: 480px) {
+            .guide { margin-left: 16px; margin-right: 16px; padding: 1.5rem 1.1rem; }
+            .guide-nav .logo span { display: none; }
+            /* Three links don't fit beside the logo at 320px with large text; the bean logo already goes home. */
+            .guide-nav .nav-inner { padding-left: 16px; padding-right: 16px; }
+            .guide-nav .nav-links a.guide-nav-home { display: none !important; }
+        }
+    </style>
+</head>
+<body>
+    <nav id="navbar" class="guide-nav">
+        <div class="nav-inner">
+            <a href="../../index.html" class="logo"><img src="../../bean.png" alt="BeanPool" style="width: 44px; height: 44px; object-fit: contain; vertical-align: middle; margin-right: 0.2rem;" /> <span>BeanPool</span></a>
+            <div class="nav-links">
+                <a href="../index.html">Members' guide</a>
+                <a href="../../help.html">Help</a>
+                <a href="../../index.html" class="guide-nav-home">Home</a>
+            </div>
+        </div>
+    </nav>
+
+    <main class="legal-content glass-panel guide">
+        <p class="kicker"><a href="../index.html">Members' guide</a> · <a href="../index.html#commons">সম্পদ</a></p>
+        <h1>স্থানীয় জ্ঞান</h1>
+        <p class="lede">শেখা, আপনার কমিউনিটির জানার মতো বিষয়ের তাক: পৃষ্ঠা খোঁজা, প্রস্তাব করা, সেটি ঠিক রাখা, এবং মালিক বা অ্যাডমিন কীভাবে প্রতিটি যাচাই করেন।</p>
+        <h2>What it is</h2>
+        <p><strong>শেখা</strong> হলো সেই জায়গা যেখানে আপনার কমিউনিটি তার <strong>স্থানীয় জ্ঞান</strong> রাখে: এই এলাকা নিয়ে ছোট ছোট পৃষ্ঠা, যা সদস্যরা লেখেন। ডাম্পে রিসাইক্লিং কীভাবে হয়, রাস্তায় জল উঠলে কাকে ফোন করবেন, বাস কোথায় ধরবেন। অন্য কেউ দেখার আগে প্রতিটি পৃষ্ঠা একজন মালিক বা অ্যাডমিন যাচাই করেন।</p>
+        <p>শেখা আছে সেই স্থানীয় কমিউনিটিতে, যেখানে এর মালিকরা এটি চালু করেছেন। বৈশ্বিক কমিউনিটিতে এটি Example Valley-র কয়েকটি নমুনা পৃষ্ঠা দেখায়, কারণ সেখানে যে কেউ ১২ শব্দ দিয়ে যোগ দিতে পারে আর কে কোন জায়গা চেনেন তা কেউ যাচাই করতে পারে না। এটি ব্যবহার করতে একটি স্থানীয় কমিউনিটিতে যোগ দিন।</p>
+        <h2>Opening Learn</h2>
+        <p>শেখার নিজস্ব কোনো ট্যাব নেই। আপনি এখানে পৌঁছান এসব জায়গা থেকে:</p>
+        <ul>
+            <li><strong>হোম:</strong> <strong>স্থানীয় কিছু শিখুন</strong> কার্ড। একটি পৃষ্ঠায় ট্যাপ করুন, বা <strong>সব দেখুন</strong>। <strong>আপনার সম্প্রদায়</strong> কার্ডেও &quot;জানার মতো ৬টি বিষয়&quot;-এর মতো একটি লাইন থাকে, যা শেখা খোলে। &quot;হোম&quot; দেখুন।</li>
+            <li><strong>বাজার:</strong> সার্চ বক্সে শব্দ লিখুন। শেখায় মিলে যাওয়া পৃষ্ঠা থাকলে ফলাফলের উপরে একটি লাইন আসে, যেমন <strong>📖 শেখায়: &quot;ডাম্প&quot;-এর জন্য ২টি ›</strong>। এতে ট্যাপ করলে আপনার শব্দগুলো খোঁজা অবস্থায় শেখা খোলে। স্থানীয় জ্ঞানের পৃষ্ঠা কখনোই বাজারের তালিকার সঙ্গে মেশানো হয় না।</li>
+            <li><strong>পালস:</strong> শেখায় নতুন পৃষ্ঠা যোগ হলে পালস একটি ছোট কার্ড দেখায়, <strong>নতুন স্থানীয় জ্ঞান</strong>, দিনে সর্বোচ্চ একটি। পৃষ্ঠাটি খুলতে এতে ট্যাপ করুন। &quot;পালস&quot; দেখুন।</li>
+            <li><strong>পোস্ট যোগ করুন:</strong> পৃষ্ঠা লিখতে <strong>📖 স্থানীয় জ্ঞান</strong> বেছে নিন (নিচে দেখুন)। ওয়েব অ্যাপে এটি নতুন পোস্ট প্যানেলের একটি বোতাম।</li>
+        </ul>
+        <p>যেখানে ছিলেন সেখানে ফিরতে <strong>ফিরে যান</strong> ট্যাপ করুন।</p>
+        <h2>Finding a page</h2>
+        <p>শেখা সাজানো থাকে বিষয় অনুযায়ী, তারিখ অনুযায়ী কখনোই নয়: 🚨 জরুরি অবস্থা, 🚰 স্থানীয় সেবা, 🚌 যাতায়াত, 🌿 চাষ ও পশুপালন, ⛑️ স্বাস্থ্য ও সহায়তা, 🏞️ জায়গা ও ইতিহাস এবং 💡 জানা ভালো। প্রতিটি বিষয়ে তিনটি পর্যন্ত পৃষ্ঠা দেখা যায়, যেগুলো সবচেয়ে বেশি সদস্যকে সাহায্য করেছে সেগুলো আগে; বাকিগুলোর জন্য <strong>সব দেখুন</strong> ট্যাপ করুন। উপরের চিপগুলো একবারে একটি বিষয় দেখায়।</p>
+        <p>শিরোনাম, শব্দ, জায়গা ও ট্যাগ খুঁজতে <strong>শেখায় খুঁজুন</strong>-এ লিখুন। কিছু না মিললে সেখানে খুঁজতে <strong>বাজারে &quot;…&quot; খুঁজুন ›</strong> ট্যাপ করুন। কোনো পৃষ্ঠায় একটি ট্যাগে ট্যাপ করলে শেখায় সেই ট্যাগটি খোঁজা হয়।</p>
+        <p>ফোনে শেখা সংযোগ ছাড়াও কাজ করে: আপনার ফোনে আগে থেকে থাকা পৃষ্ঠাগুলো দেখায়, সঙ্গে &quot;আপনার কমিউনিটিতে পৌঁছানো যায়নি; আগে যা ছিল তা-ই দেখানো হচ্ছে।&quot; ওয়েব অ্যাপে সংযোগ লাগে।</p>
+        <h2>Reading a page</h2>
+        <p>পৃষ্ঠায় উত্তর আগে আসে: এর বিষয়, শিরোনাম ও কী জানা দরকার, তারপর জায়গা নিয়ে হলে <strong>কোথায়:</strong>, এর ট্যাগ ও ছবি। <strong>সূত্র</strong>-এর নিচে থাকে সেই ওয়েব পৃষ্ঠাগুলো যেখানে আপনি এটি যাচাই করতে পারেন। প্রতিটি দেখায় সেটি কোন সাইটে, এবং আপনার ব্রাউজারে খোলে।</p>
+        <ul>
+            <li><strong>যাচাই করা হয়েছে</strong> ও একটি মাস: কোনো মালিক বা অ্যাডমিন সবশেষ কবে পৃষ্ঠাটি নিশ্চিত করেছেন। অ্যাম্বার রঙে <strong>এক বছরের বেশি আগে যাচাই করা হয়েছে</strong> মানে এক বছরের বেশি সময় কেউ এটি নিশ্চিত করেননি।</li>
+            <li><strong>লিখেছেন</strong>: যে সদস্য এটি লিখেছেন। তাঁর প্রোফাইল দেখতে তাঁকে ট্যাপ করুন। কোনো মালিক বা অ্যাডমিন নিজের AI সহকারীর সঙ্গে যে পৃষ্ঠা তৈরি করেছেন, সেখানে লেখা থাকে <strong>উপরের সূত্র থেকে সহকারীর সঙ্গে সংগ্রহ করা। যাচাই করেছেন</strong> এবং তাঁর নাম।</li>
+            <li><strong>ভাষা</strong> ও একটি ভাষা: পৃষ্ঠাটি আপনি BeanPool যে ভাষায় ব্যবহার করেন তার চেয়ে আলাদা ভাষায়।</li>
+            <li>অ্যাম্বার বাক্সে <strong>এটি পুরনো হয়ে থাকতে পারে।</strong>: লেখক, মালিক বা অ্যাডমিন মনে করেন এর কিছু অংশ বদলে গেছে। এর নিচের নোটটি পড়ুন, আর সূত্রগুলো যাচাই করুন।</li>
+        </ul>
+        <p>প্রতিটি পৃষ্ঠা একই লাইনে শেষ হয়: &quot;স্থানীয় জ্ঞান সদস্যরা লেখেন। ভরসা করার আগে সূত্র যাচাই করুন।&quot;</p>
+        <h2>This helped</h2>
+        <p>কোনো পৃষ্ঠা আপনার কাজে লাগলে <strong>👍 এতে সাহায্য হয়েছে</strong> ট্যাপ করুন। ফিরিয়ে নিতে আবার ট্যাপ করুন। পৃষ্ঠাটি দেখায় কতজন সদস্যের কাজে লেগেছে, যেমন <strong>সাহায্য হয়েছে ১২</strong>, কিন্তু কার কাজে লেগেছে তা কখনো নয়। নিজের পৃষ্ঠায় এটি ট্যাপ করা যায় না।</p>
+        <h2>স্থানীয় গাইড</h2>
+        <p>যে সদস্য এমন 3টি পৃষ্ঠা লিখেছেন যা এখন শেখা-তে আছে, এবং যার প্রতিটি অন্তত 3 জন সদস্যের কাজে লেগেছে, তাঁর জন্য দেখা যায় <strong>🗺️ স্থানীয় গাইড</strong>: তাঁর পৃষ্ঠাগুলোর <strong>লিখেছেন</strong> লাইনে, এবং তাঁর প্রোফাইলে। AI সহকারীর সঙ্গে তৈরি পৃষ্ঠা গোনা হয় না। তাঁর পৃষ্ঠাগুলো চলে গেলে, বা শেখা বন্ধ করা হলে, এটিও আবার চলে যায়। এটি কেবল একটি ধন্যবাদ: এতে কোনো শিম পাওয়া যায় না, আর এটি কাউকে বাড়তি কিছু করার অধিকার দেয় না।</p>
+        <h2>লেখককে ধন্যবাদ জানানো</h2>
+        <p>অন্য কারো লেখা পৃষ্ঠার নিচে তাঁর নামের বোতামে ট্যাপ করুন, যেমন <strong>🫘 Ada-কে ধন্যবাদ দিন</strong>। এটি শিম পাঠানোর জন্য খতিয়ানের সাধারণ ফর্ম খোলে, যেখানে লেখক আগে থেকে বেছে নেওয়া থাকে এবং <strong>“শহরের বাস”-এর জন্য ধন্যবাদ</strong>-এর মতো একটি নোট লেখা থাকে। পরিমাণ বা নোট বদলান, তারপর নিজের শিমের যেকোনো উপহারের মতো এটি পাঠান। আর কাউকে কিছু দিতে হয় না। বোতামটি দেখা যায় শুধু যেখানে আপনার কমিউনিটি শিম ব্যবহার করে, এবং AI সহকারীর সঙ্গে তৈরি পৃষ্ঠায় দেখা যায় না। &quot;উপহার পাঠানো&quot; দেখুন।</p>
+        <h2>Suggesting a page</h2>
+        <p>শেখার নিচে <strong>＋ জ্ঞান প্রস্তাব করুন</strong> ট্যাপ করুন, অথবা <strong>পোস্ট যোগ করুন</strong>-এ <strong>📖 স্থানীয় জ্ঞান</strong> বেছে নিন। কোনো কিছু কীভাবে কাজ করে, কোথায় যেতে হয় বা কাকে ফোন করতে হয় তা লিখুন: কোনো ব্যক্তিগত মানুষ নিয়ে কখনোই নয়, আর সবসময় নিজের ভাষায়।</p>
+        <ul>
+            <li><strong>শিরোনাম</strong> এবং <strong>কী জানা দরকার</strong> আবশ্যক: আগে উত্তর, তারপর বিবরণ। একটি <strong>বিষয়</strong> বেছে নিন।</li>
+            <li><strong>কোথায়</strong>, <strong>লোকে এটি কোথায় যাচাই করতে পারবে?</strong>-এর নিচে লিঙ্ক (৫টি পর্যন্ত), ট্যাগ ও ছবি ঐচ্ছিক। শুধু নিজের তোলা ছবি দিন: ছবি না থাকলে পৃষ্ঠাটি তার বিষয়ের একটি ছবি দেখায়।</li>
+            <li><strong>অ্যাডমিনদের কাছে পাঠান</strong> ট্যাপ করুন। কোনো মালিক বা অ্যাডমিন যাচাই না করা পর্যন্ত আর কেউ এটি দেখে না।</li>
+        </ul>
+        <p>একসঙ্গে ৩টি প্রস্তাব অপেক্ষায় থাকতে পারে, আর দিনে ৫টি পাঠানো যায়। প্রস্তাব দিতে হলে, বাজারে পোস্ট করার মতোই, আপনার প্রোফাইলে নাম ও ছবি থাকতে হবে।</p>
+        <p>উত্তর আপনার কাছে আসে বিজ্ঞপ্তি হিসেবে: <strong>আপনার স্থানীয় জ্ঞান যোগ হয়েছে</strong>, অথবা <strong>আপনার স্থানীয় জ্ঞান যোগ হয়নি</strong>, কারণসহ এবং মালিক বা অ্যাডমিন যা লিখেছেন তা সহ। বিজ্ঞপ্তিতে কখনো বলা হয় না কে উত্তর দিয়েছেন।</p>
+        <h2>My suggestions</h2>
+        <p>আপনার কিছু অপেক্ষায় থাকলে শেখা একটি লাইন দেখায়, যেমন <strong>আপনার ১টি অ্যাডমিনের অপেক্ষায় আছে ›</strong>। <strong>আমার প্রস্তাব</strong> দেখতে এতে ট্যাপ করুন: প্রতিটিতে লেখা থাকে <strong>নতুন</strong> বা <strong>সংশোধন</strong> এবং কবে থেকে অপেক্ষায় আছে। উত্তর পাওয়ার আগে কোনোটি প্রত্যাহার করতে <strong>ফিরিয়ে নিন</strong> ট্যাপ করুন। উত্তর পাওয়া প্রস্তাব ৩০ দিন তালিকায় থাকে, <strong>যুক্ত করা হয়েছে</strong> বা <strong>যুক্ত করা হয়নি</strong> চিহ্নসহ, কারণসহ।</p>
+        <h2>Something changed?</h2>
+        <p>যেকোনো পৃষ্ঠায় <strong>কিছু বদলেছে? সংশোধন প্রস্তাব করুন</strong> ট্যাপ করুন। <strong>কী বদলেছে?</strong>-এর নিচে লিখুন এখন কী আলাদা, যেমন &quot;মার্চ থেকে ডাম্প সোমবার বন্ধ থাকে&quot;, আর চাইলে লেখাটি বদলে দিন, অথবা শুধু নোটটি পাঠান। আগে একজন মালিক বা অ্যাডমিন এটি যাচাই করেন: ততক্ষণ পৃষ্ঠাটি যেমন আছে তেমনই থাকে। প্রতিটি পৃষ্ঠার জন্য আপনার একটি সংশোধন অপেক্ষায় থাকতে পারে। উত্তর পান <strong>আপনার সংশোধন যোগ হয়েছে</strong> বা <strong>আপনার সংশোধন ব্যবহার হয়নি</strong> হিসেবে।</p>
+        <p>পৃষ্ঠার লেখকও <strong>পুরনো বলে চিহ্নিত করুন</strong> ট্যাপ করে কারণ জানাতে পারেন। এতে মালিক বা অ্যাডমিন চিহ্ন না সরানো পর্যন্ত পৃষ্ঠায় অ্যাম্বার বাক্স থাকে।</p>
+        <h2>For owners and admins</h2>
+        <ul>
+            <li>আপনি নিজে যা লেখেন তা সঙ্গে সঙ্গে শেখায় চলে যায়: বোতামে লেখা থাকে <strong>＋ স্থানীয় জ্ঞান যোগ করুন</strong>, তারপর <strong>প্রকাশ করুন</strong>। পালস এটি ঘোষণা করে।</li>
+            <li><strong>যাচাইয়ের জন্য</strong> আছে ওয়েব অ্যাপে: শেখা একটি লাইন দেখায়, যেমন <strong>৩টি যাচাইয়ের জন্য ›</strong>, আর কোনো সদস্য কিছু প্রস্তাব করলে ঘণ্টা জানায়। প্রস্তাবটি খুলে সদস্যরা যেভাবে দেখবেন সেভাবে দেখুন। সংশোধনের ক্ষেত্রে পৃষ্ঠাটি এখন যেমন আছে তার পাশে কী বদলেছে তা দেখতে পান। তারপর <strong>অনুমোদন করুন</strong>, <strong>আগে সম্পাদনা করুন</strong>, অথবা কারণসহ <strong>এটি নয়</strong>। নতুন পৃষ্ঠা অনুমোদন করলে তা শেখায় যোগ হয় এবং পালসে ঘোষিত হয়। AI সহকারীর খসড়া অপেক্ষায় থাকে যতক্ষণ না আপনি <strong>আমি সূত্রগুলো খুলেছি এবং সেগুলো এটাই বলছে।</strong>-তে টিক দেন।</li>
+            <li>যেকোনো পৃষ্ঠায়: <strong>সম্পাদনা</strong> সঙ্গে সঙ্গে বদলে দেয়, <strong>এখনও ঠিক আছে</strong> এটি যেমন আছে তেমনই নিশ্চিত করে এবং <strong>যাচাই করা হয়েছে</strong>-কে এই মাসে বসায়, আর <strong>পুরনো বলে চিহ্নিত করুন</strong> বা <strong>চিহ্ন সরান</strong> অ্যাম্বার বাক্স বসায় বা সরায়।</li>
+            <li><strong>যাচাইয়ের জন্য</strong>-তে সেই পৃষ্ঠাগুলোও থাকে যেগুলো এক বছর কেউ নিশ্চিত করেননি, <strong>এক বছর যাচাই হয়নি</strong>-এর নিচে।</li>
+            <li>কোনো পৃষ্ঠা সরাতে সেটিংস খুলুন: <strong>People &amp; Safety → Triage &amp; Moderation</strong>-এর নিচে, পোস্ট তালিকার <strong>Type Filter</strong>-এ <strong>Local knowledge</strong> বেছে নিয়ে সেটি মুছুন।</li>
+        </ul>
+        <p>ফোনে যাচাইয়ের জন্য অংশটি পরের একটি আপডেটে আসবে: তার জন্য ওয়েব অ্যাপ ব্যবহার করুন।</p>
+        <h2>Something wrong with a page</h2>
+        <p>পৃষ্ঠার নিচে <strong>🚩 রিপোর্ট করুন</strong> ট্যাপ করুন এবং কারণ বেছে নিন, যেকোনো পোস্টের মতোই। &quot;সমস্যার রিপোর্ট করা&quot; দেখুন। আপনার কমিউনিটি যাঁরা চালান তাঁরা এটি দেখেন, আর মালিক বা অ্যাডমিন পৃষ্ঠাটি সরিয়ে দিতে পারেন।</p>
+        <h2 class="guide-related">Related</h2>
+        <ul class="guide-list">
+            <li><a href="home.html"><strong>হোম</strong><span>হোম কী, ফোনে এবং ওয়েব অ্যাপে এটি কোন কার্ডগুলো দেখায়, কীভাবে সেগুলো যোগ, স্থানান্তর বা অপসারণ করবেন, পছন্দ নির্বাচন এবং সাইন আউটের সময় গোপনীয়তা।</span></a></li>
+            <li><a href="the-pulse.html"><strong>পালস</strong><span>আপনার প্রতিবেশীরা অন্যত্র যা তৈরি ও শেয়ার করেন, একটি ফিডে।</span></a></li>
+            <li><a href="browsing-the-market.html"><strong>বাজার ব্রাউজ করা</strong><span>অনুসন্ধান, ফিল্টার এবং দূরত্বের মাধ্যমে প্রস্তাবসমূহ ও প্রয়োজনসমূহ খুঁজুন।</span></a></li>
+            <li><a href="reporting.html"><strong>সমস্যার রিপোর্ট করা</strong><span>একটি পোস্ট, ইভেন্ট, পালস পোস্ট, প্রকল্প বা উদ্যোগ সম্পর্কে আপনার কমিউনিটির মডারেটরদের জানান।</span></a></li>
+            <li><a href="admins-ai-assistants.html"><strong>অ্যাডমিন এআই সহকারী ব্যবহার করলে</strong><span>মালিক বা অ্যাডমিনের এআই সহকারী আপনার সম্পর্কে কী পড়তে পারে, এটি কখনই কী দেখে না এবং কারা এটি গ্রহণ করে।</span></a></li>
+            <li><a href="gifts.html"><strong>উপহার পাঠানো</strong><span>বিনিময় ছাড়াই কাউকে শিম পাঠান।</span></a></li>
+        </ul>
+        <p class="guide-foot">The same guide is in the BeanPool app, and works there without a connection: open Settings, then "Help &amp; how it works" under BeanPool. Every other rule, guide and manual is in the <a href="../../help.html">Help Centre</a>. Guide version 9.</p>
+    </main>
+</body>
+</html>

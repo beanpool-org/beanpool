@@ -47,7 +47,8 @@ export interface RemoteListing {
     category: string;
     title: string;
     description: string;
-    credits: number;
+    /** The price, whole hundredths of a Bean. */
+    price_c: number;
     priceType: string;
     /** The seller. Needed to start a cross-node purchase — it is the `sellerPublicKey` of step 1's route. */
     authorPublicKey: string;
@@ -93,7 +94,7 @@ export function listingsForPeer(peerId: string, limit = LISTINGS_PER_PULL): Remo
     if (!peerId) return [];
 
     const rows = db.prepare(`
-        SELECT p.id, p.type, p.category, p.title, p.description, p.credits, p.price_type,
+        SELECT p.id, p.type, p.category, p.title, p.description, p.price_c, p.price_type,
                p.author_pubkey, p.created_at, p.updated_at, p.reach, p.reach_peers, p.tags, p.free_tags,
                m.callsign AS author_callsign
         FROM posts p
@@ -102,6 +103,8 @@ export function listingsForPeer(peerId: string, limit = LISTINGS_PER_PULL): Remo
           AND p.active = 1
           AND p.origin_node IS NULL
           AND p.reach != 'local'
+          -- Local knowledge is always reach 'local'; named too, so it never federates whatever a row says (§1 row 25).
+          AND p.type != 'knowledge'
           AND (p.audience_scope IS NULL OR p.audience_scope = 'public')
           AND p.hidden_by_reports_at IS NULL
         ORDER BY p.created_at DESC
@@ -116,7 +119,7 @@ export function listingsForPeer(peerId: string, limit = LISTINGS_PER_PULL): Remo
             category: row.category,
             title: row.title,
             description: row.description,
-            credits: row.credits,
+            price_c: row.price_c,
             priceType: row.price_type ?? 'fixed',
             authorPublicKey: row.author_pubkey,
             authorCallsign: row.author_callsign,
@@ -172,7 +175,7 @@ export function cacheRemoteListings(
     // Keyed to the peer, not merely to its address: matches this peer's listings (under any previous URL)
     // as well as any listings currently tied to this originNode (so a new peer identity at this address
     // never inherits a previous peer's listings). An exact prefix compare, not LIKE: LIKE ignores case, and peer ids do not.
-    const heldForPeer = db.prepare(`SELECT id, type, category, title, description, credits, price_type, author_pubkey, created_at,
+    const heldForPeer = db.prepare(`SELECT id, type, category, title, description, price_c, price_type, author_pubkey, created_at,
         updated_at, active, status, reach, origin_node, tags, free_tags FROM posts WHERE substr(id, 1, ?) = ? OR origin_node = ? ORDER BY id`);
     let changed = false;
     db.transaction(() => {
@@ -192,7 +195,7 @@ export function cacheRemoteListings(
                 // compose form's own rule is `Number(credits) < 0` → invalid, so a local member may post at
                 // zero — a gift, or "ask me" — and refusing that from a peer would hold their members to a
                 // stricter rule than ours. A negative price is nonsense in either community.
-                || !Number.isFinite(Number(l.credits)) || Number(l.credits) < 0) {
+                || !Number.isSafeInteger(l.price_c) || l.price_c < 0) {
                 dropped++;
                 continue;
             }
@@ -235,7 +238,7 @@ export function cacheRemoteListings(
                 const tags = copiedPostTags(l.tags);
                 const freeTags = copiedFreeTags(l.freeTags);
                 db.prepare(`INSERT INTO posts (
-                    id, type, category, title, description, credits, price_type, author_pubkey, created_at,
+                    id, type, category, title, description, price_c, price_type, author_pubkey, created_at,
                     active, status, repeatable, updated_at, search_keywords, origin_node, reach, tags, free_tags
                 ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, 1, 'active', 0, ?, ?, ?, 'local', ?, ?)`).run(
                     localId,
@@ -243,7 +246,7 @@ export function cacheRemoteListings(
                     category,
                     title,
                     description,
-                    Number(l.credits),
+                    l.price_c,
                     typeof l.priceType === 'string' ? l.priceType : 'fixed',
                     l.authorPublicKey,
                     typeof l.createdAt === 'string' ? l.createdAt : new Date(0).toISOString(),

@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<!-- Generated from packages/beanpool-guide/content/ar by packages/beanpool-guide/scripts/build.mjs. Do not edit by hand. -->
+<html lang="ar">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>الفواتير — BeanPool members' guide</title>
+    <meta name="description" content="أن تطلب من شخص أن يدفع لك فاصوليا مقابل شيء. الفاتورة لا تدفع نفسها بنفسها؛ والشخص هو من يختار هل يدفع. في الوقت الحالي، يمكن أن ترافق الفاتورة دعوة.">
+    <link rel="canonical" href="https://beanpool.org/guide/ar/bills">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="BeanPool">
+    <meta property="og:title" content="الفواتير — BeanPool members' guide">
+    <meta property="og:description" content="أن تطلب من شخص أن يدفع لك فاصوليا مقابل شيء. الفاتورة لا تدفع نفسها بنفسها؛ والشخص هو من يختار هل يدفع. في الوقت الحالي، يمكن أن ترافق الفاتورة دعوة.">
+    <meta property="og:url" content="https://beanpool.org/guide/ar/bills">
+    <meta property="og:image" content="https://beanpool.org/og-image.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="The BeanPool bean logo beside the words BeanPool and Exchange for Communities, Not Commercial Banks">
+    <meta property="og:locale" content="ar_AR">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="icon" type="image/png" href="../../favicon.png">
+    <link rel="stylesheet" href="../../fonts/fonts.css">
+    <link rel="stylesheet" href="../../style.css?v=2.5">
+    <style>
+        /* Width only: .legal-content's top margin is what clears the fixed navbar. */
+        .guide { max-width: 760px; }
+        .guide .kicker { color: var(--text-muted); font-size: 0.85rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 0.4rem; }
+        .guide .lede { font-size: 1.1rem; color: var(--text-secondary); margin-bottom: 1.5rem; }
+        .guide h3 { font-family: var(--font-header); color: var(--text-primary); font-size: 1.1rem; margin: 1.4rem 0 0.5rem; }
+        .guide strong { color: var(--text-primary); }
+        .guide .guide-list { list-style: none; padding: 0; margin: 1.5rem 0 0; }
+        .guide .guide-list li { margin: 0 0 0.75rem; }
+        .guide .guide-list a { display: block; padding: 1rem 1.15rem; border: 1px solid var(--border); border-radius: 12px; text-decoration: none; }
+        .guide .guide-list a span { display: block; color: var(--text-secondary); font-size: 0.95rem; margin-top: 0.2rem; }
+        .guide .guide-toc { border: 1px solid var(--border); border-radius: 12px; padding: 0.9rem 1.15rem; margin: 1rem 0 0.5rem; }
+        .guide .guide-toc h2 { margin: 0 0 0.4rem; font-size: 1rem; }
+        .guide .guide-toc ul { margin: 0; padding-left: 1.1rem; }
+        .guide .guide-toc a { display: inline-block; padding: 0.7rem 0; min-height: 48px; box-sizing: border-box; }
+        .guide h2[id], .guide h3[id] { scroll-margin-top: 110px; }
+        .guide .guide-manual, .guide .guide-related { margin-top: 2.5rem; }
+        .guide .guide-foot { margin-top: 2.5rem; padding-top: 1.25rem; border-top: 1px solid var(--border); color: var(--text-muted); font-size: 0.95rem; }
+        .guide-nav .nav-links { gap: 1.25rem; }
+        /* The site hides nav links on phones (the home page has a menu instead); these stay, as 48px targets. */
+        @media (max-width: 768px) { .guide-nav .nav-links a { display: inline-flex !important; align-items: center; min-height: 48px; } }
+        @media (max-width: 480px) {
+            .guide { margin-left: 16px; margin-right: 16px; padding: 1.5rem 1.1rem; }
+            .guide-nav .logo span { display: none; }
+            /* Three links don't fit beside the logo at 320px with large text; the bean logo already goes home. */
+            .guide-nav .nav-inner { padding-left: 16px; padding-right: 16px; }
+            .guide-nav .nav-links a.guide-nav-home { display: none !important; }
+        }
+    </style>
+</head>
+<body>
+    <nav id="navbar" class="guide-nav">
+        <div class="nav-inner">
+            <a href="../../index.html" class="logo"><img src="../../bean.png" alt="BeanPool" style="width: 44px; height: 44px; object-fit: contain; vertical-align: middle; margin-right: 0.2rem;" /> <span>BeanPool</span></a>
+            <div class="nav-links">
+                <a href="../index.html">Members' guide</a>
+                <a href="../../help.html">Help</a>
+                <a href="../../index.html" class="guide-nav-home">Home</a>
+            </div>
+        </div>
+    </nav>
+
+    <main class="legal-content glass-panel guide">
+        <p class="kicker"><a href="../index.html">Members' guide</a> · <a href="../index.html#market">السوق</a></p>
+        <h1>الفواتير</h1>
+        <p class="lede">أن تطلب من شخص أن يدفع لك فاصوليا مقابل شيء. الفاتورة لا تدفع نفسها بنفسها؛ والشخص هو من يختار هل يدفع. في الوقت الحالي، يمكن أن ترافق الفاتورة دعوة.</p>
+        <h2>ما هي الفاتورة</h2>
+        <p>تطلب الفاتورة من عضو واحد أن يدفع لك بعض الفاصوليا. وهي تبيّن ممّن جاءت، ولماذا، وكم فاصوليا. <strong>الفاتورة لا تدفع نفسها بنفسها. ولا يُؤخذ أي شيء من تلقاء نفسه.</strong> والشخص الذي تصله يختار هل يدفعها، ويمكنه أن يقول لا.</p>
+        <ul>
+            <li><strong>لماذا هي:</strong> من 3 إلى 80 حرفًا، بكلماتك أنت.</li>
+            <li><strong>كم فاصوليا:</strong> أكثر من 0، و2,000 على الأكثر.</li>
+            <li>ليست صفقة. لا يُحتجز شيء في الضمان، ولا يوجد تقييم، والفاتورة المدفوعة لا تبني حد ائتمان أحد. الثقة والائتمان يُكسبان في السوق، في الصفقات.</li>
+        </ul>
+        <p>BeanPool ومجتمعك لا يرسلان فواتير أبدًا. وتذكر الفاتورة دائمًا العضو الذي أرسلها.</p>
+        <h2>الفواتير في التطبيق اليوم</h2>
+        <p>في الوقت الحالي، المكان الوحيد لإرسال فاتورة هو الدعوة: يمكنك إضافة فاتورة للشخص الذي تدعوه (أدناه). الشخص الذي ينضم لا يستطيع رؤية الفاتورة في التطبيق بعد، ولذلك لا يستطيع دفعها بعد أيضًا. إنها تنتظره. انظر «قريبًا» في نهاية هذه الصفحة.</p>
+        <h2>إضافة فاتورة إلى دعوة</h2>
+        <ul>
+            <li>افتح <strong>الدعوات</strong>: على الهاتف، زر الشخص الذي عليه علامة زائد في أعلى اليمين؛ وفي تطبيق الويب، <strong>أشخاص</strong> ثم <strong>الدعوات</strong>. انظر «الانضمام إلى BeanPool».</li>
+            <li>تحت الملاحظة (وتحت <strong>تزكيتهم</strong>، إن كنت مزكّيًا)، اضغط على <strong>إضافة فاتورة لهم (اختياري)</strong>. يفتح مربعان: <strong>لماذا هي؟</strong> و<strong>كم فاصوليا؟</strong></li>
+            <li>تحتهما يظهر ما ستتلقاه، مثل <strong>ستتلقى 59.10 من 60 فاصوليا: 1.5% تذهب إلى المجتمع.</strong>، و<strong>هم يختارون هل يدفعون، بعد أن ينضموا. لا يُؤخذ شيء من تلقاء نفسه.</strong></li>
+            <li>اضغط على <strong>إنشاء تذكرة</strong> (وفي تطبيق الويب، <strong>إنشاء دعوة جديدة</strong>). تذهب الفاتورة مع الدعوة فقط ما دام القسم مفتوحًا: أغلقه فتذهب الدعوة بلا فاتورة. وما كتبته يبقى، في حال فتحته مرة أخرى.</li>
+            <li>فاتورة واحدة لكل دعوة. لا يمكن وضع فاتورة على تذكرة أُنشئت بلا اتصال. وإذا لم يصل أي رد، يقول التطبيق أنه لا يُعرف هل أُنشئت الدعوة، و<strong>جرّب الفاتورة نفسها مرة أخرى عندما تكون متصلًا بالإنترنت: إن كانت قد أُنشئت فستحصل على تلك الدعوة، لا على دعوة ثانية.</strong></li>
+            <li>على الهاتف، الدعوة لاسم في قائمة الأسماء ليس فيها قسم للفاتورة.</li>
+        </ul>
+        <p><strong>ما يرونه.</strong> عندما تشارك الدعوة، تقول الرسالة <strong>Rob أرسل لك أيضًا فاتورة لتدفعها بالفاصوليا بعد أن تنضم.</strong> ولا تذكر المبلغ أبدًا. الانضمام لا يعرض الفاتورة أبدًا ولا ينتظرها: لا شيء في الانضمام يسأل عنها.</p>
+        <p><strong>ما دام لم يستخدم أحد الدعوة.</strong> تحت <strong>قيد الانتظار</strong> تقول الدعوة <strong>فاتورة 60 فاصوليا</strong>. وإن ألغيتها يقول التطبيق <strong>من معه الرابط لا يستطيع استخدامه، والفاتورة التي كانت معه سُحبت.</strong> والدعوة التي لا يستخدمها أحد خلال أيامها الـ 30 تنتهي، وتنتهي فاتورتها معها.</p>
+        <p><strong>بعد أن ينضموا.</strong> تصبح الفاتورة لهم منذ لحظة انضمامهم بتلك الدعوة، وتنتظر 30 يومًا من ذلك اليوم. والتزكية على الدعوة نفسها تمنحهم ائتمانًا، لكنها لا تستطيع دفع فاتورتك: الفاتورة الأولى منك لا يمكن دفعها إلا بفاصوليا يملكونها، إلى أن تُكملا أنتما الاثنان صفقة (انظر أدناه).</p>
+        <h2>دفع فاتورة</h2>
+        <p>هذه هي القواعد التي يطبقها خادم مجتمعك على كل فاتورة.</p>
+        <ul>
+            <li>الدفع ينقل الفاصوليا فورًا وإلى الأبد. ولا يمكن التراجع عنه.</li>
+            <li>رسم المجتمع 1.5% يُخصم مما يتلقاه المرسل، كما في أي صفقة. فاتورة بـ 60 فاصوليا تعطي المرسل 59.10، و0.90 تذهب إلى المشاع في مجتمعك.</li>
+            <li><strong>الفاتورة الأولى تستخدم الفاصوليا التي تملكها.</strong> إذا أكملتما أنت والمرسل صفقة على عرض (أيًّا كان الدافع منكما)، أو كانت بينكما صفقة دائمة جارية، يمكنك دفع فاتورته من حد ائتمانك، بقدر ما تفتحه عروضك الحية (انظر «حد الائتمان الخاص بك»). وإلا فإن فاتورته لا تُدفع إلا بفاصوليا تملكها: ولا يمكن أبدًا أن تنزل بك تحت الصفر.</li>
+            <li>القول لا هادئ. لا يُخبَر المرسل: تبقى فاتورته تقول «غير مدفوعة» إلى أن تنتهي.</li>
+            <li>تنتظر الفاتورة 30 يومًا من وصولها إليك، ثم تنتهي. وإلى أن تُدفع، يستطيع المرسل سحبها.</li>
+            <li>لا يذكّرك التطبيق بفاتورة أبدًا. والفاتورة من شخص لم تضفه ولم تكتب إليه ولم تتاجر معه لا تُصدر تنبيهًا ولا تضيف شيئًا إلى أي عدّاد.</li>
+            <li>الفاتورة من شخص حظرته لا تُعرض لك أبدًا، ولا يمكن دفعها.</li>
+            <li>إذا حذف أحدكما حسابه، أو أُخرج من المجتمع، تنتهي الفواتير بينكما، ولا يُدفع شيء.</li>
+        </ul>
+        <h2>الحدود</h2>
+        <p>حتى لا يغرق أحد الناس بالفواتير، يستطيع عضو واحد أن يرسل في أي 24 ساعة:</p>
+        <ul>
+            <li>10 فواتير؛</li>
+            <li>منها 3 إلى أشخاص لم يُكمل معهم صفقة قط. والفاتورة على دعوة واحدة من هذه الـ 3.</li>
+        </ul>
+        <p>وفي أي وقت:</p>
+        <ul>
+            <li>3 فواتير إلى شخص واحد في 30 يومًا لم تُدفع. والتي قال لها لا تُحسب، والتي سُحبت تُحسب أيضًا، فلا يخبرك الحد أبدًا أن فاتورة قد رُفضت.</li>
+            <li>20 فاتورة صادرة لم تُدفع.</li>
+        </ul>
+        <p>عند تجاوز حد، يقول الخادم متى يمكنك إرسال المزيد، مثل <strong>أرسلت 10 فواتير اليوم. يمكنك المزيد من 16 نوفمبر، 14:30 UTC.</strong> وحدود المؤسسة عشرة أضعاف حدود العضو.</p>
+        <p>إذا أبلغ ثلاثة أعضاء مختلفين عن فواتير شخص واحد خلال 7 أيام، تُوضع فواتير ذلك الشخص قيد الإيقاف: لا يستطيع إرسال أي فاتورة، ولا يمكن دفع أي فاتورة منه، إلى أن ينظر المالكون أو المشرفون في البلاغات. ويُخبَر المالكون.</p>
+        <h2>من المفيد أن تعرف</h2>
+        <ul>
+            <li><strong>المؤسسات.</strong> المؤسسة لا تستطيع دفع الفواتير بعد، ولذلك لا يستطيع أحد أن يرسل إليها فاتورة.</li>
+            <li><strong>أين توجد الفواتير.</strong> الفواتير تحتاج إلى الفاصوليا. المجتمع العالمي والمجتمع بلا فاصوليا لا فواتير فيهما، و<strong>إضافة فاتورة لهم</strong> غير موجودة.</li>
+        </ul>
+        <h2>قريبًا</h2>
+        <ul>
+            <li>إرسال فاتورة إلى أي عضو، من ملفه الشخصي أو من جانبك في صفقة دائمة.</li>
+            <li>رؤية الفواتير المرسلة إليك والفواتير التي أرسلتها، في <strong>صفقاتك</strong>.</li>
+            <li>دفع فاتورة، أو قول لا لها، أو حظر مرسلها، أو الإبلاغ عنها، مع سطر يقول أين سيكون رصيدك بعد الدفع.</li>
+            <li>سطر تحت <strong>يحتاج إليك</strong> لفاتورة تنتظرك.</li>
+        </ul>
+        <h2 class="guide-related">Related</h2>
+        <ul class="guide-list">
+            <li><a href="joining.html"><strong>الانضمام إلى BeanPool</strong><span>طريقتان للانضمام: مجتمع محلي، بدعوة من عضو، أو المجتمع العالمي عند فتحه، بـ 12 كلمة سرية أو بتسجيل دخول واحد. وطلب الانضمام إلى مجتمع، وكيفية دعوة شخص آخر.</span></a></li>
+            <li><a href="../standing-deals.html"><strong>Standing deals</strong><span>Paying for something by the week or the month. Each week or month is paid when it starts, nothing is held, and either of you can stop it.</span></a></li>
+            <li><a href="credit-line.html"><strong>حد الائتمان الخاص بك</strong><span>إلى أي مدى يمكنك النزول تحت الصفر، وكيف ينمو هذا الحد.</span></a></li>
+            <li><a href="a-deal-step-by-step.html"><strong>الصفقة، خطوة بخطوة</strong><span>من الطلب إلى استلام الدفع، للعرض وللطلب، وترك تقييم.</span></a></li>
+            <li><a href="blocking.html"><strong>حظر شخص ما</strong><span>إخفاء منشورات ورسائل شخص ما عنك، وإلغاء ذلك لاحقًا.</span></a></li>
+            <li><a href="reporting.html"><strong>الإبلاغ عن مشكلة</strong><span>أخبر مشرفي مجتمعك عن منشور، أو فعالية، أو منشور نبض، أو مشروع، أو مؤسسة.</span></a></li>
+        </ul>
+        <p class="guide-foot">The same guide is in the BeanPool app, and works there without a connection: open Settings, then "Help &amp; how it works" under BeanPool. Every other rule, guide and manual is in the <a href="../../help.html">Help Centre</a>. Guide version 9.</p>
+    </main>
+</body>
+</html>

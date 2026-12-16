@@ -387,6 +387,12 @@ run_check "deploy_preserve" bash scripts/test-deploy-preserve.sh
 # reach a server. Pure shell against a temp dir; no server is contacted.
 run_check "deploy_no_fleet_secrets" bash scripts/test-deploy-no-fleet-secrets.sh
 
+# A target line ending in `loopback` puts that node's ports on 127.0.0.1 and tells it so in docker-compose.override.yml, only
+# once every port it publishes is there (Marty, 30 Nov 2026; a stranger reaching a port open on every address arrives from
+# the same place as the host's own tunnel). Every port branch x the field x the node's .env, deploy.sh run with ssh and scp
+# stubbed; ports read by `docker compose config` where there is one. Pure shell against a temp dir; no server is contacted.
+run_check "deploy_loopback_ports" bash scripts/test-deploy-loopback-ports.sh
+
 # deploy.sh called a crash-looping node "✅ deployed" and let tagged images fill qld's disk (2026-09-19).
 # Its health wait and disk preflight live in scripts/deploy-lib.sh; this runs them against a URL nothing
 # answers and stubbed container/disk state. Local only, a few seconds.
@@ -408,7 +414,8 @@ run_check "fail_summary" bash scripts/test-failing-tests-summary.sh
 # A Mac's run rests on this script's green record, scripts/test-all-merge-check.sh and scripts/test-all-pr.sh, and
 # on check-deps-installed.mjs telling a stale install from broken code. This runs all four against a throwaway
 # repository with a stub `gh` (no GitHub, no network). A few seconds.
-run_check "merge_gate" bash scripts/test-merge-gate.sh
+# scripts/sync-pr.test.mjs: scripts/sync-pr.sh and the word-catalog merge driver against a throwaway origin and a stub gh.
+run_check "merge_gate" bash -c 'bash scripts/test-merge-gate.sh && node --test scripts/sync-pr.test.mjs'
 
 # Undeclared imports & dependency boundary guard. Ensures every bare module import in each package the
 # Dockerfile builds — core, engine, PWA, manager and the server (its src/test-*.ts included, because the
@@ -422,6 +429,19 @@ run_check "undeclared_imports" node scripts/check-undeclared-imports.mjs
 # credit. The places that write one today are a per-file baseline in the script; a new one fails until a PR raises
 # that baseline and says why. Instant.
 run_check "balance_writes" node scripts/check-balance-writes.mjs
+
+# No community of ours named in the product's code (Marty, 14 Nov 2026: "I want the code clean for people using it out in
+# the world"): our communities' names and our servers' addresses fail in apps/, packages/ and workers/, beyond a per-file
+# baseline of what later slices still clear (scripts/no-node-names-baseline.json, lowered only). The global community's
+# address lives in core's beanpool-defaults.ts alone. The test shows the check can fail. Instant.
+run_check "no_node_names" bash -c 'node scripts/check-no-node-names.mjs && node --test scripts/check-no-node-names.test.mjs'
+
+# Known flaky test shapes do not land (Marty, 15 Nov 2026: "stop the known flaky test shapes landing"): a focus read straight
+# after an await that is not act(), outside waitFor (#3161); a time the test measured held under fixed milliseconds (#3166:
+# hold it to a baseline measured in the same run); rows that each read the clock for a field the product sorts by (the
+# notice bell, 15 Nov). Today's hits are a per-file ceiling (scripts/flake-patterns-ceiling.json) that only falls; a new hit
+# that is not the shape takes `// flake-ok(<rule>): <why>`. The test plants a bad and a good sample for each rule. Seconds.
+run_check "flake_patterns" bash -c 'node scripts/flake-patterns.mjs && node --test scripts/flake-patterns.test.mjs'
 
 # A migration file that is on origin/main has run on the live registrar and will never run there again, so an edit
 # to it reaches only new databases. New numbered files only. Instant; with no origin/main it reports as skipped, not as a
@@ -439,12 +459,19 @@ run_check "directory_register" bash scripts/test-directory-register.sh
 # the repository's workflows and each edit the check exists to catch. check-ci-shards.test.mjs: every check here runs in
 # exactly one of CI's shards (.github/workflows/ci.yml), the required check's name is on the aggregate job alone, and the
 # merge queue's ruleset and trigger are what the gate rests on. scripts/merge-queue: the board, requeue, tripwire and self-test
-# against a stand-in gh and a throwaway origin; selftest.test.mjs is the test the self-test's throwaway PRs make fail. Seconds.
-run_check "workflows" node --test scripts/check-workflows.test.mjs scripts/check-ci-shards.test.mjs scripts/merge-queue/merge-queue.test.mjs scripts/merge-queue/selftest.test.mjs
+# against a stand-in gh and a throwaway origin; selftest.test.mjs is the test the self-test's throwaway PRs make fail.
+# scripts/lanes/preflight.test.mjs: a lane's pre-PR run reads the checks shard from ci.yml, the steps a diff calls for, and
+# the runner failing on a red step and only ever waiting for the heavy-test lock. Seconds.
+# scripts/lanes/test/pr-state.test.mjs: the director's read-only PR state against recorded GitHub answers. Seconds.
+run_check "workflows" node --test scripts/check-workflows.test.mjs scripts/check-ci-shards.test.mjs scripts/merge-queue/merge-queue.test.mjs scripts/merge-queue/selftest.test.mjs scripts/lanes/preflight.test.mjs scripts/lanes/test/pr-state.test.mjs
 
 # No page in apps/ asks Google for a font: the web app, Settings, the website and its guide serve their own files
 # (with their licences), and the node's document policies allow fonts from the node only. Instant.
 run_check "no_google_fonts" node --test scripts/no-google-fonts.test.mjs
+
+# No float comes back into the money code (DESIGN-atomic-beans-fable.md T10): no REAL money column in schema.sql, no
+# toFixed, * 100) / 100, dust threshold, old fee rate or Number(amount) in a money file. Instant.
+run_check "no_float_money" node --test scripts/no-float-money.test.mjs
 
 # The website follows the visitor's light or dark setting (Marty, 15 Oct 2026). Its every colour is in style.css's two
 # sets, and each light value is its role in core's brand-colours.ts (it reads core's dist, so it starts once build has
@@ -455,6 +482,17 @@ run_website_colours() {
   node --test scripts/website-colours.test.mjs
 }
 run_check "website_colours" run_website_colours
+
+# Dark's doodle tiles and header banner (slice T5; Marty, 12 Nov 2026: "Dark has no green"), baked by
+# scripts/bake-dark-doodle.mjs: each tile's ground is the library's brandGrounds('night').doodle.ground (to one level, which a
+# lossy tile cannot beat), the doodle stands off it as far as Classic dark's does, nothing is green, no file is bigger than
+# the Classic one it stands in for, and the banner's gaps are web.banner under the header's wash. Reads core's dist, so it
+# starts once build has finished; about two seconds. No network, no browser.
+run_dark_doodle() {
+  wait_for_build || return 1
+  node --test scripts/dark-doodle.test.mjs
+}
+run_check "dark_doodle" run_dark_doodle
 run_check "website_contrast_light" bash -c 'pnpm --filter @beanpool/pwa exec playwright install --only-shell chromium && node scripts/website-contrast.mjs --theme=light'
 run_check "website_contrast_dark"  bash -c 'pnpm --filter @beanpool/pwa exec playwright install --only-shell chromium && node scripts/website-contrast.mjs --theme=dark'
 # beanpool.org/status, the public status line of our servers (mothership slice A8): drawn from a stubbed status.json at
@@ -491,8 +529,9 @@ run_website_start() {
 }
 run_check "website_start" run_website_start
 # Every internal link on the website reaches a page in the tree (S0: no link to beanpool.org/android before its page),
-# and every domain name in an English page's words is a link. Instant.
-run_check "website_links" node --test scripts/website-links.test.mjs scripts/website-domain-links.test.mjs
+# and every domain name in an English page's words is a link. Instant. Also the sign-in return pages (apps/website/auth,
+# the web app's /auth/facebook.html): generated, English unchanged, each picks the member's language and always bounces.
+run_check "website_links" node --test scripts/website-links.test.mjs scripts/website-domain-links.test.mjs scripts/website-auth-bounce.test.mjs scripts/website-seo.test.mjs
 
 # website-s6: every page in the 24 languages, hreflang, footer row, read in banner, RTL, check
 run_website_lang() {
@@ -512,6 +551,11 @@ run_check "token_scripts" node --test scripts/automation-token.test.mjs scripts/
 # The team's Reddit inbox fetch (scripts/reddit-inbox.mjs, apps/reddit-watcher/TRIAGE.md) against a stand-in ntfy on
 # localhost: one read a run, each item kept once, the topic file kept private and never printed. A second.
 run_check "reddit_inbox" node --test scripts/reddit-inbox.test.mjs
+
+# The flake tools (scripts/flakes/): record.mjs reads captured CI job logs onto the flake ledger and says SECOND-HIT, through
+# a fake gh that serves them; stress.sh picks main's changed tests and runs them under its lock, clock and budget rules,
+# with a fake runner and `sleep` as the load. A mutant per rule. About 75 s, mostly waiting.
+run_check "flake_tools" node --test scripts/flakes/record.test.mjs scripts/flakes/stress.test.mjs
 
 # The words layer (translation, DESIGN-translation-fable.md S0): every t()/tn() call is a whole sentence written as a
 # literal, every catalog keeps the English placeholders and its language's plural forms, and the English a member reads
@@ -540,6 +584,9 @@ run_check "secrets_guard" bash -c '
 
   # Check 4: Container log caps on every compose file
   node scripts/check-compose-log-caps.mjs || exit 1
+
+  # Check 5: the one-file install for rented servers (install/) still matches docker-compose.yml
+  node --test scripts/install-files.test.mjs || exit 1
 '
 
 # Wait for parallel checks and collect results

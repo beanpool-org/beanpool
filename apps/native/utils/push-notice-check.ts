@@ -127,6 +127,8 @@ const UNKNOWN_KIND = /^(?=.{1,64}$)[a-z][a-z0-9-]*(\.[a-z][a-z0-9-]*)*$/;
 
 /** A post or conversation id in the shape the node issues them: a UUID (utils/events.ts POST_ID_RE). */
 const NODE_ID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+/** A bill's id as the node takes it (engine/bills.ts BILL_ID): letters, digits, - and _, 8 to 128. Safe in a route as it is. */
+const BILL_ID = /^[A-Za-z0-9_-]{8,128}$/;
 
 interface Storage {
     getItem(key: string): Promise<string | null>;
@@ -248,7 +250,7 @@ function vaultNoticeType(data: unknown): VaultNoticeType | null {
  * community.knock push does; an answer to this phone's own request opens Find a community, where its invite is. Only
  * this app posts a notice of its own, so nothing from outside reaches these.
  */
-const LOCAL_NOTICE_ROUTES = { 'admin-knocks': '/(tabs)/people?view=invites', 'knock-answer': '/find-community' } as const satisfies Record<string, NoticeRoute>;
+const LOCAL_NOTICE_ROUTES = { 'admin-knocks': '/(tabs)/people?view=invites&from=notice', 'knock-answer': '/find-community' } as const satisfies Record<string, NoticeRoute>;
 
 /** The route for the app's own notice's type, or null for any other. */
 function localNoticeRoute(data: unknown): NoticeRoute | null {
@@ -494,18 +496,19 @@ export async function checkTap(n: IncomingNotice, ctx: NoticeContext): Promise<T
 
 /**
  * The community that signed a notification's notice for this account, by the same check as {@link checkWhileOpen} and
- * {@link checkTap} (its pin, this account, its lifetime), for counting it (notice-counts.ts): the notice's id, and whether
- * that community is the one the phone is set to. Null for anything else: unsigned, signed by no community this phone
+ * {@link checkTap} (its pin, this account, its lifetime), for counting it (notice-counts.ts): the notice's id, its kind
+ * (null for one this build doesn't know; a ring of across mail is `chat.message`: outside-chat-live.ts roundOnRing), and whether that community is the one the
+ * phone is set to. Null for anything else: unsigned, signed by no community this phone
  * keeps, for another account, out of its time. Notes nothing and counts no drop, so it never changes what a later check
  * of the same notice decides. Asks no community anything. Never throws.
  */
-export async function verifiedNotice(n: IncomingNotice, ctx: NoticeContext): Promise<{ community: string; id: string; active: boolean } | null> {
+export async function verifiedNotice(n: IncomingNotice, ctx: NoticeContext): Promise<{ community: string; id: string; kind: PushNoticeKind | null; active: boolean } | null> {
     try {
         const notice = signedNotice(n.data);
         if (!notice) return null;
         const checked = await checkSigned(notice, ctx);
         if (!checked.ok) return null;
-        return { community: checked.pin.community, id: checked.id, active: checked.pin.community === checked.pins.anchor };
+        return { community: checked.pin.community, id: checked.id, kind: checked.kind, active: checked.pin.community === checked.pins.anchor };
     } catch {
         return null;
     }
@@ -513,22 +516,58 @@ export async function verifiedNotice(n: IncomingNotice, ctx: NoticeContext): Pro
 
 // ── Where a tap lands ──────────────────────────────────────────────────────────────────────────────────────────
 
-export type NoticeRoute = '/(tabs)' | '/(tabs)/market' | '/(tabs)/chats' | '/(tabs)/settings' | '/(tabs)/people?view=invites' | '/find-community'
+export type NoticeRoute = '/(tabs)' | '/(tabs)/market' | '/(tabs)/chats?view=messages' | '/(tabs)/chats?view=groups' | '/(tabs)/chats?view=forum' | '/(tabs)/settings' | '/(tabs)/people?view=invites&from=notice' | '/find-community' | '/shared-outside'
     | '/(tabs)/chats?filter=requests' | '/(tabs)/projects?section=decide'
-    | `/post/${string}` | `/chat/${string}`
-    | `/treasury-manage?publicKey=${string}` | `/group/${string}?invited=1`;
+    | '/(tabs)/people?view=community&credit=vouchers' | `/(tabs)/people?view=community&credit=vouchers&voucher=${string}`
+    | `/post/${string}` | `/chat/${string}` | '/learn/mine' | '/learn/check'
+    | `/treasury-manage?publicKey=${string}` | `/group/${string}?invited=1` | `/(tabs)/market?dealsTab=bills&bill=${string}`;
+
+/**
+ * The Chat tab on Chats, at Messages: where a notice about messages lands when it names no chat or screen (the phone's own
+ * notice that messages wait at a community, and a person's message whose details never came). The tab stays mounted, so a
+ * route with no view would leave a member who last tapped Forum on the Forum. The tab reads the view as "Chats", then clears
+ * it, so the same notice again lands there again (app/(tabs)/chats.tsx). The tab bar's own tap names no view and keeps the
+ * side the member chose.
+ */
+export const CHAT_MESSAGES_ROUTE = '/(tabs)/chats?view=messages' satisfies NoticeRoute;
+/** The same, at Groups, where group, enterprise and event chats are listed: a group notice whose details never came. */
+const CHAT_GROUPS_ROUTE = '/(tabs)/chats?view=groups' satisfies NoticeRoute;
+/** The Chat tab's kinds about a group (core push-notice.ts): a message in one, a mention in one, news of one the member leads. */
+const GROUP_CHAT_KINDS: ReadonlySet<PushNoticeKind> = new Set<PushNoticeKind>(['chat.group', 'chat.mention', 'group.lead']);
+/**
+ * The Chat tab on its Forum side: where the forum's notices land (core push-notice.ts, slice F5). The tab reads the view as
+ * "Forum", then clears it, as it does Chats' (app/(tabs)/chats.tsx). Where this community's forum is off, the tab shows Chats.
+ */
+const CHAT_FORUM_ROUTE = '/(tabs)/chats?view=forum' satisfies NoticeRoute;
+/**
+ * The forum's kinds (core push-notice.ts): a reply in a followed topic, a mention, a first topic waiting, its answer, and an
+ * owner's or admin's ask to make an answer a Learn page (slice F9).
+ */
+const FORUM_KINDS: ReadonlySet<PushNoticeKind> = new Set<PushNoticeKind>(['forum.reply', 'forum.mention', 'forum.first-look', 'forum.first-look-answer', 'forum.learn-ask']);
+/**
+ * The places the forum's notices name (server engine/forum-notices.ts and forum-first-look.ts): a topic, and the first topics
+ * waiting for a moderator's look. Neither app has a page for either yet (slice F3 adds them on the phone, F4 on the web), so
+ * both land on the Forum side.
+ */
+const FORUM_SCREENS: ReadonlySet<unknown> = new Set<unknown>(['forum_topic', 'forum_first_looks']);
 
 /** An enterprise's key as the node writes it: 32 bytes, lower-case hex. */
 const ENTERPRISE_KEY = /^[0-9a-f]{64}$/;
+/** A member's key, in the same spelling. */
+const MEMBER_KEY = ENTERPRISE_KEY;
 
 const TAB_ROUTES: Record<PushNoticeTab, NoticeRoute> = {
     // Home is the tabs' first screen (app/(tabs)/index.tsx); the Market has its own route since Home came (H2).
     home: '/(tabs)',
     market: '/(tabs)/market',
-    chats: '/(tabs)/chats',
+    // A person's message (core push-notice.ts); the group kinds land at Groups and the forum's on the Forum side (noticeRoute).
+    // Chats, whatever side the tab was left on.
+    chats: CHAT_MESSAGES_ROUTE,
     settings: '/(tabs)/settings',
     // A request to join (community.knock, the People tab's only kind): Invites, where it is listed with Invite and Not now.
-    people: '/(tabs)/people?view=invites',
+    // `from=notice` tells Invites a notice brought them: if another owner or admin has answered since, it says so
+    // instead of showing nothing (components/WantsToJoin.tsx).
+    people: '/(tabs)/people?view=invites&from=notice',
 };
 
 /**
@@ -556,8 +595,38 @@ export function noticeRoute(kind: PushNoticeKind | null, details: unknown): Noti
     // Commons, Decide, where the case, who brought it and the member's reply sit side by side.
     if (d.screen === 'decide') return '/(tabs)/projects?section=decide';
     if (d.screen === 'settings') return '/(tabs)/settings';
+    // A voucher asks for more (credit, `voucher_ask`): People, Community, Show credit on and the Vouchers chip, on that voucher's
+    // row when the notice names them. Only the key's shape is taken from the answer.
+    if (d.screen === 'credit') {
+        return typeof d.by === 'string' && MEMBER_KEY.test(d.by)
+            ? `/(tabs)/people?view=community&credit=vouchers&voucher=${d.by}`
+            : '/(tabs)/people?view=community&credit=vouchers';
+    }
+    // Someone asked to join after a listing this member shared (community.knock-shared, shared-listing door A3): their
+    // Shared outside, where that link's row counts who asked.
+    if (d.screen === 'shared-outside') return '/shared-outside';
+    // The forum's notices: the Forum side, with their details or without them (slice F5). Never the bare tab, which would keep
+    // Chats for a member who left the tab there.
+    if (FORUM_SCREENS.has(d.screen) || (kind && FORUM_KINDS.has(kind))) return CHAT_FORUM_ROUTE;
+    if (kind && GROUP_CHAT_KINDS.has(kind)) return CHAT_GROUPS_ROUTE;
+    // Local knowledge (slice K4): a member's suggestion to check lands on To check; an owner's or admin's answer to one's own
+    // lands on My suggestions.
+    if (d.screen === 'learn-check') return '/learn/check';
+    if (d.screen === 'learn-mine') return '/learn/mine';
+    // A bill (engine/bills.ts `{ screen: 'bill', billId }`; DESIGN-getting-paid-fable §4.4): Your deals → Bills, with its sheet.
+    if (d.screen === 'bill' && typeof d.billId === 'string' && BILL_ID.test(d.billId)) return `/(tabs)/market?dealsTab=bills&bill=${d.billId}`;
     const tab = kind && isPushNoticeKind(kind) ? PUSH_NOTICE_KINDS[kind].tab : 'home';
     return TAB_ROUTES[tab] ?? TAB_ROUTES.home;
+}
+
+/**
+ * Whether {@link noticeRoute} lands this notice somewhere of its own (the bell's "Open" is offered only then; Marty, 12 Nov 2026).
+ * A kind's tab (Market, Chats, Settings, People) or a place `details` names is somewhere. Home is not: it is where a notice
+ * with nothing named falls (a credit notice, a word from the community, a kind this build does not know), so opening it
+ * would only leave the member on Home with the notice gone. Such a notice is read in the bell and cleared there.
+ */
+export function noticeHasDestination(kind: PushNoticeKind | null, details: unknown): boolean {
+    return noticeRoute(kind, details) !== TAB_ROUTES.home;
 }
 
 // ── Following a tap ────────────────────────────────────────────────────────────────────────────────────────────
@@ -623,8 +692,8 @@ export async function followTap(
         } else if (decision.kind === 'route') {
             navigate(decision.route);
         } else if (decision.kind === 'unread' && ctx.account) {
-            if (decision.active) navigate('/(tabs)/chats');
-            else await ctx.openIn(decision.community, null, async () => '/(tabs)/chats');
+            if (decision.active) navigate(CHAT_MESSAGES_ROUTE);
+            else await ctx.openIn(decision.community, null, async () => CHAT_MESSAGES_ROUTE);
         } else if (decision.kind === 'warn') {
             warnAboutNotice();
         }

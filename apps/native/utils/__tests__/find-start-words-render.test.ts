@@ -34,6 +34,7 @@ const nav = vi.hoisted(() => ({ params: {} as Record<string, string>, pushed: []
 vi.mock('expo-router', () => ({
     router: { push: (to: unknown) => nav.pushed.push(to), replace: (to: unknown) => nav.pushed.push(to), back: () => {}, navigate: () => {} },
     useLocalSearchParams: () => nav.params,
+    useFocusEffect: () => {},
     ErrorBoundary: () => null,
 }));
 vi.mock('@expo/vector-icons', async () => {
@@ -121,9 +122,10 @@ vi.mock('../node-admin', async (importOriginal) => ({ ...(await importOriginal<o
 vi.mock('../node-post', async (importOriginal) => ({ ...(await importOriginal<object>()), anchorUrl: vi.fn(async () => manage.anchor) }));
 // The first knock asks about notifications before it sends (find-community.tsx, front doors S3; its own suite is
 // notification-permissions-s3): answered at once here, so Send doesn't wait on loading the real expo-notifications.
+// No named line on these screens here (slice N2a draws it in its own suites): the rule answers no.
 vi.mock('../notification-permission', async (importOriginal) => ({
     ...(await importOriginal<typeof import('../notification-permission')>()),
-    askNotificationPermissionOnAction: vi.fn(async () => 'unanswered' as const),
+    offerNamedLine: vi.fn(async () => false),
 }));
 
 import { pseudoLocalise, setLanguage, type UiLang } from '@beanpool/core';
@@ -204,7 +206,7 @@ describe('Find a community in the pseudo-locale: every word came through t() (wo
         expect(host.textContent).toContain(xx('NOTHING NEAR YOU?'));
         expect(host.textContent).toContain(xx('Start a community'));
         expect(host.textContent).toContain(xx('Only the area (about 10 km) is kept, never where you are exactly.'));
-        expect(host.querySelector(`[placeholder="${xx('Community name')}"]`)).not.toBeNull();
+        expect(host.querySelector(`[placeholder="${xx('Community name or address')}"]`)).not.toBeNull();
         expect(bracketed(host)).toBeGreaterThan(15);
         expect(bypassing(host, WRITTEN, alerts.said)).toEqual([]);
     });
@@ -218,7 +220,7 @@ describe('Find a community in the pseudo-locale: every word came through t() (wo
         expect(host.textContent).toContain(xx('Please say a few words about yourself.'));
         expect(bypassing(host, WRITTEN, alerts.said)).toEqual([]);
         const box = byLabel(xx('A few words about yourself'));
-        await type(box, 'I grow tomatoes.');
+        await type(box, 'I grow tomatoes by the creek.');
         world.send = { kind: 'refused', status: 403, code: null, message: 'We only take members from the valley.' };
         await click(buttonReading(xx('Send')), 'Send');
         // The knock's send is a chain of awaits (the ask, the avatar, the request): wait for its answer, not a tick count.
@@ -226,7 +228,7 @@ describe('Find a community in the pseudo-locale: every word came through t() (wo
             await settle(1);
             expect(host.textContent).toContain('We only take members from the valley.');
         }, { timeout: 20_000, interval: 50 });
-        expect(bypassing(host, [...WRITTEN, 'I grow tomatoes.'], alerts.said)).toEqual([]);
+        expect(bypassing(host, [...WRITTEN, 'I grow tomatoes by the creek.'], alerts.said)).toEqual([]);
     });
 
     it('the requests asked: waiting, a yes with Join, unreachable with Check again; joining and its nudge; a join that failed', async () => {
@@ -249,7 +251,9 @@ describe('Find a community in the pseudo-locale: every word came through t() (wo
         expect(host.textContent).toContain(xx('The others are in the list below.'));
         expect(bypassing(host, WRITTEN, alerts.said)).toEqual([]);
         await click(byLabel(xx('Join {name}').replace('{name}', 'Lismore Commons')), 'Join');
-        expect(alerts.said[0]).toBe(xx("You're in {name}").replace('{name}', 'Lismore Commons'));
+        // A short title; the community's name leads the message (a title is cut at two lines).
+        expect(alerts.said[0]).toBe(xx('Welcome'));
+        expect(alerts.said[1]).toContain(xx("You're in {name}").replace('{name}', 'Lismore Commons'));
         expect(bypassing(host, WRITTEN, alerts.said)).toEqual([]);
         alerts.said.length = 0;
         world.join = new Error(UNSAFE_NODE_ADDRESS_MESSAGE);
@@ -336,6 +340,10 @@ describe('the Manage press in the pseudo-locale: its alerts', () => {
     }
     const press = async () => { await click(host.querySelector('[data-testid="manage"]'), 'Manage'); };
 
+    // A refusal's message: which community, then why (utils/alert-words twoParagraphs), the title kept short.
+    const cantOpen = () => xx("Can't open {name}'s settings").replace('{name}', 'Mullum Commons');
+    const two = (first: string, then: string) => xx('{first}\n\n{then}').replace('{first}', () => first).replace('{then}', () => then);
+
     it('no screen lock, a refusal with no words, the node\'s own words, not connected', async () => {
         await renderIn('xx', createElement(Probe));
         manage.outcome = { kind: 'no-device-lock' };
@@ -344,15 +352,15 @@ describe('the Manage press in the pseudo-locale: its alerts', () => {
         alerts.said.length = 0;
         manage.outcome = { kind: 'refused', message: 'You do not hold an owner, admin or moderator role on this node.' };
         await press();
-        expect(alerts.said).toEqual([xx("Can't open {name}'s settings").replace('{name}', 'Mullum Commons'), xx('You do not hold an owner, admin or moderator role on this node.')]);
+        expect(alerts.said).toEqual([xx('Settings'), two(cantOpen(), xx('You do not hold an owner, admin or moderator role on this node.'))]);
         alerts.said.length = 0;
         manage.outcome = { kind: 'error', message: 'The node did not answer (502).' };
         await press();
-        expect(alerts.said[1]).toBe(xx('The node did not answer ({status}).').replace('{status}', '502'));
+        expect(alerts.said[1]).toBe(two(cantOpen(), xx('The node did not answer ({status}).').replace('{status}', '502')));
         alerts.said.length = 0;
         manage.outcome = { kind: 'refused', message: 'Settings are closed for maintenance.' };
         await press();
-        expect(alerts.said[1]).toBe('Settings are closed for maintenance.');
+        expect(alerts.said[1]).toBe(two(cantOpen(), 'Settings are closed for maintenance.'));
         alerts.said.length = 0;
         manage.anchor = null;
         await press();

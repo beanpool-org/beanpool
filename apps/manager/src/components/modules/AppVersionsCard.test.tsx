@@ -11,7 +11,7 @@ vi.mock('../../lib/node-client', async () => {
     return { ...actual, fetchAppVersions: vi.fn() };
 });
 
-const node: NodeProfile = { id: 'node-1', name: 'Node Alpha', url: 'https://alpha.beanpool.org', adminPassword: 'pw-alpha' };
+const node: NodeProfile = { id: 'node-1', name: 'Node Alpha', url: 'https://alpha.beanpool.org', automationToken: 'pw-alpha' };
 
 function platform(p: Partial<AppPlatformVersions>): AppPlatformVersions {
     return { floor: '1.2.60', store: '1.2.61', enforced: '1.2.60', held: false, from: null, fromInvalid: false, blocking: true, versions: [], ...p };
@@ -35,7 +35,7 @@ describe('AppVersionsCard', () => {
         render(<AppVersionsCard node={node} />);
         expect(screen.getByRole('heading', { name: /Phone app versions/i })).toBeInTheDocument();
         expect(screen.getByText('Counting…')).toBeInTheDocument();
-        expect(nodeClient.fetchAppVersions).toHaveBeenCalledWith('https://alpha.beanpool.org', 'pw-alpha', undefined);
+        expect(nodeClient.fetchAppVersions).toHaveBeenCalledWith('https://alpha.beanpool.org', 'pw-alpha');
     });
 
     it('shows each platform\'s versions with member counts, and how many are below the floor', async () => {
@@ -98,12 +98,12 @@ describe('AppVersionsCard', () => {
     it('an answer of another shape is said in words, never read (it took the whole Home section down)', async () => {
         vi.mocked(nodeClient.fetchAppVersions).mockResolvedValue({ ok: true } as unknown as AppVersionsResponse);
         render(<AppVersionsCard node={node} />);
-        expect(await screen.findByRole('alert')).toHaveTextContent("doesn't count app versions yet");
+        expect(await screen.findByRole('alert')).toHaveTextContent("answer was not a count of app versions");
     });
 
     it('shows a node that cannot answer, in words', async () => {
-        vi.mocked(nodeClient.fetchAppVersions).mockRejectedValue(new Error("This node's build doesn't count app versions yet. Update it to see them."));
+        vi.mocked(nodeClient.fetchAppVersions).mockRejectedValue(new Error('HTTP 404: Not Found'));
         render(<AppVersionsCard node={node} />);
-        expect(await screen.findByRole('alert')).toHaveTextContent("doesn't count app versions yet");
+        expect(await screen.findByRole('alert')).toHaveTextContent('HTTP 404: Not Found');
     });
 });

@@ -12,14 +12,15 @@ import {
     verifyNodeBackup,
     resolveNodeApiUrl,
     buildAdminHeaders,
-    getTfaSessionToken,
-    setTfaSessionToken,
     fetchDiskHealth,
     fetchStorageCleanPreview,
     cleanStorageAndCompressLogs,
 } from '../../lib/node-client';
 import { restoreDoneWords } from '../../lib/restore-words';
 import { NodeIdentityPanel } from './NodeIdentityPanel';
+import { CommunityWelcomePanel } from './CommunityWelcomePanel';
+import { EverydayRuleRows } from './EverydayRuleRows';
+import { ListingPromisePanel } from './ListingPromisePanel';
 import { AddressesPanel } from './AddressesPanel';
 import { PeerConnectorsPanel } from './PeerConnectorsPanel';
 import { StandbyReplicationPanel } from './StandbyReplicationPanel';
@@ -28,9 +29,10 @@ import { TakeoverPanel } from './TakeoverPanel';
 import { TakeoverLockPanel } from './TakeoverLockPanel';
 import type { RolesViewer } from './NodeRolesPanel';
 import { OwnerWordsChecksPanel } from './OwnerWordsChecksPanel';
+import { ReadyForTheHallCard } from './ReadyForTheHallCard';
 import { AutomationTokensPanel } from './AutomationTokensPanel';
 import { ConnectedAssistantsPanel } from './ConnectedAssistantsPanel';
-import { RetirePasswordPanel } from './RetirePasswordPanel';
+import { LightsOutCard } from './LightsOutCard';
 import { RestoreLockedBackup, type LockedBackupInfo } from './RestoreLockedBackup';
 import { RestorePointsPanel } from './RestorePointsPanel';
 import { OffboxBackupsPanel } from './OffboxBackupsPanel';
@@ -42,8 +44,9 @@ import { LogsModule, type LogEntry } from './LogsModule';
 import { GatewayModule } from './GatewayModule';
 import { ModalBackdrop } from '../common/ModalBackdrop';
 import { StrandedEscrowsPanel } from './StrandedEscrowsPanel';
+import { isHundredths } from '@beanpool/core';
+import { beansFigure } from '../../lib/beans';
 import { nodeCredential } from '../../lib/profiles';
-import { passwordField } from '../../lib/node-client';
 import { useInPageConfirm } from '../common/InPageConfirm';
 
 interface ApplianceSectionProps {
@@ -65,7 +68,7 @@ interface ApplianceSectionProps {
     /** Told when the owner picks a sub-tab, so Back and the phone top bar follow it. */
     onSubTabChange?: (sub: 'diagnostics' | 'backups' | 'gateway' | 'network' | 'identity' | 'access') => void;
     isStandby?: boolean;
-    /** Who is signed in: decides whether the recovery-code buttons show (owners only; the password is owner level). */
+    /** Who is signed in: decides whether the recovery-code buttons show (owners only). */
     rolesViewer?: RolesViewer;
 }
 
@@ -87,7 +90,7 @@ export function ApplianceSection({
     initialSubTab = 'diagnostics',
     onSubTabChange,
     isStandby: propIsStandby,
-    rolesViewer = { kind: 'password' },
+    rolesViewer = { kind: 'token' },
 }: ApplianceSectionProps) {
     // Removing or replacing data, keys or roles is confirmed in the page, never with window.confirm() (owner-delete S4b).
     const [ask, confirmation] = useInPageConfirm();
@@ -101,8 +104,8 @@ export function ApplianceSection({
                 const url = resolveNodeApiUrl(activeNode.url, '/api/local/admin/backup-status');
                 const res = await fetch(url, {
                     method: 'POST',
-                    headers: buildAdminHeaders(nodeCredential(activeNode), getTfaSessionToken(activeNode.id)),
-                    body: JSON.stringify({ ...passwordField(nodeCredential(activeNode)) }),
+                    headers: buildAdminHeaders(nodeCredential(activeNode)),
+                    body: JSON.stringify({}),
                 }).catch(() => null);
                 if (res && res.ok) {
                     const data = await res.json().catch(() => ({}));
@@ -148,29 +151,10 @@ export function ApplianceSection({
     const [verifyResult, setVerifyResult] = useState<BackupVerificationResult | null>(null);
     const [verifyError, setVerifyError] = useState<string | null>(null);
 
-    // Access & Password change state
-    const [currentPassword, setCurrentPassword] = useState('');
-    const [newPassword, setNewPassword] = useState('');
-    const [confirmPassword, setConfirmPassword] = useState('');
-    const [pwdStatus, setPwdStatus] = useState<{ text: string; isError: boolean } | null>(null);
-    const [changingPwd, setChangingPwd] = useState(false);
-
-    // 2FA state
-    // passwordRetired: the server says so (2FA status, since the 2FA routes refuse on a retired server); absent from older ones.
-    const [tfaStatus, setTfaStatus] = useState<{ enabled: boolean; qrDataUrl?: string; secret?: string; backupCodesRemaining?: number; passwordRetired?: boolean } | null>(null);
-    const [totpVerifyCode, setTotpVerifyCode] = useState('');
-    // Turning 2FA off asks for a code from the authenticator (or a backup code) right now: the node refuses it on
-    // the strength of an earlier sign-in alone.
-    const [totpDisableCode, setTotpDisableCode] = useState('');
-    // Codes shown once (break-glass, 2FA backup): held in this component's state only, never stored, gone on Done.
-    const [breakGlassOwnerKey, setBreakGlassOwnerKey] = useState('');
+    // Break-glass code, shown once: held in this component's state only, never stored, gone on Done.
     const [breakGlassShown, setBreakGlassShown] = useState<string | null>(null);
     const [breakGlassMessage, setBreakGlassMessage] = useState('');
-    const [backupCodesTotp, setBackupCodesTotp] = useState('');
-    const [backupCodesShown, setBackupCodesShown] = useState<string[] | null>(null);
-    const [backupCodesMessage, setBackupCodesMessage] = useState('');
-    const isOwnerViewer = rolesViewer.kind === 'password' || rolesViewer.role === 'owner';
-    const [tfaMessage, setTfaMessage] = useState<string | null>(null);
+    const isOwnerViewer = rolesViewer.kind === 'token' || rolesViewer.role === 'owner';
 
     // Update check state
     const [updateInfo, setUpdateInfo] = useState<string | null>(null);
@@ -206,8 +190,7 @@ export function ApplianceSection({
         try {
             const res = await fetchDiskHealth(
                 activeNode.url,
-                nodeCredential(activeNode),
-                getTfaSessionToken(activeNode.id)
+                nodeCredential(activeNode)
             );
             if (res?.diskHealth) {
                 setDiskHealth(res.diskHealth);
@@ -224,8 +207,7 @@ export function ApplianceSection({
         try {
             const res = await fetchStorageCleanPreview(
                 activeNode.url,
-                nodeCredential(activeNode),
-                getTfaSessionToken(activeNode.id)
+                nodeCredential(activeNode)
             );
             setCleanPreview(res.preview);
         } catch (e: unknown) {
@@ -241,8 +223,7 @@ export function ApplianceSection({
         try {
             const res = await cleanStorageAndCompressLogs(
                 activeNode.url,
-                nodeCredential(activeNode),
-                getTfaSessionToken(activeNode.id)
+                nodeCredential(activeNode)
             );
             setCleanResult(res);
             onRefreshDiag();
@@ -259,8 +240,7 @@ export function ApplianceSection({
         try {
             const list = await fetchNodeSnapshots(
                 activeNode.url,
-                nodeCredential(activeNode),
-                getTfaSessionToken(activeNode.id)
+                nodeCredential(activeNode)
             );
             setSnapshots(Array.isArray(list) ? list : []);
         } catch {
@@ -274,8 +254,7 @@ export function ApplianceSection({
         try {
             const cfg = await fetchNodeSnapshotSchedule(
                 activeNode.url,
-                nodeCredential(activeNode),
-                getTfaSessionToken(activeNode.id)
+                nodeCredential(activeNode)
             );
             nodeScheduleRef.current = cfg;
             setScheduleConfig(cfg);
@@ -289,26 +268,6 @@ export function ApplianceSection({
         }
     };
 
-    const load2faStatus = async () => {
-        try {
-            const url = resolveNodeApiUrl(activeNode.url, '/api/local/admin/2fa/status');
-            const res = await fetch(url, {
-                headers: buildAdminHeaders(nodeCredential(activeNode), getTfaSessionToken(activeNode.id)),
-            });
-            if (res.ok) {
-                const data = await res.json();
-                setTfaStatus({
-                    ...data,
-                    enabled: Boolean(data.totpEnabled ?? data.enabled),
-                });
-            } else if (res.status === 401) {
-                // The status is held to 2FA like every admin route: a 401 asking for a code means 2FA is on.
-                const err = await res.json().catch(() => ({}));
-                if (err?.totpRequired) setTfaStatus({ enabled: true });
-            }
-        } catch {}
-    };
-
     useEffect(() => {
         setScheduleKnown(false);
         setScheduleConfig(null);
@@ -318,7 +277,6 @@ export function ApplianceSection({
         setUpdateAvailable(false);
         loadSnapshots();
         loadScheduleConfig();
-        load2faStatus();
         loadDiskHealth();
     }, [activeNode?.id, activeNode?.url]);
 
@@ -327,8 +285,7 @@ export function ApplianceSection({
         try {
             await createNodeSnapshot(
                 activeNode.url,
-                nodeCredential(activeNode),
-                getTfaSessionToken(activeNode.id)
+                nodeCredential(activeNode)
             );
             await loadSnapshots();
         } catch (e: unknown) {
@@ -357,8 +314,7 @@ export function ApplianceSection({
                 activeNode.url,
                 config,
                 nodeCredential(activeNode),
-                getTfaSessionToken(activeNode.id),
-                ...(code ? [code] : [])
+                code
             );
             scheduleProof.close();
             nodeScheduleRef.current = updated;
@@ -388,8 +344,7 @@ export function ApplianceSection({
             const res = await verifyNodeBackup(
                 activeNode.url,
                 snapshotName,
-                nodeCredential(activeNode),
-                getTfaSessionToken(activeNode.id)
+                nodeCredential(activeNode)
             );
             setVerifyResult(res);
         } catch (e: unknown) {
@@ -412,7 +367,7 @@ export function ApplianceSection({
         setRestoreCommand(null);
         try {
             const url = resolveNodeApiUrl(activeNode.url, '/api/local/admin/restore');
-            const headers = buildAdminHeaders(nodeCredential(activeNode), getTfaSessionToken(activeNode.id));
+            const headers = buildAdminHeaders(nodeCredential(activeNode));
             delete headers['Content-Type'];
 
             const res = await fetch(url, {
@@ -443,45 +398,6 @@ export function ApplianceSection({
         }
     };
 
-    const handleChangePassword = async (e: React.FormEvent) => {
-        e.preventDefault();
-        if (newPassword !== confirmPassword) {
-            setPwdStatus({ text: 'New passwords do not match', isError: true });
-            return;
-        }
-        if (newPassword.length < 8) {
-            setPwdStatus({ text: 'Password must be at least 8 characters', isError: true });
-            return;
-        }
-        setChangingPwd(true);
-        setPwdStatus(null);
-        try {
-            const url = resolveNodeApiUrl(activeNode.url, '/api/local/change-password');
-            const res = await fetch(url, {
-                method: 'POST',
-                headers: buildAdminHeaders(nodeCredential(activeNode), getTfaSessionToken(activeNode.id)),
-                body: JSON.stringify({
-                    currentPassword: currentPassword || nodeCredential(activeNode),
-                    newPassword,
-                }),
-            });
-            if (res.ok) {
-                // This sign-in carries on; every other one made with the old password has ended (the node's doing).
-                setPwdStatus({ text: 'Password updated successfully! Other sign-ins with the old password have ended.', isError: false });
-                setCurrentPassword('');
-                setNewPassword('');
-                setConfirmPassword('');
-            } else {
-                const err = await res.json().catch(() => ({}));
-                setPwdStatus({ text: err.error || 'Failed to change password', isError: true });
-            }
-        } catch (e: unknown) {
-            setPwdStatus({ text: e instanceof Error ? e.message : String(e), isError: true });
-        } finally {
-            setChangingPwd(false);
-        }
-    };
-
     const handleCheckUpdate = async () => {
         setCheckingUpdate(true);
         setUpdateInfo(null);
@@ -489,8 +405,8 @@ export function ApplianceSection({
             const url = resolveNodeApiUrl(activeNode.url, '/api/admin/check-update');
             const res = await fetch(url, {
                 method: 'POST',
-                headers: buildAdminHeaders(nodeCredential(activeNode), getTfaSessionToken(activeNode.id)),
-                body: JSON.stringify({ ...passwordField(nodeCredential(activeNode)) }),
+                headers: buildAdminHeaders(nodeCredential(activeNode)),
+                body: JSON.stringify({}),
             });
             if (!res.ok) {
                 const err = await res.json().catch(() => ({}));
@@ -520,135 +436,33 @@ export function ApplianceSection({
         }
     };
 
-    const handleSetup2FA = async () => {
-        try {
-            const url = resolveNodeApiUrl(activeNode.url, '/api/local/admin/2fa/setup');
-            const res = await fetch(url, {
-                method: 'POST',
-                headers: buildAdminHeaders(nodeCredential(activeNode), getTfaSessionToken(activeNode.id)),
-            });
-            if (res.ok) {
-                const data = await res.json();
-                setTfaStatus({ enabled: false, qrDataUrl: data.qrDataUrl, secret: data.secret });
-                setTfaMessage('Scan the QR code in your Authenticator app and enter the 6-digit code below:');
-            }
-        } catch (e: unknown) {
-            alert(e instanceof Error ? e.message : String(e));
-        }
-    };
-
-    const handleVerify2FA = async () => {
-        if (!totpVerifyCode.trim()) return;
-        try {
-            const url = resolveNodeApiUrl(activeNode.url, '/api/local/admin/2fa/verify');
-            const res = await fetch(url, {
-                method: 'POST',
-                headers: buildAdminHeaders(nodeCredential(activeNode), getTfaSessionToken(activeNode.id)),
-                body: JSON.stringify({ totpCode: totpVerifyCode.trim() }),
-            });
-            const data = await res.json().catch(() => ({}));
-            if (res.ok && data.success) {
-                setTfaMessage('2FA successfully enabled!');
-                setTotpVerifyCode('');
-                const token = data.tfaSessionToken || data.sessionToken;
-                if (token) setTfaSessionToken(activeNode.id, token);
-                await load2faStatus();
-            } else {
-                alert(data.error || 'Invalid 2FA code. Please try again.');
-            }
-        } catch (e: unknown) {
-            alert(e instanceof Error ? e.message : String(e));
-        }
-    };
-
-    const handleDisable2FA = async () => {
-        const code = totpDisableCode.trim();
-        if (!code) {
-            setTfaMessage('Enter a current code from your authenticator app (or a backup code) to turn 2FA off.');
-            return;
-        }
-        if (!(await ask({ title: 'Turn off two-factor sign-in?', body: 'The admin password alone will open Settings until it is turned on again.', confirmLabel: 'Turn it off' }))) return;
-        try {
-            const url = resolveNodeApiUrl(activeNode.url, '/api/local/admin/2fa/disable');
-            const res = await fetch(url, {
-                method: 'POST',
-                headers: buildAdminHeaders(nodeCredential(activeNode), getTfaSessionToken(activeNode.id)),
-                body: JSON.stringify({ code }),
-            });
-            if (res.ok) {
-                setTfaMessage('2FA disabled.');
-                setTotpDisableCode('');
-                setTfaSessionToken(activeNode.id, undefined);
-                await load2faStatus();
-            } else {
-                const err = await res.json().catch(() => ({}));
-                setTfaMessage(`2FA was not turned off: ${err.error || `HTTP ${res.status}`}`);
-            }
-        } catch (e: unknown) {
-            alert(e instanceof Error ? e.message : String(e));
-        }
-    };
-
     // Making a break-glass code asks an owner's fresh proof each time (server admin.ts break-glass/issue, C7).
     const breakGlassProof = useFreshProof();
 
-    // A key session makes a code for its own key; the password names the owner (the node refuses a key without the role).
+    // A break-glass code is made for the signed-in owner's own key, from their phone's Manage hand-off.
     const handleIssueBreakGlass = async () => {
         setBreakGlassMessage('');
-        const memberPubkey = breakGlassOwnerKey.trim();
-        if (rolesViewer.kind === 'password' && !memberPubkey) {
-            setBreakGlassMessage("Paste the owner's member key the code is for.");
-            return;
-        }
-        await sendBreakGlassIssue(rolesViewer.kind === 'password' ? { memberPubkey } : {});
+        await sendBreakGlassIssue();
     };
 
     /** Sends this request; after the node asked the proof, the same one again with the code. */
-    const sendBreakGlassIssue = async (request: { memberPubkey?: string }, code?: string) => {
+    const sendBreakGlassIssue = async (code?: string) => {
         try {
             const url = resolveNodeApiUrl(activeNode.url, '/api/local/admin/auth/break-glass/issue');
             const res = await fetch(url, {
                 method: 'POST',
-                headers: buildAdminHeaders(nodeCredential(activeNode), getTfaSessionToken(activeNode.id)),
-                body: JSON.stringify({ ...request, ...proofField(code) }),
+                headers: buildAdminHeaders(nodeCredential(activeNode)),
+                body: JSON.stringify({ ...proofField(code) }),
             });
-            if (await breakGlassProof.check(res, (c) => sendBreakGlassIssue(request, c), code)) return;
+            if (await breakGlassProof.check(res, (c) => sendBreakGlassIssue(c), code)) return;
             const data = await res.json().catch(() => ({}));
             if (res.ok && data.breakGlassCode) {
                 setBreakGlassShown(data.breakGlassCode);
-                setBreakGlassOwnerKey('');
             } else {
                 setBreakGlassMessage(`No code was made: ${data.error || `HTTP ${res.status}`}`);
             }
         } catch (e: unknown) {
             setBreakGlassMessage(e instanceof Error ? e.message : String(e));
-        }
-    };
-
-    const handleShowBackupCodes = async () => {
-        setBackupCodesMessage('');
-        const code = backupCodesTotp.trim();
-        if (!/^\d{6}$/.test(code)) {
-            setBackupCodesMessage('Enter the 6-digit code your authenticator app shows now.');
-            return;
-        }
-        try {
-            const url = resolveNodeApiUrl(activeNode.url, '/api/local/admin/2fa/backup-codes');
-            const res = await fetch(url, {
-                method: 'POST',
-                headers: buildAdminHeaders(nodeCredential(activeNode), getTfaSessionToken(activeNode.id)),
-                body: JSON.stringify({ code }),
-            });
-            const data = await res.json().catch(() => ({}));
-            setBackupCodesTotp('');
-            if (res.ok && Array.isArray(data.backupCodes)) {
-                setBackupCodesShown(data.backupCodes);
-                await load2faStatus();
-            } else {
-                setBackupCodesMessage(`No new codes: ${data.error || `HTTP ${res.status}`}`);
-            }
-        } catch (e: unknown) {
-            setBackupCodesMessage(e instanceof Error ? e.message : String(e));
         }
     };
 
@@ -1025,11 +839,12 @@ export function ApplianceSection({
                                 </div>
                                 <div>
                                     <span className="text-nature-400 font-medium">Drift</span>
-                                    <div className="font-mono text-white mt-0.5 font-bold">{Number.isFinite(auditState.result.drift) ? `${auditState.result.drift} beans` : 'not a number'}</div>
+                                    {/* The audit's figures are whole hundredths (engine audit.ts runConservationCheck): said in Beans. */}
+                                    <div className="font-mono text-white mt-0.5 font-bold">{isHundredths(auditState.result.drift) ? `${beansFigure(auditState.result.drift)} beans` : 'not a number'}</div>
                                 </div>
                                 <div>
                                     <span className="text-nature-400 font-medium">Total Balances</span>
-                                    <div className="font-mono text-white mt-0.5 font-bold">{auditState.result.sumBalances === undefined ? '0 beans' : Number.isFinite(auditState.result.sumBalances) ? `${auditState.result.sumBalances} beans` : 'not a number'}</div>
+                                    <div className="font-mono text-white mt-0.5 font-bold">{auditState.result.sumBalances === undefined ? '0 beans' : isHundredths(auditState.result.sumBalances) ? `${beansFigure(auditState.result.sumBalances)} beans` : 'not a number'}</div>
                                 </div>
                                 <div>
                                     <span className="text-nature-400 font-medium">Stranded Escrows</span>
@@ -1047,7 +862,7 @@ export function ApplianceSection({
                                 <StrandedEscrowsPanel
                                     activeNode={activeNode}
                                     refreshKey={auditState.result}
-                                    canWriteOff={rolesViewer.kind === 'password' || rolesViewer.role === 'owner'}
+                                    canWriteOff={rolesViewer.kind === 'token' || rolesViewer.role === 'owner'}
                                     isStandby={isStandby}
                                     onWrittenOff={onRunLedgerAudit}
                                 />
@@ -1063,6 +878,11 @@ export function ApplianceSection({
             {/* Subtab: Backups & Restore */}
             {subTab === 'backups' && (
                 <div className="space-y-6">
+                    {/* Lights-out H4: the checklist for keeping the community going from a laptop in the hall (owners and admins; a standby has its own panels). */}
+                    <SectionErrorBoundary sectionName="Ready for the hall" resetKey={activeNode.id}>
+                        <ReadyForTheHallCard activeNode={activeNode} diag={diag} viewer={rolesViewer} isStandby={isStandby} />
+                    </SectionErrorBoundary>
+
                     <SectionErrorBoundary sectionName="Who can unlock this community" resetKey={activeNode.id}>
                         <TakeoverLockPanel activeNode={activeNode} viewer={rolesViewer} communityName={diag?.communityName || undefined} />
                     </SectionErrorBoundary>
@@ -1396,6 +1216,14 @@ export function ApplianceSection({
                         onSaveGateway={onSaveGateway}
                     />
 
+                    <EverydayRuleRows
+                        key={`connections-${activeNode.id}`}
+                        activeNode={activeNode}
+                        viewer={rolesViewer}
+                        group="connections"
+                        title="Connections to other communities"
+                    />
+
                     {/* Connected Peers & Connectors */}
                     <SectionErrorBoundary sectionName="Peer Connectors" resetKey={activeNode.id}>
                         <PeerConnectorsPanel
@@ -1411,6 +1239,10 @@ export function ApplianceSection({
             {/* Subtab: Addresses */}
             {subTab === 'network' && (
                 <div className="space-y-6">
+                    {/* Lights-out (LightsOutCard): the owner's switch for the hall, first, where an owner in the hall looks. */}
+                    <SectionErrorBoundary sectionName="Lights-out" resetKey={activeNode.id}>
+                        <LightsOutCard key={activeNode.id} activeNode={activeNode} viewer={rolesViewer} />
+                    </SectionErrorBoundary>
                     <SectionErrorBoundary sectionName="Addresses" resetKey={activeNode.id}>
                         <AddressesPanel
                             key={activeNode.id}
@@ -1431,222 +1263,26 @@ export function ApplianceSection({
                         diag={diag}
                         onRefreshDiag={onRefreshDiag}
                     />
+                    {/* The welcome for new members (onboarding S6): beside the name and place, an owner's words members read on Home. */}
+                    <CommunityWelcomePanel key={`welcome-${activeNode.id}`} activeNode={activeNode} viewer={rolesViewer} />
+                    <div className="mt-6">
+                        <EverydayRuleRows
+                            key={`found-${activeNode.id}`}
+                            activeNode={activeNode}
+                            viewer={rolesViewer}
+                            group="found"
+                            title="Being found"
+                            intro="What the public directory and the map show, and what visitors see."
+                        />
+                    </div>
+                    {/* The listing promise (Mothership A3): its four lines and the closing day, under Directory Publishing. */}
+                    <ListingPromisePanel key={`promise-${activeNode.id}`} activeNode={activeNode} viewer={rolesViewer} />
                 </SectionErrorBoundary>
             )}
 
             {/* Subtab: Access & Security */}
             {subTab === 'access' && (
                 <div className="space-y-6 max-w-2xl">
-                    {tfaStatus?.passwordRetired ? (
-                        // Retired (the Retire card below says when and by whom): no password to change, and no 2FA, which
-                        // only ever guarded the password. The server refuses both (routes/settings.ts refuse2faWhileRetired).
-                        <p data-testid="no-server-2fa" className="p-4 rounded-2xl bg-nature-900/80 border border-nature-800 text-sm text-nature-200 m-0">
-                            This server has no admin password, so it has no server 2FA: your phone&apos;s lock is your second factor.
-                        </p>
-                    ) : (
-                        <>
-                            {/* Password Change Card */}
-                            <div className="p-6 rounded-2xl bg-nature-900/80 border border-nature-800 shadow-xl space-y-4">
-                                <h3 className="text-base font-bold text-white m-0 flex items-center gap-2">
-                                    <span>🔑</span>
-                                    <span>Change Admin Password</span>
-                                </h3>
-                                <p className="text-xs text-nature-400 m-0">
-                                    Rotate the shared node administrator password
-                                </p>
-
-                                {pwdStatus && (
-                                    <div className={`p-3 rounded-xl border text-xs font-semibold ${
-                                        pwdStatus.isError ? 'bg-red-950/60 border-red-800 text-red-200' : 'bg-emerald-950/60 border-emerald-800 text-emerald-300'
-                                    }`}>
-                                        {pwdStatus.text}
-                                    </div>
-                                )}
-
-                                <form onSubmit={handleChangePassword} className="space-y-3">
-                                    <div>
-                                        <label className="block text-xs font-bold text-nature-300 mb-1">Current Password</label>
-                                        <input
-                                            type="password"
-                                            value={currentPassword}
-                                            onChange={(e) => setCurrentPassword(e.target.value)}
-                                            placeholder="Enter current password"
-                                            className="w-full bg-nature-950 border border-nature-700 rounded-xl px-3.5 py-2 text-sm text-white focus:outline-none focus:border-terra-500"
-                                        />
-                                    </div>
-                                    <div>
-                                        <label className="block text-xs font-bold text-nature-300 mb-1">New Password</label>
-                                        <input
-                                            type="password"
-                                            value={newPassword}
-                                            onChange={(e) => setNewPassword(e.target.value)}
-                                            placeholder="Minimum 8 characters"
-                                            required
-                                            className="w-full bg-nature-950 border border-nature-700 rounded-xl px-3.5 py-2 text-sm text-white focus:outline-none focus:border-terra-500"
-                                        />
-                                    </div>
-                                    <div>
-                                        <label className="block text-xs font-bold text-nature-300 mb-1">Confirm New Password</label>
-                                        <input
-                                            type="password"
-                                            value={confirmPassword}
-                                            onChange={(e) => setConfirmPassword(e.target.value)}
-                                            placeholder="Confirm new password"
-                                            required
-                                            className="w-full bg-nature-950 border border-nature-700 rounded-xl px-3.5 py-2 text-sm text-white focus:outline-none focus:border-terra-500"
-                                        />
-                                    </div>
-                                    <button
-                                        type="submit"
-                                        disabled={changingPwd}
-                                        className="px-5 py-2.5 rounded-xl bg-bp-cta-fill hover:bg-bp-cta-hover text-xs font-bold text-bp-cta-on transition-all disabled:opacity-50"
-                                    >
-                                        {changingPwd ? 'Updating...' : 'Update Password'}
-                                    </button>
-                                </form>
-                            </div>
-
-                            {/* 2FA / TOTP Card */}
-                            <div className="p-6 rounded-2xl bg-nature-900/80 border border-nature-800 shadow-xl space-y-4">
-                                <div className="flex flex-wrap items-center justify-between gap-2 border-b border-nature-800 pb-3">
-                                    <div className="min-w-0">
-                                        <h3 className="text-base font-bold text-white m-0 flex items-center gap-2">
-                                            <span>🛡️</span>
-                                            <span>Two-Factor Authentication (2FA)</span>
-                                        </h3>
-                                        <p className="text-xs text-nature-400 m-0 mt-0.5">
-                                            Require a 6-digit TOTP code on operator login
-                                        </p>
-                                    </div>
-                                    <span className={`px-2.5 py-1 rounded-full text-xs font-bold ${
-                                        tfaStatus?.enabled ? 'bg-bp-chip-ok-tint text-bp-chip-ok-ink border border-emerald-500/30' : 'bg-nature-800 text-nature-400'
-                                    }`}>
-                                        {tfaStatus?.enabled ? 'Enabled' : 'Disabled'}
-                                    </span>
-                                </div>
-
-                                {tfaMessage && (
-                                    <div className="p-3 rounded-xl bg-nature-950 border border-nature-800 text-xs text-white">
-                                        {tfaMessage}
-                                    </div>
-                                )}
-
-                                {tfaStatus?.qrDataUrl && !tfaStatus.enabled && (
-                                    <div className="space-y-3 p-4 rounded-xl bg-nature-950 border border-nature-800">
-                                        <img src={tfaStatus.qrDataUrl} alt="2FA QR Code" className="w-44 h-44 mx-auto rounded-lg" />
-                                        {tfaStatus.secret && (
-                                            <div className="text-center font-mono text-xs text-bp-ink-terra font-bold">
-                                                Secret: {tfaStatus.secret}
-                                            </div>
-                                        )}
-                                        <div className="flex gap-2">
-                                            <input
-                                                type="text"
-                                                value={totpVerifyCode}
-                                                onChange={(e) => setTotpVerifyCode(e.target.value)}
-                                                placeholder="Enter 6-digit code to verify"
-                                                className="flex-1 bg-nature-900 border border-nature-700 rounded-xl px-3 py-2 text-xs text-white font-mono text-center"
-                                            />
-                                            <button
-                                                type="button"
-                                                onClick={handleVerify2FA}
-                                                className="px-4 py-2 rounded-xl bg-bp-commit-fill hover:bg-bp-commit-hover text-xs font-bold text-bp-commit-on"
-                                            >
-                                                Verify &amp; Enable
-                                            </button>
-                                        </div>
-                                    </div>
-                                )}
-
-                                {!tfaStatus?.enabled && !tfaStatus?.qrDataUrl && (
-                                    <button
-                                        type="button"
-                                        onClick={handleSetup2FA}
-                                        className="px-5 py-2.5 rounded-xl bg-nature-800 hover:bg-nature-700 text-xs font-bold text-white border border-nature-700 transition-all"
-                                    >
-                                        Setup 2FA Authenticator
-                                    </button>
-                                )}
-
-                                {tfaStatus?.enabled && (
-                                    // Wraps: the input takes at least 10rem, so on a narrow screen the button drops to its own
-                                    // line instead of squeezing the code. The label is visible text above (it wraps; a
-                                    // placeholder that long clipped at 320px and 1.3× text). No numeric keypad: backup codes
-                                    // have letters (a–f).
-                                    <div className="flex flex-wrap gap-2">
-                                        <label htmlFor="tfa-disable-code" className="w-full text-xs text-nature-400">
-                                            Current 2FA or backup code
-                                        </label>
-                                        <input
-                                            id="tfa-disable-code"
-                                            type="text"
-                                            autoComplete="one-time-code"
-                                            autoCapitalize="none"
-                                            spellCheck={false}
-                                            value={totpDisableCode}
-                                            onChange={(e) => setTotpDisableCode(e.target.value)}
-                                            placeholder="123456"
-                                            className="flex-1 basis-40 min-w-0 min-h-[48px] bg-nature-950 border border-nature-700 rounded-xl px-3 py-2 text-xs text-white font-mono text-center"
-                                        />
-                                        <button
-                                            type="button"
-                                            onClick={handleDisable2FA}
-                                            className="min-h-[48px] px-5 py-2.5 rounded-xl bg-bp-danger-fill hover:bg-bp-danger-hover text-xs font-bold text-bp-danger-on border border-bp-danger-fill transition-all"
-                                        >
-                                            Disable 2FA
-                                        </button>
-                                    </div>
-                                )}
-                                {tfaStatus?.enabled && isOwnerViewer && (
-                                    // New backup codes need the authenticator's current code, never a backup code; shown once.
-                                    <div className="pt-3 border-t border-nature-800 space-y-2">
-                                        {backupCodesShown ? (
-                                            <>
-                                                <p className="text-[11px] text-nature-300 m-0">
-                                                    Your new backup codes. Each works once; the old ones no longer work. They are shown only now.
-                                                </p>
-                                                <ul className="grid grid-cols-2 gap-1 font-mono text-sm text-white list-none p-0 m-0 select-all" data-testid="backup-codes">
-                                                    {backupCodesShown.map(c => <li key={c}>{c}</li>)}
-                                                </ul>
-                                                <button
-                                                    type="button"
-                                                    onClick={() => setBackupCodesShown(null)}
-                                                    className="min-h-[48px] w-full py-2.5 rounded-xl bg-nature-800 hover:bg-nature-700 text-xs font-bold text-white border border-nature-700"
-                                                >
-                                                    I have kept them safe
-                                                </button>
-                                            </>
-                                        ) : (
-                                            <div className="flex flex-wrap gap-2">
-                                                <label htmlFor="tfa-backup-codes-code" className="w-full text-xs text-nature-400">
-                                                    New backup codes ({tfaStatus?.backupCodesRemaining ?? 0} left): the 6-digit code your authenticator shows now
-                                                </label>
-                                                <input
-                                                    id="tfa-backup-codes-code"
-                                                    type="text"
-                                                    inputMode="numeric"
-                                                    autoComplete="one-time-code"
-                                                    value={backupCodesTotp}
-                                                    onChange={(e) => setBackupCodesTotp(e.target.value)}
-                                                    placeholder="123456"
-                                                    className="flex-1 basis-40 min-w-0 min-h-[48px] bg-nature-950 border border-nature-700 rounded-xl px-3 py-2 text-xs text-white font-mono text-center"
-                                                />
-                                                <button
-                                                    type="button"
-                                                    onClick={handleShowBackupCodes}
-                                                    className="min-h-[48px] px-5 py-2.5 rounded-xl bg-nature-800 hover:bg-nature-700 text-xs font-bold text-white border border-nature-700"
-                                                >
-                                                    Show new backup codes
-                                                </button>
-                                            </div>
-                                        )}
-                                        {backupCodesMessage && <p className="text-[11px] text-amber-300 m-0" role="alert">{backupCodesMessage}</p>}
-                                    </div>
-                                )}
-                            </div>
-                        </>
-                    )}
-
                     {/* Break-Glass Emergency Recovery Card (per admin-surface §2.2) */}
                     <div className="p-6 rounded-2xl bg-nature-900/80 border border-nature-800 shadow-xl space-y-4">
                         <div className="flex flex-wrap lg:flex-nowrap items-center justify-between gap-3 lg:gap-0 border-b border-nature-800 pb-3">
@@ -1656,29 +1292,18 @@ export function ApplianceSection({
                                     <span>Break-Glass Emergency Recovery</span>
                                 </h3>
                                 <p className="text-xs text-nature-400 m-0 mt-0.5">
-                                    Attributable recovery mechanism when member keys or paired devices are lost
+                                    A way back in if an owner loses their phone.
                                 </p>
                             </div>
-                            <span className="px-2.5 py-1 rounded-full text-[10px] font-bold bg-bp-chip-warn-tint text-bp-chip-warn-ink border border-amber-500/30">
-                                Phase 3 Specification
-                            </span>
                         </div>
 
+                        {/* What the server does with a code (admin-auth.ts: the two enrol routes only; admin-key-auth.ts enrolAdminOwnerKey: every member is told, the log records it). */}
                         <div className="p-4 rounded-xl bg-nature-950 border border-nature-800 space-y-3 text-xs">
-                            <blockquote className="border-l-2 border-terra-500 pl-3 my-0 text-nature-300 italic">
-                                &ldquo;The break-glass credential can do exactly one thing: enrol a new admin key. It cannot
-                                dismiss a report, change a setting, touch a balance, or moderate anything. It authorises a
-                                new device key and the session ends. The admin then signs in with that key, and everything
-                                from that point is attributable.&rdquo;
-                            </blockquote>
-
-                            <p className="text-nature-400 m-0 leading-relaxed">
-                                <strong className="text-white">Audit Trail Safeguard:</strong> Using break-glass is rate-limited
-                                and automatically writes a loud, permanent public entry to the system audit feed:
-                                <br />
-                                <span className="font-mono text-bp-ink-terra text-[11px] block mt-1">
-                                    &ldquo;Break-glass recovery used to authorise a new admin key for @callsign.&rdquo;
-                                </span>
+                            <p className="text-nature-300 m-0 leading-relaxed" data-testid="break-glass-what">
+                                {t('A break-glass code does one thing, it enrols a new key, and it opens nothing else in Settings.')}
+                            </p>
+                            <p className="text-nature-400 m-0 leading-relaxed" data-testid="break-glass-audit">
+                                {t("When one is used, every member gets a notice that a new admin key was authorised and for whom, and the node's log records it.")}
                             </p>
                         </div>
 
@@ -1698,27 +1323,11 @@ export function ApplianceSection({
                                         I have kept it safe
                                     </button>
                                 </div>
-                            ) : isOwnerViewer ? (
+                            ) : rolesViewer.kind === 'key' && rolesViewer.role === 'owner' ? (
                                 <div className="space-y-2">
                                     <p className="text-[11px] text-nature-400 m-0">
-                                        {rolesViewer.kind === 'key'
-                                            ? 'Makes a new code for your own key. Any code you had before stops working.'
-                                            : "Signed in with the password: paste the member key of the owner the code is for. Any code they had before stops working. An owner can also make their own in the app: Settings, Community admin, Break-glass code."}
+                                        Makes a new code for your own key. Any code you had before stops working.
                                     </p>
-                                    {rolesViewer.kind === 'password' && (
-                                        <>
-                                            <label htmlFor="break-glass-owner-key" className="block text-xs text-nature-400">Owner's member key</label>
-                                            <input
-                                                id="break-glass-owner-key"
-                                                type="text"
-                                                autoCapitalize="none"
-                                                spellCheck={false}
-                                                value={breakGlassOwnerKey}
-                                                onChange={(e) => setBreakGlassOwnerKey(e.target.value)}
-                                                className="w-full min-w-0 min-h-[48px] bg-nature-950 border border-nature-700 rounded-xl px-3 py-2 text-xs text-white font-mono"
-                                            />
-                                        </>
-                                    )}
                                     <button
                                         type="button"
                                         onClick={handleIssueBreakGlass}
@@ -1728,17 +1337,16 @@ export function ApplianceSection({
                                     </button>
                                 </div>
                             ) : (
-                                <p className="text-[11px] text-nature-400 m-0">Only an owner has a break-glass code.</p>
+                                <p className="text-[11px] text-nature-400 m-0">
+                                    {isOwnerViewer
+                                        ? "An owner makes a break-glass code from their own phone: Settings, Community admin, Break-glass code in the BeanPool app."
+                                        : 'Only an owner has a break-glass code.'}
+                                </p>
                             )}
                             <FreshProofBox proof={breakGlassProof} testId="break-glass-proof" />
                             {breakGlassMessage && <p className="text-[11px] text-amber-300 m-0" role="alert">{breakGlassMessage}</p>}
                         </div>
                     </div>
-
-                    {/* Retire the admin password (design step 10): owners only; only an owner's key retires it */}
-                    <SectionErrorBoundary sectionName="Retire the admin password" resetKey={activeNode.id}>
-                        <RetirePasswordPanel key={activeNode.id} activeNode={activeNode} viewer={rolesViewer} />
-                    </SectionErrorBoundary>
 
                     {/* Automation tokens: owners only (the panel draws nothing for anyone else) */}
                     <SectionErrorBoundary sectionName="Automation tokens" resetKey={activeNode.id}>

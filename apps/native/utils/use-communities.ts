@@ -9,8 +9,10 @@ import { assertPlainNodeAddress } from './node-url';
 import { getLastSyncTime } from '../services/pillar-sync';
 import { communityName, realName } from './community-name';
 import { fetchMembership } from './membership-probe';
-import { communitySwitched } from './community-switch';
+import { switchPhoneTo } from './reconnect';
 import { sameCommunity } from './push-pins';
+import { sameCommunityRecord } from './community-index';
+import { askRecognitionAfresh } from './recognition-afresh';
 
 // The communities this phone knows, for the BeanPool sheet: which one is in use, whether each answers and
 // whether the member belongs to it, and switching between them. It used to live in the header's own modal;
@@ -37,22 +39,24 @@ export function communitySwitchUnderWay(): boolean {
  * The phone moves to another community it keeps: a tap on the BeanPool sheet's row (`switchTo` below), and a tap on a
  * notice from that community (push-notice-switch.ts). The one switch for both. The community becomes the phone's (its own
  * database, the anchor, the update screen told), then back to the bottom of the stack and the whole app through Welcome
- * for it, where the root guard lands the member (member-landing.ts). `beforeWelcome` runs between the two, once the
- * community is the phone's: a tapped notice asks the root layout's recognition again there, so the guard reads this
- * community's answer, and asks for its screen. Throws, before anything moves, for an address that isn't plain.
+ * for it, where the root guard lands the member (member-landing.ts). Before the bounce the root layout's recognition is
+ * asked afresh for this community (recognition-afresh.ts): the answer it held was the community left's, and a guest there
+ * coming back to their own community was held on Welcome as a stranger, on the newcomers' front door (27 Nov). It is dropped
+ * at once, as at a cold start, so the guard lands the account on the tabs; this community's answer acts when it comes.
+ * `beforeWelcome` runs between the two, once the community is the phone's: a tapped notice asks the recognition again there
+ * for the answer itself, and asks for its screen. Throws, before anything moves, for an address that isn't plain.
  */
 export async function switchCommunity(url: string, beforeWelcome?: () => Promise<void>): Promise<void> {
     moving = true;
     try {
         // Only a plain host[:port] becomes the phone's community (node-url.ts); refused before anything moves.
         assertPlainNodeAddress(url);
-        const { closeDB, initDB } = await import('./db');
-        await closeDB();
-        await AsyncStorage.setItem('beanpool_anchor_url', url);
-        await initDB();
-        // The full-screen "Update required" was the community left's; the one now in use is asked at once, so
-        // switching back to a community whose floor stops this app puts it up again (utils/community-switch.ts).
-        communitySwitched();
+        // The one switch (reconnect.ts switchPhoneTo): its own database, the anchor, and the full-screen "Update required"
+        // asked again for the community now in use (utils/community-switch.ts). It holds the one move lock
+        // (community-move-lock.ts), so the address check never acts on the address this switch is leaving.
+        await switchPhoneTo(url);
+        // Dropped now, asked in the background: the bounce never waits on a community that is slow to answer.
+        void askRecognitionAfresh(url);
         await beforeWelcome?.().catch((e) => console.warn('[Communities] Before the bounce through Welcome', e));
         // Back to the bottom of the stack, then bounce the whole app through Welcome for the new community.
         if (router.canDismiss()) router.dismissAll();
@@ -145,8 +149,10 @@ export function useCommunities() {
                         setRows(prev => prev.filter(r => r.url !== row.url));
                     };
                     // The row of the community in use comes off the list, but the phone stays set to it and it comes
-                    // back with the next read (nodes.ts getSavedNodes): its alerts stay.
-                    if (sameCommunity(row.url, active)) return takeOffList();
+                    // back with the next read (nodes.ts getSavedNodes): its alerts stay, and its record stays
+                    // (community-record.ts forgetCommunityRecord never forgets the one in use). Any address of it, by its
+                    // record too: a row at another of its addresses is the same community (S4).
+                    if (sameCommunity(row.url, active) || sameCommunityRecord(row.url, active)) return takeOffList();
                     const { forgetCommunityPush } = await import('./account-leaves-phone');
                     await forgetCommunityPush(identity, row.url, takeOffList);
                 },

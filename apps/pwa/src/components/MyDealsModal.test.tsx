@@ -14,7 +14,7 @@ describe('MyDealsModal Component & Keyboard Accessibility', () => {
             description: 'Freshly baked sourdough loaf',
             category: 'food',
             type: 'offer' as const,
-            credits: 15,
+            price_c: 1500,
             priceType: 'fixed' as const,
             photos: ['/api/marketplace/posts/post-1/photos/0'],
             authorPublicKey: 'user-pubkey-123',
@@ -35,7 +35,7 @@ describe('MyDealsModal Component & Keyboard Accessibility', () => {
             buyerCallsign: 'gardener-bob',
             sellerPublicKey: 'seller-pubkey-456',
             sellerCallsign: 'seed-keeper',
-            credits: 10,
+            amount_c: 1000,
             status: 'pending' as const,
             createdAt: new Date().toISOString(),
             coverImage: '/api/marketplace/posts/post-2/photos/0',
@@ -109,131 +109,9 @@ describe('MyDealsModal Component & Keyboard Accessibility', () => {
         expect(dialog).toHaveAttribute('aria-modal', 'true');
     });
 
-    it('opens lightbox on Enter/Space on active post photo and prevents card navigation', () => {
-        const onNavigate = vi.fn();
-        const onClose = vi.fn();
-
-        render(
-            <MyDealsModal
-                visible={true}
-                identity={mockIdentity}
-                initialTab="active"
-                onClose={onClose}
-                onNavigateToPost={onNavigate}
-                posts={mockPosts}
-                transactions={mockTransactions}
-            />
-        );
-
-        const photoBtn = screen.getByRole('button', { name: 'View enlarged photo: Organic Sourdough Bread' });
-        expect(photoBtn).toBeInTheDocument();
-
-        // Pressing Enter on the photo button
-        fireEvent.keyDown(photoBtn, { key: 'Enter' });
-
-        // Lightbox should open
-        expect(screen.getByRole('dialog', { name: 'Photo viewer: Organic Sourdough Bread' })).toBeInTheDocument();
-
-        // Card navigation and modal close must NOT have been triggered
-        expect(onNavigate).not.toHaveBeenCalled();
-        expect(onClose).not.toHaveBeenCalled();
-    });
-
-    it('opens lightbox on Enter/Space on pending transaction photo and prevents card navigation', () => {
-        const onNavigate = vi.fn();
-        const onClose = vi.fn();
-
-        render(
-            <MyDealsModal
-                visible={true}
-                identity={mockIdentity}
-                initialTab="pending"
-                onClose={onClose}
-                onNavigateToPost={onNavigate}
-                posts={mockPosts}
-                transactions={mockTransactions}
-            />
-        );
-
-        const photoBtn = screen.getByRole('button', { name: 'View enlarged photo: Heirloom Tomato Seeds' });
-        expect(photoBtn).toBeInTheDocument();
-
-        // Pressing Space on the photo button
-        fireEvent.keyDown(photoBtn, { key: ' ' });
-
-        // Lightbox should open
-        expect(screen.getByRole('dialog', { name: 'Photo viewer: Heirloom Tomato Seeds' })).toBeInTheDocument();
-
-        // Deal navigation and modal close must NOT have been triggered
-        expect(onNavigate).not.toHaveBeenCalled();
-        expect(onClose).not.toHaveBeenCalled();
-    });
-
-    it('unambiguous Escape handling: first Escape closes lightbox, second Escape closes deals modal', () => {
-        const onClose = vi.fn();
-
-        render(
-            <MyDealsModal
-                visible={true}
-                identity={mockIdentity}
-                initialTab="active"
-                onClose={onClose}
-                posts={mockPosts}
-                transactions={mockTransactions}
-            />
-        );
-
-        const photoBtn = screen.getByRole('button', { name: 'View enlarged photo: Organic Sourdough Bread' });
-        fireEvent.click(photoBtn);
-
-        // Lightbox is now open
-        expect(screen.getByRole('dialog', { name: 'Photo viewer: Organic Sourdough Bread' })).toBeInTheDocument();
-
-        // First Escape: closes the photo viewer
-        fireEvent.keyDown(window, { key: 'Escape' });
-
-        // Lightbox dialog should now be gone
-        expect(screen.queryByRole('dialog', { name: 'Photo viewer: Organic Sourdough Bread' })).not.toBeInTheDocument();
-
-        // But MyDealsModal must STILL be open! onClose was NOT called yet!
-        expect(screen.getByRole('dialog', { name: 'Your deals' })).toBeInTheDocument();
-        expect(onClose).not.toHaveBeenCalled();
-
-        // Second Escape: closes MyDealsModal
-        fireEvent.keyDown(window, { key: 'Escape' });
-        expect(onClose).toHaveBeenCalledTimes(1);
-    });
-
-    it('clicking lightbox backdrop closes lightbox but does NOT close MyDealsModal', () => {
-        const onClose = vi.fn();
-
-        render(
-            <MyDealsModal
-                visible={true}
-                identity={mockIdentity}
-                initialTab="active"
-                onClose={onClose}
-                posts={mockPosts}
-                transactions={mockTransactions}
-            />
-        );
-
-        const photoBtn = screen.getByRole('button', { name: 'View enlarged photo: Organic Sourdough Bread' });
-        fireEvent.click(photoBtn);
-
-        const lightboxDialog = screen.getByRole('dialog', { name: 'Photo viewer: Organic Sourdough Bread' });
-        expect(lightboxDialog).toBeInTheDocument();
-
-        // Click backdrop of the lightbox
-        fireEvent.click(lightboxDialog);
-
-        // Lightbox closes
-        expect(screen.queryByRole('dialog', { name: 'Photo viewer: Organic Sourdough Bread' })).not.toBeInTheDocument();
-
-        // Your deals modal is still open, onClose not called
-        expect(screen.getByRole('dialog', { name: 'Your deals' })).toBeInTheDocument();
-        expect(onClose).not.toHaveBeenCalled();
-    });
+    // The four photo-viewer cases that were here (Enter/Space on a photo opens the viewer; Escape and the backdrop close only
+    // the viewer) pinned a lightbox on Your deals' rows. A row's photo is now part of the row and opens what the row opens
+    // (Marty, 4 Nov 2026), so there is no viewer to close: MyDealsModal.cards-open-item.test.tsx pins the new behaviour.
 
     it('traps focus within MyDealsModal when open and restores focus when closed', () => {
         const triggerBtn = document.createElement('button');
@@ -331,21 +209,21 @@ describe('MyDealsModal Component & Keyboard Accessibility', () => {
             const tama = { publicKey: 'pubkey-tama' };
 
             const seededPosts = [
-                { id: 'p-couch', type: 'need' as const, title: 'Help moving a couch', authorPublicKey: ana.publicKey, authorCallsign: 'Ana', status: 'active' as const, credits: 30, photos: [], createdAt: '2026-10-10T00:00:00Z', category: 'services', description: '', priceType: 'fixed' as const, active: true, repeatable: false },
-                { id: 'p-bike', type: 'offer' as const, title: 'Bike tune-up', authorPublicKey: kofi.publicKey, authorCallsign: 'Kofi', status: 'pending' as const, acceptedBy: ana.publicKey, credits: 20, photos: [], createdAt: '2026-10-10T00:00:00Z', category: 'services', description: '', priceType: 'fixed' as const, active: true, repeatable: false },
-                { id: 'p-mend', type: 'offer' as const, title: 'Mending jackets', authorPublicKey: ana.publicKey, authorCallsign: 'Ana', status: 'active' as const, credits: 15, photos: [], createdAt: '2026-10-10T00:00:00Z', category: 'services', description: '', priceType: 'fixed' as const, active: true, repeatable: true },
-                { id: 'p-weed', type: 'need' as const, title: 'Weed the veggie patch', authorPublicKey: tama.publicKey, authorCallsign: 'Tama', status: 'pending' as const, acceptedBy: ana.publicKey, credits: 10, photos: [], createdAt: '2026-10-10T00:00:00Z', category: 'services', description: '', priceType: 'fixed' as const, active: true, repeatable: false },
-                { id: 'p-bread', type: 'offer' as const, title: 'Rye bread', authorPublicKey: mere.publicKey, authorCallsign: 'Mere', status: 'active' as const, credits: 8, photos: [], createdAt: '2026-10-10T00:00:00Z', category: 'services', description: '', priceType: 'fixed' as const, active: true, repeatable: false },
+                { id: 'p-couch', type: 'need' as const, title: 'Help moving a couch', authorPublicKey: ana.publicKey, authorCallsign: 'Ana', status: 'active' as const, price_c: 3000, photos: [], createdAt: '2026-10-10T00:00:00Z', category: 'services', description: '', priceType: 'fixed' as const, active: true, repeatable: false },
+                { id: 'p-bike', type: 'offer' as const, title: 'Bike tune-up', authorPublicKey: kofi.publicKey, authorCallsign: 'Kofi', status: 'pending' as const, acceptedBy: ana.publicKey, price_c: 2000, photos: [], createdAt: '2026-10-10T00:00:00Z', category: 'services', description: '', priceType: 'fixed' as const, active: true, repeatable: false },
+                { id: 'p-mend', type: 'offer' as const, title: 'Mending jackets', authorPublicKey: ana.publicKey, authorCallsign: 'Ana', status: 'active' as const, price_c: 1500, photos: [], createdAt: '2026-10-10T00:00:00Z', category: 'services', description: '', priceType: 'fixed' as const, active: true, repeatable: true },
+                { id: 'p-weed', type: 'need' as const, title: 'Weed the veggie patch', authorPublicKey: tama.publicKey, authorCallsign: 'Tama', status: 'pending' as const, acceptedBy: ana.publicKey, price_c: 1000, photos: [], createdAt: '2026-10-10T00:00:00Z', category: 'services', description: '', priceType: 'fixed' as const, active: true, repeatable: false },
+                { id: 'p-bread', type: 'offer' as const, title: 'Rye bread', authorPublicKey: mere.publicKey, authorCallsign: 'Mere', status: 'active' as const, price_c: 800, photos: [], createdAt: '2026-10-10T00:00:00Z', category: 'services', description: '', priceType: 'fixed' as const, active: true, repeatable: false },
             ];
 
             const seededTransactions: MarketplaceTransaction[] = [
-                { id: 'tx-requested-mine', postId: 'p-couch', postTitle: 'Help moving a couch', buyerPublicKey: ana.publicKey, buyerCallsign: 'Ana', sellerPublicKey: kofi.publicKey, sellerCallsign: 'Kofi', credits: 30, status: 'requested', createdAt: '2026-10-16T00:00:00Z' },
-                { id: 'tx-pending-buy', postId: 'p-bike', postTitle: 'Bike tune-up', buyerPublicKey: ana.publicKey, buyerCallsign: 'Ana', sellerPublicKey: kofi.publicKey, sellerCallsign: 'Kofi', credits: 20, status: 'pending', createdAt: '2026-10-15T00:00:00Z' },
-                { id: 'tx-completed-sold', postId: 'p-mend', postTitle: 'Mending jackets', buyerPublicKey: mere.publicKey, buyerCallsign: 'Mere', sellerPublicKey: ana.publicKey, sellerCallsign: 'Ana', credits: 15, status: 'completed', createdAt: '2026-10-09T00:00:00Z' },
-                { id: 'tx-requested-theirs', postId: 'p-mend', postTitle: 'Mending jackets', buyerPublicKey: mere.publicKey, buyerCallsign: 'Mere', sellerPublicKey: ana.publicKey, sellerCallsign: 'Ana', credits: 15, status: 'requested', createdAt: '2026-10-16T12:00:00Z' },
-                { id: 'tx-pending-sell', postId: 'p-weed', postTitle: 'Weed the veggie patch', buyerPublicKey: tama.publicKey, buyerCallsign: 'Tama', sellerPublicKey: ana.publicKey, sellerCallsign: 'Ana', credits: 10, status: 'pending', createdAt: '2026-10-14T00:00:00Z' },
-                { id: 'tx-cancelled', postId: 'p-bread', postTitle: 'Rye bread', buyerPublicKey: ana.publicKey, buyerCallsign: 'Ana', sellerPublicKey: mere.publicKey, sellerCallsign: 'Mere', credits: 8, status: 'cancelled', createdAt: '2026-10-11T00:00:00Z' },
-                { id: 'tx-requested-asked', postId: 'p-bread', postTitle: 'Rye bread', buyerPublicKey: ana.publicKey, buyerCallsign: 'Ana', sellerPublicKey: mere.publicKey, sellerCallsign: 'Mere', credits: 8, status: 'requested', createdAt: '2026-10-16T18:00:00Z' },
+                { id: 'tx-requested-mine', postId: 'p-couch', postTitle: 'Help moving a couch', buyerPublicKey: ana.publicKey, buyerCallsign: 'Ana', sellerPublicKey: kofi.publicKey, sellerCallsign: 'Kofi', amount_c: 3000, status: 'requested', createdAt: '2026-10-16T00:00:00Z' },
+                { id: 'tx-pending-buy', postId: 'p-bike', postTitle: 'Bike tune-up', buyerPublicKey: ana.publicKey, buyerCallsign: 'Ana', sellerPublicKey: kofi.publicKey, sellerCallsign: 'Kofi', amount_c: 2000, status: 'pending', createdAt: '2026-10-15T00:00:00Z' },
+                { id: 'tx-completed-sold', postId: 'p-mend', postTitle: 'Mending jackets', buyerPublicKey: mere.publicKey, buyerCallsign: 'Mere', sellerPublicKey: ana.publicKey, sellerCallsign: 'Ana', amount_c: 1500, status: 'completed', createdAt: '2026-10-09T00:00:00Z' },
+                { id: 'tx-requested-theirs', postId: 'p-mend', postTitle: 'Mending jackets', buyerPublicKey: mere.publicKey, buyerCallsign: 'Mere', sellerPublicKey: ana.publicKey, sellerCallsign: 'Ana', amount_c: 1500, status: 'requested', createdAt: '2026-10-16T12:00:00Z' },
+                { id: 'tx-pending-sell', postId: 'p-weed', postTitle: 'Weed the veggie patch', buyerPublicKey: tama.publicKey, buyerCallsign: 'Tama', sellerPublicKey: ana.publicKey, sellerCallsign: 'Ana', amount_c: 1000, status: 'pending', createdAt: '2026-10-14T00:00:00Z' },
+                { id: 'tx-cancelled', postId: 'p-bread', postTitle: 'Rye bread', buyerPublicKey: ana.publicKey, buyerCallsign: 'Ana', sellerPublicKey: mere.publicKey, sellerCallsign: 'Mere', amount_c: 800, status: 'cancelled', createdAt: '2026-10-11T00:00:00Z' },
+                { id: 'tx-requested-asked', postId: 'p-bread', postTitle: 'Rye bread', buyerPublicKey: ana.publicKey, buyerCallsign: 'Ana', sellerPublicKey: mere.publicKey, sellerCallsign: 'Mere', amount_c: 800, status: 'requested', createdAt: '2026-10-16T18:00:00Z' },
             ];
 
             render(
@@ -468,7 +346,7 @@ describe('MyDealsModal Component & Keyboard Accessibility', () => {
                 authorPublicKey: kofi.publicKey,
                 authorCallsign: 'Kofi',
                 status: 'active' as const,
-                credits: 45,
+                price_c: 4500,
                 photos: [],
                 createdAt: '2026-10-10T00:00:00Z',
                 category: 'services',
@@ -486,7 +364,7 @@ describe('MyDealsModal Component & Keyboard Accessibility', () => {
                 authorCallsign: 'Kofi',
                 status: 'pending' as const,
                 acceptedBy: ana.publicKey,
-                credits: 15,
+                price_c: 1500,
                 photos: [],
                 createdAt: '2026-10-10T00:00:00Z',
                 category: 'goods',
@@ -505,7 +383,7 @@ describe('MyDealsModal Component & Keyboard Accessibility', () => {
                     buyerCallsign: 'Ana',
                     sellerPublicKey: kofi.publicKey,
                     sellerCallsign: 'Kofi',
-                    credits: 45,
+                    amount_c: 4500,
                     status: 'pending',
                     createdAt: '2026-10-15T00:00:00Z',
                 },
@@ -517,7 +395,7 @@ describe('MyDealsModal Component & Keyboard Accessibility', () => {
                     buyerCallsign: 'Ana',
                     sellerPublicKey: kofi.publicKey,
                     sellerCallsign: 'Kofi',
-                    credits: 15,
+                    amount_c: 1500,
                     status: 'pending',
                     createdAt: '2026-10-16T00:00:00Z',
                 },

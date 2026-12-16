@@ -23,12 +23,14 @@
  * remembers it for good (the sticky lock, director's decision b). A chat answer with no `encryption` is a node from
  * before locked chats (§14.3): readable words go to it only from a browser that has never seen the group locked, read
  * from its store; a store that can't be read refuses, and a chat answer that can't be read refuses too (a never-held
- * browser sends readable words only when the chat answer says unlocked).
+ * browser sends readable words only when the chat answer says unlocked). The plan is made as the line is begun; the words
+ * themselves are asked about again as they leave (lib/group-hold.ts readableLineTo).
  */
-import { isCollapsedRun, isLockedAwayLine, lockedAwayLineText, removedLineRuns, toBase64, type RemovedLineKind } from '@beanpool/core';
-import { detectMentions, groupMessageKey, sealLine, openLine, type GroupEpochProgress } from './group-chat-crypto';
+import { isCollapsedRun, isLockedAwayLine, lockedAwayLineText, removedLineRuns, sealGroupLineEdit, toBase64, VOICE_MIME, type RemovedLineKind, type VoiceInput } from '@beanpool/core';
+import type { VoiceOpenResult } from './voice';
+import { detectMentions, groupMessageKey, isGroupEncryptedNonce, sealLine, openLine, sealVoice, openVoice, type GroupEpochProgress } from './group-chat-crypto';
 import {
-    groupKeyring, GroupKeysRequestError, GroupChatKeyError, GROUP_CHAT_NOT_MEMBER_TEXT,
+    groupKeyring, GroupKeysRequestError, GroupChatKeyError, GROUP_CHAT_NOT_MEMBER_TEXT, GROUP_KEY_STORE_UNREAD_TEXT,
     type GroupKeyring, type GroupKeysTransport, type GroupLockStore,
 } from './group-chat-keys';
 import {
@@ -51,6 +53,15 @@ export function chatIsLocked(answer: unknown): answer is { encryption: GroupChat
     return !!a && typeof a === 'object' && !!a.encryption && typeof a.encryption === 'object';
 }
 
+/**
+ * True if a chat's answer shows it is locked, or was: it carries `encryption`, or holds a line sealed as a group's (the
+ * phone's refuseByItsFile). Nothing readable goes to it then (lib/api.ts notes it for this page's life); it marks nothing.
+ */
+export function answerShowsLock(answer: unknown): boolean {
+    const lines = (answer as { messages?: unknown } | null)?.messages;
+    return chatIsLocked(answer) || (Array.isArray(lines) && lines.some((l) => isGroupEncryptedNonce((l as { nonce?: string } | null)?.nonce)));
+}
+
 /** The notice an old node's chat keeps (the web never calls such a chat locked). */
 export const GROUP_CHAT_OLD_NODE_NOTICE = "This community's node is older and can read this group's chat. It will be locked once the node is updated.";
 /** A locked chat's notice (design §8), in the app's own words. */
@@ -59,7 +70,7 @@ export const GROUP_CHAT_LOCKED_NOTICE = "End-to-end encrypted: only this group's
  * A chat this browser has seen locked, which the node now says isn't: what the browser does, not what it waits for
  * (confirmation of #1788, finding 4). Every line still goes sealed when the keys come; nothing goes readable.
  */
-export const GROUP_CHAT_LOCK_LOST_TEXT = "This node now says this chat isn't locked. This browser has held its keys, so it still locks every message, and sends nothing it can't lock.";
+export const GROUP_CHAT_LOCK_LOST_TEXT = "This node now says this chat isn't locked. This browser has seen it locked, so it still locks every message, and sends nothing it can't lock.";
 /** A chat answer that didn't come: nothing readable goes on a guess. */
 export const GROUP_CHAT_UNREAD_TEXT = "This browser couldn't check whether this chat is locked just now. Nothing was sent; try again in a moment.";
 /** Beside "Unverified" for a line a locked chat holds unsealed (review of #1788, finding 3). */
@@ -73,11 +84,13 @@ function unansweredText(chatError: unknown): string {
 
 /**
  * The group chat's notice: the app's own words for what it decided, never the node's text. A chat answer that didn't
- * come (`chatError`) says so, never that the node is older or says unlocked (review of #1816, finding 7).
+ * come (`chatError`) says so, never that the node is older or says unlocked (review of #1816, finding 7). `lockUnread`:
+ * taken for locked only because this browser's record couldn't be read, so it never says it has seen it locked.
  */
-export function groupChatNotice(state: { nodeSaysLocked: boolean; seenLocked: boolean; chatError?: unknown }): string {
+export function groupChatNotice(state: { nodeSaysLocked: boolean; seenLocked: boolean; lockUnread?: boolean; chatError?: unknown }): string {
     if (state.nodeSaysLocked) return GROUP_CHAT_LOCKED_NOTICE;
     if (state.chatError !== undefined && state.chatError !== null) return unansweredText(state.chatError);
+    if (state.lockUnread) return GROUP_KEY_STORE_UNREAD_TEXT;
     return state.seenLocked ? GROUP_CHAT_LOCK_LOST_TEXT : GROUP_CHAT_OLD_NODE_NOTICE;
 }
 
@@ -96,17 +109,24 @@ export async function groupChatSendPlan(ring: GroupKeyring, chat: unknown, chatE
         return { kind: 'seal' };
     }
     if (!chat || typeof chat !== 'object') return { kind: 'refuse', sentence: GROUP_CHAT_UNREAD_TEXT };
-    // The node says unlocked. Held here (or the store can't say): sealed when the keys still come, else refused.
-    if (await ring.seenLocked()) return { kind: 'seal' };
+    // The node says unlocked. Held here (or the store can't say): sealed when the keys still come, else refused. A mark the
+    // store refused when the chat was seen locked is put again, so a page loaded afresh knows it too.
+    if (await ring.seenLocked()) {
+        await ring.keepMark();
+        return { kind: 'seal' };
+    }
     return { kind: 'readable' };
 }
 
 /**
  * The sentence for a held group the node refuses keys to: "Only members…" unless the chat answer just read is an
- * unlocked 200 (then the lock-lost sentence). The node can always deny a member the chat; nothing readable goes either way.
+ * unlocked 200. Then the lock-lost sentence only when this page has seen the chat locked (`seenHere`: the keyring's
+ * seenLockedInMemory, its record as read included); a send sealed only because the record couldn't be read says that,
+ * never "has seen it locked" (#3362's review, W2; as groupChatNotice's `lockUnread`). The node can always deny a member
+ * the chat; nothing readable goes either way.
  */
-export function heldGroupRefusal(chat: unknown, chatError?: unknown): string {
-    if (!chatError && chat && typeof chat === 'object' && !chatIsLocked(chat)) return GROUP_CHAT_LOCK_LOST_TEXT;
+export function heldGroupRefusal(chat: unknown, chatError: unknown, seenHere: boolean): string {
+    if (!chatError && chat && typeof chat === 'object' && !chatIsLocked(chat)) return seenHere ? GROUP_CHAT_LOCK_LOST_TEXT : GROUP_KEY_STORE_UNREAD_TEXT;
     return GROUP_CHAT_NOT_MEMBER_TEXT;
 }
 
@@ -121,6 +141,14 @@ export interface SendGroupLineInput {
      * the same message key, epoch and reply as the words, on every attempt, and sent beside them as type 'image'.
      */
     photo?: string;
+    /**
+     * A voice line's sound (DESIGN-cross-chat-voice-fable.md §5.4, V4): sealed as bytes as part `voice` under the same message
+     * key, epoch and reply as the words (core sealGroupVoice), on every attempt, and sent beside them as type 'voice' with the
+     * mime VOICE_MIME, as the phone sends it. Never with a photo.
+     */
+    voice?: VoiceInput;
+    /** The caller giving up (a voice send's 60 s): the POST is aborted. */
+    signal?: AbortSignal;
     /** The client's own UUID v4: the id the line is sealed under and stored as. */
     clientId: string;
     replyToId?: string | null;
@@ -144,12 +172,15 @@ export async function sendSealedGroupLine(net: GroupKeysTransport, identity: Me,
         const sealed = sealLine(input.text, { ...binding, after: input.after ?? null });
         // A photo goes with its words or not at all: sealed again with them on a re-seal, so both parts carry one epoch.
         const photo = input.photo === undefined ? null : sealLine(input.photo, { ...binding, part: 'attachment', after: null });
+        const voice = input.voice === undefined || photo ? null : sealVoice(input.voice, { ...binding, after: null });
         const metadata: Record<string, unknown> = { epoch };
         if (input.replyToId) metadata.replyToId = input.replyToId;
         if (mentions.length) metadata.mentions = mentions;
         const line: Record<string, unknown> = { ciphertext: sealed.ciphertext, nonce: sealed.nonce, metadata, clientId: messageId };
         if (photo) Object.assign(line, { type: 'image', attachment: { data: photo.ciphertext, nonce: photo.nonce, mime: 'image/jpeg' } });
-        const res = await net.post(`/api/groups/${encodeURIComponent(input.groupId)}/chat/message`, line);
+        else if (voice) Object.assign(line, { type: 'voice', attachment: { data: voice.ciphertext, nonce: voice.nonce, mime: VOICE_MIME } });
+        const path = `/api/groups/${encodeURIComponent(input.groupId)}/chat/message`;
+        const res = input.signal ? await net.post(path, line, input.signal) : await net.post(path, line);
         const body = await res.json().catch(() => ({}));
         if (res.ok) return body;
         if (attempt === 0 && res.status === 409 && UPDATE_REFUSALS.has(body?.code)) continue;
@@ -160,7 +191,11 @@ export async function sendSealedGroupLine(net: GroupKeysTransport, identity: Me,
 /** Refused before anything is sent: this browser doesn't hold the key the line was sealed under. */
 export const GROUP_EDIT_NO_KEY_TEXT = "This message's key isn't in this browser, so it can't be edited here.";
 
-/** Edit one of my lines: re-sealed under ITS epoch (part 'edit', after its own id, still answering what it answered). */
+/**
+ * Edit one of my lines: re-sealed under ITS epoch (part 'edit', after its own id, still answering what it answered). Sealed
+ * by core's sealGroupLineEdit, the one place an edit's binding is made, so every reader (members, and a guest's device in
+ * core group-guest-chat.ts) opens it with the same.
+ */
 export async function editSealedGroupLine(
     net: GroupKeysTransport, identity: Me, store: GroupLockStore,
     input: { groupId: string; messageId: string; metadata: unknown; text: string },
@@ -173,9 +208,8 @@ export async function editSealedGroupLine(
     if (!key) { await ring.sync([epoch]).catch(() => null); key = await ring.keyFor(epoch); }
     if (!key) throw new GroupChatKeyError(GROUP_EDIT_NO_KEY_TEXT, 'no_key');
     const replyToId = typeof meta.replyToId === 'string' ? meta.replyToId : null;
-    const sealed = sealLine(input.text, {
-        myEdPrivHex: identity.privateKey, groupKey: key, groupId: input.groupId, epoch, messageId: input.messageId,
-        part: 'edit', after: input.messageId, replyToId,
+    const sealed = sealGroupLineEdit(input.text, {
+        myEdPrivHex: identity.privateKey, groupKey: key, groupId: input.groupId, epoch, messageId: input.messageId, replyToId,
     });
     const res = await net.post('/api/messages/edit',
         { messageId: input.messageId, authorPubkey: identity.publicKey, ciphertext: sealed.ciphertext, nonce: sealed.nonce, metadata: { epoch } });
@@ -295,6 +329,40 @@ export async function getDecryptedGroupAttachment(
         return PHOTO_DATA_URI.test(photo) ? photo : null;
     } catch {
         return null;
+    }
+}
+
+/**
+ * A group voice line's sound (voice messages V4), in getDecryptedGroupAttachment's order: only as part of its message (a line
+ * hidden, waiting for its key or unverified plays nothing and asks the node for nothing), then GET /api/messages/:id/attachment
+ * opened as part `voice` under the line's epoch key, its group, its signer, its id and its reply (core openGroupVoice). 'gone'
+ * when the node no longer has it (the 30-day expiry answers 410 voice_expired). The web keeps no copy: it lives in the page.
+ */
+export async function getDecryptedGroupVoice(
+    net: GroupKeysTransport, identity: Me, store: GroupLockStore,
+    input: { groupId: string; line: ServedGroupLine; view: GroupLineView | undefined },
+): Promise<VoiceOpenResult> {
+    const { line, view } = input;
+    if (line.type !== 'voice' || !view || view.hidden || view.waitingKey || view.unverified || !view.signer || view.epoch === null) return { kind: 'refused' };
+    const ring = groupKeyring(net, identity, input.groupId, store);
+    const messageId = String(line.id);
+    let key: Uint8Array | null | undefined;
+    try { key = ring.openedKey(view.epoch) ?? await ring.keyFor(view.epoch); } catch { return { kind: 'unavailable' }; }
+    if (!key) return { kind: 'refused' };
+    let res: Response;
+    try { res = await net.get(`/api/messages/${encodeURIComponent(messageId)}/attachment`); } catch { return { kind: 'unavailable' }; }
+    if (res.status === 404 || res.status === 410) return { kind: 'gone' };
+    if (!res.ok) return { kind: 'unavailable' };
+    try {
+        const { data, nonce } = await res.json();
+        const replyTo = metadataOf(line.metadata).replyToId;
+        const opened = openVoice({ ciphertext: data, nonce }, {
+            groupId: input.groupId, epoch: view.epoch, senderPubHex: view.signer, messageId,
+            replyToId: typeof replyTo === 'string' && replyTo ? replyTo : null,
+        }, key, ring.memo);
+        return { kind: 'ok', voice: { durationMs: opened.durationMs, bars: opened.bars, sound: opened.sound } };
+    } catch {
+        return { kind: 'refused' };
     }
 }
 

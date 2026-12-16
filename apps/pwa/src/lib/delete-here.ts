@@ -21,6 +21,7 @@
  */
 import { fetchMembershipAt, getNodeApiUrl, purgeAccountApi, setNodeApiUrl } from './api';
 import { clearHomeCache } from './home-cache';
+import { clearOutsideChatsAt } from './outside-chat-store';
 
 /** How long the page's own node has to answer, as the phone waits for each community. */
 export const MEMBERSHIP_TIMEOUT_MS = 8000;
@@ -29,7 +30,9 @@ const NODE_URL_KEY = 'bp_node_url';
 
 /**
  * What a community answered about the key. 'stranger' only when it said so plainly (`isMember: false` and not
- * recovering); no answer, an error, a timeout or an answer that isn't the membership route's is 'unreachable'.
+ * recovering); no answer, an error, a timeout or an answer that isn't the membership route's is 'unreachable'. So is a
+ * community whose server is not known to run 1.4.0, below it or its version unread (lib/node-version-gate.ts): it is not
+ * asked, and counts as one the key may still serve, so a delete here never costs the key there.
  */
 export type Membership = 'member' | 'stranger' | 'unreachable';
 
@@ -165,16 +168,20 @@ export async function purgeHere(
  * Once the node the web app is pointed at has deleted the account ({@link WebDeletePlan} 'this-one'): the web app goes
  * back to the page's own node. The key, its 12 words and the browser's settings stay. Home's kept answers go (the
  * deleted account's Beans, messages and groups at that community among them), and a Home still open in another tab
- * drops what it holds and reads the page's own community's afresh; the page's own Home is read again.
+ * drops what it holds and reads the page's own community's afresh; the page's own Home is read again. The chats with
+ * people in other communities kept for that community go too (lib/outside-chat-store.ts, its mail id and kept home among
+ * them): the account there is gone, and a round still running for it stops when the address moves (lib/outside-mail.ts).
  */
 export async function leaveThisCommunity(): Promise<void> {
     const node = getNodeApiUrl();
     setNodeApiUrl(null);
     if (node) {
+        const outside = clearOutsideChatsAt(node);
         try {
             const { clearToolRecordsFor } = await import('../tools/store');
             await clearToolRecordsFor(node);
         } catch { /* best effort */ }
+        await outside;
     }
     await clearHomeCache('cleared');
 }
@@ -211,10 +218,16 @@ export function webLastCommunityLine(hasWords: boolean): string {
           'keep their own copy.';
 }
 
-/** Under {@link webLastCommunityLine}: a copy at BeanPool's key vault, which only the phone app makes, stays. */
+/**
+ * Under {@link webLastCommunityLine}: a copy at BeanPool's key vault, which only the phone app makes, stays. It is removed in
+ * the phone app's "Where your account can be brought back from", whose list asks the vault whatever the community's rule
+ * (apps/native/utils/delete-here.ts VAULT_COPIES_REMOVE_PATH, review of #3369): Account Protection's Disconnect reaches the
+ * vault's copy only at a community whose rule is the vault's. Each step is the phone's own word for it.
+ */
 export const WEB_VAULT_COPY_LINE =
     "If the phone app put a copy of your key in BeanPool's key vault, when you linked a sign-in there, deleting here " +
-    "doesn't remove it. Remove it in the phone app first: Settings → Account Protection → Disconnect.";
+    "doesn't remove it. Remove it in the phone app first: Settings → Account Protection → Where your account can be " +
+    'brought back from → Remove.';
 
 /** The node did not delete the account: nothing in this browser changed. */
 export function webDeleteFailedLine(reason: string): string {

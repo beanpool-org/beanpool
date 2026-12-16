@@ -2,6 +2,7 @@ import { render, screen } from '@testing-library/react';
 import { describe, expect, it } from 'vitest';
 import { MarketplaceCard } from './MarketplaceCard';
 import type { MarketplacePost } from '../lib/marketplace';
+import { GRID_ROW, GRID_SCRIM_PILL, GRID_TEXT, GRID_TITLE, gridChip, gridTile } from './market-card-shell';
 
 const basePost: MarketplacePost = {
     id: 'post-s5-1',
@@ -9,7 +10,7 @@ const basePost: MarketplacePost = {
     category: 'food',
     title: 'Fresh organic sourdough bread baked daily for the whole neighbourhood',
     description: 'Crispy crust and soft inside.',
-    credits: 10,
+    price_c: 1000,
     priceType: 'fixed',
     authorPublicKey: 'a'.repeat(64),
     authorCallsign: 'Alice',
@@ -92,18 +93,23 @@ describe('MarketplaceCard S5 design requirements', () => {
         expect(screen.queryByText('No description provided.')).toBeNull();
     });
 
-    it('Daily Pulse grid card keeps its look with description and DAILY PULSE button', () => {
-        const pulsePost = {
+    // The Daily Pulse is gone (Marty, 15 Nov 2026): a post whose author is named "Daily Pulse" is drawn as any listing is, with
+    // its type chip, its price, who and row 4, and no Pulse pill, border or tile.
+    it('a post by an author named "Daily Pulse" is an ordinary tile: type chip, price, who and row 4, no Pulse pill', () => {
+        const named = {
             ...basePost,
             authorCallsign: 'Daily Pulse',
             id: 'daily-pulse',
             title: 'Daily Pulse 27 Oct',
             description: 'Today in the community',
         } as unknown as MarketplacePost;
-        render(<MarketplaceCard post={pulsePost} viewMode="grid" />);
+        const { getByTestId } = render(<MarketplaceCard post={named} viewMode="grid" />);
 
-        expect(screen.getByText('DAILY PULSE')).toBeInTheDocument();
-        expect(screen.getByText('Today in the community')).toBeInTheDocument();
+        expect(screen.queryByText('🗞️ DAILY PULSE')).toBeNull();
+        expect(screen.getByText('OFFER')).toBeInTheDocument();
+        expect(getByTestId('grid-row-4')).toBeInTheDocument();
+        expect(getByTestId('listing-grid-tile').className).toBe(`${gridTile()} cursor-pointer transition-shadow duration-300 hover:shadow-md`);
+        expect(screen.queryByText('Today in the community')).toBeNull();
     });
 
     it('title clamps to two lines in grid mode', () => {
@@ -112,11 +118,13 @@ describe('MarketplaceCard S5 design requirements', () => {
         expect(titleEl.className).toContain('line-clamp-2');
     });
 
-    it('list thumb is 80 px (w-20 h-20)', () => {
+    // W2 of the style box (DESIGN-card-style-box-fable.md §1.1): the list photo is 80 wide and the card's full height, at
+    // least 80 (flush under the card's left corners, no longer an 80 x 80 square inset in padding).
+    it('list thumb is 80 px wide, at least 80 tall, and stretched to the card (w-20 min-h-20 self-stretch)', () => {
         const { container } = render(<MarketplaceCard post={basePost} viewMode="list" />);
-        // The thumbnail container in list mode
-        const thumbContainer = container.querySelector('.w-20.h-20');
+        const thumbContainer = container.querySelector('.w-20.min-h-20.self-stretch');
         expect(thumbContainer).not.toBeNull();
+        expect(container.querySelector('.w-20.h-20')).toBeNull();
     });
 
     it('grid card picture wrapper has 4:3 aspect ratio (aspect-[4/3]) and crop anchored to top third (market-card-43)', () => {
@@ -142,4 +150,66 @@ describe('MarketplaceCard S5 design requirements', () => {
         const badgeRow = container.querySelector('[data-testid="grid-badge-row"]');
         expect(badgeRow?.textContent).not.toContain('RECURRING');
     });
+});
+
+// G2 (DESIGN-market-grid-sizes-fable.md §2.2): the grid tile is a lattice cell. The tile fills its cell; under the photo a
+// fixed block of four rows: the title (two), who, and row 4, one line: how far, then at most one chip by deal › paused ›
+// group lock › RECURRING. 📌 PINNED is on the photo's foot, with the status chip and the price. jsdom does no layout: the
+// heights themselves are measured in e2e/market-grid-shots.mjs.
+describe('MarketplaceCard grid tile on the lattice (G2)', () => {
+    const tile = (el: HTMLElement) => el.querySelector('[data-testid="listing-grid-tile"]') as HTMLElement;
+
+    it('fills its cell, and its text block is the fixed four-row block', () => {
+        const { container, getByTestId } = render(<MarketplaceCard post={basePost} viewMode="grid" distanceKm={2.4} />);
+        expect(tile(container).className.startsWith(gridTile())).toBe(true);
+        expect(tile(container).className).toMatch(/(^|\s)h-full(\s|$)/);
+        const block = getByTestId('grid-text-block');
+        expect(block.className).toBe(GRID_TEXT);
+        const rows = Array.from(block.children) as HTMLElement[];
+        // Rows 1-2 the title (two reserved), row 3 who, row 4 the one line.
+        expect(rows).toHaveLength(3);
+        expect(rows[0].tagName).toBe('H3');
+        expect(rows[0].className.startsWith(GRID_TITLE)).toBe(true);
+        expect(rows[1].className).toBe(GRID_ROW);
+        expect(rows[2].className).toBe(GRID_ROW);
+        expect(rows[2].getAttribute('data-testid')).toBe('grid-row-4');
+        expect(rows[2].textContent).toBe('📍2.4 km');
+    });
+
+    it('row 4 holds how far and at most ONE chip, by deal › paused › group lock › RECURRING', () => {
+        const row4 = (props: Partial<React.ComponentProps<typeof MarketplaceCard>>, extra: Record<string, unknown> = {}) => {
+            const { getByTestId, unmount } = render(<MarketplaceCard post={{ ...basePost, ...extra } as MarketplacePost} viewMode="grid" distanceKm={3} {...props} />);
+            const row = getByTestId('grid-row-4');
+            const out = { text: row.textContent, chips: Array.from(row.children).length - 1, last: row.lastElementChild as HTMLElement };
+            unmount();
+            return out;
+        };
+        const everything = { repeatable: true, status: 'paused', audienceScope: 'group', targetGroupName: 'Gardeners' };
+        const deal = row4({ dealChip: 'in-trust' }, everything);
+        expect(deal.text).toBe('📍3.0 km🤝 IN TRUST');
+        expect(deal.chips).toBe(1);
+        expect(deal.last.getAttribute('data-testid')).toBe('card-deal-chip');
+        expect(deal.last.className).toBe(gridChip('ok'));
+        expect(row4({}, everything).text).toBe('📍3.0 km⏸ PAUSED');
+        expect(row4({}, { ...everything, status: 'active' }).text).toBe('📍3.0 km🔒 Only Gardeners can see this');
+        const recurring = row4({}, { repeatable: true });
+        expect(recurring.text).toBe('📍3.0 km↻ RECURRING');
+        expect(recurring.last.className).toBe(gridChip('quiet'));
+        // Nothing to say: the row is there, blank, so the block keeps its four rows.
+        expect(row4({ distanceKm: null }).text).toBe('');
+    });
+
+    it('📌 PINNED is a scrim pill on the photo\'s foot, after the status chip, before the price; not under the photo', () => {
+        const pinned = {
+            ...basePost, pinnedAt: new Date().toISOString(), pinnedUntil: new Date(Date.now() + 86_400_000).toISOString(),
+        } as unknown as MarketplacePost;
+        const { getByTestId } = render(<MarketplaceCard post={pinned} viewMode="grid" isOwnPost />);
+        const foot = getByTestId('grid-badge-row');
+        const chipEl = getByTestId('card-pinned-chip');
+        expect(chipEl.parentElement).toBe(foot);
+        expect(chipEl.className).toBe(GRID_SCRIM_PILL);
+        expect(Array.from(foot.children).map(c => c.textContent)).toEqual(['👤 YOU', '📌 PINNED', '10']);
+        expect(getByTestId('grid-text-block').textContent).not.toContain('PINNED');
+    });
+
 });

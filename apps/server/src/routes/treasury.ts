@@ -34,15 +34,19 @@ import {
 import { changeEnterpriseFace, EnterpriseFaceRefusal, shopfrontOf } from '../engine/enterprise-shopfront.js';
 import { memberShop, newListingCategory, shopOf, visitorShop } from '../engine/shops.js';
 import { getChatMute } from '../engine/chat-mutes.js';
+import { enterpriseThreadReadRefusal } from '../engine/enterprise-thread.js';
 import { dealQuantityFromBody } from '../engine/post-fields.js';
 import { LISTING_COPY_CODE } from '../engine/escrow.js';
+import { moneyRequestOf } from '../engine/money-requests.js';
+import { takeUpAndRelease } from './take-up-and-release.js';
 import { pledgesReturnedAt as pledgesReturnedAtFor } from '../engine/unfunded-pledges.js';
-import { db, pledgeToProject, getCrowdfundProject, mayCancelProject, isOperatorSwitchedOff, OPERATOR_SWITCHED_OFF_CREATE_ERROR, PROJECT_FUNDED_NO_PLEDGES_ERROR, PROJECT_DEADLINE_PASSED_ERROR, WHOLE_CENTS_ERROR } from '../db/db.js';
+import { db, pledgeToProject, getCrowdfundProject, mayCancelProject, isOperatorSwitchedOff, OPERATOR_SWITCHED_OFF_CREATE_ERROR, PROJECT_FUNDED_NO_PLEDGES_ERROR, PROJECT_DEADLINE_PASSED_ERROR, PLEDGE_NOT_ACTIVE_ERROR } from '../db/db.js';
 import { getLinkByTreasury, listFederationLinks } from '../federation-link.js';
 import { commissionAllowanceFor } from '../federation-commission.js';
-import { blockCrossNodeSettlement } from '../federation-settlement.js';
+import { blockCrossNodeSettlement, creditRefusalFields } from '../federation-settlement.js';
 import { createEventFromBody, eventTimeAnswer } from './event-post.js';
 import type { EventTimeOut } from '../engine/posts.js';
+import type { OfferOpened } from '../engine/credit-unlock-tell.js';
 import { stripImageValue } from '../storage/image-metadata.js';
 import { photoValueRefusal, routePhotoValueRefusal, routePhotosRefusal, photoRefusalText, AVATAR_FORMAT_ERROR } from '../engine/avatar.js';
 import { assertMayStorePhotoBytes, incomingPhotoBytes } from '../engine/photo-upload-budget.js';
@@ -50,12 +54,14 @@ import { assertNotMuted } from '../engine/auto-moderation.js';
 import { assertMayAddPhotos } from '../engine/probation.js';
 import { respondProfileRefusal, respondIfMuted, isNote, respondIfNoteTooLong } from './profile-feature-gate.js';
 import { respondShopRefusal } from './shop-refusal.js';
+import { respondItemRefusal } from './item-refusal.js';
 import { enterprisePostLimit, assertMayStartEnterprise } from '../engine/writer-bounds.js';
 import { assertEnterpriseText } from '../engine/enterprise-text.js';
 import { chatRateLimit } from '../chat-rate-limit.js';
 import type { RouteDeps } from './types.js';
-import { avatarUrlOf, isPastDeadline, isSyntheticAccount, isWholeCents, replaceLoneSurrogates, word } from '@beanpool/core';
+import { avatarUrlOf, isPastDeadline, isSyntheticAccount, replaceLoneSurrogates, word } from '@beanpool/core';
 import { isServerFault, memberErrorText, SERVER_FAULT_TEXT } from './member-error-text.js';
+import { AMOUNT_C_REQUIRED, AMOUNT_C_REQUIRED_TEXT, carriesOldMoneyKey, optionalHundredthsOf, requirePositiveHundredths } from '../money-body.js';
 import { readProjectDeadline } from './project-deadline.js';
 import { getThresholds } from '../config/local-config.js';
 import { answerPotPaused } from '../engine/audit.js';
@@ -68,8 +74,8 @@ import { answerPotPaused } from '../engine/audit.js';
 export function pledgeDispatchKind(treasury: string, body: { type?: unknown; memo?: unknown } | null | undefined): 'backing' | 'crowdfund' {
     if (body?.type === 'backing') return 'backing';
     if (body?.memo !== undefined) return 'crowdfund';
-    const ent = db.prepare('SELECT goal_amount FROM members WHERE public_key=? AND is_treasury=1').get(treasury) as { goal_amount: number | null } | undefined;
-    return ent && ent.goal_amount != null ? 'crowdfund' : 'backing';
+    const ent = db.prepare('SELECT goal_amount_c FROM members WHERE public_key=? AND is_treasury=1').get(treasury) as { goal_amount_c: number | null } | undefined;
+    return ent && ent.goal_amount_c != null ? 'crowdfund' : 'backing';
 }
 
 /**
@@ -77,10 +83,19 @@ export function pledgeDispatchKind(treasury: string, body: { type?: unknown; mem
  * alone: getKeeperRequests rows, which the lead keeper and admins read, carry canBackPledge instead (#1612 review), with
  * the pledge itself as keeperRequestForReader gives it.
  */
-function ownPendingRequest(treasury: string, actor: string): (KeeperJoinRequest & { availableToBack: number }) | null {
+function ownPendingRequest(treasury: string, actor: string): (KeeperJoinRequest & { availableToBack_c: number }) | null {
     const mine = getKeeperRequests(treasury, 'pending').find(r => r.memberPubkey === actor);
-    return mine ? { ...mine, availableToBack: getAvailableBacking(actor) } : null;
+    return mine ? { ...mine, availableToBack_c: getAvailableBacking(actor) } : null;
 }
+
+/** An enterprise's take-up of a member's Offer (POST /api/treasury/:treasury/take-up): the route its request ids are kept under. */
+export const TAKE_UP_ROUTE = 'POST /api/treasury/:treasury/take-up';
+/** A take-up of anything but an Offer priced for each one, refused before the engine is called. */
+export const TAKE_UP_EACH_ONLY_CODE = 'take_up_each_only';
+/** A retry of a take-up whose deal its seller has since cancelled: nothing more moves on that request id. */
+export const TAKE_UP_CANCELLED_CODE = 'take_up_cancelled';
+/** The words when a take-up's Beans are held and its release did not happen (it can be released from the enterprise's deals). */
+const TAKE_UP_HELD_TEXT = word('The Beans are held for this sale, but it isn’t released yet. A keeper can release it from the enterprise’s deals.');
 
 export function createTreasuryRoutes(deps: RouteDeps): Router {
     const router = new Router();
@@ -204,7 +219,7 @@ export function createTreasuryRoutes(deps: RouteDeps): Router {
         // and thread reads stay reachable by direct link for every member.
         const viewer = ctx.state?.actor as string | undefined;
         const rows = (db.prepare(
-            `SELECT public_key, callsign, avatar_ref, earned_credit, legacy_credit_floor, earned_surplus, working_capital_ceiling, purpose, goal_amount, deadline_at, lifecycle, status, paused, paused_at, paused_by, paused_floor_snapshot, wind_up_initiated_at, wind_up_initiated_by, wind_up_finalised_at, lat, lng, location_auth_signer, auth_signer, location_updated_at FROM members WHERE ${whereClause} ORDER BY callsign COLLATE NOCASE`
+            `SELECT public_key, callsign, avatar_ref, earned_credit_c, earned_surplus_c, working_capital_ceiling_c, purpose, goal_amount_c, deadline_at, lifecycle, status, paused, paused_at, paused_by, paused_floor_snapshot_c, wind_up_initiated_at, wind_up_initiated_by, wind_up_finalised_at, lat, lng, location_auth_signer, auth_signer, location_updated_at FROM members WHERE ${whereClause} ORDER BY callsign COLLATE NOCASE`
         ).all() as any[]).filter(r =>
             !(r.status === 'suspended' || r.status === 'disabled' || r.status === 'rejected')
             || adminSignIn
@@ -229,9 +244,9 @@ export function createTreasuryRoutes(deps: RouteDeps): Router {
                     pauseDaysRemaining = Math.max(0, Math.ceil((expiresTime - Date.now()) / (24 * 60 * 60 * 1000)));
                     pauseExpiringSoon = pauseDaysRemaining <= 14;
                     pauseWarning = pauseDaysRemaining === 0
-                        ? 'Pause credit floor snapshot has expired'
+                        ? 'The credit line held for the pause has ended'
                         : pauseDaysRemaining <= 14
-                            ? `Pause credit floor snapshot expires in ${pauseDaysRemaining} day${pauseDaysRemaining === 1 ? '' : 's'}`
+                            ? `The credit line held for the pause ends in ${pauseDaysRemaining} day${pauseDaysRemaining === 1 ? '' : 's'}`
                             : null;
                 }
 
@@ -249,10 +264,10 @@ export function createTreasuryRoutes(deps: RouteDeps): Router {
                 // detail read returns.
                 const link = linksByTreasury.get(r.public_key);
                 let currentAmount: number | null = null;
-                if (r.goal_amount != null) {
-                    const pRow = db.prepare("SELECT current_amount FROM projects WHERE id = ?").get(r.public_key) as any;
-                    const escBal = (db.prepare("SELECT balance FROM accounts WHERE public_key = ?").get(`escrow_${r.public_key}`) as any)?.balance || 0;
-                    currentAmount = Math.max(Number(pRow?.current_amount || 0), Number(escBal));
+                if (r.goal_amount_c != null) {
+                    const pRow = db.prepare("SELECT current_amount_c FROM projects WHERE id = ?").get(r.public_key) as any;
+                    const escBal = (db.prepare("SELECT balance_c FROM accounts WHERE public_key = ?").get(`escrow_${r.public_key}`) as any)?.balance_c || 0;
+                    currentAmount = Math.max(Number(pRow?.current_amount_c || 0), Number(escBal));
                 }
                 return {
                     publicKey: r.public_key, name: r.callsign,
@@ -260,24 +275,22 @@ export function createTreasuryRoutes(deps: RouteDeps): Router {
                     avatar: avatarUrlOf(r.public_key, r.avatar_ref),
                     // The photo's URL, as `avatar` (#1478): both apps read `avatar` first and this only where it is empty.
                     avatarUrl: avatarUrlOf(r.public_key, r.avatar_ref),
-                    balance: b.balance, creditLine: b.earnedCredit, floor: b.floor, usableFloor: b.usableFloor,
-                    allowance: floorInfo.allowance,
-                    derivedAllowance: floorInfo.derivedAllowance,
-                    legacyFloor: floorInfo.legacyFloor,
-                    legacyCreditFloor: floorInfo.legacyFloor,
+                    balance_c: b.balance_c, creditLine_c: b.earnedCredit_c, floor_c: b.floor_c, usableFloor_c: b.usableFloor_c,
+                    allowance_c: floorInfo.allowance,
+                    derivedAllowance_c: floorInfo.derivedAllowance,
                     liveOffers: b.liveOffers,
-                    earnedSurplus: r.earned_surplus ?? 0,
-                    workingCapitalCeiling: r.working_capital_ceiling ?? null,
+                    earnedSurplus_c: r.earned_surplus_c ?? 0,
+                    workingCapitalCeiling_c: r.working_capital_ceiling_c ?? null,
                     purpose: r.purpose ?? null,
-                    goalAmount: r.goal_amount != null ? Number(r.goal_amount) : null,
-                    currentAmount,
+                    goalAmount_c: r.goal_amount_c != null ? Number(r.goal_amount_c) : null,
+                    currentAmount_c: currentAmount,
                     deadlineAt: r.deadline_at ?? null,
                     lifecycle: r.lifecycle ?? 'ongoing',
                     status: r.status ?? 'active',
                     paused: !!r.paused,
                     pausedAt: r.paused_at ?? null,
                     pausedBy: r.paused_by ?? null,
-                    pausedFloorSnapshot: r.paused_floor_snapshot != null ? Number(r.paused_floor_snapshot) : null,
+                    pausedFloorSnapshot_c: r.paused_floor_snapshot_c != null ? Number(r.paused_floor_snapshot_c) : null,
                     pauseExpiresAt,
                     pauseDaysRemaining,
                     pauseExpiringSoon,
@@ -355,7 +368,7 @@ export function createTreasuryRoutes(deps: RouteDeps): Router {
 
     const getTreasuryHandler = async (ctx: any) => {
         const { treasury } = ctx.params;
-        const m = db.prepare("SELECT callsign, avatar_ref, (SELECT photo FROM member_photos mp WHERE mp.public_key = members.public_key) AS avatar_url, bio, joined_at, earned_surplus, working_capital_ceiling, purpose, goal_amount, deadline_at, lifecycle, status, paused, paused_at, paused_by, paused_floor_snapshot, wind_up_initiated_at, wind_up_initiated_by, wind_up_finalised_at, lat, lng, location_auth_signer, auth_signer, location_updated_at FROM members WHERE public_key=? AND is_treasury=1 AND status NOT IN ('pruned', 'deleted')").get(treasury) as any;
+        const m = db.prepare("SELECT callsign, avatar_ref, (SELECT photo FROM member_photos mp WHERE mp.public_key = members.public_key) AS avatar_url, bio, joined_at, earned_surplus_c, working_capital_ceiling_c, purpose, goal_amount_c, deadline_at, lifecycle, status, paused, paused_at, paused_by, paused_floor_snapshot_c, wind_up_initiated_at, wind_up_initiated_by, wind_up_finalised_at, lat, lng, location_auth_signer, auth_signer, location_updated_at FROM members WHERE public_key=? AND is_treasury=1 AND status NOT IN ('pruned', 'deleted')").get(treasury) as any;
         if (!m) { ctx.status = 404; ctx.body = { error: word('Not a treasury') }; return; }
         const b = getBalance(treasury);
         const floorInfo = getEnterpriseFloor(treasury);
@@ -370,9 +383,9 @@ export function createTreasuryRoutes(deps: RouteDeps): Router {
             pauseDaysRemaining = Math.max(0, Math.ceil((expiresTime - Date.now()) / (24 * 60 * 60 * 1000)));
             pauseExpiringSoon = pauseDaysRemaining <= 14;
             pauseWarning = pauseDaysRemaining === 0
-                ? 'Pause credit floor snapshot has expired'
+                ? 'The credit line held for the pause has ended'
                 : pauseDaysRemaining <= 14
-                    ? `Pause credit floor snapshot expires in ${pauseDaysRemaining} day${pauseDaysRemaining === 1 ? '' : 's'}`
+                    ? `The credit line held for the pause ends in ${pauseDaysRemaining} day${pauseDaysRemaining === 1 ? '' : 's'}`
                     : null;
         }
 
@@ -388,7 +401,7 @@ export function createTreasuryRoutes(deps: RouteDeps): Router {
         const readerMayReadListings = !deps.enforceReadAuth || (!!ctx.state?.actor && passesReadGate(ctx.state.actor));
         const posts = readerMayReadListings ? db.prepare(
             // Never a post hidden by reports (G3): that is for its author and the moderators, in the listing.
-            "SELECT id, type, category, title, description, credits, price_type, status, repeatable, created_at FROM posts WHERE author_pubkey=? AND status IN ('active','pending') AND type != 'event' AND hidden_by_reports_at IS NULL ORDER BY created_at DESC"
+            "SELECT id, type, category, title, description, price_c, price_type, status, repeatable, created_at FROM posts WHERE author_pubkey=? AND status IN ('active','pending') AND type NOT IN ('event', 'knowledge') AND hidden_by_reports_at IS NULL ORDER BY created_at DESC"
         ).all(treasury) as any[] : [];
         // Gate pending bids, active deals, and worker wage details so only verified operators of this treasury receive sensitive operational data
         const actor = ctx.state?.actor;
@@ -405,9 +418,9 @@ export function createTreasuryRoutes(deps: RouteDeps): Router {
         // The amounts in and out are everyone's to see; a line's memo is the words of the trade behind it, which only its
         // two people read (ledgerForReader): the keepers, and the member who wrote it or was paid.
         const flow = (db.prepare(
-            'SELECT from_pubkey, to_pubkey, amount, memo, timestamp FROM transactions WHERE from_pubkey=? OR to_pubkey=? ORDER BY timestamp DESC LIMIT 20'
+            'SELECT from_pubkey, to_pubkey, amount_c, memo, timestamp FROM transactions WHERE from_pubkey=? OR to_pubkey=? ORDER BY timestamp DESC LIMIT 20'
         ).all(treasury, treasury) as any[]).map(f => ({
-            amount: f.amount,
+            amount_c: f.amount_c,
             memo: isOperator || (!!actor && (f.from_pubkey === actor || f.to_pubkey === actor)) ? f.memo : '',
             timestamp: f.timestamp, incoming: f.to_pubkey === treasury,
         }));
@@ -415,9 +428,9 @@ export function createTreasuryRoutes(deps: RouteDeps): Router {
         // PR #775 review: Sensitive worker wage history (keeper_pubkey, transaction_id, historical payouts)
         // must not leak to unauthenticated / non-operator clients. Public view only sees pending claims without worker identifiers.
         const deferredClaims = isOperator ? (db.prepare(
-            "SELECT id, keeper_pubkey, post_id, transaction_id, amount, status, created_at, paid_at FROM deferred_wage_claims WHERE enterprise_pubkey=? ORDER BY created_at ASC LIMIT 50"
+            "SELECT id, keeper_pubkey, post_id, transaction_id, amount_c, status, created_at, paid_at FROM deferred_wage_claims WHERE enterprise_pubkey=? ORDER BY created_at ASC LIMIT 50"
         ).all(treasury) as any[]) : (db.prepare(
-            "SELECT id, amount, status, created_at FROM deferred_wage_claims WHERE enterprise_pubkey=? AND status='pending' ORDER BY created_at ASC LIMIT 50"
+            "SELECT id, amount_c, status, created_at FROM deferred_wage_claims WHERE enterprise_pubkey=? AND status='pending' ORDER BY created_at ASC LIMIT 50"
         ).all(treasury) as any[]);
 
         // Each deal's other party's photo as its URL, never the photo (#1478): up to 50 rows of each kind. `peer_avatar`
@@ -426,7 +439,7 @@ export function createTreasuryRoutes(deps: RouteDeps): Router {
             ...r, peer_avatar: avatarUrlOf(r.buyer_pubkey === treasury ? r.seller_pubkey : r.buyer_pubkey, peer_avatar_ref),
         }));
         const pendingBids = isOperator ? withPeerAvatars(db.prepare(`
-            SELECT t.id, t.post_id, t.buyer_pubkey, t.seller_pubkey, t.credits, t.hours, t.status, t.created_at,
+            SELECT t.id, t.post_id, t.buyer_pubkey, t.seller_pubkey, t.amount_c, t.hours, t.status, t.created_at,
                    p.title as post_title, p.type as post_type, p.price_type,
                    m.callsign as peer_callsign, NULL as peer_avatar, m.avatar_ref as peer_avatar_ref
             FROM marketplace_transactions t
@@ -437,7 +450,7 @@ export function createTreasuryRoutes(deps: RouteDeps): Router {
             LIMIT 50
         `).all(treasury, treasury, treasury) as any[]) : [];
         const activeDeals = isOperator ? withPeerAvatars(db.prepare(`
-            SELECT t.id, t.post_id, t.buyer_pubkey, t.seller_pubkey, t.credits, t.hours, t.status, t.created_at,
+            SELECT t.id, t.post_id, t.buyer_pubkey, t.seller_pubkey, t.amount_c, t.hours, t.status, t.created_at,
                    p.title as post_title, p.type as post_type, p.price_type,
                    m.callsign as peer_callsign, NULL as peer_avatar, m.avatar_ref as peer_avatar_ref,
                    CASE WHEN t.buyer_pubkey = ? THEN 'pay' ELSE 'fulfill' END as action_required
@@ -451,10 +464,10 @@ export function createTreasuryRoutes(deps: RouteDeps): Router {
         let currentAmount: number | null = null;
         // When the node gave the backers their Beans back, its goal not reached a week after its end date: the page says so.
         let pledgesReturnedAt: string | null = null;
-        if (m.goal_amount != null) {
-            const pRow = db.prepare("SELECT current_amount FROM projects WHERE id = ?").get(treasury) as any;
-            const escBal = (db.prepare("SELECT balance FROM accounts WHERE public_key = ?").get(`escrow_${treasury}`) as any)?.balance || 0;
-            currentAmount = Math.max(Number(pRow?.current_amount || 0), Number(escBal));
+        if (m.goal_amount_c != null) {
+            const pRow = db.prepare("SELECT current_amount_c FROM projects WHERE id = ?").get(treasury) as any;
+            const escBal = (db.prepare("SELECT balance_c FROM accounts WHERE public_key = ?").get(`escrow_${treasury}`) as any)?.balance_c || 0;
+            currentAmount = Math.max(Number(pRow?.current_amount_c || 0), Number(escBal));
             pledgesReturnedAt = pledgesReturnedAtFor(treasury);
         }
 
@@ -463,20 +476,18 @@ export function createTreasuryRoutes(deps: RouteDeps): Router {
             callsign: m.callsign,
             avatar: avatarUrlOf(treasury, m.avatar_ref),
             avatarUrl: m.avatar_url,
-            balance: b.balance, creditLine: b.earnedCredit, floor: b.floor, usableFloor: b.usableFloor,
-            allowance: floorInfo.allowance,
-            derivedAllowance: floorInfo.derivedAllowance,
-            legacyFloor: floorInfo.legacyFloor,
-            legacyCreditFloor: floorInfo.legacyFloor,
+            balance_c: b.balance_c, creditLine_c: b.earnedCredit_c, floor_c: b.floor_c, usableFloor_c: b.usableFloor_c,
+            allowance_c: floorInfo.allowance,
+            derivedAllowance_c: floorInfo.derivedAllowance,
             liveOffers: b.liveOffers, posts, flow, pendingBids, activeDeals,
-            earnedSurplus: m.earned_surplus ?? 0,
-            workingCapitalCeiling: m.working_capital_ceiling ?? null,
+            earnedSurplus_c: m.earned_surplus_c ?? 0,
+            workingCapitalCeiling_c: m.working_capital_ceiling_c ?? null,
             purpose: m.purpose ?? null,
             // Its About, in its keepers' words, and when it started (round 3 §3: "since Sep 2026").
             about: m.bio ?? null,
             since: m.joined_at ?? null,
-            goalAmount: m.goal_amount != null ? Number(m.goal_amount) : null,
-            currentAmount,
+            goalAmount_c: m.goal_amount_c != null ? Number(m.goal_amount_c) : null,
+            currentAmount_c: currentAmount,
             deadlineAt: m.deadline_at ?? null,
             pledgesReturnedAt,
             lifecycle: m.lifecycle ?? 'ongoing',
@@ -484,7 +495,7 @@ export function createTreasuryRoutes(deps: RouteDeps): Router {
             paused: !!m.paused,
             pausedAt: m.paused_at ?? null,
             pausedBy: m.paused_by ?? null,
-            pausedFloorSnapshot: m.paused_floor_snapshot != null ? Number(m.paused_floor_snapshot) : null,
+            pausedFloorSnapshot_c: m.paused_floor_snapshot_c != null ? Number(m.paused_floor_snapshot_c) : null,
             pauseExpiresAt,
             pauseDaysRemaining,
             pauseExpiringSoon,
@@ -511,7 +522,7 @@ export function createTreasuryRoutes(deps: RouteDeps): Router {
             // from this alone, never from the keepers list, which can't say who is an admin or whether a keeper ever left.
             // Never on one that has wound up: its projects row still reads ACTIVE, and no app offered a cancel there before.
             mayCancel: actor && m.lifecycle === 'bounded' && m.status !== 'completed' ? mayCancelProject(treasury, actor) : false,
-            availableToBack: actor ? getAvailableBacking(actor, treasury) : null,
+            availableToBack_c: actor ? getAvailableBacking(actor, treasury) : null,
             keeperRequests: actor && isLeadOrSoleKeeperOrAdmin(treasury, actor)
                 ? getKeeperRequests(treasury, 'pending').map(r => keeperRequestForReader(r, backingReader))
                 : [],
@@ -570,19 +581,16 @@ export function createTreasuryRoutes(deps: RouteDeps): Router {
         const memberStatus = getActingMember(actor) ? statusOf(actor) : undefined;
         if (memberStatus !== 'active') {
             ctx.status = 403;
-            ctx.body = { error: word('Only active community members can pledge.') };
+            ctx.body = { error: PLEDGE_NOT_ACTIVE_ERROR };
             return;
         }
         if (blockCrossNodeSettlement(ctx, actor)) return;
 
         const body = (ctx as any).requestBody || {};
-        const { amount, memo } = body;
-        const parsedAmount = Number(amount);
-        if (!Number.isFinite(parsedAmount) || parsedAmount <= 0) {
-            ctx.status = 400;
-            ctx.body = { error: word('A positive amount is required') };
-            return;
-        }
+        const { memo } = body;
+        // Whole hundredths above 0 (money-body.ts).
+        const parsedAmount = requirePositiveHundredths(ctx, body);
+        if (parsedAmount === null) return;
         // A note with a pledge is words the keepers read: a muted member (G3) pledges without one.
         if (respondIfNoteTooLong(ctx, memo)) return;
         if (isNote(memo) && respondIfMuted(ctx, actor)) return;
@@ -623,7 +631,14 @@ export function createTreasuryRoutes(deps: RouteDeps): Router {
         if (respondIfMuted(ctx, actor)) return;
 
         const body = (ctx as any).requestBody || {};
-        const { name, title, avatar, photos, workingCapitalCeiling, purpose, description, lifecycle, goalAmount, deadlineAt, lat, lng } = body;
+        const { name, title, avatar, photos, purpose, description, lifecycle, deadlineAt, lat, lng } = body;
+        // Money in the body is whole hundredths, `*_c` (money-body.ts): a goal or a ceiling of anything else is refused.
+        // The old names (`goalAmount`, `workingCapitalCeiling`) are refused too, never read as "no goal" or "no ceiling".
+        const goalIn = optionalHundredthsOf(body, 'goalAmount_c');
+        const ceilingIn = optionalHundredthsOf(body, 'workingCapitalCeiling_c');
+        if (!goalIn.ok || !ceilingIn.ok || carriesOldMoneyKey(body, ['goalAmount', 'workingCapitalCeiling'])) { ctx.status = 400; ctx.body = { error: AMOUNT_C_REQUIRED_TEXT, code: AMOUNT_C_REQUIRED }; return; }
+        const goalAmount = goalIn.value;
+        const workingCapitalCeiling = ceilingIn.value;
         const enterpriseName = replaceLoneSurrogates(String(name || title || '').trim());
         if (!enterpriseName || enterpriseName.length < 2) {
             ctx.status = 400;
@@ -688,7 +703,7 @@ export function createTreasuryRoutes(deps: RouteDeps): Router {
         }
         const parsedDeadline = deadline.deadline;
         const parsedLifecycle = (lifecycle === 'bounded' || goalAmount != null || parsedDeadline) ? 'bounded' : 'ongoing';
-        const parsedGoal = goalAmount != null ? Number(goalAmount) : null;
+        const parsedGoal = goalAmount != null ? goalAmount : null;
         const parsedLat = lat != null && lat !== '' ? Number(lat) : null;
         const parsedLng = lng != null && lng !== '' ? Number(lng) : null;
         // Every profile that has enterprises: 3 started a day and 20 still running per member (W-main). After the checks
@@ -702,7 +717,7 @@ export function createTreasuryRoutes(deps: RouteDeps): Router {
                 0, // Member-created enterprises must start with 0 credit line (Rule 1)
                 {
                     systemCreated: !photoUrl,
-                    workingCapitalCeiling: workingCapitalCeiling != null ? Number(workingCapitalCeiling) : null,
+                    workingCapitalCeiling: workingCapitalCeiling != null ? workingCapitalCeiling : null,
                     purpose: enterprisePurpose,
                     lifecycle: parsedLifecycle,
                     goalAmount: parsedGoal,
@@ -717,7 +732,7 @@ export function createTreasuryRoutes(deps: RouteDeps): Router {
             if (parsedLifecycle === 'bounded') {
                 try {
                     db.prepare(`
-                        INSERT OR IGNORE INTO projects (id, creator_pubkey, title, description, photos, goal_amount, deadline_at, status, migrated_at, enterprise_pubkey, created_at, updated_at)
+                        INSERT OR IGNORE INTO projects (id, creator_pubkey, title, description, photos, goal_amount_c, deadline_at, status, migrated_at, enterprise_pubkey, created_at, updated_at)
                         VALUES (?, ?, ?, ?, ?, ?, ?, 'ACTIVE', strftime('%Y-%m-%dT%H:%M:%fZ','now'), ?, strftime('%Y-%m-%dT%H:%M:%fZ','now'), strftime('%Y-%m-%dT%H:%M:%fZ','now'))
                     `).run(
                         res.publicKey,
@@ -738,7 +753,7 @@ export function createTreasuryRoutes(deps: RouteDeps): Router {
                 name: enterpriseName,
                 purpose: enterprisePurpose,
                 lifecycle: parsedLifecycle,
-                goalAmount: parsedGoal,
+                goalAmount_c: parsedGoal,
                 deadlineAt: parsedDeadline,
             };
         } catch (e: any) {
@@ -761,8 +776,12 @@ export function createTreasuryRoutes(deps: RouteDeps): Router {
 
     router.post('/api/local/admin/treasury', async (ctx) => {
         if (!(await checkAdminAuth(ctx))) return;
-        const { name, avatar, creditLine, workingCapitalCeiling, purpose } = (ctx as any).requestBody || {};
+        const adminBody = (ctx as any).requestBody || {};
+        const { name, avatar, purpose } = adminBody;
         if (!name || !avatar) { ctx.status = 400; ctx.body = { error: 'name and avatar are required' }; return; }
+        const lineIn = optionalHundredthsOf(adminBody, 'creditLine_c');
+        const ceilingIn = optionalHundredthsOf(adminBody, 'workingCapitalCeiling_c');
+        if (!lineIn.ok || !ceilingIn.ok || carriesOldMoneyKey(adminBody, ['creditLine', 'workingCapitalCeiling'])) { ctx.status = 400; ctx.body = { error: AMOUNT_C_REQUIRED_TEXT, code: AMOUNT_C_REQUIRED }; return; }
         // G9a-3: the enterprise routes hand its photo out as stored (avatarUrl), so the photo rule, as above (#2082: own only).
         const avatarRefusal = routePhotoValueRefusal(String(avatar));
         if (avatarRefusal) { ctx.status = 400; ctx.body = { error: photoRefusalText(avatarRefusal, AVATAR_FORMAT_ERROR) }; return; }
@@ -772,9 +791,9 @@ export function createTreasuryRoutes(deps: RouteDeps): Router {
                 ...createTreasury(
                     String(name),
                     String(avatar),
-                    Number(creditLine) || 0,
+                    lineIn.value ?? 0,
                     {
-                        workingCapitalCeiling: workingCapitalCeiling !== undefined && workingCapitalCeiling !== null ? Number(workingCapitalCeiling) : null,
+                        workingCapitalCeiling: ceilingIn.value ?? null,
                         purpose: purpose ? String(purpose) : undefined,
                     }
                 ),
@@ -789,16 +808,15 @@ export function createTreasuryRoutes(deps: RouteDeps): Router {
         if (!(await checkAdminAuth(ctx))) return;
         const { treasury } = ctx.params;
         if (!isTreasury(treasury)) { ctx.status = 404; ctx.body = { error: 'Not a treasury' }; return; }
-        const { ceiling } = (ctx as any).requestBody || {};
-        const parsedCeiling = ceiling === null || ceiling === undefined || ceiling === '' ? null : Number(ceiling);
-        if (parsedCeiling !== null && (!Number.isFinite(parsedCeiling) || parsedCeiling < 0)) {
-            ctx.status = 400;
-            ctx.body = { error: 'Ceiling must be a non-negative finite number or null' };
-            return;
-        }
-        db.prepare('UPDATE members SET working_capital_ceiling = ? WHERE public_key = ?').run(parsedCeiling, treasury);
+        // Whole hundredths, 0 or more, or null for none (money-body.ts). The old `ceiling` (Beans) is refused: read as absent
+        // it would clear the ceiling.
+        const ceilingBody = (ctx as any).requestBody || {};
+        const ceilingIn = optionalHundredthsOf(ceilingBody, 'ceiling_c');
+        if (!ceilingIn.ok || carriesOldMoneyKey(ceilingBody, ['ceiling'])) { ctx.status = 400; ctx.body = { error: AMOUNT_C_REQUIRED_TEXT, code: AMOUNT_C_REQUIRED }; return; }
+        const parsedCeiling = ceilingIn.value ?? null;
+        db.prepare('UPDATE members SET working_capital_ceiling_c = ? WHERE public_key = ?').run(parsedCeiling, treasury);
         sweepEnterpriseCeiling(treasury);
-        ctx.body = { success: true, workingCapitalCeiling: parsedCeiling };
+        ctx.body = { success: true, workingCapitalCeiling_c: parsedCeiling };
     });
 
     // Master switch per member: may they steward anything at all. Retained for the fleet manager,
@@ -856,6 +874,9 @@ export function createTreasuryRoutes(deps: RouteDeps): Router {
         const { treasury } = ctx.params;
         if (!isTreasury(treasury)) { ctx.status = 404; ctx.body = { error: 'Not a treasury' }; return; }
         const b = (ctx as any).requestBody || {};
+        // The price is whole hundredths, `price_c` (money-body.ts): a body with the old `credits` is an app from before them,
+        // refused as the member route refuses it, never listed at 0 (Free).
+        if ('credits' in b) { ctx.status = 400; ctx.body = { error: AMOUNT_C_REQUIRED_TEXT, code: AMOUNT_C_REQUIRED }; return; }
         if (!b.title || !b.category) { ctx.status = 400; ctx.body = { error: 'title and category are required' }; return; }
         if (!Array.isArray(b.photos) || b.photos.length === 0) { ctx.status = 400; ctx.body = { error: word('Add a photo first') }; return; }
         if (Array.isArray(b.photos)) {
@@ -863,7 +884,7 @@ export function createTreasuryRoutes(deps: RouteDeps): Router {
             if (refusal) { ctx.status = 400; ctx.body = { error: photoRefusalText(refusal, 'Each photo must be a JPEG, PNG or WebP image') }; return; }
         }
         try {
-            const post = createPost('offer', String(b.category), String(b.title), String(b.description || ''), Number(b.credits) || 0, b.priceType || 'fixed', treasury, b.lat !== undefined ? Number(b.lat) : undefined, b.lng !== undefined ? Number(b.lng) : undefined, b.photos, b.repeatable !== false, undefined, undefined, { tags: b.tags, freeTags: b.freeTags });
+            const post = createPost('offer', String(b.category), String(b.title), String(b.description || ''), b.price_c ?? 0, b.priceType || 'fixed', treasury, b.lat !== undefined ? Number(b.lat) : undefined, b.lng !== undefined ? Number(b.lng) : undefined, b.photos, b.repeatable !== false, undefined, undefined, { tags: b.tags, freeTags: b.freeTags, photoFocus: b.photoFocus });
             if (!post) { ctx.status = 400; ctx.body = { error: 'Failed to create offer' }; return; }
             ctx.body = { success: true, post };
         } catch (e: any) { ctx.status = 400; ctx.body = { error: memberErrorText(e, SERVER_FAULT_TEXT) }; }
@@ -874,6 +895,9 @@ export function createTreasuryRoutes(deps: RouteDeps): Router {
         const { treasury } = ctx.params;
         if (!isTreasury(treasury)) { ctx.status = 404; ctx.body = { error: 'Not a treasury' }; return; }
         const b = (ctx as any).requestBody || {};
+        // The price is whole hundredths, `price_c` (money-body.ts): a body with the old `credits` is an app from before them,
+        // refused as the member route refuses it, never listed at 0 (Free).
+        if ('credits' in b) { ctx.status = 400; ctx.body = { error: AMOUNT_C_REQUIRED_TEXT, code: AMOUNT_C_REQUIRED }; return; }
         if (!b.title || !b.category) { ctx.status = 400; ctx.body = { error: 'title and category are required' }; return; }
         if (!Array.isArray(b.photos) || b.photos.length === 0) { ctx.status = 400; ctx.body = { error: word('Add a photo first') }; return; }
         if (Array.isArray(b.photos)) {
@@ -881,7 +905,7 @@ export function createTreasuryRoutes(deps: RouteDeps): Router {
             if (refusal) { ctx.status = 400; ctx.body = { error: photoRefusalText(refusal, 'Each photo must be a JPEG, PNG or WebP image') }; return; }
         }
         try {
-            const post = createPost('need', String(b.category), String(b.title), String(b.description || ''), Number(b.credits) || 0, b.priceType || 'fixed', treasury, b.lat !== undefined ? Number(b.lat) : undefined, b.lng !== undefined ? Number(b.lng) : undefined, b.photos, !!b.repeatable, undefined, undefined, { tags: b.tags, freeTags: b.freeTags });
+            const post = createPost('need', String(b.category), String(b.title), String(b.description || ''), b.price_c ?? 0, b.priceType || 'fixed', treasury, b.lat !== undefined ? Number(b.lat) : undefined, b.lng !== undefined ? Number(b.lng) : undefined, b.photos, !!b.repeatable, undefined, undefined, { tags: b.tags, freeTags: b.freeTags, photoFocus: b.photoFocus });
             if (!post) { ctx.status = 400; ctx.body = { error: 'Failed — the treasury needs a live Offer first (offer covenant)' }; return; }
             ctx.body = { success: true, post };
         } catch (e: any) { ctx.status = 400; ctx.body = { error: memberErrorText(e, SERVER_FAULT_TEXT) }; }
@@ -894,6 +918,9 @@ export function createTreasuryRoutes(deps: RouteDeps): Router {
         const actor = requireOperator(ctx, treasury);
         if (!actor) return;
         const b = (ctx as any).requestBody || {};
+        // The price is whole hundredths, `price_c` (money-body.ts): a body with the old `credits` is an app from before them,
+        // refused as the member route refuses it, never listed at 0 (Free).
+        if ('credits' in b) { ctx.status = 400; ctx.body = { error: AMOUNT_C_REQUIRED_TEXT, code: AMOUNT_C_REQUIRED }; return; }
         // An Offer put in its shop with no category of its own starts in the shop's (engine/shops.ts newListingCategory).
         const category = b.category || newListingCategory(b.shopId);
         if (!b.title || !category) { ctx.status = 400; ctx.body = { error: 'title and category are required' }; return; }
@@ -915,13 +942,20 @@ export function createTreasuryRoutes(deps: RouteDeps): Router {
             // engine once every refusal of the post itself has passed (a wound-up enterprise, say).
             const limit = enterprisePostLimit(treasury, actor);
             // `shopId`: the enterprise's own shop, raw: the engine refuses any other (engine/shops.ts assertShopForPost).
-            const post = createPost('offer', String(category), String(b.title), String(b.description || ''), Number(b.credits) || 0, b.priceType || 'fixed', treasury, b.lat !== undefined ? Number(b.lat) : undefined, b.lng !== undefined ? Number(b.lng) : undefined, b.photos, b.repeatable !== false, undefined, undefined, { createdBy: actor, beforeWrite: limit.beforeWrite, shopId: b.shopId, tags: b.tags, freeTags: b.freeTags });
+            // `unitsLeft` and `lot`: a price for each one, how many and a price for all of them, raw, as the member's own route
+            // passes them: the engine holds them to the same rules (engine/per-item.ts itemColumnsOnCreate) and makes an Offer
+            // priced `each` never Repeatable, whatever `repeatable` says (the count takes its place).
+            // A keeper's Offer for their enterprise opens that keeper's own gift (D2): `giftOpened` in their answer.
+            const opened: OfferOpened = { notices: [] };
+            const post = createPost('offer', String(category), String(b.title), String(b.description || ''), b.price_c ?? 0, b.priceType || 'fixed', treasury, b.lat !== undefined ? Number(b.lat) : undefined, b.lng !== undefined ? Number(b.lng) : undefined, b.photos, b.repeatable !== false, undefined, undefined, { createdBy: actor, beforeWrite: limit.beforeWrite, shopId: b.shopId, unitsLeft: b.unitsLeft, lot: b.lot, tags: b.tags, freeTags: b.freeTags, photoFocus: b.photoFocus, opened });
             if (!post) { ctx.status = 400; ctx.body = { error: word('Failed to create offer') }; return; }
             limit.stored(post.id);
-            ctx.body = { success: true, post };
+            ctx.body = { success: true, post, ...(opened.giftOpened ? { giftOpened: opened.giftOpened } : {}) };
         } catch (e: any) {
             if (respondProfileRefusal(ctx, e)) return;
             if (respondShopRefusal(ctx, e)) return;
+            // A count or a price for all refused: its code beside its words, in the member route's own shape (routes/item-refusal.ts).
+            if (respondItemRefusal(ctx, e, word('Failed to create offer'))) return;
             ctx.status = 400; ctx.body = { error: memberErrorText(e, SERVER_FAULT_TEXT) };
         }
     });
@@ -933,6 +967,9 @@ export function createTreasuryRoutes(deps: RouteDeps): Router {
         const actor = requireOperator(ctx, treasury);
         if (!actor) return;
         const b = (ctx as any).requestBody || {};
+        // The price is whole hundredths, `price_c` (money-body.ts): a body with the old `credits` is an app from before them,
+        // refused as the member route refuses it, never listed at 0 (Free).
+        if ('credits' in b) { ctx.status = 400; ctx.body = { error: AMOUNT_C_REQUIRED_TEXT, code: AMOUNT_C_REQUIRED }; return; }
         if (!b.title || !b.category) { ctx.status = 400; ctx.body = { error: 'title and category are required' }; return; }
         if (!Array.isArray(b.photos) || b.photos.length === 0) { ctx.status = 400; ctx.body = { error: word('Add a photo first') }; return; }
         if (Array.isArray(b.photos)) {
@@ -945,13 +982,15 @@ export function createTreasuryRoutes(deps: RouteDeps): Router {
             if (Array.isArray(b.photos)) assertMayAddPhotos(actor, Math.min(b.photos.length, 5));
             const limit = enterprisePostLimit(treasury, actor);
             // A Need never goes in a shop: a `shopId` sent is refused in the engine's words, never dropped.
-            const post = createPost('need', String(b.category), String(b.title), String(b.description || ''), Number(b.credits) || 0, b.priceType || 'fixed', treasury, b.lat !== undefined ? Number(b.lat) : undefined, b.lng !== undefined ? Number(b.lng) : undefined, b.photos, !!b.repeatable, undefined, undefined, { createdBy: actor, beforeWrite: limit.beforeWrite, shopId: b.shopId, tags: b.tags, freeTags: b.freeTags });
+            const post = createPost('need', String(b.category), String(b.title), String(b.description || ''), b.price_c ?? 0, b.priceType || 'fixed', treasury, b.lat !== undefined ? Number(b.lat) : undefined, b.lng !== undefined ? Number(b.lng) : undefined, b.photos, !!b.repeatable, undefined, undefined, { createdBy: actor, beforeWrite: limit.beforeWrite, shopId: b.shopId, tags: b.tags, freeTags: b.freeTags, photoFocus: b.photoFocus });
             if (!post) { ctx.status = 400; ctx.body = { error: word('Failed — the treasury needs a live Offer first (offer covenant)') }; return; }
             limit.stored(post.id);
             ctx.body = { success: true, post };
         } catch (e: any) {
             if (respondProfileRefusal(ctx, e)) return;
             if (respondShopRefusal(ctx, e)) return;
+            // A Need priced for each one: refused `each_offer_only`, as the member's own route answers it.
+            if (respondItemRefusal(ctx, e, word('Failed to create need'))) return;
             ctx.status = 400; ctx.body = { error: memberErrorText(e, SERVER_FAULT_TEXT) };
         }
     });
@@ -966,9 +1005,6 @@ export function createTreasuryRoutes(deps: RouteDeps): Router {
     // The event itself is built by the shared builder, so an enterprise's event and a member's are validated
     // and stored by exactly the same code (routes/event-post.ts). The author is the enterprise; the keeper
     // who did it is recorded as created_by, as the Offer and Need above do.
-    //
-    // No syncPulseMarketplaceGate() call, matching /offer and /need: the gate counts active listings with
-    // `type NOT IN ('poll', 'event')` (daily-pulse.ts), so an event can never move it.
     router.post('/api/treasury/:treasury/event', async (ctx) => {
         const { treasury } = ctx.params;
         const actor = requireOperator(ctx, treasury);
@@ -1009,7 +1045,9 @@ export function createTreasuryRoutes(deps: RouteDeps): Router {
             ctx.body = { success: true, transaction: tx };
         } catch (e: any) {
             ctx.status = e.status || e.statusCode || 400;
-            ctx.body = { error: memberErrorText(e, SERVER_FAULT_TEXT), ...(e?.code === LISTING_COPY_CODE ? { code: LISTING_COPY_CODE } : {}) };
+            // The credit rule's code beside its sentence (the enterprise's own reason, read by its keeper, or the helper's
+            // payer_cant_pay), as at every spending door (federation-settlement.ts creditRefusalFields).
+            ctx.body = { error: memberErrorText(e, SERVER_FAULT_TEXT), ...(e?.code === LISTING_COPY_CODE ? { code: LISTING_COPY_CODE } : {}), ...creditRefusalFields(e) };
         }
     });
 
@@ -1031,6 +1069,43 @@ export function createTreasuryRoutes(deps: RouteDeps): Router {
             ctx.status = e.status || e.statusCode || 400;
             ctx.body = { error: memberErrorText(e, SERVER_FAULT_TEXT) };
         }
+    });
+
+    // Take up a member's Offer priced for each one FOR the enterprise, by one keeper's tap, and release it at once: the
+    // enterprise pays the seller from its own Beans or its credit line (DESIGN-stall-consignment-fable.md §5, slice 1; Marty,
+    // 26 Nov 2026). A stall that sold a member's goods for cash has, in fact, bought them with Beans: buyer the enterprise,
+    // seller the member, one fee. Cash never enters BeanPool, so nothing here speaks of it.
+    //
+    // The body is the accept route's own (routes/marketplace.ts POST /api/marketplace/posts/accept): `hours` how many,
+    // `itemOption` 'each' or 'lot', `expect_c` the total the keeper's screen showed, each passed to the engine unread; and an
+    // optional `requestId` (engine/money-requests.ts). It names no key: the enterprise rides the path and the keeper is the
+    // signer, as the event route above does, so the signature middleware has nothing to pin and keepership is checked here.
+    //
+    // Every refusal is answered before anything is written and outside any ledger transaction. The engine does the rest, and
+    // nothing of it is repeated here: the two-person rule, Rules 5 and 6, the enterprise's room, the count, one open deal,
+    // holiday, paused, wound up, a copy, a loan, its own listing (engine/escrow.ts acceptPost, completePostTransaction).
+    router.post('/api/treasury/:treasury/take-up', async (ctx) => {
+        const { treasury } = ctx.params;
+        const actor = requireOperator(ctx, treasury);
+        if (!actor) return;
+        const raw = (ctx as any).requestBody;
+        const b = raw !== null && typeof raw === 'object' && !Array.isArray(raw) ? raw : {};
+        // A take-up for an enterprise is one sale, never a standing deal: a standing deal never pays the enterprise's keepers
+        // and pays its periods with no further tap (DESIGN-standing-deals-fable §1.5).
+        if ('standing' in b) { ctx.status = 400; ctx.body = { error: word('An enterprise can’t start a standing deal this way.') }; return; }
+        const { postId, hours, itemOption, expect_c, requestId } = b;
+        if (typeof postId !== 'string' || postId === '') { ctx.status = 400; ctx.body = { error: word('Say which Offer to take up (postId, as text).') }; return; }
+        // The flow is one copy with Pay now's (routes/take-up-and-release.ts): the retry first, the listing in the
+        // enterprise's sight, each-priced only, the hold, its id written straight after, then the release.
+        takeUpAndRelease(ctx, {
+            payer: treasury, signer: actor, postId, hours, itemOption, expect_c,
+            requestOf: () => moneyRequestOf(treasury, TAKE_UP_ROUTE, requestId, { postId, hours, itemOption, expect_c }),
+            eachOnly: { error: word('An enterprise can take up only an Offer priced for each one.'), code: TAKE_UP_EACH_ONLY_CODE },
+            cancelled: { error: word('That sale was cancelled, so nothing more was paid.'), code: TAKE_UP_CANCELLED_CODE },
+            heldText: TAKE_UP_HELD_TEXT,
+            refusedText: word('Could not take up this Offer for the enterprise.'),
+            logTag: 'Treasury take-up',
+        });
     });
 
     // Reject a bid on the treasury's Need
@@ -1055,11 +1130,10 @@ export function createTreasuryRoutes(deps: RouteDeps): Router {
         const { treasury } = ctx.params;
         const actor = requireOperator(ctx, treasury);
         if (!actor) return;
-        const amt = Number((ctx as any).requestBody?.amount);
-        if (!amt || amt <= 0) { ctx.status = 400; ctx.body = { error: 'amount must be positive' }; return; }
-        // To the cent, as a member's payment to the Commons is (LED-05).
-        if (!isWholeCents(amt)) { ctx.status = 400; ctx.body = { error: WHOLE_CENTS_ERROR }; return; }
-        if (amt > getBalance(treasury).balance) { ctx.status = 400; ctx.body = { error: word('Cannot sweep more than the treasury holds') }; return; }
+        // Whole hundredths above 0 (money-body.ts), as a member's payment to the Commons is (LED-05).
+        const amt = requirePositiveHundredths(ctx, (ctx as any).requestBody);
+        if (amt === null) return;
+        if (amt > getBalance(treasury).balance_c) { ctx.status = 400; ctx.body = { error: word('Cannot sweep more than the treasury holds') }; return; }
         // moveToCommons, NOT transfer(..., 'COMMONS_POOL', ...) — #126. The latter debited the treasury and
         // then had the Commons credit overwritten by the next persistCommonsBalance() flush, DESTROYING the
         // beans and breaking the node's zero-sum invariant. Measured: 40 in, 40 gone.
@@ -1097,7 +1171,7 @@ export function createTreasuryRoutes(deps: RouteDeps): Router {
             ctx.body = { error: word('That sweep could not be completed — check the treasury still holds that much.') };
             return;
         }
-        ctx.body = { success: true, swept: amt, balance: getBalance(treasury).balance };
+        ctx.body = { success: true, swept_c: amt, balance_c: getBalance(treasury).balance_c };
     });
 
     // ---- Enterprise Season / Lifecycle (docs/the-commons.md §2.2) -----------------------
@@ -1113,7 +1187,7 @@ export function createTreasuryRoutes(deps: RouteDeps): Router {
                 success: true,
                 paused: true,
                 pausedAt: res.pausedAt,
-                pausedFloorSnapshot: res.pausedFloorSnapshot,
+                pausedFloorSnapshot_c: res.pausedFloorSnapshot,
                 alreadyPaused: !!res.alreadyPaused,
             };
         } catch (e: any) {
@@ -1382,11 +1456,10 @@ export function createTreasuryRoutes(deps: RouteDeps): Router {
         const floorInfo = getEnterpriseFloor(treasury);
         ctx.body = {
             pledges: getEnterprisePledgesForReader(treasury, backingReaderOf(actor)),
-            floor: floorInfo.floor,
-            allowance: floorInfo.allowance,
-            derivedAllowance: floorInfo.derivedAllowance,
-            legacyFloor: floorInfo.legacyFloor,
-            availableToBack: actor ? getAvailableBacking(actor, treasury) : null,
+            floor_c: floorInfo.floor,
+            allowance_c: floorInfo.allowance,
+            derivedAllowance_c: floorInfo.derivedAllowance,
+            availableToBack_c: actor ? getAvailableBacking(actor, treasury) : null,
         };
     };
     router.get('/api/treasury/:treasury/pledges', getPledgesHandler);
@@ -1397,24 +1470,19 @@ export function createTreasuryRoutes(deps: RouteDeps): Router {
         const { treasury } = ctx.params;
         const actor = requireOperator(ctx, treasury);
         if (!actor) return;
-        const { amount } = (ctx as any).requestBody || {};
-        const parsedAmount = Number(amount);
-        if (!Number.isFinite(parsedAmount) || parsedAmount <= 0) {
-            ctx.status = 400;
-            ctx.body = { error: 'amount must be a positive number' };
-            return;
-        }
+        // Whole hundredths above 0 (money-body.ts).
+        const parsedAmount = requirePositiveHundredths(ctx, (ctx as any).requestBody);
+        if (parsedAmount === null) return;
         try {
             const pledge = pledgeEnterpriseBacking(treasury, actor, parsedAmount);
             const floorInfo = getEnterpriseFloor(treasury);
             ctx.body = {
                 success: true,
                 pledge,
-                floor: floorInfo.floor,
-                allowance: floorInfo.allowance,
-                derivedAllowance: floorInfo.derivedAllowance,
-                legacyFloor: floorInfo.legacyFloor,
-                availableToBack: getAvailableBacking(actor, treasury),
+                floor_c: floorInfo.floor,
+                allowance_c: floorInfo.allowance,
+                derivedAllowance_c: floorInfo.derivedAllowance,
+                availableToBack_c: getAvailableBacking(actor, treasury),
             };
         } catch (e: any) {
             ctx.status = 400;
@@ -1469,25 +1537,23 @@ export function createTreasuryRoutes(deps: RouteDeps): Router {
             return;
         }
 
-        const { amount } = (ctx as any).requestBody || {};
-        const parsedAmount = (amount !== undefined && amount !== null) ? Number(amount) : undefined;
-        if (parsedAmount !== undefined && (!Number.isFinite(parsedAmount) || parsedAmount <= 0)) {
-            ctx.status = 400;
-            ctx.body = { error: 'amount must be a positive number' };
-            return;
-        }
+        // Optional: whole hundredths above 0, or absent for all of it (money-body.ts). The old `amount` (Beans) is refused:
+        // read as absent it would release the whole pledge.
+        const releaseBody = (ctx as any).requestBody || {};
+        const releaseIn = optionalHundredthsOf(releaseBody, 'amount_c');
+        if (!releaseIn.ok || releaseIn.value === 0 || carriesOldMoneyKey(releaseBody, ['amount'])) { ctx.status = 400; ctx.body = { error: AMOUNT_C_REQUIRED_TEXT, code: AMOUNT_C_REQUIRED }; return; }
+        const parsedAmount = releaseIn.value ?? undefined;
         try {
             const res = releaseEnterpriseBacking(treasury, actor, parsedAmount);
             const floorInfo = getEnterpriseFloor(treasury);
             ctx.body = {
                 success: true,
-                releasedAmount: res.releasedAmount,
-                remainingPledge: res.remainingPledge,
-                floor: floorInfo.floor,
-                allowance: floorInfo.allowance,
-                derivedAllowance: floorInfo.derivedAllowance,
-                legacyFloor: floorInfo.legacyFloor,
-                availableToBack: getAvailableBacking(actor, treasury),
+                releasedAmount_c: res.releasedAmount,
+                remainingPledge_c: res.remainingPledge,
+                floor_c: floorInfo.floor,
+                allowance_c: floorInfo.allowance,
+                derivedAllowance_c: floorInfo.derivedAllowance,
+                availableToBack_c: getAvailableBacking(actor, treasury),
             };
         } catch (e: any) {
             ctx.status = 400;
@@ -1521,8 +1587,11 @@ export function createTreasuryRoutes(deps: RouteDeps): Router {
             ctx.body = { error: word('Your account is not active, so you cannot act for this enterprise.') };
             return;
         }
-        const { pledgedBacking, amount, backing } = (ctx as any).requestBody || {};
-        const pledge = pledgedBacking ?? amount ?? backing ?? 0;
+        // The backing they offer: whole hundredths, 0 or more (money-body.ts); none is 0.
+        const pledgeBody = (ctx as any).requestBody || {};
+        const pledgeIn = optionalHundredthsOf(pledgeBody, 'pledgedBacking_c');
+        if (!pledgeIn.ok || carriesOldMoneyKey(pledgeBody, ['pledgedBacking'])) { ctx.status = 400; ctx.body = { error: AMOUNT_C_REQUIRED_TEXT, code: AMOUNT_C_REQUIRED }; return; }
+        const pledge = pledgeIn.value ?? 0;
         try {
             const req = requestToJoinEnterprise(treasury, actor, pledge);
             ctx.body = { success: true, request: req };
@@ -1793,6 +1862,14 @@ export function createTreasuryRoutes(deps: RouteDeps): Router {
 
     const threadGetHandler = async (ctx: any) => {
         const { treasury } = ctx.params;
+        // Every member of this community reads it, keepers or not, and nobody else, whatever ENFORCE_READ_AUTH says
+        // (#2157): GET /api/messages/:conversationId holds the same rule. Before the 404, as the read gate is.
+        const refusal = enterpriseThreadReadRefusal(ctx.state?.actor as string | undefined);
+        if (refusal) {
+            ctx.status = refusal.status;
+            ctx.body = refusal.code ? { error: refusal.error, code: refusal.code } : { error: refusal.error };
+            return;
+        }
         if (threadHidden(treasury)) {
             ctx.status = 404;
             ctx.body = { error: word('Enterprise not found') };
@@ -1810,7 +1887,7 @@ export function createTreasuryRoutes(deps: RouteDeps): Router {
         const messages = getEnterpriseThreadMessages(treasury, limit, offset);
 
         // The caller's own mute of this thread (groups decision 12), so the phone can show it and offer Unmute on the
-        // next visit. Additive: null for an unsigned read (read auth off) or a thread they never muted.
+        // next visit. Additive: null for a thread they never muted (an unsigned read is refused above).
         const actor = ctx.state?.actor as string | undefined;
         ctx.body = {
             conversation,

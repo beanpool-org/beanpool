@@ -19,9 +19,11 @@
  *   (components/AddCardDialog.tsx) and Arrange on the community card; the version-2
  *   list is saved on the account (`home.layout`) with this browser's copy. Which copy stands, what is asked and every edit
  *   are lib/home-layout.ts, the phone's rules (apps/native/utils/home-cards.ts).
- * - **Arrange** (DESIGN-home-layout-fable.md §3.2): one way to move a card, on the card. Holding a band, "…" → Arrange or
- *   Arrange › folds the cards to their bands and one line, where they stand, with ↑ ↓ on each; every move is saved as it
- *   is made, through `moveCard`, so Done (or Escape) only unfolds them. The DOM is still the member's order.
+ * - **Arrange** (DESIGN-home-arrange-in-place-fable.md §2, slice A1): one way to move a card, on the card. Holding a band,
+ *   "…" → Arrange or Arrange › leaves Home exactly as it is: every drawn card stays full size in its own cell, with ↑ ↓ on
+ *   its band in place of Tune and "…" and its body gone quiet until Done. The cards with nothing to show wait in one strip
+ *   under them, with Remove (components/ArrangeStrip.tsx). Every move is saved as it is made, through `moveCard`, so Done
+ *   (or Escape) only brings the taps back. The DOM is still the member's order.
  * - **A wide screen** (scratch/global-node/DESIGN-home-wide-and-content-fable.md D1, slice W2): the cards stand in as many
  *   320–576 px columns as the page's own width holds, up to three, row first in the saved order; Needs you and the
  *   community card span the row. A phone's width is one column, as before. Auto only: a saved choice of columns is W0's.
@@ -31,19 +33,28 @@
  *   tier-locked, examples always say Example, nothing here blocks the app or waits on the network to draw.
  */
 import { Fragment, useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, type ReactNode } from 'react';
-import {
-    HOME_DECIDE_ROWS_MAX, TIPS_DONT_SHOW, TIPS_DONT_SHOW_LABEL, allTipsSeen, dismissTips, emptyTipsRecord, findGuidePage, localDay, nextTip, readTipsRecord,
-    restartTips, tipNow, tipOnLanding, tipsCaption, tipsFor, tipsNextLabel,
-    type TipsRecord,
-    ARRANGE_WORDS, arrangeMovedLine, homeCardHue, homeCardType, listPhotoUrl, readDecideSettings, readSearchSettings, readToolsSettings,
-    type CardHue,
-    SAVE_SEARCH_NOT_NOW, saveSearchLine, saveSearchState, type HomeSearchSettings,
-    communityAnswersLine, currentLanguage, FIND_COMMUNITY_WORDS, formatCount, formatDate, knockStillAnswerable, t, tn, word,
-    communityShapeSummary, type CommunityShapeFeatures,
-} from '@beanpool/core';
+import { createPortal } from 'react-dom';
+import { focusObjectPosition } from '../lib/photo-focus';
+import { HOME_DECIDE_ROWS_MAX, TIPS_DONT_SHOW, TIPS_DONT_SHOW_LABEL, allTipsSeen, dismissTips, emptyTipsRecord, findGuidePage, localDay, nextTip, readTipsRecord, restartTips, tipNow, tipOnLanding, tipText, tipsCaption, tipsFor, tipsNextLabel, type TipsRecord, ARRANGE_WORDS, arrangeMovedLine, homeCardHue, homeCardType, readDecideSettings, readSearchSettings, readToolsSettings, type CardHue, SAVE_SEARCH_NOT_NOW, saveSearchLine, saveSearchState, type HomeSearchSettings, capitalFirst, communityAnswersLine, currentLanguage, FIND_COMMUNITY_WORDS, formatCount, formatDate, inviteAskNeedsLine, inviteAskNoticeHere, knockStillAnswerable, t, tn, word, communityShapeSummary, type CommunityShapeFeatures, starterSheet, type PricingGuideItem, type StarterRow, formatHundredths } from '@beanpool/core';
 import type { BeanPoolIdentity } from '../lib/identity';
-import { KNOCK_MESSAGES, cancelKnock, cardKnockLines, communityOrigin, forgetKnock, readKnockStatus, rememberedKnocks, type KnockStatusResult, type RememberedKnock } from '../lib/knock';
-import { getHome, getNodeApiUrl, markNoticesSeen, saveHomePreferences, watchPlace } from '../lib/api';
+import { billDoor } from '../lib/bill-door';
+import { KNOCK_MESSAGES, cancelKnock, communityOrigin, forgetKnock, markYesSeen, readKnockStatus, rememberedKnocks, yesMark, yesSeenMarks, type KnockStatusResult, type RememberedKnock } from '../lib/knock';
+import { useKnockStatuses } from '../lib/use-knock-statuses';
+import { YesJoin } from '../components/YesJoin';
+import { TellMeCard } from '../components/TellMeCard';
+import { readWebPushPin, stopTellingMeAtHome, tellMeAtHome } from '../lib/web-push';
+import { holdInView } from '../lib/hold-in-view';
+import { noteYesAnswers } from '../lib/yes-bell';
+import { forgetHandedOver, handedOverHere } from '../lib/handoff';
+import { isPhoneBrowser } from '../lib/global-entry';
+import { getConversations, getHome, getNodeApiUrl, getYourGroups, groupKeysNet, markNoticesSeen, myNodeRoleOnce, saveHomePreferences, watchPlace } from '../lib/api';
+import { groupKeyring } from '../lib/group-chat-keys';
+import { indexedDbGroupLockStore } from '../lib/group-chat-lock-store';
+import { groupIdKey, lockedGroupsOrNull } from '../lib/group-hold';
+import { isKnownDmConversation } from '../lib/dm-guard';
+import { readChatSettings, homeChatPicked, createHomeBellSettle, HOME_BELL_SETTLE_MS } from '@beanpool/core';
+import { LEARN_HOME_WORDS, knowledgeToCheckLine, learnFigureCount, learnHomeLines, forumOn, forumPublicOn } from '@beanpool/core';
+import type { ChatPickRow } from '../components/AddCardDialog';
 import { useCommunityInfo } from '../lib/features';
 import { onConversationRead } from '../lib/conversation-read';
 import { StartCommunityScreen } from '../components/StartCommunityScreen';
@@ -52,19 +63,20 @@ import { AskedCommunity } from '../components/AskedCommunity';
 import { AskToJoin } from '../components/AskToJoin';
 import {
     NOTICES_SEEN_EVENT, beansAmount, beansLines, cardTitle, closesIn, closesWords, communityFacts, communityLine, communityName, dealStatusLine, dealTitleLine,
-    dealsLine, decideLine, distanceText, enterpriseLatestLine, findBody, findListed, findOffersStart, frameOf, groupLastLine, homeEventRepeats, homeEventWhen, homeEventWhere, isHomeCardId,
-    joinedLine, monthSummaryLine, nearbyLine, notAnsweringLine, probationSentence, pulseByLine, searchCardFor, shownFrame, shownLayout, skyOf,
-    starredFirst, stepLines, tierWords, toggleInterest, usePhoneAppCardDue, SKY_NO_PLACE_LINE,
-    type HomeAnswer, type HomeCardId, type HomeCards, type HomeMarketItem, type NeedsItem, type StepLine,
+    askedFacts, dealsLine, decideLine, distanceText, enterpriseLatestLine, findBody, findListed, findOffersStart, frameOf, groupLastLine, homeEventRepeats, homeEventWhen, homeEventWhere, isHomeCardId,
+    joinedLine, monthSummaryLine, nearbyLine, notAnsweringLine, probationSentence, promiseLine, pulseByLine, searchCardFor, shownFrame, shownLayout, skyOf,
+    pinnedFirst, starredFirst, stepLines, tierWords, toggleInterest, tourOverFor, usePhoneAppCardDue, wayBackOf, SKY_NO_PLACE_LINE, WELCOME_ALONE, GIFT_ROW,
+    CHAT_CARD_WORDS, chatCardFor, chatLineText, chatLinesShown, type ChatOpeners,
+    type HomeAnswer, type HomeCardId, type HomeCards, type HomeMarketItem, type HomeNeedItem, type NeedsItem, type StepLine,
     type HomeFind,
 } from '../lib/home-cards';
 import {
-    FEWER_CARDS_LINE, FIXED_FIRST, FIXED_LAST, HOME_COLUMN_GAP, HOME_COLUMN_MAX, HOME_HINT_LINE, HOME_PACK_ROW_HEIGHT, NOT_ON_ACCOUNT_LINE, SEARCH_OFFLINE_LINE, addCard, addedLine, arrangeCards, askPinned, canMoveCard, moveCardTo, reorderAmong,
-    canRemoveCard, cardLabelName, cardLine, cardName, cardOnNode, cardRowName, columnsFor, gridWidth, searchEmptyLine, searchFirstLine, cardOrder, cardsToAsk, changeCardSettings, fewerCardsNews, layoutV1Of,
-    listOf, moveCard, ownMarkedSave, packHome, pickLayout, pickerGroups, pinnedCards, readLayout, rememberMarkSent, removeCard, removedLine,
-    resetLayout, sameList, settleHeights, type FrameAnswer, type HomeCardInstance, type HomeLayoutV2, type MarkSent, type PackHeight, type PackableCard,
+    FIXED_FIRST, FIXED_LAST, HOME_COLUMN_GAP, HOME_COLUMN_MAX, HOME_HINT_LINE, HOME_PACK_ROW_HEIGHT, SEARCH_OFFLINE_LINE, addCard, addedLine, arrangeCards, askPinned, canMoveCard, moveCardTo, reorderIds,
+    canRemoveCard, cardLabelName, cardName, cardOnNode, columnsFor, gridWidth, searchEmptyLine, searchFirstLine, cardOrder, cardsToAsk, changeCardSettings,
+    listOf, moveCard, packHome, pickLayout, pickerGroups, placeLifted, pinnedCards, readLayout, removeCard, removedLine, LEARN_OPENS, isArrivingCard, keepCard,
+    resetLayout, undoResetLayout, RESET_DONE_LINE, sameList, settleHeights, dismissSafety, dismissWelcomeFrom, dismissGift, type FrameAnswer, type HomeCardInstance, type HomeLayoutV2, type PackHeight, type PackableCard,
 } from '../lib/home-layout';
-import { useArrangeDrag } from '../lib/arrange-drag';
+import { useArrangeDrag, type HeldPress } from '../lib/arrange-drag';
 import { homeCacheKey, readCachedHome, writeCachedHome } from '../lib/home-cache';
 import { markHomeInflight, recordHomeAnswer } from '../lib/home-store';
 import { settleInterests, shareInterests } from '../lib/home-interests';
@@ -78,24 +90,49 @@ import { resolveImageUrl } from '../lib/avatar';
 import { resolvePulseThumbnailUrl } from '../lib/pulse';
 import { getBundledGuide, loadBundledGuide } from '../lib/guide';
 import type { Guide } from '@beanpool/core';
-import { copyPriceLine, eventCopyOf } from '@beanpool/core';
+import { ASKED_PUSH_WORDS, askedPushOn, copyPriceLine, eventCopyOf, freePriceWords, notifyInterestsPromise, shapeFeaturesOf } from '@beanpool/core';
+import { perItemCard, perItemLines } from '@beanpool/core';
+// The chips a member can star here: core's one list, as the node names it (features.interestIds, #3408).
+import { interestsShown as interestChipsFor } from '@beanpool/core';
+import { BeansText } from '../components/BeansText';
 import { ShopHomeBody } from '../components/shop/ShopHomeBody';
 import type { ShopHomeCard } from '../lib/shop';
 import { standingFromRefusal } from '../lib/standing-refusal';
+import { isNodeTooOldError } from '../lib/node-version-gate';
 import {
-    START_CARD_WORDS, endTourLayout, resumeStep, startCardButton, tourChips, tourRecord, tourSteps, type TourProgress,
+    endTourLayout, resumeStep, startCardButton, tourRecord, tourSteps, type TourProgress,
 } from '@beanpool/core';
+import { defaultHomeLayout, firstStepsCount, firstStepsLeft, readerMayInvite, welcomeDrawn, welcomeFacts, welcomeShape, welcomeTileLines, WELCOME_TILE_WORDS } from '@beanpool/core';
+import { COMMUNITY_WELCOME_DISMISSED_KEY, communityWelcomeAgainLine, communityWelcomeCard, communityWelcomeWords } from '@beanpool/core';
+import { CommunityWelcomeAgain, HomeWelcomeRow, type CommunityWelcomeProps } from '../components/HomeWelcome';
+import { HomeGiftCard, ideaDraft, useIdeasGuide } from '../components/GiftCard';
+import { noteGiftContext, offerThatOpened, peekGiftThanked, showGiftMoment, takeGiftThanked } from '../lib/gift-moment';
+import { GIFT_THANKED_KEY, giftCard, giftFactsOf, giftIdeasSheet } from '@beanpool/core';
 import {
-    keepPendingTourRecord, lendTourHome, offerTour, pendingTourRecord, readProgress, startTour, takePendingEnd, takeTourAgain, useTour,
+    keepPendingTourRecord, lendTourHome, offerTour, pendingTourRecord, readProgress, startTour, takePendingEnd, takeTourAgain, tourRecordRefused, useTour,
 } from '../lib/tour-store';
-import { MARKETPLACE_CATEGORIES, MARKETPLACE_CATEGORIES_BY_ID } from '../lib/marketplace';
+import { MARKETPLACE_CATEGORIES_BY_ID } from '../lib/marketplace';
 import { CategoryTile } from '../components/CategoryTile';
+import { ListPhoto } from '../components/ListPhoto';
 import { EXAMPLE_LISTINGS, EXAMPLE_WORDS, exampleLabel } from '../lib/example-listings';
 import { VISITOR_WORDS } from '../lib/visitor-lobby';
-import { CardMenu, HomeCard, HomeLine, HomeMore, PackedBlock, packedHeight, useCardContainer } from '../components/HomeCard';
+import { ForumVisitorHome } from '../components/forum/ForumVisitorHome';
+import { LINK_WORDS } from '../components/forum/ForumLinks';
+import { FORUM_VISITOR_WORDS, notifyJoinWords } from '@beanpool/core';
+import { NotifyAsk } from '../components/NotifyAsk';
+import { useNotifyBrowser, useNotifyLine } from '../components/NotifyLine';
+import { useNotifyOnce } from '../lib/use-web-push-member';
+import { notifyPrompterHere } from '../lib/web-push';
+import { ArrangeControls, CardBody, CardMenu, HomeCard, HomeLine, HomeMore, PackedBlock, liftedStyle, packedHeight, useCardContainer, type ArrangeBand } from '../components/HomeCard';
+import { LearnHomeBody } from '../components/LearnHomeBody';
+import { ArrangeStrip, type StripRow } from '../components/ArrangeStrip';
 import { AddCardDialog, CardSettingsDialog } from '../components/AddCardDialog';
+import { StarterOffersDialog } from '../components/StarterOffersDialog';
+import { type ComposerDraft } from '../tools/builder';
+import { readPricingGuide } from '../lib/starter-offers';
 import { CommunityShapeModal } from '../components/CommunityShapeModal';
 import { OneWayBackCard } from '../components/OneWayBack';
+import { keepWordsOnAccount, resendWordsKept } from '../lib/words-kept';
 import { UsePhoneAppCard, isUsePhoneAppDismissed } from '../components/UsePhoneAppCard';
 import { ToolHomeCard } from '../tools/home-card';
 import { YourToolsCard } from '../tools/your-tools-card';
@@ -105,11 +142,17 @@ import {
     FIND_TOWN_SEARCH_WORDS, NOT_HERE_TYPE_YOUR_TOWN, PLACE_CIRCLE_WORDS, PLACE_WATCH_LIMIT_CODE, TYPE_YOUR_TOWN, circleDemandLine, circleWaitingLine, placeWatchLimitLine, type AddressResult, type AddressSearchWords,
 } from '@beanpool/core';
 
-/** A doorbell's re-read waits this long, so a burst of changes is one read (§5.2). */
-export const HOME_DOORBELL_DEBOUNCE_MS = 3_000;
+/**
+ * A doorbell about the member themself is re-read this long after the last one, so a burst of changes is one read (§5.2).
+ * One that reached every tab near a listing at once waits this tab's own random 3 to 15 s instead (@beanpool/core
+ * createHomeBellSettle), so a hundred tabs do not ask in the same second.
+ */
+export const HOME_DOORBELL_DEBOUNCE_MS = HOME_BELL_SETTLE_MS;
 
 /** Find your community's town links ("or type your town", "change", "Cancel"): the link and accent roles, light and dark. */
 /** The find card's buttons, as its Share my area. */
+/** A Home tile's crop with no focus: the Market grid's (core market-card-shell.ts photo.grid), 50% across, 33% down. */
+const HOME_TILE_CROP = { objectPosition: '50% 33%' } as const;
 const FIND_ACTION = 'w-full min-h-[44px] px-4 rounded-xl border border-nature-300 dark:border-nature-700 bg-transparent text-sm font-bold text-nature-900 dark:text-white cursor-pointer break-words focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500';
 /** "Tell me when one starts here", in the phone's words where it has them (FindCommunityBody); t(WATCH_WORDS.…) where shown. */
 export const WATCH_WORDS = {
@@ -117,7 +160,7 @@ export const WATCH_WORDS = {
     joinFirst: word('Join first: being told is kept for a member. Join is at the top of this page.'),
     needsPlace: word('Share your area or type your town first, so we know where "here" is.'),
 } as const;
-const TOWN_LINK = 'min-h-[44px] px-1 border-0 bg-transparent text-sm font-semibold underline text-link cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent';
+const TOWN_LINK = 'min-h-[44px] px-1 border-0 bg-transparent text-sm font-semibold underline text-link cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-bp-accent-fill';
 const HOME_CARD_IN_STYLE = '@keyframes home-card-in { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }';
 /** The safety poll while the tab is in front (§5.2: the 120 s the header runs on the phone). */
 export const HOME_SAFETY_POLL_MS = 120_000;
@@ -132,15 +175,12 @@ const HOME_WORDS = {
     offline: word("Couldn't reach your community; showing what we had."),
     failed: word("Couldn't reach your community. Your other tabs still work."),
     signedOut: word('You signed out of this browser in another tab. Reload this page to carry on.'),
-    notOnNode: word("This community's server doesn't have Home yet. The Market and the other tabs work as before."),
     tipsDone: word('That was the last tip. Add a card brings them back.'),
 };
 export const HOME_OFFLINE = HOME_WORDS.offline;
 export const HOME_FAILED = HOME_WORDS.failed;
 /** The member signed out in another tab: this page shows and keeps nothing of theirs any more. */
 export const HOME_SIGNED_OUT = HOME_WORDS.signedOut;
-/** A community's server older than Home (a web app pointed at another server in Settings): the tabs work as before. */
-export const HOME_NOT_ON_NODE = HOME_WORDS.notOnNode;
 /** Said politely once a card is hidden: where it went, and how it comes back. */
 /** Said politely when Done on the last tip takes the Tips card away. */
 export const TIPS_DONE_WORDS = HOME_WORDS.tipsDone;
@@ -149,9 +189,9 @@ export const TIPS_DONE_WORDS = HOME_WORDS.tipsDone;
  * where Home draws them.
  */
 const LIB_LINES = {
-    skyNoPlace: SKY_NO_PLACE_LINE, fewerCards: FEWER_CARDS_LINE, hint: HOME_HINT_LINE, searchOffline: SEARCH_OFFLINE_LINE,
-    typeYourTown: TYPE_YOUR_TOWN, notHereTypeYourTown: NOT_HERE_TYPE_YOUR_TOWN, startCard: START_CARD_WORDS,
-    tipsDontShow: TIPS_DONT_SHOW, tipsDontShowLabel: TIPS_DONT_SHOW_LABEL, saveSearchNotNow: SAVE_SEARCH_NOT_NOW, notOnAccount: NOT_ON_ACCOUNT_LINE,
+    skyNoPlace: SKY_NO_PLACE_LINE, hint: HOME_HINT_LINE, resetDone: RESET_DONE_LINE, searchOffline: SEARCH_OFFLINE_LINE,
+    typeYourTown: TYPE_YOUR_TOWN, notHereTypeYourTown: NOT_HERE_TYPE_YOUR_TOWN,
+    tipsDontShow: TIPS_DONT_SHOW, tipsDontShowLabel: TIPS_DONT_SHOW_LABEL, saveSearchNotNow: SAVE_SEARCH_NOT_NOW,
 } as const;
 /** Core's FIND_TOWN_SEARCH_WORDS as the town search draws them, in the member's language (made where drawn). */
 const findTownWords = (): AddressSearchWords => ({
@@ -163,14 +203,11 @@ const findTownWords = (): AddressSearchWords => ({
     pickLabel: FIND_TOWN_SEARCH_WORDS.pickLabel,
 });
 
+/** A request the community has said yes to (the card says so in the polite region above the waiting cards). */
+const yesOf = (st: KnockStatusResult | null | undefined): boolean => !!st?.ok && st.value.status === 'approved';
+
 const revealKey = (pk: string) => `beanpool_home_revealed_${pk}`;
 const hintKey = (pk: string) => `beanpool_home_hint_closed_${pk}`;
-const fewerKey = (pk: string) => `beanpool_home_fewer_seen_${pk}`;
-/** A raw account layout's date (an empty version-1 one's too): the mark an edit made on the newcomer's list carries. */
-const rawDate = (raw: unknown): string => {
-    const at = raw && typeof raw === 'object' ? (raw as { updatedAt?: unknown }).updatedAt : undefined;
-    return typeof at === 'string' && at.length <= 40 ? at : '';
-};
 /** The Tips card's record (@beanpool/core home-tips.ts), per account in this browser, never on the account. */
 export const tipsKey = (pk: string) => `beanpool_home_tips_${pk}`;
 
@@ -200,21 +237,27 @@ function reducedMotion(): boolean {
 
 /** A card that spans the grid's row: Needs you at the top, the community card at the bottom, and the notes under the first card. */
 const FULL_ROW: React.CSSProperties = { gridColumn: '1 / -1' };
-/** Needs you and the community card are full rows of the grid; every other card is one cell (D1, D3). */
-const spansRow = (type: string) => type === FIXED_FIRST || type === FIXED_LAST;
-/** The two one-time notes, when they stand in the grid, packed as full rows of it. */
-const NOTE_FEWER = 'note-fewer';
+/**
+ * Needs you and the community card are full rows of the grid; so is the welcome's row (BeanPool's tile and the community's
+ * welcome, DESIGN-onboarding-home-landing-fable.md §5: "the tile takes a whole row of the packed grid"); every other card
+ * is one cell (D1, D3). Credit someone gave the member stands under the welcome as a whole row too: the web's wide card,
+ * Marty's whole sentence and the five ideas in one line of chips (DESIGN-credit-unlock-offer-fable.md §2.5, the mockup's web card).
+ */
+const spansRow = (type: string) => type === FIXED_FIRST || type === FIXED_LAST || type === 'start' || type === WELCOME_ALONE || type === GIFT_ROW;
+/** The one-time hint, when it stands in the grid, packed as a full row of it. */
 const NOTE_HINT = 'note-hint';
-/** Arrange's + Add a card tile, packed as one card is. */
+/** Arrange's + Add a card tile, packed as a full row under the strip. */
 const ARRANGE_ADD = 'arrange-add';
+/** Arrange's strip of the cards with nothing to show now: a full row, packed after every drawn card. */
+const ARRANGE_STRIP = 'arrange-strip';
 /** The room left under Arrange's bar when a card or a control is brought into view. */
 const ARRANGE_CLEAR_PX = 8;
 /** Which packed child a child of the grid is, by the testids the page gives them; an element that is none has no id. */
 function packIdOf(el: Element): string | null {
     const testId = el.getAttribute('data-testid') ?? '';
-    if (testId === 'home-fewer') return NOTE_FEWER;
     if (testId === 'home-hint') return NOTE_HINT;
     if (testId === 'home-arrange-tile') return ARRANGE_ADD;
+    if (testId === 'home-arrange-strip') return ARRANGE_STRIP;
     return testId.startsWith('home-card-') ? testId.slice('home-card-'.length) : null;
 }
 
@@ -278,11 +321,8 @@ const coarse = (n: number) => Math.round(n * 10) / 10;
  * as it always has, a fraction's too ("1,234.5"); every other language writes the digits alone with its own decimal sign
  * (formatCount: "1.500" reads as 1.5 in pt and es).
  */
-function priceWords(credits: number): string {
-    const r = Math.round(credits * 100) / 100;
-    const [whole, fraction] = String(r).split('.');
-    const n = currentLanguage() === 'en' && fraction !== undefined ? `${formatCount(Number(whole))}.${fraction}` : formatCount(r);
-    return tn(r, '{n} Beans', '{n} Beans', { n });
+function priceWords(price_c: number): string {
+    return tn(price_c / 100, '{n} Beans', '{n} Beans', { n: formatHundredths(price_c) });
 }
 
 export interface HomeVisitor {
@@ -302,6 +342,11 @@ interface Props {
      * 'marketplace' and 'map' only.
      */
     onNavigate: (tab: string, contextId?: string, txId?: string) => void;
+    /**
+     * The composer, opened with an Offer filled in (App's `openComposerFromTool`, the tools' door): a row of "What could you
+     * offer?". Nothing is posted until the member taps Post. Without it the dialog's rows open the blank composer.
+     */
+    onComposer?: (draft: ComposerDraft) => void;
     /** The safety card's "See my 12 words". */
     onSeeWords?: () => void;
     /**
@@ -311,6 +356,12 @@ interface Props {
     askedCommunity?: string | null;
     /** Its ✕: the Find card as usual. */
     onAskedCommunitySeen?: () => void;
+    /**
+     * A click on the notice of a community this member asked from here (global yes Y2, lib/knock-landing.ts): its address.
+     * Home brings that community's row on the Find card into view, its Join in focus when it said yes; then `onKnockRowSeen`.
+     */
+    knockRow?: string | null;
+    onKnockRowSeen?: () => void;
     /**
      * The Market's "Save this search to Home" (Marty, 7 Oct): once Home knows the member's list, the saved search's dialog
      * opens with it filled in (Add to Home its last button), or Home says why not; then `onSaveSearchTaken`.
@@ -333,6 +384,7 @@ function MarketListingItem({
     beansOn,
     isVisitor,
     wide,
+    picture = false,
     onNavigate,
     nextImageLoading,
 }: {
@@ -341,28 +393,79 @@ function MarketListingItem({
     beansOn: boolean;
     isVisitor: boolean;
     wide: boolean;
+    /** The Market card's picture tile (slice S8): at every width, the photo at 4:3. A saved search's card keeps `wide`. */
+    picture?: boolean;
     onNavigate: (page: string, id?: string) => void;
     nextImageLoading: () => 'eager' | 'lazy';
 }) {
-    // Its own photo, else its enterprise's banner (Pictures S6). A banner that will not load gives way to the tile, never
-    // an empty box (review of #2565, finding 8); the URL that failed is kept, so a new one is tried.
-    const [failedBanner, setFailedBanner] = useState<string | null>(null);
-    const banner = item.bannerUrl && item.bannerUrl !== failedBanner ? item.bannerUrl : null;
-    const photo = resolveImageUrl(item.photoUrl || banner);
-    const onPictureError = item.photoUrl ? undefined : () => setFailedBanner(item.bannerUrl ?? null);
+    // Its own photo, else its enterprise's banner (Pictures S6). A picture that will not load steps down to the photo's own
+    // URL, then the tile, never an empty box (review of #2565, finding 8; components/ListPhoto.tsx).
+    const photo = resolveImageUrl(item.photoUrl || item.bannerUrl);
     const cat = MARKETPLACE_CATEGORIES_BY_ID.get(item.category);
     const copy = eventCopyOf(item);
+    // An Offer priced for each one (core per-item.ts, DESIGN-per-item-price-fable.md §2.1): "300 Beans each" where the price stands, and
+    // how many are left (with the price for all of them while it is on offer) on a line under it. Never for a copy or where Beans are off.
+    const each = !copy && beansOn ? perItemCard(item) : null;
     const price = copy ? copyPriceLine(copy)
         : !beansOn ? (isVisitor ? t(VISITOR_WORDS.noBeansTerms) : null)
-        : typeof item.credits === 'number' ? (item.credits > 0 ? priceWords(item.credits) : t('Free', undefined, 'price')) : null;
+        : typeof item.price_c === 'number' ? (freePriceWords(item.price_c, item.type) ?? (each ? perItemLines.each(item.price_c) : priceWords(item.price_c))) : null;
+    const eachLine = each ? <span data-testid="home-each-line" className="block text-xs text-text-secondary"><BeansText text={each.line} px={11} /></span> : null;
     const km = distanceText(item.distanceKm);
     const kind = item.type === 'need' ? 'NEED' : 'OFFER';
     const label = [
         kind === 'NEED' ? t('Need', undefined, 'listing type') : t('Offer', undefined, 'listing type'),
         item.title,
-        price,
+        each ? each.label : price,
         km ? t('{km} away', { km }) : null,
     ].filter(Boolean).join(', ');
+
+    if (picture) {
+        // "New in the Market" as picture tiles (DESIGN-onboarding-home-landing-fable.md §4.1 item 5, §4.4, slice S8), as the
+        // phone draws them (components/home/MarketTiles.tsx): the photo at 4:3 with OFFER or NEED on its corner, the title in
+        // two lines, the price in the brand's ink. No photo, or one that will not load: the category's tile, never a broken
+        // picture. The whole tile is one button that opens the listing (small-cards-open-the-item).
+        return (
+            <button
+                type="button"
+                onClick={() => onNavigate('marketplace', item.id)}
+                aria-label={label}
+                data-testid={testId}
+                data-tile="picture"
+                className="w-full min-w-0 p-0 pb-1 text-left bg-transparent border-0 hover:bg-bg-hover rounded-xl cursor-pointer flex flex-col focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-bp-accent-fill"
+            >
+                {/* The Market grid's own frame (core market-card-shell.ts photo.grid): 4:3, cropped towards the top third. The slot is
+                    the chip's container (index.css .home-tile-photo), so OFFER/NEED is sized to the photo it sits on. */}
+                <div data-testid="home-photo-slot" className="home-tile-photo relative w-full aspect-[4/3] rounded-xl overflow-hidden shrink-0 bg-bg-hover">
+                    <ListPhoto
+                        photo={photo}
+                        alt=""
+                        loading={photo ? nextImageLoading() : undefined}
+                        decoding="async"
+                        className="w-full h-full object-cover bg-bg-hover"
+                        style={focusObjectPosition(item.photoUrl ? item.photoFocus : null, HOME_TILE_CROP)}
+                        fallback={<CategoryTile category={item.category} size="grid" />}
+                    />
+                    {/* OFFER or NEED, whole, on one line, inside the photo in every language at 320 px and 130% text: 4 px in and
+                        6 px of padding as the phone's chip (market-tile-styles.ts), its size from index.css .home-tile-chip, which
+                        holds it to the photo's room (review of #3322: ПРЕДЛОЖЕНИЕ ran 27.7 px past a 109.6 px photo). */}
+                    <span aria-hidden="true" className={`home-tile-chip absolute top-[4px] left-[4px] px-[6px] py-[2px] rounded-md whitespace-nowrap font-extrabold tracking-wide ${kind === 'NEED' ? 'bg-bp-chip-need-tint text-bp-chip-need-ink' : 'bg-bp-chip-ok-tint text-bp-chip-ok-ink'}`}>
+                        {kind === 'NEED' ? t('NEED', undefined, 'listing type') : t('OFFER', undefined, 'listing type')}
+                    </span>
+                </div>
+                {/* No `block` beside line-clamp-2: Tailwind writes .block after .line-clamp-2, its display:block beats the clamp's
+                    -webkit-box and the title ran to 8 lines (review of #3322). line-clamp-2 sets its own display. */}
+                <span dir="auto" className="mt-1.5 text-sm font-bold leading-snug break-words line-clamp-2 text-text-primary">
+                    {item.pinned && <span aria-hidden="true" data-testid="home-pin">📌 </span>}{item.title}
+                </span>
+                {(price || km) && (
+                    <span className={`block mt-0.5 text-xs break-words ${beansOn && price ? 'font-bold text-bp-ink-brand' : 'text-text-secondary'}`}>
+                        {[price, km].filter(Boolean).join(' · ')}
+                    </span>
+                )}
+                {eachLine}
+            </button>
+        );
+    }
 
     if (wide) {
         return (
@@ -372,30 +475,27 @@ function MarketListingItem({
                 onClick={() => onNavigate('marketplace', item.id)}
                 aria-label={label}
                 data-testid={testId}
-                className="w-full min-h-[44px] p-2 text-left bg-transparent border border-border-primary hover:bg-bg-hover rounded-xl cursor-pointer flex flex-col focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+                className="w-full min-h-[44px] p-2 text-left bg-transparent border border-border-primary hover:bg-bg-hover rounded-xl cursor-pointer flex flex-col focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-bp-accent-fill"
             >
-                {photo ? (
-                    <img
-                        src={listPhotoUrl(photo)}
+                {/* The photo's slot: `relative`, so a photo still loading stays inside it (components/ListPhoto.tsx). */}
+                <div data-testid="home-photo-slot" className="relative w-full h-24 rounded-lg overflow-hidden mb-2 shrink-0">
+                    <ListPhoto
+                        photo={photo}
                         alt=""
-                        loading={nextImageLoading()}
+                        loading={photo ? nextImageLoading() : undefined}
                         decoding="async"
-                        onError={onPictureError}
-                        className="w-full h-24 rounded-lg object-cover bg-bg-hover mb-2"
-                        style={{ objectPosition: '50% 33%' }}
+                        className="w-full h-full object-cover bg-bg-hover"
+                        style={focusObjectPosition(item.photoUrl ? item.photoFocus : null, HOME_TILE_CROP)}
+                        fallback={<CategoryTile category={item.category} size="grid" />}
                     />
-                ) : (
-                    <div className="w-full h-24 rounded-lg overflow-hidden mb-2">
-                        <CategoryTile category={item.category} size="grid" />
-                    </div>
-                )}
+                </div>
                 <div className="min-w-0 flex-1">
                     <div className="mb-1">
                         <span className={`text-[0.65rem] font-extrabold mr-1 ${kind === 'NEED' ? 'text-orange-800 dark:text-orange-300' : 'text-blue-800 dark:text-blue-300'}`}>
                             {kind === 'NEED' ? t('NEED', undefined, 'listing type') : t('OFFER', undefined, 'listing type')}
                         </span>
                         <span dir="auto" className="text-sm font-semibold break-words text-text-primary">
-                            {item.title}
+                            {item.pinned && <span aria-hidden="true" data-testid="home-pin">📌 </span>}{item.title}
                         </span>
                     </div>
                     {(price || km) && (
@@ -403,6 +503,7 @@ function MarketListingItem({
                             {[price, km].filter(Boolean).join(' · ')}
                         </span>
                     )}
+                    {eachLine}
                 </div>
             </button>
         );
@@ -415,28 +516,25 @@ function MarketListingItem({
             testId={testId}
             label={label}
         >
-            {photo ? (
-                <img
-                    src={listPhotoUrl(photo)}
+            <span data-testid="home-photo-slot" className="relative shrink-0 w-12 h-12 rounded-lg overflow-hidden">
+                <ListPhoto
+                    photo={photo}
                     alt=""
-                    loading={nextImageLoading()}
+                    loading={photo ? nextImageLoading() : undefined}
                     decoding="async"
-                    onError={onPictureError}
-                    className="shrink-0 w-12 h-12 rounded-lg object-cover bg-bg-hover"
+                    className="w-full h-full object-cover bg-bg-hover"
+                    fallback={<CategoryTile category={item.category} size="thumb" />}
                 />
-            ) : (
-                <div className="shrink-0 w-12 h-12 rounded-lg overflow-hidden">
-                    <CategoryTile category={item.category} size="thumb" />
-                </div>
-            )}
+            </span>
             <span className="min-w-0 flex-1">
                 <span className="block break-words">
                     <span className={`text-[0.65rem] font-extrabold mr-1 ${kind === 'NEED' ? 'text-orange-800 dark:text-orange-300' : 'text-blue-800 dark:text-blue-300'}`}>
                         {kind === 'NEED' ? t('NEED', undefined, 'listing type') : t('OFFER', undefined, 'listing type')}
                     </span>
-                    <span dir="auto">{item.title}</span>
+                    <span dir="auto">{item.pinned && <span aria-hidden="true" data-testid="home-pin">📌 </span>}{item.title}</span>
                 </span>
                 {(price || km) && <span className="block text-xs text-text-secondary">{[price, km].filter(Boolean).join(' · ')}</span>}
+                {eachLine}
             </span>
         </HomeLine>
     );
@@ -458,15 +556,16 @@ function MarketBody({
     nextImageLoading: () => 'eager' | 'lazy';
 }) {
     const { wide } = useCardContainer();
-    const items = starredFirst(m.items, i => i.category, isVisitor ? [] : myInterests);
+    const items = pinnedFirst(starredFirst(m.items, isVisitor ? [] : myInterests));
     const examples = m.examples && m.items.length < 6;
 
     return (
         <div>
+            {/* Picture tiles two a row at every width (slice S8): the node sends four at most (three to a visitor). */}
             <div
                 data-testid="home-market-items"
-                data-layout={wide ? 'tiles' : 'rows'}
-                className={wide ? 'home-tiles-grid grid grid-cols-2 gap-3' : 'flex flex-col'}
+                data-layout="tiles"
+                className="grid grid-cols-2 gap-x-3 gap-y-3"
             >
                 {items.map(item => (
                     <MarketListingItem
@@ -476,6 +575,7 @@ function MarketBody({
                         beansOn={beansOn}
                         isVisitor={isVisitor}
                         wide={wide}
+                        picture
                         onNavigate={onNavigate}
                         nextImageLoading={nextImageLoading}
                     />
@@ -508,6 +608,56 @@ function MarketBody({
                 </div>
             )}
             <HomeMore onClick={() => onNavigate('marketplace')} label={t('See all of the Market')}>{t('See all ›')}</HomeMore>
+        </div>
+    );
+}
+
+/**
+ * "Asked near you" (cold-start N2): the open Needs of neighbours, one row each (the Market row's photo or category tile, the title,
+ * and "20 Beans · 2h ago"); the whole row opens the Need. The node sends only real, open Needs and none of the reader's own, and the
+ * page draws the card only while there is a row, so there is never an empty box.
+ */
+function AskedBody({
+    items,
+    beansOn,
+    onNavigate,
+    nextImageLoading,
+}: {
+    items: HomeNeedItem[];
+    beansOn: boolean;
+    onNavigate: (page: string, id?: string) => void;
+    nextImageLoading: () => 'eager' | 'lazy';
+}) {
+    return (
+        <div>
+            <div data-testid="home-asked-items" className="flex flex-col">
+                {items.map(item => {
+                    const photo = resolveImageUrl(item.photoUrl);
+                    const facts = askedFacts(item, beansOn, priceWords);
+                    const label = [t('Need', undefined, 'listing type'), item.title, facts].filter(Boolean).join(', ');
+                    return (
+                        <HomeLine key={item.id} onClick={() => onNavigate('marketplace', item.id)} testId="home-asked-item" label={label}>
+                            <span data-testid="home-photo-slot" className="relative shrink-0 w-12 h-12 rounded-lg overflow-hidden">
+                                <ListPhoto
+                                    photo={photo}
+                                    alt=""
+                                    loading={photo ? nextImageLoading() : undefined}
+                                    decoding="async"
+                                    className="w-full h-full object-cover bg-bg-hover"
+                                    fallback={<CategoryTile category={item.category} size="thumb" />}
+                                />
+                            </span>
+                            <span className="min-w-0 flex-1">
+                                <span dir="auto" className="block break-words">{item.title}</span>
+                                {facts && <span className="block text-xs text-text-secondary">{facts}</span>}
+                            </span>
+                        </HomeLine>
+                    );
+                })}
+            </div>
+            <HomeMore onClick={() => onNavigate('marketplace', 'needs')} testId="home-asked-all" label={t('See all Needs, in the Market')}>
+                {t('See all Needs')}<span aria-hidden="true"> ›</span>
+            </HomeMore>
         </div>
     );
 }
@@ -593,7 +743,7 @@ function PulseBody({
                                 onClick={() => onNavigate('pulse')}
                                 aria-label={label}
                                 data-testid="home-pulse-tile"
-                                className="w-full min-h-[44px] p-2 text-left bg-transparent border border-border-primary hover:bg-bg-hover rounded-xl cursor-pointer flex flex-col focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+                                className="w-full min-h-[44px] p-2 text-left bg-transparent border border-border-primary hover:bg-bg-hover rounded-xl cursor-pointer flex flex-col focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-bp-accent-fill"
                             >
                                 {thumb ? (
                                     <img
@@ -707,10 +857,10 @@ function EnterpriseBody({
     const titleLine = `${e.name} · ${lifecycleWord}`;
     const requests = e.requests ? tn(e.requests, '{n} request to approve', '{n} requests to approve') : null;
     const keeperText = typeof e.keepers === 'number' ? tn(e.keepers, '{n} keeper', '{n} keepers') : null;
-    const balanceText = typeof e.balance === 'number' && keeperText
-        ? t('Balance {balance} · {keepers}', { balance: beansAmount(e.balance), keepers: keeperText })
-        : typeof e.balance === 'number'
-            ? t('Balance {balance}', { balance: beansAmount(e.balance) })
+    const balanceText = typeof e.balance_c === 'number' && keeperText
+        ? t('Balance {balance} · {keepers}', { balance: beansAmount(e.balance_c), keepers: keeperText })
+        : typeof e.balance_c === 'number'
+            ? t('Balance {balance}', { balance: beansAmount(e.balance_c) })
             : keeperText;
     const monthText = e.month ? monthSummaryLine(e.month) : null;
     const latestText = e.latest ? enterpriseLatestLine(e.latest) : null;
@@ -794,7 +944,7 @@ function DecideBody({
                         testId="home-decide-poll"
                     >
                         <span className="min-w-0 flex-1">
-                            <span className="block break-words text-sm font-semibold">{pollHeading}</span>
+                            <span className="block break-words text-sm font-semibold">{d.poll!.pinned && <span aria-hidden="true" data-testid="home-pin">📌 </span>}{pollHeading}</span>
                             {pollCloses && <span className="block text-xs text-text-secondary break-words">{pollCloses}</span>}
                         </span>
                     </HomeLine>
@@ -802,6 +952,150 @@ function DecideBody({
             })()}
             <HomeMore onClick={() => onNavigate('projects')} label={t('Decide')}>{t('Decide ›')}</HomeMore>
         </div>
+    );
+}
+
+/**
+ * The chats a chat card can pin, read once as its settings open (§2): the member's groups', events' and enterprises' chats
+ * (GET /api/your-groups), most recent first, then their direct chats (the conversations list, most recent first), never a
+ * request still waiting for their answer (the node answers that one `gone`). A failed read throws: the list says so.
+ * A DM stays a DM (lib/dm-guard.ts): the DM ids come first, from this read's `dm` rows and the ones this browser has seen
+ * as DMs, and a your-groups row with one of them is left out, so the chat is listed as the person and saved as `dm`; never
+ * as a group's, event's or enterprise's chat, whose readable lines the card shows as members' words. The phone's
+ * chatChoices does the same.
+ */
+async function loadChatRows(publicKey: string): Promise<ChatPickRow[]> {
+    const [groups, convs] = await Promise.all([getYourGroups(), getConversations(publicKey)]);
+    const isDm = (c: { id: string; type: string }) => c.type === 'dm' || isKnownDmConversation(c.id);
+    const dmIds = new Set((convs.conversations ?? []).filter(isDm).map((c) => c.id));
+    const kinds = new Set(['group', 'enterprise', 'event']);
+    const chats: ChatPickRow[] = (groups.items ?? [])
+        .filter((g) => kinds.has(g.kind) && typeof g.conversationId === 'string' && g.conversationId)
+        .filter((g) => !dmIds.has(g.conversationId) && !isKnownDmConversation(g.conversationId))
+        .sort((x, y) => (y.lastActivityAt || '').localeCompare(x.lastActivityAt || ''))
+        .map((g) => ({ conversationId: g.conversationId, kind: g.kind, name: g.name || t('Someone'), at: g.lastActivityAt ?? null }));
+    const seen = new Set(chats.map((c) => c.conversationId));
+    for (const c of convs.conversations ?? []) {
+        if (!dmIds.has(c.id) || seen.has(c.id)) continue;
+        if (c.request && c.request.state !== 'accepted' && c.request.from !== publicKey) continue;
+        seen.add(c.id);
+        chats.push({ conversationId: c.id, kind: 'dm', name: c.peerCallsign || t('Someone'), at: null });
+    }
+    return chats;
+}
+
+/**
+ * The groups this browser holds locked for this identity: its kept record (lib/group-hold.ts lockedGroupsOrNull, this
+ * browser's IndexedDB, as Talk reads it), read once per identity. Local: the node is never asked, so the card's "no read"
+ * rule stands. `undefined` until it has read; `null` when it can't be read (then every group is locked here).
+ */
+function useKeptLockedGroups(identityPub: string | null): ReadonlySet<string> | null | undefined {
+    const [kept, setKept] = useState<{ pub: string; groups: ReadonlySet<string> | null } | null>(null);
+    useEffect(() => {
+        if (!identityPub) return;
+        let live = true;
+        lockedGroupsOrNull(identityPub).then(
+            (groups) => { if (live) setKept({ pub: identityPub, groups }); },
+            () => { if (live) setKept({ pub: identityPub, groups: null }); },
+        );
+        return () => { live = false; };
+    }, [identityPub]);
+    return kept && kept.pub === identityPub ? kept.groups : undefined;
+}
+
+/**
+ * A chosen chat (scratch/fable-design/DESIGN-home-chosen-chat-fable.md §2, slice C3): the chat's name, its unread count
+ * (hidden at 0), 🔕 when muted, and its last lines, oldest first, opened in this browser (lib/home-cards.ts
+ * chatLinesShown: a DM with the member's own key context, a locked group's line only under a key already in this page's
+ * memory, never a read). A tap opens the chat. `gone`: one sentence and Remove; the frame never drops a card by itself.
+ * Nothing opened is kept: the words live in this render only, never in the Home cache.
+ */
+function ChatBody({
+    card,
+    a,
+    identity,
+    onNavigate,
+    onRemove,
+    onPick,
+}: {
+    card: HomeCardInstance;
+    a: HomeAnswer;
+    identity: BeanPoolIdentity | null;
+    onNavigate: (page: string, id: string) => void;
+    onRemove?: () => void;
+    onPick?: () => void;
+}) {
+    const picked = readChatSettings(card.settings);
+    // Only a group's chat can be held locked: a DM's or an event's card reads no record.
+    const keptLocked = useKeptLockedGroups(identity && 'kind' in picked && picked.kind === 'group' ? identity.publicKey : null);
+    if (!homeChatPicked(picked)) {
+        return onPick
+            ? <HomeLine onClick={onPick} testId="home-chat-pick"><span className="min-w-0 break-words font-semibold">{t(CHAT_CARD_WORDS.pick)}</span></HomeLine>
+            : <p data-testid="home-chat-pick" className="m-0 text-sm text-text-primary break-words">{t(CHAT_CARD_WORDS.pick)}</p>;
+    }
+    // A DM stays a DM (lib/dm-guard.ts): a card pinned as a group's, event's or enterprise's chat on an id this browser has
+    // seen as a DM (pinned before the list knew, or on another device) is no answer, so no readable line shows as anyone's words.
+    const body = picked.kind !== 'dm' && isKnownDmConversation(picked.conversationId) ? null : chatCardFor(a, card);
+    if (body && 'gone' in body) {
+        return (
+            <div data-testid="home-chat-gone">
+                <p className="m-0 mb-2 text-sm text-text-primary break-words">{t(CHAT_CARD_WORDS.gone)}</p>
+                {onRemove && (
+                    <button type="button" data-testid="home-chat-remove" onClick={onRemove}
+                        // Named as the phone names it: the chat it was picked by, the member's own words, in quotes.
+                        aria-label={t('Remove {card} from Home', { card: picked.name ? t('"{words}"', { words: picked.name }) : t('A chat') })}
+                        className="min-w-[44px] min-h-[44px] px-4 rounded-xl border border-border-primary bg-transparent text-sm font-bold text-text-primary cursor-pointer hover:bg-bg-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500">
+                        {t('Remove')}
+                    </button>
+                )}
+            </div>
+        );
+    }
+    const name = (body?.name ?? '') || picked.name;
+    if (!body) {
+        // Not answered yet (just picked, or this browser's kept answer is from before): the name it was picked by, and when it shows.
+        return (
+            <div data-testid="home-chat-waiting">
+                {name && <p className="m-0 mb-1 text-[0.9375rem] font-bold text-text-primary break-words line-clamp-2">{name}</p>}
+                <p className="m-0 text-sm text-text-primary break-words">{t(LIB_LINES.searchOffline)}</p>
+            </div>
+        );
+    }
+    const open: ChatOpeners = {
+        identity: identity ? { publicKey: identity.publicKey, privateKey: identity.privateKey } : null,
+        // A key already open in this page (Talk opened the group's chat): no read, no wrap opened here.
+        groupKey: identity ? (groupId, epoch) => groupKeyring(groupKeysNet, identity, groupId, indexedDbGroupLockStore).openedKey(epoch) : undefined,
+        // Locked here: what this page has seen, else this browser's kept record (unreadable counts as locked; not read yet, undefined).
+        groupLocked: identity ? (groupId) => {
+            if (groupKeyring(groupKeysNet, identity, groupId, indexedDbGroupLockStore).seenLockedInMemory()) return true;
+            if (keptLocked === undefined) return undefined;
+            return keptLocked === null || keptLocked.has(groupIdKey(groupId));
+        } : undefined,
+    };
+    const lines = chatLinesShown(body, picked.conversationId, open).map(l => ({ id: l.id, text: chatLineText(l) }));
+    const status = body.unread > 0 ? tn(body.unread, '{n} new', '{n} new') : null;
+    const said = [name, status, ...(lines.length ? lines.map(l => l.text) : [t(CHAT_CARD_WORDS.empty)])].filter(Boolean).join('. ');
+    return (
+        <HomeLine onClick={() => onNavigate('messages', picked.conversationId)} testId="home-chat-open"
+            label={body.muted ? t('{line}, muted', { line: said }) : said}>
+            <span className="min-w-0 flex-1 block">
+                <span className="flex flex-wrap items-baseline gap-x-2 gap-y-1 min-w-0">
+                    <span data-testid="home-chat-name" className="min-w-0 flex-1 basis-[10rem] text-[0.9375rem] font-bold text-text-primary break-words line-clamp-2">
+                        {name}{body.muted && <span aria-hidden="true" data-testid="home-chat-muted"> 🔕</span>}
+                    </span>
+                    {status && (
+                        <span data-testid="home-chat-unread" className="shrink-0 text-xs font-semibold px-2 py-0.5 rounded-full bg-bg-hover text-text-secondary border border-border-primary">
+                            {status}
+                        </span>
+                    )}
+                </span>
+                {lines.length === 0
+                    ? <span data-testid="home-chat-empty" className="block mt-1 text-sm text-text-secondary break-words">{t(CHAT_CARD_WORDS.empty)}</span>
+                    : lines.map(l => (
+                        <span key={l.id} data-testid="home-chat-line" className="block mt-1 text-sm text-text-secondary break-words line-clamp-2">{l.text}</span>
+                    ))}
+            </span>
+        </HomeLine>
     );
 }
 
@@ -850,7 +1144,7 @@ function BeansBody({
 }) {
     const lines = beansLines(b);
     const month = b.month ? monthSummaryLine(b.month) : null;
-    const isNewcomer = !b.activated && Math.round(b.balance * 100) / 100 === 0;
+    const isNewcomer = !b.activated && b.balance_c === 0;
     const tierBadge = !isNewcomer && b.tier ? tierWords(b.tier) : null;
     const note = isNewcomer ? lines.note : null;
     const fullLine = [lines.line, month].filter(Boolean).join('. ');
@@ -882,6 +1176,8 @@ function CommunityBody({
     onOpenShape,
     onAddCard,
     onArrange,
+    onLearn,
+    welcomeAgain,
 }: {
     cm: NonNullable<HomeCards['community']>;
     profile: string;
@@ -890,13 +1186,20 @@ function CommunityBody({
     onOpenShape?: () => void;
     onAddCard: () => void;
     onArrange: () => void;
+    /** Opens Learn, from the "{n} things worth knowing" figure (slice K7). */
+    onLearn?: () => void;
+    /**
+     * "Riverside's welcome ›" (DESIGN-onboarding-home-landing-fable.md §4.2 "Day 30", the phone's since slice S7): the owners'
+     * words again once the community's welcome has gone (components/HomeWelcome.tsx CommunityWelcomeAgain); absent where there are none.
+     */
+    welcomeAgain?: ReactNode;
 }) {
     const { wide } = useCardContainer();
     // The members' card (design §4.1): a visitor, who reads the lobby's Home, is told none of it.
     const shapeSummary = isVisitor ? null : communityShapeSummary(features);
     const isGlobal = profile === 'global';
     const hasDetailedStats = !isGlobal
-        ? (typeof cm.joined7d === 'number' || typeof cm.commonsPot === 'number' || typeof cm.listings === 'number' || typeof cm.eventsSoon === 'number')
+        ? (typeof cm.joined7d === 'number' || typeof cm.commonsPot_c === 'number' || typeof cm.listings === 'number' || typeof cm.eventsSoon === 'number')
         : typeof cm.listings === 'number';
 
     const globalTiles = [
@@ -909,7 +1212,7 @@ function CommunityBody({
         { figure: formatCount(cm.members), label: tn(cm.members, 'member', 'members') },
         ...(typeof cm.joined7d === 'number' ? [{ figure: formatCount(cm.joined7d), label: t('joined this week') }] : []),
         ...(typeof cm.tradesThisMonth === 'number' ? [{ figure: formatCount(cm.tradesThisMonth), label: t('trades this month') }] : []),
-        ...(typeof cm.commonsPot === 'number' ? [{ figure: beansAmount(cm.commonsPot), label: t('Commons pot') }] : []),
+        ...(typeof cm.commonsPot_c === 'number' ? [{ figure: beansAmount(cm.commonsPot_c), label: t('Commons pot') }] : []),
         ...(typeof cm.listings === 'number' ? [{ figure: formatCount(cm.listings), label: tn(cm.listings, 'listing', 'listings') }] : []),
         ...(typeof cm.eventsSoon === 'number' ? [{ figure: formatCount(cm.eventsSoon), label: tn(cm.eventsSoon, 'event coming up', 'events coming up') }] : []),
     ];
@@ -930,13 +1233,20 @@ function CommunityBody({
 
     const localLine2 = [
         typeof cm.tradesThisMonth === 'number' ? tn(cm.tradesThisMonth, '{n} trade this month', '{n} trades this month') : null,
-        typeof cm.commonsPot === 'number' ? t('Commons pot {amount}', { amount: beansAmount(cm.commonsPot) }) : null,
+        typeof cm.commonsPot_c === 'number' ? t('Commons pot {amount}', { amount: beansAmount(cm.commonsPot_c) }) : null,
     ].filter(Boolean).join(' · ');
 
     const localLine3 = [
         typeof cm.listings === 'number' ? tn(cm.listings, '{n} listing', '{n} listings') : null,
         typeof cm.eventsSoon === 'number' ? tn(cm.eventsSoon, '{n} event coming up', '{n} events coming up') : null,
     ].filter(Boolean).join(' · ');
+
+    // "{n} things worth knowing ›" (DESIGN-local-knowledge-amend-fable.md §3.6, slice K7): the pages Learn shows, from 1, only
+    // where Learn is on (the node sends the count only then); the card's one figure that opens a place. The phone's is the same.
+    const learnCount = learnFigureCount(cm.knowledge);
+    const learnFigure = learnCount !== null && !isVisitor && onLearn
+        ? tn(learnCount, LEARN_HOME_WORDS.figure.one, LEARN_HOME_WORDS.figure.other, { n: formatCount(learnCount) })
+        : null;
 
     const line1 = isGlobal ? globalLine1 : localLine1;
     const line2 = isGlobal ? globalLine2 : localLine2;
@@ -973,6 +1283,18 @@ function CommunityBody({
                     </p>
                 </div>
             )}
+            {welcomeAgain}
+            {learnFigure && (
+                <button
+                    type="button"
+                    onClick={onLearn}
+                    className="w-full min-h-[44px] text-left p-0 mb-2 bg-transparent border-none cursor-pointer flex items-center justify-between gap-2 text-sm text-text-primary hover:text-text-secondary transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500 rounded-lg"
+                    data-testid="home-community-learn"
+                >
+                    <span className="break-words">{learnFigure}</span>
+                    <span aria-hidden="true" className="text-text-muted text-base shrink-0 select-none">›</span>
+                </button>
+            )}
             {shapeSummary && (
                 <button
                     type="button"
@@ -994,7 +1316,7 @@ function CommunityBody({
     );
 }
 
-export function HomePage({ identity, visitor, onNavigate, onSeeWords, saveSearch, onSaveSearchTaken, addCardType, onAddCardTaken, askedCommunity = null, onAskedCommunitySeen }: Props) {
+export function HomePage({ identity, visitor, onNavigate, onComposer, onSeeWords, saveSearch, onSaveSearchTaken, addCardType, onAddCardTaken, askedCommunity = null, onAskedCommunitySeen, knockRow = null, onKnockRowSeen }: Props) {
     const publicKey = visitor ? null : identity?.publicKey ?? null;
     // The node's info, read once per page load and shared (the app's own read): its rule for members' copies, for the
     // "one way back" card's sign-in words. A visitor's Home asks nothing new.
@@ -1004,34 +1326,63 @@ export function HomePage({ identity, visitor, onNavigate, onSeeWords, saveSearch
     const cacheKey = useMemo(() => homeCacheKey(publicKey), [publicKey, landing]);
 
     const [answer, setAnswer] = useState<HomeAnswer | null>(null);
+    // The join's notifications ask, once, for a member already in (slice N5a): first, and the way-back card waits for the
+    // next landing (never both on one screen).
+    const notifyOnce = useNotifyOnce(identity ?? null, publicKey, currentLanguage(), !!answer);
     // The layout drawn: this browser's copy, or the newcomer's list drawn for an unknown (empty version-1) account list.
     const [layout, setLayout] = useState<HomeLayoutV2 | null>(null);
     const [status, setStatus] = useState<'loading' | 'ready' | 'offline' | 'failed' | 'signed-out'>('loading');
     // Which failure, not its words: the words are written at render, so a language switch translates them (#1947 review
     // N2). A refusal the node wrote (401/403) is kept as the node wrote it.
-    const [failure, setFailure] = useState<'notOnNode' | 'failed' | { message: string } | null>(null);
+    const [failure, setFailure] = useState<'failed' | { message: string } | null>(null);
     const [live, setLive] = useState('');
     // The interests the page holds after a tap (saved in the background); null: the answer's.
     const [interests, setInterests] = useState<string[] | null>(null);
     // Once shown or opened from Tune, the interests card stays for this visit: a first tap must not take it away.
     const [interestsOpen, setInterestsOpen] = useState(false);
+    // What are you into? (slice N5b, the phone's N2b): where the community tells a member when a neighbour asks for something
+    // they starred (core askedPushOn), its note promises that only while this browser can tell them (core
+    // notifyInterestsPromise, the true line), and a star brings "Hear when a neighbour asks for one of these." [Tell me] by
+    // core's rule. The card's Done is leaving it: the line goes for good.
+    const askedPush = askedPushOn(answer?.features);
+    const interestsLine = useNotifyLine(publicKey, interestsOpen, identity ?? null);
+    const interestsPromise = notifyInterestsPromise(askedPush, useNotifyBrowser(publicKey, askedPush));
+    // A star counted here and offered once its render is in (the card is open by then, also on a first tap).
+    const [starred, setStarred] = useState(0);
+    useEffect(() => {
+        if (starred) void interestsLine.offer({ kind: 'star' });
+    }, [starred]);
     // "Your way back in" is drawn: only the card knows (its schedule is in this browser), and it says so before the paint.
     const [safetyDrawn, setSafetyDrawn] = useState(false);
-    // Arrange doesn't draw the card's body, and its going says "not drawn": that isn't news of the card. Done draws it again.
-    const inArrangeNow = useRef(false);
-    const noteSafetyDrawn = useCallback((drawn: boolean) => { if (drawn || !inArrangeNow.current) setSafetyDrawn(drawn); }, []);
     const [tipsGuide, setTipsGuide] = useState<Guide | null>(() => {
         try { return getBundledGuide(); } catch { return null; }
     });
-    // Arrange (DESIGN-home-layout-fable.md §3.2): the cards are folded and carry their arrows.
+    // Arrange (DESIGN-home-arrange-in-place-fable.md §2.1): the cards stay as drawn and carry their arrows.
     const [arranging, setArranging] = useState(false);
     const [pickerOpen, setPickerOpen] = useState(false);
+    // "What could you offer?" (slice O2): First steps' Post your first Offer opens it; the community's price guide is read as it opens.
+    const [starterOpen, setStarterOpen] = useState(false);
+    // The gift card's band was tapped: the full card for this visit (core giftCard `expand`); nothing is written.
+    const [giftExpand, setGiftExpand] = useState(false);
+    const [starterGuide, setStarterGuide] = useState<PricingGuideItem[] | null>(null);
+    const starterBeans = answer?.features.beans !== false;
+    const starterStars = interests ?? answer?.me?.interests ?? null;
+    // Made as it opens (the stars and the guide as they are then, in the language then); shut, nothing is made.
+    const starter = useMemo(
+        () => (starterOpen ? starterSheet(starterStars, { beans: starterBeans, guide: starterGuide }) : null),
+        [starterOpen, starterStars, starterBeans, starterGuide],
+    );
+    useEffect(() => {
+        if (!starterOpen) return;
+        let live = true;
+        void readPricingGuide().then((g) => { if (live && g) setStarterGuide(g); });
+        return () => { live = false; };
+    }, [starterOpen]);
     const [shapeModalOpen, setShapeModalOpen] = useState(false);
     // A card's Settings… (from its "…", or Arrange's word on a card with nothing to show).
     const [settingsFor, setSettingsFor] = useState<HomeCardInstance | null>(null);
-    // The node refused the version-2 layout (a node from before the frame): Arrange says the cards stay here (§2.3).
-    const [notOnAccount, setNotOnAccount] = useState(false);
-    const [fewerOpen, setFewerOpen] = useState(false);
+    // A chat card picked again takes a new id in the same place (home-layout changeCardSettings): its settings' close finds it by that.
+    const settingsMovedTo = useRef<{ from: string; to: string } | null>(null);
     const [point, setPoint] = useState<HomePoint | null>(() => marketPoint());
     const [pointProblem, setPointProblem] = useState<string | null>(null);
     // "Or type your town" (Marty, 14 Oct): the shared address search, open; and the town picked, by its short name.
@@ -1048,9 +1399,15 @@ export function HomePage({ identity, visitor, onNavigate, onSeeWords, saveSearch
     useEffect(() => {
         if (publicKey) setPhoneAppDismissed(isUsePhoneAppDismissed(publicKey));
     }, [publicKey]);
+    /*
+     * Joined here by a handoff from the page that held the account (global yes Y1, DESIGN-global-yes-join-fable.md §2.2): on
+     * a phone's browser this first Home offers the "Use the phone app" card at once (the guide's own advice), and once: the
+     * mark is read here and goes, and later Homes follow the usual rule. Read in the state's start, taken in an effect.
+     */
+    const [handedOverOnPhone] = useState(() => !!publicKey && handedOverHere(publicKey) && isPhoneBrowser());
+    useEffect(() => { if (publicKey && handedOverHere(publicKey)) forgetHandedOver(); }, [publicKey]);
 
     const [knocks, setKnocks] = useState<RememberedKnock[]>([]);
-    const [knockStatuses, setKnockStatuses] = useState<Record<string, KnockStatusResult | null>>({});
     /** Every cancel still out (by URL): two waiting cards are normal, and each one's button is its own. */
     const [cancellingKnocks, setCancellingKnocks] = useState<ReadonlySet<string>>(() => new Set());
     /** Why a cancel failed, kept under the knock it was for (by its URL): one community's failure is not another's. */
@@ -1061,6 +1418,26 @@ export function HomePage({ identity, visitor, onNavigate, onSeeWords, saveSearch
      * cancelled, and the card is not drawn.
      */
     const [cancelledKnocks, setCancelledKnocks] = useState<ReadonlySet<string>>(() => new Set());
+    /**
+     * A yes from another community (DESIGN-global-yes-join-fable.md, slice Y1). `seenYes`: the yeses whose banner was tapped
+     * (kept in this browser); `bannerThisVisit`: the ones tapped in this visit, whose banner stays until the visit ends, so
+     * the handoff it started keeps its words in sight. `joinedKnocks`: joined in this visit, or the community says the key is
+     * a member there now (`member: true`): "You joined {name}." in place of the yes, and the request is forgotten here.
+     */
+    const [seenYes, setSeenYes] = useState<ReadonlySet<string>>(() => (publicKey ? yesSeenMarks(publicKey) : new Set()));
+    const [bannerThisVisit, setBannerThisVisit] = useState<ReadonlySet<string>>(() => new Set());
+    const [joinedKnocks, setJoinedKnocks] = useState<ReadonlySet<string>>(() => new Set());
+    useEffect(() => { setSeenYes(publicKey ? yesSeenMarks(publicKey) : new Set()); }, [publicKey]);
+    const seeYes = (k: RememberedKnock, invite: string) => {
+        if (!publicKey) return;
+        markYesSeen(publicKey, yesMark(k.url, invite));
+        setSeenYes(yesSeenMarks(publicKey));
+    };
+    const tapYesBanner = (k: RememberedKnock, invite: string) => {
+        setBannerThisVisit(was => new Set(was).add(k.url));
+        seeYes(k, invite);
+    };
+    const joinedHere = (k: RememberedKnock) => setJoinedKnocks(was => new Set(was).add(k.url));
 
     useEffect(() => {
         if (!publicKey) {
@@ -1087,16 +1464,84 @@ export function HomePage({ identity, visitor, onNavigate, onSeeWords, saveSearch
     };
 
     const knockKey = knocks.map(k => k.url).join(' ');
+    // What each community says now, kept fresh while Home is on screen (lib/use-knock-statuses.ts): a yes shows itself with no
+    // reload (Damo, 9 Nov 2026). A request cancelled in this visit is not asked again; its card stays with the cancelled line.
+    const [knockStatuses, setKnockStatuses] = useKnockStatuses(knocks.filter(k => !cancelledKnocks.has(k.url)), identity);
+
+    // The banner (Marty, 9 Nov): each yes not yet tapped, above everything else on Home, until its Join is tapped. Drawn in
+    // Home's one loaded page only: a second place (the loading page) would mount it twice, and a handoff started from the
+    // first would be cut off when Home's answer came. Built after the answers it reads (`knockStatuses`, above): a yes that
+    // comes in while Home is open brings its banner with it.
+    const yesBanners = identity ? knocks.flatMap((k) => {
+        const st = knockStatuses[k.url];
+        if (!st?.ok || st.value.status !== 'approved' || st.value.member || cancelledKnocks.has(k.url)) return [];
+        const invite = st.value.invite;
+        if (seenYes.has(yesMark(k.url, invite)) && !bannerThisVisit.has(k.url)) return [];
+        const name = k.name ?? k.url.replace(/^https:\/\//, '');
+        return [(
+            <section key={k.url} data-testid={`home-yes-banner-${k.url}`} aria-label={t('🎉 {name} said yes.', { name })}
+                className="mb-3 p-4 rounded-2xl border-2 border-bp-commit-fill bg-white dark:bg-nature-900 shadow-sm">
+                <p dir="auto" className="m-0 mb-2 text-lg font-bold leading-tight text-text-primary break-words">{t('🎉 {name} said yes.', { name })}</p>
+                <YesJoin knock={k} name={name} identity={identity} testId="home-yes-banner"
+                    onTapped={() => tapYesBanner(k, invite)} onJoined={() => joinedHere(k)} />
+            </section>
+        )];
+    }) : [];
+
+    // A yes the key has used (the community says it is a member there now): nothing waits on it, so it is forgotten here.
     useEffect(() => {
-        if (!identity || !knocks.length) return;
-        let alive = true;
-        knocks.forEach(k => {
-            readKnockStatus(k.url, identity).then(r => {
-                if (alive) setKnockStatuses(was => ({ ...was, [k.url]: r }));
-            });
+        if (!publicKey) return;
+        for (const k of knocks) {
+            const st = knockStatuses[k.url];
+            if (st?.ok && st.value.status === 'approved' && st.value.member) {
+                void forgetKnock(publicKey, k.url);
+                setJoinedKnocks(was => (was.has(k.url) ? was : new Set(was).add(k.url)));
+            }
+        }
+    }, [knockStatuses, knocks, publicKey]);
+
+    // Told from here (global yes Y2): a request that is done (its yes used, cancelled, or nothing open there any more) lets go
+    // of the browser it asked to be told on: the community, the pin, and this browser's registration for that community.
+    useEffect(() => {
+        if (!identity) return;
+        for (const k of knocks) {
+            const st = knockStatuses[k.url];
+            const done = cancelledKnocks.has(k.url) || joinedKnocks.has(k.url)
+                || (!!st?.ok && (st.value.status === 'none' || (st.value.status === 'approved' && !!st.value.member)));
+            if (done && readWebPushPin(k.url, identity.publicKey)) void stopTellingMeAtHome(k.url, identity);
+        }
+    }, [knocks, knockStatuses, cancelledKnocks, joinedKnocks, identity]);
+
+    // The bell's row for a yes (global yes Y3, lib/yes-bell.ts): what each read said, for the requests read. A yes used here
+    // (joined in this visit), or a request cancelled, is no yes waiting.
+    useEffect(() => {
+        if (!publicKey) return;
+        const answers = knocks.flatMap((k) => {
+            const st = knockStatuses[k.url];
+            if (!st?.ok) return [];
+            const waiting = st.value.status === 'approved' && !st.value.member && !cancelledKnocks.has(k.url) && !joinedKnocks.has(k.url);
+            return [{ url: k.url, name: k.name ?? k.url.replace(/^https:\/\//, ''), invite: waiting && st.value.status === 'approved' ? st.value.invite : null }];
         });
-        return () => { alive = false; };
-    }, [knockKey, identity?.publicKey]);
+        if (answers.length) noteYesAnswers(publicKey, answers);
+    }, [knocks, knockStatuses, cancelledKnocks, joinedKnocks, publicKey]);
+
+    // The row a click on a notice came for (global yes Y2): once the community's answer is read and the row is drawn, into
+    // view, and its Join in focus when it is a yes. A row this browser doesn't hold never comes, and nothing happens. It is
+    // held in view while the page settles (lib/hold-in-view.ts): a card drawn above it later, App's "Your account is new",
+    // pushed it off a 320 px screen in the walk of 16 Nov 2026.
+    const releaseLanding = useRef<(() => void) | null>(null);
+    useEffect(() => () => releaseLanding.current?.(), []);
+    useEffect(() => {
+        if (!knockRow || knockStatuses[knockRow] === undefined) return;
+        const row = Array.from(document.querySelectorAll<HTMLElement>('[data-knock-row]')).find(el => el.dataset.knockRow === knockRow);
+        if (!row) return;
+        try { row.scrollIntoView({ block: 'center' }); } catch { /* an old browser: the row is still on the card */ }
+        row.querySelector<HTMLElement>('[data-knock-join] button')?.focus();
+        releaseLanding.current?.();
+        releaseLanding.current = holdInView(row, { block: 'center' });
+        onKnockRowSeen?.();
+        // `answer`: the Find card is drawn once Home's read is in, which can come after the community's answer.
+    }, [knockRow, knockStatuses, knocks, answer, onKnockRowSeen]);
 
     const handleCancelKnock = async (k: RememberedKnock) => {
         if (!identity) return;
@@ -1159,6 +1604,10 @@ export function HomePage({ identity, visitor, onNavigate, onSeeWords, saveSearch
     const [hintOpen, setHintOpen] = useState(false);
     /** The tour ended in this browser (Done or Skip) before the account's answer says so (DESIGN-getting-started-fable.md §2). */
     const [tourOver, setTourOver] = useState(false);
+    // "I still have my 12 words" said on this page, before the node's answer says so (lib/home-cards.ts wayBackOf).
+    const [wordsKeptHere, setWordsKeptHere] = useState(false);
+    // Reset to defaults' Undo (DESIGN-home-default-fable.md §3): the list as it was, while Arrange stays open.
+    const [resetUndo, setResetUndo] = useState<HomeLayoutV2 | null>(null);
     const tourOverRef = useRef(false);
     tourOverRef.current = tourOver;
     /** A tour part way in this browser, for "Pick up the tour at step n ›". */
@@ -1177,15 +1626,6 @@ export function HomePage({ identity, visitor, onNavigate, onSeeWords, saveSearch
     // This browser's own copy of the layout (the account's once read, or the member's edit); null while it has none.
     const layoutRef = useRef<HomeLayoutV2 | null>(null);
     const drawnRef = useRef<HomeLayoutV2 | null>(null);
-    // Set while this browser's copy is an edit made on the newcomer's list drawn for an unknown account list: that list's
-    // date (lib/home-layout.ts pickLayout). Such an edit is never sent by itself: a read decides (review of #1699, finding 2).
-    const overRef = useRef<string | undefined>(undefined);
-    // While marked: the edits this browser sent (each its date and its list's print). A version-2 answer that is one of them
-    // is this browser's own save, not the account's real list (lib/home-layout.ts ownMarkedSave; review of #1701
-    // confirmation, finding 2; review of #1715, finding 1).
-    const overSentRef = useRef<MarkSent[]>([]);
-    // The node refused this browser's version-2 layout on this landing: it is sent again at the next landing, never in a loop.
-    const refusedLanding = useRef(false);
     // The one extra read a landing makes for cards the answer wasn't built for (review of #1697, note a: bounded).
     const extraRead = useRef(false);
     // After an add: the new card, whose "…" takes focus once it is drawn; `read`: the add's read of Home has answered, so a
@@ -1255,17 +1695,15 @@ export function HomePage({ identity, visitor, onNavigate, onSeeWords, saveSearch
     const keep = useCallback((a: HomeAnswer, l: HomeLayoutV2 | null, epoch: number) => {
         void writeCachedHome(cacheKey, {
             answer: a, asked: builtForRef.current, etag: etagRef.current, layout: l, layoutUnsaved: unsavedRef.current,
-            ...(overRef.current !== undefined ? { localOnlyOver: overRef.current, localOnlySent: overSentRef.current } : {}), savedAt: Date.now(),
+            savedAt: Date.now(),
         }, epoch);
     }, [cacheKey]);
 
     const draw = (l: HomeLayoutV2 | null) => { drawnRef.current = l; setLayout(l); };
 
     /*
-     * Save the layout on the account, as the phone does (apps/native/app/(tabs)/index.tsx pushLayout). A 400 from a node
-     * whose Home answer is version 1 (or has none) is a node from before the card frame: the cards stay in this browser,
-     * Arrange says so, and they are sent again at the next landing, never in a loop (CARD-FRAME §2.3). Any other refusal:
-     * the account's copy stands and this one is never sent again by itself. A success clears both.
+     * Save the layout on the account, as the phone does (apps/native/app/(tabs)/index.tsx pushLayout). A refusal: the
+     * account's copy stands and this one is never sent again by itself. A success clears it.
      */
     const saveLayout = useCallback((next: HomeLayoutV2): Promise<void> => {
         // Signed out or cleared, here or in another tab: nothing more is sent as that account.
@@ -1273,7 +1711,6 @@ export function HomePage({ identity, visitor, onNavigate, onSeeWords, saveSearch
         if (!publicKey || epoch === null) return Promise.resolve();
         const seq = ++layoutSeq.current;
         savingLayout.current += 1;
-        if (overRef.current !== undefined) overSentRef.current = rememberMarkSent(overSentRef.current, next);
         return saveHomePreferences(publicKey, { 'home.layout': next })
             .finally(() => { savingLayout.current -= 1; })
             .then((r) => {
@@ -1283,12 +1720,6 @@ export function HomePage({ identity, visitor, onNavigate, onSeeWords, saveSearch
                 // finding 2). Otherwise this answer marked it saved and it waited, unsent, for some later read.
                 const waiting = unsavedRef.current && layoutRef.current && layoutRef.current !== next ? layoutRef.current : null;
                 unsavedRef.current = false;
-                refusedLanding.current = false;
-                // On the account now: the list is the member's, no longer an edit on an unknown one (the phone's
-                // clearPhoneOnly; review of #1701, finding 1: the next edit was otherwise thrown away unsent).
-                overRef.current = undefined;
-                overSentRef.current = [];
-                setNotOnAccount(false);
                 // What the node kept: this layout, or a newer one saved from another device (a phone's, another tab's).
                 const kept = readLayout(r['home.layout']);
                 if (kept && (kept.updatedAt ?? '') > (next.updatedAt ?? '')) {
@@ -1313,14 +1744,7 @@ export function HomePage({ identity, visitor, onNavigate, onSeeWords, saveSearch
                 // Not a refusal (no connection, a timeout, too many): kept in this browser, sent again after the next read.
                 if (typeof code !== 'number' || code < 400 || code >= 500 || code === 408 || code === 429) return;
                 const answered = answerRef.current?.layout;
-                if (code === 400 && (!answered || layoutV1Of(answered))) {
-                    refusedLanding.current = true;
-                    setNotOnAccount(true);
-                    return;
-                }
                 unsavedRef.current = false;
-                overRef.current = undefined;
-                overSentRef.current = [];
                 const account = readLayout(answered);
                 layoutRef.current = account;
                 draw(account);
@@ -1361,7 +1785,7 @@ export function HomePage({ identity, visitor, onNavigate, onSeeWords, saveSearch
             if (read?.notModified && answerRef.current) {
                 recordHomeAnswer(answerRef.current, publicKey);
                 builtForRef.current = sent ?? builtFor(answerRef.current);
-                if (unsavedRef.current && layoutRef.current && savingLayout.current === 0 && !refusedLanding.current) void saveLayout(layoutRef.current);
+                if (unsavedRef.current && layoutRef.current && savingLayout.current === 0) void saveLayout(layoutRef.current);
                 // The account's interests are the ones in the copy drawn: a change made here that never reached them is
                 // sent again while they are unchanged since (lib/home-interests.ts).
                 const me = answerRef.current.me;
@@ -1379,35 +1803,13 @@ export function HomePage({ identity, visitor, onNavigate, onSeeWords, saveSearch
             if (!a || typeof a !== 'object' || !a.cards || typeof a.cards !== 'object' || Array.isArray(a.cards)) throw new Error('not a Home answer');
             recordHomeAnswer(a, publicKey);
             etagRef.current = read && !read.notModified ? read.etag : null;
-            // Which list stands (lib/home-layout.ts pickLayout): the account's or this browser's, by date, with the standby tie
-            // and the empty version-1 "unknown" rule. A visitor keeps no layout.
+            // Which list stands (lib/home-layout.ts pickLayout): the account's or this browser's, by date. A visitor keeps no layout.
             const account = readLayout(a.layout);
-            const v1 = layoutV1Of(a.layout);
             const local = layoutRef.current;
             const member = !!a.me && !a.welcome;
-            if (member && overRef.current !== undefined && ownMarkedSave(account, v1, overSentRef.current)) {
-                // This browser's own marked save, read back (the read overtook the save's answer): the account's list is
-                // known and is this browser's, so the mark goes and the dates decide (a newer edit made since wins).
-                overRef.current = undefined;
-                overSentRef.current = [];
-            }
-            const pick = member ? pickLayout(account, local, v1, overRef.current) : { layout: null, push: false };
-            if (member && account && !v1) {
-                // A version-2 answer: this node keeps the new shape, so nothing waits on it any more.
-                refusedLanding.current = false;
-                setNotOnAccount(false);
-                // The account's real list is back: it stands, and the edit made on the unknown one goes, unsent.
-                if (overRef.current !== undefined && !pick.push) { overRef.current = undefined; overSentRef.current = []; }
-            }
-            // The newcomer's list drawn for an unknown account list is not this browser's copy: nothing of it is sent.
-            const unknown = member && !local && !!v1?.empty;
+            const pick = member ? pickLayout(account, local) : { layout: null, push: false };
             unsavedRef.current = !!pick.layout && pick.layout === local && (pick.push || unsavedRef.current);
-            layoutRef.current = unknown ? null : pick.layout;
-            const fewerFrom = v1?.empty && !local ? null : account;
-            if (member && publicKey && fewerCardsNews(fewerFrom, local, a.me, Date.now()) && !readFlag(fewerKey(publicKey))) {
-                writeFlag(fewerKey(publicKey));
-                setFewerOpen(true);
-            }
+            layoutRef.current = pick.layout;
             if (publicKey && a.me) {
                 // The account's interests are this browser's Market favourites too; a change made here that never reached
                 // the account (while it is unchanged since), and ones an older build kept only here, are sent up instead.
@@ -1423,9 +1825,8 @@ export function HomePage({ identity, visitor, onNavigate, onSeeWords, saveSearch
             setStatus('ready');
             setFailure(null);
             keep(a, layoutRef.current, epoch);
-            // This browser's list, newer than the account's (an edit made offline, or one whose save failed), is sent; one the
-            // node refused as a shape it doesn't know yet only at the next landing.
-            const saving = unsavedRef.current && layoutRef.current && !refusedLanding.current && savingLayout.current === 0
+            // This browser's list, newer than the account's (an edit made offline, or one whose save failed), is sent.
+            const saving = unsavedRef.current && layoutRef.current && savingLayout.current === 0
                 ? saveLayout(layoutRef.current) : null;
             // The list drawn asks for cards this answer wasn't built for (a first landing here, or another device's edit), or
             // has Home's point go otherwise (a saved search closer than the list it was read by): one more read for them,
@@ -1441,13 +1842,16 @@ export function HomePage({ identity, visitor, onNavigate, onSeeWords, saveSearch
         } catch (e) {
             if (!mounted.current || !holds(epoch)) return;
             const standing = standingFromRefusal(e);
-            if (standing) {
+            // The web app is pointed at a server not known to run 1.4.0 (lib/node-version-gate.ts): the gate's own line, which
+            // says what it is, and nothing drawn from before. Never "couldn't reach" or "showing what we had".
+            const refused = standing ? standing.sentence : isNodeTooOldError(e) ? e.message : null;
+            if (refused) {
                 answerRef.current = null;
                 setAnswer(null);
                 statusRef.current = 'failed';
                 setStatus('failed');
-                setFailure({ message: standing.sentence });
-                setLive(standing.sentence);
+                setFailure({ message: refused });
+                setLive(refused);
             } else if (answerRef.current) {
                 statusRef.current = 'offline';
                 setStatus('offline');
@@ -1456,9 +1860,8 @@ export function HomePage({ identity, visitor, onNavigate, onSeeWords, saveSearch
                 statusRef.current = 'failed';
                 setStatus('failed');
                 const code = (e as { status?: number } | null)?.status;
-                // 404: a server from before Home (lib/api.ts isRouteMissing).
                 const said = (e as Error | null)?.message;
-                setFailure(code === 404 ? 'notOnNode' : (code === 401 || code === 403) && said ? { message: said } : 'failed');
+                setFailure((code === 401 || code === 403) && said ? { message: said } : 'failed');
             }
         } finally {
             inFlight.current = false;
@@ -1487,9 +1890,6 @@ export function HomePage({ identity, visitor, onNavigate, onSeeWords, saveSearch
         etagRef.current = null;
         layoutRef.current = null;
         drawnRef.current = null;
-        overRef.current = undefined;
-        overSentRef.current = [];
-        refusedLanding.current = false;
         extraRead.current = false;
         builtForRef.current = null;
         setAnswer(null);
@@ -1520,12 +1920,10 @@ export function HomePage({ identity, visitor, onNavigate, onSeeWords, saveSearch
                 builtForRef.current = cached.asked ?? null;
                 etagRef.current = cached.etag;
                 layoutRef.current = cached.layout;
-                overRef.current = cached.localOnlyOver;
-                overSentRef.current = cached.localOnlySent ?? [];
                 unsavedRef.current = cached.layoutUnsaved;
                 setAnswer(cached.answer);
                 const ans = cached.answer;
-                draw(ans.me && !ans.welcome ? pickLayout(readLayout(ans.layout), cached.layout, layoutV1Of(ans.layout), cached.localOnlyOver).layout : null);
+                draw(ans.me && !ans.welcome ? pickLayout(readLayout(ans.layout), cached.layout).layout : null);
             }
         }).finally(() => {
             if (!cancelled) void fetchHomeRef.current('landing');
@@ -1543,8 +1941,6 @@ export function HomePage({ identity, visitor, onNavigate, onSeeWords, saveSearch
         etagRef.current = null;
         layoutRef.current = null;
         drawnRef.current = null;
-        overRef.current = undefined;
-        overSentRef.current = [];
         builtForRef.current = null;
         unsavedRef.current = false;
         setAnswer(null);
@@ -1553,7 +1949,6 @@ export function HomePage({ identity, visitor, onNavigate, onSeeWords, saveSearch
         setArranging(false);
         setPickerOpen(false);
         setSettingsFor(null);
-        setNotOnAccount(false);
         // Said in the same render as her Home goes, never a moment of "Loading" between.
         if (end === 'signed-out' && publicKey) {
             statusRef.current = 'signed-out';
@@ -1565,23 +1960,25 @@ export function HomePage({ identity, visitor, onNavigate, onSeeWords, saveSearch
 
     // Doorbells, the tab coming back, and the safety poll.
     useEffect(() => {
-        let timer: ReturnType<typeof setTimeout> | null = null;
+        const settle = createHomeBellSettle({ run: () => { void fetchHomeRef.current('doorbell'); }, settleMs: HOME_DOORBELL_DEBOUNCE_MS });
         let stale = false;
         let openedAt = 0;
-        const ring = () => {
+        // `crowd`: the bell reached every tab near it at once, so this tab waits its own random turn (createHomeBellSettle).
+        const ring = (crowd: boolean) => {
             if (document.hidden) { stale = true; return; }
-            if (timer) clearTimeout(timer);
-            timer = setTimeout(() => { timer = null; void fetchHomeRef.current('doorbell'); }, HOME_DOORBELL_DEBOUNCE_MS);
+            settle.ring(crowd);
         };
         const offOpen = onSocketOpen(() => { openedAt = Date.now(); });
-        const offSync = onSyncActivity(() => {
+        const offSync = onSyncActivity((run) => {
             // The socket's own catch-up as it opens, just after Home was read: nothing has happened yet.
             if (Date.now() - openedAt < 2_000 && openedAt - lastStart.current < SOCKET_OPEN_QUIET_MS && lastStart.current > 0) return;
-            ring();
+            // A run asked for only by new listings by someone else (lib/sync-coordinator SyncScope) is a crowd's.
+            ring(run?.scope === 'listings');
         });
-        const offLive = onLivePostChange(() => ring());
-        // A new notice (an announcement, a moderation notice): "From your community" comes with the alert (§5.2).
-        const offNotice = onSystemAnnouncement(() => ring());
+        // A listing by someone else, written into the lists ahead of any read (lib/live-posts): a crowd's too.
+        const offLive = onLivePostChange(() => ring(true));
+        // A new notice (an announcement, a moderation notice): "From your community" comes with the alert (§5.2), 3 s on.
+        const offNotice = onSystemAnnouncement(() => ring(false));
         // The member put a notice away (the alert, or Home's own Mark as read): the card goes now, not at the next poll.
         const onSeen = () => { void fetchHomeRef.current('doorbell'); };
         window.addEventListener(NOTICES_SEEN_EVENT, onSeen);
@@ -1597,7 +1994,7 @@ export function HomePage({ identity, visitor, onNavigate, onSeeWords, saveSearch
         document.addEventListener('visibilitychange', onVisibility);
         const poll = setInterval(() => { if (!document.hidden) void fetchHomeRef.current('poll'); }, withJitter(HOME_SAFETY_POLL_MS));
         return () => {
-            if (timer) clearTimeout(timer);
+            settle.cancel();
             offOpen();
             offSync();
             offLive();
@@ -1661,27 +2058,85 @@ export function HomePage({ identity, visitor, onNavigate, onSeeWords, saveSearch
     const now = Date.now();
     const myInterests = interests ?? answer?.me?.interests ?? [];
     const hasOpenKnock = knocks.some(k => !k.cancelledAt && knockStillAnswerable(k, now));
-    const shown = answer ? shownFrame(answer, layout, { now, interests: myInterests, interestsOpen, tipsUp: !!tipsView, tourOver, hasOpenKnock, knocks }) : [];
+    /** The reader's role, when Welcome's links need it (roleForWelcome, below). */
+    const [inviteRole, setInviteRole] = useState<string | null | undefined>(undefined);
+    // The community's welcome (core communityWelcomeCard, the phone's one rule from slice S7; here slice W2): a member's, a
+    // newcomer's until its own × (the layout's COMMUNITY_WELCOME_DISMISSED_KEY, on the account), drawn only with something to
+    // say: the owners' words, who brought them, the first one here, or an owner's way to write one. The web's lobby (a visitor)
+    // and a suspended member get none, as the web's other member cards.
+    const welcomeMember = !!answer?.me && !answer.welcome && !visitor && answer.me.standing === 'member';
+    const welcomeDismissedAt = layout?.dismissed?.[COMMUNITY_WELCOME_DISMISSED_KEY] ?? null;
+    const welcomeCard = answer && welcomeMember ? communityWelcomeCard(answer, { role: inviteRole, dismissedAt: welcomeDismissedAt, now }) : null;
+    const communityWelcome: CommunityWelcomeProps | null = answer && welcomeCard ? {
+        card: welcomeCard,
+        onSayHello: (key) => onNavigate('messages', key),
+        // Only where the reader can invite (core readerMayInvite, the phone's rule): where only admins invite, once the node
+        // has said they are an owner or admin.
+        onInvite: readerMayInvite(answer.features, inviteRole) ? () => onNavigate('people-invites') : undefined,
+        // Written in the community's Settings (slice S6), which only its owners open.
+        writeHref: `${getNodeApiUrl()}/settings#from=pwa`,
+        // Its × is kept on the account (dismissWelcomeFrom); focus goes to the first heading left, never to <body>.
+        onAway: () => {
+            if (changeLayout(current => dismissWelcomeFrom(current, Date.now()))) {
+                setTimeout(() => gridRef.current?.querySelector<HTMLElement>('h2[tabindex="-1"]')?.focus(), 0);
+            }
+        },
+    } : null;
+    // "Riverside's welcome ›" on the community card: the owners' words again whenever the welcome itself is not drawn (put away,
+    // or past the newcomer's days), so they are never on Home twice (core communityWelcomeAgainLine, the phone's rule, §4.2).
+    const welcomeAgainWords = answer && welcomeMember && !welcomeCard ? communityWelcomeWords(answer) : null;
+    const welcomeAgainLine = welcomeAgainWords && answer ? communityWelcomeAgainLine(answer) : null;
+    const welcomeAgain = welcomeAgainWords && welcomeAgainLine ? <CommunityWelcomeAgain line={welcomeAgainLine} words={welcomeAgainWords} /> : null;
+    // Credit someone gave them (core giftCard, DESIGN-credit-unlock-offer-fable.md §2.5, slice FO4; the phone's FO3): the full
+    // card, its one-line band after "Not now" (kept on the account, GIFT_NOT_NOW_KEY), or the thank-you once it opened. A
+    // member's own, never a visitor's or a suspended member's; none where Beans are off. A thank-you closed over another
+    // screen (lib/gift-moment.ts) counts at once and is kept on the account below.
+    const giftCommunityName = typeof answer?.cards.community?.name === 'string' ? answer.cards.community.name : '';
+    useEffect(() => { noteGiftContext({ community: giftCommunityName, stars: starterStars, gift: answer?.me?.gift ?? null }); }, [giftCommunityName, starterStars, answer?.me?.gift]);
+    const giftGuide = useIdeasGuide(!!answer?.me?.gift);
+    const thankedAway = peekGiftThanked();
+    const giftDismissed = thankedAway ? { ...(layout?.dismissed ?? {}), [GIFT_THANKED_KEY]: thankedAway } : layout?.dismissed ?? null;
+    const gift = answer && welcomeMember ? giftCard({
+        gift: answer.me?.gift, community: giftCommunityName, me: identity?.callsign ?? '', dismissed: giftDismissed,
+        beans: answer.features.beans !== false, guide: giftGuide, wide: cols > 1, expand: giftExpand,
+    }) : null;
+    // Kept on the account once Home has landed (dismissGift keeps the later stamp); until then it counts here as it is.
+    useEffect(() => {
+        const at = peekGiftThanked();
+        if (at && answer?.me && changeLayout(current => dismissGift(current, GIFT_THANKED_KEY, Date.now(), at))) takeGiftThanked();
+    }, [answer]);
+    const giftIdeas = gift?.kind === 'card' && cols > 1 ? giftIdeasSheet({ stars: starterStars, beans: answer?.features.beans !== false, guide: giftGuide, gift: answer?.me?.gift }) : null;
+    const shown = answer ? shownFrame(answer, layout, { now, interests: myInterests, interestsOpen, tipsUp: !!tipsView, tourOver, hasOpenKnock, knocks, wordsKeptHere, communityWelcome: !!communityWelcome, giftCard: !!gift }) : [];
     /** The layout edits start from: the one drawn, or the starter set for a Home never saved once the tour has ended. */
     const drawnBase = () => shownLayout(answerRef.current, drawnRef.current, { tourOver: tourOverRef.current });
     const startUp = shown.some(c => c.type === 'start');
     const isVisitor = !answer || !!answer.welcome || !answer.me;
     const notesUnderFirst = cols === 1 || (!!shown[0] && spansRow(shown[0].type));
-    // In Arrange the grid holds the folded cards, drawn or not; null: Home as usual.
+    // Arrange (slice A1): Home as it is drawn, nothing folded and nothing moved. `arrangeList` is every card on the member's list
+    // this node can show; those Home draws stay in the grid exactly where they stand, and the rest (nothing to show now) go
+    // to the strip under them. null: Home as usual.
     const foldedPins = answer ? currentPins(answer, now) : [];
-    const folded = arranging && answer && !isVisitor
+    const arrangeList = arranging && answer && !isVisitor
         ? arrangeCards(cardOrder(shownLayout(answer, layout, { tourOver }), foldedPins), shown, type => cardOnNode(type, frameOf(answer)), foldedPins)
             .filter(c => c.type !== FIXED_LAST || !!answer.cards.community)
         : null;
-    const inArrange = !!folded;
-    inArrangeNow.current = inArrange;
-    // Dragging a band (L3): the lifted card's place is live, so the cards are laid out in the order the drop would make.
-    const drag = useArrangeDrag({
-        gridRef, enabled: inArrange, onDrop: dropInArrange,
-        ids: (folded ?? []).filter(c => canMoveCard(c.type, foldedPins)).map(c => c.id),
-    });
-    const liveFolded = folded && drag.lift ? reorderAmong(folded, drag.lift.id, drag.lift.to, foldedPins) : folded;
-    const shownKey = (liveFolded ?? shown).map(c => `${c.id}:${c.type}`).join(',');
+    const inArrange = !!arrangeList;
+    /** Whether Home draws this card now: it has something to say, and "Your way back in" has been drawn (it can put itself away). */
+    const drawnNow = (c: Pick<HomeCardInstance, 'id' | 'type'>) => shown.some(s => s.id === c.id) && (c.type !== 'safety' || safetyDrawn);
+    // A card drawn as arriving (slice K7) is not on the member's list: with nothing to show it is not in the strip either.
+    const idle = arrangeList ? arrangeList.filter(c => !drawnNow(c) && !isArrivingCard(shownLayout(answer, layout, { tourOver }), c.id)) : [];
+    const idleKey = idle.map(c => c.id).join(',');
+    // The cards Arrange moves among: the drawn cards that stand on the member's list, in the saved order. The cards with
+    // nothing to show keep their slots in that list, untouched, which is what lets a card move among the ones a member sees.
+    const savedIds = new Set(inArrange ? listOf(shownLayout(answer, layout, { tourOver })).map(c => c.id) : []);
+    // A card drawn as arriving (slice K7) moves too: the move keeps it first (on the list, stamped), then moves it.
+    // The welcome's row is not arrangeable (DESIGN-onboarding-home-landing-fable.md §4.1): it keeps its place and leaves by its own buttons.
+    const movableNow = inArrange ? shown.filter(c => drawnNow(c) && c.type !== 'start' && canMoveCard(c.type, foldedPins) && (savedIds.has(c.id) || isArrivingCard(shownLayout(answer, layout, { tourOver }), c.id))) : [];
+    // Dragging a card (A2): the lifted card's place is live, so the cards are laid out in the order the drop would make.
+    const movableIds = movableNow.map(c => c.id);
+    const drag = useArrangeDrag({ gridRef, enabled: inArrange, onDrop: dropInArrange, ids: movableIds, place: placeInArrange });
+    const liveShown = inArrange && drag.lift ? reorderIds(shown, movableIds, drag.lift.id, drag.lift.to) : shown;
+    const shownKey = liveShown.map(c => `${c.id}:${c.type}`).join(',');
 
     // Each child reports its own height at mount and by its own ResizeObserver, but that comes a frame late, so when the
     // columns or the list change every child is read here, before the paint. The grid's direct children are the packed ones.
@@ -1695,47 +2150,68 @@ export function HomePage({ identity, visitor, onNavigate, onSeeWords, saveSearch
         }
         const now = Date.now();
         setCardHeights(prev => settleHeights(prev, seen, now));
-    }, [cols, shownKey, inArrange, notesUnderFirst, fewerOpen, hintOpen, safetyDrawn]);
+    }, [cols, shownKey, inArrange, idleKey, notesUnderFirst, hintOpen, safetyDrawn]);
+
+    /**
+     * The grid's children in packing order, for the cards in `cards`' order: what Home packs, and what a held card's place is
+     * worked out on (`placeInArrange`), so the two can never disagree. `heightOf` gives each one's height.
+     */
+    function packItems(cards: readonly HomeCardInstance[], heightOf: (id: string) => number): PackableCard[] {
+        const items: PackableCard[] = [];
+        // Arrange's two extras come after every drawn card and are full rows, so no drawn card changes its cell when Arrange
+        // opens: the packing places in order, and a full row waits for every column. The strip, when there is one, then the tile.
+        const extras: PackableCard[] = [
+            ...(idleKey ? [{ id: ARRANGE_STRIP, height: heightOf(ARRANGE_STRIP), fullRow: true }] : []),
+            { id: ARRANGE_ADD, height: heightOf(ARRANGE_ADD), fullRow: true },
+        ];
+        for (let i = 0; i < cards.length; i++) {
+            const card = cards[i];
+            if (card.type === 'safety' && !safetyDrawn) continue;
+            // Arrange's strip and tile stand last, before the community card.
+            if (inArrange && card.type === FIXED_LAST) items.push(...extras);
+            items.push({ id: card.id, height: heightOf(card.id), fullRow: spansRow(card.type) });
+            if (i === 0 && notesUnderFirst) {
+                if (hintOpen && !isVisitor && !startUp) items.push({ id: NOTE_HINT, height: heightOf(NOTE_HINT), fullRow: true });
+            }
+        }
+        if (inArrange && !cards.some(c => c.type === FIXED_LAST)) items.push(...extras);
+        return items;
+    }
 
     const packedList = useMemo(() => {
         if (cols <= 1 || typeof ResizeObserver === 'undefined') return [];
         if (Object.keys(cardHeights).length === 0) return [];
-        const items: PackableCard[] = [];
-        const tile = { id: ARRANGE_ADD, height: cardHeights[ARRANGE_ADD]?.height ?? 0 };
-        const cards = liveFolded ?? shown;
-        for (let i = 0; i < cards.length; i++) {
-            const card = cards[i];
-            if (!inArrange && card.type === 'safety' && !safetyDrawn) continue;
-            // Arrange's tile stands last, before the community card.
-            if (inArrange && card.type === FIXED_LAST) items.push(tile);
-            items.push({
-                id: card.id,
-                height: cardHeights[card.id]?.height ?? 0,
-                fullRow: spansRow(card.type),
-            });
-            if (!inArrange && i === 0 && notesUnderFirst) {
-                if (fewerOpen && !isVisitor) {
-                    items.push({
-                        id: NOTE_FEWER,
-                        height: cardHeights[NOTE_FEWER]?.height ?? 0,
-                        fullRow: true,
-                    });
-                }
-                if (hintOpen && !isVisitor && !startUp) {
-                    items.push({
-                        id: NOTE_HINT,
-                        height: cardHeights[NOTE_HINT]?.height ?? 0,
-                        fullRow: true,
-                    });
-                }
-            }
-        }
-        if (inArrange && !cards.some(c => c.type === FIXED_LAST)) items.push(tile);
-        return packHome(items, cols);
-    }, [cols, shownKey, inArrange, cardHeights, notesUnderFirst, fewerOpen, hintOpen, isVisitor, startUp, safetyDrawn]);
+        return packHome(packItems(liveShown, (id) => cardHeights[id]?.height ?? 0), cols);
+    }, [cols, shownKey, inArrange, idleKey, cardHeights, notesUnderFirst, hintOpen, isVisitor, startUp, safetyDrawn]);
 
     const packedMap = useMemo(() => new Map(packedList.map(p => [p.id, p])), [packedList]);
     const isPacked = typeof ResizeObserver !== 'undefined' && cols > 1 && packedList.length > 0;
+
+    /**
+     * Where a held card lands with the pointer at `point` (px from the grid's corner): core's `placeLifted` (design §2.3) on
+     * the same packing the grid draws. Packed, the cells are the packing's, from the heights it packs with and the columns
+     * as drawn (each at most 576 px, the grid centred); one column is the cards as they stand, each with its margins.
+     */
+    function placeInArrange(id: string, point: { x: number; y: number }, current: number): number {
+        const grid = gridRef.current;
+        if (!grid) return current;
+        const width = grid.clientWidth;
+        const n = isPacked ? cols : 1;
+        const colWidth = Math.min(HOME_COLUMN_MAX, (width - (n - 1) * HOME_COLUMN_GAP) / n);
+        const left = (width - (n * colWidth + (n - 1) * HOME_COLUMN_GAP)) / 2;
+        let heightOf = (k: string) => cardHeights[k]?.height ?? 0;
+        if (!isPacked) {
+            const outer = new Map<string, number>();
+            for (const el of Array.from(grid.children) as HTMLElement[]) {
+                const k = packIdOf(el);
+                const css = getComputedStyle(el);
+                if (k) outer.set(k, packedHeight(el) + (parseFloat(css.marginTop) || 0) + (parseFloat(css.marginBottom) || 0));
+            }
+            heightOf = (k) => outer.get(k) ?? 0;
+        }
+        const items = packItems(shown, heightOf).map(it => ({ ...it, movable: movableIds.includes(it.id) }));
+        return placeLifted(items, id, { x: point.x - left, y: point.y }, n, colWidth, isPacked ? HOME_COLUMN_GAP : 0, current);
+    }
 
     // ── Arrange (DESIGN-home-layout-fable.md §3.2) ──
     // The card it was entered from, whose "…" takes focus back at Done (Arrange › when there is none).
@@ -1746,16 +2222,21 @@ export function HomePage({ identity, visitor, onNavigate, onSeeWords, saveSearch
     const focusArrow = useRef<{ id: string; dir: 'up' | 'down' } | null>(null);
     /** A drag let go (L3): the same list an arrow would have made, saved at once; focus and scroll go where the card landed. */
     function dropInArrange(id: string, to: number) {
-        const card = folded?.find(c => c.id === id);
-        if (!folded || !card) return;
+        const card = movableNow.find(c => c.id === id);
+        if (!card) return;
         focusArrow.current = { id, dir: 'up' };
-        if (!changeLayout((l) => moveCardTo(l, id, to, folded, Date.now(), foldedPins))) { focusArrow.current = null; return; }
-        setLive(arrangeMovedLine(cardLabelName(card, String(answer?.profile)), to + 1, folded.filter(c => canMoveCard(c.type, foldedPins)).length));
+        if (!changeLayout((l) => moveCardTo(l, id, to, movableNow, Date.now(), foldedPins))) { focusArrow.current = null; return; }
+        setLive(arrangeMovedLine(cardLabelName(card, String(answer?.profile)), to + 1, movableNow.length));
     }
-    function startArrange(from?: string) {
+    // Arrange opened by a hold whose press goes on as a drag: the page stays where it is under the finger (no scroll to the card).
+    const arrangeHeld = useRef(false);
+    function startArrange(from?: string, press?: HeldPress) {
         arrangeFrom.current = from ?? null;
+        arrangeHeld.current = !!press;
         setArranging(true);
-        setLive(t(ARRANGE_WORDS.opened));
+        setLive(t(ARRANGE_WORDS.openedDrag));
+        // The hold goes on as a drag (A2): the card lifts as soon as Arrange has drawn it.
+        if (from && press) drag.adopt(from, press);
     }
     function endArrange(quiet = false) {
         arrangeBack.current = { quiet };
@@ -1787,9 +2268,12 @@ export function HomePage({ identity, visitor, onNavigate, onSeeWords, saveSearch
         if (inArrange) {
             const id = arrangeFrom.current;
             const arrow = id && (page?.querySelector<HTMLElement>(`[data-testid="home-arrange-up-${id}"]:not([disabled])`) ?? page?.querySelector<HTMLElement>(`[data-testid="home-arrange-down-${id}"]:not([disabled])`));
-            (arrow || page?.querySelector<HTMLElement>('[data-testid="home-arrange-done"]'))?.focus();
-            if (arrow) arrow.closest('section')?.scrollIntoView?.({ block: 'center' });
-            else page?.scrollIntoView?.({ block: 'start' });
+            const held = arrangeHeld.current;
+            arrangeHeld.current = false;
+            (arrow || page?.querySelector<HTMLElement>('[data-testid="home-arrange-done"]'))?.focus(held ? { preventScroll: true } : undefined);
+            // Opened by a hold: the card is under the finger that holds it, so nothing scrolls.
+            if (!held && arrow) arrow.closest('section')?.scrollIntoView?.({ block: 'center' });
+            else if (!held) page?.scrollIntoView?.({ block: 'start' });
             // Escape is Done, unless a dialog in front has the keys (components/dialog-focus.ts).
             const onKey = (e: KeyboardEvent) => {
                 if (e.key !== 'Escape' || e.defaultPrevented || document.querySelector('[aria-modal="true"]')) return;
@@ -1819,34 +2303,24 @@ export function HomePage({ identity, visitor, onNavigate, onSeeWords, saveSearch
         arrow?.focus();
         arrow?.closest('section')?.scrollIntoView?.({ block: 'nearest' });
     }, [layout]);
-    // The fold shows as a quick settle, and a moved card slides from where it stood (none with reduced motion).
+    // A moved card slides from where it stood (none with reduced motion), the held card too: it is the preview of the drop,
+    // and its band is in the pointer's hand (A2). Entering Arrange moves nothing, so it has no settle of its own.
     const stood = useRef(new Map<string, { x: number; y: number }>());
-    const wasFolded = useRef(false);
-    const liftedId = drag.lift?.id;
     useLayoutEffect(() => {
         const grid = gridRef.current;
         const calm = reducedMotion();
-        if (wasFolded.current !== inArrange) {
-            wasFolded.current = inArrange;
-            if (!calm) grid?.animate?.([{ opacity: 0.6 }, { opacity: 1 }], { duration: 200, easing: 'ease-out' });
-        }
-        const dropped = drag.settle.current;
-        drag.settle.current = null;
         if (!inArrange || !grid) { stood.current = new Map(); return; }
         const box = grid.getBoundingClientRect();
         const next = new Map<string, { x: number; y: number }>();
         for (const el of Array.from(grid.children) as HTMLElement[]) {
             const id = packIdOf(el);
-            // The card in the air follows the pointer; it is back in its slot, or let go from where it was, below.
-            if (!id || id === liftedId) continue;
+            if (!id) continue;
             const r = el.getBoundingClientRect();
             const at = { x: r.left - box.left, y: r.top - box.top };
-            const was = dropped?.id === id ? dropped : stood.current.get(id);
-            const letGo = was === dropped;
+            const was = stood.current.get(id);
             next.set(id, at);
             if (!calm && was && (was.x !== at.x || was.y !== at.y)) {
-                const from = `translate(${was.x - at.x}px, ${was.y - at.y}px)${letGo ? ' scale(1.02)' : ''}`;
-                el.animate?.([{ transform: from }, { transform: 'none' }], { duration: 150, easing: 'ease-out' });
+                el.animate?.([{ transform: `translate(${was.x - at.x}px, ${was.y - at.y}px)` }, { transform: 'none' }], { duration: 150, easing: 'ease-out' });
             }
         }
         stood.current = next;
@@ -1892,10 +2366,12 @@ export function HomePage({ identity, visitor, onNavigate, onSeeWords, saveSearch
     // The bar is App's (lib/tour-store.ts); Home lends it the chips (Add's own path) and applies the end as it opens: one
     // layout write, then the account's record. Nothing here starts a tour by itself.
     // With the global showcase on, Commons and Ledger are previews there and the tour has their steps, as the phone's does (T5).
-    const tourNode = { global: String(answer?.profile) === 'global', beans: answer?.features.beans !== false, showcase: answer?.features.showcase === true };
+    const tourNode = { global: String(answer?.profile) === 'global', beans: answer?.features.beans !== false, showcase: answer?.features.showcase === true, forum: forumOn(answer?.features) };
     const tourTotal = tourSteps('web', tourNode).length;
     const member = !!answer?.me && !answer.welcome && !visitor;
-    const chips = member && answer ? tourChips(frameOf(answer), null, { members: answer.cards.community?.members ?? null }) : [];
+    // The last step offers no chips any more (DESIGN-home-default-fable.md §2.3: Home already holds the default list); the
+    // bar's chip row is removed with Welcome's body in slice D3.
+    const chips: string[] = [];
     const addToHomeRef = useRef<(type: string) => void>(() => {});
     async function sendTourRecord(pk: string, record: ReturnType<typeof tourRecord>) {
         try {
@@ -1904,10 +2380,20 @@ export function HomePage({ identity, visitor, onNavigate, onSeeWords, saveSearch
         } catch (err) {
             // Offline or a node that is down: kept in this browser and sent on the next Home open. A node that refuses it
             // outright (4xx: a node from before the tour) drops it, as the phone does: the layout write ends the card here.
-            const status = (err as { status?: number } | null)?.status;
-            keepPendingTourRecord(pk, typeof status === 'number' && status >= 400 && status < 500 ? null : record);
+            // A busy network's 429 is no refusal: the record is kept (lib/tour-store.ts tourRecordRefused).
+            keepPendingTourRecord(pk, tourRecordRefused(err) ? null : record);
         }
     }
+    /**
+     * "I still have my 12 words" (DESIGN-home-default-fable.md §2.5): kept on the account, so the phone and the web agree, and
+     * First steps' line and the card end here at once. Offline, this browser's record of the card keeps it put away.
+     */
+    function keepWords() {
+        if (!publicKey) return;
+        setWordsKeptHere(true);
+        keepWordsOnAccount(publicKey, 'Home');
+    }
+    useEffect(() => { if (!inArrange) setResetUndo(null); }, [inArrange]);
     function applyTourEnd(kind: 'done' | 'skipped') {
         if (!publicKey) return;
         const answered = answerRef.current;
@@ -1915,7 +2401,7 @@ export function HomePage({ identity, visitor, onNavigate, onSeeWords, saveSearch
         setTourOver(true);
         setTourProgress(null);
         if (answered?.me && !answered.welcome) {
-            changeLayout(() => endTourLayout(drawnRef.current, { pinned: currentPins(frameOf(answered)) }), { reread: true });
+            changeLayout(() => endTourLayout(drawnRef.current), { reread: true });
         }
         if (kind === 'done') { setHintOpen(false); writeFlag(hintKey(publicKey)); }
         else setHintOpen(!readFlag(hintKey(publicKey)));
@@ -1926,8 +2412,9 @@ export function HomePage({ identity, visitor, onNavigate, onSeeWords, saveSearch
         const answered = answerRef.current;
         tourOverRef.current = false;
         setTourOver(false);
-        // The card returns until the tour ends again: on a Home already set up it is put back on top (the end takes it off).
-        if (answered?.me && drawnRef.current) {
+        // The card returns until the tour ends again: on a Home already set up it is put back on top (the end takes it off),
+        // inside Welcome's seven days only (§2.3): past them it would never be drawn, and the tour starts all the same.
+        if (answered?.me && drawnRef.current && welcomeDrawn(false, answered.me.joinedAt)) {
             const r = addCard(drawnRef.current, 'start', Date.now(), { pinned: currentPins(frameOf(answered)) });
             if (r.ok) changeLayout(() => r.layout);
         }
@@ -1951,6 +2438,23 @@ export function HomePage({ identity, visitor, onNavigate, onSeeWords, saveSearch
         const pending = pendingTourRecord(publicKey);
         if (pending && !tourRun) void sendTourRecord(publicKey, pending);
     }, [publicKey, member, landing, !!tourRun]);
+    // "I still have my 12 words" (or Yes after the kit, or the sign-up tick) said where the node couldn't hear it is sent
+    // again at each landing until it lands (lib/words-kept.ts), as the phone does at its Home landing.
+    useEffect(() => {
+        if (publicKey && member) void resendWordsKept(publicKey);
+    }, [publicKey, member, landing]);
+    // Welcome's "Invite someone ›" for an owner alone where only admins invite, and "Write your community's welcome ›" for an
+    // owner where none is written: the reader's role, asked once a page load (lib/api.ts myNodeRoleOnce) and only then, as the
+    // phone holds it (core readerMayInvite). Not heard: no link.
+    // The prompt is asked about only where an owner would see it (as the phone's usePromptRole does).
+    const roleForWelcome = !!answer && member && ((answer.features.invites === true && answer.features.door === 'admins' && welcomeFacts(answer).firstHere)
+        || (welcomeMember && !!communityWelcomeCard(answer, { role: 'owner', dismissedAt: welcomeDismissedAt, now })?.ownerPrompt));
+    useEffect(() => {
+        if (!roleForWelcome) return;
+        let live = true;
+        void myNodeRoleOnce().then((role) => { if (live) setInviteRole(role); });
+        return () => { live = false; };
+    }, [roleForWelcome]);
     const chipsKey = chips.join(',');
     useEffect(() => {
         if (!member || !answer) { lendTourHome(null); return; }
@@ -1983,23 +2487,14 @@ export function HomePage({ identity, visitor, onNavigate, onSeeWords, saveSearch
         const before = shownLayout(answered, drawnRef.current, { tourOver: tourOverRef.current });
         const next = make(before);
         if (!next) return false;
-        if (overRef.current === undefined && !layoutRef.current && layoutV1Of(answered.layout)?.empty) {
-            // Made while the account's list is unknown: this browser's only, until the account's real list answers.
-            overRef.current = rawDate(answered.layout);
-            overSentRef.current = [];
-        }
+        // Reset's Undo is offered only until the next edit (the director's rule, review of #3114): its line says "Home is back
+        // to how it started", true no longer once a card has moved, gone or come since. Reset itself offers it again after this.
+        setResetUndo(null);
         unsavedRef.current = true;
         layoutRef.current = next;
         draw(next);
         keep(answered, next, epoch);
-        if (overRef.current !== undefined) {
-            // Never sent by itself, as the account's real list may be back (the primary after a standby): a read decides,
-            // and sends the edit only if it still stands (review of #1699 confirmation, finding 1).
-            void fetchHomeRef.current('layout').then(opts.afterRead);
-            return true;
-        }
-        // Refused on this landing as a shape the node doesn't know yet: kept here, sent at the next landing.
-        const saving = refusedLanding.current ? Promise.resolve() : saveLayout(next);
+        const saving = saveLayout(next);
         // An add, a card's settings, Reset, or a card the answer wasn't built for: read Home again once the save is
         // answered (the node builds an instance from the settings it keeps). A move or a remove reads nothing.
         const pins = askPins(answered);
@@ -2028,6 +2523,12 @@ export function HomePage({ identity, visitor, onNavigate, onSeeWords, saveSearch
         if (!order) return;
         focusAfterHide.current = null;
         for (const id of order) {
+            // A strip row's Remove, or + Add a card once the strip is gone (Arrange).
+            if (id.startsWith('strip:')) {
+                const target = pageRef.current?.querySelector<HTMLElement>(id === 'strip:add' ? '[data-testid="home-arrange-add"]' : `[data-testid="home-arrange-remove-${id.slice('strip:'.length)}"]`);
+                if (target) { target.focus(); return; }
+                continue;
+            }
             const card = pageRef.current?.querySelector<HTMLElement>(`[data-testid="home-card-${id}"]`);
             if (!card) continue;
             const target = card.querySelector<HTMLElement>('[data-testid="home-card-menu"], [data-testid="home-arrange-open"], [data-testid^="home-arrange-up-"]:not([disabled]), [data-testid^="home-arrange-down-"]:not([disabled])')
@@ -2041,10 +2542,13 @@ export function HomePage({ identity, visitor, onNavigate, onSeeWords, saveSearch
     // another community's Home, deleted in a tab this one never heard).
     function toggleChip(id: string) {
         if (!publicKey || landedEpoch() === null) return;
+        const starring = !myInterests.includes(id);
         const next = toggleInterest(myInterests, id);
         setInterests(next);
         setInterestsOpen(true);
         void shareInterests(publicKey, next);
+        // A star, the member's own act: the moment for "Hear when a neighbour asks for one of these." (core's rule decides).
+        if (starring && askedPush) setStarred(n => n + 1);
     }
 
     function openTune() {
@@ -2133,7 +2637,7 @@ export function HomePage({ identity, visitor, onNavigate, onSeeWords, saveSearch
                     ) : status === 'failed' ? (
                         <div role="alert" data-testid="home-failed" className="bg-white dark:bg-nature-900 rounded-2xl border border-nature-200 dark:border-nature-800 p-4">
                             <p className="m-0 mb-3 text-sm text-nature-800 dark:text-nature-100">
-                                {failure === 'notOnNode' ? t(HOME_WORDS.notOnNode) : failure === 'failed' || !failure ? t(HOME_WORDS.failed) : failure.message}
+                                {failure === 'failed' || !failure ? t(HOME_WORDS.failed) : failure.message}
                             </p>
                             <button type="button" onClick={() => void fetchHome('retry')}
                                 className="min-h-[44px] px-4 rounded-xl border-0 bg-bp-commit-fill hover:bg-bp-commit-hover text-bp-commit-on text-sm font-bold cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-400">
@@ -2154,8 +2658,8 @@ export function HomePage({ identity, visitor, onNavigate, onSeeWords, saveSearch
     const pins = currentPins(a, now);
     let imgCount = 0;
     const nextImageLoading = () => (imgCount++ < 8 ? 'eager' : 'lazy');
-    // The cards Arrange moves among: every one it shows, so a press always moves something a member can see.
-    const movable = (folded ?? []).filter(c => canMoveCard(c.type, pins));
+    // The cards Arrange moves among: the ones Home draws, so a press always moves something a member can see.
+    const movable = movableNow;
     const nameOf = (c: Pick<HomeCardInstance, 'type'>) => (isHomeCardId(c.type) ? cardTitle(c.type, a) : cardName(c.type, profile));
 
     function menuFor(card: HomeCardInstance) {
@@ -2186,7 +2690,8 @@ export function HomePage({ identity, visitor, onNavigate, onSeeWords, saveSearch
         if (!card) return;
         if (card.type === 'tips') { tipsDontShow(); return; }
         const name = cardLabelName(card, profile);
-        const onList = listOf(drawnBase()).some(c => c.id === id);
+        // A card drawn as arriving (slice K7) is taken off by its stamp alone: core's removeCard writes it.
+        const onList = listOf(drawnBase()).some(c => c.id === id) || isArrivingCard(drawnBase(), id);
         // The interests card opened from Tune without being on the list just closes.
         if (onList && !changeLayout((l) => removeCard(l, id, Date.now(), pins))) return;
         focusAround(id);
@@ -2194,11 +2699,20 @@ export function HomePage({ identity, visitor, onNavigate, onSeeWords, saveSearch
         if (card.type === 'interests') setInterestsOpen(false);
     }
 
-    /** Focus to the nearest card left once `id` has gone (read after the next draw, the effect above). */
+    /**
+     * Focus to the nearest card left once `id` has gone (read after the next draw, the effect above). In Arrange the only
+     * card taken off is one in the strip, so focus stays in the strip: the next row's Remove, else the one before it, else
+     * + Add a card (`strip:` entries; the strip is gone when its last row is).
+     */
     function focusAround(id: string) {
-        const cards = folded ?? shown;
-        const ids = cards.map(c => c.id);
-        const at = cards.findIndex(c => c.id === id || c.type === id);
+        const stripAt = inArrange ? idle.findIndex(c => c.id === id || c.type === id) : -1;
+        if (stripAt >= 0) {
+            const row = (c: HomeCardInstance) => `strip:${c.id}`;
+            focusAfterHide.current = [...idle.slice(stripAt + 1).map(row), ...idle.slice(0, stripAt).reverse().map(row), 'strip:add'];
+            return;
+        }
+        const ids = shown.map(c => c.id);
+        const at = shown.findIndex(c => c.id === id || c.type === id);
         focusAfterHide.current = [...ids.slice(at + 1), ...ids.slice(0, Math.max(at, 0)).reverse()];
     }
 
@@ -2230,7 +2744,7 @@ export function HomePage({ identity, visitor, onNavigate, onSeeWords, saveSearch
         const step = nextTip(tipsRef.current, tipsList, localDay());
         if (!step.view) focusAround('tips');
         keepTips(step.record);
-        setLive(step.view ? t(step.view.tip.text) : t(HOME_WORDS.tipsDone));
+        setLive(step.view ? tipText(step.view.tip, true) : t(HOME_WORDS.tipsDone));
     }
 
     // "Don't show tips again" (and the card's Hide): the record says so, and the layout hides it for the other devices.
@@ -2248,7 +2762,8 @@ export function HomePage({ identity, visitor, onNavigate, onSeeWords, saveSearch
         : undefined;
 
     function needsLine(item: NeedsItem, i: number) {
-        const words = item.kind === 'vote' && item.closesAt && item.count === 1
+        // "Local knowledge to check: 3" (slice K4) in the member's language, as the bell says it.
+        const words = item.kind === 'ask' ? capitalFirst(inviteAskNeedsLine(item.count)) : item.kind === 'learn' ? knowledgeToCheckLine(item.count) : item.kind === 'vote' && item.closesAt && item.count === 1
             ? item.label.replace(/closes (within the hour|in \d+ (hours?|days))/, closesWords(item.closesAt, now))
             : item.label;
         const go = () => {
@@ -2268,9 +2783,15 @@ export function HomePage({ identity, visitor, onNavigate, onSeeWords, saveSearch
                 // group shows as invited.
                 case 'invite': return onNavigate('group', target.id);
                 case 'invites': return onNavigate('projects');
-                case 'people': return onNavigate('people-invites');
+                // The line "N people asked to join" is a notice (Invites says so if they are answered by now); "N asked for an
+                // invite", which lands here too, is not.
+                case 'people': return item.kind === 'knock' ? onNavigate('people-invites', 'asked') : onNavigate('people-invites');
                 case 'shop': return onNavigate('shop', (target as any).id);
                 case 'shop-mine': return onNavigate('shop-mine');
+                // Members' suggestions of Local knowledge: To check in Learn (sent only because this app asks with lands=learn).
+                case 'learn-check': return onNavigate('learn-check');
+                // A bill waiting on the member (sent only because this app asks with lands=bills): its sheet in Your deals → Bills.
+                case 'bill': return onNavigate('marketplace', billDoor(target.id));
                 default: return undefined;
             }
         };
@@ -2298,40 +2819,36 @@ export function HomePage({ identity, visitor, onNavigate, onSeeWords, saveSearch
         return { gridColumn: packed.fullRow ? '1 / -1' : String(packed.col), gridRow: `${packed.rowStart} / span ${packed.rowSpan}`, alignSelf: 'start' };
     }
 
-    /** While a card is in the air, the cards stand in the order the drop would make (a grid's `order`: the DOM stays where it is). */
-    const liveIndex = new Map((liveFolded ?? []).map((c, i) => [c.id, i * 2]));
+    /**
+     * While a card is in the air, the cards stand in the order the drop would make (a grid's `order`: the DOM stays where it
+     * is). Four slots a card: the notes, the strip and the tile stand between two cards, in the same gaps they have in the DOM.
+     */
+    const SLOT = 4;
+    const liveIndex = new Map(liveShown.map((c, i) => [c.id, i * SLOT]));
     const liveOrder = (id: string): React.CSSProperties => (drag.lift ? { order: liveIndex.get(id) } : {});
+    /** The strip (`1`) and the tile (`2`) stand just before the community card, or after every card when there is none. */
+    const lastSlot = liveIndex.get(FIXED_LAST) ?? liveShown.length * SLOT;
+    const extraOrder = (n: 1 | 2): React.CSSProperties => (drag.lift ? { order: lastSlot - 3 + n } : {});
+    /** The notes under the first card stand just after the first place. */
+    const noteOrder = (n: 1 | 2): React.CSSProperties => (drag.lift ? { order: n } : {});
 
-    /** A card in Arrange: its band with ↑ ↓ or Stays here, and one line. Its body isn't drawn, so nothing else is read. */
-    function renderFolded(card: HomeCardInstance): ReactNode {
-        const c = a.cards;
-        const drawn = shown.some(s => s.id === card.id) && (card.type !== 'safety' || safetyDrawn);
-        const at = movable.findIndex(m => m.id === card.id);
-        const cm = card.type === FIXED_LAST ? c.community : undefined;
-        const line = drawn ? cardLine(card.type) : card.type === 'tips' && tipsAllSeen ? t('All tips seen') : card.type === 'sky' ? t(LIB_LINES.skyNoPlace) : t('Nothing to show now');
+    const tipsAllSeen = !!tips && !tips.dismissedAt && tipsList.length > 0 && allTipsSeen(tips, tipsList);
+    /** The strip's rows: the cards on the list with nothing to show now, in the saved order, each with what it would say. */
+    const stripRows: StripRow[] = idle.map(card => ({
+        id: card.id,
+        name: cardLabelName(card, profile),
+        note: card.type === 'tips' && tipsAllSeen ? t('All tips seen') : card.type === 'sky' ? t(LIB_LINES.skyNoPlace) : undefined,
+        hasSettings: !!homeCardType(card.type)?.readSettings && card.type !== 'tools',
+    }));
+
+    /** A card in Arrange: ↑ ↓ on its band (or Stays here, on the cards that don't move), and the whole card the drag's handle. */
+    function arrangeBandFor(card: HomeCardInstance): ArrangeBand {
         const label = cardLabelName(card, profile);
-        const quiet = 'min-h-[44px] px-2 bg-transparent border-0 text-sm font-bold text-text-secondary hover:text-text-primary cursor-pointer rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500';
-        return (
-            <HomeCard key={card.id} id={card.id}
-                title={cm ? communityName(cm, profile) : card.type === 'search' ? cardRowName(card, profile) : nameOf(card)}
-                hue={card.type === 'needs' ? (c.needs?.items.some(i => i.accent) ? 'amber' : 'sage') : homeCardHue(card)}
-                accent={card.type === 'needs' && c.needs?.items.some(i => i.accent)}
-                style={{ ...placement(card.id, spansRow(card.type)), ...liveOrder(card.id) }} onHeight={reportHeight(card.id)}
-                arrange={at < 0
-                    ? { label, stays: true }
-                    : { label, canUp: at > 0, canDown: at < movable.length - 1, across: cols > 1, onMove: (d) => moveInArrange(card, d),
-                        drag: drag.bandProps(card.id), lifted: drag.lift?.id === card.id }}>
-                <p data-testid={`home-arrange-line-${card.id}`} className="m-0 pb-2 text-sm text-text-secondary break-words">{line}</p>
-                {!drawn && (
-                    <div className="flex flex-wrap justify-end gap-x-2">
-                        {homeCardType(card.type)?.readSettings && card.type !== 'tools' && (
-                            <button type="button" className={quiet} data-testid={`home-arrange-settings-${card.id}`} aria-label={t('Settings for {card}', { card: label })} onClick={() => setSettingsFor(card)}>{t('Settings…')}</button>
-                        )}
-                        <button type="button" className={quiet} data-testid={`home-arrange-remove-${card.id}`} aria-label={t('Remove {card} from Home', { card: label })} onClick={() => removeFromHome(card.id)}>{t('Remove')}</button>
-                    </div>
-                )}
-            </HomeCard>
-        );
+        const at = movable.findIndex(m => m.id === card.id);
+        return at < 0
+            ? { label, stays: true }
+            : { label, canUp: at > 0, canDown: at < movable.length - 1, across: cols > 1, onMove: (d) => moveInArrange(card, d),
+                drag: drag.cardProps(card.id), lifted: drag.lift?.id === card.id };
     }
 
     function renderCard(card: HomeCardInstance, index: number): ReactNode {
@@ -2348,10 +2865,13 @@ export function HomePage({ identity, visitor, onNavigate, onSeeWords, saveSearch
             title,
             hue,
             menu: menuFor(card),
-            style: { ...cardStyle(index), ...placementStyle },
+            style: { ...cardStyle(index), ...placementStyle, ...liveOrder(card.id) },
             onHeight: reportHeight(card.id),
             // Getting started has no "…" and no hold: Skip is its remove.
-            onHold: isVisitor || card.type === 'start' ? undefined : () => startArrange(card.id),
+            onHold: isVisitor || card.type === 'start' ? undefined : (press: HeldPress) => startArrange(card.id, press),
+            // In Arrange the card is as it is drawn: arrows on its band in place of Tune and "…", its body quiet until Done.
+            arrange: inArrange ? arrangeBandFor(card) : undefined,
+            quiet: inArrange,
         };
         switch (card.type) {
             case 'needs':
@@ -2361,19 +2881,35 @@ export function HomePage({ identity, visitor, onNavigate, onSeeWords, saveSearch
                     </HomeCard>
                 );
             case 'safety':
-                // The two-doors card, with its own ✕ and schedule kept in this browser (components/OneWayBack.tsx).
+                // The 12-words card, on core's schedule (way-back-schedule.ts, slice B2) with its own ✕ (components/OneWayBack.tsx).
                 // Its "…" (Arrange · Remove) sits over the card's own ✕. The cell comes with the card: put away
-                // or checked, it has nothing to say and takes no cell (PR #2411 review). `c.safety` is the node's word that the
-                // member has only their 12 words, so a card not yet put away is drawn with the answer, not a request later
-                // (arriving second in the order, it moved every card after it to another cell).
-                return identity && (
-                    <OneWayBackCard key={id} identity={identity} placement="landing" onSeeWords={onSeeWords} known={!!c.safety} onDrawn={noteSafetyDrawn}
-                        keepsNoCopies={communityInfo?.recoveryCopies === 'none'} frame={(oneWayBack) => (
-                        <PackedBlock onHeight={common.onHeight} style={{ ...cardStyle(index), ...placementStyle }} data-testid={`home-card-${card.id}`} className="mb-3 [&>section]:mb-0">
-                            {common.menu && <div className="flex justify-end -mb-2"><CardMenu title={title} {...common.menu} /></div>}
-                            {oneWayBack}
-                        </PackedBlock>
-                    )} />
+                // or kept, it has nothing to say and takes no cell (PR #2411 review). Who it is for, what works for them
+                // and what its schedule goes by are all read from this answer (lib/home-cards.ts wayBackOf), never a request
+                // later, so the card is in its cell at the first paint or not at all (arriving late in the order, it moved
+                // every card after it to another cell). Its ✕ is kept on the account too, and the account's put-away (the
+                // phone's ✕, another browser's) counts here, as the phone reads ours. Never on one screen with the notifications
+                // once card (slice N5a): on a landing that card is drawn, this one waits for the next.
+                return identity && !notifyOnce.landed && (
+                    <OneWayBackCard key={id} identity={identity} placement="landing" onSeeWords={onSeeWords} onDrawn={setSafetyDrawn}
+                        home={{ ...wayBackOf(a, wordsKeptHere), global: a.profile === 'global' }} onKept={keepWords}
+                        accountPutAwayAt={layout?.dismissed?.safety ?? null}
+                        onPutAway={(at) => { changeLayout(current => dismissSafety(current, at)); }}
+                        keepsNoCopies={communityInfo?.recoveryCopies === 'none'} frame={(oneWayBack) => {
+                            const band = inArrange ? arrangeBandFor(card) : undefined;
+                            return (
+                                <PackedBlock onHeight={common.onHeight} data-testid={`home-card-${card.id}`} className="mb-3 [&>section]:mb-0 [&>div>section]:mb-0"
+                                    data-lifted={band?.lifted ? 'true' : undefined}
+                                    {...(band?.drag ? { onPointerDown: band.drag.onPointerDown, onContextMenu: band.drag.onContextMenu } : {})}
+                                    style={{ ...common.style, ...band?.drag?.style, ...(band?.lifted ? liftedStyle(`var(--bp-card-${hue}-ink)`) : {}) }}>
+                                    {/* In Arrange its arrows take the "…"'s row (the same height) and its body goes quiet: it has no band,
+                                        so the whole card is its handle, as every card's is (A2). */}
+                                    {band
+                                        ? <div className="flex justify-end -mb-2"><ArrangeControls id={card.id} band={band} /></div>
+                                        : common.menu && <div className="flex justify-end -mb-2"><CardMenu title={title} {...common.menu} /></div>}
+                                    <CardBody id={card.id} quiet={inArrange} lifted={band?.lifted}>{oneWayBack}</CardBody>
+                                </PackedBlock>
+                            );
+                        }} />
                 );
             case 'find': {
                 const f = c.find!;
@@ -2382,42 +2918,85 @@ export function HomePage({ identity, visitor, onNavigate, onSeeWords, saveSearch
                 const circle = circleNow?.id === f.circle?.id ? circleNow ?? f.circle : f.circle;
                 const helping = helped || !!f.watches?.some(w => w.wouldHelp);
                 const demandLine = findOffersStart(f) && !circle ? circleDemandLine(f.demand) : null;
+                // The forum's "Start a community near you" section, searched for the town typed (forum slice F9, §10.5).
+                const talk = forumOn(answer?.features) && !visitor ? () => onNavigate('forum-start-community', townName ?? '') : undefined;
+                // The community a remembered request went to, and the name to call it by: the yes region above the waiting
+                // cards and the waiting cards below say the same name.
+                const knockCommunity = (k: RememberedKnock) => f.communities.find(cm => (k.key && cm.key === k.key) || (cm.url && communityOrigin(cm.url) === k.url));
+                const knockName = (k: RememberedKnock) => k.name ?? knockCommunity(k)?.name ?? k.url.replace(/^https:\/\//, '');
                 return (
                     <HomeCard key={id} {...common}>
-                        {askedCommunity && identity && <AskedCommunity host={askedCommunity} identity={identity} asked={askedOpen} onAsked={handleAsked} onClose={() => onAskedCommunitySeen?.()} />}
+                        {askedCommunity && identity && <AskedCommunity host={askedCommunity} identity={identity} asked={askedOpen} onAsked={handleAsked} onClose={() => onAskedCommunitySeen?.()} forumPicker={forumPublicOn(answer?.features)} />}
                         <p className="m-0 mb-1 text-sm text-nature-800 dark:text-nature-100 break-words" data-testid="home-find-body">{findBody(f)}</p>
                         {more.map(cm => {
                             const facts = communityFacts(cm);
                             const text = `${cm.name ?? t('A community')}${facts ? ` · ${facts}` : ''}`;
                             // Gone quiet for more than 36 h: said under the row, which stays a link (front doors S13).
                             const quiet = notAnsweringLine(cm);
+                            // What its directory push promised (mothership A3): kept the listing promise, takes requests, closing day.
+                            const promised = promiseLine(cm);
                             return (
                                 <Fragment key={cm.key}>
                                     {cm.url
                                         ? <HomeLine href={cm.url} external label={t('{text}. Opens its page.', { text })}><span dir="auto" className="min-w-0 break-words font-semibold underline">{text}</span></HomeLine>
                                         : <p className="m-0 py-1 text-sm text-nature-800 dark:text-nature-100 break-words">{text}</p>}
                                     {quiet && <p className="m-0 pb-1 text-xs italic text-nature-700 dark:text-nature-200 break-words" data-testid={`home-find-not-answering-${cm.key}`}>{quiet}</p>}
-                                    {identity && cm.url && <AskToJoin community={cm} identity={identity} asked={askedOpen(cm.url)} onAsked={handleAsked} testId={`home-find-ask-${cm.key}`} />}
+                                    {promised && <p dir="auto" className="m-0 pb-1 text-xs text-nature-700 dark:text-nature-200 break-words" data-testid={`home-find-promise-${cm.key}`}>{promised}</p>}
+                                    {identity && cm.url && <AskToJoin community={cm} identity={identity} asked={askedOpen(cm.url)} onAsked={handleAsked} forumPicker={forumPublicOn(answer?.features)} testId={`home-find-ask-${cm.key}`} />}
                                 </Fragment>
                             );
                         })}
+                        {/* Always on the card, polite: a yes put into it is read out to a screen reader (a region added with its
+                            words in it is not always announced), and so is what becomes of it. A yes is a real Join
+                            (DESIGN-global-yes-join-fable.md §2.1-2.2, slice Y1): Join brings the account to the community's page
+                            in this browser (components/YesJoin.tsx), to that page only; when the tap can't work, slice Y0's two
+                            routes in its words: its page, where the 12 words bring the account and the yes is Join, or the phone
+                            app. A yes the key has used (the community says `member: true`), or joined in this visit, says so
+                            here, with its page. Each yes is drawn here once, and not in the waiting cards below. */}
+                        <div role="status" aria-live="polite" data-testid="home-find-yes-live">
+                            {knocks.filter(k => !cancelledKnocks.has(k.url) && yesOf(knockStatuses[k.url])).map(k => {
+                                const yes = knockStatuses[k.url];
+                                if (!yes?.ok || yes.value.status !== 'approved') return null; // the filter's yesOf, narrowed for the type
+                                const yesName = knockName(k);
+                                // Joined (here, or the community says the key is a member there now): said so, with its page. The
+                                // region it sits in speaks for it.
+                                if (yes.value.member || joinedKnocks.has(k.url)) {
+                                    return (
+                                        <div key={k.url} data-testid={`home-find-joined-${k.url}`} data-knock-row={k.url} className="mt-2 mb-2 p-3 rounded-xl border border-nature-200 dark:border-nature-700 bg-nature-50 dark:bg-nature-900/40">
+                                            <p dir="auto" className="m-0 font-semibold text-sm text-text-primary break-words">{t('You joined {name}.', { name: yesName })}</p>
+                                            <div className="mt-2">
+                                                <a href={`${k.url}/app`} target="_blank" rel="noopener noreferrer" className="flex w-full min-h-[48px] px-4 py-2 items-center justify-center rounded-xl border border-nature-300 dark:border-nature-700 text-sm font-bold text-nature-900 dark:text-white no-underline text-center break-words focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500">
+                                                    {t('Open {name}', { name: yesName })}
+                                                </a>
+                                            </div>
+                                        </div>
+                                    );
+                                }
+                                const invite = yes.value.invite;
+                                return (
+                                    <div key={k.url} data-testid={`home-find-invited-${k.url}`} data-knock-row={k.url} className="mt-2 mb-2 p-3 rounded-xl border border-nature-200 dark:border-nature-700 bg-nature-50 dark:bg-nature-900/40">
+                                        <p dir="auto" className="m-0 mb-2 font-semibold text-sm text-text-primary break-words">{t('🎉 {name} said yes.', { name: yesName })}</p>
+                                        {identity && (
+                                            <div data-knock-join="">
+                                                <YesJoin knock={k} name={yesName} identity={identity} testId="home-find-invited"
+                                                    onTapped={() => seeYes(k, invite)} onJoined={() => joinedHere(k)} />
+                                            </div>
+                                        )}
+                                    </div>
+                                );
+                            })}
+                        </div>
                         {knocks.map(k => {
-                            const comm = f.communities.find(cm => (k.key && cm.key === k.key) || (cm.url && communityOrigin(cm.url) === k.url));
-                            const name = k.name ?? comm?.name ?? k.url.replace(/^https:\/\//, '');
+                            const comm = knockCommunity(k);
+                            const name = knockName(k);
                             const sentDate = formatDate(new Date(k.sentAt), 'day-month-year');
                             const st = knockStatuses[k.url];
                             const answersLine = communityAnswersLine(comm?.answers);
                             const isCancelling = cancellingKnocks.has(k.url);
                             const cancelled = cancelledKnocks.has(k.url);
 
-                            if (!cancelled && st?.ok && st.value.status === 'approved') {
-                                const approved = cardKnockLines([k], knockStatuses)[0];
-                                return (
-                                    <p key={k.url} dir="auto" className="m-0 mt-2 font-semibold text-sm text-text-primary break-words" data-testid={`home-find-invited-${k.url}`}>
-                                        {'🎉 ' + (approved?.text ?? '')}
-                                    </p>
-                                );
-                            }
+                            // A yes is drawn in the region above, not here.
+                            if (!cancelled && yesOf(st)) return null;
 
                             // What the community now says (the phone's knockCardState): only a pending request arrived and can be
                             // taken back. An answer that could not be read is said as it is, with no Cancel. Nothing open there
@@ -2432,7 +3011,7 @@ export function HomePage({ identity, visitor, onNavigate, onSeeWords, saveSearch
                             else arrivedLine = t(KNOCK_MESSAGES.none);
 
                             return (
-                                <div key={k.url} data-testid={`home-waiting-card-${k.url}`} className="mt-2 mb-2 p-3 rounded-xl border border-nature-200 dark:border-nature-700 bg-nature-50 dark:bg-nature-900/40">
+                                <div key={k.url} data-testid={`home-waiting-card-${k.url}`} data-knock-row={k.url} className="mt-2 mb-2 p-3 rounded-xl border border-nature-200 dark:border-nature-700 bg-nature-50 dark:bg-nature-900/40">
                                     <p dir="auto" className="m-0 text-sm font-semibold text-text-primary break-words" data-testid={`home-waiting-sent-${k.url}`}>
                                         {t(FIND_COMMUNITY_WORDS.askedOnDate, { name, date: sentDate })}
                                     </p>
@@ -2454,6 +3033,11 @@ export function HomePage({ identity, visitor, onNavigate, onSeeWords, saveSearch
                                         <p className="m-0 mt-1 text-xs italic text-nature-600 dark:text-nature-300 break-words" data-testid={`home-waiting-answers-${k.url}`}>
                                             {answersLine}
                                         </p>
+                                    )}
+                                    {/* "Tell me when they answer" on this row (global yes Y2): this browser subscribes with that
+                                        community's key and gives it that community, signed by the key that asked. */}
+                                    {pending && !cancelled && identity && (
+                                        <TellMeCard origin={k.url} identity={identity} name={name} subscribe={tellMeAtHome} testId={`home-tell-me-${k.url}`} compact />
                                     )}
                                     {pending && !cancelled && !circle && circleWaitingLine(f.demand) && (
                                         <p className="m-0 mt-1 text-sm text-nature-700 dark:text-nature-200 break-words" data-testid={`home-waiting-near-${k.url}`}>
@@ -2519,6 +3103,7 @@ export function HomePage({ identity, visitor, onNavigate, onSeeWords, saveSearch
                                         {t(PLACE_CIRCLE_WORDS.help)}
                                     </button>
                                 )}
+                                {talk && <button type="button" onClick={talk} data-testid="home-find-forum" className={FIND_ACTION}>{t(LINK_WORDS.findTalk)}</button>}
                             </div>
                         )}
                         {/* Outside findOffersStart: a waiting card's own "I'd help" answers here too, and with a request out that
@@ -2528,7 +3113,7 @@ export function HomePage({ identity, visitor, onNavigate, onSeeWords, saveSearch
                         </div>
                         {nearby && <p className="m-0 py-1 text-sm text-nature-700 dark:text-nature-200">{nearby}</p>}
                         {demandLine && <p className="m-0 py-1 text-sm text-nature-800 dark:text-nature-100 break-words" data-testid="home-find-demand">{demandLine}</p>}
-                        {circle && <PlaceCircleCard id={circle.id} circle={circle} identity={identity} onAsked={handleAsked} onStart={() => setStartOpen(true)} onChange={card => setCircleNow({ ...card, id: circle.id })} />}
+                        {circle && <PlaceCircleCard id={circle.id} circle={circle} identity={identity} onAsked={handleAsked} onStart={() => setStartOpen(true)} onTalk={talk} onChange={card => setCircleNow({ ...card, id: circle.id })} />}
                         {townName && !townOpen && (
                             <div className="mt-1 flex flex-wrap items-center gap-x-3" data-testid="home-town-picked">
                                 <span className="min-w-0 break-words text-sm font-semibold text-text-primary">{t('Near {town}', { town: townName })}</span>
@@ -2576,17 +3161,26 @@ export function HomePage({ identity, visitor, onNavigate, onSeeWords, saveSearch
                     firstPost: () => onNavigate('map-post'),
                     photo: () => onNavigate('settings-profile'),
                     interests: openTune,
+                    // Ask for one thing you'd pay a neighbour for: the composer on a Need. Nothing is posted until the member taps Post.
+                    firstNeed: () => onNavigate('map-post-need'),
                     invite: () => onNavigate('people-invites'),
                     ask: undefined,
                     name: undefined,
                     area: () => onNavigate('settings-area'),
                     sawLedger: () => onNavigate('ledger'),
                     saidHello: () => onNavigate('people-community'),
+                    // Keep your 12 words safe: the words themselves, in Settings (the kit and "I still have them" are there).
+                    words: onSeeWords,
                     watch: () => {
                         document.querySelector('[data-testid="home-card-find"]')?.scrollIntoView({ behavior: 'smooth' });
                     },
                 };
-                const lines = stepLines(a, myInterests).map(l => ({ ...l, go: goes[l.key] }));
+                // The first Offer (and the global community's first post, free or for swap) starts from a dialog of drafts drawn from
+                // what the member starred; a step already done goes to the blank composer as it always did.
+                const firstPostOpens = (key: StepLine['key'], done: boolean) => (key === 'firstOffer' || key === 'firstPost') && !done;
+                // Only what is left is drawn, under one quiet line of progress (DESIGN-home-default-fable.md §2.4).
+                const all = stepLines(a, myInterests, wordsKeptHere, !!gift);
+                const lines = firstStepsLeft(all).map(l => ({ ...l, go: firstPostOpens(l.key, l.done) ? () => setStarterOpen(true) : goes[l.key] }));
                 const limits = probationSentence(a.me?.probation);
                 return (
                     <HomeCard key={id} {...common}>
@@ -2602,28 +3196,58 @@ export function HomePage({ identity, visitor, onNavigate, onSeeWords, saveSearch
                                 ? <HomeLine key={l.text} href={l.href} external label={label}>{body}</HomeLine>
                                 : <HomeLine key={l.text} onClick={l.go} label={label}>{body}</HomeLine>;
                         })}
+                        <p className="m-0 mt-1 text-sm text-nature-700 dark:text-nature-200 break-words" data-testid="home-steps-count">{firstStepsCount(all)}</p>
                         {limits && <p className="m-0 mt-1 text-sm text-nature-700 dark:text-nature-200 break-words" data-testid="home-steps-limits">{limits}</p>}
                     </HomeCard>
                 );
             }
-            case 'start': {
-                // Getting started (DESIGN-getting-started-fable.md §1): no "…", Skip is its remove; it blocks nothing.
-                const btn = 'min-h-[44px] px-4 rounded-xl text-sm font-bold cursor-pointer focus-visible:outline-none focus-visible:ring-2';
+            case 'start':
+            case WELCOME_ALONE: {
+                // The welcome's row (DESIGN-onboarding-home-landing-fable.md §4.1-§4.3 and §5, slice W2), the phone's S5 tile:
+                // BeanPool's tile while it is drawn (full for seven days, then one band; core welcomeShape, the rule shownFrame
+                // drew it by), and the community's welcome beside it until its own ×. Not a card: no "…", no hold, no arrows.
+                const tile = card.type === 'start' && a.me ? {
+                    shape: welcomeShape(tourOver, a.me.joinedAt, now) ?? 'full',
+                    place: welcomeFacts(a).place,
+                    lines: welcomeTileLines({ profile: String(a.profile), beans: a.features.beans !== false }),
+                    tourLabel: tourProgress && tourProgress.step > 0 ? startCardButton(tourProgress, tourTotal) : t(WELCOME_TILE_WORDS.tour),
+                    onTour: () => { if (publicKey) startTour(publicKey, tourNode, resumeStep(tourProgress, tourTotal)); },
+                    // Got it (and the band's ×) ends the tour 'skipped': the record 1.4.7's Not now writes.
+                    onGotIt: () => applyTourEnd('skipped'),
+                } : null;
+                if (!tile && !communityWelcome) return null;
                 return (
-                    <HomeCard key={id} {...common} menu={undefined}>
-                        <p data-testid="home-start-words" className="m-0 mb-2 text-[0.9375rem] text-nature-900 dark:text-nature-100 break-words">{t(LIB_LINES.startCard)}</p>
-                        <div className="flex flex-wrap items-center gap-2">
-                            <button type="button" data-testid="home-start-look"
-                                onClick={() => { if (publicKey) startTour(publicKey, tourNode, resumeStep(tourProgress, tourTotal)); }}
-                                className={`${btn} border-0 bg-bp-commit-fill hover:bg-bp-commit-hover text-bp-commit-on focus-visible:ring-emerald-400`}>
-                                {startCardButton(tourProgress, tourTotal)}
-                            </button>
-                            <button type="button" data-testid="home-start-skip" aria-label={t('Skip the tour')} onClick={() => applyTourEnd('skipped')}
-                                className={`${btn} border-0 bg-transparent text-emerald-800 dark:text-emerald-300 focus-visible:ring-emerald-500`}>
-                                {t('Skip')}
-                            </button>
-                        </div>
-                    </HomeCard>
+                    <HomeWelcomeRow key={id} id={card.id} tile={tile} community={communityWelcome} side={cols > 1}
+                        quiet={inArrange} style={common.style} onHeight={common.onHeight} />
+                );
+            }
+            case GIFT_ROW: {
+                if (!gift || !a.me) return null;
+                const putAway = () => {
+                    setGiftExpand(false);
+                    if (changeLayout(current => dismissGift(current, gift.dismiss.key, Date.now()))) {
+                        // "Not now" leaves the card's one line where it stood: focus stays on it. "Done" takes the card away:
+                        // the first heading left, as the welcome's × (never <body>).
+                        setTimeout(() => {
+                            const grid = gridRef.current;
+                            (grid?.querySelector<HTMLElement>('[data-testid="home-gift-band"]') ?? grid?.querySelector<HTMLElement>('h2[tabindex="-1"]'))?.focus();
+                        }, 0);
+                    }
+                };
+                return (
+                    <HomeGiftCard key={id} id={card.id} card={gift} wide={cols > 1} ideas={giftIdeas} quiet={inArrange} style={common.style} onHeight={common.onHeight}
+                        onPick={(row) => { if (onComposer) onComposer(ideaDraft(row)); else onNavigate('map-post'); }}
+                        onOther={() => onNavigate('map-post-offer')}
+                        onAsk={(giver) => { if (giver.pubkey) onNavigate('messages', giver.pubkey); }}
+                        onMore={() => showGiftMoment({ kind: 'ideas', gift: a.me?.gift })}
+                        onPutAway={putAway}
+                        onExpand={() => setGiftExpand(true)}
+                        // Home's answer says when the Offer that opened it was posted, not which: that Offer, read by its time.
+                        onSeeOffer={() => {
+                            putAway();
+                            void offerThatOpened(identity?.publicKey ?? '', giftFactsOf(a.me?.gift)?.openedAt ?? null)
+                                .then((postId) => onNavigate('marketplace', postId ?? undefined));
+                        }} />
                 );
             }
             case 'tips': {
@@ -2634,7 +3258,7 @@ export function HomePage({ identity, visitor, onNavigate, onSeeWords, saveSearch
                 const btn = 'min-h-[44px] px-4 rounded-xl text-sm font-bold cursor-pointer focus-visible:outline-none focus-visible:ring-2';
                 return (
                     <HomeCard key={id} {...common} title={tipsCaption(v)}>
-                        <p data-testid="home-tip-text" className="m-0 mb-2 text-[0.9375rem] text-nature-900 dark:text-nature-100 break-words">{t(v.tip.text)}</p>
+                        <p data-testid="home-tip-text" className="m-0 mb-2 text-[0.9375rem] text-nature-900 dark:text-nature-100 break-words">{tipText(v.tip, true)}</p>
                         <div className="flex flex-wrap gap-2">
                             {/* The same element on every tip, so focus stays on it after a tap. */}
                             <button type="button" onClick={tipsNext} aria-label={tipsNextLabel(v)} data-testid="home-tips-next"
@@ -2659,20 +3283,30 @@ export function HomePage({ identity, visitor, onNavigate, onSeeWords, saveSearch
                 return (
                     <HomeCard key={id} {...common}>
                         <div ref={interestsCardRef}>
-                            <p className="m-0 mb-2 text-sm text-nature-700 dark:text-nature-200">{t('Tap what you like: those come first on Home and in the Market. Nothing is hidden.')}</p>
+                            {/* Where the community tells a member when a neighbour asks for something they starred (core askedPushOn, cold
+                                start N3), the note says so, as the phone's does, only while this browser can tell them (slice N5b); off,
+                                the same note without its promise. Nowhere else. */}
+                            <p className="m-0 mb-2 text-sm text-nature-700 dark:text-nature-200" data-testid="home-interests-note">{interestsPromise
+                                ? t(ASKED_PUSH_WORDS.interestsNote)
+                                : askedPush
+                                    ? t('Tap a few. What you star comes first here and in the Market.')
+                                    : t('Tap what you like: those come first on Home and in the Market. Nothing is hidden.')}</p>
+                            {/* The node's list in the picker's order (core interestsShown: the 17 categories where a node names none), each
+                                chip in the member's language with its short word ("Music", not "Music & Performance"; design §1.5). */}
                             <div className="flex flex-wrap gap-1.5" role="group" aria-label={t('Things you like')}>
-                                {MARKETPLACE_CATEGORIES.map(cat => {
-                                    const on = myInterests.includes(cat.id);
+                                {interestChipsFor(a.features.interestIds).map(item => {
+                                    const on = myInterests.includes(item.id);
                                     return (
-                                        <button key={cat.id} type="button" aria-pressed={on} onClick={() => toggleChip(cat.id)} data-testid={`home-interest-${cat.id}`}
+                                        <button key={item.id} type="button" aria-pressed={on} onClick={() => toggleChip(item.id)} data-testid={`home-interest-${item.id}`}
                                             className={`min-h-[44px] max-w-full px-3 rounded-full text-sm font-semibold border cursor-pointer break-words text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500 ${on
                                                 ? 'bg-bp-commit-fill border-bp-commit-fill text-bp-commit-on'
                                                 : 'bg-transparent border-nature-300 dark:border-nature-700 text-nature-900 dark:text-nature-100'}`}>
-                                            <span aria-hidden="true">{cat.emoji} </span>{cat.label}
+                                            <span aria-hidden="true">{item.emoji} </span>{t(item.short)}
                                         </button>
                                     );
                                 })}
                             </div>
+                            {interestsLine.view && <div className="flex flex-col mt-1">{interestsLine.view}</div>}
                             {myInterests.length > 0 && (
                                 <HomeMore onClick={() => setInterestsOpen(false)} testId="home-interests-done">{t('Done')}</HomeMore>
                             )}
@@ -2730,7 +3364,7 @@ export function HomePage({ identity, visitor, onNavigate, onSeeWords, saveSearch
                                             </span>
                                         )}
                                         {repeats && <span data-testid="home-event-repeats" className="block break-words text-xs font-bold text-violet-800 dark:text-violet-200"><span aria-hidden="true">↻ </span>{repeats}</span>}
-                                        <span dir="auto" className="block break-words font-semibold">{item.title}</span>
+                                        <span dir="auto" className="block break-words font-semibold">{item.pinned && <span aria-hidden="true" data-testid="home-pin">📌 </span>}{item.title}</span>
                                         {(where || km) && <span className="block text-xs text-nature-600 dark:text-nature-300 break-words">{[where, km].filter(Boolean).join(' · ')}</span>}
                                     </span>
                                     {rsvp && <span className="shrink-0 text-xs font-bold text-emerald-800 dark:text-emerald-300">{rsvp}</span>}
@@ -2750,7 +3384,7 @@ export function HomePage({ identity, visitor, onNavigate, onSeeWords, saveSearch
                     <HomeCard key={id} {...common} titleAside={!isVisitor && (
                         <button type="button" onClick={openTune} aria-label={t('Tune: pick what comes first')} data-testid="home-tune"
                             style={{ color: 'var(--bp-card-orange-ink)' }}
-                            className="min-h-[44px] -my-1 px-2 bg-transparent border-0 text-xs font-bold cursor-pointer rounded-lg hover:opacity-80 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent">
+                            className="min-h-[44px] -my-1 px-2 bg-transparent border-0 text-xs font-bold cursor-pointer rounded-lg hover:opacity-80 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-bp-accent-fill">
                             {t('Tune')}
                         </button>
                     )}>
@@ -2761,6 +3395,41 @@ export function HomePage({ identity, visitor, onNavigate, onSeeWords, saveSearch
                             beansOn={beansOn}
                             onNavigate={onNavigate}
                             nextImageLoading={nextImageLoading}
+                        />
+                    </HomeCard>
+                );
+            }
+            // Real open Needs only: drawn while the node sent a row (shownFrame), never an empty box (cold-start N2).
+            // The member's stars first again here: this browser's can be newer than its answer (the Market card's reason).
+            case 'asked': {
+                const asked = c.asked;
+                if (!asked || asked.items.length === 0) return null;
+                return (
+                    <HomeCard key={id} {...common}>
+                        <AskedBody
+                            items={starredFirst(asked.items, isVisitor ? [] : myInterests)}
+                            beansOn={beansOn}
+                            onNavigate={onNavigate}
+                            nextImageLoading={nextImageLoading}
+                        />
+                    </HomeCard>
+                );
+            }
+            // Learn something local (slice K7): rows open their page in Learn, See all opens Learn; Keep on Home while it arrives.
+            case 'learn': {
+                const lines = learnHomeLines(c.learn, LEARN_OPENS);
+                if (!lines) return null;
+                const arriving = !isVisitor && isArrivingCard(drawnBase(), card.id);
+                return (
+                    <HomeCard key={id} {...common}>
+                        <LearnHomeBody
+                            lines={lines}
+                            community={c.community?.name ?? ''}
+                            onOpen={postId => onNavigate('learn-page', postId)}
+                            onSeeAll={() => onNavigate('learn')}
+                            onToCheck={() => onNavigate('learn-check')}
+                            onAddFirst={() => onNavigate('learn-suggest')}
+                            onKeep={arriving ? () => { changeLayout((l) => keepCard(l, card.id, Date.now())); } : undefined}
                         />
                     </HomeCard>
                 );
@@ -2825,8 +3494,8 @@ export function HomePage({ identity, visitor, onNavigate, onSeeWords, saveSearch
                 const n = c.notices!;
                 return (
                     <HomeCard key={id} {...common}>
-                        <p className="m-0 text-sm font-semibold text-nature-900 dark:text-white break-words">{n.first.title}</p>
-                        {n.first.line && <p className="m-0 text-sm text-nature-700 dark:text-nature-200 break-words">{n.first.line}</p>}
+                        <p className="m-0 text-sm font-semibold text-nature-900 dark:text-white break-words">{inviteAskNoticeHere(n.first.title)}</p>
+                        {n.first.line && <p className="m-0 text-sm text-nature-700 dark:text-nature-200 break-words">{inviteAskNoticeHere(n.first.line)}</p>}
                         {n.unseen > 1 && <p className="m-0 mt-1 text-xs text-nature-600 dark:text-nature-300">{tn(n.unseen - 1, 'and {n} more', 'and {n} more')}</p>}
                         <HomeMore onClick={() => {
                             // Never a notice of a Home this page no longer holds (another community's, in a tab that missed the news).
@@ -2858,6 +3527,8 @@ export function HomePage({ identity, visitor, onNavigate, onSeeWords, saveSearch
                             onOpenShape={() => setShapeModalOpen(true)}
                             onAddCard={() => setPickerOpen(true)}
                             onArrange={() => startArrange()}
+                            onLearn={() => onNavigate('learn')}
+                            welcomeAgain={welcomeAgain}
                         />
                     </HomeCard>
                 );
@@ -2872,6 +3543,14 @@ export function HomePage({ identity, visitor, onNavigate, onSeeWords, saveSearch
                             onNavigate={onNavigate}
                             nextImageLoading={nextImageLoading}
                         />
+                    </HomeCard>
+                );
+            case 'chat':
+                return (
+                    <HomeCard key={card.id} {...common}>
+                        <ChatBody card={card} a={a} identity={visitor ? null : identity} onNavigate={onNavigate}
+                            onRemove={isVisitor || !canRemoveCard(card.type, pins) ? undefined : () => removeFromHome(card.id)}
+                            onPick={isVisitor ? undefined : () => setSettingsFor(card)} />
                     </HomeCard>
                 );
             case 'sky': {
@@ -2904,6 +3583,13 @@ export function HomePage({ identity, visitor, onNavigate, onSeeWords, saveSearch
                     />
                 );
             }
+            case 'forum':
+                // "From the forum" (slice F7): a visitor's only on the web for now. It reads the public forum itself and draws
+                // its frame only with something in it (the newest topics, else the guide's How BeanPool works).
+                return isVisitor ? (
+                    <ForumVisitorHome key={card.id} features={a.features} onNavigate={onNavigate}
+                        frame={(body) => <HomeCard key={card.id} {...common} title={t(FORUM_VISITOR_WORDS.card)}>{body}</HomeCard>} />
+                ) : null;
             default:
                 // A tool's card (`tool-<id>`): its lines worked out on this device from the tool's own document, never
                 // asked of the node (tools/home-card.tsx). Any other type this build doesn't draw is kept and not drawn.
@@ -2913,17 +3599,33 @@ export function HomePage({ identity, visitor, onNavigate, onSeeWords, saveSearch
         }
     }
 
-    const tipsAllSeen = !!tips && !tips.dismissedAt && tipsList.length > 0 && allTipsSeen(tips, tipsList);
     // A saved search's distance needs a point the node measures from: the member's area, or the place this browser shared.
     const hasPoint = !!point || !!a.me?.area;
-    const picker = pickerOpen && !isVisitor ? pickerGroups(frameOf(a), shownLayout(a, layout, { tourOver }), null, pins, tipsAllSeen ? { tips: t('All tips seen') } : {}) : null;
-    // The fewer-cards note and the one-time hint go under the first card, the row's full width. Side by side that holds
+    // A chosen chat's list (DESIGN-home-chosen-chat-fable.md §2): read once as its settings open, never by the card.
+    const chatPick = publicKey && !isVisitor ? {
+        pinned: (shownLayout(a, layout, { tourOver })?.cards ?? []).flatMap((c) => {
+            if (c.type !== 'chat') return [];
+            const s = readChatSettings(c.settings);
+            return homeChatPicked(s) ? [s.conversationId] : [];
+        }),
+        load: () => loadChatRows(publicKey),
+    } : undefined;
+    const offered = pickerOpen && !isVisitor ? pickerGroups(frameOf(a), shownLayout(a, layout, { tourOver }), null, pins, tipsAllSeen ? { tips: t('All tips seen') } : {}) : null;
+    // Welcome is offered only while it can be drawn (core welcomeShape, slice W2: until the tour is taken or Got it, full for
+    // seven days, a band to day 30): a card added that never shows is a promise the picker doesn't keep (review B2).
+    const welcomeCan = !!a.me && welcomeShape(tourOverFor(a, { tourOver }), a.me.joinedAt, now) !== null;
+    const picker = offered && !welcomeCan
+        ? { ...offered, groups: offered.groups.map(g => ({ ...g, rows: g.rows.filter(r => r.type !== 'start') })).filter(g => g.rows.length > 0) }
+        : offered;
+    // The one-time hint goes under the first card, the row's full width. Side by side that holds
     // only when the first card is a full row itself: with nothing waiting there is no Needs you, and a full-row note after
     // a one-cell card would push the cards beside it to the next row, leaving the first row empty (PR #2411 review). There
     // the notes stand above the grid, as wide as it. One column keeps them under the first card, as before.
     const notePacking = (id: string): React.CSSProperties => {
+        // While a card is in the air (Arrange) the notes stay under the first place, whichever card is there.
+        const order = noteOrder(2);
         const packed = packedMap.get(id);
-        if (!packed) return FULL_ROW;
+        if (!packed) return { ...FULL_ROW, ...order };
         return {
             ...FULL_ROW,
             gridColumn: '1 / -1',
@@ -2931,19 +3633,11 @@ export function HomePage({ identity, visitor, onNavigate, onSeeWords, saveSearch
             alignSelf: 'start',
             // `-mt-1` is for the unpacked grid's rows: here it would only move 4 px from above the note to below it.
             marginTop: 0,
+            ...order,
         };
     };
     const firstNotes = (under: boolean) => (
         <>
-            {fewerOpen && !isVisitor && (
-                <PackedBlock tag="p" onHeight={under ? reportHeight(NOTE_FEWER) : undefined} data-testid="home-fewer" style={under ? notePacking(NOTE_FEWER) : undefined} className={`${under ? '-mt-1' : 'm-0'} mb-3 pl-3 flex items-center gap-2 rounded-xl bg-white dark:bg-nature-900 border border-nature-200 dark:border-nature-800 text-sm text-nature-800 dark:text-nature-100`}>
-                    <span className="min-w-0 flex-1 break-words">{t(LIB_LINES.fewerCards)}</span>
-                    <button type="button" aria-label={t('Close this note')} onClick={() => setFewerOpen(false)}
-                        className="shrink-0 min-w-[44px] min-h-[44px] flex items-center justify-center rounded-full bg-transparent border-0 text-nature-500 dark:text-nature-300 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500">
-                        ✕
-                    </button>
-                </PackedBlock>
-            )}
             {hintOpen && !isVisitor && !startUp && (
                 <PackedBlock tag="p" onHeight={under ? reportHeight(NOTE_HINT) : undefined} data-testid="home-hint" style={under ? notePacking(NOTE_HINT) : undefined} className={`${under ? '-mt-1' : 'm-0'} mb-3 pl-3 flex items-center gap-2 rounded-xl bg-white dark:bg-nature-900 border border-nature-200 dark:border-nature-800 text-sm text-nature-800 dark:text-nature-100`}>
                     <span className="min-w-0 flex-1 break-words">{t(LIB_LINES.hint)}</span>
@@ -2956,21 +3650,69 @@ export function HomePage({ identity, visitor, onNavigate, onSeeWords, saveSearch
         </>
     );
 
+    // The grid's children, one keyed list whether Arrange is open or not, so opening it remounts no card: the cards Home draws,
+    // and in Arrange the strip (when some card has nothing to show) and the tile just before the community card.
+    const arrangeExtras: ReactNode[] = inArrange ? [
+        idle.length > 0 && (
+            <ArrangeStrip key="arrange-strip" rows={stripRows} onHeight={reportHeight(ARRANGE_STRIP)}
+                style={{ ...placement(ARRANGE_STRIP, true), ...extraOrder(1) }}
+                onSettings={(id) => { const card = idle.find(c => c.id === id); if (card) setSettingsFor(card); }}
+                onRemove={removeFromHome} />
+        ),
+        <PackedBlock key="arrange-tile" onHeight={reportHeight(ARRANGE_ADD)} data-testid="home-arrange-tile" style={{ ...placement(ARRANGE_ADD, true), ...extraOrder(2) }} className="mb-3">
+            <button type="button" data-testid="home-arrange-add" aria-label={t('Add a card to Home')} onClick={() => setPickerOpen(true)}
+                className="w-full min-h-[48px] px-4 rounded-2xl border border-dashed border-border-primary bg-transparent text-sm font-bold text-text-primary cursor-pointer break-words hover:bg-bg-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500">
+                <span aria-hidden="true">＋ </span>{t('Add a card')}
+            </button>
+        </PackedBlock>,
+    ] : [];
+    const gridChildren: ReactNode[] = [];
+    shown.forEach((card, i) => {
+        if (card.type === FIXED_LAST) gridChildren.push(...arrangeExtras);
+        gridChildren.push(
+            <Fragment key={card.id}>
+                {renderCard(card, i)}
+                {i === 0 && notesUnderFirst && firstNotes(true)}
+            </Fragment>,
+        );
+    });
+    if (!shown.some(c => c.type === FIXED_LAST)) gridChildren.push(...arrangeExtras);
+    // What the pointer carries while a card is held (A2, design §2.3): the card's band, its name on its tint in its ink, a ring
+    // in the ink (dark has no readable shadow) and a soft shadow in light. One fixed element over the page; the hook moves it.
+    const liftedCard = drag.lift ? shown.find(c => c.id === drag.lift!.id) : undefined;
+    const liftedHue: CardHue | null = liftedCard ? homeCardHue(liftedCard) : null;
+    const ghost = liftedCard && liftedHue && typeof document !== 'undefined' ? createPortal(
+        <div ref={drag.ghostRef} data-testid="home-arrange-ghost" aria-hidden="true"
+            className="fixed left-0 top-0 z-50 pointer-events-none min-h-[48px] px-4 py-1 flex items-center rounded-2xl shadow-lg dark:shadow-none"
+            style={{ backgroundColor: `var(--bp-card-${liftedHue}-tint)`, color: `var(--bp-card-${liftedHue}-ink)`, outline: `2px solid var(--bp-card-${liftedHue}-ink)`, willChange: 'transform' }}>
+            <span className="min-w-0 break-words text-[0.7rem] font-extrabold uppercase tracking-wider">{nameOf(liftedCard)}</span>
+        </div>,
+        document.body,
+    ) : null;
+
     return (
         <div ref={setPage} className="px-4 pt-2 pb-6 min-w-0" data-testid="home-page" data-columns={cols}>
             <div className="mx-auto" style={{ maxWidth: gridWidth(cols) }}>
                 {reveal && <style>{HOME_CARD_IN_STYLE}</style>}
                 <p className="sr-only" aria-live="polite" data-testid="home-live">{live}</p>
+                {yesBanners}
                 {status === 'offline' && (
                     <p data-testid="home-offline" className="m-0 mb-2 text-xs text-nature-700 dark:text-nature-200">{t(HOME_WORDS.offline)}</p>
                 )}
                 {visitor?.joinCard}
+                {notifyOnce.open && (
+                    // The join's words (core's, the phone's card): this community by name, the global community's own line.
+                    <div className="max-w-xl">
+                        <NotifyAsk form="card" busy={notifyOnce.busy} failed={notifyOnce.failed} onTurnOn={notifyOnce.turnOn} onLater={notifyOnce.later}
+                            words={notifyJoinWords({ kind: a.profile === 'global' ? 'global' : 'community', community: a.profile === 'global' ? null : a.cards.community?.name, prompter: notifyPrompterHere(publicKey) })} />
+                    </div>
+                )}
                 {startOpen && <StartCommunityScreen demandLine={circleDemandLine((answer?.cards?.find as HomeFind | undefined)?.demand)} onClose={() => setStartOpen(false)} />}
                 {saveNote && (
                     <p data-testid="home-save-search-note" className="m-0 mb-3 pl-3 py-1 flex items-center gap-2 rounded-xl bg-bg-card border border-border-primary text-sm text-text-primary">
                         <span className="min-w-0 flex-1 break-words">{saveNote}</span>
                         <button type="button" aria-label={t('Close this note')} onClick={() => setSaveNote(null)}
-                            className="shrink-0 min-w-[44px] min-h-[44px] flex items-center justify-center rounded-full bg-transparent border-0 text-text-secondary cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent">
+                            className="shrink-0 min-w-[44px] min-h-[44px] flex items-center justify-center rounded-full bg-transparent border-0 text-text-secondary cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-bp-accent-fill">
                             ✕
                         </button>
                     </p>
@@ -2980,18 +3722,18 @@ export function HomePage({ identity, visitor, onNavigate, onSeeWords, saveSearch
                         {t("Your account here is paused for now. You can read your own messages, deals and Beans; the community's listings come back when it is lifted.")}
                     </p>
                 )}
-                {!notesUnderFirst && !inArrange && firstNotes(false)}
+                {!notesUnderFirst && firstNotes(false)}
                 {/* The "Use the phone app" card (front doors S4): after the first post or a week */}
                 {(() => {
                     const p = a.me?.probation;
                     const weekEnds = a.me?.joinedAt ? Date.parse(a.me.joinedAt) + 7 * 86_400_000 : null;
                     const keptPosts = Math.max(Number(p?.keptPosts) || 0, a.me?.firstOffer || a.cards?.steps?.firstPost ? 1 : 0);
-                    const due = publicKey && !visitor && !phoneAppDismissed && usePhoneAppCardDue({
+                    const due = publicKey && !visitor && !phoneAppDismissed && (handedOverOnPhone || usePhoneAppCardDue({
                         dismissed: phoneAppDismissed,
                         keptPosts,
                         weekOverAt: Number.isFinite(weekEnds) ? weekEnds : null,
                         now,
-                    });
+                    }));
                     return due ? (
                         <UsePhoneAppCard
                             publicKey={publicKey}
@@ -3002,19 +3744,16 @@ export function HomePage({ identity, visitor, onNavigate, onSeeWords, saveSearch
                 {/* The community the member came to ask to join, where Home draws no Find card to hold it: Find is held on Home
                     only for a global member's first 30 days, and a member may take it off (PR #2551 review). */}
                 {askedCommunity && identity && answer && !shown.some(c => c.type === 'find') && (
-                    <AskedCommunity host={askedCommunity} identity={identity} asked={askedOpen} onAsked={handleAsked} onClose={() => onAskedCommunitySeen?.()} />
+                    <AskedCommunity host={askedCommunity} identity={identity} asked={askedOpen} onAsked={handleAsked} onClose={() => onAskedCommunitySeen?.()} forumPicker={forumPublicOn(answer?.features)} />
                 )}
                 {inArrange && (
                     <div data-testid="home-arrange-bar" className="sticky top-0 z-20 mb-3 pl-3 pr-1 py-1 flex items-center gap-2 rounded-xl bg-bg-card border border-border-primary shadow-sm">
-                        <p className="m-0 min-w-0 flex-1 break-words text-sm text-text-primary">{t(ARRANGE_WORDS.bar)}</p>
+                        <p className="m-0 min-w-0 flex-1 break-words text-sm text-text-primary">{t(ARRANGE_WORDS.barDrag)}</p>
                         <button type="button" data-testid="home-arrange-done" aria-label={t(ARRANGE_WORDS.done)} onClick={(e) => endArrange(e.detail > 0)}
                             className="shrink-0 min-w-[64px] min-h-[44px] px-4 rounded-xl border-0 bg-bp-commit-fill hover:bg-bp-commit-hover text-bp-commit-on text-sm font-bold cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-400">
                             {t('Done')}
                         </button>
                     </div>
-                )}
-                {inArrange && notOnAccount && (
-                    <p data-testid="home-arrange-not-on-account" className="m-0 mb-3 text-sm text-text-primary break-words">{t(LIB_LINES.notOnAccount)}</p>
                 )}
                 {/* The cards (D1): columns 320–576 px wide, packed shortest column first in the saved order (slice L1).
                     When packed: 4 px row tracks, 0 row gap, with cards positioned by gridColumn/gridRow and self-aligned.
@@ -3027,42 +3766,63 @@ export function HomePage({ identity, visitor, onNavigate, onSeeWords, saveSearch
                     // The cards are read by their offsets while one is dragged: from this box.
                     position: 'relative',
                 }}>
-                    {folded ? (
-                        <>
-                            {folded.filter(c => c.type !== FIXED_LAST).map(renderFolded)}
-                            <PackedBlock onHeight={reportHeight(ARRANGE_ADD)} data-testid="home-arrange-tile" style={{ ...placement(ARRANGE_ADD, false), ...(drag.lift ? { order: (liveIndex.get(FIXED_LAST) ?? (liveFolded?.length ?? 0) * 2) - 1 } : {}) }} className="mb-3">
-                                <button type="button" data-testid="home-arrange-add" aria-label={t('Add a card to Home')} onClick={() => setPickerOpen(true)}
-                                    className="w-full min-h-[48px] px-4 rounded-2xl border border-dashed border-border-primary bg-transparent text-sm font-bold text-text-primary cursor-pointer break-words hover:bg-bg-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500">
-                                    <span aria-hidden="true">＋ </span>{t('Add a card')}
-                                </button>
-                            </PackedBlock>
-                            {folded.filter(c => c.type === FIXED_LAST).map(renderFolded)}
-                        </>
-                    ) : shown.map((card, i) => (
-                        <Fragment key={card.id}>
-                            {renderCard(card, i)}
-                            {i === 0 && notesUnderFirst && firstNotes(true)}
-                        </Fragment>
-                    ))}
+                    {gridChildren}
                 </div>
+                {ghost}
                 {inArrange && (
                     <div className="flex justify-center">
-                        <button type="button" data-testid="home-arrange-reset"
-                            // Reset brings Tips back when they were off, so then the tips start over (PR #1694 review 3); a member
-                            // part-way through keeps their place (confirmation 1, finding 2).
-                            onClick={() => {
-                                const tipsOff = !!tipsRef.current?.dismissedAt || !listOf(drawnRef.current).some(c => c.type === 'tips');
-                                if (changeLayout((l) => resetLayout(l, Date.now()), { reread: true }) && tipsOff) keepTips(restartTips(tipsList, localDay()));
-                            }}
-                            className="min-h-[44px] px-3 bg-transparent border-0 text-sm font-bold text-text-secondary hover:text-text-primary cursor-pointer rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500">
-                            {t('Reset to defaults')}
-                        </button>
+                        {resetUndo ? (
+                            // No confirm box: the line says what happened and Undo puts the list back (DESIGN-home-default-fable.md §3).
+                            <p role="status" data-testid="home-reset-done" className="m-0 flex flex-wrap items-center justify-center gap-x-2 text-sm text-text-primary">
+                                <span className="min-w-0 break-words">{t(LIB_LINES.resetDone)}</span>
+                                <button type="button" data-testid="home-reset-undo"
+                                    onClick={() => {
+                                        const before = resetUndo;
+                                        setResetUndo(null);
+                                        changeLayout((current) => undoResetLayout(before, current, Date.now()), { reread: true });
+                                    }}
+                                    className="min-h-[44px] px-3 bg-transparent border-0 text-sm font-bold text-emerald-800 dark:text-emerald-300 cursor-pointer rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500">
+                                    {t('Undo')}
+                                </button>
+                            </p>
+                        ) : (
+                            <button type="button" data-testid="home-arrange-reset"
+                                // Reset brings Tips back when they were off, so then the tips start over (PR #1694 review 3); a member
+                                // part-way through keeps their place (confirmation 1, finding 2).
+                                onClick={() => {
+                                    const tipsOff = !!tipsRef.current?.dismissedAt || !listOf(drawnRef.current).some(c => c.type === 'tips');
+                                    const answered = answerRef.current;
+                                    const before = (answered && shownLayout(answered, drawnRef.current, { tourOver: tourOverRef.current })) ?? defaultHomeLayout();
+                                    if (changeLayout((l) => resetLayout(l, Date.now()), { reread: true })) {
+                                        setResetUndo(before);
+                                        if (tipsOff) keepTips(restartTips(tipsList, localDay()));
+                                    }
+                                }}
+                                className="min-h-[44px] px-3 bg-transparent border-0 text-sm font-bold text-text-secondary hover:text-text-primary cursor-pointer rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500">
+                                {t('Reset to defaults')}
+                            </button>
+                        )}
                     </div>
                 )}
                 {picker && (
-                    <AddCardDialog groups={picker.groups} full={picker.full} onAdd={addToHome} onClose={() => setPickerOpen(false)} hasPoint={hasPoint}
+                    <AddCardDialog groups={picker.groups} full={picker.full} onAdd={addToHome} onClose={() => setPickerOpen(false)} hasPoint={hasPoint} chats={chatPick}
                         // Arrange's tile while it is open, else the community card's Add a card.
                         returnFocus={() => pageRef.current?.querySelector<HTMLElement>('[data-testid="home-arrange-add"], [data-testid="home-add-open"]')} />
+                )}
+                {starter && (
+                    <StarterOffersDialog
+                        sheet={starter}
+                        // A row: the composer with that Offer filled in (nothing is posted); "Something else": the blank one, as this step always opened.
+                        onPick={(row: StarterRow) => {
+                            setStarterOpen(false);
+                            // shop: false, as the phone's openStarterOffer: a newcomer's first Offer never opens a shop by itself (MapPage ticks
+                            // "Put this in your shop" for a draft that says nothing, and a member with no shop would get one on Post). With
+                            // the photo box's helping line (D5, components/GiftCard.tsx ideaDraft).
+                            if (onComposer) onComposer(ideaDraft(row)); else onNavigate('map-post');
+                        }}
+                        onOther={() => { setStarterOpen(false); onNavigate('map-post'); }}
+                        onClose={() => setStarterOpen(false)}
+                        returnFocus={() => pageRef.current?.querySelector<HTMLElement>('[data-testid="home-card-steps"] button:not([data-testid="home-card-menu"])')} />
                 )}
                 {addSearch && (
                     <CardSettingsDialog
@@ -3084,16 +3844,26 @@ export function HomePage({ identity, visitor, onNavigate, onSeeWords, saveSearch
                         mode="save"
                         initial={settingsFor.settings}
                         hasPoint={hasPoint}
+                        chats={chatPick}
                         onSubmit={(next) => {
                             const { id, type } = settingsFor;
                             setSettingsFor(null);
+                            settingsMovedTo.current = null;
                             // Sun and moon's place is worked out here: no read.
-                            changeLayout((l) => changeCardSettings(l, id, next, Date.now()), { reread: type !== 'sky' });
+                            changeLayout((l) => {
+                                const changed = changeCardSettings(l, id, next, Date.now());
+                                // A chat picked again for another chat has a new id in the same place: focus goes to that card.
+                                const at = listOf(l).findIndex(c => c.id === id);
+                                const to = at >= 0 ? changed?.cards[at]?.id : undefined;
+                                if (to && to !== id) settingsMovedTo.current = { from: id, to };
+                                return changed;
+                            }, { reread: type !== 'sky' });
                         }}
                         onClose={() => setSettingsFor(null)}
                         // Its opener was a menu's Settings…, gone with the menu: the card's "…", or its word in Arrange.
                         returnFocus={() => {
-                            const id = settingsFor.id;
+                            const moved = settingsMovedTo.current;
+                            const id = moved && moved.from === settingsFor.id ? moved.to : settingsFor.id;
                             return pageRef.current?.querySelector<HTMLElement>(`[data-testid="home-arrange-settings-${id}"]`)
                                 ?? pageRef.current?.querySelector<HTMLElement>(`[data-testid="home-card-${id}"] [data-testid="home-card-menu"]`)
                                 ?? pageRef.current?.querySelector<HTMLElement>('[data-testid="home-arrange-add"], [data-testid="home-add-open"]');
@@ -3103,7 +3873,8 @@ export function HomePage({ identity, visitor, onNavigate, onSeeWords, saveSearch
                 <CommunityShapeModal
                     isOpen={shapeModalOpen}
                     onClose={() => setShapeModalOpen(false)}
-                    features={answer?.features}
+                    // The features, and who decides a removal, which a member's Home says beside them (removal jury J3).
+                    features={shapeFeaturesOf(answer)}
                     onOpenGuide={() => onNavigate('guide', 'how-your-community-works')}
                 />
             </div>

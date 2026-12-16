@@ -20,6 +20,7 @@ const createPost = wrapCreatePost(rawCreatePost);
 import { startHttpsServer } from './https-server.js';
 import { db } from './db/db.js';
 import { setMemberPhoto } from '@beanpool/engine';
+import { signRequest, SIGNED_FOR_HEADER, signedForHost } from './signed-request-test-helper.js';
 
 let PORT = 0; // the port startHttpsServer(0) bound
 let BASE = '';
@@ -43,7 +44,7 @@ function makeMember(callsign: string) {
          VALUES (?, ?, strftime('%Y-%m-%dT%H:%M:%fZ','now'), 'active')`
     ).run(pubKeyHex, callsign);
     setMemberPhoto(db, pubKeyHex, 'data:image/png;base64,iVBORw0KGgo=');
-    db.prepare(`INSERT OR IGNORE INTO accounts (public_key, balance, last_demurrage_epoch) VALUES (?, 100, 0)`).run(pubKeyHex);
+    db.prepare(`INSERT OR IGNORE INTO accounts (public_key, balance_c, last_demurrage_epoch) VALUES (?, 100, 0)`).run(pubKeyHex);
     return { pubKeyHex, privateKey };
 }
 
@@ -60,9 +61,10 @@ async function signedFetch(
         const ts = Date.now();
         const nonce = crypto.randomBytes(16).toString('hex');
         const signPath = path.split('?')[0];
-        const canonical = `${method}\n${signPath}\n${ts}\n${nonce}\n${bodyString}`;
+        const canonical = { method, path: signPath, timestamp: ts, nonce, body: bodyString };
         headers['X-Public-Key'] = id.pubKeyHex;
-        headers['X-Signature'] = crypto.sign(null, Buffer.from(canonical), id.privateKey).toString('base64');
+        headers['X-Signature'] = signRequest(id.privateKey, canonical);
+        headers[SIGNED_FOR_HEADER] = signedForHost();
         headers['X-Timestamp'] = String(ts);
         headers['X-Nonce'] = nonce;
     }
@@ -204,8 +206,11 @@ async function main() {
     // Rows stored under other keys before this rule stay where they are, and no read serves them.
     db.prepare(`INSERT OR REPLACE INTO member_preferences (public_key, pref_key, pref_value) VALUES (?, 'made_up_before', 'x')`).run(alice.pubKeyHex);
     const served = Object.keys(await readPrefs(alice)).sort();
-    // notify_knocks: requests to join (front doors S1), served off by default.
-    assert(served.join() === 'eventReminderOffsets,holiday_mode,notify_chat,notify_escrow,notify_knocks,notify_marketplace,notify_recovery,show_as_connection_in_common',
+    // notify_knocks: requests to join (front doors S1), served off by default. notify_asked: when a neighbour asks for
+    // something the member starred (cold start N3, engine/asked-push.ts), served on by default. notify_forum: the Forum
+    // switch (slice F5, engine/forum-notices.ts), served on by default. notify_new_events: when someone posts a new event
+    // (notifications NEa, engine/event-new-push.ts), served on by default.
+    assert(served.join() === 'eventReminderOffsets,holiday_mode,notify_asked,notify_chat,notify_escrow,notify_forum,notify_knocks,notify_marketplace,notify_new_events,notify_recovery,show_as_connection_in_common',
         `a key stored before the rule is not served back (${served.join()})`);
     assert(rowsOf(alice.pubKeyHex).includes('made_up_before'), '...and its row is left in place');
 

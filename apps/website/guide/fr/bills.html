@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<!-- Generated from packages/beanpool-guide/content/fr by packages/beanpool-guide/scripts/build.mjs. Do not edit by hand. -->
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Factures — BeanPool members' guide</title>
+    <meta name="description" content="Demander à quelqu'un de vous payer des haricots pour quelque chose. Une facture ne se paie jamais d'elle-même : l'autre personne choisit de payer ou non. Pour l'instant, une facture peut accompagner une invitation.">
+    <link rel="canonical" href="https://beanpool.org/guide/fr/bills">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="BeanPool">
+    <meta property="og:title" content="Factures — BeanPool members' guide">
+    <meta property="og:description" content="Demander à quelqu'un de vous payer des haricots pour quelque chose. Une facture ne se paie jamais d'elle-même : l'autre personne choisit de payer ou non. Pour l'instant, une facture peut accompagner une invitation.">
+    <meta property="og:url" content="https://beanpool.org/guide/fr/bills">
+    <meta property="og:image" content="https://beanpool.org/og-image.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="The BeanPool bean logo beside the words BeanPool and Exchange for Communities, Not Commercial Banks">
+    <meta property="og:locale" content="fr_FR">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="icon" type="image/png" href="../../favicon.png">
+    <link rel="stylesheet" href="../../fonts/fonts.css">
+    <link rel="stylesheet" href="../../style.css?v=2.5">
+    <style>
+        /* Width only: .legal-content's top margin is what clears the fixed navbar. */
+        .guide { max-width: 760px; }
+        .guide .kicker { color: var(--text-muted); font-size: 0.85rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 0.4rem; }
+        .guide .lede { font-size: 1.1rem; color: var(--text-secondary); margin-bottom: 1.5rem; }
+        .guide h3 { font-family: var(--font-header); color: var(--text-primary); font-size: 1.1rem; margin: 1.4rem 0 0.5rem; }
+        .guide strong { color: var(--text-primary); }
+        .guide .guide-list { list-style: none; padding: 0; margin: 1.5rem 0 0; }
+        .guide .guide-list li { margin: 0 0 0.75rem; }
+        .guide .guide-list a { display: block; padding: 1rem 1.15rem; border: 1px solid var(--border); border-radius: 12px; text-decoration: none; }
+        .guide .guide-list a span { display: block; color: var(--text-secondary); font-size: 0.95rem; margin-top: 0.2rem; }
+        .guide .guide-toc { border: 1px solid var(--border); border-radius: 12px; padding: 0.9rem 1.15rem; margin: 1rem 0 0.5rem; }
+        .guide .guide-toc h2 { margin: 0 0 0.4rem; font-size: 1rem; }
+        .guide .guide-toc ul { margin: 0; padding-left: 1.1rem; }
+        .guide .guide-toc a { display: inline-block; padding: 0.7rem 0; min-height: 48px; box-sizing: border-box; }
+        .guide h2[id], .guide h3[id] { scroll-margin-top: 110px; }
+        .guide .guide-manual, .guide .guide-related { margin-top: 2.5rem; }
+        .guide .guide-foot { margin-top: 2.5rem; padding-top: 1.25rem; border-top: 1px solid var(--border); color: var(--text-muted); font-size: 0.95rem; }
+        .guide-nav .nav-links { gap: 1.25rem; }
+        /* The site hides nav links on phones (the home page has a menu instead); these stay, as 48px targets. */
+        @media (max-width: 768px) { .guide-nav .nav-links a { display: inline-flex !important; align-items: center; min-height: 48px; } }
+        @media (max-width: 480px) {
+            .guide { margin-left: 16px; margin-right: 16px; padding: 1.5rem 1.1rem; }
+            .guide-nav .logo span { display: none; }
+            /* Three links don't fit beside the logo at 320px with large text; the bean logo already goes home. */
+            .guide-nav .nav-inner { padding-left: 16px; padding-right: 16px; }
+            .guide-nav .nav-links a.guide-nav-home { display: none !important; }
+        }
+    </style>
+</head>
+<body>
+    <nav id="navbar" class="guide-nav">
+        <div class="nav-inner">
+            <a href="../../index.html" class="logo"><img src="../../bean.png" alt="BeanPool" style="width: 44px; height: 44px; object-fit: contain; vertical-align: middle; margin-right: 0.2rem;" /> <span>BeanPool</span></a>
+            <div class="nav-links">
+                <a href="../index.html">Members' guide</a>
+                <a href="../../help.html">Help</a>
+                <a href="../../index.html" class="guide-nav-home">Home</a>
+            </div>
+        </div>
+    </nav>
+
+    <main class="legal-content glass-panel guide">
+        <p class="kicker"><a href="../index.html">Members' guide</a> · <a href="../index.html#market">Marché</a></p>
+        <h1>Factures</h1>
+        <p class="lede">Demander à quelqu'un de vous payer des haricots pour quelque chose. Une facture ne se paie jamais d'elle-même : l'autre personne choisit de payer ou non. Pour l'instant, une facture peut accompagner une invitation.</p>
+        <h2>Ce qu'est une facture</h2>
+        <p>Une facture demande à un membre de vous payer quelques haricots. Elle dit de qui elle vient, à quoi elle sert et combien de haricots. <strong>Une facture ne se paie jamais d'elle-même. Rien n'est jamais pris tout seul.</strong> La personne qui la reçoit choisit de la payer ou non, et peut dire non.</p>
+        <ul>
+            <li><strong>À quoi elle sert :</strong> de 3 à 80 caractères, avec vos propres mots.</li>
+            <li><strong>Combien de haricots :</strong> plus de 0, et 2 000 au maximum.</li>
+            <li>Ce n'est pas un accord. Rien n'est retenu en fiducie, il n'y a pas d'avis, et une facture payée n'augmente la ligne de crédit de personne. La confiance et le crédit se gagnent sur le Marché, par des accords.</li>
+        </ul>
+        <p>BeanPool et votre communauté n'envoient jamais de factures. Une facture indique toujours le nom du membre qui l'a envoyée.</p>
+        <h2>Les factures dans l'application aujourd'hui</h2>
+        <p>Pour l'instant, le seul endroit où envoyer une facture est une invitation : vous pouvez ajouter une facture pour la personne que vous invitez (ci-dessous). La personne qui rejoint ne peut pas encore voir la facture dans l'application, donc elle ne peut pas encore la payer non plus. La facture l'attend. Voir « Bientôt » à la fin de cette page.</p>
+        <h2>Ajouter une facture à une invitation</h2>
+        <ul>
+            <li>Ouvrez <strong>Invitations</strong> : sur le téléphone, la personne avec un plus en haut à droite ; dans l'application web, <strong>Membres</strong>, puis <strong>Invitations</strong>. Voir « Rejoindre BeanPool ».</li>
+            <li>Sous la note (et sous <strong>Parrainer</strong>, si vous parrainez des personnes), touchez <strong>Ajouter une facture pour cette personne (facultatif)</strong>. Deux zones s'ouvrent : <strong>À quoi ça sert ?</strong> et <strong>Combien de haricots ?</strong></li>
+            <li>Dessous, il est écrit ce que vous recevriez, par exemple <strong>Vous recevez 59,10 sur 60 haricots : 1,5 % vont à la communauté.</strong>, et <strong>La personne choisit de payer ou non, une fois qu'elle a rejoint. Rien n'est pris tout seul.</strong></li>
+            <li>Touchez <strong>Créer un ticket</strong> (dans l'application web, <strong>Créer une nouvelle invitation</strong>). La facture accompagne l'invitation seulement tant que la section repliable est ouverte : fermez-la et l'invitation part sans facture. Ce que vous avez saisi reste, au cas où vous la rouvririez.</li>
+            <li>Une facture par invitation. Une facture ne peut pas aller sur un ticket créé sans connexion. Si aucune réponse ne revient, l'application indique qu'on ne sait pas si l'invitation a été créée, et <strong>Réessayez la même facture quand vous serez en ligne : si elle a été créée, vous obtiendrez cette invitation, pas une seconde.</strong></li>
+            <li>Sur le téléphone, une invitation pour un nom de la liste des noms n'a pas de section facture.</li>
+        </ul>
+        <p><strong>Ce que la personne voit.</strong> Quand vous partagez l'invitation, le message indique <strong>Rob vous a aussi envoyé une facture à payer en haricots une fois que vous serez dedans.</strong> Il n'indique jamais le montant. Rejoindre ne montre jamais la facture et ne l'attend jamais : rien dans l'arrivée n'en parle.</p>
+        <p><strong>Tant que personne n'a utilisé l'invitation.</strong> Sous <strong>En attente</strong>, l'invitation indique <strong>facture de 60 haricots</strong>. Si vous la révoquez, l'application indique <strong>Quiconque a le lien ne peut pas l'utiliser, et la facture qui l'accompagnait est retirée.</strong> Une invitation que personne n'utilise pendant ses 30 jours prend fin, et sa facture prend fin avec elle.</p>
+        <p><strong>Une fois que la personne a rejoint.</strong> La facture est la sienne dès qu'elle rejoint avec cette invitation, et elle attend 30 jours à partir de ce jour. Un parrainage sur la même invitation lui donne du crédit, mais ne peut pas payer votre facture : une première facture de votre part ne peut être payée qu'avec des haricots que la personne détient, tant que vous n'avez pas terminé un accord ensemble (voir ci-dessous).</p>
+        <h2>Payer une facture</h2>
+        <p>Voici les règles que le serveur de votre communauté applique à chaque facture.</p>
+        <ul>
+            <li>Payer déplace les haricots tout de suite et pour de bon. Cela ne peut pas être annulé.</li>
+            <li>Les frais communautaires de 1,5 % sont déduits de ce que reçoit la personne qui envoie, comme dans tout accord. Une facture de 60 haricots donne 59,10 à la personne qui l'envoie, et 0,90 va aux Communs de votre communauté.</li>
+            <li><strong>Une première facture utilise des haricots que vous détenez.</strong> Si vous et la personne qui l'envoie avez terminé un accord sur une annonce (l'une ou l'autre payant), ou avez un accord permanent en cours, vous pouvez payer sa facture avec votre ligne de crédit, dans la mesure où vos Offres actives l'ouvrent (voir « Votre ligne de crédit »). Sinon, une facture de sa part ne peut être payée qu'avec des haricots que vous détenez : elle ne peut jamais vous faire passer sous zéro.</li>
+            <li>Dire non est discret. La personne qui a envoyé n'en est pas informée : sa facture reste « non payée » jusqu'à son expiration.</li>
+            <li>Une facture attend 30 jours à partir du moment où elle vous parvient, puis expire. Tant qu'elle n'est pas payée, la personne qui l'a envoyée peut la retirer.</li>
+            <li>L'application ne vous rappelle jamais une facture. Une facture de quelqu'un que vous n'avez jamais ajouté, à qui vous n'avez jamais écrit et avec qui vous n'avez jamais échangé ne déclenche aucune alerte et n'ajoute rien à aucun compteur.</li>
+            <li>Une facture de quelqu'un que vous avez bloqué ne vous est jamais montrée et ne peut pas être payée.</li>
+            <li>Si l'un des deux comptes est supprimé, ou retiré de la communauté, les factures entre vous prennent fin et rien n'est payé.</li>
+        </ul>
+        <h2>Limites</h2>
+        <p>Pour que personne ne submerge les gens de factures, sur 24 heures un membre peut envoyer :</p>
+        <ul>
+            <li>10 factures ;</li>
+            <li>dont 3 à des personnes avec qui aucun accord n'a encore été terminé. Une facture sur une invitation compte parmi ces 3.</li>
+        </ul>
+        <p>Et à tout moment :</p>
+        <ul>
+            <li>3 factures à une même personne en 30 jours qui ne sont pas payées. Une facture refusée compte, et une facture retirée aussi, si bien que la limite ne vous dit jamais qu'une facture a été refusée.</li>
+            <li>20 factures envoyées qui ne sont pas payées.</li>
+        </ul>
+        <p>Au-delà d'une limite, le serveur indique quand vous pourrez en envoyer d'autres, par exemple <strong>Vous avez envoyé 10 factures aujourd'hui. D'autres à partir du 16 nov., 14:30 UTC.</strong> Les limites d'une entreprise sont dix fois celles d'un membre.</p>
+        <p>Si trois membres différents signalent les factures d'une personne en 7 jours, ses factures sont mises en attente : elle ne peut plus en envoyer, et aucune des siennes ne peut être payée, tant que les propriétaires ou administrateurs n'ont pas examiné les signalements. Les propriétaires sont prévenus.</p>
+        <h2>Bon à savoir</h2>
+        <ul>
+            <li><strong>Entreprises.</strong> Une entreprise ne peut pas encore payer de factures, donc personne ne peut lui en envoyer.</li>
+            <li><strong>Où il y a des factures.</strong> Les factures ont besoin de haricots. La communauté globale et une communauté sans haricots n'ont pas de factures, et <strong>Ajouter une facture pour cette personne</strong> n'apparaît pas.</li>
+        </ul>
+        <h2>Bientôt</h2>
+        <ul>
+            <li>Envoyer une facture à n'importe quel membre, depuis son profil ou depuis votre côté d'un accord permanent.</li>
+            <li>Voir les factures qu'on vous a envoyées et celles que vous avez envoyées, dans <strong>Vos accords</strong>.</li>
+            <li>Payer une facture, dire non, bloquer la personne qui l'a envoyée ou la signaler, avec une ligne qui indique où serait votre solde après le paiement.</li>
+            <li>Une ligne sous <strong>Attend votre action</strong> pour une facture qui vous attend.</li>
+        </ul>
+        <h2 class="guide-related">Related</h2>
+        <ul class="guide-list">
+            <li><a href="joining.html"><strong>Rejoindre BeanPool</strong><span>Deux façons d'entrer : une communauté sur invitation d'un membre, ou la communauté globale si elle est ouverte, avec 12 mots secrets ou un compte. Demander l'accès et inviter d'autres personnes.</span></a></li>
+            <li><a href="../standing-deals.html"><strong>Standing deals</strong><span>Paying for something by the week or the month. Each week or month is paid when it starts, nothing is held, and either of you can stop it.</span></a></li>
+            <li><a href="credit-line.html"><strong>Votre ligne de crédit</strong><span>Jusqu'où descendre sous zéro et comment elle augmente.</span></a></li>
+            <li><a href="a-deal-step-by-step.html"><strong>Un accord pas à pas</strong><span>De la demande au règlement, pour une Offre et une Demande, et laisser une évaluation.</span></a></li>
+            <li><a href="blocking.html"><strong>Bloquer quelqu'un</strong><span>Masquer les publications et messages d'une personne, et annuler ce blocage plus tard.</span></a></li>
+            <li><a href="reporting.html"><strong>Signaler un problème</strong><span>Alerter les modérateurs de votre communauté à propos d'une annonce, d'un événement, d'une publication du Pouls, d'un projet ou d'une entreprise.</span></a></li>
+        </ul>
+        <p class="guide-foot">The same guide is in the BeanPool app, and works there without a connection: open Settings, then "Help &amp; how it works" under BeanPool. Every other rule, guide and manual is in the <a href="../../help.html">Help Centre</a>. Guide version 9.</p>
+    </main>
+</body>
+</html>

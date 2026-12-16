@@ -13,10 +13,16 @@ import { MaterialCommunityIcons } from '@expo/vector-icons';
 import { t } from '@beanpool/core';
 import { useTheme, useStyles } from '../app/ThemeContext';
 import { useModalKeyboardLift } from './useModalKeyboardLift';
+import { useScrollFieldIntoView } from './useScrollFieldIntoView';
+import { ScrollFieldContext } from './ScrollFieldContext';
 import { ReportReasonBox } from './ReportReasonBox';
 
-export function ReportMessageSheet({ isOpen, photo, blocks, onSubmit, onClose }: {
+export function ReportMessageSheet({ isOpen, photo, blocks, onSubmit, onClose, title, note }: {
     isOpen: boolean;
+    /** The sheet's title in place of "Report this message" (a forum post's, "Report this post"), already in the member's language. */
+    title?: string;
+    /** The one sentence under it in place of the chat's: what the moderators get with this report, already in the member's language. */
+    note?: string;
     /** The message is a photo line whose photo goes with it (a group chat's; a direct message's stays sealed). */
     photo: boolean;
     /** Report on a message request: it blocks its sender too. */
@@ -28,6 +34,7 @@ export function ReportMessageSheet({ isOpen, photo, blocks, onSubmit, onClose }:
     const { colors } = useTheme();
     const insets = useSafeAreaInsets();
     const lift = useModalKeyboardLift(insets.top + 8, 0.92);
+    const fieldScroll = useScrollFieldIntoView();
     const styles = useStyles(({ colors }) => StyleSheet.create({
         backdrop: { flex: 1, backgroundColor: colors.overlay.scrim, justifyContent: 'flex-end' },
         sheet: { backgroundColor: colors.surface.card, borderTopLeftRadius: 24, borderTopRightRadius: 24, flexShrink: 1 },
@@ -46,20 +53,22 @@ export function ReportMessageSheet({ isOpen, photo, blocks, onSubmit, onClose }:
             <View style={[styles.backdrop, { paddingTop: insets.top + 8 }]}>
                 <View style={[styles.sheet, { paddingBottom: Math.max(insets.bottom, 12), maxHeight: lift.maxHeight, marginBottom: lift.lift }]}>
                     <View style={styles.header}>
-                        <Text style={styles.title} numberOfLines={2} accessibilityRole="header">{t('Report this message')}</Text>
+                        <Text style={styles.title} numberOfLines={2} accessibilityRole="header">{title ?? t('Report this message')}</Text>
                         <Pressable accessibilityRole="button" accessibilityLabel={t('Close')} onPress={onClose} style={styles.closeBtn}>
                             <MaterialCommunityIcons name="close" size={24} color={colors.text.muted} />
                         </Pressable>
                     </View>
-                    <ScrollView style={{ flexShrink: 1 }} contentContainerStyle={styles.body} keyboardShouldPersistTaps="handled">
+                    <ScrollView {...fieldScroll.scrollProps} style={{ flexShrink: 1 }} contentContainerStyle={styles.body} keyboardShouldPersistTaps="handled">
                         <Text style={styles.shared}>
-                            {blocks
+                            {note ?? (blocks
                                 ? t("This community's moderators will see this one message and who sent it. Nothing else in this chat is shared with them. Reporting a request blocks its sender too.")
                                 : photo
                                     ? t("This community's moderators will see this one message, its photo and who sent it. Nothing else in this chat is shared with them.")
-                                    : t("This community's moderators will see this one message and who sent it. Nothing else in this chat is shared with them.")}
+                                    : t("This community's moderators will see this one message and who sent it. Nothing else in this chat is shared with them."))}
                         </Text>
-                        <ReportReasonBox onSubmit={onSubmit} onCancel={onClose} />
+                        <ScrollFieldContext.Provider value={fieldScroll}>
+                            <ReportReasonBox onSubmit={onSubmit} onCancel={onClose} />
+                        </ScrollFieldContext.Provider>
                     </ScrollView>
                 </View>
             </View>

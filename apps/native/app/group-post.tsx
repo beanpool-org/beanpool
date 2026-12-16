@@ -1,7 +1,8 @@
 import React, { useState, useRef } from 'react';
-import { View, Text, StyleSheet, TextInput, Pressable, ScrollView, Alert, ActivityIndicator } from 'react-native';
-import { KeyboardAvoidingView } from 'react-native-keyboard-controller';
-import { SafeAreaView } from 'react-native-safe-area-context';
+import { View, Text, StyleSheet, TextInput, Pressable, ActivityIndicator, Platform } from 'react-native';
+import { Alert } from '../utils/keyboard-alert';
+import { KeyboardAwareScrollView, KeyboardStickyView } from 'react-native-keyboard-controller';
+import { SafeAreaView, useSafeAreaInsets } from 'react-native-safe-area-context';
 import { router, useLocalSearchParams, ErrorBoundary } from 'expo-router';
 
 export { ErrorBoundary };
@@ -14,26 +15,35 @@ import { PostPhotoRow } from '../components/PostPhotoRow';
 import { TagPicker } from '../components/TagPicker';
 import { categoryEmoji, categoryLabel } from '../constants/categories';
 import { useTheme, useStyles } from './ThemeContext';
+import { DotMark } from '../components/DotMark';
 import { hapticSuccess, hapticWarning } from '../utils/haptics';
 import { useNodeProfile } from '../utils/use-node-profile';
 import { beansOn, showcaseMode } from '../utils/node-profile';
 import { NO_BEANS_EDIT_NOTE } from '../utils/market-global';
 import { LocalCommunityMark } from '../components/showcase/LocalCommunityMark';
-import { LOCAL_COMMUNITY_LINES, inCapitalsOf, t, word, type WordKey } from '@beanpool/core';
+import { LOCAL_COMMUNITY_LINES, giftSpendSheet, inCapitalsOf, priceUnitsOffered, t, word, type GiftSpendSheet, type PriceUnit, type WordKey } from '@beanpool/core';
 import { groupPostPrice, groupPostPriceInvalid, groupPostMissingFields } from '../utils/beans-off';
 import { signedRequestWords } from '../components/signed-request-lines';
+import { GiftSpendSheetView, useCommunityHere, useGiftIdeas } from '../components/GiftSheets';
 
-const PRICE_TYPES = ['fixed', 'hourly', 'daily', 'weekly', 'monthly'] as const;
 /** The price box's unit: marked here, translated where shown (the same words as an enterprise's post form). */
-const PRICE_TYPE_LABEL: Record<string, WordKey> = {
-    fixed: word('Total', 'price unit'), hourly: word('/hr'), daily: word('/day'), weekly: word('/wk'), monthly: word('/mo'),
+const PRICE_TYPE_LABEL: Record<Exclude<PriceUnit, 'each'>, WordKey> = {
+    fixed: word('Total', 'price unit'),
+    hourly: word('/hr'),
+    daily: word('/day'),
+    weekly: word('/wk'),
+    monthly: word('/mo'),
+    yearly: word('/yr', 'price per year'),
+    per_kg: word('/kg', 'price per kilo'),
 };
 /** Sentences marked elsewhere, translated here where they are shown. */
 const LINES = { noBeansEditNote: NO_BEANS_EDIT_NOTE, price: LOCAL_COMMUNITY_LINES.price };
 
 /** The price unit's words, "Total" for a type this screen does not list. */
 function priceUnit(priceType: string): string {
-    return Object.prototype.hasOwnProperty.call(PRICE_TYPE_LABEL, priceType) ? t(PRICE_TYPE_LABEL[priceType]) : t(PRICE_TYPE_LABEL.fixed);
+    return Object.prototype.hasOwnProperty.call(PRICE_TYPE_LABEL, priceType)
+        ? t(PRICE_TYPE_LABEL[priceType as Exclude<PriceUnit, 'each'>])
+        : t(PRICE_TYPE_LABEL.fixed);
 }
 
 export default function GroupPostScreen() {
@@ -45,13 +55,15 @@ export default function GroupPostScreen() {
     const { identity } = useIdentity();
     const { theme, colors } = useTheme();
 
+    const insets = useSafeAreaInsets();
+    const [footerHeight, setFooterHeight] = useState(0);
     const [type, setType] = useState<'offer' | 'need'>('offer');
     const [title, setTitle] = useState('');
     const [category, setCategory] = useState('general');
     const [tags, setTags] = useState<string[]>([]);
     const [freeTags, setFreeTags] = useState<string[]>([]);
     const [credits, setCredits] = useState('');
-    const [priceType, setPriceType] = useState<string>('fixed');
+    const [pickedPriceType, setPickedPriceType] = useState<string>('fixed');
     // On a community with Beans off (the worldwide one) a post has no price: no field, and it goes up at 0 Beans.
     const nodeProfile = useNodeProfile();
     const showsBeans = beansOn(nodeProfile?.features);
@@ -66,6 +78,13 @@ export default function GroupPostScreen() {
     const submittingRef = useRef(false);
     const [errors, setErrors] = useState<Set<string>>(new Set());
     const [toast, setToast] = useState('');
+    // A Need the node refuses until the member shares a first Offer (DESIGN-credit-unlock-offer-fable.md §2.7, slice FO3): the
+    // gift's sheet, drawn from the node's answer (its code, and the gift kept for the ideas' "Not sure? Ask {name} ›"), never
+    // "Error Posting". Post my Offer opens the ideas; after the Offer posts the composer comes back here, the Need still typed.
+    const [giftSheet, setGiftSheet] = useState<GiftSpendSheet | null>(null);
+    const [giftOfRefusal, setGiftOfRefusal] = useState<unknown>(null);
+    const giftCommunity = useCommunityHere();
+    const giftIdeas = useGiftIdeas({ gift: giftOfRefusal, beans: showsBeans, colors, me: identity?.publicKey, back: true });
 
     const styles = useStyles(({ theme, colors }) => StyleSheet.create({
         container: { flex: 1, backgroundColor: colors.surface.page },
@@ -209,9 +228,14 @@ export default function GroupPostScreen() {
         }
     };
 
+    const offeredPriceTypes = priceUnitsOffered(nodeProfile?.features, type).filter((u): u is Exclude<PriceUnit, 'each'> => u !== 'each');
+    const priceType: Exclude<PriceUnit, 'each'> = (offeredPriceTypes as readonly string[]).includes(pickedPriceType)
+        ? (pickedPriceType as Exclude<PriceUnit, 'each'>)
+        : 'fixed';
+
     const cyclePriceType = () => {
-        const idx = PRICE_TYPES.indexOf(priceType as any);
-        setPriceType(PRICE_TYPES[(idx + 1) % PRICE_TYPES.length]);
+        const idx = offeredPriceTypes.indexOf(priceType);
+        setPickedPriceType(offeredPriceTypes[(idx + 1) % offeredPriceTypes.length]);
     };
 
     const handleSubmit = async () => {
@@ -271,7 +295,15 @@ export default function GroupPostScreen() {
             );
         } catch (err: any) {
             hapticWarning();
-            Alert.alert(t('Error Posting'), err.message ? signedRequestWords(err.message) : t('Failed to create group post'));
+            const sheet = giftSpendSheet(err, giftCommunity);
+            if (sheet) {
+                setGiftOfRefusal(err?.gift ?? null);
+                setGiftSheet(sheet);
+                return;
+            }
+            // Those codes with a gift nobody can be named for: the node's own sentence, with no "Error" over it.
+            const gate = err?.code === 'GIFT_WAITING' || err?.code === 'OFFER_FIRST';
+            Alert.alert(gate ? '' : t('Error Posting'), err?.message ? signedRequestWords(err.message) : t('Failed to create group post'));
         } finally {
             submittingRef.current = false;
             setSubmitting(false);
@@ -293,10 +325,12 @@ export default function GroupPostScreen() {
                 <View style={{ width: 40 }} />
             </View>
 
-            {/* No keyboardVerticalOffset: this screen draws its own header (no navigation header), and keyboard-controller
-                already measures this view's frame, so an offset only adds that many dp of blank space above the keyboard. */}
-            <KeyboardAvoidingView style={{ flex: 1 }} behavior="padding">
-                <ScrollView contentContainerStyle={styles.scroll} keyboardShouldPersistTaps="handled">
+            {/* The scroll view owns keyboard avoidance (as treasury-post does): it scrolls the field being typed in, and the
+                caret of a growing multiline one, above the keyboard AND the footer (bottomOffset is the footer's measured
+                height, which grows with the font scale). The footer rides the keyboard in a KeyboardStickyView. This replaced
+                a KeyboardAvoidingView around a plain ScrollView, which shrank the list but never scrolled to the field. */}
+            <View style={{ flex: 1 }}>
+                <KeyboardAwareScrollView contentContainerStyle={styles.scroll} keyboardShouldPersistTaps="handled" bottomOffset={footerHeight + 16}>
                     {/* Unmistakable Scope Banner */}
                     <View style={styles.audienceBanner}>
                         <View style={styles.audienceBadgeRow}>
@@ -308,7 +342,7 @@ export default function GroupPostScreen() {
                         </Text>
                     </View>
 
-                    {/* Offer / Need Toggle */}
+                    {/* Offer / Need Toggle. Its dot is drawn (components/DotMark.tsx), as on New Post. */}
                     <View style={styles.typeSelector}>
                         <Pressable
                             style={[styles.typeBtn, type === 'offer' && styles.typeBtnActiveOffer]}
@@ -317,7 +351,7 @@ export default function GroupPostScreen() {
                             accessibilityState={{ selected: type === 'offer' }}
                         >
                             <Text style={[styles.typeBtnText, type === 'offer' && styles.typeBtnTextActive]} numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.7}>
-                                {t('🟢 Offer')}
+                                <DotMark color={type === 'offer' ? undefined : colors.market.offer.fg} /> {t('Offer')}
                             </Text>
                         </Pressable>
                         <Pressable
@@ -327,7 +361,7 @@ export default function GroupPostScreen() {
                             accessibilityState={{ selected: type === 'need' }}
                         >
                             <Text style={[styles.typeBtnText, type === 'need' && styles.typeBtnTextActive]} numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.7}>
-                                {t('🟠 Need')}
+                                <DotMark color={type === 'need' ? undefined : colors.market.need.fg} /> {t('Need')}
                             </Text>
                         </Pressable>
                     </View>
@@ -458,32 +492,37 @@ export default function GroupPostScreen() {
                         <View style={[styles.checkbox, cashAlsoNeeded && styles.checkboxOn]}>
                             {cashAlsoNeeded && <MaterialCommunityIcons name="check" size={16} color={colors.text.inverse} />}
                         </View>
+                        {/* On a Need the poster is the one who pays: the main composer's Need words (Marty, 14 Nov 2026). */}
                         <View style={{ flex: 1 }}>
-                            <Text style={styles.toggleLabel}>{t('💸 Cash Also Needed')}</Text>
-                            <Text style={styles.toggleHint}>{t('At cost for fuel or materials (agreed in chat)')}</Text>
+                            <Text style={styles.toggleLabel}>{type === 'need' ? t("💸 I'll pay cash too — for fuel or materials") : t('💸 Cash Also Needed')}</Text>
+                            <Text style={styles.toggleHint}>{type === 'need' ? t('Cash covers fuel or materials the helper buys — at cost, not their time or tools.') : t('At cost for fuel or materials (agreed in chat)')}</Text>
                         </View>
                     </Pressable>
-                </ScrollView>
+                </KeyboardAwareScrollView>
 
-                {/* Inside the KeyboardAvoidingView (as on treasury-post) so the Post button rides above the keyboard
-                    instead of being hidden behind it while typing. */}
-                <View style={styles.footer}>
-                    <Pressable
-                        style={styles.submitBtn}
-                        onPress={handleSubmit}
-                        disabled={submitting}
-                        accessibilityRole="button"
-                        accessibilityLabel={submitting ? t('Posting...') : t('Post to {name}', { name: groupName })}
-                        accessibilityState={{ disabled: submitting, busy: submitting }}
-                    >
-                        {submitting ? (
-                            <ActivityIndicator color={colors.text.inverse} />
-                        ) : (
-                            <Text style={styles.submitBtnText} numberOfLines={1}>{t('Post to {name}', { name: groupName })}</Text>
-                        )}
-                    </Pressable>
-                </View>
-            </KeyboardAvoidingView>
+                {/* Rides above the keyboard instead of being hidden behind it while typing. This screen keeps the 'bottom' safe-area
+                    edge, so at rest the footer sits above the home indicator; iOS reports the keyboard's height WITH that strip, so
+                    without `opened: insets.bottom` the footer would stop that far above the keyboard and cover the bottom of the
+                    field being typed in. Android is left as it was: its library already subtracts the navigation bar. */}
+                <KeyboardStickyView offset={{ opened: Platform.OS === 'ios' ? insets.bottom : 0 }} onLayout={(e) => setFooterHeight(e.nativeEvent.layout.height)}>
+                    <View style={styles.footer}>
+                        <Pressable
+                            style={styles.submitBtn}
+                            onPress={handleSubmit}
+                            disabled={submitting}
+                            accessibilityRole="button"
+                            accessibilityLabel={submitting ? t('Posting...') : t('Post to {name}', { name: groupName })}
+                            accessibilityState={{ disabled: submitting, busy: submitting }}
+                        >
+                            {submitting ? (
+                                <ActivityIndicator color={colors.text.inverse} />
+                            ) : (
+                                <Text style={styles.submitBtnText} numberOfLines={1}>{t('Post to {name}', { name: groupName })}</Text>
+                            )}
+                        </Pressable>
+                    </View>
+                </KeyboardStickyView>
+            </View>
 
             <CategoryPickerSheet
                 visible={showCategoryPicker}
@@ -495,6 +534,8 @@ export default function GroupPostScreen() {
                     setShowCategoryPicker(false);
                 }}
             />
+            <GiftSpendSheetView sheet={giftSheet} colors={colors} onClose={() => setGiftSheet(null)} onPost={() => { setGiftSheet(null); giftIdeas.open(); }} />
+            {giftIdeas.sheet}
         </SafeAreaView>
     );
 }

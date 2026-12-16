@@ -8,26 +8,27 @@
  * @see docs/protocol-rules.md for the full specification.
  */
 
+import { beans, type Hundredths } from './hundredths.js';
+
 export const PROTOCOL_VERSION = 1;
 
+/**
+ * Every money figure here is WHOLE HUNDREDTHS of a Bean (hundredths.ts): balances, floors, caps, grants and volumes are
+ * all compared in the one unit, so `beans(2000)` is the 2,000-Bean cap. Rates and ratios are plain numbers.
+ */
 export const PROTOCOL_CONSTANTS = {
     // === Reference Rate ===
-    REFERENCE_RATE: 40,                // Beans per hour of community time
+    REFERENCE_RATE: beans(40),         // 40 Beans per hour of community time
     REFERENCE_LABEL: 'hour',
 
     // === Credit Formula (Sliding Scale) ===
-    // No automatic overdraft: the floor starts at 0 and deepens with a vouch + earned trust +
-    // any grants. floor = -min(CREDIT_FLOOR_CAP, vouchCredit + earned + granted). A member has
-    // no credit line at all until an appointed voucher vouches (vouchCredit > 0) or an admin/
-    // genesis grant graduates them (granted > 0). See getMemberTrustProfile.
+    // No automatic overdraft: the floor starts at 0 and deepens with earned trust + any grants.
+    // floor = -min(CREDIT_FLOOR_CAP, earned + granted). A member has no credit line at all until a
+    // completed trade earns one (earned > 0) or an admin/genesis grant graduates them (granted > 0).
+    // See getMemberTrustProfile.
     CREDIT_BASE_FLOOR: 0,              // no baked-in credit — every bean of the floor is explicit
-    CREDIT_MAX_EARNED: 1920,           // asymptote of the earned-trust curve (see earnedCreditFromValue)
-    CREDIT_FLOOR_CAP: 2000,            // deepest possible floor is -2000 (≈ 50 hours) across ALL sources
-
-    // === Vouch Levels — the credit floor an appointed voucher hands a newcomer (voucher picks one) ===
-    VOUCH_CREDIT_LIGHT: 25,            // level 1 — a light vouch (-25 floor)
-    VOUCH_CREDIT_STANDARD: 50,         // level 2 — a standard vouch (-50 floor)
-    VOUCH_CREDIT_DEEP: 100,            // level 3 — a deep vouch (-100 floor)
+    CREDIT_MAX_EARNED: beans(1920),    // asymptote of the earned-trust curve (see earnedCreditFromValue)
+    CREDIT_FLOOR_CAP: beans(2000),     // deepest possible floor is -2000 Beans (≈ 50 hours) across ALL sources
 
     // === Trust Curve (Trust Model v2 — value-based, saturating) ===
     // Earned credit is a saturating function of qualified, diversity-capped value cycled (V):
@@ -36,14 +37,8 @@ export const PROTOCOL_CONSTANTS = {
     // Proportional at the low end (a tiny trade earns ~nothing → kills the 3-bean cliff),
     // saturating at the top (no single account runs away toward the cap).
     // Tuning: lower K = credit reached with less value (more generous); higher K = stricter.
-    TRUST_CURVE_K: 5000,
-    PER_COUNTERPARTY_VOLUME_CAP: 500,  // Single source of truth: cap on volume to a single partner counting toward earned credit
-
-    // Growth Weights — LEGACY (count-based; superseded by the value curve above in Trust Model v2).
-    // Retained only for the deprecated calculateDynamicFloor() mirror; not used at runtime.
-    CREDIT_WEIGHT_TRADES: 8,           // Each organic trade adds 8 Beans of credit
-    CREDIT_WEIGHT_PARTNERS: 40,        // Each unique partner adds 40 Beans (1 hour of credit)
-    CREDIT_WEIGHT_AGE_DAYS: 2,         // Each day of account age adds 2 Beans
+    TRUST_CURVE_K: beans(5000),        // in hundredths like the value it is added to, so the curve is the one it was in Beans
+    PER_COUNTERPARTY_VOLUME_CAP: beans(500),  // Single source of truth: cap on volume to a single partner counting toward earned credit
 
 
     // === Community Circulation (formerly Demurrage) ===
@@ -51,21 +46,10 @@ export const PROTOCOL_CONSTANTS = {
     CIRCULATION_EPOCH_DAYS: 30,
 
     // === Tier Thresholds ===
-    GHOST_THRESHOLD: -200,             // floor > this = Newcomer
-    RESIDENT_THRESHOLD: -600,          // -200 ≥ floor > -600 = Resident
-    STEWARD_THRESHOLD: -1400,          // -600 ≥ floor > -1400 = Steward
+    GHOST_THRESHOLD: -beans(200),      // floor > this = Newcomer
+    RESIDENT_THRESHOLD: -beans(600),   // -200 ≥ floor > -600 Beans = Resident
+    STEWARD_THRESHOLD: -beans(1400),   // -600 ≥ floor > -1400 Beans = Steward
     // floor ≤ -1400 = Elder
-
-    // === Admin Tier-Badge / Genesis Grants ===
-    // Pre-seeded GRANTED credit that places a member at a tier's ENTRY floor. An admin can assign
-    // a tier badge (adminSetTier), or a genesis invite can pre-seed it. On this granted path the
-    // grant IS the whole floor (no separate vouch component): floor = -(granted + earned).
-    //   Resident: -200 → granted = 200
-    //   Steward:  -600 → granted = 600
-    //   Elder:   -1400 → granted = 1400
-    GENESIS_TRUSTED_EARNED: 200,       // Resident badge — floor -200
-    GENESIS_AMBASSADOR_EARNED: 600,    // Steward badge — floor -600
-    GENESIS_ELDER_EARNED: 1400,        // Elder badge — floor -1400
 
     // === Transaction Guardrails ===
     TRANSACTION_WARNING_THRESHOLD: 0.5, // Warn when using >50% of remaining credit
@@ -80,6 +64,8 @@ export const PER_COUNTERPARTY_VOLUME_CAP = PROTOCOL_CONSTANTS.PER_COUNTERPARTY_V
 // ===================== TYPES =====================
 
 export type TierName = 'Newcomer' | 'Resident' | 'Steward' | 'Elder';
+/** A badge an owner or admin can give (Newcomer is no badge: taking one back leaves what the member did). */
+export type BadgeTier = Exclude<TierName, 'Newcomer'>;
 export type GenesisInviteType = 'standard' | 'trusted' | 'ambassador' | 'elder';
 
 /** A tier is a merit badge: it names how much trust backs a member's floor and gates nothing. */
@@ -116,23 +102,8 @@ export function earnedCreditFromValue(value: number): number {
 }
 
 /**
- * LEGACY (Trust Model v1) — count-based dynamic floor. Superseded by the value curve
- * (earnedCreditFromValue). No live callers; retained for reference/back-compat only.
- *
- * Formula: floor = BASE_FLOOR − min(MAX_EARNED, earnedCredit)
- * where:   earnedCredit = (tradeCount × 8) + (uniquePartners × 40) + (ageDays × 2)
- */
-export function calculateDynamicFloor(stats: TrustStats): number {
-    const c = PROTOCOL_CONSTANTS;
-    const earned = (stats.tradeCount * c.CREDIT_WEIGHT_TRADES)
-                 + (stats.uniquePartners * c.CREDIT_WEIGHT_PARTNERS)
-                 + (stats.ageDays * c.CREDIT_WEIGHT_AGE_DAYS);
-    return c.CREDIT_BASE_FLOOR - Math.min(c.CREDIT_MAX_EARNED, earned);
-}
-
-/**
  * The four tiers, lowest first, with the credit each one starts at. `minCredit` is the credit that
- * backs the floor — vouch + earned + granted, i.e. CREDIT_BASE_FLOOR − floor — not the earned lane
+ * backs the floor — earned + granted, i.e. CREDIT_BASE_FLOOR − floor — not the earned lane
  * on its own. Derived from the floor thresholds, so the apps, the server and admin views can never
  * disagree about where a tier starts. Colours stay in the apps.
  */
@@ -171,9 +142,9 @@ export function tierIndexForName(name: string | null | undefined): number {
  * did, never the known grant, so it can be less than the limit; a freeze doesn't move it) is the figure;
  * CREDIT_BASE_FLOOR − floor only for a node that sends no tierCredit.
  */
-export function memberLevel(answer: { tier?: { name?: string | null } | null; tierCredit?: unknown; floor?: unknown } | null | undefined): { index: number; credit: number } {
-    const floor = typeof answer?.floor === 'number' && Number.isFinite(answer.floor) ? answer.floor : PROTOCOL_CONSTANTS.CREDIT_BASE_FLOOR;
-    const raw = typeof answer?.tierCredit === 'number' && Number.isFinite(answer.tierCredit) ? answer.tierCredit : PROTOCOL_CONSTANTS.CREDIT_BASE_FLOOR - floor;
+export function memberLevel(answer: { tier?: { name?: string | null } | null; tierCredit_c?: unknown; floor_c?: unknown } | null | undefined): { index: number; credit: Hundredths } {
+    const floor = typeof answer?.floor_c === 'number' && Number.isSafeInteger(answer.floor_c) ? answer.floor_c : PROTOCOL_CONSTANTS.CREDIT_BASE_FLOOR;
+    const raw = typeof answer?.tierCredit_c === 'number' && Number.isSafeInteger(answer.tierCredit_c) ? answer.tierCredit_c : PROTOCOL_CONSTANTS.CREDIT_BASE_FLOOR - floor;
     const credit = Math.max(0, raw);
     const named = tierIndexForName(answer?.tier?.name);
     return { index: named >= 0 ? named : tierIndexForCredit(credit), credit };
@@ -186,45 +157,28 @@ export function getTier(floor: number): TierInfo {
 }
 
 /**
- * Returns the pre-seeded earnedCredit for an admin genesis invite type.
- * Standard invites return 0 (no boost — member starts as Ghost).
+ * The badge a genesis invite gives its joiner: recognition only, never credit (Marty, 12 Nov 2026: "tiers badge only").
+ * A standard invite gives none. The server keeps it as it keeps an admin's badge (apps/server engine/badges.ts).
  */
-export function getGenesisEarnedCredit(type: GenesisInviteType): number {
-    const c = PROTOCOL_CONSTANTS;
+export function genesisBadgeFor(type: GenesisInviteType): BadgeTier | null {
     switch (type) {
-        case 'trusted': return c.GENESIS_TRUSTED_EARNED;
-        case 'ambassador': return c.GENESIS_AMBASSADOR_EARNED;
-        case 'elder': return c.GENESIS_ELDER_EARNED;
-        default: return 0;
+        case 'trusted': return 'Resident';
+        case 'ambassador': return 'Steward';
+        case 'elder': return 'Elder';
+        default: return null;
     }
 }
 
-// Vouch level → the credit-floor beans an appointed voucher hands out (see vouchMember).
-export type VouchLevel = 1 | 2 | 3;
-/** The three levels, in order: all a vouch can be, and nothing else counts as one (a string, 0, 4, 1.5). */
-export const VOUCH_LEVELS: readonly VouchLevel[] = [1, 2, 3];
-export function isVouchLevel(value: unknown): value is VouchLevel {
-    return value === 1 || value === 2 || value === 3;
-}
-export function vouchCreditForLevel(level: VouchLevel): number {
-    const c = PROTOCOL_CONSTANTS;
-    switch (level) {
-        case 3: return c.VOUCH_CREDIT_DEEP;      // -100
-        case 2: return c.VOUCH_CREDIT_STANDARD;  // -50
-        default: return c.VOUCH_CREDIT_LIGHT;    // -25 (level 1)
-    }
-}
-
-// Admin tier badge → the GRANTED credit that lands a member at that tier's entry floor.
-// Newcomer clears the grant (0). Mirrors the genesis pre-seed values.
-export function grantedCreditForTier(tier: TierName): number {
-    const c = PROTOCOL_CONSTANTS;
-    switch (tier) {
-        case 'Elder': return c.GENESIS_ELDER_EARNED;        // 1400 → -1400
-        case 'Steward': return c.GENESIS_AMBASSADOR_EARNED; // 600  → -600
-        case 'Resident': return c.GENESIS_TRUSTED_EARNED;   // 200  → -200
-        default: return 0;                                  // Newcomer — no grant
-    }
+/**
+ * The tier a member shows: the higher of the one their own record reads (`earned`) and a badge an owner or admin gave
+ * them (`badge`, or null). A badge is recognition: it gives no credit, and it never shows a member below what they did.
+ */
+export function withBadge(earned: TierInfo, badge: BadgeTier | null): TierInfo {
+    if (!badge) return earned;
+    const b = tierIndexForName(badge);
+    if (b <= tierIndexForName(earned.name)) return earned;
+    const { name, emoji } = TIER_LEVELS[b];
+    return { name, emoji };
 }
 
 // ===================== OFFER COVENANT (Trust Model v3) =====================
@@ -235,9 +189,9 @@ export function grantedCreditForTier(tier: TierName): number {
 // Live offers → deepest usable floor (magnitude, beans):
 //   0 → 0 (spend held beans only)   1 → 200   2 → 500   3 → 1000   4 → 1500   5 → 2000
 // The first band (−200) mirrors the +200 fee-free "green zone" above zero.
-export const OFFER_BANDS = [0, 200, 500, 1000, 1500, 2000] as const;
+export const OFFER_BANDS: readonly Hundredths[] = [0, beans(200), beans(500), beans(1000), beans(1500), beans(2000)];
 
-/** Deepest floor magnitude (0…2000) that `liveOffers` live offers unlock. Capped at 5 offers. */
+/** Deepest floor magnitude (0…2000 Beans, in hundredths) that `liveOffers` live offers unlock. Capped at 5 offers. */
 export function offerCapForCount(liveOffers: number): number {
     const n = Math.max(0, Math.min(OFFER_BANDS.length - 1, Math.floor(liveOffers || 0)));
     return OFFER_BANDS[n];
@@ -255,13 +209,15 @@ export function offersRequiredForDepth(magnitude: number): number {
 // ===================== THE KNOWN FLOOR (community modes slice 4) =====================
 // In a community whose confirmation dial is on, a member an admin has confirmed (a live confirmation on the names
 // list) holds a known grant: the community's knownFloor, or that member's exception. The floor becomes
-//   floor = -min(creditCap, knownGrant + vouch + earned + granted)
+//   floor = -min(creditCap, knownGrant + roomHeld + earned + granted)
+// where roomHeld is the credit line a voucher's vouch or a member's gift gave them (vouch-presets.ts), received less
+// passed on. The known grant and roomHeld together are the gift: usable once the member has shared one Offer, ever.
 // where creditCap is the community's cap (default CREDIT_FLOOR_CAP, owner-settable up to CREDIT_CAP_MAX). With the dial
 // off, or for an unconfirmed member, knownGrant is 0 and the cap is today's: nothing changes.
 
-export const KNOWN_FLOOR_DEFAULT = 1000;           // 25 hours of work the community trusts a confirmed member for
-export const CREDIT_CAP_DEFAULT = PROTOCOL_CONSTANTS.CREDIT_FLOOR_CAP;
-export const CREDIT_CAP_MAX = 5000;
+export const KNOWN_FLOOR_DEFAULT: Hundredths = beans(1000);   // 25 hours of work the community trusts a confirmed member for
+export const CREDIT_CAP_DEFAULT: Hundredths = PROTOCOL_CONSTANTS.CREDIT_FLOOR_CAP;
+export const CREDIT_CAP_MAX: Hundredths = beans(5000);
 
 /** An admin's exception for one member's known floor: a different amount (lower, or higher up to the cap), or frozen. */
 export interface KnownFloorException { amount?: number | null; frozen?: boolean }
@@ -274,19 +230,25 @@ export function knownGrantFor(o: { dialOn: boolean; confirmed: boolean; knownFlo
     return Math.max(0, Math.min(o.cap, Math.floor(amount || 0)));
 }
 
-/** The credit allowance (the floor's magnitude): every source together, capped by the community's cap. */
-export function creditAllowance(o: { vouch: number; earned: number; granted: number; knownGrant: number; cap: number }): number {
-    return Math.min(o.cap, o.knownGrant + o.vouch + o.earned + o.granted);
+/**
+ * The credit allowance (the floor's magnitude): every source together, capped by the community's cap. `roomHeld`: the
+ * credit line people gave this member (a voucher's vouch, a member's gift: DESIGN-invites-and-names-list-amend2-fable.md
+ * §6), received less passed on; 0 when left out.
+ */
+export function creditAllowance(o: { earned: number; granted: number; knownGrant: number; roomHeld?: number; cap: number }): number {
+    return Math.min(o.cap, o.knownGrant + Math.max(0, o.roomHeld ?? 0) + o.earned + o.granted);
 }
 
 /**
- * How much of the allowance a member may use. The known part has one band: any live offer unlocks all of it, none
- * unlocks none (a confirmed person with an offer has answered "is this person really here?"). The rest (vouch, earned,
- * granted) keeps the offer bands. The sum stays within the cap. With knownGrant 0 this is min(other, offerCapForCount).
+ * How much of the allowance a member may use. The gift (the known part and the room someone gave them, `roomHeld`) opens
+ * whole once they have SHARED one Offer, ever (`shared`: the node's sharedOffer, engine posts.ts), and waits until then
+ * (Marty, 4 and 5 Dec 2026: DESIGN-credit-unlock-offer-fable.md §2.1). The rest (earned, granted) keeps the offer bands on
+ * LIVE Offers, as before (D7). The sum stays within the cap. `shared` has no default, so every caller says it. With
+ * knownGrant and roomHeld 0 this is min(other, offerCapForCount).
  */
-export function usableAllowance(o: { knownGrant: number; otherAllowance: number; cap: number; liveOffers: number }): number {
-    const known = (o.liveOffers || 0) >= 1 ? o.knownGrant : 0;
-    return Math.min(o.cap, known + Math.min(o.otherAllowance, offerCapForCount(o.liveOffers)));
+export function usableAllowance(o: { knownGrant: number; roomHeld?: number; otherAllowance: number; cap: number; liveOffers: number; shared: boolean }): number {
+    const gift = o.shared ? o.knownGrant + Math.max(0, o.roomHeld ?? 0) : 0;
+    return Math.min(o.cap, gift + Math.min(o.otherAllowance, offerCapForCount(o.liveOffers)));
 }
 
 /**
@@ -300,13 +262,13 @@ export function enterpriseKnownShare(keepers: Array<{ knownGrant: number; enterp
 }
 
 /**
- * Formats a bean amount as an approximate time equivalent.
- * Examples: 5 → "≈ 8min", 40 → "≈ 1.0hr", 320 → "≈ 8hr"
+ * Formats an amount (whole hundredths) as an approximate time equivalent.
+ * Examples: 500 (5 Beans) → "≈ 8min", 4000 (40) → "≈ 1.0hr", 32000 (320) → "≈ 8hr"
  */
-export function formatTimeEquivalent(beans: number): string {
-    const hours = Math.abs(beans) / PROTOCOL_CONSTANTS.REFERENCE_RATE;
+export function formatTimeEquivalent(amount: Hundredths): string {
+    const hours = Math.abs(amount) / PROTOCOL_CONSTANTS.REFERENCE_RATE;
     if (hours < 0.5) return `≈ ${Math.round(hours * 60)}min`;
-    if (hours < 10) return `≈ ${hours.toFixed(1)}hr`;
+    if (hours < 10) { const tenths = Math.round(hours * 10); return `≈ ${Math.trunc(tenths / 10)}.${tenths % 10}hr`; }
     return `≈ ${Math.round(hours)}hr`;
 }
 

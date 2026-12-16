@@ -13,8 +13,8 @@ import {
     MESSAGE_EDIT_WINDOW_MS, DELETED_BY_AUTHOR_TEXT, REMOVED_BY_CONVENOR_TEXT, REMOVED_BY_HOST_TEXT,
     REMOVED_BY_KEEPER_TEXT, NOT_AVAILABLE_YET,
     buildChatListItems, canDeleteMessage, canEditMessage, canReactToMessage, canRemoveMessage, canReportMessage,
-    canReplyToMessage, chatActionErrorMessage, formatDayLabel, hasAnyAction, isAtBottom, isDaySeparator,
-    isSystemLine, isTombstone, messageActions, normaliseThreadMessage, pendingAfterRead, reactionSummary,
+    canReplyToMessage, chatActionErrorMessage, formatDayLabel, hasAnyAction, isAtBottom, isDaySeparator, isEditClosed, isOldLinesLabel,
+    isSystemLine, isTombstone, messageActions, normaliseThreadMessage, pendingAfterRead, reactionSummary, CHAT_PAGE_LINES, takenAtOf, unsentToKeep,
     shouldFollowNewMessages, shouldShowChatLoadError, showsAuthorName, threadMessageDisplayText, tombstoneText,
     type ChatMessage, type ChatViewer, type MessageActions,
 } from '../chat-actions';
@@ -157,14 +157,17 @@ describe('who may react and reply', () => {
 });
 
 describe('the whole action bar', () => {
-    it('gives a group convenor Reply, React and Remove on a member\'s message, and nothing else', () => {
+    it('gives a group convenor Reply, React, Copy and Remove on a member\'s message, and nothing else', () => {
         const a = messageActions(msg({ senderId: THEM }), viewer({ kind: 'group', isModerator: true }));
-        expect(a).toEqual({ reply: true, react: true, edit: false, delete: false, remove: true });
+        expect(a).toEqual({ reply: true, react: true, edit: false, delete: false, remove: true, copy: true });
     });
 
-    it('gives an enterprise thread nothing at all', () => {
+    // Was "nothing at all" until Copy (9 Nov): an enterprise thread still has no Reply, React, Edit, Delete or Remove, but its
+    // words can be copied like any chat's.
+    it('gives an enterprise thread nothing but Copy', () => {
         const a = messageActions(msg(), viewer({ kind: 'enterprise' }));
-        expect(hasAnyAction(a)).toBe(false);
+        expect(a).toEqual({ reply: false, react: false, edit: false, delete: false, remove: false, copy: true });
+        expect(hasAnyAction(a)).toBe(true);
     });
 
     it('gives a tombstone nothing at all, for anyone', () => {
@@ -217,9 +220,9 @@ describe('Report message (group chat photos S6)', () => {
     it('is offered on someone else\'s line in a locked group chat, an observer\'s view too, and opens the bar on its own', () => {
         expect(canReportMessage(msg({ senderId: THEM }), locked())).toBe(true);
         const observer = messageActions(msg({ senderId: THEM }), locked({ canPost: false }));
-        expect(observer).toEqual({ reply: false, react: false, edit: false, delete: false, remove: false, report: true });
+        expect(observer).toEqual({ reply: false, react: false, edit: false, delete: false, remove: false, report: true, copy: true });
         expect(hasAnyAction(observer)).toBe(true);
-        expect(messageActions(msg({ senderId: THEM }), locked({ isModerator: true }))).toEqual({ reply: true, react: true, edit: false, delete: false, remove: true, report: true });
+        expect(messageActions(msg({ senderId: THEM }), locked({ isModerator: true }))).toEqual({ reply: true, react: true, edit: false, delete: false, remove: true, report: true, copy: true });
     });
 
     it('is never offered on my own line, a system line, a tombstone, a line in flight or one shown as nobody\'s', () => {
@@ -359,6 +362,75 @@ describe('the rows an inverted list draws', () => {
     it('keeps a message with an unreadable timestamp, without a pill for it', () => {
         const items = buildChatListItems([msg({ id: 'x', rawTimestamp: 'not-a-date' })], now);
         expect(items.map(i => i.id)).toEqual(['x']);
+    });
+
+    // Old chat, read-only (conversion code, log row OLDCHAT, remove after 12 Dec 2026).
+    it('puts one label above each run of lines from before 1.4.0, above the run\'s first day pill; a notice neither starts nor ends a run', () => {
+        const old = (id: string, at: string) => msg({ id, rawTimestamp: at, oldLine: true });
+        const notice = msg({ id: 'n', type: 'system', senderId: 'SYSTEM', rawTimestamp: '2026-09-22T09:30:00Z' });
+        const items = buildChatListItems([old('o1', '2026-09-22T09:00:00Z'), notice, old('o2', '2026-09-22T10:00:00Z'), c], now);
+        const day22 = 'day-' + new Date('2026-09-22T09:00:00Z').toDateString();
+        const day23 = 'day-' + new Date('2026-09-23T09:00:00Z').toDateString();
+        // Reversed for the inverted list: the label is drawn at the top of its run, above the day pill.
+        expect(items.map(i => i.id)).toEqual(['c', day23, 'o2', 'n', 'o1', day22, 'old-lines-o1']);
+        const label = items.find(isOldLinesLabel);
+        expect(label?.label).toBe('Older messages from before 12 November 2026. They were sent before BeanPool signed every message.');
+        // A new line between two old ones ends the run: the next old line starts another, with its own label.
+        const two = buildChatListItems([old('o1', '2026-09-22T09:00:00Z'), b, old('o3', '2026-09-22T11:00:00Z')], now);
+        expect(two.filter(isOldLinesLabel).map(i => i.id)).toEqual(['old-lines-o3', 'old-lines-o1']);
+        expect(buildChatListItems([a, b, c], now).some(isOldLinesLabel)).toBe(false);
+    });
+
+    // Old chat (conversion code, log row OLDCHAT, remove after 12 Dec 2026): a deleted line, or a row shown as nobody's, is
+    // passed over as a notice is, so one run of old chat gets one label (#3075 review, chat-actions.ts:437).
+    it('passes over a deleted line and a row shown as nobody\'s inside the old chat: one label for the run', () => {
+        const old = (id: string, at: string, over: Partial<ChatMessage> = {}) => msg({ id, rawTimestamp: at, oldLine: true, ...over });
+        const deleted = msg({ id: 'd', type: 'removed', metadata: { removed: true, removedBy: ME }, rawTimestamp: '2026-09-22T09:30:00Z' });
+        const once = buildChatListItems([old('o1', '2026-09-22T09:00:00Z'), deleted, old('o2', '2026-09-22T10:00:00Z')], now);
+        expect(once.filter(isOldLinesLabel).map(i => i.id)).toEqual(['old-lines-o1']);
+        const nobodys = msg({ id: 'u', senderId: THEM, unattributed: true, rawTimestamp: '2026-09-22T09:40:00Z' });
+        const hidden = buildChatListItems([old('o1', '2026-09-22T09:00:00Z'), nobodys, old('o2', '2026-09-22T10:00:00Z')], now);
+        expect(hidden.filter(isOldLinesLabel).map(i => i.id)).toEqual(['old-lines-o1']);
+        // A row passed over before the first old line doesn't take the label: it stays on the first old line.
+        const first = buildChatListItems([deleted, old('o2', '2026-09-22T10:00:00Z')], now);
+        expect(first.filter(isOldLinesLabel).map(i => i.id)).toEqual(['old-lines-o2']);
+        // A new line still ends the run, also after a deleted one.
+        const ended = buildChatListItems([old('o1', '2026-09-22T09:00:00Z'), deleted, b, old('o3', '2026-09-22T11:00:00Z')], now);
+        expect(ended.filter(isOldLinesLabel).map(i => i.id)).toEqual(['old-lines-o3', 'old-lines-o1']);
+    });
+
+    it('a DM with a deleted account\'s lines keeps one label for each run of old lines', () => {
+        const gone = (id: string, at: string) => msg({
+            id, senderId: THEM, type: 'removed', rawTimestamp: at,
+            metadata: { removed: true, removedBy: THEM, accountDeleted: true },
+        });
+        const mine = (id: string, at: string, over: Partial<ChatMessage> = {}) => msg({ id, rawTimestamp: at, ...over });
+        const items = buildChatListItems([
+            mine('o1', '2026-09-20T09:00:00Z', { oldLine: true }), gone('g1', '2026-09-20T09:05:00Z'),
+            mine('o2', '2026-09-20T09:10:00Z', { oldLine: true }), gone('g2', '2026-09-21T09:00:00Z'), gone('g3', '2026-09-21T09:05:00Z'),
+            mine('o3', '2026-09-21T09:10:00Z', { oldLine: true }), gone('g4', '2026-09-22T09:00:00Z'),
+            // From 1.4.0 on: a new line ends the old run; the deleted account's newer lines start nothing.
+            mine('n1', '2026-09-23T09:00:00Z'), gone('g5', '2026-09-23T09:05:00Z'), mine('n2', '2026-09-23T09:10:00Z'),
+        ], now);
+        expect(items.filter(isOldLinesLabel).map(i => i.id)).toEqual(['old-lines-o1']);
+    });
+});
+
+describe('a line from before 1.4.0 (old chat, OLDCHAT): read-only', () => {
+    const old = (over: Partial<ChatMessage> = {}) => msg({ oldLine: true, rawTimestamp: new Date(NOW - 60_000).toISOString(), ...over });
+    it('mine: no Reply, React, Edit (even inside the window) or Delete; Copy stays', () => {
+        const a = messageActions(old(), viewer());
+        expect(a).toEqual({ reply: false, react: false, edit: false, delete: false, remove: false, copy: true });
+        expect(isEditClosed(old(), viewer())).toBe(false);
+        expect(hasAnyAction(a)).toBe(true);
+    });
+    it('theirs: no Reply or React; Copy and Report stay', () => {
+        const a = messageActions(old({ senderId: THEM }), viewer({ reportsLines: true }));
+        expect(a).toEqual({ reply: false, react: false, edit: false, delete: false, remove: false, report: true, copy: true });
+    });
+    it('the same line, not old, keeps every action', () => {
+        const a = messageActions(msg({ senderId: ME }), viewer());
+        expect([a.reply, a.react, a.edit, a.delete]).toEqual([true, true, true, true]);
     });
 });
 
@@ -607,5 +679,79 @@ describe('which bubbles a read of the node retires', () => {
 
     it('retires nothing on an empty chat', () => {
         expect(pendingAfterRead(pending, [])).toEqual(pending);
+    });
+
+    // #3370 decide: a line the node took (its answer to the send gave its time, the node's clock), past the newest page, came
+    // back "not delivered" on every open. A full page all newer than its time can't list it. One the node never said it took
+    // stays for the member's Resend or Discard, whatever the page: a Resend posts it now, so it is never too old to send.
+    const at = (n: number) => `2026-11-2${n}T00:00:00.000Z`;
+    const page = (count: number, from: number) => Array.from({ length: count }, (_x, i) => ({ id: `n${i}`, timestamp: at(from) }));
+    const ROWS: Array<[string, { takenAt?: string | null }, { id: string; timestamp?: unknown }[] | null, number, boolean]> = [
+        ['taken, a full page all after it', { takenAt: at(1) }, page(50, 2), 50, true],
+        ['taken, a smaller page size, full, all after it', { takenAt: at(1) }, page(3, 2), 3, true],
+        ['taken, a page not full (the chat holds no more): it would be listed', { takenAt: at(1) }, page(49, 2), 50, false],
+        ['taken, a full page whose oldest line is its own time', { takenAt: at(2) }, page(50, 2), 50, false],
+        ['taken, a full page older than it', { takenAt: at(3) }, page(50, 2), 50, false],
+        ['taken, its time not named by the node', { takenAt: null }, page(50, 2), 50, false],
+        ['taken, a full page with a line whose time can\'t be read', { takenAt: at(1) }, [...page(49, 2), { id: 'x' }], 50, false],
+        ['taken, the read did not happen', { takenAt: at(1) }, null, 50, false],
+        ['never said taken (a send that failed, a line kept from before a relaunch), a full page all after it', {}, page(50, 2), 50, false],
+    ];
+    it.each(ROWS.map(([row, ...rest]) => [`${row}: ${rest[3] ? 'retired' : 'kept'}`, ...rest] as const))('%s', (_row, line, nodeMessages, pageSize, retired) => {
+        const left = pendingAfterRead([{ clientId: 'kept', ...line }], nodeMessages, pageSize);
+        expect(left.length === 0).toBe(retired);
+    });
+
+    it('the page size is the reads\' own (db.ts getGroupChat and getEnterpriseChat default to it)', () => {
+        const db = readFileSync(join(NATIVE_ROOT, 'utils', 'db.ts'), 'utf8');
+        expect(CHAT_PAGE_LINES).toBe(50);
+        expect(db).toMatch(/export async function getGroupChat\(groupId: string, limit = 50,/);
+        expect(db).toMatch(/export async function getEnterpriseChat\(treasury: string, limit = 50\)/);
+    });
+
+    it('takenAtOf: the node\'s time of the line from its answer to the send; null when the line comes back with none', () => {
+        expect(takenAtOf({ success: true, message: { id: 'c1', timestamp: at(4) } }, 'c1')).toBe(at(4));
+        // The sealed send stores the line under the client id written lower-case.
+        expect(takenAtOf({ success: true, message: { id: 'abc-1', timestamp: at(4) } }, 'ABC-1')).toBe(at(4));
+        for (const answer of [{ message: { id: 'c1', timestamp: '' } }, { message: { id: 'c1', timestamp: 7 } }, { message: { id: 'c1' } }]) {
+            expect(takenAtOf(answer, 'c1'), JSON.stringify(answer)).toBeNull();
+        }
+    });
+
+    // #3376 max review N3: the sealed send reads a 2xx body that isn't JSON as {} and hands it back (group-chat-lines.ts
+    // sendSealedGroupLine). Counted as taken, the line left the kept lines and was gone at the next relaunch, although the
+    // node never took it. Only an answer that carries this very line says the node took it.
+    it('takenAtOf: an answer that doesn\'t carry this line is never taken (a 2xx that isn\'t the node\'s, another line, no send)', () => {
+        for (const answer of [{}, { success: true }, { message: { id: 'other', timestamp: at(4) } }, { message: { timestamp: at(4) } }, { message: null }, null, undefined, 'ok', '<html>Sign in to the Wi-Fi</html>']) {
+            expect(takenAtOf(answer, 'c1'), JSON.stringify(answer)).toBeUndefined();
+        }
+    });
+
+    it('a sealed send answered 2xx with a body that isn\'t the node\'s JSON keeps the line: kept across a relaunch, never retired by a page', () => {
+        // The answer that send hands back, from its source: a body that doesn't parse is {}, and a 2xx returns it.
+        const lines = readFileSync(join(NATIVE_ROOT, 'utils', 'group-chat-lines.ts'), 'utf8');
+        const send = lines.slice(lines.indexOf('export async function sendSealedGroupLine('), lines.indexOf('export const GROUP_EDIT_NO_KEY_TEXT'));
+        expect(send).toContain('const body = await res.json().catch(() => ({}));');
+        expect(send).toContain('if (res.ok) return body;');
+        const sent = { clientId: 'c1', takenAt: takenAtOf({}, 'c1') };
+        expect(unsentToKeep([sent]).map((l) => l.clientId), 'kept across a relaunch').toEqual(['c1']);
+        expect(pendingAfterRead([sent], page(50, 2)).map((l) => l.clientId), 'a full page all newer leaves it').toEqual(['c1']);
+        // And the node's own answer for it does count it taken.
+        const taken = { clientId: 'c1', takenAt: takenAtOf({ success: true, message: { id: 'c1', timestamp: at(1) } }, 'c1') };
+        expect(unsentToKeep([taken])).toEqual([]);
+    });
+
+    it('kept across a relaunch as never sent: only the lines the node never said it took (unsentToKeep)', () => {
+        const lines = [{ clientId: 'a' }, { clientId: 'b', takenAt: at(1) }, { clientId: 'c', takenAt: null }, { clientId: 'd' }];
+        expect(unsentToKeep(lines).map((l) => l.clientId)).toEqual(['a', 'd']);
+    });
+
+    it('the group chat keeps only those, and marks a line taken from the node\'s answer to its send (the wiring)', () => {
+        const view = readFileSync(join(NATIVE_ROOT, 'components', 'GroupChatView.tsx'), 'utf8');
+        expect(view).toContain('void keepUnsent(AsyncStorage, me, file, id, unsentToKeep(pending).map(');
+        expect(view).toContain('answer = await whileChatInPlace(at, () => postGroupChatMessage(');
+        expect(view).toContain('} else if (!at) answer = await postEnterpriseChatMessage(id, p.text, p.clientId);');
+        expect(view).toContain('const takenAt = takenAtOf(answer, p.clientId);');
+        expect(view.match(/keepUnsent\(/g)?.length).toBe(1);
     });
 });

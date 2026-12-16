@@ -35,7 +35,7 @@ vi.mock('react-native', async () => {
     };
     return {
         Platform: { OS: 'android' },
-        View: el('div'), Text: el('span'), Pressable: el('button'),
+        View: el('div'), Text: el('span'), Pressable: el('button'), ScrollView: el('div'),
         Modal: ({ visible, children }: { visible: boolean; children?: ReactNode }) => (visible ? createElement('div', null, children) : null),
         StyleSheet: { create: (s: unknown) => s },
         AppState: { currentState: 'active', addEventListener: vi.fn(() => ({ remove: vi.fn() })) },
@@ -133,6 +133,9 @@ async function renderHeader() {
     root = createRoot(host);
     await act(async () => { root!.render(createElement(NeedsYouIcons, { sheetTop: 80 }) as unknown as Parameters<Root['render']>[0]); });
     for (let i = 0; i < 10; i++) await act(async () => { await new Promise(r => setTimeout(r, 0)); });
+    // The bell took the icons' place (Marty, 9 Nov 2026): what needs the member is the top of its sheet, open here.
+    const bell = document.querySelector('[data-icon="bell-outline"]')?.closest('button') as HTMLElement | null;
+    await act(async () => { bell?.click(); });
 }
 
 const voteIcon = () => document.querySelector('[data-icon="vote-outline"]');
@@ -143,7 +146,7 @@ describe('the header reading the node itself (Home\'s answer not fresh): one rul
         expect(hiddenTabsFor(profile.features)).not.toContain('projects');
         expect(decideOnNode(profile.features)).toBe(true);
         await renderHeader();
-        expect(homeAsks()).toEqual(['/api/home?cards=needs&lands=enterprise,group,invite,people']);
+        expect(homeAsks()).toEqual(['/api/home?cards=needs&lands=enterprise,group,invite,people,asks,first-need,words,bills,learn']);
         expect(voteIcon()).not.toBeNull();
         await act(async () => { (voteIcon()!.closest('button') as HTMLElement).click(); });
         expect(nav.push).toHaveBeenCalledWith({ pathname: '/(tabs)/projects', params: { section: 'decide' } });
@@ -184,7 +187,7 @@ describe('the header reading the node itself (Home\'s answer not fresh): one rul
         profile.features = { beans: true, decisions: true };
         expect(decideOnNode(profile.features)).toBe(true);
         await renderHeader();
-        expect(homeAsks()).toEqual(['/api/home?cards=needs&lands=enterprise,group,invite,people']);
+        expect(homeAsks()).toEqual(['/api/home?cards=needs&lands=enterprise,group,invite,people,asks,first-need,words,bills,learn']);
         expect(voteIcon()).not.toBeNull();
         await act(async () => { (voteIcon()!.closest('button') as HTMLElement).click(); });
         expect(nav.push).toHaveBeenCalledWith({ pathname: '/(tabs)/projects', params: { section: 'decide' } });
@@ -205,7 +208,7 @@ describe("the header reading the node itself: a keepers' vote (review opus-1767 
             profile.features = { beans, decisions: true };
             node.votes = [voteLine({ to: 'enterprise', id: ENT })];
             await renderHeader();
-            expect(homeAsks()).toEqual(['/api/home?cards=needs&lands=enterprise,group,invite,people']);
+            expect(homeAsks()).toEqual(['/api/home?cards=needs&lands=enterprise,group,invite,people,asks,first-need,words,bills,learn']);
             // The same icons drawn from Home's fresh answer: none comes and goes with its age.
             expect(mergeNeeds(node.votes as never, null, Date.now(), profile.features).map(e => e.kind)).toEqual(['vote']);
             expect(voteIcon()).not.toBeNull();

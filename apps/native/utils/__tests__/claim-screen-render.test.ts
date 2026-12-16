@@ -15,8 +15,6 @@
  * last block. The claim's key rule (utils/claim-key.ts) is stubbed here, answer by answer: node-claim.test.ts runs it.
  */
 import { beforeEach, describe, expect, it, vi } from 'vitest';
-import { readFileSync } from 'node:fs';
-import { join } from 'node:path';
 import { act, createElement, type ReactNode } from 'react';
 import { createRoot, type Root } from 'react-dom/client';
 
@@ -44,6 +42,8 @@ vi.mock('react-native', () => {
         View: el('div'), Text: el('span'), Pressable: el('button'), TextInput: el('input'),
         ActivityIndicator: () => createElement('span', null, '…'),
         Modal: ({ visible, children }: { visible: boolean; children?: ReactNode }) => (visible ? createElement('div', { 'data-modal': 'true' }, children) : null),
+        // React Native's status-bar stack, which components/LightBarModal.tsx (the scanner) pushes on.
+        StatusBar: { pushStackEntry: () => ({}), popStackEntry: () => {} },
         StyleSheet: { create: (s: unknown) => s, hairlineWidth: 1, absoluteFillObject: {} },
         Alert: { alert: vi.fn() },
         // Android's back button: the test presses it through the listener the screen registers.
@@ -124,12 +124,10 @@ import { claimCodeDigits, claimCodeFromDigits, readClaimStatus } from '../node-c
 import { checkOwnClaim, claimKeyForThisPhone, claimWithKey, finishClaim, releaseClaimKey } from '../claim-key';
 import { hasDeviceLock, requireDeviceUnlock } from '../node-admin';
 import AsyncStorage from '@react-native-async-storage/async-storage';
-import { lightColors, darkColors, type AppColors } from '../../constants/colors';
+import { lightColors, darkColors, doodleGround, type AppColors } from '../../constants/colors';
 
 const ORIGIN = 'https://beans.example.org';
 // The doodle pattern's ground, which the hint sits on (read as text-ink-contrast.test.ts reads it).
-const PATTERN = /const PATTERN_GROUND = \{ light: '(#[0-9a-f]{6})', dark: '(#[0-9a-f]{6})' \}/
-    .exec(readFileSync(join(__dirname, '..', '..', 'app', 'ThemeContext.tsx'), 'utf8'));
 const CODE = 'claim-a1b2-c3d4-e5f6-7890';
 
 /** WCAG 2 contrast of two #rrggbb colours, worked here (not a helper of the app's). */
@@ -222,8 +220,8 @@ describe('the empty claim code box reads as empty', () => {
         const hint = style(q(host, '[data-testid="claim-code-hint"]'));
         // Body ink, not the labels' grey: the pattern's strokes run through the hint (emulator, 18 Oct).
         expect(hint.color).toBe(colors.text.body);
-        expect(PATTERN, 'PATTERN_GROUND in app/ThemeContext.tsx moved: point this test at it').not.toBeNull();
-        for (const ground of [colors.surface.app, colors.surface.card, PATTERN![theme === 'light' ? 1 : 2]]) {
+        // The doodle's ground (the library's since colour themes T2, constants/colors.ts doodleGround; ThemeContext's copy is gone).
+        for (const ground of [colors.surface.app, colors.surface.card, doodleGround(theme)]) {
             expect(contrast(hint.color as string, ground)).toBeGreaterThanOrEqual(4.5);
         }
     });
@@ -396,6 +394,21 @@ describe('claimed at the server\'s number, the owner is told a name follows the 
         expect(style(nudge).width).toBeUndefined();
         expect(nudge?.getAttribute('data-lines')).toBeNull();
         // And the claim goes on as before: no gate.
+        expect(button(host, 'Make Beans Town my community')).toBeDefined();
+    });
+
+    it('core settings C3: the owner\'s card says the next step, once, under the screen-lock sentence, and the buttons stay', async () => {
+        const host = await claimAt(ORIGIN);
+        const NEXT = "Next: confirm your community's core settings in Settings. About five minutes; your community runs meanwhile.";
+        const next = q(host, '[data-testid="claim-core-settings-next"]');
+        expect(next?.textContent).toBe(NEXT);
+        expect(host.textContent!.split(NEXT).length - 1).toBe(1);
+        // It wraps, and sits after the sentence it follows.
+        expect(style(next).width).toBeUndefined();
+        const lock = "This phone's screen lock is how you manage it; keep it on. Add a second owner soon.";
+        expect(host.textContent!.indexOf(lock)).toBeGreaterThanOrEqual(0);
+        expect(host.textContent!.indexOf(lock)).toBeLessThan(host.textContent!.indexOf(NEXT));
+        // Words only: the card's button is still there, nothing is gated.
         expect(button(host, 'Make Beans Town my community')).toBeDefined();
     });
 

@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<!-- Generated from packages/beanpool-guide/content/ru by packages/beanpool-guide/scripts/build.mjs. Do not edit by hand. -->
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Голосовые записи — BeanPool members' guide</title>
+    <meta name="description" content="Запишите сообщение вместо того, чтобы печатать его, в чате с одним человеком или в защищённом чате группы. Где его можно отправить, как слушать, как долго сервер его хранит и что остаётся приватным.">
+    <link rel="canonical" href="https://beanpool.org/guide/ru/voice-messages">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="BeanPool">
+    <meta property="og:title" content="Голосовые записи — BeanPool members' guide">
+    <meta property="og:description" content="Запишите сообщение вместо того, чтобы печатать его, в чате с одним человеком или в защищённом чате группы. Где его можно отправить, как слушать, как долго сервер его хранит и что остаётся приватным.">
+    <meta property="og:url" content="https://beanpool.org/guide/ru/voice-messages">
+    <meta property="og:image" content="https://beanpool.org/og-image.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="The BeanPool bean logo beside the words BeanPool and Exchange for Communities, Not Commercial Banks">
+    <meta property="og:locale" content="ru_RU">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="icon" type="image/png" href="../../favicon.png">
+    <link rel="stylesheet" href="../../fonts/fonts.css">
+    <link rel="stylesheet" href="../../style.css?v=2.5">
+    <style>
+        /* Width only: .legal-content's top margin is what clears the fixed navbar. */
+        .guide { max-width: 760px; }
+        .guide .kicker { color: var(--text-muted); font-size: 0.85rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 0.4rem; }
+        .guide .lede { font-size: 1.1rem; color: var(--text-secondary); margin-bottom: 1.5rem; }
+        .guide h3 { font-family: var(--font-header); color: var(--text-primary); font-size: 1.1rem; margin: 1.4rem 0 0.5rem; }
+        .guide strong { color: var(--text-primary); }
+        .guide .guide-list { list-style: none; padding: 0; margin: 1.5rem 0 0; }
+        .guide .guide-list li { margin: 0 0 0.75rem; }
+        .guide .guide-list a { display: block; padding: 1rem 1.15rem; border: 1px solid var(--border); border-radius: 12px; text-decoration: none; }
+        .guide .guide-list a span { display: block; color: var(--text-secondary); font-size: 0.95rem; margin-top: 0.2rem; }
+        .guide .guide-toc { border: 1px solid var(--border); border-radius: 12px; padding: 0.9rem 1.15rem; margin: 1rem 0 0.5rem; }
+        .guide .guide-toc h2 { margin: 0 0 0.4rem; font-size: 1rem; }
+        .guide .guide-toc ul { margin: 0; padding-left: 1.1rem; }
+        .guide .guide-toc a { display: inline-block; padding: 0.7rem 0; min-height: 48px; box-sizing: border-box; }
+        .guide h2[id], .guide h3[id] { scroll-margin-top: 110px; }
+        .guide .guide-manual, .guide .guide-related { margin-top: 2.5rem; }
+        .guide .guide-foot { margin-top: 2.5rem; padding-top: 1.25rem; border-top: 1px solid var(--border); color: var(--text-muted); font-size: 0.95rem; }
+        .guide-nav .nav-links { gap: 1.25rem; }
+        /* The site hides nav links on phones (the home page has a menu instead); these stay, as 48px targets. */
+        @media (max-width: 768px) { .guide-nav .nav-links a { display: inline-flex !important; align-items: center; min-height: 48px; } }
+        @media (max-width: 480px) {
+            .guide { margin-left: 16px; margin-right: 16px; padding: 1.5rem 1.1rem; }
+            .guide-nav .logo span { display: none; }
+            /* Three links don't fit beside the logo at 320px with large text; the bean logo already goes home. */
+            .guide-nav .nav-inner { padding-left: 16px; padding-right: 16px; }
+            .guide-nav .nav-links a.guide-nav-home { display: none !important; }
+        }
+    </style>
+</head>
+<body>
+    <nav id="navbar" class="guide-nav">
+        <div class="nav-inner">
+            <a href="../../index.html" class="logo"><img src="../../bean.png" alt="BeanPool" style="width: 44px; height: 44px; object-fit: contain; vertical-align: middle; margin-right: 0.2rem;" /> <span>BeanPool</span></a>
+            <div class="nav-links">
+                <a href="../index.html">Members' guide</a>
+                <a href="../../help.html">Help</a>
+                <a href="../../index.html" class="guide-nav-home">Home</a>
+            </div>
+        </div>
+    </nav>
+
+    <main class="legal-content glass-panel guide">
+        <p class="kicker"><a href="../index.html">Members' guide</a> · <a href="../index.html#talk">Чат</a></p>
+        <h1>Голосовые записи</h1>
+        <p class="lede">Запишите сообщение вместо того, чтобы печатать его, в чате с одним человеком или в защищённом чате группы. Где его можно отправить, как слушать, как долго сервер его хранит и что остаётся приватным.</p>
+        <p class="guide-stale-note">This page is newer in English.</p>
+        <h2>Где можно отправить</h2>
+        <ul>
+            <li><strong>В чате с одним человеком</strong>, когда это обычный чат: не пока ваше первое сообщение ещё остаётся запросом на сообщение.</li>
+            <li><strong>В чате группы</strong>, где он защищён сквозным шифрованием.</li>
+            <li>На телефоне, а в веб-приложении — в Chrome, Edge и Safari.</li>
+        </ul>
+        <p>Голосовые сообщения нельзя отправлять в чатах событий и чатах предприятий (сервер сообщества может их читать), в запросе на сообщение, на форуме и в чате с человеком из другого сообщества. Микрофон показывается только там, где сервер вашего сообщества принимает голосовые сообщения: старый сервер их не принимает, и тогда микрофона нет. Если это изменится во время записи, запись сохранится, а в поле появится: «Это сообщество пока не принимает голосовые сообщения. Ничего не отправлено.»</p>
+        <p>Голосовое сообщение, которое вам присылают в запросе на сообщение, показывается как «🎤 Голосовое сообщение: показывается после того, как вы примете». Оно не загружается, пока вы не примете запрос.</p>
+        <h2>Запись на телефоне</h2>
+        <p>Когда поле пустое, кнопка отправки выглядит как микрофон.</p>
+        <ul>
+            <li><strong>Удерживайте её для записи и отпустите, чтобы отправить.</strong> Во время записи микрофон краснеет и идёт счётчик времени.</li>
+            <li><strong>Проведите влево, чтобы отменить</strong> («Проведите, чтобы отменить»). Ничего не отправляется.</li>
+            <li><strong>Проведите вверх, чтобы зафиксировать</strong>, и можно отпустить. Нажмите «стоп», затем прослушайте запись, удалите её корзиной или отправьте.</li>
+            <li>Запись короче секунды ничего не отправляет, а над полем показывается «Удерживайте для записи».</li>
+            <li>Запись может длиться до 3 минут. На 3:00 она останавливается сама и ждёт, пока вы её отправите.</li>
+            <li>При включённом экранном дикторе или при тексте в 1,5 раза крупнее или ещё крупнее удерживать нечего: нажмите, чтобы начать (<strong>Записать голосовое сообщение</strong>), затем нажмите «стоп».</li>
+        </ul>
+        <p>В первый раз удержание микрофона лишь просит телефон разрешить BeanPool его использовать. Раньше этого оно никогда не спрашивает. Если микрофон для BeanPool выключен, приложение говорит «Микрофон для BeanPool выключен» и показывает <strong>Открыть Настройки</strong>.</p>
+        <p>Переход в другое приложение останавливает запись и сохраняет её, чтобы вы отправили или удалили её: сама она никогда не отправляется. Если выйти из чата, неотправленная запись пропадает. Если голосовое сообщение отправить не удалось, приложение говорит «Голосовое сообщение не отправлено» и сохраняет запись, чтобы можно было попробовать ещё раз.</p>
+        <h2>Запись в веб-приложении</h2>
+        <p>Нажмите на микрофон, чтобы начать, и остановите, когда закончите. Затем прослушайте запись, удалите её или отправьте. При первом нажатии браузер спрашивает, можно ли сайту использовать микрофон. Если браузер отказывает, веб-приложение говорит: «Микрофон для этого сайта выключен. Разрешите его в настройках сайта в браузере и попробуйте ещё раз.» Запись короче секунды ничего не отправляет: «Слишком коротко для отправки. Записывайте не меньше 1 секунды.»</p>
+        <ul>
+            <li><strong>Firefox</strong> может воспроизводить голосовые сообщения, но не может их записывать. Вместо этого веб-приложение говорит: «Этот браузер не записывает голосовые сообщения. Chrome, Edge, Safari и приложение для телефона записывают.»</li>
+            <li><strong>Страница сообщества, открытая по обычному http</strong>, как в домашней сети, тоже не может записывать: «По этому адресу нельзя записывать голосовые сообщения. В приложении для телефона можно.»</li>
+        </ul>
+        <h2>Прослушивание</h2>
+        <ul>
+            <li>Нажмите «воспроизвести». Проведите пальцем вдоль волны, чтобы перейти в нужное место.</li>
+            <li>Кнопка скорости переключает 1×, 1,5×, 2× и запоминает ваш выбор.</li>
+            <li>Когда одно сообщение заканчивается, само воспроизводится голосовое сообщение, которое идёт сразу за ним в чате, если оно не ваше и вы его ещё не прослушали. Одновременно играет только одно.</li>
+            <li>На телефоне оно звучит через динамик, даже если телефон в беззвучном режиме. Оно останавливается, когда вы выходите из чата или переходите в другое приложение. В веб-приложении оно останавливается, когда вы выходите из чата.</li>
+            <li>Никто не узнаёт, что вы прослушали. Две синие галочки по-прежнему означают, что сообщение прочитано.</li>
+        </ul>
+        <p>На телефоне список ваших чатов показывает «🎤 Голосовое сообщение»; так же показывают карточка чата на Главной и цитируемый ответ, в обоих приложениях. Оповещение говорит только «У вас новое сообщение.» (в группе — «Новое сообщение в одной из ваших групп.»).</p>
+        <p>Голосовые сообщения нельзя изменить. Можно удалить своё, как любое сообщение: см. «Сообщения».</p>
+        <p>Если голосовое сообщение не воспроизводится, оно говорит почему: «Это голосовое сообщение не воспроизводится.» (в веб-приложении «Это голосовое сообщение не воспроизводится в этом браузере.», если браузер не может воспроизвести звук) или «Голосовое сообщение недоступно. Нажмите, чтобы попробовать ещё раз.»</p>
+        <h2>Как долго оно хранится</h2>
+        <p>Сервер вашего сообщества хранит голосовое сообщение 30 дней, затем удаляет звук. Само сообщение остаётся в чате.</p>
+        <ul>
+            <li><strong>На телефоне</strong> звуки, которые вы отправили или прослушали, хранятся на телефоне, до 200 МБ, самые старые удаляются первыми. Голосовое сообщение, которое вы там прослушали, воспроизводится и после этих 30 дней.</li>
+            <li><strong>В веб-приложении</strong> в браузере ничего не хранится. Через 30 дней, а также на телефоне, который его так и не прослушал, сообщение говорит: «Этого голосового сообщения больше нет на сервере.»</li>
+            <li>Голосовое сообщение, на которое пожаловались в чате группы, хранится для модераторов, пока жалоба ждёт рассмотрения.</li>
+        </ul>
+        <p>Голосовые сообщения входят в число фото, которые можно отправить за день (100 МБ в день, если ваше сообщество не задало другой объём). Сверх этого приложение говорит: «Вы сегодня поделились многими фото. Попробуйте завтра.»</p>
+        <h2>Что остаётся приватным</h2>
+        <p>Голосовое сообщение шифруется на вашем телефоне или в вашем браузере до отправки теми же ключами, что и фото в этом чате, и подписывается вами. Сервер вашего сообщества не может его прослушать. Он знает, насколько оно большое, а это примерно говорит о его длине, а также кто, кому и когда его отправил. Его длина и волна находятся внутри шифрования.</p>
+        <p>Пожаловаться на голосовое сообщение можно так же, как на любое сообщение (см. «Жалоба на нарушение»). Модераторы вашего сообщества пока не могут воспроизвести такое сообщение в Настройках: они видят, что на него пожаловались, кто его отправил и вашу причину.</p>
+        <p>Удаление аккаунта удаляет с сервера вашего сообщества все голосовые сообщения, которые вы отправили. См. «Выход или удаление аккаунта».</p>
+        <h2 class="guide-related">Related</h2>
+        <ul class="guide-list">
+            <li><a href="messages.html"><strong>Сообщения</strong><span>Начало диалога, отправка фото, ответы, реакции, редактирование, удаление, режим без звука и приватность.</span></a></li>
+            <li><a href="groups.html"><strong>Группы</strong><span>Ваши группы и их чаты, общение, создание группы, приглашение участников, вход по ссылке и внутренние голосования.</span></a></li>
+            <li><a href="reporting.html"><strong>Жалоба на нарушение</strong><span>Обращение к модераторам сообщества по поводу объявления, события, записи в Пульсе, проекта или предприятия.</span></a></li>
+            <li><a href="notifications.html"><strong>Уведомления</strong><span>Выбор оповещений, приходящих на телефон, и настройка напоминаний о событиях.</span></a></li>
+            <li><a href="privacy.html"><strong>Приватность</strong><span>Что другие видят о вас и какие параметры этим управляют.</span></a></li>
+            <li><a href="forum.html"><strong>Форум</strong><span>Темы с названием и ответами под ними, по разделам, для участников вашего сообщества. Где он находится, как публиковать, первая тема новичка в глобальном сообществе, как следить за темой и кто может её читать.</span></a></li>
+        </ul>
+        <p class="guide-foot">The same guide is in the BeanPool app, and works there without a connection: open Settings, then "Help &amp; how it works" under BeanPool. Every other rule, guide and manual is in the <a href="../../help.html">Help Centre</a>. Guide version 9.</p>
+    </main>
+</body>
+</html>

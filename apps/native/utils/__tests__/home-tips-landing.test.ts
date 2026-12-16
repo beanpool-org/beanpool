@@ -46,6 +46,8 @@ vi.mock('react-native', () => {
         StyleSheet: { create: (s: unknown) => s, hairlineWidth: 1, absoluteFill: {} },
         BackHandler: { addEventListener: vi.fn(() => ({ remove: vi.fn() })) },
         LayoutAnimation: { configureNext: vi.fn(), create: vi.fn() },
+        // Home's card wrappers take a lifted card's touch (the drag, components/home/useArrangeDrag.ts); nothing is lifted here.
+        PanResponder: { create: () => ({ panHandlers: {} }) },
         AccessibilityInfo: { isReduceMotionEnabled: vi.fn(async () => true), announceForAccessibility: vi.fn(), sendAccessibilityEvent: vi.fn() },
         AppState: { currentState: 'active', addEventListener: vi.fn(() => ({ remove: vi.fn() })) },
         DeviceEventEmitter: { addListener: vi.fn(() => ({ remove: vi.fn() })), emit: vi.fn() },
@@ -166,13 +168,13 @@ function localMember(): HomeAnswer {
                 { id: 'e2', title: 'Repair café', startsAt: iso(now + 5 * 24 * H), endsAt: null, place: null, rsvp: 'going' },
             ], radiusKm: null },
             market: { items: [
-                { id: 'p1', type: 'offer', title: 'Sourdough', category: 'goods', credits: 12, photoUrl: '/api/photos/p1.jpg' },
+                { id: 'p1', type: 'offer', title: 'Sourdough', category: 'goods', price_c: 1200, photoUrl: '/api/photos/p1.jpg' },
                 { id: 'p2', type: 'need', title: 'Help moving a couch', category: 'labour', photoUrl: null },
-                { id: 'p3', type: 'offer', title: 'Garlic', category: 'food', credits: 8, photoUrl: null },
+                { id: 'p3', type: 'offer', title: 'Garlic', category: 'food', price_c: 800, photoUrl: null },
             ], total14d: 3, more: false },
             joined: { count7d: 5, radiusKm: null, names: [{ callsign: 'Ana', avatarUrl: null }, { callsign: 'Kofi', avatarUrl: null }] },
             pulse: { items: [{ id: 'q1', title: 'How our LETS started', thumbnailUrl: '/x', platform: 'youtube', callsign: 'River Folk Studio', category: 'education', url: null }] },
-            beans: { balance: 0, room: 0, tier: 'Newcomer', activated: false, frozen: false },
+            beans: { balance_c: 0, room_c: 0, tier: 'Newcomer', activated: false, frozen: false },
             community: { name: 'Mullumbimby', members: 81, tradesThisMonth: 23 },
         },
     };

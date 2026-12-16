@@ -15,11 +15,13 @@ A rough guide: 40 beans is about one hour of someone's time. You and the other p
 
 ## Offers and Needs
 
-An **Offer** is something you can do or give: bread, a lift, an hour of gardening, a repair.
+An **Offer** is something you'll give or do for others: bread, a lift, an hour of gardening, a repair.
 
-A **Need** is something you are looking for.
+A **Need** is something you're looking for.
 
-In a community with Beans, before you can post a Need, or ask for someone else's Offer, you must have posted at least one Offer of your own. Everyone brings something. Where there are no Beans, as on the global community, your first post can be a Need.
+Either can be free. Free is a price of 0, not a third kind of post, so it reads **Free** wherever the price is shown.
+
+In a community with Beans, the Beans you hold are yours to spend: you can ask for someone's Offer with them, and post a Need they cover. A Need they don't cover waits until you have shared your first Offer. Everyone brings something. Where there are no Beans, as on the global community, your first post can be a Need.
 
 ## How a trade works
 
@@ -35,14 +37,14 @@ If a trade gets stuck, an admin of your community can step in. They can pay the 
 You can also send beans to someone as a gift, with no trade.
 
 - A gift can only come from beans you have. It can never take you below zero.
-- You can send gifts once you have completed a trade in the market. A trade of only 1 or 2 beans is too small to count.
+- You can send gifts once you have completed a trade in the market, however small.
 - Gifts have no fee.
 
 ## Going below zero: your credit line
 
 You can spend a little more than you have, and go below zero. This is your **credit line**. It is a promise to help others later.
 
-Your credit line starts at zero. It opens when you complete your first trade in the market (a trade of only 1 or 2 beans is too small to count). Someone your community has chosen to welcome newcomers can also give you a small start by vouching for you: 25, 50 or 100 beans.
+Your credit line starts at zero. It opens when you complete your first trade in the market, however small. A voucher can also give you a start by vouching for you on your invite or profile: 25, 50, 75 or 100 beans, from their voucher budget. An owner can also vouch 200 or 500 beans, and has no budget limit. Once an owner has vouched for you, your vouches can add up to 500 beans in all (300 otherwise).
 
 Your credit line grows with your **trust**:
 
@@ -54,22 +56,18 @@ Your credit line grows with your **trust**:
 
 ## Your Offers unlock your credit
 
-Trust sets how deep you **could** go. Your live Offers set how deep you **may** go right now. You get the smaller of the two.
+How much of your credit line you can use depends on your Offers.
 
-- No live Offers: you cannot go below zero.
-- 1 Offer: down to 200 below zero.
-- 2 Offers: down to 500.
-- 3 Offers: down to 1,000.
-- 4 Offers: down to 1,500.
-- 5 Offers: down to 2,000.
+- Your first Offer opens everything people stand behind for you (a vouch, a credit-line gift, the known floor), and it stays open: taking that Offer down later doesn't close it. See "Credit someone gave you".
+- What you earned by trading opens with your live Offers, in steps: 1 live Offer opens the first 200 of it, 2 open 500, 3 open 1,000, 4 open 1,500 and 5 open 2,000. With no live Offer, none of it is open.
 
-If you take Offers down while you are below zero, you may owe more than your Offers now cover. Then you cannot spend more until you are back within your limit. You can still earn beans, and nothing is taken from you.
+If you take Offers down while you are below zero, the credit you earned may cover less than you owe. Then you cannot spend more until you are back within your limit. You can still earn beans, and nothing is taken from you.
 
-Some communities confirm who their members are. There, a confirmed member gets a credit line straight away: 1,000 beans, unless the community chose another amount. One live Offer unlocks all of it. The deepest line there can be up to 5,000. See "Your credit line".
+Some communities confirm who their members are. There, a confirmed member gets a credit line straight away: 1,000 beans, unless the community chose another amount. Their first Offer opens all of it, for good. The deepest line there can be up to 5,000. See "Your credit line".
 
 ## Trust badges
 
-Your trust shows as a badge. The badges are Newcomer, Resident, Steward and Elder. The trust behind your badge adds up three things: the start a vouch gave you, the trust you earned by trading, and any trust an admin granted you. An admin can give a member a badge directly, without trades. In a community that confirms its members, a confirmed member gets a higher credit limit, not a higher badge: their badge counts only what they have done.
+Your trust shows as a badge. The badges are Newcomer, Resident, Steward and Elder. The trust behind your badge comes from the trades you have done. An owner or admin can also give a member a badge, without trades: a badge is recognition only and gives no credit. In a community that confirms its members, a confirmed member gets a higher credit limit, not a higher badge: their badge counts only what they have done.
 
 - Resident from 200 trust.
 - Steward from 600 trust.

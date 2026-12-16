@@ -34,7 +34,7 @@ afterEach(() => {
 describe('ReportedGroupMessage', () => {
     it('opens the reported message through the report, with the admin credentials', async () => {
         const fetchMock = serve({ ...base, words: { state: 'verified', text: 'Rude words' }, photo: null });
-        render(<ReportedGroupMessage nodeUrl="https://node.example" reportId="r 1" adminPassword="pw" />);
+        render(<ReportedGroupMessage nodeUrl="https://node.example" reportId="r 1" credential="pw" />);
         await screen.findByText('Rude words');
         const [url, init] = fetchMock.mock.calls[0] as unknown as [string, RequestInit];
         // Through the manager's node address (resolveNodeApiUrl), to the report's own route.
@@ -79,10 +79,10 @@ describe('ReportedGroupMessage', () => {
         expect(screen.queryByRole('img')).toBeNull();
     });
 
-    it('after a standby took over: the words open and the photo reads Image unavailable, saying why', async () => {
+    it('a photo this server holds no copy of: the words open and the photo reads Image unavailable, saying why', async () => {
         serve({ ...base, words: { state: 'verified', text: 'Look' }, photo: { state: 'unavailable' } });
         render(<ReportedGroupMessage nodeUrl="https://node.example" reportId="r1" />);
-        expect(await screen.findByText(/^Image unavailable\. Photos in chats are not copied to a standby server/)).toBeInTheDocument();
+        expect(await screen.findByText(/^Image unavailable\. This server holds no copy of the photo: it took over from another server/)).toBeInTheDocument();
         expect(screen.getByText('Look')).toBeInTheDocument();
         expect(screen.queryByRole('img')).toBeNull();
     });

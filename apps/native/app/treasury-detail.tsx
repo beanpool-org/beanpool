@@ -1,6 +1,7 @@
 import React, { useState, useCallback, useEffect, useRef } from 'react';
-import { View, Text, StyleSheet, Pressable, ScrollView, Alert, ActivityIndicator, TextInput } from 'react-native';
-import { KeyboardAvoidingView } from 'react-native-keyboard-controller';
+import { View, Text, StyleSheet, Pressable, ActivityIndicator, TextInput } from 'react-native';
+import { Alert } from '../utils/keyboard-alert';
+import { KeyboardAwareScrollView } from 'react-native-keyboard-controller';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { router, useLocalSearchParams, useFocusEffect, ErrorBoundary } from 'expo-router';
 
@@ -19,7 +20,8 @@ import {
     seasonBanner, LEDGER_PERIODS, ledgerSince, ledgerLineLabels, signedBeans, plSummaryText, type LedgerPeriod
 } from '../utils/enterprise-season';
 import { approvedApplicantText } from '../utils/keeper-governance';
-import { deadlineDaysRemaining, formatDate, formatNumber, groupKindLine, inCapitalsOf, isWholeCents, keeperWords, t, tn, isSampleId, parseAmount, amountRefusalWords, isAmbiguousAmount, ANY_DECIMALS } from '@beanpool/core';
+import { deadlineDaysRemaining, formatDate, formatHundredths, formatNumber, groupKindLine, inCapitalsOf, isHundredths, keeperWords, t, tn, isSampleId, parseHundredths, amountRefusalWords, isAmbiguousAmount, enterpriseSendOffered } from '@beanpool/core';
+import { handOverSend } from '../utils/send-handoff';
 import { loadIdentity } from '../utils/identity';
 import { MemberAvatar } from '../components/MemberAvatar';
 import { ReportReasonBox } from '../components/ReportReasonBox';
@@ -34,7 +36,7 @@ import { LocalCommunityMark, LocalCommunitySheet, ExampleHeader } from '../compo
 import { useReaderFeatures } from '../utils/use-reader-features';
 import { showcaseMode } from '../utils/node-profile';
 import {
-    ShopfrontFeatured, ShopfrontHeader, ShopfrontKeepers, ShopfrontMessage, ShopfrontMoney, ShopfrontPaused, ShopfrontSections, ShopfrontText,
+    ShopfrontFeatured, ShopfrontHeader, ShopfrontKeepers, ShopfrontMessage, ShopfrontSendBeans, ShopfrontMoney, ShopfrontPaused, ShopfrontSections, ShopfrontText,
     ShopfrontTogether, ShopfrontVisitorNote, categorySinceLine, openListing,
 } from '../components/shopfront/Shopfront';
 import {
@@ -43,6 +45,7 @@ import {
 } from '../utils/shopfront';
 import { mayManage } from '../utils/enterprise-manage';
 import { decodeThreadMessage } from '../utils/enterprise-thread';
+import { twoParagraphs } from '../utils/alert-words';
 
 // Ledger lines render in pages: an all-time ledger can run to hundreds of lines on a low-end phone.
 const LEDGER_PAGE = 20;
@@ -107,6 +110,7 @@ export default function TreasuryDetailScreen() {
     const [messagingLead, setMessagingLead] = useState(false);
 
     // Keeper Join Request State
+    // Whole Beans of standing as typed (the pledge is sent as whole hundredths: joinBacking_c below).
     const [joinBackingPledge, setJoinBackingPledge] = useState('0');
     const [submittingJoin, setSubmittingJoin] = useState(false);
 
@@ -465,16 +469,19 @@ export default function TreasuryDetailScreen() {
     // On focus, and again whenever the period changes.
     useFocusEffect(useCallback(() => { loadLedger(ledgerPeriod); }, [loadLedger, ledgerPeriod]));
 
-    const balance = detail?.balance ?? 0;
-    // The name its members gave it, as written; the words only when there is none.
-    const name = detail?.name || nameParam || t('Community Enterprise');
-    const avatar = detail?.avatar || avatarParam;
+    // Whole hundredths of a Bean, as the node sends every figure of the detail (`*_c`); a balance that isn't one counts 0.
+    const balance = isHundredths(detail?.balance_c) ? detail.balance_c : 0;
+    // The name its members gave it, as written; the words only when there is none. The route's name and picture (from the card
+    // that opened this page; a link from outside the app can fill them too) stand in only until the node's read: once it is in,
+    // the page and its pledge form say only what the node says (review of #3243: no money screen names anyone from a route).
+    const name = (detail ? detail.name : nameParam) || t('Community Enterprise');
+    const avatar = detail ? detail.avatar : avatarParam;
 
     const mayBlock = !isEffectivePreview && !isKeeperOfThis && !!identity?.publicKey && !!treasuryKey;
     const handleBlockEnterprise = () => {
         if (!treasuryKey || blocking) return;
         Alert.alert(
-            t('Block {name}?', { name }),
+            t('Block'),
             t('This will instantly hide all posts, offers, and messages from {name}, and notify moderation.', { name }),
             [
                 { text: t('Cancel'), style: 'cancel' },
@@ -488,7 +495,7 @@ export default function TreasuryDetailScreen() {
                             if (!(await blockUser(treasuryKey, identity?.publicKey, 'Blocked from the enterprise page'))) throw new Error('not blocked');
                             setBlockedHere(true);
                             setShowMoreMenu(false);
-                            Alert.alert(t('{name} has been blocked and removed from your feed.', { name }), undefined, [
+                            Alert.alert(t('Done'), t('{name} has been blocked and removed from your feed.', { name }), [
                                 { text: t('OK'), onPress: () => router.back() },
                             ]);
                         } catch {
@@ -504,7 +511,11 @@ export default function TreasuryDetailScreen() {
 
     const banner = seasonBanner(detail);
 
-    const availableToBack = detail?.availableToBack ?? 0;
+    // What the reader has left to back with, whole hundredths (the detail's availableToBack_c).
+    const availableToBack = isHundredths(detail?.availableToBack_c) ? Math.max(0, detail.availableToBack_c) : 0;
+    // The join box's pledge: whole Beans typed, as whole hundredths (core parseHundredths); anything else is no pledge.
+    const joinBackingRead = parseHundredths(joinBackingPledge);
+    const joinBacking_c = joinBackingRead.ok ? joinBackingRead.value : NaN;
     const myPendingRequest = detail?.myPendingRequest || null;
     const keeperList: any[] = (detail?.keepers || []).map((k: any) => ({ ...k, publicKey: k.publicKey || k.pubkey || k.memberPubkey }));
     const myPubkey: string | null = identity?.publicKey ?? null;
@@ -530,6 +541,17 @@ export default function TreasuryDetailScreen() {
     const shopfrontKeepers = readKeepers(detail?.keepers);
     const leadKeeper = leadKeeperOf(shopfrontKeepers);
     const memberView = isEffectivePreview || readsAsMember(detail);
+    // Send Beans (stall slice 3): a member of this community, where Beans are live, on a real enterprise the node would take a
+    // send to (core enterpriseSendOffered). A keeper of it too. The Ledger opens on it, named from the node's read by key.
+    const offersSend = !!treasuryKey && enterpriseSendOffered({
+        signedIn: !!myPubkey, memberView: readsAsMember(detail), beansLive: showcaseMode('beans', reader.node, reader.reader) === 'live',
+        sample: isEffectivePreview, enterprise: detail, me: myPubkey,
+    });
+    const sendBeansHere = () => {
+        if (!treasuryKey) return;
+        handOverSend({ to: treasuryKey, note: '', enterprise: true });
+        router.push('/(tabs)/ledger');
+    };
     const shopListings: ShopfrontListing[] = ownListings ?? listingsFromDetailPosts(detail?.posts);
     const openListingHere = (id: string) => { if (!isEffectivePreview) openListing(id); };
     const handleMessageLead = async () => {
@@ -537,7 +559,7 @@ export default function TreasuryDetailScreen() {
         setMessagingLead(true);
         try {
             if (await isUserBlocked(leadKeeper.publicKey)) {
-                Alert.alert(t('You have blocked {name}', { name: leadKeeper.callsign }), t('Unblock them from their profile to write to them.'));
+                Alert.alert(t('User Blocked'), twoParagraphs(t('You have blocked {name}', { name: leadKeeper.callsign }), t('Unblock them from their profile to write to them.')));
                 return;
             }
             const conv = await createConversationApi('dm', [myPubkey, leadKeeper.publicKey], myPubkey);
@@ -553,24 +575,26 @@ export default function TreasuryDetailScreen() {
 
     const handleJoinRequest = async () => {
         if (!treasuryKey || submittingJoin) return;
-        const available = detail?.availableToBack ?? 0;
-        const amt = Number(joinBackingPledge);
-        if (isNaN(amt) || amt < 0) {
+        // Whole hundredths of a Bean, both: what the reader has left to back with, and the pledge typed (joinBacking_c).
+        const available = availableToBack;
+        const amt = joinBacking_c;
+        if (!isHundredths(amt) || amt < 0) {
             Alert.alert(t('Invalid Backing'), t('Please enter 0 or a positive number of standing beans.'));
             return;
         }
         if (amt > available) {
+            const values = { n: formatHundredths(available) };
             Alert.alert(t('Exceeds Available Standing'), project
-                ? tn(available, 'You have {n} Beans of standing available to back this project.', 'You have {n} Beans of standing available to back this project.')
-                : tn(available, 'You have {n} Beans of standing available to back this enterprise.', 'You have {n} Beans of standing available to back this enterprise.'));
+                ? tn(available / 100, 'You have {n} Beans of standing available to back this project.', 'You have {n} Beans of standing available to back this project.', values)
+                : tn(available / 100, 'You have {n} Beans of standing available to back this enterprise.', 'You have {n} Beans of standing available to back this enterprise.', values));
             return;
         }
         setSubmittingJoin(true);
         try {
             await requestToJoinEnterprise(treasuryKey, amt);
             Alert.alert(t('Request Submitted 🌱'), project
-                ? t('Your request to join as a collaborator with {amount} 🫘 backing has been submitted for review.', { amount: amt })
-                : t('Your request to join as a keeper with {amount} 🫘 backing has been submitted for review.', { amount: amt }));
+                ? t('Your request to join as a collaborator with {amount} 🫘 backing has been submitted for review.', { amount: formatHundredths(amt) })
+                : t('Your request to join as a keeper with {amount} 🫘 backing has been submitted for review.', { amount: formatHundredths(amt) }));
             load();
         } catch (e: any) {
             Alert.alert(t('Request Failed'), e.message ? signedRequestWords(e.message) : (project ? t('Could not submit collaborator request.') : t('Could not submit keeper request.')));
@@ -581,27 +605,26 @@ export default function TreasuryDetailScreen() {
 
     const handlePledge = async () => {
         if (!treasuryKey || pledging) return;
-        // The language's decimal mark (core parseAmount): fr "12,5" is 12.5, never refused as not a number; "1.000", which
-        // could be a thousand, is refused in words that say so. The cents guard below decides the decimals, as before.
-        const read = parseAmount(pledgeAmount, undefined, ANY_DECIMALS);
+        // The language's decimal mark, to whole hundredths (core parseHundredths): fr "12,5" is 1,250, never refused as not a
+        // number; "1.000", which could be a thousand, is refused in words that say so, and so is a third decimal.
+        const read = parseHundredths(pledgeAmount);
+        if (!read.ok && read.refusal === 'too-many-decimals') {
+            Alert.alert(t('Invalid amount'), t('The amount is a number of Beans above 0, to the cent.'));
+            return;
+        }
         if (!read.ok && isAmbiguousAmount(read.refusal)) {
             Alert.alert(t('Invalid Amount'), amountRefusalWords(read.refusal));
             return;
         }
         const amt = read.ok ? read.value : NaN;
-        if (isNaN(amt) || amt <= 0) {
+        if (!isHundredths(amt) || amt <= 0) {
             Alert.alert(t('Invalid Amount'), t('Please enter a positive number of Beans to pledge.'));
-            return;
-        }
-        // To the cent, as the node takes it (core isWholeCents).
-        if (!isWholeCents(amt)) {
-            Alert.alert(t('Invalid amount'), t('The amount is a number of Beans above 0, to the cent.'));
             return;
         }
         setPledging(true);
         try {
             await treasuryPledge(treasuryKey, amt, pledgeMemo.trim() || undefined);
-            Alert.alert(t('Pledge Successful! 🌱'), t('Thank you for pledging {amount} 🫘 to {name}.', { amount: amt, name }));
+            Alert.alert(t('Pledge Successful! 🌱'), t('Thank you for pledging {amount} 🫘 to {name}.', { amount: formatHundredths(amt), name }));
             setPledgeAmount('');
             setPledgeMemo('');
             load();
@@ -637,7 +660,8 @@ export default function TreasuryDetailScreen() {
     const flow: any[] = detail?.flow || [];
     const deferredClaims: any[] = detail?.deferredClaims || [];
     const pendingClaims = deferredClaims.filter((c: any) => c.status === 'pending');
-    const pendingClaimsTotal = pendingClaims.reduce((sum: number, c: any) => sum + (Number(c.amount) || 0), 0);
+    // Each claim's amount_c, whole hundredths (routes/treasury.ts deferredClaims): summed exactly; one that isn't counts nothing.
+    const pendingClaimsTotal = pendingClaims.reduce((sum: number, c: any) => sum + (isHundredths(c.amount_c) ? c.amount_c : 0), 0);
 
     return (
         <SafeAreaView style={styles.container} edges={['top', 'left', 'right']}>
@@ -667,10 +691,10 @@ export default function TreasuryDetailScreen() {
                     <Text style={styles.emptyNote}>{t("Couldn't load this group. Check your connection.")}</Text>
                 </View>
             ) : (
-                <KeyboardAvoidingView style={{ flex: 1 }} behavior="padding">
-                    {/* No keyboardVerticalOffset: keyboard-controller measures this view's absolute frame, so the old
-                        64 was added on top and left ~64dp of blank space above the keyboard. */}
-                    <ScrollView contentContainerStyle={styles.scroll} keyboardShouldPersistTaps="handled">
+                // The scroll view owns keyboard avoidance (as treasury-post does): it scrolls the field being typed in (the
+                // thread message, a pledge, the report words) above the keyboard. This replaced a KeyboardAvoidingView
+                // around a plain ScrollView, which shrank the page but never scrolled to the field.
+                <KeyboardAwareScrollView contentContainerStyle={styles.scroll} keyboardShouldPersistTaps="handled" bottomOffset={24}>
                         {isEffectivePreview && (
                             <View style={{ marginHorizontal: -16, marginTop: -16, marginBottom: 12 }}>
                                 <LocalCommunityMark variant="strip" feature="enterprises" />
@@ -751,16 +775,17 @@ export default function TreasuryDetailScreen() {
                         <ShopfrontKeepers keepers={shopfrontKeepers} project={project} navigable={!isEffectivePreview} />
 
                         {/* Funding Progress (for Bounded Enterprises with a goal) */}
-                        {detail?.goalAmount != null && detail.goalAmount > 0 && (() => {
-                            const current = detail.currentAmount != null ? detail.currentAmount : Math.max(0, balance);
-                            const goal = detail.goalAmount;
+                        {isHundredths(detail?.goalAmount_c) && detail.goalAmount_c > 0 && (() => {
+                            // Whole hundredths of a Bean, both (the detail's goalAmount_c and currentAmount_c).
+                            const current = isHundredths(detail.currentAmount_c) ? detail.currentAmount_c : Math.max(0, balance);
+                            const goal: number = detail.goalAmount_c;
                             const progress = Math.min(100, (current / goal) * 100);
                             const isFunded = current >= goal || detail?.status === 'funded' || detail?.status === 'completed';
                             const daysRemaining = getDaysRemaining(detail.deadlineAt);
                             // The node takes a pledge only while the enterprise is active: otherwise a sentence, not a box.
                             const pledgesClosed = pledgeClosedLine(detail?.status, detail?.lifecycle, detail?.deadlineAt);
                             // What happens to the backers' Beans if the goal isn't reached, and once they have gone back, that they did.
-                            const returnLine = pledgeReturnLine({ ...detail, currentAmount: current });
+                            const returnLine = pledgeReturnLine({ ...detail, currentAmount_c: current });
                             const wentBack = !!returnLine && !!detail?.pledgesReturnedAt;
                             return (
                                 <View style={styles.progressCard}>
@@ -768,11 +793,11 @@ export default function TreasuryDetailScreen() {
                                         <View>
                                             <Text style={[styles.currentAmt, isFunded && { color: colors.brand.primary }]}>
                                                 <Sentence
-                                                    text={t('{amount} 🫘 {raised}', { amount: current })}
+                                                    text={t('{amount} 🫘 {raised}', { amount: formatHundredths(current) })}
                                                     parts={{ raised: <Text style={styles.progressLabel}>{t('raised', undefined, 'pledges towards a goal')}</Text> }}
                                                 />
                                             </Text>
-                                            <Text style={styles.goalAmt}>{t('Goal: {amount} 🫘', { amount: goal })}</Text>
+                                            <Text style={styles.goalAmt}>{t('Goal: {amount} 🫘', { amount: formatHundredths(goal) })}</Text>
                                         </View>
                                         {daysRemaining && (
                                             <Text style={[styles.deadlineBadge, daysRemaining.expired && styles.deadlineExpired]}>
@@ -882,6 +907,9 @@ export default function TreasuryDetailScreen() {
                             <ShopfrontMessage label={messageLabel(leadKeeper.callsign, project ? 'project' : 'enterprise')} busy={messagingLead} onPress={handleMessageLead} />
                         )}
 
+                        {/* Send Beans (stall slice 3): the member's own Send, this enterprise already chosen. */}
+                        {offersSend && <ShopfrontSendBeans onPress={sendBeansHere} />}
+
                         {/* Ask to Join as a Keeper (for non-keepers when enterprise is not completed) */}
                         {isEffectivePreview ? (
                             <View style={styles.joinCard}>
@@ -889,8 +917,8 @@ export default function TreasuryDetailScreen() {
                                 <Text style={styles.joinTitle}>{project ? t('🤝 ASK TO JOIN AS A COLLABORATOR') : t('🤝 ASK TO JOIN AS A KEEPER')}</Text>
                                 <Text style={styles.joinDesc}>
                                     {project
-                                        ? t('Help run this project. You can back it with your earned trading standing to expand its credit floor.')
-                                        : t('Help run this enterprise. You can back it with your earned trading standing to expand its credit floor.')}
+                                        ? t('Help run this project. You can back it with your earned trading standing to expand its credit line.')
+                                        : t('Help run this enterprise. You can back it with your earned trading standing to expand its credit line.')}
                                 </Text>
                                 <LocalCommunityMark variant="action" feature="enterprises" label={project ? t('Join as collaborator') : t('Join as keeper')} />
                             </View>
@@ -902,8 +930,9 @@ export default function TreasuryDetailScreen() {
                                         {myPendingRequest.pendingChange
                                             ? approvedApplicantText(myPendingRequest.pendingChange.appliesAt, undefined, kw)
                                             : project
-                                                ? t('You asked to join this project with {amount} 🫘 of backing standing. Awaiting review by the leader.', { amount: myPendingRequest.pledgedBacking })
-                                                : t('You asked to join this enterprise with {amount} 🫘 of backing standing. Awaiting review by the lead keeper.', { amount: myPendingRequest.pledgedBacking })}
+                                                // The pledge is whole hundredths (the node keeps the key pledgedBacking: a listed deviation of M1).
+                                                ? t('You asked to join this project with {amount} 🫘 of backing standing. Awaiting review by the leader.', { amount: formatHundredths(myPendingRequest.pledgedBacking) })
+                                                : t('You asked to join this enterprise with {amount} 🫘 of backing standing. Awaiting review by the lead keeper.', { amount: formatHundredths(myPendingRequest.pledgedBacking) })}
                                     </Text>
                                 </View>
                             ) : (
@@ -911,33 +940,35 @@ export default function TreasuryDetailScreen() {
                                     <Text style={styles.joinTitle}>{project ? t('🤝 ASK TO JOIN AS A COLLABORATOR') : t('🤝 ASK TO JOIN AS A KEEPER')}</Text>
                                     <Text style={styles.joinDesc}>
                                         {project
-                                            ? t('Help run this project. You can back it with your earned trading standing to expand its credit floor.')
-                                            : t('Help run this enterprise. You can back it with your earned trading standing to expand its credit floor.')}
+                                            ? t('Help run this project. You can back it with your earned trading standing to expand its credit line.')
+                                            : t('Help run this enterprise. You can back it with your earned trading standing to expand its credit line.')}
                                     </Text>
 
                                     <Text style={[styles.sectionLabel, { marginBottom: 6 }]}>
                                         {inCapitalsOf(project
-                                            ? t('Back this project with your standing: 0 … {n}', { n: availableToBack })
-                                            : t('Back this enterprise with your standing: 0 … {n}', { n: availableToBack }))}
+                                            ? t('Back this project with your standing: 0 … {n}', { n: formatHundredths(availableToBack) })
+                                            : t('Back this enterprise with your standing: 0 … {n}', { n: formatHundredths(availableToBack) }))}
                                     </Text>
                                     <View style={styles.joinInputRow}>
                                         <TextInput
                                             style={styles.joinInput}
                                             value={joinBackingPledge}
                                             onChangeText={(typed) => {
-                                                // Whole Beans of standing, read as every typed amount is (core parseAmount).
-                                                const read = parseAmount(typed, undefined, ANY_DECIMALS);
-                                                const raw = Math.floor(read.ok ? read.value : 0);
-                                                const clamped = Math.max(0, Math.min(availableToBack, raw));
-                                                setJoinBackingPledge(isNaN(raw) ? '0' : String(clamped));
+                                                // Whole Beans of standing, read as every typed amount is (core parseHundredths), and never
+                                                // more than the reader has left to back with: both in whole hundredths, dropped to whole
+                                                // Beans, so the field always holds a whole number it reads back exactly.
+                                                const read = parseHundredths(typed);
+                                                const typed_c = read.ok ? read.value : 0;
+                                                const clamped = Math.max(0, Math.min(availableToBack - (availableToBack % 100), typed_c - (typed_c % 100)));
+                                                setJoinBackingPledge(String((clamped - (clamped % 100)) / 100));
                                             }}
                                             keyboardType="numeric"
                                             accessibilityLabel={project
-                                                ? t('Back this project with your standing: 0 to {n}', { n: availableToBack })
-                                                : t('Back this enterprise with your standing: 0 to {n}', { n: availableToBack })}
+                                                ? t('Back this project with your standing: 0 to {n}', { n: formatHundredths(availableToBack) })
+                                                : t('Back this enterprise with your standing: 0 to {n}', { n: formatHundredths(availableToBack) })}
                                         />
                                         <Text style={styles.joinAvailableText}>
-                                            {t('/ {n} 🫘 available', { n: availableToBack })}
+                                            {t('/ {n} 🫘 available', { n: formatHundredths(availableToBack) })}
                                         </Text>
                                     </View>
                                     <Text style={{ fontSize: 11, color: colors.text.muted, marginBottom: 12 }}>
@@ -947,11 +978,12 @@ export default function TreasuryDetailScreen() {
                                     </Text>
 
                                     <Pressable
-                                        style={[styles.joinButton, (submittingJoin || Number(joinBackingPledge) > availableToBack) && styles.joinButtonDisabled]}
-                                        disabled={submittingJoin || Number(joinBackingPledge) > availableToBack}
+                                        style={[styles.joinButton, (submittingJoin || joinBacking_c > availableToBack) && styles.joinButtonDisabled]}
+                                        disabled={submittingJoin || joinBacking_c > availableToBack}
                                         onPress={handleJoinRequest}
                                         accessibilityRole="button"
                                         accessibilityLabel={project ? t('Request to join as a collaborator') : t('Request to join as a keeper')}
+                                        accessibilityState={{ disabled: submittingJoin || joinBacking_c > availableToBack, busy: submittingJoin }}
                                     >
                                         {submittingJoin ? (
                                             <ActivityIndicator size="small" color={colors.text.inverse} />
@@ -965,15 +997,16 @@ export default function TreasuryDetailScreen() {
 
                         {/* The money in one line, and today's figures and its ledger behind "Money and backing" (round 3 §0 row 9): public
                             to every member as the Commons design says. Open from the start in a preview, which shows everything. */}
-                        <ShopfrontMoney line={moneyLine(balance, Number(detail.creditLine ?? 0))} initiallyOpen={isEffectivePreview}>
+                        {/* Whole hundredths, both (the detail's balance_c and creditLine_c), as moneyLine writes them. */}
+                        <ShopfrontMoney line={moneyLine(balance, isHundredths(detail.creditLine_c) ? detail.creditLine_c : 0)} initiallyOpen={isEffectivePreview}>
                             {/* Balance */}
                             <View style={styles.balanceCard}>
                                 <Text style={styles.balanceLabel}>{inCapitalsOf(t('Balance'))}</Text>
-                                <Text style={[styles.balanceValue, balance < 0 ? styles.balanceNeg : styles.balancePos]}>{formatNumber(balance)} 🫘</Text>
+                                <Text style={[styles.balanceValue, balance < 0 ? styles.balanceNeg : styles.balancePos]}>{formatHundredths(balance)} 🫘</Text>
                                 <View style={styles.balanceMetaRow}>
                                     <View style={styles.metaBox}>
                                         <Text style={styles.metaLabel}>{inCapitalsOf(t('Credit line'))}</Text>
-                                        <Text style={styles.metaValue} numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.6}>{formatNumber(Number(detail.creditLine ?? 0))} 🫘</Text>
+                                        <Text style={styles.metaValue} numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.6}>{formatHundredths(isHundredths(detail.creditLine_c) ? detail.creditLine_c : 0)} 🫘</Text>
                                     </View>
                                     <View style={styles.metaBox}>
                                         <Text style={styles.metaLabel}>{inCapitalsOf(t('Live offers'))}</Text>
@@ -983,11 +1016,11 @@ export default function TreasuryDetailScreen() {
                                 <View style={styles.balanceMetaRow}>
                                     <View style={styles.metaBox}>
                                         <Text style={styles.metaLabel}>{inCapitalsOf(t('Earned surplus'))}</Text>
-                                        <Text style={styles.metaValue} numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.6}>{formatNumber(Number(detail.earnedSurplus ?? 0))} 🫘</Text>
+                                        <Text style={styles.metaValue} numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.6}>{formatHundredths(isHundredths(detail.earnedSurplus_c) ? detail.earnedSurplus_c : 0)} 🫘</Text>
                                     </View>
                                     <View style={styles.metaBox}>
                                         <Text style={styles.metaLabel}>{inCapitalsOf(t('Capital ceiling'))}</Text>
-                                        <Text style={styles.metaValue} numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.6}>{detail.workingCapitalCeiling != null ? `${formatNumber(Number(detail.workingCapitalCeiling))} 🫘` : t('Uncapped')}</Text>
+                                        <Text style={styles.metaValue} numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.6}>{detail.workingCapitalCeiling_c != null ? `${formatHundredths(detail.workingCapitalCeiling_c)} 🫘` : t('Uncapped')}</Text>
                                     </View>
                                 </View>
                                 {balance < 0 && (
@@ -995,14 +1028,14 @@ export default function TreasuryDetailScreen() {
                                         accessible={true}
                                         accessibilityRole="alert"
                                         accessibilityLabel={project
-                                            ? t('Warning: Operator eats last. This project is currently in deficit with {amount} beans. Credit buys inputs and supplies, but collaborators can only be paid from profit. Collaborators cannot be paid while the project is in deficit.', { amount: balance })
-                                            : t('Warning: Operator eats last. This enterprise is currently in deficit with {amount} beans. Credit buys inputs and supplies, but keepers can only be paid from profit. Keepers cannot be paid while the enterprise is in deficit.', { amount: balance })}
+                                            ? t('Warning: Operator eats last. This project is currently in deficit with {amount} beans. Credit buys inputs and supplies, but collaborators can only be paid from profit. Collaborators cannot be paid while the project is in deficit.', { amount: formatHundredths(balance) })
+                                            : t('Warning: Operator eats last. This enterprise is currently in deficit with {amount} beans. Credit buys inputs and supplies, but keepers can only be paid from profit. Keepers cannot be paid while the enterprise is in deficit.', { amount: formatHundredths(balance) })}
                                         style={{ marginTop: 12, padding: 10, backgroundColor: colors.surface.app, borderRadius: 10, borderWidth: 1, borderColor: colors.feedback.warning.solid }}
                                     >
                                         <Text style={{ fontSize: 11, color: colors.feedback.warning.fg, fontWeight: '700', lineHeight: 16 }}>
                                             {project
-                                                ? t('⚠️ OPERATOR EATS LAST: This project is currently in deficit ({amount} 🫘). Credit buys inputs and supplies, but collaborators can only be paid from profit. Collaborators cannot be paid while the project is in deficit.', { amount: balance })
-                                                : t('⚠️ OPERATOR EATS LAST: This enterprise is currently in deficit ({amount} 🫘). Credit buys inputs and supplies, but keepers can only be paid from profit. Keepers cannot be paid while the enterprise is in deficit.', { amount: balance })}
+                                                ? t('⚠️ OPERATOR EATS LAST: This project is currently in deficit ({amount} 🫘). Credit buys inputs and supplies, but collaborators can only be paid from profit. Collaborators cannot be paid while the project is in deficit.', { amount: formatHundredths(balance) })
+                                                : t('⚠️ OPERATOR EATS LAST: This enterprise is currently in deficit ({amount} 🫘). Credit buys inputs and supplies, but keepers can only be paid from profit. Keepers cannot be paid while the enterprise is in deficit.', { amount: formatHundredths(balance) })}
                                         </Text>
                                     </View>
                                 )}
@@ -1013,7 +1046,7 @@ export default function TreasuryDetailScreen() {
                                                 {inCapitalsOf(t('Pending Wage Claims ({n})', { n: pendingClaims.length }))}
                                             </Text>
                                             <Text style={{ flexShrink: 0, fontSize: 13, fontWeight: '800', color: colors.feedback.warning.fg }}>
-                                                {formatNumber(pendingClaimsTotal)} 🫘
+                                                {formatHundredths(pendingClaimsTotal)} 🫘
                                             </Text>
                                         </View>
                                         <Text style={{ fontSize: 11, color: colors.text.secondary, marginTop: 4, lineHeight: 15 }}>
@@ -1026,12 +1059,13 @@ export default function TreasuryDetailScreen() {
                             </View>
 
                             {/* What each keeper backs it with, as their chips said before the shopfront (#106). */}
-                            {keeperList.some((k: any) => Number(k.backing) > 0) && (
+                            {/* Each keeper's backing_c, whole hundredths (state-engine.ts treasuryKeepersForReader). */}
+                            {keeperList.some((k: any) => isHundredths(k.backing_c) && k.backing_c > 0) && (
                                 <View style={styles.plCard} testID="enterprise-backing">
                                     <Text style={styles.plTitle}>{inCapitalsOf(project ? t('Backed by its collaborators') : t('Backed by its keepers'))}</Text>
-                                    {keeperList.filter((k: any) => Number(k.backing) > 0).map((k: any) => (
+                                    {keeperList.filter((k: any) => isHundredths(k.backing_c) && k.backing_c > 0).map((k: any) => (
                                         <Text key={k.publicKey} style={[styles.ledgerWith, { marginTop: 6 }]}>
-                                            {t('{name} · {amount} 🫘', { name: k.callsign, amount: formatNumber(Number(k.backing)) }, "a keeper's backing")}
+                                            {t('{name} · {amount} 🫘', { name: k.callsign, amount: formatHundredths(k.backing_c) }, "a keeper's backing")}
                                         </Text>
                                     ))}
                                 </View>
@@ -1121,14 +1155,14 @@ export default function TreasuryDetailScreen() {
                                                         key={entry.id}
                                                         style={styles.ledgerRow}
                                                         accessible
-                                                        accessibilityLabel={tn(entry.runningBalance, '{flow}, {amount}, {what}, with {with}, {when}. Running balance {n} beans.', '{flow}, {amount}, {what}, with {with}, {when}. Running balance {n} beans.', {
-                                                            flow: labels.flow, amount: signedBeans(entry.amount, entry.direction), what: labels.what, with: labels.with, when,
-                                                            n: formatNumber(entry.runningBalance, 2),
+                                                        accessibilityLabel={tn(entry.runningBalance / 100, '{flow}, {amount}, {what}, with {with}, {when}. Running balance {n} beans.', '{flow}, {amount}, {what}, with {with}, {when}. Running balance {n} beans.', {
+                                                            flow: labels.flow, amount: signedBeans(entry.amount_c, entry.direction), what: labels.what, with: labels.with, when,
+                                                            n: formatHundredths(entry.runningBalance),
                                                         })}
                                                     >
                                                         <View style={styles.ledgerLine}>
                                                             <Text style={styles.ledgerWhat} numberOfLines={2}>{labels.what}</Text>
-                                                            <Text style={[styles.ledgerAmount, { color: amountColor }]} numberOfLines={1}>{signedBeans(entry.amount, entry.direction)}</Text>
+                                                            <Text style={[styles.ledgerAmount, { color: amountColor }]} numberOfLines={1}>{signedBeans(entry.amount_c, entry.direction)}</Text>
                                                         </View>
                                                         <Text style={styles.ledgerWith} numberOfLines={1}>
                                                             <Sentence
@@ -1138,7 +1172,7 @@ export default function TreasuryDetailScreen() {
                                                         </Text>
                                                         <View style={styles.ledgerLine}>
                                                             <Text style={styles.ledgerWhen} numberOfLines={1}>{when}</Text>
-                                                            <Text style={styles.ledgerRunning} numberOfLines={1}>{t('Balance {amount} 🫘', { amount: formatNumber(entry.runningBalance, 2) })}</Text>
+                                                            <Text style={styles.ledgerRunning} numberOfLines={1}>{t('Balance {amount} 🫘', { amount: formatHundredths(entry.runningBalance) })}</Text>
                                                         </View>
                                                     </View>
                                                 );
@@ -1152,13 +1186,13 @@ export default function TreasuryDetailScreen() {
                                                 <Text style={styles.ledgerFooterText}>
                                                     <Sentence
                                                         text={t('Starting balance: {amount}')}
-                                                        parts={{ amount: <Text style={{ fontWeight: '800', color: colors.text.body }}>{formatNumber(ledger.summary.startingBalance, 2)} 🫘</Text> }}
+                                                        parts={{ amount: <Text style={{ fontWeight: '800', color: colors.text.body }}>{formatHundredths(ledger.summary.startingBalance)} 🫘</Text> }}
                                                     />
                                                 </Text>
                                                 <Text style={styles.ledgerFooterText}>
                                                     <Sentence
                                                         text={t('Ending balance: {amount}')}
-                                                        parts={{ amount: <Text style={{ fontWeight: '800', color: colors.text.body }}>{formatNumber(ledger.summary.endingBalance, 2)} 🫘</Text> }}
+                                                        parts={{ amount: <Text style={{ fontWeight: '800', color: colors.text.body }}>{formatHundredths(ledger.summary.endingBalance)} 🫘</Text> }}
                                                     />
                                                 </Text>
                                             </View>
@@ -1182,7 +1216,8 @@ export default function TreasuryDetailScreen() {
                                     <Text style={styles.flowTime}>{formatTime(f.timestamp)}</Text>
                                 </View>
                                 <Text style={[styles.flowAmount, { color: f.incoming ? colors.brand.primary : colors.feedback.warning.fg }]}>
-                                    {f.incoming ? '+' : '−'}{formatNumber(Math.abs(f.amount))} 🫘
+                                    {/* The line's amount_c, whole hundredths (routes/treasury.ts flow). */}
+                                    {f.incoming ? '+' : '−'}{formatHundredths(isHundredths(f.amount_c) ? Math.abs(f.amount_c) : null)} 🫘
                                 </Text>
                             </View>
                         ))}
@@ -1339,8 +1374,7 @@ export default function TreasuryDetailScreen() {
                             </View>
                         )}
                         </>)}
-                    </ScrollView>
-                </KeyboardAvoidingView>
+                </KeyboardAwareScrollView>
             )}
 
             {cropper.element}

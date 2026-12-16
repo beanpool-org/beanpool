@@ -1,24 +1,39 @@
 import React, { useState, useEffect, useCallback, useMemo, useRef } from 'react';
 import {
-    View, Text, StyleSheet, FlatList, Pressable, TextInput,
-    Platform, Image, ActivityIndicator, Animated, Alert
+    View,
+    Text,
+    StyleSheet,
+    FlatList,
+    Pressable,
+    TextInput,
+    Platform,
+    Image,
+    ActivityIndicator,
+    Animated,
 } from 'react-native';
+import { Alert } from '../utils/keyboard-alert';
 import { KeyboardAvoidingView } from 'react-native-keyboard-controller';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { router, ErrorBoundary } from 'expo-router';
+import AsyncStorage from '@react-native-async-storage/async-storage';
 import { MaterialCommunityIcons } from '@expo/vector-icons';
 
 export { ErrorBoundary };
 import { useIdentity } from './IdentityContext';
-import { getDb, createConversationApi, getRecentChatMembers, getFriendsLocal } from '../utils/db';
+import { useContactsRecord } from '../utils/use-contacts';
+import { getDb, createConversationApi, getRecentChatMembers, getFriendsLocal, isNoCopyInPlace } from '../utils/db';
+import { heldCommunityList, heldPeopleMatching, type HeldPerson } from '../utils/held-chats';
+import { sameCommunity } from '../utils/push-pins';
+import { acrossRefusedWords, existingChatRoute, messagePathOnPhone, openAcrossChat, startChatInPlace } from '../utils/message-anyone';
 import { useNodeProfile } from '../utils/use-node-profile';
-import { membersByKey } from '../utils/node-profile';
+import { membersByKey, outsideMessagesOn } from '../utils/node-profile';
 import { keepCards, lookUpMembers, searchPath } from '../utils/members-lookup';
 import { joinedWords, pickerEmpty, pickerHeading } from '../utils/community-list-note';
-import { t, tn } from '@beanpool/core';
+import { t, tn, type MessagePath } from '@beanpool/core';
 import { MemberAvatar } from '../components/MemberAvatar';
 import { signedRequestWords } from '../components/signed-request-lines';
 import { useTheme, useStyles } from './ThemeContext';
+import { useScreenKeyboardOffset } from '../components/useScreenKeyboardOffset';
 
 // ── Fixed Row Height for getItemLayout ──────────────────────────────────────
 const MEMBER_ROW_HEIGHT = 72;
@@ -51,7 +66,11 @@ function ShimmerRow({ index, styles }: { index: number; styles: any }) {
 
 export default function NewMessageScreen() {
     const { identity } = useIdentity();
+    // The record beside the list, never the list (use-contacts.ts): with none yet the row reads Import contacts (design §3.1).
+    const hasContacts = (useContactsRecord(identity)?.fileSeq ?? 0) > 0;
     const { theme, colors } = useTheme();
+    // The screen's top in the window, for the KeyboardAvoidingView (an iPhone sheet starts ~50 pt down: utils/screen-keyboard-offset).
+    const screenKeyboard = useScreenKeyboardOffset();
     const styles = useStyles(({ theme, colors, patternEnabled }) => StyleSheet.create({
         safeArea: { flex: 1, backgroundColor: patternEnabled ? colors.surface.page : colors.surface.card },
         container: { flex: 1 },
@@ -66,6 +85,11 @@ export default function NewMessageScreen() {
         title: { fontSize: 18, fontWeight: '800', color: colors.text.heading, letterSpacing: -0.3 },
 
         // Search
+        outsideRow: {
+            flexDirection: 'row', alignItems: 'center', gap: 12, marginHorizontal: 16, marginBottom: 8, minHeight: 48,
+            paddingHorizontal: 14, borderRadius: 14, borderWidth: 1, borderColor: colors.border.default, backgroundColor: colors.surface.card,
+        },
+        outsideRowText: { flex: 1, fontSize: 15, fontWeight: '600', color: colors.text.body },
         searchContainer: {
             flexDirection: 'row', alignItems: 'center', marginHorizontal: 16, marginVertical: 12,
             backgroundColor: colors.surface.subtle, borderRadius: 14, paddingHorizontal: 14,
@@ -89,6 +113,14 @@ export default function NewMessageScreen() {
 
         // List
         list: { paddingBottom: 100 },
+
+        // Contacts
+        contactsRow: {
+            flexDirection: 'row', alignItems: 'center', minHeight: 48, marginHorizontal: 16, marginTop: 4, paddingHorizontal: 14,
+            borderRadius: 12, borderWidth: 1, borderColor: colors.border.default, backgroundColor: colors.surface.card,
+        },
+        contactsRowText: { flex: 1, fontSize: 15, fontWeight: '700', color: colors.text.body },
+        contactsRowNote: { fontSize: 12, color: colors.text.muted, marginHorizontal: 16, marginTop: 6, marginBottom: 4 },
 
         // Recents
         recentsSection: { paddingHorizontal: 16, paddingTop: 8, paddingBottom: 16, borderBottomWidth: 1, borderBottomColor: colors.border.default },
@@ -155,8 +187,13 @@ export default function NewMessageScreen() {
     const [searchQuery, setSearchQuery] = useState('');
     // On a community that says `membersOnDemand` the phone holds only the people this member has dealt with: recents and
     // friends come from those, and a search of 2 letters or more also asks the node (DESIGN-global-members-by-area §2.3).
-    const membersOnDemand = membersByKey(useNodeProfile()?.features);
+    const features = useNodeProfile()?.features;
+    const membersOnDemand = membersByKey(features);
+    // Someone in another community, by their address card (slice X3): only where this community takes such messages.
+    const outsideOn = outsideMessagesOn(features);
     const [nodeResults, setNodeResults] = useState<any[]>([]);
+    // The people of every other community this phone holds whose name holds what was typed (slice S5 part 2), each with its community.
+    const [heldPeople, setHeldPeople] = useState<HeldPerson[]>([]);
     const [nodeSearch, setNodeSearch] = useState<'none' | 'answered' | 'unreachable'>('none');
     const searchRef = useRef<TextInput>(null);
 
@@ -225,6 +262,19 @@ export default function NewMessageScreen() {
         return () => { cancelled = true; clearTimeout(timeout); };
     }, [searchQuery, membersOnDemand]);
 
+    // Every other community this phone holds is searched too (slice S5 part 2: DESIGN-no-switch-messaging-fable.md §6 row
+    // S5), from its own copy through a read-only handle (utils/held-chats.ts heldPeopleMatching), 2 letters or more.
+    useEffect(() => {
+        const typed = searchQuery.trim();
+        if (!identity?.publicKey || typed.length < 2) { setHeldPeople([]); return; }
+        let cancelled = false;
+        const timeout = setTimeout(async () => {
+            const found = await heldPeopleMatching(identity.publicKey, typed).catch(() => [] as HeldPerson[]);
+            if (!cancelled) setHeldPeople(found);
+        }, 350);
+        return () => { cancelled = true; clearTimeout(timeout); };
+    }, [searchQuery, identity?.publicKey]);
+
     // ── Search / sort (memo) ────────────────────────────────────────────────
     const filteredMembers = useMemo(() => {
         let list = allMembers;
@@ -243,19 +293,53 @@ export default function NewMessageScreen() {
         }
 
         // Friends-first sort, then alphabetical
-        return [...list].sort((a, b) => {
+        const sorted = [...list].sort((a, b) => {
             const aF = friendPubkeys.has(a.public_key) ? 0 : 1;
             const bF = friendPubkeys.has(b.public_key) ? 0 : 1;
             if (aF !== bF) return aF - bF;
             return (a.callsign || '').localeCompare(b.callsign || '');
         });
-    }, [allMembers, searchQuery, friendPubkeys, nodeResults, identity?.publicKey]);
+        // Then the people found in other communities this phone holds, each once, under the name of where they were found.
+        const shown = new Set(sorted.map((m) => m.public_key));
+        const elsewhere = heldPeople.filter((m) => m.public_key !== identity?.publicKey && !shown.has(m.public_key) && (shown.add(m.public_key), true));
+        return [...sorted, ...elsewhere];
+    }, [allMembers, searchQuery, friendPubkeys, nodeResults, heldPeople, identity?.publicKey]);
 
     // ── Handlers ────────────────────────────────────────────────────────────
-    const handleSelectMember = useCallback(async (pubkey: string) => {
+    const handleSelectMember = useCallback(async (pubkey: string, held?: HeldPerson) => {
         if (!identity?.publicKey || creating) return;
         setCreating(pubkey);
         try {
+            // Message's one rule (slice S5 part 2, utils/message-anyone.ts): an existing chat with them wins (here, in place in
+            // a held community, or across), else the community shared with them: the one in use, else where they were found.
+            // On a guest's look, a direct chat the member already has there opens; a new one is not theirs to start.
+            const heldList = await heldCommunityList().catch(() => [] as Array<{ url: string; name: string }>);
+            const heldUrls = heldList.map((h) => h.url);
+            const anchor = await AsyncStorage.getItem('beanpool_anchor_url');
+            const where = held?.community ?? anchor;
+            // Someone blocked on this phone's own list (Marty 22 Nov, the S7 rule) is refused on every path, an existing chat
+            // included (#3354 review); lists that can't be read open nothing (`nothing`), and neither falls through to a chat here.
+            // Found in that community's own copy, so named by the address the phone reaches it at (utils/community-homes.ts).
+            const path: MessagePath = where
+                ? await messagePathOnPhone(identity.publicKey, [{ community: where, key: pubkey, name: held?.callsign ?? null }], heldUrls).catch(() => ({ open: 'nothing' as const }))
+                : { open: 'nothing' };
+            if (path.open === 'blocked') throw new Error(t('You have blocked this user. Messaging is disabled.'));
+            if (path.open === 'switch' || (path.open === 'nothing' && where)) throw new Error(t('Please try again.'));
+            const nameOf = (c: string) => heldList.find((h) => sameCommunity(h.url, c))?.name ?? held?.communityName ?? '';
+            if (path.open === 'existing') {
+                router.replace(existingChatRoute(path.chat, anchor, nameOf) as any);
+                return;
+            }
+            if (path.open === 'shared' && !(anchor && sameCommunity(path.community, anchor))) {
+                const conv = await startChatInPlace(identity.publicKey, path.key, path.community);
+                router.replace({ pathname: '/chat/[id]', params: { id: conv.id, community: conv.community, communityName: nameOf(path.community) } });
+                return;
+            }
+            if (path.open === 'across') {
+                const opened = await openAcrossChat(path);
+                if ('chatId' in opened) { router.replace(`/outside-chat/${opened.chatId}`); return; }
+                if ('refused' in opened) throw new Error(opened.refused === 'uncertain' ? t('Please try again.') : acrossRefusedWords(opened.refused));
+            }
             const fromNode = nodeResults.find(m => m.public_key === pubkey);
             if (fromNode) await keepCards([fromNode]);
             const apiConv = await createConversationApi('dm', [identity.publicKey, pubkey], identity.publicKey);
@@ -266,8 +350,10 @@ export default function NewMessageScreen() {
             // Said, as Profile and People say it: the node's words when it refused (a paused account opens no new
             // conversation, 403 `paused`), db.ts's own sentence in the member's language when it gave none, else that
             // the phone isn't connected. Never a tap that does nothing.
+            // A held result whose copy can't be opened in place just now (a move or a delete under way: db.ts isNoCopyInPlace)
+            // asks for another try, never db.ts's own "switched community" sentence (#3354 review, noted).
             const isOffline = !e?.message || /off-grid|network|fetch failed|failed to fetch|offline|timeout|abort/i.test(e.message);
-            Alert.alert(t('Error'), isOffline ? t('Connect to your community to start a chat.') : signedRequestWords(e.message));
+            Alert.alert(t('Error'), isNoCopyInPlace(e) ? t('Please try again.') : isOffline ? t('Connect to your community to start a chat.') : signedRequestWords(e.message));
         }
     }, [identity?.publicKey, creating, nodeResults]);
 
@@ -289,7 +375,7 @@ export default function NewMessageScreen() {
             <Pressable
                 accessibilityRole="button"
                 style={[styles.memberCard, isCreating && styles.memberCardActive]}
-                onPress={() => handleSelectMember(item.public_key)}
+                onPress={() => handleSelectMember(item.public_key, item.community ? item : undefined)}
                 disabled={!!creating}
             >
                 <View style={styles.memberAvatarWrap}>
@@ -307,7 +393,7 @@ export default function NewMessageScreen() {
                         {isFriend && <Text style={styles.friendLabel} numberOfLines={1}>{t('Friend')}</Text>}
                     </View>
                     <Text style={styles.memberMeta} numberOfLines={1}>
-                        {joinedWords(item.joined_at)}
+                        {item.communityName ?? joinedWords(item.joined_at)}
                     </Text>
                 </View>
 
@@ -345,6 +431,12 @@ export default function NewMessageScreen() {
     // ── Header component (Recents + Directory label) ────────────────────────
     const ListHeader = useMemo(() => (
         <>
+            {/* The member's private contacts (DESIGN-private-contacts-fable.md §3.1): the first row, as the web's New Message. */}
+            <Pressable accessibilityRole="button" testID="new-message-contacts" style={styles.contactsRow} onPress={() => router.push(hasContacts ? '/contacts' : '/contacts?start=import')}>
+                <Text style={styles.contactsRowText}>{hasContacts ? t('👥 Your contacts') : t('👥 Import contacts')}</Text>
+                <MaterialCommunityIcons name="chevron-right" size={22} color={colors.text.muted} />
+            </Pressable>
+            <Text style={styles.contactsRowNote}>{t('Chats between two people are end-to-end encrypted.')}</Text>
             {/* Recents */}
             {showRecents && (
                 <View style={styles.recentsSection}>
@@ -370,14 +462,15 @@ export default function NewMessageScreen() {
                 </Text>
             </View>
         </>
-    ), [showRecents, recents, searchQuery, filteredMembers.length, renderRecentCard, membersOnDemand]);
+    ), [showRecents, recents, searchQuery, filteredMembers.length, renderRecentCard, membersOnDemand, styles, colors, hasContacts]);
 
     // ── Main Return ─────────────────────────────────────────────────────────
     return (
-        <SafeAreaView style={styles.safeArea}>
+        <SafeAreaView style={styles.safeArea} onLayout={screenKeyboard.onScreenLayout}>
             <KeyboardAvoidingView
                 style={styles.container}
                 behavior="padding"
+                keyboardVerticalOffset={screenKeyboard.keyboardVerticalOffset}
             >
                 {/* Header Bar */}
                 <View style={styles.header}>
@@ -410,6 +503,14 @@ export default function NewMessageScreen() {
                         </Pressable>
                     )}
                 </View>
+
+                {outsideOn && (
+                    <Pressable style={styles.outsideRow} onPress={() => router.push('/address-card?mode=scan')} accessibilityRole="button" testID="new-message-outside">
+                        <MaterialCommunityIcons name="card-account-details-outline" size={22} color={colors.accent.primary} />
+                        <Text style={styles.outsideRowText}>{t('Someone in another community')}</Text>
+                        <MaterialCommunityIcons name="chevron-right" size={22} color={colors.text.muted} />
+                    </Pressable>
+                )}
 
                 {/* Body */}
                 {loading ? (

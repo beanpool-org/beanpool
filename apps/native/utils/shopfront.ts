@@ -14,8 +14,9 @@
  * No answer is null, never an empty shop: a page says it couldn't read rather than showing nothing for sale.
  */
 import AsyncStorage from '@react-native-async-storage/async-storage';
-import { SHOP_FEATURED_MAX, formatCount, formatDate, formatNumber, isShopCategory, t, tn, tierIndexForName, TIER_LEVELS, type ShopCategory, type TierName } from '@beanpool/core';
+import { SHOP_FEATURED_MAX, formatCount, formatDate, formatHundredths, freePriceWords, isHundredths, isPriceUnit, isShopCategory, t, tn, tierIndexForName, TIER_LEVELS, type ShopCategory, type TierName } from '@beanpool/core';
 import { signedGet } from './db';
+import { photoOnCommunity } from './photo-address';
 import { readShop, type MyShop } from './shop';
 import { TIER_WORDS } from './trust-tier';
 
@@ -27,7 +28,8 @@ export interface ShopfrontListing {
     type: 'offer' | 'need';
     title: string;
     category: string | null;
-    credits: number;
+    /** Its price, whole hundredths of a Bean (the node's `price_c`), or null when the node sent no such figure ("—"). */
+    price_c: number | null;
     /** 'fixed' for a total, else by the hour, day, week or month. */
     priceType: string;
     status: string;
@@ -42,7 +44,7 @@ export interface ShopfrontListing {
 }
 
 const LIVE = new Set(['active', 'pending']);
-const BY_TIME = new Set(['hourly', 'daily', 'weekly', 'monthly']);
+const BY_TIME = new Set(['hourly', 'daily', 'weekly', 'monthly', 'yearly']);
 const text = (v: unknown): string | null => (typeof v === 'string' && v.trim() ? v : null);
 
 /** A listing as the node sends it, its photo made a URL on `anchor`; null for an event, a poll or anything else. */
@@ -51,14 +53,13 @@ export function readShopfrontListing(raw: unknown, anchor: string): ShopfrontLis
     const p = raw as Record<string, unknown>;
     if (typeof p.id !== 'string' || !p.id || (p.type !== 'offer' && p.type !== 'need')) return null;
     const first = Array.isArray(p.photos) ? p.photos[0] : null;
-    const photo = typeof first === 'string' && first.trim() ? (first.startsWith('/') ? `${anchor}${first}` : first) : null;
-    const credits = typeof p.credits === 'number' && Number.isFinite(p.credits) ? p.credits : 0;
+    const photo = typeof first === 'string' && first.trim() ? photoOnCommunity(anchor, first) : null;
     return {
         id: p.id,
         type: p.type,
         title: typeof p.title === 'string' ? p.title : '',
         category: text(p.category),
-        credits,
+        price_c: isHundredths(p.price_c) && p.price_c >= 0 ? p.price_c : null,
         priceType: typeof p.priceType === 'string' ? p.priceType : 'fixed',
         status: typeof p.status === 'string' ? p.status : 'active',
         lendable: p.lendable === true,
@@ -118,16 +119,36 @@ export function shopSectionsOf(listings: readonly ShopfrontListing[]): ShopSecti
         .map((id) => ({ id, title: sectionTitle(id, groups[id].length), listings: groups[id] }));
 }
 
+/** How many Beans a price in whole hundredths is, for the plural form its words take (1 Bean, 2.50 Beans); 0 for no figure. */
+function beansCount(price_c: unknown): number {
+    return typeof price_c === 'number' && Number.isFinite(price_c) ? price_c / 100 : 0;
+}
+
 /** Its price in words, or null where the community shows no Beans (the worldwide one). */
 export function listingPriceLine(l: ShopfrontListing, showsBeans: boolean): string | null {
     if (!showsBeans) return null;
-    const amount = formatNumber(l.credits);
-    if (l.priceType === 'hourly') return t('{amount} 🫘 an hour', { amount });
-    if (l.priceType === 'daily') return t('{amount} 🫘 a day', { amount });
-    if (l.priceType === 'weekly') return t('{amount} 🫘 a week', { amount });
-    if (l.priceType === 'monthly') return t('{amount} 🫘 a month', { amount });
-    if (l.credits === 0) return t('Free', undefined, 'a listing with no price');
-    return t('{amount} 🫘', { amount });
+    // Priced at 0 it is Free whatever its unit (core listing-price.ts): "Free", never "0 🫘 an hour".
+    const free = freePriceWords(l.price_c, l.type);
+    if (free) return free;
+    // Whole hundredths in the member's numbers (formatHundredths: "12.50"); "—" for no figure, never a number made up.
+    const amount = formatHundredths(l.price_c);
+    if (!isPriceUnit(l.priceType)) return t('{amount} 🫘', { amount });
+    switch (l.priceType) {
+        case 'hourly': return t('{amount} 🫘 an hour', { amount });
+        case 'daily': return t('{amount} 🫘 a day', { amount });
+        case 'weekly': return t('{amount} 🫘 a week', { amount });
+        case 'monthly': return t('{amount} 🫘 a month', { amount });
+        // Beans as a word, counted (tn), so a language with more plural forms inflects it (core beansPriceWords' keys).
+        case 'yearly': return tn(beansCount(l.price_c), '{n} Beans a year', '{n} Beans a year', { n: amount });
+        case 'per_kg': return tn(beansCount(l.price_c), '{n} Beans a kilo', '{n} Beans a kilo', { n: amount });
+        case 'fixed':
+        case 'each':
+            return t('{amount} 🫘', { amount });
+        default: {
+            const _exhaustive: never = l.priceType;
+            return _exhaustive;
+        }
+    }
 }
 
 /** What one of its listings is doing now, when it is not simply on the board. */
@@ -209,9 +230,9 @@ export function sinceLine(since: unknown): string | null {
     return t('since {date}', { date: formatDate(d, 'month-year') }, 'how long a shop or enterprise has been here');
 }
 
-/** The money in one line (round 3 §0 row 9): its balance and its credit line. */
-export function moneyLine(balance: number, creditLine: number): string {
-    return t('{balance} 🫘 · credit line {credit} 🫘', { balance: formatNumber(balance), credit: formatNumber(creditLine) });
+/** The money in one line (round 3 §0 row 9): its balance and its credit line, both whole hundredths of a Bean. */
+export function moneyLine(balance_c: number, creditLine_c: number): string {
+    return t('{balance} 🫘 · credit line {credit} 🫘', { balance: formatHundredths(balance_c), credit: formatHundredths(creditLine_c) });
 }
 
 /**
@@ -287,11 +308,12 @@ export async function readShopPage(id: string): Promise<ShopPageRead> {
 
 async function readListings(path: string): Promise<ShopfrontListing[] | null> {
     try {
-        const res = await signedGet(path);
+        // The community asked, taken with the ask: the listings' photos are paths on it, wherever the phone is once it answers.
+        const anchor = (await AsyncStorage.getItem('beanpool_anchor_url')) ?? '';
+        const res = await signedGet(path, { anchorUrl: anchor });
         if (!res.ok) return null;
         const json = await res.json().catch(() => null);
         if (!Array.isArray(json)) return null;
-        const anchor = (await AsyncStorage.getItem('beanpool_anchor_url')) ?? '';
         return json.map((row) => readShopfrontListing(row, anchor)).filter((l): l is ShopfrontListing => !!l);
     } catch {
         return null;

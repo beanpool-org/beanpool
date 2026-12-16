@@ -3,19 +3,31 @@ import { render, screen, fireEvent, act, waitFor, cleanup } from '@testing-libra
 import { describe, it, expect, vi, beforeEach } from 'vitest';
 import { PeopleSafetySection } from './PeopleSafetySection';
 import type { NodeProfile } from '../../lib/profiles';
-import { setKeySessionCsrfToken, setTfaSessionToken } from '../../lib/node-client';
+import { setKeySessionCsrfToken } from '../../lib/node-client';
 
+// The everyday rules card reads the community's shape on mount (its own tests: EverydayRuleRows.test.tsx); this file counts other calls.
+vi.mock('./EverydayRuleRows', () => ({ EverydayRuleRows: () => null }));
 // The AI assistants' suggestions card lists from the node on mount (its own tests: AgentSuggestionsPanel.test.tsx); these
 // tests count the moderation calls alone.
 vi.mock('./AgentSuggestionsPanel', () => ({ AgentSuggestionsPanel: () => null }));
+// So does "Taken down by assistants" (its own tests: AssistantTakedownsPanel.test.tsx).
+vi.mock('./AssistantTakedownsPanel', () => ({ AssistantTakedownsPanel: () => null }));
+// So does "Tags members typed" (its own tests: FreeTagsPanel.test.tsx), which reads its list on its own.
+vi.mock('./FreeTagsPanel', () => ({ FreeTagsPanel: () => null }));
+// So does the posts screen, which reads the takedown record on mount for an owner or admin (its own tests: PostModerationPanel.test.tsx and
+// PostModerationPanel.types.test.tsx); here it only shows who it was told is looking.
+vi.mock('./PostModerationPanel', () => ({
+    PostModerationPanel: (props: { viewer?: unknown }) => <div data-testid="post-moderation-panel" data-viewer={JSON.stringify(props.viewer ?? null)} />,
+}));
 // So does the card of who reports stopped from sending message requests (its own tests: RequestLimitsCard.test.tsx).
 vi.mock('./RequestLimitsCard', () => ({ RequestLimitsCard: () => <div data-testid="request-limits-card" /> }));
 
+const TOKEN = 'bp_' + 'a'.repeat(12) + '_' + 'b'.repeat(64);
 const mockProfile: NodeProfile = {
     id: 'test-node',
     name: 'Test Node',
     url: 'https://test-node.local',
-    adminPassword: 'admin-password',
+    automationToken: TOKEN,
 };
 
 const realServerReports: any[] = [
@@ -38,7 +50,6 @@ const mockMembers: any[] = [
         callsign: 'alice',
         tier: 'Elder',
         standing: 'Elder',
-        canVouch: true,
         nodeRole: 'owner',
     },
     {
@@ -46,7 +57,6 @@ const mockMembers: any[] = [
         callsign: 'bob',
         tier: 'Resident',
         standing: 'Resident',
-        canVouch: false,
         nodeRole: null,
     },
 ];
@@ -70,7 +80,6 @@ describe('PeopleSafetySection Component', () => {
                     onFreezeUser={vi.fn()}
                     onPruneUser={vi.fn()}
                     onUpdateTier={vi.fn()}
-                    onToggleVoucher={vi.fn()}
                     onToggleOperator={vi.fn()}
                     onGrantNodeRole={vi.fn()}
                     onRevokeNodeRole={vi.fn()}
@@ -101,7 +110,6 @@ describe('PeopleSafetySection Component', () => {
                     onFreezeUser={vi.fn()}
                     onPruneUser={vi.fn()}
                     onUpdateTier={vi.fn()}
-                    onToggleVoucher={vi.fn()}
                     onToggleOperator={vi.fn()}
                     onGrantNodeRole={vi.fn()}
                     onRevokeNodeRole={vi.fn()}
@@ -144,7 +152,6 @@ describe('PeopleSafetySection Component', () => {
                     onFreezeUser={vi.fn()}
                     onPruneUser={vi.fn()}
                     onUpdateTier={vi.fn()}
-                    onToggleVoucher={vi.fn()}
                     onToggleOperator={vi.fn()}
                     onGrantNodeRole={vi.fn()}
                     onRevokeNodeRole={vi.fn()}
@@ -172,7 +179,6 @@ describe('PeopleSafetySection Component', () => {
                 onFreezeUser={vi.fn()}
                 onPruneUser={vi.fn()}
                 onUpdateTier={vi.fn()}
-                onToggleVoucher={vi.fn()}
                 onToggleOperator={vi.fn()}
                 initialSubTab="moderation"
             />
@@ -216,6 +222,21 @@ describe('PeopleSafetySection Component', () => {
         expect(JSON.parse(init.body)).toMatchObject({ removePulseItem: true });
         expect(init.body).not.toContain('suspendUser');
         expect(onRefresh).toHaveBeenCalled();
+        vi.unstubAllGlobals();
+    });
+
+    it('draws a forum post\'s Restore exactly when the node says this person may restore it (#3239 round 3)', async () => {
+        vi.stubGlobal('fetch', vi.fn().mockResolvedValue({ ok: true, json: async () => ({ success: true }) }));
+        // The node decides who may restore once (server: routes/admin.ts restoreAnswer, its table in test-mcp-takedown.ts); the card follows it.
+        const forumReport = (id: string, restorable: boolean | undefined, onHold: boolean) => ({
+            id, targetPubkey: mockMembers[1].publicKey, reason: 'Spam', status: 'pending', targetForumPostId: `fp-${id}`, postOnHold: onHold,
+            ...(restorable === undefined ? {} : { restorable }),
+            forumPost: { id: `fp-${id}`, topicId: `t-${id}`, topicTitle: `Topic ${id}`, number: 1, words: 'Words', writerName: 'oscar', hidden: true, removed: false, onHold },
+        });
+        renderModeration([forumReport('held-owner', true, true), forumReport('held-refused', false, true), forumReport('hidden', true, false), forumReport('no-answer', undefined, false)]);
+        expect(screen.getAllByTestId('reported-forum-post')).toHaveLength(4);
+        expect(screen.getAllByRole('button', { name: 'Restore' })).toHaveLength(2);
+        expect(screen.getAllByRole('button', { name: /Remove forum post/ })).toHaveLength(4);
         vi.unstubAllGlobals();
     });
 
@@ -325,7 +346,8 @@ describe('PeopleSafetySection Component', () => {
         expect(asked).toHaveLength(1);
         expect(asked[0]).toMatch(/\/api\/local\/admin\/reports\/rep_msg\/message$/);
         const [, init] = fetchMock.mock.calls.find(([u]) => String(u).includes('/message')) as unknown as [string, RequestInit];
-        expect((init.headers as Record<string, string>)['X-Admin-Password']).toBe('admin-password');
+        expect((init.headers as Record<string, string>).Authorization).toBe(`Bearer ${TOKEN}`);
+        expect((init.headers as Record<string, string>)['X-Admin-Password']).toBeUndefined();
         vi.unstubAllGlobals();
     });
 
@@ -440,6 +462,19 @@ describe('PeopleSafetySection Component', () => {
         expect(await screen.findByTestId('request-limits-card')).toBeInTheDocument();
     });
 
+    // MCP-MODERATION S4: the posts screen draws "taken down by an assistant" only for a session that may read that record, so the
+    // section must tell it who is looking, exactly as it tells the cards beside it.
+    it('tells the posts screen who is looking: a token, or the signed-in key and its role', () => {
+        vi.stubGlobal('fetch', vi.fn().mockResolvedValue({ ok: true, json: async () => ({ success: true }) }));
+        renderModeration([]);
+        expect(JSON.parse(screen.getByTestId('post-moderation-panel').getAttribute('data-viewer') ?? 'null')).toEqual({ kind: 'token' });
+        cleanup();
+        const viewer = { kind: 'key' as const, memberPubkey: 'm'.repeat(64), role: 'moderator' as const };
+        renderModeration([], vi.fn(), { rolesViewer: viewer });
+        expect(JSON.parse(screen.getByTestId('post-moderation-panel').getAttribute('data-viewer') ?? 'null')).toEqual(viewer);
+        vi.unstubAllGlobals();
+    });
+
     it('sub-tab count badge counts OPEN reports only and falls as handled', async () => {
         vi.useFakeTimers();
         const fetchMock = vi.fn().mockResolvedValue({ ok: true, json: async () => ({ success: true }) });
@@ -481,7 +516,6 @@ describe('PeopleSafetySection Component', () => {
                 onFreezeUser,
                 onPruneUser: vi.fn(),
                 onUpdateTier: vi.fn(),
-                onToggleVoucher: vi.fn(),
                 onToggleOperator: vi.fn(),
                 initialSubTab: 'moderation' as const,
             };
@@ -568,7 +602,6 @@ describe('PeopleSafetySection Component', () => {
                         onFreezeUser={onFreezeUser}
                         onPruneUser={vi.fn()}
                         onUpdateTier={vi.fn()}
-                        onToggleVoucher={vi.fn()}
                         onToggleOperator={vi.fn()}
                         initialSubTab="moderation"
                     />
@@ -610,7 +643,6 @@ describe('PeopleSafetySection Component', () => {
                         onFreezeUser={onFreezeUser}
                         onPruneUser={vi.fn()}
                         onUpdateTier={vi.fn()}
-                        onToggleVoucher={vi.fn()}
                         onToggleOperator={vi.fn()}
                         initialSubTab="moderation"
                     />
@@ -679,7 +711,7 @@ describe('People & Safety: Onboarding Funnel', () => {
         id: 'local-node',
         name: 'Local Sovereign Node',
         url: window.location.origin,
-        adminPassword: 'break-glass-pass',
+        automationToken: TOKEN,
         isPrimary: true,
     };
 
@@ -702,7 +734,6 @@ describe('People & Safety: Onboarding Funnel', () => {
             onFreezeUser={vi.fn()}
             onPruneUser={vi.fn()}
             onUpdateTier={vi.fn()}
-            onToggleVoucher={vi.fn()}
             onToggleOperator={vi.fn()}
         />
     );
@@ -713,7 +744,6 @@ describe('People & Safety: Onboarding Funnel', () => {
     beforeEach(() => {
         vi.clearAllMocks();
         setKeySessionCsrfToken(null);
-        setTfaSessionToken('local-node', undefined);
     });
 
     it('offers the funnel as a sub-tab, right after Invites & QR', async () => {
@@ -724,8 +754,7 @@ describe('People & Safety: Onboarding Funnel', () => {
         expect(screen.getByRole('button', { name: /^Onboarding Funnel$/ })).toBeInTheDocument();
     });
 
-    it('reads the funnel with the break-glass password sign-in, through the shared admin headers', async () => {
-        setTfaSessionToken('local-node', 'tfa-abc');
+    it('reads the funnel with an automation token, through the shared admin headers', async () => {
         const fetchMock = vi.fn().mockResolvedValue({ ok: true, status: 200, json: async () => FUNNEL });
         vi.stubGlobal('fetch', fetchMock);
 
@@ -736,8 +765,10 @@ describe('People & Safety: Onboarding Funnel', () => {
         const [url, init] = funnelCalls(fetchMock)[0];
         // Same origin as the page, so no /proxy/ hop -- exactly what the members directory and invites do.
         expect(String(url)).toBe(`${window.location.origin}/api/local/admin/onboarding-funnel?days=30`);
-        expect(init.headers['X-Admin-Password']).toBe('break-glass-pass');
-        expect(init.headers['X-Admin-2FA-Session']).toBe('tfa-abc');
+        expect(init.headers.Authorization).toBe(`Bearer ${TOKEN}`);
+        // The token is the only credential it carries: no password, no 2FA session.
+        expect(init.headers['X-Admin-Password']).toBeUndefined();
+        expect(init.headers['X-Admin-2FA-Session']).toBeUndefined();
         expect(init.headers['X-CSRF-Token']).toBeUndefined();
 
         await waitFor(() => expect(screen.getByText('Entered an invite code')).toBeInTheDocument());
@@ -745,19 +776,20 @@ describe('People & Safety: Onboarding Funnel', () => {
         expect(screen.getByText('Code had expired')).toBeInTheDocument();
     });
 
-    it('reads the funnel under a key sign-in: no password, the session cookie and its CSRF token instead', async () => {
+    it('reads the funnel under a key sign-in: no token, the session cookie and its CSRF token instead', async () => {
         setKeySessionCsrfToken('csrf-from-key-session');
         const fetchMock = vi.fn().mockResolvedValue({ ok: true, status: 200, json: async () => FUNNEL });
         vi.stubGlobal('fetch', fetchMock);
 
-        // An owner or admin signed in from the app: App.tsx leaves adminPassword undefined, and the httpOnly
+        // An owner or admin signed in from the app: App.tsx leaves credential undefined, and the httpOnly
         // admin_session cookie authenticates the request by itself.
-        await act(async () => { renderPeople({ ...singleNode, adminPassword: undefined }); });
+        await act(async () => { renderPeople({ ...singleNode, automationToken: undefined }); });
         await act(async () => { fireEvent.click(screen.getByRole('button', { name: /^Onboarding Funnel$/ })); });
 
         await waitFor(() => expect(funnelCalls(fetchMock).length).toBe(1));
         const [url, init] = funnelCalls(fetchMock)[0];
         expect(String(url)).toBe(`${window.location.origin}/api/local/admin/onboarding-funnel?days=30`);
+        expect(init.headers.Authorization).toBeUndefined();
         expect(init.headers['X-Admin-Password']).toBeUndefined();
         expect(init.headers['X-CSRF-Token']).toBe('csrf-from-key-session');
 

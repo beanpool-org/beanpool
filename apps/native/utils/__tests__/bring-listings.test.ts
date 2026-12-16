@@ -42,7 +42,7 @@ const PHOTO = 'data:image/jpeg;base64,/9j/AAAA';
 const photoUrl = (id: string, n: number) => `/api/marketplace/posts/${id}/photos/${n}?v=1`;
 function listing(id: string, over: Partial<OwnListing> = {}): OwnListing {
     return {
-        id, type: 'offer', category: 'food', title: `Listing ${id}`, description: `About ${id}`, credits: 0, priceType: 'fixed',
+        id, type: 'offer', category: 'food', title: `Listing ${id}`, description: `About ${id}`, price_c: 0, priceType: 'fixed',
         authorPublicKey: ME, createdAt: '2026-10-01T00:00:00.000Z', active: true, status: 'active', lat: -28.5, lng: 153.5,
         photos: [photoUrl(id, 0)], audienceScope: 'public', ...over,
     };
@@ -251,7 +251,7 @@ describe('what a run sends', () => {
         const result = await runBring(OFFER, { bring: [post], gone: [] }, identity, undefined, deps);
         expect(result).toEqual({ brought: 1, lines: [], kept: false, held: false });
         expect(posted).toEqual([{
-            id: broughtId('a', LOCAL), type: 'offer', category: 'food', title: 'Tomato seedlings', description: 'Six trays', credits: 0, priceType: 'fixed',
+            id: broughtId('a', LOCAL), type: 'offer', category: 'food', title: 'Tomato seedlings', description: 'Six trays', price_c: 0, priceType: 'fixed',
             authorPublicKey: ME, lat: -28.5, lng: 153.5, photos: [PHOTO, PHOTO], repeatable: true, cashAlsoNeeded: true,
         }]);
         expect(vi.mocked(deps.post).mock.calls[0].slice(0, 2)).toEqual([LOCAL, '/api/marketplace/posts']);
@@ -375,8 +375,9 @@ describe('a photo that fails to fetch', () => {
         beforeEach(() => { offered = false; });
         const offerFirst = (body: any) => {
             if (body.type === 'offer') offered = true;
+            // The Need door's refusal since D1 (engine/credit-unlock.ts assertNeedAllowed): the sentence alone, its code beside it.
             return body.type === 'need' && !offered
-                ? answer(400, { error: 'CONTRIBUTION_REQUIRED: list at least one Offer before you can post Needs or accept Offers.' })
+                ? answer(400, { error: 'Share one thing you could offer first. Then ask for anything.', code: 'OFFER_FIRST' })
                 : answer(200, { success: true });
         };
         const need = listing('n', { type: 'need', title: 'A ladder' });
@@ -480,10 +481,16 @@ describe('what the new community answers', () => {
 });
 
 describe('a Need on a community that wants an Offer first', () => {
-    const REFUSAL = 'CONTRIBUTION_REQUIRED: list at least one Offer before you can post Needs or accept Offers.';
+    // The Need door's refusal since D1 (engine/credit-unlock.ts assertNeedAllowed; DESIGN-credit-unlock-offer-fable.md §2.11):
+    // the sentence alone, in the member's language, with its code beside it: OFFER_FIRST with no gift, GIFT_WAITING with one.
+    const REFUSAL = { error: 'Share one thing you could offer first. Then ask for anything.', code: 'OFFER_FIRST' };
+    const GIFT_REFUSAL = {
+        error: "Your 100 Beans from Marty are waiting. Share one thing you could offer, and they're yours to use.", code: 'GIFT_WAITING',
+        gift: { held_c: 10_000, open: false, from: [{ pubkey: 'ab'.repeat(32), name: 'Marty' }], community: false },
+    };
     const SENTENCE = '{name} takes a Need once you have listed an Offer there. List one, and you will be asked again.';
     const SAID = SENTENCE.replace('{name}', 'Mullumbimby');
-    const refuses = () => answer(400, { error: REFUSAL });
+    const refuses = () => answer(400, REFUSAL);
     const needs = [listing('n1', { type: 'need', title: 'A ladder' }), listing('n2', { type: 'need', title: 'A spade' })];
 
     it('says so once, in the member\'s words: the rest would hear the same', async () => {
@@ -492,6 +499,19 @@ describe('a Need on a community that wants an Offer first', () => {
         expect(deps.post).toHaveBeenCalledTimes(1);
         expect(result).toEqual({ brought: 0, lines: [{ kind: 'needs-offer' }], kept: false, held: true });
         expect(bringLineWords(result.lines[0], 'Mullumbimby')).toBe(SAID);
+    });
+
+    it('credit someone gave them waiting (GIFT_WAITING) is the same wait: it is read by its code, never by its sentence', async () => {
+        const gifted = fakes([], [], () => answer(400, GIFT_REFUSAL));
+        expect(await runBring(OFFER, { bring: needs, gone: [] }, identity, undefined, gifted.deps))
+            .toEqual({ brought: 0, lines: [{ kind: 'needs-offer' }], kept: false, held: true });
+        // The same sentence with no code is the node's words for that one Need: the run goes on to the next.
+        const bare = fakes([], [], () => answer(400, { error: REFUSAL.error }));
+        const result = await runBring(OFFER, { bring: needs, gone: [] }, identity, undefined, bare.deps);
+        expect(bare.deps.post).toHaveBeenCalledTimes(2);
+        expect(result.lines).toEqual([
+            { kind: 'refused', title: 'A ladder', reason: REFUSAL.error }, { kind: 'refused', title: 'A spade', reason: REFUSAL.error },
+        ]);
     });
 
     it('is in every language the phone ships: the node\'s own sentence has no translation', () => {

@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Створити спільноту — BeanPool</title>
-    <meta name="description" content="Кожна спільнота працює на власному вузлі: невеликому сервері, що містить список учасників, публікації та реєстр цієї спільноти. Ним керує хтось із місцевих. Якщо у вашому місті чи районі такого ще немає, ним можете стати ви.">
+    <meta name="description" content="Створіть спільноту BeanPool на вільному комп'ютері вдома або на невеликому орендованому сервері: що для цього потрібно, як вибрати адресу та єдиний блок, який треба вставити для встановлення.">
     <link rel="icon" type="image/png" href="../favicon.png">
     <link rel="stylesheet" href="../fonts/fonts.css">
     <link rel="stylesheet" href="../style.css?v=2.9">
@@ -19,6 +19,7 @@
         /* The button keeps its own colours: .legal-content a would write its words amber on the amber fill */
         .start-community a.btn-primary, .start-community a.btn-primary:hover { color: var(--on-accent); min-height: 48px; text-decoration: none; text-align: center; }
     </style>
+    <link rel="canonical" href="https://beanpool.org/uk/start">
     <link rel="alternate" hreflang="en" href="https://beanpool.org/start">
     <link rel="alternate" hreflang="es" href="https://beanpool.org/es/start">
     <link rel="alternate" hreflang="pt" href="https://beanpool.org/pt/start">
@@ -45,6 +46,17 @@
     <link rel="alternate" hreflang="ja" href="https://beanpool.org/ja/start">
     <link rel="alternate" hreflang="ko" href="https://beanpool.org/ko/start">
     <link rel="alternate" hreflang="x-default" href="https://beanpool.org/start">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="BeanPool">
+    <meta property="og:title" content="Створити спільноту — BeanPool">
+    <meta property="og:description" content="Створіть спільноту BeanPool на вільному комп'ютері вдома або на невеликому орендованому сервері: що для цього потрібно, як вибрати адресу та єдиний блок, який треба вставити для встановлення.">
+    <meta property="og:url" content="https://beanpool.org/uk/start">
+    <meta property="og:image" content="https://beanpool.org/og-image.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="The BeanPool bean logo beside the words BeanPool and Exchange for Communities, Not Commercial Banks">
+    <meta property="og:locale" content="uk_UA">
+    <meta name="twitter:card" content="summary_large_image">
 </head>
 <body>
     <!-- Navigation Bar -->
@@ -150,6 +162,7 @@
     </nav>
 
         <main class="legal-content start-community">
+    <div class="website-machine-banner"><p>Машинний переклад. <a href="../start.html">Читати оригінал англійською →</a></p></div>
         <h1>Створити спільноту</h1>
         <p class="lede">Кожна спільнота працює на власному вузлі: невеликому сервері, що містить список учасників, публікації та реєстр цієї спільноти. Ним керує хтось із місцевих. Якщо у вашому місті чи районі такого ще немає, ним можете стати ви.</p>
 
@@ -219,10 +232,14 @@ docker compose exec beanpool-node beanpool claim</code>
             </div>
         </div>
 
+        <h3 class="run-node-sub" id="hostinger">Або на орендованому сервері: в один клік</h3>
+        <p>Hostinger може налаштувати сервер за вас. Кнопка відкриває сторінку Docker-хостингу Hostinger, де BeanPool уже вибрано: виберіть тариф, створіть обліковий запис і оплатіть. Найнижча ціна — лише за оплати за два роки наперед. Коли сервер запрацює, відкрийте його термінал у панелі Hostinger і виконайте цю команду, підставивши IP-адресу сервера замість адреси з прикладу: <code>docker exec -it beanpool-node beanpool claim --ip 203.0.113.7</code></p>
+        <p class="run-node-host"><a href="https://www.hostinger.com/docker-hosting?compose_url=https://raw.githubusercontent.com/beanpool-org/beanpool/main/install/docker-compose.yml" class="btn btn-primary" target="_blank" rel="noopener">Розгорнути на Hostinger</a></p>
+
         <h3 class="run-node-sub">Останній рядок: beanpool claim</h3>
         <ol class="run-node-steps">
-            <li><strong>Код і QR.</strong> Відобразиться одноразовий код підтвердження прав і QR-код. Відскануйте QR-код камерою телефону або відкрийте BeanPool, введіть адресу сервера в розділі <strong>Знайти свою спільноту</strong> й натисніть <strong>Заявити права</strong>. Цей телефон стає власником.</li>
-            <li><strong>Налаштування.</strong> Відкрийте свою адресу (або власну адресу сервера), додавши <strong>/settings</strong>. Майстер початкового налаштування запропонує назвати спільноту, додати другого власника та створить три початкові запрошення. Вкажіть своє місце на карті в розділі Node Identity, щоб люди поблизу могли вас знайти.</li>
+            <li><strong>Код і QR.</strong> Відобразяться одноразовий код підтвердження прав, QR-код і пронумеровані наступні кроки. Спершу на телефон, який стане власником спільноти, встановіть BeanPool з <a href="https://play.google.com/store/apps/details?id=org.beanpool.pillar&amp;hl=uk" target="_blank" rel="noopener">Google Play</a> або <a href="https://apps.apple.com/au/app/bean-pool/id6761870086" target="_blank" rel="noopener">App Store</a>. Потім відскануйте QR-код камерою телефону або відкрийте BeanPool, натисніть <strong>Інші способи увійти ›</strong> на першому екрані, потім <strong>Прийняти встановлений вами сервер</strong> (якщо на телефоні вже є обліковий запис: торкніться значка боба вгорі, потім <strong>Налаштувати новий сервер спільноти</strong>). Заявити права можна лише в застосунку на телефоні. Це створює ваш обліковий запис BeanPool на цьому телефоні без запрошення й без участі проєкту BeanPool: введіть своє ім'я, натисніть <strong>Заявити права та стати власником</strong> і запишіть 12 слів, які з'являться на екрані. Телефон, на якому вже є обліковий запис, заявляє права з ним. Цей телефон стає власником.</li>
+            <li><strong>Налаштування.</strong> Відкрийте свою адресу (або власну адресу сервера), додавши <strong>/settings</strong>: підтвердьте основні налаштування (Core settings), створіть код відновлення, додайте другого власника й запросіть перших учасників. Доки якийсь із перших трьох кроків не виконано, головна сторінка налаштувань (Home) показує його в розділі <strong>Action Required</strong> (Потрібна дія). Майстер Cold-Start на сторінці Home необов'язковий: його останній крок створює три початкові запрошення, які можна надрукувати. Вкажіть своє місце на карті в розділі Node Identity, щоб люди поблизу могли вас знайти.</li>
         </ol>
         <p class="run-node-note">Якщо у блоці виведено <strong>No claim code after 5 minutes</strong> або команда <code>beanpool claim</code> повідомляє <strong>This community has no claim code waiting</strong>, сервер ще не завершив запуск: команда <code>docker compose logs beanpool-node</code> покаже його стан. Щойно в журналі з'явиться запис про те, що у спільноти ще немає власника і є код підтвердження прав, запустіть останній рядок ще раз. Детальні інструкції наведено в розділі посібника оператора <a href="../guide/operators/first-time-setup.html">перше налаштування</a>.</p>
 

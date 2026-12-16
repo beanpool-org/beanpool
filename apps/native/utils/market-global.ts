@@ -15,8 +15,9 @@
 
 import { beansOn, type NodeFeatures, type NodeProfile } from './node-profile';
 import type { MarketExtraFilter } from './market-filters';
-import { feedSections, type FeedSection } from './feed-sections';
-import { LOCAL_COMMUNITY_LINES, postRulesFor, t, word } from '@beanpool/core';
+import { sectionsOfOrdered, type FeedSection } from './feed-sections';
+import { formatDistance } from './events';
+import { LOCAL_COMMUNITY_LINES, marketOrder, parseHundredths, postRulesFor, t, word } from '@beanpool/core';
 
 /** Whether the Market shows Beans: a price on each card and the "Beans only" filter. */
 export function marketShowsBeans(features: NodeFeatures | null | undefined): boolean {
@@ -73,12 +74,15 @@ export function meetingTips(): { heading: string; tips: string[] } {
  * The map's Offer/Need form (app/(tabs)/map.tsx). With Beans off it has no price section, and the price never holds
  * a post back: whatever the field holds (a draft saved with a price, an offer picked from the Community Pricing
  * Guide), the post goes up at 0 Beans and a total price, which is all the server takes there. With Beans on, or on a
- * node that says nothing, each of these is exactly what the form did before.
+ * node that says nothing, the price is read as every typed amount is: in the member's language, at most two decimals,
+ * and as whole hundredths of a Bean (core parseHundredths; DESIGN-atomic-beans-fable.md M2), never a float.
  */
 
-/** The Beans the post goes up at. */
-export function postFormCredits(field: string, features: NodeFeatures | null | undefined): number {
-    return marketShowsBeans(features) ? Number(field) || 0 : 0;
+/** The price the post goes up at, whole hundredths of a Bean: "12" is 1200, "12.5" is 1250; a field that isn't an amount is 0. */
+export function postFormPrice_c(field: string, features: NodeFeatures | null | undefined): number {
+    if (!marketShowsBeans(features)) return 0;
+    const read = parseHundredths(field);
+    return read.ok ? read.value : 0;
 }
 
 /** Total, per hour, per day...: only where there is a price. */
@@ -91,36 +95,36 @@ export function postFormPriceMissing(field: string, features: NodeFeatures | nul
     return marketShowsBeans(features) && field === '';
 }
 
-/** Tapping Post marks the price field: empty, or not a number. */
+/** Tapping Post marks the price field: empty, or not an amount (core parseHundredths: a negative or a third decimal is none). */
 export function postFormPriceInvalid(field: string, features: NodeFeatures | null | undefined): boolean {
-    return marketShowsBeans(features) && (field.trim() === '' || isNaN(Number(field)));
+    return marketShowsBeans(features) && (field.trim() === '' || !parseHundredths(field).ok);
 }
 
 export interface PostFormState {
     posting: boolean;
-    needBlocked: boolean;
     postType: 'offer' | 'need';
     category: string;
     hasLocation: boolean;
     photoCount: number;
     /** Whether a photo is required (every Offer and Need carries at least one photo). */
     photoRequired?: boolean;
-    credits: string;
+    /** The price box's text as typed (read as whole hundredths by postFormPrice_c). */
+    priceText: string;
     title: string;
     description: string;
 }
 
 /**
  * What a post on the map's form needs first, from the node's Beans switch (@beanpool/core postRulesFor, as the node
- * decides it): every Offer and Need carries at least one photo. Where Beans are off (the global node) a Need waits for no Offer, and
- * no post waits for a profile photo. A node that says nothing yet: the local rules.
+ * decides it): every Offer and Need carries at least one photo. Where Beans are off (the global node) no post waits for a
+ * profile photo. A node that says nothing yet: the local rules. No Need waits on the form for an Offer: the node decides a
+ * Need itself (Marty, 5 Dec 2026, D1), and its refusal is the gift's sheet (app/new-listing.tsx, slice FO3).
  */
 export function postFormRules(
-    features: NodeFeatures | null | undefined, postType: 'offer' | 'need', blockedFromTrading: boolean,
-): { needBlocked: boolean; photoRequired: boolean; profilePhoto: boolean } {
+    features: NodeFeatures | null | undefined, postType: 'offer' | 'need',
+): { photoRequired: boolean; profilePhoto: boolean } {
     const rules = postRulesFor(beansOn(features));
     return {
-        needBlocked: rules.offerFirst && blockedFromTrading && postType === 'need',
         photoRequired: postType !== 'need' || rules.needPhoto,
         profilePhoto: rules.profilePhoto,
     };
@@ -137,17 +141,16 @@ export async function composerNeedsProfilePhoto(
     features: NodeFeatures | null | undefined, readCached: () => Promise<NodeProfile | null>,
 ): Promise<boolean> {
     const known = features ?? (await Promise.resolve().then(readCached).catch(() => null))?.features;
-    return postFormRules(known, 'offer', false).profilePhoto;
+    return postFormRules(known, 'offer').profilePhoto;
 }
 
 /** The submit button's words, in the member's language: the next thing missing, or Post Offer / Post Need. */
 export function postFormSubmitLabel(s: PostFormState, features: NodeFeatures | null | undefined): string {
     return s.posting ? t('Posting...')
-        : s.needBlocked ? t('🟢 List an Offer first to post Needs')
         : (!s.category) ? t('📂 Select a category')
         : (!s.hasLocation) ? t('📍 Set a location')
         : (s.photoRequired !== false && s.photoCount < 1) ? t('📷 Add a photo')
-        : postFormPriceMissing(s.credits, features) ? t('💰 Set a price')
+        : postFormPriceMissing(s.priceText, features) ? t('💰 Set a price')
         : (!s.title.trim() || !s.description.trim()) ? t('✏️ Fill required fields')
         : s.postType === 'offer' ? t('Post Offer') : t('Post Need');
 }
@@ -200,27 +203,88 @@ export function nearestFirst<T extends Record<string, any>>(posts: readonly T[],
     return [...placed.map(x => x.p), ...unplaced];
 }
 
-export const NEAREST_FIRST_HEADING = word('Nearest first');
-export const POLLS_HEADING = word('Polls');
+/**
+ * The worldwide community's circle (Market order, DESIGN-market-order-fable.md §2.5): on a node that gives each phone the
+ * listings near the member's area (`features.nearbyListings`), the Market is the same newest-listed order, cut to that radius
+ * of the member's area. No such feature, or no area, is no circle: the order alone.
+ */
+export interface NearbyCircle { area: Point; radiusKm: number }
+
+export function nearbyCircle(profile: NodeProfile | null | undefined, area: Point | null | undefined): NearbyCircle | null {
+    const n = profile?.features.nearbyListings;
+    if (!n || !area || !Number.isFinite(area.lat) || !Number.isFinite(area.lng)) return null;
+    return { area: { lat: area.lat, lng: area.lng }, radiusKm: n.radiusKm };
+}
+
+/** The one line above the list inside the circle: "Newest within 250 km of your area." */
+export function newestWithinLine(circle: NearbyCircle): string {
+    return t('Newest within {distance} of your area.', { distance: formatDistance(circle.radiusKm) ?? '' });
+}
+
+/** Each placed post's distance from the member's area in km, by post id. A post with no place has none. */
+export function distancesFrom(posts: readonly Record<string, any>[], from: Point): Map<string, number> {
+    const out = new Map<string, number>();
+    for (const p of posts) {
+        const at = placeOf(p);
+        if (at && p.id != null) out.set(String(p.id), km(from, at));
+    }
+    return out;
+}
 
 /**
- * The list view's sections on a node that sorts by distance, from where the member is: events under their own
- * heading as everywhere (soonest first), then polls under theirs (a poll has no place, so nearest first would sink it
- * below every listing; the web app shows it near the top), then every other listing nearest first under one heading,
- * instead of by the day it was posted. Without a point, or on a node that doesn't sort by distance, the feed keeps its
- * day headings.
+ * Drop what lies beyond the circle. A post with no place (a poll, an online event) stays, and so does the member's own and every
+ * post tied to them (`keptIds`: a listing they took, a deal or chat on it, an event they answered; utils/posts-nearby.ts "kept"),
+ * whatever its distance: the phone's copy keeps these on purpose, so a deal never loses its listing. The order is the input's.
+ */
+export function cutToCircle<T extends Record<string, any>>(
+    posts: readonly T[], circle: NearbyCircle, ownKey?: string | null, keptIds?: ReadonlySet<string> | null,
+): T[] {
+    return posts.filter(p => {
+        if (ownKey && (p.author_pubkey === ownKey || p.authorPublicKey === ownKey)) return true;
+        if (keptIds && p.id != null && keptIds.has(String(p.id))) return true;
+        const at = placeOf(p);
+        return !at || km(circle.area, at) <= circle.radiusKm;
+    });
+}
+
+export interface MarketStreamOptions {
+    /** The Events pill: soonest first, a date list wants date order. */
+    eventsOnly?: boolean;
+    /** A search or a tag filter: the node's ranking for the words stands, so the posts keep the order they came in. */
+    narrowedBySearch?: boolean;
+    /** Set on the worldwide community with an area, and not under a Distance: the same order, cut to the circle. */
+    circle?: NearbyCircle | null;
+    /** The member, whose own posts are never cut. */
+    ownKey?: string | null;
+    /** The ids of the posts tied to the member (db getNearbyKeptPostIds): never cut, whatever their distance. */
+    keptIds?: ReadonlySet<string> | null;
+}
+
+function eventStartMs(p: Record<string, any>): number {
+    const ms = Date.parse(p.event_start_at ?? p.eventStartAt ?? '');
+    return Number.isFinite(ms) ? ms : Number.POSITIVE_INFINITY;
+}
+
+/**
+ * The Market's stream for the screen (one order on both apps, core market-order): newest listed first, the two-a-day bound.
+ * Under Events, soonest first; under a search, the node's order stands. On the worldwide community the circle is cut first.
+ */
+export function marketStream<T extends Record<string, any>>(posts: readonly T[], nowMs: number, o: MarketStreamOptions = {}): T[] {
+    if (o.eventsOnly) {
+        return [...posts].sort((a, b) => eventStartMs(a) - eventStartMs(b));
+    }
+    if (o.narrowedBySearch) return [...posts];
+    const cut = o.circle ? cutToCircle(posts, o.circle, o.ownKey, o.keptIds) : [...posts];
+    return marketOrder(cut, nowMs);
+}
+
+/**
+ * The list view's sections: the day headings over the stream, by the local day each post was listed. `point` is the member's
+ * area (not their GPS fix): on a node that gives phones the listings near an area, the circle is cut first. The headings
+ * Upcoming events, Polls and Nearest first are gone.
  */
 export function marketFeedSections<T extends Record<string, any>>(
-    posts: T[], profile: NodeProfile | null | undefined, point: Point | null, nowMs: number = Date.now(),
+    posts: T[], profile: NodeProfile | null | undefined, point: Point | null, nowMs: number = Date.now(), ownKey?: string | null, keptIds?: ReadonlySet<string> | null,
 ): FeedSection<T>[] {
-    const byDay = feedSections(posts, nowMs);
-    if (!sortsByDistance(profile) || !point) return byDay;
-    const events = byDay.filter(s => s.id === 'header-events');
-    const polls = posts.filter(p => p.type === 'poll');
-    const listings = posts.filter(p => p.type !== 'event' && p.type !== 'poll');
-    return [
-        ...events,
-        ...(polls.length > 0 ? [{ id: 'header-polls', title: POLLS_HEADING, posts: polls }] : []),
-        ...(listings.length > 0 ? [{ id: 'header-nearest', title: NEAREST_FIRST_HEADING, posts: nearestFirst(listings, point) }] : []),
-    ];
+    return sectionsOfOrdered(marketStream(posts, nowMs, { circle: nearbyCircle(profile, point), ownKey, keptIds }), nowMs);
 }

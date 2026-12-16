@@ -179,7 +179,7 @@ describe('EventChat (docs/events-on-the-map.md §2.2, §3)', () => {
         renderAt320(<EventChat postId="ev-1" identity={identity} refreshMs={0} onBack={() => {}} />);
         const title = await screen.findByText(/Working bee at the hall/);
         expect(title.className).toMatch(/truncate/);
-        for (const name of ['Back', 'Send', 'Remove message from Goer']) {
+        for (const name of ['Back to chats', 'Send', 'Remove message from Goer']) {
             expect(screen.getByRole('button', { name }).className).toMatch(/min-h-\[48px\]/);
         }
         expect((screen.getByLabelText('Message everyone going') as HTMLElement).className).toMatch(/min-h-\[48px\]/);
@@ -200,7 +200,7 @@ describe('EventDetail chat entry (docs/events-on-the-map.md §3)', () => {
         const onOpenChat = vi.fn();
         render(<EventDetail post={baseEvent} identity={identity} onOpenChat={onOpenChat} />);
         const btn = screen.getByTestId('event-open-chat');
-        expect(btn.textContent).toBe('💬 Open event chat');
+        expect(btn.textContent).toBe('💬Chat with people going'); // the icon and the words in elements of their own, a gap between
         expect(btn.textContent).not.toMatch(/\d/);
         fireEvent.click(btn);
         expect(onOpenChat).toHaveBeenCalledWith(baseEvent);

@@ -2,7 +2,7 @@
  * Shared by test-takeover-by-code.ts, test-takeover-crash-resume.ts and test-takeover-by-phone.ts (not a suite itself).
  *
  * Each BeanPool node in those suites is its OWN PROCESS with its own data dir, booted in the order index.ts boots:
- * genesis, admin password, a take-over stopped after `role` decided, database, the take-over resume at boot (which may
+ * genesis, a take-over stopped after `role` decided, database, the take-over resume at boot (which may
  * finish steps and run the audit), the snapshot scheduler (only when BEANPOOL_TEST_SNAPSHOT_SCHEDULER=1),
  * libp2p (on port 0), the envelope service in the node's role, the take-over's after-boot steps; then the real
  * backup and take-over routes over HTTP with the real admin auth. A take-over's restart is the real
@@ -20,7 +20,7 @@ import path from 'node:path';
 import http from 'node:http';
 import readline from 'node:readline';
 import { spawn, type ChildProcess } from 'node:child_process';
-import type { AddressInfo } from 'node:net';
+import net, { type AddressInfo } from 'node:net';
 
 // ── Orchestrator side ──────────────────────────────────────────────────────────────────────
 
@@ -151,6 +151,30 @@ export function spawnNode(
     });
 }
 
+/**
+ * Keep a killed node's address leading nowhere until the suite ends, as a dead server's does: its HTTP port stays taken
+ * here, so no node the suite starts later can be given it. Each start listens on port 0, and the OS hands out any free
+ * port, one freed a moment ago included. A standby that still copies the dead main server then finds a server at the main
+ * server's address, and in a take-over suite that is often the standby that took over: the same key at a newer identity
+ * epoch, so the next take-over there is refused 409 "Another server already took over" (merge-queue run 44583847282:
+ * test-takeover-by-phone's main server and the standby promoted after it were both on :44527, and 6c was refused).
+ *
+ * Call it straight after the node's kill, before the suite starts another node. Every connection is closed at once,
+ * unread: the checks that ask the main server's address (services/takeover.ts mainServerAnswers, services/identity-epoch.ts
+ * newerTakeoverAnswering) read that as "does not answer", as they read a refused connection. Unref'd: it never keeps the
+ * orchestrator running.
+ */
+export async function holdDeadAddress(node: NodeProc): Promise<void> {
+    if (node.proc.exitCode === null && node.proc.signalCode === null) throw new Error(`holdDeadAddress: the node on :${node.port} is still running`);
+    const port = node.port;
+    const holder = net.createServer((socket) => socket.destroy());
+    await new Promise<void>((resolve, reject) => {
+        holder.once('error', reject);
+        holder.listen(port, '127.0.0.1', () => { holder.off('error', reject); resolve(); });
+    });
+    holder.unref();
+}
+
 export async function post(base: string, route: string, body: unknown, headers: Record<string, string> = {}): Promise<{ status: number; body: any }> {
     try {
         const res = await fetch(base + route, {
@@ -190,7 +214,6 @@ export async function runNodeChild(commands: Record<string, (args: any) => Promi
     await useFakeCloudflared(`${dataDir}.cloudflared`);
     const Koa = (await import('koa')).default;
     const { ensureGenesis } = await import('./genesis.js');
-    const { initAdminPassword } = await import('./config/local-config.js');
     const { initStateEngine, getNodeRole } = await import('./state-engine.js');
     const takeover: { settleTakeoverBeforeDatabaseBoot?: () => void } & typeof import('./services/takeover.js') = await import('./services/takeover.js');
     const { resumeTakeoverAtBoot, finishTakeoverAfterBoot } = takeover;
@@ -215,7 +238,6 @@ export async function runNodeChild(commands: Record<string, (args: any) => Promi
     const { removeGithubSignInsAtBoot } = await import('./engine/github-sign-in-removal.js');
 
     await ensureGenesis();
-    initAdminPassword();
     // index.ts step 2.4: a take-over stopped after `role` decided before the database's boot reads the role. Optional: a tree
     // from before it still starts.
     takeover.settleTakeoverBeforeDatabaseBoot?.();
@@ -253,8 +275,7 @@ export async function runNodeChild(commands: Record<string, (args: any) => Promi
     const epochCheck = process.env.BEANPOOL_TEST_IDENTITY_EPOCH_URL ? await startIdentityEpochWatch() : null;
 
     const deps: any = {
-        // The options too, as https-server.ts passes checkAdminAuth itself: a copy route's `legacyCopy` (step 7c) is one.
-        checkAdminAuth: async (ctx: any, opts?: Parameters<typeof checkAdminAuth>[1]) => checkAdminAuth(ctx, opts),
+        checkAdminAuth: async (ctx: any) => checkAdminAuth(ctx),
         rateLimit: () => true, clampLimit: (_v: unknown, d = 20) => d, clampOffset: () => 0,
         activeConnections: new Map(), calculateAnalytics: () => ({}), enforceReadAuth: false, broadcast: () => {},
     };
@@ -409,8 +430,8 @@ export const recoverySealCommands: Record<string, (args: any) => Promise<unknown
  * process, once per start.
  */
 /**
- * Step 7c: with the node's 2FA off the admin password alone opens no admin route. An owner's credentials, made inside the
- * node's process (admin-auth-test-harness.ts) and answered as headers for the orchestrator to send. Every node answers
+ * The node has no admin password: an owner signs in with their key. An owner's credentials, made inside the node's
+ * process (admin-auth-test-harness.ts) and answered as headers for the orchestrator to send. Every node answers
  * them (runNodeChild); a suite's own command of the same name wins.
  *   - owner-token { scope?, owner? }: an automation token (it lives in local-config.json, so it outlives a restart); no
  *     token makes an owner-only change.
@@ -432,10 +453,14 @@ export const adminCredentialCommands: Record<string, (args: any) => Promise<unkn
         const { ownerPhoneSessionHeaders } = await import('./admin-auth-test-harness.js');
         return ownerPhoneSessionHeaders(a.owner ?? await firstOwner());
     },
-    /** 2FA on, and the password with a fresh code: for a suite whose check is the password itself. */
-    'password-and-code': async (a: { password: string }) => {
-        const { turnOn2faForTests } = await import('./admin-auth-test-harness.js');
-        return turnOn2faForTests(a.password).headers();
+    // A credit line to buy with { pk, amount_c }, set by hand in the granted lane (members.earned_credit_c) as an admin's
+    // Elder once set it: a tier is a badge only now and gives no credit (engine/badges.ts), so a suite that needs a buyer
+    // with a line sets it here. Answered as a route's answer (status, body, text), so `built` takes it.
+    'grant-line': async (a: { pk: string; amount_c: number }) => {
+        const { db } = await import('./db/db.js');
+        const r = db.prepare('UPDATE members SET earned_credit_c = ?, profile_updated_at = ? WHERE public_key = ?').run(a.amount_c, new Date().toISOString(), a.pk);
+        const body = r.changes === 1 ? { success: true } : { error: 'no such member' };
+        return { status: r.changes === 1 ? 200 : 404, body, text: JSON.stringify(body) };
     },
 };
 
@@ -476,8 +501,12 @@ export async function inspectNode(args: { ownerSeedHex?: string }): Promise<Reco
         const seed = Buffer.from(args.ownerSeedHex, 'hex');
         const pub = Buffer.from(ed25519.getPublicKey(seed)).toString('hex');
         const ch = auth.createAdminChallenge();
-        const sig = Buffer.from(ed25519.sign(new TextEncoder().encode(ch.challenge), seed)).toString('hex');
-        const solved = auth.verifyAndSolveChallenge({ challengeId: ch.challengeId, memberPubkey: pub, signature: sig });
+        // As today's app signs it (format 2, for the host it reaches the node at): this node's name once it has one, as
+        // recovery-seal-test-http.ts signs its requests.
+        const { publishedAddresses } = await import('./engine/own-addresses.js');
+        const { adminSigninFields, signedForHost } = await import('./signed-request-test-helper.js');
+        const signed = adminSigninFields(seed, ch.challengeId, publishedAddresses()[0] ?? signedForHost());
+        const solved = auth.verifyAndSolveChallenge({ challengeId: ch.challengeId, memberPubkey: pub, ...signed });
         const consumed = solved.ok ? auth.consumeHandshakeToken(solved.handshakeToken!) : null;
         const sessionId = (consumed as any)?.sessionId ?? (consumed as any)?.session?.sessionId ?? null;
         const valid = sessionId ? auth.validateAdminSession(sessionId) : null;

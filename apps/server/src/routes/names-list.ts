@@ -31,6 +31,23 @@
  *                                                     other_community, 403 not_yours, 409 stale_copy { seq }, 413 copy_too_big,
  *                                                     429 too_many_copies (30 an hour per admin)
  *
+ * Vouchers (engine/vouchers.ts; DESIGN-invites-and-names-list-amend2-fable.md §2 to §5, Marty's §9 to §11). Every writer is
+ * an owner's or a credit-committee admin's (403 `committee_only` for any other admin), with Beans on (403
+ * `profile_no_beans`), and never their own budget (403 `own_budget`):
+ *   GET    /api/names/vouchers                      → { vouchers: [row], waiting, candidates: { admins, confirmed }, settings }
+ *                                                     (the vouchers block: owners and committee)
+ *   POST   /api/names/vouchers                      { entryId, amount_c? } → 201 card: a confirmed entry's member made a voucher;
+ *                                                   { memberPubkey, amount_c? } → 201 card: an admin made one by an owner (I5)
+ *   GET    /api/names/vouchers/:member              → card { …row, history, people, canChange, canStop } (any owner or admin; logged)
+ *   DELETE /api/names/vouchers/:member              → card: Stop vouching (409 role_voucher for an owner's; an admin's by an owner)
+ *   POST   /api/names/vouchers/:member/budget       { level } → card + changed: set the budget to a level (100 to 2,000)
+ *   POST   /api/names/vouchers/settings             { voucherBudget } → settings (an owner); `memberGift` is a Core setting,
+ *                                                     refused here whole (400 moved_to_community_shape): Core settings change it
+ *   POST   /api/names/committee                     { memberPubkey, on } → { memberPubkey, committee } (an owner)
+ * Making a voucher, each set-to change and Stop vouching are each a notice to the voucher (Marty's §10.2): kept in the
+ * writer's transaction, then told live and pushed (community.notice) once it has committed. A set-to raises a budget only
+ * for an active voucher whose credit line isn't frozen (409 `paused`, `frozen`); it lowers one whatever their state.
+ *
  * Refusals, before anything is read or written: unsigned 401; a key that isn't an active member's here 403
  * `not_member`; a member, a moderator or a visitor 403 `admins_only`; the global node 404 `feature_off` (it keeps no
  * names list: nobody there is confirmed by name, design §5); a standby 409 `standby`, reads included, since a read
@@ -38,11 +55,13 @@
  * are no admin now (reconcileHolders).
  */
 import { DebtError, listDebts, settleByPayment } from '../engine/names-debts.js';
+import { creditSightOn } from '../engine/credit-sight.js';
 import { HealthError, healthSummary, knownRule, openExceptions, readHealthAccessLog, setHealthSettings, stepBackFromConfirmed } from '../engine/community-health.js';
 import { isNodeOwner } from '../engine/node-roles.js';
 import Router from '@koa/router';
-import { getMember, isVisitorKey, generateInvite, readInviteVouch } from '../state-engine.js';
+import { getMember, isVisitorKey, generateInvite, broadcast, dispatchPushNotification, tellBellSeen } from '../state-engine.js';
 import { assertMayMakeInvite } from '../engine/writer-bounds.js';
+import { revokeEntryInvite } from '../engine/invites.js';
 import { respondProfileRefusal } from './profile-feature-gate.js';
 import { getNodeProfile } from '../config/node-profile.js';
 import { getNodeRole, STANDBY_CODE } from '../config/node-role.js';
@@ -53,6 +72,10 @@ import {
 } from '../engine/names-list.js';
 import type { RouteDeps } from './types.js';
 import { word } from '@beanpool/core';
+import {
+    VoucherError, VOUCHER_WORDS, isOnCreditCommittee, vouchersBlock, makeVoucher, readVoucherCard, stopVoucher, setBudgetLevel,
+    setVoucherSettings, setCreditCommittee, tellVoucherNotice, type TellVoucher,
+} from '../engine/vouchers.js';
 
 const STANDBY_NAMES = word('This server is a standby copy of the community, not its main server. The names list opens on the main server, which logs who reads it; this copy keeps it, sealed, for a take-over.');
 const GLOBAL_NAMES = word('The global community keeps no names list: nobody there is confirmed by name. Each local community keeps its own.');
@@ -97,7 +120,9 @@ function admin(ctx: any): string | null {
 }
 
 function respond(ctx: any, e: unknown): void {
-    if (e instanceof DebtError || e instanceof HealthError) return answer(ctx, e.status, e.message, e.code);
+    if (e instanceof DebtError || e instanceof HealthError || e instanceof VoucherError) return answer(ctx, e.status, e.message, e.code);
+    // Beans off (a voucher's every writer), a standby: their own status and code.
+    if (respondProfileRefusal(ctx, e)) return;
     if (e instanceof NamesListError) {
         answer(ctx, e.status, e.message, e.code);
         if (e.extra) ctx.body = { ...e.extra, ...ctx.body };
@@ -138,6 +163,10 @@ async function asMember(ctx: any, fn: (actor: string, body: Record<string, unkno
 
 export function createNamesListRoutes(_deps: RouteDeps): Router {
     const router = new Router();
+    // Each change to a voucher's budget tells the voucher (§10.2), once the change has committed: making one, setting a budget,
+    // stopping one, and a voucher an invite promised landing at the second admin's confirmation (amend3 §2). A confirmation's
+    // credit notices to the member go the same way (engine/credit-notices.ts).
+    const tell: TellVoucher = (notice) => tellVoucherNotice(notice, { broadcast, dispatchPushNotification });
 
     router.get('/api/names/state', (ctx) => asAdmin(ctx, (actor) => namesState(actor)));
 
@@ -162,19 +191,21 @@ export function createNamesListRoutes(_deps: RouteDeps): Router {
 
     // Debts and a second chance (engine/names-debts.ts): every entry's debt history, and paying one back.
     router.get('/api/names/debts', (ctx) => asAdmin(ctx, () => ({ debts: listDebts() })));
-    router.post('/api/names/debts/:id/work-off', (ctx) => asAdmin(ctx, (actor, body) => confirmToWorkOff(actor, ctx.params.id, body), 201));
+    router.post('/api/names/debts/:id/work-off', (ctx) => asAdmin(ctx, (actor, body) => confirmToWorkOff(actor, ctx.params.id, body, tell), 201));
     router.post('/api/names/debts/:id/settle', (ctx) => asAdmin(ctx, (actor, body) => settleByPayment(actor, ctx.params.id, body)));
 
     // An invite bound to an entry (community modes slice 3): redeeming it confirms the joiner against the entry, by the
     // admin who made it. The same limits as any invite (W-main) and the door's rule; the entry's rule is confirmMember's.
-    // It can carry a vouch too, on the same terms as POST /api/invite/generate: the two add up (core creditAllowance).
+    // Body `{ vouchAmount?, voucherLevel? }` (amend3 §2, Marty's Q1): a vouch preset from the maker's budget, held now, as on
+    // any invite; and a voucher budget (an owner or committee admin, 100 to 2,000) the joiner is given once confirmed.
+    // One live invite per entry (invites-vouching I2): with one out, 409 `invite_out` (its maker's callsign and days left),
+    // unless `replace: true` from its maker or an owner, which revokes it in the new invite's transaction.
     router.post('/api/names/entries/:id/invite', async (ctx) => {
         const actor = admin(ctx);
         if (!actor) return;
-        const vouch = readInviteVouch(actor, (ctx as any).requestBody?.vouchLevel);
-        if (vouch.refusal) return answer(ctx, vouch.refusal.status, vouch.refusal.error, vouch.refusal.code);
         try {
-            const invite = generateInvite(actor, undefined, () => assertMayMakeInvite(actor), String(ctx.params.id), vouch.level);
+            const body = ((ctx as any).requestBody && typeof (ctx as any).requestBody === 'object' ? (ctx as any).requestBody : {}) as Record<string, unknown>;
+            const invite = generateInvite(actor, undefined, () => assertMayMakeInvite(actor), String(ctx.params.id), body.vouchAmount, body.voucherLevel, body.replace);
             if (!invite) return answer(ctx, 403, word('Only registered members can generate invites'), 'not_member');
             ctx.status = 201;
             ctx.body = { success: true, invite };
@@ -183,11 +214,15 @@ export function createNamesListRoutes(_deps: RouteDeps): Router {
             respond(ctx, e);
         }
     });
+    // The live invite on an entry revoked from the entry's line (invites-vouching I2): its maker or an owner. Bound invites
+    // reach no admin as a code, so the entry names it (engine/invites.ts revokeEntryInvite).
+    router.delete('/api/names/entries/:id/invite', (ctx) => asAdmin(ctx, (actor) => revokeEntryInvite(actor, ctx.params.id)));
     router.get('/api/names/invites', (ctx) => asAdmin(ctx, () => ({ invites: readBoundInvites() })));
 
-    router.post('/api/names/confirmations', (ctx) => asAdmin(ctx, (actor, body) => confirmMember(actor, body), 201));
-    router.post('/api/names/confirmations/:id/second', (ctx) => asAdmin(ctx, (actor) => secondConfirmation(actor, ctx.params.id)));
-    router.post('/api/names/confirmations/:id/revoke', (ctx) => asAdmin(ctx, (actor) => revokeConfirmation(actor, ctx.params.id)));
+    // A confirmation that takes effect, and a revocation of one that had, tell the member (engine/credit-notices.ts).
+    router.post('/api/names/confirmations', (ctx) => asAdmin(ctx, (actor, body) => confirmMember(actor, body, undefined, tell), 201));
+    router.post('/api/names/confirmations/:id/second', (ctx) => asAdmin(ctx, (actor) => secondConfirmation(actor, ctx.params.id, tell)));
+    router.post('/api/names/confirmations/:id/revoke', (ctx) => asAdmin(ctx, (actor) => revokeConfirmation(actor, ctx.params.id, tell)));
 
     router.get('/api/names/log', (ctx) => asAdmin(ctx, () => {
         const limit = wholeQuery(ctx.query.limit, DEFAULT_LOG_LIMIT, MAX_LOG_LIMIT);
@@ -214,9 +249,11 @@ export function createNamesListRoutes(_deps: RouteDeps): Router {
     }));
 
     // A known community's rule, in its own numbers: public, for the join screen; the words are core's, in the reader's language.
+    // `creditSight`: owners, admins and vouchers here see each member's balance and credit line (routes/credit-sight.ts), so
+    // the join screen says so on every node with Beans, known or not (DESIGN-credit-list-amend-fable.md §5.3).
     router.get('/api/community/known-rule', (ctx) => {
         ctx.set('Cache-Control', 'no-store');
-        ctx.body = knownRule();
+        ctx.body = { ...knownRule(), creditSight: creditSightOn() };
     });
     // A member stepping back from being confirmed: the signer's own, and nobody else's. Nothing here names a member, and a
     // body that does is refused rather than read as the signer's own: an admin who means someone else steps nobody back.
@@ -224,6 +261,21 @@ export function createNamesListRoutes(_deps: RouteDeps): Router {
         if (Object.keys(body).length > 0) throw new NamesListError(403, 'not_yours', word('Each member steps back for themselves.'));
         return stepBackFromConfirmed(actor);
     }));
+
+    // Vouchers (engine/vouchers.ts). The block is the committee's: an admin who isn't on it reads a voucher's card only.
+    router.get('/api/names/vouchers', (ctx) => asAdmin(ctx, (actor) => {
+        if (!isOnCreditCommittee(actor)) throw new VoucherError(403, 'committee_only', VOUCHER_WORDS.committeeOnly);
+        return vouchersBlock(actor);
+    }));
+    // Making a voucher, setting a budget and stopping one each tell the voucher (§10.2), as `tell` does above.
+    router.post('/api/names/vouchers', (ctx) => asAdmin(ctx, (actor, body) => makeVoucher(actor, body, tell), 201));
+    router.post('/api/names/vouchers/settings', (ctx) => asAdmin(ctx, (actor, body) => setVoucherSettings(actor, body)));
+    router.get('/api/names/vouchers/:member', (ctx) => asAdmin(ctx, (actor) => readVoucherCard(actor, ctx.params.member)));
+    // Setting a budget or stopping one also answers the voucher's open Ask for more: its copies leave every owner's and
+    // committee admin's bell in the change's transaction, and their open apps hear it (tellBellSeen) after (slice C3).
+    router.delete('/api/names/vouchers/:member', (ctx) => asAdmin(ctx, (actor) => stopVoucher(actor, ctx.params.member, tell, tellBellSeen)));
+    router.post('/api/names/vouchers/:member/budget', (ctx) => asAdmin(ctx, (actor, body) => setBudgetLevel(actor, ctx.params.member, body, tell, tellBellSeen)));
+    router.post('/api/names/committee', (ctx) => asAdmin(ctx, (actor, body) => setCreditCommittee(actor, body)));
 
     // The signer's own locked copy, and nobody else's: no parameter names an owner.
     router.get('/api/names/copy', (ctx) => asAdmin(ctx, (actor) => readNamesCopyOf(actor)));

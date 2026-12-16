@@ -110,23 +110,6 @@ export function thumbnailKeyOf(photoKey: string | null | undefined): string | nu
     return m ? `${m[1]}-s.${m[2]}` : null;
 }
 
-/** Legacy small copy key (`-t`), used before the 320 px update (Marty, 1 Nov). */
-export function legacyThumbnailKeyOf(photoKey: string | null | undefined): string | null {
-    if (typeof photoKey !== 'string') return null;
-    const m = PHOTO_KEY.exec(photoKey);
-    return m ? `${m[1]}-t.${m[2]}` : null;
-}
-
-/** All small copy keys for a photo key (current `-s` and legacy `-t`), for delete paths. */
-export function allThumbnailKeysOf(photoKey: string | null | undefined): string[] {
-    const cur = thumbnailKeyOf(photoKey);
-    const leg = legacyThumbnailKeyOf(photoKey);
-    const out: string[] = [];
-    if (cur) out.push(cur);
-    if (leg) out.push(leg);
-    return out;
-}
-
 function mimeOfKey(key: string): string {
     return MIME_OF_EXT[key.slice(key.lastIndexOf('.') + 1)] ?? 'application/octet-stream';
 }
@@ -232,6 +215,38 @@ export async function resizeToStoredPhoto(photo: Buffer, format: 'jpeg' | 'webp'
 }
 
 /**
+ * Someone else's picture with more pixels than a node keeps, made one it keeps (the Pulse's thumbnails,
+ * engine/pulse-thumbnail.ts: a podcast or SoundCloud cover is 3000 × 3000): at most {@link PHOTO_MAX_SIDE} on its longest
+ * side, turned upright from its EXIF orientation, re-encoded with no metadata, quality 70. A JPEG, or a WebP when it has
+ * transparency, which a JPEG would lose. Decoded only within `ceiling`: the header is read first and a side over
+ * `ceiling.maxSide` is never decoded, and the decoder itself refuses more than `ceiling.maxPixels`. Null when sharp won't
+ * load or the bytes can't be read within that. One resize at a time, in the small copies' queue.
+ */
+export async function shrinkToPhotoSize(photo: Buffer, ceiling: { maxSide: number; maxPixels: number }):
+    Promise<{ bytes: Buffer; mime: 'image/jpeg' | 'image/webp' } | null> {
+    const lib = await loadSharp();
+    if (!lib) return null;
+    return oneAtATime(async () => {
+        activeResizes++;
+        if (activeResizes > peakResizes) peakResizes = activeResizes;
+        try {
+            const head = await lib(photo, { limitInputPixels: ceiling.maxPixels }).metadata();
+            if (!head.width || !head.height || head.width > ceiling.maxSide || head.height > ceiling.maxSide
+                || head.width * head.height > ceiling.maxPixels) return null;
+            const image = lib(photo, { limitInputPixels: ceiling.maxPixels, failOn: 'error' })
+                .rotate()
+                .resize({ width: PHOTO_MAX_SIDE, height: PHOTO_MAX_SIDE, fit: 'inside', withoutEnlargement: true });
+            if (head.hasAlpha) return { bytes: await image.webp({ quality: 70, effort: 4 }).toBuffer(), mime: 'image/webp' };
+            return { bytes: await image.jpeg({ quality: 70, mozjpeg: true }).toBuffer(), mime: 'image/jpeg' };
+        } catch {
+            return null;
+        } finally {
+            activeResizes--;
+        }
+    });
+}
+
+/**
  * Make the small copy of the photo whose object is `photoKey` and whose bytes are `photo`, and keep it. Its bytes, or
  * null when it can't be made; a store that refuses the write still gets the bytes served this once.
  *
@@ -301,16 +316,17 @@ const removing = new Set<Promise<unknown>>();
 /**
  * Remove the small copy of the photo whose object is `photoKey`, with its photo (image-columns.ts deleteStoredObjects).
  * Off the event loop: on a bucket the store's own delete blocks for a HEAD and a DELETE, and a listing's delete held the
- * loop half as long again for them (review opus-1742 #3). Removes both current (`-s`) and legacy (`-t`) small copies.
+ * loop half as long again for them (review opus-1742 #3). Only today's copy (`-s`): a `-t` copy from before the 320 px
+ * update (1 Nov) is one no row names, which the storage-health sweep reclaims (cutover N2, audit E14).
  * Never throws and is never waited on; one it fails to remove is an orphan the storage-health sweep collects.
  */
 export function removeThumbnailOf(store: ImageStore, photoKey: string): void {
-    for (const thumbKey of allThumbnailKeysOf(photoKey)) {
-        const done: Promise<unknown> = deleteObjectUnless(store, thumbKey, () => false)
-            .catch(e => console.warn(`[ImageStore] Could not delete ${thumbKey}:`, e))
-            .finally(() => removing.delete(done));
-        removing.add(done);
-    }
+    const thumbKey = thumbnailKeyOf(photoKey);
+    if (!thumbKey) return;
+    const done: Promise<unknown> = deleteObjectUnless(store, thumbKey, () => false)
+        .catch(e => console.warn(`[ImageStore] Could not delete ${thumbKey}:`, e))
+        .finally(() => removing.delete(done));
+    removing.add(done);
 }
 
 /** For the suites: resolves once every small copy queued so far is made and kept, and every one being removed is gone. */

@@ -179,14 +179,20 @@ const DM_MESSAGES = [
     { id: 'm7', senderId: 'kofi-key', text: 'This message was deleted', type: 'removed', metadata: { removed: true }, rawTimestamp: iso(now - 3_000_000), timestamp: '' },
     { id: 'm8', senderId: ME.publicKey, text: 'running late', type: 'text', outgoing: true, sendState: 'failed', rawTimestamp: iso(now - 60_000), timestamp: '' },
 ];
+/** As getConversation answers it: the listing's price and what its deal holds are whole hundredths of a Bean (5 Beans). */
 const DM_CONVERSATION = {
     name: 'Kofi', otherPubkey: 'kofi-key', type: 'dm', postId: 'p-ladder', postTitle: 'Borrow a long ladder', postStatus: 'pending',
-    credits: 5, price_type: 'hourly', pendingTxId: 'tx-held', pendingAmount: 5, txBuyerPubkey: ME.publicKey,
+    price_c: 500, price_type: 'hourly', pendingTxId: 'tx-held', pendingAmount_c: 500, txBuyerPubkey: ME.publicKey,
 };
+/**
+ * The deals with Kofi as utils/db.ts getDealsBetween hands them over: every row carries its buyer's and seller's keys
+ * (NOT NULL columns it always selects), and the chat asks core's dealMoves of them whose step it is (U2). What each holds is
+ * whole hundredths of a Bean (amount_c): 5, 3 and 8 Beans.
+ */
 const DM_DEALS = [
-    { txId: 'tx-held', postId: 'p-ladder', postTitle: 'Borrow a long ladder', status: 'pending', iAmBuyer: true, credits: 5 },
-    { txId: 'tx-eggs', postId: 'p-eggs', postTitle: 'Duck eggs', status: 'pending', iAmBuyer: false, credits: 3 },
-    { txId: 'tx-done', postId: 'p-old', postTitle: null, status: 'completed', iRated: false, credits: 8 },
+    { txId: 'tx-held', postId: 'p-ladder', postTitle: 'Borrow a long ladder', status: 'pending', buyerPubkey: ME.publicKey, sellerPubkey: 'kofi-key', iAmBuyer: true, amount_c: 500 },
+    { txId: 'tx-eggs', postId: 'p-eggs', postTitle: 'Duck eggs', status: 'pending', buyerPubkey: 'kofi-key', sellerPubkey: ME.publicKey, iAmBuyer: false, amount_c: 300 },
+    { txId: 'tx-done', postId: 'p-old', postTitle: null, status: 'completed', buyerPubkey: ME.publicKey, sellerPubkey: 'kofi-key', iAmBuyer: true, iRated: false, amount_c: 800 },
 ];
 /** A new group of the member's: only them in it, a node system line, a convenor's removal. */
 const GROUP_CHAT = {
@@ -210,7 +216,7 @@ const OTHERS = [
 type Answers = Record<string, unknown>;
 function node(over: Answers = {}): (name: string, args: unknown[]) => Promise<unknown> | undefined {
     const answers: Answers = {
-        getConversation: DM_CONVERSATION, getMessages: DM_MESSAGES, getDealsBetween: DM_DEALS, getDmKeyChange: null, getKnownChatMute: null,
+        getConversation: DM_CONVERSATION, getMessages: DM_MESSAGES, getDealsBetween: DM_DEALS, getDmKeyChange: null, getDmKeyCodeInfo: null, getKnownChatMute: null, oldestUnreadAt: null,
         syncMessages: undefined, syncSingleConversation: undefined, markConversationRead: undefined,
         getDb: { getAllAsync: async () => [], getFirstAsync: async () => null, runAsync: async () => ({}) },
         getGroupChat: GROUP_CHAT, fetchGroupDetails: GROUP_DETAILS, markThreadReadOnNode: undefined,
@@ -327,13 +333,13 @@ describe('a direct message in the pseudo-locale: every word came through t() (wo
         await renderIn('en');
         expect(bracketed()).toBe(0);
         expect(host.textContent).toContain('5 Beans held in trust.');
-        expect(host.textContent).toContain('⚠️ Action Required: Release Credits');
+        expect(host.textContent).toContain('⚠️ Action needed: release the Beans');
         expect(host.textContent).toContain('⏳ Awaiting release');
         expect(host.textContent).toContain('🔒 End-to-end encrypted');
         expect(host.textContent).toContain('PENDING');
         expect(host.textContent).toContain('5 Beans / hr');
         expect(host.textContent).toContain('! not delivered');
-        expect(byLabel('Release credits for Borrow a long ladder')).toBeNull(); // in the release bar, not the strip
+        expect(byLabel('Release Beans for Borrow a long ladder')).toBeNull(); // in the release bar, not the strip
         expect(byLabel('Leave a review for deal')).not.toBeNull();
         // Read by value: the selector engine trips on an emoji inside an attribute selector.
         expect(Array.from(host.querySelectorAll('[aria-label]')).map((e) => e.getAttribute('aria-label'))).toContain('1 reaction: 👍');
@@ -344,6 +350,44 @@ describe('a direct message in the pseudo-locale: every word came through t() (wo
         expect(host.textContent).toMatch(/Duck eggs3\s*· held in trust/);
         expect(host.textContent).toContain('· completed');
         expect(host.textContent).not.toMatch(/escrow/i);
+    });
+});
+
+// The chat asks core's dealMoves which deal buttons to show (U2). A one-off deal held in trust must still offer its payer
+// Release and Cancel (memory deals-design-badge-means-your-step); a standing deal's row never does, even one a copy still
+// reads as pending. The rows are as getDealsBetween hands them over (talk-deals-need-me reads the same shape from SQLite).
+describe('a one-off deal held in trust in a chat with no listing of its own (U2 round 2)', () => {
+    const standingRow = {
+        txId: 'sd-m3', postId: 'p-storage', postTitle: 'Vehicle Storage', status: 'pending', buyerPubkey: ME.publicKey, sellerPubkey: 'kofi-key',
+        iAmBuyer: true, amount_c: 5000, standing_id: 'sd-1', period_no: 3,
+        standing: JSON.stringify({ phase: 'paid', beans_c: 5000, unit: 'month', max: null, nextDueAt: iso(now + 20 * 86_400_000), startsAt: iso(now - 40 * 86_400_000), shortSince: null, stopped: false }),
+    };
+    beforeEach(() => {
+        // The consolidated thread with Kofi: no listing of its own, so the chat picks the deal its bar shows from the rows.
+        net.answer = node({
+            getConversation: { ...DM_CONVERSATION, postId: null, postTitle: null, postStatus: null, pendingTxId: null, pendingAmount_c: null, txBuyerPubkey: null },
+            getDealsBetween: [standingRow, ...DM_DEALS],
+        });
+    });
+
+    it('its payer sees the Action Required bar with Release and Cancel; the standing row (listed first) offers neither', async () => {
+        await renderIn('en');
+        expect(host.textContent).toContain('⚠️ Action needed: release the Beans');
+        const texts = Array.from(host.querySelectorAll('button')).map((b) => b.textContent ?? '');
+        expect(texts.filter((x) => /^Release\b/.test(x)), 'the bar\'s Release').toHaveLength(1);
+        expect(texts.filter((x) => x === 'Cancel'), 'the bar\'s Cancel').toHaveLength(1);
+        // The bar is the ladder's (5 Beans), never the standing deal's 50.
+        expect(texts.find((x) => /^Release\b/.test(x))).toMatch(/5/);
+        expect(texts.find((x) => /^Release\b/.test(x))).not.toMatch(/50/);
+        expect(byLabel('Release Beans for Vehicle Storage')).toBeNull();
+        // The deal held for me (Duck eggs) waits on Kofi.
+        expect(host.textContent).toContain('⏳ Awaiting release');
+    });
+
+    it('its Release asks the payer to release the 5 Beans', async () => {
+        await renderIn('en');
+        await click(Array.from(host.querySelectorAll('button')).find((b) => /^Release\b/.test(b.textContent ?? '')) ?? null, 'Release');
+        expect(alerts.said).toContain('Release 5 Beans to the provider? This action cannot be undone.');
     });
 });
 
@@ -468,7 +512,7 @@ describe('message request on the phone (phone-web-parity)', () => {
         });
         await renderIn('en');
         expect(host.querySelector('[data-testid="request-waiting"]')).not.toBeNull();
-        expect(host.textContent).toContain('Sent as a request. Kofi will see it under Message requests. You can write more once they accept.');
+        expect(host.textContent).toContain('Sent as a message request. Kofi will see it under Message requests, without a notification. You can write again once they accept.');
         expect(host.querySelector('input[placeholder="Message..."]')).toBeNull();
 
         const cancelBtn = host.querySelector('[data-testid="request-cancel"]');
@@ -503,12 +547,12 @@ describe('message request on the phone (phone-web-parity)', () => {
 describe("a request waiting for the member's answer in the chat's deal strip", () => {
     /** Kofi asks to help with a Need: on a Need the one who asks is the seller; the Need's author is the buyer and answers. */
     const request = (over: Record<string, unknown> = {}) => ({
-        txId: 'tx-ask', postId: 'p-fence', postTitle: 'Paint the fence', status: 'requested', credits: 12, iRated: false,
+        txId: 'tx-ask', postId: 'p-fence', postTitle: 'Paint the fence', status: 'requested', amount_c: 1200, iRated: false,
         buyerPubkey: ME.publicKey, sellerPubkey: 'kofi-key', iAmBuyer: true,
         postAuthorPublicKey: ME.publicKey, postType: 'need', postRepeatable: 0, postLendable: 0, ...over,
     });
     const only = (...deals: unknown[]) => {
-        net.answer = node({ getDealsBetween: deals, getConversation: { ...DM_CONVERSATION, postId: null, postTitle: null, pendingTxId: null, pendingAmount: null, txBuyerPubkey: null } });
+        net.answer = node({ getDealsBetween: deals, getConversation: { ...DM_CONVERSATION, postId: null, postTitle: null, pendingTxId: null, pendingAmount_c: null, txBuyerPubkey: null } });
     };
     const labels = () => Array.from(host.querySelectorAll('[aria-label]')).map((e) => e.getAttribute('aria-label') ?? '');
 
@@ -551,5 +595,72 @@ describe("a request waiting for the member's answer in the chat's deal strip", (
         only(request({ postAuthorPublicKey: 'zoe-key' }));
         await renderIn('en');
         expect(host.textContent).not.toContain('Waiting on you: answer');
+    });
+});
+
+// "Not seen yet" (DESIGN-notify-and-backup-asks-fable §4.5; amendment 2 §12.3, slice N4): core's line under my newest line
+// the other person hasn't seen or answered, from the tick (readByPeer) and the times getMessages hands over. Core's table
+// holds the rule (packages/beanpool-core not-seen.test.ts); this holds where the chat draws it, named, and in the member's language.
+describe('"Not seen yet" under my newest line the other person has not seen (slice N4)', () => {
+    const DAY = 86_400_000;
+    const theirs = (id: string, age: number) => ({ id, senderId: 'kofi-key', text: 'Is the ladder still free?', type: 'text', rawTimestamp: iso(now - age), timestamp: '' });
+    const mine = (id: string, age: number, over: Record<string, unknown> = {}) => ({
+        id, senderId: ME.publicKey, text: 'Yes, come by at five', type: 'text', outgoing: true, readByPeer: false, rawTimestamp: iso(now - age), timestamp: '', ...over,
+    });
+    const shown = () => Array.from(host.querySelectorAll('[data-testid="not-seen-line"]'));
+
+    it('4 days unseen: the days and the other way, named, once, straight under my line', async () => {
+        net.answer = node({ getMessages: [theirs('k1', 6 * DAY), mine('n1', 4 * DAY)] });
+        await renderIn('en');
+        expect(shown()).toHaveLength(1);
+        expect(shown()[0].textContent).toBe('Not seen in 4 days. You could try Kofi another way.');
+        expect(shown()[0].previousElementSibling?.textContent).toContain('Yes, come by at five');
+    });
+
+    it('25 hours unseen, a failed line after it: "Not seen yet." under the delivered one', async () => {
+        net.answer = node({ getMessages: [mine('n1', 25 * 3_600_000), { ...mine('n2', 60_000), text: 'running late', sendState: 'failed' }] });
+        await renderIn('en');
+        expect(shown()).toHaveLength(1);
+        expect(shown()[0].textContent).toBe('Not seen yet.');
+        expect(shown()[0].previousElementSibling?.textContent).toContain('Yes, come by at five');
+    });
+
+    it('my newest line deleted: the words go under the one before it, which still waits', async () => {
+        net.answer = node({ getMessages: [mine('n1', 4 * DAY), { ...mine('n2', 3_600_000), text: 'This message was deleted', type: 'removed', metadata: { removed: true } }] });
+        await renderIn('en');
+        expect(shown()).toHaveLength(1);
+        expect(shown()[0].textContent).toBe('Not seen in 4 days. You could try Kofi another way.');
+        expect(shown()[0].previousElementSibling?.textContent).toContain('Yes, come by at five');
+    });
+
+    it('seen (✓✓), or answered since, or sent an hour ago: nothing', async () => {
+        for (const lines of [
+            [mine('n1', 4 * DAY, { readByPeer: true })],
+            [mine('n1', 4 * DAY), theirs('k1', 3 * DAY)],
+            [mine('n1', 3_600_000)],
+        ]) {
+            net.answer = node({ getMessages: lines });
+            await renderIn('en');
+            expect(shown(), JSON.stringify(lines.map((l) => l.id))).toHaveLength(0);
+            act(() => root.unmount());
+            root = createRoot(host);
+        }
+    });
+
+    it('a chat still a message request (mine, waiting): nothing, as the node withholds the cursor until they accept', async () => {
+        net.answer = node({
+            getConversation: { ...DM_CONVERSATION, request: { state: 'pending', from: ME.publicKey, at: iso(now - 5 * DAY) } },
+            getMessages: [mine('n1', 4 * DAY)],
+        });
+        await renderIn('en');
+        expect(host.textContent).toContain('Yes, come by at five');
+        expect(shown()).toHaveLength(0);
+    });
+
+    it('in the pseudo-locale its words came through t()', async () => {
+        net.answer = node({ getMessages: [mine('n1', 26 * 3_600_000)] });
+        await renderIn('xx');
+        expect(shown()[0]?.textContent).toBe(pseudoLocalise('Not seen yet.'));
+        expect(bypassing()).toEqual([]);
     });
 });

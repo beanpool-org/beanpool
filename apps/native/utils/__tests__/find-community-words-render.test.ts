@@ -41,7 +41,7 @@ vi.mock('react-native-safe-area-context', () => ({
     useSafeAreaInsets: () => ({ top: 24, bottom: 0, left: 0, right: 0 }),
 }));
 vi.mock('react-native-keyboard-controller', () => ({ KeyboardAwareScrollView: ({ children }: { children?: ReactNode }) => createElement('div', null, children) }));
-vi.mock('expo-router', () => ({ router: { push: vi.fn(), navigate: vi.fn(), replace: vi.fn(), back: vi.fn() }, useLocalSearchParams: () => ({}), ErrorBoundary: () => null }));
+vi.mock('expo-router', () => ({ router: { push: vi.fn(), navigate: vi.fn(), replace: vi.fn(), back: vi.fn() }, useLocalSearchParams: () => ({}), useFocusEffect: () => {}, ErrorBoundary: () => null }));
 vi.mock('@expo/vector-icons', () => ({ MaterialCommunityIcons: ({ name }: { name: string }) => createElement('i', { 'data-icon': name }) }));
 vi.mock('expo-status-bar', () => ({ StatusBar: () => null }));
 vi.mock('expo-clipboard', () => ({ setStringAsync: vi.fn(async () => undefined) }));
@@ -77,6 +77,8 @@ vi.mock('../community-directory', async () => {
         communityLabel: (c: { name: string }) => c.name, communityFacts: () => '',
         // As utils/community-directory.ts has it (tested there): core's rule, in the member's language.
         notAnsweringLine: (c: { lastSeenAt?: string | null }) => (core.notAnsweringLately(c.lastSeenAt) ? core.t(core.FIND_COMMUNITY_WORDS.notAnswering) : null),
+        // And the listing promise's lines (mothership A3), core's rule joined as the card joins them.
+        promiseLine: (c: object) => { const lines = core.communityPromiseLines(c); return lines.length ? lines.join(' · ') : null; },
     };
 });
 vi.mock('../knock', () => ({
@@ -114,9 +116,11 @@ async function render(): Promise<HTMLElement> {
     const host = document.createElement('div');
     document.body.appendChild(host);
     await act(async () => { createRoot(host).render(createElement(FindCommunityScreen as any) as unknown as Parameters<Root['render']>[0]); });
-    // The typed town, then the list read from it.
+    // The typed town, then the list read from it. Two bare flushes were not always enough on a loaded CI runner (the far
+    // line read null, merge queue run 42529007387), so a few real ticks follow, as the quiet-community case below does.
     await act(async () => {});
     await act(async () => {});
+    for (let i = 0; i < 4; i++) await act(async () => { await new Promise((r) => setTimeout(r, 1)); });
     return host;
 }
 const line = (host: HTMLElement, id: string) => host.querySelector(`[data-testid="${id}"]`)?.textContent ?? null;
@@ -175,5 +179,125 @@ describe('a community gone quiet says so under its name (front doors S13)', () =
         setLanguage('fr', [FR]);
         listing.communities = [{ ...lismore('a', 12), lastSeenAt: hoursAgo(40) }];
         expect(quiet(await render(), 'a')).toBe('Ne répond pas ces derniers temps');
+    });
+});
+
+describe('the listing promise under a community\'s name (mothership A3)', () => {
+    const promised = (host: HTMLElement, key: string) => line(host, `find-promise-${key}`);
+    const PROMISE = { v: 1, owners: 2, backups: true, reports: true, notice: true };
+    const inDays = (n: number) => new Date(Date.now() + n * 86_400_000).toISOString().slice(0, 10);
+
+    it('says "Keeps the listing promise", "Accepting members" and the closing day, as the directory gave them', async () => {
+        listing.communities = [{ ...lismore('a', 12), promise: PROMISE, acceptingKnocks: true, closingOn: inDays(20) }];
+        const text = promised(await render(), 'a');
+        expect(text).toContain('Keeps the listing promise');
+        expect(text).toContain('Accepting members');
+        expect(text).toContain('Closing on ');
+        expect(text).not.toContain('{date}');
+    });
+
+    it('"New listing" when the node says it has no promise; nothing at all from an older node', async () => {
+        listing.communities = [
+            { ...lismore('a', 12), promise: null, acceptingKnocks: false, closingOn: null },
+            lismore('b', 20),
+        ];
+        const host = await render();
+        expect(promised(host, 'a')).toBe('New listing');
+        expect(promised(host, 'b')).toBeNull();
+    });
+
+    it('in the member\'s language', async () => {
+        setLanguage('fr', [{
+            [FIND_COMMUNITY_WORDS.keepsPromise]: 'Tient sa promesse d’inscription',
+            [FIND_COMMUNITY_WORDS.acceptingMembers]: 'Accepte des membres',
+        }]);
+        listing.communities = [{ ...lismore('a', 12), promise: PROMISE, acceptingKnocks: true }];
+        expect(promised(await render(), 'a')).toBe('Tient sa promesse d’inscription · Accepte des membres');
+    });
+});
+
+/**
+ * The rule on Find a community's yes (Marty, board card balance-rule-other-doors, 3 Nov 2026: "Yes, show the sentence"):
+ * a community that said yes offers Join, and above it, where that community confirms its members, the one sentence its
+ * join screen and rules page say, read from the community itself. Nothing to tick or tap. Before this the yes said
+ * nothing of the rule: the "rule on" tests fail there.
+ */
+describe("the community's rule on Find a community's yes", () => {
+    const RULE = { known: true, knownFloor: 100, debtLinePct: 50, quietDays: 60, debtLineFrom: null, quietDaysFrom: null };
+    const SENTENCE = "The admins also keep a list of confirmed members who owe more than half their credit line, or are in debit and haven't made a sale for 60 days.";
+    const ruleAnswer = { body: null as Record<string, unknown> | null, asked: [] as string[] };
+    const realFetch = globalThis.fetch;
+    beforeEach(async () => {
+        ruleAnswer.body = null;
+        ruleAnswer.asked = [];
+        globalThis.fetch = vi.fn(async (input: unknown) => {
+            const u = String(input);
+            ruleAnswer.asked.push(u);
+            if (u.endsWith('/api/community/known-rule')) {
+                return ruleAnswer.body
+                    ? new Response(JSON.stringify(ruleAnswer.body), { status: 200 })
+                    : new Response('{"error":"Not found"}', { status: 404 });
+            }
+            throw new TypeError(`Network request failed: ${u}`);
+        }) as typeof fetch;
+        const knock = await import('../knock');
+        vi.mocked(knock.knockCardState).mockReturnValue({ kind: 'invited', note: 'A member invited you. Join now to become a member.', invite: 'BP-LISA-0001' } as any);
+    });
+    afterEach(async () => {
+        globalThis.fetch = realFetch;
+        const knock = await import('../knock');
+        vi.mocked(knock.knockCardState).mockReturnValue({ kind: 'ask' } as any);
+    });
+    const yes = async () => {
+        listing.communities = [lismore('a', 12)];
+        const host = await render();
+        for (let i = 0; i < 6; i++) await act(async () => { await new Promise((r) => setTimeout(r, 1)); });
+        return host;
+    };
+
+    it('rule on: the sentence above Join, read from that community, and nothing to tick', async () => {
+        ruleAnswer.body = RULE;
+        const host = await yes();
+        expect(host.querySelector('[aria-label="Join Lismore a"]')).not.toBeNull();
+        expect(line(host, 'find-join-rule')).toBe(SENTENCE);
+        expect(ruleAnswer.asked).toContain('https://a.example/api/community/known-rule');
+        expect(host.querySelector('input[type="checkbox"]')).toBeNull();
+    });
+
+    it("rule on, in the member's language: the catalog's sentence, its numbers filled", async () => {
+        const fs = await import('node:fs');
+        const path = await import('node:path');
+        const coreDe = JSON.parse(fs.readFileSync(path.resolve(__dirname, '../../../../packages/beanpool-core/words/de.json'), 'utf8'));
+        setLanguage('de', [coreDe]);
+        ruleAnswer.body = RULE;
+        const said = line(await yes(), 'find-join-rule');
+        expect(said).not.toBeNull();
+        expect(said).not.toBe(SENTENCE);
+        expect(said).toContain('60');
+        expect(said).not.toMatch(/[{}]/);
+    });
+
+    it('rule off: Join, and no sentence', async () => {
+        ruleAnswer.body = { known: false };
+        const host = await yes();
+        expect(host.querySelector('[aria-label="Join Lismore a"]')).not.toBeNull();
+        expect(line(host, 'find-join-rule')).toBeNull();
+    });
+
+    it('an older node (404): no sentence', async () => {
+        ruleAnswer.body = null;
+        const host = await yes();
+        expect(host.querySelector('[aria-label="Join Lismore a"]')).not.toBeNull();
+        expect(line(host, 'find-join-rule')).toBeNull();
+    });
+
+    it('a community not yet asked: Ask to join, and nothing read for the rule', async () => {
+        const knock = await import('../knock');
+        vi.mocked(knock.knockCardState).mockReturnValue({ kind: 'ask' } as any);
+        ruleAnswer.body = RULE;
+        const host = await yes();
+        expect(host.querySelector('[aria-label="Ask to join Lismore a"]')).not.toBeNull();
+        expect(line(host, 'find-join-rule')).toBeNull();
+        expect(ruleAnswer.asked.filter((u) => u.endsWith('/known-rule'))).toEqual([]);
     });
 });

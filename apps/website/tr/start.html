@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Bir topluluk başlatın — BeanPool</title>
-    <meta name="description" content="Her topluluk kendi düğümünde çalışır: o topluluğun üyelerini, gönderilerini ve defterini tutan küçük bir sunucu. Yerel biri bunu çalıştırır. Kasabanızda veya vadinizde henüz bir tane yoksa, o kişi siz olabilirsiniz.">
+    <meta name="description" content="Evde boşta duran bir bilgisayarda ya da kiralık küçük bir sunucuda bir BeanPool topluluğu başlatın: ne gerektiği, adresinizi nasıl seçeceğiniz ve kurmak için yapıştıracağınız tek blok.">
     <link rel="icon" type="image/png" href="../favicon.png">
     <link rel="stylesheet" href="../fonts/fonts.css">
     <link rel="stylesheet" href="../style.css?v=2.9">
@@ -19,6 +19,7 @@
         /* The button keeps its own colours: .legal-content a would write its words amber on the amber fill */
         .start-community a.btn-primary, .start-community a.btn-primary:hover { color: var(--on-accent); min-height: 48px; text-decoration: none; text-align: center; }
     </style>
+    <link rel="canonical" href="https://beanpool.org/tr/start">
     <link rel="alternate" hreflang="en" href="https://beanpool.org/start">
     <link rel="alternate" hreflang="es" href="https://beanpool.org/es/start">
     <link rel="alternate" hreflang="pt" href="https://beanpool.org/pt/start">
@@ -45,6 +46,17 @@
     <link rel="alternate" hreflang="ja" href="https://beanpool.org/ja/start">
     <link rel="alternate" hreflang="ko" href="https://beanpool.org/ko/start">
     <link rel="alternate" hreflang="x-default" href="https://beanpool.org/start">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="BeanPool">
+    <meta property="og:title" content="Bir topluluk başlatın — BeanPool">
+    <meta property="og:description" content="Evde boşta duran bir bilgisayarda ya da kiralık küçük bir sunucuda bir BeanPool topluluğu başlatın: ne gerektiği, adresinizi nasıl seçeceğiniz ve kurmak için yapıştıracağınız tek blok.">
+    <meta property="og:url" content="https://beanpool.org/tr/start">
+    <meta property="og:image" content="https://beanpool.org/og-image.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="The BeanPool bean logo beside the words BeanPool and Exchange for Communities, Not Commercial Banks">
+    <meta property="og:locale" content="tr_TR">
+    <meta name="twitter:card" content="summary_large_image">
 </head>
 <body>
     <!-- Navigation Bar -->
@@ -150,6 +162,7 @@
     </nav>
 
         <main class="legal-content start-community">
+    <div class="website-machine-banner"><p>Makine çevirisi. <a href="../start.html">İngilizce aslını okuyun →</a></p></div>
         <h1>Bir topluluk başlatın</h1>
         <p class="lede">Her topluluk kendi düğümünde çalışır: o topluluğun üyelerini, gönderilerini ve defterini tutan küçük bir sunucu. Yerel biri bunu çalıştırır. Kasabanızda veya vadinizde henüz bir tane yoksa, o kişi siz olabilirsiniz.</p>
 
@@ -219,10 +232,14 @@ docker compose exec beanpool-node beanpool claim</code>
             </div>
         </div>
 
+        <h3 class="run-node-sub" id="hostinger">Ya da kiralık bir sunucuda: tek tık</h3>
+        <p>Hostinger sunucuyu sizin için kurabilir. Düğme, BeanPool'un zaten seçili olduğu Docker barındırma sayfasını açar: bir paket seçin, hesabınızı oluşturun ve ödeyin. En düşük fiyat için iki yıl peşin ödeme gerekir. Sunucu çalışmaya başlayınca Hostinger panelinde terminalini açın ve örnekteki adres yerine sunucunun IP adresiyle şunu çalıştırın: <code>docker exec -it beanpool-node beanpool claim --ip 203.0.113.7</code></p>
+        <p class="run-node-host"><a href="https://www.hostinger.com/docker-hosting?compose_url=https://raw.githubusercontent.com/beanpool-org/beanpool/main/install/docker-compose.yml" class="btn btn-primary" target="_blank" rel="noopener">Hostinger'da kur</a></p>
+
         <h3 class="run-node-sub">Son satır: beanpool claim</h3>
         <ol class="run-node-steps">
-            <li><strong>Kod ve QR.</strong> Tek seferlik bir talep kodu ve bir QR kodu gösterir. QR kodunu telefonunuzun kamerasıyla tarayın veya BeanPool'u açın, <strong>Topluluğunuzu bulun</strong> altına sunucunun adresini yazın ve <strong>Talep Et</strong>'e dokunun. O telefon sahip olur.</li>
-            <li><strong>Ayarlar.</strong> Adresinizi (veya sunucunun kendi adresini) ardından <strong>/settings</strong> yazarak açın. Kurulum sihirbazı topluluğunuza ad verir, ikinci bir sahip eklemenizi ister ve üç kurucu davet oluşturur. Yakındaki kişilerin sizi bulabilmesi için Düğüm Kimliği altında haritadaki yerinizi belirleyin.</li>
+            <li><strong>Kod ve QR.</strong> Tek seferlik bir talep kodu, bir QR kodu ve numaralı olarak sonraki adımları gösterir. Önce topluluğun sahibi olacak telefona BeanPool'u <a href="https://play.google.com/store/apps/details?id=org.beanpool.pillar&amp;hl=tr" target="_blank" rel="noopener">Google Play</a> veya <a href="https://apps.apple.com/au/app/bean-pool/id6761870086" target="_blank" rel="noopener">App Store</a>'dan yükleyin. Ardından QR kodunu telefonunuzun kamerasıyla tarayın ya da BeanPool'u açıp ilk ekranında <strong>Katılmanın başka yolları ›</strong> seçeneğine, ardından <strong>Kurduğun bir sunucuyu sahiplen</strong> seçeneğine dokunun (telefonda zaten bir hesap varsa: üstteki fasulyeye, ardından <strong>Yeni bir topluluk sunucusu kur</strong> seçeneğine dokunun). Sahiplenme yalnızca telefon uygulamasından yapılır. Sahiplenme, davet olmadan ve BeanPool projesinden hiçbir şey gerekmeden o telefonda BeanPool hesabınızı oluşturur: adınızı yazın, <strong>Sahiplen ve sahip ol</strong> seçeneğine dokunun ve gösterilen 12 kelimeyi bir yere yazın. Zaten hesabı olan bir telefon o hesapla sahiplenir. O telefon sahip olur.</li>
+            <li><strong>Ayarlar.</strong> Adresinizi (veya sunucunun kendi adresini) ardından <strong>/settings</strong> yazarak açın: temel ayarlarınızı (Core settings) onaylayın, bir kurtarma kodu oluşturun, ikinci bir sahip ekleyin ve ilk üyelerinizi davet edin. İlk üçünden biri yapılmadığı sürece Ayarlar'ın ana sayfası (Home) onu <strong>Action Required</strong> (Eylem Gerekli) altında listeler. Home'daki Cold-Start sihirbazı isteğe bağlıdır: son adımı, yazdırabileceğiniz üç kurucu davet oluşturur. Yakındaki kişilerin sizi bulabilmesi için Node Identity altında haritadaki yerinizi belirleyin.</li>
         </ol>
         <p class="run-node-note">Blok <strong>No claim code after 5 minutes</strong> diyorsa veya <code>beanpool claim</code> komutu <strong>This community has no claim code waiting</strong> diyorsa sunucunun başlatılması henüz bitmemiştir: <code>docker compose logs beanpool-node</code> nerede olduğunu gösterir. Günlük topluluğun henüz bir sahibi olmadığını ve bir talep koduna sahip olduğunu söylediğinde, son satırı tekrar çalıştırın. Tüm adımlar operatör kılavuzunun <a href="../guide/operators/first-time-setup.html">ilk kurulum</a> bölümündedir.</p>
 

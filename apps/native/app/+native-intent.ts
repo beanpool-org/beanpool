@@ -5,12 +5,15 @@ import { postIdFromLink } from '../utils/event-extras';
 import { isAuthReturnLink } from '../utils/auth-return';
 import { linkCarriesInvite } from '../utils/welcome-invite';
 import { claimRouteFromSystemPath } from '../utils/claim-link';
+import { hallRouteFromSystemPath } from '../utils/hall-link';
 import { pairRouteFromSystemPath } from '../utils/pair-link';
+import { pairInRouteFromSystemPath } from '../utils/pair-in';
 import { holdStartUpLinkRoute } from '../utils/member-landing';
 import { globalLinkRoute, isGlobalLink, isGlobalPath, type PhoneAtLink } from '../utils/global-link';
 import { doorLinkFromSystemPath, doorLinkRoute, type DoorLink } from '../utils/open-door';
 import { cardRouteFromSystemPath, isCommunityCardPath } from '../utils/community-card-link';
 import { isPeekPath, peekRouteFromSystemPath } from '../utils/peek-link';
+import { forumLinkFromSystemPath, forumLinkRoute, isForumPath, type ForumPhone } from '../utils/forum-link';
 
 /**
  * What the global community's link needs to know about the phone: whether it keeps a key, whether a join wizard was left
@@ -70,6 +73,47 @@ export async function routeDoorLink(
 }
 
 /**
+ * What a forum link needs to know about the phone (utils/forum-link.ts): the community in use, and whether the phone reads it
+ * as a visitor (a guest there whose forum anyone may read: utils/forum-public.ts visitorForumHere) or as a member (a key, and
+ * not a guest there), and whether a join wizard is half done (utils/onboarding-state.ts: its key and no guest mark would read as
+ * a member's). Read from the phone only, when such a link arrives; the modules load then, not with the router.
+ */
+async function phoneAtForumLink(): Promise<ForumPhone> {
+    const [{ anchorUrl }, { isGuestNode }, { loadIdentity }, { visitorForumHere }, { getPendingOnboarding }] = await Promise.all([
+        import('../utils/node-post'),
+        import('../utils/nodes'),
+        import('../utils/identity'),
+        import('../utils/forum-public'),
+        import('../utils/onboarding-state'),
+    ]);
+    const wizardPending = !!(await getPendingOnboarding());
+    const anchor = await anchorUrl();
+    if (!anchor) return { anchor: null, reader: 'elsewhere', wizardPending };
+    if (await isGuestNode(anchor)) return { anchor, reader: (await visitorForumHere()) ? 'visitor' : 'elsewhere', wizardPending };
+    return { anchor, reader: (await loadIdentity().catch(() => null)) ? 'member' : 'elsewhere', wizardPending };
+}
+
+/**
+ * A forum link, or any other path into a forum screen (utils/forum-link.ts): the named community's forum when it is the one in
+ * use, else nothing new. Read as {@link routeGlobalLink} reads the phone: one that can't be read opens nothing new either.
+ */
+export async function routeForumLink(
+    path: string, initial: boolean, readPhone: () => Promise<ForumPhone> = phoneAtForumLink,
+): Promise<string | null> {
+    const link = forumLinkFromSystemPath(path);
+    if (!link) return initial ? '/' : null;
+    let phone: ForumPhone;
+    try {
+        phone = await readPhone();
+    } catch {
+        return initial ? '/' : null;
+    }
+    const route = forumLinkRoute(link, phone, initial);
+    if (initial && route && route !== '/') holdStartUpLinkRoute();
+    return route;
+}
+
+/**
  * Intercept incoming native deep links before Expo Router matches routes.
  * Hands OAuth callbacks (e.g. Google, Facebook) to the waiting sign-in without navigating,
  * and prevents unmatched route errors.
@@ -114,6 +158,13 @@ export function redirectSystemPath({ path, initial }: { path: string; initial: b
         if (initial) holdStartUpLinkRoute();
         return pairRoute;
     }
+    // The other way (front doors S9): a browser's "bring my account to the phone" code opened from the camera app. The
+    // screen reads the whole link with its own strict grammar and sends nothing before the member's tap (utils/pair-in.ts).
+    const pairInRoute = pairInRouteFromSystemPath(path);
+    if (pairInRoute) {
+        if (initial) holdStartUpLinkRoute();
+        return pairInRoute;
+    }
 
     // The global community's smart link, `https://beanpool.org/global` or `beanpool://global` (utils/global-link.ts): the
     // first screen's door with no account; for one, what the phone's one rule for the global community offers it (the
@@ -132,6 +183,12 @@ export function redirectSystemPath({ path, initial }: { path: string; initial: b
     // (`from=link`), never with any other param a link carried.
     const doorLink = doorLinkFromSystemPath(path);
     if (doorLink) return routeDoorLink(doorLink, initial);
+
+    // The forum's public pages' "Open in the app", `beanpool://forum?node=…[&topic=…]` (utils/forum-link.ts, slice F7), and any
+    // other path into a forum screen: never handed on, where it would open whatever sits at that path on the community in use.
+    // The named community's forum when it is the one in use (a visitor's topic or tab, a member's topic or list); else nothing
+    // new. Before the sign-in checks: a forum link is never a provider's return.
+    if (isForumPath(path)) return routeForumLink(path, initial);
 
     const isAuthCallback =
         path.includes('auth/facebook') ||
@@ -163,6 +220,14 @@ export function redirectSystemPath({ path, initial }: { path: string; initial: b
     // waiting, because the process that started it is gone, so the app opens as it does from its icon.
     if (isAuthReturnLink(path)) {
         return initial ? '/' : null;
+    }
+
+    // Lights-out H2: the hall poster's `beanpool://hall?at=…&for=…` (utils/hall-link.ts): the hall screen, with only the
+    // fields that passed their checks. The screen asks the laptop nothing until the member taps Join.
+    const hallRoute = hallRouteFromSystemPath(path);
+    if (hallRoute) {
+        if (initial) holdStartUpLinkRoute();
+        return hallRoute;
     }
 
     // `beanpool://claim?node=…[&id=…][&code=…]` (utils/claim-link.ts): the claim screen, with only the fields that passed

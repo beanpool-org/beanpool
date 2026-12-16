@@ -124,14 +124,19 @@ export async function launch() {
 }
 
 /**
- * A fresh page on Settings, signed in (the node's mocked answer: this browser holds a live password session, the
- * httpOnly cookie the password sign-in sets; nothing is put in web storage), opened on `screen`.
+ * A fresh page on Settings, signed in (the node's mocked answer: this browser holds a live key session as an owner, the
+ * httpOnly cookie the phone sign-in sets; nothing is put in web storage), opened on `screen`.
  * `hash` lets a caller open the key sign-in hand-off link instead (e.g. '#handoff=…&section=disputes').
  * `overrides` maps an API path to a function that edits the fixture's reply.
  * `handoffRole` is the role the hand-off link signs in as ('moderator' opens the moderator's Reports screen).
  * `colorScheme` is the phone's light or dark setting (dark unless asked).
+ * `publicOrigin` (e.g. 'https://riverbend.beanpool.org') makes the page believe it is served from that address, so Settings
+ * says that address (Home's chip, the setup wizard, the sign-in links) and not 127.0.0.1 and a random port: the manual's
+ * pictures use it (manual-shots.mjs). Every request to it is answered from the local build, so nothing leaves this machine.
+ * `rewriteBody` (optional) edits the text of every answer the fixtures give, after `overrides`: the manual's pictures use it
+ * to swap the stress fixtures' names for plain ones in one place.
  */
-export async function openSettings(browser, origin, { width, height = 800, textScale = 1, screen = { tab: 'home' }, hash = '', signedIn = true, systemFont = false, overrides = {}, handoffRole = 'owner', colorScheme = 'dark' }) {
+export async function openSettings(browser, origin, { width, height = 800, textScale = 1, screen = { tab: 'home' }, hash = '', signedIn = true, systemFont = false, overrides = {}, handoffRole = 'owner', colorScheme = 'dark', publicOrigin = '', rewriteBody = undefined }) {
     const context = await browser.newContext({
         viewport: { width, height },
         deviceScaleFactor: 1,
@@ -161,14 +166,26 @@ export async function openSettings(browser, origin, { width, height = 800, textS
         // The app's one-time sign-in link: any well-formed token is accepted here, as an owner (or `handoffRole`).
         let { status, json } = url.pathname === '/api/local/admin/auth/exchange'
             ? { status: 200, json: { role: handoffRole, memberPubkey: 'f'.repeat(64), csrfToken: 'fixture-csrf' } }
-            // Signed in: the browser's cookie is a live password session, as after the password sign-in.
+            // Signed in: the browser's cookie is a live key session, as after the phone sign-in.
             : signedIn && url.pathname === '/api/local/admin/auth/session'
-                ? { status: 200, json: { authenticated: true, isKeySession: false, isPasswordSession: true, role: 'owner', memberPubkey: null } }
+                ? { status: 200, json: { authenticated: true, isKeySession: true, role: 'owner', memberPubkey: 'f'.repeat(64), callsign: 'Ada' } }
                 : mockResponse(req.method(), url.pathname, url.searchParams, req.postData() || '');
         // A screen that shows only on some nodes (e.g. a primary rather than a standby): `overrides[path]` edits the reply.
         if (overrides[url.pathname]) json = overrides[url.pathname](json);
-        await route.fulfill({ status, contentType: 'application/json', body: JSON.stringify(json) });
+        const text = JSON.stringify(json);
+        await route.fulfill({ status, contentType: 'application/json', body: rewriteBody && text !== undefined ? rewriteBody(text) : text });
     });
+    if (publicOrigin) {
+        // Registered after the /api route above, so it is asked first: the page's own files come from the local build (the
+        // policy header with them), while /api, /proxy and the harness font are passed on to the handlers that answer them.
+        // A request this does not answer still falls to the rule above that refuses every host but 127.0.0.1.
+        const publicHost = new URL(publicOrigin).host;
+        await page.route((url) => url.host === publicHost, async (route) => {
+            const url = new URL(route.request().url());
+            if (/\/(api|proxy)\//.test(url.pathname) || url.pathname.startsWith('/__harness/')) return route.fallback();
+            await route.fulfill({ response: await route.fetch({ url: `${origin}${url.pathname}${url.search}` }) });
+        });
+    }
     await page.addInitScript(({ tab, css }) => {
         try {
             localStorage.setItem('bp_settings_active_tab', tab);
@@ -186,7 +203,7 @@ export async function openSettings(browser, origin, { width, height = 800, textS
         }
     }, { tab: screen.tab, css: (systemFont ? '' : FONT_CSS) + (textScale !== 1 ? TEXT_SCALE_CSS(textScale) : '') });
 
-    await page.goto(`${origin}/settings/${hash}`);
+    await page.goto(`${publicOrigin || origin}/settings/${hash}`);
     if (signedIn) {
         await page.waitForSelector('main', { timeout: 20000 });
         if (screen.sub) await selectSubTab(page, screen.sub);
@@ -301,7 +318,8 @@ export const ALL_MODALS = [
     { name: 'member-offboard-settles', screen: { tab: 'people', sub: 'directory' }, overrides: IN_A_REMOVALS_GRACE,
         steps: [IN_GRACE_STEP, { in: 'main', button: /^Inspect$/ }, { in: 'modal', button: /Offboard$/ }], shows: ['[data-testid="offboard-settles-removal"]'] },
     { name: 'member-prune-branch', screen: { tab: 'people', sub: 'directory' }, steps: [{ in: 'main', button: /^Inspect$/ }, { in: 'modal', button: /Prune Branch$/ }] },
-    { name: 'member-tier', screen: { tab: 'people', sub: 'directory' }, steps: [{ in: 'main', title: 'Click to upgrade or edit member standing tier' }] },
+    // The badge button (MembersModule.tsx), by its title: renamed on purpose with tiers badge only (12 Nov 2026).
+    { name: 'member-tier', screen: { tab: 'people', sub: 'directory' }, steps: [{ in: 'main', title: 'Give or take back a badge (recognition only: no credit)' }] },
     { name: 'create-treasury', screen: { tab: 'people', sub: 'directory' }, steps: [{ in: 'main', button: /Create Treasury/ }] },
     { name: 'treasury-offer', screen: { tab: 'people', sub: 'directory' }, steps: [{ in: 'main', button: /\+ Post Offer/ }] },
     { name: 'invite-print-sheet', screen: { tab: 'people', sub: 'invites' }, steps: [{ in: 'main', button: /^Generate \d+ Pass/ }, { in: 'main', button: /View Printable Sheet/ }] },

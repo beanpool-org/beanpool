@@ -23,6 +23,7 @@
         /* The key, the command and the file's digest: wrapped anywhere at 320 px, and left to right on every page */
         .rules-content .apk-code { display: block; padding: 0.75rem 1rem; border-radius: var(--radius-sm); background: var(--code-bg); border: 1px solid var(--border); font-family: 'SF Mono', 'Fira Code', 'Courier New', monospace; font-size: 0.88rem; line-height: 1.6; color: var(--accent-ink); overflow-wrap: anywhere; text-align: left; }
     </style>
+    <link rel="canonical" href="https://beanpool.org/hi/android">
     <link rel="alternate" hreflang="en" href="https://beanpool.org/android">
     <link rel="alternate" hreflang="es" href="https://beanpool.org/es/android">
     <link rel="alternate" hreflang="pt" href="https://beanpool.org/pt/android">
@@ -49,6 +50,17 @@
     <link rel="alternate" hreflang="ja" href="https://beanpool.org/ja/android">
     <link rel="alternate" hreflang="ko" href="https://beanpool.org/ko/android">
     <link rel="alternate" hreflang="x-default" href="https://beanpool.org/android">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="BeanPool">
+    <meta property="og:title" content="Android के लिए BeanPool — सीधा डाउनलोड">
+    <meta property="og:description" content="Google Play के बिना Android के लिए BeanPool डाउनलोड करें: वही ऐप, उसी कुंजी से साइन किया हुआ। मौजूदा संस्करण, इसे कैसे इंस्टॉल करें, और कैसे जाँचें कि यह हमारा है।">
+    <meta property="og:url" content="https://beanpool.org/hi/android">
+    <meta property="og:image" content="https://beanpool.org/og-image.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="The BeanPool bean logo beside the words BeanPool and Exchange for Communities, Not Commercial Banks">
+    <meta property="og:locale" content="hi_IN">
+    <meta name="twitter:card" content="summary_large_image">
 </head>
 <body>
     <!-- Navigation Bar -->
@@ -153,13 +165,14 @@
     </nav>
 
     <section class="legal-content glass-panel rules-content">
+    <div class="website-machine-banner"><p>मशीनी अनुवाद। <a href="../android.html">अंग्रेज़ी मूल पढ़ें →</a></p></div>
         <h1>Android के लिए BeanPool, डाउनलोड के रूप में</h1>
         <p class="lede">बिना Google Play वाले Android फ़ोन के लिए, या जहाँ Google Play तक पहुँचना मुश्किल है। ज़्यादातर लोगों को <a href="https://play.google.com/store/apps/details?id=org.beanpool.pillar&amp;hl=hi" target="_blank" rel="noopener">Google Play</a> इस्तेमाल करना चाहिए।</p>
         <p class="callout"><strong>यह वही ऐप है जो Google Play पर है, उसी कुंजी से साइन किया हुआ।</strong> यह आपके फ़ोन पर पहले से मौजूद BeanPool के ऊपर इंस्टॉल होता है, चाहे वह Google Play से आया हो या यहाँ से, और आपका खाता बना रहता है।</p>
 
         <h2 id="download">डाउनलोड करें</h2>
-        <p class="apk-download"><a class="btn btn-primary" id="apk-download" data-apk="url" href="https://github.com/beanpool-org/beanpool/releases/download/android-v1.2.84/BeanPool-1.2.84-306.apk"><span class="apk-label">BeanPool <span data-apk="version">1.2.84</span> APK डाउनलोड करें</span></a></p>
-        <p>संस्करण <span data-apk="version">1.2.84</span>, <span data-apk="mb">160</span> MB की APK फ़ाइल: हो सके तो Wi-Fi इस्तेमाल करें। यह <a href="https://github.com/beanpool-org/beanpool/releases" target="_blank" rel="noopener">GitHub</a> पर BeanPool की रिलीज़ से आती है।</p>
+        <p class="apk-download"><a class="btn btn-primary" id="apk-download" data-apk="url" href="https://github.com/beanpool-org/beanpool/releases/download/android-v1.3.3/BeanPool-1.3.3-327.apk"><span class="apk-label">BeanPool <span data-apk="version">1.3.3</span> APK डाउनलोड करें</span></a></p>
+        <p>संस्करण <span data-apk="version">1.3.3</span>, <span data-apk="mb">166</span> MB की APK फ़ाइल: हो सके तो Wi-Fi इस्तेमाल करें। यह <a href="https://github.com/beanpool-org/beanpool/releases" target="_blank" rel="noopener">GitHub</a> पर BeanPool की रिलीज़ से आती है।</p>
 
         <h2 id="install">इंस्टॉल करें</h2>
         <ol>
@@ -167,7 +180,7 @@
             <li>पहली बार, Android आपसे अपने ब्राउज़र को ऐप इंस्टॉल करने की अनुमति देने को कहता है। खुलने वाली सेटिंग में अनुमति दें, फिर वापस जाएँ।</li>
             <li>इंस्टॉल की पुष्टि करें। अगर BeanPool पहले से आपके फ़ोन पर है, तो Android इसे अपडेट कहता है। फिर BeanPool खोलें।</li>
         </ol>
-        <p id="not-installed">अगर Android कहे कि ऐप इंस्टॉल नहीं हुआ क्योंकि यह आपके फ़ोन पर मौजूद ऐप से टकराता है, तो अपने BeanPool का वर्शन देखें: फ़ोन की सेटिंग्स में, ऐप्स में, फिर BeanPool पर। वर्शन <span data-apk="version">1.2.84</span> या उससे नए को यहाँ से कुछ नहीं चाहिए: उसे रहने दें। उससे पुराना वर्शन किसी दूसरी कुंजी से साइन किया गया था, जैसे कोई टेस्ट कॉपी। ऐसे में अपने 12 शब्द लिख लें (<a href="#words">नीचे</a> देखें), BeanPool अनइंस्टॉल करें, और यह फ़ाइल इंस्टॉल करें। BeanPool खोलें, <strong>पहले से सदस्य हैं? खाता वापस पाएँ</strong> पर टैप करें, फिर <strong>12 शब्दों से वापस पाएँ</strong> पर।</p>
+        <p id="not-installed">अगर Android कहे कि ऐप इंस्टॉल नहीं हुआ क्योंकि यह आपके फ़ोन पर मौजूद ऐप से टकराता है, तो अपने BeanPool का वर्शन देखें: फ़ोन की सेटिंग्स में, ऐप्स में, फिर BeanPool पर। वर्शन <span data-apk="version">1.3.3</span> या उससे नए को यहाँ से कुछ नहीं चाहिए: उसे रहने दें। उससे पुराना वर्शन किसी दूसरी कुंजी से साइन किया गया था, जैसे कोई टेस्ट कॉपी। ऐसे में अपने 12 शब्द लिख लें (<a href="#words">नीचे</a> देखें), BeanPool अनइंस्टॉल करें, और यह फ़ाइल इंस्टॉल करें। BeanPool खोलें, <strong>मैंने पहले BeanPool इस्तेमाल किया है</strong> पर टैप करें, फिर <strong>12 शब्दों से वापस पाएँ</strong> पर।</p>
 
         <h2 id="updates">अपडेट</h2>
         <p>यहाँ से डाउनलोड किया गया ऐप अपने आप अपडेट नहीं होता। नया संस्करण आने पर BeanPool आपको बताता है: इस पेज पर वापस आएँ, उसे डाउनलोड करें, और अपने मौजूदा ऐप के ऊपर इंस्टॉल करें। आपका खाता और ऐप में सब कुछ बना रहता है।</p>
@@ -179,12 +192,12 @@
         <p>यह फ़ाइल उसी कुंजी से साइन की गई है जिससे Google Play वाला BeanPool साइन होता है। इसके प्रमाणपत्र का SHA-256 फ़िंगरप्रिंट यह है:</p>
         <p><code class="apk-code" id="apk-key" dir="ltr">46:<wbr>AA:<wbr>D0:<wbr>CB:<wbr>A8:<wbr>9D:<wbr>1F:<wbr>E7:<wbr>EF:<wbr>F0:<wbr>60:<wbr>99:<wbr>77:<wbr>CE:<wbr>06:<wbr>5D:<wbr>85:<wbr>DD:<wbr>7E:<wbr>AC:<wbr>13:<wbr>57:<wbr>D4:<wbr>48:<wbr>97:<wbr>EC:<wbr>70:<wbr>AF:<wbr>B2:<wbr>02:<wbr>6C:<wbr>81</code></p>
         <p>Android के बिल्ड टूल वाले कंप्यूटर पर यह चलाएँ:</p>
-        <p><code class="apk-code" id="apk-command" dir="ltr">apksigner verify --print-certs <span data-apk="file">BeanPool-1.2.84-306.apk</span></code></p>
+        <p><code class="apk-code" id="apk-command" dir="ltr">apksigner verify --print-certs <span data-apk="file">BeanPool-1.3.3-327.apk</span></code></p>
         <p>इसे वही फ़िंगरप्रिंट दिखाना चाहिए, उसी तरह लिखा हुआ जैसे apksigner लिखता है:</p>
         <p><code class="apk-code" id="apk-digest" dir="ltr">Signer #1 certificate SHA-256 digest: 46aad0cba89d1fe7eff0609977ce065d85dd7eac1357d44897ec70afb2026c81</code></p>
         <p>Android कोई अपडेट तभी इंस्टॉल करता है जब वह उसी कुंजी से साइन हो, इसलिए किसी और कुंजी से साइन की गई फ़ाइल आपके BeanPool की जगह नहीं ले सकती।</p>
         <p>फ़ाइल का अपना SHA-256:</p>
-        <p><code class="apk-code" id="apk-file-sha256" dir="ltr" data-apk="sha256">76dc8a47e74fc8e0f531d678a35a5b94da5c73ec6e3325c0ce395a614fea9f72</code></p>
+        <p><code class="apk-code" id="apk-file-sha256" dir="ltr" data-apk="sha256">4485abe6c5eafcc67050023be5551b17d28ad8aacabb70bbce663ec18dbd051c</code></p>
 
         <h2 id="other-ways">BeanPool पाने के दूसरे तरीके</h2>
         <ul>

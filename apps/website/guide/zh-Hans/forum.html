@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<!-- Generated from packages/beanpool-guide/content/zh-Hans by packages/beanpool-guide/scripts/build.mjs. Do not edit by hand. -->
+<html lang="zh-Hans">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>论坛 — BeanPool members' guide</title>
+    <meta name="description" content="按版块分类、带标题并可在下方回复的话题，供你所在社区的成员使用。包括论坛在哪里、发帖、新成员在全球社区的首个话题、关注话题，以及谁能阅读。">
+    <link rel="canonical" href="https://beanpool.org/guide/zh-Hans/forum">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="BeanPool">
+    <meta property="og:title" content="论坛 — BeanPool members' guide">
+    <meta property="og:description" content="按版块分类、带标题并可在下方回复的话题，供你所在社区的成员使用。包括论坛在哪里、发帖、新成员在全球社区的首个话题、关注话题，以及谁能阅读。">
+    <meta property="og:url" content="https://beanpool.org/guide/zh-Hans/forum">
+    <meta property="og:image" content="https://beanpool.org/og-image.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="The BeanPool bean logo beside the words BeanPool and Exchange for Communities, Not Commercial Banks">
+    <meta property="og:locale" content="zh_CN">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="icon" type="image/png" href="../../favicon.png">
+    <link rel="stylesheet" href="../../fonts/fonts.css">
+    <link rel="stylesheet" href="../../style.css?v=2.5">
+    <style>
+        /* Width only: .legal-content's top margin is what clears the fixed navbar. */
+        .guide { max-width: 760px; }
+        .guide .kicker { color: var(--text-muted); font-size: 0.85rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 0.4rem; }
+        .guide .lede { font-size: 1.1rem; color: var(--text-secondary); margin-bottom: 1.5rem; }
+        .guide h3 { font-family: var(--font-header); color: var(--text-primary); font-size: 1.1rem; margin: 1.4rem 0 0.5rem; }
+        .guide strong { color: var(--text-primary); }
+        .guide .guide-list { list-style: none; padding: 0; margin: 1.5rem 0 0; }
+        .guide .guide-list li { margin: 0 0 0.75rem; }
+        .guide .guide-list a { display: block; padding: 1rem 1.15rem; border: 1px solid var(--border); border-radius: 12px; text-decoration: none; }
+        .guide .guide-list a span { display: block; color: var(--text-secondary); font-size: 0.95rem; margin-top: 0.2rem; }
+        .guide .guide-toc { border: 1px solid var(--border); border-radius: 12px; padding: 0.9rem 1.15rem; margin: 1rem 0 0.5rem; }
+        .guide .guide-toc h2 { margin: 0 0 0.4rem; font-size: 1rem; }
+        .guide .guide-toc ul { margin: 0; padding-left: 1.1rem; }
+        .guide .guide-toc a { display: inline-block; padding: 0.7rem 0; min-height: 48px; box-sizing: border-box; }
+        .guide h2[id], .guide h3[id] { scroll-margin-top: 110px; }
+        .guide .guide-manual, .guide .guide-related { margin-top: 2.5rem; }
+        .guide .guide-foot { margin-top: 2.5rem; padding-top: 1.25rem; border-top: 1px solid var(--border); color: var(--text-muted); font-size: 0.95rem; }
+        .guide-nav .nav-links { gap: 1.25rem; }
+        /* The site hides nav links on phones (the home page has a menu instead); these stay, as 48px targets. */
+        @media (max-width: 768px) { .guide-nav .nav-links a { display: inline-flex !important; align-items: center; min-height: 48px; } }
+        @media (max-width: 480px) {
+            .guide { margin-left: 16px; margin-right: 16px; padding: 1.5rem 1.1rem; }
+            .guide-nav .logo span { display: none; }
+            /* Three links don't fit beside the logo at 320px with large text; the bean logo already goes home. */
+            .guide-nav .nav-inner { padding-left: 16px; padding-right: 16px; }
+            .guide-nav .nav-links a.guide-nav-home { display: none !important; }
+        }
+    </style>
+</head>
+<body>
+    <nav id="navbar" class="guide-nav">
+        <div class="nav-inner">
+            <a href="../../index.html" class="logo"><img src="../../bean.png" alt="BeanPool" style="width: 44px; height: 44px; object-fit: contain; vertical-align: middle; margin-right: 0.2rem;" /> <span>BeanPool</span></a>
+            <div class="nav-links">
+                <a href="../index.html">Members' guide</a>
+                <a href="../../help.html">Help</a>
+                <a href="../../index.html" class="guide-nav-home">Home</a>
+            </div>
+        </div>
+    </nav>
+
+    <main class="legal-content glass-panel guide">
+        <p class="kicker"><a href="../index.html">Members' guide</a> · <a href="../index.html#talk">聊天</a></p>
+        <h1>论坛</h1>
+        <p class="lede">按版块分类、带标题并可在下方回复的话题，供你所在社区的成员使用。包括论坛在哪里、发帖、新成员在全球社区的首个话题、关注话题，以及谁能阅读。</p>
+        <h2>论坛在哪里</h2>
+        <p>在标签栏中点击<strong>聊天</strong>。如果你的社区有论坛，<strong>聊天</strong>顶部会有一个切换开关：<strong>聊天</strong>和<strong>论坛</strong>。<strong>聊天</strong>里是你的消息和群组，和以前一样。<strong>论坛</strong>就是论坛。如果你社区的所有者关闭了论坛，或者它的服务器版本较旧，就没有这个开关，<strong>聊天</strong>与往常一样。手机和网页版都是如此。</p>
+        <p>每个社区都有论坛，除非它的所有者将其关闭，关闭的位置在设置中的<strong>核心设置</strong>下。关闭后，话题会保留，等论坛重新开启时再用，并且会在首页告知成员：“你们社区的所有者更改了它的运作方式：论坛已关闭。话题会保留，等论坛重新开启时再用。”</p>
+        <p>在手机上，你还可以用<strong>添加卡片</strong>在首页添加一张<strong>论坛</strong>卡片：它会显示最新的话题，并带有<strong>打开论坛 ›</strong>。网页版暂时没有论坛卡片。</p>
+        <p>如果这部手机还加入了全球社区，你其他每个社区的论坛都会显示<strong>全球论坛 ›</strong>。点按它即可切换到全球社区的论坛。网页版没有这一行。</p>
+        <h2>版块与话题</h2>
+        <p>论坛分为若干版块，每个话题都属于其中一个版块。顶部的<strong>所有版块</strong>用来选择要显示的版块，或显示全部。置顶话题排在最前，其后是最近有新回复的话题。每个话题会显示它有多少条回复，你关注的话题如果有你还没读的回复，会标上<strong>新回复</strong>。</p>
+        <p>全球社区的论坛一开始有这些版块：<strong>BeanPool 的新消息</strong>、<strong>自我介绍</strong>、<strong>在你附近发起一个社区</strong>、<strong>技能与教程</strong>和<strong>给 BeanPool 的想法</strong>。在<strong>BeanPool 的新消息</strong>中，只有所有者和管理员可以发起话题，任何人都可以回复。本地社区的论坛一开始有<strong>综合</strong>和<strong>给我们社区的想法</strong>。</p>
+        <h2>发起话题</h2>
+        <p>点按<strong>＋ 新话题</strong>。选择一个<strong>版块</strong>，写下<strong>标题</strong>（最多 100 个字符）和<strong>你想说什么？</strong>（最多 5,000 个字符），如果你愿意，还可以填写<strong>地点，用文字描述（可选）</strong>，例如“市政厅附近”（最多 80 个字符）。地点只是文字：绝不会在地图上标出位置。你最多可以添加 3 张照片，每张最长边最多 800 像素。然后点按<strong>发布话题</strong>。</p>
+        <h2>回复</h2>
+        <p>打开一个话题，在底部的<strong>写一条回复…</strong>中输入，最多 3,000 个字符，然后点按<strong>发送</strong>。照片按钮最多可添加 3 张照片（网页版中是<strong>📎</strong>）。回复按写下的先后顺序列在话题下方，每次显示 30 条：<strong>显示更多回复</strong>会带出接下来的回复。</p>
+        <ul>
+            <li><strong>回应其中一条回复：</strong>点按它上面的<strong>⋯</strong>，然后点按<strong>回复</strong>。你的回复会引用它，就像聊天一样。<strong>不引用</strong>可以去掉引用。</li>
+            <li><strong>提及某人：</strong>输入<strong>@</strong>和对方的名字，每个帖子最多提及 5 人。</li>
+            <li><strong>链接：</strong>帖子中的网址可以点按，每个帖子最多 5 个。</li>
+            <li><strong>在手机上</strong>，你还没发送的回复会留在输入框里，连同引用和照片，下次打开这个话题时仍然在。</li>
+        </ul>
+        <p>每位成员在任意 24 小时内最多可发起 10 个话题、写 100 条回复。所有者和管理员改用他们社区自己的上限。你删除的帖子仍然计入。</p>
+        <p>论坛里没有语音消息。</p>
+        <h2>帖子的菜单</h2>
+        <p>点按帖子上的<strong>⋯</strong>，可以看到<strong>回复</strong>、<strong>复制</strong>、<strong>举报</strong>、<strong>屏蔽</strong>和对方的名字；在你自己的帖子上还有<strong>移除</strong>。</p>
+        <ul>
+            <li><strong>移除</strong>会先询问：“删除这个帖子？它的文字和照片会对所有人删除。”之后这个帖子显示为<strong>已被作者删除</strong>。</li>
+            <li>移除你自己话题的首帖：如果没有其他人回复过，整个话题都会消失。如果已有人回复，它的标题和首帖文字会消失，显示为<strong>已删除的话题</strong>，并被关闭，他们的回复仍然保留。</li>
+            <li>应用目前还没有<strong>编辑</strong>。想修改你写的内容，请先移除，再重新写一遍。</li>
+        </ul>
+        <p>话题顶部的<strong>⋯</strong>中有<strong>将这个话题静音</strong>和<strong>关闭这个话题</strong>。话题可以由它的作者、所有者或管理员关闭。已关闭的话题仍然可以阅读，并显示“这个话题已关闭，不再接受新回复。”</p>
+        <h2>关注话题</h2>
+        <p>你发起话题或在其中回复时，就会关注这个话题。话题顶部的铃铛可以关注一个你只是读过的话题（<strong>关注这个话题</strong>），再次点按则取消关注（<strong>已关注：点按取消</strong>）。<strong>将这个话题静音</strong>会让你参与的话题保持安静。</p>
+        <ul>
+            <li>你关注的话题里有新回复时，你的铃铛里会增加一行，并发出一条提醒：“你关注的话题有新回复。”更多回复会并入同一行，直到你打开这个话题为止，所以热闹的话题不会塞满你的提醒。一条回复最多提醒该话题的 200 位关注者，最近在其中活跃的人优先。</li>
+            <li>有人提到你时，提醒会说“有人在论坛中提到了你。”，同一个人每小时最多一次。</li>
+            <li>这些提醒有自己的开关：在你的通知设置中的<strong>论坛</strong>（“你关注的话题有新回复、有人提到你，以及首个话题”），手机和网页版都有。参见“通知设置”。</li>
+        </ul>
+        <h2>搜索</h2>
+        <p><strong>搜索论坛</strong>会找出包含你输入的每个词的话题和回复，最新的排在前面。你在任意 24 小时内最多可以搜索 100 次。搜索绝不会显示已被移除或隐藏的帖子、等待初审的话题，或你已屏蔽的人发的帖子。</p>
+        <h2>全球社区的新成员：你的首个话题</h2>
+        <p>在全球社区，新账户会循序渐进地开始：</p>
+        <ul>
+            <li>你可以立即回复。</li>
+            <li>你的首个话题会先等版主查看，其他人才能看到。发布表单会告诉你：“你的首个话题会先由版主查看，然后才会显示。”并说明通常需要多少小时，这是根据最近 20 次初审算出的。等待期间，论坛会显示“你的首个话题‘…’正在等待初审。”，并带有<strong>撤回</strong>，可以把它收回。同一时间只能有一个话题在等待。</li>
+            <li>版主把它发布后，你的铃铛会提示：“你的首个话题‘…’已在论坛中发布。从现在起，你的话题会立即发布。”如果版主不予发布，你会被告知原因，但不会告知是谁查看的。如果 30 天内没有人查看，它会退回给你，你可以重新发起。</li>
+            <li>你的账户还是新账户时，照片只能放在那个首个话题里，由版主先看到。你帖子中的链接只显示为普通文字，提及某人也不会通知对方。</li>
+            <li>在任意 24 小时内，你可以发起 2 个话题、写 10 条回复（如果你是用 12 个词加入的，则为 1 个和 5 条）。</li>
+        </ul>
+        <p>当最初几天过去后（72 小时且有 3 个帖子仍在；如果你是用 12 个词加入的，则为 7 天），或版主发布了你的一个话题，或你被授予角色时，你的账户就不再是新账户。仍然在线的论坛帖子也计入这些帖子。本地社区没有初审：每个话题都立即发布。</p>
+        <p>如果你是全球社区的所有者、管理员或版主，论坛顶部会显示带数字的<strong>等待初审</strong>。打开它，点按<strong>好的，发布</strong>，或点按<strong>否</strong>，然后选择原因（<strong>为什么不行？</strong>）：<strong>垃圾信息或诈骗</strong>、<strong>令人反感或冒犯的内容</strong>、<strong>有误导性</strong>、<strong>不安全或违法</strong>或<strong>违反本社区规则</strong>，然后点按<strong>拒绝</strong>。</p>
+        <h2>谁能阅读</h2>
+        <ul>
+            <li><strong>本地社区的论坛</strong>只供它的成员使用。其他人都无法阅读。</li>
+            <li><strong>全球社区的论坛</strong>目前可由全球社区的成员阅读。在你于那里首次发帖之前，会出现一条消息：“网络上的任何人都可以阅读这个论坛，会显示你的名字，但不会显示你的头像、所在地区或个人资料。”，并带有<strong>发布</strong>和<strong>暂不</strong>。论坛自己的网页还没有建好：现在先告诉你，这样等它们上线时，你写的任何内容都不会出乎意料地变成公开的。服务器在你看到这条消息之前不会接收你的首个帖子。</li>
+            <li><strong>它不像一对一聊天那样上锁。</strong>与市场一样，你所在社区的服务器保存着文字和照片，运营它的人可以读取。你所在社区的所有者、管理员和版主可以阅读每个版块。</li>
+            <li>你永远看不到你已屏蔽的人发的帖子。你原本打开的对方话题会显示“你已屏蔽 {name}，所以你不会再看到对方的话题。”，其中是对方的名字。参见“屏蔽成员”。</li>
+            <li>注销账户会删除你写的每个帖子中的文字和照片；这些帖子随后显示为<strong>已被作者删除</strong>。参见“离开或注销账户”。</li>
+        </ul>
+        <h2>举报帖子</h2>
+        <p>点按帖子上的<strong>⋯</strong>，然后点按<strong>举报</strong>。“本社区的版主会看到这个帖子和你的理由。”举报的理由与其他地方相同。参见“举报问题”。</p>
+        <p>在全球社区，被足够多的人举报的帖子会被隐藏，直到版主查看；其他人看到的是<strong>版主查看期间已隐藏</strong>。版主随后会将其移除，显示为<strong>已被版主删除</strong>，或重新显示它。如果是你的帖子，每一步都会告知你，如果被移除，还会告知原因。在社区使用自动静音的地方，30 天内有三个帖子被版主移除的账户会被静音：静音期间，它不能发起话题或回复，但仍然可以移除或关闭自己的内容。</p>
+        <h2 class="guide-related">Related</h2>
+        <ul class="guide-list">
+            <li><a href="messages.html"><strong>消息</strong><span>发起对话、发送照片、回复、表情回应、编辑、删除、静音以及隐私说明。</span></a></li>
+            <li><a href="notifications.html"><strong>通知设置</strong><span>选择哪些提醒会推送到你的手机，以及活动何时向你发出提醒。</span></a></li>
+            <li><a href="reporting.html"><strong>举报问题</strong><span>向社区协调员反映帖子、活动、动态内容、项目或企业方面的问题。</span></a></li>
+            <li><a href="blocking.html"><strong>屏蔽成员</strong><span>向自己隐藏某人的帖子和消息，并可在日后取消屏蔽。</span></a></li>
+            <li><a href="global-community-limits.html"><strong>全球社区的限制</strong><span>全球社区免费开放，并通过少量限制来维持低成本。内容在最后修改 90 天后归档。每条信息最多 5 张照片，手机保留最近的 500 条信息，你可以关注 3 个地点。</span></a></li>
+            <li><a href="what-the-admins-can-see.html"><strong>管理员可见内容</strong><span>在管理员保留实名名单的社区中：名单记录的内容、谁可以查看、服务器保留哪些数据以及确认身份的含义。</span></a></li>
+            <li><a href="voice-messages.html"><strong>语音消息</strong><span>不用打字，直接录一条消息，可用于一对一聊天或群组的加密聊天。包括哪里可以发送、收听、服务器保留多久，以及哪些内容保持私密。</span></a></li>
+        </ul>
+        <p class="guide-foot">The same guide is in the BeanPool app, and works there without a connection: open Settings, then "Help &amp; how it works" under BeanPool. Every other rule, guide and manual is in the <a href="../../help.html">Help Centre</a>. Guide version 9.</p>
+    </main>
+</body>
+</html>

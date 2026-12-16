@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Mulai sebuah komunitas — BeanPool</title>
-    <meta name="description" content="Setiap komunitas berjalan pada nodenya sendiri: server kecil yang menyimpan anggota, kiriman, dan buku kas komunitas tersebut. Dijalankan oleh warga lokal. Jika kota atau wilayah Anda belum memilikinya, Anda bisa menjadi orangnya.">
+    <meta name="description" content="Mulai komunitas BeanPool di komputer cadangan di rumah atau di server sewaan kecil: apa yang dibutuhkan, cara memilih alamat Anda, dan satu blok yang cukup ditempel untuk memasangnya.">
     <link rel="icon" type="image/png" href="../favicon.png">
     <link rel="stylesheet" href="../fonts/fonts.css">
     <link rel="stylesheet" href="../style.css?v=2.9">
@@ -19,6 +19,7 @@
         /* The button keeps its own colours: .legal-content a would write its words amber on the amber fill */
         .start-community a.btn-primary, .start-community a.btn-primary:hover { color: var(--on-accent); min-height: 48px; text-decoration: none; text-align: center; }
     </style>
+    <link rel="canonical" href="https://beanpool.org/id/start">
     <link rel="alternate" hreflang="en" href="https://beanpool.org/start">
     <link rel="alternate" hreflang="es" href="https://beanpool.org/es/start">
     <link rel="alternate" hreflang="pt" href="https://beanpool.org/pt/start">
@@ -45,6 +46,17 @@
     <link rel="alternate" hreflang="ja" href="https://beanpool.org/ja/start">
     <link rel="alternate" hreflang="ko" href="https://beanpool.org/ko/start">
     <link rel="alternate" hreflang="x-default" href="https://beanpool.org/start">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="BeanPool">
+    <meta property="og:title" content="Mulai sebuah komunitas — BeanPool">
+    <meta property="og:description" content="Mulai komunitas BeanPool di komputer cadangan di rumah atau di server sewaan kecil: apa yang dibutuhkan, cara memilih alamat Anda, dan satu blok yang cukup ditempel untuk memasangnya.">
+    <meta property="og:url" content="https://beanpool.org/id/start">
+    <meta property="og:image" content="https://beanpool.org/og-image.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="The BeanPool bean logo beside the words BeanPool and Exchange for Communities, Not Commercial Banks">
+    <meta property="og:locale" content="id_ID">
+    <meta name="twitter:card" content="summary_large_image">
 </head>
 <body>
     <!-- Navigation Bar -->
@@ -150,6 +162,7 @@
     </nav>
 
         <main class="legal-content start-community">
+    <div class="website-machine-banner"><p>Terjemahan mesin. <a href="../start.html">Baca aslinya dalam bahasa Inggris →</a></p></div>
         <h1>Mulai sebuah komunitas</h1>
         <p class="lede">Setiap komunitas berjalan pada nodenya sendiri: server kecil yang menyimpan anggota, kiriman, dan buku kas komunitas tersebut. Dijalankan oleh warga lokal. Jika kota atau wilayah Anda belum memilikinya, Anda bisa menjadi orangnya.</p>
 
@@ -219,10 +232,14 @@ docker compose exec beanpool-node beanpool claim</code>
             </div>
         </div>
 
+        <h3 class="run-node-sub" id="hostinger">Atau, di server sewaan: satu klik</h3>
+        <p>Hostinger bisa menyiapkan server untuk Anda. Tombol ini membuka halaman hosting Docker Hostinger dengan BeanPool sudah dipilih: pilih paket, buat akun, lalu bayar. Harga termurahnya mengharuskan pembayaran dua tahun di muka. Setelah server berjalan, buka terminalnya di panel Hostinger dan jalankan perintah ini, dengan alamat IP server menggantikan alamat contoh: <code>docker exec -it beanpool-node beanpool claim --ip 203.0.113.7</code></p>
+        <p class="run-node-host"><a href="https://www.hostinger.com/docker-hosting?compose_url=https://raw.githubusercontent.com/beanpool-org/beanpool/main/install/docker-compose.yml" class="btn btn-primary" target="_blank" rel="noopener">Deploy di Hostinger</a></p>
+
         <h3 class="run-node-sub">Baris terakhir: beanpool claim</h3>
         <ol class="run-node-steps">
-            <li><strong>Kode dan QR.</strong> Perintah ini menampilkan kode klaim sekali pakai dan kode QR. Pindai kode QR dengan kamera ponsel Anda, atau buka BeanPool, ketik alamat server di bawah <strong>Temukan komunitas Anda</strong> dan ketuk <strong>Klaim</strong>. Ponsel tersebut menjadi pemilik.</li>
-            <li><strong>Pengaturan.</strong> Buka alamat Anda (atau alamat server itu sendiri) diikuti dengan <strong>/settings</strong>. Panduan penyiapan memberi nama komunitas Anda, meminta Anda menambahkan pemilik kedua, dan membuat tiga undangan awal. Tentukan tempat Anda di peta di bawah Identitas Node agar orang-orang di sekitar dapat menemukan Anda.</li>
+            <li><strong>Kode dan QR.</strong> Perintah ini menampilkan kode klaim sekali pakai, kode QR, dan langkah berikutnya secara bernomor. Pertama, di ponsel yang akan menjadi pemilik komunitas, pasang BeanPool dari <a href="https://play.google.com/store/apps/details?id=org.beanpool.pillar&amp;hl=id" target="_blank" rel="noopener">Google Play</a> atau <a href="https://apps.apple.com/au/app/bean-pool/id6761870086" target="_blank" rel="noopener">App Store</a>. Lalu pindai kode QR dengan kamera ponsel Anda, atau buka BeanPool, ketuk <strong>Cara lain untuk masuk ›</strong> di layar pertamanya, lalu <strong>Klaim server yang kamu pasang</strong> (jika ponsel sudah punya akun: ketuk ikon kacang di atas, lalu <strong>Siapkan server komunitas baru</strong>). Klaim hanya bisa dilakukan dari aplikasi ponsel. Klaim membuat akun BeanPool Anda di ponsel itu, tanpa undangan dan tanpa apa pun dari proyek BeanPool: ketik nama Anda, ketuk <strong>Klaim dan jadi pemilik</strong>, lalu catat 12 kata yang ditampilkan. Ponsel yang sudah punya akun mengklaim dengan akun tersebut. Ponsel tersebut menjadi pemilik.</li>
+            <li><strong>Pengaturan.</strong> Buka alamat Anda (atau alamat server itu sendiri) diikuti dengan <strong>/settings</strong>: konfirmasi pengaturan inti (Core settings), buat kode pemulihan, tambahkan pemilik kedua, dan undang anggota pertama Anda. Selama salah satu dari tiga langkah pertama belum selesai, halaman beranda Pengaturan (Home) mencantumkannya di bawah <strong>Action Required</strong> (Tindakan Diperlukan). Panduan Cold-Start di Home bersifat opsional: langkah terakhirnya membuat tiga undangan awal yang bisa Anda cetak. Tentukan tempat Anda di peta di bawah Node Identity agar orang-orang di sekitar dapat menemukan Anda.</li>
         </ol>
         <p class="run-node-note">Jika blok perintah menyatakan <strong>No claim code after 5 minutes</strong>, atau <code>beanpool claim</code> menyatakan <strong>This community has no claim code waiting</strong>, server belum selesai memulai: <code>docker compose logs beanpool-node</code> menunjukkan statusnya. Setelah log menyatakan komunitas belum memiliki pemilik dan memiliki kode klaim, jalankan baris terakhir lagi. Langkah-langkah selengkapnya ada di <a href="../guide/operators/first-time-setup.html">penyiapan pertama kali</a> pada panduan operator.</p>
 

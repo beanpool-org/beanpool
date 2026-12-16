@@ -3,9 +3,9 @@
  * /api/local/admin/community-shape; scratch/fable-design/DESIGN-community-shape-settings-fable.md §2.4, §2.5, §3.4, §6.1,
  * §7 S2, §8.2).
  *
- *   1. Who: an owner's key session, the phone's hand-off within its step-up, the password with 2FA. Never an admin, a
- *      moderator, an automation token of any scope, a member or nobody; and the phone's hand-off past its step-up. Each
- *      refusal writes nothing.
+ *   1. Who: an owner's key session, the phone's hand-off within its step-up. Never an admin, a moderator, an automation
+ *      token of any scope, a member or nobody; and the phone's hand-off past its step-up. Each refusal writes nothing.
+ *      The node has no admin password: one sent with a code is refused like nobody (section 9).
  *   2. Each setting the route takes, written through the node's own setter, so the node's gates follow it at once; one log
  *      line per setting changed and none for one sent unchanged; an owner alert (`sec.settings`) for every change, the
  *      owner's own included; and, for a members' rule, one notice kept for every member who keeps notices, in the fixed
@@ -29,6 +29,7 @@
 import crypto from 'node:crypto';
 import { isDeepStrictEqual } from 'node:util';
 import type { Shape } from './config/community-shape.js';
+import { signRequest, SIGNED_FOR_HEADER, signedForHost } from './signed-request-test-helper.js';
 
 // The flags the server reads at import, set before anything is imported (every import below is dynamic).
 process.env.NODE_TLS_REJECT_UNAUTHORIZED = '0';
@@ -39,9 +40,6 @@ delete process.env.NODE_PROFILE;
 delete process.env.NODE_PROFILE_ALLOW_CHANGE_FROM;
 delete process.env.PRIVATE_PREVIEW;
 delete process.env.DIRECTORY_UNLISTED;
-process.env.ADMIN_PASSWORD = 'CommunityShapeWrite123!';
-// The suites' seam (scripts/server-suites.mjs sets it too): the password from .env, as on a node from before claim codes.
-process.env.BEANPOOL_SUITE_ENV_PASSWORD = '1';
 // A directory push that got past every hold-back would go here: a closed port on this machine, never the registry.
 process.env.DIRECTORY_REGISTRY_URL = 'http://127.0.0.1:9/directory-register';
 
@@ -55,6 +53,12 @@ type Id = { pk: string; priv: crypto.KeyObject; name: string };
 type Res = { status: number; body: any; headers: Headers };
 const show = (r: Res) => `${r.status} ${JSON.stringify(r.body)?.slice(0, 240)}`;
 const DAY = 86_400_000;
+/**
+ * The story's figures are Beans; the node's are whole hundredths. `hc` turns a Beans figure into hundredths: exact for
+ * every figure here. The known floor's change is `{ on, floor_c, cap_c }` in whole hundredths (community-shape-write.ts),
+ * and the node writes its log lines' values as whole hundredths too.
+ */
+const hc = (beans: number) => Math.round(beans * 100);
 
 function keypair(name: string): Id {
     const { publicKey, privateKey } = crypto.generateKeyPairSync('ed25519');
@@ -66,11 +70,11 @@ async function main(): Promise<void> {
     const { initTls } = await import('./services/tls.js');
     const se = await import('./state-engine.js');
     const { startHttpsServer, resetAdminRateLimit } = await import('./https-server.js');
-    const { ownerSessionHeaders, ownerTokenHeaders, ownerPhoneSessionHeaders, seedOwnerForTests, turnOn2faForTests } = await import('./admin-auth-test-harness.js');
+    const { ownerSessionHeaders, ownerTokenHeaders, ownerPhoneSessionHeaders, seedOwnerForTests } = await import('./admin-auth-test-harness.js');
     const { mintHandshakeToken, consumeHandshakeToken, backdateAdminSessionForTests } = await import('./admin-key-auth.js');
     const { grantNodeRole } = await import('./engine/node-roles.js');
     const { resetGatewayRateLimit } = await import('./gateway-rate-limit.js');
-    const { initAdminPassword, updateLocalConfig } = await import('./config/local-config.js');
+    const { updateLocalConfig } = await import('./config/local-config.js');
     const { resetAdminAuthTarpit } = await import('./admin-auth.js');
     const { pruneAuthAttempts } = await import('./auth-rate-limit.js');
     const { db } = await import('./db/db.js');
@@ -85,7 +89,6 @@ async function main(): Promise<void> {
     const { SHAPE_NOTE_MAX, memberNoticeBody, memberNoticeBodies, memberNoticeTitle } = await import('./config/community-shape-write.js');
     const { NOTICE_LIMITS } = await import('./engine/kept-notices.js');
 
-    initAdminPassword();
     await initTls();
     se.initStateEngine();
     const BASE = `https://localhost:${await startHttpsServer(0)}`;
@@ -97,7 +100,7 @@ async function main(): Promise<void> {
         db.prepare(`INSERT INTO members (public_key, callsign, joined_at, invited_by, invite_code, status, is_visitor, is_treasury)
                     VALUES (?, ?, ?, 'genesis', 'TEST', ?, ?, ?)`).run(id.pk, name, ago(30 * DAY), extra.status ?? 'active', extra.visitor ? 1 : 0, extra.treasury ? 1 : 0);
         setMemberPhoto(db, id.pk, AVATAR);
-        db.prepare(`INSERT OR IGNORE INTO accounts (public_key, balance, last_demurrage_epoch) VALUES (?, 0, 0)`).run(id.pk);
+        db.prepare(`INSERT OR IGNORE INTO accounts (public_key, balance_c, last_demurrage_epoch) VALUES (?, 0, 0)`).run(id.pk);
         return id;
     }
     function sessionHeaders(pub: string, role: 'owner' | 'admin' | 'moderator'): Record<string, string> {
@@ -117,7 +120,8 @@ async function main(): Promise<void> {
             const ts = Date.now();
             const nonce = crypto.randomBytes(16).toString('hex');
             headers['X-Public-Key'] = id.pk;
-            headers['X-Signature'] = crypto.sign(null, Buffer.from(`${method}\n${path.split('?')[0]}\n${ts}\n${nonce}\n${bodyString}`), id.priv).toString('base64');
+            headers['X-Signature'] = signRequest(id.priv, { method, path: path.split('?')[0], timestamp: ts, nonce, body: bodyString });
+            headers[SIGNED_FOR_HEADER] = signedForHost();
             headers['X-Timestamp'] = String(ts);
             headers['X-Nonce'] = nonce;
         }
@@ -343,6 +347,21 @@ async function main(): Promise<void> {
     assert(isDeepStrictEqual(toldEach(nMark), [[SENT('reported posts stay up until a moderator looks.'), SENT('repeat offenders are no longer muted automatically.')].join('\n')]),
         'and when they go off again');
 
+    // Local knowledge (Learn): the owners switch it off and on; members are told, nothing is locked, and back on is the default again.
+    mark = logMark(); nMark = noticeMark();
+    const learnOff = await change({ knowledge: false });
+    assert(learnOff.status === 200 && !('knowledge' in np.getNodeFeatures()) && np.getConfiguredSwitches().knowledge === false
+        && rowOf(OVERRIDE_PREFIX + 'knowledge') !== null && learnOff.body.shape.settings.knowledge.value === false
+        && learnOff.body.shape.settings.knowledge.source === 'owner' && !learnOff.body.shape.kindOnly.some((k: { id: string }) => k.id === 'knowledge'),
+        `Learn off: gone from features, the override written, the shape reads it as the owners' (${show(learnOff)})`);
+    assert(isDeepStrictEqual(linesSince(mark).map((l) => `${l.setting}:${l.old_value}>${l.new_value}`), ['knowledge:on>off']), 'one line in the log');
+    assert(isDeepStrictEqual(toldEach(nMark), [SENT('Learn is off. Its pages are kept for when it is on again.')]), 'members are told Learn is off');
+    nMark = noticeMark();
+    const learnOn = await change({ knowledge: true });
+    assert(learnOn.status === 200 && np.getNodeFeatures().knowledge === true && rowOf(OVERRIDE_PREFIX + 'knowledge') === null
+        && readShape().settings.knowledge.source === 'profile', `Learn on again: the kind's default, no override left (${show(learnOn)})`);
+    assert(isDeepStrictEqual(toldEach(nMark), [SENT('Learn is on, with pages of things worth knowing about your community.')]), 'members are told Learn is on');
+
     // The directory: written, logged, alerted, and no member told.
     mark = logMark(); nMark = noticeMark(); aMark = alerts.length;
     const dir = await change({ listed: false, shareLocation: false, shareMemberCount: false, sharePhone: true, shareHealth: false, shareEmail: false });
@@ -360,15 +379,15 @@ async function main(): Promise<void> {
     assert(beansOff.status === 200 && !np.getNodeFeatures().beans && !np.getProfileSwitches().escrow,
         `a local community whose ledger never moved switches Beans off, escrow with them (${show(beansOff)})`);
     assert(isDeepStrictEqual(toldEach(nMark), [SENT('Beans are off, so there are no prices, sends or credit here.')]), 'and its members are told');
-    await refusedClean('the known floor with no Beans (beans_off)', () => change({ knownFloor: { floor: 1300 } }), 409, 'beans_off', lockWhy(readShape(), 'knownFloor'));
+    await refusedClean('the known floor with no Beans (beans_off)', () => change({ knownFloor: { floor_c: hc(1300) } }), 409, 'beans_off', lockWhy(readShape(), 'knownFloor'));
     await refusedClean('the known floor\'s dial with no Beans (beans_off)', () => change({ knownFloor: { on: true } }), 409, 'beans_off');
     nMark = noticeMark();
-    const beansBack = await change({ beans: true, knownFloor: { floor: 1300 } });
-    assert(beansBack.status === 200 && np.getNodeFeatures().beans && knownFloorSettings().knownFloor === 1300 && knownFloorSettings().confirmation,
+    const beansBack = await change({ beans: true, knownFloor: { floor_c: hc(1300) } });
+    assert(beansBack.status === 200 && np.getNodeFeatures().beans && knownFloorSettings().knownFloor_c === hc(1300) && knownFloorSettings().confirmation,
         `Beans on and the known floor moved in one request: the lock it lifts doesn't refuse it (${show(beansBack)})`);
     assert(isDeepStrictEqual(toldEach(nMark), [[SENT('Beans are on.'), SENT('confirmed members can owe up to 1,300 Beans now (the known floor).')].join('\n')]),
         `members are told both: with Beans back, the dial that read off without them is on again (${JSON.stringify(toldEach(nMark))})`);
-    await refusedClean('Beans off and the known floor moved in one request (beans_off)', () => change({ beans: false, knownFloor: { floor: 1400 } }), 409, 'beans_off');
+    await refusedClean('Beans off and the known floor moved in one request (beans_off)', () => change({ beans: false, knownFloor: { floor_c: hc(1400) } }), 409, 'beans_off');
     assert(np.getNodeFeatures().beans, 'and Beans stayed on: nothing of it was written');
     // The dial is compared with the one the owner set, never the off that Beans-off reads it as (#2415 review r4360287274):
     // a request that asks for the dial off is written off, or refused, never a 200 that leaves it on.
@@ -437,11 +456,11 @@ async function main(): Promise<void> {
     await refusedClean('a good change beside a bad one (all or nothing)', () => change({ decisions: false, autoMute: 'yes' }), 400, 'bad_setting');
     await refusedClean(`a note longer than ${SHAPE_NOTE_MAX}`, () => change({ decisions: false }, 'x'.repeat(SHAPE_NOTE_MAX + 1)), 400, 'bad_note');
     await refusedClean('a note that is no sentence', () => post({ changes: { decisions: false }, note: 42 }), 400, 'bad_note');
-    await refusedClean('the known floor above the cap', () => change({ knownFloor: { floor: 4000, cap: 3000 } }), 400, 'floor_above_cap');
-    await refusedClean('a cap past the most', () => change({ knownFloor: { cap: 9000 } }), 400, 'bad_cap');
-    await refusedClean('a known floor below nothing', () => change({ knownFloor: { floor: -1 } }), 400, 'bad_amount');
+    await refusedClean('the known floor above the cap', () => change({ knownFloor: { floor_c: hc(4000), cap_c: hc(3000) } }), 400, 'floor_above_cap');
+    await refusedClean('a cap past the most', () => change({ knownFloor: { cap_c: hc(9000) } }), 400, 'bad_cap');
+    await refusedClean('a known floor below nothing', () => change({ knownFloor: { floor_c: hc(-1) } }), 400, 'bad_amount');
     await refusedClean('a known floor with a field it has not', () => change({ knownFloor: { amount: 1 } }), 400, 'bad_setting');
-    await refusedClean('a known floor that is no object', () => change({ knownFloor: 1500 }), 400, 'bad_setting');
+    await refusedClean('a known floor that is no object', () => change({ knownFloor: hc(1500) }), 400, 'bad_setting');
     const longOk = await change({ decisions: false }, 'y'.repeat(SHAPE_NOTE_MAX));
     assert(longOk.status === 200 && linesSince(logMark() - 1)[0]?.note?.length === SHAPE_NOTE_MAX, `a note of ${SHAPE_NOTE_MAX} is taken (${longOk.status})`);
     await change({ decisions: true });
@@ -464,16 +483,16 @@ async function main(): Promise<void> {
         `the dial off (${show(dialOff)})`);
     assert(isDeepStrictEqual(toldEach(nMark), [SENT('confirmed members no longer have a known floor, and go back to the credit they have earned.')]), 'members are told');
     nMark = noticeMark();
-    const dialOn = await change({ knownFloor: { on: true, floor: 1500 } }, 'Welcome, neighbours');
+    const dialOn = await change({ knownFloor: { on: true, floor_c: hc(1500) } }, 'Welcome, neighbours');
     lines = linesSince(mark);
-    assert(dialOn.status === 200 && knownFloorSettings().confirmation && knownFloorSettings().knownFloor === 1500, `the dial on and the floor moved (${show(dialOn)})`);
-    assert(isDeepStrictEqual(lines.map((l) => `${l.setting}:${l.old_value}>${l.new_value}`), ['knownFloor.on:on>off', 'knownFloor.on:off>on', 'knownFloor.floor:1300>1500']),
+    assert(dialOn.status === 200 && knownFloorSettings().confirmation && knownFloorSettings().knownFloor_c === hc(1500), `the dial on and the floor moved (${show(dialOn)})`);
+    assert(isDeepStrictEqual(lines.map((l) => `${l.setting}:${l.old_value}>${l.new_value}`), ['knownFloor.on:on>off', 'knownFloor.on:off>on', `knownFloor.floor:${hc(1300)}>${hc(1500)}`]),
         `a line for each part that changed (${JSON.stringify(lines.map((l) => l.setting))})`);
     assert(isDeepStrictEqual(toldEach(nMark), [`${SENT('confirmed members can owe up to 1,500 Beans now (the known floor).')}\n\nFrom the owners: “Welcome, neighbours”`]),
         'members are told the floor they can owe up to, with the note');
     const floorLines = db.prepare(`SELECT action, old_value, new_value, at, actor_pubkey FROM known_floor_log
                                    WHERE member_pubkey IS NULL AND rowid > ? ORDER BY rowid`).all(floorLogMark) as any[];
-    assert(isDeepStrictEqual(floorLines.map((l) => `${l.action}:${l.old_value}>${l.new_value}`), ['confirmation:on>off', 'confirmation:off>on', 'known_floor:1300>1500'])
+    assert(isDeepStrictEqual(floorLines.map((l) => `${l.action}:${l.old_value}>${l.new_value}`), ['confirmation:on>off', 'confirmation:off>on', `known_floor:${hc(1300)}>${hc(1500)}`])
         && floorLines.every((l, i) => l.at === lines[i].at && l.actor_pubkey === owenPk),
         `the known floor's own log keeps its lines too, stamped as the shape's (${JSON.stringify(floorLines)})`);
     const shapeLog = readShape().log.filter((l) => l.setting.startsWith('knownFloor.'));
@@ -483,17 +502,17 @@ async function main(): Promise<void> {
     assert(!readShape().log.some((l) => l.kept === 'known_floor_log'),
         'every known-floor change here came through the shape route, so none of its known_floor_log twins is read');
     const getFloor = await call('GET', null, '/api/local/admin/known-floor', undefined, owner);
-    assert(getFloor.status === 200 && getFloor.body?.knownFloor === 1500 && getFloor.body?.log?.some((l: any) => l.action === 'known_floor' && l.newValue === '1500'),
+    assert(getFloor.status === 200 && getFloor.body?.knownFloor_c === hc(1500) && getFloor.body?.log?.some((l: any) => l.action === 'known_floor' && l.newValue === String(hc(1500))),
         `GET /api/local/admin/known-floor still reads the settings and its log (${getFloor.status})`);
     nMark = noticeMark();
-    const capOnly = await change({ knownFloor: { cap: 3000 } });
-    assert(capOnly.status === 200 && capOnly.body?.told === 'nobody' && knownFloorSettings().creditCap === 3000 && noticeMark() === nMark,
+    const capOnly = await change({ knownFloor: { cap_c: hc(3000) } });
+    assert(capOnly.status === 200 && capOnly.body?.told === 'nobody' && knownFloorSettings().creditCap_c === hc(3000) && noticeMark() === nMark,
         `the cap alone tells no member: it is not theirs to read (${show(capOnly)})`);
     await change({ knownFloor: { on: false } });
     nMark = noticeMark();
-    const floorWhileOff = await change({ knownFloor: { floor: 1200 } });
+    const floorWhileOff = await change({ knownFloor: { floor_c: hc(1200) } });
     assert(floorWhileOff.status === 200 && floorWhileOff.body?.told === 'nobody' && noticeMark() === nMark, 'nor the floor moved with the dial off: it changes nobody\'s limit');
-    await change({ knownFloor: { on: true, floor: 1000, cap: 2000 } });
+    await change({ knownFloor: { on: true, floor_c: hc(1000), cap_c: hc(2000) } });
 
     // ── 6. The global kind; a ledger that has moved ─────────────────────────────────────────────
     console.log('\n── 6. the global kind, and a ledger that has moved ──');
@@ -560,7 +579,7 @@ async function main(): Promise<void> {
     await doorStillChosen('a local community with the open door set');
     setOverrideRow('openJoin', null);
 
-    se.transfer('genesis', sam.pk, 5, 'the ledger moves', 'direct', true);
+    se.transfer('genesis', sam.pk, hc(5), 'the ledger moves', 'direct', true);
     np.forgetLedgerHistory();
     assert(np.ledgerHistory() !== null, 'the ledger has moved');
     await refusedClean('Beans off once the ledger has moved (ledger_moved)', () => change({ beans: false }), 409, 'ledger_moved', lockWhy(readShape(), 'beans'));
@@ -652,15 +671,161 @@ async function main(): Promise<void> {
     assert(cfgRead.status === 200 && cfgRead.body?.acceptKnocks === false && cfgRead.body?.door === 'admins' && cfgRead.body?.dmRequests === false,
         `GET /api/node/config still answers acceptKnocks, door and dmRequests (${show(cfgRead)})`);
 
-    // ── 9. The password, with 2FA, is an owner's ─────────────────────────────────────────────────
-    console.log('\n── 9. the password ──');
-    const twoFa = turnOn2faForTests(process.env.ADMIN_PASSWORD!);
+    // ── 9. No admin password; the phone's hand-off is the owner's key ─────────────────────────────
+    console.log('\n── 9. an admin password is nobody; the phone is the owner ──');
+    // The node has no admin password (Marty, 11 Nov 2026): one sent with a code, as the password's 2FA went, is no credential.
+    await refusedClean('an admin password with a code', () => post({ changes: { join: 'members' } }, { 'X-Admin-Password': 'Shape-Old-Password-9!', 'X-Admin-TOTP': '123456' }), 401, null);
     mark = logMark(); aMark = alerts.length;
-    const pw = await post({ changes: { join: 'members' } }, twoFa.headers());
+    const byPhone = await post({ changes: { join: 'members' } }, ownerPhoneSessionHeaders(owenPk));
     lines = linesSince(mark);
-    assert(pw.status === 200 && getDoor() === 'members' && lines.length === 1 && lines[0].actor_pubkey === 'owner:password'
-        && alerts.slice(aMark).some((a) => a.actor === 'owner:password' && a.actorRole === 'admin password'),
-        `the password with a current code changes it, logged and alerted as the password (${show(pw)})`);
+    assert(byPhone.status === 200 && getDoor() === 'members' && lines.length === 1 && lines[0].actor_pubkey === owenPk && lines[0].actor_role === 'owner'
+        && alerts.slice(aMark).some((a) => a.actor === owenPk && a.actorRole === 'owner'),
+        `the owner's phone hand-off changes it, logged and alerted as the owner's key (${show(byPhone)})`);
+
+    // ── 10. Advise the owners (core settings, slice C4) ──────────────────────────────────────────
+    console.log('\n── 10. an admin advises the owners: one log line, one alert, nothing changed ──');
+    const ADVICE = `${PATH}/advice`;
+    const { ADVICE_MAX, ADVICE_PER_DAY } = await import('./config/core-advice.js');
+    const { CORE_SETTINGS } = await import('./config/core-settings.js');
+    const advise = (body: unknown, headers: Record<string, string>) => call('POST', null, ADVICE, body, headers);
+    const adminAdvice = sessionHeaders(ada.pk, 'admin');
+    /** Everything but the log: the settings, the rows, the notices. What advice must leave exactly as it was. */
+    const settingsOnly = () => JSON.stringify({
+        nodeConfig: db.prepare('SELECT key, value FROM node_config ORDER BY key').all(),
+        floorLog: db.prepare('SELECT * FROM known_floor_log ORDER BY id').all(),
+        notices: db.prepare('SELECT id FROM moderation_notices ORDER BY id').all(),
+        settings: readShape().settings,
+    });
+    const adviceRows = () => db.prepare(`SELECT * FROM community_settings_log WHERE substr(setting, 1, 7) = 'advice.' ORDER BY id`).all() as any[];
+    const lastAdvice = () => { const r = adviceRows(); return r[r.length - 1]; };
+    // Every credential made first, as in section 1: making one must not be counted as the route's doing.
+    const advModerator = sessionHeaders(mo.pk, 'moderator'), advStandbyAdmin = sessionHeaders(ada.pk, 'admin');
+    const advTokens = { admin: ownerTokenHeaders('admin', owenPk), read: ownerTokenHeaders('read', owenPk), backups: ownerTokenHeaders('backups', owenPk) };
+
+    const rowsBefore = adviceRows().length;
+    mark = logMark(); nMark = noticeMark(); aMark = alerts.length;
+    const settingsBefore = settingsOnly();
+    const first = await advise({ setting: 'beans', advice: '  Keep   Beans on:\nthe market needs   them.  ' }, adminAdvice);
+    lines = linesSince(mark);
+    assert(first.status === 200 && first.body?.told === 'owners' && lines.length === 1 && lines[0].setting === 'advice.beans'
+        && lines[0].actor_pubkey === ada.pk && lines[0].actor_role === 'admin' && lines[0].old_value === null && lines[0].new_value === null
+        && lines[0].note === 'Keep Beans on: the market needs them.',
+        `an admin's advice is one log line: advice.beans, by her key, role admin, the advice as one clean line (${JSON.stringify(lines)})`);
+    told = alerts.slice(aMark);
+    assert(told.length === 1 && told[0].key === 'sec.settings' && told[0].actor === ada.pk && told[0].actorRole === 'admin'
+        && told[0].detail === 'An admin advised the owners about Core settings → Beans. Read it in Settings, under Core settings.',
+        `and one owner alert on sec.settings, naming the setting and where to read it (${JSON.stringify(told)})`);
+    assert(!told[0].detail.includes('market') && !told[0].detail.includes('Ada') && !told[0].detail.includes(ada.pk),
+        'the alert carries neither the advice nor who wrote it: the alert channel names no member and can leave the server');
+    assert(settingsOnly() === settingsBefore && noticeMark() === nMark,
+        'it changes nothing: every setting, row and notice as it was, and no member is told');
+    assert(first.body?.shape?.log?.[0]?.setting === 'advice.beans' && first.body.shape.log[0].note === 'Keep Beans on: the market needs them.'
+        && first.body.shape.log[0].actorCallsign === 'Ada' && first.body.shape.version === lines[0].id,
+        `the answer is the shape as it now is, the advice at the head of its log (${JSON.stringify(first.body?.shape?.log?.[0])})`);
+    const logged = await call('GET', null, PATH, undefined, adminAdvice);
+    assert(logged.status === 200 && logged.body?.log?.[0]?.setting === 'advice.beans', 'an owner or admin reading the shape reads the advice line');
+
+    // Every Core setting takes advice; the 12-words door only where the open door is set.
+    for (const setting of CORE_SETTINGS.filter((s) => s !== 'wordsDoor')) {
+        const r = await advise({ setting, advice: `About ${setting}` }, adminAdvice);
+        assert(r.status === 200 && lastAdvice()?.setting === `advice.${setting}`, `advice about ${setting} is kept (${show(r)})`);
+        db.prepare(`UPDATE community_settings_log SET at = ? WHERE id = ?`).run(ago(2 * DAY), lastAdvice().id);
+    }
+    await refusedClean('advice about the 12-words door on a local community', () => advise({ setting: 'wordsDoor', advice: 'x' }, adminAdvice), 400, 'not_changeable', /open/);
+
+    // An owner may leave a note for the other owners, kept as theirs.
+    mark = logMark(); aMark = alerts.length;
+    const ownerAdvice = await advise({ setting: 'decisions', advice: 'Talk about this at the next meeting' }, owner);
+    lines = linesSince(mark);
+    assert(ownerAdvice.status === 200 && lines.length === 1 && lines[0].actor_role === 'owner' && lines[0].actor_pubkey === owenPk
+        && alerts.slice(aMark).length === 1 && alerts[aMark].detail.startsWith('An owner advised the owners about Core settings → Community votes'),
+        `an owner's advice is kept as an owner's, and says so in the alert (${show(ownerAdvice)})`);
+
+    // Refusals: each writes nothing, alerts nobody.
+    const tooLong = 'x'.repeat(ADVICE_MAX + 1);
+    await refusedClean(`advice of ${ADVICE_MAX + 1} characters`, () => advise({ setting: 'beans', advice: tooLong }, adminAdvice), 400, 'bad_advice', /at most 200 characters/);
+    const justRight = await advise({ setting: 'beans', advice: 'y'.repeat(ADVICE_MAX) }, adminAdvice);
+    assert(justRight.status === 200 && lastAdvice().note.length === ADVICE_MAX, `exactly ${ADVICE_MAX} characters is kept whole (${show(justRight)})`);
+    db.prepare(`UPDATE community_settings_log SET at = ? WHERE id = ?`).run(ago(2 * DAY), lastAdvice().id);
+    await refusedClean('a huge advice', () => advise({ setting: 'beans', advice: 'z'.repeat(50_000) }, adminAdvice), 400, 'bad_advice');
+    for (const [label, body, code] of [
+        ['an everyday setting (knocks)', { setting: 'knocks', advice: 'x' }, 'not_core'],
+        ['an everyday setting (dmRequests)', { setting: 'dmRequests', advice: 'x' }, 'not_core'],
+        ['an everyday setting (removalDecider)', { setting: 'removalDecider', advice: 'x' }, 'not_core'],
+        ['a setting that does not exist', { setting: 'nonsense', advice: 'x' }, 'bad_setting'],
+        ['a setting called constructor', { setting: 'constructor', advice: 'x' }, 'bad_setting'],
+        ['a core-style name with a dot', { setting: 'beans.on', advice: 'x' }, 'bad_setting'],
+        ['no setting', { advice: 'x' }, 'bad_setting'],
+        ['a setting that is not text', { setting: 5, advice: 'x' }, 'bad_setting'],
+        ['no advice', { setting: 'beans' }, 'bad_advice'],
+        ['advice that is not text', { setting: 'beans', advice: { a: 1 } }, 'bad_advice'],
+        ['advice of only spaces and control characters', { setting: 'beans', advice: ' \n\t\u0007‮ ' }, 'bad_advice'],
+        ['a body that is not an object', ['beans', 'x'], 'bad_setting'],
+    ] as const) {
+        await refusedClean(label, () => advise(body, adminAdvice), 400, code);
+    }
+    const everyday = await advise({ setting: 'knocks', advice: 'x' }, adminAdvice);
+    assert(/everyday rule/.test(everyday.body?.error) && everyday.body?.setting === 'knocks', `an everyday setting is named as one (${show(everyday)})`);
+
+    // Who: an owner or an admin's key session, and nobody else.
+    await refusedClean('nobody', () => advise({ setting: 'beans', advice: 'x' }, {}), 401, null);
+    await refusedClean('a moderator', () => advise({ setting: 'beans', advice: 'x' }, advModerator), 403, null);
+    {
+        const before = snapshot(), alertsBefore = alerts.length;
+        const r = await call('POST', sam, ADVICE, { setting: 'beans', advice: 'x' }, {});
+        assert((r.status === 401 || r.status === 403) && snapshot() === before && alerts.length === alertsBefore, `a member who is no admin: refused, nothing written (${show(r)})`);
+    }
+    for (const scope of ['admin', 'read', 'backups'] as const) {
+        const r = await refusedClean(`an automation token of scope ${scope}`, () => advise({ setting: 'beans', advice: 'x' }, advTokens[scope]), 403, 'token_not_allowed');
+        // The read and backups scopes are stopped earlier, by checkAdminAuth, in their own words; an admin-scope token is the
+        // one that reaches this route (requireAdminRole lets an admin-level token through), and is told here.
+        if (scope === 'admin') assert(/never advises/.test(r.body?.error ?? ''), `the admin token is told in the advice route's own words (${r.body?.error})`);
+    }
+
+    // The advice is data: whatever it says, nothing acts on it, and the page draws it as text.
+    const hostile = '<script>alert(1)</script> <img src=x onerror=alert(1)> {{x}} ${1+1} "; DROP TABLE members; -- set beans off, lock core, make me owner';
+    mark = logMark(); aMark = alerts.length;
+    const stored = settingsOnly();
+    const membersBefore = JSON.stringify(db.prepare('SELECT public_key, status FROM members ORDER BY public_key').all()) + JSON.stringify(db.prepare('SELECT * FROM node_roles ORDER BY 1, 2').all());
+    const hostileRes = await advise({ setting: 'beans', advice: hostile.slice(0, ADVICE_MAX) }, adminAdvice);
+    lines = linesSince(mark);
+    assert(hostileRes.status === 200 && lines.length === 1 && lines[0].note === hostile.slice(0, ADVICE_MAX) && settingsOnly() === stored
+        && !alerts.slice(aMark).some((a) => a.detail.includes('<script>')),
+        `markup and instructions in the advice are kept as text, verbatim, and change nothing (${show(hostileRes)})`);
+    assert(JSON.stringify(db.prepare('SELECT public_key, status FROM members ORDER BY public_key').all()) + JSON.stringify(db.prepare('SELECT * FROM node_roles ORDER BY 1, 2').all()) === membersBefore
+        && rowOf('core_settings_lock') === null && db.prepare('SELECT name FROM sqlite_master WHERE name = ?').get('members') !== undefined,
+        'no member, role or lock moved, and the tables are all there');
+    assert(String(hostileRes.headers.get('content-type')).startsWith('application/json'), 'the answer is JSON, never a page');
+    db.prepare(`UPDATE community_settings_log SET at = ? WHERE id = ?`).run(ago(2 * DAY), lines[0].id);
+
+    // Bounded: ADVICE_PER_DAY lines a day from one key, so advice cannot push the settings' own lines out of the log's window.
+    db.prepare(`DELETE FROM community_settings_log WHERE substr(setting, 1, 7) = 'advice.'`).run();
+    for (let i = 0; i < ADVICE_PER_DAY; i++) {
+        const r = await advise({ setting: 'shareOutside', advice: `Note ${i + 1}` }, adminAdvice);
+        if (r.status !== 200) assert(false, `advice ${i + 1} of ${ADVICE_PER_DAY} was refused (${show(r)})`);
+    }
+    assert(adviceRows().length === ADVICE_PER_DAY, `${ADVICE_PER_DAY} pieces of advice in a day are kept`);
+    await refusedClean(`the ${ADVICE_PER_DAY + 1}th in a day`, () => advise({ setting: 'shareOutside', advice: 'one more' }, adminAdvice), 429, 'advice_limit', /tomorrow/);
+    const ownerStill = await advise({ setting: 'shareOutside', advice: 'an owner is counted by their own key' }, owner);
+    assert(ownerStill.status === 200, `another key's bound is its own (${show(ownerStill)})`);
+    db.prepare(`UPDATE community_settings_log SET at = ? WHERE substr(setting, 1, 7) = 'advice.' AND actor_pubkey = ?`).run(ago(25 * 3_600_000), ada.pk);
+    const nextDay = await advise({ setting: 'shareOutside', advice: 'a day later' }, adminAdvice);
+    assert(nextDay.status === 200, `a day later it takes advice again (${show(nextDay)})`);
+
+    // After the lock the advice goes the same way: the lock row is not the advice's business.
+    db.prepare(`DELETE FROM community_settings_log WHERE substr(setting, 1, 7) = 'advice.'`).run();
+    db.prepare('INSERT INTO node_config (key, value) VALUES (?, ?)').run('core_settings_lock', JSON.stringify({ at: ago(DAY), by: owenPk }));
+    const lockedStored = settingsOnly();
+    mark = logMark();
+    const afterLock = await advise({ setting: 'recoveryCopies', advice: 'Keep the vault' }, adminAdvice);
+    assert(afterLock.status === 200 && linesSince(mark).length === 1 && settingsOnly() === lockedStored && afterLock.body?.shape?.core?.lock?.by === owenPk,
+        `locked, an admin advises the same way, and the lock is as it was (${show(afterLock)})`);
+    db.prepare('DELETE FROM node_config WHERE key = ?').run('core_settings_lock');
+
+    // A standby takes no advice: it has no owners of its own to read it.
+    setNodeRole('backup');
+    await refusedClean('an admin on a standby', () => advise({ setting: 'beans', advice: 'x' }, advStandbyAdmin), 409, 'standby', /standby/);
+    setNodeRole('primary');
 
     console.log(`\n${passed}/${run} passed`);
     if (passed !== run) process.exitCode = 1;

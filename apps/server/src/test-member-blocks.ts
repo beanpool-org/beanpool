@@ -51,7 +51,6 @@ delete process.env.NODE_PROFILE;
 delete process.env.ENFORCE_WS_AUTH;
 delete process.env.ENFORCE_READ_AUTH;
 const PW = 'MemberBlocksPass123!';
-process.env.ADMIN_PASSWORD = PW;
 
 import crypto from 'node:crypto';
 import fs from 'node:fs';
@@ -64,7 +63,6 @@ import {
     initStateEngine, seedGenesisMember, adminPruneUser, COMMUNITY_DECISION_ACTOR, exportSyncState, signSyncPayload, importRemoteState, setNodeRole,
 } from './state-engine.js';
 import { startHttpsServer } from './https-server.js';
-import { initAdminPassword } from './config/local-config.js';
 import { db } from './db/db.js';
 import { emptyCopiedTables } from './engine/copied-tables.js';
 import { resetGatewayRateLimit } from './gateway-rate-limit.js';
@@ -74,6 +72,7 @@ import { startP2P } from './p2p.js';
 import { addConnector } from './connector-manager.js';
 import { getReplicaConsistency } from '@beanpool/engine';
 import { pinMainServerForTests } from './standby-pin-test-helper.js';
+import { signRequest, signSocket, socketBinding, SIGNED_FOR_HEADER, signedForHost } from './signed-request-test-helper.js';
 
 let run = 0, passed = 0;
 // Before each check, who blocked each key as a listing's push keeps it is held to the table (#1831, keptAgree in main).
@@ -104,20 +103,21 @@ function member(name: string, opts: { visitor?: boolean } = {}): Id {
     db.prepare(`INSERT INTO members (public_key, callsign, joined_at, invited_by, invite_code, status, is_visitor)
                 VALUES (?, ?, strftime('%Y-%m-%dT%H:%M:%fZ','now'), ?, ?, 'active', ?)`)
         .run(id.pk, name, opts.visitor ? null : owner.pk, opts.visitor ? null : 'TEST', opts.visitor ? 1 : 0);
-    db.prepare('INSERT OR IGNORE INTO accounts (public_key, balance, last_demurrage_epoch) VALUES (?, 0, 0)').run(id.pk);
+    db.prepare('INSERT OR IGNORE INTO accounts (public_key, balance_c, last_demurrage_epoch) VALUES (?, 0, 0)').run(id.pk);
     return id;
 }
 
 interface Req { method: string; path: string; headers: Record<string, string>; body?: string }
 interface Res { status: number; body: any; headers: Headers }
-/** The app's signed request (the format before request binding, which every node still takes), ready to send or send again. */
+/** The app's signed request (format 2, through signed-request-test-helper.ts), ready to send or send again. */
 function signed(method: 'GET' | 'POST', path: string, id: Id, body?: unknown, opts: { headerKey?: string } = {}): Req {
     const raw = method === 'GET' ? '' : JSON.stringify(body ?? {});
     const ts = Date.now();
     const nonce = crypto.randomBytes(16).toString('hex');
     const headers: Record<string, string> = {
         'X-Public-Key': opts.headerKey ?? id.pk,
-        'X-Signature': crypto.sign(null, Buffer.from(`${method}\n${path.split('?')[0]}\n${ts}\n${nonce}\n${raw}`), id.priv).toString('base64'),
+        'X-Signature': signRequest(id.priv, { method, path: path.split('?')[0], timestamp: ts, nonce, body: raw }),
+        [SIGNED_FOR_HEADER]: signedForHost(),
         'X-Timestamp': String(ts),
         'X-Nonce': nonce,
     };
@@ -167,8 +167,8 @@ function socket(id: Id | null): Promise<Sock> {
     if (id) {
         const ts = Date.now();
         const nonce = crypto.randomBytes(16).toString('hex');
-        const sig = crypto.sign(null, Buffer.from(`WS\n/ws\n${ts}\n${nonce}\n`), id.priv).toString('base64');
-        url += `?pubkey=${id.pk}&ts=${ts}&nonce=${nonce}&sig=${encodeURIComponent(sig)}`;
+        const sig = signSocket(id.priv, ts, nonce);
+        url += `?pubkey=${id.pk}&ts=${ts}&nonce=${nonce}&sig=${encodeURIComponent(sig)}&${socketBinding()}`;
     }
     return new Promise((resolve, reject) => {
         const ws = new WebSocket(url, { rejectUnauthorized: false });
@@ -184,7 +184,6 @@ const aboutBlocks = (s: Sock) => s.events.filter(e => e.type === 'blocklist_upda
 
 async function main(): Promise<void> {
     console.log('\n=== A member\'s block list, kept by the community ===\n');
-    initAdminPassword();
     await initTls();
     initStateEngine();
     // The ceiling's rounds send one member's 1,200 signed requests in seconds, the gateway reset before each (call): the
@@ -459,6 +458,49 @@ async function main(): Promise<void> {
     const oldRead = await call('GET', ann, '/api/blocks');
     assert(newRead.status === 200 && sameSet(listed(newRead), [bo.pk, eve.pk]), `she reads it on her new key (${show(newRead)})`);
     assert(oldRead.status === 403 && oldRead.body?.code === 'key_invalidated', `the old key reads nothing (${show(oldRead)})`);
+    // The phone keeps its own copy of the list, under the old key: the read says which key a re-key replaced with this one
+    // (routes/blocks.ts formerKeys), so the phone's block follows (apps/native utils/blocklist.ts). Review of #3268, finding 2.
+    const boRead = await call('GET', bo, '/api/blocks');
+    assert(boRead.status === 200 && same(listed(boRead), [annNew.pk]) && same(boRead.body?.formerKeys?.[annNew.pk] ?? [], [ann.pk])
+        && Object.keys(boRead.body?.formerKeys ?? {}).length === 1,
+        `Bo's read names her old key as her new key's former one, and nothing else (${JSON.stringify(boRead.body?.formerKeys)})`);
+    assert(newRead.body?.formerKeys && Object.keys(newRead.body.formerKeys).length === 0,
+        `a list of keys no re-key replaced names no former keys (${JSON.stringify(newRead.body?.formerKeys)})`);
+    // A block is of a person, both ways (review of #3268, round 3): Bo's phone may still name her old key, and its unblock
+    // of it, or its block, acts on her as she is now (key-succession.ts rekeyedToNow), never on a key nobody signs with.
+    const boUnblocksOld = await call('POST', bo, '/api/blocks/remove', { targetPubkey: ann.pk });
+    assert(boUnblocksOld.status === 200 && boUnblocksOld.body?.removed === true && same(listed(boUnblocksOld), []),
+        `Bo's unblock of her old key takes her new key off his list (${show(boUnblocksOld)})`);
+    const boBlocksOld = await call('POST', bo, '/api/blocks', { targetPubkey: ann.pk });
+    assert(boBlocksOld.status === 200 && same(boBlocksOld.body?.added ?? [], [annNew.pk]) && same(listed(boBlocksOld), [annNew.pk]),
+        `his block of her old key blocks her new one, and the old key is never on his list (${show(boBlocksOld)})`);
+    const boMovesOld = await call('POST', bo, '/api/blocks', { targetPubkeys: [ann.pk] });
+    assert(boMovesOld.status === 200 && same(boMovesOld.body?.added ?? [], []) && boMovesOld.body?.skipped === 0 && same(listed(boMovesOld), [annNew.pk]),
+        `a list naming her old key finds her new one on it already (${show(boMovesOld)})`);
+    const annBlocksOwnOld = await call('POST', annNew, '/api/blocks', { targetPubkey: ann.pk });
+    assert(annBlocksOwnOld.status === 400 && annBlocksOwnOld.body?.code === 'block_self' && sameSet(keysOf(annNew), [bo.pk, eve.pk]),
+        `her own old key is hers: she can't block it, and her list is as it was (${show(annBlocksOwnOld)})`);
+    // Every change's answer names the person it changed by all their keys, on the list or not, and every answer the list's
+    // former keys, so the phone's copy follows the community's list from each answer, not only from a read (round 4).
+    assert(same(boUnblocksOld.body?.person ?? [], [annNew.pk, ann.pk]) && same(Object.keys(boUnblocksOld.body?.formerKeys ?? { x: 1 }), []),
+        `the unblock's answer names her by her key now and her old one, though she is off the list (${show(boUnblocksOld)})`);
+    assert(same(boBlocksOld.body?.person ?? [], [annNew.pk, ann.pk]) && same(boBlocksOld.body?.formerKeys?.[annNew.pk] ?? [], [ann.pk]),
+        `the block's answer names her, and her old key as her new key's former one (${show(boBlocksOld)})`);
+    // One row per person, whatever a list held before: a row of her old key beside her new one (a list from before a
+    // re-key moved blocks) goes with any change of her, an unblock of either key takes off both, and a block leaves one.
+    const staleRow = () => db.prepare('INSERT INTO member_blocks (owner_pubkey, blocked_pubkey, created_at, updated_at) VALUES (?, ?, ?, ?)')
+        .run(bo.pk, ann.pk, new Date().toISOString(), new Date().toISOString());
+    staleRow();
+    const boBlocksNewAgain = await call('POST', bo, '/api/blocks', { targetPubkey: annNew.pk });
+    assert(boBlocksNewAgain.status === 200 && same(keysOf(bo), [annNew.pk]) && same(listed(boBlocksNewAgain), [annNew.pk]) && tombOf(bo.pk, ann.pk) !== null,
+        `a block of her leaves one row, under her key now, and the old one's goes with its tombstone (${show(boBlocksNewAgain)})`);
+    staleRow();
+    const boUnblocksNew = await call('POST', bo, '/api/blocks/remove', { targetPubkey: annNew.pk });
+    assert(boUnblocksNew.status === 200 && boUnblocksNew.body?.removed === true && same(keysOf(bo), []) && same(listed(boUnblocksNew), [])
+        && same(boUnblocksNew.body?.person ?? [], [annNew.pk, ann.pk]),
+        `an unblock of her new key takes off her old key's row too (${show(boUnblocksNew)})`);
+    const boBlocksAgain = await call('POST', bo, '/api/blocks', { targetPubkey: annNew.pk });
+    assert(boBlocksAgain.status === 200 && same(keysOf(bo), [annNew.pk]), `blocked again for what follows (${show(boBlocksAgain)})`);
 
     // ── 8. replication ──────────────────────────────────────────────────────────────────────────
     console.log('\n── 8. replication: a standby holds every list ──');

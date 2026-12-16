@@ -7,7 +7,7 @@
 
 import type Database from 'better-sqlite3';
 import crypto from 'node:crypto';
-import { avatarRefOf, avatarUrlOf, parseInviteTicketText, signedRequestBytes, word } from '@beanpool/core';
+import { avatarRefOf, avatarUrlOf, INVITE_LIFE_MS, parseInviteTicketText, signedRequestBytes, word } from '@beanpool/core';
 import { prepared } from './statements.js';
 import { foldName } from './names.js';
 
@@ -38,7 +38,6 @@ export interface Member {
     lastActiveAt?: string | null;
     updatedAt?: string | null;
     earnedCredit?: number;
-    elderVouchedBy?: string | null;
     /** This account is a community treasury (the Commons' trading face), not a person. */
     isTreasury?: boolean;
     archetype?: string | null;
@@ -74,7 +73,7 @@ export interface Member {
     boardStandingChangedAt?: string | null;
     /**
      * The member's row as the main server holds it: every column but `public_key` and `updated_at`, by column name (design
-     * G2a). A standby writes each one that is a column of its own table, so an enterprise stays an enterprise, a vouch or a
+     * G2a). A standby writes each one that is a column of its own table, so an enterprise stays an enterprise, a grant or a
      * freeze holds, and a column added later travels without anyone listing it. Carried by the replication export only
      * (a standby and a take-over keep it); never in the member directory.
      */
@@ -97,6 +96,19 @@ export interface InviteCode {
     intendedFor?: string;
 }
 
+/**
+ * An invite as its maker reads it (GET /api/invite/mine/:publicKey, to that member alone): the code and everything it carries.
+ * `namesEntryId`, `vouchAmount` and `voucherLevel` are null on a plain invite; `expiresAt` is made from the one 30-day life
+ * (core INVITE_LIFE_DAYS), the same time `checkInvite` and the hourly prune go by.
+ */
+export interface MyInvite extends InviteCode {
+    namesEntryId: string | null;
+    vouchAmount: number | null;
+    voucherLevel: number | null;
+    /** Null only for a row whose made-at time can't be read. */
+    expiresAt: string | null;
+}
+
 export interface MemberProfile {
     publicKey: string;
     avatar: string | null;
@@ -108,8 +120,6 @@ export interface MemberProfile {
     callsign?: string;
     joinedAt?: string;
     status?: 'active' | 'disabled' | 'pruned';
-    elderVouchedBy?: string | null;
-    elderVouchedByCallsign?: string | null;
     archetype?: string | null;
     /**
      * Present, and true, only on an enterprise's or a project's profile: the key is kept by its keepers, not a person.
@@ -169,8 +179,7 @@ export function rowToMember(row: any): Member {
         status: row.status || 'active',
         lastActiveAt: row.last_active_at || null,
         updatedAt: row.updated_at || null,
-        earnedCredit: row.earned_credit ?? 0,
-        elderVouchedBy: row.elder_vouched_by || null,
+        earnedCredit: row.earned_credit_c ?? 0,
         isTreasury: !!row.is_treasury,
         archetype: row.archetype || null,
         nodeRole: row.node_role ?? null,
@@ -190,8 +199,6 @@ export function rowToProfile(row: any): MemberProfile {
         callsign: row.callsign,
         joinedAt: row.joined_at,
         status: row.status || 'active',
-        elderVouchedBy: row.elder_vouched_by || null,
-        elderVouchedByCallsign: row.elder_vouched_by_callsign || null,
         archetype: row.archetype || null,
         ...(row.is_treasury ? { isTreasury: true as const } : {}),
     };
@@ -335,8 +342,7 @@ export interface DirectoryRow {
     joined_at: unknown;
     avatar_ref: string | null;
     profile_updated_at: unknown;
-    earned_credit: number | null;
-    elder_vouched_by: string | null;
+    earned_credit_c: number | null;
     archetype: string | null;
     is_treasury: unknown;
     /**
@@ -349,7 +355,7 @@ export interface DirectoryRow {
     photo_inline?: number;
 }
 
-const DIRECTORY_COLUMNS = 'public_key, callsign, joined_at, avatar_ref, profile_updated_at, earned_credit, elder_vouched_by, archetype, is_treasury';
+const DIRECTORY_COLUMNS = 'public_key, callsign, joined_at, avatar_ref, profile_updated_at, earned_credit_c, archetype, is_treasury';
 
 /** DIRECTORY_COLUMNS, and photo_inline while the old `avatar_url` column is there (DirectoryRow). */
 function directoryColumns(db: Db): string {
@@ -426,7 +432,7 @@ export function getMemberDirectoryRowsByKeys(db: Db, keys: string[], updatedAfte
 /**
  * The members whose name starts with `prefix`, case forgiven by the one name rule (`foldName`, any alphabet), shortest
  * name first, at most `limit` (`GET /api/members?q=`). Never an account that is not a person: an escrow, a project or a
- * treasury. Answered from idx_members_callsign_fold (the server's db.ts migrateCallsignFold; SQLite's `lower()` folds A–Z
+ * treasury. Answered from idx_members_callsign_fold (the server's schema.sql; SQLite's `lower()` folds A–Z
  * only, so the old index on it missed "Олег" for "ол"): a range of the index, the folded prefix and every name after it
  * that still starts with it, then LIKE with `%` and `_` escaped, so a typed wildcard is only a character. The range term
  * is what the index answers (SQLite never turns a LIKE into a range on an index of an expression), and the `status` term
@@ -597,7 +603,7 @@ export function checkInvite(db: Db, codeOrTicket: string, binding?: TicketBindin
 
     // standard online codes generated more than 30 days ago expire
     const ageMs = Date.now() - new Date(row.created_at).getTime();
-    if (ageMs > 30 * 24 * 60 * 60 * 1000) return { valid: false, reason: 'expired' };
+    if (ageMs > INVITE_LIFE_MS) return { valid: false, reason: 'expired' };
     // Its maker has since been pruned or re-keyed, or is a visitor's row (a code made before visitors couldn't make
     // them): redeemInvite refuses it (apps/server engine/invites.ts), so say so now.
     if (!mayBringSomeoneIn(db, row.created_by)) return { valid: false, reason: 'unknown_inviter' };
@@ -606,16 +612,23 @@ export function checkInvite(db: Db, codeOrTicket: string, binding?: TicketBindin
     return { valid: true, inviterCallsign: inviter?.callsign || null };
 }
 
-export function getInvitesByMember(db: Db, pubkey: string): InviteCode[] {
+export function getInvitesByMember(db: Db, pubkey: string): MyInvite[] {
     const rows = db.prepare("SELECT * FROM invite_codes WHERE created_by = ?").all(pubkey) as any[];
-    return rows.map(r => ({
-        code: r.code,
-        createdBy: r.created_by,
-        createdAt: r.created_at,
-        usedBy: r.used_by,
-        usedAt: r.used_at,
-        intendedFor: r.intended_for || undefined,
-    }));
+    return rows.map(r => {
+        const madeAt = Date.parse(r.created_at);
+        return {
+            code: r.code,
+            createdBy: r.created_by,
+            createdAt: r.created_at,
+            usedBy: r.used_by,
+            usedAt: r.used_at,
+            intendedFor: r.intended_for || undefined,
+            namesEntryId: r.names_entry_id || null,
+            vouchAmount: r.vouch_amount_c || null,
+            voucherLevel: r.voucher_level_c || null,
+            expiresAt: Number.isFinite(madeAt) ? new Date(madeAt + INVITE_LIFE_MS).toISOString() : null,
+        };
+    });
 }
 
 export function getInviteTree(db: Db, rootPubkey?: string): InviteTreeNode[] {
@@ -904,11 +917,6 @@ export function getProfile(db: Db, publicKey: string, requesterPubkey?: string):
     const row = db.prepare(`${MEMBER_WITH_PHOTO_SQL} WHERE m.public_key = ?`).get(publicKey) as any;
     if (!row) return null;
     const profile = rowToProfile(row);
-    profile.elderVouchedBy = row.elder_vouched_by || null;
-    if (row.elder_vouched_by) {
-        const voucher = db.prepare("SELECT callsign FROM members WHERE public_key = ?").get(row.elder_vouched_by) as any;
-        profile.elderVouchedByCallsign = voucher?.callsign || null;
-    }
     if (profile.contact && !contactVisibleTo(publicKey, row.contact_visibility, contactViewer(db, requesterPubkey))) {
         profile.contact = null;
     }

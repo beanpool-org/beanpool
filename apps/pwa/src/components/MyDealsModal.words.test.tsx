@@ -1,7 +1,8 @@
 /**
  * Your deals in the member's language (words S3, web sweep W1): every tab (In Progress, My Posts, History and its
  * filters), each tab's empty state, a deal's status badge, its date (core's formatDate, as the phone's MyDealsSheet),
- * "Bought from / Sold to {who}" as ONE sentence with the name bold inside it, the photo buttons and the Beans sign.
+ * "Bought from / Sold to {who}" as ONE sentence with the name bold inside it, the row names ("View deal", "View post")
+ * and the Beans sign.
  * Listing titles and names are the members' own, shown as written.
  *
  * Preview (a node where escrow is off): the card's own words are checked; the local-community marker, its sheet and
@@ -32,16 +33,16 @@ const post = (p: Partial<MarketplacePost>) => ({
 }) as MarketplacePost;
 
 const POSTS = [
-    post({ id: 'p-couch', type: 'need', title: 'Help moving a couch', authorPublicKey: ana, authorCallsign: 'Ana', status: 'active', credits: 30, photos: ['/api/marketplace/posts/p-couch/photos/0'] }),
-    post({ id: 'p-mend', type: 'offer', title: 'Mending jackets', authorPublicKey: ana, authorCallsign: 'Ana', status: 'active', credits: 15 }),
-    post({ id: 'p-bike', type: 'offer', title: 'Bike tune-up', authorPublicKey: kofi, authorCallsign: 'Kofi', status: 'pending', acceptedBy: ana, credits: 20 }),
+    post({ id: 'p-couch', type: 'need', title: 'Help moving a couch', authorPublicKey: ana, authorCallsign: 'Ana', status: 'active', price_c: 3000, photos: ['/api/marketplace/posts/p-couch/photos/0'] }),
+    post({ id: 'p-mend', type: 'offer', title: 'Mending jackets', authorPublicKey: ana, authorCallsign: 'Ana', status: 'active', price_c: 1500 }),
+    post({ id: 'p-bike', type: 'offer', title: 'Bike tune-up', authorPublicKey: kofi, authorCallsign: 'Kofi', status: 'pending', acceptedBy: ana, price_c: 2000 }),
 ];
 const TXS: MarketplaceTransaction[] = [
-    { id: 'tx-pending-buy', postId: 'p-bike', postTitle: 'Bike tune-up', buyerPublicKey: ana, buyerCallsign: 'Ana', sellerPublicKey: kofi, sellerCallsign: 'Kofi', credits: 20, status: 'pending', createdAt: '2026-10-15T12:00:00Z', coverImage: '/api/marketplace/posts/p-bike/photos/0' } as MarketplaceTransaction,
-    { id: 'tx-pending-sell', postId: 'p-weed', postTitle: 'Weed the veggie patch', buyerPublicKey: tama, buyerCallsign: 'Tama', sellerPublicKey: ana, sellerCallsign: 'Ana', credits: 10, status: 'pending', createdAt: '2026-10-14T00:00:00Z' },
-    { id: 'tx-completed-sold', postId: 'p-mend', postTitle: 'Mending jackets', buyerPublicKey: mere, buyerCallsign: 'Mere', sellerPublicKey: ana, sellerCallsign: 'Ana', credits: 15, status: 'completed', createdAt: '2026-10-09T00:00:00Z' },
-    { id: 'tx-cancelled', postId: 'p-bread', postTitle: 'Rye bread', buyerPublicKey: ana, buyerCallsign: 'Ana', sellerPublicKey: mere, sellerCallsign: 'Mere', credits: 8, status: 'cancelled', createdAt: '2026-10-11T00:00:00Z' },
-    { id: 'tx-rejected', postId: 'p-bread', postTitle: 'Rye bread', buyerPublicKey: ana, buyerCallsign: 'Ana', sellerPublicKey: mere, sellerCallsign: 'Mere', credits: 8, status: 'rejected', createdAt: '2026-10-12T00:00:00Z' },
+    { id: 'tx-pending-buy', postId: 'p-bike', postTitle: 'Bike tune-up', buyerPublicKey: ana, buyerCallsign: 'Ana', sellerPublicKey: kofi, sellerCallsign: 'Kofi', amount_c: 2000, status: 'pending', createdAt: '2026-10-15T12:00:00Z', coverImage: '/api/marketplace/posts/p-bike/photos/0' } as MarketplaceTransaction,
+    { id: 'tx-pending-sell', postId: 'p-weed', postTitle: 'Weed the veggie patch', buyerPublicKey: tama, buyerCallsign: 'Tama', sellerPublicKey: ana, sellerCallsign: 'Ana', amount_c: 1000, status: 'pending', createdAt: '2026-10-14T00:00:00Z' },
+    { id: 'tx-completed-sold', postId: 'p-mend', postTitle: 'Mending jackets', buyerPublicKey: mere, buyerCallsign: 'Mere', sellerPublicKey: ana, sellerCallsign: 'Ana', amount_c: 1500, status: 'completed', createdAt: '2026-10-09T00:00:00Z' },
+    { id: 'tx-cancelled', postId: 'p-bread', postTitle: 'Rye bread', buyerPublicKey: ana, buyerCallsign: 'Ana', sellerPublicKey: mere, sellerCallsign: 'Mere', amount_c: 800, status: 'cancelled', createdAt: '2026-10-11T00:00:00Z' },
+    { id: 'tx-rejected', postId: 'p-bread', postTitle: 'Rye bread', buyerPublicKey: ana, buyerCallsign: 'Ana', sellerPublicKey: mere, sellerCallsign: 'Mere', amount_c: 800, status: 'rejected', createdAt: '2026-10-12T00:00:00Z' },
 ];
 const others = ['Help moving a couch', 'Mending jackets', 'Bike tune-up', 'Weed the veggie patch', 'Rye bread', 'Ana', 'Kofi', 'Mere', 'Tama'];
 
@@ -71,7 +72,9 @@ describe('Your deals in the pseudo-locale', () => {
         fireEvent.click(screen.getByRole('button', { name: new RegExp(xx('My Posts').replace(/[[\]~]/g, '.')) }));
         expect(screen.getAllByText(xx('🟢 Active'))).toHaveLength(2);
         expect(screen.getByText(xx('need'))).toBeInTheDocument();
-        expect(screen.getByRole('button', { name: xx('View enlarged photo: {title}').replace('{title}', 'Help moving a couch') })).toBeInTheDocument();
+        // The row names itself for the post (its photo is part of it, with no enlarge button of its own).
+        expect(screen.getByTestId('deal-card-p-couch').getAttribute('aria-label')).toBe(xx('View post: {title}').replace('{title}', 'Help moving a couch'));
+        expect(within(screen.getByTestId('deal-card-p-couch')).queryAllByRole('button')).toEqual([]);
         expect(bypassing(document.body, { others })).toEqual([]);
 
         // History, all three filters: completed (with Leave Review), cancelled, rejected.
@@ -130,7 +133,8 @@ describe('Your deals in the pseudo-locale', () => {
         expect(screen.getByText('- 20')).toBeInTheDocument();
         expect(screen.getAllByAltText('B').length).toBeGreaterThan(0);
         expect(screen.getByAltText('Cover')).toBeInTheDocument();
-        expect(screen.getByRole('button', { name: 'View enlarged photo: Bike tune-up' })).toBeInTheDocument();
+        expect(screen.getByRole('button', { name: 'View deal: Bike tune-up' })).toBeInTheDocument();
+        expect(screen.queryByRole('button', { name: /View enlarged photo/ })).toBeNull();
         fireEvent.click(screen.getByRole('button', { name: /My Posts/ }));
         expect(screen.getByText('need')).toBeInTheDocument();
         expect(screen.getByTestId('deal-card-p-couch').getAttribute('aria-label')).toBe('View post: Help moving a couch');

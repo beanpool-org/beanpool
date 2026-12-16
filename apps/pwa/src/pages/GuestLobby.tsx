@@ -12,6 +12,8 @@
  *   BeanPool?" its ways back; ← Back returns to the listings. Once joined, App draws the member's app.
  * - On a phone's browser at the community the BeanPool app's link opens, the Join card offers **Open in the BeanPool
  *   app** first and the browser join second (lib/global-entry.ts); the header keeps Join (DESIGN-global-entry §B.3).
+ *   At a self-hoster's open community the same offer is the app at THAT community's own address, with the store's
+ *   listing beside it (issue #2563): the link carries that address and nothing signed or of ours.
  * - It asks for nothing a visitor couldn't already read: the visitors' Home (GET /api/home, unsigned), the guest list
  *   read, the socket's doorbells (unsigned, so nothing else), and `/api/community/info`, which App read once to decide
  *   on the lobby and hands down.
@@ -31,19 +33,22 @@ import { LedgerPage } from './LedgerPage';
 import { keyProblemSentence, joinTakes } from '../components/WebJoin';
 import { FormerAddressBanner } from '../components/FormerAddressBanner';
 import { modeFor } from '../lib/features';
-import { APP_GLOBAL_LINK, isAppsGlobal, lobbyJoinWays, usePhoneBrowser } from '../lib/global-entry';
+import { APP_GLOBAL_LINK, isAppsGlobal, lobbyJoinWays, openDoorAppDoors, usePhoneBrowser } from '../lib/global-entry';
 import { webAppHost } from '../lib/former-address';
+import { getNodeApiUrl } from '../lib/api';
+import { askedElsewhereLine, joinHeading, useAskedCommunityName, useOwnCommunityName } from '../lib/join-names';
 
 const MapPage = lazy(() => import('./MapPage').then(m => ({ default: m.MapPage })));
 
-import { helpSheetFor, t, webHelpKey, word, type WordKey } from '@beanpool/core';
+import { FORUM_HOME_WORDS, forumPublicOn, helpSheetFor, t, webHelpKey, word, type WordKey } from '@beanpool/core';
+import { ForumVisitorPage } from './ForumVisitorPage';
 import { HelpDialog } from '../components/HelpDialog';
 import { LobbyHeader, LobbyHelpButton, LobbyJoin } from '../components/LobbyHeader';
 import { MemberGuide } from '../components/MemberGuide';
 import { loadBundledGuide, getBundledGuide, inShownLanguage } from '../lib/guide';
 import type { Guide } from '@beanpool/core';
 
-type LobbyTab = 'home' | 'marketplace' | 'map' | 'ledger';
+type LobbyTab = 'home' | 'marketplace' | 'map' | 'forum' | 'ledger';
 
 /** The tabs' names are the phone's tab words (word(…, 'tab')), so one translation serves both. */
 const TABS: { id: LobbyTab; label: WordKey; emoji: string }[] = [
@@ -53,6 +58,8 @@ const TABS: { id: LobbyTab; label: WordKey; emoji: string }[] = [
 ];
 /** The Ledger, when the node previews Beans: a visitor sees mutual exchange before any door (design §5, pick 4). */
 const LEDGER_TAB: { id: LobbyTab; label: WordKey; emoji: string } = { id: 'ledger', label: word('Ledger', 'tab'), emoji: '📊' };
+/** The forum, read only, where anyone may read it (the global community; slice F7): Join to reply is its door. */
+const FORUM_TAB: { id: LobbyTab; label: WordKey; emoji: string } = { id: 'forum', label: FORUM_HOME_WORDS.name, emoji: '💬' };
 
 interface Props {
     /** `/api/community/info`, as App read it to choose the lobby. */
@@ -66,11 +73,17 @@ interface Props {
     onLinkedPostTaken?: () => void;
     /** `/?ask=<host>`, from a local community's card (front doors S15): kept for after the join, when Home's Find card opens on it. */
     askedCommunity?: string | null;
+    /** `/app?forumTopic=<id>` or `?forum=1`, a public page's Join to reply (slice F7): the Forum tab, on that topic, read only. */
+    linkedForum?: { topic: string | null } | null;
+    onLinkedForumTaken?: () => void;
 }
 
-export function GuestLobby({ info, health, onComplete, linkedPostId = null, onLinkedPostTaken, askedCommunity = null }: Props) {
+export function GuestLobby({ info, health, onComplete, linkedPostId = null, onLinkedPostTaken, askedCommunity = null, linkedForum = null, onLinkedForumTaken }: Props) {
     const [tab, setTab] = useState<LobbyTab>('home');
-    const tabs = modeFor('beans', info) === 'preview' ? [...TABS, LEDGER_TAB] : TABS;
+    const forumTab = forumPublicOn(info.features);
+    const tabs = [...TABS, ...(forumTab ? [FORUM_TAB] : []), ...(modeFor('beans', info) === 'preview' ? [LEDGER_TAB] : [])];
+    // The forum topic open in the Forum tab (null: its list).
+    const [topic, setTopic] = useState<string | null>(null);
     // The "?" (DESIGN-getting-started-fable.md §4–§5): help for the lobby's tab; its guide opens over the lobby.
     const [helpOpen, setHelpOpen] = useState(false);
     const [helpGuide, setHelpGuide] = useState<Guide | null>(() => {
@@ -116,6 +129,13 @@ export function GuestLobby({ info, health, onComplete, linkedPostId = null, onLi
         onLinkedPostTaken?.();
     }, [linkedPostId, onLinkedPostTaken]);
 
+    // A door to the forum or one topic: opened read only in the Forum tab (where the forum is public; elsewhere Home, as before).
+    useEffect(() => {
+        if (!linkedForum) return;
+        if (forumTab) { setTab('forum'); setTopic(linkedForum.topic); }
+        onLinkedForumTaken?.();
+    }, [linkedForum, onLinkedForumTaken, forumTab]);
+
     // A community the visitor came to ask to join: kept in this tab, as the shared listing is, so a join by a sign-in
     // that leaves the page still lands on the Find card on that community (App takes it when the identity is set).
     useEffect(() => {
@@ -127,12 +147,22 @@ export function GuestLobby({ info, health, onComplete, linkedPostId = null, onLi
     // On a phone's browser at the community the BeanPool app's link opens: the app first, the browser second (design
     // DESIGN-global-entry-fable.md §B.3, decision 3), so a phone keeps one account in the app. Anywhere else, as before.
     const phone = usePhoneBrowser();
+    const appsGlobal = isAppsGlobal(info, webAppHost());
+    // A self-hoster's open community (issue #2563): the app at this community's OWN address (the one this page is served
+    // from), never a link into ours. Only where the door is open and this isn't the app's global; the store beside it.
+    const ownDoor = phone && doorOpen && !appsGlobal ? openDoorAppDoors(getNodeApiUrl() || window.location.origin) : null;
     const appFirst = lobbyJoinWays({
         phone,
-        appsGlobal: isAppsGlobal(info, webAppHost()),
+        appsGlobal,
         doorOpen,
+        ownDoorLink: !!ownDoor,
         appVersions: health?.appVersions,
     })[0] === 'app';
+    // Which community the Join card joins (join names N1): the global community's own words at ours, else this community's
+    // name from its public card (its address until that answers). And, only at ours, when a community's card sent the
+    // visitor here (?ask=), the line that says this is not that community.
+    const ownName = useOwnCommunityName(!appsGlobal);
+    const askedName = useAskedCommunityName(appsGlobal ? askedCommunity : null);
 
     function openJoin(start: 'guard' | 'restore') {
         setJoin({ start: start === 'guard' && canHoldKey === false ? undefined : start });
@@ -154,6 +184,10 @@ export function GuestLobby({ info, health, onComplete, linkedPostId = null, onLi
             setTab('ledger');
         } else if (to === 'home') {
             setTab('home');
+        } else if (to === 'forum' && forumTab) {
+            // From Home's "From the forum": a topic, or the list.
+            setTab('forum');
+            setTopic(contextId ?? null);
         } else if (to === 'guide' && contextId) {
             // How it works, from a 🏘️ sheet: the guide page, over the lobby until Back (the "?"'s own overlay).
             setGuideAt(contextId);
@@ -163,13 +197,23 @@ export function GuestLobby({ info, health, onComplete, linkedPostId = null, onLi
 
     function selectTab(id: LobbyTab) {
         if (id === 'marketplace') setMarketClickCount((c) => c + 1);
+        // Forum chosen in the menu: its topic list, from a topic or from another tab, as a member's Chat in the menu goes back to
+        // its list (ChatTabPage's homeNonce; Marty, 16 Nov). Home's "From the forum" (navigate) and a door (linkedForum) still
+        // open their topic: neither comes through here.
+        if (id === 'forum') setTopic(null);
         setTab(id);
     }
 
     const joinCard = (
         <section data-testid="lobby-join-card"
             className="mb-3 px-4 py-3 rounded-2xl border border-blue-200 dark:border-blue-900 bg-blue-50/90 dark:bg-blue-950/60 text-center">
-            <h2 className="m-0 mb-1 text-lg font-extrabold text-nature-950 dark:text-white">{t('Join BeanPool')}</h2>
+            {askedName && (
+                <p data-testid="lobby-asked-elsewhere" role="note" dir="auto"
+                    className="m-0 mb-2 text-sm font-semibold text-nature-900 dark:text-white leading-snug break-words">
+                    {askedElsewhereLine(askedName)}
+                </p>
+            )}
+            <h2 dir="auto" className="m-0 mb-1 text-lg font-extrabold text-nature-950 dark:text-white break-words">{joinHeading(appsGlobal, ownName)}</h2>
             <p className="m-0 mb-3 text-sm text-nature-700 dark:text-nature-200 leading-snug">
                 {/* What joining takes is WebJoin's sentence (the join screens' sweep, W4), given here whole. */}
                 {doorOpen
@@ -177,9 +221,17 @@ export function GuestLobby({ info, health, onComplete, linkedPostId = null, onLi
                     : t('This community takes new members with an invite from one of them.')}
             </p>
             {appFirst && (
-                <a href={APP_GLOBAL_LINK} data-testid="lobby-open-app"
+                <a href={appsGlobal ? APP_GLOBAL_LINK : ownDoor!.app} data-testid="lobby-open-app"
                     className="mb-2 flex items-center justify-center w-full min-h-[48px] px-3 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-bold text-base no-underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-400 focus-visible:ring-offset-2">
                     {t('Open in the BeanPool app')}
+                </a>
+            )}
+            {/* The app's own listing, for a phone without it (a scheme link to no app opens nothing on an iPhone): at a
+                self-hoster's community only; the global's smart link leads to the store itself. */}
+            {appFirst && !appsGlobal && ownDoor && (
+                <a href={ownDoor.store} target="_blank" rel="noopener noreferrer" data-testid="lobby-get-app"
+                    className="mb-2 flex items-center justify-center w-full min-h-[44px] px-2 text-center text-sm font-semibold leading-snug text-nature-700 dark:text-nature-200 underline">
+                    {ownDoor.platform === 'ios' ? t('Download on the App Store') : t('Get it on Google Play')}
                 </a>
             )}
             {canHoldKey === false ? (
@@ -199,9 +251,10 @@ export function GuestLobby({ info, health, onComplete, linkedPostId = null, onLi
                 className="mt-1 min-h-[44px] px-2 bg-transparent border-0 text-sm font-semibold text-nature-600 dark:text-nature-300 underline cursor-pointer">
                 {t('Already have BeanPool?')}
             </button>
-            {/* What the global community is, in members' words (DESIGN-global-mothership-fable.md §2.5, pick 1): on a global
-                community only, under its ways in, so no button moves. */}
-            {info.profile === 'global' && (
+            {/* What the global community is, in members' words (DESIGN-global-mothership-fable.md §2.5, pick 1): at the
+                global community only, under its ways in, so no button moves. A self-hoster's open community has the global
+                profile too, but isn't "the global community" (issue #2563): it says nothing of the kind. */}
+            {info.profile === 'global' && appsGlobal && (
                 <p data-testid="lobby-one-among-many" className="m-0 mt-2 text-sm text-nature-700 dark:text-nature-200 leading-snug">
                     {t('The global community is one community among many. Your own community runs on its own server and never needs it.')}
                 </p>
@@ -212,7 +265,7 @@ export function GuestLobby({ info, health, onComplete, linkedPostId = null, onLi
     const headerJoin = (className: string) => <LobbyJoin onClick={() => openJoin('guard')} disabled={canHoldKey === null} className={className} />;
 
     // The tab's own name: at 320 px with 1.3x text "Marketplace" runs under the Join button.
-    const title = tab === 'home' ? t('Home', undefined, 'tab') : tab === 'marketplace' ? t('Market', undefined, 'tab') : tab === 'ledger' ? t('Ledger', undefined, 'tab') : t('Map', undefined, 'tab');
+    const title = tab === 'home' ? t('Home', undefined, 'tab') : tab === 'marketplace' ? t('Market', undefined, 'tab') : tab === 'ledger' ? t('Ledger', undefined, 'tab') : tab === 'forum' ? t(FORUM_HOME_WORDS.name) : t('Map', undefined, 'tab');
 
     return (
         <div className="flex h-screen overflow-hidden text-text-primary" data-testid="guest-lobby">
@@ -290,6 +343,9 @@ export function GuestLobby({ info, health, onComplete, linkedPostId = null, onLi
                             onNavigate={navigate}
                         />
                     )}
+                    {tab === 'forum' && (
+                        <ForumVisitorPage topicId={topic} onTopic={setTopic} onJoin={() => openJoin('guard')} />
+                    )}
                     {tab === 'ledger' && (
                         <LedgerPage identity={null} isMember={false} preview onNavigate={navigate} onNearYou={() => selectTab('home')} onGuide={(slug) => navigate('guide', slug)} />
                     )}
@@ -306,7 +362,7 @@ export function GuestLobby({ info, health, onComplete, linkedPostId = null, onLi
                     bottom: 0,
                     left: 0,
                     right: 0,
-                    backgroundImage: "url('/assets/neon-vines-banner.png')",
+                    backgroundImage: 'var(--banner-image)',
                     backgroundSize: '150% auto',
                     backgroundPosition: 'center',
                     borderTop: '1px solid #111',

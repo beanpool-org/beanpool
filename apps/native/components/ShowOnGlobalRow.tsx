@@ -33,7 +33,8 @@ const joinFirstWords = () => t('Join the global community to show this there');
  */
 export function listingForCopy(post: any, photos: string[]): HomeEvent {
     return {
-        id: post.id, type: post.type, category: post.category, title: post.title, description: post.description, credits: post.credits, priceType: post.price_type ?? 'fixed',
+        // The row's price, whole hundredths of a Bean (the phone's copy keeps the node's price_c; null when it holds no figure).
+        id: post.id, type: post.type, category: post.category, title: post.title, description: post.description, price_c: post.price_c ?? undefined, priceType: post.price_type ?? 'fixed',
         authorPublicKey: post.author_pubkey, audienceScope: post.audience_scope ?? 'public', originNode: post.origin_node ?? null,
         lat: post.lat, lng: post.lng, photos: photos.map((p) => p.replace(/^https?:\/\/[^/]+(?=\/api\/)/, '')),
         tags: postTagsOf(post.tags), freeTags: listingFreeTags(post), status: post.status,
@@ -46,7 +47,8 @@ export async function showEventOnGlobal(event: HomeEvent, identity: BeanPoolIden
     const here = await (await import('../utils/node-post')).anchorUrl();
     if (takesQuestions) await (await import('../utils/global-requests')).noteQuestionsOpened(identity.publicKey);
     const line = here ? copyResultLine(await showOnGlobal(event, here, identity, undefined, takesQuestions)) : null;
-    if (line) Alert.alert(showOnGlobalLabel(), line);
+    // The row's label is 38 characters: as a title it was cut at two lines; a short one, the words in the message.
+    if (line) Alert.alert(t('Global community'), line);
 }
 
 /**
@@ -75,7 +77,7 @@ function useOffer(enabled: boolean): { offer: 'tick' | 'join' | null; ask: () =>
     return { offer: !enabled || !identity ? null : kept === 'stranger' ? 'join' : 'tick', ask };
 }
 
-const unreachable = () => Alert.alert(showOnGlobalLabel(), t("The global community can't be reached right now."));
+const unreachable = () => Alert.alert(t('Global community'), t("The global community can't be reached right now."));
 
 /**
  * The composer's tick. Off until the member ticks it, and off again if the form moves away from what it is for (Online, a
@@ -218,7 +220,7 @@ export function ShowOnGlobalHostRow({ event, enabled, listing = false }: { event
     // A stop that didn't reach global reads as done once the row flips back, so the member is told it is still up.
     const stop = async () => {
         const { stopLaterLine, stopShowing } = await import('../utils/show-on-global');
-        if (!(await stopShowing(event.id, identity))) Alert.alert(showOnGlobalLabel(), stopLaterLine());
+        if (!(await stopShowing(event.id, identity))) Alert.alert(t('Global community'), stopLaterLine());
     };
     const act = async () => {
         setBusy(true);
@@ -236,8 +238,8 @@ export function ShowOnGlobalHostRow({ event, enabled, listing = false }: { event
             const { questionsLaterLine, takeQuestions } = await import('../utils/show-on-global');
             if (on) await (await import('../utils/global-requests')).noteQuestionsOpened(identity.publicKey);
             const result = await takeQuestions(event.id, on, identity);
-            if (result === 'later') Alert.alert(takeQuestionsLabel(), on ? t('It will go up on the global community as soon as it can.') : questionsLaterLine());
-            else if (typeof result === 'object') Alert.alert(takeQuestionsLabel(), result.refused);
+            if (result === 'later') Alert.alert(t('Global community'), on ? t('It will go up on the global community as soon as it can.') : questionsLaterLine());
+            else if (typeof result === 'object') Alert.alert(t('Global community'), result.refused);
         } finally {
             read();
             setBusy(false);

@@ -29,6 +29,7 @@ import { sweepExpiredDebts } from './engine/names-debts.js';
 import { pruneMoneyRequests } from './engine/money-requests.js';
 import { noteTakeoverInputsChanged } from './services/takeover-signal.js';
 import { deletePeerListings } from './federation-listings.js';
+import { isHundredths } from '@beanpool/core';
 
 const DATA_DIR = process.env.BEANPOOL_DATA_DIR || path.join(process.cwd(), 'data');
 // Experimental peer‑connector toggle – defaults to off for production safety
@@ -45,7 +46,7 @@ export interface ConnectorConfig {
     trustLevel: TrustLevel;
     enabled: boolean;
     callsign?: string;       // friendly name for the UI
-    publicUrl?: string;      // HTTPS URL for federation API (e.g. "https://mullum2.beanpool.org")
+    publicUrl?: string;      // HTTPS URL for federation API (e.g. "https://riverside.example.org")
     addedAt: number;
     /**
      * #104 — how many beans of credit this node will extend to this peer before it stops honouring
@@ -712,7 +713,8 @@ export function setConnectorCreditCap(address: string, cap: number | null | unde
         return connector;
     }
 
-    if (!Number.isFinite(cap) || cap < 0) throw new Error('Credit cap must be a non-negative number');
+    // Whole hundredths, 0 or more: it is compared with the bridge account's balance_c (federation-bridge.ts).
+    if (!isHundredths(cap) || cap < 0) throw new Error('Credit cap must be a whole number of hundredths of a Bean, 0 or more');
 
     connector.creditCap = cap;
     saveConnectors();
@@ -874,6 +876,29 @@ export function getConnectorsByLevel(level: TrustLevel): ConnectorStatus[] {
         result.push(materialise(c));
     }
     return result;
+}
+
+/** A connector's host name, from its public URL or its address (a multiaddr's dns or ip part, or `host:port`), lower case. */
+function connectorHostNames(c: ConnectorConfig): string[] {
+    const names: string[] = [];
+    try { if (c.publicUrl) names.push(new URL(c.publicUrl).hostname); } catch { /* not a URL */ }
+    const a = (c.address ?? '').trim();
+    const m = /^\/(?:dns4|dns6|dns|ip4|ip6)\/([^/]+)/.exec(a);
+    if (m) names.push(m[1]);
+    else if (a && !a.startsWith('/')) names.push(a.replace(/:\d+$/, ''));
+    return names.map((n) => n.toLowerCase().replace(/^\[|\]$/g, ''));
+}
+
+/**
+ * Whether the owners blocked the server at `home` (a relay home: its host, and its port when not 443): a connector at the
+ * `blocked` level names that host, on any port. Read by a guest's home (engine/group-guest-home.ts): a blocked host's group
+ * notices are taken from nobody, though its takedowns still drop what it brought. Read by a group's host
+ * (engine/group-guests.ts): no invitation to, fan-out to or item from a blocked server, and no complaint to one.
+ */
+export function isServerBlocked(home: string): boolean {
+    const host = home.trim().toLowerCase().replace(/:\d+$/, '').replace(/^\[|\]$/g, '');
+    if (!host) return false;
+    return connectors.some((c) => c.trustLevel === 'blocked' && connectorHostNames(c).includes(host));
 }
 
 /** Get CORS-allowed origins from peer connectors (for federation CORS middleware) */

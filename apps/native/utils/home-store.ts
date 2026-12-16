@@ -28,12 +28,13 @@
  */
 
 import AsyncStorage from '@react-native-async-storage/async-storage';
+import { communityRecordsReady } from './community-record';
 import { readTipsRecord, type TipsRecord } from '@beanpool/core';
 import { signedGet, signedPost } from './node-post';
 import type { BeanPoolIdentity } from './identity';
 import { homeAccount, homeGeneration, onHomeAccountChange, resetHomeAccountForTests, stillOnPhone, type HomeAccount } from './home-account';
 import {
-    FAV_CATEGORIES_STORE_KEY, homeAnswerStoreKey, homeFewerStoreKey, homeHintStoreKey, homeTipsStoreKey, homeInterestsOwedStoreKey, homeLayoutPhoneOnlySentStoreKey, homeLayoutPhoneOnlyStoreKey, homeLayoutStoreKey,
+    FAV_CATEGORIES_STORE_KEY, homeAnswerStoreKey, homeHintStoreKey, homeTipsStoreKey, homeInterestsOwedStoreKey, homeLayoutPhoneOnlySentStoreKey, homeLayoutPhoneOnlyStoreKey, homeLayoutStoreKey,
     homeRevealStoreKey,
 } from './storage-keys';
 import {
@@ -78,6 +79,9 @@ export function coarseHomePoint(point: HomePoint | null | undefined): HomePoint 
     return { lat: two(point.lat), lng: two(point.lng) };
 }
 
+/** A coarse point as the address carries it, `&lat=…&lng=…` to two places (a coordinate, not money). */
+const pointParams = (p: HomePoint) => `&lat=${p.lat.toFixed(2)}&lng=${p.lng.toFixed(2)}`;
+
 /**
  * The address: the cards in the catalogue's order and, on the global node, the coarse point "near you" is measured from
  * (GET /api/home's `lat`/`lng`; without one the node uses the member's own area), and the landings it can open
@@ -88,11 +92,19 @@ export function homePath(asked: readonly HomeCardId[], point?: HomePoint | null)
     // `lands=enterprise,group,invite,people`: this app opens an enterprise's own screen, a chat group's and a group
     // invitation's landing, and People → Invites (utils/needs-you.ts needsTargetHref), so the node may point a keepers' or
     // a group's vote line there and count it, send the line for the member's open invitations, and give requests to join
-    // a line of their own (apps/server routes/home-answer.ts parseLands).
-    return `/api/home?cards=${asked.join(',')}&lands=enterprise,group,invite,people${p ? `&lat=${p.lat.toFixed(2)}&lng=${p.lng.toFixed(2)}` : ''}`;
+    // a line of their own (apps/server routes/home-answer.ts parseLands). `asks`: and a member's ask that an admin invite someone.
+    // `first-need`: and First steps' line "Ask for one thing you'd pay a neighbour for", which opens the composer on a Need (cold-start N2):
+    // the node keeps First steps up for that line alone only for an app that says it draws it (home-answer.ts HomeLanding).
+    // `words`: and First steps' "Keep your 12 words safe" (DESIGN-home-default-fable.md §2.4, slice D2), the same way.
+    // `bills`: and a line for each bill waiting on the member ({ to: 'bill', id }), which opens its sheet in Your deals → Bills
+    // (components/Bills.tsx; DESIGN-getting-paid-fable §4.4).
+    // `learn`: and Learn's To check (slice K4): "Local knowledge to check: 3" in Needs you, and the Learn card's "3 to check ›".
+    return `/api/home?cards=${asked.join(',')}&lands=enterprise,group,invite,people,asks,first-need,words,bills,learn${p ? pointParams(p) : ''}`;
 }
 
 export async function readStoredHome(publicKey: string, url: string): Promise<StoredHome | null> {
+    // Kept under the community's record (S4 may have followed it): the records load first.
+    await communityRecordsReady();
     try {
         const raw = await AsyncStorage.getItem(homeAnswerStoreKey(publicKey, url));
         const parsed = raw ? JSON.parse(raw) : null;
@@ -106,6 +118,8 @@ export async function readStoredHome(publicKey: string, url: string): Promise<St
 }
 
 async function keep(stored: StoredHome, whose: HomeAccount): Promise<void> {
+    // Kept under the community's record (S4 may have followed it): the records load first.
+    await communityRecordsReady();
     if (!stillOnPhone(whose)) return;
     try {
         await AsyncStorage.setItem(homeAnswerStoreKey(stored.publicKey, stored.url), JSON.stringify(stored));
@@ -302,6 +316,8 @@ export function resetHomeStoreForTests(): void {
 // ── The layout ────────────────────────────────────────────────────────────────────────────────────────────────────
 
 export async function readPhoneLayout(publicKey: string, url: string): Promise<HomeLayout | null> {
+    // Kept under the community's record (S4 may have followed it): the records load first.
+    await communityRecordsReady();
     try {
         const raw = await AsyncStorage.getItem(homeLayoutStoreKey(publicKey, url));
         return raw ? readHomeLayout(JSON.parse(raw)) : null;
@@ -312,6 +328,8 @@ export async function readPhoneLayout(publicKey: string, url: string): Promise<H
 
 /** The phone's copy of the layout, for `whose` (by default the account as of now) while it is still on the phone. */
 export async function writePhoneLayout(publicKey: string, url: string, layout: HomeLayout, whose: HomeAccount = homeAccount(publicKey)): Promise<void> {
+    // Kept under the community's record (S4 may have followed it): the records load first.
+    await communityRecordsReady();
     if (whose.publicKey !== publicKey || !stillOnPhone(whose)) return;
     try {
         await AsyncStorage.setItem(homeLayoutStoreKey(publicKey, url), JSON.stringify(layout));
@@ -325,6 +343,8 @@ export async function writePhoneLayout(publicKey: string, url: string, layout: H
  * ('' when that list had none), or null for none (utils/home-cards.ts pickLayout `phoneOnlyOver`).
  */
 export async function readPhoneOnlyMark(publicKey: string, url: string): Promise<string | null> {
+    // Kept under the community's record (S4 may have followed it): the records load first.
+    await communityRecordsReady();
     try {
         return await AsyncStorage.getItem(homeLayoutPhoneOnlyStoreKey(publicKey, url));
     } catch {
@@ -337,6 +357,8 @@ export async function readPhoneOnlyMark(publicKey: string, url: string): Promise
  * under it yet: the dates of those sent go too (writePhoneOnlySent).
  */
 export async function writePhoneOnlyMark(publicKey: string, url: string, over: string | null, whose: HomeAccount = homeAccount(publicKey)): Promise<void> {
+    // Kept under the community's record (S4 may have followed it): the records load first.
+    await communityRecordsReady();
     if (whose.publicKey !== publicKey || !stillOnPhone(whose)) return;
     try {
         if (over === null) await AsyncStorage.removeItem(homeLayoutPhoneOnlyStoreKey(publicKey, url));
@@ -352,6 +374,8 @@ export async function writePhoneOnlyMark(publicKey: string, url: string, over: s
  * ownMarkedSave), the latest MARK_SENT_MAX. An older build's dates alone still load. None when there is no mark.
  */
 export async function readPhoneOnlySent(publicKey: string, url: string): Promise<MarkSent[]> {
+    // Kept under the community's record (S4 may have followed it): the records load first.
+    await communityRecordsReady();
     try {
         const raw = await AsyncStorage.getItem(homeLayoutPhoneOnlySentStoreKey(publicKey, url));
         return readMarkSent(raw ? JSON.parse(raw) : []);
@@ -362,6 +386,8 @@ export async function readPhoneOnlySent(publicKey: string, url: string): Promise
 
 /** Keeps those edits, while `whose` is still on the phone. */
 export async function writePhoneOnlySent(publicKey: string, url: string, sent: readonly MarkSent[], whose: HomeAccount = homeAccount(publicKey)): Promise<void> {
+    // Kept under the community's record (S4 may have followed it): the records load first.
+    await communityRecordsReady();
     if (whose.publicKey !== publicKey || !stillOnPhone(whose)) return;
     try {
         await AsyncStorage.setItem(homeLayoutPhoneOnlySentStoreKey(publicKey, url), JSON.stringify(sent));
@@ -441,9 +467,9 @@ export async function saveHomePreferences(
 
 // ── The one-time reveal and its hint (§6.2) ───────────────────────────────────────────────────────────────────────
 
-export type HomeOnce = 'reveal' | 'hint' | 'fewer';
+export type HomeOnce = 'reveal' | 'hint';
 const onceKey = (which: HomeOnce, publicKey: string) => (
-    which === 'reveal' ? homeRevealStoreKey(publicKey) : which === 'fewer' ? homeFewerStoreKey(publicKey) : homeHintStoreKey(publicKey)
+    which === 'reveal' ? homeRevealStoreKey(publicKey) : homeHintStoreKey(publicKey)
 );
 
 /** Whether the account has seen the reveal or the hint here. A phone that can't say counts as seen: never shown twice. */
@@ -516,6 +542,8 @@ export async function writePhoneInterests(list: readonly string[], whose?: HomeA
 type InterestsState = 'owed' | 'synced';
 
 async function interestsState(publicKey: string, url: string): Promise<InterestsState | null> {
+    // Kept under the community's record (S4 may have followed it): the records load first.
+    await communityRecordsReady();
     try {
         const v = await AsyncStorage.getItem(homeInterestsOwedStoreKey(publicKey, url));
         return v === 'owed' || v === 'synced' ? v : null;
@@ -525,6 +553,8 @@ async function interestsState(publicKey: string, url: string): Promise<Interests
 }
 
 async function setInterestsState(publicKey: string, url: string, state: InterestsState | null, whose: HomeAccount): Promise<void> {
+    // Kept under the community's record (S4 may have followed it): the records load first.
+    await communityRecordsReady();
     if (!stillOnPhone(whose)) return;
     try {
         if (state) await AsyncStorage.setItem(homeInterestsOwedStoreKey(publicKey, url), state);

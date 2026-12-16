@@ -173,5 +173,17 @@ export function respondSettlementAware(ctx: any, err: any, fallback = 'Request f
         ? rawCode
         : 400;
     ctx.status = statusCode;
-    ctx.body = { error: err?.message || fallback };
+    ctx.body = { error: err?.message || fallback, ...creditRefusalFields(err) };
+}
+
+/**
+ * The one credit rule's refusal at a spending door (engine/credit-unlock.ts assertCanSpend; DESIGN-credit-unlock-offer-fable.md
+ * §2.11): its `code` beside the sentence, and the `gift` with GIFT_WAITING, so an app draws the sheet from the node's answer,
+ * never by reading the sentence (§2.7). GIFT_WAITING is only ever thrown to the payer (or a keeper acting for the paying
+ * enterprise); anyone else gets `payer_cant_pay` with no gift and no figure. No other error's code is sent from here.
+ */
+export function creditRefusalFields(err: any): { code?: string; gift?: unknown } {
+    if (err?.code === 'GIFT_WAITING') return { code: 'GIFT_WAITING', ...(err.gift ? { gift: err.gift } : {}) };
+    if (err?.code === 'payer_cant_pay') return { code: 'payer_cant_pay' };
+    return {};
 }

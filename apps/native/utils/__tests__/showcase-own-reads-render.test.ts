@@ -1,7 +1,8 @@
 // @vitest-environment jsdom
 /**
  * The reader's own data on the phone's other screens (global previews audit, "Across all five", P3; scratch/global-node/
- * DESIGN-global-showcase-fable.md §6 W3): the profile (the member's own trust card, or the vouch button on another's),
+ * DESIGN-global-showcase-fable.md §6 W3): the profile (the member's own trust card; another's reads none since its vouch button
+ * went with the vouching reset, R0),
  * a listing (the Offer-first gate and the enterprises the member keeps) and the event composer's "Post as" (the
  * enterprises the member keeps) asked the node for the member's own balance on the worldwide community, where Beans
  * and enterprises are Example Valley's. Each screen rendered for real, with the net spy of showcase-market-render.test.ts
@@ -9,6 +10,7 @@
  * as before. The mode is decided as on a phone, from its own copy of the node's profile (utils/reads-own.ts).
  */
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+vi.mock('../../components/useKeepCaretVisible', () => ({ useKeepCaretVisible: () => ({ scrollRef: { current: null }, scrollProps: {} }) })); // the real one needs the keyboard library's native side
 import Module from 'node:module';
 import { act, createElement, Fragment } from 'react';
 import { createRoot, type Root } from 'react-dom/client';
@@ -80,6 +82,9 @@ vi.mock('expo-secure-store', () => ({ getItemAsync: async () => null, setItemAsy
 vi.mock('expo-location', () => ({
     getForegroundPermissionsAsync: async () => ({ status: 'denied' }), getLastKnownPositionAsync: async () => null,
 }));
+// The phone's lock module, whose native side doesn't load in node: a Learn page in the listing route reads the member's role
+// for its tools (components/learn/useLearnWriter.ts → utils/node-admin.ts), as the other render tests that reach it stand in.
+vi.mock('expo-local-authentication', () => ({ SecurityLevel: { NONE: 0 }, hasHardwareAsync: async () => false, isEnrolledAsync: async () => false, authenticateAsync: async () => ({ success: false }) }));
 vi.mock('../../services/pillar-sync', () => ({ requestSync: async () => {}, isPillarSyncActive: () => false, syncLandedOnThisCopy: async () => false, PILLAR_SYNC_ENDED: 'pillar_sync_ended' }));
 vi.mock('../../app/ThemeContext', async () => {
     const { lightColors } = await import('../../constants/colors');
@@ -189,23 +194,33 @@ const render = async (node: unknown) => { await act(async () => { root.render(no
 const balanceAsks = () => net.calls.filter(c => c === 'db.getBalance');
 
 describe("the profile: the member's own balance", () => {
-    for (const [whose, key] of [['their own', ME], ["another member's", KOFI]] as const) {
-        it(`a local community, ${whose} profile: asked, as before`, async () => {
-            rememberProfile('local', LOCAL);
-            params.now = { publicKey: key };
-            await render(createElement(PublicProfileScreen));
-            expect(net.calls).toContain('db.getMemberProfile');
-            expect(balanceAsks()).toHaveLength(1);
-        });
+    it('a local community, their own profile: asked, as before', async () => {
+        rememberProfile('local', LOCAL);
+        params.now = { publicKey: ME };
+        await render(createElement(PublicProfileScreen));
+        expect(net.calls).toContain('db.getMemberProfile');
+        expect(balanceAsks()).toHaveLength(1);
+    });
 
-        it(`the worldwide community (Beans in preview), ${whose} profile: never asked`, async () => {
-            rememberProfile('global', WORLDWIDE);
-            params.now = { publicKey: key };
+    // The reader's balance was read on another member's profile for its vouch button alone, which went with the vouching
+    // reset (R0): now nothing there reads it, on any community.
+    for (const [where, profile, features] of [['a local community', 'local', LOCAL], ['the worldwide community (Beans in preview)', 'global', WORLDWIDE]] as const) {
+        it(`${where}, another member's profile: never asked`, async () => {
+            rememberProfile(profile, features);
+            params.now = { publicKey: KOFI };
             await render(createElement(PublicProfileScreen));
             expect(net.calls).toContain('db.getMemberProfile');
             expect(balanceAsks()).toEqual([]);
         });
     }
+
+    it('the worldwide community (Beans in preview), their own profile: never asked', async () => {
+        rememberProfile('global', WORLDWIDE);
+        params.now = { publicKey: ME };
+        await render(createElement(PublicProfileScreen));
+        expect(net.calls).toContain('db.getMemberProfile');
+        expect(balanceAsks()).toEqual([]);
+    });
 });
 
 describe("a listing: the Offer-first gate and the enterprises the member keeps", () => {

@@ -7,7 +7,9 @@ related: home, the-bean, your-12-words, joining, messages, reporting
 
 ## The same account, a different screen
 
-Your community can also be used in a web browser, on a computer or a phone. This guide is written for the phone app. The web app works the same way, but some things are named or placed differently.
+BeanPool on a computer: open your community's address in a browser; it's the same account. There is no separate desktop app to download: the web app is BeanPool in a browser, on a computer or a phone. This guide is written for the phone app. The web app works the same way, but some things are named or placed differently.
+
+Your community's address is in Settings. In the phone app, **Use BeanPool on a computer** shows it, with **Copy** and **Share** so you can send it to your own computer. In the web app, **Settings** → **BeanPool** says **BeanPool works in any browser**, with the address and **Copy**. To have the same account on the computer, bring it across: see "Using your phone account on a computer", below.
 
 Use one account on both. Joined in a browser? Put that same account on your phone: see "Putting your web account on a phone", below. Joined on your phone? Bring it to the browser: see "Using your phone account on a computer". Joining again makes a second account, and two accounts can never be joined into one.
 
@@ -26,15 +28,15 @@ If you came from a link someone shared to a listing or an event, it opens first.
 - Tap **Join**, then **I'm new to BeanPool**.
 - Choose the name people will see. It needs at least 2 letters, and at most 20.
 - Choose how to join. **Create an account with 12 secret words** needs no other account. Or, under **Or sign in**, sign in once with one of the accounts the page shows: **Google**, **Apple** or **Facebook**. The page takes you to that company's own sign-in and brings you back. Where the community takes sign-ins only, the page shows the sign-ins alone.
-- Then the same steps as everyone: a photo, roughly where you are, your 12 words and a short tour. The bar at the top says **Sign in** (or **Your Name**, when you joined with 12 words), **Your Photo**, **Your Area**, **Safety Backup** and **How it Works**. At **Your Area**, **Use my location** asks your browser once and rounds the answer to about 10 km before it is sent; **Type a town or suburb** finds a place by name; **Skip for now** sends nothing. The browser is not asked for your location again at the end. See "Joining BeanPool".
+- Then the same steps as everyone: a photo, roughly where you are, and your 12 words. The dots at the top show the steps and where you are: one dot each for your name, your photo, your area, **Safety Backup** and, where your browser can be told, **Hear from** your community. **‹** beside them goes back a step where there is one to go back to. At **Your Area**, **Use my location** asks your browser once and rounds the answer to about 10 km before it is sent; **Type a town or suburb** finds a place by name; **Skip for now** sends nothing. The browser is not asked for your location again at the end. On **Safety Backup**, **Next →** takes you in, or first to **Hear from** your community: **Turn on notifications** (your browser asks you at that tap) or **Later**, which carries on and is not final. See "Joining BeanPool".
 
-**Joining with 12 words.** No Google, Apple or Facebook account is needed, and the community keeps nothing about you but your name and, for a day, a scrambled reference to the network you joined from. While you type your name, the page does a small piece of work for the community in the background, so nobody can make accounts endlessly fast. You don't wait for it: if you tap before it is done, the page says **Setting up your account…** with a bar of 8 steps. When lots of people are joining, it takes longer, and the page says about how long in this browser: signing in is quicker then. **← Choose another way** goes back to both ways in, with the work still going. Your 12 words are then your only way back in. Nobody can reset them, not us and not the community: **Safety Backup** says so, and offers **Add a sign-in as a second way back**: you choose the sign-in at the end of the short tour, once your photo is saved (see "Adding a sign-in later" below). Both are up to you.
+**Joining with 12 words.** No Google, Apple or Facebook account is needed, and the community keeps nothing about you but your name and, for a day, a scrambled reference to the network you joined from. While you type your name, the page does a small piece of work for the community in the background, so nobody can make accounts endlessly fast. You don't wait for it: if you tap before it is done, the page says **Setting up your account…** with a bar of 8 steps. When lots of people are joining, it takes longer, and the page says about how long in this browser: signing in is quicker then. **← Choose another way** goes back to both ways in, with the work still going. Your 12 words are then your only way back in. Nobody can reset them, not us and not the community: **Safety Backup** says so, and offers **Add a sign-in as a second way back**: tap it and choose the sign-in right there. The page finishes your join first, with your photo saved, then takes you to that company's sign-in, and **Settings** opens with whether it was added (see "Adding a sign-in later" below). Both are up to you.
 
 **Joining with a sign-in.** The community keeps only a scrambled reference to it, never your email or your name from that account. One sign-in account can join once.
 
-The same sign-in is also kept as a way back to your account. While the page says **Securing your account…**, it locks a copy of your account, with its 12 words, and the join hands it to the community. **Safety Backup** says so: the global community's server keeps it, not BeanPool's key vault, which the web app never contacts. That sign-in account can open it. The people who run the server can open it too, because their server checks your sign-in. (The phone app keeps the copy for a sign-in linked there at BeanPool's key vault instead: see "Getting your account back".) Settings then shows **Sign-in recovery: connected** and which one, and says the community's server keeps the copy. If the copy can't be made or kept, you still join, and Settings says **Sign-in recovery: not connected**. If it was the community's server that couldn't keep it, **Safety Backup** also says the server keeps no copy of your account. Your 12 words are then your only way back.
+The same sign-in is also kept as a way back to your account. While the page says **Securing your account…**, it locks a copy of your account, with its 12 words, and the join hands it to the community. **Safety Backup** says so: the global community's server keeps it, not BeanPool's key vault, which the web app never contacts. That sign-in account can open it. The people who run the server can open it too, because their server checks your sign-in. (A sign-in linked in the phone app keeps its copy on your community's server too, today: see "Getting your account back".) Settings then shows **Sign-in recovery: connected** and which one, and says the community's server keeps the copy. If the copy can't be made or kept, you still join, and Settings says **Sign-in recovery: not connected**. If it was the community's server that couldn't keep it, **Safety Backup** also says the server keeps no copy of your account. Your 12 words are then your only way back.
 
-If you would rather the community did not keep that copy, the web app can't remove it yet. The phone app can, if your account is on your phone too: with the global community open, go to **Settings**, tap **Account Protection**, then **Disconnect** next to the sign-in. Either way, keep your 12 words safe: they are the way back that is yours alone.
+If you would rather the community did not keep that copy, the web app can't remove it yet. The phone app can, if your account and the global community are on your phone too: go to **Settings**, tap **Account Protection**, then **Where your account can be brought back from**, and tap **Remove** next to that sign-in under the global community. Either way, keep your 12 words safe: they are the way back that is yours alone.
 
 If someone else here already has the name you chose, you get it with a number added. You can change it in Settings.
 
@@ -63,26 +65,28 @@ Your own local community has none of these limits.
 
 ## Getting your account back with your sign-in
 
-On the global community, the sign-in you joined with brings your account back to a browser: one whose saved data was cleared, or a new one on another computer. You get the same account, never a second one.
+The sign-in you joined with, or linked in Settings, brings your account back to a browser: one whose saved data was cleared, or a new one on another computer. You get the same account, never a second one.
 
-- Tap **Already have BeanPool?**, then **Use my sign-in**. (After **Join**, **I joined with a sign-in before** does the same.)
+- On the global community, tap **Already have BeanPool?**, then **Use my sign-in**. (After **Join**, **I joined with a sign-in before** does the same.) On your own local community's web address, tap **Already have BeanPool?** or, where the page shows it instead, **I've used BeanPool before**, then **Recover with Social Sign-In**.
 - A browser too old to hold a BeanPool account says so here instead of offering these, as it does in place of **Join**. Use an up-to-date Chrome, Firefox, Safari or Edge.
-- Type your name here. Tap your account when it shows.
+- The page shows the community it looks in: the one whose web address you opened. There is nothing to type.
 - Choose the sign-in you joined with: **Google**, **Apple** or **Facebook**. As when joining, the page takes you to that company's own sign-in and brings you back.
-- The page opens your account's locked copy in the browser, and checks that it really is the account you tapped. If it isn't, it says **That isn't** (the name) and saves nothing.
+- The page says **Finding your account…** while the community finds the account that sign-in protects. If it protects more than one account there, the page asks **Which account is yours?**: tap yours.
+- If no account at that community uses the sign-in, the page says so. Try your own community's web address, or your 12 words.
+- The page opens your account's locked copy in the browser, and checks that it really is the account the community found. If it isn't, it says **That isn't** (the name) and saves nothing.
 - You're in, with your 12 words when the copy kept them: an account that joined in a browser always has them. If the copy didn't keep them, this browser doesn't have them, and Settings says so (see "Keep your 12 words" below).
 
 Your account's devices are told that it is being brought back, in case it isn't you.
 
 If you joined with GitHub, it can't bring your account back: BeanPool no longer uses GitHub (see "Getting your account back"). Use your 12 words instead.
 
-If you sign in with an account that isn't the one you joined with, the page says so and lets you choose again. If you tap **Join** and sign in with an account that has already joined, the page says **You're already here** and offers **Restore with** (that sign-in).
+If you sign in with an account that isn't the one you joined with, the page says no account there uses it, and lets you start again. If you tap **Join** and sign in with an account that has already joined, the page says **You're already here** and offers **Restore with** (that sign-in).
 
 **One account per browser** holds here too. If this browser already has another account, nothing replaces it: the page says **This browser already has an account** and offers to open it. To bring yours here instead, sign out of that one first. If this browser already has your account, the page says it is already here.
 
 ## Adding a sign-in later
 
-If you joined the global community with 12 words, they are your only way back. After you join, a card called **One way back** says so, with **See my 12 words** and **Add a sign-in**. Tap **✕** to put it away: it comes back once after one of your posts has stayed up, and once when your first week is over. It stays in **Settings** until you add a sign-in.
+If your 12 words are your only way back (you joined with 12 words alone, or no sign-in's copy of your account is kept), a card on **Home**, **Your way back in**, says **If this browser forgets your account, this is how you get back in.**, with **See my 12 words**, **I still have my 12 words** and, where your community takes one, **Add a sign-in**. If you left **Safety Backup** without ticking **I've written these words down somewhere safe**, it shows from your first visit. Tap **✕** to put it away: it comes back once when you first have Beans, with how many, once 30 days after you joined, then every 90 days while you have Beans (or Beans you owe) or an open deal. The phone app also counts a listing that is up or a role in the community; the web app's **Home** doesn't know those. A **✕** here also puts it away on your phone, and the other way round. Looking at your 12 words doesn't end it: tapping **I still have my 12 words**, the tick on **Safety Backup** or adding a sign-in does. Until then it also stays at the top of **Settings**.
 
 - Tap **Add a sign-in**, then **Google**, **Apple** or **Facebook**. As when joining, the page takes you to that company's own sign-in and brings you back.
 - **Settings** opens and says whether it was added. From then on that sign-in also brings your account back: the community keeps a locked copy of your account for it, as when you join with a sign-in, and the people who run its server can open that copy. Your new-account limits become the usual ones at once.
@@ -90,7 +94,7 @@ If you joined the global community with 12 words, they are your only way back. A
 
 ## Different names and places
 
-- **Joining with an invite:** the first step's button says **Create Identity & Join →**. If someone here already has the name you chose, you get it with a number added. **← Back** on **Your Photo** shows your name alone, with **Next →**: change it (up to 20 characters) or keep it, on the same account. If someone already has the new name, the page says so and suggests others.
+- **Joining with an invite:** if someone here already has the name you chose, you get it with a number added, and **Your Photo** says so. **‹** on **Your Photo** shows your name alone, with **Next →**: change it (up to 20 characters) or keep it, on the same account. If someone already has the new name, the page says so and suggests others.
 - **Tabs:** the web app has **Home**, **Market**, **Map**, **Commons**, **Chat**, **People** and **Ledger**. Both apps call this tab **Chat**, and on the web **People** has its own tab.
 - **Settings and your profile:** the small buttons at the top right: your profile, the **?**, then Settings. On a wide screen they are at the bottom of the menu on the left.
 - **Posting an Offer or a Need:** use **New Post** on the **Map** page.
@@ -104,7 +108,7 @@ If you joined the global community with 12 words, they are your only way back. A
 ## What the web app does not have
 
 - Getting your account back with a sign-in on a community other than the global one. There, your 12 words bring it back, or linking from the phone app if your account is on your phone too.
-- The Pulse's **Learn** lane.
+- A lane of its own for the Pulse's **How it works** videos: in the web app they are in the feed, and the **How it works** chip shows only them.
 - The phone's app lock.
 - Signing in to your community's Settings with your own key, for owners and admins. The web app's **Manage** link opens Settings, but a browser has no unlock of its own. On the computer, choose **Sign in with your phone** in Settings and scan the code with the phone app (**Settings**, then **Manage this community from a computer**; older apps: **Sign in on a computer**).
 
@@ -113,9 +117,18 @@ If you joined the global community with 12 words, they are your only way back. A
 If you joined in a browser, bring the same account to the phone app. Don't join again on the phone: that makes a second account, and two accounts can never be joined into one. Settings has a **Use the phone app** row, and a card appears on Home after your first post or a week, with links to the App Store, Google Play and a direct Android download. **Safety Backup**, next to your 12 words, and the **Sign-in recovery** card in Settings say how:
 
 - Install the BeanPool app and open it.
-- Tap **Already a Member? Restore Account**, then **Recover with 12 Words**.
+- On the first screen, tap **I've used BeanPool before**, then **Recover with 12 Words**.
 - Type your 12 words, then under **Which community?** tap **Global community**. In an app without that choice, type the global community's address, global.beanpool.org. For another community, type that community's address: the web app shows it in the same sentence.
 - If you joined with a sign-in, **Recover with Social** works too, with that same sign-in. See "Getting your account back".
+
+Or, with no typing, scan a code from the browser:
+
+- In the web app, open **Settings**, tap **Use the phone app**, then **Put your account on your phone**. It shows a QR code for two minutes.
+- In the phone app, tap **I've used BeanPool before** on the first screen, then **Scan from a browser**, and point the phone's camera at the code.
+- The phone then shows **four digits**. Type them in the browser and press **Confirm**. Your account goes to the phone only after that. Three wrong tries and nothing is sent: make a new code. Never read the digits out or send them to anyone.
+- The phone shows whose account it is and which community it is from. Tap **Bring it to this phone**.
+- Once the phone has saved it, the browser says so: the account is then on both, and you can keep both or tap **Remove from this browser**. If the phone doesn't save it, or you leave before it does, the browser says so and keeps the account.
+- The browser needs your 12 words for this. If it doesn't have them, it says so: use one of the ways above.
 
 Screen 1 of joining in a browser says the same the other way round: if you are already on BeanPool, on any phone or computer, bring that account instead of starting a new one.
 
@@ -127,9 +140,15 @@ Screen 1 of joining in a browser says the same the other way round: if you are a
 - The phone then shows **four digits**. Type them on the computer and press **Confirm**. Your account goes to the computer only after that. Three wrong tries and nothing is sent: make a new code. Never read the digits out or send them to anyone.
 - If the phone says its app is too old, update the BeanPool app on it, then scan a new code.
 
+## Notifications
+
+The web app can tell you what happened, as the phone does: the same alerts, under the same switches. Turn them on in **Settings**, then **Notifications**, on the first row, **On this device**. Your browser asks you first, at that tap. The join's last step, **Hear from** your community, offers the same where your browser can be told, and a member already in meets it once as a card at the top of **Home**, with **Turn on notifications** and **Later**. A join left on that step without an answer (the tab closed, or the page reloaded) meets the card instead. Once you answer the card, or turn notifications off in **Settings**, it doesn't come back. A computer's browser is told while it is running, Safari on a Mac and a phone's browser even when closed, and an iPhone only from the Home Screen. Where a browser can't be told, the bell at the top still lists what happened, and on a phone's browser **Get the app** comes first. See "Notifications".
+
+Asked another community to let you in, from the **Find your community** card on **Home**? Its waiting card has **Tell me when they answer**, and that community tells this browser its answer itself. Tapping the notification, or **🎉 {name} said yes.** in the bell, opens **Home** at that community, with **Join**. See "Finding a community near you".
+
 ## Installing it
 
-On a computer, you can install BeanPool so it opens in its own window from your desktop or dock: look for the install icon in your browser's address bar, or use **Settings** → **Install on this computer**. On a phone, use the phone app from Google Play, the App Store, or beanpool.org/android instead: it keeps your account safe, supports notifications, and avoids creating a second account or icon.
+On a computer, you can install the web app so it opens in its own window, like an app, from your dock or taskbar: look for the install icon in your browser's address bar, or use **Settings** → **Install on this computer**. It is still the web app at your community's address, not a separate desktop app. On a phone, use the phone app from Google Play, the App Store, or beanpool.org/android instead: it keeps your account safe, gets notifications with nothing more to set up, and avoids creating a second account or icon.
 
 ## Keep your 12 words
 

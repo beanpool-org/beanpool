@@ -1,10 +1,14 @@
 import { render, screen, act, waitFor, fireEvent, createEvent, cleanup, within } from '@testing-library/react';
 import { describe, it, expect, vi, beforeEach, afterEach, onTestFinished } from 'vitest';
 import React from 'react';
-import { brandCssVariableMap, contrastRatio } from '@beanpool/core/brand-colours';
+import { readFileSync } from 'node:fs';
+import path from 'node:path';
+import { setLanguage } from '@beanpool/core';
+import { BRAND_SETS, brandCssVariableMap, contrastRatio } from '@beanpool/core/brand-colours';
 import { MessagesPage } from './MessagesPage';
 import type { BeanPoolIdentity } from '../lib/identity';
-import { getConversationMessages, getEventChat, createConversationApi, sendMessageApi, editMessageApi, createGroup, getGroupChat, type Conversation, type ApiMessage } from '../lib/api';
+import { getConversations, getConversationMessages, getEventChat, postEventChatMessage, createConversationApi, sendMessageApi, editMessageApi, createGroup, getGroupChat, type Conversation, type ApiMessage } from '../lib/api';
+import { resetChatListSendsForTest } from '../lib/chat-list-order';
 import { blockUser, unblockUser, isUserBlocked } from '../lib/blocklist';
 import { consumeChatPrefill } from '../lib/archetypes';
 import { sealDmLine, encodePlaintext } from '../lib/e2e-crypto';
@@ -49,8 +53,7 @@ vi.mock('../lib/avatar', () => ({
     resolveAvatarUrl: vi.fn((url) => url),
 }));
 
-// What a line's words go with: the identities here are not real keys, and the signing itself is core's own to test.
-const LINE_SIG = vi.hoisted(() => ({ sig: 'c2ln', at: '2026-11-01T00:00:00.000Z' }));
+// The identities here are not real keys: sealing and signing a line (format 4, one call) is core's own to test.
 vi.mock('../lib/e2e-crypto', async (importOriginal) => ({
     // The thread's order is the real one: by the node's timestamps (core dmThreadInShownOrder).
     dmThreadInShownOrder: (await importOriginal<typeof import('../lib/e2e-crypto')>()).dmThreadInShownOrder,
@@ -62,8 +65,7 @@ vi.mock('../lib/e2e-crypto', async (importOriginal) => ({
     decodePlaintext: vi.fn((c: string) => c),
     encodePlaintext: vi.fn((text: string) => ({ ciphertext: text, nonce: '00000' })),
     sealDmLine: vi.fn((text: string) => ({ ciphertext: text, nonce: '00000' })),
-    signDmLine: vi.fn(() => LINE_SIG),
-    openDmLine: vi.fn((p: { ciphertext: string }) => ({ text: p.ciphertext, format: 3, after: null, conversationId: '', moved: false })),
+    openDmLine: vi.fn((p: { ciphertext: string }) => ({ text: p.ciphertext, format: 4, after: null, conversationId: '', moved: false })),
     checkDmThread: vi.fn(() => new Map()),
     dmAfterReference: vi.fn(() => null),
     dmLineMarkText: vi.fn(() => null),
@@ -117,6 +119,11 @@ vi.mock('../lib/api', () => ({
     // Groups' New group: the Commons form, opened on Messages.
     createGroup: vi.fn(),
     groupKeysNet: { get: vi.fn(async () => new Response('{}', { status: 404 })), post: vi.fn(async () => new Response('{}', { status: 404 })) },
+    // Contacts (opened from Import contacts) asks which community it is on, to tell an invite made here (slice C5); with no
+    // invite made, nothing reads the member's invites or cancels one.
+    nodeAddress: vi.fn(() => window.location.origin),
+    getMyInvites: vi.fn(async () => ({ invites: [] })),
+    revokeInvite: vi.fn(),
 }));
 
 // The node's own word (/api/community/info): a node that cannot be asked, unless a test says what it answers. Beans then
@@ -213,6 +220,20 @@ describe('MessagesPage Stage 5: Chat Over Push & Backstop Polling', () => {
             },
             messages: mockMessagesByConv[convId] || [],
         }));
+    });
+
+    // Capacity rehearsal 7 Nov (scratch/global-node/REPORT-global-load-rehearsal-2026-11-07.md §8 fix 2): the conversation list
+    // and the open conversation read on every sync run, and a new listing by someone else changes neither. Each says so
+    // (`chats`), so the run asked for only by such a listing (lib/sync-coordinator SyncScope) leaves them out.
+    it('every sync listener it registers is a chats reader: the conversation list and the open conversation', async () => {
+        const { onSyncActivity } = await import('../lib/sync');
+        vi.mocked(onSyncActivity).mockClear();
+        render(<MessagesPage identity={mockIdentity} openConversationId="conv-1" />);
+        await waitFor(() => expect(screen.getByText('Hello Alice!')).toBeInTheDocument());
+        const registered = vi.mocked(onSyncActivity).mock.calls as unknown as Array<[() => unknown, { chats?: boolean } | undefined]>;
+        // The list's, and the open conversation's: two.
+        expect(registered.length).toBeGreaterThanOrEqual(2);
+        for (const [, options] of registered) expect(options).toEqual({ chats: true });
     });
 
     it('1. an arriving message appears without waiting for the backstop', async () => {
@@ -831,7 +852,7 @@ describe("MessagesPage: Groups, as the phone's Talk → Groups (Marty, 16 Oct: \
         // The Beans hand-off belongs to Commons, where the project and enterprise forms are.
         expect(within(dialog).queryByTestId('create-group-with-beans')).not.toBeInTheDocument();
         // By its placeholder: the Picture row's file input comes first now (Pictures S4).
-        const nameField = within(dialog).getByPlaceholderText('e.g. Bindarrabi Garden Crew, Solar Guild');
+        const nameField = within(dialog).getByPlaceholderText('e.g. Riverside Garden Crew, Solar Guild');
         fireEvent.change(nameField, { target: { value: 'Bike fixers' } });
         fireEvent.submit(nameField.closest('form')!);
 
@@ -865,7 +886,7 @@ describe("MessagesPage: Groups, as the phone's Talk → Groups (Marty, 16 Oct: \
         return screen.findByRole('dialog');
     };
     const nodeSays = (features: Record<string, unknown>) => {
-        vi.mocked(communityInfoOnce).mockResolvedValue({ memberCount: 3, postCount: 0, transactionCount: 0, commonsBalance: 0, profile: features.beans === false ? 'global' : 'local', features } as never);
+        vi.mocked(communityInfoOnce).mockResolvedValue({ memberCount: 3, postCount: 0, transactionCount: 0, commonsBalance_c: 0, profile: features.beans === false ? 'global' : 'local', features } as never);
         onTestFinished(() => { vi.mocked(communityInfoOnce).mockImplementation(async () => { throw new Error('offline'); }); });
     };
 
@@ -883,7 +904,7 @@ describe("MessagesPage: Groups, as the phone's Talk → Groups (Marty, 16 Oct: \
         // The node's answer lands after the form opens: the bridge goes, the form stays.
         await waitFor(() => expect(within(dialog).queryByRole('button', { name: BRIDGE })).not.toBeInTheDocument());
         expect(within(dialog).queryByText(/Start a project or an enterprise/)).not.toBeInTheDocument();
-        expect(within(dialog).getByPlaceholderText('e.g. Bindarrabi Garden Crew, Solar Guild')).toBeInTheDocument();
+        expect(within(dialog).getByPlaceholderText('e.g. Riverside Garden Crew, Solar Guild')).toBeInTheDocument();
     });
 });
 
@@ -937,6 +958,90 @@ describe('MessagesPage: event chat (docs/events-on-the-map.md §2.2, §3)', () =
         }];
         render(<MessagesPage identity={mockIdentity} />);
         expect(await screen.findByText('Working bee')).toBeInTheDocument();
+    });
+});
+
+describe("MessagesPage: the list goes by each chat's newest line, the member's own included (16 Nov 2026)", () => {
+    const EVENT_ID = '9e107d9d-372b-4b6a-8f1e-2c3d4e5f6a7b';
+    const NAMES = ['Bob', 'Garden crew', 'Working bee'];
+    /** The rows' names in the order the list draws them. */
+    const rowNames = () => {
+        const list = screen.getByTestId('chat-list');
+        const at = (name: string) => within(list).queryByText(name);
+        return NAMES.filter((n) => at(n)).sort((a, b) => (at(a)!.compareDocumentPosition(at(b)!) & Node.DOCUMENT_POSITION_FOLLOWING ? -1 : 1));
+    };
+    const bob = (extra: Partial<Conversation>): Conversation => ({
+        id: 'conv-bob', type: 'dm', name: null, participants: ['my-pubkey', 'peer-pubkey'], createdBy: 'peer-pubkey', peerCallsign: 'Bob',
+        unreadCount: 0, createdAt: '2026-10-01T00:00:00Z', ...extra,
+    });
+    const workingBee = (extra: Partial<Conversation>): Conversation => ({
+        id: EVENT_ID, type: 'event_thread', name: 'Working bee', participants: ['my-pubkey'], createdBy: 'host-pk', unreadCount: 0,
+        createdAt: '2026-10-02T00:00:00Z', ...extra,
+    });
+
+    beforeEach(() => {
+        vi.clearAllMocks();
+        resetChatListSendsForTest();
+        mockConversationDetails = {};
+        mockMessagesByConv = {};
+    });
+
+    it('unread is the badge, not the order: a chat read a minute ago sits above one unread since last week, and creation decides nothing', async () => {
+        mockConversations = [
+            // Made last and three lines unread, but its newest line is a week old.
+            bob({ unreadCount: 3, createdAt: '2026-11-16T09:00:00Z', lastMessageAt: '2026-11-09T09:00:00Z' }),
+            { id: 'grp-fresh', type: 'group_thread', name: 'Garden crew', participants: ['my-pubkey', 'peer-pubkey'], createdBy: 'my-pubkey',
+                unreadCount: 0, createdAt: '2026-09-01T00:00:00Z', lastMessageAt: '2026-11-16T09:59:00Z' },
+            workingBee({ lastMessageAt: '2026-11-15T12:00:00Z' }),
+        ];
+        render(<MessagesPage identity={mockIdentity} />);
+        await screen.findByText('Garden crew');
+        expect(rowNames()).toEqual(['Garden crew', 'Working bee', 'Bob']);
+    });
+
+    it("a line the member sends moves that chat to the top of their own list at once, before the community's list has it", async () => {
+        mockConversations = [bob({ lastMessageAt: '2026-11-16T09:59:00Z' }), workingBee({ lastMessageAt: '2026-11-15T12:00:00Z' })];
+        vi.mocked(getEventChat).mockResolvedValue({
+            conversation: { id: EVENT_ID, type: 'event_thread', name: 'Working bee', participants: [], createdBy: 'host-pk', createdAt: '' },
+            messages: [], readOnly: false, readOnlyReason: null, canPost: true, isHost: false, title: 'Working bee', eventEndAt: null,
+            eventState: 'scheduled', privateNote: null, notice: "Visible to the host, everyone going, and this node's operator.",
+        } as any);
+        vi.mocked(postEventChatMessage).mockResolvedValue({ success: true, message: {} } as any);
+        render(<MessagesPage identity={mockIdentity} />);
+        await screen.findByText('Working bee');
+        expect(rowNames()).toEqual(['Bob', 'Working bee']);
+
+        fireEvent.click(screen.getByText('Working bee'));
+        const box = await screen.findByPlaceholderText('Message everyone going…');
+        fireEvent.change(box, { target: { value: 'Bringing gloves' } });
+        await act(async () => { fireEvent.keyDown(box, { key: 'Enter' }); });
+        await waitFor(() => expect(postEventChatMessage).toHaveBeenCalledWith(EVENT_ID, 'Bringing gloves'));
+        fireEvent.click(screen.getByRole('button', { name: 'Back to chats' }));
+        await screen.findByTestId('chat-list');
+        // The community's list (this test's node) still knows no line of hers: the move is this tab's own, at once.
+        await waitFor(() => expect(rowNames()).toEqual(['Working bee', 'Bob']));
+    });
+
+    it('two list loads overlapping: the older answer landing last never replaces the newer list (#3225 review)', async () => {
+        syncActivityListeners = [];
+        const older = [bob({ lastMessageAt: '2026-11-16T09:59:00Z' }), workingBee({ lastMessageAt: '2026-11-15T12:00:00Z' })];
+        const newer = [bob({ lastMessageAt: '2026-11-16T09:59:00Z' }), workingBee({ lastMessageAt: '2026-11-16T10:01:00Z' })];
+        mockConversations = older;
+        render(<MessagesPage identity={mockIdentity} />);
+        await screen.findByText('Working bee');
+        expect(rowNames()).toEqual(['Bob', 'Working bee']);
+        // Two sync nudges: the first ask's answer is slow, the second's comes back first, with a new line in the event chat.
+        let answerFirst!: (v: unknown) => void;
+        vi.mocked(getConversations)
+            .mockImplementationOnce(() => new Promise((resolve) => { answerFirst = resolve; }) as any)
+            .mockImplementationOnce(async () => ({ conversations: newer, totalUnread: 0 }) as any);
+        const nudge = () => Promise.all(syncActivityListeners.map((l) => l()));
+        let first!: Promise<unknown>;
+        await act(async () => { first = nudge(); await nudge(); });
+        await waitFor(() => expect(rowNames()).toEqual(['Working bee', 'Bob']));
+        // The first ask answers last, with the list from before that line.
+        await act(async () => { answerFirst({ conversations: older, totalUnread: 0 }); await first; });
+        expect(rowNames()).toEqual(['Working bee', 'Bob']);
     });
 });
 
@@ -1082,7 +1187,7 @@ describe('MessagesPage: paste or drop a picture into a chat', () => {
             'the back fence', '00000',        // the caption, encrypted into the message body
             'image',
             { data: 'data:image/jpeg;base64,resized', nonce: '00000', mime: 'image/jpeg' },
-            JSON.stringify({ lineSig: LINE_SIG }),   // the caption's signature: the photo itself is not signed
+            undefined,   // nothing beside the line: each part's signature is in its own ciphertext (format 4)
             picture.messageId,
         );
 
@@ -1318,6 +1423,27 @@ describe("MessagesPage: the node's refusal in the composer (G11-e, design G11 §
         expect(window.alert).not.toHaveBeenCalled();
     });
 
+    it('403 dm_requests_limited on a send, in Spanish: the rule worded by the app, still "no puedes" and still dated; the node\'s English is the fallback', async () => {
+        const LIMITED = "People you wrote to reported your message requests, so they were cleared and you can't send new ones until 2026-11-08. You can still answer people who wrote to you, and post.";
+        const es = JSON.parse(readFileSync(path.resolve(__dirname, '../../../../packages/beanpool-core/words/es.json'), 'utf8'));
+        setLanguage('es', [es]);
+        onTestFinished(() => setLanguage('en'));
+        vi.mocked(sendMessageApi).mockRejectedValue(refusal(403, 'dm_requests_limited', LIMITED));
+        await typeAndSend('hello there');
+        const said = (await screen.findByTestId('chat-refusal')).querySelector('span')!.textContent;
+        expect(said).toBe('Personas a las que escribiste denunciaron tus solicitudes de mensaje, así que se borraron y no puedes enviar nuevas hasta el 2026-11-08. Todavía puedes responder a quienes te escribieron y publicar.');
+        expect(window.alert).not.toHaveBeenCalled();
+    });
+
+    it('403 dm_requests_limited in words the app does not know (another node\'s): shown as given, even in Spanish', async () => {
+        const es = JSON.parse(readFileSync(path.resolve(__dirname, '../../../../packages/beanpool-core/words/es.json'), 'utf8'));
+        setLanguage('es', [es]);
+        onTestFinished(() => setLanguage('en'));
+        vi.mocked(sendMessageApi).mockRejectedValue(refusal(403, 'dm_requests_limited', 'Message requests are paused here.'));
+        await typeAndSend('hello there');
+        expect((await screen.findByTestId('chat-refusal')).querySelector('span')!.textContent).toBe('Message requests are paused here.');
+    });
+
     it("403 moderation_muted on a send: the node's words, word for word", async () => {
         vi.mocked(sendMessageApi).mockRejectedValue(refusal(403, 'moderation_muted', MUTED));
         await typeAndSend('hello there');
@@ -1469,7 +1595,7 @@ describe('MessagesPage: a DM that cannot be locked is not sent (PR #1283 review)
         const sealedTo = vi.mocked(sealDmLine).mock.calls.at(-1)![2];
         expect(sealedTo.senderPubHex).toBe('my-pubkey');
         expect(sealedTo.messageId).toMatch(/^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/);
-        expect(sendMessageApi).toHaveBeenCalledWith('conv-1', 'my-pubkey', 'locked:meet at the gate at 6', LOCKED_NONCE, undefined, undefined, JSON.stringify({ lineSig: LINE_SIG }), sealedTo.messageId);
+        expect(sendMessageApi).toHaveBeenCalledWith('conv-1', 'my-pubkey', 'locked:meet at the gate at 6', LOCKED_NONCE, undefined, undefined, undefined, sealedTo.messageId);
         expect(encodePlaintext).not.toHaveBeenCalled();
         await waitFor(() => expect(said()).toBeNull());
         expect(composer.value).toBe('');
@@ -1511,7 +1637,7 @@ describe('MessagesPage: a DM that cannot be locked is not sent (PR #1283 review)
         vi.mocked(editMessageApi).mockResolvedValueOnce({ success: true } as any);
         await pressEnter(composer);
         await waitFor(() => expect(editMessageApi).toHaveBeenCalledTimes(1));
-        expect(editMessageApi).toHaveBeenCalledWith('msg-mine', 'my-pubkey', 'locked:actually 7', LOCKED_NONCE, LINE_SIG);
+        expect(editMessageApi).toHaveBeenCalledWith('msg-mine', 'my-pubkey', 'locked:actually 7', LOCKED_NONCE);
         // An edit is sealed to its own line's id.
         expect(vi.mocked(sealDmLine).mock.calls.at(-1)![2]).toMatchObject({ senderPubHex: 'my-pubkey', messageId: 'msg-mine' });
         expect(encodePlaintext).not.toHaveBeenCalled();
@@ -1634,7 +1760,7 @@ describe('MessagesPage: a DM that cannot be locked is not sent (PR #1283 review)
             expect(screen.queryByText('You can edit a message for 15 minutes after sending it.')).toBeNull();
         });
 
-        it('contrast of the sentence colour token on the own bubble meets 4.5:1 in both light and dark themes', async () => {
+        it('contrast of the sentence colour token on the own bubble, as the app draws it, meets 4.5:1 in every set (Light, Classic, Dark)', async () => {
             mockMessagesByConv = {
                 'conv-1': [{
                     id: 'msg-contrast', conversationId: 'conv-1', authorPubkey: 'my-pubkey',
@@ -1653,16 +1779,23 @@ describe('MessagesPage: a DM that cannot be locked is not sent (PR #1283 review)
             expect(varMatch, 'must use a central CSS variable token, not a raw rgba/hex').not.toBeNull();
 
             const token = varMatch![1];
-            const theme = { light: brandCssVariableMap('light'), dark: brandCssVariableMap('dark') };
-            const bubbleBg = { light: '#647664', dark: '#809380' };
+            // The ground is the bubble the app draws around the sentence, read from its own style and resolved per set from
+            // the library, never a copied hex: the own bubble moved from the old accent to the sage fill in T1, and a
+            // pinned '#809380' went on passing the old ink while the bubble under it changed.
+            const bubble = sentence.closest('[data-testid="chat-bubble"]') as HTMLElement | null;
+            expect(bubble, 'the sentence is drawn inside the own bubble').not.toBeNull();
+            const bubbleMatch = /^var\((--[a-z0-9-]+)\)$/.exec(bubble!.style.background);
+            expect(bubbleMatch, 'the own bubble must be a central CSS variable token').not.toBeNull();
+            const bubbleToken = bubbleMatch![1];
 
-            const lightColor = theme.light[token];
-            const darkColor = theme.dark[token];
-            expect(lightColor).toBeDefined();
-            expect(darkColor).toBeDefined();
-
-            expect(contrastRatio(lightColor, bubbleBg.light)).toBeGreaterThanOrEqual(4.5);
-            expect(contrastRatio(darkColor, bubbleBg.dark)).toBeGreaterThanOrEqual(4.5);
+            for (const set of BRAND_SETS) {
+                const vars = brandCssVariableMap(set);
+                const ink = vars[token];
+                const ground = vars[bubbleToken];
+                expect(ink, `${token} in ${set}`).toBeDefined();
+                expect(ground, `${bubbleToken} in ${set}`).toBeDefined();
+                expect(contrastRatio(ink, ground), `${token} on ${bubbleToken} in ${set}`).toBeGreaterThanOrEqual(4.5);
+            }
         });
 
         it('clicking an expired Edit gives the sentence role="status" and keeps focus off body', async () => {
@@ -1701,7 +1834,11 @@ describe('MessagesPage: a DM that cannot be locked is not sent (PR #1283 review)
     });
 });
 
-describe('MessagesPage: links in a message stay plain text (G11-e: a new account is not handed clickable links)', () => {
+// G11-e (26 Sep) pinned "a new account is not handed clickable links" with a chat that was NOT a request: the web showed every
+// link as plain words. On 9 Nov Marty made the web link as the phone does (core's chat-links.ts; PR #2990), and the phone links in
+// an ordinary chat and leaves links out only while the chat is still a request (chat/[id].tsx: onPressUrl={requestMode === 'none' ? openUrl : undefined}).
+// So the stranger rule is kept where the phone keeps it, with the original assertions unchanged; the ordinary chat links.
+describe('MessagesPage: links in a message (plain text from someone who is only asking; links in a chat, as on the phone)', () => {
     beforeEach(() => {
         vi.clearAllMocks();
         mockConversations = [{
@@ -1723,12 +1860,32 @@ describe('MessagesPage: links in a message stay plain text (G11-e: a new account
         }));
     });
 
-    it('a URL, a www. address and an <a> tag in a message are shown as text, never as a link', async () => {
+    it('in a request from someone the reader has not accepted: a URL, a www. address and an <a> tag are shown as text, never as a link', async () => {
+        mockConversations = [{ ...mockConversations[0], request: { state: 'pending', from: 'peer-pubkey', at: '2026-09-14T00:00:00Z' } } as Conversation];
+        mockConversationDetails = { 'conv-1': mockConversations[0] };
         const { container } = render(<MessagesPage identity={mockIdentity} openConversationId="conv-1" />);
         expect(await screen.findByText(/Cheap deals at https:\/\/phish\.example\/win/)).toBeInTheDocument();
         expect(container.textContent).toContain('<a href="https://phish.example/x">click</a>');
         expect(container.querySelectorAll('a[href*="phish.example"]')).toHaveLength(0);
         expect(Array.from(container.querySelectorAll('a')).filter(a => /phish/.test(a.textContent ?? ''))).toHaveLength(0);
+    });
+
+    it('in a chat that is not a request: the URL and the www. address are links, and an <a> tag typed into the words is still words, never an element', async () => {
+        const { container } = render(<MessagesPage identity={mockIdentity} openConversationId="conv-1" />);
+        await screen.findAllByTestId('chat-link');
+        // The typed tag is shown character for character.
+        expect(container.textContent).toContain('<a href="https://phish.example/x">click</a>');
+        const anchors = Array.from(container.querySelectorAll('a'));
+        // Every anchor is one this page drew from the words (ChatLinkedText), each one text only, none a tag the sender typed.
+        expect(anchors.length).toBeGreaterThan(0);
+        for (const a of anchors) {
+            expect(a).toHaveAttribute('data-testid', 'chat-link');
+            expect(a.childElementCount).toBe(0);
+            expect(a).toHaveAttribute('rel', 'noopener noreferrer');
+        }
+        expect(anchors.map((a) => a.getAttribute('href'))).toContain('https://phish.example/win');
+        expect(anchors.map((a) => a.getAttribute('href'))).toContain('https://www.phish.example');
+        expect(anchors.filter((a) => a.textContent === 'click')).toHaveLength(0);
     });
 });
 
@@ -1775,6 +1932,27 @@ describe('MessagesPage: a block or an unblock the community did not take is said
         await waitFor(() => expect(window.alert).toHaveBeenCalledWith(OFFLINE_UNBLOCK));
         expect(unblockUser).toHaveBeenCalledWith('peer-pubkey');
         expect(screen.getByText(/You have blocked this user/)).toBeInTheDocument();
+    });
+
+    it("a DM that lists the blocked person's old key beside their new one is blocked, whichever comes first (review of #3268)", async () => {
+        // The member blocked the old key; the list names the new key first. The phone holds the same rule (dm-blocked.ts).
+        mockConversations = [{ ...mockConversations[0], participants: ['my-pubkey', 'peer-new', 'peer-old'] } as Conversation];
+        mockConversationDetails = { 'conv-1': mockConversations[0] };
+        vi.mocked(isUserBlocked).mockImplementation((k: string) => k === 'peer-old');
+        render(<MessagesPage identity={mockIdentity} openConversationId="conv-1" />);
+        expect(await screen.findByText(/You have blocked this user/)).toBeInTheDocument();
+    });
+
+    it('a blocked DM says so under the lines, never among them: the lines scroll, the words stay in view (deciding review of #3285)', async () => {
+        // The guest and outside chats are pages that scroll whole (GuestChats/OutsideChats render tests); here the lines
+        // scroll in their own box and what closes the chat sits below it, in view whatever the lines have scrolled to.
+        vi.mocked(isUserBlocked).mockReturnValue(true);
+        render(<MessagesPage identity={mockIdentity} openConversationId="conv-1" />);
+        const banner = (await screen.findByText(/You have blocked this user/)).closest('[role="alert"]') as HTMLElement;
+        const thread = screen.getByTestId('chat-thread');
+        expect(thread.style.overflowY).toBe('auto');
+        expect(thread.contains(banner)).toBe(false);
+        expect(thread.compareDocumentPosition(banner) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
     });
 });
 
@@ -1828,5 +2006,92 @@ describe('MessagesPage: a chat with no picture has one ready-made face, the same
 
         fireEvent.click(screen.getByText('Bakery'));
         expect(srcs(await screen.findByTestId('chat-owner-header'))).toEqual(['/preset/ent-pubkey']);
+    });
+});
+
+describe('MessagesPage: private contacts in Chat (DESIGN-private-contacts-fable.md §3.1, slice C4)', () => {
+    it('Import contacts sits left of New DM with its hover line and an ⓘ, leads New Message, and goes on Groups as New DM does', async () => {
+        render(<MessagesPage identity={mockIdentity} onNavigate={vi.fn()} />);
+        const button = await screen.findByTestId('contacts-button');
+        const hover = 'A private contacts list you take wherever you go. Only you can open it.';
+        expect(button).toHaveTextContent('👥 Import contacts');
+        expect(button).toHaveAttribute('title', hover);
+        expect(button).toHaveAttribute('aria-description', hover);
+        const newDm = screen.getByText('✉️ New DM');
+        expect(button.compareDocumentPosition(newDm) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+
+        fireEvent.click(screen.getByTestId('contacts-info-button'));
+        expect(screen.getByTestId('contacts-info')).toHaveTextContent('Your private contacts');
+        fireEvent.click(screen.getByRole('button', { name: 'Got it' }));
+        expect(screen.queryByTestId('contacts-info')).toBeNull();
+
+        fireEvent.click(screen.getByRole('button', { name: 'Groups' }));
+        expect(screen.queryByTestId('contacts-button')).toBeNull();
+        fireEvent.click(screen.getByRole('button', { name: 'All' }));
+
+        fireEvent.click(await screen.findByText('✉️ New DM'));
+        const row = await screen.findByTestId('new-message-contacts');
+        expect(row).toHaveTextContent('👥 Import contacts');
+        fireEvent.click(row);
+        expect(await screen.findByTestId('contacts-page')).toBeInTheDocument();
+    });
+
+    // #3354 review, final re-check: the page's own list had no deadline, so every Message in Contacts waited on it. How to ask for
+    // it is handed on, and lib/message-anyone.ts gives it the one deadline (message-target-table.test.ts). Mutation: awaited here -> red.
+    it('Message on a contact in another community before the list has come: not waited for here, and it can be tapped again after', async () => {
+        const [anyone, contacts] = [await import('../lib/message-anyone'), await import('./ContactsPage')];
+        const sent = vi.spyOn(anyone, 'messageOnWeb').mockResolvedValue({ elsewhere: 'https://faraway.example' });
+        const answers: Array<string | null> = [];
+        const page = vi.spyOn(contacts, 'ContactsPage').mockImplementation(({ onMessageAcross }) => (
+            <button type="button" onClick={() => { void onMessageAcross?.([{ key: 'ab'.repeat(32), community: 'https://faraway.example' }], 'Ana').then((a) => answers.push(a)); }}>go</button>
+        ));
+        vi.mocked(getConversations).mockImplementation(() => new Promise<never>(() => {}));
+        try {
+            render(<MessagesPage identity={mockIdentity} onNavigate={vi.fn()} />);
+            fireEvent.click(await screen.findByTestId('contacts-button'));
+            fireEvent.click(await screen.findByRole('button', { name: 'go' }));
+            await waitFor(() => expect(answers).toEqual(['https://faraway.example']));
+            const listed = sent.mock.calls[0][2];
+            expect(typeof listed).toBe('function');
+            const asked = vi.mocked(getConversations).mock.calls.length;
+            void (listed as () => unknown)();
+            expect(vi.mocked(getConversations).mock.calls.length).toBe(asked + 1);
+        } finally {
+            sent.mockRestore(); page.mockRestore();
+            vi.mocked(getConversations).mockReset();
+        }
+    });
+});
+
+describe('MessagesPage: the Chat tab\'s Chats · Forum switch (pages/ChatTabPage.tsx, slice T0)', () => {
+    beforeEach(() => {
+        mockConversations = [{
+            id: 'conv-1', type: 'dm', name: null, participants: ['my-pubkey', 'peer-pubkey'], createdBy: 'my-pubkey',
+            peerCallsign: 'Bob', unreadCount: 0, createdAt: '2026-09-14T00:00:00Z',
+        } as Conversation];
+        mockMessagesByConv = { 'conv-1': [] };
+    });
+
+    it('draws the switch it is handed first in the list, above the heading and the chips', async () => {
+        render(<MessagesPage identity={mockIdentity} frame={<div data-testid="the-frame" />} />);
+        const chips = await screen.findByTestId('conversation-filter-chips');
+        const frame = screen.getByTestId('the-frame');
+        expect(frame.parentElement!.firstElementChild).toBe(frame);
+        expect(frame.compareDocumentPosition(screen.getByRole('heading', { level: 2 })) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+        expect(frame.compareDocumentPosition(chips) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+    });
+
+    it('not over an open conversation, which keeps the whole height it has today', async () => {
+        render(<MessagesPage identity={mockIdentity} openConversationId="conv-1" frame={<div data-testid="the-frame" />} />);
+        await screen.findByPlaceholderText('Message...');
+        expect(screen.queryByTestId('the-frame')).toBeNull();
+        expect(screen.queryByTestId('conversation-filter-chips')).toBeNull();
+    });
+
+    it('with none handed to it (no forum here), the list is as it was', async () => {
+        render(<MessagesPage identity={mockIdentity} />);
+        const chips = await screen.findByTestId('conversation-filter-chips');
+        expect(chips.parentElement!.querySelector('[role="tablist"]')).toBeNull();
+        expect(screen.getByRole('heading', { level: 2 }).parentElement!.parentElement!.firstElementChild).toBe(screen.getByRole('heading', { level: 2 }).parentElement);
     });
 });

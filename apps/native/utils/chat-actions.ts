@@ -8,8 +8,8 @@
  *
  * No React and no device modules here on purpose: utils/__tests__ runs in plain node.
  */
-import { decisionFailureWords, formatDate, isCollapsedRun, isLockedAwayLine, lockedAwayLineText, removedLineRuns, removedRunText, t, word, type RemovedLineKind, type WordKey } from '@beanpool/core';
-import { dmQuoteLabel, type DmQuoteFrom } from './e2e-crypto';
+import { decisionFailureWords, formatDate, isCollapsedRun, isLockedAwayLine, lockedAwayLineText, removedLineRuns, removedRunText, t, word, type ChatAbout, type RemovedLineKind, type WordKey } from '@beanpool/core';
+import { dmQuoteLabel, dmOldLineRunStarts, DM_OLD_LINES_WORDS, type DmQuoteFrom } from './e2e-crypto';
 import { chatLineWords } from './chat-line-words';
 
 /** Authors may edit a text message for this long after sending (mirrors the node's window). */
@@ -79,6 +79,8 @@ export interface ChatMessage {
     type?: string;
     systemType?: string | null;
     metadata?: any;
+    /** The listing this message is about, opened from its own sealed part (core chat-about.ts); null or absent for every other line. */
+    about?: ChatAbout | null;
     /** Optimistic-send state; absent once the node has it. */
     sendState?: 'sending' | 'failed';
     outgoing?: boolean;
@@ -95,27 +97,33 @@ export interface ChatMessage {
      * where 320dp with 1.3× text would cut it (review of #1826, NB9).
      */
     authorHint?: string | null;
-    /** A DM line the node moved or reordered, or an old-format line: the one line shown under it. */
+    /** A DM line the node moved or reordered: the one line shown under it. */
     integrityNote?: string | null;
     /** A DM row shown as nobody's (e2e-crypto dmLineIsUnattributed). */
     unattributed?: boolean;
     /** Who a reply quoting this DM line shows it as from (e2e-crypto dmQuoteFrom); absent: its named author. */
     quoteFrom?: DmQuoteFrom;
+    /**
+     * A DM line from before 1.4.0 opened as it was then (e2e-crypto dmLineIsOld): read-only, under the one label above its
+     * run (buildChatListItems). Never answered, quoted, edited, reacted to or deleted.
+     * conversion code, log row OLDCHAT, remove after 12 Dec 2026
+     */
+    oldLine?: boolean;
 }
 
 /** A quoted message, as a reply's bubble and the "Replying to" box show it. */
 export interface DmQuoteView {
     author: string;
     text: string;
-    /** The quoted line's own mark (an old-format line, a moved or reordered one), carried with the quote. */
+    /** The quoted line's own mark (a moved or reordered line), carried with the quote. */
     note: string | null;
 }
 
 /**
  * The quote of the message a DM reply answers, from that message as the thread judged it: its words only if they opened,
  * its named author only if the line is theirs, with its mark. The node can rewrite the row a verified reply answers while
- * keeping its id (as a notice, as the admin page's message, or as another old-format line): the quote then says what
- * the row is, never "You" or the other person's name over words it can't confirm.
+ * keeping its id (as a notice, as the admin page's message, or as a line its named sender didn't sign): the quote then
+ * says what the row is, never "You" or the other person's name over words it can't confirm.
  */
 export function dmQuoteFor(parent: ChatMessage | null | undefined, myPubkey: string | null | undefined, peerName: string | null | undefined): DmQuoteView {
     if (!parent) return { author: t('Someone'), text: t('Message not found'), note: null };
@@ -123,7 +131,7 @@ export function dmQuoteFor(parent: ChatMessage | null | undefined, myPubkey: str
     // A line that isn't its named author's: the label and the words its layer wrote, in the member's language. The
     // admins' message is their words, quoted as written.
     if (from !== 'author') return { author: chatLineWords(dmQuoteLabel(from)), text: from === 'admins' ? parent.text : chatLineWords(parent.text), note: null };
-    const text = isTombstone(parent) ? tombstoneWords(parent, 'dm') : parent.type === 'image' ? t('🔒 Photo') : parent.text;
+    const text = isTombstone(parent) ? tombstoneWords(parent, 'dm') : parent.type === 'image' ? t('🔒 Photo') : parent.type === 'voice' ? t('🎤 Voice message') : parent.text;
     return { author: parent.senderId === myPubkey ? t('You') : (peerName || t('Someone')), text, note: chatLineWords(parent.integrityNote ?? null) ?? null };
 }
 
@@ -156,6 +164,8 @@ export interface MessageActions {
     editClosed?: boolean;
     /** "Report message": someone else's line in a locked group chat or a DM (set only when on offer). */
     report?: boolean;
+    /** "Copy message": the line's words, as the bubble shows them, onto the clipboard. In every kind of chat, for anyone who can read it. */
+    copy?: boolean;
 }
 
 const NO_ACTIONS: MessageActions = { reply: false, react: false, edit: false, delete: false, remove: false };
@@ -234,8 +244,9 @@ function authorVerbsAllowed(kind: ChatKind): boolean {
 export function canEditMessage(m: ChatMessage, viewer: ChatViewer): boolean {
     if (!authorVerbsAllowed(viewer.kind)) return false;
     if (!isMine(m, viewer) || !viewer.canPost) return false;
-    if (isSystemLine(m) || isTombstone(m)) return false;
-    if (m.type === 'image') return false;
+    if (isSystemLine(m) || isTombstone(m) || m.oldLine) return false;
+    // A photo, or a voice message (its words are empty and sealed beside the sound: nothing to edit).
+    if (m.type === 'image' || m.type === 'voice') return false;
     if (inFlight(m)) return false;
     if (!m.rawTimestamp) return false;
     const sentAt = new Date(m.rawTimestamp).getTime();
@@ -250,8 +261,9 @@ export function canEditMessage(m: ChatMessage, viewer: ChatViewer): boolean {
 export function isEditClosed(m: ChatMessage, viewer: ChatViewer): boolean {
     if (!authorVerbsAllowed(viewer.kind)) return false;
     if (!isMine(m, viewer) || !viewer.canPost) return false;
-    if (isSystemLine(m) || isTombstone(m)) return false;
-    if (m.type === 'image') return false;
+    if (isSystemLine(m) || isTombstone(m) || m.oldLine) return false;
+    // A photo, or a voice message (its words are empty and sealed beside the sound: nothing to edit).
+    if (m.type === 'image' || m.type === 'voice') return false;
     if (inFlight(m)) return false;
     if (!m.rawTimestamp) return false;
     const sentAt = new Date(m.rawTimestamp).getTime();
@@ -259,11 +271,14 @@ export function isEditClosed(m: ChatMessage, viewer: ChatViewer): boolean {
     return (viewer.now ?? Date.now()) - sentAt > MESSAGE_EDIT_WINDOW_MS;
 }
 
-/** Delete for everyone: the author, any time, no window — but not a system line, a tombstone or an in-flight send. */
+/**
+ * Delete for everyone: the author, any time, no window — but not a system line, a tombstone, an in-flight send or a line
+ * from before 1.4.0 (read-only, as the web shows it; conversion code, log row OLDCHAT, remove after 12 Dec 2026).
+ */
 export function canDeleteMessage(m: ChatMessage, viewer: ChatViewer): boolean {
     if (!authorVerbsAllowed(viewer.kind)) return false;
     if (!isMine(m, viewer) || !viewer.canPost) return false;
-    if (isSystemLine(m) || isTombstone(m)) return false;
+    if (isSystemLine(m) || isTombstone(m) || m.oldLine) return false;
     return !inFlight(m);
 }
 
@@ -279,19 +294,19 @@ export function canRemoveMessage(m: ChatMessage, viewer: ChatViewer): boolean {
     return true;
 }
 
-/** React: whoever may post in the chat, on anything that is still a message. Not enterprise or event threads. */
+/** React: whoever may post in the chat, on anything that is still a message. Not enterprise or event threads, nor an old line. */
 export function canReactToMessage(m: ChatMessage, viewer: ChatViewer): boolean {
     if (!authorVerbsAllowed(viewer.kind)) return false;
     if (!viewer.canPost) return false;
-    if (isSystemLine(m) || isTombstone(m)) return false;
+    if (isSystemLine(m) || isTombstone(m) || m.oldLine) return false;
     return !inFlight(m);
 }
 
-/** Reply: quoting needs a message id the node will recognise, so a failed send cannot be quoted. */
+/** Reply: quoting needs a message id the node will recognise, so a failed send cannot be quoted; nor can an old line. */
 export function canReplyToMessage(m: ChatMessage, viewer: ChatViewer): boolean {
     if (!authorVerbsAllowed(viewer.kind)) return false;
     if (!viewer.canPost) return false;
-    if (isSystemLine(m) || isTombstone(m)) return false;
+    if (isSystemLine(m) || isTombstone(m) || m.oldLine) return false;
     return m.sendState !== 'failed';
 }
 
@@ -307,6 +322,17 @@ export function canReportMessage(m: ChatMessage, viewer: ChatViewer): boolean {
     return !inFlight(m);
 }
 
+/**
+ * Copy (Marty, 9 Nov: "I can't select and copy text from previous messages"): the words of any line the member can read,
+ * in a DM, a group chat, an enterprise thread or an event chat, a chat that is still a request, or a read-only one: copying
+ * sends nothing to anyone. Never a system line, a deleted or removed line, a line that did not open (those are drawn as
+ * nobody's, without a bubble, and never reach here: `unattributed`), or a line with no words (a photo with no caption).
+ */
+export function canCopyMessage(m: ChatMessage): boolean {
+    if (isSystemLine(m) || isTombstone(m) || m.unattributed) return false;
+    return typeof m.text === 'string' && m.text.trim() !== '';
+}
+
 /** Everything tapping this bubble offers. One call so a screen can decide whether to open the bar at all. */
 export function messageActions(m: ChatMessage | null | undefined, viewer: ChatViewer): MessageActions {
     if (!m) return NO_ACTIONS;
@@ -319,11 +345,12 @@ export function messageActions(m: ChatMessage | null | undefined, viewer: ChatVi
         remove: canRemoveMessage(m, viewer),
         ...(closed ? { editClosed: true } : {}),
         ...(canReportMessage(m, viewer) ? { report: true } : {}),
+        ...(canCopyMessage(m) ? { copy: true } : {}),
     };
 }
 
 export function hasAnyAction(a: MessageActions): boolean {
-    return a.reply || a.react || a.edit || a.delete || a.remove || !!a.report;
+    return a.reply || a.react || a.edit || a.delete || a.remove || !!a.report || !!a.copy;
 }
 
 /** WhatsApp-style day label: Today / Yesterday / "Mon 12 May" (core's date, in the member's language). */
@@ -353,10 +380,24 @@ export interface ChatRemovedRun {
     timestamp: string;
 }
 
-export type ChatListItem = ChatMessage | ChatDaySeparator | ChatRemovedRun;
+/**
+ * The one label above a run of DM lines from before 1.4.0 (core DM_OLD_LINES_WORDS.label), keyed by the run's first line
+ * (conversion code, log row OLDCHAT, remove after 12 Dec 2026).
+ */
+export interface ChatOldLinesLabel {
+    id: string;
+    type: 'old-lines-label';
+    label: string;
+}
+
+export type ChatListItem = ChatMessage | ChatDaySeparator | ChatRemovedRun | ChatOldLinesLabel;
 
 export function isDaySeparator(item: ChatListItem): item is ChatDaySeparator {
     return (item as ChatDaySeparator).type === 'day-separator';
+}
+
+export function isOldLinesLabel(item: ChatListItem): item is ChatOldLinesLabel {
+    return (item as ChatOldLinesLabel).type === 'old-lines-label';
 }
 
 export function isRemovedRun(item: ChatListItem): item is ChatRemovedRun {
@@ -389,11 +430,16 @@ export function chatListIndexOf(items: readonly ChatListItem[], id: string): num
  *
  * `messages` comes in oldest-first, which is what both the DM database read and the node's thread read give. In a group
  * chat (`kind`), two or more removed lines in a row of one kind are drawn as one (ChatRemovedRun); a day pill breaks a run.
+ * Above each run of DM lines from before 1.4.0 (`oldLine`) goes one label, above the run's first day pill (core
+ * dmOldLineRunStarts, as the web draws it; a system line, a deleted line and a row shown as nobody's neither start a run nor
+ * end one, so one run of old chat gets one label; conversion code, log row OLDCHAT, remove after 12 Dec 2026).
  */
 export function buildChatListItems(messages: ChatMessage[], now: Date = new Date(), kind?: ChatKind): ChatListItem[] {
     const items: ChatListItem[] = [];
     let lastDay: string | null = null;
-    for (const m of messages) {
+    const oldRunStarts = dmOldLineRunStarts(messages.map((m) => (isSystemLine(m) || isTombstone(m) || m.unattributed ? null : !!m.oldLine)));
+    for (const [i, m] of messages.entries()) {
+        if (oldRunStarts[i]) items.push({ id: `old-lines-${m.id}`, type: 'old-lines-label', label: t(DM_OLD_LINES_WORDS.label) });
         const d = m.rawTimestamp ? new Date(m.rawTimestamp) : null;
         if (d && !isNaN(d.getTime())) {
             const dayKey = d.toDateString();
@@ -404,7 +450,7 @@ export function buildChatListItems(messages: ChatMessage[], now: Date = new Date
         }
         items.push(m);
     }
-    const runs = removedLineRuns(items, (item) => (isDaySeparator(item) || isRemovedRun(item) ? null : removedLineKind(item, kind)));
+    const runs = removedLineRuns(items, (item) => (isDaySeparator(item) || isRemovedRun(item) || isOldLinesLabel(item) ? null : removedLineKind(item, kind)));
     const drawn: ChatListItem[] = [];
     for (const run of runs) {
         if (!isCollapsedRun(run)) { drawn.push(...run.lines); continue; }
@@ -481,6 +527,9 @@ export function isAtBottom(offsetY: number): boolean {
     return offsetY <= AT_BOTTOM_SLACK_PX;
 }
 
+/** The lines a group's or an enterprise's chat reads at a time, newest first (db.ts getGroupChat, getEnterpriseChat). */
+export const CHAT_PAGE_LINES = 50;
+
 /**
  * The bubbles this phone still owes after a read of the node. A node keeps the phone's `clientId` as the
  * message id, so a message that came back in the read is the phone's own bubble arriving home and stops being
@@ -490,14 +539,48 @@ export function isAtBottom(offsetY: number): boolean {
  * flight. A send whose POST succeeded but whose follow-up read did not must keep its bubble: retiring it on a
  * read that never answered takes the sender's message off the screen although the node holds it, and only the
  * next poll brings it back.
+ *
+ * A bubble's `takenAt` is the node's time of its line, as the node's answer to its send gave it (the node's clock, never
+ * the phone's): the node holds it. A full page (`pageSize` lines, the most a read brings) whose oldest line is newer than
+ * that can't list it, so it stops being pending there too (#3370 decide): kept, it came back on every open although the
+ * node held it, past the page no read would ever bring back. A bubble the node never said it took stays until the node
+ * lists it, or the member resends or discards it: a Resend of a line the node never took posts it now, at the bottom, so
+ * it is never too old to send; one the node did take is answered with the line it holds, stored once under its id.
  */
-export function pendingAfterRead<T extends { clientId: string }>(
+export function pendingAfterRead<T extends { clientId: string; takenAt?: string | null }>(
     pending: T[],
-    nodeMessages: { id: string | number }[] | null | undefined,
+    nodeMessages: { id: string | number; timestamp?: unknown }[] | null | undefined,
+    pageSize: number = CHAT_PAGE_LINES,
 ): T[] {
     if (!nodeMessages) return pending;
     const held = new Set(nodeMessages.map(m => String(m.id)));
-    return pending.filter(p => !held.has(p.clientId));
+    const times = nodeMessages.map(m => m.timestamp);
+    const oldest = nodeMessages.length >= pageSize && times.every((at): at is string => typeof at === 'string' && at.length > 0)
+        ? times.reduce((a, b) => (b < a ? b : a))
+        : null;
+    return pending.filter(p => !held.has(p.clientId) && !(oldest !== null && typeof p.takenAt === 'string' && oldest > p.takenAt));
+}
+
+/**
+ * The node's time of its line from its answer to the send of `clientId` (`{ message: { id, timestamp } }`, the id the
+ * line is stored under), as a bubble's `takenAt`: null when that line comes back with no time (the node took it; where
+ * it sits isn't known). Undefined, never taken, when the answer doesn't carry that line (#3376 max review N3): a 2xx that
+ * isn't the node's (a captive portal's page, which the sealed send reads as {}) or no send at all. Such a line is kept
+ * with Resend, as before; a Resend of a line the node did hold is answered with it, stored once.
+ */
+export function takenAtOf(answer: unknown, clientId: string): string | null | undefined {
+    const line = (answer as { message?: { id?: unknown; timestamp?: unknown } } | null | undefined)?.message;
+    if (!line || (typeof line.id !== 'string' && typeof line.id !== 'number')) return undefined;
+    if (String(line.id).toLowerCase() !== clientId.toLowerCase()) return undefined;
+    return typeof line.timestamp === 'string' && line.timestamp.length > 0 ? line.timestamp : null;
+}
+
+/**
+ * The bubbles kept on this phone across a relaunch as never sent (utils/group-unsent.ts): only those the node never said it
+ * took. One it took is the node's: kept, it came back "not delivered" at the next open although the node held it.
+ */
+export function unsentToKeep<T extends { takenAt?: string | null }>(pending: T[]): T[] {
+    return pending.filter(p => p.takenAt === undefined);
 }
 
 /**
@@ -530,6 +613,8 @@ export function shouldShowChatLoadError(s: { loadError: string | null; messageCo
 export interface ChatActionError {
     status?: number | null;
     message?: string | null;
+    /** The stable code an error carries (`busy` for a busy network's 429, core busyError). */
+    code?: string | null;
     /**
      * True when the node's error body carried a JSON `error` field — the route exists and this is the node's
      * own answer. A route an older node does not have cannot answer at all: Koa returns a bare 404 whose body
@@ -576,10 +661,11 @@ export function requestIsGone(err: { code?: unknown } | null | undefined): boole
  * What Accept or Ignore says when it didn't go through, in the web's words (core decisionFailureWords): the node's own
  * sentence when it answered and refused (a standby, an accepted request), else the community out of reach. A body that
  * wasn't the node's (a proxy's `Server returned 502`, no JSON `error` field) is no answer of its (utils/db _signedRequest's
- * `nodeAnswered`, the web's `unsaid` turned round).
+ * `nodeAnswered`, the web's `unsaid` turned round). A busy network's 429 (code `busy`) reads as its own sentence, not as
+ * out of reach.
  */
 export function requestDecisionFailureWords(err: ChatActionError | null | undefined): string {
-    return decisionFailureWords({ status: err?.status, message: err?.message, unsaid: !err?.nodeAnswered });
+    return decisionFailureWords({ status: err?.status, message: err?.message, code: err?.code, unsaid: !err?.nodeAnswered });
 }
 
 /**

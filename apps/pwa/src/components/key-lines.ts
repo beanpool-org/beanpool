@@ -17,7 +17,7 @@
  * Anything else (a community's own words, a sign-in provider's own error, a member's name) is shown exactly as given.
  * The 12 words, codes and keys are never looked up: a name or a number is only put into a sentence.
  */
-import { formatDate, t, tn, word, type WordKey } from '@beanpool/core';
+import { formatDate, SIGN_IN_REFRESH_WORDS, t, tn, word, type WordKey } from '@beanpool/core';
 
 /** Whole sentences, by their English. */
 const FIXED: Readonly<Record<string, WordKey>> = {
@@ -49,6 +49,8 @@ const FIXED: Readonly<Record<string, WordKey>> = {
     "This community doesn't take sign-ins right now.": word("This community doesn't take sign-ins right now."),
     "This browser couldn't keep track of the sign-in, so it didn't start. Try again.": word("This browser couldn't keep track of the sign-in, so it didn't start. Try again."),
     'Adding a sign-in was cancelled. Nothing changed.': word('Adding a sign-in was cancelled. Nothing changed.'),
+    // lib/link-signin.ts: Refresh (recovery S4), a sign-in the account already has, whose copy the server can't find yet.
+    'Refreshing your sign-in was cancelled. Nothing changed.': word('Refreshing your sign-in was cancelled. Nothing changed.'),
     // Before tryAgainIn's sentence (linkRefusalMessage's 429): see WITH_WAIT.
     'Too many tries just now.': word('Too many tries just now.'),
     // lib/web-rekey.ts WEB_REKEY_TEXT: a re-key code's answers (the phone's rekey-redeem.ts says two of them the same).
@@ -89,14 +91,13 @@ const FIXED: Readonly<Record<string, WordKey>> = {
     'Keep this page or file off cloud backups and chats. Anyone who has it can sign in as you.': word('Keep this page or file off cloud backups and chats. Anyone who has it can sign in as you.'),
     'The recovery kit couldn’t be made in this browser. Write the 12 words down instead.': word('The recovery kit couldn’t be made in this browser. Write the 12 words down instead.'),
     // lib/web-restore.ts: a restore with a sign-in.
-    'That restore timed out on the community. Start again.': word('That restore timed out on the community. Start again.'),
     'Too many tries from this network. Please try again later.': word('Too many tries from this network. Please try again later.'),
     // lib/delete-here.ts: Settings' Permanently Delete Account, and whether this browser's key stays.
     "Permanently purges your account from this community node. Cancels active posts, clears push tokens, and settles your balance with the Commons Pool. Your key leaves this browser unless another community this web app opens still has you. The phone app, and other communities' web addresses, keep their own copy.": word("Permanently purges your account from this community node. Cancels active posts, clears push tokens, and settles your balance with the Commons Pool. Your key leaves this browser unless another community this web app opens still has you. The phone app, and other communities' web addresses, keep their own copy."),
     'Checking whether this browser still needs your key…': word('Checking whether this browser still needs your key…'),
     "Your key and 12 words leave this browser, for this web address. The phone app, and other communities' web addresses, keep their own copy. Write your 12 words down first if you use them anywhere else.": word("Your key and 12 words leave this browser, for this web address. The phone app, and other communities' web addresses, keep their own copy. Write your 12 words down first if you use them anywhere else."),
     "Your key leaves this browser, for this web address. The phone app, and other communities' web addresses, keep their own copy.": word("Your key leaves this browser, for this web address. The phone app, and other communities' web addresses, keep their own copy."),
-    "If the phone app put a copy of your key in BeanPool's key vault, when you linked a sign-in there, deleting here doesn't remove it. Remove it in the phone app first: Settings → Account Protection → Disconnect.": word("If the phone app put a copy of your key in BeanPool's key vault, when you linked a sign-in there, deleting here doesn't remove it. Remove it in the phone app first: Settings → Account Protection → Disconnect."),
+    "If the phone app put a copy of your key in BeanPool's key vault, when you linked a sign-in there, deleting here doesn't remove it. Remove it in the phone app first: Settings → Account Protection → Where your account can be brought back from → Remove.": word("If the phone app put a copy of your key in BeanPool's key vault, when you linked a sign-in there, deleting here doesn't remove it. Remove it in the phone app first: Settings → Account Protection → Where your account can be brought back from → Remove."),
     // lib/delete-here.ts purgeHere: why the node's delete didn't happen (before webDeleteFailedLine's sentence: see FILLED).
     "The community didn't answer. You can try again: if it deleted your account meanwhile, trying again finishes the delete in this browser.": word("The community didn't answer. You can try again: if it deleted your account meanwhile, trying again finishes the delete in this browser."),
     "The community's answer didn't confirm the delete. Try again.": word("The community's answer didn't confirm the delete. Try again."),
@@ -173,11 +174,8 @@ const FILLED: ReadonlyArray<{ pattern: RegExp; words: (m: RegExpMatchArray) => s
         pattern: /^Lots of people are joining right now, so joining will take (.+) more in this browser\.$/,
         words: (m) => t('Lots of people are joining right now, so joining will take {time} more in this browser.', { time: aboutWords(m[1]) }),
     },
-    // lib/web-restore.ts releaseRefusalMessage and sessionRefusalMessage: a member's name, a sign-in, a status.
-    {
-        pattern: new RegExp(`^That ${PROVIDER} account isn't a way back into (.+)\\. Try the sign-in you joined with, or your 12 words\\.$`, 's'),
-        words: (m) => t("That {provider} account isn't a way back into {name}. Try the sign-in you joined with, or your 12 words.", { provider: m[1], name: m[2] }),
-    },
+    // lib/web-restore.ts findRefusalMessage and collectRefusalMessage: a find or a collect the community refused, with a
+    // sign-in's name or a status (its 503 is doorOutcome's sentence above).
     {
         pattern: new RegExp(`^${PROVIDER} sign-in couldn't be checked or took too long\\. Try again\\.$`),
         words: (m) => t("{provider} sign-in couldn't be checked or took too long. Try again.", { provider: m[1] }),
@@ -186,17 +184,10 @@ const FILLED: ReadonlyArray<{ pattern: RegExp; words: (m: RegExpMatchArray) => s
         pattern: /^The community could not bring the account back \((\d+)\)\. Please try again\.$/,
         words: (m) => t('The community could not bring the account back ({status}). Please try again.', { status: m[1] }),
     },
+    // lib/web-restore.ts noAccountMessage (recovery S1): the community by its name, as the page shows it.
     {
-        pattern: /^(.+) has no sign-in to come back with here\. Use your 12 words, or the phone app\.$/s,
-        words: (m) => t('{name} has no sign-in to come back with here. Use your 12 words, or the phone app.', { name: m[1] }),
-    },
-    {
-        pattern: /^More than one account here is called (.+)\. Use your 12 words, or the phone app\.$/s,
-        words: (m) => t('More than one account here is called {name}. Use your 12 words, or the phone app.', { name: m[1] }),
-    },
-    {
-        pattern: /^The community could not start a restore \((\d+)\)\. Please try again in a minute\.$/,
-        words: (m) => t('The community could not start a restore ({status}). Please try again in a minute.', { status: m[1] }),
+        pattern: new RegExp(`^No account at (.+) uses this ${PROVIDER} account\\. Try another community, or your 12 words\\.$`, 's'),
+        words: (m) => t('No account at {community} uses this {provider} account. Try another community, or your 12 words.', { community: m[1], provider: m[2] }),
     },
     // lib/takeover-unlock.ts: a server by its address (the phone's takeover-unlock.ts says the last three the same).
     {
@@ -245,6 +236,15 @@ const FILLED: ReadonlyArray<{ pattern: RegExp; words: (m: RegExpMatchArray) => s
     {
         pattern: new RegExp(`^${PROVIDER} is added, and your new-account limits are now the usual ones\\. This community keeps no copies of members' accounts, so your 12 words are still your way back\\.$`),
         words: (m) => t("{provider} is added, and your new-account limits are now the usual ones. This community keeps no copies of members' accounts, so your 12 words are still your way back.", { provider: m[1] }),
+    },
+    // lib/link-signin.ts: Refresh's result (recovery S4), in core's words, which the phone's Account Protection shares.
+    {
+        pattern: new RegExp(`^${PROVIDER} is refreshed\\. Signing in with it brings this account back, with nothing to type\\.$`),
+        words: (m) => t(SIGN_IN_REFRESH_WORDS.done, { provider: m[1] }),
+    },
+    {
+        pattern: new RegExp(`^Couldn't refresh ${PROVIDER}, so nothing changed\\. Try again in a minute\\.$`),
+        words: (m) => t(SIGN_IN_REFRESH_WORDS.failed, { provider: m[1] }),
     },
     // lib/delete-here.ts webKeepsKeyLine: the page's own community keeps the key, by its address and the one deleted at.
     {

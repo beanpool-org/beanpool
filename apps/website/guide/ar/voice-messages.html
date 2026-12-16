@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<!-- Generated from packages/beanpool-guide/content/ar by packages/beanpool-guide/scripts/build.mjs. Do not edit by hand. -->
+<html lang="ar">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>الرسائل الصوتية — BeanPool members' guide</title>
+    <meta name="description" content="سجّل رسالة بدلًا من كتابتها، في محادثة مع شخص واحد أو في محادثة مجموعة مشفرة. أين يمكنك إرسال واحدة، والاستماع، ومدة احتفاظ الخادم بها، وما يبقى خاصًا.">
+    <link rel="canonical" href="https://beanpool.org/guide/ar/voice-messages">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="BeanPool">
+    <meta property="og:title" content="الرسائل الصوتية — BeanPool members' guide">
+    <meta property="og:description" content="سجّل رسالة بدلًا من كتابتها، في محادثة مع شخص واحد أو في محادثة مجموعة مشفرة. أين يمكنك إرسال واحدة، والاستماع، ومدة احتفاظ الخادم بها، وما يبقى خاصًا.">
+    <meta property="og:url" content="https://beanpool.org/guide/ar/voice-messages">
+    <meta property="og:image" content="https://beanpool.org/og-image.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="The BeanPool bean logo beside the words BeanPool and Exchange for Communities, Not Commercial Banks">
+    <meta property="og:locale" content="ar_AR">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="icon" type="image/png" href="../../favicon.png">
+    <link rel="stylesheet" href="../../fonts/fonts.css">
+    <link rel="stylesheet" href="../../style.css?v=2.5">
+    <style>
+        /* Width only: .legal-content's top margin is what clears the fixed navbar. */
+        .guide { max-width: 760px; }
+        .guide .kicker { color: var(--text-muted); font-size: 0.85rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 0.4rem; }
+        .guide .lede { font-size: 1.1rem; color: var(--text-secondary); margin-bottom: 1.5rem; }
+        .guide h3 { font-family: var(--font-header); color: var(--text-primary); font-size: 1.1rem; margin: 1.4rem 0 0.5rem; }
+        .guide strong { color: var(--text-primary); }
+        .guide .guide-list { list-style: none; padding: 0; margin: 1.5rem 0 0; }
+        .guide .guide-list li { margin: 0 0 0.75rem; }
+        .guide .guide-list a { display: block; padding: 1rem 1.15rem; border: 1px solid var(--border); border-radius: 12px; text-decoration: none; }
+        .guide .guide-list a span { display: block; color: var(--text-secondary); font-size: 0.95rem; margin-top: 0.2rem; }
+        .guide .guide-toc { border: 1px solid var(--border); border-radius: 12px; padding: 0.9rem 1.15rem; margin: 1rem 0 0.5rem; }
+        .guide .guide-toc h2 { margin: 0 0 0.4rem; font-size: 1rem; }
+        .guide .guide-toc ul { margin: 0; padding-left: 1.1rem; }
+        .guide .guide-toc a { display: inline-block; padding: 0.7rem 0; min-height: 48px; box-sizing: border-box; }
+        .guide h2[id], .guide h3[id] { scroll-margin-top: 110px; }
+        .guide .guide-manual, .guide .guide-related { margin-top: 2.5rem; }
+        .guide .guide-foot { margin-top: 2.5rem; padding-top: 1.25rem; border-top: 1px solid var(--border); color: var(--text-muted); font-size: 0.95rem; }
+        .guide-nav .nav-links { gap: 1.25rem; }
+        /* The site hides nav links on phones (the home page has a menu instead); these stay, as 48px targets. */
+        @media (max-width: 768px) { .guide-nav .nav-links a { display: inline-flex !important; align-items: center; min-height: 48px; } }
+        @media (max-width: 480px) {
+            .guide { margin-left: 16px; margin-right: 16px; padding: 1.5rem 1.1rem; }
+            .guide-nav .logo span { display: none; }
+            /* Three links don't fit beside the logo at 320px with large text; the bean logo already goes home. */
+            .guide-nav .nav-inner { padding-left: 16px; padding-right: 16px; }
+            .guide-nav .nav-links a.guide-nav-home { display: none !important; }
+        }
+    </style>
+</head>
+<body>
+    <nav id="navbar" class="guide-nav">
+        <div class="nav-inner">
+            <a href="../../index.html" class="logo"><img src="../../bean.png" alt="BeanPool" style="width: 44px; height: 44px; object-fit: contain; vertical-align: middle; margin-right: 0.2rem;" /> <span>BeanPool</span></a>
+            <div class="nav-links">
+                <a href="../index.html">Members' guide</a>
+                <a href="../../help.html">Help</a>
+                <a href="../../index.html" class="guide-nav-home">Home</a>
+            </div>
+        </div>
+    </nav>
+
+    <main class="legal-content glass-panel guide">
+        <p class="kicker"><a href="../index.html">Members' guide</a> · <a href="../index.html#talk">المحادثة</a></p>
+        <h1>الرسائل الصوتية</h1>
+        <p class="lede">سجّل رسالة بدلًا من كتابتها، في محادثة مع شخص واحد أو في محادثة مجموعة مشفرة. أين يمكنك إرسال واحدة، والاستماع، ومدة احتفاظ الخادم بها، وما يبقى خاصًا.</p>
+        <p class="guide-stale-note">This page is newer in English.</p>
+        <h2>أين يمكنك إرسال واحدة</h2>
+        <ul>
+            <li><strong>في محادثة مع شخص واحد</strong>، متى صارت محادثة عادية: لا ما دامت رسالتك الأولى لا تزال طلب رسالة.</li>
+            <li><strong>في محادثة مجموعة</strong>، حيث تكون مشفرة من طرف إلى طرف.</li>
+            <li>على الهاتف، وفي تطبيق الويب على Chrome وEdge وSafari.</li>
+        </ul>
+        <p>لا يمكن إرسال الرسائل الصوتية في محادثات الفعاليات أو المؤسسات (يستطيع خادم المجتمع قراءتها)، ولا في طلب رسالة، ولا في المنتدى، ولا في محادثة مع شخص من مجتمع آخر. ولا يظهر الميكروفون إلا حيث يقبل خادم مجتمعك رسائل صوتية: فالخادم الأقدم لا يقبلها، وعندها لا يوجد ميكروفون. وإذا تغير ذلك أثناء تسجيلك، يُحفظ التسجيل ويقول المربع: «لا يستقبل هذا المجتمع رسائل صوتية بعد. لم يُرسَل شيء.»</p>
+        <p>الرسالة الصوتية التي يرسلها إليك أحد في طلب رسالة تظهر هكذا: «🎤 الرسالة الصوتية: تظهر عند موافقتك». ولا تُجلب إلى أن توافق.</p>
+        <h2>التسجيل على الهاتف</h2>
+        <p>عندما يكون المربع فارغًا، يكون زر الإرسال ميكروفونًا.</p>
+        <ul>
+            <li><strong>اضغط عليه مطولًا للتسجيل، وارفع إصبعك للإرسال.</strong> يتحول الميكروفون إلى الأحمر وتدور ساعة أثناء التسجيل.</li>
+            <li><strong>اسحب لليسار للإلغاء</strong> («اسحب للإلغاء»). لا يُرسل شيء.</li>
+            <li><strong>اسحب لأعلى للقفل</strong>، ويمكنك رفع إصبعك. اضغط على إيقاف، ثم استمع إليه، أو احذفه بسلة المهملات، أو أرسله.</li>
+            <li>إذا كان أقصر من ثانية فلا يُرسل شيء، ويظهر «اضغط مطولًا للتسجيل» فوق المربع.</li>
+            <li>يمكن أن يصل التسجيل إلى 3 دقائق. عند 3:00 يتوقف من تلقاء نفسه وينتظر أن ترسله.</li>
+            <li>مع تشغيل قارئ الشاشة، أو مع نص بحجم 1.5 مرة أو أكبر، لا يوجد ما تضغط عليه مطولًا: اضغط للبدء (<strong>تسجيل رسالة صوتية</strong>)، ثم اضغط على إيقاف.</li>
+        </ul>
+        <p>في المرة الأولى، لا يطلب الضغط المطول على الميكروفون إلا أن يسمح الهاتف لـ BeanPool باستخدامه. ولا يطلب ذلك قبلها أبدًا. وإذا كان الميكروفون مغلقًا لـ BeanPool، يقول التطبيق «الميكروفون مغلق لـ BeanPool» مع <strong>فتح الإعدادات</strong>.</p>
+        <p>الانتقال إلى تطبيق آخر يوقف التسجيل ويحتفظ به لترسله أو تحذفه: ولا يُرسل من تلقاء نفسه أبدًا. ومغادرة المحادثة تتخلص من تسجيل لم ترسله. وإذا تعذر إرسال رسالة صوتية، يقول التطبيق «لم تُرسَل الرسالة الصوتية» ويحتفظ بالتسجيل، فتستطيع المحاولة مرة أخرى.</p>
+        <h2>التسجيل في تطبيق الويب</h2>
+        <p>انقر على الميكروفون للبدء، وأوقفه عند الانتهاء. ثم استمع إليه، أو احذفه، أو أرسله. تطلب النقرة الأولى من متصفحك السماح للموقع باستخدام الميكروفون. وإذا رفض المتصفح، يقول تطبيق الويب «الميكروفون مغلق لهذا الموقع. اسمح به من إعدادات الموقع في المتصفح، ثم حاول مرة أخرى.» وإذا كان أقصر من ثانية فلا يُرسل شيء: «قصيرة جدًا للإرسال. سجّل لمدة ثانية على الأقل.»</p>
+        <ul>
+            <li><strong>Firefox</strong> يستطيع تشغيل الرسائل الصوتية لكنه لا يستطيع تسجيلها. وبدلًا من ذلك يقول تطبيق الويب «لا يستطيع هذا المتصفح تسجيل رسائل صوتية. يستطيع ذلك Chrome وEdge وSafari وتطبيق الهاتف.»</li>
+            <li><strong>صفحة مجتمع مفتوحة عبر http العادي</strong>، كما في شبكة منزلية، لا تستطيع التسجيل أيضًا: «لا يمكن تسجيل رسائل صوتية على هذا العنوان. يمكن ذلك في تطبيق الهاتف.»</li>
+        </ul>
+        <h2>الاستماع</h2>
+        <ul>
+            <li>اضغط على تشغيل. اسحب على الموجة للتنقل فيها.</li>
+            <li>يمر زر السرعة بين 1×، و1.5×، و2×، ويتذكر اختيارك.</li>
+            <li>عندما تنتهي واحدة، تُشغَّل من تلقاء نفسها الرسالة الصوتية التالية مباشرةً في المحادثة، إن لم تكن لك ولم تشغّلها من قبل. ولا تُشغَّل إلا واحدة في كل مرة.</li>
+            <li>على الهاتف تُشغَّل عبر مكبر الصوت، حتى عندما يكون الهاتف على الصامت. وتتوقف عندما تغادر المحادثة، أو تنتقل إلى تطبيق آخر. وفي تطبيق الويب تتوقف عندما تغادر المحادثة.</li>
+            <li>لا يُخبَر أحد بأنك استمعت. وتظل علامتا الصح الزرقاوان تقولان إن الرسالة قُرئت.</li>
+        </ul>
+        <p>على الهاتف، تعرض قائمة محادثاتك «🎤 رسالة صوتية»؛ وكذلك بطاقة محادثة في الرئيسية والرد المقتبس، في التطبيقين كليهما. ويقول التنبيه فقط «لديك رسالة جديدة.» (وفي مجموعة، «رسالة جديدة في إحدى مجموعاتك.»).</p>
+        <p>لا يمكن تعديل الرسائل الصوتية. ويمكنك حذف واحدة من رسائلك، كأي رسالة: انظر «الرسائل».</p>
+        <p>إذا تعذر تشغيل رسالة صوتية، فإنها تقول السبب: «تعذّر تشغيل هذه الرسالة الصوتية.» (وفي تطبيق الويب، «تعذّر تشغيل هذه الرسالة الصوتية في هذا المتصفح.» حيث لا يستطيع المتصفح تشغيل الصوت)، أو «الرسالة الصوتية غير متاحة. اضغط للمحاولة مرة أخرى.»</p>
+        <h2>مدة الاحتفاظ بها</h2>
+        <p>يحتفظ خادم مجتمعك بالرسالة الصوتية 30 يومًا، ثم يحذف الصوت. وتبقى الرسالة في المحادثة.</p>
+        <ul>
+            <li><strong>على الهاتف</strong>، تُحفظ الأصوات التي أرسلتها أو شغّلتها على الهاتف، حتى 200 ميغابايت، والأقدم يخرج أولًا. والرسالة الصوتية التي شغّلتها هناك تظل تُشغَّل بعد انقضاء الـ 30 يومًا.</li>
+            <li><strong>في تطبيق الويب</strong>، لا يُحفظ شيء في المتصفح. وبعد 30 يومًا، وعلى هاتف لم يشغّلها قط، تقول الرسالة «هذه الرسالة الصوتية لم تعد على الخادم.»</li>
+            <li>الرسالة الصوتية المُبلَّغ عنها في محادثة مجموعة تُحفظ للمشرفين ما دام البلاغ ينتظر.</li>
+        </ul>
+        <p>تُحسب الرسائل الصوتية ضمن الصور التي يمكنك إرسالها في اليوم (100 ميغابايت في اليوم ما لم يحدد مجتمعك مقدارًا آخر). وبعد ذلك يقول التطبيق: «لقد شاركت كثيرًا من الصور اليوم. حاول مرة أخرى غدًا.»</p>
+        <h2>ما هو خاص</h2>
+        <p>تُقفل الرسالة الصوتية على هاتفك أو في متصفحك قبل إرسالها، بالمفاتيح نفسها التي لصورة في تلك المحادثة، وتُوقَّع باسمك. ولا يستطيع خادم مجتمعك الاستماع إليها. فهو يعرف حجمها، مما يدل تقريبًا على طولها، ومن أرسلها إلى من، ومتى. أما طولها وموجتها فداخل القفل.</p>
+        <p>يمكنك الإبلاغ عن رسالة صوتية كما تبلّغ عن أي رسالة (انظر «الإبلاغ عن مشكلة»). ولا يستطيع مشرفو مجتمعك تشغيل رسالة صوتية مُبلَّغ عنها في الإعدادات بعد: فهم يرون أنه أُبلغ عنها، ومن أرسلها، وسببك.</p>
+        <p>حذف حسابك يحذف كل رسالة صوتية أرسلتها من خادم مجتمعك. انظر «مغادرة حسابك أو حذفه».</p>
+        <h2 class="guide-related">Related</h2>
+        <ul class="guide-list">
+            <li><a href="messages.html"><strong>الرسائل</strong><span>بدء محادثة، وإرسال الصور، والرد، والتفاعل، والتعديل، والحذف، والكتم، وما هو خاص.</span></a></li>
+            <li><a href="groups.html"><strong>المجموعات</strong><span>الانضمام إلى مجموعة، وإنشاؤها، ومحادثات المجموعات، والمجموعات المفتوحة والمغلقة، والمنسقون والمنسقون الرئيسيون، واختيار قائد جديد.</span></a></li>
+            <li><a href="reporting.html"><strong>الإبلاغ عن مشكلة</strong><span>أخبر مشرفي مجتمعك عن منشور، أو فعالية، أو منشور نبض، أو مشروع، أو مؤسسة.</span></a></li>
+            <li><a href="notifications.html"><strong>الإشعارات</strong><span>اختر التنبيهات التي تصل إلى هاتفك، وموعد تذكيرك بالفعاليات.</span></a></li>
+            <li><a href="privacy.html"><strong>خصوصيتك</strong><span>ما يمكن للآخرين رؤيته عنك، والإعدادات التي تتحكم في ذلك.</span></a></li>
+            <li><a href="forum.html"><strong>المنتدى</strong><span>مواضيع بعنوان وردود تحتها، في أقسام، لأعضاء مجتمعك. أين تجده، والنشر، وأول موضوع لشخص جديد في المجتمع العالمي، ومتابعة موضوع، ومن يستطيع قراءته.</span></a></li>
+        </ul>
+        <p class="guide-foot">The same guide is in the BeanPool app, and works there without a connection: open Settings, then "Help &amp; how it works" under BeanPool. Every other rule, guide and manual is in the <a href="../../help.html">Help Centre</a>. Guide version 9.</p>
+    </main>
+</body>
+</html>

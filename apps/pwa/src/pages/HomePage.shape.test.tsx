@@ -15,6 +15,10 @@ vi.mock('../lib/api', () => ({
     getCommunityMe: vi.fn(async () => ({ probation: null })),
     watchPlace: vi.fn(),
     getListedCommunityByHost: vi.fn(async () => null),
+    // The modal reads the date on a tightened line (lib/known-rule.ts).
+    request: vi.fn(async () => null),
+    // Home's let-go of a done request (lib/web-push stopTellingMeAtHome): no network here (#3290, HomePage.find.test.tsx).
+    sendSignedAt: vi.fn(async () => { throw new TypeError('Failed to fetch'); }),
 }));
 vi.mock('../components/AddressSearch', () => ({
     AddressSearch: () => null,
@@ -51,7 +55,7 @@ const HOME_ANSWER_WITH_SHAPE: HomeAnswer = {
             members: 12,
             joined7d: 3,
             tradesThisMonth: 10,
-            commonsPot: 1500,
+            commonsPot_c: 150000,
             listings: 5,
             eventsSoon: 1,
         },
@@ -62,7 +66,7 @@ const HOME_ANSWER_WITH_SHAPE: HomeAnswer = {
         decisions: true,
         invites: true,
         door: 'members',
-        knownFloor: 1000,
+        knownFloor: 100000,
     },
 } as unknown as HomeAnswer;
 
@@ -107,6 +111,30 @@ describe('HomePage community shape line and modal (S5)', () => {
         const readMoreBtn = screen.getByTestId('community-shape-read-more');
         fireEvent.click(readMoreBtn);
         expect(onNavigate).toHaveBeenCalledWith('guide', 'how-your-community-works');
+    });
+
+    it('opens on the floor, then the rule, from what the node sends (review of #2746)', async () => {
+        // features on GET /api/home, for a member of a known community (apps/server config/features-for.ts).
+        vi.mocked(api.getHome).mockResolvedValueOnce({
+            notModified: false,
+            etag: 'tag-rule',
+            answer: { ...HOME_ANSWER_WITH_SHAPE, features: { ...HOME_ANSWER_WITH_SHAPE.features, debtLinePct: 50, quietDays: 60 } } as unknown as HomeAnswer,
+        });
+        render(<HomePage identity={ME} onNavigate={() => {}} onSeeWords={() => {}} />);
+        fireEvent.click(await screen.findByTestId('home-community-shape-summary'));
+        expect(screen.getByTestId('community-shape-modal').textContent)
+            .toContain("(the known floor)People who give credit here (the owners, admins and vouchers) can see your balance and your credit line, and each look is recorded. The admins also keep a list of confirmed members who owe more than half their credit line, or are in debit and haven't made a sale for 60 days.");
+    });
+
+    it('says who decides a removal, from beside the features a member\'s Home says (removal jury J3)', async () => {
+        vi.mocked(api.getHome).mockResolvedValueOnce({
+            notModified: false,
+            etag: 'tag-removals',
+            answer: { ...HOME_ANSWER_WITH_SHAPE, removalDecider: 'jury' } as unknown as HomeAnswer,
+        });
+        render(<HomePage identity={ME} onNavigate={() => {}} onSeeWords={() => {}} />);
+        fireEvent.click(await screen.findByTestId('home-community-shape-summary'));
+        expect(screen.getByTestId('community-shape-modal').textContent).toContain('decided by a jury drawn at random; while fewer than 36 members could serve on one, by everyone who can vote');
     });
 
     it('does NOT render the shape summary line on an old node without shape features', async () => {

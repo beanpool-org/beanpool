@@ -1,13 +1,25 @@
 import React, { useState, useMemo, useRef } from 'react';
-import { View, Text, StyleSheet, FlatList, Pressable, TextInput, Image,
-    DeviceEventEmitter, Alert, ScrollView, Keyboard, Platform, type NativeSyntheticEvent, type NativeScrollEvent } from 'react-native';
-import { KeyboardAvoidingView } from 'react-native-keyboard-controller';
+import {
+    View,
+    Text,
+    StyleSheet,
+    FlatList,
+    Pressable,
+    TextInput,
+    Image,
+    DeviceEventEmitter,
+    ScrollView,
+    type NativeSyntheticEvent,
+    type NativeScrollEvent,
+} from 'react-native';
+import { Alert } from '../../utils/keyboard-alert';
+import { keyboardAwareList } from '../../components/keyboardAwareList';
 import { useFocusEffect, router } from 'expo-router';
 import { MaterialCommunityIcons } from '@expo/vector-icons';
 import * as FileSystem from 'expo-file-system/legacy';
 import * as Sharing from 'expo-sharing';
 import { useIdentity } from '../IdentityContext';
-import { getBalance, getTransactions, getAllCommunityMembers, sendTransfer, getPledgeHistory, getEscrowTotal, signedRequest } from '../../utils/db';
+import { getBalance, getTransactions, getAllCommunityMembers, sendTransfer, getPledgeHistory, getEscrowTotal, signedRequest, refreshBalanceFromServer, getTreasuryDetail } from '../../utils/db';
 import { useOwnProfile } from '../../utils/use-own-profile';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { hapticSuccess, hapticWarning } from '../../utils/haptics';
@@ -17,40 +29,55 @@ import { BalanceInfoModal } from '../../components/info-content/BalanceInfoModal
 import { CirculationInfoModal } from '../../components/info-content/CirculationInfoModal';
 import { CommonsInfoModal } from '../../components/CommonsInfoModal';
 import { TrustInfoModal } from '../../components/info-content/TrustInfoModal';
-import { SliderInfoModal } from '../../components/info-content/SliderInfoModal';
+import { CreditSheet } from '../../components/CreditSheet';
 import { TrustBadge, TrustLevel } from '../../components/TrustBadge';
 import { CreditBar } from '../../components/CreditBar';
+import { CreditBarUnread } from '../../components/CreditBarUnread';
 import { useTheme, useStyles } from '../ThemeContext';
 import { palette } from '../../constants/colors';
 import {
-    PER_COUNTERPARTY_VOLUME_CAP, PROTOCOL_CONSTANTS, TIER_LEVELS, memberLevel, monthlyCirculation, CIRCULATION_FREE_BEANS, isWholeCents,
-    t, tn, word, formatDate, formatNumber, parseAmount, amountRefusalWords, isAmbiguousAmount, ANY_DECIMALS, type TierName, type WordKey,
+    PER_COUNTERPARTY_VOLUME_CAP, PROTOCOL_CONSTANTS, TIER_LEVELS, memberLevel, monthlyCirculation, CIRCULATION_FREE_BEANS, beans,
+    t, tn, word, formatDate, formatNumber, formatHundredths, parseHundredths, amountRefusalWords, isAmbiguousAmount, type TierName, type WordKey,
+    ledgerBudget, formatHistoryLine, VOUCH_PRESET_WORDS, creditStandingCard,
 } from '@beanpool/core';
+import { askMyVouching, type MyVouching } from '../../utils/vouchers';
+import { AskForMore } from '../../components/AskForMore';
+import { Modal } from 'react-native';
 import { TIER_WORDS } from '../../utils/trust-tier';
 import { richWords } from '../../components/info-content/rich-words';
 import { PageTitle, useCollapsingTitle, useTabRetapScrollTop } from '../../components/PageTitle';
 import { getBlockedUsers, BLOCKLIST_UPDATED_EVENT } from '../../utils/blocklist';
 import { ledgerItemNote } from '../../utils/ledger-note';
 import { RepaymentCard } from '../../components/RepaymentCard';
+import { PayCommonsRow } from '../../components/PayCommonsRow';
 import { useShowcaseModeOnceKnown } from '../../utils/use-reader-features';
 import { LocalCommunityMark, LocalCommunitySheet, ExampleHeader } from '../../components/showcase/LocalCommunityMark';
 import { sampleBalance, sampleEscrowTotal, sampleTransactions, SAMPLE_MEMBER } from '../../components/showcase/sample-screens';
 import { creditLineCard, knownFrozenPartNote, frozenDebitLine, KNOWN_FROZEN } from '../../utils/credit-line-card';
 import { signedRequestWords } from '../../components/signed-request-lines';
+import { getCreditGiftOffer, giveCreditLine, type CreditGiftOffer } from '../../utils/credit-gift';
+import { CreditSeenByGivers } from '../../components/CreditSeenByGivers';
+import { fetchCardByKey } from '../../utils/members-lookup';
+import { enterprisePrefill, sendPrefill, takeSendRequest, type SendPrefill, type SendRequest } from '../../utils/send-handoff';
 
 // ── Trust model constants (from @beanpool/core) ──
 // Earned trust is a SATURATING CURVE over qualified, diversity-capped trade VALUE (V):
 //   earned = floor(CREDIT_MAX_EARNED × V / (V + TRUST_CURVE_K))
-// There is NO baked-in floor: floor = -(vouch + earned + granted), so it slides
+// There is NO baked-in floor: floor = -(known + earned + granted), so it slides
 // continuously from 0 down to -2000. Tiers are recognition milestones (they don't set the floor).
-const { CREDIT_MAX_EARNED, TRUST_CURVE_K } = PROTOCOL_CONSTANTS;
+// Every money and credit figure on this screen is whole hundredths of a Bean (the node's `*_c` fields, db.ts getBalance),
+// trust included (the credit a tier is read from): each is written through core's formatHundredths, never converted.
+const { CREDIT_MAX_EARNED, TRUST_CURVE_K, REFERENCE_RATE } = PROTOCOL_CONSTANTS;
 const PER_COUNTERPARTY_CAP = PER_COUNTERPARTY_VOLUME_CAP;   // diversity: value with any ONE partner counts at most this much (canonical 500 from @beanpool/core)
 /** The balance before the member's own has been read. */
 const NO_BALANCE = {
-    balance: 0, floor: 0,
+    balance_c: 0, floor_c: 0,
     tier: { name: TIER_LEVELS[0].name, emoji: TIER_LEVELS[0].emoji },
-    earnedCredit: 0, commons: 0, trustStats: null,
+    earnedCredit_c: 0, commons_c: 0, trustStats: null,
 };
+
+/** A balance with its sign, from whole hundredths: "+49.25", "−9.82", "+500" (a true minus, as formatHundredths writes it). */
+const signedBalance = (c: number) => `${c >= 0 ? '+' : ''}${formatHundredths(c)}`;
 const NO_TXNS: any[] = [];
 
 // Inverse of the curve: qualified value needed to reach a target earned credit.
@@ -103,7 +130,7 @@ export default function LedgerScreen() {
     const pageTitle = useCollapsingTitle();
     const listRef = useRef<any>(null);
     useTabRetapScrollTop(listRef);
-    const { theme, colors } = useTheme();
+    const { theme, colors, set } = useTheme();
     const { identity } = useIdentity();
     // On a node that previews Beans (the showcase, DESIGN-global-showcase-fable §1 row 3), Example Valley's ledger.
     // The same screen either way: in preview it reads Example Valley (components/showcase/sample-screens.ts) instead of
@@ -115,7 +142,6 @@ export default function LedgerScreen() {
     // Each load's answers land only while it is the latest: one begun under another mode never draws over the sample.
     const loadGen = useRef(0);
     const [sheetOpen, setSheetOpen] = useState(false);
-    const [keyboardHeight, setKeyboardHeight] = useState(0);
 
     // Tiers are recognition milestones; where each starts comes from @beanpool/core TIER_LEVELS.
     // `min` = the credit that earns the tier (what they did, never the known grant). Levels are merit badges, not
@@ -127,14 +153,14 @@ export default function LedgerScreen() {
                 blurb: word("Welcome. From day one you can browse, trade, receive credits and invite others — your first completed trade (or a community vouch) opens your credit line."),
                 perks: [word('Browse & trade the marketplace'), word('Receive credits'), INVITE_PERK, word('Send credits after first trade (needs positive balance)')] },
             Resident: { tone: colors.trust.resident,
-                blurb: word("You've traded real value with the community. Your credit line deepens with every trade — the more value you exchange, the deeper it grows."),
-                perks: [word('Credit floor deepens with the value you trade'), INVITE_PERK] },
+                blurb: word("Recognised by the community for the value you bring. A level is recognition only: it gives no credit."),
+                perks: [word('Recognised as a community Resident'), INVITE_PERK] },
             Steward: { tone: colors.trust.steward,
-                blurb: word("A trusted trader with a broad circle of partners. The community recognises you, and your credit line runs deeper still."),
-                perks: [word('Credit floor continues deepening'), word('Trusted-trader recognition')] },
+                blurb: word("A trusted trader with a broad circle of partners, recognised by the community. A level is recognition only: it gives no credit."),
+                perks: [word('Trusted-trader recognition')] },
             Elder: { tone: colors.trust.elder,
-                blurb: word("A pillar of the commons — the deepest possible credit line and the community's highest recognition."),
-                perks: [word('Credit floor can reach -2000 (the maximum)'), word('Recognised as a community Elder')] },
+                blurb: word("A pillar of the commons, with the community's highest recognition. A level is recognition only: it gives no credit."),
+                perks: [word('Recognised as a community Elder')] },
         };
         return TIER_LEVELS.map(lvl => {
             const { tone, blurb, perks } = look[lvl.name];
@@ -143,11 +169,6 @@ export default function LedgerScreen() {
         });
     }, [colors]);
 
-    React.useEffect(() => {
-        const showSub = Keyboard.addListener('keyboardDidShow', (e) => setKeyboardHeight(e.endCoordinates.height));
-        const hideSub = Keyboard.addListener('keyboardDidHide', () => setKeyboardHeight(0));
-        return () => { showSub.remove(); hideSub.remove(); };
-    }, []);
     const [heldTxns, setTxns] = useState<any[]>(NO_TXNS);
     // This phone's block list for this account: Beans from someone on it show the neutral line, not their note.
     const [blocked, setBlocked] = useState<ReadonlySet<string>>(new Set());
@@ -158,6 +179,17 @@ export default function LedgerScreen() {
     const [heldSample, setHeldSample] = useState(false);
     const balanceState = heldSample === preview ? heldBalance : NO_BALANCE;
     const txns = heldSample === preview ? heldTxns : NO_TXNS;
+    // The credit card waits for the member's own line (round 2 of #3134): before it is read, or with none of the node's
+    // figures on this phone yet (getBalance's `lineKnown: false`, a first open), an answer reads as "no credit line yet",
+    // which is untrue for most. `balanceUnread`: that read failed, so the card says so, with Try again.
+    const [balanceUnread, setBalanceUnread] = useState(false);
+    const creditUnread = balanceState === NO_BALANCE || balanceState.lineKnown === false;
+    // "What people who give credit see" (slice C6) is asked of the node only where credit lives: a community whose Beans are
+    // live for this reader (never a preview, read-only or hidden: the worldwide community's are a preview, a node with Beans
+    // off hides them), with no further profile read. The node still decides: it answers 404 anywhere else, and the card then
+    // draws nothing. Asked once the member's own balance has been read (not the empty one before it), so it is read once at
+    // open and again only when the balance moves.
+    const creditSeen = beansMode === 'live' && balanceState !== NO_BALANCE;
     // Your name and picture in this community (utils/use-own-profile.ts), as the header and My Profile draw them. Never
     // read while the mode is unknown or in preview, where the card is Example Valley's member and not yours.
     const own = useOwnProfile(beansMode !== undefined && !preview);
@@ -187,7 +219,12 @@ export default function LedgerScreen() {
     const [showCirculationInfo, setShowCirculationInfo] = useState(false);
     const [showTrustInfo, setShowTrustInfo] = useState(false);
     const [trustInfoTab, setTrustInfoTab] = useState<'levels' | 'perks'>('levels');
-    const [showSliderInfo, setShowSliderInfo] = useState(false);
+    // The sheet a tap on the credit card opens, "Your Beans and your credit line" (slice R2).
+    const [showCreditSheet, setShowCreditSheet] = useState(false);
+    const [myVouching, setMyVouching] = useState<MyVouching | null>(null);
+    // The node this budget was read from: the panel's Ask for more asks the same one.
+    const [vouchAnchor, setVouchAnchor] = useState<string | null>(null);
+    const [showBudgetModal, setShowBudgetModal] = useState(false);
 
     const [showSend, setShowSend] = useState(false);
     const [members, setMembers] = useState<{ publicKey: string; callsign: string }[]>([]);
@@ -207,6 +244,19 @@ export default function LedgerScreen() {
     }, [sendSuccess]);
     const [memberSearch, setMemberSearch] = useState('');
     const [showMemberPicker, setShowMemberPicker] = useState(false);
+    // Send asked for by another page of this app (Learn's "Thank {name}", K8): handed over in memory (utils/send-handoff.ts),
+    // never read from the route, which a link from outside the app can fill. Taken at focus; opened once the figures are read.
+    const [sendAsk, setSendAsk] = useState<SendRequest | null>(null);
+    // The enterprise an enterprise's page asked Send for (stall slice 3), as the node's read of it named it: shown on the form
+    // while it is the recipient, with its logo; never the Credit line tab beside it.
+    const [sendEnterprise, setSendEnterprise] = useState<{ publicKey: string; name: string; avatarUrl: string | null } | null>(null);
+    // Whether the member's own figures have been read (getBalance answered), so Send's gate reads them, not the empty start.
+    const [balanceRead, setBalanceRead] = useState(false);
+    // The Credit line tab beside Beans on Send (slice G1, utils/credit-gift.ts): the node's answer at each load, never a
+    // copy; null (or not offered) is no tab. `sendKind`: which tab the form is on. Never read in preview (loadData,
+    // openSend and handleGift return first there), and never drawn there (giftTab).
+    const [giftOffer, setGiftOffer] = useState<CreditGiftOffer | null>(null);
+    const [sendKind, setSendKind] = useState<'beans' | 'credit'>('beans');
 
     // Labels drawn in capitals are written in capitals in the words themselves (never textTransform, which upper-cases a
     // translation by the phone's rules, not its language's).
@@ -362,6 +412,13 @@ export default function LedgerScreen() {
         sendBtnLocked: { backgroundColor: colors.border.default, opacity: 0.7 },
         sendBtnText: { color: colors.text.inverse, fontSize: 15, fontWeight: '800', flexShrink: 1, textAlign: 'center' },
         sendForm: { backgroundColor: colors.surface.app, borderRadius: 14, padding: 16, marginBottom: 12, borderWidth: 1, borderColor: colors.border.default },
+        // Beans / Credit line (G1): two tabs the width of the form, each wrapping its words at 320 dp and 1.3× text.
+        kindTabs: { flexDirection: 'row', gap: 8, marginBottom: 10 },
+        kindTab: { flex: 1, minHeight: 44, alignItems: 'center', justifyContent: 'center', paddingVertical: 8, paddingHorizontal: 6, borderRadius: 12, borderWidth: 1, borderColor: colors.border.default, backgroundColor: colors.surface.card },
+        kindTabOn: { backgroundColor: colors.brand.fill, borderColor: colors.brand.fill },
+        kindTabText: { fontSize: 14, fontWeight: '700', color: colors.text.secondary, textAlign: 'center', flexShrink: 1 },
+        kindTabTextOn: { color: colors.text.inverse },
+        giftWords: { fontSize: 13, color: colors.text.body, lineHeight: 19, marginBottom: 10 },
         recipientRow: { backgroundColor: colors.surface.card, padding: 14, borderRadius: 12, borderWidth: 1, borderColor: colors.border.default, marginBottom: 10, flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' },
         recipientText: { fontSize: 15, fontWeight: '600', color: colors.text.heading },
         pickerBox: { backgroundColor: colors.surface.card, borderRadius: 12, borderWidth: 1, borderColor: colors.border.default, marginBottom: 10, overflow: 'hidden' },
@@ -382,6 +439,8 @@ export default function LedgerScreen() {
         confirmBtn: { backgroundColor: colors.brand.fill, paddingVertical: 14, borderRadius: 12, alignItems: 'center' },
         confirmBtnOff: { backgroundColor: colors.border.default },
         confirmBtnText: { color: colors.text.inverse, fontSize: 15, fontWeight: '700' },
+        // Waiting for a recipient and an amount: the words still read on the grey (white was 1.2:1 there in light).
+        confirmBtnTextOff: { color: colors.text.secondary },
         txnRow: { flexDirection: 'row', alignItems: 'center', backgroundColor: colors.surface.card, borderRadius: 12, padding: 12, marginBottom: 8, borderWidth: 1, borderColor: colors.border.default },
         txnRowDoor: { minHeight: 44 },
         txnIcon: { width: 38, height: 38, borderRadius: 19, justifyContent: 'center', alignItems: 'center', marginRight: 12 },
@@ -427,11 +486,28 @@ export default function LedgerScreen() {
         if (heldSample) { setBalanceState(NO_BALANCE); setTxns(NO_TXNS); setEscrowTotal(0); setHeldSample(false); }
         const latest = <T,>(set: (v: T) => void) => (v: T) => { if (gen === loadGen.current) set(v); };
         if (identity?.publicKey) {
-            getBalance(identity.publicKey).then(latest(setBalanceState)).catch(console.error);
+            getCreditGiftOffer().then(latest(setGiftOffer)).catch(() => {});
+            const key = identity.publicKey;
+            // With none of the node's figures on this phone yet, the node is asked: its answer reloads the screen
+            // (sync_data_updated), and no answer at all means the line couldn't be read.
+            getBalance(identity.publicKey).then(latest((answer: any) => {
+                setBalanceState(answer);
+                // Only real figures count as read: with none on this phone yet, Send's gate would read zeros as "first trade".
+                if (answer?.lineKnown !== false) { setBalanceRead(true); setBalanceUnread(false); return; }
+                refreshBalanceFromServer(key)
+                    .then(latest((read: unknown) => setBalanceUnread(read === null)))
+                    .catch(() => latest(setBalanceUnread)(true));
+            })).catch((e) => { console.error(e); latest(setBalanceUnread)(true); });
             getTransactions(identity.publicKey).then(latest(setTxns)).catch(console.error);
             getBlockedUsers().then(list => setBlocked(new Set(list))).catch(() => {});
             getEscrowTotal(identity.publicKey).then(latest(setEscrowTotal)).catch(() => {});
             getPledgeHistory(identity.publicKey).then(latest(setPledgeHistory)).catch(() => {});
+            AsyncStorage.getItem('beanpool_anchor_url').then(anchor => {
+                if (anchor && identity) {
+                    latest(setVouchAnchor)(anchor);
+                    askMyVouching(anchor, identity).then(latest(setMyVouching)).catch(() => {});
+                }
+            }).catch(() => {});
         }
     };
 
@@ -480,6 +556,8 @@ export default function LedgerScreen() {
     useFocusEffect(
         React.useCallback(() => {
             loadData(); loadMembers();
+            const asked = takeSendRequest();
+            if (asked) setSendAsk(asked);
             const s1 = DeviceEventEmitter.addListener('transaction_completed', loadData);
             const s2 = DeviceEventEmitter.addListener('sync_data_updated', loadData);
             const s3 = DeviceEventEmitter.addListener(BLOCKLIST_UPDATED_EVENT, (list: string[]) => setBlocked(new Set(Array.isArray(list) ? list : [])));
@@ -487,9 +565,9 @@ export default function LedgerScreen() {
         }, [identity, beansMode])
     );
 
-    // The typed amount, read once (core parseAmount): what handleSend sends is what "Recipient receives" shows. The
-    // decimals are the cents guard's below, as they were parseFloat's.
-    const sendRead = parseAmount(sendAmount, undefined, ANY_DECIMALS);
+    // The typed amount, read once (core parseHundredths): whole hundredths of a Bean, never a float, so what handleSend sends
+    // is exactly what "Recipient receives" shows. At most two decimals, as the node takes it.
+    const sendRead = parseHundredths(sendAmount);
 
     const handleSend = async () => {
         if (preview) return;
@@ -497,22 +575,22 @@ export default function LedgerScreen() {
         // The amount as the confirmation line shows it (sendRead): the language's decimal mark, never parseFloat's "12,5" → 12.
         // What could be a thousand ("1.000" in French) is refused in words that say so; anything else not an amount, as before.
         if (!sendRead.ok && isAmbiguousAmount(sendRead.refusal)) { setSendError(amountRefusalWords(sendRead.refusal)); return; }
-        const amount = sendRead.ok ? sendRead.value : NaN;
-        if (isNaN(amount) || amount <= 0) { setSendError(t('Enter a valid amount')); return; }
-        // To the cent, as the node takes it (core isWholeCents): 1.234 is refused here, in words, before anything is sent.
-        if (!isWholeCents(amount)) { setSendError(t('The amount is a number of Beans above 0, to the cent.')); return; }
+        // To the cent, as the node takes it: 1.234 is refused here, in words, before anything is sent.
+        if (!sendRead.ok && sendRead.refusal === 'too-many-decimals') { setSendError(t('The amount is a number of Beans above 0, to the cent.')); return; }
+        if (!sendRead.ok || sendRead.value <= 0) { setSendError(t('Enter a valid amount')); return; }
+        const amount_c = sendRead.value;
         // Sends are positive-balance only — you can only send beans you actually hold. Your credit
         // line (overdraft) is for trading, not for gifting yourself into debt.
-        if (amount > balanceState.balance) {
-            setSendError(t('You can only send beans you hold — your balance is {balance}B.', { balance: formatNumber(balanceState.balance, 2) }));
+        if (amount_c > balanceState.balance_c) {
+            setSendError(t('You can only send beans you hold — your balance is {balance}B.', { balance: formatHundredths(balanceState.balance_c) }));
             return;
         }
         setSending(true); setSendError(null); setSendSuccess(false);
         try {
-            await sendTransfer(identity.publicKey, sendTo, amount, sendMemo || '');
+            await sendTransfer(identity.publicKey, sendTo, amount_c, sendMemo || '');
             hapticSuccess();
             setSendSuccess(true);
-            setSendTo(''); setSendAmount(''); setSendMemo(''); setMemberSearch('');
+            setSendTo(''); setSendEnterprise(null); setSendAmount(''); setSendMemo(''); setMemberSearch('');
             loadData();
         } catch (e: any) {
             hapticWarning();
@@ -520,23 +598,48 @@ export default function LedgerScreen() {
         } finally { setSending(false); }
     };
 
-    // Open the Send flow from anywhere (Levels hero or Wallet). Surfaces the form in the Wallet tab.
+    // The Credit line tab: the node checks every rule and answers a refusal in its own sentence, shown as it comes.
+    const handleGift = async () => {
+        if (preview) return;
+        if (!sendTo || !sendAmount || !identity?.publicKey) return;
+        if (!sendRead.ok && isAmbiguousAmount(sendRead.refusal)) { setSendError(amountRefusalWords(sendRead.refusal)); return; }
+        if (!sendRead.ok) { setSendError(t('Enter a valid amount')); return; }
+        setSending(true); setSendError(null); setSendSuccess(false);
+        try {
+            // Whole hundredths (a gift is whole Beans: the node refuses any other figure in its own words).
+            await giveCreditLine(identity.publicKey, sendTo, sendRead.value);
+            hapticSuccess();
+            setSendSuccess(true);
+            setSendTo(''); setSendAmount(''); setMemberSearch('');
+            loadData();
+        } catch (e: any) {
+            hapticWarning();
+            setSendError(e?.message ? signedRequestWords(e.message) : t('Transfer failed'));
+        } finally { setSending(false); }
+    };
+
+    // Open the Send flow from anywhere (Levels hero or Wallet). Surfaces the form in the Wallet tab. With Beans locked
+    // and part of the credit line to give, it opens on the Credit line tab.
+    /** Why Beans can't go yet, in today's words: the first trade, else a positive balance. */
+    const sayCantSendYet = () => {
+        if (earned <= 0) {
+            Alert.alert(
+                t('First trade required'),
+                t('Direct sends are unlocked after your first completed trade on the Marketplace, and require a positive balance.'),
+                [{ text: t('OK') }]
+            );
+        } else {
+            Alert.alert(
+                t('Positive balance required'),
+                t('You can only send beans you currently hold — direct sends require a positive balance.'),
+                [{ text: t('OK') }]
+            );
+        }
+    };
     const openSend = async () => {
         if (preview) { setSheetOpen(true); return; }
-        if (!canSend) {
-            if (earned <= 0) {
-                Alert.alert(
-                    t('First trade required'),
-                    t('Direct sends are unlocked after your first completed trade on the Marketplace, and require a positive balance.'),
-                    [{ text: t('OK') }]
-                );
-            } else {
-                Alert.alert(
-                    t('Positive balance required'),
-                    t('You can only send beans you currently hold — direct sends require a positive balance.'),
-                    [{ text: t('OK') }]
-                );
-            }
+        if (!canSend && !giftOpen) {
+            sayCantSendYet();
             return;
         }
         const url = await AsyncStorage.getItem('beanpool_anchor_url');
@@ -547,26 +650,96 @@ export default function LedgerScreen() {
         loadMembers();
         setActiveTab('financials');
         setSendError(null); setSendSuccess(false);
+        setSendKind(canSend ? 'beans' : 'credit');
         setShowSend(true);
+        getCreditGiftOffer().then(setGiftOffer).catch(() => {});
     };
 
+    /**
+     * Send asked for by another page of this app with a recipient and a note (Learn's "🫘 Thank {name}", K8;
+     * DESIGN-local-knowledge-fable.md §3.7): the Beans form with both filled in, each changeable, once the member's figures are
+     * read. The recipient is named only as this community's member list names them, by key (the phone's copy, else their card
+     * read from the node by key): a key the list doesn't hold opens no form. A member who can't send Beans yet reads today's
+     * words and no form. Nothing else about sending changes.
+     */
+    const openSendFor = ({ to, note, name, avatarUrl, enterprise }: SendPrefill) => {
+        if (!canSend) { sayCantSendYet(); return; }
+        setSendEnterprise(enterprise ? { publicKey: to, name, avatarUrl: avatarUrl ?? null } : null);
+        setSendTo(to);
+        setSendMemo(note);
+        setSendAmount('');
+        loadMembers();
+        setActiveTab('financials');
+        setSendError(null); setSendSuccess(false);
+        setSendKind('beans');
+        setShowSend(true);
+        getCreditGiftOffer().then(setGiftOffer).catch(() => {});
+    };
+    /** The request as the member list names its recipient (and that list, for the form's name); null when it holds no such member. */
+    const fromMemberList = async (ask: SendRequest): Promise<SendPrefill | null> => {
+        const me = identity?.publicKey;
+        let held = await getAllCommunityMembers().catch(() => [] as { publicKey: string; callsign: string }[]);
+        let prefill = sendPrefill(ask, held, me);
+        if (!prefill && ask.to !== me && (await fetchCardByKey(ask.to)) === 'fetched') {
+            held = await getAllCommunityMembers().catch(() => []);
+            prefill = sendPrefill(ask, held, me);
+        }
+        if (prefill) setMembers(held.filter(m => m.publicKey !== me));
+        return prefill;
+    };
+    /** An enterprise's request (stall slice 3), as the node's own read of that enterprise names it, by key; null for nobody. */
+    const fromEnterprise = async (ask: SendRequest): Promise<SendPrefill | null> => {
+        const detail = await getTreasuryDetail(ask.to).catch(() => null);
+        return enterprisePrefill(ask, detail, identity?.publicKey);
+    };
+    React.useEffect(() => {
+        if (!sendAsk || beansMode === undefined || (!preview && !balanceRead)) return;
+        const ask = sendAsk;
+        setSendAsk(null);
+        if (preview) { setSheetOpen(true); return; }
+        if (!identity?.publicKey || ask.to === identity.publicKey) return;
+        (ask.enterprise ? fromEnterprise(ask) : fromMemberList(ask)).then((prefill) => { if (prefill) openSendFor(prefill); }).catch(() => {});
+    }, [sendAsk, beansMode, preview, balanceRead]);
+
     // Trust calculations (value-based)
-    const earned = balanceState.earnedCredit || 0;   // from the saturating value curve
+    const earned = balanceState.earnedCredit_c || 0;   // from the saturating value curve (hundredths)
     // The level and the trust figure behind it, from one source (memberLevel, @beanpool/core): the node's tier name and
     // its tierCredit, the credit that tier is read from (what they did, never the known grant), so the badge above and the
     // Levels card show one level. CREDIT_BASE_FLOOR − floor only from a node that sends no tierCredit.
     const level = memberLevel(balanceState);
     const totalCredit = level.credit;
     const ec = totalCredit;                            // "trust" shown to the user
-    const notEarned = Math.max(0, totalCredit - earned); // vouch + grants — fixed, not grown by trading
-    const qualifiedValue = balanceState.qualifiedValue || 0;
+    const notEarned = Math.max(0, totalCredit - earned); // grants — fixed, not grown by trading
+    const qualifiedValue = balanceState.qualifiedValue_c || 0;
     const avgRating = balanceState.avgRating || 0;
     const reviewCount = balanceState.reviewCount || 0;
-    const canSend = balanceState.balance > 0 && earned > 0; // gate: positive balance AND at least 1 completed trade (earnedCredit > 0)
+    const canSend = balanceState.balance_c > 0 && earned > 0; // gate: positive balance AND at least 1 completed trade (earnedCredit > 0)
+    // The Credit line tab is there when the node offers it (0 in the owner's setting: never), and opens Send on its own
+    // when the node says part of the line can be given now.
+    // Send to an enterprise is Beans held only: no Credit line tab beside it (the node refuses a credit line to one, 409).
+    const toEnterprise = !!sendEnterprise && sendEnterprise.publicKey === sendTo;
+    const giftTab = !preview && giftOffer?.offered === true && !toEnterprise;
+    const giftOpen = giftTab && (giftOffer?.canGive ?? 0) > 0;
+    // The Wallet's Send: locked only when neither Beans nor part of the credit line can go, and never while the form is
+    // open, so a member who has just given all they could closes it with Cancel (round 2 of #2912, as on the web).
+    const sendLocked = !canSend && !giftOpen && !showSend;
+    const sendLabel = showSend ? t('Cancel')
+        : sendLocked ? (earned <= 0 ? t('Send Beans (needs 1 completed trade)') : t('Send Beans (needs positive balance)'))
+        : canSend ? t('Send Beans') : t('Give part of your credit line');
+    // Closes Send. An enterprise chosen as the recipient goes with it (review of #3419): left behind, it keeps the Credit line
+    // away after the form is gone, so a member whose Beans held ran out read a locked Send for the rest of the session.
+    const closeSend = () => {
+        setShowSend(false); setSendError(null); setSendSuccess(false);
+        if (toEnterprise) setSendTo('');
+        setSendEnterprise(null);
+    };
     const ts = balanceState.trustStats;
     const uniquePartners = ts?.uniquePartners || 0;
 
     const tierIdx = level.index;
+    // The credit line the member actually has (the node's floor), shown beside the level: a level, and a badge an owner
+    // or admin gave above all, is recognition only and gives none (Marty, 12 Nov 2026: "tiers badge only").
+    const creditLine = Math.max(0, PROTOCOL_CONSTANTS.CREDIT_BASE_FLOOR - (balanceState.floor_c || 0));
     const tier = TIERS[tierIdx];
     const nextTier = TIERS[tierIdx + 1] || null;
     const ELDER_MIN = TIERS[TIERS.length - 1].min;
@@ -574,7 +747,7 @@ export default function LedgerScreen() {
     const creditsToNext = nextTier ? Math.max(0, nextTier.min - totalCredit) : 0;
 
     // Value needed for the next tier: invert the curve for the earned credit that tier
-    // requires (vouch + grants are fixed), minus the value already traded. Then translate
+    // requires (grants are fixed), minus the value already traded. Then translate
     // to a rough "new partners" count (value with any one partner is diversity-capped).
     const targetEarned = nextTier ? Math.max(0, nextTier.min - notEarned) : 0;
     const valueToNext = nextTier ? Math.max(0, valueForEarned(targetEarned) - qualifiedValue) : 0;
@@ -590,6 +763,8 @@ export default function LedgerScreen() {
     // ⚡ Bolt: Pre-compute Map to convert O(M) member lookups on render cycles into O(1) constant-time retrievals
     const membersMap = useMemo(() => new Map(members.map(m => [m.publicKey, m])), [members]);
     const selectedMember = sendTo ? membersMap.get(sendTo) : undefined;
+    // The name the form shows: the member list's, or the enterprise's as the node's read named it (stall slice 3).
+    const recipientName = selectedMember?.callsign ?? (toEnterprise ? sendEnterprise?.name : undefined);
     const filteredMembers = members.filter(m => m.callsign.toLowerCase().includes(memberSearch.toLowerCase()));
 
     // Credit position is now the reusable <CreditBar> component (zero-centred, anchored scale).
@@ -623,13 +798,13 @@ export default function LedgerScreen() {
                     <View style={{ flex: 1 }}>
                         <Text style={styles.tierHeroLabel}>{t('YOUR TRUST LEVEL')}</Text>
                         <Text style={[styles.tierHeroName, { color: tier.color }]} numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.7}>{t(TIER_WORDS[tier.name])}</Text>
-                        <Text style={styles.heroSub}>{tn(ec, 'Level {level} of {levels} · {n} trust', 'Level {level} of {levels} · {n} trust', { level: tierIdx + 1, levels: TIERS.length })}</Text>
+                        <Text style={styles.heroSub}>{tn(creditLine / 100, 'Level {level} of {levels} · credit line {n} Bean', 'Level {level} of {levels} · credit line {n} Beans', { n: formatHundredths(creditLine), level: tierIdx + 1, levels: TIERS.length })}</Text>
                     </View>
                 </View>
 
                 <View style={styles.heroProgressRow}>
                     {nextTier
-                        ? <Text style={styles.heroProgressText}>{richWords(tn(creditsToNext, '**{n}** more trust to {emoji} {tier}', '**{n}** more trust to {emoji} {tier}', { emoji: nextTier.emoji, tier: t(TIER_WORDS[nextTier.name]) }), { fontWeight: '900', color: tier.color })}</Text>
+                        ? <Text style={styles.heroProgressText}>{richWords(tn(creditsToNext / 100, '**{n}** more trust to {emoji} {tier}', '**{n}** more trust to {emoji} {tier}', { n: formatHundredths(creditsToNext), emoji: nextTier.emoji, tier: t(TIER_WORDS[nextTier.name]) }), { fontWeight: '900', color: tier.color })}</Text>
                         : <Text style={[styles.heroProgressText, { color: theme === 'dark' ? palette.amber400 : colors.feedback.warning.fg, fontWeight: '800' }]}>{t('✨ Highest level reached')}</Text>
                     }
                 </View>
@@ -640,13 +815,13 @@ export default function LedgerScreen() {
                         accessibilityRole="button"
                         // Dark takes the success tint, as Invite Members beside it does: the green words were 1.84:1 on green50.
                         style={[styles.perkPill, {
-                            borderColor: canSend ? (theme === 'dark' ? colors.feedback.success.border : palette.green200) : colors.border.default,
-                            backgroundColor: canSend ? (theme === 'dark' ? colors.feedback.success.bg : palette.green50) : colors.surface.app,
+                            borderColor: canSend || giftOpen ? (theme === 'dark' ? colors.feedback.success.border : palette.green200) : colors.border.default,
+                            backgroundColor: canSend || giftOpen ? (theme === 'dark' ? colors.feedback.success.bg : palette.green50) : colors.surface.app,
                         }]}
                         onPress={openSend}
                     >
-                        <MaterialCommunityIcons name={canSend ? 'send' : 'lock-outline'} size={13} color={canSend ? colors.brand.primary : colors.text.muted} />
-                        <Text style={[styles.perkText, { color: canSend ? colors.brand.primary : colors.text.muted }]}>{canSend ? t('Send Beans') : earned <= 0 ? t('Send (needs 1st trade)') : t('Send (needs +ve balance)')}</Text>
+                        <MaterialCommunityIcons name={canSend || giftOpen ? 'send' : 'lock-outline'} size={13} color={canSend || giftOpen ? colors.brand.primary : colors.text.muted} />
+                        <Text style={[styles.perkText, { color: canSend || giftOpen ? colors.brand.primary : colors.text.muted }]}>{canSend ? t('Send Beans') : giftOpen ? t('Give part of your credit line') : earned <= 0 ? t('Send (needs 1st trade)') : t('Send (needs +ve balance)')}</Text>
                     </Pressable>}
                     {/* Not in preview: inviting is off on a node that previews Beans (global), and its Invites screen says so. */}
                     {!preview && <View style={[styles.perkPill, {
@@ -679,7 +854,7 @@ export default function LedgerScreen() {
                             <Text style={[styles.shelfName, { color: lvl.color }]} numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.75}>{t(TIER_WORDS[lvl.name])}</Text>
                             {/* A quarter of the row: a longer language's words take a second line and shrink, never cut short. */}
                             <Text style={[styles.shelfState, { textAlign: 'center' }]} numberOfLines={2} adjustsFontSizeToFit minimumFontScale={0.7}>
-                                {tierIdx === i ? t("You're here") : reached ? t('Reached') : tn(lvl.min, '{n} trust', '{n} trust')}
+                                {tierIdx === i ? t("You're here") : reached ? t('Reached') : tn(lvl.min / 100, '{n} trust', '{n} trust', { n: formatHundredths(lvl.min) })}
                             </Text>
                         </Pressable>
                     );
@@ -701,28 +876,28 @@ export default function LedgerScreen() {
                     </View>
                 </View>
 
-                <Text style={styles.detailBlurb}>{selCurrent && selLevel === 0 && balanceState.floor < 0
-                    // Your own Newcomer level with your credit line already open (a vouch, or the admins' confirmation): not
+                <Text style={styles.detailBlurb}>{selCurrent && selLevel === 0 && balanceState.floor_c < 0
+                    // Your own Newcomer level with your credit line already open (a grant, or the admins' confirmation): not
                     // the blurb's 'your first completed trade … opens your credit line' right above a floor below zero.
                     ? t("Welcome. From day one you can browse, trade, receive credits and invite others — and your credit line is already open.")
                     : t(sel.blurb)}</Text>
 
-                {/* Credit floor — show YOUR actual floor when this is your tier; what earns it in trust otherwise */}
+                {/* Your credit line (a figure, never below zero) when this is your tier; what earns it in trust otherwise */}
                 <View style={styles.detailFloorRow}>
                     <MaterialCommunityIcons name={selCurrent ? 'scale-balance' : 'shield-star-outline'} size={18} color={sel.color} />
                     <View style={{ flex: 1 }}>
                         <Text style={styles.detailFloorLabel}>
-                            {selCurrent ? t('Your current floor') : tn(sel.min, 'from {n} trust', 'from {n} trust')}
+                            {selCurrent ? t('Your credit line') : tn(sel.min / 100, 'from {n} trust', 'from {n} trust', { n: formatHundredths(sel.min) })}
                         </Text>
                         {selCurrent && (
                             <Text style={{ fontSize: 10, color: colors.text.muted, marginTop: 1 }}>
-                                {t('Grows deeper as you trade more')}
+                                {t('Grows as you trade more')}
                             </Text>
                         )}
                     </View>
                     {selCurrent && (
                         <Text style={[styles.detailFloorVal, { color: sel.color }]}>
-                            {formatNumber(balanceState.floor)}
+                            {formatHundredths(creditLine)}
                         </Text>
                     )}
                 </View>
@@ -735,11 +910,11 @@ export default function LedgerScreen() {
                 ))}
 
                 {!selReached && selNeeded > 0 && (
-                    <Text style={styles.detailNote}>{t('Reach {min} trust ({left} to go) from the real value you trade.', { min: sel.min, left: selNeeded })}</Text>
+                    <Text style={styles.detailNote}>{t('Reach {min} trust ({left} to go) from the real value you trade.', { min: formatHundredths(sel.min), left: formatHundredths(selNeeded) })}</Text>
                 )}
                 <Text style={styles.detailNote}>{preview
-                    ? t("Levels are merit badges — they don't gate any action. Direct sends require a positive balance and one completed trade. Higher levels mean a deeper credit line and community recognition.")
-                    : t("Levels are merit badges — they don't gate any action. Anyone can invite. Direct sends require a positive balance and one completed trade. Higher levels mean a deeper credit line and community recognition.")}</Text>
+                    ? t("Levels are merit badges — they don't gate any action and give no credit. Direct sends require a positive balance and one completed trade. Your credit line is what your trades and your community give you.")
+                    : t("Levels are merit badges — they don't gate any action and give no credit. Anyone can invite. Direct sends require a positive balance and one completed trade. Your credit line is what your trades and your community give you.")}</Text>
             </View>
 
             {/* How to reach the next tier — leads with the highest-leverage lever */}
@@ -760,13 +935,13 @@ export default function LedgerScreen() {
                             <MaterialCommunityIcons name="information-outline" size={14} color={colors.text.link} />
                         </View>
                     </View>
-                    <Text style={styles.pathGap}>{tn(creditsToNext, '{n} trust to go', '{n} trust to go')}</Text>
+                    <Text style={styles.pathGap}>{tn(creditsToNext / 100, '{n} trust to go', '{n} trust to go', { n: formatHundredths(creditsToNext) })}</Text>
                     <Text style={styles.pathHint}>
                         {t('Trust grows with the real value you trade. Trading with someone NEW counts fastest — value with any one partner is capped, so a wide circle beats repeat trades with the same person.')}
                     </Text>
                     <View style={styles.pathRow}>
                         <View style={styles.pathOption}>
-                            <Text style={[styles.pathNumber, { color: colors.brand.primary }]}>{Number.isFinite(valueToNext) ? `~${formatNumber(valueToNext)}` : '—'}</Text>
+                            <Text style={[styles.pathNumber, { color: colors.brand.primary }]}>{Number.isFinite(valueToNext) ? `~${formatHundredths(valueToNext)}` : '—'}</Text>
                             <Text style={styles.pathLabel} numberOfLines={2} adjustsFontSizeToFit minimumFontScale={0.75}>{t('beans of value to trade')}</Text>
                             <Text style={[styles.pathLeverTag, { color: colors.brand.primary }]}>{t('THE LEVER')}</Text>
                         </View>
@@ -784,7 +959,7 @@ export default function LedgerScreen() {
             <Text style={styles.sectionLabel}>{t('WHAT BUILDS YOUR TRUST')}</Text>
             <View style={styles.achieveRow}>
                 {[
-                    { icon: '💰', label: t('VALUE TRADED'), big: formatNumber(qualifiedValue), foot: tn(earned, '+{n} trust', '+{n} trust'), pct: Math.min(1, qualifiedValue / valueForEarned(ELDER_MIN)), color: colors.brand.primary, trackBg: theme === 'dark' ? 'rgba(34,197,94,0.15)' : palette.green50 },
+                    { icon: '💰', label: t('VALUE TRADED'), big: formatHundredths(qualifiedValue), foot: tn(earned / 100, '+{n} trust', '+{n} trust', { n: formatHundredths(earned) }), pct: Math.min(1, qualifiedValue / valueForEarned(ELDER_MIN)), color: colors.brand.primary, trackBg: theme === 'dark' ? 'rgba(34,197,94,0.15)' : palette.green50 },
                     { icon: '👥', label: t('PARTNERS'), big: formatNumber(uniquePartners), foot: t('diverse = faster'), pct: Math.min(1, uniquePartners / 20), color: palette.blue500, trackBg: theme === 'dark' ? 'rgba(59,130,246,0.15)' : palette.blue50 },
                     { icon: '⭐', label: t('RATING'), big: reviewCount > 0 ? formatNumber(avgRating, 1) : '—', foot: reviewCount > 0 ? tn(reviewCount, '{n} review', '{n} reviews') : t('no reviews yet'), pct: reviewCount > 0 ? avgRating / 5 : 1, color: colors.market.need.fg, trackBg: theme === 'dark' ? 'rgba(249,115,22,0.15)' : palette.orange50 },
                 ].map(a => (
@@ -809,6 +984,13 @@ export default function LedgerScreen() {
             </View>
 
             <Text style={styles.formula}>{t("💡 Trust is a saturating curve over the real value you trade — diverse trades climb fastest, and it levels off near the top so no one runs away. Gifts don't build trust.")}</Text>
+
+            {/* What a voucher reads about you, from the node, with the one sentence about who can see it (slice C6). */}
+            {creditSeen && identity && vouchAnchor ? (
+                <View style={{ marginTop: 20 }}>
+                    <CreditSeenByGivers anchorUrl={vouchAnchor} identity={identity} reread={balanceState.balance_c} />
+                </View>
+            ) : null}
         </View>
         );
     };
@@ -816,12 +998,13 @@ export default function LedgerScreen() {
     // ─── Wallet Tab ───────────────────────────────────────────────────────────
     const renderActivityHeader = () => {
         // The ledger's own monthly demurrage: core's one copy of the brackets (circulation.ts), never a copy here.
-        const monthly = monthlyCirculation(balanceState.balance);
-        const amber = balanceState.balance > 1000;
+        // Whole hundredths: the charge is truncated once (core circulationChargeOf), so it is 0 or at least one hundredth.
+        const monthly = monthlyCirculation(balanceState.balance_c);
+        const amber = balanceState.balance_c > beans(1000);
         const now = new Date();
         const nextRun = new Date(now.getFullYear(), now.getMonth() + 1, 1);
         const daysUntil = Math.ceil((nextRun.getTime() - now.getTime()) / 86400000);
-        const isPositive = balanceState.balance >= 0;
+        const isPositive = balanceState.balance_c >= 0;
         const heroBg = isPositive
             ? (theme === 'dark' ? 'rgba(16,185,129,0.1)' : 'rgba(16,185,129,0.06)')
             : (theme === 'dark' ? 'rgba(239,68,68,0.1)' : 'rgba(239,68,68,0.06)');
@@ -848,24 +1031,26 @@ export default function LedgerScreen() {
                     <CurrencyDisplay
                         asView
                         style={[styles.walletBigBalance, isPositive ? styles.pos : styles.neg]}
-                        amount={`${isPositive ? '+' : ''}${formatNumber(balanceState.balance, 1)}`}
+                        amount={signedBalance(balanceState.balance_c)}
                     />
                     <Text style={styles.heroSub}>
-                        {t('≈ {hours} hrs of value · Floor {floor}', { hours: formatNumber(Math.abs(balanceState.balance) / 40, 1), floor: balanceState.floor })}
+                        {/* Hours at the reference rate (40 Beans an hour, in hundredths): a count of hours, not money. */}
+                        {t('≈ {hours} hrs of value · Credit line {line}', { hours: formatNumber(Math.abs(balanceState.balance_c) / REFERENCE_RATE, 1), line: formatHundredths(creditLine) })}
                     </Text>
 
                     {/* Key metrics strip */}
                     <View style={styles.walletMetricRow}>
                         <Pressable style={styles.walletMetric} accessibilityRole="button" onPress={() => setShowCommonsInfo(true)}>
                             <MaterialCommunityIcons name="sprout" size={14} color={theme === 'dark' ? palette.amber400 : colors.feedback.warning.fg} />
-                            <CurrencyDisplay asView style={[styles.walletMetricVal, { color: theme === 'dark' ? palette.amber400 : colors.feedback.warning.fg }]} amount={formatNumber(balanceState.commons, 1)} />
+                            <CurrencyDisplay asView style={[styles.walletMetricVal, { color: theme === 'dark' ? palette.amber400 : colors.feedback.warning.fg }]} amount={formatHundredths(balanceState.commons_c)} />
                             <Text style={styles.walletMetricLabel}>{t('COMMONS ⓘ')}</Text>
                         </Pressable>
                         <View style={styles.walletMetricDivider} />
                         <View style={styles.walletMetric}>
                             <MaterialCommunityIcons name="scale-balance" size={14} color={colors.text.secondary} />
-                            <Text style={styles.walletMetricVal}>{formatNumber(balanceState.floor)}</Text>
-                            <Text style={styles.walletMetricLabel}>{t('CREDIT FLOOR')}</Text>
+                            {/* One name everywhere (credit bar R4): the card's "credit line", as a figure: 500, not −500. */}
+                            <Text style={styles.walletMetricVal}>{formatHundredths(creditLine)}</Text>
+                            <Text style={styles.walletMetricLabel}>{t('CREDIT LINE')}</Text>
                         </View>
                         {escrowTotal > 0 && (
                             <>
@@ -883,7 +1068,7 @@ export default function LedgerScreen() {
                                     }}
                                 >
                                     <MaterialCommunityIcons name="lock-clock" size={14} color={colors.feedback.warning.fg} />
-                                    <Text style={[styles.walletMetricVal, { color: colors.feedback.warning.fg }]}>{formatNumber(escrowTotal, 1)}</Text>
+                                    <Text style={[styles.walletMetricVal, { color: colors.feedback.warning.fg }]}>{formatHundredths(escrowTotal)}</Text>
                                     <Text style={styles.walletMetricLabel}>{t('HELD IN TRUST')}</Text>
                                 </Pressable>
                             </>
@@ -891,8 +1076,12 @@ export default function LedgerScreen() {
                     </View>
                 </View>
 
+                {/* Pay the Commons, for everyone, under the Commons: a row with its line, opening the pay screen (credit bar
+                    amendment §7b, slice R3). A member working a debt off finds their own code filled in there. */}
+                {beansMode !== undefined && !preview && <PayCommonsRow />}
+
                 {/* ── Community Circulation ── */}
-                {balanceState.balance > 0 && (
+                {balanceState.balance_c > 0 && (
                     <Pressable style={[styles.circBox, amber && styles.circBoxAmber]} accessibilityRole="button" onPress={() => setShowCirculationInfo(true)}>
                         <View style={styles.circRow}>
                             <View style={{ flexDirection: 'row', alignItems: 'center', gap: 6, flexShrink: 1 }}>
@@ -900,8 +1089,8 @@ export default function LedgerScreen() {
                                 <Text style={[styles.circLabel, amber && { color: theme === 'dark' ? palette.amber400 : palette.amber800 }]}>{t('Community Circulation ⓘ')}</Text>
                             </View>
                             {monthly > 0 && (
-                                // Two decimals; a sliver over the line shows as <0.01 rather than a zero that reads broken.
-                                <CurrencyDisplay style={[styles.circRate, amber && { color: theme === 'dark' ? palette.amber400 : palette.amber800 }]} amount={monthly < 0.005 ? `<${formatNumber(0.01, 2)}` : formatNumber(monthly, 2)} />
+                                // Whole hundredths, written as every figure is: never below 0.01, never a zero that reads broken.
+                                <CurrencyDisplay style={[styles.circRate, amber && { color: theme === 'dark' ? palette.amber400 : palette.amber800 }]} amount={formatHundredths(monthly)} />
                             )}
                         </View>
                         {monthly > 0 ? (
@@ -914,7 +1103,7 @@ export default function LedgerScreen() {
                         ) : (
                             // At or under the fee-free line: say so in words, not "0.00 per month".
                             <Text style={{ fontSize: 11, fontWeight: '500', color: colors.text.muted }} testID="ledger-circulation-free">
-                                {t('Nothing goes to the Commons while you hold {free} Beans or less.', { free: String(CIRCULATION_FREE_BEANS) })}
+                                {t('Nothing goes to the Commons while you hold {free} Beans or less.', { free: formatHundredths(CIRCULATION_FREE_BEANS) })}
                             </Text>
                         )}
                         {amber && (
@@ -938,7 +1127,7 @@ export default function LedgerScreen() {
                                     <Text style={styles.pledgeName} numberOfLines={1}>{pl.projectTitle}</Text>
                                     <Text style={styles.pledgeDate}>{dayOf(pl.timestamp) ?? ''}</Text>
                                 </View>
-                                <Text style={styles.pledgeAmt}>{t('-{amount} B', { amount: pl.amount })}</Text>
+                                <Text style={styles.pledgeAmt}>{t('-{amount} B', { amount: formatHundredths(pl.amount_c) })}</Text>
                             </View>
                         ))}
                     </View>
@@ -946,29 +1135,46 @@ export default function LedgerScreen() {
 
                 {/* ── Send Beans ── (in preview the marker's action: it keeps its place and words, and opens the sheet) */}
                 {preview ? <LocalCommunityMark variant="action" feature="beans" label={t('Send Beans')} /> : <Pressable
-                    style={[styles.sendBtn, showSend && styles.sendBtnOpen, !canSend && styles.sendBtnLocked]}
+                    style={[styles.sendBtn, showSend && styles.sendBtnOpen, sendLocked && styles.sendBtnLocked]}
                     accessibilityRole="button"
-                    accessibilityLabel={!canSend ? undefined : showSend ? t('Cancel') : t('Send Beans')}
-                    onPress={showSend ? () => { setShowSend(false); setSendError(null); setSendSuccess(false); } : openSend}
+                    accessibilityLabel={sendLocked ? undefined : sendLabel}
+                    onPress={showSend ? closeSend : openSend}
                 >
                     <View style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 8 }}>
                         <MaterialCommunityIcons
-                            name={!canSend ? 'lock-outline' : showSend ? 'close' : 'send'}
+                            name={sendLocked ? 'lock-outline' : showSend ? 'close' : 'send'}
                             size={17}
-                            color={!canSend ? colors.text.secondary : showSend ? colors.text.heading : colors.text.inverse}
+                            color={sendLocked ? colors.text.secondary : showSend ? colors.text.heading : colors.text.inverse}
                         />
-                        <Text style={[styles.sendBtnText, showSend && styles.sendBtnTextOpen, !canSend && { color: colors.text.secondary }]}>
-                            {!canSend
-                                ? (earned <= 0 ? t('Send Beans (needs 1 completed trade)') : t('Send Beans (needs positive balance)'))
-                                : showSend ? t('Cancel') : t('Send Beans')}
-                        </Text>
+                        <Text style={[styles.sendBtnText, showSend && styles.sendBtnTextOpen, sendLocked && { color: colors.text.secondary }]}>{sendLabel}</Text>
                     </View>
                 </Pressable>}
 
                 {showSend && !preview && (
                     <View style={styles.sendForm}>
+                        {giftTab && (
+                            <View style={styles.kindTabs} accessibilityRole="tablist" testID="send-kind-tabs">
+                                {([['beans', t('Beans')], ['credit', t('Credit line')]] as const).map(([kind, name]) => (
+                                    <Pressable
+                                        key={kind}
+                                        testID={`send-kind-${kind}`}
+                                        style={[styles.kindTab, sendKind === kind && styles.kindTabOn]}
+                                        accessibilityRole="tab"
+                                        accessibilityState={{ selected: sendKind === kind }}
+                                        onPress={() => { setSendKind(kind); setSendError(null); setSendSuccess(false); }}
+                                    >
+                                        <Text style={[styles.kindTabText, sendKind === kind && styles.kindTabTextOn]}>{name}</Text>
+                                    </Pressable>
+                                ))}
+                            </View>
+                        )}
                         <Pressable style={styles.recipientRow} accessibilityRole="button" onPress={() => setShowMemberPicker(!showMemberPicker)}>
-                            <Text style={[styles.recipientText, !selectedMember && { color: colors.text.muted }, { flexShrink: 1 }]}>{selectedMember?.callsign || t('Select recipient...')}</Text>
+                            {toEnterprise && !!sendEnterprise?.avatarUrl && (
+                                <View style={{ marginRight: 8 }} testID="send-recipient-logo">
+                                    <MemberAvatar avatarUrl={sendEnterprise.avatarUrl} pubkey={sendEnterprise.publicKey} callsign={sendEnterprise.name} size={24} />
+                                </View>
+                            )}
+                            <Text style={[styles.recipientText, !recipientName && { color: colors.text.muted }, { flexShrink: 1, flexGrow: 1 }]}>{recipientName || t('Select recipient...')}</Text>
                             <MaterialCommunityIcons name={showMemberPicker ? 'chevron-up' : 'chevron-down'} size={20} color={colors.text.secondary} />
                         </Pressable>
                         {showMemberPicker && (
@@ -987,27 +1193,55 @@ export default function LedgerScreen() {
                                 </ScrollView>
                             </View>
                         )}
-                        <TextInput style={styles.sendInput} accessibilityLabel={t('Amount to send')} placeholder={t('Amount')} placeholderTextColor={colors.text.muted} keyboardType="numeric" value={sendAmount} onChangeText={setSendAmount} />
-                        <TextInput style={styles.sendInput} accessibilityLabel={t('Memo')} placeholder={t('Memo (optional)')} placeholderTextColor={colors.text.muted} value={sendMemo} onChangeText={setSendMemo} />
-                        {(() => {
-                            const parsedAmount = sendRead.ok ? sendRead.value : NaN;
-                            if (!isNaN(parsedAmount) && parsedAmount > 0) {
-                                return (
-                                    <View style={styles.taxBreakdown}>
-                                        <View style={styles.breakdownRow}>
-                                            <Text style={styles.breakdownLabel}>{t('Recipient receives:')}</Text>
-                                            <CurrencyDisplay amount={formatNumber(parsedAmount, 2)} style={styles.breakdownValue} asView />
-                                        </View>
-                                    </View>
-                                );
-                            }
-                            return null;
-                        })()}
+                        {sendKind === 'credit' ? (
+                            <>
+                                {/* What the node says can be given now, or the node's own sentence for why nothing can. */}
+                                <Text style={styles.giftWords} testID="credit-gift-words">
+                                    {(giftOffer?.canGive ?? 0) > 0
+                                        ? (selectedMember
+                                            ? t('Give @{name} part of your credit line. You can give up to {max}: the part someone gave you that you aren’t using. It’s theirs for good.', { name: selectedMember.callsign, max: formatHundredths(giftOffer?.canGive ?? 0) })
+                                            : t('Give part of your credit line. You can give up to {max}: the part someone gave you that you aren’t using. It’s theirs for good.', { max: formatHundredths(giftOffer?.canGive ?? 0) }))
+                                        : (giftOffer?.why ?? '')}
+                                </Text>
+                                <TextInput style={styles.sendInput} accessibilityLabel={t('Credit line to give')} placeholder={t('Amount')} placeholderTextColor={colors.text.muted} keyboardType="number-pad" value={sendAmount} onChangeText={setSendAmount} />
+                            </>
+                        ) : !canSend ? (
+                            <Text style={styles.giftWords} testID="send-beans-locked">
+                                {earned <= 0
+                                    ? t('Direct sends are unlocked after your first completed trade on the Marketplace, and require a positive balance.')
+                                    : t('You can only send beans you currently hold — direct sends require a positive balance.')}
+                            </Text>
+                        ) : (
+                            <>
+                                <TextInput style={styles.sendInput} accessibilityLabel={t('Amount to send')} placeholder={t('Amount')} placeholderTextColor={colors.text.muted} keyboardType="numeric" value={sendAmount} onChangeText={setSendAmount} />
+                                <TextInput style={styles.sendInput} accessibilityLabel={t('Memo')} placeholder={t('Memo (optional)')} placeholderTextColor={colors.text.muted} value={sendMemo} onChangeText={setSendMemo} />
+                                {(() => {
+                                    // A send is fee-free: the recipient receives the whole typed figure (whole hundredths).
+                                    if (sendRead.ok && sendRead.value > 0) {
+                                        return (
+                                            <View style={styles.taxBreakdown}>
+                                                <View style={styles.breakdownRow}>
+                                                    <Text style={styles.breakdownLabel}>{t('Recipient receives:')}</Text>
+                                                    <CurrencyDisplay amount={formatHundredths(sendRead.value)} style={styles.breakdownValue} asView />
+                                                </View>
+                                            </View>
+                                        );
+                                    }
+                                    return null;
+                                })()}
+                            </>
+                        )}
                         {sendError && <View style={styles.errBox}><Text style={styles.errText}>{sendError}</Text></View>}
-                        {sendSuccess && <View style={styles.okBox}><Text style={styles.okText}>{t('✓ Sent!')}</Text></View>}
-                        <Pressable style={[styles.confirmBtn, (sending || !sendTo || !sendAmount) && styles.confirmBtnOff]} accessibilityRole="button" onPress={handleSend} disabled={sending || !sendTo || !sendAmount}>
-                            <Text style={styles.confirmBtnText}>{sending ? t('Sending...') : t('Confirm Transfer')}</Text>
-                        </Pressable>
+                        {sendSuccess && <View style={styles.okBox}><Text style={styles.okText}>{sendKind === 'credit' ? t('✓ Given!') : t('✓ Sent!')}</Text></View>}
+                        {(sendKind === 'credit' || canSend) && (() => {
+                            const credit = sendKind === 'credit';
+                            const off = sending || !sendTo || !sendAmount || (credit && (giftOffer?.canGive ?? 0) <= 0);
+                            return (
+                                <Pressable testID="send-confirm" style={[styles.confirmBtn, off && styles.confirmBtnOff]} accessibilityRole="button" onPress={credit ? handleGift : handleSend} disabled={off}>
+                                    <Text style={[styles.confirmBtnText, off && styles.confirmBtnTextOff]}>{sending ? (credit ? t('Giving…') : t('Sending...')) : credit ? t('Give credit line') : t('Confirm Transfer')}</Text>
+                                </Pressable>
+                            );
+                        })()}
                     </View>
                 )}
 
@@ -1068,7 +1302,7 @@ export default function LedgerScreen() {
                     <Text style={styles.txnTime}>{rowWhen(item)}</Text>
                 </View>
                 <View style={{ flexDirection: 'row', alignItems: 'center' }}>
-                    <Text style={[styles.txnAmount, isCredit ? styles.pos : styles.neg]}>{isCredit ? '+' : '-'}{formatNumber(Number(item.amount))}</Text>
+                    <Text style={[styles.txnAmount, isCredit ? styles.pos : styles.neg]}>{isCredit ? '+' : '-'}{formatHundredths(item.amount_c)}</Text>
                     <Image source={require('../../assets/images/bean.png')} accessibilityElementsHidden={true} importantForAccessibility="no-hide-descendants" style={{ width: 16, height: 16, marginLeft: 2, resizeMode: 'contain', flexShrink: 0 }} />
                     {deal && <MaterialCommunityIcons name="chevron-right" size={18} color={colors.text.muted} />}
                 </View>
@@ -1117,66 +1351,77 @@ export default function LedgerScreen() {
                 <Pressable style={styles.balanceChunk} accessibilityRole="button" onPress={() => { setActiveTab('financials'); }}>
                     <CurrencyDisplay
                         asView
-                        style={[styles.bigBalance, balanceState.balance >= 0 ? styles.pos : styles.neg]}
-                        amount={`${balanceState.balance >= 0 ? '+' : ''}${formatNumber(balanceState.balance, 1)}`}
+                        style={[styles.bigBalance, balanceState.balance_c >= 0 ? styles.pos : styles.neg]}
+                        amount={signedBalance(balanceState.balance_c)}
                     />
                     <Text style={styles.balanceWord}>{t('BEANS')}</Text>
                 </Pressable>
             </View>
 
-            {/* ── Credit position — zero is the sweet spot. Un-vouched members have no credit line
-                 yet (floor 0), so show a plain-language "get vouched" prompt instead of the bar. ── */}
-            {creditLineCard(balanceState) === 'frozen' ? (
+            {/* ── Credit position: an admin's freeze keeps its own card; everyone else, a newcomer too, the credit card. Until
+                 the member's own line is in, the card's shape and no claim; if it couldn't be read, it says so. ── */}
+            {creditUnread ? (
+                <View style={{ paddingHorizontal: 16, paddingTop: 12, paddingBottom: 16, backgroundColor: colors.surface.card, borderBottomWidth: 1, borderBottomColor: colors.border.default }}>
+                    <CreditBarUnread failed={balanceUnread} onRetry={() => { setBalanceUnread(false); loadData(); }} colors={colors} />
+                </View>
+            ) : creditLineCard(balanceState) === 'frozen' ? (
                 <View style={{ paddingHorizontal: 16, paddingTop: 12, paddingBottom: 16, backgroundColor: colors.surface.card, borderBottomWidth: 1, borderBottomColor: colors.border.default }}>
                     <View testID="ledger-known-frozen" style={{ flexDirection: 'row', alignItems: 'flex-start', gap: 10, backgroundColor: colors.feedback.info.bg, borderWidth: 1, borderColor: colors.feedback.info.border, borderRadius: 12, padding: 12 }}>
                         <Text style={{ fontSize: 20 }}>❄️</Text>
                         <View style={{ flex: 1 }}>
                             <Text style={{ fontSize: 14, fontWeight: '800', color: colors.text.heading }} accessibilityRole="header">{t(KNOWN_FROZEN.title)}</Text>
                             <Text style={{ fontSize: 12.5, color: colors.text.body, lineHeight: 18, marginTop: 2 }}>{t(KNOWN_FROZEN.body)}</Text>
-                            {frozenDebitLine(balanceState.balance) && (
-                                <Text testID="ledger-frozen-debit" style={{ fontSize: 12.5, fontWeight: '700', color: colors.text.heading, lineHeight: 18, marginTop: 6 }}>{frozenDebitLine(balanceState.balance)}</Text>
+                            {frozenDebitLine(balanceState.balance_c) && (
+                                <Text testID="ledger-frozen-debit" style={{ fontSize: 12.5, fontWeight: '700', color: colors.text.heading, lineHeight: 18, marginTop: 6 }}>{frozenDebitLine(balanceState.balance_c)}</Text>
                             )}
-                        </View>
-                    </View>
-                </View>
-            ) : balanceState.activated === false ? (
-                <View style={{ paddingHorizontal: 16, paddingTop: 12, paddingBottom: 16, backgroundColor: colors.surface.card, borderBottomWidth: 1, borderBottomColor: colors.border.default }}>
-                    {/* text.body on green50 was near-white on near-white in dark; the success box there. */}
-                    <View style={{ flexDirection: 'row', alignItems: 'flex-start', gap: 10, backgroundColor: theme === 'dark' ? colors.feedback.success.bg : palette.green50, borderWidth: 1, borderColor: theme === 'dark' ? colors.feedback.success.border : palette.green200, borderRadius: 12, padding: 12 }}>
-                        <Text style={{ fontSize: 20 }}>🌱</Text>
-                        <View style={{ flex: 1 }}>
-                            <Text style={{ fontSize: 14, fontWeight: '800', color: theme === 'dark' ? colors.feedback.success.fg : colors.brand.dark }}>{t('No credit line yet')}</Text>
-                            <Text style={{ fontSize: 12.5, color: colors.text.body, lineHeight: 18, marginTop: 2 }}>
-                                {t('You can trade right now with the beans you hold. Complete your first trade and your credit line opens automatically — the more value you trade, the deeper it grows. (A community voucher can also give you a starter line.)')}
-                            </Text>
                         </View>
                     </View>
                 </View>
             ) : (
                 <Pressable
                     accessibilityRole="button"
-                    accessibilityLabel={t('Credit position — tap to learn how it works')}
-                    onPress={() => setShowSliderInfo(true)}
-                    style={{ paddingHorizontal: 16, paddingTop: 12, paddingBottom: 16, backgroundColor: colors.surface.card, borderBottomWidth: 1, borderBottomColor: colors.border.default }}
+                    // The card's words read once, in order, then what a tap opens: core's spoken sentence (slice R1).
+                    accessibilityLabel={creditStandingCard(balanceState).spoken}
+                    onPress={() => setShowCreditSheet(true)}
+                    testID="credit-card"
+                    style={{ minHeight: 44, paddingHorizontal: 16, paddingTop: 12, paddingBottom: 16, backgroundColor: colors.surface.card, borderBottomWidth: 1, borderBottomColor: colors.border.default }}
                 >
-                    {/* The bar itself now carries the offer ladder (locked zone, rungs, unlock caption). */}
-                    <CreditBar balance={balanceState.balance} floor={balanceState.floor} colors={colors} usableFloor={balanceState.usableFloor} liveOffers={balanceState.liveOffers} knownGrant={balanceState.knownGrant} />
+                    {/* The member's own card (DESIGN-credit-bar-amend-fable.md, slice R1): the two sentences, the rainbow with
+                        the strip of what the line is made of, one note and the parts line, all from core. A newcomer sees it
+                        too, the left half striped. The tap opens the sheet "Your Beans and your credit line" (slice R2). */}
+                    <CreditBar answer={balanceState} colors={colors} set={set} />
                     {knownFrozenPartNote(balanceState) && (
-                        <Text style={{ fontSize: 11.5, color: colors.text.body, lineHeight: 16, marginTop: 8 }}>{knownFrozenPartNote(balanceState)}</Text>
-                    )}
-                    {/* Frozen is the one state the ladder can't fully convey — call it out explicitly. */}
-                    {balanceState.frozen && (
-                        <Text style={{ fontSize: 11.5, color: colors.feedback.warning.fg, lineHeight: 16, marginTop: 8 }}>
-                            {tn(balanceState.liveOffers ?? 0,
-                                '⚠️  Spending paused — your balance is below what your {n} active offer unlock (−{limit}). Post an Offer or trade back up to lift it. You can still receive and sell.',
-                                '⚠️  Spending paused — your balance is below what your {n} active offers unlock (−{limit}). Post an Offer or trade back up to lift it. You can still receive and sell.',
-                                { limit: Math.abs(balanceState.usableFloor ?? balanceState.floor) })}
-                        </Text>
+                        <Text style={{ fontSize: 12.5, color: colors.text.body, lineHeight: 17, marginTop: 8 }}>{knownFrozenPartNote(balanceState)}</Text>
                     )}
                 </Pressable>
             )}
 
-            {/* Working off a debt (#1597): what is left, and Pay the Commons (a pay-back code from an admin). */}
+            {/* Voucher budget button (V3) */}
+            {myVouching?.voucher && myVouching.budget && (
+                <View style={{ paddingHorizontal: 16, paddingTop: 10, paddingBottom: 10, backgroundColor: colors.surface.card, borderBottomWidth: 1, borderBottomColor: colors.border.default }}>
+                    <Pressable
+                        accessibilityRole="button"
+                        testID="ledger-budget-row"
+                        onPress={() => setShowBudgetModal(true)}
+                        style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', paddingVertical: 10, paddingHorizontal: 12, backgroundColor: colors.surface.subtle, borderRadius: 12 }}
+                    >
+                        {/* The budget to vouch from, never their own spending (credit bar amendment §7a, slice R3): its line says so. */}
+                        <MaterialCommunityIcons name="handshake-outline" size={18} color={colors.text.secondary} style={{ marginRight: 8 }} />
+                        <View style={{ flex: 1 }}>
+                            <Text style={{ fontSize: 14, fontWeight: '800', color: colors.text.heading }}>
+                                {myVouching.noLimit ? t(VOUCH_PRESET_WORDS.ledgerBudgetNoLimit) : ledgerBudget(myVouching.budget.left, myVouching.budget.level)}
+                            </Text>
+                            <Text testID="ledger-budget-line" style={{ fontSize: 12, lineHeight: 16, marginTop: 2, color: colors.text.secondary }}>
+                                {myVouching.noLimit ? t(VOUCH_PRESET_WORDS.ledgerBudgetLineNoLimit) : t(VOUCH_PRESET_WORDS.ledgerBudgetLine)}
+                            </Text>
+                        </View>
+                        <Text style={{ fontSize: 16, fontWeight: 'bold', color: colors.text.muted, marginLeft: 8 }}>›</Text>
+                    </Pressable>
+                </View>
+            )}
+
+            {/* Working off a debt (#1597): what is left, and Pay back now with their own code. Nothing about the Commons
+                otherwise: Pay the Commons is a row in the Wallet (slice R3). */}
             {beansMode !== undefined && !preview && <RepaymentCard />}
 
             {/* ── Tab bar ── */}
@@ -1195,11 +1440,7 @@ export default function LedgerScreen() {
 
     return (
         <View style={styles.root}>
-            <KeyboardAvoidingView
-                behavior={Platform.OS === 'ios' ? 'padding' : undefined}
-                keyboardVerticalOffset={88}
-                style={{ flex: 1 }}
-            >
+            <View style={{ flex: 1 }}>
 
             <PageTitle title={t('Ledger')} collapsed={pageTitle.collapsed} testID="page-title-ledger" />
 
@@ -1215,20 +1456,123 @@ export default function LedgerScreen() {
                 extraData={blocked}
                 keyExtractor={item => item.id}
                 renderItem={renderTxn}
+                // The send form (amount, memo) is in the list's header: the library's scroll view scrolls the field being typed in
+                // above the keyboard and pads the list itself. It replaced a KeyboardAvoidingView (iOS only) plus a hand-made
+                // keyboard-height padding that scrolled nothing.
+                renderScrollComponent={keyboardAwareList}
                 ListHeaderComponent={<View>{renderLedgerHeader()}{activeTab === 'trust' ? renderTrustTab() : renderActivityHeader()}</View>}
                 keyboardShouldPersistTaps="handled"
-                contentContainerStyle={{ padding: 16, paddingBottom: keyboardHeight > 0 ? keyboardHeight + 48 : 48 }}
+                contentContainerStyle={{ padding: 16, paddingBottom: 48 }}
                 showsVerticalScrollIndicator={false}
                 ListEmptyComponent={activeTab === 'financials' ? <Text style={{ textAlign: 'center', color: colors.text.muted, paddingTop: 32, fontSize: 14 }}>{t('No transactions yet.')}</Text> : null}
             />
 
-            </KeyboardAvoidingView>
+            </View>
             <BalanceInfoModal isOpen={showBalanceInfo} onClose={() => setShowBalanceInfo(false)} />
-            <CommonsInfoModal isOpen={showCommonsInfo} onClose={() => setShowCommonsInfo(false)} commonsBalance={balanceState.commons} />
+            <CommonsInfoModal isOpen={showCommonsInfo} onClose={() => setShowCommonsInfo(false)} commonsBalance={balanceState.commons_c} />
             <CirculationInfoModal isOpen={showCirculationInfo} onClose={() => setShowCirculationInfo(false)} />
             <TrustInfoModal isOpen={showTrustInfo} onClose={() => setShowTrustInfo(false)} initialTab={trustInfoTab} />
-            <SliderInfoModal isOpen={showSliderInfo} onClose={() => setShowSliderInfo(false)} />
+            <CreditSheet
+                visible={showCreditSheet}
+                answer={balanceState}
+                earning={{ qualifiedValue: balanceState.qualifiedValue_c, avgRating: balanceState.avgRating, reviewCount: balanceState.reviewCount }}
+                colors={colors}
+                set={set}
+                onClose={() => setShowCreditSheet(false)}
+                onGivers={creditSeen && identity && vouchAnchor ? () => { setShowCreditSheet(false); setActiveTab('trust'); } : undefined}
+                onGuide={(slug) => { setShowCreditSheet(false); router.push({ pathname: '/guide/[slug]', params: { slug } }); }}
+            />
             {preview && <LocalCommunitySheet feature="beans" visible={sheetOpen} onClose={() => setSheetOpen(false)} />}
+
+            {/* Voucher Budget Modal (V3) */}
+            {showBudgetModal && myVouching?.budget && (
+                <Modal
+                    visible={showBudgetModal}
+                    transparent
+                    animationType="fade"
+                    onRequestClose={() => setShowBudgetModal(false)}
+                >
+                    <Pressable
+                        style={{ flex: 1, backgroundColor: 'rgba(0,0,0,0.5)', justifyContent: 'center', alignItems: 'center', padding: 16 }}
+                        onPress={() => setShowBudgetModal(false)}
+                    >
+                        <Pressable
+                            style={{ width: '100%', maxWidth: 440, maxHeight: '85%', backgroundColor: colors.surface.card, borderRadius: 16, padding: 16, borderWidth: 1, borderColor: colors.border.default }}
+                            onPress={() => {}}
+                        >
+                            <View style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', marginBottom: 12 }}>
+                                <Text style={{ fontSize: 16, fontWeight: '800', color: colors.text.heading }}>
+                                    {t(VOUCH_PRESET_WORDS.budgetTitle)}
+                                </Text>
+                                <Pressable
+                                    accessibilityRole="button"
+                                    accessibilityLabel={t('Close')}
+                                    onPress={() => setShowBudgetModal(false)}
+                                    hitSlop={{ top: 12, bottom: 12, left: 12, right: 12 }}
+                                    style={{ minWidth: 44, minHeight: 44, alignItems: 'center', justifyContent: 'center' }}
+                                >
+                                    <Text style={{ fontSize: 16, color: colors.text.muted }}>✕</Text>
+                                </Pressable>
+                            </View>
+
+                            <ScrollView showsVerticalScrollIndicator={false}>
+                                <View style={{ padding: 12, borderRadius: 12, backgroundColor: colors.surface.subtle, borderWidth: 1, borderColor: colors.border.default, marginBottom: 12 }}>
+                                    <Text style={{ fontSize: 15, fontWeight: '800', color: colors.text.heading, marginBottom: 4 }}>
+                                        {/* An owner vouches with no limit (Marty, 9 Nov): no budget figure and no held line. */}
+                                        {myVouching.noLimit
+                                            ? t(VOUCH_PRESET_WORDS.noLimit)
+                                            : t('{left} of {total} left', { left: formatHundredths(myVouching.budget.left), total: formatHundredths(myVouching.budget.level) })}
+                                    </Text>
+                                    <Text style={{ fontSize: 12, color: colors.text.secondary, marginBottom: 2 }}>
+                                        {t('Vouched {amount} to {people} who joined', { amount: formatHundredths(myVouching.budget.vouched), people: tn(myVouching.budget.peopleVouched, '{n} person', '{n} people') })}
+                                    </Text>
+                                    {!myVouching.noLimit && (
+                                        <Text style={{ fontSize: 12, color: colors.text.secondary }}>
+                                            {t('Held {amount} on {invites} not used yet', { amount: formatHundredths(myVouching.budget.held), invites: tn(myVouching.budget.heldInvites, '{n} invite', '{n} invites') })}
+                                        </Text>
+                                    )}
+                                </View>
+
+                                <View style={{ marginBottom: 12 }}>
+                                    <Text style={{ fontSize: 14, fontWeight: '800', color: colors.text.heading, marginBottom: 8 }}>
+                                        {t('Budget history')}
+                                    </Text>
+                                    {!myVouching.history || myVouching.history.length === 0 ? (
+                                        <Text style={{ fontSize: 12, color: colors.text.muted, padding: 8 }}>{t('No budget history yet.')}</Text>
+                                    ) : (
+                                        myVouching.history.map((h, i) => (
+                                            <View key={i} style={{ padding: 10, borderRadius: 10, backgroundColor: colors.surface.subtle, borderWidth: 1, borderColor: colors.border.default, marginBottom: 6 }}>
+                                                <View style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'flex-start', gap: 8 }}>
+                                                    <Text style={{ flex: 1, fontSize: 13, fontWeight: '700', color: colors.text.heading }}>
+                                                        {formatHistoryLine(h)}
+                                                    </Text>
+                                                    <Text style={{ fontSize: 11, color: colors.text.muted, flexShrink: 0 }}>
+                                                        {h.at ? formatDate(new Date(h.at), 'day-month-year') : ''}
+                                                    </Text>
+                                                </View>
+                                            </View>
+                                        ))
+                                    )}
+                                </View>
+
+                                <View style={{ padding: 12, borderRadius: 12, backgroundColor: colors.surface.subtle, borderWidth: 1, borderColor: colors.border.default }}>
+                                    <Text style={{ fontSize: 14, fontWeight: '800', color: colors.text.heading, marginBottom: 4 }}>
+                                        {t('Ask for more')}
+                                    </Text>
+                                    {myVouching.ask && vouchAnchor && identity ? (
+                                        // The node's state: one tap, no words and no amount, once a week (slice C4).
+                                        <AskForMore anchorUrl={vouchAnchor} identity={identity} ask={myVouching.ask} onAsked={(ask) => setMyVouching((mv) => (mv ? { ...mv, ask } : mv))} testID="ledger-ask-for-more" />
+                                    ) : (
+                                        <Text style={{ fontSize: 12, color: colors.text.secondary, lineHeight: 18 }}>
+                                            {t('To get a bigger vouching budget, ask an owner of this community.')}
+                                        </Text>
+                                    )}
+                                </View>
+                            </ScrollView>
+                        </Pressable>
+                    </Pressable>
+                </Modal>
+            )}
         </View>
     );
 }

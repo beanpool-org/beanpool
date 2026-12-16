@@ -27,7 +27,9 @@ import {
     Alert,
 } from 'react-native';
 import { CameraView, useCameraPermissions, type BarcodeScanningResult } from 'expo-camera';
+import { StatusBar } from 'expo-status-bar';
 import { router, ErrorBoundary, useLocalSearchParams, useNavigation } from 'expo-router';
+import { leaveScreen } from '../utils/leave-screen';
 import { claimRouteFor, parseClaimLink } from '../utils/claim-link';
 import * as Haptics from 'expo-haptics';
 
@@ -38,7 +40,9 @@ import { palette } from '../constants/colors';
 import { encryptPairingPayload, t } from '@beanpool/core';
 import { getMnemonic } from '../utils/identity';
 import { requireDeviceUnlock } from '../utils/node-admin';
-import { isAppCommunity, pairingRequestUrls, readPairingCode, refusalJoin, transferTarget, type PairingQr, type TransferTarget } from '../utils/pair-device-target';
+import { isAppCommunity, pairingRequestUrls, provedAtScan, readPairingCode, refusalJoin, scanProofRefusal, transferTarget, type PairingQr, type TransferTarget } from '../utils/pair-device-target';
+import { proofAt } from '../utils/address-verify';
+import { communityRecordsReady } from '../utils/community-record';
 import { pairingAccountLabel, pairingPayload } from '../utils/pair-device-payload';
 import { getMemberProfile } from '../utils/db';
 import { getSavedNodes } from '../utils/nodes';
@@ -107,8 +111,7 @@ export default function PairDeviceScreen() {
 
     /** ✕ and Done: back where the member was, or the tabs when this screen is the only one (a cold start from the camera app). */
     function leave() {
-        if (router.canGoBack()) router.back();
-        else router.replace('/(tabs)');
+        leaveScreen(router, 'pair-device');
     }
 
     // A phone's copy of the account with no name: the sheet shows, and the account carries, the name its member record
@@ -385,6 +388,16 @@ export default function PairDeviceScreen() {
         // Read by a strict grammar (utils/pair-device-target.ts): any other spelling is refused here, nothing sent.
         const read = readPairingCode(data, source);
         if (read.kind !== 'pairing') {
+            // A node's Settings sign-in code: Manage this community from a computer's screen, where it is scanned again.
+            if (read.kind === 'settings-signin') {
+                isScanningLocked.current = true;
+                Haptics.notificationAsync(Haptics.NotificationFeedbackType.Warning).catch(() => {});
+                Alert.alert(t('A code to sign a computer in'), t('That code signs a computer in to your community\'s Settings. For owners, admins and moderators: open Settings → Manage this community from a computer (Moderate, for a moderator) and scan it there.'), [
+                    { text: t('Not now'), style: 'cancel', onPress: resumeScanning },
+                    { text: t('Open Manage from a computer'), onPress: () => router.replace('/settings-signin') },
+                ], { cancelable: false });
+                return;
+            }
             // A pairing code it refuses is said so, in one sentence, and the camera waits for OK. Any other QR: ignored.
             if (read.kind === 'unreadable') {
                 isScanningLocked.current = true;
@@ -400,9 +413,12 @@ export default function PairDeviceScreen() {
         // a server that skips the digits. Said at once, and nothing is sent.
         const anchor = await AsyncStorage.getItem('beanpool_anchor_url').catch(() => null);
         const saved = (await getSavedNodes().catch(() => [])).map((n) => n.url);
+        // Any address of one of the phone's communities (its signed list, kept in the record: addresses S5), proved again
+        // here when the community's key is known: one that answers as something else, or not at all, is sent nothing.
+        await communityRecordsReady();
+        const target = await provedAtScan(transferTarget(parsed.nodeUrl, anchor, saved), (address, peerId) => proofAt(address, peerId));
         // A newer code came while this one was being read: its sheet, not this one's.
         if (seq !== readSeqRef.current) return;
-        const target = transferTarget(parsed.nodeUrl, anchor, saved);
         setErrorMessage(target.kind === 'ok' ? null : targetRefusal(target));
         setScannedData({ ...parsed, target, source });
     }
@@ -416,15 +432,18 @@ export default function PairDeviceScreen() {
 
     function targetRefusal(target: Exclude<TransferTarget, { kind: 'ok' }>): string {
         if (target.kind === 'no-node') return t('Connect to your community first.');
+        // The scan's own proof (addresses S5): the address the code names is one of the community's, but it didn't answer
+        // as the community just now.
+        if (target.kind === 'replaced' || target.kind === 'not-answering') return scanProofRefusal(target);
         // The way through: the other device at this phone's own community. For global's code only, also this phone
         // joining global first (refusalJoin, the button below). Never "join {host}" for any other server: that join would
         // make the next scan of the same code send the account to it (the deciding review of #2025, B1). Never the
         // 12 words either: typed on whatever device showed the code, they would reach the same server.
         const global = refusalJoin(target) !== null;
         if (target.appHost) {
-            return global
-                ? t('This code is from {host}, a server your phone doesn\'t use: it uses {own}. Nothing was sent. Open BeanPool at {own} on the other device and scan the code there, or join the global community on this phone first, then scan again.', { host: target.scannedHost, own: target.appHost })
-                : t('This code is from {host}, a server your phone doesn\'t use: it uses {own}. Nothing was sent. Open BeanPool at {own} on the other device and scan the code there.', { host: target.scannedHost, own: target.appHost });
+            // The same words for global's code and any other (the design's QR words): the way through is Settings at the phone's own
+            // server, or moving the phone first. For global's code the "Join the global community" button below is that move.
+            return t("This code is for {codeHost}. Your phone uses {currentHost}. Open Settings at {currentHost} and scan again, or move your phone first.", { codeHost: target.scannedHost, currentHost: target.appHost });
         }
         return global
             ? t('This code is from {host}, a server your phone doesn\'t use. Nothing was sent. Join the global community on this phone first, then scan again.', { host: target.scannedHost })
@@ -625,7 +644,7 @@ export default function PairDeviceScreen() {
                                 <View style={styles.infoRow}>
                                     <Text style={styles.infoLabel}>{t('Target Host')}</Text>
                                     <Text style={styles.infoValue}>
-                                        {scannedData?.target?.kind === 'ok' ? scannedData.target.nodeUrl.replace(/^https:\/\//, '') : scannedData?.target?.kind === 'foreign' ? scannedData.target.scannedHost : ''}
+                                        {scannedData?.target?.kind === 'ok' ? scannedData.target.nodeUrl.replace(/^https:\/\//, '') : scannedData?.target && 'scannedHost' in scannedData.target ? scannedData.target.scannedHost : ''}
                                     </Text>
                                 </View>
                                 <View style={[styles.infoRow, { marginBottom: 0 }]}>
@@ -730,6 +749,8 @@ export default function PairDeviceScreen() {
 
     return (
         <View style={styles.container}>
+            {/* The camera's black under the status bar in every theme: light icons while it shows (the root layout's bar, by theme, is for the page; status-bar-every-screen.test.ts). */}
+            <StatusBar style="light" />
             <View style={styles.header}>
                 <Pressable
                     style={styles.closeBtn}

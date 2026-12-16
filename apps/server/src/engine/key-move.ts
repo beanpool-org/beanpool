@@ -82,9 +82,8 @@ export function moveMemberKeyRows(oldKey: string, newKey: string, at: string, op
     // its URL is made under the new key.
     move('member_photos', 'public_key');
 
-    // (b) members foreign keys (referrals & vouches)
+    // (b) members foreign keys (referrals)
     move('members', 'invited_by');
-    move('members', 'elder_vouched_by');
 
     // (c) accounts (ledger balance & epochs)
     move('accounts', 'public_key');
@@ -160,10 +159,34 @@ export function moveMemberKeyRows(oldKey: string, newKey: string, at: string, op
     // signed for the old key (engine/push-notices.ts: this server's own, never copied)
     db.prepare('DELETE FROM push_tokens WHERE public_key = ?').run(oldKey);
     db.prepare('DELETE FROM push_notices WHERE recipient = ?').run(oldKey);
+    // Its browsers too (engine/web-push-subscriptions.ts, this server's own): the new key's web app subscribes again.
+    db.prepare('DELETE FROM web_push_subscriptions WHERE public_key = ?').run(oldKey);
 
     // (o) member_preferences
     move('member_preferences', 'public_key');
     move('chat_mutes', 'member_pubkey');
+    // Their asks that an admin invite someone (engine/invite-asks.ts), still theirs to read and take back.
+    move('invite_asks', 'asker_pubkey');
+    // Their suggestions of Local knowledge, still theirs to read and take back, who answered one, and their "This helped"
+    // taps (engine/knowledge-drafts.ts).
+    move('knowledge_drafts', 'member_pubkey');
+    move('knowledge_drafts', 'answered_by');
+    move('knowledge_helped', 'member_pubkey');
+    // Their forum topics and posts, their told stamp and their proof secret (engine/forum.ts, engine/forum-ask-posts.ts): still
+    // theirs to edit and remove, and each public post's proof follows them to the new key.
+    move('forum_topics', 'writer_pubkey');
+    move('forum_posts', 'writer_pubkey');
+    move('forum_members', 'member_pubkey');
+    // What they showed beside their name on a public forum (engine/membership-note.ts, slice F10) is NOT moved: their
+    // community's note was for the old key, so the new key shows no community until their app brings a note for it. The main
+    // server deletes it with its tombstone; a standby's copy carries that delete, and a row it still holds names a key no
+    // writer has, so it draws nothing meanwhile.
+    if (!keepStamps) deletePlainRows('forum_labels', 'member_pubkey = ?', oldKey);
+    // A first topic of theirs waiting for a moderator's look (engine/forum-first-look.ts): still theirs to withdraw, and OK
+    // makes the topic in the key they hold then.
+    move('forum_waiting', 'writer_pubkey');
+    // The topics they follow or muted (engine/forum-notices.ts): still theirs, unread dots and all.
+    move('forum_follows', 'member_pubkey');
     // Their tools' private copies (engine/tool-state.ts): the new phone gets them back from here.
     move('member_tool_state', 'public_key');
     // Their shop (engine/shops.ts): the same front window, under the new key. Keyed by its own id, so its listings and its
@@ -193,6 +216,13 @@ export function moveMemberKeyRows(oldKey: string, newKey: string, at: string, op
     move('groups', 'circle_starter');
     move('group_members', 'member_pubkey');
     move('group_members', 'invited_by');
+    // A declined invitation (engine/group-invitations.ts): the person who declined, and the member who made the invitation,
+    // whose "Declined" line it is.
+    move('group_invite_declines', 'invitee_pubkey');
+    move('group_invite_declines', 'invited_by');
+    // A guest from another community (engine/group-guests.ts): the convenor who invited them. A guest's own key is no member
+    // here, so a re-key never moves it.
+    move('group_guests', 'invited_by');
     // A group chat's wraps for the old key stay (DESIGN-group-history-after-rekey-fable.md §3, Marty's pick 3 of 13 Oct):
     // only the old key's seed opens them, so the member's phone can bring the history back with their old 12 words
     // (GET …/keys/former). The old key has no group_members row now, so it is never listed or topped up; the member
@@ -233,6 +263,20 @@ export function moveMemberKeyRows(oldKey: string, newKey: string, at: string, op
     move('deferred_wage_claims', 'keeper_pubkey');
     move('deferred_wage_claims', 'enterprise_pubkey');
 
+    // (s2) standing_deals (engine/standing-deals.ts): a standing deal carries on under the new key (DESIGN-standing-deals-fable
+    // §1.5). Its authorisation stays as it was signed (auth_signer, and the payee its text names): the node reads a key that
+    // was re-keyed to the one on the row as the same member (standing-deals.ts sameMember).
+    move('standing_deals', 'payer_pubkey');
+    move('standing_deals', 'payee_pubkey');
+    move('standing_deals', 'stopped_by');
+    // A period lowered, an ask and its answer (DESIGN-getting-paid-fable.md §5): who made and who answered each.
+    move('standing_period_changes', 'asked_by');
+    move('standing_period_changes', 'answered_by');
+    // (s3) bills (engine/bills.ts): a bill waits on, or is owed to, the person, whichever key they hold.
+    move('bills', 'biller_pubkey');
+    move('bills', 'sent_by');
+    move('bills', 'payer_pubkey');
+
     // (t) settlements
     move('settlements', 'buyer_pubkey');
     move('settlements', 'seller_pubkey');
@@ -271,6 +315,19 @@ export function moveMemberKeyRows(oldKey: string, newKey: string, at: string, op
     // admin could pause the member again at once from the new one, and the member's report of the case would name nobody.
     rewrite('decisions', "params = json_set(params, '$.pausedBy', ?)",
         "effect = 'remove_member' AND (CASE WHEN json_valid(params) THEN json_extract(params, '$.pausedBy') END) = ?");
+    // A branch's vote (decisions-engine pauseBranch) names its accounts in its params, its subject null: each on its list
+    // (`branch[].pubkey`, and the admin who took a reply down, `replyHiddenBy`), its root, the established accounts left off
+    // and those lifted out of it. Left on the old key, a re-keyed account drops off the list mid-vote or mid-grace: its new
+    // key stays paused with no vote to end it, and on Yes it is never removed while the record says every account was.
+    for (const r of db.prepare(`
+        SELECT id, params, updated_at AS u FROM decisions
+        WHERE subject IS NULL AND effect = 'remove_member' AND json_valid(params) AND instr(params, ?) > 0
+    `).all(oldKey) as { id: string; params: string; u: string | null }[]) {
+        const params = JSON.parse(r.params);
+        if (!moveBranchKeys(params, oldKey, newKey)) continue;
+        db.prepare('UPDATE decisions SET params = ? WHERE id = ?').run(JSON.stringify(params), r.id);
+        if (keepStamps && hasStamp('decisions')) db.prepare('UPDATE decisions SET updated_at = ? WHERE id = ? AND updated_at IS NOT ?').run(r.u, r.id, r.u);
+    }
     move('decisions', 'subject', "touches = 'member' OR touches = 'pool' OR touches = 'scope'");
     move('decision_votes', 'voter_pubkey');
     move('decision_electors', 'member_pubkey');
@@ -321,11 +378,85 @@ export function moveMemberKeyRows(oldKey: string, newKey: string, at: string, op
     move('money_requests', 'payer_pubkey');
     move('known_floor_log', 'actor_pubkey');
     move('known_floor_log', 'member_pubkey');
+    // Who looked at whose credit (engine/credit-looks.ts): both keys, so the owners and admins still read a re-keyed member's
+    // looks, and the looks they took. The new key of a re-key is no member before it, so no line already names it.
+    move('credit_look_log', 'actor_pubkey');
+    move('credit_look_log', 'subject_pubkey');
+    // A member's badge (engine/badges.ts) and the badges an owner or admin gave: recognition follows the person.
+    move('member_badges', 'member_pubkey');
+    move('member_badges', 'set_by');
+    // A hide or merge of a typed tag an owner or admin set (engine/free-tags.ts): the rule stays theirs.
+    move('free_tag_rules', 'set_by');
+    // A retired empty duplicate stays retired under its new key, and the owner who retired one is named by theirs.
+    move('retired_accounts', 'member_pubkey');
+    move('retired_accounts', 'retired_by');
+    // A voucher's budget, the lines that wrote it, and the credit line each vouch or gift gave, beside invited_by (engine/vouchers.ts):
+    // the budget and the room follow the person.
+    move('vouchers', 'member_pubkey');
+    move('vouchers', 'made_by');
+    move('vouchers', 'stopped_by');
+    move('voucher_allocations', 'member_pubkey');
+    move('voucher_allocations', 'actor');
+    move('room_gifts', 'from_pubkey');
+    move('room_gifts', 'to_pubkey');
+    move('room_gifts', 'root_pubkey');
     move('community_settings_log', 'actor_pubkey');
     // The old key's locked copy of its names-list record (engine/names-list.ts): sealed to the old key, so the new one
     // can't open it; it goes, never moves. On the main server with a tombstone; a standby drops it here as well.
     if (keepStamps) db.prepare('DELETE FROM names_copies WHERE owner_pubkey = ?').run(oldKey);
     else deletePlainRows('names_copies', 'owner_pubkey = ?', oldKey);
+    // The old key's locked contacts list (engine/contact-copies.ts): locked under the old key, so the new one can't open it,
+    // and only the old 12 words can. Kept a year beside the new key instead (contact_copies_former; contacts design §6.2,
+    // slice C6), at most one: the old key's current copy, or else the former one it held, moved with its year as it was.
+    // On the main server the old key's rows go with tombstones and the kept one is written under the new key, stamped, so
+    // a standby's copy brings it; a standby drops the old key's rows here and writes none of its own.
+    moveContactCopies(oldKey, newKey, at, keepStamps);
+}
+
+/** How long a re-keyed member's old contacts list is kept (engine/contact-copies.ts CONTACT_FORMER_KEEP_MS): a year. */
+const CONTACT_FORMER_KEEP_MS = 365 * 24 * 60 * 60 * 1000;
+
+/** The contacts copies of a re-key (see {@link moveMemberKeyRows}, at its end). */
+function moveContactCopies(oldKey: string, newKey: string, at: string, keepStamps: boolean): void {
+    if (keepStamps) {
+        db.prepare('DELETE FROM contact_copies WHERE owner_pubkey = ?').run(oldKey);
+        db.prepare('DELETE FROM contact_copies_former WHERE owner_pubkey = ?').run(oldKey);
+        return;
+    }
+    type Copy = { seq: number; padded_size: number; saved_at: string; nonce: string; sealed: string; digest: string; header: string; signature: string };
+    const current = db.prepare('SELECT seq, padded_size, saved_at, nonce, sealed, digest, header, signature FROM contact_copies WHERE owner_pubkey = ?').get(oldKey) as Copy | undefined;
+    const former = db.prepare(`SELECT former_pubkey, seq, padded_size, saved_at, nonce, sealed, digest, header, signature, kept_until
+                               FROM contact_copies_former WHERE owner_pubkey = ?`).get(oldKey) as (Copy & { former_pubkey: string; kept_until: string }) | undefined;
+    const from = Number.isFinite(Date.parse(at)) ? Date.parse(at) : Date.now();
+    const kept = current ? { ...current, former_pubkey: oldKey, kept_until: new Date(from + CONTACT_FORMER_KEEP_MS).toISOString() } : former;
+    deletePlainRows('contact_copies', 'owner_pubkey = ?', oldKey);
+    deletePlainRows('contact_copies_former', 'owner_pubkey = ?', oldKey);
+    if (!kept) return;
+    db.prepare(`INSERT INTO contact_copies_former (owner_pubkey, former_pubkey, seq, padded_size, saved_at, nonce, sealed, digest, header, signature, kept_until)
+                VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`)
+        .run(newKey, kept.former_pubkey, kept.seq, kept.padded_size, kept.saved_at, kept.nonce, kept.sealed, kept.digest, kept.header, kept.signature, kept.kept_until);
+}
+
+/**
+ * A branch vote's params (decisions-engine pauseBranch) with the old key moved to the new wherever they name it: an entry on
+ * its list (`branch`, its `pubkey` and `replyHiddenBy`), its `root`, an established account left off (`established`), one
+ * lifted out of it (`lifted`). Changes `params` in place; returns whether anything moved.
+ */
+function moveBranchKeys(params: unknown, oldKey: string, newKey: string): boolean {
+    if (!params || typeof params !== 'object') return false;
+    const p = params as Record<string, unknown>;
+    let moved = false;
+    const swap = (e: unknown, field: string): void => {
+        if (!e || typeof e !== 'object' || (e as Record<string, unknown>)[field] !== oldKey) return;
+        (e as Record<string, unknown>)[field] = newKey;
+        moved = true;
+    };
+    for (const list of ['branch', 'established', 'lifted']) {
+        if (Array.isArray(p[list])) for (const e of p[list] as unknown[]) swap(e, 'pubkey');
+    }
+    if (Array.isArray(p.branch)) for (const e of p.branch as unknown[]) swap(e, 'replyHiddenBy');
+    swap(p.root, 'pubkey');
+    return moved;
 }
 
 // ── on a standby ─────────────────────────────────────────────────────────────────────────────────────────────────

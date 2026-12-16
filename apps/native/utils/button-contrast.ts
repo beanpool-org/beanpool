@@ -1,21 +1,28 @@
 /**
  * Static check: every piece of words that a phone screen draws on a background THE SAME SCREEN sets reaches WCAG 4.5:1
- * (3:1 for 24px words, or 18.66px and bold) in the light AND the dark colour set.
+ * (3:1 for 24px words, or 18.66px and bold) in every colour set of the library (core's BRAND_SETS: light, Classic dark and
+ * Dark, `night`; constants/colors.ts COLOUR_SETS).
  *
  * Why: Save Profile was white on white in dark for two weeks after the colour library moved (settings.tsx: background
  * `colors.text.heading` with words `colors.text.inverse`, both #ffffff in darkColors). text-ink-contrast.test.ts holds the
  * grey inks to the standard grounds, and the web has pwa_dark_classes; nothing read a button's own fill against its own
  * label. This does, without a device: it parses app/, components/ and tools/ with the TypeScript compiler, and for every JSX
  * element whose style sets a `color` (a <Text>) it finds the nearest enclosing element that sets a `backgroundColor`
- * (or the element's own), resolves both through lightColors and darkColors, and measures them with core's contrastRatio.
+ * (or the element's own), resolves both through each set's tree, and measures them with core's contrastRatio.
  *
  * What it reads, per theme:
  *   - style={styles.x}, arrays (later entries win), object literals, `cond && style`, `cond ? a : b`, spreads, StyleSheet.flatten,
  *     a Pressable's `({ pressed }) => [...]`, and a StyleSheet.create table found through `styles`, `useStyles(...)`,
  *     `useStyles(makeStyles)`, `useMemo(() => makeStyles(...))` or `makeStyles(...)`, also when several tables are
- *     destructured from one call (`const { styles, profileStyles } = useMemo(() => makeStyles(...))`: each name finds its own).
+ *     destructured from one call (`const { styles, profileStyles } = useMemo(() => makeStyles(...))`: each name finds its own),
+ *     or a table imported by name from one of FOLLOWED_MODULES (`import { marketTileStyles as tiles }`, then `tiles.photo`).
+ *   - the Market's style box (components/market-card-shell.ts, FOLLOWED_MODULES): `shell.x` from its StyleSheet table; its chips,
+ *     `<CardChip role="offer" />` or `role={a ? 'offer' : 'need'}`, as a ground and its words, one pair per role the prop can be;
+ *     its tones as colours, `shell.tones.event.bg` or `const tone = shell.tones.event` then `tone.fg`, each from `chipTones(colors)`
+ *     in the theme being measured; and `cardType(...)` spread into a style, which sets a size and a weight and never a colour.
  *   - colours as `colors.a.b` (also `c.a.b`), `palette.x`, hex/rgb/rgba strings, and a local `const X = '#...'`.
- *   - `theme === 'dark'`, `dark`, `isDark` and their negations are folded for the theme being measured.
+ *   - `theme === 'dark'`, `dark`, `isDark` and their negations are folded for the theme being measured, by the set's scheme
+ *     (a screen's `theme` is the scheme: in Dark, `night`, it is 'dark').
  *   - any other condition is a switch: the background and the words are measured under the SAME setting of it, so
  *     `active && bg` beside `active && ink` is never crossed with `!active`. A pair that exists only while the control is
  *     `disabled` is not measured (WCAG exempts inactive controls): a `disabled` prop on the words' element or any element
@@ -37,14 +44,23 @@
  */
 import * as ts from 'typescript';
 import { readFileSync, readdirSync } from 'node:fs';
-import { join, relative, sep } from 'node:path';
-import { blendOver, contrastRatio } from '@beanpool/core';
-import { darkColors, lightColors, palette } from '../constants/colors';
+import { join, posix, relative, sep } from 'node:path';
+import { BRAND_SETS, blendOver, brandScheme, contrastRatio, type BrandSet } from '@beanpool/core';
+// Static colours: the scanner models a screen's module-level `colors` import as the light set and resolves `lightColors.x` / `darkColors.x` as written; every set it measures comes from COLOUR_SETS. Node only, never drawn.
+import { COLOUR_SETS, darkColors, lightColors, palette } from '../constants/colors';
 import { BUTTON_CONTRAST_EXCEPTIONS, type ContrastException } from './button-contrast-exceptions';
 
-export type Theme = 'light' | 'dark';
-const THEMES: readonly Theme[] = ['light', 'dark'];
-const TREES = { light: lightColors, dark: darkColors } as const;
+/** A colour set the scan measures in (core's BRAND_SETS); its scheme answers the screens' light/dark tests. */
+export type Theme = BrandSet;
+/** The whole-tree check (scanTree) measures every set of the library. */
+export const ALL_SETS: readonly Theme[] = BRAND_SETS;
+/**
+ * Classic's two sets, the ones the scanner's canaries (utils/__tests__/button-contrast.test.ts, through scanSource) were
+ * written for; a canary that measures Dark too passes `sets`. Also the two sets the coverage counts (unread styles) add up,
+ * so a third set does not move the ceilings in e2e/button-contrast.check.ts: Dark reads the same source the same way.
+ */
+export const CLASSIC_SETS: readonly Theme[] = ['light', 'dark'];
+const TREES = COLOUR_SETS;
 
 /** Names a screen binds the colour set to (`const { colors } = useTheme()`, `colors: c`). */
 const COLOUR_ROOTS = new Set(['colors', 'c']);
@@ -60,8 +76,11 @@ const MAX_DEPTH = 14;
 // ── Values ───────────────────────────────────────────────────────────────────────────────────────────────────────
 
 interface Rgba { r: number; g: number; b: number; a: number }
-/** A colour a screen asked for: what it resolved to in this theme, how it was written, and on which line. */
-interface Paint { rgba: Rgba; expr: string; line: number }
+/**
+ * A colour a screen asked for: what it resolved to in this theme, how it was written, and on which line; `in`, the file it was
+ * written in when that is not the screen's own (a table followed into the style box, see importedDecl).
+ */
+interface Paint { rgba: Rgba; expr: string; line: number; in?: string }
 interface Unresolved { unresolved: string }
 type Colour = Paint | Unresolved;
 /** The settings of the unknown conditions this style assumes: `active` -> true. */
@@ -114,8 +133,10 @@ interface Ctx {
     unreadTables: Set<string>;
 }
 
-const lineOf = (n: ts.Node, sf: ts.SourceFile) => sf.getLineAndCharacterOfPosition(n.getStart(sf)).line + 1;
-const textOf = (n: ts.Node, sf: ts.SourceFile) => n.getText(sf).replace(/\s+/g, ' ');
+/** The file a node was parsed from: the screen's, or a module a table was followed into. */
+const fileOf = (n: ts.Node, sf: ts.SourceFile) => n.getSourceFile() ?? sf;
+const lineOf = (n: ts.Node, sf: ts.SourceFile) => { const own = fileOf(n, sf); return own.getLineAndCharacterOfPosition(n.getStart(own)).line + 1; };
+const textOf = (n: ts.Node, sf: ts.SourceFile) => n.getText(fileOf(n, sf)).replace(/\s+/g, ' ');
 
 function unwrap(e: ts.Expression): ts.Expression {
     while (
@@ -178,14 +199,20 @@ function findCreate(n: ts.Node, hops = 0, want?: string): ts.ObjectLiteralExpres
     let found: ts.ObjectLiteralExpression | undefined;
     /** The table behind a local name: its function (or what it is initialised with), one hop further. */
     const follow = (name: string, at: ts.Node, functionsOnly: boolean) => {
-        const decl = hops < 3 ? findDecl(name, at) : undefined;
+        const decl = hops < 3 ? (findDecl(name, at) ?? importedDecl(name, at)) : undefined;
         return decl && decl !== n && (!functionsOnly || ts.isFunctionLike(decl)) ? findCreate(decl, hops + 1, want) : undefined;
     };
     const visit = (x: ts.Node) => {
         if (found) return;
         if (isStyleSheetCreate(x)) {
-            const arg = x.arguments[0];
-            if (!want && arg && ts.isObjectLiteralExpression(unwrap(arg))) found = unwrap(arg) as ts.ObjectLiteralExpression;
+            const arg = x.arguments[0] ? unwrap(x.arguments[0]) : undefined;
+            if (!want && arg && ts.isObjectLiteralExpression(arg)) found = arg;
+            // StyleSheet.create(spec(colors)): the plain object the spec function returns (the names list's
+            // utils/names-list-style.ts, one of FOLLOWED_MODULES), read with the colours it is handed.
+            else if (!want && arg && ts.isCallExpression(arg) && ts.isIdentifier(arg.expression) && hops < 3) {
+                const decl = findDecl(arg.expression.text, arg) ?? importedDecl(arg.expression.text, arg);
+                if (decl && ts.isFunctionLike(decl)) found = returnedObject(decl);
+            }
             return;
         }
         if (want) {
@@ -203,6 +230,77 @@ function findCreate(n: ts.Node, hops = 0, want?: string): ts.ObjectLiteralExpres
     };
     visit(n);
     return found;
+}
+
+/**
+ * A style table built in another file of the app: the Market's style box (components/market-card-shell.ts, `useCardShell()`)
+ * is one module every card reads, so a card's `shell.card` is followed there instead of going dark. Only a name imported from
+ * a relative path to one of FOLLOWED_MODULES is followed, to the function or const that file declares at its top level under
+ * that name; anything else is still a table nobody could find. scanTree reads the files from the tree; scanSource from the
+ * `modules` it is given.
+ *
+ * Why a list and not every import (style box P2, 5 Nov 2026): following every relative import reads 14 more files and finds
+ * two pairs under the bar in tools/ui.tsx that are not this change's to fix; that widening is its own change.
+ * The forum's (components/forum/forum-style.ts, slice F3) is one table every forum screen reads through `useForumStyles()`, the
+ * spec beside it, as the names list's. Home's Market tiles (components/home/market-tile-styles.ts, slice S8) are one static
+ * StyleSheet.create table in a file of its own (so the 320dp layout check reads it without the screen), imported by name.
+ */
+const FOLLOWED_MODULES = new Set([
+    'components/market-card-shell', 'utils/names-list-style', 'components/forum/forum-style', 'utils/dm-key-change', 'components/home/market-tile-styles',
+]);
+
+/** The object literal a style-spec function returns: `(c) => ({ ... })`, or the first top-level `return { ... }` of its body. */
+function returnedObject(fn: ts.SignatureDeclaration): ts.ObjectLiteralExpression | undefined {
+    const body = (fn as ts.FunctionLikeDeclaration).body;
+    if (!body) return undefined;
+    if (!ts.isBlock(body)) {
+        const e = unwrap(body);
+        return ts.isObjectLiteralExpression(e) ? e : undefined;
+    }
+    for (const st of body.statements) {
+        if (ts.isReturnStatement(st) && st.expression) {
+            const e = unwrap(st.expression);
+            return ts.isObjectLiteralExpression(e) ? e : undefined;
+        }
+    }
+    return undefined;
+}
+let readModule: (rel: string) => string | null = () => null;
+const parsedModules = new Map<string, ts.SourceFile | null>();
+
+function loadModule(target: string): ts.SourceFile | null {
+    if (parsedModules.has(target)) return parsedModules.get(target) ?? null;
+    let sf: ts.SourceFile | null = null;
+    for (const ext of ['.ts', '.tsx']) {
+        const text = readModule(target + ext);
+        if (text != null) { sf = ts.createSourceFile(target + ext, text, ts.ScriptTarget.Latest, true, ts.ScriptKind.TSX); break; }
+    }
+    parsedModules.set(target, sf);
+    return sf;
+}
+
+function importedDecl(name: string, at: ts.Node): ts.Node | undefined {
+    const sf = at.getSourceFile();
+    for (const st of sf.statements) {
+        if (!ts.isImportDeclaration(st) || !ts.isStringLiteral(st.moduleSpecifier) || st.importClause?.isTypeOnly) continue;
+        const bindings = st.importClause?.namedBindings;
+        const spec = st.moduleSpecifier.text;
+        if (!spec.startsWith('.') || !bindings || !ts.isNamedImports(bindings)) continue;
+        const el = bindings.elements.find((e) => e.name.text === name && !e.isTypeOnly);
+        if (!el) continue;
+        const target = posix.normalize(posix.join(posix.dirname(sf.fileName), spec));
+        if (!FOLLOWED_MODULES.has(target)) return undefined;
+        const mod = loadModule(target);
+        const exported = (el.propertyName ?? el.name).text;
+        for (const s of mod?.statements ?? []) {
+            if (ts.isFunctionDeclaration(s) && s.name?.text === exported) return s;
+            if (ts.isVariableStatement(s)) {
+                for (const d of s.declarationList.declarations) if (ts.isIdentifier(d.name) && d.name.text === exported && d.initializer) return d.initializer;
+            }
+        }
+        return undefined;
+    }
+    return undefined;
 }
 
 function bindingNames(name: ts.BindingName, out = new Set<string>()): Set<string> {
@@ -261,8 +359,8 @@ function condCases(e0: ts.Expression, ctx: Ctx): Case[] {
     if (e.kind === ts.SyntaxKind.TrueKeyword) return constant(true);
     if (e.kind === ts.SyntaxKind.FalseKeyword) return constant(false);
     if (ts.isIdentifier(e)) {
-        if (e.text === 'dark' || e.text === 'isDark') return constant(ctx.theme === 'dark');
-        if (e.text === 'isLight') return constant(ctx.theme === 'light');
+        if (e.text === 'dark' || e.text === 'isDark') return constant(brandScheme(ctx.theme) === 'dark');
+        if (e.text === 'isLight') return constant(brandScheme(ctx.theme) === 'light');
     }
     if (ts.isPrefixUnaryExpression(e) && e.operator === ts.SyntaxKind.ExclamationToken) {
         return condCases(e.operand, ctx).map((c) => ({ cond: c.cond, value: !c.value }));
@@ -275,7 +373,7 @@ function condCases(e0: ts.Expression, ctx: Ctx): Case[] {
             const [l, r] = [unwrap(e.left), unwrap(e.right)];
             const themeSide = ts.isIdentifier(l) && l.text === 'theme' ? r : ts.isIdentifier(r) && r.text === 'theme' ? l : undefined;
             if (themeSide && ts.isStringLiteralLike(themeSide) && (themeSide.text === 'dark' || themeSide.text === 'light')) {
-                return constant((ctx.theme === themeSide.text) === eq);
+                return constant((brandScheme(ctx.theme) === themeSide.text) === eq);
             }
         }
         if (op === ts.SyntaxKind.AmpersandAmpersandToken || op === ts.SyntaxKind.BarBarToken) {
@@ -355,13 +453,26 @@ function lookup(tree: unknown, path: string[]): unknown {
     return path.reduce<unknown>((n, k) => (n && typeof n === 'object' ? (n as Record<string, unknown>)[k] : undefined), tree);
 }
 
+/** A colour as written at `at` (its own file and line, the module's when the screen followed a table into it). */
+function paintOf(raw: string, expr: string, at: ts.Node, ctx: Ctx): Colour {
+    const rgba = parseColour(raw);
+    const own = fileOf(at, ctx.sf);
+    return rgba ? { rgba, expr, line: lineOf(at, ctx.sf), ...(own !== ctx.sf ? { in: own.fileName } : {}) } : { unresolved: expr };
+}
+
+/** `colors.a.b`, `palette.x`, `lightColors.x` or `darkColors.x` looked up in the theme being measured; undefined for any other root. */
+function treeColour(root: string, path: string[], at: ts.Node, expr: string, ctx: Ctx): Colour | undefined {
+    const tree = COLOUR_ROOTS.has(root) ? (isBoundAround(root, at) ? TREES[ctx.theme] : lightColors) : root === 'palette' ? palette
+        : root === 'lightColors' ? lightColors : root === 'darkColors' ? darkColors : undefined;
+    if (!tree) return undefined;
+    const hit = lookup(tree, path);
+    return typeof hit === 'string' ? paintOf(hit, expr, at, ctx) : { unresolved: expr };
+}
+
 function colourLeaf(e: ts.Expression, ctx: Ctx, depth: number): Colour | null {
     const expr = textOf(e, ctx.sf);
     const line = lineOf(e, ctx.sf);
-    const make = (raw: string): Colour => {
-        const rgba = parseColour(raw);
-        return rgba ? { rgba, expr, line } : { unresolved: expr };
-    };
+    const make = (raw: string): Colour => paintOf(raw, expr, e, ctx);
     if (ts.isStringLiteralLike(e)) return make(e.text);
     if (ts.isIdentifier(e) && e.text === 'undefined') return null;
     if (e.kind === ts.SyntaxKind.NullKeyword) return null;
@@ -378,12 +489,11 @@ function colourLeaf(e: ts.Expression, ctx: Ctx, depth: number): Colour | null {
     }
     const p = pathOf(e);
     if (p && p.path.length > 0) {
-        const tree = COLOUR_ROOTS.has(p.root) ? (isBoundAround(p.root, e) ? TREES[ctx.theme] : lightColors) : p.root === 'palette' ? palette
-            : p.root === 'lightColors' ? lightColors : p.root === 'darkColors' ? darkColors : undefined;
-        if (tree) {
-            const hit = lookup(tree, p.path);
-            return typeof hit === 'string' ? make(hit) : { unresolved: expr };
-        }
+        const direct = treeColour(p.root, p.path, e, expr, ctx);
+        if (direct) return direct;
+        // `shell.tones.event.bg`, or `tone.bg` after `const tone = shell.tones.event`: a colour the style box builds.
+        const boxed = boxColour(p.root, p.path, e, ctx, depth);
+        if (boxed) return boxed;
     }
     return { unresolved: expr };
 }
@@ -406,6 +516,103 @@ function colourOptions(e0: ts.Expression, ctx: Ctx, depth = 0): Option<Colour | 
 function withMerge<T>(o: Option<T>, cond: Cond): Option<T>[] {
     const merged = mergeCond(o.cond, cond);
     return merged ? [{ cond: merged, v: o.v }] : [];
+}
+
+// ── The style box's values (not tables): its chip tones ───────────────────────────────────────────────────────────
+
+/**
+ * Where a path through a value built in a followed module leaves what can be read statically: `expr` is the expression the
+ * path reached, `rest` what is still to be looked up in it (`colors.market.offer` with `['bg']` left is `colors.market.offer.bg`).
+ */
+interface Member { expr: ts.Expression; rest: string[] }
+
+/**
+ * Follows `path` through the value a node evaluates to: a function's returned expression, a hook's function (`useStyles(fn)`,
+ * `useMemo(() => ...)`), an object literal's property (a later spread or property wins, as in the object), a local or imported
+ * name, until it reaches a colour expression. `makeCardShell(colors)` -> `{ ...styles, tones: chipTones(colors) }` -> `tones` ->
+ * `chipTones` -> `{ offer: colors.market.offer, ... }` -> `offer` -> `colors.market.offer` with `bg` left over. Undefined when
+ * any step is a shape it cannot follow (a computed key, a prop, a call it has no function for).
+ */
+function memberOf(n: ts.Node, path: string[], hops = 0): Member | undefined {
+    // useCardShell -> useStyles(fn) -> fn -> makeCardShell -> { tones } -> chipTones -> { role } -> { bg } is nine steps today.
+    if (hops > 16) return undefined;
+    const e = ts.isExpression(n) ? unwrap(n) : n;
+    if (ts.isFunctionDeclaration(e) || ts.isArrowFunction(e) || ts.isFunctionExpression(e)) {
+        const ret = returnedExpression(e);
+        return ret ? memberOf(ret, path, hops + 1) : undefined;
+    }
+    if (ts.isObjectLiteralExpression(e)) {
+        if (path.length === 0) return undefined;
+        for (const p of [...e.properties].reverse()) {
+            if (ts.isSpreadAssignment(p)) {
+                const hit = memberOf(p.expression, path, hops + 1);
+                if (hit) return hit;
+                continue;
+            }
+            if (propName(p) !== path[0]) continue;
+            const init = ts.isPropertyAssignment(p) ? p.initializer : ts.isShorthandPropertyAssignment(p) ? p.name : undefined;
+            return init ? memberOf(init, path.slice(1), hops + 1) : undefined;
+        }
+        return undefined;
+    }
+    if (ts.isCallExpression(e)) {
+        const fns: ts.Node[] = [];
+        if (ts.isIdentifier(e.expression)) fns.push(findDecl(e.expression.text, e) ?? importedDecl(e.expression.text, e) ?? e);
+        for (const arg of e.arguments) fns.push(ts.isIdentifier(arg) ? (findDecl(arg.text, arg) ?? importedDecl(arg.text, arg) ?? arg) : arg);
+        for (const fn of fns) {
+            if (fn === e || !(ts.isFunctionDeclaration(fn) || ts.isArrowFunction(fn) || ts.isFunctionExpression(fn))) continue;
+            const hit = memberOf(fn, path, hops + 1);
+            if (hit) return hit;
+        }
+        return undefined;
+    }
+    if (ts.isIdentifier(e)) {
+        const decl = findDecl(e.text, e) ?? importedDecl(e.text, e);
+        return decl && decl !== n ? memberOf(decl, path, hops + 1) : undefined;
+    }
+    if (!ts.isExpression(e)) return undefined;
+    if (pathOf(e)) return { expr: e, rest: path };
+    return path.length === 0 ? { expr: e, rest: [] } : undefined;
+}
+
+/** The colour a `Member` is: the expression itself, or its path with what was left over added (named as `colors.market.offer.bg`). */
+function colourAt(m: Member | undefined, ctx: Ctx, depth: number): Colour | null {
+    if (!m) return null;
+    if (m.rest.length === 0) return colourLeaf(m.expr, ctx, depth + 1);
+    const p = pathOf(m.expr);
+    if (!p) return null;
+    return treeColour(p.root, [...p.path, ...m.rest], m.expr, [textOf(m.expr, ctx.sf), ...m.rest].join('.'), ctx) ?? null;
+}
+
+/** Is `name` a function of a followed module, imported into the file `at` is in (`useCardShell`, `makeCardShell`)? */
+const isFollowedFunction = (name: string, at: ts.Node) => {
+    const fn = importedDecl(name, at);
+    return !!fn && ts.isFunctionDeclaration(fn);
+};
+
+/**
+ * A colour the style box builds, read through the value a screen holds it in: `shell.tones.event.bg` where
+ * `const shell = useCardShell()`, or `tone.bg` where `const tone = shell.tones.event` (a few aliases deep). Only a name that
+ * leads to a call of a followed module's function is read; any other `x.y` is still unresolved. Null when it is not one.
+ */
+function boxColour(root: string, path: string[], at: ts.Node, ctx: Ctx, depth: number): Colour | null {
+    let name = root;
+    let tail = path;
+    let from = at;
+    for (let hop = 0; hop < 3; hop++) {
+        const decl = findDecl(name, from);
+        const init = decl && !ts.isFunctionLike(decl) ? unwrap(decl as ts.Expression) : undefined;
+        if (!init) return null;
+        if (ts.isCallExpression(init) && ts.isIdentifier(init.expression) && isFollowedFunction(init.expression.text, init)) {
+            return colourAt(memberOf(init, tail), ctx, depth);
+        }
+        const inner = pathOf(init);
+        if (!inner) return null;
+        name = inner.root;
+        tail = [...inner.path, ...tail];
+        from = init;
+    }
+    return null;
 }
 
 // ── Styles ───────────────────────────────────────────────────────────────────────────────────────────────────────
@@ -465,6 +672,24 @@ function returnedExpression(fn: ts.ArrowFunction | ts.FunctionExpression | ts.Fu
     return ret?.expression;
 }
 
+/**
+ * Helpers of a followed module that return text metrics only (a size, a weight, a line height), spread into its styles:
+ * `loud: { ...cardType(LIST.loud), color: colors.text.body }`. They never set a colour, so they are not an unread style. The
+ * size they set is not read either, so those words are held to the 4.5:1 bar (the size default), the stricter one; a card's
+ * type is far under the 24 px (18.66 bold) where the bar drops to 3. A test reads the helper in the real module and fails if it
+ * ever mentions a colour (utils/__tests__/button-contrast.test.ts).
+ */
+const METRICS_ONLY_CALLS = new Set(['cardType']);
+
+/** Is `e` a call of one of METRICS_ONLY_CALLS declared in a followed module (written in it, or imported from it)? */
+function isMetricsCall(e: ts.Expression): boolean {
+    if (!ts.isCallExpression(e) || !ts.isIdentifier(e.expression) || !METRICS_ONLY_CALLS.has(e.expression.text)) return false;
+    const decl = findDecl(e.expression.text, e) ?? importedDecl(e.expression.text, e);
+    if (!decl || !ts.isFunctionDeclaration(decl)) return false;
+    const file = decl.getSourceFile().fileName;
+    return [...FOLLOWED_MODULES].some((m) => file === `${m}.ts` || file === `${m}.tsx`);
+}
+
 /** Every setting of the background / words / size a style expression can produce. Anything unreadable adds nothing. */
 function evalStyle(e0: ts.Expression, ctx: Ctx, depth = 0): Alt[] {
     const e = unwrap(e0);
@@ -502,10 +727,12 @@ function evalStyle(e0: ts.Expression, ctx: Ctx, depth = 0): Alt[] {
     if (ts.isCallExpression(e) && ts.isPropertyAccessExpression(e.expression) && e.expression.name.text === 'flatten' && e.arguments[0]) {
         return evalStyle(e.arguments[0], ctx, depth + 1);
     }
+    if (isMetricsCall(e)) return [emptyAlt()];
     const p = pathOf(e);
     if (p && p.path.length === 1) {
-        // styles.x, from the StyleSheet.create table `styles` was declared with
-        const decl = findDecl(p.root, e, true);
+        // styles.x, from the StyleSheet.create table `styles` was declared with, or the one imported by that name from one of
+        // FOLLOWED_MODULES (Home's Market tiles: `import { marketTileStyles as tiles } from './market-tile-styles'`, then `tiles.photo`).
+        const decl = findDecl(p.root, e, true) ?? importedDecl(p.root, e);
         const table = decl ? findCreate(decl, 0, isPatternInit(decl) ? p.root : undefined) : undefined;
         const entry = table?.properties.find((q) => propName(q) === p.path[0]);
         if (entry && ts.isPropertyAssignment(entry)) return evalStyle(entry.initializer, ctx, depth + 1);
@@ -588,8 +815,9 @@ export interface Finding {
     theme: Theme;
     ratio: number;
     min: number;
-    words: { expr: string; line: number; hex: string };
-    background: { expr: string; line: number; hex: string };
+    /** `in`: the file the colour is written in, when it is not `file` (a table followed into the style box). */
+    words: { expr: string; line: number; hex: string; in?: string };
+    background: { expr: string; line: number; hex: string; in?: string };
     /** The switches the pair assumes, e.g. `pressed`. */
     when: string[];
     /** Other elements that draw the same pair. */
@@ -598,17 +826,17 @@ export interface Finding {
 
 export interface Stats {
     files: number;
-    /** Pairs measured, per theme. */
-    checked: Record<Theme, number>;
+    /** Pairs measured, per set measured (a set the scan did not measure has no entry). */
+    checked: { [S in Theme]?: number };
     /** Words with a colour that had no background set above them on the same screen. */
     noGround: number;
-    /** Pairs that would have been measured but sit on a control held disabled (WCAG exempts it), both themes added. */
+    /** Pairs that would have been measured but sit on a control held disabled (WCAG exempts it), every set measured added. */
     inactive: number;
     /** Why a pair could not be measured -> how many. */
     skipped: Map<string, number>;
     /** Style expressions the scanner could not read (props, calls): they add nothing, as if layout only. */
     opaqueStyles: number;
-    /** The same, per file (both themes added), for the files with any. */
+    /** The same, per file (Classic's light and dark added: CLASSIC_SETS), for the files with any. */
     opaqueByFile: Map<string, number>;
     /** Files that read a style from a name (`styles.card`) whose StyleSheet.create table the scanner could not find: every style from it adds nothing. */
     unreadTables: Map<string, string[]>;
@@ -693,18 +921,54 @@ function contentOf(node: ts.Node): Content {
     return 'glyph';
 }
 
-function scanFile(file: string, text: string, stats: Stats, found: Map<string, Finding>): void {
+/** The roles a CardChip's `role` can be, each under the switch that chooses it: `role="quiet"`, `role={x ? 'offer' : 'need'}`. Null for any other shape. */
+function roleOptions(e0: ts.Expression, ctx: Ctx): Option<string>[] | null {
+    const e = unwrap(e0);
+    if (ts.isStringLiteralLike(e)) return [{ cond: new Map(), v: e.text }];
+    if (ts.isConditionalExpression(e)) {
+        const [whenTrue, whenFalse] = [settingsWhere(e.condition, true, ctx), settingsWhere(e.condition, false, ctx)];
+        const a = whenTrue.length ? roleOptions(e.whenTrue, ctx) : [];
+        const b = whenFalse.length ? roleOptions(e.whenFalse, ctx) : [];
+        if (!a || !b) return null;
+        return [...whenTrue.flatMap((c) => a.flatMap((o) => withMerge(o, c))), ...whenFalse.flatMap((c) => b.flatMap((o) => withMerge(o, c)))];
+    }
+    return null;
+}
+
+/**
+ * The style box's chip (`<CardChip role="offer" label=... />`, components/market-card-shell.ts): a View filled with its role's
+ * ground and a Text in its role's ink, both from the module's `chipTones(colors)`. The scanner does not look inside a component,
+ * so the chip is read here as that View and Text: one alternative per role the `role` prop can be, each carrying the role's
+ * ground and ink in the theme being measured. Null when this is not the box's CardChip (it is then a component boundary as
+ * before); a `role` that is not a string or a choice between strings counts as an unread style.
+ */
+function chipAlts(opening: ts.JsxOpeningLikeElement, ctx: Ctx): Alt[] | null {
+    const box = importedDecl('CardChip', opening);
+    if (!box || !ts.isFunctionDeclaration(box)) return null;
+    const tones = box.getSourceFile().statements.find((s): s is ts.FunctionDeclaration => ts.isFunctionDeclaration(s) && s.name?.text === 'chipTones');
+    const role = opening.attributes.properties.find((p): p is ts.JsxAttribute => ts.isJsxAttribute(p) && p.name.getText(ctx.sf) === 'role')?.initializer;
+    const roleExpr = role && ts.isStringLiteral(role) ? role : role && ts.isJsxExpression(role) ? role.expression : undefined;
+    const roles = tones && roleExpr ? roleOptions(roleExpr, ctx) : null;
+    if (!tones || !roles) {
+        ctx.opaque.count++;
+        return [emptyAlt()];
+    }
+    const tone = (name: string, key: 'bg' | 'fg'): Colour => colourAt(memberOf(tones, [name, key]), ctx, 0) ?? { unresolved: `CardChip role "${name}" ${key}` };
+    return simplify(roles.map(({ cond, v }): Alt => ({ cond, props: { bg: tone(v, 'bg'), color: tone(v, 'fg') } })));
+}
+
+function scanFile(file: string, text: string, stats: Stats, found: Map<string, Finding>, sets: readonly Theme[]): void {
     const sf = ts.createSourceFile(file, text, ts.ScriptTarget.Latest, true, ts.ScriptKind.TSX);
     stats.files++;
     const unread = new Set<string>();
     let opaque = 0;
-    for (const theme of THEMES) {
+    for (const theme of sets) {
         const ctx: Ctx = { sf, theme, opaque: { count: 0 }, unreadTables: new Set() };
         const skip = (why: string) => stats.skipped.set(why, (stats.skipped.get(why) ?? 0) + 1);
 
         const check = (el: ts.Node, words: Colour, props: Props, chain: Chain, cond: Cond, content: Content, extraKeys: string[] = []) => {
             if (chain.poison !== undefined) return skip(`background unresolved: ${chain.poison}`);
-            if (chain.paints.length === 0) { if (theme === 'light') stats.noGround++; return; }
+            if (chain.paints.length === 0) { if (theme === sets[0]) stats.noGround++; return; }
             if (isUnresolved(words)) return skip(`words unresolved: ${words.unresolved}`);
             // A border colour is never a text ink (text-ink-contrast holds those): words in one are a decorative glyph, the
             // list chevron `›` in border.strong.
@@ -716,7 +980,7 @@ function scanFile(file: string, text: string, stats: Stats, found: Map<string, F
             // A control held disabled (its own `disabled` prop or an ancestor's, or a switch named for it) is exempt from the bar.
             // Counted, so an over-wide name or alias shows up as a number in the report instead of passing silently.
             if (heldInactive(chain.disabled, cond, sf) || [...cond].some(([k, v]) => v && isDisabledName(k))) { stats.inactive++; return; }
-            stats.checked[theme]++;
+            stats.checked[theme] = (stats.checked[theme] ?? 0) + 1;
             const { ratio, ground, inkHex } = groundRatios(chain.paints, words.rgba, theme);
             // A symbol on its own (a star, a tick, a cross) is a graphical object, held to WCAG 1.4.11's 3:1, not to the text bar.
             const min = content === 'glyph' ? 3 : needed(props.size, props.bold);
@@ -724,13 +988,13 @@ function scanFile(file: string, text: string, stats: Stats, found: Map<string, F
             const chosen = new Set([...chain.styled, ...extraKeys]);
             const when = [...cond].filter(([k]) => chosen.has(k)).map(([k, v]) => (v ? k : `!(${k})`));
             const line = lineOf(el, sf);
-            const key = [file, theme, words.expr, words.line, bg.expr, bg.line, when.join('&')].join('|');
+            const key = [file, theme, words.in, words.expr, words.line, bg.in, bg.expr, bg.line, when.join('&')].join('|');
             const prior = found.get(key);
             if (prior) { if (!prior.alsoAt.includes(line) && prior.line !== line) prior.alsoAt.push(line); return; }
             found.set(key, {
                 file, line, theme, ratio, min,
-                words: { expr: words.expr, line: words.line, hex: inkHex },
-                background: { expr: bg.expr, line: bg.line, hex: ground },
+                words: { expr: words.expr, line: words.line, hex: inkHex, ...(words.in ? { in: words.in } : {}) },
+                background: { expr: bg.expr, line: bg.line, hex: ground, ...(bg.in ? { in: bg.in } : {}) },
                 when, alsoAt: [],
             });
         };
@@ -774,8 +1038,10 @@ function scanFile(file: string, text: string, stats: Stats, found: Map<string, F
             };
             // A ScrollView's children are drawn on its contentContainerStyle (a sheet's fill is usually there).
             const scrolled = tag.endsWith('ScrollView') ? styleOf('contentContainerStyle') : null;
-            const own = scrolled ? simplify(cross(styleOf('style') ?? [emptyAlt()], scrolled)) : styleOf('style') ?? [emptyAlt()];
-            const boxed = PLAIN_BOXES.has(tag) || TEXTS.has(tag);
+            // The style box's chip is a ground and its words in one element (see chipAlts).
+            const chip = tag === 'CardChip' ? chipAlts(opening, ctx) : null;
+            const own = chip ?? (scrolled ? simplify(cross(styleOf('style') ?? [emptyAlt()], scrolled)) : styleOf('style') ?? [emptyAlt()]);
+            const boxed = PLAIN_BOXES.has(tag) || TEXTS.has(tag) || chip !== null;
             // The element's own `disabled` prop says which settings leave it inactive, however its fill is chosen.
             const disabledProp = attr('disabled');
             const disabledCases: Case[] | null = !disabledProp ? null
@@ -797,7 +1063,7 @@ function scanFile(file: string, text: string, stats: Stats, found: Map<string, F
                         // An opaque fill hides what is above it: only its own switches chose the ground the words sit on.
                         c = bg.rgba.a >= 0.995 ? { cond, paints: [bg], disabled, styled: [...alt.cond.keys()] } : { cond, paints: [...c.paints, bg], poison: c.poison, disabled, styled };
                     }
-                    if (TEXTS.has(tag) && alt.props.color) check(opening, alt.props.color, alt.props, c, cond, contentOf(node));
+                    if ((TEXTS.has(tag) || chip) && alt.props.color) check(opening, alt.props.color, alt.props, c, cond, contentOf(node));
                     next.push(c);
                     // A component taking its label's style as a prop: the label sits on this element's background.
                     if (!boxed) {
@@ -817,7 +1083,9 @@ function scanFile(file: string, text: string, stats: Stats, found: Map<string, F
         };
 
         visit(sf, fresh());
-        opaque += ctx.opaque.count;
+        // Counted in Classic's two sets only, as before the third: a dark set folds the screen as Classic dark does, so it
+        // reads (and fails to read) exactly the same styles, and the ceilings keep their meaning.
+        if (CLASSIC_SETS.includes(theme)) opaque += ctx.opaque.count;
         ctx.unreadTables.forEach((name) => unread.add(name));
     }
     stats.opaqueStyles += opaque;
@@ -880,35 +1148,56 @@ function report(found: Map<string, Finding>, stats: Stats, exceptions: readonly 
     return { stats, findings, excused, badExceptions: bad };
 }
 
-const newStats = (): Stats => ({
-    files: 0, checked: { light: 0, dark: 0 }, noGround: 0, inactive: 0, skipped: new Map(), opaqueStyles: 0, opaqueByFile: new Map(), unreadTables: new Map(),
+const newStats = (sets: readonly Theme[]): Stats => ({
+    files: 0, checked: Object.fromEntries(sets.map((set) => [set, 0])), noGround: 0, inactive: 0, skipped: new Map(), opaqueStyles: 0, opaqueByFile: new Map(), unreadTables: new Map(),
 });
 
-/** Scan one source text (the canaries in utils/__tests__/button-contrast.test.ts use this). `file` is only a label. */
-export function scanSource(file: string, text: string, exceptions: readonly ContrastException[] = []): ContrastReport {
-    const stats = newStats();
+/** Reads the files a scan follows imports into (see importedDecl), for one scan, then forgets them. */
+function withModules<T>(read: (rel: string) => string | null, scan: () => T): T {
+    readModule = read;
+    parsedModules.clear();
+    try {
+        return scan();
+    } finally {
+        readModule = () => null;
+        parsedModules.clear();
+    }
+}
+
+/**
+ * Scan one source text (the canaries in utils/__tests__/button-contrast.test.ts use this). `file` is only a label, and the path
+ * `modules` are keyed by (`components/market-card-shell.ts`), relative to apps/native, for a table built in another file.
+ */
+export function scanSource(
+    file: string, text: string, exceptions: readonly ContrastException[] = [], modules: Record<string, string> = {}, sets: readonly Theme[] = CLASSIC_SETS,
+): ContrastReport {
+    const stats = newStats(sets);
     const found = new Map<string, Finding>();
-    scanFile(file, text, stats, found);
+    withModules((rel) => modules[rel] ?? null, () => scanFile(file, text, stats, found, sets));
     return report(found, stats, exceptions);
 }
 
-/** Scan app/, components/ and tools/ (the shared tool button, chips and frame) under `nativeRoot` (apps/native). */
-export function scanTree(nativeRoot: string, exceptions: readonly ContrastException[] = BUTTON_CONTRAST_EXCEPTIONS): ContrastReport {
-    const stats = newStats();
+/** Scan app/, components/ and tools/ (the shared tool button, chips and frame) under `nativeRoot` (apps/native), in every set. */
+export function scanTree(nativeRoot: string, exceptions: readonly ContrastException[] = BUTTON_CONTRAST_EXCEPTIONS, sets: readonly Theme[] = ALL_SETS): ContrastReport {
+    const stats = newStats(sets);
     const found = new Map<string, Finding>();
-    for (const dir of SCANNED_DIRS) {
-        for (const abs of walk(join(nativeRoot, dir))) {
-            const rel = relative(nativeRoot, abs).split(sep).join('/');
-            scanFile(rel, readFileSync(abs, 'utf8'), stats, found);
+    const read = (rel: string) => { try { return readFileSync(join(nativeRoot, rel), 'utf8'); } catch { return null; } };
+    withModules(read, () => {
+        for (const dir of SCANNED_DIRS) {
+            for (const abs of walk(join(nativeRoot, dir))) {
+                const rel = relative(nativeRoot, abs).split(sep).join('/');
+                scanFile(rel, readFileSync(abs, 'utf8'), stats, found, sets);
+            }
         }
-    }
+    });
     return report(found, stats, exceptions);
 }
 
 export function formatReport(r: ContrastReport): string {
     const lines: string[] = [];
-    const checked = r.stats.checked.light + r.stats.checked.dark;
-    lines.push(`${checked} button/label pairs measured (${r.stats.checked.light} light, ${r.stats.checked.dark} dark) in ${r.stats.files} files; ` +
+    const perSet = Object.entries(r.stats.checked);
+    const checked = perSet.reduce((sum, [, n]) => sum + (n ?? 0), 0);
+    lines.push(`${checked} button/label pairs measured (${perSet.map(([set, n]) => `${n} ${set}`).join(', ')}) in ${r.stats.files} files; ` +
         `${r.stats.noGround} words had no background set above them; ${[...r.stats.skipped.values()].reduce((a, b) => a + b, 0)} could not be resolved; ` +
         `${r.stats.inactive} sit on a control held disabled (not measured); ${r.excused.length} excused.`);
     // How much was NOT read: a style the scanner cannot follow adds nothing, so a screen that moves into such a shape looks clean.
@@ -922,8 +1211,8 @@ export function formatReport(r: ContrastReport): string {
         lines.push(
             '',
             `FAIL ${f.file}:${f.line}  ${f.theme}  ${f.ratio.toFixed(2)}:1 (needs ${f.min})${f.when.length ? `  while ${f.when.join(' and ')}` : ''}`,
-            `     words       ${f.words.expr} = ${f.words.hex}  (${f.file}:${f.words.line})`,
-            `     background  ${f.background.expr} = ${f.background.hex}  (${f.file}:${f.background.line})`,
+            `     words       ${f.words.expr} = ${f.words.hex}  (${f.words.in ?? f.file}:${f.words.line})`,
+            `     background  ${f.background.expr} = ${f.background.hex}  (${f.background.in ?? f.file}:${f.background.line})`,
             ...(f.alsoAt.length ? [`     also drawn at lines ${f.alsoAt.join(', ')}`] : []),
         );
     }

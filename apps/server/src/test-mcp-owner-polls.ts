@@ -15,7 +15,7 @@
  *   8. poll_results: counts only on an anonymous poll and on an open vote, fenced text, never who.
  *   9. Whose poll: another assistant's, the owner's own, a member's; a grant not ticked; an enterprise no longer kept.
  *  10. Undo: remove_post, remove_all_i_made, Settings' "Remove its posts" after a revoke.
- *  11. What a brand new member can do: answer, through the real signed route; a frozen member and a visitor cannot.
+ *  11. What a brand new member can do: answer, through the real signed route; a frozen member can too (a freeze moves no vote), a visitor cannot.
  *  12. A community that shows posts by area, with Beans off: the answer says who a poll reaches.
  *  13. The ledger audit is the same after as before: no Bean moved.
  *
@@ -35,7 +35,7 @@ import { StreamableHTTPClientTransport } from '@modelcontextprotocol/sdk/client/
 import { clearEnterpriseFloorCache, setMemberPhoto } from '@beanpool/engine';
 import { initTls } from './services/tls.js';
 import {
-    closeExpiredPolls, createPost, generateInvite, getPosts, initStateEngine, redeemInvite, runLedgerAudit, seedGenesisMember, votePoll,
+    archiveEndedPosts, closeExpiredPolls, createPost, generateInvite, getPosts, initStateEngine, redeemInvite, runLedgerAudit, seedGenesisMember, votePoll,
 } from './state-engine.js';
 import { getLocalConfig, updateLocalConfig } from './config/local-config.js';
 import { resetAdminAuthTarpit } from './admin-auth.js';
@@ -45,7 +45,9 @@ import { setMemberArea } from './engine/member-area.js';
 import { WORDS_PROVIDER } from './engine/door-signal.js';
 import { registerOpenJoin } from './engine/open-join.js';
 import { db } from './db/db.js';
+import { nextPollStartAt, memberNextPollStartAt } from './engine/poll-week.js';
 import { admitAgentEdit, agentCreatesToday, agentEditsToday, resetAgentLimits, setAgentPostsPerDay } from './agent/limits.js';
+import { signRequest, SIGNED_FOR_HEADER, signedForHost } from './signed-request-test-helper.js';
 
 let BASE = '';
 let run = 0, passed = 0;
@@ -76,7 +78,8 @@ async function signed(path_: string, body: unknown, who: Key): Promise<{ status:
         method: 'POST',
         headers: {
             'Content-Type': 'application/json', 'X-Public-Key': who.pub, 'X-Timestamp': String(ts), 'X-Nonce': nonce,
-            'X-Signature': crypto.sign(null, Buffer.from(`POST\n${path_.split('?')[0]}\n${ts}\n${nonce}\n${text}`), who.priv).toString('base64'),
+            'X-Signature': signRequest(who.priv, { method: 'POST', path: path_.split('?')[0], timestamp: ts, nonce, body: text }),
+            [SIGNED_FOR_HEADER]: signedForHost(),
         },
         body: text,
     });
@@ -108,6 +111,8 @@ async function main(): Promise<void> {
 
     await initTls();
     initStateEngine();
+    // AI assistants are OFF unless an owner turns them on (risk 3, 18 Nov): this suite tests a node whose owners did.
+    (await import('./config/local-config.js')).updateLocalConfig({ aiAssistantsAllowed: true });
     const owner = keypair(), mia = keypair(), noah = keypair(), ivy = keypair();
     seedGenesisMember(owner.pub, 'Olive');
     const longAgo = new Date(Date.now() - 60 * DAY).toISOString();
@@ -116,7 +121,7 @@ async function main(): Promise<void> {
     const addMember = (k: Key, callsign: string) => {
         db.prepare(`INSERT INTO members (public_key, callsign, status, joined_at, invited_by, invite_code)
                     VALUES (?, ?, 'active', ?, ?, 'inv-test')`).run(k.pub, callsign, longAgo, owner.pub);
-        db.prepare('INSERT OR IGNORE INTO accounts (public_key, balance, last_demurrage_epoch) VALUES (?, 0, 0)').run(k.pub);
+        db.prepare('INSERT OR IGNORE INTO accounts (public_key, balance_c, last_demurrage_epoch) VALUES (?, 0, 0)').run(k.pub);
         setMemberPhoto(db, k.pub, AVATAR);
     };
     addMember(mia, 'Mia Neighbour');
@@ -125,7 +130,7 @@ async function main(): Promise<void> {
     const bakery = keypair().pub;
     db.prepare(`INSERT INTO members (public_key, callsign, joined_at, invited_by, invite_code, status, is_treasury)
                 VALUES (?, 'Olive Bakery Co-op', ?, ?, 'inv-test', 'active', 1)`).run(bakery, longAgo, owner.pub);
-    db.prepare('INSERT OR IGNORE INTO accounts (public_key, balance, last_demurrage_epoch) VALUES (?, 0, 0)').run(bakery);
+    db.prepare('INSERT OR IGNORE INTO accounts (public_key, balance_c, last_demurrage_epoch) VALUES (?, 0, 0)').run(bakery);
     setMemberPhoto(db, bakery, AVATAR);
     db.prepare('INSERT INTO treasury_operators (treasury_pubkey, member_pubkey) VALUES (?, ?)').run(bakery, owner.pub);
     db.prepare('UPDATE members SET can_operate = 1 WHERE public_key = ?').run(owner.pub);
@@ -192,7 +197,7 @@ async function main(): Promise<void> {
         const notTicked = await tool('create_poll', poll(), reader);
         assert(notTicked.isError === true && /There is no tool "create_poll"/.test(errorText(notTicked)) && pollCount() === 0, `and is refused if it calls one (${errorText(notTicked).slice(0, 80)})`);
         const cats = structured(await tool('categories', {}));
-        assert(JSON.stringify(cats?.pollDays) === JSON.stringify([3, 7, 14]) && cats?.kinds?.includes('poll'), `categories lists the poll durations and the kind (${JSON.stringify(cats?.pollDays)}, ${JSON.stringify(cats?.kinds)})`);
+        assert(JSON.stringify(cats?.pollDays) === JSON.stringify([3, 7, 14, 30, 90]) && cats?.kinds?.includes('poll'), `categories lists the poll durations (30 and 90 too: it acts as an owner) and the kind (${JSON.stringify(cats?.pollDays)}, ${JSON.stringify(cats?.kinds)})`);
 
         // ── 2. create_poll ───────────────────────────────────────────────────────────────────────────
         section('── 2. create_poll ──');
@@ -209,7 +214,7 @@ async function main(): Promise<void> {
         assert(Math.abs(closes - (before + 14 * DAY)) < 60_000, `its closing time, 14 days on (${stored?.poll_closes_at})`);
         assert(stored?.poll_open_vote === 0, 'anonymous unless asked');
         assert(stored?.created_via === `assistant:${A.id}` && stored?.author_pubkey === owner.pub && stored?.created_by === null, `the audit: created_via is this grant, the author is the owner (${stored?.created_via})`);
-        assert(stored?.category === 'community' && stored?.credits === 0 && stored?.reach === 'local' && stored?.lat === null && (db.prepare('SELECT COUNT(*) AS c FROM post_photos WHERE post_id = ?').get(firstId) as any).c === 0,
+        assert(stored?.category === 'community' && stored?.price_c === 0 && stored?.reach === 'local' && stored?.lat === null && (db.prepare('SELECT COUNT(*) AS c FROM post_photos WHERE post_id = ?').get(firstId) as any).c === 0,
             'it holds what a poll from the apps holds: community, no price, local, no place, no photo');
         const firstAnswer = structured(first);
         assert(firstAnswer?.kind === 'poll' && firstAnswer?.link === `/?post=${encodeURIComponent(firstId)}` && firstAnswer?.closesAt === stored?.poll_closes_at && firstAnswer?.openVote === false && firstAnswer?.postsToday >= 1,
@@ -223,6 +228,14 @@ async function main(): Promise<void> {
         const seven = await tool('create_poll', poll({ days: 7, open_vote: false }));
         assert(row(structured(seven)?.postId)?.poll_open_vote === 0 && Math.abs(Date.parse(row(structured(seven)?.postId)?.poll_closes_at) - (Date.now() + 7 * DAY)) < 60_000, '7 days, and open_vote: false is anonymous');
         clearBoard();
+        // 30 and 90 days: an owner's (and an admin's) own lengths, so their assistant, which acts as the owner, has them (@beanpool/core poll-length).
+        for (const days of [30, 90]) {
+            const long = await tool('create_poll', poll({ days }));
+            const longRow = row(structured(long)?.postId);
+            assert(!long.isError && Math.abs(Date.parse(longRow?.poll_closes_at) - (Date.now() + days * DAY)) < 60_000 && structured(long)?.closesAt === longRow?.poll_closes_at,
+                `${days} days is ${days} days, for the owner it acts as (${errorText(long) || longRow?.poll_closes_at})`);
+            clearBoard();
+        }
 
         // ── 3. Each refusal of a create ──────────────────────────────────────────────────────────────
         section('── 3. Each refusal of a create ──');
@@ -243,8 +256,10 @@ async function main(): Promise<void> {
             ['an answer of 81 characters', { options: ['Saturday', LONG_ANSWER] }, /at most 80 characters.*answer 2 is 81/],
             ['the same answer twice, in any case', { options: ['Saturday', 'saturday'] }, /each answer must differ/],
             ['no days', { days: undefined }, /days is required/],
-            ['0 days, which the engine reads as 7', { days: 0 }, /days is how long it runs: 3, 7, 14/],
-            ['5 days', { days: 5 }, /days is how long it runs: 3, 7, 14/],
+            ['0 days, which the engine reads as 7', { days: 0 }, /days is how long it runs: 3, 7, 14, 30, 90\./],
+            ['5 days', { days: 5 }, /days is how long it runs: 3, 7, 14, 30, 90\./],
+            ['31 days, between the long lengths', { days: 31 }, /days is how long it runs: 3, 7, 14, 30, 90\./],
+            ['365 days', { days: 365 }, /days is how long it runs: 3, 7, 14, 30, 90\./],
             ['days in words', { days: 'a week' }, /days is required/],
             ['open_vote as text, which the engine would read as anonymous', { open_vote: 'true' }, /open_vote is true or false/],
             ['a description that is not text', { description: 42 }, /description is text/],
@@ -337,7 +352,7 @@ async function main(): Promise<void> {
             const r = await edit({ post_id: editId, [field[0]]: field[1] });
             assert(r.isError === true && new RegExp(`A poll has no ${field[0]}`).test(errorText(r)) && row(editId)?.title === keptQuestion, `${field[0]} on a poll → refused in words, not dropped (${errorText(r).slice(0, 70)})`);
         }
-        assert(row(editId)?.credits === 0 && row(editId)?.category === 'community' && row(editId)?.tags === '' && row(editId)?.free_tags === '', 'nothing of those reached the row');
+        assert(row(editId)?.price_c === 0 && row(editId)?.category === 'community' && row(editId)?.tags === '' && row(editId)?.free_tags === '', 'nothing of those reached the row');
         for (const [what, args, says] of [
             ['days, which nothing can change', { days: 14 }, /length is set when it is made and can't be changed: close_poll ends it early/],
             ['a field no post has', { reach: 'everywhere' }, /update_post has no field reach: it takes description, question, options, open_vote/],
@@ -358,7 +373,8 @@ async function main(): Promise<void> {
             const r = await edit({ post_id: editId, ...args });
             assert(r.isError === true && says.test(errorText(r)) && row(editId)?.title === keptQuestion, `${what} → refused in words (${errorText(r).slice(0, 80)})`);
         }
-        const offer = createPost('offer', 'food', 'Olive\'s jam', 'From the phone.', 2, 'fixed', owner.pub, -28.55, 153.5, [AVATAR], false, undefined, false, { createdVia: `assistant:${A.id}` })!.id;
+        // 2 Beans, in whole hundredths (createPost takes price_c; the assistant's own tools speak Beans).
+        const offer = createPost('offer', 'food', 'Olive\'s jam', 'From the phone.', 200, 'fixed', owner.pub, -28.55, 153.5, [AVATAR], false, undefined, false, { createdVia: `assistant:${A.id}` })!.id;
         for (const field of ['question', 'options', 'open_vote']) {
             const r = await edit({ post_id: offer, [field]: field === 'open_vote' ? true : field === 'options' ? ['a', 'b'] : 'Asked?' });
             assert(r.isError === true && new RegExp(`Only a poll has ${field}`).test(errorText(r)), `${field} on an Offer → refused in words (${errorText(r).slice(0, 80)})`);
@@ -630,15 +646,16 @@ async function main(): Promise<void> {
         assert(structured(await results(fresh))?.options?.[1]?.votes === 1, 'and poll_results counts it');
         db.prepare('UPDATE members SET credit_frozen = 1 WHERE public_key = ?').run(mia.pub);
         const frozenVote = await signed(`/api/marketplace/posts/${fresh}/vote`, { optionId: 'opt_1' }, mia);
-        assert(frozenVote.status === 400 && /Credit-frozen members cannot vote in polls/.test(frozenVote.body?.error ?? ''), `a member whose credit is frozen can't (${frozenVote.status} ${frozenVote.body?.error})`);
+        assert(frozenVote.status === 200 && frozenVote.body?.success === true && structured(await results(fresh))?.totalVotes === 2,
+            `a member whose credit is frozen answers all the same, and it counts: a freeze moves no vote (${frozenVote.status} ${frozenVote.body?.error ?? ''})`);
         db.prepare('UPDATE members SET credit_frozen = 0 WHERE public_key = ?').run(mia.pub);
         const visitor = keypair();
         db.prepare(`INSERT INTO members (public_key, callsign, status, joined_at, invited_by, invite_code, is_visitor) VALUES (?, 'Visitor', 'active', ?, ?, 'inv-test', 1)`).run(visitor.pub, longAgo, owner.pub);
         const visitorVote = await signed(`/api/marketplace/posts/${fresh}/vote`, { optionId: 'opt_1' }, visitor);
-        assert(visitorVote.status !== 200 && structured(await results(fresh))?.totalVotes === 1, `a visitor can't (${visitorVote.status} ${JSON.stringify(visitorVote.body?.error ?? '')})`);
+        assert(visitorVote.status !== 200 && structured(await results(fresh))?.totalVotes === 2, `a visitor can't (${visitorVote.status} ${JSON.stringify(visitorVote.body?.error ?? '')})`);
         const stranger = keypair();
         const strangerVote = await signed(`/api/marketplace/posts/${fresh}/vote`, { optionId: 'opt_1' }, stranger);
-        assert(strangerVote.status !== 200 && structured(await results(fresh))?.totalVotes === 1, `nor a key with no row here (${strangerVote.status})`);
+        assert(strangerVote.status !== 200 && structured(await results(fresh))?.totalVotes === 2, `nor a key with no row here (${strangerVote.status})`);
         clearBoard();
 
         // ── 12. A community that shows posts by area, with Beans off ─────────────────────────────────
@@ -663,6 +680,16 @@ async function main(): Promise<void> {
         const voteOnGlobal = await signed(`/api/marketplace/posts/${structured(withArea)?.postId}/vote`, { optionId: 'opt_1' }, newOnGlobal);
         assert(voteOnGlobal.status === 200, `a brand new member answers there too (${voteOnGlobal.status} ${JSON.stringify(voteOnGlobal.body?.error ?? '')})`);
         assert(getPosts({ id: structured(withArea)?.postId, includeAllScopes: true })[0]?.totalVotes === 1, 'and it counts');
+        // Retention on global (engine/posts.ts archiveEndedPosts): a closed poll stays on the board for a week after it closed,
+        // then leaves it, and its author keeps its counts.
+        assert(!(await tool('close_poll', { post_id: structured(withArea)?.postId })).isError, 'the owner closes it');
+        archiveEndedPosts();
+        assert(row(structured(withArea)?.postId)?.active === 1, 'the minute\'s run leaves the poll it closed just now on the board, closed, for its week');
+        db.prepare('UPDATE posts SET updated_at = ? WHERE id = ?').run(new Date(Date.now() - 8 * 24 * 60 * 60 * 1000).toISOString(), structured(withArea)?.postId);
+        const archivedRun = archiveEndedPosts();
+        const afterArchive = structured(await results(structured(withArea)?.postId));
+        assert(archivedRun.polls >= 1 && row(structured(withArea)?.postId)?.active === 0 && afterArchive?.status === 'closed' && afterArchive?.totalVotes === 1,
+            `a week after it closed the minute's run takes it off the board, and poll_results still reads its counts (${JSON.stringify({ run: archivedRun, status: afterArchive?.status, total: afterArchive?.totalVotes })})`);
 
         // ── 12b. A typed Other ───────────────────────────────────────────────────────────────────────
         section('── 12b. A typed Other ──');
@@ -708,6 +735,21 @@ async function main(): Promise<void> {
         assert(/ask the owner once per conversation/.test(named('poll_results')?.description ?? ''), 'the tool says to ask once before reading them');
         assert(/typed poll answers/.test(JSON.stringify(await a.getInstructions?.())), 'and so does the welcome');
         assert(getPosts({ id: otherPoll, includeAllScopes: true })[0]?.status === 'completed', 'and the assistant changed nothing by reading');
+
+        // ── 12c. A poll a week ───────────────────────────────────────────────────────────────────────
+        // A member starts one a week (engine/poll-week.ts, held in test-poll-week.ts). An assistant is always an owner's, and an
+        // owner is held to the Settings limit and not the week, so this suite's many polls went through. Every one is still a start:
+        // the owner's own week, were they a member again, runs from the latest of them.
+        section('── 12c. A poll a week: an owner\'s assistant is not held, and its starts are counted ──');
+        clearBoard();
+        const startsBefore = (db.prepare("SELECT COUNT(*) AS c FROM posts WHERE author_pubkey = ? AND type = 'poll' AND created_via LIKE 'assistant:%'").get(owner.pub) as { c: number }).c;
+        const weekPoll = await made({ question: 'And one more, straight after?' });
+        const weekRow = row(weekPoll);
+        assert(startsBefore > 1 && !!weekRow, `the assistant made ${startsBefore} polls for its owner inside one week, and one more went through (an owner is not held to the week)`);
+        const ownersNext = nextPollStartAt(owner.pub);
+        assert(ownersNext === new Date(Date.parse(weekRow.created_at) + 7 * DAY).toISOString(), `its latest start is counted: were the owner a member, their next poll could start ${ownersNext}`);
+        assert(memberNextPollStartAt(owner.pub, null) === ownersNext && memberNextPollStartAt(owner.pub, 100) === null,
+            'so a member reads it from that start, and an owner or admin (a number from ownerAdminLimit) reads none');
 
         // ── 13. No Bean moved ────────────────────────────────────────────────────────────────────────
         section('── 13. No Bean moved ──');

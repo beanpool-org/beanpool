@@ -20,7 +20,7 @@ function slice(s: string, start: string, end: string): string {
 const count = (s: string, needle: string) => s.split(needle).length - 1;
 
 describe('joining: the Safety Backup step', () => {
-    const step = () => slice(read('app/welcome.tsx'), "if (mode === 'seedBackup' && pendingIdentity)", "if (mode === 'onboardingGuide'");
+    const step = () => slice(read('app/welcome.tsx'), "if (mode === 'seedBackup' && pendingIdentity)", "if (mode === 'ownerCard' && pendingIdentity)");
 
     it('offers the kit for the words it shows, after the words', () => {
         const s = step();
@@ -28,12 +28,19 @@ describe('joining: the Safety Backup step', () => {
         expect(s.indexOf('<RecoveryKitButtons')).toBeGreaterThan(s.indexOf('</NoScreenCapture>'));
     });
 
-    it('still lets the member go on with neither button pressed: Next waits only on its own request', () => {
+    it('still lets the member go on with neither button pressed: Later waits only on its own request', () => {
         const s = step();
-        const next = slice(s, '<Pressable', 'Next →');
-        const nextBlock = s.slice(s.lastIndexOf('<Pressable', s.indexOf('Next →')), s.indexOf('Next →'));
+        // The step's one button: "Later" until a way back is kept, then Next or Let's go (S4, utils/join-steps.ts wayBackButton).
+        const label = "button === 'later' ? t('Later')";
+        const next = slice(s, '<Pressable', label);
+        const nextBlock = s.slice(s.lastIndexOf('<Pressable', s.indexOf(label)), s.indexOf(label));
         expect(nextBlock).toContain('disabled={loading}');
-        expect(nextBlock).toContain("setMode('onboardingGuide')");
+        // How it Works left the path (S5). Since slice N1j the button hands over in one place (handOverFromWayBack): the
+        // notifications screen where this phone shows it, then a claim's owner's card, every other join Home (afterTheAsk).
+        expect(nextBlock).toContain('void handOverFromWayBack();');
+        const after = slice(read('app/welcome.tsx'), 'function afterTheAsk() {', '\n    }\n');
+        expect(after).toContain("setMode('ownerCard')");
+        expect(after).toContain('void handleConfirmSeed();');
         expect(nextBlock).not.toMatch(/kit|Kit/);
         expect(nextBlock).not.toContain('seedConfirmed &&');
         expect(next.length).toBeGreaterThan(0);
@@ -62,6 +69,42 @@ describe("Settings: both reveals of the 12 words", () => {
         const s = settings();
         expect(s).toMatch(/<NoScreenCapture>\s*\{mnemonicWords\?\.split\(' '\)\.map/);
         expect(s).toMatch(/<NoScreenCapture>\s*\{seedWords\?\.map/);
+    });
+});
+
+// Review of #3113 (tier A; the director's rule): the kit coming back is never "kept" (components/RecoveryKitButtons.tsx asks
+// "Did you keep it somewhere safe?", and only Yes calls onKept: onboarding-components-words-render.test.ts). Every entry
+// to the kit hands it a Yes that records "I still have my 12 words" for its account (utils/words-kept.ts keepWords).
+describe('every entry to the kit records a Yes the same way', () => {
+    it('the joining step, and both of Settings\' reveals (where the Home card\'s Show my 12 words lands), pass onKept to keepWords', () => {
+        const welcome = slice(read('app/welcome.tsx'), "if (mode === 'seedBackup' && pendingIdentity)", "if (mode === 'ownerCard' && pendingIdentity)");
+        expect(welcome).toContain('<RecoveryKitButtons words={pendingWords} colors={colors} onKept={keptFromKit} />');
+        expect(slice(welcome, 'const keptFromKit = () => {', '};')).toContain('keepWords(u, who)');
+        const settings = read('app/(tabs)/settings.tsx');
+        expect(count(settings, 'onKept={keptFromKit}')).toBe(2);
+        expect(count(settings, '<RecoveryKitButtons')).toBe(2);
+        expect(slice(settings, 'const keptFromKit = () => {', '};')).toContain('keepWords(u, who)');
+    });
+
+    // The parity read of D2 against D3 (row 3): the web's tick "I've saved these words" records words_kept when the member
+    // carries it past Next (pages/WelcomePage.tsx); the phone's set only an analytics value, so a member who ticked on the
+    // phone was still "not kept" on the account, and the reminder ran on every device.
+    it('the tick "I\'ve saved these words", carried past Next, records it on the account the same way, and only when ticked', () => {
+        const welcome = slice(read('app/welcome.tsx'), "if (mode === 'seedBackup' && pendingIdentity)", "if (mode === 'ownerCard' && pendingIdentity)");
+        const next = slice(welcome, "recordOnboardingEvent('protection_choice'", 'void handOverFromWayBack();');
+        const ticked = slice(next, 'if (seedConfirmed) {', '}');
+        expect(ticked).toContain("AsyncStorage.getItem('beanpool_anchor_url')");
+        expect(ticked).toContain('keepWords(u, who)');
+        expect(count(next, 'keepWords(')).toBe(1);
+        // The tick itself only ticks: nothing is said until Next, so unticking first says nothing.
+        expect(slice(welcome, 'onPress={() => setSeedConfirmed(!seedConfirmed)}', 'accessibilityRole')).not.toContain('keepWords');
+    });
+
+    it('the buttons call onKept only from the Yes, never from the kit\'s own result', () => {
+        const buttons = read('components/RecoveryKitButtons.tsx');
+        expect(count(buttons, 'onKept?.()')).toBe(1);
+        expect(slice(buttons, 'testID="kit-kept-ask"', 'testID="kit-kept-yes"')).toContain('onKept?.()');
+        expect(slice(buttons, 'const run = async', 'return (')).not.toContain('onKept?.(');
     });
 });
 

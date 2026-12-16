@@ -4,7 +4,8 @@
  * and signature middleware, and killed by its PID. One is the global profile, one a community with Beans on.
  *
  *   The posts arrive on the community signed by the same key, each with at most five photos, their bytes as global
- *   holds them, Offers first (the community's own Offer-first rule is what would refuse them otherwise). A photo that
+ *   holds them, Offers first (a Need the Beans they hold cover needs none since D1; an Offer-first wait an older run left
+ *   still ends when one is there). A photo that
  *   fails to fetch is reported; a listing left with none is refused by the community's own photo rule and said. A listing
  *   the node's real retention run archived stays behind with a line. A run cut off halfway posts nothing twice.
  *
@@ -140,6 +141,19 @@ async function startNode(tag: string, env: Record<string, string>): Promise<Test
     };
 }
 
+/** A request line names a node on this machine when it holds its address, a loopback host and that port, decoded. */
+function namesNode(line: string, port: string): boolean {
+    let seen = line;
+    for (let i = 0; i < 4 && seen.includes('%'); i++) {
+        try {
+            const next = decodeURIComponent(seen);
+            if (next === seen) break;
+            seen = next;
+        } catch { break; }
+    }
+    return new RegExp(`(?:127\\.0\\.0\\.1|localhost|\\[::1\\]):${port}(?![0-9])`, 'i').test(seen);
+}
+
 let global_: TestNode;
 let local: TestNode;
 const realFetch = globalThis.fetch;
@@ -208,7 +222,7 @@ async function memberOfBoth(name: string): Promise<BeanPoolIdentity> {
 /** A listing posted to the global community as the app posts one. */
 async function listOnGlobal(me: BeanPoolIdentity, type: 'offer' | 'need', title: string, photos: number, tags?: string[], freeTags?: string[]): Promise<string> {
     const res = await signedPost(global_.url, '/api/marketplace/posts', {
-        type, category: 'food', title, description: `About ${title}`, credits: 0, priceType: 'fixed', authorPublicKey: me.publicKey,
+        type, category: 'food', title, description: `About ${title}`, price_c: 0, priceType: 'fixed', authorPublicKey: me.publicKey,
         lat: -28.54, lng: 153.51, photos: Array.from({ length: photos }, () => PNG), ...(tags ? { tags } : {}), ...(freeTags ? { freeTags } : {}),
     }, me);
     const answer = await res.json() as { post?: { id: string }; error?: string };
@@ -225,7 +239,7 @@ async function offerFor(me: BeanPoolIdentity): Promise<BringOffer> {
 }
 
 const rowsOn = (node: TestNode, key: string) => node.control<Array<Record<string, any>>>('sql', {
-    sql: `SELECT p.id, p.type, p.title, p.description, p.credits, p.status, p.lat, p.lng, p.author_pubkey, p.tags, p.free_tags,
+    sql: `SELECT p.id, p.type, p.title, p.description, p.price_c, p.status, p.lat, p.lng, p.author_pubkey, p.tags, p.free_tags,
                  (SELECT COUNT(*) FROM post_photos ph WHERE ph.post_id = p.id) AS photos
             FROM posts p WHERE p.author_pubkey = ? ORDER BY p.created_at, p.rowid`,
     params: [key], all: true,
@@ -272,7 +286,7 @@ describe('bringing listings to a first local community (the phone against two re
         const arrived = await rowsOn(local, me.publicKey);
         expect(arrived.map((p) => [p.type, p.title, p.photos])).toEqual([['offer', 'Seedlings', 5], ['offer', 'Honey', 1], ['need', 'A ladder', 2]]);
         for (const p of arrived) {
-            expect(p).toMatchObject({ author_pubkey: me.publicKey, credits: 0, status: 'active', lat: -28.54, lng: 153.51 });
+            expect(p).toMatchObject({ author_pubkey: me.publicKey, price_c: 0, status: 'active', lat: -28.54, lng: 153.51 });
             expect(p.description).toBe(`About ${p.title}`);
         }
         expect(arrived[0].id).toBe(broughtId(seedlings, offer.to));
@@ -289,7 +303,14 @@ describe('bringing listings to a first local community (the phone against two re
         const after = await global_.control<string[]>('requests');
         expect(after.slice(before.length)).toEqual(phoneToGlobal.slice(fromPhone));
         expect(after.slice(before.length).every((r) => r.startsWith('GET '))).toBe(true);
-        expect(JSON.stringify(after)).not.toContain(new URL(local.url).port);
+        // No request global counted names the community's address (its host and port, as written or URL-encoded, anywhere in
+        // the line). Not its bare port: ids, sizes and times can hold those digits by chance (main f7fb13f4, CI run
+        // 43449172845: the community listened on 39935 and a photo's line read posts/e9242b4d-…-586c06b39935/photos/0).
+        const { port } = new URL(local.url);
+        expect(namesNode(`GET /api/marketplace/posts?to=${encodeURIComponent(local.url)}`, port)).toBe(true);
+        expect(namesNode(`GET /api/x?from=localhost:${port}`, port)).toBe(true);
+        expect(namesNode(`GET /api/marketplace/posts/e9242b4d-a0ce-4700-90e6-586c06b${port}/photos/0?v=1794582719387`, port)).toBe(false);
+        expect(after.filter((r) => namesNode(r, port))).toEqual([]);
         expect(local.log()).not.toContain('BLOCKED-FETCH');
     }, START_MS);
 
@@ -317,59 +338,55 @@ describe('bringing listings to a first local community (the phone against two re
         expect((await found.json() as Array<{ title: string }>).map((p) => p.title)).toEqual(['Preserved']);
     }, START_MS);
 
-    it('a community with Beans takes a Need only after an Offer: with no Offer to bring it is said in the member\'s words, and the Needs come once they list one', async () => {
+    it('a community with Beans takes the global community\'s Needs with no Offer of theirs there: a Need the Beans they hold cover is fine (D1)', async () => {
+        // Marty, 5 Dec 2026, D1 (DESIGN-credit-unlock-offer-fable.md §2.1): a Need is a promise to pay, fine once an Offer is
+        // shared OR when the Beans the member holds cover its price. The global community has no Beans, so every listing
+        // there is priced 0 (state-engine beansOffPrice), and the 0 Beans a new member holds cover it. Before D1 the Needs
+        // waited for an Offer (the case below keeps that wait, for an offer an older run left).
         const me = await memberOfBoth('Sage');
         await listOnGlobal(me, 'need', 'A spade', 1);
         await listOnGlobal(me, 'need', 'A rake', 1);
         const offer = await offerFor(me);
         const accepted = { ...offer, accepted: true };
         const result = await runBring(accepted, await planBring(accepted, me) as BringPlan, me);
-        expect(result).toEqual({ brought: 0, lines: [{ kind: 'needs-offer' }], kept: false, held: true });
-        expect(bringLineWords(result.lines[0], 'Mullumbimby')).toBe('Mullumbimby takes a Need once you have listed an Offer there. List one, and you will be asked again.');
-        expect(await rowsOn(local, me.publicKey)).toEqual([]);
-
+        expect(result).toEqual({ brought: 2, lines: [], kept: false, held: false });
+        expect((await rowsOn(local, me.publicKey)).map((p) => [p.type, p.title])).toEqual([['need', 'A spade'], ['need', 'A rake']]);
         await settleBringOffer(accepted, result);
+        expect(await pendingBringOffer(me.publicKey, local.url, Date.now() + BRING_ASK_AGAIN_MS)).toBeNull();
+    }, START_MS);
+
+    it('an offer an older run left waiting for an Offer: an Offer listed there and taken down still ends the wait, as the node counts it', async () => {
+        // What a run against a node before D1 left on the phone (its CONTRIBUTION_REQUIRED refusal, which the node no longer
+        // sends): the Needs wait for an Offer there, said in the member's words. The wait ends as the node counts a shared
+        // Offer: one the member took down still counts (engine/posts.ts sharedOffer, DESIGN §1.5).
+        const me = await memberOfBoth('Jude');
+        await listOnGlobal(me, 'need', 'A hoe', 1);
+        const offer = await offerFor(me);
+        const accepted = { ...offer, accepted: true };
+        const left = { brought: 0, lines: [{ kind: 'needs-offer' as const }], kept: false, held: true };
+        expect(bringLineWords(left.lines[0], 'Mullumbimby')).toBe('Mullumbimby takes a Need once you have listed an Offer there. List one, and you will be asked again.');
+        await settleBringOffer(accepted, left);
         expect(await pendingBringOffer(me.publicKey, local.url)).toBeNull();
         const tomorrow = Date.now() + BRING_ASK_AGAIN_MS;
         const waiting = (await pendingBringOffer(me.publicKey, local.url, tomorrow))!;
         expect(waiting).toMatchObject({ accepted: false, waitsForOffer: true });
         expect(await planBring(waiting, me)).toBe('waiting');
-
-        // Their own Offer, posted there as the app posts one.
-        const listed = await signedPost(local.url, '/api/marketplace/posts', {
-            type: 'offer', category: 'food', title: 'Worm castings', description: 'A bucket', credits: 0, priceType: 'fixed',
-            authorPublicKey: me.publicKey, lat: -28.54, lng: 153.51, photos: [PNG],
-        }, me);
-        expect(await listed.json()).toMatchObject({ success: true });
-
-        const asked = (await pendingBringOffer(me.publicKey, local.url, tomorrow))!;
-        const plan = await planBring(asked, me) as BringPlan;
-        expect(plan.bring.map((p) => p.title)).toEqual(['A spade', 'A rake']);
-        const second = await runBring(asked, plan, me);
-        expect(second).toEqual({ brought: 2, lines: [], kept: false, held: false });
-        await settleBringOffer(asked, second);
-        expect((await rowsOn(local, me.publicKey)).map((p) => [p.type, p.title])).toEqual([['offer', 'Worm castings'], ['need', 'A spade'], ['need', 'A rake']]);
-        expect(await pendingBringOffer(me.publicKey, local.url, tomorrow)).toBeNull();
-    }, START_MS);
-
-    it('an Offer listed there and taken down still opens the wait: the phone reads it as the node counts it', async () => {
-        const me = await memberOfBoth('Jude');
-        await listOnGlobal(me, 'need', 'A hoe', 1);
-        const offer = await offerFor(me);
-        const accepted = { ...offer, accepted: true };
-        await settleBringOffer(accepted, await runBring(accepted, await planBring(accepted, me) as BringPlan, me));
+        expect(await rowsOn(local, me.publicKey)).toEqual([]);
 
         const listed = await signedPost(local.url, '/api/marketplace/posts', {
-            type: 'offer', category: 'food', title: 'Compost', description: 'A trailer load', credits: 0, priceType: 'fixed',
+            type: 'offer', category: 'food', title: 'Compost', description: 'A trailer load', price_c: 0, priceType: 'fixed',
             authorPublicKey: me.publicKey, lat: -28.54, lng: 153.51, photos: [PNG],
         }, me);
         const { post } = await listed.json() as { post: { id: string } };
         expect((await signedPost(local.url, '/api/marketplace/posts/remove', { id: post.id, authorPublicKey: me.publicKey }, me)).ok).toBe(true);
 
-        const asked = (await pendingBringOffer(me.publicKey, local.url, Date.now() + BRING_ASK_AGAIN_MS))!;
+        const asked = (await pendingBringOffer(me.publicKey, local.url, tomorrow))!;
         const plan = await planBring(asked, me) as BringPlan;
         expect(plan.bring?.map((p) => p.title)).toEqual(['A hoe']);
-        expect(await runBring(asked, plan, me)).toEqual({ brought: 1, lines: [], kept: false, held: false });
+        const second = await runBring(asked, plan, me);
+        expect(second).toEqual({ brought: 1, lines: [], kept: false, held: false });
+        await settleBringOffer(asked, second);
+        expect(await pendingBringOffer(me.publicKey, local.url, tomorrow)).toBeNull();
     }, START_MS);
 
     it('a key the global community doesn\'t know: its real refusal ends the offer, and a page in front of it doesn\'t', async () => {

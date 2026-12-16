@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<!-- Generated from packages/beanpool-guide/content/ja by packages/beanpool-guide/scripts/build.mjs. Do not edit by hand. -->
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ボイスメッセージ — BeanPool members' guide</title>
+    <meta name="description" content="文字を打つ代わりにメッセージを録音して、1対1のチャットやグループの鍵つきチャットで送れます。送れる場所、聞き方、サーバーが保管する期間、非公開のままの内容について説明します。">
+    <link rel="canonical" href="https://beanpool.org/guide/ja/voice-messages">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="BeanPool">
+    <meta property="og:title" content="ボイスメッセージ — BeanPool members' guide">
+    <meta property="og:description" content="文字を打つ代わりにメッセージを録音して、1対1のチャットやグループの鍵つきチャットで送れます。送れる場所、聞き方、サーバーが保管する期間、非公開のままの内容について説明します。">
+    <meta property="og:url" content="https://beanpool.org/guide/ja/voice-messages">
+    <meta property="og:image" content="https://beanpool.org/og-image.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="The BeanPool bean logo beside the words BeanPool and Exchange for Communities, Not Commercial Banks">
+    <meta property="og:locale" content="ja_JP">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="icon" type="image/png" href="../../favicon.png">
+    <link rel="stylesheet" href="../../fonts/fonts.css">
+    <link rel="stylesheet" href="../../style.css?v=2.5">
+    <style>
+        /* Width only: .legal-content's top margin is what clears the fixed navbar. */
+        .guide { max-width: 760px; }
+        .guide .kicker { color: var(--text-muted); font-size: 0.85rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 0.4rem; }
+        .guide .lede { font-size: 1.1rem; color: var(--text-secondary); margin-bottom: 1.5rem; }
+        .guide h3 { font-family: var(--font-header); color: var(--text-primary); font-size: 1.1rem; margin: 1.4rem 0 0.5rem; }
+        .guide strong { color: var(--text-primary); }
+        .guide .guide-list { list-style: none; padding: 0; margin: 1.5rem 0 0; }
+        .guide .guide-list li { margin: 0 0 0.75rem; }
+        .guide .guide-list a { display: block; padding: 1rem 1.15rem; border: 1px solid var(--border); border-radius: 12px; text-decoration: none; }
+        .guide .guide-list a span { display: block; color: var(--text-secondary); font-size: 0.95rem; margin-top: 0.2rem; }
+        .guide .guide-toc { border: 1px solid var(--border); border-radius: 12px; padding: 0.9rem 1.15rem; margin: 1rem 0 0.5rem; }
+        .guide .guide-toc h2 { margin: 0 0 0.4rem; font-size: 1rem; }
+        .guide .guide-toc ul { margin: 0; padding-left: 1.1rem; }
+        .guide .guide-toc a { display: inline-block; padding: 0.7rem 0; min-height: 48px; box-sizing: border-box; }
+        .guide h2[id], .guide h3[id] { scroll-margin-top: 110px; }
+        .guide .guide-manual, .guide .guide-related { margin-top: 2.5rem; }
+        .guide .guide-foot { margin-top: 2.5rem; padding-top: 1.25rem; border-top: 1px solid var(--border); color: var(--text-muted); font-size: 0.95rem; }
+        .guide-nav .nav-links { gap: 1.25rem; }
+        /* The site hides nav links on phones (the home page has a menu instead); these stay, as 48px targets. */
+        @media (max-width: 768px) { .guide-nav .nav-links a { display: inline-flex !important; align-items: center; min-height: 48px; } }
+        @media (max-width: 480px) {
+            .guide { margin-left: 16px; margin-right: 16px; padding: 1.5rem 1.1rem; }
+            .guide-nav .logo span { display: none; }
+            /* Three links don't fit beside the logo at 320px with large text; the bean logo already goes home. */
+            .guide-nav .nav-inner { padding-left: 16px; padding-right: 16px; }
+            .guide-nav .nav-links a.guide-nav-home { display: none !important; }
+        }
+    </style>
+</head>
+<body>
+    <nav id="navbar" class="guide-nav">
+        <div class="nav-inner">
+            <a href="../../index.html" class="logo"><img src="../../bean.png" alt="BeanPool" style="width: 44px; height: 44px; object-fit: contain; vertical-align: middle; margin-right: 0.2rem;" /> <span>BeanPool</span></a>
+            <div class="nav-links">
+                <a href="../index.html">Members' guide</a>
+                <a href="../../help.html">Help</a>
+                <a href="../../index.html" class="guide-nav-home">Home</a>
+            </div>
+        </div>
+    </nav>
+
+    <main class="legal-content glass-panel guide">
+        <p class="kicker"><a href="../index.html">Members' guide</a> · <a href="../index.html#talk">チャット</a></p>
+        <h1>ボイスメッセージ</h1>
+        <p class="lede">文字を打つ代わりにメッセージを録音して、1対1のチャットやグループの鍵つきチャットで送れます。送れる場所、聞き方、サーバーが保管する期間、非公開のままの内容について説明します。</p>
+        <p class="guide-stale-note">This page is newer in English.</p>
+        <h2>送れる場所</h2>
+        <ul>
+            <li><strong>1対1のチャット</strong>で、ふつうのチャットになっている場合です。最初のメッセージがまだメッセージリクエストのあいだは送れません。</li>
+            <li><strong>グループのチャット</strong>で、エンドツーエンドで鍵がかかっている場合です。</li>
+            <li>スマートフォンと、Webアプリ（Chrome、Edge、Safari）で送れます。</li>
+        </ul>
+        <p>イベントチャットや事業体のチャット（コミュニティのサーバーが読めるもの）、メッセージリクエスト、フォーラム、ほかのコミュニティの人とのチャットでは、ボイスメッセージを送れません。マイクが表示されるのは、コミュニティのサーバーがボイスメッセージに対応している場合だけです。古いサーバーは対応しておらず、その場合はマイクがありません。録音中にその状況が変わった場合は、録音は残り、入力欄に「このコミュニティでは、まだボイスメッセージを使えません。何も送信されていません。」と表示されます。</p>
+        <p>メッセージリクエストで誰かから届いたボイスメッセージは、「🎤 ボイスメッセージ：承認すると表示されます」と表示されます。承認するまで取得されません。</p>
+        <h2>スマートフォンで録音する</h2>
+        <p>入力欄が空のとき、送信ボタンはマイクになっています。</p>
+        <ul>
+            <li><strong>長押しして録音し、指を離すと送信されます。</strong>録音中はマイクが赤くなり、時計が進みます。</li>
+            <li><strong>左にスライドしてキャンセル</strong>します（「スライドしてキャンセル」）。何も送信されません。</li>
+            <li><strong>上にスライドしてロック</strong>すると、指を離せます。停止をタップして、再生して確認したり、ごみ箱で削除したり、送信したりできます。</li>
+            <li>1秒より短いと何も送信されず、入力欄の上に「長押しして録音」と表示されます。</li>
+            <li>録音は最長3分です。3:00になると自動で止まり、送信を待ちます。</li>
+            <li>スクリーンリーダーがオンのとき、または文字が1.5倍以上のときは、長押しの必要はありません。タップして開始（<strong>ボイスメッセージを録音</strong>）し、もう一度タップして停止します。</li>
+        </ul>
+        <p>最初に使うときだけ、マイクを長押しすると、BeanPool にマイクの使用を許可するようスマートフォンに求めます。それより前に求めることはありません。BeanPool のマイクがオフの場合、アプリには「BeanPool のマイクがオフです」と表示され、<strong>設定を開く</strong>があります。</p>
+        <p>ほかのアプリに切り替えると録音は止まり、送信するか削除するかを選べるよう残されます。自動で送信されることはありません。チャットから離れると、送信していない録音は破棄されます。ボイスメッセージを送れなかった場合、アプリには「ボイスメッセージは送信されていません」と表示され、録音は残るので、もう一度試せます。</p>
+        <h2>Webアプリで録音する</h2>
+        <p>マイクをクリックして開始し、終わったら停止します。そのあと、再生して確認したり、削除したり、送信したりできます。最初のクリックで、サイトにマイクの使用を許可するようブラウザに求めます。ブラウザが拒否した場合、Webアプリには「このサイトのマイクがオフです。ブラウザのサイト設定で許可してから、もう一度お試しください。」と表示されます。1秒より短いと何も送信されません。「短すぎて送信できません。1秒以上録音してください。」</p>
+        <ul>
+            <li><strong>Firefox</strong> はボイスメッセージを再生できますが、録音はできません。代わりにWebアプリには「このブラウザではボイスメッセージを録音できません。Chrome、Edge、Safari、スマホアプリなら録音できます。」と表示されます。</li>
+            <li><strong>家庭内ネットワークなど、通常のhttpで開いたコミュニティのページ</strong>でも録音できません。「このアドレスではボイスメッセージを録音できません。スマホアプリなら録音できます。」</li>
+        </ul>
+        <h2>聞く</h2>
+        <ul>
+            <li>再生をタップします。波形に沿ってドラッグすると、位置を移動できます。</li>
+            <li>速度ボタンは1×、1.5×、2×の順に切り替わり、選んだ速度を覚えています。</li>
+            <li>1つが終わると、チャット内ですぐ次のボイスメッセージが、自分のものではなく、まだ再生していなければ自動で再生されます。同時に再生されるのは1つだけです。</li>
+            <li>スマートフォンでは、サイレントモードでもスピーカーから再生されます。チャットから離れたり、ほかのアプリに切り替えたりすると止まります。Webアプリでは、チャットから離れると止まります。</li>
+            <li>聞いたことは誰にも通知されません。2つの青いチェックは、これまでどおりメッセージが読まれたことを示します。</li>
+        </ul>
+        <p>スマートフォンでは、チャット一覧に「🎤 ボイスメッセージ」と表示されます。ホームのチャットカードと引用された返信には、どちらのアプリでも表示されます。通知は「新しいメッセージがあります。」とだけ表示されます（グループでは「あなたのグループのひとつに新しいメッセージがあります。」）。</p>
+        <p>ボイスメッセージは編集できません。ほかのメッセージと同じように、自分のものは削除できます。「メッセージ」を参照してください。</p>
+        <p>ボイスメッセージが再生できない場合は、理由が表示されます。「このボイスメッセージは再生できません。」（Webアプリでは、ブラウザがその音声を再生できない場合に「このブラウザではこのボイスメッセージを再生できません。」）、または「ボイスメッセージを利用できません。タップしてもう一度お試しください。」</p>
+        <h2>保管される期間</h2>
+        <p>コミュニティのサーバーは、ボイスメッセージを30日間保管し、そのあと音声を削除します。メッセージ自体はチャットに残ります。</p>
+        <ul>
+            <li><strong>スマートフォンでは</strong>、送信または再生した音声がスマートフォンに最大200 MBまで保管され、古いものから消えていきます。スマートフォンで再生したことのあるボイスメッセージは、30日たっても再生できます。</li>
+            <li><strong>Webアプリでは</strong>、ブラウザには何も保管されません。30日たったあとや、一度も再生していないスマートフォンでは、メッセージに「このボイスメッセージは、もうサーバーにありません。」と表示されます。</li>
+            <li>グループのチャットで報告されたボイスメッセージは、報告が待機中のあいだ、モデレーターのために保管されます。</li>
+        </ul>
+        <p>ボイスメッセージは、1日に送れる写真の量に含まれます（コミュニティが別の量を設定していない限り、1日100 MB）。上限を超えると、アプリには「今日は写真をたくさん共有しました。明日もう一度お試しください。」と表示されます。</p>
+        <h2>非公開の内容</h2>
+        <p>ボイスメッセージは、送信される前に、スマートフォンまたはブラウザ上で、そのチャットの写真と同じ鍵で鍵がかけられ、あなたの署名が付きます。コミュニティのサーバーは聞くことができません。サーバーが知っているのは、サイズ（おおよその長さがわかります）と、誰が誰にいつ送ったかです。長さと波形は鍵の内側にあります。</p>
+        <p>ほかのメッセージと同じように、ボイスメッセージも報告できます（「問題の通報」を参照）。コミュニティのモデレーターは、まだ設定で報告されたボイスメッセージを再生できません。報告されたこと、誰が送ったか、そしてあなたの理由が表示されます。</p>
+        <p>アカウントを削除すると、あなたが送ったすべてのボイスメッセージがコミュニティのサーバーから削除されます。「アカウントの退会または削除」を参照してください。</p>
+        <h2 class="guide-related">Related</h2>
+        <ul class="guide-list">
+            <li><a href="messages.html"><strong>メッセージ</strong><span>チャットの開始、写真の送信、返信、リアクション、編集、削除、ミュート、公開範囲について説明します。</span></a></li>
+            <li><a href="groups.html"><strong>グループ</strong><span>グループとチャット、会話、グループの作成、メンバーの招待、招待による参加、グループ内投票について説明します。</span></a></li>
+            <li><a href="reporting.html"><strong>問題の通報</strong><span>投稿、イベント、パルスの投稿、プロジェクト、事業体についてコミュニティのモデレーターに通報します。</span></a></li>
+            <li><a href="notifications.html"><strong>通知設定</strong><span>スマートフォンに届く通知と、イベントのリマインダーを受け取るタイミングを選択します。</span></a></li>
+            <li><a href="privacy.html"><strong>プライバシー</strong><span>他のメンバーに公開される情報と、それを管理する設定について説明します。</span></a></li>
+            <li><a href="forum.html"><strong>フォーラム</strong><span>タイトルと返信のあるトピックを、セクションごとにコミュニティのメンバー向けにまとめた場所です。フォーラムの場所、投稿、グローバルコミュニティでの新しい人の最初のトピック、トピックのフォロー、読める人について説明します。</span></a></li>
+        </ul>
+        <p class="guide-foot">The same guide is in the BeanPool app, and works there without a connection: open Settings, then "Help &amp; how it works" under BeanPool. Every other rule, guide and manual is in the <a href="../../help.html">Help Centre</a>. Guide version 9.</p>
+    </main>
+</body>
+</html>

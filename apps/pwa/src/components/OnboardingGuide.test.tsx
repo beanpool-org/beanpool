@@ -11,6 +11,13 @@ describe('OnboardingGuide Accessibility', () => {
         expect(screen.getByRole('heading', { name: /Where to Start\?/i })).toBeInTheDocument();
     });
 
+    it('says the one credit rule (DESIGN-credit-unlock-offer-fable.md D1): only credit someone gave you waits for a first Offer', () => {
+        const { container } = render(<OnboardingGuide />);
+        expect(container).toHaveTextContent('Share one thing you could offer. When someone gives you credit, your first Offer opens it. Beans you hold are always yours to spend.');
+        // The old block went everywhere: nothing says a member must list an Offer before a Need or a take-up.
+        expect(container).not.toHaveTextContent(/Contributions First|before you can post Needs/);
+    });
+
     it('hides decorative emojis from assistive technology', () => {
         const { container } = render(<OnboardingGuide />);
 

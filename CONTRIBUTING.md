@@ -142,13 +142,13 @@ BeanPool is governed as a **commons**. No single organisation or individual owns
 
 BeanPool is licensed under the [GNU Affero General Public License v3.0](LICENSE) (AGPL-3.0-only); see [NOTICE](NOTICE). By contributing to this repository you agree that your contributions are licensed under the same licence.
 
-As Signal does, outside contributors sign a short Contributor Licence Agreement; see [Signing the CLA](#signing-the-cla) below.
+Outside contributors sign a short Contributor Licence Agreement before a first contribution is merged; see [Signing the CLA](#signing-the-cla) below. Please open an issue before you send a pull request.
 
 ## Signing the CLA
 
-BeanPool's code is open under the AGPL, and you keep the copyright in what you contribute. The [CLA](CLA.md) gives the project the rights it needs to keep releasing BeanPool, including through places such as Apple's App Store, while the code itself stays open.
+BeanPool's code is open under the AGPL, and you keep the copyright in what you contribute. The [CLA](CLA.md) gives Cytec Pty Ltd, which maintains BeanPool, the rights it needs to keep releasing BeanPool, including through places such as Apple's App Store.
 
-The CLA assistant asks you to sign on your first pull request, with one comment on that pull request; you sign once and it covers your later contributions. Bots (such as the Jules bot and Dependabot) and the maintainer's own commits are exempt.
+You sign once, with one comment on your first pull request; [the CLA](CLA.md#how-to-sign) gives the words to use. It covers your later contributions too. Bots (such as the Jules bot and Dependabot) and the maintainer's own commits are exempt.
 
 ---
 

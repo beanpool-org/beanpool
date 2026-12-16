@@ -141,13 +141,9 @@ BeanPool is governed as a **commons**. No single organisation or individual owns
 
 BeanPool is licensed under the [GNU Affero General Public License v3.0](LICENSE) (AGPL-3.0-only); see [NOTICE](NOTICE). By contributing to this repository you agree that your contributions are licensed under the same licence.
 
-You keep the copyright in what you write. The AGPL alone can clash with the terms of app stores such as Apple's, so everyone other than the maintainer also gives one extra permission. Write this comment on your first pull request, from the GitHub account you contribute with:
+By contributing you also agree that Cytec Pty Ltd, which publishes the BeanPool apps, can include your work in them on the app stores. We credit everyone who contributes.
 
-> My contributions to BeanPool are licensed under AGPL-3.0-only. I also give Cytec Pty Ltd permission to distribute them as part of BeanPool through app stores, including Apple's and Google's, under those stores' terms.
-
-Cytec Pty Ltd is the company that publishes the BeanPool apps. You write the comment once and it covers your later contributions too. We can't merge your first contribution without it. Bots, such as the Jules bot and Dependabot, don't need to write it.
-
-Please open an issue before you send a pull request.
+If you are new to the project, please open an issue before you send a pull request.
 
 ---
 

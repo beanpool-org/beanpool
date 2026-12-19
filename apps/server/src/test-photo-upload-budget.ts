@@ -29,6 +29,7 @@ import sharp from 'sharp';
 import Database from 'better-sqlite3';
 import { setMemberPhoto } from '@beanpool/engine';
 import { signRequest, SIGNED_FOR_HEADER, signedForHost } from './signed-request-test-helper.js';
+import { localFetch } from './keepalive-test-fetch.js';
 
 let run = 0, passed = 0;
 const fails: string[] = [];
@@ -55,7 +56,11 @@ async function req(method: string, p: string, id?: Id, body?: any): Promise<{ st
     const s = body === undefined ? '' : JSON.stringify(body);
     const headers: Record<string, string> = id ? signedHeaders(method, p, s, id) : {};
     if (body !== undefined) headers['Content-Type'] = 'application/json';
-    const res = await fetch(`${BASE}${p}`, { method, headers, body: body === undefined ? undefined : s });
+    // localFetch, not fetch: section 7's restart child runs under spawnSync, which holds this process's loop (the
+    // server's and fetch's) for the child's whole run, past the server's keep-alive close when the machine is busy.
+    // fetch's own idle clock doesn't count the hold, so its next call rode a kept socket the server was closing that
+    // same turn (read ECONNRESET, nightlies 13 and 20 Dec). localFetch closes a socket idle more than 3 s first.
+    const res = await localFetch(`${BASE}${p}`, { method, headers, body: body === undefined ? undefined : s });
     const t = await res.text(); let json: any; try { json = JSON.parse(t); } catch { json = t; }
     return { status: res.status, headers: res.headers, body: json };
 }

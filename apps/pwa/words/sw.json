@@ -312,7 +312,6 @@
   "BeanPool: help and how it works": "BeanPool: usaidizi na jinsi inavyofanya kazi",
   "Beans": "Maharagwe",
   "Beans from a member you blocked": "Maharagwe kutoka kwa mwanachama uliyemzuia",
-  "Beans held in trust.": "Maharagwe yameshikiliwa kwa amana.",
   "Before you start": "Kabla hujaanza",
   "Bid approved! The Beans are held in trust.": "Zabuni imeidhinishwa! Fedha za amana zimefungwa kwa uaminifu.",
   "Bid declined.": "Zabuni imekataliwa.",
@@ -1479,8 +1478,6 @@
   "Pay Beans from the Commons pool straight into a project's or enterprise's account": "Lipa Maharagwe kutoka Hazina ya Pamoja moja kwa moja kwenye akaunti ya mradi au ya shirika",
   "Pay off a project's or enterprise's debt": "Lipa deni la mradi au la shirika",
   "Pay whom?": "Mlipe nani?",
-  "Payment of Beans released to the provider.": "Malipo ya maharagwe yametolewa kwa mtoa huduma.",
-  "Payment of Beans released to you.": "Malipo ya maharagwe yametolewa kwako.",
   "Payment of {n} Beans released to the provider.|Payment of {n} Beans released to the provider.": {
     "one": "Malipo ya maharagwe {n} yametolewa kwa mtoa huduma.",
     "other": "Malipo ya maharagwe {n} yametolewa kwa mtoa huduma."
@@ -2376,7 +2373,6 @@
   "Transport & Rides": "Usafiri na Safari",
   "Trust Profile": "Wasifu wa Uaminifu",
   "Trust grows with the real value you trade. Trading with someone NEW counts fastest — value with any one partner is capped, so a wide circle beats repeat trades with the same person.": "Uaminifu unakua kutokana na thamani halisi unayofanya biashara. Kufanya biashara na mtu MPYA kunahesabiwa haraka zaidi — thamani na mshirika mmoja ina kikomo, kwa hivyo mduara mpana ni bora kuliko kurudia biashara na mtu yuleyule.",
-  "Trust hold cancelled and funds refunded.": "Uzuiaji wa amana umeghairiwa na fedha zimerejeshwa.",
   "Trust-Backed Credit": "Mkopo Unaoungwa Mkono na Uaminifu",
   "Trusted-trader recognition": "Utambuzi kama mfanyabiashara anayeaminika",
   "Try adjusting your filters or expanding your search to see more results.": "Jaribu kurekebisha vichujio au kupanua utafutaji wako ili kuona matokeo zaidi.",

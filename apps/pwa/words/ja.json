@@ -304,7 +304,6 @@
   "BeanPool: help and how it works": "BeanPool: ヘルプと仕組み",
   "Beans": "豆",
   "Beans from a member you blocked": "ブロックしたメンバーからの豆",
-  "Beans held in trust.": "豆は預かり中です。",
   "Before you start": "始める前に",
   "Bid approved! The Beans are held in trust.": "提案が承認されました！信託エスクローに資金が預けられました。",
   "Bid declined.": "提案を辞退しました。",
@@ -1458,8 +1457,6 @@
   "Pay Beans from the Commons pool straight into a project's or enterprise's account": "コモンズプールからプロジェクトまたは事業体のアカウントに直接豆を支払う",
   "Pay off a project's or enterprise's debt": "プロジェクトまたは事業体の債務を返済",
   "Pay whom?": "誰に支払いますか？",
-  "Payment of Beans released to the provider.": "豆の支払いが提供者に実行されました。",
-  "Payment of Beans released to you.": "豆の支払いがあなたに実行されました。",
   "Payment of {n} Beans released to the provider.|Payment of {n} Beans released to the provider.": {
     "other": "{n}豆の支払いが提供者に実行されました。"
   },
@@ -2336,7 +2333,6 @@
   "Transport & Rides": "送迎・運送",
   "Trust Profile": "信頼プロフィール",
   "Trust grows with the real value you trade. Trading with someone NEW counts fastest — value with any one partner is capped, so a wide circle beats repeat trades with the same person.": "信用は取引した実際の価値とともに育ちます。新しい相手との取引が最も早く加算されます。1人の相手との取引価値には上限があるため、同じ相手との繰り返しよりも幅広い輪が効果的です。",
-  "Trust hold cancelled and funds refunded.": "預かりはキャンセルされ、資金が返金されました。",
   "Trust-Backed Credit": "信頼に支えられたクレジット",
   "Trusted-trader recognition": "信頼された取引相手としての認知",
   "Try adjusting your filters or expanding your search to see more results.": "条件を変更するか検索範囲を広げてみてください。",

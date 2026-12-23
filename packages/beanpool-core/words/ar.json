@@ -636,7 +636,6 @@
   "Prefers having space to think deeply and communicate asynchronously.": "يفضل توفر مساحة للتفكير العميق والتواصل غير المتزامن.",
   "Appreciates well-structured information and respect for thinking time.": "يقدّر المعلومات المنظمة جيدًا واحترام وقت التفكير.",
   "The Guardian": "الحارس",
-  "Loyalty, Trust & Resilience": "الوفاء والثقة والمرونة",
   "You prefer to plan ahead, look after shared resources and keep commitments. Works best when roles are clear and people follow through on what they say.": "تفضل التخطيط المسبق، ورعاية الموارد المشتركة، والوفاء بالالتزامات. تعمل بأفضل شكل عندما تكون الأدوار واضحة ويلتزم الجميع بوعودهم.",
   "Anticipating risks and preparing backup solutions": "توقع المخاطر وإعداد حلول بديلة",
   "Fierce loyalty to community members and shared commitments": "وفاء وإخلاص كبير لأعضاء المجتمع والالتزامات المشتركة",
@@ -3572,5 +3571,9 @@
     "other": "{beans} فاصوليا من {name} و{n} شخص آخر بانتظارك. شارك شيئًا واحدًا يمكنك تقديمه، وتصبح لك لتستخدمها."
   },
   "Share one thing you could offer first. Then ask for anything.": "شارك أولًا شيئًا واحدًا يمكنك تقديمه. ثم اطلب ما تشاء.",
-  "Not now": "ليس الآن"
+  "Not now": "ليس الآن",
+  "Beans held in trust.": "فاصوليا محفوظة في الضمان.",
+  "Payment of Beans released to the provider.": "تم تحرير دفعة فاصوليا لمقدّم الخدمة.",
+  "Payment of Beans released to you.": "تم تحرير دفعة فاصوليا إليك.",
+  "Trust hold cancelled and funds refunded.": "تم إلغاء الضمان واسترداد الرصيد."
 }

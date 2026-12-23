@@ -504,7 +504,6 @@
   "Prefers having space to think deeply and communicate asynchronously.": "Prefiere tener espacio para pensar a fondo y comunicarse de forma asíncrona.",
   "Appreciates well-structured information and respect for thinking time.": "Aprecia la información bien estructurada y el respeto por el tiempo de reflexión.",
   "The Guardian": "El Guardián",
-  "Loyalty, Trust & Resilience": "Lealtad, confianza y resiliencia",
   "You prefer to plan ahead, look after shared resources and keep commitments. Works best when roles are clear and people follow through on what they say.": "Prefieres planificar con antelación, cuidar los recursos compartidos y cumplir los compromisos. Funciona mejor cuando los roles son claros y las personas cumplen lo que dicen.",
   "Anticipating risks and preparing backup solutions": "Anticipar riesgos y preparar soluciones de respaldo",
   "Fierce loyalty to community members and shared commitments": "Lealtad incondicional hacia los miembros de la comunidad y los compromisos compartidos",
@@ -3044,5 +3043,9 @@
     "other": "Tus {beans} frijoles de {name} y {n} personas más te están esperando. Comparte una cosa que podrías ofrecer y serán tuyos para usar."
   },
   "Share one thing you could offer first. Then ask for anything.": "Primero comparte una cosa que podrías ofrecer. Luego pide lo que quieras.",
-  "Not now": "Ahora no"
+  "Not now": "Ahora no",
+  "Beans held in trust.": "Frijoles retenidos en custodia.",
+  "Payment of Beans released to the provider.": "Pago de frijoles liberado al proveedor.",
+  "Payment of Beans released to you.": "Pago de frijoles liberado para ti.",
+  "Trust hold cancelled and funds refunded.": "Retención en custodia cancelada y fondos reembolsados."
 }

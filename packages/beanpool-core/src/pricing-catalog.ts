@@ -397,7 +397,13 @@ const PRICING_UNIT_WORDS: Readonly<Record<string, WordKey>> = {
     walk: word('walk', 'pricing guide: a price per …'),
 };
 
-const CATALOG_BY_ID: ReadonlyMap<string, PricingGuideItem> = new Map(DEFAULT_PRICING_CATALOG.map((item) => [item.id, item]));
+/** The catalog's own words by item id: each a word() key from the table above (so t() takes it). */
+interface CatalogWords { name: WordKey; description: WordKey; seasonalityHint?: WordKey }
+const CATALOG_WORDS: ReadonlyMap<string, CatalogWords> = new Map(DEFAULT_PRICING_CATALOG.map((item) => [item.id, {
+    name: item.name as WordKey,
+    description: item.description as WordKey,
+    ...(item.seasonalityHint !== undefined ? { seasonalityHint: item.seasonalityHint as WordKey } : {}),
+}]));
 
 /** A guide item's words as a member reads them: what the Pricing Guide draws, and what a picked item fills an Offer with. */
 export interface PricingItemWords {
@@ -414,14 +420,14 @@ export interface PricingItemWords {
  * written. A unit is shown through t() when the catalog knows it.
  */
 export function pricingItemWords(item: Pick<PricingGuideItem, 'id' | 'name' | 'description' | 'seasonalityHint' | 'unit'>): PricingItemWords {
-    const ours = CATALOG_BY_ID.get(item.id);
-    const shown = (sent: string | undefined, catalog: string | undefined): string | undefined =>
-        sent !== undefined && catalog !== undefined && sent === catalog ? t(catalog as WordKey) : sent;
+    const ours = CATALOG_WORDS.get(item.id);
     const unit = typeof item.unit === 'string' && Object.prototype.hasOwnProperty.call(PRICING_UNIT_WORDS, item.unit) ? t(PRICING_UNIT_WORDS[item.unit]) : item.unit;
+    const hint = item.seasonalityHint === undefined ? undefined
+        : ours?.seasonalityHint !== undefined && item.seasonalityHint === ours.seasonalityHint ? t(ours.seasonalityHint) : item.seasonalityHint;
     return {
-        name: shown(item.name, ours?.name) ?? '',
-        description: shown(item.description, ours?.description) ?? '',
-        ...(item.seasonalityHint !== undefined ? { seasonalityHint: shown(item.seasonalityHint, ours?.seasonalityHint) } : {}),
+        name: ours && item.name === ours.name ? t(ours.name) : item.name,
+        description: ours && item.description === ours.description ? t(ours.description) : item.description,
+        ...(hint !== undefined ? { seasonalityHint: hint } : {}),
         ...(unit !== undefined ? { unit } : {}),
     };
 }

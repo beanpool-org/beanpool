@@ -312,7 +312,6 @@
   "BeanPool: help and how it works": "BeanPool: βοήθεια και πώς λειτουργεί",
   "Beans": "Φασόλια",
   "Beans from a member you blocked": "Φασόλια από μέλος που έχετε αποκλείσει",
-  "Beans held in trust.": "Φασόλια σε καταπίστευμα.",
   "Before you start": "Πριν ξεκινήσεις",
   "Bid approved! The Beans are held in trust.": "Η προσφορά εγκρίθηκε! Τα κεφάλαια μεσεγγύησης κλειδώθηκαν.",
   "Bid declined.": "Η προσφορά απορρίφθηκε.",
@@ -1478,8 +1477,6 @@
   "Pay Beans from the Commons pool straight into a project's or enterprise's account": "Πληρωμή φασολιών από το κοινό ταμείο απευθείας στον λογαριασμό έργου ή εγχειρήματος",
   "Pay off a project's or enterprise's debt": "Εξόφληση χρέους έργου ή εγχειρήματος",
   "Pay whom?": "Ποιον να πληρώσουμε;",
-  "Payment of Beans released to the provider.": "Η πληρωμή φασολιών αποδεσμεύτηκε στον πάροχο.",
-  "Payment of Beans released to you.": "Η πληρωμή φασολιών αποδεσμεύτηκε σε εσάς.",
   "Payment of {n} Beans released to the provider.|Payment of {n} Beans released to the provider.": {
     "one": "Η πληρωμή {n} φασολιού αποδεσμεύτηκε στον πάροχο.",
     "other": "Η πληρωμή {n} φασολιών αποδεσμεύτηκε στον πάροχο."
@@ -2375,7 +2372,6 @@
   "Transport & Rides": "Μεταφορές & Διαδρομές",
   "Trust Profile": "Προφίλ εμπιστοσύνης",
   "Trust grows with the real value you trade. Trading with someone NEW counts fastest — value with any one partner is capped, so a wide circle beats repeat trades with the same person.": "Η εμπιστοσύνη αυξάνεται με την πραγματική αξία των συναλλαγών σας. Οι συναλλαγές με κάποιον ΝΕΟ μετρούν ταχύτερα — η αξία με έναν συγκεκριμένο συνεργάτη έχει ανώτατο όριο, επομένως ένας ευρύς κύκλος υπερτερεί των επαναλαμβανόμενων συναλλαγών με το ίδιο άτομο.",
-  "Trust hold cancelled and funds refunded.": "Η δέσμευση καταπιστεύματος ακυρώθηκε και τα κεφάλαια επιστράφηκαν.",
   "Trust-Backed Credit": "Πίστωση βασισμένη στην εμπιστοσύνη",
   "Trusted-trader recognition": "Αναγνώριση ως αξιόπιστος συναλλασσόμενος",
   "Try adjusting your filters or expanding your search to see more results.": "Προσαρμόστε τα φίλτρα ή επεκτείνετε την αναζήτηση για περισσότερα αποτελέσματα.",

@@ -504,7 +504,6 @@
   "Prefers having space to think deeply and communicate asynchronously.": "Προτιμά να έχει χώρο για βαθιά σκέψη και ασύγχρονη επικοινωνία.",
   "Appreciates well-structured information and respect for thinking time.": "Εκτιμά τις καλά δομημένες πληροφορίες και τον σεβασμό στον χρόνο σκέψης.",
   "The Guardian": "Ο Θεματοφύλακας",
-  "Loyalty, Trust & Resilience": "Αφοσίωση, Εμπιστοσύνη & Ανθεκτικότητα",
   "You prefer to plan ahead, look after shared resources and keep commitments. Works best when roles are clear and people follow through on what they say.": "Προτιμάτε να σχεδιάζετε εκ των προτέρων, να φροντίζετε τους κοινούς πόρους και να τηρείτε δεσμεύσεις. Αποδίδει καλύτερα όταν οι ρόλοι είναι σαφείς και οι άνθρωποι τηρούν τον λόγο τους.",
   "Anticipating risks and preparing backup solutions": "Πρόβλεψη κινδύνων και προετοιμασία εναλλακτικών λύσεων",
   "Fierce loyalty to community members and shared commitments": "Έντονη αφοσίωση στα μέλη της κοινότητας και στις κοινές δεσμεύσεις",
@@ -3044,5 +3043,9 @@
     "other": "Τα {beans} φασόλια σας από {name} και {n} ακόμη άτομα σας περιμένουν. Μοιραστείτε ένα πράγμα που θα μπορούσατε να προσφέρετε, και θα είναι δικά σας για χρήση."
   },
   "Share one thing you could offer first. Then ask for anything.": "Μοιραστείτε πρώτα ένα πράγμα που θα μπορούσατε να προσφέρετε. Μετά ζητήστε ό,τι θέλετε.",
-  "Not now": "Όχι τώρα"
+  "Not now": "Όχι τώρα",
+  "Beans held in trust.": "Φασόλια σε καταπίστευμα.",
+  "Payment of Beans released to the provider.": "Η πληρωμή φασολιών αποδεσμεύτηκε στον πάροχο.",
+  "Payment of Beans released to you.": "Η πληρωμή φασολιών αποδεσμεύτηκε σε εσάς.",
+  "Trust hold cancelled and funds refunded.": "Η δέσμευση καταπιστεύματος ακυρώθηκε και τα κεφάλαια επιστράφηκαν."
 }

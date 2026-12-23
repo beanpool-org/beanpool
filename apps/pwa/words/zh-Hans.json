@@ -304,7 +304,6 @@
   "BeanPool: help and how it works": "BeanPool：帮助与运作方式",
   "Beans": "豆子",
   "Beans from a member you blocked": "来自被你屏蔽成员的豆子",
-  "Beans held in trust.": "豆子已托管。",
   "Before you start": "开始之前",
   "Bid approved! The Beans are held in trust.": "投标已批准！托管资金已存入信托。",
   "Bid declined.": "投标已拒绝。",
@@ -1458,8 +1457,6 @@
   "Pay Beans from the Commons pool straight into a project's or enterprise's account": "从公共资金池直接向项目或企业账户支付豆子",
   "Pay off a project's or enterprise's debt": "偿还项目或企业的债务",
   "Pay whom?": "付款给谁？",
-  "Payment of Beans released to the provider.": "豆子款项已发放给提供方。",
-  "Payment of Beans released to you.": "豆子款项已发放给你。",
   "Payment of {n} Beans released to the provider.|Payment of {n} Beans released to the provider.": {
     "other": "{n} 个豆子的款项已发放给提供方。"
   },
@@ -2336,7 +2333,6 @@
   "Transport & Rides": "交通与拼车",
   "Trust Profile": "信任档案",
   "Trust grows with the real value you trade. Trading with someone NEW counts fastest — value with any one partner is capped, so a wide circle beats repeat trades with the same person.": "信任随着你交易的真实价值而增长。与新成员交易累积最快 — 与单一伙伴的交易价值有上限，因此拓展广泛的圈子胜过与同一人重复交易。",
-  "Trust hold cancelled and funds refunded.": "托管已取消，资金已退还。",
   "Trust-Backed Credit": "信任担保的信用",
   "Trusted-trader recognition": "受信任交易者认可",
   "Try adjusting your filters or expanding your search to see more results.": "尝试调整筛选条件或扩大搜索范围以查看更多结果。",

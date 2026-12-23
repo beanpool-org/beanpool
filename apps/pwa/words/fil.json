@@ -312,7 +312,6 @@
   "BeanPool: help and how it works": "BeanPool: tulong at kung paano ito gumagana",
   "Beans": "Munggo",
   "Beans from a member you blocked": "Munggo mula sa miyembrong na-block mo",
-  "Beans held in trust.": "Mga munggo na hawak sa tiwala.",
   "Before you start": "Bago ka magsimula",
   "Bid approved! The Beans are held in trust.": "Naaprubahan ang tawad! Naka-lock ang mga pondo sa escrow sa tiwala.",
   "Bid declined.": "Tinanggihan ang tawad.",
@@ -1479,8 +1478,6 @@
   "Pay Beans from the Commons pool straight into a project's or enterprise's account": "Magbayad ng munggo mula sa Commons Pool diretso sa account ng isang proyekto o negosyo",
   "Pay off a project's or enterprise's debt": "Bayaran ang utang ng isang proyekto o negosyo",
   "Pay whom?": "Bayaran sino?",
-  "Payment of Beans released to the provider.": "Pagbabayad ng munggo na na-release sa nagbigay.",
-  "Payment of Beans released to you.": "Pagbabayad ng munggo na na-release sa iyo.",
   "Payment of {n} Beans released to the provider.|Payment of {n} Beans released to the provider.": {
     "one": "Pagbabayad ng {n} munggo na na-release sa nagbigay.",
     "other": "Pagbabayad ng {n} munggo na na-release sa nagbigay."
@@ -2376,7 +2373,6 @@
   "Transport & Rides": "Transportasyon at Sakay",
   "Trust Profile": "Profile ng Tiwala",
   "Trust grows with the real value you trade. Trading with someone NEW counts fastest — value with any one partner is capped, so a wide circle beats repeat trades with the same person.": "Lumalago ang tiwala batay sa tunay na halagang kinakalakal mo. Pinakamabilis kung makikipagkalakalan sa BAGO — may limitasyon ang halaga sa bawat kapareha, kaya mas mabisa ang malawak na lupon kaysa paulit-ulit na kalakalan sa iisang tao.",
-  "Trust hold cancelled and funds refunded.": "Kinansela ang paghawak sa tiwala at naibalik ang pondo.",
   "Trust-Backed Credit": "Credit na Nakabatay sa Tiwala",
   "Trusted-trader recognition": "Pagkilala bilang pinagkakatiwalaang mangangalakal",
   "Try adjusting your filters or expanding your search to see more results.": "Subukang baguhin ang mga filter o palawakin ang paghahanap para sa higit pang resulta.",

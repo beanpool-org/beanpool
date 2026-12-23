@@ -312,7 +312,6 @@
   "BeanPool: help and how it works": "BeanPool: உதவி மற்றும் செயல்படும் விதம்",
   "Beans": "பயறுகள்",
   "Beans from a member you blocked": "நீங்கள் முடக்கிய உறுப்பினரிடமிருந்து வந்த பயறு",
-  "Beans held in trust.": "பயறுகள் நம்பிக்கைப் பொறுப்பில் வைக்கப்பட்டுள்ளன.",
   "Before you start": "நீங்கள் தொடங்குவதற்கு முன்",
   "Bid approved! The Beans are held in trust.": "ஏலத்திற்கு ஒப்புதல் அளிக்கப்பட்டது! பாதுகாப்புக் கணக்கு நிதி பூட்டப்பட்டது.",
   "Bid declined.": "ஏலம் நிராகரிக்கப்பட்டது.",
@@ -1478,8 +1477,6 @@
   "Pay Beans from the Commons pool straight into a project's or enterprise's account": "பொதுத் தொகுப்பிலிருந்து நேரடியாக ஒரு திட்டம் அல்லது கூட்டு முயற்சியின் கணக்கிற்குப் பயறுகளைச் செலுத்துதல்",
   "Pay off a project's or enterprise's debt": "ஒரு திட்டம் அல்லது கூட்டு முயற்சியின் கடனை அடைத்தல்",
   "Pay whom?": "யாருக்குச் செலுத்த வேண்டும்?",
-  "Payment of Beans released to the provider.": "பயறுகள் கட்டணம் வழங்குநருக்கு விடுவிக்கப்பட்டது.",
-  "Payment of Beans released to you.": "பயறுகள் கட்டணம் உங்களுக்கு விடுவிக்கப்பட்டது.",
   "Payment of {n} Beans released to the provider.|Payment of {n} Beans released to the provider.": {
     "one": "{n} பயறு கட்டணம் வழங்குநருக்கு விடுவிக்கப்பட்டது.",
     "other": "{n} பயறுகள் கட்டணம் வழங்குநருக்கு விடுவிக்கப்பட்டது."
@@ -2375,7 +2372,6 @@
   "Transport & Rides": "போக்குவரத்து & பயணங்கள்",
   "Trust Profile": "நம்பகத்தன்மை சுயவிவரம்",
   "Trust grows with the real value you trade. Trading with someone NEW counts fastest — value with any one partner is capped, so a wide circle beats repeat trades with the same person.": "நீங்கள் வர்த்தகம் செய்யும் உண்மையான மதிப்புடன் நம்பிக்கை வளர்கிறது. புதிய ஒருவருடன் வர்த்தகம் செய்வது விரைவாகக் கணக்கிடப்படுகிறது — ஒருவருடனான வர்த்தக மதிப்பிற்கு உச்சவரம்பு உள்ளதால், ஒரே நபருடன் பலமுறை வர்த்தகம் செய்வதை விட பலருடன் வர்த்தகம் செய்வதே சிறந்தது.",
-  "Trust hold cancelled and funds refunded.": "நம்பிக்கைப் பொறுப்பு ரத்து செய்யப்பட்டுத் தொகை திரும்ப வழங்கப்பட்டது.",
   "Trust-Backed Credit": "நம்பிக்கை ஆதரவு கிரெடிட்",
   "Trusted-trader recognition": "நம்பகமான வர்த்தகர் அங்கீகாரம்",
   "Try adjusting your filters or expanding your search to see more results.": "கூடுதல் முடிவுகளைக் காண வடிகட்டிகளை மாற்றவும் அல்லது தேடலை விரிவாக்கவும்.",

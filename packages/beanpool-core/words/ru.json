@@ -570,7 +570,6 @@
   "Prefers having space to think deeply and communicate asynchronously.": "Предпочитает время на размышления и переписку без спешки.",
   "Appreciates well-structured information and respect for thinking time.": "Ценит четкую структуру и уважение ко времени на обдумывание.",
   "The Guardian": "Хранитель",
-  "Loyalty, Trust & Resilience": "Верность, доверие и стойкость",
   "You prefer to plan ahead, look after shared resources and keep commitments. Works best when roles are clear and people follow through on what they say.": "Вам ближе бережное отношение к ресурсам, верность слову и забота наперед. Лучше всего, когда роли понятны и обещания выполняются.",
   "Anticipating risks and preparing backup solutions": "Предвидение рисков и подготовка запасных планов",
   "Fierce loyalty to community members and shared commitments": "Преданность сообществу и общим договоренностям",
@@ -3308,5 +3307,9 @@
     "other": "Ваши {beans} бобов от {name} и ещё {n} человека ждут вас. Поделитесь чем-то одним, что вы могли бы предложить, и сможете ими пользоваться."
   },
   "Share one thing you could offer first. Then ask for anything.": "Сначала поделитесь чем-то одним, что вы могли бы предложить. Потом просите о чём угодно.",
-  "Not now": "Не сейчас"
+  "Not now": "Не сейчас",
+  "Beans held in trust.": "Бобы удержаны на доверительном счёте.",
+  "Payment of Beans released to the provider.": "Оплата бобами переведена исполнителю.",
+  "Payment of Beans released to you.": "Оплата бобами переведена вам.",
+  "Trust hold cancelled and funds refunded.": "Удержание отменено, средства возвращены."
 }

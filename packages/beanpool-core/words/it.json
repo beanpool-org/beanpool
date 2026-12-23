@@ -504,7 +504,6 @@
   "Prefers having space to think deeply and communicate asynchronously.": "Preferisce avere spazio per riflettere a fondo e comunicare in modo asincrono.",
   "Appreciates well-structured information and respect for thinking time.": "Apprezza informazioni ben strutturate e il rispetto per i tempi di riflessione.",
   "The Guardian": "Il Guardiano",
-  "Loyalty, Trust & Resilience": "Lealtà, fiducia e resilienza",
   "You prefer to plan ahead, look after shared resources and keep commitments. Works best when roles are clear and people follow through on what they say.": "Preferisci pianificare in anticipo, prenderti cura delle risorse comuni e mantenere la parola. Funziona al meglio quando i ruoli sono chiari e ognuno mantiene gli impegni.",
   "Anticipating risks and preparing backup solutions": "Prevedere i rischi e preparare soluzioni di riserva",
   "Fierce loyalty to community members and shared commitments": "Profonda lealtà verso i membri della comunità e gli impegni presi",
@@ -3044,5 +3043,9 @@
     "other": "I tuoi {beans} fagioli da {name} e da altre {n} persone ti aspettano. Condividi una cosa che potresti offrire, e potrai usarli."
   },
   "Share one thing you could offer first. Then ask for anything.": "Prima condividi una cosa che potresti offrire. Poi chiedi quello che vuoi.",
-  "Not now": "Non ora"
+  "Not now": "Non ora",
+  "Beans held in trust.": "Fagioli vincolati in garanzia.",
+  "Payment of Beans released to the provider.": "Pagamento in fagioli sbloccato al fornitore.",
+  "Payment of Beans released to you.": "Pagamento in fagioli sbloccato a tuo favore.",
+  "Trust hold cancelled and funds refunded.": "Vincolo di garanzia annullato e fondi rimborsati."
 }

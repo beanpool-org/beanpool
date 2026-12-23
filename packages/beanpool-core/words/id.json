@@ -471,7 +471,6 @@
   "Prefers having space to think deeply and communicate asynchronously.": "Lebih suka ruang untuk berpikir mendalam dan berkomunikasi secara asinkron.",
   "Appreciates well-structured information and respect for thinking time.": "Menghargai informasi yang tersusun rapi dan ruang untuk mencerna pemikiran.",
   "The Guardian": "Sang Penjaga",
-  "Loyalty, Trust & Resilience": "Kesetiaan, Kepercayaan & Ketangguhan",
   "You prefer to plan ahead, look after shared resources and keep commitments. Works best when roles are clear and people follow through on what they say.": "Kamu suka merencanakan ke depan, menjaga sumber daya bersama, dan menepati janji. Paling cocok saat peran jelas dan orang-orang menepati ucapannya.",
   "Anticipating risks and preparing backup solutions": "Mengantisipasi risiko dan menyiapkan rencana cadangan",
   "Fierce loyalty to community members and shared commitments": "Sangat setia kepada anggota komunitas dan komitmen bersama",
@@ -2912,5 +2911,9 @@
     "other": "{beans} kacang dari {name} dan {n} orang lainnya sedang menunggumu. Bagikan satu hal yang bisa kamu tawarkan, dan kacang itu bisa kamu pakai."
   },
   "Share one thing you could offer first. Then ask for anything.": "Bagikan dulu satu hal yang bisa kamu tawarkan. Lalu minta apa saja.",
-  "Not now": "Nanti saja"
+  "Not now": "Nanti saja",
+  "Beans held in trust.": "Kacang disimpan dalam jaminan.",
+  "Payment of Beans released to the provider.": "Pembayaran kacang dilepaskan ke penyedia.",
+  "Payment of Beans released to you.": "Pembayaran kacang dilepaskan kepadamu.",
+  "Trust hold cancelled and funds refunded.": "Penahanan jaminan dibatalkan dan dana dikembalikan."
 }

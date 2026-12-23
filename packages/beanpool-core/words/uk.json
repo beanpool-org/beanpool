@@ -570,7 +570,6 @@
   "Prefers having space to think deeply and communicate asynchronously.": "Віддає перевагу простору для глибоких роздумів та асинхронному спілкуванню.",
   "Appreciates well-structured information and respect for thinking time.": "Цінує добре структуровану інформацію та повагу до часу на роздуми.",
   "The Guardian": "Охоронець",
-  "Loyalty, Trust & Resilience": "Вірність, довіра та стійкість",
   "You prefer to plan ahead, look after shared resources and keep commitments. Works best when roles are clear and people follow through on what they say.": "Ви любите планувати наперед, дбати про спільні ресурси та тримати слово. Найкраще розкривається, коли ролі чіткі, а люди виконують обіцяне.",
   "Anticipating risks and preparing backup solutions": "Передбачення ризиків і підготовка запасних рішень",
   "Fierce loyalty to community members and shared commitments": "Відданість учасникам спільноти та спільним зобов’язанням",
@@ -3308,5 +3307,9 @@
     "other": "Ваші {beans} боби від {name} та ще {n} людини чекають на вас. Поділіться чимось одним, що ви могли б запропонувати, і зможете ними користуватися."
   },
   "Share one thing you could offer first. Then ask for anything.": "Спершу поділіться чимось одним, що ви могли б запропонувати. Потім просіть про що завгодно.",
-  "Not now": "Не зараз"
+  "Not now": "Не зараз",
+  "Beans held in trust.": "Боби заблоковано в трасті.",
+  "Payment of Beans released to the provider.": "Оплату бобами переказано виконавцю.",
+  "Payment of Beans released to you.": "Оплату бобами переказано вам.",
+  "Trust hold cancelled and funds refunded.": "Трастове утримання скасовано, а кошти повернуто."
 }

@@ -504,7 +504,6 @@
   "Prefers having space to think deeply and communicate asynchronously.": "داشتن فضا برای تفکر عمیق و ارتباطات ناهمگام را ترجیح می‌دهد.",
   "Appreciates well-structured information and respect for thinking time.": "اطلاعات با ساختار منظم و احترام به زمان تأمل را ارج می‌نهد.",
   "The Guardian": "نگهبان",
-  "Loyalty, Trust & Resilience": "وفاداری، اعتماد و تاب‌آوری",
   "You prefer to plan ahead, look after shared resources and keep commitments. Works best when roles are clear and people follow through on what they say.": "شما ترجیح می‌دهید از قبل برنامه‌ریزی کنید، مراقب منابع مشترک باشید و به تعهدات عمل کنید. زمانی بهترین کارایی را دارد که نقش‌ها روشن بوده و افراد به حرف‌هایشان پایبند باشند.",
   "Anticipating risks and preparing backup solutions": "پیش‌بینی خطرات و آماده‌سازی راهکارهای پشتیبان",
   "Fierce loyalty to community members and shared commitments": "وفاداری عمیق به اعضای جامعه و تعهدات مشترک",
@@ -3044,5 +3043,9 @@
     "other": "{beans} لوبیای شما از طرف {name} و {n} نفر دیگر منتظر است. یک چیزی را که می‌توانید پیشنهاد بدهید به اشتراک بگذارید، و می‌توانید از آن‌ها استفاده کنید."
   },
   "Share one thing you could offer first. Then ask for anything.": "اول یک چیزی را که می‌توانید پیشنهاد بدهید به اشتراک بگذارید. بعد هر چه خواستید درخواست کنید.",
-  "Not now": "الان نه"
+  "Not now": "الان نه",
+  "Beans held in trust.": "لوبیاها در امانت نگهداری می‌شوند.",
+  "Payment of Beans released to the provider.": "پرداخت لوبیا به ارائه‌دهنده آزاد شد.",
+  "Payment of Beans released to you.": "پرداخت لوبیا به شما آزاد شد.",
+  "Trust hold cancelled and funds refunded.": "نگهداری در امانت لغو شد و موجودی بازگردانده شد."
 }

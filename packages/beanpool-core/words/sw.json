@@ -504,7 +504,6 @@
   "Prefers having space to think deeply and communicate asynchronously.": "Hupendelea nafasi ya kutafakari kwa kina na kuwasiliana kwa utulivu.",
   "Appreciates well-structured information and respect for thinking time.": "Huthamini taarifa zilizopangwa vizuri na heshima kwa muda wa kutafakari.",
   "The Guardian": "Mlinzi",
-  "Loyalty, Trust & Resilience": "Uaminifu, Imani na Uvumilivu",
   "You prefer to plan ahead, look after shared resources and keep commitments. Works best when roles are clear and people follow through on what they say.": "Unapendelea kupanga mapema, kutunza rasilimali za pamoja na kutimiza ahadi. Hufanikiwa majukumu yakiwa wazi na watu wanapotimiza yale waliyosema.",
   "Anticipating risks and preparing backup solutions": "Kutambua hatari mapema na kuandaa mipango mbadala",
   "Fierce loyalty to community members and shared commitments": "Uaminifu mkubwa kwa wanajumuiya na makubaliano ya pamoja",
@@ -3044,5 +3043,9 @@
     "other": "Maharagwe yako {beans} kutoka kwa {name} na watu wengine {n} yanakusubiri. Shiriki kitu kimoja unachoweza kutoa, na yatakuwa yako kutumia."
   },
   "Share one thing you could offer first. Then ask for anything.": "Kwanza shiriki kitu kimoja unachoweza kutoa. Kisha omba chochote.",
-  "Not now": "Si sasa"
+  "Not now": "Si sasa",
+  "Beans held in trust.": "Maharagwe yameshikiliwa kwa amana.",
+  "Payment of Beans released to the provider.": "Malipo ya maharagwe yametolewa kwa mtoa huduma.",
+  "Payment of Beans released to you.": "Malipo ya maharagwe yametolewa kwako.",
+  "Trust hold cancelled and funds refunded.": "Uzuiaji wa amana umeghairiwa na fedha zimerejeshwa."
 }

@@ -312,7 +312,6 @@
   "BeanPool: help and how it works": "BeanPool: guida e come funziona",
   "Beans": "fagioli",
   "Beans from a member you blocked": "Fagioli da un membro che hai bloccato",
-  "Beans held in trust.": "Fagioli vincolati in garanzia.",
   "Before you start": "Prima di iniziare",
   "Bid approved! The Beans are held in trust.": "Offerta approvata! Fondi vincolati nel deposito di garanzia.",
   "Bid declined.": "Offerta rifiutata.",
@@ -1479,8 +1478,6 @@
   "Pay Beans from the Commons pool straight into a project's or enterprise's account": "Paga fagioli dal fondo comune direttamente sul conto di un progetto o di un'impresa",
   "Pay off a project's or enterprise's debt": "Salda il debito di un progetto o di un'impresa",
   "Pay whom?": "Pagare chi?",
-  "Payment of Beans released to the provider.": "Pagamento in fagioli sbloccato al fornitore.",
-  "Payment of Beans released to you.": "Pagamento in fagioli sbloccato a tuo favore.",
   "Payment of {n} Beans released to the provider.|Payment of {n} Beans released to the provider.": {
     "one": "Pagamento di {n} fagiolo sbloccato al fornitore.",
     "other": "Pagamento di {n} fagioli sbloccato al fornitore."
@@ -2376,7 +2373,6 @@
   "Transport & Rides": "Trasporti e passaggi",
   "Trust Profile": "Profilo di fiducia",
   "Trust grows with the real value you trade. Trading with someone NEW counts fastest — value with any one partner is capped, so a wide circle beats repeat trades with the same person.": "La fiducia cresce con il valore reale che scambi. Scambiare con qualcuno di NUOVO conta più rapidamente — il valore con ciascun partner ha un tetto, quindi un'ampia cerchia batte gli scambi ripetuti con la stessa persona.",
-  "Trust hold cancelled and funds refunded.": "Vincolo di garanzia annullato e fondi rimborsati.",
   "Trust-Backed Credit": "Credito garantito dalla fiducia",
   "Trusted-trader recognition": "Riconoscimento come membro fidato",
   "Try adjusting your filters or expanding your search to see more results.": "Prova a modificare i filtri o ad ampliare la ricerca per vedere più risultati.",

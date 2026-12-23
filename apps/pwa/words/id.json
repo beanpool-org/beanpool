@@ -304,7 +304,6 @@
   "BeanPool: help and how it works": "BeanPool: bantuan dan cara kerjanya",
   "Beans": "Kacang",
   "Beans from a member you blocked": "Kacang dari anggota yang Anda blokir",
-  "Beans held in trust.": "Kacang disimpan dalam jaminan.",
   "Before you start": "Sebelum kamu mulai",
   "Bid approved! The Beans are held in trust.": "Tawaran disetujui! Dana bersama terkunci dengan aman.",
   "Bid declined.": "Tawaran ditolak.",
@@ -1458,8 +1457,6 @@
   "Pay Beans from the Commons pool straight into a project's or enterprise's account": "Bayarkan kacang dari Pool Bersama langsung ke akun proyek atau usaha",
   "Pay off a project's or enterprise's debt": "Lunasi utang proyek atau usaha",
   "Pay whom?": "Bayar siapa?",
-  "Payment of Beans released to the provider.": "Pembayaran kacang dilepaskan ke penyedia.",
-  "Payment of Beans released to you.": "Pembayaran kacang dilepaskan kepadamu.",
   "Payment of {n} Beans released to the provider.|Payment of {n} Beans released to the provider.": {
     "other": "Pembayaran sebesar {n} kacang dilepaskan ke penyedia."
   },
@@ -2336,7 +2333,6 @@
   "Transport & Rides": "Transportasi & Tumpangan",
   "Trust Profile": "Profil Kepercayaan",
   "Trust grows with the real value you trade. Trading with someone NEW counts fastest — value with any one partner is capped, so a wide circle beats repeat trades with the same person.": "Kepercayaan tumbuh seiring nilai nyata yang Anda transaksikan. Bertransaksi dengan orang BARU dihitung paling cepat — nilai dengan satu mitra dibatasi, sehingga lingkaran luas lebih baik daripada transaksi berulang dengan orang yang sama.",
-  "Trust hold cancelled and funds refunded.": "Penahanan jaminan dibatalkan dan dana dikembalikan.",
   "Trust-Backed Credit": "Kredit Berbasis Kepercayaan",
   "Trusted-trader recognition": "Pengakuan mitra dagang terpercaya",
   "Try adjusting your filters or expanding your search to see more results.": "Coba sesuaikan filter Anda atau perluas pencarian Anda untuk melihat lebih banyak hasil.",

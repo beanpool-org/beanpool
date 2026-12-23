@@ -471,7 +471,6 @@
   "Prefers having space to think deeply and communicate asynchronously.": "Thích có không gian để suy ngẫm sâu và trao đổi linh hoạt, không vội vã.",
   "Appreciates well-structured information and respect for thinking time.": "Đánh giá cao thông tin có cấu trúc tốt và sự tôn trọng thời gian suy nghĩ.",
   "The Guardian": "Người Bảo Vệ",
-  "Loyalty, Trust & Resilience": "Trung thành, Tin cậy & Bền bỉ",
   "You prefer to plan ahead, look after shared resources and keep commitments. Works best when roles are clear and people follow through on what they say.": "Bạn thích lập kế hoạch trước, gìn giữ tài nguyên chung và giữ lời hứa. Hiệu quả nhất khi vai trò rõ ràng và mọi người làm đúng những gì đã cam kết.",
   "Anticipating risks and preparing backup solutions": "Lường trước rủi ro và chuẩn bị các phương án dự phòng",
   "Fierce loyalty to community members and shared commitments": "Hết lòng gắn bó với các thành viên và cam kết chung của cộng đồng",
@@ -2912,5 +2911,9 @@
     "other": "{beans} đậu của bạn từ {name} và {n} người khác đang chờ. Hãy chia sẻ một điều bạn có thể đề nghị, và bạn sẽ được dùng số đậu đó."
   },
   "Share one thing you could offer first. Then ask for anything.": "Hãy chia sẻ trước một điều bạn có thể đề nghị. Sau đó hãy xin bất cứ thứ gì.",
-  "Not now": "Không phải bây giờ"
+  "Not now": "Không phải bây giờ",
+  "Beans held in trust.": "Đậu được giữ uỷ thác.",
+  "Payment of Beans released to the provider.": "Khoản thanh toán bằng đậu đã được giải phóng cho bên cung cấp.",
+  "Payment of Beans released to you.": "Khoản thanh toán bằng đậu đã được giải phóng cho bạn.",
+  "Trust hold cancelled and funds refunded.": "Lệnh giữ uỷ thác đã bị hủy và tiền đã được hoàn lại."
 }

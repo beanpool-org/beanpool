@@ -312,7 +312,6 @@
   "BeanPool: help and how it works": "BeanPool: सहायता और यह कैसे काम करता है",
   "Beans": "फलियाँ",
   "Beans from a member you blocked": "आपके द्वारा ब्लॉक किए गए सदस्य से फलियाँ",
-  "Beans held in trust.": "फलियाँ ट्रस्ट में रखी गईं।",
   "Before you start": "शुरू करने से पहले",
   "Bid approved! The Beans are held in trust.": "बोली स्वीकृत! एस्क्रो फंड ट्रस्ट में लॉक किए गए।",
   "Bid declined.": "बोली अस्वीकार कर दी गई।",
@@ -1479,8 +1478,6 @@
   "Pay Beans from the Commons pool straight into a project's or enterprise's account": "कॉमन्स पूल से सीधे किसी प्रोजेक्ट या उपक्रम के खाते में फलियाँ भेजें",
   "Pay off a project's or enterprise's debt": "किसी प्रोजेक्ट या उपक्रम का ऋण चुकाएँ",
   "Pay whom?": "किसे भुगतान करें?",
-  "Payment of Beans released to the provider.": "प्रदाता को फलियों का भुगतान जारी किया गया।",
-  "Payment of Beans released to you.": "आपको फलियों का भुगतान जारी किया गया।",
   "Payment of {n} Beans released to the provider.|Payment of {n} Beans released to the provider.": {
     "one": "प्रदाता को {n} फली का भुगतान जारी किया गया।",
     "other": "प्रदाता को {n} फलियों का भुगतान जारी किया गया।"
@@ -2376,7 +2373,6 @@
   "Transport & Rides": "परिवहन और सवारी",
   "Trust Profile": "विश्वास प्रोफ़ाइल",
   "Trust grows with the real value you trade. Trading with someone NEW counts fastest — value with any one partner is capped, so a wide circle beats repeat trades with the same person.": "आपके द्वारा व्यापार किए गए वास्तविक मूल्य के साथ विश्वास बढ़ता है। किसी नए व्यक्ति के साथ व्यापार सबसे तेज़ी से जुड़ता है — किसी एक साझेदार के साथ मूल्य सीमित होता है, इसलिए एक ही व्यक्ति के साथ बार-बार व्यापार करने की तुलना में व्यापक दायरा बेहतर होता है।",
-  "Trust hold cancelled and funds refunded.": "ट्रस्ट होल्ड रद्द किया गया और राशि वापस की गई।",
   "Trust-Backed Credit": "भरोसे पर टिका क्रेडिट",
   "Trusted-trader recognition": "विश्वसनीय व्यापारी की पहचान",
   "Try adjusting your filters or expanding your search to see more results.": "अधिक परिणाम देखने के लिए अपने फ़िल्टर समायोजित करने या अपनी खोज का विस्तार करने का प्रयास करें।",

@@ -312,7 +312,6 @@
   "BeanPool: help and how it works": "BeanPool : aide et fonctionnement",
   "Beans": "haricots",
   "Beans from a member you blocked": "Haricots d'un membre que vous avez bloqué",
-  "Beans held in trust.": "Haricots retenus en fiducie.",
   "Before you start": "Avant de commencer",
   "Bid approved! The Beans are held in trust.": "Offre approuvée ! Les fonds sous séquestre sont bloqués en fiducie.",
   "Bid declined.": "Offre refusée.",
@@ -1479,8 +1478,6 @@
   "Pay Beans from the Commons pool straight into a project's or enterprise's account": "Verser des haricots depuis le fonds des Communs directement sur le compte d'un projet ou d'une entreprise",
   "Pay off a project's or enterprise's debt": "Régler la dette d'un projet ou d'une entreprise",
   "Pay whom?": "Rémunérer qui ?",
-  "Payment of Beans released to the provider.": "Paiement en haricots débloqué pour le prestataire.",
-  "Payment of Beans released to you.": "Paiement en haricots débloqué en votre faveur.",
   "Payment of {n} Beans released to the provider.|Payment of {n} Beans released to the provider.": {
     "one": "Paiement de {n} haricot débloqué pour le prestataire.",
     "other": "Paiement de {n} haricots débloqué pour le prestataire."
@@ -2376,7 +2373,6 @@
   "Transport & Rides": "Transport et trajets",
   "Trust Profile": "Profil de confiance",
   "Trust grows with the real value you trade. Trading with someone NEW counts fastest — value with any one partner is capped, so a wide circle beats repeat trades with the same person.": "La confiance grandit avec la valeur réelle échangée. Échanger avec de NOUVELLES personnes progresse le plus vite : la valeur par partenaire étant plafonnée, un cercle large surpasse la répétition avec la même personne.",
-  "Trust hold cancelled and funds refunded.": "Retenue en fiducie annulée et fonds remboursés.",
   "Trust-Backed Credit": "Crédit adossé à la confiance",
   "Trusted-trader recognition": "Reconnaissance de membre de confiance",
   "Try adjusting your filters or expanding your search to see more results.": "Essayez d'ajuster vos filtres ou d'élargir la recherche pour voir plus de résultats.",

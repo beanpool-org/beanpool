@@ -504,7 +504,6 @@
   "Prefers having space to think deeply and communicate asynchronously.": "ആഴത്തിൽ ചിന്തിക്കാനും സാവധാനം ആശയവിനിമയം നടത്താനും ഇടം ഇഷ്ടപ്പെടുന്നു.",
   "Appreciates well-structured information and respect for thinking time.": "ചിട്ടയായ വിവരങ്ങളും ചിന്തിക്കാനുള്ള സമയത്തെ ബഹുമാനിക്കുന്നതും വിലമതിക്കുന്നു.",
   "The Guardian": "ദി ഗാർഡിയൻ",
-  "Loyalty, Trust & Resilience": "വിശ്വസ്തത, വിശ്വാസം & പ്രതിരോധശേഷി",
   "You prefer to plan ahead, look after shared resources and keep commitments. Works best when roles are clear and people follow through on what they say.": "മുൻകൂട്ടി പ്ലാൻ ചെയ്യാനും പൊതുവിഭവങ്ങൾ സംരക്ഷിക്കാനും വാഗ്ദാനങ്ങൾ പാലിക്കാനും ഇഷ്ടപ്പെടുന്നു. ചുമതലകൾ വ്യക്തമായിരിക്കുകയും ആളുകൾ പറഞ്ഞ കാര്യങ്ങൾ ചെയ്യുകയും ചെയ്യുമ്പോൾ ഏറ്റവും നന്നായി പ്രവർത്തിക്കുന്നു.",
   "Anticipating risks and preparing backup solutions": "സാധ്യതയുള്ള അപകടങ്ങൾ മുൻകൂട്ടി കണ്ട് മുൻകരുതലുകൾ ഒരുക്കുന്നു",
   "Fierce loyalty to community members and shared commitments": "കമ്മ്യൂണിറ്റി അംഗങ്ങളോടും പൊതു പ്രതിബദ്ധതകളോടും കടുത്ത വിശ്വസ്തത പുലർത്തുന്നു",
@@ -3044,5 +3043,9 @@
     "other": "{name}, മറ്റ് {n} പേർ എന്നിവർ നൽകിയ നിങ്ങളുടെ {beans} പയർ കാത്തിരിക്കുന്നു. നിങ്ങൾക്ക് നൽകാൻ കഴിയുന്ന ഒരു കാര്യം പങ്കിടൂ, അവ ഉപയോഗിക്കാൻ നിങ്ങളുടേതാകും."
   },
   "Share one thing you could offer first. Then ask for anything.": "ആദ്യം നിങ്ങൾക്ക് നൽകാൻ കഴിയുന്ന ഒരു കാര്യം പങ്കിടൂ. എന്നിട്ട് എന്തും ചോദിക്കാം.",
-  "Not now": "ഇപ്പോഴല്ല"
+  "Not now": "ഇപ്പോഴല്ല",
+  "Beans held in trust.": "പയർ ട്രസ്റ്റിൽ സൂക്ഷിച്ചിരിക്കുന്നു.",
+  "Payment of Beans released to the provider.": "പയർ പേയ്മെന്റ് സേവനദാതാവിന് നൽകി.",
+  "Payment of Beans released to you.": "പയർ പേയ്മെന്റ് നിങ്ങൾക്ക് നൽകി.",
+  "Trust hold cancelled and funds refunded.": "ട്രസ്റ്റ് ഹോൾഡ് റദ്ദാക്കുകയും തുക തിരികെ നൽകുകയും ചെയ്തു."
 }

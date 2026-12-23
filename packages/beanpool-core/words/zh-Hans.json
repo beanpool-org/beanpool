@@ -471,7 +471,6 @@
   "Prefers having space to think deeply and communicate asynchronously.": "倾向于拥有深度思考的空间并进行非即时沟通。",
   "Appreciates well-structured information and respect for thinking time.": "看重结构良好的信息以及对思考时间的尊重。",
   "The Guardian": "守护者",
-  "Loyalty, Trust & Resilience": "忠诚、信任与坚韧",
   "You prefer to plan ahead, look after shared resources and keep commitments. Works best when roles are clear and people follow through on what they say.": "你喜欢未雨绸缪、守护公共资源并信守承诺。在职责明确、人人言出必行时配合最顺畅。",
   "Anticipating risks and preparing backup solutions": "预判风险并准备后备预案",
   "Fierce loyalty to community members and shared commitments": "对社区成员和共同承诺抱有高度忠诚",
@@ -2912,5 +2911,9 @@
     "other": "来自 {name} 和另外 {n} 人的 {beans} 豆子正在等你。分享一件你可以提供的事，它们就归你使用。"
   },
   "Share one thing you could offer first. Then ask for anything.": "先分享一件你可以提供的事。然后想要什么都可以请求。",
-  "Not now": "暂不"
+  "Not now": "暂不",
+  "Beans held in trust.": "豆子已托管。",
+  "Payment of Beans released to the provider.": "豆子款项已发放给提供方。",
+  "Payment of Beans released to you.": "豆子款项已发放给你。",
+  "Trust hold cancelled and funds refunded.": "托管已取消，资金已退还。"
 }

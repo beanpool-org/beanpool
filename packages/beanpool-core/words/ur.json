@@ -504,7 +504,6 @@
   "Prefers having space to think deeply and communicate asynchronously.": "گہرائی سے سوچنے اور پرسکون طریقے سے بات چیت کو ترجیح دیتا ہے۔",
   "Appreciates well-structured information and respect for thinking time.": "منظم معلومات اور غور و خوض کے وقت کے احترام کی قدر کرتا ہے۔",
   "The Guardian": "محافظ",
-  "Loyalty, Trust & Resilience": "وفاداری، بھروسہ اور استقامت",
   "You prefer to plan ahead, look after shared resources and keep commitments. Works best when roles are clear and people follow through on what they say.": "آپ پیشگی منصوبہ بندی، مشترکہ وسائل کی دیکھ بھال اور وعدوں کو پورا کرنے کو ترجیح دیتے ہیں۔ یہ تب بہترین کام کرتا ہے جب کردار واضح ہوں اور لوگ اپنی بات پر قائم رہیں۔",
   "Anticipating risks and preparing backup solutions": "خطرات کو پہلے سے بھانپنا اور متبادل حل تیار رکھنا",
   "Fierce loyalty to community members and shared commitments": "کمیونٹی اراکین اور باہمی وعدوں سے بھرپور وفاداری",
@@ -3044,5 +3043,9 @@
     "other": "{name} اور {n} دیگر کی طرف سے آپ کی {beans} پھلیاں انتظار کر رہی ہیں۔ کوئی ایک چیز شیئر کریں جو آپ پیش کر سکتے ہیں، اور یہ استعمال کے لیے آپ کی ہیں۔"
   },
   "Share one thing you could offer first. Then ask for anything.": "پہلے کوئی ایک چیز شیئر کریں جو آپ پیش کر سکتے ہیں۔ پھر جو چاہیں مانگیں۔",
-  "Not now": "ابھی نہیں"
+  "Not now": "ابھی نہیں",
+  "Beans held in trust.": "پھلیاں امانت میں محفوظ ہیں۔",
+  "Payment of Beans released to the provider.": "پھلیوں کی ادائیگی فراہم کنندہ کو جاری کر دی گئی۔",
+  "Payment of Beans released to you.": "پھلیوں کی ادائیگی آپ کو جاری کر دی گئی۔",
+  "Trust hold cancelled and funds refunded.": "امانت ہولڈ منسوخ کر دیا گیا اور رقم واپس کر دی گئی۔"
 }

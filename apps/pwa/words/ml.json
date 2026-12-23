@@ -312,7 +312,6 @@
   "BeanPool: help and how it works": "BeanPool: സഹായവും പ്രവർത്തനരീതിയും",
   "Beans": "പയർ",
   "Beans from a member you blocked": "നിങ്ങൾ ബ്ലോക്ക് ചെയ്ത അംഗത്തിൽ നിന്നുള്ള പയർ",
-  "Beans held in trust.": "പയർ ട്രസ്റ്റിൽ സൂക്ഷിച്ചിരിക്കുന്നു.",
   "Before you start": "ആരംഭിക്കുന്നതിന് മുമ്പ്",
   "Bid approved! The Beans are held in trust.": "ബിഡ് അംഗീകരിച്ചു! എസ്ക്രോ ഫണ്ടുകൾ സുരക്ഷിതമായി ലോക്ക് ചെയ്തു.",
   "Bid declined.": "ബിഡ് നിരസിച്ചു.",
@@ -1479,8 +1478,6 @@
   "Pay Beans from the Commons pool straight into a project's or enterprise's account": "കോമൺസ് പൂളിൽ നിന്ന് നേരിട്ട് പ്രോജക്റ്റിന്റെയോ സംരംഭത്തിന്റെയോ അക്കൗണ്ടിലേക്ക് പയർ നൽകുക",
   "Pay off a project's or enterprise's debt": "ഒരു പ്രോജക്റ്റിന്റെയോ സംരംഭത്തിന്റെയോ കടം വീട്ടുക",
   "Pay whom?": "ആർക്കാണ് പണം നൽകേണ്ടത്?",
-  "Payment of Beans released to the provider.": "പയർ പേയ്മെന്റ് സേവനദാതാവിന് നൽകി.",
-  "Payment of Beans released to you.": "പയർ പേയ്മെന്റ് നിങ്ങൾക്ക് നൽകി.",
   "Payment of {n} Beans released to the provider.|Payment of {n} Beans released to the provider.": {
     "one": "{n} പയർ പേയ്മെന്റ് സേവനദാതാവിന് നൽകി.",
     "other": "{n} പയർ പേയ്മെന്റ് സേവനദാതാവിന് നൽകി."
@@ -2376,7 +2373,6 @@
   "Transport & Rides": "ഗതാഗതവും യാത്രകളും",
   "Trust Profile": "വിശ്വാസ്യത പ്രൊഫൈൽ",
   "Trust grows with the real value you trade. Trading with someone NEW counts fastest — value with any one partner is capped, so a wide circle beats repeat trades with the same person.": "നിങ്ങൾ വ്യാപാരം ചെയ്യുന്ന യഥാർത്ഥ മൂല്യത്തിനൊപ്പം വിശ്വാസം വളരുന്നു. പുതിയ ഒരാളുമായി വ്യാപാരം ചെയ്യുന്നത് വേഗത്തിൽ കണക്കാക്കപ്പെടുന്നു — ഏതെങ്കിലും ഒരു പങ്കാളിയുമായുള്ള മൂല്യത്തിന് പരിധിയുണ്ട്, അതിനാൽ ഒരേ വ്യക്തിയുമായി ആവർത്തിക്കുന്നതിനേക്കാൾ നല്ലത് വിശാലമായ ഒരു സർക്കിളാണ്.",
-  "Trust hold cancelled and funds refunded.": "ട്രസ്റ്റ് ഹോൾഡ് റദ്ദാക്കുകയും തുക തിരികെ നൽകുകയും ചെയ്തു.",
   "Trust-Backed Credit": "വിശ്വാസത്തിലധിഷ്ഠിത ക്രെഡിറ്റ്",
   "Trusted-trader recognition": "വിശ്വസ്ത വ്യാപാരി എന്ന അംഗീകാരം",
   "Try adjusting your filters or expanding your search to see more results.": "കൂടുതൽ ഫലങ്ങൾ കാണുന്നതിന് നിങ്ങളുടെ ഫിൽട്ടറുകൾ ക്രമീകരിക്കാനോ തിരയൽ വിപുലീകരിക്കാനോ ശ്രമിക്കുക.",

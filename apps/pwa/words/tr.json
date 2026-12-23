@@ -312,7 +312,6 @@
   "BeanPool: help and how it works": "BeanPool: yardım ve nasıl çalıştığı",
   "Beans": "Fasulye",
   "Beans from a member you blocked": "Engellediğiniz bir üyeden gelen fasulyeler",
-  "Beans held in trust.": "Fasulyeler güvencede tutuluyor.",
   "Before you start": "Başlamadan önce",
   "Bid approved! The Beans are held in trust.": "Teklif onaylandı! Emanet fonları güvence altına alındı.",
   "Bid declined.": "Teklif reddedildi.",
@@ -1479,8 +1478,6 @@
   "Pay Beans from the Commons pool straight into a project's or enterprise's account": "Fasulyeleri doğrudan Ortak Havuz'dan bir projenin veya girişimin hesabına ödeme",
   "Pay off a project's or enterprise's debt": "Bir projenin veya girişimin borcunu kapatma",
   "Pay whom?": "Kime ödeme yapılsın?",
-  "Payment of Beans released to the provider.": "Fasulye ödemesi sağlayıcıya aktarıldı.",
-  "Payment of Beans released to you.": "Fasulye ödemesi size aktarıldı.",
   "Payment of {n} Beans released to the provider.|Payment of {n} Beans released to the provider.": {
     "one": "{n} fasulye ödemesi sağlayıcıya aktarıldı.",
     "other": "{n} fasulye ödemesi sağlayıcıya aktarıldı."
@@ -2376,7 +2373,6 @@
   "Transport & Rides": "Ulaşım ve Yolculuk",
   "Trust Profile": "Güven Profili",
   "Trust grows with the real value you trade. Trading with someone NEW counts fastest — value with any one partner is capped, so a wide circle beats repeat trades with the same person.": "Güven, takas ettiğiniz gerçek değerle büyür. YENİ biriyle takas yapmak en hızlı puanı kazandırır — tek bir ortakla olan değer sınırlıdır, bu nedenle geniş bir çevre, aynı kişiyle tekrarlanan takaslardan daha etkilidir.",
-  "Trust hold cancelled and funds refunded.": "Güvence iptal edildi ve bakiye iade edildi.",
   "Trust-Backed Credit": "Güvene Dayalı Kredi",
   "Trusted-trader recognition": "Güvenilir tüccar unvanı",
   "Try adjusting your filters or expanding your search to see more results.": "Daha fazla sonuç görmek için filtrelerinizi ayarlamayı veya aramanızı genişletmeyi deneyin.",

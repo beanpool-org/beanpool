@@ -304,7 +304,6 @@
   "BeanPool: help and how it works": "BeanPool: 도움말 및 이용 방법",
   "Beans": "콩",
   "Beans from a member you blocked": "차단한 회원이 보낸 콩",
-  "Beans held in trust.": "콩이 안전하게 보관되었어요.",
   "Before you start": "시작하기 전에",
   "Bid approved! The Beans are held in trust.": "제안이 승인되었어요! 에스크로 자금이 안전하게 예치되었습니다.",
   "Bid declined.": "제안이 거절되었어요.",
@@ -1458,8 +1457,6 @@
   "Pay Beans from the Commons pool straight into a project's or enterprise's account": "공유 풀에서 프로젝트나 기업 계정으로 콩을 직접 지급",
   "Pay off a project's or enterprise's debt": "프로젝트나 기업의 부채 변제",
   "Pay whom?": "누구에게 지급할까요?",
-  "Payment of Beans released to the provider.": "제공자에게 콩 대금이 지급되었어요.",
-  "Payment of Beans released to you.": "콩 대금이 나에게 지급되었어요.",
   "Payment of {n} Beans released to the provider.|Payment of {n} Beans released to the provider.": {
     "other": "제공자에게 콩 {n}개 대금이 지급되었어요."
   },
@@ -2336,7 +2333,6 @@
   "Transport & Rides": "운송 및 차량",
   "Trust Profile": "신뢰 프로필",
   "Trust grows with the real value you trade. Trading with someone NEW counts fastest — value with any one partner is capped, so a wide circle beats repeat trades with the same person.": "신뢰는 주고받은 실제 거래 가치와 함께 자랍니다. 새로운 이웃과의 거래가 가장 빠르게 반영되며, 한 사람과의 거래 가치에는 한도가 있어 한 사람과의 반복 거래보다 다양한 이웃과의 거래가 더 효과적입니다.",
-  "Trust hold cancelled and funds refunded.": "신뢰 보관이 취소되고 환불되었어요.",
   "Trust-Backed Credit": "신뢰 기반 신용",
   "Trusted-trader recognition": "신뢰할 수 있는 거래자 인정",
   "Try adjusting your filters or expanding your search to see more results.": "더 많은 결과를 보려면 필터를 조정하거나 검색 범위를 넓혀 보세요.",

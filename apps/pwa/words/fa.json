@@ -312,7 +312,6 @@
   "BeanPool: help and how it works": "BeanPool: راهنما و نحوه کارکرد",
   "Beans": "لوبیا",
   "Beans from a member you blocked": "لوبیا از طرف عضوی که مسدود کرده‌اید",
-  "Beans held in trust.": "لوبیاها در امانت نگهداری می‌شوند.",
   "Before you start": "قبل از شروع",
   "Bid approved! The Beans are held in trust.": "پیشنهاد قیمت تأیید شد! مبالغ امانی در صندوق قفل گردید.",
   "Bid declined.": "پیشنهاد قیمت رد شد.",
@@ -1479,8 +1478,6 @@
   "Pay Beans from the Commons pool straight into a project's or enterprise's account": "پرداخت لوبیا از صندوق مشترک مستقیماً به حساب یک پروژه یا طرح تجاری",
   "Pay off a project's or enterprise's debt": "تسویه بدهی یک پروژه یا طرح تجاری",
   "Pay whom?": "پرداخت به چه کسی؟",
-  "Payment of Beans released to the provider.": "پرداخت لوبیا به ارائه‌دهنده آزاد شد.",
-  "Payment of Beans released to you.": "پرداخت لوبیا به شما آزاد شد.",
   "Payment of {n} Beans released to the provider.|Payment of {n} Beans released to the provider.": {
     "one": "پرداخت {n} لوبیا به ارائه‌دهنده آزاد شد.",
     "other": "پرداخت {n} لوبیا به ارائه‌دهنده آزاد شد."
@@ -2376,7 +2373,6 @@
   "Transport & Rides": "حمل‌ونقل و سفر",
   "Trust Profile": "پروفایل اعتماد",
   "Trust grows with the real value you trade. Trading with someone NEW counts fastest — value with any one partner is capped, so a wide circle beats repeat trades with the same person.": "اعتماد با ارزش واقعی معاملات شما رشد می‌کند. معامله با یک فرد جدید سریع‌ترین رشد را دارد — ارزش مبادله با هر طرف محدود است، بنابراین دایره‌ای گسترده بر معاملات تکراری با یک شخص برتری دارد.",
-  "Trust hold cancelled and funds refunded.": "نگهداری در امانت لغو شد و موجودی بازگردانده شد.",
   "Trust-Backed Credit": "اعتبار مبتنی بر اعتماد",
   "Trusted-trader recognition": "به رسمیت شناخته شدن به عنوان معامله‌گر معتمد",
   "Try adjusting your filters or expanding your search to see more results.": "فیلترها را تغییر دهید یا جستجو را گسترش دهید تا نتایج بیشتری ببینید.",

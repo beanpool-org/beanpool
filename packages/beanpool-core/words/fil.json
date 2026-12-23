@@ -504,7 +504,6 @@
   "Prefers having space to think deeply and communicate asynchronously.": "Mas gustong magkaroon ng puwang para mag-isip nang malalim at makipag-usap sa sariling bilis.",
   "Appreciates well-structured information and respect for thinking time.": "Nagpapahalaga sa maayos na impormasyon at paggalang sa oras ng pag-iisip.",
   "The Guardian": "Ang Tagapagtanggol",
-  "Loyalty, Trust & Resilience": "Katapatan, Tiwala at Katatagan",
   "You prefer to plan ahead, look after shared resources and keep commitments. Works best when roles are clear and people follow through on what they say.": "Mas gusto mong magplano nang maaga, mag-ingat sa pinagsasaluhang yaman, at tumupad sa pangako. Pinakamabisa kapag malinaw ang mga tungkulin at tinutupad ng bawat isa ang sinasabi nila.",
   "Anticipating risks and preparing backup solutions": "Pagtantiya sa mga panganib at paghahanda ng mga alternatibong plano",
   "Fierce loyalty to community members and shared commitments": "Matibay na katapatan sa mga miyembro ng komunidad at sa pinagsasaluhang pangako",
@@ -3044,5 +3043,9 @@
     "other": "Naghihintay ang iyong {beans} munggo mula kina {name} at {n} pang iba. Magbahagi ng isang bagay na maaari mong ialok, at magagamit mo na ang mga ito."
   },
   "Share one thing you could offer first. Then ask for anything.": "Magbahagi muna ng isang bagay na maaari mong ialok. Pagkatapos, humingi ng kahit ano.",
-  "Not now": "Huwag muna"
+  "Not now": "Huwag muna",
+  "Beans held in trust.": "Mga munggo na hawak sa tiwala.",
+  "Payment of Beans released to the provider.": "Pagbabayad ng munggo na na-release sa nagbigay.",
+  "Payment of Beans released to you.": "Pagbabayad ng munggo na na-release sa iyo.",
+  "Trust hold cancelled and funds refunded.": "Kinansela ang paghawak sa tiwala at naibalik ang pondo."
 }

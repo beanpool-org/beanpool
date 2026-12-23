@@ -304,7 +304,6 @@
   "BeanPool: help and how it works": "BeanPool: trợ giúp và cách hoạt động",
   "Beans": "Đậu",
   "Beans from a member you blocked": "Đậu từ một thành viên bạn đã chặn",
-  "Beans held in trust.": "Đậu được giữ uỷ thác.",
   "Before you start": "Trước khi bắt đầu",
   "Bid approved! The Beans are held in trust.": "Đã phê duyệt đề xuất! Tiền ký quỹ đã được khóa bảo đảm.",
   "Bid declined.": "Đã từ chối đề xuất.",
@@ -1458,8 +1457,6 @@
   "Pay Beans from the Commons pool straight into a project's or enterprise's account": "Chuyển Đậu từ Quỹ Commons trực tiếp vào tài khoản của dự án hoặc doanh nghiệp",
   "Pay off a project's or enterprise's debt": "Trả hết nợ của một dự án hoặc doanh nghiệp",
   "Pay whom?": "Chi trả cho ai?",
-  "Payment of Beans released to the provider.": "Khoản thanh toán bằng đậu đã được giải phóng cho bên cung cấp.",
-  "Payment of Beans released to you.": "Khoản thanh toán bằng đậu đã được giải phóng cho bạn.",
   "Payment of {n} Beans released to the provider.|Payment of {n} Beans released to the provider.": {
     "other": "Khoản thanh toán {n} đậu đã được giải phóng cho bên cung cấp."
   },
@@ -2336,7 +2333,6 @@
   "Transport & Rides": "Vận chuyển & Đi nhờ xe",
   "Trust Profile": "Hồ sơ độ tin cậy",
   "Trust grows with the real value you trade. Trading with someone NEW counts fastest — value with any one partner is capped, so a wide circle beats repeat trades with the same person.": "Điểm tin cậy tăng theo giá trị thực tế bạn giao dịch. Giao dịch với người MỚI mang lại điểm nhanh nhất — giá trị với mỗi đối tác đều có giới hạn trần, nên vòng tròn đối tác rộng sẽ tốt hơn giao dịch lặp lại với một người.",
-  "Trust hold cancelled and funds refunded.": "Lệnh giữ uỷ thác đã bị hủy và tiền đã được hoàn lại.",
   "Trust-Backed Credit": "Tín dụng dựa trên niềm tin",
   "Trusted-trader recognition": "Ghi nhận người giao dịch đáng tin cậy",
   "Try adjusting your filters or expanding your search to see more results.": "Hãy thử điều chỉnh bộ lọc hoặc mở rộng tìm kiếm để xem thêm kết quả.",

@@ -471,7 +471,6 @@
   "Prefers having space to think deeply and communicate asynchronously.": "深く考えるための時間や、非同期でのコミュニケーションを好みます。",
   "Appreciates well-structured information and respect for thinking time.": "筋道の通った情報や、思考の時間を尊重されることを好みます。",
   "The Guardian": "ガーディアン",
-  "Loyalty, Trust & Resilience": "誠実・信頼・レジリエンス",
   "You prefer to plan ahead, look after shared resources and keep commitments. Works best when roles are clear and people follow through on what they say.": "先を見据えて計画を立て、共有の資源を守り、約束を果たすことを好みます。役割が明確で、互いに言葉通りに行動するときに最も力を発揮します。",
   "Anticipating risks and preparing backup solutions": "リスクを予測し、備えの計画を用意する",
   "Fierce loyalty to community members and shared commitments": "仲間や共通の約束事に対する強い誠実さを持つ",
@@ -2912,5 +2911,9 @@
     "other": "{name} とほか {n} 人からの {beans} 豆があなたを待っています。あなたが提供できることを一つシェアすれば、使えるようになります。"
   },
   "Share one thing you could offer first. Then ask for anything.": "まず、あなたが提供できることを一つシェアしてください。それから何でも頼めます。",
-  "Not now": "今はしない"
+  "Not now": "今はしない",
+  "Beans held in trust.": "豆は預かり中です。",
+  "Payment of Beans released to the provider.": "豆の支払いが提供者に実行されました。",
+  "Payment of Beans released to you.": "豆の支払いがあなたに実行されました。",
+  "Trust hold cancelled and funds refunded.": "預かりはキャンセルされ、資金が返金されました。"
 }

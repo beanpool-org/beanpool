@@ -312,7 +312,6 @@
   "BeanPool: help and how it works": "BeanPool: مدد اور کام کا طریقہ",
   "Beans": "پھلیاں",
   "Beans from a member you blocked": "آپ کے بلاک کردہ ممبر سے موصولہ پھلیاں",
-  "Beans held in trust.": "پھلیاں امانت میں محفوظ ہیں۔",
   "Before you start": "شروع کرنے سے پہلے",
   "Bid approved! The Beans are held in trust.": "بولی منظور ہو گئی! ایسکرو فنڈز امانت کے طور پر مقفل ہو گئے۔",
   "Bid declined.": "بولی مسترد کر دی گئی۔",
@@ -1479,8 +1478,6 @@
   "Pay Beans from the Commons pool straight into a project's or enterprise's account": "کامنز پول سے براہ راست کسی پروجیکٹ یا انٹرپرائز کے اکاؤنٹ میں پھلیاں منتقل کریں",
   "Pay off a project's or enterprise's debt": "کسی پروجیکٹ یا انٹرپرائز کا قرض ادا کریں",
   "Pay whom?": "کسے ادائیگی کی جائے؟",
-  "Payment of Beans released to the provider.": "پھلیوں کی ادائیگی فراہم کنندہ کو جاری کر دی گئی۔",
-  "Payment of Beans released to you.": "پھلیوں کی ادائیگی آپ کو جاری کر دی گئی۔",
   "Payment of {n} Beans released to the provider.|Payment of {n} Beans released to the provider.": {
     "one": "{n} پھلی کی ادائیگی فراہم کنندہ کو جاری کر دی گئی۔",
     "other": "{n} پھلیوں کی ادائیگی فراہم کنندہ کو جاری کر دی گئی۔"
@@ -2376,7 +2373,6 @@
   "Transport & Rides": "نقل و حمل اور سواری",
   "Trust Profile": "اعتماد کا پروفائل",
   "Trust grows with the real value you trade. Trading with someone NEW counts fastest — value with any one partner is capped, so a wide circle beats repeat trades with the same person.": "اعتماد آپ کے حقیقی لین دین کی قدر کے ساتھ بڑھتا ہے۔ کسی نئے فرد کے ساتھ لین دین سب سے تیزی سے شمار ہوتا ہے — کسی ایک پارٹنر کے ساتھ حد مقرر ہے، اس لیے وسیع حلقہ ایک ہی شخص سے بار بار لین دین کرنے سے بہتر ہے۔",
-  "Trust hold cancelled and funds refunded.": "امانت ہولڈ منسوخ کر دیا گیا اور رقم واپس کر دی گئی۔",
   "Trust-Backed Credit": "اعتماد پر مبنی کریڈٹ",
   "Trusted-trader recognition": "قابل اعتماد تاجر کی حیثیت سے شناخت",
   "Try adjusting your filters or expanding your search to see more results.": "مزید نتائج دیکھنے کے لیے اپنے فلٹرز کو ایڈجسٹ کرنے یا تلاش کو وسیع کرنے کی کوشش کریں۔",

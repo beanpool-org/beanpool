@@ -504,7 +504,6 @@
   "Prefers having space to think deeply and communicate asynchronously.": "Derinlemesine düşünmeye ve zamana yayılmış iletişime alan tanınmasını tercih eder.",
   "Appreciates well-structured information and respect for thinking time.": "İyi yapılandırılmış bilgilere ve düşünme süresine saygı gösterilmesine önem verir.",
   "The Guardian": "Muhafız",
-  "Loyalty, Trust & Resilience": "Sadakat, Güven ve Dayanıklılık",
   "You prefer to plan ahead, look after shared resources and keep commitments. Works best when roles are clear and people follow through on what they say.": "Önceden plan yapmayı, ortak kaynakları korumayı ve sözleri tutmayı seversiniz. Roller net olduğunda ve insanlar sözlerinin arkasında durduğunda parlar.",
   "Anticipating risks and preparing backup solutions": "Riskleri önceden görüp yedek çözümler hazırlamak",
   "Fierce loyalty to community members and shared commitments": "Topluluk üyelerine ve ortak taahhütlere sarsılmaz bağlılık",
@@ -3044,5 +3043,9 @@
     "other": "{name} ve {n} kişi daha tarafından verilen {beans} fasulyen seni bekliyor. Sunabileceğin tek bir şey paylaş, ve onları kullanabilirsin."
   },
   "Share one thing you could offer first. Then ask for anything.": "Önce sunabileceğin tek bir şey paylaş. Sonra istediğin her şeyi iste.",
-  "Not now": "Şimdi değil"
+  "Not now": "Şimdi değil",
+  "Beans held in trust.": "Fasulyeler güvencede tutuluyor.",
+  "Payment of Beans released to the provider.": "Fasulye ödemesi sağlayıcıya aktarıldı.",
+  "Payment of Beans released to you.": "Fasulye ödemesi size aktarıldı.",
+  "Trust hold cancelled and funds refunded.": "Güvence iptal edildi ve bakiye iade edildi."
 }

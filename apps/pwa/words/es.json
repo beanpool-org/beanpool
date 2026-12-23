@@ -312,7 +312,6 @@
   "BeanPool: help and how it works": "BeanPool: ayuda y funcionamiento",
   "Beans": "Frijoles",
   "Beans from a member you blocked": "Frijoles de un miembro que bloqueaste",
-  "Beans held in trust.": "Frijoles retenidos en custodia.",
   "Before you start": "Antes de empezar",
   "Bid approved! The Beans are held in trust.": "¡Oferta aprobada! Fondos en custodia bloqueados en depósito de confianza.",
   "Bid declined.": "Oferta rechazada.",
@@ -1479,8 +1478,6 @@
   "Pay Beans from the Commons pool straight into a project's or enterprise's account": "Pagar frijoles del fondo de Bienes comunes directamente a la cuenta de un proyecto o emprendimiento",
   "Pay off a project's or enterprise's debt": "Saldar la deuda de un proyecto o emprendimiento",
   "Pay whom?": "¿A quién pagar?",
-  "Payment of Beans released to the provider.": "Pago de frijoles liberado al proveedor.",
-  "Payment of Beans released to you.": "Pago de frijoles liberado para ti.",
   "Payment of {n} Beans released to the provider.|Payment of {n} Beans released to the provider.": {
     "one": "Pago de {n} frijol liberado al proveedor.",
     "other": "Pago de {n} frijoles liberado al proveedor."
@@ -2376,7 +2373,6 @@
   "Transport & Rides": "Transporte y viajes",
   "Trust Profile": "Perfil de confianza",
   "Trust grows with the real value you trade. Trading with someone NEW counts fastest — value with any one partner is capped, so a wide circle beats repeat trades with the same person.": "La confianza crece con el valor real que intercambias. Intercambiar con alguien NUEVO cuenta más rápido: el valor con una misma persona tiene un tope, por lo que un círculo amplio supera los intercambios repetidos con la misma persona.",
-  "Trust hold cancelled and funds refunded.": "Retención en custodia cancelada y fondos reembolsados.",
   "Trust-Backed Credit": "Crédito respaldado por confianza",
   "Trusted-trader recognition": "Reconocimiento como miembro de confianza",
   "Try adjusting your filters or expanding your search to see more results.": "Intenta ajustar los filtros o ampliar tu búsqueda para ver más resultados.",

@@ -312,7 +312,6 @@
   "BeanPool: help and how it works": "BeanPool: সহায়তা এবং এটি কীভাবে কাজ করে",
   "Beans": "শিম",
   "Beans from a member you blocked": "আপনার ব্লক করা কোনো সদস্যের কাছ থেকে শিম",
-  "Beans held in trust.": "শিম আস্থায় রাখা হয়েছে।",
   "Before you start": "শুরু করার আগে",
   "Bid approved! The Beans are held in trust.": "দরপত্র অনুমোদিত হয়েছে! এসক্রো তহবিল ট্রাস্টে লক করা হয়েছে।",
   "Bid declined.": "দরপত্র প্রত্যাখ্যান করা হয়েছে।",
@@ -1479,8 +1478,6 @@
   "Pay Beans from the Commons pool straight into a project's or enterprise's account": "যৌথ তহবিল থেকে সরাসরি কোনো প্রকল্প বা উদ্যোগের অ্যাকাউন্টে শিম প্রদান করুন",
   "Pay off a project's or enterprise's debt": "কোনো প্রকল্প বা উদ্যোগের ঋণ পরিশোধ করুন",
   "Pay whom?": "কাকে প্রদান করবেন?",
-  "Payment of Beans released to the provider.": "শিমের পেমেন্ট সেবাদাতাকে রিলিজ করা হয়েছে।",
-  "Payment of Beans released to you.": "শিমের পেমেন্ট আপনাকে রিলিজ করা হয়েছে।",
   "Payment of {n} Beans released to the provider.|Payment of {n} Beans released to the provider.": {
     "one": "সেবাদাতাকে {n}টি শিমের পেমেন্ট রিলিজ করা হয়েছে।",
     "other": "সেবাদাতাকে {n}টি শিমের পেমেন্ট রিলিজ করা হয়েছে।"
@@ -2376,7 +2373,6 @@
   "Transport & Rides": "পরিবহন ও যাত্রা",
   "Trust Profile": "আস্থা প্রোফাইল",
   "Trust grows with the real value you trade. Trading with someone NEW counts fastest — value with any one partner is capped, so a wide circle beats repeat trades with the same person.": "আপনার বাণিজ্যের প্রকৃত মূল্যের সাথে আস্থা বৃদ্ধি পায়। নতুন কারো সাথে বাণিজ্য করলে তা দ্রুততম গণনা করা হয় — যে কোনো একজন অংশীদারের সাথে মূল্য সীমিত, তাই একই ব্যক্তির সাথে বারবার বাণিজ্যের চেয়ে বিস্তৃত বৃত্ত ভালো।",
-  "Trust hold cancelled and funds refunded.": "আস্থার হেফাজত বাতিল করা হয়েছে এবং অর্থ ফেরত দেওয়া হয়েছে।",
   "Trust-Backed Credit": "আস্থাভিত্তিক ক্রেডিট",
   "Trusted-trader recognition": "বিশ্বস্ত ব্যবসায়ীর স্বীকৃতি",
   "Try adjusting your filters or expanding your search to see more results.": "আরও ফলাফল দেখতে আপনার ফিল্টার সমন্বয় করুন বা অনুসন্ধান প্রসারিত করুন।",

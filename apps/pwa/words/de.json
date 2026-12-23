@@ -312,7 +312,6 @@
   "BeanPool: help and how it works": "BeanPool: Hilfe und Funktionsweise",
   "Beans": "Bohnen",
   "Beans from a member you blocked": "Bohnen von einem blockierten Mitglied",
-  "Beans held in trust.": "Bohnen treuhänderisch verwahrt.",
   "Before you start": "Bevor du startest",
   "Bid approved! The Beans are held in trust.": "Gebot angenommen! Treuhandmittel sicher hinterlegt.",
   "Bid declined.": "Gebot abgelehnt.",
@@ -1479,8 +1478,6 @@
   "Pay Beans from the Commons pool straight into a project's or enterprise's account": "Bohnen aus dem Gemeinschaftspool direkt auf das Konto eines Projekts oder Betriebs auszahlen",
   "Pay off a project's or enterprise's debt": "Schulden eines Projekts oder Betriebs begleichen",
   "Pay whom?": "Wen auszahlen?",
-  "Payment of Beans released to the provider.": "Zahlung von Bohnen an den Anbieter freigegeben.",
-  "Payment of Beans released to you.": "Zahlung von Bohnen an dich freigegeben.",
   "Payment of {n} Beans released to the provider.|Payment of {n} Beans released to the provider.": {
     "one": "Zahlung von {n} Bohne an den Anbieter freigegeben.",
     "other": "Zahlung von {n} Bohnen an den Anbieter freigegeben."
@@ -2376,7 +2373,6 @@
   "Transport & Rides": "Transport & Fahrten",
   "Trust Profile": "Vertrauensprofil",
   "Trust grows with the real value you trade. Trading with someone NEW counts fastest — value with any one partner is capped, so a wide circle beats repeat trades with the same person.": "Vertrauen wächst mit dem echten Wert, den du handelst. Der Handel mit jemand NEUEM zählt am schnellsten – der Wert mit einem einzelnen Partner ist begrenzt, daher schlägt ein breiter Kreis wiederholten Handel mit derselben Person.",
-  "Trust hold cancelled and funds refunded.": "Treuhandzahlung storniert und Guthaben erstattet.",
   "Trust-Backed Credit": "Vertrauensgestützter Kredit",
   "Trusted-trader recognition": "Anerkennung als vertrauenswürdiger Händler",
   "Try adjusting your filters or expanding your search to see more results.": "Passe deine Filter an oder erweitere die Suche für mehr Ergebnisse.",

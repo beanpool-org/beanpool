@@ -504,7 +504,6 @@
   "Prefers having space to think deeply and communicate asynchronously.": "Bevorzugt Raum zum gründlichen Nachdenken und asynchronen Austausch.",
   "Appreciates well-structured information and respect for thinking time.": "Schätzt gut strukturierte Informationen und Respekt für Denkpausen.",
   "The Guardian": "Der Hüter",
-  "Loyalty, Trust & Resilience": "Loyalität, Vertrauen & Beständigkeit",
   "You prefer to plan ahead, look after shared resources and keep commitments. Works best when roles are clear and people follow through on what they say.": "Du planst gerne vorausschauend, schützt gemeinsame Ressourcen und hältst Zusagen ein. Am besten gelingt es bei klaren Rollen und verlässlichen Absprachen.",
   "Anticipating risks and preparing backup solutions": "Risiken vorhersehen und Ausweichlösungen vorbereiten",
   "Fierce loyalty to community members and shared commitments": "Große Loyalität gegenüber Mitgliedern und gemeinsamen Verpflichtungen",
@@ -3044,5 +3043,9 @@
     "other": "Deine {beans} Bohnen von {name} und {n} weiteren Personen warten auf dich. Teile eine Sache, die du anbieten könntest, dann kannst du sie nutzen."
   },
   "Share one thing you could offer first. Then ask for anything.": "Teile zuerst eine Sache, die du anbieten könntest. Dann kannst du um alles bitten.",
-  "Not now": "Nicht jetzt"
+  "Not now": "Nicht jetzt",
+  "Beans held in trust.": "Bohnen treuhänderisch verwahrt.",
+  "Payment of Beans released to the provider.": "Zahlung von Bohnen an den Anbieter freigegeben.",
+  "Payment of Beans released to you.": "Zahlung von Bohnen an dich freigegeben.",
+  "Trust hold cancelled and funds refunded.": "Treuhandzahlung storniert und Guthaben erstattet."
 }

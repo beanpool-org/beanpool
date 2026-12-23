@@ -471,7 +471,6 @@
   "Prefers having space to think deeply and communicate asynchronously.": "깊이 생각할 여유와 비동기적인 소통 방식을 선호해요.",
   "Appreciates well-structured information and respect for thinking time.": "잘 정리된 정보와 생각할 시간을 존중해 주는 태도를 고맙게 여겨요.",
   "The Guardian": "수호자",
-  "Loyalty, Trust & Resilience": "신뢰, 충직함과 회복탄력성",
   "You prefer to plan ahead, look after shared resources and keep commitments. Works best when roles are clear and people follow through on what they say.": "미리 계획하고 공유 자원을 돌보며 약속을 지키는 것을 선호해요. 역할이 분명하고 말한 것을 끝까지 지킬 때 가장 잘 맞아요.",
   "Anticipating risks and preparing backup solutions": "위험을 미리 내다보고 대비책 마련하기",
   "Fierce loyalty to community members and shared commitments": "커뮤니티 멤버와 공동의 약속에 대한 확고한 신의",
@@ -2912,5 +2911,9 @@
     "other": "{name} 외 {n}명에게서 받은 {beans} 콩이 기다리고 있어요. 제공할 수 있는 것 하나를 공유하면 쓸 수 있어요."
   },
   "Share one thing you could offer first. Then ask for anything.": "먼저 제공할 수 있는 것 하나를 공유하세요. 그런 다음 무엇이든 요청하세요.",
-  "Not now": "나중에"
+  "Not now": "나중에",
+  "Beans held in trust.": "콩이 안전하게 보관되었어요.",
+  "Payment of Beans released to the provider.": "제공자에게 콩 대금이 지급되었어요.",
+  "Payment of Beans released to you.": "콩 대금이 나에게 지급되었어요.",
+  "Trust hold cancelled and funds refunded.": "신뢰 보관이 취소되고 환불되었어요."
 }

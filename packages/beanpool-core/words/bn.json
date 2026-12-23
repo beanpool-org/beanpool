@@ -504,7 +504,6 @@
   "Prefers having space to think deeply and communicate asynchronously.": "গভীরভাবে ভাবার অবকাশ এবং নিজের সুবিধাজনক সময়ে যোগাযোগ করতে পছন্দ করে।",
   "Appreciates well-structured information and respect for thinking time.": "সুসংগঠিত তথ্য এবং ভাবনার জন্য সময় দেওয়াকে সম্মান জানায়।",
   "The Guardian": "অভিভাবক",
-  "Loyalty, Trust & Resilience": "আনুগত্য, বিশ্বাস ও দৃঢ়তা",
   "You prefer to plan ahead, look after shared resources and keep commitments. Works best when roles are clear and people follow through on what they say.": "আপনি আগে থেকে পরিকল্পনা করতে, যৌথ সম্পদের যত্ন নিতে এবং প্রতিশ্রুতি রক্ষা করতে পছন্দ করেন। প্রত্যেকের দায়িত্ব নির্দিষ্ট থাকলে এবং প্রতিশ্রুতি রক্ষা করলে সবচেয়ে ভালো কাজ হয়।",
   "Anticipating risks and preparing backup solutions": "ঝুঁকি আগে থেকে আঁচ করা এবং বিকল্প সমাধানের প্রস্তুতি রাখা",
   "Fierce loyalty to community members and shared commitments": "কমিউনিটির সদস্য ও যৌথ প্রতিশ্রুতির প্রতি অবিচল আনুগত্য",
@@ -3044,5 +3043,9 @@
     "other": "{name} ও আরও {n} জনের দেওয়া আপনার {beans} শিম অপেক্ষা করছে। আপনি দিতে পারেন এমন একটি জিনিস শেয়ার করুন, তাহলেই সেগুলো আপনার ব্যবহারের জন্য।"
   },
   "Share one thing you could offer first. Then ask for anything.": "প্রথমে আপনি দিতে পারেন এমন একটি জিনিস শেয়ার করুন। তারপর যা খুশি চাইতে পারেন।",
-  "Not now": "এখন নয়"
+  "Not now": "এখন নয়",
+  "Beans held in trust.": "শিম আস্থায় রাখা হয়েছে।",
+  "Payment of Beans released to the provider.": "শিমের পেমেন্ট সেবাদাতাকে রিলিজ করা হয়েছে।",
+  "Payment of Beans released to you.": "শিমের পেমেন্ট আপনাকে রিলিজ করা হয়েছে।",
+  "Trust hold cancelled and funds refunded.": "আস্থার হেফাজত বাতিল করা হয়েছে এবং অর্থ ফেরত দেওয়া হয়েছে।"
 }

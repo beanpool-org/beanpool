@@ -32,10 +32,12 @@ const RULED_BY_AN_ADMIN: Readonly<Record<DisputeRuling, WordKey>> = {
     refund_to_buyer: word('An admin settled the dispute: the Beans went back to the buyer.'),
     split: word('An admin settled the dispute: the Beans were split half and half.'),
 };
-/** A ruling the node names in a way this build doesn't know: still a settled dispute, never the node's English. */
-const RULED_UNKNOWN_BY_NAME = word('{name} settled the dispute.');
-const RULED_UNKNOWN_BY_AN_ADMIN = word('An admin settled the dispute.');
-const WITH_REASON = word('{ruling} Their reason: {reason}', "a settled dispute's chat line, then the admin's own words");
+const RULING_WORDS = {
+    /** A ruling the node names in a way this build doesn't know: still a settled dispute, never the node's English. */
+    unknownByName: word('{name} settled the dispute.'),
+    unknownByAnAdmin: word('An admin settled the dispute.'),
+    withReason: word('{ruling} Their reason: {reason}', "a settled dispute's chat line, then the admin's own words"),
+} as const;
 
 const own = (table: object, key: unknown): boolean => typeof key === 'string' && Object.prototype.hasOwnProperty.call(table, key);
 
@@ -61,9 +63,9 @@ export function disputeRulingLine(metadata: unknown): string {
     const ruling = own(RULED_BY_NAME, meta.resolution) ? meta.resolution as DisputeRuling : null;
     const line = ruling
         ? (name ? t(RULED_BY_NAME[ruling], { name }) : t(RULED_BY_AN_ADMIN[ruling]))
-        : (name ? t(RULED_UNKNOWN_BY_NAME, { name }) : t(RULED_UNKNOWN_BY_AN_ADMIN));
+        : (name ? t(RULING_WORDS.unknownByName, { name }) : t(RULING_WORDS.unknownByAnAdmin));
     const reason = textOf(meta.reason);
-    return reason ? t(WITH_REASON, { ruling: line, reason }) : line;
+    return reason ? t(RULING_WORDS.withReason, { ruling: line, reason }) : line;
 }
 
 /**

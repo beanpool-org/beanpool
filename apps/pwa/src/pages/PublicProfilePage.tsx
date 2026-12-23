@@ -1219,8 +1219,10 @@ export function PublicProfilePage({ identity, pubkey, onBack, onMessage, onNavig
                                             );
                                             setEditingReview(null);
                                             // Refresh given list
-                                            const res = await getRatingsGiven(pubkey).catch(() => ({ ratings: [] }));
-                                            setGiven(res.ratings || []);
+                                            // A re-read that fails keeps the list shown and says so, never "You haven't reviewed anyone yet".
+                                            const res = await getRatingsGiven(pubkey).catch(() => null);
+                                            if (res) setGiven(res.ratings || []);
+                                            setFailed((was) => ({ ...was, given: !res }));
                                         } catch (e: any) {
                                             alert(e.message || t('Failed to update review'));
                                         } finally {

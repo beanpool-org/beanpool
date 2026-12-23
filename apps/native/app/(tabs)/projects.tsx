@@ -560,7 +560,8 @@ export default function ProjectsScreen() {
                                 {/* Half-width card: at 320dp and 1.3x text the label has ~110dp, room for two short words.
                                     What the credits are for goes in the hint, which wraps freely. */}
                                 <Text style={styles.statCardLabel} numberOfLines={2} adjustsFontSizeToFit minimumFontScale={0.75}>{inCapitalsOf(t('Voice credits'))}</Text>
-                                <Text style={styles.statCardAmount} numberOfLines={1}>{formatNumber(Math.floor(myPoolVoting?.voiceCredits ?? 0))}</Text>
+                                {/* Not known when the Decisions read failed: a dash, never 0 (B4). */}
+                                <Text style={styles.statCardAmount} numberOfLines={1}>{decisionsFailed && !myPoolVoting ? '—' : formatNumber(Math.floor(myPoolVoting?.voiceCredits ?? 0))}</Text>
                                 <Text style={styles.statCardHint}>
                                     {myPoolVoting && !myPoolVoting.hasCompletedTrade
                                         ? t('For money votes · opens after your first completed trade')

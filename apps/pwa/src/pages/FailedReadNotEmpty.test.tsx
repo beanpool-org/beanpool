@@ -84,12 +84,14 @@ type Row = {
     says: string;
     /** The pool card's figure, where the row checks it: a dash, never 0, while the pool is not known. */
     pool?: string;
+    /** The voice credits card's figure, where the row checks it: a dash, never 0, while Decisions are not read. */
+    credits?: string;
 };
 
 const ROWS: Row[] = [
     { name: 'Commons, groups (S7): "No groups found" never stands in', unreachable: ['getGroups'], screen: 'commons-groups', never: ['No groups found', 'No others yet'], says: 'commons-find-failed' },
     { name: 'Commons, enterprises (S7 = P43): the Projects chip never says "No projects to back yet"', unreachable: ['getTreasuries'], screen: 'commons-projects', never: ['No projects to back yet', 'Start a project'], says: 'commons-find-failed' },
-    { name: 'Commons, Decide (S7): never "No open decisions right now"', unreachable: ['getDecisions'], screen: 'commons-decide', never: ['No open decisions right now'], says: 'decide-failed' },
+    { name: 'Commons, Decide (S7): never "No open decisions right now"', unreachable: ['getDecisions'], screen: 'commons-decide', never: ['No open decisions right now'], says: 'decide-failed', credits: '—' },
     { name: 'Commons, the pool (S7): unknown is a dash, never 0', unreachable: ['communityInfo', 'getBalance', 'getCommonsBalance', 'getTreasuries', 'getGroups'], screen: 'commons-groups', never: ['No groups found', 'No others yet'], says: 'commons-find-failed', pool: '—' },
     { name: 'A member\'s profile (S6): never "Loading..." once the read is over', unreachable: ['getMemberProfile'], screen: 'profile', never: ['Loading...'], says: 'profile-read-failed' },
     { name: 'A member\'s profile, their listings: never "No active listings."', unreachable: ['getMarketplacePosts'], screen: 'profile', never: ['No active listings.'], says: 'profile-read-failed' },
@@ -133,6 +135,7 @@ describe('a failed read is not an empty list, on the web (B4)', () => {
         expect(failed.textContent).toMatch(/Couldn't reach your community/);
         for (const words of row.never) expect(screen.queryByText(words), words).toBeNull();
         if (row.pool !== undefined) expect(screen.getByTestId('commons-pool-figure').textContent?.trim()).toBe(row.pool);
+        if (row.credits !== undefined) expect(screen.getByTestId('voice-credits-card').textContent).toContain(row.credits);
     });
 
     it('control: every read answers with nothing, so the Commons shows ONE empty card under All (P42) and the pool as read', async () => {

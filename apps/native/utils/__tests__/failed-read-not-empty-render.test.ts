@@ -205,12 +205,14 @@ type Row = {
     never: string[];
     says: string;
     words: string;
+    /** The voice credits card's figure, where the row checks it: a dash, never 0, while Decisions are not read. */
+    credits?: string;
 };
 const REACH = "Couldn't reach your community. Check your connection and try again.";
 const ROWS: Row[] = [
     { name: 'Commons, enterprises (S7 = P43): getTreasuries fails, never "No others yet"', fail: ['getTreasuries'], screen: 'commons-groups', never: ['No others yet'], says: 'commons-find-failed', words: REACH },
     { name: 'Commons, groups (S7): only the phone\'s copy answered, never "No others yet"', fail: ['fetchGroups'], screen: 'commons-groups', never: ['No others yet'], says: 'commons-find-failed', words: REACH },
-    { name: 'Commons, Decide (S7): getDecisions fails, never "No open decisions right now"', fail: ['getDecisions'], screen: 'commons-decide', never: ['No open decisions right now'], says: 'decide-failed', words: REACH },
+    { name: 'Commons, Decide (S7): getDecisions fails, never "No open decisions right now"', fail: ['getDecisions'], screen: 'commons-decide', never: ['No open decisions right now'], says: 'decide-failed', words: REACH, credits: '—' },
     { name: 'Learn (P44): the copy will not open, never "Nothing here yet"', fail: ['getKnowledgePosts'], screen: 'learn', never: ['Nothing here yet'], says: 'learn-failed', words: "Couldn't load Learn. Check your connection and try again." },
 ];
 
@@ -223,6 +225,7 @@ describe('a failed read is not an empty list, on the phone (B4)', () => {
         expect(failed!.textContent).toContain(row.words);
         expect(failed!.textContent).toContain('Try again');
         for (const words of row.never) expect(text(), words).not.toContain(words);
+        if (row.credits !== undefined) expect(q('voice-credits-card')?.textContent).toContain(row.credits);
     });
 
     it('Commons, the pool (S7): getBalance fails, so the pool card shows a dash, never 0', async () => {

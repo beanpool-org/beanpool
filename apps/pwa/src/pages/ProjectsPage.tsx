@@ -600,7 +600,8 @@ export function ProjectsPage({ identity, onOpenTreasury, initialSection = 'enter
                                 {t('Voice credits')}
                             </div>
                             <div className="text-base sm:text-lg font-black text-nature-950 dark:text-white mt-1 truncate">
-                                {Math.floor(myPoolVoting?.voiceCredits ?? 0)}
+                                {/* Not known when the Decisions read failed: a dash, never 0 (B4). */}
+                                {decisionsFailed && !myPoolVoting ? '—' : Math.floor(myPoolVoting?.voiceCredits ?? 0)}
                             </div>
                             <div className="text-[10px] text-nature-600 dark:text-nature-300 mt-0.5 leading-snug">
                                 {myPoolVoting && !myPoolVoting.hasCompletedTrade

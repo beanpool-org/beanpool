@@ -246,7 +246,7 @@ describe('useInScreenBack', () => {
     }
     const draw = (open: boolean, inFront: boolean) => act(() => {
         root ??= createRoot(document.createElement('div'));
-        root.render(h(Front.ctx.Provider, { value: inFront }, h(Page, { open })));
+        root.render(h(Front.ctx.Provider, { value: inFront }, h(Page, { open })) as unknown as Parameters<Root['render']>[0]);
     });
 
     it.each([

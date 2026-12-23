@@ -74,7 +74,7 @@ import {
     readHomeLayout as readFrameLayout, readSearchSettings, searchTermsFor, HOME_DECIDE_ROWS, HOME_FRAME_LIMITS, dealsNeedingMe, standingNeedsLines,
     openDeals as coreOpenDeals, pinLive, PINS_MAX, type HomeCardInstance, type HomeChatCard, type HomeChatLine, type HomeLayoutV2, type HomeSearchSettings,
     type ShopCounts, type TourRecord, HUNDREDTHS_PER_BEAN, knowledgeToCheckLine, wordsFor, decidePollOrder, firstStepsOver, homeCardType, type HomeNodeFacts,
-    type HomeLearnCard, clipName, servedName, WAY_BACK_ASKS, forgiveDebtFigures, type ForgiveDebtFigures,
+    type HomeLearnCard, clipName, servedName, WAY_BACK_ASKS, forgiveDebtFigures, type ForgiveDebtFigures, DEAL_LINE_FIELDS, DEAL_LINE_TYPES,
 } from '@beanpool/core';
 import { photoFocusAt, type PhotoFocus } from '@beanpool/core';
 import { ENTERPRISE_ON_BOARD_SQL, ONE_PASS_MAX_MEASURED, livePinIds, ON_HOLIDAY_SQL, UNNAMED_COPY_SQL, guestPost, haversineKm, type MarketplacePost, type ShownFrom } from '@beanpool/engine';
@@ -1429,10 +1429,27 @@ function chatLineOf(r: ChatRow): HomeChatLine | null {
     const metadata = r.metadata ?? null;
     if (type === 'system' || r.nonce === 'plaintext-v1') {
         const words = type === 'system' ? String(r.ciphertext ?? '') : Buffer.from(String(r.ciphertext ?? ''), 'base64').toString('utf8');
-        return { ...line, text: clip(words, TITLE_CHARS), metadata: bounded(metadata, LOCKED_LINE_CHARS) };
+        return { ...line, text: clip(words, TITLE_CHARS), metadata: type === 'system' ? systemMetadataOf(line.systemType, metadata) : bounded(metadata, LOCKED_LINE_CHARS) };
     }
     const fits = String(r.ciphertext ?? '').length + String(r.nonce ?? '').length + (metadata?.length ?? 0) <= LOCKED_LINE_CHARS;
     return fits ? { ...line, sealed: { ciphertext: r.ciphertext, nonce: r.nonce, metadata } } : { ...line, text: LOCKED_PREVIEW };
+}
+
+/**
+ * A node line's data as the chat card carries it: whole while it is LOCKED_LINE_CHARS at most. A deal line's that is longer
+ * (a settled dispute's, whose admin gave a long reason: nothing caps it) keeps only the fields both apps word it from (core
+ * DEAL_LINE_FIELDS), the reason only while they still fit, so the card keeps the ruling, the figure and the name rather
+ * than "An admin settled the dispute." (sweep B18 r2). Any other line's longer data: none, as before.
+ */
+function systemMetadataOf(systemType: string | null, metadata: string | null): string | null {
+    const whole = bounded(metadata, LOCKED_LINE_CHARS);
+    if (whole !== null || metadata === null || !(DEAL_LINE_TYPES as readonly string[]).includes(systemType ?? '')) return whole;
+    let data: unknown;
+    try { data = JSON.parse(metadata); } catch { return null; }
+    if (!data || typeof data !== 'object' || Array.isArray(data)) return null;
+    const keep = (fields: readonly string[]) => JSON.stringify(Object.fromEntries(fields
+        .filter(f => Object.prototype.hasOwnProperty.call(data, f)).map(f => [f, (data as Record<string, unknown>)[f]])));
+    return bounded(keep(DEAL_LINE_FIELDS), LOCKED_LINE_CHARS) ?? bounded(keep(DEAL_LINE_FIELDS.filter(f => f !== 'reason')), LOCKED_LINE_CHARS);
 }
 
 const chatLinesOf = (rows: ChatRow[]): HomeChatLine[] => rows.map(chatLineOf).filter((l): l is HomeChatLine => l !== null);

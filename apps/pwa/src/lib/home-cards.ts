@@ -1234,8 +1234,8 @@ const isReadable = (l: HomeChatLine): boolean => !l.sealed && l.metadata !== und
 const isNodeLine = (l: HomeChatLine): boolean => l.type === 'system' || l.author === 'SYSTEM';
 /**
  * The node's own line as the chat words it: a deal's line from its type and data in the member's language (core
- * deal-chat-lines.ts; without its metadata, too long to carry, the line without its figure or names), any other by its
- * English through Talk's table.
+ * deal-chat-lines.ts; data too long to carry whole comes as the fields those words read, routes/home-answer.ts
+ * systemMetadataOf, so the line keeps its figure, ruling and names), any other by its English through Talk's table.
  */
 const nodeLineWords = (l: HomeChatLine, me: string | null | undefined): string => dealChatLine(l.systemType, l.metadata ?? null, me) ?? chatLineWords(l.text ?? '');
 const cut = (s: string): string => {

@@ -14,6 +14,8 @@
  *      theirs as their chat read answers it (nothing says they are blocked)
  *   4. a group's chat: readable lines as their words, a sealed line's bytes, and no line sealed before the reader's
  *      membership (fromEpochOf), as the group's own chat read serves them
+ *  4b. a deal's node line whose data passes 512 characters (a ruling with a long reason) keeps the fields the apps word it
+ *      from, the reason while they fit, so it keeps its ruling and name; any other node line's long data is none
  *   5. the tag: a new line in a pinned direct chat (theirs or the member's own) moves it, and the chat stamp names it;
  *      a Home without a chat card asked is a 304 after the same line, and its stamp is the one it had
  *   6. the node opens nothing: home-answer.ts has no decrypting call in it and imports none
@@ -310,6 +312,40 @@ async function main(): Promise<void> {
     assert(JSON.stringify(ids(bensGroup)) === JSON.stringify([g1, g3, g4]) && bensGroup.lines[0].text === 'ChatSentinel who has a ladder?'
         && bensGroup.lines[0].sealed === undefined && !JSON.stringify(bensGroup).includes(old.ciphertext),
         `Ben (from epoch 2): never the line sealed before his membership, and a readable line as its words (${show(ids(bensGroup))})`);
+
+    // ── 4b. A deal's line whose data is too long to carry whole ───────────────────────────────────────────────────────
+    // A settled dispute's data as engine/escrow.ts writes it: nothing caps the admin's reason, so with it the data can pass
+    // 512 characters. The card then carries the fields both apps word the line from (core DEAL_LINE_FIELDS), the reason while
+    // they still fit, never none: the line keeps its ruling and its name (sweep B18 r2). Any other node line: none, as before.
+    const { dealChatLine } = await import('@beanpool/core');
+    const fay = member('ChatFay');
+    const dealChat = await postJson('/api/messages/conversation', ana, { type: 'dm', participants: [ana.pk, fay.pk], createdBy: ana.pk });
+    const dealId: string = dealChat.body?.conversation?.id;
+    const ruling = (reason: string) => JSON.stringify({ postId: crypto.randomUUID(), transactionId: crypto.randomUUID(), resolution: 'refund_to_buyer', amount_c: 4925,
+        resolvedByName: 'WardenAdmin', buyerPubkey: ana.pk, sellerPubkey: fay.pk, reason });
+    const nodeLine = (metadata: string, systemType = 'ESCROW_DISPUTE_RESOLVED') =>
+        rawLine(dealId, 'SYSTEM', { ciphertext: 'Dispute arbitrated by WardenAdmin: Refunded to buyer', nonce: '00000', type: 'system', systemType, metadata });
+    const WHY = 'The parcel never arrived and the seller stopped answering. ';
+    const shortData = ruling('Nothing was delivered.'), midData = ruling(WHY.repeat(5).trim()), longData = ruling(WHY.repeat(12).trim());
+    const [d1, d2, d3] = [nodeLine(shortData), nodeLine(midData), nodeLine(longData)];
+    setLayout(ana, [pin('chat-ana6', dealId, 'dm', 'Fay')]);
+    const dealCard = await cardOf(ana, 'chat-ana6');
+    const [r1, r2, r3] = dealCard?.lines ?? [];
+    const keys = (m: string | null | undefined) => (m ? Object.keys(JSON.parse(m)) : null);
+    assert(dealChat.status === 200 && shortData.length <= 512 && midData.length > 512 && longData.length > 512 && JSON.stringify([r1?.id, r2?.id, r3?.id]) === JSON.stringify([d1, d2, d3]),
+        `setup: three rulings in a deal's chat, their data ${shortData.length}, ${midData.length} and ${longData.length} characters (${show(dealCard?.lines?.map((l: any) => l.id))})`);
+    assert(r1?.metadata === shortData && r1?.systemType === 'ESCROW_DISPUTE_RESOLVED', `data that fits: whole, as stored (${show(r1)})`);
+    assert(JSON.stringify(keys(r2?.metadata)) === JSON.stringify(['amount_c', 'sellerPubkey', 'resolution', 'resolvedByName', 'reason']) && r2.metadata.length <= 512
+        && dealChatLine(r2.systemType, r2.metadata, ana.pk) === dealChatLine('ESCROW_DISPUTE_RESOLVED', midData, ana.pk)
+        && dealChatLine(r2.systemType, r2.metadata, ana.pk) === `WardenAdmin settled the dispute: the Beans went back to the buyer. Their reason: ${WHY.repeat(5).trim()}`,
+        `too long by its reason: the fields the words read, the reason with them, worded as the chat words the whole (${r2?.metadata?.length} characters)`);
+    assert(JSON.stringify(keys(r3?.metadata)) === JSON.stringify(['amount_c', 'sellerPubkey', 'resolution', 'resolvedByName'])
+        && dealChatLine(r3.systemType, r3.metadata, ana.pk) === 'WardenAdmin settled the dispute: the Beans went back to the buyer.',
+        `a reason too long even then: the ruling and the name without it, never "An admin settled the dispute." (${show(r3)})`);
+    const otherLong = nodeLine(JSON.stringify({ note: WHY.repeat(12) }), 'GROUP_MEMBER_JOINED');
+    const otherLine = (await cardOf(ana, 'chat-ana6'))?.lines?.at(-1);
+    assert(otherLine?.id === otherLong && otherLine.metadata === null && otherLine.text === 'Dispute arbitrated by WardenAdmin: Refunded to buyer',
+        `any other node line whose data is too long: its words, no data, as before (${show(otherLine)})`);
 
     // ── 5. The tag ──────────────────────────────────────────────────────────────────────────────────────────────────
     setLayout(ana, [{ id: 'steps', type: 'steps' }, pin('chat-ana1', dmId, 'dm')]);

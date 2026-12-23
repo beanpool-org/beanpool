@@ -10,6 +10,7 @@
 import { afterEach, describe, expect, it } from 'vitest';
 import {
     ARCHETYPES,
+    DEAL_LINE_FIELDS,
     DEFAULT_PRICING_CATALOG,
     PSEUDO_LANG,
     dealChatLine,
@@ -32,6 +33,10 @@ function bypassed(text: string, own: readonly string[] = []): string {
 
 const ME = 'a'.repeat(64);
 const OTHER = 'b'.repeat(64);
+/** A settled dispute's data whole, as engine/escrow.ts writes it, with an admin's reason long enough to pass 512 characters. */
+const LONG_REASON = 'The parcel never arrived and the seller stopped answering. '.repeat(5).trim();
+const LONG_RULING = JSON.stringify({ postId: 'p'.repeat(36), transactionId: 't'.repeat(36), resolution: 'refund_to_buyer', amount_c: 4925,
+    resolvedByName: 'Ada', buyerPubkey: ME, sellerPubkey: OTHER, reason: LONG_REASON });
 
 describe('a deal line in its chat is drawn from its type and data (T5)', () => {
     // [what, systemType, metadata, me, seller fallback, English, the people's own words in it]
@@ -55,6 +60,8 @@ describe('a deal line in its chat is drawn from its type and data (T5)', () => {
         ['a ruling with no data at all', 'ESCROW_DISPUTE_RESOLVED', 'not json', ME, null, 'An admin settled the dispute.', []],
         ['a blank name and reason are no name and no reason', 'ESCROW_DISPUTE_RESOLVED', { resolution: 'split', resolvedByName: '  ', reason: '' }, ME, null,
             'An admin settled the dispute: the Beans were split half and half.', []],
+        ['a ruling as the node writes it, its data over 512 characters by the reason', 'ESCROW_DISPUTE_RESOLVED', LONG_RULING, ME, null,
+            `Ada settled the dispute: the Beans went back to the buyer. Their reason: ${LONG_REASON}`, ['Ada', LONG_REASON]],
     ];
 
     it.each(rows)('%s: in English', (_what, type, meta, me, seller, english) => {
@@ -67,6 +74,17 @@ describe('a deal line in its chat is drawn from its type and data (T5)', () => {
         expect(shown).not.toBeNull();
         expect(bypassed(shown, own)).toBe('');
         for (const o of own) expect(shown).toContain(o);
+    });
+
+    // The Home chat card carries only these fields when a line's data is too long whole (apps/server routes/home-answer.ts):
+    // every row's words must come out the same from them, so the list covers every field the words read.
+    it.each(rows)('%s: the same words from only the fields DEAL_LINE_FIELDS keeps', (_what, type, meta, me, seller) => {
+        let data: unknown = meta;
+        if (typeof meta === 'string') { try { data = JSON.parse(meta); } catch { data = meta; } }
+        const kept = data && typeof data === 'object'
+            ? Object.fromEntries(DEAL_LINE_FIELDS.filter(f => Object.prototype.hasOwnProperty.call(data, f)).map(f => [f, (data as Record<string, unknown>)[f]]))
+            : data;
+        expect(dealChatLine(type, kept, me, seller)).toBe(dealChatLine(type, meta, me, seller));
     });
 
     it('a type it does not draw is left to the caller', () => {

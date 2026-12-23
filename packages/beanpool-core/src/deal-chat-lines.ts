@@ -18,6 +18,13 @@ import { t, tn, word, type WordKey } from './words.js';
 export const DEAL_LINE_TYPES = ['ESCROW_FUNDED', 'ESCROW_RELEASED', 'ESCROW_CANCELLED', 'ESCROW_DISPUTE_RESOLVED'] as const;
 export type DealLineType = typeof DEAL_LINE_TYPES[number];
 
+/**
+ * The fields of a deal line's data these words read (dealChatLine, disputeRulingLine), and no others. A reader that carries
+ * less than the whole data keeps these: the node's Home chat card, when a ruling's data with the admin's long reason is
+ * too long to carry whole (apps/server routes/home-answer.ts), so the line keeps its figure, its ruling and its names.
+ */
+export const DEAL_LINE_FIELDS = ['amount_c', 'sellerPubkey', 'resolution', 'resolvedByName', 'reason'] as const;
+
 /** How an admin settled a dispute, as the node records it (apps/server engine/escrow.ts resolveDispute's `action`). */
 export const DISPUTE_RULINGS = ['release_to_seller', 'refund_to_buyer', 'split'] as const;
 export type DisputeRuling = typeof DISPUTE_RULINGS[number];

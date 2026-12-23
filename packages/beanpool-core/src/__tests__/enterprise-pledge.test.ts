@@ -1,8 +1,9 @@
 /**
  * When a project stops taking pledges (#2500, its deciding review): once its end date is over, the moment its deadline
- * badge says "Expired". Both apps store a deadline as the chosen day, the web as UTC midnight at its start and the phone
- * at the time of day its picker opened, and the node takes today's date (apps/server/src/routes/project-deadline.ts). So
- * a deadline an hour ago is the project's last day: its badge says "Ends today", and it takes pledges.
+ * badge says "Expired". Both apps send a deadline as the instant the chosen day starts on the member's own calendar
+ * (project-form.ts; its table test walks the time zones), and the node takes today's date
+ * (apps/server/src/routes/project-deadline.ts). So a deadline an hour ago is the project's last day: its badge says
+ * "Ends today", and it takes pledges.
  */
 import { describe, expect, it } from 'vitest';
 import { deadlineDaysRemaining, isPastDeadline, isPledgeReturnDue, PLEDGE_RETURN_DAYS, pledgeReturnAt, takesPledges } from '../enterprise-pledge.js';

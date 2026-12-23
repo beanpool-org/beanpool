@@ -195,6 +195,7 @@ export * from './deal-step.js';
 export * from './not-seen.js';
 export * from './standing-deal.js';
 export * from './enterprise-pledge.js';
+export * from './project-form.js';
 export * from './needs-you.js';
 export * from './notice-bell.js';
 export * from './invited-by.js';

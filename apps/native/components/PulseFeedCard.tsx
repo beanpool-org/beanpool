@@ -12,13 +12,14 @@
  * - External linking: Tapping the card opens the post URL in the device browser/app via Linking.openURL,
  *   strictly validated via `isWebUrl` before invocation.
  * - Emphasizes community: "my neighbour made this" — shows author avatar, callsign, and verified status.
- * - Owner Mute: When the item is owned by the current viewer, provides a mute action with confirmation.
+ * - Owner Hide and Delete: on the viewer's own item (isOwnPulseItem) and nowhere else, each behind a confirmation, on a
+ *   line of their own under the header. Delete is the web's: the same words, the same route; the node checks the owner.
  * - Report: a signed-in viewer can flag someone else's item for the node's operators. The flag opens
  *   an inline reason picker (the post-detail report reasons) — no text input, so no keyboard handling.
  * - Responsive at 320dp and 1.3x font scale: cards reflow and titles wrap cleanly with no horizontal overflow.
  */
 
-import React, { useEffect, useState, useSyncExternalStore } from 'react';
+import React, { useEffect, useRef, useState, useSyncExternalStore } from 'react';
 import {
     View,
     Text,
@@ -39,7 +40,7 @@ import {
     formatDate,
     t,
 } from '@beanpool/core';
-import { type PulseFeedItem, pulseAge, isOfficialSource, canReportPulseItem, resolvePulseThumbnailUrl, PULSE_REPORT_REASONS } from '../utils/pulse';
+import { type PulseFeedItem, pulseAge, isOfficialSource, canReportPulseItem, isOwnPulseItem, resolvePulseThumbnailUrl, PULSE_REPORT_REASONS } from '../utils/pulse';
 import { CHILD_SAFETY_REASON, CHILD_SAFETY_HINT } from '../utils/reportReasons';
 import { pulseLineWords } from './pulse-lines';
 import { Sentence } from './Sentence';
@@ -59,6 +60,8 @@ interface PulseFeedCardProps {
     item: PulseFeedItem;
     currentPubkey?: string | null;
     onMute?: (itemId: string) => void | Promise<void>;
+    /** Deletes the viewer's own item once they confirm; the card shows Delete only on their own item and only when given. */
+    onDelete?: (itemId: string) => void | Promise<void>;
     /** Sends the report; the card shows the flag only when this is provided. */
     onReport?: (item: PulseFeedItem, reason: string) => Promise<void>;
     /** The node the feed came from; preview images load through its thumbnail proxy. */
@@ -81,7 +84,7 @@ function publishedWords(dateString: string | null | undefined): string {
     }
 }
 
-export function PulseFeedCard({ item, currentPubkey, onMute, onReport, nodeUrl }: PulseFeedCardProps) {
+export function PulseFeedCard({ item, currentPubkey, onMute, onDelete, onReport, nodeUrl }: PulseFeedCardProps) {
     const styles = useStyles(makeStyles);
     const { width: windowWidth, fontScale } = useWindowDimensions();
     // At 320dp with 1.3x text the header cannot fit the author, a labelled category pill and the
@@ -109,7 +112,7 @@ export function PulseFeedCard({ item, currentPubkey, onMute, onReport, nodeUrl }
     // A card that starts playing again has left its last failure behind.
     useEffect(() => { if (isPlaying) setPlayerError(null); }, [isPlaying]);
 
-    const isOwner = Boolean(currentPubkey && item.ownerPubkey === currentPubkey);
+    const isOwner = isOwnPulseItem(item, currentPubkey);
     const canReport = Boolean(onReport) && canReportPulseItem(item, currentPubkey);
     const isInstagram = item.platform === 'instagram';
     const isInstagramFallback = isInstagram && (!thumbnailUri || imageFailed);
@@ -154,19 +157,45 @@ export function PulseFeedCard({ item, currentPubkey, onMute, onReport, nodeUrl }
         });
     };
 
+    // One owner confirmation at a time on a card. iOS stacks alerts, so two quick taps on Delete opened two, and confirming
+    // both sent two deletes: the second came back "not found" and put the deleted item back on the feed. A tap while one is
+    // open opens nothing; any answer, or a tap outside it on Android, lets go of it.
+    const ownerDialogOpen = useRef(false);
+    const confirmOwnerAction = (title: string, body: string, keep: string, go: string, act: () => void) => {
+        if (ownerDialogOpen.current) return;
+        ownerDialogOpen.current = true;
+        const done = () => { ownerDialogOpen.current = false; };
+        Alert.alert(
+            title,
+            body,
+            [
+                { text: keep, style: 'cancel', onPress: done },
+                { text: go, style: 'destructive', onPress: () => { done(); act(); } },
+            ],
+            { cancelable: true, onDismiss: done },
+        );
+    };
+
     const handleMutePress = () => {
         if (!onMute) return;
-        Alert.alert(
+        confirmOwnerAction(
             t('Hide this post from feed?'),
             t('"{title}" will no longer be visible to your neighbours on the community feed.', { title: item.title || t('This item') }),
-            [
-                { text: t('Keep post'), style: 'cancel' },
-                {
-                    text: t('Hide from feed'),
-                    style: 'destructive',
-                    onPress: () => onMute(item.id),
-                },
-            ],
+            t('Keep post'),
+            t('Hide from feed'),
+            () => { void onMute(item.id); },
+        );
+    };
+
+    // The web's confirmation (components/PulseFeedCard.tsx there), word for word.
+    const handleDeletePress = () => {
+        if (!onDelete) return;
+        confirmOwnerAction(
+            t('Delete this post?'),
+            t('"{title}" will be permanently removed from The Pulse.', { title: item.title || t('This item') }),
+            t('Cancel'),
+            t('Delete permanently'),
+            () => { void onDelete(item.id); },
         );
     };
 
@@ -259,20 +288,35 @@ export function PulseFeedCard({ item, currentPubkey, onMute, onReport, nodeUrl }
                             <Text style={styles.reportFlagText} aria-hidden={true}>⚑</Text>
                         </Pressable>
                     )}
+                </View>
+            </View>
 
-                    {isOwner && onMute && (
+            {/* Your own item: Hide and Delete on a line of their own, wrapping in a longer language. Beside the name, the pill
+                and two buttons, the name had no room at 320 dp with 1.3x text (the web moves them under the name too). */}
+            {isOwner && (onMute || onDelete) ? (
+                <View style={styles.ownerActions}>
+                    {onMute ? (
                         <Pressable
                             onPress={handleMutePress}
-                            style={styles.muteBtn}
-                            hitSlop={{ top: 12, bottom: 12, left: 12, right: 12 }}
+                            style={styles.ownerBtn}
                             accessibilityRole="button"
                             accessibilityLabel={t('Hide this item from feed')}
                         >
-                            <Text style={styles.muteBtnText}>{t('Hide')}</Text>
+                            <Text style={styles.ownerBtnText}>{t('Hide')}</Text>
                         </Pressable>
-                    )}
+                    ) : null}
+                    {onDelete ? (
+                        <Pressable
+                            onPress={handleDeletePress}
+                            style={[styles.ownerBtn, styles.deleteBtn]}
+                            accessibilityRole="button"
+                            accessibilityLabel={t('Delete this post')}
+                        >
+                            <Text style={styles.deleteBtnText}>{t('Delete')}</Text>
+                        </Pressable>
+                    ) : null}
                 </View>
-            </View>
+            ) : null}
 
             {showReport && canReport && (
                 <View style={styles.reportBox}>
@@ -580,16 +624,37 @@ const makeStyles = ({ colors, theme }: { colors: any; theme: string }) =>
             fontWeight: '600',
             color: colors.text.secondary,
         },
-        muteBtn: {
-            paddingVertical: 6,
-            paddingHorizontal: 10,
-            borderRadius: 8,
-            backgroundColor: theme === 'dark' ? 'rgba(239, 68, 68, 0.15)' : '#fee2e2',
+        // Hide is quiet and Delete is red, as on the web; both 44 dp tall, from the central tokens.
+        ownerActions: {
+            flexDirection: 'row',
+            flexWrap: 'wrap',
+            justifyContent: 'flex-end',
+            gap: 8,
+            paddingHorizontal: 14,
+            paddingBottom: 10,
         },
-        muteBtnText: {
-            fontSize: 12,
+        ownerBtn: {
+            minHeight: 44,
+            justifyContent: 'center',
+            paddingHorizontal: 14,
+            borderRadius: 8,
+            borderWidth: 1,
+            backgroundColor: colors.surface.subtle,
+            borderColor: colors.border.default,
+        },
+        ownerBtnText: {
+            fontSize: 13,
             fontWeight: '600',
-            color: colors.market.need.fg,
+            color: colors.text.secondary,
+        },
+        deleteBtn: {
+            backgroundColor: colors.feedback.danger.bg,
+            borderColor: colors.feedback.danger.border,
+        },
+        deleteBtnText: {
+            fontSize: 13,
+            fontWeight: '600',
+            color: colors.feedback.danger.fg,
         },
         reportFlagBtn: {
             minWidth: 48,

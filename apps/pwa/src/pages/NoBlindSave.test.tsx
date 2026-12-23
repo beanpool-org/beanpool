@@ -4,8 +4,8 @@
  * One table walks every web form the sweep found saving what it never read: Edit profile, the profile wizard, and the
  * notification switches and reminder ticks. For each: a read that fails says "Couldn't load" with Try again and offers no
  * Save (nothing is sent), and a read that answers sends only what the member changed. A switch whose save fails goes back
- * and says "Not saved". The phone keeps the same rule (apps/native/app/(tabs)/settings.tsx; its source pins are in
- * apps/native/utils/__tests__/no-blind-save-phone.test.ts).
+ * and says "Not saved". The phone keeps the same rule (apps/native/app/(tabs)/settings.tsx; walked on its drawn screen in
+ * apps/native/utils/__tests__/settings-words-render.test.ts, pinned in no-blind-save-phone.test.ts).
  */
 import { cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';

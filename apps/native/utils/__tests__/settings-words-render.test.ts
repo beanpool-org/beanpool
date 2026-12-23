@@ -208,6 +208,8 @@ const node = vi.hoisted(() => ({
     prefsSaved: [] as Record<string, unknown>[],
     /** What GET /api/members/preferences answers beside holiday mode. */
     prefsServed: {} as Record<string, unknown>,
+    /** The community refuses every preferences save (offline, a 5xx): signedRequest throws, as it does then. */
+    prefsSaveFails: false,
     /** Whether GET /api/community/info carries the counts: false, Share Member Count off and this reader not a member's (#3292). */
     shareCounts: true,
 }));
@@ -216,7 +218,10 @@ vi.mock('../db', () => ({
     getMemberProfile: async (pk: string) => (pk === 'mia-key' ? { callsign: 'Mia' } : { callsign: 'Ana', bio: 'Grows beans by the river', contact_value: '0400 000 000', contact_visibility: 'friends' }),
     updateMemberProfile: async () => {},
     signedRequest: async (route: string, body?: { preferences?: Record<string, unknown> }) => {
-        if (route === '/api/members/preferences' && body?.preferences) node.prefsSaved.push(body.preferences);
+        if (route === '/api/members/preferences' && body?.preferences) {
+            if (node.prefsSaveFails) throw new Error('Network request failed. You must be connected to a node.');
+            node.prefsSaved.push(body.preferences);
+        }
         return route === '/api/recovery/collect/mine' ? { collections: node.sessions, count: node.sessions.length } : {};
     },
     signedGet: async (route: string) => {
@@ -375,6 +380,7 @@ beforeEach(() => {
     node.knownRule = null;
     node.prefsSaved = [];
     node.prefsServed = {};
+    node.prefsSaveFails = false;
     node.shareCounts = true;
     look.theme = 'light';
     readerFeaturesHeld.clear();
@@ -843,6 +849,8 @@ describe('Notification Preferences: the Forum switch only where the community se
     });
 });
 
+const READ_FAILED_LINE = "Couldn't load your notification settings. Check your connection and try again.";
+
 describe('Notification Preferences: "When someone posts a new event" only where the community sends it (notifications NEb)', () => {
     // Its own switch for `event.new` (amend2 §12.3 row 15): on until the member turns it off, saved as notify_new_events alone,
     // and shown only where the node says newEventPush (core newEventPushOn): not the global community, not a node from before
@@ -875,7 +883,8 @@ describe('Notification Preferences: "When someone posts a new event" only where 
     // One row per state; each is red without its line in settings.tsx (the gate, the read, or the state's default).
     const rows: Array<{ name: string; said: Said; served: Record<string, string>; shown: boolean; on?: boolean; readFails?: boolean }> = [
         { name: 'the node says newEventPush, the member never chose: shown, on', said: 'on', served: {}, shown: true, on: true },
-        { name: "the node says newEventPush, the preferences read fails: shown, on (the node's own default)", said: 'on', served: {}, shown: true, on: true, readFails: true },
+        // Sweep B1 (S2 on the phone): it was drawn on, the default shown as if read, and a tick then saved the default list.
+        { name: "the node says newEventPush, the preferences read fails: no switch, \"Couldn't load\" with Try again", said: 'on', served: {}, shown: false, readFails: true },
         { name: "the node says newEventPush, the member left it on ('true'): shown, on", said: 'on', served: { notify_new_events: 'true' }, shown: true, on: true },
         { name: "the node says newEventPush, the member turned it off ('false'): shown, off", said: 'on', served: { notify_new_events: 'false' }, shown: true, on: false },
         { name: 'the node says newEventPush is off (the global community): no switch', said: 'off', served: {}, shown: false },
@@ -892,6 +901,15 @@ describe('Notification Preferences: "When someone posts a new event" only where 
                     globalThis.fetch = vi.fn(async (url: RequestInfo | URL, init?: RequestInit) => (String(url).includes('/api/members/preferences')
                         ? new Response('', { status: 503 })
                         : answered(url, init))) as typeof fetch;
+                    await renderIn('en');
+                    await click(row('Notification Preferences', 'en'), 'Notification Preferences');
+                    expect(host.textContent).toContain(READ_FAILED_LINE);
+                    expect(host.querySelector('[data-testid="settings-notif-read-failed"]')).not.toBeNull();
+                    expect(host.textContent).not.toContain('1 day before');
+                    expect(newEventsRow()).toBeNull();
+                    expect(byLabel("When a neighbour asks for something I'm into")).toBeNull();
+                    expect(node.prefsSaved).toEqual([]);
+                    return;
                 }
                 await openPreferences();
                 // The asked switch's row beside it is drawn in every case: the screen is the notifications screen.
@@ -1747,5 +1765,79 @@ describe('Add a community by address: a server with no owner yet is claimed, not
         expect(addSavedNode).toHaveBeenCalledWith(SERVER, undefined);
         expect(store.map.get('beanpool_anchor_url')).toBe(SERVER);
         expect(alerts.said).toContain('Node Added');
+    });
+});
+
+describe('A value the phone did not read is never saved back (bug + UX sweep B1: S1, S2, S3 on the phone; core no-blind-save.ts)', () => {
+    const openPreferences = async () => {
+        await renderIn('en');
+        await click(row('Notification Preferences', 'en'), 'Notification Preferences');
+    };
+    const chat = () => byLabel('Direct messages notifications') as HTMLElement | null;
+
+    it('the read fails: "Couldn\'t load" with Try again, no switch or tick drawn, nothing saved; Try again reads them', async () => {
+        const answered = globalThis.fetch;
+        let fails = true;
+        globalThis.fetch = vi.fn(async (url: RequestInfo | URL, init?: RequestInit) => (fails && String(url).includes('/api/members/preferences')
+            ? new Response('', { status: 502 })
+            : answered(url, init))) as typeof fetch;
+        await openPreferences();
+        expect(host.textContent).toContain(READ_FAILED_LINE);
+        expect(chat()).toBeNull();
+        expect(host.textContent).not.toContain('1 day before');
+        fails = false;
+        node.prefsServed = { notify_chat: 'false' };
+        await click(row('Try again', 'en'), 'Try again');
+        expect(host.textContent).not.toContain(READ_FAILED_LINE);
+        expect(chat()?.getAttribute('aria-checked')).toBe('false');
+        expect(node.prefsSaved).toEqual([]);
+    });
+
+    it('a switch whose save fails goes back, and says "Not saved" (S3)', async () => {
+        await openPreferences();
+        expect(chat()?.getAttribute('aria-checked')).toBe('true');
+        node.prefsSaveFails = true;
+        await click(chat(), 'Direct messages');
+        expect(chat()?.getAttribute('aria-checked')).toBe('true');
+        expect(alerts.said).toContain('Not saved');
+    });
+
+    it('a switch that saves sends its own key alone', async () => {
+        await openPreferences();
+        await click(chat(), 'Direct messages');
+        expect(chat()?.getAttribute('aria-checked')).toBe('false');
+        expect(node.prefsSaved).toEqual([{ notify_chat: false }]);
+        expect(alerts.said).not.toContain('Not saved');
+    });
+
+    it('a reminder tick whose save fails goes back, and says "Not saved"', async () => {
+        await openPreferences();
+        const tick = () => byLabel('2 hours before') as HTMLElement | null;
+        expect(tick()?.getAttribute('aria-checked')).toBe('false');
+        node.prefsSaveFails = true;
+        await click(tick(), '2 hours before');
+        expect(tick()?.getAttribute('aria-checked')).toBe('false');
+        expect(alerts.said).toContain('Not saved');
+    });
+
+    it('Edit profile, only the name changed: the bio and contact are not sent (the phone\'s row may be missing or older)', async () => {
+        const sentProfiles: Record<string, unknown>[] = [];
+        const answered = globalThis.fetch;
+        globalThis.fetch = vi.fn(async (url: RequestInfo | URL, init?: RequestInit) => {
+            if (String(url).includes('/api/profile/update')) {
+                sentProfiles.push(JSON.parse(String(init?.body ?? '{}')));
+                return new Response(JSON.stringify({ success: true, profile: {} }), { status: 200 });
+            }
+            return answered(url, init);
+        }) as typeof fetch;
+        await renderIn('en');
+        await click(byLabel('Edit profile'), 'Edit profile');
+        await type(byLabel('Callsign'), 'Ana B');
+        await click(byLabel('Save Profile'), 'Save Profile');
+        expect(sentProfiles).toHaveLength(1);
+        expect(sentProfiles[0]).not.toHaveProperty('bio');
+        expect(sentProfiles[0]).not.toHaveProperty('contact');
+        expect(sentProfiles[0]).not.toHaveProperty('avatar');
+        expect(sentProfiles[0].callsign).toBe('Ana B');
     });
 });

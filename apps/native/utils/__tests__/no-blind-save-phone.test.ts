@@ -8,7 +8,8 @@
  * - Edit profile's Save sends the bio and the contact only when the member touched them (the row they start from may be
  *   missing or older than the community's, and the node reads '' or null as "clear it").
  *
- * The screen cannot be rendered here (see vitest.config.ts): its wiring is read from its source.
+ * These pin the wiring in the source; the behaviour is walked on the drawn screen in settings-words-render.test.ts
+ * ("A value the phone did not read is never saved back": a failed read, a failed switch and tick save, a name-only Save).
  */
 import { describe, expect, it } from 'vitest';
 import * as fs from 'node:fs';

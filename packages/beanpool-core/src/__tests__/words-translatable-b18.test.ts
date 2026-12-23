@@ -13,6 +13,7 @@ import {
     DEFAULT_PRICING_CATALOG,
     PSEUDO_LANG,
     dealChatLine,
+    decisionShownTitle,
     decisionShownWords,
     forgiveDebtDecisionWords,
     forgiveDebtFigures,
@@ -112,6 +113,33 @@ describe('a Decision to forgive a debt is worded from its figures in each reader
         expect(decisionShownWords({ effect: 'grant_enterprise', ...stored, params: { owed_c: 100, repaid_c: 0 } })).toEqual(stored);
         expect(decisionShownWords({ effect: 'forgive_debt', ...stored, params: { owed_c: 'lots' } })).toEqual(stored);
         expect(decisionShownWords({ effect: 'forgive_debt', ...stored })).toEqual(stored);
+    });
+
+    // Home's Decide card, on both apps (web HomePage DecideCardBody, phone HomeCardBodies DecideBody): a row as the node sends
+    // it (routes/home-answer.ts decideCard), drawn through decisionShownTitle. [what, the row, the title in English, own words]
+    type HomeDecideRow = { id: string; title: string; closesAt: string; voted: boolean; effect?: string; params?: unknown };
+    const row = (extra: { title: string; effect?: string; params?: unknown }): HomeDecideRow => ({ id: 'd1', closesAt: '2026-12-30T00:00:00.000Z', voted: false, ...extra });
+    const homeRows: Array<[string, HomeDecideRow, string, string[]]> = [
+        ['a debt, nothing repaid: worded from its figures', row({ title: 'Forgive a debt of 300 Beans', effect: 'forgive_debt', params: { owed_c: 30000, repaid_c: 0 } }),
+            'Forgive a debt of 300 Beans', []],
+        ['a debt, some repaid: what is left', row({ title: 'Forgive a debt of 249.50 Beans', effect: 'forgive_debt', params: { owed_c: 30000, repaid_c: 5050 } }),
+            'Forgive a debt of 249.50 Beans', []],
+        ['a debt whose stored title is stale English: the figures win', row({ title: 'Forgive a debt of 1 Bean', effect: 'forgive_debt', params: { owed_c: 15000, repaid_c: 0 } }),
+            'Forgive a debt of 150 Beans', []],
+        ['a debt row without readable figures: as stored', row({ title: 'Forgive Ky', effect: 'forgive_debt', params: { owed_c: 'lots' } }), 'Forgive Ky', ['Forgive Ky']],
+        ['a member\'s own Decision (no effect on the row): as written', row({ title: 'Fix the hall roof' }), 'Fix the hall roof', ['Fix the hall roof']],
+        ['another effect with figures-like params: as written', row({ title: 'Fix the hall roof', effect: 'grant_enterprise', params: { owed_c: 100, repaid_c: 0 } }),
+            'Fix the hall roof', ['Fix the hall roof']],
+    ];
+    it.each(homeRows)('Home Decide row, %s: in English', (_what, item, english) => {
+        expect(decisionShownTitle(item)).toBe(english);
+    });
+    it.each(homeRows)('Home Decide row, %s: through t(), only a member\'s own words as written', (_what, item, _english, own) => {
+        setLanguage(PSEUDO_LANG);
+        const shown = decisionShownTitle(item);
+        expect(bypassed(shown, own)).toBe('');
+        for (const o of own) expect(shown).toBe(o);
+        expect(shown).toBe(decisionShownWords({ ...item, description: '' }).title);
     });
 });
 

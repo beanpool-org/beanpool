@@ -204,7 +204,11 @@ export interface HomeMonthFigures { trades: number; in_c: number; out_c: number 
 /** An enterprise's latest line this month: the Beans in (+) or out (−), whole hundredths of a Bean. */
 export interface HomeEnterpriseLine { amount_c: number; at: string; kind: 'member' | 'deal' | 'commons' | 'other'; who: string | null }
 
-export interface HomeDecideItem { id: string; title: string; closesAt: string; voted: boolean }
+/**
+ * An open Decision as a Decide row. `title` is as stored: for a Decision to forgive a debt, the English copy, so draw it
+ * through core decisionShownTitle, which words it from `effect` and `params` (the record's figures, sent only on such a row).
+ */
+export interface HomeDecideItem { id: string; title: string; closesAt: string; voted: boolean; effect?: string; params?: unknown }
 
 export interface HomeDecidePoll { id: string; title: string; closesAt: string; pinned?: boolean | null }
 

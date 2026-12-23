@@ -74,7 +74,7 @@ import {
     readHomeLayout as readFrameLayout, readSearchSettings, searchTermsFor, HOME_DECIDE_ROWS, HOME_FRAME_LIMITS, dealsNeedingMe, standingNeedsLines,
     openDeals as coreOpenDeals, pinLive, PINS_MAX, type HomeCardInstance, type HomeChatCard, type HomeChatLine, type HomeLayoutV2, type HomeSearchSettings,
     type ShopCounts, type TourRecord, HUNDREDTHS_PER_BEAN, knowledgeToCheckLine, wordsFor, decidePollOrder, firstStepsOver, homeCardType, type HomeNodeFacts,
-    type HomeLearnCard, clipName, servedName, WAY_BACK_ASKS,
+    type HomeLearnCard, clipName, servedName, WAY_BACK_ASKS, forgiveDebtFigures, type ForgiveDebtFigures,
 } from '@beanpool/core';
 import { photoFocusAt, type PhotoFocus } from '@beanpool/core';
 import { ENTERPRISE_ON_BOARD_SQL, ONE_PASS_MAX_MEASURED, livePinIds, ON_HOLIDAY_SQL, UNNAMED_COPY_SQL, guestPost, haversineKm, type MarketplacePost, type ShownFrom } from '@beanpool/engine';
@@ -378,8 +378,12 @@ export interface MonthFigures { trades: number; in_c: number; out_c: number }
  */
 export interface EnterpriseLine { amount_c: number; at: string; kind: 'member' | 'deal' | 'commons' | 'other'; who: string | null }
 
-/** An open Decision as a Decide row (W3, §2): `voted` is the signer's own ballot, never anyone else's. */
-export interface DecideItem { id: string; title: string; closesAt: string; voted: boolean }
+/**
+ * An open Decision as a Decide row (W3, §2): `voted` is the signer's own ballot, never anyone else's. A Decision to forgive a
+ * debt also carries its effect and the record's figures (`params`, whole hundredths), so each app words its title in the
+ * reader's language (core decisionShownTitle; sweep B18 T6): its stored title is the English copy. No other row has them.
+ */
+export interface DecideItem { id: string; title: string; closesAt: string; voted: boolean; effect?: 'forgive_debt'; params?: ForgiveDebtFigures }
 
 /**
  * A chat's last line on "Your groups" (W3, §2), as the your-chats read gives it to the chat's own members: who (null for
@@ -1345,7 +1349,13 @@ function decideCard(c: Ctx, settings?: Record<string, unknown>): HomeCards['deci
         .filter(d => !!bounded(d.id, ID_CHARS) && !!bounded(d.closesAt, ID_CHARS))
         .sort((a, b) => Date.parse(a.closesAt) - Date.parse(b.closesAt))
         .slice(0, HOME_DECIDE_ROWS[show])
-        .map((d): DecideItem => ({ id: d.id, title: clip(titleForMembers(d), TITLE_CHARS), closesAt: d.closesAt, voted: ballots.has(d.id) }));
+        .map((d): DecideItem => {
+            const figures = d.effect === 'forgive_debt' ? forgiveDebtFigures(d.params) : null;
+            return {
+                id: d.id, title: clip(titleForMembers(d), TITLE_CHARS), closesAt: d.closesAt, voted: ballots.has(d.id),
+                ...(figures ? { effect: 'forgive_debt' as const, params: figures } : {}),
+            };
+        });
     const soonestOf = (list: typeof open) => list.map(d => d.closesAt).sort((a, b) => Date.parse(a) - Date.parse(b))[0] ?? null;
 
     if (show === 'mine') {

@@ -160,6 +160,16 @@ export function decisionShownWords(d: { effect?: string | null; title: string; d
     return figures ? forgiveDebtDecisionWords(figures) : { title: d.title, description: d.description };
 }
 
+/**
+ * A Decision's title alone, as a row that shows only the title draws it (Home's Decide card, on both apps): a forgive_debt
+ * Decision's from its figures in the reader's language, as decisionShownWords does; any other exactly as the node sent it.
+ * The node puts `effect` and `params` on such a row only for a forgive_debt Decision (routes/home-answer.ts decideCard).
+ */
+export function decisionShownTitle(d: { effect?: string | null; title: string; params?: unknown }): string {
+    const figures = d.effect === 'forgive_debt' ? forgiveDebtFigures(d.params) : null;
+    return figures ? forgiveDebtDecisionWords(figures).title : d.title;
+}
+
 /** A name as two admins might type it: case, accents and spacing set aside. */
 export function sameName(a: string, b: string): boolean {
     const norm = (s: string) => s.normalize('NFKD').replace(/[̀-ͯ]/g, '').toLocaleLowerCase().replace(/\s+/g, ' ').trim();

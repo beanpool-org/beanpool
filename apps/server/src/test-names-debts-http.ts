@@ -338,6 +338,18 @@ async function main(): Promise<void> {
         params: { owed_c: 1, repaid_c: 0, note: 'stray' } });
     assert(JSON.stringify(forgive.params) === JSON.stringify({ owed_c: 15000, repaid_c: 0 }),
         `the Decision carries the record's figures, whatever the proposer sent (${JSON.stringify(forgive.params)})`);
+    // Home's Decide card: its row carries the effect and the record's figures, so each voter's app words the title in their
+    // own language as Commons → Decide does (core decisionShownTitle; sweep B18 r2); a member's own Decision carries neither.
+    const other = createDecision({ authorPubkey: proposer().pk, title: 'Pause Lee\'s credit', description: 'Lee asked for a pause', touches: 'member', effect: 'freeze_credit',
+        subject: makeMember('Lee').pk });
+    const homeRows = (await call('GET', sam, '/api/home?cards=decide')).body?.cards?.decide?.items as any[] | undefined;
+    const forgiveRow = homeRows?.find(r => r.id === forgive.id);
+    const otherRow = homeRows?.find(r => r.id === other.id);
+    assert(forgiveRow?.effect === 'forgive_debt' && JSON.stringify(forgiveRow.params) === JSON.stringify({ owed_c: 15000, repaid_c: 0 }) && forgiveRow.title === 'Forgive Ky',
+        `Home's Decide row for it carries forgive_debt and the record's figures beside the stored title (${JSON.stringify(forgiveRow)})`);
+    assert(!!otherRow && otherRow.title === 'Pause Lee\'s credit' && !('effect' in otherRow) && !('params' in otherRow),
+        `a Decision in a member's own words carries no effect or params on Home (${JSON.stringify(otherRow)})`);
+    db.prepare('DELETE FROM decisions WHERE id = ?').run(other.id); // only for this read: the later steps' Decisions stay as they were
     const ran = executeDecision(forgive.id);
     const kyAfter = debtsOf(kyEntry)[0];
     assert(ran.success && kyAfter.status === 'forgiven' && kyAfter.settled_how === 'forgiven' && kyAfter.settle_ref === forgive.id && kyAfter.amount === 150,

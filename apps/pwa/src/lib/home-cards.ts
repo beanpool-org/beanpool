@@ -226,9 +226,13 @@ export interface EnterpriseLine {
 
 export interface DecideItem {
     id: string;
+    /** As stored: for a Decision to forgive a debt, the English copy. Draw it through core decisionShownTitle. */
     title: string;
     closesAt: string;
     voted: boolean;
+    /** Only on a Decision to forgive a debt, with the record's figures, so its title is worded in the reader's language. */
+    effect?: string;
+    params?: unknown;
 }
 
 export interface GroupLastLine {

@@ -723,7 +723,9 @@ export function App() {
         if (tab === 'messages') setChatNavNonce(n => n + 1);
         if (tab === 'messages' && contextId) setOpenConversationId(contextId);
         if (tab === 'marketplace' && contextId) { setOpenMarketPostSaysWhy(true); setOpenMarketPostId(contextId); setOpenMarketTxId(txId ?? null); }
-        if (tab === 'marketplace') setItemReturn(itemDoorReturn(activeTab, contextId));
+        // An event's Edit saved lands back on that event, whose own way back stands (the one its Edit kept, closeNewPostBack).
+        if (tab === 'marketplace') setItemReturn(itemDoorReturn(activeTab, contextId)
+            ?? (activeTab === 'map' && contextId && newPostReturn?.postId === contextId ? newPostReturn.itemBack ?? null : null));
         if (tab === 'projects' && contextId === 'start') setProjectsInitialStart(true);
     }
 

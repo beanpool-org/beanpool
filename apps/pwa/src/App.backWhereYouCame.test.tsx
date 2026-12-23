@@ -98,11 +98,12 @@ vi.mock('./pages/MapPage', () => ({
     MapPage: (p: any) => {
         const [open, setOpen] = React.useState(false);
         const fromDoor = React.useRef(false);
+        const editing = React.useRef<string | null>(null);
         const door = (taken?: () => void) => { fromDoor.current = true; setOpen(true); taken?.(); };
         React.useEffect(() => { if (p.openNewPost) door(p.onOpenNewPostHandled); }, [p.openNewPost]);
         React.useEffect(() => { if (p.openDraft) door(p.onDraftOpened); }, [p.openDraft]);
         React.useEffect(() => { if (p.copyEventPostId) door(p.onCopyEventHandled); }, [p.copyEventPostId]);
-        React.useEffect(() => { if (p.editEventPostId) door(p.onEditEventHandled); }, [p.editEventPostId]);
+        React.useEffect(() => { if (p.editEventPostId) { editing.current = p.editEventPostId; door(p.onEditEventHandled); } }, [p.editEventPostId]);
         return (
             <div data-testid="map-page">
                 <button data-testid="map-plus" onClick={() => { fromDoor.current = false; setOpen(true); }}>+</button>
@@ -114,6 +115,8 @@ vi.mock('./pages/MapPage', () => ({
                             if (fromDoor.current) { fromDoor.current = false; p.onNewPostClosedBack?.(); }
                         }}>✕</button>
                         <button data-testid="new-post-create-event" onClick={() => { setOpen(false); p.onNavigate('marketplace', 'ev-made'); }}>Create Event</button>
+                        {/* Save changes on an Edit: the real page goes on to the event it saved (MapPage handleSaveEvent). */}
+                        <button data-testid="new-post-save-edit" onClick={() => { setOpen(false); p.onNavigate('marketplace', editing.current); }}>Save changes</button>
                     </div>
                 )}
             </div>
@@ -254,13 +257,13 @@ describe('App: Back from an item returns the member to where the door was (W9)',
         expect(onPage()).toEqual([lands]);
     });
 
-    it("an event opened from a map card, then Edit and ✕: back on the event, whose Back still goes to the Map", async () => {
+    it.each([['✕', 'new-post-close'], ['Save changes', 'new-post-save-edit']])("an event opened from a map card, then Edit and %s: back on the event, whose Back still goes to the Map", async (_way, leave) => {
         render(<App />);
         await screen.findByTestId('home-page');
         await goTo(/Map/);
         await tap('map-card');
         await tap('event-edit');
-        await tap('new-post-close');
+        await tap(leave);
         expect(screen.getByTestId('marketplace-page')).toHaveAttribute('data-open', 'post-map');
         const back = screen.getByTestId('market-back');
         expect(back.textContent).toBe('← Back to Map');

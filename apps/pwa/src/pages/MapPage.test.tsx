@@ -157,6 +157,15 @@ async function pickPhoto(panel: HTMLElement) {
     }
 }
 
+/** A category, picked as a member picks one: an Offer or a Need starts with none and can't be posted without (P6, 23 Dec). */
+function pickCategory(panel: HTMLElement, id = 'food') {
+    fireEvent.change(within(panel).getByTestId('new-post-category'), { target: { value: id } });
+}
+/** Before Post: a category where the form holds none (a forum topic's draft or an idea names none), as the member would pick. */
+function pickCategoryIfNone(panel: HTMLElement) {
+    if ((within(panel).getByTestId('new-post-category') as HTMLSelectElement).value === '') pickCategory(panel);
+}
+
 describe('MapPage Enterprise Location Pins (Slice 6, docs/the-commons.md §2.2)', () => {
     beforeEach(() => {
         vi.clearAllMocks();
@@ -546,6 +555,98 @@ describe('MapPage: guest balance and the pages that open over the map', () => {
     });
 });
 
+// The way back from New Post (23 Dec sweep, W8; lib/door-return.ts): a composer a door on another tab opened tells App when
+// its ✕ closes it, so App takes the member back there; the Map's own + and the calendar's Start an event are the Map's.
+describe('MapPage: closing New Post opened by a door goes back where the door was (W8)', () => {
+    beforeEach(() => {
+        vi.clearAllMocks();
+        mockCreatedMarkers.length = 0;
+        vi.spyOn(api, 'getMarketplacePosts').mockResolvedValue([]);
+        vi.spyOn(api, 'getEnterpriseStatuses').mockResolvedValue({ enterprises: [] });
+        vi.spyOn(api, 'getTreasuries').mockResolvedValue({ treasuries: [] });
+        vi.spyOn(api, 'getGroups').mockResolvedValue([]);
+        vi.spyOn(api, 'getNodeConfig').mockResolvedValue({} as any);
+        vi.spyOn(api, 'getBalance').mockResolvedValue({ balance_c: 0, isBlockedFromTrading: false } as any);
+        vi.spyOn(api, 'getReachablePeers').mockResolvedValue({ peers: [] });
+        vi.spyOn(api, 'getEnterpriseMapPins').mockResolvedValue({ enterprises: [] });
+    });
+    const close = async (panel: HTMLElement) => { await act(async () => { fireEvent.click(within(panel).getByRole('button', { name: 'Close new post' })); }); };
+    const draft = { type: 'offer' as const, title: 'Lemons', description: 'A bag', category: 'food', credits: null, priceType: null, repeatable: false, cashAlsoNeeded: false };
+
+    it.each([
+        ['openNewPost (the Market\'s + ADD POST, Home\'s first post)', { openNewPost: true }],
+        ['openNewPost on a kind (Commons\' Poll, Home\'s first Need)', { openNewPost: true, initialPostType: 'need' as const }],
+        ["a tool's or an idea's draft (openDraft)", { openDraft: draft }],
+    ])('%s: ✕ calls back once, after the form has closed', async (_name, props) => {
+        const back = vi.fn();
+        let view: ReturnType<typeof render> | undefined;
+        await act(async () => { view = render(<MapPage identity={mockIdentity} {...props} onNewPostClosedBack={back} />); });
+        const panel = await view!.findByTestId('map-new-post-panel');
+        expect(back).not.toHaveBeenCalled();
+        await close(panel);
+        expect(view!.queryByTestId('map-new-post-panel')).toBeNull();
+        expect(back).toHaveBeenCalledTimes(1);
+        // The Map's own + afterwards is the Map's: its ✕ calls nothing.
+        await act(async () => { fireEvent.click(view!.getByRole('button', { name: 'New Post' })); });
+        await close(await view!.findByTestId('map-new-post-panel'));
+        expect(back).toHaveBeenCalledTimes(1);
+    });
+
+    it("the Map's own +: ✕ calls nothing", async () => {
+        const back = vi.fn();
+        let view: ReturnType<typeof render> | undefined;
+        await act(async () => { view = render(<MapPage identity={mockIdentity} onNewPostClosedBack={back} />); });
+        await act(async () => { fireEvent.click(await view!.findByRole('button', { name: 'New Post' })); });
+        await close(await view!.findByTestId('map-new-post-panel'));
+        expect(back).not.toHaveBeenCalled();
+    });
+
+    it("a door whose member has no photo yet: the gate stands in the composer's place, and its close goes back too", async () => {
+        vi.mocked(getProfileStatus).mockResolvedValueOnce({ complete: false, missingName: false, missingAvatar: true } as any);
+        vi.spyOn(api, 'getCommunityInfo').mockResolvedValue({ memberCount: 3, postCount: 0, transactionCount: 0, commonsBalance_c: 0, profile: 'local', features: {} } as any);
+        resetCommunityInfoOnce();
+        const back = vi.fn();
+        let view: ReturnType<typeof render> | undefined;
+        await act(async () => { view = render(<MapPage identity={mockIdentity} openNewPost onNewPostClosedBack={back} />); });
+        const gate = await view!.findByRole('dialog');
+        expect(view!.queryByTestId('map-new-post-panel')).toBeNull();
+        await act(async () => { fireEvent.click(within(gate).getByRole('button', { name: 'Not now' })); });
+        expect(back).toHaveBeenCalledTimes(1);
+    });
+});
+
+// P6 (23 Dec sweep): the web's New Post started on General and never asked; the phone starts with none and asks first.
+describe('MapPage: an Offer or a Need asks for its category, as on the phone (P6)', () => {
+    beforeEach(() => {
+        vi.clearAllMocks();
+        mockCreatedMarkers.length = 0;
+        vi.spyOn(api, 'getMarketplacePosts').mockResolvedValue([]);
+        vi.spyOn(api, 'getEnterpriseStatuses').mockResolvedValue({ enterprises: [] });
+        vi.spyOn(api, 'getTreasuries').mockResolvedValue({ treasuries: [] });
+        vi.spyOn(api, 'getGroups').mockResolvedValue([]);
+        vi.spyOn(api, 'getNodeConfig').mockResolvedValue({} as any);
+        vi.spyOn(api, 'getBalance').mockResolvedValue({ balance_c: 0, isBlockedFromTrading: false } as any);
+        vi.spyOn(api, 'getReachablePeers').mockResolvedValue({ peers: [] });
+        vi.spyOn(api, 'getEnterpriseMapPins').mockResolvedValue({ enterprises: [] });
+    });
+
+    it('starts with none picked, Post says so and stays shut, and a pick moves on to what is missing next', async () => {
+        let view: ReturnType<typeof render> | undefined;
+        await act(async () => { view = render(<MapPage identity={mockIdentity} openNewPost />); });
+        const panel = await view!.findByTestId('map-new-post-panel');
+        await act(async () => { fireEvent.click(within(panel).getByRole('button', { name: '🟢 Offer' })); });
+        const select = within(panel).getByTestId('new-post-category') as HTMLSelectElement;
+        expect(select).toHaveValue('');
+        expect(within(panel).getByRole('option', { name: '📂 Select a category' })).toBeDisabled();
+        const submit = within(panel).getByRole('button', { name: '📂 Select a category' });
+        expect(submit).toBeDisabled();
+        pickCategory(panel, 'tools');
+        expect(select).toHaveValue('tools');
+        expect(within(panel).queryByRole('button', { name: '📂 Select a category' })).toBeNull();
+        expect(within(panel).getByRole('button', { name: '📍 Map location required' })).toBeDisabled();
+    });
+});
+
 describe('MapPage: events (docs/events-on-the-map.md §3, slice 2)', () => {
     const HOUR = 60 * 60 * 1000;
     const inHours = (h: number) => new Date(Date.now() + h * HOUR).toISOString();
@@ -580,6 +681,53 @@ describe('MapPage: events (docs/events-on-the-map.md §3, slice 2)', () => {
         vi.spyOn(api, 'getBalance').mockResolvedValue({ balance_c: 0, isBlockedFromTrading: false } as any);
         vi.spyOn(api, 'getReachablePeers').mockResolvedValue({ peers: [] });
         vi.spyOn(api, 'getEnterpriseMapPins').mockResolvedValue({ enterprises: [] });
+    });
+
+    // The way back to the Map (23 Dec sweep, W9; lib/door-return.ts): every way the Map opens an item goes through App's
+    // onOpenItem, which opens it in the Market with "Back to Map"; the Map keeps its list and its calendar for that way back.
+    describe('opening an item from the Map, and the way back (W9)', () => {
+        afterEach(() => { cleanup(); resetSavedMapView(); });
+        const pinOf = (title: string) => eventPins().find(m => m.opts.title === `Event: ${title}`)!;
+
+        it("a pin's card, a list row and the calendar open the item through onOpenItem, never the bare Market", async () => {
+            const onOpenItem = vi.fn();
+            const onNavigate = vi.fn();
+            let view: ReturnType<typeof render> | undefined;
+            await act(async () => { view = render(<MapPage identity={mockIdentity} onNavigate={onNavigate} onOpenItem={onOpenItem} />); });
+            await waitFor(() => expect(eventPins().length).toBeGreaterThan(0));
+            // The pin's card.
+            act(() => { pinOf('Repair café').listeners['click']?.(); });
+            const card = await view!.findByTestId('map-preview-card');
+            await act(async () => { fireEvent.click(within(card).getByRole('button', { name: /Repair café/ })); });
+            expect(onOpenItem).toHaveBeenLastCalledWith('ev-soon');
+            // The calendar's row.
+            await act(async () => { fireEvent.click(view!.getByTestId('map-calendar-button')); });
+            const calendar = view!.getByTestId('map-calendar');
+            await act(async () => { fireEvent.click(within(calendar).getByRole('button', { name: /Repair café/ })); });
+            expect(onOpenItem).toHaveBeenCalledTimes(2);
+            expect(onOpenItem).toHaveBeenLastCalledWith('ev-soon');
+            expect(onNavigate).not.toHaveBeenCalledWith('marketplace', expect.anything());
+        });
+
+        it('an event opened from the calendar finds the calendar open again on the way back to the Map', async () => {
+            const onOpenItem = vi.fn();
+            let view: ReturnType<typeof render> | undefined;
+            await act(async () => { view = render(<MapPage identity={mockIdentity} onOpenItem={onOpenItem} />); });
+            await waitFor(() => expect(eventPins().length).toBeGreaterThan(0));
+            await act(async () => { fireEvent.click(view!.getByTestId('map-calendar-button')); });
+            await act(async () => { fireEvent.click(within(view!.getByTestId('map-calendar')).getByRole('button', { name: /Repair café/ })); });
+            expect(onOpenItem).toHaveBeenCalledWith('ev-soon');
+            // App leaves the Map tab (the page goes), and Back brings it back (a new page).
+            await act(async () => { view!.unmount(); });
+            await act(async () => { view = render(<MapPage identity={mockIdentity} onOpenItem={onOpenItem} />); });
+            expect(view!.getByTestId('map-calendar')).toBeInTheDocument();
+            // Only once: closed (the calendar's own Close, the first; its day list has one too), a later visit finds the map as it is.
+            await act(async () => { fireEvent.click(within(view!.getByTestId('map-calendar')).getAllByRole('button', { name: 'Close' })[0]); });
+            expect(view!.queryByTestId('map-calendar')).toBeNull();
+            await act(async () => { view!.unmount(); });
+            await act(async () => { view = render(<MapPage identity={mockIdentity} onOpenItem={onOpenItem} />); });
+            expect(view!.queryByTestId('map-calendar')).toBeNull();
+        });
     });
 
     describe('a tap on a bubble (Marty, 2 Nov)', () => {
@@ -2998,6 +3146,7 @@ describe('sending a Need where Beans are off (review #1936 N3)', () => {
         const panel = await view!.findByTestId('map-new-post-panel');
         await act(async () => { await new Promise(r => setTimeout(r, 30)); });
         await act(async () => { fireEvent.click(within(panel).getByRole('button', { name: '🟠 Need' })); });
+        pickCategory(panel);
         fireEvent.change(within(panel).getByPlaceholderText('What do you need/offer?'), { target: { value: 'Help moving a couch' } });
         fireEvent.change(within(panel).getByPlaceholderText('Describe what you need/offer...'), { target: { value: 'Saturday morning' } });
         if (beans) fireEvent.change(within(panel).getByPlaceholderText('B'), { target: { value: '5' } });
@@ -3051,6 +3200,7 @@ describe('sending a Need where Beans are off (review #1936 N3)', () => {
         const approx = within(panel).queryByRole('button', { name: 'Approximate (~100m)' });
         if (approx) await act(async () => { fireEvent.click(approx); });
         await pickPhoto(panel);
+        pickCategoryIfNone(panel);
         await act(async () => { fireEvent.click(within(panel).getByRole('button', { name: 'Post Need' })); });
         await waitFor(() => expect(create).toHaveBeenCalledTimes(1));
         expect((create.mock.calls[0][0] as any).type).toBe('need');
@@ -3080,6 +3230,7 @@ describe('sending a Need where Beans are off (review #1936 N3)', () => {
         const approx = within(panel).queryByRole('button', { name: 'Approximate (~100m)' });
         if (approx) await act(async () => { fireEvent.click(approx); });
         await pickPhoto(panel);
+        pickCategoryIfNone(panel);
         await act(async () => { fireEvent.click(within(panel).getByRole('button', { name: 'Post Need' })); });
         await waitFor(() => expect(create).toHaveBeenCalledTimes(1));
         await waitFor(() => expect(said).toHaveBeenCalledWith('Your Need is posted, but it couldn’t be linked to the topic.'));
@@ -3114,6 +3265,7 @@ describe('sending a Need where Beans are off (review #1936 N3)', () => {
         const approx = within(panel).queryByRole('button', { name: 'Approximate (~100m)' });
         if (approx) await act(async () => { fireEvent.click(approx); });
         await pickPhoto(panel);
+        pickCategoryIfNone(panel);
         await act(async () => { fireEvent.click(within(panel).getByRole('button', { name: 'Post Need' })); });
         await waitFor(() => expect(navigate).toHaveBeenCalledWith('marketplace', 'deals_active'));
         expect(calls).toEqual([]);
@@ -3161,6 +3313,7 @@ describe('sending a Need where Beans are off (review #1936 N3)', () => {
                     await act(async () => { fireEvent.click(within(panel).getByRole('button', { name: '🗳️ Poll' })); });
                     await act(async () => { fireEvent.click(within(panel).getByRole('button', { name: '🟠 Need' })); });
                     await pinAndPhoto(panel);
+                    pickCategoryIfNone(panel);
                     await act(async () => { fireEvent.click(within(panel).getByRole('button', { name: 'Post Need' })); });
                 },
             },
@@ -3187,6 +3340,7 @@ describe('sending a Need where Beans are off (review #1936 N3)', () => {
             panel = await view!.findByTestId('map-new-post-panel');
             await act(async () => { await new Promise(r => setTimeout(r, 30)); });
             await act(async () => { fireEvent.click(within(panel).getByRole('button', { name: '🟢 Offer' })); });
+            pickCategory(panel);
             fireEvent.change(within(panel).getByPlaceholderText('What do you need/offer?'), { target: { value: 'Spare jars' } });
             fireEvent.change(within(panel).getByPlaceholderText('Describe what you need/offer...'), { target: { value: 'A box of them' } });
             await pinAndPhoto(panel);
@@ -3211,6 +3365,7 @@ describe('sending a Need where Beans are off (review #1936 N3)', () => {
         create.mockRejectedValueOnce(Object.assign(new Error('Share one thing you could offer first. Then ask for anything.'), { code: 'OFFER_FIRST' }));
         window.alert = vi.fn();
         await pickPhoto(panel);
+        pickCategoryIfNone(panel);
         await act(async () => { fireEvent.click(within(panel).getByRole('button', { name: 'Post Need' })); });
         await waitFor(() => expect(create).toHaveBeenCalledTimes(1));
         await waitFor(() => expect(peekGiftMoment()).toEqual(expect.objectContaining({ kind: 'spend' })));
@@ -3263,6 +3418,7 @@ describe('sending a Need where Beans are off (review #1936 N3)', () => {
             if (approx) await act(async () => { fireEvent.click(approx); });
             await pickPhoto(panel);
             create.mockRejectedValueOnce(Object.assign(new Error('GIFT_WAITING: Your 50 Beans from Riverside are waiting.'), { code: 'GIFT_WAITING', gift: COMMUNITY_GIFT }));
+            pickCategoryIfNone(panel);
             await act(async () => { fireEvent.click(within(panel).getByRole('button', { name: 'Post Need' })); });
             const sheet = await screen.findByRole('dialog', { name: 'Your 50 Beans from Riverside are waiting' });
             await act(async () => { fireEvent.click(within(sheet).getByText('Post my Offer')); });
@@ -3276,6 +3432,7 @@ describe('sending a Need where Beans are off (review #1936 N3)', () => {
             expect(within(panel).getByPlaceholderText('B')).toHaveValue('5');
             expect(within(panel).getByAltText(/photo 1/i)).toBeInTheDocument();
             create.mockResolvedValueOnce({ success: true, post: { id: 'n1' } });
+            pickCategoryIfNone(panel);
             await act(async () => { fireEvent.click(within(panel).getByRole('button', { name: 'Post Need' })); });
             await waitFor(() => expect(create.mock.calls).toHaveLength(3));
             const again = create.mock.calls[2][0];
@@ -3291,6 +3448,7 @@ describe('sending a Need where Beans are off (review #1936 N3)', () => {
             await pickPhoto(panel);
             create.mockResolvedValueOnce({ success: true, post: { id: 'o1' }, giftOpened: { amount_c: 5000, from: [], community: true } } as any);
             // No new pin asked for: the member's place stays.
+            pickCategoryIfNone(panel);
             await act(async () => { fireEvent.click(within(panel).getByRole('button', { name: 'Post Offer' })); });
             await waitFor(() => expect(create).toHaveBeenCalledTimes(2));
             expect(create.mock.calls[1][0]).toEqual(expect.objectContaining({ type: 'offer', title: 'An hour in the garden', lat: needAt.lat, lng: needAt.lng }));
@@ -3362,6 +3520,7 @@ describe('sending a Need where Beans are off (review #1936 N3)', () => {
             await dropAPin(panel);
             await pickPhoto(panel);
             create.mockRejectedValueOnce(Object.assign(new Error('GIFT_WAITING: Your 50 Beans from Riverside are waiting.'), { code: 'GIFT_WAITING', gift: COMMUNITY_GIFT }));
+            pickCategoryIfNone(panel);
             await act(async () => { fireEvent.click(within(panel).getByRole('button', { name: 'Post Need' })); });
             const sheet = await screen.findByRole('dialog', { name: 'Your 50 Beans from Riverside are waiting' });
             await act(async () => { fireEvent.click(within(sheet).getByText('Post my Offer')); });
@@ -3369,6 +3528,7 @@ describe('sending a Need where Beans are off (review #1936 N3)', () => {
             expect(within(panel).getByPlaceholderText('What do you need/offer?')).toHaveValue('An hour in the garden');
             await pickPhoto(panel);
             create.mockResolvedValueOnce({ success: true, post: { id: 'o1' }, giftOpened: { amount_c: 5000, from: [], community: true } } as any);
+            pickCategoryIfNone(panel);
             await act(async () => { fireEvent.click(within(panel).getByRole('button', { name: 'Post Offer' })); });
             await waitFor(() => expect(create).toHaveBeenCalledTimes(2));
             // The Offer is never linked to the topic; the Need is back in the composer, the thank-you over it.
@@ -3394,6 +3554,7 @@ describe('sending a Need where Beans are off (review #1936 N3)', () => {
             expect(mockCreatedMarkers.slice(markersBefore).some(m => m.coords[0] === needAt.lat && m.coords[1] === needAt.lng && m.opts?.className === 'custom-preview-pin'),
                 'the kept pin is drawn on the map').toBe(true);
             create.mockResolvedValueOnce({ success: true, post: { id: 'n1' } } as any);
+            pickCategoryIfNone(again);
             await act(async () => { fireEvent.click(within(again).getByRole('button', { name: 'Post Need' })); });
             await waitFor(() => expect(create).toHaveBeenCalledTimes(3));
             expect(create.mock.calls[2][0]).toEqual(expect.objectContaining({ type: 'need', title: 'Help moving a couch', price_c: 500, lat: needAt.lat, lng: needAt.lng }));
@@ -3417,6 +3578,7 @@ describe('sending a Need where Beans are off (review #1936 N3)', () => {
             fireEvent.change(within(panel).getByPlaceholderText('B'), { target: { value: '10' } });
             await pickPhoto(panel);
             create.mockResolvedValueOnce({ success: true, post: { id: 'o2' } } as any);
+            pickCategoryIfNone(panel);
             await act(async () => { fireEvent.click(within(panel).getByRole('button', { name: 'Post Offer' })); });
             await waitFor(() => expect(create).toHaveBeenCalledTimes(2));
             expect(create.mock.calls[1][0]).toEqual(expect.objectContaining({ type: 'offer', title: 'Mending', lat: needAt.lat, lng: needAt.lng }));
@@ -3445,6 +3607,7 @@ describe('sending a Need where Beans are off (review #1936 N3)', () => {
             await act(async () => { clicks.forEach((h: any) => h({ latlng: { lat: -28.55437, lng: 153.50261 } })); });
             await pickPhoto(again);
             create.mockResolvedValueOnce({ success: true, post: { id: 'o3' } } as any);
+            pickCategoryIfNone(again);
             await act(async () => { fireEvent.click(within(again).getByRole('button', { name: 'Post Offer' })); });
             await waitFor(() => expect(navigate).toHaveBeenCalledWith('marketplace', 'deals_active'));
             expect(screen.queryByTestId('map-new-post-panel')).toBeNull();
@@ -3464,6 +3627,7 @@ describe('sending a Need where Beans are off (review #1936 N3)', () => {
             const panel = await view.findByTestId('map-new-post-panel');
             await act(async () => { await new Promise(r => setTimeout(r, 30)); });
             await act(async () => { fireEvent.click(within(panel).getByRole('button', { name: '🟢 Offer' })); });
+            pickCategory(panel);
             fireEvent.change(within(panel).getByPlaceholderText('What do you need/offer?'), { target: { value: 'Spare jars' } });
             fireEvent.change(within(panel).getByPlaceholderText('Describe what you need/offer...'), { target: { value: 'A box of them' } });
             fireEvent.change(within(panel).getByPlaceholderText('B'), { target: { value: '3' } });
@@ -3570,6 +3734,7 @@ describe('sending a Need where Beans are off (review #1936 N3)', () => {
                 const approx = within(panel).queryByRole('button', { name: 'Approximate (~100m)' });
                 if (approx) await act(async () => { fireEvent.click(approx); });
                 await pickPhoto(panel);
+                pickCategoryIfNone(panel);
                 await act(async () => { fireEvent.click(within(panel).getByRole('button', { name: 'Post Need' })); });
                 await waitFor(() => expect(create, way).toHaveBeenCalledTimes(1));
                 if (way === 'left open') {
@@ -4129,6 +4294,7 @@ describe('MapPage: a new pin starts Approximate where anyone can join', () => {
     };
     const fillNeed = async (panel: HTMLElement) => {
         await act(async () => { fireEvent.click(within(panel).getByRole('button', { name: /Need$/ })); });
+        pickCategory(panel);
         fireEvent.change(within(panel).getByPlaceholderText('What do you need/offer?'), { target: { value: 'A ladder for a day' } });
         fireEvent.change(within(panel).getByPlaceholderText('Describe what you need/offer...'), { target: { value: 'To clear the gutters' } });
         // The price field, where this render shows one (the node's Beans switch arrives with its info).
@@ -4527,7 +4693,7 @@ describe("a tool's draft in the composer (openDraft, DESIGN-tool-template-fable.
         await act(async () => { fireEvent.click(within(panel).getByRole('button', { name: '🟢 Offer' })); });
         await act(async () => { fireEvent.click(within(panel).getByRole('button', { name: /Group \(/ })); });
         expect(within(panel).getByRole('button', { name: /Group \(/ })).toHaveAttribute('aria-pressed', 'true');
-        fireEvent.change(within(panel).getByDisplayValue('🌱 General'), { target: { value: 'housing' } });
+        pickCategory(panel, 'housing');
         fireEvent.change(within(panel).getByDisplayValue('Total'), { target: { value: 'weekly' } });
         await act(async () => { fireEvent.click(within(panel).getByRole('button', { name: /Drop a pin/ })); });
         const map = vi.mocked(L.map).mock.results.at(-1)!.value as any;
@@ -4543,7 +4709,9 @@ describe("a tool's draft in the composer (openDraft, DESIGN-tool-template-fable.
         expect(within(panel).getByRole('button', { name: /Everyone \(Public\)/ })).toHaveAttribute('aria-pressed', 'true');
         expect(within(panel).getByRole('button', { name: /Group \(/ })).toHaveAttribute('aria-pressed', 'false');
         expect(within(panel).queryByRole('option', { name: 'Garden Crew' })).toBeNull();
-        expect(within(panel).getByDisplayValue('🌱 General')).toBeInTheDocument();
+        // A draft that names no category starts with none, as the phone's does (draft.category ?? ''): it was General (P6).
+        expect(within(panel).getByTestId('new-post-category')).toHaveValue('');
+        expect(within(panel).getByDisplayValue('📂 Select a category')).toBeInTheDocument();
         expect(within(panel).queryByDisplayValue('🏠 Housing')).toBeNull();
         expect(within(panel).getByDisplayValue('Total')).toBeInTheDocument();
         expect(within(panel).queryByDisplayValue('/ Wk')).toBeNull();
@@ -5190,6 +5358,7 @@ describe('MapPage: the seller\'s fields for a price for each one (P4)', () => {
     const unit = (panel: HTMLElement) => within(panel).getByDisplayValue('Total') as HTMLSelectElement;
     const typeInto = (el: HTMLElement, value: string) => fireEvent.change(el, { target: { value } });
     const fillOffer = async (panel: HTMLElement) => {
+        pickCategory(panel);
         typeInto(within(panel).getByPlaceholderText('What do you need/offer?'), 'Solar panels');
         typeInto(within(panel).getByPlaceholderText('Describe what you need/offer...'), 'Second-hand, tested');
         await pickPhoto(panel);

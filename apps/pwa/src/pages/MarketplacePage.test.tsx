@@ -537,6 +537,57 @@ describe('MarketplacePage: ★ For You by stars over tags (#3408)', () => {
 // note, the turnout row — is much taller than a listing tile, so the tiles sharing its row grew a dead gap
 // between their description and VIEW (Marty, 2026-09-24). The grid still stretches cells; a tile no longer opts
 // into it, and the poll is given two columns so it is less often the reason a row is tall at all.
+// The way back (23 Dec sweep, W9; lib/door-return.ts): a listing a door on another tab opened (a map card, a Home card, a chat's
+// View Post) has Back to that tab, in its words; a listing opened in the Market itself keeps Back to Market.
+describe('MarketplacePage: Back from a listing a door opened goes back where the door was (W9)', () => {
+    const event = {
+        id: 'ev-1', type: 'event', category: 'community', title: 'Working bee', description: '', price_c: 0, priceType: 'fixed',
+        status: 'active', active: true, authorPublicKey: 'member-ada', authorCallsign: 'Ada', createdAt: '2026-09-16T00:00:00Z',
+        eventStartAt: '2030-09-28T00:00:00.000Z', eventState: 'scheduled', goingCount: 0, interestedCount: 0, myRsvp: null,
+    };
+    const poll = {
+        id: 'poll-1', type: 'poll', category: 'community', title: 'Where should the shed go?', description: '', price_c: 0,
+        priceType: 'fixed', status: 'active', active: true, authorPublicKey: 'member-ada', authorCallsign: 'Ada',
+        createdAt: '2026-09-16T00:00:00Z', pollOptions: [{ id: 'o1', text: 'North', votes: 0, percentage: 0 }, { id: 'o2', text: 'South', votes: 0, percentage: 0 }],
+        totalVotes: 0, pollVotes: [],
+    };
+    beforeEach(() => {
+        vi.restoreAllMocks();
+        vi.spyOn(api, 'getMarketplacePosts').mockResolvedValue([...posts, event, poll] as any);
+        vi.spyOn(api, 'getTreasuries').mockResolvedValue({ treasuries: [] });
+        vi.spyOn(api, 'getMembers').mockResolvedValue([]);
+        vi.spyOn(api, 'getNodeInfo').mockResolvedValue({ peerNodes: [] } as any);
+        vi.spyOn(api, 'getBalance').mockResolvedValue({ balance_c: 0, isBlockedFromTrading: false } as any);
+    });
+
+    it.each([['a listing', 'post-1'], ['an event', 'ev-1'], ['a poll', 'poll-1']])('%s a door opened: Back says where, and goes there', async (_kind, id) => {
+        const onBack = vi.fn();
+        render(<MarketplacePage identity={identity} openPostId={id} backTo={{ label: 'Back to Map', onBack }} />);
+        const back = await screen.findByRole('button', { name: /Back to Map/ });
+        expect(screen.queryByRole('button', { name: /Back to Market/ })).toBeNull();
+        fireEvent.click(back);
+        expect(onBack).toHaveBeenCalledTimes(1);
+    });
+
+    it('Escape on the door\'s listing goes back there too', async () => {
+        const onBack = vi.fn();
+        render(<MarketplacePage identity={identity} openPostId="post-1" backTo={{ label: 'Back to Home', onBack }} />);
+        await screen.findByRole('button', { name: /Back to Home/ });
+        await act(async () => { fireEvent.keyDown(window, { key: 'Escape' }); });
+        expect(onBack).toHaveBeenCalledTimes(1);
+    });
+
+    it('a listing opened in the Market itself keeps Back to Market, and stays in the Market', async () => {
+        const onBack = vi.fn();
+        render(<MarketplacePage identity={identity} backTo={{ label: 'Back to Map', onBack }} />);
+        fireEvent.click(await screen.findByText('Bicycle Repair'));
+        const back = await screen.findByRole('button', { name: /Back to Market/ });
+        fireEvent.click(back);
+        expect(onBack).not.toHaveBeenCalled();
+        expect(await screen.findByText('Bicycle Repair')).toBeInTheDocument();
+    });
+});
+
 describe('MarketplacePage: Card View gives tiles their own height', () => {
     const poll = {
         id: 'poll-1', type: 'poll', category: 'community', title: 'Where should the tool shed go?',

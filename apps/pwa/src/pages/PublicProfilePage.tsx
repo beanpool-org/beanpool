@@ -29,6 +29,7 @@ import { InvitedByCard } from '../components/InvitedByCard';
 import { ProfileVoucherButton } from '../components/ProfileVoucherButton';
 import { CreditCard } from '../components/CreditCard';
 import { AddToContacts } from '../components/AddToContacts';
+import { ReadFailed } from '../components/ReadFailed';
 
 interface Props {
     identity: BeanPoolIdentity;
@@ -71,6 +72,11 @@ export function PublicProfilePage({ identity, pubkey, onBack, onMessage, onNavig
     const [stats, setStats] = useState<any>(null);
     const [activePosts, setActivePosts] = useState<MarketplacePost[]>([]);
     const [loading, setLoading] = useState(true);
+    // The reads that failed this time (B4 of the 23 Dec sweep): one ReadFailed under the name says so with Try again
+    // (`tries` reads them all again), and no "No active listings" or "Loading..." stands in for an answer that never came.
+    const [failed, setFailed] = useState<{ profile?: boolean; posts?: boolean; ratings?: boolean; given?: boolean; friends?: boolean }>({});
+    const [tries, setTries] = useState(0);
+    const anyFailed = !loading && Object.values(failed).some(Boolean);
 
     const [balanceInfo, setBalanceInfo] = useState<BalanceInfo | null>(null);
     const [given, setGiven] = useState<Rating[]>([]);
@@ -176,6 +182,13 @@ export function PublicProfilePage({ identity, pubkey, onBack, onMessage, onNavig
     useEffect(() => {
         let cancelled = false;
         setLoading(true);
+        // Another member's key (or a retry): nothing of the last one's stays on screen while this one is read (U1).
+        setFailed({});
+        setProfile(null);
+        setStats(null);
+        setRatings([]);
+        setActivePosts([]);
+        setIsFriend(false);
         // Fetch syndicated creator channels (The Pulse, Phase 1). Clear first, so a slow
         // reply never leaves the previous member's chips under this member's name, and
         // drop a reply that lands after we have navigated on.
@@ -200,15 +213,16 @@ export function PublicProfilePage({ identity, pubkey, onBack, onMessage, onNavig
         Promise.all([
             profileRead,
             getMemberRatings(pubkey).catch(() => null),
-            getMarketplacePosts({ author: pubkey }).catch(() => []),
+            getMarketplacePosts({ author: pubkey }).catch(() => null),
             isSelf ? ownBalance(pubkey) : Promise.resolve(null),
-            isSelf ? getRatingsGiven(pubkey).catch(() => ({ ratings: [] })) : Promise.resolve({ ratings: [] }),
-            isSelf ? getFriends(pubkey).catch(() => []) : getFriends(identity.publicKey).catch(() => []),
+            isSelf ? getRatingsGiven(pubkey).catch(() => null) : Promise.resolve({ ratings: [] }),
+            isSelf ? getFriends(pubkey).catch(() => null) : getFriends(identity.publicKey).catch(() => null),
             // Viewer's own profile (when viewing someone else) — drives Collaboration Chemistry synergy card.
             isSelf ? Promise.resolve(null) : getMemberProfile(identity.publicKey, identity.publicKey).catch(() => null),
             isSelf ? Promise.resolve(null) : getMyVouching().catch(() => null),
         ]).then(([prof, rat, posts, bal, givenRatings, friends, viewerProf, vouchingData]) => {
             if (cancelled) return;
+            setFailed({ profile: !prof, posts: !posts, ratings: !rat, given: !givenRatings, friends: !Array.isArray(friends) });
             if (prof) setProfile(prof);
             if (isSelf) {
                 setViewerProfile(prof);
@@ -236,7 +250,7 @@ export function PublicProfilePage({ identity, pubkey, onBack, onMessage, onNavig
         });
 
         return () => { cancelled = true; };
-    }, [pubkey, identity.publicKey, isSelf]);
+    }, [pubkey, identity.publicKey, isSelf, tries]);
 
     useEffect(() => {
         let cancelled = false;
@@ -389,9 +403,14 @@ export function PublicProfilePage({ identity, pubkey, onBack, onMessage, onNavig
                     </div>
                     
                     <div className="text-2xl font-black text-nature-900 dark:text-white flex items-center gap-2">
-                        {profile?.callsign || t('Loading...')}
+                        {profile?.callsign || (loading ? t('Loading...') : t('Member'))}
                         <span className="text-emerald-500">✓</span>
                     </div>
+                    {anyFailed && (
+                        <div className="mt-3 w-full max-w-sm">
+                            <ReadFailed onRetry={() => setTries((n) => n + 1)} testId="profile-read-failed" />
+                        </div>
+                    )}
                     
                     <div className="text-xs text-nature-400 dark:text-nature-400 font-mono bg-nature-200/50 dark:bg-nature-900 px-2 py-1 rounded mt-1">
                         {pubkey.slice(0, 16)}...
@@ -928,7 +947,7 @@ export function PublicProfilePage({ identity, pubkey, onBack, onMessage, onNavig
                             {activeTab === 'listings' && (
                                 <>
                                     {activePosts.length === 0 ? (
-                                        <div className="bg-white dark:bg-nature-900 border border-nature-200 dark:border-nature-800 rounded-xl p-8 text-center shadow-sm">
+                                        failed.posts ? null : <div className="bg-white dark:bg-nature-900 border border-nature-200 dark:border-nature-800 rounded-xl p-8 text-center shadow-sm">
                         <div className="text-4xl opacity-50 mb-2">🛒</div>
                                             <div className="font-bold text-nature-500 dark:text-nature-400">{t('No active listings.')}</div>
                                         </div>
@@ -1021,7 +1040,7 @@ export function PublicProfilePage({ identity, pubkey, onBack, onMessage, onNavig
                             {activeTab === 'reviews' && (
                                 <>
                                     {ratings.length === 0 ? (
-                                        <div className="bg-white dark:bg-nature-900 border border-nature-200 dark:border-nature-800 rounded-xl p-8 text-center shadow-sm">
+                                        failed.ratings ? null : <div className="bg-white dark:bg-nature-900 border border-nature-200 dark:border-nature-800 rounded-xl p-8 text-center shadow-sm">
                                             <div className="text-4xl opacity-50 mb-2">🌱</div>
                                             <div className="font-bold text-nature-500 dark:text-nature-400">{t('No reviews yet.')}</div>
                                         </div>
@@ -1061,7 +1080,7 @@ export function PublicProfilePage({ identity, pubkey, onBack, onMessage, onNavig
                             {isSelf && activeTab === 'given' && (
                                 <>
                                     {given.length === 0 ? (
-                                        <div className="bg-white dark:bg-nature-900 border border-nature-200 dark:border-nature-800 rounded-xl p-8 text-center shadow-sm">
+                                        failed.given ? null : <div className="bg-white dark:bg-nature-900 border border-nature-200 dark:border-nature-800 rounded-xl p-8 text-center shadow-sm">
                                             <div className="text-4xl opacity-50 mb-2">✍️</div>
                                             <div className="font-bold text-nature-500 dark:text-nature-400">{t("You haven't reviewed anyone yet.")}</div>
                                         </div>

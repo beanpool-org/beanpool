@@ -1290,7 +1290,7 @@ export default function PeopleScreen() {
                                         onPress={() => {
                                             if (!identity?.publicKey) return;
                                             // The community first, then this list; one that didn't go through is said (friend-remove-ask.ts).
-                                            askRemoveFriend({ myKey: identity.publicKey, friendKey: item.publicKey, name: item.callsign, onRemoved: () => loadFriends() });
+                                            askRemoveFriend({ myKey: identity.publicKey, friendKey: item.publicKey, name: item.callsign || t('Unknown'), onRemoved: () => loadFriends() });
                                         }}
                                     >
                                         <Text style={styles.removeFriendBtnText}>✕</Text>
@@ -1496,7 +1496,7 @@ export default function PeopleScreen() {
                                             if (!identity?.publicKey) return;
                                             if (isFriend) {
                                                 // Asked first, as on Friends; the community removes them before this list does.
-                                                askRemoveFriend({ myKey: identity.publicKey, friendKey: item.public_key, name: item.callsign, onRemoved: () => loadFriends() });
+                                                askRemoveFriend({ myKey: identity.publicKey, friendKey: item.public_key, name: item.callsign || t('Unknown'), onRemoved: () => loadFriends() });
                                                 return;
                                             }
                                             // Refused by the node (100 adds a day, or someone you blocked): said, not dropped.

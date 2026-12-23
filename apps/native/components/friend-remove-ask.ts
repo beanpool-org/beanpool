@@ -5,7 +5,8 @@
  * A removal that didn't go through is said, and they stay a friend. Settings → Manage Blocked Users asks in its own words,
  * since the block stays (components/BlockedFriendRemove.tsx), and removes the same way.
  */
-import { Alert } from 'react-native';
+// Closes the keyboard first (People's search can be up) and drops a double tap's second dialog.
+import { Alert } from '../utils/keyboard-alert';
 import { t } from '@beanpool/core';
 import { removeFriendOnNode } from '../utils/db';
 import { signedRequestWords } from './signed-request-lines';

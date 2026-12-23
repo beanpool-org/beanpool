@@ -52,10 +52,33 @@ export const PACKAGES = [
     { name: 'native', dirs: ['apps/native/app', 'apps/native/components', 'apps/native/utils', 'apps/native/services', 'apps/native/constants', 'apps/native/tools'], words: 'apps/native/words', lint: true },
     { name: 'pwa', dirs: ['apps/pwa/src'], words: 'apps/pwa/words', lint: true },
     { name: 'core', dirs: ['packages/beanpool-core/src'], words: 'packages/beanpool-core/words', lint: true },
-    { name: 'server', dirs: ['apps/server/src'], words: 'apps/server/words', lint: false },
-    { name: 'engine', dirs: ['packages/beanpool-engine/src'], words: 'apps/server/words', lint: false },
+    // `refusals`: the lint's refusals rule covers it (an `error: '…'` sentence a member can be answered with is a word() key).
+    { name: 'server', dirs: ['apps/server/src'], words: 'apps/server/words', lint: false, refusals: true },
+    { name: 'engine', dirs: ['packages/beanpool-engine/src'], words: 'apps/server/words', lint: false, refusals: true },
     { name: 'manager', dirs: ['apps/manager/src'], words: null, lint: false },
 ];
+
+/**
+ * The refusals rule's operator side (member-words.ts, M8: the operator's routes stay English). A refusal inside a route
+ * registered on one of these paths is not a member's (routes/member-error-text.ts isOperatorPath, the same two).
+ */
+export const OPERATOR_PATHS = Object.freeze(['/api/local/', '/api/admin/']);
+/**
+ * Files whose every answer goes to the operator's own routes, MCP or a peer server's machine, never to a member's app,
+ * so their English refusals are not counted (each checked by what imports it, 23 Dec 2026). A file a member route also
+ * calls is NOT here: its refusals are counted.
+ */
+export const OPERATOR_FILES = Object.freeze([
+    { file: /^apps\/server\/src\/agent\//, why: 'the MCP server: text an assistant reads (tracked in the translation index by hand)' },
+    { file: /^apps\/server\/src\/services\/(alerts|backup-puller|harvester|offbox-backups|sealed-backup|stager|owner-unlock)\.ts$/,
+        why: "the node's own jobs (the alert channel, backups, the stager, the harvester, the owner's unlock): their answers go to /api/local Settings" },
+    { file: /^apps\/server\/src\/routes\/(admin|backup|alerts)\.ts$/, why: "the operator's routes (/api/admin, /api/local, the standby's backup pulls)" },
+    { file: /^apps\/server\/src\/routes\/(owner-unlock|owner-words-check|offbox-backups|automation-tokens|settings-signin|app-addresses|node-claim)\.ts$/,
+        why: 'every route in it is /api/local: a refusal its helpers write outside the route call goes there too' },
+    { file: /^apps\/server\/src\/(settings-signin-pairing|claim-code|automation-tokens)\.ts$/, why: 'only /api/local routes and the MCP sign-in call it' },
+    { file: /^apps\/server\/src\/config\/gateway\.ts$/, why: "the operator's gateway settings (routes/admin.ts)" },
+    { file: /^apps\/server\/src\/engine\/(escrow-write-off|copy-pages)\.ts$/, why: "only routes/admin.ts, the backup routes and the standby's pull call it" },
+]);
 
 const SKIP_FILE = /(^|\/)(__tests__|__mocks__|e2e|node_modules|dist)(\/|$)|\.test\.tsx?$|\.d\.ts$|(^|\/)test-[^/]*\.ts$|test-harness\.ts$|-vectors\.ts$/;
 
@@ -357,6 +380,7 @@ export function extractFromSource(file, text) {
 
     const calls = [];
     const found = [];
+    const refusals = [];
     const counted = new Set();
     const lit = (n) => (n && (ts.isStringLiteral(n) || ts.isNoSubstitutionTemplateLiteral(n)) ? n.text : null);
     const isPlus = (n) => !!n && ts.isBinaryExpression(n) && n.operatorToken.kind === ts.SyntaxKind.PlusToken;
@@ -437,6 +461,7 @@ export function extractFromSource(file, text) {
             const parent = node.parent;
             const isKey = (ts.isPropertyAssignment(parent) || ts.isPropertySignature(parent) || ts.isMethodDeclaration(parent)) && parent.name === node;
             const s = templateText(node);
+            if (!isKey && s && isRefusal(node, s)) refusals.push({ text: normaliseText(s), at: at(node) });
             // A text prop was counted above; any other attribute value (className, testID, …) is not read as words.
             if (!isKey && s && !ts.isJsxAttribute(parent)) {
                 if (ts.isJsxExpression(parent) && parent.parent && (ts.isJsxElement(parent.parent) || ts.isJsxFragment(parent.parent))) {
@@ -451,7 +476,41 @@ export function extractFromSource(file, text) {
         ts.forEachChild(node, visit);
     };
     visit(sf);
-    return { calls, found, problems, constants };
+    return { calls, found, problems, constants, refusals };
+}
+
+const ROUTE_METHODS = new Set(['get', 'post', 'put', 'patch', 'delete', 'del', 'all', 'head', 'options']);
+
+/**
+ * The refusals rule (README §1c): is this string an English sentence written as a refusal's `error`, outside the
+ * operator's routes? Its value reaches `error:` of an object literal through `(…)`, `as`, `!`, `a || b`, `a ?? b` and
+ * `c ? a : b` (`{ error: x ? 'A' : 'B' }` is two). A value in a template literal is no lowercase letter (`HTTP ${s}` is
+ * no sentence). Inside a route registered on an operator path (`router.post('/api/local/…', …)`) it is the operator's.
+ * What is inside a words call never reaches here (the extractor does not walk into t()/word()).
+ */
+function isRefusal(node, text) {
+    if (!isSentence(text.replace(/\{x\}/g, '0'))) return false;
+    let n = node;
+    let up = n.parent;
+    for (;;) {
+        if (ts.isParenthesizedExpression(up) || ts.isAsExpression(up) || ts.isNonNullExpression(up) || ts.isSatisfiesExpression(up)) { n = up; up = up.parent; continue; }
+        if (ts.isConditionalExpression(up) && up.condition !== n) { n = up; up = up.parent; continue; }
+        if (ts.isBinaryExpression(up)) {
+            const op = up.operatorToken.kind;
+            if (op !== ts.SyntaxKind.BarBarToken && op !== ts.SyntaxKind.QuestionQuestionToken) return false;
+            n = up; up = up.parent; continue;
+        }
+        break;
+    }
+    if (!ts.isPropertyAssignment(up) || up.initializer !== n) return false;
+    if (!((ts.isIdentifier(up.name) || ts.isStringLiteral(up.name)) && up.name.text === 'error')) return false;
+    for (let a = up.parent; a; a = a.parent) {
+        if (ts.isCallExpression(a) && ts.isPropertyAccessExpression(a.expression) && ROUTE_METHODS.has(a.expression.name.text)) {
+            const route = a.arguments[0] && (ts.isStringLiteral(a.arguments[0]) || ts.isNoSubstitutionTemplateLiteral(a.arguments[0])) ? a.arguments[0].text : null;
+            if (route && OPERATOR_PATHS.some((p) => route.startsWith(p))) return false;
+        }
+    }
+    return true;
 }
 
 export function extractRepo(root = ROOT, packages = PACKAGES) {
@@ -461,14 +520,16 @@ export function extractRepo(root = ROOT, packages = PACKAGES) {
         const found = [];
         const problems = [];
         const constants = [];
+        const refusals = [];
         for (const file of files) {
             const r = extractFromSource(file, fs.readFileSync(path.join(root, file), 'utf8'));
             calls.push(...r.calls);
             found.push(...r.found);
             problems.push(...r.problems);
             if (r.constants.declared.length || r.constants.uses.length) constants.push(r.constants);
+            if (pkg.refusals && !OPERATOR_FILES.some((o) => o.file.test(file))) refusals.push(...r.refusals);
         }
-        return { ...pkg, files: files.length, calls, found, problems, constants };
+        return { ...pkg, files: files.length, calls, found, problems, constants, refusals };
     });
 }
 
@@ -738,6 +799,26 @@ export function lintCounts(extracted) {
     return Object.fromEntries(Object.entries(counts).sort(([a], [b]) => a.localeCompare(b)));
 }
 
+/**
+ * The refusals rule's bare sentences, per file: `{ file: { sentence: how many } }`. Keyed by the sentence, not counted per
+ * folder, so marking one refusal cannot make room for a new bare one beside it.
+ */
+export function refusalCounts(extracted) {
+    const out = {};
+    for (const pkg of extracted) {
+        for (const r of pkg.refusals ?? []) {
+            const file = r.at.replace(/:\d+$/, '');
+            out[file] ??= {};
+            out[file][r.text] = (out[file][r.text] ?? 0) + 1;
+        }
+    }
+    return Object.fromEntries(Object.entries(out).sort(([a], [b]) => a.localeCompare(b)).map(([f, m]) => [f, sortedCounts(m)]));
+}
+
+/** `{ file: { sentence: n } }` as one flat map, `file § sentence` → n, for compareToBaseline. */
+export const flatRefusals = (byFile) => Object.fromEntries(Object.entries(byFile ?? {})
+    .flatMap(([file, m]) => Object.entries(m).map(([sentence, n]) => [`${file} § ${sentence}`, n])));
+
 export function compareToBaseline(now, baseline) {
     const rises = [];
     const falls = [];
@@ -804,12 +885,16 @@ export function unexplainedRises(mainDoc, doc) {
     const known = new Set((mainDoc.raises ?? []).map((r) => JSON.stringify(r)));
     const added = (doc.raises ?? []).filter((r) => !known.has(JSON.stringify(r)) && typeof r.reason === 'string' && r.reason.trim().length > 0);
     const literals = compareToBaseline(doc.counts ?? {}, mainDoc.counts).rises
-        .filter((r) => !added.some((a) => a.section !== 'constants' && Array.isArray(a.dirs?.[r.dir]) && a.dirs[r.dir][1] >= r.is));
+        .filter((r) => !added.some((a) => !a.section && Array.isArray(a.dirs?.[r.dir]) && a.dirs[r.dir][1] >= r.is));
     // The constants rule: when main has no section yet, this branch is the one that introduces it (nothing to compare with).
     const constants = !mainDoc.constants ? [] : compareToBaseline(doc.constants ?? {}, mainDoc.constants).rises
         .filter((r) => !added.some((a) => a.section === 'constants' && Array.isArray(a.dirs?.[r.dir]) && a.dirs[r.dir][1] >= r.is))
         .map((r) => ({ ...r, section: 'constants' }));
-    return [...literals, ...constants];
+    // The refusals rule: the same, sentence by sentence.
+    const refusals = !mainDoc.refusals ? [] : compareToBaseline(flatRefusals(doc.refusals), flatRefusals(mainDoc.refusals)).rises
+        .filter((r) => !added.some((a) => a.section === 'refusals' && Array.isArray(a.dirs?.[r.dir]) && a.dirs[r.dir][1] >= r.is))
+        .map((r) => ({ ...r, section: 'refusals' }));
+    return [...literals, ...constants, ...refusals];
 }
 
 /**
@@ -817,21 +902,27 @@ export function unexplainedRises(mainDoc, doc) {
  * `constants` (the on-screen sentence constants, constantCounts) is its own section: the first time it is recorded there is
  * nothing to rise from, so `--update` writes it; after that it rises only with a reason, like the counts.
  */
-export function updatedBaseline(doc, now, { raise = null, date = new Date().toISOString().slice(0, 10), constants } = {}) {
+export function updatedBaseline(doc, now, { raise = null, date = new Date().toISOString().slice(0, 10), constants, refusals } = {}) {
     const { rises } = compareToBaseline(now, doc?.counts ?? {});
     const constantRises = constants !== undefined && doc?.constants ? compareToBaseline(constants, doc.constants).rises : [];
-    if ((rises.length || constantRises.length) && !(typeof raise === 'string' && raise.trim())) {
-        return { error: [...rises.map((r) => `${r.dir}: ${r.was} → ${r.is}`), ...constantRises.map((r) => `(constants) ${r.dir}: ${r.was} → ${r.is}`)] };
+    // The refusals section, like constants: the first time it is recorded there is nothing to rise from.
+    const refusalRises = refusals !== undefined && doc?.refusals ? compareToBaseline(flatRefusals(refusals), flatRefusals(doc.refusals)).rises : [];
+    if ((rises.length || constantRises.length || refusalRises.length) && !(typeof raise === 'string' && raise.trim())) {
+        return { error: [...rises.map((r) => `${r.dir}: ${r.was} → ${r.is}`), ...constantRises.map((r) => `(constants) ${r.dir}: ${r.was} → ${r.is}`),
+            ...refusalRises.map((r) => `(refusals) ${r.dir}: ${r.was} → ${r.is}`)] };
     }
     const raises = [...(doc?.raises ?? [])];
     if (rises.length) raises.push({ date, reason: raise.trim(), dirs: Object.fromEntries(rises.map((r) => [r.dir, [r.was, r.is]])) });
     if (constantRises.length) raises.push({ date, reason: raise.trim(), section: 'constants', dirs: Object.fromEntries(constantRises.map((r) => [r.dir, [r.was, r.is]])) });
+    if (refusalRises.length) raises.push({ date, reason: raise.trim(), section: 'refusals', dirs: Object.fromEntries(refusalRises.map((r) => [r.dir, [r.was, r.is]])) });
     const keptConstants = constants !== undefined ? constants : doc?.constants;
+    const keptRefusals = refusals !== undefined ? refusals : doc?.refusals;
     return {
         doc: {
-            _about: 'English a member reads outside t(), per directory. `counts`: JSX text, text props, alert arguments. `constants`: module-level English sentence constants that reach a screen (a JSX child, a text prop, an alert, a share sheet or a push; the rule is in scripts/words/README.md). scripts/words/words.mjs lint fails when a count rises; S3 sweeps take each to 0. `lint --update` lowers them; a rise needs `--update --raise "<reason>"`, which is recorded in `raises` (words.test.mjs compares with origin/main).',
+            _about: 'English a member reads outside t(), per directory. `counts`: JSX text, text props, alert arguments. `constants`: module-level English sentence constants that reach a screen (a JSX child, a text prop, an alert, a share sheet or a push; the rule is in scripts/words/README.md). scripts/words/words.mjs lint fails when a count rises; S3 sweeps take each to 0. `refusals`: the server\'s and the engine\'s bare `error: \'…\'` sentences a member can be answered with, per file and sentence (README §1c): what is left to mark with word(). `lint --update` lowers them; a rise needs `--update --raise "<reason>"`, which is recorded in `raises` (words.test.mjs compares with origin/main).',
             counts: now,
             ...(keptConstants ? { constants: keptConstants } : {}),
+            ...(keptRefusals ? { refusals: keptRefusals } : {}),
             ...(raises.length ? { raises } : {}),
         },
     };
@@ -912,13 +1003,14 @@ async function main(argv) {
     if (cmd === 'lint') {
         const now = lintCounts(extracted);
         const nowConstants = constantCounts(extracted);
+        const nowRefusals = refusalCounts(extracted);
         const sum = (counts) => Object.values(counts).reduce((a, b) => a + b, 0);
         const file = path.join(ROOT, BASELINE);
         if (argv.includes('--update')) {
             const i = argv.indexOf('--raise');
             const raise = i >= 0 ? argv[i + 1] ?? '' : null;
             const doc = fs.existsSync(file) ? JSON.parse(fs.readFileSync(file, 'utf8')) : { counts: {} };
-            const next = updatedBaseline(doc, now, { raise, constants: nowConstants });
+            const next = updatedBaseline(doc, now, { raise, constants: nowConstants, refusals: nowRefusals });
             if (next.error) {
                 console.error('words:lint --update — refused: these counts would RISE. Wrap the new text in t() instead, or, when a rise');
                 console.error('is truly needed, say why: --update --raise "<reason>" (the reason is recorded in the baseline).');
@@ -926,13 +1018,22 @@ async function main(argv) {
                 return 1;
             }
             fs.writeFileSync(file, `${JSON.stringify(next.doc, null, 2)}\n`);
-            console.log(`words:lint — recorded ${Object.keys(now).length} directories, ${sum(now)} literals; ${Object.keys(nowConstants).length} directories, ${sum(nowConstants)} on-screen constants`);
+            console.log(`words:lint — recorded ${Object.keys(now).length} directories, ${sum(now)} literals; ${Object.keys(nowConstants).length} directories, ${sum(nowConstants)} on-screen constants; ${Object.keys(nowRefusals).length} files, ${sum(flatRefusals(nowRefusals))} bare refusals`);
             return 0;
         }
         const doc = JSON.parse(fs.readFileSync(file, 'utf8'));
         // A baseline with no `constants` section reads as "none recorded", so every on-screen constant is a rise: never a silent pass.
         const { rises, falls } = compareToBaseline(now, doc.counts);
         const { rises: constantRises, falls: constantFalls } = compareToBaseline(nowConstants, doc.constants ?? {});
+        // The same for the refusals section: none recorded means every bare refusal is a rise.
+        const { rises: refusalRises, falls: refusalFalls } = compareToBaseline(flatRefusals(nowRefusals), flatRefusals(doc.refusals));
+        if (refusalRises.length) {
+            console.error("words:lint — a refusal the server or the engine answers a member with is not a words key. Mark it where it is written:");
+            console.error("error: word('This poll is closed'), or with values English's own t(): error: tr('A post can have at most {n} photos', { n })");
+            console.error('(const { t: tr } = wordsFor(\'en\')). It stays English until a catalog has it (apps/server/src/member-words.ts). Not one an app');
+            console.error('matches on (test-member-words.ts holds those). scripts/words/README.md, "Refusals". Not recorded:');
+            for (const r of refusalRises) console.error(`  (refusals) ${r.dir}${r.was ? `: ${r.was} → ${r.is}` : ''}`);
+        }
         if (rises.length || constantRises.length) {
             console.error('words:lint — more English outside t() than recorded. Wrap the new text in t() from @beanpool/core');
             console.error("(in English it returns the sentence unchanged): t('Save'), t('{name} joined', { name }).");
@@ -944,9 +1045,11 @@ async function main(argv) {
             }
             return 1;
         }
+        if (refusalRises.length) return 1;
         for (const f of falls) console.log(`  ${f.dir}: ${f.was} → ${f.is} (lower: run with --update to keep it there)`);
         for (const f of constantFalls) console.log(`  (constants) ${f.dir}: ${f.was} → ${f.is} (lower: run with --update to keep it there)`);
-        console.log(`words:lint — ok: ${sum(now)} literals outside t() in ${Object.keys(now).length} directories and ${sum(nowConstants)} on-screen sentence constants in ${Object.keys(nowConstants).length}, none above the baseline`);
+        if (refusalFalls.length) console.log(`  (refusals) ${refusalFalls.length} recorded bare refusal(s) are marked now (lower: run with --update to keep them gone)`);
+        console.log(`words:lint — ok: ${sum(now)} literals outside t() in ${Object.keys(now).length} directories, ${sum(nowConstants)} on-screen sentence constants in ${Object.keys(nowConstants).length} and ${sum(flatRefusals(nowRefusals))} bare refusals in ${Object.keys(nowRefusals).length} files, none above the baseline`);
         return 0;
     }
     if (cmd === 'extract') {

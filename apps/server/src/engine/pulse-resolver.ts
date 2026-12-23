@@ -26,7 +26,7 @@ import { ChannelCategory, ChannelPlatform } from './creator-channels.js';
 import { scrubEndedEvents } from './posts.js';
 import { sweepTakedowns } from './agent-takedowns.js';
 import { sweepForumTakedowns } from './forum-takedowns.js';
-import { avatarUrlOf, type PulseKnowledgeCard } from '@beanpool/core';
+import { avatarUrlOf, type PulseKnowledgeCard, word } from '@beanpool/core';
 import { pulseHarvestAllowance } from './writer-bounds.js';
 import { BEANPOOL_LEARN_CHANNEL_ID, getBeanPoolPubkey } from './pulse-seed.js';
 
@@ -1961,7 +1961,7 @@ export async function resolveChannel(channelId: string, options: ResolveChannelO
     ).get(channelId) as any;
 
     if (!channel) {
-        return { count: 0, error: 'Channel not found' };
+        return { count: 0, error: word('Channel not found') };
     }
 
     const now = new Date().toISOString();
@@ -1983,7 +1983,7 @@ export async function resolveChannel(channelId: string, options: ResolveChannelO
                     SET fail_count = ?, last_error = 'Failed to probe Instagram post count', is_stale = ?, updated_at = ?
                   WHERE id = ?`
             ).run(nextFails, isStale, now, channel.id);
-            return { count: 0, error: 'Failed to probe post count' };
+            return { count: 0, error: word('Failed to probe post count') };
         }
     }
 
@@ -2029,7 +2029,7 @@ export async function resolveChannel(channelId: string, options: ResolveChannelO
         } else if (channel.platform === 'website' || channel.platform === 'rss') {
             const initialUrl = channel.url;
             if (!initialUrl) {
-                return { count: 0, error: 'No URL available' };
+                return { count: 0, error: word('No URL available') };
             }
 
             const initialResp = await fetchFn(initialUrl, {
@@ -2076,7 +2076,7 @@ export async function resolveChannel(channelId: string, options: ResolveChannelO
         } else if (channel.platform === 'soundcloud') {
             const initialUrl = channel.url;
             if (!initialUrl) {
-                return { count: 0, error: 'No URL available' };
+                return { count: 0, error: word('No URL available') };
             }
             feedUrl = await buildSoundCloudFeedUrl(initialUrl);
             if (feedUrl) {
@@ -2101,7 +2101,7 @@ export async function resolveChannel(channelId: string, options: ResolveChannelO
         }
 
         if (!feedUrl) {
-            return { count: 0, error: 'No feed URL available' };
+            return { count: 0, error: word('No feed URL available') };
         }
 
         let xml = feedXmlContent;

@@ -142,7 +142,7 @@ router.post('/api/commons/projects/update', async (ctx) => {
     }
     if (!projectId || !title || !requestedAmount) {
         ctx.status = 400;
-        ctx.body = { error: 'Missing fields' };
+        ctx.body = { error: word('Missing fields') };
         return;
     }
     if (respondIfMuted(ctx, actor)) return;
@@ -166,7 +166,7 @@ router.post('/api/commons/projects/delete', async (ctx) => {
     }
     if (!projectId) {
         ctx.status = 400;
-        ctx.body = { error: 'Missing projectId' };
+        ctx.body = { error: word('Missing projectId') };
         return;
     }
     
@@ -493,7 +493,7 @@ router.post('/api/crowdfund/projects', async (ctx) => {
     // isFreshProjectId). No app sends one.
     if (id !== undefined) {
         ctx.status = 400;
-        ctx.body = { error: 'A project\'s id is made by the server. Send the project without one.' };
+        ctx.body = { error: word('A project\'s id is made by the server. Send the project without one.') };
         return;
     }
     if (!title || !goalAmount) {

@@ -1416,7 +1416,7 @@ export function castDecisionVote(
                 { date: decision.closesAt.slice(0, 10) }),
         };
     }
-    if (decision.status !== 'open') return { success: false, creditsUsed: 0, error: `Decision is ${decision.status}` };
+    if (decision.status !== 'open') return { success: false, creditsUsed: 0, error: tr('Decision is {status}', { status: decision.status }) };
     if (parseDbTime(decision.closesAt) <= Date.now()) {
         return { success: false, creditsUsed: 0, error: word('Voting window has closed') };
     }
@@ -1818,7 +1818,7 @@ export function preflightAssert(decision: Decision): {
 export function executeDecision(decisionId: string): { success: boolean; status: DecisionStatus; error?: string } {
     assertPlainTablesWritable();
     const decision = getDecision(decisionId);
-    if (!decision) return { success: false, status: 'execution_blocked', error: 'Decision not found' };
+    if (!decision) return { success: false, status: 'execution_blocked', error: word('Decision not found') };
 
     // Idempotency: if already executed or void, return current status
     if (decision.status === 'executed' || decision.status === 'execution_void') {
@@ -1826,7 +1826,7 @@ export function executeDecision(decisionId: string): { success: boolean; status:
     }
 
     if (decision.status === 'admin_halted' || decision.status === 'failed' || decision.status === 'unresolved') {
-        return { success: false, status: decision.status, error: `Cannot execute decision in status ${decision.status}` };
+        return { success: false, status: decision.status, error: tr('Cannot execute decision in status {status}', { status: decision.status }) };
     }
 
     const now = new Date().toISOString();
@@ -2295,16 +2295,16 @@ export function adminHaltDecision(decisionId: string, adminPubkey: string, reaso
         return { success: false, status: 403, error: GROUP_NO_ADMIN_HALT };
     }
     if (!isAdminActor(adminPubkey)) {
-        return { success: false, status: 403, error: 'Unauthorized: admin required to halt decision' };
+        return { success: false, status: 403, error: word('Unauthorized: admin required to halt decision') };
     }
     if (!reason || reason.trim().length < 10) {
-        return { success: false, error: 'A signed public reason (min 10 characters) is required to halt a decision' };
+        return { success: false, error: word('A signed public reason (min 10 characters) is required to halt a decision') };
     }
 
     const decision = getDecision(decisionId);
-    if (!decision) return { success: false, error: 'Decision not found' };
+    if (!decision) return { success: false, error: word('Decision not found') };
     if (decision.status !== 'execution_pending_grace' && decision.status !== 'open') {
-        return { success: false, error: `Cannot halt decision with status ${decision.status}` };
+        return { success: false, error: tr('Cannot halt decision with status {status}', { status: decision.status }) };
     }
     // Halting a removal in its grace window, or the vote on an emergency suspension, gives the member back
     // the node role held aside for it — and only an owner may grant an owner or admin role.
@@ -2368,18 +2368,18 @@ export function adminAccelerateDecision(decisionId: string, adminPubkey: string)
         return { success: false, status: 403, error: GROUP_NO_ADMIN_HALT };
     }
     if (!isAdminActor(adminPubkey)) {
-        return { success: false, status: 403, error: 'Unauthorized: admin required to accelerate decision' };
+        return { success: false, status: 403, error: word('Unauthorized: admin required to accelerate decision') };
     }
     // Completing a removal carries out a vote. With formal Decisions off an admin halts it or removes the member.
     if (!decisionsOn()) return { success: false, status: 404, error: featureOffMessage('decisions') };
 
     const decision = getDecision(decisionId);
-    if (!decision) return { success: false, error: 'Decision not found' };
+    if (!decision) return { success: false, error: word('Decision not found') };
     if (decision.status !== 'execution_pending_grace') {
-        return { success: false, error: `Decision is not in grace window (${decision.status})` };
+        return { success: false, error: tr('Decision is not in grace window ({status})', { status: decision.status }) };
     }
     if (decision.effect !== 'remove_member' || (!decision.subject && !isBranchVote(decision))) {
-        return { success: false, error: 'Only pending member removals can be accelerated' };
+        return { success: false, error: word('Only pending member removals can be accelerated') };
     }
     // A branch's: each account removed as its vote decided, as the tick would at the window's end (pruneBranchVote).
     if (isBranchVote(decision)) {
@@ -2387,7 +2387,7 @@ export function adminAccelerateDecision(decisionId: string, adminPubkey: string)
         pruneBranchVote(decision, new Date().toISOString(), 'Accelerated by admin');
         return { success: true };
     }
-    if (!decision.subject) return { success: false, error: 'Only pending member removals can be accelerated' };
+    if (!decision.subject) return { success: false, error: word('Only pending member removals can be accelerated') };
     // The prune below acts for the community, but speeding it up takes away the grace window in which an owner
     // could halt the removal of an owner or admin — so only an owner may speed that one up.
     const held = heldPrivilegedRole(decision.subject);
@@ -2395,7 +2395,7 @@ export function adminAccelerateDecision(decisionId: string, adminPubkey: string)
         return {
             success: false,
             status: 403,
-            error: `This member held the ${held} role, and only an owner can cut short the grace window on removing an owner or admin. Ask an owner to do this`,
+            error: tr('This member held the {role} role, and only an owner can cut short the grace window on removing an owner or admin. Ask an owner to do this', { role: held }),
         };
     }
 
@@ -2919,25 +2919,25 @@ export function adminEmergencySuspend(subjectPubkey: string, adminActor: string,
 export function emergencySuspendRefusal(
     subjectPubkey: string, adminActor: string, reason: string, opts: { freshProof?: boolean } = {},
 ): { status: number; error: string; code?: string } | null {
-    if (!isAdminActor(adminActor)) return { status: 403, error: 'Only a node admin can suspend a member' };
+    if (!isAdminActor(adminActor)) return { status: 403, error: word('Only a node admin can suspend a member') };
     const cleanReason = String(reason || '').trim();
     const reasonProblem = suspendReasonProblem(cleanReason);
     if (reasonProblem) return { status: 400, error: reasonProblem };
-    if (!subjectPubkey || subjectPubkey === SYSTEM_AUTHOR) return { status: 400, error: 'Member not found' };
+    if (!subjectPubkey || subjectPubkey === SYSTEM_AUTHOR) return { status: 400, error: word('Member not found') };
     const member = getMember(subjectPubkey);
-    if (!member) return { status: 404, error: 'Member not found' };
+    if (!member) return { status: 404, error: word('Member not found') };
     if (member.isTreasury) return { status: 400, error: ENTERPRISE_NOT_PAUSED };
     if (!mayBePaused(member)) {
-        return { status: 409, error: `Member is already ${member.status === 'disabled' ? 'suspended' : member.status}` };
+        return { status: 409, error: tr('Member is already {status}', { status: member.status === 'disabled' ? 'suspended' : member.status }) };
     }
     if (isSoleOwner(subjectPubkey)) return { status: 400, error: SOLE_OWNER_SUSPEND_REFUSAL };
-    if (adminActor === subjectPubkey) return { status: 400, error: 'You cannot suspend yourself' };
+    if (adminActor === subjectPubkey) return { status: 400, error: word('You cannot suspend yourself') };
     // node_roles: only an owner may take away an owner's role, and suspending removes it. A plain admin
     // who thinks an owner must go asks another owner: no community vote removes an owner (§3.8, NODE_OPERATOR_EFFECTS).
     // An owner whose key waits on a re-key code is one too (heldPrivilegedRole reads their role row): the code made them
     // 'suspended', not an admin (the deciding review of #1992, BLOCKING 1).
     if (heldPrivilegedRole(subjectPubkey) === 'owner' && !isOwnerLevelActor(adminActor)) {
-        return { status: 403, error: 'Only an owner can suspend an owner' };
+        return { status: 403, error: word('Only an owner can suspend an owner') };
     }
     // The chain rules, the cool-down first (Amendment A point 5; removal by vote S4): asked before the transaction, and by
     // pauseMember again inside it.
@@ -2961,10 +2961,10 @@ export const LIFT_OWNER_DECIDED_REMOVAL = 'Too few members could vote, so an own
  */
 export function adminLiftSuspension(subjectPubkey: string, adminActor: string): { success: boolean; error?: string; status?: number } {
     assertPlainTablesWritable();
-    if (!isAdminActor(adminActor)) return { success: false, status: 403, error: 'Only a node admin can lift a suspension' };
+    if (!isAdminActor(adminActor)) return { success: false, status: 403, error: word('Only a node admin can lift a suspension') };
     const member = getMember(subjectPubkey);
-    if (!member) return { success: false, status: 404, error: 'Member not found' };
-    if (member.status !== 'disabled' && member.status !== 'suspended') return { success: false, status: 409, error: 'Member is not suspended' };
+    if (!member) return { success: false, status: 404, error: word('Member not found') };
+    if (member.status !== 'disabled' && member.status !== 'suspended') return { success: false, status: 409, error: word('Member is not suspended') };
     if (member.status === 'suspended'
         && db.prepare("SELECT 1 FROM invalidated_keys WHERE public_key = ? AND reason = 'rekey_pending' AND rekeyed_to IS NULL").get(subjectPubkey)) {
         // An expired code can't be cancelled (member-wizards.ts cancelRekeyCode): a new code over its hold can.
@@ -2974,15 +2974,15 @@ export function adminLiftSuspension(subjectPubkey: string, adminActor: string): 
         return {
             success: false, status: 409,
             error: ranOut
-                ? 'Their key is held for a re-key code that has run out: make a new code on Re-Key and cancel it, then lift the suspension if they are still suspended'
-                : 'Their key is held for a re-key: cancel the code on Re-Key first, then lift the suspension',
+                ? word('Their key is held for a re-key code that has run out: make a new code on Re-Key and cancel it, then lift the suspension if they are still suspended')
+                : word('Their key is held for a re-key: cancel the code on Re-Key first, then lift the suspension'),
         };
     }
     const pendingRemoval = removalInGraceOf(subjectPubkey);
     if (pendingRemoval) {
         return {
             success: false, status: 409,
-            error: pendingRemoval.decidedByOwner ? LIFT_OWNER_DECIDED_REMOVAL : 'The community voted to remove this member; halt that Decision instead',
+            error: pendingRemoval.decidedByOwner ? LIFT_OWNER_DECIDED_REMOVAL : word('The community voted to remove this member; halt that Decision instead'),
         };
     }
     const nowIso = new Date().toISOString();
@@ -3129,7 +3129,7 @@ export function branchPauseSelection(rootPubkey: string, include: readonly strin
     }
     const root = accounts.find(a => a.pubkey === rootPubkey);
     let refusal: BranchPauseRefusal | null = null;
-    if (!root) refusal = { status: 404, error: 'Member not found' };
+    if (!root) refusal = { status: 404, error: word('Member not found') };
     else if (root.leftOff === 'role') refusal = { status: 400, error: BRANCH_ROOT_HOLDS_ROLE };
     else if (root.leftOff) refusal = { status: 409, error: `${root.name} is already paused or held, or is an enterprise, so no branch can be paused from them` };
     else if (accounts.filter(a => a.listed).length < 2) refusal = { status: 409, error: BRANCH_OF_ONE };
@@ -3158,7 +3158,7 @@ export interface PauseBranchOptions {
 export function pauseBranchRefusal(rootPubkey: string, actor: string, reason: string, opts: PauseBranchOptions = {}):
     { refusal: BranchPauseRefusal | null; accounts: BranchSelectionAccount[] } {
     if (!decisionsOn()) return { refusal: { status: 404, error: featureOffMessage('decisions'), code: FEATURE_OFF }, accounts: [] };
-    if (!isOwnerLevelActor(actor)) return { refusal: { status: 403, error: 'Only an owner of this node can pause a whole invite branch' }, accounts: [] };
+    if (!isOwnerLevelActor(actor)) return { refusal: { status: 403, error: word('Only an owner of this node can pause a whole invite branch') }, accounts: [] };
     const reasonProblem = suspendReasonProblem(reason);
     if (reasonProblem) return { refusal: { status: 400, error: reasonProblem }, accounts: [] };
     const { accounts, refusal } = branchPauseSelection(rootPubkey, opts.include ?? []);
@@ -3427,16 +3427,16 @@ export const HIDE_OWN_CASE = "This vote is about you, so you can't hide its case
  */
 export function adminHideCase(decisionId: string, adminActor: string, reason: unknown): FairVoteResult {
     assertPlainTablesWritable();
-    if (!isAdminActor(adminActor)) return { success: false, status: 403, error: 'Only a node admin can hide a case' };
+    if (!isAdminActor(adminActor)) return { success: false, status: 403, error: word('Only a node admin can hide a case') };
     const clean = typeof reason === 'string' ? replaceLoneSurrogates(reason).trim() : '';
     if (clean.length < HIDE_CASE_REASON_MIN_CHARS) {
-        return { success: false, status: 400, error: 'A public reason (at least 10 characters) is required to hide a case' };
+        return { success: false, status: 400, error: word('A public reason (at least 10 characters) is required to hide a case') };
     }
     if (clean.length > 1000) return { success: false, status: 400, error: 'Reason is too long (1000 characters at most)' };
     const decision = communityRemovalVote(decisionId);
-    if (!decision) return { success: false, status: 404, error: 'Only a vote on removing a member has a case to hide' };
+    if (!decision) return { success: false, status: 404, error: word('Only a vote on removing a member has a case to hide') };
     if (removalSubjects(decision).includes(adminActor)) return { success: false, status: 403, error: HIDE_OWN_CASE };
-    if (decision.caseHiddenAt) return { success: false, status: 409, error: 'This case is already hidden' };
+    if (decision.caseHiddenAt) return { success: false, status: 409, error: word('This case is already hidden') };
     const now = new Date().toISOString();
     db.prepare(`
         UPDATE decisions SET case_hidden_at = ?, case_hidden_by = ?, case_hidden_reason = ?, updated_at = ?
@@ -3458,20 +3458,20 @@ export function adminHideCase(decisionId: string, adminActor: string, reason: un
  */
 export function adminHideReply(decisionId: string, adminActor: string, reason: unknown, push: RemovalVotePush = dispatchPushNotification, member?: unknown): FairVoteResult {
     assertPlainTablesWritable();
-    if (!isAdminActor(adminActor)) return { success: false, status: 403, error: 'Only a node admin can take down a reply' };
+    if (!isAdminActor(adminActor)) return { success: false, status: 403, error: word('Only a node admin can take down a reply') };
     const clean = typeof reason === 'string' ? replaceLoneSurrogates(reason).trim() : '';
     if (clean.length < HIDE_CASE_REASON_MIN_CHARS) {
-        return { success: false, status: 400, error: 'A public reason (at least 10 characters) is required to take down a reply' };
+        return { success: false, status: 400, error: word('A public reason (at least 10 characters) is required to take down a reply') };
     }
     if (clean.length > 1000) return { success: false, status: 400, error: 'Reason is too long (1000 characters at most)' };
     const decision = communityRemovalVote(decisionId);
-    if (!decision) return { success: false, status: 404, error: 'Only a vote on removing a member has a reply to take down' };
+    if (!decision) return { success: false, status: 404, error: word('Only a vote on removing a member has a reply to take down') };
     // A branch's vote: one account's reply, named by `member` (BranchEntry).
     if (isBranchVote(decision)) {
         const entry = typeof member === 'string' ? branchEntryOf(decision, member) : null;
-        if (!entry) return { success: false, status: 400, error: 'Name the account on this vote whose reply to take down' };
-        if (entry.replyHiddenAt) return { success: false, status: 409, error: 'This reply is already taken down' };
-        if (!entry.reply) return { success: false, status: 409, error: 'The member has written no reply on this vote' };
+        if (!entry) return { success: false, status: 400, error: word('Name the account on this vote whose reply to take down') };
+        if (entry.replyHiddenAt) return { success: false, status: 409, error: word('This reply is already taken down') };
+        if (!entry.reply) return { success: false, status: 409, error: word('The member has written no reply on this vote') };
         const now = new Date().toISOString();
         updateBranchEntry(decision, entry.pubkey, ({ reply: _r, repliedAt: _a, ...rest }) =>
             ({ ...rest, replyHiddenAt: now, replyHiddenBy: adminActor, replyHiddenReason: clean }), now);
@@ -3479,15 +3479,15 @@ export function adminHideReply(decisionId: string, adminActor: string, reason: u
         noticeReplyTakenDown(entry.pubkey, push);
         return { success: true };
     }
-    if (decision.replyHiddenAt) return { success: false, status: 409, error: 'This reply is already taken down' };
-    if (!decision.subjectReply) return { success: false, status: 409, error: 'The member has written no reply on this vote' };
+    if (decision.replyHiddenAt) return { success: false, status: 409, error: word('This reply is already taken down') };
+    if (!decision.subjectReply) return { success: false, status: 409, error: word('The member has written no reply on this vote') };
     const now = new Date().toISOString();
     const taken = db.prepare(`
         UPDATE decisions SET subject_reply = NULL, subject_replied_at = NULL,
             reply_hidden_at = ?, reply_hidden_by = ?, reply_hidden_reason = ?, updated_at = ?
         WHERE id = ? AND reply_hidden_at IS NULL AND subject_reply IS NOT NULL
     `).run(now, adminActor, clean, now, decisionId);
-    if (taken.changes === 0) return { success: false, status: 409, error: 'This reply is already taken down' };
+    if (taken.changes === 0) return { success: false, status: 409, error: word('This reply is already taken down') };
     announceDecisionUpdated(decisionId);
     if (decision.subject) noticeReplyTakenDown(decision.subject, push);
     return { success: true };
@@ -3977,7 +3977,7 @@ export function ownerDecisionReasonProblem(reason: unknown): string | null {
 export function ownerDecisionRefusal(decisionId: string, actor: string | null | undefined, reason: unknown): { status: number; error: string } | null {
     if (!decisionsOn()) return { status: 404, error: featureOffMessage('decisions') };
     const decision = communityRemovalVote(decisionId);
-    if (!decision) return { status: 404, error: 'Decision not found' };
+    if (!decision) return { status: 404, error: word('Decision not found') };
     if (!isPauseVote(decision)) return { status: 400, error: OWNER_DECISION_NOT_PAUSE_VOTE };
     if (!actor || !isOwnerLevelActor(actor)) return { status: 403, error: OWNER_DECISION_ONLY_OWNER };
     if (decision.status !== 'open' || parseDbTime(decision.closesAt) <= Date.now()) return { status: 409, error: OWNER_DECISION_CLOSED };

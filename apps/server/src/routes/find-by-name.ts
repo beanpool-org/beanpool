@@ -17,6 +17,7 @@ import { isNodeMember, readsAsMember } from '../state-engine.js';
 import { NOT_A_MEMBER_CODE, NOT_A_MEMBER_ERROR } from '../engine/members.js';
 import type { NodeOrigin } from '../engine/node-signature.js';
 import { FindError, answerFind, findByName, isFindable, setFindable } from '../engine/find-by-name.js';
+import { word } from '@beanpool/core';
 
 /** The verified signer, when they are a member here who reads as one; else the route has answered 403. */
 function memberHere(ctx: any): string | null {
@@ -78,7 +79,7 @@ export function createFindByNameRoutes(): Router {
         const from = ctx.state.nodeOrigin as NodeOrigin | undefined;
         if (!from) {
             ctx.status = 401;
-            ctx.body = { error: 'This path takes only requests signed by a community\'s server.', code: 'node_signature_missing' };
+            ctx.body = { error: word('This path takes only requests signed by a community\'s server.'), code: 'node_signature_missing' };
             return;
         }
         const answer = await answerFind(from.origin, (ctx.request as any).body);

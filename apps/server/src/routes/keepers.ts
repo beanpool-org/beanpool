@@ -35,7 +35,7 @@
  */
 
 import Router from '@koa/router';
-import { TWO_LAYER_THRESHOLD, isSingleBlobSso, word } from '@beanpool/core';
+import { TWO_LAYER_THRESHOLD, isSingleBlobSso, word, wordsFor } from '@beanpool/core';
 
 import { getActingMember } from '../state-engine.js';
 import {
@@ -78,6 +78,9 @@ import {
     type SsoProvider,
 } from '../sso.js';
 import type { RouteDeps } from './types.js';
+
+/** English's own t(): a refusal with values, found again by its catalog sentence on the way out (member-words.ts). */
+const { t: tr } = wordsFor('en');
 
 /** Mirrors the CHECK constraint on `recovery_shares.holder_type`. */
 const KEEPER_TYPES: readonly KeeperType[] = ['hub', 'member', 'sso'];
@@ -452,7 +455,7 @@ export function createKeeperRoutes(deps: RouteDeps): Router {
         if (body.confirm !== 'delete-my-recovery-keepers') {
             ctx.status = 400;
             ctx.body = {
-                error: 'Deleting every recovery fragment needs an explicit confirmation.',
+                error: word('Deleting every recovery fragment needs an explicit confirmation.'),
                 expected: { confirm: 'delete-my-recovery-keepers' },
                 currentShareCount: countCurrentShares(owner),
             };
@@ -489,7 +492,7 @@ export function createKeeperRoutes(deps: RouteDeps): Router {
         const targetShare = ssoShares.find(s => s.holderRef === provider);
         if (!targetShare) {
             ctx.status = 404;
-            ctx.body = { error: `Provider '${provider}' is not connected for this account.` };
+            ctx.body = { error: tr("Provider '{provider}' is not connected for this account.", { provider }) };
             return;
         }
 

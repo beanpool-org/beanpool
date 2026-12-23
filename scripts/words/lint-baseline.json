@@ -1,9 +1,90 @@
 {
-  "_about": "English a member reads outside t(), per directory. `counts`: JSX text, text props, alert arguments. `constants`: module-level English sentence constants that reach a screen (a JSX child, a text prop, an alert, a share sheet or a push; the rule is in scripts/words/README.md). scripts/words/words.mjs lint fails when a count rises; S3 sweeps take each to 0. `lint --update` lowers them; a rise needs `--update --raise \"<reason>\"`, which is recorded in `raises` (words.test.mjs compares with origin/main).",
+  "_about": "English a member reads outside t(), per directory. `counts`: JSX text, text props, alert arguments. `constants`: module-level English sentence constants that reach a screen (a JSX child, a text prop, an alert, a share sheet or a push; the rule is in scripts/words/README.md). scripts/words/words.mjs lint fails when a count rises; S3 sweeps take each to 0. `refusals`: the server's and the engine's bare `error: '…'` sentences a member can be answered with, per file and sentence (README §1c): what is left to mark with word(). `lint --update` lowers them; a rise needs `--update --raise \"<reason>\"`, which is recorded in `raises` (words.test.mjs compares with origin/main).",
   "counts": {
     "apps/native/app": 4,
     "apps/native/app/(tabs)": 4,
     "apps/native/components": 1
   },
-  "constants": {}
+  "constants": {},
+  "refusals": {
+    "apps/server/src/admin-key-auth.ts": {
+      "Handshake token already used (replay detected)": 1,
+      "Session expired ({x} idle timeout)": 1
+    },
+    "apps/server/src/auth-rate-limit.ts": {
+      "Too many attempts. Try again in {x}s": 3
+    },
+    "apps/server/src/chat-rate-limit.ts": {
+      "You're sending messages too fast. Try again in {x}s": 1
+    },
+    "apps/server/src/decisions-engine.ts": {
+      "Reason is too long (1000 characters at most)": 2
+    },
+    "apps/server/src/engine/avatar.ts": {
+      "Bundled avatar {x} not found on disk": 1
+    },
+    "apps/server/src/engine/invites.ts": {
+      "Malformed or broken offline ticket payload": 1,
+      "This exact mathematical offline ticket has already been redeemed": 1,
+      "This invite has already been used": 1
+    },
+    "apps/server/src/engine/member-signature.ts": {
+      "Replay detected: nonce already used": 1,
+      "The request nonce must be 1 to {x} characters": 1
+    },
+    "apps/server/src/engine/pulse-thumbnail.ts": {
+      "Prohibited data URI Content-Type: {x}": 2,
+      "Prohibited URL scheme: {x}": 2,
+      "Thumbnail body {x} bytes exceeds limit": 1
+    },
+    "apps/server/src/engine/relay-mail.ts": {
+      "A {x} item carries at most {x} characters.": 1,
+      "A request carries at most {x} blob.": 1
+    },
+    "apps/server/src/gateway-rate-limit.ts": {
+      "Gateway rate limit exceeded. Please try again in {x}s.": 1,
+      "You have made {x} changes today (posts, messages, edits and the like), the most one account can make in 24 hours. You can carry on {x}.{x}": 1,
+      "You have made {x} changes today for the enterprises you keep (posts, deals, payments and the like), the most one person can make for all their enterprises together in 24 hours. You can carry on for them {x}. Your own changes are counted apart.": 1
+    },
+    "apps/server/src/heavy-reads.ts": {
+      "This community is busy right now. Please try again in a moment.": 1
+    },
+    "apps/server/src/https-server.ts": {
+      "Missing replay-proof headers (X-Timestamp / X-Nonce)": 1,
+      "Too many administrative requests. Please try again in 1 minute.": 1
+    },
+    "apps/server/src/pairing-relay.ts": {
+      "Invalid ciphertextHex (must be hex up to {x} chars)": 1,
+      "Invalid nonceHex format (must be 48 hex chars / 24 bytes)": 1
+    },
+    "apps/server/src/routes/community.ts": {
+      "Failed to remove friend — friend relationship not found": 1,
+      "Too many attempts. Try again shortly.": 1
+    },
+    "apps/server/src/routes/messaging.ts": {
+      "Could not {x} because of a server problem. Please try again.": 1
+    },
+    "apps/server/src/routes/open-join.ts": {
+      "A very large number of 12-words accounts were made from your network {x}. Sign in to join now, or try again {x}.": 1,
+      "This key is already a member of this community.": 2,
+      "Too many new accounts have joined from your network {x}. Please try again later.": 1,
+      "Your join could not be completed, and nothing was saved. Please sign in and try again in a minute.": 1,
+      "Your join could not be completed, and nothing was saved. Please try again in a minute.": 1,
+      "Your sign-in could not be added, and nothing was changed. Please sign in and try again in a minute.": 1
+    },
+    "apps/server/src/routes/pairing.ts": {
+      "Missing required transfer fields (sessionId, mobilePubHex, nonceHex, ciphertextHex)": 1
+    },
+    "apps/server/src/routes/takeover-envelope.ts": {
+      "Only this community's owners can read its take-over lock.": 1
+    },
+    "apps/server/src/services/address-list.ts": {
+      "The nonce must be 32 lower-case hex characters.": 2
+    },
+    "packages/beanpool-engine/src/members.ts": {
+      "Malformed or broken offline ticket payload": 2,
+      "Offline ticket timestamp is invalid": 1,
+      "This offline ticket has expired (maximum 30 days issuance)": 1
+    }
+  }
 }

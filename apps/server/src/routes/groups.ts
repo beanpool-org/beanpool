@@ -233,7 +233,7 @@ export function createGroupRoutes(deps: RouteDeps): Router {
         const groupId = ctx.params.id;
         if (!groupPictureKeyMatches(groupId, ctx.query.k)) {
             ctx.status = 404;
-            ctx.body = { error: 'Picture not found' };
+            ctx.body = { error: word('Picture not found') };
             return;
         }
         const ifNoneMatch = typeof ctx.get === 'function' ? ctx.get('If-None-Match') : ctx.headers?.['if-none-match'];
@@ -246,7 +246,7 @@ export function createGroupRoutes(deps: RouteDeps): Router {
         }
         if (result.status !== 200 || !result.buffer) {
             ctx.status = result.status;
-            ctx.body = { error: result.error || 'Picture not found' };
+            ctx.body = { error: result.error || word('Picture not found') };
             return;
         }
         ctx.status = 200;
@@ -768,7 +768,7 @@ export function createGroupRoutes(deps: RouteDeps): Router {
         if (!requireGroupMember(ctx, ctx.params.id, actor)) return;
         if (!/^\d{1,9}$/.test(ctx.params.epoch)) {
             ctx.status = 400;
-            ctx.body = { error: 'An epoch is a whole number' };
+            ctx.body = { error: word('An epoch is a whole number') };
             return;
         }
         try {
@@ -816,7 +816,7 @@ export function createGroupRoutes(deps: RouteDeps): Router {
         if (!requireGroupMember(ctx, ctx.params.id, actor)) return;
         if (!/^\d{1,9}$/.test(ctx.params.epoch)) {
             ctx.status = 400;
-            ctx.body = { error: 'An epoch is a whole number' };
+            ctx.body = { error: word('An epoch is a whole number') };
             return;
         }
         const body = (ctx as any).requestBody || {};

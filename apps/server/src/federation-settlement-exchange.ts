@@ -33,7 +33,7 @@
 
 import crypto from 'node:crypto';
 import { db, idNamesMoney } from './db/db.js';
-import { feeOf, formatHundredths, isHundredths } from '@beanpool/core';
+import { feeOf, formatHundredths, isHundredths, word } from '@beanpool/core';
 import { isMemberKeySpelling } from './engine/member-key.js';
 import { giftWaitingLine, spendCheck } from './engine/credit-unlock.js';
 import {
@@ -150,7 +150,7 @@ export function settlementKeyFor(
         || row.amount_c !== trade.amount_c) {
         return {
             ok: false, status: 409, reason: 'key_conflict',
-            error: 'That key is for a different purchase. Try it again with the same seller, listing and amount. Nothing has been deducted.',
+            error: word('That key is for a different purchase. Try it again with the same seller, listing and amount. Nothing has been deducted.'),
         };
     }
     return { ok: true, key: sent };

@@ -36,6 +36,7 @@ import {
     reportToPhoneSaved,
     PAIRING_RELAY_LIMITS,
 } from '../pairing-relay.js';
+import { word } from '@beanpool/core';
 
 const SESSION_ID = /^[0-9a-fA-F]{16,64}$/;
 
@@ -57,13 +58,13 @@ export function createPairingRoutes(deps: RouteDeps): Router {
 
         if (!sessionId || !desktopPubHex) {
             ctx.status = 400;
-            ctx.body = { error: 'Missing sessionId or desktopPubHex' };
+            ctx.body = { error: word('Missing sessionId or desktopPubHex') };
             return;
         }
         // Only the exact word opens the other way; anything else here is a mistake, never a quiet phone-to-browser session.
         if (to !== undefined && to !== 'phone') {
             ctx.status = 400;
-            ctx.body = { error: 'Unknown pairing direction' };
+            ctx.body = { error: word('Unknown pairing direction') };
             return;
         }
 
@@ -99,7 +100,7 @@ export function createPairingRoutes(deps: RouteDeps): Router {
         const sessionId = ctx.query.session as string;
         if (!sessionId || typeof sessionId !== 'string' || !/^[0-9a-fA-F]{16,64}$/.test(sessionId)) {
             ctx.status = 400;
-            ctx.body = { error: 'Invalid or missing session query parameter' };
+            ctx.body = { error: word('Invalid or missing session query parameter') };
             return;
         }
 
@@ -138,7 +139,7 @@ export function createPairingRoutes(deps: RouteDeps): Router {
         // words are written for it.
         if (confirm !== 'four-digits') {
             ctx.status = 409;
-            ctx.body = { error: 'This BeanPool app is too old to show the four digits, so nothing was sent. Update the BeanPool app, then scan again.' };
+            ctx.body = { error: word('This BeanPool app is too old to show the four digits, so nothing was sent. Update the BeanPool app, then scan again.') };
             return;
         }
 
@@ -160,7 +161,7 @@ export function createPairingRoutes(deps: RouteDeps): Router {
         const { sessionId, code } = (ctx.request as any).body || {};
         if (!sessionId || typeof sessionId !== 'string' || !/^[0-9a-fA-F]{16,64}$/.test(sessionId)) {
             ctx.status = 400;
-            ctx.body = { error: 'Invalid or missing sessionId' };
+            ctx.body = { error: word('Invalid or missing sessionId') };
             return;
         }
         const res = confirmPairingTransfer(sessionId, ctx.cookies.get(pairBindingCookieName(sessionId)) || undefined, code);
@@ -268,7 +269,7 @@ export function createPairingRoutes(deps: RouteDeps): Router {
         if (!sessionId || typeof sessionId !== 'string') {
             // Reliability fix: return 400 Bad Request when sessionId parameter is missing
             ctx.status = 400;
-            ctx.body = { error: 'Missing sessionId parameter' };
+            ctx.body = { error: word('Missing sessionId parameter') };
             return;
         }
 

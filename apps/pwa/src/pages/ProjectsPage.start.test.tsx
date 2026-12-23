@@ -3,7 +3,7 @@ import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
 import React from 'react';
 import { ProjectsPage } from './ProjectsPage';
 import type { BeanPoolIdentity } from '../lib/identity';
-import { getTreasuries, getDecisions, getCommonsBalance, getGroups, createEnterprise } from '../lib/api';
+import { getTreasuries, getDecisions, getCommonsBalance, getGroups, createEnterprise, getMaxProjectExpiryDays } from '../lib/api';
 
 vi.mock('../lib/avatar', () => ({
     resolveAvatarUrl: vi.fn((url) => url),
@@ -22,6 +22,7 @@ vi.mock('../lib/api', async (importOriginal) => ({
     getTreasuries: vi.fn(),
     getBalance: vi.fn(async () => ({ balance: 100, floor: -500, commonsBalance: 250, earnedCredit: 12, callsign: 'Alice', keeperOf: [], tier: 'contributor' })),
     createEnterprise: vi.fn(async () => ({ success: true })),
+    getMaxProjectExpiryDays: vi.fn(async () => null),
     getDecisions: vi.fn(),
     getCommonsBalance: vi.fn(async () => ({ balance: 250 })),
     getAllMembers: vi.fn(async () => []),
@@ -481,5 +482,95 @@ describe('ProjectsPage - Commons S2 Start Something (Fable 5.1 §3.5, §5 S2)', 
         });
         expect(within(modal).getByRole('button', { name: 'Choose a logo' })).toBeDisabled();
         expect(createEnterprise).not.toHaveBeenCalled();
+    });
+});
+
+describe("the project form's goal and deadline: the phone's rule, a day on the member's calendar (sweep B16: P40, P39, S13)", () => {
+    const savedTz = process.env.TZ;
+    beforeEach(() => {
+        // 10:00 on 23 Dec 2026 in New York (UTC-5), where UTC midnight is still the day before.
+        process.env.TZ = 'America/New_York';
+        vi.useFakeTimers({ toFake: ['Date'], now: new Date('2026-12-23T15:00:00.000Z') });
+        vi.mocked(createEnterprise).mockClear();
+        vi.mocked(getMaxProjectExpiryDays).mockResolvedValue(30);
+    });
+    afterEach(() => {
+        vi.useRealTimers();
+        if (savedTz === undefined) delete process.env.TZ; else process.env.TZ = savedTz;
+    });
+
+    const openProjectForm = async () => {
+        render(<ProjectsPage identity={mockIdentity} />);
+        await waitFor(() => expect(getTreasuries).toHaveBeenCalled());
+        fireEvent.click(screen.getByRole('button', { name: /Start something/i }));
+        fireEvent.click(within(screen.getByRole('dialog', { name: /Start something/i })).getByRole('button', { name: /^Project/i }));
+        const modal = screen.getByRole('dialog', { name: /Start a project/i });
+        const goal = within(modal).getByLabelText(/Goal Amount/i) as HTMLInputElement;
+        const deadline = within(modal).getByLabelText(/Deadline/i) as HTMLInputElement;
+        const fill = (fields: { title?: string; purpose?: string; goal?: string; deadline?: string }) => {
+            if (fields.title !== undefined) fireEvent.change(within(modal).getByPlaceholderText(/e\.g\. Community Tool Shed/i), { target: { value: fields.title } });
+            if (fields.purpose !== undefined) fireEvent.change(within(modal).getByPlaceholderText(/State clearly what this enterprise exists to do/i), { target: { value: fields.purpose } });
+            if (fields.goal !== undefined) fireEvent.change(goal, { target: { value: fields.goal } });
+            if (fields.deadline !== undefined) fireEvent.change(deadline, { target: { value: fields.deadline } });
+        };
+        const send = async () => { await act(async () => { fireEvent.submit(modal.querySelector('form')!); }); };
+        fireEvent.click(within(modal).getByRole('button', { name: /Select Green Bean avatar/i }));
+        return { modal, goal, deadline, fill, send };
+    };
+
+    it('2.50 Beans and 31 Dec in New York: sent as 250 hundredths and the start of 31 Dec there, never UTC midnight', async () => {
+        const { goal, deadline, fill, send } = await openProjectForm();
+        // The goal box takes a part of a Bean (a number box with step 1 refused it) and holds the phone's longest goal.
+        expect(goal.type).toBe('text');
+        expect(goal.maxLength).toBe(9);
+        // Today to the community's own limit (30 days here), on the member's calendar, as the phone's picker offers it.
+        await waitFor(() => expect(deadline.max).toBe('2027-01-22'));
+        expect(deadline.min).toBe('2026-12-23');
+        fill({ title: 'Shade House', purpose: 'Shade for seedlings', goal: '2.50', deadline: '2026-12-31' });
+        expect(goal.validity.valid, 'the browser takes 2.50').toBe(true);
+        await send();
+        await waitFor(() => expect(createEnterprise).toHaveBeenCalledTimes(1));
+        expect(createEnterprise).toHaveBeenCalledWith(expect.objectContaining({
+            lifecycle: 'bounded',
+            goalAmount_c: 250,
+            // 00:00 on 31 Dec in New York. It was 2026-12-31T00:00:00.000Z, shown there as 30 Dec.
+            deadlineAt: '2026-12-31T05:00:00.000Z',
+        }));
+    });
+
+    it('each refusal says what is wrong in plain words and marks its field (P39: no document reference)', async () => {
+        const { modal, goal, deadline, fill, send } = await openProjectForm();
+        await waitFor(() => expect(deadline.max).toBe('2027-01-22'));
+        const purpose = within(modal).getByPlaceholderText(/State clearly what this enterprise exists to do/i);
+        // [what is typed, the words above the form, the field marked]
+        const cases: Array<[Parameters<typeof fill>[0], string, HTMLElement]> = [
+            [{ title: 'Shade House', purpose: '' }, 'Purpose statement is required', purpose],
+            [{ purpose: 'Shade for seedlings', goal: '' }, 'A project needs a goal in Beans', goal],
+            [{ goal: '0' }, 'A project needs a goal in Beans', goal],
+            [{ goal: '2.505' }, 'Type at most 2 decimals, like 12.5.', goal],
+            [{ goal: '1,000' }, 'Type the amount without thousands separators, like 1000.5.', goal],
+            [{ goal: '2.50', deadline: '2026-12-22' }, "A project's deadline can't be in the past.", deadline],
+            [{ deadline: '2027-01-23' }, "A project's deadline can be at most 30 days away.", deadline],
+        ];
+        for (const [fields, words, field] of cases) {
+            fill(fields);
+            await send();
+            expect(within(modal).getByText(words), words).toBeInTheDocument();
+            expect(field.getAttribute('aria-invalid'), words).toBe('true');
+            for (const other of [purpose, goal, deadline].filter((f) => f !== field)) expect(other.getAttribute('aria-invalid'), words).toBeNull();
+        }
+        expect(within(modal).queryByText(/docs\/the-commons/)).toBeNull();
+        expect(createEnterprise).not.toHaveBeenCalled();
+        // The last day the field offers is taken.
+        fill({ deadline: '2027-01-22' });
+        await send();
+        await waitFor(() => expect(createEnterprise).toHaveBeenCalledWith(expect.objectContaining({ goalAmount_c: 250, deadlineAt: '2027-01-22T05:00:00.000Z' })));
+    });
+
+    it('no limit from the node: the node default, 365 days', async () => {
+        vi.mocked(getMaxProjectExpiryDays).mockResolvedValue(null);
+        const { deadline } = await openProjectForm();
+        await act(async () => { await Promise.resolve(); });
+        expect(deadline.max).toBe('2027-12-23');
     });
 });

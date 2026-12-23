@@ -132,7 +132,7 @@ describe('the Commons page in the pseudo-locale', () => {
         expect(within(dialog).getByText(xx('Title is required'))).toBeInTheDocument();
         fireEvent.change(within(dialog).getByPlaceholderText(xx('e.g. Community Tool Shed or Shade House')), { target: { value: 'Shade House' } });
         await send();
-        expect(within(dialog).getByText(xx('Purpose statement is required (docs/the-commons.md §2.1)'))).toBeInTheDocument();
+        expect(within(dialog).getByText(xx('Purpose statement is required'))).toBeInTheDocument();
         fireEvent.change(dialog.querySelector('textarea')!, { target: { value: 'Shade for seedlings' } });
         await send();
         expect(within(dialog).getByText(xx('A project needs a goal in Beans'))).toBeInTheDocument();
@@ -177,7 +177,7 @@ describe('the Commons page in the pseudo-locale', () => {
         expect(within(dialog).getByText(xx('Title is required'))).toBeInTheDocument();
         fireEvent.change(within(dialog).getByPlaceholderText(xx('e.g. Community Tool Shed or Shade House')), { target: { value: 'Shade House' } });
         await send();
-        expect(within(dialog).getByText(xx('Purpose statement is required (docs/the-commons.md §2.1)'))).toBeInTheDocument();
+        expect(within(dialog).getByText(xx('Purpose statement is required'))).toBeInTheDocument();
         fireEvent.change(dialog.querySelector('textarea')!, { target: { value: 'Shade for seedlings' } });
         await send();
         expect(within(dialog).getByText(xx('A project needs a goal in Beans'))).toBeInTheDocument();

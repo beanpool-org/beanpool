@@ -471,6 +471,9 @@ describe('the class: the line says only what the node will send (answer x the ev
  * slice draws on the page:
  * - the true line, for a member who answered before (the review's case): only while the event is on;
  * - the offer, for a member who answers here: only while the event is on (a closed event takes no new answer at all);
+ * - an event that has ended offers nothing that looks ahead (sweep 23 Dec, A16; core eventPageOffers): no answer row, no
+ *   calendar entry, no Remind me box, whatever the member answered before. Its rows here pinned the answer row and the
+ *   box on an ended event until that change; a cancelled event keeps both (its answer can still be cleared);
  * - the promise, held while the page is open and the event moves on (cancelled, removed, hidden, paused, ended): it goes,
  *   offered or after Tell me.
  * Each row with a line is red without it; each row without one is red if any is drawn.
@@ -491,28 +494,52 @@ describe("the class: the event's own state, on every line this slice draws (on, 
     ];
     const inState = (fields: Record<string, unknown>) => ({ ...EVENT, ...fields }) as typeof EVENT;
     const ANSWERS = [['Going', WORDS.going], ['Interested', WORDS.interested]] as const;
+    /** The answer row's buttons, chosen or not ("Going", "Going, selected. Tap to clear"): none on an ended event. */
+    const answerButtons = () => ANSWERS.flatMap(([label]) => [label, `${label}, selected. Tap to clear`]).map(buttonNamed).filter(Boolean);
+    /** What an ended event's page still holds, so a row that finds nothing has drawn the page: Share, and no calendar. */
+    const endedPageDrawn = () => {
+        expect(buttonNamed('Share this event'), 'Share stays on an event that has ended').toBeTruthy();
+        expect(buttonNamed('Add this event to your calendar'), 'no calendar entry for an event that has ended').toBeUndefined();
+    };
 
     for (const [state, fields, takesAnswer] of STATES) {
         const on = state === 'on';
+        const ended = state === 'ended';
         for (const [answer, words] of ANSWERS) {
-            it(`the true line: ${answer} before, × ${state}: ${on ? '"⏰ Reminders need notifications on." [Turn on]' : '"⏰ Remind me: …", and the phone is not even read'}`, async () => {
+            it(`the true line: ${answer} before, × ${state}: ${on ? '"⏰ Reminders need notifications on." [Turn on]' : ended ? 'no answer row and no reminder (sweep A16), and the phone is not even read' : '"⏰ Remind me: …", and the phone is not even read'}`, async () => {
                 notif.getPermissionsAsync.mockClear();
                 await draw(answer.toLowerCase(), true, inState(fields));
-                expect(byId('event-reminder-box'), 'the reminder box (the answer can still be cleared)').toBeTruthy();
+                if (ended) {
+                    endedPageDrawn();
+                    expect(answerButtons(), 'no answer row on an event that has ended').toEqual([]);
+                    expect(byId('event-reminder-box'), 'no Remind me box on an event that has ended').toBeNull();
+                } else {
+                    expect(byId('event-reminder-box'), 'the reminder box (the answer can still be cleared)').toBeTruthy();
+                }
                 if (on) {
                     expect(byId('event-reminders-off')?.textContent).toBe('⏰ Reminders need notifications on.Turn on');
                     return;
                 }
                 expect(byId('event-reminders-off'), 'no reminder can come: no Turn on').toBeNull();
                 expect(byId('event-reminders-turn-on')).toBeNull();
-                expect(byId('event-reminder-box')?.textContent).toContain('⏰ Remind me:');
+                if (!ended) expect(byId('event-reminder-box')?.textContent).toContain('⏰ Remind me:');
                 expect(notif.getPermissionsAsync).not.toHaveBeenCalled();
                 expect(notif.requestPermissionsAsync).not.toHaveBeenCalled();
                 expect(byId('notify-line')).toBeNull();
             });
 
-            it(`the offer: ${answer} tapped here × ${state}: ${on ? `"${words.line}"` : 'no line, and the kind unspent'}`, async () => {
+            it(`the offer: ${answer} tapped here × ${state}: ${on ? `"${words.line}"` : ended ? 'no answer to tap (sweep A16), no line, and the kind unspent' : 'no line, and the kind unspent'}`, async () => {
                 await draw(null, true, inState(fields));
+                if (ended) {
+                    endedPageDrawn();
+                    expect(answerButtons(), 'no answer row on an event that has ended: nothing to tap').toEqual([]);
+                    expect(byId('notify-line')).toBeNull();
+                    expect(stored()?.lines ?? []).toEqual([]);
+                    expect(byId('event-reminders-off')).toBeNull();
+                    expect(byId('event-reminder-box')).toBeNull();
+                    expect(notif.requestPermissionsAsync).not.toHaveBeenCalled();
+                    return;
+                }
                 await tap(buttonNamed(answer), answer);
                 if (on) {
                     expect(byId('notify-line')?.textContent).toBe(`${words.line}Tell me`);

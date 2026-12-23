@@ -136,7 +136,9 @@ vi.mock('expo-local-authentication', () => ({
 }));
 vi.mock('expo-file-system/legacy', () => ({
     documentDirectory: 'file:///data/user/0/app/files/',
-    getInfoAsync: async () => ({ exists: true, size: 5 * 1024 * 1024 + 123_456 }),
+    // A community's copy is its database file and the write-ahead log beside it (utils/database-file-size.ts, sweep A21):
+    // each its own size, so Database Health's figure is the two together (5 MB + 123,456 bytes, and 1 MB: 6.12 MB).
+    getInfoAsync: async (uri: string) => ({ exists: true, size: uri.endsWith('-wal') ? 1024 * 1024 : 5 * 1024 * 1024 + 123_456 }),
     readDirectoryAsync: async () => [],
     deleteAsync: async () => {},
 }));
@@ -625,7 +627,7 @@ describe('Settings in the pseudo-locale: every word on it came through t() (word
         await settle();
         expect(host.textContent).toContain(pseudoLocalise('Cached Members'));
         expect(host.textContent).toContain(pseudoLocalise('⚠️ Node has {n}').replace('{n}', '14'));
-        expect(host.textContent).toContain(pseudoLocalise('{size} MB').replace('{size}', '5.12'));
+        expect(host.textContent).toContain(pseudoLocalise('{size} MB').replace('{size}', '6.12'));
         expect(bypassing(), 'diagnostics').toEqual([]);
     });
 

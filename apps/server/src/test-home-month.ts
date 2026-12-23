@@ -2,7 +2,7 @@
  * Home's "This month" on Your Beans and on Your enterprise (W6 of the 23 Dec 2026 bug + UX sweep): a trade is a deal finished
  * this month, never a line of the ledger, and Beans held in trust that came back this month are neither in nor out.
  *
- * On test.beanpool.org a member's Home said "This month: 2 trades · +2 in · −2 out" for one hold and its refund, while their
+ * On the walk's community a member's Home said "This month: 2 trades · +2 in · −2 out" for one hold and its refund, while their
  * profile said 0 trades and Commons asked them to complete a trade first. One table walks every shape a month's lines take,
  * on both cards, over REAL HTTPS through the real signature middleware: each row its own members, so no row moves another's
  * figures.

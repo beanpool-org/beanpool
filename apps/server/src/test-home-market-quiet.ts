@@ -1,5 +1,5 @@
 /**
- * New in the Market on a quiet community (W1 of the 23 Dec 2026 bug + UX sweep): on test.beanpool.org a newcomer's Home had no
+ * New in the Market on a quiet community (W1 of the 23 Dec 2026 bug + UX sweep): on the walk's community a newcomer's Home had no
  * Market card though the Market held 35 listings, because none was listed in the last fortnight. The card is drawn while a
  * listing exists (DESIGN-home-default-fable.md §2.2, core's HOME_DEFAULT_LIST: "photos of real offers: the reason they came").
  * One table: nothing listed (no card), a quiet fortnight (the newest there are), one new listing (the new one alone, as before).

@@ -412,7 +412,7 @@ describe('the Ledger in the pseudo-locale: every word on it came through t() (wo
         expect(bypassing(), 'refused').toEqual([]);
         await type(byPlaceholder('Amount'), '5');
         await click(row('Confirm Transfer'), 'Confirm Transfer');
-        expect(text()).toContain(xx('✓ Sent!'));
+        expect(text()).toContain(xx('✓ Sent {amount} Beans to {name}').replace('{amount}', '5').replace('{name}', 'Mia'));
         expect(bypassing(), 'sent').toEqual([]);
     });
 
@@ -740,7 +740,7 @@ describe('Send Beans reads the amount in the member\'s language (#2202)', () => 
         expect(receives).toContain('12,50');
         // Whole hundredths: 12.5 Beans is 1250, never a float.
         expect(sent).toEqual([[me.identity.publicKey, 'mia-key', 1250, '']]);
-        expect(text()).toContain(said('fr', '✓ Sent!'));
+        expect(text()).toContain(said('fr', '✓ Sent {amount} Beans to {name}').replace('{amount}', formatHundredths(1250, 'fr')).replace('{name}', 'Mia'));
     });
 
     it('fr "12.5" is 12.5 too, shown the French way', async () => {
@@ -753,7 +753,7 @@ describe('Send Beans reads the amount in the member\'s language (#2202)', () => 
         const { sent, receives } = await sendIn('en', '12.5');
         expect(receives).toContain('12.50');
         expect(sent).toEqual([[me.identity.publicKey, 'mia-key', 1250, '']]);
-        expect(text()).toContain('✓ Sent!');
+        expect(text()).toContain('✓ Sent 12.50 Beans to Mia');
     });
 
     it('fr "1.000" could be a thousand or one: no confirmation line, nothing sent, and words that say why', async () => {
@@ -784,7 +784,7 @@ describe('Send Beans reads the amount in the member\'s language (#2202)', () => 
             await sendIn('en', '5', false);
             vi.useFakeTimers({ toFake: ['setTimeout', 'clearTimeout'] });
             await click(Array.from(host.querySelectorAll('button')).find((b) => b.textContent === 'Confirm Transfer'), 'Confirm Transfer');
-            expect(text()).toContain('✓ Sent!');
+            expect(text()).toContain('✓ Sent 5 Beans to Mia');
             expect(vi.getTimerCount()).toBe(1);
 
             act(() => { root.unmount(); });
@@ -803,14 +803,14 @@ describe('Send Beans reads the amount in the member\'s language (#2202)', () => 
             await sendIn('en', '5', false);
             vi.useFakeTimers({ toFake: ['setTimeout', 'clearTimeout'] });
             await click(Array.from(host.querySelectorAll('button')).find((b) => b.textContent === 'Confirm Transfer'), 'Confirm Transfer');
-            expect(text()).toContain('✓ Sent!');
+            expect(text()).toContain('✓ Sent 5 Beans to Mia');
             expect(vi.getTimerCount()).toBe(1);
 
             await click(Array.from(host.querySelectorAll('button')).find((b) => (b.textContent ?? '').includes('Select recipient...')), 'Select recipient');
             await click(Array.from(host.querySelectorAll('button')).find((b) => (b.textContent ?? '').startsWith('Mia')), 'Mia');
             await type(byLabel('Amount to send'), '3');
             await click(Array.from(host.querySelectorAll('button')).find((b) => b.textContent === 'Confirm Transfer'), 'Confirm Transfer');
-            expect(text()).toContain('✓ Sent!');
+            expect(text()).toContain('✓ Sent 3 Beans to Mia');
             expect(vi.getTimerCount()).toBe(1);
         } finally {
             vi.useRealTimers();
@@ -823,7 +823,7 @@ describe('Send Beans reads the amount in the member\'s language (#2202)', () => 
             await sendIn('en', '5', false);
             vi.useFakeTimers({ toFake: ['setTimeout', 'clearTimeout'] });
             await click(Array.from(host.querySelectorAll('button')).find((b) => b.textContent === 'Confirm Transfer'), 'Confirm Transfer');
-            expect(text()).toContain('✓ Sent!');
+            expect(text()).toContain('✓ Sent 5 Beans to Mia');
             expect(vi.getTimerCount()).toBe(1);
 
             await click(Array.from(host.querySelectorAll('button')).find((b) => (b.textContent ?? '').includes('Select recipient...')), 'Select recipient');
@@ -847,7 +847,7 @@ describe('Send Beans reads the amount in the member\'s language (#2202)', () => 
 
             await act(async () => { resolveSend?.(); });
             await settle(4);
-            expect(text()).toContain('✓ Sent!');
+            expect(text()).toContain('✓ Sent 3 Beans to Mia');
             expect(vi.getTimerCount()).toBe(1);
         } finally {
             vi.useRealTimers();
@@ -859,7 +859,7 @@ describe('Send Beans reads the amount in the member\'s language (#2202)', () => 
             await sendIn('en', '5', false);
             vi.useFakeTimers({ toFake: ['setTimeout', 'clearTimeout'] });
             await click(Array.from(host.querySelectorAll('button')).find((b) => b.textContent === 'Confirm Transfer'), 'Confirm Transfer');
-            expect(text()).toContain('✓ Sent!');
+            expect(text()).toContain('✓ Sent 5 Beans to Mia');
             expect(vi.getTimerCount()).toBe(1);
 
             await click(Array.from(host.querySelectorAll('button')).find((b) => b.textContent === 'Cancel'), 'Cancel');

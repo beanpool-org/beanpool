@@ -2,7 +2,7 @@
  * Settings → Notification Preferences: "When a neighbour asks for something I'm into" (cold start N3,
  * scratch/fable-design/DESIGN-cold-start-trades-fable.md §2.1): on until the member turns it off, saved as `notify_asked`,
  * and shown only where the community says `askedPush` (core askedPushOn). A community from before it refuses the key, so
- * the web, which saves every switch at once, never sends it there.
+ * the web never draws the switch there, and each switch saves its own key alone (sweep B1), so another never sends it.
  */
 import { render, screen, fireEvent, waitFor } from '@testing-library/react';
 import { describe, it, expect, vi, beforeEach } from 'vitest';
@@ -44,14 +44,14 @@ beforeEach(() => {
 });
 
 describe("Settings → Notifications → When a neighbour asks for something I'm into (cold start N3)", () => {
-    it('where the community says askedPush: the switch and its line, on by default; a tap saves notify_asked off with the rest', async () => {
+    it('where the community says askedPush: the switch and its line, on by default; a tap saves notify_asked off, alone', async () => {
         await openNotifications(true);
         expect(screen.getByTestId('settings-notify-asked')).toBeInTheDocument();
         expect(screen.getByText("At most once a day, and only for what you've starred")).toBeInTheDocument();
         const toggle = screen.getByLabelText(SWITCH);
         expect(toggle).toHaveAttribute('aria-checked', 'true');
         fireEvent.click(toggle);
-        await waitFor(() => expect(api.updateNotificationPreferences).toHaveBeenCalledWith('me-pk', expect.objectContaining({ notify_asked: false })));
+        await waitFor(() => expect(api.updateNotificationPreferences).toHaveBeenCalledWith('me-pk', { notify_asked: false }));
         expect(screen.getByLabelText(SWITCH)).toHaveAttribute('aria-checked', 'false');
     });
 

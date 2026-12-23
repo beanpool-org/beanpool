@@ -58,22 +58,29 @@ export function ProfileSetup({ identity, onDone, onIdentityUpdated }: Props) {
 
     async function readProfile() {
         setReadState('loading');
+        let p: Awaited<ReturnType<typeof getMemberProfile>> | null = null;
         try {
-            const p = await getMemberProfile(identity.publicKey, identity.publicKey);
-            // The node answers every member's own profile (a new member's too, with nothing filled in): no profile is no read.
-            if (!p) throw new Error('no profile');
-            // Only once this community has said what it holds: an answer that never came offers nothing.
-            setPhotoOffer(lastPhotoToOffer(nodeAddress(), p.avatar ?? null));
-            avatarReadRef.current = p.avatar ?? null;
-            setAvatar(p.avatar ?? null);
-            // Open at the first missing step so someone who only needs a
-            // photo isn't walked back through their name.
-            const nameOk = (identity.callsign?.trim().length ?? 0) >= 2;
-            if (nameOk && !resolveAvatarUrl(p.avatar)) setStep('avatar');
-            setReadState('read');
-        } catch {
+            p = await getMemberProfile(identity.publicKey, identity.publicKey);
+        } catch { /* no read: said below */ }
+        // The node answers every member's own profile (a new member's too, with nothing filled in): no profile is no read.
+        if (!p) {
             setReadState('failed');
+            return;
         }
+        // Only once this community has said what it holds: an answer that never came offers nothing. The offer is a
+        // nicety, so a slip in it never counts as the read failing.
+        try {
+            setPhotoOffer(lastPhotoToOffer(nodeAddress(), p.avatar ?? null));
+        } catch {
+            setPhotoOffer(null);
+        }
+        avatarReadRef.current = p.avatar ?? null;
+        setAvatar(p.avatar ?? null);
+        // Open at the first missing step so someone who only needs a
+        // photo isn't walked back through their name.
+        const nameOk = (identity.callsign?.trim().length ?? 0) >= 2;
+        if (nameOk && !resolveAvatarUrl(p.avatar)) setStep('avatar');
+        setReadState('read');
     }
 
     useEffect(() => {

@@ -84,8 +84,13 @@ describe('the Commons page in the pseudo-locale', () => {
         await showIn('xx');
         render(<ProjectsPage identity={ME} />);
         expect(await screen.findByText(xx('Nothing of yours yet. Start something with +, or find one below.'))).toBeInTheDocument();
-        expect(await screen.findByText(xx('No groups found'))).toBeInTheDocument();
+        // Under All, ONE empty card speaks for groups and enterprises (P42, 23 Dec sweep B4; this test drew both before).
         expect(await screen.findByText(xx('No others yet'))).toBeInTheDocument();
+        expect(screen.queryByText(xx('No groups found'))).toBeNull();
+        expect(bypassing()).toEqual([]);
+        // The chat groups' own card, on their chip.
+        fireEvent.click(within(screen.getByTestId('group-filter-chips')).getByRole('button', { name: xx('👥 Chat groups') }));
+        expect(await screen.findByText(xx('No groups found'))).toBeInTheDocument();
         expect(screen.getByText(xx('Start a working group, guild, or team to coordinate discussions.'))).toBeInTheDocument();
         expect(bypassing()).toEqual([]);
     });

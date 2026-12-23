@@ -776,7 +776,6 @@
   "Failed to delete": "删除失败",
   "Failed to delete post as convenor": "作为召集人删除帖子失败",
   "Failed to edit message": "编辑消息失败",
-  "Failed to fetch community enterprises": "未能获取社区企业列表",
   "Failed to finalise wind-up": "完成清算失败",
   "Failed to generate identity. Please try again.": "生成身份失败。请重试。",
   "Failed to generate offline ticket": "未能生成离线凭证",

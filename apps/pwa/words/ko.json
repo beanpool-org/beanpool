@@ -776,7 +776,6 @@
   "Failed to delete": "삭제하지 못했어요",
   "Failed to delete post as convenor": "소집자 권한으로 게시물을 삭제하지 못했어요",
   "Failed to edit message": "메시지를 수정하지 못했어요",
-  "Failed to fetch community enterprises": "커뮤니티 기업 목록을 가져오지 못했어요",
   "Failed to finalise wind-up": "정리 절차 완료 실패",
   "Failed to generate identity. Please try again.": "계정을 만들지 못했어요. 다시 시도해 주세요.",
   "Failed to generate offline ticket": "오프라인 티켓을 생성하지 못했어요",

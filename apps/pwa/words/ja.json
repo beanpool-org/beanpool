@@ -776,7 +776,6 @@
   "Failed to delete": "削除に失敗しました",
   "Failed to delete post as convenor": "世話役として投稿を削除できませんでした",
   "Failed to edit message": "メッセージを編集できませんでした",
-  "Failed to fetch community enterprises": "コミュニティ事業体の取得に失敗しました",
   "Failed to finalise wind-up": "解散手続きの完了に失敗しました",
   "Failed to generate identity. Please try again.": "IDを作成できませんでした。もう一度お試しください。",
   "Failed to generate offline ticket": "オフラインチケットの生成に失敗しました",

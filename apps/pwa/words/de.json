@@ -786,7 +786,6 @@
   "Failed to delete": "Löschen fehlgeschlagen",
   "Failed to delete post as convenor": "Löschen als Koordinator fehlgeschlagen",
   "Failed to edit message": "Nachricht konnte nicht bearbeitet werden",
-  "Failed to fetch community enterprises": "Community-Betriebe konnten nicht geladen werden",
   "Failed to finalise wind-up": "Abwicklung konnte nicht abgeschlossen werden",
   "Failed to generate identity. Please try again.": "Identität konnte nicht erstellt werden. Bitte versuche es erneut.",
   "Failed to generate offline ticket": "Offline-Ticket konnte nicht erzeugt werden",

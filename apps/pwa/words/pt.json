@@ -4235,7 +4235,7 @@
   "{admin}, an admin, paused {name}.": "{admin}, um administrador, pausou {name}.",
   "{admin}, an owner, paused {name} on {date}.": "{admin}, um proprietário, pausou {name} em {date}.",
   "{admin}, an owner, paused {name}.": "{admin}, um proprietário, pausou {name}.",
-  "{amount} Beans|{amount} Beans": {
+  "{amount} Bean|{amount} Beans": {
     "one": "{amount} feijão",
     "other": "{amount} feijões"
   },

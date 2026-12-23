@@ -5338,7 +5338,7 @@
   },
   "Near {name}": "{name}-ന് സമീപം",
   "Near the place you typed": "നിങ്ങൾ ടൈപ്പ് ചെയ്ത സ്ഥലത്തിന് സമീപം",
-  "{amount} Beans|{amount} Beans": {
+  "{amount} Bean|{amount} Beans": {
     "one": "{amount} പയർ",
     "other": "{amount} പയർ"
   },

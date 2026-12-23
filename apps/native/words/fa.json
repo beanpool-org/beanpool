@@ -5353,7 +5353,7 @@
   },
   "Near {name}": "نزدیک {name}",
   "Near the place you typed": "نزدیک مکانی که نوشتید",
-  "{amount} Beans|{amount} Beans": {
+  "{amount} Bean|{amount} Beans": {
     "one": "{amount} لوبیا",
     "other": "{amount} لوبیا"
   },

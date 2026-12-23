@@ -5353,7 +5353,7 @@
   },
   "Near {name}": "{name} के पास",
   "Near the place you typed": "आपके द्वारा लिखे गए स्थान के पास",
-  "{amount} Beans|{amount} Beans": {
+  "{amount} Bean|{amount} Beans": {
     "one": "{amount} फली",
     "other": "{amount} फलियाँ"
   },

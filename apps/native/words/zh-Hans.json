@@ -4943,7 +4943,7 @@
   "Please keep your message to {n} character.|Please keep your message to {n} characters.": {
     "other": "请将你的留言控制在 {n} 个字符以内。"
   },
-  "{amount} Beans|{amount} Beans": {
+  "{amount} Bean|{amount} Beans": {
     "other": "{amount} 颗豆子"
   },
   "Pay {amount} to the Commons? This won’t come off your debt: it has no pay-back code. To pay your debt, pay with your code (Pay the Commons fills it in), or ask an admin to count this payment toward it afterwards. Until an admin counts it, your debt is still being worked off: the next time you receive Beans, what is left on it is taken from what you hold above 0. This can’t be undone.": "向公共资金池支付 {amount}？这笔款项不会从你的债务中扣除：因为它没有偿还代码。要偿还债务，请使用你的代码支付（“向公共资金池付款”会自动填入代码），或者在此后请管理员将该笔付款计入债务。在管理员计入之前，你的债务仍在按原方式偿还：下次你收到豆子时，债务剩余部分将从你持有超过 0 的部分中扣除。此操作无法撤销。",

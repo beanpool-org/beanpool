@@ -159,6 +159,9 @@ describe('a payment for a debt comes off it at once (the node’s countDebtPayme
         expect(REPAYMENT_WORDS.paid(30000, 'tx-1', true, { left_c: 30000, leftAfter_c: 0, settled: true })).toBe('Paid 300 Beans to the Commons. Your debt is paid off and settled.');
         expect(REPAYMENT_WORDS.paid(15000, 'tx-1', true)).toBe('Paid 150 Beans to the Commons. Reference: tx-1');
         expect(REPAYMENT_WORDS.paid(4925, 'tx-1', true, { leftAfter_c: 1 })).toBe('Paid 49.25 Beans to the Commons. That came off your debt: 0.01 Beans left.');
+        // Exactly one Bean is "1 Bean", as the phone's repayment words and core debtBeans write it (sweep A9): never "1 Beans".
+        expect(REPAYMENT_WORDS.paid(100, 'tx-1', true, { leftAfter_c: 100 })).toBe('Paid 1 Bean to the Commons. That came off your debt: 1 Bean left.');
+        expect(REPAYMENT_WORDS.linkLeft(100)).toBe('What was left when the admin shared this: 1 Bean.');
         expect(REPAYMENT_WORDS.payConfirm(15000, true, 30000)).toBe('Pay 150 Beans to the Commons for your debt? 300 Beans was what was left when the admin shared this. '
             + 'It comes off your debt at once. If less is left now, your server refuses it and says how much, and nothing is paid. This can’t be undone.');
         expect(REPAYMENT_WORDS.linkLeft(30000)).toBe('What was left when the admin shared this: 300 Beans.');

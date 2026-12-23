@@ -4734,7 +4734,7 @@
   },
   "Near {name}": "{name}の近く",
   "Near the place you typed": "入力した場所の近く",
-  "{amount} Beans|{amount} Beans": {
+  "{amount} Bean|{amount} Beans": {
     "other": "{amount}豆"
   },
   "Pay the Commons": "コモンズに支払う",

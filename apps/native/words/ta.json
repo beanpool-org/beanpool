@@ -5352,7 +5352,7 @@
   },
   "Near {name}": "{name} அருகில்",
   "Near the place you typed": "நீங்கள் தட்டச்சு செய்த இடத்தின் அருகில்",
-  "{amount} Beans|{amount} Beans": {
+  "{amount} Bean|{amount} Beans": {
     "one": "{amount} பயறு",
     "other": "{amount} பயறுகள்"
   },

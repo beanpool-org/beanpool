@@ -4098,7 +4098,7 @@
   "{admin}, an admin, paused {name}.": "管理者の{admin}さんが{name}さんを一時停止しました。",
   "{admin}, an owner, paused {name} on {date}.": "オーナーの{admin}さんが{date}に{name}さんを一時停止しました。",
   "{admin}, an owner, paused {name}.": "オーナーの{admin}さんが{name}さんを一時停止しました。",
-  "{amount} Beans|{amount} Beans": {
+  "{amount} Bean|{amount} Beans": {
     "other": "{amount}豆"
   },
   "{amount} · completed": "{amount} · 完了",

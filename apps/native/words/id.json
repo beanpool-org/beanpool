@@ -5150,7 +5150,7 @@
   },
   "Near {name}": "Dekat {name}",
   "Near the place you typed": "Dekat tempat yang kamu ketik",
-  "{amount} Beans|{amount} Beans": {
+  "{amount} Bean|{amount} Beans": {
     "other": "{amount} kacang"
   },
   "Pay the Commons": "Bayar ke Sarana Bersama",

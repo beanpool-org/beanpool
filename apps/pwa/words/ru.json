@@ -4509,7 +4509,7 @@
   "{admin}, an admin, paused {name}.": "{admin}, администратор, приостановил {name}.",
   "{admin}, an owner, paused {name} on {date}.": "{admin}, владелец, приостановил {name} {date}.",
   "{admin}, an owner, paused {name}.": "{admin}, владелец, приостановил {name}.",
-  "{amount} Beans|{amount} Beans": {
+  "{amount} Bean|{amount} Beans": {
     "one": "{amount} боб",
     "few": "{amount} боба",
     "many": "{amount} бобов",

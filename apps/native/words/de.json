@@ -5352,7 +5352,7 @@
   },
   "Near {name}": "In der Nähe von {name}",
   "Near the place you typed": "In der Nähe des eingegebenen Ortes",
-  "{amount} Beans|{amount} Beans": {
+  "{amount} Bean|{amount} Beans": {
     "one": "{amount} Bohne",
     "other": "{amount} Bohnen"
   },

@@ -5339,7 +5339,7 @@
   },
   "Near {name}": "Perto de {name}",
   "Near the place you typed": "Perto do local que você digitou",
-  "{amount} Beans|{amount} Beans": {
+  "{amount} Bean|{amount} Beans": {
     "one": "{amount} feijão",
     "other": "{amount} feijões"
   },

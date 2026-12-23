@@ -5338,7 +5338,7 @@
   },
   "Near {name}": "{name}-এর কাছে",
   "Near the place you typed": "আপনার লেখা জায়গার কাছে",
-  "{amount} Beans|{amount} Beans": {
+  "{amount} Bean|{amount} Beans": {
     "one": "{amount} শিম",
     "other": "{amount} শিম"
   },

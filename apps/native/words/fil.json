@@ -5339,7 +5339,7 @@
   },
   "Near {name}": "Malapit sa {name}",
   "Near the place you typed": "Malapit sa lugar na iyong itina-type",
-  "{amount} Beans|{amount} Beans": {
+  "{amount} Bean|{amount} Beans": {
     "one": "{amount} Munggo",
     "other": "{amount} Munggo"
   },

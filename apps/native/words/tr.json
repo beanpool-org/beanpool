@@ -5352,7 +5352,7 @@
   },
   "Near {name}": "{name} yakınında",
   "Near the place you typed": "Yazdığınız yerin yakınında",
-  "{amount} Beans|{amount} Beans": {
+  "{amount} Bean|{amount} Beans": {
     "one": "{amount} Fasulye",
     "other": "{amount} Fasulye"
   },

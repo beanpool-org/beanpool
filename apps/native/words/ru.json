@@ -5739,7 +5739,7 @@
   },
   "Near {name}": "Рядом с {name}",
   "Near the place you typed": "Рядом с указанным местом",
-  "{amount} Beans|{amount} Beans": {
+  "{amount} Bean|{amount} Beans": {
     "one": "{amount} боб",
     "few": "{amount} боба",
     "many": "{amount} бобов",

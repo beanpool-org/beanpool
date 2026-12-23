@@ -5139,7 +5139,7 @@
   },
   "Near {name}": "{name} 근처",
   "Near the place you typed": "입력한 장소 근처",
-  "{amount} Beans|{amount} Beans": {
+  "{amount} Bean|{amount} Beans": {
     "other": "{amount} 콩"
   },
   "Pay the Commons": "공유 공간에 지급",

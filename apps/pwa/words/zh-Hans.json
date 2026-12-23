@@ -4098,7 +4098,7 @@
   "{admin}, an admin, paused {name}.": "管理员 {admin} 暂停了 {name}。",
   "{admin}, an owner, paused {name} on {date}.": "所有者 {admin} 在 {date} 暂停了 {name}。",
   "{admin}, an owner, paused {name}.": "所有者 {admin} 暂停了 {name}。",
-  "{amount} Beans|{amount} Beans": {
+  "{amount} Bean|{amount} Beans": {
     "other": "{amount} 颗豆子"
   },
   "{amount} · completed": "{amount} · 已完成",

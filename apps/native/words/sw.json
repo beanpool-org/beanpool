@@ -5338,7 +5338,7 @@
   },
   "Near {name}": "Karibu na {name}",
   "Near the place you typed": "Karibu na eneo uliloandika",
-  "{amount} Beans|{amount} Beans": {
+  "{amount} Bean|{amount} Beans": {
     "one": "Maharagwe {amount}",
     "other": "Maharagwe {amount}"
   },

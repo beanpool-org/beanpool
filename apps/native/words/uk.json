@@ -5738,7 +5738,7 @@
   },
   "Near {name}": "Поблизу {name}",
   "Near the place you typed": "Поблизу вказаного місця",
-  "{amount} Beans|{amount} Beans": {
+  "{amount} Bean|{amount} Beans": {
     "one": "{amount} біб",
     "few": "{amount} боби",
     "many": "{amount} бобів",

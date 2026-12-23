@@ -6139,7 +6139,7 @@
   },
   "Near {name}": "بالقرب من {name}",
   "Near the place you typed": "بالقرب من المكان الذي كتبته",
-  "{amount} Beans|{amount} Beans": {
+  "{amount} Bean|{amount} Beans": {
     "zero": "{amount} فاصوليا",
     "one": "{amount} فاصوليا",
     "two": "{amount} فاصوليا",

@@ -5139,7 +5139,7 @@
   },
   "Near {name}": "在 {name} 附近",
   "Near the place you typed": "在你輸入的地點附近",
-  "{amount} Beans|{amount} Beans": {
+  "{amount} Bean|{amount} Beans": {
     "other": "{amount} 顆豆子"
   },
   "Pay the Commons": "向公共資金池付款",

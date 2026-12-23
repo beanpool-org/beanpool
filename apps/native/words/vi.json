@@ -5138,7 +5138,7 @@
   },
   "Near {name}": "Gần {name}",
   "Near the place you typed": "Gần địa điểm bạn đã nhập",
-  "{amount} Beans|{amount} Beans": {
+  "{amount} Bean|{amount} Beans": {
     "other": "{amount} đậu"
   },
   "Pay the Commons": "Trả cho Commons",

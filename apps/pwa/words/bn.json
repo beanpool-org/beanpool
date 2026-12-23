@@ -4235,7 +4235,7 @@
   "{admin}, an admin, paused {name}.": "{admin}, একজন অ্যাডমিন, {name}-কে বিরতিতে রেখেছেন।",
   "{admin}, an owner, paused {name} on {date}.": "{admin}, একজন মালিক, {date}-এ {name}-কে বিরতিতে রেখেছেন।",
   "{admin}, an owner, paused {name}.": "{admin}, একজন মালিক, {name}-কে বিরতিতে রেখেছেন।",
-  "{amount} Beans|{amount} Beans": {
+  "{amount} Bean|{amount} Beans": {
     "one": "{amount} শিম",
     "other": "{amount} শিম"
   },

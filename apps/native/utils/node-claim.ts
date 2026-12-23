@@ -283,8 +283,9 @@ export function claimOutcomeMessage(outcome: ClaimOutcome, communityName: string
         case 'wrong-server':
             return 'Your phone reached a different server than this address names. Check the address.';
         case 'braked':
+            // "1 second", never "1 seconds" (sweep A9): components/key-lines.ts words it again, word for word.
             return outcome.retryAfter
-                ? `Too many tries from this network. Wait ${outcome.retryAfter} seconds and try again.`
+                ? `Too many tries from this network. Wait ${outcome.retryAfter} ${outcome.retryAfter === 1 ? 'second' : 'seconds'} and try again.`
                 : 'Too many tries from this network. Wait a little and try again.';
         case 'check-again':
             return `We couldn't confirm the claim yet. It may have worked. Check again in a minute, or from another network (Wi-Fi or mobile data).`;

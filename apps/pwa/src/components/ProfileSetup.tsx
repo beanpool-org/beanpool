@@ -2,11 +2,13 @@
  * ProfileSetup — the re-runnable Name → Avatar → "how BeanPool works" wizard for
  * the EXISTING identity. Reached from Settings ("Re-run Setup") and from the
  * "finish your profile" gates on listing/accepting. Name + avatar are mandatory;
- * bio/contact/visibility (edited on the full Profile screen) are preserved here
- * so saving the avatar never wipes them.
+ * bio/contact/visibility (edited on the full Profile screen) are never sent from here,
+ * and the photo only when the member chose another (core profileChangesToSend), so
+ * nothing the wizard did not read is saved back. A read that failed says so with
+ * Try again, and the wizard waits for it (sweep B1, S1).
  */
 import { useState, useEffect, useRef } from 'react';
-import { AVATAR_PICTURE, notANameLine, postRulesFor, t } from '@beanpool/core';
+import { AVATAR_PICTURE, notANameLine, postRulesFor, profileChangesToSend, t, type ReadState } from '@beanpool/core';
 import { updateMemberProfile, getMemberProfile, registerMember, nodeAddress } from '../lib/api';
 import { updateCallsign, type BeanPoolIdentity } from '../lib/identity';
 import { adoptNodeName, nodeNameFor } from '../lib/member-name';
@@ -26,8 +28,6 @@ interface Props {
     onIdentityUpdated?: (identity: BeanPoolIdentity) => void;
 }
 
-type Contact = { value: string; visibility: 'hidden' | 'trade_partners' | 'community' | 'friends' } | null;
-
 export function ProfileSetup({ identity, onDone, onIdentityUpdated }: Props) {
     const [step, setStep] = useState<Step>('name');
     const [callsign, setCallsign] = useState(identity.callsign ?? '');
@@ -35,10 +35,9 @@ export function ProfileSetup({ identity, onDone, onIdentityUpdated }: Props) {
     // The photo the member used last, in another community, offered while this one holds none for them (Profile S3,
     // lib/last-photo.ts). A tickbox that starts OFF: ticking it makes it the pick, and only then is it shown as the photo or sent (left off, the offer row shows it small).
     const [photoOffer, setPhotoOffer] = useState<{ avatar: string; from: string | null } | null>(null);
-    // Preserved so saving the avatar doesn't blank an existing bio/contact.
-    const [bio, setBio] = useState('');
-    const [contact, setContact] = useState<Contact>(null);
-    const [loading, setLoading] = useState(true);
+    // Whether the community has answered with this profile, and the photo it holds: Done sends the photo only when it differs.
+    const [readState, setReadState] = useState<ReadState>('loading');
+    const avatarReadRef = useRef<string | null>(null);
     const [saving, setSaving] = useState(false);
     const [error, setError] = useState<string | null>(null);
     const fileInputRef = useRef<HTMLInputElement>(null);
@@ -57,25 +56,28 @@ export function ProfileSetup({ identity, onDone, onIdentityUpdated }: Props) {
         return () => { cancelled = true; };
     }, []);
 
-    useEffect(() => {
-        (async () => {
-            try {
-                const p = await getMemberProfile(identity.publicKey, identity.publicKey);
-                // Only once this community has said what it holds: an answer that never came offers nothing.
-                setPhotoOffer(lastPhotoToOffer(nodeAddress(), p?.avatar ?? null));
-                if (!p) return;
+    async function readProfile() {
+        setReadState('loading');
+        try {
+            const p = await getMemberProfile(identity.publicKey, identity.publicKey);
+            // The node answers every member's own profile (a new member's too, with nothing filled in): no profile is no read.
+            if (!p) throw new Error('no profile');
+            // Only once this community has said what it holds: an answer that never came offers nothing.
+            setPhotoOffer(lastPhotoToOffer(nodeAddress(), p.avatar ?? null));
+            avatarReadRef.current = p.avatar ?? null;
+            setAvatar(p.avatar ?? null);
+            // Open at the first missing step so someone who only needs a
+            // photo isn't walked back through their name.
+            const nameOk = (identity.callsign?.trim().length ?? 0) >= 2;
+            if (nameOk && !resolveAvatarUrl(p.avatar)) setStep('avatar');
+            setReadState('read');
+        } catch {
+            setReadState('failed');
+        }
+    }
 
-                setAvatar(p.avatar);
-                setBio(p.bio || '');
-                if (p.contact) setContact(p.contact);
-                // Open at the first missing step so someone who only needs a
-                // photo isn't walked back through their name.
-                const nameOk = (identity.callsign?.trim().length ?? 0) >= 2;
-                if (nameOk && !resolveAvatarUrl(p.avatar)) setStep('avatar');
-            } catch { /* first time / offline — start at name */ } finally {
-                setLoading(false);
-            }
-        })();
+    useEffect(() => {
+        void readProfile();
         // eslint-disable-next-line
     }, []);
 
@@ -122,10 +124,17 @@ export function ProfileSetup({ identity, onDone, onIdentityUpdated }: Props) {
         if (!nameOk) return;
         // Not reached from the photo step while it waits (photoWaits); from a later step, back there, where the step says why.
         if (photoWaits) { setError(null); setStep('avatar'); return; }
+        // The photo only when the member chose another than the one read; never the bio or the contact, which this wizard
+        // neither shows nor edits. Nothing read, nothing sent (the wizard waits on Try again then).
+        const changes = profileChangesToSend(readState === 'read' ? { avatar: avatarReadRef.current } : null, { avatar });
+        if (!changes) return;
         setSaving(true);
         setError(null);
         try {
-            await updateMemberProfile(identity.publicKey, { avatar, bio, contact });
+            if (changes.avatar !== undefined) {
+                await updateMemberProfile(identity.publicKey, changes);
+                avatarReadRef.current = changes.avatar ?? null;
+            }
             await syncCallsign(callsign.trim());
             onDone();
         } catch (err: any) {
@@ -135,10 +144,32 @@ export function ProfileSetup({ identity, onDone, onIdentityUpdated }: Props) {
         }
     }
 
-    if (loading) {
+    if (readState === 'loading') {
         return (
             <div className="min-h-full bg-white dark:bg-nature-900 p-8 text-center text-nature-500 dark:text-nature-300 font-medium animate-pulse">
                 {t('Loading profile...')}
+            </div>
+        );
+    }
+
+    // Not read: said, with Try again and Cancel. The steps wait, or a Done would send a photo over one the community holds.
+    if (readState === 'failed') {
+        return (
+            <div className="min-h-full bg-white dark:bg-nature-900 p-6">
+                <div className="max-w-[480px] mx-auto">
+                    <p role="alert" data-testid="profile-read-failed" className="m-0 mb-4 text-sm font-semibold text-bp-ink-danger break-words">
+                        {t("Couldn't load your profile. Check your connection and try again.")}
+                    </p>
+                    <button
+                        onClick={() => { void readProfile(); }}
+                        className="w-full min-h-[44px] py-3.5 rounded-xl font-bold text-[15px] transition-all shadow-md bg-nature-900 dark:bg-white text-white dark:text-nature-900 hover:opacity-90 cursor-pointer border-none"
+                    >
+                        {t('Try again')}
+                    </button>
+                    <button onClick={onDone} className="w-full min-h-[44px] mt-3 py-2 bg-transparent border-none text-nature-500 hover:text-nature-700 dark:text-nature-400 dark:hover:text-nature-300 text-sm font-semibold cursor-pointer">
+                        {t('Cancel')}
+                    </button>
+                </div>
             </div>
         );
     }

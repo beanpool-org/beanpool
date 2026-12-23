@@ -3,7 +3,7 @@
  * database diagnostics, notification preferences, and subsystem controls.
  */
 
-import { ASKED_PUSH_WORDS, AREA_STEP_WORDS, addressBreakPoints, addressToOpenOnAComputer, addressToShow, askedPushOn, COMMUNITY_SHAPE_CARD_WORDS, FORUM_PUSH_WORDS, forumNoticesOn, forumPublicOn, LANGS, describeArea, formatNumber, isLang, knockSwitchShown, NEW_EVENT_PUSH_WORDS, newEventPushOn, shapeFeaturesOf, showInviterSwitchWords, t, tn, USE_ON_COMPUTER_WORDS } from '@beanpool/core';
+import { ASKED_PUSH_WORDS, AREA_STEP_WORDS, addressBreakPoints, addressToOpenOnAComputer, addressToShow, askedPushOn, COMMUNITY_SHAPE_CARD_WORDS, FORUM_PUSH_WORDS, forumNoticesOn, forumPublicOn, LANGS, describeArea, formatNumber, isLang, knockSwitchShown, NEW_EVENT_PUSH_WORDS, newEventPushOn, settingSaver, shapeFeaturesOf, showInviterSwitchWords, t, tn, USE_ON_COMPUTER_WORDS, type ReadState } from '@beanpool/core';
 import { copyChatText } from '../lib/copy-chat-text';
 import { CommunityShapeModal } from '../components/CommunityShapeModal';
 import { AreaStep, areaFailureWords } from '../components/AreaStep';
@@ -397,8 +397,12 @@ export function SettingsPage({ identity, onIdentityUpdated, onBack, themePrefere
         ]);
     };
 
-    // Notification Preferences
-    const [notifLoading, setNotifLoading] = useState(false);
+    // Notification Preferences. Only a read the community answered is shown as switches: a read that failed says so with Try
+    // again, never the defaults as if they were the member's (sweep B1, S2).
+    const [notifRead, setNotifRead] = useState<ReadState>('loading');
+    // Each switch and tick saves its own key alone, and goes back with "Not saved" when the save fails (core settingSaver).
+    const saveSetting = useRef(settingSaver()).current;
+    const [notifNotSaved, setNotifNotSaved] = useState<string | null>(null);
     const [notifChat, setNotifChat] = useState(true);
     const [notifMarketplace, setNotifMarketplace] = useState(true);
     const [notifEscrow, setNotifEscrow] = useState(true);
@@ -428,23 +432,36 @@ export function SettingsPage({ identity, onIdentityUpdated, onBack, themePrefere
     const [eventReminders, setEventReminders] = useState<number[]>(DEFAULT_REMINDER_OFFSETS);
 
     const loadNotificationPreferences = async () => {
-        setNotifLoading(true);
+        setNotifRead('loading');
+        setNotifNotSaved(null);
         try {
             const prefs = await getNotificationPreferences(identity.publicKey);
-            if (prefs) {
-                setNotifChat(prefs.notify_chat !== 'false' && prefs.notify_chat !== false);
-                setNotifMarketplace(prefs.notify_marketplace !== 'false' && prefs.notify_marketplace !== false);
-                setNotifEscrow(prefs.notify_escrow !== 'false' && prefs.notify_escrow !== false);
-                setNotifKnocks(prefs.notify_knocks === 'true' || prefs.notify_knocks === true);
-                setNotifAsked(prefs.notify_asked !== 'false' && prefs.notify_asked !== false);
-                setNotifForum(prefs.notify_forum !== 'false' && prefs.notify_forum !== false);
-                setNotifNewEvents(prefs.notify_new_events !== 'false' && prefs.notify_new_events !== false);
-                setEventReminders(parseReminderOffsets(prefs[REMINDER_PREF_KEY]) ?? DEFAULT_REMINDER_OFFSETS);
-            }
+            // The node answers an object, {} for a member who never chose: anything else is no read.
+            if (!prefs || typeof prefs !== 'object') throw new Error('no preferences');
+            setNotifChat(prefs.notify_chat !== 'false' && prefs.notify_chat !== false);
+            setNotifMarketplace(prefs.notify_marketplace !== 'false' && prefs.notify_marketplace !== false);
+            setNotifEscrow(prefs.notify_escrow !== 'false' && prefs.notify_escrow !== false);
+            setNotifKnocks(prefs.notify_knocks === 'true' || prefs.notify_knocks === true);
+            setNotifAsked(prefs.notify_asked !== 'false' && prefs.notify_asked !== false);
+            setNotifForum(prefs.notify_forum !== 'false' && prefs.notify_forum !== false);
+            setNotifNewEvents(prefs.notify_new_events !== 'false' && prefs.notify_new_events !== false);
+            setEventReminders(parseReminderOffsets(prefs[REMINDER_PREF_KEY]) ?? DEFAULT_REMINDER_OFFSETS);
+            setNotifRead('read');
         } catch (e) {
             console.warn('[NotifPrefs] Failed:', e);
-        } finally {
-            setNotifLoading(false);
+            setNotifRead('failed');
+        }
+    };
+
+    /** One setting, saved on the spot by its own key; put back with "Not saved" when the community did not take it. */
+    const saveNotifSetting = async <V,>(key: string, before: V, next: V, show: (value: V) => void) => {
+        setNotifNotSaved(null);
+        const result = await saveSetting({ key, before, next, show, send: (one) => updateNotificationPreferences(identity.publicKey, one as Record<string, boolean | number[]>) });
+        if (!result.saved && 'error' in result) {
+            // The node's own words when it answered and said no; our own when it never answered (no raw "Failed to fetch").
+            const e = result.error as { message?: unknown; status?: unknown; unsaid?: unknown } | null;
+            const nodeSaid = typeof e?.status === 'number' && !e.unsaid && typeof e.message === 'string' && e.message ? e.message : null;
+            setNotifNotSaved(nodeSaid ?? t('Your community could not save that. Try again.'));
         }
     };
 
@@ -452,61 +469,34 @@ export function SettingsPage({ identity, onIdentityUpdated, onBack, themePrefere
      * Tick or untick one reminder. Saved on the spot, like the switches above it: there is no Save button
      * on this screen, and adding one only for this row would be the odd one out.
      */
-    const handleToggleReminder = async (minutes: number) => {
+    const handleToggleReminder = (minutes: number) => {
         const next = normaliseReminderOffsets(
             eventReminders.includes(minutes) ? eventReminders.filter(m => m !== minutes) : [...eventReminders, minutes]
         );
-        setEventReminders(next);
-        try {
-            await updateNotificationPreferences(identity.publicKey, { [REMINDER_PREF_KEY]: next });
-        } catch (e) {
-            console.warn('[NotifPrefs] Save failed:', e);
-        }
+        void saveNotifSetting(REMINDER_PREF_KEY, eventReminders, next, setEventReminders);
     };
 
     /** Off: no reminders for any event, unless one of them is given its own. */
-    const handleRemindersOff = async () => {
-        setEventReminders([]);
-        try {
-            await updateNotificationPreferences(identity.publicKey, { [REMINDER_PREF_KEY]: [] });
-        } catch (e) {
-            console.warn('[NotifPrefs] Save failed:', e);
-        }
+    const handleRemindersOff = () => {
+        void saveNotifSetting<number[]>(REMINDER_PREF_KEY, eventReminders, [], setEventReminders);
     };
 
-    const handleToggleNotif = async (key: 'chat' | 'marketplace' | 'escrow' | 'knocks' | 'asked' | 'forum' | 'newEvents') => {
-        const nextChat = key === 'chat' ? !notifChat : notifChat;
-        const nextMkt = key === 'marketplace' ? !notifMarketplace : notifMarketplace;
-        const nextEscrow = key === 'escrow' ? !notifEscrow : notifEscrow;
-        const nextKnocks = key === 'knocks' ? !notifKnocks : notifKnocks;
-        const nextAsked = key === 'asked' ? !notifAsked : notifAsked;
-        const nextForum = key === 'forum' ? !notifForum : notifForum;
-        const nextNewEvents = key === 'newEvents' ? !notifNewEvents : notifNewEvents;
+    // Each switch's key on the node, its value as shown, and how it is shown. A switch is drawn only where the community
+    // takes its key (askedPushOn, forumNoticesOn, newEventPushOn, knockSwitchShown), so its tap never sends one it refuses.
+    const NOTIF_SWITCHES = {
+        chat: { key: 'notify_chat', on: notifChat, show: setNotifChat },
+        marketplace: { key: 'notify_marketplace', on: notifMarketplace, show: setNotifMarketplace },
+        escrow: { key: 'notify_escrow', on: notifEscrow, show: setNotifEscrow },
+        knocks: { key: 'notify_knocks', on: notifKnocks, show: setNotifKnocks },
+        asked: { key: 'notify_asked', on: notifAsked, show: setNotifAsked },
+        forum: { key: 'notify_forum', on: notifForum, show: setNotifForum },
+        newEvents: { key: 'notify_new_events', on: notifNewEvents, show: setNotifNewEvents },
+    } as const;
 
-        if (key === 'chat') setNotifChat(nextChat);
-        if (key === 'marketplace') setNotifMarketplace(nextMkt);
-        if (key === 'escrow') setNotifEscrow(nextEscrow);
-        if (key === 'knocks') setNotifKnocks(nextKnocks);
-        if (key === 'asked') setNotifAsked(nextAsked);
-        if (key === 'forum') setNotifForum(nextForum);
-        if (key === 'newEvents') setNotifNewEvents(nextNewEvents);
-
-        try {
-            await updateNotificationPreferences(identity.publicKey, {
-                notify_chat: nextChat,
-                notify_marketplace: nextMkt,
-                notify_escrow: nextEscrow,
-                notify_knocks: nextKnocks,
-                // Only to a community that takes it (core askedPushOn): one from before it refuses the whole save.
-                ...(askedPushOn(communityInfo?.features) ? { notify_asked: nextAsked } : {}),
-                // The same for the Forum switch (core forumNoticesOn).
-                ...(forumNoticesOn(communityInfo?.features) ? { notify_forum: nextForum } : {}),
-                // The same for the new-events switch (core newEventPushOn).
-                ...(newEventPushOn(communityInfo?.features) ? { notify_new_events: nextNewEvents } : {}),
-            });
-        } catch (e) {
-            console.warn('[NotifPrefs] Save failed:', e);
-        }
+    /** One switch: its own key alone, never the others as this screen holds them (sweep B1, S2). */
+    const handleToggleNotif = (which: keyof typeof NOTIF_SWITCHES) => {
+        const { key, on, show } = NOTIF_SWITCHES[which];
+        void saveNotifSetting(key, on, !on, show);
     };
 
     // Blocked Members: the list the community keeps for this account (lib/blocklist), read from it when this opens.
@@ -1832,10 +1822,27 @@ export function SettingsPage({ identity, onIdentityUpdated, onBack, themePrefere
                         <p className="m-0 mb-1 text-xs text-nature-600 dark:text-nature-300 leading-relaxed">{t('Control which push notifications wake up your device. Changes are saved automatically.')}</p>
                         <p className="m-0 mb-5 text-xs text-nature-600 dark:text-nature-300 leading-relaxed">{t('Alerts reach your phone from every community you keep. You can turn them off for a community on the BeanPool sheet.')}</p>
 
-                        {notifLoading ? (
+                        {notifRead === 'loading' ? (
                             <div className="py-8 text-center text-sm text-nature-400 animate-pulse">{t('Loading preferences...')}</div>
+                        ) : notifRead === 'failed' ? (
+                            <div className="mb-6">
+                                <p role="alert" data-testid="notif-read-failed" className="m-0 mb-4 text-sm font-semibold text-bp-ink-danger break-words">
+                                    {t("Couldn't load your notification settings. Check your connection and try again.")}
+                                </p>
+                                <button
+                                    onClick={() => { void loadNotificationPreferences(); }}
+                                    className="w-full min-h-[44px] py-3 rounded-xl font-bold text-sm cursor-pointer bg-bp-commit-fill text-bp-commit-on hover:bg-bp-commit-hover border-none"
+                                >
+                                    {t('Try again')}
+                                </button>
+                            </div>
                         ) : (
                             <div className="space-y-4 mb-6">
+                                {notifNotSaved && (
+                                    <p role="alert" data-testid="notif-not-saved" className="m-0 text-sm text-bp-ink-danger break-words">
+                                        <strong className="font-bold">{t('Not saved')}</strong> {notifNotSaved}
+                                    </p>
+                                )}
                                 <WebPushRow identity={identity} />
 
                                 <div className="flex justify-between items-center gap-3 p-4 rounded-xl border border-nature-200 dark:border-nature-800">

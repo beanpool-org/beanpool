@@ -332,7 +332,12 @@ async function main(): Promise<void> {
     try { createDecision({ authorPubkey: proposer().pk, title: 'Forgive', description: 'Forgive a settled one', touches: 'pool', effect: 'forgive_debt', subject: robDebt[0].id }); } catch (e: any) { badSubject = e.message; }
     assert(/open debt/.test(badSubject), `a Decision can't forgive a settled debt (${badSubject})`);
     const totalBefore = nodeTotal();
-    const forgive = createDecision({ authorPubkey: proposer().pk, title: 'Forgive Ky', description: 'Ky had a hard year', touches: 'pool', effect: 'forgive_debt', subject: kyDebt.id });
+    // Figures the proposer sends are not the record's: the node writes the record's own (sweep B18 T6), which every voter's
+    // app words the Decision from.
+    const forgive = createDecision({ authorPubkey: proposer().pk, title: 'Forgive Ky', description: 'Ky had a hard year', touches: 'pool', effect: 'forgive_debt', subject: kyDebt.id,
+        params: { owed_c: 1, repaid_c: 0, note: 'stray' } });
+    assert(JSON.stringify(forgive.params) === JSON.stringify({ owed_c: 15000, repaid_c: 0 }),
+        `the Decision carries the record's figures, whatever the proposer sent (${JSON.stringify(forgive.params)})`);
     const ran = executeDecision(forgive.id);
     const kyAfter = debtsOf(kyEntry)[0];
     assert(ran.success && kyAfter.status === 'forgiven' && kyAfter.settled_how === 'forgiven' && kyAfter.settle_ref === forgive.id && kyAfter.amount === 150,

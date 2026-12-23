@@ -211,6 +211,11 @@ async function main() {
         assert(t1.memos.every(m => !String(m).includes('owner:password')), 'no ledger memo carries "owner:password"');
         assert(t1.lines.length > 0 && t1.lines.every(l => !String(l.ciphertext).includes('owner:password') && !String(l.metadata).includes('owner:password')),
             'the chat line and its metadata carry no "owner:password"');
+        // Sweep B18 (T5): the line's data names nobody when no named admin ruled, so each app says "An admin" in its reader's
+        // language (core deal-chat-lines.ts), never this node's English stand-in; the English copy beside it still says it.
+        assert(t1.lines.every(l => !('resolvedByName' in JSON.parse(l.metadata)) && JSON.parse(l.metadata).resolution === 'split'),
+            `a ruling by no named admin carries its ruling and no name in its data (${t1.lines[0]?.metadata})`);
+        assert(t1.lines.every(l => String(l.ciphertext).startsWith('Dispute arbitrated by a community admin')), 'the English copy beside it is unchanged');
         for (const [name, s] of [['buyer', socks.Buyer], ['seller', socks.Seller]] as const) {
             assert(s.events.some(e => e.type === 'dispute_resolved' && e.resolvedBy === 'a community admin'), `the ${name}'s live ruling says who ruled in words`);
             assert(!s.raw.some(r => r.includes('owner:password')), `the ${name}'s socket never sees "owner:password"`);
@@ -228,6 +233,8 @@ async function main() {
         assert(t2.memos.every(m => !String(m).includes(Warden.pubKeyHex)), "no ledger memo carries the admin's key");
         assert(t2.lines.length > 0 && t2.lines.every(l => !String(l.ciphertext).includes(Warden.pubKeyHex) && !String(l.metadata).includes(Warden.pubKeyHex)),
             "the chat line and its metadata carry no admin key");
+        assert(t2.lines.every(l => JSON.parse(l.metadata).resolvedByName === 'WardenAdmin' && JSON.parse(l.metadata).resolution === 'release_to_seller'),
+            "a key-session ruling's data names the admin's callsign and the ruling, for the apps to word");
         for (const [name, s] of [['buyer', socks.Buyer], ['seller', socks.Seller]] as const) {
             assert(!s.raw.some(r => r.includes(Warden.pubKeyHex)), `the ${name}'s socket never sees the admin's key`);
         }

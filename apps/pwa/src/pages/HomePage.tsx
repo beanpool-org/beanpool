@@ -3625,7 +3625,19 @@ export function HomePage({ identity, visitor, onNavigate, onComposer, onSeeWords
         }),
         load: () => loadChatRows(publicKey),
     } : undefined;
-    const offered = pickerOpen && !isVisitor ? pickerGroups(frameOf(a), shownLayout(a, layout, { tourOver }), null, pins, tipsAllSeen ? { tips: t('All tips seen') } : {}) : null;
+    /**
+     * Add a card's line under a card that is on Home's list but draws nothing now (W1 of the 23 Dec 2026 sweep): "On Home" alone
+     * read as a promise the screen didn't keep. The Arrange strip's own words, Sun and moon's with why; Tips', all seen.
+     */
+    const waitingStatus = (): Partial<Record<string, string>> => {
+        const status: Partial<Record<string, string>> = tipsAllSeen ? { tips: t('All tips seen') } : {};
+        for (const c of listOf(shownLayout(a, layout, { tourOver }))) {
+            if (status[c.type] || homeCardType(c.type)?.multiple || drawnNow(c)) continue;
+            status[c.type] = c.type === 'sky' ? t(LIB_LINES.skyNoPlace) : t('Nothing to show now');
+        }
+        return status;
+    };
+    const offered = pickerOpen && !isVisitor ? pickerGroups(frameOf(a), shownLayout(a, layout, { tourOver }), null, pins, waitingStatus()) : null;
     // Welcome is offered only while it can be drawn (core welcomeShape, slice W2: until the tour is taken or Got it, full for
     // seven days, a band to day 30): a card added that never shows is a promise the picker doesn't keep (review B2).
     const welcomeCan = !!a.me && welcomeShape(tourOverFor(a, { tourOver }), a.me.joinedAt, now) !== null;

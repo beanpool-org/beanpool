@@ -2226,6 +2226,20 @@ describe('the card frame (F3)', () => {
         expect(api.saveHomePreferences).not.toHaveBeenCalled();
     });
 
+    it('Add a card: a card on the list that draws nothing now says so under "On Home" (W1 of the 23 Dec 2026 sweep); one drawn says nothing more', async () => {
+        // New in the Market drawn; Your groups and Sun and moon on the list with nothing to show (no groups card, no place).
+        nodeV2(answer(), v2(['market', 'groups', 'sky']));
+        render(<HomePage identity={ME} onNavigate={vi.fn()} />);
+        await screen.findByTestId('home-card-market');
+        expect(screen.queryByTestId('home-card-groups')).toBeNull();
+        expect(screen.queryByTestId('home-card-sky')).toBeNull();
+        fireEvent.click(screen.getByTestId('home-add-open'));
+        expect(screen.getByTestId('home-add-on-groups')).toHaveTextContent('On Home');
+        expect(screen.getByTestId('home-add-row-groups')).toHaveTextContent('Nothing to show now');
+        expect(screen.getByTestId('home-add-row-sky')).toHaveTextContent('Nothing to show now: no place is known.');
+        expect(screen.getByTestId('home-add-row-market')).not.toHaveTextContent('Nothing to show now');
+    });
+
     it('Add a card: the picker lists this node\'s types with On Home; the card goes first, is said, saved, then Home is read again', async () => {
         nodeV2(answer(), v2(['market', 'events']));
         render(<HomePage identity={ME} onNavigate={vi.fn()} />);

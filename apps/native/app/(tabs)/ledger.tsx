@@ -508,9 +508,7 @@ export default function LedgerScreen() {
                     .catch(() => latest(setBalanceUnread)(true));
             })).catch((e) => { console.error(e); latest(setBalanceUnread)(true); });
             // A failed read keeps the list it had and says so: never "No transactions yet" (P33).
-            getTransactions(identity.publicKey)
-                .then(latest((rows: any[]) => { setTxns(rows); setTxnsReadFailed(false); }))
-                .catch(() => latest(setTxnsReadFailed)(true));
+            getTransactions(identity.publicKey).then(latest((rows: any[]) => { setTxns(rows); setTxnsReadFailed(false); })).catch(() => latest(setTxnsReadFailed)(true));
             getBlockedUsers().then(list => setBlocked(new Set(list))).catch(() => {});
             getEscrowTotal(identity.publicKey).then(latest(setEscrowTotal)).catch(() => {});
             getPledgeHistory(identity.publicKey).then(latest(setPledgeHistory)).catch(() => {});

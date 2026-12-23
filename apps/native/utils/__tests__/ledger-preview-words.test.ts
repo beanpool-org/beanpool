@@ -197,6 +197,16 @@ for (const scheme of ['light', 'dark'] as const) {
             expect(send?.textContent).toBe('Send Beans');
             expect(text()).not.toMatch(/Send Credits/);
         });
+
+        it('local: "Invite Members" is a button that opens People at Invites (sweep A10: it looked tappable and did nothing)', async () => {
+            rememberProfile('local', { beans: true, showcase: false });
+            net.answer = name => (name === 'getBalance' ? Promise.resolve({ ...sampleBalance(), balance: 20, earnedCredit: 9 }) : undefined);
+            await render(createElement(LedgerScreen));
+            const pill = withTestId(perkPills()[0] ?? null, 'ledger-invite-members');
+            expect(pill?.getAttribute('role')).toBe('button');
+            await press(pill!);
+            expect(routes.pushed).toEqual([{ pathname: '/(tabs)/people', params: { view: 'invites' } }]);
+        });
     });
 
     describe(`the Wallet's Export CSV at 320 dp and 1.3× text, ${scheme}`, () => {

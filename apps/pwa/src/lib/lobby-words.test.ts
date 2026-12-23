@@ -17,7 +17,8 @@ const post = (over: Partial<MarketplacePost>): MarketplacePost => ({ id: 'p', ty
 describe('the lobby\'s terms, distance and notes', () => {
     it('in English as the lobby always wrote them', () => {
         expect(visitorPriceText(post({}), true)).toBe('5 Beans');
-        expect(visitorPriceText(post({ price_c: 100, priceType: 'hourly' }), true)).toBe('1 Beans an hour');
+        // One Bean, singular (sweep A9): this line pinned "1 Beans an hour".
+        expect(visitorPriceText(post({ price_c: 100, priceType: 'hourly' }), true)).toBe('1 Bean an hour');
         expect(visitorPriceText(post({ price_c: 0 }), true)).toBe('Free');
         expect(visitorPriceText(post({}), false)).toBe('Free, a swap, or ask');
         // An Offer priced for each one says its price, how many are left and the price for all of them (core per-item.ts, slice P2).

@@ -1117,7 +1117,7 @@ export default function SettingsScreen() {
         void loadBlockedList();
     };
 
-    const loadBlockedList = async (): Promise<string[] | null> => {
+    const loadBlockedList = async () => {
         setLoadingBlockedList(true);
         setBlockedListFailed(false);
         try {
@@ -1133,22 +1133,30 @@ export default function SettingsScreen() {
                 return { pubkey: pk, callsign };
             }));
             setBlockedUsersList(items);
-            return pubkeys;
         } catch (e) {
             console.warn('[Settings] Failed to load blocked users list:', e);
             setBlockedListFailed(true);
-            return null;
         } finally {
             setLoadingBlockedList(false);
         }
     };
 
+    /** After an Unblock (one, or `null` for all): the phone's own list read again, so a row goes only when it went from
+     *  there (one already unblocked elsewhere goes too), and one that stayed says the Unblock didn't take. */
+    const afterUnblock = async (pubkey: string | null) => {
+        try {
+            const now = await getBlockedPeople();
+            setBlockedUsersList(prev => prev.filter(u => now.includes(u.pubkey)));
+            if (pubkey === null ? now.length > 0 : now.includes(pubkey)) setBlockedActionError(t('That did not go through. Please try again.'));
+        } catch (e) {
+            console.warn('[Settings] Failed to read the blocked list after an unblock:', e);
+            setBlockedListFailed(true);
+        }
+    };
     const unblockFromList = async (pubkey: string) => {
         setBlockedActionError(null);
         await unblockUser(pubkey);
-        // Read again rather than trusting the answer: one already unblocked elsewhere leaves too, one still blocked stays.
-        const now = await loadBlockedList();
-        if (now?.includes(pubkey)) setBlockedActionError(t('That did not go through. Please try again.'));
+        await afterUnblock(pubkey);
     };
 
     useEffect(() => {
@@ -3757,9 +3765,7 @@ export default function SettingsScreen() {
                                                 onPress: async () => {
                                                     setBlockedActionError(null);
                                                     await clearBlocklist();
-                                                    // Read again: anyone still listed means it didn't take, and says so.
-                                                    const now = await loadBlockedList();
-                                                    if (now && now.length > 0) setBlockedActionError(t('That did not go through. Please try again.'));
+                                                    await afterUnblock(null);
                                                 }
                                             }
                                         ]);

@@ -34,6 +34,7 @@ import { useTheme, useStyles } from './ThemeContext';
 import { anchorUrl as getAnchorUrl } from '../utils/node-post';
 import { getAllCommunityMembers, createDecision } from '../utils/db';
 import { namesListStyleSpec } from '../utils/names-list-style';
+import { namedPrintedPdf } from '../utils/recovery-kit';
 import {
     exceptionRows, departedRows, healthLogSections, readHealthTotals, readWaitingLines, totalsRows, notOnThisNode, exceptionsFailureText, HEALTH_COPY, type HealthExceptionsBody, type HealthLogSection, type HealthTotals,
 } from '../utils/community-health';
@@ -657,7 +658,8 @@ export default function NamesListScreen() {
                         const Print = require('expo-print') as typeof import('expo-print');
                         const Sharing = require('expo-sharing') as typeof import('expo-sharing');
                         const FileSystem = require('expo-file-system/legacy') as typeof import('expo-file-system/legacy');
-                        const { uri } = await Print.printToFileAsync({ html });
+                        const printed = await Print.printToFileAsync({ html });
+                        const uri = await namedPrintedPdf(printed.uri, t('Names list'), FileSystem);
                         try {
                             await Sharing.shareAsync(uri, { mimeType: 'application/pdf', UTI: 'com.adobe.pdf', dialogTitle: t('Names list') });
                         } finally {

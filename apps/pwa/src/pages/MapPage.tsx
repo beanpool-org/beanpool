@@ -189,10 +189,13 @@ export const EVENT_PIN_ICON_SVG = `<svg data-event-pin-icon width="20" height="2
 let savedView: { center: [number, number]; zoom: number } | null = null;
 // The list a row was opened from, so coming back from the post finds it open, as on the phone.
 let savedStackList: StackListState | null = null;
+// The calendar an event was opened from, so Back from the event finds it open again, as the phone's calendar screen is.
+let savedCalendarOpen = false;
 /** Forget the remembered view. For tests, which mount MapPage many times in one module. */
 export function resetSavedMapView() {
     savedView = null;
     savedStackList = null;
+    savedCalendarOpen = false;
 }
 
 /** The map a member can see, which the list measures against: on a phone the nav bar sits over the last of it. */
@@ -264,6 +267,17 @@ interface Props {
     /** ✕ or Esc on a calendar a door opened: the member goes back to the tab the door was on. */
     onCalendarClosedBack?: () => void;
     /**
+     * The ✕ on a composer a door on another tab opened (the Market's + ADD POST, Home's first post, a tool's draft, an event's
+     * Copy or Edit...), or the close of the profile gate in its place: the member goes back where the door was
+     * (lib/door-return.ts). Not for the page's own +, the calendar's Start an event, or a post made.
+     */
+    onNewPostClosedBack?: () => void;
+    /**
+     * A card, a pin, a list row or the calendar opens an item: App opens it in the Market with Back to the Map, which keeps its
+     * view (and its list or calendar) for the way back. Without it, `onNavigate('marketplace', id)` as before.
+     */
+    onOpenItem?: (postId: string) => void;
+    /**
      * A visitor to the global lobby (G9b): the node's guest view of each listing, pinned where the node puts it (the
      * centre of its area); a pin's card has the title, "near here" and the way to its detail sheet, and nothing on the
      * map can post. Nothing is asked about people or enterprises.
@@ -275,7 +289,7 @@ interface Props {
 const EVENT_PLACE_NAME_MAX = 80;
 const EVENT_PRIVATE_NOTE_MAX = 1000;
 
-export function MapPage({ identity, openNewPost, initialGroupId, initialPostType, onOpenNewPostHandled, openDraft, onDraftOpened, onNavigate, onOpenTreasury, isMember, covered = false, focusPostId, onFocusPostHandled, copyEventPostId, onCopyEventHandled, editEventPostId, onEditEventHandled, openCalendar, onOpenCalendarHandled, onCalendarClosedBack, visitor = false }: Props) {
+export function MapPage({ identity, openNewPost, initialGroupId, initialPostType, onOpenNewPostHandled, openDraft, onDraftOpened, onNavigate, onOpenTreasury, isMember, covered = false, focusPostId, onFocusPostHandled, copyEventPostId, onCopyEventHandled, editEventPostId, onEditEventHandled, openCalendar, onOpenCalendarHandled, onCalendarClosedBack, onNewPostClosedBack, onOpenItem, visitor = false }: Props) {
     const mapContainer = useRef<HTMLDivElement>(null);
     const mapRef = useRef<L.Map | null>(null);
     /**
@@ -402,7 +416,8 @@ export function MapPage({ identity, openNewPost, initialGroupId, initialPostType
     // controls are. A length the form no longer offers (the role was lost between two openings) falls back to the default.
     const pollDayChoices = usePollDayChoices(!!identity && showNewPost && newPostType === 'poll');
     const pollDays: PollDays = pollDayChoices.includes(pollDurationDays) ? pollDurationDays : POLL_DAYS_DEFAULT;
-    const [newPostCategory, setNewPostCategory] = useState('general');
+    // No category until the member picks one, as on the phone (new-listing.tsx): a post never lands in General by accident (P6).
+    const [newPostCategory, setNewPostCategory] = useState('');
     const [newPostTags, setNewPostTags] = useState<string[]>([]);
     const [newPostFreeTags, setNewPostFreeTags] = useState<string[]>([]);
     const [eventTags, setEventTags] = useState<string[]>([]);
@@ -644,7 +659,29 @@ export function MapPage({ identity, openNewPost, initialGroupId, initialPostType
             pinDropMarkerRef.current = null;
         }
     }
+    // Whether a door on another tab opened the composer (openNewPost, a tool's draft, an event's Copy or Edit): only then does
+    // its ✕ take the member back there (onNewPostClosedBack). The page's own + and the calendar's Start an event are the Map's.
+    const newPostFromDoor = useRef(false);
+    const [closedBack, setClosedBack] = useState(false);
+    function closedBackIfDoor() {
+        if (!newPostFromDoor.current) return;
+        newPostFromDoor.current = false;
+        setClosedBack(true);
+    }
+    // Told after the close itself is handled: the effect on showNewPost above lets the kept post's topic and pin go, and it
+    // must run before the tab change unmounts this page (which writes the kept post as it then stands).
+    useEffect(() => {
+        if (!closedBack) return;
+        setClosedBack(false);
+        onNewPostClosedBack?.();
+    }, [closedBack, onNewPostClosedBack]);
+    // A card, a pin, a list row or the calendar opening an item: in the Market, with Back to the Map (onOpenItem).
+    function openItem(postId: string) {
+        if (onOpenItem) onOpenItem(postId);
+        else onNavigate?.('marketplace', postId);
+    }
     function openFromPlus() {
+        newPostFromDoor.current = false;
         doorMeetsKeptPost();
         tryOpenComposer();
     }
@@ -759,7 +796,7 @@ export function MapPage({ identity, openNewPost, initialGroupId, initialPostType
     }, [previewPost, stackOpen, showNewPost]);
     const stackListRef = useRef(stackList);
     stackListRef.current = stackList;
-    const [calendarOpen, setCalendarOpen] = useState(false);
+    const [calendarOpen, setCalendarOpen] = useState(() => { const kept = savedCalendarOpen; savedCalendarOpen = false; return kept; });
     // Whether a door on another tab opened the calendar: only then does ✕ or Esc take the member back there.
     const calendarFromDoor = useRef(false);
     // Every row gone is the list gone: it does not come back by itself when a date chip brings those pins back.
@@ -907,6 +944,7 @@ export function MapPage({ identity, openNewPost, initialGroupId, initialPostType
     useEffect(() => {
         if (openNewPost) {
             onOpenNewPostHandled?.();
+            newPostFromDoor.current = true;
             // The ideas' "Something else" at the Need door: a blank Offer over the Need set aside, on the member's pin. The
             // topic goes with the Need, never the Offer (C). Any other door meets the kept post (A, B), before its group.
             // A door that asks (D) leaves the form on the kept post's own kind, under its question.
@@ -940,6 +978,7 @@ export function MapPage({ identity, openNewPost, initialGroupId, initialPostType
     useEffect(() => {
         if (!openDraft) return;
         onDraftOpened?.();
+        newPostFromDoor.current = true;
         setKindAsk(null);
         const overNeed = !!needAsideRef.current && openDraft.type === 'offer';
         const author = identity?.publicKey;
@@ -965,7 +1004,7 @@ export function MapPage({ identity, openNewPost, initialGroupId, initialPostType
         setNewPostType(openDraft.type);
         setNewPostTitle(openDraft.title);
         setNewPostDescription(openDraft.description);
-        setNewPostCategory(openDraft.category ?? 'general');
+        setNewPostCategory(openDraft.category ?? '');
         setNewPostTags([]);
         setNewPostFreeTags([]);
         setNewPostCredits(openDraft.credits === null ? '' : String(openDraft.credits));
@@ -1749,6 +1788,7 @@ export function MapPage({ identity, openNewPost, initialGroupId, initialPostType
         setItemRefusal(item && !item.ok ? { field: item.refusal.field, text: item.refusal.text } : null);
         if (item && !item.ok && item.refusal.field !== 'price') errors.add(item.refusal.field === 'lot' ? 'itemLot' : 'itemCount');
         if (!newPostDescription.trim()) errors.add('description');
+        if (!newPostCategory) errors.add('category');
         if (postLat == null || postLng == null) errors.add('location');
         if (photoRequired && newPostPhotos.length < 1) errors.add('photos');
         setValidationErrors(errors);
@@ -1818,6 +1858,7 @@ export function MapPage({ identity, openNewPost, initialGroupId, initialPostType
             const needBack = aside?.offering && newPostType === 'offer' ? aside.need : null;
             setNewPostTitle('');
             setNewPostDescription('');
+            setNewPostCategory('');
             setNewPostTags([]);
             setNewPostFreeTags([]);
             setNewPostCredits('');
@@ -1878,7 +1919,7 @@ export function MapPage({ identity, openNewPost, initialGroupId, initialPostType
 
     /** The fields a blank Offer starts with, over a Need set aside: the pin stays, it is the member's place. */
     function blankOverNeed() {
-        setNewPostTitle(''); setNewPostDescription(''); setNewPostCategory('general'); setNewPostTags([]); setNewPostFreeTags([]);
+        setNewPostTitle(''); setNewPostDescription(''); setNewPostCategory(''); setNewPostTags([]); setNewPostFreeTags([]);
         setNewPostCredits(''); setNewPostPriceType('fixed'); setNewPostItemCount(''); setNewPostItemLot(''); setItemRefusal(null);
         setNewPostRepeatable(false); setNewPostCashAlsoNeeded(false); setNewPostReach('local'); setNewPostReachPeers([]);
         setNewPostPhotos([]); notePhotosLeftOut(0, 0); resetNewPostFocus([]); setAudienceScope('public'); setTargetGroupId('');
@@ -2069,7 +2110,7 @@ export function MapPage({ identity, openNewPost, initialGroupId, initialPostType
         // A row keeps its list for the way back, as the phone does; the map keeps its view by itself.
         const openPost = (post: MarketplacePost) => () => {
             savedStackList = stackListRef.current;
-            if (onNavigate) onNavigate('marketplace', post.id);
+            openItem(post.id);
         };
 
         posts
@@ -2343,6 +2384,7 @@ export function MapPage({ identity, openNewPost, initialGroupId, initialPostType
     useEffect(() => {
         if (!copyEventPostId || handledCopyId.current === copyEventPostId) return;
         handledCopyId.current = copyEventPostId;
+        newPostFromDoor.current = true;
         // "Change this date only" asks for the copy with the moved-from line on top (DESIGN-event-times §8).
         const { id, moved } = parseCopyEventContext(copyEventPostId);
         (async () => {
@@ -2408,6 +2450,7 @@ export function MapPage({ identity, openNewPost, initialGroupId, initialPostType
         if (!editEventPostId || handledEditId.current === editEventPostId) return;
         const id = editEventPostId;
         handledEditId.current = id;
+        newPostFromDoor.current = true;
         (async () => {
             let source: MarketplacePost | undefined;
             try {
@@ -2525,9 +2568,9 @@ export function MapPage({ identity, openNewPost, initialGroupId, initialPostType
         role: 'button',
         tabIndex: 0,
         'aria-label': openListingLabel(p),
-        onClick: () => onNavigate && onNavigate('marketplace', p.id),
+        onClick: () => openItem(p.id),
         onKeyDown: (e: ReactKeyboardEvent) => {
-            if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); if (onNavigate) onNavigate('marketplace', p.id); }
+            if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openItem(p.id); }
         },
         className: `${POP_UP} cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-nature-500`,
     });
@@ -2712,7 +2755,7 @@ export function MapPage({ identity, openNewPost, initialGroupId, initialPostType
         ? (posting || !newPostTitle.trim() || !eventStart || (!eventOnline && postLat == null) || eventPhotoMissing)
         : newPostType === 'poll'
             ? (posting || !newPostTitle.trim() || pollOptions.filter(o => o.trim()).length < 2)
-            : offerNeedSubmit({ type: newPostType === 'need' ? 'need' : 'offer', title: newPostTitle, description: newPostDescription, credits: newPostCredits, priceMarked, hasLocation: postLat != null, photoCount: newPostPhotos.length, photoRequired, posting }).disabled;
+            : offerNeedSubmit({ type: newPostType === 'need' ? 'need' : 'offer', category: newPostCategory, title: newPostTitle, description: newPostDescription, credits: newPostCredits, priceMarked, hasLocation: postLat != null, photoCount: newPostPhotos.length, photoRequired, posting }).disabled;
 
 
     return (
@@ -3000,7 +3043,7 @@ export function MapPage({ identity, openNewPost, initialGroupId, initialPostType
                 <ProfileGateModal
                     message={profileGateMsg}
                     onSetup={() => { setProfileGateMsg(null); onNavigate?.('profile-setup'); }}
-                    onClose={() => setProfileGateMsg(null)}
+                    onClose={() => { setProfileGateMsg(null); closedBackIfDoor(); }}
                 />
             )}
         </div>
@@ -3019,10 +3062,13 @@ export function MapPage({ identity, openNewPost, initialGroupId, initialPostType
                 }}
                 onOpenPost={(post) => {
                     calendarFromDoor.current = false;
-                    if (onNavigate) onNavigate('marketplace', post.id);
+                    // Back from the event finds the calendar open again (savedCalendarOpen), as the list keeps its rows.
+                    savedCalendarOpen = true;
+                    openItem(post.id);
                 }}
                 onStartEvent={visitor ? undefined : () => {
                     calendarFromDoor.current = false;
+                    newPostFromDoor.current = false;
                     setCalendarOpen(false);
                     doorMeetsKeptPost('event');
                     setNewPostType('event');
@@ -3047,7 +3093,7 @@ export function MapPage({ identity, openNewPost, initialGroupId, initialPostType
                             viewMode="list"
                             popUp
                             distanceKm={previewDistanceKm(previewPost)}
-                            onOpen={() => onNavigate && onNavigate('marketplace', previewPost.id)}
+                            onOpen={() => openItem(previewPost.id)}
                             onRsvpChange={(p) => { setPreviewPost(p); refreshPosts().catch(() => {}); }}
                             // The map's pop-up is one card, not a list, and the web's only way to answer from the map.
                             rsvpOnCard
@@ -3159,6 +3205,8 @@ export function MapPage({ identity, openNewPost, initialGroupId, initialPostType
                             pinDropMarkerRef.current.remove();
                             pinDropMarkerRef.current = null;
                         }
+                        // Opened by a door on another tab: back there, as Back from the phone's new-listing (lib/door-return.ts).
+                        closedBackIfDoor();
                     }} aria-label={t('Close new post')} className="bg-transparent border-none text-nature-400 hover:text-nature-600 text-2xl cursor-pointer transition-colors leading-none w-8 h-8 flex items-center justify-center rounded-full hover:bg-nature-50 dark:hover:bg-nature-800 dark:hover:text-nature-200">
                         ✕
                     </button>
@@ -3838,10 +3886,17 @@ export function MapPage({ identity, openNewPost, initialGroupId, initialPostType
                         {/* Category. px-3, not px-4: at 320 px with 1.3x text the 8 px are what "Food & Produce" needed whole. A
                             longer name ends at the box's edge (a native select can't wrap); its open list shows every name whole. */}
                         <select
+                            data-testid="new-post-category"
+                            aria-label={t('Category')}
                             value={newPostCategory}
-                            onChange={e => setNewPostCategory(e.target.value)}
-                            className="w-full mb-3 py-3 px-3 rounded-xl border border-nature-200 dark:border-nature-700 bg-white dark:bg-nature-800 text-nature-900 dark:text-white text-[15px] focus:outline-none focus:ring-2 focus:ring-terra-300 shadow-sm appearance-auto cursor-pointer"
+                            onChange={e => {
+                                setNewPostCategory(e.target.value);
+                                setValidationErrors(prev => { if (!prev.has('category')) return prev; const n = new Set(prev); n.delete('category'); return n; });
+                            }}
+                            className={`w-full mb-3 py-3 px-3 rounded-xl border bg-white dark:bg-nature-800 text-nature-900 dark:text-white text-[15px] focus:outline-none focus:ring-2 focus:ring-terra-300 shadow-sm appearance-auto cursor-pointer ${validationErrors.has('category') ? 'border-red-400 ring-1 ring-red-400' : 'border-nature-200 dark:border-nature-700'}`}
                         >
+                            {/* Nothing picked yet: the first line asks, and can't be chosen back (P6; the phone's picker the same). */}
+                            <option value="" disabled>{t('📂 Select a category')}</option>
                             {MARKETPLACE_CATEGORIES.map(c => (
                                 <option key={c.id} value={c.id}>{t('{emoji} {label}', { emoji: c.emoji, label: t(c.label) })}</option>
                             ))}
@@ -4079,7 +4134,7 @@ export function MapPage({ identity, openNewPost, initialGroupId, initialPostType
                     {posting ? t('Posting...') :
                      newPostType === 'event' ? (!eventOnline && postLat == null ? t('📍 Map location required') : !newPostTitle.trim() || !eventStart ? t('✏️ Add a title and start time') : eventPhotoMissing ? t('📷 Add a photo') : eventEdit ? t('Save changes') : t('Create Event')) :
                      newPostType === 'poll' ? t('🗳️ Create Poll') :
-                     offerNeedSubmit({ type: newPostType === 'need' ? 'need' : 'offer', title: newPostTitle, description: newPostDescription, credits: newPostCredits, priceMarked, hasLocation: postLat != null, photoCount: newPostPhotos.length, photoRequired, posting }).label}
+                     offerNeedSubmit({ type: newPostType === 'need' ? 'need' : 'offer', category: newPostCategory, title: newPostTitle, description: newPostDescription, credits: newPostCredits, priceMarked, hasLocation: postLat != null, photoCount: newPostPhotos.length, photoRequired, posting }).label}
                 </button>}
             </div>
         )}

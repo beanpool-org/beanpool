@@ -99,7 +99,9 @@ describe('the unfinished post kept in this browser', () => {
             post: { type: 'event', title: 'Eggs', tags: ['a', 3], photos: ['p1', 'p2', 'p3', 'p4', 'p5', 'p6'], category: '', priceType: 7 },
         }));
         expect(readComposerPost(KIM)).toEqual({
-            type: 'need', title: 'Eggs', description: '', category: 'general', tags: ['a'], freeTags: [], credits: '', priceType: 'fixed',
+            // A kept post with no category picked comes back with none (P6): it was 'general', which posted it under General
+            // without the member choosing.
+            type: 'need', title: 'Eggs', description: '', category: '', tags: ['a'], freeTags: [], credits: '', priceType: 'fixed',
             repeatable: false, cashAlsoNeeded: false, photos: ['p1', 'p2', 'p3', 'p4', 'p5'], focus: null, door: false, topic: null, pin: null,
         });
     });

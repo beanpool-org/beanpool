@@ -8,7 +8,7 @@
  *  - New Post (`map-post`, `map-post-*`, a group's post here, a tool's or an idea's draft, an event's Copy and Edit): the
  *    composer's ✕, or the profile gate's close when it stands in the composer's place, goes back (App closeNewPostBack).
  *  - An item (`marketplace` + a listing's id from any other tab; on the Map, its card, pin, list row and calendar): Back from
- *    that item goes back, and says where (backWords). The Map keeps its own view and its list or calendar for the way back.
+ *    that item goes back, and says where (BACK_TO). The Map keeps its own view and its list or calendar for the way back.
  * A post made from the composer goes on to the Market as before: that is where the member's new post is, not a way back.
  */
 import { word, type WordKey } from '@beanpool/core';
@@ -50,8 +50,8 @@ export function newPostDoorReturn<T>(from: Tab, extra?: Omit<NewPostReturn<T>, '
     return { tab: from, ...(extra ?? {}) };
 }
 
-/** Back's words on an item a door opened: where it goes. */
-const BACK_TO: Record<Tab, WordKey> = {
+/** Back's words on an item a door opened: where it goes (shown as t(BACK_TO[tab]), a table's word() key). */
+export const BACK_TO: Record<Tab, WordKey> = {
     home: word('Back to Home'),
     map: word('Back to Map'),
     marketplace: word('Back to Market'),
@@ -62,7 +62,3 @@ const BACK_TO: Record<Tab, WordKey> = {
     pulse: word('Back to Pulse'),
     learn: word('Back to Learn'),
 };
-
-export function backWords(tab: Tab): WordKey {
-    return BACK_TO[tab];
-}

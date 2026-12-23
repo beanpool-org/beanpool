@@ -51,7 +51,7 @@ const MapPage = lazy(() => import('./pages/MapPage').then(m => ({ default: m.Map
 // The tools' covered page is its own chunk, as each tool is (tools/index.ts): a member who never opens one never fetches it.
 const ToolsPage = lazy(() => import('./pages/ToolsPage').then(m => ({ default: m.ToolsPage })));
 import { parseToolTarget, type OpenTool } from './tools/route';
-import { backWords, itemDoorReturn, newPostDoorReturn, type NewPostReturn, type Tab } from './lib/door-return';
+import { BACK_TO, itemDoorReturn, newPostDoorReturn, type NewPostReturn, type Tab } from './lib/door-return';
 import { parseCopyEventContext } from './lib/events';
 import type { ComposerDraft } from './tools/builder';
 import { PeoplePage } from './pages/PeoplePage';
@@ -752,7 +752,7 @@ export function App() {
         if (itemReturn) setActiveTab(itemReturn);
         setItemReturn(null);
     }, [itemReturn]);
-    const marketBackTo = itemReturn ? { label: t(backWords(itemReturn)), onBack: itemBack } : null;
+    const marketBackTo = itemReturn ? { label: t(BACK_TO[itemReturn]), onBack: itemBack } : null;
 
     // `/app#profile=<key>` (node Settings' "View my profile"): read once on load, opened once the identity has loaded.
     const [linkedProfile, setLinkedProfile] = useState<string | null>(null);

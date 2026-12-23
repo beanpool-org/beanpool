@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { backWords, itemDoorReturn, newPostDoorReturn, type Tab } from './door-return';
+import { BACK_TO, itemDoorReturn, newPostDoorReturn, type Tab } from './door-return';
 import { billDoor } from './bill-door';
 
 describe('lib/door-return: where a door between tabs takes the member back to', () => {
@@ -27,7 +27,7 @@ describe('lib/door-return: where a door between tabs takes the member back to', 
 
     it('every tab has its own Back words', () => {
         const tabs: Tab[] = ['home', 'map', 'marketplace', 'pulse', 'learn', 'messages', 'people', 'ledger', 'projects'];
-        expect(new Set(tabs.map((tab) => backWords(tab))).size).toBe(tabs.length);
-        expect(backWords('map')).toBe('Back to Map');
+        expect(new Set(tabs.map((tab) => BACK_TO[tab])).size).toBe(tabs.length);
+        expect(BACK_TO.map).toBe('Back to Map');
     });
 });

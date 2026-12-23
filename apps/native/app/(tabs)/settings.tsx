@@ -673,17 +673,20 @@ export default function SettingsScreen() {
     // How long before an event starts this member wants to be told. The day before until they say otherwise
     // (the shared contract), and an empty list means no reminders at all.
     const [eventReminders, setEventReminders] = useState<number[]>(DEFAULT_REMINDER_OFFSETS);
-    // Each switch and tick saves its own key alone; one the community did not take goes back, with "Not saved", as the
-    // privacy switches do (core settingSaver; sweep B1, S3).
+    // Each switch and tick on this screen saves its own key alone; one the community did not take goes back to what the
+    // community holds, with "Not saved" (core settingSaver; sweep B1, S3): the notification settings and the privacy switches.
     const saveSetting = React.useRef(settingSaver()).current;
-    const saveNotifSetting = async <V,>(key: string, before: V, next: V, show: (value: V) => void) => {
-        if (!identity?.publicKey) return;
-        const publicKey = identity.publicKey;
-        const result = await saveSetting({ key, before, next, show, send: (one) => signedRequest('/api/members/preferences', { publicKey, preferences: one }) });
+    const saveOnTheSpot = async <V,>(key: string, before: V, next: V, show: (value: V) => void, send: (one: Record<string, V>) => Promise<unknown>) => {
+        const result = await saveSetting({ key, before, next, show, send });
         if (!result.saved && 'error' in result) {
             const said = (result.error as { message?: unknown } | null)?.message;
             Alert.alert(t('Not saved'), typeof said === 'string' && said ? signedRequestWords(said) : t('Your community could not save that.'));
         }
+    };
+    const saveNotifSetting = async <V,>(key: string, before: V, next: V, show: (value: V) => void) => {
+        if (!identity?.publicKey) return;
+        const publicKey = identity.publicKey;
+        await saveOnTheSpot(key, before, next, show, (one) => signedRequest('/api/members/preferences', { publicKey, preferences: one }));
     };
     const saveEventReminders = (next: number[]) => { void saveNotifSetting(REMINDER_PREF_KEY, eventReminders, next, setEventReminders); };
     const [holidayMode, setHolidayMode] = useState(false);
@@ -2343,15 +2346,7 @@ export default function SettingsScreen() {
                                 <Text style={styles.menuText}>{t("Show me as a connection in common")}</Text>
                                 <Text style={styles.menuSub}>{t("When you and two people are friends both ways, each can see your name on the other's profile")}</Text>
                             </View>
-                            <Pressable style={[styles.toggle, showAsConnection && styles.toggleOn]} accessibilityRole="switch" accessibilityLabel={t("Show me as a connection in common")} accessibilityState={{ checked: showAsConnection }} onPress={async () => {
-                                const next = !showAsConnection; setShowAsConnection(next);
-                                try {
-                                    if (identity?.publicKey) await signedRequest('/api/members/preferences', { publicKey: identity.publicKey, preferences: { show_as_connection_in_common: next } });
-                                } catch (e: any) {
-                                    setShowAsConnection(!next);
-                                    Alert.alert(t('Not saved'), e?.message ? signedRequestWords(e.message) : t('Your community could not save that.'));
-                                }
-                            }}>
+                            <Pressable style={[styles.toggle, showAsConnection && styles.toggleOn]} accessibilityRole="switch" accessibilityLabel={t("Show me as a connection in common")} accessibilityState={{ checked: showAsConnection }} onPress={() => { void saveNotifSetting('show_as_connection_in_common', showAsConnection, !showAsConnection, setShowAsConnection); }}>
                                 <View style={[styles.toggleThumb, showAsConnection && styles.toggleThumbOn]} />
                             </Pressable>
                         </View>
@@ -2365,15 +2360,7 @@ export default function SettingsScreen() {
                                 <Text style={styles.menuText}>{showInviterSwitchWords().label}</Text>
                                 <Text style={styles.menuSub}>{showInviterSwitchWords().hint}</Text>
                             </View>
-                            <Pressable style={[styles.toggle, inviterShown && styles.toggleOn]} accessibilityRole="switch" accessibilityLabel={showInviterSwitchWords().label} accessibilityState={{ checked: inviterShown }} onPress={async () => {
-                                const next = !inviterShown; setInviterShown(next);
-                                try {
-                                    await signedRequestWithMethod('PUT', '/api/profile/privacy', { inviterShown: next });
-                                } catch (e: any) {
-                                    setInviterShown(!next);
-                                    Alert.alert(t('Not saved'), e?.message ? signedRequestWords(e.message) : t('Your community could not save that.'));
-                                }
-                            }}>
+                            <Pressable style={[styles.toggle, inviterShown && styles.toggleOn]} accessibilityRole="switch" accessibilityLabel={showInviterSwitchWords().label} accessibilityState={{ checked: inviterShown }} onPress={() => { void saveOnTheSpot('inviterShown', inviterShown, !inviterShown, setInviterShown, (one) => signedRequestWithMethod('PUT', '/api/profile/privacy', one)); }}>
                                 <View style={[styles.toggleThumb, inviterShown && styles.toggleThumbOn]} />
                             </Pressable>
                         </View>

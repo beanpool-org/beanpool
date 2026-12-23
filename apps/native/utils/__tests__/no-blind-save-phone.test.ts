@@ -2,8 +2,9 @@
  * A value the app did not read is never saved back, on the phone (bug + UX sweep B1, 23 Dec 2026: S3, and the phone side of
  * S1 and S2; core no-blind-save.ts, whose table test walks the rule itself: packages/beanpool-core/src/__tests__/no-blind-save.test.ts).
  *
- * - Every notification switch and the reminder ticks save through core's settingSaver: their own key alone, put back with
- *   "Not saved" when the save fails (S3: they stayed flipped with only a console.warn).
+ * - Every notification switch, the reminder ticks and the two privacy switches save through core's settingSaver: their own
+ *   key alone, put back to what the community holds with "Not saved" when the save fails (S3: they stayed flipped with only
+ *   a console.warn; review of #3448: two taps whose saves both failed were put back to the first tap's unsaved value).
  * - The switches and ticks are drawn only from a read the community answered; a read that failed says so with Try again.
  * - Edit profile's Save sends the bio and the contact only when the member touched them (the row they start from may be
  *   missing or older than the community's, and the node reads '' or null as "clear it").
@@ -35,6 +36,8 @@ const SWITCHES: Array<[key: string, state: string, setter: string]> = [
     ['notify_new_events', 'notifNewEvents', 'setNotifNewEvents'],
     ['notify_escrow', 'notifEscrow', 'setNotifEscrow'],
     ['notify_knocks', 'notifKnocks', 'setNotifKnocks'],
+    // Legal & Privacy: the same members' preferences, the same saver (review of #3448, the class closed).
+    ['show_as_connection_in_common', 'showAsConnection', 'setShowAsConnection'],
 ];
 
 describe('the phone never saves back what it did not read', () => {
@@ -45,17 +48,26 @@ describe('the phone never saves back what it did not read', () => {
             });
         }
 
-        it('no switch saves on its own any more, and no save failure is only logged', () => {
+        it('"Show who invited me" too, by its own key on its own route', () => {
+            expect(settings()).toContain("onPress={() => { void saveOnTheSpot('inviterShown', inviterShown, !inviterShown, setInviterShown, (one) => signedRequestWithMethod('PUT', '/api/profile/privacy', one)); }}");
+        });
+
+        it('no switch saves on its own any more, puts itself back to its own tap\'s value, or only logs a failure', () => {
             const s = settings();
             expect(s).not.toMatch(/preferences: \{ notify_[a-z_]+: next \}/);
             expect(s).not.toContain("console.warn('[Prefs]', e)");
+            expect(s).not.toMatch(/set(ShowAsConnection|InviterShown)\(!next\)/);
+            expect(s).not.toContain('show_as_connection_in_common: next');
         });
 
         it('the saver is core\'s, sends the one key, and says "Not saved" in the community\'s words or ours', () => {
-            const body = slice(settings(), 'const saveNotifSetting = async', '\n    };\n');
+            const notif = slice(settings(), 'const saveNotifSetting = async', '\n    };\n');
+            const onTheSpot = slice(settings(), 'const saveOnTheSpot = async', '\n    };\n');
             expect(settings()).toContain('const saveSetting = React.useRef(settingSaver()).current;');
-            expect(body).toContain("signedRequest('/api/members/preferences', { publicKey, preferences: one })");
-            expect(body).toMatch(/Alert\.alert\(t\('Not saved'\), [^\n]*signedRequestWords\(said\) : t\('Your community could not save that\.'\)\)/);
+            expect(notif).toContain("signedRequest('/api/members/preferences', { publicKey, preferences: one })");
+            expect(notif).toContain('await saveOnTheSpot(key, before, next, show, ');
+            expect(onTheSpot).toContain('await saveSetting({ key, before, next, show, send });');
+            expect(onTheSpot).toMatch(/Alert\.alert\(t\('Not saved'\), [^\n]*signedRequestWords\(said\) : t\('Your community could not save that\.'\)\)/);
         });
 
         it('the reminder ticks go the same way, by their one key', () => {

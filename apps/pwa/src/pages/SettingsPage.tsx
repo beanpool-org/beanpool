@@ -309,6 +309,10 @@ export function SettingsPage({ identity, onIdentityUpdated, onBack, themePrefere
     const [holidayMode, setHolidayMode] = useState(false);
     const [holidayLoading, setHolidayLoading] = useState(false);
 
+    // Each switch and tick on this screen saves its own key alone, and a save that fails goes back to what the community
+    // holds and says so (core settingSaver): the privacy switches below and the notification settings.
+    const saveSetting = useRef(settingSaver()).current;
+
     // "Show me as a connection in common" (server SHOW_AS_CONNECTION_PREF): on unless turned off, served to you alone.
     // null until the node says (an older node never does, and then the row isn't shown).
     const [showAsConnection, setShowAsConnection] = useState<boolean | null>(null);
@@ -341,30 +345,25 @@ export function SettingsPage({ identity, onIdentityUpdated, onBack, themePrefere
         return () => { cancelled = true; };
     }, [identity.publicKey, invitesHere]);
 
+    /** What a privacy switch's failed save says: the community's own words when it gave some, else ours. */
+    const notSavedWords = (error: unknown) => {
+        const said = (error as { message?: unknown } | null)?.message;
+        return typeof said === 'string' && said ? said : t('Your community could not save that. Try again.');
+    };
+
     const handleToggleInviterShown = async () => {
         if (inviterShown === null) return;
         const next = !inviterShown;
-        setInviterShown(next);
         setInviterShownError(null);
-        try {
-            await setProfilePrivacy(next);
-        } catch (e: any) {
-            setInviterShown(!next);
-            setInviterShownError(e?.message || t('Your community could not save that. Try again.'));
-        }
+        const result = await saveSetting({ key: 'inviterShown', before: inviterShown, next, show: setInviterShown, send: () => setProfilePrivacy(next) });
+        if (!result.saved && 'error' in result) setInviterShownError(notSavedWords(result.error));
     };
 
     const handleToggleShowAsConnection = async () => {
         if (showAsConnection === null) return;
-        const next = !showAsConnection;
-        setShowAsConnection(next);
         setShowAsConnectionError(null);
-        try {
-            await updateNotificationPreferences(identity.publicKey, { show_as_connection_in_common: next });
-        } catch (e: any) {
-            setShowAsConnection(!next);
-            setShowAsConnectionError(e?.message || t('Your community could not save that. Try again.'));
-        }
+        const result = await saveSetting({ key: 'show_as_connection_in_common', before: showAsConnection, next: !showAsConnection, show: setShowAsConnection, send: (one) => updateNotificationPreferences(identity.publicKey, one) });
+        if (!result.saved && 'error' in result) setShowAsConnectionError(notSavedWords(result.error));
     };
 
     const handleToggleHoliday = async () => {
@@ -400,8 +399,6 @@ export function SettingsPage({ identity, onIdentityUpdated, onBack, themePrefere
     // Notification Preferences. Only a read the community answered is shown as switches: a read that failed says so with Try
     // again, never the defaults as if they were the member's (sweep B1, S2).
     const [notifRead, setNotifRead] = useState<ReadState>('loading');
-    // Each switch and tick saves its own key alone, and goes back with "Not saved" when the save fails (core settingSaver).
-    const saveSetting = useRef(settingSaver()).current;
     const [notifNotSaved, setNotifNotSaved] = useState<string | null>(null);
     const [notifChat, setNotifChat] = useState(true);
     const [notifMarketplace, setNotifMarketplace] = useState(true);

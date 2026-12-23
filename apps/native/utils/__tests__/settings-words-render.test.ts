@@ -210,6 +210,8 @@ const node = vi.hoisted(() => ({
     prefsServed: {} as Record<string, unknown>,
     /** The community refuses every preferences save (offline, a 5xx): signedRequest throws, as it does then. */
     prefsSaveFails: false,
+    /** When set, each preferences save waits here until the test refuses it (a slow answer that then times out). */
+    prefsSaveHeld: null as null | Array<() => void>,
     /** Whether GET /api/community/info carries the counts: false, Share Member Count off and this reader not a member's (#3292). */
     shareCounts: true,
 }));
@@ -219,6 +221,8 @@ vi.mock('../db', () => ({
     updateMemberProfile: async () => {},
     signedRequest: async (route: string, body?: { preferences?: Record<string, unknown> }) => {
         if (route === '/api/members/preferences' && body?.preferences) {
+            const held = node.prefsSaveHeld;
+            if (held) return new Promise((_, reject) => { held.push(() => reject(new Error('Network request failed. You must be connected to a node.'))); });
             if (node.prefsSaveFails) throw new Error('Network request failed. You must be connected to a node.');
             node.prefsSaved.push(body.preferences);
         }
@@ -381,6 +385,7 @@ beforeEach(() => {
     node.prefsSaved = [];
     node.prefsServed = {};
     node.prefsSaveFails = false;
+    node.prefsSaveHeld = null;
     node.shareCounts = true;
     look.theme = 'light';
     readerFeaturesHeld.clear();
@@ -1808,6 +1813,36 @@ describe('A value the phone did not read is never saved back (bug + UX sweep B1:
         expect(chat()?.getAttribute('aria-checked')).toBe('false');
         expect(node.prefsSaved).toEqual([{ notify_chat: false }]);
         expect(alerts.said).not.toContain('Not saved');
+    });
+
+    // Review of #3448: the privacy switch beside them saves through the same saver, and two taps whose saves both fail go
+    // back to what the community holds, never to the first tap's unsaved value.
+    const connection = () => byLabel('Show me as a connection in common') as HTMLElement | null;
+
+    it('"Show me as a connection in common": a save that fails goes back, and says "Not saved"', async () => {
+        await renderIn('en');
+        expect(connection()?.getAttribute('aria-checked')).toBe('true');
+        node.prefsSaveFails = true;
+        await click(connection(), 'Show me as a connection in common');
+        expect(connection()?.getAttribute('aria-checked')).toBe('true');
+        expect(alerts.said).toContain('Not saved');
+    });
+
+    it('"Show me as a connection in common": two taps whose saves both fail end on, as the community holds', async () => {
+        await renderIn('en');
+        const held: Array<() => void> = [];
+        node.prefsSaveHeld = held;
+        await click(connection(), 'Show me as a connection in common');
+        expect(connection()?.getAttribute('aria-checked')).toBe('false');
+        await click(connection(), 'Show me as a connection in common');
+        expect(connection()?.getAttribute('aria-checked')).toBe('true');
+        expect(held).toHaveLength(2);
+        await act(async () => { held[0](); });
+        await settle(4);
+        await act(async () => { held[1](); });
+        await settle(4);
+        expect(connection()?.getAttribute('aria-checked')).toBe('true');
+        expect(alerts.said).toContain('Not saved');
     });
 
     it('a reminder tick whose save fails goes back, and says "Not saved"', async () => {

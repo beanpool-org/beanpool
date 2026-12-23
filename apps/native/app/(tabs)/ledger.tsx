@@ -182,8 +182,9 @@ export default function LedgerScreen() {
     const [heldSample, setHeldSample] = useState(false);
     const balanceState = heldSample === preview ? heldBalance : NO_BALANCE;
     const txns = heldSample === preview ? heldTxns : NO_TXNS;
-    // What the list draws: Example Valley's rows in preview, else the member's own as last read (core walletListView).
-    const listView = walletListView(txns, preview ? false : txnsReadFailed);
+    // What the list draws: Example Valley's rows in preview, else the member's own as last read (core walletListView). With no
+    // account on this phone nothing is read: none, as before, never a wait that doesn't end.
+    const listView = walletListView(preview || identity?.publicKey ? txns : [], preview ? false : txnsReadFailed);
     // The credit card waits for the member's own line (round 2 of #3134): before it is read, or with none of the node's
     // figures on this phone yet (getBalance's `lineKnown: false`, a first open), an answer reads as "no credit line yet",
     // which is untrue for most. `balanceUnread`: that read failed, so the card says so, with Try again.
@@ -239,8 +240,9 @@ export default function LedgerScreen() {
     const [sending, setSending] = useState(false);
     const [sendError, setSendError] = useState<string | null>(null);
     const [sendSuccess, setSendSuccess] = useState(false);
-    // What the node took: "✓ Sent 20 Beans to Rob" (core sentLine), the web's words (bug sweep B2, S11).
-    const [sentWords, setSentWords] = useState<string | null>(null);
+    // The line of the action the node took, set by that action's own answer: "✓ Sent 20 Beans to Rob" (core sentLine, the web's
+    // words; bug sweep B2, S11) or "✓ Given!". Never read off the tab the form is on when it is drawn.
+    const [okWords, setOkWords] = useState<string | null>(null);
     React.useEffect(() => {
         if (!sendSuccess) return;
         const timer = setTimeout(() => {
@@ -601,7 +603,7 @@ export default function LedgerScreen() {
         try {
             await sendTransfer(identity.publicKey, sendTo, amount_c, sendMemo || '');
             hapticSuccess();
-            setSentWords(sentLine(amount_c, sentTo));
+            setOkWords(sentLine(amount_c, sentTo));
             setSendSuccess(true);
             setSendTo(''); setSendEnterprise(null); setSendAmount(''); setSendMemo(''); setMemberSearch('');
             loadData();
@@ -622,6 +624,7 @@ export default function LedgerScreen() {
             // Whole hundredths (a gift is whole Beans: the node refuses any other figure in its own words).
             await giveCreditLine(identity.publicKey, sendTo, sendRead.value);
             hapticSuccess();
+            setOkWords(t('✓ Given!'));
             setSendSuccess(true);
             setSendTo(''); setSendAmount(''); setMemberSearch('');
             loadData();
@@ -1245,7 +1248,7 @@ export default function LedgerScreen() {
                             </>
                         )}
                         {sendError && <View style={styles.errBox}><Text style={styles.errText}>{sendError}</Text></View>}
-                        {sendSuccess && <View style={styles.okBox} testID="send-ok" accessibilityLiveRegion="polite"><Text style={styles.okText}>{sendKind === 'credit' ? t('✓ Given!') : sentWords}</Text></View>}
+                        {sendSuccess && okWords && <View style={styles.okBox} testID="send-ok" accessibilityLiveRegion="polite"><Text style={styles.okText}>{okWords}</Text></View>}
                         {(sendKind === 'credit' || canSend) && (() => {
                             const credit = sendKind === 'credit';
                             const off = sending || !sendTo || !sendAmount || (credit && (giftOffer?.canGive ?? 0) <= 0);

@@ -191,6 +191,16 @@ describe('the Wallet\'s list when its read fails (S5)', () => {
     });
 });
 
+describe('a guest, for whom nothing is read', () => {
+    it('reads no list and says none, never a wait that does not end', async () => {
+        render(<LedgerPage identity={identity} isMember={false} />);
+        fireEvent.click(await screen.findByRole('button', { name: /Wallet/ }));
+        expect(await screen.findByText(NONE_YET)).toBeInTheDocument();
+        expect(screen.queryByTestId('ledger-txns-waiting')).toBeNull();
+        expect(getTransactions).not.toHaveBeenCalled();
+    });
+});
+
 describe('the Credit line gift after the node took it (the same rule as Send)', () => {
     it('a balance read after it that fails leaves "✓ Given!", never a refusal', async () => {
         await openWallet();

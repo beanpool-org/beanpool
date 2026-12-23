@@ -635,8 +635,9 @@ export function LedgerPage({ identity, onNavigate, isMember, preview = false, wa
         };
     });
 
-    // What the list draws (core walletListView): Example Valley's rows in preview, else the member's own as last read.
-    const listView = walletListView(sample ? sample.rows : txns, sample ? false : txnsReadFailed);
+    // What the list draws (core walletListView): Example Valley's rows in preview, else the member's own as last read. A guest
+    // has no ledger here and nothing is read for them: none, as before, never a wait that doesn't end.
+    const listView = walletListView(sample ? sample.rows : viewerIsMember ? txns : [], sample ? false : txnsReadFailed);
 
     // ⚡ Bolt: O(1) Map lookup for selected member recipient instead of O(M) .find() scans
     const membersMap = useMemo(() => new Map(members.map(m => [m.publicKey, m])), [members]);

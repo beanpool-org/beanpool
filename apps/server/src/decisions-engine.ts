@@ -1320,9 +1320,13 @@ export function createDecision(opts: CreateDecisionOptions): Decision {
     if (opts.effect === 'remove_member') throw new Error(REMOVAL_FOLLOWS_A_PAUSE);
 
     // A debt is forgiven only while it is open (design §4.2 (c)); its subject is the record's id, never a name.
+    // Its params are the record's own figures, whatever the proposer sent: both apps draw the Decision's title and
+    // description from them in each voter's language (core names-list-debts.ts decisionShownWords; sweep B18 T6).
+    let debtFigures: { owed_c: number; repaid_c: number } | null = null;
     if (opts.effect === 'forgive_debt') {
         const debt = typeof opts.subject === 'string' ? debtRecord(opts.subject) : undefined;
         if (!debt || debt.status !== 'open') throw new Error(word('Name an open debt record to forgive.'));
+        debtFigures = { owed_c: debt.amount_c, repaid_c: debt.repaid_c };
     }
 
     // Before anything is written: a grant bigger than the Commons could pay is refused now, not after a vote.
@@ -1334,7 +1338,7 @@ export function createDecision(opts: CreateDecisionOptions): Decision {
     const opensAt = now.toISOString();
     const closesAt = opts.closesAt || new Date(now.getTime() + 7 * 24 * 60 * 60 * 1000).toISOString();
 
-    const finalParams = opts.params !== undefined && opts.params !== null ? { ...opts.params } : opts.params;
+    const finalParams = debtFigures ? { ...debtFigures } : opts.params !== undefined && opts.params !== null ? { ...opts.params } : opts.params;
     // A pause's own vote is the node's alone (isPauseVote): a member's proposal never carries its marks.
     if (finalParams && typeof finalParams === 'object') {
         for (const mark of PAUSE_VOTE_MARKS) delete finalParams[mark];

@@ -1,6 +1,6 @@
 /**
  * The Tools screen (scratch/tools/DESIGN-tool-template-fable.md §1.5, round 2 §8; slice T0.2): `/tools`, from the Commons
- * tab's Tools row (and, with slice S4′, Home's "Your shop and tools"). The title, the resilience sentence, then the three
+ * tab's Tools row (and, with slice S4′, Home's "Your shop and tools"). The title, the lead sentence, then the three
  * shelves from core's `toolsOnShelf` (Stock · Trade · Books): every tool this build has that this community can have,
  * each a row with its emoji, its name and its state line (the manifest's `row()` on the document on this phone). "More
  * tools" appears for a shop of a kind (S1), with the tools that aren't for it. Nothing here names a tool; nothing is

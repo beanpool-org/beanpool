@@ -58,7 +58,7 @@ Owners see **Your own address** under **Public Address**. Admins don't. It lists
 
 ### Behind a home router, or behind a proxy
 
-**Behind a home router** with no ports forwarded, use a .beanpool.org name. Nothing on the internet can reach your server to check an IP address or a domain. If you do forward ports 80 and 443 to it, an IP address or your own domain works the same way. But a home connection's IP address can change at any time, and only a name survives that. The tunnel is BeanPool's dynamic DNS. If you want your own domain on a changing home address, your router or DNS provider updates the record, and your server's certificate follows.
+**Behind a home router** with no ports forwarded, use a .beanpool.org name. Nothing on the internet can reach your server to check an IP address or a domain. If you do forward ports 80 and 443 to it, an IP address or your own domain works the same way. But a home connection's IP address can change at any time, and only a name stays the same through that. The tunnel is BeanPool's dynamic DNS. If you want your own domain on a changing home address, your router or DNS provider updates the record, and your server's certificate follows.
 
 **Behind a web server or proxy of your own** that holds the certificate for your domain, give the domain under Your own address as usual (**Use this domain**, or beanpool claim --address https://your.domain). When the community has no address yet, that makes it the community's address, the one the BeanPool directory lists (the list above says when a domain replaces an address it already has). Listing it only in BEANPOOL_ADDRESSES (Addresses members' apps use, below) lets members' apps use it but gives the community no address, so the directory has none to list. Your server still tries to get a certificate of its own for that domain, over port 80. Where the proxy does not pass /.well-known/acme-challenge/ on to your server, that fails quietly: the card says why, Let's Encrypt is asked at most once a day, no alert is sent, and phones see your proxy's certificate.
 
@@ -74,7 +74,7 @@ Owners are told when a certificate could not be renewed for a day after it was d
 
 ### A number or a name
 
-A name survives a change of server; a number does not. If your server or its IP address changes, every member who uses the number has to type the new one. A name can be pointed at the new server.
+A name stays the same when the server changes; a number does not. If your server or its IP address changes, every member who uses the number has to type the new one. A name can be pointed at the new server.
 
 - At an IP address, members' phones reach the community at https://203.0.113.5, as they would at a name. The owner's phone says what that means, after the claim and under **Manage**: "Members reach this community by its server's number, 203.0.113.5. If the server or its number changes, each member will have to type the new one. A name follows the community: Settings → Public Address." It never blocks anything and has no deadline. It goes once the community has a name.
 - To move to a name later, claim a .beanpool.org name above, or give your own domain under Your own address. The IP address stays one of the community's addresses until an owner removes it, so every phone that uses it keeps working. New members are sent to the name.

@@ -10,7 +10,7 @@ related: updates-and-health, troubleshooting, what-the-server-sees, first-time-s
 Everything lives in the **data** folder next to docker-compose.yml:
 
 - **state.db** (with state.db-wal and state.db-shm beside it while the server runs): members, posts, deals, beans, votes, messages;
-- **libp2p_key**: the server's own identity. It signs what your server sends to standbys, to other communities and to the service that gives it its web address. Lose it and the server comes back as a stranger: its address has to be claimed again with help, every link with another community made again by hand on both sides, and every standby set up again. Members, beans and posts are in state.db and survive;
+- **libp2p_key**: the server's own identity. It signs what your server sends to standbys, to other communities and to the service that gives it its web address. Lose it and the server comes back as a stranger: its address has to be claimed again with help, every link with another community made again by hand on both sides, and every standby set up again. Members, beans and posts are in state.db and are kept;
 - **connectors.json**: your links with other communities;
 - **genesis.json** and **community.key**: the community's founding record and a key kept for later. community.key signs nothing today. Keep both anyway;
 - **recovery-seal.key**: the key that opens members' sign-in recovery copies. A member who connects Google, Apple or Facebook has a locked copy of their account on the server, so that sign-in can bring it back, and the server locks every such copy again with this key. A main server makes it at its first start; a standby has none of its own. It is never in state.db, so a copy of the database alone opens no member's copy. The server locks the push address of each member's phone with it too, so a copy of the database alone can't send anyone a notification. Lose it and those copies can't be opened: members' 12 words still work, and each member connects their sign-in again. Each phone gets notifications again once its app next opens. A server that took over or was restored may also hold files named **recovery-seal-retired-** followed by 16 letters and digits and .key: keys it replaced, kept so that nothing they locked is lost. Keep them;
@@ -96,7 +96,7 @@ A backup file holds the whole community, so downloading one is an owner's: an ow
 
 - With a recovery code, a downloaded snapshot is a locked backup like the one above, holding the snapshot as its database and the server's keys and settings as they are now. The file's name starts with the snapshot's name and ends in .bpsealed.
 - Without a recovery code, a downloaded snapshot is a .tar.gz of the snapshot and the photos it kept, not locked, like the backup above.
-- The snapshots in data/snapshots are never locked: they sit next to the live database, so locking them would protect nothing. They are on the same disk as the server, so they do not survive a lost disk. Download one off the server now and then.
+- The snapshots in data/snapshots are never locked: they sit next to the live database, so locking them would protect nothing. They are on the same disk as the server, so a lost disk takes them with it. Download one off the server now and then.
 
 **Database Integrity Verification**: checks the live database or a snapshot for damage.
 

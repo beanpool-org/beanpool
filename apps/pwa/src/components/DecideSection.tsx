@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { formatDate, isJuryVote, juryTurnoutLine, juryTurnoutOf, t, tn, upperCase, word, type WordKey, formatHundredths } from '@beanpool/core';
+import { decisionShownWords, formatDate, isJuryVote, juryTurnoutLine, juryTurnoutOf, t, tn, upperCase, word, type WordKey, formatHundredths } from '@beanpool/core';
 import {
     castDecisionVote,
     replyToRemovalCase,
@@ -477,7 +477,7 @@ export function DecideSection({
                                         {/* Title & Description; a case an admin hid as false, in its place (Amendment A point 4) */}
                                         <div>
                                             <h4 className="text-white font-extrabold text-lg tracking-tight">
-                                                {item.title}
+                                                {decisionShownWords(item).title}
                                             </h4>
                                             {item.caseHiddenAt ? (
                                                 <p className="text-amber-200 text-sm mt-1 leading-relaxed" data-testid="removal-case-hidden">
@@ -485,7 +485,7 @@ export function DecideSection({
                                                 </p>
                                             ) : (
                                                 <p className="text-nature-300 text-sm mt-1 leading-relaxed">
-                                                    {item.description}
+                                                    {decisionShownWords(item).description}
                                                 </p>
                                             )}
                                         </div>
@@ -761,7 +761,7 @@ export function DecideSection({
 
                                         <div>
                                             <h4 className="text-white font-extrabold text-base">
-                                                {item.title}
+                                                {decisionShownWords(item).title}
                                             </h4>
                                             {item.caseHiddenAt ? (
                                                 <p className="text-amber-200 text-xs sm:text-sm mt-0.5 leading-relaxed" data-testid="removal-case-hidden">
@@ -769,7 +769,7 @@ export function DecideSection({
                                                 </p>
                                             ) : (
                                                 <p className="text-nature-300 text-xs sm:text-sm mt-0.5 leading-relaxed">
-                                                    {item.description}
+                                                    {decisionShownWords(item).description}
                                                 </p>
                                             )}
                                         </div>

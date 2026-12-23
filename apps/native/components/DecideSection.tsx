@@ -18,7 +18,7 @@ import {
 } from '../utils/db';
 import { beansOn, type NodeFeatures } from '../utils/node-profile';
 import { ownVoteSummary, startingVoteCount, voteButtonStates } from '../utils/decision-own-vote';
-import { LOCAL_COMMUNITY_STRIP, formatDate, formatHundredths, formatNumber, inCapitalsOf, isHundredths, isJuryVote, juryTurnoutLine, juryTurnoutOf, t, tn, word, type WordKey } from '@beanpool/core';
+import { LOCAL_COMMUNITY_STRIP, decisionShownWords, formatDate, formatHundredths, formatNumber, inCapitalsOf, isHundredths, isJuryVote, juryTurnoutLine, juryTurnoutOf, t, tn, word, type WordKey } from '@beanpool/core';
 import {
     DECISION_CARD_WORDS, NO_TRADE_POOL_VOTE_MESSAGE, caseHiddenLine, electorateLine, isOwnRemoval, isPauseVote, keepSuspensionHeadline, minYesLine,
     notExecutedLine, ownerDecisionLine, pauseVoteBody, pauseVoteHeadline, poolVoteBlocker, proposedByLine, replyHeading, replyTakenDownLine, secondPauseLine, turnoutLine,
@@ -1004,10 +1004,10 @@ export function DecideSection({
                                     </View>
 
                                     {/* Title & Description; a case an admin hid as false, in its place (Amendment A point 4) */}
-                                    <Text style={styles.decisionTitle}>{item.title}</Text>
+                                    <Text style={styles.decisionTitle}>{decisionShownWords(item).title}</Text>
                                     {item.caseHiddenAt
                                         ? <Text style={styles.caseHiddenText} testID="removal-case-hidden">{caseHiddenLine(item.caseHiddenReason)}</Text>
-                                        : <Text style={styles.decisionDesc}>{item.description}</Text>}
+                                        : <Text style={styles.decisionDesc}>{decisionShownWords(item).description}</Text>}
 
                                     {/* Emergency suspension: the node opened this vote when an admin suspended someone (answer L) */}
                                     {item.effect === 'keep_suspension' && (
@@ -1263,10 +1263,10 @@ export function DecideSection({
                                         </View>
                                     </View>
 
-                                    <Text style={styles.decisionTitle}>{item.title}</Text>
+                                    <Text style={styles.decisionTitle}>{decisionShownWords(item).title}</Text>
                                     {item.caseHiddenAt
                                         ? <Text style={styles.caseHiddenText} testID="removal-case-hidden">{caseHiddenLine(item.caseHiddenReason)}</Text>
-                                        : <Text style={styles.decisionDesc}>{item.description}</Text>}
+                                        : <Text style={styles.decisionDesc}>{decisionShownWords(item).description}</Text>}
 
                                     {removalCaseParts(item, false)}
 

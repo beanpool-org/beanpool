@@ -109,7 +109,7 @@ describe('OwnAddressCard: "Your own address" (HTTPS S4)', () => {
         expect(within(env).getByTestId('own-address-certificate').className).toContain('text-bp-ink-warning');
         expect(within(domain).getByTestId('own-address-certificate').className).toContain('text-bp-ink-success');
         // The one sentence the CLI, the manual and Settings all say.
-        expect(screen.getByTestId('own-address-nudge')).toHaveTextContent('A name survives a change of server; a number does not.');
+        expect(screen.getByTestId('own-address-nudge')).toHaveTextContent('A name stays the same when the server changes; a number does not.');
         expect(screen.getByTestId('own-address-card')).toHaveTextContent("from Let's Encrypt, with no Cloudflare account");
     });
 

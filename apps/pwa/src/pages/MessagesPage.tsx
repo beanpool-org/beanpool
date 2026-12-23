@@ -43,7 +43,7 @@ import { dmLineIsOld, dmOldLineRunStarts, DM_OLD_LINES_WORDS } from '@beanpool/c
 import { chatAboutOfOldLine } from '@beanpool/core';
 import { chatAuthorWords, chatLineWords } from '../lib/chat-line-words';
 import { dmKeyContext, dmListedPeer, lockForDm, lineMetadata, payloadForChat, isDmNotLocked, DmNotLockedError, dmNotLockedLine, isNodeReadableChat, type DmLineSeal, type LockedLine } from '../lib/dm-lock';
-import { chatAboutDrafts, chatAboutOfLine, hasChatAbout, metadataWithAbout, sealChatAbout, type ChatAbout, formatHundredths, isHundredths } from '@beanpool/core';
+import { chatAboutDrafts, chatAboutOfLine, hasChatAbout, metadataWithAbout, sealChatAbout, type ChatAbout, formatHundredths, dealChatLine } from '@beanpool/core';
 import { holdConversation, lockedGroupsOrNull, sendRouteOf, groupIdKey, startedDm, GROUP_HOLD_STARTED_DM_TEXT, GROUP_HOLD_UNREAD_TEXT, GROUP_HOLD_UNREAD_OPEN_TEXT, GROUP_CHAT_IS_DM_TEXT } from '../lib/group-hold';
 import { encodePlaintext } from '../lib/e2e-crypto';
 import { groupKeyring, GroupChatKeyError, GroupKeysRequestError, GROUP_KEY_WAITING_TEXT, type GroupKeyring } from '../lib/group-chat-keys';
@@ -179,15 +179,6 @@ function conversationDate(iso: string): string {
     return isNaN(d.getTime()) ? '' : formatDate(d, 'day-month-year');
 }
 
-/**
- * A trade line's amount for tn(), from the node's whole hundredths (the system line's `amount_c`, engine/escrow.ts): the count
- * in Beans picks the form, `{ n }` is the figure as every figure is written (formatHundredths). Null for no amount, 0 or
- * anything that is not whole hundredths: the line then says it without a figure.
- */
-function tradeAmount(amount_c: unknown): { n: number; values: { n: string } } | null {
-    return isHundredths(amount_c) && amount_c > 0 ? { n: amount_c / 100, values: { n: formatHundredths(amount_c) } } : null;
-}
-
 interface Props {
     identity: BeanPoolIdentity;
     openConversationId?: string | null;
@@ -213,8 +204,6 @@ function formatSystemMessage(msg: any, myPubkey: string, userTransactions: any[]
         if (msg.metadata) metaObj = JSON.parse(msg.metadata);
     } catch {}
 
-    const sum = tradeAmount(metaObj?.amount_c);
-
     const getSellerPublicKey = (postId?: string) => {
         if (!postId) return undefined;
         if (userTransactions instanceof Map) {
@@ -229,24 +218,13 @@ function formatSystemMessage(msg: any, myPubkey: string, userTransactions: any[]
         const deal = typeof metaObj?.transactionId === 'string' ? dealsById?.get(metaObj.transactionId) : undefined;
         const counted = itemTrustLine(metaObj, deal?.buyerCallsign, deal?.postTitle);
         if (counted) return counted;
-        return sum ? tn(sum.n, '{n} Beans held in trust.', '{n} Beans held in trust.', sum.values) : t('Beans held in trust.');
     }
 
-    if (msg.systemType === 'ESCROW_RELEASED') {
-        // Find transaction to see who is the seller (provider)
-        const sellerPubkey = metaObj?.sellerPubkey || getSellerPublicKey(metaObj?.postId);
-        
-        const isSeller = sellerPubkey === myPubkey;
-        if (isSeller) {
-            return sum ? tn(sum.n, 'Payment of {n} Beans released to you.', 'Payment of {n} Beans released to you.', sum.values) : t('Payment of Beans released to you.');
-        } else {
-            return sum ? tn(sum.n, 'Payment of {n} Beans released to the provider.', 'Payment of {n} Beans released to the provider.', sum.values) : t('Payment of Beans released to the provider.');
-        }
-    }
-
-    if (msg.systemType === 'ESCROW_CANCELLED') {
-        return t('Trust hold cancelled and funds refunded.');
-    }
+    // A deal's line (held in trust, released, cancelled, a settled dispute): from its type and data, in the member's
+    // language (core deal-chat-lines.ts), never the node's English copy. The provider's key from the deal when the line
+    // doesn't carry it.
+    const dealLine = dealChatLine(msg.systemType, metaObj, myPubkey, metaObj?.sellerPubkey ? null : getSellerPublicKey(metaObj?.postId));
+    if (dealLine !== null) return dealLine;
 
     // Fallback: clean up Ʀ or R in the ciphertext
     let txt = msg.ciphertext || '';

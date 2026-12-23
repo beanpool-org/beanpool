@@ -13,7 +13,7 @@
  * - Gone (`left`, `hidden`, `request`): "You're no longer in this chat." and Remove; the card never drops itself.
  */
 import {
-    DM_LINE_NOT_ENCRYPTED_TEXT, HOME_CHAT_KINDS, homeChatPicked, readChatSettings, t, tn, word,
+    DM_LINE_NOT_ENCRYPTED_TEXT, HOME_CHAT_KINDS, dealChatLine, homeChatPicked, readChatSettings, t, tn, word,
     type HomeChatCard, type HomeChatKind, type HomeChatLine, type HomeChatSettings,
 } from '@beanpool/core';
 import type { HomeCardInstance } from '@beanpool/core';
@@ -145,7 +145,9 @@ export function chatLineView(line: HomeChatLine, kind: HomeChatKind, me: string 
     if (isRemoved(line)) {
         return { ...base, who: null, text: tombstoneWords({ senderId: line.author, metadata: parse(line.metadata ?? line.sealed?.metadata) ?? undefined }, chatKindOf(kind)) };
     }
-    if (line.type === 'system' || line.author === 'SYSTEM') return { ...base, who: null, text: chatLineWords(line.text ?? '') };
+    // The node's own line: a deal's from its type and data in the member's language (core deal-chat-lines.ts), any other by
+    // its English through Talk's table.
+    if (line.type === 'system' || line.author === 'SYSTEM') return { ...base, who: null, text: dealChatLine(line.systemType, line.metadata ?? null, me) ?? chatLineWords(line.text ?? '') };
     if (!opened || opened.knownDm) return { ...base, who: null, text: '…' };
     const got = opened?.lines.get(line.id);
     if (got?.kind === 'hidden') return null;

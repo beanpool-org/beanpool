@@ -115,7 +115,7 @@ export const ARCHETYPES: Record<ArchetypeKey, ArchetypeInfo> = {
         key: 'guardian',
         name: word('The Guardian'),
         emoji: '🛡️',
-        tagline: word('Loyalty, Trust & Resilience'),
+        tagline: word('Loyalty, Trust & Follow-through'),
         description: word('You prefer to plan ahead, look after shared resources and keep commitments. Works best when roles are clear and people follow through on what they say.'),
         superpowers: [
             word('Anticipating risks and preparing backup solutions'),

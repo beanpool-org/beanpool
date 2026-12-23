@@ -14,8 +14,8 @@ interface Props {
     onCreated: () => void;
     identity: BeanPoolIdentity | null;
     /** Not read since removal by vote S3: it fed the removal's debt line, and a removal is no longer proposed here. */
-    /** The Commons pot, whole hundredths of a Bean. */
-    commonsBalance: number;
+    /** The Commons pot, whole hundredths of a Bean; null while the page doesn't know it. */
+    commonsBalance: number | null;
     members?: Array<{ publicKey: string; callsign?: string; balance?: number }>;
     treasuries?: Array<{ publicKey: string; name: string; balance?: number; lifecycle?: string | null }>;
 }

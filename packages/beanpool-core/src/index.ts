@@ -205,6 +205,7 @@ export * from './market-card-shell.js';
 export * from './photo-focus.js';
 export * from './pins.js';
 export * from './fresh-banner.js';
+export * from './friend-removal.js';
 export * from './map-stack.js';
 export * from './map-area-ring.js';
 export * from './map-type-filter.js';

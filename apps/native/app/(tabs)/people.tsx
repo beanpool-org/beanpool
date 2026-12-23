@@ -3,7 +3,8 @@ import { MemberAvatar } from '../../components/MemberAvatar';
 import { AddedYouLines } from '../../components/AddedYouLines';
 import { View, Text, StyleSheet, FlatList, Pressable, Image, ActivityIndicator, Platform, DeviceEventEmitter, Modal, Switch } from 'react-native';
 import { MaterialCommunityIcons } from '@expo/vector-icons';
-import { getDb, getFriendsLocal, addFriendLocal, removeFriendLocal, createConversationApi } from '../../utils/db';
+import { getDb, getFriendsLocal, addFriendLocal, createConversationApi } from '../../utils/db';
+import { askRemoveFriend } from '../../components/friend-remove-ask';
 import { getBlockedUsers, BLOCKLIST_UPDATED_EVENT } from '../../utils/blocklist';
 import { useIdentity } from '../IdentityContext';
 import { buildSignedHeaders } from '../../utils/crypto';
@@ -129,6 +130,8 @@ export default function PeopleScreen() {
         emptyEmoji: { fontSize: 56, marginBottom: 16 },
         emptyTitle: { fontSize: 18, fontWeight: 'bold', color: colors.text.heading, marginBottom: 8 },
         emptyDesc: { fontSize: 14, color: colors.text.secondary, textAlign: 'center', lineHeight: 20 },
+        emptyLink: { minHeight: 44, justifyContent: 'center' as const },
+        emptyLinkText: { textDecorationLine: 'underline' as const },
 
         list: { padding: 16 },
         infoBanner: { backgroundColor: theme === 'dark' ? colors.surface.subtle : palette.green50, padding: 12, borderRadius: 14, borderWidth: 1, borderColor: theme === 'dark' ? colors.border.default : palette.green100, marginBottom: 16 },
@@ -1221,7 +1224,14 @@ export default function PeopleScreen() {
                         {identity?.publicKey ? <View style={{ alignSelf: 'stretch' }}><AddedYouLines myKey={identity.publicKey} onAddedBack={() => loadFriends(true)} /></View> : null}
                         <Text style={styles.emptyEmoji}>👫</Text>
                         <Text style={styles.emptyTitle}>{t('No friends yet')}</Text>
-                        <Text style={styles.emptyDesc}>{t('Go to Community to browse members and add friends.')}</Text>
+                        {/* The line takes the member there, as the web's "Community" does (the pill above, the same way). */}
+                        <Pressable
+                            accessibilityRole="link"
+                            style={styles.emptyLink}
+                            onPress={() => { setView('community'); setFromNotice(false); router.setParams({ view: 'community' }); }}
+                        >
+                            <Text style={[styles.emptyDesc, styles.emptyLinkText]}>{t('Go to Community to browse members and add friends.')}</Text>
+                        </Pressable>
                     </View>
                 ) : (
                     <FlatList
@@ -1278,14 +1288,9 @@ export default function PeopleScreen() {
                                         accessibilityHint={t('Removes this person from your friends')}
                                         style={styles.removeFriendBtn}
                                         onPress={() => {
-                                            Alert.alert(t('Remove Friend'), t('Remove {name} from your friends?', { name: item.callsign }), [
-                                                { text: t('Cancel'), style: 'cancel' },
-                                                { text: t('Remove'), style: 'destructive', onPress: async () => {
-                                                    if (!identity?.publicKey) return;
-                                                    await removeFriendLocal(identity.publicKey, item.publicKey);
-                                                    loadFriends();
-                                                }}
-                                            ]);
+                                            if (!identity?.publicKey) return;
+                                            // The community first, then this list; one that didn't go through is said (friend-remove-ask.ts).
+                                            askRemoveFriend({ myKey: identity.publicKey, friendKey: item.publicKey, name: item.callsign, onRemoved: () => loadFriends() });
                                         }}
                                     >
                                         <Text style={styles.removeFriendBtnText}>✕</Text>
@@ -1490,14 +1495,15 @@ export default function PeopleScreen() {
                                         onPress={async () => {
                                             if (!identity?.publicKey) return;
                                             if (isFriend) {
-                                                await removeFriendLocal(identity.publicKey, item.public_key);
-                                            } else {
-                                                // Refused by the node (100 adds a day, or someone you blocked): said, not dropped.
-                                                try {
-                                                    await addFriendLocal(identity.publicKey, item.public_key);
-                                                } catch (e: any) {
-                                                    Alert.alert(t('Not added'), e?.message ? signedRequestWords(e.message) : t('Your community did not add them.'));
-                                                }
+                                                // Asked first, as on Friends; the community removes them before this list does.
+                                                askRemoveFriend({ myKey: identity.publicKey, friendKey: item.public_key, name: item.callsign, onRemoved: () => loadFriends() });
+                                                return;
+                                            }
+                                            // Refused by the node (100 adds a day, or someone you blocked): said, not dropped.
+                                            try {
+                                                await addFriendLocal(identity.publicKey, item.public_key);
+                                            } catch (e: any) {
+                                                Alert.alert(t('Not added'), e?.message ? signedRequestWords(e.message) : t('Your community did not add them.'));
                                             }
                                             loadFriends();
                                         }}

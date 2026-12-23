@@ -69,7 +69,7 @@ import { ArchetypeQuizModal } from '../components/ArchetypeQuizModal';
 import { SuggestChangeForm } from '../components/SuggestChangeForm';
 import { adoptWorkingStyle, keepQuizResult, publishQuizResult, shownWorkingStyle } from '../lib/working-style';
 import { RemoveWorkingStyleButton } from '../components/RemoveWorkingStyleButton';
-import { parseArchetype, ARCHETYPES, FEEDBACK_LIVE, BEANPOOL_WEBSITE_URL, beanPoolSettingsEntries, type QuizResult } from '@beanpool/core';
+import { parseArchetype, ARCHETYPES, FEEDBACK_LIVE, BEANPOOL_WEBSITE_URL, beanPoolSettingsEntries, friendRemovalNoneThere, type QuizResult } from '@beanpool/core';
 import { MemberGuide } from '../components/MemberGuide';
 import { BoldWords } from '../components/BoldWords';
 import { Sentence } from '../components/Sentence';
@@ -590,7 +590,12 @@ export function SettingsPage({ identity, onIdentityUpdated, onBack, themePrefere
         setBlockedActionError(null);
         setBlockedBusy(`friend:${pubkey}`);
         try {
-            await removeFriendApi(identity.publicKey, pubkey);
+            try {
+                await removeFriendApi(identity.publicKey, pubkey);
+            } catch (e: any) {
+                // The community had no such friend: nothing left to remove, so it is done (core friendRemovalNoneThere).
+                if (!friendRemovalNoneThere(e?.message)) throw e;
+            }
             setBlockedFriends(prev => { const next = new Set(prev); next.delete(pubkey); return next; });
             setRemovedFriends(prev => new Set(prev).add(pubkey));
         } catch (e: any) {

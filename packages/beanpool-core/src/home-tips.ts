@@ -45,14 +45,18 @@ const invitesHere = (n: TipsNode, role: TipsRole) =>
 const decideHere = (n: TipsNode) => n.features.decisions !== false && beansOn(n);
 const always = () => true;
 
-/** Every tip, in the order a member meets them (design §3; wording approved by the founder 8 Oct 2026, word for word). */
+/**
+ * Every tip, in the order a member meets them (design §3; wording approved by the founder 8 Oct 2026, word for word). The two
+ * Offer tips start "In the Market," since 23 Dec 2026 (W5 of that day's bug + UX sweep): the web's Home has no + ADD POST, so
+ * a bare "Tap + ADD POST" named a button that wasn't there; the Market has it on both apps.
+ */
 export const HOME_TIPS: readonly HomeTip[] = [
     { id: 'what-this-is', when: always, guide: 'how-it-works',
         text: word('BeanPool is neighbours helping neighbours. You offer what you can do or spare, and ask for what you need.') },
     { id: 'offer', when: beansOn, guide: 'posting',
-        text: word('Tap + ADD POST to put up an Offer: bread, a lift, an hour of your time. Post an Offer before a Need, so everyone brings something.') },
+        text: word('In the Market, tap + ADD POST to put up an Offer: bread, a lift, an hour of your time. Post an Offer before a Need, so everyone brings something.') },
     { id: 'offer-global', when: n => !beansOn(n), guide: 'posting',
-        text: word("Tap + ADD POST to put up something free or for swap. A Need is something you're looking for.") },
+        text: word("In the Market, tap + ADD POST to put up something free or for swap. A Need is something you're looking for.") },
     { id: 'beans', when: beansOn, guide: 'how-it-works',
         text: word("Beans count help given and received. Everyone starts at zero, and zero is a fine place to be: it means you've given as much as you've got.") },
     { id: 'no-beans', when: n => !beansOn(n), guide: 'posting',

@@ -231,3 +231,11 @@ describe('home tips: rotation and stopping (design §1)', () => {
         expect(localDay(new Date(2026, 9, 9, 0, 1))).toBe('2026-10-09');
     });
 });
+
+describe('a tip that names a button says where the button is (W5 of the 23 Dec 2026 sweep)', () => {
+    it('"+ ADD POST" is in the Market on both apps, never on the web\'s Home, where the Tips card is drawn', () => {
+        const naming = HOME_TIPS.filter(tip => /ADD POST/.test(tip.text) || /ADD POST/.test(tip.dragText ?? ''));
+        expect(naming.map(tip => tip.id)).toEqual(['offer', 'offer-global']);
+        for (const tip of naming) expect(tip.text).toMatch(/^In the Market, tap \+ ADD POST /);
+    });
+});

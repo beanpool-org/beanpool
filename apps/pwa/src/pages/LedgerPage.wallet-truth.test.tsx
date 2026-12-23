@@ -144,7 +144,7 @@ describe('the Wallet after Send: every case of the send\'s answer and the reads 
         await screen.findByTestId('ledger-txns-failed');
         await fillSend();
         // A read starts and is answered only after the send, with the balance and list from before it.
-        let answerOld: (v: unknown) => void = () => {};
+        let answerOld: (v: ReturnType<typeof balanceOf>) => void = () => {};
         vi.mocked(getBalance).mockImplementationOnce(() => new Promise(r => { answerOld = r; }));
         vi.mocked(getTransactions).mockResolvedValueOnce([OLD_ROW] as any);
         await act(async () => { fireEvent.click(screen.getByRole('button', { name: 'Try again' })); });

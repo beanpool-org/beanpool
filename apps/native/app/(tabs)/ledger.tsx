@@ -38,7 +38,7 @@ import { palette } from '../../constants/colors';
 import {
     PER_COUNTERPARTY_VOLUME_CAP, PROTOCOL_CONSTANTS, TIER_LEVELS, memberLevel, monthlyCirculation, CIRCULATION_FREE_BEANS, beans,
     t, tn, word, formatDate, formatNumber, formatHundredths, parseHundredths, amountRefusalWords, isAmbiguousAmount, type TierName, type WordKey,
-    ledgerBudget, formatHistoryLine, VOUCH_PRESET_WORDS, creditStandingCard,
+    ledgerBudget, formatHistoryLine, VOUCH_PRESET_WORDS, creditStandingCard, sentLine, walletListView, WALLET_TRUTH_WORDS,
 } from '@beanpool/core';
 import { askMyVouching, type MyVouching } from '../../utils/vouchers';
 import { AskForMore } from '../../components/AskForMore';
@@ -78,7 +78,8 @@ const NO_BALANCE = {
 
 /** A balance with its sign, from whole hundredths: "+49.25", "−9.82", "+500" (a true minus, as formatHundredths writes it). */
 const signedBalance = (c: number) => `${c >= 0 ? '+' : ''}${formatHundredths(c)}`;
-const NO_TXNS: any[] = [];
+/** The transactions before the member's own have been read: null, never [], so nothing says "No transactions yet" (S5 = P33). */
+const NO_TXNS: any[] | null = null;
 
 // Inverse of the curve: qualified value needed to reach a target earned credit.
 function valueForEarned(target: number): number {
@@ -169,7 +170,9 @@ export default function LedgerScreen() {
         });
     }, [colors]);
 
-    const [heldTxns, setTxns] = useState<any[]>(NO_TXNS);
+    const [heldTxns, setTxns] = useState<any[] | null>(NO_TXNS);
+    // The latest transactions read failed: the list keeps what it had and says so, with Try again (core walletListView).
+    const [txnsReadFailed, setTxnsReadFailed] = useState(false);
     // This phone's block list for this account: Beans from someone on it show the neutral line, not their note.
     const [blocked, setBlocked] = useState<ReadonlySet<string>>(new Set());
     const [heldBalance, setBalanceState] = useState<any>(NO_BALANCE);
@@ -179,6 +182,8 @@ export default function LedgerScreen() {
     const [heldSample, setHeldSample] = useState(false);
     const balanceState = heldSample === preview ? heldBalance : NO_BALANCE;
     const txns = heldSample === preview ? heldTxns : NO_TXNS;
+    // What the list draws: Example Valley's rows in preview, else the member's own as last read (core walletListView).
+    const listView = walletListView(txns, preview ? false : txnsReadFailed);
     // The credit card waits for the member's own line (round 2 of #3134): before it is read, or with none of the node's
     // figures on this phone yet (getBalance's `lineKnown: false`, a first open), an answer reads as "no credit line yet",
     // which is untrue for most. `balanceUnread`: that read failed, so the card says so, with Try again.
@@ -234,6 +239,8 @@ export default function LedgerScreen() {
     const [sending, setSending] = useState(false);
     const [sendError, setSendError] = useState<string | null>(null);
     const [sendSuccess, setSendSuccess] = useState(false);
+    // What the node took: "✓ Sent 20 Beans to Rob" (core sentLine), the web's words (bug sweep B2, S11).
+    const [sentWords, setSentWords] = useState<string | null>(null);
     React.useEffect(() => {
         if (!sendSuccess) return;
         const timer = setTimeout(() => {
@@ -498,7 +505,10 @@ export default function LedgerScreen() {
                     .then(latest((read: unknown) => setBalanceUnread(read === null)))
                     .catch(() => latest(setBalanceUnread)(true));
             })).catch((e) => { console.error(e); latest(setBalanceUnread)(true); });
-            getTransactions(identity.publicKey).then(latest(setTxns)).catch(console.error);
+            // A failed read keeps the list it had and says so: never "No transactions yet" (P33).
+            getTransactions(identity.publicKey)
+                .then(latest((rows: any[]) => { setTxns(rows); setTxnsReadFailed(false); }))
+                .catch(() => latest(setTxnsReadFailed)(true));
             getBlockedUsers().then(list => setBlocked(new Set(list))).catch(() => {});
             getEscrowTotal(identity.publicKey).then(latest(setEscrowTotal)).catch(() => {});
             getPledgeHistory(identity.publicKey).then(latest(setPledgeHistory)).catch(() => {});
@@ -586,9 +596,12 @@ export default function LedgerScreen() {
             return;
         }
         setSending(true); setSendError(null); setSendSuccess(false);
+        // Named before the form is cleared: who the node was asked to send to.
+        const sentTo = recipientName ?? null;
         try {
             await sendTransfer(identity.publicKey, sendTo, amount_c, sendMemo || '');
             hapticSuccess();
+            setSentWords(sentLine(amount_c, sentTo));
             setSendSuccess(true);
             setSendTo(''); setSendEnterprise(null); setSendAmount(''); setSendMemo(''); setMemberSearch('');
             loadData();
@@ -1232,7 +1245,7 @@ export default function LedgerScreen() {
                             </>
                         )}
                         {sendError && <View style={styles.errBox}><Text style={styles.errText}>{sendError}</Text></View>}
-                        {sendSuccess && <View style={styles.okBox}><Text style={styles.okText}>{sendKind === 'credit' ? t('✓ Given!') : t('✓ Sent!')}</Text></View>}
+                        {sendSuccess && <View style={styles.okBox} testID="send-ok" accessibilityLiveRegion="polite"><Text style={styles.okText}>{sendKind === 'credit' ? t('✓ Given!') : sentWords}</Text></View>}
                         {(sendKind === 'credit' || canSend) && (() => {
                             const credit = sendKind === 'credit';
                             const off = sending || !sendTo || !sendAmount || (credit && (giftOffer?.canGive ?? 0) <= 0);
@@ -1256,6 +1269,15 @@ export default function LedgerScreen() {
                 {/* In preview Export is the marker's action on a full-width row of its own, like Send Beans: button and pill
                     don't fit beside the heading at 320 dp and 1.3× text. The pill stays, so it never reads as a live export. */}
                 {preview && <View style={styles.exportPreviewRow} testID="ledger-export-row"><LocalCommunityMark variant="action" feature="beans" label={t('Export CSV')} /></View>}
+                {/* A transactions read that failed: said here, above the last list there was, with Try again (P33). */}
+                {listView.failed && (
+                    <View style={styles.errBox} testID="ledger-txns-failed" accessibilityRole="alert">
+                        <Text style={styles.errText}>{t(WALLET_TRUTH_WORDS.txnsFailed)}</Text>
+                        <Pressable style={[styles.confirmBtn, { marginTop: 10, minHeight: 44, justifyContent: 'center' }]} accessibilityRole="button" testID="ledger-txns-retry" onPress={() => loadData()}>
+                            <Text style={styles.confirmBtnText}>{t(WALLET_TRUTH_WORDS.tryAgain)}</Text>
+                        </Pressable>
+                    </View>
+                )}
             </View>
         );
     };
@@ -1451,7 +1473,7 @@ export default function LedgerScreen() {
                 onScroll={onListScroll}
                 scrollEventThrottle={16}
                 style={{ flex: 1, backgroundColor: colors.surface.page }}
-                data={activeTab === 'financials' ? txns : []}
+                data={activeTab === 'financials' ? (txns ?? []) : []}
                 // A change of the block list redraws the lines, which read it (renderTxn).
                 extraData={blocked}
                 keyExtractor={item => item.id}
@@ -1464,7 +1486,11 @@ export default function LedgerScreen() {
                 keyboardShouldPersistTaps="handled"
                 contentContainerStyle={{ padding: 16, paddingBottom: 48 }}
                 showsVerticalScrollIndicator={false}
-                ListEmptyComponent={activeTab === 'financials' ? <Text style={{ textAlign: 'center', color: colors.text.muted, paddingTop: 32, fontSize: 14 }}>{t('No transactions yet.')}</Text> : null}
+                // "No transactions yet." only from a read that answered with none (core walletListView, P33); before the first, a quiet wait.
+                ListEmptyComponent={activeTab !== 'financials' ? null
+                    : listView.empty ? <Text style={{ textAlign: 'center', color: colors.text.muted, paddingTop: 32, fontSize: 14 }}>{t('No transactions yet.')}</Text>
+                    : listView.waiting ? <Text testID="ledger-txns-waiting" style={{ textAlign: 'center', color: colors.text.muted, paddingTop: 32, fontSize: 14 }}>{t(WALLET_TRUTH_WORDS.txnsWaiting)}</Text>
+                    : null}
             />
 
             </View>

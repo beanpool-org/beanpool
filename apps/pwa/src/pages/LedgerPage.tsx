@@ -36,7 +36,7 @@ import { useMembersOnDemand, useMemberSearch, getMembersWhole, membersByKeys, ME
 import { creditLineCard, knownFrozenPartNote, frozenDebitLine, KNOWN_FROZEN } from '../lib/credit-line-card';
 import { LocalCommunityAction, LocalCommunityStrip, type LocalCommunityWays } from '../components/LocalCommunityMark';
 import { SampleHeader, sampleLedger, type LedgerRowView } from '../components/ShowcasePreviews';
-import { t, tn, word, splitBold, monthlyCirculation, CIRCULATION_FREE_BEANS, formatDate, formatNumber, formatHundredths, amountRefusalWords, isAmbiguousAmount, parseHundredths, enterpriseSendRecipient, type WordKey } from '@beanpool/core';
+import { t, tn, word, splitBold, monthlyCirculation, CIRCULATION_FREE_BEANS, formatDate, formatNumber, formatHundredths, amountRefusalWords, isAmbiguousAmount, parseHundredths, enterpriseSendRecipient, sentLine, walletListView, WALLET_TRUTH_WORDS, type WordKey } from '@beanpool/core';
 import { useReadsOwn, resetReaderFeaturesOnce } from '../lib/features';
 import { getCreditGiftOffer, giveCreditLine, type CreditGiftOffer } from '../lib/credit-gift';
 import { resetCommunityInfoOnce } from '../lib/visitor-lobby-gate';
@@ -180,7 +180,10 @@ export function LedgerPage({ identity, onNavigate, isMember, preview = false, wa
     const [showBudgetModal, setShowBudgetModal] = useState(false);
     // The sheet a tap on the credit card opens, "Your Beans and your credit line" (slice R2).
     const [showCreditSheet, setShowCreditSheet] = useState(false);
-    const [txns, setTxns] = useState<Transaction[]>([]);
+    // The member's transactions as the node last answered them: null until a read has answered (never [] for "not read"), and
+    // kept when a later read fails, which `txnsReadFailed` says (core walletListView; bug sweep B2, S5).
+    const [txns, setTxns] = useState<Transaction[] | null>(null);
+    const [txnsReadFailed, setTxnsReadFailed] = useState(false);
     const [members, setMembers] = useState<Member[]>([]);
     const [loading, setLoading] = useState(true);
     const [error, setError] = useState<string | null>(null);
@@ -195,6 +198,10 @@ export function LedgerPage({ identity, onNavigate, isMember, preview = false, wa
     const [sendAmount, setSendAmount] = useState('');
     const [sendMemo, setSendMemo] = useState('');
     const [sending, setSending] = useState(false);
+    // The node has taken a send: "✓ Sent 20 Beans to Rob" (core sentLine), where the form was, until Send opens again. A read
+    // after it that fails never takes its place (bug sweep B2, S11: the form went with nothing said, and a failed re-read put
+    // "Failed to load balance" up, so a member could send again).
+    const [sentNote, setSentNote] = useState<string | null>(null);
     // The Credit line tab beside Beans on Send (slice G1, lib/credit-gift.ts): the node's answer at each refresh, never a
     // copy; null (or not offered) is no tab. `sendKind`: which tab the form is on; `giftNote`: the node's refusal or the
     // given line, in the form.
@@ -266,7 +273,9 @@ export function LedgerPage({ identity, onNavigate, isMember, preview = false, wa
         return () => { isMountedRef.current = false; };
     }, []);
 
-    const refresh = useCallback(async () => {
+    // `quiet`: a read after the member's own action (a send, a gift) whose failure is not put in the page's error line, where it
+    // would read as that action's failure; the card still says the balance couldn't be read.
+    const refresh = useCallback(async (opts?: { quiet?: boolean }) => {
         if (!viewerIsMember || preview) {
             // Same approach as the enterprise page: a guest has no balance on the node, so don't ask.
             setError(null);
@@ -281,7 +290,8 @@ export function LedgerPage({ identity, onNavigate, isMember, preview = false, wa
             try {
                 const [bal, txn, mem, gift] = await Promise.all([
                     getBalance(myKey).catch(() => null),
-                    getTransactions(myKey).catch(() => []),
+                    // null, not [], when the list couldn't be read: a failed read is never "No transactions yet" (S5).
+                    getTransactions(myKey).catch(() => null),
                     // null, not [], when the list couldn't be read (the node busy with heavy lists answers 503):
                     // the Send picker keeps who it had and the next refresh reads them again.
                     // Read only once the node has said it reads whole (the effect below reads them when it says so).
@@ -294,6 +304,10 @@ export function LedgerPage({ identity, onNavigate, isMember, preview = false, wa
                 // fail meant a blip on getBalance alone left the previous balance on screen,
                 // stamped the refresh as successful, and started the cooldown — so the stale
                 // number could stand until the 300s backstop with no error shown.
+                // The list is the list's own read: kept and said to have failed, whether or not the balance came.
+                if (isMountedRef.current) {
+                    if (txn) { setTxns(txn); setTxnsReadFailed(false); } else setTxnsReadFailed(true);
+                }
                 if (!bal) {
                     throw new Error(t('Failed to load balance'));
                 }
@@ -302,7 +316,6 @@ export function LedgerPage({ identity, onNavigate, isMember, preview = false, wa
                 setBalanceReadFailed(false);
                 setGiftOffer(gift);
                 getMyVouching().then(v => { if (isMountedRef.current) setMyVouching(v); }).catch(() => {});
-                setTxns(txn);
                 if (mem) setMembers(mem.filter(m => m.publicKey !== myKey));
                 setError(null);
                 // Stamped on SUCCESS only. In `finally` a FAILED refresh counted as a refresh,
@@ -310,7 +323,7 @@ export function LedgerPage({ identity, onNavigate, isMember, preview = false, wa
                 // until the 300s backstop, which is exactly the window this stage widened.
                 lastRefreshTimeRef.current = Date.now();
             } catch (e: any) {
-                if (viewerIsMemberRef.current) setError(e.message || t('Failed to load'));
+                if (viewerIsMemberRef.current && !opts?.quiet) setError(e.message || t('Failed to load'));
                 if (isMountedRef.current) setBalanceReadFailed(true);
                 throw e;
             } finally {
@@ -322,6 +335,17 @@ export function LedgerPage({ identity, onNavigate, isMember, preview = false, wa
         refreshPromiseRef.current = p;
         return p;
     }, [myKey, viewerIsMember, preview, readsBeans]);
+
+    /**
+     * The read after the member's own action: a fresh one, started after the node took it (a read already in flight may have
+     * been answered before, and would show the balance and list from before the send: S audit U2), and quiet (above). Its
+     * failure is caught here, outside the action's own try, so it never becomes the action's line.
+     */
+    const rereadAfterAction = useCallback(() => {
+        const inFlight = refreshPromiseRef.current;
+        const fresh = () => refresh({ quiet: true });
+        return (inFlight ? inFlight.catch(() => {}).then(fresh) : fresh()).catch(() => {});
+    }, [refresh]);
 
     // The debt to the Commons, read once for both repayment cards (the notice above the tabs and the Wallet's row) and
     // again after a payment from either, with the balance: one copy, so the notice never shows a debt just paid in the
@@ -419,18 +443,24 @@ export function LedgerPage({ identity, onNavigate, isMember, preview = false, wa
         }
         setSending(true);
         setError(null);
+        setSentNote(null);
+        // Named before the form is cleared: who the node was asked to send to.
+        const sentTo = selectedMember?.callsign ?? null;
         try {
             await sendTransfer(myKey, sendTo, amount, sendMemo);
-            closeSend();
-            setSendTo('');
-            setSendAmount('');
-            setSendMemo('');
-            await refresh();
         } catch (e: any) {
             setError(e.message || t('Transfer failed'));
-        } finally {
             setSending(false);
+            return;
         }
+        // The node has taken it: from here nothing can say it failed (S11).
+        setSentNote(sentLine(amount, sentTo));
+        closeSend();
+        setSendTo('');
+        setSendAmount('');
+        setSendMemo('');
+        setSending(false);
+        void rereadAfterAction();
     }
 
     // The Credit line tab: the node checks every rule and answers a refusal in its own sentence, shown as it comes.
@@ -449,15 +479,17 @@ export function LedgerPage({ identity, onNavigate, isMember, preview = false, wa
         setGiftNote(null);
         try {
             await giveCreditLine(sendTo, amount);
-            setSendTo('');
-            setSendAmount('');
-            setGiftNote({ ok: true, words: t('✓ Given!') });
-            await refresh();
         } catch (e: any) {
             setGiftNote({ ok: false, words: e?.message || t('Transfer failed') });
-        } finally {
             setSending(false);
+            return;
         }
+        // Given: a balance read after it that fails never turns "✓ Given!" into a refusal (the same rule as Send, S11).
+        setSendTo('');
+        setSendAmount('');
+        setGiftNote({ ok: true, words: t('✓ Given!') });
+        setSending(false);
+        void rereadAfterAction();
     }
 
     // Send opened by another page with a recipient and a note (K8): the Beans tab with both filled in, once the member's own
@@ -479,6 +511,7 @@ export function LedgerPage({ identity, onNavigate, isMember, preview = false, wa
             setActiveTab('financials');
             setSendKind('beans');
             setGiftNote(null);
+            setSentNote(null);
             setShowSend(true);
         };
         // An enterprise's page (stall slice 3): named as the node's own read of it says, by its key; nobody if it isn't one the
@@ -506,6 +539,7 @@ export function LedgerPage({ identity, onNavigate, isMember, preview = false, wa
 
     /** Opens Send: on Beans when they can go, else on the Credit line tab; the node's offer read again as it opens. */
     function openSend() {
+        setSentNote(null);
         setActiveTab('financials');
         setSendKind(canSend ? 'beans' : 'credit');
         setGiftNote(null);
@@ -580,7 +614,7 @@ export function LedgerPage({ identity, onNavigate, isMember, preview = false, wa
         return (deals ?? []).find(d => d.id === id) ?? (deals ?? []).find(d => d.postId === id);
     };
     // The Wallet's rows: the member's own, or Example Valley's in preview (who it was with, and when, under each).
-    const rows: LedgerRow[] = sample ? sample.rows : txns.map(tx => {
+    const rows: LedgerRow[] = sample ? sample.rows : (txns ?? []).map(tx => {
         const isSent = tx.from === myKey;
         const at = new Date(tx.timestamp);
         const account = [tx.to, tx.from].find(k => typeof k === 'string' && k.startsWith(ESCROW_ACCOUNT));
@@ -600,6 +634,9 @@ export function LedgerPage({ identity, onNavigate, isMember, preview = false, wa
             dealPostId: account ? (dealOfAccount(account)?.postId ?? tx.memo?.match(LISTING_ID)?.[0] ?? null) : null,
         };
     });
+
+    // What the list draws (core walletListView): Example Valley's rows in preview, else the member's own as last read.
+    const listView = walletListView(sample ? sample.rows : txns, sample ? false : txnsReadFailed);
 
     // ⚡ Bolt: O(1) Map lookup for selected member recipient instead of O(M) .find() scans
     const membersMap = useMemo(() => new Map(members.map(m => [m.publicKey, m])), [members]);
@@ -1039,6 +1076,13 @@ export function LedgerPage({ identity, onNavigate, isMember, preview = false, wa
                                 : showSend ? t('✕ Cancel') : canSend ? <><span>💸</span> <span>{t('Send Beans')}</span></> : t('Give part of your credit line')}
                         </button>
 
+                        {/* The node has taken a send: said here, where the form was, until Send opens again (S11). */}
+                        {sentNote && !showSend && (
+                            <p data-testid="ledger-sent-note" role="status" className="rounded-xl p-3 mt-4 text-sm font-bold text-center break-words border bg-emerald-50 dark:bg-emerald-950/20 border-emerald-200 dark:border-emerald-800 text-emerald-700 dark:text-emerald-300">
+                                {sentNote}
+                            </p>
+                        )}
+
                         {/* Send Form */}
                         {showSend && (
                             <div className="animate-in fade-in slide-in-from-top-2 bg-nature-50 dark:bg-nature-950 border border-nature-200 dark:border-nature-800 rounded-2xl p-4 mt-4 shadow-inner">
@@ -1267,11 +1311,28 @@ export function LedgerPage({ identity, onNavigate, isMember, preview = false, wa
                         </button>}
                     </div>
 
-                    {rows.length === 0 ? (
+                    {/* core walletListView: "No transactions yet" only from a read that answered with none; a failed read says so,
+                        with Try again, above the last list there was (S5). */}
+                    {listView.failed && (
+                        <div role="alert" data-testid="ledger-txns-failed" className="bg-white dark:bg-nature-900 border border-nature-200 dark:border-nature-800 rounded-2xl p-4 mb-2.5 text-center shadow-sm">
+                            <p className="text-[14px] font-medium text-nature-700 dark:text-nature-200 mb-3">{t(WALLET_TRUTH_WORDS.txnsFailed)}</p>
+                            <button
+                                type="button"
+                                onClick={() => { refresh().catch(() => {}); }}
+                                className="min-h-[44px] px-4 rounded-xl border-0 bg-bp-commit-fill hover:bg-bp-commit-hover text-bp-commit-on text-sm font-bold cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-400"
+                            >
+                                {t(WALLET_TRUTH_WORDS.tryAgain)}
+                            </button>
+                        </div>
+                    )}
+                    {listView.waiting && (
+                        <p role="status" data-testid="ledger-txns-waiting" className="px-1 py-4 text-sm text-nature-600 dark:text-nature-300">{t(WALLET_TRUTH_WORDS.txnsWaiting)}</p>
+                    )}
+                    {listView.empty ? (
                         <div className="bg-white dark:bg-nature-900 border border-nature-200 dark:border-nature-800 rounded-2xl p-8 text-center text-nature-500 dark:text-nature-400 text-[14px] shadow-sm font-medium">
                             {t('No transactions yet. Start trading on the Marketplace!')}
                         </div>
-                    ) : (
+                    ) : listView.rows && (
                         <div className="flex flex-col gap-2.5">
                             {rows.map(({ id, sent: isSent, note, when, amount, dealPostId }) => {
                                 // A hold whose deal is known is one button to it (the listing, where the member's deal shows). Its note

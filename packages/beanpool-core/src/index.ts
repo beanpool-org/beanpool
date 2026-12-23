@@ -190,6 +190,7 @@ export * from './start-something.js';
 export * from './starter-offers.js';
 export * from './starter-sheet.js';
 export * from './gift-words.js';
+export * from './wallet-truth.js';
 export * from './gift-card.js';
 export * from './deal-step.js';
 export * from './not-seen.js';

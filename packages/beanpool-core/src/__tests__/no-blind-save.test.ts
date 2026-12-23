@@ -4,10 +4,12 @@
  * One table walks every way a profile Save can stand against what the form read: a read that failed, nothing changed,
  * each field changed alone, a field emptied, and the photo removed or picked. A second walks a switch's save: taken,
  * refused by an error, refused in the body, and overtaken by a newer tap. Each row names what the node is sent, and
- * nothing else may be in it.
+ * nothing else may be in it. A third walks two taps whose saves are both out, in each order of answers, and a last one
+ * walks every order of up to three taps and their answers, each answer taken or refused either way: once a switch's
+ * saves have all answered it shows what the node holds (review of #3448: two failed taps left the first tap's value).
  */
 import { describe, expect, it } from 'vitest';
-import { profileChangesToSend, settingSaver, type ContactShare, type ProfileFields } from '../no-blind-save.js';
+import { profileChangesToSend, settingSaver, type ContactShare, type ProfileFields, type SettingSaveResult } from '../no-blind-save.js';
 
 const PHOTO = 'data:image/jpeg;base64,/9j/held';
 const NEW_PHOTO = 'data:image/jpeg;base64,/9j/new';
@@ -120,4 +122,118 @@ describe('settingSaver: a switch saves its own key alone, and a save that fails 
         await chat;
         expect(shown).toEqual({ notify_chat: true, notify_escrow: false });
     });
+
+    // Review of #3448: the switch is read ON, tap 1 turns it OFF and its answer is slow, tap 2 turns it back ON before
+    // tap 1 answers. Whatever order the answers come in, the switch ends showing what the node holds: the newest tap the
+    // node took (taps reach it in the order they were made), or ON as read when it took neither.
+    const TWO_TAP_ROWS: { name: string; answers: [first: 1 | 2, firstOk: boolean, second: 1 | 2, secondOk: boolean]; shownAfter: boolean; tap1: Outcome; tap2: Outcome }[] = [
+        { name: 'two taps, both fail, tap 1 answers first: the switch shows what the node holds (on)', answers: [1, false, 2, false], shownAfter: true, tap1: 'overtaken', tap2: 'refused' },
+        { name: 'two taps, both fail, tap 2 answers first: the switch shows what the node holds (on)', answers: [2, false, 1, false], shownAfter: true, tap1: 'overtaken', tap2: 'refused' },
+        { name: 'tap 2 fails first, then tap 1 is taken: the switch shows off, as the node holds', answers: [2, false, 1, true], shownAfter: false, tap1: 'taken', tap2: 'refused' },
+        { name: 'tap 1 is taken, then tap 2 fails: the switch shows off, as the node holds', answers: [1, true, 2, false], shownAfter: false, tap1: 'taken', tap2: 'refused' },
+        { name: 'tap 1 fails, then tap 2 is taken: on, as the node holds', answers: [1, false, 2, true], shownAfter: true, tap1: 'overtaken', tap2: 'taken' },
+        { name: 'tap 2 is taken, then tap 1 is taken late: stays on (the node took tap 2 after tap 1)', answers: [2, true, 1, true], shownAfter: true, tap1: 'taken', tap2: 'taken' },
+    ];
+    for (const row of TWO_TAP_ROWS) {
+        it(row.name, async () => {
+            const saveSetting = settingSaver();
+            let shown = true;
+            const answer: Record<1 | 2, (ok: boolean) => void> = { 1: () => {}, 2: () => {} };
+            const tap = (n: 1 | 2) => saveSetting({
+                key: 'notify_chat', before: shown, next: !shown, show: (v) => { shown = v; },
+                send: () => new Promise((resolve, reject) => { answer[n] = (ok) => ok ? resolve({ success: true }) : reject(new Error('timeout')); }),
+            });
+            const results = { 1: tap(1), 2: tap(2) };
+            expect(shown).toBe(true);
+            const [first, firstOk, second, secondOk] = row.answers;
+            answer[first](firstOk);
+            await results[first];
+            answer[second](secondOk);
+            await results[second];
+            expect(shown).toBe(row.shownAfter);
+            const outcome = (r: SettingSaveResult): Outcome => r.saved ? 'taken' : 'overtaken' in r ? 'overtaken' : 'refused';
+            expect(outcome(await results[1])).toBe(row.tap1);
+            expect(outcome(await results[2])).toBe(row.tap2);
+        });
+    }
+});
+
+/**
+ * Every order of up to three taps on one switch and their answers (a tap answers only after it was made), each answer
+ * taken, thrown or `{ success: false }`. The node takes the taps in the order they were made, so it holds the newest tap
+ * it took, or the value as read when it took none. After every step:
+ *  - while the newest tap is out, the switch shows that tap's value (no older answer moves it under the member's finger);
+ *  - once the newest tap has answered, the switch shows what the node holds;
+ *  - a taken save answers `saved`, a refused one `refused` ("Not saved") when no newer tap was made, else `overtaken`;
+ *  - every save sends its own key alone, with that tap's value.
+ */
+describe('settingSaver: once every save has answered, the switch shows what the node holds (every order, up to three taps)', () => {
+    type Answer = 'taken' | 'throws' | 'success-false';
+    type Step = { tap: true } | { answer: number };
+    const ANSWERS: Answer[] = ['taken', 'throws', 'success-false'];
+
+    function orders(taps: number): Step[][] {
+        const all: Step[][] = [];
+        const walk = (made: number, waiting: number[], steps: Step[]) => {
+            if (made === taps && waiting.length === 0) { all.push(steps); return; }
+            if (made < taps) walk(made + 1, [...waiting, made], [...steps, { tap: true }]);
+            for (const i of waiting) walk(made, waiting.filter((w) => w !== i), [...steps, { answer: i }]);
+        };
+        walk(0, [], []);
+        return all;
+    }
+    function answerSets(taps: number): Answer[][] {
+        if (taps === 0) return [[]];
+        return answerSets(taps - 1).flatMap((rest) => ANSWERS.map((a) => [...rest, a]));
+    }
+    const label = (steps: Step[], answers: Answer[]) =>
+        steps.map((s) => 'tap' in s ? 'tap' : `answer ${s.answer + 1} ${answers[s.answer]}`).join(', ');
+
+    for (const taps of [1, 2, 3]) {
+        it(`${taps} tap${taps === 1 ? '' : 's'}: every order of answers, each taken or refused`, async () => {
+            let walked = 0;
+            for (const steps of orders(taps)) {
+                for (const answers of answerSets(taps)) {
+                    const name = label(steps, answers);
+                    const saveSetting = settingSaver();
+                    let shown = true;
+                    let nodeHolds = true;
+                    let nodeTook = -1;
+                    const made: { next: boolean; answer: () => void; result: Promise<SettingSaveResult>; answered: boolean }[] = [];
+                    for (const step of steps) {
+                        if ('tap' in step) {
+                            const i = made.length;
+                            const next = !shown;
+                            let answer!: () => void;
+                            const result = saveSetting({
+                                key: 'notify_chat', before: shown, next, show: (v) => { shown = v; },
+                                send: (one) => {
+                                    expect(one, name).toEqual({ notify_chat: next });
+                                    return new Promise((resolve, reject) => {
+                                        answer = () => answers[i] === 'throws' ? reject(new Error('offline')) : resolve({ success: answers[i] === 'taken' });
+                                    });
+                                },
+                            });
+                            made.push({ next, answer, result, answered: false });
+                            expect(shown, `${name}: the tap shows its value`).toBe(next);
+                            continue;
+                        }
+                        const tap = made[step.answer];
+                        const newerMade = made.length - 1 > step.answer;
+                        tap.answer();
+                        const result = await tap.result;
+                        tap.answered = true;
+                        if (answers[step.answer] === 'taken' && step.answer > nodeTook) { nodeTook = step.answer; nodeHolds = tap.next; }
+                        const said = result.saved ? 'saved' : 'overtaken' in result ? 'overtaken' : 'refused';
+                        expect(said, `${name}: answer ${step.answer + 1}`).toBe(answers[step.answer] === 'taken' ? 'saved' : newerMade ? 'overtaken' : 'refused');
+                        const newest = made[made.length - 1];
+                        expect(shown, `${name}: after answer ${step.answer + 1}`).toBe(newest.answered ? nodeHolds : newest.next);
+                    }
+                    expect(shown, `${name}: all answered`).toBe(nodeHolds);
+                    walked += 1;
+                }
+            }
+            expect(walked).toBe(orders(taps).length * 3 ** taps);
+        });
+    }
 });

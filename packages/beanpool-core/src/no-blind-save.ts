@@ -10,7 +10,8 @@
  *    (`ReadState` 'failed': web Edit profile, the web profile wizard, both apps' notification settings).
  *  - A Save sends only what the member changed from what the form showed (`profileChangesToSend`). The phone's Edit
  *    profile sends by what the member touched (apps/native/app/(tabs)/settings.tsx editedRef), the same rule.
- *  - A switch or tick saves its own key alone, and a save that fails puts it back and says "Not saved" (`settingSaver`).
+ *  - A switch or tick saves its own key alone, and a save that fails puts it back to what the node holds and says
+ *    "Not saved" (`settingSaver`).
  */
 
 /** Where a form's read stands: only 'read' may show what it read, and only 'read' may save. */
@@ -58,14 +59,34 @@ function refusedInBody(answer: unknown): boolean {
     return !!answer && typeof answer === 'object' && (answer as { success?: unknown }).success === false;
 }
 
+/** One key's saves as the saver knows them. */
+interface KeyState {
+    /** The newest tap's number. */
+    turn: number;
+    /** How many of this key's saves have not answered yet. */
+    out: number;
+    /** The value the node is known to hold: as shown when no save was out, then each taken save's, newest tap first. */
+    held: unknown;
+    /** The tap whose value `held` is (0: no save taken yet, `held` is as read). */
+    heldTurn: number;
+    /** The newest tap has answered and failed, so the switch shows `held`. */
+    newestFailed: boolean;
+}
+
 /**
- * One screen's saver for settings saved on the spot (switches, ticks). Each call shows `next`, sends `{ [key]: next }`
- * and nothing else, and on a failure shows `before` again and answers `{ saved: false, error }` for the screen to say
- * "Not saved". A tap on the same key made while this one was out is the one that counts: this one's failure then leaves
- * the switch alone and answers `overtaken` (nothing to say).
+ * One screen's saver for settings saved on the spot (switches, ticks). Each call shows `next` and sends
+ * `{ [key]: next }` and nothing else.
+ *
+ * Once a key's saves have all answered, its switch shows what the node holds: the newest tap the node took, or what
+ * was shown before the taps when it took none (taps reach the node in the order they were made). So a failure puts the
+ * switch back to that value, never to the value it showed at this tap, which can be an earlier tap's that was never
+ * saved (two taps while the first was out, both failed: review of #3448). The newest tap's failure answers
+ * `{ saved: false, error }` for the screen to say "Not saved". A tap on the same key made while this one was out is the
+ * one that counts: this one's failure leaves the switch alone and answers `overtaken` (nothing to say). An older tap
+ * taken after the newest one failed is what the node holds then, so the switch shows it.
  */
 export function settingSaver() {
-    const turns = new Map<string, number>();
+    const keys = new Map<string, KeyState>();
     return async function saveSetting<V>(options: {
         key: string;
         before: V;
@@ -74,17 +95,42 @@ export function settingSaver() {
         send: (one: Record<string, V>) => Promise<unknown>;
     }): Promise<SettingSaveResult> {
         const { key, before, next, show, send } = options;
-        const turn = (turns.get(key) ?? 0) + 1;
-        turns.set(key, turn);
+        let state = keys.get(key);
+        if (!state) {
+            state = { turn: 0, out: 0, held: before, heldTurn: 0, newestFailed: false };
+            keys.set(key, state);
+        }
+        // No save of this key is out: what the switch shows is what the node holds (as read, or as last taken).
+        if (state.out === 0) {
+            state.held = before;
+            state.heldTurn = state.turn;
+        }
+        const turn = ++state.turn;
+        state.out += 1;
+        state.newestFailed = false;
         show(next);
+        let failure: { error: unknown } | null = null;
         try {
             const answer = await send({ [key]: next });
-            if (refusedInBody(answer)) throw new Error();
-            return { saved: true };
+            if (refusedInBody(answer)) failure = { error: new Error() };
         } catch (error) {
-            if (turns.get(key) !== turn) return { saved: false, overtaken: true };
-            show(before);
-            return { saved: false, error };
+            failure = { error };
         }
+        state.out -= 1;
+        const newest = state.turn === turn;
+        if (!failure) {
+            // Taken. An older tap taken after a newer one never stands for what the node holds.
+            if (turn > state.heldTurn) {
+                state.held = next;
+                state.heldTurn = turn;
+                // The newest tap already failed and put the switch back: this older tap, taken since, is what the node holds.
+                if (!newest && state.newestFailed) show(next);
+            }
+            return { saved: true };
+        }
+        if (!newest) return { saved: false, overtaken: true };
+        state.newestFailed = true;
+        show(state.held as V);
+        return { saved: false, error: failure.error };
     };
 }

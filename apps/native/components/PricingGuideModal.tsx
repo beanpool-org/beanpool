@@ -2,7 +2,7 @@
  * PricingGuideModal — Searchable, Auto-Adjusting Community Pricing Guide (#206).
  */
 
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useMemo } from 'react';
 import {
     View,
     Text,
@@ -107,20 +107,22 @@ export function PricingGuideModal({ isOpen, onClose, onSelectOfferItem }: Props)
     }, [isOpen]);
 
     // The node's items in the member's language (core pricingItemWords: a field sent as core's catalog wrote it, through
-    // t(); a community's own words as written), worked out on each draw so a change of language shows at once: drawn,
-    // searched and picked for an Offer in those words.
-    const query = searchQuery.trim().toLowerCase();
-    const filteredItems = items.map((item) => ({ ...item, ...pricingItemWords(item) })).filter((item) => {
-        const matchesCategory = selectedCategory === 'all' || item.category === selectedCategory;
-        if (!matchesCategory) return false;
+    // t(); a community's own words as written): drawn, searched and picked for an Offer in those words. Kept between draws
+    // for an older phone's sake; a change of language draws every screen again from scratch (DrawnInLanguage).
+    const filteredItems = useMemo(() => {
+        const query = searchQuery.trim().toLowerCase();
+        return items.map((item) => ({ ...item, ...pricingItemWords(item) })).filter((item) => {
+            const matchesCategory = selectedCategory === 'all' || item.category === selectedCategory;
+            if (!matchesCategory) return false;
 
-        if (!query) return true;
-        return (
-            item.name.toLowerCase().includes(query) ||
-            item.description.toLowerCase().includes(query) ||
-            item.category.toLowerCase().includes(query)
-        );
-    });
+            if (!query) return true;
+            return (
+                item.name.toLowerCase().includes(query) ||
+                item.description.toLowerCase().includes(query) ||
+                item.category.toLowerCase().includes(query)
+            );
+        });
+    }, [items, selectedCategory, searchQuery]);
 
     async function handleSubmitReport() {
         if (!reportingItem) return;

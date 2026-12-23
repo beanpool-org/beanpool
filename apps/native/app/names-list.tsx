@@ -561,16 +561,15 @@ export default function NamesListScreen() {
 
     /** Forgiven is the community's Decision (forgive_debt, subject the record's id): asked first; it names no one. */
     const askToForgive = (debt: NamesDebt) => {
+        // The record's figures, which every voter's app draws the title and description from in their own language (core
+        // decisionShownWords); the title and description sent with them are the English copy for a reader without them.
+        const figures = { owed_c: debt.amount_c, repaid_c: debt.repaid_c };
         ask(DEBT_COPY.forgiveTitle, DEBT_COPY.forgive(debt), DEBT_COPY.forgiveButton, async () => {
             if (!identity || !begin()) return;
             try {
-                // The record's figures, which every voter's app draws the title and description from in their own language
-                // (core decisionShownWords); the words sent with them are the English copy for a reader without them.
-                const figures = { owed_c: debt.amount_c, repaid_c: debt.repaid_c };
-                const english = forgiveDebtDecisionWords(figures, 'en');
                 await createDecision({
                     authorPubkey: identity.publicKey, touches: 'pool', effect: 'forgive_debt', subject: debt.id,
-                    title: english.title, description: english.description, params: figures,
+                    params: figures, ...forgiveDebtDecisionWords(figures, 'en'),
                 });
                 setNotice(t('The Decision is open: the community votes on forgiving the debt.'));
             } catch (e: any) {

@@ -189,7 +189,7 @@ const settle = async (n = 10) => { for (let i = 0; i < n; i++) await act(async (
 const text = () => host.textContent ?? '';
 const q = (id: string) => host.querySelector(`[data-testid="${id}"]`);
 async function open(screen: 'commons-groups' | 'commons-decide' | 'learn') {
-    await act(async () => { root.render(createElement(screen === 'learn' ? LearnScreen : ProjectsScreen)); });
+    await act(async () => { root.render(createElement((screen === 'learn' ? LearnScreen : ProjectsScreen) as any) as any); });
     await settle();
     if (screen === 'commons-groups') {
         const groups = host.querySelector('[aria-label="Groups Section"]') as HTMLElement;

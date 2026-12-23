@@ -65,9 +65,9 @@ interface KeyState {
     turn: number;
     /** How many of this key's saves have not answered yet. */
     out: number;
-    /** The value the node is known to hold: as shown when no save was out, then each taken save's, newest tap first. */
+    /** The value the node is known to hold: as shown when no save was out, then the newest tap the node took. */
     held: unknown;
-    /** The tap whose value `held` is (0: no save taken yet, `held` is as read). */
+    /** The newest tap `held` stands for: a tap at or below it that is taken later never moves `held`. */
     heldTurn: number;
     /** The newest tap has answered and failed, so the switch shows `held`. */
     newestFailed: boolean;

@@ -2928,7 +2928,7 @@ export function emergencySuspendRefusal(
     if (!member) return { status: 404, error: word('Member not found') };
     if (member.isTreasury) return { status: 400, error: ENTERPRISE_NOT_PAUSED };
     if (!mayBePaused(member)) {
-        return { status: 409, error: tr('Member is already {status}', { status: member.status === 'disabled' ? 'suspended' : member.status }) };
+        return { status: 409, error: tr('Member is already {status}', { status: member.status === 'disabled' ? 'suspended' : String(member.status) }) };
     }
     if (isSoleOwner(subjectPubkey)) return { status: 400, error: SOLE_OWNER_SUSPEND_REFUSAL };
     if (adminActor === subjectPubkey) return { status: 400, error: word('You cannot suspend yourself') };

@@ -658,7 +658,7 @@ describe('tailoring: the "…" menu, Arrange, interests', () => {
     it('Add a card: a card on the list that draws nothing now says so under "On Home" (W1 of the 23 Dec 2026 sweep); one drawn says nothing more', async () => {
         await render();
         await act(async () => { (document.querySelector('[data-testid="home-add-card"]') as HTMLElement).click(); });
-        const onHome = [...document.querySelectorAll('[data-testid$="-on-home"]')].map(e => e.getAttribute('data-testid')!.replace(/^add-card-|-on-home$/g, ''));
+        const onHome = Array.from(document.querySelectorAll('[data-testid$="-on-home"]')).map(e => e.getAttribute('data-testid')!.replace(/^add-card-|-on-home$/g, ''));
         const drawnNow = cards();
         const statusOf = (type: string) => document.querySelector(`[data-testid="add-card-${type}-status"]`)?.textContent ?? null;
         const waiting = onHome.filter(type => !drawnNow.includes(type) && type !== 'tips');

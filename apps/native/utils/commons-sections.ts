@@ -117,6 +117,30 @@ export type CommonsGroupRow<E extends CommonsEnterprise = CommonsEnterprise> =
     | { kind: 'group'; key: string; item: GroupItem };
 
 /**
+ * Which lists a chip draws: chat groups under All and Chat (every chip where the node lists no projects or enterprises),
+ * and projects and enterprises on every chip but Chat where the node lists them. commonsGroupRows draws by it, and
+ * commonsFindFailed counts a failed read only on a chip that draws its list (B4 of the 23 Dec sweep).
+ */
+export function commonsChipLists(kind: GroupKind, features: NodeFeatures | null | undefined): { chat: boolean; enterprises: boolean } {
+    const withEnterprises = enterprisesOn(features);
+    return { chat: !withEnterprises || kind === 'all' || kind === 'chat', enterprises: withEnterprises && kind !== 'chat' };
+}
+
+/**
+ * Whether the Find list for a chip says its community couldn't be reached: only when a list the chip draws failed to be
+ * read. A failed read of a list the chip doesn't draw never hides that chip's own empty card ("No projects to back yet"
+ * when only the groups read failed), as the web's Commons counts it (ProjectsPage findFailed).
+ */
+export function commonsFindFailed(
+    kind: GroupKind,
+    features: NodeFeatures | null | undefined,
+    failed: { groups: boolean; enterprises: boolean },
+): boolean {
+    const draws = commonsChipLists(kind, features);
+    return (draws.chat && failed.groups) || (draws.enterprises && failed.enterprises);
+}
+
+/**
  * The rows of "Groups you could join" for a chip: chat groups first (none you're in, waiting on, or were removed from:
  * groupsYouCouldJoin), then projects and enterprises you don't keep. Where the node lists no projects or enterprises,
  * chat groups only, whatever the chip. Your own groups are in "Your groups" above the list.
@@ -128,15 +152,14 @@ export function commonsGroupRows<E extends CommonsEnterprise>(
     yours: ReadonlyArray<{ kind: string; id: string }>,
     features: NodeFeatures | null | undefined,
 ): CommonsGroupRow<E>[] {
-    const withEnterprises = enterprisesOn(features);
-    const showChat = !withEnterprises || kind === 'all' || kind === 'chat';
+    const draws = commonsChipLists(kind, features);
     const mineChat = new Set(yours.filter(y => y.kind === 'group').map(y => y.id));
     const mineKept = new Set(yours.filter(y => y.kind === 'enterprise').map(y => y.id));
     const rows: CommonsGroupRow<E>[] = [];
-    if (showChat) {
+    if (draws.chat) {
         for (const g of groupsYouCouldJoin(chatGroups, mineChat)) rows.push({ kind: 'group', key: `group:${g.id}`, item: g });
     }
-    if (withEnterprises && kind !== 'chat') {
+    if (draws.enterprises) {
         for (const e of enterprises) {
             if (mineKept.has(e.publicKey)) continue;
             if (kind === 'projects' && !isProject(e)) continue;

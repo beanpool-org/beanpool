@@ -8,7 +8,7 @@ import { CurrencyDisplay } from '../../components/CurrencyDisplay';
 import { useReaderFeatures } from '../../utils/use-reader-features';
 import { beansOn, showcaseMode } from '../../utils/node-profile';
 import { CommonsPreview } from '../../components/showcase/Previews';
-import { commonsSections, commonsSectionFor, commonsHeading, groupKindChips, commonsGroupRows, commonsGroupsEmpty, isProject, enterprisesOn, yoursRows, findHeading, yoursEmpty, type CommonsSection, type CommonsGroupRow, type GroupKind } from '../../utils/commons-sections';
+import { commonsSections, commonsSectionFor, commonsHeading, groupKindChips, commonsGroupRows, commonsGroupsEmpty, commonsFindFailed, isProject, enterprisesOn, yoursRows, findHeading, yoursEmpty, type CommonsSection, type CommonsGroupRow, type GroupKind } from '../../utils/commons-sections';
 import { CommonsInfoModal } from '../../components/CommonsInfoModal';
 import { DecideSection, proposeRefusal } from '../../components/DecideSection';
 import { ProposeDecisionModal } from '../../components/ProposeDecisionModal';
@@ -361,8 +361,9 @@ export default function ProjectsScreen() {
         return commonsGroupRows(groupKind, groups, sorted, yourGroups, reader.effective);
     }, [groups, enterprises, yourGroups, groupKind, reader.effective]);
     const groupsEmpty = commonsGroupsEmpty(groupKind, reader.effective);
-    // The Find list is one list of groups and enterprises: a failure of either read says so over it, never its empty card.
-    const findFailed = groupsFailed || (enterprisesFailed && enterprisesOn(reader.effective) && groupKind !== 'chat');
+    // The Find list is one list of groups and enterprises: a failed read of a list this chip draws says so over it, never
+    // its empty card; one this chip doesn't draw leaves the chip's own empty card alone (commonsFindFailed, as the web).
+    const findFailed = commonsFindFailed(groupKind, reader.effective, { groups: groupsFailed, enterprises: enterprisesFailed });
     const poolKnown = isHundredths(balanceState.commons_c);
 
     const sheetRows = useMemo(() => startRows(reader.effective, {

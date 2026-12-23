@@ -107,10 +107,17 @@ vi.mock('../../app/ThemeContext', async () => {
 
 const fakeDb = vi.hoisted(() => ({
     events: [] as any[],
+    /** The account's blocked keys, as utils/blocklist.ts getBlockedUsers gives them. */
+    blocked: [] as string[],
 }));
 
 vi.mock('../db', () => ({
     getPosts: vi.fn(async () => fakeDb.events),
+}));
+
+vi.mock('../blocklist', () => ({
+    BLOCKLIST_UPDATED_EVENT: 'beanpool_blocklist_updated',
+    getBlockedUsers: vi.fn(async () => fakeDb.blocked),
 }));
 
 vi.mock('../../components/MarketCardPicture', () => ({
@@ -127,6 +134,8 @@ describe('CalendarScreen route component', () => {
         vi.clearAllMocks();
         motion.calm = false;
         fakeDb.events = [];
+        fakeDb.blocked = [];
+        eventListeners.reset();
         container = document.createElement('div');
         document.body.appendChild(container);
         root = createRoot(container);
@@ -243,6 +252,41 @@ describe('CalendarScreen route component', () => {
 
         // Now MapStackList is closed
         expect(container.querySelector('[data-testid="map-stack-list"]')).toBeNull();
+    });
+
+    // What a member hid stays hidden (sweep 23 Dec, B7/P5): an event by someone they blocked is never drawn, and a block
+    // made while the calendar is open takes it off at once, as the Market does.
+    it('draws no event by someone the member blocked, and takes one off at a block', async () => {
+        pinMidMonth();
+        const now = new Date();
+        const pad = (n: number) => String(n).padStart(2, '0');
+        const day = `${now.getFullYear()}-${pad(now.getMonth() + 1)}-${pad(now.getDate() + 1)}`;
+        const event = (id: string, title: string, author: string) => ({
+            id, type: 'event', title, status: 'active', active: 1, author_pubkey: author,
+            event_start_local: `${day}T09:00`, event_end_local: `${day}T12:00`,
+            event_start_at: `${day}T09:00:00.000Z`, event_end_at: `${day}T12:00:00.000Z`,
+        });
+        fakeDb.events = [event('ev-friend', 'Seed Swap', 'key-friend'), event('ev-blocked', 'Loud Party', 'key-blocked'), event('ev-later', 'Bike Fix', 'key-later')];
+        fakeDb.blocked = ['key-blocked'];
+
+        await act(async () => {
+            root.render(createElement(CalendarScreen) as any);
+        });
+
+        const panel = () => container.querySelector('[data-testid="map-stack-list"]')?.textContent ?? '';
+        expect(panel()).toContain('2 events');
+        expect(panel()).toContain('Seed Swap');
+        expect(panel()).toContain('Bike Fix');
+        expect(panel()).not.toContain('Loud Party');
+
+        // The member blocks another author with the calendar open: blocklist.ts announces the account's new list.
+        await act(async () => {
+            eventListeners.emit('beanpool_blocklist_updated', ['key-blocked', 'key-later']);
+        });
+        expect(panel()).toContain('1 event');
+        expect(panel()).toContain('Seed Swap');
+        expect(panel()).not.toContain('Bike Fix');
+        expect(panel()).not.toContain('Loud Party');
     });
 
     it('Start one › opens new-listing with newPost=event', async () => {

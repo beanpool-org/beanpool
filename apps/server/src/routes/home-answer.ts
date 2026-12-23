@@ -1220,7 +1220,12 @@ function marketCard(c: Ctx): HomeCards['market'] | undefined {
     const limit = c.member ? MARKET_ITEMS : VISITOR_MARKET_ITEMS;
     const pins = pinnedPosts(c).filter(p => p.type === 'offer' || p.type === 'need').slice(0, Math.min(PINS_MAX, limit));
     const pinnedIds = new Set(pins.map(p => p.id));
-    const rest = starredFirst(recent.filter(p => !pinnedIds.has(p.id) && !!bounded(p.id, ID_CHARS)), listingInterestFields, c.member ? c.interests : []);
+    // The fortnight's listings; on a quiet community with none new, the newest there are (W1 of the 23 Dec 2026 sweep: the
+    // card is drawn while a listing exists, DESIGN-home-default-fable.md §2.2 and core's HOME_DEFAULT_LIST, "photos of real
+    // offers: the reason they came"; a fortnight with nothing new took it off a newcomer's Home on a node of 35 listings).
+    // `total14d` still counts the fortnight's alone.
+    const rows = recent.length ? recent : pool;
+    const rest = starredFirst(rows.filter(p => !pinnedIds.has(p.id) && !!bounded(p.id, ID_CHARS)), listingInterestFields, c.member ? c.interests : []);
     const shown = [...pins, ...rest]
         .slice(0, limit)
         .map((p): MarketItem => ({

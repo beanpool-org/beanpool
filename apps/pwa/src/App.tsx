@@ -770,12 +770,14 @@ export function App() {
     // post made going on to the Market), ends every flow that lives on another tab, and its way back goes with it. A door sets
     // its way back and its tab together, so the door's own is kept.
     useEffect(() => {
-        for (const wayBack of wayBacksLetGoOn(activeTab)) {
-            if (wayBack === 'newPost') setNewPostReturn(null);
-            else if (wayBack === 'item') setItemReturn(null);
-            else if (wayBack === 'calendar') setCalendarReturnTab(null);
-            else setLearnReturnTab(null);
-        }
+        // One per way back (WAY_BACK_LIVES_ON's keys): a way back added there is not let go until it is named here too.
+        const letGo: Record<ReturnType<typeof wayBacksLetGoOn>[number], () => void> = {
+            newPost: () => setNewPostReturn(null),
+            calendar: () => setCalendarReturnTab(null),
+            item: () => setItemReturn(null),
+            learn: () => setLearnReturnTab(null),
+        };
+        for (const wayBack of wayBacksLetGoOn(activeTab)) letGo[wayBack]();
     }, [activeTab]);
     // The Map's card, pin, list row and calendar open the item in the Market; its Back returns to the Map, which keeps its view.
     function openItemFromMap(postId: string) {

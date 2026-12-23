@@ -170,9 +170,10 @@ interface Props {
     /**
      * A door on another tab named `openPostId` (a map card, a Home card, a chat's View Post...): Back from that listing says
      * where it goes and takes the member back there, as the phone's Back from post/<id> does (lib/door-return.ts). Null, or a
-     * listing opened here, and Back stays in the Market.
+     * listing opened here, and Back stays in the Market. The way back is that listing's alone: once the Market has moved on from
+     * it, onLetGo, and App lets it go, so no later door (an event's Edit or Copy) carries it to another listing.
      */
-    backTo?: { label: string; onBack: () => void } | null;
+    backTo?: { label: string; onBack: () => void; onLetGo?: () => void } | null;
     /** A finished trade to rate (a chat's "Rate your partner"): its rating form opens here; taken once, then `onReviewOpened`. */
     openReviewTxId?: string | null;
     /** The deal `openPostId` was opened for (Home, the header's needs-you icons): the listing opens at that deal (deals S4). */
@@ -615,6 +616,12 @@ export function MarketplacePage({ identity, marketClickCount = 0, openPostId, on
     useEffect(() => { if (doorPostId && selectedPost?.id !== doorPostId) setDoorPostId(null); }, [selectedPost?.id, doorPostId]);
     const backOut = backTo && doorPostId && selectedPost?.id === doorPostId ? backTo : null;
     const backLabel = backOut ? backOut.label : t('Back to Market');
+    // The Market has moved on from the door's listing (the list, a tag, another listing, a door's listing that never opened, or
+    // the Market come back to by its tab) once no door is opening one and it is not the one open: App's way back goes with it.
+    const backLeft = !!backTo && !openPostId && !backOut;
+    const letGoRef = useRef(backTo?.onLetGo);
+    letGoRef.current = backTo?.onLetGo;
+    useEffect(() => { if (backLeft) letGoRef.current?.(); }, [backLeft]);
     const [inactiveEnterprises, setInactiveEnterprises] = useState<Map<string, { paused: boolean; status: string; name: string }>>(new Map());
     // Every enterprise by name and state (the feed's statuses read), for "Buy for {enterprise}" on a listing (stall slice 2).
     const [enterpriseNames, setEnterpriseNames] = useState<EnterpriseStatus[]>([]);

@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { BACK_TO, itemDoorReturn, newPostDoorReturn, type Tab } from './door-return';
+import { BACK_TO, itemDoorReturn, keptItemBack, newPostDoorReturn, type ItemReturn, type Tab } from './door-return';
 import { billDoor } from './bill-door';
 
 describe('lib/door-return: where a door between tabs takes the member back to', () => {
@@ -16,6 +16,16 @@ describe('lib/door-return: where a door between tabs takes the member back to', 
         ['the Market with no listing', 'home', undefined, null],
     ])('an item door from %s', (_name, from, contextId, back) => {
         expect(itemDoorReturn(from, contextId)).toBe(back);
+    });
+
+    // An event's Copy or Edit keeps the item's way back only for the listing the door opened (review of #3454 at c528e843).
+    it.each<[string, ItemReturn | null, string, Tab | null]>([
+        ['the event a Home card opened', { tab: 'home', postId: 'ev-1' }, 'ev-1', 'home'],
+        ['the event a map card opened', { tab: 'map', postId: 'ev-1' }, 'ev-1', 'map'],
+        ['another event, opened in the Market after the door\'s listing', { tab: 'home', postId: 'ev-1' }, 'ev-2', null],
+        ['an event with no door behind it', null, 'ev-1', null],
+    ])('an event\'s Copy or Edit on %s', (_name, itemReturn, eventId, kept) => {
+        expect(keptItemBack(itemReturn, eventId)).toBe(kept);
     });
 
     it('New Post from another tab goes back to it; from the Map it simply closes; a forum topic wins over the tab', () => {

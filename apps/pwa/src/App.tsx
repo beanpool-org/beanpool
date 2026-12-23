@@ -51,7 +51,7 @@ const MapPage = lazy(() => import('./pages/MapPage').then(m => ({ default: m.Map
 // The tools' covered page is its own chunk, as each tool is (tools/index.ts): a member who never opens one never fetches it.
 const ToolsPage = lazy(() => import('./pages/ToolsPage').then(m => ({ default: m.ToolsPage })));
 import { parseToolTarget, type OpenTool } from './tools/route';
-import { BACK_TO, itemDoorReturn, newPostDoorReturn, type NewPostReturn, type Tab } from './lib/door-return';
+import { BACK_TO, itemDoorReturn, keptItemBack, newPostDoorReturn, type ItemReturn, type NewPostReturn, type Tab } from './lib/door-return';
 import { parseCopyEventContext } from './lib/events';
 import type { ComposerDraft } from './tools/builder';
 import { PeoplePage } from './pages/PeoplePage';
@@ -373,8 +373,8 @@ export function App() {
     // Where a door into New Post came from (lib/door-return.ts): the composer lives on the Map, and its ✕ takes the member back
     // there, as Back from the phone's new-listing does. Null for the Map's own +.
     const [newPostReturn, setNewPostReturn] = useState<NewPostReturn<OpenTool> | null>(null);
-    // The tab a door opened a Market item from (lib/door-return.ts itemDoorReturn): that item's Back returns there.
-    const [itemReturn, setItemReturn] = useState<Tab | null>(null);
+    // The tab a door opened a Market item from, and that item (lib/door-return.ts itemDoorReturn): its Back returns there.
+    const [itemReturn, setItemReturn] = useState<ItemReturn | null>(null);
     const [openNewPostGroupId, setOpenNewPostGroupId] = useState<string | undefined>(undefined);
     // Commons' Start something → Poll / Event, and First steps' "Ask for one thing you'd pay a neighbour for": the composer opens on
     // that kind ('map-post-poll' / 'map-post-event' / 'map-post-need').
@@ -563,10 +563,11 @@ export function App() {
             if (contextId) setFocusMapPostId(contextId);
             return;
         }
-        // An event's Copy and Edit, from its page in the Market: the form's ✕ goes back to that event, with its own Back kept.
+        // An event's Copy and Edit, from its page in the Market: the form's ✕ goes back to that event, with the Back it had (the
+        // door's way back only on the listing that door opened, keptItemBack).
         if (tab === 'map-copy-event' || tab === 'map-edit-event') {
-            setNewPostReturn(newPostDoorReturn(activeTab, activeTab === 'marketplace' && contextId
-                ? { postId: parseCopyEventContext(contextId).id, itemBack: itemReturn } : undefined));
+            const eventId = activeTab === 'marketplace' && contextId ? parseCopyEventContext(contextId).id : null;
+            setNewPostReturn(newPostDoorReturn(activeTab, eventId ? { postId: eventId, itemBack: keptItemBack(itemReturn, eventId) } : undefined));
             setActiveTab('map');
             if (contextId) (tab === 'map-copy-event' ? setCopyEventPostId : setEditEventPostId)(contextId);
             return;
@@ -724,8 +725,11 @@ export function App() {
         if (tab === 'messages' && contextId) setOpenConversationId(contextId);
         if (tab === 'marketplace' && contextId) { setOpenMarketPostSaysWhy(true); setOpenMarketPostId(contextId); setOpenMarketTxId(txId ?? null); }
         // An event's Edit saved lands back on that event, whose own way back stands (the one its Edit kept, closeNewPostBack).
-        if (tab === 'marketplace') setItemReturn(itemDoorReturn(activeTab, contextId)
-            ?? (activeTab === 'map' && contextId && newPostReturn?.postId === contextId ? newPostReturn.itemBack ?? null : null));
+        if (tab === 'marketplace') {
+            const back = itemDoorReturn(activeTab, contextId)
+                ?? (activeTab === 'map' && contextId && newPostReturn?.postId === contextId ? newPostReturn.itemBack ?? null : null);
+            setItemReturn(back && contextId ? { tab: back, postId: contextId } : null);
+        }
         if (tab === 'projects' && contextId === 'start') setProjectsInitialStart(true);
     }
 
@@ -741,20 +745,22 @@ export function App() {
             setOpenMarketPostSaysWhy(true);
             setOpenMarketPostId(back.postId);
             setOpenMarketTxId(null);
-            setItemReturn(back.itemBack ?? null);
+            setItemReturn(back.itemBack ? { tab: back.itemBack, postId: back.postId } : null);
         }
     }
     // The Map's card, pin, list row and calendar open the item in the Market; its Back returns to the Map, which keeps its view.
     function openItemFromMap(postId: string) {
         navigateToTab('marketplace', postId);
-        setItemReturn('map');
+        setItemReturn({ tab: 'map', postId });
     }
     // Back from the item a door opened: the tab the door was on.
     const itemBack = useCallback(() => {
-        if (itemReturn) setActiveTab(itemReturn);
+        if (itemReturn) setActiveTab(itemReturn.tab);
         setItemReturn(null);
     }, [itemReturn]);
-    const marketBackTo = itemReturn ? { label: t(BACK_TO[itemReturn]), onBack: itemBack } : null;
+    // The Market has moved on from the door's listing (MarketplacePage backTo.onLetGo): its way back goes with it.
+    const letGoItemReturn = useCallback(() => setItemReturn(null), []);
+    const marketBackTo = itemReturn ? { label: t(BACK_TO[itemReturn.tab]), onBack: itemBack, onLetGo: letGoItemReturn } : null;
 
     // `/app#profile=<key>` (node Settings' "View my profile"): read once on load, opened once the identity has loaded.
     const [linkedProfile, setLinkedProfile] = useState<string | null>(null);

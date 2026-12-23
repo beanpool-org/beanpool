@@ -65,21 +65,27 @@ vi.mock('./pages/HomePage', () => ({
 }));
 
 // The Market: its own list, a door's listing (openPostId) with Back as the real page draws it (backTo's words and way back
-// on the door's listing only), + ADD POST, Your deals' Post an Offer, and an event's Edit and Change this date only.
+// on the door's listing only), + ADD POST, Your deals' Post an Offer, and an event's Edit and Change this date only. As the
+// real page does, its tab tapped again shows the list (marketClickCount), and once no door is opening a listing and the door's
+// listing is not the one open, it lets App's way back go (backTo.onLetGo).
 vi.mock('./pages/MarketplacePage', () => ({
-    MarketplacePage: ({ onNavigate, openPostId, onPostOpened, backTo }: any) => {
+    MarketplacePage: ({ onNavigate, openPostId, onPostOpened, backTo, marketClickCount }: any) => {
         const [open, setOpen] = React.useState<{ id: string; door: boolean } | null>(null);
+        React.useEffect(() => { if (marketClickCount > 0) setOpen(null); }, [marketClickCount]);
         React.useEffect(() => {
             if (!openPostId) return;
             if (openPostId !== 'deals_active') setOpen({ id: openPostId, door: true });
             onPostOpened?.();
         }, [openPostId, onPostOpened]);
         const out = open?.door ? backTo : null;
+        const backLeft = !!backTo && !openPostId && !out;
+        React.useEffect(() => { if (backLeft) backTo.onLetGo?.(); }, [backLeft]);
         return (
             <div data-testid="marketplace-page" data-open={open?.id ?? ''}>
                 <button data-testid="market-add-post" onClick={() => onNavigate('map-post')}>+ ADD POST</button>
                 <button data-testid="market-deals-post-offer" onClick={() => onNavigate('map-post-offer')}>Post an Offer</button>
                 <button data-testid="market-list-item" onClick={() => setOpen({ id: 'post-list', door: false })}>A tile</button>
+                <button data-testid="market-list-home-listing" onClick={() => setOpen({ id: 'post-home', door: false })}>The Home card's listing, in the list</button>
                 {open && (
                     <div data-testid="market-detail">
                         <button data-testid="market-back" onClick={() => { setOpen(null); out?.onBack(); }}>← {out ? out.label : 'Back to Market'}</button>
@@ -269,5 +275,65 @@ describe('App: Back from an item returns the member to where the door was (W9)',
         expect(back.textContent).toBe('← Back to Map');
         await act(async () => { fireEvent.click(back); });
         expect(onPage()).toEqual(['map-page']);
+    });
+});
+
+/**
+ * A way back belongs to the listing its door opened (review of #3454 at c528e843): once the Market has moved on from that
+ * listing, by itself or by its tab, an event's Edit or Copy opened later takes no way back from it. The event lands back
+ * open with the Back it had when Edit was tapped.
+ */
+type EditWalk = { name: string; walk: () => Promise<void>; opens: string; words: string; lands: string };
+const EDIT_WALKS: EditWalk[] = [
+    {
+        name: 'a Home card\'s event, edited there (its way back kept)',
+        walk: () => tap('home-card'), opens: 'post-home', words: 'Back to Home', lands: 'home-page',
+    },
+    {
+        name: 'a Home card, then the Market opens another listing itself (a tag, Your deals, a Pulse chip)',
+        walk: async () => { await tap('home-card'); await tap('market-list-item'); }, opens: 'post-list', words: 'Back to Market', lands: 'marketplace-page',
+    },
+    {
+        name: 'a Home card, then the Market\'s tab, then a listing from its list',
+        walk: async () => { await tap('home-card'); await goTo(/Market/); await tap('market-list-item'); }, opens: 'post-list', words: 'Back to Market', lands: 'marketplace-page',
+    },
+    {
+        name: 'a Home card, then another tab, then the Market by its tab and a listing from its list',
+        walk: async () => { await tap('home-card'); await goTo(/Commons/); await goTo(/Market/); await tap('market-list-item'); },
+        opens: 'post-list', words: 'Back to Market', lands: 'marketplace-page',
+    },
+    {
+        name: 'a Home card, then the Market\'s tab, then the same listing again from its list (the Market\'s now, not the door\'s)',
+        walk: async () => { await tap('home-card'); await goTo(/Market/); await tap('market-list-home-listing'); }, opens: 'post-home', words: 'Back to Market', lands: 'marketplace-page',
+    },
+];
+
+describe('App: an event\'s Edit takes only the way back of the listing its door opened (review of #3454)', () => {
+    beforeEach(() => { vi.clearAllMocks(); });
+
+    it.each(EDIT_WALKS.flatMap((w) => [['✕', 'new-post-close'], ['Save changes', 'new-post-save-edit']].map(([way, leave]) => ({ ...w, way, leave }))))(
+        '$name; Edit and $way: back on the event, its Back says "$words"', async ({ walk, opens, words, lands, leave }) => {
+            render(<App />);
+            await screen.findByTestId('home-page');
+            await walk();
+            await tap('event-edit');
+            await tap(leave);
+            expect(screen.getByTestId('marketplace-page')).toHaveAttribute('data-open', opens);
+            const back = screen.getByTestId('market-back');
+            expect(back.textContent).toBe(`← ${words}`);
+            await act(async () => { fireEvent.click(back); });
+            expect(onPage()).toEqual([lands]);
+        });
+
+    it('the same for Change this date only: a Home card, then the Market\'s tab and a listing from its list, then ✕', async () => {
+        render(<App />);
+        await screen.findByTestId('home-page');
+        await tap('home-card');
+        await goTo(/Market/);
+        await tap('market-list-item');
+        await tap('event-copy-moved');
+        await tap('new-post-close');
+        expect(screen.getByTestId('marketplace-page')).toHaveAttribute('data-open', 'post-list');
+        expect(screen.getByTestId('market-back').textContent).toBe('← Back to Market');
     });
 });

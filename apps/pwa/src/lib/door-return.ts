@@ -30,6 +30,23 @@ export function itemDoorReturn(from: Tab, contextId: string | undefined): Tab | 
     return from;
 }
 
+/**
+ * The way back from an item a door opened: the tab, and the listing it belongs to. It is that listing's alone: the Market lets
+ * it go once it has moved on (MarketplacePage `backTo.onLetGo`), and no other listing takes it (keptItemBack).
+ */
+export interface ItemReturn {
+    tab: Tab;
+    postId: string;
+}
+
+/**
+ * The way back an event's Copy or Edit keeps for when its form closes: the item's, only when the event is the listing the
+ * door opened. Any other event opened in the Market has Back to Market (null), as it had when Copy or Edit was tapped.
+ */
+export function keptItemBack(itemReturn: ItemReturn | null, eventId: string): Tab | null {
+    return itemReturn && itemReturn.postId === eventId ? itemReturn.tab : null;
+}
+
 /** Where the composer's ✕ takes the member: a tab, the listing it was opened on, a forum topic, or a tool over a tab. */
 export interface NewPostReturn<ToolTarget = unknown> {
     tab: Tab;

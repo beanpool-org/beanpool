@@ -586,6 +586,39 @@ describe('MarketplacePage: Back from a listing a door opened goes back where the
         expect(onBack).not.toHaveBeenCalled();
         expect(await screen.findByText('Bicycle Repair')).toBeInTheDocument();
     });
+
+    // The way back is the door's listing's alone (review of #3454 at c528e843): once the Market has moved on from it, onLetGo, so
+    // App does not hand it to an event's Edit or Copy on another listing. While a door is opening its listing, or it is open, kept.
+    // App's side: a door's openPostId is cleared by onPostOpened (App.tsx), as this stand-in does.
+    function Door({ postId, backTo, clicks = 0 }: { postId: string | null; backTo: { label: string; onBack: () => void; onLetGo: () => void }; clicks?: number }) {
+        const [open, setOpen] = React.useState(postId);
+        return <MarketplacePage identity={identity} openPostId={open} onPostOpened={() => setOpen(null)} backTo={backTo} marketClickCount={clicks} />;
+    }
+
+    it("kept while the door's listing opens and while it is open; let go when the Market's tab shows the list again", async () => {
+        const backTo = { label: 'Back to Home', onBack: vi.fn(), onLetGo: vi.fn() };
+        const { rerender } = render(<Door postId="ev-1" backTo={backTo} />);
+        await screen.findByRole('button', { name: /Back to Home/ });
+        expect(backTo.onLetGo).not.toHaveBeenCalled();
+        rerender(<Door postId="ev-1" backTo={backTo} clicks={1} />);
+        await waitFor(() => expect(backTo.onLetGo).toHaveBeenCalledTimes(1));
+        expect(backTo.onBack).not.toHaveBeenCalled();
+    });
+
+    it('let go when the Market is come back to by its tab with no door opening a listing', async () => {
+        const backTo = { label: 'Back to Home', onBack: vi.fn(), onLetGo: vi.fn() };
+        render(<Door postId={null} backTo={backTo} />);
+        await screen.findByText('Bicycle Repair');
+        expect(backTo.onLetGo).toHaveBeenCalledTimes(1);
+    });
+
+    it("let go when the door's listing cannot be opened", async () => {
+        vi.mocked(api.getMarketplacePosts).mockImplementation(async (q: any) => (q?.id ? [] : [...posts]) as any);
+        const backTo = { label: 'Back to Home', onBack: vi.fn(), onLetGo: vi.fn() };
+        render(<Door postId="gone-1" backTo={backTo} />);
+        await waitFor(() => expect(backTo.onLetGo).toHaveBeenCalledTimes(1));
+        expect(screen.queryByRole('button', { name: /Back to Home/ })).toBeNull();
+    });
 });
 
 describe('MarketplacePage: Card View gives tiles their own height', () => {

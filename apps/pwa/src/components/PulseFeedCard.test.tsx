@@ -230,3 +230,48 @@ describe('PulseFeedCard Instagram link card (web)', () => {
     });
 });
 
+
+// Sweep 23 Dec, B17 (P38): the phone gained the web's Delete. One rule for both cards, the phone's table being
+// apps/native/utils/__tests__/pulse-owner-actions.test.ts: Hide and Delete on your own item only; Delete asks first with these
+// words; one confirmation calls onDelete once; Cancel and Escape call nothing. The web has no fixture items, and runs on one
+// community, so the phone's fixture and which-community rows have no web counterpart.
+describe('PulseFeedCard owner actions: the same rule as the phone (sweep B17)', () => {
+    const WHO = [
+        { name: 'your own item', viewer: 'pubkey-owner', item: mockItem, owner: true },
+        { name: "someone else's item", viewer: 'pubkey-viewer', item: mockItem, owner: false },
+        { name: 'signed out', viewer: null, item: mockItem, owner: false },
+        { name: 'an empty key on an item with no owner', viewer: '', item: { ...mockItem, ownerPubkey: '' }, owner: false },
+    ];
+    for (const row of WHO) {
+        it(`${row.name}: Hide and Delete ${row.owner ? 'shown' : 'not shown'}`, () => {
+            render(<PulseFeedCard item={row.item} currentPubkey={row.viewer} onMute={vi.fn()} onDelete={vi.fn()} />);
+            expect(!!screen.queryByRole('button', { name: 'Hide this item from feed' })).toBe(row.owner);
+            expect(!!screen.queryByRole('button', { name: 'Delete this post' })).toBe(row.owner);
+        });
+    }
+
+    const FLOWS = [
+        { flow: 'confirm', calls: 1, run: () => fireEvent.click(screen.getByRole('button', { name: 'Delete permanently' })) },
+        {
+            flow: 'two clicks on confirm', calls: 1,
+            run: () => { const go = screen.getByRole('button', { name: 'Delete permanently' }); fireEvent.click(go); fireEvent.click(go); },
+        },
+        { flow: 'cancel', calls: 0, run: () => fireEvent.click(screen.getByRole('button', { name: 'Cancel' })) },
+        { flow: 'Escape', calls: 0, run: () => fireEvent.keyDown(window, { key: 'Escape' }) },
+    ];
+    for (const f of FLOWS) {
+        it(`Delete, then ${f.flow}: onDelete called ${f.calls} time(s), the dialog gone`, () => {
+            const onDelete = vi.fn();
+            const onMute = vi.fn();
+            render(<PulseFeedCard item={mockItem} currentPubkey="pubkey-owner" onMute={onMute} onDelete={onDelete} />);
+            fireEvent.click(screen.getByRole('button', { name: 'Delete this post' }));
+            expect(screen.getByRole('dialog', { name: 'Delete this post?' })).toBeInTheDocument();
+            expect(screen.getByText('"Community Gardening Workshop" will be permanently removed from The Pulse.')).toBeInTheDocument();
+            f.run();
+            expect(onDelete).toHaveBeenCalledTimes(f.calls);
+            if (f.calls) expect(onDelete).toHaveBeenCalledWith('pulse-123');
+            expect(onMute).not.toHaveBeenCalled();
+            expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
+        });
+    }
+});

@@ -865,7 +865,7 @@ export const DECIDE_DOOR = ['projects', 'decide'] as const;
 export const POLLS_DOOR = ['marketplace', 'polls'] as const;
 
 /** One part of the Decide card and the page it opens (the phone's utils/home-cards.ts decideLines). */
-export interface DecideDoorLine { id: 'decisions' | 'polls'; text: string; label: string; door: typeof DECIDE_DOOR | typeof POLLS_DOOR }
+export interface DecideDoorLine { id: 'decisions' | 'polls'; text: string; label: string; door: readonly [tab: string, contextId: string] }
 
 /** "1 Decision closes Fri" opens Decide; "2 polls open" opens the Market's Polls. Only the parts there are. */
 export function decideDoorLines(d: NonNullable<HomeCards['decide']>, now: number = Date.now()): DecideDoorLine[] {

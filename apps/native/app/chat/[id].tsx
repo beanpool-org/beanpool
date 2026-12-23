@@ -1271,7 +1271,7 @@ function ChatScreen({ id, inPlace }: { id: string; inPlace?: { community: string
         // English writes one form for both; a language with more forms has them.
         Alert.alert(
             t('Release Beans'),
-            tn((pendingTx.amount_c ?? 0) / 100, 'Release {n} Beans to the provider? This action cannot be undone.', 'Release {n} Beans to the provider? This action cannot be undone.', { n: formatHundredths(pendingTx.amount_c) }),
+            tn((pendingTx.amount_c ?? 0) / 100, 'Release {n} Bean to the provider? This action cannot be undone.', 'Release {n} Beans to the provider? This action cannot be undone.', { n: formatHundredths(pendingTx.amount_c) }),
             [
                 { text: t('Cancel'), style: 'cancel' },
                 {
@@ -1434,7 +1434,7 @@ function ChatScreen({ id, inPlace }: { id: string; inPlace?: { community: string
     const handleReleaseDeal = async (txId: string, amount_c: number | null) => {
         if (!identity?.publicKey) return;
         await KeyboardController.dismiss();
-        Alert.alert(t('Release Beans'), tn((amount_c ?? 0) / 100, 'Release {n} Beans to the provider? This action is final.', 'Release {n} Beans to the provider? This action is final.', { n: formatHundredths(amount_c) }), [
+        Alert.alert(t('Release Beans'), tn((amount_c ?? 0) / 100, 'Release {n} Bean to the provider? This action is final.', 'Release {n} Beans to the provider? This action is final.', { n: formatHundredths(amount_c) }), [
             { text: t('Cancel'), style: 'cancel' },
             { text: t('Release'), style: 'destructive', onPress: async () => {
                 setActionLoading(true);
@@ -2149,17 +2149,17 @@ function ChatScreen({ id, inPlace }: { id: string; inPlace?: { community: string
                                 const count = (postContext.price_c ?? 0) / 100;
                                 const shown = { n: formatHundredths(postContext.price_c) };
                                 const pt = postContext.priceType;
-                                if (!isPriceUnit(pt)) return tn(count, '{n} Beans', '{n} Beans', shown);
+                                if (!isPriceUnit(pt)) return tn(count, '{n} Bean', '{n} Beans', shown);
                                 switch (pt) {
-                                    case 'hourly': return tn(count, '{n} Beans / hr', '{n} Beans / hr', shown);
-                                    case 'daily': return tn(count, '{n} Beans a day', '{n} Beans a day', shown);
-                                    case 'weekly': return tn(count, '{n} Beans a week', '{n} Beans a week', shown);
-                                    case 'monthly': return tn(count, '{n} Beans a month', '{n} Beans a month', shown);
-                                    case 'yearly': return tn(count, '{n} Beans a year', '{n} Beans a year', shown);
-                                    case 'per_kg': return tn(count, '{n} Beans a kilo', '{n} Beans a kilo', shown);
+                                    case 'hourly': return tn(count, '{n} Bean / hr', '{n} Beans / hr', shown);
+                                    case 'daily': return tn(count, '{n} Bean a day', '{n} Beans a day', shown);
+                                    case 'weekly': return tn(count, '{n} Bean a week', '{n} Beans a week', shown);
+                                    case 'monthly': return tn(count, '{n} Bean a month', '{n} Beans a month', shown);
+                                    case 'yearly': return tn(count, '{n} Bean a year', '{n} Beans a year', shown);
+                                    case 'per_kg': return tn(count, '{n} Bean a kilo', '{n} Beans a kilo', shown);
                                     case 'fixed':
                                     case 'each':
-                                        return tn(count, '{n} Beans', '{n} Beans', shown);
+                                        return tn(count, '{n} Bean', '{n} Beans', shown);
                                     default: {
                                         const _exhaustive: never = pt;
                                         return _exhaustive;

@@ -52,7 +52,7 @@ export function frozenDebitLine(balance: number | undefined): string | null {
     if (!isHundredths(balance) || !(balance < 0)) return null;
     const owed = -balance;
     return tn(owed / 100,
-        'You are {n} Beans in debit. Selling or receiving Beans brings you back up, and once you are above zero you can spend what you hold.',
+        'You are {n} Bean in debit. Selling or receiving Beans brings you back up, and once you are above zero you can spend what you hold.',
         'You are {n} Beans in debit. Selling or receiving Beans brings you back up, and once you are above zero you can spend what you hold.',
         { n: formatHundredths(owed) });
 }

@@ -289,7 +289,7 @@
   "Save this search to Home": "Lưu tìm kiếm này vào Trang chủ",
   "Save the search \"{q}\" to Home": "Lưu tìm kiếm \"{q}\" vào Trang chủ",
   "The 1 vote came from a new or 12-word account": "1 phiếu này đến từ một tài khoản mới hoặc tài khoản 12 từ",
-  "All {n} votes came from new or 12-word accounts|All {n} votes came from new or 12-word accounts": {
+  "The {n} vote came from a new or 12-word account|All {n} votes came from new or 12-word accounts": {
     "other": "Tất cả {n} phiếu đều đến từ các tài khoản mới hoặc tài khoản 12 từ"
   },
   "{n} of {total} votes came from a new or 12-word account|{n} of {total} votes came from new or 12-word accounts": {
@@ -325,14 +325,14 @@
   "Problem": "Vấn đề",
   "This goes to the BeanPool project team, not to your community. Don't include personal details.": "Nội dung này được gửi tới nhóm dự án BeanPool, không phải cộng đồng của bạn. Đừng gửi thông tin cá nhân.",
   "Thank you — your suggestion has reached the BeanPool project team.": "Cảm ơn bạn — gợi ý của bạn đã được gửi tới nhóm dự án BeanPool.",
-  "Please write at least {n} characters.|Please write at least {n} characters.": {
+  "Please write at least {n} character.|Please write at least {n} characters.": {
     "other": "Vui lòng viết ít nhất {n} ký tự."
   },
-  "Please keep it under {n} characters ({count} now).|Please keep it under {n} characters ({count} now).": {
+  "Please keep it under {n} character ({count} now).|Please keep it under {n} characters ({count} now).": {
     "other": "Vui lòng giữ dưới {n} ký tự (hiện có {count} ký tự)."
   },
   "Couldn't reach the BeanPool project just now. Your text is still here — please try again later.": "Hiện không kết nối được với dự án BeanPool. Nội dung của bạn vẫn còn ở đây — vui lòng thử lại sau.",
-  "Please keep the community name under {n} characters.|Please keep the community name under {n} characters.": {
+  "Please keep the community name under {n} character.|Please keep the community name under {n} characters.": {
     "other": "Vui lòng đặt tên cộng đồng dưới {n} ký tự."
   },
   "Too many suggestions from your connection recently. Please try again later — your text is still here.": "Có quá nhiều gợi ý từ kết nối của bạn gần đây. Vui lòng thử lại sau — nội dung của bạn vẫn còn ở đây.",
@@ -345,23 +345,23 @@
   "Member\u0004group role": "Thành viên",
   "Observer\u0004group role": "Quan sát viên",
   "Make one of the observers a member first, then hand the lead to them.": "Hãy chuyển một trong các quan sát viên thành thành viên trước, rồi mới giao quyền điều hành cho họ.",
-  "{name} receives {n} Beans. The 1.5% trade fee ({fee} Beans) goes to the Commons.|{name} receives {n} Beans. The 1.5% trade fee ({fee} Beans) goes to the Commons.": {
+  "{name} receives {n} Bean. The 1.5% trade fee ({fee} Beans) goes to the Commons.|{name} receives {n} Beans. The 1.5% trade fee ({fee} Beans) goes to the Commons.": {
     "other": "{name} nhận được {n} đậu. Phí giao dịch 1.5% ({fee} đậu) chuyển vào Commons."
   },
   "Enter an amount in Beans, like 40 or 12.50.": "Nhập số đậu, chẳng hạn 40 hoặc 12.50.",
   "The amount must be more than 0 Beans.": "Số lượng phải lớn hơn 0 đậu.",
-  "The enterprise holds {n} Beans, so it can't pay more than that.|The enterprise holds {n} Beans, so it can't pay more than that.": {
+  "The enterprise holds {n} Bean, so it can't pay more than that.|The enterprise holds {n} Beans, so it can't pay more than that.": {
     "other": "Doanh nghiệp hiện có {n} đậu, nên không thể chi trả nhiều hơn số đó."
   },
-  "Paying a keeper is a wage, and a wage comes only out of what the enterprise has earned above its costs (its earned surplus): {n} Beans now.|Paying a keeper is a wage, and a wage comes only out of what the enterprise has earned above its costs (its earned surplus): {n} Beans now.": {
+  "Paying a keeper is a wage, and a wage comes only out of what the enterprise has earned above its costs (its earned surplus): {n} Bean now.|Paying a keeper is a wage, and a wage comes only out of what the enterprise has earned above its costs (its earned surplus): {n} Beans now.": {
     "other": "Chi trả cho người quản lý là trả lương, và lương chỉ được trích từ phần doanh nghiệp kiếm được vượt chi phí (thặng dư kiếm được): hiện là {n} đậu."
   },
   "Paying a keeper is a wage: only out of what the project has earned.": "Chi trả cho người quản lý là trả lương: chỉ trích từ phần dự án đã kiếm được.",
   "Paying a keeper is a wage: only out of what the enterprise has earned.": "Chi trả cho người quản lý là trả lương: chỉ trích từ phần doanh nghiệp đã kiếm được.",
-  "Paying a keeper is a wage: only out of what the project has earned above its costs, {n} Beans now.|Paying a keeper is a wage: only out of what the project has earned above its costs, {n} Beans now.": {
+  "Paying a keeper is a wage: only out of what the project has earned above its costs, {n} Bean now.|Paying a keeper is a wage: only out of what the project has earned above its costs, {n} Beans now.": {
     "other": "Chi trả cho người quản lý là trả lương: chỉ trích từ phần dự án đã kiếm được vượt chi phí, hiện là {n} đậu."
   },
-  "Paying a keeper is a wage: only out of what the enterprise has earned above its costs, {n} Beans now.|Paying a keeper is a wage: only out of what the enterprise has earned above its costs, {n} Beans now.": {
+  "Paying a keeper is a wage: only out of what the enterprise has earned above its costs, {n} Bean now.|Paying a keeper is a wage: only out of what the enterprise has earned above its costs, {n} Beans now.": {
     "other": "Chi trả cho người quản lý là trả lương: chỉ trích từ phần doanh nghiệp đã kiếm được vượt chi phí, hiện là {n} đậu."
   },
   "Pay Beans out": "Chi trả đậu",
@@ -372,7 +372,7 @@
   "You're not in this group now. These are the votes you were part of.": "Hiện bạn không ở trong nhóm này. Đây là các cuộc biểu quyết mà bạn từng tham gia.",
   "someone in the group": "ai đó trong nhóm",
   "someone": "ai đó",
-  "Pay {n} Beans to {name}|Pay {n} Beans to {name}": {
+  "Pay {n} Bean to {name}|Pay {n} Beans to {name}": {
     "other": "Chi trả {n} đậu cho {name}"
   },
   "Remove {name} as a collaborator": "Xóa {name} khỏi vai trò cộng tác viên",
@@ -856,9 +856,6 @@
   "The line of {pct}% applies from {date}.": "Mức {pct}% áp dụng từ {date}.",
   "The line of {days} applies from {date}.": "Mức {days} áp dụng từ {date}.",
   "The rule starts on {date}. Until then, only members confirmed since the notice began are listed.": "Quy tắc bắt đầu vào {date}. Cho đến lúc đó, chỉ những thành viên được xác nhận từ khi thông báo bắt đầu mới được liệt kê.",
-  "{n} days|{n} days": {
-    "other": "{n} ngày"
-  },
   "Calendar": "Lịch",
   "Nothing on {date}": "Không có gì vào {date}",
   "Nothing on in {month}.": "Không có gì trong {month}.",
@@ -1869,20 +1866,17 @@
   "{from} to {to} weeks": "{from} đến {to} tuần",
   "{from} · {door}": "{from} · {door}",
   "{from} – {to}": "{from} – {to}",
-  "{n} Beans a day|{n} Beans a day": {
+  "{n} Bean a day|{n} Beans a day": {
     "other": "{n} Đậu mỗi ngày"
   },
-  "{n} Beans a month|{n} Beans a month": {
+  "{n} Bean a month|{n} Beans a month": {
     "other": "{n} Đậu mỗi tháng"
   },
-  "{n} Beans a week|{n} Beans a week": {
+  "{n} Bean a week|{n} Beans a week": {
     "other": "{n} Đậu mỗi tuần"
   },
-  "{n} Beans an hour|{n} Beans an hour": {
+  "{n} Bean an hour|{n} Beans an hour": {
     "other": "{n} Đậu mỗi giờ"
-  },
-  "{n} Beans|{n} Beans": {
-    "other": "{n} Đậu"
   },
   "{n} Bean|{n} Beans": {
     "other": "{n} Đậu"
@@ -2315,7 +2309,7 @@
   "A gift of Beans paid {gift} of it in the last {n} day.|A gift of Beans paid {gift} of it in the last {n} days.": {
     "other": "Một món quà bằng đậu đã trả {gift} trong khoản nợ đó trong {n} ngày qua."
   },
-  "{n} Beans each|{n} Beans each": {
+  "{n} Bean each|{n} Beans each": {
     "other": "{n} đậu mỗi cái"
   },
   "{n} left|{n} left": {
@@ -2338,21 +2332,21 @@
   "{n} LEFT|{n} LEFT": {
     "other": "CÒN {n}"
   },
-  "or all {count} for {n} Beans|or all {count} for {n} Beans": {
+  "or all {count} for {n} Bean|or all {count} for {n} Beans": {
     "other": "hoặc cả {count} cái giá {n} đậu"
   },
   "How many would you like?": "Bạn muốn lấy bao nhiêu?",
   "Choose how many": "Chọn số lượng",
-  "All {count} for {n} Beans|All {count} for {n} Beans": {
+  "All {count} for {n} Bean|All {count} for {n} Beans": {
     "other": "Cả {count} cái giá {n} đậu"
   },
   "{n} less than one by one|{n} less than one by one": {
     "other": "Rẻ hơn mua lẻ {n}"
   },
-  "{count} × {price} = {n} Beans|{count} × {price} = {n} Beans": {
+  "{count} × {price} = {n} Bean|{count} × {price} = {n} Beans": {
     "other": "{count} × {price} = {n} đậu"
   },
-  "{n} Beans go into trust now. {name} receives {net} when you release them (1.5% goes to the community).|{n} Beans go into trust now. {name} receives {net} when you release them (1.5% goes to the community).": {
+  "{n} Bean goes into trust now. {name} receives {net} when you release it (1.5% goes to the community).|{n} Beans go into trust now. {name} receives {net} when you release them (1.5% goes to the community).": {
     "other": "{n} đậu được giữ uỷ thác ngay bây giờ. {name} nhận {net} khi bạn giải phóng đậu (1.5% dành cho cộng đồng)."
   },
   "Only {n} left now. Choose {n} or fewer.|Only {n} left now. Choose {n} or fewer.": {
@@ -2363,19 +2357,19 @@
   "The price changed while you were looking. Check it and try again.": "Giá đã thay đổi khi bạn đang xem. Hãy kiểm tra rồi thử lại.",
   "Choose a whole number, 1 or more.": "Hãy chọn một số nguyên từ 1 trở lên.",
   "This is taken up in one step: tap Accept Offer and choose how many.": "Việc này nhận trong một bước: chạm Chấp nhận chia sẻ rồi chọn số lượng.",
-  "✅ You took up {count} on {date} · {n} Beans held in trust|✅ You took up {count} on {date} · {n} Beans held in trust": {
+  "✅ You took up {count} on {date} · {n} Bean held in trust|✅ You took up {count} on {date} · {n} Beans held in trust": {
     "other": "✅ Bạn đã nhận {count} vào {date} · {n} đậu được giữ uỷ thác"
   },
-  "✅ You took up all {count} on {date} · {n} Beans held in trust|✅ You took up all {count} on {date} · {n} Beans held in trust": {
+  "✅ You took up all {count} on {date} · {n} Bean held in trust|✅ You took up all {count} on {date} · {n} Beans held in trust": {
     "other": "✅ Bạn đã nhận tất cả {count} vào {date} · {n} đậu được giữ uỷ thác"
   },
   "{n} held for buyers|{n} held for buyers": {
     "other": "{n} đang giữ cho người mua"
   },
-  "{name} · {count} for {n} Beans held · since {date}|{name} · {count} for {n} Beans held · since {date}": {
+  "{name} · {count} for {n} Bean held · since {date}|{name} · {count} for {n} Beans held · since {date}": {
     "other": "{name} · {count} cái, {n} đậu đang giữ · từ {date}"
   },
-  "{name} · all {count} for {n} Beans held · since {date}|{name} · all {count} for {n} Beans held · since {date}": {
+  "{name} · all {count} for {n} Bean held · since {date}|{name} · all {count} for {n} Beans held · since {date}": {
     "other": "{name} · tất cả {count} cái, {n} đậu đang giữ · từ {date}"
   },
   "{n} × {title}|{n} × {title}": {
@@ -2384,10 +2378,10 @@
   "All {n} × {title}|All {n} × {title}": {
     "other": "Tất cả {n} × {title}"
   },
-  "{name} took {count} of \"{title}\". {n} Beans are held in trust.|{name} took {count} of \"{title}\". {n} Beans are held in trust.": {
+  "{name} took {count} of \"{title}\". {n} Bean is held in trust.|{name} took {count} of \"{title}\". {n} Beans are held in trust.": {
     "other": "{name} đã nhận {count} trong \"{title}\". {n} đậu đang được giữ uỷ thác."
   },
-  "{name} took all {count} of \"{title}\". {n} Beans are held in trust.|{name} took all {count} of \"{title}\". {n} Beans are held in trust.": {
+  "{name} took all {count} of \"{title}\". {n} Bean is held in trust.|{name} took all {count} of \"{title}\". {n} Beans are held in trust.": {
     "other": "{name} đã nhận tất cả {count} trong \"{title}\". {n} đậu đang được giữ uỷ thác."
   },
   "This deal is for {n}. To change the number, cancel it and take it up again.|This deal is for {n}. To change the number, cancel it and take it up again.": {
@@ -2398,16 +2392,16 @@
   "HOW MANY DO YOU HAVE?": "BẠN CÓ BAO NHIÊU?",
   "OR ALL OF THEM FOR (OPTIONAL)": "HOẶC TẤT CẢ GIÁ (TÙY CHỌN)",
   "Leave this empty to sell them one by one only.": "Để trống nếu chỉ bán từng cái một.",
-  "All {count} for {n} Beans. One by one they come to {total}.|All {count} for {n} Beans. One by one they come to {total}.": {
+  "All {count} for {n} Bean. One by one they come to {total}.|All {count} for {n} Beans. One by one they come to {total}.": {
     "other": "Cả {count} cái giá {n} đậu. Mua lẻ từng cái thì thành {total}."
   },
-  "One by one, {count} come to {n} Beans. A price for all of them can't be more than that.|One by one, {count} come to {n} Beans. A price for all of them can't be more than that.": {
+  "One by one, {count} come to {n} Bean. A price for all of them can't be more than that.|One by one, {count} come to {n} Beans. A price for all of them can't be more than that.": {
     "other": "Mua lẻ, {count} cái thành {n} đậu. Giá cho tất cả không được cao hơn."
   },
-  "1.5% goes to the community. You receive {n} Beans for each one.|1.5% goes to the community. You receive {n} Beans for each one.": {
+  "1.5% goes to the community. You receive {n} Bean for each one.|1.5% goes to the community. You receive {n} Beans for each one.": {
     "other": "1.5% dành cho cộng đồng. Bạn nhận {n} đậu cho mỗi cái."
   },
-  "1.5% goes to the community. You receive {n} Beans for each one, or {all} Beans for all of them.|1.5% goes to the community. You receive {n} Beans for each one, or {all} Beans for all of them.": {
+  "1.5% goes to the community. You receive {n} Bean for each one, or {all} Beans for all of them.|1.5% goes to the community. You receive {n} Beans for each one, or {all} Beans for all of them.": {
     "other": "1.5% dành cho cộng đồng. Bạn nhận {n} đậu cho mỗi cái, hoặc {all} đậu cho tất cả."
   },
   "Say how many you have: a whole number from 1 to {max}.": "Cho biết bạn có bao nhiêu: một số nguyên từ 1 đến {max}.",

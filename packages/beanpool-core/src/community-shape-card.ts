@@ -133,7 +133,7 @@ export function isOldNodeWithoutShape(features: CommunityShapeFeatures | null | 
 
 /** "60 days", in the language's own plural. */
 function daysWords(n: number): string {
-    return tn(n, '{n} days', '{n} days', { n: formatCount(n) });
+    return tn(n, '{n} day', '{n} days', { n: formatCount(n) });
 }
 
 /**

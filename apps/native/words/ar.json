@@ -1035,7 +1035,7 @@
   "/ Dy\u0004price per day": "/ يوم",
   "/ Wk\u0004price per week": "/ أسبوع",
   "/ Mo\u0004price per month": "/ شهر",
-  "({average}) • {n} Reviews|({average}) • {n} Reviews": {
+  "({average}) • {n} Review|({average}) • {n} Reviews": {
     "zero": "({average}) • {n} تقييم",
     "one": "({average}) • تقييم واحد",
     "two": "({average}) • تقييمان",
@@ -1155,7 +1155,7 @@
   "⏳ Pending Confirmation": "⏳ بانتظار التأكيد",
   "🤝 Accept Offer": "🤝 قبول العرض",
   "✋ Fulfillment Requests ({n})": "✋ طلبات التلبية ({n})",
-  "★ {average} ({n} reviews)|★ {average} ({n} reviews)": {
+  "★ {average} ({n} review)|★ {average} ({n} reviews)": {
     "zero": "★ {average} ({n} تقييم)",
     "one": "★ {average} (تقييم واحد)",
     "two": "★ {average} (تقييمان)",
@@ -1163,7 +1163,7 @@
     "many": "★ {average} ({n} تقييمًا)",
     "other": "★ {average} ({n} تقييم)"
   },
-  "{n} hours estimated|{n} hours estimated": {
+  "{n} hour estimated|{n} hours estimated": {
     "zero": "{n} ساعة تقديرية",
     "one": "ساعة واحدة تقديرية",
     "two": "ساعتان تقديريتان",
@@ -1240,7 +1240,7 @@
   "Recent Activity": "النشاط الأخير",
   "Member": "عضو",
   "{actor} joined the community": "انضم {actor} إلى المجتمع",
-  "{actor} traded with {target} for {n} Beans|{actor} traded with {target} for {n} Beans": {
+  "{actor} traded with {target} for {n} Bean|{actor} traded with {target} for {n} Beans": {
     "zero": "تداول {actor} مع {target} مقابل {n} فاصوليا",
     "one": "تداول {actor} مع {target} مقابل حبة فاصوليا واحدة",
     "two": "تداول {actor} مع {target} مقابل حبتي فاصوليا",
@@ -1369,7 +1369,7 @@
     "other": "📊 تم الإدلاء بـ {n} صوت إجمالًا"
   },
   "Hide voters list": "إخفاء قائمة المصوتين",
-  "View voters list, {n} votes|View voters list, {n} votes": {
+  "View voters list, {n} vote|View voters list, {n} votes": {
     "zero": "عرض قائمة المصوتين، {n} صوت",
     "one": "عرض قائمة المصوتين، صوت واحد",
     "two": "عرض قائمة المصوتين، صوتان",
@@ -1420,14 +1420,6 @@
   "Edit Your Review": "تعديل تقييمك",
   "Deal Complete!": "اكتملت الصفقة!",
   "How was your experience with {name}?": "كيف كانت تجربتك مع {name}؟",
-  "Rate {n} stars|Rate {n} stars": {
-    "zero": "التقييم بـ {n} نجمة",
-    "one": "التقييم بنجمة واحدة",
-    "two": "التقييم بنجمتين",
-    "few": "التقييم بـ {n} نجوم",
-    "many": "التقييم بـ {n} نجمة",
-    "other": "التقييم بـ {n} نجمة"
-  },
   "Review comment": "تعليق التقييم",
   "Write a short review (optional)...": "اكتب مراجعة قصيرة (اختياري)...",
   "Skip for now": "تخطي الآن",
@@ -1600,7 +1592,7 @@
   "Remove {name} from your friends?": "هل تريد إزالة {name} من أصدقائك؟",
   "Search callsign or public key": "البحث عن الاسم التعريفي أو المفتاح العام",
   "🔍 Search callsign or public key...": "🔍 البحث عن الاسم التعريفي أو المفتاح العام...",
-  "{n} members on this node. Tap {add} to follow as a friend.|{n} members on this node. Tap {add} to follow as a friend.": {
+  "{n} member on this node. Tap {add} to follow as a friend.|{n} members on this node. Tap {add} to follow as a friend.": {
     "zero": "لا أعضاء في هذا الخادم ({n}). اضغط على {add} للمتابعة كصديق.",
     "one": "عضو واحد في هذا الخادم. اضغط على {add} للمتابعة كصديق.",
     "two": "عضوان في هذا الخادم. اضغط على {add} للمتابعة كصديق.",
@@ -1673,7 +1665,7 @@
   "Send Photo": "إرسال صورة",
   "Permission needed": "مطلوب إذن",
   "Camera access is required.": "يلزم السماح بالوصول إلى الكاميرا.",
-  "Release {n} Beans to the provider? This action cannot be undone.|Release {n} Beans to the provider? This action cannot be undone.": {
+  "Release {n} Bean to the provider? This action cannot be undone.|Release {n} Beans to the provider? This action cannot be undone.": {
     "zero": "هل تريد تحرير {n} فاصوليا لمقدّم الخدمة؟ لا يمكن التراجع عن هذا الإجراء.",
     "one": "هل تريد تحرير حبة فاصوليا واحدة لمقدّم الخدمة؟ لا يمكن التراجع عن هذا الإجراء.",
     "two": "هل تريد تحرير حبتي فاصوليا لمقدّم الخدمة؟ لا يمكن التراجع عن هذا الإجراء.",
@@ -1687,7 +1679,7 @@
   "Could not release the Beans.": "تعذّر تحرير الفاصوليا.",
   "Keep": "احتفاظ",
   "Deal": "صفقة",
-  "Release {n} Beans to the provider? This action is final.|Release {n} Beans to the provider? This action is final.": {
+  "Release {n} Bean to the provider? This action is final.|Release {n} Beans to the provider? This action is final.": {
     "zero": "هل تريد تحرير {n} فاصوليا لمقدّم الخدمة؟ هذا الإجراء نهائي.",
     "one": "هل تريد تحرير حبة فاصوليا واحدة لمقدّم الخدمة؟ هذا الإجراء نهائي.",
     "two": "هل تريد تحرير حبتي فاصوليا لمقدّم الخدمة؟ هذا الإجراء نهائي.",
@@ -1717,21 +1709,13 @@
   "Leave a review for {title}": "كتابة تقييم لـ {title}",
   "Leave a review for deal": "كتابة تقييم للصفقة",
   "⭐ Review": "⭐ تقييم",
-  "{n} Beans / hr|{n} Beans / hr": {
+  "{n} Bean / hr|{n} Beans / hr": {
     "zero": "{n} فاصوليا / ساعة",
     "one": "فاصوليا واحدة / ساعة",
     "two": "حبتا فاصوليا / ساعة",
     "few": "{n} فاصوليا / ساعة",
     "many": "{n} فاصوليا / ساعة",
     "other": "{n} فاصوليا / ساعة"
-  },
-  "{n} Beans|{n} Beans": {
-    "zero": "{n} فاصوليا",
-    "one": "فاصوليا واحدة",
-    "two": "حبتا فاصوليا",
-    "few": "{n} فاصوليا",
-    "many": "{n} فاصوليا",
-    "other": "{n} فاصوليا"
   },
   "⚠️ Action needed: release the Beans": "⚠️ مطلوب إجراء: حرّر الفاصوليا",
   "Only release the Beans once the provider has done what you agreed. This can't be undone.": "لا تحرّر الفاصوليا إلا بعد أن ينفّذ مقدّم الخدمة ما اتفقتما عليه. لا يمكن التراجع عن هذا الإجراء.",
@@ -1841,7 +1825,7 @@
     "many": "تم إرسال {n} دعوةً. سترى الأشخاص هنا عند انضمامهم.",
     "other": "تم إرسال {n} دعوة. سترى الأشخاص هنا عند انضمامهم."
   },
-  "Securing the chat for {n} people|Securing the chat for {n} people": {
+  "Securing the chat for {n} person|Securing the chat for {n} people": {
     "zero": "تأمين المحادثة لـ {n} شخص",
     "one": "تأمين المحادثة لشخص واحد",
     "two": "تأمين المحادثة لشخصين",
@@ -1849,7 +1833,7 @@
     "many": "تأمين المحادثة لـ {n} شخصًا",
     "other": "تأمين المحادثة لـ {n} شخص"
   },
-  "Securing the chat for {n} people… {done} of {n}|Securing the chat for {n} people… {done} of {n}": {
+  "Securing the chat for {n} person… {done} of {n}|Securing the chat for {n} people… {done} of {n}": {
     "zero": "تأمين المحادثة لـ {n} شخص… {done} من {n}",
     "one": "تأمين المحادثة لشخص واحد… {done} من {n}",
     "two": "تأمين المحادثة لشخصين… {done} من {n}",
@@ -1896,7 +1880,7 @@
   "Couldn't reach your community. Check your connection and try again.": "تعذر الوصول إلى مجتمعك. تحقق من اتصالك وحاول مجددًا.",
   "Asked today": "طُلب اليوم",
   "Asked yesterday": "طُلب بالأمس",
-  "Asked {n} days ago|Asked {n} days ago": {
+  "Asked {n} day ago|Asked {n} days ago": {
     "zero": "طُلب منذ {n} يوم",
     "one": "طُلب منذ يوم واحد",
     "two": "طُلب منذ يومين",
@@ -2029,7 +2013,7 @@
   "This phone knew this name on another key, and the new key hasn't confirmed it was theirs.": "كان هذا الهاتف يعرف هذا الاسم بمفتاح آخر، والمفتاح الجديد لم يؤكد أنه يخصه.",
   "From your community's admins: {text}": "من مشرفي مجتمعك: {text}",
   "Notice: {text}": "إشعار: {text}",
-  "{n} Beans held in trust.|{n} Beans held in trust.": {
+  "{n} Bean held in trust.|{n} Beans held in trust.": {
     "zero": "{n} فاصوليا محفوظة في الضمان.",
     "one": "حبة فاصوليا واحدة محفوظة في الضمان.",
     "two": "حبتا فاصوليا محفوظتان في الضمان.",
@@ -2037,7 +2021,7 @@
     "many": "{n} فاصوليا محفوظة في الضمان.",
     "other": "{n} فاصوليا محفوظة في الضمان."
   },
-  "Payment of {n} Beans released to you.|Payment of {n} Beans released to you.": {
+  "Payment of {n} Bean released to you.|Payment of {n} Beans released to you.": {
     "zero": "تم تحرير دفعة قدرها {n} فاصوليا إليك.",
     "one": "تم تحرير دفعة قدرها حبة فاصوليا واحدة إليك.",
     "two": "تم تحرير دفعة قدرها حبتا فاصوليا إليك.",
@@ -2045,7 +2029,7 @@
     "many": "تم تحرير دفعة قدرها {n} فاصوليا إليك.",
     "other": "تم تحرير دفعة قدرها {n} فاصوليا إليك."
   },
-  "Payment of {n} Beans released to the provider.|Payment of {n} Beans released to the provider.": {
+  "Payment of {n} Bean released to the provider.|Payment of {n} Beans released to the provider.": {
     "zero": "تم تحرير دفعة قدرها {n} فاصوليا لمقدّم الخدمة.",
     "one": "تم تحرير دفعة قدرها حبة فاصوليا واحدة لمقدّم الخدمة.",
     "two": "تم تحرير دفعة قدرها حبتا فاصوليا لمقدّم الخدمة.",
@@ -2675,7 +2659,7 @@
   "2 hours before": "قبل ساعتين",
   "1 hour before": "قبل ساعة واحدة",
   "30 minutes before": "قبل 30 دقيقة",
-  "{n} minutes before|{n} minutes before": {
+  "{n} minute before|{n} minutes before": {
     "zero": "قبل {n} دقيقة",
     "one": "قبل دقيقة واحدة",
     "two": "قبل دقيقتين",
@@ -2908,7 +2892,7 @@
   "Share a post to Pulse →": "مشاركة منشور في النبض →",
   "Confirm authentication to link a sign-in to your account.": "أكّد المصادقة لربط تسجيل الدخول بحسابك.",
   "Sign-in failed. Try again.": "فشل تسجيل الدخول. حاول مرة أخرى.",
-  "Please choose a name of at least {n} characters.|Please choose a name of at least {n} characters.": {
+  "Please choose a name of at least {n} character.|Please choose a name of at least {n} characters.": {
     "zero": "يرجى اختيار اسم يتكون من {n} حرف على الأقل.",
     "one": "يرجى اختيار اسم يتكون من حرف واحد على الأقل.",
     "two": "يرجى اختيار اسم يتكون من حرفين على الأقل.",
@@ -3061,7 +3045,7 @@
     "many": "{n} صوتًا",
     "other": "{n} صوت"
   },
-  "{n} credits|{n} credits": {
+  "{n} credit|{n} credits": {
     "zero": "{n} رصيد",
     "one": "رصيد واحد",
     "two": "رصيدان",
@@ -3122,14 +3106,6 @@
     "many": "بقي {n} س",
     "other": "بقي {n} س"
   },
-  "{n} days left|{n} days left": {
-    "zero": "بقي {n} يوم",
-    "one": "بقي يوم واحد",
-    "two": "بقي يومان",
-    "few": "بقيت {n} أيام",
-    "many": "بقي {n} يومًا",
-    "other": "بقي {n} يوم"
-  },
   "Touches: {what}": "يخص: {what}",
   "Not Logged In": "لم يتم تسجيل الدخول",
   "You must be connected with an active account to vote.": "يجب أن تكون متصلاً بحساب نشط لتتمكن من التصويت.",
@@ -3163,7 +3139,7 @@
   "ℹ️ You have an open decision. Wait for it to conclude before opening another.": "ℹ️ لديك قرار مفتوح. انتظر حتى يكتمل قبل فتح قرار آخر.",
   "No open decisions right now": "لا توجد قرارات مفتوحة حاليًا",
   "Community decisions appear here when members propose binding actions.": "تظهر قرارات المجتمع هنا عندما يقترح الأعضاء إجراءات ملزمة.",
-  "Balances are private: only the members who can vote in this see {name}'s balance and any debt. The Commons pool holds {n} beans.|Balances are private: only the members who can vote in this see {name}'s balance and any debt. The Commons pool holds {n} beans.": {
+  "Balances are private: only the members who can vote in this see {name}'s balance and any debt. The Commons pool holds {n} bean.|Balances are private: only the members who can vote in this see {name}'s balance and any debt. The Commons pool holds {n} beans.": {
     "zero": "الأرصدة خاصة: يرى رصيد {name} وأي ديون عليه فقط الأعضاء الذين يمكنهم التصويت في هذا القرار. يحتوي الصندوق المشترك على {n} فاصوليا.",
     "one": "الأرصدة خاصة: يرى رصيد {name} وأي ديون عليه فقط الأعضاء الذين يمكنهم التصويت في هذا القرار. يحتوي الصندوق المشترك على {n} فاصوليا.",
     "two": "الأرصدة خاصة: يرى رصيد {name} وأي ديون عليه فقط الأعضاء الذين يمكنهم التصويت في هذا القرار. يحتوي الصندوق المشترك على {n} فاصوليا.",
@@ -3171,7 +3147,7 @@
     "many": "الأرصدة خاصة: يرى رصيد {name} وأي ديون عليه فقط الأعضاء الذين يمكنهم التصويت في هذا القرار. يحتوي الصندوق المشترك على {n} فاصوليا.",
     "other": "الأرصدة خاصة: يرى رصيد {name} وأي ديون عليه فقط الأعضاء الذين يمكنهم التصويت في هذا القرار. يحتوي الصندوق المشترك على {n} فاصوليا."
   },
-  "{name}'s balance is −{n} beans. Removing them charges that {n} to the Commons pool, which currently holds {pool}.|{name}'s balance is −{n} beans. Removing them charges that {n} to the Commons pool, which currently holds {pool}.": {
+  "{name}'s balance is −{n} bean. Removing them charges that {n} to the Commons pool, which currently holds {pool}.|{name}'s balance is −{n} beans. Removing them charges that {n} to the Commons pool, which currently holds {pool}.": {
     "zero": "رصيد {name} هو −{n} فاصوليا. استبعاده يقتطع {n} من الصندوق المشترك، الذي يحتوي حاليًا على {pool}.",
     "one": "رصيد {name} هو −{n} فاصوليا. استبعاده يقتطع {n} من الصندوق المشترك، الذي يحتوي حاليًا على {pool}.",
     "two": "رصيد {name} هو −{n} فاصوليا. استبعاده يقتطع {n} من الصندوق المشترك، الذي يحتوي حاليًا على {pool}.",
@@ -3192,7 +3168,7 @@
   "Tally: Yes {yes} ({pct}%) · No {no}": "النتيجة: نعم {yes} ({pct}%) · لا {no}",
   "Needs {pct}%": "يتطلب {pct}%",
   "Support progress": "تقدم التأييد",
-  "Votes: {count} (Cost: {n} credits)|Votes: {count} (Cost: {n} credits)": {
+  "Votes: {count} (Cost: {n} credit)|Votes: {count} (Cost: {n} credits)": {
     "zero": "الأصوات: {count} (التكلفة: {n} رصيد)",
     "one": "الأصوات: {count} (التكلفة: {n} رصيد)",
     "two": "الأصوات: {count} (التكلفة: {n} رصيد)",
@@ -3258,7 +3234,7 @@
   "Option {n}": "الخيار {n}",
   "Remove Option {n}": "إزالة الخيار {n}",
   "DURATION": "المدة",
-  "{n} Days duration, selected|{n} Days duration, selected": {
+  "{n} Day duration, selected|{n} Days duration, selected": {
     "zero": "المدة {n} يوم، محدد",
     "one": "المدة يوم واحد، محدد",
     "two": "المدة يومان، محدد",
@@ -3266,7 +3242,7 @@
     "many": "المدة {n} يومًا، محدد",
     "other": "المدة {n} يوم، محدد"
   },
-  "{n} Days duration|{n} Days duration": {
+  "{n} Day duration|{n} Days duration": {
     "zero": "المدة {n} يوم",
     "one": "المدة يوم واحد",
     "two": "المدة يومان",
@@ -3274,7 +3250,7 @@
     "many": "المدة {n} يومًا",
     "other": "المدة {n} يوم"
   },
-  "{n} Days|{n} Days": {
+  "{n} Day|{n} Days": {
     "zero": "{n} يوم",
     "one": "يوم واحد",
     "two": "يومان",
@@ -3835,7 +3811,7 @@
   "Your credit line is frozen": "حدك الائتماني مجمد",
   "Your community's admins have frozen your credit line, so for now you can't spend into debit. You can still sell and receive Beans, and spend what you hold above zero. To ask why, or to have it opened again, ask one of the admins.": "قام مشرفو مجتمعك بتجميد حدك الائتماني، لذا لا يمكنك حاليًا الإنفاق في الرصيد المدين. لا يزال بإمكانك بيع واستلام الفاصوليا، وإنفاق ما تملكه فوق الصفر. للاستفسار عن السبب، أو لإعادة فتحه، اسأل أحد المشرفين.",
   "Your community's admins have frozen the part of your credit line that comes from being a confirmed member; the rest works as before. To ask why, ask one of the admins.": "قام مشرفو مجتمعك بتجميد الجزء من حدك الائتماني الناتج عن كونك عضوًا مؤكدًا؛ ويعمل الباقي كما كان من قبل. للاستفسار عن السبب، اسأل أحد المشرفين.",
-  "You are {n} Beans in debit. Selling or receiving Beans brings you back up, and once you are above zero you can spend what you hold.|You are {n} Beans in debit. Selling or receiving Beans brings you back up, and once you are above zero you can spend what you hold.": {
+  "You are {n} Bean in debit. Selling or receiving Beans brings you back up, and once you are above zero you can spend what you hold.|You are {n} Beans in debit. Selling or receiving Beans brings you back up, and once you are above zero you can spend what you hold.": {
     "zero": "أنت مدين بـ {n} فاصوليا. البيع أو استلام الفاصوليا يعيدك للأعلى، وبمجرد أن تتجاوز الصفر يمكنك إنفاق ما تملكه.",
     "one": "أنت مدين بـ {n} فاصوليا. البيع أو استلام الفاصوليا يعيدك للأعلى، وبمجرد أن تتجاوز الصفر يمكنك إنفاق ما تملكه.",
     "two": "أنت مدين بـ {n} فاصوليا. البيع أو استلام الفاصوليا يعيدك للأعلى، وبمجرد أن تتجاوز الصفر يمكنك إنفاق ما تملكه.",
@@ -4082,7 +4058,7 @@
   "This enterprise is winding down. Listings are inactive and cannot be bought. Any keeper can stop this during the 7-day grace period.": "هذه المؤسسة قيد التصفية. العروض غير نشطة ولا يمكن شراؤها. يمكن لأي مسؤول إيقاف هذا خلال فترة السماح البالغة 7 أيام.",
   "The 7-day grace period has elapsed. Ready to be finalised.": "انتهت فترة السماح البالغة 7 أيام. جاهزة للإنهاء.",
   "Paused for the season": "متوقفة للموسم",
-  "Paused for the season. Credit held at {n} beans until {date}.|Paused for the season. Credit held at {n} beans until {date}.": {
+  "Paused for the season. Credit held at {n} bean until {date}.|Paused for the season. Credit held at {n} beans until {date}.": {
     "zero": "متوقفة للموسم. الائتمان محجوز عند {n} فاصوليا حتى {date}.",
     "one": "متوقفة للموسم. الائتمان محجوز عند فاصوليا واحدة ({n}) حتى {date}.",
     "two": "متوقفة للموسم. الائتمان محجوز عند فاصوليتين ({n}) حتى {date}.",
@@ -4090,7 +4066,7 @@
     "many": "متوقفة للموسم. الائتمان محجوز عند {n} فاصوليا حتى {date}.",
     "other": "متوقفة للموسم. الائتمان محجوز عند {n} فاصوليا حتى {date}."
   },
-  "Paused for the season. Credit held at {n} beans.|Paused for the season. Credit held at {n} beans.": {
+  "Paused for the season. Credit held at {n} bean.|Paused for the season. Credit held at {n} beans.": {
     "zero": "متوقفة للموسم. الائتمان محجوز عند {n} فاصوليا.",
     "one": "متوقفة للموسم. الائتمان محجوز عند فاصوليا واحدة ({n}).",
     "two": "متوقفة للموسم. الائتمان محجوز عند فاصوليتين ({n}).",
@@ -4119,7 +4095,7 @@
   "Cannot wind up an enterprise in deficit ({amount} 🫘). Debt must be resolved or written off first.": "لا يمكن تصفية مؤسسة تعاني من عجز ({amount} 🫘). يجب تسوية الدين أو شطبه أولاً.",
   "Cancelling wind-up restores {name} to active status immediately. Collaborators remain appointed and listings can resume.": "إلغاء التصفية يعيد {name} إلى الحالة النشطة فورًا. يظل المشاركون معينين ويمكن استئناف العروض.",
   "Cancelling wind-up restores {name} to active status immediately. Keepers remain appointed and listings can resume.": "إلغاء التصفية يعيد {name} إلى الحالة النشطة فورًا. يظل المسؤولون معينين ويمكن استئناف العروض.",
-  "The 7-day grace period has elapsed. Finalising sweeps {n} beans to the Commons, releases all collaborators, and closes {name} for good.|The 7-day grace period has elapsed. Finalising sweeps {n} beans to the Commons, releases all collaborators, and closes {name} for good.": {
+  "The 7-day grace period has elapsed. Finalising sweeps {n} bean to the Commons, releases all collaborators, and closes {name} for good.|The 7-day grace period has elapsed. Finalising sweeps {n} beans to the Commons, releases all collaborators, and closes {name} for good.": {
     "zero": "انتهت فترة السماح البالغة 7 أيام. الإنهاء يحول {n} فاصوليا إلى المشاع، ويعفي جميع المشاركين، ويغلق {name} نهائيًا.",
     "one": "انتهت فترة السماح البالغة 7 أيام. الإنهاء يحول فاصوليا واحدة ({n}) إلى المشاع، ويعفي جميع المشاركين، ويغلق {name} نهائيًا.",
     "two": "انتهت فترة السماح البالغة 7 أيام. الإنهاء يحول فاصوليتين ({n}) إلى المشاع، ويعفي جميع المشاركين، ويغلق {name} نهائيًا.",
@@ -4127,7 +4103,7 @@
     "many": "انتهت فترة السماح البالغة 7 أيام. الإنهاء يحول {n} فاصوليا إلى المشاع، ويعفي جميع المشاركين، ويغلق {name} نهائيًا.",
     "other": "انتهت فترة السماح البالغة 7 أيام. الإنهاء يحول {n} فاصوليا إلى المشاع، ويعفي جميع المشاركين، ويغلق {name} نهائيًا."
   },
-  "The 7-day grace period has elapsed. Finalising sweeps {n} beans to the Commons, releases all keepers, and closes {name} for good.|The 7-day grace period has elapsed. Finalising sweeps {n} beans to the Commons, releases all keepers, and closes {name} for good.": {
+  "The 7-day grace period has elapsed. Finalising sweeps {n} bean to the Commons, releases all keepers, and closes {name} for good.|The 7-day grace period has elapsed. Finalising sweeps {n} beans to the Commons, releases all keepers, and closes {name} for good.": {
     "zero": "انتهت فترة السماح البالغة 7 أيام. الإنهاء يحول {n} فاصوليا إلى المشاع، ويعفي جميع المسؤولين، ويغلق {name} نهائيًا.",
     "one": "انتهت فترة السماح البالغة 7 أيام. الإنهاء يحول فاصوليا واحدة ({n}) إلى المشاع، ويعفي جميع المسؤولين، ويغلق {name} نهائيًا.",
     "two": "انتهت فترة السماح البالغة 7 أيام. الإنهاء يحول فاصوليتين ({n}) إلى المشاع، ويعفي جميع المسؤولين، ويغلق {name} نهائيًا.",
@@ -4170,7 +4146,7 @@
   "A member": "عضو",
   "Removing {name} as a collaborator": "إزالة {name} كمشارك",
   "Removing {name} as a keeper": "إزالة {name} كمسؤول",
-  "Adding {name} as a collaborator, backing {n} beans|Adding {name} as a collaborator, backing {n} beans": {
+  "Adding {name} as a collaborator, backing {n} bean|Adding {name} as a collaborator, backing {n} beans": {
     "zero": "إضافة {name} كمشارك، بدعم {n} فاصوليا",
     "one": "إضافة {name} كمشارك، بدعم فاصوليا واحدة ({n})",
     "two": "إضافة {name} كمشارك، بدعم فاصوليتين ({n})",
@@ -4178,7 +4154,7 @@
     "many": "إضافة {name} كمشارك، بدعم {n} فاصوليا",
     "other": "إضافة {name} كمشارك، بدعم {n} فاصوليا"
   },
-  "Adding {name} as a keeper, backing {n} beans|Adding {name} as a keeper, backing {n} beans": {
+  "Adding {name} as a keeper, backing {n} bean|Adding {name} as a keeper, backing {n} beans": {
     "zero": "إضافة {name} كمسؤول، بدعم {n} فاصوليا",
     "one": "إضافة {name} كمسؤول، بدعم فاصوليا واحدة ({n})",
     "two": "إضافة {name} كمسؤول، بدعم فاصوليتين ({n})",
@@ -4208,7 +4184,7 @@
   "The lead keeper approved you. You become a keeper when the other keepers' 3-day objection window ends ({time}).": "وافق المسؤول الرئيسي عليك. تصبح مسؤولاً عند انتهاء مهلة اعتراض المسؤولين الآخرين البالغة 3 أيام ({time}).",
   "Their standing covers this pledge.": "مكانتهم تغطي هذا التعهد.",
   "Their standing doesn't cover this pledge right now, so it can't be approved yet.": "مكانتهم لا تغطي هذا التعهد في الوقت الحالي، لذا لا يمكن الموافقة عليه بعد.",
-  "{yes} yes, {no} no. Needs {need} yes of {n} collaborators.|{yes} yes, {no} no. Needs {need} yes of {n} collaborators.": {
+  "{yes} yes, {no} no. Needs {need} yes of {n} collaborator.|{yes} yes, {no} no. Needs {need} yes of {n} collaborators.": {
     "zero": "{yes} نعم، {no} لا. يلزم {need} نعم من أصل {n} مشارك.",
     "one": "{yes} نعم، {no} لا. يلزم {need} نعم من أصل مشارك واحد ({n}).",
     "two": "{yes} نعم، {no} لا. يلزم {need} نعم من أصل مشاركَيْن ({n}).",
@@ -4216,7 +4192,7 @@
     "many": "{yes} نعم، {no} لا. يلزم {need} نعم من أصل {n} مشاركًا.",
     "other": "{yes} نعم، {no} لا. يلزم {need} نعم من أصل {n} مشارك."
   },
-  "{yes} yes, {no} no. Needs {need} yes of {n} keepers.|{yes} yes, {no} no. Needs {need} yes of {n} keepers.": {
+  "{yes} yes, {no} no. Needs {need} yes of {n} keeper.|{yes} yes, {no} no. Needs {need} yes of {n} keepers.": {
     "zero": "{yes} نعم، {no} لا. يلزم {need} نعم من أصل {n} مسؤول.",
     "one": "{yes} نعم، {no} لا. يلزم {need} نعم من أصل مسؤول واحد ({n}).",
     "two": "{yes} نعم، {no} لا. يلزم {need} نعم من أصل مسؤولَيْن ({n}).",
@@ -4236,7 +4212,7 @@
   "The candidate is no longer an active keeper.": "المرشح لم يعد مسؤولاً نشطًا.",
   "NEW LEADER CHOSEN AUTOMATICALLY": "تم اختيار قائد جديد تلقائيًا",
   "NEW LEAD CHOSEN AUTOMATICALLY": "تم اختيار مسؤول رئيسي جديد تلقائيًا",
-  "LEADER INACTIVE ({n} DAYS)|LEADER INACTIVE ({n} DAYS)": {
+  "LEADER INACTIVE ({n} DAY)|LEADER INACTIVE ({n} DAYS)": {
     "zero": "القائد غير نشط ({n} يوم)",
     "one": "القائد غير نشط (يوم واحد · {n})",
     "two": "القائد غير نشط (يومان · {n})",
@@ -4244,7 +4220,7 @@
     "many": "القائد غير نشط ({n} يومًا)",
     "other": "القائد غير نشط ({n} يوم)"
   },
-  "LEAD KEEPER INACTIVE ({n} DAYS)|LEAD KEEPER INACTIVE ({n} DAYS)": {
+  "LEAD KEEPER INACTIVE ({n} DAY)|LEAD KEEPER INACTIVE ({n} DAYS)": {
     "zero": "المسؤول الرئيسي غير نشط ({n} يوم)",
     "one": "المسؤول الرئيسي غير نشط (يوم واحد · {n})",
     "two": "المسؤول الرئيسي غير نشط (يومان · {n})",
@@ -4327,7 +4303,7 @@
   "Nobody on the roll can be chosen for this.": "لا يمكن اختيار أحد من القائمة لهذا الإجراء.",
   "How many Beans?": "كم فاصوليا؟",
   "Amount in Beans": "المبلغ بالفاصوليا",
-  "It holds {n} Beans now.|It holds {n} Beans now.": {
+  "It holds {n} Bean now.|It holds {n} Beans now.": {
     "zero": "تحتفظ بـ {n} فاصوليا الآن.",
     "one": "تحتفظ بفاصوليا واحدة ({n}) الآن.",
     "two": "تحتفظ بفاصوليتين ({n}) الآن.",
@@ -4399,7 +4375,7 @@
   "Invalid Backing": "دعم غير صالح",
   "Please enter 0 or a positive number of standing beans.": "يرجى إدخال 0 أو عدد موجب من فاصوليا المكانة.",
   "Exceeds Available Standing": "يتجاوز المكانة المتاحة",
-  "You have {n} Beans of standing available to back this project.|You have {n} Beans of standing available to back this project.": {
+  "You have {n} Bean of standing available to back this project.|You have {n} Beans of standing available to back this project.": {
     "zero": "لديك {n} فاصوليا من المكانة المتاحة لدعم هذا المشروع.",
     "one": "لديك فاصوليا واحدة ({n}) من المكانة المتاحة لدعم هذا المشروع.",
     "two": "لديك فاصوليتان ({n}) من المكانة المتاحة لدعم هذا المشروع.",
@@ -4407,7 +4383,7 @@
     "many": "لديك {n} فاصوليا من المكانة المتاحة لدعم هذا المشروع.",
     "other": "لديك {n} فاصوليا من المكانة المتاحة لدعم هذا المشروع."
   },
-  "You have {n} Beans of standing available to back this enterprise.|You have {n} Beans of standing available to back this enterprise.": {
+  "You have {n} Bean of standing available to back this enterprise.|You have {n} Beans of standing available to back this enterprise.": {
     "zero": "لديك {n} فاصوليا من المكانة المتاحة لدعم هذه المؤسسة.",
     "one": "لديك فاصوليا واحدة ({n}) من المكانة المتاحة لدعم هذه المؤسسة.",
     "two": "لديك فاصوليتان ({n}) من المكانة المتاحة لدعم هذه المؤسسة.",
@@ -4440,7 +4416,7 @@
   "Leader role has been transferred.": "تم نقل دور القائد.",
   "Lead keeper role has been transferred.": "تم نقل دور المسؤول الرئيسي.",
   "Succession Proposed 🌱": "تم اقتراح الخلافة 🌱",
-  "Proposal submitted ({count} of {n} votes recorded).|Proposal submitted ({count} of {n} votes recorded).": {
+  "Proposal submitted ({count} of {n} vote recorded).|Proposal submitted ({count} of {n} votes recorded).": {
     "zero": "تم تقديم الاقتراح (تم تسجيل {count} من أصل {n} صوت).",
     "one": "تم تقديم الاقتراح (تم تسجيل {count} من أصل صوت واحد ({n})).",
     "two": "تم تقديم الاقتراح (تم تسجيل {count} من أصل صوتين ({n})).",
@@ -4610,7 +4586,7 @@
   "Net change": "صافي التغير",
   "Loading ledger records…": "جارٍ تحميل سجلات دفتر الأستاذ...",
   "No transactions recorded for this period.": "لا توجد معاملات مسجلة لهذه الفترة.",
-  "{flow}, {amount}, {what}, with {with}, {when}. Running balance {n} beans.|{flow}, {amount}, {what}, with {with}, {when}. Running balance {n} beans.": {
+  "{flow}, {amount}, {what}, with {with}, {when}. Running balance {n} bean.|{flow}, {amount}, {what}, with {with}, {when}. Running balance {n} beans.": {
     "zero": "{flow}، {amount}، {what}، مع {with}، {when}. الرصيد الجاري {n} فاصوليا.",
     "one": "{flow}، {amount}، {what}، مع {with}، {when}. الرصيد الجاري فاصوليا واحدة ({n}).",
     "two": "{flow}، {amount}، {what}، مع {with}، {when}. الرصيد الجاري فاصوليتان ({n}).",
@@ -4692,7 +4668,7 @@
   "This community already has an owner": "هذا المجتمع لديه مالك بالفعل",
   "Only a server with no owner yet can be claimed. Ask its owner to make you one.": "لا يمكن المطالبة إلا بخادم ليس له مالك بعد. اطلب من مالكه تعيينك كمالك.",
   "This server has no claim code. Restart it to make one.": "ليس لدى هذا الخادم رمز مطالبة. أعد تشغيله لإنشاء رمز.",
-  "The server is busy. Try again in {n} seconds.|The server is busy. Try again in {n} seconds.": {
+  "The server is busy. Try again in {n} second.|The server is busy. Try again in {n} seconds.": {
     "zero": "الخادم مشغول. حاول مجددًا خلال {n} ثانية.",
     "one": "الخادم مشغول. حاول مجددًا خلال ثانية واحدة.",
     "two": "الخادم مشغول. حاول مجددًا خلال ثانيتين.",
@@ -5259,7 +5235,7 @@
   "From {address}": "من {address}",
   "On the computer, type {code}": "على الكمبيوتر، اكتب {code}",
   "Done ({time})": "تم ({time})",
-  "Too many tries from this network. Wait {n} seconds and try again.|Too many tries from this network. Wait {n} seconds and try again.": {
+  "Too many tries from this network. Wait {n} second and try again.|Too many tries from this network. Wait {n} seconds and try again.": {
     "zero": "محاولات كثيرة جدًا من هذه الشبكة. انتظر {n} ثانية وحاول مجددًا.",
     "one": "محاولات كثيرة جدًا من هذه الشبكة. انتظر ثانية واحدة وحاول مجددًا.",
     "two": "محاولات كثيرة جدًا من هذه الشبكة. انتظر ثانيتين وحاول مجددًا.",
@@ -5795,8 +5771,6 @@
   "Hey there! Take the 60-second working style quiz on your profile so we can see how we work best together! ⚡": "مرحبًا! أجرِ اختبار أسلوب العمل (60 ثانية) في ملفك الشخصي لنرى كيف نعمل معًا بأفضل شكل! ⚡",
   "💬 Nudge {name} in Chat": "💬 تذكير {name} في المحادثة",
   "💬 Nudge Member in Chat": "💬 تذكير العضو في المحادثة",
-  "Trades": "الصفقات",
-  "Partners": "الشركاء",
   "Completion": "الإنجاز",
   "👥 {n} connection in common|👥 {n} connections in common": {
     "zero": "👥 {n} من المعارف المشتركين",
@@ -5883,7 +5857,7 @@
   "Show {place} on a map": "عرض {place} على الخريطة",
   "Show on map": "عرض على الخريطة",
   "NOTE FOR PEOPLE WHO ARE GOING": "ملاحظة للحاضرين",
-  "Who's going, {n} replies|Who's going, {n} replies": {
+  "Who's going, {n} reply|Who's going, {n} replies": {
     "zero": "من سيحضر، {n} رد",
     "one": "من سيحضر، رد واحد ({n})",
     "two": "من سيحضر، ردان ({n})",
@@ -5904,7 +5878,7 @@
   "2 hours": "ساعتان",
   "1 hour": "ساعة واحدة",
   "30 minutes": "30 دقيقة",
-  "{n} minutes|{n} minutes": {
+  "{n} minute|{n} minutes": {
     "zero": "{n} دقيقة",
     "one": "دقيقة واحدة ({n})",
     "two": "دقيقتان ({n})",
@@ -6067,7 +6041,7 @@
   "Offer →": "عرض ←",
   "Report price estimate for {name}": "الإبلاغ عن تقدير السعر لـ {name}",
   "💡 Community Pricing Guide": "💡 دليل التسعير المجتمعي",
-  "{n} items & services benchmarked|{n} items & services benchmarked": {
+  "{n} item or service benchmarked|{n} items & services benchmarked": {
     "zero": "تم قياس أسعار {n} من السلع والخدمات",
     "one": "تم قياس سعر سلعة أو خدمة واحدة ({n})",
     "two": "تم قياس سعر سلعتين أو خدمتين ({n})",
@@ -6439,7 +6413,7 @@
   },
   "{name}, already invited": "{name}، تمت دعوته بالفعل",
   "A way back in if you lose this phone. It's linked to this same account.": "وسيلة عودة إذا فقدت هذا الهاتف. وهي مرتبطة بهذا الحساب نفسه.",
-  "Adding {name} as a collaborator, with {n} beans of named backing|Adding {name} as a collaborator, with {n} beans of named backing": {
+  "Adding {name} as a collaborator, with {n} bean of named backing|Adding {name} as a collaborator, with {n} beans of named backing": {
     "zero": "إضافة {name} كمشارك، بدعم مسمى قدره {n} فاصوليا",
     "one": "إضافة {name} كمشارك، بدعم مسمى قدره فاصوليا واحدة ({n})",
     "two": "إضافة {name} كمشارك، بدعم مسمى قدره فاصوليتين ({n})",
@@ -6447,7 +6421,7 @@
     "many": "إضافة {name} كمشارك، بدعم مسمى قدره {n} فاصوليا",
     "other": "إضافة {name} كمشارك، بدعم مسمى قدره {n} فاصوليا"
   },
-  "Adding {name} as a keeper, with {n} beans of named backing|Adding {name} as a keeper, with {n} beans of named backing": {
+  "Adding {name} as a keeper, with {n} bean of named backing|Adding {name} as a keeper, with {n} beans of named backing": {
     "zero": "إضافة {name} كمسؤول، بدعم مسمى قدره {n} فاصوليا",
     "one": "إضافة {name} كمسؤول، بدعم مسمى قدره فاصوليا واحدة ({n})",
     "two": "إضافة {name} كمسؤول، بدعم مسمى قدره فاصوليتين ({n})",
@@ -6750,7 +6724,7 @@
   "\"{title}\" stayed behind: {reason}": "بقيت \"{title}\" هناك: {reason}",
   "{name} takes a Need once you have listed an Offer there. List one, and you will be asked again.": "لا يقبل {name} طلبًا إلا بعد أن تضيف عرضًا هناك. أضف عرضًا، وسنسألك مرة أخرى.",
   "Poll": "استطلاع",
-  "Only confirmed members, past {pct}% of their floor or in debit with no sale for {n} days. Their trades are never shown.|Only confirmed members, past {pct}% of their floor or in debit with no sale for {n} days. Their trades are never shown.": {
+  "Only confirmed members, past {pct}% of their floor or in debit with no sale for {n} day. Their trades are never shown.|Only confirmed members, past {pct}% of their floor or in debit with no sale for {n} days. Their trades are never shown.": {
     "zero": "فقط الأعضاء المؤكدون، الذين تجاوزوا {pct}% من حدهم الأدنى أو مدينون دون بيع لمدة {n} يوم. لا تظهر معاملاتهم أبدًا.",
     "one": "فقط الأعضاء المؤكدون، الذين تجاوزوا {pct}% من حدهم الأدنى أو مدينون دون بيع لمدة يوم واحد ({n}). لا تظهر معاملاتهم أبدًا.",
     "two": "فقط الأعضاء المؤكدون، الذين تجاوزوا {pct}% من حدهم الأدنى أو مدينون دون بيع لمدة يومين ({n}). لا تظهر معاملاتهم أبدًا.",
@@ -7847,7 +7821,7 @@
     "many": "ينتهي الخط الائتماني المحجوز للإيقاف المؤقت خلال {n} يومًا",
     "other": "ينتهي الخط الائتماني المحجوز للإيقاف المؤقت خلال {n} يوم"
   },
-  "Pausing for the season holds your credit line at {n} beans until {date} and pauses active listings so members cannot buy. Any collaborator can resume at any time.|Pausing for the season holds your credit line at {n} beans until {date} and pauses active listings so members cannot buy. Any collaborator can resume at any time.": {
+  "Pausing for the season holds your credit line at {n} bean until {date} and pauses active listings so members cannot buy. Any collaborator can resume at any time.|Pausing for the season holds your credit line at {n} beans until {date} and pauses active listings so members cannot buy. Any collaborator can resume at any time.": {
     "zero": "التعليق للموسم يحجز خطك الائتماني عند {n} فاصوليا حتى {date} ويوقف العروض النشطة مؤقتًا فلا يمكن للأعضاء الشراء. يمكن لأي مشارك الاستئناف في أي وقت.",
     "one": "التعليق للموسم يحجز خطك الائتماني عند فاصوليا واحدة ({n}) حتى {date} ويوقف العروض النشطة مؤقتًا فلا يمكن للأعضاء الشراء. يمكن لأي مشارك الاستئناف في أي وقت.",
     "two": "التعليق للموسم يحجز خطك الائتماني عند فاصوليتين ({n}) حتى {date} ويوقف العروض النشطة مؤقتًا فلا يمكن للأعضاء الشراء. يمكن لأي مشارك الاستئناف في أي وقت.",
@@ -7855,7 +7829,7 @@
     "many": "التعليق للموسم يحجز خطك الائتماني عند {n} فاصوليا حتى {date} ويوقف العروض النشطة مؤقتًا فلا يمكن للأعضاء الشراء. يمكن لأي مشارك الاستئناف في أي وقت.",
     "other": "التعليق للموسم يحجز خطك الائتماني عند {n} فاصوليا حتى {date} ويوقف العروض النشطة مؤقتًا فلا يمكن للأعضاء الشراء. يمكن لأي مشارك الاستئناف في أي وقت."
   },
-  "Pausing for the season holds your credit line at {n} beans for up to 90 days and pauses active listings so members cannot buy. Any collaborator can resume at any time.|Pausing for the season holds your credit line at {n} beans for up to 90 days and pauses active listings so members cannot buy. Any collaborator can resume at any time.": {
+  "Pausing for the season holds your credit line at {n} bean for up to 90 days and pauses active listings so members cannot buy. Any collaborator can resume at any time.|Pausing for the season holds your credit line at {n} beans for up to 90 days and pauses active listings so members cannot buy. Any collaborator can resume at any time.": {
     "zero": "التعليق للموسم يحجز خطك الائتماني عند {n} فاصوليا لمدة تصل إلى 90 يومًا ويوقف العروض النشطة مؤقتًا فلا يمكن للأعضاء الشراء. يمكن لأي مشارك الاستئناف في أي وقت.",
     "one": "التعليق للموسم يحجز خطك الائتماني عند فاصوليا واحدة ({n}) لمدة تصل إلى 90 يومًا ويوقف العروض النشطة مؤقتًا فلا يمكن للأعضاء الشراء. يمكن لأي مشارك الاستئناف في أي وقت.",
     "two": "التعليق للموسم يحجز خطك الائتماني عند فاصوليتين ({n}) لمدة تصل إلى 90 يومًا ويوقف العروض النشطة مؤقتًا فلا يمكن للأعضاء الشراء. يمكن لأي مشارك الاستئناف في أي وقت.",
@@ -7863,7 +7837,7 @@
     "many": "التعليق للموسم يحجز خطك الائتماني عند {n} فاصوليا لمدة تصل إلى 90 يومًا ويوقف العروض النشطة مؤقتًا فلا يمكن للأعضاء الشراء. يمكن لأي مشارك الاستئناف في أي وقت.",
     "other": "التعليق للموسم يحجز خطك الائتماني عند {n} فاصوليا لمدة تصل إلى 90 يومًا ويوقف العروض النشطة مؤقتًا فلا يمكن للأعضاء الشراء. يمكن لأي مشارك الاستئناف في أي وقت."
   },
-  "Pausing for the season holds your credit line at {n} beans until {date} and pauses active listings so members cannot buy. Any keeper can resume at any time.|Pausing for the season holds your credit line at {n} beans until {date} and pauses active listings so members cannot buy. Any keeper can resume at any time.": {
+  "Pausing for the season holds your credit line at {n} bean until {date} and pauses active listings so members cannot buy. Any keeper can resume at any time.|Pausing for the season holds your credit line at {n} beans until {date} and pauses active listings so members cannot buy. Any keeper can resume at any time.": {
     "zero": "التعليق للموسم يحجز خطك الائتماني عند {n} فاصوليا حتى {date} ويوقف العروض النشطة مؤقتًا فلا يمكن للأعضاء الشراء. يمكن لأي مسؤول الاستئناف في أي وقت.",
     "one": "التعليق للموسم يحجز خطك الائتماني عند فاصوليا واحدة ({n}) حتى {date} ويوقف العروض النشطة مؤقتًا فلا يمكن للأعضاء الشراء. يمكن لأي مسؤول الاستئناف في أي وقت.",
     "two": "التعليق للموسم يحجز خطك الائتماني عند فاصوليتين ({n}) حتى {date} ويوقف العروض النشطة مؤقتًا فلا يمكن للأعضاء الشراء. يمكن لأي مسؤول الاستئناف في أي وقت.",
@@ -7871,7 +7845,7 @@
     "many": "التعليق للموسم يحجز خطك الائتماني عند {n} فاصوليا حتى {date} ويوقف العروض النشطة مؤقتًا فلا يمكن للأعضاء الشراء. يمكن لأي مسؤول الاستئناف في أي وقت.",
     "other": "التعليق للموسم يحجز خطك الائتماني عند {n} فاصوليا حتى {date} ويوقف العروض النشطة مؤقتًا فلا يمكن للأعضاء الشراء. يمكن لأي مسؤول الاستئناف في أي وقت."
   },
-  "Pausing for the season holds your credit line at {n} beans for up to 90 days and pauses active listings so members cannot buy. Any keeper can resume at any time.|Pausing for the season holds your credit line at {n} beans for up to 90 days and pauses active listings so members cannot buy. Any keeper can resume at any time.": {
+  "Pausing for the season holds your credit line at {n} bean for up to 90 days and pauses active listings so members cannot buy. Any keeper can resume at any time.|Pausing for the season holds your credit line at {n} beans for up to 90 days and pauses active listings so members cannot buy. Any keeper can resume at any time.": {
     "zero": "التعليق للموسم يحجز خطك الائتماني عند {n} فاصوليا لمدة تصل إلى 90 يومًا ويوقف العروض النشطة مؤقتًا فلا يمكن للأعضاء الشراء. يمكن لأي مسؤول الاستئناف في أي وقت.",
     "one": "التعليق للموسم يحجز خطك الائتماني عند فاصوليا واحدة ({n}) لمدة تصل إلى 90 يومًا ويوقف العروض النشطة مؤقتًا فلا يمكن للأعضاء الشراء. يمكن لأي مسؤول الاستئناف في أي وقت.",
     "two": "التعليق للموسم يحجز خطك الائتماني عند فاصوليتين ({n}) لمدة تصل إلى 90 يومًا ويوقف العروض النشطة مؤقتًا فلا يمكن للأعضاء الشراء. يمكن لأي مسؤول الاستئناف في أي وقت.",
@@ -8185,5 +8159,29 @@
   "Couldn't save your contacts on this phone. Try again.": "تعذر حفظ جهات اتصالك على هذا الهاتف. حاول مجددًا.",
   "Photo failed to load": "فشل تحميل الصورة",
   "Next ({n} of {count})": "التالي ({n} من {count})",
-  "Posting here needs a photo you choose.": "للنشر هنا تحتاج إلى صورة تختارها بنفسك."
+  "Posting here needs a photo you choose.": "للنشر هنا تحتاج إلى صورة تختارها بنفسك.",
+  "Friend|Friends": {
+    "zero": "الأصدقاء",
+    "one": "الأصدقاء",
+    "two": "الأصدقاء",
+    "few": "الأصدقاء",
+    "many": "الأصدقاء",
+    "other": "الأصدقاء"
+  },
+  "Trade|Trades": {
+    "zero": "الصفقات",
+    "one": "الصفقات",
+    "two": "الصفقات",
+    "few": "الصفقات",
+    "many": "الصفقات",
+    "other": "الصفقات"
+  },
+  "Partner|Partners": {
+    "zero": "الشركاء",
+    "one": "الشركاء",
+    "two": "الشركاء",
+    "few": "الشركاء",
+    "many": "الشركاء",
+    "other": "الشركاء"
+  }
 }

@@ -64,17 +64,17 @@ export function visitorPriceText(post: Pick<MarketplacePost, 'price_c' | 'priceT
     const n = post.price_c / 100;
     const shown = { n: formatHundredths(post.price_c) };
     const pt = post.priceType;
-    if (!isPriceUnit(pt)) return tn(n, '{n} Beans', '{n} Beans', shown);
+    if (!isPriceUnit(pt)) return tn(n, '{n} Bean', '{n} Beans', shown);
     switch (pt) {
-        case 'hourly': return tn(n, '{n} Beans an hour', '{n} Beans an hour', shown);
-        case 'daily': return tn(n, '{n} Beans a day', '{n} Beans a day', shown);
-        case 'weekly': return tn(n, '{n} Beans a week', '{n} Beans a week', shown);
-        case 'monthly': return tn(n, '{n} Beans a month', '{n} Beans a month', shown);
-        case 'yearly': return tn(n, '{n} Beans a year', '{n} Beans a year', shown);
-        case 'per_kg': return tn(n, '{n} Beans a kilo', '{n} Beans a kilo', shown);
+        case 'hourly': return tn(n, '{n} Bean an hour', '{n} Beans an hour', shown);
+        case 'daily': return tn(n, '{n} Bean a day', '{n} Beans a day', shown);
+        case 'weekly': return tn(n, '{n} Bean a week', '{n} Beans a week', shown);
+        case 'monthly': return tn(n, '{n} Bean a month', '{n} Beans a month', shown);
+        case 'yearly': return tn(n, '{n} Bean a year', '{n} Beans a year', shown);
+        case 'per_kg': return tn(n, '{n} Bean a kilo', '{n} Beans a kilo', shown);
         case 'fixed':
         case 'each':
-            return tn(n, '{n} Beans', '{n} Beans', shown);
+            return tn(n, '{n} Bean', '{n} Beans', shown);
         default: {
             const _exhaustive: never = pt;
             return _exhaustive;

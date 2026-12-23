@@ -108,7 +108,7 @@ export function DecideSection({
         const hours = Math.floor(diffMs / 3600000);
         if (hours < 48) return tn(hours, '{n}h left', '{n}h left');
         const days = Math.ceil(diffMs / (24 * 3600000));
-        return tn(days, '{n} days left', '{n} days left');
+        return tn(days, '{n} day left', '{n} days left');
     };
 
     const formatEffectLabel = (effect: string) => {
@@ -444,9 +444,9 @@ export function DecideSection({
                                 // Whole hundredths, each (the Decision's figures and the pot): counted in Beans for the plural, written as every figure is.
                                 const poolAmount = Math.round(item.params?.commonsPool_c ?? commonsBalance ?? 0);
                                 const debtWriteOffLine = !knowsDebt
-                                    ? tn(poolAmount / 100, "Balances are private: only the members who can vote in this see {name}'s balance and any debt. The Commons pool holds {n} beans.", "Balances are private: only the members who can vote in this see {name}'s balance and any debt. The Commons pool holds {n} beans.", { name: targetName, n: formatHundredths(poolAmount) })
+                                    ? tn(poolAmount / 100, "Balances are private: only the members who can vote in this see {name}'s balance and any debt. The Commons pool holds {n} bean.", "Balances are private: only the members who can vote in this see {name}'s balance and any debt. The Commons pool holds {n} beans.", { name: targetName, n: formatHundredths(poolAmount) })
                                     : debtAmount > 0
-                                        ? tn(debtAmount / 100, "{name}'s balance is \u2212{n} beans. Removing them charges that {n} to the Commons pool, which currently holds {pool}.", "{name}'s balance is \u2212{n} beans. Removing them charges that {n} to the Commons pool, which currently holds {pool}.", { name: targetName, n: formatHundredths(debtAmount), pool: formatHundredths(poolAmount) })
+                                        ? tn(debtAmount / 100, "{name}'s balance is \u2212{n} bean. Removing them charges that {n} to the Commons pool, which currently holds {pool}.", "{name}'s balance is \u2212{n} beans. Removing them charges that {n} to the Commons pool, which currently holds {pool}.", { name: targetName, n: formatHundredths(debtAmount), pool: formatHundredths(poolAmount) })
                                         : t('{name} has no debt. Removing them charges nothing to the Commons pool, which currently holds {pool}.', { name: targetName, pool: formatHundredths(poolAmount) });
 
                                 return (
@@ -619,7 +619,7 @@ export function DecideSection({
                                                             parts={{
                                                                 count: <strong className="text-white">{currentCount}</strong>,
                                                                 // English writes one form for both, as it always has.
-                                                                cost: <strong className="text-emerald-400">{tn(currentCount * currentCount, '{n} credits', '{n} credits')}</strong>,
+                                                                cost: <strong className="text-emerald-400">{tn(currentCount * currentCount, '{n} credit', '{n} credits')}</strong>,
                                                             }}
                                                         />
                                                     </span>

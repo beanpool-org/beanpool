@@ -289,7 +289,7 @@
   "Save this search to Home": "この検索をホームに保存",
   "Save the search \"{q}\" to Home": "検索「{q}」をホームに保存",
   "The 1 vote came from a new or 12-word account": "この1票は新規または12単語のアカウントからのものです",
-  "All {n} votes came from new or 12-word accounts|All {n} votes came from new or 12-word accounts": {
+  "The {n} vote came from a new or 12-word account|All {n} votes came from new or 12-word accounts": {
     "other": "{n}票すべてが新規または12単語のアカウントからのものです"
   },
   "{n} of {total} votes came from a new or 12-word account|{n} of {total} votes came from new or 12-word accounts": {
@@ -325,14 +325,14 @@
   "Problem": "問題点",
   "This goes to the BeanPool project team, not to your community. Don't include personal details.": "これはあなたのコミュニティではなく、BeanPoolプロジェクトチームに届きます。個人情報は含めないでください。",
   "Thank you — your suggestion has reached the BeanPool project team.": "ありがとうございます — いただいたご意見はBeanPoolプロジェクトチームに届きました。",
-  "Please write at least {n} characters.|Please write at least {n} characters.": {
+  "Please write at least {n} character.|Please write at least {n} characters.": {
     "other": "{n}文字以上入力してください。"
   },
-  "Please keep it under {n} characters ({count} now).|Please keep it under {n} characters ({count} now).": {
+  "Please keep it under {n} character ({count} now).|Please keep it under {n} characters ({count} now).": {
     "other": "{n}文字以内にしてください（現在{count}文字）。"
   },
   "Couldn't reach the BeanPool project just now. Your text is still here — please try again later.": "いまBeanPoolプロジェクトに接続できませんでした。入力内容は残っています — 後でもう一度お試しください。",
-  "Please keep the community name under {n} characters.|Please keep the community name under {n} characters.": {
+  "Please keep the community name under {n} character.|Please keep the community name under {n} characters.": {
     "other": "コミュニティ名は{n}文字以内にしてください。"
   },
   "Too many suggestions from your connection recently. Please try again later — your text is still here.": "最近この接続からのご意見が多すぎます。後でもう一度お試しください — 入力内容は残っています。",
@@ -345,23 +345,23 @@
   "Member\u0004group role": "メンバー",
   "Observer\u0004group role": "オブザーバー",
   "Make one of the observers a member first, then hand the lead to them.": "まずオブザーバーの1人をメンバーにしてから、リーダー役を引き継いでください。",
-  "{name} receives {n} Beans. The 1.5% trade fee ({fee} Beans) goes to the Commons.|{name} receives {n} Beans. The 1.5% trade fee ({fee} Beans) goes to the Commons.": {
+  "{name} receives {n} Bean. The 1.5% trade fee ({fee} Beans) goes to the Commons.|{name} receives {n} Beans. The 1.5% trade fee ({fee} Beans) goes to the Commons.": {
     "other": "{name}が{n}豆を受け取ります。1.5%の取引手数料（{fee}豆）はコモンズに送られます。"
   },
   "Enter an amount in Beans, like 40 or 12.50.": "40や12.50のように、豆の数量を入力してください。",
   "The amount must be more than 0 Beans.": "数量は0豆より多くある必要があります。",
-  "The enterprise holds {n} Beans, so it can't pay more than that.|The enterprise holds {n} Beans, so it can't pay more than that.": {
+  "The enterprise holds {n} Bean, so it can't pay more than that.|The enterprise holds {n} Beans, so it can't pay more than that.": {
     "other": "事業体の保有は{n}豆のため、それを超える支払いはできません。"
   },
-  "Paying a keeper is a wage, and a wage comes only out of what the enterprise has earned above its costs (its earned surplus): {n} Beans now.|Paying a keeper is a wage, and a wage comes only out of what the enterprise has earned above its costs (its earned surplus): {n} Beans now.": {
+  "Paying a keeper is a wage, and a wage comes only out of what the enterprise has earned above its costs (its earned surplus): {n} Bean now.|Paying a keeper is a wage, and a wage comes only out of what the enterprise has earned above its costs (its earned surplus): {n} Beans now.": {
     "other": "運営者への支払いは報酬であり、報酬は事業体が経費を超えて得た利益（余剰金）からのみ支払われます：現在は{n}豆。"
   },
   "Paying a keeper is a wage: only out of what the project has earned.": "運営者への支払いは報酬です：プロジェクトが獲得した利益からのみ支払われます。",
   "Paying a keeper is a wage: only out of what the enterprise has earned.": "運営者への支払いは報酬です：事業体が獲得した利益からのみ支払われます。",
-  "Paying a keeper is a wage: only out of what the project has earned above its costs, {n} Beans now.|Paying a keeper is a wage: only out of what the project has earned above its costs, {n} Beans now.": {
+  "Paying a keeper is a wage: only out of what the project has earned above its costs, {n} Bean now.|Paying a keeper is a wage: only out of what the project has earned above its costs, {n} Beans now.": {
     "other": "運営者への支払いは報酬です：プロジェクトが経費を超えて得た利益からのみ支払われます。現在は{n}豆。"
   },
-  "Paying a keeper is a wage: only out of what the enterprise has earned above its costs, {n} Beans now.|Paying a keeper is a wage: only out of what the enterprise has earned above its costs, {n} Beans now.": {
+  "Paying a keeper is a wage: only out of what the enterprise has earned above its costs, {n} Bean now.|Paying a keeper is a wage: only out of what the enterprise has earned above its costs, {n} Beans now.": {
     "other": "運営者への支払いは報酬です：事業体が経費を超えて得た利益からのみ支払われます。現在は{n}豆。"
   },
   "Pay Beans out": "豆を支払う",
@@ -372,7 +372,7 @@
   "You're not in this group now. These are the votes you were part of.": "現在このグループには所属していません。これらはあなたが参加していた投票です。",
   "someone in the group": "グループの誰か",
   "someone": "誰か",
-  "Pay {n} Beans to {name}|Pay {n} Beans to {name}": {
+  "Pay {n} Bean to {name}|Pay {n} Beans to {name}": {
     "other": "{name}に{n}豆を支払う"
   },
   "Remove {name} as a collaborator": "{name}を協力者から外す",
@@ -856,9 +856,6 @@
   "The line of {pct}% applies from {date}.": "{pct}%のラインは{date}から適用されます。",
   "The line of {days} applies from {date}.": "{days}のラインは{date}から適用されます。",
   "The rule starts on {date}. Until then, only members confirmed since the notice began are listed.": "このルールは{date}に始まります。それまでは、通知の開始以降に確認されたメンバーのみが表示されます。",
-  "{n} days|{n} days": {
-    "other": "{n}日間"
-  },
   "Calendar": "カレンダー",
   "Nothing on {date}": "{date}には何もありません",
   "Nothing on in {month}.": "{month}月には何もありません。",
@@ -1869,20 +1866,17 @@
   "{from} to {to} weeks": "{from}〜{to}週間",
   "{from} · {door}": "{from} · {door}",
   "{from} – {to}": "{from} – {to}",
-  "{n} Beans a day|{n} Beans a day": {
+  "{n} Bean a day|{n} Beans a day": {
     "other": "1日{n}豆"
   },
-  "{n} Beans a month|{n} Beans a month": {
+  "{n} Bean a month|{n} Beans a month": {
     "other": "1か月{n}豆"
   },
-  "{n} Beans a week|{n} Beans a week": {
+  "{n} Bean a week|{n} Beans a week": {
     "other": "1週間{n}豆"
   },
-  "{n} Beans an hour|{n} Beans an hour": {
+  "{n} Bean an hour|{n} Beans an hour": {
     "other": "1時間{n}豆"
-  },
-  "{n} Beans|{n} Beans": {
-    "other": "{n}豆"
   },
   "{n} Bean|{n} Beans": {
     "other": "{n}豆"
@@ -2315,7 +2309,7 @@
   "A gift of Beans paid {gift} of it in the last {n} day.|A gift of Beans paid {gift} of it in the last {n} days.": {
     "other": "豆の贈り物が、過去{n}日間にそのうち{gift}を支払いました。"
   },
-  "{n} Beans each|{n} Beans each": {
+  "{n} Bean each|{n} Beans each": {
     "other": "1つあたり{n}豆"
   },
   "{n} left|{n} left": {
@@ -2338,21 +2332,21 @@
   "{n} LEFT|{n} LEFT": {
     "other": "残り{n}"
   },
-  "or all {count} for {n} Beans|or all {count} for {n} Beans": {
+  "or all {count} for {n} Bean|or all {count} for {n} Beans": {
     "other": "または{count}つ全部で{n}豆"
   },
   "How many would you like?": "いくつにしますか？",
   "Choose how many": "数を選んでください",
-  "All {count} for {n} Beans|All {count} for {n} Beans": {
+  "All {count} for {n} Bean|All {count} for {n} Beans": {
     "other": "{count}つすべてで{n}豆"
   },
   "{n} less than one by one|{n} less than one by one": {
     "other": "1つずつより{n}安い"
   },
-  "{count} × {price} = {n} Beans|{count} × {price} = {n} Beans": {
+  "{count} × {price} = {n} Bean|{count} × {price} = {n} Beans": {
     "other": "{count} × {price} = {n}豆"
   },
-  "{n} Beans go into trust now. {name} receives {net} when you release them (1.5% goes to the community).|{n} Beans go into trust now. {name} receives {net} when you release them (1.5% goes to the community).": {
+  "{n} Bean goes into trust now. {name} receives {net} when you release it (1.5% goes to the community).|{n} Beans go into trust now. {name} receives {net} when you release them (1.5% goes to the community).": {
     "other": "{n}豆は今から預かり中になります。あなたが豆を支払うと、{name}さんが{net}を受け取ります（1.5%はコミュニティへ）。"
   },
   "Only {n} left now. Choose {n} or fewer.|Only {n} left now. Choose {n} or fewer.": {
@@ -2363,19 +2357,19 @@
   "The price changed while you were looking. Check it and try again.": "ご覧の間に価格が変わりました。確認して、もう一度お試しください。",
   "Choose a whole number, 1 or more.": "1以上の整数を選んでください。",
   "This is taken up in one step: tap Accept Offer and choose how many.": "これはひと手順で引き受けます。「提案を受ける」をタップして、数を選んでください。",
-  "✅ You took up {count} on {date} · {n} Beans held in trust|✅ You took up {count} on {date} · {n} Beans held in trust": {
+  "✅ You took up {count} on {date} · {n} Bean held in trust|✅ You took up {count} on {date} · {n} Beans held in trust": {
     "other": "✅ {date}に{count}つ引き受けました · {n}豆が預かり中"
   },
-  "✅ You took up all {count} on {date} · {n} Beans held in trust|✅ You took up all {count} on {date} · {n} Beans held in trust": {
+  "✅ You took up all {count} on {date} · {n} Bean held in trust|✅ You took up all {count} on {date} · {n} Beans held in trust": {
     "other": "✅ {date}に{count}つすべてを引き受けました · {n}豆が預かり中"
   },
   "{n} held for buyers|{n} held for buyers": {
     "other": "買い手用に{n}を確保中"
   },
-  "{name} · {count} for {n} Beans held · since {date}|{name} · {count} for {n} Beans held · since {date}": {
+  "{name} · {count} for {n} Bean held · since {date}|{name} · {count} for {n} Beans held · since {date}": {
     "other": "{name} · {count}つで{n}豆を預かり中 · {date}から"
   },
-  "{name} · all {count} for {n} Beans held · since {date}|{name} · all {count} for {n} Beans held · since {date}": {
+  "{name} · all {count} for {n} Bean held · since {date}|{name} · all {count} for {n} Beans held · since {date}": {
     "other": "{name} · {count}つすべてで{n}豆を預かり中 · {date}から"
   },
   "{n} × {title}|{n} × {title}": {
@@ -2384,10 +2378,10 @@
   "All {n} × {title}|All {n} × {title}": {
     "other": "すべて {n} × {title}"
   },
-  "{name} took {count} of \"{title}\". {n} Beans are held in trust.|{name} took {count} of \"{title}\". {n} Beans are held in trust.": {
+  "{name} took {count} of \"{title}\". {n} Bean is held in trust.|{name} took {count} of \"{title}\". {n} Beans are held in trust.": {
     "other": "{name}さんが「{title}」を{count}つ引き受けました。{n}豆が預かり中です。"
   },
-  "{name} took all {count} of \"{title}\". {n} Beans are held in trust.|{name} took all {count} of \"{title}\". {n} Beans are held in trust.": {
+  "{name} took all {count} of \"{title}\". {n} Bean is held in trust.|{name} took all {count} of \"{title}\". {n} Beans are held in trust.": {
     "other": "{name}さんが「{title}」を{count}つすべて引き受けました。{n}豆が預かり中です。"
   },
   "This deal is for {n}. To change the number, cancel it and take it up again.|This deal is for {n}. To change the number, cancel it and take it up again.": {
@@ -2398,16 +2392,16 @@
   "HOW MANY DO YOU HAVE?": "いくつありますか？",
   "OR ALL OF THEM FOR (OPTIONAL)": "または全部まとめての価格（任意）",
   "Leave this empty to sell them one by one only.": "空欄のままにすると、1つずつだけ売ります。",
-  "All {count} for {n} Beans. One by one they come to {total}.|All {count} for {n} Beans. One by one they come to {total}.": {
+  "All {count} for {n} Bean. One by one they come to {total}.|All {count} for {n} Beans. One by one they come to {total}.": {
     "other": "{count}つすべてで{n}豆。1つずつだと{total}になります。"
   },
-  "One by one, {count} come to {n} Beans. A price for all of them can't be more than that.|One by one, {count} come to {n} Beans. A price for all of them can't be more than that.": {
+  "One by one, {count} come to {n} Bean. A price for all of them can't be more than that.|One by one, {count} come to {n} Beans. A price for all of them can't be more than that.": {
     "other": "1つずつだと、{count}つで{n}豆になります。全部まとめての価格は、これより高くできません。"
   },
-  "1.5% goes to the community. You receive {n} Beans for each one.|1.5% goes to the community. You receive {n} Beans for each one.": {
+  "1.5% goes to the community. You receive {n} Bean for each one.|1.5% goes to the community. You receive {n} Beans for each one.": {
     "other": "1.5%はコミュニティへ。1つにつき、あなたは{n}豆を受け取ります。"
   },
-  "1.5% goes to the community. You receive {n} Beans for each one, or {all} Beans for all of them.|1.5% goes to the community. You receive {n} Beans for each one, or {all} Beans for all of them.": {
+  "1.5% goes to the community. You receive {n} Bean for each one, or {all} Beans for all of them.|1.5% goes to the community. You receive {n} Beans for each one, or {all} Beans for all of them.": {
     "other": "1.5%はコミュニティへ。1つにつき{n}豆、全部まとめてなら{all}豆を受け取ります。"
   },
   "Say how many you have: a whole number from 1 to {max}.": "いくつあるか入力してください：1から{max}までの整数です。",

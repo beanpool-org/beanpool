@@ -578,7 +578,7 @@ export function PricingGuideModal({ isOpen, onClose, onSelectOfferItem }: Props)
                     <View style={styles.headerTitleWrap}>
                         <Text style={styles.headerTitle}>{t('💡 Community Pricing Guide')}</Text>
                         <Text style={styles.headerSubtitle}>
-                            {tn(items.length, '{n} items & services benchmarked', '{n} items & services benchmarked')}
+                            {tn(items.length, '{n} item or service benchmarked', '{n} items & services benchmarked')}
                         </Text>
                     </View>
                     <Pressable style={styles.closeBtn} onPress={onClose} accessibilityRole="button" accessibilityLabel={t('Close pricing guide')}>

@@ -112,7 +112,7 @@ export function ReviewModal({ visible, txId, targetPubkey, targetCallsign, onClo
 
                         <View style={styles.starsRow}>
                             {[1, 2, 3, 4, 5].map(s => (
-                                <Pressable key={s} accessibilityRole="button" accessibilityLabel={tn(s, 'Rate {n} stars', 'Rate {n} stars')} accessibilityState={{ selected: s <= stars }} onPress={() => setStars(s)}>
+                                <Pressable key={s} accessibilityRole="button" accessibilityLabel={tn(s, 'Rate {n} star', 'Rate {n} stars')} accessibilityState={{ selected: s <= stars }} onPress={() => setStars(s)}>
                                     <Text style={[styles.star, s <= stars ? styles.starActive : styles.starInactive]}>{s <= stars ? '★' : '☆'}</Text>
                                 </Pressable>
                             ))}

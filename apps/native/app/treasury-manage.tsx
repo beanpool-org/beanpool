@@ -454,7 +454,7 @@ export default function TreasuryManageScreen() {
             if (leadMoved) {
                 Alert.alert(t('Succession Passed 🌱'), project ? t('Leader role has been transferred.') : t('Lead keeper role has been transferred.'));
             } else {
-                Alert.alert(t('Succession Proposed 🌱'), tn(votesRequired, 'Proposal submitted ({count} of {n} votes recorded).', 'Proposal submitted ({count} of {n} votes recorded).', { count: votesCount }));
+                Alert.alert(t('Succession Proposed 🌱'), tn(votesRequired, 'Proposal submitted ({count} of {n} vote recorded).', 'Proposal submitted ({count} of {n} votes recorded).', { count: votesCount }));
             }
             setShowCandidatePicker(false);
             load();

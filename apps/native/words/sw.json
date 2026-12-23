@@ -843,7 +843,7 @@
   "/ Dy\u0004price per day": "/siku",
   "/ Wk\u0004price per week": "/wiki",
   "/ Mo\u0004price per month": "/mwezi",
-  "({average}) • {n} Reviews|({average}) • {n} Reviews": {
+  "({average}) • {n} Review|({average}) • {n} Reviews": {
     "one": "({average}) • Tathmini {n}",
     "other": "({average}) • Tathmini {n}"
   },
@@ -959,11 +959,11 @@
   "⏳ Pending Confirmation": "⏳ Inasubiri Uthibitisho",
   "🤝 Accept Offer": "🤝 Kubali Ofa",
   "✋ Fulfillment Requests ({n})": "✋ Maombi ya Kutimiza ({n})",
-  "★ {average} ({n} reviews)|★ {average} ({n} reviews)": {
+  "★ {average} ({n} review)|★ {average} ({n} reviews)": {
     "one": "★ {average} (tathmini {n})",
     "other": "★ {average} (tathmini {n})"
   },
-  "{n} hours estimated|{n} hours estimated": {
+  "{n} hour estimated|{n} hours estimated": {
     "one": "inakadiriwa saa {n}",
     "other": "inakadiriwa masaa {n}"
   },
@@ -1032,7 +1032,7 @@
   "Recent Activity": "Shughuli za Hivi Karibuni",
   "Member": "Mwanachama",
   "{actor} joined the community": "{actor} amejiunga na jumuiya",
-  "{actor} traded with {target} for {n} Beans|{actor} traded with {target} for {n} Beans": {
+  "{actor} traded with {target} for {n} Bean|{actor} traded with {target} for {n} Beans": {
     "one": "{actor} alifanya biashara na {target} kwa maharagwe {n}",
     "other": "{actor} alifanya biashara na {target} kwa maharagwe {n}"
   },
@@ -1137,7 +1137,7 @@
     "other": "📊 Jumla ya kura {n} zilizopigwa"
   },
   "Hide voters list": "Ficha orodha ya wapiga kura",
-  "View voters list, {n} votes|View voters list, {n} votes": {
+  "View voters list, {n} vote|View voters list, {n} votes": {
     "one": "Ona orodha ya wapiga kura, kura {n}",
     "other": "Ona orodha ya wapiga kura, kura {n}"
   },
@@ -1176,10 +1176,6 @@
   "Edit Your Review": "Hariri Tathmini Yako",
   "Deal Complete!": "Biashara Imekamilika!",
   "How was your experience with {name}?": "Uzoefu wako ulikuwaje na {name}?",
-  "Rate {n} stars|Rate {n} stars": {
-    "one": "Kadiria nyota {n}",
-    "other": "Kadiria nyota {n}"
-  },
   "Review comment": "Maoni ya tathmini",
   "Write a short review (optional)...": "Andika tathmini fupi (hiari)...",
   "Skip for now": "Ruka kwa sasa",
@@ -1332,7 +1328,7 @@
   "Remove {name} from your friends?": "Ungependa kumwondoa {name} kutoka kwa marafiki zako?",
   "Search callsign or public key": "Tafuta callsign au ufunguo wa umma",
   "🔍 Search callsign or public key...": "🔍 Tafuta callsign au ufunguo wa umma...",
-  "{n} members on this node. Tap {add} to follow as a friend.|{n} members on this node. Tap {add} to follow as a friend.": {
+  "{n} member on this node. Tap {add} to follow as a friend.|{n} members on this node. Tap {add} to follow as a friend.": {
     "one": "Mwanachama {n} kwenye nodi hii. Gusa {add} ili kumfuata kama rafiki.",
     "other": "Wanachama {n} kwenye nodi hii. Gusa {add} ili kuwafuata kama marafiki."
   },
@@ -1397,7 +1393,7 @@
   "Send Photo": "Tuma Picha",
   "Permission needed": "Ruhusa inahitajika",
   "Camera access is required.": "Ufikiaji wa kamera unahitajika.",
-  "Release {n} Beans to the provider? This action cannot be undone.|Release {n} Beans to the provider? This action cannot be undone.": {
+  "Release {n} Bean to the provider? This action cannot be undone.|Release {n} Beans to the provider? This action cannot be undone.": {
     "one": "Toa maharagwe {n} kwa mtoa huduma? Hatua hii haiwezi kutenduliwa.",
     "other": "Toa maharagwe {n} kwa mtoa huduma? Hatua hii haiwezi kutenduliwa."
   },
@@ -1407,7 +1403,7 @@
   "Could not release the Beans.": "Imeshindwa kutoa maharagwe.",
   "Keep": "Ibakishe",
   "Deal": "Makubaliano",
-  "Release {n} Beans to the provider? This action is final.|Release {n} Beans to the provider? This action is final.": {
+  "Release {n} Bean to the provider? This action is final.|Release {n} Beans to the provider? This action is final.": {
     "one": "Toa maharagwe {n} kwa mtoa huduma? Hatua hii ni ya mwisho.",
     "other": "Toa maharagwe {n} kwa mtoa huduma? Hatua hii ni ya mwisho."
   },
@@ -1433,13 +1429,9 @@
   "Leave a review for {title}": "Acha maoni kwa {title}",
   "Leave a review for deal": "Acha maoni kwa makubaliano",
   "⭐ Review": "⭐ Maoni",
-  "{n} Beans / hr|{n} Beans / hr": {
+  "{n} Bean / hr|{n} Beans / hr": {
     "one": "maharagwe {n} / saa",
     "other": "maharagwe {n} / saa"
-  },
-  "{n} Beans|{n} Beans": {
-    "one": "maharagwe {n}",
-    "other": "maharagwe {n}"
   },
   "⚠️ Action needed: release the Beans": "⚠️ Hatua inahitajika: toa maharagwe",
   "Only release the Beans once the provider has done what you agreed. This can't be undone.": "Toa maharagwe tu baada ya mtoa huduma kufanya mlichokubaliana. Hatua hii haiwezi kutenduliwa.",
@@ -1537,11 +1529,11 @@
     "one": "Mwaliko {n} umetumwa. Utawaona watu hapa wanapojiunga.",
     "other": "Mialiko {n} imetumwa. Utawaona watu hapa wanapojiunga."
   },
-  "Securing the chat for {n} people|Securing the chat for {n} people": {
+  "Securing the chat for {n} person|Securing the chat for {n} people": {
     "one": "Kuweka gumzo salama kwa ajili ya mtu {n}",
     "other": "Kuweka gumzo salama kwa ajili ya watu {n}"
   },
-  "Securing the chat for {n} people… {done} of {n}|Securing the chat for {n} people… {done} of {n}": {
+  "Securing the chat for {n} person… {done} of {n}|Securing the chat for {n} people… {done} of {n}": {
     "one": "Kuweka gumzo salama kwa ajili ya mtu {n}… {done} kati ya {n}",
     "other": "Kuweka gumzo salama kwa ajili ya watu {n}… {done} kati ya {n}"
   },
@@ -1576,7 +1568,7 @@
   "Couldn't reach your community. Check your connection and try again.": "Haikuweza kufikia jumuiya yako. Angalia muunganisho wako kisha ujaribu tena.",
   "Asked today": "Aliomba leo",
   "Asked yesterday": "Aliomba jana",
-  "Asked {n} days ago|Asked {n} days ago": {
+  "Asked {n} day ago|Asked {n} days ago": {
     "one": "Aliomba siku {n} iliyopita",
     "other": "Aliomba siku {n} zilizopita"
   },
@@ -1689,15 +1681,15 @@
   "This phone knew this name on another key, and the new key hasn't confirmed it was theirs.": "Simu hii ilijua jina hili likiwa na ufunguo mwingine, na ufunguo mpya haujathibitisha kuwa ulikuwa wao.",
   "From your community's admins: {text}": "Kutoka kwa wasimamizi wa jumuiya yako: {text}",
   "Notice: {text}": "Ilani: {text}",
-  "{n} Beans held in trust.|{n} Beans held in trust.": {
+  "{n} Bean held in trust.|{n} Beans held in trust.": {
     "one": "Maharagwe {n} yameshikiliwa kwa amana.",
     "other": "Maharagwe {n} yameshikiliwa kwa amana."
   },
-  "Payment of {n} Beans released to you.|Payment of {n} Beans released to you.": {
+  "Payment of {n} Bean released to you.|Payment of {n} Beans released to you.": {
     "one": "Malipo ya maharagwe {n} yametolewa kwako.",
     "other": "Malipo ya maharagwe {n} yametolewa kwako."
   },
-  "Payment of {n} Beans released to the provider.|Payment of {n} Beans released to the provider.": {
+  "Payment of {n} Bean released to the provider.|Payment of {n} Beans released to the provider.": {
     "one": "Malipo ya maharagwe {n} yametolewa kwa mtoa huduma.",
     "other": "Malipo ya maharagwe {n} yametolewa kwa mtoa huduma."
   },
@@ -2291,7 +2283,7 @@
   "2 hours before": "Masaa 2 kabla",
   "1 hour before": "Saa 1 kabla",
   "30 minutes before": "Dakika 30 kabla",
-  "{n} minutes before|{n} minutes before": {
+  "{n} minute before|{n} minutes before": {
     "one": "dakika {n} kabla",
     "other": "dakika {n} kabla"
   },
@@ -2480,7 +2472,7 @@
   "Share a post to Pulse →": "Shiriki chapisho kwenda Mwenendo →",
   "Confirm authentication to link a sign-in to your account.": "Thibitisha uhalisi ili kuunganisha kuingia kwenye akaunti yako.",
   "Sign-in failed. Try again.": "Kuingia kumeshindwa. Jaribu tena.",
-  "Please choose a name of at least {n} characters.|Please choose a name of at least {n} characters.": {
+  "Please choose a name of at least {n} character.|Please choose a name of at least {n} characters.": {
     "one": "Tafadhali chagua jina lenye angalau herufi {n}.",
     "other": "Tafadhali chagua jina lenye angalau herufi {n}."
   },
@@ -2625,7 +2617,7 @@
     "one": "kura {n}",
     "other": "kura {n}"
   },
-  "{n} credits|{n} credits": {
+  "{n} credit|{n} credits": {
     "one": "mkopo {n}",
     "other": "mikopo {n}"
   },
@@ -2674,10 +2666,6 @@
     "one": "imebaki saa {n}",
     "other": "zimebaki saa {n}"
   },
-  "{n} days left|{n} days left": {
-    "one": "imebaki siku {n}",
-    "other": "zimebaki siku {n}"
-  },
   "Touches: {what}": "Inagusa: {what}",
   "Not Logged In": "Hujaingia",
   "You must be connected with an active account to vote.": "Lazima uunganishwe na akaunti amilifu ili kupiga kura.",
@@ -2703,11 +2691,11 @@
   "ℹ️ You have an open decision. Wait for it to conclude before opening another.": "ℹ️ Una uamuzi ulio wazi. Subiri ukamilike kabla ya kufungua mwingine.",
   "No open decisions right now": "Hakuna maamuzi yaliyo wazi sasa hivi",
   "Community decisions appear here when members propose binding actions.": "Maamuzi ya jumuiya huonekana hapa wanachama wanapopendekeza hatua za lazima.",
-  "Balances are private: only the members who can vote in this see {name}'s balance and any debt. The Commons pool holds {n} beans.|Balances are private: only the members who can vote in this see {name}'s balance and any debt. The Commons pool holds {n} beans.": {
+  "Balances are private: only the members who can vote in this see {name}'s balance and any debt. The Commons pool holds {n} bean.|Balances are private: only the members who can vote in this see {name}'s balance and any debt. The Commons pool holds {n} beans.": {
     "one": "Salio ni la faragha: wanachama wanaoweza kupiga kura katika hili pekee ndio wanaoona salio la {name} na deni lolote. Hazina ya Pamoja inashikilia maharagwe {n}.",
     "other": "Salio ni la faragha: wanachama wanaoweza kupiga kura katika hili pekee ndio wanaoona salio la {name} na deni lolote. Hazina ya Pamoja inashikilia maharagwe {n}."
   },
-  "{name}'s balance is −{n} beans. Removing them charges that {n} to the Commons pool, which currently holds {pool}.|{name}'s balance is −{n} beans. Removing them charges that {n} to the Commons pool, which currently holds {pool}.": {
+  "{name}'s balance is −{n} bean. Removing them charges that {n} to the Commons pool, which currently holds {pool}.|{name}'s balance is −{n} beans. Removing them charges that {n} to the Commons pool, which currently holds {pool}.": {
     "one": "Salio la {name} ni maharagwe −{n}. Kuwaondoa hutoza hiyo {n} kwenye Hazina ya Pamoja, ambayo kwa sasa inashikilia {pool}.",
     "other": "Salio la {name} ni maharagwe −{n}. Kuwaondoa hutoza hayo {n} kwenye Hazina ya Pamoja, ambayo kwa sasa inashikilia {pool}."
   },
@@ -2724,7 +2712,7 @@
   "Tally: Yes {yes} ({pct}%) · No {no}": "Idadi ya Kura: Ndiyo {yes} ({pct}%) · Hapana {no}",
   "Needs {pct}%": "Inahitaji {pct}%",
   "Support progress": "Maendeleo ya uungwaji mkono",
-  "Votes: {count} (Cost: {n} credits)|Votes: {count} (Cost: {n} credits)": {
+  "Votes: {count} (Cost: {n} credit)|Votes: {count} (Cost: {n} credits)": {
     "one": "Kura: {count} (Gharama: mkopo {n})",
     "other": "Kura: {count} (Gharama: mikopo {n})"
   },
@@ -2786,15 +2774,15 @@
   "Option {n}": "Chaguo {n}",
   "Remove Option {n}": "Ondoa Chaguo {n}",
   "DURATION": "MUDA",
-  "{n} Days duration, selected|{n} Days duration, selected": {
+  "{n} Day duration, selected|{n} Days duration, selected": {
     "one": "Muda wa siku {n}, umechaguliwa",
     "other": "Muda wa siku {n}, umechaguliwa"
   },
-  "{n} Days duration|{n} Days duration": {
+  "{n} Day duration|{n} Days duration": {
     "one": "Muda wa siku {n}",
     "other": "Muda wa siku {n}"
   },
-  "{n} Days|{n} Days": {
+  "{n} Day|{n} Days": {
     "one": "Siku {n}",
     "other": "Siku {n}"
   },
@@ -3282,7 +3270,7 @@
   "Your credit line is frozen": "Mstari wako wa mkopo umesitishwa",
   "Your community's admins have frozen your credit line, so for now you can't spend into debit. You can still sell and receive Beans, and spend what you hold above zero. To ask why, or to have it opened again, ask one of the admins.": "Wasimamizi wa jumuiya yako wamesitisha mstari wako wa mkopo, kwa hivyo kwa sasa huwezi kutumia kwenye deni. Bado unaweza kuuza na kupokea Maharagwe, na kutumia unachoshikilia zaidi ya sifuri. Ili kuuliza kwa nini, au kufunguliwa tena, uliza mmoja wa wasimamizi.",
   "Your community's admins have frozen the part of your credit line that comes from being a confirmed member; the rest works as before. To ask why, ask one of the admins.": "Wasimamizi wa jumuiya yako wamesitisha sehemu ya mstari wako wa mkopo inayotokana na kuwa mwanachama aliyethibitishwa; sehemu iliyobaki inafanya kazi kama hapo awali. Ili kuuliza kwa nini, uliza mmoja wa wasimamizi.",
-  "You are {n} Beans in debit. Selling or receiving Beans brings you back up, and once you are above zero you can spend what you hold.|You are {n} Beans in debit. Selling or receiving Beans brings you back up, and once you are above zero you can spend what you hold.": {
+  "You are {n} Bean in debit. Selling or receiving Beans brings you back up, and once you are above zero you can spend what you hold.|You are {n} Beans in debit. Selling or receiving Beans brings you back up, and once you are above zero you can spend what you hold.": {
     "one": "Una deni la maharagwe {n}. Kuuza au kupokea maharagwe kutakurudisha juu, na ukiwa juu ya sifuri unaweza kutumia ulichonacho.",
     "other": "Una deni la maharagwe {n}. Kuuza au kupokea maharagwe kutakurudisha juu, na ukiwa juu ya sifuri unaweza kutumia ulichonacho."
   },
@@ -3365,11 +3353,11 @@
   "Invalid Backing": "Dhamana Batili",
   "Please enter 0 or a positive number of standing beans.": "Tafadhali weka 0 au nambari chanya ya maharagwe ya sifa.",
   "Exceeds Available Standing": "Inazidi Sifa Inayopatikana",
-  "You have {n} Beans of standing available to back this project.|You have {n} Beans of standing available to back this project.": {
+  "You have {n} Bean of standing available to back this project.|You have {n} Beans of standing available to back this project.": {
     "one": "Una maharagwe {n} ya sifa yanayopatikana ili kudhamini mradi huu.",
     "other": "Una maharagwe {n} ya sifa yanayopatikana ili kudhamini mradi huu."
   },
-  "You have {n} Beans of standing available to back this enterprise.|You have {n} Beans of standing available to back this enterprise.": {
+  "You have {n} Bean of standing available to back this enterprise.|You have {n} Beans of standing available to back this enterprise.": {
     "one": "Una maharagwe {n} ya sifa yanayopatikana ili kudhamini biashara hii.",
     "other": "Una maharagwe {n} ya sifa yanayopatikana ili kudhamini biashara hii."
   },
@@ -3398,7 +3386,7 @@
   "Leader role has been transferred.": "Nafasi ya kiongozi imehamishwa.",
   "Lead keeper role has been transferred.": "Nafasi ya msimamizi mkuu imehamishwa.",
   "Succession Proposed 🌱": "Ubadilishaji Uongozi Umependekezwa 🌱",
-  "Proposal submitted ({count} of {n} votes recorded).|Proposal submitted ({count} of {n} votes recorded).": {
+  "Proposal submitted ({count} of {n} vote recorded).|Proposal submitted ({count} of {n} votes recorded).": {
     "one": "Pendekezo limewasilishwa (kura {count} kati ya {n} imerekodiwa).",
     "other": "Pendekezo limewasilishwa (kura {count} kati ya {n} zimerekodiwa)."
   },
@@ -3564,7 +3552,7 @@
   "Net change": "Mabadiliko halisi",
   "Loading ledger records…": "Inapakia rekodi za leja…",
   "No transactions recorded for this period.": "Hakuna miamala iliyorekodiwa kwa kipindi hiki.",
-  "{flow}, {amount}, {what}, with {with}, {when}. Running balance {n} beans.|{flow}, {amount}, {what}, with {with}, {when}. Running balance {n} beans.": {
+  "{flow}, {amount}, {what}, with {with}, {when}. Running balance {n} bean.|{flow}, {amount}, {what}, with {with}, {when}. Running balance {n} beans.": {
     "one": "{flow}, {amount}, {what}, na {with}, {when}. Salio linaloendelea maharagwe {n}.",
     "other": "{flow}, {amount}, {what}, na {with}, {when}. Salio linaloendelea maharagwe {n}."
   },
@@ -3676,7 +3664,7 @@
   "Nobody on the roll can be chosen for this.": "Hakuna mtu kwenye orodha anayeweza kuchaguliwa kwa hili.",
   "How many Beans?": "Maharagwe mangapi?",
   "Amount in Beans": "Kiasi katika Maharagwe",
-  "It holds {n} Beans now.|It holds {n} Beans now.": {
+  "It holds {n} Bean now.|It holds {n} Beans now.": {
     "one": "Kinashikilia maharagwe {n} sasa.",
     "other": "Kinashikilia maharagwe {n} sasa."
   },
@@ -3814,11 +3802,11 @@
   "This enterprise is winding down. Listings are inactive and cannot be bought. Any keeper can stop this during the 7-day grace period.": "Biashara hii inafungwa. Matangazo si amilifu na hayawezi kununuliwa. Msimamizi yeyote anaweza kusimamisha hili wakati wa kipindi cha siku 7 cha kusubiri.",
   "The 7-day grace period has elapsed. Ready to be finalised.": "Kipindi cha siku 7 cha kusubiri kimekwisha. Tayari kukamilishwa.",
   "Paused for the season": "Imesitishwa kwa msimu",
-  "Paused for the season. Credit held at {n} beans until {date}.|Paused for the season. Credit held at {n} beans until {date}.": {
+  "Paused for the season. Credit held at {n} bean until {date}.|Paused for the season. Credit held at {n} beans until {date}.": {
     "one": "Imesitishwa kwa msimu. Mkopo umeshikiliwa kwa maharagwe {n} hadi {date}.",
     "other": "Imesitishwa kwa msimu. Mkopo umeshikiliwa kwa maharagwe {n} hadi {date}."
   },
-  "Paused for the season. Credit held at {n} beans.|Paused for the season. Credit held at {n} beans.": {
+  "Paused for the season. Credit held at {n} bean.|Paused for the season. Credit held at {n} beans.": {
     "one": "Imesitishwa kwa msimu. Mkopo umeshikiliwa kwa maharagwe {n}.",
     "other": "Imesitishwa kwa msimu. Mkopo umeshikiliwa kwa maharagwe {n}."
   },
@@ -3835,11 +3823,11 @@
   "Cannot wind up an enterprise in deficit ({amount} 🫘). Debt must be resolved or written off first.": "Haikuweza kufunga biashara iliyo kwenye nakisi ({amount} 🫘). Deni lazima lilipwe au lifutwe kwanza.",
   "Cancelling wind-up restores {name} to active status immediately. Collaborators remain appointed and listings can resume.": "Kughairi ufungaji kunarejesha {name} kuwa amilifu mara moja. Washiriki wanabaki wameteuliwa na matangazo yanaweza kuendelea.",
   "Cancelling wind-up restores {name} to active status immediately. Keepers remain appointed and listings can resume.": "Kughairi ufungaji kunarejesha {name} kuwa amilifu mara moja. Wasimamizi wanabaki wameteuliwa na matangazo yanaweza kuendelea.",
-  "The 7-day grace period has elapsed. Finalising sweeps {n} beans to the Commons, releases all collaborators, and closes {name} for good.|The 7-day grace period has elapsed. Finalising sweeps {n} beans to the Commons, releases all collaborators, and closes {name} for good.": {
+  "The 7-day grace period has elapsed. Finalising sweeps {n} bean to the Commons, releases all collaborators, and closes {name} for good.|The 7-day grace period has elapsed. Finalising sweeps {n} beans to the Commons, releases all collaborators, and closes {name} for good.": {
     "one": "Kipindi cha siku 7 cha kusubiri kimekwisha. Kukamilisha kunahamisha maharagwe {n} kwenye Mali za Pamoja, kuwaachilia washiriki wote, na kufunga {name} kabisa.",
     "other": "Kipindi cha siku 7 cha kusubiri kimekwisha. Kukamilisha kunahamisha maharagwe {n} kwenye Mali za Pamoja, kuwaachilia washiriki wote, na kufunga {name} kabisa."
   },
-  "The 7-day grace period has elapsed. Finalising sweeps {n} beans to the Commons, releases all keepers, and closes {name} for good.|The 7-day grace period has elapsed. Finalising sweeps {n} beans to the Commons, releases all keepers, and closes {name} for good.": {
+  "The 7-day grace period has elapsed. Finalising sweeps {n} bean to the Commons, releases all keepers, and closes {name} for good.|The 7-day grace period has elapsed. Finalising sweeps {n} beans to the Commons, releases all keepers, and closes {name} for good.": {
     "one": "Kipindi cha siku 7 cha kusubiri kimekwisha. Kukamilisha kunahamisha maharagwe {n} kwenye Mali za Pamoja, kuwaachilia wasimamizi wote, na kufunga {name} kabisa.",
     "other": "Kipindi cha siku 7 cha kusubiri kimekwisha. Kukamilisha kunahamisha maharagwe {n} kwenye Mali za Pamoja, kuwaachilia wasimamizi wote, na kufunga {name} kabisa."
   },
@@ -3920,11 +3908,11 @@
   "A member": "Mwanachama",
   "Removing {name} as a collaborator": "Kumuondoa {name} kama mshiriki",
   "Removing {name} as a keeper": "Kumuondoa {name} kama msimamizi",
-  "Adding {name} as a collaborator, backing {n} beans|Adding {name} as a collaborator, backing {n} beans": {
+  "Adding {name} as a collaborator, backing {n} bean|Adding {name} as a collaborator, backing {n} beans": {
     "one": "Kumwongeza {name} kama mshiriki, akidhamini maharagwe {n}",
     "other": "Kumwongeza {name} kama mshiriki, akidhamini maharagwe {n}"
   },
-  "Adding {name} as a keeper, backing {n} beans|Adding {name} as a keeper, backing {n} beans": {
+  "Adding {name} as a keeper, backing {n} bean|Adding {name} as a keeper, backing {n} beans": {
     "one": "Kumwongeza {name} kama msimamizi, akidhamini maharagwe {n}",
     "other": "Kumwongeza {name} kama msimamizi, akidhamini maharagwe {n}"
   },
@@ -3950,11 +3938,11 @@
   "The lead keeper approved you. You become a keeper when the other keepers' 3-day objection window ends ({time}).": "Msimamizi mkuu amekuidhinisha. Unakuwa msimamizi wakati muda wa siku 3 wa kupinga wa wasimamizi wengine utakapokwisha ({time}).",
   "Their standing covers this pledge.": "Sifa yao inatosha kwa ahadi hii.",
   "Their standing doesn't cover this pledge right now, so it can't be approved yet.": "Sifa yao haitoshi kwa ahadi hii sasa hivi, kwa hivyo haiwezi kuidhinishwa bado.",
-  "{yes} yes, {no} no. Needs {need} yes of {n} collaborators.|{yes} yes, {no} no. Needs {need} yes of {n} collaborators.": {
+  "{yes} yes, {no} no. Needs {need} yes of {n} collaborator.|{yes} yes, {no} no. Needs {need} yes of {n} collaborators.": {
     "one": "Ndiyo {yes}, hapana {no}. Inahitaji ndiyo {need} kati ya mshiriki {n}.",
     "other": "Ndiyo {yes}, hapana {no}. Inahitaji ndiyo {need} kati ya washiriki {n}."
   },
-  "{yes} yes, {no} no. Needs {need} yes of {n} keepers.|{yes} yes, {no} no. Needs {need} yes of {n} keepers.": {
+  "{yes} yes, {no} no. Needs {need} yes of {n} keeper.|{yes} yes, {no} no. Needs {need} yes of {n} keepers.": {
     "one": "Ndiyo {yes}, hapana {no}. Inahitaji ndiyo {need} kati ya msimamizi {n}.",
     "other": "Ndiyo {yes}, hapana {no}. Inahitaji ndiyo {need} kati ya wasimamizi {n}."
   },
@@ -3970,11 +3958,11 @@
   "The candidate is no longer an active keeper.": "Mteule si msimamizi amilifu tena.",
   "NEW LEADER CHOSEN AUTOMATICALLY": "KIONGOZI MPYA AMECHAGULIWA KIOTOMATIKI",
   "NEW LEAD CHOSEN AUTOMATICALLY": "MSIMAMIZI MKUU MPYA AMECHAGULIWA KIOTOMATIKI",
-  "LEADER INACTIVE ({n} DAYS)|LEADER INACTIVE ({n} DAYS)": {
+  "LEADER INACTIVE ({n} DAY)|LEADER INACTIVE ({n} DAYS)": {
     "one": "KIONGOZI SI AMILIFU (SIKU {n})",
     "other": "KIONGOZI SI AMILIFU (SIKU {n})"
   },
-  "LEAD KEEPER INACTIVE ({n} DAYS)|LEAD KEEPER INACTIVE ({n} DAYS)": {
+  "LEAD KEEPER INACTIVE ({n} DAY)|LEAD KEEPER INACTIVE ({n} DAYS)": {
     "one": "MSIMAMIZI MKUU SI AMILIFU (SIKU {n})",
     "other": "MSIMAMIZI MKUU SI AMILIFU (SIKU {n})"
   },
@@ -4015,7 +4003,7 @@
   "This community already has an owner": "Jumuiya hii tayari ina mmiliki",
   "Only a server with no owner yet can be claimed. Ask its owner to make you one.": "Seva ambayo haina mmiliki bado ndiyo inayoweza kudaiwa pekee. Mwombe mmiliki wake akufanye mmoja wao.",
   "This server has no claim code. Restart it to make one.": "Seva hii haina msimbo wa madai. Ianzishe upya ili kutengeneza mmoja.",
-  "The server is busy. Try again in {n} seconds.|The server is busy. Try again in {n} seconds.": {
+  "The server is busy. Try again in {n} second.|The server is busy. Try again in {n} seconds.": {
     "one": "Seva ina shughuli nyingi. Jaribu tena baada ya sekunde {n}.",
     "other": "Seva ina shughuli nyingi. Jaribu tena baada ya sekunde {n}."
   },
@@ -4538,7 +4526,7 @@
   "From {address}": "Kutoka {address}",
   "On the computer, type {code}": "Kwenye kompyuta, andika {code}",
   "Done ({time})": "Imekamilika ({time})",
-  "Too many tries from this network. Wait {n} seconds and try again.|Too many tries from this network. Wait {n} seconds and try again.": {
+  "Too many tries from this network. Wait {n} second and try again.|Too many tries from this network. Wait {n} seconds and try again.": {
     "one": "Majaribio mengi mno kutoka kwenye mtandao huu. Subiri sekunde {n} kisha ujaribu tena.",
     "other": "Majaribio mengi mno kutoka kwenye mtandao huu. Subiri sekunde {n} kisha ujaribu tena."
   },
@@ -5020,8 +5008,6 @@
   "Hey there! Take the 60-second working style quiz on your profile so we can see how we work best together! ⚡": "Habari! Fanya dodoso la sekunde 60 la mtindo wa kazi kwenye wasifu wako ili tuone jinsi tunavyoweza kufanya kazi pamoja vizuri! ⚡",
   "💬 Nudge {name} in Chat": "💬 Mhimize {name} kwenye Gumzo",
   "💬 Nudge Member in Chat": "💬 Mhimize Mwanachama kwenye Gumzo",
-  "Trades": "Biashara",
-  "Partners": "Washirika",
   "Completion": "Ukamilishaji",
   "👥 {n} connection in common|👥 {n} connections in common": {
     "one": "👥 muunganisho {n} mnaoshiriki",
@@ -5102,7 +5088,7 @@
   "Show {place} on a map": "Onyesha {place} kwenye ramani",
   "Show on map": "Onyesha kwenye ramani",
   "NOTE FOR PEOPLE WHO ARE GOING": "DOKEZO KWA WATU WANAOHUDHURIA",
-  "Who's going, {n} replies|Who's going, {n} replies": {
+  "Who's going, {n} reply|Who's going, {n} replies": {
     "one": "Wanaohudhuria, jibu {n}",
     "other": "Wanaohudhuria, majibu {n}"
   },
@@ -5119,7 +5105,7 @@
   "2 hours": "Saa 2",
   "1 hour": "Saa 1",
   "30 minutes": "Dakika 30",
-  "{n} minutes|{n} minutes": {
+  "{n} minute|{n} minutes": {
     "one": "dakika {n}",
     "other": "dakika {n}"
   },
@@ -5278,7 +5264,7 @@
   "Offer →": "Ofa →",
   "Report price estimate for {name}": "Ripoti makadirio ya bei ya {name}",
   "💡 Community Pricing Guide": "💡 Mwongozo wa Bei wa Jumuiya",
-  "{n} items & services benchmarked|{n} items & services benchmarked": {
+  "{n} item or service benchmarked|{n} items & services benchmarked": {
     "one": "huduma au bidhaa {n} imepimwa",
     "other": "huduma na bidhaa {n} zimepimwa"
   },
@@ -5558,11 +5544,11 @@
   },
   "{name}, already invited": "{name}, tayari amealikwa",
   "A way back in if you lose this phone. It's linked to this same account.": "Njia ya kurudi ukipoteza simu hii. Imeunganishwa na akaunti hii hii.",
-  "Adding {name} as a collaborator, with {n} beans of named backing|Adding {name} as a collaborator, with {n} beans of named backing": {
+  "Adding {name} as a collaborator, with {n} bean of named backing|Adding {name} as a collaborator, with {n} beans of named backing": {
     "one": "Kumwongeza {name} kama mshiriki, akiwa na maharagwe {n} ya dhamana iliyotajwa",
     "other": "Kumwongeza {name} kama mshiriki, akiwa na maharagwe {n} ya dhamana iliyotajwa"
   },
-  "Adding {name} as a keeper, with {n} beans of named backing|Adding {name} as a keeper, with {n} beans of named backing": {
+  "Adding {name} as a keeper, with {n} bean of named backing|Adding {name} as a keeper, with {n} beans of named backing": {
     "one": "Kumwongeza {name} kama msimamizi, akiwa na maharagwe {n} ya dhamana iliyotajwa",
     "other": "Kumwongeza {name} kama msimamizi, akiwa na maharagwe {n} ya dhamana iliyotajwa"
   },
@@ -5840,7 +5826,7 @@
   "\"{title}\" stayed behind: {reason}": "\"{title}\" limebaki nyuma: {reason}",
   "{name} takes a Need once you have listed an Offer there. List one, and you will be asked again.": "{name} inakubali Hitaji baada ya wewe kuorodhesha Ofa huko. Orodhesha moja, nawe utaulizwa tena.",
   "Poll": "Kura ya maoni",
-  "Only confirmed members, past {pct}% of their floor or in debit with no sale for {n} days. Their trades are never shown.|Only confirmed members, past {pct}% of their floor or in debit with no sale for {n} days. Their trades are never shown.": {
+  "Only confirmed members, past {pct}% of their floor or in debit with no sale for {n} day. Their trades are never shown.|Only confirmed members, past {pct}% of their floor or in debit with no sale for {n} days. Their trades are never shown.": {
     "one": "Wanachama waliothibitishwa tu, zaidi ya {pct}% ya kima chao cha chini au walio na deni bila mauzo kwa siku {n}. Biashara zao hazionyeshwi kamwe.",
     "other": "Wanachama waliothibitishwa tu, zaidi ya {pct}% ya kima chao cha chini au walio na deni bila mauzo kwa siku {n}. Biashara zao hazionyeshwi kamwe."
   },
@@ -6859,19 +6845,19 @@
     "one": "Kikomo cha mkopo kilichoshikiliwa kwa ajili ya kusitisha kitakwisha baada ya siku {n}",
     "other": "Kikomo cha mkopo kilichoshikiliwa kwa ajili ya kusitisha kitakwisha baada ya siku {n}"
   },
-  "Pausing for the season holds your credit line at {n} beans until {date} and pauses active listings so members cannot buy. Any collaborator can resume at any time.|Pausing for the season holds your credit line at {n} beans until {date} and pauses active listings so members cannot buy. Any collaborator can resume at any time.": {
+  "Pausing for the season holds your credit line at {n} bean until {date} and pauses active listings so members cannot buy. Any collaborator can resume at any time.|Pausing for the season holds your credit line at {n} beans until {date} and pauses active listings so members cannot buy. Any collaborator can resume at any time.": {
     "one": "Kusitisha kwa msimu kunashikilia kikomo chako cha mkopo kwa maharagwe {n} hadi {date} na kusitisha matangazo amilifu ili wanachama wasiweze kununua. Mshiriki yeyote anaweza kuendelea wakati wowote.",
     "other": "Kusitisha kwa msimu kunashikilia kikomo chako cha mkopo kwa maharagwe {n} hadi {date} na kusitisha matangazo amilifu ili wanachama wasiweze kununua. Mshiriki yeyote anaweza kuendelea wakati wowote."
   },
-  "Pausing for the season holds your credit line at {n} beans for up to 90 days and pauses active listings so members cannot buy. Any collaborator can resume at any time.|Pausing for the season holds your credit line at {n} beans for up to 90 days and pauses active listings so members cannot buy. Any collaborator can resume at any time.": {
+  "Pausing for the season holds your credit line at {n} bean for up to 90 days and pauses active listings so members cannot buy. Any collaborator can resume at any time.|Pausing for the season holds your credit line at {n} beans for up to 90 days and pauses active listings so members cannot buy. Any collaborator can resume at any time.": {
     "one": "Kusitisha kwa msimu kunashikilia kikomo chako cha mkopo kwa maharagwe {n} kwa hadi siku 90 na kusitisha matangazo amilifu ili wanachama wasiweze kununua. Mshiriki yeyote anaweza kuendelea wakati wowote.",
     "other": "Kusitisha kwa msimu kunashikilia kikomo chako cha mkopo kwa maharagwe {n} kwa hadi siku 90 na kusitisha matangazo amilifu ili wanachama wasiweze kununua. Mshiriki yeyote anaweza kuendelea wakati wowote."
   },
-  "Pausing for the season holds your credit line at {n} beans until {date} and pauses active listings so members cannot buy. Any keeper can resume at any time.|Pausing for the season holds your credit line at {n} beans until {date} and pauses active listings so members cannot buy. Any keeper can resume at any time.": {
+  "Pausing for the season holds your credit line at {n} bean until {date} and pauses active listings so members cannot buy. Any keeper can resume at any time.|Pausing for the season holds your credit line at {n} beans until {date} and pauses active listings so members cannot buy. Any keeper can resume at any time.": {
     "one": "Kusitisha kwa msimu kunashikilia kikomo chako cha mkopo kwa maharagwe {n} hadi {date} na kusitisha matangazo amilifu ili wanachama wasiweze kununua. Msimamizi yeyote anaweza kuendelea wakati wowote.",
     "other": "Kusitisha kwa msimu kunashikilia kikomo chako cha mkopo kwa maharagwe {n} hadi {date} na kusitisha matangazo amilifu ili wanachama wasiweze kununua. Msimamizi yeyote anaweza kuendelea wakati wowote."
   },
-  "Pausing for the season holds your credit line at {n} beans for up to 90 days and pauses active listings so members cannot buy. Any keeper can resume at any time.|Pausing for the season holds your credit line at {n} beans for up to 90 days and pauses active listings so members cannot buy. Any keeper can resume at any time.": {
+  "Pausing for the season holds your credit line at {n} bean for up to 90 days and pauses active listings so members cannot buy. Any keeper can resume at any time.|Pausing for the season holds your credit line at {n} beans for up to 90 days and pauses active listings so members cannot buy. Any keeper can resume at any time.": {
     "one": "Kusitisha kwa msimu kunashikilia kikomo chako cha mkopo kwa maharagwe {n} kwa hadi siku 90 na kusitisha matangazo amilifu ili wanachama wasiweze kununua. Msimamizi yeyote anaweza kuendelea wakati wowote.",
     "other": "Kusitisha kwa msimu kunashikilia kikomo chako cha mkopo kwa maharagwe {n} kwa hadi siku 90 na kusitisha matangazo amilifu ili wanachama wasiweze kununua. Msimamizi yeyote anaweza kuendelea wakati wowote."
   },
@@ -7165,5 +7151,17 @@
   "Couldn't save your contacts on this phone. Try again.": "Imeshindwa kuhifadhi anwani zako kwenye simu hii. Jaribu tena.",
   "Photo failed to load": "Picha imeshindwa kupakia",
   "Next ({n} of {count})": "Endelea ({n} kati ya {count})",
-  "Posting here needs a photo you choose.": "Ili kuchapisha hapa, unahitaji picha utakayochagua mwenyewe."
+  "Posting here needs a photo you choose.": "Ili kuchapisha hapa, unahitaji picha utakayochagua mwenyewe.",
+  "Friend|Friends": {
+    "one": "Marafiki",
+    "other": "Marafiki"
+  },
+  "Trade|Trades": {
+    "one": "Biashara",
+    "other": "Biashara"
+  },
+  "Partner|Partners": {
+    "one": "Washirika",
+    "other": "Washirika"
+  }
 }

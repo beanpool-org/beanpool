@@ -164,20 +164,20 @@
   "Added {when}": "شامل کیا {when}",
   "Adding a sign-in was cancelled. Nothing changed.": "سائن ان شامل کرنا منسوخ کر دیا گیا۔ کچھ تبدیل نہیں ہوا۔",
   "Adding {name} as a collaborator": "{name} کو بطور معاون شامل کیا جا رہا ہے",
-  "Adding {name} as a collaborator, backing {n} beans|Adding {name} as a collaborator, backing {n} beans": {
+  "Adding {name} as a collaborator, backing {n} bean|Adding {name} as a collaborator, backing {n} beans": {
     "one": "{name} کو بطور معاون شامل کیا جا رہا ہے، {n} پھلی کی ضمانت",
     "other": "{name} کو بطور معاون شامل کیا جا رہا ہے، {n} پھلیوں کی ضمانت"
   },
-  "Adding {name} as a collaborator, with {n} beans of named backing|Adding {name} as a collaborator, with {n} beans of named backing": {
+  "Adding {name} as a collaborator, with {n} bean of named backing|Adding {name} as a collaborator, with {n} beans of named backing": {
     "one": "{name} کو بطور معاون شامل کیا جا رہا ہے، {n} پھلی کی نامزد ضمانت کے ساتھ",
     "other": "{name} کو بطور معاون شامل کیا جا رہا ہے، {n} پھلیوں کی نامزد ضمانت کے ساتھ"
   },
   "Adding {name} as a keeper": "{name} کو بطور نگران شامل کیا جا رہا ہے",
-  "Adding {name} as a keeper, backing {n} beans|Adding {name} as a keeper, backing {n} beans": {
+  "Adding {name} as a keeper, backing {n} bean|Adding {name} as a keeper, backing {n} beans": {
     "one": "{name} کو بطور نگران شامل کیا جا رہا ہے، {n} پھلی کی ضمانت",
     "other": "{name} کو بطور نگران شامل کیا جا رہا ہے، {n} پھلیوں کی ضمانت"
   },
-  "Adding {name} as a keeper, with {n} beans of named backing|Adding {name} as a keeper, with {n} beans of named backing": {
+  "Adding {name} as a keeper, with {n} bean of named backing|Adding {name} as a keeper, with {n} beans of named backing": {
     "one": "{name} کو بطور نگران شامل کیا جا رہا ہے، {n} پھلی کی نامزد ضمانت کے ساتھ",
     "other": "{name} کو بطور نگران شامل کیا جا رہا ہے، {n} پھلیوں کی نامزد ضمانت کے ساتھ"
   },
@@ -269,7 +269,7 @@
   "Asked to join": "شامل ہونے کی درخواست کی",
   "Asked today": "آج پوچھا گیا",
   "Asked yesterday": "کل پوچھا گیا",
-  "Asked {n} days ago|Asked {n} days ago": {
+  "Asked {n} day ago|Asked {n} days ago": {
     "one": "{n} دن پہلے پوچھا گیا",
     "other": "{n} دن پہلے پوچھا گیا"
   },
@@ -299,7 +299,7 @@
   "Backing pledge: {amount}": "تائیدی ضمانت: {amount}",
   "Bad Debt Payouts:": "ڈوبے ہوئے قرض کی ادائیگیاں:",
   "Balance": "بیلنس",
-  "Balances are private: only the members who can vote in this see {name}'s balance and any debt. The Commons pool holds {n} beans.|Balances are private: only the members who can vote in this see {name}'s balance and any debt. The Commons pool holds {n} beans.": {
+  "Balances are private: only the members who can vote in this see {name}'s balance and any debt. The Commons pool holds {n} bean.|Balances are private: only the members who can vote in this see {name}'s balance and any debt. The Commons pool holds {n} beans.": {
     "one": "بیلنس نجی ہیں: صرف اس پر ووٹ دینے کے مجاز ارکان ہی {name} کا بیلنس اور قرض دیکھ سکتے ہیں۔ کامنز پول میں {n} پھلی ہے۔",
     "other": "بیلنس نجی ہیں: صرف اس پر ووٹ دینے کے مجاز ارکان ہی {name} کا بیلنس اور قرض دیکھ سکتے ہیں۔ کامنز پول میں {n} پھلیاں ہیں۔"
   },
@@ -526,7 +526,7 @@
   "Completed or cancelled deals will show up here.": "مکمل یا منسوخ شدہ معاہدے یہاں نظر آئیں گے۔",
   "Completed · Closed": "مکمل · بند",
   "Completed · Wound up": "مکمل · ختم شدہ",
-  "Confidence: {n} listings|Confidence: {n} listings": {
+  "Confidence: {n} listing|Confidence: {n} listings": {
     "one": "اعتماد: {n} فہرست",
     "other": "اعتماد: {n} فہرستیں"
   },
@@ -1020,7 +1020,7 @@
   "It couldn't be removed. Try again.": "اسے ہٹایا نہیں جا سکا۔ دوبارہ کوشش کریں۔",
   "It does not hold beans and does not confer trust or voting standing.": "یہ پھلیاں نہیں رکھتا اور نہ ہی اعتماد یا ووٹنگ کی حیثیت دیتا ہے۔",
   "It does not hold beans and does not confer trust.": "یہ پھلیاں نہیں رکھتا اور نہ ہی اعتماد فراہم کرتا ہے۔",
-  "It holds {n} Beans now.|It holds {n} Beans now.": {
+  "It holds {n} Bean now.|It holds {n} Beans now.": {
     "one": "اس کے پاس اب {n} پھلی ہے۔",
     "other": "اس کے پاس اب {n} پھلیاں ہیں۔"
   },
@@ -1081,11 +1081,11 @@
   "Kept since {date}": "{date} سے محفوظ ہے",
   "Keys locked: an unknown date": "کلیدیں مقفل کی گئیں: نامعلوم تاریخ",
   "Keys locked: {date}": "کلیدیں مقفل کی گئیں: {date}",
-  "LEAD KEEPER INACTIVE ({n} DAYS)|LEAD KEEPER INACTIVE ({n} DAYS)": {
+  "LEAD KEEPER INACTIVE ({n} DAY)|LEAD KEEPER INACTIVE ({n} DAYS)": {
     "one": "سربراہ نگران غیر سرگرم ({n} دن)",
     "other": "سربراہ نگران غیر سرگرم ({n} دن)"
   },
-  "LEADER INACTIVE ({n} DAYS)|LEADER INACTIVE ({n} DAYS)": {
+  "LEADER INACTIVE ({n} DAY)|LEADER INACTIVE ({n} DAYS)": {
     "one": "لیڈر غیر سرگرم ({n} دن)",
     "other": "لیڈر غیر سرگرم ({n} دن)"
   },
@@ -1353,7 +1353,7 @@
   "Nothing is held until the lender says yes. Then the fee goes into a temporary Trust Wallet, and once it is back the lender receives it net of 1.5% transaction fee {owned} to fund the Commons Pool.": "جب تک ادھار دینے والا ہاں نہ کہے کچھ بھی روکا نہیں جاتا۔ پھر فیس ایک عارضی ٹرسٹ والیٹ میں چلی جاتی ہے، اور واپسی پر ادھار دینے والے کو کامنز پول کی فنڈنگ کے لیے 1.5% ٹرانزیکشن فیس {owned} منہا کر کے مل جاتی ہے۔",
   "Nothing is held until the lender says yes. Then {total} B go into a Trust Wallet, and once it is back the lender receives {net} B (net of 1.5% transaction fee {owned} to fund the Commons Pool).": "جب تک ادھار دینے والا ہاں نہ کہے کچھ بھی روکا نہیں جاتا۔ پھر {total} B ٹرسٹ والیٹ میں چلے جاتے ہیں، اور واپسی پر ادھار دینے والے کو {net} B (کامنز پول کی فنڈنگ کے لیے 1.5% ٹرانزیکشن فیس {owned} منہا کر کے) موصول ہوتے ہیں۔",
   "Nothing is owed either way right now, so this would open a new tab of beans — within the ceiling set for this link.": "ابھی کسی طرف سے کچھ واجب الادا نہیں ہے، لہذا یہ اس لنک کے لیے مقرر کردہ حد کے اندر پھلیوں کا نیا ادھار کھولے گا۔",
-  "Nothing is owed either way right now, so this would open a new tab of up to {n} beans — within the ceiling set for this link.|Nothing is owed either way right now, so this would open a new tab of up to {n} beans — within the ceiling set for this link.": {
+  "Nothing is owed either way right now, so this would open a new tab of up to {n} bean — within the ceiling set for this link.|Nothing is owed either way right now, so this would open a new tab of up to {n} beans — within the ceiling set for this link.": {
     "one": "ابھی کسی طرف سے کچھ واجب الادا نہیں ہے، لہذا یہ اس لنک کے لیے مقرر کردہ حد کے اندر {n} پھلی تک کا نیا ادھار کھولے گا۔",
     "other": "ابھی کسی طرف سے کچھ واجب الادا نہیں ہے، لہذا یہ اس لنک کے لیے مقرر کردہ حد کے اندر {n} پھلیاں تک کا نیا ادھار کھولے گا۔"
   },
@@ -1466,11 +1466,11 @@
   "Paused for season": "موسم کی وجہ سے موقوف",
   "Paused for the season": "موسم کے لیے موقوف",
   "Paused for the season — posting new listings is disabled.": "موسم کے لیے موقوف — نئی لسٹنگز پوسٹ کرنا غیر فعال ہے۔",
-  "Paused for the season. Credit held at {n} beans until {date}.|Paused for the season. Credit held at {n} beans until {date}.": {
+  "Paused for the season. Credit held at {n} bean until {date}.|Paused for the season. Credit held at {n} beans until {date}.": {
     "one": "موسم کے لیے موقوف۔ کریڈٹ {date} تک {n} پھلی پر برقرار ہے۔",
     "other": "موسم کے لیے موقوف۔ کریڈٹ {date} تک {n} پھلیوں پر برقرار ہے۔"
   },
-  "Paused for the season. Credit held at {n} beans.|Paused for the season. Credit held at {n} beans.": {
+  "Paused for the season. Credit held at {n} bean.|Paused for the season. Credit held at {n} beans.": {
     "one": "موسم کے لیے موقوف۔ کریڈٹ {n} پھلی پر برقرار ہے۔",
     "other": "موسم کے لیے موقوف۔ کریڈٹ {n} پھلیوں پر برقرار ہے۔"
   },
@@ -1481,11 +1481,11 @@
   "Pay whom?": "کسے ادائیگی کی جائے؟",
   "Payment of Beans released to the provider.": "پھلیوں کی ادائیگی فراہم کنندہ کو جاری کر دی گئی۔",
   "Payment of Beans released to you.": "پھلیوں کی ادائیگی آپ کو جاری کر دی گئی۔",
-  "Payment of {n} Beans released to the provider.|Payment of {n} Beans released to the provider.": {
+  "Payment of {n} Bean released to the provider.|Payment of {n} Beans released to the provider.": {
     "one": "{n} پھلی کی ادائیگی فراہم کنندہ کو جاری کر دی گئی۔",
     "other": "{n} پھلیوں کی ادائیگی فراہم کنندہ کو جاری کر دی گئی۔"
   },
-  "Payment of {n} Beans released to you.|Payment of {n} Beans released to you.": {
+  "Payment of {n} Bean released to you.|Payment of {n} Beans released to you.": {
     "one": "{n} پھلی کی ادائیگی آپ کو جاری کر دی گئی۔",
     "other": "{n} پھلیوں کی ادائیگی آپ کو جاری کر دی گئی۔"
   },
@@ -1707,7 +1707,7 @@
   "Release the Beans once you receive your items.": "سامان وصول کرنے کے بعد پھلیاں جاری کریں۔",
   "Release payment of {amount} 🫘 for \"deal\"? This action cannot be reversed.": "\"سودے\" کے لیے {amount} 🫘 کی ادائیگی جاری کریں؟ یہ عمل واپس نہیں کیا جا سکتا۔",
   "Release payment of {amount} 🫘 for \"{title}\"? This action cannot be reversed.": "\"{title}\" کے لیے {amount} 🫘 کی ادائیگی جاری کریں؟ یہ عمل واپس نہیں کیا جا سکتا۔",
-  "Release {n} Beans to the provider? This action is final.|Release {n} Beans to the provider? This action is final.": {
+  "Release {n} Bean to the provider? This action is final.|Release {n} Beans to the provider? This action is final.": {
     "one": "فراہم کنندہ کو {n} پھلی جاری کریں؟ یہ عمل حتمی ہے۔",
     "other": "فراہم کنندہ کو {n} پھلیاں جاری کریں؟ یہ عمل حتمی ہے۔"
   },
@@ -1857,11 +1857,11 @@
   "Select an active keeper…": "ایک فعال نگران منتخب کریں…",
   "Select reason": "وجہ منتخب کریں",
   "Select recipient...": "وصول کنندہ منتخب کریں...",
-  "Select {name} for offer at {n} Beans per {unit}|Select {name} for offer at {n} Beans per {unit}": {
+  "Select {name} for offer at {n} Bean per {unit}|Select {name} for offer at {n} Beans per {unit}": {
     "one": "{unit} فی {n} پھلی کی پیشکش کے لیے {name} منتخب کریں",
     "other": "{unit} فی {n} پھلیاں کی پیشکش کے لیے {name} منتخب کریں"
   },
-  "Select {name} for offer at {n} Beans|Select {name} for offer at {n} Beans": {
+  "Select {name} for offer at {n} Bean|Select {name} for offer at {n} Beans": {
     "one": "{n} پھلی کی پیشکش کے لیے {name} منتخب کریں",
     "other": "{n} پھلیاں کی پیشکش کے لیے {name} منتخب کریں"
   },
@@ -1996,11 +1996,11 @@
   "Successfully swept {amount} 🫘 to the shared Commons pool.": "مشترکہ فنڈ میں کامیابی کے ساتھ {amount} 🫘 منتقل کر دیے گئے۔",
   "Succession passed! The lead keeper role moved to the candidate.": "جانشینی منظور ہو گئی! سربراہ نگران کا کردار امیدوار کو منتقل ہو گیا۔",
   "Succession passed! The leader role moved to the candidate.": "جانشینی منظور ہو گئی! لیڈر کا کردار امیدوار کو منتقل ہو گیا۔",
-  "Succession proposal submitted ({count} of {n} votes). Awaiting other collaborators.|Succession proposal submitted ({count} of {n} votes). Awaiting other collaborators.": {
+  "Succession proposal submitted ({count} of {n} vote). Awaiting other collaborators.|Succession proposal submitted ({count} of {n} votes). Awaiting other collaborators.": {
     "one": "جانشینی کی تجویز جمع کر دی گئی ({n} میں سے {count} ووٹ)۔ دیگر معاونین کا انتظار ہے۔",
     "other": "جانشینی کی تجویز جمع کر دی گئی ({n} میں سے {count} ووٹ)۔ دیگر معاونین کا انتظار ہے۔"
   },
-  "Succession proposal submitted ({count} of {n} votes). Awaiting other keepers.|Succession proposal submitted ({count} of {n} votes). Awaiting other keepers.": {
+  "Succession proposal submitted ({count} of {n} vote). Awaiting other keepers.|Succession proposal submitted ({count} of {n} votes). Awaiting other keepers.": {
     "one": "جانشینی کی تجویز جمع کر دی گئی ({n} میں سے {count} ووٹ)۔ دیگر نگرانوں کا انتظار ہے۔",
     "other": "جانشینی کی تجویز جمع کر دی گئی ({n} میں سے {count} ووٹ)۔ دیگر نگرانوں کا انتظار ہے۔"
   },
@@ -2089,11 +2089,11 @@
     "other": "یہ {n} الفاظ ہیں۔ تمام 12 الفاظ ترتیب سے ٹائپ کریں۔"
   },
   "The 14 days ran out before a majority said yes.": "اکثریت کے ہاں کہنے سے پہلے 14 دن ختم ہو گئے۔",
-  "The 7-day grace period has elapsed. Finalising sweeps {n} beans to the Commons, releases all collaborators, and closes {name} for good.|The 7-day grace period has elapsed. Finalising sweeps {n} beans to the Commons, releases all collaborators, and closes {name} for good.": {
+  "The 7-day grace period has elapsed. Finalising sweeps {n} bean to the Commons, releases all collaborators, and closes {name} for good.|The 7-day grace period has elapsed. Finalising sweeps {n} beans to the Commons, releases all collaborators, and closes {name} for good.": {
     "one": "7 دن کی رعایتی مدت ختم ہو چکی ہے۔ حتمی شکل دینے سے {n} پھلی کامنز کو منتقل ہو جاتی ہے، تمام معاونین فارغ ہو جاتے ہیں، اور {name} ہمیشہ کے لیے بند ہو جاتا ہے۔",
     "other": "7 دن کی رعایتی مدت ختم ہو چکی ہے۔ حتمی شکل دینے سے {n} پھلیاں کامنز کو منتقل ہو جاتی ہیں، تمام معاونین فارغ ہو جاتے ہیں، اور {name} ہمیشہ کے لیے بند ہو جاتا ہے۔"
   },
-  "The 7-day grace period has elapsed. Finalising sweeps {n} beans to the Commons, releases all keepers, and closes {name} for good.|The 7-day grace period has elapsed. Finalising sweeps {n} beans to the Commons, releases all keepers, and closes {name} for good.": {
+  "The 7-day grace period has elapsed. Finalising sweeps {n} bean to the Commons, releases all keepers, and closes {name} for good.|The 7-day grace period has elapsed. Finalising sweeps {n} beans to the Commons, releases all keepers, and closes {name} for good.": {
     "one": "7 دن کی رعایتی مدت ختم ہو چکی ہے۔ حتمی شکل دینے سے {n} پھلی کامنز کو منتقل ہو جاتی ہے، تمام نگران فارغ ہو جاتے ہیں، اور {name} ہمیشہ کے لیے بند ہو جاتا ہے۔",
     "other": "7 دن کی رعایتی مدت ختم ہو چکی ہے۔ حتمی شکل دینے سے {n} پھلیاں کامنز کو منتقل ہو جاتی ہیں، تمام نگران فارغ ہو جاتے ہیں، اور {name} ہمیشہ کے لیے بند ہو جاتا ہے۔"
   },
@@ -2364,7 +2364,6 @@
   "Total\u0004a price for the whole job": "کل",
   "Touches: {what}": "متعلق ہے: {what}",
   "Trade Partners": "تجارتی شراکت دار",
-  "Trades": "سودے",
   "Transaction Fee": "ٹرانزیکشن فیس",
   "Transactions": "ٹرانزیکشنز",
   "Transfer": "منتقلی",
@@ -2626,7 +2625,7 @@
   "You are the Payee. Fulfill the terms exactly as agreed, and the Payer will release your credits (you will receive net amount minus 1.5% transaction fee {owned}).": "آپ وصول کنندہ ہیں۔ شرائط کو بالکل اسی طرح پورا کریں جیسا کہ اتفاق ہوا تھا، اور ادائیگی کنندہ آپ کے کریڈٹ جاری کر دے گا (آپ 1.5% فیس {owned} منہا کر کے خالص رقم وصول کریں گے)۔",
   "You are the lead convenor of {group}. Hand the lead to someone else first, then you can leave.": "آپ {group} کے سربراہ کنوینر ہیں۔ پہلے قیادت کسی اور کو سونپیں، پھر آپ گروپ چھوڑ سکتے ہیں۔",
   "You are the lead convenor of {group}. Make one of the observers a member first, then hand the lead to them.": "آپ {group} کے سربراہ کنوینر ہیں۔ پہلے مبصرین میں سے کسی کو رکن بنائیں، پھر سربراہی ان کے سپرد کریں۔",
-  "You are {n} Beans in debit. Selling or receiving Beans brings you back up, and once you are above zero you can spend what you hold.|You are {n} Beans in debit. Selling or receiving Beans brings you back up, and once you are above zero you can spend what you hold.": {
+  "You are {n} Bean in debit. Selling or receiving Beans brings you back up, and once you are above zero you can spend what you hold.|You are {n} Beans in debit. Selling or receiving Beans brings you back up, and once you are above zero you can spend what you hold.": {
     "one": "آپ پر {n} پھلیاں ادھار ہیں۔ پھلیاں فروخت کرنے یا وصول کرنے سے آپ کا بیلنس واپس آ جائے گا، اور صفر سے اوپر ہونے پر آپ اپنی رقم خرچ کر سکتے ہیں۔",
     "other": "آپ پر {n} پھلیاں ادھار ہیں۔ پھلیاں فروخت کرنے یا وصول کرنے سے آپ کا بیلنس واپس آ جائے گا، اور صفر سے اوپر ہونے پر آپ اپنی رقم خرچ کر سکتے ہیں۔"
   },
@@ -2935,7 +2934,7 @@
   "{card} is already on Home": "{card} پہلے ہی ہوم پر موجود ہے",
   "{card} removed. Add a card brings it back.": "{card} ہٹا دیا گیا۔ کارڈ شامل کریں اسے واپس لے آتا ہے۔",
   "{channel} will no longer appear on your profile.": "{channel} اب آپ کے پروفائل پر ظاہر نہیں ہوگا۔",
-  "{community} owes this community {n} beans of work. Commissioning this listing calls some of that in — the beans come from the Commons pot, and the tab comes down.|{community} owes this community {n} beans of work. Commissioning this listing calls some of that in — the beans come from the Commons pot, and the tab comes down.": {
+  "{community} owes this community {n} bean of work. Commissioning this listing calls some of that in — the beans come from the Commons pot, and the tab comes down.|{community} owes this community {n} beans of work. Commissioning this listing calls some of that in — the beans come from the Commons pot, and the tab comes down.": {
     "one": "{community} اس کمیونٹی کو {n} پھلی کے کام کی مقروض ہے۔ اس لسٹنگ کو جاری کرنا اس کا کچھ حصہ طلب کرتا ہے — پھلیاں کامنز پول سے آتی ہیں، اور ادھار کم ہوتا ہے۔",
     "other": "{community} اس کمیونٹی کو {n} پھلیاں کے کام کی مقروض ہے۔ اس لسٹنگ کو جاری کرنا اس کا کچھ حصہ طلب کرتا ہے — پھلیاں کامنز پول سے آتی ہیں، اور ادھار کم ہوتا ہے۔"
   },
@@ -3012,7 +3011,7 @@
   "{name} was saved in this browser from another tab or window, so nothing here replaced it. A browser holds one account.": "{name} کسی دوسرے ٹیب یا ونڈو سے اس براؤزر میں محفوظ ہوا تھا، اس لیے یہاں کسی چیز نے اس کی جگہ نہیں لی۔ ایک براؤزر میں ایک ہی اکاؤنٹ رہتا ہے۔",
   "{name} • Current: {price}": "{name} • موجودہ: {price}",
   "{name}'s 12 words": "{name} کے 12 الفاظ",
-  "{name}'s balance is −{n} beans. Removing them charges that {n} to the Commons pool, which currently holds {pool}.|{name}'s balance is −{n} beans. Removing them charges that {n} to the Commons pool, which currently holds {pool}.": {
+  "{name}'s balance is −{n} bean. Removing them charges that {n} to the Commons pool, which currently holds {pool}.|{name}'s balance is −{n} beans. Removing them charges that {n} to the Commons pool, which currently holds {pool}.": {
     "one": "{name} کا بیلنس −{n} پھلی ہے۔ انہیں ہٹانے پر یہ {n} کامنز پول سے کاٹی جائے گی، جس میں اس وقت {pool} ہے۔",
     "other": "{name} کا بیلنس −{n} پھلیاں ہے۔ انہیں ہٹانے پر یہ {n} کامنز پول سے کاٹی جائیں گی، جس میں اس وقت {pool} ہے۔"
   },
@@ -3027,15 +3026,11 @@
   "{name}, enterprise page": "{name}، انٹرپرائز صفحہ",
   "{name}, group info": "{name}، گروپ کی معلومات",
   "{name}: {emoji}": "{name}: {emoji}",
-  "{n} Beans held in trust.|{n} Beans held in trust.": {
+  "{n} Bean held in trust.|{n} Beans held in trust.": {
     "one": "{n} پھلی امانت میں محفوظ ہے۔",
     "other": "{n} پھلیاں امانت میں محفوظ ہیں۔"
   },
-  "{n} Beans|{n} Beans": {
-    "one": "{n} پھلی",
-    "other": "{n} پھلیاں"
-  },
-  "{n} Days|{n} Days": {
+  "{n} Day|{n} Days": {
     "one": "{n} دن",
     "other": "{n} دن"
   },
@@ -3047,7 +3042,7 @@
     "one": "{n} فعال سیشن",
     "other": "{n} فعال سیشنز"
   },
-  "{n} credits|{n} credits": {
+  "{n} credit|{n} credits": {
     "one": "{n} کریڈٹ",
     "other": "{n} کریڈٹس"
   },
@@ -3059,14 +3054,6 @@
   "{n} day left|{n} days left": {
     "one": "{n} دن باقی",
     "other": "{n} دن باقی"
-  },
-  "{n} days left|{n} days left": {
-    "one": "{n} دن باقی",
-    "other": "{n} دن باقی"
-  },
-  "{n} days|{n} days": {
-    "one": "{n} دن",
-    "other": "{n} دن"
   },
   "{n} day|{n} days": {
     "one": "{n} دن",
@@ -3080,16 +3067,16 @@
     "one": "{n} گھنٹہ باقی",
     "other": "{n} گھنٹے باقی"
   },
-  "{n} hours estimated|{n} hours estimated": {
+  "{n} hour estimated|{n} hours estimated": {
     "one": "تخمینہ {n} گھنٹہ",
     "other": "تخمینہ {n} گھنٹے"
   },
-  "{n} hours|{n} hours": {
+  "{n} hour|{n} hours": {
     "one": "{n} گھنٹہ",
     "other": "{n} گھنٹے"
   },
   "{n} hr\u0004a number of hours": "{n} گھنٹے",
-  "{n} items & services benchmarked|{n} items & services benchmarked": {
+  "{n} item or service benchmarked|{n} items & services benchmarked": {
     "one": "{n} آئٹم اور سروس کا معیار مقرر کیا گیا",
     "other": "{n} اشیاء اور خدمات کا معیار مقرر کیا گیا"
   },
@@ -3118,7 +3105,7 @@
     "one": "{n} رکن",
     "other": "{n} اراکین"
   },
-  "{n} minutes before|{n} minutes before": {
+  "{n} minute before|{n} minutes before": {
     "one": "{n} منٹ پہلے",
     "other": "{n} منٹ پہلے"
   },
@@ -3242,11 +3229,11 @@
     "one": "ووٹ دینے کے اہل {n} شخص میں سے {yes} ہاں، {no} نا۔",
     "other": "ووٹ دینے کے اہل {n} افراد میں سے {yes} ہاں، {no} نا۔"
   },
-  "{yes} yes, {no} no. Needs {need} yes of {n} collaborators.|{yes} yes, {no} no. Needs {need} yes of {n} collaborators.": {
+  "{yes} yes, {no} no. Needs {need} yes of {n} collaborator.|{yes} yes, {no} no. Needs {need} yes of {n} collaborators.": {
     "one": "{yes} ہاں، {no} نا۔ {n} معاون میں سے {need} ہاں درکار ہے۔",
     "other": "{yes} ہاں، {no} نا۔ {n} معاونین میں سے {need} ہاں درکار ہے۔"
   },
-  "{yes} yes, {no} no. Needs {need} yes of {n} keepers.|{yes} yes, {no} no. Needs {need} yes of {n} keepers.": {
+  "{yes} yes, {no} no. Needs {need} yes of {n} keeper.|{yes} yes, {no} no. Needs {need} yes of {n} keepers.": {
     "one": "{yes} ہاں، {no} نا۔ {n} نگران میں سے {need} ہاں درکار ہے۔",
     "other": "{yes} ہاں، {no} نا۔ {n} نگرانوں میں سے {need} ہاں درکار ہے۔"
   },
@@ -3281,7 +3268,7 @@
   "▶️ Activate Offer": "▶️ پیشکش بحال کریں",
   "★ For You": "★ آپ کے لیے",
   "★ Starred For You": "★ آپ کے لیے منتخب",
-  "★ {average} ({n} reviews)|★ {average} ({n} reviews)": {
+  "★ {average} ({n} review)|★ {average} ({n} reviews)": {
     "one": "★ {average} ({n} جائزہ)",
     "other": "★ {average} ({n} جائزے)"
   },
@@ -3415,7 +3402,7 @@
   "🔒 Send Beans (needs 1 completed trade)": "🔒 پھلیاں بھیجیں (1 مکمل سودا درکار ہے)",
   "🔒 Send Beans (needs positive balance)": "🔒 پھلیاں بھیجیں (مثبت بیلنس درکار ہے)",
   "🔒 This community's listings are for its members": "🔒 اس کمیونٹی کی لسٹنگز اس کے اراکین کے لیے ہیں",
-  "🔒 Trust Hold: {n} Beans|🔒 Trust Hold: {n} Beans": {
+  "🔒 Trust Hold: {n} Bean|🔒 Trust Hold: {n} Beans": {
     "one": "🔒 ٹرسٹ ہولڈ: {n} پھلی",
     "other": "🔒 ٹرسٹ ہولڈ: {n} پھلیاں"
   },
@@ -4287,19 +4274,19 @@
   "{name}, leader, suspended": "{name}، لیڈر، معطل",
   "{name}, see {name}'s profile": "{name}، {name} کی پروفائل دیکھیں",
   "{name}, {role}": "{name}، {role}",
-  "{n} Beans a day|{n} Beans a day": {
+  "{n} Bean a day|{n} Beans a day": {
     "one": "{n} پھلی فی دن",
     "other": "{n} پھلیاں فی دن"
   },
-  "{n} Beans a month|{n} Beans a month": {
+  "{n} Bean a month|{n} Beans a month": {
     "one": "{n} پھلی فی مہینہ",
     "other": "{n} پھلیاں فی مہینہ"
   },
-  "{n} Beans a week|{n} Beans a week": {
+  "{n} Bean a week|{n} Beans a week": {
     "one": "{n} پھلی فی ہفتہ",
     "other": "{n} پھلیاں فی ہفتہ"
   },
-  "{n} Beans an hour|{n} Beans an hour": {
+  "{n} Bean an hour|{n} Beans an hour": {
     "one": "{n} پھلی فی گھنٹہ",
     "other": "{n} پھلیاں فی گھنٹہ"
   },
@@ -4574,19 +4561,19 @@
     "one": "وقفے کے لیے روکی گئی کریڈٹ لائن {n} دن میں ختم ہو جائے گی",
     "other": "وقفے کے لیے روکی گئی کریڈٹ لائن {n} دنوں میں ختم ہو جائے گی"
   },
-  "Pausing for the season holds your credit line at {n} beans until {date} and pauses active listings so members cannot buy. Any collaborator can resume at any time.|Pausing for the season holds your credit line at {n} beans until {date} and pauses active listings so members cannot buy. Any collaborator can resume at any time.": {
+  "Pausing for the season holds your credit line at {n} bean until {date} and pauses active listings so members cannot buy. Any collaborator can resume at any time.|Pausing for the season holds your credit line at {n} beans until {date} and pauses active listings so members cannot buy. Any collaborator can resume at any time.": {
     "one": "موسمی وقفہ آپ کی کریڈٹ لائن کو {date} تک {n} پھلیوں پر روک دیتا ہے اور فعال لسٹنگز کو موقوف کر دیتا ہے تاکہ اراکین خرید نہ سکیں۔ کوئی بھی معاون کسی بھی وقت بحال کر سکتا ہے۔",
     "other": "موسمی وقفہ آپ کی کریڈٹ لائن کو {date} تک {n} پھلیوں پر روک دیتا ہے اور فعال لسٹنگز کو موقوف کر دیتا ہے تاکہ اراکین خرید نہ سکیں۔ کوئی بھی معاون کسی بھی وقت بحال کر سکتا ہے۔"
   },
-  "Pausing for the season holds your credit line at {n} beans for up to 90 days and pauses active listings so members cannot buy. Any collaborator can resume at any time.|Pausing for the season holds your credit line at {n} beans for up to 90 days and pauses active listings so members cannot buy. Any collaborator can resume at any time.": {
+  "Pausing for the season holds your credit line at {n} bean for up to 90 days and pauses active listings so members cannot buy. Any collaborator can resume at any time.|Pausing for the season holds your credit line at {n} beans for up to 90 days and pauses active listings so members cannot buy. Any collaborator can resume at any time.": {
     "one": "موسمی وقفہ آپ کی کریڈٹ لائن کو 90 دن تک {n} پھلیوں پر روک دیتا ہے اور فعال لسٹنگز کو موقوف کر دیتا ہے تاکہ اراکین خرید نہ سکیں۔ کوئی بھی معاون کسی بھی وقت بحال کر سکتا ہے۔",
     "other": "موسمی وقفہ آپ کی کریڈٹ لائن کو 90 دن تک {n} پھلیوں پر روک دیتا ہے اور فعال لسٹنگز کو موقوف کر دیتا ہے تاکہ اراکین خرید نہ سکیں۔ کوئی بھی معاون کسی بھی وقت بحال کر سکتا ہے۔"
   },
-  "Pausing for the season holds your credit line at {n} beans until {date} and pauses active listings so members cannot buy. Any keeper can resume at any time.|Pausing for the season holds your credit line at {n} beans until {date} and pauses active listings so members cannot buy. Any keeper can resume at any time.": {
+  "Pausing for the season holds your credit line at {n} bean until {date} and pauses active listings so members cannot buy. Any keeper can resume at any time.|Pausing for the season holds your credit line at {n} beans until {date} and pauses active listings so members cannot buy. Any keeper can resume at any time.": {
     "one": "موسمی وقفہ آپ کی کریڈٹ لائن کو {date} تک {n} پھلیوں پر روک دیتا ہے اور فعال لسٹنگز کو موقوف کر دیتا ہے تاکہ اراکین خرید نہ سکیں۔ کوئی بھی نگران کسی بھی وقت بحال کر سکتا ہے۔",
     "other": "موسمی وقفہ آپ کی کریڈٹ لائن کو {date} تک {n} پھلیوں پر روک دیتا ہے اور فعال لسٹنگز کو موقوف کر دیتا ہے تاکہ اراکین خرید نہ سکیں۔ کوئی بھی نگران کسی بھی وقت بحال کر سکتا ہے۔"
   },
-  "Pausing for the season holds your credit line at {n} beans for up to 90 days and pauses active listings so members cannot buy. Any keeper can resume at any time.|Pausing for the season holds your credit line at {n} beans for up to 90 days and pauses active listings so members cannot buy. Any keeper can resume at any time.": {
+  "Pausing for the season holds your credit line at {n} bean for up to 90 days and pauses active listings so members cannot buy. Any keeper can resume at any time.|Pausing for the season holds your credit line at {n} beans for up to 90 days and pauses active listings so members cannot buy. Any keeper can resume at any time.": {
     "one": "موسمی وقفہ آپ کی کریڈٹ لائن کو 90 دن تک {n} پھلیوں پر روک دیتا ہے اور فعال لسٹنگز کو موقوف کر دیتا ہے تاکہ اراکین خرید نہ سکیں۔ کوئی بھی نگران کسی بھی وقت بحال کر سکتا ہے۔",
     "other": "موسمی وقفہ آپ کی کریڈٹ لائن کو 90 دن تک {n} پھلیوں پر روک دیتا ہے اور فعال لسٹنگز کو موقوف کر دیتا ہے تاکہ اراکین خرید نہ سکیں۔ کوئی بھی نگران کسی بھی وقت بحال کر سکتا ہے۔"
   },
@@ -4863,5 +4850,13 @@
   "Replace your unfinished post?": "کیا اپنی ادھوری پوسٹ کو تبدیل کرنا ہے؟",
   "You have an unfinished post on the map. Going on replaces it.": "نقشے پر آپ کی ایک غیر مکمل پوسٹ موجود ہے۔ آگے بڑھنے سے وہ بدل جائے گی۔",
   "Go on": "جاری رکھیں",
-  "You started a post earlier. Continue it, or start fresh?": "آپ نے پہلے ایک پوسٹ شروع کی تھی۔ اسے جاری رکھیں، یا نئے سرے سے شروع کریں؟"
+  "You started a post earlier. Continue it, or start fresh?": "آپ نے پہلے ایک پوسٹ شروع کی تھی۔ اسے جاری رکھیں، یا نئے سرے سے شروع کریں؟",
+  "Friend|Friends": {
+    "one": "دوست",
+    "other": "دوست"
+  },
+  "Trade|Trades": {
+    "one": "سودے",
+    "other": "سودے"
+  }
 }

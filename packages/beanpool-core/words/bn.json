@@ -306,7 +306,7 @@
   "Save this search to Home": "এই অনুসন্ধানটি হোমে সেভ করুন",
   "Save the search \"{q}\" to Home": "\"{q}\" অনুসন্ধানটি হোমে সেভ করুন",
   "The 1 vote came from a new or 12-word account": "১টি ভোট নতুন বা ১২-শব্দের অ্যাকাউন্ট থেকে এসেছে",
-  "All {n} votes came from new or 12-word accounts|All {n} votes came from new or 12-word accounts": {
+  "The {n} vote came from a new or 12-word account|All {n} votes came from new or 12-word accounts": {
     "one": "সব {n}টি ভোটই নতুন বা ১২-শব্দের অ্যাকাউন্ট থেকে এসেছে",
     "other": "সব {n}টি ভোটই নতুন বা ১২-শব্দের অ্যাকাউন্ট থেকে এসেছে"
   },
@@ -346,16 +346,16 @@
   "Problem": "সমস্যা",
   "This goes to the BeanPool project team, not to your community. Don't include personal details.": "এটি BeanPool প্রকল্প দলের কাছে যাবে, আপনার কমিউনিটির কাছে নয়। ব্যক্তিগত তথ্য অন্তর্ভুক্ত করবেন না।",
   "Thank you — your suggestion has reached the BeanPool project team.": "ধন্যবাদ — আপনার পরামর্শ BeanPool প্রকল্প দলের কাছে পৌঁছেছে।",
-  "Please write at least {n} characters.|Please write at least {n} characters.": {
+  "Please write at least {n} character.|Please write at least {n} characters.": {
     "one": "অনুগ্রহ করে কমপক্ষে {n}টি অক্ষর লিখুন।",
     "other": "অনুগ্রহ করে কমপক্ষে {n}টি অক্ষর লিখুন।"
   },
-  "Please keep it under {n} characters ({count} now).|Please keep it under {n} characters ({count} now).": {
+  "Please keep it under {n} character ({count} now).|Please keep it under {n} characters ({count} now).": {
     "one": "অনুগ্রহ করে এটি {n}টি অক্ষরের মধ্যে রাখুন (এখন {count})।",
     "other": "অনুগ্রহ করে এটি {n}টি অক্ষরের মধ্যে রাখুন (এখন {count})।"
   },
   "Couldn't reach the BeanPool project just now. Your text is still here — please try again later.": "এইমাত্র BeanPool প্রকল্পের সাথে যোগাযোগ করা যায়নি। আপনার লেখাটি এখনও এখানে রয়েছে — অনুগ্রহ করে পরে আবার চেষ্টা করুন।",
-  "Please keep the community name under {n} characters.|Please keep the community name under {n} characters.": {
+  "Please keep the community name under {n} character.|Please keep the community name under {n} characters.": {
     "one": "অনুগ্রহ করে কমিউনিটির নাম {n}টি অক্ষরের মধ্যে রাখুন।",
     "other": "অনুগ্রহ করে কমিউনিটির নাম {n}টি অক্ষরের মধ্যে রাখুন।"
   },
@@ -369,27 +369,27 @@
   "Member\u0004group role": "সদস্য",
   "Observer\u0004group role": "পর্যবেক্ষক",
   "Make one of the observers a member first, then hand the lead to them.": "প্রথমে পর্যবেক্ষকদের একজনকে সদস্য করুন, তারপর তাঁর হাতে নেতৃত্ব তুলে দিন।",
-  "{name} receives {n} Beans. The 1.5% trade fee ({fee} Beans) goes to the Commons.|{name} receives {n} Beans. The 1.5% trade fee ({fee} Beans) goes to the Commons.": {
+  "{name} receives {n} Bean. The 1.5% trade fee ({fee} Beans) goes to the Commons.|{name} receives {n} Beans. The 1.5% trade fee ({fee} Beans) goes to the Commons.": {
     "one": "{name} {n} শিম পাবেন। ১.৫% ট্রেড ফি ({fee} শিম) কমনসে যাবে।",
     "other": "{name} {n} শিম পাবেন। ১.৫% ট্রেড ফি ({fee} শিম) কমনসে যাবে।"
   },
   "Enter an amount in Beans, like 40 or 12.50.": "শিমে একটি পরিমাণ লিখুন, যেমন 40 বা 12.50।",
   "The amount must be more than 0 Beans.": "পরিমাণটি 0 শিমের বেশি হতে হবে।",
-  "The enterprise holds {n} Beans, so it can't pay more than that.|The enterprise holds {n} Beans, so it can't pay more than that.": {
+  "The enterprise holds {n} Bean, so it can't pay more than that.|The enterprise holds {n} Beans, so it can't pay more than that.": {
     "one": "উদ্যোগটিতে {n} শিম রয়েছে, তাই এটি এর চেয়ে বেশি দিতে পারবে না।",
     "other": "উদ্যোগটিতে {n} শিম রয়েছে, তাই এটি এর চেয়ে বেশি দিতে পারবে না।"
   },
-  "Paying a keeper is a wage, and a wage comes only out of what the enterprise has earned above its costs (its earned surplus): {n} Beans now.|Paying a keeper is a wage, and a wage comes only out of what the enterprise has earned above its costs (its earned surplus): {n} Beans now.": {
+  "Paying a keeper is a wage, and a wage comes only out of what the enterprise has earned above its costs (its earned surplus): {n} Bean now.|Paying a keeper is a wage, and a wage comes only out of what the enterprise has earned above its costs (its earned surplus): {n} Beans now.": {
     "one": "কিপারকে অর্থ প্রদান একটি মজুরি, এবং মজুরি কেবল উদ্যোগটি তার খরচের অতিরিক্ত যা আয় করেছে (এর অর্জিত উদ্বৃত্ত) তা থেকেই আসে: এখন {n} শিম।",
     "other": "কিপারকে অর্থ প্রদান একটি মজুরি, এবং মজুরি কেবল উদ্যোগটি তার খরচের অতিরিক্ত যা আয় করেছে (এর অর্জিত উদ্বৃত্ত) তা থেকেই আসে: এখন {n} শিম।"
   },
   "Paying a keeper is a wage: only out of what the project has earned.": "কিপারকে অর্থ প্রদান একটি মজুরি: কেবল প্রকল্পটি যা আয় করেছে তা থেকে।",
   "Paying a keeper is a wage: only out of what the enterprise has earned.": "কিপারকে অর্থ প্রদান একটি মজুরি: কেবল উদ্যোগটি যা আয় করেছে তা থেকে।",
-  "Paying a keeper is a wage: only out of what the project has earned above its costs, {n} Beans now.|Paying a keeper is a wage: only out of what the project has earned above its costs, {n} Beans now.": {
+  "Paying a keeper is a wage: only out of what the project has earned above its costs, {n} Bean now.|Paying a keeper is a wage: only out of what the project has earned above its costs, {n} Beans now.": {
     "one": "কিপারকে অর্থ প্রদান একটি মজুরি: কেবল প্রকল্পটি তার খরচের অতিরিক্ত যা আয় করেছে তা থেকে, এখন {n} শিম।",
     "other": "কিপারকে অর্থ প্রদান একটি মজুরি: কেবল প্রকল্পটি তার খরচের অতিরিক্ত যা আয় করেছে তা থেকে, এখন {n} শিম।"
   },
-  "Paying a keeper is a wage: only out of what the enterprise has earned above its costs, {n} Beans now.|Paying a keeper is a wage: only out of what the enterprise has earned above its costs, {n} Beans now.": {
+  "Paying a keeper is a wage: only out of what the enterprise has earned above its costs, {n} Bean now.|Paying a keeper is a wage: only out of what the enterprise has earned above its costs, {n} Beans now.": {
     "one": "কিপারকে অর্থ প্রদান একটি মজুরি: কেবল উদ্যোগটি তার খরচের অতিরিক্ত যা আয় করেছে তা থেকে, এখন {n} শিম।",
     "other": "কিপারকে অর্থ প্রদান একটি মজুরি: কেবল উদ্যোগটি তার খরচের অতিরিক্ত যা আয় করেছে তা থেকে, এখন {n} শিম।"
   },
@@ -401,7 +401,7 @@
   "You're not in this group now. These are the votes you were part of.": "আপনি এখন এই গ্রুপে নেই। এগুলি সেই ভোট যেগুলির অংশ আপনি ছিলেন।",
   "someone in the group": "গ্রুপের কেউ একজন",
   "someone": "কেউ একজন",
-  "Pay {n} Beans to {name}|Pay {n} Beans to {name}": {
+  "Pay {n} Bean to {name}|Pay {n} Beans to {name}": {
     "one": "{name}-কে {n} শিম প্রদান করুন",
     "other": "{name}-কে {n} শিম প্রদান করুন"
   },
@@ -895,10 +895,6 @@
   "The line of {pct}% applies from {date}.": "{pct}% সীমা {date} থেকে প্রযোজ্য।",
   "The line of {days} applies from {date}.": "{days}-এর সীমা {date} থেকে প্রযোজ্য।",
   "The rule starts on {date}. Until then, only members confirmed since the notice began are listed.": "নিয়মটি {date} থেকে শুরু হবে। ততদিন তালিকায় শুধু সেই সদস্যরা থাকবেন যাঁরা নোটিস শুরুর পর নিশ্চিত হয়েছেন।",
-  "{n} days|{n} days": {
-    "one": "{n} দিন",
-    "other": "{n} দিন"
-  },
   "Calendar": "ক্যালেন্ডার",
   "Nothing on {date}": "{date}-এ কিছু নেই",
   "Nothing on in {month}.": "{month}-এ কিছু নেই।",
@@ -1916,25 +1912,21 @@
   "{from} to {to} weeks": "{from} থেকে {to} সপ্তাহ",
   "{from} · {door}": "{from} · {door}",
   "{from} – {to}": "{from} – {to}",
-  "{n} Beans a day|{n} Beans a day": {
+  "{n} Bean a day|{n} Beans a day": {
     "one": "দিনে {n}টি শিম",
     "other": "দিনে {n}টি শিম"
   },
-  "{n} Beans a month|{n} Beans a month": {
+  "{n} Bean a month|{n} Beans a month": {
     "one": "মাসে {n}টি শিম",
     "other": "মাসে {n}টি শিম"
   },
-  "{n} Beans a week|{n} Beans a week": {
+  "{n} Bean a week|{n} Beans a week": {
     "one": "সপ্তাহে {n}টি শিম",
     "other": "সপ্তাহে {n}টি শিম"
   },
-  "{n} Beans an hour|{n} Beans an hour": {
+  "{n} Bean an hour|{n} Beans an hour": {
     "one": "ঘণ্টায় {n}টি শিম",
     "other": "ঘণ্টায় {n}টি শিম"
-  },
-  "{n} Beans|{n} Beans": {
-    "one": "{n}টি শিম",
-    "other": "{n}টি শিম"
   },
   "{n} Bean|{n} Beans": {
     "one": "{n}টি শিম",
@@ -2395,7 +2387,7 @@
     "one": "শিমের একটি উপহার গত {n} দিনে এই দেনার {gift} পরিশোধ করেছে।",
     "other": "শিমের একটি উপহার গত {n} দিনে এই দেনার {gift} পরিশোধ করেছে।"
   },
-  "{n} Beans each|{n} Beans each": {
+  "{n} Bean each|{n} Beans each": {
     "one": "প্রতিটি {n}টি শিম",
     "other": "প্রতিটি {n}টি শিম"
   },
@@ -2425,13 +2417,13 @@
     "one": "{n} বাকি",
     "other": "{n} বাকি"
   },
-  "or all {count} for {n} Beans|or all {count} for {n} Beans": {
+  "or all {count} for {n} Bean|or all {count} for {n} Beans": {
     "one": "বা সব {count}টি মিলিয়ে {n}টি শিম",
     "other": "বা সব {count}টি মিলিয়ে {n}টি শিম"
   },
   "How many would you like?": "আপনি কয়টি নিতে চান?",
   "Choose how many": "কয়টি নেবেন তা বেছে নিন",
-  "All {count} for {n} Beans|All {count} for {n} Beans": {
+  "All {count} for {n} Bean|All {count} for {n} Beans": {
     "one": "সব {count}টি মিলিয়ে {n}টি শিম",
     "other": "সব {count}টি মিলিয়ে {n}টি শিম"
   },
@@ -2439,11 +2431,11 @@
     "one": "একটা একটা করে নেওয়ার চেয়ে {n} কম",
     "other": "একটা একটা করে নেওয়ার চেয়ে {n} কম"
   },
-  "{count} × {price} = {n} Beans|{count} × {price} = {n} Beans": {
+  "{count} × {price} = {n} Bean|{count} × {price} = {n} Beans": {
     "one": "{count} × {price} = {n}টি শিম",
     "other": "{count} × {price} = {n}টি শিম"
   },
-  "{n} Beans go into trust now. {name} receives {net} when you release them (1.5% goes to the community).|{n} Beans go into trust now. {name} receives {net} when you release them (1.5% goes to the community).": {
+  "{n} Bean goes into trust now. {name} receives {net} when you release it (1.5% goes to the community).|{n} Beans go into trust now. {name} receives {net} when you release them (1.5% goes to the community).": {
     "one": "{n}টি শিম এখন আস্থায় রাখা হবে। আপনি ছেড়ে দিলে {name} পাবেন {net} (1.5% কমিউনিটিতে যায়)।",
     "other": "{n}টি শিম এখন আস্থায় রাখা হবে। আপনি ছেড়ে দিলে {name} পাবেন {net} (1.5% কমিউনিটিতে যায়)।"
   },
@@ -2456,11 +2448,11 @@
   "The price changed while you were looking. Check it and try again.": "আপনি দেখার সময় দাম বদলে গেছে। দেখে নিয়ে আবার চেষ্টা করুন।",
   "Choose a whole number, 1 or more.": "1 বা তার বেশি একটি পূর্ণসংখ্যা বেছে নিন।",
   "This is taken up in one step: tap Accept Offer and choose how many.": "এটি এক ধাপে নেওয়া হয়: প্রস্তাব গ্রহণ করুন ট্যাপ করে কয়টি নেবেন তা বেছে নিন।",
-  "✅ You took up {count} on {date} · {n} Beans held in trust|✅ You took up {count} on {date} · {n} Beans held in trust": {
+  "✅ You took up {count} on {date} · {n} Bean held in trust|✅ You took up {count} on {date} · {n} Beans held in trust": {
     "one": "✅ আপনি {date} তারিখে {count}টি নিয়েছেন · {n}টি শিম আস্থায় রাখা আছে",
     "other": "✅ আপনি {date} তারিখে {count}টি নিয়েছেন · {n}টি শিম আস্থায় রাখা আছে"
   },
-  "✅ You took up all {count} on {date} · {n} Beans held in trust|✅ You took up all {count} on {date} · {n} Beans held in trust": {
+  "✅ You took up all {count} on {date} · {n} Bean held in trust|✅ You took up all {count} on {date} · {n} Beans held in trust": {
     "one": "✅ আপনি {date} তারিখে সব {count}টি নিয়েছেন · {n}টি শিম আস্থায় রাখা আছে",
     "other": "✅ আপনি {date} তারিখে সব {count}টি নিয়েছেন · {n}টি শিম আস্থায় রাখা আছে"
   },
@@ -2468,11 +2460,11 @@
     "one": "ক্রেতাদের জন্য {n}টি রাখা",
     "other": "ক্রেতাদের জন্য {n}টি রাখা"
   },
-  "{name} · {count} for {n} Beans held · since {date}|{name} · {count} for {n} Beans held · since {date}": {
+  "{name} · {count} for {n} Bean held · since {date}|{name} · {count} for {n} Beans held · since {date}": {
     "one": "{name} · {count}টির জন্য {n}টি শিম আস্থায় · {date} থেকে",
     "other": "{name} · {count}টির জন্য {n}টি শিম আস্থায় · {date} থেকে"
   },
-  "{name} · all {count} for {n} Beans held · since {date}|{name} · all {count} for {n} Beans held · since {date}": {
+  "{name} · all {count} for {n} Bean held · since {date}|{name} · all {count} for {n} Beans held · since {date}": {
     "one": "{name} · সব {count}টির জন্য {n}টি শিম আস্থায় · {date} থেকে",
     "other": "{name} · সব {count}টির জন্য {n}টি শিম আস্থায় · {date} থেকে"
   },
@@ -2484,11 +2476,11 @@
     "one": "সব {n} × {title}",
     "other": "সব {n} × {title}"
   },
-  "{name} took {count} of \"{title}\". {n} Beans are held in trust.|{name} took {count} of \"{title}\". {n} Beans are held in trust.": {
+  "{name} took {count} of \"{title}\". {n} Bean is held in trust.|{name} took {count} of \"{title}\". {n} Beans are held in trust.": {
     "one": "{name} \"{title}\"-এর {count}টি নিয়েছেন। {n}টি শিম আস্থায় রাখা হয়েছে।",
     "other": "{name} \"{title}\"-এর {count}টি নিয়েছেন। {n}টি শিম আস্থায় রাখা হয়েছে।"
   },
-  "{name} took all {count} of \"{title}\". {n} Beans are held in trust.|{name} took all {count} of \"{title}\". {n} Beans are held in trust.": {
+  "{name} took all {count} of \"{title}\". {n} Bean is held in trust.|{name} took all {count} of \"{title}\". {n} Beans are held in trust.": {
     "one": "{name} \"{title}\"-এর সব {count}টি নিয়েছেন। {n}টি শিম আস্থায় রাখা হয়েছে।",
     "other": "{name} \"{title}\"-এর সব {count}টি নিয়েছেন। {n}টি শিম আস্থায় রাখা হয়েছে।"
   },
@@ -2501,19 +2493,19 @@
   "HOW MANY DO YOU HAVE?": "আপনার কয়টি আছে?",
   "OR ALL OF THEM FOR (OPTIONAL)": "অথবা সবগুলোর দাম (ঐচ্ছিক)",
   "Leave this empty to sell them one by one only.": "শুধু একটা একটা করে বিক্রি করতে চাইলে এটি খালি রাখুন।",
-  "All {count} for {n} Beans. One by one they come to {total}.|All {count} for {n} Beans. One by one they come to {total}.": {
+  "All {count} for {n} Bean. One by one they come to {total}.|All {count} for {n} Beans. One by one they come to {total}.": {
     "one": "সব {count}টি {n}টি শিমে। একটা একটা করে মোট হয় {total}।",
     "other": "সব {count}টি {n}টি শিমে। একটা একটা করে মোট হয় {total}।"
   },
-  "One by one, {count} come to {n} Beans. A price for all of them can't be more than that.|One by one, {count} come to {n} Beans. A price for all of them can't be more than that.": {
+  "One by one, {count} come to {n} Bean. A price for all of them can't be more than that.|One by one, {count} come to {n} Beans. A price for all of them can't be more than that.": {
     "one": "একটা একটা করে {count}টির দাম {n}টি শিম। সবগুলোর দাম এর চেয়ে বেশি হতে পারবে না।",
     "other": "একটা একটা করে {count}টির দাম {n}টি শিম। সবগুলোর দাম এর চেয়ে বেশি হতে পারবে না।"
   },
-  "1.5% goes to the community. You receive {n} Beans for each one.|1.5% goes to the community. You receive {n} Beans for each one.": {
+  "1.5% goes to the community. You receive {n} Bean for each one.|1.5% goes to the community. You receive {n} Beans for each one.": {
     "one": "1.5% কমিউনিটিতে যায়। প্রতিটির জন্য আপনি পাবেন {n}টি শিম।",
     "other": "1.5% কমিউনিটিতে যায়। প্রতিটির জন্য আপনি পাবেন {n}টি শিম।"
   },
-  "1.5% goes to the community. You receive {n} Beans for each one, or {all} Beans for all of them.|1.5% goes to the community. You receive {n} Beans for each one, or {all} Beans for all of them.": {
+  "1.5% goes to the community. You receive {n} Bean for each one, or {all} Beans for all of them.|1.5% goes to the community. You receive {n} Beans for each one, or {all} Beans for all of them.": {
     "one": "1.5% কমিউনিটিতে যায়। প্রতিটির জন্য আপনি পাবেন {n}টি শিম, বা সবগুলোর জন্য {all}টি শিম।",
     "other": "1.5% কমিউনিটিতে যায়। প্রতিটির জন্য আপনি পাবেন {n}টি শিম, বা সবগুলোর জন্য {all}টি শিম।"
   },

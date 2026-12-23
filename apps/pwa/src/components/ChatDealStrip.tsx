@@ -43,7 +43,7 @@ const buttonBase = {
 function metaWords(tx: MarketplaceTransaction, me: string, peerName: string | null, showsBeans: boolean): string {
     // A request holds nothing yet: never "held in trust", whatever Beans it names.
     if (tx.status !== 'requested' && showsBeans && tx.amount_c > 0) {
-        const amount = tn(tx.amount_c / 100, '{n} Beans', '{n} Beans', { n: formatHundredths(tx.amount_c) });
+        const amount = tn(tx.amount_c / 100, '{n} Bean', '{n} Beans', { n: formatHundredths(tx.amount_c) });
         return tx.status === 'completed' ? t('{amount} · completed', { amount }) : t('{amount} · held in trust', { amount });
     }
     // Nothing to count: whose step it is, in core's words for a deal.

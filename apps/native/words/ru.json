@@ -939,7 +939,7 @@
   "/ Dy\u0004price per day": "/ дн",
   "/ Wk\u0004price per week": "/ нед",
   "/ Mo\u0004price per month": "/ мес",
-  "({average}) • {n} Reviews|({average}) • {n} Reviews": {
+  "({average}) • {n} Review|({average}) • {n} Reviews": {
     "one": "({average}) • {n} отзыв",
     "few": "({average}) • {n} отзыва",
     "many": "({average}) • {n} отзывов",
@@ -1057,13 +1057,13 @@
   "⏳ Pending Confirmation": "⏳ Ожидает подтверждения",
   "🤝 Accept Offer": "🤝 Принять Предложение",
   "✋ Fulfillment Requests ({n})": "✋ Запросы на выполнение ({n})",
-  "★ {average} ({n} reviews)|★ {average} ({n} reviews)": {
+  "★ {average} ({n} review)|★ {average} ({n} reviews)": {
     "one": "★ {average} ({n} отзыв)",
     "few": "★ {average} ({n} отзыва)",
     "many": "★ {average} ({n} отзывов)",
     "other": "★ {average} ({n} отзыва)"
   },
-  "{n} hours estimated|{n} hours estimated": {
+  "{n} hour estimated|{n} hours estimated": {
     "one": "оценка: {n} час",
     "few": "оценка: {n} часа",
     "many": "оценка: {n} часов",
@@ -1136,7 +1136,7 @@
   "Recent Activity": "Недавняя активность",
   "Member": "Участник",
   "{actor} joined the community": "{actor} присоединился к сообществу",
-  "{actor} traded with {target} for {n} Beans|{actor} traded with {target} for {n} Beans": {
+  "{actor} traded with {target} for {n} Bean|{actor} traded with {target} for {n} Beans": {
     "one": "{actor} обменялся с {target} на {n} боб",
     "few": "{actor} обменялся с {target} на {n} боба",
     "many": "{actor} обменялся с {target} на {n} бобов",
@@ -1253,7 +1253,7 @@
     "other": "📊 Всего отдано {n} голоса"
   },
   "Hide voters list": "Скрыть список проголосовавших",
-  "View voters list, {n} votes|View voters list, {n} votes": {
+  "View voters list, {n} vote|View voters list, {n} votes": {
     "one": "Список проголосовавших, {n} голос",
     "few": "Список проголосовавших, {n} голоса",
     "many": "Список проголосовавших, {n} голосов",
@@ -1298,12 +1298,6 @@
   "Edit Your Review": "Изменить ваш отзыв",
   "Deal Complete!": "Сделка завершена!",
   "How was your experience with {name}?": "Как всё прошло с {name}?",
-  "Rate {n} stars|Rate {n} stars": {
-    "one": "Оценить на {n} звезду",
-    "few": "Оценить на {n} звезды",
-    "many": "Оценить на {n} звёзд",
-    "other": "Оценить на {n} звезды"
-  },
   "Review comment": "Текст отзыва",
   "Write a short review (optional)...": "Напишите короткий отзыв (необязательно)...",
   "Skip for now": "Пропустить",
@@ -1466,7 +1460,7 @@
   "Remove {name} from your friends?": "Удалить {name} из друзей?",
   "Search callsign or public key": "Поиск по позывному или публичному ключу",
   "🔍 Search callsign or public key...": "🔍 Поиск по позывному или публичному ключу...",
-  "{n} members on this node. Tap {add} to follow as a friend.|{n} members on this node. Tap {add} to follow as a friend.": {
+  "{n} member on this node. Tap {add} to follow as a friend.|{n} members on this node. Tap {add} to follow as a friend.": {
     "one": "{n} участник на этом сервере. Нажмите {add}, чтобы добавить в друзья.",
     "few": "{n} участника на этом сервере. Нажмите {add}, чтобы добавить в друзья.",
     "many": "{n} участников на этом сервере. Нажмите {add}, чтобы добавить в друзья.",
@@ -1535,7 +1529,7 @@
   "Send Photo": "Отправить фото",
   "Permission needed": "Требуется разрешение",
   "Camera access is required.": "Требуется доступ к камере.",
-  "Release {n} Beans to the provider? This action cannot be undone.|Release {n} Beans to the provider? This action cannot be undone.": {
+  "Release {n} Bean to the provider? This action cannot be undone.|Release {n} Beans to the provider? This action cannot be undone.": {
     "one": "Передать {n} боб исполнителю? Это действие нельзя отменить.",
     "few": "Передать {n} боба исполнителю? Это действие нельзя отменить.",
     "many": "Передать {n} бобов исполнителю? Это действие нельзя отменить.",
@@ -1547,7 +1541,7 @@
   "Could not release the Beans.": "Не удалось перевести бобы.",
   "Keep": "Оставить",
   "Deal": "Сделка",
-  "Release {n} Beans to the provider? This action is final.|Release {n} Beans to the provider? This action is final.": {
+  "Release {n} Bean to the provider? This action is final.|Release {n} Beans to the provider? This action is final.": {
     "one": "Передать {n} боб исполнителю? Это действие окончательное.",
     "few": "Передать {n} боба исполнителю? Это действие окончательное.",
     "many": "Передать {n} бобов исполнителю? Это действие окончательное.",
@@ -1575,17 +1569,11 @@
   "Leave a review for {title}": "Оставить отзыв о «{title}»",
   "Leave a review for deal": "Оставить отзыв о сделке",
   "⭐ Review": "⭐ Отзыв",
-  "{n} Beans / hr|{n} Beans / hr": {
+  "{n} Bean / hr|{n} Beans / hr": {
     "one": "{n} боб/ч",
     "few": "{n} боба/ч",
     "many": "{n} бобов/ч",
     "other": "{n} боба/ч"
-  },
-  "{n} Beans|{n} Beans": {
-    "one": "{n} боб",
-    "few": "{n} боба",
-    "many": "{n} бобов",
-    "other": "{n} боба"
   },
   "⚠️ Action needed: release the Beans": "⚠️ Нужно действие: переведите бобы",
   "Only release the Beans once the provider has done what you agreed. This can't be undone.": "Переводите бобы только после того, как исполнитель сделал то, о чём вы договорились. Это действие нельзя отменить.",
@@ -1689,13 +1677,13 @@
     "many": "Отправлено {n} приглашений. Участники появятся здесь, когда присоединятся.",
     "other": "Отправлено {n} приглашения. Участники появятся здесь, когда присоединятся."
   },
-  "Securing the chat for {n} people|Securing the chat for {n} people": {
+  "Securing the chat for {n} person|Securing the chat for {n} people": {
     "one": "Защита чата для {n} человека",
     "few": "Защита чата для {n} человек",
     "many": "Защита чата для {n} человек",
     "other": "Защита чата для {n} человек"
   },
-  "Securing the chat for {n} people… {done} of {n}|Securing the chat for {n} people… {done} of {n}": {
+  "Securing the chat for {n} person… {done} of {n}|Securing the chat for {n} people… {done} of {n}": {
     "one": "Защита чата для {n} человека… {done} из {n}",
     "few": "Защита чата для {n} человек… {done} из {n}",
     "many": "Защита чата для {n} человек… {done} из {n}",
@@ -1736,7 +1724,7 @@
   "Couldn't reach your community. Check your connection and try again.": "Не удалось связаться с вашим сообществом. Проверьте подключение и повторите попытку.",
   "Asked today": "Запрос сегодня",
   "Asked yesterday": "Запрос вчера",
-  "Asked {n} days ago|Asked {n} days ago": {
+  "Asked {n} day ago|Asked {n} days ago": {
     "one": "Запрос отправлен {n} день назад",
     "few": "Запрос отправлен {n} дня назад",
     "many": "Запрос отправлен {n} дней назад",
@@ -1859,19 +1847,19 @@
   "This phone knew this name on another key, and the new key hasn't confirmed it was theirs.": "Этот телефон знал это имя с другим ключом, а новый ключ не подтвердил принадлежность тому же человеку.",
   "From your community's admins: {text}": "От администрации вашего сообщества: {text}",
   "Notice: {text}": "Уведомление: {text}",
-  "{n} Beans held in trust.|{n} Beans held in trust.": {
+  "{n} Bean held in trust.|{n} Beans held in trust.": {
     "one": "{n} боб удерживается на доверительном счёте.",
     "few": "{n} боба удерживаются на доверительном счёте.",
     "many": "{n} бобов удерживается на доверительном счёте.",
     "other": "{n} боба удерживается на доверительном счёте."
   },
-  "Payment of {n} Beans released to you.|Payment of {n} Beans released to you.": {
+  "Payment of {n} Bean released to you.|Payment of {n} Beans released to you.": {
     "one": "Оплата в {n} боб переведена вам.",
     "few": "Оплата в {n} боба переведена вам.",
     "many": "Оплата в {n} бобов переведена вам.",
     "other": "Оплата в {n} боба переведена вам."
   },
-  "Payment of {n} Beans released to the provider.|Payment of {n} Beans released to the provider.": {
+  "Payment of {n} Bean released to the provider.|Payment of {n} Beans released to the provider.": {
     "one": "Оплата в {n} боб переведена исполнителю.",
     "few": "Оплата в {n} боба переведена исполнителю.",
     "many": "Оплата в {n} бобов переведена исполнителю.",
@@ -2483,7 +2471,7 @@
   "2 hours before": "за 2 часа до",
   "1 hour before": "за 1 час до",
   "30 minutes before": "за 30 минут до",
-  "{n} minutes before|{n} minutes before": {
+  "{n} minute before|{n} minutes before": {
     "one": "за {n} минуту до",
     "few": "за {n} минуты до",
     "many": "за {n} минут до",
@@ -2694,7 +2682,7 @@
   "Share a post to Pulse →": "Поделиться записью в Пульсе →",
   "Confirm authentication to link a sign-in to your account.": "Подтвердите вход, чтобы привязать учётную запись к аккаунту.",
   "Sign-in failed. Try again.": "Вход не удался. Попробуйте снова.",
-  "Please choose a name of at least {n} characters.|Please choose a name of at least {n} characters.": {
+  "Please choose a name of at least {n} character.|Please choose a name of at least {n} characters.": {
     "one": "Пожалуйста, выберите имя длиной не менее {n} символа.",
     "few": "Пожалуйста, выберите имя длиной не менее {n} символов.",
     "many": "Пожалуйста, выберите имя длиной не менее {n} символов.",
@@ -2843,7 +2831,7 @@
     "many": "{n} голосов",
     "other": "{n} голосов"
   },
-  "{n} credits|{n} credits": {
+  "{n} credit|{n} credits": {
     "one": "{n} кредит",
     "few": "{n} кредита",
     "many": "{n} кредитов",
@@ -2898,12 +2886,6 @@
     "many": "осталось {n} ч",
     "other": "осталось {n} ч"
   },
-  "{n} days left|{n} days left": {
-    "one": "остался {n} день",
-    "few": "осталось {n} дня",
-    "many": "осталось {n} дней",
-    "other": "осталось {n} дней"
-  },
   "Touches: {what}": "Касается: {what}",
   "Not Logged In": "Вход не выполнен",
   "You must be connected with an active account to vote.": "Чтобы голосовать, необходимо подключиться с активным аккаунтом.",
@@ -2933,13 +2915,13 @@
   "ℹ️ You have an open decision. Wait for it to conclude before opening another.": "ℹ️ У вас уже есть открытое решение. Дождитесь его завершения, прежде чем открывать новое.",
   "No open decisions right now": "Сейчас нет открытых решений",
   "Community decisions appear here when members propose binding actions.": "Здесь появляются решения, когда участники предлагают обязательные действия.",
-  "Balances are private: only the members who can vote in this see {name}'s balance and any debt. The Commons pool holds {n} beans.|Balances are private: only the members who can vote in this see {name}'s balance and any debt. The Commons pool holds {n} beans.": {
+  "Balances are private: only the members who can vote in this see {name}'s balance and any debt. The Commons pool holds {n} bean.|Balances are private: only the members who can vote in this see {name}'s balance and any debt. The Commons pool holds {n} beans.": {
     "one": "Балансы скрыты: только голосующие участники видят баланс и долг {name}. В Фонде общих проектов сейчас {n} боб.",
     "few": "Балансы скрыты: только голосующие участники видят баланс и долг {name}. В Фонде общих проектов сейчас {n} боба.",
     "many": "Балансы скрыты: только голосующие участники видят баланс и долг {name}. В Фонде общих проектов сейчас {n} бобов.",
     "other": "Балансы скрыты: только голосующие участники видят баланс и долг {name}. В Фонде общих проектов сейчас {n} бобов."
   },
-  "{name}'s balance is −{n} beans. Removing them charges that {n} to the Commons pool, which currently holds {pool}.|{name}'s balance is −{n} beans. Removing them charges that {n} to the Commons pool, which currently holds {pool}.": {
+  "{name}'s balance is −{n} bean. Removing them charges that {n} to the Commons pool, which currently holds {pool}.|{name}'s balance is −{n} beans. Removing them charges that {n} to the Commons pool, which currently holds {pool}.": {
     "one": "Баланс {name} составляет −{n} боб. При исключении этот {n} списывается из Фонда общих проектов, где сейчас {pool}.",
     "few": "Баланс {name} составляет −{n} боба. При исключении эти {n} списываются из Фонда общих проектов, где сейчас {pool}.",
     "many": "Баланс {name} составляет −{n} бобов. При исключении эти {n} списываются из Фонда общих проектов, где сейчас {pool}.",
@@ -2958,7 +2940,7 @@
   "Tally: Yes {yes} ({pct}%) · No {no}": "Итог: Да {yes} ({pct}%) · Нет {no}",
   "Needs {pct}%": "Нужно {pct}%",
   "Support progress": "Прогресс поддержки",
-  "Votes: {count} (Cost: {n} credits)|Votes: {count} (Cost: {n} credits)": {
+  "Votes: {count} (Cost: {n} credit)|Votes: {count} (Cost: {n} credits)": {
     "one": "Голосов: {count} (стоимость: {n} кредит)",
     "few": "Голосов: {count} (стоимость: {n} кредита)",
     "many": "Голосов: {count} (стоимость: {n} кредитов)",
@@ -3022,19 +3004,19 @@
   "Option {n}": "Вариант {n}",
   "Remove Option {n}": "Удалить вариант {n}",
   "DURATION": "ПРОДОЛЖИТЕЛЬНОСТЬ",
-  "{n} Days duration, selected|{n} Days duration, selected": {
+  "{n} Day duration, selected|{n} Days duration, selected": {
     "one": "Длительность: {n} день, выбрано",
     "few": "Длительность: {n} дня, выбрано",
     "many": "Длительность: {n} дней, выбрано",
     "other": "Длительность: {n} дней, выбрано"
   },
-  "{n} Days duration|{n} Days duration": {
+  "{n} Day duration|{n} Days duration": {
     "one": "Длительность: {n} день",
     "few": "Длительность: {n} дня",
     "many": "Длительность: {n} дней",
     "other": "Длительность: {n} дней"
   },
-  "{n} Days|{n} Days": {
+  "{n} Day|{n} Days": {
     "one": "{n} день",
     "few": "{n} дня",
     "many": "{n} дней",
@@ -3332,7 +3314,7 @@
   "Your credit line is frozen": "Ваша кредитная линия заморожена",
   "Your community's admins have frozen your credit line, so for now you can't spend into debit. You can still sell and receive Beans, and spend what you hold above zero. To ask why, or to have it opened again, ask one of the admins.": "Администраторы вашего сообщества заморозили вашу кредитную линию, поэтому сейчас вы не можете тратить в минус. Вы по-прежнему можете продавать и получать бобы, а также тратить то, что находится выше нуля. Чтобы узнать причину или открыть линию снова, обратитесь к одному из администраторов.",
   "Your community's admins have frozen the part of your credit line that comes from being a confirmed member; the rest works as before. To ask why, ask one of the admins.": "Администраторы вашего сообщества заморозили часть кредитной линии, полученную за подтверждённое членство; остальная часть работает как прежде. Чтобы узнать причину, обратитесь к администратору.",
-  "You are {n} Beans in debit. Selling or receiving Beans brings you back up, and once you are above zero you can spend what you hold.|You are {n} Beans in debit. Selling or receiving Beans brings you back up, and once you are above zero you can spend what you hold.": {
+  "You are {n} Bean in debit. Selling or receiving Beans brings you back up, and once you are above zero you can spend what you hold.|You are {n} Beans in debit. Selling or receiving Beans brings you back up, and once you are above zero you can spend what you hold.": {
     "one": "У вас отрицательный баланс на {n} боб. Продажа товаров или получение бобов вернут вас в плюс, и как только баланс превысит ноль, вы сможете тратить свои средства.",
     "few": "У вас отрицательный баланс на {n} боба. Продажа товаров или получение бобов вернут вас в плюс, и как только баланс превысит ноль, вы сможете тратить свои средства.",
     "many": "У вас отрицательный баланс на {n} бобов. Продажа товаров или получение бобов вернут вас в плюс, и как только баланс превысит ноль, вы сможете тратить свои средства.",
@@ -3644,13 +3626,13 @@
   "Invalid Backing": "Неверная сумма поддержки",
   "Please enter 0 or a positive number of standing beans.": "Введите 0 или положительное количество бобов рейтинга.",
   "Exceeds Available Standing": "Превышает доступный рейтинг",
-  "You have {n} Beans of standing available to back this project.|You have {n} Beans of standing available to back this project.": {
+  "You have {n} Bean of standing available to back this project.|You have {n} Beans of standing available to back this project.": {
     "one": "У вас есть {n} боб торгового рейтинга для поддержки этого проекта.",
     "few": "У вас есть {n} боба торгового рейтинга для поддержки этого проекта.",
     "many": "У вас есть {n} бобов торгового рейтинга для поддержки этого проекта.",
     "other": "У вас есть {n} боба торгового рейтинга для поддержки этого проекта."
   },
-  "You have {n} Beans of standing available to back this enterprise.|You have {n} Beans of standing available to back this enterprise.": {
+  "You have {n} Bean of standing available to back this enterprise.|You have {n} Beans of standing available to back this enterprise.": {
     "one": "У вас есть {n} боб торгового рейтинга для поддержки этого предприятия.",
     "few": "У вас есть {n} боба торгового рейтинга для поддержки этого предприятия.",
     "many": "У вас есть {n} бобов торгового рейтинга для поддержки этого предприятия.",
@@ -3681,7 +3663,7 @@
   "Leader role has been transferred.": "Роль лидера передана.",
   "Lead keeper role has been transferred.": "Роль старшего хранителя передана.",
   "Succession Proposed 🌱": "Преемственность предложена 🌱",
-  "Proposal submitted ({count} of {n} votes recorded).|Proposal submitted ({count} of {n} votes recorded).": {
+  "Proposal submitted ({count} of {n} vote recorded).|Proposal submitted ({count} of {n} votes recorded).": {
     "one": "Предложение отправлено (зафиксировано {count} из {n} голоса).",
     "few": "Предложение отправлено (зафиксировано {count} из {n} голосов).",
     "many": "Предложение отправлено (зафиксировано {count} из {n} голосов).",
@@ -3849,7 +3831,7 @@
   "Net change": "Чистое изменение",
   "Loading ledger records…": "Загрузка записей книги учёта…",
   "No transactions recorded for this period.": "За этот период операций не зарегистрировано.",
-  "{flow}, {amount}, {what}, with {with}, {when}. Running balance {n} beans.|{flow}, {amount}, {what}, with {with}, {when}. Running balance {n} beans.": {
+  "{flow}, {amount}, {what}, with {with}, {when}. Running balance {n} bean.|{flow}, {amount}, {what}, with {with}, {when}. Running balance {n} beans.": {
     "one": "{flow}, {amount}, {what}, {with}, {when}. Текущий баланс: {n} боб.",
     "few": "{flow}, {amount}, {what}, {with}, {when}. Текущий баланс: {n} боба.",
     "many": "{flow}, {amount}, {what}, {with}, {when}. Текущий баланс: {n} бобов.",
@@ -3965,7 +3947,7 @@
   "Nobody on the roll can be chosen for this.": "В списке нет подходящих участников для этого.",
   "How many Beans?": "Сколько бобов?",
   "Amount in Beans": "Сумма в бобах",
-  "It holds {n} Beans now.|It holds {n} Beans now.": {
+  "It holds {n} Bean now.|It holds {n} Beans now.": {
     "one": "Сейчас на счёте {n} боб.",
     "few": "Сейчас на счёте {n} боба.",
     "many": "Сейчас на счёте {n} бобов.",
@@ -4111,13 +4093,13 @@
   "This enterprise is winding down. Listings are inactive and cannot be bought. Any keeper can stop this during the 7-day grace period.": "Это предприятие сворачивает деятельность. Объявления неактивны. Любой хранитель может остановить закрытие в течение 7-дневного льготного периода.",
   "The 7-day grace period has elapsed. Ready to be finalised.": "7-дневный льготный период истёк. Готово к окончательному закрытию.",
   "Paused for the season": "Приостановлено на сезон",
-  "Paused for the season. Credit held at {n} beans until {date}.|Paused for the season. Credit held at {n} beans until {date}.": {
+  "Paused for the season. Credit held at {n} bean until {date}.|Paused for the season. Credit held at {n} beans until {date}.": {
     "one": "Приостановлено на сезон. Кредитный лимит зафиксирован на уровне {n} боб до {date}.",
     "few": "Приостановлено на сезон. Кредитный лимит зафиксирован на уровне {n} боба до {date}.",
     "many": "Приостановлено на сезон. Кредитный лимит зафиксирован на уровне {n} бобов до {date}.",
     "other": "Приостановлено на сезон. Кредитный лимит зафиксирован на уровне {n} боба до {date}."
   },
-  "Paused for the season. Credit held at {n} beans.|Paused for the season. Credit held at {n} beans.": {
+  "Paused for the season. Credit held at {n} bean.|Paused for the season. Credit held at {n} beans.": {
     "one": "Приостановлено на сезон. Кредитный лимит зафиксирован на уровне {n} боб.",
     "few": "Приостановлено на сезон. Кредитный лимит зафиксирован на уровне {n} боба.",
     "many": "Приостановлено на сезон. Кредитный лимит зафиксирован на уровне {n} бобов.",
@@ -4140,13 +4122,13 @@
   "Cannot wind up an enterprise in deficit ({amount} 🫘). Debt must be resolved or written off first.": "Невозможно закрыть предприятие с дефицитом ({amount} 🫘). Сначала необходимо погасить или списать долг.",
   "Cancelling wind-up restores {name} to active status immediately. Collaborators remain appointed and listings can resume.": "Отмена закрытия немедленно возвращает {name} активный статус. Сотрудники сохраняют полномочия, а объявления возобновляются.",
   "Cancelling wind-up restores {name} to active status immediately. Keepers remain appointed and listings can resume.": "Отмена закрытия немедленно возвращает {name} активный статус. Хранители сохраняют полномочия, а объявления возобновляются.",
-  "The 7-day grace period has elapsed. Finalising sweeps {n} beans to the Commons, releases all collaborators, and closes {name} for good.|The 7-day grace period has elapsed. Finalising sweeps {n} beans to the Commons, releases all collaborators, and closes {name} for good.": {
+  "The 7-day grace period has elapsed. Finalising sweeps {n} bean to the Commons, releases all collaborators, and closes {name} for good.|The 7-day grace period has elapsed. Finalising sweeps {n} beans to the Commons, releases all collaborators, and closes {name} for good.": {
     "one": "7-дневный льготный период истёк. Завершение переводит {n} боб в Общие проекты, освобождает всех сотрудников и навсегда закрывает {name}.",
     "few": "7-дневный льготный период истёк. Завершение переводит {n} боба в Общие проекты, освобождает всех сотрудников и навсегда закрывает {name}.",
     "many": "7-дневный льготный период истёк. Завершение переводит {n} бобов в Общие проекты, освобождает всех сотрудников и навсегда закрывает {name}.",
     "other": "7-дневный льготный период истёк. Завершение переводит {n} боба в Общие проекты, освобождает всех сотрудников и навсегда закрывает {name}."
   },
-  "The 7-day grace period has elapsed. Finalising sweeps {n} beans to the Commons, releases all keepers, and closes {name} for good.|The 7-day grace period has elapsed. Finalising sweeps {n} beans to the Commons, releases all keepers, and closes {name} for good.": {
+  "The 7-day grace period has elapsed. Finalising sweeps {n} bean to the Commons, releases all keepers, and closes {name} for good.|The 7-day grace period has elapsed. Finalising sweeps {n} beans to the Commons, releases all keepers, and closes {name} for good.": {
     "one": "7-дневный льготный период истёк. Завершение переводит {n} боб в Общие проекты, освобождает всех хранителей и навсегда закрывает {name}.",
     "few": "7-дневный льготный период истёк. Завершение переводит {n} боба в Общие проекты, освобождает всех хранителей и навсегда закрывает {name}.",
     "many": "7-дневный льготный период истёк. Завершение переводит {n} бобов в Общие проекты, освобождает всех хранителей и навсегда закрывает {name}.",
@@ -4247,13 +4229,13 @@
   "A member": "Участник",
   "Removing {name} as a collaborator": "Исключение {name} из сотрудников",
   "Removing {name} as a keeper": "Исключение {name} из хранителей",
-  "Adding {name} as a collaborator, backing {n} beans|Adding {name} as a collaborator, backing {n} beans": {
+  "Adding {name} as a collaborator, backing {n} bean|Adding {name} as a collaborator, backing {n} beans": {
     "one": "Добавление {name} сотрудником с поддержкой в {n} боб",
     "few": "Добавление {name} сотрудником с поддержкой в {n} боба",
     "many": "Добавление {name} сотрудником с поддержкой в {n} бобов",
     "other": "Добавление {name} сотрудником с поддержкой в {n} боба"
   },
-  "Adding {name} as a keeper, backing {n} beans|Adding {name} as a keeper, backing {n} beans": {
+  "Adding {name} as a keeper, backing {n} bean|Adding {name} as a keeper, backing {n} beans": {
     "one": "Добавление {name} хранителем с поддержкой в {n} боб",
     "few": "Добавление {name} хранителем с поддержкой в {n} боба",
     "many": "Добавление {name} хранителем с поддержкой в {n} бобов",
@@ -4281,13 +4263,13 @@
   "The lead keeper approved you. You become a keeper when the other keepers' 3-day objection window ends ({time}).": "Старший хранитель одобрил вашу кандидатуру. Вы станете хранителем по истечении 3-дневного окна возражений ({time}).",
   "Their standing covers this pledge.": "Торговый рейтинг покрывает это обязательство.",
   "Their standing doesn't cover this pledge right now, so it can't be approved yet.": "Торговый рейтинг сейчас недостаточен для этого обязательства, поэтому оно пока не может быть одобрено.",
-  "{yes} yes, {no} no. Needs {need} yes of {n} collaborators.|{yes} yes, {no} no. Needs {need} yes of {n} collaborators.": {
+  "{yes} yes, {no} no. Needs {need} yes of {n} collaborator.|{yes} yes, {no} no. Needs {need} yes of {n} collaborators.": {
     "one": "{yes} за, {no} против. Нужно {need} голосов «за» от {n} сотрудника.",
     "few": "{yes} за, {no} против. Нужно {need} голосов «за» от {n} сотрудников.",
     "many": "{yes} за, {no} против. Нужно {need} голосов «за» от {n} сотрудников.",
     "other": "{yes} за, {no} против. Нужно {need} голосов «за» от {n} сотрудников."
   },
-  "{yes} yes, {no} no. Needs {need} yes of {n} keepers.|{yes} yes, {no} no. Needs {need} yes of {n} keepers.": {
+  "{yes} yes, {no} no. Needs {need} yes of {n} keeper.|{yes} yes, {no} no. Needs {need} yes of {n} keepers.": {
     "one": "{yes} за, {no} против. Нужно {need} голосов «за» от {n} хранителя.",
     "few": "{yes} за, {no} против. Нужно {need} голосов «за» от {n} хранителей.",
     "many": "{yes} за, {no} против. Нужно {need} голосов «за» от {n} хранителей.",
@@ -4305,13 +4287,13 @@
   "The candidate is no longer an active keeper.": "Кандидат больше не является активным хранителем.",
   "NEW LEADER CHOSEN AUTOMATICALLY": "НОВЫЙ ЛИДЕР ВЫБРАН АВТОМАТИЧЕСКИ",
   "NEW LEAD CHOSEN AUTOMATICALLY": "НОВЫЙ СТАРШИЙ ВЫБРАН АВТОМАТИЧЕСКИ",
-  "LEADER INACTIVE ({n} DAYS)|LEADER INACTIVE ({n} DAYS)": {
+  "LEADER INACTIVE ({n} DAY)|LEADER INACTIVE ({n} DAYS)": {
     "one": "ЛИДЕР НЕАКТИВЕН ({n} ДЕНЬ)",
     "few": "ЛИДЕР НЕАКТИВЕН ({n} ДНЯ)",
     "many": "ЛИДЕР НЕАКТИВЕН ({n} ДНЕЙ)",
     "other": "ЛИДЕР НЕАКТИВЕН ({n} ДНЯ)"
   },
-  "LEAD KEEPER INACTIVE ({n} DAYS)|LEAD KEEPER INACTIVE ({n} DAYS)": {
+  "LEAD KEEPER INACTIVE ({n} DAY)|LEAD KEEPER INACTIVE ({n} DAYS)": {
     "one": "СТАРШИЙ ХРАНИТЕЛЬ НЕАКТИВЕН ({n} ДЕНЬ)",
     "few": "СТАРШИЙ ХРАНИТЕЛЬ НЕАКТИВЕН ({n} ДНЯ)",
     "many": "СТАРШИЙ ХРАНИТЕЛЬ НЕАКТИВЕН ({n} ДНЕЙ)",
@@ -4354,7 +4336,7 @@
   "This community already has an owner": "У этого сообщества уже есть владелец",
   "Only a server with no owner yet can be claimed. Ask its owner to make you one.": "Привязать можно только сервер, у которого ещё нет владельца. Попросите его владельца назначить вас.",
   "This server has no claim code. Restart it to make one.": "На этом сервере нет кода привязки. Перезапустите его, чтобы сгенерировать код.",
-  "The server is busy. Try again in {n} seconds.|The server is busy. Try again in {n} seconds.": {
+  "The server is busy. Try again in {n} second.|The server is busy. Try again in {n} seconds.": {
     "one": "Сервер занят. Попробуйте снова через {n} секунду.",
     "few": "Сервер занят. Попробуйте снова через {n} секунды.",
     "many": "Сервер занят. Попробуйте снова через {n} секунд.",
@@ -4899,7 +4881,7 @@
   "From {address}": "С адреса {address}",
   "On the computer, type {code}": "На компьютере введите {code}",
   "Done ({time})": "Готово ({time})",
-  "Too many tries from this network. Wait {n} seconds and try again.|Too many tries from this network. Wait {n} seconds and try again.": {
+  "Too many tries from this network. Wait {n} second and try again.|Too many tries from this network. Wait {n} seconds and try again.": {
     "one": "Слишком много попыток из этой сети. Подождите {n} секунду и попробуйте снова.",
     "few": "Слишком много попыток из этой сети. Подождите {n} секунды и попробуйте снова.",
     "many": "Слишком много попыток из этой сети. Подождите {n} секунд и попробуйте снова.",
@@ -5409,8 +5391,6 @@
   "Hey there! Take the 60-second working style quiz on your profile so we can see how we work best together! ⚡": "Привет! Пройди минутный опрос о стиле работы в профиле, чтобы понять, как нам лучше сотрудничать! ⚡",
   "💬 Nudge {name} in Chat": "💬 Напомнить {name} в чате",
   "💬 Nudge Member in Chat": "💬 Напомнить участнику в чате",
-  "Trades": "Сделки",
-  "Partners": "Партнёры",
   "Completion": "Завершение",
   "👥 {n} connection in common|👥 {n} connections in common": {
     "one": "👥 {n} общий контакт",
@@ -5493,7 +5473,7 @@
   "Show {place} on a map": "Показать {place} на карте",
   "Show on map": "Показать на карте",
   "NOTE FOR PEOPLE WHO ARE GOING": "ЗАМЕТКА ДЛЯ УЧАСТНИКОВ",
-  "Who's going, {n} replies|Who's going, {n} replies": {
+  "Who's going, {n} reply|Who's going, {n} replies": {
     "one": "Кто идёт, {n} ответ",
     "few": "Кто идёт, {n} ответа",
     "many": "Кто идёт, {n} ответов",
@@ -5512,7 +5492,7 @@
   "2 hours": "2 часа",
   "1 hour": "1 час",
   "30 minutes": "30 минут",
-  "{n} minutes|{n} minutes": {
+  "{n} minute|{n} minutes": {
     "one": "{n} минута",
     "few": "{n} минуты",
     "many": "{n} минут",
@@ -5673,7 +5653,7 @@
   "Offer →": "Предложить →",
   "Report price estimate for {name}": "Сообщить об ошибке оценки цены для {name}",
   "💡 Community Pricing Guide": "💡 Справочник цен сообщества",
-  "{n} items & services benchmarked|{n} items & services benchmarked": {
+  "{n} item or service benchmarked|{n} items & services benchmarked": {
     "one": "Ориентир по {n} товару или услуге",
     "few": "Ориентир по {n} товарам и услугам",
     "many": "Ориентир по {n} товарам и услугам",
@@ -5999,13 +5979,13 @@
   },
   "{name}, already invited": "{name}, приглашение уже отправлено",
   "A way back in if you lose this phone. It's linked to this same account.": "Способ вернуться, если вы потеряете этот телефон. Он привязан к этому же аккаунту.",
-  "Adding {name} as a collaborator, with {n} beans of named backing|Adding {name} as a collaborator, with {n} beans of named backing": {
+  "Adding {name} as a collaborator, with {n} bean of named backing|Adding {name} as a collaborator, with {n} beans of named backing": {
     "one": "Добавление {name} сотрудником с именной поддержкой в {n} боб",
     "few": "Добавление {name} сотрудником с именной поддержкой в {n} боба",
     "many": "Добавление {name} сотрудником с именной поддержкой в {n} бобов",
     "other": "Добавление {name} сотрудником с именной поддержкой в {n} боба"
   },
-  "Adding {name} as a keeper, with {n} beans of named backing|Adding {name} as a keeper, with {n} beans of named backing": {
+  "Adding {name} as a keeper, with {n} bean of named backing|Adding {name} as a keeper, with {n} beans of named backing": {
     "one": "Добавление {name} хранителем с именной поддержкой в {n} боб",
     "few": "Добавление {name} хранителем с именной поддержкой в {n} боба",
     "many": "Добавление {name} хранителем с именной поддержкой в {n} бобов",
@@ -6296,7 +6276,7 @@
   "\"{title}\" stayed behind: {reason}": "\"{title}\" осталось на месте: {reason}",
   "{name} takes a Need once you have listed an Offer there. List one, and you will be asked again.": "{name} принимает Спрос только после того, как вы опубликуете там Предложение. Опубликуйте его, и мы спросим вас снова.",
   "Poll": "Опрос",
-  "Only confirmed members, past {pct}% of their floor or in debit with no sale for {n} days. Their trades are never shown.|Only confirmed members, past {pct}% of their floor or in debit with no sale for {n} days. Their trades are never shown.": {
+  "Only confirmed members, past {pct}% of their floor or in debit with no sale for {n} day. Their trades are never shown.|Only confirmed members, past {pct}% of their floor or in debit with no sale for {n} days. Their trades are never shown.": {
     "one": "Только подтверждённые участники, превысившие {pct}% своего лимита или в минусе и без продаж {n} день. Их сделки никогда не показываются.",
     "few": "Только подтверждённые участники, превысившие {pct}% своего лимита или в минусе и без продаж {n} дня. Их сделки никогда не показываются.",
     "many": "Только подтверждённые участники, превысившие {pct}% своего лимита или в минусе и без продаж {n} дней. Их сделки никогда не показываются.",
@@ -7349,25 +7329,25 @@
     "many": "Срок кредитной линии, закреплённой на время паузы, истекает через {n} дней",
     "other": "Срок кредитной линии, закреплённой на время паузы, истекает через {n} дня"
   },
-  "Pausing for the season holds your credit line at {n} beans until {date} and pauses active listings so members cannot buy. Any collaborator can resume at any time.|Pausing for the season holds your credit line at {n} beans until {date} and pauses active listings so members cannot buy. Any collaborator can resume at any time.": {
+  "Pausing for the season holds your credit line at {n} bean until {date} and pauses active listings so members cannot buy. Any collaborator can resume at any time.|Pausing for the season holds your credit line at {n} beans until {date} and pauses active listings so members cannot buy. Any collaborator can resume at any time.": {
     "one": "Сезонная пауза фиксирует кредитную линию на уровне {n} боб до {date} и приостанавливает активные объявления, чтобы участники не могли покупать. Любой сотрудник может возобновить работу в любое время.",
     "few": "Сезонная пауза фиксирует кредитную линию на уровне {n} боба до {date} и приостанавливает активные объявления, чтобы участники не могли покупать. Любой сотрудник может возобновить работу в любое время.",
     "many": "Сезонная пауза фиксирует кредитную линию на уровне {n} бобов до {date} и приостанавливает активные объявления, чтобы участники не могли покупать. Любой сотрудник может возобновить работу в любое время.",
     "other": "Сезонная пауза фиксирует кредитную линию на уровне {n} боба до {date} и приостанавливает активные объявления, чтобы участники не могли покупать. Любой сотрудник может возобновить работу в любое время."
   },
-  "Pausing for the season holds your credit line at {n} beans for up to 90 days and pauses active listings so members cannot buy. Any collaborator can resume at any time.|Pausing for the season holds your credit line at {n} beans for up to 90 days and pauses active listings so members cannot buy. Any collaborator can resume at any time.": {
+  "Pausing for the season holds your credit line at {n} bean for up to 90 days and pauses active listings so members cannot buy. Any collaborator can resume at any time.|Pausing for the season holds your credit line at {n} beans for up to 90 days and pauses active listings so members cannot buy. Any collaborator can resume at any time.": {
     "one": "Сезонная пауза фиксирует кредитную линию на уровне {n} боб на срок до 90 дней и приостанавливает активные объявления, чтобы участники не могли покупать. Любой сотрудник может возобновить работу в любое время.",
     "few": "Сезонная пауза фиксирует кредитную линию на уровне {n} боба на срок до 90 дней и приостанавливает активные объявления, чтобы участники не могли покупать. Любой сотрудник может возобновить работу в любое время.",
     "many": "Сезонная пауза фиксирует кредитную линию на уровне {n} бобов на срок до 90 дней и приостанавливает активные объявления, чтобы участники не могли покупать. Любой сотрудник может возобновить работу в любое время.",
     "other": "Сезонная пауза фиксирует кредитную линию на уровне {n} боба на срок до 90 дней и приостанавливает активные объявления, чтобы участники не могли покупать. Любой сотрудник может возобновить работу в любое время."
   },
-  "Pausing for the season holds your credit line at {n} beans until {date} and pauses active listings so members cannot buy. Any keeper can resume at any time.|Pausing for the season holds your credit line at {n} beans until {date} and pauses active listings so members cannot buy. Any keeper can resume at any time.": {
+  "Pausing for the season holds your credit line at {n} bean until {date} and pauses active listings so members cannot buy. Any keeper can resume at any time.|Pausing for the season holds your credit line at {n} beans until {date} and pauses active listings so members cannot buy. Any keeper can resume at any time.": {
     "one": "Сезонная пауза фиксирует кредитную линию на уровне {n} боб до {date} и приостанавливает активные объявления, чтобы участники не могли покупать. Любой хранитель может возобновить работу в любое время.",
     "few": "Сезонная пауза фиксирует кредитную линию на уровне {n} боба до {date} и приостанавливает активные объявления, чтобы участники не могли покупать. Любой хранитель может возобновить работу в любое время.",
     "many": "Сезонная пауза фиксирует кредитную линию на уровне {n} бобов до {date} и приостанавливает активные объявления, чтобы участники не могли покупать. Любой хранитель может возобновить работу в любое время.",
     "other": "Сезонная пауза фиксирует кредитную линию на уровне {n} боба до {date} и приостанавливает активные объявления, чтобы участники не могли покупать. Любой хранитель может возобновить работу в любое время."
   },
-  "Pausing for the season holds your credit line at {n} beans for up to 90 days and pauses active listings so members cannot buy. Any keeper can resume at any time.|Pausing for the season holds your credit line at {n} beans for up to 90 days and pauses active listings so members cannot buy. Any keeper can resume at any time.": {
+  "Pausing for the season holds your credit line at {n} bean for up to 90 days and pauses active listings so members cannot buy. Any keeper can resume at any time.|Pausing for the season holds your credit line at {n} beans for up to 90 days and pauses active listings so members cannot buy. Any keeper can resume at any time.": {
     "one": "Сезонная пауза фиксирует кредитную линию на уровне {n} боб на срок до 90 дней и приостанавливает активные объявления, чтобы участники не могли покупать. Любой хранитель может возобновить работу в любое время.",
     "few": "Сезонная пауза фиксирует кредитную линию на уровне {n} боба на срок до 90 дней и приостанавливает активные объявления, чтобы участники не могли покупать. Любой хранитель может возобновить работу в любое время.",
     "many": "Сезонная пауза фиксирует кредитную линию на уровне {n} бобов на срок до 90 дней и приостанавливает активные объявления, чтобы участники не могли покупать. Любой хранитель может возобновить работу в любое время.",
@@ -7671,5 +7651,23 @@
   "Couldn't save your contacts on this phone. Try again.": "Не удалось сохранить ваши контакты на этом телефоне. Попробуйте снова.",
   "Photo failed to load": "Не удалось загрузить фото",
   "Next ({n} of {count})": "Далее ({n} из {count})",
-  "Posting here needs a photo you choose.": "Чтобы публиковать здесь, нужно фото, которое вы выберете сами."
+  "Posting here needs a photo you choose.": "Чтобы публиковать здесь, нужно фото, которое вы выберете сами.",
+  "Friend|Friends": {
+    "one": "Друзья",
+    "few": "Друзья",
+    "many": "Друзья",
+    "other": "Друзья"
+  },
+  "Trade|Trades": {
+    "one": "Сделки",
+    "few": "Сделки",
+    "many": "Сделки",
+    "other": "Сделки"
+  },
+  "Partner|Partners": {
+    "one": "Партнёры",
+    "few": "Партнёры",
+    "many": "Партнёры",
+    "other": "Партнёры"
+  }
 }

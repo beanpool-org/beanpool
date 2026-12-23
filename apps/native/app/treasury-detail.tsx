@@ -585,8 +585,8 @@ export default function TreasuryDetailScreen() {
         if (amt > available) {
             const values = { n: formatHundredths(available) };
             Alert.alert(t('Exceeds Available Standing'), project
-                ? tn(available / 100, 'You have {n} Beans of standing available to back this project.', 'You have {n} Beans of standing available to back this project.', values)
-                : tn(available / 100, 'You have {n} Beans of standing available to back this enterprise.', 'You have {n} Beans of standing available to back this enterprise.', values));
+                ? tn(available / 100, 'You have {n} Bean of standing available to back this project.', 'You have {n} Beans of standing available to back this project.', values)
+                : tn(available / 100, 'You have {n} Bean of standing available to back this enterprise.', 'You have {n} Beans of standing available to back this enterprise.', values));
             return;
         }
         setSubmittingJoin(true);
@@ -645,7 +645,7 @@ export default function TreasuryDetailScreen() {
         if (days < 0) return { text: t('Expired'), expired: true };
         if (days === 0) return { text: t('Ends today'), expired: false };
         // English has always said "days" for every count.
-        return { text: tn(days, '{n} days left', '{n} days left'), expired: false };
+        return { text: tn(days, '{n} day left', '{n} days left'), expired: false };
     };
 
     /** "19 Oct, 9:05": core's date and time, in the member's language (never the device's toLocaleString). */
@@ -1155,7 +1155,7 @@ export default function TreasuryDetailScreen() {
                                                         key={entry.id}
                                                         style={styles.ledgerRow}
                                                         accessible
-                                                        accessibilityLabel={tn(entry.runningBalance / 100, '{flow}, {amount}, {what}, with {with}, {when}. Running balance {n} beans.', '{flow}, {amount}, {what}, with {with}, {when}. Running balance {n} beans.', {
+                                                        accessibilityLabel={tn(entry.runningBalance / 100, '{flow}, {amount}, {what}, with {with}, {when}. Running balance {n} bean.', '{flow}, {amount}, {what}, with {with}, {when}. Running balance {n} beans.', {
                                                             flow: labels.flow, amount: signedBeans(entry.amount_c, entry.direction), what: labels.what, with: labels.with, when,
                                                             n: formatHundredths(entry.runningBalance),
                                                         })}

@@ -3786,7 +3786,7 @@ export function MapPage({ identity, openNewPost, initialGroupId, initialPostType
                                                 : 'bg-white dark:bg-nature-800 border-nature-200 dark:border-nature-700 text-nature-600 dark:text-nature-300'
                                         }`}
                                     >
-                                        {tn(days, '{n} Days', '{n} Days')}
+                                        {tn(days, '{n} Day', '{n} Days')}
                                     </button>
                                 ))}
                             </div>

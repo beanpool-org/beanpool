@@ -795,7 +795,7 @@
   "/ Dy\u0004price per day": "/ngày",
   "/ Wk\u0004price per week": "/tuần",
   "/ Mo\u0004price per month": "/tháng",
-  "({average}) • {n} Reviews|({average}) • {n} Reviews": {
+  "({average}) • {n} Review|({average}) • {n} Reviews": {
     "other": "({average}) • {n} đánh giá"
   },
   "Post not found. It may have been expired by the Network.": "Không tìm thấy bài đăng. Có thể bài đã hết hạn trên Mạng lưới.",
@@ -910,10 +910,10 @@
   "⏳ Pending Confirmation": "⏳ Đang chờ xác nhận",
   "🤝 Accept Offer": "🤝 Chấp nhận chia sẻ",
   "✋ Fulfillment Requests ({n})": "✋ Yêu cầu giúp đỡ ({n})",
-  "★ {average} ({n} reviews)|★ {average} ({n} reviews)": {
+  "★ {average} ({n} review)|★ {average} ({n} reviews)": {
     "other": "★ {average} ({n} đánh giá)"
   },
-  "{n} hours estimated|{n} hours estimated": {
+  "{n} hour estimated|{n} hours estimated": {
     "other": "Ước tính {n} giờ"
   },
   "Offered to fulfill": "Đã đề nghị giúp đỡ",
@@ -980,7 +980,7 @@
   "Recent Activity": "Hoạt động gần đây",
   "Member": "Thành viên",
   "{actor} joined the community": "{actor} đã gia nhập cộng đồng",
-  "{actor} traded with {target} for {n} Beans|{actor} traded with {target} for {n} Beans": {
+  "{actor} traded with {target} for {n} Bean|{actor} traded with {target} for {n} Beans": {
     "other": "{actor} đã giao dịch với {target} lấy {n} đậu"
   },
   "{actor} traded with {target}": "{actor} đã giao dịch với {target}",
@@ -1079,7 +1079,7 @@
     "other": "📊 Tổng cộng {n} phiếu đã bầu"
   },
   "Hide voters list": "Ẩn danh sách người bỏ phiếu",
-  "View voters list, {n} votes|View voters list, {n} votes": {
+  "View voters list, {n} vote|View voters list, {n} votes": {
     "other": "Xem danh sách người bỏ phiếu, {n} phiếu"
   },
   "Hide voters ▲": "Ẩn người bỏ phiếu ▲",
@@ -1115,9 +1115,6 @@
   "Edit Your Review": "Chỉnh sửa đánh giá của bạn",
   "Deal Complete!": "Giao dịch hoàn tất!",
   "How was your experience with {name}?": "Trải nghiệm của bạn với {name} như thế nào?",
-  "Rate {n} stars|Rate {n} stars": {
-    "other": "Đánh giá {n} sao"
-  },
   "Review comment": "Nhận xét đánh giá",
   "Write a short review (optional)...": "Viết nhận xét ngắn (không bắt buộc)...",
   "Skip for now": "Để sau",
@@ -1265,7 +1262,7 @@
   "Remove {name} from your friends?": "Xóa {name} khỏi danh sách bạn bè của bạn?",
   "Search callsign or public key": "Tìm theo biệt danh hoặc khóa công khai",
   "🔍 Search callsign or public key...": "🔍 Tìm theo biệt danh hoặc khóa công khai...",
-  "{n} members on this node. Tap {add} to follow as a friend.|{n} members on this node. Tap {add} to follow as a friend.": {
+  "{n} member on this node. Tap {add} to follow as a friend.|{n} members on this node. Tap {add} to follow as a friend.": {
     "other": "{n} thành viên trên máy chủ này. Nhấn {add} để theo dõi như bạn bè."
   },
   "+ Add": "+ Thêm",
@@ -1328,7 +1325,7 @@
   "Send Photo": "Gửi ảnh",
   "Permission needed": "Cần cấp quyền",
   "Camera access is required.": "Cần quyền truy cập máy ảnh.",
-  "Release {n} Beans to the provider? This action cannot be undone.|Release {n} Beans to the provider? This action cannot be undone.": {
+  "Release {n} Bean to the provider? This action cannot be undone.|Release {n} Beans to the provider? This action cannot be undone.": {
     "other": "Giải phóng {n} đậu cho bên cung cấp? Thao tác này không thể hoàn tác."
   },
   "Release": "Giải phóng",
@@ -1337,7 +1334,7 @@
   "Could not release the Beans.": "Không thể giải phóng đậu.",
   "Keep": "Giữ lại",
   "Deal": "Giao dịch",
-  "Release {n} Beans to the provider? This action is final.|Release {n} Beans to the provider? This action is final.": {
+  "Release {n} Bean to the provider? This action is final.|Release {n} Beans to the provider? This action is final.": {
     "other": "Giải phóng {n} đậu cho bên cung cấp? Thao tác này là quyết định cuối cùng."
   },
   "Cancel Deal": "Hủy giao dịch",
@@ -1362,11 +1359,8 @@
   "Leave a review for {title}": "Để lại đánh giá cho {title}",
   "Leave a review for deal": "Để lại đánh giá cho giao dịch",
   "⭐ Review": "⭐ Đánh giá",
-  "{n} Beans / hr|{n} Beans / hr": {
+  "{n} Bean / hr|{n} Beans / hr": {
     "other": "{n} đậu / giờ"
-  },
-  "{n} Beans|{n} Beans": {
-    "other": "{n} đậu"
   },
   "⚠️ Action needed: release the Beans": "⚠️ Cần thực hiện: giải phóng đậu",
   "Only release the Beans once the provider has done what you agreed. This can't be undone.": "Chỉ giải phóng đậu sau khi bên cung cấp đã làm đúng điều hai bên thỏa thuận. Thao tác này không thể hoàn tác.",
@@ -1461,10 +1455,10 @@
   "{n} invitation sent. You'll see people here as they join.|{n} invitations sent. You'll see people here as they join.": {
     "other": "Đã gửi {n} lời mời. Bạn sẽ thấy mọi người ở đây khi họ tham gia."
   },
-  "Securing the chat for {n} people|Securing the chat for {n} people": {
+  "Securing the chat for {n} person|Securing the chat for {n} people": {
     "other": "Đang bảo mật cuộc trò chuyện cho {n} người"
   },
-  "Securing the chat for {n} people… {done} of {n}|Securing the chat for {n} people… {done} of {n}": {
+  "Securing the chat for {n} person… {done} of {n}|Securing the chat for {n} people… {done} of {n}": {
     "other": "Đang bảo mật cuộc trò chuyện cho {n} người… {done}/{n}"
   },
   "Message {name}…": "Nhắn tin cho {name}…",
@@ -1496,7 +1490,7 @@
   "Couldn't reach your community. Check your connection and try again.": "Không thể kết nối với cộng đồng của bạn. Hãy kiểm tra kết nối mạng và thử lại.",
   "Asked today": "Đã gửi yêu cầu hôm nay",
   "Asked yesterday": "Đã gửi yêu cầu hôm qua",
-  "Asked {n} days ago|Asked {n} days ago": {
+  "Asked {n} day ago|Asked {n} days ago": {
     "other": "Đã gửi yêu cầu {n} ngày trước"
   },
   "from {node}": "từ {node}",
@@ -1604,13 +1598,13 @@
   "This phone knew this name on another key, and the new key hasn't confirmed it was theirs.": "Điện thoại này đã biết tên này gắn với một khóa khác, và khóa mới chưa xác nhận đó là của họ.",
   "From your community's admins: {text}": "Từ quản trị viên cộng đồng của bạn: {text}",
   "Notice: {text}": "Thông báo: {text}",
-  "{n} Beans held in trust.|{n} Beans held in trust.": {
+  "{n} Bean held in trust.|{n} Beans held in trust.": {
     "other": "{n} đậu được giữ uỷ thác."
   },
-  "Payment of {n} Beans released to you.|Payment of {n} Beans released to you.": {
+  "Payment of {n} Bean released to you.|Payment of {n} Beans released to you.": {
     "other": "Khoản thanh toán {n} đậu đã được giải phóng cho bạn."
   },
-  "Payment of {n} Beans released to the provider.|Payment of {n} Beans released to the provider.": {
+  "Payment of {n} Bean released to the provider.|Payment of {n} Beans released to the provider.": {
     "other": "Khoản thanh toán {n} đậu đã được giải phóng cho bên cung cấp."
   },
   "🔒 {n} message from before you changed phones. Unlock →|🔒 {n} messages from before you changed phones. Unlock →": {
@@ -2195,7 +2189,7 @@
   "2 hours before": "2 giờ trước",
   "1 hour before": "1 giờ trước",
   "30 minutes before": "30 phút trước",
-  "{n} minutes before|{n} minutes before": {
+  "{n} minute before|{n} minutes before": {
     "other": "{n} phút trước"
   },
   "Same as phone": "Giống điện thoại",
@@ -2373,7 +2367,7 @@
   "Share a post to Pulse →": "Chia sẻ bài đăng lên Nhịp đập →",
   "Confirm authentication to link a sign-in to your account.": "Xác nhận xác thực để liên kết thông tin đăng nhập với tài khoản của bạn.",
   "Sign-in failed. Try again.": "Đăng nhập thất bại. Hãy thử lại.",
-  "Please choose a name of at least {n} characters.|Please choose a name of at least {n} characters.": {
+  "Please choose a name of at least {n} character.|Please choose a name of at least {n} characters.": {
     "other": "Vui lòng chọn tên có ít nhất {n} ký tự."
   },
   "Your join could not be completed. Please sign in and try again.": "Không thể hoàn tất việc tham gia. Vui lòng đăng nhập và thử lại.",
@@ -2516,7 +2510,7 @@
   "{n} vote|{n} votes": {
     "other": "{n} phiếu"
   },
-  "{n} credits|{n} credits": {
+  "{n} credit|{n} credits": {
     "other": "{n} tín chỉ"
   },
   "HOW CREDITS ARE EARNED": "CÁCH NHẬN ĐƯỢC TÍN CHỈ",
@@ -2562,9 +2556,6 @@
   "{n}h left|{n}h left": {
     "other": "còn {n} giờ"
   },
-  "{n} days left|{n} days left": {
-    "other": "còn {n} ngày"
-  },
   "Touches: {what}": "Ảnh hưởng: {what}",
   "Not Logged In": "Chưa đăng nhập",
   "You must be connected with an active account to vote.": "Bạn phải kết nối với một tài khoản đang hoạt động để bỏ phiếu.",
@@ -2588,10 +2579,10 @@
   "ℹ️ You have an open decision. Wait for it to conclude before opening another.": "ℹ️ Bạn đã có một quyết định đang mở. Hãy đợi quyết định đó kết thúc trước khi mở quyết định khác.",
   "No open decisions right now": "Hiện không có quyết định nào đang mở",
   "Community decisions appear here when members propose binding actions.": "Các quyết định cộng đồng sẽ xuất hiện ở đây khi thành viên đề xuất những hành động có tính ràng buộc.",
-  "Balances are private: only the members who can vote in this see {name}'s balance and any debt. The Commons pool holds {n} beans.|Balances are private: only the members who can vote in this see {name}'s balance and any debt. The Commons pool holds {n} beans.": {
+  "Balances are private: only the members who can vote in this see {name}'s balance and any debt. The Commons pool holds {n} bean.|Balances are private: only the members who can vote in this see {name}'s balance and any debt. The Commons pool holds {n} beans.": {
     "other": "Số dư được bảo mật: chỉ những thành viên có thể bỏ phiếu trong cuộc này mới thấy số dư và khoản nợ của {name}. Quỹ Commons hiện có {n} đậu."
   },
-  "{name}'s balance is −{n} beans. Removing them charges that {n} to the Commons pool, which currently holds {pool}.|{name}'s balance is −{n} beans. Removing them charges that {n} to the Commons pool, which currently holds {pool}.": {
+  "{name}'s balance is −{n} bean. Removing them charges that {n} to the Commons pool, which currently holds {pool}.|{name}'s balance is −{n} beans. Removing them charges that {n} to the Commons pool, which currently holds {pool}.": {
     "other": "Số dư của {name} là −{n} đậu. Việc khai trừ họ sẽ tính khoản {n} đó vào Quỹ Commons, hiện đang có {pool}."
   },
   "{name} has no debt. Removing them charges nothing to the Commons pool, which currently holds {pool}.": "{name} không có nợ. Việc khai trừ họ không làm tốn chi phí của Quỹ Commons, hiện đang có {pool}.",
@@ -2607,7 +2598,7 @@
   "Tally: Yes {yes} ({pct}%) · No {no}": "Kiểm phiếu: Đồng ý {yes} ({pct}%) · Không đồng ý {no}",
   "Needs {pct}%": "Cần {pct}%",
   "Support progress": "Tiến trình ủng hộ",
-  "Votes: {count} (Cost: {n} credits)|Votes: {count} (Cost: {n} credits)": {
+  "Votes: {count} (Cost: {n} credit)|Votes: {count} (Cost: {n} credits)": {
     "other": "Số phiếu: {count} (Chi phí: {n} tín chỉ)"
   },
   "Decrease votes": "Giảm số phiếu",
@@ -2668,13 +2659,13 @@
   "Option {n}": "Lựa chọn {n}",
   "Remove Option {n}": "Xóa lựa chọn {n}",
   "DURATION": "THỜI LƯỢNG",
-  "{n} Days duration, selected|{n} Days duration, selected": {
+  "{n} Day duration, selected|{n} Days duration, selected": {
     "other": "Thời lượng {n} ngày, đã chọn"
   },
-  "{n} Days duration|{n} Days duration": {
+  "{n} Day duration|{n} Days duration": {
     "other": "Thời lượng {n} ngày"
   },
-  "{n} Days|{n} Days": {
+  "{n} Day|{n} Days": {
     "other": "{n} ngày"
   },
   "Open vote: members see who chose what": "Biểu quyết công khai: thành viên thấy ai đã chọn gì",
@@ -3144,7 +3135,7 @@
   "Your credit line is frozen": "Hạn mức tín dụng của bạn đã bị đóng băng",
   "Your community's admins have frozen your credit line, so for now you can't spend into debit. You can still sell and receive Beans, and spend what you hold above zero. To ask why, or to have it opened again, ask one of the admins.": "Quản trị viên cộng đồng đã đóng băng hạn mức tín dụng của bạn, vì vậy hiện tại bạn không thể chi tiêu vào số dư âm. Bạn vẫn có thể bán hàng, nhận đậu và chi tiêu số dư hiện có trên mức 0. Để biết lý do hoặc mở lại hạn mức, hãy hỏi một trong các quản trị viên.",
   "Your community's admins have frozen the part of your credit line that comes from being a confirmed member; the rest works as before. To ask why, ask one of the admins.": "Quản trị viên cộng đồng đã đóng băng phần hạn mức tín dụng đến từ việc là thành viên đã xác nhận; phần còn lại vẫn hoạt động như trước. Để hỏi lý do, hãy liên hệ một trong các quản trị viên.",
-  "You are {n} Beans in debit. Selling or receiving Beans brings you back up, and once you are above zero you can spend what you hold.|You are {n} Beans in debit. Selling or receiving Beans brings you back up, and once you are above zero you can spend what you hold.": {
+  "You are {n} Bean in debit. Selling or receiving Beans brings you back up, and once you are above zero you can spend what you hold.|You are {n} Beans in debit. Selling or receiving Beans brings you back up, and once you are above zero you can spend what you hold.": {
     "other": "Bạn đang nợ {n} đậu. Bán hàng hoặc nhận đậu sẽ đưa số dư của bạn tăng trở lại, và khi vượt mức 0 bạn có thể chi tiêu số đậu đang có."
   },
   "Total\u0004price unit": "Tổng cộng",
@@ -3226,10 +3217,10 @@
   "Invalid Backing": "Bảo đảm không hợp lệ",
   "Please enter 0 or a positive number of standing beans.": "Vui lòng nhập 0 hoặc một số đậu uy tín dương.",
   "Exceeds Available Standing": "Vượt quá mức uy tín khả dụng",
-  "You have {n} Beans of standing available to back this project.|You have {n} Beans of standing available to back this project.": {
+  "You have {n} Bean of standing available to back this project.|You have {n} Beans of standing available to back this project.": {
     "other": "Bạn có {n} đậu uy tín khả dụng để bảo đảm cho dự án này."
   },
-  "You have {n} Beans of standing available to back this enterprise.|You have {n} Beans of standing available to back this enterprise.": {
+  "You have {n} Bean of standing available to back this enterprise.|You have {n} Beans of standing available to back this enterprise.": {
     "other": "Bạn có {n} đậu uy tín khả dụng để bảo đảm cho doanh nghiệp này."
   },
   "Request Submitted 🌱": "Đã gửi yêu cầu 🌱",
@@ -3257,7 +3248,7 @@
   "Leader role has been transferred.": "Vai trò trưởng nhóm đã được chuyển giao.",
   "Lead keeper role has been transferred.": "Vai trò người quản lý chính đã được chuyển giao.",
   "Succession Proposed 🌱": "Đã đề xuất kế nhiệm 🌱",
-  "Proposal submitted ({count} of {n} votes recorded).|Proposal submitted ({count} of {n} votes recorded).": {
+  "Proposal submitted ({count} of {n} vote recorded).|Proposal submitted ({count} of {n} votes recorded).": {
     "other": "Đã gửi đề xuất (đã ghi nhận {count} trên {n} phiếu)."
   },
   "Proposal Failed": "Đề xuất thất bại",
@@ -3422,7 +3413,7 @@
   "Net change": "Thay đổi ròng",
   "Loading ledger records…": "Đang tải bản ghi sổ cái…",
   "No transactions recorded for this period.": "Không có giao dịch nào được ghi nhận trong khoảng thời gian này.",
-  "{flow}, {amount}, {what}, with {with}, {when}. Running balance {n} beans.|{flow}, {amount}, {what}, with {with}, {when}. Running balance {n} beans.": {
+  "{flow}, {amount}, {what}, with {with}, {when}. Running balance {n} bean.|{flow}, {amount}, {what}, with {with}, {when}. Running balance {n} beans.": {
     "other": "{flow}, {amount}, {what}, với {with}, {when}. Số dư hiện tại {n} đậu."
   },
   "{flow} · with {name}": "{flow} · với {name}",
@@ -3532,7 +3523,7 @@
   "Nobody on the roll can be chosen for this.": "Không có ai trong danh sách có thể được chọn cho mục này.",
   "How many Beans?": "Bao nhiêu đậu?",
   "Amount in Beans": "Số lượng bằng đậu",
-  "It holds {n} Beans now.|It holds {n} Beans now.": {
+  "It holds {n} Bean now.|It holds {n} Beans now.": {
     "other": "Hiện đang có {n} đậu."
   },
   "Pay Ali for the stall repairs": "Trả tiền cho Ali vì sửa gian hàng",
@@ -3666,10 +3657,10 @@
   "This enterprise is winding down. Listings are inactive and cannot be bought. Any keeper can stop this during the 7-day grace period.": "Doanh nghiệp này đang trong quá trình kết thúc hoạt động. Tin đăng không còn hoạt động và không thể mua. Bất kỳ người quản lý nào cũng có thể dừng việc này trong thời gian ân hạn 7 ngày.",
   "The 7-day grace period has elapsed. Ready to be finalised.": "Thời gian ân hạn 7 ngày đã trôi qua. Đã sẵn sàng để hoàn tất.",
   "Paused for the season": "Tạm dừng theo mùa",
-  "Paused for the season. Credit held at {n} beans until {date}.|Paused for the season. Credit held at {n} beans until {date}.": {
+  "Paused for the season. Credit held at {n} bean until {date}.|Paused for the season. Credit held at {n} beans until {date}.": {
     "other": "Tạm dừng theo mùa. Tín dụng được giữ ở mức {n} đậu cho đến {date}."
   },
-  "Paused for the season. Credit held at {n} beans.|Paused for the season. Credit held at {n} beans.": {
+  "Paused for the season. Credit held at {n} bean.|Paused for the season. Credit held at {n} beans.": {
     "other": "Tạm dừng theo mùa. Tín dụng được giữ ở mức {n} đậu."
   },
   "Listings are paused and cannot be bought right now.": "Các tin đăng đang tạm dừng và hiện không thể mua.",
@@ -3683,10 +3674,10 @@
   "Cannot wind up an enterprise in deficit ({amount} 🫘). Debt must be resolved or written off first.": "Không thể giải thể doanh nghiệp đang thâm hụt ({amount} 🫘). Khoản nợ phải được giải quyết hoặc xóa nợ trước.",
   "Cancelling wind-up restores {name} to active status immediately. Collaborators remain appointed and listings can resume.": "Hủy giải thể sẽ khôi phục trạng thái hoạt động của {name} ngay lập tức. Các cộng tác viên vẫn giữ nguyên vị trí và tin đăng có thể tiếp tục hoạt động.",
   "Cancelling wind-up restores {name} to active status immediately. Keepers remain appointed and listings can resume.": "Hủy giải thể sẽ khôi phục trạng thái hoạt động của {name} ngay lập tức. Các người quản lý vẫn giữ nguyên vị trí và tin đăng có thể tiếp tục hoạt động.",
-  "The 7-day grace period has elapsed. Finalising sweeps {n} beans to the Commons, releases all collaborators, and closes {name} for good.|The 7-day grace period has elapsed. Finalising sweeps {n} beans to the Commons, releases all collaborators, and closes {name} for good.": {
+  "The 7-day grace period has elapsed. Finalising sweeps {n} bean to the Commons, releases all collaborators, and closes {name} for good.|The 7-day grace period has elapsed. Finalising sweeps {n} beans to the Commons, releases all collaborators, and closes {name} for good.": {
     "other": "Thời gian ân hạn 7 ngày đã kết thúc. Việc hoàn tất sẽ chuyển {n} đậu vào Commons, giải phóng tất cả cộng tác viên và đóng {name} vĩnh viễn."
   },
-  "The 7-day grace period has elapsed. Finalising sweeps {n} beans to the Commons, releases all keepers, and closes {name} for good.|The 7-day grace period has elapsed. Finalising sweeps {n} beans to the Commons, releases all keepers, and closes {name} for good.": {
+  "The 7-day grace period has elapsed. Finalising sweeps {n} bean to the Commons, releases all keepers, and closes {name} for good.|The 7-day grace period has elapsed. Finalising sweeps {n} beans to the Commons, releases all keepers, and closes {name} for good.": {
     "other": "Thời gian ân hạn 7 ngày đã kết thúc. Việc hoàn tất sẽ chuyển {n} đậu vào Commons, giải phóng tất cả người quản lý và đóng {name} vĩnh viễn."
   },
   "Project closed permanently.": "Dự án đã đóng vĩnh viễn.",
@@ -3757,10 +3748,10 @@
   "A member": "Một thành viên",
   "Removing {name} as a collaborator": "Đang xóa {name} khỏi vai trò cộng tác viên",
   "Removing {name} as a keeper": "Đang xóa {name} khỏi vai trò người quản lý",
-  "Adding {name} as a collaborator, backing {n} beans|Adding {name} as a collaborator, backing {n} beans": {
+  "Adding {name} as a collaborator, backing {n} bean|Adding {name} as a collaborator, backing {n} beans": {
     "other": "Thêm {name} làm cộng tác viên, bảo đảm {n} đậu"
   },
-  "Adding {name} as a keeper, backing {n} beans|Adding {name} as a keeper, backing {n} beans": {
+  "Adding {name} as a keeper, backing {n} bean|Adding {name} as a keeper, backing {n} beans": {
     "other": "Thêm {name} làm người quản lý, bảo đảm {n} đậu"
   },
   "Adding {name} as a collaborator": "Thêm {name} làm cộng tác viên",
@@ -3785,10 +3776,10 @@
   "The lead keeper approved you. You become a keeper when the other keepers' 3-day objection window ends ({time}).": "Người quản lý chính đã phê duyệt bạn. Bạn sẽ trở thành người quản lý khi thời hạn phản đối 3 ngày của các người quản lý khác kết thúc ({time}).",
   "Their standing covers this pledge.": "Mức uy tín của họ đủ cho cam kết này.",
   "Their standing doesn't cover this pledge right now, so it can't be approved yet.": "Mức uy tín của họ hiện không đủ cho cam kết này, nên chưa thể phê duyệt.",
-  "{yes} yes, {no} no. Needs {need} yes of {n} collaborators.|{yes} yes, {no} no. Needs {need} yes of {n} collaborators.": {
+  "{yes} yes, {no} no. Needs {need} yes of {n} collaborator.|{yes} yes, {no} no. Needs {need} yes of {n} collaborators.": {
     "other": "{yes} đồng ý, {no} không đồng ý. Cần {need} đồng ý trên {n} cộng tác viên."
   },
-  "{yes} yes, {no} no. Needs {need} yes of {n} keepers.|{yes} yes, {no} no. Needs {need} yes of {n} keepers.": {
+  "{yes} yes, {no} no. Needs {need} yes of {n} keeper.|{yes} yes, {no} no. Needs {need} yes of {n} keepers.": {
     "other": "{yes} đồng ý, {no} không đồng ý. Cần {need} đồng ý trên {n} người quản lý."
   },
   "Open for 14 days: {time}.": "Mở trong 14 ngày: {time}.",
@@ -3803,10 +3794,10 @@
   "The candidate is no longer an active keeper.": "Ứng viên không còn là người quản lý đang hoạt động.",
   "NEW LEADER CHOSEN AUTOMATICALLY": "TRƯỞNG NHÓM MỚI ĐƯỢC CHỌN TỰ ĐỘNG",
   "NEW LEAD CHOSEN AUTOMATICALLY": "NGƯỜI QUẢN LÝ CHÍNH MỚI ĐƯỢC CHỌN TỰ ĐỘNG",
-  "LEADER INACTIVE ({n} DAYS)|LEADER INACTIVE ({n} DAYS)": {
+  "LEADER INACTIVE ({n} DAY)|LEADER INACTIVE ({n} DAYS)": {
     "other": "TRƯỞNG NHÓM KHÔNG HOẠT ĐỘNG ({n} NGÀY)"
   },
-  "LEAD KEEPER INACTIVE ({n} DAYS)|LEAD KEEPER INACTIVE ({n} DAYS)": {
+  "LEAD KEEPER INACTIVE ({n} DAY)|LEAD KEEPER INACTIVE ({n} DAYS)": {
     "other": "NGƯỜI QUẢN LÝ CHÍNH KHÔNG HOẠT ĐỘNG ({n} NGÀY)"
   },
   "{name} became leader automatically as the longest-serving collaborator. The other collaborators can choose someone else now. More than half of the other collaborators saying yes moves the leader role. Each proposal is open for 14 days.": "{name} đã tự động trở thành trưởng nhóm với tư cách là cộng tác viên phục vụ lâu nhất. Các cộng tác viên khác hiện có thể chọn người khác. Hơn một nửa số cộng tác viên khác đồng ý sẽ chuyển giao vai trò trưởng nhóm. Mỗi đề xuất mở trong 14 ngày.",
@@ -3846,7 +3837,7 @@
   "This community already has an owner": "Cộng đồng này đã có chủ sở hữu",
   "Only a server with no owner yet can be claimed. Ask its owner to make you one.": "Chỉ có thể nhận quyền sở hữu máy chủ chưa có chủ sở hữu. Hãy yêu cầu chủ sở hữu chỉ định bạn làm một chủ sở hữu.",
   "This server has no claim code. Restart it to make one.": "Máy chủ này không có mã nhận quyền sở hữu. Khởi động lại máy chủ để tạo mã.",
-  "The server is busy. Try again in {n} seconds.|The server is busy. Try again in {n} seconds.": {
+  "The server is busy. Try again in {n} second.|The server is busy. Try again in {n} seconds.": {
     "other": "Máy chủ đang bận. Thử lại sau {n} giây."
   },
   "The server is busy. Try again in a moment.": "Máy chủ đang bận. Thử lại sau giây lát.",
@@ -4358,7 +4349,7 @@
   "From {address}": "Từ {address}",
   "On the computer, type {code}": "Trên máy tính, hãy nhập {code}",
   "Done ({time})": "Đã xong ({time})",
-  "Too many tries from this network. Wait {n} seconds and try again.|Too many tries from this network. Wait {n} seconds and try again.": {
+  "Too many tries from this network. Wait {n} second and try again.|Too many tries from this network. Wait {n} seconds and try again.": {
     "other": "Quá nhiều lần thử từ mạng này. Hãy đợi {n} giây rồi thử lại."
   },
   "You are still a member of {names}.": "Bạn vẫn là thành viên của {names}.",
@@ -4829,8 +4820,6 @@
   "Hey there! Take the 60-second working style quiz on your profile so we can see how we work best together! ⚡": "Chào bạn! Hãy làm bài trắc nghiệm phong cách làm việc 60 giây trên hồ sơ của bạn để xem chúng ta làm việc cùng nhau tốt nhất thế nào nhé! ⚡",
   "💬 Nudge {name} in Chat": "💬 Nhắn cho {name} trong Chat",
   "💬 Nudge Member in Chat": "💬 Nhắn thành viên trong Chat",
-  "Trades": "Giao dịch",
-  "Partners": "Đối tác",
   "Completion": "Hoàn thành",
   "👥 {n} connection in common|👥 {n} connections in common": {
     "other": "👥 {n} kết nối chung"
@@ -4907,7 +4896,7 @@
   "Show {place} on a map": "Hiển thị {place} trên bản đồ",
   "Show on map": "Hiển thị trên bản đồ",
   "NOTE FOR PEOPLE WHO ARE GOING": "GHI CHÚ CHO NGƯỜI THAM GIA",
-  "Who's going, {n} replies|Who's going, {n} replies": {
+  "Who's going, {n} reply|Who's going, {n} replies": {
     "other": "Ai sẽ tham gia, {n} phản hồi"
   },
   "Who's going ({n})": "Ai sẽ tham gia ({n})",
@@ -4923,7 +4912,7 @@
   "2 hours": "2 giờ",
   "1 hour": "1 giờ",
   "30 minutes": "30 phút",
-  "{n} minutes|{n} minutes": {
+  "{n} minute|{n} minutes": {
     "other": "{n} phút"
   },
   "Off\u0004reminder": "Tắt",
@@ -5081,7 +5070,7 @@
   "Offer →": "Chia sẻ →",
   "Report price estimate for {name}": "Báo cáo ước tính giá cho {name}",
   "💡 Community Pricing Guide": "💡 Hướng dẫn định giá cộng đồng",
-  "{n} items & services benchmarked|{n} items & services benchmarked": {
+  "{n} item or service benchmarked|{n} items & services benchmarked": {
     "other": "Đã định chuẩn giá {n} mặt hàng & dịch vụ"
   },
   "Close pricing guide": "Đóng hướng dẫn giá",
@@ -5338,10 +5327,10 @@
   },
   "{name}, already invited": "{name}, đã được mời",
   "A way back in if you lose this phone. It's linked to this same account.": "Một cách vào lại nếu bạn mất điện thoại này. Nó được liên kết với chính tài khoản này.",
-  "Adding {name} as a collaborator, with {n} beans of named backing|Adding {name} as a collaborator, with {n} beans of named backing": {
+  "Adding {name} as a collaborator, with {n} bean of named backing|Adding {name} as a collaborator, with {n} beans of named backing": {
     "other": "Thêm {name} làm cộng tác viên, với {n} đậu bảo đảm đích danh"
   },
-  "Adding {name} as a keeper, with {n} beans of named backing|Adding {name} as a keeper, with {n} beans of named backing": {
+  "Adding {name} as a keeper, with {n} bean of named backing|Adding {name} as a keeper, with {n} beans of named backing": {
     "other": "Thêm {name} làm người quản lý, với {n} đậu bảo đảm đích danh"
   },
   "Also add a sign-in": "Thêm cả cách đăng nhập",
@@ -5614,7 +5603,7 @@
   "\"{title}\" stayed behind: {reason}": "\"{title}\" đã ở lại: {reason}",
   "{name} takes a Need once you have listed an Offer there. List one, and you will be asked again.": "{name} chỉ nhận Nhu cầu sau khi bạn đã đăng một Chia sẻ ở đó. Hãy đăng một Chia sẻ, bạn sẽ được hỏi lại.",
   "Poll": "Thăm dò",
-  "Only confirmed members, past {pct}% of their floor or in debit with no sale for {n} days. Their trades are never shown.|Only confirmed members, past {pct}% of their floor or in debit with no sale for {n} days. Their trades are never shown.": {
+  "Only confirmed members, past {pct}% of their floor or in debit with no sale for {n} day. Their trades are never shown.|Only confirmed members, past {pct}% of their floor or in debit with no sale for {n} days. Their trades are never shown.": {
     "other": "Chỉ những thành viên đã xác nhận, vượt quá {pct}% mức sàn của họ hoặc đang nợ mà không bán được gì trong {n} ngày. Các giao dịch của họ không bao giờ được hiển thị."
   },
   "Stop taking questions": "Ngừng nhận câu hỏi",
@@ -6608,16 +6597,16 @@
   "The credit line held for the pause ends in {n} day|The credit line held for the pause ends in {n} days": {
     "other": "Hạn mức tín dụng được giữ trong thời gian tạm dừng sẽ hết hạn sau {n} ngày"
   },
-  "Pausing for the season holds your credit line at {n} beans until {date} and pauses active listings so members cannot buy. Any collaborator can resume at any time.|Pausing for the season holds your credit line at {n} beans until {date} and pauses active listings so members cannot buy. Any collaborator can resume at any time.": {
+  "Pausing for the season holds your credit line at {n} bean until {date} and pauses active listings so members cannot buy. Any collaborator can resume at any time.|Pausing for the season holds your credit line at {n} beans until {date} and pauses active listings so members cannot buy. Any collaborator can resume at any time.": {
     "other": "Việc tạm dừng theo mùa sẽ giữ hạn mức tín dụng của bạn ở mức {n} đậu cho đến {date} và tạm dừng các tin đăng đang hoạt động để thành viên không thể mua. Bất kỳ cộng tác viên nào cũng có thể tiếp tục bất cứ lúc nào."
   },
-  "Pausing for the season holds your credit line at {n} beans for up to 90 days and pauses active listings so members cannot buy. Any collaborator can resume at any time.|Pausing for the season holds your credit line at {n} beans for up to 90 days and pauses active listings so members cannot buy. Any collaborator can resume at any time.": {
+  "Pausing for the season holds your credit line at {n} bean for up to 90 days and pauses active listings so members cannot buy. Any collaborator can resume at any time.|Pausing for the season holds your credit line at {n} beans for up to 90 days and pauses active listings so members cannot buy. Any collaborator can resume at any time.": {
     "other": "Việc tạm dừng theo mùa sẽ giữ hạn mức tín dụng của bạn ở mức {n} đậu trong tối đa 90 ngày và tạm dừng các tin đăng đang hoạt động để thành viên không thể mua. Bất kỳ cộng tác viên nào cũng có thể tiếp tục bất cứ lúc nào."
   },
-  "Pausing for the season holds your credit line at {n} beans until {date} and pauses active listings so members cannot buy. Any keeper can resume at any time.|Pausing for the season holds your credit line at {n} beans until {date} and pauses active listings so members cannot buy. Any keeper can resume at any time.": {
+  "Pausing for the season holds your credit line at {n} bean until {date} and pauses active listings so members cannot buy. Any keeper can resume at any time.|Pausing for the season holds your credit line at {n} beans until {date} and pauses active listings so members cannot buy. Any keeper can resume at any time.": {
     "other": "Việc tạm dừng theo mùa sẽ giữ hạn mức tín dụng của bạn ở mức {n} đậu cho đến {date} và tạm dừng các tin đăng đang hoạt động để thành viên không thể mua. Bất kỳ người quản lý nào cũng có thể tiếp tục bất cứ lúc nào."
   },
-  "Pausing for the season holds your credit line at {n} beans for up to 90 days and pauses active listings so members cannot buy. Any keeper can resume at any time.|Pausing for the season holds your credit line at {n} beans for up to 90 days and pauses active listings so members cannot buy. Any keeper can resume at any time.": {
+  "Pausing for the season holds your credit line at {n} bean for up to 90 days and pauses active listings so members cannot buy. Any keeper can resume at any time.|Pausing for the season holds your credit line at {n} beans for up to 90 days and pauses active listings so members cannot buy. Any keeper can resume at any time.": {
     "other": "Việc tạm dừng theo mùa sẽ giữ hạn mức tín dụng của bạn ở mức {n} đậu trong tối đa 90 ngày và tạm dừng các tin đăng đang hoạt động để thành viên không thể mua. Bất kỳ người quản lý nào cũng có thể tiếp tục bất cứ lúc nào."
   },
   "Resuming reactivates all listings and restores the credit line to normal daily calculation.": "Tiếp tục hoạt động sẽ kích hoạt lại tất cả tin đăng và khôi phục hạn mức tín dụng về cách tính hàng ngày bình thường.",
@@ -6906,5 +6895,14 @@
   "Couldn't save your contacts on this phone. Try again.": "Không lưu được danh bạ của bạn trên điện thoại này. Hãy thử lại.",
   "Photo failed to load": "Không tải được ảnh",
   "Next ({n} of {count})": "Tiếp ({n}/{count})",
-  "Posting here needs a photo you choose.": "Để đăng bài ở đây, bạn cần một ảnh do chính bạn chọn."
+  "Posting here needs a photo you choose.": "Để đăng bài ở đây, bạn cần một ảnh do chính bạn chọn.",
+  "Friend|Friends": {
+    "other": "Bạn bè"
+  },
+  "Trade|Trades": {
+    "other": "Giao dịch"
+  },
+  "Partner|Partners": {
+    "other": "Đối tác"
+  }
 }

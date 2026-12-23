@@ -1374,7 +1374,7 @@ export default function PeopleScreen() {
                                 ) : profileKnown && !membersOnDemand && listedFor === '' && searchQuery.trim() === '' ? (
                                 <Text style={styles.infoText}>
                                     {/* English writes one form for both; a language with more forms has them. */}
-                                    <Sentence text={tn(members.length, '{n} members on this node. Tap {add} to follow as a friend.', '{n} members on this node. Tap {add} to follow as a friend.')} parts={{ add: <Text style={styles.boldGreen}>{t('+ Add')}</Text> }} />
+                                    <Sentence text={tn(members.length, '{n} member on this node. Tap {add} to follow as a friend.', '{n} members on this node. Tap {add} to follow as a friend.')} parts={{ add: <Text style={styles.boldGreen}>{t('+ Add')}</Text> }} />
                                 </Text>
                                 ) : (
                                 // The node's profile not known yet, or its list not read yet on a community that says

@@ -2584,7 +2584,7 @@ export function MarketplacePage({ identity, marketClickCount = 0, openPostId, on
                                         <span className="text-xs text-amber-500 mt-0.5 font-semibold">
                                             {/* The English has always said "reviews" and "hours" whatever the count: both forms keep it. */}
                                             {req.bidderRating?.count > 0
-                                                ? tn(req.bidderRating.count, '★ {average} ({n} reviews)', '★ {average} ({n} reviews)', { average: formatNumber(req.bidderRating.average, 1) })
+                                                ? tn(req.bidderRating.count, '★ {average} ({n} review)', '★ {average} ({n} reviews)', { average: formatNumber(req.bidderRating.average, 1) })
                                                 : t('☆☆☆☆☆ No ratings yet')}
                                         </span>
                                         <span className="text-xs text-nature-500 dark:text-nature-400 mt-1">
@@ -2969,9 +2969,9 @@ export function MarketplacePage({ identity, marketClickCount = 0, openPostId, on
                                         <p className="text-[13px] leading-snug text-nature-700 dark:text-nature-400 mb-2">
                                             {/* The English has always said "beans" whatever the count: both forms keep it. */}
                                             {commissionLink.redeemable > 0
-                                                ? tn(commissionLink.redeemable / 100, '{community} owes this community {n} beans of work. Commissioning this listing calls some of that in — the beans come from the Commons pot, and the tab comes down.', '{community} owes this community {n} beans of work. Commissioning this listing calls some of that in — the beans come from the Commons pot, and the tab comes down.', { community: commissionLink.name.replace(/ Link$/, ''), n: formatHundredths(commissionLink.redeemable) })
+                                                ? tn(commissionLink.redeemable / 100, '{community} owes this community {n} bean of work. Commissioning this listing calls some of that in — the beans come from the Commons pot, and the tab comes down.', '{community} owes this community {n} beans of work. Commissioning this listing calls some of that in — the beans come from the Commons pot, and the tab comes down.', { community: commissionLink.name.replace(/ Link$/, ''), n: formatHundredths(commissionLink.redeemable) })
                                                 : commissionLink.ceiling > 0
-                                                    ? tn(commissionLink.ceiling / 100, 'Nothing is owed either way right now, so this would open a new tab of up to {n} beans — within the ceiling set for this link.', 'Nothing is owed either way right now, so this would open a new tab of up to {n} beans — within the ceiling set for this link.', { n: formatHundredths(commissionLink.ceiling) })
+                                                    ? tn(commissionLink.ceiling / 100, 'Nothing is owed either way right now, so this would open a new tab of up to {n} bean — within the ceiling set for this link.', 'Nothing is owed either way right now, so this would open a new tab of up to {n} beans — within the ceiling set for this link.', { n: formatHundredths(commissionLink.ceiling) })
                                                     : t('Nothing is owed either way right now, so this would open a new tab of beans — within the ceiling set for this link.')}
                                         </p>
                                         {/* CONTRAST, measured rather than eyeballed. This panel sits on

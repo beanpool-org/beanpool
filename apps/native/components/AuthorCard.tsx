@@ -52,7 +52,7 @@ const renderBeans = (rating: number): string => {
 };
 
 const reviewsLine = (average: number, count: number) =>
-    tn(count, '({average}) • {n} Reviews', '({average}) • {n} Reviews', { average: formatNumber(average, 1) });
+    tn(count, '({average}) • {n} Review', '({average}) • {n} Reviews', { average: formatNumber(average, 1) });
 
 /**
  * A person's ratings for a screen that shows them as a card. A visitors' view that hides who posted asks nothing. The card is

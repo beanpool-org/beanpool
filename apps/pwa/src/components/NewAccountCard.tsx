@@ -49,7 +49,7 @@ function comesBack(row: typeof ROWS[number], l: NewAccountLimit, now: number): s
  * "{n} Beans"); a language with plural forms writes its own.
  */
 function spanWords(hours: number): string {
-    return hours % 24 === 0 ? tn(hours / 24, '{n} days', '{n} days') : tn(hours, '{n} hours', '{n} hours');
+    return hours % 24 === 0 ? tn(hours / 24, '{n} day', '{n} days') : tn(hours, '{n} hour', '{n} hours');
 }
 
 /** The rule, in #1133's words, from the node's numbers (an older node without `endsWhen`: its fixed 72 hours). */

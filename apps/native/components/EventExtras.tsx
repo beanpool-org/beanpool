@@ -56,7 +56,7 @@ function offsetWords(minutes: number): string {
         case 120: return t('2 hours');
         case 60: return t('1 hour');
         case 30: return t('30 minutes');
-        default: return tn(minutes, '{n} minutes', '{n} minutes');
+        default: return tn(minutes, '{n} minute', '{n} minutes');
     }
 }
 

@@ -736,14 +736,14 @@ export function PublicProfilePage({ identity, pubkey, onBack, onMessage, onNavig
                             className="flex-1 flex flex-col items-center border-none bg-transparent cursor-pointer hover:opacity-85"
                         >
                             <span className="text-xl font-black text-nature-950 dark:text-white">{friendsCount}</span>
-                            <span className="text-[10px] font-bold text-nature-400 uppercase mt-0.5">{t('Friends')}</span>
+                            <span className="text-[10px] font-bold text-nature-400 uppercase mt-0.5">{tn(friendsCount, 'Friend', 'Friends')}</span>
                         </button>
                         <div className="w-[1px] h-8 bg-nature-200 dark:bg-nature-800" />
                         <div className="flex-1 flex flex-col items-center">
                             <span className="text-xl font-black text-nature-950 dark:text-white">
                                 {balanceInfo?.trustStats?.tradeCount ?? 0}
                             </span>
-                            <span className="text-[10px] font-bold text-nature-400 uppercase mt-0.5">{t('Trades')}</span>
+                            <span className="text-[10px] font-bold text-nature-400 uppercase mt-0.5">{tn(balanceInfo?.trustStats?.tradeCount ?? 0, 'Trade', 'Trades')}</span>
                         </div>
                     </div>
                 )}

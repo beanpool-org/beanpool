@@ -344,6 +344,6 @@ export function reminderBeforeWords(minutes: number): string {
         case 60: return t('1 hour before');
         case 30: return t('30 minutes before');
         // event-extras writes any other offset as "{n} minutes", one form for both.
-        default: return tn(minutes, '{n} minutes before', '{n} minutes before');
+        default: return tn(minutes, '{n} minute before', '{n} minutes before');
     }
 }

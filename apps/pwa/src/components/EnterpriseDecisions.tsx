@@ -258,7 +258,7 @@ export function ProposeScopedDecision({ treasuryKey, me, roll, balance, earnedSu
                     <label className={label} htmlFor="scoped-amount">{t('How many Beans?')}</label>
                     <input id="scoped-amount" className={input} inputMode="decimal" placeholder="40" value={amountText}
                         onChange={e => setAmountText(e.target.value)} aria-describedby="scoped-amount-help" />
-                    <p id="scoped-amount-help" className="m-0 mt-1 text-sm text-nature-700 dark:text-nature-300">{tn(Math.max(0, balance) / 100, 'It holds {n} Beans now.', 'It holds {n} Beans now.', { n: beansHeld(balance) })}</p>
+                    <p id="scoped-amount-help" className="m-0 mt-1 text-sm text-nature-700 dark:text-nature-300">{tn(Math.max(0, balance) / 100, 'It holds {n} Bean now.', 'It holds {n} Beans now.', { n: beansHeld(balance) })}</p>
                     {amountError && <p className="m-0 mt-1 text-sm text-amber-700 dark:text-amber-400 break-words">{amountError}</p>}
                     {amount && 'amount' in amount && person && (
                         <p className="m-0 mt-1 text-sm text-nature-900 dark:text-nature-100 break-words" data-testid="scoped-fee">{payOutFeeWords(amount.amount, person.name)}</p>

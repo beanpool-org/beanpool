@@ -845,7 +845,7 @@
   "/ Dy\u0004price per day": "/நாள்",
   "/ Wk\u0004price per week": "/வாரம்",
   "/ Mo\u0004price per month": "/மாதம்",
-  "({average}) • {n} Reviews|({average}) • {n} Reviews": {
+  "({average}) • {n} Review|({average}) • {n} Reviews": {
     "one": "({average}) • {n} மதிப்பாய்வு",
     "other": "({average}) • {n} மதிப்பாய்வுகள்"
   },
@@ -961,11 +961,11 @@
   "⏳ Pending Confirmation": "⏳ உறுதிப்படுத்தல் நிலுவையில் உள்ளது",
   "🤝 Accept Offer": "🤝 சலுகையை ஏற்றுக்கொள்",
   "✋ Fulfillment Requests ({n})": "✋ நிறைவேற்றல் கோரிக்கைகள் ({n})",
-  "★ {average} ({n} reviews)|★ {average} ({n} reviews)": {
+  "★ {average} ({n} review)|★ {average} ({n} reviews)": {
     "one": "★ {average} ({n} மதிப்பாய்வு)",
     "other": "★ {average} ({n} மதிப்பாய்வுகள்)"
   },
-  "{n} hours estimated|{n} hours estimated": {
+  "{n} hour estimated|{n} hours estimated": {
     "one": "மதிப்பிடப்பட்ட நேரம் {n} மணி",
     "other": "மதிப்பிடப்பட்ட நேரம் {n} மணிகள்"
   },
@@ -1034,7 +1034,7 @@
   "Recent Activity": "சமீபத்திய செயல்பாடு",
   "Member": "உறுப்பினர்",
   "{actor} joined the community": "{actor} சமூகத்தில் இணைந்தார்",
-  "{actor} traded with {target} for {n} Beans|{actor} traded with {target} for {n} Beans": {
+  "{actor} traded with {target} for {n} Bean|{actor} traded with {target} for {n} Beans": {
     "one": "{actor}, {target}-உடன் {n} பயறுக்குப் பரிமாறிக்கொண்டார்",
     "other": "{actor}, {target}-உடன் {n} பயறுகளுக்குப் பரிமாறிக்கொண்டார்"
   },
@@ -1139,7 +1139,7 @@
     "other": "📊 மொத்தம் {n} வாக்குகள் பதிவாகின"
   },
   "Hide voters list": "வாக்காளர் பட்டியலை மறை",
-  "View voters list, {n} votes|View voters list, {n} votes": {
+  "View voters list, {n} vote|View voters list, {n} votes": {
     "one": "வாக்காளர் பட்டியலைக் காண்க, {n} வாக்கு",
     "other": "வாக்காளர் பட்டியலைக் காண்க, {n} வாக்குகள்"
   },
@@ -1178,10 +1178,6 @@
   "Edit Your Review": "உங்கள் மதிப்பாய்வைத் திருத்துங்கள்",
   "Deal Complete!": "பரிமாற்றம் முடிந்தது!",
   "How was your experience with {name}?": "{name}-உடனான உங்கள் அனுபவம் எப்படி இருந்தது?",
-  "Rate {n} stars|Rate {n} stars": {
-    "one": "{n} நட்சத்திரம் என மதிப்பிடு",
-    "other": "{n} நட்சத்திரங்கள் என மதிப்பிடு"
-  },
   "Review comment": "மதிப்பாய்வுக் கருத்து",
   "Write a short review (optional)...": "குறுகிய மதிப்பாய்வை எழுதுங்கள் (விருப்பத்தேர்வு)...",
   "Skip for now": "இப்போதைக்குத் தவிர்",
@@ -1334,7 +1330,7 @@
   "Remove {name} from your friends?": "உங்கள் நண்பர்களிலிருந்து {name} என்பவரை நீக்கவா?",
   "Search callsign or public key": "கால்சைன் அல்லது பொதுச் சாவியைத் தேடுங்கள்",
   "🔍 Search callsign or public key...": "🔍 கால்சைன் அல்லது பொதுச் சாவியைத் தேடுங்கள்...",
-  "{n} members on this node. Tap {add} to follow as a friend.|{n} members on this node. Tap {add} to follow as a friend.": {
+  "{n} member on this node. Tap {add} to follow as a friend.|{n} members on this node. Tap {add} to follow as a friend.": {
     "one": "இந்தச் சர்வரில் {n} உறுப்பினர் உள்ளார். நண்பராகப் பின்தொடர {add} என்பதைத் தட்டுங்கள்.",
     "other": "இந்தச் சர்வரில் {n} உறுப்பினர்கள் உள்ளனர். நண்பராகப் பின்தொடர {add} என்பதைத் தட்டுங்கள்."
   },
@@ -1399,7 +1395,7 @@
   "Send Photo": "புகைப்படத்தை அனுப்பு",
   "Permission needed": "அனுமதி தேவை",
   "Camera access is required.": "கேமரா அணுகல் தேவை.",
-  "Release {n} Beans to the provider? This action cannot be undone.|Release {n} Beans to the provider? This action cannot be undone.": {
+  "Release {n} Bean to the provider? This action cannot be undone.|Release {n} Beans to the provider? This action cannot be undone.": {
     "one": "வழங்குபவருக்கு {n} பயறு விடுவிக்கவா? இந்தச் செயலை செயல்தவிர்க்க முடியாது.",
     "other": "வழங்குபவருக்கு {n} பயறு விடுவிக்கவா? இந்தச் செயலை செயல்தவிர்க்க முடியாது."
   },
@@ -1409,7 +1405,7 @@
   "Could not release the Beans.": "பயறுகளை விடுவிக்க முடியவில்லை.",
   "Keep": "வைத்திரு",
   "Deal": "ஒப்பந்தம்",
-  "Release {n} Beans to the provider? This action is final.|Release {n} Beans to the provider? This action is final.": {
+  "Release {n} Bean to the provider? This action is final.|Release {n} Beans to the provider? This action is final.": {
     "one": "வழங்குபவருக்கு {n} பயறு விடுவிக்கவா? இந்த முடிவு இறுதியானது.",
     "other": "வழங்குபவருக்கு {n} பயறு விடுவிக்கவா? இந்த முடிவு இறுதியானது."
   },
@@ -1435,13 +1431,9 @@
   "Leave a review for {title}": "{title}-க்கு மதிப்புரை எழுதுங்கள்",
   "Leave a review for deal": "ஒப்பந்தத்திற்கு மதிப்புரை எழுதுங்கள்",
   "⭐ Review": "⭐ மதிப்புரை",
-  "{n} Beans / hr|{n} Beans / hr": {
+  "{n} Bean / hr|{n} Beans / hr": {
     "one": "{n} பயறு / மணி",
     "other": "{n} பயறு / மணி"
-  },
-  "{n} Beans|{n} Beans": {
-    "one": "{n} பயறு",
-    "other": "{n} பயறு"
   },
   "⚠️ Action needed: release the Beans": "⚠️ நடவடிக்கை தேவை: பயறுகளை விடுவிக்கவும்",
   "Only release the Beans once the provider has done what you agreed. This can't be undone.": "வழங்குபவர் நீங்கள் ஒப்புக்கொண்டதைச் செய்த பிறகு மட்டுமே பயறுகளை விடுவிக்கவும். இந்தச் செயலை செயல்தவிர்க்க முடியாது.",
@@ -1539,11 +1531,11 @@
     "one": "{n} அழைப்பு அனுப்பப்பட்டது. அவர்கள் இணையும்போது அவர்களை இங்கே பார்க்கலாம்.",
     "other": "{n} அழைப்புகள் அனுப்பப்பட்டன. அவர்கள் இணையும்போது அவர்களை இங்கே பார்க்கலாம்."
   },
-  "Securing the chat for {n} people|Securing the chat for {n} people": {
+  "Securing the chat for {n} person|Securing the chat for {n} people": {
     "one": "{n} நபருக்கான அரட்டை பாதுகாக்கப்படுகிறது",
     "other": "{n} பேருக்கான அரட்டை பாதுகாக்கப்படுகிறது"
   },
-  "Securing the chat for {n} people… {done} of {n}|Securing the chat for {n} people… {done} of {n}": {
+  "Securing the chat for {n} person… {done} of {n}|Securing the chat for {n} people… {done} of {n}": {
     "one": "{n} நபருக்கான அரட்டை பாதுகாக்கப்படுகிறது… {n}-இல் {done}",
     "other": "{n} பேருக்கான அரட்டை பாதுகாக்கப்படுகிறது… {n}-இல் {done}"
   },
@@ -1578,7 +1570,7 @@
   "Couldn't reach your community. Check your connection and try again.": "உங்கள் சமூகத்தை இணைக்க முடியவில்லை. உங்கள் இணைப்பைச் சரிபார்த்துவிட்டு மீண்டும் முயற்சிக்கவும்.",
   "Asked today": "இன்று கேட்கப்பட்டது",
   "Asked yesterday": "நேற்று கேட்கப்பட்டது",
-  "Asked {n} days ago|Asked {n} days ago": {
+  "Asked {n} day ago|Asked {n} days ago": {
     "one": "{n} நாளுக்கு முன் கேட்கப்பட்டது",
     "other": "{n} நாட்களுக்கு முன் கேட்கப்பட்டது"
   },
@@ -1691,15 +1683,15 @@
   "This phone knew this name on another key, and the new key hasn't confirmed it was theirs.": "இந்த போன் இந்தப் பெயரை வேறொரு சாவியில் அறிந்திருந்தது, மேலும் புதிய சாவி இது தங்களுடையது என்பதை உறுதிப்படுத்தவில்லை.",
   "From your community's admins: {text}": "உங்கள் சமூக நிர்வாகிகளிடமிருந்து: {text}",
   "Notice: {text}": "அறிவிப்பு: {text}",
-  "{n} Beans held in trust.|{n} Beans held in trust.": {
+  "{n} Bean held in trust.|{n} Beans held in trust.": {
     "one": "{n} பயறு நம்பிக்கைப் பொறுப்பில் வைக்கப்பட்டுள்ளது.",
     "other": "{n} பயறுகள் நம்பிக்கைப் பொறுப்பில் வைக்கப்பட்டுள்ளன."
   },
-  "Payment of {n} Beans released to you.|Payment of {n} Beans released to you.": {
+  "Payment of {n} Bean released to you.|Payment of {n} Beans released to you.": {
     "one": "{n} பயறு கட்டணம் உங்களுக்கு விடுவிக்கப்பட்டது.",
     "other": "{n} பயறுகள் கட்டணம் உங்களுக்கு விடுவிக்கப்பட்டது."
   },
-  "Payment of {n} Beans released to the provider.|Payment of {n} Beans released to the provider.": {
+  "Payment of {n} Bean released to the provider.|Payment of {n} Beans released to the provider.": {
     "one": "{n} பயறு கட்டணம் வழங்குநருக்கு விடுவிக்கப்பட்டது.",
     "other": "{n} பயறுகள் கட்டணம் வழங்குநருக்கு விடுவிக்கப்பட்டது."
   },
@@ -2293,7 +2285,7 @@
   "2 hours before": "2 மணிநேரத்திற்கு முன்",
   "1 hour before": "1 மணிநேரத்திற்கு முன்",
   "30 minutes before": "30 நிமிடங்களுக்கு முன்",
-  "{n} minutes before|{n} minutes before": {
+  "{n} minute before|{n} minutes before": {
     "one": "{n} நிமிடத்திற்கு முன்",
     "other": "{n} நிமிடங்களுக்கு முன்"
   },
@@ -2482,7 +2474,7 @@
   "Share a post to Pulse →": "பல்ஸில் பதிவைப் பகிர் →",
   "Confirm authentication to link a sign-in to your account.": "உங்கள் கணக்குடன் உள்நுழைவை இணைக்க அங்கீகாரத்தை உறுதிப்படுத்தவும்.",
   "Sign-in failed. Try again.": "உள்நுழைவு தோல்வியடைந்தது. மீண்டும் முயற்சிக்கவும்.",
-  "Please choose a name of at least {n} characters.|Please choose a name of at least {n} characters.": {
+  "Please choose a name of at least {n} character.|Please choose a name of at least {n} characters.": {
     "one": "குறைந்தது {n} எழுத்துள்ள பெயரைத் தேர்ந்தெடுக்கவும்.",
     "other": "குறைந்தது {n} எழுத்துகள் கொண்ட பெயரைத் தேர்ந்தெடுக்கவும்."
   },
@@ -2627,7 +2619,7 @@
     "one": "{n} வாக்கு",
     "other": "{n} வாக்குகள்"
   },
-  "{n} credits|{n} credits": {
+  "{n} credit|{n} credits": {
     "one": "{n} வரவு",
     "other": "{n} வரவுகள்"
   },
@@ -2676,10 +2668,6 @@
     "one": "{n} மணி நேரம் மீதமுள்ளது",
     "other": "{n} மணி நேரங்கள் மீதமுள்ளன"
   },
-  "{n} days left|{n} days left": {
-    "one": "{n} நாள் மீதமுள்ளது",
-    "other": "{n} நாட்கள் மீதமுள்ளன"
-  },
   "Touches: {what}": "தொடர்புடையது: {what}",
   "Not Logged In": "உள்நுழையவில்லை",
   "You must be connected with an active account to vote.": "வாக்களிக்க நீங்கள் செயலில் உள்ள கணக்குடன் இணைக்கப்பட்டிருக்க வேண்டும்.",
@@ -2705,11 +2693,11 @@
   "ℹ️ You have an open decision. Wait for it to conclude before opening another.": "ℹ️ உங்களிடம் ஒரு திறந்த முடிவு உள்ளது. மற்றொன்றைத் தொடங்குவதற்கு முன் அது முடியும் வரை காத்திருக்கவும்.",
   "No open decisions right now": "தற்போது திறந்த முடிவுகள் எதுவும் இல்லை",
   "Community decisions appear here when members propose binding actions.": "உறுப்பினர்கள் கட்டுப்படுத்தும் நடவடிக்கைகளை முன்மொழியும் போது சமூக முடிவுகள் இங்கே தோன்றும்.",
-  "Balances are private: only the members who can vote in this see {name}'s balance and any debt. The Commons pool holds {n} beans.|Balances are private: only the members who can vote in this see {name}'s balance and any debt. The Commons pool holds {n} beans.": {
+  "Balances are private: only the members who can vote in this see {name}'s balance and any debt. The Commons pool holds {n} bean.|Balances are private: only the members who can vote in this see {name}'s balance and any debt. The Commons pool holds {n} beans.": {
     "one": "இருப்புகள் தனிப்பட்டவை: இதில் வாக்களிக்கக்கூடிய உறுப்பினர்கள் மட்டுமே {name}-இன் இருப்பையும் கடனையும் பார்க்க முடியும். பொதுத் தொகுப்பில் {n} பயறு உள்ளது.",
     "other": "இருப்புகள் தனிப்பட்டவை: இதில் வாக்களிக்கக்கூடிய உறுப்பினர்கள் மட்டுமே {name}-இன் இருப்பையும் கடனையும் பார்க்க முடியும். பொதுத் தொகுப்பில் {n} பயறுகள் உள்ளன."
   },
-  "{name}'s balance is −{n} beans. Removing them charges that {n} to the Commons pool, which currently holds {pool}.|{name}'s balance is −{n} beans. Removing them charges that {n} to the Commons pool, which currently holds {pool}.": {
+  "{name}'s balance is −{n} bean. Removing them charges that {n} to the Commons pool, which currently holds {pool}.|{name}'s balance is −{n} beans. Removing them charges that {n} to the Commons pool, which currently holds {pool}.": {
     "one": "{name}-இன் இருப்பு −{n} பயறு. அவர்களை நீக்குவது அந்த {n} பயறை பொதுத் தொகுப்பிற்குச் சுமத்தும், அதில் தற்போது {pool} உள்ளது.",
     "other": "{name}-இன் இருப்பு −{n} பயறுகள். அவர்களை நீக்குவது அந்த {n} பயறுகளைப் பொதுத் தொகுப்பிற்குச் சுமத்தும், அதில் தற்போது {pool} உள்ளது."
   },
@@ -2726,7 +2714,7 @@
   "Tally: Yes {yes} ({pct}%) · No {no}": "வாக்கு எண்ணிக்கை: ஆம் {yes} ({pct}%) · இல்லை {no}",
   "Needs {pct}%": "{pct}% தேவை",
   "Support progress": "ஆதரவு முன்னேற்றம்",
-  "Votes: {count} (Cost: {n} credits)|Votes: {count} (Cost: {n} credits)": {
+  "Votes: {count} (Cost: {n} credit)|Votes: {count} (Cost: {n} credits)": {
     "one": "வாக்குகள்: {count} (செலவு: {n} வரவு)",
     "other": "வாக்குகள்: {count} (செலவு: {n} வரவுகள்)"
   },
@@ -2788,15 +2776,15 @@
   "Option {n}": "விருப்பம் {n}",
   "Remove Option {n}": "விருப்பம் {n} ஐ அகற்று",
   "DURATION": "கால அளவு",
-  "{n} Days duration, selected|{n} Days duration, selected": {
+  "{n} Day duration, selected|{n} Days duration, selected": {
     "one": "{n} நாள் கால அளவு, தேர்ந்தெடுக்கப்பட்டது",
     "other": "{n} நாட்கள் கால அளவு, தேர்ந்தெடுக்கப்பட்டது"
   },
-  "{n} Days duration|{n} Days duration": {
+  "{n} Day duration|{n} Days duration": {
     "one": "{n} நாள் கால அளவு",
     "other": "{n} நாட்கள் கால அளவு"
   },
-  "{n} Days|{n} Days": {
+  "{n} Day|{n} Days": {
     "one": "{n} நாள்",
     "other": "{n} நாட்கள்"
   },
@@ -3284,7 +3272,7 @@
   "Your credit line is frozen": "உங்கள் கடன் வரம்பு முடக்கப்பட்டுள்ளது",
   "Your community's admins have frozen your credit line, so for now you can't spend into debit. You can still sell and receive Beans, and spend what you hold above zero. To ask why, or to have it opened again, ask one of the admins.": "உங்கள் சமூகத்தின் நிர்வாகிகள் உங்கள் கடன் வரம்பை முடக்கியுள்ளனர், எனவே இப்போதைக்கு நீங்கள் பற்றாக்குறையில் செலவிட முடியாது. நீங்கள் இன்னும் பயறை விற்கலாம், பெறலாம் மற்றும் பூஜ்ஜியத்திற்கு மேல் உள்ளதைச் செலவிடலாம். காரணம் கேட்க அல்லது அதை மீண்டும் திறக்க, நிர்வாகிகளில் ஒருவரிடம் கேளுங்கள்.",
   "Your community's admins have frozen the part of your credit line that comes from being a confirmed member; the rest works as before. To ask why, ask one of the admins.": "உறுதிப்படுத்தப்பட்ட உறுப்பினராக இருப்பதன் மூலம் வரும் உங்கள் கடன் வரம்பின் பகுதியை உங்கள் சமூகத்தின் நிர்வாகிகள் முடக்கியுள்ளனர்; மீதமுள்ளவை முன்போல் செயல்படுகின்றன. காரணம் கேட்க, நிர்வாகிகளில் ஒருவரிடம் கேளுங்கள்.",
-  "You are {n} Beans in debit. Selling or receiving Beans brings you back up, and once you are above zero you can spend what you hold.|You are {n} Beans in debit. Selling or receiving Beans brings you back up, and once you are above zero you can spend what you hold.": {
+  "You are {n} Bean in debit. Selling or receiving Beans brings you back up, and once you are above zero you can spend what you hold.|You are {n} Beans in debit. Selling or receiving Beans brings you back up, and once you are above zero you can spend what you hold.": {
     "one": "நீங்கள் {n} பயறு பற்றாக்குறையில் உள்ளீர்கள். பயறு விற்பனை செய்வதோ பெறுவதோ இருப்பை அதிகரிக்கும், பூஜ்ஜியத்திற்கு மேல் வந்ததும் இருப்பதைச் செலவிடலாம்.",
     "other": "நீங்கள் {n} பயறு பற்றாக்குறையில் உள்ளீர்கள். பயறு விற்பனை செய்வதோ பெறுவதோ இருப்பை அதிகரிக்கும், பூஜ்ஜியத்திற்கு மேல் வந்ததும் இருப்பதைச் செலவிடலாம்."
   },
@@ -3367,11 +3355,11 @@
   "Invalid Backing": "செல்லுபடியாகாத ஆதரவு",
   "Please enter 0 or a positive number of standing beans.": "தயவுசெய்து 0 அல்லது நேர்மறை எண்ணிக்கையிலான தகுதிப் பயறுகளை உள்ளிடவும்.",
   "Exceeds Available Standing": "கிடைக்கக்கூடிய தகுதியை விட அதிகம்",
-  "You have {n} Beans of standing available to back this project.|You have {n} Beans of standing available to back this project.": {
+  "You have {n} Bean of standing available to back this project.|You have {n} Beans of standing available to back this project.": {
     "one": "இந்தத் திட்டத்தை ஆதரிக்க உங்களிடம் {n} பயறு மதிப்புள்ள தகுதி உள்ளது.",
     "other": "இந்தத் திட்டத்தை ஆதரிக்க உங்களிடம் {n} பயறுகள் மதிப்புள்ள தகுதி உள்ளது."
   },
-  "You have {n} Beans of standing available to back this enterprise.|You have {n} Beans of standing available to back this enterprise.": {
+  "You have {n} Bean of standing available to back this enterprise.|You have {n} Beans of standing available to back this enterprise.": {
     "one": "இந்தக் கூட்டு முயற்சியை ஆதரிக்க உங்களிடம் {n} பயறு மதிப்புள்ள தகுதி உள்ளது.",
     "other": "இந்தக் கூட்டு முயற்சியை ஆதரிக்க உங்களிடம் {n} பயறுகள் மதிப்புள்ள தகுதி உள்ளது."
   },
@@ -3400,7 +3388,7 @@
   "Leader role has been transferred.": "தலைவர் பொறுப்பு மாற்றப்பட்டது.",
   "Lead keeper role has been transferred.": "முதன்மைப் பொறுப்பாளர் பொறுப்பு மாற்றப்பட்டது.",
   "Succession Proposed 🌱": "வாரிசுரிமை முன்மொழியப்பட்டது 🌱",
-  "Proposal submitted ({count} of {n} votes recorded).|Proposal submitted ({count} of {n} votes recorded).": {
+  "Proposal submitted ({count} of {n} vote recorded).|Proposal submitted ({count} of {n} votes recorded).": {
     "one": "முன்மொழிவு சமர்ப்பிக்கப்பட்டது ({n}-இல் {count} வாக்கு பதிவானது).",
     "other": "முன்மொழிவு சமர்ப்பிக்கப்பட்டது ({n}-இல் {count} வாக்குகள் பதிவாயின)."
   },
@@ -3566,7 +3554,7 @@
   "Net change": "நிகர மாற்றம்",
   "Loading ledger records…": "பேரேட்டுப் பதிவுகள் ஏற்றப்படுகின்றன…",
   "No transactions recorded for this period.": "இந்தக் காலக்கட்டத்தில் எந்தப் பரிவர்த்தனைகளும் பதிவாகவில்லை.",
-  "{flow}, {amount}, {what}, with {with}, {when}. Running balance {n} beans.|{flow}, {amount}, {what}, with {with}, {when}. Running balance {n} beans.": {
+  "{flow}, {amount}, {what}, with {with}, {when}. Running balance {n} bean.|{flow}, {amount}, {what}, with {with}, {when}. Running balance {n} beans.": {
     "one": "{flow}, {amount}, {what}, உடன் {with}, {when}. தற்போதைய இருப்பு {n} பயறு.",
     "other": "{flow}, {amount}, {what}, உடன் {with}, {when}. தற்போதைய இருப்பு {n} பயறுகள்."
   },
@@ -3678,7 +3666,7 @@
   "Nobody on the roll can be chosen for this.": "இதற்காகப் பட்டியலில் உள்ள எவரையும் தேர்ந்தெடுக்க முடியாது.",
   "How many Beans?": "எத்தனை பயறுகள்?",
   "Amount in Beans": "பயறுகளில் தொகை",
-  "It holds {n} Beans now.|It holds {n} Beans now.": {
+  "It holds {n} Bean now.|It holds {n} Beans now.": {
     "one": "இதில் இப்போது {n} பயறு உள்ளது.",
     "other": "இதில் இப்போது {n} பயறுகள் உள்ளன."
   },
@@ -3816,11 +3804,11 @@
   "This enterprise is winding down. Listings are inactive and cannot be bought. Any keeper can stop this during the 7-day grace period.": "இந்தக் கூட்டு முயற்சி முடித்துக்கொள்ளப்படுகிறது. பதிவுகள் செயலற்றவை மற்றும் அவற்றை வாங்க முடியாது. 7 நாள் சலுகைக் காலத்தில் எந்தவொரு பொறுப்பாளரும் இதை நிறுத்தலாம்.",
   "The 7-day grace period has elapsed. Ready to be finalised.": "7 நாள் சலுகைக் காலம் முடிவடைந்துவிட்டது. இறுதி செய்யத் தயாராக உள்ளது.",
   "Paused for the season": "பருவத்திற்காக இடைநிறுத்தப்பட்டது",
-  "Paused for the season. Credit held at {n} beans until {date}.|Paused for the season. Credit held at {n} beans until {date}.": {
+  "Paused for the season. Credit held at {n} bean until {date}.|Paused for the season. Credit held at {n} beans until {date}.": {
     "one": "பருவத்திற்காக இடைநிறுத்தப்பட்டது. கடன் {date} வரை {n} பயறாக நிறுத்தி வைக்கப்பட்டுள்ளது.",
     "other": "பருவத்திற்காக இடைநிறுத்தப்பட்டது. கடன் {date} வரை {n} பயறுகளாக நிறுத்தி வைக்கப்பட்டுள்ளது."
   },
-  "Paused for the season. Credit held at {n} beans.|Paused for the season. Credit held at {n} beans.": {
+  "Paused for the season. Credit held at {n} bean.|Paused for the season. Credit held at {n} beans.": {
     "one": "பருவத்திற்காக இடைநிறுத்தப்பட்டது. கடன் {n} பயறாக நிறுத்தி வைக்கப்பட்டுள்ளது.",
     "other": "பருவத்திற்காக இடைநிறுத்தப்பட்டது. கடன் {n} பயறுகளாக நிறுத்தி வைக்கப்பட்டுள்ளது."
   },
@@ -3837,11 +3825,11 @@
   "Cannot wind up an enterprise in deficit ({amount} 🫘). Debt must be resolved or written off first.": "பற்றாக்குறையில் உள்ள ஒரு கூட்டு முயற்சியை ({amount} 🫘) முடித்துக்கொள்ள முடியாது. முதலில் கடன் தீர்க்கப்பட வேண்டும் அல்லது தள்ளுபடி செய்யப்பட வேண்டும்.",
   "Cancelling wind-up restores {name} to active status immediately. Collaborators remain appointed and listings can resume.": "முடித்துக்கொள்ளும் செயல்முறையை ரத்து செய்வது {name}-ஐ உடனடியாகச் செயலில் உள்ள நிலைக்கு மீட்டமைக்கிறது. பங்களிப்பாளர்கள் நியமிக்கப்பட்ட நிலையிலேயே தொடர்வார்கள் மற்றும் பதிவுகள் மீண்டும் தொடங்கலாம்.",
   "Cancelling wind-up restores {name} to active status immediately. Keepers remain appointed and listings can resume.": "முடித்துக்கொள்ளும் செயல்முறையை ரத்து செய்வது {name}-ஐ உடனடியாகச் செயலில் உள்ள நிலைக்கு மீட்டமைக்கிறது. பொறுப்பாளர்கள் நியமிக்கப்பட்ட நிலையிலேயே தொடர்வார்கள் மற்றும் பதிவுகள் மீண்டும் தொடங்கலாம்.",
-  "The 7-day grace period has elapsed. Finalising sweeps {n} beans to the Commons, releases all collaborators, and closes {name} for good.|The 7-day grace period has elapsed. Finalising sweeps {n} beans to the Commons, releases all collaborators, and closes {name} for good.": {
+  "The 7-day grace period has elapsed. Finalising sweeps {n} bean to the Commons, releases all collaborators, and closes {name} for good.|The 7-day grace period has elapsed. Finalising sweeps {n} beans to the Commons, releases all collaborators, and closes {name} for good.": {
     "one": "7 நாள் சலுகைக் காலம் முடிவடைந்துவிட்டது. இறுதி செய்வது {n} பயறைப் பொதுவுக்கு மாற்றுகிறது, அனைத்துப் பங்களிப்பாளர்களையும் விடுவிக்கிறது மற்றும் {name}-ஐ நிரந்தரமாக மூடுகிறது.",
     "other": "7 நாள் சலுகைக் காலம் முடிவடைந்துவிட்டது. இறுதி செய்வது {n} பயறுகளைப் பொதுவுக்கு மாற்றுகிறது, அனைத்துப் பங்களிப்பாளர்களையும் விடுவிக்கிறது மற்றும் {name}-ஐ நிரந்தரமாக மூடுகிறது."
   },
-  "The 7-day grace period has elapsed. Finalising sweeps {n} beans to the Commons, releases all keepers, and closes {name} for good.|The 7-day grace period has elapsed. Finalising sweeps {n} beans to the Commons, releases all keepers, and closes {name} for good.": {
+  "The 7-day grace period has elapsed. Finalising sweeps {n} bean to the Commons, releases all keepers, and closes {name} for good.|The 7-day grace period has elapsed. Finalising sweeps {n} beans to the Commons, releases all keepers, and closes {name} for good.": {
     "one": "7 நாள் சலுகைக் காலம் முடிவடைந்துவிட்டது. இறுதி செய்வது {n} பயறைப் பொதுவுக்கு மாற்றுகிறது, அனைத்துப் பொறுப்பாளர்களையும் விடுவிக்கிறது மற்றும் {name}-ஐ நிரந்தரமாக மூடுகிறது.",
     "other": "7 நாள் சலுகைக் காலம் முடிவடைந்துவிட்டது. இறுதி செய்வது {n} பயறுகளைப் பொதுவுக்கு மாற்றுகிறது, அனைத்துப் பொறுப்பாளர்களையும் விடுவிக்கிறது மற்றும் {name}-ஐ நிரந்தரமாக மூடுகிறது."
   },
@@ -3922,19 +3910,19 @@
   "A member": "ஓர் உறுப்பினர்",
   "Removing {name} as a collaborator": "{name}-ஐப் பங்களிப்பாளர் பொறுப்பிலிருந்து நீக்குகிறது",
   "Removing {name} as a keeper": "{name}-ஐப் பொறுப்பாளர் பொறுப்பிலிருந்து நீக்குகிறது",
-  "Adding {name} as a collaborator, backing {n} beans|Adding {name} as a collaborator, backing {n} beans": {
+  "Adding {name} as a collaborator, backing {n} bean|Adding {name} as a collaborator, backing {n} beans": {
     "one": "{name}-ஐப் பங்களிப்பாளராகச் சேர்க்கிறது, {n} பயறு ஆதரவளிக்கிறது",
     "other": "{name}-ஐப் பங்களிப்பாளராகச் சேர்க்கிறது, {n} பயறுகள் ஆதரவளிக்கிறது"
   },
-  "Adding {name} as a keeper, backing {n} beans|Adding {name} as a keeper, backing {n} beans": {
+  "Adding {name} as a keeper, backing {n} bean|Adding {name} as a keeper, backing {n} beans": {
     "one": "{name}-ஐப் பொறுப்பாளராகச் சேர்க்கிறது, {n} பயறு ஆதரவளிக்கிறது",
     "other": "{name}-ஐப் பொறுப்பாளராகச் சேர்க்கிறது, {n} பயறுகள் ஆதரவளிக்கிறது"
   },
-  "Adding {name} as a collaborator, with {n} beans of named backing|Adding {name} as a collaborator, with {n} beans of named backing": {
+  "Adding {name} as a collaborator, with {n} bean of named backing|Adding {name} as a collaborator, with {n} beans of named backing": {
     "one": "{name}-ஐப் பங்களிப்பாளராகச் சேர்க்கிறது, பெயரிடப்பட்ட {n} பயறு ஆதரவுடன்",
     "other": "{name}-ஐப் பங்களிப்பாளராகச் சேர்க்கிறது, பெயரிடப்பட்ட {n} பயறுகள் ஆதரவுடன்"
   },
-  "Adding {name} as a keeper, with {n} beans of named backing|Adding {name} as a keeper, with {n} beans of named backing": {
+  "Adding {name} as a keeper, with {n} bean of named backing|Adding {name} as a keeper, with {n} beans of named backing": {
     "one": "{name}-ஐப் பொறுப்பாளராகச் சேர்க்கிறது, பெயரிடப்பட்ட {n} பயறு ஆதரவுடன்",
     "other": "{name}-ஐப் பொறுப்பாளராகச் சேர்க்கிறது, பெயரிடப்பட்ட {n} பயறுகள் ஆதரவுடன்"
   },
@@ -3960,11 +3948,11 @@
   "The lead keeper approved you. You become a keeper when the other keepers' 3-day objection window ends ({time}).": "முதன்மைப் பொறுப்பாளர் உங்களுக்கு ஒப்புதல் அளித்துள்ளார். மற்ற பொறுப்பாளர்களின் 3 நாள் ஆட்சேபனை கால அவகாசம் முடியும் போது ({time}) நீங்கள் பொறுப்பாளராவீர்கள்.",
   "Their standing covers this pledge.": "அவர்களின் தகுதி இந்த உறுதிமொழியை ஈடுசெய்கிறது.",
   "Their standing doesn't cover this pledge right now, so it can't be approved yet.": "அவர்களின் தகுதி இப்போது இந்த உறுதிமொழியை ஈடுசெய்யவில்லை, எனவே இன்னும் அங்கீகரிக்க முடியாது.",
-  "{yes} yes, {no} no. Needs {need} yes of {n} collaborators.|{yes} yes, {no} no. Needs {need} yes of {n} collaborators.": {
+  "{yes} yes, {no} no. Needs {need} yes of {n} collaborator.|{yes} yes, {no} no. Needs {need} yes of {n} collaborators.": {
     "one": "{yes} ஆம், {no} இல்லை. {n} பங்களிப்பாளரில் {need} 'ஆம்' தேவை.",
     "other": "{yes} ஆம், {no} இல்லை. {n} பங்களிப்பாளர்களில் {need} 'ஆம்' தேவை."
   },
-  "{yes} yes, {no} no. Needs {need} yes of {n} keepers.|{yes} yes, {no} no. Needs {need} yes of {n} keepers.": {
+  "{yes} yes, {no} no. Needs {need} yes of {n} keeper.|{yes} yes, {no} no. Needs {need} yes of {n} keepers.": {
     "one": "{yes} ஆம், {no} இல்லை. {n} பொறுப்பாளரில் {need} 'ஆம்' தேவை.",
     "other": "{yes} ஆம், {no} இல்லை. {n} பொறுப்பாளர்களில் {need} 'ஆம்' தேவை."
   },
@@ -3980,11 +3968,11 @@
   "The candidate is no longer an active keeper.": "வேட்பாளர் இனி செயலில் உள்ள பொறுப்பாளர் அல்ல.",
   "NEW LEADER CHOSEN AUTOMATICALLY": "புதிய தலைவர் தானாகவே தேர்ந்தெடுக்கப்பட்டார்",
   "NEW LEAD CHOSEN AUTOMATICALLY": "புதிய முதன்மைப் பொறுப்பாளர் தானாகவே தேர்ந்தெடுக்கப்பட்டார்",
-  "LEADER INACTIVE ({n} DAYS)|LEADER INACTIVE ({n} DAYS)": {
+  "LEADER INACTIVE ({n} DAY)|LEADER INACTIVE ({n} DAYS)": {
     "one": "தலைவர் செயலற்ற நிலை ({n} நாள்)",
     "other": "தலைவர் செயலற்ற நிலை ({n} நாட்கள்)"
   },
-  "LEAD KEEPER INACTIVE ({n} DAYS)|LEAD KEEPER INACTIVE ({n} DAYS)": {
+  "LEAD KEEPER INACTIVE ({n} DAY)|LEAD KEEPER INACTIVE ({n} DAYS)": {
     "one": "முதன்மைப் பொறுப்பாளர் செயலற்ற நிலை ({n} நாள்)",
     "other": "முதன்மைப் பொறுப்பாளர் செயலற்ற நிலை ({n} நாட்கள்)"
   },
@@ -4025,7 +4013,7 @@
   "This community already has an owner": "இந்தச் சமூகத்திற்கு ஏற்கனவே ஓர் உரிமையாளர் உள்ளார்",
   "Only a server with no owner yet can be claimed. Ask its owner to make you one.": "இதுவரை உரிமையாளர் இல்லாத சர்வரை மட்டுமே உரிமை கோர முடியும். அதன் உரிமையாளரிடம் உங்களை ஒருவராக்கக் கேளுங்கள்.",
   "This server has no claim code. Restart it to make one.": "இந்த சர்வரில் உரிமை கோரல் குறியீடு இல்லை. ஒன்றை உருவாக்க அதை மறுதொடக்கம் செய்யவும்.",
-  "The server is busy. Try again in {n} seconds.|The server is busy. Try again in {n} seconds.": {
+  "The server is busy. Try again in {n} second.|The server is busy. Try again in {n} seconds.": {
     "one": "சர்வர் பிஸியாக உள்ளது. {n} வினாடியில் மீண்டும் முயற்சிக்கவும்.",
     "other": "சர்வர் பிஸியாக உள்ளது. {n} வினாடிகளில் மீண்டும் முயற்சிக்கவும்."
   },
@@ -4552,7 +4540,7 @@
   "From {address}": "{address}-இலிருந்து",
   "On the computer, type {code}": "கணினியில், {code}-ஐத் தட்டச்சு செய்யவும்",
   "Done ({time})": "முடிந்தது ({time})",
-  "Too many tries from this network. Wait {n} seconds and try again.|Too many tries from this network. Wait {n} seconds and try again.": {
+  "Too many tries from this network. Wait {n} second and try again.|Too many tries from this network. Wait {n} seconds and try again.": {
     "one": "இந்த நெட்வொர்க்கிலிருந்து அதிக முயற்சிகள் செய்யப்பட்டுள்ளன. {n} வினாடி காத்திருந்து மீண்டும் முயற்சிக்கவும்.",
     "other": "இந்த நெட்வொர்க்கிலிருந்து அதிக முயற்சிகள் செய்யப்பட்டுள்ளன. {n} வினாடிகள் காத்திருந்து மீண்டும் முயற்சிக்கவும்."
   },
@@ -5036,8 +5024,6 @@
   "Hey there! Take the 60-second working style quiz on your profile so we can see how we work best together! ⚡": "வணக்கம்! நாம் எப்படிச் சிறப்பாக இணைந்து செயல்பட முடியும் என்பதை அறிய உங்கள் சுயவிவரத்தில் உள்ள 60 வினாடி வினாடிவினாவை எடுங்கள்! ⚡",
   "💬 Nudge {name} in Chat": "💬 அரட்டையில் {name}-ஐ நினைவூட்டு",
   "💬 Nudge Member in Chat": "💬 அரட்டையில் உறுப்பினரை நினைவூட்டு",
-  "Trades": "வர்த்தகங்கள்",
-  "Partners": "கூட்டாளர்கள்",
   "Completion": "நிறைவு",
   "👥 {n} connection in common|👥 {n} connections in common": {
     "one": "👥 பொதுவான {n} இணைப்பு",
@@ -5116,7 +5102,7 @@
   "Show {place} on a map": "வரைபடத்தில் {place}-ஐக் காட்டு",
   "Show on map": "வரைபடத்தில் காட்டு",
   "NOTE FOR PEOPLE WHO ARE GOING": "கலந்துகொள்பவர்களுக்கான குறிப்பு",
-  "Who's going, {n} replies|Who's going, {n} replies": {
+  "Who's going, {n} reply|Who's going, {n} replies": {
     "one": "யார் செல்கிறார்கள், {n} பதில்",
     "other": "யார் செல்கிறார்கள், {n} பதில்கள்"
   },
@@ -5133,7 +5119,7 @@
   "2 hours": "2 மணிநேரம்",
   "1 hour": "1 மணிநேரம்",
   "30 minutes": "30 நிமிடங்கள்",
-  "{n} minutes|{n} minutes": {
+  "{n} minute|{n} minutes": {
     "one": "{n} நிமிடம்",
     "other": "{n} நிமிடங்கள்"
   },
@@ -5292,7 +5278,7 @@
   "Offer →": "சலுகை →",
   "Report price estimate for {name}": "{name}-க்கான விலை மதிப்பீட்டைப் புகாரளி",
   "💡 Community Pricing Guide": "💡 சமூக விலைக் கையேடு",
-  "{n} items & services benchmarked|{n} items & services benchmarked": {
+  "{n} item or service benchmarked|{n} items & services benchmarked": {
     "one": "{n} பொருள் & சேவை மதிப்பிடப்பட்டுள்ளது",
     "other": "{n} பொருட்கள் & சேவைகள் மதிப்பிடப்பட்டுள்ளன"
   },
@@ -5840,7 +5826,7 @@
   "\"{title}\" stayed behind: {reason}": "\"{title}\" பின்தங்கியது: {reason}",
   "{name} takes a Need once you have listed an Offer there. List one, and you will be asked again.": "நீங்கள் அங்கே ஒரு சலுகையைப் பட்டியலிட்ட பிறகே {name} ஒரு தேவையை ஏற்கும். ஒன்றைப் பட்டியலிடுங்கள், உங்களிடம் மீண்டும் கேட்கப்படும்.",
   "Poll": "வாக்கெடுப்பு",
-  "Only confirmed members, past {pct}% of their floor or in debit with no sale for {n} days. Their trades are never shown.|Only confirmed members, past {pct}% of their floor or in debit with no sale for {n} days. Their trades are never shown.": {
+  "Only confirmed members, past {pct}% of their floor or in debit with no sale for {n} day. Their trades are never shown.|Only confirmed members, past {pct}% of their floor or in debit with no sale for {n} days. Their trades are never shown.": {
     "one": "உறுதிப்படுத்தப்பட்ட உறுப்பினர்கள் மட்டுமே: தங்களின் வரம்பில் {pct}%-ஐக் கடந்தவர்கள் அல்லது {n} நாள் விற்பனை இல்லாமல் கடனில் உள்ளவர்கள். அவர்களின் வர்த்தகங்கள் காட்டப்படாது.",
     "other": "உறுதிப்படுத்தப்பட்ட உறுப்பினர்கள் மட்டுமே: தங்களின் வரம்பில் {pct}%-ஐக் கடந்தவர்கள் அல்லது {n} நாட்கள் விற்பனை இல்லாமல் கடனில் உள்ளவர்கள். அவர்களின் வர்த்தகங்கள் காட்டப்படாது."
   },
@@ -6855,19 +6841,19 @@
     "one": "இடைநிறுத்தத்திற்காக வைக்கப்பட்ட கடன் வரம்பு {n} நாளில் காலாவதியாகிறது",
     "other": "இடைநிறுத்தத்திற்காக வைக்கப்பட்ட கடன் வரம்பு {n} நாட்களில் காலாவதியாகிறது"
   },
-  "Pausing for the season holds your credit line at {n} beans until {date} and pauses active listings so members cannot buy. Any collaborator can resume at any time.|Pausing for the season holds your credit line at {n} beans until {date} and pauses active listings so members cannot buy. Any collaborator can resume at any time.": {
+  "Pausing for the season holds your credit line at {n} bean until {date} and pauses active listings so members cannot buy. Any collaborator can resume at any time.|Pausing for the season holds your credit line at {n} beans until {date} and pauses active listings so members cannot buy. Any collaborator can resume at any time.": {
     "one": "பருவத்திற்காக இடைநிறுத்துவது உங்கள் கடன் வரம்பை {date} வரை {n} பயறாக வைத்திருக்கும் மற்றும் செயலில் உள்ள பதிவுகளை இடைநிறுத்தும், இதனால் உறுப்பினர்கள் வாங்க முடியாது. எந்தவொரு பங்களிப்பாளரும் எப்போது வேண்டுமானாலும் மீண்டும் தொடங்கலாம்.",
     "other": "பருவத்திற்காக இடைநிறுத்துவது உங்கள் கடன் வரம்பை {date} வரை {n} பயறுகளாக வைத்திருக்கும் மற்றும் செயலில் உள்ள பதிவுகளை இடைநிறுத்தும், இதனால் உறுப்பினர்கள் வாங்க முடியாது. எந்தவொரு பங்களிப்பாளரும் எப்போது வேண்டுமானாலும் மீண்டும் தொடங்கலாம்."
   },
-  "Pausing for the season holds your credit line at {n} beans for up to 90 days and pauses active listings so members cannot buy. Any collaborator can resume at any time.|Pausing for the season holds your credit line at {n} beans for up to 90 days and pauses active listings so members cannot buy. Any collaborator can resume at any time.": {
+  "Pausing for the season holds your credit line at {n} bean for up to 90 days and pauses active listings so members cannot buy. Any collaborator can resume at any time.|Pausing for the season holds your credit line at {n} beans for up to 90 days and pauses active listings so members cannot buy. Any collaborator can resume at any time.": {
     "one": "பருவத்திற்காக இடைநிறுத்துவது உங்கள் கடன் வரம்பை 90 நாட்கள் வரை {n} பயறாக வைத்திருக்கும் மற்றும் செயலில் உள்ள பதிவுகளை இடைநிறுத்தும், இதனால் உறுப்பினர்கள் வாங்க முடியாது. எந்தவொரு பங்களிப்பாளரும் எப்போது வேண்டுமானாலும் மீண்டும் தொடங்கலாம்.",
     "other": "பருவத்திற்காக இடைநிறுத்துவது உங்கள் கடன் வரம்பை 90 நாட்கள் வரை {n} பயறுகளாக வைத்திருக்கும் மற்றும் செயலில் உள்ள பதிவுகளை இடைநிறுத்தும், இதனால் உறுப்பினர்கள் வாங்க முடியாது. எந்தவொரு பங்களிப்பாளரும் எப்போது வேண்டுமானாலும் மீண்டும் தொடங்கலாம்."
   },
-  "Pausing for the season holds your credit line at {n} beans until {date} and pauses active listings so members cannot buy. Any keeper can resume at any time.|Pausing for the season holds your credit line at {n} beans until {date} and pauses active listings so members cannot buy. Any keeper can resume at any time.": {
+  "Pausing for the season holds your credit line at {n} bean until {date} and pauses active listings so members cannot buy. Any keeper can resume at any time.|Pausing for the season holds your credit line at {n} beans until {date} and pauses active listings so members cannot buy. Any keeper can resume at any time.": {
     "one": "பருவத்திற்காக இடைநிறுத்துவது உங்கள் கடன் வரம்பை {date} வரை {n} பயறாக வைத்திருக்கும் மற்றும் செயலில் உள்ள பதிவுகளை இடைநிறுத்தும், இதனால் உறுப்பினர்கள் வாங்க முடியாது. எந்தவொரு பொறுப்பாளரும் எப்போது வேண்டுமானாலும் மீண்டும் தொடங்கலாம்.",
     "other": "பருவத்திற்காக இடைநிறுத்துவது உங்கள் கடன் வரம்பை {date} வரை {n} பயறுகளாக வைத்திருக்கும் மற்றும் செயலில் உள்ள பதிவுகளை இடைநிறுத்தும், இதனால் உறுப்பினர்கள் வாங்க முடியாது. எந்தவொரு பொறுப்பாளரும் எப்போது வேண்டுமானாலும் மீண்டும் தொடங்கலாம்."
   },
-  "Pausing for the season holds your credit line at {n} beans for up to 90 days and pauses active listings so members cannot buy. Any keeper can resume at any time.|Pausing for the season holds your credit line at {n} beans for up to 90 days and pauses active listings so members cannot buy. Any keeper can resume at any time.": {
+  "Pausing for the season holds your credit line at {n} bean for up to 90 days and pauses active listings so members cannot buy. Any keeper can resume at any time.|Pausing for the season holds your credit line at {n} beans for up to 90 days and pauses active listings so members cannot buy. Any keeper can resume at any time.": {
     "one": "பருவத்திற்காக இடைநிறுத்துவது உங்கள் கடன் வரம்பை 90 நாட்கள் வரை {n} பயறாக வைத்திருக்கும் மற்றும் செயலில் உள்ள பதிவுகளை இடைநிறுத்தும், இதனால் உறுப்பினர்கள் வாங்க முடியாது. எந்தவொரு பொறுப்பாளரும் எப்போது வேண்டுமானாலும் மீண்டும் தொடங்கலாம்.",
     "other": "பருவத்திற்காக இடைநிறுத்துவது உங்கள் கடன் வரம்பை 90 நாட்கள் வரை {n} பயறுகளாக வைத்திருக்கும் மற்றும் செயலில் உள்ள பதிவுகளை இடைநிறுத்தும், இதனால் உறுப்பினர்கள் வாங்க முடியாது. எந்தவொரு பொறுப்பாளரும் எப்போது வேண்டுமானாலும் மீண்டும் தொடங்கலாம்."
   },
@@ -7161,5 +7147,17 @@
   "Couldn't save your contacts on this phone. Try again.": "உங்கள் தொடர்புகளை இந்தத் தொலைபேசியில் சேமிக்க முடியவில்லை. மீண்டும் முயலவும்.",
   "Photo failed to load": "புகைப்படத்தை ஏற்றுவதில் தோல்வி",
   "Next ({n} of {count})": "அடுத்து ({n} / {count})",
-  "Posting here needs a photo you choose.": "இங்கே இடுகையிட நீங்களே தேர்ந்தெடுத்த புகைப்படம் தேவை."
+  "Posting here needs a photo you choose.": "இங்கே இடுகையிட நீங்களே தேர்ந்தெடுத்த புகைப்படம் தேவை.",
+  "Friend|Friends": {
+    "one": "நண்பர்கள்",
+    "other": "நண்பர்கள்"
+  },
+  "Trade|Trades": {
+    "one": "வர்த்தகங்கள்",
+    "other": "வர்த்தகங்கள்"
+  },
+  "Partner|Partners": {
+    "one": "கூட்டாளர்கள்",
+    "other": "கூட்டாளர்கள்"
+  }
 }

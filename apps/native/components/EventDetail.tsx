@@ -647,7 +647,7 @@ export function EventDetail({ post, openMembership = false, onLocalCommunity = f
                             style={styles.hostRowBtn}
                             accessibilityRole="button"
                             accessibilityState={{ expanded: showRsvps }}
-                            accessibilityLabel={tn(rsvps!.length, "Who's going, {n} replies", "Who's going, {n} replies")}
+                            accessibilityLabel={tn(rsvps!.length, "Who's going, {n} reply", "Who's going, {n} replies")}
                         >
                             <Text style={styles.hostRowText} numberOfLines={1}>{t("Who's going ({n})", { n: rsvps!.length })}</Text>
                             <Text style={styles.hostRowText}>{showRsvps ? '▲' : '▼'}</Text>

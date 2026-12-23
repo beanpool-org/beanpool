@@ -73,7 +73,7 @@ function say(text: string): string {
  * (formatHundredths; one English form, as debtBeans() writes it). Anything but whole hundredths reads "—".
  */
 function beansWords(c: number): string {
-    return tn(c / 100, '{n} Beans', '{n} Beans', { n: formatHundredths(c) });
+    return tn(c / 100, '{n} Bean', '{n} Beans', { n: formatHundredths(c) });
 }
 
 export { ErrorBoundary };
@@ -902,7 +902,7 @@ export default function NamesListScreen() {
                     <>
                         <Text style={styles.body}>
                             {tn(mode.body.settings.quietDays,
-                                'Only confirmed members, past {pct}% of their floor or in debit with no sale for {n} days. Their trades are never shown.',
+                                'Only confirmed members, past {pct}% of their floor or in debit with no sale for {n} day. Their trades are never shown.',
                                 'Only confirmed members, past {pct}% of their floor or in debit with no sale for {n} days. Their trades are never shown.',
                                 { pct: mode.body.settings.debtLinePct })}
                         </Text>

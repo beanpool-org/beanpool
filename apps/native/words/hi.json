@@ -845,7 +845,7 @@
   "/ Dy\u0004price per day": "/ दिन",
   "/ Wk\u0004price per week": "/ हफ़्ता",
   "/ Mo\u0004price per month": "/ महीना",
-  "({average}) • {n} Reviews|({average}) • {n} Reviews": {
+  "({average}) • {n} Review|({average}) • {n} Reviews": {
     "one": "({average}) • {n} समीक्षा",
     "other": "({average}) • {n} समीक्षाएं"
   },
@@ -961,11 +961,11 @@
   "⏳ Pending Confirmation": "⏳ पुष्टि लंबित",
   "🤝 Accept Offer": "🤝 प्रस्ताव स्वीकार करें",
   "✋ Fulfillment Requests ({n})": "✋ पूर्ति अनुरोध ({n})",
-  "★ {average} ({n} reviews)|★ {average} ({n} reviews)": {
+  "★ {average} ({n} review)|★ {average} ({n} reviews)": {
     "one": "★ {average} ({n} समीक्षा)",
     "other": "★ {average} ({n} समीक्षाएं)"
   },
-  "{n} hours estimated|{n} hours estimated": {
+  "{n} hour estimated|{n} hours estimated": {
     "one": "{n} घंटा अनुमानित",
     "other": "{n} घंटे अनुमानित"
   },
@@ -1034,7 +1034,7 @@
   "Recent Activity": "हाल की गतिविधि",
   "Member": "सदस्य",
   "{actor} joined the community": "{actor} समुदाय में शामिल हुए",
-  "{actor} traded with {target} for {n} Beans|{actor} traded with {target} for {n} Beans": {
+  "{actor} traded with {target} for {n} Bean|{actor} traded with {target} for {n} Beans": {
     "one": "{actor} ने {target} के साथ {n} फलियों का सौदा किया",
     "other": "{actor} ने {target} के साथ {n} फलियों का सौदा किया"
   },
@@ -1139,7 +1139,7 @@
     "other": "📊 कुल {n} वोट डाले गए"
   },
   "Hide voters list": "मतदाताओं की सूची छिपाएँ",
-  "View voters list, {n} votes|View voters list, {n} votes": {
+  "View voters list, {n} vote|View voters list, {n} votes": {
     "one": "मतदाताओं की सूची देखें, {n} वोट",
     "other": "मतदाताओं की सूची देखें, {n} वोट"
   },
@@ -1178,10 +1178,6 @@
   "Edit Your Review": "अपनी समीक्षा संपादित करें",
   "Deal Complete!": "सौदा संपन्न!",
   "How was your experience with {name}?": "{name} के साथ आपका अनुभव कैसा रहा?",
-  "Rate {n} stars|Rate {n} stars": {
-    "one": "{n} स्टार दें",
-    "other": "{n} स्टार दें"
-  },
   "Review comment": "समीक्षा टिप्पणी",
   "Write a short review (optional)...": "एक संक्षिप्त समीक्षा लिखें (वैकल्पिक)...",
   "Skip for now": "अभी के लिए छोड़ें",
@@ -1334,7 +1330,7 @@
   "Remove {name} from your friends?": "क्या {name} को आपके मित्रों से हटाएँ?",
   "Search callsign or public key": "Callsign या सार्वजनिक कुंजी खोजें",
   "🔍 Search callsign or public key...": "🔍 Callsign या सार्वजनिक कुंजी खोजें...",
-  "{n} members on this node. Tap {add} to follow as a friend.|{n} members on this node. Tap {add} to follow as a friend.": {
+  "{n} member on this node. Tap {add} to follow as a friend.|{n} members on this node. Tap {add} to follow as a friend.": {
     "one": "इस नोड पर {n} सदस्य है। मित्र के रूप में अनुसरण करने के लिए {add} पर टैप करें।",
     "other": "इस नोड पर {n} सदस्य हैं। मित्र के रूप में अनुसरण करने के लिए {add} पर टैप करें।"
   },
@@ -1399,7 +1395,7 @@
   "Send Photo": "फ़ोटो भेजें",
   "Permission needed": "अनुमति आवश्यक है",
   "Camera access is required.": "कैमरा एक्सेस आवश्यक है।",
-  "Release {n} Beans to the provider? This action cannot be undone.|Release {n} Beans to the provider? This action cannot be undone.": {
+  "Release {n} Bean to the provider? This action cannot be undone.|Release {n} Beans to the provider? This action cannot be undone.": {
     "one": "प्रदाता को {n} फली जारी करें? यह कार्रवाई पूर्ववत नहीं की जा सकती।",
     "other": "प्रदाता को {n} फलियाँ जारी करें? यह कार्रवाई पूर्ववत नहीं की जा सकती।"
   },
@@ -1409,7 +1405,7 @@
   "Could not release the Beans.": "फलियाँ जारी नहीं की जा सकीं।",
   "Keep": "रखें",
   "Deal": "सौदा",
-  "Release {n} Beans to the provider? This action is final.|Release {n} Beans to the provider? This action is final.": {
+  "Release {n} Bean to the provider? This action is final.|Release {n} Beans to the provider? This action is final.": {
     "one": "प्रदाता को {n} फली जारी करें? यह कार्रवाई अंतिम है।",
     "other": "प्रदाता को {n} फलियाँ जारी करें? यह कार्रवाई अंतिम है।"
   },
@@ -1435,13 +1431,9 @@
   "Leave a review for {title}": "{title} के लिए समीक्षा लिखें",
   "Leave a review for deal": "सौदे के लिए समीक्षा लिखें",
   "⭐ Review": "⭐ समीक्षा",
-  "{n} Beans / hr|{n} Beans / hr": {
+  "{n} Bean / hr|{n} Beans / hr": {
     "one": "{n} फली / घंटा",
     "other": "{n} फलियाँ / घंटा"
-  },
-  "{n} Beans|{n} Beans": {
-    "one": "{n} फली",
-    "other": "{n} फलियाँ"
   },
   "⚠️ Action needed: release the Beans": "⚠️ कार्रवाई ज़रूरी: फलियाँ जारी करें",
   "Only release the Beans once the provider has done what you agreed. This can't be undone.": "फलियाँ तभी जारी करें जब प्रदाता ने वही कर दिया हो जो आपने तय किया था। यह कार्रवाई पूर्ववत नहीं की जा सकती।",
@@ -1539,11 +1531,11 @@
     "one": "{n} आमंत्रण भेजा गया। जैसे-जैसे लोग जुड़ेंगे, आप उन्हें यहाँ देखेंगे।",
     "other": "{n} आमंत्रण भेजे गए। जैसे-जैसे लोग जुड़ेंगे, आप उन्हें यहाँ देखेंगे।"
   },
-  "Securing the chat for {n} people|Securing the chat for {n} people": {
+  "Securing the chat for {n} person|Securing the chat for {n} people": {
     "one": "{n} व्यक्ति के लिए चैट सुरक्षित की जा रही है",
     "other": "{n} लोगों के लिए चैट सुरक्षित की जा रही है"
   },
-  "Securing the chat for {n} people… {done} of {n}|Securing the chat for {n} people… {done} of {n}": {
+  "Securing the chat for {n} person… {done} of {n}|Securing the chat for {n} people… {done} of {n}": {
     "one": "{n} व्यक्ति के लिए चैट सुरक्षित की जा रही है… {n} में से {done}",
     "other": "{n} लोगों के लिए चैट सुरक्षित की जा रही है… {n} में से {done}"
   },
@@ -1578,7 +1570,7 @@
   "Couldn't reach your community. Check your connection and try again.": "आपके समुदाय तक नहीं पहुँच सके। अपना कनेक्शन जाँचें और पुनः प्रयास करें।",
   "Asked today": "आज पूछा",
   "Asked yesterday": "कल पूछा",
-  "Asked {n} days ago|Asked {n} days ago": {
+  "Asked {n} day ago|Asked {n} days ago": {
     "one": "{n} दिन पहले पूछा",
     "other": "{n} दिन पहले पूछा"
   },
@@ -1691,15 +1683,15 @@
   "This phone knew this name on another key, and the new key hasn't confirmed it was theirs.": "यह फ़ोन इस नाम को दूसरी कुंजी पर जानता था, और नई कुंजी ने यह पुष्टि नहीं की है कि यह उनकी थी।",
   "From your community's admins: {text}": "आपके समुदाय के व्यवस्थापकों की ओर से: {text}",
   "Notice: {text}": "सूचना: {text}",
-  "{n} Beans held in trust.|{n} Beans held in trust.": {
+  "{n} Bean held in trust.|{n} Beans held in trust.": {
     "one": "{n} फली ट्रस्ट में रखी गई।",
     "other": "{n} फलियाँ ट्रस्ट में रखी गईं।"
   },
-  "Payment of {n} Beans released to you.|Payment of {n} Beans released to you.": {
+  "Payment of {n} Bean released to you.|Payment of {n} Beans released to you.": {
     "one": "आपको {n} फली का भुगतान जारी किया गया।",
     "other": "आपको {n} फलियों का भुगतान जारी किया गया।"
   },
-  "Payment of {n} Beans released to the provider.|Payment of {n} Beans released to the provider.": {
+  "Payment of {n} Bean released to the provider.|Payment of {n} Beans released to the provider.": {
     "one": "प्रदाता को {n} फली का भुगतान जारी किया गया।",
     "other": "प्रदाता को {n} फलियों का भुगतान जारी किया गया।"
   },
@@ -2293,7 +2285,7 @@
   "2 hours before": "2 घंटे पहले",
   "1 hour before": "1 घंटा पहले",
   "30 minutes before": "30 मिनट पहले",
-  "{n} minutes before|{n} minutes before": {
+  "{n} minute before|{n} minutes before": {
     "one": "{n} मिनट पहले",
     "other": "{n} मिनट पहले"
   },
@@ -2482,7 +2474,7 @@
   "Share a post to Pulse →": "पल्स पर पोस्ट साझा करें →",
   "Confirm authentication to link a sign-in to your account.": "अपने खाते से साइन-इन लिंक करने के लिए प्रमाणीकरण की पुष्टि करें।",
   "Sign-in failed. Try again.": "साइन-इन विफल रहा। फिर से कोशिश करें।",
-  "Please choose a name of at least {n} characters.|Please choose a name of at least {n} characters.": {
+  "Please choose a name of at least {n} character.|Please choose a name of at least {n} characters.": {
     "one": "कृपया कम से कम {n} वर्ण का नाम चुनें।",
     "other": "कृपया कम से कम {n} वर्णों का नाम चुनें।"
   },
@@ -2627,7 +2619,7 @@
     "one": "{n} वोट",
     "other": "{n} वोट"
   },
-  "{n} credits|{n} credits": {
+  "{n} credit|{n} credits": {
     "one": "{n} क्रेडिट",
     "other": "{n} क्रेडिट"
   },
@@ -2676,10 +2668,6 @@
     "one": "{n} घंटा बाकी",
     "other": "{n} घंटे बाकी"
   },
-  "{n} days left|{n} days left": {
-    "one": "{n} दिन बाकी",
-    "other": "{n} दिन बाकी"
-  },
   "Touches: {what}": "संबंधित: {what}",
   "Not Logged In": "लॉग इन नहीं हैं",
   "You must be connected with an active account to vote.": "वोट करने के लिए आपका किसी सक्रिय खाते से कनेक्ट होना ज़रूरी है।",
@@ -2705,11 +2693,11 @@
   "ℹ️ You have an open decision. Wait for it to conclude before opening another.": "ℹ️ आपका एक निर्णय सक्रिय है। दूसरा खोलने से पहले इसके पूरा होने की प्रतीक्षा करें।",
   "No open decisions right now": "अभी कोई सक्रिय निर्णय नहीं है",
   "Community decisions appear here when members propose binding actions.": "जब सदस्य बाध्यकारी कार्रवाइयों का प्रस्ताव देते हैं, तो सामुदायिक निर्णय यहाँ दिखाई देते हैं।",
-  "Balances are private: only the members who can vote in this see {name}'s balance and any debt. The Commons pool holds {n} beans.|Balances are private: only the members who can vote in this see {name}'s balance and any debt. The Commons pool holds {n} beans.": {
+  "Balances are private: only the members who can vote in this see {name}'s balance and any debt. The Commons pool holds {n} bean.|Balances are private: only the members who can vote in this see {name}'s balance and any debt. The Commons pool holds {n} beans.": {
     "one": "बैलेंस निजी होते हैं: केवल वही सदस्य जो इसमें वोट कर सकते हैं, {name} का बैलेंस और कोई भी कर्ज देख सकते हैं। कॉमन्स पूल में {n} फली है।",
     "other": "बैलेंस निजी होते हैं: केवल वही सदस्य जो इसमें वोट कर सकते हैं, {name} का बैलेंस और कोई भी कर्ज देख सकते हैं। कॉमन्स पूल में {n} फलियाँ हैं।"
   },
-  "{name}'s balance is −{n} beans. Removing them charges that {n} to the Commons pool, which currently holds {pool}.|{name}'s balance is −{n} beans. Removing them charges that {n} to the Commons pool, which currently holds {pool}.": {
+  "{name}'s balance is −{n} bean. Removing them charges that {n} to the Commons pool, which currently holds {pool}.|{name}'s balance is −{n} beans. Removing them charges that {n} to the Commons pool, which currently holds {pool}.": {
     "one": "{name} का बैलेंस −{n} फली है। उन्हें हटाने पर वह {n} कॉमन्स पूल से लिया जाएगा, जिसमें अभी {pool} है।",
     "other": "{name} का बैलेंस −{n} फलियाँ है। उन्हें हटाने पर वह {n} कॉमन्स पूल से लिया जाएगा, जिसमें अभी {pool} है।"
   },
@@ -2726,7 +2714,7 @@
   "Tally: Yes {yes} ({pct}%) · No {no}": "गणना: हाँ {yes} ({pct}%) · नहीं {no}",
   "Needs {pct}%": "{pct}% चाहिए",
   "Support progress": "समर्थन प्रगति",
-  "Votes: {count} (Cost: {n} credits)|Votes: {count} (Cost: {n} credits)": {
+  "Votes: {count} (Cost: {n} credit)|Votes: {count} (Cost: {n} credits)": {
     "one": "वोट: {count} (लागत: {n} क्रेडिट)",
     "other": "वोट: {count} (लागत: {n} क्रेडिट)"
   },
@@ -2788,15 +2776,15 @@
   "Option {n}": "विकल्प {n}",
   "Remove Option {n}": "विकल्प {n} हटाएँ",
   "DURATION": "अवधि",
-  "{n} Days duration, selected|{n} Days duration, selected": {
+  "{n} Day duration, selected|{n} Days duration, selected": {
     "one": "{n} दिन की अवधि, चयनित",
     "other": "{n} दिनों की अवधि, चयनित"
   },
-  "{n} Days duration|{n} Days duration": {
+  "{n} Day duration|{n} Days duration": {
     "one": "{n} दिन की अवधि",
     "other": "{n} दिनों की अवधि"
   },
-  "{n} Days|{n} Days": {
+  "{n} Day|{n} Days": {
     "one": "{n} दिन",
     "other": "{n} दिन"
   },
@@ -3285,7 +3273,7 @@
   "Your credit line is frozen": "आपकी क्रेडिट लाइन रोक दी गई है",
   "Your community's admins have frozen your credit line, so for now you can't spend into debit. You can still sell and receive Beans, and spend what you hold above zero. To ask why, or to have it opened again, ask one of the admins.": "आपके समुदाय के व्यवस्थापकों ने आपकी क्रेडिट लाइन को रोक दिया है, इसलिए अभी आप उधार में खर्च नहीं कर सकते। आप अभी भी फलियाँ बेच और प्राप्त कर सकते हैं, और शून्य से ऊपर जो कुछ भी आपके पास है उसे खर्च कर सकते हैं। कारण पूछने के लिए, या इसे फिर से खोलने के लिए, किसी व्यवस्थापक से संपर्क करें।",
   "Your community's admins have frozen the part of your credit line that comes from being a confirmed member; the rest works as before. To ask why, ask one of the admins.": "आपके समुदाय के व्यवस्थापकों ने आपकी क्रेडिट लाइन का वह हिस्सा रोक दिया है जो एक पुष्ट सदस्य होने से मिलता है; बाकी पहले की तरह काम करता है। कारण जानने के लिए, किसी व्यवस्थापक से पूछें।",
-  "You are {n} Beans in debit. Selling or receiving Beans brings you back up, and once you are above zero you can spend what you hold.|You are {n} Beans in debit. Selling or receiving Beans brings you back up, and once you are above zero you can spend what you hold.": {
+  "You are {n} Bean in debit. Selling or receiving Beans brings you back up, and once you are above zero you can spend what you hold.|You are {n} Beans in debit. Selling or receiving Beans brings you back up, and once you are above zero you can spend what you hold.": {
     "one": "आप पर {n} फलियों का ऋण है। फलियाँ बेचने या प्राप्त करने से आप वापस सामान्य स्थिति में आ जाएँगे, और एक बार जब आप शून्य से ऊपर होंगे तो आप अपने पास मौजूद राशि खर्च कर सकते हैं।",
     "other": "आप पर {n} फलियों का ऋण है। फलियाँ बेचने या प्राप्त करने से आप वापस सामान्य स्थिति में आ जाएँगे, और एक बार जब आप शून्य से ऊपर होंगे तो आप अपने पास मौजूद राशि खर्च कर सकते हैं।"
   },
@@ -3368,11 +3356,11 @@
   "Invalid Backing": "अमान्य समर्थन",
   "Please enter 0 or a positive number of standing beans.": "कृपया समर्थन फलियों की 0 या धनात्मक संख्या दर्ज करें।",
   "Exceeds Available Standing": "उपलब्ध साख से अधिक है",
-  "You have {n} Beans of standing available to back this project.|You have {n} Beans of standing available to back this project.": {
+  "You have {n} Bean of standing available to back this project.|You have {n} Beans of standing available to back this project.": {
     "one": "इस प्रोजेक्ट का समर्थन करने के लिए आपके पास {n} फली की साख उपलब्ध है।",
     "other": "इस प्रोजेक्ट का समर्थन करने के लिए आपके पास {n} फलियों की साख उपलब्ध है।"
   },
-  "You have {n} Beans of standing available to back this enterprise.|You have {n} Beans of standing available to back this enterprise.": {
+  "You have {n} Bean of standing available to back this enterprise.|You have {n} Beans of standing available to back this enterprise.": {
     "one": "इस उद्यम का समर्थन करने के लिए आपके पास {n} फली की साख उपलब्ध है।",
     "other": "इस उद्यम का समर्थन करने के लिए आपके पास {n} फलियों की साख उपलब्ध है।"
   },
@@ -3401,7 +3389,7 @@
   "Leader role has been transferred.": "प्रमुख की भूमिका स्थानांतरित कर दी गई है।",
   "Lead keeper role has been transferred.": "मुख्य व्यवस्थापक की भूमिका स्थानांतरित कर दी गई है।",
   "Succession Proposed 🌱": "उत्तराधिकार प्रस्तावित 🌱",
-  "Proposal submitted ({count} of {n} votes recorded).|Proposal submitted ({count} of {n} votes recorded).": {
+  "Proposal submitted ({count} of {n} vote recorded).|Proposal submitted ({count} of {n} votes recorded).": {
     "one": "प्रस्ताव प्रस्तुत किया गया ({n} में से {count} वोट दर्ज)।",
     "other": "प्रस्ताव प्रस्तुत किया गया ({n} में से {count} वोट दर्ज)।"
   },
@@ -3567,7 +3555,7 @@
   "Net change": "शुद्ध परिवर्तन",
   "Loading ledger records…": "लेजर रिकॉर्ड लोड हो रहे हैं…",
   "No transactions recorded for this period.": "इस अवधि के लिए कोई लेनदेन दर्ज नहीं किया गया।",
-  "{flow}, {amount}, {what}, with {with}, {when}. Running balance {n} beans.|{flow}, {amount}, {what}, with {with}, {when}. Running balance {n} beans.": {
+  "{flow}, {amount}, {what}, with {with}, {when}. Running balance {n} bean.|{flow}, {amount}, {what}, with {with}, {when}. Running balance {n} beans.": {
     "one": "{flow}, {amount}, {what}, {with} के साथ, {when}। चालू शेष {n} फलियाँ।",
     "other": "{flow}, {amount}, {what}, {with} के साथ, {when}। चालू शेष {n} फलियाँ।"
   },
@@ -3679,7 +3667,7 @@
   "Nobody on the roll can be chosen for this.": "रोल पर मौजूद किसी को भी इसके लिए नहीं चुना जा सकता है।",
   "How many Beans?": "कितनी फलियाँ?",
   "Amount in Beans": "फलियों में राशि",
-  "It holds {n} Beans now.|It holds {n} Beans now.": {
+  "It holds {n} Bean now.|It holds {n} Beans now.": {
     "one": "इसमें अभी {n} फली है।",
     "other": "इसमें अभी {n} फलियाँ हैं।"
   },
@@ -3817,11 +3805,11 @@
   "This enterprise is winding down. Listings are inactive and cannot be bought. Any keeper can stop this during the 7-day grace period.": "स्थायी समापन से पहले यह उद्यम 7 दिनों की रियायती अवधि में है। कोई भी व्यवस्थापक इसे किसी भी समय रद्द कर सकता है।",
   "The 7-day grace period has elapsed. Ready to be finalised.": "7 दिनों की रियायती अवधि समाप्त हो गई है। अंतिम रूप देने के लिए तैयार।",
   "Paused for the season": "सत्र के लिए रोका गया",
-  "Paused for the season. Credit held at {n} beans until {date}.|Paused for the season. Credit held at {n} beans until {date}.": {
+  "Paused for the season. Credit held at {n} bean until {date}.|Paused for the season. Credit held at {n} beans until {date}.": {
     "one": "सत्र के लिए रोका गया। {date} तक क्रेडिट {n} फलियों पर रखा गया।",
     "other": "सत्र के लिए रोका गया। {date} तक क्रेडिट {n} फलियों पर रखा गया।"
   },
-  "Paused for the season. Credit held at {n} beans.|Paused for the season. Credit held at {n} beans.": {
+  "Paused for the season. Credit held at {n} bean.|Paused for the season. Credit held at {n} beans.": {
     "one": "सत्र के लिए रोका गया। क्रेडिट {n} फलियों पर रखा गया।",
     "other": "सत्र के लिए रोका गया। क्रेडिट {n} फलियों पर रखा गया।"
   },
@@ -3838,11 +3826,11 @@
   "Cannot wind up an enterprise in deficit ({amount} 🫘). Debt must be resolved or written off first.": "घाटे ({amount} 🫘) वाले उद्यम को समाप्त नहीं किया जा सकता। पहले कर्ज का समाधान या बट्टे खाते डालना होगा।",
   "Cancelling wind-up restores {name} to active status immediately. Collaborators remain appointed and listings can resume.": "समापन रद्द करने से {name} तुरंत सक्रिय स्थिति में बहाल हो जाता है। सहयोगी नियुक्त रहते हैं और लिस्टिंग फिर से शुरू हो सकती हैं।",
   "Cancelling wind-up restores {name} to active status immediately. Keepers remain appointed and listings can resume.": "समापन रद्द करने से {name} तुरंत सक्रिय स्थिति में बहाल हो जाता है। व्यवस्थापक नियुक्त रहते हैं और लिस्टिंग फिर से शुरू हो सकती हैं।",
-  "The 7-day grace period has elapsed. Finalising sweeps {n} beans to the Commons, releases all collaborators, and closes {name} for good.|The 7-day grace period has elapsed. Finalising sweeps {n} beans to the Commons, releases all collaborators, and closes {name} for good.": {
+  "The 7-day grace period has elapsed. Finalising sweeps {n} bean to the Commons, releases all collaborators, and closes {name} for good.|The 7-day grace period has elapsed. Finalising sweeps {n} beans to the Commons, releases all collaborators, and closes {name} for good.": {
     "one": "7 दिनों की रियायती अवधि समाप्त हो गई है। अंतिम रूप देने पर {n} फलियाँ साझा संसाधन में स्थानांतरित हो जाती हैं, सभी सहयोगी मुक्त हो जाते हैं, और {name} हमेशा के लिए बंद हो जाता है।",
     "other": "7 दिनों की रियायती अवधि समाप्त हो गई है। अंतिम रूप देने पर {n} फलियाँ साझा संसाधन में स्थानांतरित हो जाती हैं, सभी सहयोगी मुक्त हो जाते हैं, और {name} हमेशा के लिए बंद हो जाता है।"
   },
-  "The 7-day grace period has elapsed. Finalising sweeps {n} beans to the Commons, releases all keepers, and closes {name} for good.|The 7-day grace period has elapsed. Finalising sweeps {n} beans to the Commons, releases all keepers, and closes {name} for good.": {
+  "The 7-day grace period has elapsed. Finalising sweeps {n} bean to the Commons, releases all keepers, and closes {name} for good.|The 7-day grace period has elapsed. Finalising sweeps {n} beans to the Commons, releases all keepers, and closes {name} for good.": {
     "one": "7 दिनों की रियायती अवधि समाप्त हो गई है। अंतिम रूप देने पर {n} फलियाँ साझा संसाधन में स्थानांतरित हो जाती हैं, सभी व्यवस्थापक मुक्त हो जाते हैं, और {name} हमेशा के लिए बंद हो जाता है।",
     "other": "7 दिनों की रियायती अवधि समाप्त हो गई है। अंतिम रूप देने पर {n} फलियाँ साझा संसाधन में स्थानांतरित हो जाती हैं, सभी व्यवस्थापक मुक्त हो जाते हैं, और {name} हमेशा के लिए बंद हो जाता है।"
   },
@@ -3923,19 +3911,19 @@
   "A member": "एक सदस्य",
   "Removing {name} as a collaborator": "{name} को सहयोगी के रूप में हटाया जा रहा है",
   "Removing {name} as a keeper": "{name} को व्यवस्थापक के रूप में हटाया जा रहा है",
-  "Adding {name} as a collaborator, backing {n} beans|Adding {name} as a collaborator, backing {n} beans": {
+  "Adding {name} as a collaborator, backing {n} bean|Adding {name} as a collaborator, backing {n} beans": {
     "one": "{name} को सहयोगी के रूप में जोड़ा जा रहा है, {n} फली का समर्थन",
     "other": "{name} को सहयोगी के रूप में जोड़ा जा रहा है, {n} फलियों का समर्थन"
   },
-  "Adding {name} as a collaborator, with {n} beans of named backing|Adding {name} as a collaborator, with {n} beans of named backing": {
+  "Adding {name} as a collaborator, with {n} bean of named backing|Adding {name} as a collaborator, with {n} beans of named backing": {
     "one": "{name} को सहयोगी के रूप में जोड़ा जा रहा है, {n} फली के नामित समर्थन के साथ",
     "other": "{name} को सहयोगी के रूप में जोड़ा जा रहा है, {n} फलियों के नामित समर्थन के साथ"
   },
-  "Adding {name} as a keeper, backing {n} beans|Adding {name} as a keeper, backing {n} beans": {
+  "Adding {name} as a keeper, backing {n} bean|Adding {name} as a keeper, backing {n} beans": {
     "one": "{name} को व्यवस्थापक के रूप में जोड़ा जा रहा है, {n} फली का समर्थन",
     "other": "{name} को व्यवस्थापक के रूप में जोड़ा जा रहा है, {n} फलियों का समर्थन"
   },
-  "Adding {name} as a keeper, with {n} beans of named backing|Adding {name} as a keeper, with {n} beans of named backing": {
+  "Adding {name} as a keeper, with {n} bean of named backing|Adding {name} as a keeper, with {n} beans of named backing": {
     "one": "{name} को व्यवस्थापक के रूप में जोड़ा जा रहा है, {n} फली के नामित समर्थन के साथ",
     "other": "{name} को व्यवस्थापक के रूप में जोड़ा जा रहा है, {n} फलियों के नामित समर्थन के साथ"
   },
@@ -3961,11 +3949,11 @@
   "The lead keeper approved you. You become a keeper when the other keepers' 3-day objection window ends ({time}).": "मुख्य व्यवस्थापक ने आपको स्वीकृत कर दिया है। आप व्यवस्थापक बन जाएंगे जब अन्य व्यवस्थापकों की 3-दिन की आपत्ति अवधि समाप्त होगी ({time})।",
   "Their standing covers this pledge.": "उनकी साख इस संकल्प को कवर करती है।",
   "Their standing doesn't cover this pledge right now, so it can't be approved yet.": "उनकी साख अभी इस संकल्प को कवर नहीं करती है, इसलिए इसे अभी स्वीकृत नहीं किया जा सकता।",
-  "{yes} yes, {no} no. Needs {need} yes of {n} collaborators.|{yes} yes, {no} no. Needs {need} yes of {n} collaborators.": {
+  "{yes} yes, {no} no. Needs {need} yes of {n} collaborator.|{yes} yes, {no} no. Needs {need} yes of {n} collaborators.": {
     "one": "{yes} हाँ, {no} ना। {n} सहयोगियों में से {need} हाँ की आवश्यकता है।",
     "other": "{yes} हाँ, {no} ना। {n} सहयोगियों में से {need} हाँ की आवश्यकता है।"
   },
-  "{yes} yes, {no} no. Needs {need} yes of {n} keepers.|{yes} yes, {no} no. Needs {need} yes of {n} keepers.": {
+  "{yes} yes, {no} no. Needs {need} yes of {n} keeper.|{yes} yes, {no} no. Needs {need} yes of {n} keepers.": {
     "one": "{yes} हाँ, {no} ना। {n} व्यवस्थापकों में से {need} हाँ की आवश्यकता है।",
     "other": "{yes} हाँ, {no} ना। {n} व्यवस्थापकों में से {need} हाँ की आवश्यकता है।"
   },
@@ -3981,11 +3969,11 @@
   "The candidate is no longer an active keeper.": "उम्मीदवार अब सक्रिय व्यवस्थापक नहीं है।",
   "NEW LEADER CHOSEN AUTOMATICALLY": "नया प्रमुख स्वतः चुना गया",
   "NEW LEAD CHOSEN AUTOMATICALLY": "नया मुख्य स्वतः चुना गया",
-  "LEADER INACTIVE ({n} DAYS)|LEADER INACTIVE ({n} DAYS)": {
+  "LEADER INACTIVE ({n} DAY)|LEADER INACTIVE ({n} DAYS)": {
     "one": "प्रमुख निष्क्रिय ({n} दिन)",
     "other": "प्रमुख निष्क्रिय ({n} दिन)"
   },
-  "LEAD KEEPER INACTIVE ({n} DAYS)|LEAD KEEPER INACTIVE ({n} DAYS)": {
+  "LEAD KEEPER INACTIVE ({n} DAY)|LEAD KEEPER INACTIVE ({n} DAYS)": {
     "one": "मुख्य व्यवस्थापक निष्क्रिय ({n} दिन)",
     "other": "मुख्य व्यवस्थापक निष्क्रिय ({n} दिन)"
   },
@@ -4026,7 +4014,7 @@
   "This community already has an owner": "इस समुदाय का पहले से ही एक मालिक है",
   "Only a server with no owner yet can be claimed. Ask its owner to make you one.": "केवल ऐसे सर्वर पर दावा किया जा सकता है जिसका अभी कोई मालिक नहीं है। इसके मालिक से कहें कि वह आपको भी मालिक बनाए।",
   "This server has no claim code. Restart it to make one.": "इस सर्वर में कोई दावा कोड नहीं है। नया कोड बनाने के लिए इसे रीस्टार्ट करें।",
-  "The server is busy. Try again in {n} seconds.|The server is busy. Try again in {n} seconds.": {
+  "The server is busy. Try again in {n} second.|The server is busy. Try again in {n} seconds.": {
     "one": "सर्वर व्यस्त है। {n} सेकंड में पुनः प्रयास करें।",
     "other": "सर्वर व्यस्त है। {n} सेकंड में पुनः प्रयास करें।"
   },
@@ -4553,7 +4541,7 @@
   "From {address}": "{address} से",
   "On the computer, type {code}": "कंप्यूटर पर, {code} टाइप करें",
   "Done ({time})": "हो गया ({time})",
-  "Too many tries from this network. Wait {n} seconds and try again.|Too many tries from this network. Wait {n} seconds and try again.": {
+  "Too many tries from this network. Wait {n} second and try again.|Too many tries from this network. Wait {n} seconds and try again.": {
     "one": "इस नेटवर्क से बहुत सारे प्रयास। {n} सेकंड प्रतीक्षा करें और पुनः प्रयास करें।",
     "other": "इस नेटवर्क से बहुत सारे प्रयास। {n} सेकंड प्रतीक्षा करें और पुनः प्रयास करें।"
   },
@@ -5037,8 +5025,6 @@
   "Hey there! Take the 60-second working style quiz on your profile so we can see how we work best together! ⚡": "नमस्ते! अपनी प्रोफ़ाइल पर 60 सेकंड की कार्यशैली प्रश्नोत्तरी लें ताकि हम देख सकें कि हम साथ में सबसे अच्छा काम कैसे कर सकते हैं! ⚡",
   "💬 Nudge {name} in Chat": "💬 चैट में {name} को याद दिलाएं",
   "💬 Nudge Member in Chat": "💬 चैट में सदस्य को याद दिलाएं",
-  "Trades": "व्यापार",
-  "Partners": "भागीदार",
   "Completion": "पूर्णता",
   "👥 {n} connection in common|👥 {n} connections in common": {
     "one": "👥 {n} साझा संपर्क",
@@ -5117,7 +5103,7 @@
   "Show {place} on a map": "नक्शे पर {place} दिखाएं",
   "Show on map": "नक्शे पर दिखाएं",
   "NOTE FOR PEOPLE WHO ARE GOING": "जाने वाले लोगों के लिए नोट",
-  "Who's going, {n} replies|Who's going, {n} replies": {
+  "Who's going, {n} reply|Who's going, {n} replies": {
     "one": "कौन जा रहा है, {n} उत्तर",
     "other": "कौन जा रहा है, {n} उत्तर"
   },
@@ -5134,7 +5120,7 @@
   "2 hours": "2 घंटे",
   "1 hour": "1 घंटा",
   "30 minutes": "30 मिनट",
-  "{n} minutes|{n} minutes": {
+  "{n} minute|{n} minutes": {
     "one": "{n} मिनट",
     "other": "{n} मिनट"
   },
@@ -5293,7 +5279,7 @@
   "Offer →": "ऑफ़र →",
   "Report price estimate for {name}": "{name} के लिए अनुमानित कीमत की रिपोर्ट करें",
   "💡 Community Pricing Guide": "💡 सामुदायिक मूल्य निर्धारण गाइड",
-  "{n} items & services benchmarked|{n} items & services benchmarked": {
+  "{n} item or service benchmarked|{n} items & services benchmarked": {
     "one": "{n} वस्तु और सेवा मानकीकृत",
     "other": "{n} वस्तुएं और सेवाएं मानकीकृत"
   },
@@ -5842,7 +5828,7 @@
   "\"{title}\" stayed behind: {reason}": "\"{title}\" पीछे रह गई: {reason}",
   "{name} takes a Need once you have listed an Offer there. List one, and you will be asked again.": "{name} कोई ज़रूरत तभी लेता है जब आप वहाँ एक प्रस्ताव सूचीबद्ध कर चुके हों। एक सूचीबद्ध करें, और आपसे फिर पूछा जाएगा।",
   "Poll": "पोल",
-  "Only confirmed members, past {pct}% of their floor or in debit with no sale for {n} days. Their trades are never shown.|Only confirmed members, past {pct}% of their floor or in debit with no sale for {n} days. Their trades are never shown.": {
+  "Only confirmed members, past {pct}% of their floor or in debit with no sale for {n} day. Their trades are never shown.|Only confirmed members, past {pct}% of their floor or in debit with no sale for {n} days. Their trades are never shown.": {
     "one": "केवल पुष्टि किए गए सदस्य, अपनी सीमा के {pct}% से अधिक या {n} दिन तक बिना किसी बिक्री के कर्ज़ में। उनके ट्रेड कभी नहीं दिखाए जाते हैं।",
     "other": "केवल पुष्टि किए गए सदस्य, अपनी सीमा के {pct}% से अधिक या {n} दिन तक बिना किसी बिक्री के कर्ज़ में। उनके ट्रेड कभी नहीं दिखाए जाते हैं।"
   },
@@ -6859,19 +6845,19 @@
     "one": "रोक के लिए रखी गई क्रेडिट लाइन {n} दिन में समाप्त होगी",
     "other": "रोक के लिए रखी गई क्रेडिट लाइन {n} दिनों में समाप्त होगी"
   },
-  "Pausing for the season holds your credit line at {n} beans until {date} and pauses active listings so members cannot buy. Any collaborator can resume at any time.|Pausing for the season holds your credit line at {n} beans until {date} and pauses active listings so members cannot buy. Any collaborator can resume at any time.": {
+  "Pausing for the season holds your credit line at {n} bean until {date} and pauses active listings so members cannot buy. Any collaborator can resume at any time.|Pausing for the season holds your credit line at {n} beans until {date} and pauses active listings so members cannot buy. Any collaborator can resume at any time.": {
     "one": "सत्र के लिए रोकने से आपकी क्रेडिट लाइन {date} तक {n} फलियों पर बनी रहती है और सक्रिय लिस्टिंग रुक जाती हैं ताकि सदस्य खरीद न सकें। कोई भी सहयोगी किसी भी समय फिर से शुरू कर सकता है।",
     "other": "सत्र के लिए रोकने से आपकी क्रेडिट लाइन {date} तक {n} फलियों पर बनी रहती है और सक्रिय लिस्टिंग रुक जाती हैं ताकि सदस्य खरीद न सकें। कोई भी सहयोगी किसी भी समय फिर से शुरू कर सकता है।"
   },
-  "Pausing for the season holds your credit line at {n} beans for up to 90 days and pauses active listings so members cannot buy. Any collaborator can resume at any time.|Pausing for the season holds your credit line at {n} beans for up to 90 days and pauses active listings so members cannot buy. Any collaborator can resume at any time.": {
+  "Pausing for the season holds your credit line at {n} bean for up to 90 days and pauses active listings so members cannot buy. Any collaborator can resume at any time.|Pausing for the season holds your credit line at {n} beans for up to 90 days and pauses active listings so members cannot buy. Any collaborator can resume at any time.": {
     "one": "सत्र के लिए रोकने से आपकी क्रेडिट लाइन 90 दिनों तक {n} फलियों पर बनी रहती है और सक्रिय लिस्टिंग रुक जाती हैं ताकि सदस्य खरीद न सकें। कोई भी सहयोगी किसी भी समय फिर से शुरू कर सकता है।",
     "other": "सत्र के लिए रोकने से आपकी क्रेडिट लाइन 90 दिनों तक {n} फलियों पर बनी रहती है और सक्रिय लिस्टिंग रुक जाती हैं ताकि सदस्य खरीद न सकें। कोई भी सहयोगी किसी भी समय फिर से शुरू कर सकता है।"
   },
-  "Pausing for the season holds your credit line at {n} beans until {date} and pauses active listings so members cannot buy. Any keeper can resume at any time.|Pausing for the season holds your credit line at {n} beans until {date} and pauses active listings so members cannot buy. Any keeper can resume at any time.": {
+  "Pausing for the season holds your credit line at {n} bean until {date} and pauses active listings so members cannot buy. Any keeper can resume at any time.|Pausing for the season holds your credit line at {n} beans until {date} and pauses active listings so members cannot buy. Any keeper can resume at any time.": {
     "one": "सत्र के लिए रोकने से आपकी क्रेडिट लाइन {date} तक {n} फलियों पर बनी रहती है और सक्रिय लिस्टिंग रुक जाती हैं ताकि सदस्य खरीद न सकें। कोई भी व्यवस्थापक किसी भी समय फिर से शुरू कर सकता है।",
     "other": "सत्र के लिए रोकने से आपकी क्रेडिट लाइन {date} तक {n} फलियों पर बनी रहती है और सक्रिय लिस्टिंग रुक जाती हैं ताकि सदस्य खरीद न सकें। कोई भी व्यवस्थापक किसी भी समय फिर से शुरू कर सकता है।"
   },
-  "Pausing for the season holds your credit line at {n} beans for up to 90 days and pauses active listings so members cannot buy. Any keeper can resume at any time.|Pausing for the season holds your credit line at {n} beans for up to 90 days and pauses active listings so members cannot buy. Any keeper can resume at any time.": {
+  "Pausing for the season holds your credit line at {n} bean for up to 90 days and pauses active listings so members cannot buy. Any keeper can resume at any time.|Pausing for the season holds your credit line at {n} beans for up to 90 days and pauses active listings so members cannot buy. Any keeper can resume at any time.": {
     "one": "सत्र के लिए रोकने से आपकी क्रेडिट लाइन 90 दिनों तक {n} फलियों पर बनी रहती है और सक्रिय लिस्टिंग रुक जाती हैं ताकि सदस्य खरीद न सकें। कोई भी व्यवस्थापक किसी भी समय फिर से शुरू कर सकता है।",
     "other": "सत्र के लिए रोकने से आपकी क्रेडिट लाइन 90 दिनों तक {n} फलियों पर बनी रहती है और सक्रिय लिस्टिंग रुक जाती हैं ताकि सदस्य खरीद न सकें। कोई भी व्यवस्थापक किसी भी समय फिर से शुरू कर सकता है।"
   },
@@ -7165,5 +7151,17 @@
   "Couldn't save your contacts on this phone. Try again.": "आपके संपर्क इस फ़ोन पर सहेजे नहीं जा सके। फिर कोशिश करें।",
   "Photo failed to load": "फ़ोटो लोड नहीं हो सकी",
   "Next ({n} of {count})": "आगे ({count} में से {n})",
-  "Posting here needs a photo you choose.": "यहाँ पोस्ट करने के लिए आपको अपनी चुनी हुई फ़ोटो की आवश्यकता है।"
+  "Posting here needs a photo you choose.": "यहाँ पोस्ट करने के लिए आपको अपनी चुनी हुई फ़ोटो की आवश्यकता है।",
+  "Friend|Friends": {
+    "one": "मित्र",
+    "other": "मित्र"
+  },
+  "Trade|Trades": {
+    "one": "व्यापार",
+    "other": "व्यापार"
+  },
+  "Partner|Partners": {
+    "one": "भागीदार",
+    "other": "भागीदार"
+  }
 }

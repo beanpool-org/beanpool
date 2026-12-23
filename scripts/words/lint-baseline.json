@@ -18,6 +18,7 @@
       "You're sending messages too fast. Try again in {x}s": 1
     },
     "apps/server/src/decisions-engine.ts": {
+      "Member is already {x}": 1,
       "Reason is too long (1000 characters at most)": 2
     },
     "apps/server/src/engine/avatar.ts": {
@@ -72,6 +73,12 @@
       "Your join could not be completed, and nothing was saved. Please try again in a minute.": 1,
       "Your sign-in could not be added, and nothing was changed. Please sign in and try again in a minute.": 1
     },
+    "apps/server/src/routes/owner-unlock.ts": {
+      "Send only { \"envelopeId\": <32 hex>, \"opened\": true | false }.": 1
+    },
+    "apps/server/src/routes/owner-words-check.ts": {
+      "Send only { \"attestation\": \"{x}\" }.": 1
+    },
     "apps/server/src/routes/pairing.ts": {
       "Missing required transfer fields (sessionId, mobilePubHex, nonceHex, ciphertextHex)": 1
     },
@@ -86,5 +93,26 @@
       "Offline ticket timestamp is invalid": 1,
       "This offline ticket has expired (maximum 30 days issuance)": 1
     }
-  }
+  },
+  "raises": [
+    {
+      "date": "2026-12-23",
+      "reason": "Deciding review of #3445: routes/owner-unlock.ts and routes/owner-words-check.ts serve /api/node/owner/ routes the owner's phone signs, so the rule reads them now; their two 'Send only { … }' lines name a request's JSON shape (technical, like pairing.ts's). 'Member is already {status}' for a status other than a pause is an account's stored code, left English whole rather than inside a translated sentence.",
+      "section": "refusals",
+      "dirs": {
+        "apps/server/src/decisions-engine.ts § Member is already {x}": [
+          0,
+          1
+        ],
+        "apps/server/src/routes/owner-unlock.ts § Send only { \"envelopeId\": <32 hex>, \"opened\": true | false }.": [
+          0,
+          1
+        ],
+        "apps/server/src/routes/owner-words-check.ts § Send only { \"attestation\": \"{x}\" }.": [
+          0,
+          1
+        ]
+      }
+    }
+  ]
 }

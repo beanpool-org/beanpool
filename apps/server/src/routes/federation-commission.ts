@@ -331,7 +331,9 @@ export function createFederationCommissionRoutes(_deps: RouteDeps): Router {
             // it with: not lost (conservation holds and the card shows them), and the next commission spends
             // them before touching the pot. Said plainly in the error because a keeper watching the Commons
             // drop by 5 deserves to know where the 5 went.
-            const parked = 'The beans stay with the link and will be spent by the next commission.';
+            // A words key of its own, written beside the sentence before it: the way out translates the two one at a time, and
+            // only when both are the catalog's (member-words.ts), so the keeper never reads half of it translated.
+            const parked = word('The beans stay with the link and will be spent by the next commission.');
             // No settlement, no payment: neither the enterprise's count (its settlements) nor the keeper's has it.
             if (counted && !settlementStartedBy(key, link.treasuryPubkey)) counted.release();
             // The Commons pot is unknown: every Bean move is paused, said in its plain words (503).
@@ -343,7 +345,8 @@ export function createFederationCommissionRoutes(_deps: RouteDeps): Router {
             }
             console.error(`[Federation] Commission ${key} failed:`, e?.message || e);
             ctx.status = 500;
-            ctx.body = { error: tr('That commission could not be started. {why}', { why: parked }), key };
+            const notStarted = word('That commission could not be started.');
+            ctx.body = { error: `${notStarted} ${parked}`, key };
         }
     });
 

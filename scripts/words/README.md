@@ -48,11 +48,11 @@ A member's app shows a node's refusal as it comes (`{ error: '…' }` on a 4xx o
 
 **What counts:** a string or template literal that is the value of an `error` property of an object literal, through `(…)`, `as`, `!`, `a || b`, `a ?? b` and `c ? a : b`, that reads as a sentence (a capital, a space, a lowercase letter; a value in a template is no letter, so `HTTP ${status}` is not one). Text inside `word()`/`t()` is never read.
 
-**What never counts:** a refusal inside a route registered on the operator's paths (`router.post('/api/local/…', …)`, `/api/admin/…`: they stay English, M8); a file in `OPERATOR_FILES` in `words.mjs` (every answer it writes goes to the operator, MCP or a peer server; each with its reason); a code (`not_found`); `message`; tests.
+**What never counts:** a refusal inside a route registered on the operator's paths (`router.post('/api/local/…', …)`, `/api/admin/…`: they stay English, M8); a file in `OPERATOR_FILES` in `words.mjs` (every answer it writes goes to the operator, MCP or a peer server; each with its reason; a file that also registers one route a member's app calls, such as `routes/owner-unlock.ts` and its `/api/node/owner/…` route, is never listed: its operator routes are skipped one by one, and `words.test.mjs` holds every listed routes file to the operator's paths); a code (`not_found`); `message`; tests.
 
 **The ratchet:** `refusals` in `lint-baseline.json`, per file and per sentence, so marking one makes no room for a new bare one beside it. What is recorded is what is left: a sentence an app matches on (`test-member-words.ts` section 5 refuses to see those marked; they wait for a `code` the app reads first), a sentence with an English fragment in a value (`try again ${inAbout(…)}`), and a few technical ones. `--update` lowers it; a rise needs `--raise "<reason>"`.
 
-**What it does not see:** `throw new Error('…')` read back as `e.message`, and refusals written through a helper (`refusal(ctx, 400, '…')`, `answer(…)`). Those are the next sweep.
+**What it does not see:** `throw new Error('…')` read back as `e.message`; refusals written through a helper (`refusal(ctx, 400, '…')`, `answer(…)`); and a sentence kept in a constant or a variable and answered as `error: SOME_CONSTANT` (the rule reads only a literal at `error:`). Counted 23 Dec 2026 by name: 78 names used as `error:` in the server and the engine hold a bare English sentence, 53 of them in files this rule reads (e.g. `NOT_OUR_MEMBER_PURCHASE_ERROR` in `routes/federation-purchase.ts`, `ENTERPRISE_NOT_PAUSED` in `decisions-engine.ts`, `EVENT_CHAT_GONE` in `engine/event-thread.ts`, `NOT_OWNER` in `routes/owner-words-check.ts`); 60 are `word()` already. Those are the next sweep.
 
 ---
 

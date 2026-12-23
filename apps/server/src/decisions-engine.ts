@@ -2395,7 +2395,10 @@ export function adminAccelerateDecision(decisionId: string, adminPubkey: string)
         return {
             success: false,
             status: 403,
-            error: tr('This member held the {role} role, and only an owner can cut short the grace window on removing an owner or admin. Ask an owner to do this', { role: held }),
+            // One sentence per role, never the role's English word inside a translated sentence.
+            error: held === 'owner'
+                ? word('This member held the owner role, and only an owner can cut short the grace window on removing an owner or admin. Ask an owner to do this')
+                : word('This member held the admin role, and only an owner can cut short the grace window on removing an owner or admin. Ask an owner to do this'),
         };
     }
 
@@ -2472,8 +2475,11 @@ function heldRoleFor(decisionIds: string[]): 'owner' | 'admin' | null {
     return rows.length ? 'admin' : null;
 }
 
+/** One sentence per role (a words key each), never the role's English word inside a translated sentence. */
 function roleRestoreRefusal(role: 'owner' | 'admin'): string {
-    return `This member held the ${role} role, which comes back with them, and only an owner can give back an owner or admin role. Ask an owner to do this`;
+    return role === 'owner'
+        ? word('This member held the owner role, which comes back with them, and only an owner can give back an owner or admin role. Ask an owner to do this')
+        : word('This member held the admin role, which comes back with them, and only an owner can give back an owner or admin role. Ask an owner to do this');
 }
 
 /** Halting this Decision gives the member back the node role held aside for it (adminHaltDecision). */
@@ -2928,7 +2934,13 @@ export function emergencySuspendRefusal(
     if (!member) return { status: 404, error: word('Member not found') };
     if (member.isTreasury) return { status: 400, error: ENTERPRISE_NOT_PAUSED };
     if (!mayBePaused(member)) {
-        return { status: 409, error: tr('Member is already {status}', { status: member.status === 'disabled' ? 'suspended' : String(member.status) }) };
+        // A person's pause is 'disabled' (or 'suspended' by more than a re-key code): one words key. Any other status is an
+        // account's stored code, said as it is stored and left English whole (the refusals baseline), never inside a
+        // translated sentence.
+        return {
+            status: 409,
+            error: member.status === 'disabled' || member.status === 'suspended' ? word('Member is already suspended') : `Member is already ${member.status}`,
+        };
     }
     if (isSoleOwner(subjectPubkey)) return { status: 400, error: SOLE_OWNER_SUSPEND_REFUSAL };
     if (adminActor === subjectPubkey) return { status: 400, error: word('You cannot suspend yourself') };

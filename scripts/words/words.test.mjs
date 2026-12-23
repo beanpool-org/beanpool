@@ -10,7 +10,7 @@ import path from 'node:path';
 import { execFileSync } from 'node:child_process';
 import {
     BASELINE, OPERATOR_FILES, PACKAGES, ROOT, baselineAt, baselineBase, catalogLangs, checkRepo, compareToBaseline, countStrings, extractFromSource, extractRepo,
-    flatRefusals, lintCounts, refusalCounts, unexplainedRises, updatedBaseline,
+    flatRefusals, lintCounts, memberRoutesIn, refusalCounts, sourceFiles, unexplainedRises, updatedBaseline,
 } from './words.mjs';
 import './draft.test.mjs';
 import './glossary.test.mjs';
@@ -416,5 +416,38 @@ test('the repository is at or under the refusals baseline, and every member rout
     for (const s of ['Invalid cryptographic signature', 'Unsupported avatar MIME type', 'The Commons has already covered this escrow once',
         'You can only spend your own beans', 'You cannot suspend yourself', 'Already waiting on this code in another tab.', 'Nothing waits for you by that id.']) {
         assert.ok(!bare.has(s), `"${s}" is a words key`);
+    }
+});
+
+// The deciding review of #3445: OPERATOR_FILES listed routes/owner-unlock.ts and routes/owner-words-check.ts whole, but each
+// also serves an /api/node/owner/… route the owner's phone signs, so the rule could not see 7 of a member's refusals.
+// Invariant: a file listed as the operator's registers no route outside the operator's paths. Each row: a source line, and
+// the routes a member's app could call in it.
+const ROUTE_CASES = [
+    ["router.post('/api/local/admin/thing', async (ctx) => {});", []],
+    ["router.get('/api/admin/thing', (ctx) => {});", []],
+    ["router.get(`/api/local/${part}`, handler);", []],
+    ["router.post('/api/groups/:id/join', async (ctx) => {});", ['/api/groups/:id/join']],
+    ["router.post(OWNER_LOCK_OPEN_CHECK_PATH, async (ctx) => {});", ['OWNER_LOCK_OPEN_CHECK_PATH']],
+    ["router.get(PATHS.WORDS_CHECK, requireOwner, async (ctx) => {});", ['PATHS.WORDS_CHECK']],
+    ["router.get(`${LINK_PATH}/:token`, handler);", ['`${LINK_PATH}/:token`']],
+    ["ctx.get('X-Language');", []], // a header, no route
+    ["db.prepare('SELECT 1 FROM t WHERE a = ?').get(actor, pubkey);", []], // a statement, no router
+    ["const v = cache.get(key, fallback);", []], // a lower-case first argument is no path
+];
+
+test("a file OPERATOR_FILES lists registers no route a member's app calls (the deciding review of #3445)", () => {
+    for (const [line, expected] of ROUTE_CASES) {
+        assert.deepEqual(memberRoutesIn('apps/server/src/routes/fixture.ts', `export function f(router, ctx, db, cache, handler, requireOwner, part, key, fallback, actor, pubkey) {\n${line}\n}\n`), expected, line);
+    }
+    const files = PACKAGES.filter((p) => p.refusals).flatMap((p) => sourceFiles(ROOT, p.dirs));
+    // The MCP server's own routes (MCP, its OAuth pages, its photo links) are an assistant's, not a member app's: its entry says so.
+    const listed = files.filter((f) => OPERATOR_FILES.some((o) => o.file.test(f)) && !f.startsWith('apps/server/src/agent/'));
+    assert.ok(listed.length > 10, `the listed files are read (${listed.length})`);
+    for (const f of listed) assert.deepEqual(memberRoutesIn(f, fs.readFileSync(path.join(ROOT, f), 'utf8')), [], `${f} serves only the operator's paths`);
+    // The two the review found serve a member route, and the rule reads them.
+    for (const f of ['apps/server/src/routes/owner-unlock.ts', 'apps/server/src/routes/owner-words-check.ts']) {
+        assert.ok(memberRoutesIn(f, fs.readFileSync(path.join(ROOT, f), 'utf8')).length > 0, `${f} serves an /api/node/owner/ route`);
+        assert.ok(!OPERATOR_FILES.some((o) => o.file.test(f)), `${f} is not listed as the operator's`);
     }
 });

@@ -73,7 +73,9 @@ export const OPERATOR_FILES = Object.freeze([
     { file: /^apps\/server\/src\/services\/(alerts|backup-puller|harvester|offbox-backups|sealed-backup|stager|owner-unlock)\.ts$/,
         why: "the node's own jobs (the alert channel, backups, the stager, the harvester, the owner's unlock): their answers go to /api/local Settings" },
     { file: /^apps\/server\/src\/routes\/(admin|backup|alerts)\.ts$/, why: "the operator's routes (/api/admin, /api/local, the standby's backup pulls)" },
-    { file: /^apps\/server\/src\/routes\/(owner-unlock|owner-words-check|offbox-backups|automation-tokens|settings-signin|app-addresses|node-claim)\.ts$/,
+    // Not routes/owner-unlock.ts or routes/owner-words-check.ts: beside their /api/local routes (skipped route by route) each
+    // serves an /api/node/owner/… route the owner's phone signs, a member's answer (the deciding review of #3445).
+    { file: /^apps\/server\/src\/routes\/(offbox-backups|automation-tokens|settings-signin|app-addresses|node-claim)\.ts$/,
         why: 'every route in it is /api/local: a refusal its helpers write outside the route call goes there too' },
     { file: /^apps\/server\/src\/(settings-signin-pairing|claim-code|automation-tokens)\.ts$/, why: 'only /api/local routes and the MCP sign-in call it' },
     { file: /^apps\/server\/src\/config\/gateway\.ts$/, why: "the operator's gateway settings (routes/admin.ts)" },
@@ -511,6 +513,35 @@ function isRefusal(node, text) {
         }
     }
     return true;
+}
+
+/**
+ * The routes a file registers on a path that is not the operator's (`router.post(PATH, handler)`, `.get('/api/…', …)`), as
+ * written: the path's text, or the name of the constant that holds it. A call counts as a route when its method is a router's
+ * and an argument after the path is a function (so `ctx.get('X-Language')` is none). A file `OPERATOR_FILES` lists must have
+ * none (words.test.mjs; the deciding review of #3445 found two that served the owner's phone).
+ */
+export function memberRoutesIn(file, text) {
+    const sf = ts.createSourceFile(file, text, ts.ScriptTarget.Latest, true, file.endsWith('x') ? ts.ScriptKind.TSX : ts.ScriptKind.TS);
+    const out = [];
+    const visit = (node) => {
+        // Not a statement's `.get(…)`/`.all(…)` (`db.prepare(…).get(a, b)`): a router is a name, never a call's result.
+        if (ts.isCallExpression(node) && ts.isPropertyAccessExpression(node.expression) && ROUTE_METHODS.has(node.expression.name.text)
+            && !ts.isCallExpression(node.expression.expression)
+            && node.arguments.length >= 2 && node.arguments.slice(1).some((a) => ts.isArrowFunction(a) || ts.isFunctionExpression(a) || ts.isIdentifier(a))) {
+            const first = node.arguments[0];
+            const route = ts.isStringLiteral(first) || ts.isNoSubstitutionTemplateLiteral(first) ? first.text
+                : ts.isTemplateExpression(first) ? first.head.text : null;
+            // A path in a constant (`OWNER_WORDS_CHECK_PATH`, `PATHS.check`) is read as a member's: the rule cannot see its text.
+            const named = ts.isTemplateExpression(first) && !first.head.text ? first.templateSpans[0].expression : first;
+            const constant = ts.isIdentifier(named) ? named.text : ts.isPropertyAccessExpression(named) ? named.name.text : null;
+            if (route) { if (route.startsWith('/') && !OPERATOR_PATHS.some((p) => route.startsWith(p))) out.push(route); }
+            else if (constant !== null && /^[A-Z][A-Za-z0-9_]*$/.test(constant)) out.push(first.getText(sf));
+        }
+        ts.forEachChild(node, visit);
+    };
+    visit(sf);
+    return out;
 }
 
 export function extractRepo(root = ROOT, packages = PACKAGES) {

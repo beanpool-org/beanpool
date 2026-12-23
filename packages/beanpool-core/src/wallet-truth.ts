@@ -7,8 +7,9 @@
  * - **A read that failed is never an empty list.** The transactions list is `null` until it has been read. A failed read keeps
  *   the last list there was and says it couldn't load, with Try again; "No transactions yet" is said only by a read that
  *   answered with none ({@link walletListView}).
- * - **A balance whose read failed is never shown as current.** With a balance on screen (read before a send, say), a re-read
- *   that fails leaves that figure as the last one read, and it says so beside it, with Try again ({@link walletBalanceView}).
+ * - **A failed balance read leaves the last figure, and says so.** With a figure on screen (read before a send, say), a
+ *   re-read that fails keeps that figure as the last one read and says it couldn't be updated, beside it, with Try again
+ *   ({@link walletBalanceView}).
  *
  * Pure: no figure is worked out here; the amount is what the member sent, in whole hundredths of a Bean.
  */

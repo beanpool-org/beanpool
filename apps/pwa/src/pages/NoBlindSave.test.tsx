@@ -171,6 +171,15 @@ const ROWS: Row[] = [
         },
     },
     {
+        name: 'notifications, Settings opened straight on them: read first, never the defaults unread',
+        run: async () => {
+            vi.mocked(api.getNotificationPreferences).mockResolvedValueOnce({ notify_chat: 'false' } as any);
+            render(<SettingsPage identity={ME} initialMode="notifications" onIdentityUpdated={() => {}} onBack={() => {}} themePreference="system" onThemePreferenceChange={() => {}} />);
+            await waitFor(() => expect(api.getNotificationPreferences).toHaveBeenCalledTimes(1));
+            await waitFor(() => expect(chatSwitch()).toHaveAttribute('aria-checked', 'false'));
+        },
+    },
+    {
         name: 'notifications, one switch: exactly its own key',
         run: async () => {
             await openNotifications();

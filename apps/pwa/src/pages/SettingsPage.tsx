@@ -452,6 +452,10 @@ export function SettingsPage({ identity, onIdentityUpdated, onBack, themePrefere
             setNotifRead('failed');
         }
     };
+    // Read each time the section opens, however it was opened (the menu, or Settings opened straight on it).
+    useEffect(() => {
+        if (mode === 'notifications') void loadNotificationPreferences();
+    }, [mode]);
 
     /** One setting, saved on the spot by its own key; put back with "Not saved" when the community did not take it. */
     const saveNotifSetting = async <V,>(key: string, before: V, next: V, show: (value: V) => void) => {
@@ -1189,7 +1193,7 @@ export function SettingsPage({ identity, onIdentityUpdated, onBack, themePrefere
 
                                 {/* Notification Preferences */}
                                 <button
-                                    onClick={() => { setMode('notifications'); loadNotificationPreferences(); }}
+                                    onClick={() => setMode('notifications')}
                                     className="w-full p-4 rounded-2xl bg-white dark:bg-nature-900 text-nature-900 dark:text-white font-bold border border-nature-200 dark:border-nature-800 shadow-sm hover:bg-nature-50 dark:hover:bg-nature-800 transition-colors text-left flex items-center gap-3 group cursor-pointer"
                                 >
                                     <span className="text-xl">🔔</span>

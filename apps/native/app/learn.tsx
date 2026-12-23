@@ -37,6 +37,7 @@ import { rowOnCommunity } from '../utils/photo-address';
 import { learnFront, learnRows, learnSearch, type KnowledgePage } from '../utils/learn-copy';
 import { samplePages } from '../components/showcase/sample-screens';
 import { useLearnMode } from '../utils/use-learn-mode';
+import { ReadFailed } from '../components/ReadFailed';
 
 /** The pause after the last key before the node is asked to search. */
 const LEARN_SEARCH_DELAY_MS = 300;
@@ -56,6 +57,9 @@ export default function LearnScreen() {
     const params = useLocalSearchParams<{ q?: string | string[]; topic?: string | string[] }>();
     const mode = useLearnMode();
     const [copy, setCopy] = useState<KnowledgePage[] | null>(null);
+    // The copy's read failed (B4 of the 23 Dec sweep): the pages it held stay, and Learn says so with Try again, never
+    // "Nothing here yet" (P44; the web's LearnPage says the same).
+    const [copyFailed, setCopyFailed] = useState(false);
     const [query, setQuery] = useState(first(params.q));
     const [topic, setTopic] = useState<string | null>(isKnowledgeTopic(first(params.topic)) ? first(params.topic) : null);
     const [answer, setAnswer] = useState<{ words: string; rows: KnowledgeRow[] } | null>(null);
@@ -114,7 +118,9 @@ export default function LearnScreen() {
 
     // The phone's copy of the pages: read now, and again whenever a sync brings something.
     const load = useCallback(() => {
-        getKnowledgePosts().then(setCopy).catch(() => setCopy((held) => held ?? []));
+        getKnowledgePosts()
+            .then((pages) => { setCopy(pages); setCopyFailed(false); })
+            .catch(() => setCopyFailed(true));
     }, []);
     useEffect(() => {
         load();
@@ -175,7 +181,7 @@ export default function LearnScreen() {
         </View>
     );
 
-    if (mode === undefined || (mode === 'live' && copy === null)) {
+    if (mode === undefined || (mode === 'live' && copy === null && !copyFailed)) {
         return (
             <View style={[styles.container, { paddingTop: insets.top }]} testID="learn-loading">
                 {header}
@@ -266,6 +272,10 @@ export default function LearnScreen() {
                     </Pressable>
                 ) : null}
 
+                {copyFailed && !preview ? (
+                    <ReadFailed message={t("Couldn't load Learn. Check your connection and try again.")} onRetry={load} testID="learn-failed" />
+                ) : null}
+
                 {words ? (
                     // SEARCH: one flat list, best match first; each row carries its topic chip.
                     <View style={styles.block} testID="learn-results">
@@ -292,7 +302,7 @@ export default function LearnScreen() {
                         {topicRows.map(card)}
                     </View>
                 ) : front.total === 0 ? (
-                    <Text style={styles.empty} testID="learn-empty">{t(LEARN_LINES.emptyTitle)}</Text>
+                    copyFailed && !preview ? null : <Text style={styles.empty} testID="learn-empty">{t(LEARN_LINES.emptyTitle)}</Text>
                 ) : (
                     // FRONT: the pinned pages, then a block per topic that holds something.
                     <>

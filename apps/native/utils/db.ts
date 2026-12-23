@@ -4370,16 +4370,18 @@ export async function treasuryPledge(treasury: string, amount_c: number, memo?: 
     return _signedRequest(`/api/treasury/${encodeURIComponent(treasury)}/pledge`, { amount_c, memo });
 }
 
+/**
+ * The community's enterprises and projects. Throws when the community couldn't be reached or didn't answer: a failed
+ * read is never an empty list (B4 of the 23 Dec sweep), so the Commons says so rather than "No enterprises yet".
+ */
 export async function getTreasuries(): Promise<TreasurySummary[]> {
     const rawUrl = await AsyncStorage.getItem('beanpool_anchor_url');
     if (!rawUrl) return [];
     const anchorUrl = rawUrl.replace(/\/$/, '');
-    try {
-        const res = await readWithDeadline((signal) => fetch(`${anchorUrl}/api/treasuries`, { signal }));
-        if (!res.ok) return [];
-        const data = await res.json();
-        return data.treasuries || [];
-    } catch { return []; }
+    const res = await readWithDeadline((signal) => fetch(`${anchorUrl}/api/treasuries`, { signal }));
+    if (!res.ok) throw new Error(`Enterprises not read (${res.status})`);
+    const data = await res.json();
+    return data.treasuries || [];
 }
 
 export async function getTreasuryDetail(publicKey: string): Promise<any | null> {
@@ -5175,27 +5177,24 @@ export interface MyPoolVoting {
  * canPropose: whether the signer may propose (a completed trade, or a node admin), per the node's own rule.
  * Null when the list loaded unsigned, so the caller falls back rather than blocking a member who may.
  */
+/** The Decisions list. Throws when the community couldn't be reached or didn't answer: never an empty list (B4). */
 export async function getDecisions(status?: string): Promise<{ decisions: DecisionWithTally[]; myPoolVoting: MyPoolVoting | null; canPropose: boolean | null }> {
     const rawUrl = await AsyncStorage.getItem('beanpool_anchor_url');
     if (!rawUrl) return { decisions: [], myPoolVoting: null, canPropose: null };
-    try {
-        const path = `/api/commons/decisions${status ? `?status=${encodeURIComponent(status)}` : ''}`;
-        // The list is a public read. It is signed only so the node can return this member's own vote on each card
-        // and their voice credits for money votes.
-        let res = await signedGet(path);
-        // A phone whose clock is off gets 401 for the signature; the list still loads unsigned, just without "you voted".
-        const signed = res.status !== 401;
-        if (!signed) res = await readWithDeadline((signal) => fetch(`${rawUrl}${path}`, { headers: { 'Accept': 'application/json' }, signal }));
-        if (!res.ok) return { decisions: [], myPoolVoting: null, canPropose: null };
-        const data = await res.json();
-        return {
-            decisions: data.decisions || [],
-            myPoolVoting: data.myPoolVoting ?? null,
-            canPropose: signed && typeof data.canPropose === 'boolean' ? data.canPropose : null,
-        };
-    } catch {
-        return { decisions: [], myPoolVoting: null, canPropose: null };
-    }
+    const path = `/api/commons/decisions${status ? `?status=${encodeURIComponent(status)}` : ''}`;
+    // The list is a public read. It is signed only so the node can return this member's own vote on each card
+    // and their voice credits for money votes.
+    let res = await signedGet(path);
+    // A phone whose clock is off gets 401 for the signature; the list still loads unsigned, just without "you voted".
+    const signed = res.status !== 401;
+    if (!signed) res = await readWithDeadline((signal) => fetch(`${rawUrl}${path}`, { headers: { 'Accept': 'application/json' }, signal }));
+    if (!res.ok) throw new Error(`Decisions not read (${res.status})`);
+    const data = await res.json();
+    return {
+        decisions: data.decisions || [],
+        myPoolVoting: data.myPoolVoting ?? null,
+        canPropose: signed && typeof data.canPropose === 'boolean' ? data.canPropose : null,
+    };
 }
 
 /** Totals and the signer's own vote only: ballots are secret, the node never says who voted how. */
@@ -12207,7 +12206,12 @@ export async function signedRequestWithMethod(method: string, endpoint: string, 
     return await res.json();
 }
 
-export async function fetchGroups(filter?: { category?: string; memberPubkey?: string; search?: string }): Promise<GroupItem[]> {
+/**
+ * The community's groups, or this phone's copy of them when the community couldn't be asked. `onStale` is told when the
+ * answer is that copy, not the community's: the Commons then says it couldn't reach the community rather than letting an
+ * empty copy read as "no groups" (B4 of the 23 Dec sweep).
+ */
+export async function fetchGroups(filter?: { category?: string; memberPubkey?: string; search?: string }, opts?: { onStale?: () => void }): Promise<GroupItem[]> {
     const params = new URLSearchParams();
     if (filter?.category) params.set('category', filter.category);
     if (filter?.memberPubkey) params.set('member', filter.memberPubkey);
@@ -12227,7 +12231,10 @@ export async function fetchGroups(filter?: { category?: string; memberPubkey?: s
             if (Array.isArray(data) && now) {
                 // Update local cache
                 const database = await here.handle();
-                if (!database) return localGroups(filter);
+                if (!database) {
+                    opts?.onStale?.();
+                    return localGroups(filter);
+                }
                 const identity = now.identity;
                 for (const g of data) {
                     await database.runAsync(`
@@ -12274,6 +12281,7 @@ export async function fetchGroups(filter?: { category?: string; memberPubkey?: s
         console.warn('[Groups] Remote fetch failed, falling back to local DB:', e);
     }
 
+    opts?.onStale?.();
     return localGroups(filter);
 }
 

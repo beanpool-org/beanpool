@@ -106,6 +106,7 @@ import {
 } from '../../components/settings/settings-lines';
 import { signedRequestWords } from '../../components/signed-request-lines';
 import { welcomeLineWords } from '../../components/welcome/welcome-lines';
+import { ReadFailed } from '../../components/ReadFailed';
 
 
 function getDatabaseFilePaths(dbFilename: string): string[] {
@@ -1105,10 +1106,20 @@ export default function SettingsScreen() {
     }, [identity?.publicKey, invitesHere]);
     const [blockedUsersList, setBlockedUsersList] = useState<{ pubkey: string; callsign?: string }[]>([]);
     const [loadingBlockedList, setLoadingBlockedList] = useState(false);
+    // The web's three states (P22, B4 of the 23 Dec sweep): a read that failed says so with Try again, never "no blocked
+    // users"; an Unblock that didn't take says so, and the row stays.
+    const [blockedListFailed, setBlockedListFailed] = useState(false);
+    const [blockedActionError, setBlockedActionError] = useState<string | null>(null);
 
-    const handleOpenBlockedModal = async () => {
-        setLoadingBlockedList(true);
+    const handleOpenBlockedModal = () => {
+        setBlockedActionError(null);
         setShowBlockedModal(true);
+        void loadBlockedList();
+    };
+
+    const loadBlockedList = async (): Promise<string[] | null> => {
+        setLoadingBlockedList(true);
+        setBlockedListFailed(false);
         try {
             // Each person once, by the key they hold now: one re-keyed since is on the list under each of their keys, and
             // Unblock lifts them all (utils/blocklist.ts).
@@ -1122,11 +1133,22 @@ export default function SettingsScreen() {
                 return { pubkey: pk, callsign };
             }));
             setBlockedUsersList(items);
+            return pubkeys;
         } catch (e) {
-            console.error('[Settings] Failed to load blocked users list:', e);
+            console.warn('[Settings] Failed to load blocked users list:', e);
+            setBlockedListFailed(true);
+            return null;
         } finally {
             setLoadingBlockedList(false);
         }
+    };
+
+    const unblockFromList = async (pubkey: string) => {
+        setBlockedActionError(null);
+        await unblockUser(pubkey);
+        // Read again rather than trusting the answer: one already unblocked elsewhere leaves too, one still blocked stays.
+        const now = await loadBlockedList();
+        if (now?.includes(pubkey)) setBlockedActionError(t('That did not go through. Please try again.'));
     };
 
     useEffect(() => {
@@ -3681,9 +3703,16 @@ export default function SettingsScreen() {
                             </Pressable>
                         </View>
 
+                        {blockedListFailed && (
+                            <ReadFailed message={t('Couldn’t load your blocked members from your community. Try again.')} onRetry={() => void loadBlockedList()} testID="blocked-list-failed" />
+                        )}
+                        {blockedActionError && (
+                            <Text accessibilityRole="alert" style={{ fontSize: 13, fontWeight: '600', color: colors.feedback.danger.fg, marginBottom: 12 }}>{blockedActionError}</Text>
+                        )}
                         {loadingBlockedList ? (
                             <ActivityIndicator size="large" color={colors.brand.primary} style={{ marginVertical: 32 }} />
                         ) : blockedUsersList.length === 0 ? (
+                            blockedListFailed ? null :
                             <View style={{ alignItems: 'center', paddingVertical: 32 }}>
                                 <Text style={{ fontSize: 14, color: colors.text.secondary }}>{t("You currently have no blocked users.")}</Text>
                             </View>
@@ -3704,10 +3733,7 @@ export default function SettingsScreen() {
                                                 <Pressable
                                                     accessibilityRole="button"
                                                     style={{ backgroundColor: colors.feedback.danger.bg, paddingHorizontal: 12, paddingVertical: 6, borderRadius: 8, borderWidth: 1, borderColor: colors.feedback.danger.border }}
-                                                    onPress={async () => {
-                                                        await unblockUser(item.pubkey);
-                                                        setBlockedUsersList(prev => prev.filter(u => u.pubkey !== item.pubkey));
-                                                    }}
+                                                    onPress={() => void unblockFromList(item.pubkey)}
                                                 >
                                                     <Text style={{ color: colors.feedback.danger.fg, fontWeight: '700', fontSize: 12 }}>{t("Unblock")}</Text>
                                                 </Pressable>
@@ -3729,8 +3755,11 @@ export default function SettingsScreen() {
                                                 text: t('Unblock All'),
                                                 style: 'destructive',
                                                 onPress: async () => {
+                                                    setBlockedActionError(null);
                                                     await clearBlocklist();
-                                                    setBlockedUsersList([]);
+                                                    // Read again: anyone still listed means it didn't take, and says so.
+                                                    const now = await loadBlockedList();
+                                                    if (now && now.length > 0) setBlockedActionError(t('That did not go through. Please try again.'));
                                                 }
                                             }
                                         ]);

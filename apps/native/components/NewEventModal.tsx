@@ -225,7 +225,8 @@ export function NewEventModal({ visible, onClose, onSuccess, prefill, initialPin
         // the global node, where there are none).
         const key = identity.publicKey;
         readsOwn('enterprises', key)
-            .then(reads => (reads ? Promise.all([getBalance(key), getTreasuries()]) : null))
+            // The names only: an enterprise whose name couldn't be read is still offered, as "Enterprise".
+            .then(reads => (reads ? Promise.all([getBalance(key), getTreasuries().catch(() => null)]) : null))
             .then((both) => {
                 if (cancelled || !both) return;
                 const [bal, treasuries] = both;

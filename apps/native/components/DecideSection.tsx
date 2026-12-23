@@ -29,6 +29,7 @@ import { samplePoolVoting } from './showcase/sample-screens';
 import { signedRequestWords } from './signed-request-lines';
 import { RemovalReplySheet } from './RemovalReplySheet';
 import { JuryPanel, JuryTurnoutBox } from './JuryPanel';
+import { ReadFailed } from './ReadFailed';
 
 /**
  * The question Decide's button and the Commons "+" ask before a Decision can be proposed, whole, in the member's language.
@@ -78,7 +79,7 @@ interface Props {
     myPoolVoting?: MyPoolVoting | null;
     identity: any;
     /** db.ts getBalance's answer, its figures whole hundredths of a Bean (`*_c`). */
-    balanceState: { earnedCredit_c: number; commons_c: number };
+    balanceState: { earnedCredit_c: number; commons_c: number | null };
     onRefresh: () => Promise<void>;
     onOpenPropose: () => void;
     canPropose: boolean;
@@ -87,6 +88,8 @@ interface Props {
     onChangeView: (view: 'open' | 'history') => void;
     preview?: boolean;
     features?: NodeFeatures | null;
+    /** The list's read failed: it says so with Try again (onRefresh), and no "No open decisions" card stands in for it. */
+    readFailed?: boolean;
 }
 
 export function DecideSection({
@@ -102,6 +105,7 @@ export function DecideSection({
     onChangeView,
     preview = false,
     features,
+    readFailed = false,
 }: Props) {
     const { theme, colors } = useTheme();
     const showsBeans = beansOn(features);
@@ -792,6 +796,7 @@ export function DecideSection({
                 onClose={() => setReplyTarget(null)}
                 onSent={onRefresh}
             />
+            {readFailed && <ReadFailed onRetry={() => void onRefresh()} testID="decide-failed" />}
             {preview && (
                 <View style={{ marginBottom: 16 }}>
                     <View style={{ marginHorizontal: -16 }}>
@@ -896,7 +901,7 @@ export function DecideSection({
 
                     {/* Open Decisions List */}
                     {openDecisions.length === 0 ? (
-                        <View style={styles.emptyState}>
+                        readFailed ? null : <View style={styles.emptyState}>
                             <MaterialCommunityIcons name="ballot-outline" size={40} color={colors.text.muted} />
                             <Text style={styles.emptyTitle}>{t('No open decisions right now')}</Text>
                             <Text style={styles.emptyDesc}>
@@ -1219,7 +1224,7 @@ export function DecideSection({
                     </View>
 
                     {filteredPastDecisions.length === 0 ? (
-                        <View style={styles.emptyState}>
+                        readFailed ? null : <View style={styles.emptyState}>
                             <MaterialCommunityIcons name="history" size={40} color={colors.text.muted} />
                             <Text style={styles.emptyTitle}>{t('No past decisions')}</Text>
                             <Text style={styles.emptyDesc}>

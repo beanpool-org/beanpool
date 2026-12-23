@@ -207,14 +207,18 @@ export function ProjectsPage({ identity, onOpenTreasury, initialSection = 'enter
     const cropper = usePictureCrop();
     const [creating, setCreating] = useState(false);
     const [createError, setCreateError] = useState<string | null>(null);
-    // The field the shown refusal is about, marked as the phone marks it (P39), for as long as that refusal shows.
-    const [badField, setBadField] = useState<'title' | 'description' | 'goal' | 'deadline' | null>(null);
-    const refuse = (words: string, field: typeof badField = null) => {
+    // The field a refusal is about, marked as the phone marks it (P39), and only while those words are the ones shown: the
+    // node's answer or a photo's that replaces them marks no field.
+    type FormField = 'title' | 'description' | 'goal' | 'deadline';
+    const [refusedField, setRefusedField] = useState<{ field: FormField; words: string } | null>(null);
+    const refuse = (words: string, field?: FormField) => {
         setCreateError(words);
-        setBadField(field);
+        setRefusedField(field ? { field, words } : null);
     };
-    const isBad = (field: NonNullable<typeof badField>) => createError !== null && badField === field;
-    const fieldBorder = (field: NonNullable<typeof badField>) => (isBad(field) ? 'border-red-500' : 'border-nature-700');
+    const isBad = (field: FormField) => refusedField?.field === field && createError === refusedField.words;
+    const fieldBorder = (field: FormField) => (isBad(field) ? 'border-red-500' : 'border-nature-700');
+    // The days the date field offers: today to the community's limit, on the member's calendar.
+    const deadlineDays = projectDeadlineDays(maxProjectDays);
 
     // The community's own limit for a deadline, read when the form is a project's (as the phone's sync reads it).
     useEffect(() => {
@@ -1199,8 +1203,8 @@ export function ProjectsPage({ identity, onOpenTreasury, initialSection = 'enter
                                         <input
                                             id="propose-deadline"
                                             type="date"
-                                            min={projectDeadlineDays(maxProjectDays).first}
-                                            max={projectDeadlineDays(maxProjectDays).last}
+                                            min={deadlineDays.first}
+                                            max={deadlineDays.last}
                                             value={newDeadline}
                                             onChange={(e) => setNewDeadline(e.target.value)}
                                             aria-invalid={isBad('deadline') || undefined}

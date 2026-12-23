@@ -567,6 +567,18 @@ describe("the project form's goal and deadline: the phone's rule, a day on the m
         await waitFor(() => expect(createEnterprise).toHaveBeenCalledWith(expect.objectContaining({ goalAmount_c: 250, deadlineAt: '2027-01-22T05:00:00.000Z' })));
     });
 
+    it("a field stays marked only while its own refusal shows: the node's answer after a fix marks none", async () => {
+        const { goal, fill, send, modal } = await openProjectForm();
+        fill({ title: 'Shade House', purpose: 'Shade for seedlings', goal: '0' });
+        await send();
+        expect(goal.getAttribute('aria-invalid')).toBe('true');
+        vi.mocked(createEnterprise).mockRejectedValueOnce(new Error('The node is busy. Try again in a minute.'));
+        fill({ goal: '2.50' });
+        await send();
+        expect(await within(modal).findByText('The node is busy. Try again in a minute.')).toBeInTheDocument();
+        expect(goal.getAttribute('aria-invalid')).toBeNull();
+    });
+
     it('no limit from the node: the node default, 365 days', async () => {
         vi.mocked(getMaxProjectExpiryDays).mockResolvedValue(null);
         const { deadline } = await openProjectForm();

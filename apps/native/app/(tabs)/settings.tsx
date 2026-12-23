@@ -40,7 +40,7 @@ import { inSyncWith, remoteStatsFrom, type RemoteStats } from '../../utils/share
 import * as FileSystem from 'expo-file-system/legacy';
 import * as Location from 'expo-location';
 import { router, useLocalSearchParams, useFocusEffect } from 'expo-router';
-import { settingsBack, type SettingsMode } from '../../utils/in-screen-back';
+import { settingsBack, type SettingsMode, type WipeStep } from '../../utils/in-screen-back';
 import { useInScreenBack } from '../../utils/use-in-screen-back';
 import { communitySwitched } from '../../utils/community-switch';
 import { whileCommunityMoves, writeCommunityAddress } from '../../utils/community-move-lock';
@@ -993,7 +993,7 @@ export default function SettingsScreen() {
     const [ownerless, setOwnerless] = useState<OwnerlessServer | null>(null);
     const [changeConfirm, setChangeConfirm] = useState('');
     const [wipeConfirm, setWipeConfirm] = useState('');
-    const [wipeType, setWipeType] = useState<'options' | 'local' | 'purge'>('options');
+    const [wipeType, setWipeType] = useState<WipeStep>('options');
     // Android's Back on a page opened from the list goes where that page's own Back or Cancel button goes: the list, or from
     // a delete or sign-out confirmation its two choices (utils/in-screen-back.ts). It used to leave the app (sweep 23 Dec, A2).
     const backStep = settingsBack({ mode, wipeType });

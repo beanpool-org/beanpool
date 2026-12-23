@@ -174,6 +174,9 @@ describe("Android's Back on a page inside a screen (A2)", () => {
         expect(SETTINGS_MODES).toEqual([...ALL_MODES].sort());
         // The screen's state is that type, so a new page is a type error until it is in the rule.
         expect(SETTINGS).toMatch(/useState<SettingsMode>\('menu'\)/);
+        expect(SETTINGS).toMatch(/useState<WipeStep>\('options'\)/);
+        // Every step of Account Deletion & Sign Out the page draws is a WipeStep.
+        expect([...new Set([...SETTINGS.matchAll(/\bwipeType === '([a-zA-Z]+)'/g)].map((m) => m[1]))].sort()).toEqual(['local', 'options', 'purge']);
     });
 
     it.each(ALL_MODES.filter((m) => m !== 'menu' && m !== 'wipe'))('Settings → %s → Back is the list, then the tabs', (mode) => {

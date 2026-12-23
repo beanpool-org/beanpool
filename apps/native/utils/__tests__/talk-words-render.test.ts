@@ -86,6 +86,8 @@ vi.mock('react-native', () => {
         Linking: { openURL: async () => {}, openSettings: async () => {} },
         DeviceEventEmitter: { addListener: listener, emit() {} },
         AppState: { currentState: 'active', addEventListener: () => ({ remove() {} }) },
+        // Android's Back: an open Settings or Chat page listens for it (utils/use-in-screen-back.ts).
+        BackHandler: { addEventListener: () => ({ remove() {} }) },
         AccessibilityInfo: { announceForAccessibility: () => {}, isScreenReaderEnabled: async () => false, isReduceMotionEnabled: async () => false, addEventListener: () => ({ remove() {} }) },
         Easing: { out: (f: unknown) => f, cubic: () => 0, ease: () => 0, inOut: (f: unknown) => f },
         Keyboard: { addListener: listener, dismiss() {} },

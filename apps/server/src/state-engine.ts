@@ -7425,8 +7425,12 @@ interface CommunityCounts { memberCount: number; postCount: number; transactionC
 
 function countCommunity(): CommunityCounts {
     return {
-        // A retired empty duplicate is no member to count (engine/retire-duplicate.ts).
-        memberCount: (db.prepare(`SELECT COUNT(*) as c FROM members WHERE status != 'pruned'
+        // The people the directory lists (GET /api/members: routes/community.ts directoryPeople), so Home's "N members", the
+        // phone's People list and its Database Health read one number (sweep A8: 89 against 78). Never the system account,
+        // a treasury (an enterprise's or the BeanPool one every node seeds), an escrow or a project wallet; a retired empty
+        // duplicate is no member either (engine/retire-duplicate.ts).
+        memberCount: (db.prepare(`SELECT COUNT(*) as c FROM members WHERE status != 'pruned' AND public_key != 'SYSTEM'
+            AND NOT coalesce(is_treasury, 0) AND substr(public_key, 1, 7) != 'escrow_' AND substr(public_key, 1, 8) != 'project_'
             AND NOT (status = 'disabled' AND public_key IN (SELECT member_pubkey FROM retired_accounts))`).get() as any).c,
         postCount: getActivePostCount(),
         transactionCount: (db.prepare("SELECT COUNT(*) as c FROM transactions").get() as any).c,
@@ -7474,7 +7478,17 @@ function communityInfoWith(counts: CommunityCounts, publicKey?: string): Communi
     };
 }
 
-/** The community's counts, profile and features, counted afresh (the seed-invite route decides by memberCount). */
+/**
+ * Whether the members table holds any row the seed-invite route counts as a member: every row but a pruned one or a
+ * retired duplicate, the system account and treasuries included, as memberCount counted before it counted people only
+ * (sweep A8). The route's choice between a tiered invite and seeding a genesis account stays exactly as it was.
+ */
+export function hasMemberRows(): boolean {
+    return !!db.prepare(`SELECT 1 FROM members WHERE status != 'pruned'
+        AND NOT (status = 'disabled' AND public_key IN (SELECT member_pubkey FROM retired_accounts)) LIMIT 1`).get();
+}
+
+/** The community's counts, profile and features, counted afresh. */
 export function getCommunityInfo(publicKey?: string): CommunityInfo {
     return communityInfoWith(countCommunity(), publicKey);
 }

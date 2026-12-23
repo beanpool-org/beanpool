@@ -10,7 +10,7 @@ import {
     registerMember, getMembers, getAllMembers, getMember, getMemberDirectoryRows, getMemberDirectoryRowsByKeys, searchMemberDirectoryRows,
     getBalance, transfer, getTransactions,
     createPost, getPosts, removePost, updatePost,
-    getCommunityInfo, getPublicCommunityInfo,
+    getPublicCommunityInfo, hasMemberRows,
     generateInvite, redeemInvite, redeemOfflineTicket, checkInvite, getInviteTree, getInvitesByMember,
     adminGenerateInvite, getMemberTrustProfile, getTrustProfileForViewer,
     hasLiveOffer, nodeRoleOf, listNodeRoles,
@@ -190,9 +190,8 @@ router.post('/api/admin/seed-invite', async (ctx) => {
     // Validate invite type
     const genesisType = (['standard', 'trusted', 'ambassador', 'elder'].includes(inviteType) ? inviteType : 'standard') as 'standard' | 'trusted' | 'ambassador' | 'elder';
 
-    // Check if there are already members
-    const info = getCommunityInfo();
-    if (info.memberCount > 0) {
+    // Check if there are already members (any row, the system account included: hasMemberRows)
+    if (hasMemberRows()) {
         // Already have members — generate a tiered invite from the genesis member. Only one who may bring someone in: a
         // code hung off a pruned or re-keyed member, or off a row an old door stored under another spelling of a key,
         // never redeems (engine/invites.ts), so past one the fallbacks below pick another.

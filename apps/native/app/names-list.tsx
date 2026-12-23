@@ -70,8 +70,8 @@ function say(text: string): string {
 }
 
 /**
- * names-debts.ts debtBeans() in the member's language: "12 Beans", "12.50 Beans", from whole hundredths of a Bean
- * (formatHundredths; one English form, as debtBeans() writes it). Anything but whole hundredths reads "—".
+ * names-debts.ts debtBeans() in the member's language: "1 Bean", "12 Beans", "12.50 Beans", from whole hundredths of a Bean
+ * (formatHundredths; the singular for one, as debtBeans() writes it). Anything but whole hundredths reads "—".
  */
 function beansWords(c: number): string {
     return tn(c / 100, '{n} Bean', '{n} Beans', { n: formatHundredths(c) });

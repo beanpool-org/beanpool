@@ -3,7 +3,7 @@
  * node took says so, with its amount and who it went to.
  */
 import { describe, it, expect, afterEach } from 'vitest';
-import { walletListView, sentLine, WALLET_TRUTH_WORDS } from './wallet-truth.js';
+import { walletListView, walletBalanceView, sentLine, WALLET_TRUTH_WORDS } from './wallet-truth.js';
 import { setLanguage, t } from './words.js';
 
 const ROW = { id: 'tx1' };
@@ -38,6 +38,26 @@ describe('walletListView: every case of what is held and whether the latest read
     });
 });
 
+describe('walletBalanceView: every case of a balance held and whether the latest read failed (review of #3456)', () => {
+    // [a balance held, the latest read failed] → what the balance shows.
+    const cases: Array<[string, boolean, boolean, ReturnType<typeof walletBalanceView>]> = [
+        ['not read yet: the card\'s shape, no figure claimed', false, false, 'reading'],
+        ['the first read failed: the card says it couldn\'t be read', false, true, 'unread'],
+        ['read: the figure, current', true, false, 'current'],
+        ['read, then a re-read failed (after a send): the old figure, said to be old', true, true, 'stale'],
+    ];
+    for (const [name, held, failed, want] of cases) {
+        it(name, () => expect(walletBalanceView(held, failed)).toBe(want));
+    }
+
+    it('a failed read is never shown as current, held or not', () => {
+        for (const held of [false, true]) {
+            expect(walletBalanceView(held, true)).not.toBe('current');
+            expect(walletBalanceView(held, true)).not.toBe('reading');
+        }
+    });
+});
+
 describe('sentLine: what the member reads once the node has taken a send', () => {
     afterEach(() => setLanguage('en'));
 
@@ -55,5 +75,6 @@ describe('sentLine: what the member reads once the node has taken a send', () =>
     it('its fixed words are keys, in English as written', () => {
         expect(t(WALLET_TRUTH_WORDS.txnsFailed)).toBe("Couldn't load your transactions.");
         expect(t(WALLET_TRUTH_WORDS.tryAgain)).toBe('Try again');
+        expect(t(WALLET_TRUTH_WORDS.balanceStale)).toBe("Couldn't update your balance.");
     });
 });

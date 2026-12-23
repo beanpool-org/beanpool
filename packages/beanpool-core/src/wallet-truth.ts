@@ -7,6 +7,8 @@
  * - **A read that failed is never an empty list.** The transactions list is `null` until it has been read. A failed read keeps
  *   the last list there was and says it couldn't load, with Try again; "No transactions yet" is said only by a read that
  *   answered with none ({@link walletListView}).
+ * - **A balance whose read failed is never shown as current.** With a balance on screen (read before a send, say), a re-read
+ *   that fails leaves that figure as the last one read, and it says so beside it, with Try again ({@link walletBalanceView}).
  *
  * Pure: no figure is worked out here; the amount is what the member sent, in whole hundredths of a Bean.
  */
@@ -17,7 +19,13 @@ import { t, word } from './words.js';
 export const WALLET_TRUTH_WORDS = {
     /** A transactions read that failed: above the last list there was, or alone when there was none. */
     txnsFailed: word("Couldn't load your transactions."),
-    /** Its button. */
+    /**
+     * A balance read that failed while a balance is on screen (after a send, a gift, or any later read): beside that figure,
+     * which is then the last one read, never presented as current (review of #3456). With none held yet the credit card says
+     * the balance couldn't be read instead.
+     */
+    balanceStale: word("Couldn't update your balance."),
+    /** Their button. */
     tryAgain: word('Try again'),
     /** The list before its first read has answered. */
     txnsWaiting: word('Loading…'),
@@ -47,6 +55,21 @@ export function walletListView(rows: readonly unknown[] | null, failed: boolean)
         empty: rows !== null && rows.length === 0 && !failed,
         waiting: rows === null && !failed,
     };
+}
+
+/**
+ * What the balance shows, from whether one is held (the last read that answered) and whether the latest read failed:
+ * - `reading`: none held, none failed: the credit card's shape, no figure claimed;
+ * - `unread`: none held and the read failed: the credit card says the balance couldn't be read, with Try again;
+ * - `current`: the figure, as the latest read answered it;
+ * - `stale`: the figure the last read answered, and a later one failed: {@link WALLET_TRUTH_WORDS}.balanceStale beside it,
+ *   with Try again (review of #3456: after a send, a failed re-read left the pre-send figure with nothing saying so).
+ */
+export type WalletBalanceView = 'reading' | 'unread' | 'current' | 'stale';
+
+export function walletBalanceView(held: boolean, failed: boolean): WalletBalanceView {
+    if (!held) return failed ? 'unread' : 'reading';
+    return failed ? 'stale' : 'current';
 }
 
 /** The line once the node has taken a send: "✓ Sent 20 Beans to Rob" (the name left out when the app holds none). */

@@ -5,9 +5,11 @@
  *   list) never shows as the send's error, so a member is never led to send twice. The same for a credit-line gift.
  * - S5: a failed transactions read is never "No transactions yet": it keeps the last list and says so, with Try again.
  * - S audit U2: the read after a send is a fresh one, never the answer of a read already in flight before the node took it.
+ * - Review of #3456: a balance re-read that fails leaves the figure from before, and says so beside it ("Couldn't update your
+ *   balance.", with Try again), never presenting it as current.
  * One table walks every case: the send's answer × the balance re-read × the transactions re-read.
  */
-import { render, screen, waitFor, fireEvent, act } from '@testing-library/react';
+import { render, screen, waitFor, fireEvent, act, within } from '@testing-library/react';
 import { describe, it, expect, vi, beforeEach } from 'vitest';
 import React from 'react';
 import { LedgerPage } from './LedgerPage';
@@ -47,6 +49,7 @@ const NEW_ROW = { id: 'new', from: 'viewer-pubkey', to: DANA, amount_c: 2000, me
 const NONE_YET = 'No transactions yet. Start trading on the Marketplace!';
 const FAILED_LIST = "Couldn't load your transactions.";
 const REFUSAL = 'You can only send to an active member.';
+const STALE = "Couldn't update your balance.";
 
 const gift = vi.hoisted(() => ({ refuse: null as string | null }));
 
@@ -85,12 +88,13 @@ const settle = async () => { await act(async () => { await new Promise(r => setT
 describe('the Wallet after Send: every case of the send\'s answer and the reads after it', () => {
     type Outcome = 'ok' | 'fails';
     // [the send, the balance read after it, the transactions read after it] → what the member reads.
-    const cases: Array<{ send: 'taken' | 'refused'; balance: Outcome; list: Outcome; want: { sent: boolean; error: string | null; listFailed: boolean; newRow: boolean } }> = [
-        { send: 'taken', balance: 'ok', list: 'ok', want: { sent: true, error: null, listFailed: false, newRow: true } },
-        { send: 'taken', balance: 'fails', list: 'ok', want: { sent: true, error: null, listFailed: false, newRow: true } },
-        { send: 'taken', balance: 'ok', list: 'fails', want: { sent: true, error: null, listFailed: true, newRow: false } },
-        { send: 'taken', balance: 'fails', list: 'fails', want: { sent: true, error: null, listFailed: true, newRow: false } },
-        { send: 'refused', balance: 'ok', list: 'ok', want: { sent: false, error: REFUSAL, listFailed: false, newRow: false } },
+    // `figure`: the balance on screen; `stale`: "Couldn't update your balance." beside it (the figure is the one from before).
+    const cases: Array<{ send: 'taken' | 'refused'; balance: Outcome; list: Outcome; want: { sent: boolean; error: string | null; listFailed: boolean; newRow: boolean; figure: string; stale: boolean } }> = [
+        { send: 'taken', balance: 'ok', list: 'ok', want: { sent: true, error: null, listFailed: false, newRow: true, figure: '+80B', stale: false } },
+        { send: 'taken', balance: 'fails', list: 'ok', want: { sent: true, error: null, listFailed: false, newRow: true, figure: '+100B', stale: true } },
+        { send: 'taken', balance: 'ok', list: 'fails', want: { sent: true, error: null, listFailed: true, newRow: false, figure: '+80B', stale: false } },
+        { send: 'taken', balance: 'fails', list: 'fails', want: { sent: true, error: null, listFailed: true, newRow: false, figure: '+100B', stale: true } },
+        { send: 'refused', balance: 'ok', list: 'ok', want: { sent: false, error: REFUSAL, listFailed: false, newRow: false, figure: '+100B', stale: false } },
     ];
     for (const c of cases) {
         it(`send ${c.send}, balance re-read ${c.balance}, transactions re-read ${c.list}`, async () => {
@@ -124,8 +128,32 @@ describe('the Wallet after Send: every case of the send\'s answer and the reads 
             expect(screen.getByText('Eggs from last week')).toBeInTheDocument();
             expect(!!screen.queryByText('Thanks for the lift')).toBe(c.want.newRow);
             expect(screen.queryByText(NONE_YET)).toBeNull();
+            // The figure is the latest read's; when that read failed, the one from before says it is, beside it.
+            expect(screen.getByTestId('ledger-balance')).toHaveTextContent(c.want.figure);
+            const stale = screen.queryByTestId('ledger-balance-stale');
+            expect(!!stale).toBe(c.want.stale);
+            if (c.want.stale) {
+                expect(stale).toHaveTextContent(STALE);
+                expect(stale).toHaveAttribute('role', 'alert');
+            }
         });
     }
+
+    it('the balance\'s Try again reads it again: when the node answers, the new figure, and the line goes', async () => {
+        await openWallet();
+        await fillSend();
+        vi.mocked(sendTransfer).mockResolvedValueOnce({ success: true, transaction: NEW_ROW } as any);
+        vi.mocked(getBalance).mockRejectedValue(new Error('503'));
+        await confirm();
+        await settle();
+        const stale = await screen.findByTestId('ledger-balance-stale');
+        expect(screen.getByTestId('ledger-balance')).toHaveTextContent('+100B');
+        vi.mocked(getBalance).mockResolvedValue(balanceOf(8000));
+        await act(async () => { fireEvent.click(within(stale).getByRole('button', { name: 'Try again' })); });
+        await settle();
+        expect(screen.getByTestId('ledger-balance')).toHaveTextContent('+80B');
+        expect(screen.queryByTestId('ledger-balance-stale')).toBeNull();
+    });
 
     it('Send opened again takes the Sent line away (it said what was sent, not what is typed now)', async () => {
         await openWallet();
@@ -191,6 +219,15 @@ describe('the Wallet\'s list when its read fails (S5)', () => {
     });
 });
 
+describe('the balance when its read fails with none held yet (no figure to call old)', () => {
+    it('the first read fails: the credit card says it couldn\'t be read, and no "Couldn\'t update" line beside a figure never read', async () => {
+        vi.mocked(getBalance).mockRejectedValue(new Error('503'));
+        await openWallet();
+        expect(await screen.findByTestId('credit-card-unread')).toBeInTheDocument();
+        expect(screen.queryByTestId('ledger-balance-stale')).toBeNull();
+    });
+});
+
 describe('a guest, for whom nothing is read', () => {
     it('reads no list and says none, never a wait that does not end', async () => {
         render(<LedgerPage identity={identity} isMember={false} />);
@@ -198,6 +235,7 @@ describe('a guest, for whom nothing is read', () => {
         expect(await screen.findByText(NONE_YET)).toBeInTheDocument();
         expect(screen.queryByTestId('ledger-txns-waiting')).toBeNull();
         expect(getTransactions).not.toHaveBeenCalled();
+        expect(screen.queryByTestId('ledger-balance-stale')).toBeNull();
     });
 });
 

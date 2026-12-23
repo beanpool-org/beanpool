@@ -36,7 +36,7 @@ import { useMembersOnDemand, useMemberSearch, getMembersWhole, membersByKeys, ME
 import { creditLineCard, knownFrozenPartNote, frozenDebitLine, KNOWN_FROZEN } from '../lib/credit-line-card';
 import { LocalCommunityAction, LocalCommunityStrip, type LocalCommunityWays } from '../components/LocalCommunityMark';
 import { SampleHeader, sampleLedger, type LedgerRowView } from '../components/ShowcasePreviews';
-import { t, tn, word, splitBold, monthlyCirculation, CIRCULATION_FREE_BEANS, formatDate, formatNumber, formatHundredths, amountRefusalWords, isAmbiguousAmount, parseHundredths, enterpriseSendRecipient, sentLine, walletListView, WALLET_TRUTH_WORDS, type WordKey } from '@beanpool/core';
+import { t, tn, word, splitBold, monthlyCirculation, CIRCULATION_FREE_BEANS, formatDate, formatNumber, formatHundredths, amountRefusalWords, isAmbiguousAmount, parseHundredths, enterpriseSendRecipient, sentLine, walletListView, walletBalanceView, WALLET_TRUTH_WORDS, type WordKey } from '@beanpool/core';
 import { useReadsOwn, resetReaderFeaturesOnce } from '../lib/features';
 import { getCreditGiftOffer, giveCreditLine, type CreditGiftOffer } from '../lib/credit-gift';
 import { resetCommunityInfoOnce } from '../lib/visitor-lobby-gate';
@@ -187,7 +187,8 @@ export function LedgerPage({ identity, onNavigate, isMember, preview = false, wa
     const [members, setMembers] = useState<Member[]>([]);
     const [loading, setLoading] = useState(true);
     const [error, setError] = useState<string | null>(null);
-    // The member's balance couldn't be read: the credit card says so (with Try again) in place of drawing from nothing.
+    // The member's latest balance read failed (core walletBalanceView): with none held, the credit card says so (with Try
+    // again) in place of drawing from nothing; with one held, the figure says it couldn't be updated (review of #3456).
     const [balanceReadFailed, setBalanceReadFailed] = useState(false);
     const [activeTab, setActiveTab] = useState<'trust' | 'financials'>('trust');
     const [selectedLevel, setSelectedLevel] = useState<number | null>(null);
@@ -274,7 +275,8 @@ export function LedgerPage({ identity, onNavigate, isMember, preview = false, wa
     }, []);
 
     // `quiet`: a read after the member's own action (a send, a gift) whose failure is not put in the page's error line, where it
-    // would read as that action's failure; the card still says the balance couldn't be read.
+    // would read as that action's failure. It still sets `balanceReadFailed`: the balance on screen is then the one from before
+    // the action, and "Couldn't update your balance." with Try again stands beside it (review of #3456).
     const refresh = useCallback(async (opts?: { quiet?: boolean }) => {
         if (!viewerIsMember || preview) {
             // Same approach as the enterprise page: a guest has no balance on the node, so don't ask.
@@ -638,6 +640,8 @@ export function LedgerPage({ identity, onNavigate, isMember, preview = false, wa
     // What the list draws (core walletListView): Example Valley's rows in preview, else the member's own as last read. A guest
     // has no ledger here and nothing is read for them: none, as before, never a wait that doesn't end.
     const listView = walletListView(sample ? sample.rows : viewerIsMember ? txns : [], sample ? false : txnsReadFailed);
+    // What the balance shows (core walletBalanceView). Only the member's own is read; Example Valley's never fails.
+    const balanceView = walletBalanceView(!!balanceInfo, !sample && viewerIsMember && balanceReadFailed);
 
     // ⚡ Bolt: O(1) Map lookup for selected member recipient instead of O(M) .find() scans
     const membersMap = useMemo(() => new Map(members.map(m => [m.publicKey, m])), [members]);
@@ -701,6 +705,20 @@ export function LedgerPage({ identity, onNavigate, isMember, preview = false, wa
                         {t('{amount}B', { amount: `${balance >= 0 ? '+' : ''}${formatHundredths(balance)}` })}
                     </span>
                     <span className="text-[10px] font-bold text-nature-400 uppercase tracking-wider">{t('Beans')}</span>
+                    {/* The figure above is the last one read, and a later read failed (after a send, say): said beside it, never
+                        presented as current (core walletBalanceView, review of #3456). */}
+                    {balanceView === 'stale' && (
+                        <div role="alert" data-testid="ledger-balance-stale" className="mt-2 flex flex-col items-center md:items-end gap-1.5 max-w-[16rem]">
+                            <p className="m-0 text-xs font-medium leading-snug text-center md:text-right text-nature-700 dark:text-nature-200">{t(WALLET_TRUTH_WORDS.balanceStale)}</p>
+                            <button
+                                type="button"
+                                onClick={() => { refresh().catch(() => {}); }}
+                                className="min-h-[44px] px-4 rounded-xl border-0 bg-bp-commit-fill hover:bg-bp-commit-hover text-bp-commit-on text-sm font-bold cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-400"
+                            >
+                                {t(WALLET_TRUTH_WORDS.tryAgain)}
+                            </button>
+                        </div>
+                    )}
                 </div>
             </div>
 
@@ -710,7 +728,7 @@ export function LedgerPage({ identity, onNavigate, isMember, preview = false, wa
             {!balanceInfo ? (
                 viewerIsMember && !preview && (
                     <div className="bg-white dark:bg-nature-900 border border-nature-200 dark:border-nature-800 rounded-2xl px-5 pt-3 pb-4 mb-4 shadow-sm">
-                        <CreditBarUnread failed={balanceReadFailed} onRetry={() => { setBalanceReadFailed(false); refresh().catch(() => {}); }} />
+                        <CreditBarUnread failed={balanceView === 'unread'} onRetry={() => { setBalanceReadFailed(false); refresh().catch(() => {}); }} />
                     </div>
                 )
             ) : creditLineCard(balanceInfo) === 'frozen' ? (

@@ -560,9 +560,9 @@ const COMPOSER_ENDINGS: ComposerEnding[] = [
     },
 ];
 
-type ItemDoor = { name: string; before?: () => void; start?: string; open: () => Promise<void>; id: string; words: string; lands: string };
+type TableItemDoor = { name: string; before?: () => void; start?: string; open: () => Promise<void>; id: string; words: string; lands: string };
 const notice = (id: string) => () => { h.noticePost = id; };
-const ITEM_DOORS_ALL: ItemDoor[] = [
+const ITEM_DOORS_ALL: TableItemDoor[] = [
     { name: 'a Home card', open: () => tap('home-card'), id: 'post-home', words: 'Back to Home', lands: 'home-page' },
     { name: 'a map card (W9)', open: async () => { await sidebarTap(/Map/); await tap('map-card'); }, id: 'post-map', words: 'Back to Map', lands: 'map-page' },
     {
@@ -591,7 +591,7 @@ async function waitForOpen(id: string) {
     await act(async () => {});
     expect(market).toHaveAttribute('data-open', id);
 }
-const ITEM_ENDINGS: Array<{ name: string; run: (d: ItemDoor) => Promise<void> }> = [
+const ITEM_ENDINGS: Array<{ name: string; run: (d: TableItemDoor) => Promise<void> }> = [
     { name: 'Back', run: async (d) => { await backTo(d.lands); } },
     {
         name: 'a tab change, then a listing from the Market\'s list', run: async (d) => {

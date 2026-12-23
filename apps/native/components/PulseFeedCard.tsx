@@ -157,9 +157,9 @@ export function PulseFeedCard({ item, currentPubkey, onMute, onDelete, onReport,
         });
     };
 
-    // One owner confirmation at a time on a card. iOS stacks alerts, so two quick taps on Delete opened two, and confirming
-    // both sent two deletes: the second came back "not found" and put the deleted item back on the feed. A tap while one is
-    // open opens nothing; any answer, or a tap outside it on Android, lets go of it.
+    // One owner confirmation at a time on a card. iOS stacks alerts: two quick taps on Hide opened two, and two on Delete
+    // would send two deletes, the second coming back "not found" and putting the deleted item back on the feed. A tap while
+    // one is open opens nothing; any answer, or a tap outside it on Android, lets go of it.
     const ownerDialogOpen = useRef(false);
     const confirmOwnerAction = (title: string, body: string, keep: string, go: string, act: () => void) => {
         if (ownerDialogOpen.current) return;
@@ -292,7 +292,8 @@ export function PulseFeedCard({ item, currentPubkey, onMute, onDelete, onReport,
             </View>
 
             {/* Your own item: Hide and Delete on a line of their own, wrapping in a longer language. Beside the name, the pill
-                and two buttons, the name had no room at 320 dp with 1.3x text (the web moves them under the name too). */}
+                and two buttons, the name had no room at 320 dp with 1.3x text (the web wraps them under the name when they
+                don't fit beside it). */}
             {isOwner && (onMute || onDelete) ? (
                 <View style={styles.ownerActions}>
                     {onMute ? (

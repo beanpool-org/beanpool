@@ -71,6 +71,9 @@ function answerEverything() {
     vi.mocked(api.getMemberProfile).mockResolvedValue({ publicKey: PEER, callsign: 'Bob', role: 'member' } as any);
     vi.mocked(api.getMemberRatings).mockResolvedValue({ average: 0, count: 0, ratings: [] } as any);
     vi.mocked(api.getMarketplacePosts).mockResolvedValue([]);
+    // Set here too: clearAllMocks keeps an implementation, so a row that rejected these would leak into the next.
+    vi.mocked(api.getRatingsGiven).mockResolvedValue({ ratings: [] });
+    vi.mocked(api.getFriends).mockResolvedValue([]);
 }
 
 type Row = {
@@ -184,5 +187,81 @@ describe('a failed read is not an empty list, on the web (B4)', () => {
         fireEvent.click(within(tabs).getByRole('button', { name: /Groups/ }));
         await screen.findByTestId('commons-find-failed');
         expect(screen.getByText('Seed swap circle')).toBeTruthy();
+    });
+
+    // #3452 review: a read the node ANSWERED (its own 404 "Member not found", a refusal) is not a failed read. Each profile
+    // read, rejected each way: only a rejection without the node's answer shows the failed line and Try again.
+    const nodeSays = (status: number, message: string) => () => Promise.reject(Object.assign(new Error(message), { status }));
+    const proxyPage = (status: number) => () => Promise.reject(Object.assign(new Error('Not Found'), { status, unsaid: true }));
+    const WAYS: Array<{ way: string; reject: () => Promise<never>; failed: boolean }> = [
+        { way: 'unreachable', reject: unreachable, failed: true },
+        { way: 'the node\'s own 404', reject: nodeSays(404, 'Member not found'), failed: false },
+        { way: 'the node\'s own refusal (403)', reject: nodeSays(403, 'This is for members of this community'), failed: false },
+        { way: 'a proxy\'s 404 page, not the node\'s answer', reject: proxyPage(404), failed: true },
+        { way: 'a node error (500)', reject: nodeSays(500, 'boom'), failed: true },
+    ];
+    const READS: Array<{ read: keyof typeof api; self: boolean }> = [
+        { read: 'getMemberProfile', self: false }, { read: 'getMemberRatings', self: false },
+        { read: 'getMarketplacePosts', self: false }, { read: 'getFriends', self: false },
+        { read: 'getMemberProfile', self: true }, { read: 'getRatingsGiven', self: true },
+        { read: 'getFriends', self: true }, { read: 'getBalance', self: true },
+    ];
+    const TABLE = READS.flatMap((r) => WAYS.map((w) => ({ ...r, ...w })));
+
+    it.each(TABLE)('profile ($self = own), $read rejected by $way: the failed line shows only when it did not answer', async (row) => {
+        vi.mocked(api[row.read] as any).mockImplementation(row.reject);
+        render(<PublicProfilePage identity={me} pubkey={row.self ? me.publicKey : PEER} onBack={() => {}} onMessage={() => {}} onNavigatePost={() => {}} />);
+        await waitFor(() => expect(document.querySelector('.animate-spin')).toBeNull());
+        if (row.failed) {
+            const line = await screen.findByTestId('profile-read-failed');
+            expect(within(line).getByRole('button', { name: 'Try again' })).toBeTruthy();
+        } else {
+            expect(screen.queryByTestId('profile-read-failed')).toBeNull();
+            expect(screen.queryByText(/Couldn't reach your community/)).toBeNull();
+        }
+    });
+
+    it('a key the node holds no member for (a guest\'s own, from the sidebar): the node\'s "Member not found", no Try again', async () => {
+        vi.mocked(api.getMemberProfile).mockImplementation(nodeSays(404, 'Member not found'));
+        vi.mocked(api.getBalance).mockImplementation(nodeSays(404, 'Member not found'));
+        render(<PublicProfilePage identity={me} pubkey={me.publicKey} onBack={() => {}} onMessage={() => {}} onNavigatePost={() => {}} />);
+        expect((await screen.findByTestId('profile-not-here')).textContent).toBe('Member not found');
+        expect(screen.queryByTestId('profile-read-failed')).toBeNull();
+        expect(screen.queryByRole('button', { name: 'Try again' })).toBeNull();
+        expect(screen.queryByText('Loading...')).toBeNull();
+        // The balance's 404 answered too (no member, no trades): its figure is the node's answer, not a dash.
+        expect(screen.getByTestId('profile-trades-count').textContent?.trim()).toBe('0');
+    });
+
+    it('a profile read that did not answer says nothing of "Member not found"', async () => {
+        vi.mocked(api.getMemberProfile).mockImplementation(unreachable);
+        await open('profile');
+        await screen.findByTestId('profile-read-failed');
+        expect(screen.queryByTestId('profile-not-here')).toBeNull();
+    });
+
+    it('your own profile: a friends read that failed draws Friends as a dash, never 0, under the failed line', async () => {
+        vi.mocked(api.getFriends).mockImplementation(unreachable);
+        render(<PublicProfilePage identity={me} pubkey={me.publicKey} onBack={() => {}} onMessage={() => {}} onNavigatePost={() => {}} />);
+        await screen.findByTestId('profile-read-failed');
+        expect(screen.getByTestId('profile-friends-count').textContent?.trim()).toBe('—');
+        expect(screen.getByTestId('profile-trades-count').textContent?.trim()).toBe('0');
+    });
+
+    it('your own profile: a balance read that failed draws Trades as a dash, never 0, under the failed line', async () => {
+        vi.mocked(api.getBalance).mockImplementation(unreachable);
+        render(<PublicProfilePage identity={me} pubkey={me.publicKey} onBack={() => {}} onMessage={() => {}} onNavigatePost={() => {}} />);
+        await screen.findByTestId('profile-read-failed');
+        expect(screen.getByTestId('profile-trades-count').textContent?.trim()).toBe('—');
+        expect(screen.getByTestId('profile-friends-count').textContent?.trim()).toBe('0');
+    });
+
+    it('control: your own profile, every read answering, draws Friends and Trades as read, and no failed line', async () => {
+        vi.mocked(api.getFriends).mockResolvedValue([{ publicKey: PEER, callsign: 'Bob' }] as any);
+        vi.mocked(api.getBalance).mockResolvedValue({ balance_c: 0, floor_c: 0, commonsBalance_c: 0, earnedCredit_c: 0, callsign: 'Alice', tier: 'member', trustStats: { tradeCount: 3 } } as any);
+        render(<PublicProfilePage identity={me} pubkey={me.publicKey} onBack={() => {}} onMessage={() => {}} onNavigatePost={() => {}} />);
+        await waitFor(() => expect(screen.getByTestId('profile-trades-count').textContent?.trim()).toBe('3'));
+        expect(screen.getByTestId('profile-friends-count').textContent?.trim()).toBe('1');
+        expect(screen.queryByTestId('profile-read-failed')).toBeNull();
     });
 });

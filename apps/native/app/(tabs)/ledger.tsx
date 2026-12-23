@@ -824,13 +824,22 @@ export default function LedgerScreen() {
                         <Text style={[styles.perkText, { color: canSend || giftOpen ? colors.brand.primary : colors.text.muted }]}>{canSend ? t('Send Beans') : giftOpen ? t('Give part of your credit line') : earned <= 0 ? t('Send (needs 1st trade)') : t('Send (needs +ve balance)')}</Text>
                     </Pressable>}
                     {/* Not in preview: inviting is off on a node that previews Beans (global), and its Invites screen says so. */}
-                    {!preview && <View style={[styles.perkPill, {
-                        borderColor: theme === 'dark' ? colors.feedback.success.border : palette.green200,
-                        backgroundColor: theme === 'dark' ? colors.feedback.success.bg : palette.green50,
-                    }]}>
-                        <MaterialCommunityIcons name="check-circle" size={13} color={colors.brand.primary} />
+                    {/* A button in a button's shape (sweep A10): it opens Invites, as the header's invite icon does. */}
+                    {!preview && <Pressable
+                        accessibilityRole="button"
+                        testID="ledger-invite-members"
+                        onPress={() => {
+                            DeviceEventEmitter.emit('set_people_view', { view: 'invites' });
+                            router.push({ pathname: '/(tabs)/people', params: { view: 'invites' } });
+                        }}
+                        style={[styles.perkPill, {
+                            borderColor: theme === 'dark' ? colors.feedback.success.border : palette.green200,
+                            backgroundColor: theme === 'dark' ? colors.feedback.success.bg : palette.green50,
+                        }]}
+                    >
+                        <MaterialCommunityIcons name="account-plus" size={13} color={colors.brand.primary} />
                         <Text style={[styles.perkText, { color: theme === 'dark' ? colors.feedback.success.fg : colors.brand.dark }]}>{t('Invite Members')}</Text>
-                    </View>}
+                    </Pressable>}
                 </View>
             </View>
 

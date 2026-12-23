@@ -35,7 +35,7 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { KeyboardAwareScrollView } from 'react-native-keyboard-controller';
 import { useTheme, useStyles, type ThemeContextType } from '../app/ThemeContext';
 import { useIdentity } from '../app/IdentityContext';
-import { copyFromLine, eventCopyOf, notifyEventLineWords, t, tn, placeShownRoughly, PLACE_WORDS, seriesMovedFromLine, upperCase, MARKET_CARD_SHELL as SHELL } from '@beanpool/core';
+import { copyFromLine, eventCopyOf, eventPageOffers, notifyEventLineWords, t, tn, placeShownRoughly, PLACE_WORDS, seriesMovedFromLine, upperCase, MARKET_CARD_SHELL as SHELL } from '@beanpool/core';
 import { fetchEventDetail, rsvpEvent, deletePost, reportAbuse, letInToEvent, unpinPostOnNode } from '../utils/db';
 import { isPostPinned, pinnedDetailLine, showPinMenu, pinFailureText } from '../utils/pins';
 import { usePinRole } from '../utils/use-pin-role';
@@ -200,6 +200,8 @@ export function EventDetail({ post, openMembership = false, onLocalCommunity = f
     const editBlocked = eventEditBlockedReason(p);
     // A member's copy, on the global community (@beanpool/core eventCopyOf): no author, no Going, no chat. The door instead.
     const copy = eventCopyOf(p);
+    // Once it has ended, nothing that looks ahead: no answer, no calendar entry, no reminder (core eventPageOffers, sweep A16).
+    const offers = eventPageOffers({ ended: ended && !cancelled, host: isHost, copy: !!copy });
     // Where the host lets people in (DESIGN-global-member-privacy-fable.md §2.3): before Going, waiting, or let in.
     const letInState = eventLetInState({ ...p, myRsvp: counts.mine }, isHost);
     const letInLine = eventLetInLine(letInState);
@@ -556,12 +558,12 @@ export function EventDetail({ post, openMembership = false, onLocalCommunity = f
                         <Text style={styles.hostingLine} accessibilityRole="text">{t("You're hosting this event")}</Text>
                     ) : copy ? (
                         !closed && <EventCopyDoor copy={copy} />
-                    ) : (
+                    ) : offers.answer ? (
                         <View style={styles.rsvpRow}>
                             {rsvpButton('going', t('Going'))}
                             {rsvpButton('interested', t('Interested'))}
                         </View>
-                    )}
+                    ) : null}
                     {/* The named line under the answer, in the words true for the answer now; none while nothing is. */}
                     {!isHost && !copy && !!counts.mine && notify.draw(lineWords)}
                     {/* Nothing while nobody has answered (the card's rule): "0 going · 0 interested" reads as a dead community. */}
@@ -594,11 +596,11 @@ export function EventDetail({ post, openMembership = false, onLocalCommunity = f
                   */}
                 <View style={styles.quietRow} testID="event-quiet-row">
                     {chatItem}
-                    <EventShareAndCalendar post={p} />
+                    <EventShareAndCalendar post={p} calendar={offers.calendar} />
                 </View>
 
                 {/* 9. Remind me and the note for people who are going: boxes. The host is running it and has no RSVP, so no reminder (decision 2). */}
-                {!isHost && !copy && (
+                {offers.reminder && (
                     <EventReminder post={p} myRsvp={counts.mine} viewerPublicKey={identity?.publicKey} choice={reminderChoice} />
                 )}
                 {note ? (

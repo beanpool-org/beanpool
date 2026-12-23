@@ -65,7 +65,8 @@ const QUIET_ITEM = `grow basis-auto break-words ${PAGE_BUTTON.quiet}`;
  * for any calendar app, and Google Calendar. The calendar file builds the .ics here and downloads it: no node, no account,
  * and the same file the phone app shares. Google Calendar opens Google's template URL in a new tab.
  */
-export function EventShareAndCalendar({ post, lead }: { post: MarketplacePost; lead?: ReactNode }) {
+/** `calendar` false: Share alone, for an event that has ended (core eventPageOffers). */
+export function EventShareAndCalendar({ post, lead, calendar: offersCalendar = true }: { post: MarketplacePost; lead?: ReactNode; calendar?: boolean }) {
     const [note, setNote] = useState<string | null>(null);
     const calendar = useInFlowMenu();
     const event = shareableEvent(post);
@@ -136,7 +137,7 @@ export function EventShareAndCalendar({ post, lead }: { post: MarketplacePost; l
             <div data-testid="event-quiet-row" className="flex flex-wrap gap-2">
                 {lead}
                 {shareMenu.trigger}
-                <div className="grow basis-auto flex">
+                {offersCalendar && <div className="grow basis-auto flex">
                     <button
                         ref={calendar.buttonRef}
                         type="button"
@@ -148,11 +149,11 @@ export function EventShareAndCalendar({ post, lead }: { post: MarketplacePost; l
                     >
                         <span aria-hidden="true">📅 </span>{t('Add to calendar')}
                     </button>
-                </div>
+                </div>}
             </div>
             {/* In the page's flow, under the row it opened from (the calendar's menu was built so, and is keyboard-handled). */}
             {shareMenu.menu}
-            {calendar.open && (
+            {offersCalendar && calendar.open && (
                 <MenuChoices
                     menu={calendar}
                     label={t('Add to calendar')}

@@ -102,7 +102,8 @@ async function anchorOrThrow(): Promise<string> {
  * outlined in the neutral border with the body's words. Colour marks the commit (the answer buttons above); these are not one.
  * The page owns the row (EventDetail's quiet row, the chat first): these are its items, and wrap in it by whole buttons.
  */
-export function EventShareAndCalendar({ post }: { post: any }) {
+/** `calendar` false: Share alone, for an event that has ended (core eventPageOffers). */
+export function EventShareAndCalendar({ post, calendar = true }: { post: any; calendar?: boolean }) {
     const insets = useSafeAreaInsets();
     const styles = useStyles(makeStyles);
     const shell = useCardShell();
@@ -174,7 +175,7 @@ export function EventShareAndCalendar({ post }: { post: any }) {
             <ShareButton post={post} onShareMembers={share} accessibilityLabel={t('Share this event')} style={styles.rowItem}
                 buttonStyle={btn} textStyle={btnText} oneLine />
             {/* The calendar's choice sheet rides with its button: a Modal takes no room in the row. */}
-            <View style={styles.rowItem}>
+            {calendar && <View style={styles.rowItem}>
                 <Pressable onPress={() => setChoiceOpen(true)} style={btn} accessibilityRole="button" accessibilityLabel={t('Add this event to your calendar')}>
                     <Text style={btnText} numberOfLines={1} maxFontSizeMultiplier={1.3} adjustsFontSizeToFit minimumFontScale={0.7}>{t('📅 Add to calendar')}</Text>
                 </Pressable>
@@ -226,7 +227,7 @@ export function EventShareAndCalendar({ post }: { post: any }) {
                         </View>
                     </View>
                 </Modal>
-            </View>
+            </View>}
         </>
     );
 }

@@ -455,7 +455,7 @@ export function PulseFeedCard({ item, currentPubkey, onMute, onReport, nodeUrl }
                             !!item.url && pressed && styles.contentPressed,
                         ]}
                         accessibilityRole={item.url ? 'link' : undefined}
-                        accessibilityLabel={item.url ? t('Open {post} on {platform}', { post: cardAccessibilityLabel, platform: platName }) : undefined}
+                        accessibilityLabel={item.url ? t('Open {post} on {platform}', { post: postWords.title, platform: platName }) : undefined}
                         accessibilityHint={item.url ? t('Opens external post in browser or app') : undefined}
                     >
                         <View style={styles.bodyWrap}>

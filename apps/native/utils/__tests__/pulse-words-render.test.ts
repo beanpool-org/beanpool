@@ -597,7 +597,8 @@ describe('in English nothing is bracketed, and the words are as they were', () =
         expect(byLabel('Neighbours feed, 3 items')).not.toBeNull();
         expect(byLabel('Local feed, 1 item')).not.toBeNull();
         expect(byLabel('Play Planting garlic by the moon by Ana on YouTube, verified creator')).not.toBeNull();
-        expect(byLabel('Open Planting garlic by the moon by Ana on YouTube, verified creator on YouTube')).not.toBeNull();
+        // "on YouTube" once (sweep A22): this line pinned the label that said it twice.
+        expect(byLabel('Open Planting garlic by the moon on YouTube')).not.toBeNull();
         expect(byLabel('Category: Food & growing')).not.toBeNull();
         expect(host.textContent).toContain('🌱 Food & growing');
     });

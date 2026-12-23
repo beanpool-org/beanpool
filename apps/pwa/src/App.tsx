@@ -51,7 +51,7 @@ const MapPage = lazy(() => import('./pages/MapPage').then(m => ({ default: m.Map
 // The tools' covered page is its own chunk, as each tool is (tools/index.ts): a member who never opens one never fetches it.
 const ToolsPage = lazy(() => import('./pages/ToolsPage').then(m => ({ default: m.ToolsPage })));
 import { parseToolTarget, type OpenTool } from './tools/route';
-import { BACK_TO, itemDoorReturn, keptItemBack, newPostDoorReturn, type ItemReturn, type NewPostReturn, type Tab } from './lib/door-return';
+import { BACK_TO, itemDoorReturn, keptItemBack, newPostDoorReturn, wayBacksLetGoOn, type ItemReturn, type NewPostReturn, type Tab } from './lib/door-return';
 import { parseCopyEventContext } from './lib/events';
 import type { ComposerDraft } from './tools/builder';
 import { PeoplePage } from './pages/PeoplePage';
@@ -371,7 +371,8 @@ export function App() {
     const clearSaveSearch = useCallback(() => setSaveSearchToHome(null), []);
     const [openNewPost, setOpenNewPost] = useState(false);
     // Where a door into New Post came from (lib/door-return.ts): the composer lives on the Map, and its ✕ takes the member back
-    // there, as Back from the phone's new-listing does. Null for the Map's own +.
+    // there, as Back from the phone's new-listing does. Null for the Map's own +. Kept by THE INVARIANT (lib/door-return.ts):
+    // the door's alone, used once, gone when its flow ends, untouched by a door raised over its composer.
     const [newPostReturn, setNewPostReturn] = useState<NewPostReturn<OpenTool> | null>(null);
     // The tab a door opened a Market item from, and that item (lib/door-return.ts itemDoorReturn): its Back returns there.
     const [itemReturn, setItemReturn] = useState<ItemReturn | null>(null);
@@ -410,8 +411,11 @@ export function App() {
     const [addHomeCard, setAddHomeCard] = useState<string | null>(null);
     const clearAddHomeCard = useCallback(() => setAddHomeCard(null), []);
     const openComposerFromTool = useCallback((draft: ComposerDraft) => {
-        // The composer's ✕ goes back where the draft came from: a forum topic, the tool (open again over its tab), or the tab.
-        setNewPostReturn(newPostDoorReturn(activeTabRef.current, { forumTopic: draft.forumTopicId ?? undefined, tool: openToolRef.current ?? undefined }));
+        // The composer's ✕ goes back where the draft came from: a forum topic, the tool (open again over its tab), or the tab. An
+        // idea from the gift sheet over a refused Need is raised over the composer, and keeps its first door's (THE INVARIANT 4).
+        const from = activeTabRef.current;
+        const extra = { forumTopic: draft.forumTopicId ?? undefined, tool: openToolRef.current ?? undefined };
+        setNewPostReturn(r => newPostDoorReturn(r, from, extra));
         setOpenTool(null);
         setShowSettings(false);
         setOpenDraft(draft);
@@ -543,15 +547,16 @@ export function App() {
             return;
         }
         if (tab === 'map-post') {
-            setNewPostReturn(newPostDoorReturn(activeTab));
+            setNewPostReturn(r => newPostDoorReturn(r, activeTab));
             setActiveTab('map');
             setOpenNewPost(true);
             setOpenNewPostGroupId(contextId);
             return;
         }
-        // `map-post-offer`: a bill's "Post an Offer" (components/Bills.tsx), the composer on an Offer as the phone opens it.
+        // `map-post-offer`: a bill's "Post an Offer" (components/Bills.tsx), the composer on an Offer as the phone opens it; and
+        // the gift sheet's Something else, which over a refused Need on the Map keeps the first door's way back (THE INVARIANT 4).
         if (tab === 'map-post-poll' || tab === 'map-post-event' || tab === 'map-post-need' || tab === 'map-post-offer') {
-            setNewPostReturn(newPostDoorReturn(activeTab));
+            setNewPostReturn(r => newPostDoorReturn(r, activeTab));
             setActiveTab('map');
             setOpenNewPost(true);
             setOpenNewPostGroupId(undefined);
@@ -567,14 +572,16 @@ export function App() {
         // door's way back only on the listing that door opened, keptItemBack).
         if (tab === 'map-copy-event' || tab === 'map-edit-event') {
             const eventId = activeTab === 'marketplace' && contextId ? parseCopyEventContext(contextId).id : null;
-            setNewPostReturn(newPostDoorReturn(activeTab, eventId ? { postId: eventId, itemBack: keptItemBack(itemReturn, eventId) } : undefined));
+            const extra = eventId ? { postId: eventId, itemBack: keptItemBack(itemReturn, eventId) } : undefined;
+            setNewPostReturn(r => newPostDoorReturn(r, activeTab, extra));
             setActiveTab('map');
             if (contextId) (tab === 'map-copy-event' ? setCopyEventPostId : setEditEventPostId)(contextId);
             return;
         }
         if (tab === 'map-calendar') {
-            // The member asked for it from another tab: closing it takes them back there (Back, as on the phone).
-            setCalendarReturnTab(activeTab !== 'map' ? activeTab : null);
+            // The member asked for it from another tab: closing it takes them back there (Back, as on the phone). From the Map
+            // itself the one standing is kept (THE INVARIANT 4; none once the Map has been left, 3).
+            setCalendarReturnTab(r => activeTab === 'map' ? r : activeTab);
             setActiveTab('map');
             setOpenMapCalendar(true);
             return;
@@ -615,7 +622,7 @@ export function App() {
         if (tab === 'map') {
             setActiveTab('map');
             if (contextId) {
-                setNewPostReturn(newPostDoorReturn(activeTab));
+                setNewPostReturn(r => newPostDoorReturn(r, activeTab));
                 setOpenNewPost(true);
                 setOpenNewPostGroupId(contextId);
             }
@@ -724,10 +731,11 @@ export function App() {
         if (tab === 'messages') setChatNavNonce(n => n + 1);
         if (tab === 'messages' && contextId) setOpenConversationId(contextId);
         if (tab === 'marketplace' && contextId) { setOpenMarketPostSaysWhy(true); setOpenMarketPostId(contextId); setOpenMarketTxId(txId ?? null); }
-        // An event's Edit saved lands back on that event, whose own way back stands (the one its Edit kept, closeNewPostBack).
+        // An item a door opened from another tab: its Back returns there. Any other open of the Market has none: a bell row or a
+        // web push tapped on the Map is its own door, and never takes the composer's way back (only an Edit's Save does,
+        // openSavedEvent).
         if (tab === 'marketplace') {
-            const back = itemDoorReturn(activeTab, contextId)
-                ?? (activeTab === 'map' && contextId && newPostReturn?.postId === contextId ? newPostReturn.itemBack ?? null : null);
+            const back = itemDoorReturn(activeTab, contextId);
             setItemReturn(back && contextId ? { tab: back, postId: contextId } : null);
         }
         if (tab === 'projects' && contextId === 'start') setProjectsInitialStart(true);
@@ -748,6 +756,27 @@ export function App() {
             setItemReturn(back.itemBack ? { tab: back.itemBack, postId: back.postId } : null);
         }
     }
+    // An event's Edit saved (MapPage onEventSaved): back on that event in the Market, with the way back its Edit kept, and the
+    // composer's way back used up (THE INVARIANT 2), so a later notice about the event takes none of it.
+    function openSavedEvent(postId: string) {
+        const back = newPostReturn;
+        setNewPostReturn(null);
+        navigateToTab('marketplace', postId);
+        if (back?.postId === postId && back.itemBack) setItemReturn({ tab: back.itemBack, postId });
+    }
+    // The Map has taken the composer for its own (its + or the calendar's Start an event): a door's way back goes (3).
+    const letGoNewPostReturn = useCallback(() => setNewPostReturn(null), []);
+    // THE INVARIANT 3 (lib/door-return.ts): a change of tab, whatever made it (the nav, a bell row, a web push, a deep link, a
+    // post made going on to the Market), ends every flow that lives on another tab, and its way back goes with it. A door sets
+    // its way back and its tab together, so the door's own is kept.
+    useEffect(() => {
+        for (const wayBack of wayBacksLetGoOn(activeTab)) {
+            if (wayBack === 'newPost') setNewPostReturn(null);
+            else if (wayBack === 'item') setItemReturn(null);
+            else if (wayBack === 'calendar') setCalendarReturnTab(null);
+            else setLearnReturnTab(null);
+        }
+    }, [activeTab]);
     // The Map's card, pin, list row and calendar open the item in the Market; its Back returns to the Map, which keeps its view.
     function openItemFromMap(postId: string) {
         navigateToTab('marketplace', postId);
@@ -1639,6 +1668,8 @@ export function App() {
                                         onOpenCalendarHandled={clearOpenMapCalendar}
                                         onCalendarClosedBack={closeCalendarBack}
                                         onNewPostClosedBack={closeNewPostBack}
+                                        onNewPostLetGo={letGoNewPostReturn}
+                                        onEventSaved={openSavedEvent}
                                         onOpenItem={openItemFromMap}
                                     />
                                 </Suspense>

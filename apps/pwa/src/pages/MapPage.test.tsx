@@ -601,6 +601,28 @@ describe('MapPage: closing New Post opened by a door goes back where the door wa
         expect(back).not.toHaveBeenCalled();
     });
 
+    // THE INVARIANT 3 (lib/door-return.ts): the page taking the composer for its own lets any door's way back go in App, so none
+    // is left standing behind a composer that is the Map's (a door's gate closed by Set up, then the + : review of #3454 round 3).
+    it.each([
+        ["the page's +", 'plus'],
+        ["the calendar's Start an event", 'calendar'],
+    ])('%s lets a door\'s way back go (onNewPostLetGo), and its ✕ calls nothing', async (_name, how) => {
+        const back = vi.fn();
+        const letGo = vi.fn();
+        let view: ReturnType<typeof render> | undefined;
+        await act(async () => { view = render(<MapPage identity={mockIdentity} onNewPostClosedBack={back} onNewPostLetGo={letGo} />); });
+        expect(letGo).not.toHaveBeenCalled();
+        if (how === 'plus') {
+            await act(async () => { fireEvent.click(await view!.findByRole('button', { name: 'New Post' })); });
+        } else {
+            await act(async () => { fireEvent.click(await view!.findByTestId('map-calendar-button')); });
+            await act(async () => { fireEvent.click(view!.getByTestId('calendar-start-one-link')); });
+        }
+        expect(letGo).toHaveBeenCalledTimes(1);
+        await close(await view!.findByTestId('map-new-post-panel'));
+        expect(back).not.toHaveBeenCalled();
+    });
+
     it("a door whose member has no photo yet: the gate stands in the composer's place, and its close goes back too", async () => {
         vi.mocked(getProfileStatus).mockResolvedValueOnce({ complete: false, missingName: false, missingAvatar: true } as any);
         vi.spyOn(api, 'getCommunityInfo').mockResolvedValue({ memberCount: 3, postCount: 0, transactionCount: 0, commonsBalance_c: 0, profile: 'local', features: {} } as any);
@@ -1714,13 +1736,32 @@ describe('Edit event (events round 2, A1–A3, decision 29)', () => {
         vi.spyOn(api, 'updateMarketplacePost').mockResolvedValue({ success: true, post: byId });
     }
 
-    async function openEdit(post: any, onNavigate = vi.fn()) {
+    async function openEdit(post: any, onNavigate = vi.fn(), onEventSaved?: (id: string) => void) {
         let view: ReturnType<typeof render>;
         await act(async () => {
-            view = render(<MapPage identity={mockIdentity} editEventPostId={post.id} onEditEventHandled={vi.fn()} onNavigate={onNavigate} />);
+            view = render(<MapPage identity={mockIdentity} editEventPostId={post.id} onEditEventHandled={vi.fn()} onNavigate={onNavigate} onEventSaved={onEventSaved} />);
         });
         return view!;
     }
+
+    // THE INVARIANT 2 (lib/door-return.ts; review of #3454 at 5af21f30, finding 1): an Edit's Save is told apart from any other
+    // open of the Market (a bell row, a web push tapped on the Map), so App uses the Edit's way back there and nowhere else.
+    it.each([
+        ['a change saved', true],
+        ['nothing changed (Save closes it as it was)', false],
+    ])('an Edit saved goes on through onEventSaved, never the bare Market: %s', async (_name, change) => {
+        setup(hosted);
+        const onNavigate = vi.fn();
+        const onEventSaved = vi.fn();
+        const view = await openEdit(hosted, onNavigate, onEventSaved);
+        await waitFor(() => expect(view.getByTestId('map-new-post-panel')).toBeTruthy());
+        const panel = view.getByTestId('map-new-post-panel');
+        if (change) fireEvent.change(within(panel).getByLabelText(/What's happening/i), { target: { value: 'Working bee and lunch' } });
+        await act(async () => { fireEvent.click(within(panel).getByRole('button', { name: 'Save changes' })); });
+        await waitFor(() => expect(onEventSaved).toHaveBeenCalledWith('ev-open'));
+        expect(onEventSaved).toHaveBeenCalledTimes(1);
+        expect(onNavigate).not.toHaveBeenCalledWith('marketplace', expect.anything());
+    });
 
     it('opens the event form titled Edit Event with EVERY field filled, dates included', async () => {
         setup(hosted);
@@ -3384,7 +3425,8 @@ describe('sending a Need where Beans are off (review #1936 N3)', () => {
         const COMMUNITY_GIFT = { held_c: 5000, open: false, from: [], people: 0, community: true };
         afterEach(() => { showGiftMoment(null); vi.unstubAllGlobals(); });
 
-        async function needRefusedForTheGift() {
+        /** `byPlus`: the composer is the Map's own (its +), not a door's; `back` and `letGo` are App's (lib/door-return.ts). */
+        async function needRefusedForTheGift(opts: { byPlus?: boolean; back?: () => void; letGo?: () => void } = {}) {
             // Nothing here reaches a node: the host's own reads (the price guide) get a plain "not found".
             vi.stubGlobal('fetch', vi.fn(async () => ({ ok: false, status: 404, json: async () => ({}), text: async () => '' })));
             vi.spyOn(api, 'getCommunityInfo').mockResolvedValue(info(true) as any);
@@ -3393,17 +3435,19 @@ describe('sending a Need where Beans are off (review #1936 N3)', () => {
             const navigate = vi.fn();
             function AppLike() {
                 const [draft, setDraft] = React.useState<ComposerDraft | null>(null);
-                const [open, setOpen] = React.useState<{ type?: 'offer' } | null>({});
+                const [open, setOpen] = React.useState<{ type?: 'offer' } | null>(opts.byPlus ? null : {});
                 const go = (tab: string, id?: string) => { navigate(tab, id); if (tab === 'map-post-offer') setOpen({ type: 'offer' }); };
                 return (
                     <>
                         <MapPage identity={mockIdentity} openNewPost={!!open} initialPostType={open?.type} onOpenNewPostHandled={() => setOpen(null)}
-                            openDraft={draft} onDraftOpened={() => setDraft(null)} onNavigate={go} />
+                            openDraft={draft} onDraftOpened={() => setDraft(null)} onNavigate={go}
+                            onNewPostClosedBack={opts.back} onNewPostLetGo={opts.letGo} />
                         <GiftMomentHost community="Riverside" me="Alice" beans onComposer={setDraft} onNavigate={go} />
                     </>
                 );
             }
             await act(async () => { render(<AppLike />); });
+            if (opts.byPlus) await act(async () => { fireEvent.click(await screen.findByRole('button', { name: 'New Post' })); });
             const panel = await screen.findByTestId('map-new-post-panel');
             await act(async () => { await new Promise(r => setTimeout(r, 30)); });
             await act(async () => { fireEvent.click(within(panel).getByRole('button', { name: '🟠 Need' })); });
@@ -3562,6 +3606,30 @@ describe('sending a Need where Beans are off (review #1936 N3)', () => {
             await waitFor(() => expect(navigate).toHaveBeenCalledWith('forum-topic', 'ft-7'));
             expect(navigate).not.toHaveBeenCalledWith('marketplace', 'deals_active');
             forumLinks.link = null;
+        });
+
+        /*
+         * THE INVARIANT 4 (lib/door-return.ts; review of #3454 at 5af21f30, finding 2): the gift sheet's Something else and its
+         * ideas are raised over the composer that is open, and leave it as it was: a door's stays the door's, so its ✕ still
+         * takes the member back where the door was (App), and the Map's own + stays the Map's, its ✕ calling nothing.
+         */
+        it.each([
+            ["a door's composer (Home's first Need, the Market's + ADD POST)", 'Something else', false],
+            ["a door's composer (Home's first Need, the Market's + ADD POST)", 'An hour in the garden', false],
+            ["the Map's own +", 'Something else', true],
+            ["the Map's own +", 'An hour in the garden', true],
+        ])('%s, then the gift sheet\'s "%s" over it: the composer stays whose it was', async (_name, pick, byPlus) => {
+            const back = vi.fn();
+            const letGo = vi.fn();
+            const { panel } = await needRefusedForTheGift({ byPlus, back, letGo });
+            // The Map's + let any door's way back go as it took the composer (THE INVARIANT 3); a door's composer let nothing go.
+            expect(letGo).toHaveBeenCalledTimes(byPlus ? 1 : 0);
+            await act(async () => { fireEvent.click(within(screen.getByRole('dialog', { name: 'What could you offer?' })).getByText(pick)); });
+            expect(screen.getByTestId('map-new-post-panel')).toBe(panel);
+            expect(back).not.toHaveBeenCalled();
+            await act(async () => { fireEvent.click(within(panel).getByRole('button', { name: 'Close new post' })); });
+            expect(back).toHaveBeenCalledTimes(byPlus ? 0 : 1);
+            expect(letGo).toHaveBeenCalledTimes(byPlus ? 1 : 0);
         });
 
         it('Something else: a blank Offer on the same pin, then back on the Need', async () => {

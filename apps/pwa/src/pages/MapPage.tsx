@@ -273,6 +273,16 @@ interface Props {
      */
     onNewPostClosedBack?: () => void;
     /**
+     * The page has taken the composer for its own (its + or the calendar's Start an event): any door's way back goes, as its ✕
+     * would have used it (lib/door-return.ts THE INVARIANT 3).
+     */
+    onNewPostLetGo?: () => void;
+    /**
+     * An event's Edit saved: App opens it in the Market with the way back the Edit kept, and lets the composer's go (THE
+     * INVARIANT 2). Without it, `onNavigate('marketplace', id)` as before. A post made is no way back: it goes on as before.
+     */
+    onEventSaved?: (postId: string) => void;
+    /**
      * A card, a pin, a list row or the calendar opens an item: App opens it in the Market with Back to the Map, which keeps its
      * view (and its list or calendar) for the way back. Without it, `onNavigate('marketplace', id)` as before.
      */
@@ -289,7 +299,7 @@ interface Props {
 const EVENT_PLACE_NAME_MAX = 80;
 const EVENT_PRIVATE_NOTE_MAX = 1000;
 
-export function MapPage({ identity, openNewPost, initialGroupId, initialPostType, onOpenNewPostHandled, openDraft, onDraftOpened, onNavigate, onOpenTreasury, isMember, covered = false, focusPostId, onFocusPostHandled, copyEventPostId, onCopyEventHandled, editEventPostId, onEditEventHandled, openCalendar, onOpenCalendarHandled, onCalendarClosedBack, onNewPostClosedBack, onOpenItem, visitor = false }: Props) {
+export function MapPage({ identity, openNewPost, initialGroupId, initialPostType, onOpenNewPostHandled, openDraft, onDraftOpened, onNavigate, onOpenTreasury, isMember, covered = false, focusPostId, onFocusPostHandled, copyEventPostId, onCopyEventHandled, editEventPostId, onEditEventHandled, openCalendar, onOpenCalendarHandled, onCalendarClosedBack, onNewPostClosedBack, onNewPostLetGo, onEventSaved, onOpenItem, visitor = false }: Props) {
     const mapContainer = useRef<HTMLDivElement>(null);
     const mapRef = useRef<L.Map | null>(null);
     /**
@@ -661,7 +671,24 @@ export function MapPage({ identity, openNewPost, initialGroupId, initialPostType
     }
     // Whether a door on another tab opened the composer (openNewPost, a tool's draft, an event's Copy or Edit): only then does
     // its ✕ take the member back there (onNewPostClosedBack). The page's own + and the calendar's Start an event are the Map's.
+    // A door raised over the open composer (the gift sheet's Something else or an idea, over a refused Need) leaves it as it
+    // was, as App leaves its way back (lib/door-return.ts THE INVARIANT 4): the first door's stays the door's, the Map's the Map's.
     const newPostFromDoor = useRef(false);
+    const showNewPostRef = useRef(showNewPost);
+    showNewPostRef.current = showNewPost;
+    function composerFromDoor() {
+        if (!showNewPostRef.current) newPostFromDoor.current = true;
+    }
+    // The page takes the composer for its own: no door's way back is left behind it, here or in App.
+    function composerForMap() {
+        newPostFromDoor.current = false;
+        onNewPostLetGo?.();
+    }
+    // An event's Edit saved: back on that event, the composer's way back used up (App openSavedEvent).
+    function showSavedEvent(id: string) {
+        if (onEventSaved) onEventSaved(id);
+        else onNavigate?.('marketplace', id);
+    }
     const [closedBack, setClosedBack] = useState(false);
     function closedBackIfDoor() {
         if (!newPostFromDoor.current) return;
@@ -681,7 +708,7 @@ export function MapPage({ identity, openNewPost, initialGroupId, initialPostType
         else onNavigate?.('marketplace', postId);
     }
     function openFromPlus() {
-        newPostFromDoor.current = false;
+        composerForMap();
         doorMeetsKeptPost();
         tryOpenComposer();
     }
@@ -944,7 +971,7 @@ export function MapPage({ identity, openNewPost, initialGroupId, initialPostType
     useEffect(() => {
         if (openNewPost) {
             onOpenNewPostHandled?.();
-            newPostFromDoor.current = true;
+            composerFromDoor();
             // The ideas' "Something else" at the Need door: a blank Offer over the Need set aside, on the member's pin. The
             // topic goes with the Need, never the Offer (C). Any other door meets the kept post (A, B), before its group.
             // A door that asks (D) leaves the form on the kept post's own kind, under its question.
@@ -978,7 +1005,7 @@ export function MapPage({ identity, openNewPost, initialGroupId, initialPostType
     useEffect(() => {
         if (!openDraft) return;
         onDraftOpened?.();
-        newPostFromDoor.current = true;
+        composerFromDoor();
         setKindAsk(null);
         const overNeed = !!needAsideRef.current && openDraft.type === 'offer';
         const author = identity?.publicKey;
@@ -1596,7 +1623,7 @@ export function MapPage({ identity, openNewPost, initialGroupId, initialPostType
         if (storedPhotoFocus(focusNow) !== eventFocusFrom.current) payload.photoFocus = focusNow;
         if (Object.keys(payload).length === 0) {
             closeEventForm();
-            onNavigate?.('marketplace', id);
+            showSavedEvent(id);
             return;
         }
         setPosting(true);
@@ -1606,7 +1633,7 @@ export function MapPage({ identity, openNewPost, initialGroupId, initialPostType
             tellAdjusted(res?.eventTimeAdjusted, res?.post);
             closeEventForm();
             refreshPosts();
-            onNavigate?.('marketplace', id);
+            showSavedEvent(id);
         } catch (e: any) {
             showPostError(e, t('The event could not be saved.'));
         }
@@ -2384,7 +2411,7 @@ export function MapPage({ identity, openNewPost, initialGroupId, initialPostType
     useEffect(() => {
         if (!copyEventPostId || handledCopyId.current === copyEventPostId) return;
         handledCopyId.current = copyEventPostId;
-        newPostFromDoor.current = true;
+        composerFromDoor();
         // "Change this date only" asks for the copy with the moved-from line on top (DESIGN-event-times §8).
         const { id, moved } = parseCopyEventContext(copyEventPostId);
         (async () => {
@@ -2450,7 +2477,7 @@ export function MapPage({ identity, openNewPost, initialGroupId, initialPostType
         if (!editEventPostId || handledEditId.current === editEventPostId) return;
         const id = editEventPostId;
         handledEditId.current = id;
-        newPostFromDoor.current = true;
+        composerFromDoor();
         (async () => {
             let source: MarketplacePost | undefined;
             try {
@@ -3068,7 +3095,7 @@ export function MapPage({ identity, openNewPost, initialGroupId, initialPostType
                 }}
                 onStartEvent={visitor ? undefined : () => {
                     calendarFromDoor.current = false;
-                    newPostFromDoor.current = false;
+                    composerForMap();
                     setCalendarOpen(false);
                     doorMeetsKeptPost('event');
                     setNewPostType('event');

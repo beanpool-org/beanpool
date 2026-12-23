@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { BACK_TO, itemDoorReturn, keptItemBack, newPostDoorReturn, type ItemReturn, type Tab } from './door-return';
+import { BACK_TO, itemDoorReturn, keptItemBack, newPostDoorReturn, WAY_BACK_LIVES_ON, wayBacksLetGoOn, type ItemReturn, type NewPostReturn, type Tab } from './door-return';
 import { billDoor } from './bill-door';
 
 describe('lib/door-return: where a door between tabs takes the member back to', () => {
@@ -29,10 +29,43 @@ describe('lib/door-return: where a door between tabs takes the member back to', 
     });
 
     it('New Post from another tab goes back to it; from the Map it simply closes; a forum topic wins over the tab', () => {
-        expect(newPostDoorReturn('marketplace')).toEqual({ tab: 'marketplace' });
-        expect(newPostDoorReturn('home', { tool: { id: 't' } })).toEqual({ tab: 'home', tool: { id: 't' } });
-        expect(newPostDoorReturn('map')).toBeNull();
-        expect(newPostDoorReturn('home', { forumTopic: 'topic-1' })).toEqual({ tab: 'messages', forumTopic: 'topic-1' });
+        expect(newPostDoorReturn(null, 'marketplace')).toEqual({ tab: 'marketplace' });
+        expect(newPostDoorReturn(null, 'home', { tool: { id: 't' } })).toEqual({ tab: 'home', tool: { id: 't' } });
+        expect(newPostDoorReturn(null, 'map')).toBeNull();
+        expect(newPostDoorReturn(null, 'home', { forumTopic: 'topic-1' })).toEqual({ tab: 'messages', forumTopic: 'topic-1' });
+    });
+
+    // THE INVARIANT 4 (review of #3454 at 5af21f30, finding 2): a door raised over the composer the Map has (the gift sheet's
+    // Something else or an idea, over a refused Need) keeps the way back standing, whatever the door carries.
+    it.each<[string, NewPostReturn | null, Omit<NewPostReturn, 'tab'> | undefined]>([
+        ["Home's first Need, then Something else", { tab: 'home' }, undefined],
+        ["the Market's + ADD POST, then an idea", { tab: 'marketplace' }, { tool: undefined }],
+        ["a forum topic's Make this a Need, then an idea", { tab: 'messages', forumTopic: 'topic-7' }, { forumTopic: undefined }],
+        ["an event's Edit, then a door with a topic of its own", { tab: 'marketplace', postId: 'ev-1', itemBack: 'home' }, { forumTopic: 'topic-9' }],
+        ["the Map's own +, then Something else", null, undefined],
+        ["a tool over the Map", null, { tool: { id: 't' } }],
+    ])('a door on the Map over %s keeps the way back standing', (_name, current, extra) => {
+        expect(newPostDoorReturn(current, 'map', extra)).toBe(current);
+    });
+
+    it('a door from another tab replaces the way back standing with its own (a new flow, on a fresh Map)', () => {
+        expect(newPostDoorReturn({ tab: 'home' }, 'projects')).toEqual({ tab: 'projects' });
+    });
+
+    // THE INVARIANT 3: a change of tab lets go every way back whose flow lives on another tab, and keeps the one that lives there.
+    it.each<[Tab, string[]]>([
+        ['map', ['item', 'learn']],
+        ['marketplace', ['newPost', 'calendar', 'learn']],
+        ['learn', ['newPost', 'calendar', 'item']],
+        ['home', ['newPost', 'calendar', 'item', 'learn']],
+        ['messages', ['newPost', 'calendar', 'item', 'learn']],
+        ['projects', ['newPost', 'calendar', 'item', 'learn']],
+    ])('a change of tab to %s lets go %j', (tab, gone) => {
+        expect(wayBacksLetGoOn(tab).sort()).toEqual([...gone].sort());
+    });
+
+    it('every way back lives on one tab: the composer and the calendar the Map, an item the Market, Learn its own', () => {
+        expect(WAY_BACK_LIVES_ON).toEqual({ newPost: 'map', calendar: 'map', item: 'marketplace', learn: 'learn' });
     });
 
     it('every tab has its own Back words', () => {

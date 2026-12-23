@@ -381,7 +381,12 @@ export default function TabLayout() {
             {/* Lights-out H2: on the hall laptop, the record's age (components/HallBanner.tsx). Nothing otherwise. */}
             <HallBanner />
             <View style={{ flex: 1, marginBottom: tourSceneInset(tourRunning, tourBarHeight) }} testID="tab-scenes">
-            <Tabs backBehavior="none" screenOptions={{
+            {/* Android's Back goes back the way the member came, every step: to the tab or page they were on before this one,
+                and out of the app only from Home, where the app opens. Settings, the Pulse and People are tabs with no button
+                in the bar, opened from a button, so "none" (Back always left the app) dropped a member out of the app from
+                what looks like a page (sweep 23 Dec, A1). Not "history": it keeps each tab once, so Home → Ledger → Home
+                left Ledger at the bottom and Back closed the app from there. Held by utils/__tests__/android-back-table.test.ts. */}
+            <Tabs backBehavior="fullHistory" screenOptions={{
                 tabBarPosition: 'top',
                 headerShown: false,
                 // Tab screens paint nothing of their own so the wallpaper behind the

@@ -1126,5 +1126,12 @@
         "f56c075de1"
       ]
     }
-  }
+  },
+  "raises": [
+    {
+      "date": "2026-12-23",
+      "reason": "Plural keys gained their singular (sweep 23 Dec, A9): the same 9 known glossary problems, now under the one|other keys; none new",
+      "added": 9
+    }
+  ]
 }

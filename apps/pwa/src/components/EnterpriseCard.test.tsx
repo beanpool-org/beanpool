@@ -86,7 +86,7 @@ describe('The deadline badge, and Pledge Beans until it says Expired', () => {
     // [when the deadline's instant was, ms before now, what the badge has always said then]
     it.each([
         ['3 days ahead', -3 * DAY, '3 days left'],
-        ['an hour ahead', -HOUR, '1 days left'],
+        ['an hour ahead', -HOUR, '1 day left'], // the singular (sweep A9): this row pinned "1 days left"
         ['at the deadline', 0, 'Ends today'],
         ['an hour after', HOUR, 'Ends today'],
         ['23 h 59 m after', DAY - MINUTE, 'Ends today'],

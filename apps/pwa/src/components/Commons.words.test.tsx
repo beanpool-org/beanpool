@@ -66,7 +66,8 @@ describe('the Commons information modal in English', () => {
         expect(screen.getByText('1.5%')).toBeInTheDocument();
         fireEvent.click(screen.getByRole('tab', { name: '🗳️ Voting' }));
         expect(screen.getByText('1 vote')).toBeInTheDocument();
-        expect(screen.getByText('1 credits')).toBeInTheDocument();
+        // The singular (sweep A9): this line pinned "1 credits".
+        expect(screen.getByText('1 credit')).toBeInTheDocument();
         expect(screen.getByText('100 credits')).toBeInTheDocument();
         expect(screen.getByText(/Voice credits come from your/).textContent).toBe('Voice credits come from your completed trades — the beans you have traded with other members, counted up to a cap per trading partner. You get the full amount again on every Decision about community money; they are never used up. Voting on community money opens after your first completed trade. The more you trade and contribute, the more voice you earn in shaping community projects.');
     });

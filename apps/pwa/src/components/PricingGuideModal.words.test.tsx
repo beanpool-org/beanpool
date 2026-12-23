@@ -89,7 +89,8 @@ describe('the pricing guide in the pseudo-locale', () => {
         expect(screen.getByText('3 items & services benchmarked')).toBeInTheDocument();
         expect(screen.getByRole('button', { name: 'Select Eggs for offer at 12 Beans per dozen, price rising' })).toBeInTheDocument();
         expect(screen.getByRole('button', { name: 'Select Sourdough for offer at 8 Beans, price falling' })).toBeInTheDocument();
-        expect(screen.getByTitle('Confidence: 1 listings')).toBeInTheDocument();
+        // The singular (sweep A9): this line pinned "Confidence: 1 listings".
+        expect(screen.getByTitle('Confidence: 1 listing')).toBeInTheDocument();
         expect(screen.getAllByText('Offer →')).toHaveLength(3);
         // Each pill reads core's own category name.
         for (const cat of PRICING_CATEGORIES) {

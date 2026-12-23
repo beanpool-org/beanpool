@@ -23,7 +23,8 @@
  *   7. the owner's town or area: saved by the node config route (text, cut; null clears; anything else refused), and
  *      said by the public node config only where the place is
  *   9. one member count everywhere (sweep A8): the count is the people the directory lists, never the system account,
- *      a treasury, an escrow or project wallet, or a pruned person
+ *      a treasury, an escrow or project wallet, or a pruned person; GET /api/community/health's `tree.totalMembers` (the
+ *      web's status panel and Diagnostics) is the same number
  *
  * Fail-first: run against origin/main, every section fails (`/` redirects every stranger to /app, and the card's route
  * is gated). Run: BEANPOOL_DATA_DIR=$(mktemp -d) pnpm exec tsx src/test-community-card.ts
@@ -361,8 +362,18 @@ async function main(): Promise<void> {
             ['a pruned person', () => add(newId().pk, { status: 'pruned' }), 0],
             ['a person', () => add(newId().pk, {}), 1],
         ];
+        // The web's community status panel and Settings → Diagnostics read GET /api/community/health `tree.totalMembers`
+        // (App.tsx healthFigures, api.ts getNodeStats): the same number as Home's, on the route as a member reads it. The
+        // route keeps its counts for PUBLIC_HEALTH_TTL_MS, so each read here starts from a fresh count.
+        const healthMembers = async (): Promise<number> => {
+            se.resetCommunityReadCaches();
+            const r = await get('/api/community/health', { id: alice });
+            return typeof r.body?.tree?.totalMembers === 'number' ? r.body.tree.totalMembers : -1;
+        };
         assert(se.getCommunityInfo().memberCount === await directoryPeople(),
             `the count is the directory's people before anything is added (${se.getCommunityInfo().memberCount} = ${await directoryPeople()})`);
+        assert(await healthMembers() === se.getCommunityInfo().memberCount,
+            `the health's member count is the same people before anything is added (${await healthMembers()} = ${se.getCommunityInfo().memberCount})`);
         const rows = (db.prepare("SELECT COUNT(*) AS c FROM members WHERE status != 'pruned'").get() as { c: number }).c;
         assert(!!db.prepare("SELECT 1 FROM members WHERE public_key = 'SYSTEM'").get() && se.getCommunityInfo().memberCount < rows,
             `the system account (and the BeanPool treasury every node seeds) are held and not counted (${se.getCommunityInfo().memberCount} of ${rows} rows)`);
@@ -373,6 +384,8 @@ async function main(): Promise<void> {
             assert(after - before === moves, `${what}: the count moves by ${moves} (${before} → ${after})`);
             const listed = await directoryPeople();
             assert(after === listed, `${what}: the count is what the directory lists (${after} = ${listed})`);
+            const health = await healthMembers();
+            assert(health === after, `${what}: the health's member count (the web's status panel and Diagnostics) is the same (${health} = ${after})`);
         }
     }
 

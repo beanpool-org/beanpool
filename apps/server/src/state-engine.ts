@@ -7423,15 +7423,25 @@ type CommunityInfo = { memberCount: number; postCount: number; transactionCount:
 
 interface CommunityCounts { memberCount: number; postCount: number; transactionCount: number }
 
+/**
+ * The one member count, for every figure a member or a stranger reads as "N members": the people the directory lists (GET
+ * /api/members: routes/community.ts directoryPeople), so Home's "N members", the web's community status panel and its
+ * Diagnostics (GET /api/community/health `tree.totalMembers`), the phone's People list and its Database Health read one
+ * number (sweep A8: 89 against 78). Never the system account, a treasury (an enterprise's or the BeanPool one every node
+ * seeds), an escrow or a project wallet; a retired empty duplicate is no member either (engine/retire-duplicate.ts).
+ */
+export const PEOPLE_COUNT_SQL = `SELECT COUNT(*) as c FROM members WHERE status != 'pruned' AND public_key != 'SYSTEM'
+    AND NOT coalesce(is_treasury, 0) AND substr(public_key, 1, 7) != 'escrow_' AND substr(public_key, 1, 8) != 'project_'
+    AND NOT (status = 'disabled' AND public_key IN (SELECT member_pubkey FROM retired_accounts))`;
+
+/** The people this node counts as its members, counted afresh (PEOPLE_COUNT_SQL). */
+export function countPeople(): number {
+    return (db.prepare(PEOPLE_COUNT_SQL).get() as { c: number }).c;
+}
+
 function countCommunity(): CommunityCounts {
     return {
-        // The people the directory lists (GET /api/members: routes/community.ts directoryPeople), so Home's "N members", the
-        // phone's People list and its Database Health read one number (sweep A8: 89 against 78). Never the system account,
-        // a treasury (an enterprise's or the BeanPool one every node seeds), an escrow or a project wallet; a retired empty
-        // duplicate is no member either (engine/retire-duplicate.ts).
-        memberCount: (db.prepare(`SELECT COUNT(*) as c FROM members WHERE status != 'pruned' AND public_key != 'SYSTEM'
-            AND NOT coalesce(is_treasury, 0) AND substr(public_key, 1, 7) != 'escrow_' AND substr(public_key, 1, 8) != 'project_'
-            AND NOT (status = 'disabled' AND public_key IN (SELECT member_pubkey FROM retired_accounts))`).get() as any).c,
+        memberCount: countPeople(),
         postCount: getActivePostCount(),
         transactionCount: (db.prepare("SELECT COUNT(*) as c FROM transactions").get() as any).c,
     };
@@ -8671,8 +8681,8 @@ function countHealth(t: ReturnType<typeof getThresholds>): HealthCounts {
         `).get() as any).c;
     } catch (e) { console.error('Failed to calculate member activity stats:', e); }
 
-    // ⚡ O(1) SQL count instead of materialising every member row to read .length
-    const totalMembers = (db.prepare("SELECT COUNT(*) as c FROM members WHERE status != 'pruned'").get() as any).c;
+    // The one member count (countPeople), as Home's: the web shows this one in its status panel and Diagnostics (sweep A8).
+    const totalMembers = countPeople();
     return {
         totalMembers, activeMemberCount, inactiveMemberCount,
         totalTransactions: (db.prepare(`SELECT COUNT(*) as c FROM transactions`).get() as any).c,

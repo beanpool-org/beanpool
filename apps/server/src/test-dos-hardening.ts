@@ -26,7 +26,7 @@
  *      50 of each runs the member and transaction counts once, not 50 times, and never the fraud analysis; a new member
  *      shows at once (the members version); /ws greetings use the same cached counts. 50 health reads count the members
  *      at most once (its name no longer comes with a member count), and so do 50 each of /api/node/info and
- *      /api/directory/info, which still answer the members not pruned and count a new one at once; with 3,000 members'
+ *      /api/directory/info, which still answer the people the directory lists and count a new one at once; with 3,000 members'
  *      25 KB photos inline (the global load rehearsal), each of those reads costs under half the CPU of one member count.
  *   7. F5, in part: a nearest-first read from a point far from every post measures at most ONE_PASS_MAX_MEASURED posts
  *      on a node holding more, and pages past the bound are empty; a page for a filter few posts match is still the
@@ -495,9 +495,13 @@ async function main() {
                 dirs.push((await call('GET', '/api/directory/info', `198.51.107.${i}`)).json);
             }
             assert(memberCounts() <= 1, `50 reads each of /api/node/info and /api/directory/info count the members at most once (${memberCounts()} times)`);
-            const total = (db.prepare("SELECT COUNT(*) as c FROM members WHERE status != 'pruned'").get() as any).c;
+            // The one member count (sweep A8): the people the directory lists, never the system account or the BeanPool
+            // treasury every node seeds, both held here; test-community-card section 9 pins that rule row by row.
+            const total = se.countPeople();
+            const rows = (db.prepare("SELECT COUNT(*) as c FROM members WHERE status != 'pruned'").get() as any).c;
+            assert(total >= 1 && total < rows, `the people (${total}) are fewer than the rows not pruned (${rows}): the system account and the treasury are held, not counted`);
             assert(infos.every(b => b?.memberCount === total && typeof b?.postCount === 'number') && dirs.every(b => b?.memberCount === total),
-                `each answers the members not pruned (${total}): node info ${[...new Set(infos.map(b => b?.memberCount))].join(',')}, directory ${[...new Set(dirs.map(b => b?.memberCount))].join(',')}`);
+                `each answers the people the directory lists (${total}): node info ${[...new Set(infos.map(b => b?.memberCount))].join(',')}, directory ${[...new Set(dirs.map(b => b?.memberCount))].join(',')}`);
             assert(healths.every(h => h?.nodeName === dirs[0]?.name && typeof h?.nodeName === 'string'),
                 `the health still names the community as the directory does (${dirs[0]?.name})`);
             member('DosNewer');

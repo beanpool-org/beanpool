@@ -1,0 +1,209 @@
+/**
+ * The web Wallet tells the truth (bug sweep 23 Dec 2026, bundle B2; core wallet-truth.ts, the phone's
+ * apps/native/utils/__tests__/ledger-wallet-truth.test.tsx):
+ * - S11: once the node has taken a send, "✓ Sent {n} Beans to {name}" shows, and a read after it that fails (the balance, the
+ *   list) never shows as the send's error, so a member is never led to send twice. The same for a credit-line gift.
+ * - S5: a failed transactions read is never "No transactions yet": it keeps the last list and says so, with Try again.
+ * - S audit U2: the read after a send is a fresh one, never the answer of a read already in flight before the node took it.
+ * One table walks every case: the send's answer × the balance re-read × the transactions re-read.
+ */
+import { render, screen, waitFor, fireEvent, act } from '@testing-library/react';
+import { describe, it, expect, vi, beforeEach } from 'vitest';
+import React from 'react';
+import { LedgerPage } from './LedgerPage';
+import type { BeanPoolIdentity } from '../lib/identity';
+import { getBalance, getMembers, getTransactions, sendTransfer, request } from '../lib/api';
+import { forgetRecentLookups } from '../lib/members-on-demand';
+
+vi.mock('../lib/sync', () => ({ onSyncActivity: vi.fn(() => () => {}) }));
+vi.mock('../components/CommonsInfoModal', () => ({ CommonsInfoModal: () => null }));
+vi.mock('../lib/blocklist', () => ({ getBlockedUsers: vi.fn(() => []), onBlocklistUpdated: vi.fn(() => () => {}) }));
+vi.mock('../lib/api', () => ({
+    getBalance: vi.fn(),
+    getMyVouching: vi.fn(async () => null),
+    getTransactions: vi.fn(),
+    getMembers: vi.fn(async () => []),
+    getMemberCards: vi.fn(async () => []),
+    sendTransfer: vi.fn(),
+    saveHomePreferences: vi.fn(async () => ({ success: true })),
+    getCommunityMe: vi.fn(async () => ({ features: null })),
+    request: vi.fn(),
+}));
+vi.mock('../lib/identity', async (orig) => ({
+    ...(await orig<typeof import('../lib/identity')>()),
+    loadIdentity: vi.fn(async () => ({ publicKey: 'viewer-pubkey', privateKey: 'viewer-private-key', callsign: 'Visitor', createdAt: '2026-09-17T00:00:00.000Z' })),
+}));
+vi.mock('../lib/visitor-lobby-gate', () => ({
+    communityInfoOnce: vi.fn(async () => ({ profile: 'local', features: {} })),
+    resetCommunityInfoOnce: vi.fn(),
+}));
+import { resetReaderFeaturesOnce } from '../lib/features';
+
+const identity: BeanPoolIdentity = { publicKey: 'viewer-pubkey', privateKey: 'viewer-private-key', callsign: 'Visitor', createdAt: '2026-09-17T00:00:00.000Z' };
+const DANA = 'd'.repeat(64);
+const balanceOf = (balance_c: number) => ({ balance_c, earnedCredit_c: 200, floor_c: 0, commonsBalance_c: 0, callsign: 'Visitor', tier: { name: 'Newcomer' } }) as any;
+const OLD_ROW = { id: 'old', from: DANA, to: 'viewer-pubkey', amount_c: 500, memo: 'Eggs from last week', timestamp: '2026-12-01T09:00:00.000Z' };
+const NEW_ROW = { id: 'new', from: 'viewer-pubkey', to: DANA, amount_c: 2000, memo: 'Thanks for the lift', timestamp: '2026-12-23T09:00:00.000Z' };
+const NONE_YET = 'No transactions yet. Start trading on the Marketplace!';
+const FAILED_LIST = "Couldn't load your transactions.";
+const REFUSAL = 'You can only send to an active member.';
+
+const gift = vi.hoisted(() => ({ refuse: null as string | null }));
+
+beforeEach(() => {
+    vi.clearAllMocks();
+    forgetRecentLookups();
+    resetReaderFeaturesOnce();
+    gift.refuse = null;
+    vi.mocked(getBalance).mockResolvedValue(balanceOf(10000));
+    vi.mocked(getTransactions).mockResolvedValue([OLD_ROW] as any);
+    vi.mocked(getMembers).mockResolvedValue([{ publicKey: DANA, callsign: 'Dana' }] as any);
+    vi.mocked(request).mockImplementation(async (method: string, path: string, body?: unknown) => {
+        if (path !== '/api/credit/gift') throw Object.assign(new Error('not found'), { status: 404 });
+        if (method === 'GET') return { offered: true, max: 10000, room: 10000, canGive: 10000, why: null };
+        if (gift.refuse) throw new Error(gift.refuse);
+        return { amount_c: (body as any).amount_c, room: 5000, canGive: 5000 };
+    });
+});
+
+async function openWallet() {
+    render(<LedgerPage identity={identity} isMember={true} />);
+    await waitFor(() => expect(getMembers).toHaveBeenCalled());
+    fireEvent.click(await screen.findByRole('button', { name: /Wallet/ }));
+}
+/** Opens Send Beans, picks Dana and types 20. */
+async function fillSend() {
+    fireEvent.click(await screen.findByRole('button', { name: /Send Beans/ }));
+    fireEvent.click(screen.getByRole('button', { name: /Select recipient/ }));
+    fireEvent.click(await screen.findByText('Dana'));
+    fireEvent.change(screen.getByPlaceholderText('Amount (B)'), { target: { value: '20' } });
+}
+const confirm = async () => { await act(async () => { fireEvent.click(screen.getByRole('button', { name: 'Confirm Transfer' })); }); };
+/** Lets the reads after an action land. */
+const settle = async () => { await act(async () => { await new Promise(r => setTimeout(r, 0)); }); };
+
+describe('the Wallet after Send: every case of the send\'s answer and the reads after it', () => {
+    type Outcome = 'ok' | 'fails';
+    // [the send, the balance read after it, the transactions read after it] → what the member reads.
+    const cases: Array<{ send: 'taken' | 'refused'; balance: Outcome; list: Outcome; want: { sent: boolean; error: string | null; listFailed: boolean; newRow: boolean } }> = [
+        { send: 'taken', balance: 'ok', list: 'ok', want: { sent: true, error: null, listFailed: false, newRow: true } },
+        { send: 'taken', balance: 'fails', list: 'ok', want: { sent: true, error: null, listFailed: false, newRow: true } },
+        { send: 'taken', balance: 'ok', list: 'fails', want: { sent: true, error: null, listFailed: true, newRow: false } },
+        { send: 'taken', balance: 'fails', list: 'fails', want: { sent: true, error: null, listFailed: true, newRow: false } },
+        { send: 'refused', balance: 'ok', list: 'ok', want: { sent: false, error: REFUSAL, listFailed: false, newRow: false } },
+    ];
+    for (const c of cases) {
+        it(`send ${c.send}, balance re-read ${c.balance}, transactions re-read ${c.list}`, async () => {
+            await openWallet();
+            expect(await screen.findByText('Eggs from last week')).toBeInTheDocument();
+            await fillSend();
+            if (c.send === 'refused') vi.mocked(sendTransfer).mockRejectedValueOnce(new Error(REFUSAL));
+            else vi.mocked(sendTransfer).mockResolvedValueOnce({ success: true, transaction: NEW_ROW } as any);
+            if (c.balance === 'fails') vi.mocked(getBalance).mockRejectedValue(new Error('503'));
+            else vi.mocked(getBalance).mockResolvedValue(balanceOf(8000));
+            if (c.list === 'fails') vi.mocked(getTransactions).mockRejectedValue(new Error('503'));
+            else vi.mocked(getTransactions).mockResolvedValue([NEW_ROW, OLD_ROW] as any);
+
+            await confirm();
+            await settle();
+
+            const sent = screen.queryByTestId('ledger-sent-note');
+            if (c.want.sent) {
+                expect(sent).toHaveTextContent('✓ Sent 20 Beans to Dana');
+                expect(sent).toHaveAttribute('role', 'status');
+                // The send's form is gone: nothing to tap twice.
+                expect(screen.queryByRole('button', { name: 'Confirm Transfer' })).toBeNull();
+            } else {
+                expect(sent).toBeNull();
+            }
+            // A read that failed after a send the node took is never the send's error.
+            expect(screen.queryByText('Failed to load balance')).toBeNull();
+            if (c.want.error) expect(screen.getByText(c.want.error)).toBeInTheDocument();
+            expect(!!screen.queryByTestId('ledger-txns-failed')).toBe(c.want.listFailed);
+            // A failed list read keeps the last list, and never says there is none.
+            expect(screen.getByText('Eggs from last week')).toBeInTheDocument();
+            expect(!!screen.queryByText('Thanks for the lift')).toBe(c.want.newRow);
+            expect(screen.queryByText(NONE_YET)).toBeNull();
+        });
+    }
+
+    it('Send opened again takes the Sent line away (it said what was sent, not what is typed now)', async () => {
+        await openWallet();
+        await fillSend();
+        vi.mocked(sendTransfer).mockResolvedValueOnce({ success: true, transaction: NEW_ROW } as any);
+        await confirm();
+        expect(await screen.findByTestId('ledger-sent-note')).toBeInTheDocument();
+        fireEvent.click(screen.getByRole('button', { name: /Send Beans/ }));
+        expect(screen.queryByTestId('ledger-sent-note')).toBeNull();
+    });
+
+    it('the read after a send is a fresh one: a read in flight before the node took it is not the balance shown (U2)', async () => {
+        // The list fails at open, so its Try again is there to start a read by hand.
+        vi.mocked(getTransactions).mockRejectedValue(new Error('503'));
+        await openWallet();
+        await screen.findByTestId('ledger-txns-failed');
+        await fillSend();
+        // A read starts and is answered only after the send, with the balance and list from before it.
+        let answerOld: (v: unknown) => void = () => {};
+        vi.mocked(getBalance).mockImplementationOnce(() => new Promise(r => { answerOld = r; }));
+        vi.mocked(getTransactions).mockResolvedValueOnce([OLD_ROW] as any);
+        await act(async () => { fireEvent.click(screen.getByRole('button', { name: 'Try again' })); });
+        const before = vi.mocked(getBalance).mock.calls.length;
+        // The node takes the send while that read is in flight; what it holds now is 80 Beans and the new line.
+        vi.mocked(sendTransfer).mockResolvedValueOnce({ success: true, transaction: NEW_ROW } as any);
+        vi.mocked(getBalance).mockResolvedValue(balanceOf(8000));
+        vi.mocked(getTransactions).mockResolvedValue([NEW_ROW, OLD_ROW] as any);
+        await confirm();
+        await act(async () => { answerOld(balanceOf(10000)); });
+        await settle();
+        await settle();
+        expect(vi.mocked(getBalance).mock.calls.length).toBeGreaterThan(before);
+        expect(screen.getByTestId('ledger-balance')).toHaveTextContent('+80');
+        expect(screen.getByTestId('ledger-balance')).not.toHaveTextContent('+100');
+        expect(screen.getByText('Thanks for the lift')).toBeInTheDocument();
+    });
+});
+
+describe('the Wallet\'s list when its read fails (S5)', () => {
+    it('the first read fails: "Couldn\'t load your transactions." with Try again, never "No transactions yet"; Try again reads it', async () => {
+        vi.mocked(getTransactions).mockRejectedValue(new Error('503'));
+        await openWallet();
+        expect(await screen.findByTestId('ledger-txns-failed')).toHaveTextContent(FAILED_LIST);
+        expect(screen.queryByText(NONE_YET)).toBeNull();
+        vi.mocked(getTransactions).mockResolvedValue([OLD_ROW] as any);
+        await act(async () => { fireEvent.click(screen.getByRole('button', { name: 'Try again' })); });
+        expect(await screen.findByText('Eggs from last week')).toBeInTheDocument();
+        expect(screen.queryByTestId('ledger-txns-failed')).toBeNull();
+    });
+
+    it('a read that answers with none says "No transactions yet", and nothing failed', async () => {
+        vi.mocked(getTransactions).mockResolvedValue([]);
+        await openWallet();
+        expect(await screen.findByText(NONE_YET)).toBeInTheDocument();
+        expect(screen.queryByTestId('ledger-txns-failed')).toBeNull();
+    });
+
+    it('before the first read has answered: a quiet wait, never "No transactions yet"', async () => {
+        vi.mocked(getTransactions).mockImplementation(() => new Promise(() => {}));
+        await openWallet();
+        expect(await screen.findByTestId('ledger-txns-waiting')).toBeInTheDocument();
+        expect(screen.queryByText(NONE_YET)).toBeNull();
+    });
+});
+
+describe('the Credit line gift after the node took it (the same rule as Send)', () => {
+    it('a balance read after it that fails leaves "✓ Given!", never a refusal', async () => {
+        await openWallet();
+        fireEvent.click(await screen.findByRole('button', { name: /Send Beans/ }));
+        fireEvent.click(await screen.findByTestId('send-kind-credit'));
+        fireEvent.click(screen.getByRole('button', { name: /Select recipient/ }));
+        fireEvent.click(await screen.findByText('Dana'));
+        fireEvent.change(screen.getByLabelText('Credit line to give'), { target: { value: '50' } });
+        vi.mocked(getBalance).mockRejectedValue(new Error('503'));
+        await act(async () => { fireEvent.click(screen.getByRole('button', { name: 'Give credit line' })); });
+        await settle();
+        expect(screen.getByTestId('credit-gift-note')).toHaveTextContent('✓ Given!');
+        expect(screen.getByTestId('credit-gift-note')).toHaveAttribute('role', 'status');
+        expect(screen.queryByText('Failed to load balance')).toBeNull();
+    });
+});

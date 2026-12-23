@@ -33,6 +33,8 @@ import { createRoot, type Root } from 'react-dom/client';
 const alerts = vi.hoisted(() => ({ said: [] as string[] }));
 /** The platform the screen is drawn for: Android unless a test says iOS. */
 const platform = vi.hoisted(() => ({ os: 'android' as 'android' | 'ios' }));
+/** Android's Back listeners, oldest first (utils/use-in-screen-back.ts adds one while a page inside the screen shows). */
+const androidBack = vi.hoisted(() => ({ listeners: [] as Array<() => boolean> }));
 
 vi.mock('react-native', () => {
     const roles: Record<string, string> = { header: 'heading', button: 'button', link: 'link', radio: 'radio', alert: 'alert', progressbar: 'progressbar', tab: 'tab', tablist: 'tablist' };
@@ -97,8 +99,14 @@ vi.mock('react-native', () => {
         Linking: { openURL: async () => {}, openSettings: async () => {} },
         DeviceEventEmitter: { addListener: listener, emit() {} },
         AppState: { currentState: 'active', addEventListener: () => ({ remove() {} }) },
-        // Android's Back: an open Settings or Chat page listens for it (utils/use-in-screen-back.ts).
-        BackHandler: { addEventListener: () => ({ remove() {} }) },
+        // Android's Back: an open Settings or Chat page listens for it (utils/use-in-screen-back.ts). Kept, so a test can
+        // press it as React Native does: the newest listener first.
+        BackHandler: {
+            addEventListener: (_: string, fn: () => boolean) => {
+                androidBack.listeners.push(fn);
+                return { remove() { androidBack.listeners = androidBack.listeners.filter((l) => l !== fn); } };
+            },
+        },
         AccessibilityInfo: { announceForAccessibility: () => {}, isScreenReaderEnabled: async () => false, isReduceMotionEnabled: async () => false, addEventListener: () => ({ remove() {} }) },
         Easing: { out: (f: unknown) => f, cubic: () => 0, ease: () => 0, inOut: (f: unknown) => f },
         Keyboard: { addListener: listener, dismiss() {} },
@@ -659,6 +667,87 @@ describe('the Chat tab tapped while it shows: the chat list', () => {
         await pushChat({ filter: 'requests' });
         expect(requestsPane()).not.toBeNull();
     });
+});
+
+/**
+ * Android's Back in Chat (sweep 23 Dec, A2; #3455 review): Message requests has a "Back to chats" row, so Back goes there, not
+ * out of the app. Only while it is on screen: Groups, People and the Forum side are drawn in its place by the two switches
+ * above it, and Back from them is the tabs' (the screen keeps none). Picking Messages or Chats again shows the requests as the
+ * member left them, as before.
+ *
+ *   Message requests  x  then              ->  Back           ->  then back to the requests' pane or side
+ */
+describe("Android's Back in Chat", () => {
+    const ROSA_ASKS = { count: 1, conversations: [{ id: 'req-rosa', peerCallsign: 'Rosa', participants: [ME.publicKey, 'rosa-key'], request: { state: 'pending', from: 'rosa-key', at: iso(now - 60_000) } }] };
+    const requestsPane = () => host.querySelector('[data-testid="message-requests"]');
+    const requestsRow = () => host.querySelector('[data-testid="message-requests-row"]');
+    /** Back as React Native asks: the newest listener first; the first to say true keeps it, else the tabs' (the navigator). */
+    const pressBack = async (): Promise<string> => {
+        let kept = false;
+        await act(async () => { kept = [...androidBack.listeners].reverse().some((l) => l()); });
+        await settle(4);
+        return kept ? 'kept by Chat' : 'the tabs';
+    };
+    const openRequests = async () => {
+        rememberProfile(WITH_FORUM);
+        net.answer = community({ getMessageRequests: ROSA_ASKS });
+        await renderIn('en');
+        await click(requestsRow(), 'the Message requests row');
+        expect(requestsPane(), 'requests open').not.toBeNull();
+    };
+    beforeEach(() => { androidBack.listeners = []; });
+
+    it('Message requests → Back is the chats; the chats → Back is the tabs', async () => {
+        await openRequests();
+        expect(await pressBack()).toBe('kept by Chat');
+        expect(requestsPane()).toBeNull();
+        expect(requestsRow()).not.toBeNull();
+        expect(host.textContent).toContain('Kofi');
+        expect(await pressBack()).toBe('the tabs');
+    });
+
+    it('the chats, before any page is opened → Back is the tabs', async () => {
+        rememberProfile(WITH_FORUM);
+        net.answer = community({ getMessageRequests: ROSA_ASKS });
+        await renderIn('en');
+        expect(await pressBack()).toBe('the tabs');
+        expect(androidBack.listeners).toEqual([]);
+    });
+
+    const AWAY: Array<{ to: string; go: () => Promise<void>; shows: () => void; back: () => Promise<void> }> = [
+        {
+            to: 'Groups', go: () => click(radio('Groups'), 'Groups'),
+            shows: () => expect(radio('Groups')?.getAttribute('aria-selected')).toBe('true'),
+            back: () => click(radio('Messages'), 'Messages'),
+        },
+        {
+            to: 'People', go: () => click(radio('People'), 'People'),
+            shows: () => expect(radio('People')?.getAttribute('aria-selected')).toBe('true'),
+            back: () => click(radio('Messages'), 'Messages'),
+        },
+        {
+            to: 'the Forum', go: () => click(side('Forum'), 'Forum'),
+            shows: () => { expect(selected(tabs())).toEqual(['false', 'true']); expect(forumPane()).not.toBeNull(); },
+            back: () => click(side('Chats'), 'Chats'),
+        },
+    ];
+    for (const away of AWAY) {
+        it(`Message requests → ${away.to} → Back is the tabs, at the first press; the requests wait as left`, async () => {
+            await openRequests();
+            await away.go();
+            expect(requestsPane(), `${away.to} in its place`).toBeNull();
+            away.shows();
+            // Nothing in Chat listens: the first press goes back (it used to only close the hidden requests, and did nothing visible).
+            expect(androidBack.listeners, `${away.to}: no Back kept`).toEqual([]);
+            expect(await pressBack()).toBe('the tabs');
+            away.shows();
+            // Back on Messages: the requests as the member left them, and their Back with them.
+            await away.back();
+            expect(requestsPane(), 'requests again').not.toBeNull();
+            expect(await pressBack()).toBe('kept by Chat');
+            expect(requestsPane()).toBeNull();
+        });
+    }
 });
 
 describe('the Chat tab where the forum is off: the title "Chat", as before', () => {

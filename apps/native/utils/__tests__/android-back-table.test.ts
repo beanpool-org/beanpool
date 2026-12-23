@@ -29,7 +29,7 @@ import { act, createElement as h } from 'react';
 import { createRoot, type Root } from 'react-dom/client';
 import { TabRouter } from '@react-navigation/routers';
 import { tabRouterOverride } from 'expo-router/build/layouts/TabRouter';
-import { chatMessagesBack, settingsBack, type SettingsMode, type SettingsPlace } from '../in-screen-back';
+import { chatMessagesBack, chatRequestsShown, settingsBack, type ChatPlace, type SettingsMode, type SettingsPlace } from '../in-screen-back';
 import { useInScreenBack } from '../use-in-screen-back';
 
 (globalThis as any).IS_REACT_ACT_ENVIRONMENT = true;
@@ -196,15 +196,45 @@ describe("Android's Back on a page inside a screen (A2)", () => {
         expect(settingsBack({ mode: 'menu', wipeType: 'options' })).toBeNull();
     });
 
-    it("Chat → Message requests → Back is the chats, as its 'Back to chats' row; the chats → the tabs", () => {
-        expect(chatMessagesBack('requests')).toBe('all');
-        expect(chatMessagesBack('all')).toBeNull();
+    // Chat, every place it can be in: the side, the pane, Messages' filter, and whether there are requests to draw. What the
+    // screen draws there, in the order chats.tsx decides it: the Forum side; else Groups or People; else, under Messages,
+    // Message requests if it was opened and there are requests to draw, else the chats. Back stays in the screen only where
+    // Message requests is drawn: anywhere else the page isn't on screen, and a Back it kept would do nothing visible
+    // (#3455 review: Message requests, then Groups, People or Forum from the switches above it, then Back did nothing once).
+    const CHAT_PLACES: ChatPlace[] = (['chats', 'forum'] as const).flatMap((side) =>
+        (['messages', 'groups', 'people'] as const).flatMap((talkView) =>
+            (['all', 'requests'] as const).flatMap((filter) =>
+                [true, false].map((requestsKept) => ({ side, talkView, filter, requestsKept })))));
+    const chatDrawn = (p: ChatPlace): string =>
+        p.side === 'forum' ? 'the Forum'
+            : p.talkView === 'groups' ? 'Groups'
+                : p.talkView === 'people' ? 'People'
+                    : p.filter === 'requests' && p.requestsKept ? 'Message requests' : 'the chats';
+    const chatBackTo = (p: ChatPlace): string => {
+        const back = chatMessagesBack(p);
+        return back === null ? 'the tabs' : back === 'all' ? 'the chats' : `?${back}`;
+    };
+
+    it('walks all 24 places Chat can be in', () => {
+        expect(CHAT_PLACES).toHaveLength(24);
+        expect(new Set(CHAT_PLACES.map((p) => JSON.stringify(p))).size).toBe(24);
+        expect(CHAT_PLACES.filter((p) => chatDrawn(p) === 'Message requests')).toEqual([{ side: 'chats', talkView: 'messages', filter: 'requests', requestsKept: true }]);
     });
+
+    it.each(CHAT_PLACES.map((p) => ({ ...p, drawn: chatDrawn(p) })))(
+        'Chat on $side, $talkView, filter $filter, requests to draw $requestsKept: shows $drawn',
+        ({ drawn, ...place }) => {
+            expect(chatRequestsShown(place), drawn).toBe(drawn === 'Message requests');
+            // Message requests → the chats, as its "Back to chats" row goes; anything else → the tabs (the screen keeps no Back).
+            expect(chatBackTo(place), drawn).toBe(drawn === 'Message requests' ? 'the chats' : 'the tabs');
+        },
+    );
 
     it('both screens hand their rule to Android while they are in front', () => {
         expect(SETTINGS).toMatch(/settingsBack\(\{ mode, wipeType \}\)/);
         expect(SETTINGS).toMatch(/useInScreenBack\(backStep \? /);
-        expect(CHATS).toMatch(/chatMessagesBack\(messagesFilter === 'requests' && requestsHere \? 'requests' : 'all'\)/);
+        // Chat hands Android its rule for the place it is in, and draws Message requests on the same test. On the real
+        // screen: utils/__tests__/chat-frame-render.test.ts ("Android's Back in Chat").
         expect(CHATS).toMatch(/useInScreenBack\(messagesBack \? /);
     });
 });

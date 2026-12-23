@@ -7,6 +7,8 @@
  * has a Back button of its own. utils/use-in-screen-back.ts hands these to Android while the screen is in front;
  * utils/__tests__/android-back-table.test.ts walks every case. No React Native here, so the rules are read without a phone.
  */
+import type { ChatSide } from '@beanpool/core';
+import type { TalkView } from './talk-views';
 
 /** Settings' pages (app/(tabs)/settings.tsx `mode`): 'menu' is the list, each other one a page opened from it. */
 export type SettingsMode =
@@ -30,7 +32,23 @@ export function settingsBack(place: SettingsPlace): SettingsPlace | null {
 /** Chat's Messages (app/(tabs)/chats.tsx `messagesFilter`): every chat, or the Message requests page opened from its row. */
 export type ChatMessagesFilter = 'all' | 'requests';
 
-/** One step back in Chat's Messages: Message requests to the chats ("Back to chats"). The chats themselves: null. */
-export function chatMessagesBack(filter: ChatMessagesFilter): ChatMessagesFilter | null {
-    return filter === 'requests' ? 'all' : null;
+/**
+ * What Chat is showing (app/(tabs)/chats.tsx): the side drawn (Chats or Forum, core chatSideShown), the pane picked on the
+ * Chats side (Messages · Groups · People), Messages' filter, and whether there are requests to draw (`requestsHere`).
+ */
+export type ChatPlace = { side: ChatSide; talkView: TalkView; filter: ChatMessagesFilter; requestsKept: boolean };
+
+/**
+ * Whether Message requests is on screen: only on the Chats side under Messages, opened from its row, with requests to draw
+ * (until they are read the chats list is drawn in its place). The Forum side and the Groups and People panes are drawn
+ * instead of Messages under the same two switches, and leave the filter as it was, so Messages shows the requests again when
+ * it is picked; while one of them shows, Message requests is not on screen and its Back is not asked (#3455 review).
+ */
+export function chatRequestsShown(place: ChatPlace): boolean {
+    return place.side === 'chats' && place.talkView === 'messages' && place.filter === 'requests' && place.requestsKept;
+}
+
+/** One step back in Chat: Message requests, while it shows, to the chats ("Back to chats"). Anything else: null (the tabs'). */
+export function chatMessagesBack(place: ChatPlace): ChatMessagesFilter | null {
+    return chatRequestsShown(place) ? 'all' : null;
 }

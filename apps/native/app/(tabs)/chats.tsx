@@ -33,7 +33,7 @@ import { chatPreviewWords } from '../../utils/chat-line-words';
 import { listingStatusWords } from '../../utils/listing-status-words';
 import { YourGroupsRows, YourGroupsEmpty, YourGroupsLoading, YourGroupsError, NewGroupButton, FindGroupsButton, useCreateGroupFlow } from '../../components/YourGroupsPane';
 import { MessageRequestsPane } from '../../components/MessageRequestsPane';
-import { chatMessagesBack, type ChatMessagesFilter } from '../../utils/in-screen-back';
+import { chatMessagesBack, chatRequestsShown, type ChatMessagesFilter } from '../../utils/in-screen-back';
 import { useInScreenBack } from '../../utils/use-in-screen-back';
 import { MessageRequestsRow } from '../../components/MessageRequestsRow';
 import { useRequestsUnseen } from '../../utils/requests-seen';
@@ -207,9 +207,12 @@ export default function ChatsScreen() {
     const waitingElsewhere = React.useMemo(() => (placesElsewhere ?? []).filter((p) => p.count > 0), [placesElsewhere]);
     const requestsHere = requests ?? (waitingElsewhere.length > 0 || outsideRequests.length > 0 || guestInvites.length > 0 ? { count: 0, conversations: [] } : null);
     // Android's Back on Message requests goes back to the chats, as its "Back to chats" row does, not out of the app
-    // (utils/in-screen-back.ts; sweep 23 Dec, A2's rule). Only while the page shows: the chats list is drawn in its place
-    // until the requests are read.
-    const messagesBack = chatMessagesBack(messagesFilter === 'requests' && requestsHere ? 'requests' : 'all');
+    // (utils/in-screen-back.ts; sweep 23 Dec, A2's rule). Only while the page shows: not on the Forum side, Groups or People,
+    // which the switches above it draw in its place, nor before the requests are read (the chats list shows then). The
+    // requests page below is drawn on the same test, so Back is asked exactly when it is on screen.
+    const chatPlace = { side, talkView, filter: messagesFilter, requestsKept: !!requestsHere };
+    const requestsShown = chatRequestsShown(chatPlace);
+    const messagesBack = chatMessagesBack(chatPlace);
     useInScreenBack(messagesBack ? () => setMessagesFilter(messagesBack) : null);
     // The row's count and red dot (core dm-requests.ts requestsRowCount, utils/requests-seen.ts): every kind behind the row.
     // Global's count is one of the other communities' here (onGlobal null: the phone keeps none of its own for it).
@@ -1271,7 +1274,7 @@ export default function ChatsScreen() {
                 <MessageRequestsRow count={requestsCount} unseen={requestsUnseenNow} onPress={() => setMessagesFilter('requests')} />
             )}
             </QuickReturnBlock>
-            {messagesFilter === 'requests' && requestsHere ? (
+            {requestsShown && requestsHere ? (
                 <MessageRequestsPane
                     entries={requestsHere.conversations}
                     count={requestsHere.count}

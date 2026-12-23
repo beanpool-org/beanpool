@@ -2912,5 +2912,7 @@
     "other": "{beans} đậu của bạn từ {name} và {n} người khác đang chờ. Hãy chia sẻ một điều bạn có thể đề nghị, và bạn sẽ được dùng số đậu đó."
   },
   "Share one thing you could offer first. Then ask for anything.": "Hãy chia sẻ trước một điều bạn có thể đề nghị. Sau đó hãy xin bất cứ thứ gì.",
-  "Not now": "Không phải bây giờ"
+  "Not now": "Không phải bây giờ",
+  "A project's deadline can't be in the past.": "Hạn chót của dự án không thể ở trong quá khứ.",
+  "A project's deadline can be at most {n} days away.": "Hạn chót của dự án chỉ được cách tối đa {n} ngày."
 }

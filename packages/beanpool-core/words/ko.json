@@ -2912,5 +2912,7 @@
     "other": "{name} 외 {n}명에게서 받은 {beans} 콩이 기다리고 있어요. 제공할 수 있는 것 하나를 공유하면 쓸 수 있어요."
   },
   "Share one thing you could offer first. Then ask for anything.": "먼저 제공할 수 있는 것 하나를 공유하세요. 그런 다음 무엇이든 요청하세요.",
-  "Not now": "나중에"
+  "Not now": "나중에",
+  "A project's deadline can't be in the past.": "프로젝트 마감일은 과거일 수 없어요.",
+  "A project's deadline can be at most {n} days away.": "프로젝트 마감일은 최대 {n}일 뒤까지만 정할 수 있어요."
 }

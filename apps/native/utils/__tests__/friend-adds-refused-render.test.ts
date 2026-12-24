@@ -42,6 +42,7 @@ vi.mock('react-native', async () => {
     return {
         Platform: { OS: 'android' },
         View: el('div'), Text: el('span'), Pressable: el('button'),
+        StyleSheet: { create: (s: unknown) => s },
         DeviceEventEmitter: { addListener: events.addListener, emit: events.emit },
     };
 });
@@ -73,7 +74,7 @@ async function draw() {
     await settle();
 }
 const shown = () => host.textContent ?? '';
-const oks = () => [...host.querySelectorAll('[aria-label="OK"]')] as HTMLElement[];
+const oks = () => Array.from(host.querySelectorAll<HTMLElement>('[aria-label="OK"]'));
 
 beforeEach(() => {
     kept.rows = [];

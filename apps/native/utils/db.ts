@@ -533,6 +533,8 @@ const CACHE_TABLES = [
     'forum_kept',
 ] as const;
 const DROP_CACHE_TABLES_SQL = CACHE_TABLES.map((table) => `DROP TABLE IF EXISTS ${table};`).join(' ');
+/** The friends this phone added off-grid (6c) and those of them refused for good (6d): the account's own, dropped as it leaves. */
+const OWN_FRIEND_ADDS_DROP_SQL = ' DROP TABLE IF EXISTS friend_adds_unsent; DROP TABLE IF EXISTS friend_adds_refused;';
 
 /**
  * Make the copy `database` opens: the schema below, a copy below this build's number cleared first, and `clear`'s tables
@@ -1465,9 +1467,9 @@ async function clearCopyInUse(opts: { identityLeaves?: boolean }) {
         // Closed, so no statement is open on it as its tables go ("database table is locked"); made again by openCopy.
         await closeOpenCopy();
         cleared = openCopy(file, null, {
-            // The tools' documents and the friends added while off-grid (and those of them refused for good) are the account's
-            // own, not a copy of the node's: kept by a re-sync, gone as it leaves.
-            alsoDrop: opts.identityLeaves ? ' DROP TABLE IF EXISTS group_chat_epochs; DROP TABLE IF EXISTS group_chat_key_state; DROP TABLE IF EXISTS group_line_verdicts; DROP TABLE IF EXISTS group_line_signers; DROP TABLE IF EXISTS tool_docs; DROP TABLE IF EXISTS friend_adds_unsent; DROP TABLE IF EXISTS friend_adds_refused;' + OUTSIDE_CHAT_DROP_SQL : '',
+            // The tools' documents and the friends added while off-grid are the account's own, not a copy of the node's: kept
+            // by a re-sync, gone as it leaves.
+            alsoDrop: opts.identityLeaves ? ' DROP TABLE IF EXISTS group_chat_epochs; DROP TABLE IF EXISTS group_chat_key_state; DROP TABLE IF EXISTS group_line_verdicts; DROP TABLE IF EXISTS group_line_signers; DROP TABLE IF EXISTS tool_docs;' + OWN_FRIEND_ADDS_DROP_SQL + OUTSIDE_CHAT_DROP_SQL : '',
         });
     } finally {
         releaseSyncLock();

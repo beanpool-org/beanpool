@@ -92,10 +92,7 @@ export function answerWait(callerSignal: AbortSignal | undefined, timeoutMs: num
 function saidAs(e: unknown, callerSignal: AbortSignal | undefined, timedOut: boolean): unknown {
     if (callerSignal?.aborted) return e;
     if (isNoAnswer(e)) return e;
-    if (timedOut || e instanceof TypeError) {
-        // The browser's own words, for whoever reads the console; the member reads the line.
-        console.warn('[API] No answer from the community:', e);
-        return noAnswerError();
-    }
+    // The browser's own words stay in its console and network panel; the member reads the line.
+    if (timedOut || e instanceof TypeError) return noAnswerError();
     return e;
 }

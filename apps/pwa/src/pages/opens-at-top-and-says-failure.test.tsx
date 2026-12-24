@@ -237,7 +237,7 @@ const BUSY: BusyCase[] = [
             fireEvent.click(await screen.findByRole('button', { name: 'Load more posts' }));
             expect(screen.getByRole('button', { name: 'Loading more posts…' })).toBeDisabled();
             await act(async () => { more.reject(new Error('Network request failed')); });
-            expect(screen.getByTestId('pulse-more-failed').textContent).toBe("Couldn't load more posts. Tap Load more posts to try again.");
+            expect(screen.getByTestId('pulse-more-failed').textContent).toBe("Couldn't load more posts.");
             expect(screen.getByRole('button', { name: 'Load more posts' })).toBeEnabled();
         },
     },

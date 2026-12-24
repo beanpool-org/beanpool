@@ -518,7 +518,7 @@ export function PulsePage({ identity, onOpenProfile, profile, onNavigate }: Prop
                             </button>
                             {moreFailed && !loadingMore && (
                                 <p role="alert" data-testid="pulse-more-failed" className="m-0 mt-2 text-xs sm:text-sm font-semibold text-bp-ink-danger break-words">
-                                    {t("Couldn't load more posts. Tap Load more posts to try again.")}
+                                    {t("Couldn't load more posts.")}
                                 </p>
                             )}
                         </div>

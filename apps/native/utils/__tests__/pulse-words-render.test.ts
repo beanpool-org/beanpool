@@ -552,6 +552,25 @@ describe('the Pulse tab in the pseudo-locale (words S3f)', () => {
         expect(host.textContent).toContain(xx('Retry'));
         expect(bypassing(), 'error').toEqual([]);
     });
+
+    // Sweep S14, as the web's: a page that did not come back is said at the foot of the list with Retry, never only logged.
+    it('scrolling on when the next page does not come back: said with Retry, and Retry reads it', async () => {
+        feed.pages = new Map([
+            ['', { items: FEED, nextCursor: 'c1' }],
+            ['c1', { items: [], nextCursor: null }],
+        ]);
+        await renderIn('xx', createElement(PulseScreen));
+        expect(list.onEndReached, 'the list scrolls on').toBeTruthy();
+        feed.fail = 'Network request failed';
+        await act(async () => { await list.onEndReached!(); });
+        await settle();
+        const said = host.querySelector('[data-testid="pulse-more-failed"]');
+        expect(said?.textContent).toContain(xx("Couldn't load more posts."));
+        expect(bypassing(), 'the foot of the list').toEqual([]);
+        feed.fail = null;
+        await click(Array.from(said!.querySelectorAll('button')).find((b) => b.textContent === xx('Retry')), 'Retry');
+        expect(host.querySelector('[data-testid="pulse-more-failed"]')).toBeNull();
+    });
 });
 
 describe('Add to Pulse in the pseudo-locale (words S3f)', () => {

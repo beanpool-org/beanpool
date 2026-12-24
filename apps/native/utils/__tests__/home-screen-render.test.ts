@@ -655,6 +655,21 @@ describe('tailoring: the "…" menu, Arrange, interests', () => {
         expect(homeReads()).toHaveLength(1);
     });
 
+    it('Add a card: a card on the list that draws nothing now says so under "On Home" (W1 of the 23 Dec 2026 sweep); one drawn says nothing more', async () => {
+        await render();
+        await act(async () => { (document.querySelector('[data-testid="home-add-card"]') as HTMLElement).click(); });
+        const onHome = Array.from(document.querySelectorAll('[data-testid$="-on-home"]')).map(e => e.getAttribute('data-testid')!.replace(/^add-card-|-on-home$/g, ''));
+        const drawnNow = cards();
+        const statusOf = (type: string) => document.querySelector(`[data-testid="add-card-${type}-status"]`)?.textContent ?? null;
+        const waiting = onHome.filter(type => !drawnNow.includes(type) && type !== 'tips');
+        const shown = onHome.filter(type => drawnNow.includes(type) && type !== 'tips');
+        // Both kinds are on this Home, so neither half of the rule passes by having nothing to check.
+        expect(waiting.length).toBeGreaterThan(0);
+        expect(shown.length).toBeGreaterThan(0);
+        for (const type of waiting) expect([type, statusOf(type)]).toEqual([type, type === 'sky' ? 'Nothing to show now: no place is known.' : 'Nothing to show now']);
+        for (const type of shown) expect([type, statusOf(type)]).toEqual([type, null]);
+    });
+
     it('Add a card: only this node\'s types, "On Home" for one already there; Add puts it first, says so, and reads Home only after the save is answered', async () => {
         await render();
         await act(async () => { byLabel('Card options for The Pulse')!.click(); });

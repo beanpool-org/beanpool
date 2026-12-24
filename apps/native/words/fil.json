@@ -843,7 +843,7 @@
   "/ Dy\u0004price per day": "/ Araw",
   "/ Wk\u0004price per week": "/ Linggo",
   "/ Mo\u0004price per month": "/ Buwan",
-  "({average}) • {n} Reviews|({average}) • {n} Reviews": {
+  "({average}) • {n} Review|({average}) • {n} Reviews": {
     "one": "({average}) • {n} Review",
     "other": "({average}) • {n} Review"
   },
@@ -959,11 +959,11 @@
   "⏳ Pending Confirmation": "⏳ Nakabinbing Kumpirmasyon",
   "🤝 Accept Offer": "🤝 Tanggapin ang Alok",
   "✋ Fulfillment Requests ({n})": "✋ Mga Kahilingan sa Pagtupad ({n})",
-  "★ {average} ({n} reviews)|★ {average} ({n} reviews)": {
+  "★ {average} ({n} review)|★ {average} ({n} reviews)": {
     "one": "★ {average} ({n} review)",
     "other": "★ {average} ({n} review)"
   },
-  "{n} hours estimated|{n} hours estimated": {
+  "{n} hour estimated|{n} hours estimated": {
     "one": "{n} oras ang tinatayang tagal",
     "other": "{n} oras ang tinatayang tagal"
   },
@@ -1032,7 +1032,7 @@
   "Recent Activity": "Kamakailang Aktibidad",
   "Member": "Miyembro",
   "{actor} joined the community": "Sumali si {actor} sa komunidad",
-  "{actor} traded with {target} for {n} Beans|{actor} traded with {target} for {n} Beans": {
+  "{actor} traded with {target} for {n} Bean|{actor} traded with {target} for {n} Beans": {
     "one": "Nakipagpalitan si {actor} kay {target} para sa {n} munggo",
     "other": "Nakipagpalitan si {actor} kay {target} para sa {n} munggo"
   },
@@ -1137,7 +1137,7 @@
     "other": "📊 {n} kabuuang botong naitala"
   },
   "Hide voters list": "Itago ang listahan ng mga bumoto",
-  "View voters list, {n} votes|View voters list, {n} votes": {
+  "View voters list, {n} vote|View voters list, {n} votes": {
     "one": "Tingnan ang listahan ng mga bumoto, {n} boto",
     "other": "Tingnan ang listahan ng mga bumoto, {n} boto"
   },
@@ -1176,10 +1176,6 @@
   "Edit Your Review": "I-edit ang Iyong Review",
   "Deal Complete!": "Kumpleto na ang Deal!",
   "How was your experience with {name}?": "Kumusta ang iyong karanasan kay {name}?",
-  "Rate {n} stars|Rate {n} stars": {
-    "one": "I-rate nang {n} bituin",
-    "other": "I-rate nang {n} bituin"
-  },
   "Review comment": "Komento sa review",
   "Write a short review (optional)...": "Sumulat ng maikling review (opsyonal)...",
   "Skip for now": "Laktawan muna",
@@ -1332,7 +1328,7 @@
   "Remove {name} from your friends?": "Alisin si {name} mula sa iyong mga kaibigan?",
   "Search callsign or public key": "Maghanap ng callsign o public key",
   "🔍 Search callsign or public key...": "🔍 Maghanap ng callsign o public key...",
-  "{n} members on this node. Tap {add} to follow as a friend.|{n} members on this node. Tap {add} to follow as a friend.": {
+  "{n} member on this node. Tap {add} to follow as a friend.|{n} members on this node. Tap {add} to follow as a friend.": {
     "one": "{n} miyembro sa node na ito. I-tap ang {add} para i-follow bilang kaibigan.",
     "other": "{n} miyembro sa node na ito. I-tap ang {add} para i-follow bilang kaibigan."
   },
@@ -1397,7 +1393,7 @@
   "Send Photo": "Magpadala ng Litrato",
   "Permission needed": "Kailangan ng pahintulot",
   "Camera access is required.": "Kinakailangan ang access sa camera.",
-  "Release {n} Beans to the provider? This action cannot be undone.|Release {n} Beans to the provider? This action cannot be undone.": {
+  "Release {n} Bean to the provider? This action cannot be undone.|Release {n} Beans to the provider? This action cannot be undone.": {
     "one": "I-release ang {n} munggo sa provider? Hindi na ito mababawi.",
     "other": "I-release ang {n} munggo sa provider? Hindi na ito mababawi."
   },
@@ -1407,7 +1403,7 @@
   "Could not release the Beans.": "Hindi na-release ang munggo.",
   "Keep": "Panatilihin",
   "Deal": "Deal",
-  "Release {n} Beans to the provider? This action is final.|Release {n} Beans to the provider? This action is final.": {
+  "Release {n} Bean to the provider? This action is final.|Release {n} Beans to the provider? This action is final.": {
     "one": "I-release ang {n} munggo sa provider? Pinal na ang aksyong ito.",
     "other": "I-release ang {n} munggo sa provider? Pinal na ang aksyong ito."
   },
@@ -1433,13 +1429,9 @@
   "Leave a review for {title}": "Mag-iwan ng review para sa {title}",
   "Leave a review for deal": "Mag-iwan ng review para sa deal",
   "⭐ Review": "⭐ Review",
-  "{n} Beans / hr|{n} Beans / hr": {
+  "{n} Bean / hr|{n} Beans / hr": {
     "one": "{n} munggo / oras",
     "other": "{n} munggo / oras"
-  },
-  "{n} Beans|{n} Beans": {
-    "one": "{n} munggo",
-    "other": "{n} munggo"
   },
   "⚠️ Action needed: release the Beans": "⚠️ Kailangan ng aksyon: i-release ang munggo",
   "Only release the Beans once the provider has done what you agreed. This can't be undone.": "I-release lang ang munggo kapag nagawa na ng provider ang napagkasunduan ninyo. Hindi na ito mababawi.",
@@ -1537,11 +1529,11 @@
     "one": "{n} imbitasyon ang naipadala. Makikita mo ang mga tao rito kapag sumali sila.",
     "other": "{n} imbitasyon ang naipadala. Makikita mo ang mga tao rito kapag sumali sila."
   },
-  "Securing the chat for {n} people|Securing the chat for {n} people": {
+  "Securing the chat for {n} person|Securing the chat for {n} people": {
     "one": "Sine-secure ang chat para sa {n} tao",
     "other": "Sine-secure ang chat para sa {n} tao"
   },
-  "Securing the chat for {n} people… {done} of {n}|Securing the chat for {n} people… {done} of {n}": {
+  "Securing the chat for {n} person… {done} of {n}|Securing the chat for {n} people… {done} of {n}": {
     "one": "Sine-secure ang chat para sa {n} tao… {done} sa {n}",
     "other": "Sine-secure ang chat para sa {n} tao… {done} sa {n}"
   },
@@ -1576,7 +1568,7 @@
   "Couldn't reach your community. Check your connection and try again.": "Hindi maabot ang iyong komunidad. Pakitingnan ang iyong koneksyon at subukang muli.",
   "Asked today": "Naghiling ngayon",
   "Asked yesterday": "Naghiling kahapon",
-  "Asked {n} days ago|Asked {n} days ago": {
+  "Asked {n} day ago|Asked {n} days ago": {
     "one": "Naghiling {n} araw na ang nakalipas",
     "other": "Naghiling {n} araw na ang nakalipas"
   },
@@ -1689,15 +1681,15 @@
   "This phone knew this name on another key, and the new key hasn't confirmed it was theirs.": "Nalaman ng teleponong ito ang pangalang ito sa ibang key, at hindi pa nakukumpirma ng bagong key na sa kanila ito.",
   "From your community's admins: {text}": "Mula sa mga admin ng iyong komunidad: {text}",
   "Notice: {text}": "Paalala: {text}",
-  "{n} Beans held in trust.|{n} Beans held in trust.": {
+  "{n} Bean held in trust.|{n} Beans held in trust.": {
     "one": "{n} munggo na hawak sa tiwala.",
     "other": "{n} munggo na hawak sa tiwala."
   },
-  "Payment of {n} Beans released to you.|Payment of {n} Beans released to you.": {
+  "Payment of {n} Bean released to you.|Payment of {n} Beans released to you.": {
     "one": "Pagbabayad ng {n} munggo na na-release sa iyo.",
     "other": "Pagbabayad ng {n} munggo na na-release sa iyo."
   },
-  "Payment of {n} Beans released to the provider.|Payment of {n} Beans released to the provider.": {
+  "Payment of {n} Bean released to the provider.|Payment of {n} Beans released to the provider.": {
     "one": "Pagbabayad ng {n} munggo na na-release sa nagbigay.",
     "other": "Pagbabayad ng {n} munggo na na-release sa nagbigay."
   },
@@ -2291,7 +2283,7 @@
   "2 hours before": "2 oras bago",
   "1 hour before": "1 oras bago",
   "30 minutes before": "30 minuto bago",
-  "{n} minutes before|{n} minutes before": {
+  "{n} minute before|{n} minutes before": {
     "one": "{n} minuto bago",
     "other": "{n} minuto bago"
   },
@@ -2480,7 +2472,7 @@
   "Share a post to Pulse →": "Magbahagi ng post sa Pulse →",
   "Confirm authentication to link a sign-in to your account.": "Kumpirmahin ang pagpapatotoo para i-link ang sign-in sa iyong account.",
   "Sign-in failed. Try again.": "Bigo ang pag-sign in. Subukang muli.",
-  "Please choose a name of at least {n} characters.|Please choose a name of at least {n} characters.": {
+  "Please choose a name of at least {n} character.|Please choose a name of at least {n} characters.": {
     "one": "Pumili ng pangalan na may hindi bababa sa {n} character.",
     "other": "Pumili ng pangalan na may hindi bababa sa {n} character."
   },
@@ -2625,7 +2617,7 @@
     "one": "{n} boto",
     "other": "{n} boto"
   },
-  "{n} credits|{n} credits": {
+  "{n} credit|{n} credits": {
     "one": "{n} kredito",
     "other": "{n} kredito"
   },
@@ -2674,10 +2666,6 @@
     "one": "{n}h na lang",
     "other": "{n}h na lang"
   },
-  "{n} days left|{n} days left": {
-    "one": "{n} araw na lang",
-    "other": "{n} araw na lang"
-  },
   "Touches: {what}": "May kinalaman sa: {what}",
   "Not Logged In": "Hindi Naka-log In",
   "You must be connected with an active account to vote.": "Kailangan mong maging konektado gamit ang isang aktibong account upang makaboto.",
@@ -2703,11 +2691,11 @@
   "ℹ️ You have an open decision. Wait for it to conclude before opening another.": "ℹ️ Mayroon kang bukas na desisyon. Hintayin itong matapos bago magbukas ng bago.",
   "No open decisions right now": "Walang bukas na desisyon sa ngayon",
   "Community decisions appear here when members propose binding actions.": "Lalabas dito ang mga desisyon ng komunidad kapag nagmungkahi ang mga miyembro ng mga may bisang aksyon.",
-  "Balances are private: only the members who can vote in this see {name}'s balance and any debt. The Commons pool holds {n} beans.|Balances are private: only the members who can vote in this see {name}'s balance and any debt. The Commons pool holds {n} beans.": {
+  "Balances are private: only the members who can vote in this see {name}'s balance and any debt. The Commons pool holds {n} bean.|Balances are private: only the members who can vote in this see {name}'s balance and any debt. The Commons pool holds {n} beans.": {
     "one": "Pribado ang mga balanse: ang mga miyembro lamang na maaaring bumoto rito ang nakakakita sa balanse at anumang utang ni {name}. Ang Pool ng Komun ay may hawak na {n} munggo.",
     "other": "Pribado ang mga balanse: ang mga miyembro lamang na maaaring bumoto rito ang nakakakita sa balanse at anumang utang ni {name}. Ang Pool ng Komun ay may hawak na {n} munggo."
   },
-  "{name}'s balance is −{n} beans. Removing them charges that {n} to the Commons pool, which currently holds {pool}.|{name}'s balance is −{n} beans. Removing them charges that {n} to the Commons pool, which currently holds {pool}.": {
+  "{name}'s balance is −{n} bean. Removing them charges that {n} to the Commons pool, which currently holds {pool}.|{name}'s balance is −{n} beans. Removing them charges that {n} to the Commons pool, which currently holds {pool}.": {
     "one": "Ang balanse ni {name} ay −{n} munggo. Ang pag-alis sa kanila ay sisingilin ng {n} na iyon sa Pool ng Komun, na kasalukuyang may hawak na {pool}.",
     "other": "Ang balanse ni {name} ay −{n} munggo. Ang pag-alis sa kanila ay sisingilin ng {n} na iyon sa Pool ng Komun, na kasalukuyang may hawak na {pool}."
   },
@@ -2724,7 +2712,7 @@
   "Tally: Yes {yes} ({pct}%) · No {no}": "Tally: Oo {yes} ({pct}%) · Hindi {no}",
   "Needs {pct}%": "Kailangan ng {pct}%",
   "Support progress": "Progreso ng suporta",
-  "Votes: {count} (Cost: {n} credits)|Votes: {count} (Cost: {n} credits)": {
+  "Votes: {count} (Cost: {n} credit)|Votes: {count} (Cost: {n} credits)": {
     "one": "Boto: {count} (Gastos: {n} kredito)",
     "other": "Boto: {count} (Gastos: {n} kredito)"
   },
@@ -2786,15 +2774,15 @@
   "Option {n}": "Opsyon {n}",
   "Remove Option {n}": "Alisin ang Opsyon {n}",
   "DURATION": "TAGAL",
-  "{n} Days duration, selected|{n} Days duration, selected": {
+  "{n} Day duration, selected|{n} Days duration, selected": {
     "one": "{n} araw na tagal, napili",
     "other": "{n} araw na tagal, napili"
   },
-  "{n} Days duration|{n} Days duration": {
+  "{n} Day duration|{n} Days duration": {
     "one": "{n} araw na tagal",
     "other": "{n} araw na tagal"
   },
-  "{n} Days|{n} Days": {
+  "{n} Day|{n} Days": {
     "one": "{n} Araw",
     "other": "{n} Araw"
   },
@@ -3282,7 +3270,7 @@
   "Your credit line is frozen": "Naka-freeze ang iyong credit line",
   "Your community's admins have frozen your credit line, so for now you can't spend into debit. You can still sell and receive Beans, and spend what you hold above zero. To ask why, or to have it opened again, ask one of the admins.": "Pina-freeze ng mga tagapangasiwa ng iyong komunidad ang iyong credit line, kaya sa ngayon ay hindi ka maaaring gumastos nang pautang. Maaari ka pa ring magbenta at tumanggap ng munggo, at gastusin ang hawak mo na higit sa zero. Upang itanong kung bakit, o upang mabuksan itong muli, magtanong sa isa sa mga tagapangasiwa.",
   "Your community's admins have frozen the part of your credit line that comes from being a confirmed member; the rest works as before. To ask why, ask one of the admins.": "Pina-freeze ng mga tagapangasiwa ng iyong komunidad ang bahagi ng iyong credit line na nagmumula sa pagiging kumpirmadong miyembro; ang natitira ay gumagana tulad ng dati. Upang itanong kung bakit, magtanong sa isa sa mga tagapangasiwa.",
-  "You are {n} Beans in debit. Selling or receiving Beans brings you back up, and once you are above zero you can spend what you hold.|You are {n} Beans in debit. Selling or receiving Beans brings you back up, and once you are above zero you can spend what you hold.": {
+  "You are {n} Bean in debit. Selling or receiving Beans brings you back up, and once you are above zero you can spend what you hold.|You are {n} Beans in debit. Selling or receiving Beans brings you back up, and once you are above zero you can spend what you hold.": {
     "one": "Ikaw ay may utang na {n} munggo. Ang pagbebenta o pagtanggap ng munggo ay mag-aangat sa iyo pabalik, at kapag ikaw ay higit na sa zero maaari mong gastusin ang iyong hawak.",
     "other": "Ikaw ay may utang na {n} munggo. Ang pagbebenta o pagtanggap ng munggo ay mag-aangat sa iyo pabalik, at kapag ikaw ay higit na sa zero maaari mong gastusin ang iyong hawak."
   },
@@ -3365,11 +3353,11 @@
   "Invalid Backing": "Di-wastong Suporta",
   "Please enter 0 or a positive number of standing beans.": "Mangyaring maglagay ng 0 o positibong bilang ng suportang munggo.",
   "Exceeds Available Standing": "Lumampas sa Magagamit na Katayuan",
-  "You have {n} Beans of standing available to back this project.|You have {n} Beans of standing available to back this project.": {
+  "You have {n} Bean of standing available to back this project.|You have {n} Beans of standing available to back this project.": {
     "one": "Mayroon kang {n} munggo ng katayuan na magagamit upang suportahan ang proyektong ito.",
     "other": "Mayroon kang {n} munggo ng katayuan na magagamit upang suportahan ang proyektong ito."
   },
-  "You have {n} Beans of standing available to back this enterprise.|You have {n} Beans of standing available to back this enterprise.": {
+  "You have {n} Bean of standing available to back this enterprise.|You have {n} Beans of standing available to back this enterprise.": {
     "one": "Mayroon kang {n} munggo ng katayuan na magagamit upang suportahan ang negosyong ito.",
     "other": "Mayroon kang {n} munggo ng katayuan na magagamit upang suportahan ang negosyong ito."
   },
@@ -3398,7 +3386,7 @@
   "Leader role has been transferred.": "Nailipat na ang tungkulin bilang pinuno.",
   "Lead keeper role has been transferred.": "Nailipat na ang tungkulin bilang punong tagapangalaga.",
   "Succession Proposed 🌱": "Ipinanukala ang Paghalili 🌱",
-  "Proposal submitted ({count} of {n} votes recorded).|Proposal submitted ({count} of {n} votes recorded).": {
+  "Proposal submitted ({count} of {n} vote recorded).|Proposal submitted ({count} of {n} votes recorded).": {
     "one": "Naisumite ang panukala ({count} sa {n} boto ang naitala).",
     "other": "Naisumite ang panukala ({count} sa {n} boto ang naitala)."
   },
@@ -3564,7 +3552,7 @@
   "Net change": "Netong pagbabago",
   "Loading ledger records…": "Iniloload ang mga tala sa ledger…",
   "No transactions recorded for this period.": "Walang naitalang transaksyon para sa panahong ito.",
-  "{flow}, {amount}, {what}, with {with}, {when}. Running balance {n} beans.|{flow}, {amount}, {what}, with {with}, {when}. Running balance {n} beans.": {
+  "{flow}, {amount}, {what}, with {with}, {when}. Running balance {n} bean.|{flow}, {amount}, {what}, with {with}, {when}. Running balance {n} beans.": {
     "one": "{flow}, {amount}, {what}, kasama si {with}, {when}. Tumatakbong balanse {n} munggo.",
     "other": "{flow}, {amount}, {what}, kasama si {with}, {when}. Tumatakbong balanse {n} munggo."
   },
@@ -3676,7 +3664,7 @@
   "Nobody on the roll can be chosen for this.": "Walang sinuman sa listahan ang maaaring piliin para dito.",
   "How many Beans?": "Ilang munggo?",
   "Amount in Beans": "Halaga sa munggo",
-  "It holds {n} Beans now.|It holds {n} Beans now.": {
+  "It holds {n} Bean now.|It holds {n} Beans now.": {
     "one": "May hawak itong {n} munggo ngayon.",
     "other": "May hawak itong {n} munggo ngayon."
   },
@@ -3814,11 +3802,11 @@
   "This enterprise is winding down. Listings are inactive and cannot be bought. Any keeper can stop this during the 7-day grace period.": "Nasa 7-araw na palugit ang negosyong ito bago ang permanenteng pagsasara. Maaaring kanselahin ng sinumang tagapangalaga ang pagsasara anumang oras.",
   "The 7-day grace period has elapsed. Ready to be finalised.": "Lumipas na ang 7-araw na palugit. Handa nang tapusin.",
   "Paused for the season": "Naka-pause para sa panahon",
-  "Paused for the season. Credit held at {n} beans until {date}.|Paused for the season. Credit held at {n} beans until {date}.": {
+  "Paused for the season. Credit held at {n} bean until {date}.|Paused for the season. Credit held at {n} beans until {date}.": {
     "one": "Naka-pause para sa panahon. Hinahawakan ang credit sa {n} munggo hanggang {date}.",
     "other": "Naka-pause para sa panahon. Hinahawakan ang credit sa {n} munggo hanggang {date}."
   },
-  "Paused for the season. Credit held at {n} beans.|Paused for the season. Credit held at {n} beans.": {
+  "Paused for the season. Credit held at {n} bean.|Paused for the season. Credit held at {n} beans.": {
     "one": "Naka-pause para sa panahon. Hinahawakan ang credit sa {n} munggo.",
     "other": "Naka-pause para sa panahon. Hinahawakan ang credit sa {n} munggo."
   },
@@ -3835,11 +3823,11 @@
   "Cannot wind up an enterprise in deficit ({amount} 🫘). Debt must be resolved or written off first.": "Hindi maisasara ang isang negosyong may kakulangan ({amount} 🫘). Dapat munang ayusin o burahin ang utang.",
   "Cancelling wind-up restores {name} to active status immediately. Collaborators remain appointed and listings can resume.": "Agad na ibinabalik ng pagkansela ng pagsasara ang {name} sa aktibong katayuan. Nananatiling nakatalaga ang mga katuwang at maaaring magpatuloy ang mga listing.",
   "Cancelling wind-up restores {name} to active status immediately. Keepers remain appointed and listings can resume.": "Agad na ibinabalik ng pagkansela ng pagsasara ang {name} sa aktibong katayuan. Nananatiling nakatalaga ang mga tagapangalaga at maaaring magpatuloy ang mga listing.",
-  "The 7-day grace period has elapsed. Finalising sweeps {n} beans to the Commons, releases all collaborators, and closes {name} for good.|The 7-day grace period has elapsed. Finalising sweeps {n} beans to the Commons, releases all collaborators, and closes {name} for good.": {
+  "The 7-day grace period has elapsed. Finalising sweeps {n} bean to the Commons, releases all collaborators, and closes {name} for good.|The 7-day grace period has elapsed. Finalising sweeps {n} beans to the Commons, releases all collaborators, and closes {name} for good.": {
     "one": "Lumipas na ang 7-araw na palugit. Ang pagtatapos ay naglilipat ng {n} munggo sa Komun, nagpapalaya sa lahat ng katuwang, at nagsasara nang tuluyan sa {name}.",
     "other": "Lumipas na ang 7-araw na palugit. Ang pagtatapos ay naglilipat ng {n} munggo sa Komun, nagpapalaya sa lahat ng katuwang, at nagsasara nang tuluyan sa {name}."
   },
-  "The 7-day grace period has elapsed. Finalising sweeps {n} beans to the Commons, releases all keepers, and closes {name} for good.|The 7-day grace period has elapsed. Finalising sweeps {n} beans to the Commons, releases all keepers, and closes {name} for good.": {
+  "The 7-day grace period has elapsed. Finalising sweeps {n} bean to the Commons, releases all keepers, and closes {name} for good.|The 7-day grace period has elapsed. Finalising sweeps {n} beans to the Commons, releases all keepers, and closes {name} for good.": {
     "one": "Lumipas na ang 7-araw na palugit. Ang pagtatapos ay naglilipat ng {n} munggo sa Komun, nagpapalaya sa lahat ng tagapangalaga, at nagsasara nang tuluyan sa {name}.",
     "other": "Lumipas na ang 7-araw na palugit. Ang pagtatapos ay naglilipat ng {n} munggo sa Komun, nagpapalaya sa lahat ng tagapangalaga, at nagsasara nang tuluyan sa {name}."
   },
@@ -3920,11 +3908,11 @@
   "A member": "Isang miyembro",
   "Removing {name} as a collaborator": "Inaalis si {name} bilang katuwang",
   "Removing {name} as a keeper": "Inaalis si {name} bilang tagapangalaga",
-  "Adding {name} as a collaborator, backing {n} beans|Adding {name} as a collaborator, backing {n} beans": {
+  "Adding {name} as a collaborator, backing {n} bean|Adding {name} as a collaborator, backing {n} beans": {
     "one": "Idinaragdag si {name} bilang katuwang, sumusuporta ng {n} munggo",
     "other": "Idinaragdag si {name} bilang katuwang, sumusuporta ng {n} munggo"
   },
-  "Adding {name} as a keeper, backing {n} beans|Adding {name} as a keeper, backing {n} beans": {
+  "Adding {name} as a keeper, backing {n} bean|Adding {name} as a keeper, backing {n} beans": {
     "one": "Idinaragdag si {name} bilang tagapangalaga, sumusuporta ng {n} munggo",
     "other": "Idinaragdag si {name} bilang tagapangalaga, sumusuporta ng {n} munggo"
   },
@@ -3950,11 +3938,11 @@
   "The lead keeper approved you. You become a keeper when the other keepers' 3-day objection window ends ({time}).": "Inaprubahan ka ng punong tagapangalaga. Magiging tagapangalaga ka kapag natapos ang 3-araw na palugit ng pagtutol ng iba pang mga tagapangalaga ({time}).",
   "Their standing covers this pledge.": "Sinasaklaw ng kanilang katayuan ang pangakong ito.",
   "Their standing doesn't cover this pledge right now, so it can't be approved yet.": "Hindi sinasaklaw ng kanilang katayuan ang pangakong ito sa ngayon, kaya hindi pa ito maaaring aprubahan.",
-  "{yes} yes, {no} no. Needs {need} yes of {n} collaborators.|{yes} yes, {no} no. Needs {need} yes of {n} collaborators.": {
+  "{yes} yes, {no} no. Needs {need} yes of {n} collaborator.|{yes} yes, {no} no. Needs {need} yes of {n} collaborators.": {
     "one": "{yes} oo, {no} hindi. Kailangan ng {need} oo sa {n} katuwang.",
     "other": "{yes} oo, {no} hindi. Kailangan ng {need} oo sa {n} katuwang."
   },
-  "{yes} yes, {no} no. Needs {need} yes of {n} keepers.|{yes} yes, {no} no. Needs {need} yes of {n} keepers.": {
+  "{yes} yes, {no} no. Needs {need} yes of {n} keeper.|{yes} yes, {no} no. Needs {need} yes of {n} keepers.": {
     "one": "{yes} oo, {no} hindi. Kailangan ng {need} oo sa {n} tagapangalaga.",
     "other": "{yes} oo, {no} hindi. Kailangan ng {need} oo sa {n} tagapangalaga."
   },
@@ -3970,11 +3958,11 @@
   "The candidate is no longer an active keeper.": "Hindi na aktibong tagapangalaga ang kandidato.",
   "NEW LEADER CHOSEN AUTOMATICALLY": "AWTOMATIKONG NAPILI ANG BAGONG PINUNO",
   "NEW LEAD CHOSEN AUTOMATICALLY": "AWTOMATIKONG NAPILI ANG BAGONG PUNONG TAGAPANGALAGA",
-  "LEADER INACTIVE ({n} DAYS)|LEADER INACTIVE ({n} DAYS)": {
+  "LEADER INACTIVE ({n} DAY)|LEADER INACTIVE ({n} DAYS)": {
     "one": "HINDI AKTIBO ANG PINUNO ({n} ARAW)",
     "other": "HINDI AKTIBO ANG PINUNO ({n} ARAW)"
   },
-  "LEAD KEEPER INACTIVE ({n} DAYS)|LEAD KEEPER INACTIVE ({n} DAYS)": {
+  "LEAD KEEPER INACTIVE ({n} DAY)|LEAD KEEPER INACTIVE ({n} DAYS)": {
     "one": "HINDI AKTIBO ANG PUNONG TAGAPANGALAGA ({n} ARAW)",
     "other": "HINDI AKTIBO ANG PUNONG TAGAPANGALAGA ({n} ARAW)"
   },
@@ -4015,7 +4003,7 @@
   "This community already has an owner": "May may-ari na ang komunidad na ito",
   "Only a server with no owner yet can be claimed. Ask its owner to make you one.": "Server lamang na wala pang may-ari ang maaaring i-claim. Hilingin sa may-ari nito na gawin kang isa.",
   "This server has no claim code. Restart it to make one.": "Walang claim code ang server na ito. I-restart ito para gumawa ng isa.",
-  "The server is busy. Try again in {n} seconds.|The server is busy. Try again in {n} seconds.": {
+  "The server is busy. Try again in {n} second.|The server is busy. Try again in {n} seconds.": {
     "one": "Abala ang server. Subukang muli sa loob ng {n} segundo.",
     "other": "Abala ang server. Subukang muli sa loob ng {n} segundo."
   },
@@ -4538,7 +4526,7 @@
   "From {address}": "Mula sa {address}",
   "On the computer, type {code}": "Sa computer, i-type ang {code}",
   "Done ({time})": "Tapos na ({time})",
-  "Too many tries from this network. Wait {n} seconds and try again.|Too many tries from this network. Wait {n} seconds and try again.": {
+  "Too many tries from this network. Wait {n} second and try again.|Too many tries from this network. Wait {n} seconds and try again.": {
     "one": "Napakaraming pagsubok mula sa network na ito. Maghintay nang {n} segundo at subukang muli.",
     "other": "Napakaraming pagsubok mula sa network na ito. Maghintay nang {n} segundo at subukang muli."
   },
@@ -5022,8 +5010,6 @@
   "Hey there! Take the 60-second working style quiz on your profile so we can see how we work best together! ⚡": "Kumusta! Sagutan ang 60-segundong quiz sa estilo ng pagtatrabaho sa iyong profile para makita natin kung paano tayo pinakamahusay na magtutulungan! ⚡",
   "💬 Nudge {name} in Chat": "💬 Paalalahanan si {name} sa Chat",
   "💬 Nudge Member in Chat": "💬 Paalalahanan ang Miyembro sa Chat",
-  "Trades": "Mga Palitan",
-  "Partners": "Mga Katuwang",
   "Completion": "Pagkumpleto",
   "👥 {n} connection in common|👥 {n} connections in common": {
     "one": "👥 {n} karaniwang koneksyon",
@@ -5102,7 +5088,7 @@
   "Show {place} on a map": "Ipakita ang {place} sa mapa",
   "Show on map": "Ipakita sa mapa",
   "NOTE FOR PEOPLE WHO ARE GOING": "TALA PARA SA MGA PUPUNTA",
-  "Who's going, {n} replies|Who's going, {n} replies": {
+  "Who's going, {n} reply|Who's going, {n} replies": {
     "one": "Sino ang pupunta, {n} tugon",
     "other": "Sino ang pupunta, {n} tugon"
   },
@@ -5119,7 +5105,7 @@
   "2 hours": "2 oras",
   "1 hour": "1 oras",
   "30 minutes": "30 minuto",
-  "{n} minutes|{n} minutes": {
+  "{n} minute|{n} minutes": {
     "one": "{n} minuto",
     "other": "{n} minuto"
   },
@@ -5278,7 +5264,7 @@
   "Offer →": "Alok →",
   "Report price estimate for {name}": "Iulat ang tantiyang presyo para sa {name}",
   "💡 Community Pricing Guide": "💡 Gabay sa Presyo ng Komunidad",
-  "{n} items & services benchmarked|{n} items & services benchmarked": {
+  "{n} item or service benchmarked|{n} items & services benchmarked": {
     "one": "{n} aytem at serbisyo ang na-benchmark",
     "other": "{n} na aytem at serbisyo ang na-benchmark"
   },
@@ -5352,7 +5338,7 @@
   },
   "Near {name}": "Malapit sa {name}",
   "Near the place you typed": "Malapit sa lugar na iyong itina-type",
-  "{amount} Beans|{amount} Beans": {
+  "{amount} Bean|{amount} Beans": {
     "one": "{amount} Munggo",
     "other": "{amount} Munggo"
   },
@@ -5558,11 +5544,11 @@
   },
   "{name}, already invited": "{name}, naimbita na",
   "A way back in if you lose this phone. It's linked to this same account.": "Isang paraan pabalik kung mawala mo ang teleponong ito. Naka-link ito sa parehong account na ito.",
-  "Adding {name} as a collaborator, with {n} beans of named backing|Adding {name} as a collaborator, with {n} beans of named backing": {
+  "Adding {name} as a collaborator, with {n} bean of named backing|Adding {name} as a collaborator, with {n} beans of named backing": {
     "one": "Idinaragdag si {name} bilang katuwang, na may {n} munggo ng nakapangalang suporta",
     "other": "Idinaragdag si {name} bilang katuwang, na may {n} munggo ng nakapangalang suporta"
   },
-  "Adding {name} as a keeper, with {n} beans of named backing|Adding {name} as a keeper, with {n} beans of named backing": {
+  "Adding {name} as a keeper, with {n} bean of named backing|Adding {name} as a keeper, with {n} beans of named backing": {
     "one": "Idinaragdag si {name} bilang tagapangalaga, na may {n} munggo ng nakapangalang suporta",
     "other": "Idinaragdag si {name} bilang tagapangalaga, na may {n} munggo ng nakapangalang suporta"
   },
@@ -5840,7 +5826,7 @@
   "\"{title}\" stayed behind: {reason}": "Naiwan ang \"{title}\": {reason}",
   "{name} takes a Need once you have listed an Offer there. List one, and you will be asked again.": "Tumatanggap ang {name} ng Kahilingan kapag nakapaglista ka na roon ng Alok. Maglista ng isa, at tatanungin ka ulit.",
   "Poll": "Poll",
-  "Only confirmed members, past {pct}% of their floor or in debit with no sale for {n} days. Their trades are never shown.|Only confirmed members, past {pct}% of their floor or in debit with no sale for {n} days. Their trades are never shown.": {
+  "Only confirmed members, past {pct}% of their floor or in debit with no sale for {n} day. Their trades are never shown.|Only confirmed members, past {pct}% of their floor or in debit with no sale for {n} days. Their trades are never shown.": {
     "one": "Mga kumpirmadong miyembro lamang, lampas sa {pct}% ng kanilang floor o may utang na walang benta nang {n} araw. Hindi kailanman ipinapakita ang kanilang mga kalakalan.",
     "other": "Mga kumpirmadong miyembro lamang, lampas sa {pct}% ng kanilang floor o may utang na walang benta nang {n} araw. Hindi kailanman ipinapakita ang kanilang mga kalakalan."
   },
@@ -6854,19 +6840,19 @@
     "one": "Matatapos sa loob ng {n} araw ang credit line na itinabi para sa pag-pause",
     "other": "Matatapos sa loob ng {n} araw ang credit line na itinabi para sa pag-pause"
   },
-  "Pausing for the season holds your credit line at {n} beans until {date} and pauses active listings so members cannot buy. Any collaborator can resume at any time.|Pausing for the season holds your credit line at {n} beans until {date} and pauses active listings so members cannot buy. Any collaborator can resume at any time.": {
+  "Pausing for the season holds your credit line at {n} bean until {date} and pauses active listings so members cannot buy. Any collaborator can resume at any time.|Pausing for the season holds your credit line at {n} beans until {date} and pauses active listings so members cannot buy. Any collaborator can resume at any time.": {
     "one": "Ang pag-pause para sa panahon ay nagpapanatili sa iyong credit line sa {n} munggo hanggang {date} at nagpo-pause sa mga aktibong listing upang hindi makabili ang mga miyembro. Maaaring magpatuloy ang sinumang katuwang anumang oras.",
     "other": "Ang pag-pause para sa panahon ay nagpapanatili sa iyong credit line sa {n} munggo hanggang {date} at nagpo-pause sa mga aktibong listing upang hindi makabili ang mga miyembro. Maaaring magpatuloy ang sinumang katuwang anumang oras."
   },
-  "Pausing for the season holds your credit line at {n} beans for up to 90 days and pauses active listings so members cannot buy. Any collaborator can resume at any time.|Pausing for the season holds your credit line at {n} beans for up to 90 days and pauses active listings so members cannot buy. Any collaborator can resume at any time.": {
+  "Pausing for the season holds your credit line at {n} bean for up to 90 days and pauses active listings so members cannot buy. Any collaborator can resume at any time.|Pausing for the season holds your credit line at {n} beans for up to 90 days and pauses active listings so members cannot buy. Any collaborator can resume at any time.": {
     "one": "Ang pag-pause para sa panahon ay nagpapanatili sa iyong credit line sa {n} munggo nang hanggang 90 araw at nagpo-pause sa mga aktibong listing upang hindi makabili ang mga miyembro. Maaaring magpatuloy ang sinumang katuwang anumang oras.",
     "other": "Ang pag-pause para sa panahon ay nagpapanatili sa iyong credit line sa {n} munggo nang hanggang 90 araw at nagpo-pause sa mga aktibong listing upang hindi makabili ang mga miyembro. Maaaring magpatuloy ang sinumang katuwang anumang oras."
   },
-  "Pausing for the season holds your credit line at {n} beans until {date} and pauses active listings so members cannot buy. Any keeper can resume at any time.|Pausing for the season holds your credit line at {n} beans until {date} and pauses active listings so members cannot buy. Any keeper can resume at any time.": {
+  "Pausing for the season holds your credit line at {n} bean until {date} and pauses active listings so members cannot buy. Any keeper can resume at any time.|Pausing for the season holds your credit line at {n} beans until {date} and pauses active listings so members cannot buy. Any keeper can resume at any time.": {
     "one": "Ang pag-pause para sa panahon ay nagpapanatili sa iyong credit line sa {n} munggo hanggang {date} at nagpo-pause sa mga aktibong listing upang hindi makabili ang mga miyembro. Maaaring magpatuloy ang sinumang tagapangalaga anumang oras.",
     "other": "Ang pag-pause para sa panahon ay nagpapanatili sa iyong credit line sa {n} munggo hanggang {date} at nagpo-pause sa mga aktibong listing upang hindi makabili ang mga miyembro. Maaaring magpatuloy ang sinumang tagapangalaga anumang oras."
   },
-  "Pausing for the season holds your credit line at {n} beans for up to 90 days and pauses active listings so members cannot buy. Any keeper can resume at any time.|Pausing for the season holds your credit line at {n} beans for up to 90 days and pauses active listings so members cannot buy. Any keeper can resume at any time.": {
+  "Pausing for the season holds your credit line at {n} bean for up to 90 days and pauses active listings so members cannot buy. Any keeper can resume at any time.|Pausing for the season holds your credit line at {n} beans for up to 90 days and pauses active listings so members cannot buy. Any keeper can resume at any time.": {
     "one": "Ang pag-pause para sa panahon ay nagpapanatili sa iyong credit line sa {n} munggo nang hanggang 90 araw at nagpo-pause sa mga aktibong listing upang hindi makabili ang mga miyembro. Maaaring magpatuloy ang sinumang tagapangalaga anumang oras.",
     "other": "Ang pag-pause para sa panahon ay nagpapanatili sa iyong credit line sa {n} munggo nang hanggang 90 araw at nagpo-pause sa mga aktibong listing upang hindi makabili ang mga miyembro. Maaaring magpatuloy ang sinumang tagapangalaga anumang oras."
   },
@@ -7161,6 +7147,18 @@
   "Photo failed to load": "Bigo sa pag-load ng larawan",
   "Next ({n} of {count})": "Susunod ({n} ng {count})",
   "Posting here needs a photo you choose.": "Para makapag-post dito, kailangan mo ng larawang ikaw mismo ang pumili.",
+  "Friend|Friends": {
+    "one": "Mga kaibigan",
+    "other": "Mga kaibigan"
+  },
+  "Trade|Trades": {
+    "one": "Mga Palitan",
+    "other": "Mga Palitan"
+  },
+  "Partner|Partners": {
+    "one": "Mga Katuwang",
+    "other": "Mga Katuwang"
+  },
   "Delete this post": "Burahin ang post na ito",
   "Delete this post?": "Burahin ang post na ito?",
   "\"{title}\" will be permanently removed from The Pulse.": "Permanenteng aalisin ang \"{title}\" sa The Pulse.",

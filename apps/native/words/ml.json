@@ -843,7 +843,7 @@
   "/ Dy\u0004price per day": "/ദിവസം",
   "/ Wk\u0004price per week": "/ആഴ്ച",
   "/ Mo\u0004price per month": "/മാസം",
-  "({average}) • {n} Reviews|({average}) • {n} Reviews": {
+  "({average}) • {n} Review|({average}) • {n} Reviews": {
     "one": "({average}) • {n} അവലോകനം",
     "other": "({average}) • {n} അവലോകനങ്ങൾ"
   },
@@ -959,11 +959,11 @@
   "⏳ Pending Confirmation": "⏳ സ്ഥിരീകരണത്തിനായി കാത്തിരിക്കുന്നു",
   "🤝 Accept Offer": "🤝 ഓഫർ സ്വീകരിക്കുക",
   "✋ Fulfillment Requests ({n})": "✋ പൂർത്തിയാക്കൽ അഭ്യർത്ഥനകൾ ({n})",
-  "★ {average} ({n} reviews)|★ {average} ({n} reviews)": {
+  "★ {average} ({n} review)|★ {average} ({n} reviews)": {
     "one": "★ {average} ({n} അവലോകനം)",
     "other": "★ {average} ({n} അവലോകനങ്ങൾ)"
   },
-  "{n} hours estimated|{n} hours estimated": {
+  "{n} hour estimated|{n} hours estimated": {
     "one": "{n} മണിക്കൂർ പ്രതീക്ഷിക്കുന്നു",
     "other": "{n} മണിക്കൂർ പ്രതീക്ഷിക്കുന്നു"
   },
@@ -1032,7 +1032,7 @@
   "Recent Activity": "സമീപകാല പ്രവർത്തനങ്ങൾ",
   "Member": "അംഗം",
   "{actor} joined the community": "{actor} കമ്മ്യൂണിറ്റിയിൽ ചേർന്നു",
-  "{actor} traded with {target} for {n} Beans|{actor} traded with {target} for {n} Beans": {
+  "{actor} traded with {target} for {n} Bean|{actor} traded with {target} for {n} Beans": {
     "one": "{actor} {target}-മായി {n} പയറിന് ഇടപാട് നടത്തി",
     "other": "{actor} {target}-മായി {n} പയറിന് ഇടപാട് നടത്തി"
   },
@@ -1137,7 +1137,7 @@
     "other": "📊 ആകെ {n} വോട്ടുകൾ രേഖപ്പെടുത്തി"
   },
   "Hide voters list": "വോട്ടർമാരുടെ പട്ടിക മറയ്ക്കുക",
-  "View voters list, {n} votes|View voters list, {n} votes": {
+  "View voters list, {n} vote|View voters list, {n} votes": {
     "one": "വോട്ടർമാരുടെ പട്ടിക കാണുക, {n} വോട്ട്",
     "other": "വോട്ടർമാരുടെ പട്ടിക കാണുക, {n} വോട്ടുകൾ"
   },
@@ -1176,10 +1176,6 @@
   "Edit Your Review": "നിങ്ങളുടെ അവലോകനം എഡിറ്റ് ചെയ്യുക",
   "Deal Complete!": "ഇടപാട് പൂർത്തിയായി!",
   "How was your experience with {name}?": "{name}-മായുള്ള അനുഭവം എങ്ങനെ ഉണ്ടായിരുന്നു?",
-  "Rate {n} stars|Rate {n} stars": {
-    "one": "{n} സ്റ്റാർ റേറ്റ് ചെയ്യുക",
-    "other": "{n} സ്റ്റാർ റേറ്റ് ചെയ്യുക"
-  },
   "Review comment": "അവലോകന കമന്റ്",
   "Write a short review (optional)...": "ഒരു ചെറിയ അവലോകനം എഴുതുക (വേണമെങ്കിൽ)...",
   "Skip for now": "തൽക്കാലം ഒഴിവാക്കുക",
@@ -1332,7 +1328,7 @@
   "Remove {name} from your friends?": "{name}-നെ നിങ്ങളുടെ സുഹൃത്തുക്കളിൽ നിന്ന് ഒഴിവാക്കണോ?",
   "Search callsign or public key": "കോൾസൈൻ അല്ലെങ്കിൽ പബ്ലിക് കീ തിരയുക",
   "🔍 Search callsign or public key...": "🔍 കോൾസൈൻ അല്ലെങ്കിൽ പബ്ലിക് കീ തിരയുക...",
-  "{n} members on this node. Tap {add} to follow as a friend.|{n} members on this node. Tap {add} to follow as a friend.": {
+  "{n} member on this node. Tap {add} to follow as a friend.|{n} members on this node. Tap {add} to follow as a friend.": {
     "one": "ഈ നോഡിൽ {n} അംഗം ഉണ്ട്. സുഹൃത്തായി ചേർക്കാൻ {add} തട്ടുക.",
     "other": "ഈ നോഡിൽ {n} അംഗങ്ങളുണ്ട്. സുഹൃത്തായി ചേർക്കാൻ {add} തട്ടുക."
   },
@@ -1397,7 +1393,7 @@
   "Send Photo": "ഫോട്ടോ അയക്കുക",
   "Permission needed": "അനുമതി വേണം",
   "Camera access is required.": "ക്യാമറ ആക്സസ് ആവശ്യമാണ്.",
-  "Release {n} Beans to the provider? This action cannot be undone.|Release {n} Beans to the provider? This action cannot be undone.": {
+  "Release {n} Bean to the provider? This action cannot be undone.|Release {n} Beans to the provider? This action cannot be undone.": {
     "one": "നൽകുന്നയാൾക്ക് {n} പയർ നൽകണോ? ഈ നടപടി പിന്നീട് മാറ്റാനാകില്ല.",
     "other": "നൽകുന്നയാൾക്ക് {n} പയർ നൽകണോ? ഈ നടപടി പിന്നീട് മാറ്റാനാകില്ല."
   },
@@ -1407,7 +1403,7 @@
   "Could not release the Beans.": "പയർ നൽകാനായില്ല.",
   "Keep": "നിലനിർത്തുക",
   "Deal": "ഇടപാട്",
-  "Release {n} Beans to the provider? This action is final.|Release {n} Beans to the provider? This action is final.": {
+  "Release {n} Bean to the provider? This action is final.|Release {n} Beans to the provider? This action is final.": {
     "one": "നൽകുന്നയാൾക്ക് {n} പയർ നൽകണോ? ഈ നടപടി അവസാനത്തേതാണ്.",
     "other": "നൽകുന്നയാൾക്ക് {n} പയർ നൽകണോ? ഈ നടപടി അവസാനത്തേതാണ്."
   },
@@ -1433,13 +1429,9 @@
   "Leave a review for {title}": "{title} എന്നതിന് ഒരു അവലോകനം നൽകുക",
   "Leave a review for deal": "ഇടപാടിനായി ഒരു അവലോകനം നൽകുക",
   "⭐ Review": "⭐ അവലോകനം",
-  "{n} Beans / hr|{n} Beans / hr": {
+  "{n} Bean / hr|{n} Beans / hr": {
     "one": "{n} പയർ / മണിക്കൂർ",
     "other": "{n} പയർ / മണിക്കൂർ"
-  },
-  "{n} Beans|{n} Beans": {
-    "one": "{n} പയർ",
-    "other": "{n} പയർ"
   },
   "⚠️ Action needed: release the Beans": "⚠️ നടപടി ആവശ്യമാണ്: പയർ നൽകുക",
   "Only release the Beans once the provider has done what you agreed. This can't be undone.": "നൽകുന്നയാൾ നിങ്ങൾ സമ്മതിച്ചത് ചെയ്തതിനു ശേഷം മാത്രം പയർ നൽകുക. ഈ നടപടി പിന്നീട് മാറ്റാനാകില്ല.",
@@ -1537,11 +1529,11 @@
     "one": "{n} ക്ഷണം അയച്ചു. ആളുകൾ ചേരുന്നതിനനുസരിച്ച് നിങ്ങൾ അവരെ ഇവിടെ കാണും.",
     "other": "{n} ക്ഷണങ്ങൾ അയച്ചു. ആളുകൾ ചേരുന്നതിനനുസരിച്ച് നിങ്ങൾ അവരെ ഇവിടെ കാണും."
   },
-  "Securing the chat for {n} people|Securing the chat for {n} people": {
+  "Securing the chat for {n} person|Securing the chat for {n} people": {
     "one": "{n} വ്യക്തിക്കായി ചാറ്റ് സുരക്ഷിതമാക്കുന്നു",
     "other": "{n} ആളുകൾക്കായി ചാറ്റ് സുരക്ഷിതമാക്കുന്നു"
   },
-  "Securing the chat for {n} people… {done} of {n}|Securing the chat for {n} people… {done} of {n}": {
+  "Securing the chat for {n} person… {done} of {n}|Securing the chat for {n} people… {done} of {n}": {
     "one": "{n} വ്യക്തിക്കായി ചാറ്റ് സുരക്ഷിതമാക്കുന്നു… {n}-ൽ {done}",
     "other": "{n} ആളുകൾക്കായി ചാറ്റ് സുരക്ഷിതമാക്കുന്നു… {n}-ൽ {done}"
   },
@@ -1576,7 +1568,7 @@
   "Couldn't reach your community. Check your connection and try again.": "നിങ്ങളുടെ കമ്മ്യൂണിറ്റിയുമായി ബന്ധപ്പെടാൻ കഴിഞ്ഞില്ല. കണക്ഷൻ പരിശോധിച്ച് വീണ്ടും ശ്രമിക്കുക.",
   "Asked today": "ഇന്ന് ചോദിച്ചു",
   "Asked yesterday": "ഇന്നലെ ചോദിച്ചു",
-  "Asked {n} days ago|Asked {n} days ago": {
+  "Asked {n} day ago|Asked {n} days ago": {
     "one": "{n} ദിവസം മുമ്പ് ചോദിച്ചു",
     "other": "{n} ദിവസങ്ങൾക്ക് മുമ്പ് ചോദിച്ചു"
   },
@@ -1689,15 +1681,15 @@
   "This phone knew this name on another key, and the new key hasn't confirmed it was theirs.": "മറ്റൊരു കീയിലാണ് ഈ ഫോൺ ഈ പേര് തിരിച്ചറിഞ്ഞിരുന്നത്, പുതിയ കീ ഇത് അവരുടേതാണെന്ന് സ്ഥിരീകരിച്ചിട്ടില്ല.",
   "From your community's admins: {text}": "നിങ്ങളുടെ കമ്മ്യൂണിറ്റിയുടെ അഡ്മിൻമാരിൽ നിന്ന്: {text}",
   "Notice: {text}": "അറിയിപ്പ്: {text}",
-  "{n} Beans held in trust.|{n} Beans held in trust.": {
+  "{n} Bean held in trust.|{n} Beans held in trust.": {
     "one": "{n} പയർ ട്രസ്റ്റിൽ സൂക്ഷിച്ചിരിക്കുന്നു.",
     "other": "{n} പയർ ട്രസ്റ്റിൽ സൂക്ഷിച്ചിരിക്കുന്നു."
   },
-  "Payment of {n} Beans released to you.|Payment of {n} Beans released to you.": {
+  "Payment of {n} Bean released to you.|Payment of {n} Beans released to you.": {
     "one": "{n} പയർ പേയ്മെന്റ് നിങ്ങൾക്ക് നൽകി.",
     "other": "{n} പയർ പേയ്മെന്റ് നിങ്ങൾക്ക് നൽകി."
   },
-  "Payment of {n} Beans released to the provider.|Payment of {n} Beans released to the provider.": {
+  "Payment of {n} Bean released to the provider.|Payment of {n} Beans released to the provider.": {
     "one": "{n} പയർ പേയ്മെന്റ് സേവനദാതാവിന് നൽകി.",
     "other": "{n} പയർ പേയ്മെന്റ് സേവനദാതാവിന് നൽകി."
   },
@@ -2291,7 +2283,7 @@
   "2 hours before": "2 മണിക്കൂർ മുമ്പ്",
   "1 hour before": "1 മണിക്കൂർ മുമ്പ്",
   "30 minutes before": "30 മിനിറ്റ് മുമ്പ്",
-  "{n} minutes before|{n} minutes before": {
+  "{n} minute before|{n} minutes before": {
     "one": "{n} മിനിറ്റ് മുമ്പ്",
     "other": "{n} മിനിറ്റ് മുമ്പ്"
   },
@@ -2480,7 +2472,7 @@
   "Share a post to Pulse →": "പൾസിലേക്ക് ഒരു പോസ്റ്റ് പങ്കിടുക →",
   "Confirm authentication to link a sign-in to your account.": "നിങ്ങളുടെ അക്കൗണ്ടിലേക്ക് ഒരു സൈൻ-ഇൻ ലിങ്ക് ചെയ്യുന്നതിന് പ്രാമാണീകരണം സ്ഥിരീകരിക്കുക.",
   "Sign-in failed. Try again.": "സൈൻ-ഇൻ പരാജയപ്പെട്ടു. വീണ്ടും ശ്രമിക്കുക.",
-  "Please choose a name of at least {n} characters.|Please choose a name of at least {n} characters.": {
+  "Please choose a name of at least {n} character.|Please choose a name of at least {n} characters.": {
     "one": "ദയവായി കുറഞ്ഞത് {n} അക്ഷരമുള്ള ഒരു പേര് തിരഞ്ഞെടുക്കുക.",
     "other": "ദയവായി കുറഞ്ഞത് {n} അക്ഷരങ്ങളുള്ള ഒരു പേര് തിരഞ്ഞെടുക്കുക."
   },
@@ -2625,7 +2617,7 @@
     "one": "{n} വോട്ട്",
     "other": "{n} വോട്ടുകൾ"
   },
-  "{n} credits|{n} credits": {
+  "{n} credit|{n} credits": {
     "one": "{n} ക്രെഡിറ്റ്",
     "other": "{n} ക്രെഡിറ്റുകൾ"
   },
@@ -2674,10 +2666,6 @@
     "one": "{n} മണിക്കൂർ ബാക്കി",
     "other": "{n} മണിക്കൂർ ബാക്കി"
   },
-  "{n} days left|{n} days left": {
-    "one": "{n} ദിവസം ബാക്കി",
-    "other": "{n} ദിവസങ്ങൾ ബാക്കി"
-  },
   "Touches: {what}": "ബാധിക്കുന്നത്: {what}",
   "Not Logged In": "ലോഗിൻ ചെയ്തിട്ടില്ല",
   "You must be connected with an active account to vote.": "വോട്ട് ചെയ്യുന്നതിന് സജീവമായ ഒരു അക്കൗണ്ടുമായി ബന്ധിപ്പിക്കേണ്ടതുണ്ട്.",
@@ -2703,11 +2691,11 @@
   "ℹ️ You have an open decision. Wait for it to conclude before opening another.": "ℹ️ നിങ്ങൾക്ക് നിലവിൽ തുറന്ന ഒരു തീരുമാനമുണ്ട്. മറ്റൊന്ന് ആരംഭിക്കുന്നതിന് മുമ്പ് ഇത് പൂർത്തിയാകുന്നതുവരെ കാത്തിരിക്കുക.",
   "No open decisions right now": "നിലവിൽ തുറന്ന തീരുമാനങ്ങളൊന്നുമില്ല",
   "Community decisions appear here when members propose binding actions.": "അംഗങ്ങൾ നടപടികൾ നിർദ്ദേശിക്കുമ്പോൾ കമ്മ്യൂണിറ്റി തീരുമാനങ്ങൾ ഇവിടെ കാണാം.",
-  "Balances are private: only the members who can vote in this see {name}'s balance and any debt. The Commons pool holds {n} beans.|Balances are private: only the members who can vote in this see {name}'s balance and any debt. The Commons pool holds {n} beans.": {
+  "Balances are private: only the members who can vote in this see {name}'s balance and any debt. The Commons pool holds {n} bean.|Balances are private: only the members who can vote in this see {name}'s balance and any debt. The Commons pool holds {n} beans.": {
     "one": "ബാലൻസുകൾ സ്വകാര്യമാണ്: ഇതിൽ വോട്ട് ചെയ്യാൻ കഴിയുന്ന അംഗങ്ങൾക്ക് മാത്രമേ {name}-ന്റെ ബാലൻസും കടവും കാണാൻ കഴിയൂ. കോമൺസ് പൂളിൽ {n} പയർ ഉണ്ട്.",
     "other": "ബാലൻസുകൾ സ്വകാര്യമാണ്: ഇതിൽ വോട്ട് ചെയ്യാൻ കഴിയുന്ന അംഗങ്ങൾക്ക് മാത്രമേ {name}-ന്റെ ബാലൻസും കടവും കാണാൻ കഴിയൂ. കോമൺസ് പൂളിൽ {n} പയർ ഉണ്ട്."
   },
-  "{name}'s balance is −{n} beans. Removing them charges that {n} to the Commons pool, which currently holds {pool}.|{name}'s balance is −{n} beans. Removing them charges that {n} to the Commons pool, which currently holds {pool}.": {
+  "{name}'s balance is −{n} bean. Removing them charges that {n} to the Commons pool, which currently holds {pool}.|{name}'s balance is −{n} beans. Removing them charges that {n} to the Commons pool, which currently holds {pool}.": {
     "one": "{name}-ന്റെ ബാലൻസ് −{n} പയർ ആണ്. അവരെ നീക്കം ചെയ്യുന്നത് ആ {n} പയർ കോമൺസ് പൂളിൽ നിന്ന് ഈടാക്കും, അതിൽ ഇപ്പോൾ {pool} ഉണ്ട്.",
     "other": "{name}-ന്റെ ബാലൻസ് −{n} പയർ ആണ്. അവരെ നീക്കം ചെയ്യുന്നത് ആ {n} പയർ കോമൺസ് പൂളിൽ നിന്ന് ഈടാക്കും, അതിൽ ഇപ്പോൾ {pool} ഉണ്ട്."
   },
@@ -2724,7 +2712,7 @@
   "Tally: Yes {yes} ({pct}%) · No {no}": "ഫലം: അതെ {yes} ({pct}%) · അല്ല {no}",
   "Needs {pct}%": "{pct}% ആവശ്യമാണ്",
   "Support progress": "പിന്തുണ പുരോഗതി",
-  "Votes: {count} (Cost: {n} credits)|Votes: {count} (Cost: {n} credits)": {
+  "Votes: {count} (Cost: {n} credit)|Votes: {count} (Cost: {n} credits)": {
     "one": "വോട്ടുകൾ: {count} (ചെലവ്: {n} ക്രെഡിറ്റ്)",
     "other": "വോട്ടുകൾ: {count} (ചെലവ്: {n} ക്രെഡിറ്റുകൾ)"
   },
@@ -2786,15 +2774,15 @@
   "Option {n}": "ഓപ്ഷൻ {n}",
   "Remove Option {n}": "ഓപ്ഷൻ {n} നീക്കം ചെയ്യുക",
   "DURATION": "കാലാവധി",
-  "{n} Days duration, selected|{n} Days duration, selected": {
+  "{n} Day duration, selected|{n} Days duration, selected": {
     "one": "{n} ദിവസത്തെ കാലാവധി, തിരഞ്ഞെടുത്തു",
     "other": "{n} ദിവസത്തെ കാലാവധി, തിരഞ്ഞെടുത്തു"
   },
-  "{n} Days duration|{n} Days duration": {
+  "{n} Day duration|{n} Days duration": {
     "one": "{n} ദിവസത്തെ കാലാവധി",
     "other": "{n} ദിവസത്തെ കാലാവധി"
   },
-  "{n} Days|{n} Days": {
+  "{n} Day|{n} Days": {
     "one": "{n} ദിവസം",
     "other": "{n} ദിവസങ്ങൾ"
   },
@@ -3281,7 +3269,7 @@
   "Your credit line is frozen": "നിങ്ങളുടെ ക്രെഡിറ്റ് ലൈൻ മരവിപ്പിച്ചിരിക്കുന്നു",
   "Your community's admins have frozen your credit line, so for now you can't spend into debit. You can still sell and receive Beans, and spend what you hold above zero. To ask why, or to have it opened again, ask one of the admins.": "നിങ്ങളുടെ കമ്മ്യൂണിറ്റിയുടെ അഡ്മിൻമാർ നിങ്ങളുടെ ക്രെഡിറ്റ് ലൈൻ മരവിപ്പിച്ചിരിക്കുന്നു, അതിനാൽ ഇപ്പോൾ നിങ്ങൾക്ക് കടത്തിലേക്ക് ചെലവഴിക്കാൻ കഴിയില്ല. നിങ്ങൾക്ക് ഇപ്പോഴും പയർ വിൽക്കാനും സ്വീകരിക്കാനും കഴിയും, കൂടാതെ പൂജ്യത്തിന് മുകളിലുള്ളവ ചെലവഴിക്കാനും കഴിയും. കാരണമറിയാനോ വീണ്ടും തുറക്കാനോ അഡ്മിൻമാരിൽ ഒരാളോട് ചോദിക്കുക.",
   "Your community's admins have frozen the part of your credit line that comes from being a confirmed member; the rest works as before. To ask why, ask one of the admins.": "സ്ഥിരീകരിച്ച അംഗമായതിലൂടെ ലഭിക്കുന്ന നിങ്ങളുടെ ക്രെഡിറ്റ് ലൈനിന്റെ ഭാഗം നിങ്ങളുടെ കമ്മ്യൂണിറ്റിയുടെ അഡ്മിൻമാർ മരവിപ്പിച്ചിരിക്കുന്നു; ബാക്കിയുള്ളവ പഴയതുപോലെ പ്രവർത്തിക്കുന്നു. കാരണമറിയാൻ അഡ്മിൻമാരിൽ ഒരാളോട് ചോദിക്കുക.",
-  "You are {n} Beans in debit. Selling or receiving Beans brings you back up, and once you are above zero you can spend what you hold.|You are {n} Beans in debit. Selling or receiving Beans brings you back up, and once you are above zero you can spend what you hold.": {
+  "You are {n} Bean in debit. Selling or receiving Beans brings you back up, and once you are above zero you can spend what you hold.|You are {n} Beans in debit. Selling or receiving Beans brings you back up, and once you are above zero you can spend what you hold.": {
     "one": "നിങ്ങൾക്ക് {n} പയർ കടമുണ്ട്. പയർ വിൽക്കുകയോ സ്വീകരിക്കുകയോ ചെയ്യുന്നത് ബാലൻസ് വർദ്ധിപ്പിക്കും, പൂജ്യത്തിന് മുകളിലെത്തിയാൽ കൈവശമുള്ളത് ചെലവഴിക്കാം.",
     "other": "നിങ്ങൾക്ക് {n} പയർ കടമുണ്ട്. പയർ വിൽക്കുകയോ സ്വീകരിക്കുകയോ ചെയ്യുന്നത് ബാലൻസ് വർദ്ധിപ്പിക്കും, പൂജ്യത്തിന് മുകളിലെത്തിയാൽ കൈവശമുള്ളത് ചെലവഴിക്കാം."
   },
@@ -3364,11 +3352,11 @@
   "Invalid Backing": "അസാധുവായ പിന്തുണ",
   "Please enter 0 or a positive number of standing beans.": "ദയവായി 0 അല്ലെങ്കിൽ സ്റ്റാൻഡിംഗ് പയറിന്റെ ഒരു പോസിറ്റീവ് സംഖ്യ നൽകുക.",
   "Exceeds Available Standing": "ലഭ്യമായ സ്റ്റാൻഡിംഗിൽ കവിയുന്നു",
-  "You have {n} Beans of standing available to back this project.|You have {n} Beans of standing available to back this project.": {
+  "You have {n} Bean of standing available to back this project.|You have {n} Beans of standing available to back this project.": {
     "one": "ഈ പ്രോജക്റ്റിനെ പിന്തുണയ്ക്കാൻ നിങ്ങൾക്ക് {n} പയർ സ്റ്റാൻഡിംഗ് ലഭ്യമാണ്.",
     "other": "ഈ പ്രോജക്റ്റിനെ പിന്തുണയ്ക്കാൻ നിങ്ങൾക്ക് {n} പയർ സ്റ്റാൻഡിംഗ് ലഭ്യമാണ്."
   },
-  "You have {n} Beans of standing available to back this enterprise.|You have {n} Beans of standing available to back this enterprise.": {
+  "You have {n} Bean of standing available to back this enterprise.|You have {n} Beans of standing available to back this enterprise.": {
     "one": "ഈ സംരംഭത്തെ പിന്തുണയ്ക്കാൻ നിങ്ങൾക്ക് {n} പയർ സ്റ്റാൻഡിംഗ് ലഭ്യമാണ്.",
     "other": "ഈ സംരംഭത്തെ പിന്തുണയ്ക്കാൻ നിങ്ങൾക്ക് {n} പയർ സ്റ്റാൻഡിംഗ് ലഭ്യമാണ്."
   },
@@ -3397,7 +3385,7 @@
   "Leader role has been transferred.": "ലീഡർ സ്ഥാനം കൈമാറി.",
   "Lead keeper role has been transferred.": "പ്രധാന സൂക്ഷിപ്പുകാര സ്ഥാനം കൈമാറി.",
   "Succession Proposed 🌱": "പിൻഗാമിയെ നിർദ്ദേശിച്ചു 🌱",
-  "Proposal submitted ({count} of {n} votes recorded).|Proposal submitted ({count} of {n} votes recorded).": {
+  "Proposal submitted ({count} of {n} vote recorded).|Proposal submitted ({count} of {n} votes recorded).": {
     "one": "നിർദ്ദേശം സമർപ്പിച്ചു ({n}-ൽ {count} വോട്ട് രേഖപ്പെടുത്തി).",
     "other": "നിർദ്ദേശം സമർപ്പിച്ചു ({n}-ൽ {count} വോട്ടുകൾ രേഖപ്പെടുത്തി)."
   },
@@ -3563,7 +3551,7 @@
   "Net change": "ആകെ മാറ്റം",
   "Loading ledger records…": "ലെഡ്ജർ രേഖകൾ ലോഡ് ചെയ്യുന്നു…",
   "No transactions recorded for this period.": "ഈ കാലയളവിൽ ഇടപാടുകളൊന്നും രേഖപ്പെടുത്തിയിട്ടില്ല.",
-  "{flow}, {amount}, {what}, with {with}, {when}. Running balance {n} beans.|{flow}, {amount}, {what}, with {with}, {when}. Running balance {n} beans.": {
+  "{flow}, {amount}, {what}, with {with}, {when}. Running balance {n} bean.|{flow}, {amount}, {what}, with {with}, {when}. Running balance {n} beans.": {
     "one": "{flow}, {amount}, {what}, {with}-നൊപ്പം, {when}. നിലവിലെ ബാലൻസ് {n} പയർ.",
     "other": "{flow}, {amount}, {what}, {with}-നൊപ്പം, {when}. നിലവിലെ ബാലൻസ് {n} പയർ."
   },
@@ -3675,7 +3663,7 @@
   "Nobody on the roll can be chosen for this.": "ഇതിനായി പട്ടികയിലുള്ള ആരെയും തിരഞ്ഞെടുക്കാനാകില്ല.",
   "How many Beans?": "എത്ര പയർ?",
   "Amount in Beans": "പയറിലുള്ള തുക",
-  "It holds {n} Beans now.|It holds {n} Beans now.": {
+  "It holds {n} Bean now.|It holds {n} Beans now.": {
     "one": "ഇതിൽ ഇപ്പോൾ {n} പയർ ഉണ്ട്.",
     "other": "ഇതിൽ ഇപ്പോൾ {n} പയർ ഉണ്ട്."
   },
@@ -3813,11 +3801,11 @@
   "This enterprise is winding down. Listings are inactive and cannot be bought. Any keeper can stop this during the 7-day grace period.": "ഈ സംരംഭം നിർത്തലാക്കുകയാണ്. ലിസ്റ്റിംഗുകൾ നിഷ്ക്രിയമാണ്, വാങ്ങാൻ കഴിയില്ല. 7 ദിവസത്തെ ഗ്രേസ് പിരീഡിൽ ഏതൊരു സൂക്ഷിപ്പുകാരനും ഇത് നിർത്താനാകും.",
   "The 7-day grace period has elapsed. Ready to be finalised.": "7 ദിവസത്തെ ഗ്രേസ് പിരീഡ് കഴിഞ്ഞു. പൂർത്തിയാക്കാൻ തയ്യാറാണ്.",
   "Paused for the season": "സീസണിലേക്ക് താൽക്കാലികമായി നിർത്തി",
-  "Paused for the season. Credit held at {n} beans until {date}.|Paused for the season. Credit held at {n} beans until {date}.": {
+  "Paused for the season. Credit held at {n} bean until {date}.|Paused for the season. Credit held at {n} beans until {date}.": {
     "one": "സീസണിലേക്ക് താൽക്കാലികമായി നിർത്തി. {date} വരെ ക്രെഡിറ്റ് {n} പയറിൽ സൂക്ഷിച്ചിരിക്കുന്നു.",
     "other": "സീസണിലേക്ക് താൽക്കാലികമായി നിർത്തി. {date} വരെ ക്രെഡിറ്റ് {n} പയറിൽ സൂക്ഷിച്ചിരിക്കുന്നു."
   },
-  "Paused for the season. Credit held at {n} beans.|Paused for the season. Credit held at {n} beans.": {
+  "Paused for the season. Credit held at {n} bean.|Paused for the season. Credit held at {n} beans.": {
     "one": "സീസണിലേക്ക് താൽക്കാലികമായി നിർത്തി. ക്രെഡിറ്റ് {n} പയറിൽ സൂക്ഷിച്ചിരിക്കുന്നു.",
     "other": "സീസണിലേക്ക് താൽക്കാലികമായി നിർത്തി. ക്രെഡിറ്റ് {n} പയറിൽ സൂക്ഷിച്ചിരിക്കുന്നു."
   },
@@ -3834,11 +3822,11 @@
   "Cannot wind up an enterprise in deficit ({amount} 🫘). Debt must be resolved or written off first.": "കമ്മിയിലായ സംരംഭം ({amount} 🫘) നിർത്തലാക്കാൻ കഴിയില്ല. കടം ആദ്യം തീർപ്പാക്കുകയോ എഴുതിത്തള്ളുകയോ വേണം.",
   "Cancelling wind-up restores {name} to active status immediately. Collaborators remain appointed and listings can resume.": "നിർത്തലാക്കൽ റദ്ദാക്കുന്നത് {name}-നെ ഉടനടി സജീവ നിലയിലേക്ക് പുനഃസ്ഥാപിക്കുന്നു. സഹകാരികൾ സ്ഥാനത്ത് തുടരുകയും ലിസ്റ്റിംഗുകൾ പുനരാരംഭിക്കുകയും ചെയ്യാം.",
   "Cancelling wind-up restores {name} to active status immediately. Keepers remain appointed and listings can resume.": "നിർത്തലാക്കൽ റദ്ദാക്കുന്നത് {name}-നെ ഉടനടി സജീവ നിലയിലേക്ക് പുനഃസ്ഥാപിക്കുന്നു. സൂക്ഷിപ്പുകാർ സ്ഥാനത്ത് തുടരുകയും ലിസ്റ്റിംഗുകൾ പുനരാരംഭിക്കുകയും ചെയ്യാം.",
-  "The 7-day grace period has elapsed. Finalising sweeps {n} beans to the Commons, releases all collaborators, and closes {name} for good.|The 7-day grace period has elapsed. Finalising sweeps {n} beans to the Commons, releases all collaborators, and closes {name} for good.": {
+  "The 7-day grace period has elapsed. Finalising sweeps {n} bean to the Commons, releases all collaborators, and closes {name} for good.|The 7-day grace period has elapsed. Finalising sweeps {n} beans to the Commons, releases all collaborators, and closes {name} for good.": {
     "one": "7 ദിവസത്തെ ഗ്രേസ് പിരീഡ് കഴിഞ്ഞു. പൂർത്തിയാക്കുമ്പോൾ {n} പയർ കോമൺസിലേക്ക് മാറ്റുകയും, എല്ലാ സഹകാരികളെയും ഒഴിവാക്കുകയും, {name} എന്നെന്നേക്കുമായി അവസാനിപ്പിക്കുകയും ചെയ്യുന്നു.",
     "other": "7 ദിവസത്തെ ഗ്രേസ് പിരീഡ് കഴിഞ്ഞു. പൂർത്തിയാക്കുമ്പോൾ {n} പയർ കോമൺസിലേക്ക് മാറ്റുകയും, എല്ലാ സഹകാരികളെയും ഒഴിവാക്കുകയും, {name} എന്നെന്നേക്കുമായി അവസാനിപ്പിക്കുകയും ചെയ്യുന്നു."
   },
-  "The 7-day grace period has elapsed. Finalising sweeps {n} beans to the Commons, releases all keepers, and closes {name} for good.|The 7-day grace period has elapsed. Finalising sweeps {n} beans to the Commons, releases all keepers, and closes {name} for good.": {
+  "The 7-day grace period has elapsed. Finalising sweeps {n} bean to the Commons, releases all keepers, and closes {name} for good.|The 7-day grace period has elapsed. Finalising sweeps {n} beans to the Commons, releases all keepers, and closes {name} for good.": {
     "one": "7 ദിവസത്തെ ഗ്രേസ് പിരീഡ് കഴിഞ്ഞു. പൂർത്തിയാക്കുമ്പോൾ {n} പയർ കോമൺസിലേക്ക് മാറ്റുകയും, എല്ലാ സൂക്ഷിപ്പുകാരെയും ഒഴിവാക്കുകയും, {name} എന്നെന്നേക്കുമായി അവസാനിപ്പിക്കുകയും ചെയ്യുന്നു.",
     "other": "7 ദിവസത്തെ ഗ്രേസ് പിരീഡ് കഴിഞ്ഞു. പൂർത്തിയാക്കുമ്പോൾ {n} പയർ കോമൺസിലേക്ക് മാറ്റുകയും, എല്ലാ സൂക്ഷിപ്പുകാരെയും ഒഴിവാക്കുകയും, {name} എന്നെന്നേക്കുമായി അവസാനിപ്പിക്കുകയും ചെയ്യുന്നു."
   },
@@ -3919,11 +3907,11 @@
   "A member": "ഒരു അംഗം",
   "Removing {name} as a collaborator": "{name}-നെ സഹകാരി സ്ഥാനത്ത് നിന്ന് നീക്കം ചെയ്യുന്നു",
   "Removing {name} as a keeper": "{name}-നെ സൂക്ഷിപ്പുകാര സ്ഥാനത്ത് നിന്ന് നീക്കം ചെയ്യുന്നു",
-  "Adding {name} as a collaborator, backing {n} beans|Adding {name} as a collaborator, backing {n} beans": {
+  "Adding {name} as a collaborator, backing {n} bean|Adding {name} as a collaborator, backing {n} beans": {
     "one": "{n} പയർ പിന്തുണയോടെ {name}-നെ സഹകാരിയായി ചേർക്കുന്നു",
     "other": "{n} പയർ പിന്തുണയോടെ {name}-നെ സഹകാരിയായി ചേർക്കുന്നു"
   },
-  "Adding {name} as a keeper, backing {n} beans|Adding {name} as a keeper, backing {n} beans": {
+  "Adding {name} as a keeper, backing {n} bean|Adding {name} as a keeper, backing {n} beans": {
     "one": "{n} പയർ പിന്തുണയോടെ {name}-നെ സൂക്ഷിപ്പുകാരനായി ചേർക്കുന്നു",
     "other": "{n} പയർ പിന്തുണയോടെ {name}-നെ സൂക്ഷിപ്പുകാരനായി ചേർക്കുന്നു"
   },
@@ -3949,11 +3937,11 @@
   "The lead keeper approved you. You become a keeper when the other keepers' 3-day objection window ends ({time}).": "പ്രധാന സൂക്ഷിപ്പുകാരൻ നിങ്ങളെ അംഗീകരിച്ചു. മറ്റ് സൂക്ഷിപ്പുകാരുടെ 3 ദിവസത്തെ എതിർപ്പ് സമയം അവസാനിക്കുമ്പോൾ ({time}) നിങ്ങൾ ഒരു സൂക്ഷിപ്പുകാരനാകും.",
   "Their standing covers this pledge.": "അവരുടെ സ്റ്റാൻഡിംഗ് ഈ വാഗ്ദാനത്തിന് പര്യാപ്തമാണ്.",
   "Their standing doesn't cover this pledge right now, so it can't be approved yet.": "അവരുടെ സ്റ്റാൻഡിംഗ് ഇപ്പോൾ ഈ വാഗ്ദാനത്തിന് പര്യാപ്തമല്ല, അതിനാൽ ഇത് ഇതുവരെ അംഗീകരിക്കാനാവില്ല.",
-  "{yes} yes, {no} no. Needs {need} yes of {n} collaborators.|{yes} yes, {no} no. Needs {need} yes of {n} collaborators.": {
+  "{yes} yes, {no} no. Needs {need} yes of {n} collaborator.|{yes} yes, {no} no. Needs {need} yes of {n} collaborators.": {
     "one": "{yes} അനുകൂലം, {no} പ്രതികൂലം. {n} സഹകാരികളിൽ {need} പേരുടെ അനുകൂല വോട്ട് ആവശ്യമാണ്.",
     "other": "{yes} അനുകൂലം, {no} പ്രതികൂലം. {n} സഹകാരികളിൽ {need} പേരുടെ അനുകൂല വോട്ട് ആവശ്യമാണ്."
   },
-  "{yes} yes, {no} no. Needs {need} yes of {n} keepers.|{yes} yes, {no} no. Needs {need} yes of {n} keepers.": {
+  "{yes} yes, {no} no. Needs {need} yes of {n} keeper.|{yes} yes, {no} no. Needs {need} yes of {n} keepers.": {
     "one": "{yes} അനുകൂലം, {no} പ്രതികൂലം. {n} സൂക്ഷിപ്പുകാരിൽ {need} പേരുടെ അനുകൂല വോട്ട് ആവശ്യമാണ്.",
     "other": "{yes} അനുകൂലം, {no} പ്രതികൂലം. {n} സൂക്ഷിപ്പുകാരിൽ {need} പേരുടെ അനുകൂല വോട്ട് ആവശ്യമാണ്."
   },
@@ -3969,11 +3957,11 @@
   "The candidate is no longer an active keeper.": "സ്ഥാനാർത്ഥി ഇപ്പോൾ സജീവ സൂക്ഷിപ്പുകാരനല്ല.",
   "NEW LEADER CHOSEN AUTOMATICALLY": "പുതിയ ലീഡറെ സ്വയമേവ തിരഞ്ഞെടുത്തു",
   "NEW LEAD CHOSEN AUTOMATICALLY": "പുതിയ പ്രധാന സൂക്ഷിപ്പുകാരനെ സ്വയമേവ തിരഞ്ഞെടുത്തു",
-  "LEADER INACTIVE ({n} DAYS)|LEADER INACTIVE ({n} DAYS)": {
+  "LEADER INACTIVE ({n} DAY)|LEADER INACTIVE ({n} DAYS)": {
     "one": "ലീഡർ പ്രവർത്തനരഹിതമാണ് ({n} ദിവസം)",
     "other": "ലീഡർ പ്രവർത്തനരഹിതമാണ് ({n} ദിവസങ്ങൾ)"
   },
-  "LEAD KEEPER INACTIVE ({n} DAYS)|LEAD KEEPER INACTIVE ({n} DAYS)": {
+  "LEAD KEEPER INACTIVE ({n} DAY)|LEAD KEEPER INACTIVE ({n} DAYS)": {
     "one": "പ്രധാന സൂക്ഷിപ്പുകാരൻ പ്രവർത്തനരഹിതമാണ് ({n} ദിവസം)",
     "other": "പ്രധാന സൂക്ഷിപ്പുകാരൻ പ്രവർത്തനരഹിതമാണ് ({n} ദിവസങ്ങൾ)"
   },
@@ -4014,7 +4002,7 @@
   "This community already has an owner": "ഈ കമ്മ്യൂണിറ്റിക്ക് ഇതിനകം ഒരു ഉടമയുണ്ട്",
   "Only a server with no owner yet can be claimed. Ask its owner to make you one.": "ഇതുവരെ ഉടമയില്ലാത്ത ഒരു സെർവർ മാത്രമേ ക്ലെയിം ചെയ്യാൻ കഴിയൂ. നിങ്ങളെയും ഉടമയാക്കാൻ അതിന്റെ ഉടമയോട് ചോദിക്കുക.",
   "This server has no claim code. Restart it to make one.": "ഈ സെർവറിന് ക്ലെയിം കോഡ് ഇല്ല. ഒരെണ്ണം ഉണ്ടാക്കാൻ അത് റീസ്റ്റാർട്ട് ചെയ്യുക.",
-  "The server is busy. Try again in {n} seconds.|The server is busy. Try again in {n} seconds.": {
+  "The server is busy. Try again in {n} second.|The server is busy. Try again in {n} seconds.": {
     "one": "സെർവർ തിരക്കിലാണ്. {n} സെക്കൻഡിനുള്ളിൽ വീണ്ടും ശ്രമിക്കുക.",
     "other": "സെർവർ തിരക്കിലാണ്. {n} സെക്കൻഡിനുള്ളിൽ വീണ്ടും ശ്രമിക്കുക."
   },
@@ -4537,7 +4525,7 @@
   "From {address}": "{address}-ൽ നിന്ന്",
   "On the computer, type {code}": "കമ്പ്യൂട്ടറിൽ, {code} എന്ന് ടൈപ്പ് ചെയ്യുക",
   "Done ({time})": "പൂർത്തിയായി ({time})",
-  "Too many tries from this network. Wait {n} seconds and try again.|Too many tries from this network. Wait {n} seconds and try again.": {
+  "Too many tries from this network. Wait {n} second and try again.|Too many tries from this network. Wait {n} seconds and try again.": {
     "one": "ഈ നെറ്റ്‌വർക്കിൽ നിന്ന് വളരെയധികം ശ്രമങ്ങൾ നടന്നു. {n} സെക്കൻഡ് കാത്തിരുന്ന് വീണ്ടും ശ്രമിക്കുക.",
     "other": "ഈ നെറ്റ്‌വർക്കിൽ നിന്ന് വളരെയധികം ശ്രമങ്ങൾ നടന്നു. {n} സെക്കൻഡ് കാത്തിരുന്ന് വീണ്ടും ശ്രമിക്കുക."
   },
@@ -5021,8 +5009,6 @@
   "Hey there! Take the 60-second working style quiz on your profile so we can see how we work best together! ⚡": "ഹലോ! നമ്മൾ എങ്ങനെ മികച്ച രീതിയിൽ ഒരുമിച്ച് പ്രവർത്തിക്കാമെന്ന് മനസ്സിലാക്കാൻ പ്രൊഫൈലിലെ 60 സെക്കൻഡ് വർക്കിംഗ് സ്റ്റൈൽ ക്വിസ് ചെയ്യൂ! ⚡",
   "💬 Nudge {name} in Chat": "💬 ചാറ്റിൽ {name}-നെ ഓർമ്മിപ്പിക്കുക",
   "💬 Nudge Member in Chat": "💬 ചാറ്റിൽ അംഗത്തെ ഓർമ്മിപ്പിക്കുക",
-  "Trades": "വ്യാപാരങ്ങൾ",
-  "Partners": "പങ്കാളികൾ",
   "Completion": "പൂർത്തീകരണം",
   "👥 {n} connection in common|👥 {n} connections in common": {
     "one": "👥 പൊതുവായ {n} ബന്ധം",
@@ -5101,7 +5087,7 @@
   "Show {place} on a map": "{place} മാപ്പിൽ കാണിക്കുക",
   "Show on map": "മാപ്പിൽ കാണിക്കുക",
   "NOTE FOR PEOPLE WHO ARE GOING": "പങ്കെടുക്കുന്നവർക്കുള്ള കുറിപ്പ്",
-  "Who's going, {n} replies|Who's going, {n} replies": {
+  "Who's going, {n} reply|Who's going, {n} replies": {
     "one": "ആരൊക്കെ പങ്കെടുക്കുന്നു, {n} മറുപടി",
     "other": "ആരൊക്കെ പങ്കെടുക്കുന്നു, {n} മറുപടികൾ"
   },
@@ -5118,7 +5104,7 @@
   "2 hours": "2 മണിക്കൂർ",
   "1 hour": "1 മണിക്കൂർ",
   "30 minutes": "30 മിനിറ്റ്",
-  "{n} minutes|{n} minutes": {
+  "{n} minute|{n} minutes": {
     "one": "{n} മിനിറ്റ്",
     "other": "{n} മിനിറ്റ്"
   },
@@ -5277,7 +5263,7 @@
   "Offer →": "ഓഫർ →",
   "Report price estimate for {name}": "{name}-ന്റെ വില എസ്റ്റിമേറ്റ് റിപ്പോർട്ട് ചെയ്യുക",
   "💡 Community Pricing Guide": "💡 കമ്മ്യൂണിറ്റി വിലനിർണ്ണയ ഗൈഡ്",
-  "{n} items & services benchmarked|{n} items & services benchmarked": {
+  "{n} item or service benchmarked|{n} items & services benchmarked": {
     "one": "{n} ഇനങ്ങളും സേവനങ്ങളും വിലയിരുത്തി",
     "other": "{n} ഇനങ്ങളും സേവനങ്ങളും വിലയിരുത്തി"
   },
@@ -5351,7 +5337,7 @@
   },
   "Near {name}": "{name}-ന് സമീപം",
   "Near the place you typed": "നിങ്ങൾ ടൈപ്പ് ചെയ്ത സ്ഥലത്തിന് സമീപം",
-  "{amount} Beans|{amount} Beans": {
+  "{amount} Bean|{amount} Beans": {
     "one": "{amount} പയർ",
     "other": "{amount} പയർ"
   },
@@ -5557,11 +5543,11 @@
   },
   "{name}, already invited": "{name}, ഇതിനകം ക്ഷണിച്ചു",
   "A way back in if you lose this phone. It's linked to this same account.": "ഈ ഫോൺ നഷ്ടപ്പെട്ടാൽ തിരികെ പ്രവേശിക്കാനുള്ള ഒരു വഴി. ഇത് ഇതേ അക്കൗണ്ടിലേക്ക് ലിങ്ക് ചെയ്‌തിരിക്കുന്നു.",
-  "Adding {name} as a collaborator, with {n} beans of named backing|Adding {name} as a collaborator, with {n} beans of named backing": {
+  "Adding {name} as a collaborator, with {n} bean of named backing|Adding {name} as a collaborator, with {n} beans of named backing": {
     "one": "പേര് ചേർത്ത {n} പയർ പിന്തുണയോടെ {name}-നെ സഹകാരിയായി ചേർക്കുന്നു",
     "other": "പേര് ചേർത്ത {n} പയർ പിന്തുണയോടെ {name}-നെ സഹകാരിയായി ചേർക്കുന്നു"
   },
-  "Adding {name} as a keeper, with {n} beans of named backing|Adding {name} as a keeper, with {n} beans of named backing": {
+  "Adding {name} as a keeper, with {n} bean of named backing|Adding {name} as a keeper, with {n} beans of named backing": {
     "one": "പേര് ചേർത്ത {n} പയർ പിന്തുണയോടെ {name}-നെ സൂക്ഷിപ്പുകാരനായി ചേർക്കുന്നു",
     "other": "പേര് ചേർത്ത {n} പയർ പിന്തുണയോടെ {name}-നെ സൂക്ഷിപ്പുകാരനായി ചേർക്കുന്നു"
   },
@@ -5840,7 +5826,7 @@
   "\"{title}\" stayed behind: {reason}": "\"{title}\" പിന്നിൽ തുടർന്നു: {reason}",
   "{name} takes a Need once you have listed an Offer there. List one, and you will be asked again.": "{name} ഒരു ആവശ്യം സ്വീകരിക്കുന്നത് നിങ്ങൾ അവിടെ ഒരു ഓഫർ ലിസ്റ്റ് ചെയ്ത ശേഷമാണ്. ഒന്ന് ലിസ്റ്റ് ചെയ്യുക, നിങ്ങളോട് വീണ്ടും ചോദിക്കും.",
   "Poll": "പോൾ",
-  "Only confirmed members, past {pct}% of their floor or in debit with no sale for {n} days. Their trades are never shown.|Only confirmed members, past {pct}% of their floor or in debit with no sale for {n} days. Their trades are never shown.": {
+  "Only confirmed members, past {pct}% of their floor or in debit with no sale for {n} day. Their trades are never shown.|Only confirmed members, past {pct}% of their floor or in debit with no sale for {n} days. Their trades are never shown.": {
     "one": "സ്ഥിരീകരിച്ച അംഗങ്ങൾ മാത്രം: ഫ്ലോറിന്റെ {pct}% കഴിഞ്ഞവരോ {n} ദിവസം വിൽപ്പനയില്ലാതെ കടത്തിലുള്ളവരോ. അവരുടെ ഇടപാടുകൾ ഒരിക്കലും കാണിക്കില്ല.",
     "other": "സ്ഥിരീകരിച്ച അംഗങ്ങൾ മാത്രം: ഫ്ലോറിന്റെ {pct}% കഴിഞ്ഞവരോ {n} ദിവസം വിൽപ്പനയില്ലാതെ കടത്തിലുള്ളവരോ. അവരുടെ ഇടപാടുകൾ ഒരിക്കലും കാണിക്കില്ല."
   },
@@ -6854,19 +6840,19 @@
     "one": "താൽക്കാലികമായി നിർത്തിയപ്പോൾ പിടിച്ചുവച്ച ക്രെഡിറ്റ് ലൈൻ {n} ദിവസത്തിനുള്ളിൽ അവസാനിക്കും",
     "other": "താൽക്കാലികമായി നിർത്തിയപ്പോൾ പിടിച്ചുവച്ച ക്രെഡിറ്റ് ലൈൻ {n} ദിവസങ്ങൾക്കുള്ളിൽ അവസാനിക്കും"
   },
-  "Pausing for the season holds your credit line at {n} beans until {date} and pauses active listings so members cannot buy. Any collaborator can resume at any time.|Pausing for the season holds your credit line at {n} beans until {date} and pauses active listings so members cannot buy. Any collaborator can resume at any time.": {
+  "Pausing for the season holds your credit line at {n} bean until {date} and pauses active listings so members cannot buy. Any collaborator can resume at any time.|Pausing for the season holds your credit line at {n} beans until {date} and pauses active listings so members cannot buy. Any collaborator can resume at any time.": {
     "one": "സീസണിലേക്ക് നിർത്തുന്നത് നിങ്ങളുടെ ക്രെഡിറ്റ് ലൈൻ {date} വരെ {n} പയറിൽ നിലനിർത്തുകയും സജീവ ലിസ്റ്റിംഗുകൾ അംഗങ്ങൾക്ക് വാങ്ങാൻ കഴിയാത്തവിധം നിർത്തുകയും ചെയ്യുന്നു. ഏത് സഹകാരിക്കും എപ്പോൾ വേണമെങ്കിലും ഇത് പുനരാരംഭിക്കാം.",
     "other": "സീസണിലേക്ക് നിർത്തുന്നത് നിങ്ങളുടെ ക്രെഡിറ്റ് ലൈൻ {date} വരെ {n} പയറിൽ നിലനിർത്തുകയും സജീവ ലിസ്റ്റിംഗുകൾ അംഗങ്ങൾക്ക് വാങ്ങാൻ കഴിയാത്തവിധം നിർത്തുകയും ചെയ്യുന്നു. ഏത് സഹകാരിക്കും എപ്പോൾ വേണമെങ്കിലും ഇത് പുനരാരംഭിക്കാം."
   },
-  "Pausing for the season holds your credit line at {n} beans for up to 90 days and pauses active listings so members cannot buy. Any collaborator can resume at any time.|Pausing for the season holds your credit line at {n} beans for up to 90 days and pauses active listings so members cannot buy. Any collaborator can resume at any time.": {
+  "Pausing for the season holds your credit line at {n} bean for up to 90 days and pauses active listings so members cannot buy. Any collaborator can resume at any time.|Pausing for the season holds your credit line at {n} beans for up to 90 days and pauses active listings so members cannot buy. Any collaborator can resume at any time.": {
     "one": "സീസണിലേക്ക് നിർത്തുന്നത് നിങ്ങളുടെ ക്രെഡിറ്റ് ലൈൻ 90 ദിവസം വരെ {n} പയറിൽ നിലനിർത്തുകയും സജീവ ലിസ്റ്റിംഗുകൾ അംഗങ്ങൾക്ക് വാങ്ങാൻ കഴിയാത്തവിധം നിർത്തുകയും ചെയ്യുന്നു. ഏത് സഹകാരിക്കും എപ്പോൾ വേണമെങ്കിലും ഇത് പുനരാരംഭിക്കാം.",
     "other": "സീസണിലേക്ക് നിർത്തുന്നത് നിങ്ങളുടെ ക്രെഡിറ്റ് ലൈൻ 90 ദിവസം വരെ {n} പയറിൽ നിലനിർത്തുകയും സജീവ ലിസ്റ്റിംഗുകൾ അംഗങ്ങൾക്ക് വാങ്ങാൻ കഴിയാത്തവിധം നിർത്തുകയും ചെയ്യുന്നു. ഏത് സഹകാരിക്കും എപ്പോൾ വേണമെങ്കിലും ഇത് പുനരാരംഭിക്കാം."
   },
-  "Pausing for the season holds your credit line at {n} beans until {date} and pauses active listings so members cannot buy. Any keeper can resume at any time.|Pausing for the season holds your credit line at {n} beans until {date} and pauses active listings so members cannot buy. Any keeper can resume at any time.": {
+  "Pausing for the season holds your credit line at {n} bean until {date} and pauses active listings so members cannot buy. Any keeper can resume at any time.|Pausing for the season holds your credit line at {n} beans until {date} and pauses active listings so members cannot buy. Any keeper can resume at any time.": {
     "one": "സീസണിലേക്ക് നിർത്തുന്നത് നിങ്ങളുടെ ക്രെഡിറ്റ് ലൈൻ {date} വരെ {n} പയറിൽ നിലനിർത്തുകയും സജീവ ലിസ്റ്റിംഗുകൾ അംഗങ്ങൾക്ക് വാങ്ങാൻ കഴിയാത്തവിധം നിർത്തുകയും ചെയ്യുന്നു. ഏത് സൂക്ഷിപ്പുകാരനും എപ്പോൾ വേണമെങ്കിലും ഇത് പുനരാരംഭിക്കാം.",
     "other": "സീസണിലേക്ക് നിർത്തുന്നത് നിങ്ങളുടെ ക്രെഡിറ്റ് ലൈൻ {date} വരെ {n} പയറിൽ നിലനിർത്തുകയും സജീവ ലിസ്റ്റിംഗുകൾ അംഗങ്ങൾക്ക് വാങ്ങാൻ കഴിയാത്തവിധം നിർത്തുകയും ചെയ്യുന്നു. ഏത് സൂക്ഷിപ്പുകാരനും എപ്പോൾ വേണമെങ്കിലും ഇത് പുനരാരംഭിക്കാം."
   },
-  "Pausing for the season holds your credit line at {n} beans for up to 90 days and pauses active listings so members cannot buy. Any keeper can resume at any time.|Pausing for the season holds your credit line at {n} beans for up to 90 days and pauses active listings so members cannot buy. Any keeper can resume at any time.": {
+  "Pausing for the season holds your credit line at {n} bean for up to 90 days and pauses active listings so members cannot buy. Any keeper can resume at any time.|Pausing for the season holds your credit line at {n} beans for up to 90 days and pauses active listings so members cannot buy. Any keeper can resume at any time.": {
     "one": "സീസണിലേക്ക് നിർത്തുന്നത് നിങ്ങളുടെ ക്രെഡിറ്റ് ലൈൻ 90 ദിവസം വരെ {n} പയറിൽ നിലനിർത്തുകയും സജീവ ലിസ്റ്റിംഗുകൾ അംഗങ്ങൾക്ക് വാങ്ങാൻ കഴിയാത്തവിധം നിർത്തുകയും ചെയ്യുന്നു. ഏത് സൂക്ഷിപ്പുകാരനും എപ്പോൾ വേണമെങ്കിലും ഇത് പുനരാരംഭിക്കാം.",
     "other": "സീസണിലേക്ക് നിർത്തുന്നത് നിങ്ങളുടെ ക്രെഡിറ്റ് ലൈൻ 90 ദിവസം വരെ {n} പയറിൽ നിലനിർത്തുകയും സജീവ ലിസ്റ്റിംഗുകൾ അംഗങ്ങൾക്ക് വാങ്ങാൻ കഴിയാത്തവിധം നിർത്തുകയും ചെയ്യുന്നു. ഏത് സൂക്ഷിപ്പുകാരനും എപ്പോൾ വേണമെങ്കിലും ഇത് പുനരാരംഭിക്കാം."
   },
@@ -7161,6 +7147,18 @@
   "Photo failed to load": "ഫോട്ടോ ലോഡ് ചെയ്യുന്നതിൽ പരാജയപ്പെട്ടു",
   "Next ({n} of {count})": "അടുത്തത് ({count}-ൽ {n})",
   "Posting here needs a photo you choose.": "ഇവിടെ പോസ്റ്റ് ചെയ്യാൻ നിങ്ങൾ തിരഞ്ഞെടുത്ത ഒരു ഫോട്ടോ ആവശ്യമാണ്.",
+  "Friend|Friends": {
+    "one": "സുഹൃത്തുക്കൾ",
+    "other": "സുഹൃത്തുക്കൾ"
+  },
+  "Trade|Trades": {
+    "one": "വ്യാപാരങ്ങൾ",
+    "other": "വ്യാപാരങ്ങൾ"
+  },
+  "Partner|Partners": {
+    "one": "പങ്കാളികൾ",
+    "other": "പങ്കാളികൾ"
+  },
   "Delete this post": "ഈ പോസ്റ്റ് ഇല്ലാതാക്കുക",
   "Delete this post?": "ഈ പോസ്റ്റ് ഇല്ലാതാക്കണോ?",
   "\"{title}\" will be permanently removed from The Pulse.": "\"{title}\" ദ പൾസിൽ നിന്ന് ശാശ്വതമായി നീക്കം ചെയ്യപ്പെടും.",

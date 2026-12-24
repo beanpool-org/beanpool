@@ -211,8 +211,6 @@
     "other": "首页最多可容纳 {n} 张卡片。请先移除一张，然后再保存“{words}”。"
   },
   "BeanPool is neighbours helping neighbours. You offer what you can do or spare, and ask for what you need.": "BeanPool 是邻里互助的平台。你可以提供力所能及的帮助或闲置物品，也可以提出你的需求。",
-  "Tap + ADD POST to put up an Offer: bread, a lift, an hour of your time. Post an Offer before a Need, so everyone brings something.": "点击 + 发布信息 来发布“提供”：自制面包、顺风车、或一小时的时间。在发布需求之前先发布一项提供，让每个人都带来贡献。",
-  "Tap + ADD POST to put up something free or for swap. A Need is something you're looking for.": "点击 + 发布信息 来发布免费赠送或交换的物品。“需求”则是指你在寻找的东西。",
   "Beans count help given and received. Everyone starts at zero, and zero is a fine place to be: it means you've given as much as you've got.": "豆子用来记录给予和接受的帮助。每个人都从零开始，零是一个很好的起点：这意味着你的付出与收获恰好平衡。",
   "A rough guide: 40 Beans is about an hour of someone's time. You and the other person agree the real price.": "粗略参考：40颗豆子约等于一小时的个人时间。具体价格由你和对方协商决定。",
   "Your 12 words are the key to your account, and there is no password. Write them on paper and keep it safe: nobody can reset them for you.": "12个助记词是你账户的唯一钥匙，这里没有密码。请将它们抄写在纸上并妥善保管：没有人能帮你重置。",
@@ -289,7 +287,7 @@
   "Save this search to Home": "将此搜索保存到首页",
   "Save the search \"{q}\" to Home": "将搜索“{q}”保存到首页",
   "The 1 vote came from a new or 12-word account": "这 1 票来自新账户或 12 词账户",
-  "All {n} votes came from new or 12-word accounts|All {n} votes came from new or 12-word accounts": {
+  "The {n} vote came from a new or 12-word account|All {n} votes came from new or 12-word accounts": {
     "other": "全部 {n} 票均来自新账户或 12 词账户"
   },
   "{n} of {total} votes came from a new or 12-word account|{n} of {total} votes came from new or 12-word accounts": {
@@ -325,14 +323,14 @@
   "Problem": "问题",
   "This goes to the BeanPool project team, not to your community. Don't include personal details.": "这会发送给 BeanPool 项目团队，而不是你的社区。请勿包含个人信息。",
   "Thank you — your suggestion has reached the BeanPool project team.": "谢谢 — 你的建议已送达 BeanPool 项目团队。",
-  "Please write at least {n} characters.|Please write at least {n} characters.": {
+  "Please write at least {n} character.|Please write at least {n} characters.": {
     "other": "请至少输入 {n} 个字符。"
   },
-  "Please keep it under {n} characters ({count} now).|Please keep it under {n} characters ({count} now).": {
+  "Please keep it under {n} character ({count} now).|Please keep it under {n} characters ({count} now).": {
     "other": "请保持在 {n} 个字符以内（当前 {count} 个）。"
   },
   "Couldn't reach the BeanPool project just now. Your text is still here — please try again later.": "刚才无法连接到 BeanPool 项目。你输入的内容仍在这里 — 请稍后再试。",
-  "Please keep the community name under {n} characters.|Please keep the community name under {n} characters.": {
+  "Please keep the community name under {n} character.|Please keep the community name under {n} characters.": {
     "other": "请将社区名称保持在 {n} 个字符以内。"
   },
   "Too many suggestions from your connection recently. Please try again later — your text is still here.": "你所在的网络连接最近提交了过多建议。请稍后再试 — 你输入的内容仍在这里。",
@@ -345,23 +343,23 @@
   "Member\u0004group role": "成员",
   "Observer\u0004group role": "观察员",
   "Make one of the observers a member first, then hand the lead to them.": "先将其中一位观察员设为成员，然后再将首席召集人移交给他们。",
-  "{name} receives {n} Beans. The 1.5% trade fee ({fee} Beans) goes to the Commons.|{name} receives {n} Beans. The 1.5% trade fee ({fee} Beans) goes to the Commons.": {
+  "{name} receives {n} Bean. The 1.5% trade fee ({fee} Beans) goes to the Commons.|{name} receives {n} Beans. The 1.5% trade fee ({fee} Beans) goes to the Commons.": {
     "other": "{name} 收到 {n} 豆子。1.5% 的交易手续费（{fee} 豆子）将转入公共资金池。"
   },
   "Enter an amount in Beans, like 40 or 12.50.": "输入豆子数额，例如 40 或 12.50。",
   "The amount must be more than 0 Beans.": "数额必须大于 0 豆子。",
-  "The enterprise holds {n} Beans, so it can't pay more than that.|The enterprise holds {n} Beans, so it can't pay more than that.": {
+  "The enterprise holds {n} Bean, so it can't pay more than that.|The enterprise holds {n} Beans, so it can't pay more than that.": {
     "other": "该企业持有 {n} 豆子，因此支付金额不能超过该数额。"
   },
-  "Paying a keeper is a wage, and a wage comes only out of what the enterprise has earned above its costs (its earned surplus): {n} Beans now.|Paying a keeper is a wage, and a wage comes only out of what the enterprise has earned above its costs (its earned surplus): {n} Beans now.": {
+  "Paying a keeper is a wage, and a wage comes only out of what the enterprise has earned above its costs (its earned surplus): {n} Bean now.|Paying a keeper is a wage, and a wage comes only out of what the enterprise has earned above its costs (its earned surplus): {n} Beans now.": {
     "other": "向管理者付款属于发放报酬，而报酬只能来自企业超出成本的已赚取收益（已赚取盈余）：当前为 {n} 豆子。"
   },
   "Paying a keeper is a wage: only out of what the project has earned.": "向管理者付款属于发放报酬：只能来自该项目已赚取的收益。",
   "Paying a keeper is a wage: only out of what the enterprise has earned.": "向管理者付款属于发放报酬：只能来自该企业已赚取的收益。",
-  "Paying a keeper is a wage: only out of what the project has earned above its costs, {n} Beans now.|Paying a keeper is a wage: only out of what the project has earned above its costs, {n} Beans now.": {
+  "Paying a keeper is a wage: only out of what the project has earned above its costs, {n} Bean now.|Paying a keeper is a wage: only out of what the project has earned above its costs, {n} Beans now.": {
     "other": "向管理者付款属于发放报酬：只能来自该项目超出成本的已赚取收益，当前为 {n} 豆子。"
   },
-  "Paying a keeper is a wage: only out of what the enterprise has earned above its costs, {n} Beans now.|Paying a keeper is a wage: only out of what the enterprise has earned above its costs, {n} Beans now.": {
+  "Paying a keeper is a wage: only out of what the enterprise has earned above its costs, {n} Bean now.|Paying a keeper is a wage: only out of what the enterprise has earned above its costs, {n} Beans now.": {
     "other": "向管理者付款属于发放报酬：只能来自该企业超出成本的已赚取收益，当前为 {n} 豆子。"
   },
   "Pay Beans out": "支出豆子",
@@ -372,7 +370,7 @@
   "You're not in this group now. These are the votes you were part of.": "你现在已不在该小组中。这些是你曾参与的投票。",
   "someone in the group": "小组中的某人",
   "someone": "某人",
-  "Pay {n} Beans to {name}|Pay {n} Beans to {name}": {
+  "Pay {n} Bean to {name}|Pay {n} Beans to {name}": {
     "other": "向 {name} 支付 {n} 豆子"
   },
   "Remove {name} as a collaborator": "移除协作者 {name}",
@@ -855,9 +853,6 @@
   "The line of {pct}% applies from {date}.": "{pct}% 的界线自 {date} 起适用。",
   "The line of {days} applies from {date}.": "{days} 的界线自 {date} 起适用。",
   "The rule starts on {date}. Until then, only members confirmed since the notice began are listed.": "此规则于 {date} 开始。在此之前，只列出通知开始后确认的成员。",
-  "{n} days|{n} days": {
-    "other": "{n} 天"
-  },
   "Calendar": "日历",
   "Nothing on {date}": "{date}无活动",
   "Nothing on in {month}.": "{month}无活动。",
@@ -1868,20 +1863,17 @@
   "{from} to {to} weeks": "{from} 至 {to} 周",
   "{from} · {door}": "{from} · {door}",
   "{from} – {to}": "{from} – {to}",
-  "{n} Beans a day|{n} Beans a day": {
+  "{n} Bean a day|{n} Beans a day": {
     "other": "每天 {n} 颗豆子"
   },
-  "{n} Beans a month|{n} Beans a month": {
+  "{n} Bean a month|{n} Beans a month": {
     "other": "每月 {n} 颗豆子"
   },
-  "{n} Beans a week|{n} Beans a week": {
+  "{n} Bean a week|{n} Beans a week": {
     "other": "每周 {n} 颗豆子"
   },
-  "{n} Beans an hour|{n} Beans an hour": {
+  "{n} Bean an hour|{n} Beans an hour": {
     "other": "每小时 {n} 颗豆子"
-  },
-  "{n} Beans|{n} Beans": {
-    "other": "{n} 颗豆子"
   },
   "{n} Bean|{n} Beans": {
     "other": "{n} 颗豆子"
@@ -2314,7 +2306,7 @@
   "A gift of Beans paid {gift} of it in the last {n} day.|A gift of Beans paid {gift} of it in the last {n} days.": {
     "other": "一笔豆子赠礼在过去 {n} 天内为其偿还了其中的 {gift}。"
   },
-  "{n} Beans each|{n} Beans each": {
+  "{n} Bean each|{n} Beans each": {
     "other": "每个 {n} 豆子"
   },
   "{n} left|{n} left": {
@@ -2337,21 +2329,21 @@
   "{n} LEFT|{n} LEFT": {
     "other": "剩余 {n}"
   },
-  "or all {count} for {n} Beans|or all {count} for {n} Beans": {
+  "or all {count} for {n} Bean|or all {count} for {n} Beans": {
     "other": "或全部 {count} 个共 {n} 豆子"
   },
   "How many would you like?": "你想要几个？",
   "Choose how many": "选择数量",
-  "All {count} for {n} Beans|All {count} for {n} Beans": {
+  "All {count} for {n} Bean|All {count} for {n} Beans": {
     "other": "全部 {count} 个共 {n} 豆子"
   },
   "{n} less than one by one|{n} less than one by one": {
     "other": "比逐个买便宜 {n}"
   },
-  "{count} × {price} = {n} Beans|{count} × {price} = {n} Beans": {
+  "{count} × {price} = {n} Bean|{count} × {price} = {n} Beans": {
     "other": "{count} × {price} = {n} 豆子"
   },
-  "{n} Beans go into trust now. {name} receives {net} when you release them (1.5% goes to the community).|{n} Beans go into trust now. {name} receives {net} when you release them (1.5% goes to the community).": {
+  "{n} Bean goes into trust now. {name} receives {net} when you release it (1.5% goes to the community).|{n} Beans go into trust now. {name} receives {net} when you release them (1.5% goes to the community).": {
     "other": "{n} 豆子现在进入托管。你释放后，{name} 将收到 {net}（1.5% 归社区）。"
   },
   "Only {n} left now. Choose {n} or fewer.|Only {n} left now. Choose {n} or fewer.": {
@@ -2362,19 +2354,19 @@
   "The price changed while you were looking. Check it and try again.": "你查看期间价格变了。请确认后再试一次。",
   "Choose a whole number, 1 or more.": "请选择 1 或更大的整数。",
   "This is taken up in one step: tap Accept Offer and choose how many.": "这个一步就能承接：点按“接受提供”，然后选择数量。",
-  "✅ You took up {count} on {date} · {n} Beans held in trust|✅ You took up {count} on {date} · {n} Beans held in trust": {
+  "✅ You took up {count} on {date} · {n} Bean held in trust|✅ You took up {count} on {date} · {n} Beans held in trust": {
     "other": "✅ 你在 {date} 承接了 {count} 个 · {n} 豆子托管中"
   },
-  "✅ You took up all {count} on {date} · {n} Beans held in trust|✅ You took up all {count} on {date} · {n} Beans held in trust": {
+  "✅ You took up all {count} on {date} · {n} Bean held in trust|✅ You took up all {count} on {date} · {n} Beans held in trust": {
     "other": "✅ 你在 {date} 承接了全部 {count} 个 · {n} 豆子托管中"
   },
   "{n} held for buyers|{n} held for buyers": {
     "other": "为买家预留 {n}"
   },
-  "{name} · {count} for {n} Beans held · since {date}|{name} · {count} for {n} Beans held · since {date}": {
+  "{name} · {count} for {n} Bean held · since {date}|{name} · {count} for {n} Beans held · since {date}": {
     "other": "{name} · {count} 个，托管 {n} 豆子 · 自 {date}"
   },
-  "{name} · all {count} for {n} Beans held · since {date}|{name} · all {count} for {n} Beans held · since {date}": {
+  "{name} · all {count} for {n} Bean held · since {date}|{name} · all {count} for {n} Beans held · since {date}": {
     "other": "{name} · 全部 {count} 个，托管 {n} 豆子 · 自 {date}"
   },
   "{n} × {title}|{n} × {title}": {
@@ -2383,10 +2375,10 @@
   "All {n} × {title}|All {n} × {title}": {
     "other": "全部 {n} × {title}"
   },
-  "{name} took {count} of \"{title}\". {n} Beans are held in trust.|{name} took {count} of \"{title}\". {n} Beans are held in trust.": {
+  "{name} took {count} of \"{title}\". {n} Bean is held in trust.|{name} took {count} of \"{title}\". {n} Beans are held in trust.": {
     "other": "{name} 承接了“{title}”的 {count} 个。{n} 豆子已托管。"
   },
-  "{name} took all {count} of \"{title}\". {n} Beans are held in trust.|{name} took all {count} of \"{title}\". {n} Beans are held in trust.": {
+  "{name} took all {count} of \"{title}\". {n} Bean is held in trust.|{name} took all {count} of \"{title}\". {n} Beans are held in trust.": {
     "other": "{name} 承接了“{title}”的全部 {count} 个。{n} 豆子已托管。"
   },
   "This deal is for {n}. To change the number, cancel it and take it up again.|This deal is for {n}. To change the number, cancel it and take it up again.": {
@@ -2397,16 +2389,16 @@
   "HOW MANY DO YOU HAVE?": "你有多少个？",
   "OR ALL OF THEM FOR (OPTIONAL)": "或全部一起的价格（可选）",
   "Leave this empty to sell them one by one only.": "留空则只能逐个出售。",
-  "All {count} for {n} Beans. One by one they come to {total}.|All {count} for {n} Beans. One by one they come to {total}.": {
+  "All {count} for {n} Bean. One by one they come to {total}.|All {count} for {n} Beans. One by one they come to {total}.": {
     "other": "全部 {count} 个共 {n} 豆子。逐个买则合计 {total}。"
   },
-  "One by one, {count} come to {n} Beans. A price for all of them can't be more than that.|One by one, {count} come to {n} Beans. A price for all of them can't be more than that.": {
+  "One by one, {count} come to {n} Bean. A price for all of them can't be more than that.|One by one, {count} come to {n} Beans. A price for all of them can't be more than that.": {
     "other": "逐个买，{count} 个合计 {n} 豆子。全部一起的价格不能更高。"
   },
-  "1.5% goes to the community. You receive {n} Beans for each one.|1.5% goes to the community. You receive {n} Beans for each one.": {
+  "1.5% goes to the community. You receive {n} Bean for each one.|1.5% goes to the community. You receive {n} Beans for each one.": {
     "other": "1.5% 归社区。每个你将收到 {n} 豆子。"
   },
-  "1.5% goes to the community. You receive {n} Beans for each one, or {all} Beans for all of them.|1.5% goes to the community. You receive {n} Beans for each one, or {all} Beans for all of them.": {
+  "1.5% goes to the community. You receive {n} Bean for each one, or {all} Beans for all of them.|1.5% goes to the community. You receive {n} Beans for each one, or {all} Beans for all of them.": {
     "other": "1.5% 归社区。每个你将收到 {n} 豆子，或全部一起收到 {all} 豆子。"
   },
   "Say how many you have: a whole number from 1 to {max}.": "请填写你有多少个：1 到 {max} 之间的整数。",

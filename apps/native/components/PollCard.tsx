@@ -624,7 +624,7 @@ export function PollCard({ post, currentPubkey, onVoteSuccess, informal = false,
                         style={styles.votersToggleBtn}
                         hitSlop={{ top: 8, bottom: 8, left: 8, right: 8 }}
                         accessibilityRole="button"
-                        accessibilityLabel={showVoters ? t('Hide voters list') : tn(votesList.length, 'View voters list, {n} votes', 'View voters list, {n} votes')}
+                        accessibilityLabel={showVoters ? t('Hide voters list') : tn(votesList.length, 'View voters list, {n} vote', 'View voters list, {n} votes')}
                     >
                         <Text style={styles.votersToggleText}>
                             {showVoters ? t('Hide voters ▲') : t('View voters ({n}) ▼', { n: votesList.length })}

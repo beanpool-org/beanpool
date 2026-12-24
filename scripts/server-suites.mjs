@@ -130,6 +130,8 @@ export const SUITES = [
     'test-place-circles',
     'test-home',
     'test-home-deal-step',
+    'test-home-month',
+    'test-home-market-quiet',
     'test-home-answer-parse-lands',
     'test-home-steps',
     'test-home-way-back',

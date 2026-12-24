@@ -236,10 +236,10 @@ function formatSystemMessage(msg: any, myPubkey: string, userTransactions: any[]
             const sellerPubkey = metaObj?.sellerPubkey || getSellerPublicKey(metaObj?.postId);
             const isSeller = sellerPubkey === myPubkey;
             return isSeller
-                ? tn(Number(amt), 'Payment of {n} Beans released to you.', 'Payment of {n} Beans released to you.', { n: amt })
-                : tn(Number(amt), 'Payment of {n} Beans released to the provider.', 'Payment of {n} Beans released to the provider.', { n: amt });
+                ? tn(Number(amt), 'Payment of {n} Bean released to you.', 'Payment of {n} Beans released to you.', { n: amt })
+                : tn(Number(amt), 'Payment of {n} Bean released to the provider.', 'Payment of {n} Beans released to the provider.', { n: amt });
         });
-        txt = txt.replace(/R(\d+) has been placed in escrow\./g, (_: string, amt: string) => tn(Number(amt), '{n} Beans held in trust.', '{n} Beans held in trust.', { n: amt }));
+        txt = txt.replace(/R(\d+) has been placed in escrow\./g, (_: string, amt: string) => tn(Number(amt), '{n} Bean held in trust.', '{n} Beans held in trust.', { n: amt }));
     }
     return txt;
 }
@@ -965,7 +965,7 @@ export function MessagesPage({ identity, openConversationId, onConversationOpene
 
     /** `amount_c`: the deal's whole hundredths (tx.amount_c), asked about as every figure is written. */
     async function handleReleaseCredits(txId: string, amount_c: number) {
-        if (!confirm(tn(amount_c / 100, 'Release {n} Beans to the provider? This action is final.', 'Release {n} Beans to the provider? This action is final.', { n: formatHundredths(amount_c) }))) return;
+        if (!confirm(tn(amount_c / 100, 'Release {n} Bean to the provider? This action is final.', 'Release {n} Beans to the provider? This action is final.', { n: formatHundredths(amount_c) }))) return;
         setActionLoading(true);
         try {
             await completeMarketplaceTransaction(txId, identity.publicKey);
@@ -2838,7 +2838,7 @@ export function MessagesPage({ identity, openConversationId, onConversationOpene
                             }}>
                                 <div style={{ flex: '1 1 10rem', minWidth: 0 }}>
                                     <div style={{ fontWeight: 'bold', fontSize: '0.85rem', color: isBuyer ? 'var(--bp-ink-success)' : 'var(--bp-ink-warning)' }}>
-                                        {tn(pendingTx.amount_c / 100, '🔒 Trust Hold: {n} Beans', '🔒 Trust Hold: {n} Beans', { n: formatHundredths(pendingTx.amount_c) })}
+                                        {tn(pendingTx.amount_c / 100, '🔒 Trust Hold: {n} Bean', '🔒 Trust Hold: {n} Beans', { n: formatHundredths(pendingTx.amount_c) })}
                                     </div>
                                     <div style={{ fontSize: '0.75rem', color: 'var(--text-muted)' }}>
                                         {isBuyer ? t('Release the Beans once you receive your items.') : t('Waiting for the buyer to release the Beans.')}

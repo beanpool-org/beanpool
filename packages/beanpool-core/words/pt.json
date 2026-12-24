@@ -228,8 +228,6 @@
     "other": "O Início guarda {n} cartões. Remova um e salve \"{words}\" novamente."
   },
   "BeanPool is neighbours helping neighbours. You offer what you can do or spare, and ask for what you need.": "BeanPool são vizinhos ajudando vizinhos. Você oferece o que pode fazer ou compartilhar, e pede o que precisa.",
-  "Tap + ADD POST to put up an Offer: bread, a lift, an hour of your time. Post an Offer before a Need, so everyone brings something.": "Toque em + ADICIONAR PUBLICAÇÃO para colocar uma Oferta: pão, uma carona, uma hora do seu tempo. Publique uma Oferta antes de um Pedido, para que todos contribuam com algo.",
-  "Tap + ADD POST to put up something free or for swap. A Need is something you're looking for.": "Toque em + ADICIONAR PUBLICAÇÃO para colocar algo grátis ou para troca. Um Pedido é algo que você está procurando.",
   "Beans count help given and received. Everyone starts at zero, and zero is a fine place to be: it means you've given as much as you've got.": "Os feijões contabilizam a ajuda dada e recebida. Todo mundo começa no zero, e zero é um ótimo lugar: significa que você doou tanto quanto recebeu.",
   "A rough guide: 40 Beans is about an hour of someone's time. You and the other person agree the real price.": "Um guia aproximado: 40 feijões equivalem a cerca de uma hora do tempo de alguém. Você e a outra pessoa combinam o preço real.",
   "Your 12 words are the key to your account, and there is no password. Write them on paper and keep it safe: nobody can reset them for you.": "Suas 12 palavras são a chave da sua conta e não há senha. Escreva-as no papel e guarde bem: ninguém pode recuperá-las para você.",
@@ -306,7 +304,7 @@
   "Save this search to Home": "Salvar esta busca no Início",
   "Save the search \"{q}\" to Home": "Salvar a busca \"{q}\" no Início",
   "The 1 vote came from a new or 12-word account": "O único voto veio de uma conta nova ou de 12 palavras",
-  "All {n} votes came from new or 12-word accounts|All {n} votes came from new or 12-word accounts": {
+  "The {n} vote came from a new or 12-word account|All {n} votes came from new or 12-word accounts": {
     "one": "O {n} voto veio de contas novas ou de 12 palavras",
     "other": "Todos os {n} votos vieram de contas novas ou de 12 palavras"
   },
@@ -346,16 +344,16 @@
   "Problem": "Problema",
   "This goes to the BeanPool project team, not to your community. Don't include personal details.": "Isso vai para a equipe do projeto BeanPool, não para a sua comunidade. Não inclua dados pessoais.",
   "Thank you — your suggestion has reached the BeanPool project team.": "Obrigado — sua sugestão chegou à equipe do projeto BeanPool.",
-  "Please write at least {n} characters.|Please write at least {n} characters.": {
+  "Please write at least {n} character.|Please write at least {n} characters.": {
     "one": "Escreva pelo menos {n} caractere.",
     "other": "Escreva pelo menos {n} caracteres."
   },
-  "Please keep it under {n} characters ({count} now).|Please keep it under {n} characters ({count} now).": {
+  "Please keep it under {n} character ({count} now).|Please keep it under {n} characters ({count} now).": {
     "one": "Mantenha em menos de {n} caractere ({count} agora).",
     "other": "Mantenha em menos de {n} caracteres ({count} agora)."
   },
   "Couldn't reach the BeanPool project just now. Your text is still here — please try again later.": "Não foi possível conectar ao projeto BeanPool agora. Seu texto ainda está aqui — tente novamente mais tarde.",
-  "Please keep the community name under {n} characters.|Please keep the community name under {n} characters.": {
+  "Please keep the community name under {n} character.|Please keep the community name under {n} characters.": {
     "one": "Mantenha o nome da comunidade em menos de {n} caractere.",
     "other": "Mantenha o nome da comunidade em menos de {n} caracteres."
   },
@@ -369,27 +367,27 @@
   "Member\u0004group role": "Membro",
   "Observer\u0004group role": "Observador",
   "Make one of the observers a member first, then hand the lead to them.": "Torne primeiro um dos observadores membro e depois transfira a liderança para ele.",
-  "{name} receives {n} Beans. The 1.5% trade fee ({fee} Beans) goes to the Commons.|{name} receives {n} Beans. The 1.5% trade fee ({fee} Beans) goes to the Commons.": {
+  "{name} receives {n} Bean. The 1.5% trade fee ({fee} Beans) goes to the Commons.|{name} receives {n} Beans. The 1.5% trade fee ({fee} Beans) goes to the Commons.": {
     "one": "{name} recebe {n} feijão. A taxa comercial de 1.5% ({fee} feijões) vai para os Bens comuns.",
     "other": "{name} recebe {n} feijões. A taxa comercial de 1.5% ({fee} feijões) vai para os Bens comuns."
   },
   "Enter an amount in Beans, like 40 or 12.50.": "Digite um valor em feijões, como 40 ou 12.50.",
   "The amount must be more than 0 Beans.": "O valor deve ser superior a 0 feijões.",
-  "The enterprise holds {n} Beans, so it can't pay more than that.|The enterprise holds {n} Beans, so it can't pay more than that.": {
+  "The enterprise holds {n} Bean, so it can't pay more than that.|The enterprise holds {n} Beans, so it can't pay more than that.": {
     "one": "O empreendimento possui {n} feijão, portanto não pode pagar mais do que isso.",
     "other": "O empreendimento possui {n} feijões, portanto não pode pagar mais do que isso."
   },
-  "Paying a keeper is a wage, and a wage comes only out of what the enterprise has earned above its costs (its earned surplus): {n} Beans now.|Paying a keeper is a wage, and a wage comes only out of what the enterprise has earned above its costs (its earned surplus): {n} Beans now.": {
+  "Paying a keeper is a wage, and a wage comes only out of what the enterprise has earned above its costs (its earned surplus): {n} Bean now.|Paying a keeper is a wage, and a wage comes only out of what the enterprise has earned above its costs (its earned surplus): {n} Beans now.": {
     "one": "Pagar um custódio é um salário, e o salário sai apenas do que o empreendimento ganhou acima de seus custos (seu excedente obtido): {n} feijão agora.",
     "other": "Pagar um custódio é um salário, e o salário sai apenas do que o empreendimento ganhou acima de seus custos (seu excedente obtido): {n} feijões agora."
   },
   "Paying a keeper is a wage: only out of what the project has earned.": "Pagar um custódio é um salário: somente a partir do que o projeto ganhou.",
   "Paying a keeper is a wage: only out of what the enterprise has earned.": "Pagar um custódio é um salário: somente a partir do que o empreendimento ganhou.",
-  "Paying a keeper is a wage: only out of what the project has earned above its costs, {n} Beans now.|Paying a keeper is a wage: only out of what the project has earned above its costs, {n} Beans now.": {
+  "Paying a keeper is a wage: only out of what the project has earned above its costs, {n} Bean now.|Paying a keeper is a wage: only out of what the project has earned above its costs, {n} Beans now.": {
     "one": "Pagar um custódio é um salário: somente a partir do que o projeto ganhou acima de seus custos, {n} feijão agora.",
     "other": "Pagar um custódio é um salário: somente a partir do que o projeto ganhou acima de seus custos, {n} feijões agora."
   },
-  "Paying a keeper is a wage: only out of what the enterprise has earned above its costs, {n} Beans now.|Paying a keeper is a wage: only out of what the enterprise has earned above its costs, {n} Beans now.": {
+  "Paying a keeper is a wage: only out of what the enterprise has earned above its costs, {n} Bean now.|Paying a keeper is a wage: only out of what the enterprise has earned above its costs, {n} Beans now.": {
     "one": "Pagar um custódio é um salário: somente a partir do que o empreendimento ganhou acima de seus custos, {n} feijão agora.",
     "other": "Pagar um custódio é um salário: somente a partir do que o empreendimento ganhou acima de seus custos, {n} feijões agora."
   },
@@ -401,7 +399,7 @@
   "You're not in this group now. These are the votes you were part of.": "Você não está neste grupo agora. Estas são as votações das quais você fez parte.",
   "someone in the group": "alguém do grupo",
   "someone": "alguém",
-  "Pay {n} Beans to {name}|Pay {n} Beans to {name}": {
+  "Pay {n} Bean to {name}|Pay {n} Beans to {name}": {
     "one": "Pagar {n} feijão para {name}",
     "other": "Pagar {n} feijões para {name}"
   },
@@ -894,10 +892,6 @@
   "The line of {pct}% applies from {date}.": "A linha de {pct}% vale a partir de {date}.",
   "The line of {days} applies from {date}.": "A linha de {days} vale a partir de {date}.",
   "The rule starts on {date}. Until then, only members confirmed since the notice began are listed.": "A regra começa em {date}. Até lá, só aparecem os membros confirmados desde o início do aviso.",
-  "{n} days|{n} days": {
-    "one": "{n} dia",
-    "other": "{n} dias"
-  },
   "Calendar": "Calendário",
   "Nothing on {date}": "Nada em {date}",
   "Nothing on in {month}.": "Nada em {month}.",
@@ -1915,25 +1909,21 @@
   "{from} to {to} weeks": "{from} a {to} semanas",
   "{from} · {door}": "{from} · {door}",
   "{from} – {to}": "{from} – {to}",
-  "{n} Beans a day|{n} Beans a day": {
+  "{n} Bean a day|{n} Beans a day": {
     "one": "{n} feijão por dia",
     "other": "{n} feijões por dia"
   },
-  "{n} Beans a month|{n} Beans a month": {
+  "{n} Bean a month|{n} Beans a month": {
     "one": "{n} feijão por mês",
     "other": "{n} feijões por mês"
   },
-  "{n} Beans a week|{n} Beans a week": {
+  "{n} Bean a week|{n} Beans a week": {
     "one": "{n} feijão por semana",
     "other": "{n} feijões por semana"
   },
-  "{n} Beans an hour|{n} Beans an hour": {
+  "{n} Bean an hour|{n} Beans an hour": {
     "one": "{n} feijão por hora",
     "other": "{n} feijões por hora"
-  },
-  "{n} Beans|{n} Beans": {
-    "one": "{n} feijão",
-    "other": "{n} feijões"
   },
   "{n} Bean|{n} Beans": {
     "one": "{n} feijão",
@@ -2394,7 +2384,7 @@
     "one": "Um presente de feijões pagou {gift} dessa dívida no último {n} dia.",
     "other": "Um presente de feijões pagou {gift} dessa dívida nos últimos {n} dias."
   },
-  "{n} Beans each|{n} Beans each": {
+  "{n} Bean each|{n} Beans each": {
     "one": "{n} feijão cada um",
     "other": "{n} feijões cada um"
   },
@@ -2424,13 +2414,13 @@
     "one": "RESTA {n}",
     "other": "RESTAM {n}"
   },
-  "or all {count} for {n} Beans|or all {count} for {n} Beans": {
+  "or all {count} for {n} Bean|or all {count} for {n} Beans": {
     "one": "ou todos os {count} por {n} feijão",
     "other": "ou todos os {count} por {n} feijões"
   },
   "How many would you like?": "Quantos você quer?",
   "Choose how many": "Escolha quantos",
-  "All {count} for {n} Beans|All {count} for {n} Beans": {
+  "All {count} for {n} Bean|All {count} for {n} Beans": {
     "one": "Todos os {count} por {n} feijão",
     "other": "Todos os {count} por {n} feijões"
   },
@@ -2438,11 +2428,11 @@
     "one": "{n} a menos do que um a um",
     "other": "{n} a menos do que um a um"
   },
-  "{count} × {price} = {n} Beans|{count} × {price} = {n} Beans": {
+  "{count} × {price} = {n} Bean|{count} × {price} = {n} Beans": {
     "one": "{count} × {price} = {n} feijão",
     "other": "{count} × {price} = {n} feijões"
   },
-  "{n} Beans go into trust now. {name} receives {net} when you release them (1.5% goes to the community).|{n} Beans go into trust now. {name} receives {net} when you release them (1.5% goes to the community).": {
+  "{n} Bean goes into trust now. {name} receives {net} when you release it (1.5% goes to the community).|{n} Beans go into trust now. {name} receives {net} when you release them (1.5% goes to the community).": {
     "one": "{n} feijão fica em custódia agora. {name} recebe {net} quando você liberar (1.5% vai para a comunidade).",
     "other": "{n} feijões ficam em custódia agora. {name} recebe {net} quando você liberar (1.5% vai para a comunidade)."
   },
@@ -2455,11 +2445,11 @@
   "The price changed while you were looking. Check it and try again.": "O preço mudou enquanto você olhava. Confira e tente de novo.",
   "Choose a whole number, 1 or more.": "Escolha um número inteiro, 1 ou mais.",
   "This is taken up in one step: tap Accept Offer and choose how many.": "Basta um passo: toque em Aceitar Oferta e escolha quantos.",
-  "✅ You took up {count} on {date} · {n} Beans held in trust|✅ You took up {count} on {date} · {n} Beans held in trust": {
+  "✅ You took up {count} on {date} · {n} Bean held in trust|✅ You took up {count} on {date} · {n} Beans held in trust": {
     "one": "✅ Você aceitou {count} em {date} · {n} feijão retido em custódia",
     "other": "✅ Você aceitou {count} em {date} · {n} feijões retidos em custódia"
   },
-  "✅ You took up all {count} on {date} · {n} Beans held in trust|✅ You took up all {count} on {date} · {n} Beans held in trust": {
+  "✅ You took up all {count} on {date} · {n} Bean held in trust|✅ You took up all {count} on {date} · {n} Beans held in trust": {
     "one": "✅ Você aceitou todos os {count} em {date} · {n} feijão retido em custódia",
     "other": "✅ Você aceitou todos os {count} em {date} · {n} feijões retidos em custódia"
   },
@@ -2467,11 +2457,11 @@
     "one": "{n} reservado para um comprador",
     "other": "{n} reservados para compradores"
   },
-  "{name} · {count} for {n} Beans held · since {date}|{name} · {count} for {n} Beans held · since {date}": {
+  "{name} · {count} for {n} Bean held · since {date}|{name} · {count} for {n} Beans held · since {date}": {
     "one": "{name} · {count} por {n} feijão retido · desde {date}",
     "other": "{name} · {count} por {n} feijões retidos · desde {date}"
   },
-  "{name} · all {count} for {n} Beans held · since {date}|{name} · all {count} for {n} Beans held · since {date}": {
+  "{name} · all {count} for {n} Bean held · since {date}|{name} · all {count} for {n} Beans held · since {date}": {
     "one": "{name} · todos os {count} por {n} feijão retido · desde {date}",
     "other": "{name} · todos os {count} por {n} feijões retidos · desde {date}"
   },
@@ -2483,11 +2473,11 @@
     "one": "Todos os {n} × {title}",
     "other": "Todos os {n} × {title}"
   },
-  "{name} took {count} of \"{title}\". {n} Beans are held in trust.|{name} took {count} of \"{title}\". {n} Beans are held in trust.": {
+  "{name} took {count} of \"{title}\". {n} Bean is held in trust.|{name} took {count} of \"{title}\". {n} Beans are held in trust.": {
     "one": "{name} pegou {count} de \"{title}\". {n} feijão está retido em custódia.",
     "other": "{name} pegou {count} de \"{title}\". {n} feijões estão retidos em custódia."
   },
-  "{name} took all {count} of \"{title}\". {n} Beans are held in trust.|{name} took all {count} of \"{title}\". {n} Beans are held in trust.": {
+  "{name} took all {count} of \"{title}\". {n} Bean is held in trust.|{name} took all {count} of \"{title}\". {n} Beans are held in trust.": {
     "one": "{name} pegou todos os {count} de \"{title}\". {n} feijão está retido em custódia.",
     "other": "{name} pegou todos os {count} de \"{title}\". {n} feijões estão retidos em custódia."
   },
@@ -2500,19 +2490,19 @@
   "HOW MANY DO YOU HAVE?": "QUANTOS VOCÊ TEM?",
   "OR ALL OF THEM FOR (OPTIONAL)": "OU TODOS JUNTOS POR (OPCIONAL)",
   "Leave this empty to sell them one by one only.": "Deixe vazio para vender só um a um.",
-  "All {count} for {n} Beans. One by one they come to {total}.|All {count} for {n} Beans. One by one they come to {total}.": {
+  "All {count} for {n} Bean. One by one they come to {total}.|All {count} for {n} Beans. One by one they come to {total}.": {
     "one": "Todos os {count} por {n} feijão. Um a um somam {total}.",
     "other": "Todos os {count} por {n} feijões. Um a um somam {total}."
   },
-  "One by one, {count} come to {n} Beans. A price for all of them can't be more than that.|One by one, {count} come to {n} Beans. A price for all of them can't be more than that.": {
+  "One by one, {count} come to {n} Bean. A price for all of them can't be more than that.|One by one, {count} come to {n} Beans. A price for all of them can't be more than that.": {
     "one": "Um a um, {count} somam {n} feijão. O preço por todos não pode ser maior.",
     "other": "Um a um, {count} somam {n} feijões. O preço por todos não pode ser maior."
   },
-  "1.5% goes to the community. You receive {n} Beans for each one.|1.5% goes to the community. You receive {n} Beans for each one.": {
+  "1.5% goes to the community. You receive {n} Bean for each one.|1.5% goes to the community. You receive {n} Beans for each one.": {
     "one": "1.5% vai para a comunidade. Você recebe {n} feijão por cada um.",
     "other": "1.5% vai para a comunidade. Você recebe {n} feijões por cada um."
   },
-  "1.5% goes to the community. You receive {n} Beans for each one, or {all} Beans for all of them.|1.5% goes to the community. You receive {n} Beans for each one, or {all} Beans for all of them.": {
+  "1.5% goes to the community. You receive {n} Bean for each one, or {all} Beans for all of them.|1.5% goes to the community. You receive {n} Beans for each one, or {all} Beans for all of them.": {
     "one": "1.5% vai para a comunidade. Você recebe {n} feijão por cada um, ou {all} feijões por todos.",
     "other": "1.5% vai para a comunidade. Você recebe {n} feijões por cada um, ou {all} feijões por todos."
   },

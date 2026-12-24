@@ -14,7 +14,7 @@ import {
     BEANS_SIGN_SIZES, BEANS_SIGN_WORDS, beansSignAddress, beansSignHtml, beansSignUrl, currentWords, readCommunityCard,
     type BeansSignSize, type QrMatrix,
 } from '@beanpool/core';
-import { sweepPrintedPdfs, type KitFileSystem } from './recovery-kit';
+import { namedPrintedPdf, sweepPrintedPdfs, type KitFileSystem } from './recovery-kit';
 
 export type SignResult = 'done' | 'failed';
 
@@ -131,6 +131,7 @@ export async function shareBeansSign(
         await sweepPrintedPdfs(m.FileSystem);
         const paper = BEANS_SIGN_SIZES[size];
         ({ uri } = await m.Print.printToFileAsync({ html, width: paper.widthPt, height: paper.heightPt }));
+        uri = await namedPrintedPdf(uri, words.t(BEANS_SIGN_WORDS.title), m.FileSystem);
         await m.Sharing.shareAsync(uri, { mimeType: 'application/pdf', UTI: 'com.adobe.pdf', dialogTitle: words.t(BEANS_SIGN_WORDS.title) });
         return 'done';
     } catch {

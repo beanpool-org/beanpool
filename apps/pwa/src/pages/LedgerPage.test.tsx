@@ -520,6 +520,14 @@ describe('the Levels words: true on global, and Send Beans on both', () => {
         expect(document.body.textContent).not.toMatch(/Send Credits/);
     });
 
+    it('local: "Invite Members" is a button that opens People at Invites (sweep A10: it looked tappable and did nothing)', async () => {
+        const onNavigate = vi.fn();
+        render(<LedgerPage identity={identity} isMember={true} onNavigate={onNavigate} />);
+        await screen.findByTestId('levels-shelf');
+        fireEvent.click(screen.getByRole('button', { name: /Invite Members/ }));
+        expect(onNavigate).toHaveBeenCalledWith('people-invites');
+    });
+
     it("the example member's avatar keeps its width beside a long, wrapping name (no oval at 320)", async () => {
         render(<LedgerPage identity={identity} isMember={true} preview />);
         const avatar = screen.getByAltText('Identity').parentElement!;

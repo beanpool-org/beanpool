@@ -38,6 +38,7 @@ import { fetchMembership } from '../../utils/membership-probe';
 import { remoteOwnTransactionCount } from '../../utils/diagnostics-own-count';
 import { inSyncWith, remoteStatsFrom, type RemoteStats } from '../../utils/shared-figure';
 import * as FileSystem from 'expo-file-system/legacy';
+import { databaseFileUris, storageSizeWords } from '../../utils/database-file-size';
 import * as Location from 'expo-location';
 import { router, useLocalSearchParams, useFocusEffect } from 'expo-router';
 import { settingsBack, type SettingsMode, type WipeStep } from '../../utils/in-screen-back';
@@ -111,27 +112,9 @@ import { welcomeLineWords } from '../../components/welcome/welcome-lines';
 import { ReadFailed } from '../../components/ReadFailed';
 
 
+/** The files of a community's copy (utils/database-file-size.ts): the database and its write-ahead log. */
 function getDatabaseFilePaths(dbFilename: string): string[] {
-    if (!FileSystem.documentDirectory) return [];
-    const docDir = FileSystem.documentDirectory;
-    
-    if (Platform.OS === 'android') {
-        const path = docDir.endsWith('/files/')
-            ? docDir.slice(0, -7) + '/databases/' + dbFilename
-            : docDir.includes('/files')
-                ? docDir.replace('/files', '/databases') + dbFilename
-                : docDir + 'databases/' + dbFilename;
-        return [path];
-    } else if (Platform.OS === 'ios') {
-        const devPath = docDir + 'SQLite/' + dbFilename;
-        const prodPath = docDir.endsWith('/Documents/')
-            ? docDir.slice(0, -11) + '/Library/Application Support/SQLite/' + dbFilename
-            : docDir.includes('/Documents')
-                ? docDir.replace('/Documents', '/Library/Application Support/SQLite') + dbFilename
-                : docDir + 'SQLite/' + dbFilename;
-        return [devPath, prodPath];
-    }
-    return [docDir + 'SQLite/' + dbFilename];
+    return databaseFileUris(FileSystem.documentDirectory, dbFilename);
 }
 
 export default function SettingsScreen() {
@@ -578,7 +561,7 @@ export default function SettingsScreen() {
     }, [mode]);
     const [dbStats, setDbStats] = useState<{ members: number, posts: number, transactions: number, messages: number, integrity: string } | null>(null);
     const [diagLoading, setDiagLoading] = useState(false);
-    const [dbSize, setDbSize] = useState<string>(() => t('{size} MB', { size: formatNumber(0, 1) }));
+    const [dbSize, setDbSize] = useState<string>('');
     const [remoteStats, setRemoteStats] = useState<RemoteStats | null>(null);
     const params = useLocalSearchParams<{ section?: string }>();
 
@@ -974,28 +957,19 @@ export default function SettingsScreen() {
                 console.warn('[Diagnostics] Directory scan failed:', err);
             }
 
+            // The database and its write-ahead log, together; no file found draws no size rather than a 0 it never read.
             let sizeBytes = 0;
             let fileFound = false;
             for (const p of dbPaths) {
                 try {
                     const fileInfo = await FileSystem.getInfoAsync(p);
-                    console.log(`[Diagnostics] File Info for ${p}:`, fileInfo);
                     if (fileInfo.exists) {
-                        sizeBytes = fileInfo.size;
+                        sizeBytes += fileInfo.size ?? 0;
                         fileFound = true;
-                        break;
                     }
                 } catch {}
             }
-            if (fileFound) {
-                if (sizeBytes >= 1024 * 1024) {
-                    setDbSize(t('{size} MB', { size: formatNumber(sizeBytes / 1024 / 1024, 2) }));
-                } else {
-                    setDbSize(t('{size} KB', { size: formatNumber(sizeBytes / 1024, 1) }));
-                }
-            } else {
-                setDbSize(t('{size} MB', { size: formatNumber(0, 1) }));
-            }
+            setDbSize(fileFound ? storageSizeWords(sizeBytes) : '');
 
             // Fetch remote health stats for visual compare
             if (url && url.startsWith('http')) {
@@ -1257,10 +1231,7 @@ export default function SettingsScreen() {
                         const paths = getDatabaseFilePaths(filename);
                         for (const p of paths) {
                             const fileInfo = await FileSystem.getInfoAsync(p);
-                            if (fileInfo.exists) {
-                                size = fileInfo.size;
-                                break;
-                            }
+                            if (fileInfo.exists) size += fileInfo.size ?? 0;
                         }
                     } catch(e) {}
                     return { ...node, status: 'pinging' as const, sizeBytes: size };
@@ -2965,7 +2936,7 @@ export default function SettingsScreen() {
                                         <Text style={{ fontSize: 16, color: node.status === 'pinging' ? colors.feedback.warning.fg : node.status === 'online' ? colors.feedback.success.fg : colors.feedback.danger.fg }}>{DOT}</Text>
                                         <Text style={{ fontSize: 14, fontWeight: 'bold', color: colors.text.heading }}>{node.url}</Text>
                                     </View>
-                                    <Text style={{ fontSize: 12, color: colors.text.secondary, fontWeight: 'bold' }}>{t('{size} MB', { size: formatNumber(node.sizeBytes / 1024 / 1024, 1) })}</Text>
+                                    {node.sizeBytes > 0 && <Text style={{ fontSize: 12, color: colors.text.secondary, fontWeight: 'bold' }}>{storageSizeWords(node.sizeBytes)}</Text>}
                                 </View>
                                 <View style={{ flexDirection: 'row', gap: 8, marginTop: 8 }}>
                                     {!isActive ? (
@@ -3207,10 +3178,10 @@ export default function SettingsScreen() {
                             {/* Storage allocation */}
                             <Text style={styles.label}>{t("STORAGE ALLOCATION")}</Text>
                             <View style={{ backgroundColor: colors.surface.app, borderWidth: 1, borderColor: colors.border.default, borderRadius: 12, padding: 14, marginTop: 8, marginBottom: 20 }}>
-                                <View style={{ flexDirection: 'row', justifyContent: 'space-between', marginBottom: 6 }}>
+                                {!!dbSize && <View style={{ flexDirection: 'row', justifyContent: 'space-between', marginBottom: 6 }}>
                                     <Text style={{ fontSize: 13, color: colors.text.secondary, fontWeight: '600' }}>{t("Active DB File size:")}</Text>
                                     <Text style={{ fontSize: 13, color: colors.text.heading, fontWeight: 'bold' }}>{dbSize}</Text>
-                                </View>
+                                </View>}
                                 <View style={{ flexDirection: 'row', justifyContent: 'space-between' }}>
                                     <Text style={{ fontSize: 13, color: colors.text.secondary, fontWeight: '600' }}>{t("Active Connection Node:")}</Text>
                                     {/* An address, cut at 32 characters; the two placeholders before one is known are words, shown whole. */}

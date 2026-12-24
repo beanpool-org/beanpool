@@ -87,7 +87,7 @@ export function payOutSplit(amount: Hundredths): { receives: Hundredths; fee: Hu
 export function payOutFeeWords(amount: Hundredths, recipient: string): string {
     const { receives, fee } = payOutSplit(amount);
     const [n, nValue] = beansCount(receives);
-    return tn(n, '{name} receives {n} Beans. The 1.5% trade fee ({fee} Beans) goes to the Commons.', '{name} receives {n} Beans. The 1.5% trade fee ({fee} Beans) goes to the Commons.', { ...nValue, name: recipient, fee: formatHundredths(fee) });
+    return tn(n, '{name} receives {n} Bean. The 1.5% trade fee ({fee} Beans) goes to the Commons.', '{name} receives {n} Beans. The 1.5% trade fee ({fee} Beans) goes to the Commons.', { ...nValue, name: recipient, fee: formatHundredths(fee) });
 }
 
 /** The node's words for a wage above the earned surplus (apps/server decisions-engine WAGE_NEEDS_SURPLUS). */
@@ -109,12 +109,12 @@ export function checkPayOutAmount(typed: string, held: Hundredths, wageSurplus?:
     if (!(amount > 0)) return { error: t('The amount must be more than 0 Beans.') };
     if (amount > Math.max(0, held)) {
         const [n, nValue] = beansCount(Math.max(0, held));
-        return { error: tn(n, "The enterprise holds {n} Beans, so it can't pay more than that.", "The enterprise holds {n} Beans, so it can't pay more than that.", nValue) };
+        return { error: tn(n, "The enterprise holds {n} Bean, so it can't pay more than that.", "The enterprise holds {n} Beans, so it can't pay more than that.", nValue) };
     }
     if (typeof wageSurplus === 'number' && amount > Math.max(0, wageSurplus)) {
         // PAY_OUT_WAGE_WORDS, then what the surplus is now: one sentence.
         const [n, nValue] = beansCount(Math.max(0, wageSurplus));
-        return { error: tn(n, 'Paying a keeper is a wage, and a wage comes only out of what the enterprise has earned above its costs (its earned surplus): {n} Beans now.', 'Paying a keeper is a wage, and a wage comes only out of what the enterprise has earned above its costs (its earned surplus): {n} Beans now.', nValue) };
+        return { error: tn(n, 'Paying a keeper is a wage, and a wage comes only out of what the enterprise has earned above its costs (its earned surplus): {n} Bean now.', 'Paying a keeper is a wage, and a wage comes only out of what the enterprise has earned above its costs (its earned surplus): {n} Beans now.', nValue) };
     }
     return { amount };
 }
@@ -129,8 +129,8 @@ export function wageNoteWords(earnedSurplus: Hundredths | null | undefined, life
     }
     const [n, nValue] = beansCount(Math.max(0, earnedSurplus));
     return project
-        ? tn(n, 'Paying a keeper is a wage: only out of what the project has earned above its costs, {n} Beans now.', 'Paying a keeper is a wage: only out of what the project has earned above its costs, {n} Beans now.', nValue)
-        : tn(n, 'Paying a keeper is a wage: only out of what the enterprise has earned above its costs, {n} Beans now.', 'Paying a keeper is a wage: only out of what the enterprise has earned above its costs, {n} Beans now.', nValue);
+        ? tn(n, 'Paying a keeper is a wage: only out of what the project has earned above its costs, {n} Bean now.', 'Paying a keeper is a wage: only out of what the project has earned above its costs, {n} Beans now.', nValue)
+        : tn(n, 'Paying a keeper is a wage: only out of what the enterprise has earned above its costs, {n} Bean now.', 'Paying a keeper is a wage: only out of what the enterprise has earned above its costs, {n} Beans now.', nValue);
 }
 
 /** The effects a keeper may propose here: making another keeper the lead only in an ongoing enterprise (§2.4, pick 1). */
@@ -185,7 +185,7 @@ export function scopedEffectWords(d: Pick<ScopedDecisionCard, 'effect' | 'subjec
         case 'pay_out': {
             const c = d.params?.amount_c;
             const [n, nValue] = beansCount(typeof c === 'number' && Number.isSafeInteger(c) ? c : 0);
-            return tn(n, 'Pay {n} Beans to {name}', 'Pay {n} Beans to {name}', { ...nValue, name });
+            return tn(n, 'Pay {n} Bean to {name}', 'Pay {n} Beans to {name}', { ...nValue, name });
         }
         case 'remove_keeper': return lifecycle === 'bounded' ? t('Remove {name} as a collaborator', { name }) : t('Remove {name} as a keeper', { name });
         case 'replace_lead': return lifecycle === 'bounded' ? t('Make {name} the leader', { name }) : t('Make {name} the lead keeper', { name });

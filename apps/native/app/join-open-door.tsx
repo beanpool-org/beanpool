@@ -432,7 +432,7 @@ function OpenDoor({ door, thenParam, fromParam: fromRoute }: { door: DoorNode; t
         if (!key || !signin) { setPhase('signIn'); return; }
         const typed = name.trim().slice(0, MAX_JOIN_NAME).trim();
         if (typed.length < 2) {
-            setError(tn(2, 'Please choose a name of at least {n} characters.', 'Please choose a name of at least {n} characters.'));
+            setError(tn(2, 'Please choose a name of at least {n} character.', 'Please choose a name of at least {n} characters.'));
             return;
         }
         // An invite or a web address is no name (core name-box.ts; card callsign-link-guard): the door refuses it too.
@@ -482,7 +482,7 @@ function OpenDoor({ door, thenParam, fromParam: fromRoute }: { door: DoorNode; t
     async function handleWordsJoin() {
         const typed = name.trim().slice(0, MAX_JOIN_NAME).trim();
         if (typed.length < 2) {
-            setError(tn(2, 'Please choose a name of at least {n} characters.', 'Please choose a name of at least {n} characters.'));
+            setError(tn(2, 'Please choose a name of at least {n} character.', 'Please choose a name of at least {n} characters.'));
             return;
         }
         // An invite or a web address is no name (core name-box.ts; card callsign-link-guard): the door refuses it too.

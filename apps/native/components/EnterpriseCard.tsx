@@ -79,7 +79,7 @@ function getDaysRemaining(deadline: string | null | undefined): { text: string; 
     if (days < 0) return { text: t('Expired'), expired: true };
     if (days === 0) return { text: t('Ends today'), expired: false };
     // English writes one form for both, as it always has.
-    return { text: tn(days, '{n} days left', '{n} days left'), expired: false };
+    return { text: tn(days, '{n} day left', '{n} days left'), expired: false };
 }
 
 export function EnterpriseCard({ item, sample = false }: { item: TreasurySummary; sample?: boolean }) {

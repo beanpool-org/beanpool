@@ -242,6 +242,7 @@ describe('words and checks', () => {
         expect(debtBeans(30000)).toBe('300 Beans');
         expect(debtBeans(17950)).toBe('179.50 Beans');
         expect(debtBeans(10 + 20)).toBe('0.30 Beans');
+        expect(debtBeans(100)).toBe('1 Bean');
         expect(leftOf(DEBT)).toBe(17950);
         for (const s of [debtLine(DEBT, () => '@x'), DEBT_COPY.workOff('@b', 'Bea', DEBT), DEBT_COPY.forgive(DEBT), REPAYMENT_COPY.banner({ amount_c: 30000, repaid_c: 12000, left_c: 18000 })]) {
             expect(s).not.toContain('Ʀ');

@@ -53,14 +53,14 @@ function categoryWords(cat: PricingCategoryMeta): string {
 
 /** A price in Beans for a screen reader (the bean is hidden): "12 Beans", as the row always read. */
 function beansWords(n: number): string {
-    return tn(n, '{n} Beans', '{n} Beans');
+    return tn(n, '{n} Bean', '{n} Beans');
 }
 
 /** The select control's whole name: the item (in the member's words, pricingItemWords), the price, its unit and the trend. */
 function selectLabel(item: PricingGuideItem, price: number): string {
     const label = item.unit
-        ? tn(price, 'Select {name} for offer at {n} Beans per {unit}', 'Select {name} for offer at {n} Beans per {unit}', { name: item.name, unit: item.unit })
-        : tn(price, 'Select {name} for offer at {n} Beans', 'Select {name} for offer at {n} Beans', { name: item.name });
+        ? tn(price, 'Select {name} for offer at {n} Bean per {unit}', 'Select {name} for offer at {n} Beans per {unit}', { name: item.name, unit: item.unit })
+        : tn(price, 'Select {name} for offer at {n} Bean', 'Select {name} for offer at {n} Beans', { name: item.name });
     if (item.trend === 'up') return t('{label}, price rising', { label });
     if (item.trend === 'down') return t('{label}, price falling', { label });
     return label;
@@ -241,7 +241,7 @@ export function PricingGuideModal({ isOpen, onClose, onSelectOfferItem, reporter
                             <span aria-hidden="true">💡</span> {t('Community Pricing Guide')}
                         </h2>
                         <p className="text-xs text-zinc-500 dark:text-zinc-400 mt-0.5">
-                            {tn(items.length, '{n} items & services benchmarked', '{n} items & services benchmarked')}
+                            {tn(items.length, '{n} item or service benchmarked', '{n} items & services benchmarked')}
                         </p>
                     </div>
                     <button
@@ -392,7 +392,7 @@ export function PricingGuideModal({ isOpen, onClose, onSelectOfferItem, reporter
                                                 hover its title tooltip needs. */}
                                             <span
                                                 className={`relative z-10 w-2 h-2 rounded-full flex-shrink-0 ${confidenceDot}`}
-                                                title={tn(item.confidenceCount || 0, 'Confidence: {n} listings', 'Confidence: {n} listings')}
+                                                title={tn(item.confidenceCount || 0, 'Confidence: {n} listing', 'Confidence: {n} listings')}
                                             />
                                         </div>
                                         <p id={descriptionId} className="text-xs text-zinc-500 dark:text-zinc-400 line-clamp-1 mt-0.5">{item.description}</p>

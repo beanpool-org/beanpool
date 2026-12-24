@@ -796,7 +796,7 @@
   "/ Dy\u0004price per day": "/ Hari",
   "/ Wk\u0004price per week": "/ Minggu",
   "/ Mo\u0004price per month": "/ Bulan",
-  "({average}) • {n} Reviews|({average}) • {n} Reviews": {
+  "({average}) • {n} Review|({average}) • {n} Reviews": {
     "other": "({average}) • {n} Ulasan"
   },
   "Post not found. It may have been expired by the Network.": "Postingan tidak ditemukan. Mungkin sudah kedaluwarsa dari Jaringan.",
@@ -911,10 +911,10 @@
   "⏳ Pending Confirmation": "⏳ Menunggu Konfirmasi",
   "🤝 Accept Offer": "🤝 Terima Penawaran",
   "✋ Fulfillment Requests ({n})": "✋ Permintaan Pemenuhan ({n})",
-  "★ {average} ({n} reviews)|★ {average} ({n} reviews)": {
+  "★ {average} ({n} review)|★ {average} ({n} reviews)": {
     "other": "★ {average} ({n} ulasan)"
   },
-  "{n} hours estimated|{n} hours estimated": {
+  "{n} hour estimated|{n} hours estimated": {
     "other": "Perkiraan {n} jam"
   },
   "Offered to fulfill": "Menawarkan untuk memenuhi",
@@ -981,7 +981,7 @@
   "Recent Activity": "Aktivitas Terbaru",
   "Member": "Anggota",
   "{actor} joined the community": "{actor} bergabung dengan komunitas",
-  "{actor} traded with {target} for {n} Beans|{actor} traded with {target} for {n} Beans": {
+  "{actor} traded with {target} for {n} Bean|{actor} traded with {target} for {n} Beans": {
     "other": "{actor} bertransaksi dengan {target} seharga {n} kacang"
   },
   "{actor} traded with {target}": "{actor} bertransaksi dengan {target}",
@@ -1080,7 +1080,7 @@
     "other": "📊 {n} total suara masuk"
   },
   "Hide voters list": "Sembunyikan daftar pemilih",
-  "View voters list, {n} votes|View voters list, {n} votes": {
+  "View voters list, {n} vote|View voters list, {n} votes": {
     "other": "Lihat daftar pemilih, {n} suara"
   },
   "Hide voters ▲": "Sembunyikan pemilih ▲",
@@ -1116,9 +1116,6 @@
   "Edit Your Review": "Edit Ulasan Anda",
   "Deal Complete!": "Kesepakatan Selesai!",
   "How was your experience with {name}?": "Bagaimana pengalaman Anda dengan {name}?",
-  "Rate {n} stars|Rate {n} stars": {
-    "other": "Beri nilai {n} bintang"
-  },
   "Review comment": "Komentar ulasan",
   "Write a short review (optional)...": "Tulis ulasan singkat (opsional)...",
   "Skip for now": "Lewati untuk sekarang",
@@ -1266,7 +1263,7 @@
   "Remove {name} from your friends?": "Hapus {name} dari daftar temanmu?",
   "Search callsign or public key": "Cari callsign atau kunci publik",
   "🔍 Search callsign or public key...": "🔍 Cari callsign atau kunci publik...",
-  "{n} members on this node. Tap {add} to follow as a friend.|{n} members on this node. Tap {add} to follow as a friend.": {
+  "{n} member on this node. Tap {add} to follow as a friend.|{n} members on this node. Tap {add} to follow as a friend.": {
     "other": "{n} anggota di server ini. Ketuk {add} untuk mengikuti sebagai teman."
   },
   "+ Add": "+ Tambah",
@@ -1329,7 +1326,7 @@
   "Send Photo": "Kirim Foto",
   "Permission needed": "Izin diperlukan",
   "Camera access is required.": "Akses kamera diperlukan.",
-  "Release {n} Beans to the provider? This action cannot be undone.|Release {n} Beans to the provider? This action cannot be undone.": {
+  "Release {n} Bean to the provider? This action cannot be undone.|Release {n} Beans to the provider? This action cannot be undone.": {
     "other": "Lepaskan {n} kacang ke penyedia? Tindakan ini tidak dapat dibatalkan."
   },
   "Release": "Lepaskan",
@@ -1338,7 +1335,7 @@
   "Could not release the Beans.": "Kacang tidak dapat dilepaskan.",
   "Keep": "Pertahankan",
   "Deal": "Kesepakatan",
-  "Release {n} Beans to the provider? This action is final.|Release {n} Beans to the provider? This action is final.": {
+  "Release {n} Bean to the provider? This action is final.|Release {n} Beans to the provider? This action is final.": {
     "other": "Lepaskan {n} kacang ke penyedia? Tindakan ini bersifat final."
   },
   "Cancel Deal": "Batalkan Kesepakatan",
@@ -1363,11 +1360,8 @@
   "Leave a review for {title}": "Beri ulasan untuk {title}",
   "Leave a review for deal": "Beri ulasan untuk kesepakatan",
   "⭐ Review": "⭐ Ulasan",
-  "{n} Beans / hr|{n} Beans / hr": {
+  "{n} Bean / hr|{n} Beans / hr": {
     "other": "{n} kacang / jam"
-  },
-  "{n} Beans|{n} Beans": {
-    "other": "{n} kacang"
   },
   "⚠️ Action needed: release the Beans": "⚠️ Perlu tindakan: lepaskan kacangnya",
   "Only release the Beans once the provider has done what you agreed. This can't be undone.": "Lepaskan kacang hanya setelah penyedia melakukan apa yang kalian sepakati. Tindakan ini tidak dapat dibatalkan.",
@@ -1462,10 +1456,10 @@
   "{n} invitation sent. You'll see people here as they join.|{n} invitations sent. You'll see people here as they join.": {
     "other": "{n} undangan terkirim. Kamu akan melihat orang-orang di sini saat mereka bergabung."
   },
-  "Securing the chat for {n} people|Securing the chat for {n} people": {
+  "Securing the chat for {n} person|Securing the chat for {n} people": {
     "other": "Mengamankan obrolan untuk {n} orang"
   },
-  "Securing the chat for {n} people… {done} of {n}|Securing the chat for {n} people… {done} of {n}": {
+  "Securing the chat for {n} person… {done} of {n}|Securing the chat for {n} people… {done} of {n}": {
     "other": "Mengamankan obrolan untuk {n} orang… {done} dari {n}"
   },
   "Message {name}…": "Kirim pesan ke {name}…",
@@ -1497,7 +1491,7 @@
   "Couldn't reach your community. Check your connection and try again.": "Tidak dapat menjangkau komunitasmu. Periksa koneksimu dan coba lagi.",
   "Asked today": "Diminta hari ini",
   "Asked yesterday": "Diminta kemarin",
-  "Asked {n} days ago|Asked {n} days ago": {
+  "Asked {n} day ago|Asked {n} days ago": {
     "other": "Diminta {n} hari lalu"
   },
   "from {node}": "dari {node}",
@@ -1605,13 +1599,13 @@
   "This phone knew this name on another key, and the new key hasn't confirmed it was theirs.": "Ponsel ini mengenali nama ini dengan kunci lain, dan kunci baru belum mengonfirmasi bahwa itu miliknya.",
   "From your community's admins: {text}": "Dari admin komunitasmu: {text}",
   "Notice: {text}": "Pemberitahuan: {text}",
-  "{n} Beans held in trust.|{n} Beans held in trust.": {
+  "{n} Bean held in trust.|{n} Beans held in trust.": {
     "other": "{n} kacang disimpan dalam jaminan."
   },
-  "Payment of {n} Beans released to you.|Payment of {n} Beans released to you.": {
+  "Payment of {n} Bean released to you.|Payment of {n} Beans released to you.": {
     "other": "Pembayaran sebesar {n} kacang dilepaskan kepadamu."
   },
-  "Payment of {n} Beans released to the provider.|Payment of {n} Beans released to the provider.": {
+  "Payment of {n} Bean released to the provider.|Payment of {n} Beans released to the provider.": {
     "other": "Pembayaran sebesar {n} kacang dilepaskan ke penyedia."
   },
   "🔒 {n} message from before you changed phones. Unlock →|🔒 {n} messages from before you changed phones. Unlock →": {
@@ -2197,7 +2191,7 @@
   "2 hours before": "2 jam sebelumnya",
   "1 hour before": "1 jam sebelumnya",
   "30 minutes before": "30 menit sebelumnya",
-  "{n} minutes before|{n} minutes before": {
+  "{n} minute before|{n} minutes before": {
     "other": "{n} menit sebelumnya"
   },
   "Same as phone": "Sama dengan ponsel",
@@ -2375,7 +2369,7 @@
   "Share a post to Pulse →": "Bagikan postingan ke Pulse →",
   "Confirm authentication to link a sign-in to your account.": "Konfirmasikan autentikasi untuk menautkan akun masuk ke akunmu.",
   "Sign-in failed. Try again.": "Gagal masuk. Coba lagi.",
-  "Please choose a name of at least {n} characters.|Please choose a name of at least {n} characters.": {
+  "Please choose a name of at least {n} character.|Please choose a name of at least {n} characters.": {
     "other": "Pilih nama minimal {n} karakter."
   },
   "Your join could not be completed. Please sign in and try again.": "Proses bergabungmu tidak dapat diselesaikan. Silakan masuk dan coba lagi.",
@@ -2518,7 +2512,7 @@
   "{n} vote|{n} votes": {
     "other": "{n} suara"
   },
-  "{n} credits|{n} credits": {
+  "{n} credit|{n} credits": {
     "other": "{n} kredit"
   },
   "HOW CREDITS ARE EARNED": "CARA MENDAPATKAN KREDIT",
@@ -2564,9 +2558,6 @@
   "{n}h left|{n}h left": {
     "other": "Sisa {n}j"
   },
-  "{n} days left|{n} days left": {
-    "other": "Sisa {n} hari"
-  },
   "Touches: {what}": "Terkait: {what}",
   "Not Logged In": "Belum Masuk",
   "You must be connected with an active account to vote.": "Kamu harus terhubung dengan akun aktif untuk memberikan suara.",
@@ -2590,10 +2581,10 @@
   "ℹ️ You have an open decision. Wait for it to conclude before opening another.": "ℹ️ Kamu memiliki keputusan yang masih terbuka. Tunggu hingga selesai sebelum membuka yang lain.",
   "No open decisions right now": "Tidak ada keputusan terbuka saat ini",
   "Community decisions appear here when members propose binding actions.": "Keputusan komunitas muncul di sini saat anggota mengajukan tindakan yang mengikat.",
-  "Balances are private: only the members who can vote in this see {name}'s balance and any debt. The Commons pool holds {n} beans.|Balances are private: only the members who can vote in this see {name}'s balance and any debt. The Commons pool holds {n} beans.": {
+  "Balances are private: only the members who can vote in this see {name}'s balance and any debt. The Commons pool holds {n} bean.|Balances are private: only the members who can vote in this see {name}'s balance and any debt. The Commons pool holds {n} beans.": {
     "other": "Saldo bersifat pribadi: hanya anggota yang dapat memilih di sini yang melihat saldo {name} dan utang apa pun. Pool Bersama menyimpan {n} kacang."
   },
-  "{name}'s balance is −{n} beans. Removing them charges that {n} to the Commons pool, which currently holds {pool}.|{name}'s balance is −{n} beans. Removing them charges that {n} to the Commons pool, which currently holds {pool}.": {
+  "{name}'s balance is −{n} bean. Removing them charges that {n} to the Commons pool, which currently holds {pool}.|{name}'s balance is −{n} beans. Removing them charges that {n} to the Commons pool, which currently holds {pool}.": {
     "other": "Saldo {name} adalah −{n} kacang. Menghapusnya membebankan {n} tersebut ke Pool Bersama, yang saat ini menyimpan {pool}."
   },
   "{name} has no debt. Removing them charges nothing to the Commons pool, which currently holds {pool}.": "{name} tidak memiliki utang. Menghapusnya tidak membebankan apa pun ke Pool Bersama, yang saat ini menyimpan {pool}.",
@@ -2609,7 +2600,7 @@
   "Tally: Yes {yes} ({pct}%) · No {no}": "Hasil: Ya {yes} ({pct}%) · Tidak {no}",
   "Needs {pct}%": "Perlu {pct}%",
   "Support progress": "Kemajuan dukungan",
-  "Votes: {count} (Cost: {n} credits)|Votes: {count} (Cost: {n} credits)": {
+  "Votes: {count} (Cost: {n} credit)|Votes: {count} (Cost: {n} credits)": {
     "other": "Suara: {count} (Biaya: {n} kredit)"
   },
   "Decrease votes": "Kurangi suara",
@@ -2670,13 +2661,13 @@
   "Option {n}": "Pilihan {n}",
   "Remove Option {n}": "Hapus Pilihan {n}",
   "DURATION": "DURASI",
-  "{n} Days duration, selected|{n} Days duration, selected": {
+  "{n} Day duration, selected|{n} Days duration, selected": {
     "other": "Durasi {n} hari, dipilih"
   },
-  "{n} Days duration|{n} Days duration": {
+  "{n} Day duration|{n} Days duration": {
     "other": "Durasi {n} hari"
   },
-  "{n} Days|{n} Days": {
+  "{n} Day|{n} Days": {
     "other": "{n} Hari"
   },
   "Open vote: members see who chose what": "Pemungutan suara terbuka: anggota melihat siapa memilih apa",
@@ -3145,7 +3136,7 @@
   "Your credit line is frozen": "Jalur kredit Anda dibekukan",
   "Your community's admins have frozen your credit line, so for now you can't spend into debit. You can still sell and receive Beans, and spend what you hold above zero. To ask why, or to have it opened again, ask one of the admins.": "Administrator komunitas Anda telah membekukan jalur kredit Anda, sehingga saat ini Anda tidak dapat berbelanja hingga saldo debit. Anda masih dapat menjual dan menerima kacang, dan membelanjakan apa yang Anda miliki di atas nol. Untuk menanyakan alasannya, atau agar dibuka kembali, hubungi salah satu administrator.",
   "Your community's admins have frozen the part of your credit line that comes from being a confirmed member; the rest works as before. To ask why, ask one of the admins.": "Administrator komunitas Anda telah membekukan bagian dari jalur kredit Anda yang berasal dari status anggota terkonfirmasi; sisanya berfungsi seperti sebelumnya. Untuk menanyakan alasannya, hubungi salah satu administrator.",
-  "You are {n} Beans in debit. Selling or receiving Beans brings you back up, and once you are above zero you can spend what you hold.|You are {n} Beans in debit. Selling or receiving Beans brings you back up, and once you are above zero you can spend what you hold.": {
+  "You are {n} Bean in debit. Selling or receiving Beans brings you back up, and once you are above zero you can spend what you hold.|You are {n} Beans in debit. Selling or receiving Beans brings you back up, and once you are above zero you can spend what you hold.": {
     "other": "Anda memiliki saldo debit sebesar {n} kacang. Menjual atau menerima kacang akan memulihkan saldo Anda, dan setelah Anda berada di atas nol, Anda dapat membelanjakan apa yang Anda miliki."
   },
   "Total\u0004price unit": "Total",
@@ -3227,10 +3218,10 @@
   "Invalid Backing": "Dukungan Tidak Valid",
   "Please enter 0 or a positive number of standing beans.": "Masukkan 0 atau angka positif kacang reputasi.",
   "Exceeds Available Standing": "Melebihi Reputasi yang Tersedia",
-  "You have {n} Beans of standing available to back this project.|You have {n} Beans of standing available to back this project.": {
+  "You have {n} Bean of standing available to back this project.|You have {n} Beans of standing available to back this project.": {
     "other": "Kamu memiliki {n} kacang reputasi yang tersedia untuk mendukung proyek ini."
   },
-  "You have {n} Beans of standing available to back this enterprise.|You have {n} Beans of standing available to back this enterprise.": {
+  "You have {n} Bean of standing available to back this enterprise.|You have {n} Beans of standing available to back this enterprise.": {
     "other": "Kamu memiliki {n} kacang reputasi yang tersedia untuk mendukung usaha ini."
   },
   "Request Submitted 🌱": "Permintaan Diajukan 🌱",
@@ -3258,7 +3249,7 @@
   "Leader role has been transferred.": "Peran pemimpin telah dialihkan.",
   "Lead keeper role has been transferred.": "Peran pengurus utama telah dialihkan.",
   "Succession Proposed 🌱": "Suksesi Diusulkan 🌱",
-  "Proposal submitted ({count} of {n} votes recorded).|Proposal submitted ({count} of {n} votes recorded).": {
+  "Proposal submitted ({count} of {n} vote recorded).|Proposal submitted ({count} of {n} votes recorded).": {
     "other": "Proposal diajukan ({count} dari {n} suara tercatat)."
   },
   "Proposal Failed": "Proposal Gagal",
@@ -3423,7 +3414,7 @@
   "Net change": "Perubahan bersih",
   "Loading ledger records…": "Memuat catatan buku besar…",
   "No transactions recorded for this period.": "Tidak ada transaksi yang tercatat untuk periode ini.",
-  "{flow}, {amount}, {what}, with {with}, {when}. Running balance {n} beans.|{flow}, {amount}, {what}, with {with}, {when}. Running balance {n} beans.": {
+  "{flow}, {amount}, {what}, with {with}, {when}. Running balance {n} bean.|{flow}, {amount}, {what}, with {with}, {when}. Running balance {n} beans.": {
     "other": "{flow}, {amount}, {what}, bersama {with}, {when}. Saldo berjalan {n} kacang."
   },
   "{flow} · with {name}": "{flow} · bersama {name}",
@@ -3533,7 +3524,7 @@
   "Nobody on the roll can be chosen for this.": "Tidak ada seorang pun dalam daftar yang dapat dipilih untuk ini.",
   "How many Beans?": "Berapa banyak Kacang?",
   "Amount in Beans": "Jumlah dalam Kacang",
-  "It holds {n} Beans now.|It holds {n} Beans now.": {
+  "It holds {n} Bean now.|It holds {n} Beans now.": {
     "other": "Memiliki {n} kacang saat ini."
   },
   "Pay Ali for the stall repairs": "Bayar Ali untuk perbaikan kios",
@@ -3667,10 +3658,10 @@
   "This enterprise is winding down. Listings are inactive and cannot be bought. Any keeper can stop this during the 7-day grace period.": "Usaha ini dalam masa tenggang 7 hari sebelum ditutup secara permanen. Pengurus mana pun dapat membatalkannya kapan saja.",
   "The 7-day grace period has elapsed. Ready to be finalised.": "Masa tenggang 7 hari telah berakhir. Siap untuk diselesaikan.",
   "Paused for the season": "Dijeda untuk musim",
-  "Paused for the season. Credit held at {n} beans until {date}.|Paused for the season. Credit held at {n} beans until {date}.": {
+  "Paused for the season. Credit held at {n} bean until {date}.|Paused for the season. Credit held at {n} beans until {date}.": {
     "other": "Dijeda untuk musim. Kredit ditahan pada {n} kacang hingga {date}."
   },
-  "Paused for the season. Credit held at {n} beans.|Paused for the season. Credit held at {n} beans.": {
+  "Paused for the season. Credit held at {n} bean.|Paused for the season. Credit held at {n} beans.": {
     "other": "Dijeda untuk musim. Kredit ditahan pada {n} kacang."
   },
   "Listings are paused and cannot be bought right now.": "Listing dijeda dan tidak dapat dibeli saat ini.",
@@ -3684,10 +3675,10 @@
   "Cannot wind up an enterprise in deficit ({amount} 🫘). Debt must be resolved or written off first.": "Tidak dapat menutup usaha dalam kondisi defisit ({amount} 🫘). Hutang harus diselesaikan atau dihapuskan terlebih dahulu.",
   "Cancelling wind-up restores {name} to active status immediately. Collaborators remain appointed and listings can resume.": "Membatalkan penutupan akan memulihkan {name} ke status aktif dengan segera. Kolaborator tetap ditunjuk dan listing dapat dilanjutkan.",
   "Cancelling wind-up restores {name} to active status immediately. Keepers remain appointed and listings can resume.": "Membatalkan penutupan akan memulihkan {name} ke status aktif dengan segera. Pengurus tetap ditunjuk dan listing dapat dilanjutkan.",
-  "The 7-day grace period has elapsed. Finalising sweeps {n} beans to the Commons, releases all collaborators, and closes {name} for good.|The 7-day grace period has elapsed. Finalising sweeps {n} beans to the Commons, releases all collaborators, and closes {name} for good.": {
+  "The 7-day grace period has elapsed. Finalising sweeps {n} bean to the Commons, releases all collaborators, and closes {name} for good.|The 7-day grace period has elapsed. Finalising sweeps {n} beans to the Commons, releases all collaborators, and closes {name} for good.": {
     "other": "Masa tenggang 7 hari telah berakhir. Menyelesaikan akan menyapu {n} kacang ke sarana bersama, melepaskan semua kolaborator, dan menutup {name} untuk selamanya."
   },
-  "The 7-day grace period has elapsed. Finalising sweeps {n} beans to the Commons, releases all keepers, and closes {name} for good.|The 7-day grace period has elapsed. Finalising sweeps {n} beans to the Commons, releases all keepers, and closes {name} for good.": {
+  "The 7-day grace period has elapsed. Finalising sweeps {n} bean to the Commons, releases all keepers, and closes {name} for good.|The 7-day grace period has elapsed. Finalising sweeps {n} beans to the Commons, releases all keepers, and closes {name} for good.": {
     "other": "Masa tenggang 7 hari telah berakhir. Menyelesaikan akan menyapu {n} kacang ke sarana bersama, melepaskan semua pengurus, dan menutup {name} untuk selamanya."
   },
   "Project closed permanently.": "Proyek ditutup secara permanen.",
@@ -3758,16 +3749,16 @@
   "A member": "Seorang anggota",
   "Removing {name} as a collaborator": "Menghapus {name} sebagai kolaborator",
   "Removing {name} as a keeper": "Menghapus {name} sebagai pengurus",
-  "Adding {name} as a collaborator, backing {n} beans|Adding {name} as a collaborator, backing {n} beans": {
+  "Adding {name} as a collaborator, backing {n} bean|Adding {name} as a collaborator, backing {n} beans": {
     "other": "Menambahkan {name} sebagai kolaborator, mendukung {n} kacang"
   },
-  "Adding {name} as a collaborator, with {n} beans of named backing|Adding {name} as a collaborator, with {n} beans of named backing": {
+  "Adding {name} as a collaborator, with {n} bean of named backing|Adding {name} as a collaborator, with {n} beans of named backing": {
     "other": "Menambahkan {name} sebagai kolaborator, dengan {n} kacang dukungan bernama"
   },
-  "Adding {name} as a keeper, backing {n} beans|Adding {name} as a keeper, backing {n} beans": {
+  "Adding {name} as a keeper, backing {n} bean|Adding {name} as a keeper, backing {n} beans": {
     "other": "Menambahkan {name} sebagai pengurus, mendukung {n} kacang"
   },
-  "Adding {name} as a keeper, with {n} beans of named backing|Adding {name} as a keeper, with {n} beans of named backing": {
+  "Adding {name} as a keeper, with {n} bean of named backing|Adding {name} as a keeper, with {n} beans of named backing": {
     "other": "Menambahkan {name} sebagai pengurus, dengan {n} kacang dukungan bernama"
   },
   "Adding {name} as a collaborator": "Menambahkan {name} sebagai kolaborator",
@@ -3792,10 +3783,10 @@
   "The lead keeper approved you. You become a keeper when the other keepers' 3-day objection window ends ({time}).": "Pengurus utama menyetujuimu. Kamu menjadi pengurus saat jendela keberatan 3 hari dari pengurus lain berakhir ({time}).",
   "Their standing covers this pledge.": "Reputasi mereka mencakup komitmen ini.",
   "Their standing doesn't cover this pledge right now, so it can't be approved yet.": "Reputasi mereka saat ini tidak mencakup komitmen ini, jadi belum dapat disetujui.",
-  "{yes} yes, {no} no. Needs {need} yes of {n} collaborators.|{yes} yes, {no} no. Needs {need} yes of {n} collaborators.": {
+  "{yes} yes, {no} no. Needs {need} yes of {n} collaborator.|{yes} yes, {no} no. Needs {need} yes of {n} collaborators.": {
     "other": "{yes} ya, {no} tidak. Membutuhkan {need} ya dari {n} kolaborator."
   },
-  "{yes} yes, {no} no. Needs {need} yes of {n} keepers.|{yes} yes, {no} no. Needs {need} yes of {n} keepers.": {
+  "{yes} yes, {no} no. Needs {need} yes of {n} keeper.|{yes} yes, {no} no. Needs {need} yes of {n} keepers.": {
     "other": "{yes} ya, {no} tidak. Membutuhkan {need} ya dari {n} pengurus."
   },
   "Open for 14 days: {time}.": "Terbuka selama 14 hari: {time}.",
@@ -3810,10 +3801,10 @@
   "The candidate is no longer an active keeper.": "Kandidat bukan lagi pengurus aktif.",
   "NEW LEADER CHOSEN AUTOMATICALLY": "PEMIMPIN BARU DIPILIH SECARA OTOMATIS",
   "NEW LEAD CHOSEN AUTOMATICALLY": "PEMIMPIN UTAMA BARU DIPILIH SECARA OTOMATIS",
-  "LEADER INACTIVE ({n} DAYS)|LEADER INACTIVE ({n} DAYS)": {
+  "LEADER INACTIVE ({n} DAY)|LEADER INACTIVE ({n} DAYS)": {
     "other": "PEMIMPIN TIDAK AKTIF ({n} HARI)"
   },
-  "LEAD KEEPER INACTIVE ({n} DAYS)|LEAD KEEPER INACTIVE ({n} DAYS)": {
+  "LEAD KEEPER INACTIVE ({n} DAY)|LEAD KEEPER INACTIVE ({n} DAYS)": {
     "other": "PENGURUS UTAMA TIDAK AKTIF ({n} HARI)"
   },
   "{name} became leader automatically as the longest-serving collaborator. The other collaborators can choose someone else now. More than half of the other collaborators saying yes moves the leader role. Each proposal is open for 14 days.": "{name} otomatis menjadi pemimpin sebagai kolaborator yang paling lama menjabat. Kolaborator lain dapat memilih orang lain sekarang. Persetujuan lebih dari setengah kolaborator lain memindahkan peran pemimpin. Setiap proposal terbuka selama 14 hari.",
@@ -3853,7 +3844,7 @@
   "This community already has an owner": "Komunitas ini sudah memiliki pemilik",
   "Only a server with no owner yet can be claimed. Ask its owner to make you one.": "Hanya server yang belum memiliki pemilik yang dapat diklaim. Minta pemiliknya untuk menjadikanmu pemilik juga.",
   "This server has no claim code. Restart it to make one.": "Server ini tidak memiliki kode klaim. Mulai ulang untuk membuatnya.",
-  "The server is busy. Try again in {n} seconds.|The server is busy. Try again in {n} seconds.": {
+  "The server is busy. Try again in {n} second.|The server is busy. Try again in {n} seconds.": {
     "other": "Server sedang sibuk. Coba lagi dalam {n} detik."
   },
   "The server is busy. Try again in a moment.": "Server sedang sibuk. Coba lagi sebentar lagi.",
@@ -4369,7 +4360,7 @@
   "From {address}": "Dari {address}",
   "On the computer, type {code}": "Di komputer, ketik {code}",
   "Done ({time})": "Selesai ({time})",
-  "Too many tries from this network. Wait {n} seconds and try again.|Too many tries from this network. Wait {n} seconds and try again.": {
+  "Too many tries from this network. Wait {n} second and try again.|Too many tries from this network. Wait {n} seconds and try again.": {
     "other": "Terlalu banyak percobaan dari jaringan ini. Tunggu {n} detik dan coba lagi."
   },
   "You are still a member of {names}.": "Kamu masih menjadi anggota {names}.",
@@ -4840,8 +4831,6 @@
   "Hey there! Take the 60-second working style quiz on your profile so we can see how we work best together! ⚡": "Halo! Ikuti kuis gaya kerja 60 detik di profilmu agar kita bisa melihat cara terbaik bekerja sama! ⚡",
   "💬 Nudge {name} in Chat": "💬 Sapa {name} di Obrolan",
   "💬 Nudge Member in Chat": "💬 Sapa Anggota di Obrolan",
-  "Trades": "Transaksi",
-  "Partners": "Mitra",
   "Completion": "Penyelesaian",
   "👥 {n} connection in common|👥 {n} connections in common": {
     "other": "👥 {n} koneksi bersama"
@@ -4918,7 +4907,7 @@
   "Show {place} on a map": "Tampilkan {place} di peta",
   "Show on map": "Tampilkan di peta",
   "NOTE FOR PEOPLE WHO ARE GOING": "CATATAN UNTUK ORANG YANG HADIR",
-  "Who's going, {n} replies|Who's going, {n} replies": {
+  "Who's going, {n} reply|Who's going, {n} replies": {
     "other": "Siapa yang hadir, {n} balasan"
   },
   "Who's going ({n})": "Siapa yang hadir ({n})",
@@ -4934,7 +4923,7 @@
   "2 hours": "2 jam",
   "1 hour": "1 jam",
   "30 minutes": "30 menit",
-  "{n} minutes|{n} minutes": {
+  "{n} minute|{n} minutes": {
     "other": "{n} menit"
   },
   "Off\u0004reminder": "Mati",
@@ -5092,7 +5081,7 @@
   "Offer →": "Penawaran →",
   "Report price estimate for {name}": "Laporkan perkiraan harga untuk {name}",
   "💡 Community Pricing Guide": "💡 Panduan Harga Komunitas",
-  "{n} items & services benchmarked|{n} items & services benchmarked": {
+  "{n} item or service benchmarked|{n} items & services benchmarked": {
     "other": "{n} barang & layanan menjadi acuan"
   },
   "Close pricing guide": "Tutup panduan harga",
@@ -5160,7 +5149,7 @@
   },
   "Near {name}": "Dekat {name}",
   "Near the place you typed": "Dekat tempat yang kamu ketik",
-  "{amount} Beans|{amount} Beans": {
+  "{amount} Bean|{amount} Beans": {
     "other": "{amount} kacang"
   },
   "Pay the Commons": "Bayar ke Sarana Bersama",
@@ -5612,7 +5601,7 @@
   "\"{title}\" stayed behind: {reason}": "\"{title}\" tertinggal: {reason}",
   "{name} takes a Need once you have listed an Offer there. List one, and you will be asked again.": "{name} menerima Permintaan setelah Anda mencantumkan Penawaran di sana. Cantumkan satu, dan Anda akan ditanya lagi.",
   "Poll": "Jajak pendapat",
-  "Only confirmed members, past {pct}% of their floor or in debit with no sale for {n} days. Their trades are never shown.|Only confirmed members, past {pct}% of their floor or in debit with no sale for {n} days. Their trades are never shown.": {
+  "Only confirmed members, past {pct}% of their floor or in debit with no sale for {n} day. Their trades are never shown.|Only confirmed members, past {pct}% of their floor or in debit with no sale for {n} days. Their trades are never shown.": {
     "other": "Hanya anggota terkonfirmasi, melewati {pct}% dari batas bawah mereka atau dalam saldo debet tanpa penjualan selama {n} hari. Transaksi mereka tidak pernah ditampilkan."
   },
   "Stop taking questions": "Berhenti menerima pertanyaan",
@@ -6607,16 +6596,16 @@
   "The credit line held for the pause ends in {n} day|The credit line held for the pause ends in {n} days": {
     "other": "Batas kredit yang ditahan selama jeda berakhir dalam {n} hari"
   },
-  "Pausing for the season holds your credit line at {n} beans until {date} and pauses active listings so members cannot buy. Any collaborator can resume at any time.|Pausing for the season holds your credit line at {n} beans until {date} and pauses active listings so members cannot buy. Any collaborator can resume at any time.": {
+  "Pausing for the season holds your credit line at {n} bean until {date} and pauses active listings so members cannot buy. Any collaborator can resume at any time.|Pausing for the season holds your credit line at {n} beans until {date} and pauses active listings so members cannot buy. Any collaborator can resume at any time.": {
     "other": "Menjeda untuk musim menahan batas kreditmu pada {n} kacang hingga {date} dan menjeda listing aktif sehingga anggota tidak dapat membeli. Kolaborator mana pun dapat melanjutkannya kapan saja."
   },
-  "Pausing for the season holds your credit line at {n} beans for up to 90 days and pauses active listings so members cannot buy. Any collaborator can resume at any time.|Pausing for the season holds your credit line at {n} beans for up to 90 days and pauses active listings so members cannot buy. Any collaborator can resume at any time.": {
+  "Pausing for the season holds your credit line at {n} bean for up to 90 days and pauses active listings so members cannot buy. Any collaborator can resume at any time.|Pausing for the season holds your credit line at {n} beans for up to 90 days and pauses active listings so members cannot buy. Any collaborator can resume at any time.": {
     "other": "Menjeda untuk musim menahan batas kreditmu pada {n} kacang hingga 90 hari dan menjeda listing aktif sehingga anggota tidak dapat membeli. Kolaborator mana pun dapat melanjutkannya kapan saja."
   },
-  "Pausing for the season holds your credit line at {n} beans until {date} and pauses active listings so members cannot buy. Any keeper can resume at any time.|Pausing for the season holds your credit line at {n} beans until {date} and pauses active listings so members cannot buy. Any keeper can resume at any time.": {
+  "Pausing for the season holds your credit line at {n} bean until {date} and pauses active listings so members cannot buy. Any keeper can resume at any time.|Pausing for the season holds your credit line at {n} beans until {date} and pauses active listings so members cannot buy. Any keeper can resume at any time.": {
     "other": "Menjeda untuk musim menahan batas kreditmu pada {n} kacang hingga {date} dan menjeda listing aktif sehingga anggota tidak dapat membeli. Pengurus mana pun dapat melanjutkannya kapan saja."
   },
-  "Pausing for the season holds your credit line at {n} beans for up to 90 days and pauses active listings so members cannot buy. Any keeper can resume at any time.|Pausing for the season holds your credit line at {n} beans for up to 90 days and pauses active listings so members cannot buy. Any keeper can resume at any time.": {
+  "Pausing for the season holds your credit line at {n} bean for up to 90 days and pauses active listings so members cannot buy. Any keeper can resume at any time.|Pausing for the season holds your credit line at {n} beans for up to 90 days and pauses active listings so members cannot buy. Any keeper can resume at any time.": {
     "other": "Menjeda untuk musim menahan batas kreditmu pada {n} kacang hingga 90 hari dan menjeda listing aktif sehingga anggota tidak dapat membeli. Pengurus mana pun dapat melanjutkannya kapan saja."
   },
   "Resuming reactivates all listings and restores the credit line to normal daily calculation.": "Melanjutkan akan mengaktifkan kembali semua listing dan memulihkan batas kredit ke perhitungan harian normal.",
@@ -6906,6 +6895,15 @@
   "Photo failed to load": "Foto gagal dimuat",
   "Next ({n} of {count})": "Lanjut ({n} dari {count})",
   "Posting here needs a photo you choose.": "Untuk memposting di sini, kamu butuh foto yang kamu pilih sendiri.",
+  "Friend|Friends": {
+    "other": "Teman"
+  },
+  "Trade|Trades": {
+    "other": "Transaksi"
+  },
+  "Partner|Partners": {
+    "other": "Mitra"
+  },
   "Delete this post": "Hapus postingan ini",
   "Delete this post?": "Hapus postingan ini?",
   "\"{title}\" will be permanently removed from The Pulse.": "\"{title}\" akan dihapus secara permanen dari The Pulse.",

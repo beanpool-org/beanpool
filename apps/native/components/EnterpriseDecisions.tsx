@@ -282,7 +282,7 @@ function ProposeScopedDecision({ treasuryKey, me, roll, balance, earnedSurplus, 
                                     value={amountText} onChangeText={setAmountText} keyboardType="decimal-pad" placeholder="40"
                                     placeholderTextColor={colors.text.muted} style={s.input} accessibilityLabel={t('Amount in Beans')}
                                 />
-                                <Text style={s.note}>{tn(Math.max(0, balance) / 100, 'It holds {n} Beans now.', 'It holds {n} Beans now.', { n: beansHeld(balance) })}</Text>
+                                <Text style={s.note}>{tn(Math.max(0, balance) / 100, 'It holds {n} Bean now.', 'It holds {n} Beans now.', { n: beansHeld(balance) })}</Text>
                                 {amountError && <Text style={s.error}>{amountError}</Text>}
                                 {amount && 'amount' in amount && person && <Text style={s.fee}>{payOutFeeWords(amount.amount, person.name)}</Text>}
                                 <Text style={s.note}>{wageNoteWords(wageSurplus, lifecycle)}</Text>

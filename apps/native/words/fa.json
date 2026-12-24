@@ -844,7 +844,7 @@
   "/ Dy\u0004price per day": "/ روز",
   "/ Wk\u0004price per week": "/ هفته",
   "/ Mo\u0004price per month": "/ ماه",
-  "({average}) • {n} Reviews|({average}) • {n} Reviews": {
+  "({average}) • {n} Review|({average}) • {n} Reviews": {
     "one": "({average}) • {n} نظر",
     "other": "({average}) • {n} نظر"
   },
@@ -960,11 +960,11 @@
   "⏳ Pending Confirmation": "⏳ در انتظار تأیید",
   "🤝 Accept Offer": "🤝 پذیرش پیشنهاد",
   "✋ Fulfillment Requests ({n})": "✋ درخواست‌های انجام ({n})",
-  "★ {average} ({n} reviews)|★ {average} ({n} reviews)": {
+  "★ {average} ({n} review)|★ {average} ({n} reviews)": {
     "one": "★ {average} ({n} نظر)",
     "other": "★ {average} ({n} نظر)"
   },
-  "{n} hours estimated|{n} hours estimated": {
+  "{n} hour estimated|{n} hours estimated": {
     "one": "{n} ساعت تخمینی",
     "other": "{n} ساعت تخمینی"
   },
@@ -1033,7 +1033,7 @@
   "Recent Activity": "فعالیت اخیر",
   "Member": "عضو",
   "{actor} joined the community": "{actor} به جامعه پیوست",
-  "{actor} traded with {target} for {n} Beans|{actor} traded with {target} for {n} Beans": {
+  "{actor} traded with {target} for {n} Bean|{actor} traded with {target} for {n} Beans": {
     "one": "{actor} با {target} برای {n} لوبیا معامله کرد",
     "other": "{actor} با {target} برای {n} لوبیا معامله کردند"
   },
@@ -1138,7 +1138,7 @@
     "other": "📊 در مجموع {n} رأی ثبت شدند"
   },
   "Hide voters list": "پنهان کردن فهرست رأی‌دهندگان",
-  "View voters list, {n} votes|View voters list, {n} votes": {
+  "View voters list, {n} vote|View voters list, {n} votes": {
     "one": "مشاهده فهرست رأی‌دهندگان، {n} رأی",
     "other": "مشاهده فهرست رأی‌دهندگان، {n} رأی"
   },
@@ -1177,10 +1177,6 @@
   "Edit Your Review": "ویرایش نظر شما",
   "Deal Complete!": "معامله تکمیل شد!",
   "How was your experience with {name}?": "تجربه شما با {name} چطور بود؟",
-  "Rate {n} stars|Rate {n} stars": {
-    "one": "امتیاز {n} ستاره",
-    "other": "امتیاز {n} ستاره"
-  },
   "Review comment": "توضیحات نظر",
   "Write a short review (optional)...": "یک نظر کوتاه بنویسید (اختیاری)...",
   "Skip for now": "فعلاً رد شوید",
@@ -1333,7 +1329,7 @@
   "Remove {name} from your friends?": "{name} از دوستان شما حذف شود؟",
   "Search callsign or public key": "جستجوی شناسه کاربری یا کلید عمومی",
   "🔍 Search callsign or public key...": "🔍 جستجوی شناسه کاربری یا کلید عمومی...",
-  "{n} members on this node. Tap {add} to follow as a friend.|{n} members on this node. Tap {add} to follow as a friend.": {
+  "{n} member on this node. Tap {add} to follow as a friend.|{n} members on this node. Tap {add} to follow as a friend.": {
     "one": "{n} عضو در این گره. برای دنبال کردن به عنوان دوست روی {add} بزنید.",
     "other": "{n} عضو در این گره. برای دنبال کردن به عنوان دوست روی {add} بزنید."
   },
@@ -1398,7 +1394,7 @@
   "Send Photo": "ارسال عکس",
   "Permission needed": "دسترسی لازم است",
   "Camera access is required.": "دسترسی به دوربین لازم است.",
-  "Release {n} Beans to the provider? This action cannot be undone.|Release {n} Beans to the provider? This action cannot be undone.": {
+  "Release {n} Bean to the provider? This action cannot be undone.|Release {n} Beans to the provider? This action cannot be undone.": {
     "one": "{n} لوبیا به ارائه‌دهنده آزاد شود؟ این اقدام غیرقابل بازگشت است.",
     "other": "{n} لوبیا به ارائه‌دهنده آزاد شود؟ این اقدام غیرقابل بازگشت است."
   },
@@ -1408,7 +1404,7 @@
   "Could not release the Beans.": "آزادسازی لوبیاها انجام نشد.",
   "Keep": "نگه‌داشتن",
   "Deal": "معامله",
-  "Release {n} Beans to the provider? This action is final.|Release {n} Beans to the provider? This action is final.": {
+  "Release {n} Bean to the provider? This action is final.|Release {n} Beans to the provider? This action is final.": {
     "one": "{n} لوبیا به ارائه‌دهنده آزاد شود؟ این اقدام نهایی است.",
     "other": "{n} لوبیا به ارائه‌دهنده آزاد شود؟ این اقدام نهایی است."
   },
@@ -1434,13 +1430,9 @@
   "Leave a review for {title}": "ثبت نظر برای {title}",
   "Leave a review for deal": "ثبت نظر برای معامله",
   "⭐ Review": "⭐ نظر",
-  "{n} Beans / hr|{n} Beans / hr": {
+  "{n} Bean / hr|{n} Beans / hr": {
     "one": "{n} لوبیا در ساعت",
     "other": "{n} لوبیا در ساعت"
-  },
-  "{n} Beans|{n} Beans": {
-    "one": "{n} لوبیا",
-    "other": "{n} لوبیا"
   },
   "⚠️ Action needed: release the Beans": "⚠️ اقدام لازم است: لوبیاها را آزاد کنید",
   "Only release the Beans once the provider has done what you agreed. This can't be undone.": "لوبیاها را فقط وقتی آزاد کنید که ارائه‌دهنده کاری را که توافق کرده بودید انجام داده باشد. این اقدام غیرقابل بازگشت است.",
@@ -1538,11 +1530,11 @@
     "one": "{n} دعوت‌نامه ارسال شد. به محض پیوستن افراد، آن‌ها را اینجا خواهید دید.",
     "other": "{n} دعوت‌نامه ارسال شد. به محض پیوستن افراد، آن‌ها را اینجا خواهید دید."
   },
-  "Securing the chat for {n} people|Securing the chat for {n} people": {
+  "Securing the chat for {n} person|Securing the chat for {n} people": {
     "one": "در حال امن‌سازی گفتگو برای {n} نفر",
     "other": "در حال امن‌سازی گفتگو برای {n} نفر"
   },
-  "Securing the chat for {n} people… {done} of {n}|Securing the chat for {n} people… {done} of {n}": {
+  "Securing the chat for {n} person… {done} of {n}|Securing the chat for {n} people… {done} of {n}": {
     "one": "در حال امن‌سازی گفتگو برای {n} نفر… {done} از {n}",
     "other": "در حال امن‌سازی گفتگو برای {n} نفر… {done} از {n}"
   },
@@ -1577,7 +1569,7 @@
   "Couldn't reach your community. Check your connection and try again.": "ارتباط با جامعه شما برقرار نشد. اتصال خود را بررسی کرده و دوباره امتحان کنید.",
   "Asked today": "امروز درخواست داده",
   "Asked yesterday": "دیروز درخواست داده",
-  "Asked {n} days ago|Asked {n} days ago": {
+  "Asked {n} day ago|Asked {n} days ago": {
     "one": "{n} روز پیش درخواست داده",
     "other": "{n} روز پیش درخواست داده"
   },
@@ -1690,15 +1682,15 @@
   "This phone knew this name on another key, and the new key hasn't confirmed it was theirs.": "این گوشی این نام را با کلید دیگری می‌شناخت و کلید جدید هنوز تأیید نکرده که متعلق به همان فرد است.",
   "From your community's admins: {text}": "از طرف مدیران جامعه شما: {text}",
   "Notice: {text}": "توجه: {text}",
-  "{n} Beans held in trust.|{n} Beans held in trust.": {
+  "{n} Bean held in trust.|{n} Beans held in trust.": {
     "one": "{n} لوبیا در امانت نگهداری می‌شود.",
     "other": "{n} لوبیا در امانت نگهداری می‌شود."
   },
-  "Payment of {n} Beans released to you.|Payment of {n} Beans released to you.": {
+  "Payment of {n} Bean released to you.|Payment of {n} Beans released to you.": {
     "one": "پرداخت {n} لوبیا به شما آزاد شد.",
     "other": "پرداخت {n} لوبیا به شما آزاد شد."
   },
-  "Payment of {n} Beans released to the provider.|Payment of {n} Beans released to the provider.": {
+  "Payment of {n} Bean released to the provider.|Payment of {n} Beans released to the provider.": {
     "one": "پرداخت {n} لوبیا به ارائه‌دهنده آزاد شد.",
     "other": "پرداخت {n} لوبیا به ارائه‌دهنده آزاد شد."
   },
@@ -2293,7 +2285,7 @@
   "2 hours before": "۲ ساعت قبل",
   "1 hour before": "۱ ساعت قبل",
   "30 minutes before": "۳۰ دقیقه قبل",
-  "{n} minutes before|{n} minutes before": {
+  "{n} minute before|{n} minutes before": {
     "one": "{n} دقیقه قبل",
     "other": "{n} دقیقه قبل"
   },
@@ -2482,7 +2474,7 @@
   "Share a post to Pulse →": "اشتراک‌گذاری پست در نبض →",
   "Confirm authentication to link a sign-in to your account.": "برای پیوند دادن یک روش ورود به حسابتان، احراز هویت را تأیید کنید.",
   "Sign-in failed. Try again.": "ورود ناموفق بود. دوباره امتحان کنید.",
-  "Please choose a name of at least {n} characters.|Please choose a name of at least {n} characters.": {
+  "Please choose a name of at least {n} character.|Please choose a name of at least {n} characters.": {
     "one": "لطفاً نامی با حداقل {n} نویسه انتخاب کنید.",
     "other": "لطفاً نامی با حداقل {n} نویسه انتخاب کنید."
   },
@@ -2627,7 +2619,7 @@
     "one": "{n} رأی",
     "other": "{n} رأی"
   },
-  "{n} credits|{n} credits": {
+  "{n} credit|{n} credits": {
     "one": "{n} اعتبار",
     "other": "{n} اعتبار"
   },
@@ -2676,10 +2668,6 @@
     "one": "{n} ساعت باقی‌مانده",
     "other": "{n} ساعت باقی‌مانده"
   },
-  "{n} days left|{n} days left": {
-    "one": "{n} روز باقی‌مانده",
-    "other": "{n} روز باقی‌مانده"
-  },
   "Touches: {what}": "مربوط به: {what}",
   "Not Logged In": "وارد حساب نشده‌اید",
   "You must be connected with an active account to vote.": "برای رأی دادن باید با یک حساب فعال متصل باشید.",
@@ -2705,11 +2693,11 @@
   "ℹ️ You have an open decision. Wait for it to conclude before opening another.": "ℹ️ شما یک تصمیم‌گیری باز دارید. قبل از باز کردن موردی دیگر، منتظر نتیجه آن بمانید.",
   "No open decisions right now": "در حال حاضر هیچ تصمیم‌گیری بازی وجود ندارد",
   "Community decisions appear here when members propose binding actions.": "هنگامی که اعضا اقداماتی الزام‌آور پیشنهاد کنند، تصمیم‌گیری‌های جامعه در اینجا نمایش داده می‌شوند.",
-  "Balances are private: only the members who can vote in this see {name}'s balance and any debt. The Commons pool holds {n} beans.|Balances are private: only the members who can vote in this see {name}'s balance and any debt. The Commons pool holds {n} beans.": {
+  "Balances are private: only the members who can vote in this see {name}'s balance and any debt. The Commons pool holds {n} bean.|Balances are private: only the members who can vote in this see {name}'s balance and any debt. The Commons pool holds {n} beans.": {
     "one": "موجودی‌ها خصوصی هستند: فقط اعضایی که می‌توانند در این مورد رأی دهند، موجودی و بدهی احتمالی {name} را می‌بینند. صندوق مشترک حاوی {n} لوبیا است.",
     "other": "موجودی‌ها خصوصی هستند: فقط اعضایی که می‌توانند در این مورد رأی دهند، موجودی و بدهی احتمالی {name} را می‌بینند. صندوق مشترک حاوی {n} لوبیا است."
   },
-  "{name}'s balance is −{n} beans. Removing them charges that {n} to the Commons pool, which currently holds {pool}.|{name}'s balance is −{n} beans. Removing them charges that {n} to the Commons pool, which currently holds {pool}.": {
+  "{name}'s balance is −{n} bean. Removing them charges that {n} to the Commons pool, which currently holds {pool}.|{name}'s balance is −{n} beans. Removing them charges that {n} to the Commons pool, which currently holds {pool}.": {
     "one": "موجودی {name} برابر −{n} لوبیا است. حذف او این {n} را از صندوق مشترک کسر می‌کند، که در حال حاضر حاوی {pool} است.",
     "other": "موجودی {name} برابر −{n} لوبیا است. حذف او این {n} را از صندوق مشترک کسر می‌کند، که در حال حاضر حاوی {pool} است."
   },
@@ -2726,7 +2714,7 @@
   "Tally: Yes {yes} ({pct}%) · No {no}": "شمارش: بله {yes} ({pct}%) · خیر {no}",
   "Needs {pct}%": "نیاز به {pct}% دارد",
   "Support progress": "پیشرفت حمایت",
-  "Votes: {count} (Cost: {n} credits)|Votes: {count} (Cost: {n} credits)": {
+  "Votes: {count} (Cost: {n} credit)|Votes: {count} (Cost: {n} credits)": {
     "one": "آرا: {count} (هزینه: {n} اعتبار)",
     "other": "آرا: {count} (هزینه: {n} اعتبار)"
   },
@@ -2788,15 +2776,15 @@
   "Option {n}": "گزینه {n}",
   "Remove Option {n}": "حذف گزینه {n}",
   "DURATION": "مدت زمان",
-  "{n} Days duration, selected|{n} Days duration, selected": {
+  "{n} Day duration, selected|{n} Days duration, selected": {
     "one": "مدت {n} روز، انتخاب‌شده",
     "other": "مدت {n} روز، انتخاب‌شده"
   },
-  "{n} Days duration|{n} Days duration": {
+  "{n} Day duration|{n} Days duration": {
     "one": "مدت {n} روز",
     "other": "مدت {n} روز"
   },
-  "{n} Days|{n} Days": {
+  "{n} Day|{n} Days": {
     "one": "{n} روز",
     "other": "{n} روز"
   },
@@ -3284,7 +3272,7 @@
   "Your credit line is frozen": "خط اعتباری شما مسدود شده است",
   "Your community's admins have frozen your credit line, so for now you can't spend into debit. You can still sell and receive Beans, and spend what you hold above zero. To ask why, or to have it opened again, ask one of the admins.": "مدیران جامعه خط اعتباری شما را مسدود کرده‌اند، از این رو فعلاً نمی‌توانید موجودی منفی داشته باشید. همچنان می‌توانید لوبیا بفروشید یا بگیرید، و موجودی بالای صفر را خرج کنید. برای اطلاع از دلیل یا بازگشایی آن به یکی از مدیران پیام دهید.",
   "Your community's admins have frozen the part of your credit line that comes from being a confirmed member; the rest works as before. To ask why, ask one of the admins.": "مدیران جامعه بخشی از خط اعتباری شما را که ناشی از عضویت تأییدشده است موقتاً مسدود کرده‌اند؛ بقیه خط مانند قبل کار می‌کند. برای علت آن از یکی از مدیران بپرسید.",
-  "You are {n} Beans in debit. Selling or receiving Beans brings you back up, and once you are above zero you can spend what you hold.|You are {n} Beans in debit. Selling or receiving Beans brings you back up, and once you are above zero you can spend what you hold.": {
+  "You are {n} Bean in debit. Selling or receiving Beans brings you back up, and once you are above zero you can spend what you hold.|You are {n} Beans in debit. Selling or receiving Beans brings you back up, and once you are above zero you can spend what you hold.": {
     "one": "شما {n} لوبیا بدهکار هستید. با فروش کالا یا دریافت لوبیا دوباره مثبت می‌شوید و بالای صفر می‌توانید اعتبارتان را خرج کنید.",
     "other": "شما {n} لوبیا بدهکار هستید. با فروش کالا یا دریافت لوبیا دوباره مثبت می‌شوید و بالای صفر می‌توانید اعتبارتان را خرج کنید."
   },
@@ -3487,11 +3475,11 @@
   "This enterprise is winding down. Listings are inactive and cannot be bought. Any keeper can stop this during the 7-day grace period.": "این طرح تجاری در حال جمع‌آوری است. آگهی‌ها غیرفعال هستند و قابل خرید نیستند. هر مدیری می‌تواند طی مهلت ۷ روزه مانع از آن شود.",
   "The 7-day grace period has elapsed. Ready to be finalised.": "مهلت ۷ روزه به پایان رسیده است. آماده نهایی‌سازی.",
   "Paused for the season": "متوقف به دلیل پایان فصل",
-  "Paused for the season. Credit held at {n} beans until {date}.|Paused for the season. Credit held at {n} beans until {date}.": {
+  "Paused for the season. Credit held at {n} bean until {date}.|Paused for the season. Credit held at {n} beans until {date}.": {
     "one": "به دلیل پایان فصل متوقف شد. اعتبار تا {date} در سطح {n} لوبیا حفظ می‌شود.",
     "other": "به دلیل پایان فصل متوقف شد. اعتبار تا {date} در سطح {n} لوبیا حفظ می‌شود."
   },
-  "Paused for the season. Credit held at {n} beans.|Paused for the season. Credit held at {n} beans.": {
+  "Paused for the season. Credit held at {n} bean.|Paused for the season. Credit held at {n} beans.": {
     "one": "به دلیل پایان فصل متوقف شد. اعتبار در سطح {n} لوبیا حفظ می‌شود.",
     "other": "به دلیل پایان فصل متوقف شد. اعتبار در سطح {n} لوبیا حفظ می‌شود."
   },
@@ -3508,11 +3496,11 @@
   "Cannot wind up an enterprise in deficit ({amount} 🫘). Debt must be resolved or written off first.": "نمی‌توان طرح تجاری‌ای را که دارای کسری است ({amount} 🫘) تصفیه کرد. بدهی ابتدا باید تسویه یا بخشیده شود.",
   "Cancelling wind-up restores {name} to active status immediately. Collaborators remain appointed and listings can resume.": "لغو تصفیه فوراً {name} را به وضعیت فعال بازمی‌گرداند. همکاران در سمت خود باقی می‌مانند و آگهی‌ها می‌توانند از سر گرفته شوند.",
   "Cancelling wind-up restores {name} to active status immediately. Keepers remain appointed and listings can resume.": "لغو تصفیه فوراً {name} را به وضعیت فعال بازمی‌گرداند. مدیران در سمت خود باقی می‌مانند و آگهی‌ها می‌توانند از سر گرفته شوند.",
-  "The 7-day grace period has elapsed. Finalising sweeps {n} beans to the Commons, releases all collaborators, and closes {name} for good.|The 7-day grace period has elapsed. Finalising sweeps {n} beans to the Commons, releases all collaborators, and closes {name} for good.": {
+  "The 7-day grace period has elapsed. Finalising sweeps {n} bean to the Commons, releases all collaborators, and closes {name} for good.|The 7-day grace period has elapsed. Finalising sweeps {n} beans to the Commons, releases all collaborators, and closes {name} for good.": {
     "one": "مهلت ۷ روزه به پایان رسیده است. نهایی‌سازی {n} لوبیا را به مشاع منتقل می‌کند، همه همکاران را آزاد می‌کند، و {name} را برای همیشه می‌بندد.",
     "other": "مهلت ۷ روزه به پایان رسیده است. نهایی‌سازی {n} لوبیا را به مشاع منتقل می‌کند، همه همکاران را آزاد می‌کند، و {name} را برای همیشه می‌بندد."
   },
-  "The 7-day grace period has elapsed. Finalising sweeps {n} beans to the Commons, releases all keepers, and closes {name} for good.|The 7-day grace period has elapsed. Finalising sweeps {n} beans to the Commons, releases all keepers, and closes {name} for good.": {
+  "The 7-day grace period has elapsed. Finalising sweeps {n} bean to the Commons, releases all keepers, and closes {name} for good.|The 7-day grace period has elapsed. Finalising sweeps {n} beans to the Commons, releases all keepers, and closes {name} for good.": {
     "one": "مهلت ۷ روزه به پایان رسیده است. نهایی‌سازی {n} لوبیا را به مشاع منتقل می‌کند، همه مدیران را آزاد می‌کند، و {name} را برای همیشه می‌بندد.",
     "other": "مهلت ۷ روزه به پایان رسیده است. نهایی‌سازی {n} لوبیا را به مشاع منتقل می‌کند، همه مدیران را آزاد می‌کند، و {name} را برای همیشه می‌بندد."
   },
@@ -3543,19 +3531,19 @@
   "A member": "یک عضو",
   "Removing {name} as a collaborator": "حذف {name} از همکاری",
   "Removing {name} as a keeper": "حذف {name} از مدیریت",
-  "Adding {name} as a collaborator, backing {n} beans|Adding {name} as a collaborator, backing {n} beans": {
+  "Adding {name} as a collaborator, backing {n} bean|Adding {name} as a collaborator, backing {n} beans": {
     "one": "افزودن {name} به عنوان همکار، با پشتوانه {n} لوبیا",
     "other": "افزودن {name} به عنوان همکار، با پشتوانه {n} لوبیا"
   },
-  "Adding {name} as a keeper, backing {n} beans|Adding {name} as a keeper, backing {n} beans": {
+  "Adding {name} as a keeper, backing {n} bean|Adding {name} as a keeper, backing {n} beans": {
     "one": "افزودن {name} به عنوان مدیر، با پشتوانه {n} لوبیا",
     "other": "افزودن {name} به عنوان مدیر، با پشتوانه {n} لوبیا"
   },
-  "Adding {name} as a collaborator, with {n} beans of named backing|Adding {name} as a collaborator, with {n} beans of named backing": {
+  "Adding {name} as a collaborator, with {n} bean of named backing|Adding {name} as a collaborator, with {n} beans of named backing": {
     "one": "افزودن {name} به عنوان همکار، با {n} لوبیا پشتوانه نام‌برده",
     "other": "افزودن {name} به عنوان همکار، با {n} لوبیا پشتوانه نام‌برده"
   },
-  "Adding {name} as a keeper, with {n} beans of named backing|Adding {name} as a keeper, with {n} beans of named backing": {
+  "Adding {name} as a keeper, with {n} bean of named backing|Adding {name} as a keeper, with {n} beans of named backing": {
     "one": "افزودن {name} به عنوان مدیر، با {n} لوبیا پشتوانه نام‌برده",
     "other": "افزودن {name} به عنوان مدیر، با {n} لوبیا پشتوانه نام‌برده"
   },
@@ -3581,11 +3569,11 @@
   "The lead keeper approved you. You become a keeper when the other keepers' 3-day objection window ends ({time}).": "مدیر ارشد شما را تأیید کرد. پس از پایان مهلت اعتراض ۳ روزه سایر مدیران ({time})، شما مدیر می‌شوید.",
   "Their standing covers this pledge.": "کسب اعتبار و جایگاه آن‌ها این تعهد را پوشش می‌دهد.",
   "Their standing doesn't cover this pledge right now, so it can't be approved yet.": "جایگاه و اعتبار آن‌ها در حال حاضر این تعهد را پوشش نمی‌دهد، بنابراین هنوز قابل تأیید نیست.",
-  "{yes} yes, {no} no. Needs {need} yes of {n} collaborators.|{yes} yes, {no} no. Needs {need} yes of {n} collaborators.": {
+  "{yes} yes, {no} no. Needs {need} yes of {n} collaborator.|{yes} yes, {no} no. Needs {need} yes of {n} collaborators.": {
     "one": "{yes} موافق، {no} مخالف. نیازمند {need} رأی موافق از {n} همکار.",
     "other": "{yes} موافق، {no} مخالف. نیازمند {need} رأی موافق از {n} همکار."
   },
-  "{yes} yes, {no} no. Needs {need} yes of {n} keepers.|{yes} yes, {no} no. Needs {need} yes of {n} keepers.": {
+  "{yes} yes, {no} no. Needs {need} yes of {n} keeper.|{yes} yes, {no} no. Needs {need} yes of {n} keepers.": {
     "one": "{yes} موافق، {no} مخالف. نیازمند {need} رأی موافق از {n} مدیر.",
     "other": "{yes} موافق، {no} مخالف. نیازمند {need} رأی موافق از {n} مدیر."
   },
@@ -3601,11 +3589,11 @@
   "The candidate is no longer an active keeper.": "نامزد دیگر مدیر فعال نیست.",
   "NEW LEADER CHOSEN AUTOMATICALLY": "رهبر جدید به طور خودکار انتخاب شد",
   "NEW LEAD CHOSEN AUTOMATICALLY": "مدیر ارشد جدید به طور خودکار انتخاب شد",
-  "LEADER INACTIVE ({n} DAYS)|LEADER INACTIVE ({n} DAYS)": {
+  "LEADER INACTIVE ({n} DAY)|LEADER INACTIVE ({n} DAYS)": {
     "one": "رهبر غیرفعال ({n} روز)",
     "other": "رهبر غیرفعال ({n} روز)"
   },
-  "LEAD KEEPER INACTIVE ({n} DAYS)|LEAD KEEPER INACTIVE ({n} DAYS)": {
+  "LEAD KEEPER INACTIVE ({n} DAY)|LEAD KEEPER INACTIVE ({n} DAYS)": {
     "one": "مدیر ارشد غیرفعال ({n} روز)",
     "other": "مدیر ارشد غیرفعال ({n} روز)"
   },
@@ -3684,7 +3672,7 @@
   "Nobody on the roll can be chosen for this.": "هیچ‌کس در فهرست نمی‌تواند برای این منظور انتخاب شود.",
   "How many Beans?": "چند لوبیا؟",
   "Amount in Beans": "مبلغ به لوبیا",
-  "It holds {n} Beans now.|It holds {n} Beans now.": {
+  "It holds {n} Bean now.|It holds {n} Beans now.": {
     "one": "اکنون {n} لوبیا دارد.",
     "other": "اکنون {n} لوبیا دارد."
   },
@@ -3752,11 +3740,11 @@
   "Invalid Backing": "پشتوانه نامعتبر",
   "Please enter 0 or a positive number of standing beans.": "لطفاً ۰ یا یک عدد مثبت از لوبیای اعتباری وارد کنید.",
   "Exceeds Available Standing": "بیش از اعتبار در دسترس است",
-  "You have {n} Beans of standing available to back this project.|You have {n} Beans of standing available to back this project.": {
+  "You have {n} Bean of standing available to back this project.|You have {n} Beans of standing available to back this project.": {
     "one": "شما {n} لوبیا اعتبار و جایگاه برای پشتیبانی از این پروژه در دسترس دارید.",
     "other": "شما {n} لوبیا اعتبار و جایگاه برای پشتیبانی از این پروژه در دسترس دارید."
   },
-  "You have {n} Beans of standing available to back this enterprise.|You have {n} Beans of standing available to back this enterprise.": {
+  "You have {n} Bean of standing available to back this enterprise.|You have {n} Beans of standing available to back this enterprise.": {
     "one": "شما {n} لوبیا اعتبار و جایگاه برای پشتیبانی از این طرح تجاری در دسترس دارید.",
     "other": "شما {n} لوبیا اعتبار و جایگاه برای پشتیبانی از این طرح تجاری در دسترس دارید."
   },
@@ -3785,7 +3773,7 @@
   "Leader role has been transferred.": "نقش رهبری منتقل شد.",
   "Lead keeper role has been transferred.": "نقش مدیر ارشد منتقل شد.",
   "Succession Proposed 🌱": "جانشینی پیشنهاد شد 🌱",
-  "Proposal submitted ({count} of {n} votes recorded).|Proposal submitted ({count} of {n} votes recorded).": {
+  "Proposal submitted ({count} of {n} vote recorded).|Proposal submitted ({count} of {n} votes recorded).": {
     "one": "پیشنهاد ارسال شد ({count} از {n} رأی ثبت شد).",
     "other": "پیشنهاد ارسال شد ({count} از {n} رأی ثبت شد)."
   },
@@ -3951,7 +3939,7 @@
   "Net change": "تغییر خالص",
   "Loading ledger records…": "در حال بارگیری سوابق دفتر کل…",
   "No transactions recorded for this period.": "هیچ تراکنشی برای این دوره ثبت نشده است.",
-  "{flow}, {amount}, {what}, with {with}, {when}. Running balance {n} beans.|{flow}, {amount}, {what}, with {with}, {when}. Running balance {n} beans.": {
+  "{flow}, {amount}, {what}, with {with}, {when}. Running balance {n} bean.|{flow}, {amount}, {what}, with {with}, {when}. Running balance {n} beans.": {
     "one": "{flow}، {amount}، {what}، با {with}، {when}. مانده جاری {n} لوبیا.",
     "other": "{flow}، {amount}، {what}، با {with}، {when}. مانده جاری {n} لوبیا."
   },
@@ -4025,7 +4013,7 @@
   "This community already has an owner": "این انجمن قبلاً یک مالک دارد",
   "Only a server with no owner yet can be claimed. Ask its owner to make you one.": "فقط سروری که هنوز مالکی ندارد قابل مالکیت است. از مالک آن بخواهید شما را مالک کند.",
   "This server has no claim code. Restart it to make one.": "این سرور کد مالکیت ندارد. آن را راه‌اندازی مجدد کنید تا یکی ایجاد شود.",
-  "The server is busy. Try again in {n} seconds.|The server is busy. Try again in {n} seconds.": {
+  "The server is busy. Try again in {n} second.|The server is busy. Try again in {n} seconds.": {
     "one": "سرور مشغول است. بعد از {n} ثانیه دوباره تلاش کنید.",
     "other": "سرور مشغول است. بعد از {n} ثانیه دوباره تلاش کنید."
   },
@@ -4552,7 +4540,7 @@
   "From {address}": "از {address}",
   "On the computer, type {code}": "در رایانه، {code} را تایپ کنید",
   "Done ({time})": "انجام شد ({time})",
-  "Too many tries from this network. Wait {n} seconds and try again.|Too many tries from this network. Wait {n} seconds and try again.": {
+  "Too many tries from this network. Wait {n} second and try again.|Too many tries from this network. Wait {n} seconds and try again.": {
     "one": "تلاش‌های بیش از حد از این شبکه. {n} ثانیه صبر کرده و دوباره تلاش کنید.",
     "other": "تلاش‌های بیش از حد از این شبکه. {n} ثانیه صبر کرده و دوباره تلاش کنید."
   },
@@ -5036,8 +5024,6 @@
   "Hey there! Take the 60-second working style quiz on your profile so we can see how we work best together! ⚡": "سلام! آزمون ۶۰ ثانیه‌ای شیوه کار را در پروفایلتان انجام دهید تا ببینیم چطور بهتر می‌توانیم با هم کار کنیم! ⚡",
   "💬 Nudge {name} in Chat": "💬 یادآوری به {name} در چت",
   "💬 Nudge Member in Chat": "💬 یادآوری به عضو در چت",
-  "Trades": "معاملات",
-  "Partners": "شرکا",
   "Completion": "تکمیل",
   "👥 {n} connection in common|👥 {n} connections in common": {
     "one": "👥 {n} ارتباط مشترک",
@@ -5116,7 +5102,7 @@
   "Show {place} on a map": "نمایش {place} روی نقشه",
   "Show on map": "نمایش روی نقشه",
   "NOTE FOR PEOPLE WHO ARE GOING": "یادداشت برای افرادی که می‌آیند",
-  "Who's going, {n} replies|Who's going, {n} replies": {
+  "Who's going, {n} reply|Who's going, {n} replies": {
     "one": "چه کسانی می‌آیند، {n} پاسخ",
     "other": "چه کسانی می‌آیند، {n} پاسخ"
   },
@@ -5133,7 +5119,7 @@
   "2 hours": "۲ ساعت",
   "1 hour": "۱ ساعت",
   "30 minutes": "۳۰ دقیقه",
-  "{n} minutes|{n} minutes": {
+  "{n} minute|{n} minutes": {
     "one": "{n} دقیقه",
     "other": "{n} دقیقه"
   },
@@ -5292,7 +5278,7 @@
   "Offer →": "پیشنهاد →",
   "Report price estimate for {name}": "گزارش تخمین قیمت برای {name}",
   "💡 Community Pricing Guide": "💡 راهنمای قیمت‌گذاری جامعه",
-  "{n} items & services benchmarked|{n} items & services benchmarked": {
+  "{n} item or service benchmarked|{n} items & services benchmarked": {
     "one": "{n} کالا و خدمات محک‌زده‌شده",
     "other": "{n} کالا و خدمات محک‌زده‌شده"
   },
@@ -5366,7 +5352,7 @@
   },
   "Near {name}": "نزدیک {name}",
   "Near the place you typed": "نزدیک مکانی که نوشتید",
-  "{amount} Beans|{amount} Beans": {
+  "{amount} Bean|{amount} Beans": {
     "one": "{amount} لوبیا",
     "other": "{amount} لوبیا"
   },
@@ -5840,7 +5826,7 @@
   "\"{title}\" stayed behind: {reason}": "\"{title}\" جا ماند: {reason}",
   "{name} takes a Need once you have listed an Offer there. List one, and you will be asked again.": "{name} یک نیاز را فقط وقتی می‌پذیرد که آنجا یک پیشنهاد ثبت کرده باشید. یکی ثبت کنید تا دوباره از شما پرسیده شود.",
   "Poll": "نظرسنجی",
-  "Only confirmed members, past {pct}% of their floor or in debit with no sale for {n} days. Their trades are never shown.|Only confirmed members, past {pct}% of their floor or in debit with no sale for {n} days. Their trades are never shown.": {
+  "Only confirmed members, past {pct}% of their floor or in debit with no sale for {n} day. Their trades are never shown.|Only confirmed members, past {pct}% of their floor or in debit with no sale for {n} days. Their trades are never shown.": {
     "one": "فقط اعضای تأییدشده، بیش از {pct}٪ کف اعتبار خود یا در بدهی بدون هیچ فروشی برای {n} روز. معاملات آن‌ها هرگز نشان داده نمی‌شود.",
     "other": "فقط اعضای تأییدشده، بیش از {pct}٪ کف اعتبار خود یا در بدهی بدون هیچ فروشی برای {n} روز. معاملات آن‌ها هرگز نشان داده نمی‌شود."
   },
@@ -6858,19 +6844,19 @@
     "one": "خط اعتباری نگه‌داشته‌شده برای توقف در {n} روز به پایان می‌رسد",
     "other": "خط اعتباری نگه‌داشته‌شده برای توقف در {n} روز به پایان می‌رسد"
   },
-  "Pausing for the season holds your credit line at {n} beans until {date} and pauses active listings so members cannot buy. Any collaborator can resume at any time.|Pausing for the season holds your credit line at {n} beans until {date} and pauses active listings so members cannot buy. Any collaborator can resume at any time.": {
+  "Pausing for the season holds your credit line at {n} bean until {date} and pauses active listings so members cannot buy. Any collaborator can resume at any time.|Pausing for the season holds your credit line at {n} beans until {date} and pauses active listings so members cannot buy. Any collaborator can resume at any time.": {
     "one": "توقف فصلی خط اعتباری شما را تا {date} در سطح {n} لوبیا حفظ کرده و آگهی‌های فعال را متوقف می‌کند تا اعضا نتوانند خرید کنند. هر همکاری در هر زمان می‌تواند آن را از سر بگیرد.",
     "other": "توقف فصلی خط اعتباری شما را تا {date} در سطح {n} لوبیا حفظ کرده و آگهی‌های فعال را متوقف می‌کند تا اعضا نتوانند خرید کنند. هر همکاری در هر زمان می‌تواند آن را از سر بگیرد."
   },
-  "Pausing for the season holds your credit line at {n} beans for up to 90 days and pauses active listings so members cannot buy. Any collaborator can resume at any time.|Pausing for the season holds your credit line at {n} beans for up to 90 days and pauses active listings so members cannot buy. Any collaborator can resume at any time.": {
+  "Pausing for the season holds your credit line at {n} bean for up to 90 days and pauses active listings so members cannot buy. Any collaborator can resume at any time.|Pausing for the season holds your credit line at {n} beans for up to 90 days and pauses active listings so members cannot buy. Any collaborator can resume at any time.": {
     "one": "توقف فصلی خط اعتباری شما را تا ۹۰ روز در سطح {n} لوبیا حفظ کرده و آگهی‌های فعال را متوقف می‌کند تا اعضا نتوانند خرید کنند. هر همکاری در هر زمان می‌تواند آن را از سر بگیرد.",
     "other": "توقف فصلی خط اعتباری شما را تا ۹۰ روز در سطح {n} لوبیا حفظ کرده و آگهی‌های فعال را متوقف می‌کند تا اعضا نتوانند خرید کنند. هر همکاری در هر زمان می‌تواند آن را از سر بگیرد."
   },
-  "Pausing for the season holds your credit line at {n} beans until {date} and pauses active listings so members cannot buy. Any keeper can resume at any time.|Pausing for the season holds your credit line at {n} beans until {date} and pauses active listings so members cannot buy. Any keeper can resume at any time.": {
+  "Pausing for the season holds your credit line at {n} bean until {date} and pauses active listings so members cannot buy. Any keeper can resume at any time.|Pausing for the season holds your credit line at {n} beans until {date} and pauses active listings so members cannot buy. Any keeper can resume at any time.": {
     "one": "توقف فصلی خط اعتباری شما را تا {date} در سطح {n} لوبیا حفظ کرده و آگهی‌های فعال را متوقف می‌کند تا اعضا نتوانند خرید کنند. هر مدیری در هر زمان می‌تواند آن را از سر بگیرد.",
     "other": "توقف فصلی خط اعتباری شما را تا {date} در سطح {n} لوبیا حفظ کرده و آگهی‌های فعال را متوقف می‌کند تا اعضا نتوانند خرید کنند. هر مدیری در هر زمان می‌تواند آن را از سر بگیرد."
   },
-  "Pausing for the season holds your credit line at {n} beans for up to 90 days and pauses active listings so members cannot buy. Any keeper can resume at any time.|Pausing for the season holds your credit line at {n} beans for up to 90 days and pauses active listings so members cannot buy. Any keeper can resume at any time.": {
+  "Pausing for the season holds your credit line at {n} bean for up to 90 days and pauses active listings so members cannot buy. Any keeper can resume at any time.|Pausing for the season holds your credit line at {n} beans for up to 90 days and pauses active listings so members cannot buy. Any keeper can resume at any time.": {
     "one": "توقف فصلی خط اعتباری شما را تا ۹۰ روز در سطح {n} لوبیا حفظ کرده و آگهی‌های فعال را متوقف می‌کند تا اعضا نتوانند خرید کنند. هر مدیری در هر زمان می‌تواند آن را از سر بگیرد.",
     "other": "توقف فصلی خط اعتباری شما را تا ۹۰ روز در سطح {n} لوبیا حفظ کرده و آگهی‌های فعال را متوقف می‌کند تا اعضا نتوانند خرید کنند. هر مدیری در هر زمان می‌تواند آن را از سر بگیرد."
   },
@@ -7165,6 +7151,18 @@
   "Photo failed to load": "بارگذاری عکس ناموفق بود",
   "Next ({n} of {count})": "بعدی ({n} از {count})",
   "Posting here needs a photo you choose.": "برای ارسال پست در اینجا به عکسی نیاز دارید که خودتان انتخاب کنید.",
+  "Friend|Friends": {
+    "one": "دوستان",
+    "other": "دوستان"
+  },
+  "Trade|Trades": {
+    "one": "معاملات",
+    "other": "معاملات"
+  },
+  "Partner|Partners": {
+    "one": "شرکا",
+    "other": "شرکا"
+  },
   "Delete this post": "حذف این پست",
   "Delete this post?": "این پست حذف شود؟",
   "\"{title}\" will be permanently removed from The Pulse.": "«{title}» برای همیشه از نبض حذف خواهد شد.",

@@ -123,9 +123,9 @@ function beansCounted(text: string, say: (n: number, values: { n: string }) => s
 }
 /** utils/db.ts formatSystemMessage: a trade's lines with their figure. */
 const BEANS_COUNTED: ReadonlyArray<[RegExp, (n: number, values: { n: string }) => string]> = [
-    [new RegExp(`^${NUMBER} Beans held in trust\\.$`), (n, v) => tn(n, '{n} Beans held in trust.', '{n} Beans held in trust.', v)],
-    [new RegExp(`^Payment of ${NUMBER} Beans released to you\\.$`), (n, v) => tn(n, 'Payment of {n} Beans released to you.', 'Payment of {n} Beans released to you.', v)],
-    [new RegExp(`^Payment of ${NUMBER} Beans released to the provider\\.$`), (n, v) => tn(n, 'Payment of {n} Beans released to the provider.', 'Payment of {n} Beans released to the provider.', v)],
+    [new RegExp(`^${NUMBER} Beans held in trust\\.$`), (n, v) => tn(n, '{n} Bean held in trust.', '{n} Beans held in trust.', v)],
+    [new RegExp(`^Payment of ${NUMBER} Beans released to you\\.$`), (n, v) => tn(n, 'Payment of {n} Bean released to you.', 'Payment of {n} Beans released to you.', v)],
+    [new RegExp(`^Payment of ${NUMBER} Beans released to the provider\\.$`), (n, v) => tn(n, 'Payment of {n} Bean released to the provider.', 'Payment of {n} Beans released to the provider.', v)],
 ];
 /** Sentences with a number in them; English writes one form for both where it always has. */
 const COUNTED: ReadonlyArray<[RegExp, (n: number) => string]> = [

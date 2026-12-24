@@ -801,6 +801,11 @@ export const SKY_PLACE_CHIPS: ReadonlyArray<{ place: SkySettings['place']; label
 ];
 /** Arrange's line for a sun and moon card with no place to work from. */
 export const SKY_NO_PLACE_LINE = word('Nothing to show now: no place is known.');
+/**
+ * Add a card's line under a card on Home's list that draws nothing now (W1 of the 23 Dec 2026 sweep): the Arrange strip's own
+ * heading, so "On Home" alone never reads as a promise the screen didn't keep.
+ */
+export const NOTHING_TO_SHOW_LINE = word('Nothing to show now');
 
 /**
  * The sun and moon card's words (@beanpool/core sky.ts), worked out on the phone with no request: from the community's

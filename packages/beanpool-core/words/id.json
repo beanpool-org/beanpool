@@ -211,8 +211,6 @@
     "other": "Beranda menampung {n} kartu. Hapus salah satu, lalu simpan \"{words}\" lagi."
   },
   "BeanPool is neighbours helping neighbours. You offer what you can do or spare, and ask for what you need.": "BeanPool adalah tempat tetangga saling membantu. Anda menawarkan apa yang dapat Anda lakukan atau bagikan, dan meminta apa yang Anda butuhkan.",
-  "Tap + ADD POST to put up an Offer: bread, a lift, an hour of your time. Post an Offer before a Need, so everyone brings something.": "Ketuk + TAMBAH POSTINGAN untuk membuat Penawaran: roti, tumpangan, satu jam waktu Anda. Pasang Penawaran sebelum Permintaan, agar semua orang membawa sesuatu.",
-  "Tap + ADD POST to put up something free or for swap. A Need is something you're looking for.": "Ketuk + TAMBAH POSTINGAN untuk menawarkan barang gratis atau barter. Permintaan adalah hal yang sedang Anda cari.",
   "Beans count help given and received. Everyone starts at zero, and zero is a fine place to be: it means you've given as much as you've got.": "Kacang menghitung bantuan yang diberikan dan diterima. Semua orang mulai dari nol, dan nol adalah posisi yang baik: artinya Anda telah memberi sebanyak yang Anda terima.",
   "A rough guide: 40 Beans is about an hour of someone's time. You and the other person agree the real price.": "Panduan kasar: 40 kacang bernilai sekitar satu jam waktu seseorang. Anda dan pihak lain menyepakati harga sebenarnya.",
   "Your 12 words are the key to your account, and there is no password. Write them on paper and keep it safe: nobody can reset them for you.": "12 kata Anda adalah kunci akun Anda, dan tidak ada kata sandi. Tulis di kertas dan simpan dengan aman: tidak ada yang bisa menyetel ulangnya untuk Anda.",
@@ -289,7 +287,7 @@
   "Save this search to Home": "Simpan pencarian ini ke Beranda",
   "Save the search \"{q}\" to Home": "Simpan pencarian \"{q}\" ke Beranda",
   "The 1 vote came from a new or 12-word account": "1 suara berasal dari akun baru atau 12 kata",
-  "All {n} votes came from new or 12-word accounts|All {n} votes came from new or 12-word accounts": {
+  "The {n} vote came from a new or 12-word account|All {n} votes came from new or 12-word accounts": {
     "other": "Semua {n} suara berasal dari akun baru atau 12 kata"
   },
   "{n} of {total} votes came from a new or 12-word account|{n} of {total} votes came from new or 12-word accounts": {
@@ -325,14 +323,14 @@
   "Problem": "Masalah",
   "This goes to the BeanPool project team, not to your community. Don't include personal details.": "Ini dikirim ke tim proyek BeanPool, bukan ke komunitasmu. Jangan sertakan data pribadi.",
   "Thank you — your suggestion has reached the BeanPool project team.": "Terima kasih — saranmu sudah sampai ke tim proyek BeanPool.",
-  "Please write at least {n} characters.|Please write at least {n} characters.": {
+  "Please write at least {n} character.|Please write at least {n} characters.": {
     "other": "Silakan tulis setidaknya {n} karakter."
   },
-  "Please keep it under {n} characters ({count} now).|Please keep it under {n} characters ({count} now).": {
+  "Please keep it under {n} character ({count} now).|Please keep it under {n} characters ({count} now).": {
     "other": "Silakan batasi di bawah {n} karakter (saat ini {count})."
   },
   "Couldn't reach the BeanPool project just now. Your text is still here — please try again later.": "Tidak bisa menjangkau proyek BeanPool baru saja. Teksmu masih ada di sini — silakan coba lagi nanti.",
-  "Please keep the community name under {n} characters.|Please keep the community name under {n} characters.": {
+  "Please keep the community name under {n} character.|Please keep the community name under {n} characters.": {
     "other": "Silakan batasi nama komunitas di bawah {n} karakter."
   },
   "Too many suggestions from your connection recently. Please try again later — your text is still here.": "Terlalu banyak saran dari koneksimu baru-baru ini. Silakan coba lagi nanti — teksmu masih ada di sini.",
@@ -345,23 +343,23 @@
   "Member\u0004group role": "Anggota",
   "Observer\u0004group role": "Pengamat",
   "Make one of the observers a member first, then hand the lead to them.": "Jadikan salah satu pengamat sebagai anggota terlebih dahulu, lalu serahkan kepemimpinan kepadanya.",
-  "{name} receives {n} Beans. The 1.5% trade fee ({fee} Beans) goes to the Commons.|{name} receives {n} Beans. The 1.5% trade fee ({fee} Beans) goes to the Commons.": {
+  "{name} receives {n} Bean. The 1.5% trade fee ({fee} Beans) goes to the Commons.|{name} receives {n} Beans. The 1.5% trade fee ({fee} Beans) goes to the Commons.": {
     "other": "{name} menerima {n} kacang. Biaya transaksi 1,5% ({fee} kacang) masuk ke sarana bersama."
   },
   "Enter an amount in Beans, like 40 or 12.50.": "Masukkan jumlah dalam kacang, seperti 40 atau 12.50.",
   "The amount must be more than 0 Beans.": "Jumlah harus lebih dari 0 kacang.",
-  "The enterprise holds {n} Beans, so it can't pay more than that.|The enterprise holds {n} Beans, so it can't pay more than that.": {
+  "The enterprise holds {n} Bean, so it can't pay more than that.|The enterprise holds {n} Beans, so it can't pay more than that.": {
     "other": "Usaha memiliki {n} kacang, jadi tidak dapat membayar lebih dari itu."
   },
-  "Paying a keeper is a wage, and a wage comes only out of what the enterprise has earned above its costs (its earned surplus): {n} Beans now.|Paying a keeper is a wage, and a wage comes only out of what the enterprise has earned above its costs (its earned surplus): {n} Beans now.": {
+  "Paying a keeper is a wage, and a wage comes only out of what the enterprise has earned above its costs (its earned surplus): {n} Bean now.|Paying a keeper is a wage, and a wage comes only out of what the enterprise has earned above its costs (its earned surplus): {n} Beans now.": {
     "other": "Membayar pengurus adalah upah, dan upah hanya berasal dari pendapatan usaha di atas biaya (surplus yang diperoleh): {n} kacang saat ini."
   },
   "Paying a keeper is a wage: only out of what the project has earned.": "Membayar pengurus adalah upah: hanya dari apa yang diperoleh proyek.",
   "Paying a keeper is a wage: only out of what the enterprise has earned.": "Membayar pengurus adalah upah: hanya dari apa yang diperoleh usaha.",
-  "Paying a keeper is a wage: only out of what the project has earned above its costs, {n} Beans now.|Paying a keeper is a wage: only out of what the project has earned above its costs, {n} Beans now.": {
+  "Paying a keeper is a wage: only out of what the project has earned above its costs, {n} Bean now.|Paying a keeper is a wage: only out of what the project has earned above its costs, {n} Beans now.": {
     "other": "Membayar pengurus adalah upah: hanya dari apa yang diperoleh proyek di atas biayanya, {n} kacang saat ini."
   },
-  "Paying a keeper is a wage: only out of what the enterprise has earned above its costs, {n} Beans now.|Paying a keeper is a wage: only out of what the enterprise has earned above its costs, {n} Beans now.": {
+  "Paying a keeper is a wage: only out of what the enterprise has earned above its costs, {n} Bean now.|Paying a keeper is a wage: only out of what the enterprise has earned above its costs, {n} Beans now.": {
     "other": "Membayar pengurus adalah upah: hanya dari apa yang diperoleh usaha di atas biayanya, {n} kacang saat ini."
   },
   "Pay Beans out": "Bayarkan kacang",
@@ -372,7 +370,7 @@
   "You're not in this group now. These are the votes you were part of.": "Kamu tidak berada di grup ini sekarang. Ini adalah pemungutan suara di mana kamu pernah menjadi bagian di dalamnya.",
   "someone in the group": "seseorang di dalam grup",
   "someone": "seseorang",
-  "Pay {n} Beans to {name}|Pay {n} Beans to {name}": {
+  "Pay {n} Bean to {name}|Pay {n} Beans to {name}": {
     "other": "Bayar {n} kacang ke {name}"
   },
   "Remove {name} as a collaborator": "Hapus {name} sebagai kolaborator",
@@ -855,9 +853,6 @@
   "The line of {pct}% applies from {date}.": "Batas {pct}% berlaku mulai {date}.",
   "The line of {days} applies from {date}.": "Batas {days} berlaku mulai {date}.",
   "The rule starts on {date}. Until then, only members confirmed since the notice began are listed.": "Aturan ini mulai berlaku pada {date}. Sampai saat itu, hanya anggota yang dikonfirmasi sejak pemberitahuan dimulai yang tercantum.",
-  "{n} days|{n} days": {
-    "other": "{n} hari"
-  },
   "Calendar": "Kalender",
   "Nothing on {date}": "Tidak ada acara pada {date}",
   "Nothing on in {month}.": "Tidak ada acara di bulan {month}.",
@@ -1868,20 +1863,17 @@
   "{from} to {to} weeks": "{from} sampai {to} minggu",
   "{from} · {door}": "{from} · {door}",
   "{from} – {to}": "{from} – {to}",
-  "{n} Beans a day|{n} Beans a day": {
+  "{n} Bean a day|{n} Beans a day": {
     "other": "{n} Kacang per hari"
   },
-  "{n} Beans a month|{n} Beans a month": {
+  "{n} Bean a month|{n} Beans a month": {
     "other": "{n} Kacang per bulan"
   },
-  "{n} Beans a week|{n} Beans a week": {
+  "{n} Bean a week|{n} Beans a week": {
     "other": "{n} Kacang per minggu"
   },
-  "{n} Beans an hour|{n} Beans an hour": {
+  "{n} Bean an hour|{n} Beans an hour": {
     "other": "{n} Kacang per jam"
-  },
-  "{n} Beans|{n} Beans": {
-    "other": "{n} Kacang"
   },
   "{n} Bean|{n} Beans": {
     "other": "{n} Kacang"
@@ -2314,7 +2306,7 @@
   "A gift of Beans paid {gift} of it in the last {n} day.|A gift of Beans paid {gift} of it in the last {n} days.": {
     "other": "Hadiah kacang telah membayar {gift} dari utang itu dalam {n} hari terakhir."
   },
-  "{n} Beans each|{n} Beans each": {
+  "{n} Bean each|{n} Beans each": {
     "other": "{n} kacang per buah"
   },
   "{n} left|{n} left": {
@@ -2337,21 +2329,21 @@
   "{n} LEFT|{n} LEFT": {
     "other": "SISA {n}"
   },
-  "or all {count} for {n} Beans|or all {count} for {n} Beans": {
+  "or all {count} for {n} Bean|or all {count} for {n} Beans": {
     "other": "atau semua {count} seharga {n} kacang"
   },
   "How many would you like?": "Kamu mau berapa?",
   "Choose how many": "Pilih jumlah",
-  "All {count} for {n} Beans|All {count} for {n} Beans": {
+  "All {count} for {n} Bean|All {count} for {n} Beans": {
     "other": "Semua {count} seharga {n} kacang"
   },
   "{n} less than one by one|{n} less than one by one": {
     "other": "{n} lebih hemat daripada satuan"
   },
-  "{count} × {price} = {n} Beans|{count} × {price} = {n} Beans": {
+  "{count} × {price} = {n} Bean|{count} × {price} = {n} Beans": {
     "other": "{count} × {price} = {n} kacang"
   },
-  "{n} Beans go into trust now. {name} receives {net} when you release them (1.5% goes to the community).|{n} Beans go into trust now. {name} receives {net} when you release them (1.5% goes to the community).": {
+  "{n} Bean goes into trust now. {name} receives {net} when you release it (1.5% goes to the community).|{n} Beans go into trust now. {name} receives {net} when you release them (1.5% goes to the community).": {
     "other": "{n} kacang kini ditahan dalam jaminan. {name} menerima {net} saat kamu melepaskannya (1.5% untuk komunitas)."
   },
   "Only {n} left now. Choose {n} or fewer.|Only {n} left now. Choose {n} or fewer.": {
@@ -2362,19 +2354,19 @@
   "The price changed while you were looking. Check it and try again.": "Harganya berubah saat kamu melihat. Periksa lalu coba lagi.",
   "Choose a whole number, 1 or more.": "Pilih bilangan bulat, 1 atau lebih.",
   "This is taken up in one step: tap Accept Offer and choose how many.": "Ini diambil dalam satu langkah: ketuk Terima Penawaran lalu pilih jumlahnya.",
-  "✅ You took up {count} on {date} · {n} Beans held in trust|✅ You took up {count} on {date} · {n} Beans held in trust": {
+  "✅ You took up {count} on {date} · {n} Bean held in trust|✅ You took up {count} on {date} · {n} Beans held in trust": {
     "other": "✅ Kamu mengambil {count} pada {date} · {n} kacang ditahan dalam jaminan"
   },
-  "✅ You took up all {count} on {date} · {n} Beans held in trust|✅ You took up all {count} on {date} · {n} Beans held in trust": {
+  "✅ You took up all {count} on {date} · {n} Bean held in trust|✅ You took up all {count} on {date} · {n} Beans held in trust": {
     "other": "✅ Kamu mengambil semua {count} pada {date} · {n} kacang ditahan dalam jaminan"
   },
   "{n} held for buyers|{n} held for buyers": {
     "other": "{n} ditahan untuk pembeli"
   },
-  "{name} · {count} for {n} Beans held · since {date}|{name} · {count} for {n} Beans held · since {date}": {
+  "{name} · {count} for {n} Bean held · since {date}|{name} · {count} for {n} Beans held · since {date}": {
     "other": "{name} · {count} seharga {n} kacang ditahan · sejak {date}"
   },
-  "{name} · all {count} for {n} Beans held · since {date}|{name} · all {count} for {n} Beans held · since {date}": {
+  "{name} · all {count} for {n} Bean held · since {date}|{name} · all {count} for {n} Beans held · since {date}": {
     "other": "{name} · semua {count} seharga {n} kacang ditahan · sejak {date}"
   },
   "{n} × {title}|{n} × {title}": {
@@ -2383,10 +2375,10 @@
   "All {n} × {title}|All {n} × {title}": {
     "other": "Semua {n} × {title}"
   },
-  "{name} took {count} of \"{title}\". {n} Beans are held in trust.|{name} took {count} of \"{title}\". {n} Beans are held in trust.": {
+  "{name} took {count} of \"{title}\". {n} Bean is held in trust.|{name} took {count} of \"{title}\". {n} Beans are held in trust.": {
     "other": "{name} mengambil {count} dari \"{title}\". {n} kacang ditahan dalam jaminan."
   },
-  "{name} took all {count} of \"{title}\". {n} Beans are held in trust.|{name} took all {count} of \"{title}\". {n} Beans are held in trust.": {
+  "{name} took all {count} of \"{title}\". {n} Bean is held in trust.|{name} took all {count} of \"{title}\". {n} Beans are held in trust.": {
     "other": "{name} mengambil semua {count} dari \"{title}\". {n} kacang ditahan dalam jaminan."
   },
   "This deal is for {n}. To change the number, cancel it and take it up again.|This deal is for {n}. To change the number, cancel it and take it up again.": {
@@ -2397,16 +2389,16 @@
   "HOW MANY DO YOU HAVE?": "KAMU PUNYA BERAPA?",
   "OR ALL OF THEM FOR (OPTIONAL)": "ATAU SEMUANYA SEHARGA (OPSIONAL)",
   "Leave this empty to sell them one by one only.": "Kosongkan untuk menjual satu per satu saja.",
-  "All {count} for {n} Beans. One by one they come to {total}.|All {count} for {n} Beans. One by one they come to {total}.": {
+  "All {count} for {n} Bean. One by one they come to {total}.|All {count} for {n} Beans. One by one they come to {total}.": {
     "other": "Semua {count} seharga {n} kacang. Satu per satu jadinya {total}."
   },
-  "One by one, {count} come to {n} Beans. A price for all of them can't be more than that.|One by one, {count} come to {n} Beans. A price for all of them can't be more than that.": {
+  "One by one, {count} come to {n} Bean. A price for all of them can't be more than that.|One by one, {count} come to {n} Beans. A price for all of them can't be more than that.": {
     "other": "Satu per satu, {count} jadi {n} kacang. Harga untuk semuanya tidak boleh lebih tinggi."
   },
-  "1.5% goes to the community. You receive {n} Beans for each one.|1.5% goes to the community. You receive {n} Beans for each one.": {
+  "1.5% goes to the community. You receive {n} Bean for each one.|1.5% goes to the community. You receive {n} Beans for each one.": {
     "other": "1.5% untuk komunitas. Kamu menerima {n} kacang untuk tiap buah."
   },
-  "1.5% goes to the community. You receive {n} Beans for each one, or {all} Beans for all of them.|1.5% goes to the community. You receive {n} Beans for each one, or {all} Beans for all of them.": {
+  "1.5% goes to the community. You receive {n} Bean for each one, or {all} Beans for all of them.|1.5% goes to the community. You receive {n} Beans for each one, or {all} Beans for all of them.": {
     "other": "1.5% untuk komunitas. Kamu menerima {n} kacang untuk tiap buah, atau {all} kacang untuk semuanya."
   },
   "Say how many you have: a whole number from 1 to {max}.": "Sebutkan berapa yang kamu punya: bilangan bulat dari 1 sampai {max}.",

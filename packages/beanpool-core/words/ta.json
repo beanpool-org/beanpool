@@ -228,8 +228,6 @@
     "other": "முகப்பில் {n} அட்டைகள் மட்டுமே இருக்க முடியும். ஒன்றை அகற்றிவிட்டு, மீண்டும் \"{words}\" என்பதைச் சேமிக்கவும்."
   },
   "BeanPool is neighbours helping neighbours. You offer what you can do or spare, and ask for what you need.": "BeanPool என்பது அண்டை வீட்டார் அண்டை வீட்டாருக்கு உதவுவதாகும். உங்களால் முடிந்ததை வழங்குகிறீர்கள், உங்களுக்குத் தேவையானதைக் கேட்கிறீர்கள்.",
-  "Tap + ADD POST to put up an Offer: bread, a lift, an hour of your time. Post an Offer before a Need, so everyone brings something.": "+ பகிர்வைச் சேர் என்பதைத் தட்டி ஓர் உதவியை வழங்குங்கள்: உணவு, சவாரி, அல்லது உங்கள் நேரம். தேவைக்கு முன் ஓர் உதவியைப் பகிருங்கள், இதனால் அனைவரும் பங்களிப்பர்.",
-  "Tap + ADD POST to put up something free or for swap. A Need is something you're looking for.": "+ பகிர்வைச் சேர் என்பதைத் தட்டி இலவசப் பொருளையோ அல்லது பரிமாற்றத்தையோ பகிருங்கள். தேவை என்பது நீங்கள் தேடும் ஒரு விஷயம்.",
   "Beans count help given and received. Everyone starts at zero, and zero is a fine place to be: it means you've given as much as you've got.": "பயறுகள் வழங்கப்பட்ட மற்றும் பெறப்பட்ட உதவியைக் கணக்கிடுகின்றன. அனைவரும் பூஜ்ஜியத்தில் தொடங்குகிறார்கள்: நீங்கள் பெற்ற அளவுக்குக் கொடுத்துள்ளீர்கள் என்பதை இது குறிக்கிறது.",
   "A rough guide: 40 Beans is about an hour of someone's time. You and the other person agree the real price.": "ஒரு தோராயமான வழிகாட்டல்: 40 பயறுகள் என்பது ஒருவரது ஒரு மணி நேர உழைப்புக்குச் சமம். நீங்களும் மற்றவரும் உண்மையான விலையை முடிவு செய்யலாம்.",
   "Your 12 words are the key to your account, and there is no password. Write them on paper and keep it safe: nobody can reset them for you.": "உங்கள் 12 சொற்களே உங்கள் கணக்கின் சாவி, கடவுச்சொல் எதுவும் இல்லை. அவற்றை ஒரு தாளில் எழுதிப் பாதுகாப்பாக வையுங்கள்: யாரும் அவற்றை மீட்டமைக்க முடியாது.",
@@ -306,7 +304,7 @@
   "Save this search to Home": "இந்தத் தேடலை முகப்புப் பக்கத்தில் சேமி",
   "Save the search \"{q}\" to Home": "\"{q}\" தேடலை முகப்புப் பக்கத்தில் சேமி",
   "The 1 vote came from a new or 12-word account": "1 வாக்கு புதிய அல்லது 12 சொற்கள் கணக்கிலிருந்து வந்தது",
-  "All {n} votes came from new or 12-word accounts|All {n} votes came from new or 12-word accounts": {
+  "The {n} vote came from a new or 12-word account|All {n} votes came from new or 12-word accounts": {
     "one": "அனைத்து {n} வாக்கும் புதிய அல்லது 12 சொற்கள் கணக்குகளிலிருந்து வந்தன",
     "other": "அனைத்து {n} வாக்குகளும் புதிய அல்லது 12 சொற்கள் கணக்குகளிலிருந்து வந்தன"
   },
@@ -346,16 +344,16 @@
   "Problem": "சிக்கல்",
   "This goes to the BeanPool project team, not to your community. Don't include personal details.": "இது உங்கள் சமூகத்திற்கு அல்லாமல் BeanPool திட்டக் குழுவிற்குச் செல்லும். தனிப்பட்ட விவரங்களைச் சேர்க்க வேண்டாம்.",
   "Thank you — your suggestion has reached the BeanPool project team.": "நன்றி — உங்கள் பரிந்துரை BeanPool திட்டக் குழுவை அடைந்தது.",
-  "Please write at least {n} characters.|Please write at least {n} characters.": {
+  "Please write at least {n} character.|Please write at least {n} characters.": {
     "one": "குறைந்தது {n} எழுத்தை எழுதவும்.",
     "other": "குறைந்தது {n} எழுத்துகளை எழுதவும்."
   },
-  "Please keep it under {n} characters ({count} now).|Please keep it under {n} characters ({count} now).": {
+  "Please keep it under {n} character ({count} now).|Please keep it under {n} characters ({count} now).": {
     "one": "தயவுசெய்து {n} எழுத்துக்குள் வைக்கவும் (இப்போது {count}).",
     "other": "தயவுசெய்து {n} எழுத்துகளுக்குள் வைக்கவும் (இப்போது {count})."
   },
   "Couldn't reach the BeanPool project just now. Your text is still here — please try again later.": "இப்போது BeanPool திட்டத்தை அணுக முடியவில்லை. உங்கள் உரை இன்னும் இங்கேயே உள்ளது — பின்னர் மீண்டும் முயற்சிக்கவும்.",
-  "Please keep the community name under {n} characters.|Please keep the community name under {n} characters.": {
+  "Please keep the community name under {n} character.|Please keep the community name under {n} characters.": {
     "one": "சமூகத்தின் பெயரை {n} எழுத்துக்குள் வைக்கவும்.",
     "other": "சமூகத்தின் பெயரை {n} எழுத்துகளுக்குள் வைக்கவும்."
   },
@@ -369,27 +367,27 @@
   "Member\u0004group role": "உறுப்பினர்",
   "Observer\u0004group role": "பார்வையாளர்",
   "Make one of the observers a member first, then hand the lead to them.": "முதலில் பார்வையாளர்களில் ஒருவரை உறுப்பினராக்குங்கள், பின்னர் அவரிடம் முதன்மைப் பொறுப்பை ஒப்படையுங்கள்.",
-  "{name} receives {n} Beans. The 1.5% trade fee ({fee} Beans) goes to the Commons.|{name} receives {n} Beans. The 1.5% trade fee ({fee} Beans) goes to the Commons.": {
+  "{name} receives {n} Bean. The 1.5% trade fee ({fee} Beans) goes to the Commons.|{name} receives {n} Beans. The 1.5% trade fee ({fee} Beans) goes to the Commons.": {
     "one": "{name} {n} பயறு பெறுவார். 1.5% வர்த்தகக் கட்டணம் ({fee} பயறு) பொதுவுக்குச் செல்லும்.",
     "other": "{name} {n} பயறுகள் பெறுவார். 1.5% வர்த்தகக் கட்டணம் ({fee} பயறுகள்) பொதுவுக்குச் செல்லும்."
   },
   "Enter an amount in Beans, like 40 or 12.50.": "பயறுகளில் ஒரு தொகையை உள்ளிடுங்கள், எ.கா. 40 அல்லது 12.50.",
   "The amount must be more than 0 Beans.": "தொகை 0 பயறை விட அதிகமாக இருக்க வேண்டும்.",
-  "The enterprise holds {n} Beans, so it can't pay more than that.|The enterprise holds {n} Beans, so it can't pay more than that.": {
+  "The enterprise holds {n} Bean, so it can't pay more than that.|The enterprise holds {n} Beans, so it can't pay more than that.": {
     "one": "கூட்டு முயற்சியிடம் {n} பயறு மட்டுமே உள்ளது, எனவே அதற்கு மேல் செலுத்த முடியாது.",
     "other": "கூட்டு முயற்சியிடம் {n} பயறுகள் மட்டுமே உள்ளன, எனவே அதற்கு மேல் செலுத்த முடியாது."
   },
-  "Paying a keeper is a wage, and a wage comes only out of what the enterprise has earned above its costs (its earned surplus): {n} Beans now.|Paying a keeper is a wage, and a wage comes only out of what the enterprise has earned above its costs (its earned surplus): {n} Beans now.": {
+  "Paying a keeper is a wage, and a wage comes only out of what the enterprise has earned above its costs (its earned surplus): {n} Bean now.|Paying a keeper is a wage, and a wage comes only out of what the enterprise has earned above its costs (its earned surplus): {n} Beans now.": {
     "one": "பொறுப்பாளருக்கு ஊதியம் வழங்குவது கூலியாகும்; கூலி என்பது கூட்டு முயற்சி அதன் செலவுகளுக்கு மேல் ஈட்டியதிலிருந்து மட்டுமே வரும் (அதன் ஈட்டிய உபரி): இப்போது {n} பயறு.",
     "other": "பொறுப்பாளருக்கு ஊதியம் வழங்குவது கூலியாகும்; கூலி என்பது கூட்டு முயற்சி அதன் செலவுகளுக்கு மேல் ஈட்டியதிலிருந்து மட்டுமே வரும் (அதன் ஈட்டிய உபரி): இப்போது {n} பயறுகள்."
   },
   "Paying a keeper is a wage: only out of what the project has earned.": "பொறுப்பாளருக்குக் கொடுப்பது ஊதியம்: திட்டம் ஈட்டியதிலிருந்து மட்டுமே வழங்க முடியும்.",
   "Paying a keeper is a wage: only out of what the enterprise has earned.": "பொறுப்பாளருக்குக் கொடுப்பது ஊதியம்: கூட்டு முயற்சி ஈட்டியதிலிருந்து மட்டுமே வழங்க முடியும்.",
-  "Paying a keeper is a wage: only out of what the project has earned above its costs, {n} Beans now.|Paying a keeper is a wage: only out of what the project has earned above its costs, {n} Beans now.": {
+  "Paying a keeper is a wage: only out of what the project has earned above its costs, {n} Bean now.|Paying a keeper is a wage: only out of what the project has earned above its costs, {n} Beans now.": {
     "one": "பொறுப்பாளருக்குக் கொடுப்பது ஊதியம்: திட்டம் அதன் செலவுகளுக்கு மேல் ஈட்டியதிலிருந்து மட்டுமே, இப்போது {n} பயறு.",
     "other": "பொறுப்பாளருக்குக் கொடுப்பது ஊதியம்: திட்டம் அதன் செலவுகளுக்கு மேல் ஈட்டியதிலிருந்து மட்டுமே, இப்போது {n} பயறுகள்."
   },
-  "Paying a keeper is a wage: only out of what the enterprise has earned above its costs, {n} Beans now.|Paying a keeper is a wage: only out of what the enterprise has earned above its costs, {n} Beans now.": {
+  "Paying a keeper is a wage: only out of what the enterprise has earned above its costs, {n} Bean now.|Paying a keeper is a wage: only out of what the enterprise has earned above its costs, {n} Beans now.": {
     "one": "பொறுப்பாளருக்குக் கொடுப்பது ஊதியம்: கூட்டு முயற்சி அதன் செலவுகளுக்கு மேல் ஈட்டியதிலிருந்து மட்டுமே, இப்போது {n} பயறு.",
     "other": "பொறுப்பாளருக்குக் கொடுப்பது ஊதியம்: கூட்டு முயற்சி அதன் செலவுகளுக்கு மேல் ஈட்டியதிலிருந்து மட்டுமே, இப்போது {n} பயறுகள்."
   },
@@ -401,7 +399,7 @@
   "You're not in this group now. These are the votes you were part of.": "நீங்கள் இப்போது இந்தக் குழுவில் இல்லை. நீங்கள் பங்கெடுத்த வாக்கெடுப்புகள் இவை.",
   "someone in the group": "குழுவில் உள்ள ஒருவர்",
   "someone": "யாரோ ஒருவர்",
-  "Pay {n} Beans to {name}|Pay {n} Beans to {name}": {
+  "Pay {n} Bean to {name}|Pay {n} Beans to {name}": {
     "one": "{name}-க்கு {n} பயறு செலுத்து",
     "other": "{name}-க்கு {n} பயறுகள் செலுத்து"
   },
@@ -894,10 +892,6 @@
   "The line of {pct}% applies from {date}.": "{pct}% வரம்பு {date} முதல் பொருந்தும்.",
   "The line of {days} applies from {date}.": "{days} வரம்பு {date} முதல் பொருந்தும்.",
   "The rule starts on {date}. Until then, only members confirmed since the notice began are listed.": "இந்த விதி {date} அன்று தொடங்கும். அதுவரை, அறிவிப்பு தொடங்கிய பிறகு உறுதிப்படுத்தப்பட்ட உறுப்பினர்கள் மட்டுமே பட்டியலிடப்படுவார்கள்.",
-  "{n} days|{n} days": {
-    "one": "{n} நாள்",
-    "other": "{n} நாட்கள்"
-  },
   "Calendar": "நாட்காட்டி",
   "Nothing on {date}": "{date} அன்று நிகழ்வுகள் இல்லை",
   "Nothing on in {month}.": "{month} இல் எதுவும் இல்லை.",
@@ -1915,25 +1909,21 @@
   "{from} to {to} weeks": "{from} முதல் {to} வாரங்கள்",
   "{from} · {door}": "{from} · {door}",
   "{from} – {to}": "{from} – {to}",
-  "{n} Beans a day|{n} Beans a day": {
+  "{n} Bean a day|{n} Beans a day": {
     "one": "ஒரு நாளுக்கு {n} பயறுகள்",
     "other": "ஒரு நாளுக்கு {n} பயறுகள்"
   },
-  "{n} Beans a month|{n} Beans a month": {
+  "{n} Bean a month|{n} Beans a month": {
     "one": "ஒரு மாதத்திற்கு {n} பயறுகள்",
     "other": "ஒரு மாதத்திற்கு {n} பயறுகள்"
   },
-  "{n} Beans a week|{n} Beans a week": {
+  "{n} Bean a week|{n} Beans a week": {
     "one": "ஒரு வாரத்திற்கு {n} பயறுகள்",
     "other": "ஒரு வாரத்திற்கு {n} பயறுகள்"
   },
-  "{n} Beans an hour|{n} Beans an hour": {
+  "{n} Bean an hour|{n} Beans an hour": {
     "one": "ஒரு மணி நேரத்திற்கு {n} பயறுகள்",
     "other": "ஒரு மணி நேரத்திற்கு {n} பயறுகள்"
-  },
-  "{n} Beans|{n} Beans": {
-    "one": "{n} பயறுகள்",
-    "other": "{n} பயறுகள்"
   },
   "{n} Bean|{n} Beans": {
     "one": "{n} பயறு",
@@ -2394,7 +2384,7 @@
     "one": "பயறுகளின் ஒரு பரிசு கடந்த {n} நாளில் அந்தக் கடனில் {gift} செலுத்தியது.",
     "other": "பயறுகளின் ஒரு பரிசு கடந்த {n} நாட்களில் அந்தக் கடனில் {gift} செலுத்தியது."
   },
-  "{n} Beans each|{n} Beans each": {
+  "{n} Bean each|{n} Beans each": {
     "one": "ஒன்றுக்கு {n} பயறு",
     "other": "ஒன்றுக்கு {n} பயறுகள்"
   },
@@ -2424,13 +2414,13 @@
     "one": "{n} மீதம்",
     "other": "{n} மீதம்"
   },
-  "or all {count} for {n} Beans|or all {count} for {n} Beans": {
+  "or all {count} for {n} Bean|or all {count} for {n} Beans": {
     "one": "அல்லது எல்லா {count}-க்கும் {n} பயறு",
     "other": "அல்லது எல்லா {count}-க்கும் {n} பயறுகள்"
   },
   "How many would you like?": "எத்தனை வேண்டும்?",
   "Choose how many": "எத்தனை வேண்டும் என்பதைத் தேர்ந்தெடுக்கவும்",
-  "All {count} for {n} Beans|All {count} for {n} Beans": {
+  "All {count} for {n} Bean|All {count} for {n} Beans": {
     "one": "எல்லா {count}-க்கும் {n} பயறு",
     "other": "எல்லா {count}-க்கும் {n} பயறுகள்"
   },
@@ -2438,11 +2428,11 @@
     "one": "ஒவ்வொன்றாக வாங்குவதை விட {n} குறைவு",
     "other": "ஒவ்வொன்றாக வாங்குவதை விட {n} குறைவு"
   },
-  "{count} × {price} = {n} Beans|{count} × {price} = {n} Beans": {
+  "{count} × {price} = {n} Bean|{count} × {price} = {n} Beans": {
     "one": "{count} × {price} = {n} பயறு",
     "other": "{count} × {price} = {n} பயறுகள்"
   },
-  "{n} Beans go into trust now. {name} receives {net} when you release them (1.5% goes to the community).|{n} Beans go into trust now. {name} receives {net} when you release them (1.5% goes to the community).": {
+  "{n} Bean goes into trust now. {name} receives {net} when you release it (1.5% goes to the community).|{n} Beans go into trust now. {name} receives {net} when you release them (1.5% goes to the community).": {
     "one": "{n} பயறு இப்போது நம்பிக்கைப் பொறுப்பில் வைக்கப்படும். நீங்கள் விடுவிக்கும்போது {name}-க்கு {net} கிடைக்கும் (1.5% சமூகத்துக்குச் செல்கிறது).",
     "other": "{n} பயறுகள் இப்போது நம்பிக்கைப் பொறுப்பில் வைக்கப்படும். நீங்கள் விடுவிக்கும்போது {name}-க்கு {net} கிடைக்கும் (1.5% சமூகத்துக்குச் செல்கிறது)."
   },
@@ -2455,11 +2445,11 @@
   "The price changed while you were looking. Check it and try again.": "நீங்கள் பார்த்துக்கொண்டிருந்தபோது விலை மாறியது. சரிபார்த்து மீண்டும் முயலவும்.",
   "Choose a whole number, 1 or more.": "1 அல்லது அதற்கு மேற்பட்ட முழு எண்ணைத் தேர்ந்தெடுக்கவும்.",
   "This is taken up in one step: tap Accept Offer and choose how many.": "இது ஒரே படியில் எடுத்துக்கொள்ளப்படும்: சலுகையை ஏற்றுக்கொள் என்பதைத் தட்டி எத்தனை வேண்டும் எனத் தேர்ந்தெடுக்கவும்.",
-  "✅ You took up {count} on {date} · {n} Beans held in trust|✅ You took up {count} on {date} · {n} Beans held in trust": {
+  "✅ You took up {count} on {date} · {n} Bean held in trust|✅ You took up {count} on {date} · {n} Beans held in trust": {
     "one": "✅ நீங்கள் {date} அன்று {count} எடுத்துக்கொண்டீர்கள் · {n} பயறு நம்பிக்கைப் பொறுப்பில் வைக்கப்பட்டுள்ளது",
     "other": "✅ நீங்கள் {date} அன்று {count} எடுத்துக்கொண்டீர்கள் · {n} பயறுகள் நம்பிக்கைப் பொறுப்பில் வைக்கப்பட்டுள்ளன"
   },
-  "✅ You took up all {count} on {date} · {n} Beans held in trust|✅ You took up all {count} on {date} · {n} Beans held in trust": {
+  "✅ You took up all {count} on {date} · {n} Bean held in trust|✅ You took up all {count} on {date} · {n} Beans held in trust": {
     "one": "✅ நீங்கள் {date} அன்று எல்லா {count}-ஐயும் எடுத்துக்கொண்டீர்கள் · {n} பயறு நம்பிக்கைப் பொறுப்பில் வைக்கப்பட்டுள்ளது",
     "other": "✅ நீங்கள் {date} அன்று எல்லா {count}-ஐயும் எடுத்துக்கொண்டீர்கள் · {n} பயறுகள் நம்பிக்கைப் பொறுப்பில் வைக்கப்பட்டுள்ளன"
   },
@@ -2467,11 +2457,11 @@
     "one": "வாங்குபவர்களுக்காக {n} ஒதுக்கப்பட்டுள்ளது",
     "other": "வாங்குபவர்களுக்காக {n} ஒதுக்கப்பட்டுள்ளன"
   },
-  "{name} · {count} for {n} Beans held · since {date}|{name} · {count} for {n} Beans held · since {date}": {
+  "{name} · {count} for {n} Bean held · since {date}|{name} · {count} for {n} Beans held · since {date}": {
     "one": "{name} · {count}-க்கு {n} பயறு நம்பிக்கைப் பொறுப்பில் · {date} முதல்",
     "other": "{name} · {count}-க்கு {n} பயறுகள் நம்பிக்கைப் பொறுப்பில் · {date} முதல்"
   },
-  "{name} · all {count} for {n} Beans held · since {date}|{name} · all {count} for {n} Beans held · since {date}": {
+  "{name} · all {count} for {n} Bean held · since {date}|{name} · all {count} for {n} Beans held · since {date}": {
     "one": "{name} · எல்லா {count}-க்கும் {n} பயறு நம்பிக்கைப் பொறுப்பில் · {date} முதல்",
     "other": "{name} · எல்லா {count}-க்கும் {n} பயறுகள் நம்பிக்கைப் பொறுப்பில் · {date} முதல்"
   },
@@ -2483,11 +2473,11 @@
     "one": "எல்லா {n} × {title}",
     "other": "எல்லா {n} × {title}"
   },
-  "{name} took {count} of \"{title}\". {n} Beans are held in trust.|{name} took {count} of \"{title}\". {n} Beans are held in trust.": {
+  "{name} took {count} of \"{title}\". {n} Bean is held in trust.|{name} took {count} of \"{title}\". {n} Beans are held in trust.": {
     "one": "{name} \"{title}\"-இல் {count}-ஐ எடுத்துக்கொண்டார். {n} பயறு நம்பிக்கைப் பொறுப்பில் வைக்கப்பட்டுள்ளது.",
     "other": "{name} \"{title}\"-இல் {count}-ஐ எடுத்துக்கொண்டார். {n} பயறுகள் நம்பிக்கைப் பொறுப்பில் வைக்கப்பட்டுள்ளன."
   },
-  "{name} took all {count} of \"{title}\". {n} Beans are held in trust.|{name} took all {count} of \"{title}\". {n} Beans are held in trust.": {
+  "{name} took all {count} of \"{title}\". {n} Bean is held in trust.|{name} took all {count} of \"{title}\". {n} Beans are held in trust.": {
     "one": "{name} \"{title}\"-இன் எல்லா {count}-ஐயும் எடுத்துக்கொண்டார். {n} பயறு நம்பிக்கைப் பொறுப்பில் வைக்கப்பட்டுள்ளது.",
     "other": "{name} \"{title}\"-இன் எல்லா {count}-ஐயும் எடுத்துக்கொண்டார். {n} பயறுகள் நம்பிக்கைப் பொறுப்பில் வைக்கப்பட்டுள்ளன."
   },
@@ -2500,19 +2490,19 @@
   "HOW MANY DO YOU HAVE?": "உங்களிடம் எத்தனை உள்ளன?",
   "OR ALL OF THEM FOR (OPTIONAL)": "அல்லது எல்லாவற்றுக்கும் (விருப்பம்)",
   "Leave this empty to sell them one by one only.": "ஒவ்வொன்றாக மட்டும் விற்க இதைக் காலியாக விடுங்கள்.",
-  "All {count} for {n} Beans. One by one they come to {total}.|All {count} for {n} Beans. One by one they come to {total}.": {
+  "All {count} for {n} Bean. One by one they come to {total}.|All {count} for {n} Beans. One by one they come to {total}.": {
     "one": "எல்லா {count}-க்கும் {n} பயறு. ஒவ்வொன்றாக வாங்கினால் {total} ஆகும்.",
     "other": "எல்லா {count}-க்கும் {n} பயறுகள். ஒவ்வொன்றாக வாங்கினால் {total} ஆகும்."
   },
-  "One by one, {count} come to {n} Beans. A price for all of them can't be more than that.|One by one, {count} come to {n} Beans. A price for all of them can't be more than that.": {
+  "One by one, {count} come to {n} Bean. A price for all of them can't be more than that.|One by one, {count} come to {n} Beans. A price for all of them can't be more than that.": {
     "one": "ஒவ்வொன்றாக {count}-க்கு {n} பயறு ஆகும். எல்லாவற்றுக்குமான விலை இதைவிட அதிகமாக இருக்கக் கூடாது.",
     "other": "ஒவ்வொன்றாக {count}-க்கு {n} பயறுகள் ஆகும். எல்லாவற்றுக்குமான விலை இதைவிட அதிகமாக இருக்கக் கூடாது."
   },
-  "1.5% goes to the community. You receive {n} Beans for each one.|1.5% goes to the community. You receive {n} Beans for each one.": {
+  "1.5% goes to the community. You receive {n} Bean for each one.|1.5% goes to the community. You receive {n} Beans for each one.": {
     "one": "1.5% சமூகத்துக்குச் செல்கிறது. ஒவ்வொன்றுக்கும் உங்களுக்கு {n} பயறு கிடைக்கும்.",
     "other": "1.5% சமூகத்துக்குச் செல்கிறது. ஒவ்வொன்றுக்கும் உங்களுக்கு {n} பயறுகள் கிடைக்கும்."
   },
-  "1.5% goes to the community. You receive {n} Beans for each one, or {all} Beans for all of them.|1.5% goes to the community. You receive {n} Beans for each one, or {all} Beans for all of them.": {
+  "1.5% goes to the community. You receive {n} Bean for each one, or {all} Beans for all of them.|1.5% goes to the community. You receive {n} Beans for each one, or {all} Beans for all of them.": {
     "one": "1.5% சமூகத்துக்குச் செல்கிறது. ஒவ்வொன்றுக்கும் உங்களுக்கு {n} பயறு, அல்லது எல்லாவற்றுக்கும் {all} பயறு கிடைக்கும்.",
     "other": "1.5% சமூகத்துக்குச் செல்கிறது. ஒவ்வொன்றுக்கும் உங்களுக்கு {n} பயறுகள், அல்லது எல்லாவற்றுக்கும் {all} பயறுகள் கிடைக்கும்."
   },

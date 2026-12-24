@@ -844,7 +844,7 @@
   "/ Dy\u0004price per day": "/gün",
   "/ Wk\u0004price per week": "/hafta",
   "/ Mo\u0004price per month": "/ay",
-  "({average}) • {n} Reviews|({average}) • {n} Reviews": {
+  "({average}) • {n} Review|({average}) • {n} Reviews": {
     "one": "({average}) • {n} Değerlendirme",
     "other": "({average}) • {n} Değerlendirme"
   },
@@ -960,11 +960,11 @@
   "⏳ Pending Confirmation": "⏳ Onay Bekleniyor",
   "🤝 Accept Offer": "🤝 Teklifi Kabul Et",
   "✋ Fulfillment Requests ({n})": "✋ Karşılama Talepleri ({n})",
-  "★ {average} ({n} reviews)|★ {average} ({n} reviews)": {
+  "★ {average} ({n} review)|★ {average} ({n} reviews)": {
     "one": "★ {average} ({n} değerlendirme)",
     "other": "★ {average} ({n} değerlendirme)"
   },
-  "{n} hours estimated|{n} hours estimated": {
+  "{n} hour estimated|{n} hours estimated": {
     "one": "tahmini {n} saat",
     "other": "tahmini {n} saat"
   },
@@ -1033,7 +1033,7 @@
   "Recent Activity": "Son Etkinlikler",
   "Member": "Üye",
   "{actor} joined the community": "{actor} topluluğa katıldı",
-  "{actor} traded with {target} for {n} Beans|{actor} traded with {target} for {n} Beans": {
+  "{actor} traded with {target} for {n} Bean|{actor} traded with {target} for {n} Beans": {
     "one": "{actor}, {target} ile {n} fasulye karşılığında takas yaptı",
     "other": "{actor}, {target} ile {n} fasulye karşılığında takas yaptı"
   },
@@ -1138,7 +1138,7 @@
     "other": "📊 Toplam {n} oy kullanıldı"
   },
   "Hide voters list": "Oy verenler listesini gizle",
-  "View voters list, {n} votes|View voters list, {n} votes": {
+  "View voters list, {n} vote|View voters list, {n} votes": {
     "one": "Oy verenler listesini gör, {n} oy",
     "other": "Oy verenler listesini gör, {n} oy"
   },
@@ -1177,10 +1177,6 @@
   "Edit Your Review": "Değerlendirmeni Düzenle",
   "Deal Complete!": "Takas Tamamlandı!",
   "How was your experience with {name}?": "{name} ile deneyimin nasıldı?",
-  "Rate {n} stars|Rate {n} stars": {
-    "one": "{n} yıldız ver",
-    "other": "{n} yıldız ver"
-  },
   "Review comment": "Değerlendirme yorumu",
   "Write a short review (optional)...": "Kısa bir değerlendirme yaz (isteğe bağlı)...",
   "Skip for now": "Şimdilik atla",
@@ -1333,7 +1329,7 @@
   "Remove {name} from your friends?": "{name} arkadaşlarından çıkarılsın mı?",
   "Search callsign or public key": "Çağrı kodu veya genel anahtar ara",
   "🔍 Search callsign or public key...": "🔍 Çağrı kodu veya genel anahtar ara...",
-  "{n} members on this node. Tap {add} to follow as a friend.|{n} members on this node. Tap {add} to follow as a friend.": {
+  "{n} member on this node. Tap {add} to follow as a friend.|{n} members on this node. Tap {add} to follow as a friend.": {
     "one": "Bu sunucuda {n} üye var. Arkadaş olarak takip etmek için {add} öğesine dokun.",
     "other": "Bu sunucuda {n} üye var. Arkadaş olarak takip etmek için {add} öğesine dokun."
   },
@@ -1398,7 +1394,7 @@
   "Send Photo": "Fotoğraf Gönder",
   "Permission needed": "İzin gerekli",
   "Camera access is required.": "Kamera erişimi gereklidir.",
-  "Release {n} Beans to the provider? This action cannot be undone.|Release {n} Beans to the provider? This action cannot be undone.": {
+  "Release {n} Bean to the provider? This action cannot be undone.|Release {n} Beans to the provider? This action cannot be undone.": {
     "one": "Sağlayıcıya {n} fasulye aktarılsın mı? Bu işlem geri alınamaz.",
     "other": "Sağlayıcıya {n} fasulye aktarılsın mı? Bu işlem geri alınamaz."
   },
@@ -1408,7 +1404,7 @@
   "Could not release the Beans.": "Fasulyeler serbest bırakılamadı.",
   "Keep": "Kalsın",
   "Deal": "Takas",
-  "Release {n} Beans to the provider? This action is final.|Release {n} Beans to the provider? This action is final.": {
+  "Release {n} Bean to the provider? This action is final.|Release {n} Beans to the provider? This action is final.": {
     "one": "Sağlayıcıya {n} fasulye aktarılsın mı? Bu işlem kesindir.",
     "other": "Sağlayıcıya {n} fasulye aktarılsın mı? Bu işlem kesindir."
   },
@@ -1434,13 +1430,9 @@
   "Leave a review for {title}": "{title} için değerlendirme yap",
   "Leave a review for deal": "Takas için değerlendirme yap",
   "⭐ Review": "⭐ Değerlendir",
-  "{n} Beans / hr|{n} Beans / hr": {
+  "{n} Bean / hr|{n} Beans / hr": {
     "one": "{n} fasulye / saat",
     "other": "{n} fasulye / saat"
-  },
-  "{n} Beans|{n} Beans": {
-    "one": "{n} fasulye",
-    "other": "{n} fasulye"
   },
   "⚠️ Action needed: release the Beans": "⚠️ İşlem gerekli: fasulyeleri serbest bırakın",
   "Only release the Beans once the provider has done what you agreed. This can't be undone.": "Fasulyeleri yalnızca sağlayıcı anlaştığınız şeyi yaptıktan sonra serbest bırakın. Bu işlem geri alınamaz.",
@@ -1538,11 +1530,11 @@
     "one": "{n} davet gönderildi. Katıldıkça kişileri burada göreceksiniz.",
     "other": "{n} davet gönderildi. Katıldıkça kişileri burada göreceksiniz."
   },
-  "Securing the chat for {n} people|Securing the chat for {n} people": {
+  "Securing the chat for {n} person|Securing the chat for {n} people": {
     "one": "Sohbet {n} kişi için güvenli hale getiriliyor",
     "other": "Sohbet {n} kişi için güvenli hale getiriliyor"
   },
-  "Securing the chat for {n} people… {done} of {n}|Securing the chat for {n} people… {done} of {n}": {
+  "Securing the chat for {n} person… {done} of {n}|Securing the chat for {n} people… {done} of {n}": {
     "one": "Sohbet {n} kişi için güvenli hale getiriliyor… {done} / {n}",
     "other": "Sohbet {n} kişi için güvenli hale getiriliyor… {done} / {n}"
   },
@@ -1577,7 +1569,7 @@
   "Couldn't reach your community. Check your connection and try again.": "Topluluğunuza ulaşılamadı. Bağlantınızı kontrol edip tekrar deneyin.",
   "Asked today": "Bugün istek gönderdi",
   "Asked yesterday": "Dün istek gönderdi",
-  "Asked {n} days ago|Asked {n} days ago": {
+  "Asked {n} day ago|Asked {n} days ago": {
     "one": "{n} gün önce istek gönderdi",
     "other": "{n} gün önce istek gönderdi"
   },
@@ -1690,15 +1682,15 @@
   "This phone knew this name on another key, and the new key hasn't confirmed it was theirs.": "Bu telefon bu adı başka bir anahtarda tanıyordu ve yeni anahtar onun olduğunu doğrulamadı.",
   "From your community's admins: {text}": "Topluluğunuzun yöneticilerinden: {text}",
   "Notice: {text}": "Bildirim: {text}",
-  "{n} Beans held in trust.|{n} Beans held in trust.": {
+  "{n} Bean held in trust.|{n} Beans held in trust.": {
     "one": "{n} fasulye güvencede tutuluyor.",
     "other": "{n} fasulye güvencede tutuluyor."
   },
-  "Payment of {n} Beans released to you.|Payment of {n} Beans released to you.": {
+  "Payment of {n} Bean released to you.|Payment of {n} Beans released to you.": {
     "one": "{n} fasulye ödemesi size aktarıldı.",
     "other": "{n} fasulye ödemesi size aktarıldı."
   },
-  "Payment of {n} Beans released to the provider.|Payment of {n} Beans released to the provider.": {
+  "Payment of {n} Bean released to the provider.|Payment of {n} Beans released to the provider.": {
     "one": "{n} fasulye ödemesi sağlayıcıya aktarıldı.",
     "other": "{n} fasulye ödemesi sağlayıcıya aktarıldı."
   },
@@ -2293,7 +2285,7 @@
   "2 hours before": "2 saat önce",
   "1 hour before": "1 saat önce",
   "30 minutes before": "30 dakika önce",
-  "{n} minutes before|{n} minutes before": {
+  "{n} minute before|{n} minutes before": {
     "one": "{n} dakika önce",
     "other": "{n} dakika önce"
   },
@@ -2482,7 +2474,7 @@
   "Share a post to Pulse →": "Nabız'a bir gönderi paylaş →",
   "Confirm authentication to link a sign-in to your account.": "Bir girişi hesabına bağlamak için kimlik doğrulamasını onayla.",
   "Sign-in failed. Try again.": "Giriş başarısız oldu. Tekrar dene.",
-  "Please choose a name of at least {n} characters.|Please choose a name of at least {n} characters.": {
+  "Please choose a name of at least {n} character.|Please choose a name of at least {n} characters.": {
     "one": "Lütfen en az {n} karakterden oluşan bir ad seç.",
     "other": "Lütfen en az {n} karakterden oluşan bir ad seç."
   },
@@ -2627,7 +2619,7 @@
     "one": "{n} oy",
     "other": "{n} oy"
   },
-  "{n} credits|{n} credits": {
+  "{n} credit|{n} credits": {
     "one": "{n} kredi",
     "other": "{n} kredi"
   },
@@ -2676,10 +2668,6 @@
     "one": "{n} sa kaldı",
     "other": "{n} sa kaldı"
   },
-  "{n} days left|{n} days left": {
-    "one": "{n} gün kaldı",
-    "other": "{n} gün kaldı"
-  },
   "Touches: {what}": "Kapsam: {what}",
   "Not Logged In": "Giriş Yapılmadı",
   "You must be connected with an active account to vote.": "Oy kullanmak için aktif bir hesapla bağlı olmalısın.",
@@ -2705,11 +2693,11 @@
   "ℹ️ You have an open decision. Wait for it to conclude before opening another.": "ℹ️ Açık bir kararın var. Yenisini açmadan önce sonuçlanmasını bekle.",
   "No open decisions right now": "Şu anda açık karar yok",
   "Community decisions appear here when members propose binding actions.": "Üyeler bağlayıcı eylemler önerdiğinde topluluk kararları burada görünür.",
-  "Balances are private: only the members who can vote in this see {name}'s balance and any debt. The Commons pool holds {n} beans.|Balances are private: only the members who can vote in this see {name}'s balance and any debt. The Commons pool holds {n} beans.": {
+  "Balances are private: only the members who can vote in this see {name}'s balance and any debt. The Commons pool holds {n} bean.|Balances are private: only the members who can vote in this see {name}'s balance and any debt. The Commons pool holds {n} beans.": {
     "one": "Bakiyeler gizlidir: yalnızca bu oylamada oy kullanabilen üyeler {name} adlı kişinin bakiyesini ve borcunu görür. Ortak Havuz'da {n} fasulye bulunmaktadır.",
     "other": "Bakiyeler gizlidir: yalnızca bu oylamada oy kullanabilen üyeler {name} adlı kişinin bakiyesini ve borcunu görür. Ortak Havuz'da {n} fasulye bulunmaktadır."
   },
-  "{name}'s balance is −{n} beans. Removing them charges that {n} to the Commons pool, which currently holds {pool}.|{name}'s balance is −{n} beans. Removing them charges that {n} to the Commons pool, which currently holds {pool}.": {
+  "{name}'s balance is −{n} bean. Removing them charges that {n} to the Commons pool, which currently holds {pool}.|{name}'s balance is −{n} beans. Removing them charges that {n} to the Commons pool, which currently holds {pool}.": {
     "one": "{name} adlı kişinin bakiyesi −{n} fasulyedir. Üyeyi çıkarmak bu {n} fasulyeyi, şu anda {pool} tutan Ortak Havuz'a borç olarak yansıtır.",
     "other": "{name} adlı kişinin bakiyesi −{n} fasulyedir. Üyeyi çıkarmak bu {n} fasulyeyi, şu anda {pool} tutan Ortak Havuz'a borç olarak yansıtır."
   },
@@ -2726,7 +2714,7 @@
   "Tally: Yes {yes} ({pct}%) · No {no}": "Sonuç: Evet {yes} (%{pct}) · Hayır {no}",
   "Needs {pct}%": "%{pct} gerekiyor",
   "Support progress": "Destek ilerlemesi",
-  "Votes: {count} (Cost: {n} credits)|Votes: {count} (Cost: {n} credits)": {
+  "Votes: {count} (Cost: {n} credit)|Votes: {count} (Cost: {n} credits)": {
     "one": "Oy: {count} (Maliyet: {n} kredi)",
     "other": "Oy: {count} (Maliyet: {n} kredi)"
   },
@@ -2788,15 +2776,15 @@
   "Option {n}": "{n}. Seçenek",
   "Remove Option {n}": "{n}. Seçeneği Kaldır",
   "DURATION": "SÜRE",
-  "{n} Days duration, selected|{n} Days duration, selected": {
+  "{n} Day duration, selected|{n} Days duration, selected": {
     "one": "{n} gün süre, seçildi",
     "other": "{n} gün süre, seçildi"
   },
-  "{n} Days duration|{n} Days duration": {
+  "{n} Day duration|{n} Days duration": {
     "one": "{n} gün süre",
     "other": "{n} gün süre"
   },
-  "{n} Days|{n} Days": {
+  "{n} Day|{n} Days": {
     "one": "{n} Gün",
     "other": "{n} Gün"
   },
@@ -3283,7 +3271,7 @@
   "Your credit line is frozen": "Kredi limitiniz donduruldu",
   "Your community's admins have frozen your credit line, so for now you can't spend into debit. You can still sell and receive Beans, and spend what you hold above zero. To ask why, or to have it opened again, ask one of the admins.": "Topluluğunuzun yöneticileri kredi limitinizi dondurdu, bu nedenle şu an için eksiye harcama yapamazsınız. Yine de Fasulye satabilir ve alabilir, sıfırın üzerinde sahip olduğunuz miktarı harcayabilirsiniz. Nedenini sormak veya tekrar açtırmak için yöneticilerden birine danışın.",
   "Your community's admins have frozen the part of your credit line that comes from being a confirmed member; the rest works as before. To ask why, ask one of the admins.": "Topluluğunuzun yöneticileri, onaylı üye olmaktan kaynaklanan kredi limitinizin bir kısmını dondurdu; geri kalanı eskisi gibi çalışır. Nedenini sormak için yöneticilerden birine danışın.",
-  "You are {n} Beans in debit. Selling or receiving Beans brings you back up, and once you are above zero you can spend what you hold.|You are {n} Beans in debit. Selling or receiving Beans brings you back up, and once you are above zero you can spend what you hold.": {
+  "You are {n} Bean in debit. Selling or receiving Beans brings you back up, and once you are above zero you can spend what you hold.|You are {n} Beans in debit. Selling or receiving Beans brings you back up, and once you are above zero you can spend what you hold.": {
     "one": "{n} fasulye eksidesiniz. Fasulye satmak veya almak bakiyenizi tekrar yükseltir ve sıfırın üzerine çıktığınızda elinizdekileri harcayabilirsiniz.",
     "other": "{n} fasulye eksidesiniz. Fasulye satmak veya almak bakiyenizi tekrar yükseltir ve sıfırın üzerine çıktığınızda elinizdekileri harcayabilirsiniz."
   },
@@ -3366,11 +3354,11 @@
   "Invalid Backing": "Geçersiz Destek",
   "Please enter 0 or a positive number of standing beans.": "Lütfen 0 veya pozitif bir fasulye güvencesi gir.",
   "Exceeds Available Standing": "Kullanılabilir Güvenceyi Aşıyor",
-  "You have {n} Beans of standing available to back this project.|You have {n} Beans of standing available to back this project.": {
+  "You have {n} Bean of standing available to back this project.|You have {n} Beans of standing available to back this project.": {
     "one": "Bu projeyi desteklemek için kullanılabilir {n} fasulye güvencen var.",
     "other": "Bu projeyi desteklemek için kullanılabilir {n} fasulye güvencen var."
   },
-  "You have {n} Beans of standing available to back this enterprise.|You have {n} Beans of standing available to back this enterprise.": {
+  "You have {n} Bean of standing available to back this enterprise.|You have {n} Beans of standing available to back this enterprise.": {
     "one": "Bu girişimi desteklemek için kullanılabilir {n} fasulye güvencen var.",
     "other": "Bu girişimi desteklemek için kullanılabilir {n} fasulye güvencen var."
   },
@@ -3399,7 +3387,7 @@
   "Leader role has been transferred.": "Lider rolü devredildi.",
   "Lead keeper role has been transferred.": "Baş sorumlu rolü devredildi.",
   "Succession Proposed 🌱": "Devir Önerildi 🌱",
-  "Proposal submitted ({count} of {n} votes recorded).|Proposal submitted ({count} of {n} votes recorded).": {
+  "Proposal submitted ({count} of {n} vote recorded).|Proposal submitted ({count} of {n} votes recorded).": {
     "one": "Öneri gönderildi ({n} oydan {count} oy kaydedildi).",
     "other": "Öneri gönderildi ({n} oydan {count} oy kaydedildi)."
   },
@@ -3565,7 +3553,7 @@
   "Net change": "Net değişim",
   "Loading ledger records…": "Defter kayıtları yükleniyor…",
   "No transactions recorded for this period.": "Bu dönem için kaydedilmiş işlem yok.",
-  "{flow}, {amount}, {what}, with {with}, {when}. Running balance {n} beans.|{flow}, {amount}, {what}, with {with}, {when}. Running balance {n} beans.": {
+  "{flow}, {amount}, {what}, with {with}, {when}. Running balance {n} bean.|{flow}, {amount}, {what}, with {with}, {when}. Running balance {n} beans.": {
     "one": "{flow}, {amount}, {what}, {with} ile, {when}. Güncel bakiye {n} fasulye.",
     "other": "{flow}, {amount}, {what}, {with} ile, {when}. Güncel bakiye {n} fasulye."
   },
@@ -3677,7 +3665,7 @@
   "Nobody on the roll can be chosen for this.": "Listede bunun için seçilebilecek kimse yok.",
   "How many Beans?": "Kaç Fasulye?",
   "Amount in Beans": "Fasulye cinsinden miktar",
-  "It holds {n} Beans now.|It holds {n} Beans now.": {
+  "It holds {n} Bean now.|It holds {n} Beans now.": {
     "one": "Şu anda {n} fasulye tutuyor.",
     "other": "Şu anda {n} fasulye tutuyor."
   },
@@ -3815,11 +3803,11 @@
   "This enterprise is winding down. Listings are inactive and cannot be bought. Any keeper can stop this during the 7-day grace period.": "Bu girişim tasfiye ediliyor. İlanlar devre dışıdır ve satın alınamaz. Herhangi bir sorumlu 7 günlük ek süre içinde bunu durdurabilir.",
   "The 7-day grace period has elapsed. Ready to be finalised.": "7 günlük ek süre doldu. Tamamlanmaya hazır.",
   "Paused for the season": "Sezonluk duraklatıldı",
-  "Paused for the season. Credit held at {n} beans until {date}.|Paused for the season. Credit held at {n} beans until {date}.": {
+  "Paused for the season. Credit held at {n} bean until {date}.|Paused for the season. Credit held at {n} beans until {date}.": {
     "one": "Sezonluk duraklatıldı. Kredi {date} tarihine kadar {n} fasulyede donduruldu.",
     "other": "Sezonluk duraklatıldı. Kredi {date} tarihine kadar {n} fasulyede donduruldu."
   },
-  "Paused for the season. Credit held at {n} beans.|Paused for the season. Credit held at {n} beans.": {
+  "Paused for the season. Credit held at {n} bean.|Paused for the season. Credit held at {n} beans.": {
     "one": "Sezonluk duraklatıldı. Kredi {n} fasulyede donduruldu.",
     "other": "Sezonluk duraklatıldı. Kredi {n} fasulyede donduruldu."
   },
@@ -3836,11 +3824,11 @@
   "Cannot wind up an enterprise in deficit ({amount} 🫘). Debt must be resolved or written off first.": "Açıkta olan bir girişim ({amount} 🫘) tasfiye edilemez. Borç önce çözülmeli veya silinmelidir.",
   "Cancelling wind-up restores {name} to active status immediately. Collaborators remain appointed and listings can resume.": "Tasfiyeyi iptal etmek {name} projesini derhal aktif duruma getirir. İş birlikçiler atanmış olarak kalır ve ilanlar yeniden başlayabilir.",
   "Cancelling wind-up restores {name} to active status immediately. Keepers remain appointed and listings can resume.": "Tasfiyeyi iptal etmek {name} girişimini derhal aktif duruma getirir. Sorumlular atanmış olarak kalır ve ilanlar yeniden başlayabilir.",
-  "The 7-day grace period has elapsed. Finalising sweeps {n} beans to the Commons, releases all collaborators, and closes {name} for good.|The 7-day grace period has elapsed. Finalising sweeps {n} beans to the Commons, releases all collaborators, and closes {name} for good.": {
+  "The 7-day grace period has elapsed. Finalising sweeps {n} bean to the Commons, releases all collaborators, and closes {name} for good.|The 7-day grace period has elapsed. Finalising sweeps {n} beans to the Commons, releases all collaborators, and closes {name} for good.": {
     "one": "7 günlük ek süre doldu. Tamamlama işlemi {n} fasulyeyi Ortak'a aktarır, tüm iş birlikçileri serbest bırakır ve {name} projesini temelli kapatır.",
     "other": "7 günlük ek süre doldu. Tamamlama işlemi {n} fasulyeyi Ortak'a aktarır, tüm iş birlikçileri serbest bırakır ve {name} projesini temelli kapatır."
   },
-  "The 7-day grace period has elapsed. Finalising sweeps {n} beans to the Commons, releases all keepers, and closes {name} for good.|The 7-day grace period has elapsed. Finalising sweeps {n} beans to the Commons, releases all keepers, and closes {name} for good.": {
+  "The 7-day grace period has elapsed. Finalising sweeps {n} bean to the Commons, releases all keepers, and closes {name} for good.|The 7-day grace period has elapsed. Finalising sweeps {n} beans to the Commons, releases all keepers, and closes {name} for good.": {
     "one": "7 günlük ek süre doldu. Tamamlama işlemi {n} fasulyeyi Ortak'a aktarır, tüm sorumluları serbest bırakır ve {name} girişimini temelli kapatır.",
     "other": "7 günlük ek süre doldu. Tamamlama işlemi {n} fasulyeyi Ortak'a aktarır, tüm sorumluları serbest bırakır ve {name} girişimini temelli kapatır."
   },
@@ -3921,19 +3909,19 @@
   "A member": "Bir üye",
   "Removing {name} as a collaborator": "{name} iş birlikçilikten çıkarılıyor",
   "Removing {name} as a keeper": "{name} sorumluluktan çıkarılıyor",
-  "Adding {name} as a collaborator, backing {n} beans|Adding {name} as a collaborator, backing {n} beans": {
+  "Adding {name} as a collaborator, backing {n} bean|Adding {name} as a collaborator, backing {n} beans": {
     "one": "{name} {n} fasulye güvenceyle iş birlikçi olarak ekleniyor",
     "other": "{name} {n} fasulye güvenceyle iş birlikçi olarak ekleniyor"
   },
-  "Adding {name} as a keeper, backing {n} beans|Adding {name} as a keeper, backing {n} beans": {
+  "Adding {name} as a keeper, backing {n} bean|Adding {name} as a keeper, backing {n} beans": {
     "one": "{name} {n} fasulye güvenceyle sorumlu olarak ekleniyor",
     "other": "{name} {n} fasulye güvenceyle sorumlu olarak ekleniyor"
   },
-  "Adding {name} as a collaborator, with {n} beans of named backing|Adding {name} as a collaborator, with {n} beans of named backing": {
+  "Adding {name} as a collaborator, with {n} bean of named backing|Adding {name} as a collaborator, with {n} beans of named backing": {
     "one": "{name} {n} fasulye adlandırılmış güvenceyle iş birlikçi olarak ekleniyor",
     "other": "{name} {n} fasulye adlandırılmış güvenceyle iş birlikçi olarak ekleniyor"
   },
-  "Adding {name} as a keeper, with {n} beans of named backing|Adding {name} as a keeper, with {n} beans of named backing": {
+  "Adding {name} as a keeper, with {n} bean of named backing|Adding {name} as a keeper, with {n} beans of named backing": {
     "one": "{name} {n} fasulye adlandırılmış güvenceyle sorumlu olarak ekleniyor",
     "other": "{name} {n} fasulye adlandırılmış güvenceyle sorumlu olarak ekleniyor"
   },
@@ -3959,11 +3947,11 @@
   "The lead keeper approved you. You become a keeper when the other keepers' 3-day objection window ends ({time}).": "Baş sorumlu seni onayladı. Diğer sorumluların 3 günlük itiraz süresi bittiğinde sorumlu olursun ({time}).",
   "Their standing covers this pledge.": "Güvenceleri bu taahhüdü karşılıyor.",
   "Their standing doesn't cover this pledge right now, so it can't be approved yet.": "Güvenceleri şu anda bu taahhüdü karşılamıyor, bu nedenle henüz onaylanamaz.",
-  "{yes} yes, {no} no. Needs {need} yes of {n} collaborators.|{yes} yes, {no} no. Needs {need} yes of {n} collaborators.": {
+  "{yes} yes, {no} no. Needs {need} yes of {n} collaborator.|{yes} yes, {no} no. Needs {need} yes of {n} collaborators.": {
     "one": "{yes} evet, {no} hayır. {n} iş birlikçiden {need} evet gerekir.",
     "other": "{yes} evet, {no} hayır. {n} iş birlikçiden {need} evet gerekir."
   },
-  "{yes} yes, {no} no. Needs {need} yes of {n} keepers.|{yes} yes, {no} no. Needs {need} yes of {n} keepers.": {
+  "{yes} yes, {no} no. Needs {need} yes of {n} keeper.|{yes} yes, {no} no. Needs {need} yes of {n} keepers.": {
     "one": "{yes} evet, {no} hayır. {n} sorumludan {need} evet gerekir.",
     "other": "{yes} evet, {no} hayır. {n} sorumludan {need} evet gerekir."
   },
@@ -3979,11 +3967,11 @@
   "The candidate is no longer an active keeper.": "Aday artık aktif bir sorumlu değil.",
   "NEW LEADER CHOSEN AUTOMATICALLY": "YENİ LİDER OTOMATİK OLARAK SEÇİLDİ",
   "NEW LEAD CHOSEN AUTOMATICALLY": "YENİ BAŞ SORUMLU OTOMATİK OLARAK SEÇİLDİ",
-  "LEADER INACTIVE ({n} DAYS)|LEADER INACTIVE ({n} DAYS)": {
+  "LEADER INACTIVE ({n} DAY)|LEADER INACTIVE ({n} DAYS)": {
     "one": "LİDER AKTİF DEĞİL ({n} GÜN)",
     "other": "LİDER AKTİF DEĞİL ({n} GÜN)"
   },
-  "LEAD KEEPER INACTIVE ({n} DAYS)|LEAD KEEPER INACTIVE ({n} DAYS)": {
+  "LEAD KEEPER INACTIVE ({n} DAY)|LEAD KEEPER INACTIVE ({n} DAYS)": {
     "one": "BAŞ SORUMLU AKTİF DEĞİL ({n} GÜN)",
     "other": "BAŞ SORUMLU AKTİF DEĞİL ({n} GÜN)"
   },
@@ -4024,7 +4012,7 @@
   "This community already has an owner": "Bu topluluğun zaten bir sahibi var",
   "Only a server with no owner yet can be claimed. Ask its owner to make you one.": "Yalnızca henüz sahibi olmayan bir sunucu sahiplenilebilir. Sahibinden sizi de sahip yapmasını isteyin.",
   "This server has no claim code. Restart it to make one.": "Bu sunucunun sahiplenme kodu yok. Bir kod oluşturmak için sunucuyu yeniden başlatın.",
-  "The server is busy. Try again in {n} seconds.|The server is busy. Try again in {n} seconds.": {
+  "The server is busy. Try again in {n} second.|The server is busy. Try again in {n} seconds.": {
     "one": "Sunucu meşgul. {n} saniye sonra tekrar deneyin.",
     "other": "Sunucu meşgul. {n} saniye sonra tekrar deneyin."
   },
@@ -4551,7 +4539,7 @@
   "From {address}": "{address} adresinden",
   "On the computer, type {code}": "Bilgisayarda {code} yazın",
   "Done ({time})": "Tamamlandı ({time})",
-  "Too many tries from this network. Wait {n} seconds and try again.|Too many tries from this network. Wait {n} seconds and try again.": {
+  "Too many tries from this network. Wait {n} second and try again.|Too many tries from this network. Wait {n} seconds and try again.": {
     "one": "Bu ağdan çok fazla deneme yapıldı. {n} saniye bekleyin ve tekrar deneyin.",
     "other": "Bu ağdan çok fazla deneme yapıldı. {n} saniye bekleyin ve tekrar deneyin."
   },
@@ -5033,8 +5021,6 @@
   "Hey there! Take the 60-second working style quiz on your profile so we can see how we work best together! ⚡": "Selam! Birlikte nasıl en iyi şekilde çalışabileceğimizi görebilmemiz için profilindeki 60 saniyelik çalışma tarzı testini çöz! ⚡",
   "💬 Nudge {name} in Chat": "💬 {name} Adlı Üyeyi Sohbette Dürt",
   "💬 Nudge Member in Chat": "💬 Üyeyi Sohbette Dürt",
-  "Trades": "Takaslar",
-  "Partners": "Ortaklar",
   "Completion": "Tamamlama",
   "👥 {n} connection in common|👥 {n} connections in common": {
     "one": "👥 Ortak {n} bağlantı",
@@ -5115,7 +5101,7 @@
   "Unknown\u0004a host with no name": "Bilinmiyor",
   "EVENT\u0004screen title": "ETKİNLİK",
   "NOTE FOR PEOPLE WHO ARE GOING": "KATILACAK KİŞİLER İÇİN NOT",
-  "Who's going, {n} replies|Who's going, {n} replies": {
+  "Who's going, {n} reply|Who's going, {n} replies": {
     "one": "Kimler geliyor, {n} yanıt",
     "other": "Kimler geliyor, {n} yanıt"
   },
@@ -5132,7 +5118,7 @@
   "2 hours": "2 saat",
   "1 hour": "1 saat",
   "30 minutes": "30 dakika",
-  "{n} minutes|{n} minutes": {
+  "{n} minute|{n} minutes": {
     "one": "{n} dakika",
     "other": "{n} dakika"
   },
@@ -5291,7 +5277,7 @@
   "Offer →": "Teklif →",
   "Report price estimate for {name}": "{name} için fiyat tahminini bildir",
   "💡 Community Pricing Guide": "💡 Topluluk Fiyatlandırma Rehberi",
-  "{n} items & services benchmarked|{n} items & services benchmarked": {
+  "{n} item or service benchmarked|{n} items & services benchmarked": {
     "one": "{n} ürün ve hizmet kıyaslandı",
     "other": "{n} ürün ve hizmet kıyaslandı"
   },
@@ -5365,7 +5351,7 @@
   },
   "Near {name}": "{name} yakınında",
   "Near the place you typed": "Yazdığınız yerin yakınında",
-  "{amount} Beans|{amount} Beans": {
+  "{amount} Bean|{amount} Beans": {
     "one": "{amount} Fasulye",
     "other": "{amount} Fasulye"
   },
@@ -5840,7 +5826,7 @@
   "\"{title}\" stayed behind: {reason}": "\"{title}\" geride kaldı: {reason}",
   "{name} takes a Need once you have listed an Offer there. List one, and you will be asked again.": "{name}, oraya bir Teklif listeledikten sonra İhtiyaç kabul eder. Bir tane listele, sana yeniden sorulacak.",
   "Poll": "Anket",
-  "Only confirmed members, past {pct}% of their floor or in debit with no sale for {n} days. Their trades are never shown.|Only confirmed members, past {pct}% of their floor or in debit with no sale for {n} days. Their trades are never shown.": {
+  "Only confirmed members, past {pct}% of their floor or in debit with no sale for {n} day. Their trades are never shown.|Only confirmed members, past {pct}% of their floor or in debit with no sale for {n} days. Their trades are never shown.": {
     "one": "Yalnızca onaylı üyeler, tabanının yüzde {pct} oranını aşmış veya {n} gün satışı olmadan borçta. Takasları asla gösterilmez.",
     "other": "Yalnızca onaylı üyeler, tabanının yüzde {pct} oranını aşmış veya {n} gün satışı olmadan borçta. Takasları asla gösterilmez."
   },
@@ -6854,19 +6840,19 @@
     "one": "Duraklatma için tutulan kredi limiti {n} gün içinde sona eriyor",
     "other": "Duraklatma için tutulan kredi limiti {n} gün içinde sona eriyor"
   },
-  "Pausing for the season holds your credit line at {n} beans until {date} and pauses active listings so members cannot buy. Any collaborator can resume at any time.|Pausing for the season holds your credit line at {n} beans until {date} and pauses active listings so members cannot buy. Any collaborator can resume at any time.": {
+  "Pausing for the season holds your credit line at {n} bean until {date} and pauses active listings so members cannot buy. Any collaborator can resume at any time.|Pausing for the season holds your credit line at {n} beans until {date} and pauses active listings so members cannot buy. Any collaborator can resume at any time.": {
     "one": "Sezonluk duraklatmak, kredi limitinizi {date} tarihine kadar {n} fasulyede dondurur ve üyelerin satın alamaması için aktif ilanları duraklatır. Herhangi bir iş birlikçi istediği zaman devam ettirebilir.",
     "other": "Sezonluk duraklatmak, kredi limitinizi {date} tarihine kadar {n} fasulyede dondurur ve üyelerin satın alamaması için aktif ilanları duraklatır. Herhangi bir iş birlikçi istediği zaman devam ettirebilir."
   },
-  "Pausing for the season holds your credit line at {n} beans for up to 90 days and pauses active listings so members cannot buy. Any collaborator can resume at any time.|Pausing for the season holds your credit line at {n} beans for up to 90 days and pauses active listings so members cannot buy. Any collaborator can resume at any time.": {
+  "Pausing for the season holds your credit line at {n} bean for up to 90 days and pauses active listings so members cannot buy. Any collaborator can resume at any time.|Pausing for the season holds your credit line at {n} beans for up to 90 days and pauses active listings so members cannot buy. Any collaborator can resume at any time.": {
     "one": "Sezonluk duraklatmak, kredi limitinizi 90 güne kadar {n} fasulyede dondurur ve üyelerin satın alamaması için aktif ilanları duraklatır. Herhangi bir iş birlikçi istediği zaman devam ettirebilir.",
     "other": "Sezonluk duraklatmak, kredi limitinizi 90 güne kadar {n} fasulyede dondurur ve üyelerin satın alamaması için aktif ilanları duraklatır. Herhangi bir iş birlikçi istediği zaman devam ettirebilir."
   },
-  "Pausing for the season holds your credit line at {n} beans until {date} and pauses active listings so members cannot buy. Any keeper can resume at any time.|Pausing for the season holds your credit line at {n} beans until {date} and pauses active listings so members cannot buy. Any keeper can resume at any time.": {
+  "Pausing for the season holds your credit line at {n} bean until {date} and pauses active listings so members cannot buy. Any keeper can resume at any time.|Pausing for the season holds your credit line at {n} beans until {date} and pauses active listings so members cannot buy. Any keeper can resume at any time.": {
     "one": "Sezonluk duraklatmak, kredi limitinizi {date} tarihine kadar {n} fasulyede dondurur ve üyelerin satın alamaması için aktif ilanları duraklatır. Herhangi bir sorumlu istediği zaman devam ettirebilir.",
     "other": "Sezonluk duraklatmak, kredi limitinizi {date} tarihine kadar {n} fasulyede dondurur ve üyelerin satın alamaması için aktif ilanları duraklatır. Herhangi bir sorumlu istediği zaman devam ettirebilir."
   },
-  "Pausing for the season holds your credit line at {n} beans for up to 90 days and pauses active listings so members cannot buy. Any keeper can resume at any time.|Pausing for the season holds your credit line at {n} beans for up to 90 days and pauses active listings so members cannot buy. Any keeper can resume at any time.": {
+  "Pausing for the season holds your credit line at {n} bean for up to 90 days and pauses active listings so members cannot buy. Any keeper can resume at any time.|Pausing for the season holds your credit line at {n} beans for up to 90 days and pauses active listings so members cannot buy. Any keeper can resume at any time.": {
     "one": "Sezonluk duraklatmak, kredi limitinizi 90 güne kadar {n} fasulyede dondurur ve üyelerin satın alamaması için aktif ilanları duraklatır. Herhangi bir sorumlu istediği zaman devam ettirebilir.",
     "other": "Sezonluk duraklatmak, kredi limitinizi 90 güne kadar {n} fasulyede dondurur ve üyelerin satın alamaması için aktif ilanları duraklatır. Herhangi bir sorumlu istediği zaman devam ettirebilir."
   },
@@ -7161,6 +7147,18 @@
   "Photo failed to load": "Fotoğraf yüklenemedi",
   "Next ({n} of {count})": "İleri ({n} / {count})",
   "Posting here needs a photo you choose.": "Burada paylaşım yapmak için kendi seçtiğiniz bir fotoğrafa ihtiyacınız var.",
+  "Friend|Friends": {
+    "one": "Arkadaşlar",
+    "other": "Arkadaşlar"
+  },
+  "Trade|Trades": {
+    "one": "Takaslar",
+    "other": "Takaslar"
+  },
+  "Partner|Partners": {
+    "one": "Ortaklar",
+    "other": "Ortaklar"
+  },
   "Delete this post": "Bu gönderiyi sil",
   "Delete this post?": "Bu gönderi silinsin mi?",
   "\"{title}\" will be permanently removed from The Pulse.": "\"{title}\" Nabız'dan kalıcı olarak kaldırılacaktır.",

@@ -70,7 +70,7 @@ import {
 } from '../lib/live-posts';
 import { dealAmountFor, eventCopyOf, aboutOfPost, chatAboutDrafts, feeOf, formatHundredths, isHundredths, parseHundredths } from '@beanpool/core';
 // A price for each one: the price box's lines (slice P2; its own lines so a parallel slice's edits to the import above do not meet these).
-import { forumOn, perItemCard } from '@beanpool/core';
+import { calendarNoEventsComingUpText, forumOn, perItemCard } from '@beanpool/core';
 // For You: what a member can star here and the one rule a listing is matched by (core interests.ts, #3408).
 import { INTERESTS, INTERESTS_WORDS, interestsShown, isStarred } from '@beanpool/core';
 import { PhotoFocusDialog } from '../components/PhotoFocusDialog';
@@ -2610,7 +2610,7 @@ export function MarketplacePage({ identity, marketClickCount = 0, openPostId, on
                                         <span className="text-xs text-amber-500 mt-0.5 font-semibold">
                                             {/* The English has always said "reviews" and "hours" whatever the count: both forms keep it. */}
                                             {req.bidderRating?.count > 0
-                                                ? tn(req.bidderRating.count, '★ {average} ({n} reviews)', '★ {average} ({n} reviews)', { average: formatNumber(req.bidderRating.average, 1) })
+                                                ? tn(req.bidderRating.count, '★ {average} ({n} review)', '★ {average} ({n} reviews)', { average: formatNumber(req.bidderRating.average, 1) })
                                                 : t('☆☆☆☆☆ No ratings yet')}
                                         </span>
                                         <span className="text-xs text-nature-500 dark:text-nature-400 mt-1">
@@ -2995,9 +2995,9 @@ export function MarketplacePage({ identity, marketClickCount = 0, openPostId, on
                                         <p className="text-[13px] leading-snug text-nature-700 dark:text-nature-400 mb-2">
                                             {/* The English has always said "beans" whatever the count: both forms keep it. */}
                                             {commissionLink.redeemable > 0
-                                                ? tn(commissionLink.redeemable / 100, '{community} owes this community {n} beans of work. Commissioning this listing calls some of that in — the beans come from the Commons pot, and the tab comes down.', '{community} owes this community {n} beans of work. Commissioning this listing calls some of that in — the beans come from the Commons pot, and the tab comes down.', { community: commissionLink.name.replace(/ Link$/, ''), n: formatHundredths(commissionLink.redeemable) })
+                                                ? tn(commissionLink.redeemable / 100, '{community} owes this community {n} bean of work. Commissioning this listing calls some of that in — the beans come from the Commons pot, and the tab comes down.', '{community} owes this community {n} beans of work. Commissioning this listing calls some of that in — the beans come from the Commons pot, and the tab comes down.', { community: commissionLink.name.replace(/ Link$/, ''), n: formatHundredths(commissionLink.redeemable) })
                                                 : commissionLink.ceiling > 0
-                                                    ? tn(commissionLink.ceiling / 100, 'Nothing is owed either way right now, so this would open a new tab of up to {n} beans — within the ceiling set for this link.', 'Nothing is owed either way right now, so this would open a new tab of up to {n} beans — within the ceiling set for this link.', { n: formatHundredths(commissionLink.ceiling) })
+                                                    ? tn(commissionLink.ceiling / 100, 'Nothing is owed either way right now, so this would open a new tab of up to {n} bean — within the ceiling set for this link.', 'Nothing is owed either way right now, so this would open a new tab of up to {n} beans — within the ceiling set for this link.', { n: formatHundredths(commissionLink.ceiling) })
                                                     : t('Nothing is owed either way right now, so this would open a new tab of beans — within the ceiling set for this link.')}
                                         </p>
                                         {/* CONTRAST, measured rather than eyeballed. This panel sits on
@@ -5011,7 +5011,7 @@ export function MarketplacePage({ identity, marketClickCount = 0, openPostId, on
                                     <div className="text-5xl opacity-30 mb-4" aria-hidden="true">
                                         {searchQuery.trim() ? '🔍' : radiusSettings ? '📍' : '🛒'}
                                     </div>
-                                    <h4 className="font-bold text-lg text-nature-900 dark:text-white mb-2">{t('No items found')}</h4>
+                                    <h4 className="font-bold text-lg text-nature-900 dark:text-white mb-2">{typeFilter === 'event' && !searchQuery.trim() ? calendarNoEventsComingUpText() : t('No items found')}</h4>
                                     <p className="text-nature-500 dark:text-nature-400 text-sm">
                                         {searchQuery.trim()
                                             ? t('No matches for "{query}".', { query: searchQuery })

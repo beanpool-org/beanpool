@@ -262,8 +262,6 @@
     "other": "Головна вміщує {n} картки. Вилучіть одну, а потім збережіть «{words}» знову."
   },
   "BeanPool is neighbours helping neighbours. You offer what you can do or spare, and ask for what you need.": "BeanPool — це взаємодопомога сусідів. Ви пропонуєте те, що можете зробити чи чим поділитися, і просите про те, що вам потрібно.",
-  "Tap + ADD POST to put up an Offer: bread, a lift, an hour of your time. Post an Offer before a Need, so everyone brings something.": "Натисніть + ДОДАТИ ДОПИС, щоб розмістити Пропозицію: хліб, підвезти на авто, годину вашого часу. Додайте Пропозицію перед Потребою, щоб кожен робив свій внесок.",
-  "Tap + ADD POST to put up something free or for swap. A Need is something you're looking for.": "Натисніть + ДОДАТИ ДОПИС, щоб запропонувати щось безкоштовно або на обмін. Потреба — це те, що ви шукаєте.",
   "Beans count help given and received. Everyone starts at zero, and zero is a fine place to be: it means you've given as much as you've got.": "Боби рахують надану й отриману допомогу. Усі починають із нуля, і нуль — це чудовий показник: це означає, що ви віддали стільки ж, скільки отримали.",
   "A rough guide: 40 Beans is about an hour of someone's time. You and the other person agree the real price.": "Орієнтир: 40 бобів — це приблизно година чийогось часу. Ви домовляєтеся про справжню ціну безпосередньо з іншою людиною.",
   "Your 12 words are the key to your account, and there is no password. Write them on paper and keep it safe: nobody can reset them for you.": "Ваші 12 слів — це ключ до акаунта, пароля немає. Запишіть їх на папері та зберігайте в безпечному місці: ніхто не зможе відновити їх замість вас.",
@@ -340,7 +338,7 @@
   "Save this search to Home": "Зберегти цей пошук на Головну",
   "Save the search \"{q}\" to Home": "Зберегти пошук «{q}» на Головну",
   "The 1 vote came from a new or 12-word account": "1 голос надійшов від нового акаунта або акаунта з 12 слів",
-  "All {n} votes came from new or 12-word accounts|All {n} votes came from new or 12-word accounts": {
+  "The {n} vote came from a new or 12-word account|All {n} votes came from new or 12-word accounts": {
     "one": "Усі {n} голос надійшли від нових акаунтів або акаунтів із 12 слів",
     "few": "Усі {n} голоси надійшли від нових акаунтів або акаунтів із 12 слів",
     "many": "Усі {n} голосів надійшли від нових акаунтів або акаунтів із 12 слів",
@@ -388,20 +386,20 @@
   "Problem": "Проблема",
   "This goes to the BeanPool project team, not to your community. Don't include personal details.": "Це надсилається команді проекту BeanPool, а не вашій спільноті. Не вказуйте особисті дані.",
   "Thank you — your suggestion has reached the BeanPool project team.": "Дякуємо — ваша пропозиція надійшла до команди проекту BeanPool.",
-  "Please write at least {n} characters.|Please write at least {n} characters.": {
+  "Please write at least {n} character.|Please write at least {n} characters.": {
     "one": "Будь ласка, напишіть щонайменше {n} символ.",
     "few": "Будь ласка, напишіть щонайменше {n} символи.",
     "many": "Будь ласка, напишіть щонайменше {n} символів.",
     "other": "Будь ласка, напишіть щонайменше {n} символів."
   },
-  "Please keep it under {n} characters ({count} now).|Please keep it under {n} characters ({count} now).": {
+  "Please keep it under {n} character ({count} now).|Please keep it under {n} characters ({count} now).": {
     "one": "Будь ласка, пишіть не більше ніж {n} символ (зараз {count}).",
     "few": "Будь ласка, пишіть не більше ніж {n} символи (зараз {count}).",
     "many": "Будь ласка, пишіть не більше ніж {n} символів (зараз {count}).",
     "other": "Будь ласка, пишіть не більше ніж {n} символів (зараз {count})."
   },
   "Couldn't reach the BeanPool project just now. Your text is still here — please try again later.": "Не вдалося зв'язатися з проектом BeanPool. Ваш текст збережено — спробуйте пізніше.",
-  "Please keep the community name under {n} characters.|Please keep the community name under {n} characters.": {
+  "Please keep the community name under {n} character.|Please keep the community name under {n} characters.": {
     "one": "Будь ласка, зробіть назву спільноти не довшою за {n} символ.",
     "few": "Будь ласка, зробіть назву спільноти не довшою за {n} символи.",
     "many": "Будь ласка, зробіть назву спільноти не довшою за {n} символів.",
@@ -417,7 +415,7 @@
   "Member\u0004group role": "Учасник",
   "Observer\u0004group role": "Спостерігач",
   "Make one of the observers a member first, then hand the lead to them.": "Спочатку зробіть одного зі спостерігачів учасником, а потім передайте йому керівництво.",
-  "{name} receives {n} Beans. The 1.5% trade fee ({fee} Beans) goes to the Commons.|{name} receives {n} Beans. The 1.5% trade fee ({fee} Beans) goes to the Commons.": {
+  "{name} receives {n} Bean. The 1.5% trade fee ({fee} Beans) goes to the Commons.|{name} receives {n} Beans. The 1.5% trade fee ({fee} Beans) goes to the Commons.": {
     "one": "{name} отримує {n} біб. Комісія за обмін 1.5% ({fee} бобів) іде до Спільного.",
     "few": "{name} отримує {n} боби. Комісія за обмін 1.5% ({fee} бобів) іде до Спільного.",
     "many": "{name} отримує {n} бобів. Комісія за обмін 1.5% ({fee} бобів) іде до Спільного.",
@@ -425,13 +423,13 @@
   },
   "Enter an amount in Beans, like 40 or 12.50.": "Введіть суму в бобах, наприклад 40 або 12.50.",
   "The amount must be more than 0 Beans.": "Сума має бути більшою за 0 бобів.",
-  "The enterprise holds {n} Beans, so it can't pay more than that.|The enterprise holds {n} Beans, so it can't pay more than that.": {
+  "The enterprise holds {n} Bean, so it can't pay more than that.|The enterprise holds {n} Beans, so it can't pay more than that.": {
     "one": "Підприємство має {n} біб, тому не може виплатити більше.",
     "few": "Підприємство має {n} боби, тому не може виплатити більше.",
     "many": "Підприємство має {n} бобів, тому не може виплатити більше.",
     "other": "Підприємство має {n} боба, тому не може виплатити більше."
   },
-  "Paying a keeper is a wage, and a wage comes only out of what the enterprise has earned above its costs (its earned surplus): {n} Beans now.|Paying a keeper is a wage, and a wage comes only out of what the enterprise has earned above its costs (its earned surplus): {n} Beans now.": {
+  "Paying a keeper is a wage, and a wage comes only out of what the enterprise has earned above its costs (its earned surplus): {n} Bean now.|Paying a keeper is a wage, and a wage comes only out of what the enterprise has earned above its costs (its earned surplus): {n} Beans now.": {
     "one": "Виплата доглядачу — це заробітна плата, а заробітна плата виплачується лише з того, що підприємство заробило понад витрати (його зароблений надлишок): зараз це {n} біб.",
     "few": "Виплата доглядачу — це заробітна плата, а заробітна плата виплачується лише з того, що підприємство заробило понад витрати (його зароблений надлишок): зараз це {n} боби.",
     "many": "Виплата доглядачу — це заробітна плата, а заробітна плата виплачується лише з того, що підприємство заробило понад витрати (його зароблений надлишок): зараз це {n} бобів.",
@@ -439,13 +437,13 @@
   },
   "Paying a keeper is a wage: only out of what the project has earned.": "Виплата доглядачу — це заробітна плата: лише з того, що заробив проєкт.",
   "Paying a keeper is a wage: only out of what the enterprise has earned.": "Виплата доглядачу — це заробітна плата: лише з того, що заробило підприємство.",
-  "Paying a keeper is a wage: only out of what the project has earned above its costs, {n} Beans now.|Paying a keeper is a wage: only out of what the project has earned above its costs, {n} Beans now.": {
+  "Paying a keeper is a wage: only out of what the project has earned above its costs, {n} Bean now.|Paying a keeper is a wage: only out of what the project has earned above its costs, {n} Beans now.": {
     "one": "Виплата доглядачу — це заробітна плата: лише з того, що проєкт заробив понад витрати, зараз це {n} біб.",
     "few": "Виплата доглядачу — це заробітна плата: лише з того, що проєкт заробив понад витрати, зараз це {n} боби.",
     "many": "Виплата доглядачу — це заробітна плата: лише з того, що проєкт заробив понад витрати, зараз це {n} бобів.",
     "other": "Виплата доглядачу — це заробітна плата: лише з того, що проєкт заробив понад витрати, зараз це {n} боба."
   },
-  "Paying a keeper is a wage: only out of what the enterprise has earned above its costs, {n} Beans now.|Paying a keeper is a wage: only out of what the enterprise has earned above its costs, {n} Beans now.": {
+  "Paying a keeper is a wage: only out of what the enterprise has earned above its costs, {n} Bean now.|Paying a keeper is a wage: only out of what the enterprise has earned above its costs, {n} Beans now.": {
     "one": "Виплата доглядачу — це заробітна плата: лише з того, що підприємство заробило понад витрати, зараз це {n} біб.",
     "few": "Виплата доглядачу — це заробітна плата: лише з того, що підприємство заробило понад витрати, зараз це {n} боби.",
     "many": "Виплата доглядачу — це заробітна плата: лише з того, що підприємство заробило понад витрати, зараз це {n} бобів.",
@@ -459,7 +457,7 @@
   "You're not in this group now. These are the votes you were part of.": "Ви зараз не в цій групі. Ось голосування, у яких ви брали участь.",
   "someone in the group": "хтось у групі",
   "someone": "хтось",
-  "Pay {n} Beans to {name}|Pay {n} Beans to {name}": {
+  "Pay {n} Bean to {name}|Pay {n} Beans to {name}": {
     "one": "Виплатити {n} біб {name}",
     "few": "Виплатити {n} боби {name}",
     "many": "Виплатити {n} бобів {name}",
@@ -972,12 +970,6 @@
   "The line of {pct}% applies from {date}.": "Поріг {pct}% діє з {date}.",
   "The line of {days} applies from {date}.": "Поріг {days} діє з {date}.",
   "The rule starts on {date}. Until then, only members confirmed since the notice began are listed.": "Правило починає діяти {date}. До того в списку лише учасники, підтверджені від початку сповіщення.",
-  "{n} days|{n} days": {
-    "one": "{n} день",
-    "few": "{n} дні",
-    "many": "{n} днів",
-    "other": "{n} дня"
-  },
   "Calendar": "Календар",
   "Nothing on {date}": "Нічого немає на {date}",
   "Nothing on in {month}.": "На {month} нічого немає.",
@@ -2009,35 +2001,29 @@
   "{from} to {to} weeks": "від {from} до {to} тижнів",
   "{from} · {door}": "{from} · {door}",
   "{from} – {to}": "{from} – {to}",
-  "{n} Beans a day|{n} Beans a day": {
+  "{n} Bean a day|{n} Beans a day": {
     "one": "{n} біб на день",
     "few": "{n} боби на день",
     "many": "{n} бобів на день",
     "other": "{n} боба на день"
   },
-  "{n} Beans a month|{n} Beans a month": {
+  "{n} Bean a month|{n} Beans a month": {
     "one": "{n} біб на місяць",
     "few": "{n} боби на місяць",
     "many": "{n} бобів на місяць",
     "other": "{n} боба на місяць"
   },
-  "{n} Beans a week|{n} Beans a week": {
+  "{n} Bean a week|{n} Beans a week": {
     "one": "{n} біб на тиждень",
     "few": "{n} боби на тиждень",
     "many": "{n} бобів на тиждень",
     "other": "{n} боба на тиждень"
   },
-  "{n} Beans an hour|{n} Beans an hour": {
+  "{n} Bean an hour|{n} Beans an hour": {
     "one": "{n} біб на годину",
     "few": "{n} боби на годину",
     "many": "{n} бобів на годину",
     "other": "{n} боба на годину"
-  },
-  "{n} Beans|{n} Beans": {
-    "one": "{n} біб",
-    "few": "{n} боби",
-    "many": "{n} бобів",
-    "other": "{n} боба"
   },
   "{n} Bean|{n} Beans": {
     "one": "{n} біб",
@@ -2554,7 +2540,7 @@
     "many": "Подарунок у бобах покрив {gift} цього боргу за останні {n} днів.",
     "other": "Подарунок у бобах покрив {gift} цього боргу за останні {n} дня."
   },
-  "{n} Beans each|{n} Beans each": {
+  "{n} Bean each|{n} Beans each": {
     "one": "{n} біб за штуку",
     "few": "{n} боби за штуку",
     "many": "{n} бобів за штуку",
@@ -2598,7 +2584,7 @@
     "many": "ЩЕ {n}",
     "other": "ЩЕ {n}"
   },
-  "or all {count} for {n} Beans|or all {count} for {n} Beans": {
+  "or all {count} for {n} Bean|or all {count} for {n} Beans": {
     "one": "або всі {count} за {n} біб",
     "few": "або всі {count} за {n} боби",
     "many": "або всі {count} за {n} бобів",
@@ -2606,7 +2592,7 @@
   },
   "How many would you like?": "Скільки ви хочете взяти?",
   "Choose how many": "Оберіть кількість",
-  "All {count} for {n} Beans|All {count} for {n} Beans": {
+  "All {count} for {n} Bean|All {count} for {n} Beans": {
     "one": "Усі {count} за {n} біб",
     "few": "Усі {count} за {n} боби",
     "many": "Усі {count} за {n} бобів",
@@ -2618,13 +2604,13 @@
     "many": "на {n} дешевше, ніж по одному",
     "other": "на {n} дешевше, ніж по одному"
   },
-  "{count} × {price} = {n} Beans|{count} × {price} = {n} Beans": {
+  "{count} × {price} = {n} Bean|{count} × {price} = {n} Beans": {
     "one": "{count} × {price} = {n} біб",
     "few": "{count} × {price} = {n} боби",
     "many": "{count} × {price} = {n} бобів",
     "other": "{count} × {price} = {n} боба"
   },
-  "{n} Beans go into trust now. {name} receives {net} when you release them (1.5% goes to the community).|{n} Beans go into trust now. {name} receives {net} when you release them (1.5% goes to the community).": {
+  "{n} Bean goes into trust now. {name} receives {net} when you release it (1.5% goes to the community).|{n} Beans go into trust now. {name} receives {net} when you release them (1.5% goes to the community).": {
     "one": "Зараз під захистом: {n} біб. {name} отримає {net}, коли ви виплатите боби (1.5% іде спільноті).",
     "few": "Зараз під захистом: {n} боби. {name} отримає {net}, коли ви виплатите боби (1.5% іде спільноті).",
     "many": "Зараз під захистом: {n} бобів. {name} отримає {net}, коли ви виплатите боби (1.5% іде спільноті).",
@@ -2641,13 +2627,13 @@
   "The price changed while you were looking. Check it and try again.": "Ціна змінилася, поки ви дивилися. Перевірте її та спробуйте ще раз.",
   "Choose a whole number, 1 or more.": "Оберіть ціле число, 1 або більше.",
   "This is taken up in one step: tap Accept Offer and choose how many.": "Це береться за один крок: натисніть «Прийняти пропозицію» і оберіть, скільки.",
-  "✅ You took up {count} on {date} · {n} Beans held in trust|✅ You took up {count} on {date} · {n} Beans held in trust": {
+  "✅ You took up {count} on {date} · {n} Bean held in trust|✅ You took up {count} on {date} · {n} Beans held in trust": {
     "one": "✅ {date}: ви взяли {count} · під захистом: {n} біб",
     "few": "✅ {date}: ви взяли {count} · під захистом: {n} боби",
     "many": "✅ {date}: ви взяли {count} · під захистом: {n} бобів",
     "other": "✅ {date}: ви взяли {count} · під захистом: {n} боба"
   },
-  "✅ You took up all {count} on {date} · {n} Beans held in trust|✅ You took up all {count} on {date} · {n} Beans held in trust": {
+  "✅ You took up all {count} on {date} · {n} Bean held in trust|✅ You took up all {count} on {date} · {n} Beans held in trust": {
     "one": "✅ {date}: ви взяли всі {count} · під захистом: {n} біб",
     "few": "✅ {date}: ви взяли всі {count} · під захистом: {n} боби",
     "many": "✅ {date}: ви взяли всі {count} · під захистом: {n} бобів",
@@ -2659,13 +2645,13 @@
     "many": "{n} відкладено для покупців",
     "other": "{n} відкладено для покупців"
   },
-  "{name} · {count} for {n} Beans held · since {date}|{name} · {count} for {n} Beans held · since {date}": {
+  "{name} · {count} for {n} Bean held · since {date}|{name} · {count} for {n} Beans held · since {date}": {
     "one": "{name} · {count} за {n} біб заблоковано · з {date}",
     "few": "{name} · {count} за {n} боби заблоковано · з {date}",
     "many": "{name} · {count} за {n} бобів заблоковано · з {date}",
     "other": "{name} · {count} за {n} боба заблоковано · з {date}"
   },
-  "{name} · all {count} for {n} Beans held · since {date}|{name} · all {count} for {n} Beans held · since {date}": {
+  "{name} · all {count} for {n} Bean held · since {date}|{name} · all {count} for {n} Beans held · since {date}": {
     "one": "{name} · усі {count} за {n} біб заблоковано · з {date}",
     "few": "{name} · усі {count} за {n} боби заблоковано · з {date}",
     "many": "{name} · усі {count} за {n} бобів заблоковано · з {date}",
@@ -2683,13 +2669,13 @@
     "many": "Усі {n} × {title}",
     "other": "Усі {n} × {title}"
   },
-  "{name} took {count} of \"{title}\". {n} Beans are held in trust.|{name} took {count} of \"{title}\". {n} Beans are held in trust.": {
+  "{name} took {count} of \"{title}\". {n} Bean is held in trust.|{name} took {count} of \"{title}\". {n} Beans are held in trust.": {
     "one": "{name}: взято {count} із «{title}». Під захистом: {n} біб.",
     "few": "{name}: взято {count} із «{title}». Під захистом: {n} боби.",
     "many": "{name}: взято {count} із «{title}». Під захистом: {n} бобів.",
     "other": "{name}: взято {count} із «{title}». Під захистом: {n} боба."
   },
-  "{name} took all {count} of \"{title}\". {n} Beans are held in trust.|{name} took all {count} of \"{title}\". {n} Beans are held in trust.": {
+  "{name} took all {count} of \"{title}\". {n} Bean is held in trust.|{name} took all {count} of \"{title}\". {n} Beans are held in trust.": {
     "one": "{name}: взято всі {count} із «{title}». Під захистом: {n} біб.",
     "few": "{name}: взято всі {count} із «{title}». Під захистом: {n} боби.",
     "many": "{name}: взято всі {count} із «{title}». Під захистом: {n} бобів.",
@@ -2706,25 +2692,25 @@
   "HOW MANY DO YOU HAVE?": "СКІЛЬКИ У ВАС Є?",
   "OR ALL OF THEM FOR (OPTIONAL)": "АБО ВСІ РАЗОМ ЗА (НЕОБОВ'ЯЗКОВО)",
   "Leave this empty to sell them one by one only.": "Залиште порожнім, щоб продавати лише по одному.",
-  "All {count} for {n} Beans. One by one they come to {total}.|All {count} for {n} Beans. One by one they come to {total}.": {
+  "All {count} for {n} Bean. One by one they come to {total}.|All {count} for {n} Beans. One by one they come to {total}.": {
     "one": "Усі {count} за {n} біб. Поодинці виходить {total}.",
     "few": "Усі {count} за {n} боби. Поодинці виходить {total}.",
     "many": "Усі {count} за {n} бобів. Поодинці виходить {total}.",
     "other": "Усі {count} за {n} боба. Поодинці виходить {total}."
   },
-  "One by one, {count} come to {n} Beans. A price for all of them can't be more than that.|One by one, {count} come to {n} Beans. A price for all of them can't be more than that.": {
+  "One by one, {count} come to {n} Bean. A price for all of them can't be more than that.|One by one, {count} come to {n} Beans. A price for all of them can't be more than that.": {
     "one": "Поодинці {count} виходить на {n} біб. Ціна за всі не може бути вищою.",
     "few": "Поодинці {count} виходить на {n} боби. Ціна за всі не може бути вищою.",
     "many": "Поодинці {count} виходить на {n} бобів. Ціна за всі не може бути вищою.",
     "other": "Поодинці {count} виходить на {n} боба. Ціна за всі не може бути вищою."
   },
-  "1.5% goes to the community. You receive {n} Beans for each one.|1.5% goes to the community. You receive {n} Beans for each one.": {
+  "1.5% goes to the community. You receive {n} Bean for each one.|1.5% goes to the community. You receive {n} Beans for each one.": {
     "one": "1.5% іде спільноті. Ви отримуєте {n} біб за штуку.",
     "few": "1.5% іде спільноті. Ви отримуєте {n} боби за штуку.",
     "many": "1.5% іде спільноті. Ви отримуєте {n} бобів за штуку.",
     "other": "1.5% іде спільноті. Ви отримуєте {n} боба за штуку."
   },
-  "1.5% goes to the community. You receive {n} Beans for each one, or {all} Beans for all of them.|1.5% goes to the community. You receive {n} Beans for each one, or {all} Beans for all of them.": {
+  "1.5% goes to the community. You receive {n} Bean for each one, or {all} Beans for all of them.|1.5% goes to the community. You receive {n} Beans for each one, or {all} Beans for all of them.": {
     "one": "1.5% іде спільноті. Ви отримуєте {n} біб за штуку або {all} за всі.",
     "few": "1.5% іде спільноті. Ви отримуєте {n} боби за штуку або {all} за всі.",
     "many": "1.5% іде спільноті. Ви отримуєте {n} бобів за штуку або {all} за всі.",

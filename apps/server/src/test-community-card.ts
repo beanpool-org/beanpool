@@ -22,6 +22,9 @@
  *      (`?post=`, a sign-in's return), the global community's lobby; `?lang=` and Accept-Language pick the words
  *   7. the owner's town or area: saved by the node config route (text, cut; null clears; anything else refused), and
  *      said by the public node config only where the place is
+ *   9. one member count everywhere (sweep A8): the count is the people the directory lists, never the system account,
+ *      a treasury, an escrow or project wallet, or a pruned person; GET /api/community/health's `tree.totalMembers` (the
+ *      web's status panel and Diagnostics) is the same number
  *
  * Fail-first: run against origin/main, every section fails (`/` redirects every stranger to /app, and the card's route
  * is gated). Run: BEANPOOL_DATA_DIR=$(mktemp -d) pnpm exec tsx src/test-community-card.ts
@@ -129,7 +132,9 @@ async function main(): Promise<void> {
     createPost('offer', 'tools', 'Sentinel ladder to lend', 'Sentinel ladder, described', 5, 'fixed', alice.pk, PLACE.lat, PLACE.lng, undefined, false, undefined, false, {});
     const outsider = newId();
     const members = [alice, bob, carol];
-    const memberCount = (db.prepare("SELECT COUNT(*) AS c FROM members WHERE status != 'pruned'").get() as { c: number }).c;
+    // The people the directory lists: never the system account or a treasury (sweep A8), so the card says what Home says.
+    const memberCount = (db.prepare(`SELECT COUNT(*) AS c FROM members WHERE status != 'pruned' AND public_key != 'SYSTEM'
+        AND NOT coalesce(is_treasury, 0) AND substr(public_key, 1, 7) != 'escrow_' AND substr(public_key, 1, 8) != 'project_'`).get() as { c: number }).c;
 
     updateLocalConfig({ communityName: NAME, contactEmail: 'sentinel-owner@example.invalid' } as any);
     updateNodeConfig({
@@ -333,6 +338,56 @@ async function main(): Promise<void> {
     assert(asked === 201, `a knock from a fresh key (a browser that just made it), addressed to this community, is taken: 201 (${asked})`);
     const again = await knock(fresh, { toNode: HOST });
     assert(again === 409, `the same key asking again while its request is open is answered knock_open, not a second request (${again})`);
+
+    // ── 9. One member count everywhere (sweep A8: Home said 89, the phone's list held 78) ─────────────────────────
+    // The count is the people the directory lists: never the system account, a treasury, an escrow or a project wallet,
+    // and never a pruned person. Each kind of row, added one at a time: the count moves only for a person, and always
+    // equals the people GET /api/members hands a member (every entry but the system account's).
+    {
+        // A row written here, not through a join: the members version moves as a join moves it, so the directory reads it.
+        const { bumpMembersVersion } = await import('./engine/versions.js');
+        const directoryPeople = async (): Promise<number> => {
+            const r = await get('/api/members', { id: alice });
+            return Array.isArray(r.body) ? r.body.filter((m: any) => m?.publicKey !== 'SYSTEM').length : -1;
+        };
+        const add = (key: string, sets: { status?: string; treasury?: boolean }) => {
+            db.prepare(`INSERT INTO members (public_key, callsign, status, joined_at, invited_by, invite_code, is_treasury) VALUES (?, ?, ?, ?, 'seed', ?, ?)`)
+                .run(key, `Count${key.slice(0, 12)}`, sets.status ?? 'active', new Date().toISOString(), `INV-${key.slice(0, 12)}`, sets.treasury ? 1 : 0);
+            bumpMembersVersion();
+        };
+        const cases: Array<[string, () => void, number]> = [
+            ['an enterprise treasury', () => add(newId().pk, { treasury: true }), 0],
+            ['an escrow wallet', () => add(`escrow_${crypto.randomUUID()}`, {}), 0],
+            ['a project wallet', () => add(`project_${crypto.randomUUID()}`, {}), 0],
+            ['a pruned person', () => add(newId().pk, { status: 'pruned' }), 0],
+            ['a person', () => add(newId().pk, {}), 1],
+        ];
+        // The web's community status panel and Settings → Diagnostics read GET /api/community/health `tree.totalMembers`
+        // (App.tsx healthFigures, api.ts getNodeStats): the same number as Home's, on the route as a member reads it. The
+        // route keeps its counts for PUBLIC_HEALTH_TTL_MS, so each read here starts from a fresh count.
+        const healthMembers = async (): Promise<number> => {
+            se.resetCommunityReadCaches();
+            const r = await get('/api/community/health', { id: alice });
+            return typeof r.body?.tree?.totalMembers === 'number' ? r.body.tree.totalMembers : -1;
+        };
+        assert(se.getCommunityInfo().memberCount === await directoryPeople(),
+            `the count is the directory's people before anything is added (${se.getCommunityInfo().memberCount} = ${await directoryPeople()})`);
+        assert(await healthMembers() === se.getCommunityInfo().memberCount,
+            `the health's member count is the same people before anything is added (${await healthMembers()} = ${se.getCommunityInfo().memberCount})`);
+        const rows = (db.prepare("SELECT COUNT(*) AS c FROM members WHERE status != 'pruned'").get() as { c: number }).c;
+        assert(!!db.prepare("SELECT 1 FROM members WHERE public_key = 'SYSTEM'").get() && se.getCommunityInfo().memberCount < rows,
+            `the system account (and the BeanPool treasury every node seeds) are held and not counted (${se.getCommunityInfo().memberCount} of ${rows} rows)`);
+        for (const [what, insert, moves] of cases) {
+            const before = se.getCommunityInfo().memberCount;
+            insert();
+            const after = se.getCommunityInfo().memberCount;
+            assert(after - before === moves, `${what}: the count moves by ${moves} (${before} → ${after})`);
+            const listed = await directoryPeople();
+            assert(after === listed, `${what}: the count is what the directory lists (${after} = ${listed})`);
+            const health = await healthMembers();
+            assert(health === after, `${what}: the health's member count (the web's status panel and Diagnostics) is the same (${health} = ${after})`);
+        }
+    }
 
     console.log(`\n${passed}/${run} checks passed.`);
     if (passed !== run) throw new Error(`${run - passed} check(s) failed`);

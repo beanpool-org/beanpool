@@ -104,10 +104,10 @@ export const coversLeft = (amount_c: number, left_c: number | null): boolean => 
 /** A pay-back code as an admin shares it: the debt record's id, 32 hexadecimal characters. */
 export const debtCodeOk = (code: string): boolean => /^[0-9a-f]{32}$/.test(code.trim().toLowerCase());
 
-/** Whole hundredths in the member's language: "12 Beans", "12.50 Beans", as every figure is written (formatHundredths). */
+/** Whole hundredths in the member's language: "12 Beans", "12.50 Beans", "1 Bean", as every figure is written (formatHundredths). */
 function beansWords(c: number): string {
-    // One English form for every count, as beans() writes it; a language with more forms has them.
-    return tn(c / 100, '{amount} Beans', '{amount} Beans', { amount: formatHundredths(c) });
+    // English says "1 Bean" for exactly one, as the phone's repayment words and core debtBeans do (sweep A9); a language with more forms has them.
+    return tn(c / 100, '{amount} Bean', '{amount} Beans', { amount: formatHundredths(c) });
 }
 
 /**

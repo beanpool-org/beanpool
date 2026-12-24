@@ -2650,7 +2650,7 @@ function PostDetailModal() {
                                             </Pressable>
                                             <Text style={{ fontSize: 12, color: colors.feedback.warning.fg, marginTop: 2, fontWeight: '600' }}>
                                                 {req.count > 0
-                                                    ? tn(req.count, '★ {average} ({n} reviews)', '★ {average} ({n} reviews)', { average: formatNumber(req.avgRating, 1) })
+                                                    ? tn(req.count, '★ {average} ({n} review)', '★ {average} ({n} reviews)', { average: formatNumber(req.avgRating, 1) })
                                                     : t('☆☆☆☆☆ No ratings yet')}
                                             </Text>
                                             <Text style={styles.requestAmt}>{req.hours ? requestQuantityWords(dealQuantityUnit(post.price_type, post.lendable), Boolean(post.lendable), req.hours) : t('Offered to fulfill')}</Text>

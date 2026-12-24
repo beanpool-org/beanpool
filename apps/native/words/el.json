@@ -843,7 +843,7 @@
   "/ Dy\u0004price per day": "/ ημέρα",
   "/ Wk\u0004price per week": "/ εβδ.",
   "/ Mo\u0004price per month": "/ μήνα",
-  "({average}) • {n} Reviews|({average}) • {n} Reviews": {
+  "({average}) • {n} Review|({average}) • {n} Reviews": {
     "one": "({average}) • {n} κριτική",
     "other": "({average}) • {n} κριτικές"
   },
@@ -959,11 +959,11 @@
   "⏳ Pending Confirmation": "⏳ Εκκρεμεί επιβεβαίωση",
   "🤝 Accept Offer": "🤝 Αποδοχή Προσφοράς",
   "✋ Fulfillment Requests ({n})": "✋ Αιτήματα εκπλήρωσης ({n})",
-  "★ {average} ({n} reviews)|★ {average} ({n} reviews)": {
+  "★ {average} ({n} review)|★ {average} ({n} reviews)": {
     "one": "★ {average} ({n} κριτική)",
     "other": "★ {average} ({n} κριτικές)"
   },
-  "{n} hours estimated|{n} hours estimated": {
+  "{n} hour estimated|{n} hours estimated": {
     "one": "{n} ώρα εκτιμώμενη",
     "other": "{n} ώρες εκτιμώμενες"
   },
@@ -1032,7 +1032,7 @@
   "Recent Activity": "Πρόσφατη δραστηριότητα",
   "Member": "Μέλος",
   "{actor} joined the community": "Ο/Η {actor} εντάχθηκε στην κοινότητα",
-  "{actor} traded with {target} for {n} Beans|{actor} traded with {target} for {n} Beans": {
+  "{actor} traded with {target} for {n} Bean|{actor} traded with {target} for {n} Beans": {
     "one": "Ο/Η {actor} αντάλλαξε με τον/την {target} για {n} φασόλι",
     "other": "Ο/Η {actor} αντάλλαξε με τον/την {target} για {n} φασόλια"
   },
@@ -1137,7 +1137,7 @@
     "other": "📊 {n} ψήφοι καταμετρήθηκαν συνολικά"
   },
   "Hide voters list": "Απόκρυψη λίστας ψηφοφόρων",
-  "View voters list, {n} votes|View voters list, {n} votes": {
+  "View voters list, {n} vote|View voters list, {n} votes": {
     "one": "Προβολή λίστας ψηφοφόρων, {n} ψήφος",
     "other": "Προβολή λίστας ψηφοφόρων, {n} ψήφοι"
   },
@@ -1176,10 +1176,6 @@
   "Edit Your Review": "Επεξεργασία της αξιολόγησής σας",
   "Deal Complete!": "Η συμφωνία ολοκληρώθηκε!",
   "How was your experience with {name}?": "Πώς ήταν η εμπειρία σας με {name};",
-  "Rate {n} stars|Rate {n} stars": {
-    "one": "Βαθμολογήστε με {n} αστέρι",
-    "other": "Βαθμολογήστε με {n} αστέρια"
-  },
   "Review comment": "Σχόλιο αξιολόγησης",
   "Write a short review (optional)...": "Γράψτε μια σύντομη αξιολόγηση (προαιρετικό)...",
   "Skip for now": "Παράβλεψη προς το παρόν",
@@ -1332,7 +1328,7 @@
   "Remove {name} from your friends?": "Αφαίρεση του/της {name} από τους φίλους σας;",
   "Search callsign or public key": "Αναζήτηση διακριτικού ή δημόσιου κλειδιού",
   "🔍 Search callsign or public key...": "🔍 Αναζήτηση διακριτικού ή δημόσιου κλειδιού...",
-  "{n} members on this node. Tap {add} to follow as a friend.|{n} members on this node. Tap {add} to follow as a friend.": {
+  "{n} member on this node. Tap {add} to follow as a friend.|{n} members on this node. Tap {add} to follow as a friend.": {
     "one": "{n} μέλος σε αυτόν τον διακομιστή. Πατήστε {add} για να το προσθέσετε ως φίλο.",
     "other": "{n} μέλη σε αυτόν τον διακομιστή. Πατήστε {add} για να τα προσθέσετε ως φίλους."
   },
@@ -1397,7 +1393,7 @@
   "Send Photo": "Αποστολή φωτογραφίας",
   "Permission needed": "Απαιτείται άδεια",
   "Camera access is required.": "Απαιτείται πρόσβαση στην κάμερα.",
-  "Release {n} Beans to the provider? This action cannot be undone.|Release {n} Beans to the provider? This action cannot be undone.": {
+  "Release {n} Bean to the provider? This action cannot be undone.|Release {n} Beans to the provider? This action cannot be undone.": {
     "one": "Αποδέσμευση {n} φασολιού στον πάροχο; Αυτή η ενέργεια δεν μπορεί να αναιρεθεί.",
     "other": "Αποδέσμευση {n} φασολιών στον πάροχο; Αυτή η ενέργεια δεν μπορεί να αναιρεθεί."
   },
@@ -1407,7 +1403,7 @@
   "Could not release the Beans.": "Δεν ήταν δυνατή η αποδέσμευση των φασολιών.",
   "Keep": "Διατήρηση",
   "Deal": "Συμφωνία",
-  "Release {n} Beans to the provider? This action is final.|Release {n} Beans to the provider? This action is final.": {
+  "Release {n} Bean to the provider? This action is final.|Release {n} Beans to the provider? This action is final.": {
     "one": "Αποδέσμευση {n} φασολιού στον πάροχο; Αυτή η ενέργεια είναι οριστική.",
     "other": "Αποδέσμευση {n} φασολιών στον πάροχο; Αυτή η ενέργεια είναι οριστική."
   },
@@ -1433,13 +1429,9 @@
   "Leave a review for {title}": "Γράψτε αξιολόγηση για {title}",
   "Leave a review for deal": "Γράψτε αξιολόγηση για τη συμφωνία",
   "⭐ Review": "⭐ Αξιολόγηση",
-  "{n} Beans / hr|{n} Beans / hr": {
+  "{n} Bean / hr|{n} Beans / hr": {
     "one": "{n} φασόλι / ώρα",
     "other": "{n} φασόλια / ώρα"
-  },
-  "{n} Beans|{n} Beans": {
-    "one": "{n} φασόλι",
-    "other": "{n} φασόλια"
   },
   "⚠️ Action needed: release the Beans": "⚠️ Απαιτείται ενέργεια: αποδεσμεύστε τα φασόλια",
   "Only release the Beans once the provider has done what you agreed. This can't be undone.": "Αποδεσμεύστε τα φασόλια μόνο αφού ο πάροχος κάνει όσα συμφωνήσατε. Αυτό δεν μπορεί να αναιρεθεί.",
@@ -1533,11 +1525,11 @@
   "This chat is read-only now.": "Αυτή η συνομιλία είναι πλέον μόνο για ανάγνωση.",
   "Close search": "Κλείσιμο αναζήτησης",
   "No messages match.": "Κανένα μήνυμα δεν ταιριάζει.",
-  "Securing the chat for {n} people|Securing the chat for {n} people": {
+  "Securing the chat for {n} person|Securing the chat for {n} people": {
     "one": "Ασφάλιση της συνομιλίας για {n} άτομο",
     "other": "Ασφάλιση της συνομιλίας για {n} άτομα"
   },
-  "Securing the chat for {n} people… {done} of {n}|Securing the chat for {n} people… {done} of {n}": {
+  "Securing the chat for {n} person… {done} of {n}|Securing the chat for {n} people… {done} of {n}": {
     "one": "Ασφάλιση της συνομιλίας για {n} άτομο… {done} από {n}",
     "other": "Ασφάλιση της συνομιλίας για {n} άτομα… {done} από {n}"
   },
@@ -1572,7 +1564,7 @@
   "Couldn't reach your community. Check your connection and try again.": "Δεν ήταν δυνατή η επικοινωνία με την κοινότητά σας. Ελέγξτε τη σύνδεσή σας και δοκιμάστε ξανά.",
   "Asked today": "Ζητήθηκε σήμερα",
   "Asked yesterday": "Ζητήθηκε χθες",
-  "Asked {n} days ago|Asked {n} days ago": {
+  "Asked {n} day ago|Asked {n} days ago": {
     "one": "Ζητήθηκε πριν από {n} ημέρα",
     "other": "Ζητήθηκε πριν από {n} ημέρες"
   },
@@ -1689,15 +1681,15 @@
   "This phone knew this name on another key, and the new key hasn't confirmed it was theirs.": "Αυτό το τηλέφωνο γνώριζε αυτό το όνομα με άλλο κλειδί, και το νέο κλειδί δεν έχει επιβεβαιώσει ότι ήταν δικό του.",
   "From your community's admins: {text}": "Από τους διαχειριστές της κοινότητάς σας: {text}",
   "Notice: {text}": "Ειδοποίηση: {text}",
-  "{n} Beans held in trust.|{n} Beans held in trust.": {
+  "{n} Bean held in trust.|{n} Beans held in trust.": {
     "one": "{n} φασόλι σε καταπίστευμα.",
     "other": "{n} φασόλια σε καταπίστευμα."
   },
-  "Payment of {n} Beans released to you.|Payment of {n} Beans released to you.": {
+  "Payment of {n} Bean released to you.|Payment of {n} Beans released to you.": {
     "one": "Η πληρωμή {n} φασολιού αποδεσμεύτηκε σε εσάς.",
     "other": "Η πληρωμή {n} φασολιών αποδεσμεύτηκε σε εσάς."
   },
-  "Payment of {n} Beans released to the provider.|Payment of {n} Beans released to the provider.": {
+  "Payment of {n} Bean released to the provider.|Payment of {n} Beans released to the provider.": {
     "one": "Η πληρωμή {n} φασολιού αποδεσμεύτηκε στον πάροχο.",
     "other": "Η πληρωμή {n} φασολιών αποδεσμεύτηκε στον πάροχο."
   },
@@ -2291,7 +2283,7 @@
   "2 hours before": "2 ώρες πριν",
   "1 hour before": "1 ώρα πριν",
   "30 minutes before": "30 λεπτά πριν",
-  "{n} minutes before|{n} minutes before": {
+  "{n} minute before|{n} minutes before": {
     "one": "{n} λεπτό πριν",
     "other": "{n} λεπτά πριν"
   },
@@ -2480,7 +2472,7 @@
   "Share a post to Pulse →": "Κοινοποίηση δημοσίευσης στο Pulse →",
   "Confirm authentication to link a sign-in to your account.": "Επιβεβαίωσε την ταυτοποίηση για να συνδέσεις έναν λογαριασμό σύνδεσης στον λογαριασμό σου.",
   "Sign-in failed. Try again.": "Η σύνδεση απέτυχε. Δοκίμασε ξανά.",
-  "Please choose a name of at least {n} characters.|Please choose a name of at least {n} characters.": {
+  "Please choose a name of at least {n} character.|Please choose a name of at least {n} characters.": {
     "one": "Παρακαλώ διάλεξε ένα όνομα με τουλάχιστον {n} χαρακτήρα.",
     "other": "Παρακαλώ διάλεξε ένα όνομα με τουλάχιστον {n} χαρακτήρες."
   },
@@ -2625,7 +2617,7 @@
     "one": "{n} ψήφος",
     "other": "{n} ψήφοι"
   },
-  "{n} credits|{n} credits": {
+  "{n} credit|{n} credits": {
     "one": "{n} πίστωση",
     "other": "{n} πιστώσεις"
   },
@@ -2674,10 +2666,6 @@
     "one": "Απομένει {n}ω",
     "other": "Απομένουν {n}ω"
   },
-  "{n} days left|{n} days left": {
-    "one": "Απομένει {n} ημέρα",
-    "other": "Απομένουν {n} ημέρες"
-  },
   "Touches: {what}": "Αφορά: {what}",
   "Not Logged In": "Δεν έχεις συνδεθεί",
   "You must be connected with an active account to vote.": "Πρέπει να είσαι συνδεδεμένος με ενεργό λογαριασμό για να ψηφίσεις.",
@@ -2703,11 +2691,11 @@
   "ℹ️ You have an open decision. Wait for it to conclude before opening another.": "ℹ️ Έχεις μια ανοιχτή απόφαση. Περίμενε να ολοκληρωθεί πριν ανοίξεις άλλη.",
   "No open decisions right now": "Δεν υπάρχουν ανοιχτές αποφάσεις αυτή τη στιγμή",
   "Community decisions appear here when members propose binding actions.": "Οι αποφάσεις της κοινότητας εμφανίζονται εδώ όταν τα μέλη προτείνουν δεσμευτικές ενέργειες.",
-  "Balances are private: only the members who can vote in this see {name}'s balance and any debt. The Commons pool holds {n} beans.|Balances are private: only the members who can vote in this see {name}'s balance and any debt. The Commons pool holds {n} beans.": {
+  "Balances are private: only the members who can vote in this see {name}'s balance and any debt. The Commons pool holds {n} bean.|Balances are private: only the members who can vote in this see {name}'s balance and any debt. The Commons pool holds {n} beans.": {
     "one": "Τα υπόλοιπα είναι ιδιωτικά: μόνο τα μέλη που μπορούν να ψηφίσουν εδώ βλέπουν το υπόλοιπο και τυχόν χρέη του μέλους {name}. Το Κοινό Ταμείο περιέχει {n} φασόλι.",
     "other": "Τα υπόλοιπα είναι ιδιωτικά: μόνο τα μέλη που μπορούν να ψηφίσουν εδώ βλέπουν το υπόλοιπο και τυχόν χρέη του μέλους {name}. Το Κοινό Ταμείο περιέχει {n} φασόλια."
   },
-  "{name}'s balance is −{n} beans. Removing them charges that {n} to the Commons pool, which currently holds {pool}.|{name}'s balance is −{n} beans. Removing them charges that {n} to the Commons pool, which currently holds {pool}.": {
+  "{name}'s balance is −{n} bean. Removing them charges that {n} to the Commons pool, which currently holds {pool}.|{name}'s balance is −{n} beans. Removing them charges that {n} to the Commons pool, which currently holds {pool}.": {
     "one": "Το υπόλοιπο του μέλους {name} είναι −{n} φασόλι. Η αφαίρεσή του χρεώνει αυτό το {n} στο Κοινό Ταμείο, το οποίο αυτή τη στιγμή διαθέτει {pool}.",
     "other": "Το υπόλοιπο του μέλους {name} είναι −{n} φασόλια. Η αφαίρεσή του χρεώνει αυτά τα {n} στο Κοινό Ταμείο, το οποίο αυτή τη στιγμή διαθέτει {pool}."
   },
@@ -2724,7 +2712,7 @@
   "Tally: Yes {yes} ({pct}%) · No {no}": "Καταμέτρηση: Ναι {yes} ({pct}%) · Όχι {no}",
   "Needs {pct}%": "Απαιτείται {pct}%",
   "Support progress": "Πρόοδος υποστήριξης",
-  "Votes: {count} (Cost: {n} credits)|Votes: {count} (Cost: {n} credits)": {
+  "Votes: {count} (Cost: {n} credit)|Votes: {count} (Cost: {n} credits)": {
     "one": "Ψήφοι: {count} (Κόστος: {n} πίστωση)",
     "other": "Ψήφοι: {count} (Κόστος: {n} πιστώσεις)"
   },
@@ -2786,15 +2774,15 @@
   "Option {n}": "Επιλογή {n}",
   "Remove Option {n}": "Αφαίρεση της επιλογής {n}",
   "DURATION": "ΔΙΑΡΚΕΙΑ",
-  "{n} Days duration, selected|{n} Days duration, selected": {
+  "{n} Day duration, selected|{n} Days duration, selected": {
     "one": "Διάρκεια {n} ημέρας, επιλεγμένο",
     "other": "Διάρκεια {n} ημερών, επιλεγμένο"
   },
-  "{n} Days duration|{n} Days duration": {
+  "{n} Day duration|{n} Days duration": {
     "one": "Διάρκεια {n} ημέρας",
     "other": "Διάρκεια {n} ημερών"
   },
-  "{n} Days|{n} Days": {
+  "{n} Day|{n} Days": {
     "one": "{n} ημέρα",
     "other": "{n} ημέρες"
   },
@@ -3282,7 +3270,7 @@
   "Your credit line is frozen": "Το πιστωτικό σας όριο έχει παγώσει",
   "Your community's admins have frozen your credit line, so for now you can't spend into debit. You can still sell and receive Beans, and spend what you hold above zero. To ask why, or to have it opened again, ask one of the admins.": "Οι διαχειριστές της κοινότητάς σας έχουν παγώσει το πιστωτικό σας όριο, επομένως προς το παρόν δεν μπορείτε να ξοδέψετε σε αρνητικό υπόλοιπο. Μπορείτε ακόμα να πουλάτε και να λαμβάνετε φασόλια και να ξοδεύετε ό,τι έχετε πάνω από το μηδέν. Ρωτήστε έναν διαχειριστή για να μάθετε τον λόγο ή για να ανοίξει ξανά.",
   "Your community's admins have frozen the part of your credit line that comes from being a confirmed member; the rest works as before. To ask why, ask one of the admins.": "Οι διαχειριστές της κοινότητάς σας έχουν παγώσει το μέρος του πιστωτικού σας ορίου που προέρχεται από την ιδιότητα του επιβεβαιωμένου μέλους· το υπόλοιπο λειτουργεί κανονικά. Για να ρωτήσετε γιατί, απευθυνθείτε σε έναν διαχειριστή.",
-  "You are {n} Beans in debit. Selling or receiving Beans brings you back up, and once you are above zero you can spend what you hold.|You are {n} Beans in debit. Selling or receiving Beans brings you back up, and once you are above zero you can spend what you hold.": {
+  "You are {n} Bean in debit. Selling or receiving Beans brings you back up, and once you are above zero you can spend what you hold.|You are {n} Beans in debit. Selling or receiving Beans brings you back up, and once you are above zero you can spend what you hold.": {
     "one": "Έχετε οφειλή {n} φασολιών. Η πώληση ή η λήψη φασολιών σας επαναφέρει, και μόλις βρεθείτε πάνω από το μηδέν μπορείτε να ξοδέψετε ό,τι κατέχετε.",
     "other": "Έχετε οφειλή {n} φασολιών. Η πώληση ή η λήψη φασολιών σας επαναφέρει, και μόλις βρεθείτε πάνω από το μηδέν μπορείτε να ξοδέψετε ό,τι κατέχετε."
   },
@@ -3485,11 +3473,11 @@
   "This enterprise is winding down. Listings are inactive and cannot be bought. Any keeper can stop this during the 7-day grace period.": "Αυτό το εγχείρημα εκκαθαρίζεται. Οι καταχωρίσεις είναι ανενεργές και δεν μπορούν να αγοραστούν. Οποιοσδήποτε υπεύθυνος μπορεί να το σταματήσει κατά τη διάρκεια της 7ήμερης περιόδου χάριτος.",
   "The 7-day grace period has elapsed. Ready to be finalised.": "Η 7ήμερη περίοδος χάριτος παρήλθε. Έτοιμο για οριστικοποίηση.",
   "Paused for the season": "Σε εποχική παύση",
-  "Paused for the season. Credit held at {n} beans until {date}.|Paused for the season. Credit held at {n} beans until {date}.": {
+  "Paused for the season. Credit held at {n} bean until {date}.|Paused for the season. Credit held at {n} beans until {date}.": {
     "one": "Σε εποχική παύση. Το πιστωτικό όριο παραμένει σε {n} φασόλι έως {date}.",
     "other": "Σε εποχική παύση. Το πιστωτικό όριο παραμένει σε {n} φασόλια έως {date}."
   },
-  "Paused for the season. Credit held at {n} beans.|Paused for the season. Credit held at {n} beans.": {
+  "Paused for the season. Credit held at {n} bean.|Paused for the season. Credit held at {n} beans.": {
     "one": "Σε εποχική παύση. Το πιστωτικό όριο παραμένει σε {n} φασόλι.",
     "other": "Σε εποχική παύση. Το πιστωτικό όριο παραμένει σε {n} φασόλια."
   },
@@ -3506,11 +3494,11 @@
   "Cannot wind up an enterprise in deficit ({amount} 🫘). Debt must be resolved or written off first.": "Δεν είναι δυνατή η εκκαθάριση εγχειρήματος με έλλειμμα ({amount} 🫘). Το χρέος πρέπει πρώτα να διευθετηθεί ή να διαγραφεί.",
   "Cancelling wind-up restores {name} to active status immediately. Collaborators remain appointed and listings can resume.": "Η ακύρωση της εκκαθάρισης επαναφέρει αμέσως το {name} σε ενεργή κατάσταση. Οι συνεργάτες παραμένουν ορισμένοι και οι καταχωρίσεις μπορούν να συνεχιστούν.",
   "Cancelling wind-up restores {name} to active status immediately. Keepers remain appointed and listings can resume.": "Η ακύρωση της εκκαθάρισης επαναφέρει αμέσως το {name} σε ενεργή κατάσταση. Οι υπεύθυνοι παραμένουν ορισμένοι και οι καταχωρίσεις μπορούν να συνεχιστούν.",
-  "The 7-day grace period has elapsed. Finalising sweeps {n} beans to the Commons, releases all collaborators, and closes {name} for good.|The 7-day grace period has elapsed. Finalising sweeps {n} beans to the Commons, releases all collaborators, and closes {name} for good.": {
+  "The 7-day grace period has elapsed. Finalising sweeps {n} bean to the Commons, releases all collaborators, and closes {name} for good.|The 7-day grace period has elapsed. Finalising sweeps {n} beans to the Commons, releases all collaborators, and closes {name} for good.": {
     "one": "Η 7ήμερη περίοδος χάριτος παρήλθε. Η οριστικοποίηση μεταφέρει {n} φασόλι στα Κοινά, αποδεσμεύει όλους τους συνεργάτες και κλείνει οριστικά το {name}.",
     "other": "Η 7ήμερη περίοδος χάριτος παρήλθε. Η οριστικοποίηση μεταφέρει {n} φασόλια στα Κοινά, αποδεσμεύει όλους τους συνεργάτες και κλείνει οριστικά το {name}."
   },
-  "The 7-day grace period has elapsed. Finalising sweeps {n} beans to the Commons, releases all keepers, and closes {name} for good.|The 7-day grace period has elapsed. Finalising sweeps {n} beans to the Commons, releases all keepers, and closes {name} for good.": {
+  "The 7-day grace period has elapsed. Finalising sweeps {n} bean to the Commons, releases all keepers, and closes {name} for good.|The 7-day grace period has elapsed. Finalising sweeps {n} beans to the Commons, releases all keepers, and closes {name} for good.": {
     "one": "Η 7ήμερη περίοδος χάριτος παρήλθε. Η οριστικοποίηση μεταφέρει {n} φασόλι στα Κοινά, αποδεσμεύει όλους τους υπευθύνους και κλείνει οριστικά το {name}.",
     "other": "Η 7ήμερη περίοδος χάριτος παρήλθε. Η οριστικοποίηση μεταφέρει {n} φασόλια στα Κοινά, αποδεσμεύει όλους τους υπευθύνους και κλείνει οριστικά το {name}."
   },
@@ -3541,11 +3529,11 @@
   "A member": "Ένα μέλος",
   "Removing {name} as a collaborator": "Αφαίρεση {name} ως συνεργάτη",
   "Removing {name} as a keeper": "Αφαίρεση {name} ως υπευθύνου",
-  "Adding {name} as a collaborator, backing {n} beans|Adding {name} as a collaborator, backing {n} beans": {
+  "Adding {name} as a collaborator, backing {n} bean|Adding {name} as a collaborator, backing {n} beans": {
     "one": "Προσθήκη {name} ως συνεργάτη, με κάλυψη {n} φασολιού",
     "other": "Προσθήκη {name} ως συνεργάτη, με κάλυψη {n} φασολιών"
   },
-  "Adding {name} as a keeper, backing {n} beans|Adding {name} as a keeper, backing {n} beans": {
+  "Adding {name} as a keeper, backing {n} bean|Adding {name} as a keeper, backing {n} beans": {
     "one": "Προσθήκη {name} ως υπευθύνου, με κάλυψη {n} φασολιού",
     "other": "Προσθήκη {name} ως υπευθύνου, με κάλυψη {n} φασολιών"
   },
@@ -3571,11 +3559,11 @@
   "The lead keeper approved you. You become a keeper when the other keepers' 3-day objection window ends ({time}).": "Ο επικεφαλής υπεύθυνος σε ενέκρινε. Γίνεσαι υπεύθυνος όταν λήξει η 3ήμερη προθεσμία αντιρρήσεων των άλλων υπευθύνων ({time}).",
   "Their standing covers this pledge.": "Το κύρος τους καλύπτει αυτή τη δέσμευση.",
   "Their standing doesn't cover this pledge right now, so it can't be approved yet.": "Το κύρος τους δεν καλύπτει αυτή τη δέσμευση αυτή τη στιγμή, επομένως δεν μπορεί να εγκριθεί ακόμη.",
-  "{yes} yes, {no} no. Needs {need} yes of {n} collaborators.|{yes} yes, {no} no. Needs {need} yes of {n} collaborators.": {
+  "{yes} yes, {no} no. Needs {need} yes of {n} collaborator.|{yes} yes, {no} no. Needs {need} yes of {n} collaborators.": {
     "one": "{yes} ναι, {no} όχι. Χρειάζεται {need} ναι από {n} συνεργάτη.",
     "other": "{yes} ναι, {no} όχι. Χρειάζεται {need} ναι από {n} συνεργάτες."
   },
-  "{yes} yes, {no} no. Needs {need} yes of {n} keepers.|{yes} yes, {no} no. Needs {need} yes of {n} keepers.": {
+  "{yes} yes, {no} no. Needs {need} yes of {n} keeper.|{yes} yes, {no} no. Needs {need} yes of {n} keepers.": {
     "one": "{yes} ναι, {no} όχι. Χρειάζεται {need} ναι από {n} υπεύθυνο.",
     "other": "{yes} ναι, {no} όχι. Χρειάζεται {need} ναι από {n} υπευθύνους."
   },
@@ -3591,11 +3579,11 @@
   "The candidate is no longer an active keeper.": "Ο υποψήφιος δεν είναι πλέον ενεργός υπεύθυνος.",
   "NEW LEADER CHOSEN AUTOMATICALLY": "ΝΕΟΣ ΕΠΙΚΕΦΑΛΗΣ ΕΠΙΛΕΧΘΗΚΕ ΑΥΤΟΜΑΤΑ",
   "NEW LEAD CHOSEN AUTOMATICALLY": "ΝΕΟΣ ΕΠΙΚΕΦΑΛΗΣ ΕΠΙΛΕΧΘΗΚΕ ΑΥΤΟΜΑΤΑ",
-  "LEADER INACTIVE ({n} DAYS)|LEADER INACTIVE ({n} DAYS)": {
+  "LEADER INACTIVE ({n} DAY)|LEADER INACTIVE ({n} DAYS)": {
     "one": "ΑΝΕΝΕΡΓΟΣ ΕΠΙΚΕΦΑΛΗΣ ({n} ΗΜΕΡΑ)",
     "other": "ΑΝΕΝΕΡΓΟΣ ΕΠΙΚΕΦΑΛΗΣ ({n} ΗΜΕΡΕΣ)"
   },
-  "LEAD KEEPER INACTIVE ({n} DAYS)|LEAD KEEPER INACTIVE ({n} DAYS)": {
+  "LEAD KEEPER INACTIVE ({n} DAY)|LEAD KEEPER INACTIVE ({n} DAYS)": {
     "one": "ΑΝΕΝΕΡΓΟΣ ΕΠΙΚΕΦΑΛΗΣ ΥΠΕΥΘΥΝΟΣ ({n} ΗΜΕΡΑ)",
     "other": "ΑΝΕΝΕΡΓΟΣ ΕΠΙΚΕΦΑΛΗΣ ΥΠΕΥΘΥΝΟΣ ({n} ΗΜΕΡΕΣ)"
   },
@@ -3674,7 +3662,7 @@
   "Nobody on the roll can be chosen for this.": "Κανείς στη λίστα δεν μπορεί να επιλεγεί για αυτό.",
   "How many Beans?": "Πόσα φασόλια;",
   "Amount in Beans": "Ποσό σε φασόλια",
-  "It holds {n} Beans now.|It holds {n} Beans now.": {
+  "It holds {n} Bean now.|It holds {n} Beans now.": {
     "one": "Περιέχει {n} φασόλι τώρα.",
     "other": "Περιέχει {n} φασόλια τώρα."
   },
@@ -3742,11 +3730,11 @@
   "Invalid Backing": "Μη έγκυρη κάλυψη",
   "Please enter 0 or a positive number of standing beans.": "Παρακαλώ εισάγαγε 0 ή έναν θετικό αριθμό φασολιών κύρους.",
   "Exceeds Available Standing": "Υπερβαίνει το διαθέσιμο κύρος",
-  "You have {n} Beans of standing available to back this project.|You have {n} Beans of standing available to back this project.": {
+  "You have {n} Bean of standing available to back this project.|You have {n} Beans of standing available to back this project.": {
     "one": "Έχεις {n} φασόλι κύρους διαθέσιμο για να στηρίξεις αυτό το έργο.",
     "other": "Έχεις {n} φασόλια κύρους διαθέσιμα για να στηρίξεις αυτό το έργο."
   },
-  "You have {n} Beans of standing available to back this enterprise.|You have {n} Beans of standing available to back this enterprise.": {
+  "You have {n} Bean of standing available to back this enterprise.|You have {n} Beans of standing available to back this enterprise.": {
     "one": "Έχεις {n} φασόλι κύρους διαθέσιμο για να στηρίξεις αυτό το εγχείρημα.",
     "other": "Έχεις {n} φασόλια κύρους διαθέσιμα για να στηρίξεις αυτό το εγχείρημα."
   },
@@ -3775,7 +3763,7 @@
   "Leader role has been transferred.": "Ο ρόλος του επικεφαλής μεταβιβάστηκε.",
   "Lead keeper role has been transferred.": "Ο ρόλος του επικεφαλής υπευθύνου μεταβιβάστηκε.",
   "Succession Proposed 🌱": "Η διαδοχή προτάθηκε 🌱",
-  "Proposal submitted ({count} of {n} votes recorded).|Proposal submitted ({count} of {n} votes recorded).": {
+  "Proposal submitted ({count} of {n} vote recorded).|Proposal submitted ({count} of {n} votes recorded).": {
     "one": "Η πρόταση υποβλήθηκε (καταγράφηκαν {count} από {n} ψήφο).",
     "other": "Η πρόταση υποβλήθηκε (καταγράφηκαν {count} από {n} ψήφους)."
   },
@@ -3941,7 +3929,7 @@
   "Net change": "Καθαρή μεταβολή",
   "Loading ledger records…": "Φόρτωση εγγραφών καθολικού…",
   "No transactions recorded for this period.": "Δεν έχουν καταγραφεί συναλλαγές για αυτή την περίοδο.",
-  "{flow}, {amount}, {what}, with {with}, {when}. Running balance {n} beans.|{flow}, {amount}, {what}, with {with}, {when}. Running balance {n} beans.": {
+  "{flow}, {amount}, {what}, with {with}, {when}. Running balance {n} bean.|{flow}, {amount}, {what}, with {with}, {when}. Running balance {n} beans.": {
     "one": "{flow}, {amount}, {what}, με {with}, {when}. Τρέχον υπόλοιπο {n} φασόλι.",
     "other": "{flow}, {amount}, {what}, με {with}, {when}. Τρέχον υπόλοιπο {n} φασόλια."
   },
@@ -4015,7 +4003,7 @@
   "This community already has an owner": "Αυτή η κοινότητα έχει ήδη ιδιοκτήτη",
   "Only a server with no owner yet can be claimed. Ask its owner to make you one.": "Μόνο ένας διακομιστής χωρίς προηγούμενο ιδιοκτήτη μπορεί να διεκδικηθεί. Ζήτα από τον ιδιοκτήτη του να σε ορίσει ιδιοκτήτη.",
   "This server has no claim code. Restart it to make one.": "Αυτός ο διακομιστής δεν έχει κωδικό διεκδίκησης. Επανεκκίνησέ τον για να δημιουργηθεί ένας.",
-  "The server is busy. Try again in {n} seconds.|The server is busy. Try again in {n} seconds.": {
+  "The server is busy. Try again in {n} second.|The server is busy. Try again in {n} seconds.": {
     "one": "Ο διακομιστής είναι απασχολημένος. Δοκίμασε ξανά σε {n} δευτερόλεπτο.",
     "other": "Ο διακομιστής είναι απασχολημένος. Δοκίμασε ξανά σε {n} δευτερόλεπτα."
   },
@@ -4538,7 +4526,7 @@
   "From {address}": "Από {address}",
   "On the computer, type {code}": "Στον υπολογιστή, πληκτρολόγησε {code}",
   "Done ({time})": "Έγινε ({time})",
-  "Too many tries from this network. Wait {n} seconds and try again.|Too many tries from this network. Wait {n} seconds and try again.": {
+  "Too many tries from this network. Wait {n} second and try again.|Too many tries from this network. Wait {n} seconds and try again.": {
     "one": "Πάρα πολλές προσπάθειες από αυτό το δίκτυο. Περίμενε {n} δευτερόλεπτο και δοκίμασε ξανά.",
     "other": "Πάρα πολλές προσπάθειες από αυτό το δίκτυο. Περίμενε {n} δευτερόλεπτα και δοκίμασε ξανά."
   },
@@ -5022,8 +5010,6 @@
   "Hey there! Take the 60-second working style quiz on your profile so we can see how we work best together! ⚡": "Γεια σου! Κάνε το κουίζ στυλ εργασίας 60 δευτερολέπτων στο προφίλ σου για να δούμε πώς συνεργαζόμαστε καλύτερα! ⚡",
   "💬 Nudge {name} in Chat": "💬 Υπενθύμιση στον χρήστη {name} στη συνομιλία",
   "💬 Nudge Member in Chat": "💬 Υπενθύμιση στο μέλος στη συνομιλία",
-  "Trades": "Συναλλαγές",
-  "Partners": "Συνεργάτες",
   "Completion": "Ολοκλήρωση",
   "👥 {n} connection in common|👥 {n} connections in common": {
     "one": "👥 {n} κοινή σύνδεση",
@@ -5102,7 +5088,7 @@
   "Show {place} on a map": "Εμφάνιση {place} σε χάρτη",
   "Show on map": "Εμφάνιση στον χάρτη",
   "NOTE FOR PEOPLE WHO ARE GOING": "ΣΗΜΕΙΩΣΗ ΓΙΑ ΟΣΟΥΣ ΘΑ ΠΑΝΕ",
-  "Who's going, {n} replies|Who's going, {n} replies": {
+  "Who's going, {n} reply|Who's going, {n} replies": {
     "one": "Ποιοι πάνε, {n} απάντηση",
     "other": "Ποιοι πάνε, {n} απαντήσεις"
   },
@@ -5119,7 +5105,7 @@
   "2 hours": "2 ώρες",
   "1 hour": "1 ώρα",
   "30 minutes": "30 λεπτά",
-  "{n} minutes|{n} minutes": {
+  "{n} minute|{n} minutes": {
     "one": "{n} λεπτό",
     "other": "{n} λεπτά"
   },
@@ -5278,7 +5264,7 @@
   "Offer →": "Προσφορά →",
   "Report price estimate for {name}": "Αναφορά εκτίμησης τιμής για {name}",
   "💡 Community Pricing Guide": "💡 Οδηγός τιμών κοινότητας",
-  "{n} items & services benchmarked|{n} items & services benchmarked": {
+  "{n} item or service benchmarked|{n} items & services benchmarked": {
     "one": "{n} είδος & υπηρεσία συγκρίθηκαν",
     "other": "{n} είδη & υπηρεσίες συγκρίθηκαν"
   },
@@ -5352,7 +5338,7 @@
   },
   "Near {name}": "Κοντά σε {name}",
   "Near the place you typed": "Κοντά στο μέρος που πληκτρολόγησες",
-  "{amount} Beans|{amount} Beans": {
+  "{amount} Bean|{amount} Beans": {
     "one": "{amount} φασόλι",
     "other": "{amount} φασόλια"
   },
@@ -5558,11 +5544,11 @@
   },
   "{name}, already invited": "{name}, έχει ήδη προσκληθεί",
   "A way back in if you lose this phone. It's linked to this same account.": "Ένας τρόπος επιστροφής αν χάσεις αυτό το τηλέφωνο. Συνδέεται με αυτόν τον ίδιο λογαριασμό.",
-  "Adding {name} as a collaborator, with {n} beans of named backing|Adding {name} as a collaborator, with {n} beans of named backing": {
+  "Adding {name} as a collaborator, with {n} bean of named backing|Adding {name} as a collaborator, with {n} beans of named backing": {
     "one": "Προσθήκη {name} ως συνεργάτη, με επώνυμη κάλυψη {n} φασολιού",
     "other": "Προσθήκη {name} ως συνεργάτη, με επώνυμη κάλυψη {n} φασολιών"
   },
-  "Adding {name} as a keeper, with {n} beans of named backing|Adding {name} as a keeper, with {n} beans of named backing": {
+  "Adding {name} as a keeper, with {n} bean of named backing|Adding {name} as a keeper, with {n} beans of named backing": {
     "one": "Προσθήκη {name} ως υπευθύνου, με επώνυμη κάλυψη {n} φασολιού",
     "other": "Προσθήκη {name} ως υπευθύνου, με επώνυμη κάλυψη {n} φασολιών"
   },
@@ -5840,7 +5826,7 @@
   "\"{title}\" stayed behind: {reason}": "Το \"{title}\" έμεινε πίσω: {reason}",
   "{name} takes a Need once you have listed an Offer there. List one, and you will be asked again.": "Το {name} δέχεται μια Ανάγκη μόνο αφού καταχωρήσετε εκεί μια Προσφορά. Καταχωρήστε μία και θα σας ρωτήσουμε ξανά.",
   "Poll": "Ψηφοφορία",
-  "Only confirmed members, past {pct}% of their floor or in debit with no sale for {n} days. Their trades are never shown.|Only confirmed members, past {pct}% of their floor or in debit with no sale for {n} days. Their trades are never shown.": {
+  "Only confirmed members, past {pct}% of their floor or in debit with no sale for {n} day. Their trades are never shown.|Only confirmed members, past {pct}% of their floor or in debit with no sale for {n} days. Their trades are never shown.": {
     "one": "Μόνο επιβεβαιωμένα μέλη, πέρα από το {pct}% του ορίου τους ή σε χρέος χωρίς πώληση για {n} ημέρα. Οι συναλλαγές τους δεν εμφανίζονται ποτέ.",
     "other": "Μόνο επιβεβαιωμένα μέλη, πέρα από το {pct}% του ορίου τους ή σε χρέος χωρίς πώληση για {n} ημέρες. Οι συναλλαγές τους δεν εμφανίζονται ποτέ."
   },
@@ -6854,19 +6840,19 @@
     "one": "Το πιστωτικό όριο που κρατιέται για την παύση λήγει σε {n} ημέρα",
     "other": "Το πιστωτικό όριο που κρατιέται για την παύση λήγει σε {n} ημέρες"
   },
-  "Pausing for the season holds your credit line at {n} beans until {date} and pauses active listings so members cannot buy. Any collaborator can resume at any time.|Pausing for the season holds your credit line at {n} beans until {date} and pauses active listings so members cannot buy. Any collaborator can resume at any time.": {
+  "Pausing for the season holds your credit line at {n} bean until {date} and pauses active listings so members cannot buy. Any collaborator can resume at any time.|Pausing for the season holds your credit line at {n} beans until {date} and pauses active listings so members cannot buy. Any collaborator can resume at any time.": {
     "one": "Η εποχική παύση διατηρεί το πιστωτικό σου όριο σε {n} φασόλι έως {date} και θέτει σε παύση τις ενεργές καταχωρίσεις ώστε να μην μπορούν να αγοράσουν τα μέλη. Οποιοσδήποτε συνεργάτης μπορεί να το επαναφέρει ανά πάσα στιγμή.",
     "other": "Η εποχική παύση διατηρεί το πιστωτικό σου όριο σε {n} φασόλια έως {date} και θέτει σε παύση τις ενεργές καταχωρίσεις ώστε να μην μπορούν να αγοράσουν τα μέλη. Οποιοσδήποτε συνεργάτης μπορεί να το επαναφέρει ανά πάσα στιγμή."
   },
-  "Pausing for the season holds your credit line at {n} beans for up to 90 days and pauses active listings so members cannot buy. Any collaborator can resume at any time.|Pausing for the season holds your credit line at {n} beans for up to 90 days and pauses active listings so members cannot buy. Any collaborator can resume at any time.": {
+  "Pausing for the season holds your credit line at {n} bean for up to 90 days and pauses active listings so members cannot buy. Any collaborator can resume at any time.|Pausing for the season holds your credit line at {n} beans for up to 90 days and pauses active listings so members cannot buy. Any collaborator can resume at any time.": {
     "one": "Η εποχική παύση διατηρεί το πιστωτικό σου όριο σε {n} φασόλι για έως και 90 ημέρες και θέτει σε παύση τις ενεργές καταχωρίσεις ώστε να μην μπορούν να αγοράσουν τα μέλη. Οποιοσδήποτε συνεργάτης μπορεί να το επαναφέρει ανά πάσα στιγμή.",
     "other": "Η εποχική παύση διατηρεί το πιστωτικό σου όριο σε {n} φασόλια για έως και 90 ημέρες και θέτει σε παύση τις ενεργές καταχωρίσεις ώστε να μην μπορούν να αγοράσουν τα μέλη. Οποιοσδήποτε συνεργάτης μπορεί να το επαναφέρει ανά πάσα στιγμή."
   },
-  "Pausing for the season holds your credit line at {n} beans until {date} and pauses active listings so members cannot buy. Any keeper can resume at any time.|Pausing for the season holds your credit line at {n} beans until {date} and pauses active listings so members cannot buy. Any keeper can resume at any time.": {
+  "Pausing for the season holds your credit line at {n} bean until {date} and pauses active listings so members cannot buy. Any keeper can resume at any time.|Pausing for the season holds your credit line at {n} beans until {date} and pauses active listings so members cannot buy. Any keeper can resume at any time.": {
     "one": "Η εποχική παύση διατηρεί το πιστωτικό σου όριο σε {n} φασόλι έως {date} και θέτει σε παύση τις ενεργές καταχωρίσεις ώστε να μην μπορούν να αγοράσουν τα μέλη. Οποιοσδήποτε υπεύθυνος μπορεί να το επαναφέρει ανά πάσα στιγμή.",
     "other": "Η εποχική παύση διατηρεί το πιστωτικό σου όριο σε {n} φασόλια έως {date} και θέτει σε παύση τις ενεργές καταχωρίσεις ώστε να μην μπορούν να αγοράσουν τα μέλη. Οποιοσδήποτε υπεύθυνος μπορεί να το επαναφέρει ανά πάσα στιγμή."
   },
-  "Pausing for the season holds your credit line at {n} beans for up to 90 days and pauses active listings so members cannot buy. Any keeper can resume at any time.|Pausing for the season holds your credit line at {n} beans for up to 90 days and pauses active listings so members cannot buy. Any keeper can resume at any time.": {
+  "Pausing for the season holds your credit line at {n} bean for up to 90 days and pauses active listings so members cannot buy. Any keeper can resume at any time.|Pausing for the season holds your credit line at {n} beans for up to 90 days and pauses active listings so members cannot buy. Any keeper can resume at any time.": {
     "one": "Η εποχική παύση διατηρεί το πιστωτικό σου όριο σε {n} φασόλι για έως και 90 ημέρες και θέτει σε παύση τις ενεργές καταχωρίσεις ώστε να μην μπορούν να αγοράσουν τα μέλη. Οποιοσδήποτε υπεύθυνος μπορεί να το επαναφέρει ανά πάσα στιγμή.",
     "other": "Η εποχική παύση διατηρεί το πιστωτικό σου όριο σε {n} φασόλια για έως και 90 ημέρες και θέτει σε παύση τις ενεργές καταχωρίσεις ώστε να μην μπορούν να αγοράσουν τα μέλη. Οποιοσδήποτε υπεύθυνος μπορεί να το επαναφέρει ανά πάσα στιγμή."
   },
@@ -7161,6 +7147,18 @@
   "Photo failed to load": "Αποτυχία φόρτωσης φωτογραφίας",
   "Next ({n} of {count})": "Επόμενο ({n} από {count})",
   "Posting here needs a photo you choose.": "Για να δημοσιεύσεις εδώ, χρειάζεσαι μια φωτογραφία που θα διαλέξεις εσύ.",
+  "Friend|Friends": {
+    "one": "Φίλοι",
+    "other": "Φίλοι"
+  },
+  "Trade|Trades": {
+    "one": "Συναλλαγές",
+    "other": "Συναλλαγές"
+  },
+  "Partner|Partners": {
+    "one": "Συνεργάτες",
+    "other": "Συνεργάτες"
+  },
   "Delete this post": "Διαγραφή αυτής της δημοσίευσης",
   "Delete this post?": "Διαγραφή αυτής της δημοσίευσης;",
   "\"{title}\" will be permanently removed from The Pulse.": "Το «{title}» θα αφαιρεθεί οριστικά από τον Παλμό.",

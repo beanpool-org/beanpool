@@ -12103,7 +12103,10 @@ export async function getDatabaseStats() {
     let integrity = 'Unknown';
 
     try {
-        const membersRow = await database.getFirstAsync<{ count: number }>('SELECT COUNT(*) as count FROM members');
+        // The people the node counts (its memberCount, sweep A8): never the system account, an escrow or a project wallet.
+        const membersRow = await database.getFirstAsync<{ count: number }>(
+            "SELECT COUNT(*) as count FROM members WHERE public_key != 'SYSTEM' AND public_key NOT LIKE 'escrow_%' AND public_key NOT LIKE 'project_%'"
+        );
         membersCount = membersRow?.count || 0;
     } catch (e) {}
 

@@ -48,6 +48,12 @@ interface Props {
     initialStart?: boolean;
     /** The page has opened the dialog the link asked for; the caller drops the ask, so the next visit to Commons opens as usual. */
     onStartOpened?: () => void;
+    /**
+     * A door to Decide (Home's Decide card, a vote in Needs you or the bell: lib/home-cards.ts DECIDE_DOOR): open on it, also
+     * when Commons is already open on Groups; taken once (onSectionOpened), so the next visit to Commons opens as usual.
+     */
+    openSection?: 'decide' | null;
+    onSectionOpened?: () => void;
 }
 
 /** Shown when the browser cannot read, decode or draw the picked photo (the crop rejected): a word() key, put through t() where shown. */
@@ -82,7 +88,7 @@ const GROUP_CHIPS: Array<{ key: GroupKind; label: WordKey }> = [
     { key: 'chat', label: word('👥 Chat groups') },
 ];
 
-export function ProjectsPage({ identity, onOpenTreasury, initialSection = 'enterprises', onNavigate, isMember, initialStart, onStartOpened }: Props) {
+export function ProjectsPage({ identity, onOpenTreasury, initialSection = 'enterprises', onNavigate, isMember, initialStart, onStartOpened, openSection, onSectionOpened }: Props) {
     const canLoadBalance = !!identity?.publicKey && isMember !== false && isMember !== null;
     // The reader's balance is Beans: where they are in preview (the global node) it is never asked (lib/features readsOwn).
     const readsBalance = useReadsOwn('beans', canLoadBalance);
@@ -97,7 +103,12 @@ export function ProjectsPage({ identity, onOpenTreasury, initialSection = 'enter
 
     // UI States
     // One Groups list holds projects, enterprises and chat groups (pick 7): a page asked for Enterprises opens on it.
-    const [pickedSection, setActiveSection] = useState<'decide' | 'groups'>(initialSection === 'enterprises' ? 'groups' : initialSection);
+    const [pickedSection, setActiveSection] = useState<'decide' | 'groups'>(openSection ?? (initialSection === 'enterprises' ? 'groups' : initialSection));
+    useEffect(() => {
+        if (!openSection) return;
+        setActiveSection(openSection);
+        onSectionOpened?.();
+    }, [openSection, onSectionOpened]);
     // Formal Decisions, where the node has them (lib/node-decisions.ts: off on the global node, which refuses every
     // proposal and vote, but shows Decide in preview mode). Until the node has said, on, as on every node before the switch.
     const [votes, setVotes] = useState(true);

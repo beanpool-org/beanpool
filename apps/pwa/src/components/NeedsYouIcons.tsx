@@ -27,7 +27,7 @@ import {
     isPushNoticeKind, knowledgeToCheckLine, NEEDS_YOU_PRIORITY, needsYouCounts, PUSH_NOTICE_KINDS, timeAgo, withoutBellNotices, type BellNotice, type NeedsYouKind,
 } from '@beanpool/core';
 import { t } from '@beanpool/core';
-import type { NeedsItem, NeedsTarget } from '../lib/home-cards';
+import { DECIDE_DOOR, type NeedsItem, type NeedsTarget } from '../lib/home-cards';
 import { freshHomeForHeader, homeForHeader, onHomeRead, HOME_HEADER_WAIT_MS, forgetHomeForHeader } from '../lib/home-store';
 import { onConversationRead } from '../lib/conversation-read';
 import { onSyncActivity } from '../lib/sync';
@@ -54,7 +54,7 @@ export function goToWebNeedsTarget(target: NeedsTarget, onNavigate?: (tab: strin
         // On the deal itself, not only its listing: a recurring listing's author lands on this one (deals S4).
         case 'deal': return onNavigate('marketplace', target.postId, target.txId);
         case 'my-deals': return onNavigate('marketplace');
-        case 'decide': return onNavigate('projects');
+        case 'decide': return onNavigate(...DECIDE_DOOR);
         case 'chat': return onNavigate('messages', target.conversationId);
         case 'unread-messages': case 'your-groups': return onNavigate('messages');
         case 'enterprise': return onNavigate('enterprise', target.id);
@@ -93,7 +93,7 @@ export function goToNoticeTarget(kind: string, data: Record<string, unknown>, on
         case 'chat': if (id(data.conversationId)) return onNavigate('messages', id(data.conversationId)); break;
         case 'enterprise': if (id(data.publicKey)) return onNavigate('enterprise', id(data.publicKey)); break;
         case 'group': case 'invite': if (id(data.groupId)) return onNavigate('group', id(data.groupId)); break;
-        case 'decide': return onNavigate('projects');
+        case 'decide': return onNavigate(...DECIDE_DOOR);
         case 'settings': return onNavigate('settings');
         // Local knowledge (slice K4): a member's suggestion to check lands on To check; the answer to one's own, on My suggestions.
         case 'learn-check': return onNavigate('learn-check');

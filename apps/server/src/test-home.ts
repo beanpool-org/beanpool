@@ -393,13 +393,15 @@ async function main(): Promise<void> {
     type W3 = Awaited<ReturnType<typeof w3Fixtures>>;
     /**
      * The signer's own figures for this month, read as the ledger holds them (getTransactions): circulation fees apart.
-     * Whole hundredths summed as integers, in the card's own key order, so the two compare exactly.
+     * Whole hundredths summed as integers, in the card's own key order, so the two compare exactly. Its trades are the deals
+     * the signer finished this month, never its lines (W6 of the 23 Dec 2026 sweep; test-home-month walks the cases).
      */
     const ownMonthOf = (id: Id) => {
         const lines = se.getTransactions(id.pk, 500).filter(t => Date.parse(t.timestamp) >= monthStart);
         const fee = (t: { id: string; to: string }) => t.to === 'COMMONS_POOL' && t.id.startsWith('demurrage_');
         return {
-            trades: lines.filter(t => !fee(t)).length,
+            trades: (db.prepare(`SELECT COUNT(*) AS c FROM marketplace_transactions WHERE status = 'completed' AND completed_at >= ?
+                                 AND (buyer_pubkey = ? OR seller_pubkey = ?) AND buyer_pubkey != seller_pubkey`).get(new Date(monthStart).toISOString(), id.pk, id.pk) as { c: number }).c,
             in_c: lines.filter(t => !fee(t) && t.to === id.pk).reduce((n, t) => n + t.amount_c - (t.fee_c || 0), 0),
             out_c: lines.filter(t => !fee(t) && t.from === id.pk).reduce((n, t) => n + t.amount_c, 0),
             fees_c: lines.filter(fee).reduce((n, t) => n + t.amount_c, 0),
@@ -1039,9 +1041,10 @@ async function main(): Promise<void> {
         const entBalance = se.getBalance(w3.ent.publicKey).balance_c;
         assert(e?.id === w3.ent.publicKey && e.name === 'HomeSentinel Bakery' && e.keepers === 1 && e.balance_c === entBalance && entBalance === hc(5),
             `enterprise: the bakery, one keeper, its balance as the ledger holds it (${JSON.stringify(e)}, ledger ${entBalance})`);
-        assert(JSON.stringify(e?.month) === JSON.stringify({ trades: 1, in_c: hc(3), out_c: 0 })
+        // A payment is no trade: the month's trades are its finished deals, and the bakery finished none (W6, 23 Dec 2026 sweep).
+        assert(JSON.stringify(e?.month) === JSON.stringify({ trades: 0, in_c: hc(3), out_c: 0 })
             && e?.latest?.amount_c === hc(3) && e.latest.who === 'HomeBob' && e.latest.kind === 'member' && Number.isFinite(Date.parse(e.latest.at)),
-            `enterprise: this month one line, 3 in (last month's 2 left out), the latest +3 from Bob (${JSON.stringify(e?.month)} ${JSON.stringify(e?.latest)})`);
+            `enterprise: this month no finished deal, 3 in (last month's 2 left out), the latest +3 from Bob (${JSON.stringify(e?.month)} ${JSON.stringify(e?.latest)})`);
 
         // Decide: the open Decisions as rows, soonest first, "You voted" hers (she voted on the compost bay in section 4), and the poll.
         assert(JSON.stringify(c.decide?.items?.map((d: any) => [d.id, d.title, d.voted])) === JSON.stringify([['dec-home-1', 'HomeSentinel compost bay', true], ['dec-home-2', 'HomeSentinel bus shelter', false]])
@@ -1075,9 +1078,9 @@ async function main(): Promise<void> {
             `beans: her own month as her ledger holds it (${JSON.stringify(c.beans?.month)}, ledger ${JSON.stringify(aliceMonth)})`);
         const miaBeans = (await get('/api/home?cards=beans', w3.mia)).body?.cards?.beans;
         const miaOwn = ownMonthOf(w3.mia);
-        assert(miaOwn.trades === 2 && miaOwn.in_c === hc(4.25) && miaOwn.out_c === hc(1.75) && JSON.stringify(miaBeans?.month) === JSON.stringify({ ...miaOwn, more: false })
+        assert(miaOwn.trades === 0 && miaOwn.in_c === hc(4.25) && miaOwn.out_c === hc(1.75) && JSON.stringify(miaBeans?.month) === JSON.stringify({ ...miaOwn, more: false })
             && miaBeans?.balance_c === se.getBalance(w3.mia.pk).balance_c,
-            `beans: Mia's month, 2 trades, 4.25 in, 1.75 out, last month's 0.65 left out (${JSON.stringify(miaBeans)})`);
+            `beans: Mia's month, no trades (two payments, no deal), 4.25 in, 1.75 out, last month's 0.65 left out (${JSON.stringify(miaBeans)})`);
 
         // A payment that carries the 1.5% fee (review of #2416): "in" on both cards is what the payee was credited, net of
         // the fee, as the latest line and the balance say it, never the amount paid. `pay` takes no fee, so these don't use it.
@@ -1092,11 +1095,11 @@ async function main(): Promise<void> {
         assert(feePaid.every(Boolean) && entRose === hc(9.85) && miaRose === hc(9.85),
             `setup: Bob pays the bakery and Ned pays Mia 10 Beans each, the fee taken (${feePaid.join(',')}; credited ${entRose} and ${miaRose})`);
         const fe = (await get('/api/home?cards=enterprise', alice)).body?.cards?.enterprise;
-        assert(fe?.month?.trades === e.month.trades + 1 && fe.month.in_c === e.month.in_c + entRose && fe.month.out_c === e.month.out_c
+        assert(fe?.month?.trades === e.month.trades && fe.month.in_c === e.month.in_c + entRose && fe.month.out_c === e.month.out_c
             && fe.latest?.amount_c === entRose && fe.balance_c === se.getBalance(w3.ent.publicKey).balance_c,
             `enterprise: the payment with a fee adds what the bakery was credited, ${entRose} hundredths, to this month's in, as its latest line and balance say (${JSON.stringify(fe?.month)} ${JSON.stringify(fe?.latest)}, balance ${fe?.balance_c})`);
         const miaFee = (await get('/api/home?cards=beans', w3.mia)).body?.cards?.beans?.month;
-        assert(miaFee?.trades === miaOwn.trades + 1 && miaFee.in_c === miaOwn.in_c + miaRose && miaFee.out_c === miaOwn.out_c && miaFee.fees_c === miaOwn.fees_c,
+        assert(miaFee?.trades === miaOwn.trades && miaFee.in_c === miaOwn.in_c + miaRose && miaFee.out_c === miaOwn.out_c && miaFee.fees_c === miaOwn.fees_c,
             `beans: Mia's month adds what she was credited, ${miaRose} hundredths, not the 10 Ned paid (${JSON.stringify(miaFee)})`);
 
         // Community: the figures. Listings to anyone answered; the rest to a member who reads as one.
@@ -1325,8 +1328,9 @@ async function main(): Promise<void> {
             const controlMany = await control();
             console.log(`  the Beans card (the payer's own month): median ${bobFew.toFixed(1)} ms with ${bobFewLines} lines in his history, ${bobMany.toFixed(1)} ms with ${bobManyLines};`
                 + ` the control (cards=community, no ledger read): ${controlFew.toFixed(1)} ms before the writes, ${controlMany.toFixed(1)} ms after`);
-            // 1002: this month's two lines from 5d (Bob's 3, and his 10 with the fee), then the thousand.
-            assert(paid === 1000 && book?.month?.trades === 1002, `setup: a thousand more lines on the bakery's book this month (${paid}, month ${JSON.stringify(book?.month)})`);
+            // A thousand more lines, and no trade among them: payments, no deal finished (W6, 23 Dec 2026 sweep).
+            assert(paid === 1000 && manyLines === fewLines + 1000 && book?.month?.trades === 0,
+                `setup: a thousand more lines on the bakery's book this month, none of them a trade (${paid}, ${fewLines} → ${manyLines} lines, month ${JSON.stringify(book?.month)})`);
         }
 
         // Against today's landing (§5.4): the Market's first page and the header's "needs you" reads, which the phone

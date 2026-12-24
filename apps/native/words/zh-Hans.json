@@ -795,7 +795,7 @@
   "/ Dy\u0004price per day": "/天",
   "/ Wk\u0004price per week": "/周",
   "/ Mo\u0004price per month": "/月",
-  "({average}) • {n} Reviews|({average}) • {n} Reviews": {
+  "({average}) • {n} Review|({average}) • {n} Reviews": {
     "other": "({average}) • {n} 条评价"
   },
   "Post not found. It may have been expired by the Network.": "未找到帖子。可能已被网络清除或已过期。",
@@ -910,10 +910,10 @@
   "⏳ Pending Confirmation": "⏳ 等待确认",
   "🤝 Accept Offer": "🤝 接受提供",
   "✋ Fulfillment Requests ({n})": "✋ 申请帮助人数（{n}）",
-  "★ {average} ({n} reviews)|★ {average} ({n} reviews)": {
+  "★ {average} ({n} review)|★ {average} ({n} reviews)": {
     "other": "★ {average}（{n} 条评价）"
   },
-  "{n} hours estimated|{n} hours estimated": {
+  "{n} hour estimated|{n} hours estimated": {
     "other": "预计 {n} 小时"
   },
   "Offered to fulfill": "已申请满足",
@@ -980,7 +980,7 @@
   "Recent Activity": "近期动态",
   "Member": "成员",
   "{actor} joined the community": "{actor} 加入了社区",
-  "{actor} traded with {target} for {n} Beans|{actor} traded with {target} for {n} Beans": {
+  "{actor} traded with {target} for {n} Bean|{actor} traded with {target} for {n} Beans": {
     "other": "{actor} 与 {target} 交易了 {n} 颗豆子"
   },
   "{actor} traded with {target}": "{actor} 与 {target} 进行了交易",
@@ -1079,7 +1079,7 @@
     "other": "📊 共计投出 {n} 票"
   },
   "Hide voters list": "隐藏投票人名单",
-  "View voters list, {n} votes|View voters list, {n} votes": {
+  "View voters list, {n} vote|View voters list, {n} votes": {
     "other": "查看投票人名单（{n} 票）"
   },
   "Hide voters ▲": "收起投票人 ▲",
@@ -1115,9 +1115,6 @@
   "Edit Your Review": "修改你的评价",
   "Deal Complete!": "交易完成！",
   "How was your experience with {name}?": "你与 {name} 的交易体验如何？",
-  "Rate {n} stars|Rate {n} stars": {
-    "other": "评为 {n} 星"
-  },
   "Review comment": "评价内容",
   "Write a short review (optional)...": "写下简短评价（可选）...",
   "Skip for now": "暂时跳过",
@@ -1265,7 +1262,7 @@
   "Remove {name} from your friends?": "将 {name} 从你的好友列表中移除？",
   "Search callsign or public key": "搜索昵称或公钥",
   "🔍 Search callsign or public key...": "🔍 搜索昵称或公钥...",
-  "{n} members on this node. Tap {add} to follow as a friend.|{n} members on this node. Tap {add} to follow as a friend.": {
+  "{n} member on this node. Tap {add} to follow as a friend.|{n} members on this node. Tap {add} to follow as a friend.": {
     "other": "该节点共有 {n} 位成员。点击 {add} 关注并添加为好友。"
   },
   "+ Add": "+ 添加",
@@ -1328,7 +1325,7 @@
   "Send Photo": "发送照片",
   "Permission needed": "需要权限",
   "Camera access is required.": "需要相机访问权限。",
-  "Release {n} Beans to the provider? This action cannot be undone.|Release {n} Beans to the provider? This action cannot be undone.": {
+  "Release {n} Bean to the provider? This action cannot be undone.|Release {n} Beans to the provider? This action cannot be undone.": {
     "other": "向服务方释放 {n} 个豆子？此操作无法撤销。"
   },
   "Release": "释放",
@@ -1337,7 +1334,7 @@
   "Could not release the Beans.": "无法释放豆子。",
   "Keep": "保留",
   "Deal": "交易",
-  "Release {n} Beans to the provider? This action is final.|Release {n} Beans to the provider? This action is final.": {
+  "Release {n} Bean to the provider? This action is final.|Release {n} Beans to the provider? This action is final.": {
     "other": "向服务方释放 {n} 个豆子？此操作为最终决定。"
   },
   "Cancel Deal": "取消交易",
@@ -1362,11 +1359,8 @@
   "Leave a review for {title}": "为“{title}”留下评价",
   "Leave a review for deal": "为交易留下评价",
   "⭐ Review": "⭐ 评价",
-  "{n} Beans / hr|{n} Beans / hr": {
+  "{n} Bean / hr|{n} Beans / hr": {
     "other": "{n} 个豆子 / 小时"
-  },
-  "{n} Beans|{n} Beans": {
-    "other": "{n} 个豆子"
   },
   "⚠️ Action needed: release the Beans": "⚠️ 需要操作：释放豆子",
   "Only release the Beans once the provider has done what you agreed. This can't be undone.": "请在服务方完成你们约定的事情之后，再释放豆子。此操作无法撤销。",
@@ -1461,10 +1455,10 @@
   "{n} invitation sent. You'll see people here as they join.|{n} invitations sent. You'll see people here as they join.": {
     "other": "已发送 {n} 份邀请。其他人加入后会显示在这里。"
   },
-  "Securing the chat for {n} people|Securing the chat for {n} people": {
+  "Securing the chat for {n} person|Securing the chat for {n} people": {
     "other": "正在为 {n} 人保护聊天安全"
   },
-  "Securing the chat for {n} people… {done} of {n}|Securing the chat for {n} people… {done} of {n}": {
+  "Securing the chat for {n} person… {done} of {n}|Securing the chat for {n} people… {done} of {n}": {
     "other": "正在为 {n} 人保护聊天安全… {done}/{n}"
   },
   "Message {name}…": "发消息给 {name}…",
@@ -1496,7 +1490,7 @@
   "Couldn't reach your community. Check your connection and try again.": "无法连接到你的社区。请检查网络连接后重试。",
   "Asked today": "今天申请",
   "Asked yesterday": "昨天申请",
-  "Asked {n} days ago|Asked {n} days ago": {
+  "Asked {n} day ago|Asked {n} days ago": {
     "other": "{n} 天前申请"
   },
   "from {node}": "来自 {node}",
@@ -1604,13 +1598,13 @@
   "This phone knew this name on another key, and the new key hasn't confirmed it was theirs.": "这部手机曾在另一个密钥上记录过此用户名，而新密钥尚未确认归其所有。",
   "From your community's admins: {text}": "来自你的社区管理员：{text}",
   "Notice: {text}": "通知：{text}",
-  "{n} Beans held in trust.|{n} Beans held in trust.": {
+  "{n} Bean held in trust.|{n} Beans held in trust.": {
     "other": "{n} 个豆子已托管。"
   },
-  "Payment of {n} Beans released to you.|Payment of {n} Beans released to you.": {
+  "Payment of {n} Bean released to you.|Payment of {n} Beans released to you.": {
     "other": "{n} 个豆子的款项已发放给你。"
   },
-  "Payment of {n} Beans released to the provider.|Payment of {n} Beans released to the provider.": {
+  "Payment of {n} Bean released to the provider.|Payment of {n} Beans released to the provider.": {
     "other": "{n} 个豆子的款项已发放给提供方。"
   },
   "🔒 {n} message from before you changed phones. Unlock →|🔒 {n} messages from before you changed phones. Unlock →": {
@@ -2195,7 +2189,7 @@
   "2 hours before": "2 小时前",
   "1 hour before": "1 小时前",
   "30 minutes before": "30 分钟前",
-  "{n} minutes before|{n} minutes before": {
+  "{n} minute before|{n} minutes before": {
     "other": "{n} 分钟前"
   },
   "Same as phone": "跟随系统",
@@ -2373,7 +2367,7 @@
   "Share a post to Pulse →": "分享内容到脉搏 →",
   "Confirm authentication to link a sign-in to your account.": "请确认身份验证，以将登录凭据绑定到你的账户。",
   "Sign-in failed. Try again.": "登录失败。请重试。",
-  "Please choose a name of at least {n} characters.|Please choose a name of at least {n} characters.": {
+  "Please choose a name of at least {n} character.|Please choose a name of at least {n} characters.": {
     "other": "请选择至少包含 {n} 个字符的名称。"
   },
   "Your join could not be completed. Please sign in and try again.": "未能完成加入。请登录并重试。",
@@ -2516,7 +2510,7 @@
   "{n} vote|{n} votes": {
     "other": "{n} 票"
   },
-  "{n} credits|{n} credits": {
+  "{n} credit|{n} credits": {
     "other": "{n} 点数"
   },
   "HOW CREDITS ARE EARNED": "点数如何获得",
@@ -2562,9 +2556,6 @@
   "{n}h left|{n}h left": {
     "other": "剩余 {n} 小时"
   },
-  "{n} days left|{n} days left": {
-    "other": "剩余 {n} 天"
-  },
   "Touches: {what}": "涉及：{what}",
   "Not Logged In": "未登录",
   "You must be connected with an active account to vote.": "你必须使用有效账户连接后才能投票。",
@@ -2588,10 +2579,10 @@
   "ℹ️ You have an open decision. Wait for it to conclude before opening another.": "ℹ️ 你已有正在进行中的决策。请等待其结束后再发起新的决策。",
   "No open decisions right now": "目前没有进行中的决策",
   "Community decisions appear here when members propose binding actions.": "当成员发起具有约束力的行动时，社区决策将显示在这里。",
-  "Balances are private: only the members who can vote in this see {name}'s balance and any debt. The Commons pool holds {n} beans.|Balances are private: only the members who can vote in this see {name}'s balance and any debt. The Commons pool holds {n} beans.": {
+  "Balances are private: only the members who can vote in this see {name}'s balance and any debt. The Commons pool holds {n} bean.|Balances are private: only the members who can vote in this see {name}'s balance and any debt. The Commons pool holds {n} beans.": {
     "other": "余额是隐私的：只有在此项表决中有投票权的成员才能查看 {name} 的余额及欠款。公共资金池当前持有 {n} 颗豆子。"
   },
-  "{name}'s balance is −{n} beans. Removing them charges that {n} to the Commons pool, which currently holds {pool}.|{name}'s balance is −{n} beans. Removing them charges that {n} to the Commons pool, which currently holds {pool}.": {
+  "{name}'s balance is −{n} bean. Removing them charges that {n} to the Commons pool, which currently holds {pool}.|{name}'s balance is −{n} beans. Removing them charges that {n} to the Commons pool, which currently holds {pool}.": {
     "other": "{name} 的余额为 −{n} 颗豆子。将其移除会从公共资金池（当前持有 {pool}）中扣除该 {n} 颗豆子。"
   },
   "{name} has no debt. Removing them charges nothing to the Commons pool, which currently holds {pool}.": "{name} 没有债务。将其移除不会向公共资金池（当前持有 {pool}）扣除任何费用。",
@@ -2607,7 +2598,7 @@
   "Tally: Yes {yes} ({pct}%) · No {no}": "计票：赞成 {yes}（{pct}%）· 反对 {no}",
   "Needs {pct}%": "需要 {pct}%",
   "Support progress": "支持率进度",
-  "Votes: {count} (Cost: {n} credits)|Votes: {count} (Cost: {n} credits)": {
+  "Votes: {count} (Cost: {n} credit)|Votes: {count} (Cost: {n} credits)": {
     "other": "票数：{count}（花费：{n} 点数）"
   },
   "Decrease votes": "减少票数",
@@ -2668,13 +2659,13 @@
   "Option {n}": "选项 {n}",
   "Remove Option {n}": "移除选项 {n}",
   "DURATION": "持续时间",
-  "{n} Days duration, selected|{n} Days duration, selected": {
+  "{n} Day duration, selected|{n} Days duration, selected": {
     "other": "{n} 天期限，已选"
   },
-  "{n} Days duration|{n} Days duration": {
+  "{n} Day duration|{n} Days duration": {
     "other": "{n} 天期限"
   },
-  "{n} Days|{n} Days": {
+  "{n} Day|{n} Days": {
     "other": "{n} 天"
   },
   "Open vote: members see who chose what": "公开投票：成员可以看到谁投了什么",
@@ -3144,7 +3135,7 @@
   "Your credit line is frozen": "你的信用额度已被冻结",
   "Your community's admins have frozen your credit line, so for now you can't spend into debit. You can still sell and receive Beans, and spend what you hold above zero. To ask why, or to have it opened again, ask one of the admins.": "社区管理员已冻结你的信用额度，因此你目前无法进行透支消费。你仍然可以出售商品、接收豆子并使用零以上的持有额度。如需了解原因或申请重新开放，请联系管理员。",
   "Your community's admins have frozen the part of your credit line that comes from being a confirmed member; the rest works as before. To ask why, ask one of the admins.": "社区管理员已冻结你作为确认成员所获得的那部分信用额度；其余部分照常运作。如需询问原因，请联系管理员。",
-  "You are {n} Beans in debit. Selling or receiving Beans brings you back up, and once you are above zero you can spend what you hold.|You are {n} Beans in debit. Selling or receiving Beans brings you back up, and once you are above zero you can spend what you hold.": {
+  "You are {n} Bean in debit. Selling or receiving Beans brings you back up, and once you are above zero you can spend what you hold.|You are {n} Beans in debit. Selling or receiving Beans brings you back up, and once you are above zero you can spend what you hold.": {
     "other": "你已透支 {n} 个豆子。出售商品或接收豆子可以恢复额度，一旦余额重回零以上，你就可以使用所持有的豆子。"
   },
   "Total\u0004price unit": "总额",
@@ -3226,10 +3217,10 @@
   "Invalid Backing": "支持额度无效",
   "Please enter 0 or a positive number of standing beans.": "请输入 0 或正数的信誉豆子。",
   "Exceeds Available Standing": "超出可用信誉额度",
-  "You have {n} Beans of standing available to back this project.|You have {n} Beans of standing available to back this project.": {
+  "You have {n} Bean of standing available to back this project.|You have {n} Beans of standing available to back this project.": {
     "other": "你有 {n} 豆子的信誉额度可用于支持该项目。"
   },
-  "You have {n} Beans of standing available to back this enterprise.|You have {n} Beans of standing available to back this enterprise.": {
+  "You have {n} Bean of standing available to back this enterprise.|You have {n} Beans of standing available to back this enterprise.": {
     "other": "你有 {n} 豆子的信誉额度可用于支持该企业。"
   },
   "Request Submitted 🌱": "申请已提交 🌱",
@@ -3257,7 +3248,7 @@
   "Leader role has been transferred.": "负责人职责已完成移交。",
   "Lead keeper role has been transferred.": "主管理者职责已完成移交。",
   "Succession Proposed 🌱": "已提议继任 🌱",
-  "Proposal submitted ({count} of {n} votes recorded).|Proposal submitted ({count} of {n} votes recorded).": {
+  "Proposal submitted ({count} of {n} vote recorded).|Proposal submitted ({count} of {n} votes recorded).": {
     "other": "提议已提交（已记录 {n} 票中的 {count} 票）。"
   },
   "Proposal Failed": "提议失败",
@@ -3422,7 +3413,7 @@
   "Net change": "净变化",
   "Loading ledger records…": "正在加载账本记录…",
   "No transactions recorded for this period.": "此期间无交易记录。",
-  "{flow}, {amount}, {what}, with {with}, {when}. Running balance {n} beans.|{flow}, {amount}, {what}, with {with}, {when}. Running balance {n} beans.": {
+  "{flow}, {amount}, {what}, with {with}, {when}. Running balance {n} bean.|{flow}, {amount}, {what}, with {with}, {when}. Running balance {n} beans.": {
     "other": "{flow}，{amount}，{what}，交易方 {with}，时间 {when}。当前结余 {n} 豆子。"
   },
   "{flow} · with {name}": "{flow} · 交易方 {name}",
@@ -3532,7 +3523,7 @@
   "Nobody on the roll can be chosen for this.": "名册中没有人可以被选为此角色。",
   "How many Beans?": "多少豆子？",
   "Amount in Beans": "豆子数额",
-  "It holds {n} Beans now.|It holds {n} Beans now.": {
+  "It holds {n} Bean now.|It holds {n} Beans now.": {
     "other": "当前持有 {n} 豆子。"
   },
   "Pay Ali for the stall repairs": "向 Ali 支付摊位维修费",
@@ -3666,10 +3657,10 @@
   "This enterprise is winding down. Listings are inactive and cannot be bought. Any keeper can stop this during the 7-day grace period.": "该企业正在逐步结束。刊登已停用且无法购买。任何管理者均可在 7 天宽限期内终止此操作。",
   "The 7-day grace period has elapsed. Ready to be finalised.": "7 天宽限期已过。准备进行最终清算。",
   "Paused for the season": "因季节暂停",
-  "Paused for the season. Credit held at {n} beans until {date}.|Paused for the season. Credit held at {n} beans until {date}.": {
+  "Paused for the season. Credit held at {n} bean until {date}.|Paused for the season. Credit held at {n} beans until {date}.": {
     "other": "因季节暂停。信用额度保持在 {n} 豆子直至 {date}。"
   },
-  "Paused for the season. Credit held at {n} beans.|Paused for the season. Credit held at {n} beans.": {
+  "Paused for the season. Credit held at {n} bean.|Paused for the season. Credit held at {n} beans.": {
     "other": "因季节暂停。信用额度保持在 {n} 豆子。"
   },
   "Listings are paused and cannot be bought right now.": "刊登目前处于暂停状态，暂时无法购买。",
@@ -3683,10 +3674,10 @@
   "Cannot wind up an enterprise in deficit ({amount} 🫘). Debt must be resolved or written off first.": "无法清算处于赤字状态的企业（{amount} 🫘）。必须先解决或注销债务。",
   "Cancelling wind-up restores {name} to active status immediately. Collaborators remain appointed and listings can resume.": "取消清算将立即恢复 {name} 为活跃状态。协作者继续留任，刊登可恢复进行。",
   "Cancelling wind-up restores {name} to active status immediately. Keepers remain appointed and listings can resume.": "取消清算将立即恢复 {name} 为活跃状态。管理者继续留任，刊登可恢复进行。",
-  "The 7-day grace period has elapsed. Finalising sweeps {n} beans to the Commons, releases all collaborators, and closes {name} for good.|The 7-day grace period has elapsed. Finalising sweeps {n} beans to the Commons, releases all collaborators, and closes {name} for good.": {
+  "The 7-day grace period has elapsed. Finalising sweeps {n} bean to the Commons, releases all collaborators, and closes {name} for good.|The 7-day grace period has elapsed. Finalising sweeps {n} beans to the Commons, releases all collaborators, and closes {name} for good.": {
     "other": "7 天宽限期已过。最终清算将划转 {n} 豆子至公共资金池，解除所有协作者职务，并永久关闭 {name}。"
   },
-  "The 7-day grace period has elapsed. Finalising sweeps {n} beans to the Commons, releases all keepers, and closes {name} for good.|The 7-day grace period has elapsed. Finalising sweeps {n} beans to the Commons, releases all keepers, and closes {name} for good.": {
+  "The 7-day grace period has elapsed. Finalising sweeps {n} bean to the Commons, releases all keepers, and closes {name} for good.|The 7-day grace period has elapsed. Finalising sweeps {n} beans to the Commons, releases all keepers, and closes {name} for good.": {
     "other": "7 天宽限期已过。最终清算将划转 {n} 豆子至公共资金池，解除所有管理者职务，并永久关闭 {name}。"
   },
   "Project closed permanently.": "项目已永久关闭。",
@@ -3757,10 +3748,10 @@
   "A member": "一位成员",
   "Removing {name} as a collaborator": "正在移除协作者 {name}",
   "Removing {name} as a keeper": "正在移除管理者 {name}",
-  "Adding {name} as a collaborator, backing {n} beans|Adding {name} as a collaborator, backing {n} beans": {
+  "Adding {name} as a collaborator, backing {n} bean|Adding {name} as a collaborator, backing {n} beans": {
     "other": "正在添加 {name} 为协作者，支持额度为 {n} 豆子"
   },
-  "Adding {name} as a keeper, backing {n} beans|Adding {name} as a keeper, backing {n} beans": {
+  "Adding {name} as a keeper, backing {n} bean|Adding {name} as a keeper, backing {n} beans": {
     "other": "正在添加 {name} 为管理者，支持额度为 {n} 豆子"
   },
   "Adding {name} as a collaborator": "正在添加 {name} 为协作者",
@@ -3785,10 +3776,10 @@
   "The lead keeper approved you. You become a keeper when the other keepers' 3-day objection window ends ({time}).": "主管理者已批准你的加入。在其他管理者的 3 天异议窗口期结束（{time}）后，你将正式成为管理者。",
   "Their standing covers this pledge.": "他们的信誉额度足以支持此承诺。",
   "Their standing doesn't cover this pledge right now, so it can't be approved yet.": "他们的信誉额度目前不足以支持此承诺，因此暂无法批准。",
-  "{yes} yes, {no} no. Needs {need} yes of {n} collaborators.|{yes} yes, {no} no. Needs {need} yes of {n} collaborators.": {
+  "{yes} yes, {no} no. Needs {need} yes of {n} collaborator.|{yes} yes, {no} no. Needs {need} yes of {n} collaborators.": {
     "other": "{yes} 票赞成，{no} 票反对。需 {n} 位协作者中的 {need} 票赞成。"
   },
-  "{yes} yes, {no} no. Needs {need} yes of {n} keepers.|{yes} yes, {no} no. Needs {need} yes of {n} keepers.": {
+  "{yes} yes, {no} no. Needs {need} yes of {n} keeper.|{yes} yes, {no} no. Needs {need} yes of {n} keepers.": {
     "other": "{yes} 票赞成，{no} 票反对。需 {n} 位管理者中的 {need} 票赞成。"
   },
   "Open for 14 days: {time}.": "开放 14 天：{time}。",
@@ -3803,10 +3794,10 @@
   "The candidate is no longer an active keeper.": "候选人不再是活跃管理者。",
   "NEW LEADER CHOSEN AUTOMATICALLY": "已自动推选新负责人",
   "NEW LEAD CHOSEN AUTOMATICALLY": "已自动推选新主管理者",
-  "LEADER INACTIVE ({n} DAYS)|LEADER INACTIVE ({n} DAYS)": {
+  "LEADER INACTIVE ({n} DAY)|LEADER INACTIVE ({n} DAYS)": {
     "other": "负责人不活跃（{n} 天）"
   },
-  "LEAD KEEPER INACTIVE ({n} DAYS)|LEAD KEEPER INACTIVE ({n} DAYS)": {
+  "LEAD KEEPER INACTIVE ({n} DAY)|LEAD KEEPER INACTIVE ({n} DAYS)": {
     "other": "主管理者不活跃（{n} 天）"
   },
   "{name} became leader automatically as the longest-serving collaborator. The other collaborators can choose someone else now. More than half of the other collaborators saying yes moves the leader role. Each proposal is open for 14 days.": "{name} 作为资历最深的协作者已自动接任负责人。其他协作者现在可以推选其他人选。若其他协作者中有超过半数赞成，则移交负责人职责。每项提议开放 14 天。",
@@ -3846,7 +3837,7 @@
   "This community already has an owner": "此社区已有所有者",
   "Only a server with no owner yet can be claimed. Ask its owner to make you one.": "只有尚无所有者的服务器才能被认领。请让其所有者将你设为所有者。",
   "This server has no claim code. Restart it to make one.": "此服务器没有认领码。请重启服务器以生成一个。",
-  "The server is busy. Try again in {n} seconds.|The server is busy. Try again in {n} seconds.": {
+  "The server is busy. Try again in {n} second.|The server is busy. Try again in {n} seconds.": {
     "other": "服务器繁忙。请在 {n} 秒后重试。"
   },
   "The server is busy. Try again in a moment.": "服务器繁忙。请稍后重试。",
@@ -4358,7 +4349,7 @@
   "From {address}": "来自 {address}",
   "On the computer, type {code}": "在电脑上输入 {code}",
   "Done ({time})": "完成（{time}）",
-  "Too many tries from this network. Wait {n} seconds and try again.|Too many tries from this network. Wait {n} seconds and try again.": {
+  "Too many tries from this network. Wait {n} second and try again.|Too many tries from this network. Wait {n} seconds and try again.": {
     "other": "来自该网络的尝试次数过多。请等待 {n} 秒后重试。"
   },
   "You are still a member of {names}.": "你仍是 {names} 的成员。",
@@ -4867,8 +4858,6 @@
   "You haven't reviewed anyone yet.": "你尚未评价过任何人。",
   "Partner\u0004a member with no name": "对方",
   "Edit Review": "编辑评价",
-  "Trades": "交易",
-  "Partners": "伙伴",
   "{name} hasn't taken the working style quiz yet. Send a friendly nudge in chat to get tips for working together.": "{name} 尚未参加工作风格测试。在聊天中友好地提醒一下，以获取共同协作的建议。",
   "This member hasn't taken the working style quiz yet. Send a friendly nudge in chat to get tips for working together.": "该成员尚未参加工作风格测试。在聊天中友好地提醒一下，以获取共同协作的建议。",
   "Nudge {name} to take the working style quiz": "提醒 {name} 参加工作风格测试",
@@ -4953,7 +4942,7 @@
   "Please keep your message to {n} character.|Please keep your message to {n} characters.": {
     "other": "请将你的留言控制在 {n} 个字符以内。"
   },
-  "{amount} Beans|{amount} Beans": {
+  "{amount} Bean|{amount} Beans": {
     "other": "{amount} 颗豆子"
   },
   "Pay {amount} to the Commons? This won’t come off your debt: it has no pay-back code. To pay your debt, pay with your code (Pay the Commons fills it in), or ask an admin to count this payment toward it afterwards. Until an admin counts it, your debt is still being worked off: the next time you receive Beans, what is left on it is taken from what you hold above 0. This can’t be undone.": "向公共资金池支付 {amount}？这笔款项不会从你的债务中扣除：因为它没有偿还代码。要偿还债务，请使用你的代码支付（“向公共资金池付款”会自动填入代码），或者在此后请管理员将该笔付款计入债务。在管理员计入之前，你的债务仍在按原方式偿还：下次你收到豆子时，债务剩余部分将从你持有超过 0 的部分中扣除。此操作无法撤销。",
@@ -5047,7 +5036,7 @@
   "Offer →": "提供 →",
   "Report price estimate for {name}": "举报 {name} 的估价",
   "💡 Community Pricing Guide": "💡 社区定价指南",
-  "{n} items & services benchmarked|{n} items & services benchmarked": {
+  "{n} item or service benchmarked|{n} items & services benchmarked": {
     "other": "已对 {n} 种物品与服务制定基准价"
   },
   "Close pricing guide": "关闭定价指南",
@@ -5084,7 +5073,7 @@
   "Show {place} on a map": "在地图上显示 {place}",
   "Show on map": "在地图上显示",
   "NOTE FOR PEOPLE WHO ARE GOING": "给参加者的备忘说明",
-  "Who's going, {n} replies|Who's going, {n} replies": {
+  "Who's going, {n} reply|Who's going, {n} replies": {
     "other": "谁将参加，{n} 条回复"
   },
   "Who's going ({n})": "参加成员 ({n})",
@@ -5100,7 +5089,7 @@
   "2 hours": "2 小时",
   "1 hour": "1 小时",
   "30 minutes": "30 分钟",
-  "{n} minutes|{n} minutes": {
+  "{n} minute|{n} minutes": {
     "other": "{n} 分钟"
   },
   "Off\u0004reminder": "关闭",
@@ -5338,10 +5327,10 @@
   },
   "{name}, already invited": "{name}，已邀请",
   "A way back in if you lose this phone. It's linked to this same account.": "丢失此手机时的一条找回途径。它与此同一账户关联。",
-  "Adding {name} as a collaborator, with {n} beans of named backing|Adding {name} as a collaborator, with {n} beans of named backing": {
+  "Adding {name} as a collaborator, with {n} bean of named backing|Adding {name} as a collaborator, with {n} beans of named backing": {
     "other": "正在添加 {name} 为协作者，记名支持额度为 {n} 豆子"
   },
-  "Adding {name} as a keeper, with {n} beans of named backing|Adding {name} as a keeper, with {n} beans of named backing": {
+  "Adding {name} as a keeper, with {n} bean of named backing|Adding {name} as a keeper, with {n} beans of named backing": {
     "other": "正在添加 {name} 为管理者，记名支持额度为 {n} 豆子"
   },
   "Also add a sign-in": "同时添加登录方式",
@@ -5614,7 +5603,7 @@
   "\"{title}\" stayed behind: {reason}": "\"{title}\" 留在了原处：{reason}",
   "{name} takes a Need once you have listed an Offer there. List one, and you will be asked again.": "{name} 在你发布一个提供之后才接受需求。发布一个，我们会再次询问你。",
   "Poll": "投票",
-  "Only confirmed members, past {pct}% of their floor or in debit with no sale for {n} days. Their trades are never shown.|Only confirmed members, past {pct}% of their floor or in debit with no sale for {n} days. Their trades are never shown.": {
+  "Only confirmed members, past {pct}% of their floor or in debit with no sale for {n} day. Their trades are never shown.|Only confirmed members, past {pct}% of their floor or in debit with no sale for {n} days. Their trades are never shown.": {
     "other": "仅包含已确认成员：所欠超过其底线的 {pct}%，或处于负债且 {n} 天没有销售。其交易绝不会被显示。"
   },
   "Stop taking questions": "停止接受提问",
@@ -6607,16 +6596,16 @@
   "The credit line held for the pause ends in {n} day|The credit line held for the pause ends in {n} days": {
     "other": "为暂停而保留的信用额度将在 {n} 天后到期"
   },
-  "Pausing for the season holds your credit line at {n} beans until {date} and pauses active listings so members cannot buy. Any collaborator can resume at any time.|Pausing for the season holds your credit line at {n} beans until {date} and pauses active listings so members cannot buy. Any collaborator can resume at any time.": {
+  "Pausing for the season holds your credit line at {n} bean until {date} and pauses active listings so members cannot buy. Any collaborator can resume at any time.|Pausing for the season holds your credit line at {n} beans until {date} and pauses active listings so members cannot buy. Any collaborator can resume at any time.": {
     "other": "因季节暂停会将你的信用额度保持在 {n} 豆子直至 {date}，并暂停有效刊登使成员无法购买。任何协作者均可随时恢复。"
   },
-  "Pausing for the season holds your credit line at {n} beans for up to 90 days and pauses active listings so members cannot buy. Any collaborator can resume at any time.|Pausing for the season holds your credit line at {n} beans for up to 90 days and pauses active listings so members cannot buy. Any collaborator can resume at any time.": {
+  "Pausing for the season holds your credit line at {n} bean for up to 90 days and pauses active listings so members cannot buy. Any collaborator can resume at any time.|Pausing for the season holds your credit line at {n} beans for up to 90 days and pauses active listings so members cannot buy. Any collaborator can resume at any time.": {
     "other": "因季节暂停会将你的信用额度保持在 {n} 豆子最多 90 天，并暂停有效刊登使成员无法购买。任何协作者均可随时恢复。"
   },
-  "Pausing for the season holds your credit line at {n} beans until {date} and pauses active listings so members cannot buy. Any keeper can resume at any time.|Pausing for the season holds your credit line at {n} beans until {date} and pauses active listings so members cannot buy. Any keeper can resume at any time.": {
+  "Pausing for the season holds your credit line at {n} bean until {date} and pauses active listings so members cannot buy. Any keeper can resume at any time.|Pausing for the season holds your credit line at {n} beans until {date} and pauses active listings so members cannot buy. Any keeper can resume at any time.": {
     "other": "因季节暂停会将你的信用额度保持在 {n} 豆子直至 {date}，并暂停有效刊登使成员无法购买。任何管理者均可随时恢复。"
   },
-  "Pausing for the season holds your credit line at {n} beans for up to 90 days and pauses active listings so members cannot buy. Any keeper can resume at any time.|Pausing for the season holds your credit line at {n} beans for up to 90 days and pauses active listings so members cannot buy. Any keeper can resume at any time.": {
+  "Pausing for the season holds your credit line at {n} bean for up to 90 days and pauses active listings so members cannot buy. Any keeper can resume at any time.|Pausing for the season holds your credit line at {n} beans for up to 90 days and pauses active listings so members cannot buy. Any keeper can resume at any time.": {
     "other": "因季节暂停会将你的信用额度保持在 {n} 豆子最多 90 天，并暂停有效刊登使成员无法购买。任何管理者均可随时恢复。"
   },
   "Resuming reactivates all listings and restores the credit line to normal daily calculation.": "恢复运营将重新激活所有刊登，并将信用额度恢复为常规每日计算。",
@@ -6906,6 +6895,15 @@
   "Photo failed to load": "照片加载失败",
   "Next ({n} of {count})": "下一张 ({n}/{count})",
   "Posting here needs a photo you choose.": "在这里发布需要一张你自己选的照片。",
+  "Friend|Friends": {
+    "other": "好友"
+  },
+  "Trade|Trades": {
+    "other": "交易"
+  },
+  "Partner|Partners": {
+    "other": "伙伴"
+  },
   "Delete this post": "删除此帖子",
   "Delete this post?": "删除此帖子？",
   "\"{title}\" will be permanently removed from The Pulse.": "\"{title}\" 将从动态中永久移除。",

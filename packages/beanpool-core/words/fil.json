@@ -228,8 +228,6 @@
     "other": "Naglalaman ang Home ng {n} card. Alisin ang isa, pagkatapos ay i-save muli ang \"{words}\"."
   },
   "BeanPool is neighbours helping neighbours. You offer what you can do or spare, and ask for what you need.": "Ang BeanPool ay kapitbahay na tumutulong sa kapitbahay. Nag-aalok ka ng kaya mong gawin o ibahagi, at humihingi ng kailangan mo.",
-  "Tap + ADD POST to put up an Offer: bread, a lift, an hour of your time. Post an Offer before a Need, so everyone brings something.": "I-tap ang + ADD POST para mag-alok: tinapay, sakay, isang oras ng panahon mo. Mag-alok muna bago Humingi, para may dala ang bawat isa.",
-  "Tap + ADD POST to put up something free or for swap. A Need is something you're looking for.": "I-tap ang + ADD POST para maglagay ng libre o pampalit. Ang Kahilingan ay bagay na hinahanap mo.",
   "Beans count help given and received. Everyone starts at zero, and zero is a fine place to be: it means you've given as much as you've got.": "Binibilang ng munggo ang tulong na ibinigay at natanggap. Nagsisimula ang lahat sa zero, at ayos lang ang zero: ibig sabihin ay nagbigay ka kasing dami ng nakuha mo.",
   "A rough guide: 40 Beans is about an hour of someone's time. You and the other person agree the real price.": "Tantiyang gabay: ang 40 munggo ay humigit-kumulang isang oras ng trabaho. Kayo ng kabilang tao ang magkasundo sa totoong presyo.",
   "Your 12 words are the key to your account, and there is no password. Write them on paper and keep it safe: nobody can reset them for you.": "Ang iyong 12 salita ang susi sa iyong account, at walang password. Isulat sa papel at itagong mabuti: walang makakapag-reset nito para sa iyo.",
@@ -306,7 +304,7 @@
   "Save this search to Home": "I-save ang paghahanap na ito sa Home",
   "Save the search \"{q}\" to Home": "I-save ang paghahanap na \"{q}\" sa Home",
   "The 1 vote came from a new or 12-word account": "Ang 1 boto ay nagmula sa isang bago o 12-salitang account",
-  "All {n} votes came from new or 12-word accounts|All {n} votes came from new or 12-word accounts": {
+  "The {n} vote came from a new or 12-word account|All {n} votes came from new or 12-word accounts": {
     "one": "Lahat ng {n} boto ay nagmula sa mga bago o 12-salitang account",
     "other": "Lahat ng {n} boto ay nagmula sa mga bago o 12-salitang account"
   },
@@ -346,16 +344,16 @@
   "Problem": "Problema",
   "This goes to the BeanPool project team, not to your community. Don't include personal details.": "Mapupunta ito sa team ng proyekto ng BeanPool, hindi sa iyong komunidad. Huwag magsama ng mga personal na detalye.",
   "Thank you — your suggestion has reached the BeanPool project team.": "Salamat — nakarating na ang iyong mungkahi sa team ng proyekto ng BeanPool.",
-  "Please write at least {n} characters.|Please write at least {n} characters.": {
+  "Please write at least {n} character.|Please write at least {n} characters.": {
     "one": "Pakisulat ng hindi bababa sa {n} character.",
     "other": "Pakisulat ng hindi bababa sa {n} character."
   },
-  "Please keep it under {n} characters ({count} now).|Please keep it under {n} characters ({count} now).": {
+  "Please keep it under {n} character ({count} now).|Please keep it under {n} characters ({count} now).": {
     "one": "Pakipanatili itong mas mababa sa {n} character ({count} na ngayon).",
     "other": "Pakipanatili itong mas mababa sa {n} character ({count} na ngayon)."
   },
   "Couldn't reach the BeanPool project just now. Your text is still here — please try again later.": "Hindi maabot ang proyekto ng BeanPool ngayon lang. Narito pa rin ang iyong teksto — pakisubukan muli mamaya.",
-  "Please keep the community name under {n} characters.|Please keep the community name under {n} characters.": {
+  "Please keep the community name under {n} character.|Please keep the community name under {n} characters.": {
     "one": "Pakipanatiling mas mababa sa {n} character ang pangalan ng komunidad.",
     "other": "Pakipanatiling mas mababa sa {n} character ang pangalan ng komunidad."
   },
@@ -369,27 +367,27 @@
   "Member\u0004group role": "Miyembro",
   "Observer\u0004group role": "Tagamasid",
   "Make one of the observers a member first, then hand the lead to them.": "Gawing miyembro muna ang isa sa mga tagamasid, bago ipasa sa kanila ang pamumuno.",
-  "{name} receives {n} Beans. The 1.5% trade fee ({fee} Beans) goes to the Commons.|{name} receives {n} Beans. The 1.5% trade fee ({fee} Beans) goes to the Commons.": {
+  "{name} receives {n} Bean. The 1.5% trade fee ({fee} Beans) goes to the Commons.|{name} receives {n} Beans. The 1.5% trade fee ({fee} Beans) goes to the Commons.": {
     "one": "Tatanggap si {name} ng {n} munggo. Ang 1.5% na bayad sa palitan ({fee} munggo) ay mapupunta sa Komun.",
     "other": "Tatanggap si {name} ng {n} munggo. Ang 1.5% na bayad sa palitan ({fee} munggo) ay mapupunta sa Komun."
   },
   "Enter an amount in Beans, like 40 or 12.50.": "Maglagay ng halaga sa munggo, tulad ng 40 o 12.50.",
   "The amount must be more than 0 Beans.": "Dapat higit sa 0 munggo ang halaga.",
-  "The enterprise holds {n} Beans, so it can't pay more than that.|The enterprise holds {n} Beans, so it can't pay more than that.": {
+  "The enterprise holds {n} Bean, so it can't pay more than that.|The enterprise holds {n} Beans, so it can't pay more than that.": {
     "one": "May hawak na {n} munggo ang negosyo, kaya hindi ito makakapagbayad nang higit doon.",
     "other": "May hawak na {n} munggo ang negosyo, kaya hindi ito makakapagbayad nang higit doon."
   },
-  "Paying a keeper is a wage, and a wage comes only out of what the enterprise has earned above its costs (its earned surplus): {n} Beans now.|Paying a keeper is a wage, and a wage comes only out of what the enterprise has earned above its costs (its earned surplus): {n} Beans now.": {
+  "Paying a keeper is a wage, and a wage comes only out of what the enterprise has earned above its costs (its earned surplus): {n} Bean now.|Paying a keeper is a wage, and a wage comes only out of what the enterprise has earned above its costs (its earned surplus): {n} Beans now.": {
     "one": "Sahod ang pagbabayad sa tagapangalaga, at ang sahod ay kinukuha lamang mula sa kinita ng negosyo lampas sa mga gastusin nito (ang kinita nitong labis): {n} munggo ngayon.",
     "other": "Sahod ang pagbabayad sa tagapangalaga, at ang sahod ay kinukuha lamang mula sa kinita ng negosyo lampas sa mga gastusin nito (ang kinita nitong labis): {n} munggo ngayon."
   },
   "Paying a keeper is a wage: only out of what the project has earned.": "Sahod ang pagbabayad sa tagapangalaga: mula lamang sa kinita ng proyekto.",
   "Paying a keeper is a wage: only out of what the enterprise has earned.": "Sahod ang pagbabayad sa tagapangalaga: mula lamang sa kinita ng negosyo.",
-  "Paying a keeper is a wage: only out of what the project has earned above its costs, {n} Beans now.|Paying a keeper is a wage: only out of what the project has earned above its costs, {n} Beans now.": {
+  "Paying a keeper is a wage: only out of what the project has earned above its costs, {n} Bean now.|Paying a keeper is a wage: only out of what the project has earned above its costs, {n} Beans now.": {
     "one": "Sahod ang pagbabayad sa tagapangalaga: mula lamang sa kinita ng proyekto lampas sa mga gastusin nito, {n} munggo ngayon.",
     "other": "Sahod ang pagbabayad sa tagapangalaga: mula lamang sa kinita ng proyekto lampas sa mga gastusin nito, {n} munggo ngayon."
   },
-  "Paying a keeper is a wage: only out of what the enterprise has earned above its costs, {n} Beans now.|Paying a keeper is a wage: only out of what the enterprise has earned above its costs, {n} Beans now.": {
+  "Paying a keeper is a wage: only out of what the enterprise has earned above its costs, {n} Bean now.|Paying a keeper is a wage: only out of what the enterprise has earned above its costs, {n} Beans now.": {
     "one": "Sahod ang pagbabayad sa tagapangalaga: mula lamang sa kinita ng negosyo lampas sa mga gastusin nito, {n} munggo ngayon.",
     "other": "Sahod ang pagbabayad sa tagapangalaga: mula lamang sa kinita ng negosyo lampas sa mga gastusin nito, {n} munggo ngayon."
   },
@@ -401,7 +399,7 @@
   "You're not in this group now. These are the votes you were part of.": "Wala ka sa grupong ito ngayon. Ito ang mga botohan kung saan naging bahagi ka.",
   "someone in the group": "isang tao sa grupo",
   "someone": "isang tao",
-  "Pay {n} Beans to {name}|Pay {n} Beans to {name}": {
+  "Pay {n} Bean to {name}|Pay {n} Beans to {name}": {
     "one": "Magbayad ng {n} munggo kay {name}",
     "other": "Magbayad ng {n} munggo kay {name}"
   },
@@ -894,10 +892,6 @@
   "The line of {pct}% applies from {date}.": "Ang linya na {pct}% ay may bisa simula {date}.",
   "The line of {days} applies from {date}.": "Ang linya na {days} ay may bisa simula {date}.",
   "The rule starts on {date}. Until then, only members confirmed since the notice began are listed.": "Magsisimula ang patakaran sa {date}. Hanggang doon, ang mga miyembrong nakumpirma mula nang magsimula ang abiso lamang ang nakalista.",
-  "{n} days|{n} days": {
-    "one": "{n} araw",
-    "other": "{n} araw"
-  },
   "Calendar": "Kalendaryo",
   "Nothing on {date}": "Walang kaganapan sa {date}",
   "Nothing on in {month}.": "Walang kaganapan sa {month}.",
@@ -1915,25 +1909,21 @@
   "{from} to {to} weeks": "{from} hanggang {to} linggo",
   "{from} · {door}": "{from} · {door}",
   "{from} – {to}": "{from} – {to}",
-  "{n} Beans a day|{n} Beans a day": {
+  "{n} Bean a day|{n} Beans a day": {
     "one": "{n} Munggo bawat araw",
     "other": "{n} Munggo bawat araw"
   },
-  "{n} Beans a month|{n} Beans a month": {
+  "{n} Bean a month|{n} Beans a month": {
     "one": "{n} Munggo bawat buwan",
     "other": "{n} Munggo bawat buwan"
   },
-  "{n} Beans a week|{n} Beans a week": {
+  "{n} Bean a week|{n} Beans a week": {
     "one": "{n} Munggo bawat linggo",
     "other": "{n} Munggo bawat linggo"
   },
-  "{n} Beans an hour|{n} Beans an hour": {
+  "{n} Bean an hour|{n} Beans an hour": {
     "one": "{n} Munggo bawat oras",
     "other": "{n} Munggo bawat oras"
-  },
-  "{n} Beans|{n} Beans": {
-    "one": "{n} Munggo",
-    "other": "{n} Munggo"
   },
   "{n} Bean|{n} Beans": {
     "one": "{n} Munggo",
@@ -2394,7 +2384,7 @@
     "one": "Binayaran ng isang regalong munggo ang {gift} ng utang na ito sa nakalipas na {n} araw.",
     "other": "Binayaran ng isang regalong munggo ang {gift} ng utang na ito sa nakalipas na {n} araw."
   },
-  "{n} Beans each|{n} Beans each": {
+  "{n} Bean each|{n} Beans each": {
     "one": "{n} munggo bawat isa",
     "other": "{n} munggo bawat isa"
   },
@@ -2424,13 +2414,13 @@
     "one": "{n} NA LANG",
     "other": "{n} NA LANG"
   },
-  "or all {count} for {n} Beans|or all {count} for {n} Beans": {
+  "or all {count} for {n} Bean|or all {count} for {n} Beans": {
     "one": "o lahat ng {count} sa halagang {n} munggo",
     "other": "o lahat ng {count} sa halagang {n} munggo"
   },
   "How many would you like?": "Ilan ang gusto mo?",
   "Choose how many": "Piliin kung ilan",
-  "All {count} for {n} Beans|All {count} for {n} Beans": {
+  "All {count} for {n} Bean|All {count} for {n} Beans": {
     "one": "Lahat ng {count} sa halagang {n} munggo",
     "other": "Lahat ng {count} sa halagang {n} munggo"
   },
@@ -2438,11 +2428,11 @@
     "one": "Mas mura ng {n} kaysa isa-isa",
     "other": "Mas mura ng {n} kaysa isa-isa"
   },
-  "{count} × {price} = {n} Beans|{count} × {price} = {n} Beans": {
+  "{count} × {price} = {n} Bean|{count} × {price} = {n} Beans": {
     "one": "{count} × {price} = {n} munggo",
     "other": "{count} × {price} = {n} munggo"
   },
-  "{n} Beans go into trust now. {name} receives {net} when you release them (1.5% goes to the community).|{n} Beans go into trust now. {name} receives {net} when you release them (1.5% goes to the community).": {
+  "{n} Bean goes into trust now. {name} receives {net} when you release it (1.5% goes to the community).|{n} Beans go into trust now. {name} receives {net} when you release them (1.5% goes to the community).": {
     "one": "Hahawakan na sa tiwala ang {n} munggo. Makakatanggap si {name} ng {net} kapag in-release mo ang mga ito (1.5% ay mapupunta sa komunidad).",
     "other": "Hahawakan na sa tiwala ang {n} munggo. Makakatanggap si {name} ng {net} kapag in-release mo ang mga ito (1.5% ay mapupunta sa komunidad)."
   },
@@ -2455,11 +2445,11 @@
   "The price changed while you were looking. Check it and try again.": "Nagbago ang presyo habang tumitingin ka. Tingnan ito at subukan ulit.",
   "Choose a whole number, 1 or more.": "Pumili ng buong bilang, 1 o higit pa.",
   "This is taken up in one step: tap Accept Offer and choose how many.": "Sa isang hakbang ito tinatanggap: i-tap ang Tanggapin ang Alok at piliin kung ilan.",
-  "✅ You took up {count} on {date} · {n} Beans held in trust|✅ You took up {count} on {date} · {n} Beans held in trust": {
+  "✅ You took up {count} on {date} · {n} Bean held in trust|✅ You took up {count} on {date} · {n} Beans held in trust": {
     "one": "✅ Tinanggap mo ang {count} noong {date} · {n} munggo ang hawak sa tiwala",
     "other": "✅ Tinanggap mo ang {count} noong {date} · {n} munggo ang hawak sa tiwala"
   },
-  "✅ You took up all {count} on {date} · {n} Beans held in trust|✅ You took up all {count} on {date} · {n} Beans held in trust": {
+  "✅ You took up all {count} on {date} · {n} Bean held in trust|✅ You took up all {count} on {date} · {n} Beans held in trust": {
     "one": "✅ Tinanggap mo ang lahat ng {count} noong {date} · {n} munggo ang hawak sa tiwala",
     "other": "✅ Tinanggap mo ang lahat ng {count} noong {date} · {n} munggo ang hawak sa tiwala"
   },
@@ -2467,11 +2457,11 @@
     "one": "{n} ang hawak para sa mga mamimili",
     "other": "{n} ang hawak para sa mga mamimili"
   },
-  "{name} · {count} for {n} Beans held · since {date}|{name} · {count} for {n} Beans held · since {date}": {
+  "{name} · {count} for {n} Bean held · since {date}|{name} · {count} for {n} Beans held · since {date}": {
     "one": "{name} · {count} sa halagang {n} munggo na hawak · mula {date}",
     "other": "{name} · {count} sa halagang {n} munggo na hawak · mula {date}"
   },
-  "{name} · all {count} for {n} Beans held · since {date}|{name} · all {count} for {n} Beans held · since {date}": {
+  "{name} · all {count} for {n} Bean held · since {date}|{name} · all {count} for {n} Beans held · since {date}": {
     "one": "{name} · lahat ng {count} sa halagang {n} munggo na hawak · mula {date}",
     "other": "{name} · lahat ng {count} sa halagang {n} munggo na hawak · mula {date}"
   },
@@ -2483,11 +2473,11 @@
     "one": "Lahat ng {n} × {title}",
     "other": "Lahat ng {n} × {title}"
   },
-  "{name} took {count} of \"{title}\". {n} Beans are held in trust.|{name} took {count} of \"{title}\". {n} Beans are held in trust.": {
+  "{name} took {count} of \"{title}\". {n} Bean is held in trust.|{name} took {count} of \"{title}\". {n} Beans are held in trust.": {
     "one": "Tinanggap ni {name} ang {count} ng \"{title}\". {n} munggo ang hawak sa tiwala.",
     "other": "Tinanggap ni {name} ang {count} ng \"{title}\". {n} munggo ang hawak sa tiwala."
   },
-  "{name} took all {count} of \"{title}\". {n} Beans are held in trust.|{name} took all {count} of \"{title}\". {n} Beans are held in trust.": {
+  "{name} took all {count} of \"{title}\". {n} Bean is held in trust.|{name} took all {count} of \"{title}\". {n} Beans are held in trust.": {
     "one": "Tinanggap ni {name} ang lahat ng {count} ng \"{title}\". {n} munggo ang hawak sa tiwala.",
     "other": "Tinanggap ni {name} ang lahat ng {count} ng \"{title}\". {n} munggo ang hawak sa tiwala."
   },
@@ -2500,19 +2490,19 @@
   "HOW MANY DO YOU HAVE?": "ILAN ANG MAYROON KA?",
   "OR ALL OF THEM FOR (OPTIONAL)": "O LAHAT NG ITO SA HALAGANG (OPSYONAL)",
   "Leave this empty to sell them one by one only.": "Iwanang walang laman ito para ibenta lang nang isa-isa.",
-  "All {count} for {n} Beans. One by one they come to {total}.|All {count} for {n} Beans. One by one they come to {total}.": {
+  "All {count} for {n} Bean. One by one they come to {total}.|All {count} for {n} Beans. One by one they come to {total}.": {
     "one": "Lahat ng {count} sa halagang {n} munggo. Kapag isa-isa, aabot ito sa {total}.",
     "other": "Lahat ng {count} sa halagang {n} munggo. Kapag isa-isa, aabot ito sa {total}."
   },
-  "One by one, {count} come to {n} Beans. A price for all of them can't be more than that.|One by one, {count} come to {n} Beans. A price for all of them can't be more than that.": {
+  "One by one, {count} come to {n} Bean. A price for all of them can't be more than that.|One by one, {count} come to {n} Beans. A price for all of them can't be more than that.": {
     "one": "Kapag isa-isa, aabot sa {n} munggo ang {count}. Hindi puwedeng mas mataas dito ang presyo para sa lahat.",
     "other": "Kapag isa-isa, aabot sa {n} munggo ang {count}. Hindi puwedeng mas mataas dito ang presyo para sa lahat."
   },
-  "1.5% goes to the community. You receive {n} Beans for each one.|1.5% goes to the community. You receive {n} Beans for each one.": {
+  "1.5% goes to the community. You receive {n} Bean for each one.|1.5% goes to the community. You receive {n} Beans for each one.": {
     "one": "1.5% ay mapupunta sa komunidad. Makakatanggap ka ng {n} munggo para sa bawat isa.",
     "other": "1.5% ay mapupunta sa komunidad. Makakatanggap ka ng {n} munggo para sa bawat isa."
   },
-  "1.5% goes to the community. You receive {n} Beans for each one, or {all} Beans for all of them.|1.5% goes to the community. You receive {n} Beans for each one, or {all} Beans for all of them.": {
+  "1.5% goes to the community. You receive {n} Bean for each one, or {all} Beans for all of them.|1.5% goes to the community. You receive {n} Beans for each one, or {all} Beans for all of them.": {
     "one": "1.5% ay mapupunta sa komunidad. Makakatanggap ka ng {n} munggo para sa bawat isa, o {all} munggo para sa lahat.",
     "other": "1.5% ay mapupunta sa komunidad. Makakatanggap ka ng {n} munggo para sa bawat isa, o {all} munggo para sa lahat."
   },

@@ -164,20 +164,20 @@
   "Added {when}": "Añadido {when}",
   "Adding a sign-in was cancelled. Nothing changed.": "Se canceló la adición de un inicio de sesión. Nada cambió.",
   "Adding {name} as a collaborator": "Añadiendo a {name} como colaborador",
-  "Adding {name} as a collaborator, backing {n} beans|Adding {name} as a collaborator, backing {n} beans": {
+  "Adding {name} as a collaborator, backing {n} bean|Adding {name} as a collaborator, backing {n} beans": {
     "one": "Añadiendo a {name} como colaborador, respaldando con {n} frijol",
     "other": "Añadiendo a {name} como colaborador, respaldando con {n} frijoles"
   },
-  "Adding {name} as a collaborator, with {n} beans of named backing|Adding {name} as a collaborator, with {n} beans of named backing": {
+  "Adding {name} as a collaborator, with {n} bean of named backing|Adding {name} as a collaborator, with {n} beans of named backing": {
     "one": "Añadiendo a {name} como colaborador, con {n} frijol de respaldo nominal",
     "other": "Añadiendo a {name} como colaborador, con {n} frijoles de respaldo nominal"
   },
   "Adding {name} as a keeper": "Añadiendo a {name} como custodio",
-  "Adding {name} as a keeper, backing {n} beans|Adding {name} as a keeper, backing {n} beans": {
+  "Adding {name} as a keeper, backing {n} bean|Adding {name} as a keeper, backing {n} beans": {
     "one": "Añadiendo a {name} como custodio, respaldando con {n} frijol",
     "other": "Añadiendo a {name} como custodio, respaldando con {n} frijoles"
   },
-  "Adding {name} as a keeper, with {n} beans of named backing|Adding {name} as a keeper, with {n} beans of named backing": {
+  "Adding {name} as a keeper, with {n} bean of named backing|Adding {name} as a keeper, with {n} beans of named backing": {
     "one": "Añadiendo a {name} como custodio, con {n} frijol de respaldo nominal",
     "other": "Añadiendo a {name} como custodio, con {n} frijoles de respaldo nominal"
   },
@@ -269,7 +269,7 @@
   "Asked to join": "Pidió unirse",
   "Asked today": "Solicitado hoy",
   "Asked yesterday": "Solicitado ayer",
-  "Asked {n} days ago|Asked {n} days ago": {
+  "Asked {n} day ago|Asked {n} days ago": {
     "one": "Solicitado hace {n} día",
     "other": "Solicitado hace {n} días"
   },
@@ -299,7 +299,7 @@
   "Backing pledge: {amount}": "Respaldo comprometido: {amount}",
   "Bad Debt Payouts:": "Pago de deudas incobrables:",
   "Balance": "Saldo",
-  "Balances are private: only the members who can vote in this see {name}'s balance and any debt. The Commons pool holds {n} beans.|Balances are private: only the members who can vote in this see {name}'s balance and any debt. The Commons pool holds {n} beans.": {
+  "Balances are private: only the members who can vote in this see {name}'s balance and any debt. The Commons pool holds {n} bean.|Balances are private: only the members who can vote in this see {name}'s balance and any debt. The Commons pool holds {n} beans.": {
     "one": "Las cuentas son privadas: solo los miembros que pueden votar en esto ven el saldo de {name} y cualquier deuda. El fondo común tiene {n} frijol.",
     "other": "Las cuentas son privadas: solo los miembros que pueden votar en esto ven el saldo de {name} y cualquier deuda. El fondo común tiene {n} frijoles."
   },
@@ -525,7 +525,7 @@
   "Completed or cancelled deals will show up here.": "Los tratos completados o cancelados se mostrarán aquí.",
   "Completed · Closed": "Completado · Cerrado",
   "Completed · Wound up": "Completado · Liquidado",
-  "Confidence: {n} listings|Confidence: {n} listings": {
+  "Confidence: {n} listing|Confidence: {n} listings": {
     "one": "Confianza: {n} publicación",
     "other": "Confianza: {n} publicaciones"
   },
@@ -1018,7 +1018,7 @@
   "It couldn't be removed. Try again.": "No se pudo eliminar. Inténtalo de nuevo.",
   "It does not hold beans and does not confer trust or voting standing.": "No almacena frijoles y no confiere confianza ni derecho a voto.",
   "It does not hold beans and does not confer trust.": "No almacena frijoles y no confiere confianza.",
-  "It holds {n} Beans now.|It holds {n} Beans now.": {
+  "It holds {n} Bean now.|It holds {n} Beans now.": {
     "one": "Tiene {n} frijol ahora.",
     "other": "Tiene {n} frijoles ahora."
   },
@@ -1079,11 +1079,11 @@
   "Kept since {date}": "Copia guardada desde el {date}",
   "Keys locked: an unknown date": "Claves bloqueadas: fecha desconocida",
   "Keys locked: {date}": "Claves bloqueadas: {date}",
-  "LEAD KEEPER INACTIVE ({n} DAYS)|LEAD KEEPER INACTIVE ({n} DAYS)": {
+  "LEAD KEEPER INACTIVE ({n} DAY)|LEAD KEEPER INACTIVE ({n} DAYS)": {
     "one": "CUSTODIO PRINCIPAL INACTIVO ({n} DÍA)",
     "other": "CUSTODIO PRINCIPAL INACTIVO ({n} DÍAS)"
   },
-  "LEADER INACTIVE ({n} DAYS)|LEADER INACTIVE ({n} DAYS)": {
+  "LEADER INACTIVE ({n} DAY)|LEADER INACTIVE ({n} DAYS)": {
     "one": "LÍDER INACTIVO ({n} DÍA)",
     "other": "LÍDER INACTIVO ({n} DÍAS)"
   },
@@ -1351,7 +1351,7 @@
   "Nothing is held until the lender says yes. Then the fee goes into a temporary Trust Wallet, and once it is back the lender receives it net of 1.5% transaction fee {owned} to fund the Commons Pool.": "No se retiene nada hasta que quien presta diga que sí. Luego la tarifa va a una billetera en custodia temporal y, una vez devuelto, quien presta la recibe neta tras la tarifa de transacción del 1.5% {owned} para financiar el fondo de Bienes comunes.",
   "Nothing is held until the lender says yes. Then {total} B go into a Trust Wallet, and once it is back the lender receives {net} B (net of 1.5% transaction fee {owned} to fund the Commons Pool).": "No se retiene nada hasta que quien presta diga que sí. Luego {total} B van a una billetera en custodia y, una vez devuelto, quien presta recibe {net} B (neto tras la tarifa de transacción del 1.5% {owned} para financiar el fondo de Bienes comunes).",
   "Nothing is owed either way right now, so this would open a new tab of beans — within the ceiling set for this link.": "No se debe nada en ninguna dirección en este momento, por lo que esto abriría una nueva cuenta de frijoles, dentro del límite fijado para este enlace.",
-  "Nothing is owed either way right now, so this would open a new tab of up to {n} beans — within the ceiling set for this link.|Nothing is owed either way right now, so this would open a new tab of up to {n} beans — within the ceiling set for this link.": {
+  "Nothing is owed either way right now, so this would open a new tab of up to {n} bean — within the ceiling set for this link.|Nothing is owed either way right now, so this would open a new tab of up to {n} beans — within the ceiling set for this link.": {
     "one": "No se debe nada en ninguna dirección en este momento, por lo que esto abriría una nueva cuenta de hasta {n} frijol, dentro del límite fijado para este enlace.",
     "other": "No se debe nada en ninguna dirección en este momento, por lo que esto abriría una nueva cuenta de hasta {n} frijoles, dentro del límite fijado para este enlace."
   },
@@ -1464,11 +1464,11 @@
   "Paused for season": "Pausado por temporada",
   "Paused for the season": "Pausado por la temporada",
   "Paused for the season — posting new listings is disabled.": "Pausado por la temporada: la publicación de nuevos anuncios está deshabilitada.",
-  "Paused for the season. Credit held at {n} beans until {date}.|Paused for the season. Credit held at {n} beans until {date}.": {
+  "Paused for the season. Credit held at {n} bean until {date}.|Paused for the season. Credit held at {n} beans until {date}.": {
     "one": "Pausado por la temporada. Crédito mantenido en {n} frijol hasta el {date}.",
     "other": "Pausado por la temporada. Crédito mantenido en {n} frijoles hasta el {date}."
   },
-  "Paused for the season. Credit held at {n} beans.|Paused for the season. Credit held at {n} beans.": {
+  "Paused for the season. Credit held at {n} bean.|Paused for the season. Credit held at {n} beans.": {
     "one": "Pausado por la temporada. Crédito mantenido en {n} frijol.",
     "other": "Pausado por la temporada. Crédito mantenido en {n} frijoles."
   },
@@ -1477,11 +1477,11 @@
   "Pay Beans from the Commons pool straight into a project's or enterprise's account": "Pagar frijoles del fondo de Bienes comunes directamente a la cuenta de un proyecto o emprendimiento",
   "Pay off a project's or enterprise's debt": "Saldar la deuda de un proyecto o emprendimiento",
   "Pay whom?": "¿A quién pagar?",
-  "Payment of {n} Beans released to the provider.|Payment of {n} Beans released to the provider.": {
+  "Payment of {n} Bean released to the provider.|Payment of {n} Beans released to the provider.": {
     "one": "Pago de {n} frijol liberado al proveedor.",
     "other": "Pago de {n} frijoles liberado al proveedor."
   },
-  "Payment of {n} Beans released to you.|Payment of {n} Beans released to you.": {
+  "Payment of {n} Bean released to you.|Payment of {n} Beans released to you.": {
     "one": "Pago de {n} frijol liberado para ti.",
     "other": "Pago de {n} frijoles liberado para ti."
   },
@@ -1703,7 +1703,7 @@
   "Release the Beans once you receive your items.": "Libera los frijoles una vez que recibas tus artículos.",
   "Release payment of {amount} 🫘 for \"deal\"? This action cannot be reversed.": "¿Liberar pago de {amount} 🫘 para «trato»? Esta acción no se puede revertir.",
   "Release payment of {amount} 🫘 for \"{title}\"? This action cannot be reversed.": "¿Liberar pago de {amount} 🫘 para «{title}»? Esta acción no se puede revertir.",
-  "Release {n} Beans to the provider? This action is final.|Release {n} Beans to the provider? This action is final.": {
+  "Release {n} Bean to the provider? This action is final.|Release {n} Beans to the provider? This action is final.": {
     "one": "¿Liberar {n} frijol al proveedor? Esta acción es definitiva.",
     "other": "¿Liberar {n} frijoles al proveedor? Esta acción es definitiva."
   },
@@ -1853,11 +1853,11 @@
   "Select an active keeper…": "Seleccionar a un custodio activo…",
   "Select reason": "Selecciona un motivo",
   "Select recipient...": "Seleccionar destinatario...",
-  "Select {name} for offer at {n} Beans per {unit}|Select {name} for offer at {n} Beans per {unit}": {
+  "Select {name} for offer at {n} Bean per {unit}|Select {name} for offer at {n} Beans per {unit}": {
     "one": "Seleccionar {name} para oferta a {n} frijol por {unit}",
     "other": "Seleccionar {name} para oferta a {n} frijoles por {unit}"
   },
-  "Select {name} for offer at {n} Beans|Select {name} for offer at {n} Beans": {
+  "Select {name} for offer at {n} Bean|Select {name} for offer at {n} Beans": {
     "one": "Seleccionar {name} para oferta a {n} frijol",
     "other": "Seleccionar {name} para oferta a {n} frijoles"
   },
@@ -1992,11 +1992,11 @@
   "Successfully swept {amount} 🫘 to the shared Commons pool.": "Se transfirieron con éxito {amount} 🫘 al fondo común compartido.",
   "Succession passed! The lead keeper role moved to the candidate.": "¡Sucesión aprobada! El rol de custodio principal pasó al candidato.",
   "Succession passed! The leader role moved to the candidate.": "¡Sucesión aprobada! El rol de líder pasó al candidato.",
-  "Succession proposal submitted ({count} of {n} votes). Awaiting other collaborators.|Succession proposal submitted ({count} of {n} votes). Awaiting other collaborators.": {
+  "Succession proposal submitted ({count} of {n} vote). Awaiting other collaborators.|Succession proposal submitted ({count} of {n} votes). Awaiting other collaborators.": {
     "one": "Propuesta de sucesión enviada ({count} de {n} voto). Esperando a otros colaboradores.",
     "other": "Propuesta de sucesión enviada ({count} de {n} votos). Esperando a otros colaboradores."
   },
-  "Succession proposal submitted ({count} of {n} votes). Awaiting other keepers.|Succession proposal submitted ({count} of {n} votes). Awaiting other keepers.": {
+  "Succession proposal submitted ({count} of {n} vote). Awaiting other keepers.|Succession proposal submitted ({count} of {n} votes). Awaiting other keepers.": {
     "one": "Propuesta de sucesión enviada ({count} de {n} voto). Esperando a otros custodios.",
     "other": "Propuesta de sucesión enviada ({count} de {n} votos). Esperando a otros custodios."
   },
@@ -2085,11 +2085,11 @@
     "other": "Esas son {n} palabras. Escribe las 12, en orden."
   },
   "The 14 days ran out before a majority said yes.": "Los 14 días transcurrieron antes de que una mayoría votara que sí.",
-  "The 7-day grace period has elapsed. Finalising sweeps {n} beans to the Commons, releases all collaborators, and closes {name} for good.|The 7-day grace period has elapsed. Finalising sweeps {n} beans to the Commons, releases all collaborators, and closes {name} for good.": {
+  "The 7-day grace period has elapsed. Finalising sweeps {n} bean to the Commons, releases all collaborators, and closes {name} for good.|The 7-day grace period has elapsed. Finalising sweeps {n} beans to the Commons, releases all collaborators, and closes {name} for good.": {
     "one": "El período de gracia de 7 días ha transcurrido. La finalización transfiere {n} frijol a Bienes comunes, libera a todos los colaboradores y cierra {name} definitivamente.",
     "other": "El período de gracia de 7 días ha transcurrido. La finalización transfiere {n} frijoles a Bienes comunes, libera a todos los colaboradores y cierra {name} definitivamente."
   },
-  "The 7-day grace period has elapsed. Finalising sweeps {n} beans to the Commons, releases all keepers, and closes {name} for good.|The 7-day grace period has elapsed. Finalising sweeps {n} beans to the Commons, releases all keepers, and closes {name} for good.": {
+  "The 7-day grace period has elapsed. Finalising sweeps {n} bean to the Commons, releases all keepers, and closes {name} for good.|The 7-day grace period has elapsed. Finalising sweeps {n} beans to the Commons, releases all keepers, and closes {name} for good.": {
     "one": "El período de gracia de 7 días ha transcurrido. La finalización transfiere {n} frijol a Bienes comunes, libera a todos los custodios y cierra {name} definitivamente.",
     "other": "El período de gracia de 7 días ha transcurrido. La finalización transfiere {n} frijoles a Bienes comunes, libera a todos los custodios y cierra {name} definitivamente."
   },
@@ -2360,7 +2360,6 @@
   "Total\u0004a price for the whole job": "Total",
   "Touches: {what}": "Afecta a: {what}",
   "Trade Partners": "Compañeros de intercambio",
-  "Trades": "Intercambios",
   "Transaction Fee": "Comisión de transacción",
   "Transactions": "Transacciones",
   "Transfer": "Transferencia",
@@ -2621,7 +2620,7 @@
   "You are the Payee. Fulfill the terms exactly as agreed, and the Payer will release your credits (you will receive net amount minus 1.5% transaction fee {owned}).": "Eres el beneficiario. Cumple los términos exactamente como se acordó y el pagador liberará tus créditos (recibirás el monto neto menos la tarifa de transacción del 1.5% {owned}).",
   "You are the lead convenor of {group}. Hand the lead to someone else first, then you can leave.": "Eres el convocante principal de {group}. Entrega primero el liderazgo principal a otra persona y luego podrás salir.",
   "You are the lead convenor of {group}. Make one of the observers a member first, then hand the lead to them.": "Eres el coordinador principal de {group}. Convierte primero a uno de los observadores en miembro y luego delega el liderazgo en él.",
-  "You are {n} Beans in debit. Selling or receiving Beans brings you back up, and once you are above zero you can spend what you hold.|You are {n} Beans in debit. Selling or receiving Beans brings you back up, and once you are above zero you can spend what you hold.": {
+  "You are {n} Bean in debit. Selling or receiving Beans brings you back up, and once you are above zero you can spend what you hold.|You are {n} Beans in debit. Selling or receiving Beans brings you back up, and once you are above zero you can spend what you hold.": {
     "one": "Tienes un saldo negativo de {n} frijol. Vender o recibir frijoles te ayuda a recuperarte, y una vez que estés por encima de cero podrás gastar lo que tengas.",
     "other": "Tienes un saldo negativo de {n} frijoles. Vender o recibir frijoles te ayuda a recuperarte, y una vez que estés por encima de cero podrás gastar lo que tengas."
   },
@@ -2930,7 +2929,7 @@
   "{card} is already on Home": "{card} ya está en Inicio",
   "{card} removed. Add a card brings it back.": "{card} quitada. Añadir tarjeta la trae de vuelta.",
   "{channel} will no longer appear on your profile.": "{channel} ya no aparecerá en tu perfil.",
-  "{community} owes this community {n} beans of work. Commissioning this listing calls some of that in — the beans come from the Commons pot, and the tab comes down.|{community} owes this community {n} beans of work. Commissioning this listing calls some of that in — the beans come from the Commons pot, and the tab comes down.": {
+  "{community} owes this community {n} bean of work. Commissioning this listing calls some of that in — the beans come from the Commons pot, and the tab comes down.|{community} owes this community {n} beans of work. Commissioning this listing calls some of that in — the beans come from the Commons pot, and the tab comes down.": {
     "one": "{community} debe a esta comunidad {n} frijol de trabajo. Encargar esta publicación cobra parte de ello: los frijoles provienen del fondo de Bienes comunes y la cuenta se reduce.",
     "other": "{community} debe a esta comunidad {n} frijoles de trabajo. Encargar esta publicación cobra parte de ello: los frijoles provienen del fondo de Bienes comunes y la cuenta se reduce."
   },
@@ -3008,7 +3007,7 @@
   "{name} was saved in this browser from another tab or window, so nothing here replaced it. A browser holds one account.": "La cuenta {name} se guardó en este navegador desde otra pestaña o ventana, así que aquí no se reemplazó nada. Un navegador guarda una sola cuenta.",
   "{name} • Current: {price}": "{name} • Actual: {price}",
   "{name}'s 12 words": "Las 12 palabras de {name}",
-  "{name}'s balance is −{n} beans. Removing them charges that {n} to the Commons pool, which currently holds {pool}.|{name}'s balance is −{n} beans. Removing them charges that {n} to the Commons pool, which currently holds {pool}.": {
+  "{name}'s balance is −{n} bean. Removing them charges that {n} to the Commons pool, which currently holds {pool}.|{name}'s balance is −{n} beans. Removing them charges that {n} to the Commons pool, which currently holds {pool}.": {
     "one": "El saldo de {name} es de −{n} frijol. Removerle carga ese {n} al fondo común, que actualmente tiene {pool}.",
     "other": "El saldo de {name} es de −{n} frijoles. Removerle carga esos {n} al fondo común, que actualmente tiene {pool}."
   },
@@ -3023,16 +3022,11 @@
   "{name}, enterprise page": "{name}, página de empresa",
   "{name}, group info": "{name}, info del grupo",
   "{name}: {emoji}": "{name}: {emoji}",
-  "{n} Beans held in trust.|{n} Beans held in trust.": {
+  "{n} Bean held in trust.|{n} Beans held in trust.": {
     "one": "{n} frijol retenido en custodia.",
     "other": "{n} frijoles retenidos en custodia."
   },
-  "{n} Beans|{n} Beans": {
-    "one": "{n} frijol",
-    "other": "{n} frijoles",
-    "many": "{n} de frijoles"
-  },
-  "{n} Days|{n} Days": {
+  "{n} Day|{n} Days": {
     "one": "{n} día",
     "other": "{n} días"
   },
@@ -3044,7 +3038,7 @@
     "one": "{n} sesión activa",
     "other": "{n} sesiones activas"
   },
-  "{n} credits|{n} credits": {
+  "{n} credit|{n} credits": {
     "one": "{n} crédito",
     "other": "{n} créditos"
   },
@@ -3056,14 +3050,6 @@
   "{n} day left|{n} days left": {
     "one": "queda {n} día",
     "other": "quedan {n} días"
-  },
-  "{n} days left|{n} days left": {
-    "one": "queda {n} día",
-    "other": "quedan {n} días"
-  },
-  "{n} days|{n} days": {
-    "one": "{n} día",
-    "other": "{n} días"
   },
   "{n} day|{n} days": {
     "one": "{n} día",
@@ -3077,16 +3063,16 @@
     "one": "queda {n} hora",
     "other": "quedan {n} horas"
   },
-  "{n} hours estimated|{n} hours estimated": {
+  "{n} hour estimated|{n} hours estimated": {
     "one": "{n} hora estimada",
     "other": "{n} horas estimadas"
   },
-  "{n} hours|{n} hours": {
+  "{n} hour|{n} hours": {
     "one": "{n} hora",
     "other": "{n} horas"
   },
   "{n} hr\u0004a number of hours": "{n} h",
-  "{n} items & services benchmarked|{n} items & services benchmarked": {
+  "{n} item or service benchmarked|{n} items & services benchmarked": {
     "one": "{n} artículo y servicio de referencia",
     "other": "{n} artículos y servicios de referencia"
   },
@@ -3115,7 +3101,7 @@
     "one": "{n} miembro",
     "other": "{n} miembros"
   },
-  "{n} minutes before|{n} minutes before": {
+  "{n} minute before|{n} minutes before": {
     "one": "{n} minuto antes",
     "other": "{n} minutos antes"
   },
@@ -3239,11 +3225,11 @@
     "one": "{yes} sí, {no} no, de {n} con derecho a voto.",
     "other": "{yes} sí, {no} no, de {n} con derecho a voto."
   },
-  "{yes} yes, {no} no. Needs {need} yes of {n} collaborators.|{yes} yes, {no} no. Needs {need} yes of {n} collaborators.": {
+  "{yes} yes, {no} no. Needs {need} yes of {n} collaborator.|{yes} yes, {no} no. Needs {need} yes of {n} collaborators.": {
     "one": "{yes} sí, {no} no. Requiere {need} sí de {n} colaborador.",
     "other": "{yes} sí, {no} no. Requiere {need} sí de {n} colaboradores."
   },
-  "{yes} yes, {no} no. Needs {need} yes of {n} keepers.|{yes} yes, {no} no. Needs {need} yes of {n} keepers.": {
+  "{yes} yes, {no} no. Needs {need} yes of {n} keeper.|{yes} yes, {no} no. Needs {need} yes of {n} keepers.": {
     "one": "{yes} sí, {no} no. Requiere {need} sí de {n} custodio.",
     "other": "{yes} sí, {no} no. Requiere {need} sí de {n} custodios."
   },
@@ -3278,7 +3264,7 @@
   "▶️ Activate Offer": "▶️ Activar Oferta",
   "★ For You": "★ Para ti",
   "★ Starred For You": "★ Destacados para ti",
-  "★ {average} ({n} reviews)|★ {average} ({n} reviews)": {
+  "★ {average} ({n} review)|★ {average} ({n} reviews)": {
     "one": "★ {average} ({n} reseña)",
     "other": "★ {average} ({n} reseñas)"
   },
@@ -3412,7 +3398,7 @@
   "🔒 Send Beans (needs 1 completed trade)": "🔒 Enviar frijoles (requiere 1 intercambio completado)",
   "🔒 Send Beans (needs positive balance)": "🔒 Enviar frijoles (requiere saldo positivo)",
   "🔒 This community's listings are for its members": "🔒 Los anuncios de esta comunidad son para sus miembros",
-  "🔒 Trust Hold: {n} Beans|🔒 Trust Hold: {n} Beans": {
+  "🔒 Trust Hold: {n} Bean|🔒 Trust Hold: {n} Beans": {
     "one": "🔒 Retención en custodia: {n} frijol",
     "other": "🔒 Retención en custodia: {n} frijoles"
   },
@@ -4245,7 +4231,7 @@
   "{admin}, an admin, paused {name}.": "{admin}, con rol de administrador, pausó a {name}.",
   "{admin}, an owner, paused {name} on {date}.": "{admin}, con rol de propietario, pausó a {name} el {date}.",
   "{admin}, an owner, paused {name}.": "{admin}, con rol de propietario, pausó a {name}.",
-  "{amount} Beans|{amount} Beans": {
+  "{amount} Bean|{amount} Beans": {
     "one": "{amount} frijol",
     "other": "{amount} frijoles"
   },
@@ -4283,19 +4269,19 @@
   "{name}, leader, suspended": "{name}, líder, suspendido",
   "{name}, see {name}'s profile": "{name}, ver el perfil de {name}",
   "{name}, {role}": "{name}, {role}",
-  "{n} Beans a day|{n} Beans a day": {
+  "{n} Bean a day|{n} Beans a day": {
     "one": "{n} frijol al día",
     "other": "{n} frijoles al día"
   },
-  "{n} Beans a month|{n} Beans a month": {
+  "{n} Bean a month|{n} Beans a month": {
     "one": "{n} frijol al mes",
     "other": "{n} frijoles al mes"
   },
-  "{n} Beans a week|{n} Beans a week": {
+  "{n} Bean a week|{n} Beans a week": {
     "one": "{n} frijol a la semana",
     "other": "{n} frijoles a la semana"
   },
-  "{n} Beans an hour|{n} Beans an hour": {
+  "{n} Bean an hour|{n} Beans an hour": {
     "one": "{n} frijol por hora",
     "other": "{n} frijoles por hora"
   },
@@ -4562,19 +4548,19 @@
     "one": "La línea de crédito retenida para la pausa termina en {n} día",
     "other": "La línea de crédito retenida para la pausa termina en {n} días"
   },
-  "Pausing for the season holds your credit line at {n} beans until {date} and pauses active listings so members cannot buy. Any collaborator can resume at any time.|Pausing for the season holds your credit line at {n} beans until {date} and pauses active listings so members cannot buy. Any collaborator can resume at any time.": {
+  "Pausing for the season holds your credit line at {n} bean until {date} and pauses active listings so members cannot buy. Any collaborator can resume at any time.|Pausing for the season holds your credit line at {n} beans until {date} and pauses active listings so members cannot buy. Any collaborator can resume at any time.": {
     "one": "Pausar por la temporada mantiene tu línea de crédito en {n} frijol hasta el {date} y pausa los anuncios activos para que los miembros no puedan comprar. Cualquier colaborador puede reanudar en cualquier momento.",
     "other": "Pausar por la temporada mantiene tu línea de crédito en {n} frijoles hasta el {date} y pausa los anuncios activos para que los miembros no puedan comprar. Cualquier colaborador puede reanudar en cualquier momento."
   },
-  "Pausing for the season holds your credit line at {n} beans for up to 90 days and pauses active listings so members cannot buy. Any collaborator can resume at any time.|Pausing for the season holds your credit line at {n} beans for up to 90 days and pauses active listings so members cannot buy. Any collaborator can resume at any time.": {
+  "Pausing for the season holds your credit line at {n} bean for up to 90 days and pauses active listings so members cannot buy. Any collaborator can resume at any time.|Pausing for the season holds your credit line at {n} beans for up to 90 days and pauses active listings so members cannot buy. Any collaborator can resume at any time.": {
     "one": "Pausar por la temporada mantiene tu línea de crédito en {n} frijol hasta por 90 días y pausa los anuncios activos para que los miembros no puedan comprar. Cualquier colaborador puede reanudar en cualquier momento.",
     "other": "Pausar por la temporada mantiene tu línea de crédito en {n} frijoles hasta por 90 días y pausa los anuncios activos para que los miembros no puedan comprar. Cualquier colaborador puede reanudar en cualquier momento."
   },
-  "Pausing for the season holds your credit line at {n} beans until {date} and pauses active listings so members cannot buy. Any keeper can resume at any time.|Pausing for the season holds your credit line at {n} beans until {date} and pauses active listings so members cannot buy. Any keeper can resume at any time.": {
+  "Pausing for the season holds your credit line at {n} bean until {date} and pauses active listings so members cannot buy. Any keeper can resume at any time.|Pausing for the season holds your credit line at {n} beans until {date} and pauses active listings so members cannot buy. Any keeper can resume at any time.": {
     "one": "Pausar por la temporada mantiene tu línea de crédito en {n} frijol hasta el {date} y pausa los anuncios activos para que los miembros no puedan comprar. Cualquier custodio puede reanudar en cualquier momento.",
     "other": "Pausar por la temporada mantiene tu línea de crédito en {n} frijoles hasta el {date} y pausa los anuncios activos para que los miembros no puedan comprar. Cualquier custodio puede reanudar en cualquier momento."
   },
-  "Pausing for the season holds your credit line at {n} beans for up to 90 days and pauses active listings so members cannot buy. Any keeper can resume at any time.|Pausing for the season holds your credit line at {n} beans for up to 90 days and pauses active listings so members cannot buy. Any keeper can resume at any time.": {
+  "Pausing for the season holds your credit line at {n} bean for up to 90 days and pauses active listings so members cannot buy. Any keeper can resume at any time.|Pausing for the season holds your credit line at {n} beans for up to 90 days and pauses active listings so members cannot buy. Any keeper can resume at any time.": {
     "one": "Pausar por la temporada mantiene tu línea de crédito en {n} frijol hasta por 90 días y pausa los anuncios activos para que los miembros no puedan comprar. Cualquier custodio puede reanudar en cualquier momento.",
     "other": "Pausar por la temporada mantiene tu línea de crédito en {n} frijoles hasta por 90 días y pausa los anuncios activos para que los miembros no puedan comprar. Cualquier custodio puede reanudar en cualquier momento."
   },
@@ -4852,5 +4838,15 @@
   "You have an unfinished post on the map. Going on replaces it.": "Tienes una publicación sin terminar en el mapa. Continuar la reemplazará.",
   "Go on": "Continuar",
   "You started a post earlier. Continue it, or start fresh?": "Empezaste una publicación antes. ¿Quieres continuarla o empezar de nuevo?",
+  "Friend|Friends": {
+    "one": "Amigos",
+    "many": "Amigos",
+    "other": "Amigos"
+  },
+  "Trade|Trades": {
+    "one": "Intercambios",
+    "many": "Intercambios",
+    "other": "Intercambios"
+  },
   "Remove {name} from your friends?": "¿Eliminar a {name} de tus amigos?"
 }

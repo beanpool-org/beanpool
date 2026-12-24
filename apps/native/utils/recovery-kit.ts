@@ -28,11 +28,35 @@ export interface KitModules {
     FileSystem: KitFileSystem;
 }
 
-/** The expo-file-system/legacy calls the kit uses: delete its PDF, and sweep expo-print's folder. */
+/** The expo-file-system/legacy calls the kit uses: delete its PDF, and sweep expo-print's folder (and name a PDF: namedPrintedPdf). */
 export interface KitFileSystem {
     cacheDirectory?: string | null;
     readDirectoryAsync?(uri: string): Promise<string[]>;
     deleteAsync(uri: string, options?: { idempotent?: boolean }): Promise<unknown>;
+    moveAsync?(options: { from: string; to: string }): Promise<unknown>;
+}
+
+/**
+ * A printed PDF under its title, in the share sheet and wherever it is saved (sweep 23 Dec, A19: "2eef5d6a-….pdf"): moved
+ * to `<title>.pdf` in expo-print's own folder, so sweepPrintedPdfs still takes it. The title is the one the sheet shows,
+ * in the member's language, its slashes and the other characters a file name can't hold made dashes and the name encoded for the file URI.
+ * The printed name stays when the move fails or the title leaves nothing. Not for the recovery kit: a file named for what
+ * it holds (the 12 words) would say so to anyone who sees it.
+ */
+export async function namedPrintedPdf(uri: string, title: string, fileSystem?: KitFileSystem): Promise<string> {
+    const name = title.replace(/[\\/:*?"<>|]+/g, '-').replace(/\s+/g, ' ').trim().slice(0, 80);
+    const cut = uri.lastIndexOf('/');
+    if (!name || cut < 0) return uri;
+    const to = `${uri.slice(0, cut + 1)}${encodeURIComponent(`${name}.pdf`)}`;
+    try {
+        const FileSystem = fileSystem ?? (require('expo-file-system/legacy') as KitFileSystem);
+        if (!FileSystem.moveAsync) return uri;
+        await FileSystem.deleteAsync(to, { idempotent: true }).catch(() => {});
+        await FileSystem.moveAsync({ from: uri, to });
+        return to;
+    } catch {
+        return uri;
+    }
 }
 
 /**

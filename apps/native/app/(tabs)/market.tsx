@@ -74,7 +74,7 @@ import * as Location from 'expo-location';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { copyPriceLine, eventCopyOf, listingChips, listingChipWords, listingFreeTags, readsOwnData, t, tn, upperCase, word, elsewhereFill, FILL_BELOW, postTagsOf, searchTagsFor, tagIndex, freshBanner, recordFreshBannerDismissal, MARKET_SEEN_KEY, NEW_SINCE_LINE, newestListed, newSinceIndex, parseSeenListed, INTERESTS_WORDS, type WordKey } from '@beanpool/core';
 // A price for each one: the card's pieces (slice P2).
-import { isPriceUnit, perItemCard } from '@beanpool/core';
+import { calendarNoEventsComingUpText, calendarStartOneText, isPriceUnit, perItemCard } from '@beanpool/core';
 import { ELSEWHERE_HEADING, fillWanted as marketFillWanted, readElsewhere, marketServerFilter, normalizeServerPosts } from '../../utils/market-fill';
 import { isPostPinned, anyLivePin, marketPins } from '../../utils/pins';
 
@@ -2139,9 +2139,10 @@ export default function MarketScreen() {
                         </View>
                     ) : (
                     <View style={{ padding: 32, alignItems: 'center' }}>
-                        <Text style={{ fontSize: 40, opacity: 0.3, marginBottom: 16 }}>🛒</Text>
+                        {/* On Events: no events, and Start one opens the event form (sweep A11: it talked about deals). */}
+                        <Text style={{ fontSize: 40, opacity: 0.3, marginBottom: 16 }}>{filter === 'events' && !searchQuery.trim() ? '📅' : '🛒'}</Text>
                         <Text style={{ fontSize: 18, fontWeight: '800', color: colors.text.body, marginBottom: 8 }}>
-                            {t('No items found')}
+                            {filter === 'events' && !searchQuery.trim() ? calendarNoEventsComingUpText() : t('No items found')}
                         </Text>
                         <Text style={{ fontSize: 14, color: colors.text.secondary, textAlign: 'center', marginBottom: 20 }}>
                             {t('Try adjusting your filters to see more results.')}
@@ -2156,9 +2157,9 @@ export default function MarketScreen() {
                         <Pressable
                             accessibilityRole="button"
                             style={{ backgroundColor: palette.gray900, paddingHorizontal: 20, paddingVertical: 10, borderRadius: 12 }}
-                            onPress={() => openNewPostChooser()}
+                            onPress={() => (filter === 'events' && !searchQuery.trim() ? setShowNewEventModal(true) : openNewPostChooser())}
                         >
-                            <Text style={{ fontWeight: '700', color: colors.text.inverse, fontSize: 14 }}>{t('+ Post a Deal')}</Text>
+                            <Text style={{ fontWeight: '700', color: colors.text.inverse, fontSize: 14 }}>{filter === 'events' && !searchQuery.trim() ? calendarStartOneText() : t('+ Post a Deal')}</Text>
                         </Pressable>
                     </View>
                     )

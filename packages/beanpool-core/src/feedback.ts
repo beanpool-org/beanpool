@@ -55,8 +55,8 @@ export function feedbackCharCount(text: string): number {
 /** A message for the member, in their language, or null when the text can be sent. */
 export function feedbackTextProblem(text: string): string | null {
     const n = feedbackCharCount(text);
-    if (n < FEEDBACK_TEXT_MIN) return tn(FEEDBACK_TEXT_MIN, 'Please write at least {n} characters.', 'Please write at least {n} characters.');
-    if (n > FEEDBACK_TEXT_MAX) return tn(FEEDBACK_TEXT_MAX, 'Please keep it under {n} characters ({count} now).', 'Please keep it under {n} characters ({count} now).', { count: n });
+    if (n < FEEDBACK_TEXT_MIN) return tn(FEEDBACK_TEXT_MIN, 'Please write at least {n} character.', 'Please write at least {n} characters.');
+    if (n > FEEDBACK_TEXT_MAX) return tn(FEEDBACK_TEXT_MAX, 'Please keep it under {n} character ({count} now).', 'Please keep it under {n} characters ({count} now).', { count: n });
     return null;
 }
 
@@ -106,7 +106,7 @@ export async function submitFeedback(
     if (problem) return { ok: false, error: problem };
     const community = input.community?.trim() ?? '';
     if ([...community].length > FEEDBACK_COMMUNITY_MAX) {
-        return { ok: false, error: tn(FEEDBACK_COMMUNITY_MAX, 'Please keep the community name under {n} characters.', 'Please keep the community name under {n} characters.') };
+        return { ok: false, error: tn(FEEDBACK_COMMUNITY_MAX, 'Please keep the community name under {n} character.', 'Please keep the community name under {n} characters.') };
     }
 
     const doFetch: FetchLike = opts.fetch ?? (globalThis.fetch as unknown as FetchLike);

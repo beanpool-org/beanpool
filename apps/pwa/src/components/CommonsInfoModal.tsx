@@ -284,7 +284,7 @@ export function CommonsInfoModal({ isOpen, onClose, commonsBalance }: Props) {
                                     }}>
                                         <span style={{ fontSize: 14, fontWeight: 700, color: '#fff' }}>{tn(n, '{n} vote', '{n} votes')}</span>
                                         {/* English writes one form for both, as it always has. */}
-                                        <span style={{ fontSize: 14, fontWeight: 900, color: '#a78bfa' }}>{tn(n * n, '{n} credits', '{n} credits')}</span>
+                                        <span style={{ fontSize: 14, fontWeight: 900, color: '#a78bfa' }}>{tn(n * n, '{n} credit', '{n} credits')}</span>
                                     </div>
                                 ))}
                             </div>

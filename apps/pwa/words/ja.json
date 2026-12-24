@@ -775,7 +775,6 @@
   "Failed to delete": "削除に失敗しました",
   "Failed to delete post as convenor": "世話役として投稿を削除できませんでした",
   "Failed to edit message": "メッセージを編集できませんでした",
-  "Failed to fetch community enterprises": "コミュニティ事業体の取得に失敗しました",
   "Failed to finalise wind-up": "解散手続きの完了に失敗しました",
   "Failed to generate identity. Please try again.": "IDを作成できませんでした。もう一度お試しください。",
   "Failed to generate offline ticket": "オフラインチケットの生成に失敗しました",
@@ -1607,7 +1606,7 @@
   "Purple Bean": "紫の豆",
   "Purpose / Description": "目的 / 説明",
   "Purpose Statement": "目的の記述",
-  "Purpose statement is required (docs/the-commons.md §2.1)": "目的の記述は必須です（docs/the-commons.md §2.1）",
+  "Purpose statement is required": "目的の記述は必須です",
   "Put {name} on Home": "{name}をホームに配置",
   "QR code to scan with BeanPool mobile app": "BeanPoolモバイルアプリでスキャンするQRコード",
   "Quadratic Voting": "二次投票",
@@ -4677,5 +4676,6 @@
   "Replace your unfinished post?": "作成途中の投稿を置き換えますか？",
   "You have an unfinished post on the map. Going on replaces it.": "マップ上に作成途中の投稿があります。進むと置き換えられます。",
   "Go on": "進む",
-  "You started a post earlier. Continue it, or start fresh?": "以前作成途中の投稿があります。再開しますか、最初から作成しますか？"
+  "You started a post earlier. Continue it, or start fresh?": "以前作成途中の投稿があります。再開しますか、最初から作成しますか？",
+  "Remove {name} from your friends?": "{name}さんを友達から削除しますか？"
 }

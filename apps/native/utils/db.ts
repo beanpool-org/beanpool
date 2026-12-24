@@ -48,6 +48,7 @@ import { dealAction } from './deal-rows';
 import { busyError, disputeRulingLine, isBusyAnswer, isBusyStatus, refusalTextOf, retryAfterMs, waitBeforeRetry } from '@beanpool/core';
 import { hundredthsAsDecimalText, isHundredths, perItemOf, type TakeUpBody, type TakeUpEnterprise } from '@beanpool/core';
 import { photoFocusList, storedPhotoFocus } from '@beanpool/core';
+import { friendRemovalNoneThere } from '@beanpool/core';
 import { DM_FROM_ADMINS_KEY, DM_NONCE_PREFIX } from '@beanpool/core';
 import { chatLetsInKey, letInByFacts, memberTookPart, type LetInChat, type LetInDeal, type LetInFacts } from '@beanpool/core';
 import type { StandingAsk, StandingAuthorisationFields, StandingPeriodUnit, StandingPhase, StandingStartBody } from '@beanpool/core';
@@ -89,6 +90,7 @@ import { groupPhotoCache, forgetGroupPhotos, forgetRemovedGroupPhotos } from './
 import type { GroupLineView, ServedGroupLine } from './group-line-display';
 import { sealLine, GROUP_NONCE_PREFIX } from './group-chat-crypto';
 import { languageHeader } from './language-choice';
+import { friendsAfterNodeList } from './friends-mirror';
 import { SHOP_COMPOSER_WAIT_MS, clearShopChoice, peekShopChoice, sayOutsideShop, shopChoiceFor } from './shop-choice';
 
 // Decrypted chat images live here — in the filesystem, NOT SQLite — so they survive a
@@ -851,7 +853,16 @@ ${GROUP_KEY_TABLES_SQL}
             is_guardian INTEGER DEFAULT 0,
             PRIMARY KEY (owner_pubkey, friend_pubkey)
         );
-        
+
+        -- 6c. Friends this phone added while it couldn't reach the community (addFriendLocal), until the community has them:
+        -- the phone's own, not a copy of the node's, so a re-sync's clearDB keeps them and the next sync sends them again
+        -- (utils/friends-mirror.ts); gone as the account leaves the phone.
+        CREATE TABLE IF NOT EXISTS friend_adds_unsent (
+            owner_pubkey TEXT NOT NULL,
+            friend_pubkey TEXT NOT NULL,
+            PRIMARY KEY (owner_pubkey, friend_pubkey)
+        );
+
         -- 7. Projects
         CREATE TABLE IF NOT EXISTS projects (
             id TEXT PRIMARY KEY,
@@ -1443,8 +1454,9 @@ async function clearCopyInUse(opts: { identityLeaves?: boolean }) {
         // Closed, so no statement is open on it as its tables go ("database table is locked"); made again by openCopy.
         await closeOpenCopy();
         cleared = openCopy(file, null, {
-            // The tools' documents are the account's own, not a copy of the node's: kept by a re-sync, gone as it leaves.
-            alsoDrop: opts.identityLeaves ? ' DROP TABLE IF EXISTS group_chat_epochs; DROP TABLE IF EXISTS group_chat_key_state; DROP TABLE IF EXISTS group_line_verdicts; DROP TABLE IF EXISTS group_line_signers; DROP TABLE IF EXISTS tool_docs;' + OUTSIDE_CHAT_DROP_SQL : '',
+            // The tools' documents and the friends added while off-grid are the account's own, not a copy of the node's: kept
+            // by a re-sync, gone as it leaves.
+            alsoDrop: opts.identityLeaves ? ' DROP TABLE IF EXISTS group_chat_epochs; DROP TABLE IF EXISTS group_chat_key_state; DROP TABLE IF EXISTS group_line_verdicts; DROP TABLE IF EXISTS group_line_signers; DROP TABLE IF EXISTS tool_docs; DROP TABLE IF EXISTS friend_adds_unsent;' + OUTSIDE_CHAT_DROP_SQL : '',
         });
     } finally {
         releaseSyncLock();
@@ -4376,16 +4388,18 @@ export async function treasuryPledge(treasury: string, amount_c: number, memo?: 
     return _signedRequest(`/api/treasury/${encodeURIComponent(treasury)}/pledge`, { amount_c, memo });
 }
 
+/**
+ * The community's enterprises and projects. Throws when the community couldn't be reached or didn't answer: a failed
+ * read is never an empty list (B4 of the 23 Dec sweep), so the Commons says so rather than "No enterprises yet".
+ */
 export async function getTreasuries(): Promise<TreasurySummary[]> {
     const rawUrl = await AsyncStorage.getItem('beanpool_anchor_url');
     if (!rawUrl) return [];
     const anchorUrl = rawUrl.replace(/\/$/, '');
-    try {
-        const res = await readWithDeadline((signal) => fetch(`${anchorUrl}/api/treasuries`, { signal }));
-        if (!res.ok) return [];
-        const data = await res.json();
-        return data.treasuries || [];
-    } catch { return []; }
+    const res = await readWithDeadline((signal) => fetch(`${anchorUrl}/api/treasuries`, { signal }));
+    if (!res.ok) throw new Error(`Enterprises not read (${res.status})`);
+    const data = await res.json();
+    return data.treasuries || [];
 }
 
 export async function getTreasuryDetail(publicKey: string): Promise<any | null> {
@@ -5181,27 +5195,24 @@ export interface MyPoolVoting {
  * canPropose: whether the signer may propose (a completed trade, or a node admin), per the node's own rule.
  * Null when the list loaded unsigned, so the caller falls back rather than blocking a member who may.
  */
+/** The Decisions list. Throws when the community couldn't be reached or didn't answer: never an empty list (B4). */
 export async function getDecisions(status?: string): Promise<{ decisions: DecisionWithTally[]; myPoolVoting: MyPoolVoting | null; canPropose: boolean | null }> {
     const rawUrl = await AsyncStorage.getItem('beanpool_anchor_url');
     if (!rawUrl) return { decisions: [], myPoolVoting: null, canPropose: null };
-    try {
-        const path = `/api/commons/decisions${status ? `?status=${encodeURIComponent(status)}` : ''}`;
-        // The list is a public read. It is signed only so the node can return this member's own vote on each card
-        // and their voice credits for money votes.
-        let res = await signedGet(path);
-        // A phone whose clock is off gets 401 for the signature; the list still loads unsigned, just without "you voted".
-        const signed = res.status !== 401;
-        if (!signed) res = await readWithDeadline((signal) => fetch(`${rawUrl}${path}`, { headers: { 'Accept': 'application/json' }, signal }));
-        if (!res.ok) return { decisions: [], myPoolVoting: null, canPropose: null };
-        const data = await res.json();
-        return {
-            decisions: data.decisions || [],
-            myPoolVoting: data.myPoolVoting ?? null,
-            canPropose: signed && typeof data.canPropose === 'boolean' ? data.canPropose : null,
-        };
-    } catch {
-        return { decisions: [], myPoolVoting: null, canPropose: null };
-    }
+    const path = `/api/commons/decisions${status ? `?status=${encodeURIComponent(status)}` : ''}`;
+    // The list is a public read. It is signed only so the node can return this member's own vote on each card
+    // and their voice credits for money votes.
+    let res = await signedGet(path);
+    // A phone whose clock is off gets 401 for the signature; the list still loads unsigned, just without "you voted".
+    const signed = res.status !== 401;
+    if (!signed) res = await readWithDeadline((signal) => fetch(`${rawUrl}${path}`, { headers: { 'Accept': 'application/json' }, signal }));
+    if (!res.ok) throw new Error(`Decisions not read (${res.status})`);
+    const data = await res.json();
+    return {
+        decisions: data.decisions || [],
+        myPoolVoting: data.myPoolVoting ?? null,
+        canPropose: signed && typeof data.canPropose === 'boolean' ? data.canPropose : null,
+    };
 }
 
 /** Totals and the signer's own vote only: ballots are secret, the node never says who voted how. */
@@ -6009,6 +6020,8 @@ export async function applyDelta(delta: any, expectedDbName?: string, generation
     let ownSyncedArchetype: string | null = null;
     let ownRowAheadOfNode: string | null = null;
     let selfMemberFound = false;
+    // Friends this phone added off-grid that the community's list still lacks: sent again after the commit.
+    let friendAddsToResend: string[] = [];
 
     await acquireSyncLock();
     try {
@@ -6259,37 +6272,35 @@ export async function applyDelta(delta: any, expectedDbName?: string, generation
             }
         }
 
-        // Sync friends (compact diff from server)
-        if (delta.friends && Array.isArray(delta.friends)) {
-            const identity = await loadIdentity();
-            if (identity?.publicKey) {
-                // Get current local friend pubkeys
-                const localFriends = await txn.getAllAsync<any>(
-                    'SELECT friend_pubkey FROM friends WHERE owner_pubkey = ?',
-                    [identity.publicKey]
-                );
-                const localSet = new Set(localFriends.map((f: any) => f.friend_pubkey));
-                const serverSet = new Set(delta.friends.map((f: any) => f.publicKey || f.friend_pubkey));
-
-                // Add new friends from server
-                for (const f of delta.friends) {
-                    const fpk = f.publicKey || f.friend_pubkey;
-                    if (!localSet.has(fpk)) {
-                        await txn.runAsync(
-                            'INSERT OR IGNORE INTO friends (owner_pubkey, friend_pubkey, added_at, is_guardian) VALUES (?, ?, ?, ?)',
-                            [identity.publicKey, fpk, f.addedAt || f.added_at || new Date().toISOString(), 0]
-                        );
-                    }
-                }
-
-                // Note: We intentionally DO NOT delete local friends that are missing from the server payload.
-                // Instead, we push them to the server to heal the state in case of offline additions.
-                for (const local of localFriends) {
-                    if (!serverSet.has(local.friend_pubkey)) {
-                        _syncFriendToServer('add', identity.publicKey, local.friend_pubkey).catch(() => {});
-                    }
-                }
+        // Friends: the community's whole list (GET /api/friends/<me>) is the truth, so a removal made anywhere sticks; only
+        // an add this phone made off-grid is kept and sent again (utils/friends-mirror.ts). A list that couldn't be read
+        // never gets here (fetchFriendsFromServer answers null, and the sync leaves `friends` out).
+        if (delta.friends && Array.isArray(delta.friends) && selfPubkey) {
+            const me = selfPubkey;
+            const nodeFriends = new Map<string, any>();
+            for (const f of delta.friends) {
+                const fpk = f?.publicKey || f?.friend_pubkey;
+                if (typeof fpk === 'string' && fpk && fpk !== me) nodeFriends.set(fpk, f);
             }
+            const here = (await txn.getAllAsync<{ friend_pubkey: string }>('SELECT friend_pubkey FROM friends WHERE owner_pubkey = ?', [me]))
+                .map(r => r.friend_pubkey);
+            const unsent = (await txn.getAllAsync<{ friend_pubkey: string }>('SELECT friend_pubkey FROM friend_adds_unsent WHERE owner_pubkey = ?', [me]))
+                .map(r => r.friend_pubkey);
+            const plan = friendsAfterNodeList(here, [...nodeFriends.keys()], unsent);
+            for (const fpk of plan.write) {
+                const f = nodeFriends.get(fpk);
+                await txn.runAsync(
+                    'INSERT OR IGNORE INTO friends (owner_pubkey, friend_pubkey, added_at, is_guardian) VALUES (?, ?, ?, ?)',
+                    [me, fpk, f?.addedAt || f?.added_at || new Date().toISOString(), 0]
+                );
+            }
+            for (const fpk of plan.drop) {
+                await txn.runAsync('DELETE FROM friends WHERE owner_pubkey = ? AND friend_pubkey = ?', [me, fpk]);
+            }
+            for (const fpk of plan.settled) {
+                await txn.runAsync('DELETE FROM friend_adds_unsent WHERE owner_pubkey = ? AND friend_pubkey = ?', [me, fpk]);
+            }
+            friendAddsToResend = plan.resend;
         }
 
         // Sync ratings (compact diff from server)
@@ -6348,6 +6359,7 @@ export async function applyDelta(delta: any, expectedDbName?: string, generation
             console.warn('[DB] Failed to adopt newer archetype row:', e);
         }
     }
+    if (friendAddsToResend.length > 0 && selfPubkey) await resendUnsentFriendAdds(selfPubkey, friendAddsToResend);
     return true;
 }
 
@@ -11854,21 +11866,45 @@ export async function isFriendLocal(ownerPubkey: string, friendPubkey: string): 
  * Add a friend: the node first, then this phone's copy. The node tells the person added (their People tab's "added you"),
  * so it can refuse: past 100 adds in a day, or someone you blocked. Then this THROWS the node's own words and adds
  * nothing here, so the member is told, never left believing a refused add went through. When the node can't be reached
- * at all (off-grid, no answer), it is kept on this phone, as every add was before.
+ * at all (off-grid, no answer), it is kept on this phone, as every add was before, and marked unsent
+ * (friend_adds_unsent): the next sync sends it again, and only such an add outlives a community list without them
+ * (utils/friends-mirror.ts).
  */
 export async function addFriendLocal(ownerPubkey: string, friendPubkey: string): Promise<void> {
     if (ownerPubkey === friendPubkey) return;
+    let unsent = false;
     try {
         await _syncFriendToServer('add', ownerPubkey, friendPubkey);
     } catch (e: any) {
         if (e?.nodeAnswered) throw new Error(String(e.message || 'Your community did not add them.'));
         console.warn('[Friends] Server sync failed:', e?.message);
+        unsent = true;
     }
     const database = await getDb();
     await database.runAsync(
         'INSERT OR IGNORE INTO friends (owner_pubkey, friend_pubkey, added_at) VALUES (?, ?, ?)',
         [ownerPubkey, friendPubkey, new Date().toISOString()]
     );
+    await database.runAsync(
+        unsent
+            ? 'INSERT OR IGNORE INTO friend_adds_unsent (owner_pubkey, friend_pubkey) VALUES (?, ?)'
+            : 'DELETE FROM friend_adds_unsent WHERE owner_pubkey = ? AND friend_pubkey = ?',
+        [ownerPubkey, friendPubkey]
+    );
+}
+
+/** Each add this phone made off-grid, sent again after a sync (applyDelta); taken, it is no longer unsent. Never throws. */
+async function resendUnsentFriendAdds(ownerPubkey: string, friendPubkeys: string[]): Promise<void> {
+    await Promise.all(friendPubkeys.map(async (friendPubkey) => {
+        try {
+            await _syncFriendToServer('add', ownerPubkey, friendPubkey);
+            const database = await getDb();
+            await database.runAsync('DELETE FROM friend_adds_unsent WHERE owner_pubkey = ? AND friend_pubkey = ?', [ownerPubkey, friendPubkey]);
+        } catch (e: any) {
+            // Still unsent: the next sync sends it again, as every off-grid add has been.
+            console.warn('[Friends] An off-grid add was not taken yet:', e?.message);
+        }
+    }));
 }
 
 /** Someone who added you lately and whom you haven't added back (GET /api/friends/added-you, your own only). */
@@ -11893,30 +11929,19 @@ export async function fetchAddedYou(): Promise<{ addedYou: AddedYou[]; more: num
     return { addedYou: [], more: 0 };
 }
 
-/** Remove a friend locally + sync to server */
-export async function removeFriendLocal(ownerPubkey: string, friendPubkey: string): Promise<void> {
-    const database = await getDb();
-    await database.runAsync(
-        'DELETE FROM friends WHERE owner_pubkey = ? AND friend_pubkey = ?',
-        [ownerPubkey, friendPubkey]
-    );
-    // Fire-and-forget server sync
-    _syncFriendToServer('remove', ownerPubkey, friendPubkey).catch(e => console.warn('[Friends] Server sync failed:', e.message));
-}
-
 /**
- * Take someone you blocked off your friends (Settings → Manage Blocked Users): the node first, through the same route as
- * any removal, then this phone's copy. A block does not end a friendship (guide settings/blocking.md), and a block made
- * on the phone never reaches the node, so the node still has them as your friend until this. It THROWS when the node
- * did not take it, and removes nothing here: the member is told, never left believing they are off while the node still
- * shows them a contact set to Friends. A node with no such friend (one kept on this phone alone) has none to remove.
- * The block is left as it is.
+ * Remove a friend, the ONE way the phone does it (People → Friends ✕, Community's "✓ Added", a profile's "✓ Friend",
+ * Settings → Manage Blocked Users): the node first, then this phone's copy. It THROWS when the node did not take it, and
+ * removes nothing here: the member is told, never left believing they are off while the node still has them (a removal
+ * the node never heard came back at the next sync, and they still saw a contact set to Friends). A node with no such
+ * friend (one kept on this phone alone) has none to remove, so that is done. Each screen asks first. A block, where
+ * there is one, is left as it is.
  */
 export async function removeFriendOnNode(ownerPubkey: string, friendPubkey: string): Promise<void> {
     try {
         await _syncFriendToServer('remove', ownerPubkey, friendPubkey);
     } catch (e: any) {
-        const noneThere = e?.nodeAnswered && /relationship not found/i.test(String(e?.message));
+        const noneThere = e?.nodeAnswered && friendRemovalNoneThere(e?.message);
         if (!noneThere) {
             throw new Error(e?.nodeAnswered
                 ? String(e.message)
@@ -11928,6 +11953,10 @@ export async function removeFriendOnNode(ownerPubkey: string, friendPubkey: stri
         'DELETE FROM friends WHERE owner_pubkey = ? AND friend_pubkey = ?',
         [ownerPubkey, friendPubkey]
     );
+    await database.runAsync(
+        'DELETE FROM friend_adds_unsent WHERE owner_pubkey = ? AND friend_pubkey = ?',
+        [ownerPubkey, friendPubkey]
+    );
 }
 
 /** Server sync helper for friend add/remove */
@@ -11936,15 +11965,21 @@ async function _syncFriendToServer(action: 'add' | 'remove', ownerPubkey: string
     await _signedRequest(endpoint, { ownerPubkey, friendPubkey });
 }
 
-/** Fetch friends from server (used by sync) */
-export async function fetchFriendsFromServer(publicKey: string): Promise<any[]> {
+/**
+ * The member's whole friends list as the community holds it (used by sync), or null when it couldn't be read: never an
+ * empty list for a failed read, since the sync takes off this phone everyone the community's list lacks.
+ */
+export async function fetchFriendsFromServer(publicKey: string): Promise<any[] | null> {
     try {
         const res = await signedGet(`/api/friends/${publicKey}`);
-        if (res.ok) return await res.json();
+        if (res.ok) {
+            const body = await res.json();
+            return Array.isArray(body) ? body : null;
+        }
     } catch (e) {
         console.warn('[Friends] Failed to fetch from server:', e);
     }
-    return [];
+    return null;
 }
 
 /**
@@ -12213,7 +12248,12 @@ export async function signedRequestWithMethod(method: string, endpoint: string, 
     return await res.json();
 }
 
-export async function fetchGroups(filter?: { category?: string; memberPubkey?: string; search?: string }): Promise<GroupItem[]> {
+/**
+ * The community's groups, or this phone's copy of them when the community couldn't be asked. `onStale` is told when the
+ * answer is that copy, not the community's: the Commons then says it couldn't reach the community rather than letting an
+ * empty copy read as "no groups" (B4 of the 23 Dec sweep).
+ */
+export async function fetchGroups(filter?: { category?: string; memberPubkey?: string; search?: string }, opts?: { onStale?: () => void }): Promise<GroupItem[]> {
     const params = new URLSearchParams();
     if (filter?.category) params.set('category', filter.category);
     if (filter?.memberPubkey) params.set('member', filter.memberPubkey);
@@ -12233,7 +12273,10 @@ export async function fetchGroups(filter?: { category?: string; memberPubkey?: s
             if (Array.isArray(data) && now) {
                 // Update local cache
                 const database = await here.handle();
-                if (!database) return localGroups(filter);
+                if (!database) {
+                    opts?.onStale?.();
+                    return localGroups(filter);
+                }
                 const identity = now.identity;
                 for (const g of data) {
                     await database.runAsync(`
@@ -12280,6 +12323,7 @@ export async function fetchGroups(filter?: { category?: string; memberPubkey?: s
         console.warn('[Groups] Remote fetch failed, falling back to local DB:', e);
     }
 
+    opts?.onStale?.();
     return localGroups(filter);
 }
 

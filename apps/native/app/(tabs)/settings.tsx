@@ -40,6 +40,8 @@ import { inSyncWith, remoteStatsFrom, type RemoteStats } from '../../utils/share
 import * as FileSystem from 'expo-file-system/legacy';
 import * as Location from 'expo-location';
 import { router, useLocalSearchParams, useFocusEffect } from 'expo-router';
+import { settingsBack, type SettingsMode, type WipeStep } from '../../utils/in-screen-back';
+import { useInScreenBack } from '../../utils/use-in-screen-back';
 import { communitySwitched } from '../../utils/community-switch';
 import { whileCommunityMoves, writeCommunityAddress } from '../../utils/community-move-lock';
 import Constants from 'expo-constants';
@@ -74,7 +76,7 @@ import { copiesRuleForScreen } from '../../utils/copies-rule';
 import { VaultMoveCard } from '../../components/VaultMoveCard';
 import { SSO_PROVIDER_NAMES, type SsoProvider } from '../../utils/sso-providers';
 import { signedPost, anchorUrl as getAnchorUrl } from '../../utils/node-post';
-import { ASKED_PUSH_WORDS, FEEDBACK_LIVE, FORUM_PUSH_WORDS, NEW_EVENT_PUSH_WORDS, askedPushOn, forumNoticesOn, forumPublicOn, newEventPushOn, beanPoolSettingsEntries, CONTACT_VALUE_LIMIT, knockSwitchShown, NAME_BOX_WORDS, notANameIn, PEEK_WORDS, signInsToRefresh, t, word, formatNumber, type QuizResult, showInviterSwitchWords } from '@beanpool/core';
+import { ASKED_PUSH_WORDS, FEEDBACK_LIVE, FORUM_PUSH_WORDS, NEW_EVENT_PUSH_WORDS, askedPushOn, forumNoticesOn, forumPublicOn, newEventPushOn, beanPoolSettingsEntries, CONTACT_VALUE_LIMIT, knockSwitchShown, NAME_BOX_WORDS, notANameIn, PEEK_WORDS, signInsToRefresh, settingSaver, t, word, formatNumber, type QuizResult, type ReadState, showInviterSwitchWords } from '@beanpool/core';
 import { openBeanPoolWebsite } from '../../utils/beanpool-links';
 import { PricingGuideModal } from '../../components/PricingGuideModal';
 import { useNodeProfile } from '../../utils/use-node-profile';
@@ -106,6 +108,7 @@ import {
 } from '../../components/settings/settings-lines';
 import { signedRequestWords } from '../../components/signed-request-lines';
 import { welcomeLineWords } from '../../components/welcome/welcome-lines';
+import { ReadFailed } from '../../components/ReadFailed';
 
 
 function getDatabaseFilePaths(dbFilename: string): string[] {
@@ -327,7 +330,7 @@ export default function SettingsScreen() {
         // ─── Archetype Card ───
     }));
 
-    const [mode, setMode] = useState<'menu' | 'profile' | 'seed' | 'advanced' | 'wipe' | 'notifications' | 'diagnostics' | 'protection' | 'chatMemory' | 'copyProfile'>('menu');
+    const [mode, setMode] = useState<SettingsMode>('menu');
 
     // --- Protection state ---
     const [protectionResult, setProtectionResult] = useState<KeeperEnrolmentResult | null>(null);
@@ -667,21 +670,28 @@ export default function SettingsScreen() {
     // told, nor on a Known community, whose members are never told. Asked as the screen opens; a node that gave no answer
     // (offline, a timeout, a 5xx) is a role not known yet, so the switch waits (askNodeRole, never fetchMyNodeRole's "no role").
     const [knockSwitch, setKnockSwitch] = useState(false);
-    const [notifLoading, setNotifLoading] = useState(false);
+    // Only a read the community answered is shown as switches and ticks: a read that failed says so with Try again, never
+    // the defaults as if they were the member's, which a tick would then save as their list (sweep B1).
+    const [notifRead, setNotifRead] = useState<ReadState>('loading');
     // How long before an event starts this member wants to be told. The day before until they say otherwise
     // (the shared contract), and an empty list means no reminders at all.
     const [eventReminders, setEventReminders] = useState<number[]>(DEFAULT_REMINDER_OFFSETS);
-    const saveEventReminders = async (next: number[]) => {
-        setEventReminders(next);
-        try {
-            if (identity?.publicKey) {
-                await signedRequest('/api/members/preferences', {
-                    publicKey: identity.publicKey,
-                    preferences: { [REMINDER_PREF_KEY]: next },
-                });
-            }
-        } catch (e) { console.warn('[Prefs]', e); }
+    // Each switch and tick on this screen saves its own key alone; one the community did not take goes back to what the
+    // community holds, with "Not saved" (core settingSaver; sweep B1, S3): the notification settings and the privacy switches.
+    const saveSetting = React.useRef(settingSaver()).current;
+    const saveOnTheSpot = async <V,>(key: string, before: V, next: V, show: (value: V) => void, send: (one: Record<string, V>) => Promise<unknown>) => {
+        const result = await saveSetting({ key, before, next, show, send });
+        if (!result.saved && 'error' in result) {
+            const said = (result.error as { message?: unknown } | null)?.message;
+            Alert.alert(t('Not saved'), typeof said === 'string' && said ? signedRequestWords(said) : t('Your community could not save that.'));
+        }
     };
+    const saveNotifSetting = async <V,>(key: string, before: V, next: V, show: (value: V) => void) => {
+        if (!identity?.publicKey) return;
+        const publicKey = identity.publicKey;
+        await saveOnTheSpot(key, before, next, show, (one) => signedRequest('/api/members/preferences', { publicKey, preferences: one }));
+    };
+    const saveEventReminders = (next: number[]) => { void saveNotifSetting(REMINDER_PREF_KEY, eventReminders, next, setEventReminders); };
     const [holidayMode, setHolidayMode] = useState(false);
     const [holidayLoading, setHolidayLoading] = useState(false);
     // Never the device-wide name: the loader fills it from this community's record (see knownCallsignRef).
@@ -864,6 +874,34 @@ export default function SettingsScreen() {
         })();
     }, []);
 
+    // Settings → Notification Preferences: the member's switches and reminder ticks as this community holds them. Read
+    // when the section opens and again at Try again; 'read' only when the community answered with them.
+    const loadNotifPrefs = async () => {
+        setNotifRead('loading');
+        let read: ReadState = 'failed';
+        try {
+            const url = await AsyncStorage.getItem('beanpool_anchor_url');
+            if (url && identity?.publicKey) {
+                const res = await fetch(`${url}/api/members/preferences?publicKey=${identity.publicKey}`);
+                const prefs = res.ok ? await res.json() : null;
+                // The node answers an object, {} for a member who never chose: anything else is no read.
+                if (prefs && typeof prefs === 'object') {
+                    setNotifChat(prefs.notify_chat !== 'false');
+                    setNotifMarketplace(prefs.notify_marketplace !== 'false');
+                    setEventReminders(parseReminderOffsets(prefs[REMINDER_PREF_KEY]) ?? DEFAULT_REMINDER_OFFSETS);
+                    setNotifEscrow(prefs.notify_escrow !== 'false');
+                    setNotifKnocks(prefs.notify_knocks === 'true');
+                    setNotifAsked(prefs.notify_asked !== 'false');
+                    setNotifForum(prefs.notify_forum !== 'false');
+                    setNotifNewEvents(prefs.notify_new_events !== 'false');
+                    read = 'read';
+                }
+                if (identity.privateKey) setKnockSwitch(knockSwitchShown(nodeProfile?.features, (await askNodeRole(url, identity))?.role));
+            }
+        } catch (e) { console.warn('[Prefs] Failed to fetch preferences:', e); }
+        setNotifRead(read);
+    };
+
     const handleToggleHoliday = async () => {
         if (!identity?.publicKey || holidayLoading) return;
         const next = !holidayMode;
@@ -991,7 +1029,11 @@ export default function SettingsScreen() {
     const [ownerless, setOwnerless] = useState<OwnerlessServer | null>(null);
     const [changeConfirm, setChangeConfirm] = useState('');
     const [wipeConfirm, setWipeConfirm] = useState('');
-    const [wipeType, setWipeType] = useState<'options' | 'local' | 'purge'>('options');
+    const [wipeType, setWipeType] = useState<WipeStep>('options');
+    // Android's Back on a page opened from the list goes where that page's own Back or Cancel button goes: the list, or from
+    // a delete or sign-out confirmation its two choices (utils/in-screen-back.ts). It used to leave the app (sweep 23 Dec, A2).
+    const backStep = settingsBack({ mode, wipeType });
+    useInScreenBack(backStep ? () => { setMode(backStep.mode); setWipeType(backStep.wipeType); } : null);
     const [purgeConfirm, setPurgeConfirm] = useState('');
     // What Permanently Delete Account does on this phone (delete-here.ts): the other saved communities are asked as the
     // member opens it, so the screen and its confirmation say whether the key stays. Null while they are asked.
@@ -1105,10 +1147,20 @@ export default function SettingsScreen() {
     }, [identity?.publicKey, invitesHere]);
     const [blockedUsersList, setBlockedUsersList] = useState<{ pubkey: string; callsign?: string }[]>([]);
     const [loadingBlockedList, setLoadingBlockedList] = useState(false);
+    // The web's three states (P22, B4 of the 23 Dec sweep): a read that failed says so with Try again, never "no blocked
+    // users"; an Unblock that didn't take says so, and the row stays.
+    const [blockedListFailed, setBlockedListFailed] = useState(false);
+    const [blockedActionError, setBlockedActionError] = useState<string | null>(null);
 
-    const handleOpenBlockedModal = async () => {
-        setLoadingBlockedList(true);
+    const handleOpenBlockedModal = () => {
+        setBlockedActionError(null);
         setShowBlockedModal(true);
+        void loadBlockedList();
+    };
+
+    const loadBlockedList = async () => {
+        setLoadingBlockedList(true);
+        setBlockedListFailed(false);
         try {
             // Each person once, by the key they hold now: one re-keyed since is on the list under each of their keys, and
             // Unblock lifts them all (utils/blocklist.ts).
@@ -1123,10 +1175,29 @@ export default function SettingsScreen() {
             }));
             setBlockedUsersList(items);
         } catch (e) {
-            console.error('[Settings] Failed to load blocked users list:', e);
+            console.warn('[Settings] Failed to load blocked users list:', e);
+            setBlockedListFailed(true);
         } finally {
             setLoadingBlockedList(false);
         }
+    };
+
+    /** After an Unblock (one, or `null` for all): the phone's own list read again, so a row goes only when it went from
+     *  there (one already unblocked elsewhere goes too), and one that stayed says the Unblock didn't take. */
+    const afterUnblock = async (pubkey: string | null) => {
+        try {
+            const now = await getBlockedPeople();
+            setBlockedUsersList(prev => prev.filter(u => now.includes(u.pubkey)));
+            if (pubkey === null ? now.length > 0 : now.includes(pubkey)) setBlockedActionError(t('That did not go through. Please try again.'));
+        } catch (e) {
+            console.warn('[Settings] Failed to read the blocked list after an unblock:', e);
+            setBlockedListFailed(true);
+        }
+    };
+    const unblockFromList = async (pubkey: string) => {
+        setBlockedActionError(null);
+        await unblockUser(pubkey);
+        await afterUnblock(pubkey);
     };
 
     useEffect(() => {
@@ -1268,6 +1339,10 @@ export default function SettingsScreen() {
             return;
         }
         profileLoadSeqRef.current++;
+        // What the member touched in this editor: only those go (sweep B1). The fields start from this phone's row, which may
+        // be missing (a restore not yet synced) or older than the community's (an edit made on the web), and the node reads
+        // '' or null as "clear it", so sending an untouched one would blank or revert it there.
+        const touched = { ...editedRef.current };
         setLoading(true);
         try {
             // Push the profile (callsign, avatar, bio, contact) to the node FIRST so it can
@@ -1295,11 +1370,9 @@ export default function SettingsScreen() {
             if (!url) {
                 offline = true;
             } else {
-                const payloadObj: any = {
-                    publicKey: identity.publicKey,
-                    bio: bio.trim(),
-                    contact: contact.trim() ? { value: contact.trim(), visibility: contactVisibility } : null,
-                };
+                const payloadObj: any = { publicKey: identity.publicKey };
+                if (touched.bio) payloadObj.bio = bio.trim();
+                if (touched.contact) payloadObj.contact = contact.trim() ? { value: contact.trim(), visibility: contactVisibility } : null;
                 // An offline rename still waiting for pillar-sync's retry is a rename too: this Save may retire that retry
                 // (retireParkedPickAfterPublish), so it carries the name the member chose, or the node keeps the old one
                 // and the next answer from the community writes it back (#2439 review). `pending` is this community's
@@ -1382,12 +1455,14 @@ export default function SettingsScreen() {
             }
 
             // Commit locally now that the node has accepted (or we know we are offline)
-            const localUpdate: any = {
-                callsign: savedCallsign,
-                bio: bio.trim(),
-                contact_value: contact.trim(),
-                contact_visibility: contact.trim() ? contactVisibility : 'hidden',
-            };
+            // The same fields as the node was sent: an untouched one keeps what the row holds (the members sync brings the
+            // community's).
+            const localUpdate: any = { callsign: savedCallsign };
+            if (touched.bio) localUpdate.bio = bio.trim();
+            if (touched.contact) {
+                localUpdate.contact_value = contact.trim();
+                localUpdate.contact_visibility = contact.trim() ? contactVisibility : 'hidden';
+            }
             // Same rule locally: only a pick from this session is written back to the members
             // row. Writing `avatar` would put the node's own URL (or a stale canonical copy)
             // into the row as if the member had chosen it.
@@ -2184,28 +2259,9 @@ export default function SettingsScreen() {
                             <View style={[styles.toggleThumb, appLockEnabled && styles.toggleThumbOn]} />
                         </Pressable>
                     </View>
-                    <Pressable style={styles.menuBtn} onPress={async () => {
+                    <Pressable style={styles.menuBtn} onPress={() => {
                         setMode('notifications');
-                        setNotifLoading(true);
-                        try {
-                            const url = await AsyncStorage.getItem('beanpool_anchor_url');
-                            if (url && identity?.publicKey) {
-                                const res = await fetch(`${url}/api/members/preferences?publicKey=${identity.publicKey}`);
-                                if (res.ok) {
-                                    const prefs = await res.json();
-                                    setNotifChat(prefs.notify_chat !== 'false');
-                                    setNotifMarketplace(prefs.notify_marketplace !== 'false');
-                                    setEventReminders(parseReminderOffsets(prefs[REMINDER_PREF_KEY]) ?? DEFAULT_REMINDER_OFFSETS);
-                                    setNotifEscrow(prefs.notify_escrow !== 'false');
-                                    setNotifKnocks(prefs.notify_knocks === 'true');
-                                    setNotifAsked(prefs.notify_asked !== 'false');
-                                    setNotifForum(prefs.notify_forum !== 'false');
-                                    setNotifNewEvents(prefs.notify_new_events !== 'false');
-                                }
-                                if (identity.privateKey) setKnockSwitch(knockSwitchShown(nodeProfile?.features, (await askNodeRole(url, identity))?.role));
-                            }
-                        } catch (e) { console.warn('[Prefs] Failed to fetch preferences:', e); }
-                        setNotifLoading(false);
+                        void loadNotifPrefs();
                     }} accessibilityRole="button">
                         <View style={styles.menuIconWrap}><Text style={styles.menuIcon}>🔔</Text></View>
                         <View style={{ flex: 1 }}>
@@ -2326,15 +2382,7 @@ export default function SettingsScreen() {
                                 <Text style={styles.menuText}>{t("Show me as a connection in common")}</Text>
                                 <Text style={styles.menuSub}>{t("When you and two people are friends both ways, each can see your name on the other's profile")}</Text>
                             </View>
-                            <Pressable style={[styles.toggle, showAsConnection && styles.toggleOn]} accessibilityRole="switch" accessibilityLabel={t("Show me as a connection in common")} accessibilityState={{ checked: showAsConnection }} onPress={async () => {
-                                const next = !showAsConnection; setShowAsConnection(next);
-                                try {
-                                    if (identity?.publicKey) await signedRequest('/api/members/preferences', { publicKey: identity.publicKey, preferences: { show_as_connection_in_common: next } });
-                                } catch (e: any) {
-                                    setShowAsConnection(!next);
-                                    Alert.alert(t('Not saved'), e?.message ? signedRequestWords(e.message) : t('Your community could not save that.'));
-                                }
-                            }}>
+                            <Pressable style={[styles.toggle, showAsConnection && styles.toggleOn]} accessibilityRole="switch" accessibilityLabel={t("Show me as a connection in common")} accessibilityState={{ checked: showAsConnection }} onPress={() => { void saveNotifSetting('show_as_connection_in_common', showAsConnection, !showAsConnection, setShowAsConnection); }}>
                                 <View style={[styles.toggleThumb, showAsConnection && styles.toggleThumbOn]} />
                             </Pressable>
                         </View>
@@ -2348,15 +2396,7 @@ export default function SettingsScreen() {
                                 <Text style={styles.menuText}>{showInviterSwitchWords().label}</Text>
                                 <Text style={styles.menuSub}>{showInviterSwitchWords().hint}</Text>
                             </View>
-                            <Pressable style={[styles.toggle, inviterShown && styles.toggleOn]} accessibilityRole="switch" accessibilityLabel={showInviterSwitchWords().label} accessibilityState={{ checked: inviterShown }} onPress={async () => {
-                                const next = !inviterShown; setInviterShown(next);
-                                try {
-                                    await signedRequestWithMethod('PUT', '/api/profile/privacy', { inviterShown: next });
-                                } catch (e: any) {
-                                    setInviterShown(!next);
-                                    Alert.alert(t('Not saved'), e?.message ? signedRequestWords(e.message) : t('Your community could not save that.'));
-                                }
-                            }}>
+                            <Pressable style={[styles.toggle, inviterShown && styles.toggleOn]} accessibilityRole="switch" accessibilityLabel={showInviterSwitchWords().label} accessibilityState={{ checked: inviterShown }} onPress={() => { void saveOnTheSpot('inviterShown', inviterShown, !inviterShown, setInviterShown, (one) => signedRequestWithMethod('PUT', '/api/profile/privacy', one)); }}>
                                 <View style={[styles.toggleThumb, inviterShown && styles.toggleThumbOn]} />
                             </Pressable>
                         </View>
@@ -2736,8 +2776,17 @@ export default function SettingsScreen() {
                         {t('Alerts reach your phone from every community you keep. You can turn them off for a community on the BeanPool sheet.')}
                     </Text>
 
-                    {notifLoading ? (
+                    {notifRead === 'loading' ? (
                         <ActivityIndicator color={colors.brand.primary} style={{ marginVertical: 20 }} />
+                    ) : notifRead === 'failed' ? (
+                        <View testID="settings-notif-read-failed">
+                            <Text style={styles.errorText} accessibilityRole="alert">
+                                {t("Couldn't load your notification settings. Check your connection and try again.")}
+                            </Text>
+                            <Pressable style={styles.primaryBtn} onPress={() => { void loadNotifPrefs(); }} accessibilityRole="button">
+                                <Text style={styles.primaryBtnText}>{t('Try again')}</Text>
+                            </Pressable>
+                        </View>
                     ) : (
                         <View style={styles.menuGroup}>
                             <View style={styles.menuBtn}>
@@ -2746,10 +2795,7 @@ export default function SettingsScreen() {
                                     <Text style={styles.menuText}>{t("Direct Messages")}</Text>
                                     <Text style={styles.menuSub}>{t("Get notified when someone messages you")}</Text>
                                 </View>
-                                <Pressable style={[styles.toggle, notifChat && styles.toggleOn]} accessibilityRole="button" accessibilityLabel={t("Direct messages notifications")} accessibilityState={{ checked: notifChat }} onPress={async () => {
-                                    const next = !notifChat; setNotifChat(next);
-                                    try { if (identity?.publicKey) { await signedRequest('/api/members/preferences', { publicKey: identity.publicKey, preferences: { notify_chat: next } }); } } catch (e) { console.warn('[Prefs]', e); }
-                                }}>
+                                <Pressable style={[styles.toggle, notifChat && styles.toggleOn]} accessibilityRole="button" accessibilityLabel={t("Direct messages notifications")} accessibilityState={{ checked: notifChat }} onPress={() => { void saveNotifSetting('notify_chat', notifChat, !notifChat, setNotifChat); }}>
                                     <View style={[styles.toggleThumb, notifChat && styles.toggleThumbOn]} />
                                 </Pressable>
                             </View>
@@ -2760,10 +2806,7 @@ export default function SettingsScreen() {
                                         <Text style={styles.menuText}>{t(FORUM_PUSH_WORDS.switchName)}</Text>
                                         <Text style={styles.menuSub}>{t(FORUM_PUSH_WORDS.switchLine)}</Text>
                                     </View>
-                                    <Pressable style={[styles.toggle, notifForum && styles.toggleOn]} accessibilityRole="button" accessibilityLabel={t(FORUM_PUSH_WORDS.switchName)} accessibilityState={{ checked: notifForum }} testID="settings-notify-forum-toggle" onPress={async () => {
-                                        const next = !notifForum; setNotifForum(next);
-                                        try { if (identity?.publicKey) { await signedRequest('/api/members/preferences', { publicKey: identity.publicKey, preferences: { notify_forum: next } }); } } catch (e) { console.warn('[Prefs]', e); }
-                                    }}>
+                                    <Pressable style={[styles.toggle, notifForum && styles.toggleOn]} accessibilityRole="button" accessibilityLabel={t(FORUM_PUSH_WORDS.switchName)} accessibilityState={{ checked: notifForum }} testID="settings-notify-forum-toggle" onPress={() => { void saveNotifSetting('notify_forum', notifForum, !notifForum, setNotifForum); }}>
                                         <View style={[styles.toggleThumb, notifForum && styles.toggleThumbOn]} />
                                     </Pressable>
                                 </View>
@@ -2774,10 +2817,7 @@ export default function SettingsScreen() {
                                     <Text style={styles.menuText}>{t("Marketplace Activity")}</Text>
                                     <Text style={styles.menuSub}>{t("Requests, approvals & rejections")}</Text>
                                 </View>
-                                <Pressable style={[styles.toggle, notifMarketplace && styles.toggleOn]} accessibilityRole="button" accessibilityLabel={t("Marketplace activity notifications")} accessibilityState={{ checked: notifMarketplace }} onPress={async () => {
-                                    const next = !notifMarketplace; setNotifMarketplace(next);
-                                    try { if (identity?.publicKey) { await signedRequest('/api/members/preferences', { publicKey: identity.publicKey, preferences: { notify_marketplace: next } }); } } catch (e) { console.warn('[Prefs]', e); }
-                                }}>
+                                <Pressable style={[styles.toggle, notifMarketplace && styles.toggleOn]} accessibilityRole="button" accessibilityLabel={t("Marketplace activity notifications")} accessibilityState={{ checked: notifMarketplace }} onPress={() => { void saveNotifSetting('notify_marketplace', notifMarketplace, !notifMarketplace, setNotifMarketplace); }}>
                                     <View style={[styles.toggleThumb, notifMarketplace && styles.toggleThumbOn]} />
                                 </Pressable>
                             </View>
@@ -2788,10 +2828,7 @@ export default function SettingsScreen() {
                                         <Text style={styles.menuText}>{t(ASKED_PUSH_WORDS.switchName)}</Text>
                                         <Text style={styles.menuSub}>{t(ASKED_PUSH_WORDS.switchLine)}</Text>
                                     </View>
-                                    <Pressable style={[styles.toggle, notifAsked && styles.toggleOn]} accessibilityRole="button" accessibilityLabel={t(ASKED_PUSH_WORDS.switchName)} accessibilityState={{ checked: notifAsked }} testID="settings-notify-asked-toggle" onPress={async () => {
-                                        const next = !notifAsked; setNotifAsked(next);
-                                        try { if (identity?.publicKey) { await signedRequest('/api/members/preferences', { publicKey: identity.publicKey, preferences: { notify_asked: next } }); } } catch (e) { console.warn('[Prefs]', e); }
-                                    }}>
+                                    <Pressable style={[styles.toggle, notifAsked && styles.toggleOn]} accessibilityRole="button" accessibilityLabel={t(ASKED_PUSH_WORDS.switchName)} accessibilityState={{ checked: notifAsked }} testID="settings-notify-asked-toggle" onPress={() => { void saveNotifSetting('notify_asked', notifAsked, !notifAsked, setNotifAsked); }}>
                                         <View style={[styles.toggleThumb, notifAsked && styles.toggleThumbOn]} />
                                     </Pressable>
                                 </View>
@@ -2803,10 +2840,7 @@ export default function SettingsScreen() {
                                         <Text style={styles.menuText}>{t(NEW_EVENT_PUSH_WORDS.switchName)}</Text>
                                         <Text style={styles.menuSub}>{t(NEW_EVENT_PUSH_WORDS.switchLine)}</Text>
                                     </View>
-                                    <Pressable style={[styles.toggle, notifNewEvents && styles.toggleOn]} accessibilityRole="button" accessibilityLabel={t(NEW_EVENT_PUSH_WORDS.switchName)} accessibilityState={{ checked: notifNewEvents }} testID="settings-notify-new-events-toggle" onPress={async () => {
-                                        const next = !notifNewEvents; setNotifNewEvents(next);
-                                        try { if (identity?.publicKey) { await signedRequest('/api/members/preferences', { publicKey: identity.publicKey, preferences: { notify_new_events: next } }); } } catch (e) { console.warn('[Prefs]', e); }
-                                    }}>
+                                    <Pressable style={[styles.toggle, notifNewEvents && styles.toggleOn]} accessibilityRole="button" accessibilityLabel={t(NEW_EVENT_PUSH_WORDS.switchName)} accessibilityState={{ checked: notifNewEvents }} testID="settings-notify-new-events-toggle" onPress={() => { void saveNotifSetting('notify_new_events', notifNewEvents, !notifNewEvents, setNotifNewEvents); }}>
                                         <View style={[styles.toggleThumb, notifNewEvents && styles.toggleThumbOn]} />
                                     </Pressable>
                                 </View>
@@ -2817,10 +2851,7 @@ export default function SettingsScreen() {
                                     <Text style={styles.menuText}>{t("Held in Trust & System")}</Text>
                                     <Text style={styles.menuSub}>{t("Credits held in trust, released, or disputed")}</Text>
                                 </View>
-                                <Pressable style={[styles.toggle, notifEscrow && styles.toggleOn]} accessibilityRole="button" accessibilityLabel={t("Held in trust and system notifications")} accessibilityState={{ checked: notifEscrow }} onPress={async () => {
-                                    const next = !notifEscrow; setNotifEscrow(next);
-                                    try { if (identity?.publicKey) { await signedRequest('/api/members/preferences', { publicKey: identity.publicKey, preferences: { notify_escrow: next } }); } } catch (e) { console.warn('[Prefs]', e); }
-                                }}>
+                                <Pressable style={[styles.toggle, notifEscrow && styles.toggleOn]} accessibilityRole="button" accessibilityLabel={t("Held in trust and system notifications")} accessibilityState={{ checked: notifEscrow }} onPress={() => { void saveNotifSetting('notify_escrow', notifEscrow, !notifEscrow, setNotifEscrow); }}>
                                     <View style={[styles.toggleThumb, notifEscrow && styles.toggleThumbOn]} />
                                 </Pressable>
                             </View>
@@ -2831,10 +2862,7 @@ export default function SettingsScreen() {
                                         <Text style={styles.menuText}>{t("Requests to join")}</Text>
                                         <Text style={styles.menuSub}>{t("When someone asks to join your community")}</Text>
                                     </View>
-                                    <Pressable style={[styles.toggle, notifKnocks && styles.toggleOn]} accessibilityRole="button" accessibilityLabel={t("Requests to join notifications")} accessibilityState={{ checked: notifKnocks }} onPress={async () => {
-                                        const next = !notifKnocks; setNotifKnocks(next);
-                                        try { if (identity?.publicKey) { await signedRequest('/api/members/preferences', { publicKey: identity.publicKey, preferences: { notify_knocks: next } }); } } catch (e) { console.warn('[Prefs]', e); }
-                                    }}>
+                                    <Pressable style={[styles.toggle, notifKnocks && styles.toggleOn]} accessibilityRole="button" accessibilityLabel={t("Requests to join notifications")} accessibilityState={{ checked: notifKnocks }} onPress={() => { void saveNotifSetting('notify_knocks', notifKnocks, !notifKnocks, setNotifKnocks); }}>
                                         <View style={[styles.toggleThumb, notifKnocks && styles.toggleThumbOn]} />
                                     </Pressable>
                                 </View>
@@ -2845,7 +2873,7 @@ export default function SettingsScreen() {
                     {/* Event reminders (decision 2). Ticks rather than switches: this is one setting with
                         several answers, and "Off" is one of them, not a fourth category of alert. They ride
                         the Marketplace category, so they stop when that switch does — which the line says. */}
-                    {!notifLoading && (
+                    {notifRead === 'read' && (
                         <View style={styles.menuGroup}>
                             <View style={styles.menuBtn}>
                                 <View style={styles.menuIconWrap}><Text style={styles.menuIcon}>⏰</Text></View>
@@ -3641,7 +3669,8 @@ export default function SettingsScreen() {
             />
 
             {/* Step-by-Step Database Resync Progress Modal */}
-            <Modal visible={resyncModalVisible} transparent animationType="fade">
+            {/* Android's Back waits: the rebuild closes this itself when it ends, and it asks the member not to close the app. */}
+            <Modal visible={resyncModalVisible} transparent animationType="fade" onRequestClose={() => { /* stays until the rebuild ends */ }}>
                 <View style={{ flex: 1, backgroundColor: 'rgba(0,0,0,0.75)', justifyContent: 'center', alignItems: 'center', padding: 24 }}>
                     <View style={{ width: '100%', maxWidth: 340, backgroundColor: theme === 'dark' ? colors.surface.card : '#ffffff', borderRadius: 20, padding: 24, alignItems: 'center', borderWidth: 1, borderColor: colors.border.default, elevation: 10 }}>
                         <ActivityIndicator size="large" color={colors.brand.primary} style={{ marginBottom: 16 }} />
@@ -3681,9 +3710,16 @@ export default function SettingsScreen() {
                             </Pressable>
                         </View>
 
+                        {blockedListFailed && (
+                            <ReadFailed message={t('Couldn’t load your blocked members from your community. Try again.')} onRetry={() => void loadBlockedList()} testID="blocked-list-failed" />
+                        )}
+                        {blockedActionError && (
+                            <Text accessibilityRole="alert" style={{ fontSize: 13, fontWeight: '600', color: colors.feedback.danger.fg, marginBottom: 12 }}>{blockedActionError}</Text>
+                        )}
                         {loadingBlockedList ? (
                             <ActivityIndicator size="large" color={colors.brand.primary} style={{ marginVertical: 32 }} />
                         ) : blockedUsersList.length === 0 ? (
+                            blockedListFailed ? null :
                             <View style={{ alignItems: 'center', paddingVertical: 32 }}>
                                 <Text style={{ fontSize: 14, color: colors.text.secondary }}>{t("You currently have no blocked users.")}</Text>
                             </View>
@@ -3704,10 +3740,7 @@ export default function SettingsScreen() {
                                                 <Pressable
                                                     accessibilityRole="button"
                                                     style={{ backgroundColor: colors.feedback.danger.bg, paddingHorizontal: 12, paddingVertical: 6, borderRadius: 8, borderWidth: 1, borderColor: colors.feedback.danger.border }}
-                                                    onPress={async () => {
-                                                        await unblockUser(item.pubkey);
-                                                        setBlockedUsersList(prev => prev.filter(u => u.pubkey !== item.pubkey));
-                                                    }}
+                                                    onPress={() => void unblockFromList(item.pubkey)}
                                                 >
                                                     <Text style={{ color: colors.feedback.danger.fg, fontWeight: '700', fontSize: 12 }}>{t("Unblock")}</Text>
                                                 </Pressable>
@@ -3729,8 +3762,9 @@ export default function SettingsScreen() {
                                                 text: t('Unblock All'),
                                                 style: 'destructive',
                                                 onPress: async () => {
+                                                    setBlockedActionError(null);
                                                     await clearBlocklist();
-                                                    setBlockedUsersList([]);
+                                                    await afterUnblock(null);
                                                 }
                                             }
                                         ]);

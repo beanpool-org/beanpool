@@ -386,6 +386,8 @@ export interface CommunityInfo {
     features?: {
         door?: string | null; invites?: boolean | null; knocks?: boolean | null;
         openJoin?: boolean; guestListingsOnly?: boolean; beans?: boolean; exampleListings?: boolean; wordsDoor?: boolean; privatePreview?: boolean;
+        /** Formal Decisions (Decide). Absent (a node from before the switch): on. With Beans off it keeps the Commons tab (core hiddenTabsFor). */
+        decisions?: boolean;
         /** This node carries online events (DESIGN-event-times §9). Absent (a node from before): the form offers no "Online". */
         onlineEvents?: boolean;
         inviteAsks?: boolean;
@@ -3476,6 +3478,27 @@ export async function createEnterprise(data: {
     workingCapitalCeiling_c?: number | null;
 }): Promise<any> {
     return request('POST', '/api/treasury', data);
+}
+
+let maxProjectDaysRead: Promise<number | null> | null = null;
+
+/**
+ * The most days ahead a project in this community may end (its owners' maxProjectExpiryDays, which
+ * GET /api/crowdfund/projects carries beside the list, as the phone's sync reads it), asked once a page load and again
+ * after a failure. Null when the node doesn't say: the form then offers core's DEFAULT_PROJECT_EXPIRY_DAYS, as the phone
+ * does before its first sync, and the node's own check (routes/project-deadline.ts) still has the last word.
+ */
+export function getMaxProjectExpiryDays(): Promise<number | null> {
+    maxProjectDaysRead ??= request<{ maxProjectExpiryDays?: unknown }>('GET', '/api/crowdfund/projects')
+        .then((r) => {
+            const days = Number(r?.maxProjectExpiryDays);
+            return Number.isInteger(days) && days >= 1 ? days : null;
+        })
+        .catch(() => {
+            maxProjectDaysRead = null;
+            return null;
+        });
+    return maxProjectDaysRead;
 }
 
 export async function deleteCrowdfundProject(projectId: string, creatorPubkey?: string): Promise<{ success: boolean }> {

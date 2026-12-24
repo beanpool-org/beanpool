@@ -785,7 +785,6 @@
   "Failed to delete": "حذف کرنے میں ناکام",
   "Failed to delete post as convenor": "بطور کنوینر پوسٹ حذف کرنے میں ناکام",
   "Failed to edit message": "پیغام میں ترمیم کرنے میں ناکام",
-  "Failed to fetch community enterprises": "کمیونٹی انٹرپرائزز حاصل کرنے میں ناکامی",
   "Failed to finalise wind-up": "ختم کرنے کا عمل حتمی کرنے میں ناکامی",
   "Failed to generate identity. Please try again.": "شناخت نہیں بن سکی۔ براہِ کرم دوبارہ کوشش کریں۔",
   "Failed to generate offline ticket": "آف لائن ٹکٹ بنانے میں ناکامی",
@@ -1632,7 +1631,7 @@
   "Purple Bean": "جامنی پھلی",
   "Purpose / Description": "مقصد / تفصیل",
   "Purpose Statement": "مقصد کا بیان",
-  "Purpose statement is required (docs/the-commons.md §2.1)": "مقصد کا بیان ضروری ہے (docs/the-commons.md §2.1)",
+  "Purpose statement is required": "مقصد کا بیان ضروری ہے",
   "Put {name} on Home": "{name} کو ہوم پر رکھیں",
   "QR code to scan with BeanPool mobile app": "BeanPool موبائل ایپ سے اسکین کرنے کے لیے QR کوڈ",
   "Quadratic Voting": "کوڈریٹک ووٹنگ",
@@ -4859,5 +4858,6 @@
   "Replace your unfinished post?": "کیا اپنی ادھوری پوسٹ کو تبدیل کرنا ہے؟",
   "You have an unfinished post on the map. Going on replaces it.": "نقشے پر آپ کی ایک غیر مکمل پوسٹ موجود ہے۔ آگے بڑھنے سے وہ بدل جائے گی۔",
   "Go on": "جاری رکھیں",
-  "You started a post earlier. Continue it, or start fresh?": "آپ نے پہلے ایک پوسٹ شروع کی تھی۔ اسے جاری رکھیں، یا نئے سرے سے شروع کریں؟"
+  "You started a post earlier. Continue it, or start fresh?": "آپ نے پہلے ایک پوسٹ شروع کی تھی۔ اسے جاری رکھیں، یا نئے سرے سے شروع کریں؟",
+  "Remove {name} from your friends?": "کیا {name} کو اپنے دوستوں سے ہٹانا چاہتے ہیں؟"
 }

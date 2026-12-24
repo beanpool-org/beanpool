@@ -775,7 +775,6 @@
   "Failed to delete": "删除失败",
   "Failed to delete post as convenor": "作为召集人删除帖子失败",
   "Failed to edit message": "编辑消息失败",
-  "Failed to fetch community enterprises": "未能获取社区企业列表",
   "Failed to finalise wind-up": "完成清算失败",
   "Failed to generate identity. Please try again.": "生成身份失败。请重试。",
   "Failed to generate offline ticket": "未能生成离线凭证",
@@ -1607,7 +1606,7 @@
   "Purple Bean": "紫色豆子",
   "Purpose / Description": "宗旨 / 描述",
   "Purpose Statement": "宗旨陈述",
-  "Purpose statement is required (docs/the-commons.md §2.1)": "必须提供宗旨陈述（docs/the-commons.md §2.1）",
+  "Purpose statement is required": "必须提供宗旨陈述",
   "Put {name} on Home": "将 {name} 放到首页",
   "QR code to scan with BeanPool mobile app": "用 BeanPool 手机应用扫描的二维码",
   "Quadratic Voting": "二次方投票",
@@ -4677,5 +4676,6 @@
   "Replace your unfinished post?": "替换未完成的发布？",
   "You have an unfinished post on the map. Going on replaces it.": "你在地图上有一条未完成的发布。继续操作将会替换它。",
   "Go on": "继续",
-  "You started a post earlier. Continue it, or start fresh?": "你之前有一篇未完成的发布。要继续编辑，还是重新开始？"
+  "You started a post earlier. Continue it, or start fresh?": "你之前有一篇未完成的发布。要继续编辑，还是重新开始？",
+  "Remove {name} from your friends?": "将 {name} 从你的好友列表中移除？"
 }

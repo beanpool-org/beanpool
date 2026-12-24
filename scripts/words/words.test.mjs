@@ -9,8 +9,8 @@ import os from 'node:os';
 import path from 'node:path';
 import { execFileSync } from 'node:child_process';
 import {
-    BASELINE, ROOT, baselineAt, baselineBase, catalogLangs, checkRepo, compareToBaseline, countStrings, extractFromSource, extractRepo, lintCounts, unexplainedRises,
-    updatedBaseline,
+    BASELINE, OPERATOR_FILES, PACKAGES, ROOT, baselineAt, baselineBase, catalogLangs, checkRepo, compareToBaseline, countStrings, extractFromSource, extractRepo,
+    flatRefusals, lintCounts, memberRoutesIn, refusalCounts, sourceFiles, unexplainedRises, updatedBaseline,
 } from './words.mjs';
 import './draft.test.mjs';
 import './glossary.test.mjs';
@@ -345,4 +345,109 @@ test('words.mjs CLI draft command runs without unsettled top-level await deadloc
     });
     assert.ok(stdout.includes('es:'));
     assert.ok(stdout.includes('words:draft:'));
+});
+
+// ── The refusals rule (B19, sweep 23 Dec 2026; README §1c) ─────────────────────────────────────────────────────────
+// Invariant: an English sentence a member route can answer with as `error` is a words key (word('…'), or English's own
+// tr('…{n}…', { n }) with values), so the way out (apps/server/src/member-words.ts) can say it in the member's language.
+// The operator's routes (/api/local/…, /api/admin/…) stay English. Each row: a source line, and whether the rule counts it.
+const REFUSAL_CASES = [
+    ["ctx.body = { error: 'This poll is closed' };", ['This poll is closed']],
+    ['ctx.body = { error: "You cannot suspend yourself" };', ['You cannot suspend yourself']],
+    ["return { ok: false, error: `Member is already ${status}` };", ['Member is already {x}']],
+    ["ctx.body = { error: ok ? 'Post not found' : 'Post is not active' };", ['Post not found', 'Post is not active']],
+    ["ctx.body = { error: e.message || 'Could not save this post' };", ['Could not save this post']],
+    ["ctx.body = { error: e.message ?? ('Could not save this post' as string) };", ['Could not save this post']],
+    ["ctx.body = { 'error': 'Quoted key refusal here' };", ['Quoted key refusal here']],
+    ["ctx.body = { error: word('This poll is closed') };", []],
+    ["ctx.body = { error: tr('A post can have at most {n} photos', { n }) };", []],
+    ["ctx.body = { error: 'not_found' };", []], // a code, not a sentence
+    ['ctx.body = { error: `HTTP ${status}` };', []], // a value is no lowercase letter: no sentence
+    ["ctx.body = { message: 'Saved your post' };", []], // only `error`
+    ["ctx.body = { error: 'Not found' + suffix };", []], // joined: not a plain value (words:check refuses a fragment in word())
+    ["router.post('/api/local/admin/thing', async (ctx) => { ctx.body = { error: 'Only an owner can do this' }; });", []],
+    ["router.get('/api/admin/thing', (ctx) => { ctx.body = { error: 'Only an owner can do this' }; });", []],
+    ["router.post('/api/groups/:id/join', async (ctx) => { ctx.body = { error: 'Only a member can do this' }; });", ['Only a member can do this']],
+];
+const refusalFixture = (body) => `import { word, wordsFor } from '@beanpool/core';\nconst { t: tr } = wordsFor('en');\nexport function f(ctx, ok, e, status, n, suffix, router) {\n${body}\n}\n`;
+
+test('the refusals rule: a bare error sentence in a member route is counted; a words key, a code, a value or the operator\'s route is not (B19)', () => {
+    for (const [line, expected] of REFUSAL_CASES) {
+        const { refusals, problems } = extractFromSource('apps/server/src/routes/fixture.ts', refusalFixture(line));
+        assert.deepEqual(problems, [], line);
+        assert.deepEqual(refusals.map((r) => r.text), expected, line);
+    }
+    // Per file and sentence: the same sentence twice is 2; the lint compares sentence by sentence, so marking one refusal
+    // makes no room for a new bare one beside it.
+    const pkg = (src, file = 'apps/server/src/routes/fixture.ts') => ({ refusals: extractFromSource(file, src).refusals });
+    const was = refusalCounts([pkg(refusalFixture("ctx.body = { error: 'Post not found' }; ctx.body = { error: 'Post not found' };"))]);
+    assert.deepEqual(was, { 'apps/server/src/routes/fixture.ts': { 'Post not found': 2 } });
+    const swapped = refusalCounts([pkg(refusalFixture("ctx.body = { error: word('Post not found') }; ctx.body = { error: 'Group not found' };"))]);
+    assert.deepEqual(compareToBaseline(flatRefusals(swapped), flatRefusals(was)).rises,
+        [{ dir: 'apps/server/src/routes/fixture.ts § Group not found', was: 0, is: 1 }]);
+    // The operator's files (OPERATOR_FILES) are skipped as a whole, by path.
+    assert.ok(OPERATOR_FILES.some((o) => o.file.test('apps/server/src/agent/tools.ts')));
+    assert.ok(!OPERATOR_FILES.some((o) => o.file.test('apps/server/src/routes/community.ts')));
+});
+
+test('the refusals section: recorded the first time, then a rise needs --raise, recorded with section "refusals"; main\'s comparison sees it (B19)', () => {
+    const one = { 'a.ts': { 'Post not found': 1 } };
+    const two = { 'a.ts': { 'Post not found': 1, 'Group not found': 1 } };
+    // The first time: nothing to rise from.
+    assert.deepEqual(updatedBaseline({ counts: {} }, {}, { refusals: two }).doc.refusals, two);
+    // After that a rise is refused without a reason, and recorded with one.
+    assert.deepEqual(updatedBaseline({ counts: {}, refusals: one }, {}, { refusals: two }).error, ['(refusals) a.ts § Group not found: 0 → 1']);
+    const raised = updatedBaseline({ counts: {}, refusals: one }, {}, { refusals: two, raise: 'an app matches on it', date: '2026-12-23' }).doc;
+    assert.deepEqual(raised.raises, [{ date: '2026-12-23', reason: 'an app matches on it', section: 'refusals', dirs: { 'a.ts § Group not found': [0, 1] } }]);
+    assert.deepEqual(unexplainedRises({ counts: {}, refusals: one }, { counts: {}, refusals: two }),
+        [{ dir: 'a.ts § Group not found', was: 0, is: 1, section: 'refusals' }]);
+    assert.deepEqual(unexplainedRises({ counts: {}, refusals: one }, raised), []);
+    // A fall needs nothing.
+    assert.deepEqual(updatedBaseline({ counts: {}, refusals: two }, {}, { refusals: one }).doc.refusals, one);
+});
+
+test('the repository is at or under the refusals baseline, and every member route\'s marked refusal is a word() key (B19)', () => {
+    const extracted = extractRepo(ROOT, PACKAGES.filter((p) => p.refusals));
+    const recorded = JSON.parse(fs.readFileSync(path.join(ROOT, BASELINE), 'utf8')).refusals;
+    assert.ok(recorded, 'lint-baseline.json has a refusals section');
+    assert.deepEqual(compareToBaseline(flatRefusals(refusalCounts(extracted)), flatRefusals(recorded)).rises, []);
+    // The sweep marked the refusals T7 named (RESULT-audit-words.md, Appendix D's server sample): none is bare now.
+    const bare = new Set(extracted.flatMap((p) => p.refusals.map((r) => r.text)));
+    for (const s of ['Invalid cryptographic signature', 'Unsupported avatar MIME type', 'The Commons has already covered this escrow once',
+        'You can only spend your own beans', 'You cannot suspend yourself', 'Already waiting on this code in another tab.', 'Nothing waits for you by that id.']) {
+        assert.ok(!bare.has(s), `"${s}" is a words key`);
+    }
+});
+
+// The deciding review of #3445: OPERATOR_FILES listed routes/owner-unlock.ts and routes/owner-words-check.ts whole, but each
+// also serves an /api/node/owner/… route the owner's phone signs, so the rule could not see 7 of a member's refusals.
+// Invariant: a file listed as the operator's registers no route outside the operator's paths. Each row: a source line, and
+// the routes a member's app could call in it.
+const ROUTE_CASES = [
+    ["router.post('/api/local/admin/thing', async (ctx) => {});", []],
+    ["router.get('/api/admin/thing', (ctx) => {});", []],
+    ["router.get(`/api/local/${part}`, handler);", []],
+    ["router.post('/api/groups/:id/join', async (ctx) => {});", ['/api/groups/:id/join']],
+    ["router.post(OWNER_LOCK_OPEN_CHECK_PATH, async (ctx) => {});", ['OWNER_LOCK_OPEN_CHECK_PATH']],
+    ["router.get(PATHS.WORDS_CHECK, requireOwner, async (ctx) => {});", ['PATHS.WORDS_CHECK']],
+    ["router.get(`${LINK_PATH}/:token`, handler);", ['`${LINK_PATH}/:token`']],
+    ["ctx.get('X-Language');", []], // a header, no route
+    ["db.prepare('SELECT 1 FROM t WHERE a = ?').get(actor, pubkey);", []], // a statement, no router
+    ["const v = cache.get(key, fallback);", []], // a lower-case first argument is no path
+];
+
+test("a file OPERATOR_FILES lists registers no route a member's app calls (the deciding review of #3445)", () => {
+    for (const [line, expected] of ROUTE_CASES) {
+        assert.deepEqual(memberRoutesIn('apps/server/src/routes/fixture.ts', `export function f(router, ctx, db, cache, handler, requireOwner, part, key, fallback, actor, pubkey) {\n${line}\n}\n`), expected, line);
+    }
+    const files = PACKAGES.filter((p) => p.refusals).flatMap((p) => sourceFiles(ROOT, p.dirs));
+    // The MCP server's own routes (MCP, its OAuth pages, its photo links) are an assistant's, not a member app's: its entry says so.
+    const listed = files.filter((f) => OPERATOR_FILES.some((o) => o.file.test(f)) && !f.startsWith('apps/server/src/agent/'));
+    assert.ok(listed.length > 10, `the listed files are read (${listed.length})`);
+    for (const f of listed) assert.deepEqual(memberRoutesIn(f, fs.readFileSync(path.join(ROOT, f), 'utf8')), [], `${f} serves only the operator's paths`);
+    // The two the review found serve a member route, and the rule reads them.
+    for (const f of ['apps/server/src/routes/owner-unlock.ts', 'apps/server/src/routes/owner-words-check.ts']) {
+        assert.ok(memberRoutesIn(f, fs.readFileSync(path.join(ROOT, f), 'utf8')).length > 0, `${f} serves an /api/node/owner/ route`);
+        assert.ok(!OPERATOR_FILES.some((o) => o.file.test(f)), `${f} is not listed as the operator's`);
+    }
 });

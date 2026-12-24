@@ -3047,5 +3047,7 @@
   "Beans held in trust.": "പയർ ട്രസ്റ്റിൽ സൂക്ഷിച്ചിരിക്കുന്നു.",
   "Payment of Beans released to the provider.": "പയർ പേയ്മെന്റ് സേവനദാതാവിന് നൽകി.",
   "Payment of Beans released to you.": "പയർ പേയ്മെന്റ് നിങ്ങൾക്ക് നൽകി.",
-  "Trust hold cancelled and funds refunded.": "ട്രസ്റ്റ് ഹോൾഡ് റദ്ദാക്കുകയും തുക തിരികെ നൽകുകയും ചെയ്തു."
+  "Trust hold cancelled and funds refunded.": "ട്രസ്റ്റ് ഹോൾഡ് റദ്ദാക്കുകയും തുക തിരികെ നൽകുകയും ചെയ്തു.",
+  "A project's deadline can't be in the past.": "ഒരു പ്രോജക്റ്റിന്റെ അവസാന തീയതി കഴിഞ്ഞ കാലത്തിലാകാൻ പാടില്ല.",
+  "A project's deadline can be at most {n} days away.": "ഒരു പ്രോജക്റ്റിന്റെ അവസാന തീയതി പരമാവധി {n} ദിവസം അകലെയാകാം."
 }

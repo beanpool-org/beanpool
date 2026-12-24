@@ -3311,5 +3311,7 @@
   "Beans held in trust.": "Бобы удержаны на доверительном счёте.",
   "Payment of Beans released to the provider.": "Оплата бобами переведена исполнителю.",
   "Payment of Beans released to you.": "Оплата бобами переведена вам.",
-  "Trust hold cancelled and funds refunded.": "Удержание отменено, средства возвращены."
+  "Trust hold cancelled and funds refunded.": "Удержание отменено, средства возвращены.",
+  "A project's deadline can't be in the past.": "Срок проекта не может быть в прошлом.",
+  "A project's deadline can be at most {n} days away.": "Срок проекта может быть не более чем через {n} дней."
 }

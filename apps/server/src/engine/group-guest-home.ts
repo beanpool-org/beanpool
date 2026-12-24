@@ -254,8 +254,8 @@ const NO_DEVICE_HAS = `NOT EXISTS (SELECT 1 FROM group_guest_mail_got g WHERE g.
  */
 export function receiveGroupNotice(origin: string, raw: unknown, now = Date.now()): GroupNoticeAnswer {
     const n = readGroupNotice(raw);
-    if (!n) return { status: 400, body: { error: 'A group notice is { v: 1, kind, group, host, guests, data }.', code: 'bad_notice' } };
-    if (n.host !== origin) return { status: 400, body: { error: "A group notice comes from its group's host, which signs it.", code: 'wrong_host' } };
+    if (!n) return { status: 400, body: { error: word('A group notice is { v: 1, kind, group, host, guests, data }.'), code: 'bad_notice' } };
+    if (n.host !== origin) return { status: 400, body: { error: word("A group notice comes from its group's host, which signs it."), code: 'wrong_host' } };
     if (getNodeRole() === 'backup') return RECEIVED;
     // A takedown first, for every guest named: it only takes away what this host brought, so it applies whatever the switch,
     // from a host the owners blocked too (the file's header, "held"). An edit's new words are taken only as the notice is.

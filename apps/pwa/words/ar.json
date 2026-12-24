@@ -825,7 +825,6 @@
   "Failed to delete": "فشل الحذف",
   "Failed to delete post as convenor": "فشل حذف المنشور كمنسق",
   "Failed to edit message": "فشل تعديل الرسالة",
-  "Failed to fetch community enterprises": "فشل جلب المؤسسات المجتمعية",
   "Failed to finalise wind-up": "فشل إنهاء التصفية",
   "Failed to generate identity. Please try again.": "تعذّر إنشاء الهوية. يُرجى المحاولة مرة أخرى.",
   "Failed to generate offline ticket": "فشل إنشاء تذكرة دون اتصال",
@@ -1732,7 +1731,7 @@
   "Purple Bean": "فاصوليا بنفسجية",
   "Purpose / Description": "الهدف / الوصف",
   "Purpose Statement": "بيان الغرض",
-  "Purpose statement is required (docs/the-commons.md §2.1)": "بيان الغرض مطلوب (docs/the-commons.md §2.1)",
+  "Purpose statement is required": "بيان الغرض مطلوب",
   "Put {name} on Home": "وضع {name} في الرئيسية",
   "QR code to scan with BeanPool mobile app": "رمز QR لمسحه بتطبيق BeanPool للجوال",
   "Quadratic Voting": "التصويت التربيعي",
@@ -5555,5 +5554,6 @@
   "Replace your unfinished post?": "استبدال منشورك غير المكتمل؟",
   "You have an unfinished post on the map. Going on replaces it.": "لديك منشور غير مكتمل على الخريطة. المتابعة ستستبدله.",
   "Go on": "المتابعة",
-  "You started a post earlier. Continue it, or start fresh?": "لقد بدأت منشورًا في وقت سابق. هل ترغب في متابعته أم البدء من جديد؟"
+  "You started a post earlier. Continue it, or start fresh?": "لقد بدأت منشورًا في وقت سابق. هل ترغب في متابعته أم البدء من جديد؟",
+  "Remove {name} from your friends?": "هل تريد إزالة {name} من أصدقائك؟"
 }

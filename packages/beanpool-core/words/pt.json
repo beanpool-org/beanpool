@@ -3047,5 +3047,7 @@
   "Beans held in trust.": "Feijões retidos em custódia.",
   "Payment of Beans released to the provider.": "Pagamento de feijões liberado para o prestador.",
   "Payment of Beans released to you.": "Pagamento de feijões liberado para você.",
-  "Trust hold cancelled and funds refunded.": "Retenção em custódia cancelada e valores reembolsados."
+  "Trust hold cancelled and funds refunded.": "Retenção em custódia cancelada e valores reembolsados.",
+  "A project's deadline can't be in the past.": "O prazo de um projeto não pode estar no passado.",
+  "A project's deadline can be at most {n} days away.": "O prazo de um projeto pode ser de no máximo {n} dias a partir de hoje."
 }

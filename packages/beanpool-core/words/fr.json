@@ -3047,5 +3047,7 @@
   "Beans held in trust.": "Haricots retenus en fiducie.",
   "Payment of Beans released to the provider.": "Paiement en haricots débloqué pour le prestataire.",
   "Payment of Beans released to you.": "Paiement en haricots débloqué en votre faveur.",
-  "Trust hold cancelled and funds refunded.": "Retenue en fiducie annulée et fonds remboursés."
+  "Trust hold cancelled and funds refunded.": "Retenue en fiducie annulée et fonds remboursés.",
+  "A project's deadline can't be in the past.": "L’échéance d’un projet ne peut pas être dans le passé.",
+  "A project's deadline can be at most {n} days away.": "L’échéance d’un projet peut être à {n} jours au maximum."
 }

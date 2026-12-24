@@ -1050,7 +1050,7 @@ export default function NewListingScreen() {
                                 </Text>
                                 <Text style={styles.pickerArrow}>▼</Text>
                             </Pressable>
-                            <Modal visible={showCategoryModal} transparent animationType="slide">
+                            <Modal visible={showCategoryModal} transparent animationType="slide" onRequestClose={() => setShowCategoryModal(false)}>
                                 <Pressable accessibilityRole="button" accessibilityLabel={t('Close category picker')} style={styles.categoryModalOverlay} onPress={() => setShowCategoryModal(false)}>
                                     {/* Its list ends above the navigation bar: the Modal is drawn edge to edge, and 32 alone left the
                                         last category under Android 8's 48 dp bar. */}

@@ -775,7 +775,6 @@
   "Failed to delete": "Không thể xóa",
   "Failed to delete post as convenor": "Không thể xóa bài đăng với tư cách người điều phối",
   "Failed to edit message": "Không thể chỉnh sửa tin nhắn",
-  "Failed to fetch community enterprises": "Không thể tải danh sách doanh nghiệp cộng đồng",
   "Failed to finalise wind-up": "Không thể hoàn tất giải thể",
   "Failed to generate identity. Please try again.": "Không tạo được danh tính. Vui lòng thử lại.",
   "Failed to generate offline ticket": "Không thể tạo vé ngoại tuyến",
@@ -1607,7 +1606,7 @@
   "Purple Bean": "Đậu tím",
   "Purpose / Description": "Mục đích / Mô tả",
   "Purpose Statement": "Tuyên bố mục đích",
-  "Purpose statement is required (docs/the-commons.md §2.1)": "Cần có tuyên bố mục đích",
+  "Purpose statement is required": "Cần có tuyên bố mục đích",
   "Put {name} on Home": "Đưa {name} lên Trang chủ",
   "QR code to scan with BeanPool mobile app": "Mã QR để quét bằng ứng dụng di động BeanPool",
   "Quadratic Voting": "Bỏ phiếu bậc hai",
@@ -4677,5 +4676,6 @@
   "Replace your unfinished post?": "Thay thế bài đăng chưa hoàn thành của bạn?",
   "You have an unfinished post on the map. Going on replaces it.": "Bạn có một bài đăng chưa hoàn thành trên bản đồ. Tiếp tục sẽ thay thế bài đăng đó.",
   "Go on": "Tiếp tục",
-  "You started a post earlier. Continue it, or start fresh?": "Bạn đã bắt đầu một bài đăng trước đó. Tiếp tục hay tạo bài mới?"
+  "You started a post earlier. Continue it, or start fresh?": "Bạn đã bắt đầu một bài đăng trước đó. Tiếp tục hay tạo bài mới?",
+  "Remove {name} from your friends?": "Xóa {name} khỏi danh sách bạn bè của bạn?"
 }

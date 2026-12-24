@@ -3047,5 +3047,7 @@
   "Beans held in trust.": "फलियाँ ट्रस्ट में रखी गईं।",
   "Payment of Beans released to the provider.": "प्रदाता को फलियों का भुगतान जारी किया गया।",
   "Payment of Beans released to you.": "आपको फलियों का भुगतान जारी किया गया।",
-  "Trust hold cancelled and funds refunded.": "ट्रस्ट होल्ड रद्द किया गया और राशि वापस की गई।"
+  "Trust hold cancelled and funds refunded.": "ट्रस्ट होल्ड रद्द किया गया और राशि वापस की गई।",
+  "A project's deadline can't be in the past.": "परियोजना की समय-सीमा बीती हुई तारीख़ नहीं हो सकती।",
+  "A project's deadline can be at most {n} days away.": "परियोजना की समय-सीमा अधिकतम {n} दिन दूर हो सकती है।"
 }

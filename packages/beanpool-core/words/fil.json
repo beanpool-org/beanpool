@@ -3047,5 +3047,7 @@
   "Beans held in trust.": "Mga munggo na hawak sa tiwala.",
   "Payment of Beans released to the provider.": "Pagbabayad ng munggo na na-release sa nagbigay.",
   "Payment of Beans released to you.": "Pagbabayad ng munggo na na-release sa iyo.",
-  "Trust hold cancelled and funds refunded.": "Kinansela ang paghawak sa tiwala at naibalik ang pondo."
+  "Trust hold cancelled and funds refunded.": "Kinansela ang paghawak sa tiwala at naibalik ang pondo.",
+  "A project's deadline can't be in the past.": "Hindi puwedeng nasa nakaraan ang deadline ng isang proyekto.",
+  "A project's deadline can be at most {n} days away.": "Ang deadline ng isang proyekto ay hindi hihigit sa {n} araw mula ngayon."
 }

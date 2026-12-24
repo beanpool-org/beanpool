@@ -55,6 +55,7 @@ const TEMPLATES: ReadonlyArray<{ file: string; template: string; sample: string;
     { file: 'utils/pulse-oauth.ts', template: '`TikTok returned error: ${error}`', sample: 'TikTok returned error: access_denied', values: ['access_denied'] },
     { file: 'utils/pulse.ts', template: '`Failed to load feed page (${res.status})`', sample: 'Failed to load feed page (503)', values: [] },
     { file: 'utils/pulse.ts', template: '`Failed to update mute status (${res.status})`', sample: 'Failed to update mute status (500)', values: [] },
+    { file: 'utils/pulse.ts', template: '`Failed to delete item (${res.status})`', sample: 'Failed to delete item (500)', values: [] },
     { file: 'utils/pulse.ts', template: '`Failed to report item (${res.status})`', sample: 'Failed to report item (429)', values: [] },
 ];
 

@@ -2915,5 +2915,7 @@
   "Beans held in trust.": "豆子安全託管中。",
   "Payment of Beans released to the provider.": "豆子款項已撥付給提供者。",
   "Payment of Beans released to you.": "豆子款項已撥付給你。",
-  "Trust hold cancelled and funds refunded.": "代管已取消，款項已退還。"
+  "Trust hold cancelled and funds refunded.": "代管已取消，款項已退還。",
+  "A project's deadline can't be in the past.": "專案的截止日期不能是過去的日期。",
+  "A project's deadline can be at most {n} days away.": "專案的截止日期最多只能在 {n} 天之後。"
 }

@@ -785,7 +785,6 @@
   "Failed to delete": "মুছে ফেলা যায়নি",
   "Failed to delete post as convenor": "আহ্বায়ক হিসেবে পোস্ট মুছতে ব্যর্থ হয়েছে",
   "Failed to edit message": "বার্তা সম্পাদনা করা যায়নি",
-  "Failed to fetch community enterprises": "কমিউনিটি উদ্যোগ আনতে ব্যর্থ হয়েছে",
   "Failed to finalise wind-up": "গুটিয়ে নেওয়া চূড়ান্ত করতে ব্যর্থ হয়েছে",
   "Failed to generate identity. Please try again.": "পরিচয় তৈরি করা যায়নি। আবার চেষ্টা করুন।",
   "Failed to generate offline ticket": "অফলাইন টিকিট তৈরি করতে ব্যর্থ হয়েছে",
@@ -1632,7 +1631,7 @@
   "Purple Bean": "বেগুনি শিম",
   "Purpose / Description": "উদ্দেশ্য / বিবরণ",
   "Purpose Statement": "উদ্দেশ্যের বিবৃতি",
-  "Purpose statement is required (docs/the-commons.md §2.1)": "উদ্দেশ্যের বিবৃতি প্রয়োজন (docs/the-commons.md §2.1)",
+  "Purpose statement is required": "উদ্দেশ্যের বিবৃতি প্রয়োজন",
   "Put {name} on Home": "{name}-কে হোমে রাখুন",
   "QR code to scan with BeanPool mobile app": "BeanPool মোবাইল অ্যাপ দিয়ে স্ক্যান করার QR কোড",
   "Quadratic Voting": "কোয়াড্রাটিক ভোটিং",
@@ -4859,5 +4858,6 @@
   "Replace your unfinished post?": "আপনার অসমাপ্ত পোস্টটি কি প্রতিস্থাপন করবেন?",
   "You have an unfinished post on the map. Going on replaces it.": "মানচিত্রে আপনার একটি অসমাপ্ত পোস্ট রয়েছে। এগিয়ে গেলে সেটি প্রতিস্থাপিত হবে।",
   "Go on": "এগিয়ে যান",
-  "You started a post earlier. Continue it, or start fresh?": "আপনি আগে একটি পোস্ট শুরু করেছিলেন। এটি চালু রাখবেন, নাকি নতুন করে শুরু করবেন?"
+  "You started a post earlier. Continue it, or start fresh?": "আপনি আগে একটি পোস্ট শুরু করেছিলেন। এটি চালু রাখবেন, নাকি নতুন করে শুরু করবেন?",
+  "Remove {name} from your friends?": "{name}-কে আপনার বন্ধুদের তালিকা থেকে সরাবেন?"
 }

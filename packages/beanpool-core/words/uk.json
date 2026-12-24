@@ -3311,5 +3311,7 @@
   "Beans held in trust.": "Боби заблоковано в трасті.",
   "Payment of Beans released to the provider.": "Оплату бобами переказано виконавцю.",
   "Payment of Beans released to you.": "Оплату бобами переказано вам.",
-  "Trust hold cancelled and funds refunded.": "Трастове утримання скасовано, а кошти повернуто."
+  "Trust hold cancelled and funds refunded.": "Трастове утримання скасовано, а кошти повернуто.",
+  "A project's deadline can't be in the past.": "Строк проєкту не може бути в минулому.",
+  "A project's deadline can be at most {n} days away.": "Строк проєкту може бути не далі ніж через {n} днів."
 }

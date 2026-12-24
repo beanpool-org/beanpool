@@ -1445,7 +1445,7 @@ export async function startHttpsServer(port: number): Promise<number> {
     app.use(async (ctx, next) => {
         if (!isApiOrWsPath(ctx.path) && isNonCanonicalSpelling(ctx.path)) {
             ctx.status = 404;
-            ctx.body = { error: 'Not found' };
+            ctx.body = { error: word('Not found') };
             return;
         }
         await next();
@@ -1457,7 +1457,7 @@ export async function startHttpsServer(port: number): Promise<number> {
     app.use(async (ctx, next) => {
         if (isNonCanonicalPath(router, ctx.path)) {
             ctx.status = 404;
-            ctx.body = { error: 'Not found' };
+            ctx.body = { error: word('Not found') };
             return;
         }
         await next();
@@ -1560,7 +1560,7 @@ export async function startHttpsServer(port: number): Promise<number> {
                 const isAllowed = adminIpAllowed(gwConfig.adminIpAllowlist, realIp);
                 if (!isAllowed) {
                     ctx.status = 403;
-                    ctx.body = { error: 'Access denied by Gateway Admin IP allowlist' };
+                    ctx.body = { error: word('Access denied by Gateway Admin IP allowlist') };
                     return;
                 }
             }
@@ -1587,7 +1587,7 @@ export async function startHttpsServer(port: number): Promise<number> {
             const isInviteTrampoline = ctx.path === '/' && !!ctx.query.invite;
             if (ctx.path !== '/settings' && !ctx.path.startsWith('/settings/') && ctx.path !== '/settings-legacy' && !ctx.path.startsWith('/api/') && !isInviteTrampoline) {
                 ctx.status = 530;
-                ctx.body = { error: 'Headless Mode: PWA hosting is disabled on this node gateway' };
+                ctx.body = { error: word('Headless Mode: PWA hosting is disabled on this node gateway') };
                 return;
             }
         }
@@ -1831,7 +1831,7 @@ export async function startHttpsServer(port: number): Promise<number> {
             if (!pubKeyHex || !signatureBase64) {
                 ctx.status = 401;
                 const refusal = isGatedRead ? membersOnlyRefusal(ctx.path) : null;
-                ctx.body = refusal ? { ...refusal } : { error: 'Missing cryptographic signature headers' };
+                ctx.body = refusal ? { ...refusal } : { error: word('Missing cryptographic signature headers') };
                 return;
             }
         }
@@ -2025,7 +2025,7 @@ export async function startHttpsServer(port: number): Promise<number> {
             // exception text / internal paths aren't reflected to clients.
             console.warn('[Auth] signature validation failed:', err?.message || err);
             ctx.status = 403;
-            ctx.body = { error: 'Signature validation failed' };
+            ctx.body = { error: word('Signature validation failed') };
             return;
         }
 

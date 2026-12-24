@@ -72,11 +72,18 @@ describe('getDecisions (native)', () => {
         expect(res.canPropose).toBeNull();
     });
 
-    it('does not retry on other failures', async () => {
+    it('does not retry on other failures, and says the list was not read rather than answering it empty', async () => {
         fetchMock.mockResolvedValueOnce(reply(500, { error: 'boom' }));
-        const res = await getDecisions();
+        // A failed read is never an empty list (B4 of the 23 Dec sweep, #3452): the Commons shows ReadFailed, not
+        // "No decisions yet". The empty answer this line used to expect was that bug.
+        await expect(getDecisions()).rejects.toThrow('Decisions not read (500)');
 
         expect(fetchMock).toHaveBeenCalledTimes(1);
-        expect(res).toEqual({ decisions: [], myPoolVoting: null, canPropose: null });
+    });
+
+    it('a list it could not reach at all is not read either: it throws, never an empty list', async () => {
+        fetchMock.mockRejectedValueOnce(new TypeError('Network request failed'));
+        await expect(getDecisions()).rejects.toThrow();
+        expect(fetchMock).toHaveBeenCalledTimes(1);
     });
 });

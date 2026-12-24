@@ -29,6 +29,16 @@ import { InvitedByCard } from '../components/InvitedByCard';
 import { ProfileVoucherButton } from '../components/ProfileVoucherButton';
 import { CreditCard } from '../components/CreditCard';
 import { AddToContacts } from '../components/AddToContacts';
+import { ReadFailed } from '../components/ReadFailed';
+
+/**
+ * The node's own answer that it holds nothing here for this reader: a 404 ("Member not found") or a refusal, in its own
+ * JSON (a proxy's page without it is not the node's answer). That read did answer, so it is never a failed one (#3452 review).
+ */
+function nodeAnswered(e: unknown): boolean {
+    const err = e as { status?: number; unsaid?: boolean } | null;
+    return !err?.unsaid && (err?.status === 404 || err?.status === 403);
+}
 
 interface Props {
     identity: BeanPoolIdentity;
@@ -71,6 +81,15 @@ export function PublicProfilePage({ identity, pubkey, onBack, onMessage, onNavig
     const [stats, setStats] = useState<any>(null);
     const [activePosts, setActivePosts] = useState<MarketplacePost[]>([]);
     const [loading, setLoading] = useState(true);
+    // The reads that failed this time (B4 of the 23 Dec sweep): one ReadFailed under the name says so with Try again
+    // (`tries` reads them all again), and no "No active listings" or "Loading..." stands in for an answer that never came.
+    // Only a read that did not answer counts (nodeAnswered): the node's own 404 or refusal is an answer.
+    const [failed, setFailed] = useState<{ profile?: boolean; posts?: boolean; ratings?: boolean; given?: boolean; friends?: boolean; balance?: boolean }>({});
+    // The node's own words when it holds no member for this key (a guest's own key, a key from another community, an old
+    // link): said under the name, with no Try again, since asking again changes nothing.
+    const [notHere, setNotHere] = useState<string | null>(null);
+    const [tries, setTries] = useState(0);
+    const anyFailed = !loading && Object.values(failed).some(Boolean);
 
     const [balanceInfo, setBalanceInfo] = useState<BalanceInfo | null>(null);
     const [given, setGiven] = useState<Rating[]>([]);
@@ -176,6 +195,14 @@ export function PublicProfilePage({ identity, pubkey, onBack, onMessage, onNavig
     useEffect(() => {
         let cancelled = false;
         setLoading(true);
+        // Another member's key (or a retry): nothing of the last one's stays on screen while this one is read (U1).
+        setFailed({});
+        setNotHere(null);
+        setProfile(null);
+        setStats(null);
+        setRatings([]);
+        setActivePosts([]);
+        setIsFriend(false);
         // Fetch syndicated creator channels (The Pulse, Phase 1). Clear first, so a slow
         // reply never leaves the previous member's chips under this member's name, and
         // drop a reply that lands after we have navigated on.
@@ -186,9 +213,19 @@ export function PublicProfilePage({ identity, pubkey, onBack, onMessage, onNavig
 
         // The reader's own balance (their trust card, on their own profile) is Beans: where they are in preview (the global
         // node) it is never asked (lib/features readsOwn), and the line takes the card's slot. Someone else's profile asks none.
-        const ownBalance = (key: string) => readsOwn('beans').then((reads) => (reads ? getBalance(key) : null)).catch(() => null);
+        // Each read's failure is noted only when it did not answer; one the node answered with its own 404 or refusal is
+        // nothing to show, as it always was (a guest's own balance: no member here).
+        const unread: { profile?: boolean; posts?: boolean; ratings?: boolean; given?: boolean; friends?: boolean; balance?: boolean } = {};
+        const read = <T,>(key: keyof typeof unread, p: Promise<T>): Promise<T | null> =>
+            p.catch((e) => { if (!nodeAnswered(e)) unread[key] = true; return null; });
+        const ownBalance = (key: string) => readsOwn('beans').then((reads) => (reads ? read('balance', getBalance(key)) : null)).catch(() => null);
         // The profile first, on its own: an enterprise's key goes to its page as soon as the node has said what it is.
-        const profileRead = getMemberProfile(pubkey, identity.publicKey).catch(() => null);
+        let missing: string | null = null;
+        const profileRead = getMemberProfile(pubkey, identity.publicKey).catch((e) => {
+            if (nodeAnswered(e)) missing = (e as Error).message;
+            else unread.profile = true;
+            return null;
+        });
         void profileRead.then((prof) => {
             if (cancelled) return;
             if (prof?.isTreasury && openTreasury.current) {
@@ -199,16 +236,18 @@ export function PublicProfilePage({ identity, pubkey, onBack, onMessage, onNavig
         });
         Promise.all([
             profileRead,
-            getMemberRatings(pubkey).catch(() => null),
-            getMarketplacePosts({ author: pubkey }).catch(() => []),
+            read('ratings', getMemberRatings(pubkey)),
+            read('posts', getMarketplacePosts({ author: pubkey })),
             isSelf ? ownBalance(pubkey) : Promise.resolve(null),
-            isSelf ? getRatingsGiven(pubkey).catch(() => ({ ratings: [] })) : Promise.resolve({ ratings: [] }),
-            isSelf ? getFriends(pubkey).catch(() => []) : getFriends(identity.publicKey).catch(() => []),
+            isSelf ? read('given', getRatingsGiven(pubkey)) : Promise.resolve({ ratings: [] }),
+            read('friends', getFriends(isSelf ? pubkey : identity.publicKey)),
             // Viewer's own profile (when viewing someone else) — drives Collaboration Chemistry synergy card.
             isSelf ? Promise.resolve(null) : getMemberProfile(identity.publicKey, identity.publicKey).catch(() => null),
             isSelf ? Promise.resolve(null) : getMyVouching().catch(() => null),
         ]).then(([prof, rat, posts, bal, givenRatings, friends, viewerProf, vouchingData]) => {
             if (cancelled) return;
+            setFailed({ ...unread });
+            setNotHere(missing);
             if (prof) setProfile(prof);
             if (isSelf) {
                 setViewerProfile(prof);
@@ -236,7 +275,7 @@ export function PublicProfilePage({ identity, pubkey, onBack, onMessage, onNavig
         });
 
         return () => { cancelled = true; };
-    }, [pubkey, identity.publicKey, isSelf]);
+    }, [pubkey, identity.publicKey, isSelf, tries]);
 
     useEffect(() => {
         let cancelled = false;
@@ -389,9 +428,17 @@ export function PublicProfilePage({ identity, pubkey, onBack, onMessage, onNavig
                     </div>
                     
                     <div className="text-2xl font-black text-nature-900 dark:text-white flex items-center gap-2">
-                        {profile?.callsign || t('Loading...')}
+                        {profile?.callsign || (loading ? t('Loading...') : t('Member'))}
                         <span className="text-emerald-500">✓</span>
                     </div>
+                    {notHere && !loading && (
+                        <p data-testid="profile-not-here" className="mt-2 mb-0 text-sm font-semibold text-nature-700 dark:text-nature-300 text-center break-words">{notHere}</p>
+                    )}
+                    {anyFailed && (
+                        <div className="mt-3 w-full max-w-sm">
+                            <ReadFailed onRetry={() => setTries((n) => n + 1)} testId="profile-read-failed" />
+                        </div>
+                    )}
                     
                     <div className="text-xs text-nature-400 dark:text-nature-400 font-mono bg-nature-200/50 dark:bg-nature-900 px-2 py-1 rounded mt-1">
                         {pubkey.slice(0, 16)}...
@@ -735,13 +782,14 @@ export function PublicProfilePage({ identity, pubkey, onBack, onMessage, onNavig
                             onClick={() => onNavigateTab && onNavigateTab('people', 'friends')}
                             className="flex-1 flex flex-col items-center border-none bg-transparent cursor-pointer hover:opacity-85"
                         >
-                            <span className="text-xl font-black text-nature-950 dark:text-white">{friendsCount}</span>
+                            <span data-testid="profile-friends-count" className="text-xl font-black text-nature-950 dark:text-white">{failed.friends ? '—' : friendsCount}</span>
                             <span className="text-[10px] font-bold text-nature-400 uppercase mt-0.5">{t('Friends')}</span>
                         </button>
                         <div className="w-[1px] h-8 bg-nature-200 dark:bg-nature-800" />
                         <div className="flex-1 flex flex-col items-center">
-                            <span className="text-xl font-black text-nature-950 dark:text-white">
-                                {balanceInfo?.trustStats?.tradeCount ?? 0}
+                            <span data-testid="profile-trades-count" className="text-xl font-black text-nature-950 dark:text-white">
+                                {/* Not known when the balance read did not answer: a dash, never 0 (#3452 review). */}
+                                {failed.balance ? '—' : (balanceInfo?.trustStats?.tradeCount ?? 0)}
                             </span>
                             <span className="text-[10px] font-bold text-nature-400 uppercase mt-0.5">{t('Trades')}</span>
                         </div>
@@ -928,7 +976,7 @@ export function PublicProfilePage({ identity, pubkey, onBack, onMessage, onNavig
                             {activeTab === 'listings' && (
                                 <>
                                     {activePosts.length === 0 ? (
-                                        <div className="bg-white dark:bg-nature-900 border border-nature-200 dark:border-nature-800 rounded-xl p-8 text-center shadow-sm">
+                                        failed.posts ? null : <div className="bg-white dark:bg-nature-900 border border-nature-200 dark:border-nature-800 rounded-xl p-8 text-center shadow-sm">
                         <div className="text-4xl opacity-50 mb-2">🛒</div>
                                             <div className="font-bold text-nature-500 dark:text-nature-400">{t('No active listings.')}</div>
                                         </div>
@@ -1021,7 +1069,7 @@ export function PublicProfilePage({ identity, pubkey, onBack, onMessage, onNavig
                             {activeTab === 'reviews' && (
                                 <>
                                     {ratings.length === 0 ? (
-                                        <div className="bg-white dark:bg-nature-900 border border-nature-200 dark:border-nature-800 rounded-xl p-8 text-center shadow-sm">
+                                        failed.ratings ? null : <div className="bg-white dark:bg-nature-900 border border-nature-200 dark:border-nature-800 rounded-xl p-8 text-center shadow-sm">
                                             <div className="text-4xl opacity-50 mb-2">🌱</div>
                                             <div className="font-bold text-nature-500 dark:text-nature-400">{t('No reviews yet.')}</div>
                                         </div>
@@ -1061,7 +1109,7 @@ export function PublicProfilePage({ identity, pubkey, onBack, onMessage, onNavig
                             {isSelf && activeTab === 'given' && (
                                 <>
                                     {given.length === 0 ? (
-                                        <div className="bg-white dark:bg-nature-900 border border-nature-200 dark:border-nature-800 rounded-xl p-8 text-center shadow-sm">
+                                        failed.given ? null : <div className="bg-white dark:bg-nature-900 border border-nature-200 dark:border-nature-800 rounded-xl p-8 text-center shadow-sm">
                                             <div className="text-4xl opacity-50 mb-2">✍️</div>
                                             <div className="font-bold text-nature-500 dark:text-nature-400">{t("You haven't reviewed anyone yet.")}</div>
                                         </div>
@@ -1200,8 +1248,11 @@ export function PublicProfilePage({ identity, pubkey, onBack, onMessage, onNavig
                                             );
                                             setEditingReview(null);
                                             // Refresh given list
-                                            const res = await getRatingsGiven(pubkey).catch(() => ({ ratings: [] }));
-                                            setGiven(res.ratings || []);
+                                            // A re-read that fails keeps the list shown and says so, never "You haven't reviewed anyone yet".
+                                            let unanswered = false;
+                                            const res = await getRatingsGiven(pubkey).catch((e) => { unanswered = !nodeAnswered(e); return null; });
+                                            if (res) setGiven(res.ratings || []);
+                                            setFailed((was) => ({ ...was, given: unanswered }));
                                         } catch (e: any) {
                                             alert(e.message || t('Failed to update review'));
                                         } finally {

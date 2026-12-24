@@ -19,7 +19,7 @@ vi.mock('@react-native-async-storage/async-storage', () => ({
 }));
 import {
     commonsSections, commonsSectionFor, commonsHeading, findGroupsInTalk, FIND_GROUPS_HREF,
-    groupKindChips, commonsGroupRows, commonsGroupsEmpty, type GroupKind,
+    groupKindChips, commonsGroupRows, commonsGroupsEmpty, commonsChipLists, commonsFindFailed, type GroupKind,
     enterprisesOn, yoursRows, findHeading, yoursEmpty,
 } from '../commons-sections';
 import type { GroupItem } from '../db';
@@ -436,5 +436,56 @@ describe('yoursEmpty: quiet line variant based on community shape', () => {
         expect(yoursEmpty(GLOBAL)).toBe('No groups of yours yet. Start one with +, or join one below.');
         expect(yoursEmpty({ ...LOCAL, enterprises: false })).toBe('No groups of yours yet. Start one with +, or join one below.');
         expect(yoursEmpty({ ...LOCAL, beans: false })).toBe('No groups of yours yet. Start one with +, or join one below.');
+    });
+});
+
+describe('commonsFindFailed: a failed read counts only on a chip that draws its list (B4 of the 23 Dec sweep, #3452 review)', () => {
+    const group = (id: string) => ({ id, name: id, category: 'social', viewerStatus: null }) as unknown as GroupItem;
+    const KINDS: GroupKind[] = ['all', 'projects', 'enterprises', 'chat'];
+    const NODES: Array<[string, NodeFeatures | null | undefined]> = [
+        ['enterprises on', LOCAL], ['says nothing', null], ['enterprises off', { ...LOCAL, enterprises: false }], ['Beans off', GLOBAL],
+    ];
+    const FAILS = [
+        { groups: false, enterprises: false }, { groups: true, enterprises: false },
+        { groups: false, enterprises: true }, { groups: true, enterprises: true },
+    ];
+
+    // Every chip, on every kind of node, with each read failing alone, both, and neither: the line shows exactly when a list
+    // the chip draws (by commonsGroupRows' own rows) failed to be read.
+    for (const [label, f] of NODES) {
+        for (const kind of KINDS) {
+            it(`${label}, chip ${kind}: the line follows the lists the chip draws`, () => {
+                // A project (roof) and an enterprise (eggs), so each chip that draws that list draws a row of it.
+                const rows = commonsGroupRows(kind, [group('garden')], [{ publicKey: 'roof', lifecycle: 'bounded' }, { publicKey: 'eggs', lifecycle: 'ongoing' }], [], f);
+                const drawsChat = rows.some(r => r.kind === 'group');
+                const drawsEnterprises = rows.some(r => r.kind === 'enterprise');
+                expect(commonsChipLists(kind, f)).toEqual({ chat: drawsChat, enterprises: drawsEnterprises });
+                for (const failed of FAILS) {
+                    expect(commonsFindFailed(kind, f, failed)).toBe((drawsChat && failed.groups) || (drawsEnterprises && failed.enterprises));
+                }
+            });
+        }
+    }
+
+    it('the review\'s case: only the groups read failed, so Projects and Enterprises keep their own empty card; All and Chat say it', () => {
+        const groupsOnly = { groups: true, enterprises: false };
+        expect(commonsFindFailed('projects', LOCAL, groupsOnly)).toBe(false);
+        expect(commonsFindFailed('enterprises', LOCAL, groupsOnly)).toBe(false);
+        expect(commonsFindFailed('all', LOCAL, groupsOnly)).toBe(true);
+        expect(commonsFindFailed('chat', LOCAL, groupsOnly)).toBe(true);
+    });
+
+    it('only the enterprises read failed: the Chat chip keeps its empty card; where the node lists none, no chip says it', () => {
+        const entsOnly = { groups: false, enterprises: true };
+        expect(commonsFindFailed('chat', LOCAL, entsOnly)).toBe(false);
+        for (const kind of ['all', 'projects', 'enterprises'] as GroupKind[]) expect(commonsFindFailed(kind, LOCAL, entsOnly)).toBe(true);
+        for (const kind of KINDS) expect(commonsFindFailed(kind, GLOBAL, entsOnly)).toBe(false);
+        // Where the node lists no enterprises every chip is chat groups, so a failed groups read shows on each.
+        for (const kind of KINDS) expect(commonsFindFailed(kind, GLOBAL, { groups: true, enterprises: false })).toBe(true);
+    });
+
+    it('the Commons screen counts its failed reads through commonsFindFailed, not a rule of its own', () => {
+        const src = fs.readFileSync(path.join(__dirname, '..', '..', 'app', '(tabs)', 'projects.tsx'), 'utf8');
+        expect(src).toMatch(/const findFailed = commonsFindFailed\(groupKind, reader\.effective, \{ groups: groupsFailed, enterprises: enterprisesFailed \}\)/);
     });
 });

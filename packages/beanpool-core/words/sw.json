@@ -3047,5 +3047,7 @@
   "Beans held in trust.": "Maharagwe yameshikiliwa kwa amana.",
   "Payment of Beans released to the provider.": "Malipo ya maharagwe yametolewa kwa mtoa huduma.",
   "Payment of Beans released to you.": "Malipo ya maharagwe yametolewa kwako.",
-  "Trust hold cancelled and funds refunded.": "Uzuiaji wa amana umeghairiwa na fedha zimerejeshwa."
+  "Trust hold cancelled and funds refunded.": "Uzuiaji wa amana umeghairiwa na fedha zimerejeshwa.",
+  "A project's deadline can't be in the past.": "Tarehe ya mwisho ya mradi haiwezi kuwa ya zamani.",
+  "A project's deadline can be at most {n} days away.": "Tarehe ya mwisho ya mradi inaweza kuwa umbali wa siku zisizozidi {n}."
 }

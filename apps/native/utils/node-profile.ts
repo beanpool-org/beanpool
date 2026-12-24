@@ -16,7 +16,7 @@ import AsyncStorage from '@react-native-async-storage/async-storage';
 
 import { GLOBAL_NODE_URL } from './global-node-url';
 import { readRecoveryCopiesRule, type RecoveryCopiesRule } from './vault-config';
-import { addressOf, featureModeFor, normaliseLang, saysNames, saysNoHome, shapeFeaturesOf, word, type FeatureMode, type Lang, type SaidAddresses, type ShowcaseFeature, type WordKey } from '@beanpool/core';
+import { addressOf, featureModeFor, hiddenTabsFor, normaliseLang, saysNames, saysNoHome, shapeFeaturesOf, word, type FeatureMode, type HideableTab, type Lang, type SaidAddresses, type ShowcaseFeature, type WordKey } from '@beanpool/core';
 
 /** The worldwide community's one address (utils/global-node-url.ts, which imports nothing). */
 export { GLOBAL_NODE_URL };
@@ -653,25 +653,11 @@ export function showcaseMode(feature: ShowcaseFeature, node: NodeFeatures | null
     return featureModeFor(feature, node as Record<string, unknown> | null | undefined, readerSet as Record<string, unknown> | undefined);
 }
 
-/** The tabs a node hides. Only a node that says outright that Beans are off hides any, and not one that previews them. */
-export type HideableTab = 'projects' | 'ledger';
-
 /**
- * Commons (the `projects` route) and Ledger are money: the pool, enterprises, crowdfunds, balances.
- * On a node with Beans off they would show a ledger that is 0 forever, so they are hidden, unless the node's
- * `showcase` is on: then both stay, and show Example Valley in preview (design §1 rows 3 and 6).
- *
- * Marty's decision (board, 24 Oct 18:52): On a Beans-off community where Decisions are on, the Commons tab
- * stays for Decide (formal Decisions) and Groups (chat groups only). The Ledger tab stays hidden.
- * The routes stay (a link to them still opens), only the tab strip changes.
+ * The tabs a node hides (Commons, Ledger): @beanpool/core's `hiddenTabsFor`, the one rule the web's bottom bar and side
+ * menu read too (sweep 23 Dec, B7/P2). Re-exported here so the phone's screens keep reading it from the node's profile.
  */
-export function hiddenTabsFor(features: NodeFeatures | null | undefined): HideableTab[] {
-    if (features?.showcase === true) return [];
-    if (features?.beans === false) {
-        return decisionsOn(features) ? ['ledger'] : ['projects', 'ledger'];
-    }
-    return [];
-}
+export { hiddenTabsFor, type HideableTab };
 
 /** Whether this node's members trade in Beans. Unknown counts as yes: that is every node today. */
 export function beansOn(features: NodeFeatures | null | undefined): boolean {

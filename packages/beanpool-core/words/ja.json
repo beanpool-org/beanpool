@@ -2915,5 +2915,7 @@
   "Beans held in trust.": "豆は預かり中です。",
   "Payment of Beans released to the provider.": "豆の支払いが提供者に実行されました。",
   "Payment of Beans released to you.": "豆の支払いがあなたに実行されました。",
-  "Trust hold cancelled and funds refunded.": "預かりはキャンセルされ、資金が返金されました。"
+  "Trust hold cancelled and funds refunded.": "預かりはキャンセルされ、資金が返金されました。",
+  "A project's deadline can't be in the past.": "プロジェクトの期限は過去にできません。",
+  "A project's deadline can be at most {n} days away.": "プロジェクトの期限は、最長でも{n}日先までです。"
 }

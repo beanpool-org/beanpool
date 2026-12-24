@@ -443,15 +443,11 @@ export async function isUserBlocked(pubkey: string): Promise<boolean> {
  * a person re-keyed since is on the list under each of their keys, and one Unblock lifts them all.
  */
 export async function getBlockedPeople(): Promise<string[]> {
-    try {
-        const owner = await accountOnPhone();
-        if (!owner) return [];
-        const { list, chains } = await serially(() => readBlocks(owner));
-        return onePerPerson(list, chains);
-    } catch (e) {
-        console.error('[blocklist] Failed to read the blocked people', e);
-        return [];
-    }
+    const owner = await accountOnPhone();
+    if (!owner) return [];
+    // A read that fails throws: Settings then says the list couldn't be read, never "no blocked users" (B4, P22).
+    const { list, chains } = await serially(() => readBlocks(owner));
+    return onePerPerson(list, chains);
 }
 
 /**

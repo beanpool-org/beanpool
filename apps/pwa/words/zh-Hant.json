@@ -775,7 +775,6 @@
   "Failed to delete": "刪除失敗",
   "Failed to delete post as convenor": "作為召集人刪除貼文失敗",
   "Failed to edit message": "編輯訊息失敗",
-  "Failed to fetch community enterprises": "擷取社群在地事業失敗",
   "Failed to finalise wind-up": "完成清算失敗",
   "Failed to generate identity. Please try again.": "產生身分失敗。請再試一次。",
   "Failed to generate offline ticket": "產生離線憑證失敗",
@@ -1607,7 +1606,7 @@
   "Purple Bean": "紫色豆子",
   "Purpose / Description": "宗旨 / 說明",
   "Purpose Statement": "宗旨說明",
-  "Purpose statement is required (docs/the-commons.md §2.1)": "必須填寫宗旨說明 (docs/the-commons.md §2.1)",
+  "Purpose statement is required": "必須填寫宗旨說明",
   "Put {name} on Home": "將 {name} 放上首頁",
   "QR code to scan with BeanPool mobile app": "用 BeanPool 手機應用程式掃描的 QR 碼",
   "Quadratic Voting": "平方投票制",
@@ -4677,5 +4676,6 @@
   "Replace your unfinished post?": "要替換未完成的發文嗎？",
   "You have an unfinished post on the map. Going on replaces it.": "你在地圖上有未完成的發文。繼續操作將會替換它。",
   "Go on": "繼續",
-  "You started a post earlier. Continue it, or start fresh?": "你先前有一則未完成的刊登。要繼續編輯，還是重新開始？"
+  "You started a post earlier. Continue it, or start fresh?": "你先前有一則未完成的刊登。要繼續編輯，還是重新開始？",
+  "Remove {name} from your friends?": "要將 {name} 從你的好友名單中移除嗎？"
 }

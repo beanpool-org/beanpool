@@ -785,7 +785,6 @@
   "Failed to delete": "Löschen fehlgeschlagen",
   "Failed to delete post as convenor": "Löschen als Koordinator fehlgeschlagen",
   "Failed to edit message": "Nachricht konnte nicht bearbeitet werden",
-  "Failed to fetch community enterprises": "Community-Betriebe konnten nicht geladen werden",
   "Failed to finalise wind-up": "Abwicklung konnte nicht abgeschlossen werden",
   "Failed to generate identity. Please try again.": "Identität konnte nicht erstellt werden. Bitte versuche es erneut.",
   "Failed to generate offline ticket": "Offline-Ticket konnte nicht erzeugt werden",
@@ -1632,7 +1631,7 @@
   "Purple Bean": "Lila Bohne",
   "Purpose / Description": "Zweck / Beschreibung",
   "Purpose Statement": "Zweckbeschreibung",
-  "Purpose statement is required (docs/the-commons.md §2.1)": "Eine Zweckbeschreibung ist erforderlich (docs/the-commons.md §2.1)",
+  "Purpose statement is required": "Eine Zweckbeschreibung ist erforderlich",
   "Put {name} on Home": "{name} auf die Startseite setzen",
   "QR code to scan with BeanPool mobile app": "QR-Code zum Scannen mit der BeanPool-Mobil-App",
   "Quadratic Voting": "Quadratische Abstimmung",
@@ -4851,5 +4850,6 @@
   "Replace your unfinished post?": "Unfertigen Beitrag ersetzen?",
   "You have an unfinished post on the map. Going on replaces it.": "Du hast einen unfertigen Beitrag auf der Karte. Wenn du fortfährst, wird er ersetzt.",
   "Go on": "Fortfahren",
-  "You started a post earlier. Continue it, or start fresh?": "Du hast vorhin einen Beitrag begonnen. Fortsetzen oder neu anfangen?"
+  "You started a post earlier. Continue it, or start fresh?": "Du hast vorhin einen Beitrag begonnen. Fortsetzen oder neu anfangen?",
+  "Remove {name} from your friends?": "{name} aus deinen Freunden entfernen?"
 }

@@ -18,7 +18,7 @@ import {
     useMembersOnDemand, useMemberSearch, membersNear, dayBudgetWords, getMembersWhole, isMembersOnDemandRefusal,
     MEMBERS_SEARCH_LIMIT, MEMBERS_SEARCH_MIN_CHARS,
 } from '../lib/members-on-demand';
-import { MEMBER_SORT_WORDS, t, tn, word, type MemberSort, type WordKey } from '@beanpool/core';
+import { MEMBER_SORT_WORDS, friendRemovalNoneThere, t, tn, word, type MemberSort, type WordKey } from '@beanpool/core';
 import { MEMBERS_DRAWN_STEP, keepMemberSort, keptMemberSort, memberSortsFor, orderMembers } from '../lib/member-sort';
 import { readMyArea } from '../lib/member-area';
 import { type LocalCommunityWays } from '../components/LocalCommunityMark';
@@ -230,6 +230,8 @@ export function PeoplePage({ identity, initialView = 'friends', navNonce, onView
     const [addedYouMore, setAddedYouMore] = useState(0);
     // An add the node refused (100 a day, or someone you blocked), in its words: said, never dropped.
     const [addRefusal, setAddRefusal] = useState<string | null>(null);
+    // A removal that didn't go through: said, and they stay on the list.
+    const [removeRefusal, setRemoveRefusal] = useState<string | null>(null);
     async function loadAddedYou() {
         try {
             const data = await getAddedYou();
@@ -263,11 +265,25 @@ export function PeoplePage({ identity, initialView = 'friends', navNonce, onView
         }
     }
 
-    async function handleRemoveFriend(pubkey: string) {
+    /**
+     * Asked first, in the phone's words (components/friend-remove-ask.ts); then the community removes them and only then
+     * the list. One the community had no such friend for is done too (core friendRemovalNoneThere). Anything else is said,
+     * and they stay listed: the phone's sync mirrors the community's list, so a removal it never took would come back.
+     */
+    async function handleRemoveFriend(pubkey: string, callsign: string) {
+        if (!window.confirm(t('Remove {name} from your friends?', { name: callsign }))) return;
+        setRemoveRefusal(null);
         try {
             await removeFriendApi(identity.publicKey, pubkey);
-            setFriends(f => f.filter(fr => fr.publicKey !== pubkey));
-        } catch { /* error */ }
+        } catch (e) {
+            if (!friendRemovalNoneThere(e instanceof Error ? e.message : null)) {
+                setRemoveRefusal(e instanceof TypeError
+                    ? t('Couldn’t reach your community, so they are still your friend. Check your connection and try again.')
+                    : (e instanceof Error && e.message ? e.message : t('That did not go through, so they are still your friend. Please try again.')));
+                return;
+            }
+        }
+        setFriends(f => f.filter(fr => fr.publicKey !== pubkey));
     }
 
     async function handleMessage(friendPubkey: string) {
@@ -305,7 +321,7 @@ export function PeoplePage({ identity, initialView = 'friends', navNonce, onView
             <button
                 type="button"
                 aria-label={t("View {name}'s profile", { name: m.callsign })}
-                className="flex items-center gap-3 min-w-0 min-h-[44px] bg-transparent border-none p-0 cursor-pointer text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500 rounded-lg"
+                className="flex-1 flex items-center gap-3 min-w-0 min-h-[44px] bg-transparent border-none p-0 cursor-pointer text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500 rounded-lg"
                 onClick={() => onOpenProfile && onOpenProfile(m.publicKey)}
             >
                 <Avatar callsign={m.callsign} avatarUrl={m.avatarUrl} pubkey={m.publicKey} size={36} />
@@ -428,6 +444,11 @@ export function PeoplePage({ identity, initialView = 'friends', navNonce, onView
                     {addRefusal}
                 </p>
             )}
+            {removeRefusal && (
+                <p role="alert" data-testid="remove-refusal" className="mb-3 p-3 rounded-xl border border-border-primary bg-bg-card text-text-primary text-[13px] font-medium">
+                    {removeRefusal}
+                </p>
+            )}
             {/* Each tab's panel always exists so aria-controls points at something; only the selected one is shown
                 and has content, so Community and Invites still load only when opened. */}
             {/* ===== FRIENDS ===== */}
@@ -469,41 +490,42 @@ export function PeoplePage({ identity, initialView = 'friends', navNonce, onView
                             <p className="text-4xl mb-3">👫</p>
                             <p className="text-[15px] font-semibold text-nature-800 dark:text-white">{t('No friends yet')}</p>
                             <p className="text-xs mt-2 text-nature-500 dark:text-nature-400 leading-relaxed">
-                                <Sentence text={t('Go to {community} to browse members and add friends.')} parts={{ community: <strong className="text-nature-700 dark:text-oat-50">{t('Community')}</strong> }} />
+                                <Sentence text={t('Go to {community} to browse members and add friends.')} parts={{ community: (
+                                    <button
+                                        type="button"
+                                        onClick={() => switchView('community')}
+                                        className="inline-flex items-center min-h-[44px] px-1 font-bold underline text-nature-700 dark:text-oat-50 bg-transparent border-none cursor-pointer rounded focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500"
+                                    >
+                                        {t('Community')}
+                                    </button>
+                                ) }} />
                             </p>
                         </div>
                     ) : (
                         <div className="bg-white dark:bg-nature-900 rounded-2xl border border-nature-200 dark:border-nature-800 shadow-sm divide-y divide-nature-100 dark:divide-nature-800 overflow-hidden">
                             {visibleFriends.map(f => (
-                                <div key={f.publicKey} className="p-3 px-4 flex items-center justify-between transition-colors hover:bg-oat-50/50 dark:hover:bg-nature-800/30">
-                                    <div className="flex items-center gap-3">
-                                        <button 
-                                            type="button"
-                                            aria-label={t("View {name}'s profile", { name: f.callsign })}
-                                            className="bg-transparent border-none p-0 cursor-pointer text-left hover:opacity-80 transition-opacity focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500 rounded-full"
-                                            onClick={() => onOpenProfile && onOpenProfile(f.publicKey)}
-                                        >
-                                            <Avatar 
-                                                callsign={f.callsign} 
-                                                avatarUrl={f.avatarUrl || memberAvatarMap[f.publicKey]}
-                                                pubkey={f.publicKey}
-                                                size={36}
-                                            />
-                                        </button>
-                                        <div>
-                                            <button 
-                                                type="button"
-                                                className="font-bold text-[14px] text-nature-900 dark:text-white flex items-center gap-1.5 bg-transparent border-none p-0 cursor-pointer hover:underline text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500 rounded"
-                                                onClick={() => onOpenProfile && onOpenProfile(f.publicKey)}
-                                            >
-                                                {f.callsign}
-                                            </button>
-                                            <div className="text-[11px] text-nature-400 dark:text-nature-300 font-medium mt-0.5">
+                                <div key={f.publicKey} data-testid="friend-row" className="p-3 px-4 flex items-center justify-between gap-2 transition-colors hover:bg-oat-50/50 dark:hover:bg-nature-800/30">
+                                    {/* The whole row but its buttons opens the person, as on the phone. */}
+                                    <button
+                                        type="button"
+                                        aria-label={t("View {name}'s profile", { name: f.callsign })}
+                                        className="group flex-1 flex items-center gap-3 min-w-0 min-h-[44px] bg-transparent border-none p-0 cursor-pointer text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500 rounded-lg"
+                                        onClick={() => onOpenProfile && onOpenProfile(f.publicKey)}
+                                    >
+                                        <Avatar
+                                            callsign={f.callsign}
+                                            avatarUrl={f.avatarUrl || memberAvatarMap[f.publicKey]}
+                                            pubkey={f.publicKey}
+                                            size={36}
+                                        />
+                                        <span className="min-w-0">
+                                            <span className="block font-bold text-[14px] text-nature-900 dark:text-white break-words group-hover:underline">{f.callsign}</span>
+                                            <span className="block text-[11px] text-nature-400 dark:text-nature-300 font-medium mt-0.5">
                                                 {t('Added {when}', { when: relativeDate(f.addedAt) })}
-                                            </div>
-                                        </div>
-                                    </div>
-                                    <div className="flex items-center gap-2">
+                                            </span>
+                                        </span>
+                                    </button>
+                                    <div className="shrink-0 flex items-center gap-2">
                                         {onNavigate && (
                                             <button
                                                 type="button"
@@ -517,7 +539,7 @@ export function PeoplePage({ identity, initialView = 'friends', navNonce, onView
                                         )}
                                         <button
                                             type="button"
-                                            onClick={() => handleRemoveFriend(f.publicKey)}
+                                            onClick={() => handleRemoveFriend(f.publicKey, f.callsign)}
                                             aria-label={t('Remove {name} from friends', { name: f.callsign })}
                                             className="bg-transparent border-none text-red-500 dark:text-red-300 text-xs font-semibold cursor-pointer px-2.5 py-1 rounded-lg hover:bg-red-50 dark:hover:bg-red-950/30 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-red-500"
                                         >
@@ -667,28 +689,21 @@ export function PeoplePage({ identity, initialView = 'friends', navNonce, onView
                         <div className="bg-white dark:bg-nature-900 rounded-2xl border border-nature-200 dark:border-nature-800 shadow-sm divide-y divide-nature-100 dark:divide-nature-800 overflow-hidden">
                             {sortedMembers.slice(0, drawnCount).map(m => (
                                     <div key={m.publicKey} data-testid="community-row" className="p-3 px-4 flex flex-wrap items-center justify-between gap-2 transition-colors hover:bg-oat-50/50 dark:hover:bg-nature-800/30">
-                                        <div className="flex items-center gap-3 min-w-0">
-                                            <button 
-                                                type="button"
-                                                aria-label={t("View {name}'s profile", { name: m.callsign })}
-                                                className="bg-transparent border-none p-0 cursor-pointer text-left hover:opacity-80 transition-opacity focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500 rounded-full"
-                                                onClick={() => onOpenProfile && onOpenProfile(m.publicKey)}
-                                            >
-                                                <Avatar callsign={m.callsign} avatarUrl={m.avatarUrl} pubkey={m.publicKey} size={36} />
-                                            </button>
-                                            <div>
-                                                <button 
-                                                    type="button"
-                                                    className="font-bold text-[14px] text-nature-900 dark:text-white flex items-center gap-1.5 bg-transparent border-none p-0 cursor-pointer hover:underline text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500 rounded"
-                                                    onClick={() => onOpenProfile && onOpenProfile(m.publicKey)}
-                                                >
-                                                    {m.callsign}
-                                                </button>
-                                                <div className="text-[11px] text-nature-400 dark:text-nature-300 font-medium mt-0.5">
+                                        {/* The whole row but its buttons opens the person, as on the phone; it still lets them wrap under it. */}
+                                        <button
+                                            type="button"
+                                            aria-label={t("View {name}'s profile", { name: m.callsign })}
+                                            className="group grow flex items-center gap-3 min-w-0 min-h-[44px] bg-transparent border-none p-0 cursor-pointer text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500 rounded-lg"
+                                            onClick={() => onOpenProfile && onOpenProfile(m.publicKey)}
+                                        >
+                                            <Avatar callsign={m.callsign} avatarUrl={m.avatarUrl} pubkey={m.publicKey} size={36} />
+                                            <span className="min-w-0">
+                                                <span className="block font-bold text-[14px] text-nature-900 dark:text-white break-words group-hover:underline">{m.callsign}</span>
+                                                <span className="block text-[11px] text-nature-400 dark:text-nature-300 font-medium mt-0.5">
                                                     {t('Joined {when}', { when: relativeDate(m.joinedAt) })}
-                                                </div>
-                                            </div>
-                                        </div>
+                                                </span>
+                                            </span>
+                                        </button>
                                         {/* Wraps under the name when 💬 and + Add leave it no room (320 px at 130% text). */}
                                         <div className="shrink-0 ml-auto flex items-center gap-2">
                                             {onNavigate && (

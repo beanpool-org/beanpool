@@ -2915,5 +2915,7 @@
   "Beans held in trust.": "Đậu được giữ uỷ thác.",
   "Payment of Beans released to the provider.": "Khoản thanh toán bằng đậu đã được giải phóng cho bên cung cấp.",
   "Payment of Beans released to you.": "Khoản thanh toán bằng đậu đã được giải phóng cho bạn.",
-  "Trust hold cancelled and funds refunded.": "Lệnh giữ uỷ thác đã bị hủy và tiền đã được hoàn lại."
+  "Trust hold cancelled and funds refunded.": "Lệnh giữ uỷ thác đã bị hủy và tiền đã được hoàn lại.",
+  "A project's deadline can't be in the past.": "Hạn chót của dự án không thể ở trong quá khứ.",
+  "A project's deadline can be at most {n} days away.": "Hạn chót của dự án chỉ được cách tối đa {n} ngày."
 }

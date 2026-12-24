@@ -53,19 +53,23 @@ afterEach(() => {
     vi.unstubAllGlobals();
 });
 
+let onDone = vi.fn();
 /** The wizard, open on the photo step (the name is already there). */
 async function openPhotoStep() {
-    const view = render(<ProfileSetup identity={saved} onDone={vi.fn()} onIdentityUpdated={vi.fn()} />);
+    onDone = vi.fn();
+    const view = render(<ProfileSetup identity={saved} onDone={onDone} onIdentityUpdated={vi.fn()} />);
     expect(await screen.findByText('📸 Choose your look')).toBeInTheDocument();
     return view;
 }
 const offer = () => screen.queryByTestId('last-photo-offer') as HTMLInputElement | null;
 const preview = (container: HTMLElement) => (container.querySelector('.w-24.h-24') as HTMLElement).style.background;
+/** Done, and what it sent: a photo the member did not change is not sent at all (sweep B1), so a finish may send nothing. */
 async function finish() {
     fireEvent.click(screen.getByRole('button', { name: 'Next →' }));
     fireEvent.click(await screen.findByRole('button', { name: 'Done ✓' }));
-    await waitFor(() => expect(api.updateMemberProfile).toHaveBeenCalledTimes(1));
-    return vi.mocked(api.updateMemberProfile).mock.calls[0][1];
+    await waitFor(() => expect(onDone).toHaveBeenCalledTimes(1));
+    expect(vi.mocked(api.updateMemberProfile).mock.calls.length).toBeLessThanOrEqual(1);
+    return vi.mocked(api.updateMemberProfile).mock.calls[0]?.[1] ?? {};
 }
 
 describe('the web wizard offers the last photo as a tickbox that starts off', () => {
@@ -153,8 +157,10 @@ describe('the web wizard offers the last photo as a tickbox that starts off', ()
     it('offers nothing when the community could not be asked what it holds', async () => {
         vi.mocked(api.getMemberProfile).mockRejectedValue(new Error('offline'));
         render(<ProfileSetup identity={saved} onDone={vi.fn()} onIdentityUpdated={vi.fn()} />);
-        await screen.findByLabelText('Your name');
+        // The wizard waits on Try again (sweep B1): no steps, so no offer, and nothing sent.
+        await screen.findByTestId('profile-read-failed');
         expect(offer()).toBeNull();
+        expect(api.updateMemberProfile).not.toHaveBeenCalled();
     });
 });
 

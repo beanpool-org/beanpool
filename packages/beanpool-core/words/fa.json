@@ -3047,5 +3047,7 @@
   "Beans held in trust.": "لوبیاها در امانت نگهداری می‌شوند.",
   "Payment of Beans released to the provider.": "پرداخت لوبیا به ارائه‌دهنده آزاد شد.",
   "Payment of Beans released to you.": "پرداخت لوبیا به شما آزاد شد.",
-  "Trust hold cancelled and funds refunded.": "نگهداری در امانت لغو شد و موجودی بازگردانده شد."
+  "Trust hold cancelled and funds refunded.": "نگهداری در امانت لغو شد و موجودی بازگردانده شد.",
+  "A project's deadline can't be in the past.": "مهلت یک پروژه نمی‌تواند در گذشته باشد.",
+  "A project's deadline can be at most {n} days away.": "مهلت یک پروژه حداکثر می‌تواند {n} روز آینده باشد."
 }

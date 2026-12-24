@@ -116,6 +116,8 @@ vi.mock('../lib/api', () => ({
     }),
     getBalance: vi.fn(async () => mockBalance),
     createEnterprise: vi.fn(async () => ({ success: true })),
+    // The community's own deadline limit, read when a project's form opens: none here, so the node default.
+    getMaxProjectExpiryDays: vi.fn(async () => null),
     treasuryPledge: vi.fn(async () => ({ success: true, txId: 'tx-pledge-123' })),
     treasurySweep: vi.fn(async () => ({ success: true })),
     treasuryApprove: vi.fn(async () => ({ success: true })),

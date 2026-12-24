@@ -17,8 +17,8 @@
  * All of that is for READS (GET) only. A WRITE (any other method) is left exactly as it was: no time limit, and a fetch that
  * throws, a body cut off and a gateway's page all reach its caller as they came (the browser's TypeError, with no status; the
  * gateway's status, its page's words and `unsaid`). The node may have done a write before its answer was lost: a proxy's
- * 502, 504 or 524 and a tunnel's 520 come after the ask was passed on, and a connection cut after the ask left throws the
- * same TypeError as one that never left. "Couldn't reach your community. ... try again" would then be untrue and invite a
+ * 502, 503, 504 or 524 and a tunnel's 520 can each come after the ask was passed on (the page doesn't say which), and a
+ * connection cut after the ask left throws the same TypeError as one that never left. "Couldn't reach your community. ... try again" would then be untrue and invite a
  * second post or payment (the Wallet's Send has no retry id). The money paths already read those as "may have gone
  * through": no status, or a status of 500 or more (lib/debts.ts unansweredPayment, core bills.ts billAnswerLost).
  */

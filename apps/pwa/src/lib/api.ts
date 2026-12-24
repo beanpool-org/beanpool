@@ -101,13 +101,20 @@ export async function testNodeConnection(url: string): Promise<{ ok: boolean; ca
         const sanitized = url.trim().replace(/\/+$/, '');
         // A node not known to run 1.4.0 (below it, or its version unread) is refused here, with the gate's line (lib/node-version-gate.ts).
         await refuseIfNodeTooOld(sanitized);
-        const res = await fetch(`${sanitized}/api/community/info`, { cache: 'no-store' });
-        const latencyMs = Date.now() - start;
-        if (!res.ok) {
-            return { ok: false, error: `HTTP ${res.status}: ${res.statusText}` };
+        // No answer within the read limit, or a fetch that throws, is the one line (lib/no-answer.ts), never "Failed to fetch".
+        const wait = answerWait(undefined, READ_TIMEOUT_MS);
+        try {
+            const res = await wait.reach(fetch(`${sanitized}/api/community/info`, { cache: 'no-store', ...(wait.signal ? { signal: wait.signal } : {}) }));
+            const latencyMs = Date.now() - start;
+            if (!res.ok) {
+                // A gateway's page in the node's place is no answer; any other status in the member's words, never "HTTP 502: Bad Gateway".
+                return { ok: false, error: isGatewayStatus(res.status) ? t(NO_ANSWER_WORDS.line) : t('Request failed: {status}', { status: res.status }) };
+            }
+            const data = await wait.reach(res.json());
+            return { ok: true, callsign: data.communityName || data.callsign || t('BeanPool Node'), latencyMs };
+        } finally {
+            wait.end();
         }
-        const data = await res.json();
-        return { ok: true, callsign: data.communityName || data.callsign || t('BeanPool Node'), latencyMs };
     } catch (e: any) {
         return { ok: false, error: e.message || t('Connection failed') };
     }

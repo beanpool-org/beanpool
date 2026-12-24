@@ -4,7 +4,7 @@ import { pseudoLocalise, setLanguage } from '@beanpool/core';
 // No identity: the answer is under test, not the signature request() adds.
 vi.mock('./identity', () => ({ loadIdentity: vi.fn(async () => null) }));
 
-import { request, signedFetch, signedFetchWithKey } from './api';
+import { request, signedFetch, signedFetchWithKey, testNodeConnection } from './api';
 import { NO_ANSWER_WORDS, READ_TIMEOUT_MS, isNoAnswer } from './no-answer';
 
 /**
@@ -146,6 +146,21 @@ describe('request(): no answer is one translated line, marked offline (B5)', () 
         await vi.advanceTimersByTimeAsync(5_000);
         expect(fetchMock).toHaveBeenCalledTimes(2);
         expect((error as Error | null)?.message).toBe(LINE);
+    });
+
+    it('Settings\' Test connection: no answer, a gateway\'s page or a wait past the limit is the line; a status is in the member\'s words', async () => {
+        const said = async (reply: () => Promise<unknown>, after = 10) => {
+            // The version gate's health read answers new enough; the connection test's own read gets `reply`.
+            fetchMock.mockImplementation((url: string) => (url.endsWith('/api/community/health') ? Promise.resolve(answer(200, { version: '9.9.9' })) : reply()));
+            let result: { ok: boolean; error?: string } | null = null;
+            testNodeConnection('https://riverside.example').then((r) => { result = r; });
+            await vi.advanceTimersByTimeAsync(after);
+            return result;
+        };
+        expect(await said(async () => { throw new TypeError('Failed to fetch'); })).toEqual({ ok: false, error: LINE });
+        expect(await said(async () => page(502, 'Bad Gateway'))).toEqual({ ok: false, error: LINE });
+        expect(await said(never, READ_TIMEOUT_MS)).toEqual({ ok: false, error: LINE });
+        expect(await said(async () => page(404, 'Not Found'))).toEqual({ ok: false, error: 'Request failed: 404' });
     });
 
     it('signedFetch and signedFetchWithKey: a fetch that throws is the same line (the caller reads the Response otherwise)', async () => {

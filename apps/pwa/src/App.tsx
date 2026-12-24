@@ -62,7 +62,7 @@ import { PulsePage } from './pages/PulsePage';
 import { LearnPage, type LearnTarget } from './pages/LearnPage';
 import { HomePage } from './pages/HomePage';
 import { MobileHeader, SidebarStatus } from './components/AppHeader';
-import { KNOWLEDGE_NAMES, dealsNeedingMe, forumDoorOfSearch, helpSheetFor, t, tourStepForTab, tourSteps, webHelpKey, word, type Guide, type HomeSearchSettings, type WordKey } from '@beanpool/core';
+import { KNOWLEDGE_NAMES, dealsNeedingMe, forumDoorOfSearch, helpSheetFor, hiddenTabsFor, t, tourStepForTab, tourSteps, webHelpKey, word, type Guide, type HomeSearchSettings, type WordKey } from '@beanpool/core';
 import { takeKeptLinkedTopic } from './lib/forum-public';
 import type { ForumDoor } from './pages/ForumPage';
 import { TourBar } from './components/TourBar';
@@ -1151,9 +1151,14 @@ export function App() {
         { id: 'ledger', label: word('Ledger', 'tab'), emoji: '📊' },
     ];
     const activeTabEntry = TABS.find(tb => tb.id === activeTab);
+    // The tabs on the strips: a node with Beans off takes Ledger off (and Commons, where Decisions are off too) unless it
+    // previews them, by core's one rule, which the phone's tab bar reads too. Only the strips change: the screens still
+    // open from a link, and keep their header title (activeTabEntry). Before the node's info arrives, every tab is drawn.
+    const hiddenTabs: readonly string[] = hiddenTabsFor(nodeInfo?.features);
+    const STRIP_TABS = TABS.filter(tb => !hiddenTabs.includes(tb.id));
     // The side menu has its own Pulse, right after the Market (Marty's pick 2 of 14 Nov 2026, DESIGN-pulse-home-fable.md
-    // question 2). The bottom bar keeps its seven: there the Pulse's door is the Market's, and the Market stays lit on it.
-    const SIDE_TABS: { id: Tab; label: WordKey; emoji: string }[] = TABS.flatMap(tb => (tb.id === 'marketplace'
+    // question 2). The bottom bar has no Pulse: there the Pulse's door is the Market's, and the Market stays lit on it.
+    const SIDE_TABS: { id: Tab; label: WordKey; emoji: string }[] = STRIP_TABS.flatMap(tb => (tb.id === 'marketplace'
         ? [tb, { id: 'pulse' as Tab, label: word('Pulse', 'tab'), emoji: '📡' }]
         : [tb]));
 
@@ -1884,7 +1889,7 @@ export function App() {
                 }}>
                     <div className="absolute inset-0 bg-black/30 pointer-events-none" />
                     <div className="relative z-10 w-full flex gap-px sm:gap-1">
-                    {TABS.map((tab) => {
+                    {STRIP_TABS.map((tab) => {
                         // The Pulse opens from the Market's door: the Market stays lit while it is open.
                         const isActive = (activeTab === tab.id || (tab.id === 'marketplace' && activeTab === 'pulse')) && !showSettings;
                         return (

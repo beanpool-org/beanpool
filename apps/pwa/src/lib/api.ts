@@ -386,6 +386,8 @@ export interface CommunityInfo {
     features?: {
         door?: string | null; invites?: boolean | null; knocks?: boolean | null;
         openJoin?: boolean; guestListingsOnly?: boolean; beans?: boolean; exampleListings?: boolean; wordsDoor?: boolean; privatePreview?: boolean;
+        /** Formal Decisions (Decide). Absent (a node from before the switch): on. With Beans off it keeps the Commons tab (core hiddenTabsFor). */
+        decisions?: boolean;
         /** This node carries online events (DESIGN-event-times §9). Absent (a node from before): the form offers no "Online". */
         onlineEvents?: boolean;
         inviteAsks?: boolean;

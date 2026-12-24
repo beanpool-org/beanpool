@@ -13,6 +13,7 @@ const identityMock = vi.hoisted(() => ({
 vi.mock('./identity', () => identityMock);
 
 import { getMyUnread } from './api';
+import { NO_ANSWER_WORDS } from './no-answer';
 
 const ME = 'a'.repeat(64);
 const COUNTS = '/api/me/unread';
@@ -83,7 +84,8 @@ describe("the Chat badge's read", () => {
     it('offline: refused, and the list is not asked', async () => {
         fetchMock.mockRejectedValue(new TypeError('Failed to fetch'));
 
-        await expect(getMyUnread(ME)).rejects.toThrow('Failed to fetch');
+        // No answer is said as the one line, marked offline, never the browser's own "Failed to fetch" (B5, lib/no-answer.ts).
+        await expect(getMyUnread(ME)).rejects.toMatchObject({ message: NO_ANSWER_WORDS.line, offline: true });
         expect(fetchMock).toHaveBeenCalledTimes(1);
     });
 });

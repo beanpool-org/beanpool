@@ -26,6 +26,7 @@ import { Sentence } from '../components/Sentence';
 import { communityInfoOnce } from '../lib/visitor-lobby-gate';
 import { onlyAdminsInvite, readInviteRole, roleReadRefused, mayInviteHere, takesKnocks, type InviteRole } from '../lib/node-invites';
 import { CreditPeoplePanel, type CreditStart } from '../components/CreditPeoplePanel';
+import { isNoAnswer } from '../lib/no-answer';
 
 interface Props extends LocalCommunityWays {
     identity: BeanPoolIdentity;
@@ -277,7 +278,7 @@ export function PeoplePage({ identity, initialView = 'friends', navNonce, onView
             await removeFriendApi(identity.publicKey, pubkey);
         } catch (e) {
             if (!friendRemovalNoneThere(e instanceof Error ? e.message : null)) {
-                setRemoveRefusal(e instanceof TypeError
+                setRemoveRefusal(isNoAnswer(e) || e instanceof TypeError
                     ? t('Couldn’t reach your community, so they are still your friend. Check your connection and try again.')
                     : (e instanceof Error && e.message ? e.message : t('That did not go through, so they are still your friend. Please try again.')));
                 return;

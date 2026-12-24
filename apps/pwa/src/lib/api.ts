@@ -46,6 +46,7 @@ import { wrapLng } from './listings-near';
 import { NOTICES_SEEN_EVENT, type HomeAnswer, type HomeCommunity } from './home-cards';
 import { ringProfileSaved } from './profile-saved';
 import { refuseIfNodeTooOld } from './node-version-gate';
+import { answerWait, isGatewayStatus, NO_ANSWER_WORDS, READ_TIMEOUT_MS } from './no-answer';
 import { isDmEncryptedNonce } from '@beanpool/core';
 import { noteAnsweredLocked } from './group-chat-keys';
 import { answerShowsLock } from './group-chat-lines';
@@ -176,9 +177,13 @@ export async function signReEnrollAsk(code: string, privateKeyHex: string): Prom
 }
 
 // Base request helper with auth. `leaving`: a readable chat line's last ask (lib/group-hold.ts readableLineTo).
+// No answer (the fetch throws, a read past READ_TIMEOUT_MS, a gateway's page in the node's place) is thrown as one translated
+// line marked `offline`, never the browser's own words or a wait without end (lib/no-answer.ts, B5 of the 23 Dec sweep).
 export async function request<T>(method: string, path: string, body?: any, signal?: AbortSignal, leaving?: () => void): Promise<T> {
-    // One ask, signed afresh each time (a signature carries its own nonce, so an ask is never sent twice as it was).
-    const send = async (): Promise<Response> => {
+    const isRead = method.toUpperCase() === 'GET';
+    // One ask, signed afresh each time (a signature carries its own nonce, so an ask is never sent twice as it was), with
+    // its own time limit: the answer read, or the refusal the node made.
+    const send = async (): Promise<{ answered: true; value: T } | { answered: false; refusal: Error }> => {
         const opts: RequestInit = {
             method,
             cache: 'no-cache',
@@ -188,7 +193,6 @@ export async function request<T>(method: string, path: string, body?: any, signa
                 ...languageHeaders(getNodeApiUrl()),
             } as Record<string, string>,
         };
-        if (signal) opts.signal = signal;
 
         const bodyString = body ? JSON.stringify(body) : '';
         if (body) {
@@ -213,21 +217,29 @@ export async function request<T>(method: string, path: string, body?: any, signa
 
         const baseUrl = getNodeApiUrl();
         if (baseUrl) await refuseIfNodeTooOld(baseUrl, signal);
-        // Nothing is awaited between it and the request.
-        leaving?.();
-        return fetch(`${baseUrl}${path}`, opts);
+        const wait = answerWait(signal, isRead ? READ_TIMEOUT_MS : null);
+        if (wait.signal) opts.signal = wait.signal;
+        try {
+            // Nothing is awaited between it and the request.
+            leaving?.();
+            const res = await wait.reach(fetch(`${baseUrl}${path}`, opts));
+            if (res.ok) return { answered: true, value: await wait.reach(res.json()) as T };
+            return { answered: false, refusal: await wait.reach(refusalError(res)) };
+        } finally {
+            wait.end();
+        }
     };
 
-    const res = await send();
-    if (res.ok) return res.json();
-    const refusal = await refusalError(res);
+    const first = await send();
+    if (first.answered) return first.value;
+    const refusal = first.refusal;
     // A busy network's 429 (core busy-answer.ts): a READ is asked again once, after the wait it named; a second busy answer
     // is thrown as it is, never a loop. A write is never sent again by itself: no double post, no double payment.
-    if (method.toUpperCase() === 'GET' && isBusyError(refusal)) {
+    if (isRead && isBusyError(refusal)) {
         await waitBeforeRetry(refusal.retryAfterMs, signal);
         const again = await send();
-        if (again.ok) return again.json();
-        throw await refusalError(again);
+        if (again.answered) return again.value;
+        throw again.refusal;
     }
     throw refusal;
 }
@@ -246,9 +258,10 @@ export async function signedFetch(method: string, path: string, body?: unknown, 
     }
     const baseUrl = getNodeApiUrl();
     if (baseUrl) await refuseIfNodeTooOld(baseUrl, signal);
-    return fetch(`${baseUrl}${path}`, {
+    // A fetch that throws is said as no answer, as request() says it (lib/no-answer.ts); the caller's own abort stays its own.
+    return answerWait(signal, null).reach(fetch(`${baseUrl}${path}`, {
         method, cache: 'no-cache', headers, ...(body === undefined ? {} : { body: bodyString }), ...(signal ? { signal } : {}),
-    });
+    }));
 }
 
 /** How the group chat keyring reaches this node: signed as this browser's member. */
@@ -269,7 +282,11 @@ async function refusalError(res: Response): Promise<Error> {
         if (unsaid) (busy as Error & { unsaid?: boolean }).unsaid = true;
         return busy;
     }
-    const error = new Error(err.message || err.error || t('Request failed: {status}', { status: res.status }));
+    // A gateway's page in the node's place (a proxy's 502, 503 or 504, a tunnel's 52x, no JSON): the node gave no answer, so
+    // its words are the no-answer line, marked `offline` (lib/no-answer.ts), never "Bad Gateway". Status and `unsaid` stay.
+    const gateway = unsaid && isGatewayStatus(res.status);
+    const error = new Error(gateway ? t(NO_ANSWER_WORDS.line) : (err.message || err.error || t('Request failed: {status}', { status: res.status })));
+    if (gateway) (error as Error & { offline?: boolean }).offline = true;
     // An answer without JSON (a proxy's page): its words are only the status text. A screen may say it in its own.
     if (unsaid) (error as Error & { unsaid?: boolean }).unsaid = true;
     // The status travels with the error: a screen that reads a 404 as "nothing there" (a decision with no jury,
@@ -349,7 +366,8 @@ export async function signedFetchWithKey(
 
     const baseUrl = getNodeApiUrl();
     if (baseUrl) await refuseIfNodeTooOld(baseUrl, signal);
-    return fetch(`${baseUrl}${path}`, opts);
+    // A fetch that throws is said as no answer, as request() says it (lib/no-answer.ts); the caller's own abort stays its own.
+    return answerWait(signal, null).reach(fetch(`${baseUrl}${path}`, opts));
 }
 
 function xorBytes(a: Uint8Array, b: Uint8Array): Uint8Array {
